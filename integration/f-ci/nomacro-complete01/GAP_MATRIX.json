@@ -3956,7 +3956,7 @@
     "admission_receipt": "HISTORICAL_TABULAR_IMPLICIT_STATE19_MERGE_RECEIPT_V1.json"
   },
   "implicit_ria12_state20": {
-    "status": "WINDOWS_UBUNTU_RAW_SOURCE_NATIVE_AND_TRANSACTION_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+    "status": "ACTUAL_CANONICAL1100_IMPLICIT_RIA12_THERMAL_SNOW_ADMITTED",
     "scope": "Original liquid Jacobian for model12 with inactive HeatOn/VaporCond; thermal/Snow water/CDE runtime composition pending",
     "source_inventory": "ORIGINAL_SOURCE_STATE20_GNU_PREPARED_COMPILER_READER_DISPATCH_RAW_V3.json",
     "original_compiler_parse_units": 63,
@@ -4007,15 +4007,16 @@
     "new_exact_cold_windows_both_platforms": 48,
     "qualified_selector_surface": "Mean1 SWBOTB6 SWDRA1 model12 numerical heat, optional Snow water/CDE, HeatOnFalse/VaporCondFalse, actual2002Jan1..Feb4 original period",
     "remaining": "NoHeat implicit RIA12, other original numerical means/dependency surfaces and active RIA vapor/thermal constitutive compositions; original coefficient-table input source required for SWSOPHY-1. Complete original valid reachability inventory remains open.",
-    "canonical_admission": false
-  }
-,
+    "canonical_admission": true,
+    "actual_canonical": "ac6721b1c9b1303e2e7643352400415ff8489cc6",
+    "actual_merge_receipt": "IMPLICIT_RIA12_STATE20_MERGE_RECEIPT_V1.json"
+  },
   "implicit_ria12_noheat_state21": {
-    "status": "THREE_ACTUAL_WINDOWS_FULL35_COLD_NATIVE_TRANSACTION_AND_INDEPENDENT_CONTEXTS_PASS_WIDER_BATCH_PENDING",
+    "status": "TWENTYEIGHT_DEFAULT_WINDOWS_CONTEXTS_PASS_TWO_WET_PRIMARY_NUMERICAL_SURFACES_OPEN",
     "classification": "COMPOSITION_MISSING_UNTIL_RUNTIME_QUALIFIED",
     "parent_candidate": "e785c9f030d16bc853740a82f05f885f3eea8e24",
     "parent_PR": 1818,
-    "parent_canonical_admission": "THREE_ADDITIONAL_CANONICAL_CHECKOUT_JOBS_PENDING_MAIN_WORKFLOW_SUCCESS",
+    "parent_canonical_admission": true,
     "actual_input_cases": 16,
     "actual_preflight_cases": 16,
     "original_input_archive": "RIA12_CORRECTED_KSAT_INPUTS_V1",
@@ -4027,7 +4028,7 @@
     "canonical_admission": false,
     "existing_thermal_native_provider_changed": false,
     "existing_explicit_corrected_owner_changed": false,
-    "next_step": "Compile actual new NoHeat provider O0/O2, original full35/cold/native/refusal/transactions and independent budgets; prove unchanged old emitted sources, complete parent PR1818 admission, then qualify portable current source and integrate a coherent functional batch",
+    "next_step": "Explicitly compose existing stricter RIA water polishing and physical-iteration growth with implicit NoHeat primary1/6; bounded day8 discriminator then full original35 O0/O2 if justified. Preserve default failures and all unchanged completed non-wet source evidence; portable and source-preservation qualification follow.",
     "parent_actual_merge": "ac6721b1c9b1303e2e7643352400415ff8489cc6",
     "parent_current_PUBLIC_and_ordinary_publication": "PASS_AT_ACTUAL_CANONICAL_MERGE",
     "new_primary_days": 105,
@@ -4036,6 +4037,33 @@
     "compiled_native_refusals": 60,
     "public_transactions": 3,
     "water_independent_max_cm": "3.6E-14",
-    "remaining_qualification": "Other original NoHeat boundary/drainage and wet initial conditions, all current O0/O2, independent original budgets and complete native/output/transactions, portable campaign and prior source preservation"
+    "remaining_qualification": "Other original NoHeat boundary/drainage and wet initial conditions, all current O0/O2, independent original budgets and complete native/output/transactions, portable campaign and prior source preservation",
+    "default_full35_completed": 30,
+    "default_period_water_pass_contexts": 28,
+    "default_qualified_primary_days": 980,
+    "default_qualified_cold_windows": 84,
+    "default_native_positive_contexts": 30,
+    "default_compiled_native_refusals": 600,
+    "default_public_transactions": 30,
+    "default_CDE_wet_primary_global_water_residual_cm": "-6.52888932E-10",
+    "existing_NoHeat_daily_and_full_period_water_limit_cm": "1e-10",
+    "default_water_wet_primary_completed_days_before_clock_resolution": 6,
+    "default_water_wet_primary_O2": "NOT_EXECUTED_AFTER_ACTUAL_O0_CLOCK_FAILURE"
+  },
+  "original_reader_reconciliation_state21": {
+    "status": "ALL_PREPARED_READER_SITES_CATALOGUED_REACHABILITY_OPEN",
+    "archive": "ORIGINAL_SOURCE_STATE21_READER_RECONCILIATION_RAW_V1.json",
+    "all_typed_reader_call_sites": 977,
+    "integer_reader_call_sites": 232,
+    "distinct_integer_source_key_pairs": 211,
+    "old_integer_sites": 124,
+    "old_distinct_source_key_pairs": 123,
+    "additional_original_source_key_pairs": 88,
+    "additional_keys_are_not_inferred_functional_gaps": true,
+    "original_error_call_sites": 319,
+    "optional_query_expressions": 183,
+    "valid_reachability": "NOT_ESTABLISHED",
+    "global_family_counts": "UNKNOWN",
+    "macro_development_performed": false
   }
 }
