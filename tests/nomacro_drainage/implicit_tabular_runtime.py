@@ -28,7 +28,7 @@ def main():
             prior_path=a.reuse_build_from_profile/'RESULT.json';prior=json.loads(prior_path.read_text())
             assert prior['status']=='ACTUAL_ORIGINAL_IMPLICIT_TABULAR_PHYSICAL_NATIVE_COLD_PASS_NOT_CANONICALLY_ADMITTED'
             assert prior['optimization']==a.optimization and Path(prior['build_root']).resolve()==a.build.resolve()
-            assert prior['actual_input_inventory']==q['actual_input_inventory']
+            assert dict(prior['actual_input_inventory'])==dict(q['actual_input_inventory'])
             q['actual_binary_producer_source']=prior.get('actual_binary_producer_source',prior['actual_source'])
             q['build']=dict(reused_without_recompile=True,original_profile=str(a.reuse_build_from_profile),
                             original_profile_sha256=hashlib.sha256(prior_path.read_bytes()).hexdigest(),
