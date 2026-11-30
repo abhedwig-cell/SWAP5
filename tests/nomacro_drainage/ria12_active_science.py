@@ -1,11 +1,13 @@
 """Independent original budgets, exact cold state and active-RIA native payload."""
-import hashlib,io,json,re,zipfile
+import hashlib,io,json,re,subprocess,zipfile
+from pathlib import Path
 from decimal import Decimal,localcontext
 from historical_tspack_archive_science import ledger
 from original_output_files import compare
 from ria12_active_native_layout import CODECS,layout,summary
 
 SHA=lambda b:hashlib.sha256(b).hexdigest()
+R=Path(__file__).resolve().parents[2]
 
 
 def observe(profile,compiled,inputs):
@@ -50,4 +52,4 @@ def observe(profile,compiled,inputs):
             assert actual['parameter_bits']==native_parameters and actual['fixed_cache']==fixed_cache
         output=compare(profile/'trajectory/original',profile/f'own-{low}/original',meta['identity']['original_output'],low,high,starts[0]);assert output
         cold.append(dict(first=low,last=high,budgets=control,all_physical_fields_exact=True,complete_native_exact=native,active_native_layout=summary(actual),original_user_output_exact=output))
-    return rows,dict(status='ACTUAL_ACTIVE_RIA_FULL35_INDEPENDENT_BUDGET_COLD_NATIVE_PASS_NOT_ADMITTED',case=q['case'],optimization=q['optimization'],actual_trajectory_observer=q['actual_source'],actual_binary_producer=q['actual_binary_producer_source'],actual_raw_profile_sha256=SHA((profile/'RESULT.json').read_bytes()),budgets=budgets,full_period_water_residual_cm_measured=str(total),NoHeat_original_full_period_water_limit_cm='1e-10' if item['heat']==0 else None,new_thermal_global_water_limit_invented=False,cold=cold,original_input_inventory=meta['inputs'],native_codec=codec.decode(),runtime_canonical_admission=False)
+    return rows,dict(status='ACTUAL_ACTIVE_RIA_FULL35_INDEPENDENT_BUDGET_COLD_NATIVE_PASS_NOT_ADMITTED',case=q['case'],optimization=q['optimization'],actual_science_observer=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),actual_science_controller_sha256=SHA(Path(__file__).read_bytes()),actual_trajectory_observer=q['actual_source'],actual_binary_producer=q['actual_binary_producer_source'],actual_raw_profile_sha256=SHA((profile/'RESULT.json').read_bytes()),budgets=budgets,full_period_water_residual_cm_measured=str(total),NoHeat_original_full_period_water_limit_cm='1e-10' if item['heat']==0 else None,new_thermal_global_water_limit_invented=False,cold=cold,original_input_inventory=meta['inputs'],native_codec=codec.decode(),runtime_canonical_admission=False)
