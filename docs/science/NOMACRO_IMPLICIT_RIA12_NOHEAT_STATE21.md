@@ -39,3 +39,13 @@ and original full periods were unchanged. Wider NoHeat qualification remains
 pending. Actual parent merge ac6721b1c9b1303e2e7643352400415ff8489cc6 passes clean
 PUBLIC and ordinary Python publication; final canonical preservation CI remains
 pending.
+
+The first broader CDE bottom5 O0/O2 contexts compiled successfully, then the
+read-only complete HeadCalc guard rejected the wrong parent category before
+model days. Both complete actual postimages, after the literal bottom5 receipt
+inverse, equal existing B96 water SHA256
+1ba937ea6db926f0a91d985c9e9db386ae8322e3ed253b81ff6bf82566c73150.
+The selector now binds the new daily NoHeat RIA CDE domain to that whole water
+parent. No hash constant or numeric provider changed. The earlier three complete
+periods retain their true producers and are reused only after the exact sole
+read-only guard addition is independently inverted; no old BUILD is rewritten.

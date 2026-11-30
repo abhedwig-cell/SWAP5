@@ -52,6 +52,10 @@ def validate(bundle, project, identity):
             if identity['original_output'].get('cde_interval_output') is not True:
                 raise ValueError('Foreign actual ordinary CDE interval source form')
             form='water'
+    # NoHeat daily RIA CDE carries private output state with the water trial.
+    from implicit_ria12_noheat_state import selected as noheat_ria12_selected
+    if project.solute and noheat_ria12_selected(project) is not None:
+        form='water'
     source = (Path(bundle)/'headcalc.f90').read_bytes().replace(b'\r\n', b'\n')
     from implicit_closed_desaturation import restore as restore_desaturation
     source=restore_desaturation(source.decode('cp1252')).encode('cp1252')
