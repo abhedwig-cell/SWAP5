@@ -8,32 +8,62 @@ module hybrid_implicit_tabular_output_domain
   use variables,only:swkimpl,swkmean,swbotb
   implicit none
   private
-  public::hybrid_tabular_output_checkpoint
+  public::hybrid_tabular_output_checkpoint,hybrid_tabular_output_capture_inputs
+  type::table_input
+    real(8),allocatable::columns(:,:)
+  end type
+  type(table_input),allocatable,save::input_tables(:)
+  integer,save::input_header(10)
 contains
-  subroutine hybrid_tabular_output_checkpoint(unit,restoring)
-    integer,intent(in)::unit
-    logical,intent(in)::restoring
-    integer::expected(10),header(10),witness(10),node,n,file_n,mirror_n,ios
-    real(8)::values(3,matab),mirror(3,matab)
+  subroutine hybrid_tabular_output_capture_inputs()
+    integer::node,n,expected(10)
     if(numnod<1.or.numnod>macp.or.swmacro/=0.or.swsolu/=1.or.swhyst/=0.or. &
        swdra/=1.or.swsophy/=1.or.swkimpl/=1.or.swkmean<1.or.swkmean>6.or.swbotb/=6) &
       error stop 'Foreign original implicit tabular output domain'
     if(.not.allocated(numtab).or..not.allocated(sptab)) &
       error stop 'Uninitialized original tabular input witness'
     expected=[1,numnod,swmacro,swsolu,swhyst,swdra,swsophy,swkimpl,swkmean,swbotb]
+    ! Capture initialized immutable inputs before ANY native restore. The cache
+    ! is never deserialized and cannot acquire foreign checkpoint parameters.
+    if(.not.allocated(input_tables))then
+      allocate(input_tables(numnod))
+      input_header=expected
+      do node=1,numnod
+        n=numtab(node)
+        if(n<1.or.n>matab)error stop 'Invalid initialized original table shape'
+        if(.not.all(ieee_is_finite(sptab(1:3,node,1:n)))) &
+          error stop 'Nonfinite initialized original tabular inputs'
+        allocate(input_tables(node)%columns(3,n))
+        input_tables(node)%columns=sptab(1:3,node,1:n)
+      end do
+    end if
+    if(any(expected/=input_header))error stop 'Changed initialized original tabular domain'
+    do node=1,numnod
+      n=size(input_tables(node)%columns,2)
+      if(numtab(node)/=n)error stop 'Changed initialized original table shape'
+      if(any(transfer(sptab(1:3,node,1:n),[0_int64],3*n)/= &
+             transfer(input_tables(node)%columns,[0_int64],3*n))) &
+        error stop 'Changed initialized original tabular inputs'
+    end do
+  end subroutine
+
+  subroutine hybrid_tabular_output_checkpoint(unit,restoring)
+    integer,intent(in)::unit
+    logical,intent(in)::restoring
+    integer::header(10),witness(10),node,n,file_n,mirror_n,ios
+    real(8)::values(3,matab),mirror(3,matab)
+    if(.not.allocated(input_tables))error stop 'Uncaptured original tabular inputs'
+    call hybrid_tabular_output_capture_inputs()
     if(restoring)then
       read(unit,iostat=ios)header,witness
       if(ios/=0)error stop 'Incomplete original tabular output domain'
-      if(any(header/=witness).or.any(header/=expected)) &
+      if(any(header/=witness).or.any(header/=input_header)) &
         error stop 'Foreign original tabular output domain witness'
     else
-      write(unit)expected,expected
+      write(unit)input_header,input_header
     end if
     do node=1,numnod
-      n=numtab(node)
-      if(n<1.or.n>matab)error stop 'Invalid initialized original table shape'
-      if(.not.all(ieee_is_finite(sptab(1:3,node,1:n)))) &
-        error stop 'Nonfinite initialized original tabular inputs'
+      n=size(input_tables(node)%columns,2)
       ! Witness only the defined original transformed input columns. Never
       ! serialize unused sigma tails or restore input values into model state.
       if(restoring)then
@@ -48,11 +78,11 @@ contains
         if(any(transfer(values(:,1:n),[0_int64],3*n)/= &
                transfer(mirror(:,1:n),[0_int64],3*n)).or. &
            any(transfer(values(:,1:n),[0_int64],3*n)/= &
-               transfer(sptab(1:3,node,1:n),[0_int64],3*n))) &
+               transfer(input_tables(node)%columns,[0_int64],3*n))) &
           error stop 'Foreign original table input witness'
       else
         write(unit)n,n
-        write(unit)sptab(1:3,node,1:n),sptab(1:3,node,1:n)
+        write(unit)input_tables(node)%columns,input_tables(node)%columns
       end if
     end do
   end subroutine

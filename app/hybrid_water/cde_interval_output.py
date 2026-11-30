@@ -116,6 +116,7 @@ def metadata(project):
     if selected.get('implicit_tabular_calendar'):
         result.update(implicit_tabular_domain_source_sha256=sha(folder/'implicit_tabular_output_domain.f90'),
                       implicit_tabular_input_witness_version=1,
+                      implicit_tabular_input_capture='initialized immutable active columns captured before any native read; cache never deserialized',
                       implicit_tabular_input_witness='duplicated domain/counts and bit-exact active original transformed input columns; read-only, never restored',
                       new_physical_state=False)
     if selected.get('groundwater_cde_interval'):
@@ -173,7 +174,10 @@ def render_macro(original,project,selected):
     if selected.get('implicit_tabular_calendar'):
         anchor='      use hybrid_original_cde_output_state,only:hybrid_cde_output_checkpoint'
         assert source.count(anchor)==1
-        source=source.replace(anchor,anchor+'\n      use hybrid_implicit_tabular_output_domain,only:hybrid_tabular_output_checkpoint',1)
+        source=source.replace(anchor,anchor+'\n      use hybrid_implicit_tabular_output_domain,only:hybrid_tabular_output_checkpoint, &\n        hybrid_tabular_output_capture_inputs',1)
+        anchor="      if (swmacro/=0) error stop 'Nonmacro checkpoint requires absent macropores'"
+        assert source.count(anchor)==1
+        source=source.replace(anchor,'      call hybrid_tabular_output_capture_inputs()\n'+anchor,1)
         for restoring in ('.true.','.false.'):
             anchor=f'        call hybrid_cde_output_checkpoint(unit,{restoring})';assert source.count(anchor)==1
             source=source.replace(anchor,anchor+f'\n        call hybrid_tabular_output_checkpoint(unit,{restoring})',1)
