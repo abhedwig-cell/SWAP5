@@ -92,13 +92,24 @@ def transactions():
         store=Archive(data_source(),'HISTORICAL_TABULAR_IMPLICIT_STATE19_TRANSACTION_RAW_V1',stack)
         assert store.record['sha256']=='266b864f379b503a18124f2e7ca5d2cfbbecd8f753ee0072b56e6268ee2cf84e'
         primary=Archive(data_source(),'HISTORICAL_TABULAR_IMPLICIT_STATE19_WINDOWS_RAW_V1',stack)
+        captured=Archive(data_source(),'HISTORICAL_TSPACK_STATE18_ACTUAL_SOURCE_BYTES_V1',stack)
+        assert captured.record['sha256']=='d53b78374ec7daf3182e29e5a72dcd2ab987284e791e66ae491c10bbb4a052fa'
+        controller='tests/nomacro_scheduled_subsurface/cde_clock_controls.py'
+        original_controller=captured.get(controller)
+        controller_blob=captured.names[controller]['git_blob']
+        assert git('rev-parse','HEAD:'+controller).decode().strip()==controller_blob
+        controller_identity=controller_payload_identity(original_controller,controller_blob,
+            git('show','HEAD:'+controller),(R/controller).read_bytes())
         for member in store.names:store.get(member)
         reports=[]
         for opt in ('O0','O2'):
             q=json.loads(store.get(opt+'/RESULT.json'))
             assert q['status']=='ACTUAL_IMPLICIT_TABULAR_CDE_DISCARD_REPLAY_ACCEPT_AND_RECOVERY_PASS'
             assert all(value is True for value in q['transactions'].values()) and q['compiler_executions']==q['full_periods_replayed']==0
-            assert q['literal_controller_sha256']==SHA((R/'tests/nomacro_scheduled_subsurface/cde_clock_controls.py').read_bytes())
+            # The Windows producer's raw bytes stay bound to the actual retained
+            # Windows snapshot. Current Git and checkout EOL identities are
+            # checked separately; source() also enforces actual Git EOL policy.
+            assert q['literal_controller_sha256']==controller_identity['original_raw_sha256']
             rows=[json.loads(line) for line in primary.get('observations/implicit-tabular19-full-soil-tables-'+opt+'-v2/trajectory/daily.jsonl').splitlines()]
             bundle='closure19-implicit-table-CDE-O0-v4' if opt=='O0' else 'closure19-implicit-table-CDE-O2-v1'
             meta=json.loads(primary.get('compiled/'+bundle+'/bundle/BUILD.json'))
@@ -122,7 +133,20 @@ def transactions():
             assert all(value['macro.bin'][:8]==b'S5TIC001' for value in payloads)
             reports.append(dict(optimization=opt,discard_and_replay_complete_native_exact=True,published_accept_complete_native_exact=True,
                                 recovered_following_day_exact_to_original_full_ledger=True,actual_binary_producer=q['actual_binary_producer']))
-        return dict(actual_active_CDE_transaction_contexts=2,reports=reports,compiler_executions=0,full_periods_replayed=0)
+        return dict(actual_active_CDE_transaction_contexts=2,reports=reports,
+                    original_and_current_controller_identity=controller_identity,
+                    compiler_executions=0,full_periods_replayed=0)
+
+
+def controller_payload_identity(original,declared_blob,current_git,current_working):
+    """Keep actual original bytes distinct from declared Git text conversions."""
+    blob=lambda raw:hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+    assert blob(current_git)==declared_blob
+    assert original in (current_git,current_git.replace(b'\n',b'\r\n'))
+    assert current_working in (current_git,current_git.replace(b'\n',b'\r\n'))
+    return dict(original_raw_sha256=SHA(original),current_git_blob=declared_blob,
+                current_Git_bytes_sha256=SHA(current_git),current_working_sha256=SHA(current_working),
+                original_raw_bytes_normalized_or_relabelled=False)
 
 
 def guard_previous_source():
