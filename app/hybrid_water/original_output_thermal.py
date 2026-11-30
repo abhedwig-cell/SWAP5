@@ -29,6 +29,8 @@ def selection(project):
     if mode not in (0,1,2) or frost not in (0,1) or drain not in (0,1):raise ValueError('Invalid original thermal output process domain')
     from frost_drainage_composition import enabled as effective_frost_drainage
     event=project.time_step_policy=='original-adaptive-event-closure-v1' and frost==1 and drain==1 and (not project.solute or effective_frost_drainage(project))
+    from ria12_event_closure import enabled as ria12_event_enabled
+    event=event or ria12_event_enabled(project)
     if project.time_step_policy!='original-adaptive-day-seed-v1' and not event:raise ValueError('Original thermal output requires its admitted day/event policy')
     flags=re.findall(r'(?mi)^[ \t]*FLPRINTDT[ \t]*=[ \t]*([^!\r\n]+)',text)
     if len(flags)>1:raise ValueError('Ambiguous original hysteresis output FLPRINTDT')

@@ -1,0 +1,49 @@
+{
+  "status": "TWO_DEFAULT_THERMAL_MEAN6_SNOW_CDE_DAY7_REFUSALS_AND_DAY_EVENT_CLOSURE_DISCRIMINATOR",
+  "records": [
+    {
+      "optimization": "O0",
+      "actual_binary_producer": "ba393f85a8f49306400bc659acb732907db7ecae",
+      "actual_BUILD_sha256": "70b33bc999f4fbfc3746808508f94a7bc6dddd010226dfc82e67f1109392f6df",
+      "actual_raw_ledger_sha256": "d7a8e0f8257461e5e467793918b7524aacf7fc5731460f214e13ee68a2302ff5",
+      "actual_timecontrol_raw_sha256": "76d6b1fc41e46ba8ccf451015f8a4594f441fa8665eba99bff3448136695f577",
+      "accepted_days": 6,
+      "refused_day": 7,
+      "independent_water_residual_cm": "2.672738066E-9",
+      "integrated_step_guard_residual_cm": "2.688821387764051E-16",
+      "inferred_covered_day_fraction_from_original_rain": "0.99999999237393783",
+      "original_rain_rate_cm_day": "0.2",
+      "original_day_snow_stock_delta_cm": "-0.3504734752533125",
+      "predicted_unintegrated_snow_delta_cm": "2.672732511217717623438125E-9",
+      "difference_from_independent_receipt_cm": "5.554782282376561875E-15",
+      "inference_not_instrumented_timestep_sum": true,
+      "original_dynamic_event_test": "dt > dtevent",
+      "candidate_existing_explicit_policy": "original-adaptive-event-closure-v1",
+      "candidate_policy_not_yet_admitted_for_RIA": true
+    },
+    {
+      "optimization": "O2",
+      "actual_binary_producer": "ba393f85a8f49306400bc659acb732907db7ecae",
+      "actual_BUILD_sha256": "507aee81e62b8743671553831dd47260d5a263efd4ed6305ed61b27a720953cc",
+      "actual_raw_ledger_sha256": "d7a8e0f8257461e5e467793918b7524aacf7fc5731460f214e13ee68a2302ff5",
+      "actual_timecontrol_raw_sha256": "76d6b1fc41e46ba8ccf451015f8a4594f441fa8665eba99bff3448136695f577",
+      "accepted_days": 6,
+      "refused_day": 7,
+      "independent_water_residual_cm": "2.672738066E-9",
+      "integrated_step_guard_residual_cm": "2.688821387764051E-16",
+      "inferred_covered_day_fraction_from_original_rain": "0.99999999237393783",
+      "original_rain_rate_cm_day": "0.2",
+      "original_day_snow_stock_delta_cm": "-0.3504734752533125",
+      "predicted_unintegrated_snow_delta_cm": "2.672732511217717623438125E-9",
+      "difference_from_independent_receipt_cm": "5.554782282376561875E-15",
+      "inference_not_instrumented_timestep_sum": true,
+      "original_dynamic_event_test": "dt > dtevent",
+      "candidate_existing_explicit_policy": "original-adaptive-event-closure-v1",
+      "candidate_policy_not_yet_admitted_for_RIA": true
+    }
+  ],
+  "interpretation": "Independent deficit agrees with omitted fraction of the once-daily native Snow storage change; actual timestep sum requires targeted observation. Existing corrected TimeControl policy is currently frontend-bounded to Frost, so it is not silently selected.",
+  "water_limit_relaxed": false,
+  "default_failure_relabelled": false,
+  "model_or_compiler_executions": 0
+}

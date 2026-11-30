@@ -13,14 +13,15 @@ def main():
     for name in ['input','reference-work','build-root','output']:p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--optimization',choices=['O0','O2'],required=True)
     p.add_argument('--days',type=int,choices=[2,35],default=2)
+    p.add_argument('--time-step-policy',choices=['original-adaptive-day-seed-v1','original-adaptive-event-closure-v1'],default='original-adaptive-day-seed-v1')
     p.add_argument('--reuse-build-from-profile',type=Path);a=p.parse_args()
     git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
     head=git('rev-parse','HEAD').decode().strip()
     assert not git('status','--porcelain=v1','--untracked-files=all','--','app','src','tools','tests','reference')
-    project=m.e.load(a.input,original_output=True,time_step_policy='original-adaptive-day-seed-v1')
+    project=m.e.load(a.input,original_output=True,time_step_policy=a.time_step_policy)
     item=selected(project);assert item and item['models']==[12,12]
     a.output.mkdir();bundle=a.build_root/'bundle'
-    q=dict(status='RUNNING_ACTUAL_IMPLICIT_RIA12_COMPOSITION_NOT_QUALIFIED',actual_source=head,case=a.input.name,optimization=a.optimization,days=a.days,input_root=str(a.input),input_inventory=m.e.inventory(a.input),build_root=str(bundle),selected=item,canonical_admission=False)
+    q=dict(status='RUNNING_ACTUAL_IMPLICIT_RIA12_COMPOSITION_NOT_QUALIFIED',actual_source=head,case=a.input.name,optimization=a.optimization,days=a.days,input_root=str(a.input),input_inventory=m.e.inventory(a.input),build_root=str(bundle),selected=item,time_step_policy=project.time_step_policy,canonical_admission=False)
     save=lambda:(a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n')
     started=time.perf_counter();save()
     try:

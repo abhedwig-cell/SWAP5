@@ -59,6 +59,8 @@ def validate(bundle, project, identity):
     source = (Path(bundle)/'headcalc.f90').read_bytes().replace(b'\r\n', b'\n')
     from implicit_closed_desaturation import restore as restore_desaturation
     source=restore_desaturation(source.decode('cp1252')).encode('cp1252')
+    from ria12_event_closure import head_parent as ria12_event_head_parent
+    source=ria12_event_head_parent(source,project)
     from ria12_water_polish import POLICY as RIA_PRECISION,require_project as ria_precision_project
     if project.water_polish_policy==RIA_PRECISION:
         selected_precision=ria_precision_project(project)

@@ -1,0 +1,29 @@
+{
+  "status": "THREE_MEAN_FAMILY_RAW_ARCHIVES_ACTUAL_GIT_PART_AND_WHOLE_BYTES_VERIFIED",
+  "actual_retained_source": "6e6db80ef4cae48b14ae61ac197173bed7e62705",
+  "archives": [
+    {
+      "archive": "IMPLICIT_RIA12_MEANS22_NOHEAT_WINDOWS_RAW_V1.zip",
+      "bytes": 386307166,
+      "sha256": "69df2ead535b0390727f4555bb4785ee7751f7d79e80e9adce3991a07467ae58",
+      "parts": 6,
+      "actual_Git_bytes_read_back": true
+    },
+    {
+      "archive": "IMPLICIT_RIA12_MEANS22_PARENT_SOURCE_PRESERVATION_RAW_V1.zip",
+      "bytes": 28628209,
+      "sha256": "a14e4f07a12c2ef70b85029849f194f5ffdb8087f1da62fcf5eb3cb48379021d",
+      "parts": 1,
+      "actual_Git_bytes_read_back": true
+    },
+    {
+      "archive": "IMPLICIT_RIA12_MEANS22_THERMAL_WINDOWS_RAW_V1.zip",
+      "bytes": 193670770,
+      "sha256": "7c24908a3503d9d54b68a90a17c71b6c25f2413e2ee03dadf00c3754ac779f89",
+      "parts": 3,
+      "actual_Git_bytes_read_back": true
+    }
+  ],
+  "default_day7_failures_preserved": true,
+  "model_or_compiler_executions": 0
+}
