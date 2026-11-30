@@ -14,7 +14,7 @@ def controls(profile,reference,out):
   project=m.e.load(q['input_root'],original_output=True,time_step_policy='original-adaptive-day-seed-v1');build=Path(q['build_root']);meta,inputs=m.validate_bundle(build,reference,project)
   source=profile/'trajectory/accepted-column-1-day-15.zip';original_digest=SHA(source.read_bytes())
   with zipfile.ZipFile(source) as z:raw=z.read('macro.bin')
-  header=struct.pack('<14i',1,project.nodes,2,int(project.solute),6,1,1,2,q['selected']['snow'],16,1,1,12,12)
+  header=struct.pack('<14i',1,project.nodes,2,int(project.solute),6,1,1,2,q['selected']['snow'],16,1,q['selected']['mean'],12,12)
   assert raw.endswith(header*2) and raw.count(header*2)==1
   flags=len(raw)-len(header)*2;parameters=flags-704;mirror=parameters+352
   assert parameters>8 and raw[parameters:mirror]==raw[mirror:flags]

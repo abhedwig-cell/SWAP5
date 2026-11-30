@@ -28,7 +28,11 @@ precision configurations with the mean1-only gate. Original preimage observation
 all40 raw inputs, original source bodies and compiler reader sites are preserved
 in IMPLICIT_RIA12_MEANS22_INPUTS_AND_ORIGINAL_READER_RAW_V1, SHA256
 55f1f4c7f6f3884c3f320e54a0587273cd40c0f3f86617cb52c01dbf817d33ee.
-No new mean2..6 model period has yet run. The batch is NOT_QUALIFIED.
+Eighty Windows NoHeat original35 contexts now pass, with240 exact cold windows,
+1600 zero-day native refusals and80 public transactions. All40 O0/O2 raw daily
+ledgers and eleven complete native snapshot pairs per case are byte-exact. The
+actual producer is f30df293a4e20a8ddbb358a5517b28011048b373. Portable and final
+current-source admission remain pending.
 
 The selected full batch requires both optimizations on Windows and Ubuntu:
 40 complete35 applications per optimization, each with3 exact cold windows,
@@ -40,8 +44,8 @@ actual source/flags/SDK preservation; their original producers and BUILD records
 remain unchanged. Scientific limits stay1e-10 cm water and1e-10 mg/cm2 CDE.
 
 The actual NoHeat parent merge passes clean current PUBLIC and ordinary Python
-publication. Its canonical CI is pending, so no final parent admission receipt
-is claimed yet. The complete migration remains PARTIAL / NOT_QUALIFIED, global
+publication. All four canonical workflows passed; its exact admission receipt and original
+logs are retained with source8e771edb952a0212a8c40a792a6a65b251bdfea4. The complete migration remains PARTIAL / NOT_QUALIFIED, global
 family/gap counts UNKNOWN and fixed named RC3 unchanged. The source inventory
 additionally excludes44 original macro-only reader sites at SWMACRO0, using the
 sole guarded read_macropore call and all original code references; other valid
@@ -55,3 +59,15 @@ or preservation command changed. The workflow additionally qualifies itself on
 PRs changing that exact file. This avoids repeatedly downloading all historical
 proof archives for unrelated preservation checks; real required Git blobs remain
 available through Git. Its new execution remains pending qualification.
+
+The shared five-mean block also qualifies the existing numerical heat/Snow
+liquid owner: water/CDE with optional Snow at primary bottom6/drainage1,
+SWHEA1/SWCALT2 and inactive constitutive HeatOn/VaporCond. Twenty inputs change
+one SWKMEAN selector byte from accepted implicit parent inputs. The original
+dates and other bytes remain exact. Existing native input capture already binds
+means1..6; the observer now checks the actual selected mean explicitly.
+Original thermal daily water and daily/cumulative CDE criteria are preserved.
+Its full-period water integral is measured without inventing a new threshold or
+claiming the old thermal contract had the stricter NoHeat period criterion.
+Sixtyfour complete parent/current generated programs, flags and original SDK
+closures are byte-exact at genuine Git checkouts; no old model period was replayed.
