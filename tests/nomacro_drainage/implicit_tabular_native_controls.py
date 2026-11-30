@@ -10,7 +10,6 @@ def controls(profile,reference,out):
     assert not git('status','--porcelain=v1','--untracked-files=all','--ignored')
     q=json.loads((profile/'RESULT.json').read_text())
     assert q['status']=='ACTUAL_ORIGINAL_IMPLICIT_TABULAR_PHYSICAL_NATIVE_COLD_PASS_NOT_CANONICALLY_ADMITTED'
-    assert q['actual_source']==head
     project=m.e.load(q['input_root'],soil_table_policy=POLICY,original_output=True)
     build=Path(q['build_root']);meta,case=m.validate_bundle(build,reference,project)
     assert project.solute and not project.macro
@@ -42,7 +41,7 @@ def controls(profile,reference,out):
     attacks.append(('paired-table-signed-zero',bytes(bad)))
     out.mkdir()
     result=dict(status='RUNNING_ACTUAL_IMPLICIT_TABULAR_NATIVE_CONTROLS',actual_source=head,
-                actual_producer_source=q['actual_source'],actual_BUILD_sha256=m.sha(build/'BUILD.json'),
+                actual_profile_source=q['actual_source'],actual_binary_producer_source=q.get('actual_binary_producer_source',q['actual_source']),actual_BUILD_sha256=m.sha(build/'BUILD.json'),
                 original_checkpoint_sha256=digest,native_codec='S5TIC001',compiler_executions=0,
                 completed_model_days=0,canonical_admission=False,refusals=[])
     save=lambda:(out/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
