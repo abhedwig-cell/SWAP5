@@ -129,3 +129,17 @@ All120 Windows contexts are now scientifically observed:80 NoHeat plus
 selects60 original applications per optimization and explicitly requests
 event closure only for cde-snow1-mean6. All current public, negative-control
 and actual canonical admission requirements remain pending.
+
+
+## Combined portable qualification and current admission
+
+
+This batch removes the mean1-only precision composition guard and extends the existing explicit event closure to the bounded implicit all12 numerical heat/Snow/CDE domain. Original equations, native layouts and existing family-specific water/CDE limits remain unchanged. No automatic fallback is selected.
+
+Actual Windows producers are f30df293a4e20a8ddbb358a5517b28011048b373 (80 NoHeat contexts), ba393f85a8f49306400bc659acb732907db7ecae (38 accepted default thermal contexts and two original day7 refusals), and 793ef14415ffbb7d9ff9bed6a148702c0d14ec33 (two separately selected event-policy contexts). Ubuntu producer d2ff5f7e30ee40ef58ee0eeed99a4665ede0fc3d runs the combined 120-context matrix once. All four platform/optimization contexts retain original inputs, source, SDK, executable, logs, native and transaction evidence.
+
+The new bounded cohort is 240 full35 contexts, 8400 primary days, 720 exact cold windows, 240 native own positives, 4800 zero-model-day native refusals and 240 public transactions. All 120 within-platform O0/O2 pairs have exact raw ledgers and eleven native payload pairs. Windows default Snow/CDE mean6 day7 failures remain failures; their omitted-event-fraction diagnosis and separately qualified explicit event closure are retained. The four earlier build preflight refusals retain original identities. No old BUILD identity is rebound.
+
+The actual M21 parent receipt admits 1164 contexts and 3432 cold windows. Sixty-four complete actual old/current source/flags/SDK closures are identical; no unchanged old model period is replayed. The provisional composed cohort is 1404 contexts and 4152 cold windows, pending actual current PUBLIC, ordinary Python publication, genuine negative controls and canonical integration admission.
+
+The complete migration remains PARTIAL / NOT_QUALIFIED. Global family and gap counts remain UNKNOWN. Fixed named RC3 profiles are unchanged. Original implicit mean7 is excluded by the historical reader. Mixed RIA columns, active HeatOn/Vapor, coefficient-table input/derivative questions, tillage/reconsolidation input and the remaining historical dependency inventory remain separate open questions. Next is original RIA12 HeatOn/Vapor constitutive and native-state composition after this batch's actual canonical admission.
