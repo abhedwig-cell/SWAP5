@@ -17,7 +17,7 @@ SHA=lambda b:hashlib.sha256(b).hexdigest()
 def transform(raw,values):
     result=raw;edits=[]
     for key,value in values:
-        rows=list(re.finditer(rb'(?mi)^[ \t]*'+key.encode()+rb'[ \t]*=[ \t]*(\S+)',result))
+        rows=list(re.finditer(rb'(?mi)^[ \t]*'+key.encode()+rb'[ \t]*=[ \t]*([^\s!]+)',result))
         if len(rows)!=1:raise ValueError('Missing/ambiguous original selector '+key)
         m=rows[0];before=m[1];after=value.encode()
         if key in ('HeatOn','VaporCond'):
