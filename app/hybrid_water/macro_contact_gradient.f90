@@ -24,7 +24,7 @@ end if
 ! Preserve the original ABSORPTION exclusion in the perched matrix region.
 call macro_effective_flow_zone(2,flow_top,flow_bottom,flow_level,flow_kind,flow_valid)
 if(flow_valid/=1d0)return
-if(cell>=flow_top.and.cell<=flow_bottom)then
+if(cell>=flow_top.and.cell<=flow_bottom.and.flow_kind/=2)then
  if(pu==0d0)valid=1d0
  return
 end if

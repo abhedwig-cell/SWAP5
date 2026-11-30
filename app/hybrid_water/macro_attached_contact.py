@@ -21,6 +21,11 @@ def render_rate(source):
       select case (itask)''')
  assert absorb.count('ic > ICpBtPerZon .OR. ic < ICpTpPerZon')==2
  absorb=absorb.replace('ic > ICpBtPerZon .OR. ic < ICpTpPerZon','ic > flow_bottom .OR. ic < flow_top')
+ # BLOCK43: SATFLOW coverage of an attached block is not an independent
+ # perched-zone absorption mask. Its negative-centred cells have no saturated
+ # exchange and retain the original ordinary unsaturated law.
+ absorb=absorb.replace('if (ic > flow_bottom .OR. ic < flow_top) then',
+     'if (ic > flow_bottom .OR. ic < flow_top .OR. (flow_kind==2.and.h(ic)<0d0)) then')
  return body+absorb+tail[end:]
 
 def render_top(source):
