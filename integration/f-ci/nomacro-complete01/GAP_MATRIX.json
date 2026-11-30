@@ -3923,14 +3923,24 @@
     ]
   },
   "historical_tspack_state18": {
-    "classification": "LEGACY_DEFECT_WITH_CORRECTED_FUNCTIONAL_RECOVERY_NOT_CANONICALLY_ADMITTED",
+    "classification": "ADMITTED_BOUNDED_CORRECTED_ORIGINAL_TSPACK",
     "policy": "original-tspack-optional-and-workspace-corrected-v1",
-    "authority": "HISTORICAL_TSPACK_STATE18_WINDOWS_INDEPENDENT_V2.json",
+    "authority": "HISTORICAL_TSPACK_STATE18_MERGE_RECEIPT_V1.json",
     "portable_authority": "HISTORICAL_TSPACK_STATE18_UBUNTU_INDEPENDENT_V3.json",
     "functional_contexts": 8,
     "primary_days": 8768,
     "exact_cold_windows": 32,
     "historical_family_closed": false,
-    "remaining": "Actual current public/source/raw/inherited/publication and canonical admission; tabular implicit composition unqualified; full valid configuration space incomplete."
+    "remaining": "Complete valid historical family is not closed. Implicit tabular and original monthly CDE composition are the next dependency.",
+    "canonical": "443be49a250a0c80f7a2b38220267d2ac4429cf7",
+    "PR": 1816
+  },
+  "implicit_tabular_state19": {
+    "classification": "IMPLEMENTATION_AND_CALENDAR_COMPOSITION_UNDER_QUALIFICATION",
+    "original_saturated_derivative": "LEGACY_NUMERICAL_DEFECT_REPRODUCED_O0_O2",
+    "new_derivative": "Component46points_each_O0_O2_exact",
+    "water": "Actual35day_monthly_native_three_cold_windows_PASS_not_admitted",
+    "CDE": "Original monthly calendar composition still refused; original cadence unchanged",
+    "canonical_admission": false
   }
 }

@@ -1,9 +1,9 @@
 {
   "work_unit": "SWAP5-NOMACRO-COMPLETE01",
   "baseline": "b6dc588ef283fc141cb2d6b942c29912ba6bde96",
-  "canonical": "bd9b3b2e74e93fccb8bbcc8b06822efcd740f349",
-  "branch": "codex/nomacro-closed-default-calendar14",
-  "last_commit": "ae54d7d621a07e54dd8f9fdb758585b2a2cc754d",
+  "canonical": "443be49a250a0c80f7a2b38220267d2ac4429cf7",
+  "branch": "codex/nomacro-implicit-tabular19",
+  "last_commit": "e1315ff123b6d41796ad4d92f86ff380861fa886",
   "status": "PARTIAL",
   "functional_completeness": "PARTIAL",
   "scientific_equivalence": "NOT_QUALIFIED",
@@ -38004,7 +38004,7 @@
     ]
   },
   "historical_tspack_state18": {
-    "status": "ACTUAL_CURRENT_SOURCE_OWNER_PASS_PUBLIC_ORDINARY_PUBLICATION_AND_NEGATIVES_SELECTED",
+    "status": "ACTUAL_CANONICAL1076_ADMITTED_QUALIFIED_TREE_PUBLIC_ORDINARY_PUBLICATION_ALL_REQUIRED_CI_AND_NEGATIVES_VERIFIED",
     "classification": "LEGACY_DEFECT_WITH_CORRECTED_FUNCTIONAL_RECOVERY",
     "Windows_primary_days": 4384,
     "Windows_exact_cold_windows": 16,
@@ -38013,7 +38013,7 @@
     "source_bytes": "HISTORICAL_TSPACK_STATE18_ACTUAL_SOURCE_BYTES_V1.json",
     "independent": "HISTORICAL_TSPACK_STATE18_WINDOWS_INDEPENDENT_V2.json",
     "new_policy": "original-tspack-optional-and-workspace-corrected-v1",
-    "canonical_admission": false,
+    "canonical_admission": true,
     "Ubuntu_primary_days": 4384,
     "Ubuntu_exact_cold_windows": 16,
     "Ubuntu_actual_producer": "a876490545d53709dc3c995d353436515f99f051",
@@ -38021,8 +38021,30 @@
     "original_CI_and_actual_controls": "HISTORICAL_TSPACK_STATE18_ORIGINAL_CI_AND_CONTROLS_RAW_V1.json",
     "source_inverse": "HISTORICAL_TSPACK_STATE18_SOURCE_INVERSE_V2.json",
     "current_source_owner": "tests/nomacro_drainage/historical_tspack_verify.py",
-    "remaining": "Freeze and validate actual current PUBLIC/ordinary publication plus source/raw/inherited/publication controls, required CI and actual canonical postimage. Then qualify original tabular implicit derivative and complete the historical source dependency inventory.",
+    "remaining": "Historical family remains open; next genuine original implicit tabular derivative and monthly CDE composition is under development.",
     "actual_current_owner": "86fee3d94391fe2ed6f116e9b8824766ec42f384",
-    "actual_current_owner_result": "HISTORICAL_TSPACK_STATE18_CURRENT_OWNER_V2.stdout (protected evidence; canonical admission remains false)"
+    "actual_current_owner_result": "HISTORICAL_TSPACK_STATE18_CURRENT_OWNER_V2.stdout (protected evidence; canonical admission remains false)",
+    "actual_merge": "443be49a250a0c80f7a2b38220267d2ac4429cf7",
+    "PR": 1816,
+    "admission_receipt": "HISTORICAL_TSPACK_STATE18_MERGE_RECEIPT_V1.json",
+    "admission_archive_sha256": "9a038d886351bb4d8ed63bed34a2e2bd4d9bc1e0106b7219ee5e18cec000f8e5"
+  },
+  "implicit_tabular_state19": {
+    "status": "IMPLEMENTED_EXACT_DERIVATIVE_AND_STRICT_BINDING_WATER_35DAY_MONTHLY_NATIVE_COLD_PASS_CDE_MONTHLY_COMPOSITION_OPEN",
+    "actual_source": "e1315ff123b6d41796ad4d92f86ff380861fa886",
+    "original_component": "HISTORICAL_TABULAR_IMPLICIT_STATE19_ORIGINAL_COMPONENT_RAW_V1.json",
+    "corrected_component": "HISTORICAL_TABULAR_IMPLICIT_STATE19_CORRECTED_COMPONENT_RAW_V1.json",
+    "interior_component": "HISTORICAL_TABULAR_IMPLICIT_STATE19_INTERIOR_COMPONENT_RAW_V1.json",
+    "component_points_per_optimization": 46,
+    "component_O0_O2_stdout_exact": true,
+    "component_maximum_relative_error": "9.11793327749761083e-10",
+    "water_smoke_days": 35,
+    "water_smoke_own_cold_windows": 3,
+    "water_smoke_actual_output": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\implicit-tabular19-smoke-water-soil-tables-O0-v3\\RESULT.json",
+    "CDE_monthly_status": "MISSING_CALENDAR_AND_NATIVE_COMPOSITION_NOT_INPUT_NORMALIZATION",
+    "physical_inputs": "Exact prior accepted tables/forcing/decks with SWKIMPL0 to1 only; one byte per deck. Original monthly schedule retained.",
+    "canonical_admission": false,
+    "whole_historical_completion": "PARTIAL",
+    "whole_scientific_equivalence": "NOT_QUALIFIED"
   }
 }
