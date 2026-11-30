@@ -28,6 +28,7 @@ files['swap_error.f90']=fragment[0];files['original_swapoutput.f90']=output
 for name,value in files.items():(build/name).write_bytes(value);(proof/name).write_bytes(value)
 for path in [patch,patch.with_name('manifest.json'),Path(__file__)]:shutil.copyfile(path,proof/path.name)
 providers=[objects/'variables.o',objects/'description.o',tt/'libttutil.a']
+sdk_modules={folder.name+'/'+f.name:dict(bytes=f.stat().st_size,sha256=SHA(f.read_bytes())) for folder in [objects,tt] for f in folder.glob('*.mod')}
 flags=['-'+a.optimization,'-ffree-line-length-none','-fallow-argument-mismatch','-finit-local-zero','-ffp-contract=off','-march=x86-64','-mtune=generic','-ffunction-sections','-fdata-sections','-fcheck=all']
 includes=['-J.','-I.','-I'+str(objects),'-I'+str(tt)]
 compiler=shutil.which('gfortran');assert compiler
@@ -37,6 +38,9 @@ def run(command,label):
  start=time.perf_counter();child=subprocess.run(command,cwd=build,capture_output=True,timeout=120)
  for suffix,value in [('stdout',child.stdout),('stderr',child.stderr)]:(proof/(label+'.'+suffix)).write_bytes(value)
  item=dict(command=command,returncode=child.returncode,seconds=time.perf_counter()-start,stdout_sha256=SHA(child.stdout),stderr_sha256=SHA(child.stderr));q['compiler' if command[0]==compiler else 'component'].append(item);save();child.check_returncode();return child.stdout
+q['actual_mixed_original_SDK_module_inventory']=sdk_modules
+q['original_SDK_central_archive_sha256']='0fb81e6854395c858153dd9efd33e34b5c48b79a7c9f1d964ecf909ab967271e'
+q['all_original_SDK_modules_claimed_O0']=False
 save()
 try:
  for name in ['swap_base','MOD_RIA','MOD_MvG_functions','ria12_active_native','swap_error']:run([compiler,*flags,*includes,'-c',name+'.f90','-o',name+'.o'],'compile-'+name)
@@ -44,6 +48,10 @@ try:
  run([compiler,*flags,'-Wl,--gc-sections','swap_base.o','MOD_RIA.o','swap_error.o','active_component.o',*map(str,providers),'-o','active_component.exe'],'link-active-component')
  active=run([str(build/'active_component.exe'),str(build/'actual_input.swp')],'actual-active-component')
  assert b'ACTIVE_RIA_DERIVATIVE_COMPONENT_PASS_NOT_RUNTIME_ADMITTED' in active
+ interfaces=proof/'actual-active-compiled-module-interfaces';interfaces.mkdir()
+ for path in build.glob('*.mod'):shutil.copyfile(path,interfaces/path.name)
+ q['actual_active_compilation_module_interfaces']={path.name:dict(bytes=path.stat().st_size,sha256=SHA(path.read_bytes())) for path in interfaces.iterdir()}
+ save()
  run([compiler,*flags,*includes,'-c','original_MOD_RIA.f90','-o','original_MOD_RIA.o'],'compile-original-module')
  run([compiler,*flags,*includes,'-cpp','-c','active_component.F90','-o','reference_component.o'],'compile-reference-driver')
  run([compiler,*flags,'-Wl,--gc-sections','swap_base.o','original_MOD_RIA.o','swap_error.o','reference_component.o',*map(str,providers),'-o','original_component.exe'],'link-original-reference')
