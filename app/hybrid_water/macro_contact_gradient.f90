@@ -3,7 +3,7 @@
 subroutine macro_contact_cell_gradient(d,cell,g0,g1,pu,du0,du1,native,valid)
 use MOD_grid,only:z,dz,layer
 use MOD_macropore,only:ICpTpWaSrDm,ZWaLevDm,TimAbsCumDmCp,ThtSrpRefDmCp, &
- SorpMax,SorpAlfa,PpDmCp,AwlCorFac,DiPoCp,FrMpWalWet,SwAbs,SwDarcy,ShapeFacMp,SorpFacParl,QOutMtxUnsDmCp,VlMpDyCp,SubsidCp
+ ICpTpPerZon,ICpBtPerZon,SorpMax,SorpAlfa,PpDmCp,AwlCorFac,DiPoCp,FrMpWalWet,SwAbs,SwDarcy,ShapeFacMp,SorpFacParl,QOutMtxUnsDmCp,VlMpDyCp,SubsidCp
 use MOD_swap_mp,only:GwlFlCpZo,FrArMtrx
 use MOD_MvG,only:moiscap,dhconduc
 use MOD_frost,only:rfcp
@@ -17,6 +17,11 @@ integer::lay
 logical,external::macro_geometry_frozen_cell
 du0=0d0;du1=0d0;native=0d0;valid=0d0
 if(h(cell)>=0d0)then
+ if(pu==0d0)valid=1d0
+ return
+end if
+! Preserve the original ABSORPTION exclusion in the perched matrix region.
+if(cell>=ICpTpPerZon.and.cell<=ICpBtPerZon)then
  if(pu==0d0)valid=1d0
  return
 end if

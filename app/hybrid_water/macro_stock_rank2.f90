@@ -9,20 +9,26 @@ use MOD_swap_mp,only:swmbf,IcTopMp,IDecMpRat,GwlFlCpZo
 use variables,only:h,theta,thetas,pegwl,dt,t1900,numbit
 implicit none
 integer,intent(in)::n
-real(8),intent(out)::uu(macp,madm+1),vv(macp,madm+1),bl,bd,diag_extra(macp),meta(16)
+real(8),intent(out)::uu(macp,madm+2),vv(macp,madm+2),bl,bd,diag_extra(macp),meta(16)
 logical,intent(out)::eligible
 logical,external::macro_geometry_frozen_cell
 real(8)::cm(24,madm),pot(macp,madm),pu(macp,madm),valid,den,g,g0,g1,depth,hm,delta,doo,rhoslope,cg,fr,dq,qp,latvalid,dI(macp),proof_base(macp),proof_meta(10),ct0(madm),ct1(madm),nativeU(madm),du0,du1,contact_valid,contactD1(2),upperIn(macp),dUpperIn(macp),upperValid,frIn1,upperG0,upperG1,upperBase(macp),dUpperOut(macp),upperContact(macp),lowerPS(macp),lowerPU(macp),lowerDL(macp),lowerL,lowerO,lowerF
 real(8)::ordinary_base(macp,madm),ordinary_native
+real(8)::praw(macp,madm),pgrad(macp,madm),plocal(macp,madm),pgeom(macp,madm)
+real(8)::pg,pg0,pg1,pdepth,fi
+integer::pt,pb,pupper,plower
+logical::perched
 integer::d,k,i,cell,upper,lower
-integer,save::proof_count=0,proof_unit,upper_count=0,upper_unit,lower_count=0,lower_unit
+integer,save::proof_count=0,proof_unit,upper_count=0,upper_unit,lower_count=0,lower_unit,perch_count=0,perch_unit
 uu=0d0;vv=0d0;bl=0d0;bd=0d0;diag_extra=0d0;ordinary_base=0d0;meta=0d0;eligible=.false.;meta(1)=-1
 if(n/=numnod.or.n<2.or.NumDm<3.or.swmbf/=1.or.IcTopMp/=1.or.IDecMpRat/=0.or.FrReduQ/=1d0)return
 call macro_saturated_data(cm,pot,pu,valid);meta(15)=valid;meta(1)=-2
 if(valid/=1d0)return
 cell=ICpTpSatZon;upper=cell-1
 meta(1)=-3
-if(cell<2.or.cell>n.or.ICpTpPerZon/=cell.or.ICpBtPerZon/=-1.or.pegwl<990d0)return
+if(cell<2.or.cell>n)return
+perched=ICpBtPerZon>=ICpTpPerZon.and.ICpTpPerZon>0.and.pegwl<990d0
+if(.not.perched.and.(ICpTpPerZon/=cell.or.ICpBtPerZon/=-1.or.pegwl<990d0))return
 lower=cell
 if(h(cell)<0d0)then
  upper=cell;lower=cell+1
@@ -42,7 +48,51 @@ meta(10)=cm(16,1)
 if(cm(16,1)<0d0.or.cm(16,1)>1d0)return
 if(frIn1/=1d0.and.cm(16,1)/=1d0)return
 meta(1)=-5
-if(any(QInIntSatDmCp(1:NumDm,1:n)/=0d0))return
+! SATFLOW(4) is called for the main zone only, so native dFdhMp contains
+! no QInIntSat derivative. Add that contribution exactly once here.
+praw=0d0;pgrad=0d0;plocal=0d0;pgeom=0d0
+pt=0;pb=0;pupper=0;plower=0;pg=0d0;pg0=0d0;pg1=0d0;pdepth=0d0
+if(perched)then
+ pt=ICpTpPerZon;pb=ICpBtPerZon
+ if(pt<2.or.pb<pt.or.pb>=upper)return
+ pupper=pt-1;plower=pt
+ if(h(pt)<0d0)then
+  pupper=pt;plower=pt+1
+ end if
+ if(h(pupper)>=0d0.or.h(plower)<=0d0)return
+ den=h(plower)-h(pupper)
+ pg=z(plower)+h(plower)/den*(z(pupper)-z(plower))
+ if(abs(pg-pegwl)>1d-9)return
+ pg0=(z(pupper)-z(plower))*h(plower)/den**2
+ pg1=-(z(pupper)-z(plower))*h(pupper)/den**2
+ pdepth=pg-(z(pt)-.5d0*dz(pt))
+ if(pdepth<=0d0.or.pdepth>=dz(pt))return
+ ! Perched outgoing SATFLOW is a different derivative surface: fail closed.
+ if(any(QOutMtxSatDmCp(1:NumDm,1:cell-1)/=0d0))return
+ do d=1,NumDm
+  fi=cm(8,d)
+  if(any(QInIntSatDmCp(d,1:pt-1)/=0d0).or.any(QInIntSatDmCp(d,pb+1:n)/=0d0))return
+  if(abs(dt*sum(QInIntSatDmCp(d,1:n))-fi*cm(11,d))>256d0*epsilon(1d0)*max(abs(fi*cm(11,d)),tiny(1d0)))return
+  if(fi==0d0)cycle
+  praw(1:n,d)=dt*QInIntSatDmCp(d,1:n)/fi
+  do i=pt,pb
+   if(praw(i,d)<=0d0)cycle
+   if(.not.macro_geometry_frozen_cell(i))return
+   hm=max(0d0,cm(24,d)-z(i));if(hm<1d-8)hm=0d0
+   delta=h(i)-hm
+   if(h(i)<=0d0.or.delta<=1d-8)return
+   plocal(i,d)=praw(i,d)/delta
+  end do
+  pgeom(pupper,d)=praw(pt,d)/pdepth*pg0
+  pgeom(plower,d)=praw(pt,d)/pdepth*pg1
+  pgrad(:,d)=plocal(:,d)+pgeom(:,d)
+  diag_extra=diag_extra+fi/dt*plocal(:,d)
+  vv(1:n,NumDm+2)=vv(1:n,NumDm+2)+fi/dt*pgeom(1:n,d)
+ end do
+ uu(pt,NumDm+2)=1d0
+else
+ if(any(QInIntSatDmCp(1:NumDm,1:n)/=0d0))return
+end if
 depth=g-(z(cell)-.5d0*dz(cell))
 if(depth<=0d0.or.depth>=dz(cell))return
 cg=sum(QInMtxSatDmCp(1:NumDm,cell))/depth
@@ -72,7 +122,7 @@ end if
 ! One stock normalization per bounded domain, with no duplicate contact derivative.
 do d=2,NumDm
  k=d
- if(cm(5,d)<0d0.or.abs(cm(5,d)-(cm(9,d)+cm(10,d)+cm(12,d)))>128d0*epsilon(1d0)*max(cm(5,d),tiny(1d0)).or.cm(11,d)/=0d0)return
+ if(cm(5,d)<0d0.or.abs(cm(5,d)-(cm(9,d)+cm(10,d)+cm(11,d)+cm(12,d)))>128d0*epsilon(1d0)*max(cm(5,d),tiny(1d0)))return
  if(cm(6,d)<0d0.or.dt<=0d0)return
  if(abs(sum(QInMtxSatDmCp(d,1:n))*dt-cm(12,d))>128d0*epsilon(1d0)*max(abs(cm(12,d)),tiny(1d0)))return
  if(cm(2,d)/=min(cm(4,d),cm(1,d)))return
@@ -117,6 +167,7 @@ do d=2,NumDm
   ordinary_base(i,d)=-fr*du0/dt
   diag_extra(i)=diag_extra(i)+ordinary_base(i,d)-ordinary_native
  end do
+ dI=dI+pgrad(:,d)
  vv(1:n,k)=dI(1:n)/cm(6,d)
  if(cm(17,d)/cm(21,d)<=1d-7.or.cm(6,d)<=cm(17,d))return
  do i=1,n
@@ -134,17 +185,18 @@ end do
 ! D1 upper inventory projector: incoming matrix, outgoing Darcy/contact and fixed rapid drainage.
 ! Slot1 belongs toD1; every other lower constraint has its domain slot.
 if(frIn1>0d0.and.frIn1<1d0)then
- if(cm(5,1)<=0d0.or.cm(3,1)/=cm(4,1).or.any(cm(9:11,1)/=0d0))return
+ if(cm(5,1)<=0d0.or.cm(3,1)/=cm(4,1).or.any(cm(9:10,1)/=0d0))return
  if(abs(cm(6,1)-sum(cm(13:15,1)))>128d0*epsilon(1d0)*max(cm(6,1),tiny(1d0)))return
  if(any(QOutMtxUnsDmCp(1,cell+1:n)/=0d0))return
- if(cm(5,1)/=cm(12,1).or.cm(5,1)/dt<=1d-7)return
+ if(abs(cm(5,1)-cm(12,1)-cm(11,1))>256d0*epsilon(1d0)*max(cm(5,1),tiny(1d0)))return
+ if(cm(5,1)/dt<=1d-7)return
  if(cm(7,1)<=cm(3,1)+1d-7)return
  if(abs(frIn1-(cm(3,1)-cm(1,1)+cm(6,1))/cm(5,1))>256d0*epsilon(1d0)* &
   max(1d0,abs(cm(3,1)/cm(5,1))))return
  if(.not.macro_geometry_frozen_cell(cell))return
  call macro_upper1_data(upperIn,upperValid)
  if(upperValid/=1d0)return
- if(abs(sum(upperIn(1:n))-cm(5,1))>128d0*epsilon(1d0)*max(cm(5,1),tiny(1d0)))return
+ if(abs(sum(upperIn(1:n))-cm(12,1))>128d0*epsilon(1d0)*max(cm(12,1),tiny(1d0)))return
  dUpperIn=0d0;upperBase=0d0;dUpperOut=0d0;upperContact=0d0
  do i=lower,n
   if(upperIn(i)>0d0)then
@@ -181,6 +233,10 @@ if(frIn1>0d0.and.frIn1<1d0)then
   upperBase(i)=upperBase(i)-du0/dt
   diag_extra(i)=diag_extra(i)-du0/dt-ordinary_native
  end do
+ upperIn=upperIn+praw(:,1)
+ dUpperIn=dUpperIn+pgrad(:,1)
+ upperBase=upperBase+frIn1/dt*plocal(:,1)
+ upperContact=upperContact+frIn1/dt*pgeom(:,1)
  uu(1:n,1)=upperIn(1:n)/dt
  vv(1:n,1)=(dUpperOut(1:n)-frIn1*dUpperIn(1:n))/cm(5,1)
  vv(upper,1)=vv(upper,1)+cm(18,1)*g0/cm(5,1)
@@ -198,7 +254,6 @@ lowerF=cm(16,1)
 if(frIn1==1d0.and.lowerF>0d0.and.lowerF<1d0)then
  lowerL=cm(2,1);lowerO=cm(6,1)
  if(lowerO<=0d0.or.cm(17,1)/dt<=1d-7.or.lowerO<=cm(17,1))return
- if(cm(11,1)/=0d0.or.any(QInIntSatDmCp(1,1:n)/=0d0))return
  if(abs(cm(5,1)-sum(cm(9:12,1)))>128d0*epsilon(1d0)*max(cm(5,1),tiny(1d0)))return
  if(abs(lowerO-sum(cm(13:15,1)))>128d0*epsilon(1d0)*max(lowerO,tiny(1d0)))return
  if(any(QOutMtxUnsDmCp(1,cell+1:n)/=0d0))return
@@ -256,6 +311,10 @@ if(frIn1==1d0.and.lowerF>0d0.and.lowerF<1d0)then
  else if(lowerL/=cm(1,1).and.lowerL>=min(cm(4,1),cm(1,1)))then
   return
  end if
+ upperIn=upperIn+praw(:,1)
+ dUpperIn=dUpperIn+pgrad(:,1)
+ upperBase=upperBase+plocal(:,1)/dt
+ upperContact=upperContact+pgeom(:,1)/dt
  uu(1:n,1)=-(lowerPS(1:n)+lowerPU(1:n))/dt
  vv(1:n,1)=(dUpperIn(1:n)-lowerDL(1:n)-lowerF*dUpperOut(1:n))/lowerO
  meta(2)=meta(2)+1d0
@@ -267,12 +326,22 @@ if(frIn1==1d0.and.lowerF>0d0.and.lowerF<1d0)then
  end if
 end if
 meta(1)=1d0;eligible=.true.
+if(perched)then
+ perch_count=perch_count+1
+ if(perch_count<=64)then
+  if(perch_count==1)open(newunit=perch_unit,file='macro_perched_terms.txt',status='replace')
+  write(perch_unit,*)n,NumDm,t1900,dt,numbit,pt,pb,pupper,plower,pg,pg0,pg1,pdepth
+  write(perch_unit,*)h(1:n),theta(1:n),thetas(1:n),z(1:n),dz(1:n),cm(:,1:NumDm), &
+   praw(1:n,1:NumDm),pgrad(1:n,1:NumDm),plocal(1:n,1:NumDm),pgeom(1:n,1:NumDm), &
+   QInIntSatDmCp(1:NumDm,1:n),QInMtxSatDmCp(1:NumDm,1:n)
+ end if
+end if
 ! Primitive state and actual local derivatives for independent all-domain inventory.
 proof_count=proof_count+1
 if(proof_count<=64)then
  if(proof_count==1)open(newunit=proof_unit,file='macro_saturated_contact_mass_base.txt',status='replace')
  proof_meta=[dble(cell),dble(upper),dble(lower),h(upper),h(lower),z(upper),z(lower),depth,contactD1]
- write(proof_unit,*)n,NumDm+1,t1900,dt,numbit
+ write(proof_unit,*)n,NumDm+2,t1900,dt,numbit
  write(proof_unit,*)proof_meta
  do d=2,NumDm
   dq=0d0;qp=0d0;latvalid=0d0
@@ -286,7 +355,7 @@ if(proof_count<=64)then
    delta=hm-h(i)
    if(abs(delta)>1d-14)proof_base(i)=(QOutMtxSatDmCp(d,i)-QInMtxSatDmCp(d,i))/delta
   end do
-  proof_base=proof_base+ordinary_base(:,d)
+  proof_base=proof_base+ordinary_base(:,d)+cm(8,d)/dt*pgrad(:,d)
   proof_base(cell)=proof_base(cell)+nativeU(d)
   write(proof_unit,*)proof_base(1:n)
  end do
@@ -295,7 +364,7 @@ end subroutine
 
 subroutine jac37_solve(n,a,b,c,r,x,ierror,handled)
 use MOD_arrays,only:macp,madm
-use MOD_macropore,only:NumDm
+use MOD_macropore,only:NumDm,QInIntSatDmCp
 use,intrinsic::ieee_arithmetic,only:ieee_is_finite
 use variables,only:t1900,dt,numbit
 implicit none
@@ -304,13 +373,13 @@ real(8),intent(in)::a(n),b(n),c(n),r(n)
 real(8),intent(out)::x(n)
 integer,intent(out)::ierror
 logical,intent(out)::handled
-real(8)::uu(macp,madm+1),vv(macp,madm+1),meta(16),bl,bd,diag_extra(macp),aa(n),bb(n),zz(n,madm+1),M(madm+1,madm+1),rhs(madm+1),lam(madm+1),res(n)
-real(8)::aug(madm+1,madm+2),row(madm+2),pivot,factor
+real(8)::uu(macp,madm+2),vv(macp,madm+2),meta(16),bl,bd,diag_extra(macp),aa(n),bb(n),zz(n,madm+2),M(madm+2,madm+2),rhs(madm+2),lam(madm+2),res(n)
+real(8)::aug(madm+2,madm+3),row(madm+3),pivot,factor
 integer::k,i,e,cell,nr,j,ip
 logical,save::opened=.false.
-integer,save::tu,systems_unit=0,active_count=0
+integer,save::tu,systems_unit=0,active_count=0,p_systems=0,p_count=0
 call jac37_terms(n,uu,vv,bl,bd,diag_extra,meta,handled)
-M=0d0;lam=0d0;res=-1d0;nr=NumDm+1
+M=0d0;lam=0d0;res=-1d0;nr=NumDm+2
 if(handled) then
  cell=int(meta(14));aa=a;bb=b+diag_extra(1:n);aa(cell)=aa(cell)+bl;bb(cell)=bb(cell)+bd
  call tridag(n,aa,bb,c,r,x,ierror)
@@ -361,6 +430,14 @@ if(.not.opened)then
  open(newunit=tu,file='jac37_trace.txt',status='replace');opened=.true.
 end if
 write(tu,*)t1900,dt,numbit,meta,bl,bd,merge(maxval(abs(res)),-1d0,handled)
+if(handled.and.any(QInIntSatDmCp(1:NumDm,1:n)>0d0))then
+ p_count=p_count+1
+ if(p_count<=64)then
+  if(p_count==1)open(newunit=p_systems,file='macro_perched_systems.txt',status='replace')
+  write(p_systems,*)n,nr,t1900,dt,numbit
+  write(p_systems,*)aa,bb,c,r,uu(1:n,1:nr),vv(1:n,1:nr),x
+ end if
+end if
 if(handled)then
  active_count=active_count+1
  if(active_count<=64)then
@@ -392,7 +469,7 @@ if(n/=numnod.or.cap<=0d0.or.swmbf/=1.or.IDecMpRat/=0.or.FrReduQ/=1d0)return
 call macro_saturated_data(cm,ps,pu,valid)
 if(valid/=1d0)return
 cell=ICpTpSatZon;lower=cell;upper=cell-1
-if(cell<2.or.cell>=n.or.ICpTpPerZon/=cell.or.ICpBtPerZon/=-1)return
+if(cell<2.or.cell>=n)return
 if(hold(cell)<0d0)then
  upper=cell;lower=cell+1
 end if
