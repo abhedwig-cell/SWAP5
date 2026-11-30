@@ -1,0 +1,440 @@
+{
+  "scope": "Actual originalday64 context. Perched Jacobian partial-interval differential evidence; no acceptedday65 or fullperiod claim.",
+  "results": [
+    {
+      "opt": "O0",
+      "model_status": "FAILED",
+      "elapsed_seconds": 5.52382479980588,
+      "day65_accepted": false,
+      "physical25_matrix_and_flux_restore_exact": true,
+      "FD": [
+        {
+          "kind": 1,
+          "column": 26,
+          "time": 35859.320999999996,
+          "iteration": 3.0,
+          "Jnorm": 0.00016052031265848427,
+          "error_e": 9.254213064260886e-14,
+          "error_half_e": 1.858859203715535e-14
+        },
+        {
+          "kind": 1,
+          "column": 27,
+          "time": 35859.320999999996,
+          "iteration": 3.0,
+          "Jnorm": 0.006101427055097329,
+          "error_e": 1.9536126188990366e-12,
+          "error_half_e": 4.492821045753992e-13
+        },
+        {
+          "kind": 1,
+          "column": 56,
+          "time": 35859.320999999996,
+          "iteration": 3.0,
+          "Jnorm": 0.0017921079416854356,
+          "error_e": 2.503563762551453e-13,
+          "error_half_e": 8.302906973067792e-13
+        },
+        {
+          "kind": 2,
+          "column": 34,
+          "time": 35859.89199999999,
+          "iteration": 5.0,
+          "Jnorm": 0.03075697859316781,
+          "error_e": 1.015193137887671e-11,
+          "error_half_e": 6.855956774520777e-12
+        },
+        {
+          "kind": 2,
+          "column": 35,
+          "time": 35859.89199999999,
+          "iteration": 5.0,
+          "Jnorm": 0.09040408429040529,
+          "error_e": 1.8229306952832758e-12,
+          "error_half_e": 1.3722340050283804e-12
+        },
+        {
+          "kind": 2,
+          "column": 34,
+          "time": 35859.89199999999,
+          "iteration": 5.0,
+          "Jnorm": 0.03075697859316781,
+          "error_e": 1.015193137887671e-11,
+          "error_half_e": 6.855956774520777e-12
+        }
+      ],
+      "perched_linear_systems": 64,
+      "max_linear_residual": 3.552713678800501e-15,
+      "pressure_zero_operator": [
+        {
+          "epsilon": 0.001,
+          "side": -1.0,
+          "head": -0.001,
+          "gwl": -33.5029387961528,
+          "pegwl": 999.0,
+          "matrix_residual": 0.001677594432394425,
+          "macro_exchange": 0.00522453883302002,
+          "sat_outflow": 0.0,
+          "unsat_outflow": 0.00522453883302002,
+          "incoming_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "outgoing_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "epsilon": 0.001,
+          "side": 1.0,
+          "head": 0.001,
+          "gwl": 5.3741341232849776e-05,
+          "pegwl": 999.0,
+          "matrix_residual": -0.002405995472648014,
+          "macro_exchange": 0.01079023017336127,
+          "sat_outflow": 0.010795847079710473,
+          "unsat_outflow": 0.0,
+          "incoming_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "outgoing_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "epsilon": 0.0001,
+          "side": -1.0,
+          "head": -0.0001,
+          "gwl": -33.50029439872198,
+          "pegwl": 999.0,
+          "matrix_residual": 0.0023725717633744465,
+          "macro_exchange": 0.005196590498020255,
+          "sat_outflow": 0.0,
+          "unsat_outflow": 0.005196590498020255,
+          "incoming_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "outgoing_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "epsilon": 0.0001,
+          "side": 1.0,
+          "head": 0.0001,
+          "gwl": 5.3741341232849776e-05,
+          "pegwl": 999.0,
+          "matrix_residual": -0.0030789067249561344,
+          "macro_exchange": 0.010796279128372102,
+          "sat_outflow": 0.010796840819007022,
+          "unsat_outflow": 0.0,
+          "incoming_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "outgoing_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "epsilon": 1e-05,
+          "side": -1.0,
+          "head": -1e-05,
+          "gwl": -33.50002944507335,
+          "pegwl": 999.0,
+          "matrix_residual": 0.0024420745548091906,
+          "macro_exchange": 0.005193790604690909,
+          "sat_outflow": 0.0,
+          "unsat_outflow": 0.005193790604690909,
+          "incoming_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "outgoing_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "epsilon": 1e-05,
+          "side": 1.0,
+          "head": 1e-05,
+          "gwl": 5.3741341232849776e-05,
+          "pegwl": 999.0,
+          "matrix_residual": -0.0031461978501870456,
+          "macro_exchange": 0.010796884023873184,
+          "sat_outflow": 0.010796940192936677,
+          "unsat_outflow": 0.0,
+          "incoming_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "outgoing_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "opt": "O2",
+      "model_status": "FAILED",
+      "elapsed_seconds": 4.820607000030577,
+      "day65_accepted": false,
+      "physical25_matrix_and_flux_restore_exact": true,
+      "FD": [
+        {
+          "kind": 1,
+          "column": 26,
+          "time": 35859.320999999996,
+          "iteration": 3.0,
+          "Jnorm": 0.00016052031265848427,
+          "error_e": 9.254213064260886e-14,
+          "error_half_e": 1.858859203715535e-14
+        },
+        {
+          "kind": 1,
+          "column": 27,
+          "time": 35859.320999999996,
+          "iteration": 3.0,
+          "Jnorm": 0.006101427055097329,
+          "error_e": 1.9536126188990366e-12,
+          "error_half_e": 4.492821045753992e-13
+        },
+        {
+          "kind": 1,
+          "column": 56,
+          "time": 35859.320999999996,
+          "iteration": 3.0,
+          "Jnorm": 0.0017921079416854356,
+          "error_e": 2.503563762551453e-13,
+          "error_half_e": 8.302906973067792e-13
+        },
+        {
+          "kind": 2,
+          "column": 34,
+          "time": 35859.89199999999,
+          "iteration": 5.0,
+          "Jnorm": 0.03075697859316781,
+          "error_e": 1.015193137887671e-11,
+          "error_half_e": 6.855956774520777e-12
+        },
+        {
+          "kind": 2,
+          "column": 35,
+          "time": 35859.89199999999,
+          "iteration": 5.0,
+          "Jnorm": 0.09040408429040529,
+          "error_e": 1.8229306952832758e-12,
+          "error_half_e": 1.3722340050283804e-12
+        },
+        {
+          "kind": 2,
+          "column": 34,
+          "time": 35859.89199999999,
+          "iteration": 5.0,
+          "Jnorm": 0.03075697859316781,
+          "error_e": 1.015193137887671e-11,
+          "error_half_e": 6.855956774520777e-12
+        }
+      ],
+      "perched_linear_systems": 64,
+      "max_linear_residual": 3.552713678800501e-15,
+      "pressure_zero_operator": [
+        {
+          "epsilon": 0.001,
+          "side": -1.0,
+          "head": -0.001,
+          "gwl": -33.5029387961528,
+          "pegwl": 999.0,
+          "matrix_residual": 0.001677594432394425,
+          "macro_exchange": 0.00522453883302002,
+          "sat_outflow": 0.0,
+          "unsat_outflow": 0.00522453883302002,
+          "incoming_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "outgoing_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "epsilon": 0.001,
+          "side": 1.0,
+          "head": 0.001,
+          "gwl": 5.3741341232849776e-05,
+          "pegwl": 999.0,
+          "matrix_residual": -0.002405995472648014,
+          "macro_exchange": 0.01079023017336127,
+          "sat_outflow": 0.010795847079710473,
+          "unsat_outflow": 0.0,
+          "incoming_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "outgoing_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "epsilon": 0.0001,
+          "side": -1.0,
+          "head": -0.0001,
+          "gwl": -33.50029439872198,
+          "pegwl": 999.0,
+          "matrix_residual": 0.0023725717633744465,
+          "macro_exchange": 0.005196590498020255,
+          "sat_outflow": 0.0,
+          "unsat_outflow": 0.005196590498020255,
+          "incoming_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "outgoing_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "epsilon": 0.0001,
+          "side": 1.0,
+          "head": 0.0001,
+          "gwl": 5.3741341232849776e-05,
+          "pegwl": 999.0,
+          "matrix_residual": -0.0030789067249561344,
+          "macro_exchange": 0.010796279128372102,
+          "sat_outflow": 0.010796840819007022,
+          "unsat_outflow": 0.0,
+          "incoming_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "outgoing_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "epsilon": 1e-05,
+          "side": -1.0,
+          "head": -1e-05,
+          "gwl": -33.50002944507335,
+          "pegwl": 999.0,
+          "matrix_residual": 0.0024420745548091906,
+          "macro_exchange": 0.005193790604690909,
+          "sat_outflow": 0.0,
+          "unsat_outflow": 0.005193790604690909,
+          "incoming_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "outgoing_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "epsilon": 1e-05,
+          "side": 1.0,
+          "head": 1e-05,
+          "gwl": 5.3741341232849776e-05,
+          "pegwl": 999.0,
+          "matrix_residual": -0.0031461978501870456,
+          "macro_exchange": 0.010796884023873184,
+          "sat_outflow": 0.010796940192936677,
+          "unsat_outflow": 0.0,
+          "incoming_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "outgoing_factors": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  ],
+  "models_launched": 0
+}
