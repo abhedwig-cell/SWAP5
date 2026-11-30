@@ -73,3 +73,5 @@ def apply_build(output, donor_build, project, patched):
     original = (donor_build/'swap-selected/MOD_MvG_functions.f90').read_bytes()
     path.write_bytes(source(original))
     return ['MOD_MvG_functions', *(name for name in patched if name != 'MOD_MvG_functions')]
+
+# NEVER MERGE actual source identity negative
