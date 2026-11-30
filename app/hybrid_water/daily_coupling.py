@@ -200,6 +200,9 @@ def validate_bundle(bundle, reference, project):
         raise ValueError('Foreign original implicit saturated conductivity derivative policy')
     if implicit_saturation is not None:
         original=(reference/'build/swap-selected/MOD_MvG_functions.f90').read_text(encoding='cp1252')
+        from implicit_tabular_conductivity import enabled as tabular_derivative_enabled,source as tabular_derivative_source
+        if tabular_derivative_enabled(project):
+            original=tabular_derivative_source((reference/'build/swap-selected/MOD_MvG_functions.f90').read_bytes()).decode('cp1252').replace('\r\n','\n')
         expected_saturation=implicit_saturation_source(original)
         from extended_implicit_saturation import enabled as continuous_saturation_enabled,source as continuous_saturation_source
         if continuous_saturation_enabled(project):expected_saturation=continuous_saturation_source(expected_saturation)
