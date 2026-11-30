@@ -12,7 +12,8 @@ from implicit_saturation_derivative import source as prior_analytical_saturation
 def main():
     p=argparse.ArgumentParser()
     for name in ['input','reference-work','build','output']:p.add_argument('--'+name,type=Path,required=True)
-    p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--days',choices=[35,1096],type=int,default=1096);a=p.parse_args()
+    p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--days',choices=[35,1096],type=int,default=1096)
+    p.add_argument('--reuse-build-from-profile',type=Path);a=p.parse_args()
     head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip();assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all','--ignored'],cwd=R)
     assert not a.output.exists();a.output.mkdir();project=m.e.load(a.input,soil_table_policy=POLICY,original_output=True)
     q=dict(status='RUNNING_ORIGINAL_IMPLICIT_TABULAR_REAL_COMPOSITION',actual_source=head,case=a.input.name,optimization=a.optimization,days=a.days,actual_input_inventory=list(project.input_inventory),input_root=str(a.input),build_root=str(a.build),correction=identity(),soil_policy=POLICY,original_output_state_owner_required_and_active=True,declared_input_selector_change='SWKIMPL0 to1 only, one byte from actual accepted explicit table deck',physical_parameters_changed=False,physical_tolerances_changed=False,prior_default_censor_relabelled=False,canonical_admission=False,scientific_equivalence='NOT_QUALIFIED')
@@ -20,8 +21,21 @@ def main():
     save()
     try:
         command=[sys.executable,'-B','tools/solute/run_water.py','--model',m.e.MODEL,'--experimental-project',str(a.input),'--experimental-soil-table-policy',POLICY,'--experimental-time-step-policy',project.time_step_policy,'--reference-work',str(a.reference_work),'--build-only','--original-output','--donor-opt',a.optimization,'--kernel-opt',a.optimization,'--output',str(a.build)]
-        start=time.perf_counter();child=subprocess.run(command,cwd=R,capture_output=True,timeout=240);(a.output/'build.stdout').write_bytes(child.stdout);(a.output/'build.stderr').write_bytes(child.stderr);q['build']=dict(command=command,returncode=child.returncode,seconds=time.perf_counter()-start);save();child.check_returncode()
+        if a.reuse_build_from_profile is None:
+            start=time.perf_counter();child=subprocess.run(command,cwd=R,capture_output=True,timeout=240);(a.output/'build.stdout').write_bytes(child.stdout);(a.output/'build.stderr').write_bytes(child.stderr);q['build']=dict(command=command,returncode=child.returncode,seconds=time.perf_counter()-start);save();child.check_returncode()
+            q['actual_binary_producer_source']=head
+        else:
+            prior_path=a.reuse_build_from_profile/'RESULT.json';prior=json.loads(prior_path.read_text())
+            assert prior['status']=='ACTUAL_ORIGINAL_IMPLICIT_TABULAR_PHYSICAL_NATIVE_COLD_PASS_NOT_CANONICALLY_ADMITTED'
+            assert prior['optimization']==a.optimization and Path(prior['build_root']).resolve()==a.build.resolve()
+            assert prior['actual_input_inventory']==q['actual_input_inventory']
+            q['actual_binary_producer_source']=prior.get('actual_binary_producer_source',prior['actual_source'])
+            q['build']=dict(reused_without_recompile=True,original_profile=str(a.reuse_build_from_profile),
+                            original_profile_sha256=hashlib.sha256(prior_path.read_bytes()).hexdigest(),
+                            source_identity_rebound=False,compiler_executions=0)
+            save()
         meta,case=m.validate_bundle(a.build,a.reference_work,project);assert meta['identity']['soil_table_correction']==identity()
+        q['actual_BUILD_sha256']=hashlib.sha256((a.build/'BUILD.json').read_bytes()).hexdigest()
         implicit=meta['identity']['implicit_conductivity'];assert implicit['policy']==IMPLICIT_POLICY and implicit['numerical_correction']==correction_identity()
         original=(a.reference_work/'build/swap-selected/MOD_MvG_functions.f90').read_bytes()
         expected=prior_analytical_saturation_source(tabular_derivative_source(original).decode('cp1252').replace('\r\n','\n'))
