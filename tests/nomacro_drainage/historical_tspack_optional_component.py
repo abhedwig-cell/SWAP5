@@ -57,7 +57,7 @@ def main():
     for opt,build in [('O0',a.build_O0),('O2',a.build_O2)]:
         assert build.exists() and not list(build.iterdir());results={}
         for mode,raw in [('original',original),('corrected',corrected)]:
-            anchor=b'module TSPACK\r\n';assert raw.count(anchor)==1
+            anchor=b'\r\nmodule TSPACK\r\n';assert raw.count(anchor)==1
             exposed=raw.replace(anchor,anchor+b'   public :: SNHCSH ! explicit component visibility only\r\n',1)
             assert exposed.replace(b'   public :: SNHCSH ! explicit component visibility only\r\n',b'',1)==raw
             b=build/mode;b.mkdir();(b/'sptabulated.f90').write_bytes(exposed);(b/'math.f90').write_text(math_driver());(b/'preprocess.f90').write_text(source)
