@@ -925,12 +925,17 @@ end module plant_interface""")
     patched=implicit_interception_build(output,donor_build,project,patched)
     from implicit_tabular_conductivity import apply_build as implicit_tabular_build
     patched=implicit_tabular_build(output,donor_build,project,patched)
+    from implicit_ria12_state import apply_build as implicit_ria12_build
+    patched=implicit_ria12_build(output,donor_build,project,patched)
     from implicit_saturation_derivative import apply_build as implicit_saturation_build
     patched=implicit_saturation_build(output,donor_build,project,patched)
     from implicit_analytical_saturation import apply_build as analytical_saturation_build
     patched=analytical_saturation_build(output,project,patched)
     from implicit_model5_derivative import apply_build as model5_derivative_build
     patched=model5_derivative_build(output,project,patched)
+    if 'MOD_RIA' in patched:
+        # Compile its added derivative interface before MOD_MvG consumes it.
+        patched=['MOD_RIA',*(name for name in patched if name!='MOD_RIA')]
     from implicit_finite_newton import apply_build as implicit_finite_build
     patched=implicit_finite_build(output,project,patched)
     from weather_terminal_receipt import apply_build as weather_terminal_build
@@ -989,6 +994,7 @@ end module plant_interface""")
                     *([str(output/'original_cde_output_state.o')] if project.original_output and project.solute else []),
                     *([str(output/'cde_interval_receipt.o')] if age_calendar and age_calendar.get('cde_interval_output',False) else []),
                     *([str(output/'implicit_tabular_output_domain.o')] if 'implicit_tabular_output_domain' in patched else []),
+                    *([str(output/'implicit_ria12_state_native.o')] if 'implicit_ria12_state_native' in patched else []),
                     *([str(output/'cde_clock_events.o')] if age_calendar and age_calendar.get('cde_clock_output',False) else []),
                     *([str(output/'original_output_hysteresis_domain.o')] if age_calendar and age_calendar.get('swhyst',0) in (1,2) and not age_calendar.get('aquifer_output',False) and not age_calendar.get('thermal_output',False) else []),
                     *([str(output/'original_output_aquifer_domain.o')] if age_calendar and age_calendar.get('aquifer_output',False) else []),

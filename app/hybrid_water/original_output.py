@@ -52,6 +52,9 @@ def selection(project):
         if one('SWDRA')==2 and (key=='SWDRA' or key=='SWHYST' and one(key) in (1,2)):
             from extended_drainage import enabled as extended_drainage_enabled
             if extended_drainage_enabled(project):continue
+        if key=='SWSNOW':
+            from implicit_ria12_state import selected as implicit_ria12_selected
+            if implicit_ria12_selected(project) is not None:continue
         if one(key)!=value:raise ValueError('Original output pilot currently excludes '+key)
     precision=one('NUM_DECIMALS',5) if fmt else None
     if precision is not None and not 5<=precision<=12:raise ValueError('Invalid original output precision')
@@ -82,6 +85,11 @@ def metadata(project):
                 vector_catalog_correction_sha256=sha(ROOT/'reference/swap-4.3.1/patches/NOMACRO-VECTOR-OUTPUT-01/source.py') if selected['swcsv'] else None,
                 binary_correction_sha256=sha(ROOT/'reference/swap-4.3.1/patches/NOMACRO-BINARY-OUTPUT-01/source.py') if selected['swcsv']==3 else None,
                 preserves_requested_groups_and_precision=True,undefined_allocation_tails_serialized=False)
+    from implicit_ria12_state import metadata as implicit_ria12_metadata
+    implicit_ria12=implicit_ria12_metadata(project)
+    if implicit_ria12 is not None:
+        result['implicit_ria12_state']=implicit_ria12
+        return result
     from original_ria12 import metadata as ria12_metadata
     from original_ria12_boundary import metadata as ria12_boundary_metadata
     from original_ria12_thermal import metadata as ria12_thermal_metadata
@@ -104,6 +112,9 @@ def age_identity(original,project):
 
 
 def magic(project):
+    from implicit_ria12_state import selected as ria12_implicit_selected,CODECS as ria12_implicit_codecs
+    ria12_implicit=ria12_implicit_selected(project)
+    if ria12_implicit is not None:return ria12_implicit_codecs[(ria12_implicit['snow'],ria12_implicit['kind'])]
     from original_ria12_thermal import selection as ria12_thermal_selection,CODECS as ria12_thermal_codecs
     thermal=ria12_thermal_selection(project.input_directory,project.original_output)
     if thermal is not None:return ria12_thermal_codecs[(thermal['snow'],thermal['kind'])]
@@ -189,6 +200,9 @@ def render_macro(source,project):
     anchor='      end if\n      close(unit)';assert source.count(anchor)==1
     calls='        call hybrid_output_calendar_checkpoint(unit,.false.)\n'
     if project.solute:calls+='        call hybrid_cde_output_checkpoint(unit,.false.)\n'
+    from implicit_ria12_state import selected as ria12_implicit_selected,render_macro as ria12_implicit_macro
+    if ria12_implicit_selected(project) is not None:
+        return ria12_implicit_macro(prefix+source.replace(anchor,calls+anchor,1)+suffix,project)
     from original_ria12_thermal import selection as ria12_thermal_selection,render_macro as ria12_thermal_macro
     if ria12_thermal_selection(project.input_directory,project.original_output) is not None:
         return ria12_thermal_macro(prefix+source.replace(anchor,calls+anchor,1)+suffix,project)

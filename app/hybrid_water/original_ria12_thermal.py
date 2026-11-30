@@ -10,7 +10,7 @@ CODECS = {(0, 'water'): b'S5RHW001', (0, 'cde'): b'S5RHC001', (1, 'water'): b'S5
 PROVIDER = Path(__file__).with_name('original_ria12_thermal_native.f90')
 
 
-def selection(directory, original_output=True):
+def selection(directory, original_output=True, *, implicit=False):
     if not directory:
         return None
     text = (Path(directory) / 'swap.swp').read_text(encoding='cp1252')
@@ -33,7 +33,9 @@ def selection(directory, original_output=True):
     s = switches(active)
     if s.get('SWHEA') != 1 or s.get('SWCALT') != 2:
         return None
-    fixed = dict(SWMACRO=0, SWKIMPL=0, SWSOPHY=0, SWHYST=0, SWFROST=0,
+    if not implicit and s.get('SWKIMPL') == 1:
+        return None  # Distinct implicit RIA12 owner; never select the explicit codec.
+    fixed = dict(SWMACRO=0, SWKIMPL=int(implicit), SWSOPHY=0, SWHYST=0, SWFROST=0,
                  SWDRA=1, SWBOTB=6, SWHEA=1, SWCALT=2, SWBBCFILE=0, SWBR=0, SWMETDETAIL=0,
                  SWMONTH=0, SWODAT=0, SWRES=1)
     if any(s.get(key) != value for key, value in fixed.items()) or s.get('SWSNOW') not in (0, 1) or s.get('SWSOLU') not in (0, 1) or s.get('SWINCO') not in (1, 2):
@@ -65,6 +67,8 @@ def selection(directory, original_output=True):
     physical_layers = {int(line.split('!')[0].split()[1]) for line in table[1].splitlines() if line.split('!')[0].strip()}
     if physical_layers != set(range(1, layers + 1)):
         raise ValueError('RIA12 parameter and physical layer counts differ')
+    if implicit and s.get('SWKMEAN') not in range(1,7):
+        raise ValueError('Implicit RIA12 requires original conductivity means1..6')
     return dict(policy=POLICY, snow=s['SWSNOW'], heat=1, heat_method=2, models=[12] * layers, kind='cde' if s['SWSOLU'] else 'water',
                 nodes_domain='actual original grid', immutable_parameters_per_layer=11,
                 physical_equations_changed=False, new_physical_state=False)

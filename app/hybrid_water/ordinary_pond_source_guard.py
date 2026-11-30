@@ -87,8 +87,9 @@ def validate(bundle, project, identity):
     if report['boundary']['SWBOTB']==6:
         from closed_zero_boundary import input_domain as closed_domain
         from implicit_tabular_conductivity import enabled as tabular_implicit_enabled
+        from implicit_ria12_state import selected as ria12_implicit_selected
         text=(Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252')
-        if closed_domain(text,report['selectors'],project.original_output) or tabular_implicit_enabled(project):
+        if closed_domain(text,report['selectors'],project.original_output) or tabular_implicit_enabled(project) or ria12_implicit_selected(project) is not None:
             # The newly composed ordinary closed6 dense domains all retain
             # the exact qualified water HeadCalc. Reconstruct only the known
             # independent bottom8 receipt before comparing the WHOLE body.

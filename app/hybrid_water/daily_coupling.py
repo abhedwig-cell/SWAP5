@@ -203,6 +203,12 @@ def validate_bundle(bundle, reference, project):
         from implicit_tabular_conductivity import enabled as tabular_derivative_enabled,source as tabular_derivative_source
         if tabular_derivative_enabled(project):
             original=tabular_derivative_source((reference/'build/swap-selected/MOD_MvG_functions.f90').read_bytes()).decode('cp1252').replace('\r\n','\n')
+        from implicit_ria12_state import selected as ria12_selected,source as ria12_source
+        if ria12_selected(project) is not None:
+            original=ria12_source((reference/'build/swap-selected/MOD_MvG_functions.f90').read_bytes(),'MOD_MvG_functions.f90').decode('cp1252').replace('\r\n','\n')
+            expected_ria=ria12_source((reference/'build/swap-selected/MOD_RIA.f90').read_bytes(),'MOD_RIA.f90')
+            if (bundle/'MOD_RIA.f90').read_bytes()!=expected_ria:
+                raise ValueError('Foreign actual implicit RIA12 constitutive module')
         expected_saturation=implicit_saturation_source(original)
         from extended_implicit_saturation import enabled as continuous_saturation_enabled,source as continuous_saturation_source
         if continuous_saturation_enabled(project):expected_saturation=continuous_saturation_source(expected_saturation)
