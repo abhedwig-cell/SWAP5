@@ -17,7 +17,7 @@ real(8)::ordinary_base(macp,madm),ordinary_native
 real(8)::praw(macp,madm),pgrad(macp,madm),plocal(macp,madm),pgeom(macp,madm)
 real(8)::pg,pg0,pg1,pdepth,fi
 integer::pt,pb,pupper,plower,flow_top,flow_bottom,flow_kind
-real(8)::flow_level,flow_valid,upperRho
+real(8)::flow_level,flow_valid,upperRho,matrix_diag(macp),matrix_valid
 logical::perched
 integer::d,k,i,cell,upper,lower
 integer,save::proof_count=0,proof_unit,upper_count=0,upper_unit,lower_count=0,lower_unit,perch_count=0,perch_unit
@@ -25,6 +25,10 @@ uu=0d0;vv=0d0;bl=0d0;bd=0d0;diag_extra=0d0;ordinary_base=0d0;meta=0d0;eligible=.
 if(n/=numnod.or.n<2.or.NumDm<3.or.swmbf/=1.or.IcTopMp/=1.or.IDecMpRat/=0.or.FrReduQ/=1d0)return
 call macro_saturated_data(cm,pot,pu,valid);meta(15)=valid;meta(1)=-2
 if(valid/=1d0)return
+matrix_diag=0d0
+call macro_matrix_tangent_correction(n,matrix_diag,matrix_valid)
+if(matrix_valid/=1d0)return
+diag_extra(1:n)=matrix_diag(1:n)
 cell=ICpTpSatZon;upper=cell-1
 meta(1)=-3
 if(cell<1.or.cell>n)return

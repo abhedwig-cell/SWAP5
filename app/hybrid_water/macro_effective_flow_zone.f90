@@ -90,3 +90,29 @@ if(.not.ready.or.clock/=t1900.or.step/=dt)return
 if(any(heads(1:numnod)/=h(1:numnod)).or.any(moisture(1:numnod)/=theta(1:numnod)))return
 top=cached_top;bottom=cached_bottom;lev=cached_level;kind=cached_kind;valid=1d0
 end subroutine
+
+! Correction to the original native matrix tangent, not to the physical residual.
+subroutine macro_matrix_tangent_correction(n,diag,valid)
+use MOD_grid,only:dz,disnod
+use MOD_top,only:ftoph,macro_top_final_pond_gradient
+use MOD_swap_mp,only:FrArMtrx
+use MOD_MvG,only:moiscap
+use variables,only:h,theta,thetas,dt,kmean
+implicit none
+integer,intent(in)::n
+real(8),intent(out)::diag(n),valid
+integer::i
+real(8)::dp,pvalid
+diag=0d0;valid=0d0
+do i=1,n
+ ! WATCON is exactly constant at positive pressure in this donor. MOISCAP's
+ ! positive minimum is a numerical regularizer, not d(theta)/dh there.
+ if(h(i)>=0d0.and.theta(i)==thetas(i))diag(i)=-moiscap(i,h(i))*FrArMtrx(i)*dz(i)/dt
+end do
+if(ftoph)then
+ call macro_top_final_pond_gradient(dp,pvalid)
+ if(pvalid/=1d0)return
+ diag(1)=diag(1)-kmean(1)/disnod(1)*dp
+end if
+valid=1d0
+end subroutine
