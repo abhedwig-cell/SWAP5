@@ -50,15 +50,16 @@ def main():
         for name in ['swap_base','MOD_RIA','swap_error']:
             run(['gfortran',*flags,*includes,'-c',name+'.f90','-o',name+'.o'],'compile-'+name)
         suffix='.exe' if os.name=='nt' else ''
+        programs={name:Path(name).stem+suffix for name in drivers}
         for name in drivers:
             run(['gfortran',*flags,*includes,'-c',name,'-o',name+'.o'],'compile-'+name)
-            run(['gfortran',*flags,'-Wl,--gc-sections','swap_base.o','MOD_RIA.o','swap_error.o',name+'.o',*map(str,providers),str(library),'-o',name+suffix],'link-'+name)
-        output=run([str(work/(drivers[0]+suffix)),str(a.input/'swap.swp')],'corrected-derivative')
+            run(['gfortran',*flags,'-Wl,--gc-sections','swap_base.o','MOD_RIA.o','swap_error.o',name+'.o',*map(str,providers),str(library),'-o',programs[name]],'link-'+name)
+        output=run([str(work/programs[drivers[0]]),str(a.input/'swap.swp')],'corrected-derivative')
         rows=[line.split() for line in output.decode().splitlines() if line.startswith('ACTUAL_RIA12_DERIVATIVE ')]
         assert len(rows)==430 and b'RIA12_ACTUAL_LIQUID_DERIVATIVE_COMPONENT_PASS' in output
         heads=sorted({float(row[5]) for row in rows})
         (work/'heads.txt').write_text(str(len(heads))+'\n'+''.join(format(v,'.17g')+'\n' for v in heads))
-        corrected=run([str(work/(drivers[1]+suffix)),str(a.input/'swap.swp'),str(work/'heads.txt'),str(work/'corrected-parameters.bin')],'corrected-original-functions')
+        corrected=run([str(work/programs[drivers[1]]),str(a.input/'swap.swp'),str(work/'heads.txt'),str(work/'corrected-parameters.bin')],'corrected-original-functions')
         # Same real original driver/inputs/providers, replace only complete RIA
         # module by its byte-exact original source and run fresh original oracle.
         run(['gfortran',*flags,*includes,'-c','original_MOD_RIA.f90','-o','original_MOD_RIA.o'],'compile-original-RIA')
@@ -66,6 +67,9 @@ def main():
         original_result=run([str(work/('original-reference'+suffix)),str(a.input/'swap.swp'),str(work/'heads.txt'),str(work/'original-parameters.bin')],'actual-original-functions')
         assert corrected==original_result
         assert (work/'corrected-parameters.bin').read_bytes()==(work/'original-parameters.bin').read_bytes()
+        for name in drivers:assert (work/name).read_bytes()==(R/'tests/nomacro_drainage'/name).read_bytes()
+        q.update(driver_output_naming='SOURCE_FILENAME_PRESERVED_DISTINCT_EXECUTABLE_STEM_V2',
+                 executable_sha256={programs[name]:SHA((work/programs[name]).read_bytes()) for name in drivers})
         q.update(status='ACTUAL_RIA12_LIQUID_DERIVATIVE_COMPONENT_PASS_NOT_RUNTIME_QUALIFIED',queries=len(rows),actual_original_function_comparisons=len(heads)*2,original_retention_capacity_conductivity_stdout_exact=True,original_parameter_bytes_exact=True,derivative_component_relative_limit='2e-9',full_model_tolerances_changed=False,driver_raw_sha256={name:SHA((work/name).read_bytes()) for name in drivers},maximum_relative_error=output.decode().split('RIA12_ACTUAL_LIQUID_DERIVATIVE_COMPONENT_PASS')[-1].strip())
     except Exception as error:q.update(status='FAILED_ACTUAL_RIA12_COMPONENT_NOT_QUALIFIED',error=repr(error));raise
     finally:save()
