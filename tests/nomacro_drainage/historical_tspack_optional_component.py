@@ -51,13 +51,16 @@ def main():
     anchor="    write(*,*)'AFTER_ORIGINAL_PREPROCESS',flag,IER";assert source.count(anchor)==1
     source=source.replace(anchor,anchor+"\n    write(*,'(a,1x,i0,2(1x,es25.17e3),*(1x,i0))')'ACTUAL_CONVERGENCE',flag,WK2(1:2),ICFLG(1:n-1)\n    do i=1,n\n      write(*,'(a,2(1x,i0),4(1x,es25.17e3))')'ACTUAL_COEFFICIENT',flag,i,x(i),y(i),d(i),sigma(i)\n    end do")
     compiler=Path('C:/msys64/ucrt64/bin/gfortran.exe');assert SHA(compiler.read_bytes())=='d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371'
-    authority=json.loads((a.inputs/'SOURCE.json').read_text());q=dict(status='RUNNING_DIRECT_ORIGINAL_OPTIONAL_COMPONENT_NOT_SCIENTIFIC_ADMISSION',actual_source=head,source_original_sha256=SHA(original),source_corrected_sha256=SHA(corrected),model_executions=0,commands=[],contexts=[])
+    authority=json.loads((a.inputs/'SOURCE.json').read_text());q=dict(status='RUNNING_DIRECT_ORIGINAL_OPTIONAL_COMPONENT_NOT_SCIENTIFIC_ADMISSION',actual_source=head,source_original_sha256=SHA(original),source_corrected_sha256=SHA(corrected),test_only_visibility_export='SNHCSH is originally private; one PUBLIC declaration exposes the same unchanged routine to the real component driver. No copied physical formula or replacement procedure.',model_executions=0,commands=[],contexts=[])
     def save():(a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n')
     save()
     for opt,build in [('O0',a.build_O0),('O2',a.build_O2)]:
         assert build.exists() and not list(build.iterdir());results={}
         for mode,raw in [('original',original),('corrected',corrected)]:
-            b=build/mode;b.mkdir();(b/'sptabulated.f90').write_bytes(raw);(b/'math.f90').write_text(math_driver());(b/'preprocess.f90').write_text(source)
+            anchor=b'module TSPACK\r\n';assert raw.count(anchor)==1
+            exposed=raw.replace(anchor,anchor+b'   public :: SNHCSH ! explicit component visibility only\r\n',1)
+            assert exposed.replace(b'   public :: SNHCSH ! explicit component visibility only\r\n',b'',1)==raw
+            b=build/mode;b.mkdir();(b/'sptabulated.f90').write_bytes(exposed);(b/'math.f90').write_text(math_driver());(b/'preprocess.f90').write_text(source)
             flags=['-'+opt,'-fcheck=all','-ffree-line-length-none','-ffp-contract=off','-I.','-I'+str(J/'build/swap-obj')]
             for cmd in [[compiler,*flags,'-c','sptabulated.f90'],[compiler,*flags,'-c','math.f90'],[compiler,*flags,'-c','preprocess.f90'],[compiler,'-o',b/'math.exe','math.o','sptabulated.o'],[compiler,'-o',b/'preprocess.exe','preprocess.o','sptabulated.o']]:
                 cmd=list(map(str,cmd));start=time.perf_counter();child=subprocess.run(cmd,cwd=b,capture_output=True,timeout=45);tag=str(len(q['commands']));(b/(tag+'.stdout')).write_bytes(child.stdout);(b/(tag+'.stderr')).write_bytes(child.stderr);q['commands'].append(dict(command=cmd,returncode=child.returncode,seconds=time.perf_counter()-start));save();child.check_returncode()
@@ -83,6 +86,7 @@ def main():
                     error=abs(Decimal.from_float(got)-want);relative=float(error/abs(want)) if want else float(error);max_error=max(max_error,relative)
                     assert math.isfinite(got) and relative<=8e-15,(x,got,str(want),relative)
         full={line.split()[1]:line.split()[3] for line in results['corrected']['positive'].stdout.decode().splitlines() if line.startswith('FULL ')}
+        assert results['corrected']['negative'].stdout.decode().split()[-1]==full['BFF0000000000000']
         original_wrong=[]
         for mode in ['original','corrected']:
             for line in results[mode]['positive'].stdout.decode().splitlines():
