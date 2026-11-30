@@ -1,0 +1,31 @@
+{
+  "audit_id": "NOMACRO-TSPACK-OPTIONAL-COSH-01",
+  "status": "PROPOSED_NOT_QUALIFIED_NOT_B1_ADMISSION",
+  "original_sha256": "bd7c58107c866580b0a30fd4ff2fa9aa022ab9aa970e87ce6886ba99e44a94b9",
+  "corrected_sha256": "d1d112e3b423659e3feef957fb84be72fda26f6abaa6692af53a0e6ba8ed6f02",
+  "scope": "Original SNHCSH optional-output independence; complete modified cosh value for small X whether COSHMM is present, and no write to absent SINHM for negative large X.",
+  "original_sig2_observation": "128 original inner iterations on unchanged topsoil_sand_b2 K table, finite repeated state at SIG=.189894240496395278; both output profiles identical.",
+  "physical_table_values_changed": false,
+  "interpolation_policy_changed": false,
+  "nonlinear_tolerances_changed": false,
+  "original_B0_modified": false,
+  "ordered_literal_edits": [
+    {
+      "before": "        COSHM = XSD2\r\n        if (present(COSHMM)) COSHM = COSHM + COSHMM",
+      "after": "        COSHM = XSD2 + XSD2*F*(F+2.D0)"
+    },
+    {
+      "before": "        IF (X < 0.D0) SINHM = -SINHM",
+      "after": "        IF (X < 0.D0 .AND. present(SINHM)) SINHM = -SINHM"
+    }
+  ],
+  "acceptance": [
+    "Every original source byte outside two literal edits unchanged.",
+    "Original full four-output calls remain bit exact on a symmetric signed argument grid.",
+    "Optional 2/3-output calls match full calls bit exactly after correction.",
+    "Independent Decimal100-digit modified hyperbolic functions establish numerical accuracy.",
+    "Original negative-x absent-SINHM failure is retained separately.",
+    "Original topsoil and subsoil default TSPACK preprocessing terminate with finite coefficients in O0/O2; retain prior censors and exact input hashes."
+  ],
+  "full_model_periods_selected": 0
+}
