@@ -35,9 +35,17 @@ def observe(profile,compiled,inputs):
         if item['heat']==0:assert abs(total)<Decimal('1e-10'),'Original NoHeat full-period water criterion'
     starts=re.findall(r'(?m)^\s*TSTART\s*=\s*(\d{4}-\d{2}-\d{2})\s*(?:!.*)?$',(inputs/'swap.swp').read_bytes().decode('cp1252'));assert len(starts)==1
     cold=[];native_parameters=None;fixed_cache=None;nodes=domain.get('nodes',None)
-    # Actual project node count is in the common native source binding.
-    from explicit_bottom9_runtime import m
-    project=m.e.load(inputs,original_output=True,time_step_policy=q['time_step_policy']);nodes=project.nodes
+    # Parse the original grid directly for both real paths and immutable ZIP
+    # views. Archive reading must not project a filesystem project or HEAD.
+    body=(inputs/'swap.swp').read_bytes().decode('cp1252')
+    tables=re.findall(r'(?mi)^\s*ISUBLAY\s+ISOILLAY\s+HSUBLAY\s+NCOMP\s*\n(.*?)^\* End of table',body,re.S)
+    assert len(tables)==1
+    grid=[line.split('!')[0].split() for line in tables[0].splitlines() if line.split('!')[0].strip()]
+    assert grid and all(len(row)==4 and re.fullmatch(r'[+]?[0-9]+',row[3]) and int(row[3])>0 for row in grid)
+    nodes=sum(int(row[3]) for row in grid);assert 1<=nodes<=1000
+    if not hasattr(inputs,'store'):
+        from explicit_bottom9_runtime import m
+        project=m.e.load(inputs,original_output=True,time_step_policy=q['time_step_policy']);assert nodes==project.nodes
     for low,high in [(1,3),(15,17),(33,35)]:
         values,control=ledger((profile/f'own-{low}/daily.jsonl').read_bytes(),low,high,chemical)
         for revision,(actual,expected) in enumerate(zip(values,rows[low:high]),1):
