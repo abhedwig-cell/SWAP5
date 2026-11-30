@@ -101,9 +101,11 @@ def audit(revision):
                 meta = json.loads((compiled/'BUILD.json').read_text())
                 for name, digest2 in meta['identity']['kernel_sources']:
                     assert SHA(cap.read(name)) == digest2
-                for group in ['donor_generated', 'donor_objects', 'donor_modules']:
+                for name, digest2 in meta['identity']['donor_generated'].items():
+                    assert SHA((compiled/name).read_bytes()) == digest2
+                for group in ['donor_objects', 'donor_modules']:
                     for name, digest2 in meta['identity'][group].items():
-                        assert SHA((compiled/name).read_bytes()) == digest2
+                        assert SHA(store.get('original-provider-build/swap-obj/' + name)) == digest2
                 for name, digest2 in meta['executable_sha256'].items():
                     assert SHA((compiled/('day_' + name)).read_bytes()) == digest2
                 rows, result = observe(ReadView(store, 'current/' + case), compiled, inputs/case)
