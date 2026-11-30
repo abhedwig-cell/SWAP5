@@ -1,0 +1,25 @@
+{
+  "status": "WHOLE_FSI35_WORKFLOW_TRANSPORT_ONLY_INVERSE_PROVEN_CURRENT_CI_QUALIFICATION_PENDING",
+  "actual_parent": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+  "path": ".github/workflows/fci58p-fsi35-postimage-reconciliation.yml",
+  "parent_git_sha256": "e6498dd04c064ac35145c35276604fc34467d98950d12931361891ddaf9703ba",
+  "current_git_sha256": "c4dc696460390f32c54ecb6bf370ce6366bfd8dc30ca435178cfdc9a8d35ccc7",
+  "whole_literal_inverse": {
+    "checkout_insertion": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/integration/**/*.zip\n            !/integration/**/*.zip.part*\n",
+    "checkout_insertions": 2,
+    "fetch_before": "git fetch --no-tags origin ",
+    "fetch_after": "git fetch --no-tags --filter=blob:none origin ",
+    "fetch_replacements": 1
+  },
+  "historical_refs_authority_checks_and_component_commands_unchanged": true,
+  "complete_history_retained": true,
+  "sparse_patterns": [
+    "/*",
+    "!/integration/**/*.zip",
+    "!/integration/**/*.zip.part*"
+  ],
+  "current_running_job_cancelled": false,
+  "physics_or_acceptance_changed": false,
+  "model_periods_replayed": 0,
+  "qualification": "PENDING_REAL_PR_AND_CANONICAL_WORKFLOW_EXECUTION"
+}

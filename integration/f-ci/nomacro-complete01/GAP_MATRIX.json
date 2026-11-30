@@ -4284,6 +4284,16 @@
     "active_selector_build_renderer_helper_implemented": true,
     "helper_routing_integration": "IMPLEMENTED_FIRST_SOURCE_PREFLIGHT_PENDING",
     "scope": "Original active RIA explicit/implicit NoHeat drainage0/1 bottom5/6/8 and numerical heat/Snow primary1/6. Existing original mean1..6; original input validity and runtime qualification remain required.",
-    "current_native_guard_extension": "NoHeat uses the already migrated drainage/bottom state owners; current native binary qualification pending, prior producer792184 compilation retained separately"
+    "current_native_guard_extension": "NoHeat uses the already migrated drainage/bottom state owners; current native binary qualification pending, prior producer792184 compilation retained separately",
+    "declared_input_cases": 60,
+    "declared_NoHeat_input_cases": 12,
+    "declared_thermal_Snow_input_cases": 48,
+    "declared_component_means": [
+      2,
+      6
+    ],
+    "input_derivation": "Only literal original HeatOn/VaporCond/implicit/mean selectors; other original bytes and35 dates preserved. No automatic fallback.",
+    "event_policy": "Explicit existing event closure preselected for implicit Snow/CDE active cases, before execution; original default failure roles retained.",
+    "FSI35_checkout_transport": "Exact whole-workflow inverse; two filtered sparse checkouts and filtered historical fetch, complete history/authorities/component commands unchanged, real workflow qualification pending"
   }
 }
