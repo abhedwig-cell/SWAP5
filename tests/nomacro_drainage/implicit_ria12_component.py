@@ -23,7 +23,9 @@ def main():
     raw=(original/'MOD_RIA.f90').read_bytes();new=correction.source(raw,'MOD_RIA.f90')
     # Full exact original postimage inverse, including every unchanged procedure.
     manifest=json.loads(patch.with_name('manifest.json').read_text())['files']['MOD_RIA.f90']
-    edit=manifest['ordered_literal_edits'][0];before=edit['before'].encode().replace(b'\n',b'\r\n');after=edit['after'].encode().replace(b'\n',b'\r\n')
+    variants=[v for v in manifest['variants'] if v['original_sha256']==SHA(raw)];assert len(variants)==1
+    edit=manifest['ordered_literal_edits'][0];before=edit['before'].encode();after=edit['after'].encode()
+    if variants[0]['ending']=='CRLF':before=before.replace(b'\n',b'\r\n');after=after.replace(b'\n',b'\r\n')
     assert new.count(after)==1 and new.replace(after,before,1)==raw
     (work/'MOD_RIA.f90').write_bytes(new);(work/'original_MOD_RIA.f90').write_bytes(raw)
     base=(original/'swap_base.f90').read_bytes();(work/'swap_base.f90').write_bytes(base)

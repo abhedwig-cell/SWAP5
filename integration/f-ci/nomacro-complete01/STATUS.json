@@ -3,7 +3,7 @@
   "baseline": "b6dc588ef283fc141cb2d6b942c29912ba6bde96",
   "canonical": "ca03da410b291a4b278d545cf84b73873b9dbcd3",
   "branch": "codex/nomacro-implicit-ria12-state20",
-  "last_commit": "dd21e1a57809a75f770b3412b52bd0e7de4d9daa",
+  "last_commit": "9ae37bed0a556631304a57948132a3160b8ca0e6",
   "status": "PARTIAL",
   "functional_completeness": "PARTIAL",
   "scientific_equivalence": "NOT_QUALIFIED",
@@ -38070,16 +38070,34 @@
     "scope": "SWKMEAN2 SWBOTB6 SWDRA1 SWSOPHY1 SWKIMPL1 water/CDE original monthly no Snow/Frost/hysteresis/vapor"
   },
   "implicit_ria12_state20": {
-    "status": "COMPONENT_IMPLEMENTED_QUALIFICATION_PENDING",
+    "status": "WINDOWS_COMPONENT_AND_EIGHT_ORIGINAL35DAY_RUNTIME_CONTEXTS_QUALIFIED_PORTABLE_AND_ADMISSION_PENDING",
     "scope": "Original liquid Jacobian for model12 with inactive HeatOn/VaporCond; thermal/Snow water/CDE runtime composition pending",
-    "source_inventory": "ORIGINAL_SOURCE_STATE20_COMPILER_READER_DISPATCH_RAW_V1.json",
+    "source_inventory": "ORIGINAL_SOURCE_STATE20_GNU_PREPARED_COMPILER_READER_DISPATCH_RAW_V3.json",
     "original_compiler_parse_units": 63,
     "original_units_parsed": 59,
     "technical_parse_failures": 4,
     "valid_reachability_inventory": "NOT_ESTABLISHED",
     "global_family_counts": "UNKNOWN",
     "global_gap_counts": "UNKNOWN",
-    "next_step": "Compile actual original/corrected RIA closure O0/O2; then bind real implicit flag/mean in a new native composition before runtime qualification",
-    "macro_work_touched": false
+    "next_step": "Public transactions, original GNU Ubuntu O0/O2, full source inverse and affected prior-source preservation; then actual admission gates",
+    "macro_work_touched": false,
+    "current_physical_source": "9ae37bed0a",
+    "Windows_primary_contexts": 8,
+    "Windows_primary_days": 280,
+    "Windows_exact_cold_windows": 24,
+    "Windows_native_own_positives": 8,
+    "Windows_compiled_native_refusals": 160,
+    "implicit_mean_qualified": 1,
+    "component_optimizations": [
+      "O0",
+      "O2"
+    ],
+    "component_queries_per_optimization": 430,
+    "component_max_relative_FD_error": "1.885007482234290078882005796383674e-14",
+    "original_dispatch_interior_counterexamples": 9,
+    "prepared_original_source_units_parsed": 63,
+    "prepared_technical_parse_failures": 0,
+    "new_Snow_native_composition_fixed": true,
+    "prior_missing_Snow_input_witness_not_relabelled": true
   }
 }
