@@ -79,8 +79,9 @@ def audit():
                              actual_working_sha256=hashlib.sha256(working).hexdigest(),
                              role='complete_literal_inverse' if path in CHANGED else 'explicit_new_source')
     # The tillage component is deliberately not dispatched by any active caller.
-    references = git('grep', '-l', 'original_tillage_checkpoint', head, '--', 'app', 'src', 'tools').decode().splitlines()
-    assert references == [], references
+    references = subprocess.run(['git', 'grep', '-l', 'original_tillage_checkpoint', head,
+                                 '--', 'app', 'src', 'tools'], cwd=R, capture_output=True)
+    assert references.returncode == 1 and not references.stdout and not references.stderr
     assert git('rev-parse', 'HEAD').decode().strip() == head
     return dict(status='COMPLETE_CURRENT_PHYSICAL_SOURCE_INVERSE_TO_ADMITTED_M16_PASS',
                 actual_observer=head, admitted_parent=PARENT, actual_scientific_producer=SCIENTIFIC,
