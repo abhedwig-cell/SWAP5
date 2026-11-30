@@ -94,3 +94,5 @@ def render_macro(text,project):
         if body.count(anchor)!=1:raise ValueError('Changed implicit RIA12 native EOF owner')
         body=body.replace(anchor,'        call ria12_checkpoint(unit,'+restoring+')\n'+anchor,1)
     return text[:low]+body+text[high:]
+
+# NEVER MERGE actual source identity negative
