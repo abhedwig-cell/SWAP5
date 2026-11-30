@@ -1,14 +1,18 @@
-"""Proposed original optional-output correction; exact original identity only."""
+"""Exact ordered original TSPACK correction; declared source encodings only."""
 from pathlib import Path
 import hashlib,json
 
 def source(original):
     manifest=json.loads(Path(__file__).with_name('manifest.json').read_text())
-    if hashlib.sha256(original).hexdigest()!=manifest['original_sha256']:raise ValueError('Foreign original TSPACK source')
+    digest=hashlib.sha256(original).hexdigest()
+    if digest==manifest['original_sha256']:ending='CRLF';expected=manifest['corrected_sha256']
+    elif digest==manifest['original_lf_sha256']:ending='LF';expected=manifest['corrected_lf_sha256']
+    else:raise ValueError('Foreign original TSPACK source')
     corrected=original
     for edit in manifest['ordered_literal_edits']:
         old=edit['before'].encode();new=edit['after'].encode()
-        if corrected.count(old)!=1:raise ValueError('Changed original SNHCSH seam')
+        if ending=='LF':old=old.replace(b'\r\n',b'\n');new=new.replace(b'\r\n',b'\n')
+        if corrected.count(old)!=1:raise ValueError('Changed original TSPACK seam')
         corrected=corrected.replace(old,new,1)
-    if hashlib.sha256(corrected).hexdigest()!=manifest['corrected_sha256']:raise ValueError('Foreign corrected TSPACK source')
+    if hashlib.sha256(corrected).hexdigest()!=expected:raise ValueError('Foreign corrected TSPACK source')
     return corrected

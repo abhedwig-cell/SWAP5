@@ -27,5 +27,8 @@
     "Original negative-x absent-SINHM failure is retained separately.",
     "Original topsoil and subsoil default TSPACK preprocessing terminate with finite coefficients in O0/O2; retain prior censors and exact input hashes."
   ],
-  "full_model_periods_selected": 0
+  "full_model_periods_selected": 0,
+  "original_lf_sha256": "c52278b36eb0aad701171bf9608bb5e318384695eaa79862671770759182d807",
+  "corrected_lf_sha256": "040e4b955e8dccc2bc4cdcbecd8a243663b389d9bac155ee51f59be12fd36c8b",
+  "source_encodings": "Two explicitly hashed pure CRLF/LF sources; preserve actual input encoding and every byte outside literal edits. Mixed or foreign sources refused."
 }
