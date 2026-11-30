@@ -49,6 +49,8 @@ contains
    integer(int64),allocatable::parameters(:),paired(:)
    integer::ios
    if(.not.allocated(expected))error stop 'Missing pre-read implicit RIA12 immutable capture'
+   ! Recheck the original input cache after the parent's physical-state read.
+   call ria12_capture_inputs()
    if(restoring)then
      allocate(header(size(expected)),witness(size(expected)),parameters(size(parameter_bits)),paired(size(parameter_bits)))
      read(unit,iostat=ios)parameters,paired,header,witness

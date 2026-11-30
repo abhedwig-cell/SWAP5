@@ -49,6 +49,9 @@ def selection(project):
 
 
 def magic(project):
+    from implicit_ria12_state import selected as ria12_implicit_selected,CODECS as ria12_implicit_codecs
+    ria12_implicit=ria12_implicit_selected(project)
+    if ria12_implicit is not None:return ria12_implicit_codecs[(ria12_implicit['snow'],ria12_implicit['kind'])]
     from original_ria12_thermal import selection as ria12_thermal_selection,CODECS as ria12_thermal_codecs
     thermal=ria12_thermal_selection(project.input_directory,project.original_output)
     if thermal is not None:return ria12_thermal_codecs[(thermal['snow'],thermal['kind'])]
@@ -85,6 +88,9 @@ def metadata(project):
     from original_ria12_thermal import metadata as ria12_thermal_metadata
     thermal=ria12_thermal_metadata(project)
     if thermal is not None:result['original_ria12_thermal']=thermal
+    from implicit_ria12_state import metadata as ria12_implicit_metadata
+    ria12_implicit=ria12_implicit_metadata(project)
+    if ria12_implicit is not None:result['implicit_ria12_state']=ria12_implicit
     return result
 
 
@@ -134,6 +140,9 @@ def render_macro(source,project):
         anchor=f'        call hybrid_output_calendar_checkpoint(unit,{restore})';assert source.count(anchor)==1
         source=source.replace(anchor,f'        call hybrid_output_thermal_checkpoint(unit,{restore})\n'+anchor,1)
     from original_ria12_thermal import render_macro as ria12_thermal_macro
+    from implicit_ria12_state import selected as ria12_implicit_selected,render_macro as ria12_implicit_macro
+    if ria12_implicit_selected(project) is not None:
+        return ria12_implicit_macro(prefix+source+suffix,project)
     return ria12_thermal_macro(prefix+source+suffix,project)
 
 
