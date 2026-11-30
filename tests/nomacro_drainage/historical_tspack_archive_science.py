@@ -74,6 +74,16 @@ def audit(revision):
     with ExitStack() as stack:
         source=GitArchiveSource(R,revision);store=Archive(source,'HISTORICAL_TSPACK_STATE18_WINDOWS_RAW_V1',stack)
         assert store.record['sha256']=='3318af531df5564c6437e6bc3b1ed9dcff8c781a31d9d417e64d052baa41bab7'
+        for member in store.names:store.get(member)
+        captured=Archive(source,'HISTORICAL_TSPACK_STATE18_ACTUAL_SOURCE_BYTES_V1',stack)
+        assert captured.record['sha256']=='d53b78374ec7daf3182e29e5a72dcd2ab987284e791e66ae491c10bbb4a052fa'
+        assert captured.record['actual_scientific_producer']==PRODUCER
+        expected={line.split('\t',1)[1]:line.split('\t',1)[0].split()[2] for line in source.git('ls-tree','-r',PRODUCER).decode().splitlines()}
+        for name,item in captured.names.items():
+            value=captured.get(name)
+            blob=lambda raw:hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+            assert item['git_blob']==expected[name]
+            assert expected[name] in (blob(value),blob(value.replace(b'\r\n',b'\n')))
         # Exact accepted historical input bytes, rather than a regenerated table.
         old=GitArchiveSource(R,M,prefix='integration/nomacro-coverage01')
         record=json.loads((old/'BLOCK_G_FIRST_PCHIP_ALL_ARCHIVE.json').read_text());raw=(old/record['archive']).read_bytes()
@@ -89,6 +99,9 @@ def audit(revision):
                 version='v2' if (case,opt)==('soil-tables','O0') else 'v1'
                 profile=ReadView(store,'observations/historical-tspack18-full-'+case+'-'+opt+'-'+version)
                 compiled=ReadView(store,'compiled/closure18-default-'+case+'-'+opt+'-v1/bundle')
+                meta=json.loads((compiled/'BUILD.json').read_text())
+                for name,digest in meta['identity']['kernel_sources']:assert SHA(captured.get(name))==digest
+                for name,digest in meta['identity']['donor_generated'].items():assert SHA((compiled/name).read_bytes())==digest
                 rows,item=observe(profile,compiled,inputs/case);assert item['actual_scientific_producer']==PRODUCER
                 contexts.append(item)
                 if case in pairs:assert pairs[case]==rows
