@@ -100,13 +100,22 @@ def transactions():
             assert all(value is True for value in q['transactions'].values()) and q['compiler_executions']==q['full_periods_replayed']==0
             assert q['literal_controller_sha256']==SHA((R/'tests/nomacro_scheduled_subsurface/cde_clock_controls.py').read_bytes())
             rows=[json.loads(line) for line in primary.get('observations/implicit-tabular19-full-soil-tables-'+opt+'-v2/trajectory/daily.jsonl').splitlines()]
+            bundle='closure19-implicit-table-CDE-O0-v4' if opt=='O0' else 'closure19-implicit-table-CDE-O2-v1'
+            meta=json.loads(primary.get('compiled/'+bundle+'/bundle/BUILD.json'))
+            epoch=meta['identity']['original_output']['original_output_epoch']
+            origin=primary.get('observations/implicit-tabular19-full-soil-tables-'+opt+'-v2/trajectory/accepted-column-1-day-4.zip')
             payloads=[]
             for file,day in [('external/trial-1/accepted-column-1-day-5.zip',5),('external/trial-2/accepted-column-1-day-5.zip',5),
                              ('external/accepted-column-1-day-5.zip',5),('recovered/trial-1/accepted-column-1-day-6.zip',6)]:
                 with zipfile.ZipFile(io.BytesIO(store.get(opt+'/actual/'+file))) as z:
                     receipt=json.loads(z.read('checkpoint.json'));row=receipt['receipt']
+                    if file=='external/accepted-column-1-day-5.zip':
+                        assert row['coupling']==dict(id='original-output',revision=1,origin_revision=0,
+                            origin_sha256=SHA(origin),origin_day=4,window_day1900=[epoch+4,epoch+5],forcing='original-project')
+                        assert set(row)==set(rows[day-1])|{'coupling'}
+                    else:assert set(row)==set(rows[day-1])
                     assert row['revision']==1 and rows[day-1]['revision']==day
-                    assert set(row)==set(rows[day-1]) and all(row[k]==rows[day-1][k] for k in row if k!='revision')
+                    assert all(row[k]==rows[day-1][k] for k in rows[day-1] if k!='revision')
                     for name,digest in receipt['files'].items():assert SHA(z.read(name))==digest
                     payloads.append({name:z.read(name) for name in ('macro.bin','result.end')})
             assert payloads[0]==payloads[1]==payloads[2]
