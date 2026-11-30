@@ -29,7 +29,8 @@ from local_wetting_time import POLICY as LOCAL_WETTING_TIME_POLICY
 TIME_POLICIES = (ORIGINAL_TIME_POLICY,NO_MACRO_TIME_POLICY,PHYSICAL_GROWTH_TIME_POLICY,EVENT_CLOSURE_TIME_POLICY,IRRIGATION_PULSE_TIME_POLICY,LOCAL_WETTING_TIME_POLICY)
 ORIGINAL_SOIL_TABLE_POLICY = 'original-tspack-v1'
 PCHIP_SOIL_TABLE_POLICY = 'original-pchip-v1'
-SOIL_TABLE_POLICIES = (ORIGINAL_SOIL_TABLE_POLICY,PCHIP_SOIL_TABLE_POLICY)
+from corrected_tspack import POLICY as CORRECTED_TSPACK_SOIL_TABLE_POLICY
+SOIL_TABLE_POLICIES = (ORIGINAL_SOIL_TABLE_POLICY,PCHIP_SOIL_TABLE_POLICY,CORRECTED_TSPACK_SOIL_TABLE_POLICY)
 ALWAYS_WATER_POLISH = 'strict-water-always-polish-v1'
 INTERIOR_WATER_POLISH = 'strict-water-half-interior-polish-v1'
 from ria12_water_polish import POLICY as RIA12_WATER_POLISH
@@ -291,6 +292,10 @@ def build(reference, output, trace_richards=False, checkpoint_day=None, budget_r
         source=replace(source,'logical, parameter :: use_TSPACK = .TRUE.',
                               'logical, parameter :: use_TSPACK = .FALSE.')
         (output/'sptabulated.f90').write_text(source,encoding='cp1252')
+        patched.insert(0,'sptabulated')
+    if project.soil_table_policy == CORRECTED_TSPACK_SOIL_TABLE_POLICY:
+        from corrected_tspack import source as corrected_table_source
+        (output/'sptabulated.f90').write_bytes(corrected_table_source((donor_build/'swap-selected/sptabulated.f90').read_bytes()))
         patched.insert(0,'sptabulated')
     if not project.macro and project.time_step_policy in (NO_MACRO_TIME_POLICY,PHYSICAL_GROWTH_TIME_POLICY):
         render_no_macro_timecontrol(donor_build/'swap-selected',output)
@@ -1165,6 +1170,9 @@ end module plant_interface""")
         build_identity['soil_table_policy'] = project.soil_table_policy if soil_tables else None
         if project.soil_table_policy == PCHIP_SOIL_TABLE_POLICY:
             build_identity['soil_table_policy_source'] = sha(Path(__file__))
+        if project.soil_table_policy == CORRECTED_TSPACK_SOIL_TABLE_POLICY:
+            from corrected_tspack import identity as corrected_table_identity
+            build_identity['soil_table_correction'] = corrected_table_identity()
         build_identity['solute_step_policy'] = project.solute_step_policy if project.solute else None
         if project.solute_step_policy == TRANSACTIONAL_SOLUTE_STEP_POLICY:
             build_identity['solute_step_policy_source'] = sha(APP/'solute_step_policy.py')

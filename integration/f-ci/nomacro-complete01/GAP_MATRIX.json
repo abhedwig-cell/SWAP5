@@ -3545,7 +3545,7 @@
     "admission_archive_sha256": "d4ec3ee6947288d7a0d21d9d9b393c1178d2e7fca50d9651cc5eb9d78c9e9564"
   },
   "gardner_snow9_nonfinite": {
-    "classification": "NUMERICAL_DEFECT",
+    "classification": "LEGACY_DEFECT",
     "actual_source": "3be78ad24d2bce348f38a26e289af0f4846c5883",
     "scope": [
       "gardner-snow-paired9-explicit-water",
@@ -3555,7 +3555,24 @@
     "raw_archive": "CLOSED_GARDNER_STATE12_FIRST_LOCAL_SUCCESSES_FAILURES_RAW_V1.json",
     "scientific_choice_or_numerical_repair_not_invented": true,
     "blocks_independent_closed_Mualem_Gardner58_qualification": false,
-    "still_a_historical_migration_gap": true
+    "still_a_historical_migration_gap": true,
+    "previous_record_preserved": {
+      "classification": "NUMERICAL_DEFECT",
+      "actual_source": "3be78ad24d2bce348f38a26e289af0f4846c5883",
+      "scope": [
+        "gardner-snow-paired9-explicit-water",
+        "gardner-mixed2-1-snow-paired9-explicit-cde"
+      ],
+      "observed": "Nonfinite pond availability during actual Snowmelt; original full-main reference positive control unresolved, no LEGACY_DEFECT assertion",
+      "raw_archive": "CLOSED_GARDNER_STATE12_FIRST_LOCAL_SUCCESSES_FAILURES_RAW_V1.json",
+      "scientific_choice_or_numerical_repair_not_invented": true,
+      "blocks_independent_closed_Mualem_Gardner58_qualification": false,
+      "still_a_historical_migration_gap": true
+    },
+    "status": "ORIGINAL_NONFINITE_REPRODUCED_ON_EXACT_INPUTS_WITH_FINITE_MODEL3_CONTROLS",
+    "independent_audit": "CLOSED_REFERENCE_STATE17_INDEPENDENT_CAUSAL_AUDIT_V1.json",
+    "remaining_source_level_causal_question": "UNKNOWN first invalid original physical operation; no correction or tolerance change authorized by this evidence.",
+    "original_current_failures_remain_unqualified": true
   },
   "closed_implicit_state13": {
     "status": "FOUR_ORIGINAL_PORTABLE_AND_INDEPENDENT_ARCHIVE_PROFILES_PASS_FORMAL_ADMISSION_PENDING",
@@ -3689,7 +3706,7 @@
     },
     "qualified_contexts": 56
   },
-  "canonical": "857b25a81c88626075b91f46a3fb42e9fce801f3",
+  "canonical": "bd9b3b2e74e93fccb8bbcc8b06822efcd740f349",
   "closed_implicit_state13_admission": {
     "status": "ACTUAL_CANONICAL1004_CLOSED_IMPLICIT_STATE_ADMISSION_VERIFIED",
     "PR": 1812,
@@ -3846,12 +3863,12 @@
     "classification": "COMPOSITION_MISSING",
     "actual_parent": "857b25a81c88626075b91f46a3fb42e9fce801f3",
     "scope": "Original fitted model1 implicit/history1or2 initial1or2 non-daily ordinary closed water/CDE state composition; original physical parameters and controls remain exact.",
-    "status": "24_PORTABLE_CONTEXTS_AND_LOCAL_ORIGINAL_NATIVE_RECOVERY_PASS_CURRENT_PUBLIC_PENDING",
+    "status": "ACTUAL_CANONICAL1068_ADMITTED",
     "local_scientific_contexts": 12,
     "local_primary_days": 420,
     "new_qualified_contexts": 24,
-    "new_admitted_contexts": 0,
-    "canonical_admission": false,
+    "new_admitted_contexts": 24,
+    "canonical_admission": true,
     "original_failure_roles_retained": true,
     "unchanged_model_periods_replayed": false,
     "current_native_positives": 28,
@@ -3864,6 +3881,56 @@
     "portable_compiled_refusals": 744,
     "portable_external_transactions": 24,
     "original_gap_classification": "COMPOSITION_MISSING",
-    "remaining_classification": "EVIDENCE_ONLY"
+    "remaining_classification": "CLOSED_FOR_DECLARED_FINITE_BATCH",
+    "actual_canonical": "bd9b3b2e74e93fccb8bbcc8b06822efcd740f349",
+    "receipt": "CLOSED_JOINT_HISTORY_STATE16_MERGE_RECEIPT_V1.json",
+    "admission_archive_sha256": "4d8e66f7cc3996da651fb024625dadea43edfff29eece7703e7d08c3570b8683",
+    "next_action": "Continue source-ordered functional gap closure; original failed native roles and two Gardner/Snow gaps remain explicit."
+  },
+  "closed_reference_state17": {
+    "status": "ORIGINAL_MIXED_SDK_GARDNER_SNOW_NONFINITE_REPRODUCED_WITH_VALID_MODEL3_CONTROLS",
+    "classification": "LEGACY_DEFECT",
+    "contract": "CLOSED_REFERENCE_STATE17_BINARY_BUFFER_DIAGNOSTIC_CONTRACT_V1.json",
+    "original_full_reference_causality": "UNKNOWN",
+    "qualified_B1": false,
+    "new_admitted_contexts": 0,
+    "independent_audit": "CLOSED_REFERENCE_STATE17_INDEPENDENT_CAUSAL_AUDIT_V1.json",
+    "raw_archive": "CLOSED_REFERENCE_STATE17_ORIGINAL_CSV_AND_FULL_CAUSAL_RAW_V1.json",
+    "original_CSV_failure_separate": true,
+    "original_mixed_SDK_only": true,
+    "exact_source_level_first_invalid_operation": "UNKNOWN",
+    "new_scientific_contexts_admitted": 0
+  },
+  "original_tillage_private_state17": {
+    "status": "POST_EVENT_PRIVATE_STATE_AND_COLD_STREAM_COMPONENT_INDEPENDENT_PASS_NOT_ACTIVE",
+    "classification": "COMPOSITION_MISSING",
+    "actual_producer": "338eda4aa58fe4cb2ef33e50e51bb431fae1ff00",
+    "independent_audit": "ORIGINAL_TILLAGE_POST_EVENT_PRIVATE_STATE_INDEPENDENT_V2.json",
+    "raw": "ORIGINAL_TILLAGE_POST_EVENT_PRIVATE_STATE_RAW_V2.json",
+    "original_private_fields": 30,
+    "captured_live_fields": 26,
+    "technical_O0_O2_cold_positives": 2,
+    "technical_cold_refusals": 16,
+    "physical_model_periods": 0,
+    "frontend_activation": false,
+    "new_scientific_contexts_admitted": 0,
+    "scientific_input_status": "MISSING original active SWTILL management/density case; local path or immutable source requested.",
+    "remaining": [
+      "pre-event original initialization state",
+      "trusted immutable table/source identity and full coupled BDENS/MvG/water restoration",
+      "original output/trial/native owner integration",
+      "real original scientific trajectories and owning admission gates"
+    ]
+  },
+  "historical_tspack_state18": {
+    "classification": "LEGACY_DEFECT_WITH_CORRECTED_FUNCTIONAL_RECOVERY_NOT_CANONICALLY_ADMITTED",
+    "policy": "original-tspack-optional-and-workspace-corrected-v1",
+    "authority": "HISTORICAL_TSPACK_STATE18_WINDOWS_INDEPENDENT_V2.json",
+    "portable_authority": "HISTORICAL_TSPACK_STATE18_UBUNTU_INDEPENDENT_V3.json",
+    "functional_contexts": 8,
+    "primary_days": 8768,
+    "exact_cold_windows": 32,
+    "historical_family_closed": false,
+    "remaining": "Actual current public/source/raw/inherited/publication and canonical admission; tabular implicit composition unqualified; full valid configuration space incomplete."
   }
 }

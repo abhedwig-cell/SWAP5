@@ -1,0 +1,58 @@
+{
+  "status": "COMPLETE_CURRENT_PHYSICAL_SOURCE_INVERSE_TO_ADMITTED_M16_PASS",
+  "actual_observer": "012b474e0c42ebbf723b37fa67e12b06e05a9dc2",
+  "admitted_parent": "bd9b3b2e74e93fccb8bbcc8b06822efcd740f349",
+  "actual_scientific_producer": "35df9496e03dd99f334d416b99e7cf976e64dafb",
+  "changed_physical_files": {
+    "app/hybrid_water/corrected_tspack.py": {
+      "git_sha256": "96f83ca251a6c89a356e8dd9532598e507a8acf3b38c51ebccd663c339861c48",
+      "actual_working_sha256": "96f83ca251a6c89a356e8dd9532598e507a8acf3b38c51ebccd663c339861c48",
+      "role": "explicit_new_source"
+    },
+    "app/hybrid_water/daily_coupling.py": {
+      "git_sha256": "e6ba1b761022525974843abdcac36bf524a1b5968587a35d8078dc1d78587e50",
+      "actual_working_sha256": "06469bb5b8bd85eeefb8fe72198c93555112ad42eb6c82a8a681d1af9687f00b",
+      "role": "complete_literal_inverse"
+    },
+    "app/hybrid_water/daily_host.py": {
+      "git_sha256": "9ffb2366dba0cc3334665eaec67886d8967fe8f3b710978be54f5b96d67fd1c2",
+      "actual_working_sha256": "d90730efcc6d4c9bc80760cb74cdf92e5611a2ce7604386e78b27f56807a7f8f",
+      "role": "complete_literal_inverse"
+    },
+    "app/hybrid_water/original_tillage_checkpoint.py": {
+      "git_sha256": "445095b0a2a4aa974ca41ef728520067d6877fb047097c3d97a90cf83b30ed89",
+      "actual_working_sha256": "445095b0a2a4aa974ca41ef728520067d6877fb047097c3d97a90cf83b30ed89",
+      "role": "explicit_new_source"
+    },
+    "reference/swap-4.3.1/patches/NOMACRO-TSPACK-OPTIONAL-COSH-01/manifest.json": {
+      "git_sha256": "d5c91b1c3a87f27a11324e12405785d7a11fad6a93ed96d0f595b1d07ba76ecb",
+      "actual_working_sha256": "69de741ce21eb34f20783bca0b1d79f1cf92a5389972c516c6f3ed09c01499da",
+      "role": "explicit_new_source"
+    },
+    "reference/swap-4.3.1/patches/NOMACRO-TSPACK-OPTIONAL-COSH-01/source.py": {
+      "git_sha256": "f0044c350cf3a89e6c648452cb051c0293eb0cde660f0a6047b5cf75beedb584",
+      "actual_working_sha256": "b72d5293348e43b2a10f50af387d7a2ec2a6a4ad293cc44e6ff5e08737decc39",
+      "role": "explicit_new_source"
+    },
+    "reference/swap-4.3.1/patches/NOMACRO-TSPACK-WORKSPACE-01/manifest.json": {
+      "git_sha256": "ba2905f32b20509058126fb88fbbd9f817b39b3d7e59f26847dc6a7cc001e8d6",
+      "actual_working_sha256": "b00ee957471a5b99e6113c30c61f79065d4d814110e841613c60db55f3562ab7",
+      "role": "explicit_new_source"
+    },
+    "reference/swap-4.3.1/patches/NOMACRO-TSPACK-WORKSPACE-01/source.py": {
+      "git_sha256": "f0044c350cf3a89e6c648452cb051c0293eb0cde660f0a6047b5cf75beedb584",
+      "actual_working_sha256": "b72d5293348e43b2a10f50af387d7a2ec2a6a4ad293cc44e6ff5e08737decc39",
+      "role": "explicit_new_source"
+    }
+  },
+  "other_physical_sources_exact_to_parent": true,
+  "previous_original_and_PCHIP_policy_branches_literal_exact": true,
+  "old_BUILD_identity_rebound": false,
+  "old_raw_scientific_producer_rebound": false,
+  "inactive_tillage_component_not_frontend_admitted": true,
+  "source_identity_projection": false,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "whole_historical_completion": "PARTIAL",
+  "whole_scientific_equivalence": "NOT_QUALIFIED"
+}

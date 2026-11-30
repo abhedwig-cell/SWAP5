@@ -411,6 +411,10 @@ def validate_bundle(bundle, reference, project):
             raise ValueError('Bundle soil-table interpolation policy differs')
         if project.soil_table_policy == h.PCHIP_SOIL_TABLE_POLICY and identity.get('soil_table_policy_source') != h.sha(h.APP/'daily_host.py'):
             raise ValueError('Bundle soil-table selection source differs')
+        if project.soil_table_policy == h.CORRECTED_TSPACK_SOIL_TABLE_POLICY:
+            from corrected_tspack import identity as corrected_table_identity
+            if identity.get('soil_table_correction') != corrected_table_identity():
+                raise ValueError('Bundle ordered original TSPACK correction differs')
     if not project.macro:
         expected=project.solute_step_policy if project.solute else None
         if identity.get('solute_step_policy') != expected:

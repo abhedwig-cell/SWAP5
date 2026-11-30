@@ -1,0 +1,49 @@
+{
+  "status": "PREREGISTERED_CORRECTED_ORIGINAL_DEFAULT_TSPACK_FUNCTIONAL_BATCH",
+  "scope": "NOMACRO only; no macro edits or process interruption",
+  "canonical": "bd9b3b2e74e93fccb8bbcc8b06822efcd740f349",
+  "policy": "original-tspack-optional-and-workspace-corrected-v1",
+  "classification": "LEGACY_DEFECT_WITH_FUNCTIONAL_RECOVERY_PENDING",
+  "original_C0_policy_preserved": true,
+  "PCHIP_not_substituted": true,
+  "ordered_corrections": [
+    "NOMACRO-TSPACK-OPTIONAL-COSH-01",
+    "NOMACRO-TSPACK-WORKSPACE-01"
+  ],
+  "measured_component_gates": [
+    "O0/O2 original four-output bit identity and independent Decimal100",
+    "Original optional output error and negative missing-output crash retained",
+    "Original SIG2 inner128 censor retained",
+    "Corrected default original topsoil/subsoil finite coefficients and DYP below unchanged.01 criterion",
+    "Exact minimum nonperiodic workspace with strict bounds; periodic/minus-one technical controls selected"
+  ],
+  "physical_input_authority": "Canonical BLOCK_G_FIRST_PCHIP_ALL_RAW exact soil-tables and water-soil-tables inputs; interpolation policy is separate, input bytes unchanged.",
+  "new_full_periods_selected": 4,
+  "days_each": 1096,
+  "scientific_justification": "The unchanged original default TSPACK startup was censored. Its demonstrated numerical corrections change only table preprocessing/evaluation; first complete default-TSPACK input trajectories and their actual year-boundary native continuation have no accepted predecessor and cannot inherit PCHIP physical results.",
+  "expected_compile_seconds_each": 60,
+  "expected_model_cap_seconds_each": 240,
+  "own_cold_windows_each": [
+    [
+      2,
+      4
+    ],
+    [
+      364,
+      367
+    ],
+    [
+      729,
+      732
+    ],
+    [
+      1094,
+      1096
+    ]
+  ],
+  "required_mass_guards": "Existing unchanged independent/kernel1e-10cm and chemical1e-10mg/cm2",
+  "no_broad_unaffected_period_replay": true,
+  "whole_migration": "PARTIAL",
+  "scientific_equivalence": "NOT_QUALIFIED",
+  "canonical_admission": false
+}
