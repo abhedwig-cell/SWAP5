@@ -957,7 +957,9 @@ end module plant_interface""")
     from original_ria12_thermal import apply_build as ria12_thermal_build
     patched=ria12_thermal_build(output,donor_build,project,patched)
     from original_ria12_corrected import apply_build as ria12_corrected_build
-    patched=ria12_corrected_build(output,donor_build,project,patched)
+    from implicit_ria12_noheat_state import selected as noheat_ria12_selected
+    if noheat_ria12_selected(project) is None:
+        patched=ria12_corrected_build(output,donor_build,project,patched)
     from ria12_water_polish import apply_build as ria12_water_polish_build
     patched=ria12_water_polish_build(output,donor_build,project,patched)
     from frost_boundary_terminal_trial import apply_build as plate_terminal_build
@@ -995,6 +997,7 @@ end module plant_interface""")
                     *([str(output/'cde_interval_receipt.o')] if age_calendar and age_calendar.get('cde_interval_output',False) else []),
                     *([str(output/'implicit_tabular_output_domain.o')] if 'implicit_tabular_output_domain' in patched else []),
                     *([str(output/'implicit_ria12_state_native.o')] if 'implicit_ria12_state_native' in patched else []),
+                    *([str(output/'implicit_ria12_noheat_state_native.o')] if 'implicit_ria12_noheat_state_native' in patched else []),
                     *([str(output/'cde_clock_events.o')] if age_calendar and age_calendar.get('cde_clock_output',False) else []),
                     *([str(output/'original_output_hysteresis_domain.o')] if age_calendar and age_calendar.get('swhyst',0) in (1,2) and not age_calendar.get('aquifer_output',False) and not age_calendar.get('thermal_output',False) else []),
                     *([str(output/'original_output_aquifer_domain.o')] if age_calendar and age_calendar.get('aquifer_output',False) else []),

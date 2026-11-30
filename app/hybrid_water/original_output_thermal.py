@@ -49,9 +49,9 @@ def selection(project):
 
 
 def magic(project):
-    from implicit_ria12_state import selected as ria12_implicit_selected,CODECS as ria12_implicit_codecs
+    from implicit_ria12_state import selected as ria12_implicit_selected,native_magic as ria12_implicit_magic
     ria12_implicit=ria12_implicit_selected(project)
-    if ria12_implicit is not None:return ria12_implicit_codecs[(ria12_implicit['snow'],ria12_implicit['kind'])]
+    if ria12_implicit is not None:return ria12_implicit_magic(ria12_implicit)
     from original_ria12_thermal import selection as ria12_thermal_selection,CODECS as ria12_thermal_codecs
     thermal=ria12_thermal_selection(project.input_directory,project.original_output)
     if thermal is not None:return ria12_thermal_codecs[(thermal['snow'],thermal['kind'])]

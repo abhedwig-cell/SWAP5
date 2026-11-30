@@ -21,6 +21,9 @@ def selection(directory,original_output=True):
     if not directory:return None
     text=(Path(directory)/'swap.swp').read_text(encoding='cp1252')
     if not requested(text):return None
+    from implicit_ria12_noheat_state import selection as noheat_domain
+    noheat=noheat_domain(directory,original_output)
+    if noheat is not None:return noheat
     from original_ria12_thermal import selection as domain
     from experimental_project import switches
     item=domain(directory,original_output,implicit=True)
@@ -30,6 +33,9 @@ def selection(directory,original_output=True):
 
 def describe(text,selectors,boundary,original_output):
     if not requested(text):return None
+    if selectors.get('SWHEA')==0:
+        from implicit_ria12_noheat_state import describe as noheat_description
+        return noheat_description(text,selectors,boundary,original_output)
     fixed=dict(SWMACRO=0,SWKIMPL=1,SWSOPHY=0,SWHYST=0,SWFROST=0,SWDRA=1,SWBOTB=6,SWBBCFILE=0,SWHEA=1,SWCALT=2,SWBR=0,SWMETDETAIL=0)
     if original_output is False or any(selectors.get(k)!=v for k,v in fixed.items()) or boundary.get('SWBOTB')!=6:
         raise ValueError('Implicit RIA12 requires its explicit original-output primary thermal domain')
@@ -55,6 +61,8 @@ def source(raw,name):
 def metadata(project):
     item=selected(project)
     if item is None:return None
+    from implicit_ria12_noheat_state import POLICY as NOHEAT_POLICY,metadata as noheat_metadata
+    if item['policy']==NOHEAT_POLICY:return noheat_metadata(project)
     sha=lambda p:hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
     return dict(item,native_codec=CODECS[(item['snow'],item['kind'])].decode(),
                 source_sha256=sha(Path(__file__)),native_provider_sha256=sha(PROVIDER),
@@ -64,6 +72,9 @@ def metadata(project):
 
 
 def apply_build(output,donor_build,project,patched):
+    from implicit_ria12_noheat_state import POLICY as NOHEAT_POLICY,apply_build as noheat_build
+    item=selected(project)
+    if item is not None and item['policy']==NOHEAT_POLICY:return noheat_build(output,donor_build,project,patched)
     if selected(project) is None:return patched
     for name in ['MOD_RIA','MOD_MvG_functions']:
         path=output/(name+'.f90')
@@ -79,6 +90,9 @@ def apply_build(output,donor_build,project,patched):
 
 
 def render_macro(text,project):
+    from implicit_ria12_noheat_state import POLICY as NOHEAT_POLICY,render_macro as noheat_macro
+    item=selected(project)
+    if item is not None and item['policy']==NOHEAT_POLICY:return noheat_macro(text,project)
     if selected(project) is None:return text
     begin='    subroutine hybrid_macro_checkpoint(';end='    end subroutine hybrid_macro_checkpoint'
     if text.count(begin)!=1 or text.count(end)!=1:raise ValueError('Foreign implicit RIA12 native owner')
@@ -94,3 +108,9 @@ def render_macro(text,project):
         if body.count(anchor)!=1:raise ValueError('Changed implicit RIA12 native EOF owner')
         body=body.replace(anchor,'        call ria12_checkpoint(unit,'+restoring+')\n'+anchor,1)
     return text[:low]+body+text[high:]
+
+
+def native_magic(item):
+    from implicit_ria12_noheat_state import POLICY as NOHEAT_POLICY,CODECS as NOHEAT_CODECS
+    if item['policy']==NOHEAT_POLICY:return NOHEAT_CODECS[item['kind']]
+    return CODECS[(item['snow'],item['kind'])]

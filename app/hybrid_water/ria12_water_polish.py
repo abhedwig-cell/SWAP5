@@ -9,7 +9,11 @@ TIME_POLICY = 'configured-dtmax-physical-growth-v2'
 
 def selection(directory, original_output):
     from original_ria12_corrected import selection as corrected
-    selected = corrected(directory, original_output)
+    from implicit_ria12_noheat_state import selection as implicit_noheat
+    selected = implicit_noheat(directory, original_output)
+    if selected is None:selected = corrected(directory, original_output)
+    if selected is not None and selected.get('implicit')==1 and selected['mean']!=1:
+        raise ValueError('Implicit NoHeat RIA polishing requires its bounded mean1 composition')
     if selected is None or selected['bottom'] != 6 or selected['drainage'] != 1:
         raise ValueError('RIA water polishing requires corrected NoHeat primary1/6 water/CDE original output')
     return selected

@@ -52,9 +52,34 @@ def validate(bundle, project, identity):
             if identity['original_output'].get('cde_interval_output') is not True:
                 raise ValueError('Foreign actual ordinary CDE interval source form')
             form='water'
+    # NoHeat daily RIA CDE carries private output state with the water trial.
+    from implicit_ria12_noheat_state import selected as noheat_ria12_selected
+    if project.solute and noheat_ria12_selected(project) is not None:
+        form='water'
     source = (Path(bundle)/'headcalc.f90').read_bytes().replace(b'\r\n', b'\n')
     from implicit_closed_desaturation import restore as restore_desaturation
     source=restore_desaturation(source.decode('cp1252')).encode('cp1252')
+    from ria12_water_polish import POLICY as RIA_PRECISION,require_project as ria_precision_project
+    if project.water_polish_policy==RIA_PRECISION:
+        selected_precision=ria_precision_project(project)
+        if selected_precision.get('implicit')==1:
+            original=b'         if (abs(budget_total+budget_step)>1d-10*(t1900-budget_start+dt)) flnonconv=.true.'
+            extra=b'\n         if (abs(budget_total+budget_step)>1d-12) flnonconv=.true.'
+            if source.count(original+extra)!=1:raise ValueError('Foreign explicitly requested implicit NoHeat polishing guard')
+            source=source.replace(original+extra,original,1)
+            # The existing declared growth-v2 instrumentation is source-bound
+            # at its actual import, initialization and physical iteration sites.
+            blocks=[
+                (b'   use hybrid_day_window, only: budget_enabled, budget_step, budget_total, budget_start, budget_retries\n',
+                 b'   use MOD_timer, only: hybrid_physical_iterations\n',b''),
+                (b'   mass_polish_at = 0\n',b'   hybrid_physical_iterations=0\n',b''),
+                (b'      sumold = sump\n\n',
+                 b'      if (flnonconv) hybrid_physical_iterations=0\n      if (.not.flnonconv.and.hybrid_physical_iterations==0) hybrid_physical_iterations=numbit\n',
+                 b'      if (budget_enabled .and. .not.flnonconv) then\n')]
+            for before,addition,after in blocks:
+                actual=before+addition+after
+                if source.count(actual)!=1:raise ValueError('Foreign positioned NoHeat physical-iteration provider')
+                source=source.replace(actual,before+after,1)
     if not project.solute:
         from perstep_output_domain import active_selection as perstep_selection
         perstep=perstep_selection(project)

@@ -1,0 +1,174 @@
+{
+  "actual_packaging_observer": "582a447e6e824a49aa365559c73b7bff6342d4d3",
+  "status": "ACTUAL_CANONICAL1100_BOUNDED_ORIGINAL_IMPLICIT_RIA12_ADMISSION_VERIFIED",
+  "PR": 1818,
+  "actual_merge": "ac6721b1c9b1303e2e7643352400415ff8489cc6",
+  "previous_canonical": "ca03da410b291a4b278d545cf84b73873b9dbcd3",
+  "ordered_parents": [
+    "ca03da410b291a4b278d545cf84b73873b9dbcd3",
+    "e785c9f030d16bc853740a82f05f885f3eea8e24"
+  ],
+  "qualified_candidate": "e785c9f030d16bc853740a82f05f885f3eea8e24",
+  "synthetic_merge": "f334b044cc292ef64283caa57c66427e1479049f",
+  "whole_tree": "3dbef5df33d14eff87df2863f0106f3d0688900f",
+  "actual_public_observations": {
+    "IMPLICIT_RIA12_STATE20_CANDIDATE2_PUBLIC_V1": {
+      "actual_head": "e785c9f030d16bc853740a82f05f885f3eea8e24",
+      "seconds": 362.1195860998705,
+      "streams": {
+        "stdout.txt": {
+          "bytes": 94745,
+          "sha256": "7c9472f476192f913afb72401ff81d2f97cd7788e8b416a102fcda9b06ea962f"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "IMPLICIT_RIA12_STATE20_CANDIDATE2_PUBLICATION_V1": {
+      "actual_head": "e785c9f030d16bc853740a82f05f885f3eea8e24",
+      "seconds": 84.24538219999522,
+      "streams": {
+        "stdout.txt": {
+          "bytes": 124,
+          "sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "IMPLICIT_RIA12_STATE20_ACTUAL_MERGE1_PUBLIC_V1": {
+      "actual_head": "ac6721b1c9b1303e2e7643352400415ff8489cc6",
+      "seconds": 310.1185249998234,
+      "streams": {
+        "stdout.txt": {
+          "bytes": 94745,
+          "sha256": "4d992451a5b1458899f98304094046838493bf34c6dacb10cbde4149003b1c12"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "IMPLICIT_RIA12_STATE20_ACTUAL_MERGE1_PUBLICATION_V1": {
+      "actual_head": "ac6721b1c9b1303e2e7643352400415ff8489cc6",
+      "seconds": 295.2426999001764,
+      "streams": {
+        "stdout.txt": {
+          "bytes": 124,
+          "sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  },
+  "successful_PR_workflows": 23,
+  "successful_PR_checks": 38,
+  "skipped_PR_checks": 17,
+  "canonical_push_workflows_success": 4,
+  "original_terminal_PR_logs": 38,
+  "original_terminal_canonical_logs": 5,
+  "actual_committed_pushed_negatives": 4,
+  "coadmission": {
+    "contexts": 1100,
+    "short35_contexts": 990,
+    "year367_contexts": 2,
+    "new_short_calendar_contexts": 12,
+    "new_frost_calendar_state_contexts": 28,
+    "new_frost_boundary_contexts": 24,
+    "new_frost_boundary_state_calendar_contexts": 44,
+    "reopened_parent_plate_contexts": 8,
+    "native_calendar_samples": 7122,
+    "exact_cold_windows": 3240,
+    "compiled_initialization_postimages": 375,
+    "current_unselected_dense_compiled_postimages": 4,
+    "current_bottom5_generated_compiled_postimages": 16,
+    "current_bottom5_object_comparisons": 432,
+    "previous_canonical": "ca03da410b291a4b278d545cf84b73873b9dbcd3",
+    "new_frost_implicit_plate_contexts": 32,
+    "new_frost_implicit_plate_current_postimages": 16,
+    "new_frost_implicit_plate_object_comparisons": 468,
+    "new_frost_implicit_hys2_contexts": 48,
+    "requalified_implicit5_contexts": 16,
+    "new_frost_implicit_hys2_current_postimages": 32,
+    "new_frost_implicit_hys2_object_comparisons": 916,
+    "new_frost_undrained_contexts": 64,
+    "new_frost_undrained_year12_contexts": 16,
+    "new_frost_undrained_unchanged_drained_postimages": 32,
+    "new_frost_undrained_whole_object_comparisons": 932,
+    "new_frost_analytical_contexts": 48,
+    "new_frost_analytical_year12_contexts": 16,
+    "new_frost_analytical_model1_postimages": 32,
+    "new_frost_analytical_whole_object_comparisons": 848,
+    "new_frost_analytical_boundary_contexts": 64,
+    "new_frost_analytical_boundary_year12_contexts": 16,
+    "new_frost_analytical_boundary_unaffected_postimages": 32,
+    "new_frost_analytical_boundary_whole_object_comparisons": 808,
+    "new_implicit_analytical_hydraulic_state_contexts": 56,
+    "new_implicit_analytical_hydraulic_state_primary_days": 1960,
+    "new_implicit_analytical_hydraulic_state_compiled_refusals": 320,
+    "new_implicit_analytical_hydraulic_state_external_transactions": 56,
+    "new_implicit_analytical_hydraulic_state_unaffected_objects": 648,
+    "new_implicit_analytical_hydraulic_state_original_parent_postimages": 16,
+    "new_closed_gardner_state_contexts": 68,
+    "new_closed_gardner_state_primary_days": 2380,
+    "new_closed_gardner_state_compiled_refusals": 1140,
+    "new_closed_gardner_state_external_transactions": 68,
+    "new_closed_implicit_state_contexts": 56,
+    "new_closed_implicit_state_primary_days": 1960,
+    "new_closed_implicit_state_compiled_refusals": 1608,
+    "new_closed_implicit_state_external_transactions": 56,
+    "new_closed_default_calendar_contexts": 20,
+    "new_closed_default_calendar_primary_days": 700,
+    "new_closed_default_calendar_compiled_refusals": 584,
+    "new_closed_default_calendar_external_transactions": 20,
+    "new_closed_initialization_contexts": 20,
+    "new_closed_initialization_primary_days": 700,
+    "new_closed_initialization_compiled_refusals": 584,
+    "new_closed_initialization_external_transactions": 20,
+    "new_closed_joint_history_contexts": 24,
+    "new_closed_joint_history_primary_days": 840,
+    "new_closed_joint_history_compiled_refusals": 744,
+    "new_closed_joint_history_external_transactions": 24,
+    "new_corrected_original_TSPACK_contexts": 8,
+    "new_corrected_original_TSPACK_primary_days": 8768,
+    "new_corrected_original_TSPACK_cold_windows": 32,
+    "new_implicit_tabular_contexts": 8,
+    "new_implicit_tabular_primary_days": 8768,
+    "new_implicit_tabular_exact_cold_windows": 32,
+    "new_implicit_RIA12_contexts": 16,
+    "new_implicit_RIA12_primary_days": 560,
+    "new_implicit_RIA12_exact_cold_windows": 48,
+    "new_implicit_RIA12_native_positives": 16,
+    "new_implicit_RIA12_compiled_native_refusals": 320,
+    "new_implicit_RIA12_transactions": 16
+  },
+  "scope": "All12 SWKMEAN1 SWBOTB6 SWDRA1 SWHEA1 SWCALT2 optional Snow water/CDE, original daily output, inactive HeatOn/VaporCond, original2002Jan1..Feb4",
+  "unchanged_daily_water_limit_cm": "1e-10",
+  "unchanged_daily_and_cumulative_CDE_limit_mg_cm2": "1e-10",
+  "cumulative_water_below_1e10_claimed": false,
+  "native_own_positives": 16,
+  "compiled_native_refusals": 320,
+  "Windows_transactions": 8,
+  "Ubuntu_transactions": 8,
+  "canonical_admission": true,
+  "functional_completeness": "PARTIAL",
+  "scientific_equivalence": "NOT_QUALIFIED",
+  "global_family_counts": "UNKNOWN",
+  "global_gap_counts": "UNKNOWN",
+  "fixed_RC3_changed": false,
+  "macro_work_touched": false,
+  "admission_archive": {
+    "file": "IMPLICIT_RIA12_STATE20_ADMISSION_RAW_V1.zip",
+    "bytes": 3619106,
+    "sha256": "a2ef3db518f6a8ab6b08930f5dc6dabd0be3bba30851a3dbd34ee56d4f79f25f"
+  },
+  "next_functional_batch": "Actual implicit NoHeat RIA12 separate native owner, original boundary/drainage water-CDE decks, then remaining original dependency surfaces and complete valid reader/dispatch reachability"
+}
