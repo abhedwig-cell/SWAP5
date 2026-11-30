@@ -3,7 +3,7 @@
   "baseline": "b6dc588ef283fc141cb2d6b942c29912ba6bde96",
   "canonical": "574d6fa2952fde87cec6157cd7bf401f3a1e1ab8",
   "branch": "codex/nomacro-implicit-ria12-means22",
-  "last_commit": "6e6db80ef4cae48b14ae61ac197173bed7e62705",
+  "last_commit": "c8f7dbb3fe5561a71a7636254a937d56a2acb392",
   "status": "PARTIAL",
   "functional_completeness": "PARTIAL",
   "scientific_equivalence": "NOT_QUALIFIED",
@@ -600,9 +600,9 @@
         "existing_evidence": "Original default O0/O2 day7 refusals are byte-exact and retained with actual sourceba393f85. Daily2.672738066E-9cm mismatch matches unintegrated Snow storage fraction to5.6e-15cm. Existing event correction and terminal receipt already qualified in other actual Snow domains; sixty existing mean inputs retain default frontend behavior, five Snow/CDE mean inputs explicitly select event policy, other55 refuse it.",
         "expected_seconds": 180,
         "wall_cap_seconds": 600,
-        "prior_execution": "NONE",
+        "prior_execution": "FAILED",
         "decision": "RUN",
-        "diagnosis": "This is a distinct explicit numerical policy at unchanged original inputs, not an unchanged failed run or a tolerance relaxation. Only these two contexts execute;118 successful original periods remain preserved."
+        "diagnosis": "First actual c8f build attempts refused before compiler/model in the older thermal output selector. Reconciled that selector to the same explicitly bounded event domain; all five actual Snow/CDE mean frontends and complete output metadata now pass. Original build failures/source preserved; no unchanged model period rerun."
       }
     }
   },
@@ -38379,12 +38379,20 @@
     "Windows_default_failure_integrated_step_residual_cm": "2.688821387764051E-16",
     "event_defect_diagnosis": "Original dynamic dt>dtevent may close the day before the last Snow storage fraction is integrated; deficit matches omitted fraction to5.6e-15cm. Explicit existing event-closure policy plus independent terminal guard selected for separate qualification.",
     "new_explicit_policy": "original-adaptive-event-closure-v1",
-    "new_explicit_policy_qualification": "NOT_EXECUTED",
+    "new_explicit_policy_qualification": "FIRST_TWO_BUILD_PREFLIGHTS_REFUSED_BEFORE_COMPILER_OR_MODEL_OUTPUT_SELECTOR_RECONCILED",
     "default_failure_relabelled": false,
     "Windows_NoHeat_raw_archive": "IMPLICIT_RIA12_MEANS22_NOHEAT_WINDOWS_RAW_V1.json",
     "Windows_NoHeat_raw_archive_sha256": "69df2ead535b0390727f4555bb4785ee7751f7d79e80e9adce3991a07467ae58",
     "actual_parent_source_raw_archive_sha256": "a14e4f07a12c2ef70b85029849f194f5ffdb8087f1da62fcf5eb3cb48379021d",
-    "thermal_Snow_raw_archive": "IMPLICIT_RIA12_MEANS22_THERMAL_WINDOWS_RAW_V1.json"
+    "thermal_Snow_raw_archive": "IMPLICIT_RIA12_MEANS22_THERMAL_WINDOWS_RAW_V1.json",
+    "event_first_requested_source": "c8f7dbb3fe5561a71a7636254a937d56a2acb392",
+    "event_first_binary_produced": false,
+    "event_first_compiler_executions": 0,
+    "event_first_model_executions": 0,
+    "event_first_output_guard_refusal": "Original thermal output requires its admitted day/event policy",
+    "event_output_metadata_preflight": "FIVE_BOUNDED_SNOW_CDE_MEAN_INPUTS_PASS",
+    "current_default_source_preservation_contexts": 64,
+    "current_default_source_preservation_actual_source": "c8f7dbb3fe5561a71a7636254a937d56a2acb392"
   },
   "original_reader_reconciliation_state22": {
     "status": "ORIGINAL_MAIN_EXECUTABLE_MACRO0_EXCLUSIONS_PROVEN_VALID_REACHABILITY_STILL_OPEN",

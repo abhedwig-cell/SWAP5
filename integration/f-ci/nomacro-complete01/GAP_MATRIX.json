@@ -4168,12 +4168,20 @@
     "Windows_default_failure_integrated_step_residual_cm": "2.688821387764051E-16",
     "event_defect_diagnosis": "Original dynamic dt>dtevent may close the day before the last Snow storage fraction is integrated; deficit matches omitted fraction to5.6e-15cm. Explicit existing event-closure policy plus independent terminal guard selected for separate qualification.",
     "new_explicit_policy": "original-adaptive-event-closure-v1",
-    "new_explicit_policy_qualification": "NOT_EXECUTED",
+    "new_explicit_policy_qualification": "FIRST_TWO_BUILD_PREFLIGHTS_REFUSED_BEFORE_COMPILER_OR_MODEL_OUTPUT_SELECTOR_RECONCILED",
     "default_failure_relabelled": false,
     "Windows_NoHeat_raw_archive": "IMPLICIT_RIA12_MEANS22_NOHEAT_WINDOWS_RAW_V1.json",
     "Windows_NoHeat_raw_archive_sha256": "69df2ead535b0390727f4555bb4785ee7751f7d79e80e9adce3991a07467ae58",
     "actual_parent_source_raw_archive_sha256": "a14e4f07a12c2ef70b85029849f194f5ffdb8087f1da62fcf5eb3cb48379021d",
-    "thermal_Snow_raw_archive": "IMPLICIT_RIA12_MEANS22_THERMAL_WINDOWS_RAW_V1.json"
+    "thermal_Snow_raw_archive": "IMPLICIT_RIA12_MEANS22_THERMAL_WINDOWS_RAW_V1.json",
+    "event_first_requested_source": "c8f7dbb3fe5561a71a7636254a937d56a2acb392",
+    "event_first_binary_produced": false,
+    "event_first_compiler_executions": 0,
+    "event_first_model_executions": 0,
+    "event_first_output_guard_refusal": "Original thermal output requires its admitted day/event policy",
+    "event_output_metadata_preflight": "FIVE_BOUNDED_SNOW_CDE_MEAN_INPUTS_PASS",
+    "current_default_source_preservation_contexts": 64,
+    "current_default_source_preservation_actual_source": "c8f7dbb3fe5561a71a7636254a937d56a2acb392"
   },
   "original_reader_reconciliation_state22": {
     "status": "ORIGINAL_MAIN_EXECUTABLE_MACRO0_EXCLUSIONS_PROVEN_VALID_REACHABILITY_STILL_OPEN",

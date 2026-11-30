@@ -43,6 +43,17 @@
       "role": "explicit_new_source",
       "current_git_sha256": "52ea43e934677e10dd75986c2ef2801949aac309adef6877007caa1911ed33ce",
       "complete_source": "\"\"\"Explicit existing event-closure policy for original implicit RIA Snow/CDE.\"\"\"\n\ndef input_domain(report):\n    from implicit_ria12_state import POLICY\n    owner=report.get('implicit_conductivity',{})\n    selectors=report['selectors']\n    fixed=dict(SWMACRO=0,SWHEA=1,SWCALT=2,SWSNOW=1,SWSOLU=1,SWFROST=0,\n               SWKIMPL=1,SWSOPHY=0,SWHYST=0,SWDRA=1,SWBOTB=6)\n    return (owner.get('policy')==POLICY and owner.get('implicit_ria12_composition') is True\n            and all(selectors.get(k)==v for k,v in fixed.items())\n            and selectors.get('SWKMEAN') in range(1,7) and report['boundary']['SWBOTB']==6)\n\n\ndef enabled(project):\n    from time_event_closure import POLICY\n    if project.time_step_policy!=POLICY or not project.original_output or project.macro:return False\n    from experimental_project import inspect\n    return input_domain(inspect(project.input_directory,original_output=True))\n"
+    },
+    "app/hybrid_water/original_output_thermal.py": {
+      "role": "complete_literal_parent_inverse",
+      "parent_git_sha256": "bf6bcdacb6ff6e1d180a6b4575b083f02ca71526a8d76ed779b4904bade12447",
+      "current_git_sha256": "8051e61f1d99156b7897f33b1fcebd49d8df4e2dcfe56fb20d7f6286c3859947",
+      "literal_context_edits": [
+        {
+          "before": "    if mode not in (0,1,2) or frost not in (0,1) or drain not in (0,1):raise ValueError('Invalid original thermal output process domain')\n    from frost_drainage_composition import enabled as effective_frost_drainage\n    event=project.time_step_policy=='original-adaptive-event-closure-v1' and frost==1 and drain==1 and (not project.solute or effective_frost_drainage(project))\n    if project.time_step_policy!='original-adaptive-day-seed-v1' and not event:raise ValueError('Original thermal output requires its admitted day/event policy')\n    flags=re.findall(r'(?mi)^[ \\t]*FLPRINTDT[ \\t]*=[ \\t]*([^!\\r\\n]+)',text)\n    if len(flags)>1:raise ValueError('Ambiguous original hysteresis output FLPRINTDT')\n",
+          "after": "    if mode not in (0,1,2) or frost not in (0,1) or drain not in (0,1):raise ValueError('Invalid original thermal output process domain')\n    from frost_drainage_composition import enabled as effective_frost_drainage\n    event=project.time_step_policy=='original-adaptive-event-closure-v1' and frost==1 and drain==1 and (not project.solute or effective_frost_drainage(project))\n    from ria12_event_closure import enabled as ria12_event_enabled\n    event=event or ria12_event_enabled(project)\n    if project.time_step_policy!='original-adaptive-day-seed-v1' and not event:raise ValueError('Original thermal output requires its admitted day/event policy')\n    flags=re.findall(r'(?mi)^[ \\t]*FLPRINTDT[ \\t]*=[ \\t]*([^!\\r\\n]+)',text)\n    if len(flags)>1:raise ValueError('Ambiguous original hysteresis output FLPRINTDT')\n"
+        }
+      ]
     }
   },
   "physical_equations_changed": false,

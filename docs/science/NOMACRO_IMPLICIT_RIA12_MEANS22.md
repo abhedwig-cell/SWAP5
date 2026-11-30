@@ -92,3 +92,12 @@ qualification. All118 already completed Windows periods are retained.
 The explicit-policy frontend controls pass five original Snow/CDE mean
 inputs and refuse the other55 mean inputs; all sixty retain their original
 default frontend behavior. Portable and final admission remain pending.
+
+The first actual explicit-event builds at c8f7dbb3fe refuse during output
+metadata selection before compiler or model execution. The original source
+and both failure streams are preserved in EVENT_FIRST_PREFLIGHT_RAW_V1.
+The earlier thermal output selector now admits the same explicit bounded
+RIA Snow/CDE event domain; no rendering, numerical or state equation changes.
+All five Snow/CDE mean input/output metadata preflights pass. At actual c8f
+all64 old default source/flags/SDK closures remain exactly equal to f30;
+the final post-selector source preservation and full event runs remain pending.

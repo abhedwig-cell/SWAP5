@@ -1,0 +1,395 @@
+{
+  "status": "SIXTYFOUR_ACTUAL_C8F_DEFAULT_SOURCE_CLOSURES_EXACT_TO_F30",
+  "actual_emission_source": "c8f7dbb3fe5561a71a7636254a937d56a2acb392",
+  "actual_prior_emission_source": "f30df293a4e20a8ddbb358a5517b28011048b373",
+  "contexts": [
+    {
+      "family": "explicit-thermal",
+      "case": "water-snow0",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-thermal",
+      "case": "water-snow0",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-thermal",
+      "case": "water-snow0",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-thermal",
+      "case": "water-snow0",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-thermal",
+      "case": "water-snow1",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-thermal",
+      "case": "water-snow1",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-thermal",
+      "case": "water-snow1",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-thermal",
+      "case": "water-snow1",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-thermal",
+      "case": "cde-snow0",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-thermal",
+      "case": "cde-snow0",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-thermal",
+      "case": "cde-snow0",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-thermal",
+      "case": "cde-snow0",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-thermal",
+      "case": "cde-snow1",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-thermal",
+      "case": "cde-snow1",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-thermal",
+      "case": "cde-snow1",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-thermal",
+      "case": "cde-snow1",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-noheat",
+      "case": "water-d1-b6",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-noheat",
+      "case": "water-d1-b6",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-noheat",
+      "case": "cde-d1-b6",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-noheat",
+      "case": "cde-d1-b6",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-noheat",
+      "case": "water-d0-b5",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-noheat",
+      "case": "water-d0-b5",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-noheat",
+      "case": "cde-wet8-d1",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-noheat",
+      "case": "cde-wet8-d1",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-precision",
+      "case": "water-wet-primary-top",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-precision",
+      "case": "water-wet-primary-top",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-precision",
+      "case": "cde-wet-primary-top",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "explicit-precision",
+      "case": "cde-wet-primary-top",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-tables",
+      "case": "soil-tables",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-tables",
+      "case": "soil-tables",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-tables",
+      "case": "water-soil-tables",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-tables",
+      "case": "water-soil-tables",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "water-d0-b5",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "water-d0-b5",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "water-d0-b6",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "water-d0-b6",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "water-d0-b8",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "water-d0-b8",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "water-d1-b5",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "water-d1-b5",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "water-d1-b6",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "water-d1-b6",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "water-d1-b8",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "water-d1-b8",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "cde-d0-b5",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "cde-d0-b5",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "cde-d0-b6",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "cde-d0-b6",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "cde-d0-b8",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "cde-d0-b8",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "cde-d1-b5",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "cde-d1-b5",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "cde-d1-b6",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "cde-d1-b6",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "cde-d1-b8",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "cde-d1-b8",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "water-wet8-d0",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "water-wet8-d0",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "cde-wet8-d1",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-default",
+      "case": "cde-wet8-d1",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-precision",
+      "case": "water-wet-primary-top",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-precision",
+      "case": "water-wet-primary-top",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-precision",
+      "case": "cde-wet-primary-top",
+      "optimization": "O0",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    },
+    {
+      "family": "implicit-noheat-precision",
+      "case": "cde-wet-primary-top",
+      "optimization": "O2",
+      "complete_generated_sources_flags_and_SDK_exact": true
+    }
+  ],
+  "first_event_build_preflight_role": "FAILED_BEFORE_COMPILER_OR_MODEL",
+  "source_or_HEAD_projected": false,
+  "compiler_executions": 0,
+  "model_executions": 0
+}
