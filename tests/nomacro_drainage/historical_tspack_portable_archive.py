@@ -36,14 +36,19 @@ def captured_sources(store, stack):
     assert source['producer_head'] == PRODUCER
     assert len(raw) == source['bytes'] and SHA(raw) == source['sha256']
     cap = stack.enter_context(zipfile.ZipFile(io.BytesIO(raw)))
-    assert set(cap.namelist()) == set(source['members'])
+    absent = {name for name, item in source['members'].items() if item.get('checkout') == 'ABSENT'}
+    assert all(name.startswith('reference/swap-4.3.1/') for name in absent)
+    assert set(cap.namelist()) == set(source['members']) - absent
 
     def check(name, value, item):
         assert len(value) == item['bytes'] and SHA(value) == item['sha256']
         assert item['git_blob'] == expected[name] == blob(value)
 
     for name, item in source['members'].items():
-        check(name, cap.read(name), item)
+        if name in absent:
+            assert item == dict(git_blob=expected[name], checkout='ABSENT')
+        else:
+            check(name, cap.read(name), item)
     ctl = json.loads(store.get('controller-source.json'))
     raw = store.get('controller-source.tar')
     assert ctl['producer_head'] == PRODUCER
@@ -61,7 +66,8 @@ def captured_sources(store, stack):
     for name, digest in prepared['provider_files'].items():
         if name.startswith('build/'):
             assert SHA(store.get('original-provider-build/' + name[6:])) == digest
-    return cap, dict(producer=PRODUCER, exact_Git_source_members=len(source['members']),
+    return cap, dict(producer=PRODUCER, exact_Git_source_members=len(cap.namelist()),
+                     explicitly_absent_reference_members={name: expected[name] for name in sorted(absent)},
                      exact_controller_members=len(ctl['members']), source_sha256=source['sha256'],
                      controller_sha256=ctl['sha256'], toolchain=prepared['toolchain'])
 
