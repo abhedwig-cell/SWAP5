@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "BLOCK42_CONTACT_FACE_PHYSICAL_DISCRETIZATION_BOUNDARY",
+  "stage": "BLOCK43_ATTACHED_MASK_SCOPE_REPAIR_CONTRACT",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -11,7 +11,7 @@
   "MACRO_NUMERICAL_QUALIFICATION": "PARTIAL_SELECTED_CURRENT_DIFFERENTIAL_AND_REJECTION_ONLY",
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
   "MACRO_RELEASE_READINESS": "NOT_READY",
-  "current_hypothesis": "V36 perched/internal and V40 full matrix tangent corrections pass selected actual O0/O2 smooth differential columns (1e-8 bound). Day65 still refuses at35859.848. Actual dtmin141 trial trace isolates cell31 contact-bottom switch30/31; fixed-state six-scale paired probes show nonvanishing residual jump0.006958309574 and exact physical25/matrix/flux restoration. Whole-cell partial-perched sorption exclusion is explicit original source. Its intended discretization versus partial-wall contact requires a scientific contract; no automatic smoothing or physical reinterpretation.",
+  "current_hypothesis": "Source/manual comparison establishes a narrower migration defect: actualday65node31 has NO independent perched zone (top37,bottom-1,PeGWL999) but V39 kind2 effectivecontact expands its original whole-cell ABSORPTION exclusion to negative-centred attached cells. SATFLOW is zero at those negative heads.82/141 actualdtmintrials spuriously suppress ordinary unsaturated exchange. O0/O2 source/witness comparisonexact. Minimal repair: restore ordinary ABSORPTION for kind2negative centres and match the local/private/stock derivatives; retain kind1actualperched rule and all budgets. Contract only; V40physical candidate unchanged.",
   "first_code_change": "src/legacy/b1_10_port/headcalc.f90: reuse unchanged criteria; refresh macro rates/residual at provisional convergence. Existing typed legacy-fldtmin validation stays unchanged.",
   "interfaces_changed": [],
   "invariants_affected": [
@@ -21,14 +21,14 @@
     "production no-macro preservation"
   ],
   "blockers": [
-    "No accepted day65: original whole-cell partial-perched sorption mask produces a demonstrated discontinuous operator at cell30/31 face; intended physical discretization unresolved. Selected smooth differential correctness does not establish existence of a complete discrete root.",
+    "Day65 not accepted. Demonstrated V39 attached-mask scope defect now has a source-supported minimal repair contract, not yet implemented or convergence-qualified.",
     "Fixed current prefix/full481, independent scenario/features, public integration/reconciliation and canonical admission remain incomplete."
   ],
   "dependencies": {
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Resolve the intended partial-perched-cell absorption contract from scientific authority before any physical mask/overlap change. Alternatively demonstrate a source-equivalent discontinuous solver within unchanged budgets and full fresh acceptance criteria. Do not rerun unchanged failed day65 or start day66. Use BLOCK42_CONTACT_BOUNDARY.json and exact raw manifests.",
+  "next_action": "Implement BLOCK43_CONTACT_CONTRACT minimally in attached rate/derivative selection; source-bound node31 face/full-F/inventory/rejection/native qualification at the originalday64context with O0/O2,20sroutecaps. Do not implement blanket partial-wall weighting, change actual perched exclusion or launch days66+ before accepted65.",
   "recovery_point": "integration/macro-complete01/STATUS.json; CONTRACT.md; RECONCILIATION.json",
   "baseline_discriminator": {
     "optimization": "O0",
@@ -41,7 +41,7 @@
   "minimum_step_disposition": "The existing binding refuses fldtmin at validation (SW_SOLVE_FAILED), so new legacy fallback edit was removed rather than claim unsupported-path qualification. First control expected wrong refusal kind and remains retained. No guard relaxed.",
   "completed_block": "Fresh kernel residual gate; scoped Darcy first2days/own native; guarded stock rank1+rank2 actual linear systems O0checked/O2 exact, next contact refusal",
   "operational_note": "Storage start/preview succeeded2026-11-30; currenttask remains active. No eligible owned deletion. Missing historical swap431-state02 registry resource reported blocked; no delete attempted. New evidence remains in active owned O0/O2 roots and sealed Git archives; no other task resources modified.",
-  "last_source_checkpoint": "378a1148a855e305ff63a3a29038b24f5d57bcf2",
+  "last_source_checkpoint": "bc3965d2ae3fcadce45103ada4520f8c79021092",
   "completed_blocks": [
     "BLOCK01 actual typed Richards fresh residual gate, actual macro process/native and no-macro preservation bounds",
     "BLOCK02 scoped Darcy physical contract and exact own native2days",
@@ -70,7 +70,8 @@
     "BLOCK38 real native .002 rejection: physical25/matrix rollback and direct smaller trial physical/matrix/flux exact O0/O2; smaller trial also fails, no acceptedretry claim.",
     "BLOCK39 attached saturated-contact source evaluation and native air-pocket search; macroFD passes; fullF reveals two native matrix tangent omissions.",
     "BLOCK40 exact saturated WATCON tangent and finalpond response; actual selected fullF/macro two-scale columns pass1e-8 O0/O2, all25/matrix/fluxrestore exact. Day65 still fails.",
-    "BLOCK41/42 readonly141 actualdtmintrials and fixed-state contact-face pairs exactO0/O2. Sixepsilons establish nonvanishingwholecellmaskjump; corrected diagnostic restoresall25/matrix/fluxexact. Explicitoriginalpartialcell exclusion is a scientific discretization boundary, not automatically declaredbug."
+    "BLOCK41/42 readonly141 actualdtmintrials and fixed-state contact-face pairs exactO0/O2. Sixepsilons establish nonvanishingwholecellmaskjump; corrected diagnostic restoresall25/matrix/fluxexact. Explicitoriginalpartialcell exclusion is a scientific discretization boundary, not automatically declaredbug.",
+    "BLOCK43 pinnedmanualequations/source+existing141actualdtminstates exactO0/O2: originalphysicalperchedabsent, V39kind2 wronglyextends wholecellexclusion to negativecentres; minimalrate/derivative-scope restorationcontract. No modelorphysicalcodechange. Supersedes broadscientificboundaryattribution from42, retains allrawnegativeproof."
   ],
   "resources": {
     "current_worktree": "C:/Users/Veldh012/swap5-macro-complete01",

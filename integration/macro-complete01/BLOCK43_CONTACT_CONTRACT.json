@@ -1,0 +1,240 @@
+{
+  "stage": "BLOCK43_ATTACHED_MASK_OVEREXTENSION_CONTRACT",
+  "models_launched": 0,
+  "physics_or_solver_changes": 0,
+  "authority": {
+    "primary_pdf": {
+      "path": "C:\\Users\\Veldh012\\swap431-contract06-work\\sources\\manual_0.pdf",
+      "sha256": "1cf1c350870fc7f7923dc17878fefa0dd2dc58b40fffb34b8d255d5a7fd2a82e",
+      "printed_pages": [
+        99,
+        100,
+        101,
+        102,
+        106,
+        107
+      ],
+      "physical_pages": [
+        101,
+        102,
+        103,
+        104,
+        108,
+        109
+      ],
+      "equations": [
+        "6.24",
+        "6.29-6.35",
+        "6.54-6.59",
+        "6.62-6.63"
+      ],
+      "visual_pages_checked": [
+        101,
+        102,
+        103,
+        108,
+        109
+      ]
+    },
+    "original_continuous_contract": "Unsaturated lateral infiltration is max(sorption,Darcy) over stored-macropore-water contact with unsaturated matrix. Saturated exchange uses its own saturated contact and Darcy/seepage law. Independent perched recognition retains the original critical integrated air deficit0.1cm.",
+    "original_discrete_contract": "ABSORPTION explicitly excludes the independent perched containing-cell interval and the main groundwater interval. SATFLOW separately forces exchange to zero for a negative matrix-centre head. The original partially saturated perched-cell exclusion is a documented source approximation; its author intent is not disproven here.",
+    "current_manual_corroboration": {
+      "url": "https://tmp.swap.alterra.nl/manual/06_macropore_flow.html",
+      "sections": [
+        "6.3.2",
+        "6.3.3",
+        "6.5.2"
+      ],
+      "status": "SECONDARY_TO_PINNED2017_CONTRACT_NOT_A_RETROACTIVE_PHYSICS_CHANGE",
+      "finding": "Current numerical notes explicitly discuss wet/dry wall fractions for partial cells. Its changed concepts/defaults are not imported into the original route."
+    }
+  },
+  "sources": {
+    "O0": {
+      "original": {
+        "sha256": "537a84861fb256be67298064177b3e578305c1d036fe7376471d5bd3f7d4dcc7",
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\original-worker-reference\\build\\swap-selected\\macrorate.f90",
+        "relevant_lines": [
+          {
+            "line": 1527,
+            "text": "if (HMa < 0.d0)                    DelH = 0.d0 ! Only saturated exchange if head matrix > 0"
+          },
+          {
+            "line": 1714,
+            "text": "if (ic > ICpBtPerZon .OR. ic < ICpTpPerZon) then ! No sorption considered in partly saturated matrix cp of perched water table"
+          },
+          {
+            "line": 1814,
+            "text": "if (ic > ICpBtPerZon .OR. ic < ICpTpPerZon) then"
+          }
+        ]
+      },
+      "candidate": {
+        "sha256": "0e84cea7b0581682ef4874937da97afdee1836396f4f6a2dec78d9e1f667c4ee",
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-coupled-full-matrix-v40\\macrorate.f90",
+        "relevant_lines": [
+          {
+            "line": 1656,
+            "text": "if (HMa < 0.d0)                    DelH = 0.d0 ! Only saturated exchange if head matrix > 0"
+          },
+          {
+            "line": 1862,
+            "text": "if (ic > flow_bottom .OR. ic < flow_top) then ! No sorption considered in partly saturated matrix cp of perched water table"
+          },
+          {
+            "line": 1984,
+            "text": "if (ic > flow_bottom .OR. ic < flow_top) then"
+          }
+        ]
+      }
+    },
+    "O2": {
+      "original": {
+        "sha256": "537a84861fb256be67298064177b3e578305c1d036fe7376471d5bd3f7d4dcc7",
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\original-worker-reference\\build\\swap-selected\\macrorate.f90",
+        "relevant_lines": [
+          {
+            "line": 1527,
+            "text": "if (HMa < 0.d0)                    DelH = 0.d0 ! Only saturated exchange if head matrix > 0"
+          },
+          {
+            "line": 1714,
+            "text": "if (ic > ICpBtPerZon .OR. ic < ICpTpPerZon) then ! No sorption considered in partly saturated matrix cp of perched water table"
+          },
+          {
+            "line": 1814,
+            "text": "if (ic > ICpBtPerZon .OR. ic < ICpTpPerZon) then"
+          }
+        ]
+      },
+      "candidate": {
+        "sha256": "0e84cea7b0581682ef4874937da97afdee1836396f4f6a2dec78d9e1f667c4ee",
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-coupled-full-matrix-v40\\macrorate.f90",
+        "relevant_lines": [
+          {
+            "line": 1656,
+            "text": "if (HMa < 0.d0)                    DelH = 0.d0 ! Only saturated exchange if head matrix > 0"
+          },
+          {
+            "line": 1862,
+            "text": "if (ic > flow_bottom .OR. ic < flow_top) then ! No sorption considered in partly saturated matrix cp of perched water table"
+          },
+          {
+            "line": 1984,
+            "text": "if (ic > flow_bottom .OR. ic < flow_top) then"
+          }
+        ]
+      }
+    }
+  },
+  "existing_actual_O0_O2": [
+    {
+      "opt": "O0",
+      "time": 35859.848,
+      "dt": 1e-05,
+      "physical_perched_top": 37,
+      "physical_perched_bottom": -1,
+      "physical_PeGWL": 999,
+      "effective_kind": 2,
+      "effective_top": 22,
+      "groups": {
+        "30": {
+          "trials": 59,
+          "head31_range": [
+            -0.508655892702023,
+            -0.4655222279312424
+          ],
+          "Quns31_range": [
+            0.006952342914610374,
+            0.007017934579691873
+          ],
+          "Qsat31_max": 0,
+          "native_perched_mask_would_allow_all": true,
+          "current_effective_mask_allows": true
+        },
+        "31": {
+          "trials": 82,
+          "head31_range": [
+            -0.46552207531743894,
+            -0.4642838306542218
+          ],
+          "Quns31_range": [
+            0.0,
+            0.0
+          ],
+          "Qsat31_max": 0,
+          "native_perched_mask_would_allow_all": true,
+          "current_effective_mask_allows": false
+        }
+      },
+      "trace_sha256": "d7f1e50d8bb2b3375c93f1e9c8011b235b37d053276df3622593e877a8a1991f"
+    },
+    {
+      "opt": "O2",
+      "time": 35859.848,
+      "dt": 1e-05,
+      "physical_perched_top": 37,
+      "physical_perched_bottom": -1,
+      "physical_PeGWL": 999,
+      "effective_kind": 2,
+      "effective_top": 22,
+      "groups": {
+        "30": {
+          "trials": 59,
+          "head31_range": [
+            -0.508655892702023,
+            -0.4655222279312424
+          ],
+          "Quns31_range": [
+            0.006952342914610374,
+            0.007017934579691873
+          ],
+          "Qsat31_max": 0,
+          "native_perched_mask_would_allow_all": true,
+          "current_effective_mask_allows": true
+        },
+        "31": {
+          "trials": 82,
+          "head31_range": [
+            -0.46552207531743894,
+            -0.4642838306542218
+          ],
+          "Quns31_range": [
+            0.0,
+            0.0
+          ],
+          "Qsat31_max": 0,
+          "native_perched_mask_would_allow_all": true,
+          "current_effective_mask_allows": false
+        }
+      },
+      "trace_sha256": "d7f1e50d8bb2b3375c93f1e9c8011b235b37d053276df3622593e877a8a1991f"
+    }
+  ],
+  "finding": "The refusing node31 is in an attached effectivekind2 block, with NO physical independent perched zone. V39 replaced both original ABSORPTION masks by the effective SATFLOW coverage interval. Thus it extended an independent-perched exclusion to negative-centred attached cells. On82 of141 actualdtmintrials this suppresses ordinary unsaturated exchange while native SATFLOW still returns zero there. On59 trials the cell lies just outside that effective interval and unsaturated exchange is positive. Bothopts are exact.",
+  "supersedes": "BLOCK42 raw jump/restoration evidence remains valid. Its attribution to an unavoidable original scientific discretization boundary was too broad for THISkind2state. The original explicit rule does not justify V39 extending that mask to this state.",
+  "minimum_contract": {
+    "scope": "Only generated attached-contact evaluation, flow_kind2. Preserve actual independent perchedkind1 original whole-cell exclusion.",
+    "rate": "Keep effective attached bounds for SATFLOW. Within an attached effective interval, do not suppress the original ordinary ABSORPTION law at h<0 merely because the interval includes that cell. Keep h>=0 cells in the saturated branch. Outside that interval retain the existing original masks/main-contact handling.",
+    "exclusivity": "At h<0 the original SATFLOW guard already makes saturated exchange zero, so retaining ordinary ABSORPTION introduces no saturated/unsaturated double count. No arbitrary smoothing or new bottom-wall parameter is needed for this migration-scope repair.",
+    "derivative": "Use the same selector in the rate, original local derivative and private contact helper, including ordinary raw-potential derivatives and every outgoing stock normalization. Remove only the kind2/negative-centre false exclusion. Native local terms must be subtracted exactly once. With no new overlap multiplier, do not invent a lower-face geometry gradient.",
+    "state": "Retain current sorption event/reference/clock laws, theoretical history,25-field rollback and S5MAC006 wire. Diagnostic and true rejected-trial restore must remain exact.",
+    "unchanged": [
+      "Original independent perched recognition and0.1cm separation",
+      "SATFLOW scalar laws, deadbands and coefficients",
+      "Original sorption/Darcy maximum and constitutive parameters",
+      "Main-contact contract and fresh coupled acceptance criteria",
+      "Stock budgets, flux reduction refusal and mass guard",
+      "Iteration/backtracking and20secondroute limits"
+    ],
+    "not_authorized_by_this_finding": [
+      "Blanket removal of genuine perched partial-cell exclusion",
+      "New partial-wall weighting across all regions",
+      "Changing h=0 regime or original spatial interpolation",
+      "Assuming restored node31 contribution proves convergence or water balance"
+    ]
+  },
+  "next_qualification": "A minimal implementation may be tested at the exact originalday64checkpoint with O0/O2 and20sroutecaps: paired node31 face test plus smooth fullresidual FD, same-state convergence, independent inventory, real rollback/directsmallretry and ownnative only if a step/day is actually accepted. No day66/fullperiod campaign before accepted65.",
+  "verdict": "DEMONSTRATED_MIGRATION_MASK_SCOPE_DEFECT_MINIMAL_REPAIR_CONTRACT_AVAILABLE_NOT_IMPLEMENTED",
+  "day65_accepted": false
+}
