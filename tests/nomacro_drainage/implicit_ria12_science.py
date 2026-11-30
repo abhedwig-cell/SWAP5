@@ -1,12 +1,16 @@
 """Independent raw RIA12 ledgers, source/input custody and complete cold state."""
-import hashlib,io,json,zipfile
+import hashlib,io,json,re,zipfile
 from historical_tspack_archive_science import ledger
+from original_output_files import compare
 
 SHA=lambda b:hashlib.sha256(b).hexdigest()
 CODECS={'water-snow0':b'S5RIW001','water-snow1':b'S5RJW001','cde-snow0':b'S5RIC001','cde-snow1':b'S5RJC001'}
 
 
 def observe(profile,compiled,inputs):
+    if hasattr(profile,'store'):
+        from explicit_bottom9_archive_science import ReadView
+        profile=ReadView(profile.store,profile.path)
     q=json.loads((profile/'RESULT.json').read_bytes())
     assert q['status']=='ACTUAL_IMPLICIT_RIA12_PHYSICAL_NATIVE_COLD_PASS_NOT_ADMITTED'
     assert q['days']==35 and len(q['cold'])==3 and q['case'] in CODECS
@@ -32,5 +36,9 @@ def observe(profile,compiled,inputs):
             for name in ['macro.bin','result.end']:
                 raw=warm.read(name);assert raw==restarted.read(name);native[name]=SHA(raw)
             assert warm.read('macro.bin')[:8]==CODECS[q['case']]
-        cold.append(dict(first=low,last=high,budgets=control,all_physical_fields_exact=True,complete_native_exact=native))
+        starts=re.findall(r'(?m)^\s*TSTART\s*=\s*(\d{4}-\d{2}-\d{2})\s*(?:!.*)?$',(inputs/'swap.swp').read_bytes().decode('cp1252'))
+        assert len(starts)==1
+        output=compare(profile/'trajectory/original',profile/f'own-{low}/original',meta['identity']['original_output'],low,high,starts[0])
+        assert output,'Missing original user continuation output'
+        cold.append(dict(first=low,last=high,budgets=control,all_physical_fields_exact=True,complete_native_exact=native,original_user_output_exact=output))
     return rows,dict(case=q['case'],optimization=q['optimization'],actual_trajectory_observer=q['actual_source'],actual_binary_producer=q['actual_binary_producer_source'],actual_raw_profile_sha256=SHA((profile/'RESULT.json').read_bytes()),budgets=budgets,cold=cold,original_input_inventory=meta['inputs'],native_codec=CODECS[q['case']].decode())
