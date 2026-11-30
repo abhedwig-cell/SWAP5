@@ -13,6 +13,7 @@ SHA=lambda b:hashlib.sha256(b).hexdigest()
 def main():
     p=argparse.ArgumentParser()
     for name in ['reference-work','input-root','build-root','output','oracle']:p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument('--completed-profile-root',type=Path)
     p.add_argument('--optimization',choices=['O0','O2'],required=True);a=p.parse_args()
     git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
     head=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain=v1','--untracked-files=all','--ignored')
@@ -31,6 +32,11 @@ def main():
     try:
         for item in manifest['records']:
             case=item['case'];inputs=a.input_root/case;profile=a.output/'current'/case
+            if a.completed_profile_root is not None:
+                previous=a.completed_profile_root/case
+                if (previous/'RESULT.json').exists():
+                    assert not profile.exists(),'Do not replace an existing current profile'
+                    profile=previous
             native=a.output/('native-'+case);tx=a.output/('transactions-'+case)
             for name,value in item['files'].items():assert SHA((inputs/name).read_bytes())==value['actual_sha256']
             project=e.load(inputs,original_output=True,time_step_policy=item['declared_time_policy']);domain=selected(project);assert domain
@@ -67,7 +73,7 @@ def main():
             native_report=json.loads((native/'RESULT.json').read_bytes());assert native_report['original_reader_parameters_and_fixed_cache_exact']
             science['native_original_reader_and_compiled_refusals']=dict(refusals=len(native_report['refusals']),original_reader_dump_sha256=native_report['original_reader_dump_sha256'],actual_controller_source=native_report['actual_source'])
             report=case+'-INDEPENDENT.json';(a.output/report).write_bytes((json.dumps(science,indent=2)+'\n').encode())
-            record=dict(status='ACTUAL_CURRENT_CONTEXT_COMPLETE_PASS',case=case,family=item['family'],mean=item['mean'],implicit=item['implicit'],HeatOn=item['HeatOn'],VaporCond=item['VaporCond'],time_step_policy=item['declared_time_policy'],actual_binary_producer=runtime['actual_binary_producer_source'],actual_trajectory_observer=runtime['actual_source'],actual_science_observer=science['actual_science_observer'],compiled_native_refusals=len(native_report['refusals']),report=report,completed_period_reuse=reused)
+            record=dict(status='ACTUAL_CURRENT_CONTEXT_COMPLETE_PASS',case=case,family=item['family'],mean=item['mean'],implicit=item['implicit'],HeatOn=item['HeatOn'],VaporCond=item['VaporCond'],time_step_policy=item['declared_time_policy'],actual_binary_producer=runtime['actual_binary_producer_source'],actual_trajectory_observer=runtime['actual_source'],actual_science_observer=science['actual_science_observer'],compiled_native_refusals=len(native_report['refusals']),report=report,original_runtime_profile=str(profile),completed_period_reuse=reused)
             q['contexts'].append(record);save()
             assert git('rev-parse','HEAD').decode().strip()==head and not git('status','--porcelain=v1','--untracked-files=all','--ignored')
             print('ACTUAL_ACTIVE_RIA_FULL35_NATIVE_COLD_PUBLIC_PASS',a.optimization,case,len(q['contexts']),flush=True)

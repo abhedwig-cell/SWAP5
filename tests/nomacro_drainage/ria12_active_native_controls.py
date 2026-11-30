@@ -20,7 +20,9 @@ def controls(profile,reference,oracle,out):
     oracle_record=json.loads((oracle/'RESULT.json').read_bytes());executable=Path(oracle_record['executable'])
     assert SHA(executable.read_bytes())==oracle_record['executable_sha256']
     assert oracle_record['actual_driver_raw_sha256']==SHA((R/'tests/nomacro_drainage/ria12_active_input_reference.f90').read_bytes())
-    worker=executable.parent/'input-references'/q['case'];worker.mkdir(parents=True)
+    # Each observation owns a fresh reader scratch directory. The executable
+    # and its original build identity remain reusable across native versions.
+    worker=executable.parent/'input-references'/SHA(str(out.resolve()).encode())/q['case'];worker.mkdir(parents=True)
     actual_input=(Path(q['input_root'])/'swap.swp').read_bytes();(worker/'actual_input.swp').write_bytes(actual_input)
     reader_out=out/'original-reader';reader_out.mkdir();(reader_out/'actual_input.swp').write_bytes(actual_input)
     command=[str(executable),str(worker/'actual_input.swp'),str(reader_out/'original-parameters-and-fixed-cache.bin')]
