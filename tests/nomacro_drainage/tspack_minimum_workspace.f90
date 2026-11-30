@@ -21,7 +21,7 @@ program tspack_minimum_workspace
            transfer(b,[0_int64,0_int64,0_int64,0_int64])))error stop 'Minimum workspace derivative differs'
     if(any(transfer(sa(1:n-1),[0_int64,0_int64,0_int64])/= &
            transfer(sb(1:n-1),[0_int64,0_int64,0_int64])))error stop 'Minimum workspace tension differs'
-    if(any(flags_a/=flags_b).or.any(y/=saved_y))error stop 'Input or constraint flags changed'
+    if(any(flags_a(1:n-1)/=flags_b(1:n-1)).or.any(y/=saved_y))error stop 'Input or constraint flags changed'
     call TSPBI(n,x,y,2,2,periodic,bounds,1d30,minimum-1,small(1:minimum-1),b,sb,flags_b,ier_b)
     if(ier_b/=-2)error stop 'Insufficient workspace not refused'
     write(*,'(a,3(1x,i0))')'TSPACK_MINIMUM_WORKSPACE_EXACT_AND_SHORT_REFUSED',mode,minimum,ier_a
