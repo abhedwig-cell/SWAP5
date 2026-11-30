@@ -1,0 +1,721 @@
+{
+  "status": "EIGHT_ORIGINAL_UBUNTU_RIA12_CONTEXTS_INDEPENDENT_SOURCE_INPUT_NATIVE_SCIENCE_PASS",
+  "actual_producer": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+  "original_run": 46428502348,
+  "contexts": [
+    {
+      "optimization": "O0",
+      "case": "water-snow0",
+      "science": {
+        "case": "water-snow0",
+        "optimization": "O0",
+        "actual_trajectory_observer": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+        "actual_binary_producer": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+        "actual_raw_profile_sha256": "906f1822b06f3cc52adaebb147cfe3aac8261cfa0c0e2eab3103a96c31f983ec",
+        "budgets": {
+          "days": 35,
+          "independent_Decimal80_water_max_cm": "3.6E-14",
+          "independent_Decimal80_solute_max_mg_cm2": "0",
+          "every_chemical_prefix_max_mg_cm2": "0",
+          "unchanged_daily_limits": true,
+          "accumulated_water_limit_not_invented": true
+        },
+        "cold": [
+          {
+            "first": 1,
+            "last": 3,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "2.8E-15",
+              "independent_Decimal80_solute_max_mg_cm2": "0",
+              "every_chemical_prefix_max_mg_cm2": "0",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "940c033e2e8d866f97399e34607df33ab0e40c2951cf8d0ac0df97205eb2c293",
+              "result.end": "e2deeec9e66caa8efccaed28f4a512019cff7bd515fa8ada01e93610a001a9fc"
+            }
+          },
+          {
+            "first": 15,
+            "last": 17,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "3E-14",
+              "independent_Decimal80_solute_max_mg_cm2": "0",
+              "every_chemical_prefix_max_mg_cm2": "0",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "713a33f84bd36483cc660445d7a8a8b699085215e57a843848cb4565ecf930bd",
+              "result.end": "e339523597caeb7751d534bf9a865c1e9628a0fbfa0c555d3bf2825500632d50"
+            }
+          },
+          {
+            "first": 33,
+            "last": 35,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "4E-15",
+              "independent_Decimal80_solute_max_mg_cm2": "0",
+              "every_chemical_prefix_max_mg_cm2": "0",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "a24f9f05b2b888e42affd0e10417b9b32378cf22bf1dd1835b9709da14d91191",
+              "result.end": "1a85b6f13fc3182ca20fb8de889224ff8be8e760d309e93b12b4f756f09209a7"
+            }
+          }
+        ],
+        "original_input_inventory": {
+          "283.met": "138547fa9f8885a1352de44feba560e88ac45d6b24be66d4e7d26ecc916c72d4",
+          "control_plot.inp": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+          "fixed-irrigation.irg": "eb8d1430b860b8c51a4173708089b595217314eaefa75e48e53a441cae194864",
+          "grass.crp": "84f138f7e6ba4b20818d3bab15b70c1166b6e355081fb72740f6bc5b2a4884bf",
+          "maize.crp": "13855f12f18b2a2024a5ee1a82cd398722a6a8c680955d506c6e215b13a92900",
+          "plot_swap.cmd": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "potato.crp": "5ec8406e555ec4f5958a7c9f405482a66414454fafdf5a24c9c06a861b9098e9",
+          "run_swap.cmd": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+          "swap.swp": "c696cf213f3656dddfb6f4bfccb6330c060e48388944ef26ada383c4bb631348"
+        },
+        "native_codec": "S5RIW001"
+      },
+      "native_own_positive": true,
+      "native_refusals": 20,
+      "public_transactions": "ACTUAL_RIA12_DISCARD_REPLAY_ACCEPT_AND_RECOVERED_FOLLOWING_DAY_PASS"
+    },
+    {
+      "optimization": "O0",
+      "case": "water-snow1",
+      "science": {
+        "case": "water-snow1",
+        "optimization": "O0",
+        "actual_trajectory_observer": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+        "actual_binary_producer": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+        "actual_raw_profile_sha256": "8cac5144185bfbf865da4dd836f6a37020717b6a586070e78832e07fd6a762f5",
+        "budgets": {
+          "days": 35,
+          "independent_Decimal80_water_max_cm": "3.4E-14",
+          "independent_Decimal80_solute_max_mg_cm2": "0",
+          "every_chemical_prefix_max_mg_cm2": "0",
+          "unchanged_daily_limits": true,
+          "accumulated_water_limit_not_invented": true
+        },
+        "cold": [
+          {
+            "first": 1,
+            "last": 3,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "7E-17",
+              "independent_Decimal80_solute_max_mg_cm2": "0",
+              "every_chemical_prefix_max_mg_cm2": "0",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "e794f8c8eb9df52525e33e53bfb906dcc269067b8e545d63cd5d208d6a707c2e",
+              "result.end": "1dddb2faa6ef696788c638df99cfa5510fe96205229387094e49d0129e3eed8c"
+            }
+          },
+          {
+            "first": 15,
+            "last": 17,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "0",
+              "independent_Decimal80_solute_max_mg_cm2": "0",
+              "every_chemical_prefix_max_mg_cm2": "0",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "d8bd91ebcf1d863cce8bc1e644f0f796ef3d8726b3ca7b329e4af68a489556a4",
+              "result.end": "222b29a4390756144b532e593778973244d33545e4f37a2f0e9551a3abbca5f5"
+            }
+          },
+          {
+            "first": 33,
+            "last": 35,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "8E-15",
+              "independent_Decimal80_solute_max_mg_cm2": "0",
+              "every_chemical_prefix_max_mg_cm2": "0",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "32fca791aee865666f91ba7624248f17f6fa8a8e2157da4d9ee7fb19febaa563",
+              "result.end": "5b7d338a87cabe0552d5ab7e069772919264db170125894998db773f2031de67"
+            }
+          }
+        ],
+        "original_input_inventory": {
+          "283.met": "138547fa9f8885a1352de44feba560e88ac45d6b24be66d4e7d26ecc916c72d4",
+          "control_plot.inp": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+          "fixed-irrigation.irg": "eb8d1430b860b8c51a4173708089b595217314eaefa75e48e53a441cae194864",
+          "grass.crp": "84f138f7e6ba4b20818d3bab15b70c1166b6e355081fb72740f6bc5b2a4884bf",
+          "maize.crp": "13855f12f18b2a2024a5ee1a82cd398722a6a8c680955d506c6e215b13a92900",
+          "plot_swap.cmd": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "potato.crp": "5ec8406e555ec4f5958a7c9f405482a66414454fafdf5a24c9c06a861b9098e9",
+          "run_swap.cmd": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+          "swap.swp": "87f61474af24c3bca558de9abdcd9c077928f420d484d345e762f4f400717b76"
+        },
+        "native_codec": "S5RJW001"
+      },
+      "native_own_positive": true,
+      "native_refusals": 20,
+      "public_transactions": "ACTUAL_RIA12_DISCARD_REPLAY_ACCEPT_AND_RECOVERED_FOLLOWING_DAY_PASS"
+    },
+    {
+      "optimization": "O0",
+      "case": "cde-snow0",
+      "science": {
+        "case": "cde-snow0",
+        "optimization": "O0",
+        "actual_trajectory_observer": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+        "actual_binary_producer": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+        "actual_raw_profile_sha256": "7847057d02726f19bb473cc5dbec463862ff04a723a448fc85cb87c53a7a1246",
+        "budgets": {
+          "days": 35,
+          "independent_Decimal80_water_max_cm": "3.2E-14",
+          "independent_Decimal80_solute_max_mg_cm2": "1.7E-15",
+          "every_chemical_prefix_max_mg_cm2": "2.6E-15",
+          "unchanged_daily_limits": true,
+          "accumulated_water_limit_not_invented": true
+        },
+        "cold": [
+          {
+            "first": 1,
+            "last": 3,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "2.8E-15",
+              "independent_Decimal80_solute_max_mg_cm2": "5E-17",
+              "every_chemical_prefix_max_mg_cm2": "9E-17",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "8c40596ab062fe81bf70f6d81acc7a14a1c55b8d3a51409508c3ad2433cce2c2",
+              "result.end": "f74551f01de7d390b953ef6e207a2e700c2e5e70f57bede28b7ce104954ecf7f"
+            }
+          },
+          {
+            "first": 15,
+            "last": 17,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "6E-15",
+              "independent_Decimal80_solute_max_mg_cm2": "9E-16",
+              "every_chemical_prefix_max_mg_cm2": "6E-16",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "49b7680fc14cea9580da7ce6b2c031d5c0f403f670ab018278a883895dc53af7",
+              "result.end": "77404d13fa0d8ce737e28eae10d34dd338443c19ada72dcc3f41659b9b1fd49b"
+            }
+          },
+          {
+            "first": 33,
+            "last": 35,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "7E-15",
+              "independent_Decimal80_solute_max_mg_cm2": "3E-16",
+              "every_chemical_prefix_max_mg_cm2": "3E-16",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "023407d8dab1d1a652697456a53f0d6fc47b5cbbafa007fa3202002c209ca533",
+              "result.end": "26ceff20d3720d564a822ff3b884471c29aa1e43d95182929ac39dd8cd554664"
+            }
+          }
+        ],
+        "original_input_inventory": {
+          "283.met": "138547fa9f8885a1352de44feba560e88ac45d6b24be66d4e7d26ecc916c72d4",
+          "control_plot.inp": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+          "fixed-irrigation.irg": "12ebdc64ce69c74e102428813551d4117c78e9721f1b3d3b3c723808460bb2dd",
+          "grass.crp": "84f138f7e6ba4b20818d3bab15b70c1166b6e355081fb72740f6bc5b2a4884bf",
+          "maize.crp": "13855f12f18b2a2024a5ee1a82cd398722a6a8c680955d506c6e215b13a92900",
+          "plot_swap.cmd": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "potato.crp": "5ec8406e555ec4f5958a7c9f405482a66414454fafdf5a24c9c06a861b9098e9",
+          "run_swap.cmd": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+          "swap.swp": "7cef7a5314f325cc77f5b7fdbfb8e4be8f75f9dbad51932e5d44aa0734f5756f"
+        },
+        "native_codec": "S5RIC001"
+      },
+      "native_own_positive": true,
+      "native_refusals": 20,
+      "public_transactions": "ACTUAL_RIA12_DISCARD_REPLAY_ACCEPT_AND_RECOVERED_FOLLOWING_DAY_PASS"
+    },
+    {
+      "optimization": "O0",
+      "case": "cde-snow1",
+      "science": {
+        "case": "cde-snow1",
+        "optimization": "O0",
+        "actual_trajectory_observer": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+        "actual_binary_producer": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+        "actual_raw_profile_sha256": "dc081d4fa5d7e7b23c782625a10ff9e68f025cb2899b6b1b8c15d9eb5cdb5f89",
+        "budgets": {
+          "days": 35,
+          "independent_Decimal80_water_max_cm": "4.2470E-12",
+          "independent_Decimal80_solute_max_mg_cm2": "1.8E-15",
+          "every_chemical_prefix_max_mg_cm2": "1.9E-15",
+          "unchanged_daily_limits": true,
+          "accumulated_water_limit_not_invented": true
+        },
+        "cold": [
+          {
+            "first": 1,
+            "last": 3,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "7E-17",
+              "independent_Decimal80_solute_max_mg_cm2": "0",
+              "every_chemical_prefix_max_mg_cm2": "0",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "214bdb2ce64e21824d79fe3b5d45bc82ee8323bd373807f08d96471f95da9996",
+              "result.end": "2114f8521c9cee10a3143e27f6bb3ee02665e1a8c169657874057658c7eb0873"
+            }
+          },
+          {
+            "first": 15,
+            "last": 17,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "7E-15",
+              "independent_Decimal80_solute_max_mg_cm2": "1E-15",
+              "every_chemical_prefix_max_mg_cm2": "1E-15",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "e7d4355124fd1b706cf81659c0a702da1b60f091b2c8db3b70ef4343d4036db8",
+              "result.end": "751338314e9206381aac3cd4563ca8d82c401081a994a8daff56822f94a4d86c"
+            }
+          },
+          {
+            "first": 33,
+            "last": 35,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "1.6E-14",
+              "independent_Decimal80_solute_max_mg_cm2": "9E-16",
+              "every_chemical_prefix_max_mg_cm2": "9E-16",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "e3871dc092a8bfc82ed165ffedd6278f9ede66ceb92cccd68ae7bef2d9b973e0",
+              "result.end": "a56022b43d5b4238bd020c64242ba2e3ff664bda64af984dcdfc2aff94e8a390"
+            }
+          }
+        ],
+        "original_input_inventory": {
+          "283.met": "138547fa9f8885a1352de44feba560e88ac45d6b24be66d4e7d26ecc916c72d4",
+          "control_plot.inp": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+          "fixed-irrigation.irg": "12ebdc64ce69c74e102428813551d4117c78e9721f1b3d3b3c723808460bb2dd",
+          "grass.crp": "84f138f7e6ba4b20818d3bab15b70c1166b6e355081fb72740f6bc5b2a4884bf",
+          "maize.crp": "13855f12f18b2a2024a5ee1a82cd398722a6a8c680955d506c6e215b13a92900",
+          "plot_swap.cmd": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "potato.crp": "5ec8406e555ec4f5958a7c9f405482a66414454fafdf5a24c9c06a861b9098e9",
+          "run_swap.cmd": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+          "swap.swp": "6eb1c43278c7e2ff9cbeaf7c73ffcf327898db5420d8bbadb27544ce4effdd3f"
+        },
+        "native_codec": "S5RJC001"
+      },
+      "native_own_positive": true,
+      "native_refusals": 20,
+      "public_transactions": "ACTUAL_RIA12_DISCARD_REPLAY_ACCEPT_AND_RECOVERED_FOLLOWING_DAY_PASS"
+    },
+    {
+      "optimization": "O2",
+      "case": "water-snow0",
+      "science": {
+        "case": "water-snow0",
+        "optimization": "O2",
+        "actual_trajectory_observer": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+        "actual_binary_producer": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+        "actual_raw_profile_sha256": "a75fcb064afe29404ec2b5e22ed697d942387c69bab5abfdaf7b73da7bb0cf7d",
+        "budgets": {
+          "days": 35,
+          "independent_Decimal80_water_max_cm": "3.6E-14",
+          "independent_Decimal80_solute_max_mg_cm2": "0",
+          "every_chemical_prefix_max_mg_cm2": "0",
+          "unchanged_daily_limits": true,
+          "accumulated_water_limit_not_invented": true
+        },
+        "cold": [
+          {
+            "first": 1,
+            "last": 3,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "2.8E-15",
+              "independent_Decimal80_solute_max_mg_cm2": "0",
+              "every_chemical_prefix_max_mg_cm2": "0",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "940c033e2e8d866f97399e34607df33ab0e40c2951cf8d0ac0df97205eb2c293",
+              "result.end": "e2deeec9e66caa8efccaed28f4a512019cff7bd515fa8ada01e93610a001a9fc"
+            }
+          },
+          {
+            "first": 15,
+            "last": 17,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "3E-14",
+              "independent_Decimal80_solute_max_mg_cm2": "0",
+              "every_chemical_prefix_max_mg_cm2": "0",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "713a33f84bd36483cc660445d7a8a8b699085215e57a843848cb4565ecf930bd",
+              "result.end": "e339523597caeb7751d534bf9a865c1e9628a0fbfa0c555d3bf2825500632d50"
+            }
+          },
+          {
+            "first": 33,
+            "last": 35,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "4E-15",
+              "independent_Decimal80_solute_max_mg_cm2": "0",
+              "every_chemical_prefix_max_mg_cm2": "0",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "a24f9f05b2b888e42affd0e10417b9b32378cf22bf1dd1835b9709da14d91191",
+              "result.end": "1a85b6f13fc3182ca20fb8de889224ff8be8e760d309e93b12b4f756f09209a7"
+            }
+          }
+        ],
+        "original_input_inventory": {
+          "283.met": "138547fa9f8885a1352de44feba560e88ac45d6b24be66d4e7d26ecc916c72d4",
+          "control_plot.inp": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+          "fixed-irrigation.irg": "eb8d1430b860b8c51a4173708089b595217314eaefa75e48e53a441cae194864",
+          "grass.crp": "84f138f7e6ba4b20818d3bab15b70c1166b6e355081fb72740f6bc5b2a4884bf",
+          "maize.crp": "13855f12f18b2a2024a5ee1a82cd398722a6a8c680955d506c6e215b13a92900",
+          "plot_swap.cmd": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "potato.crp": "5ec8406e555ec4f5958a7c9f405482a66414454fafdf5a24c9c06a861b9098e9",
+          "run_swap.cmd": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+          "swap.swp": "c696cf213f3656dddfb6f4bfccb6330c060e48388944ef26ada383c4bb631348"
+        },
+        "native_codec": "S5RIW001"
+      },
+      "native_own_positive": true,
+      "native_refusals": 20,
+      "public_transactions": "ACTUAL_RIA12_DISCARD_REPLAY_ACCEPT_AND_RECOVERED_FOLLOWING_DAY_PASS"
+    },
+    {
+      "optimization": "O2",
+      "case": "water-snow1",
+      "science": {
+        "case": "water-snow1",
+        "optimization": "O2",
+        "actual_trajectory_observer": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+        "actual_binary_producer": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+        "actual_raw_profile_sha256": "9484a1e7df0e6e2152be0a186d85989c8bc4b1989f36a05cda27499df8c788b1",
+        "budgets": {
+          "days": 35,
+          "independent_Decimal80_water_max_cm": "3.4E-14",
+          "independent_Decimal80_solute_max_mg_cm2": "0",
+          "every_chemical_prefix_max_mg_cm2": "0",
+          "unchanged_daily_limits": true,
+          "accumulated_water_limit_not_invented": true
+        },
+        "cold": [
+          {
+            "first": 1,
+            "last": 3,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "7E-17",
+              "independent_Decimal80_solute_max_mg_cm2": "0",
+              "every_chemical_prefix_max_mg_cm2": "0",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "e794f8c8eb9df52525e33e53bfb906dcc269067b8e545d63cd5d208d6a707c2e",
+              "result.end": "1dddb2faa6ef696788c638df99cfa5510fe96205229387094e49d0129e3eed8c"
+            }
+          },
+          {
+            "first": 15,
+            "last": 17,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "0",
+              "independent_Decimal80_solute_max_mg_cm2": "0",
+              "every_chemical_prefix_max_mg_cm2": "0",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "d8bd91ebcf1d863cce8bc1e644f0f796ef3d8726b3ca7b329e4af68a489556a4",
+              "result.end": "222b29a4390756144b532e593778973244d33545e4f37a2f0e9551a3abbca5f5"
+            }
+          },
+          {
+            "first": 33,
+            "last": 35,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "8E-15",
+              "independent_Decimal80_solute_max_mg_cm2": "0",
+              "every_chemical_prefix_max_mg_cm2": "0",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "32fca791aee865666f91ba7624248f17f6fa8a8e2157da4d9ee7fb19febaa563",
+              "result.end": "5b7d338a87cabe0552d5ab7e069772919264db170125894998db773f2031de67"
+            }
+          }
+        ],
+        "original_input_inventory": {
+          "283.met": "138547fa9f8885a1352de44feba560e88ac45d6b24be66d4e7d26ecc916c72d4",
+          "control_plot.inp": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+          "fixed-irrigation.irg": "eb8d1430b860b8c51a4173708089b595217314eaefa75e48e53a441cae194864",
+          "grass.crp": "84f138f7e6ba4b20818d3bab15b70c1166b6e355081fb72740f6bc5b2a4884bf",
+          "maize.crp": "13855f12f18b2a2024a5ee1a82cd398722a6a8c680955d506c6e215b13a92900",
+          "plot_swap.cmd": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "potato.crp": "5ec8406e555ec4f5958a7c9f405482a66414454fafdf5a24c9c06a861b9098e9",
+          "run_swap.cmd": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+          "swap.swp": "87f61474af24c3bca558de9abdcd9c077928f420d484d345e762f4f400717b76"
+        },
+        "native_codec": "S5RJW001"
+      },
+      "native_own_positive": true,
+      "native_refusals": 20,
+      "public_transactions": "ACTUAL_RIA12_DISCARD_REPLAY_ACCEPT_AND_RECOVERED_FOLLOWING_DAY_PASS"
+    },
+    {
+      "optimization": "O2",
+      "case": "cde-snow0",
+      "science": {
+        "case": "cde-snow0",
+        "optimization": "O2",
+        "actual_trajectory_observer": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+        "actual_binary_producer": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+        "actual_raw_profile_sha256": "730f4f6dd4daa34ddf598947787ebde7d6acc92a0cccb499605b00a9fac33c99",
+        "budgets": {
+          "days": 35,
+          "independent_Decimal80_water_max_cm": "3.2E-14",
+          "independent_Decimal80_solute_max_mg_cm2": "1.7E-15",
+          "every_chemical_prefix_max_mg_cm2": "2.6E-15",
+          "unchanged_daily_limits": true,
+          "accumulated_water_limit_not_invented": true
+        },
+        "cold": [
+          {
+            "first": 1,
+            "last": 3,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "2.8E-15",
+              "independent_Decimal80_solute_max_mg_cm2": "5E-17",
+              "every_chemical_prefix_max_mg_cm2": "9E-17",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "8c40596ab062fe81bf70f6d81acc7a14a1c55b8d3a51409508c3ad2433cce2c2",
+              "result.end": "f74551f01de7d390b953ef6e207a2e700c2e5e70f57bede28b7ce104954ecf7f"
+            }
+          },
+          {
+            "first": 15,
+            "last": 17,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "6E-15",
+              "independent_Decimal80_solute_max_mg_cm2": "9E-16",
+              "every_chemical_prefix_max_mg_cm2": "6E-16",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "49b7680fc14cea9580da7ce6b2c031d5c0f403f670ab018278a883895dc53af7",
+              "result.end": "77404d13fa0d8ce737e28eae10d34dd338443c19ada72dcc3f41659b9b1fd49b"
+            }
+          },
+          {
+            "first": 33,
+            "last": 35,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "7E-15",
+              "independent_Decimal80_solute_max_mg_cm2": "3E-16",
+              "every_chemical_prefix_max_mg_cm2": "3E-16",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "023407d8dab1d1a652697456a53f0d6fc47b5cbbafa007fa3202002c209ca533",
+              "result.end": "26ceff20d3720d564a822ff3b884471c29aa1e43d95182929ac39dd8cd554664"
+            }
+          }
+        ],
+        "original_input_inventory": {
+          "283.met": "138547fa9f8885a1352de44feba560e88ac45d6b24be66d4e7d26ecc916c72d4",
+          "control_plot.inp": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+          "fixed-irrigation.irg": "12ebdc64ce69c74e102428813551d4117c78e9721f1b3d3b3c723808460bb2dd",
+          "grass.crp": "84f138f7e6ba4b20818d3bab15b70c1166b6e355081fb72740f6bc5b2a4884bf",
+          "maize.crp": "13855f12f18b2a2024a5ee1a82cd398722a6a8c680955d506c6e215b13a92900",
+          "plot_swap.cmd": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "potato.crp": "5ec8406e555ec4f5958a7c9f405482a66414454fafdf5a24c9c06a861b9098e9",
+          "run_swap.cmd": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+          "swap.swp": "7cef7a5314f325cc77f5b7fdbfb8e4be8f75f9dbad51932e5d44aa0734f5756f"
+        },
+        "native_codec": "S5RIC001"
+      },
+      "native_own_positive": true,
+      "native_refusals": 20,
+      "public_transactions": "ACTUAL_RIA12_DISCARD_REPLAY_ACCEPT_AND_RECOVERED_FOLLOWING_DAY_PASS"
+    },
+    {
+      "optimization": "O2",
+      "case": "cde-snow1",
+      "science": {
+        "case": "cde-snow1",
+        "optimization": "O2",
+        "actual_trajectory_observer": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+        "actual_binary_producer": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+        "actual_raw_profile_sha256": "b9ce3305e00bdd028f3a0a4e439208ae0698b58fb343c0cc4486842c1a0b6f50",
+        "budgets": {
+          "days": 35,
+          "independent_Decimal80_water_max_cm": "4.2470E-12",
+          "independent_Decimal80_solute_max_mg_cm2": "1.8E-15",
+          "every_chemical_prefix_max_mg_cm2": "1.9E-15",
+          "unchanged_daily_limits": true,
+          "accumulated_water_limit_not_invented": true
+        },
+        "cold": [
+          {
+            "first": 1,
+            "last": 3,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "7E-17",
+              "independent_Decimal80_solute_max_mg_cm2": "0",
+              "every_chemical_prefix_max_mg_cm2": "0",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "214bdb2ce64e21824d79fe3b5d45bc82ee8323bd373807f08d96471f95da9996",
+              "result.end": "2114f8521c9cee10a3143e27f6bb3ee02665e1a8c169657874057658c7eb0873"
+            }
+          },
+          {
+            "first": 15,
+            "last": 17,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "7E-15",
+              "independent_Decimal80_solute_max_mg_cm2": "1E-15",
+              "every_chemical_prefix_max_mg_cm2": "1E-15",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "e7d4355124fd1b706cf81659c0a702da1b60f091b2c8db3b70ef4343d4036db8",
+              "result.end": "751338314e9206381aac3cd4563ca8d82c401081a994a8daff56822f94a4d86c"
+            }
+          },
+          {
+            "first": 33,
+            "last": 35,
+            "budgets": {
+              "days": 2,
+              "independent_Decimal80_water_max_cm": "1.6E-14",
+              "independent_Decimal80_solute_max_mg_cm2": "9E-16",
+              "every_chemical_prefix_max_mg_cm2": "9E-16",
+              "unchanged_daily_limits": true,
+              "accumulated_water_limit_not_invented": true
+            },
+            "all_physical_fields_exact": true,
+            "complete_native_exact": {
+              "macro.bin": "e3871dc092a8bfc82ed165ffedd6278f9ede66ceb92cccd68ae7bef2d9b973e0",
+              "result.end": "a56022b43d5b4238bd020c64242ba2e3ff664bda64af984dcdfc2aff94e8a390"
+            }
+          }
+        ],
+        "original_input_inventory": {
+          "283.met": "138547fa9f8885a1352de44feba560e88ac45d6b24be66d4e7d26ecc916c72d4",
+          "control_plot.inp": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+          "fixed-irrigation.irg": "12ebdc64ce69c74e102428813551d4117c78e9721f1b3d3b3c723808460bb2dd",
+          "grass.crp": "84f138f7e6ba4b20818d3bab15b70c1166b6e355081fb72740f6bc5b2a4884bf",
+          "maize.crp": "13855f12f18b2a2024a5ee1a82cd398722a6a8c680955d506c6e215b13a92900",
+          "plot_swap.cmd": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "potato.crp": "5ec8406e555ec4f5958a7c9f405482a66414454fafdf5a24c9c06a861b9098e9",
+          "run_swap.cmd": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+          "swap.swp": "6eb1c43278c7e2ff9cbeaf7c73ffcf327898db5420d8bbadb27544ce4effdd3f"
+        },
+        "native_codec": "S5RJC001"
+      },
+      "native_own_positive": true,
+      "native_refusals": 20,
+      "public_transactions": "ACTUAL_RIA12_DISCARD_REPLAY_ACCEPT_AND_RECOVERED_FOLLOWING_DAY_PASS"
+    }
+  ],
+  "primary_days": 280,
+  "exact_cold_windows": 24,
+  "native_own_positives": 8,
+  "compiled_native_refusals": 160,
+  "public_transactions": 8,
+  "O0_O2_all_scientific_rows_exact": true,
+  "O0_O2_complete_native_exact": true,
+  "model_executions": 0,
+  "compiler_executions": 0,
+  "canonical_admission": false
+}

@@ -1,0 +1,146 @@
+{
+  "status": "NINE_REAL_ORIGINAL_RIA12_WRONG_MVG_INTERIOR_DERIVATIVES_PROVEN",
+  "original_observation_sha256": "b6f5d42f6b18389f780221fb5dae6e935de369d1f88d28687bbe9dd28a7bbb7e",
+  "raw_observer_v1_knot_classification_superseded": true,
+  "original_streams_rewritten": false,
+  "actual_source": "a0c6311cb54ed26a44e11ab33d4a88d0cd6b9296",
+  "actual_binary_producer": "29f9d9ac5bd61072fb7b2bff86885d1dbce2af0e",
+  "interior_counterexamples": [
+    {
+      "node": 1,
+      "layer": 1,
+      "head": "-10.0000000000000000",
+      "original_derivative": "6.26915986292069682E-001",
+      "corrected_derivative": "4.43671897870141996E-001",
+      "actual_conductivity_finite_difference": "4.43671897869535314E-001"
+    },
+    {
+      "node": 1,
+      "layer": 1,
+      "head": "-100.000000000000000",
+      "original_derivative": "7.77075609778355748E-004",
+      "corrected_derivative": "6.97389574066278276E-003",
+      "actual_conductivity_finite_difference": "6.97389574100260035E-003"
+    },
+    {
+      "node": 1,
+      "layer": 1,
+      "head": "-1000.00000000000000",
+      "original_derivative": "3.09085885293101377E-008",
+      "corrected_derivative": "1.03244862685360962E-005",
+      "actual_conductivity_finite_difference": "1.03244862690449191E-005"
+    },
+    {
+      "node": 1,
+      "layer": 1,
+      "head": "-10000.0000000000000",
+      "original_derivative": "9.83698299889336085E-013",
+      "corrected_derivative": "1.30536270016029247E-008",
+      "actual_conductivity_finite_difference": "1.30536270020239348E-008"
+    },
+    {
+      "node": 1,
+      "layer": 1,
+      "head": "-100000.000000000000",
+      "original_derivative": "3.12205000560932254E-017",
+      "corrected_derivative": "1.64353157841968120E-011",
+      "actual_conductivity_finite_difference": "1.64353157850079596E-011"
+    },
+    {
+      "node": 20,
+      "layer": 2,
+      "head": "-100.000000000000000",
+      "original_derivative": "2.38630121937742504E-003",
+      "corrected_derivative": "8.38651809416081188E-003",
+      "actual_conductivity_finite_difference": "8.38651809442758633E-003"
+    },
+    {
+      "node": 20,
+      "layer": 2,
+      "head": "-1000.00000000000000",
+      "original_derivative": "3.90294570752661715E-007",
+      "corrected_derivative": "2.97212504692483307E-005",
+      "actual_conductivity_finite_difference": "2.97212504704602587E-005"
+    },
+    {
+      "node": 20,
+      "layer": 2,
+      "head": "-10000.0000000000000",
+      "original_derivative": "3.99234029360104737E-011",
+      "corrected_derivative": "7.58244540399437018E-008",
+      "actual_conductivity_finite_difference": "7.58244540419172885E-008"
+    },
+    {
+      "node": 20,
+      "layer": 2,
+      "head": "-100000.000000000000",
+      "original_derivative": "4.01833254890624543E-015",
+      "corrected_derivative": "1.90580817227964181E-010",
+      "actual_conductivity_finite_difference": "1.90580817235747589E-010"
+    }
+  ],
+  "branch_knots_excluded_from_central_derivative_claim": [
+    {
+      "node": 20,
+      "layer": 2,
+      "head": "-10.0000000000000000",
+      "original_derivative": "9.99999999999999980E-013",
+      "corrected_derivative": "0.00000000000000000E+000",
+      "actual_conductivity_finite_difference": "1.14348051214463453E-001",
+      "role": "EXACT_BRANCH_KNOT_CENTRAL_FD_NOT_A_DERIVATIVE_ORACLE"
+    }
+  ],
+  "constant_branches": [
+    {
+      "node": 1,
+      "layer": 1,
+      "head": "1.00000000000000000",
+      "original_derivative": "9.99999999999999980E-013",
+      "corrected_derivative": "0.00000000000000000E+000",
+      "actual_conductivity_finite_difference": "0.00000000000000000E+000"
+    },
+    {
+      "node": 1,
+      "layer": 1,
+      "head": "0E-17",
+      "original_derivative": "9.99999999999999980E-013",
+      "corrected_derivative": "0.00000000000000000E+000",
+      "actual_conductivity_finite_difference": "0.00000000000000000E+000"
+    },
+    {
+      "node": 1,
+      "layer": 1,
+      "head": "-1.00000000000000000",
+      "original_derivative": "9.99999999999999980E-013",
+      "corrected_derivative": "0.00000000000000000E+000",
+      "actual_conductivity_finite_difference": "0.00000000000000000E+000"
+    },
+    {
+      "node": 20,
+      "layer": 2,
+      "head": "1.00000000000000000",
+      "original_derivative": "9.99999999999999980E-013",
+      "corrected_derivative": "0.00000000000000000E+000",
+      "actual_conductivity_finite_difference": "0.00000000000000000E+000"
+    },
+    {
+      "node": 20,
+      "layer": 2,
+      "head": "0E-17",
+      "original_derivative": "9.99999999999999980E-013",
+      "corrected_derivative": "0.00000000000000000E+000",
+      "actual_conductivity_finite_difference": "0.00000000000000000E+000"
+    },
+    {
+      "node": 20,
+      "layer": 2,
+      "head": "-1.00000000000000000",
+      "original_derivative": "9.99999999999999980E-013",
+      "corrected_derivative": "0.00000000000000000E+000",
+      "actual_conductivity_finite_difference": "0.00000000000000000E+000"
+    }
+  ],
+  "model_days": 0,
+  "compiler_executions": 0,
+  "canonical_admission": false
+}
