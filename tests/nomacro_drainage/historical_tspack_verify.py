@@ -17,7 +17,7 @@ from closed_default_calendar_source_custody import tree, actual_eol_inventory
 from explicit_bottom9_analytical_inherited_custody import tracked_working_files, materialized
 from ci_checkout_scope07_inherited_custody import original_git_payload
 
-SEALED='012b474e0c00000000000000000000000000000000'
+SEALED='012b474e0c42ebbf723b37fa67e12b06e05a9dc2'
 PREFIX = 'integration/f-ci/nomacro-complete01/'
 SELF = 'tests/nomacro_drainage/historical_tspack_verify.py'
 SHA = lambda raw: hashlib.sha256(raw).hexdigest()
