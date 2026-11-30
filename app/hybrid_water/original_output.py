@@ -43,6 +43,8 @@ def selection(project):
             from experimental_project import switches
             if closed_domain(text,switches(text),project.original_output):continue
         if key=='SWDRA' and one(key)==0:
+            from implicit_ria12_noheat_state import selected as noheat_ria12_selected
+            if noheat_ria12_selected(project) is not None:continue
             from original_ria12_boundary import selection as ria12_boundary_selection
             if ria12_boundary_selection(project.input_directory,project.original_output) is not None:continue
             from prescribed_head_flux_boundary import selection as paired_boundary_selection
@@ -112,9 +114,9 @@ def age_identity(original,project):
 
 
 def magic(project):
-    from implicit_ria12_state import selected as ria12_implicit_selected,CODECS as ria12_implicit_codecs
+    from implicit_ria12_state import selected as ria12_implicit_selected,native_magic as ria12_implicit_magic
     ria12_implicit=ria12_implicit_selected(project)
-    if ria12_implicit is not None:return ria12_implicit_codecs[(ria12_implicit['snow'],ria12_implicit['kind'])]
+    if ria12_implicit is not None:return ria12_implicit_magic(ria12_implicit)
     from original_ria12_thermal import selection as ria12_thermal_selection,CODECS as ria12_thermal_codecs
     thermal=ria12_thermal_selection(project.input_directory,project.original_output)
     if thermal is not None:return ria12_thermal_codecs[(thermal['snow'],thermal['kind'])]

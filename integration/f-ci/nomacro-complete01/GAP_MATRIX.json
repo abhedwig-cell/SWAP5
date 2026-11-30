@@ -4009,4 +4009,24 @@
     "remaining": "NoHeat implicit RIA12, other original numerical means/dependency surfaces and active RIA vapor/thermal constitutive compositions; original coefficient-table input source required for SWSOPHY-1. Complete original valid reachability inventory remains open.",
     "canonical_admission": false
   }
+,
+  "implicit_ria12_noheat_state21": {
+    "status": "IMPLEMENTED_ACTUAL_SOURCE_PREFLIGHT_ONLY_NOT_RUNTIME_QUALIFIED",
+    "classification": "COMPOSITION_MISSING_UNTIL_RUNTIME_QUALIFIED",
+    "parent_candidate": "e785c9f030d16bc853740a82f05f885f3eea8e24",
+    "parent_PR": 1818,
+    "parent_canonical_admission": "PENDING_REQUIRED_CI",
+    "actual_input_cases": 16,
+    "actual_preflight_cases": 16,
+    "original_input_archive": "RIA12_CORRECTED_KSAT_INPUTS_V1",
+    "original_input_sha256": "4a1ffad231cf2421ba13d57bbc3b99110f84af31cb166414d8636e537726db57",
+    "input_derivation": "One original SWKIMPL0 to1 byte per deck; dates/forcing/parameters unchanged",
+    "scope": "NoHeat all-model12 water/CDE, bottom5/6/8 drainage0/1, no Snow/Frost/hysteresis/vapor, original daily output",
+    "experimental_helper_means": "1..6; no general runtime admission",
+    "new_model_periods_completed": 0,
+    "canonical_admission": false,
+    "existing_thermal_native_provider_changed": false,
+    "existing_explicit_corrected_owner_changed": false,
+    "next_step": "Compile actual new NoHeat provider O0/O2, original full35/cold/native/refusal/transactions and independent budgets; prove unchanged old emitted sources, complete parent PR1818 admission, then qualify portable current source and integrate a coherent functional batch"
+  }
 }
