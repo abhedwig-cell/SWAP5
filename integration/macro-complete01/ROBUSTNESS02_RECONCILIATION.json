@@ -1,0 +1,25 @@
+{
+  "canonical": "ca03da410b291a4b278d545cf84b73873b9dbcd3",
+  "macro_head": "938d745e0423a811a2f8f3bc506d79f58f24e5fa",
+  "previous_checked_canonical": "bd9b3b2e74e93fccb8bbcc8b06822efcd740f349",
+  "merge_rebase": false,
+  "current_candidate": "V44 source-bound original provider and typed kernel; actualaccepted65, activefailure66. BLOCK44/45read; originalsource/head/globalization reviewed.",
+  "other_active_processes": "Observed active nomacro RIA12 jobs; untouched. No duplicate macro jobs at resumption.",
+  "canonical_since_previous_reconciliation": {
+    "Richards": [],
+    "constitutive": [],
+    "timestep": [],
+    "state_mass_build_restart": [
+      "app/hybrid_water/daily_coupling.py",
+      "app/hybrid_water/daily_host.py"
+    ]
+  },
+  "canonical_since_pinned_initial_baseline_relevant_files": [
+    "app/hybrid_water/daily_coupling.py",
+    "app/hybrid_water/daily_host.py",
+    "app/hybrid_water/implicit_conductivity.py",
+    "app/hybrid_water/implicit_tabular_conductivity.py",
+    "app/hybrid_water/original_tillage_checkpoint.py"
+  ],
+  "integration_policy": "No shared source imported mid-experiment. Reconcile current Richards/constitutive/ownership/mass/build/native interfaces in separate controlled integration block after numerical selection."
+}
