@@ -63,8 +63,11 @@ ordered parents, exact candidate/merge trees, clean current PUBLIC and ordinary
 Python publication, original successful required PR and canonical CI, and four
 actual committed negative controls retained in its admission archive.
 
-Current NoHeat stage21 is Windows qualified, portable qualification pending,
-and NOT canonically admitted. The Ubuntu batch runs fourteen default and two
+Current NoHeat stage21 is Windows and Ubuntu O0/O2 qualified and NOT
+canonically admitted. Original Ubuntu run46466556873 has both jobs SUCCESS at
+actual producer32d860d6da581011a8b2e80b98834b17eda369d6. Independent archive
+readers verify64 complete contexts,2240 primary days,192 cold windows,64 native
+own positives,1280 zero-day native refusals and64 public transactions. The Ubuntu batch completed fourteen default and two
 explicit precision applications per optimization with original full periods,
 cold windows, native refusals, transactions and independent budgets. Its actual
 source, compiler, original SDK, controller bytes and raw results are retained.

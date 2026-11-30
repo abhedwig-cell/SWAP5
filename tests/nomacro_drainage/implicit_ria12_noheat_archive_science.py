@@ -19,7 +19,7 @@ git=lambda *args:subprocess.check_output(['git',*args],cwd=R)
 
 
 def audit(proof,platform):
-    assert platform in ['Windows','Ubuntu'];reports=[];pairs={};captures=[]
+    assert platform in ['Windows','Ubuntu'];reports=[];pairs={};captures=[];negative=[]
     with ExitStack() as stack:
         original=Archive(GitArchiveSource(R,PARENT),'RIA12_CORRECTED_KSAT_INPUTS_V1',stack)
         assert original.record['sha256']==INPUT
@@ -74,8 +74,24 @@ def audit(proof,platform):
                 if case in pairs:assert pairs[case]==(raw,state),'O0/O2 original ledger or complete native mismatch: '+case
                 else:pairs[case]=(raw,state)
                 reports.append(dict(science=report,native=native_report,transactions=tx_report))
+        if windows:
+            classification=json.loads(windows.get('observations/IMPLICIT_RIA12_NOHEAT_STATE21_DEFAULT_WINDOWS_GLOBAL_CLASSIFICATION_V1.json'))
+            failed=[v for v in classification['full_periods'] if not v['full_period_water_PASS']];assert len(failed)==2
+            for item in failed:
+                profile='observations/'+item['actual_raw_profile'].replace('\\','/').rstrip('/').split('/')[-1]
+                q=json.loads(windows.get(profile+'/RESULT.json'));compiled='compiled/'+'/'.join(q['build_root'].replace('\\','/').rstrip('/').split('/')[-2:])
+                try:observe(ReadView(windows,profile),ReadView(windows,compiled),ReadView(windows,'observations/implicit-ria12-noheat-state21-inputs-v1/'+item['case']))
+                except AssertionError as error:
+                    assert 'Existing NoHeat full-period water limit exceeded:' in str(error)
+                    negative.append(dict(case=item['case'],optimization=item['optimization'],original_period_water_refusal=str(error)))
+                else:raise AssertionError('Retained default wet CDE period incorrectly accepted')
+            clock='observations/implicit-ria12-noheat-state21-water-wet-primary-top-O0-v3'
+            q=json.loads(windows.get(clock+'/RESULT.json'));assert q['status']=='FAILED_ACTUAL_IMPLICIT_RIA12_COMPOSITION_NOT_QUALIFIED'
+            assert len(windows.get(clock+'/trajectory/daily.jsonl').splitlines())==6
+            assert b'ERROR STOP Implicit original retry reached clock resolution' in windows.get(clock+'/trajectory/original/donor.stderr')
+            negative.append(dict(case='water-wet-primary-top',optimization='O0',accepted_days_before_clock_failure=6,failed_default_role_preserved=True))
         assert len(reports)==32
-    return dict(status='THIRTYTWO_ORIGINAL_NOHEAT_FULL35_INPUT_BUDGET_NATIVE_AND_TRANSACTION_CONTEXTS_PASS_NOT_ADMITTED',platform=platform,contexts=reports,actual_source_captures=captures,primary_days=1120,exact_cold_windows=96,native_own_positives=32,compiled_native_refusals=640,public_transactions=32,O0_O2_original_raw_ledgers_and_complete_native_exact=True,default_wet_failures_not_relabelled=True,compiler_executions=0,model_executions=0,canonical_admission=False)
+    return dict(status='THIRTYTWO_ORIGINAL_NOHEAT_FULL35_INPUT_BUDGET_NATIVE_AND_TRANSACTION_CONTEXTS_PASS_NOT_ADMITTED',platform=platform,contexts=reports,actual_source_captures=captures,retained_original_default_failures=negative,primary_days=1120,exact_cold_windows=96,native_own_positives=32,compiled_native_refusals=640,public_transactions=32,O0_O2_original_raw_ledgers_and_complete_native_exact=True,default_wet_failures_not_relabelled=True,compiler_executions=0,model_executions=0,canonical_admission=False)
 
 
 if __name__=='__main__':
