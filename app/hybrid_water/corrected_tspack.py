@@ -23,3 +23,5 @@ def source(original):
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         result=module.source(result)
     return result
+
+# NEVER MERGE actual source identity negative
