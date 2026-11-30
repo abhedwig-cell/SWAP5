@@ -8,6 +8,6 @@ b=Path(res[opt]['path']);ref=Path(res['O2']['path'])/'original-worker-reference'
 args=[sys.executable,'-B',str(ROOT/'tests/macro_complete01/run_rejection_context45.py'),
  '--parent',str(b/'worker-coupled-attached-restore-v44'),
  '--bundle',str(b/'worker-rejection-observer45'),'--reference',str(ref),
- '--checkpoint',str(b/'RESTORE44_OWN65TO66/accepted-column-1-day-65.zip'),
+ '--checkpoint',str(b/'RESTORE44_CONTEXT64TO65/accepted-column-1-day-65.zip'),
  '--cut','65','--end','66','--output',str(b/('REJECTION45_'+mode+'_OWN65TO66')),'--cap-seconds','20']
 raise SystemExit(subprocess.call(args,cwd=ROOT))

@@ -1,0 +1,217 @@
+{
+  "stage": "BLOCK45_NATIVE65_FAILURE_PATH_AND_ACTIVE_REJECTION_QUALIFIED",
+  "results": [
+    {
+      "opt": "O0",
+      "routes": [
+        {
+          "label": "NATIVE45_CONTINUOUS",
+          "seconds": 13.0863355002366,
+          "cap_seconds": 20,
+          "status": "FAILED",
+          "accepted_days": [
+            65
+          ]
+        },
+        {
+          "label": "NATIVE45_OWN",
+          "seconds": 2.298853199928999,
+          "cap_seconds": 20,
+          "status": "FAILED",
+          "accepted_days": []
+        },
+        {
+          "label": "REJECTION45_NORMAL_OWN65TO66",
+          "seconds": 3.105913100298494,
+          "cap_seconds": 20,
+          "status": "FAILED",
+          "accepted_days": []
+        },
+        {
+          "label": "REJECTION45_DIRECT_OWN65TO66",
+          "seconds": 2.211864100303501,
+          "cap_seconds": 20,
+          "status": "FAILED",
+          "accepted_days": []
+        },
+        {
+          "label": "REJECTION45R1_NORMAL_OWN65TO66",
+          "seconds": 2.2126237000338733,
+          "cap_seconds": 20,
+          "status": "FAILED",
+          "accepted_days": []
+        },
+        {
+          "label": "REJECTION45R1_DIRECT_OWN65TO66",
+          "seconds": 1.6773912999778986,
+          "cap_seconds": 20,
+          "status": "FAILED",
+          "accepted_days": []
+        },
+        {
+          "label": "REJECTION45R1_CONTINUOUS64TO66",
+          "seconds": 8.000655099749565,
+          "cap_seconds": 20,
+          "status": "FAILED",
+          "accepted_days": [
+            65
+          ]
+        }
+      ],
+      "own_vs_continuous_day66_jacobian_rows_exact": 278,
+      "own_vs_continuous_failure_origin_physical25_matrix_exact": true,
+      "unforced_large_rejection": [
+        "2",
+        "35860.051999999996",
+        "2.0000000000000000E-003",
+        "31",
+        "T",
+        "F",
+        "1.0000000000000000",
+        "0",
+        "F"
+      ],
+      "first_smaller_rejection": [
+        "2",
+        "35860.051999999996",
+        "6.6666666666666664E-004",
+        "31",
+        "T",
+        "F",
+        "1.0000000000000000",
+        "0",
+        "F"
+      ],
+      "active_large_iterations": 3,
+      "max_active_domain_cells": 4,
+      "physical25_matrix_restoration_exact": true,
+      "rejected_trial_mutated_physical_matrix": [
+        true,
+        false
+      ],
+      "first_smaller_and_direct_return_physical25_matrix_flux_exact": true,
+      "all_smaller_active_observations_exact": true,
+      "sha256": {
+        "origin_physical": "5e9db81fabf6f2277331fd5aca05a6817e56e32e61498a8466068d579e0c210b",
+        "origin_matrix": "25485e14f3c79f2f0a8cafb1b62ecb97486492a2251505e6fe7689d5c14ad264",
+        "firstsmall_return_physical": "1e6bc9013b8d73bc61e89620b0dc603dc57639bc94eb5ded1effba254326123e",
+        "dtmin_return_physical": "781ff372cd10800f9d415a717c9315daa03091a8ee327e102cdc8496a00c3d59",
+        "firstsmall_return_matrix": "25485e14f3c79f2f0a8cafb1b62ecb97486492a2251505e6fe7689d5c14ad264",
+        "dtmin_return_matrix": "fe22eba508112f82c2a5bdc7687017aa1b17decc258fc6becde9e896c291d49b",
+        "firstsmall_return_flux": "78498065f314e13b079b2edc85bcb9dcbecc7c2bd70a4de0e734c2ae3998a3b0",
+        "dtmin_return_flux": "85e6e215383744501f9eef67861924e02456a0e1b788c1e1bfe44575a732974c"
+      }
+    },
+    {
+      "opt": "O2",
+      "routes": [
+        {
+          "label": "NATIVE45_CONTINUOUS",
+          "seconds": 11.095801800023764,
+          "cap_seconds": 20,
+          "status": "FAILED",
+          "accepted_days": [
+            65
+          ]
+        },
+        {
+          "label": "NATIVE45_OWN",
+          "seconds": 1.9200937999412417,
+          "cap_seconds": 20,
+          "status": "FAILED",
+          "accepted_days": []
+        },
+        {
+          "label": "REJECTION45_NORMAL_OWN65TO66",
+          "seconds": 2.5358835998922586,
+          "cap_seconds": 20,
+          "status": "FAILED",
+          "accepted_days": []
+        },
+        {
+          "label": "REJECTION45_DIRECT_OWN65TO66",
+          "seconds": 1.8717918996699154,
+          "cap_seconds": 20,
+          "status": "FAILED",
+          "accepted_days": []
+        },
+        {
+          "label": "REJECTION45R1_NORMAL_OWN65TO66",
+          "seconds": 1.8090861001983285,
+          "cap_seconds": 20,
+          "status": "FAILED",
+          "accepted_days": []
+        },
+        {
+          "label": "REJECTION45R1_DIRECT_OWN65TO66",
+          "seconds": 1.4396140999160707,
+          "cap_seconds": 20,
+          "status": "FAILED",
+          "accepted_days": []
+        },
+        {
+          "label": "REJECTION45R1_CONTINUOUS64TO66",
+          "seconds": 6.743887499906123,
+          "cap_seconds": 20,
+          "status": "FAILED",
+          "accepted_days": [
+            65
+          ]
+        }
+      ],
+      "own_vs_continuous_day66_jacobian_rows_exact": 278,
+      "own_vs_continuous_failure_origin_physical25_matrix_exact": true,
+      "unforced_large_rejection": [
+        "2",
+        "35860.051999999996",
+        "2.0000000000000000E-003",
+        "31",
+        "T",
+        "F",
+        "1.0000000000000000",
+        "0",
+        "F"
+      ],
+      "first_smaller_rejection": [
+        "2",
+        "35860.051999999996",
+        "6.6666666666666664E-004",
+        "31",
+        "T",
+        "F",
+        "1.0000000000000000",
+        "0",
+        "F"
+      ],
+      "active_large_iterations": 3,
+      "max_active_domain_cells": 4,
+      "physical25_matrix_restoration_exact": true,
+      "rejected_trial_mutated_physical_matrix": [
+        true,
+        false
+      ],
+      "first_smaller_and_direct_return_physical25_matrix_flux_exact": true,
+      "all_smaller_active_observations_exact": true,
+      "sha256": {
+        "origin_physical": "5e9db81fabf6f2277331fd5aca05a6817e56e32e61498a8466068d579e0c210b",
+        "origin_matrix": "25485e14f3c79f2f0a8cafb1b62ecb97486492a2251505e6fe7689d5c14ad264",
+        "firstsmall_return_physical": "1e6bc9013b8d73bc61e89620b0dc603dc57639bc94eb5ded1effba254326123e",
+        "dtmin_return_physical": "781ff372cd10800f9d415a717c9315daa03091a8ee327e102cdc8496a00c3d59",
+        "firstsmall_return_matrix": "25485e14f3c79f2f0a8cafb1b62ecb97486492a2251505e6fe7689d5c14ad264",
+        "dtmin_return_matrix": "fe22eba508112f82c2a5bdc7687017aa1b17decc258fc6becde9e896c291d49b",
+        "firstsmall_return_flux": "78498065f314e13b079b2edc85bcb9dcbecc7c2bd70a4de0e734c2ae3998a3b0",
+        "dtmin_return_flux": "85e6e215383744501f9eef67861924e02456a0e1b788c1e1bfe44575a732974c"
+      }
+    }
+  ],
+  "models_launched_by_assessor": 0,
+  "verdict": "Own native65 reproduces the continuous trajectory through an identical genuine active rejection. Rollback and direct FIRST smaller trial are exact; smaller trial and finaldtmin also refuse. No accepted66.",
+  "limits": [
+    "Day65 remains last accepted day; no accepted66 native endpoint or day66 inventory claim",
+    "Native qualification covers the observed continuation/failure path and exact failure-origin state, not an accepted continuation day",
+    "Initial V45dump names retained only the final smaller return; V45r1 adds non-overwritten FIRST smaller snapshots",
+    "One initial runner-path typo failed preflight before model launch; corrected input remains exact original V44accepted65 package",
+    "No physics, tolerance, iteration budget or flux rule changed"
+  ],
+  "next_action": "Diagnose the complete current residual/operator and kind0/kind2 contact transitions at originalt35860.052 using these exact original own65 and continuous contexts. Determine cause before any numerical or physical correction; no unchanged model repeat or broad period campaign."
+}
