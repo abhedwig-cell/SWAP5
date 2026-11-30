@@ -1,0 +1,1021 @@
+{
+  "stage": "BLOCK44_ORIGINAL64_TO65_ATTACHED_RESTORE_QUALIFIED",
+  "results": [
+    {
+      "opt": "O0",
+      "routes": [
+        {
+          "label": "RESTORE44",
+          "elapsed_seconds": 8.952012000139803,
+          "cap_seconds": 20,
+          "native_payloads_exact": true,
+          "day65_accepted": true,
+          "independent_inventory_cm": 5.471257824096581e-09
+        },
+        {
+          "label": "RESTOREFD44",
+          "elapsed_seconds": 8.263443399686366,
+          "cap_seconds": 20,
+          "native_payloads_exact": true,
+          "day65_accepted": true,
+          "independent_inventory_cm": 5.471257824096581e-09
+        },
+        {
+          "label": "RESTOREFACE44",
+          "elapsed_seconds": 5.901145199779421,
+          "cap_seconds": 20,
+          "native_payloads_exact": true,
+          "day65_accepted": true,
+          "independent_inventory_cm": 5.471257824096581e-09
+        },
+        {
+          "label": "RESTOREACCEPT44",
+          "elapsed_seconds": 7.819720100145787,
+          "cap_seconds": 20,
+          "native_payloads_exact": true,
+          "day65_accepted": true,
+          "independent_inventory_cm": 5.471257824096581e-09
+        }
+      ],
+      "FD": {
+        "macro_live_jacobian_fd.txt": [
+          {
+            "kind": 1,
+            "column": 26,
+            "time": 35859.320999999996,
+            "epsilon": 1e-05,
+            "errors": [
+              5.4386535422792925e-14,
+              1.600962472401296e-13
+            ]
+          },
+          {
+            "kind": 1,
+            "column": 27,
+            "time": 35859.320999999996,
+            "epsilon": 1e-05,
+            "errors": [
+              1.946618213843898e-12,
+              4.477087103826882e-13
+            ]
+          },
+          {
+            "kind": 1,
+            "column": 57,
+            "time": 35859.320999999996,
+            "epsilon": 1e-05,
+            "errors": [
+              2.978416124843619e-13,
+              3.3099564755723065e-13
+            ]
+          },
+          {
+            "kind": 2,
+            "column": 22,
+            "time": 35859.380000000005,
+            "epsilon": 1e-05,
+            "errors": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "kind": 2,
+            "column": 23,
+            "time": 35859.380000000005,
+            "epsilon": 1e-05,
+            "errors": [
+              3.8721803541363897e-13,
+              1.0005607453678067e-12
+            ]
+          },
+          {
+            "kind": 2,
+            "column": 55,
+            "time": 35859.380000000005,
+            "epsilon": 1e-05,
+            "errors": [
+              1.0695888619238758e-12,
+              1.8794410472366962e-12
+            ]
+          },
+          {
+            "kind": 3,
+            "column": 22,
+            "time": 35859.605,
+            "epsilon": 1e-05,
+            "errors": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "kind": 3,
+            "column": 23,
+            "time": 35859.605,
+            "epsilon": 1e-05,
+            "errors": [
+              1.548084794036897e-11,
+              1.6868626721150415e-11
+            ]
+          },
+          {
+            "kind": 3,
+            "column": 48,
+            "time": 35859.605,
+            "epsilon": 1e-05,
+            "errors": [
+              1.7175796375445973e-11,
+              5.637647900597065e-11
+            ]
+          },
+          {
+            "kind": 6,
+            "column": 30,
+            "time": 35859.842,
+            "epsilon": 1e-05,
+            "errors": [
+              2.680147770384167e-15,
+              8.405602602845619e-14
+            ]
+          },
+          {
+            "kind": 6,
+            "column": 31,
+            "time": 35859.842,
+            "epsilon": 1e-05,
+            "errors": [
+              1.9825720926069934e-14,
+              2.837508873698713e-13
+            ]
+          },
+          {
+            "kind": 6,
+            "column": 38,
+            "time": 35859.842,
+            "epsilon": 1e-05,
+            "errors": [
+              1.424492815371714e-11,
+              3.796195996441654e-12
+            ]
+          },
+          {
+            "kind": 5,
+            "column": 1,
+            "time": 35859.848,
+            "epsilon": 1e-05,
+            "errors": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "kind": 5,
+            "column": 37,
+            "time": 35859.848,
+            "epsilon": 1e-05,
+            "errors": [
+              1.934730153863029e-11,
+              3.477607091184609e-11
+            ]
+          },
+          {
+            "kind": 5,
+            "column": 38,
+            "time": 35859.848,
+            "epsilon": 1e-05,
+            "errors": [
+              9.038981368947319e-12,
+              1.0389921561992921e-11
+            ]
+          }
+        ],
+        "macro_full_residual_fd.txt": [
+          {
+            "kind": 1,
+            "column": 26,
+            "time": 35859.320999999996,
+            "epsilon": 1e-05,
+            "errors": [
+              3.6364067312888437e-10,
+              3.4143621263638124e-10
+            ]
+          },
+          {
+            "kind": 1,
+            "column": 27,
+            "time": 35859.320999999996,
+            "epsilon": 1e-05,
+            "errors": [
+              5.53068701947268e-12,
+              1.513389413787536e-11
+            ]
+          },
+          {
+            "kind": 1,
+            "column": 57,
+            "time": 35859.320999999996,
+            "epsilon": 1e-05,
+            "errors": [
+              3.902989043069738e-13,
+              3.1220470653181565e-11
+            ]
+          },
+          {
+            "kind": 2,
+            "column": 22,
+            "time": 35859.380000000005,
+            "epsilon": 1e-05,
+            "errors": [
+              4.2432279911963633e-10,
+              1.7898971194085789e-09
+            ]
+          },
+          {
+            "kind": 2,
+            "column": 23,
+            "time": 35859.380000000005,
+            "epsilon": 1e-05,
+            "errors": [
+              1.311928343739055e-11,
+              7.16475767603697e-11
+            ]
+          },
+          {
+            "kind": 2,
+            "column": 55,
+            "time": 35859.380000000005,
+            "epsilon": 1e-05,
+            "errors": [
+              1.845057440164055e-11,
+              6.70286048887192e-12
+            ]
+          },
+          {
+            "kind": 3,
+            "column": 22,
+            "time": 35859.605,
+            "epsilon": 1e-05,
+            "errors": [
+              1.0744791723027447e-09,
+              1.0744791723027447e-09
+            ]
+          },
+          {
+            "kind": 3,
+            "column": 23,
+            "time": 35859.605,
+            "epsilon": 1e-05,
+            "errors": [
+              1.548084794036897e-11,
+              4.944311626786657e-11
+            ]
+          },
+          {
+            "kind": 3,
+            "column": 48,
+            "time": 35859.605,
+            "epsilon": 1e-05,
+            "errors": [
+              1.7175796375445973e-11,
+              5.637647900597065e-11
+            ]
+          },
+          {
+            "kind": 6,
+            "column": 30,
+            "time": 35859.842,
+            "epsilon": 1e-05,
+            "errors": [
+              2.106981256133622e-12,
+              3.781530644175746e-12
+            ]
+          },
+          {
+            "kind": 6,
+            "column": 31,
+            "time": 35859.842,
+            "epsilon": 1e-05,
+            "errors": [
+              6.496451154802685e-10,
+              2.009035493522049e-09
+            ]
+          },
+          {
+            "kind": 6,
+            "column": 38,
+            "time": 35859.842,
+            "epsilon": 1e-05,
+            "errors": [
+              1.5181300661026853e-11,
+              1.8463230944121278e-11
+            ]
+          },
+          {
+            "kind": 5,
+            "column": 1,
+            "time": 35859.848,
+            "epsilon": 1e-05,
+            "errors": [
+              3.064810627506631e-10,
+              2.9537883250441155e-10
+            ]
+          },
+          {
+            "kind": 5,
+            "column": 37,
+            "time": 35859.848,
+            "epsilon": 1e-05,
+            "errors": [
+              2.1636514802025886e-09,
+              3.1335001260401896e-09
+            ]
+          },
+          {
+            "kind": 5,
+            "column": 38,
+            "time": 35859.848,
+            "epsilon": 1e-05,
+            "errors": [
+              1.0779599435295495e-11,
+              1.8363754961114864e-11
+            ]
+          }
+        ]
+      },
+      "probe_restoration": [
+        {
+          "label": "RESTOREFD44",
+          "physical25_matrix_flux_pairs_exact": 15
+        },
+        {
+          "label": "RESTOREFACE44",
+          "physical25_matrix_flux_pairs_exact": 3
+        }
+      ],
+      "face_pairs": [
+        {
+          "epsilon": 0.001,
+          "F_difference": 0.0006570717449192022,
+          "Qexc_difference": -3.0413224483940085e-06,
+          "F_secant": 0.3285358724596011,
+          "Qexc_secant": -0.0015206612241970043,
+          "Qexc_minus": 0.006472386578218282,
+          "Qexc_plus": 0.006469345255769888
+        },
+        {
+          "epsilon": 0.0005,
+          "F_difference": 0.00032853587245954517,
+          "Qexc_difference": -1.5206612241965706e-06,
+          "F_secant": 0.3285358724595452,
+          "Qexc_secant": -0.0015206612241965706,
+          "Qexc_minus": 0.006471626247607842,
+          "Qexc_plus": 0.006470105586383645
+        },
+        {
+          "epsilon": 0.0001,
+          "F_difference": 6.570717450788376e-05,
+          "Qexc_difference": -3.0413224483792634e-07,
+          "F_secant": 0.32853587253941874,
+          "Qexc_secant": -0.0015206612241896317,
+          "Qexc_minus": 0.006471017983118691,
+          "Qexc_plus": 0.0064707138508738535
+        },
+        {
+          "epsilon": 5e-05,
+          "F_difference": 3.285358722726877e-05,
+          "Qexc_difference": -1.5206612241896317e-07,
+          "F_secant": 0.32853587227268766,
+          "Qexc_secant": -0.0015206612241896317,
+          "Qexc_minus": 0.006470941950057498,
+          "Qexc_plus": 0.006470789883935079
+        },
+        {
+          "epsilon": 1e-05,
+          "F_difference": 6.570717456179549e-06,
+          "Qexc_difference": -3.041322448483347e-08,
+          "F_secant": 0.32853587280897745,
+          "Qexc_secant": -0.0015206612242416732,
+          "Qexc_minus": 0.006470881123608538,
+          "Qexc_plus": 0.006470850710384053
+        },
+        {
+          "epsilon": 5e-06,
+          "F_difference": 3.2853587147397764e-06,
+          "Qexc_difference": -1.5206612242850415e-08,
+          "F_secant": 0.3285358714739776,
+          "Qexc_secant": -0.0015206612242850413,
+          "Qexc_minus": 0.006470873520302415,
+          "Qexc_plus": 0.006470858313690172
+        }
+      ],
+      "accepted_fresh_checks": 520,
+      "all_iteration_checks": 1443,
+      "max_accepted_F": 8.632439048028573e-07,
+      "local_criterion": 1e-06,
+      "total_criterion": 1e-05,
+      "max_head_iterations": 6,
+      "observed_repeated_time_smaller_attempts": 0,
+      "real_rejection_qualification": false
+    },
+    {
+      "opt": "O2",
+      "routes": [
+        {
+          "label": "RESTORE44",
+          "elapsed_seconds": 7.554074500221759,
+          "cap_seconds": 20,
+          "native_payloads_exact": true,
+          "day65_accepted": true,
+          "independent_inventory_cm": 5.471257824096581e-09
+        },
+        {
+          "label": "RESTOREFD44",
+          "elapsed_seconds": 6.9905036999844015,
+          "cap_seconds": 20,
+          "native_payloads_exact": true,
+          "day65_accepted": true,
+          "independent_inventory_cm": 5.471257824096581e-09
+        },
+        {
+          "label": "RESTOREFACE44",
+          "elapsed_seconds": 4.855460100341588,
+          "cap_seconds": 20,
+          "native_payloads_exact": true,
+          "day65_accepted": true,
+          "independent_inventory_cm": 5.471257824096581e-09
+        },
+        {
+          "label": "RESTOREACCEPT44",
+          "elapsed_seconds": 6.71292439987883,
+          "cap_seconds": 20,
+          "native_payloads_exact": true,
+          "day65_accepted": true,
+          "independent_inventory_cm": 5.471257824096581e-09
+        }
+      ],
+      "FD": {
+        "macro_live_jacobian_fd.txt": [
+          {
+            "kind": 1,
+            "column": 26,
+            "time": 35859.320999999996,
+            "epsilon": 1e-05,
+            "errors": [
+              5.4386535422792925e-14,
+              1.600962472401296e-13
+            ]
+          },
+          {
+            "kind": 1,
+            "column": 27,
+            "time": 35859.320999999996,
+            "epsilon": 1e-05,
+            "errors": [
+              1.946618213843898e-12,
+              4.477087103826882e-13
+            ]
+          },
+          {
+            "kind": 1,
+            "column": 57,
+            "time": 35859.320999999996,
+            "epsilon": 1e-05,
+            "errors": [
+              2.978416124843619e-13,
+              3.3099564755723065e-13
+            ]
+          },
+          {
+            "kind": 2,
+            "column": 22,
+            "time": 35859.380000000005,
+            "epsilon": 1e-05,
+            "errors": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "kind": 2,
+            "column": 23,
+            "time": 35859.380000000005,
+            "epsilon": 1e-05,
+            "errors": [
+              3.8721803541363897e-13,
+              1.0005607453678067e-12
+            ]
+          },
+          {
+            "kind": 2,
+            "column": 55,
+            "time": 35859.380000000005,
+            "epsilon": 1e-05,
+            "errors": [
+              1.0695888619238758e-12,
+              1.8794410472366962e-12
+            ]
+          },
+          {
+            "kind": 3,
+            "column": 22,
+            "time": 35859.605,
+            "epsilon": 1e-05,
+            "errors": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "kind": 3,
+            "column": 23,
+            "time": 35859.605,
+            "epsilon": 1e-05,
+            "errors": [
+              1.548084794036897e-11,
+              1.6868626721150415e-11
+            ]
+          },
+          {
+            "kind": 3,
+            "column": 48,
+            "time": 35859.605,
+            "epsilon": 1e-05,
+            "errors": [
+              1.7175796375445973e-11,
+              5.637647900597065e-11
+            ]
+          },
+          {
+            "kind": 6,
+            "column": 30,
+            "time": 35859.842,
+            "epsilon": 1e-05,
+            "errors": [
+              2.680147770384167e-15,
+              8.405602602845619e-14
+            ]
+          },
+          {
+            "kind": 6,
+            "column": 31,
+            "time": 35859.842,
+            "epsilon": 1e-05,
+            "errors": [
+              1.9825720926069934e-14,
+              2.837508873698713e-13
+            ]
+          },
+          {
+            "kind": 6,
+            "column": 38,
+            "time": 35859.842,
+            "epsilon": 1e-05,
+            "errors": [
+              1.424492815371714e-11,
+              3.796195996441654e-12
+            ]
+          },
+          {
+            "kind": 5,
+            "column": 1,
+            "time": 35859.848,
+            "epsilon": 1e-05,
+            "errors": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "kind": 5,
+            "column": 37,
+            "time": 35859.848,
+            "epsilon": 1e-05,
+            "errors": [
+              1.934730153863029e-11,
+              3.477607091184609e-11
+            ]
+          },
+          {
+            "kind": 5,
+            "column": 38,
+            "time": 35859.848,
+            "epsilon": 1e-05,
+            "errors": [
+              9.038981368947319e-12,
+              1.0389921561992921e-11
+            ]
+          }
+        ],
+        "macro_full_residual_fd.txt": [
+          {
+            "kind": 1,
+            "column": 26,
+            "time": 35859.320999999996,
+            "epsilon": 1e-05,
+            "errors": [
+              3.6364067312888437e-10,
+              3.4143621263638124e-10
+            ]
+          },
+          {
+            "kind": 1,
+            "column": 27,
+            "time": 35859.320999999996,
+            "epsilon": 1e-05,
+            "errors": [
+              5.53068701947268e-12,
+              1.513389413787536e-11
+            ]
+          },
+          {
+            "kind": 1,
+            "column": 57,
+            "time": 35859.320999999996,
+            "epsilon": 1e-05,
+            "errors": [
+              3.902989043069738e-13,
+              3.1220470653181565e-11
+            ]
+          },
+          {
+            "kind": 2,
+            "column": 22,
+            "time": 35859.380000000005,
+            "epsilon": 1e-05,
+            "errors": [
+              4.2432279911963633e-10,
+              1.7898971194085789e-09
+            ]
+          },
+          {
+            "kind": 2,
+            "column": 23,
+            "time": 35859.380000000005,
+            "epsilon": 1e-05,
+            "errors": [
+              1.311928343739055e-11,
+              7.16475767603697e-11
+            ]
+          },
+          {
+            "kind": 2,
+            "column": 55,
+            "time": 35859.380000000005,
+            "epsilon": 1e-05,
+            "errors": [
+              1.845057440164055e-11,
+              6.70286048887192e-12
+            ]
+          },
+          {
+            "kind": 3,
+            "column": 22,
+            "time": 35859.605,
+            "epsilon": 1e-05,
+            "errors": [
+              1.0744791723027447e-09,
+              1.0744791723027447e-09
+            ]
+          },
+          {
+            "kind": 3,
+            "column": 23,
+            "time": 35859.605,
+            "epsilon": 1e-05,
+            "errors": [
+              1.548084794036897e-11,
+              4.944311626786657e-11
+            ]
+          },
+          {
+            "kind": 3,
+            "column": 48,
+            "time": 35859.605,
+            "epsilon": 1e-05,
+            "errors": [
+              1.7175796375445973e-11,
+              5.637647900597065e-11
+            ]
+          },
+          {
+            "kind": 6,
+            "column": 30,
+            "time": 35859.842,
+            "epsilon": 1e-05,
+            "errors": [
+              2.106981256133622e-12,
+              3.781530644175746e-12
+            ]
+          },
+          {
+            "kind": 6,
+            "column": 31,
+            "time": 35859.842,
+            "epsilon": 1e-05,
+            "errors": [
+              6.496451154802685e-10,
+              2.009035493522049e-09
+            ]
+          },
+          {
+            "kind": 6,
+            "column": 38,
+            "time": 35859.842,
+            "epsilon": 1e-05,
+            "errors": [
+              1.5181300661026853e-11,
+              1.8463230944121278e-11
+            ]
+          },
+          {
+            "kind": 5,
+            "column": 1,
+            "time": 35859.848,
+            "epsilon": 1e-05,
+            "errors": [
+              3.064810627506631e-10,
+              2.9537883250441155e-10
+            ]
+          },
+          {
+            "kind": 5,
+            "column": 37,
+            "time": 35859.848,
+            "epsilon": 1e-05,
+            "errors": [
+              2.1636514802025886e-09,
+              3.1335001260401896e-09
+            ]
+          },
+          {
+            "kind": 5,
+            "column": 38,
+            "time": 35859.848,
+            "epsilon": 1e-05,
+            "errors": [
+              1.0779599435295495e-11,
+              1.8363754961114864e-11
+            ]
+          }
+        ]
+      },
+      "probe_restoration": [
+        {
+          "label": "RESTOREFD44",
+          "physical25_matrix_flux_pairs_exact": 15
+        },
+        {
+          "label": "RESTOREFACE44",
+          "physical25_matrix_flux_pairs_exact": 3
+        }
+      ],
+      "face_pairs": [
+        {
+          "epsilon": 0.001,
+          "F_difference": 0.0006570717449192022,
+          "Qexc_difference": -3.0413224483940085e-06,
+          "F_secant": 0.3285358724596011,
+          "Qexc_secant": -0.0015206612241970043,
+          "Qexc_minus": 0.006472386578218282,
+          "Qexc_plus": 0.006469345255769888
+        },
+        {
+          "epsilon": 0.0005,
+          "F_difference": 0.00032853587245954517,
+          "Qexc_difference": -1.5206612241965706e-06,
+          "F_secant": 0.3285358724595452,
+          "Qexc_secant": -0.0015206612241965706,
+          "Qexc_minus": 0.006471626247607842,
+          "Qexc_plus": 0.006470105586383645
+        },
+        {
+          "epsilon": 0.0001,
+          "F_difference": 6.570717450788376e-05,
+          "Qexc_difference": -3.0413224483792634e-07,
+          "F_secant": 0.32853587253941874,
+          "Qexc_secant": -0.0015206612241896317,
+          "Qexc_minus": 0.006471017983118691,
+          "Qexc_plus": 0.0064707138508738535
+        },
+        {
+          "epsilon": 5e-05,
+          "F_difference": 3.285358722726877e-05,
+          "Qexc_difference": -1.5206612241896317e-07,
+          "F_secant": 0.32853587227268766,
+          "Qexc_secant": -0.0015206612241896317,
+          "Qexc_minus": 0.006470941950057498,
+          "Qexc_plus": 0.006470789883935079
+        },
+        {
+          "epsilon": 1e-05,
+          "F_difference": 6.570717456179549e-06,
+          "Qexc_difference": -3.041322448483347e-08,
+          "F_secant": 0.32853587280897745,
+          "Qexc_secant": -0.0015206612242416732,
+          "Qexc_minus": 0.006470881123608538,
+          "Qexc_plus": 0.006470850710384053
+        },
+        {
+          "epsilon": 5e-06,
+          "F_difference": 3.2853587147397764e-06,
+          "Qexc_difference": -1.5206612242850415e-08,
+          "F_secant": 0.3285358714739776,
+          "Qexc_secant": -0.0015206612242850413,
+          "Qexc_minus": 0.006470873520302415,
+          "Qexc_plus": 0.006470858313690172
+        }
+      ],
+      "accepted_fresh_checks": 520,
+      "all_iteration_checks": 1443,
+      "max_accepted_F": 8.632439048028573e-07,
+      "local_criterion": 1e-06,
+      "total_criterion": 1e-05,
+      "max_head_iterations": 6,
+      "observed_repeated_time_smaller_attempts": 0,
+      "real_rejection_qualification": false
+    }
+  ],
+  "native65_sha256": {
+    "macro.bin": "ec3760eeab5e17953a6623f9f834ca5470cb1775896a53de824711760d69c594",
+    "result.end": "9af528aec1d9b253e0dc5afd58c07cde5b645672646b5517c2e49ed17cdf03c3"
+  },
+  "actual_day65_receipt": {
+    "column": 1,
+    "day": 65,
+    "committed": true,
+    "revision": 1,
+    "stock_end_cm": [
+      154.0127387599306,
+      3.333480526108036e-06,
+      0.0,
+      0.004591849799208697,
+      2.55552680951389,
+      0.6929523475098502
+    ],
+    "stock_start_cm": [
+      153.67147873084707,
+      0.0,
+      0.0,
+      0.004095428478283429,
+      1.4068774617748139,
+      0.029762590206225015
+    ],
+    "external_flux_cm": [
+      3.300302785929446,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0009322068617182898,
+      0.0,
+      0.0009322068617182898,
+      0.013455653640241622,
+      0.0069861587819314685,
+      0.0,
+      0.028419418468706725,
+      0.4176287163799608,
+      0.6783495305362152
+    ],
+    "pressure_head_cm": [
+      -0.19415214702032255,
+      -0.6113234647269657,
+      -1.0284319983709769,
+      -1.4454777528794498,
+      -1.8624607339673158,
+      -2.279380948273747,
+      -2.696238403526541,
+      -3.11303310874055,
+      -3.52976507445874,
+      -3.9464343130464776,
+      -4.363040839051925,
+      -4.779585294880411,
+      -4.473942998815005,
+      -3.933827533965356,
+      -3.393700392970235,
+      -2.853564624022893,
+      -2.313423276104984,
+      -1.7732779999604682,
+      -1.2331290479650094,
+      -0.69297667287597,
+      -0.15282112775874568,
+      0.3874452709059849,
+      0.9475872763566925,
+      1.5588977729322542,
+      2.2420531733751194,
+      3.0228060253137006,
+      3.8533848275673384,
+      3.396370612420204,
+      3.0667452780219686,
+      2.839125685455822,
+      2.695537397338997,
+      2.6351105654796356,
+      2.6555851826334416,
+      2.776631652410983,
+      4.035294418846648,
+      5.902109643405405,
+      7.794552126368208,
+      9.703367464455019,
+      11.624818385994885,
+      13.558791976073225,
+      15.505033441566605,
+      17.457332968412153,
+      19.421263648311264,
+      21.39188183521931,
+      23.362747830321776,
+      25.333935072469803,
+      27.30569295340323,
+      29.278456464486737,
+      31.25287598673351,
+      33.22986530924656,
+      35.20899898981774,
+      37.190198819407414,
+      39.415385985411454,
+      41.87742504168699,
+      44.34157197316174,
+      46.80705634189016,
+      49.27354938620317,
+      51.74107071235771,
+      54.20935374147517,
+      56.67834550664957,
+      59.14824220432964,
+      61.61948709245874,
+      64.09279238741333,
+      66.56918217974882,
+      69.05005452794458,
+      71.53549323357524,
+      74.02426503888441,
+      76.51546882925894,
+      79.00843954584406,
+      81.5026804203343,
+      83.99781411040905,
+      86.4935470478432,
+      90.23795987093898,
+      95.23118188445133,
+      100.22358379713765,
+      105.21392467224737,
+      110.20061630090066,
+      115.18142394865876,
+      120.15308608569548,
+      125.1107969665185,
+      130.04748494534053,
+      134.9528003039028,
+      139.81169867450853,
+      144.59496735916278,
+      149.2657666590197,
+      153.77663224281386,
+      158.05956406792274,
+      162.01851094870713,
+      165.51910205153277,
+      168.37478151780172,
+      170.3282390851614,
+      171.02670223528452,
+      174.57169258494918,
+      178.74456112713398,
+      182.91742966931875,
+      187.09029821150355,
+      191.26316675368835,
+      195.43603529587315,
+      199.60890383805793,
+      203.78177238024273,
+      207.95464092242753,
+      212.12750946461233,
+      216.30037800679713,
+      220.4732465489819,
+      224.6461150911667,
+      228.8189836333515,
+      232.9918521755363,
+      237.16472071772108,
+      241.33758925990588,
+      245.51045780209068,
+      249.68332634427549,
+      253.85619488646026
+    ],
+    "groundwater_cm": -20.78286254362004,
+    "drainage_outward_cm": 0.4460481348486675,
+    "bottom_outward_cm": 0.6783495305362152,
+    "independent_residual_cm": 5.471257824096581e-09,
+    "kernel_residual_cm": -5.471264330481063e-09,
+    "budget_step_retries": 0,
+    "integrated_guard_residual_cm": -5.471275292361338e-09
+  },
+  "models_launched_by_assessor": 0,
+  "scope": "Minimal BLOCK43 selection and private derivative repair. Original exact V33day64context to accepted V44day65; owninitialprefix not qualified. O0 means eight rebuilt owners with checks; unmodified original provider pool retains O2flags.",
+  "qualified": [
+    "Exact two-source/two-object physical delta from V40",
+    "Unchanged original provider/kernel/criteria/clock/native schema",
+    "Accepted65 within20s each route, exactO0/O2 day inventory and endpoints",
+    "Selected actual fullF+macro two-scale FD including repairednode31",
+    "Node31 attached-mask face crossing no longer drops exchange tozero",
+    "Physical25/matrix/flux exact restoration after diagnostic trials",
+    "Same-state fresh acceptance checks with unreduced fluxes"
+  ],
+  "limitations": [
+    "No genuine timestep rejection occurred in this accepted context; diagnostic restoration is not true-rejection rollback proof",
+    "Published own65 checkpoint verified exact across8runs, but own65->66 resume not run",
+    "Paired face states are actual V44states, not a full V40state replay",
+    "No fixed current prefix, full481, independent scenario, canonical integration or scientific equivalence claim"
+  ]
+}
