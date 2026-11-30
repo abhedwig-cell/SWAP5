@@ -12,7 +12,8 @@ def main():
     p=argparse.ArgumentParser()
     for name in ['input','reference-work','build-root','output']:p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--optimization',choices=['O0','O2'],required=True)
-    p.add_argument('--days',type=int,choices=[2,35],default=2);a=p.parse_args()
+    p.add_argument('--days',type=int,choices=[2,35],default=2)
+    p.add_argument('--reuse-build-from-profile',type=Path);a=p.parse_args()
     git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
     head=git('rev-parse','HEAD').decode().strip()
     assert not git('status','--porcelain=v1','--untracked-files=all','--','app','src','tools','tests','reference')
@@ -23,10 +24,20 @@ def main():
     save=lambda:(a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n')
     started=time.perf_counter();save()
     try:
-        command=[sys.executable,'-B','tools/solute/run_water.py','--model',project.model,'--experimental-project',str(a.input),'--original-output','--experimental-time-step-policy',project.time_step_policy,'--reference-work',str(a.reference_work),'--build-only','--donor-opt',a.optimization,'--kernel-opt',a.optimization,'--output',str(bundle)]
-        with (a.output/'build.stdout').open('xb') as out,(a.output/'build.stderr').open('xb') as err:
-            child=subprocess.run(command,cwd=R,stdout=out,stderr=err,timeout=240)
-        q['build']=dict(command=command,returncode=child.returncode);save();child.check_returncode()
+        if a.reuse_build_from_profile:
+            prior_raw=(a.reuse_build_from_profile/'RESULT.json').read_bytes();prior=json.loads(prior_raw)
+            assert prior['status']=='ACTUAL_IMPLICIT_RIA12_PHYSICAL_NATIVE_COLD_PASS_NOT_ADMITTED'
+            assert prior['optimization']==a.optimization and Path(prior['build_root']).resolve()==bundle.resolve()
+            assert prior['input_inventory']==q['input_inventory'] and prior['selected']==item
+            producer=prior.get('actual_binary_producer_source',prior['actual_source'])
+            assert not git('diff','--name-only',producer,head,'--','app','src','tools','reference')
+            assert SHA((bundle/'BUILD.json').read_bytes())==prior['actual_BUILD_sha256']
+            q.update(actual_binary_producer_source=producer,build=dict(mode='EXACT_EXISTING_BINARY_UNCHANGED_COMPLETE_PRODUCTION_SOURCE',prior_profile=str(a.reuse_build_from_profile),prior_profile_sha256=SHA(prior_raw),compiler_executions=0,BUILD_identity_rewritten=False))
+        else:
+            command=[sys.executable,'-B','tools/solute/run_water.py','--model',project.model,'--experimental-project',str(a.input),'--original-output','--experimental-time-step-policy',project.time_step_policy,'--reference-work',str(a.reference_work),'--build-only','--donor-opt',a.optimization,'--kernel-opt',a.optimization,'--output',str(bundle)]
+            with (a.output/'build.stdout').open('xb') as out,(a.output/'build.stderr').open('xb') as err:
+                child=subprocess.run(command,cwd=R,stdout=out,stderr=err,timeout=240)
+            q['build']=dict(command=command,returncode=child.returncode);q['actual_binary_producer_source']=head;save();child.check_returncode()
         q['actual_BUILD_sha256']=SHA((bundle/'BUILD.json').read_bytes())
         m.validate_bundle(bundle,a.reference_work,project)
         windows=[(1,2)] if a.days==2 else [(1,3),(15,17),(33,35)]
