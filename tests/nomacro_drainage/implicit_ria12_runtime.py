@@ -28,7 +28,7 @@ def main():
             prior_raw=(a.reuse_build_from_profile/'RESULT.json').read_bytes();prior=json.loads(prior_raw)
             assert prior['status']=='ACTUAL_IMPLICIT_RIA12_PHYSICAL_NATIVE_COLD_PASS_NOT_ADMITTED'
             assert prior['optimization']==a.optimization and Path(prior['build_root']).resolve()==bundle.resolve()
-            assert prior['input_inventory']==q['input_inventory'] and prior['selected']==item
+            assert dict(prior['input_inventory'])==dict(q['input_inventory']) and prior['selected']==item
             producer=prior.get('actual_binary_producer_source',prior['actual_source'])
             assert not git('diff','--name-only',producer,head,'--','app','src','tools','reference')
             assert SHA((bundle/'BUILD.json').read_bytes())==prior['actual_BUILD_sha256']
