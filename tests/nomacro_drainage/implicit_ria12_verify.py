@@ -5,7 +5,7 @@ from decimal import Decimal,localcontext
 from analytical_hydraulic_archives import Archive
 from frost_boundary_git_archive import GitArchiveSource
 from implicit_ria12_source_inverse import R,PARENT,git,audit as inverse
-from implicit_ria12_archive_science import audit as science,PRODUCER
+from implicit_ria12_archive_science import audit as science,PRODUCER,source_capture
 from closed_default_calendar_source_custody import tree,actual_eol_inventory
 from explicit_bottom9_analytical_inherited_custody import tracked_working_files,materialized
 from ci_checkout_scope07_inherited_custody import original_git_payload
@@ -14,6 +14,8 @@ SEALED='e5a57c9866daf09e2b206c05afdbc74e59a775af'
 PREFIX='integration/f-ci/nomacro-complete01/'
 SELF='tests/nomacro_drainage/implicit_ria12_verify.py'
 SHA=lambda b:hashlib.sha256(b).hexdigest()
+COMPONENT_PRODUCER='dc9e9e5bea1c371383fc219114d8f942c1b3677e'
+COMPONENT_ARTIFACTS={'O0':'1e39cf08f3ce4fefbec4bbc0b6b068d0cb5a239f8e98e84ca064ee2ef0787e08','O2':'7d5697b73915d95d833daa3d3ad70806c62fc12e1dda924be792e007369c7ffa'}
 
 
 def data_source():return GitArchiveSource(R,git('rev-parse','HEAD').decode().strip())
@@ -103,14 +105,31 @@ def components():
     from implicit_ria12_state import source as corrected_source
     reports=[]
     with ExitStack() as stack:
+        official=Archive(data_source(),'IMPLICIT_RIA12_STATE20_COMPONENT_ORIGINAL_CI_RAW_V2',stack)
+        assert official.record['sha256']=='d796036050a151ba3d6e6e44f280c763017d8142d5b66d3ed375d1bffc67612b'
+        stem='IMPLICIT_RIA12_STATE20_COMPONENT_ORIGINAL_CI_V2'
+        custody=json.loads(official.get(stem+'_CUSTODY_V1.json'))
+        assert custody['actual_producer']==COMPONENT_PRODUCER and custody['run']==46435127359
+        assert len(custody['logs'])==len(custody['artifacts'])==2
+        run=json.loads(official.get(stem+'_RUN_ORIGINAL_API_V1.json'))
+        assert run['head_sha']==COMPONENT_PRODUCER and run['conclusion']=='success'
+        for item in custody['logs']:
+            raw=official.get(item['log']);assert SHA(raw)==item['sha256'] and len(raw)==item['bytes']
         windows=Archive(data_source(),'IMPLICIT_RIA12_STATE20_WINDOWS_RAW_V1',stack)
         assert windows.record['sha256']=='65ce8a454e5355c4ebeadc0f9f6376fa901092876b79dfc11f1d9e0c5aaf550b'
         for platform in ['Windows','Ubuntu']:
             for opt in ['O0','O2']:
-                store=windows if platform=='Windows' else Archive(data_source(),'IMPLICIT_RIA12_STATE20_FIRST_UBUNTU_'+opt+'_ORIGINAL_V1',stack)
+                store=windows if platform=='Windows' else Archive(data_source(),'IMPLICIT_RIA12_STATE20_COMPONENT_UBUNTU_'+opt+'_ORIGINAL_V2',stack)
+                if platform=='Ubuntu':
+                    assert store.record['sha256']==COMPONENT_ARTIFACTS[opt] and store.record['actual_scientific_producer']==COMPONENT_PRODUCER
+                    source_capture(store,stack,COMPONENT_PRODUCER,'.github/workflows/nomacro-implicit-ria12-component20-ubuntu.yml')
                 prefix='observations/implicit-ria12-state20-component-'+opt+'-v1' if platform=='Windows' else 'component-observation'
                 compiled='compiled/closure20-implicit-ria12-component-'+opt+'-v1' if platform=='Windows' else 'component-build'
                 q=json.loads(store.get(prefix+'/RESULT.json'))
+                if platform=='Ubuntu':
+                    assert q['actual_source']==COMPONENT_PRODUCER and q['driver_output_naming']=='SOURCE_FILENAME_PRESERVED_DISTINCT_EXECUTABLE_STEM_V2'
+                    for name,digest in q['executable_sha256'].items():
+                        raw=store.get(compiled+'/'+name);assert raw.startswith(b'\x7fELF') and SHA(raw)==digest
                 assert q['status']=='ACTUAL_RIA12_LIQUID_DERIVATIVE_COMPONENT_PASS_NOT_RUNTIME_QUALIFIED'
                 assert q['queries']==430 and q['actual_original_function_comparisons']==830 and q['original_whole_module_inverse']
                 assert q['derivative_component_relative_limit']=='2e-9' and Decimal(q['maximum_relative_error'])<=Decimal('2e-9')

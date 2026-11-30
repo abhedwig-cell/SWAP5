@@ -15,10 +15,10 @@ SHA=lambda b:hashlib.sha256(b).hexdigest()
 git=lambda *a:subprocess.check_output(['git',*a],cwd=R)
 
 
-def source_capture(store,stack):
-    expected={line.split('\t',1)[1]:line.split('\t',1)[0].split()[2] for line in git('ls-tree','-r',PRODUCER).decode().splitlines()}
+def source_capture(store,stack,producer=PRODUCER,workflow='.github/workflows/nomacro-implicit-ria12-state20-ubuntu.yml'):
+    expected={line.split('\t',1)[1]:line.split('\t',1)[0].split()[2] for line in git('ls-tree','-r',producer).decode().splitlines()}
     captured=json.loads(store.get('source/RESULT.json'));raw=store.get('source/actual-producer-source.zip')
-    assert captured['producer_head']==PRODUCER and len(raw)==captured['bytes'] and SHA(raw)==captured['sha256']
+    assert captured['producer_head']==producer and len(raw)==captured['bytes'] and SHA(raw)==captured['sha256']
     cap=stack.enter_context(zipfile.ZipFile(io.BytesIO(raw)))
     absent={n for n,item in captured['members'].items() if item.get('checkout')=='ABSENT'}
     assert all(n.startswith('reference/swap-4.3.1/') for n in absent)
@@ -30,16 +30,15 @@ def source_capture(store,stack):
         if name in absent:assert item==dict(git_blob=expected[name],checkout='ABSENT')
         else:check(name,cap.read(name),item)
     controller=json.loads(store.get('controller-source.json'));raw=store.get('controller-source.tar')
-    assert controller['producer_head']==PRODUCER and len(raw)==controller['bytes'] and SHA(raw)==controller['sha256']
+    assert controller['producer_head']==producer and len(raw)==controller['bytes'] and SHA(raw)==controller['sha256']
     tar=stack.enter_context(tarfile.open(fileobj=io.BytesIO(raw)));assert {m.name for m in tar.getmembers()}==set(controller['members'])
     for name,item in controller['members'].items():check(name,tar.extractfile(name).read(),item)
-    workflow='.github/workflows/nomacro-implicit-ria12-state20-ubuntu.yml'
-    assert store.get('actual-workflow.yml')==git('show',PRODUCER+':'+workflow)
+    assert store.get('actual-workflow.yml')==git('show',producer+':'+workflow)
     assert store.get('actual-workflow-git-blob.txt').decode().strip()==expected[workflow]
     prepared=json.loads(store.get('provider-PREPARED.json'));assert prepared['original_model_executions']==prepared['active_macro_executions']==0
     for name,digest in prepared['provider_files'].items():
         if name.startswith('build/'):assert SHA(store.get('original-provider-build/'+name[6:]))==digest
-    return dict(actual_producer=PRODUCER,actual_source_members=len(cap.namelist()),actual_controller_members=len(controller['members']),explicitly_absent_reference_members=len(absent),toolchain=prepared['toolchain'])
+    return dict(actual_producer=producer,actual_source_members=len(cap.namelist()),actual_controller_members=len(controller['members']),explicitly_absent_reference_members=len(absent),toolchain=prepared['toolchain'])
 
 
 def controls(store,prefix,build_digest):
