@@ -12,7 +12,7 @@ def controls(profile,reference,out):
     head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip()
     prior=json.loads((profile/'RESULT.json').read_text())
     assert prior['status']=='ACTUAL_IMPLICIT_RIA12_PHYSICAL_NATIVE_COLD_PASS_NOT_ADMITTED'
-    project=m.e.load(prior['input_root'],original_output=True,time_step_policy='original-adaptive-day-seed-v1')
+    project=m.e.load(prior['input_root'],original_output=True,time_step_policy=prior.get('time_step_policy','original-adaptive-day-seed-v1'))
     build=Path(prior['build_root']);m.validate_bundle(build,reference,project)
     full=profile/'trajectory';data=m.rows(full);source=full/'accepted-column-1-day-15.zip';digest=m.sha(source)
     out.mkdir();q=dict(status='RUNNING_ACTUAL_RIA12_TRANSACTIONS',actual_observer=head,actual_binary_producer_source=prior['actual_binary_producer_source'],actual_profile_source=prior['actual_source'],actual_BUILD_sha256=m.sha(build/'BUILD.json'),origin_day=15,actual_controller_raw_sha256=m.sha(Path(__file__)),controller_in_Git_at_execution=True,compiler_executions=0,full_periods_replayed=0,canonical_admission=False)

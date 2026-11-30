@@ -361,9 +361,11 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
     if report.get('implicit_conductivity') and not original_output:
         raise ValueError('Original implicit conductivity requires explicit --original-output daily trial and state qualification')
     from time_event_closure import POLICY as EVENT_POLICY
+    from ria12_event_closure import input_domain as ria12_event_domain
     implicit_frost = report.get('implicit_conductivity', {}).get('implicit_frost_composition', False)
+    ria12_event = policy==EVENT_POLICY and ria12_event_domain(report)
     implicit_policy = EVENT_POLICY if implicit_frost else ORIGINAL_TIME_POLICY
-    if report.get('implicit_conductivity') and policy!=implicit_policy:
+    if report.get('implicit_conductivity') and policy!=implicit_policy and not ria12_event:
         from ria12_water_polish import POLICY as RIA_PRECISION, TIME_POLICY as RIA_PRECISION_TIME, selection as ria_precision_selection
         from implicit_ria12_noheat_state import POLICY as IMPLICIT_NOHEAT
         if (water_polish_policy!=RIA_PRECISION or policy!=RIA_PRECISION_TIME or
@@ -391,7 +393,7 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
     undrained_frost=undrained_frost_selection(directory,original_output)
     if undrained_frost is not None and policy!=EVENT_POLICY:
         raise ValueError('Bounded undrained Frost state/calendar requires qualified original event closure')
-    if policy == EVENT_POLICY and not drained_frost and undrained_frost is None:
+    if policy == EVENT_POLICY and not drained_frost and undrained_frost is None and not ria12_event:
         raise ValueError('Corrected event closure is bounded to original water frost drainage')
     from daily_host import ORIGINAL_SOIL_TABLE_POLICY, SOIL_TABLE_POLICIES
     soil=ORIGINAL_SOIL_TABLE_POLICY if soil_table_policy is None else soil_table_policy

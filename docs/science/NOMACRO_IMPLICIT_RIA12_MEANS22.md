@@ -71,3 +71,24 @@ Its full-period water integral is measured without inventing a new threshold or
 claiming the old thermal contract had the stricter NoHeat period criterion.
 Sixtyfour complete parent/current generated programs, flags and original SDK
 closures are byte-exact at genuine Git checkouts; no old model period was replayed.
+
+The initial thermal/Snow batch completes38 full35 contexts. Both default
+O0/O2 cde-snow1-mean6 trajectories refuse day7 after six accepted days.
+Their original daily ledgers are byte-exact. Independent daily water is
+2.672738066E-9cm while the integrated step residual is2.688821387764051E-16cm.
+The inferred covered day fraction is0.99999999237393783; the omitted
+fraction of the once-daily native Snow storage change predicts the deficit
+to5.6E-15cm. This is a source/receipt discriminator; no time-step trace is
+claimed. All38 successes and both original failures are archived unchanged.
+The existing TIME-EVENT-CLOSURE-01 changes the dynamic dt>dtevent comparison
+to dt+dtCrit>dtevent and retains the complete independent terminal water
+guard at1E-10cm. The frontend and complete TimeControl source validator now
+allow that existing policy only when explicitly selected within bounded
+implicit all12 numerical heat/Snow CDE primary1/6. Existing native layouts,
+physical equations, inputs, dates and water/CDE limits stay unchanged.
+No automatic fallback is selected and neither default refusal is relabelled.
+Only the two original refused contexts are selected for new Windows full35
+qualification. All118 already completed Windows periods are retained.
+The explicit-policy frontend controls pass five original Snow/CDE mean
+inputs and refuse the other55 mean inputs; all sixty retain their original
+default frontend behavior. Portable and final admission remain pending.

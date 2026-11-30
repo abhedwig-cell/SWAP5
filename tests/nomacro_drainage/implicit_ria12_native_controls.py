@@ -11,7 +11,7 @@ def controls(profile,reference,out):
   head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip()
   q=json.loads((profile/'RESULT.json').read_text())
   assert q['status']=='ACTUAL_IMPLICIT_RIA12_PHYSICAL_NATIVE_COLD_PASS_NOT_ADMITTED'
-  project=m.e.load(q['input_root'],original_output=True,time_step_policy='original-adaptive-day-seed-v1');build=Path(q['build_root']);meta,inputs=m.validate_bundle(build,reference,project)
+  project=m.e.load(q['input_root'],original_output=True,time_step_policy=q.get('time_step_policy','original-adaptive-day-seed-v1'));build=Path(q['build_root']);meta,inputs=m.validate_bundle(build,reference,project)
   source=profile/'trajectory/accepted-column-1-day-15.zip';original_digest=SHA(source.read_bytes())
   with zipfile.ZipFile(source) as z:raw=z.read('macro.bin')
   header=struct.pack('<14i',1,project.nodes,2,int(project.solute),6,1,1,2,q['selected']['snow'],16,1,q['selected']['mean'],12,12)

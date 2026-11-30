@@ -1,0 +1,55 @@
+{
+  "status": "WHOLE_PRODUCTION_SOURCE_LITERAL_INVERSE_TO_M21_WITH_EXPLICIT_EVENT_DOMAIN",
+  "admitted_parent": "574d6fa2952fde87cec6157cd7bf401f3a1e1ab8",
+  "entries": {
+    "app/hybrid_water/ria12_water_polish.py": {
+      "role": "complete_literal_parent_inverse",
+      "parent_git_sha256": "a670a93d005651d3489faac0ac64a6aca58b12a2e036682ce436b03a7be397d6",
+      "current_git_sha256": "75961c97b0e20bff3f8e734b6c9d65148c695d77c7a6032a652a5566cd35b8d7",
+      "literal_context_edits": [
+        {
+          "before": "    from implicit_ria12_noheat_state import selection as implicit_noheat\n    selected = implicit_noheat(directory, original_output)\n    if selected is None:selected = corrected(directory, original_output)\n    if selected is not None and selected.get('implicit')==1 and selected['mean']!=1:\n        raise ValueError('Implicit NoHeat RIA polishing requires its bounded mean1 composition')\n    if selected is None or selected['bottom'] != 6 or selected['drainage'] != 1:\n        raise ValueError('RIA water polishing requires corrected NoHeat primary1/6 water/CDE original output')\n    return selected\n",
+          "after": "    from implicit_ria12_noheat_state import selection as implicit_noheat\n    selected = implicit_noheat(directory, original_output)\n    if selected is None:selected = corrected(directory, original_output)\n    if selected is None or selected['bottom'] != 6 or selected['drainage'] != 1:\n        raise ValueError('RIA water polishing requires corrected NoHeat primary1/6 water/CDE original output')\n    return selected\n"
+        }
+      ]
+    },
+    "app/hybrid_water/experimental_project.py": {
+      "role": "complete_literal_parent_inverse",
+      "parent_git_sha256": "b5785531f2c051937fa00ea5c66314386572eddb9bea56a680b614f9185299d5",
+      "current_git_sha256": "f0f2de3834e571e315b819e6db0785efe8a05d7cdb64ecae30b9114f0a7b8ddb",
+      "literal_context_edits": [
+        {
+          "before": "    if report.get('implicit_conductivity') and not original_output:\n        raise ValueError('Original implicit conductivity requires explicit --original-output daily trial and state qualification')\n    from time_event_closure import POLICY as EVENT_POLICY\n    implicit_frost = report.get('implicit_conductivity', {}).get('implicit_frost_composition', False)\n    implicit_policy = EVENT_POLICY if implicit_frost else ORIGINAL_TIME_POLICY\n    if report.get('implicit_conductivity') and policy!=implicit_policy:\n        from ria12_water_polish import POLICY as RIA_PRECISION, TIME_POLICY as RIA_PRECISION_TIME, selection as ria_precision_selection\n        from implicit_ria12_noheat_state import POLICY as IMPLICIT_NOHEAT\n        if (water_polish_policy!=RIA_PRECISION or policy!=RIA_PRECISION_TIME or\n",
+          "after": "    if report.get('implicit_conductivity') and not original_output:\n        raise ValueError('Original implicit conductivity requires explicit --original-output daily trial and state qualification')\n    from time_event_closure import POLICY as EVENT_POLICY\n    from ria12_event_closure import input_domain as ria12_event_domain\n    implicit_frost = report.get('implicit_conductivity', {}).get('implicit_frost_composition', False)\n    ria12_event = policy==EVENT_POLICY and ria12_event_domain(report)\n    implicit_policy = EVENT_POLICY if implicit_frost else ORIGINAL_TIME_POLICY\n    if report.get('implicit_conductivity') and policy!=implicit_policy and not ria12_event:\n        from ria12_water_polish import POLICY as RIA_PRECISION, TIME_POLICY as RIA_PRECISION_TIME, selection as ria_precision_selection\n        from implicit_ria12_noheat_state import POLICY as IMPLICIT_NOHEAT\n        if (water_polish_policy!=RIA_PRECISION or policy!=RIA_PRECISION_TIME or\n"
+        },
+        {
+          "before": "    undrained_frost=undrained_frost_selection(directory,original_output)\n    if undrained_frost is not None and policy!=EVENT_POLICY:\n        raise ValueError('Bounded undrained Frost state/calendar requires qualified original event closure')\n    if policy == EVENT_POLICY and not drained_frost and undrained_frost is None:\n        raise ValueError('Corrected event closure is bounded to original water frost drainage')\n    from daily_host import ORIGINAL_SOIL_TABLE_POLICY, SOIL_TABLE_POLICIES\n    soil=ORIGINAL_SOIL_TABLE_POLICY if soil_table_policy is None else soil_table_policy\n",
+          "after": "    undrained_frost=undrained_frost_selection(directory,original_output)\n    if undrained_frost is not None and policy!=EVENT_POLICY:\n        raise ValueError('Bounded undrained Frost state/calendar requires qualified original event closure')\n    if policy == EVENT_POLICY and not drained_frost and undrained_frost is None and not ria12_event:\n        raise ValueError('Corrected event closure is bounded to original water frost drainage')\n    from daily_host import ORIGINAL_SOIL_TABLE_POLICY, SOIL_TABLE_POLICIES\n    soil=ORIGINAL_SOIL_TABLE_POLICY if soil_table_policy is None else soil_table_policy\n"
+        }
+      ]
+    },
+    "app/hybrid_water/daily_coupling.py": {
+      "role": "complete_literal_parent_inverse",
+      "parent_git_sha256": "f9b18a66eeca63d59d9b2c4ef4549058794cea3e94fab4d1a475bd195d3acd40",
+      "current_git_sha256": "bb342fea2f7f42456bd538385ed1b6b2d7b3ffdfbd43b95ce7d81562762c2437",
+      "literal_context_edits": [
+        {
+          "before": "    if identity.get('time_event_closure')!=expected_event:raise ValueError('Foreign original TimeControl event-closure policy')\n    if expected_event:\n        expected_time=event_source((reference/'build/swap-selected/timecontrol.f90').read_bytes())\n        if implicit_frost:\n            from implicit_conductivity_retry import time_source as retry_time\n            from implicit_pond_event import time_source as implicit_event_time\n            expected_time=implicit_event_time(retry_time(expected_time.decode('cp1252').replace('\\r\\n','\\n')))\n",
+          "after": "    if identity.get('time_event_closure')!=expected_event:raise ValueError('Foreign original TimeControl event-closure policy')\n    if expected_event:\n        expected_time=event_source((reference/'build/swap-selected/timecontrol.f90').read_bytes())\n        from ria12_event_closure import enabled as ria12_event_enabled\n        if implicit_frost or ria12_event_enabled(project):\n            from implicit_conductivity_retry import time_source as retry_time\n            from implicit_pond_event import time_source as implicit_event_time\n            expected_time=implicit_event_time(retry_time(expected_time.decode('cp1252').replace('\\r\\n','\\n')))\n"
+        }
+      ]
+    },
+    "app/hybrid_water/ria12_event_closure.py": {
+      "role": "explicit_new_source",
+      "current_git_sha256": "52ea43e934677e10dd75986c2ef2801949aac309adef6877007caa1911ed33ce",
+      "complete_source": "\"\"\"Explicit existing event-closure policy for original implicit RIA Snow/CDE.\"\"\"\n\ndef input_domain(report):\n    from implicit_ria12_state import POLICY\n    owner=report.get('implicit_conductivity',{})\n    selectors=report['selectors']\n    fixed=dict(SWMACRO=0,SWHEA=1,SWCALT=2,SWSNOW=1,SWSOLU=1,SWFROST=0,\n               SWKIMPL=1,SWSOPHY=0,SWHYST=0,SWDRA=1,SWBOTB=6)\n    return (owner.get('policy')==POLICY and owner.get('implicit_ria12_composition') is True\n            and all(selectors.get(k)==v for k,v in fixed.items())\n            and selectors.get('SWKMEAN') in range(1,7) and report['boundary']['SWBOTB']==6)\n\n\ndef enabled(project):\n    from time_event_closure import POLICY\n    if project.time_step_policy!=POLICY or not project.original_output or project.macro:return False\n    from experimental_project import inspect\n    return input_domain(inspect(project.input_directory,original_output=True))\n"
+    }
+  },
+  "physical_equations_changed": false,
+  "native_layout_changed": false,
+  "water_or_CDE_limits_changed": false,
+  "default_time_policy_changed": false,
+  "automatic_fallback": false,
+  "original_default_failures_preserved": true,
+  "source_or_HEAD_projected": false
+}

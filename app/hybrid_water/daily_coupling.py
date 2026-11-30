@@ -266,7 +266,8 @@ def validate_bundle(bundle, reference, project):
     if identity.get('time_event_closure')!=expected_event:raise ValueError('Foreign original TimeControl event-closure policy')
     if expected_event:
         expected_time=event_source((reference/'build/swap-selected/timecontrol.f90').read_bytes())
-        if implicit_frost:
+        from ria12_event_closure import enabled as ria12_event_enabled
+        if implicit_frost or ria12_event_enabled(project):
             from implicit_conductivity_retry import time_source as retry_time
             from implicit_pond_event import time_source as implicit_event_time
             expected_time=implicit_event_time(retry_time(expected_time.decode('cp1252').replace('\r\n','\n')))
