@@ -46,3 +46,12 @@ family/gap counts UNKNOWN and fixed named RC3 unchanged. The source inventory
 additionally excludes44 original macro-only reader sites at SWMACRO0, using the
 sole guarded read_macropore call and all original code references; other valid
 reachability is still unresolved. No active macropore work is included.
+
+The WOF43A preservation workflow keeps full history and every original ancestry,
+BLOB and component assertion, but fetches blobs on demand and uses the same
+actual three-pattern sparse checkout as clean public qualification. Explicit
+historical fetches also request blob:none. A literal inverse proves no authority
+or preservation command changed. The workflow additionally qualifies itself on
+PRs changing that exact file. This avoids repeatedly downloading all historical
+proof archives for unrelated preservation checks; real required Git blobs remain
+available through Git. Its new execution remains pending qualification.

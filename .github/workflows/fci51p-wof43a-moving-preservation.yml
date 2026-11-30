@@ -5,6 +5,9 @@ on:
     branches:
       - qualification/f-ci51p-r3-wof43a-current-canonical-preservation
       - integration/f-ci-canonical
+  pull_request:
+    branches: [integration/f-ci-canonical]
+    paths: ['.github/workflows/fci51p-wof43a-moving-preservation.yml']
   workflow_dispatch:
 
 permissions:
@@ -17,6 +20,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
       - name: Verify exact admitted WOF43A authority and governance-only R3 delta
         shell: bash
         run: |
@@ -40,8 +49,8 @@ jobs:
           test "$(git rev-parse "$BASE:$PROVIDER_PATH")" = "$PROVIDER_BLOB"
           test "$(git rev-parse "$BASE:$DEP_PATH")" = "$DEP_BLOB"
 
-          git fetch --no-tags origin work/f-wof43a-crop-et-canopy-view-provider
-          git fetch --no-tags origin qualification/f-vq37-fwof43a-crop-et-canopy-view-provider
+          git fetch --no-tags --filter=blob:none origin work/f-wof43a-crop-et-canopy-view-provider
+          git fetch --no-tags --filter=blob:none origin qualification/f-vq37-fwof43a-crop-et-canopy-view-provider
           test "$(git rev-parse "$OWNER_CANDIDATE:$PROVIDER_PATH")" = "$PROVIDER_BLOB"
           test "$(git rev-parse "$FVQ37_AUTH:$PROVIDER_PATH")" = "$PROVIDER_BLOB"
           test "$(git rev-parse "$OWNER_CANDIDATE:$DEP_PATH")" = "$DEP_BLOB"
