@@ -24,13 +24,14 @@ contains
   integer::words
   if(numnod<1.or.numlay<1.or.numlay>size(iHWCKmodel).or.swmacro/=0.or.swfrost/=0.or. &
      swhyst/=0.or.swsophy/=0.or.swsolu<0.or.swsolu>1.or.swsnow<0.or.swsnow>1.or. &
-     swkimpl<0.or.swkimpl>1.or.swkmean<1.or.swkmean>6.or.swdra/=1.or.swbotb/=6) &
+     swkimpl<0.or.swkimpl>1.or.swkmean<1.or.swkmean>6.or.swdra<0.or.swdra>1.or. &
+     (swbotb/=5.and.swbotb/=6.and.swbotb/=8)) &
    error stop 'Foreign active RIA native process domain'
   if(.not.(HeatOn.or.VaporCond))error stop 'Inactive RIA flags require original inactive codec'
   if(swhea==0)then
    if(HeatOn.or.swsnow/=0.or.swcalt/=0)error stop 'Foreign active RIA NoHeat composition'
   else
-   if(swhea/=1.or.swcalt/=2)error stop 'Foreign active RIA numerical heat composition'
+   if(swhea/=1.or.swcalt/=2.or.swdra/=1.or.swbotb/=6)error stop 'Foreign active RIA numerical heat composition'
   end if
   if(nLayer/=numlay.or.any(iHWCKmodel(1:numlay)/=12))error stop 'Foreign active RIA models'
   if(.not.allocated(SWRCpars).or..not.allocated(UHCCpars))error stop 'Missing active RIA parameters'

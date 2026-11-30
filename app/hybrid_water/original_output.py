@@ -43,6 +43,9 @@ def selection(project):
             from experimental_project import switches
             if closed_domain(text,switches(text),project.original_output):continue
         if key=='SWDRA' and one(key)==0:
+            from ria12_active_state import selected as active_ria_selected
+            active_ria=active_ria_selected(project)
+            if active_ria is not None and not active_ria['heat']:continue
             from implicit_ria12_noheat_state import selected as noheat_ria12_selected
             if noheat_ria12_selected(project) is not None:continue
             from original_ria12_boundary import selection as ria12_boundary_selection

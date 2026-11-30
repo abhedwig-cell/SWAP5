@@ -12,6 +12,10 @@ PATCH=ROOT/'reference/swap-4.3.1/patches/NOMACRO-RIA12-ACTIVE-CONSTITUTIVE-01/so
 def selection(directory,original_output=True):
     if not directory:return None
     text=(Path(directory)/'swap.swp').read_text(encoding='cp1252')
+    return text_domain(text,original_output)
+
+
+def text_domain(text,original_output=True):
     active='\n'.join(line.split('!',1)[0] for line in text.splitlines() if not line.lstrip().startswith('*'))
     def tokens(key):return re.findall(r'(?mi)^[ \t]*'+re.escape(key)+r'[ \t]*=[ \t]*([^\r\n]*)',active)
     models=tokens('IHWCKMODEL')
@@ -34,7 +38,7 @@ def selection(directory,original_output=True):
     if tokens('SWAP_SOILS_DB'):raise ValueError('Active RIA requires inline original parameters')
     from experimental_project import switches
     s=switches(active)
-    fixed=dict(SWMACRO=0,SWSOPHY=0,SWHYST=0,SWFROST=0,SWDRA=1,SWBOTB=6,
+    fixed=dict(SWMACRO=0,SWSOPHY=0,SWHYST=0,SWFROST=0,
                SWBR=0,SWMETDETAIL=0,SWMONTH=0,SWODAT=0,SWRES=1)
     if any(s.get(k)!=v for k,v in fixed.items()) or s.get('SWSOLU') not in (0,1) or s.get('SWINCO') not in (1,2) or s.get('SWKIMPL') not in (0,1):
         raise ValueError('Active RIA requires its bounded original primary daily water/CDE state domain')
@@ -43,8 +47,10 @@ def selection(directory,original_output=True):
     if s.get('SWHEA')==0:
         if flags['HeatOn'] or s.get('SWSNOW')!=0:
             raise ValueError('Active RIA HeatOn/Snow needs original numerical heat; NoHeat composition is not qualified for those flags')
+        if s.get('SWDRA') not in (0,1) or s.get('SWBOTB') not in (5,6,8):
+            raise ValueError('Active RIA NoHeat requires its existing original drainage/bottom state owners')
         heat_method=0
-    elif s.get('SWHEA')==1 and s.get('SWCALT')==2 and s.get('SWSNOW') in (0,1):heat_method=2
+    elif s.get('SWHEA')==1 and s.get('SWCALT')==2 and s.get('SWSNOW') in (0,1) and s.get('SWDRA')==1 and s.get('SWBOTB')==6:heat_method=2
     else:raise ValueError('Active RIA requires its original NoHeat or numerical-heat/Snow state owner')
     for key in ['NPRINTDAY','PERIOD']:
         values=tokens(key)
@@ -66,7 +72,7 @@ def selection(directory,original_output=True):
     if physical!=set(range(1,layers+1)):raise ValueError('Active RIA parameter and geometry layers differ')
     return dict(policy=POLICY,active_constitutive=True,models=[12]*layers,kind='cde' if s['SWSOLU'] else 'water',
                 implicit=s['SWKIMPL'],mean=s['SWKMEAN'],heat=s['SWHEA'],heat_method=heat_method,snow=s['SWSNOW'],
-                drainage=1,bottom=6,HeatOn=flags['HeatOn'],VaporCond=flags['VaporCond'],
+                drainage=s['SWDRA'],bottom=s['SWBOTB'],HeatOn=flags['HeatOn'],VaporCond=flags['VaporCond'],
                 physical_equations_changed=False,new_physical_state=False,cache_definedness_is_metadata=True)
 
 
@@ -124,3 +130,15 @@ def render_macro(text,project):
         if body.count(anchor)!=1:raise ValueError('Changed active RIA native EOF owner')
         body=body.replace(anchor,'        call ria12_active_checkpoint(unit,'+restoring+')\n'+anchor,1)
     return text[:low]+body+text[high:]
+
+
+def validate(bundle,reference,project):
+    item=selected(project)
+    if item is None:return
+    original=reference/'build/swap-selected'
+    if (bundle/'MOD_RIA.f90').read_bytes()!=source((original/'MOD_RIA.f90').read_bytes(),'MOD_RIA.f90'):
+        raise ValueError('Foreign actual active RIA constitutive source')
+    if (bundle/PROVIDER.name).read_bytes()!=PROVIDER.read_bytes():
+        raise ValueError('Foreign actual active RIA native provider')
+    if not item['implicit'] and (bundle/'MOD_MvG_functions.f90').read_bytes()!=source((original/'MOD_MvG_functions.f90').read_bytes(),'MOD_MvG_functions.f90'):
+        raise ValueError('Foreign actual explicit active RIA conductivity source')

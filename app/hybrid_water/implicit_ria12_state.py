@@ -19,6 +19,9 @@ def requested(text):
 
 def selection(directory,original_output=True):
     if not directory:return None
+    from ria12_active_state import selection as active_selection
+    active=active_selection(directory,original_output)
+    if active is not None:return active
     text=(Path(directory)/'swap.swp').read_text(encoding='cp1252')
     if not requested(text):return None
     from implicit_ria12_noheat_state import selection as noheat_domain
@@ -32,6 +35,13 @@ def selection(directory,original_output=True):
 
 
 def describe(text,selectors,boundary,original_output):
+    from ria12_active_state import text_domain as active_domain
+    active=active_domain(text,original_output)
+    if active is not None and active['implicit']:
+        return dict(active,SWKIMPL=1,SWKMEAN=active['mean'],hydraulic_model=12,implicit_ria12_composition=True,
+                    physical_state_owner='existing-original-water-CDE-numerical-heat-Snow-with-active-RIA-cache',
+                    newton_failure_policy='original-implicit-nonconverged-trial-retry-v1',
+                    boundary_jacobian_policy='original-implicit-exact-boundary-jacobian-v1',tolerance_changed=False)
     if not requested(text):return None
     if selectors.get('SWHEA')==0:
         from implicit_ria12_noheat_state import describe as noheat_description
@@ -52,7 +62,10 @@ def selected(project):
     return selection(project.input_directory,project.original_output)
 
 
-def source(raw,name):
+def source(raw,name,*,active=False):
+    if active:
+        from ria12_active_state import source as active_source
+        return active_source(raw,name)
     spec=importlib.util.spec_from_file_location('explicit_implicit_ria12_derivative',PATCH)
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     return module.source(raw,name)
@@ -61,6 +74,9 @@ def source(raw,name):
 def metadata(project):
     item=selected(project)
     if item is None:return None
+    if item.get('active_constitutive'):
+        from ria12_active_state import metadata as active_metadata
+        return active_metadata(project)
     from implicit_ria12_noheat_state import POLICY as NOHEAT_POLICY,metadata as noheat_metadata
     if item['policy']==NOHEAT_POLICY:return noheat_metadata(project)
     sha=lambda p:hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
@@ -72,6 +88,8 @@ def metadata(project):
 
 
 def apply_build(output,donor_build,project,patched):
+    from ria12_active_state import selected as active_selected,apply_build as active_build
+    if active_selected(project) is not None:return active_build(output,donor_build,project,patched)
     from implicit_ria12_noheat_state import POLICY as NOHEAT_POLICY,apply_build as noheat_build
     item=selected(project)
     if item is not None and item['policy']==NOHEAT_POLICY:return noheat_build(output,donor_build,project,patched)
@@ -90,6 +108,8 @@ def apply_build(output,donor_build,project,patched):
 
 
 def render_macro(text,project):
+    from ria12_active_state import selected as active_selected,render_macro as active_macro
+    if active_selected(project) is not None:return active_macro(text,project)
     from implicit_ria12_noheat_state import POLICY as NOHEAT_POLICY,render_macro as noheat_macro
     item=selected(project)
     if item is not None and item['policy']==NOHEAT_POLICY:return noheat_macro(text,project)
@@ -111,6 +131,9 @@ def render_macro(text,project):
 
 
 def native_magic(item):
+    if item.get('active_constitutive'):
+        from ria12_active_state import CODECS as ACTIVE_CODECS
+        return ACTIVE_CODECS[item['kind']]
     from implicit_ria12_noheat_state import POLICY as NOHEAT_POLICY,CODECS as NOHEAT_CODECS
     if item['policy']==NOHEAT_POLICY:return NOHEAT_CODECS[item['kind']]
     return CODECS[(item['snow'],item['kind'])]

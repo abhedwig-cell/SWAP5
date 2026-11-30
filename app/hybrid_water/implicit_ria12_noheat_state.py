@@ -11,6 +11,8 @@ PROVIDER = Path(__file__).with_name('implicit_ria12_noheat_state_native.f90')
 
 
 def selection(directory, original_output=True):
+    from ria12_active_state import selection as active_selection
+    if active_selection(directory,original_output) is not None:return None
     if not directory:
         return None
     text = (Path(directory) / 'swap.swp').read_text(encoding='cp1252')
