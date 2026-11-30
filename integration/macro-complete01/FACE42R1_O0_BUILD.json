@@ -1,0 +1,7 @@
+{
+  "opt": "O0",
+  "status": "FAILED",
+  "models_launched": 0,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\build_contact_face_probe42r1.py\", line 16, in <module>\n    p=out/'headcalc.f90';p.write_text(render_head(p.read_text()))\n                                      ~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\contact_face_probe42.py\", line 17, in render_head\n    s=replace(s,'      call jacobian_F()', '      SorpDmCp=sorp_saved\\n      call jacobian_F()')\n  File \"C:\\Users\\Veldh012\\swap5-macro-complete01\\app\\hybrid_water\\donor_sources.py\", line 9, in replace\n    raise ValueError(f\"Expected a unique donor anchor: {anchor!r}\")\nValueError: Expected a unique donor anchor: '      call jacobian_F()'\n",
+  "seconds": 0.34236419992521405
+}
