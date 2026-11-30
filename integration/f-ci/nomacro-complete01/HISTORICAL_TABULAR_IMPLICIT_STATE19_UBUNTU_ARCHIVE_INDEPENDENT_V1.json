@@ -1,0 +1,632 @@
+{
+  "status": "FOUR_ORIGINAL_IMPLICIT_TABULAR_FULL_PERIODS_SIXTEEN_COMPLETE_COLD_WINDOWS_INDEPENDENT_ARCHIVE_PASS",
+  "actual_archive_reader": "a9506d5a50519135decfc24ada51bb67fd5ccac1",
+  "platform": "Ubuntu",
+  "contexts": [
+    {
+      "case": "soil-tables",
+      "optimization": "O0",
+      "actual_trajectory_observer": "549f165e478a6edb8c2cbc692042ab4429ed85f1",
+      "actual_binary_producer": "549f165e478a6edb8c2cbc692042ab4429ed85f1",
+      "actual_BUILD_sha256": "7e1b542c3b8098743379424e191a3a52169f5c1a4c95728aed701cbc79ba96b8",
+      "primary_days": 1096,
+      "budgets": {
+        "days": 1096,
+        "independent_Decimal80_water_max_cm": "4.500415E-11",
+        "independent_Decimal80_solute_max_mg_cm2": "3.2697E-13",
+        "every_chemical_prefix_max_mg_cm2": "3.35477422266432465E-12",
+        "unchanged_daily_limits": true,
+        "accumulated_water_limit_not_invented": true
+      },
+      "exact_cold_windows": [
+        {
+          "first": 2,
+          "last": 4,
+          "budgets": {
+            "days": 2,
+            "independent_Decimal80_water_max_cm": "3.0825E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "0",
+            "every_chemical_prefix_max_mg_cm2": "0",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "exact_scientific_rows": true,
+          "exact_complete_native": {
+            "macro.bin": "96a00ca3fbd803e9c4beb9f3f5f84804e1d662dd2b66e403e332cd861482a4cc",
+            "result.end": "311047a71b8da045bf6d5a466cd6020f0d5bbe0663ed64fdd0f2249022d44575"
+          },
+          "original_user_output": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 0,
+              "kind": "original_ASCII"
+            }
+          }
+        },
+        {
+          "first": 364,
+          "last": 367,
+          "budgets": {
+            "days": 3,
+            "independent_Decimal80_water_max_cm": "1.4992E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "1.52E-14",
+            "every_chemical_prefix_max_mg_cm2": "1.827E-14",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "exact_scientific_rows": true,
+          "exact_complete_native": {
+            "macro.bin": "ed67e6ab686fb9feace7032718efb3bb3c03eb11594d054e207d3e549244cead",
+            "result.end": "532041e783f3336157b77fc3c51787846ecd44033a05f4249a9a5d7662750046"
+          },
+          "original_user_output": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1,
+              "kind": "original_ASCII"
+            }
+          }
+        },
+        {
+          "first": 729,
+          "last": 732,
+          "budgets": {
+            "days": 3,
+            "independent_Decimal80_water_max_cm": "2.12934E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "2.16E-15",
+            "every_chemical_prefix_max_mg_cm2": "3.89E-15",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "exact_scientific_rows": true,
+          "exact_complete_native": {
+            "macro.bin": "bc47e59fadfa3074a3859467e7bbf340595c16f4ed1b02c98137f70c187e2bd8",
+            "result.end": "7e5a25217d2b7295b6d2928368ecd39efc296a15de22808cf6a68b253da7d11a"
+          },
+          "original_user_output": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1,
+              "kind": "original_ASCII"
+            }
+          }
+        },
+        {
+          "first": 1094,
+          "last": 1096,
+          "budgets": {
+            "days": 2,
+            "independent_Decimal80_water_max_cm": "3.5336E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "3.05E-15",
+            "every_chemical_prefix_max_mg_cm2": "2.795E-15",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "exact_scientific_rows": true,
+          "exact_complete_native": {
+            "macro.bin": "392a3fcf6ed3158e586e1cfcc797d58e8d9eefd86b19d8c92c9d3c4c596548b2",
+            "result.end": "92b4b1b8d5e8ddd93c26df3880833158c39c3fd37c4b6f28c90f22e905d279a7"
+          },
+          "original_user_output": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1,
+              "kind": "original_ASCII"
+            }
+          }
+        }
+      ],
+      "compiler_executions": 0,
+      "model_executions": 0
+    },
+    {
+      "case": "water-soil-tables",
+      "optimization": "O0",
+      "actual_trajectory_observer": "549f165e478a6edb8c2cbc692042ab4429ed85f1",
+      "actual_binary_producer": "549f165e478a6edb8c2cbc692042ab4429ed85f1",
+      "actual_BUILD_sha256": "09a8aa64b993125ce8e2af5b0e65fd6baae48be1b458ccde113486ac15b6dc03",
+      "primary_days": 1096,
+      "budgets": {
+        "days": 1096,
+        "independent_Decimal80_water_max_cm": "4.500415E-11",
+        "independent_Decimal80_solute_max_mg_cm2": "0",
+        "every_chemical_prefix_max_mg_cm2": "0",
+        "unchanged_daily_limits": true,
+        "accumulated_water_limit_not_invented": true
+      },
+      "exact_cold_windows": [
+        {
+          "first": 2,
+          "last": 4,
+          "budgets": {
+            "days": 2,
+            "independent_Decimal80_water_max_cm": "3.0825E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "0",
+            "every_chemical_prefix_max_mg_cm2": "0",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "exact_scientific_rows": true,
+          "exact_complete_native": {
+            "macro.bin": "33f930bad980472a354ca08583a9338ada99db66adc0aa0cb3718a5c8cb8f3f9",
+            "result.end": "6f6da5844dee0557527875af589539015123cd2bd318f8b9c7a302c12e2c8641"
+          },
+          "original_user_output": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 0,
+              "kind": "original_ASCII"
+            }
+          }
+        },
+        {
+          "first": 364,
+          "last": 367,
+          "budgets": {
+            "days": 3,
+            "independent_Decimal80_water_max_cm": "1.4992E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "0",
+            "every_chemical_prefix_max_mg_cm2": "0",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "exact_scientific_rows": true,
+          "exact_complete_native": {
+            "macro.bin": "0e2ecc9168a54dd1e03e039cb20a45b95447bf8ea374803fee239ad2d0d26a98",
+            "result.end": "10ef287a555af7b0626be01d06148265b1084fe1e7ea59be1cb7c90d1eef9cff"
+          },
+          "original_user_output": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1,
+              "kind": "original_ASCII"
+            }
+          }
+        },
+        {
+          "first": 729,
+          "last": 732,
+          "budgets": {
+            "days": 3,
+            "independent_Decimal80_water_max_cm": "2.12934E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "0",
+            "every_chemical_prefix_max_mg_cm2": "0",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "exact_scientific_rows": true,
+          "exact_complete_native": {
+            "macro.bin": "2446af2711c6c7951f0a3372ea2420ad2d4e746028b3a0d7f0284f1f960848c2",
+            "result.end": "c92801848613ce2fb7f68b5699442aadfb96eca5e36986dc37e8669d9612837f"
+          },
+          "original_user_output": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1,
+              "kind": "original_ASCII"
+            }
+          }
+        },
+        {
+          "first": 1094,
+          "last": 1096,
+          "budgets": {
+            "days": 2,
+            "independent_Decimal80_water_max_cm": "3.5336E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "0",
+            "every_chemical_prefix_max_mg_cm2": "0",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "exact_scientific_rows": true,
+          "exact_complete_native": {
+            "macro.bin": "b6b35312de2e51bb4e7696c457f07e375960fab16a4d89b69937a668b2e731dc",
+            "result.end": "d4d1496d7149f0bf5415964a9c96bc77e1d1b4211224a150b3622375fdb55dfe"
+          },
+          "original_user_output": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1,
+              "kind": "original_ASCII"
+            }
+          }
+        }
+      ],
+      "compiler_executions": 0,
+      "model_executions": 0
+    },
+    {
+      "case": "soil-tables",
+      "optimization": "O2",
+      "actual_trajectory_observer": "549f165e478a6edb8c2cbc692042ab4429ed85f1",
+      "actual_binary_producer": "549f165e478a6edb8c2cbc692042ab4429ed85f1",
+      "actual_BUILD_sha256": "b03959db7054c3192383e0025858170d863a027ae1d9f770833b34ac85da4b01",
+      "primary_days": 1096,
+      "budgets": {
+        "days": 1096,
+        "independent_Decimal80_water_max_cm": "4.500415E-11",
+        "independent_Decimal80_solute_max_mg_cm2": "3.2697E-13",
+        "every_chemical_prefix_max_mg_cm2": "3.35477422266432465E-12",
+        "unchanged_daily_limits": true,
+        "accumulated_water_limit_not_invented": true
+      },
+      "exact_cold_windows": [
+        {
+          "first": 2,
+          "last": 4,
+          "budgets": {
+            "days": 2,
+            "independent_Decimal80_water_max_cm": "3.0825E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "0",
+            "every_chemical_prefix_max_mg_cm2": "0",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "exact_scientific_rows": true,
+          "exact_complete_native": {
+            "macro.bin": "96a00ca3fbd803e9c4beb9f3f5f84804e1d662dd2b66e403e332cd861482a4cc",
+            "result.end": "311047a71b8da045bf6d5a466cd6020f0d5bbe0663ed64fdd0f2249022d44575"
+          },
+          "original_user_output": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 0,
+              "kind": "original_ASCII"
+            }
+          }
+        },
+        {
+          "first": 364,
+          "last": 367,
+          "budgets": {
+            "days": 3,
+            "independent_Decimal80_water_max_cm": "1.4992E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "1.52E-14",
+            "every_chemical_prefix_max_mg_cm2": "1.827E-14",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "exact_scientific_rows": true,
+          "exact_complete_native": {
+            "macro.bin": "ed67e6ab686fb9feace7032718efb3bb3c03eb11594d054e207d3e549244cead",
+            "result.end": "532041e783f3336157b77fc3c51787846ecd44033a05f4249a9a5d7662750046"
+          },
+          "original_user_output": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1,
+              "kind": "original_ASCII"
+            }
+          }
+        },
+        {
+          "first": 729,
+          "last": 732,
+          "budgets": {
+            "days": 3,
+            "independent_Decimal80_water_max_cm": "2.12934E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "2.16E-15",
+            "every_chemical_prefix_max_mg_cm2": "3.89E-15",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "exact_scientific_rows": true,
+          "exact_complete_native": {
+            "macro.bin": "bc47e59fadfa3074a3859467e7bbf340595c16f4ed1b02c98137f70c187e2bd8",
+            "result.end": "7e5a25217d2b7295b6d2928368ecd39efc296a15de22808cf6a68b253da7d11a"
+          },
+          "original_user_output": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1,
+              "kind": "original_ASCII"
+            }
+          }
+        },
+        {
+          "first": 1094,
+          "last": 1096,
+          "budgets": {
+            "days": 2,
+            "independent_Decimal80_water_max_cm": "3.5336E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "3.05E-15",
+            "every_chemical_prefix_max_mg_cm2": "2.795E-15",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "exact_scientific_rows": true,
+          "exact_complete_native": {
+            "macro.bin": "392a3fcf6ed3158e586e1cfcc797d58e8d9eefd86b19d8c92c9d3c4c596548b2",
+            "result.end": "92b4b1b8d5e8ddd93c26df3880833158c39c3fd37c4b6f28c90f22e905d279a7"
+          },
+          "original_user_output": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1,
+              "kind": "original_ASCII"
+            }
+          }
+        }
+      ],
+      "compiler_executions": 0,
+      "model_executions": 0
+    },
+    {
+      "case": "water-soil-tables",
+      "optimization": "O2",
+      "actual_trajectory_observer": "549f165e478a6edb8c2cbc692042ab4429ed85f1",
+      "actual_binary_producer": "549f165e478a6edb8c2cbc692042ab4429ed85f1",
+      "actual_BUILD_sha256": "b697481611294bf9cc1cde7e574764e85e0ec4097cd245f71b937056e8ff78a8",
+      "primary_days": 1096,
+      "budgets": {
+        "days": 1096,
+        "independent_Decimal80_water_max_cm": "4.500415E-11",
+        "independent_Decimal80_solute_max_mg_cm2": "0",
+        "every_chemical_prefix_max_mg_cm2": "0",
+        "unchanged_daily_limits": true,
+        "accumulated_water_limit_not_invented": true
+      },
+      "exact_cold_windows": [
+        {
+          "first": 2,
+          "last": 4,
+          "budgets": {
+            "days": 2,
+            "independent_Decimal80_water_max_cm": "3.0825E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "0",
+            "every_chemical_prefix_max_mg_cm2": "0",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "exact_scientific_rows": true,
+          "exact_complete_native": {
+            "macro.bin": "33f930bad980472a354ca08583a9338ada99db66adc0aa0cb3718a5c8cb8f3f9",
+            "result.end": "6f6da5844dee0557527875af589539015123cd2bd318f8b9c7a302c12e2c8641"
+          },
+          "original_user_output": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 0,
+              "kind": "original_ASCII"
+            }
+          }
+        },
+        {
+          "first": 364,
+          "last": 367,
+          "budgets": {
+            "days": 3,
+            "independent_Decimal80_water_max_cm": "1.4992E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "0",
+            "every_chemical_prefix_max_mg_cm2": "0",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "exact_scientific_rows": true,
+          "exact_complete_native": {
+            "macro.bin": "0e2ecc9168a54dd1e03e039cb20a45b95447bf8ea374803fee239ad2d0d26a98",
+            "result.end": "10ef287a555af7b0626be01d06148265b1084fe1e7ea59be1cb7c90d1eef9cff"
+          },
+          "original_user_output": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1,
+              "kind": "original_ASCII"
+            }
+          }
+        },
+        {
+          "first": 729,
+          "last": 732,
+          "budgets": {
+            "days": 3,
+            "independent_Decimal80_water_max_cm": "2.12934E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "0",
+            "every_chemical_prefix_max_mg_cm2": "0",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "exact_scientific_rows": true,
+          "exact_complete_native": {
+            "macro.bin": "2446af2711c6c7951f0a3372ea2420ad2d4e746028b3a0d7f0284f1f960848c2",
+            "result.end": "c92801848613ce2fb7f68b5699442aadfb96eca5e36986dc37e8669d9612837f"
+          },
+          "original_user_output": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1,
+              "kind": "original_ASCII"
+            }
+          }
+        },
+        {
+          "first": 1094,
+          "last": 1096,
+          "budgets": {
+            "days": 2,
+            "independent_Decimal80_water_max_cm": "3.5336E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "0",
+            "every_chemical_prefix_max_mg_cm2": "0",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "exact_scientific_rows": true,
+          "exact_complete_native": {
+            "macro.bin": "b6b35312de2e51bb4e7696c457f07e375960fab16a4d89b69937a668b2e731dc",
+            "result.end": "d4d1496d7149f0bf5415964a9c96bc77e1d1b4211224a150b3622375fdb55dfe"
+          },
+          "original_user_output": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1,
+              "kind": "original_ASCII"
+            }
+          }
+        }
+      ],
+      "compiler_executions": 0,
+      "model_executions": 0
+    }
+  ],
+  "native_controls": [
+    {
+      "own_positive": true,
+      "compiled_refusals": 19,
+      "completed_model_days": 0,
+      "actual_BUILD_sha256": "7e1b542c3b8098743379424e191a3a52169f5c1a4c95728aed701cbc79ba96b8"
+    },
+    {
+      "own_positive": true,
+      "compiled_refusals": 19,
+      "completed_model_days": 0,
+      "actual_BUILD_sha256": "b03959db7054c3192383e0025858170d863a027ae1d9f770833b34ac85da4b01"
+    }
+  ],
+  "actual_portable_source_custody": [
+    {
+      "actual_producer": "549f165e478a6edb8c2cbc692042ab4429ed85f1",
+      "actual_source_members": 1527,
+      "explicitly_absent_reference_members": {
+        "reference/swap-4.3.1/README.md": "8017117dced1059f5e5f1f91cd38abab8d1766a1",
+        "reference/swap-4.3.1/b0/ENCODING_NOTES.md": "b668260c337fb72b15a2df95304581de476435c2",
+        "reference/swap-4.3.1/b0/IMPORT_GATE.md": "4716da4631f11afc4d57ec84f195914708b28ebf",
+        "reference/swap-4.3.1/b0/README.md": "8abf57f08150f1b0ec7091aa888008f7008e702b",
+        "reference/swap-4.3.1/b0/SOURCE_IDENTITY.md": "7ceed1fc2eed28375e5f205313d4c53cf0707968",
+        "reference/swap-4.3.1/b0/VERIFICATION_RESULT.md": "d07079d1b56c9f02748952b03d2d915ff9001070",
+        "reference/swap-4.3.1/b0/file-manifest.sha256": "be8862be45415e49fc366f98d9de76c8b14b1fae",
+        "reference/swap-4.3.1/b0/verify_source_archive.py": "e26b00c3e5deacd7b4e14ce2fcdf59ea9b221f0a",
+        "reference/swap-4.3.1/b1-manifest.yml": "eb6500526eb29c2a743b6cfa269e09a76b4ce7b2",
+        "reference/swap-4.3.1/b1_10_source/MOD_MvG_functions.f90.gz.b64": "6cfcec4e38b02343ba48e7e6fb5d595158e19653",
+        "reference/swap-4.3.1/b1_10_source/MOD_MvG_functions.manifest.json": "c64942d2964bb67c200f973b76e05222ad73067f",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/MOD_MvG_functions.f90": "ebceee6ead05d772bda1bb09ae7f338824bfa37b",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/MOD_cropdevelopment.f90": "6f587310c7b9e9ba5e79f22d988bddd5feead133",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/MOD_drainage.f90": "716df027e43c37f62718ff080bbd8dff938b9307",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/RWU_micro.f90": "7837818b1e556463bda81dcf0600c8069e74c32d",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/boundbottom.f90": "ae1be937451d88f108a1987965ea4a8bfce7e5ff",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/boundtop.f90": "2ca3ba06ad7bd6e8454f1176af2af7181e1d6546",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/divdra.f90": "b541e48d5978b53598157d773167f0a8d651b433",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/drainage.f90": "30e4ba432479072cee0f49b12e3e97750a308330",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/frozencond.f90": "a1e215da89ff89d4c6b17e16bb0c90836531734e",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/headcalc.f90": "d60f4a3b11f561c15d0345afddb2ffd131596d0e",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/integral.f90": "5ac8aa46dd1d2298644a0d9ae581200a70433261",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/readswap.f90": "d58f12d85dfc4364a8673ec9e94835e8153eb4ab",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/rootextraction.f90": "b9c8bbf365a1e2883fc8be5e9783e054fc0b9bbd",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/soilwater.f90": "523e0736bae3122a6a13d46e344868f476161be6",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/swap.f90": "831a345db0ba9dc4ef2fdfe09e1bbf011b4027a5",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/swap_base.f90": "40d13ab8dc35ec0b465a1651fc83b27a52c4c2e2",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/temperature.f90": "2b47412e0f45b79a659da1ef4d8053572c2b8f45",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/variables.f90": "b7dc83927944347a9788a8a11e45fe1cbd75de0c",
+        "reference/swap-4.3.1/b1_11_frost_source/manifest.json": "ef94be08f4f248350e5a9196cd40c1f4c3585d2c",
+        "reference/swap-4.3.1/recovered/OXYGENSTRESS_SOURCE_PROVENANCE.md": "404ea87d4c6eabeb10a93cf6fef5174663de8988",
+        "reference/swap-4.3.1/snapshots/B1.0-bootstrap.yml": "c87b9152bb243eabe4158a7a341d9457ba12f067",
+        "reference/swap-4.3.1/snapshots/B1.1.yml": "b43fddb18e06c31b44fa9acce7792c3b6f28f7c7",
+        "reference/swap-4.3.1/snapshots/B1.10.yml": "8d768f00d47224a663941f79bb2d35eacc66d16b",
+        "reference/swap-4.3.1/snapshots/B1.11.yml": "21f5c6aaf6544ea6f657b31215ea59fe373ff4f0",
+        "reference/swap-4.3.1/snapshots/B1.12.yml": "12b793b8283e11b6cd9e130a0a559c97e09961c6",
+        "reference/swap-4.3.1/snapshots/B1.2.yml": "776e917dbb02fe794ee8856d0af6a14ee105aa39",
+        "reference/swap-4.3.1/snapshots/B1.3.yml": "7e0a5ea03c7ebfda97170d79200294c7f46fda52",
+        "reference/swap-4.3.1/snapshots/B1.4.yml": "7964bbe0c211725e1a5dd3813748649d4b44ed6c",
+        "reference/swap-4.3.1/snapshots/B1.5.yml": "355698a448448ccf5204aa5e38b1425fdc38e515",
+        "reference/swap-4.3.1/snapshots/B1.5p1.yml": "8980a975f4a8183bd216f03d868657568b5317d4",
+        "reference/swap-4.3.1/snapshots/B1.6.yml": "281db1c9c08016163fe1b8c204d8c889a59ac6cd",
+        "reference/swap-4.3.1/snapshots/B1.7.yml": "c3d3813f569e1c054039675000bfc7be5d68a5f5",
+        "reference/swap-4.3.1/snapshots/B1.8.yml": "1f1211dc778604b7ea9ad289f8ecd62148b4819b",
+        "reference/swap-4.3.1/snapshots/B1.9.yml": "6b79fd3de7972f13eae6b2dc6257d0172c79ef2d"
+      },
+      "actual_controller_members": 1277,
+      "toolchain": {
+        "gfortran": {
+          "version": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+          "target": "x86_64-linux-gnu"
+        },
+        "gcc": {
+          "version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "sha256": "864711037b900acdb7a449cf48d912cefa935b527fb60c767ccb956779e66136",
+          "target": "x86_64-linux-gnu"
+        },
+        "ar": {
+          "version": "GNU ar (GNU Binutils for Ubuntu) 2.46",
+          "sha256": "22c9d13affd2bea0f0237533ccb1bb2682eb9d22d6a4ed953bcc38445c8c98ab"
+        }
+      }
+    },
+    {
+      "actual_producer": "549f165e478a6edb8c2cbc692042ab4429ed85f1",
+      "actual_source_members": 1527,
+      "explicitly_absent_reference_members": {
+        "reference/swap-4.3.1/README.md": "8017117dced1059f5e5f1f91cd38abab8d1766a1",
+        "reference/swap-4.3.1/b0/ENCODING_NOTES.md": "b668260c337fb72b15a2df95304581de476435c2",
+        "reference/swap-4.3.1/b0/IMPORT_GATE.md": "4716da4631f11afc4d57ec84f195914708b28ebf",
+        "reference/swap-4.3.1/b0/README.md": "8abf57f08150f1b0ec7091aa888008f7008e702b",
+        "reference/swap-4.3.1/b0/SOURCE_IDENTITY.md": "7ceed1fc2eed28375e5f205313d4c53cf0707968",
+        "reference/swap-4.3.1/b0/VERIFICATION_RESULT.md": "d07079d1b56c9f02748952b03d2d915ff9001070",
+        "reference/swap-4.3.1/b0/file-manifest.sha256": "be8862be45415e49fc366f98d9de76c8b14b1fae",
+        "reference/swap-4.3.1/b0/verify_source_archive.py": "e26b00c3e5deacd7b4e14ce2fcdf59ea9b221f0a",
+        "reference/swap-4.3.1/b1-manifest.yml": "eb6500526eb29c2a743b6cfa269e09a76b4ce7b2",
+        "reference/swap-4.3.1/b1_10_source/MOD_MvG_functions.f90.gz.b64": "6cfcec4e38b02343ba48e7e6fb5d595158e19653",
+        "reference/swap-4.3.1/b1_10_source/MOD_MvG_functions.manifest.json": "c64942d2964bb67c200f973b76e05222ad73067f",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/MOD_MvG_functions.f90": "ebceee6ead05d772bda1bb09ae7f338824bfa37b",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/MOD_cropdevelopment.f90": "6f587310c7b9e9ba5e79f22d988bddd5feead133",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/MOD_drainage.f90": "716df027e43c37f62718ff080bbd8dff938b9307",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/RWU_micro.f90": "7837818b1e556463bda81dcf0600c8069e74c32d",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/boundbottom.f90": "ae1be937451d88f108a1987965ea4a8bfce7e5ff",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/boundtop.f90": "2ca3ba06ad7bd6e8454f1176af2af7181e1d6546",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/divdra.f90": "b541e48d5978b53598157d773167f0a8d651b433",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/drainage.f90": "30e4ba432479072cee0f49b12e3e97750a308330",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/frozencond.f90": "a1e215da89ff89d4c6b17e16bb0c90836531734e",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/headcalc.f90": "d60f4a3b11f561c15d0345afddb2ffd131596d0e",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/integral.f90": "5ac8aa46dd1d2298644a0d9ae581200a70433261",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/readswap.f90": "d58f12d85dfc4364a8673ec9e94835e8153eb4ab",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/rootextraction.f90": "b9c8bbf365a1e2883fc8be5e9783e054fc0b9bbd",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/soilwater.f90": "523e0736bae3122a6a13d46e344868f476161be6",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/swap.f90": "831a345db0ba9dc4ef2fdfe09e1bbf011b4027a5",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/swap_base.f90": "40d13ab8dc35ec0b465a1651fc83b27a52c4c2e2",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/temperature.f90": "2b47412e0f45b79a659da1ef4d8053572c2b8f45",
+        "reference/swap-4.3.1/b1_11_frost_source/SWAP/variables.f90": "b7dc83927944347a9788a8a11e45fe1cbd75de0c",
+        "reference/swap-4.3.1/b1_11_frost_source/manifest.json": "ef94be08f4f248350e5a9196cd40c1f4c3585d2c",
+        "reference/swap-4.3.1/recovered/OXYGENSTRESS_SOURCE_PROVENANCE.md": "404ea87d4c6eabeb10a93cf6fef5174663de8988",
+        "reference/swap-4.3.1/snapshots/B1.0-bootstrap.yml": "c87b9152bb243eabe4158a7a341d9457ba12f067",
+        "reference/swap-4.3.1/snapshots/B1.1.yml": "b43fddb18e06c31b44fa9acce7792c3b6f28f7c7",
+        "reference/swap-4.3.1/snapshots/B1.10.yml": "8d768f00d47224a663941f79bb2d35eacc66d16b",
+        "reference/swap-4.3.1/snapshots/B1.11.yml": "21f5c6aaf6544ea6f657b31215ea59fe373ff4f0",
+        "reference/swap-4.3.1/snapshots/B1.12.yml": "12b793b8283e11b6cd9e130a0a559c97e09961c6",
+        "reference/swap-4.3.1/snapshots/B1.2.yml": "776e917dbb02fe794ee8856d0af6a14ee105aa39",
+        "reference/swap-4.3.1/snapshots/B1.3.yml": "7e0a5ea03c7ebfda97170d79200294c7f46fda52",
+        "reference/swap-4.3.1/snapshots/B1.4.yml": "7964bbe0c211725e1a5dd3813748649d4b44ed6c",
+        "reference/swap-4.3.1/snapshots/B1.5.yml": "355698a448448ccf5204aa5e38b1425fdc38e515",
+        "reference/swap-4.3.1/snapshots/B1.5p1.yml": "8980a975f4a8183bd216f03d868657568b5317d4",
+        "reference/swap-4.3.1/snapshots/B1.6.yml": "281db1c9c08016163fe1b8c204d8c889a59ac6cd",
+        "reference/swap-4.3.1/snapshots/B1.7.yml": "c3d3813f569e1c054039675000bfc7be5d68a5f5",
+        "reference/swap-4.3.1/snapshots/B1.8.yml": "1f1211dc778604b7ea9ad289f8ecd62148b4819b",
+        "reference/swap-4.3.1/snapshots/B1.9.yml": "6b79fd3de7972f13eae6b2dc6257d0172c79ef2d"
+      },
+      "actual_controller_members": 1277,
+      "toolchain": {
+        "gfortran": {
+          "version": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+          "target": "x86_64-linux-gnu"
+        },
+        "gcc": {
+          "version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "sha256": "864711037b900acdb7a449cf48d912cefa935b527fb60c767ccb956779e66136",
+          "target": "x86_64-linux-gnu"
+        },
+        "ar": {
+          "version": "GNU ar (GNU Binutils for Ubuntu) 2.46",
+          "sha256": "22c9d13affd2bea0f0237533ccb1bb2682eb9d22d6a4ed953bcc38445c8c98ab"
+        }
+      }
+    }
+  ],
+  "primary_days": 4384,
+  "exact_cold_windows": 16,
+  "actual_O0_O2_full_scientific_rows_exact": true,
+  "original_input_changes": "SWKIMPL0to1 one byte each only",
+  "canonical_admission": false,
+  "whole_completion": "PARTIAL",
+  "whole_equivalence": "NOT_QUALIFIED",
+  "compiler_executions": 0,
+  "model_executions": 0
+}

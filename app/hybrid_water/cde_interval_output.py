@@ -34,9 +34,12 @@ def active_selection(project):
     if token not in ('.FALSE.','FALSE','.F.','F','.TRUE.','TRUE','.T.','T'):raise ValueError('Invalid original CDE interval FLPRINTDT')
     if token in ('.TRUE.','TRUE','.T.','T') or one('NPRINTDAY')!=1:return None
     monthly=one('SWMONTH');dates=0 if monthly else one('SWODAT');requested=0 if monthly else one('PERIOD')
-    if monthly==0 and dates==0 and requested==1:return None
+    from implicit_tabular_conductivity import enabled as tabular_enabled
+    tabular=tabular_enabled(project) and one('SWBOTB')==6 and one('SWDRA')==1
+    if monthly==0 and dates==0 and requested==1 and not tabular:return None
     if project.time_step_policy!='original-adaptive-day-seed-v1':return None
     for key,value in dict(SWMACRO=0,SWSOLU=1,SWHEA=1,SWCALT=2,SWFROST=0,SWBR=0,SWMETDETAIL=0,SWSOPHY=0).items():
+        if key=='SWSOPHY' and tabular and one(key)==1:continue
         if one(key)!=value:return None
     from experimental_project import inspect
     bottom=inspect(project.input_directory,original_output=True)['boundary']['SWBOTB']
@@ -46,7 +49,7 @@ def active_selection(project):
     closed_implicit=closed_implicit_selection(project) is not None
     from closed_default_calendar import selection as closed_default_selection
     closed_default=closed_default_selection(project) is not None
-    if bottom not in (1,5,8) and not paired_bottom and not (closed_implicit or closed_default):
+    if bottom not in (1,5,8) and not paired_bottom and not (closed_implicit or closed_default or tabular):
         from analytical_cde_calendar import bottom6_selected
         if bottom!=6 or not bottom6_selected(project):return None
     drainage=one('SWDRA')
@@ -60,6 +63,7 @@ def active_selection(project):
     precision=one('NUM_DECIMALS',5) if fmt else None
     if precision is not None and not 5<=precision<=12:raise ValueError('Invalid original CDE interval precision')
     return dict(cde_interval_output=True,thermal_output=bool(swsnow),thermal_calendar=bool(swsnow),kind='cde',swsnow=swsnow,swhea=1,swcalt=2,swfrost=0,swdra=drainage,
+        **({'implicit_tabular_calendar':True} if tabular else {}),
         **({'closed_implicit_calendar':True} if closed_implicit else {}),
         **({'closed_default_calendar':True} if closed_default else {}),
         swhyst=hys,swcsv=fmt,nprintday=1,swmonth=monthly,swodat=dates,swres=reset,requested_period=requested,period=requested,flprintdt=False,
@@ -78,6 +82,7 @@ def selection(project):
 
 def magic(project):
     selected=active_selection(project)
+    if selected is not None and selected.get('implicit_tabular_calendar'):return b'S5TIC001'
     if selected is not None:
         from analytical_cde_calendar import native_magic
         composed=native_magic(project)
@@ -108,6 +113,12 @@ def metadata(project):
         preserves_requested_groups_and_precision=True,undefined_allocation_tails_serialized=False,physical_equations_changed=False)
     if is_snow:result.update(snow_output_source_sha256=sha(folder/'cde_interval_snow_state.f90'),snow_output_fields=list(SNOW_FIELDS),snow_output_domain_bytes=32,snow_output_value_bytes=56,
         snow_stock='actual MOD_snow ssnow',snow_increment_slots=[2,3,13])
+    if selected.get('implicit_tabular_calendar'):
+        result.update(implicit_tabular_domain_source_sha256=sha(folder/'implicit_tabular_output_domain.f90'),
+                      implicit_tabular_input_witness_version=1,
+                      implicit_tabular_input_capture='initialized immutable active columns captured before any native read; cache never deserialized',
+                      implicit_tabular_input_witness='duplicated domain/counts and bit-exact active original transformed input columns; read-only, never restored',
+                      new_physical_state=False)
     if selected.get('groundwater_cde_interval'):
         result.update(groundwater_interval_composition_sha256=sha(folder/'groundwater_cde_interval.py'),
                       groundwater_interval_policy='existing-cde-interval-complete-groundwater-native-v1',
@@ -160,6 +171,16 @@ def render_macro(original,project,selected):
     for restoring in ('.true.','.false.'):
         anchor=f'        call hybrid_output_calendar_checkpoint(unit,{restoring})';assert source.count(anchor)==1
         source=source.replace(anchor,anchor+f'\n        call hybrid_cde_output_checkpoint(unit,{restoring})',1)
+    if selected.get('implicit_tabular_calendar'):
+        anchor='      use hybrid_original_cde_output_state,only:hybrid_cde_output_checkpoint'
+        assert source.count(anchor)==1
+        source=source.replace(anchor,anchor+'\n      use hybrid_implicit_tabular_output_domain,only:hybrid_tabular_output_checkpoint, &\n        hybrid_tabular_output_capture_inputs',1)
+        anchor="      if (swmacro/=0) error stop 'Nonmacro checkpoint requires absent macropores'"
+        assert source.count(anchor)==1
+        source=source.replace(anchor,'      call hybrid_tabular_output_capture_inputs()\n'+anchor,1)
+        for restoring in ('.true.','.false.'):
+            anchor=f'        call hybrid_cde_output_checkpoint(unit,{restoring})';assert source.count(anchor)==1
+            source=source.replace(anchor,anchor+f'\n        call hybrid_tabular_output_checkpoint(unit,{restoring})',1)
     return source
 
 
@@ -197,6 +218,8 @@ def apply_build(output,donor_build,project,patched):
     if domain:(output/(domain+'.f90')).write_bytes((folder/(domain+'.f90')).read_bytes())
     (output/'cde_interval_receipt.f90').write_bytes((folder/'cde_interval_receipt.f90').read_bytes())
     (output/'original_cde_output_state.f90').write_bytes((folder/'cde_interval_output_state.f90').read_bytes())
+    if selected.get('implicit_tabular_calendar'):
+        (output/'implicit_tabular_output_domain.f90').write_bytes((folder/'implicit_tabular_output_domain.f90').read_bytes())
     path=output/'solute.f90';assert 'solute' in patched and path.exists();path.write_text(bridge.source(path.read_text(encoding='cp1252')),encoding='cp1252')
     patched.insert(patched.index('solute')+1,'original_cde_output_state')
     if is_snow:(output/(SNOW_PROVIDER+'.f90')).write_bytes((folder/'cde_interval_snow_state.f90').read_bytes())
@@ -221,6 +244,7 @@ def apply_build(output,donor_build,project,patched):
         for old,new in ordinary.output_patch('vector').edits(original):assert text.count(old)==1,old;text=text.replace(old,new,1)
         path.write_text(text,encoding='cp1252')
     extra=[regular.PROVIDER,'cde_interval_receipt','hybrid_age_output_state']+([domain] if domain else [])+['integral']+([SNOW_PROVIDER] if is_snow else [])
+    if selected.get('implicit_tabular_calendar'):extra.insert(0,'implicit_tabular_output_domain')
     if selected.get('groundwater_snow_cde_output'):
         from groundwater_snow_clock import render as groundwater_snow_timecontrol
         if 'timecontrol' in patched or (output/'timecontrol.f90').exists():raise ValueError('Multiple Snow groundwater clock owners')
