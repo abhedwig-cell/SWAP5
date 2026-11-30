@@ -1,0 +1,11 @@
+# Original RIA12 active temperature and vapor constitutive composition
+
+Implementation is in progress. This checkpoint is not runtime or current-public admission. Actual merged parent is 3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1 (PR1820): actual PUBLIC and ordinary Python publication pass; two final canonical preservation jobs remain pending at this checkpoint.
+
+The explicit component intervention retains the original module, input, compiler, providers, generated code and executable outputs. O0 and O2 each preserve 7008 exact original liquid/vapor conductivity, retention and capacity values and pass6816 same-branch finite-difference derivative comparisons. Maximum relative error is8.187755032915802029650130979830274E-13. Four HeatOn/VaporCond combinations and temperatures-15/0/20/45C are exercised as component parameters, without claiming their full runtime/input validity. Selected original function and derivative rows match across optimization; complete original log streams differ in their actual O0/O2 input-path banner and remain unnormalized.
+
+The real source patch differentiates the unchanged original conductivity at fixed actual node temperature. The vapor term uses dWCRIA/dh, excluding the SpecificStorage contribution in the original storage capacity. Original branch ordering, liquid/vapor floors, positive-argument sign, temperature-cache behavior and original physical equations are preserved by complete literal module inverses. The new dynamic cache-definedness flag is metadata set only after the actual original temperature refresh; no undefined cache is serialized before its first evaluation.
+
+The distinct active native provider captures immutable inputs before native read, verifies original flags/parameters and fixed temperature cache, and restores only validated mutable original dynamic cache. It is not yet integrated or compiler/runtime qualified. Original inactive paths and codecs must remain byte-identical. Next: selector/build/output integration, real committed-source component/native checks, valid original water/CDE NoHeat and heat/Snow runtime/cold/rollback/transaction qualification, current public and canonical admission. No unchanged original model period is selected for replay.
+
+Full migration remains PARTIAL / NOT_QUALIFIED; global counts UNKNOWN and fixed named RC3 scope unchanged.
