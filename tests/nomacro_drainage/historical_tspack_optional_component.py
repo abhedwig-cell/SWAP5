@@ -1,7 +1,7 @@
 """Direct original TSPACK API, optional-output and unchanged table controls."""
 from pathlib import Path
 from decimal import Decimal,localcontext
-import argparse,hashlib,importlib.util,json,math,struct,subprocess,time
+import argparse,hashlib,importlib.util,json,math,shutil,struct,subprocess,time
 R=Path(__file__).resolve().parents[2];J=Path('C:/Users/Veldh012/swap5-coverage-evidence/J_windows_provider')
 SHA=lambda b:hashlib.sha256(b).hexdigest()
 POINTS=[-20.,-1.,-.5001,-.5,-.1,-.001,-1e-8,0.,1e-8,.001,.1,.189894240496395278,.5,.5001,1.,20.]
@@ -41,27 +41,30 @@ def decode(raw):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--build-O0',type=Path,required=True);p.add_argument('--build-O2',type=Path,required=True);p.add_argument('--inputs',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--build-O0',type=Path,required=True);p.add_argument('--build-O2',type=Path,required=True);p.add_argument('--inputs',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--reference-work',type=Path,default=J);p.add_argument('--optimization',choices=['O0','O2']);a=p.parse_args();reference=a.reference_work
     head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip();assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all','--ignored'],cwd=R)
     assert not a.output.exists();a.output.mkdir();patch=R/'reference/swap-4.3.1/patches/NOMACRO-TSPACK-OPTIONAL-COSH-01/source.py'
     spec=importlib.util.spec_from_file_location('explicit_proposed_tspack_optional_correction',patch);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
-    original=(J/'build/swap-selected/sptabulated.f90').read_bytes();corrected=mod.source(original)
+    original=(reference/'build/swap-selected/sptabulated.f90').read_bytes();corrected=mod.source(original)
     source=subprocess.check_output(['git','show','bd9b3b2e74e93fccb8bbcc8b06822efcd740f349:integration/nomacro-coverage01/BLOCK_G_TABLE_COMPONENT_BASELINE_DRIVER.f90'],cwd=R).decode()
     source=source.replace('  use doTSPACK, only: IER','  use doTSPACK, only: IER, WK2, ICFLG')
     anchor="    write(*,*)'AFTER_ORIGINAL_PREPROCESS',flag,IER";assert source.count(anchor)==1
     source=source.replace(anchor,anchor+"\n    write(*,'(a,1x,i0,2(1x,es25.17e3),*(1x,i0))')'ACTUAL_CONVERGENCE',flag,WK2(1:2),ICFLG(1:n-1)\n    do i=1,n\n      write(*,'(a,2(1x,i0),4(1x,es25.17e3))')'ACTUAL_COEFFICIENT',flag,i,x(i),y(i),d(i),sigma(i)\n    end do")
-    compiler=Path('C:/msys64/ucrt64/bin/gfortran.exe');assert SHA(compiler.read_bytes())=='d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371'
+    compiler=Path(shutil.which('gfortran'));prepared=json.loads((reference/'PREPARED.json').read_text());assert SHA(compiler.read_bytes())==prepared['toolchain']['gfortran']['sha256']
     authority=json.loads((a.inputs/'SOURCE.json').read_text());q=dict(status='RUNNING_DIRECT_ORIGINAL_OPTIONAL_COMPONENT_NOT_SCIENTIFIC_ADMISSION',actual_source=head,source_original_sha256=SHA(original),source_corrected_sha256=SHA(corrected),test_only_visibility_export='SNHCSH is originally private; one PUBLIC declaration exposes the same unchanged routine to the real component driver. No copied physical formula or replacement procedure.',model_executions=0,commands=[],contexts=[])
     def save():(a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n')
     save()
     for opt,build in [('O0',a.build_O0),('O2',a.build_O2)]:
+        if a.optimization and a.optimization!=opt:continue
         assert build.exists() and not list(build.iterdir());results={}
         for mode,raw in [('original',original),('corrected',corrected)]:
-            anchor=b'\r\nmodule TSPACK\r\nimplicit none\r\n';assert raw.count(anchor)==1
-            exposed=raw.replace(anchor,anchor+b'   public :: SNHCSH ! explicit component visibility only\r\n',1)
-            assert exposed.replace(b'   public :: SNHCSH ! explicit component visibility only\r\n',b'',1)==raw
+            ending=b'\r\n' if b'\r\n' in raw else b'\n'
+            anchor=ending+b'module TSPACK'+ending+b'implicit none'+ending;assert raw.count(anchor)==1
+            export=b'   public :: SNHCSH ! explicit component visibility only'+ending
+            exposed=raw.replace(anchor,anchor+export,1)
+            assert exposed.replace(export,b'',1)==raw
             b=build/mode;b.mkdir();(b/'sptabulated.f90').write_bytes(exposed);(b/'math.f90').write_text(math_driver());(b/'preprocess.f90').write_text(source)
-            flags=['-'+opt,'-fcheck=all','-ffree-line-length-none','-ffp-contract=off','-I.','-I'+str(J/'build/swap-obj')]
+            flags=['-'+opt,'-fcheck=all','-ffree-line-length-none','-ffp-contract=off','-I.','-I'+str(reference/'build/swap-obj')]
             for cmd in [[compiler,*flags,'-c','sptabulated.f90'],[compiler,*flags,'-c','math.f90'],[compiler,*flags,'-c','preprocess.f90'],[compiler,'-o',b/'math.exe','math.o','sptabulated.o'],[compiler,'-o',b/'preprocess.exe','preprocess.o','sptabulated.o']]:
                 cmd=list(map(str,cmd));start=time.perf_counter();child=subprocess.run(cmd,cwd=b,capture_output=True,timeout=45);tag=str(len(q['commands']));(b/(tag+'.stdout')).write_bytes(child.stdout);(b/(tag+'.stderr')).write_bytes(child.stderr);q['commands'].append(dict(command=cmd,returncode=child.returncode,seconds=time.perf_counter()-start));save();child.check_returncode()
             results[mode]={}
