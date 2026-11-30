@@ -364,7 +364,12 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
     implicit_frost = report.get('implicit_conductivity', {}).get('implicit_frost_composition', False)
     implicit_policy = EVENT_POLICY if implicit_frost else ORIGINAL_TIME_POLICY
     if report.get('implicit_conductivity') and policy!=implicit_policy:
-        raise ValueError('Original implicit conductivity requires the original time-step policy')
+        from ria12_water_polish import POLICY as RIA_PRECISION, TIME_POLICY as RIA_PRECISION_TIME, selection as ria_precision_selection
+        from implicit_ria12_noheat_state import POLICY as IMPLICIT_NOHEAT
+        if (water_polish_policy!=RIA_PRECISION or policy!=RIA_PRECISION_TIME or
+                report['implicit_conductivity'].get('policy')!=IMPLICIT_NOHEAT):
+            raise ValueError('Original implicit conductivity requires the original time-step policy')
+        ria_precision_selection(directory, original_output)
     if report.get('age') and report['boundary']['SWBOTB']==1 and (age_irrigation_source or age_direct_soil_source):
         raise ValueError('Original AGE groundwater currently requires historical young-water source policy')
     if original_output:report={**report,'original_output_policy':'original-user-output-controls-v1'}
