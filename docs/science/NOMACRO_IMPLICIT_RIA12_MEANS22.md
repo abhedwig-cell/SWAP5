@@ -101,3 +101,16 @@ RIA Snow/CDE event domain; no rendering, numerical or state equation changes.
 All five Snow/CDE mean input/output metadata preflights pass. At actual c8f
 all64 old default source/flags/SDK closures remain exactly equal to f30;
 the final post-selector source preservation and full event runs remain pending.
+
+The second actual explicit-event builds at17c487e2 compile both binaries,
+but the pre-existing complete HeadCalc validator refuses the additional
+terminal receipt before model start. Its exact positioned import/guard
+addition is now inverted before the unchanged WHOLE admitted-parent hash
+comparison. Complete actual HeadCalc inverses and all bundle validators
+pass in both optimizations; six altered terminal controls refuse. Neither
+original source-guard failure is relabelled and no model day ran.
+All64 actual17c default source/flags/SDK closures and every emitted raw file
+match actual F30 members read from retained Git. The current delta from17c
+only adds this read-only source-validator inverse; complete prior helper
+functions and the entire ordinary validator after inverse remain exact.
+No generator or physical equation changed and old periods are not replayed.

@@ -13,7 +13,7 @@ def audit():
     manifest=json.loads(git('show',head+':integration/f-ci/nomacro-complete01/IMPLICIT_RIA12_MEANS22_PHYSICAL_SOURCE_EDITS_V1.json'))
     assert manifest['admitted_parent']==PARENT
     paths=git('diff','--name-only',PARENT,head,'--','app','src','tools','reference').decode().splitlines()
-    assert set(paths)==set(manifest['entries']) and len(paths)==5
+    assert set(paths)==set(manifest['entries']) and len(paths)==6
     physical={}
     for path in paths:
         entry=manifest['entries'][path];raw=git('show',head+':'+path)
