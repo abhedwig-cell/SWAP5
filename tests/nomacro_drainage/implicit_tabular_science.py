@@ -1,5 +1,5 @@
 """Independent raw ledger, generated provider and complete cold/native audit."""
-import argparse,hashlib,io,json,sys,zipfile
+import argparse,hashlib,io,json,re,sys,zipfile
 from pathlib import Path
 R=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(R/'app/hybrid_water'),str(R/'tests/nomacro_scheduled_subsurface')]
@@ -43,14 +43,11 @@ def observe(profile,compiled,inputs,original_mvg=None):
             for name in ('macro.bin','result.end'):
                 raw=warm.read(name);assert raw==restarted.read(name);native[name]=SHA(raw)
             if chemical:assert warm.read('macro.bin')[:8]==b'S5TIC001'
-        output=None
-        if isinstance(profile,Path):
-            from experimental_project import load
-            from corrected_tspack import POLICY as TABLE_POLICY
-            project=load(inputs,soil_table_policy=TABLE_POLICY,original_output=True)
-            output=compare(profile/'trajectory/original',profile/('cold-'+str(start))/'original',
-                           meta['identity']['original_output'],start,end,project.start_date)
-            assert output,'Missing original user output comparison'
+        starts=re.findall(r'(?m)^\s*TSTART\s*=\s*(\d{4}-\d{2}-\d{2})\s*(?:!.*)?$',(inputs/'swap.swp').read_text(encoding='cp1252'))
+        assert len(starts)==1
+        output=compare(profile/'trajectory/original',profile/('cold-'+str(start))/'original',
+                       meta['identity']['original_output'],start,end,starts[0])
+        assert output,'Missing original user output comparison'
         cold.append(dict(first=start,last=end,budgets=control,exact_scientific_rows=True,exact_complete_native=native,
                          original_user_output=output))
     return rows,dict(case=q['case'],optimization=q['optimization'],actual_trajectory_observer=q['actual_source'],
