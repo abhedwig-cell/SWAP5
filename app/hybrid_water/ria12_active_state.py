@@ -1,0 +1,126 @@
+"""Original all12 active temperature/vapor state; inactive owners stay separate."""
+import hashlib,importlib.util,math,re
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[2]
+POLICY='original-ria12-active-constitutive-state-v1'
+CODECS={'water':b'S5RAVW01','cde':b'S5RAVC01'}
+PROVIDER=Path(__file__).with_name('ria12_active_native.f90')
+PATCH=ROOT/'reference/swap-4.3.1/patches/NOMACRO-RIA12-ACTIVE-CONSTITUTIVE-01/source.py'
+
+
+def selection(directory,original_output=True):
+    if not directory:return None
+    text=(Path(directory)/'swap.swp').read_text(encoding='cp1252')
+    active='\n'.join(line.split('!',1)[0] for line in text.splitlines() if not line.lstrip().startswith('*'))
+    def tokens(key):return re.findall(r'(?mi)^[ \t]*'+re.escape(key)+r'[ \t]*=[ \t]*([^\r\n]*)',active)
+    models=tokens('IHWCKMODEL')
+    if not any(re.search(r'(?<![\w.])[+]?0*12(?![\w.])',row) for row in models):return None
+    flags={}
+    for key in ['HeatOn','VaporCond']:
+        values=tokens(key)
+        if len(values)!=1:raise ValueError('Missing/ambiguous original RIA '+key)
+        token=values[0].strip().upper()
+        if token not in ('.FALSE.','FALSE','.F.','F','.TRUE.','TRUE','.T.','T'):
+            raise ValueError('Invalid original RIA logical input '+key)
+        flags[key]=token in ('.TRUE.','TRUE','.T.','T')
+    if not any(flags.values()):return None
+    if original_output is False:raise ValueError('Active RIA requires explicit original-output native state')
+    if len(models)!=1 or re.fullmatch(r'[+-]?[0-9]+(?:[ \t]+[+-]?[0-9]+)*[ \t]*',models[0]) is None:
+        raise ValueError('Missing/ambiguous original active RIA model selectors')
+    models=list(map(int,models[0].split()))
+    if not models or any(model!=12 for model in models):
+        raise ValueError('Mixed RIA columns retain the original max-model dispatch reference-defect decision')
+    if tokens('SWAP_SOILS_DB'):raise ValueError('Active RIA requires inline original parameters')
+    from experimental_project import switches
+    s=switches(active)
+    fixed=dict(SWMACRO=0,SWSOPHY=0,SWHYST=0,SWFROST=0,SWDRA=1,SWBOTB=6,
+               SWBR=0,SWMETDETAIL=0,SWMONTH=0,SWODAT=0,SWRES=1)
+    if any(s.get(k)!=v for k,v in fixed.items()) or s.get('SWSOLU') not in (0,1) or s.get('SWINCO') not in (1,2) or s.get('SWKIMPL') not in (0,1):
+        raise ValueError('Active RIA requires its bounded original primary daily water/CDE state domain')
+    if s.get('SWKMEAN') not in range(1,7):
+        raise ValueError('Active RIA mean7 needs its distinct original explicit input-data qualification; implicit mean7 is excluded by the original reader')
+    if s.get('SWHEA')==0:
+        if flags['HeatOn'] or s.get('SWSNOW')!=0:
+            raise ValueError('Active RIA HeatOn/Snow needs original numerical heat; NoHeat composition is not qualified for those flags')
+        heat_method=0
+    elif s.get('SWHEA')==1 and s.get('SWCALT')==2 and s.get('SWSNOW') in (0,1):heat_method=2
+    else:raise ValueError('Active RIA requires its original NoHeat or numerical-heat/Snow state owner')
+    for key in ['NPRINTDAY','PERIOD']:
+        values=tokens(key)
+        if len(values)!=1 or re.fullmatch(r'[+]?[0]*1[ \t]*',values[0]) is None:
+            raise ValueError('Active RIA requires original daily '+key+'=1')
+    values=tokens('FLPRINTDT')
+    if len(values)>1 or values and values[0].strip().upper() not in ('.FALSE.','FALSE','.F.','F'):
+        raise ValueError('Active RIA requires original daily output')
+    values=tokens('RIA_SWRC_wcsat')
+    if len(values)!=1:raise ValueError('Missing/ambiguous original RIA parameters')
+    try:saturation=[float(v.replace('D','e').replace('d','e')) for v in values[0].split()]
+    except ValueError:raise ValueError('Invalid original RIA saturation parameters') from None
+    layers=len(saturation)
+    if not layers or len(models) not in (1,layers) or any(not math.isfinite(v) or not 0<v<=1 for v in saturation):
+        raise ValueError('Foreign original active RIA parameter layer domain')
+    table=re.search(r'(?mi)^\s*ISUBLAY\s+ISOILLAY\s+HSUBLAY\s+NCOMP\s*\n(.*?)^\* End of table',text,re.S)
+    if table is None:raise ValueError('Missing original active RIA geometry')
+    physical={int(line.split('!')[0].split()[1]) for line in table[1].splitlines() if line.split('!')[0].strip()}
+    if physical!=set(range(1,layers+1)):raise ValueError('Active RIA parameter and geometry layers differ')
+    return dict(policy=POLICY,active_constitutive=True,models=[12]*layers,kind='cde' if s['SWSOLU'] else 'water',
+                implicit=s['SWKIMPL'],mean=s['SWKMEAN'],heat=s['SWHEA'],heat_method=heat_method,snow=s['SWSNOW'],
+                drainage=1,bottom=6,HeatOn=flags['HeatOn'],VaporCond=flags['VaporCond'],
+                physical_equations_changed=False,new_physical_state=False,cache_definedness_is_metadata=True)
+
+
+def selected(project):
+    if project.macro or not project.original_output:return None
+    return selection(project.input_directory,project.original_output)
+
+
+def source(raw,name):
+    spec=importlib.util.spec_from_file_location('original_active_ria_source',PATCH)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module.source(raw,name)
+
+
+def metadata(project):
+    item=selected(project)
+    if item is None:return None
+    sha=lambda p:hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+    return dict(item,native_codec=CODECS[item['kind']].decode(),source_sha256=sha(Path(__file__)),
+                native_provider_sha256=sha(PROVIDER),constitutive_patch_sha256=sha(PATCH),
+                constitutive_manifest_sha256=sha(PATCH.with_name('manifest.json')),
+                input_capture='Actual flags/DP inputs and fixed original cache captured before native read; never deserialized',
+                dynamic_cache_capture='Exact original cache only after actual original temperature refresh; explicit definedness preserved')
+
+
+def apply_build(output,donor_build,project,patched):
+    if selected(project) is None:return patched
+    for name in ['MOD_RIA','MOD_MvG_functions']:
+        path=output/(name+'.f90')
+        if path.exists():raise ValueError('Active RIA requires exact original constitutive preimages')
+        path.write_bytes(source((donor_build/'swap-selected'/path.name).read_bytes(),path.name))
+    path=ROOT/'reference/swap-4.3.1/patches/NOMACRO-RIA-KSAT-MAPPING-01/source.py'
+    spec=importlib.util.spec_from_file_location('active_ria_ksat_binding',path)
+    correction=importlib.util.module_from_spec(spec);spec.loader.exec_module(correction)
+    correction.verify_original((donor_build/'swap-selected/readswap.f90').read_bytes())
+    reader=output/'readswap.f90'
+    text=(reader if reader.exists() else donor_build/'swap-selected/readswap.f90').read_text(encoding='cp1252')
+    reader.write_text(correction.source(text),encoding='cp1252')
+    (output/PROVIDER.name).write_bytes(PROVIDER.read_bytes())
+    return ['MOD_RIA','MOD_MvG_functions','ria12_active_native',*(n for n in patched if n not in ('MOD_RIA','MOD_MvG_functions','readswap')),'readswap']
+
+
+def render_macro(text,project):
+    if selected(project) is None:return text
+    begin='    subroutine hybrid_macro_checkpoint(';end='    end subroutine hybrid_macro_checkpoint'
+    if text.count(begin)!=1 or text.count(end)!=1:raise ValueError('Foreign active RIA native owner')
+    low=text.index(begin);high=text.index(end,low)+len(end);body=text[low:high]
+    anchor='      use MOD_grid, only: numnod'
+    if body.count(anchor)!=1:raise ValueError('Changed active RIA grid owner')
+    body=body.replace(anchor,'      use hybrid_ria12_active_native,only:ria12_active_capture,ria12_active_checkpoint\n'+anchor,1)
+    anchor='      if (restoring) then'
+    if body.count(anchor)!=1:raise ValueError('Changed active RIA restore entry')
+    body=body.replace(anchor,'      call ria12_active_capture()\n'+anchor,1)
+    for restoring,anchor in [('.true.','        read(unit,iostat=ios) trailing'),('.false.','      end if\n      close(unit)')]:
+        if body.count(anchor)!=1:raise ValueError('Changed active RIA native EOF owner')
+        body=body.replace(anchor,'        call ria12_active_checkpoint(unit,'+restoring+')\n'+anchor,1)
+    return text[:low]+body+text[high:]
