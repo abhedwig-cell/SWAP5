@@ -128,7 +128,9 @@ def verify_source(distribution):
             raise ValueError(f"Unverified donor archive: {name}")
 
 
-def build(reference, output, trace_richards=False, checkpoint_day=None, budget_retry=False, trace_day=15, shared_pond_transfer=False, refresh_macro_final=False, *, runtime_checkpoint=False, kernel_opt="O2", project=ANDELST, donor_opt="O2"):
+def build(reference, output, trace_richards=False, checkpoint_day=None, budget_retry=False, trace_day=15, shared_pond_transfer=False, refresh_macro_final=False, *, runtime_checkpoint=False, kernel_opt="O2", project=ANDELST, donor_opt="O2", source_only=False):
+    if type(source_only) is not bool or source_only and project.macro:
+        raise ValueError('Explicit source-only emission requires a no-macro project')
     if project.soil_table_policy not in SOIL_TABLE_POLICIES:
         raise ValueError('Unknown original soil-table interpolation policy')
     if project.soil_table_policy != ORIGINAL_SOIL_TABLE_POLICY and (not project.input_directory or project.macro):
@@ -957,6 +959,21 @@ end module plant_interface""")
     patched=plate_terminal_build(output,project,patched)
     from implicit_hydraulic_state import apply_build as implicit_hydraulic_build
     patched=implicit_hydraulic_build(output,project,patched)
+    if source_only:
+        # Actual production emitters, stopped before the first compiler call.
+        # This is evidence eligibility, never a compiled/model PASS or BUILD.
+        generated={name+'.f90':sha(output/(name+'.f90')) for name in patched}
+        replaced={name+'.o' for name in patched}
+        return dict(status='ACTUAL_SOURCE_EMISSION_NOT_COMPILER_OR_MODEL_QUALIFICATION',
+                    actual_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+                    actual_generator_sha256=sha(Path(__file__)),generated=generated,
+                    donor_flags=donor_flags,compile_command_prefix=common,
+                    unchanged_donor_objects={p.name:sha(p) for p in sorted(objects.glob('*.o')) if p.name not in replaced},
+                    donor_modules={p.name:sha(p) for p in sorted(objects.glob('*.mod'))},
+                    ttutil_modules={p.name:sha(p) for p in sorted(ttutil.glob('*.mod'))},
+                    ttutil_library=sha(ttutil/'libttutil.a'),
+                    implicit_tabular_witness_selected='implicit_tabular_output_domain' in patched,
+                    compiler_executions=0,model_executions=0)
     for name in patched:
         subprocess.run([*common, "-c", name + ".f90"], cwd=output, check=True)
     donor = executable(output, "day_donor")
