@@ -76,6 +76,8 @@ def transactions(store,prefix,primary,profile):
             else:assert set(row)==set(rows[day-1])
             assert all(row[k]==rows[day-1][k] for k in rows[day-1] if k!='revision')
             for name,digest in envelope['files'].items():assert SHA(z.read(name))==digest
+            with zipfile.ZipFile(io.BytesIO(primary.get(profile+'/trajectory/accepted-column-1-day-'+str(day)+'.zip'))) as uninterrupted:
+                for name in ['macro.bin','result.end']:assert z.read(name)==uninterrupted.read(name)
             data.append({name:z.read(name) for name in ['macro.bin','result.end']})
     assert data[0]==data[1]==data[2]
     return dict(discard_replay_accept_complete_native_exact=True,recovery_next_day_exact_to_original_full_ledger=True)

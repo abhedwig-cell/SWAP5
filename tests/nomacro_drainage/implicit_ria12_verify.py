@@ -9,6 +9,7 @@ from implicit_ria12_archive_science import audit as science,PRODUCER,source_capt
 from closed_default_calendar_source_custody import tree,actual_eol_inventory
 from explicit_bottom9_analytical_inherited_custody import tracked_working_files,materialized
 from ci_checkout_scope07_inherited_custody import original_git_payload
+from implicit_ria12_source_text import attributes as source_attributes,indexed_text
 
 SEALED='e056d0718514a4ba84662b0b8d47fa76cd0ac3c1'
 PREFIX='integration/f-ci/nomacro-complete01/'
@@ -36,13 +37,17 @@ def source():
     after,n=re.subn(pattern,b"SEALED='SOURCE_ANCHOR'",git('show','HEAD:'+SELF))
     before,m=re.subn(pattern,b"SEALED='SOURCE_ANCHOR'",git('show',SEALED+':'+SELF))
     assert n==m==1 and after==before,'Changed source-owner body'
-    eols,commands=actual_eol_inventory([path for path,_,_ in pending])
+    attrs,attribute_commands=source_attributes(R,[path for path,_,_ in pending]);unusual=[]
     for path,digest,original in pending:
+        raw=(R/path).read_bytes();assert SHA(raw)==original
+        if not indexed_text(raw,path,digest,attrs[path]):unusual.append((path,digest,original))
+    eols,commands=actual_eol_inventory([path for path,_,_ in unusual])
+    for path,digest,original in unusual:
         raw=(R/path).read_bytes();assert SHA(raw)==original;original_git_payload(raw,path,digest,eols)
     physical=inverse();status=json.loads((R/(PREFIX+'STATUS.json')).read_text())
     assert status['functional_completeness']=='PARTIAL' and status['scientific_equivalence']=='NOT_QUALIFIED'
     assert git('rev-parse','HEAD')==head and tracked_working_files()==tracked
-    return dict(actual_head=head.decode().strip(),source_anchor=SEALED,materialized_files_checked=observed,actual_eol_batch_commands=commands,physical_source_inverse=physical,source_or_HEAD_projected=False)
+    return dict(actual_head=head.decode().strip(),source_anchor=SEALED,materialized_files_checked=observed,actual_eol_batch_commands=commands,actual_git_attribute_commands=attribute_commands,plain_text_identity='Entire canonical text spelling equals the actual indexed Git blob ID; fresh actual text/eol attributes, original raw bytes retained',physical_source_inverse=physical,source_or_HEAD_projected=False)
 
 
 def parent_admission():

@@ -88,3 +88,14 @@ copy survives linking. Only the O0/O2 component gates were rerun, on actual sour
 were repeated. Their exact original artifacts have separate source/executable
 hashes and supply the current Linux component custody. The full physical
 producer remains the earlier `be314a2e7ec0aca5bdb33d00d9e554d93b45df30`.
+
+Source custody reads fresh actual Git text/eol attributes in one stdin request.
+For ordinary text it proves that the complete permitted LF spelling hashes to
+the actual indexed Git blob ID, while retaining the distinct raw working hash.
+Opaque/-text and NUL-bearing payloads are refused. Unusual text uses the earlier
+real Git EOL validator. No metadata, HEAD, source namespace or scientific bytes
+are synthesized. The direct Git attributes match the earlier Git EOL results;
+the original full candidate also passed the earlier 53-query custody check.
+A broad all-object EOL experiment was retained as a costly alternative and is
+not used. Complete transactional native endpoints additionally match the
+original uninterrupted endpoints directly in the immutable archive reader.
