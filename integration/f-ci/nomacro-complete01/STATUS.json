@@ -38151,11 +38151,11 @@
   }
 ,
   "implicit_ria12_noheat_state21": {
-    "status": "IMPLEMENTED_ACTUAL_SOURCE_PREFLIGHT_ONLY_NOT_RUNTIME_QUALIFIED",
+    "status": "THREE_ACTUAL_WINDOWS_FULL35_COLD_NATIVE_TRANSACTION_AND_INDEPENDENT_CONTEXTS_PASS_WIDER_BATCH_PENDING",
     "classification": "COMPOSITION_MISSING_UNTIL_RUNTIME_QUALIFIED",
     "parent_candidate": "e785c9f030d16bc853740a82f05f885f3eea8e24",
     "parent_PR": 1818,
-    "parent_canonical_admission": "PENDING_REQUIRED_CI",
+    "parent_canonical_admission": "THREE_ADDITIONAL_CANONICAL_CHECKOUT_JOBS_PENDING_MAIN_WORKFLOW_SUCCESS",
     "actual_input_cases": 16,
     "actual_preflight_cases": 16,
     "original_input_archive": "RIA12_CORRECTED_KSAT_INPUTS_V1",
@@ -38163,10 +38163,19 @@
     "input_derivation": "One original SWKIMPL0 to1 byte per deck; dates/forcing/parameters unchanged",
     "scope": "NoHeat all-model12 water/CDE, bottom5/6/8 drainage0/1, no Snow/Frost/hysteresis/vapor, original daily output",
     "experimental_helper_means": "1..6; no general runtime admission",
-    "new_model_periods_completed": 0,
+    "new_model_periods_completed": 3,
     "canonical_admission": false,
     "existing_thermal_native_provider_changed": false,
     "existing_explicit_corrected_owner_changed": false,
-    "next_step": "Compile actual new NoHeat provider O0/O2, original full35/cold/native/refusal/transactions and independent budgets; prove unchanged old emitted sources, complete parent PR1818 admission, then qualify portable current source and integrate a coherent functional batch"
+    "next_step": "Compile actual new NoHeat provider O0/O2, original full35/cold/native/refusal/transactions and independent budgets; prove unchanged old emitted sources, complete parent PR1818 admission, then qualify portable current source and integrate a coherent functional batch",
+    "parent_actual_merge": "ac6721b1c9b1303e2e7643352400415ff8489cc6",
+    "parent_current_PUBLIC_and_ordinary_publication": "PASS_AT_ACTUAL_CANONICAL_MERGE",
+    "new_primary_days": 105,
+    "new_exact_cold_windows": 9,
+    "native_own_positives": 3,
+    "compiled_native_refusals": 60,
+    "public_transactions": 3,
+    "water_independent_max_cm": "3.6E-14",
+    "remaining_qualification": "Other original NoHeat boundary/drainage and wet initial conditions, all current O0/O2, independent original budgets and complete native/output/transactions, portable campaign and prior source preservation"
   }
 }

@@ -27,3 +27,15 @@ poisoning, public transactions, independent water/CDE checks, unchanged prior
 emitted sources and portable qualification. No tolerance, date or scientific
 ledger normalization. Whole migration remains PARTIAL / NOT_QUALIFIED, valid
 reachability incomplete and global counts unknown. No macropore work included.
+
+Three Windows contexts now pass complete original35 periods, nine exact cold
+windows, three own native positives, sixty zero-day native refusals and three
+public transactions with independent original ledgers and complete native
+endpoints. They are water primary O0/O2 and CDE primary O0. Original periods are
+retained, not replayed. The first native observer incorrectly read inactive
+SWCALT from input; original swap_base initializes0 and reads SWCALT only with
+SWHEA1. Its failed observer version remains in Git; actual physical provider
+and original full periods were unchanged. Wider NoHeat qualification remains
+pending. Actual parent merge ac6721b1c9b1303e2e7643352400415ff8489cc6 passes clean
+PUBLIC and ordinary Python publication; final canonical preservation CI remains
+pending.
