@@ -1,0 +1,47 @@
+{
+  "status": "RUNNING_SIGNED_ACTIVE_RIA_COHERENT_BATCH_NOT_ADMITTED",
+  "task": "01a1e8b4-228b-75f1-8ac4-b07ca1e15713",
+  "scope": "ONLY_USER_PART1_NOMACRO",
+  "actual_running_local_HEAD": "4303d13090feb765135454f79fac659424b5a380",
+  "actual_canonical": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+  "actual_portable_producer": "b5c49d1888e8f79fca53e1a80d7657cee3d11549",
+  "portable_run": 46529089325,
+  "portable_jobs": {
+    "O0": 142237900721,
+    "O2": 142237900475
+  },
+  "genuine_retained_signed_source_component": "9c88f776cc5d96b409acf1e48d6685c262c447fa",
+  "genuine_retained_legacy_diagnostic": "8f2572f97fb922a48f2dcce83956c1c961f42b24",
+  "Windows": {
+    "O0": {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\ria12-active-signed-Windows-O0-v3\\BATCH.json",
+      "status": "RUNNING_ACTUAL_ACTIVE_RIA_COHERENT_BATCH_NOT_ADMITTED",
+      "contexts": 13,
+      "last": "thermal-water-snow0-mean2-i0-h1-v0",
+      "controller_source": "4303d13090feb765135454f79fac659424b5a380",
+      "build_root": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure23-active-signed-Windows-O0-v2",
+      "reused_first_completed_period_original_profile": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\ria12-active-signed-Windows-O0-v2\\current\\noheat-water-d0-b5-mean2-i0-h0-v1"
+    },
+    "O2": {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\ria12-active-signed-Windows-O2-v3\\BATCH.json",
+      "status": "RUNNING_ACTUAL_ACTIVE_RIA_COHERENT_BATCH_NOT_ADMITTED",
+      "contexts": 11,
+      "last": "noheat-cde-wet8-d1-mean2-i0-h0-v1",
+      "controller_source": "4303d13090feb765135454f79fac659424b5a380",
+      "build_root": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure23-active-signed-Windows-O2-v2",
+      "reused_first_completed_period_original_profile": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\ria12-active-signed-Windows-O2-v2\\current\\noheat-water-d0-b5-mean2-i0-h0-v1"
+    }
+  },
+  "rules": [
+    "Keep current local HEAD and checkout clean while Windows controllers run.",
+    "Do not interrupt safe active processes or rerun completed unchanged periods.",
+    "Remote source branch is two commits ahead of running local HEAD; retained source capsule adds three further files. Fast-forward only after actual active controllers finish.",
+    "All unique E evidence and current reader executables remain protected.",
+    "No whole migration or macro completion claim."
+  ],
+  "next": "Complete current original60 Windows and Ubuntu O0/O2 cohort; independently audit original artifacts and native byte pairs; wire new actual source owner; current PUBLIC/publication negatives PR and actual canonical postimage; continue next functional batch.",
+  "functional_completeness": "PARTIAL",
+  "scientific_equivalence": "NOT_QUALIFIED",
+  "global_family_and_gap_counts": "UNKNOWN",
+  "RC3_changed": false
+}
