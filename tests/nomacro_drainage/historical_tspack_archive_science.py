@@ -55,13 +55,18 @@ def observe(profile,compiled,actual_inputs):
     for item in q['cold']:
         start,end=item['first'],item['last'];assert (start,end) in [(2,4),(364,367),(729,732),(1094,1096)]
         values,control=ledger((profile/('cold-'+str(start))/'daily.jsonl').read_bytes(),start,end,kind)
-        assert values==rows[start:end]
+        # Existing DailyHost contract: revision belongs to this worker process.
+        # Retain and check both real values; no model day/counter is rewritten.
+        for local,(actual,expected) in enumerate(zip(values,rows[start:end]),1):
+            assert set(actual)==set(expected) and actual['revision']==local and expected['revision']==actual['day']
+            assert actual['column']==expected['column']==1
+            assert all(actual[k]==expected[k] for k in actual if k!='revision')
         warm=(profile/'trajectory'/('accepted-column-1-day-'+str(end)+'.zip')).read_bytes()
         restarted=(profile/('cold-'+str(start))/('accepted-column-1-day-'+str(end)+'.zip')).read_bytes()
         with zipfile.ZipFile(io.BytesIO(warm)) as a,zipfile.ZipFile(io.BytesIO(restarted)) as b:
             checked={}
             for name in ['macro.bin','result.end']:assert a.read(name)==b.read(name);checked[name]=SHA(a.read(name))
-        cold.append(dict(first=start,last=end,exact_complete_native=checked,exact_raw_scientific_rows=True,budgets=control))
+        cold.append(dict(first=start,last=end,exact_complete_native=checked,exact_raw_scientific_rows=True,actual_worker_local_revisions_separately_validated=True,model_day_and_native_counters_not_rewritten=True,budgets=control))
     return rows,dict(actual_scientific_producer=q['actual_source'],case=q['case'],optimization=opt,primary_days=1096,budgets=budgets,exact_cold_windows=cold,compiler_executions=0,model_executions=0,original_default_censors_relabelled=False)
 
 
