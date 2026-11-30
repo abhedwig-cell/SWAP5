@@ -20,7 +20,7 @@ def main():
     head=git('rev-parse','HEAD').decode().strip()
     assert not git('status','--porcelain=v1','--untracked-files=all','--','app','src','tools','tests','reference')
     project=m.e.load(a.input,original_output=True,time_step_policy=PRECISION_TIME,water_polish_policy=PRECISION)
-    item=selected(project);assert item and item['policy']==NOHEAT and item['models']==[12,12] and item['bottom']==6 and item['drainage']==1 and item['mean']==1
+    item=selected(project);assert item and item['policy']==NOHEAT and item['models']==[12,12] and item['bottom']==6 and item['drainage']==1 and item['mean'] in range(1,7)
     a.output.mkdir();bundle=a.build_root/'bundle'
     q=dict(status='RUNNING_ACTUAL_IMPLICIT_RIA12_COMPOSITION_NOT_QUALIFIED',actual_source=head,case=a.input.name,optimization=a.optimization,days=a.days,time_step_policy=project.time_step_policy,water_polish_policy=project.water_polish_policy,input_root=str(a.input),input_inventory=m.e.inventory(a.input),build_root=str(bundle),selected=item,canonical_admission=False)
     save=lambda:(a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n')

@@ -3,8 +3,8 @@ from decimal import Decimal,localcontext
 import json
 from implicit_ria12_noheat_science import observe as daily_observe
 
-def observe(profile,compiled,inputs,*,precision=False):
-    rows,result=daily_observe(profile,compiled,inputs)
+def observe(profile,compiled,inputs,*,precision=False,expected_mean=1):
+    rows,result=daily_observe(profile,compiled,inputs,expected_mean=expected_mean)
     q=json.loads((profile/'RESULT.json').read_bytes());meta=json.loads((compiled/'BUILD.json').read_bytes())
     if precision:
         from ria12_water_polish import POLICY,TIME_POLICY
