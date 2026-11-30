@@ -114,3 +114,18 @@ match actual F30 members read from retained Git. The current delta from17c
 only adds this read-only source-validator inverse; complete prior helper
 functions and the entire ordinary validator after inverse remain exact.
 No generator or physical equation changed and old periods are not replayed.
+
+At actual793ef14415 both explicitly selected event cases pass the original
+full35 days, six exact cold windows,40 zero-day native refusals and two
+public transactions. Complete O0/O2 original ledgers and all eleven native
+snapshot pairs are byte-exact. Independent daily water is at most2.831E-14cm;
+every CDE prefix at most2.5E-15mg/cm2. The thermal whole-period water integral
+is measured as-1.92223E-13cm without inventing a stronger acceptance limit.
+The original default day7 failures and all four preflight refusals retain
+their actual identities. The successful event archive SHA256 is
+d1763624f15caf4e516040fcd221aef7e4282d8916781370e8d28f9d3e7590c1.
+All120 Windows contexts are now scientifically observed:80 NoHeat plus
+38 default heat/Snow and two explicit event cases. The single Ubuntu matrix
+selects60 original applications per optimization and explicitly requests
+event closure only for cde-snow1-mean6. All current public, negative-control
+and actual canonical admission requirements remain pending.
