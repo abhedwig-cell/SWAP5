@@ -30,6 +30,7 @@ def main():
     for opt,base in [('O0',args.baseline_O0),('O2',args.baseline_O2)]:
         old=json.loads((base/'BUILD.json').read_text())
         assert old['inputs']==dict(project.input_inventory)
+        (args.work/opt).mkdir()
         emitted=build(args.reference_work,args.work/opt,budget_retry=True,runtime_checkpoint=True,
                       kernel_opt=opt,project=project,donor_opt=opt,source_only=True)
         assert emitted['actual_head']==head and not emitted['implicit_tabular_witness_selected']
