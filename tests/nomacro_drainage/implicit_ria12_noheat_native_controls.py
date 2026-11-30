@@ -18,7 +18,13 @@ def controls(profile,reference,out):
   from implicit_ria12_noheat_state import POLICY
   item=q['selected'];assert item['policy']==POLICY and item['heat']==0 and item['snow']==0
   actual=switches((Path(q['input_root'])/'swap.swp').read_text(encoding='cp1252'))
-  header=struct.pack('<14i',1,project.nodes,2,int(project.solute),item['bottom'],item['drainage'],0,actual['SWCALT'],0,16,1,item['mean'],12,12)
+  # Original SWHEA0 never reads the SWCALT input token; module default stays0.
+  original_base=(Path(reference)/'build/swap-src/SWAP/swap_base.f90').read_bytes()
+  original_text=original_base.decode('cp1252').replace('\r\n','\n')
+  assert 'integer, save :: swcalt     = 0' in original_text
+  assert "if (swhea == 1) call rdsinr ('swcalt', 1, 2, swcalt)" in original_text
+  assert actual['SWHEA']==0
+  header=struct.pack('<14i',1,project.nodes,2,int(project.solute),item['bottom'],item['drainage'],0,0,0,16,1,item['mean'],12,12)
   assert raw.endswith(header*2) and raw.count(header*2)==1
   flags=len(raw)-len(header)*2;parameters=flags-704;mirror=parameters+352
   assert parameters>8 and raw[parameters:mirror]==raw[mirror:flags]
@@ -32,7 +38,7 @@ def controls(profile,reference,out):
    for start in [parameters,mirror] if pair else [parameters]:value[start:start+16]=payload
    attacks.append((label,bytes(value)))
   out.mkdir()
-  result=dict(status='RUNNING_ACTUAL_RIA12_NATIVE_CONTROLS',actual_source=head,actual_controller_raw_sha256=SHA(Path(__file__).read_bytes()),controller_in_Git_at_execution=True,actual_profile_source=q['actual_source'],actual_binary_producer_source=q['actual_binary_producer_source'],actual_BUILD_sha256=SHA((build/'BUILD.json').read_bytes()),original_checkpoint_sha256=original_digest,model_days=0,compiler_executions=0,canonical_admission=False,refusals=[])
+  result=dict(status='RUNNING_ACTUAL_RIA12_NATIVE_CONTROLS',actual_source=head,actual_controller_raw_sha256=SHA(Path(__file__).read_bytes()),controller_in_Git_at_execution=True,actual_profile_source=q['actual_source'],actual_binary_producer_source=q['actual_binary_producer_source'],actual_BUILD_sha256=SHA((build/'BUILD.json').read_bytes()),original_checkpoint_sha256=original_digest,original_swap_base_raw_sha256=SHA(original_base),inactive_SWCALT_read=False,original_initialized_SWCALT=0,model_days=0,compiler_executions=0,canonical_admission=False,refusals=[])
   save=lambda:(out/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n');save()
   for label,mutant in [('genuine-own-positive',None),*attacks]:
    target=out/label;target.mkdir();origin=target/'origin';receipt=m.h.verify_checkpoint(source,15,meta['binding'],origin)
