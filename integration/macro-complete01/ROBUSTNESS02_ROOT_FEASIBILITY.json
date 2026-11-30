@@ -1,0 +1,73 @@
+{
+  "stage": "STRUCTURAL_D4_NONLINEAR_BRANCH_FEASIBILITY",
+  "results": [
+    {
+      "opt": "O0",
+      "seconds": 2.222382300067693,
+      "outcomes": [
+        {
+          "side": -1,
+          "fixed_h34": -1e-09,
+          "shadow_Newton_iterations": 3,
+          "other111_residual_max": 2.233726481559728e-08,
+          "remaining_F34": -0.5963284081674874,
+          "main_gwl": -33.50000000072955,
+          "flow_kind": 2,
+          "instantaneous_mass_residual_from_F34_only_cm": -0.001192656816334975
+        },
+        {
+          "side": 1,
+          "fixed_h34": 1e-09,
+          "shadow_Newton_iterations": 3,
+          "other111_residual_max": 2.0632107133877753e-13,
+          "remaining_F34": 0.034900223527579585,
+          "main_gwl": -22.062211698847,
+          "flow_kind": 0,
+          "instantaneous_mass_residual_from_F34_only_cm": 6.980044705515917e-05
+        }
+      ],
+      "physical25_matrix_flux_restore_sha256": {
+        "physical": "879d7b7fd8c4b10481c88fd6633ba8e39fef8ef3deedc013f96815f7a0ef54a8",
+        "matrix": "25485e14f3c79f2f0a8cafb1b62ecb97486492a2251505e6fe7689d5c14ad264",
+        "flux": "77bfaaa8b02ad7eb8295db734532b898b725b6501ec6eee80cabf6330b7d0291"
+      },
+      "original_failure_trace_exact": true
+    },
+    {
+      "opt": "O2",
+      "seconds": 1.6502875997684896,
+      "outcomes": [
+        {
+          "side": -1,
+          "fixed_h34": -1e-09,
+          "shadow_Newton_iterations": 3,
+          "other111_residual_max": 2.233726481559728e-08,
+          "remaining_F34": -0.5963284081674874,
+          "main_gwl": -33.50000000072955,
+          "flow_kind": 2,
+          "instantaneous_mass_residual_from_F34_only_cm": -0.001192656816334975
+        },
+        {
+          "side": 1,
+          "fixed_h34": 1e-09,
+          "shadow_Newton_iterations": 3,
+          "other111_residual_max": 2.0632107133877753e-13,
+          "remaining_F34": 0.034900223527579585,
+          "main_gwl": -22.062211698847,
+          "flow_kind": 0,
+          "instantaneous_mass_residual_from_F34_only_cm": 6.980044705515917e-05
+        }
+      ],
+      "physical25_matrix_flux_restore_sha256": {
+        "physical": "879d7b7fd8c4b10481c88fd6633ba8e39fef8ef3deedc013f96815f7a0ef54a8",
+        "matrix": "25485e14f3c79f2f0a8cafb1b62ecb97486492a2251505e6fe7689d5c14ad264",
+        "flux": "77bfaaa8b02ad7eb8295db734532b898b725b6501ec6eee80cabf6330b7d0291"
+      },
+      "original_failure_trace_exact": true
+    }
+  ],
+  "models_launched_by_assessor": 0,
+  "scope": "Justified follow-up after D1/D2 established a finite jump: actual original operator, other111 equations solved locally, h34 fixed each side; all other head signs retained. No continuation solver or physical correction is installed.",
+  "finding": "The reduced nonlinear equation has separated one-sided values near the contact frontier while the other111 equations satisfy the original local criterion. This supports local branch incompatibility and explains cycling; it is stronger than affine-root extrapolation but not a proof excluding distant roots or other active structures.",
+  "negative_build": "Initial shadow harness used macp for conductivity while donor k has macp+1. Compiler rejected bothopts before model launch. Corrected r1 has exact restoration and unchanged original trace; failed generated source/compiler logs retained."
+}

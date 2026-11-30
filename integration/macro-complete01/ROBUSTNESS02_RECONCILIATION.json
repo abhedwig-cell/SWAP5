@@ -21,5 +21,6 @@
     "app/hybrid_water/implicit_tabular_conductivity.py",
     "app/hybrid_water/original_tillage_checkpoint.py"
   ],
-  "integration_policy": "No shared source imported mid-experiment. Reconcile current Richards/constitutive/ownership/mass/build/native interfaces in separate controlled integration block after numerical selection."
+  "integration_policy": "No shared source imported mid-experiment. Reconcile current Richards/constitutive/ownership/mass/build/native interfaces in separate controlled integration block after numerical selection.",
+  "canonical_functional_delta": "Sincepreviousbd9 checkpoint, currentcanonical adds correctedTSPACK/tabularimplicit-conductivity build and source verification paths in DailyHost and corresponding DailyCoupling admission validation. implicit_conductivity selection and new implicit_tabular module and originaltillage checkpoint need separate reconciliation. Existing pinned macro provider/kernel/executables are unchanged and were verified by their identities; no canonicalhost import during experiments."
 }

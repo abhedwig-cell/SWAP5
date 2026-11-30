@@ -1,0 +1,7 @@
+{
+  "opt": "O0",
+  "status": "FAILED",
+  "models_launched": 0,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\build_robustness49.py\", line 36, in <module>\n    p=subprocess.run(cmd,cwd=out,capture_output=True,text=True,timeout=45);logs.append(dict(command=cmd,code=p.returncode,stdout=p.stdout,stderr=p.stderr));(out/'REPLAY_BUILD.json').write_text(json.dumps(logs,indent=2)+'\\n');assert p.returncode==0,p.stderr\n                                                                                                                                                                                                                                        ^^^^^^^^^^^^^^^\nAssertionError: headcalc.f90:470:21:\n\n  470 |       hs=h;ts=theta;ks=k;kms=kmean;gs=hgrad;fs=F;caps=dimoca\n      |                     1~\nError: Different shape for array assignment at (1) on dimension 1 (5000 and 5001)\nheadcalc.f90:479:22:\n\n  479 |        h=hs;theta=ts;k=ks;kmean=kms;hgrad=gs;h(34)=dble(side)*eps\n      |                      1\nError: Different shape for array assignment at (1) on dimension 1 (5001 and 5000)\nheadcalc.f90:541:21:\n\n  541 |       h=hs;theta=ts;k=ks;kmean=kms;hgrad=gs;dimoca=caps\n      |                     1\nError: Different shape for array assignment at (1) on dimension 1 (5001 and 5000)\n\n",
+  "seconds": 0.5259639001451433
+}

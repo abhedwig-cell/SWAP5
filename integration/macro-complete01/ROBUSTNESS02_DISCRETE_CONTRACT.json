@@ -1,0 +1,76 @@
+{
+  "stage": "ROBUSTNESS02_DISCRETE_OPERATOR_CONTRACT_REVIEW",
+  "status": "SCIENTIFIC_FORMULATION_REQUIRED_NO_PHYSICAL_CHANGE_INSTALLED",
+  "original_operator": {
+    "storage_floor": "L_d(h)=min(VOLUNDR(G_main(h)),W_d), retaining the original MB rapid-drainage exception",
+    "projection": "Available outflow uses W_d+I_d-L_d, and the original common outgoing scale. It is evaluated against the current strict main GWL.",
+    "topology": "Current original CALCGWL passes zero critical air volume to the main flux-water-table search. Independent perched recognition retains CritUndSatVol=0.1cm. V44 attached-contact coverage is a separate existing classification.",
+    "observed_issue": "At h34 crossing0, G_main changes from about-22.06 to-33.50cm. Four IC storage floors decrease by finite amounts, allowing outgoing factors to change from about0.055,0.063,0.093,0.008 to1. This changes exchange at node35 by about0.522cm/day even for a2e-9cm head difference."
+  },
+  "structural_evidence": [
+    "ROBUSTNESS02_FIRST_PHASE.json: completeactualJacobians, spectral/sparse/regime and primitive mass diagnostics; all112columns atthree states",
+    "ROBUSTNESS02_ROOT_FEASIBILITY.json: remaining111equations solved locally on both sides, remainingF34=-0.5963284 or+0.03490022",
+    "BLOCK45_NATIVE_REJECTION_QUALIFICATION.json: identicalcontinuous/native failure and exact active rollback/directsmall comparison"
+  ],
+  "alternatives": [
+    {
+      "name": "Retain the exact original single-valued discrete operator",
+      "physical_change": false,
+      "requirements": "A new method must find a valid original-operator zero with unchanged criteria and mass guard. A distant root remains an open possibility; local jump and constrained slices do not prove global nonexistence.",
+      "current_support": "CurrentNewton cycles. STRICT_DESCENT refuses the same66frontier. Standardsemismooth assumptions fail at the measured jump. No solver replacement justified yet."
+    },
+    {
+      "name": "Connected-contact minimum inventory",
+      "physical_change": "Yes: discrete minimum-storage/contact law, even if Darcy/sorption coefficients stay exact.",
+      "candidate": "Define which hydraulically connected saturated components set the macro minimum inventory, and derive a consistent cell-wise volume/contact functional and generalized derivatives. Independent true perched regions must not be silently forced into the main reservoir.",
+      "must_prove": [
+        "Scientific authority for the chosen connectivity/inventory law",
+        "Continuity or a valid complementarity law at both zerohead and critical-air transitions",
+        "Exact matrix/macro exchange cancellation and integrated water balance",
+        "No relocation of the same finite jump from h0 to the0.1cm air threshold",
+        "Originaldry/active/perched/stock/rejection cases and original42/65/66 preserved within declared changed-physics envelope"
+      ],
+      "current_support": "A candidate scientific formulation, not an established repair. Merely replacing the original zero threshold by0.1 or freezing L duringNewton may only move/change the discontinuity; neither is installed."
+    },
+    {
+      "name": "Graph-completed contact complementarity at the frontier",
+      "physical_change": "Yes at the discontinuous interface: the original unique nonnegative branch is replaced by an explicitly set-valued contact relation.",
+      "candidate": "An interface state may have h34=0 with a contact variable gamma in[0,1] and a mass-conservative phase closure. A projection/complementarity residual could then admit an active-set/semismooth method.",
+      "must_prove": [
+        "A common-state augmented residual, not interpolation of different branch solutions",
+        "Physical interpretation and conservative trial/commit of gamma and sorption history",
+        "Native serialization/restart contract if gamma carries accepted memory",
+        "Final acceptance against the newly explicitly qualified physical operator; never report an original-Fpass"
+      ],
+      "current_support": "The two reduced residuals bracketzero, but this alone does not establish a valid mixed common-state solution or scientific authority. No such candidate is implemented."
+    }
+  ],
+  "rejected_as_unsupported": [
+    "Additional day-specific Jacobian corrections after fullsmoothFDpasses",
+    "General tolerance or iteration/trial-budget relaxation",
+    "Undeclared flux-reduction fallback",
+    "A smoothed selector or graph mixture called unchanged original physics",
+    "Claiming that local branch incompatibility proves global nonexistence",
+    "Launching481days before a valid66 and representative operator contract"
+  ],
+  "decision": "Retain V44 as the current accepted candidate and existing original operator. STRICT_DESCENT remains an explicit research comparison, not the default. Continue through a separately reviewed discrete-operator formulation/existence study; no numerical update alone is admitted as solving the demonstrated topology/inventory discontinuity.",
+  "test_envelope": {
+    "actual": [
+      "Freshoriginaldays1/2 under NATIVE andSTRICT_DESCENT",
+      "Original41checkpoint->42 under both modes",
+      "Original64checkpoint->65 V44 andSTRICT_DESCENT",
+      "OriginalV44native65->66 failure underbothmodes",
+      "Trueperched at65, first storedwitnesskind1/top27/bottom27",
+      "Dry macro walls above stored water (58nodes above MBwaterlevel in firstC65perched witness)",
+      "Activeinfiltration/matrixexchange/partialstockprojectors in currentdossier",
+      "Actualactive rollback and nativefailureidentity from45"
+    ],
+    "not_claimed": [
+      "Fully dry-domain independent application",
+      "Global robustness of any newmethod",
+      "An accepted66 or completeperiod",
+      "OwnSTRICT_DESCENT65 nativecontinuation",
+      "Canonical shared-interface admission"
+    ]
+  }
+}
