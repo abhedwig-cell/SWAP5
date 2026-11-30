@@ -12,8 +12,9 @@ real(8),intent(out)::lev,valid
 integer,save::cached_top=0,cached_bottom=-1,cached_kind=0
 real(8),save::cached_level=999d0,clock=0d0,step=0d0,heads(macp),moisture(macp)
 logical,save::ready=.false.
-integer::i,j,lo,hi
-real(8)::gap,level
+integer::i,j,lo,hi,node,seek
+real(8)::gap,level,air
+logical::saturated,found_wet
 top=0;bottom=-1;kind=0;lev=999d0;valid=0d0
 if(task==1)then
  ready=.false.;cached_top=ICpTpPerZon;cached_bottom=ICpBtPerZon;cached_level=pegwl;cached_kind=0
@@ -37,11 +38,26 @@ if(task==1)then
     level=z(j)+h(j)/(h(j)-h(i))*(z(i)-z(j))
     if(level<z(i)-.5d0*dz(i))cached_bottom=j
    end if
-   do while(i>0)
-    if(h(i)<0d0)exit
-    i=i-1
+   ! Apply the original WATERTABLE search also within this connected region.
+   ! Small air pockets inside it do not terminate the saturated contact domain.
+   node=i;saturated=.true.
+   do while(saturated.and.node>1)
+    node=node-1
+    if(h(node)<0d0)then
+     air=0d0;found_wet=.false.;seek=node
+     do while(air<CritUndSatVol.and..not.found_wet.and.seek>0)
+      air=air+max(0d0,thetas(seek)-theta(seek))*dz(seek)
+      if(h(seek)>-1d-7)found_wet=.true.
+      seek=seek-1
+     end do
+     if(seek==0.or.air>CritUndSatVol-1d-8)then
+      saturated=.false.
+     else if(found_wet)then
+      node=seek+1
+     end if
+    end if
    end do
-   if(i==0)then
+   if(saturated)then
     cached_top=1
     if(pond<1d-8)then
      cached_level=min(z(1)+h(1),pond)
@@ -49,10 +65,17 @@ if(task==1)then
      cached_level=pond
     end if
    else
-    hi=i;lo=i+1
-    level=z(lo)+h(lo)/(h(lo)-h(hi))*(z(hi)-z(lo))
-    cached_top=lo
-    if(level>=z(hi)-.5d0*dz(hi))cached_top=hi
+    hi=node;lo=node+1
+    if(h(lo)>=0d0)then
+     level=z(lo)+h(lo)/(h(lo)-h(hi))*(z(hi)-z(lo))
+    else
+     level=min(z(hi),max(z(hi)-.5d0*dz(hi),z(hi)-.5d0*dz(hi)-h(hi)))
+    end if
+    j=max(node-2,1)
+    do while(z(j)-.5d0*dz(j)>level.and.j<numnod)
+     j=j+1
+    end do
+    cached_top=j
     cached_level=level
    end if
    cached_kind=2
