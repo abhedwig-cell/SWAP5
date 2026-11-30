@@ -921,6 +921,8 @@ end module plant_interface""")
     patched=implicit_availability_build(output,project,patched)
     from implicit_interception_partition import apply_build as implicit_interception_build
     patched=implicit_interception_build(output,donor_build,project,patched)
+    from implicit_tabular_conductivity import apply_build as implicit_tabular_build
+    patched=implicit_tabular_build(output,donor_build,project,patched)
     from implicit_saturation_derivative import apply_build as implicit_saturation_build
     patched=implicit_saturation_build(output,donor_build,project,patched)
     from implicit_analytical_saturation import apply_build as analytical_saturation_build

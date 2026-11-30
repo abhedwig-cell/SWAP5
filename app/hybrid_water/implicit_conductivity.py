@@ -10,6 +10,9 @@ POLICY = 'original-headcalc-implicit-mualem-exact-boundary-strict-retry-v1'
 def selection(text, selectors, boundary, *, original_output=None):
     if selectors['SWKIMPL'] == 0:
         return None
+    if selectors['SWSOPHY'] == 1:
+        from implicit_tabular_conductivity import selection as tabular_selection
+        return tabular_selection(selectors, boundary)
     from implicit_snow_composition import input_domain,source_identity
     from implicit_frost_composition import input_domain as frost_domain, source_identity as frost_identity
     frost=frost_domain(selectors,boundary,original_output)
@@ -83,6 +86,9 @@ def metadata(project):
     selected = inspect(project.input_directory).get('implicit_conductivity')
     if selected is None:
         return None
+    if selected.get('implicit_tabular_composition'):
+        from implicit_tabular_conductivity import require_policy
+        require_policy(project)
     if selected.get('implicit_snow_composition') and not project.original_output:
         raise ValueError('Implicit Snow composition requires original output ownership')
     return dict(selected, source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
