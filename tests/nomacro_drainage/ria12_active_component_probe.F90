@@ -2,7 +2,7 @@
 program ria12_active_constitutive_component
  use MOD_RIA,only:RIA_Reader,RIAjunctionDerivedPars,SingleKcomponents,WCRIA,RIAderivative,TempDependentTerms
 #ifdef ACTIVE_DERIVATIVE
- use MOD_RIA,only:RIA12ActiveDerivative
+ use MOD_RIA,only:RIA12ActiveDerivative,RIA12SignedPressureConductivity
 #endif
  use DoublePrec,only:dp
  use SHPvariables,only:nLayer,iLayer,UHCCpars,SWRCpars,UHCChj,SWRChj,hdTarget,HeatOn,SpecificStorage
@@ -57,10 +57,20 @@ program ria12_active_constitutive_component
  write(*,'(a,1x,i0)')'UNCHANGED_ORIGINAL_RIA_REFERENCE_COMPONENT',queries
 #endif
 contains
+ subroutine context_k(x,t,k,kl,kv)
+  real(dp),intent(in)::x,t
+  real(dp),intent(out)::k
+  real(dp),intent(out),optional::kl,kv
+#ifdef ACTIVE_DERIVATIVE
+  call RIA12SignedPressureConductivity(x,t,k,kl,kv)
+#else
+  call SingleKcomponents(x,t,k,kl,kv)
+#endif
+ end subroutine
  integer function signature(x)result(b)
   real(dp),intent(in)::x
   real(dp)::hh,kk,kll,kvv
-  call SingleKcomponents(x,temperature,kk,kll,kvv)
+  call context_k(x,temperature,kk,kll,kvv)
   hh=-abs(x);b=0
   if(x<=UHCCpars(iLayer,1).and.hh>=hd.and.hh<ha.and.kll/=0.0_dp)then
    b=1
@@ -82,21 +92,25 @@ contains
   real(dp),intent(in)::x
   real(dp)::original_cache(4),after_cache(4)
   queries=queries+1;h=x
-  call SingleKcomponents(h,temperature,k,kl,kv)
-  theta=WCRIA(-abs(h));capacity=RIAderivative(-abs(h))
+  call context_k(h,temperature,k,kl,kv)
+  theta=WCRIA(h);capacity=RIAderivative(h)
   if(VaporCond)original_cache=[KvapV%WaterDensity,KvapV%T,KvapV%SaturatedVaporDensity,KvapV%Diffusivity]
   write(*,'(a,5(1x,i0),7(1x,es43.33e4))')'UNCHANGED_ORIGINAL_RIA_VALUE',heat,vapor,temperature_index,iLayer,queries,h,k,kl,kv,theta,capacity,temperature
 #ifdef ACTIVE_DERIVATIVE
   d=RIA12ActiveDerivative(h,temperature)
+  if(h>0.0_dp)then
+   if(kv/=0.0_dp.or.k/=kl.or.d/=0.0_dp.or.theta/=SWRCpars(iLayer,1)) &
+    error stop 'Positive physical pressure must have zero air-filled vapor and constant liquid K'
+  end if
   if(VaporCond)then
    after_cache=[KvapV%WaterDensity,KvapV%T,KvapV%SaturatedVaporDensity,KvapV%Diffusivity]
    if(any(after_cache/=original_cache))error stop 'Derivative changes original temperature cache'
   end if
   delta=max(1.0_dp,abs(h))*1.0e-6_dp
-  call SingleKcomponents(h-delta,temperature,km)
-  call SingleKcomponents(h+delta,temperature,kp)
-  call SingleKcomponents(h-delta/10.0_dp,temperature,km2)
-  call SingleKcomponents(h+delta/10.0_dp,temperature,kp2)
+  call context_k(h-delta,temperature,km)
+  call context_k(h+delta,temperature,kp)
+  call context_k(h-delta/10.0_dp,temperature,km2)
+  call context_k(h+delta/10.0_dp,temperature,kp2)
   fd=(kp-km)/(2.0_dp*delta);fd=(kp2-km2)/(delta/5.0_dp)
   relative_error=-1.0_dp
   if(.not.all(ieee_is_finite([k,d,fd])))error stop 'Nonfinite original active derivative component'

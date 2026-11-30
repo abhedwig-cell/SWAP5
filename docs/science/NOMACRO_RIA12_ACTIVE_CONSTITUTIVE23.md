@@ -11,3 +11,14 @@ The distinct active native provider captures immutable inputs before native read
 Full migration remains PARTIAL / NOT_QUALIFIED; global counts UNKNOWN and fixed named RC3 scope unchanged.
 
 The active selector/build/native routing is now implemented. All60 declared active input frontends and new native metadata pass at actual38b9cf1306d487d40988ef18e12e3d1143e95301. The first input generator technical inline-comment refusal is preserved; no model ran. Current source-only/default preservation and fresh integrated runtime qualification remain pending. The FSI35 workflow receives an exact whole-workflow transport inverse with filtered sparse checkout; current PR/canonical workflow qualification remains pending.
+
+
+## Signed physical-pressure correction and separate native version2
+
+The first legacy-active cohort retains three complete35-day water/CDE/native/cold/transaction passes per optimization, with30 zero-day native refusals each. Both optimizations then stopped before model execution on the same too-narrow NoHeat CDE HeadCalc form selector. The real unchanged binaries now pass the complete current validator after typed-domain reconciliation; six whole-source poisons are refused and the authority hash table is unchanged.
+
+A separate original-source and original-compiled discriminator proves a legacy positive-pressure vapor inconsistency: SWAP passes signed physical pressure directly; WCRIA(h) is saturated for positiveh, but SingleKcomponents evaluates its vapor water content at-minus-abs(h). This can add vapor conductivity at zero physical air-filled porosity. The original routines and their observed values remain preserved as the independent legacy oracle.
+
+The declared correction binds SWAP to signed physical pressure. Positive physical pressure retains its actual state/input value and original constant liquid conductivity; the vapor term is0 as required by the original CondVap equation with saturated water content. Negative-pressure equations, liquid parameters, original tolerances, dates and counters remain unchanged. The corrected derivative holds actual node temperature fixed. Both prototype optimizations retain6960 original function rows exactly and correct48 explicit positive-pressure counterexamples; maximum finite-difference relative error4.518389081906631121734062114993366E-13. A filename-collision compilation failure and a final reporting-print failure remain technical observations, with all original bytes preserved.
+
+The signed context receives distinct S5RAPW01/S5RAPC01 codecs and native semantic version2. The earlier unadmitted S5RAV version1 diagnostics, source/build producers and PASS/failure roles are not rebound. Fresh signed-context native/runtime qualification is pending because this declared reference correction changes a relevant constitutive dependency.

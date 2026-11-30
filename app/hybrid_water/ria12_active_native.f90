@@ -43,7 +43,9 @@ contains
   parameters(5*numlay+1:11*numlay)=reshape(transpose(UHCCpars),[6*numlay])
   parameters(11*numlay+1)=Temp
   if(.not.all(ieee_is_finite(parameters)))error stop 'Nonfinite active RIA input'
-  current(1:14)=[1,numnod,numlay,swsolu,swbotb,swdra,swhea,swcalt,swsnow, &
+  ! Version2 binds the signed physical-pressure context; legacy experimental
+  ! active-vapor version1 remains a separate preserved diagnostic.
+  current(1:14)=[2,numnod,numlay,swsolu,swbotb,swdra,swhea,swcalt,swsnow, &
                  storage_size(0.0_dp)/8,swkimpl,swkmean,merge(1,0,HeatOn),merge(1,0,VaporCond)]
   current(15:)=iHWCKmodel(1:numlay)
   words=size(parameters)*storage_size(0.0_dp)/64

@@ -1,7 +1,8 @@
 """Independent exact active-RIA stream tail layout, without payload normalization."""
 import hashlib,struct
 
-CODECS={'water':b'S5RAVW01','cde':b'S5RAVC01'}
+CODECS={'water':b'S5RAPW01','cde':b'S5RAPC01'}
+LEGACY_CODECS={'water':b'S5RAVW01','cde':b'S5RAVC01'}
 SHA=lambda b:hashlib.sha256(b).hexdigest()
 
 
@@ -12,8 +13,11 @@ def finite_quad(raw):
 
 def layout(raw,item,nodes):
     assert item['active_constitutive'] and (item['HeatOn'] or item['VaporCond'])
-    assert raw[:8]==CODECS[item['kind']] and item['models']==[12,12]
-    fields=[1,nodes,2,int(item['kind']=='cde'),item['bottom'],item['drainage'],item['heat'],item['heat_method'],item['snow'],16,item['implicit'],item['mean'],int(item['HeatOn']),int(item['VaporCond']),12,12]
+    version=item.get('native_semantic_version',1)
+    assert version in (1,2)
+    codecs=CODECS if version==2 else LEGACY_CODECS
+    assert raw[:8]==codecs[item['kind']] and item['models']==[12,12]
+    fields=[version,nodes,2,int(item['kind']=='cde'),item['bottom'],item['drainage'],item['heat'],item['heat_method'],item['snow'],16,item['implicit'],item['mean'],int(item['HeatOn']),int(item['VaporCond']),12,12]
     header=struct.pack('<16i',*fields);parameter_size=23*16
     fixed_size=4*16 if item['VaporCond'] and not item['HeatOn'] else 0
     found=[]

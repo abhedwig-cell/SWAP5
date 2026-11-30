@@ -4,7 +4,7 @@ from pathlib import Path
 from decimal import Decimal,localcontext
 from historical_tspack_archive_science import ledger
 from original_output_files import compare
-from ria12_active_native_layout import CODECS,layout,summary
+from ria12_active_native_layout import CODECS,LEGACY_CODECS,layout,summary
 
 SHA=lambda b:hashlib.sha256(b).hexdigest()
 R=Path(__file__).resolve().parents[2]
@@ -18,7 +18,7 @@ def observe(profile,compiled,inputs):
     assert q['status']=='ACTUAL_IMPLICIT_RIA12_PHYSICAL_NATIVE_COLD_PASS_NOT_ADMITTED'
     assert q['days']==35 and len(q['cold'])==3
     item=q['selected'];assert item['active_constitutive'] and item['models']==[12,12]
-    codec=CODECS[item['kind']];chemical=item['kind']=='cde'
+    codec=(CODECS if item.get('native_semantic_version',1)==2 else LEGACY_CODECS)[item['kind']];chemical=item['kind']=='cde'
     meta=json.loads((compiled/'BUILD.json').read_bytes());assert SHA((compiled/'BUILD.json').read_bytes())==q['actual_BUILD_sha256']
     assert meta['inputs']==dict(q['input_inventory'])
     domain=meta['identity']['original_output']['implicit_ria12_state']

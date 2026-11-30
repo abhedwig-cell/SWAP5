@@ -3,8 +3,9 @@ import hashlib,importlib.util,math,re
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
-POLICY='original-ria12-active-constitutive-state-v1'
-CODECS={'water':b'S5RAVW01','cde':b'S5RAVC01'}
+POLICY='original-ria12-active-signed-physical-pressure-state-v2'
+REFERENCE_CORRECTION='NOMACRO-RIA12-SIGNED-PHYSICAL-PRESSURE-VAPOR-01'
+CODECS={'water':b'S5RAPW01','cde':b'S5RAPC01'}
 PROVIDER=Path(__file__).with_name('ria12_active_native.f90')
 PATCH=ROOT/'reference/swap-4.3.1/patches/NOMACRO-RIA12-ACTIVE-CONSTITUTIVE-01/source.py'
 
@@ -73,7 +74,9 @@ def text_domain(text,original_output=True):
     return dict(policy=POLICY,active_constitutive=True,models=[12]*layers,kind='cde' if s['SWSOLU'] else 'water',
                 implicit=s['SWKIMPL'],mean=s['SWKMEAN'],heat=s['SWHEA'],heat_method=heat_method,snow=s['SWSNOW'],
                 drainage=s['SWDRA'],bottom=s['SWBOTB'],HeatOn=flags['HeatOn'],VaporCond=flags['VaporCond'],
-                physical_equations_changed=False,new_physical_state=False,cache_definedness_is_metadata=True)
+                physical_equations_changed=False,new_physical_state=False,cache_definedness_is_metadata=True,
+                reference_correction=REFERENCE_CORRECTION,native_semantic_version=2,
+                actual_pressure_state_or_inputs_normalized=False,consistent_original_equations_unchanged=True)
 
 
 def selected(project):

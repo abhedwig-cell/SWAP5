@@ -57,9 +57,21 @@ try:
  run([compiler,*flags,'-Wl,--gc-sections','swap_base.o','original_MOD_RIA.o','swap_error.o','reference_component.o',*map(str,providers),'-o','original_component.exe'],'link-original-reference')
  reference=run([str(build/'original_component.exe'),str(build/'actual_input.swp')],'actual-unchanged-original-reference')
  prefix=b'UNCHANGED_ORIGINAL_RIA_VALUE ';current=[line for line in active.splitlines() if line.startswith(prefix)];old=[line for line in reference.splitlines() if line.startswith(prefix)]
- assert current==old and len(current)>5000
+ assert len(current)==len(old)>5000
+ unchanged=0;corrected=0
+ from decimal import Decimal
+ for actual,previous in zip(current,old):
+  left=actual.decode().split();right=previous.decode().split();assert left[:7]==right[:7]
+  if Decimal(left[6])<=0 or int(left[2])==0 or Decimal(right[9])==0:
+   assert actual==previous;unchanged+=1
+  else:
+   assert Decimal(left[7])==Decimal(left[8])==Decimal(right[8]) and Decimal(left[9])==0
+   assert left[10:]==right[10:];corrected+=1
+ assert corrected==48 and unchanged==6960
+ q.update(unchanged_original_physical_branch_rows=unchanged,declared_positive_pressure_reference_correction_rows=corrected,all_other_original_rows_exact=True,actual_input_or_model_pressure_heads_normalized=False)
+
  final=[line.decode() for line in active.splitlines() if line.startswith(b'ACTIVE_RIA_DERIVATIVE_COMPONENT_PASS_NOT_RUNTIME_ADMITTED')];assert len(final)==1
- q.update(actual_native_provider_compilation=True,native_provider_execution_claimed=False,status='ACTUAL_COMMITTED_ACTIVE_RIA_DERIVATIVE_COMPONENT_AND_NATIVE_PROVIDER_COMPILATION_PASS_NOT_RUNTIME_ADMITTED',actual_original_value_rows=len(old),actual_original_liquid_vapor_retention_capacity_rows_exact=True,all_four_HeatOn_VaporCond_combinations=True,actual_temperatures_C=[-15,0,20,45],actual_native_cache_unchanged_by_derivative=True,component_receipt=final[0],executables={name:dict(bytes=(build/name).stat().st_size,sha256=SHA((build/name).read_bytes())) for name in ['active_component.exe','original_component.exe']})
+ q.update(actual_native_provider_compilation=True,native_provider_execution_claimed=False,status='ACTUAL_COMMITTED_SIGNED_PRESSURE_RIA_COMPONENT_AND_NATIVE_PROVIDER_COMPILATION_PASS_NOT_RUNTIME_ADMITTED',actual_original_value_rows=len(old),original_functions_equal_where_physically_consistent=True,all_four_HeatOn_VaporCond_combinations=True,actual_temperatures_C=[-15,0,20,45],actual_native_cache_unchanged_by_derivative=True,component_receipt=final[0],executables={name:dict(bytes=(build/name).stat().st_size,sha256=SHA((build/name).read_bytes())) for name in ['active_component.exe','original_component.exe']})
 except Exception as error:q.update(status='FAILED_ACTUAL_ACTIVE_RIA_COMPONENT_NOT_QUALIFIED',error=repr(error));raise
 finally:
  save()
