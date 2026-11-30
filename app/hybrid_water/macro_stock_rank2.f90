@@ -1,10 +1,10 @@
 ! Native current-cell saturated stock and main inflow geometry derivatives.
 subroutine jac37_terms(n,uu,vv,bl,bd,diag_extra,meta,eligible)
-use MOD_top,only:macro_top_lateral_gradient
+use MOD_top,only:macro_top_lateral_gradient,macro_top_pond_gradient
 use MOD_arrays,only:macp,madm
 use MOD_grid,only:numnod,z,dz
 use MOD_macropore,only:NumDm,ICpTpSatZon,ICpTpPerZon,ICpBtPerZon, &
- QInMtxSatDmCp,QInIntSatDmCp,QOutMtxSatDmCp,QOutMtxUnsDmCp,FrReduQ
+ QInMtxSatDmCp,QInIntSatDmCp,QOutMtxSatDmCp,QOutMtxUnsDmCp,FrReduQ,VlMpDm,ICpBtDm
 use MOD_swap_mp,only:swmbf,IcTopMp,IDecMpRat,GwlFlCpZo
 use variables,only:h,theta,thetas,pegwl,dt,t1900,numbit
 implicit none
@@ -16,7 +16,8 @@ real(8)::cm(24,madm),pot(macp,madm),pu(macp,madm),valid,den,g,g0,g1,depth,hm,del
 real(8)::ordinary_base(macp,madm),ordinary_native
 real(8)::praw(macp,madm),pgrad(macp,madm),plocal(macp,madm),pgeom(macp,madm)
 real(8)::pg,pg0,pg1,pdepth,fi
-integer::pt,pb,pupper,plower
+integer::pt,pb,pupper,plower,flow_top,flow_bottom,flow_kind
+real(8)::flow_level,flow_valid,upperRho
 logical::perched
 integer::d,k,i,cell,upper,lower
 integer,save::proof_count=0,proof_unit,upper_count=0,upper_unit,lower_count=0,lower_unit,perch_count=0,perch_unit
@@ -26,19 +27,32 @@ call macro_saturated_data(cm,pot,pu,valid);meta(15)=valid;meta(1)=-2
 if(valid/=1d0)return
 cell=ICpTpSatZon;upper=cell-1
 meta(1)=-3
-if(cell<2.or.cell>n)return
-perched=ICpBtPerZon>=ICpTpPerZon.and.ICpTpPerZon>0.and.pegwl<990d0
-if(.not.perched.and.(ICpTpPerZon/=cell.or.ICpBtPerZon/=-1.or.pegwl<990d0))return
-lower=cell
-if(h(cell)<0d0)then
- upper=cell;lower=cell+1
+if(cell<1.or.cell>n)return
+call macro_effective_flow_zone(2,flow_top,flow_bottom,flow_level,flow_kind,flow_valid)
+if(flow_valid/=1d0)return
+perched=flow_kind/=0
+if(cell==1)then
+ upper=1;lower=2
+ if(any(h(1:n)<=0d0).or.any(theta(1:n)/=thetas(1:n)))return
+ if(GwlFlCpZo==z(1)+h(1).and.GwlFlCpZo<0d0)then
+  g=z(1)+h(1);g0=1d0
+ else
+  call macro_top_pond_gradient(g0,g,valid)
+  if(valid/=1d0)return
+ end if
+ g1=0d0
+else
+ lower=cell
+ if(h(cell)<0d0)then
+  upper=cell;lower=cell+1
+ end if
+ if(lower>n)return
+ if(h(upper)>=0d0.or.any(h(lower:n)<=0d0).or.any(theta(lower:n)/=thetas(lower:n)))return
+ den=h(lower)-h(upper)
+ g=z(lower)+h(lower)/den*(z(upper)-z(lower))
+ g0=(z(upper)-z(lower))*h(lower)/den**2;g1=-(z(upper)-z(lower))*h(upper)/den**2
 end if
-if(lower>n)return
-if(h(upper)>=0d0.or.any(h(lower:n)<=0d0).or.any(theta(lower:n)/=thetas(lower:n)))return
-den=h(lower)-h(upper)
-g=z(lower)+h(lower)/den*(z(upper)-z(lower))
 if(abs(g-GwlFlCpZo)>1d-9)return
-g0=(z(upper)-z(lower))*h(lower)/den**2;g1=-(z(upper)-z(lower))*h(upper)/den**2
 meta(13)=g;meta(14)=dble(cell);meta(16)=theta(upper)-thetas(upper)
 meta(1)=-4
 if(any(cm(8,2:NumDm)/=1d0).or.any(cm(22,1:NumDm)/=0d0))return
@@ -53,22 +67,42 @@ meta(1)=-5
 praw=0d0;pgrad=0d0;plocal=0d0;pgeom=0d0
 pt=0;pb=0;pupper=0;plower=0;pg=0d0;pg0=0d0;pg1=0d0;pdepth=0d0
 if(perched)then
- pt=ICpTpPerZon;pb=ICpBtPerZon
- if(pt<2.or.pb<pt.or.pb>=upper)return
- pupper=pt-1;plower=pt
- if(h(pt)<0d0)then
-  pupper=pt;plower=pt+1
+ pt=flow_top;pb=flow_bottom
+ if(pt<1.or.pb<pt.or.pb>=lower)return
+ if(pt==1.and.h(1)>=0d0)then
+  pupper=1;plower=2;pg1=0d0
+  if(flow_level==z(1)+h(1).and.flow_level<0d0)then
+   pg=z(1)+h(1);pg0=1d0
+  else
+   call macro_top_pond_gradient(pg0,pg,valid)
+   if(valid/=1d0)return
+  end if
+ else
+  pupper=pt-1;plower=pt
+  if(h(pt)<0d0)then
+   pupper=pt;plower=pt+1
+  end if
+  if(h(pupper)>=0d0.or.h(plower)<=0d0)return
+  den=h(plower)-h(pupper)
+  pg=z(plower)+h(plower)/den*(z(pupper)-z(plower))
+  pg0=(z(pupper)-z(plower))*h(plower)/den**2
+  pg1=-(z(pupper)-z(plower))*h(pupper)/den**2
  end if
- if(h(pupper)>=0d0.or.h(plower)<=0d0)return
- den=h(plower)-h(pupper)
- pg=z(plower)+h(plower)/den*(z(pupper)-z(plower))
- if(abs(pg-pegwl)>1d-9)return
- pg0=(z(pupper)-z(plower))*h(plower)/den**2
- pg1=-(z(pupper)-z(plower))*h(pupper)/den**2
+ if(abs(pg-flow_level)>1d-9)return
  pdepth=pg-(z(pt)-.5d0*dz(pt))
- if(pdepth<=0d0.or.pdepth>=dz(pt))return
- ! Perched outgoing SATFLOW is a different derivative surface: fail closed.
- if(any(QOutMtxSatDmCp(1:NumDm,1:cell-1)/=0d0))return
+ if(pdepth<=0d0)return
+ if(pt/=1.and.pdepth>=dz(pt))return
+ ! SATFLOW(4) also omits outgoing Darcy from the upper contact region.
+ ! Its coefficient is fixed here and has no matrix-top contact multiplier.
+ do d=1,NumDm
+  do i=pt,pb
+   if(QOutMtxSatDmCp(d,i)<=0d0)cycle
+   if(.not.macro_geometry_frozen_cell(i))return
+   delta=max(0d0,cm(24,d)-z(i))-h(i)
+   if(delta<=1d-8)return
+   diag_extra(i)=diag_extra(i)+QOutMtxSatDmCp(d,i)/delta
+  end do
+ end do
  do d=1,NumDm
   fi=cm(8,d)
   if(any(QInIntSatDmCp(d,1:pt-1)/=0d0).or.any(QInIntSatDmCp(d,pb+1:n)/=0d0))return
@@ -94,11 +128,16 @@ else
  if(any(QInIntSatDmCp(1:NumDm,1:n)/=0d0))return
 end if
 depth=g-(z(cell)-.5d0*dz(cell))
-if(depth<=0d0.or.depth>=dz(cell))return
+if(depth<=0d0)return
+if(cell/=1.and.depth>=dz(cell))return
 cg=sum(QInMtxSatDmCp(1:NumDm,cell))/depth
 bl=0d0;bd=0d0
 if(h(cell)>=0d0)then
- bl=cg*g0;bd=cg*g1
+ if(cell==1)then
+  bd=cg*g0
+ else
+  bl=cg*g0;bd=cg*g1
+ end if
 end if
 meta(11)=cg;meta(12)=0d0;meta(1)=-6
 ct0=0d0;ct1=0d0;nativeU=0d0;contactD1=0d0
@@ -132,6 +171,7 @@ do d=2,NumDm
  if(cm(4,d)<=cm(1,d)+128d0*epsilon(1d0)*max(abs(cm(4,d)),abs(cm(1,d)),tiny(1d0)))then
   rhoslope=cm(18,d);if(d<=3)meta(d+3)=1d0
  end if
+ if(cell==1.and.g>=z(1)+.5d0*dz(1))rhoslope=0d0
  if(cm(4,d)==cm(1,d).and.d<=3)meta(d+5)=1d0
  if(fr==0d0.or.fr==1d0)cycle
  if(cm(6,d)<=0d0.or.cm(15,d)/=0d0)return
@@ -172,7 +212,10 @@ do d=2,NumDm
  if(cm(17,d)/cm(21,d)<=1d-7.or.cm(6,d)<=cm(17,d))return
  do i=1,n
   if(pot(i,d-1)>0d0)then
-   if(i<lower.or.h(i)<=0d0)return
+   if(h(i)<=0d0)return
+   if(i<lower)then
+    if(.not.perched.or.i<pt.or.i>pb)return
+   end if
    delta=max(0d0,cm(24,d)-z(i))-h(i)
    if(delta<=0d0)return
    doo=-pot(i,d-1)/delta;vv(i,k)=vv(i,k)-fr*doo/cm(6,d)
@@ -185,7 +228,7 @@ end do
 ! D1 upper inventory projector: incoming matrix, outgoing Darcy/contact and fixed rapid drainage.
 ! Slot1 belongs toD1; every other lower constraint has its domain slot.
 if(frIn1>0d0.and.frIn1<1d0)then
- if(cm(5,1)<=0d0.or.cm(3,1)/=cm(4,1).or.any(cm(9:10,1)/=0d0))return
+ if(cm(5,1)<=0d0.or.(cm(3,1)/=cm(4,1).and.cm(3,1)/=VlMpDm(1)).or.any(cm(9:10,1)/=0d0))return
  if(abs(cm(6,1)-sum(cm(13:15,1)))>128d0*epsilon(1d0)*max(cm(6,1),tiny(1d0)))return
  if(any(QOutMtxUnsDmCp(1,cell+1:n)/=0d0))return
  if(abs(cm(5,1)-cm(12,1)-cm(11,1))>256d0*epsilon(1d0)*max(cm(5,1),tiny(1d0)))return
@@ -197,6 +240,13 @@ if(frIn1>0d0.and.frIn1<1d0)then
  call macro_upper1_data(upperIn,upperValid)
  if(upperValid/=1d0)return
  if(abs(sum(upperIn(1:n))-cm(12,1))>128d0*epsilon(1d0)*max(cm(12,1),tiny(1d0)))return
+ upperRho=cm(18,1)
+ if(cm(3,1)==VlMpDm(1))then
+  upperRho=0d0
+  do i=1,ICpBtDm(1)
+   if(.not.macro_geometry_frozen_cell(i))return
+  end do
+ end if
  dUpperIn=0d0;upperBase=0d0;dUpperOut=0d0;upperContact=0d0
  do i=lower,n
   if(upperIn(i)>0d0)then
@@ -233,19 +283,27 @@ if(frIn1>0d0.and.frIn1<1d0)then
   upperBase(i)=upperBase(i)-du0/dt
   diag_extra(i)=diag_extra(i)-du0/dt-ordinary_native
  end do
+ if(perched)then
+  do i=pt,pb
+   if(QOutMtxSatDmCp(1,i)<=0d0)cycle
+   delta=max(0d0,cm(24,1)-z(i))-h(i)
+   dUpperOut(i)=dUpperOut(i)-dt*QOutMtxSatDmCp(1,i)/delta
+   upperBase(i)=upperBase(i)+QOutMtxSatDmCp(1,i)/delta
+  end do
+ end if
  upperIn=upperIn+praw(:,1)
  dUpperIn=dUpperIn+pgrad(:,1)
  upperBase=upperBase+frIn1/dt*plocal(:,1)
  upperContact=upperContact+frIn1/dt*pgeom(:,1)
  uu(1:n,1)=upperIn(1:n)/dt
  vv(1:n,1)=(dUpperOut(1:n)-frIn1*dUpperIn(1:n))/cm(5,1)
- vv(upper,1)=vv(upper,1)+cm(18,1)*g0/cm(5,1)
- vv(lower,1)=vv(lower,1)+cm(18,1)*g1/cm(5,1)
+ vv(upper,1)=vv(upper,1)+upperRho*g0/cm(5,1)
+ vv(lower,1)=vv(lower,1)+upperRho*g1/cm(5,1)
  meta(2)=meta(2)+1d0
  upper_count=upper_count+1
  if(upper_count<=64)then
   if(upper_count==1)open(newunit=upper_unit,file='macro_upper1_complete_inventory_terms.txt',status='replace')
-  write(upper_unit,*)n,t1900,dt,numbit,cell,upper,lower,frIn1,cm(5,1),cm(6,1),cm(1,1),cm(3,1),cm(18,1),g0,g1,depth
+  write(upper_unit,*)n,t1900,dt,numbit,cell,upper,lower,frIn1,cm(5,1),cm(6,1),cm(1,1),cm(3,1),upperRho,g0,g1,depth
   write(upper_unit,*)upperIn(1:n),upperBase(1:n),uu(1:n,1),vv(1:n,1),QInMtxSatDmCp(1,1:n),upperContact(1:n)
  end if
 end if
@@ -307,9 +365,19 @@ if(frIn1==1d0.and.lowerF>0d0.and.lowerF<1d0)then
   diag_extra(i)=diag_extra(i)-lowerF*du0/dt-ordinary_native
  end do
  if(lowerL==cm(4,1).and.cm(4,1)<=cm(1,1)+128d0*epsilon(1d0)*max(abs(cm(4,1)),abs(cm(1,1)),tiny(1d0)))then
-  lowerDL(upper)=cm(18,1)*g0;lowerDL(lower)=cm(18,1)*g1
+  if(cell/=1.or.g<z(1)+.5d0*dz(1))then
+   lowerDL(upper)=cm(18,1)*g0;lowerDL(lower)=cm(18,1)*g1
+  end if
  else if(lowerL/=cm(1,1).and.lowerL>=min(cm(4,1),cm(1,1)))then
   return
+ end if
+ if(perched)then
+  do i=pt,pb
+   if(lowerPS(i)<=0d0)cycle
+   delta=max(0d0,cm(24,1)-z(i))-h(i)
+   dUpperOut(i)=dUpperOut(i)-lowerPS(i)/delta
+   upperBase(i)=upperBase(i)+QOutMtxSatDmCp(1,i)/delta
+  end do
  end if
  upperIn=upperIn+praw(:,1)
  dUpperIn=dUpperIn+pgrad(:,1)
@@ -330,7 +398,7 @@ if(perched)then
  perch_count=perch_count+1
  if(perch_count<=64)then
   if(perch_count==1)open(newunit=perch_unit,file='macro_perched_terms.txt',status='replace')
-  write(perch_unit,*)n,NumDm,t1900,dt,numbit,pt,pb,pupper,plower,pg,pg0,pg1,pdepth
+  write(perch_unit,*)n,NumDm,t1900,dt,numbit,pt,pb,pupper,plower,pg,pg0,pg1,pdepth,flow_kind,ICpTpPerZon,ICpBtPerZon,pegwl
   write(perch_unit,*)h(1:n),theta(1:n),thetas(1:n),z(1:n),dz(1:n),cm(:,1:NumDm), &
    praw(1:n,1:NumDm),pgrad(1:n,1:NumDm),plocal(1:n,1:NumDm),pgeom(1:n,1:NumDm), &
    QInIntSatDmCp(1:NumDm,1:n),QInMtxSatDmCp(1:NumDm,1:n)

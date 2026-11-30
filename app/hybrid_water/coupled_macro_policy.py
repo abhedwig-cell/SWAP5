@@ -1,4 +1,4 @@
-from macro_regime_predictor import render as render_regime_predictor
+from macro_attached_contact import render_rate as render_attached_rate,render_top as render_attached_top
 from macro_local_absorption_gradient import render as render_local_absorption_gradient
 from macro_surface_gradient import render as render_surface_gradient
 """Explicit fresh, unreduced macro policy for the existing private day worker.
@@ -16,7 +16,7 @@ from macro_contact_history import render_rate as render_contact_rate,render_macr
 from macro_stock_rank2 import render_rate as render_rank2_rate,render_head as render_rank2_head
 from macro_stock_jacobian import render_rate as render_stock_rate,render_head as render_stock_head
 from macro_trial_origin import render as render_trial_origin,PHYSICAL_FIELDS
-POLICY='fresh-coupled-unreduced-field-coupled-current-all-domain-contact-perched-inflow-saturation-predictor-v37'
+POLICY='fresh-coupled-unreduced-field-coupled-current-all-domain-contact-attached-saturated-contact-v39'
 
 def render_headcalc(source):
     source=source.replace('\r\n','\n')
@@ -77,22 +77,23 @@ def build_bundle(base,reference,target,*,owner_optimization='O2'):
     meta=json.loads((target/'BUILD.json').read_text());identity=copy.deepcopy(meta['identity'])
     objects=reference/'build/swap-obj';ttutil=reference/'build/ttutil-obj'
     p=target/'headcalc.f90';rendered=render_complete_head(render_rank2_head(render_stock_head(render_headcalc(p.read_text(encoding='cp1252')))))
-    rendered=render_regime_predictor(rendered)
     if rendered.count('FRESH_UNREDUCED_SCALE_REQUEST')!=1 or rendered.count('call fresh_coupled_candidate_checks()')!=2:raise ValueError('Incomplete fresh/unreduced worker guard')
     p.write_text(rendered,encoding='cp1252')
     p=target/'macropore.f90';macro=render_trial_origin(p.read_text(encoding='cp1252'),(reference/'build/swap-selected/variables.f90').read_text(encoding='cp1252'))
     macro=replace(macro,'      VlMpDm1Cp= VlMpDmCp(1,1:numnod)','      VlMpDm1Cp(1:numnod)= VlMpDmCp(1,1:numnod)')
     p.write_text(render_contact_macro(macro),encoding='cp1252')
     p=target/'macrorate.f90';p.write_text(render_local_absorption_gradient(render_complete_rate(render_contact_rate(render_rank2_rate(render_stock_rate(render_macrorate((reference/'build/swap-selected/macrorate.f90').read_text(encoding='cp1252'))))))),encoding='cp1252')
+    p.write_text(render_attached_rate(p.read_text(encoding='cp1252')),encoding='cp1252')
     identity['donor_generated']['macrorate.f90']=h.sha(p)
     shutil.copyfile(Path(__file__).with_name('macro_stock_rank2.f90'),target/'macro_stock_rank2.f90')
-    p=target/'macro_stock_rank2.f90';p.write_text(p.read_text()+Path(__file__).with_name('macro_contact_gradient.f90').read_text())
+    p=target/'macro_stock_rank2.f90';p.write_text(p.read_text()+Path(__file__).with_name('macro_contact_gradient.f90').read_text()+Path(__file__).with_name('macro_effective_flow_zone.f90').read_text())
     identity['donor_generated']['macro_stock_rank2.f90']=h.sha(p)
     shutil.copyfile(Path(__file__).with_name('macro_stock_complete.f90'),target/'macro_stock_complete.f90')
     identity['donor_generated']['macro_stock_complete.f90']=h.sha(target/'macro_stock_complete.f90')
     p=target/'calcgwl.f90';p.write_text(render_perched_classification((reference/'build/swap-selected/calcgwl.f90').read_text(encoding='cp1252')),encoding='cp1252')
     identity['donor_generated']['calcgwl.f90']=h.sha(p)
     p=target/'boundtop.f90';p.write_text(render_surface_gradient((reference/'build/swap-selected/boundtop.f90').read_text(encoding='cp1252')),encoding='cp1252')
+    p.write_text(render_attached_top(p.read_text(encoding='cp1252')),encoding='cp1252')
     identity['donor_generated']['boundtop.f90']=h.sha(p)
     flags=[('-'+owner_optimization if f in ('-O0','-O2') else f) for f in identity['donor_flags']]
     if owner_optimization=='O0':flags=flags+['-fcheck=all','-fbacktrace']
@@ -108,7 +109,8 @@ def build_bundle(base,reference,target,*,owner_optimization='O2'):
     for n in ['boundtop.f90','calcgwl.f90','headcalc.f90','macropore.f90','macrorate.f90','macro_stock_rank2.f90','macro_stock_complete.f90','swap_main.f90']:identity['donor_generated'][n]=h.sha(target/n)
     identity['original_macro_policy_parent']=identity.pop('macro_policy')
     identity['coupled_macro']={'policy':POLICY,'generator_sha256':h.sha(Path(__file__)),'trial_origin_generator_sha256':h.sha(Path(__file__).with_name('macro_trial_origin.py')),'stock_gradient_generator_sha256':h.sha(Path(__file__).with_name('macro_stock_jacobian.py')),'rank2_generator_sha256':h.sha(Path(__file__).with_name('macro_stock_rank2.py')),'rank2_source_sha256':h.sha(Path(__file__).with_name('macro_stock_rank2.f90')),'contact_generator_sha256':h.sha(Path(__file__).with_name('macro_contact_history.py')),'local_absorption_generator_sha256':h.sha(Path(__file__).with_name('macro_local_absorption_gradient.py')),'contact_gradient_source_sha256':h.sha(Path(__file__).with_name('macro_contact_gradient.f90')),'surface_generator_sha256':h.sha(Path(__file__).with_name('macro_surface_gradient.py')),'perched_generator_sha256':h.sha(Path(__file__).with_name('macro_perched_classification.py')),'complete_generator_sha256':h.sha(Path(__file__).with_name('macro_complete_jacobian.py')),'complete_source_sha256':h.sha(Path(__file__).with_name('macro_stock_complete.f90')),'field_contract':'CONTRACT06: remove redundant air-entry exclusion only; original Andelst scope','physical_origin_fields':list(PHYSICAL_FIELDS),'owner_flags':flags,'unmodified_original_pool_flags':identity['donor_flags'],'owner_objects_sha256':{n:h.sha(target/n) for n in ['boundtop.o','calcgwl.o','headcalc.o','macropore.o','macrorate.o','macro_stock_rank2.o','macro_stock_complete.o','swap_main.o']},'native_codec':'UNCHANGED_S5MAC006; new policy/build receipt refuses foreign origins'}
-    identity['coupled_macro']['regime_predictor_generator_sha256']=h.sha(Path(__file__).with_name('macro_regime_predictor.py'))
+    identity['coupled_macro']['attached_generator_sha256']=h.sha(Path(__file__).with_name('macro_attached_contact.py'))
+    identity['coupled_macro']['flow_zone_source_sha256']=h.sha(Path(__file__).with_name('macro_effective_flow_zone.f90'))
     identity['macro_policy']={'name':POLICY,'generator_sha256':h.sha(Path(__file__)),'native_macro_format':'S5MAC006-complete-physical-trial-origin','objects_sha256':identity['coupled_macro']['owner_objects_sha256']}
     # Reuse the existing host's durable publication ABI; never compile in a model route.
     library=h.compile_restart_publisher(target)
@@ -139,6 +141,6 @@ def validate_bundle(bundle,reference):
     for name,digest in meta['identity']['donor_objects'].items():
         if h.sha(reference/'build/swap-obj'/name)!=digest:raise ValueError('Original physical provider differs: '+name)
     if h.sha(reference/'build/ttutil-obj/libttutil.a')!=meta['identity']['ttutil_library']:raise ValueError('Original TTUTIL differs')
-    if policy['regime_predictor_generator_sha256']!=h.sha(Path(__file__).with_name('macro_regime_predictor.py')):raise ValueError('Regime predictor source differs')
+    if policy['attached_generator_sha256']!=h.sha(Path(__file__).with_name('macro_attached_contact.py')) or policy['flow_zone_source_sha256']!=h.sha(Path(__file__).with_name('macro_effective_flow_zone.f90')):raise ValueError('Attached contact source differs')
     h.validate_restart_publisher(bundle,meta['identity']['restart_publisher'])
     return meta,case

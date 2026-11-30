@@ -1,4 +1,8 @@
-"""Bounded full-saturation predictor; physical laws and final gates unchanged."""
+"""REJECTED V37 experiment: both O0/O2 still refused original day65 at .892.
+
+Not a production policy. Recover its exact source/build from commit1e5abb5827
+and retained V37 bundles; current V36 does not import or dispatch this helper.
+"""
 from donor_sources import replace
 
 def render(source):

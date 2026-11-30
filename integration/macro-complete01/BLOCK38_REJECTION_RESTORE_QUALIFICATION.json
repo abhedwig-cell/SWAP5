@@ -1,0 +1,60 @@
+{
+  "scope": "Actual V36 originalday64->65 at35859.892, natural .002 failure, exact rollback and directnative smaller-retry comparison. Smaller attempts also fail; not an accepted retry or daily restart qualification.",
+  "results": [
+    {
+      "opt": "O0",
+      "unforced_large_rejection_event": [
+        "2",
+        "35859.891999999993",
+        "2.0000000000000000E-003",
+        "31",
+        "T",
+        "F",
+        "1.0000000000000000",
+        "0",
+        "F"
+      ],
+      "physical25_and_matrix_origin_restore_small_begin_exact": true,
+      "rejected_trial_mutated": [
+        true,
+        false
+      ],
+      "normal_direct_smaller_trial_physical_matrix_flux_exact": true,
+      "smaller_trial_hashes": {
+        "physical": "8b3b8fe9ecec358d45201a2cb8284f30143cdf39462b5219d3590138137e85b7",
+        "matrix": "8c221c46e4689d8458a6e33ff7c10b9ed1747e7321bc03250f76afb3076db986",
+        "flux": "d7a830c0b5fb1f12f37b54bb8fe7ea40174171e1a0d68742de1808bf013cf427"
+      },
+      "smaller_trial_not_accepted": true,
+      "day65_not_accepted": true
+    },
+    {
+      "opt": "O2",
+      "unforced_large_rejection_event": [
+        "2",
+        "35859.891999999993",
+        "2.0000000000000000E-003",
+        "31",
+        "T",
+        "F",
+        "1.0000000000000000",
+        "0",
+        "F"
+      ],
+      "physical25_and_matrix_origin_restore_small_begin_exact": true,
+      "rejected_trial_mutated": [
+        true,
+        false
+      ],
+      "normal_direct_smaller_trial_physical_matrix_flux_exact": true,
+      "smaller_trial_hashes": {
+        "physical": "8b3b8fe9ecec358d45201a2cb8284f30143cdf39462b5219d3590138137e85b7",
+        "matrix": "8c221c46e4689d8458a6e33ff7c10b9ed1747e7321bc03250f76afb3076db986",
+        "flux": "d7a830c0b5fb1f12f37b54bb8fe7ea40174171e1a0d68742de1808bf013cf427"
+      },
+      "smaller_trial_not_accepted": true,
+      "day65_not_accepted": true
+    }
+  ],
+  "models_launched": 0
+}

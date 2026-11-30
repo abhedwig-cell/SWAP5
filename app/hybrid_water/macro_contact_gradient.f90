@@ -13,7 +13,8 @@ integer,intent(in)::d,cell
 real(8),intent(in)::g0,g1,pu
 real(8),intent(out)::du0,du1,native,valid
 real(8)::ztop,span,overlap,deficit,active,age,power,C,rawS,rawD,ds,dd,wet,amp,ratio,sfac,dsfac,hm,delta,raw,der,dk
-integer::lay
+integer::lay,flow_top,flow_bottom,flow_kind
+real(8)::flow_level,flow_valid
 logical,external::macro_geometry_frozen_cell
 du0=0d0;du1=0d0;native=0d0;valid=0d0
 if(h(cell)>=0d0)then
@@ -21,7 +22,9 @@ if(h(cell)>=0d0)then
  return
 end if
 ! Preserve the original ABSORPTION exclusion in the perched matrix region.
-if(cell>=ICpTpPerZon.and.cell<=ICpBtPerZon)then
+call macro_effective_flow_zone(2,flow_top,flow_bottom,flow_level,flow_kind,flow_valid)
+if(flow_valid/=1d0)return
+if(cell>=flow_top.and.cell<=flow_bottom)then
  if(pu==0d0)valid=1d0
  return
 end if

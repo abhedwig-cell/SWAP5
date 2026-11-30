@@ -2,16 +2,16 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "BLOCK36_PERCHED_INTERNAL_JACOBIAN_BUILT_DISCRIMINATOR_PENDING",
+  "stage": "BLOCK39_ATTACHED_SATURATED_CONTACT_BUILT_DISCRIMINATOR_PENDING",
   "implemented": true,
   "persisted": true,
-  "tested": true,
+  "tested": false,
   "qualified": "FOCUSED_LOCAL_ONLY_NOT_CANONICAL_ADMISSION",
   "MACRO_FUNCTIONAL_COMPLETE": false,
   "MACRO_NUMERICAL_QUALIFICATION": "PARTIAL_INHERITED_NOT_REQUALIFIED",
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
   "MACRO_RELEASE_READINESS": "NOT_READY",
-  "current_hypothesis": "CurrentV33context42andown43..64qualified; allnativeO0/O2exact, windowbalance-2.88362563272e-6cm,maxday6.96505220156e-7cm. Actualday65both20scappedaround35859.3524/.3528, highiterationsandtinyadvances. Readonlyscopeprobe proves trueperchedzone near-26cm overmain-81cm, airgap.1434>.1cm originalcriticalinventory, all5internalinflowsactive. Jac37scope excludesperched/anyinternalinflow. SourceSATFLOW requiresinternal-localandPeGWLgeometry gradients plusstockdI coupling. No speculativephysicalchangeorfalseacceptance.",
+  "current_hypothesis": "V36 perched/internalgradient FD passes and advances day65 to35859.892; no accepted65. V37 one-saturation-predictor rejected, not production. Original wholematrix contact contract and unchanged independent criticalair .1cm expose omission of attached positive-pressure block by current recognition/flow dispatch. V39 evaluates originalSATFLOW on attached contact via ephemeral selector; CALCGWL, coefficients and physical25schema unchanged. Builds O0/O2 validated; model discriminator pending.",
   "first_code_change": "src/legacy/b1_10_port/headcalc.f90: reuse unchanged criteria; refresh macro rates/residual at provisional convergence. Existing typed legacy-fldtmin validation stays unchanged.",
   "interfaces_changed": [],
   "invariants_affected": [
@@ -28,7 +28,7 @@
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Run newV36 sameoriginalday64->65 O0/O2 20s then livecoupledFD, inventory, rollback and ownrestart; never claim tested until actualresults. Canonical bd9b3b2e74 recorded; no merge/rebase.",
+  "next_action": "Run exactoriginalday64->65 V39 O0/O2 <=20s; then fullcoupled FD on trueperched and attached/surface branches, stockinventory, nativeacceptedendpoint/owncontinuation if accepted. No physics coefficient/criterion tuning; no relabeled coldprefix.",
   "recovery_point": "integration/macro-complete01/STATUS.json; CONTRACT.md; RECONCILIATION.json",
   "baseline_discriminator": {
     "optimization": "O0",
