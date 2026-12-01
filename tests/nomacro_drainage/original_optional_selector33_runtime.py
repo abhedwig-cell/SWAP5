@@ -36,11 +36,12 @@ def main():
     for key in ['reference-work', 'input-root', 'build-root', 'output']: p.add_argument('--' + key, type=Path, required=True)
     p.add_argument('--optimization', choices=['O0', 'O2'], required=True)
     p.add_argument('--reuse-actual-first', type=Path)
+    p.add_argument('--reuse-build-root', type=Path)
     a = p.parse_args(); git = lambda *args: subprocess.check_output(['git', *args], cwd=R)
     head = git('rev-parse', 'HEAD').decode().strip()
     assert not git('status', '--porcelain=v1', '--untracked-files=all', '--ignored')
-    assert a.build_root.is_dir()
-    if not a.reuse_actual_first: assert not list(a.build_root.iterdir())
+    assert a.build_root.is_dir() and not list(a.build_root.iterdir())
+    assert bool(a.reuse_actual_first) == bool(a.reuse_build_root)
     a.output.mkdir()
     q = dict(status='RUNNING_CONTROLLED_ORIGINAL_DEFAULT_ZERO_SEAM_NOT_FIELD_DATA_OR_ADMISSION',
              actual_source=head, optimization=a.optimization, primary_days_selected=4,
@@ -53,7 +54,9 @@ def main():
             project = m.e.load(inputs, original_output=False)
             selected = m.e.inspect(inputs, original_output=False)['selectors']
             assert selected['SWPONDMX'] == selected['SWDIVIDE'] == 0
-            out = a.output / variant; out.mkdir(); build = a.build_root / variant
+            out = a.output / variant; out.mkdir()
+            parent = a.reuse_build_root if a.reuse_actual_first and variant == 'controlled-explicit-zero' else a.build_root
+            build = parent / variant
             cmd = [sys.executable, '-B', 'tools/solute/run_water.py', '--model', project.model,
                    '--experimental-project', str(inputs), '--experimental-time-step-policy', project.time_step_policy,
                    '--reference-work', str(a.reference_work), '--build-only', '--donor-opt', a.optimization,
