@@ -27,7 +27,12 @@ def read(input_file,oracle,out):
     q=json.loads((oracle/'RESULT.json').read_bytes());executable=Path(q['executable'])
     assert q['status']=='ACTUAL_ORIGINAL_TTUTIL_AQUIFER_INPUT_READER_BUILT_ZERO_MODEL_DAYS'
     assert SHA(executable.read_bytes())==q['executable_sha256']
-    assert q['actual_driver_raw_sha256']==SHA(Path(__file__).with_name('aquifer_exchange29_input_reference.f90').read_bytes())
+    driver_path='tests/nomacro_drainage/aquifer_exchange29_input_reference.f90'
+    original_git=subprocess.check_output(['git','show',q['actual_source']+':'+driver_path],cwd=R)
+    compiled=[raw for raw in {original_git,original_git.replace(b'\n',b'\r\n')} if SHA(raw)==q['actual_driver_raw_sha256']]
+    assert len(compiled)==1,'Original compiled driver raw identity not retained'
+    current=Path(__file__).with_name('aquifer_exchange29_input_reference.f90').read_bytes()
+    assert current.replace(b'\r\n',b'\n')==compiled[0].replace(b'\r\n',b'\n'),'Changed original input-reader driver body'
     out.mkdir();actual=out/'actual_input.swp';actual.write_bytes(input_file.read_bytes());target=out/'original-input-bits.bin'
     child=subprocess.run([str(executable),str(actual.resolve()),str(target.resolve())],cwd=out,capture_output=True,timeout=20)
     for suffix,raw in [('stdout',child.stdout),('stderr',child.stderr)]:(out/('reader.'+suffix)).write_bytes(raw)
