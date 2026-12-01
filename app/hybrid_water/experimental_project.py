@@ -22,8 +22,12 @@ def switches(text):
         if name in result or not re.fullmatch(r'[+-]?\d+', value):
             raise ValueError('Ambiguous/noninteger process selector: '+name)
         result[name] = int(value)
-    from original_optional_selectors import resolve
-    return resolve(result)
+    # Original readswap.f90 (SHA256 3ab42ae4ad9a76d96b01d90b173cf821a9add8514620a965bf31eaf874405cf2)
+    # initializes these to zero before conditional RDinqr/rdsinr. Keep this
+    # logic in the already source-bound adapter; supplied cards are unchanged.
+    result.setdefault('SWPONDMX', 0)
+    result.setdefault('SWDIVIDE', 0)
+    return result
 
 
 def one(text, name, pattern):
