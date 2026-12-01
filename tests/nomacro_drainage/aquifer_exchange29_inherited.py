@@ -2,7 +2,7 @@
 from contextlib import ExitStack
 from pathlib import Path
 import hashlib,json,subprocess
-from analytical_hydraulic_archives import Archive
+from aquifer_exchange29_archives import Archive
 from frost_boundary_git_archive import GitArchiveSource
 R=Path(__file__).resolve().parents[2]
 PARENT='63a6b5741dbd9ddb551025f4aceedfa32794f131'

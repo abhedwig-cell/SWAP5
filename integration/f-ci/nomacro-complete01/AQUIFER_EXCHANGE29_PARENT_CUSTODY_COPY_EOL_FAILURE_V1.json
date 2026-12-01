@@ -20,5 +20,12 @@
   "original_raw_zip_byte_identical": true,
   "original_API_input_or_native_bytes_modified": false,
   "model_executions": 0,
-  "compiler_executions": 0
+  "compiler_executions": 0,
+  "second_original_reader_failure": {
+    "actual_observer": "59d12747669096b0149f0be79ee79a384aed7f24",
+    "error": "KeyError parts: genuine root PR success archive uses original single-file schema without parts",
+    "repair": "Use new original-schema reader supporting original parts, byte_parts and genuine single-file metadata; retain literal original manifest and raw hashes",
+    "model_executions": 0,
+    "compiler_executions": 0
+  }
 }
