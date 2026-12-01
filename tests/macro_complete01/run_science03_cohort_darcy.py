@@ -2,6 +2,8 @@
 import json
 import math
 import time
+import hashlib
+from pathlib import Path
 from science03_contact_memory import Parameters, _sorption_integral
 from science03_rising_cohorts import Model, State
 from run_science03_coupled_path import RAW,OUT
@@ -54,6 +56,7 @@ def run():
     for label,s in [('warm',warm),('cold',cold),('retry',retry),('direct',direct),('refused',model.restore(checkpoint))]:
         (RAW/('cohort-darcy-'+label+'.bin')).write_bytes(model.native(s))
     report=dict(scope='Constant-conductance linear-retention rising material wall, variable-alpha sorption, pointwise max on the same recruited age/height distribution. Not variable-K or original application qualification.',
+                source_sha256=hashlib.sha256((Path(__file__).parent/'science03_rising_cohorts.py').read_bytes()).hexdigest(),
                 pure_Darcy_quadratic_max_level_error=max_error,refinement=rows,last_level_gap=gaps[-1],
                 common_end_fluxes=dict(philip=philip,Darcy=darcy,integrated_pointwise_max=combined),
                 real_work_refusal=refusal,direct_smaller_retry_exact=True,own_history_native_exact=True,

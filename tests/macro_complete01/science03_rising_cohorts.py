@@ -5,6 +5,7 @@ import json
 import math
 import sys
 import time
+from pathlib import Path
 
 from science03_contact_memory import Parameters, encoded, _sorption_integral
 from science03_rising_abel import Physics, State as AbelState, advance as abel_advance
@@ -212,6 +213,7 @@ def run(selected_alpha):
     for label,state in [('before',model.restore(before)),('refused',model.restore(before)),('retry',retry),('direct',direct),('warm',warm),('cold',cold)]:
         (RAW/('cohort-'+label+'.bin')).write_bytes(model.native(state))
     report=dict(scope='Variable-alpha/common-theta continuum recruitment with pure sorption and active inflow. Rising unsaturated regime only; independent Abel discrete limit plus temporal refinement, not full original model.',
+                source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 controls=controls,variable_alpha_refinement=rows,real_work_refusal=refusal,refusal_state_unchanged=True,
                 direct_smaller_retry_exact=True,own_full_history_native_exact=True,
                 same_state_balance_tolerance=2e-14,seconds=time.monotonic()-start)

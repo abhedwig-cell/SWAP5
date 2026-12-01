@@ -1,6 +1,8 @@
 """One owned rising/receding/rising material wall and common supply/water ledger."""
 import json
 import time
+import hashlib
+from pathlib import Path
 from science03_contact_memory import Parameters
 from science03_rising_cohorts import Model,State
 from run_science03_coupled_path import RAW,OUT
@@ -45,6 +47,7 @@ def run():
         assert m.native(warm)==m.native(cold)
     for label,s in [('warm',warm),('cold',cold)]: (RAW/('turning-wall-'+label+'.bin')).write_bytes(m.native(s))
     report=dict(scope='One material history stack through endogenous rise/recession/renewed rise, piecewise positive/zero supplied inflow, variable-alpha sorption and constant Darcy/linear retention. No peak cap, real-soil K or original production qualification.',
+                source_sha256=hashlib.sha256((Path(__file__).parent/'science03_rising_cohorts.py').read_bytes()).hexdigest(),
                 refinement=rows,successive_level_gaps=gaps,all_three_front_directions=True,
                 wetting_time_gaps_retained=True,dry_upper_strips_removed=True,common_supply_and_stock_balance_tolerance=2e-14,
                 own_restart_after_recession_exact=True,independent_O0_O2_composition_qualified=False,seconds=time.monotonic()-start)
