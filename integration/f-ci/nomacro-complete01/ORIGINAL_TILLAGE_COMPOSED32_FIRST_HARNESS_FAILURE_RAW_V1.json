@@ -1,0 +1,107 @@
+{
+  "archive": "ORIGINAL_TILLAGE_COMPOSED32_FIRST_HARNESS_FAILURE_RAW_V1.zip",
+  "bytes": 755428,
+  "sha256": "54d3aedb219e4ad89dc4989af9dfc59bba395fc3ffc209a49663f65a2f9b0b08",
+  "parts": [
+    {
+      "file": "ORIGINAL_TILLAGE_COMPOSED32_FIRST_HARNESS_FAILURE_RAW_V1.zip",
+      "bytes": 755428,
+      "sha256": "54d3aedb219e4ad89dc4989af9dfc59bba395fc3ffc209a49663f65a2f9b0b08"
+    }
+  ],
+  "members": {
+    "observations/RESULT.json": {
+      "bytes": 751,
+      "sha256": "7bf5657d76ba74c93038e0b8fa75bf74471061ee67552d801ff008a722ad62b9"
+    },
+    "builds/O0/0.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "builds/O0/0.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "builds/O0/1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "builds/O0/1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "builds/O0/2.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "builds/O0/2.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "builds/O0/3.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "builds/O0/3.stdout": {
+      "bytes": 111,
+      "sha256": "842e7d1f6ba51fe56941bfc693a5c052db07c2e89ed67eb442546885afeee923"
+    },
+    "builds/O0/4.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "builds/O0/4.stdout": {
+      "bytes": 43,
+      "sha256": "9e46e0461c34101f2d0017838f73230fe82b0555b1b1d34834aa331fd92e81c0"
+    },
+    "builds/O0/5.stderr": {
+      "bytes": 722,
+      "sha256": "35c0c60ff7de3d0227fb169ad469d35844157be378a9feae498b13f24757462b"
+    },
+    "builds/O0/5.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "builds/O0/magic.bin": {
+      "bytes": 344,
+      "sha256": "4fae1c14424c6ec67849b06b40db119b87ac42cfab0e0d43f27ae7a7af0ed5ab"
+    },
+    "builds/O0/mod_tillage.mod": {
+      "bytes": 4274,
+      "sha256": "5798e8d51dbadc976715d5d1422908e3f6c7d82b85dfab29a7bf18c37aebfcc5"
+    },
+    "builds/O0/post-state.bin": {
+      "bytes": 440,
+      "sha256": "d41e8acb18f9fc2a88fe4b88fb36d55212d71fd26cbdaaa3bc932da30e89162c"
+    },
+    "builds/O0/state.bin": {
+      "bytes": 344,
+      "sha256": "e4249cae225083b1e8688e6876ad3a75ae7d9770a0a2f10cbde738a06cf68485"
+    },
+    "builds/O0/technical-state.exe": {
+      "bytes": 2217577,
+      "sha256": "6cf084a2e737d8bed535e88021fecc28febe4d9d4a00aa189a10c9d71e504d8a"
+    },
+    "builds/O0/technical_driver.f90": {
+      "bytes": 11109,
+      "sha256": "62ae3df0d8a323398cbe54c82182b4cd96397fe894de589971b9460ec17f2862"
+    },
+    "builds/O0/technical_driver.o": {
+      "bytes": 131380,
+      "sha256": "30bc926c8c7bc6e64badd5a6a830017638c296cf8b7bb01cb0d7d94ace212e3f"
+    },
+    "builds/O0/tillage.f90": {
+      "bytes": 56734,
+      "sha256": "68bc3bf4f8e3374176fd13f6e581f9775ebe054553c1b37466157def9037d2f6"
+    },
+    "builds/O0/tillage.o": {
+      "bytes": 271746,
+      "sha256": "19125e8161b27718deb70b8751e737cd9dbe0bd888c680357273a7380a8d00c1"
+    }
+  },
+  "actual_compiler_source": "e90854ffd2",
+  "role": "ORIGINAL_HARNESS_FILE_COLLISION_FAILURE_AFTER_WARM_AND_COLD_PASS_BEFORE_FIRST_NEGATIVE_COMPLETES",
+  "diagnosis": "Negative cold_reject process incorrectly repeats warm composition write of post-state.bin with status=new; original runtime refuses existing file. Driver now gates only warm composition, numerical and original state seam unchanged.",
+  "model_days": 0,
+  "canonical_admission": false
+}

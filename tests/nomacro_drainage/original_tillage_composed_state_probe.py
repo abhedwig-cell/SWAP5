@@ -14,7 +14,7 @@ def driver():
  text=text.replace('type('+seam.TYPE+') :: a,b,c,bad', 'type('+seam.TYPE+') :: a,b,c,bad\ntype('+post.TYPE+') :: event,event_copy')
  # Exercise both mutually exclusive state owners in the same original module.
  anchor='call hybrid_tillage_restore_initial(a,ok)\nif(.not.ok)error stop "Valid technical pre-event state refused"'
- lines=['call hybrid_tillage_capture_post_event(event_copy,ok)',
+ lines=["if(trim(mode)/='cold_reject')then",'call hybrid_tillage_capture_post_event(event_copy,ok)',
         'if(ok)error stop "Post-event capture accepted pre-event private state"']
  for name in post.INTEGERS+('Max_Z_tillage',):lines.append('event%'+name+'=a%'+name)
  lines.append('event%iTill=2')
@@ -30,7 +30,7 @@ def driver():
            "call hybrid_tillage_write_post_event(unit,repeat('a',64),event_copy,ok)",'close(unit)',
            'if(.not.ok)error stop "Composed post-event native write refused"',
            'call hybrid_tillage_restore_initial(a,ok)','if(.not.ok)error stop "Composed return to initial state refused"',
-           'call hybrid_tillage_capture_post_event(event_copy,ok)','if(ok)error stop "Post-event capture accepted restored initial state"']
+           'call hybrid_tillage_capture_post_event(event_copy,ok)','if(ok)error stop "Post-event capture accepted restored initial state"','end if']
  assert text.count(anchor)==1;text=text.replace(anchor,anchor+'\n'+'\n'.join(lines),1)
  anchor='if(.not.ok)error stop "Native write refused"'
  cross=["open(newunit=unit,file='post-state.bin',access='stream',form='unformatted',status='old')",
