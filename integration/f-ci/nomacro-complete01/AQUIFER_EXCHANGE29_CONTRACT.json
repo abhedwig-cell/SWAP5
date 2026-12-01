@@ -2,9 +2,9 @@
   "workstream": "SWAP5-NOMACRO-COMPLETE01",
   "work_unit": "AQUIFER_EXCHANGE29",
   "parent_qualified_candidate": "4f08dad09687bf0cb7c1d42f1541ca9d2939054f",
-  "parent_canonical": "03ed8c1158115a7d949c5b9ab1abb551bd438af3",
+  "parent_canonical": "63a6b5741dbd9ddb551025f4aceedfa32794f131",
   "parent_PR": 1827,
-  "parent_PR_status": "CURRENT_LOCAL_POSITIVE_AND_FOUR_CONTROLS_PASS_ACTUAL_PR_CI_PENDING",
+  "parent_PR_status": "MERGED_ACTUAL_CANONICAL_PUBLIC_AND_ORDINARY_PUBLICATION_PASS_PUSH_CI_PENDING",
   "status": "ORIGINAL_INPUT_COMPOSITION_SELECTED_NOT_EXECUTED",
   "scientific_role": "CONTROLLED_ORIGINAL_PARAMETER_COMPOSITION_NOT_NEW_FIELD_DATA",
   "scope": "Compose unchanged authentic soil-transfer/box-release aquifer decks and complete original two-layer RIA assignment lines; preserve geometry, soil, crop, aquifer, drainage, weather, dates and numerical policy; SWRES and PERIOD explicitly use original RIA daily-reporting cards, rather than weakening the native/state domain guard",
@@ -13,7 +13,46 @@
   "first_test": "Small real runtime35-day O0/O2 discriminator with complete daily journal and three exact relevant cold windows. Measure nonzero exchange explicitly; zero transfer never establishes active exchange coverage.",
   "expected_seconds_per_context": 300,
   "test_selection": "Selected original composition discriminator, not repeated prior zero-exchange periods. All errors/failures/censors retained; unchanged water/chemical1e-10, nonlinear/restart guards.",
-  "full_period_selection": "Only after actual active-exchange discriminator and source/native/public qualification closure",
+  "full_period_selection": {
+    "status": "SELECTED_AFTER_FOUR_WINDOWS_REAL35_DAY_COLD_PUBLIC_NATIVE_AND_ORIGINAL_TTUTIL_INPUT_GATES_PASS",
+    "original_period_days": 1096,
+    "already_executed_original_prefix_days": 35,
+    "new_primary_days_per_context": 1061,
+    "original_contexts": [
+      "soil-transfer-O0",
+      "soil-transfer-O2",
+      "box-release-O0",
+      "box-release-O2"
+    ],
+    "expected_seconds_per_context": 600,
+    "model_wall_cap_seconds": 900,
+    "per_day_runtime_limits_unchanged": true,
+    "scientific_impact": "Positive soil-to-aquifer transport and distinct reservoir outward release through actual original multi-year crop/weather/drainage states, including calendar/crop-transition cold/native/output windows",
+    "cold_windows": [
+      [
+        100,
+        102
+      ],
+      [
+        180,
+        182
+      ],
+      [
+        364,
+        366
+      ],
+      [
+        729,
+        731
+      ],
+      [
+        1094,
+        1096
+      ]
+    ],
+    "unchanged_prefix_repeated": false,
+    "no_numerical_tolerance_or_reference_parameter_change": true
+  },
   "next_safe_action": "Materialize exact original assignment-line composition; persisted real implicit_ria12_runtime.py first O0 case, then O2 and second reservoir case; use measured outcomes to select missing implementation",
   "NAMED_RELEASE_READINESS": "QUALIFIED_TECHNICAL_ONLY_FIXED_RC3",
   "NOMACRO_FUNCTIONAL_COMPLETENESS": "PARTIAL_DENOMINATOR_UNKNOWN",
@@ -36,5 +75,6 @@
   "native_reader_expectation": "Preserve original M27 control body; own29 exact original TTUTIL five double words replaces Python float conversion for expected input bits. Initial failed0.35 expectation retained; no input normalization and zero bit tolerance.",
   "actual_soil_transfer_first35": "Both93f00eaa511 profiles35/35 nonzero exchange days; journals byte-identical;3 exact cold windows/profile and8 complete public endpoints. Independent compound residual<=2.2912026e-14 mg/cm2; source/raw admission and portable/full-period qualifications pending.",
   "actual_box_release_first35": "Both profiles35 days;3 exact cold windows/profile and8 complete public endpoints; zero soil transfer remains original distinct reservoir-release role. Compound residual<=1.61926e-13 mg/cm2.",
-  "source_custody": "Independent oracle compiled-driver raw SHA remains bound to its original immutable Git source and exact original executable. Current Fortran source EOL may follow Windows checkout attributes; full canonical driver body must remain literal. Physical input, native and output bytes are never normalized."
+  "source_custody": "Independent oracle compiled-driver raw SHA remains bound to its original immutable Git source and exact original executable. Current Fortran source EOL may follow Windows checkout attributes; full canonical driver body must remain literal. Physical input, native and output bytes are never normalized.",
+  "current_native_qualification": "Four Windows profiles pass8 genuine native positives,260 compiled state/domain/input refusals and original RIA plus independent original TTUTIL input readers. Four public transactions and16 complete native endpoints pass; exact cold windows12 across4 profiles; primary140 days."
 }
