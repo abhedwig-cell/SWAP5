@@ -237,3 +237,24 @@ reader now independently validates exactly that one published checkpoint's
 version/forcing/coupling ID and original producer daily_coupling source hash;
 all original base binding fields and every other checkpoint binding stay exact.
 That reader preflight failure is retained, no model or original bytes changed.
+
+
+Independent exact-byte archive replay now passes for all four Windows V2 full
+contexts, including literal generated-source inverse to V1 (only the declared
+daily seed assignment), original SDK/flags/kernel identity, every original
+checkpoint binding/member hash,28cold/native/output windows, original input
+inverses and original readers. O0/O2 full journals and10complete native payloads
+per case are exact. No portable or global scientific qualification is implied.
+
+A separate independent reader verifies all four original Ubuntu V1/V2 full
+failures without rewriting a RESULT or projecting a producer: original source
+and controller capsules match genuine Git blobs, authentic inputs match their
+literal inverses, short/native/public gates remain PASS, all1053accepted prefix
+days satisfy unchanged budgets, original1053native bytes remain, and original
+clock failure prevents any1096-day PASS. The distinct failure roles stay intact.
+
+The completed V2 Windows build/source temporary copies have499files exactly
+matched against actual retained Git ZIP members before own-resource release.
+The shared cleanup preserves original TTUTIL/RIA readers, J and current inputs;
+its two known absent worktree administration records remain blocked with no
+deletion or permissions workaround. The main migration lifecycle stays active.
