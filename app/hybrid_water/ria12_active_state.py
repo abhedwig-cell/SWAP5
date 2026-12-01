@@ -145,6 +145,10 @@ def validate(bundle,reference,project):
     from ria12_active_mean_limits import validate as validate_mean_limits
     validate_mean_limits(bundle,reference,project)
     original=reference/'build/swap-selected'
+    if item['heat_method']==1 and item['snow']:
+        from original_output_thermal import domain_source
+        if (bundle/'original_output_thermal_domain.f90').read_bytes()!=domain_source(project):
+            raise ValueError('Foreign actual analytical RIA Snow output-domain provider')
     if (bundle/'MOD_RIA.f90').read_bytes()!=source((original/'MOD_RIA.f90').read_bytes(),'MOD_RIA.f90'):
         raise ValueError('Foreign actual active RIA constitutive source')
     if (bundle/PROVIDER.name).read_bytes()!=PROVIDER.read_bytes():
