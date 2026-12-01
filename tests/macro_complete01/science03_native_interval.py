@@ -1,0 +1,161 @@
+"""Outward Decimal enclosures of declared real-valued native-coefficient equations.
+
+This does not certify IEEE/libm implementation error or the original full operator.
+"""
+from decimal import Decimal as D,getcontext
+
+getcontext().prec=60
+
+
+def decimal(x):
+    return D.from_float(x) if isinstance(x,float) else D(x)
+
+
+class I:
+    def __init__(self,lo,hi=None):
+        self.lo=decimal(lo);self.hi=self.lo if hi is None else decimal(hi)
+        if self.lo>self.hi:raise ValueError('Interval order')
+
+    @staticmethod
+    def out(lo,hi):return I(lo.next_minus(),hi.next_plus())
+    def __add__(self,other):
+        b=interval(other);return I.out(self.lo+b.lo,self.hi+b.hi)
+    __radd__=__add__
+    def __neg__(self):return I(-self.hi,-self.lo)
+    def __sub__(self,other):return self+-interval(other)
+    def __rsub__(self,other):return interval(other)+-self
+    def __mul__(self,other):
+        b=interval(other);v=[a*c for a in (self.lo,self.hi) for c in (b.lo,b.hi)]
+        return I.out(min(v),max(v))
+    __rmul__=__mul__
+    def __truediv__(self,other):
+        b=interval(other)
+        if b.lo<=0<=b.hi:raise ValueError('Interval zero denominator')
+        return self*I.out(1/b.hi,1/b.lo)
+    def __rtruediv__(self,other):return interval(other)/self
+    def __pow__(self,power):
+        p=decimal(power)
+        if p==0:return I(1)
+        if self.lo<0 or (self.lo==0 and p<0):raise ValueError('Interval power domain')
+        if self.hi==0:return I(0)
+        if self.lo==0:
+            upper=(I(self.hi).log()*p).exp().hi
+            return I(0,upper)
+        return (self.log()*p).exp()
+    def log(self):
+        if self.lo<=0:raise ValueError('Interval log domain')
+        return I.out(self.lo.ln(),self.hi.ln())
+    def exp(self):return I(max(D(0),self.lo.exp().next_minus()),self.hi.exp().next_plus())
+    def hull(self,other):
+        b=interval(other);return I(min(self.lo,b.lo),max(self.hi,b.hi))
+    def record(self):return [str(self.lo),str(self.hi)]
+
+
+def interval(x):return x if isinstance(x,I) else I(x)
+
+
+class V:
+    def __init__(self,value,derivative=0):self.v=interval(value);self.d=interval(derivative)
+    def __add__(self,other):
+        b=variable(other);return V(self.v+b.v,self.d+b.d)
+    __radd__=__add__
+    def __neg__(self):return V(-self.v,-self.d)
+    def __sub__(self,other):return self+-variable(other)
+    def __rsub__(self,other):return variable(other)+-self
+    def __mul__(self,other):
+        b=variable(other);return V(self.v*b.v,self.d*b.v+self.v*b.d)
+    __rmul__=__mul__
+    def __truediv__(self,other):
+        b=variable(other);return V(self.v/b.v,(self.d*b.v-self.v*b.d)/(b.v*b.v))
+    def __rtruediv__(self,other):return variable(other)/self
+    def __pow__(self,power):
+        p=decimal(power);value=self.v**p
+        derivative=I(0) if self.d.lo==self.d.hi==0 else p*(self.v**(p-1))*self.d
+        return V(value,derivative)
+    def cap(self,upper):
+        cap=decimal(upper)
+        if self.v.hi<=cap:return self
+        if self.v.lo>=cap:return V(cap)
+        return V(I(self.v.lo,cap),self.d.hull(0))
+
+
+def variable(x):return x if isinstance(x,V) else V(x)
+
+
+class Equations:
+    def __init__(self,coefficients,old_matrix,old_level,dt,parallel,
+                 area=.2,inflow=.05,vertical=.001,boundary_head=.5,geometry=.0001,depth=1.):
+        self.c=tuple(decimal(x) for x in coefficients)
+        self.old_matrix=decimal(old_matrix);self.old_level=decimal(old_level);self.dt=decimal(dt)
+        self.parallel=decimal(parallel);self.area=decimal(area);self.inflow=decimal(inflow)
+        self.vertical=decimal(vertical);self.boundary_head=decimal(boundary_head)
+        self.geometry=decimal(geometry);self.depth=decimal(depth)
+
+    def curves(self,h,region):
+        c=self.c;r,s,ks,alpha,lam,n,m=c[:7];senpr=c[27]
+        if region=='DRY':theta=r+c[24]/((1+(-alpha*h)**n)**m*senpr)
+        else:theta=s+c[41]*h/(1+c[40]*h)
+        if region=='WET':conductivity=V(ks)
+        else:
+            se=((1+(-alpha*h)**n)**(-m))/senpr
+            term1=(1-(se*senpr)**c[31])**m
+            term2=(1-senpr**c[31])**m
+            conductivity=(ks*(se**lam)*((1-term1)/(1-term2))**2).cap(ks)
+        return theta,conductivity
+
+    def evaluate(self,box,region,derivative=False):
+        h=V(box,1 if derivative else 0)
+        theta,k=self.curves(h,region)
+        deficit=(self.c[1]-theta)/(self.c[1]-self.c[0])
+        if deficit.v.lo<0:
+            if derivative:raise ValueError('Derivative unresolved at saturation')
+            deficit=V(I(0,max(D(0),deficit.v.hi)))
+        factor=1-(1-self.parallel)*(deficit**D('.5'))
+        level=self.old_level+(self.old_matrix-self.depth*theta+self.dt*(self.inflow+self.vertical*(self.boundary_head-h)))/self.area
+        if level.v.hi<0:return None,level.v
+        physical=level
+        if level.v.lo<0:
+            if derivative:raise ValueError('Derivative box crosses stock constraint')
+            physical=V(I(0,level.v.hi))
+        flux=self.geometry*k*factor*(physical*physical/2-h*physical)
+        residual=(self.old_matrix-self.depth*theta)/self.dt+self.vertical*(self.boundary_head-h)+flux
+        return residual,level.v
+
+    def certify(self,old_head,budget=256):
+        # Original selected input has entry=-10; do not silently generalize seams.
+        entry=self.c[8];wet_start=decimal(1.05)*entry
+        # Source multiplication here is binary64 h105=1.05d0*h_enpr.
+        wet_start=decimal(float(1.05)*float(entry))
+        old=decimal(old_head)
+        if not old<wet_start<entry<0:raise ValueError('Certificate head box/seams')
+        pending=[(old,wet_start,'DRY'),(wet_start,entry,'POLYNOMIAL'),(entry,D(0),'WET')]
+        audit=[];roots=[];used=0
+        while pending and used<budget:
+            lo,hi,region=pending.pop();used+=1
+            box=I(lo,hi);result,level=self.evaluate(box,region)
+            item=dict(head=[str(lo),str(hi)],region=region,level=level.record())
+            if result is None:
+                item['decision']='NO_PHYSICAL_STOCK';audit.append(item);continue
+            item['residual']=result.v.record()
+            if result.v.lo>0 or result.v.hi<0:
+                item['decision']='RESIDUAL_EXCLUDED';audit.append(item);continue
+            try:
+                derivative,_=self.evaluate(box,region,derivative=True)
+                left,_=self.evaluate(I(lo),region);right,_=self.evaluate(I(hi),region)
+                descending=derivative.d.hi<0 and left.v.lo>0 and right.v.hi<0
+                ascending=derivative.d.lo>0 and left.v.hi<0 and right.v.lo>0
+            except ValueError:
+                descending=ascending=False
+            if descending or ascending:
+                item.update(decision='ONE_ROOT_IVT_MONOTONE',derivative=derivative.d.record(),
+                            left_residual=left.v.record(),right_residual=right.v.record())
+                roots.append(item);audit.append(item);continue
+            mid=(lo+hi)/2
+            if mid==lo or mid==hi:
+                pending.append((lo,hi,region));break
+            item['decision']='SUBDIVIDED';audit.append(item)
+            pending.extend([(lo,mid,region),(mid,hi,region)])
+        status='UNKNOWN' if pending else ('EXACTLY_ONE_ROOT' if len(roots)==1 else 'ROOT_COUNT_'+str(len(roots)))
+        return dict(status=status,boxes_used=used,budget=budget,roots=roots,audit=audit,
+                    unresolved=[dict(head=[str(a),str(b)],region=c) for a,b,c in pending],
+                    floating_native_global_proof=False)
