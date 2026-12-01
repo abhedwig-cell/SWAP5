@@ -3,7 +3,7 @@
   "baseline": "b6dc588ef283fc141cb2d6b942c29912ba6bde96",
   "canonical": "0805908fc55c5c74951053a4803a6e6134311523",
   "branch": "codex/nomacro-temperature-composition25",
-  "last_commit": "bb3982a16f725bdafef4a99db157e55794176f64",
+  "last_commit": "c132fc9aece36635e99986517c99853006594836",
   "status": "PARTIAL",
   "functional_completeness": "PARTIAL",
   "scientific_equivalence": "NOT_QUALIFIED",
@@ -287,6 +287,14 @@
       "central": "PASS38contexts118cold272native500compiledrefusals39frontend6transactionpayloads5wholecompiledpostimages; EV CENTRAL_INDEPENDENT_V3",
       "model_executions": 0,
       "compiler_executions": 0
+    },
+    {
+      "block": "Temperature routes25",
+      "status": "WINDOWS_O0_O2_COMPONENT_SHORT_FEEDBACK_AND_COMPLETE_SOURCE_PRESERVATION_PASS_NOT_FULL_PERIOD_QUALIFIED",
+      "source": "c132fc9aece36635e99986517c99853006594836",
+      "summary": "HYDRAULIC25_WINDOWS_PREFLIGHT_V1.json",
+      "full35_qualification": false,
+      "canonical_admission": false
     }
   ],
   "failed_tests": [
@@ -357,7 +365,7 @@
     "Actual085canonical preservationCI jobs136630795180/136630794710 fail beforemodel at stale verify_dataqual12_current source succession assertion; rawlogsretained in analyticalCDEarchive. Unresolved evidence/source succession, no claim of allcanonicalpushCIgreen."
   ],
   "running_ci": [],
-  "next_code_change": "Reconcile any real original temperature/native/rollback dependency exposed by the selected component and feedback.",
+  "next_code_change": "Only fix a reproducible source/native/physical qualification failure; do not extend unrelated macro or solver work.",
   "recovery_point": "docs/science/NOMACRO_RIA12_TEMPERATURE_ROUTES25.md",
   "external_blocker": null,
   "test_selection": {
@@ -727,7 +735,7 @@
   "qualified_scheduled_chemical_runtime": "6c5b084d93724be546daf387f8bd1d0a31add3c9",
   "qualified_scheduled_chemical_ubuntu_carrier": "70293c7e7807d02c08643617e63b49e054044221",
   "scheduled_chemical_sealed_proof": "a5ee02d766a6c5434eeb613d95bc003e9a301ef7",
-  "next_action": "Persist source, execute independent real original/current analytical component O0/O2, then original2-day production feedback before selecting the coherent35-day cohort.",
+  "next_action": "Execute three short original admitted-route native/ledger preservation cases on O0/O2; after PASS, execute all40 new original35 temperature contexts with cold/native/transaction controls on Windows and Ubuntu O0/O2.",
   "qualified_aquifer_runtime": "931f4c033361bfb5139e706d92641aeafc9292df",
   "qualified_aquifer_ubuntu_carrier": "fbe3347a484ca78cb4ce46c217b4977cc4485545",
   "aquifer_sealed_proof": "680df6a5cea1b66b3b79d36d1f9230db0f33ed61",
@@ -39000,7 +39008,7 @@
   },
   "last_integrated_pr": 1822,
   "temperature_routes25": {
-    "status": "IMPLEMENTED_PERSISTENCE_PENDING_NOT_TESTED_OR_ADMITTED",
+    "status": "IMPLEMENTED_PERSISTED_COMPONENT_AND_SHORT_FEEDBACK_PASS_FULL_COHORT_SELECTED_NOT_ADMITTED",
     "parent_canonical": "0805908fc55c5c74951053a4803a6e6134311523",
     "parent_admission_source": "bb3982a16f725bdafef4a99db157e55794176f64",
     "scope": "Only original NOMACRO RIA constant and analytical temperature compositions; no macropore development",
@@ -39023,15 +39031,9 @@
     "scientific_equivalence": "NOT_QUALIFIED",
     "global_family_and_gap_counts": "UNKNOWN",
     "fixed_RC3_changed": false,
-    "missing_original_coefficient_mean7_tillage_inputs_not_invented": true
+    "missing_original_coefficient_mean7_tillage_inputs_not_invented": true,
+    "qualification_selection": "HYDRAULIC25_TEST_SELECTION_V1.json",
+    "actual_feedback_summary": "HYDRAULIC25_WINDOWS_PREFLIGHT_V1.json"
   },
-  "test_selection_temperature_routes25_v1": [
-    {
-      "command": "python -B tests/nomacro_drainage/ria12_temperature_routes_component.py --reference-work <registered-original-SDK> --input <exact-existing-input> --build-root <allocated-O0-or-O2> --output <protected-raw-evidence> --optimization O0|O2",
-      "role": "Actual original reader/SoilTemperature against current production analytical provider;30 bit-exact field rows, original reader reinitialization, invalid-day refusals",
-      "expected_seconds_per_optimization": 30,
-      "compiler_execution": true,
-      "model_period_execution": false
-    }
-  ]
+  "test_selection_temperature_routes25_v1": "HYDRAULIC25_TEST_SELECTION_V1.json"
 }

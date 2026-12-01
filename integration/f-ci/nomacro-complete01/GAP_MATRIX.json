@@ -4503,11 +4503,13 @@
     "whole_historical_counts": "UNKNOWN"
   },
   "temperature_routes25": {
-    "status": "IMPLEMENTED_NOT_TESTED_NOT_ADMITTED",
+    "status": "IMPLEMENTED_COMPONENT_AND_SHORT_FEEDBACK_PASS_FULL_PERIOD_PENDING",
     "plan": "HYDRAULIC25_TEMPERATURE_ROUTES_PLAN_V1.json",
     "constant_temperature_active_RIA": "Literal original12 C field with HeatOn true; original reader/model feedback pending",
     "analytical_temperature_active_RIA": "Original SWCALT1 water/CDE and Snow compositions; component/native/period qualification pending",
     "previous_actual_admitted_canonical": "0805908fc55c5c74951053a4803a6e6134311523",
-    "global_counts": "UNKNOWN"
+    "global_counts": "UNKNOWN",
+    "preflight": "HYDRAULIC25_WINDOWS_PREFLIGHT_V1.json",
+    "selection": "HYDRAULIC25_TEST_SELECTION_V1.json"
   }
 }
