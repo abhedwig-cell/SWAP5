@@ -1,0 +1,118 @@
+{
+  "O0": {
+    "actual_source": "93f00eaa511e819108345bfac97a010deff94db7",
+    "runtime_status": "ACTUAL_IMPLICIT_RIA12_PHYSICAL_NATIVE_COLD_PASS_NOT_ADMITTED",
+    "independent_compound_mass": {
+      "status": "INDEPENDENT_DECIMAL80_SOIL_AQUIFER_STOCK_EXCHANGE_AND_COMPOUND_BUDGET_PASS",
+      "max_abs": {
+        "soil": "0",
+        "aquifer": "1.61926E-13",
+        "exchange": "0",
+        "compound": "1.61926E-13",
+        "stock": "7.00E-15",
+        "water": "0"
+      },
+      "actual_days_with_nonzero_aquifer_soil_exchange": 0,
+      "unchanged_chemical_limit": "1e-10",
+      "new_thermal_total_water_limit_invented": false,
+      "whole_daily_ledger_sha256": "700c5507a49931156eabf08f3f4cae1c3577fde3621e441be7d9fe03dc1f5c76"
+    },
+    "native_public": {
+      "status": "FOUR_COMPLETE_NATIVE_TRANSACTION_ENDPOINTS_EXACT_TO_ORIGINAL_UNINTERRUPTED",
+      "records": [
+        {
+          "transaction_endpoint": "external/trial-1/accepted-column-1-day-16.zip",
+          "original_uninterrupted_day": 16,
+          "complete_native_and_original_end_state_exact": {
+            "macro.bin": "cbaad624bb62d1b3342ff98d506554d9e8b8711e989115ae821b8f31a906ad4b",
+            "result.end": "6f4772094363abbf796d6a197d7539cf42b064949a6cdb24e437a863c9e9392d"
+          }
+        },
+        {
+          "transaction_endpoint": "external/trial-2/accepted-column-1-day-16.zip",
+          "original_uninterrupted_day": 16,
+          "complete_native_and_original_end_state_exact": {
+            "macro.bin": "cbaad624bb62d1b3342ff98d506554d9e8b8711e989115ae821b8f31a906ad4b",
+            "result.end": "6f4772094363abbf796d6a197d7539cf42b064949a6cdb24e437a863c9e9392d"
+          }
+        },
+        {
+          "transaction_endpoint": "external/accepted-column-1-day-16.zip",
+          "original_uninterrupted_day": 16,
+          "complete_native_and_original_end_state_exact": {
+            "macro.bin": "cbaad624bb62d1b3342ff98d506554d9e8b8711e989115ae821b8f31a906ad4b",
+            "result.end": "6f4772094363abbf796d6a197d7539cf42b064949a6cdb24e437a863c9e9392d"
+          }
+        },
+        {
+          "transaction_endpoint": "recovered/trial-1/accepted-column-1-day-17.zip",
+          "original_uninterrupted_day": 17,
+          "complete_native_and_original_end_state_exact": {
+            "macro.bin": "0d63ec8fad5b55c004b657c0cda67a0ee14ff62b3da179d963e343d232dbaaa2",
+            "result.end": "0b0ae17f87d4fcf1127de9c8e5b012ba7b1135515806027e666ca782825f77ee"
+          }
+        }
+      ],
+      "original_transaction_raw_sha256": "a6d9cd25153512a1b3d0ed8f66782ad645d013a34e6ce755fbc866016fbfba01"
+    }
+  },
+  "O2": {
+    "actual_source": "93f00eaa511e819108345bfac97a010deff94db7",
+    "runtime_status": "ACTUAL_IMPLICIT_RIA12_PHYSICAL_NATIVE_COLD_PASS_NOT_ADMITTED",
+    "independent_compound_mass": {
+      "status": "INDEPENDENT_DECIMAL80_SOIL_AQUIFER_STOCK_EXCHANGE_AND_COMPOUND_BUDGET_PASS",
+      "max_abs": {
+        "soil": "0",
+        "aquifer": "1.61926E-13",
+        "exchange": "0",
+        "compound": "1.61926E-13",
+        "stock": "7.00E-15",
+        "water": "0"
+      },
+      "actual_days_with_nonzero_aquifer_soil_exchange": 0,
+      "unchanged_chemical_limit": "1e-10",
+      "new_thermal_total_water_limit_invented": false,
+      "whole_daily_ledger_sha256": "700c5507a49931156eabf08f3f4cae1c3577fde3621e441be7d9fe03dc1f5c76"
+    },
+    "native_public": {
+      "status": "FOUR_COMPLETE_NATIVE_TRANSACTION_ENDPOINTS_EXACT_TO_ORIGINAL_UNINTERRUPTED",
+      "records": [
+        {
+          "transaction_endpoint": "external/trial-1/accepted-column-1-day-16.zip",
+          "original_uninterrupted_day": 16,
+          "complete_native_and_original_end_state_exact": {
+            "macro.bin": "cbaad624bb62d1b3342ff98d506554d9e8b8711e989115ae821b8f31a906ad4b",
+            "result.end": "6f4772094363abbf796d6a197d7539cf42b064949a6cdb24e437a863c9e9392d"
+          }
+        },
+        {
+          "transaction_endpoint": "external/trial-2/accepted-column-1-day-16.zip",
+          "original_uninterrupted_day": 16,
+          "complete_native_and_original_end_state_exact": {
+            "macro.bin": "cbaad624bb62d1b3342ff98d506554d9e8b8711e989115ae821b8f31a906ad4b",
+            "result.end": "6f4772094363abbf796d6a197d7539cf42b064949a6cdb24e437a863c9e9392d"
+          }
+        },
+        {
+          "transaction_endpoint": "external/accepted-column-1-day-16.zip",
+          "original_uninterrupted_day": 16,
+          "complete_native_and_original_end_state_exact": {
+            "macro.bin": "cbaad624bb62d1b3342ff98d506554d9e8b8711e989115ae821b8f31a906ad4b",
+            "result.end": "6f4772094363abbf796d6a197d7539cf42b064949a6cdb24e437a863c9e9392d"
+          }
+        },
+        {
+          "transaction_endpoint": "recovered/trial-1/accepted-column-1-day-17.zip",
+          "original_uninterrupted_day": 17,
+          "complete_native_and_original_end_state_exact": {
+            "macro.bin": "0d63ec8fad5b55c004b657c0cda67a0ee14ff62b3da179d963e343d232dbaaa2",
+            "result.end": "0b0ae17f87d4fcf1127de9c8e5b012ba7b1135515806027e666ca782825f77ee"
+          }
+        }
+      ],
+      "original_transaction_raw_sha256": "15b816efe6855d372f4d0732179f83554dde548b5996fd9fee4f73503888216e"
+    }
+  },
+  "O0_O2_primary_journals_byte_identical": true,
+  "canonical_admission": false
+}
