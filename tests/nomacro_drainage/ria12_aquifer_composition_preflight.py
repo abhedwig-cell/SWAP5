@@ -60,7 +60,7 @@ def main():
       after=emit(a.reference_work,output,budget_retry=True,runtime_checkpoint=True,kernel_opt=opt,project=project,donor_opt=opt,source_only=True)
       assert after['actual_head']==before['actual_head']==head and after['compiler_executions']==after['model_executions']==before['compiler_executions']==before['model_executions']==0
       assert all(SHA((output/name).read_bytes())==digest for name,digest in after['generated'].items())
-      providers=[('mod_aquifer_solute_reservoir.f90',R/'src/process/mod_aquifer_solute_reservoir.f90'),('original_output_aquifer_domain.f90',R/'app/hybrid_water/original_output_aquifer_domain.f90'),('ria12_active_native.f90',R/'app/hybrid_water/ria12_active_native.f90')]
+      providers=[('mod_aquifer_solute_reservoir.f90',R/'src/process/mod_aquifer_solute_reservoir.f90'),('original_output_aquifer_domain.f90',R/'app/hybrid_water/original_output_aquifer_domain.f90'),('ria12_active_native.f90',R/'app/hybrid_water/ria12_active_native.f90'),('ria12_active_aquifer_native.f90',R/'app/hybrid_water/ria12_active_aquifer_native.f90')]
       paths=[path.relative_to(R).as_posix() for _,path in providers];attrs,commands=attributes(R,paths);provider_custody={}
       for name,path in providers:
        relative=path.relative_to(R).as_posix();working=path.read_bytes();canonical=git('show','HEAD:'+relative);blob=git('rev-parse','HEAD:'+relative).decode().strip()
@@ -71,6 +71,8 @@ def main():
        expected=canonical if name=='mod_aquifer_solute_reservoir.f90' else working
        emitted=(output/name).read_bytes();assert emitted==expected,'Changed existing physical/native provider: '+name
        provider_custody[name]=dict(actual_Git_blob=blob,actual_Git_sha256=SHA(canonical),actual_working_raw_sha256=SHA(working),actual_attributes=attrs[relative],actual_emitted_sha256=SHA(emitted),actual_writer='existing-canonical-text-writer' if name=='mod_aquifer_solute_reservoir.f90' else 'existing-raw-byte-copy',emitted_bytes_exact_to_actual_writer=True,working_and_Git_byte_identities_not_conflated=True)
+      reader=(output/'solute.f90').read_text(encoding='cp1252')
+      assert reader.count("          call rdsdor ('cdraini',0.0d0,100.0d0,cdrain)\n          call ria12_aquifer_inputs_capture([daquif,poros,kfsat,decsat,cdrain])\n")==1
       for field in ['donor_flags','unchanged_donor_objects','donor_modules','ttutil_modules','ttutil_library']:assert after[field]==before[field]
       changed=sorted(name for name in set(before['generated'])|set(after['generated']) if before['generated'].get(name)!=after['generated'].get(name))
       q['contexts'].append(dict(case=case,optimization=opt,actual_domain=domain,actual_zero_aquifer_domain=prior_domain,actual_accepted_archive=previous.record['archive'],actual_accepted_archive_sha256=previous.record['sha256'],actual_original_BUILD_sha256=SHA(previous.get(address+'/BUILD.json')),complete_old_zero_aquifer_program_closure=True,zero_aquifer_input_is_program_comparison_not_old_trajectory_rebinding=True,actual_zero_aquifer_emission=before,actual_aquifer_emission=after,actual_changed_or_added_generated_sources=changed,existing_physical_AQ_and_RIA_providers_literal=True,actual_provider_custody=provider_custody,actual_provider_attribute_commands=commands));save()

@@ -1,6 +1,6 @@
 # Active RIA and original aquifer CDE composition
 
-Status: proposed composition; implementation and qualification pending.
+Status: implemented composition; qualification and admission pending.
 
 The actual parent canonical is
 `306589fea3353cde0fe61d04d018d3bf93cef759`. Its first admission, including all
@@ -29,6 +29,15 @@ physical function. Check the actual complete generated source closure before
 selecting compilers or model periods. A new BUILD owns a new actual native
 checkpoint; old envelopes, input dates, pressure states and counters must not
 be rebound or normalized.
+
+The first genuine two-day O0/O2 executions passed native cold restart, but
+zero-step native controls accepted a changed `DECSAT` input on both builds.
+Those original observations remain a failure of the initial new composition's
+input-binding criterion. The implemented correction captures the five actual
+original real64 input values immediately after the original `CDRAINI` reader,
+before native hydration or any model step. A separate `S5AQIN01` marker and
+paired exact input-bit witnesses precede the unchanged active RIA tail. The
+new check neither deserializes expected inputs nor changes physical arithmetic.
 
 Qualification must include independent soil/aquifer and water balances with
 unchanged limits, complete rollback, original corrected-reference comparison,
