@@ -1,0 +1,106 @@
+{
+  "scope": "Independent explicit Euler evolution compared with the analytic saturation-time reference; not original Richards/Andelst or a production time-integrator qualification.",
+  "reference_controls": [
+    {
+      "optimization": "O0",
+      "flags": [
+        "-O0",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-g"
+      ],
+      "executable_sha256": "0b21a6226b6a6b21b6d8aadabb33eb28f1938fedfcd7a8e311bd9165af0d7196",
+      "source_sha256": "4c938e239762884d18e8f3b75a11aceb01c5a0b7d77d7619d13e46385494aefd",
+      "seconds": 0.11393499979749322,
+      "rows": [
+        {
+          "steps": 1024,
+          "event_time": 0.025991532265962305,
+          "matrix": 0.4,
+          "macro": 0.02999999999999997,
+          "max_mass_error": 0.0
+        },
+        {
+          "steps": 2048,
+          "event_time": 0.026045508221838338,
+          "matrix": 0.4,
+          "macro": 0.02999999999999997,
+          "max_mass_error": 0.0
+        },
+        {
+          "steps": 4096,
+          "event_time": 0.026072458610309778,
+          "matrix": 0.4,
+          "macro": 0.02999999999999997,
+          "max_mass_error": 0.0
+        },
+        {
+          "steps": 8192,
+          "event_time": 0.026085927821443443,
+          "matrix": 0.4,
+          "macro": 0.02999999999999997,
+          "max_mass_error": 0.0
+        },
+        {
+          "steps": 16384,
+          "event_time": 0.026092659610324323,
+          "matrix": 0.4,
+          "macro": 0.02999999999999997,
+          "max_mass_error": 0.0
+        }
+      ]
+    },
+    {
+      "optimization": "O2",
+      "flags": [
+        "-O2",
+        "-ffree-line-length-none"
+      ],
+      "executable_sha256": "400556c09312cd2f09c4f037856473eb3b2c0dbe27e5b882bfc162b1855d866a",
+      "source_sha256": "4c938e239762884d18e8f3b75a11aceb01c5a0b7d77d7619d13e46385494aefd",
+      "seconds": 0.11396099999547005,
+      "rows": [
+        {
+          "steps": 1024,
+          "event_time": 0.025991532265962305,
+          "matrix": 0.4,
+          "macro": 0.02999999999999997,
+          "max_mass_error": 0.0
+        },
+        {
+          "steps": 2048,
+          "event_time": 0.026045508221838338,
+          "matrix": 0.4,
+          "macro": 0.02999999999999997,
+          "max_mass_error": 0.0
+        },
+        {
+          "steps": 4096,
+          "event_time": 0.026072458610309778,
+          "matrix": 0.4,
+          "macro": 0.02999999999999997,
+          "max_mass_error": 0.0
+        },
+        {
+          "steps": 8192,
+          "event_time": 0.026085927821443443,
+          "matrix": 0.4,
+          "macro": 0.02999999999999997,
+          "max_mass_error": 0.0
+        },
+        {
+          "steps": 16384,
+          "event_time": 0.026092659610324323,
+          "matrix": 0.4,
+          "macro": 0.02999999999999997,
+          "max_mass_error": 0.0
+        }
+      ]
+    }
+  ],
+  "O0_O2_exact": true,
+  "max_Fortran_Python_explicit_difference": 0.0,
+  "analytic_event_time": 0.026099388877706395,
+  "physical_endpoint_requires_new_temporal_residual": true
+}

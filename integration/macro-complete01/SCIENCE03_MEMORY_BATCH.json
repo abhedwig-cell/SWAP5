@@ -1,0 +1,67 @@
+{
+  "assignment": "SWAP5-MACRO-SCIENCE03",
+  "status": "EXPERIMENTAL_COMPONENTS_QUALIFIED_FULL_COUPLED_OPERATOR_OPEN",
+  "source_checkpoint": "f16598069e0e057bc97338a264d2cde179e63386",
+  "production_baseline": "6ed7ef7c4d9fd7609f300fbc7c98de2c0e2b0e48",
+  "production_changes": false,
+  "original_model_periods_launched": 0,
+  "route_cap_seconds": 20,
+  "history": {
+    "implementation": "tests/macro_complete01/science03_contact_memory.py",
+    "report": "SCIENCE03_MOVING_CONTACT_QUALIFICATION.json",
+    "scope": "Prescribed fixed material-wall events, supplied theta and outgoing Darcy. Independent actual-water allowance. Experimental history owner; not full macro hydraulics.",
+    "native_format": "S3H00001",
+    "mixed_age_restart_exact": true,
+    "distinct_final_ages": 32,
+    "explicit_refusal_and_retry_exact": true,
+    "natural_original_hydraulic_rejection_tested": false,
+    "independent_Fortran_cases": 24,
+    "O0_O2_exact": true,
+    "max_component_reference_difference": 2.220446049250313e-16
+  },
+  "causal": {
+    "report": "SCIENCE03_CAUSAL_CONTACT_REFERENCE.json",
+    "scope": "Closed reduced manufactured Darcy-dominant scalar reference with saturation event; independent of the history component and original 112-head solve.",
+    "event_time_days": 0.026099388877706395,
+    "independent_Fortran_Euler_cases": 5,
+    "O0_O2_exact": true,
+    "Fortran_Python_Euler_difference": 0.0,
+    "old_endpoint_residual_cm": 0.009999,
+    "native_format": "S3C00001",
+    "coupled_to_moving_history": false
+  },
+  "negative_controls": [
+    "1024-step variable-theta error exceeded retained 2e-6 threshold; 4096-step refinement error 1.1604982872032155e-6 passed without weakening it.",
+    "Initial rejected history proposal could still commit. Before/after native bytes and pre-fix source retained; sequence retirement fixed it, including identical-input fresh retries."
+  ],
+  "invariants": [
+    "No app/src production changes",
+    "Actual water distinct from theoretical memory",
+    "Refused proposals leave accepted physical native bytes unchanged",
+    "Prototype restarts do not imply S5MAC006 admission"
+  ],
+  "canonical_reconciliation": {
+    "previous": "306589fea3353cde0fe61d04d018d3bf93cef759",
+    "observed": "03ed8c1158",
+    "relevant_delta": [
+      "app/hybrid_water/daily_host.py",
+      "app/hybrid_water/original_output_aquifer.py",
+      "app/hybrid_water/ria12_active_aquifer_native.f90",
+      "app/hybrid_water/ria12_active_state.py"
+    ],
+    "composition_performed": false,
+    "meaning": "Pinned independent controls do not establish production composition with the incoming aquifer changes."
+  },
+  "full_original_day66_root": "UNKNOWN",
+  "day65_66_successor_qualified": false,
+  "canonical_admission": false,
+  "migration_complete": false,
+  "next_required_work": [
+    "Define one common variable hydraulic flux/theta path and event integration contract shared by water balance and material-wall history; the current history component freezes supplied theta/Darcy per segment.",
+    "Compose and qualify that small closed coupled owner, including saturation events, stock limits, rollback and own native restart against independent references. Do not select an arbitrary endpoint root or accept the causal endpoint against the old backward-Euler residual.",
+    "Qualify real soil constitutive functions, dynamic geometry and independently perched/attached contacts on bounded process benchmarks.",
+    "Reconcile current canonical dependencies before production composition; only then qualify original day65/66 and subsequent owning application/admission gates."
+  ],
+  "preservation": "SCIENCE03_MOVING_MEMORY_EVIDENCE.zip with content-addressed manifest; SCIENCE03_MOVING_MEMORY_PRESERVATION.json binds archive hash.",
+  "recovery": "Read this batch and owning qualification records; preserved sources/native payloads/compiled controls can be extracted by logical manifest paths. Current raw folders remain one named live assessor dependency. No full model rerun needed to inspect evidence."
+}

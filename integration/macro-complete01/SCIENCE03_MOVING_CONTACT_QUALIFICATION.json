@@ -1,0 +1,335 @@
+{
+  "scope": "Experimental history-only component. Prescribed fixed material-wall events and trial theta; explicit reservoir ledgers, not a closed coupled Richards/macro model.",
+  "source_sha256": "7a898fdd7fdd1681421a17e769f442ac87d65510a1a7ddfc9e53b2fbd8632a79",
+  "constant_theta_nonlinear_reference": [
+    {
+      "steps": 1,
+      "actual": 0.0735310990843527,
+      "analytic": 0.07353109908435268,
+      "error": 1.3877787807814457e-17,
+      "seconds": 0.00033930037170648575,
+      "max_reservoir_balance_error": 0.0
+    },
+    {
+      "steps": 8,
+      "actual": 0.0735310990843527,
+      "analytic": 0.07353109908435268,
+      "error": 1.3877787807814457e-17,
+      "seconds": 0.0014573996886610985,
+      "max_reservoir_balance_error": 0.0
+    },
+    {
+      "steps": 64,
+      "actual": 0.07353109908435265,
+      "analytic": 0.07353109908435268,
+      "error": 2.7755575615628914e-17,
+      "seconds": 0.011443099938333035,
+      "max_reservoir_balance_error": 0.0
+    }
+  ],
+  "alpha_controls": [
+    {
+      "alpha": 0.0,
+      "actual": 0.12000000000000001,
+      "analytic": 0.12,
+      "error": 1.3877787807814457e-17
+    },
+    {
+      "alpha": 0.25,
+      "actual": 0.09579903846403444,
+      "analytic": 0.09579903846403445,
+      "error": 1.3877787807814457e-17
+    },
+    {
+      "alpha": 0.75,
+      "actual": 0.0548592715384446,
+      "analytic": 0.054859271538444596,
+      "error": 6.938893903907228e-18
+    },
+    {
+      "alpha": 1.0,
+      "actual": 0.04016326530612246,
+      "analytic": 0.04016326530612245,
+      "error": 6.938893903907228e-18
+    }
+  ],
+  "variable_theta_time_refinement": [
+    {
+      "steps": 8,
+      "actual": 0.07188160775780841,
+      "analytic": 0.07216753146487886,
+      "error": 0.00028592370707045123,
+      "seconds": 0.0018853000365197659
+    },
+    {
+      "steps": 16,
+      "actual": 0.07200781150257166,
+      "analytic": 0.07216753146487886,
+      "error": 0.00015971996230720875,
+      "seconds": 0.003319299779832363
+    },
+    {
+      "steps": 32,
+      "actual": 0.07207921670685095,
+      "analytic": 0.07216753146487886,
+      "error": 8.831475802791033e-05,
+      "seconds": 0.006566999945789576
+    },
+    {
+      "steps": 64,
+      "actual": 0.07211911718693724,
+      "analytic": 0.07216753146487886,
+      "error": 4.841427794162467e-05,
+      "seconds": 0.013526999857276678
+    },
+    {
+      "steps": 128,
+      "actual": 0.07214118459826382,
+      "analytic": 0.07216753146487886,
+      "error": 2.6346866615040154e-05,
+      "seconds": 0.02706350013613701
+    },
+    {
+      "steps": 256,
+      "actual": 0.07215328393028998,
+      "analytic": 0.07216753146487886,
+      "error": 1.424753458888206e-05,
+      "seconds": 0.04858990013599396
+    },
+    {
+      "steps": 512,
+      "actual": 0.0721598690764919,
+      "analytic": 0.07216753146487886,
+      "error": 7.662388386966978e-06,
+      "seconds": 0.08545450028032064
+    },
+    {
+      "steps": 1024,
+      "actual": 0.07216343038433724,
+      "analytic": 0.07216753146487886,
+      "error": 4.1010805416213936e-06,
+      "seconds": 0.15355390030890703
+    },
+    {
+      "steps": 2048,
+      "actual": 0.07216534577208038,
+      "analytic": 0.07216753146487886,
+      "error": 2.1856927984870156e-06,
+      "seconds": 0.3570580002851784
+    },
+    {
+      "steps": 4096,
+      "actual": 0.07216637096659166,
+      "analytic": 0.07216753146487886,
+      "error": 1.1604982872032155e-06,
+      "seconds": 0.7387790000066161
+    }
+  ],
+  "moving_wall_spatial_refinement": [
+    {
+      "patches": 4,
+      "kind": "wetting",
+      "actual": 0.04794211800821415,
+      "analytic_spatial_mean": 0.047534589707426834,
+      "error": 0.00040752830078731594,
+      "final_wet": 4,
+      "seconds": 0.0004976000636816025
+    },
+    {
+      "patches": 4,
+      "kind": "drying",
+      "actual": 0.04794211800821415,
+      "analytic_spatial_mean": 0.047534589707426834,
+      "error": 0.00040752830078731594,
+      "final_wet": 0,
+      "seconds": 0.0006452002562582493
+    },
+    {
+      "patches": 8,
+      "kind": "wetting",
+      "actual": 0.04768704540908926,
+      "analytic_spatial_mean": 0.047534589707426834,
+      "error": 0.00015245570166242534,
+      "final_wet": 8,
+      "seconds": 0.0009838002733886242
+    },
+    {
+      "patches": 8,
+      "kind": "drying",
+      "actual": 0.04768704540908926,
+      "analytic_spatial_mean": 0.047534589707426834,
+      "error": 0.00015245570166242534,
+      "final_wet": 0,
+      "seconds": 0.0008977996185421944
+    },
+    {
+      "patches": 16,
+      "kind": "wetting",
+      "actual": 0.04759058313435999,
+      "analytic_spatial_mean": 0.047534589707426834,
+      "error": 5.5993426933152735e-05,
+      "final_wet": 16,
+      "seconds": 0.0013470998965203762
+    },
+    {
+      "patches": 16,
+      "kind": "drying",
+      "actual": 0.04759058313435999,
+      "analytic_spatial_mean": 0.047534589707426834,
+      "error": 5.5993426933152735e-05,
+      "final_wet": 0,
+      "seconds": 0.0010931999422609806
+    },
+    {
+      "patches": 32,
+      "kind": "wetting",
+      "actual": 0.04755490853505854,
+      "analytic_spatial_mean": 0.047534589707426834,
+      "error": 2.031882763170456e-05,
+      "final_wet": 32,
+      "seconds": 0.0016108998097479343
+    },
+    {
+      "patches": 32,
+      "kind": "drying",
+      "actual": 0.04755490853505854,
+      "analytic_spatial_mean": 0.047534589707426834,
+      "error": 2.031882763170456e-05,
+      "final_wet": 0,
+      "seconds": 0.0018887999467551708
+    },
+    {
+      "patches": 64,
+      "kind": "wetting",
+      "actual": 0.04754190383529573,
+      "analytic_spatial_mean": 0.047534589707426834,
+      "error": 7.3141278688973466e-06,
+      "final_wet": 64,
+      "seconds": 0.003636700101196766
+    },
+    {
+      "patches": 64,
+      "kind": "drying",
+      "actual": 0.04754190383529573,
+      "analytic_spatial_mean": 0.047534589707426834,
+      "error": 7.3141278688973466e-06,
+      "final_wet": 0,
+      "seconds": 0.002956999931484461
+    },
+    {
+      "patches": 128,
+      "kind": "wetting",
+      "actual": 0.047537208187688876,
+      "analytic_spatial_mean": 0.047534589707426834,
+      "error": 2.6184802620413117e-06,
+      "final_wet": 128,
+      "seconds": 0.0047448002733290195
+    },
+    {
+      "patches": 128,
+      "kind": "drying",
+      "actual": 0.047537208187688876,
+      "analytic_spatial_mean": 0.047534589707426834,
+      "error": 2.6184802620413117e-06,
+      "final_wet": 0,
+      "seconds": 0.004920899868011475
+    }
+  ],
+  "partial_wall_nonlinear_max": [
+    {
+      "patches": 4,
+      "actual": 0.027236853631465222,
+      "potential": 0.054473707262930444
+    },
+    {
+      "patches": 8,
+      "actual": 0.02713978993836637,
+      "potential": 0.05427957987673274
+    },
+    {
+      "patches": 16,
+      "actual": 0.027099743316799388,
+      "potential": 0.054199486633598776
+    },
+    {
+      "patches": 32,
+      "actual": 0.027084466716582583,
+      "potential": 0.054168933433165166
+    },
+    {
+      "patches": 64,
+      "actual": 0.02707853677345523,
+      "potential": 0.05415707354691046
+    },
+    {
+      "patches": 128,
+      "actual": 0.02707634021948932,
+      "potential": 0.05415268043897864
+    }
+  ],
+  "darcy_and_stock_allowance": {
+    "identical_patch_history": true,
+    "contact_age": 1.0,
+    "theoretical_cm": 0.06414269805898186,
+    "blocked_actual_cm": 0.0,
+    "unlimited_actual_cm": 1.0010392238459953,
+    "meaning": "Same prescribed wet contact. Actual allowance is supplied by the outer owner; this does not qualify a new hydraulic stock limiter."
+  },
+  "alpha0_instantaneous_max": {
+    "actual": 0.307037037037037,
+    "analytic": 0.30703703703703705,
+    "contact_age": 1.0
+  },
+  "nonlinear_instantaneous_max": {
+    "actual": 0.09465870786642269,
+    "final_age": 1.0
+  },
+  "wet_dry_wet_native": {
+    "exact_payload": true,
+    "checkpoint_time": 0.25,
+    "final_age": 0.5,
+    "actual": 0.0846836614545711,
+    "analytic": 0.08468366145457107,
+    "format": "S3H00001 history only, not S5MAC006"
+  },
+  "moving_wall_native": {
+    "exact_payload": true,
+    "midpoint_wet_patches": 16,
+    "final_distinct_ages": 32,
+    "actual_fraction": 0.5,
+    "contact_memory_not_averaged": true
+  },
+  "transactions": {
+    "completed_trial_refused_without_commit": true,
+    "direct_small_exact": true,
+    "fresh_identical_trial_after_rejection_exact": true,
+    "scope": "Explicit outer transaction rejection, not a naturally refusing original hydraulic solve.",
+    "refusals": {
+      "explicitly_rejected_token": "Retired proposal",
+      "stale": "Retired proposal",
+      "wrong_input": "Foreign, altered or wrong-input proposal",
+      "over_allowance": "Actual water outside proposed allowance",
+      "altered": "Foreign, altered or wrong-input proposal",
+      "foreign": "Foreign, altered or wrong-input proposal",
+      "checksum": "History native checksum",
+      "foreign_physics": "History native physical identity",
+      "invalid_history": "Patch values",
+      "foreign_contact_layout": "History native physical identity"
+    }
+  },
+  "saturated_matrix_wet_wall": {
+    "age_continues": true,
+    "sorption_masked": true,
+    "theoretical_reference_continues": true,
+    "meaning": "Declared wet-contact memory semantics. It is not a qualified replacement for all original saturation/history regimes."
+  },
+  "theory_note": "Under this fixed geometry and constant event S0, b=gamma*S0*sqrt(age) is mathematically reconstructible. It is serialized and strictly validated; changing the material-wall mapping is not qualified.",
+  "limitations": [
+    "History only; matrix/macro stocks and full pressure vectors remain outer-owner state",
+    "Supplied outgoing Darcy and allowance; no incoming exchange or full original active-stock branch",
+    "Fixed material patches and wall-to-matrix ratio; no shrinkage/remeshing",
+    "Python implementation has independent analytic/Fortran reference controls; no production Fortran integration claim",
+    "No day65/66 or481day model run or graph-state promotion"
+  ],
+  "seconds": 1.762904700357467
+}

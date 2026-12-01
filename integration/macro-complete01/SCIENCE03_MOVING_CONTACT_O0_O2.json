@@ -1,0 +1,583 @@
+{
+  "scope": "Independent analytic-integral Fortran controls, not a Fortran implementation of the Python transaction/native component or a full SWAP O0/O2 model qualification.",
+  "reference_controls": [
+    {
+      "optimization": "O0",
+      "flags": [
+        "-O0",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-g"
+      ],
+      "executable_sha256": "29021b8078ea18b6f00ae86125bd20eb8289c54c42a280a304046c3f2d28f3c1",
+      "source_sha256": "996bf098fb7ee2cc270a3e5373c34e33a123d3a816e5405599f76ce0da089dd6",
+      "seconds": 0.11998029984533787,
+      "rows": [
+        {
+          "case": "FIXED",
+          "patches": 1,
+          "amount": 0.0735310990843527,
+          "theoretical": 0.06414269805898186,
+          "mean_age": 1.0
+        },
+        {
+          "case": "WET",
+          "patches": 4,
+          "amount": 0.04794211800821413,
+          "theoretical": 0.043166585976685816,
+          "mean_age": 0.5
+        },
+        {
+          "case": "DRY",
+          "patches": 4,
+          "amount": 0.04794211800821413,
+          "theoretical": 0.043166585976685816,
+          "mean_age": 0.0
+        },
+        {
+          "case": "WETMAX",
+          "patches": 4,
+          "amount": 0.05447370726293046,
+          "theoretical": 0.043166585976685816,
+          "mean_age": 0.5
+        },
+        {
+          "case": "WET",
+          "patches": 8,
+          "amount": 0.04768704540908926,
+          "theoretical": 0.042913528608679495,
+          "mean_age": 0.5
+        },
+        {
+          "case": "DRY",
+          "patches": 8,
+          "amount": 0.04768704540908926,
+          "theoretical": 0.042913528608679495,
+          "mean_age": 0.0
+        },
+        {
+          "case": "WETMAX",
+          "patches": 8,
+          "amount": 0.05427957987673275,
+          "theoretical": 0.042913528608679495,
+          "mean_age": 0.5
+        },
+        {
+          "case": "WET",
+          "patches": 16,
+          "amount": 0.04759058313435998,
+          "theoretical": 0.042817603431480784,
+          "mean_age": 0.5
+        },
+        {
+          "case": "DRY",
+          "patches": 16,
+          "amount": 0.04759058313435998,
+          "theoretical": 0.042817603431480784,
+          "mean_age": 0.0
+        },
+        {
+          "case": "WETMAX",
+          "patches": 16,
+          "amount": 0.0541994866335988,
+          "theoretical": 0.042817603431480784,
+          "mean_age": 0.5
+        },
+        {
+          "case": "WET",
+          "patches": 32,
+          "amount": 0.04755490853505853,
+          "theoretical": 0.04278206906933155,
+          "mean_age": 0.5
+        },
+        {
+          "case": "DRY",
+          "patches": 32,
+          "amount": 0.04755490853505853,
+          "theoretical": 0.04278206906933155,
+          "mean_age": 0.0
+        },
+        {
+          "case": "WETMAX",
+          "patches": 32,
+          "amount": 0.05416893343316519,
+          "theoretical": 0.04278206906933155,
+          "mean_age": 0.5
+        },
+        {
+          "case": "WET",
+          "patches": 64,
+          "amount": 0.04754190383529572,
+          "theoretical": 0.04276910048934504,
+          "mean_age": 0.5
+        },
+        {
+          "case": "DRY",
+          "patches": 64,
+          "amount": 0.04754190383529572,
+          "theoretical": 0.04276910048934504,
+          "mean_age": 0.0
+        },
+        {
+          "case": "WETMAX",
+          "patches": 64,
+          "amount": 0.054157073546910454,
+          "theoretical": 0.04276910048934504,
+          "mean_age": 0.5
+        },
+        {
+          "case": "WET",
+          "patches": 128,
+          "amount": 0.047537208187688876,
+          "theoretical": 0.0427644140596891,
+          "mean_age": 0.5
+        },
+        {
+          "case": "DRY",
+          "patches": 128,
+          "amount": 0.047537208187688876,
+          "theoretical": 0.0427644140596891,
+          "mean_age": 0.0
+        },
+        {
+          "case": "WETMAX",
+          "patches": 128,
+          "amount": 0.05415268043897865,
+          "theoretical": 0.0427644140596891,
+          "mean_age": 0.5
+        },
+        {
+          "case": "PULSE",
+          "patches": 8,
+          "amount": 0.08468366145457107,
+          "theoretical": 0.07742708579059819,
+          "mean_age": 0.5
+        },
+        {
+          "case": "DARCY",
+          "patches": 1,
+          "amount": 1.001039223845995,
+          "theoretical": 0.06414269805898186,
+          "mean_age": 1.0
+        },
+        {
+          "case": "MAX",
+          "patches": 1,
+          "amount": 0.09465870786642268,
+          "theoretical": 0.06414269805898186,
+          "mean_age": 1.0
+        },
+        {
+          "case": "VARIABLE",
+          "patches": 1,
+          "amount": 0.07216753146487886,
+          "theoretical": 0.06414269805898186,
+          "mean_age": 1.0
+        },
+        {
+          "case": "ALPHA0",
+          "patches": 1,
+          "amount": 0.30703703703703705,
+          "theoretical": 0.2,
+          "mean_age": 1.0
+        }
+      ]
+    },
+    {
+      "optimization": "O2",
+      "flags": [
+        "-O2",
+        "-ffree-line-length-none"
+      ],
+      "executable_sha256": "23ce1a9c3057917d486a61338064c384c5a0c740b897735f74f5327172493e81",
+      "source_sha256": "996bf098fb7ee2cc270a3e5373c34e33a123d3a816e5405599f76ce0da089dd6",
+      "seconds": 0.11398429982364178,
+      "rows": [
+        {
+          "case": "FIXED",
+          "patches": 1,
+          "amount": 0.0735310990843527,
+          "theoretical": 0.06414269805898186,
+          "mean_age": 1.0
+        },
+        {
+          "case": "WET",
+          "patches": 4,
+          "amount": 0.04794211800821413,
+          "theoretical": 0.043166585976685816,
+          "mean_age": 0.5
+        },
+        {
+          "case": "DRY",
+          "patches": 4,
+          "amount": 0.04794211800821413,
+          "theoretical": 0.043166585976685816,
+          "mean_age": 0.0
+        },
+        {
+          "case": "WETMAX",
+          "patches": 4,
+          "amount": 0.05447370726293046,
+          "theoretical": 0.043166585976685816,
+          "mean_age": 0.5
+        },
+        {
+          "case": "WET",
+          "patches": 8,
+          "amount": 0.04768704540908926,
+          "theoretical": 0.042913528608679495,
+          "mean_age": 0.5
+        },
+        {
+          "case": "DRY",
+          "patches": 8,
+          "amount": 0.04768704540908926,
+          "theoretical": 0.042913528608679495,
+          "mean_age": 0.0
+        },
+        {
+          "case": "WETMAX",
+          "patches": 8,
+          "amount": 0.05427957987673275,
+          "theoretical": 0.042913528608679495,
+          "mean_age": 0.5
+        },
+        {
+          "case": "WET",
+          "patches": 16,
+          "amount": 0.04759058313435998,
+          "theoretical": 0.042817603431480784,
+          "mean_age": 0.5
+        },
+        {
+          "case": "DRY",
+          "patches": 16,
+          "amount": 0.04759058313435998,
+          "theoretical": 0.042817603431480784,
+          "mean_age": 0.0
+        },
+        {
+          "case": "WETMAX",
+          "patches": 16,
+          "amount": 0.0541994866335988,
+          "theoretical": 0.042817603431480784,
+          "mean_age": 0.5
+        },
+        {
+          "case": "WET",
+          "patches": 32,
+          "amount": 0.04755490853505853,
+          "theoretical": 0.04278206906933155,
+          "mean_age": 0.5
+        },
+        {
+          "case": "DRY",
+          "patches": 32,
+          "amount": 0.04755490853505853,
+          "theoretical": 0.04278206906933155,
+          "mean_age": 0.0
+        },
+        {
+          "case": "WETMAX",
+          "patches": 32,
+          "amount": 0.05416893343316519,
+          "theoretical": 0.04278206906933155,
+          "mean_age": 0.5
+        },
+        {
+          "case": "WET",
+          "patches": 64,
+          "amount": 0.04754190383529572,
+          "theoretical": 0.04276910048934504,
+          "mean_age": 0.5
+        },
+        {
+          "case": "DRY",
+          "patches": 64,
+          "amount": 0.04754190383529572,
+          "theoretical": 0.04276910048934504,
+          "mean_age": 0.0
+        },
+        {
+          "case": "WETMAX",
+          "patches": 64,
+          "amount": 0.054157073546910454,
+          "theoretical": 0.04276910048934504,
+          "mean_age": 0.5
+        },
+        {
+          "case": "WET",
+          "patches": 128,
+          "amount": 0.047537208187688876,
+          "theoretical": 0.0427644140596891,
+          "mean_age": 0.5
+        },
+        {
+          "case": "DRY",
+          "patches": 128,
+          "amount": 0.047537208187688876,
+          "theoretical": 0.0427644140596891,
+          "mean_age": 0.0
+        },
+        {
+          "case": "WETMAX",
+          "patches": 128,
+          "amount": 0.05415268043897865,
+          "theoretical": 0.0427644140596891,
+          "mean_age": 0.5
+        },
+        {
+          "case": "PULSE",
+          "patches": 8,
+          "amount": 0.08468366145457107,
+          "theoretical": 0.07742708579059819,
+          "mean_age": 0.5
+        },
+        {
+          "case": "DARCY",
+          "patches": 1,
+          "amount": 1.001039223845995,
+          "theoretical": 0.06414269805898186,
+          "mean_age": 1.0
+        },
+        {
+          "case": "MAX",
+          "patches": 1,
+          "amount": 0.09465870786642268,
+          "theoretical": 0.06414269805898186,
+          "mean_age": 1.0
+        },
+        {
+          "case": "VARIABLE",
+          "patches": 1,
+          "amount": 0.07216753146487886,
+          "theoretical": 0.06414269805898186,
+          "mean_age": 1.0
+        },
+        {
+          "case": "ALPHA0",
+          "patches": 1,
+          "amount": 0.30703703703703705,
+          "theoretical": 0.2,
+          "mean_age": 1.0
+        }
+      ]
+    }
+  ],
+  "O0_O2_max_difference": 0.0,
+  "O0_O2_rows_exact": true,
+  "history_comparisons": [
+    {
+      "case": "FIXED",
+      "patches": 1,
+      "errors": {
+        "amount": 4.163336342344337e-17,
+        "theoretical": 2.7755575615628914e-17,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "WET",
+      "patches": 4,
+      "errors": {
+        "amount": 2.0816681711721685e-17,
+        "theoretical": 6.938893903907228e-18,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "DRY",
+      "patches": 4,
+      "errors": {
+        "amount": 2.0816681711721685e-17,
+        "theoretical": 6.938893903907228e-18,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "WETMAX",
+      "patches": 4,
+      "errors": {
+        "amount": 1.3877787807814457e-17,
+        "theoretical": 6.938893903907228e-18,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "WET",
+      "patches": 8,
+      "errors": {
+        "amount": 0.0,
+        "theoretical": 0.0,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "DRY",
+      "patches": 8,
+      "errors": {
+        "amount": 0.0,
+        "theoretical": 0.0,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "WETMAX",
+      "patches": 8,
+      "errors": {
+        "amount": 6.938893903907228e-18,
+        "theoretical": 0.0,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "WET",
+      "patches": 16,
+      "errors": {
+        "amount": 6.938893903907228e-18,
+        "theoretical": 6.938893903907228e-18,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "DRY",
+      "patches": 16,
+      "errors": {
+        "amount": 6.938893903907228e-18,
+        "theoretical": 6.938893903907228e-18,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "WETMAX",
+      "patches": 16,
+      "errors": {
+        "amount": 2.0816681711721685e-17,
+        "theoretical": 6.938893903907228e-18,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "WET",
+      "patches": 32,
+      "errors": {
+        "amount": 6.938893903907228e-18,
+        "theoretical": 0.0,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "DRY",
+      "patches": 32,
+      "errors": {
+        "amount": 6.938893903907228e-18,
+        "theoretical": 0.0,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "WETMAX",
+      "patches": 32,
+      "errors": {
+        "amount": 2.0816681711721685e-17,
+        "theoretical": 0.0,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "WET",
+      "patches": 64,
+      "errors": {
+        "amount": 1.3877787807814457e-17,
+        "theoretical": 0.0,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "DRY",
+      "patches": 64,
+      "errors": {
+        "amount": 1.3877787807814457e-17,
+        "theoretical": 0.0,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "WETMAX",
+      "patches": 64,
+      "errors": {
+        "amount": 6.938893903907228e-18,
+        "theoretical": 0.0,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "WET",
+      "patches": 128,
+      "errors": {
+        "amount": 0.0,
+        "theoretical": 6.938893903907228e-18,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "DRY",
+      "patches": 128,
+      "errors": {
+        "amount": 0.0,
+        "theoretical": 6.938893903907228e-18,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "WETMAX",
+      "patches": 128,
+      "errors": {
+        "amount": 6.938893903907228e-18,
+        "theoretical": 6.938893903907228e-18,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "PULSE",
+      "patches": 8,
+      "errors": {
+        "amount": 2.7755575615628914e-17,
+        "theoretical": 1.3877787807814457e-17,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "DARCY",
+      "patches": 1,
+      "errors": {
+        "amount": 2.220446049250313e-16,
+        "theoretical": 0.0,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "MAX",
+      "patches": 1,
+      "errors": {
+        "amount": 1.3877787807814457e-17,
+        "theoretical": 0.0,
+        "mean_age": 0.0
+      }
+    },
+    {
+      "case": "VARIABLE",
+      "reference_difference": 0.0
+    },
+    {
+      "case": "ALPHA0",
+      "patches": 1,
+      "errors": {
+        "amount": 5.551115123125783e-17,
+        "theoretical": 0.0,
+        "mean_age": 0.0
+      }
+    }
+  ]
+}

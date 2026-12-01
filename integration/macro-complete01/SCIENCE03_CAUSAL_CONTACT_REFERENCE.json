@@ -1,0 +1,245 @@
+{
+  "scope": "Continuous-time, Darcy-dominant, constant-conductivity manufactured point model underlying the earlier three-root limit. Explicit saturation event; no incoming forcing, no full Richards or original day66 run.",
+  "source_sha256": "efceca7b25ac964e554585be061c1c42ce9167e4b2df5b693e4147bf4f59061e",
+  "saturation_time_days": 0.026099388877706395,
+  "causal_end_state": {
+    "time": 0.1,
+    "matrix": 0.4,
+    "macro": 0.02999999999999997,
+    "cumulative_exchange": 0.009999000000000036
+  },
+  "causal_end_pressure_cm": 1.0,
+  "end_flux_cm_day": 0.0,
+  "original_one_step_endpoint_BE_residual_cm": 0.009999000000000036,
+  "meaning": "Integrated transfer is Ms-M0. After the finite saturation event the incompressible cell has zero further storage gain, so its pressure equals the wet-pore pressure and exchange stops. The physical end pressure is1cm, not the positive BE root0.0001cm. This event integrator has a different discrete residual and MUST NOT be accepted as a pass of the old one-step residual.",
+  "prior_step_roots": [
+    {
+      "sqrt_negative_head_interval": [
+        "883635766310469/576460752303423488",
+        "7069086130483755/4611686018427387904"
+      ],
+      "head_interval": [
+        "-49971978720197788421870318900025/21267647932558653966460912964485513216",
+        "-780812167503089781364898999961/332306998946228968225951765070086144"
+      ],
+      "head": -2.3496711474001614e-06,
+      "matrix": 0.39999999765032884,
+      "macro": 0.030000002349671148,
+      "nominal_exact_water_balance": "0",
+      "polynomial_residual_float": 1.0387752194896526e-22
+    },
+    {
+      "sqrt_negative_head_interval": [
+        "262551432220836615/4611686018427387904",
+        "131275716110418309/2305843009213693952"
+      ],
+      "head_interval": [
+        "-17233313640303141159160690962419481/5316911983139663491615228241121378304",
+        "-68933254561212563061334170524658225/21267647932558653966460912964485513216"
+      ],
+      "head": -0.003241226052820002,
+      "matrix": 0.3999967587739472,
+      "macro": 0.03000324122605282,
+      "nominal_exact_water_balance": "0",
+      "polynomial_residual_float": -5.948438392584933e-23
+    },
+    {
+      "head": 0.0001,
+      "head_exact": "1/10000",
+      "matrix": 0.4,
+      "macro": 0.03,
+      "nominal_exact_water_balance": "0"
+    }
+  ],
+  "trajectory_samples": [
+    {
+      "state": {
+        "time": 0.001,
+        "matrix": 0.39087582787192093,
+        "macro": 0.03912417212807906,
+        "cumulative_exchange": 0.0008748278719209468
+      },
+      "pressure": -9.124172128079088,
+      "event_info": {
+        "event": false,
+        "event_time": null,
+        "integrated_exchange": 0.0008748278719209468,
+        "iterations": 43
+      }
+    },
+    {
+      "state": {
+        "time": 0.005,
+        "matrix": 0.393798771128293,
+        "macro": 0.036201228871707014,
+        "cumulative_exchange": 0.0037977711282929927
+      },
+      "pressure": -6.201228871707043,
+      "event_info": {
+        "event": false,
+        "event_time": null,
+        "integrated_exchange": 0.0037977711282929927,
+        "iterations": 42
+      }
+    },
+    {
+      "state": {
+        "time": 0.01,
+        "matrix": 0.3963818046846925,
+        "macro": 0.03361819531530752,
+        "cumulative_exchange": 0.006380804684692487
+      },
+      "pressure": -3.6181953153075486,
+      "event_info": {
+        "event": false,
+        "event_time": null,
+        "integrated_exchange": 0.006380804684692487,
+        "iterations": 42
+      }
+    },
+    {
+      "state": {
+        "time": 0.02,
+        "matrix": 0.3991887667794205,
+        "macro": 0.030811233220579493,
+        "cumulative_exchange": 0.009187766779420514
+      },
+      "pressure": -0.8112332205795214,
+      "event_info": {
+        "event": false,
+        "event_time": null,
+        "integrated_exchange": 0.009187766779420514,
+        "iterations": 44
+      }
+    },
+    {
+      "state": {
+        "time": 0.025,
+        "matrix": 0.3998853114730818,
+        "macro": 0.030114688526918176,
+        "cumulative_exchange": 0.00988431147308183
+      },
+      "pressure": -0.11468852691820519,
+      "event_info": {
+        "event": false,
+        "event_time": null,
+        "integrated_exchange": 0.00988431147308183,
+        "iterations": 44
+      }
+    },
+    {
+      "state": {
+        "time": 0.03,
+        "matrix": 0.4,
+        "macro": 0.02999999999999997,
+        "cumulative_exchange": 0.009999000000000036
+      },
+      "pressure": 1.0,
+      "event_info": {
+        "event": true,
+        "event_time": 0.026099388877706395,
+        "integrated_exchange": 0.009999000000000036,
+        "iterations": 0
+      }
+    },
+    {
+      "state": {
+        "time": 0.05,
+        "matrix": 0.4,
+        "macro": 0.02999999999999997,
+        "cumulative_exchange": 0.009999000000000036
+      },
+      "pressure": 1.0,
+      "event_info": {
+        "event": true,
+        "event_time": 0.026099388877706395,
+        "integrated_exchange": 0.009999000000000036,
+        "iterations": 0
+      }
+    },
+    {
+      "state": {
+        "time": 0.1,
+        "matrix": 0.4,
+        "macro": 0.02999999999999997,
+        "cumulative_exchange": 0.009999000000000036
+      },
+      "pressure": 1.0,
+      "event_info": {
+        "event": true,
+        "event_time": 0.026099388877706395,
+        "integrated_exchange": 0.009999000000000036,
+        "iterations": 0
+      }
+    }
+  ],
+  "independent_explicit_Euler": [
+    {
+      "steps": 1024,
+      "event_time": 0.025991532265962305,
+      "matrix": 0.4,
+      "macro": 0.02999999999999997,
+      "max_mass_error": 0.0
+    },
+    {
+      "steps": 2048,
+      "event_time": 0.026045508221838338,
+      "matrix": 0.4,
+      "macro": 0.02999999999999997,
+      "max_mass_error": 0.0
+    },
+    {
+      "steps": 4096,
+      "event_time": 0.026072458610309778,
+      "matrix": 0.4,
+      "macro": 0.02999999999999997,
+      "max_mass_error": 0.0
+    },
+    {
+      "steps": 8192,
+      "event_time": 0.026085927821443443,
+      "matrix": 0.4,
+      "macro": 0.02999999999999997,
+      "max_mass_error": 0.0
+    },
+    {
+      "steps": 16384,
+      "event_time": 0.026092659610324323,
+      "matrix": 0.4,
+      "macro": 0.02999999999999997,
+      "max_mass_error": 0.0
+    }
+  ],
+  "event_time_errors": [
+    0.00010785661174408934,
+    5.388065586805699e-05,
+    2.6930267396616664e-05,
+    1.3461056262951965e-05,
+    6.729267382071802e-06
+  ],
+  "last_error_ratio": 2.0003747062889907,
+  "fixed_contact_history_bound": {
+    "assumed_contact_age_days": [
+      1,
+      1.1
+    ],
+    "initial_S0_upper": "1/10",
+    "theoretical_theta_upper": "11/250",
+    "theta_deficit_upper": "1/100",
+    "sorption_rate_upper_exact": "9/200",
+    "Darcy_rate_lower_exact": "183/2500",
+    "proof": "sqrt(x)<=4 for initial x<10, hence multiplier>=1-.067*4. Initial S0<.1; sqrt(age)<1.1 gives b<.044. (theta_deficit+b)/.1<.54<(3/4)^2. With age>=1, instantaneous sorption<.045 while Darcy>.0732 before saturation.",
+    "limitation": "Bound validates dominance for the declared history/point problem; this code does not integrate the moving-history component with the hydraulic reference."
+  },
+  "prototype_native_exact": true,
+  "native_scope": "S3C00001 hydraulic reference only, separate from S3H00001 history and production S5MAC006",
+  "state_perturbation_changes_continuation": true,
+  "work_limit_rejection": "Declared causal-reference work limit",
+  "retry_exact": true,
+  "limitations": [
+    "Explicit changed time integrator, not a new default",
+    "New moving-history component currently freezes supplied theta/Darcy per contact segment; general time-varying coupled flux/history integration still needs a defined common proposal",
+    "No causal branch-selection rule is yet qualified for the original112-head operator"
+  ],
+  "seconds": 0.02317669987678528
+}

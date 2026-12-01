@@ -1,7 +1,7 @@
 {
   "assignment": "SWAP5-MACRO-SCIENCE03",
   "source_baseline": "17479858fac8085550d90b711113e55726217ab3",
-  "code_checkpoint": "3df949d5e2226b535d238fba124df1b8682183ae",
+  "code_checkpoint": "f16598069e0e057bc97338a264d2cde179e63386",
   "scientific_route": "C: FULL_PRODUCTION_FORMULATION_NOT_YET_JUSTIFIED",
   "experimental_direction": "Conservative common-state contact/storage and physically defined contact history; bounded corrective research is justified by source/manual mismatches, but is not production adoption.",
   "original_day66_classification": {
@@ -42,6 +42,16 @@
       "topic": "Graph physical meaning",
       "evidence": "SCIENCE03_FORMULATION.json and SCIENCE03_BENCHMARKS.json",
       "result": "Same occupation fraction can have different final age/reference; mean-age square root differs from mean uptake. Weighted residual does not determine common physical/history state."
+    },
+    {
+      "topic": "Moving contact memory",
+      "evidence": "SCIENCE03_MOVING_CONTACT_QUALIFICATION.json and SCIENCE03_MOVING_CONTACT_O0_O2.json",
+      "result": "History-only nonlinear memory, spatial/time refinement, 32 distinct ages, exact own restart and refusal/retry; 24 independent Fortran controls O0/O2 exact. Not full coupled hydraulic qualification."
+    },
+    {
+      "topic": "Causal reduced time integration",
+      "evidence": "SCIENCE03_CAUSAL_CONTACT_REFERENCE.json and SCIENCE03_CAUSAL_CONTACT_O0_O2.json",
+      "result": "Reduced conservative evolution reaches saturation at 0.026099388877706395d; old one-step residual is 0.009999cm at causal endpoint. New coupled temporal residual required; cannot use this endpoint to bypass the existing residual guard."
     }
   ],
   "benchmark_coverage": [
@@ -92,12 +102,13 @@
     "No production admission based on a small benchmark or481day success alone"
   ],
   "next_required_work": [
-    "Derive and implement an explicitly owned wet-contact age, initial sorptivity and theoretical-reference model for variable alpha and moving partial walls; distinguish potential theoretical uptake from actual stock-limited exchange.",
-    "Define causal time/event selection for nonlinear contact limits with multiple implicit roots; test against an independent evolution reference, not an arbitrary Newton branch.",
+    "Define one common variable hydraulic flux/theta path and event integration contract shared by water balance and material-wall history; the current history component freezes supplied theta/Darcy per segment.",
+    "Compose and qualify that small closed coupled owner, including saturation events, stock limits, rollback and own native restart against independent references. Do not select an arbitrary endpoint root or accept the causal endpoint against the old backward-Euler residual.",
     "Qualify real soil constitutive functions, dynamic geometry and independently perched/attached contacts on bounded process benchmarks.",
-    "Only then integrate one chosen conservative operator into existing SWAP architecture and qualify full day66, rollback/native and representative full applications."
+    "Reconcile current canonical dependencies before production composition; only then qualify original day65/66 and subsequent owning application/admission gates."
   ],
   "canonical_admission": false,
   "migration_complete": false,
-  "retained_initial_controls": "First partial-wall weight pilot and nominal-vs-offset gate boundary failure are retained with source commits and raw observations."
+  "retained_initial_controls": "First partial-wall weight pilot and nominal-vs-offset gate boundary failure are retained with source commits and raw observations.",
+  "moving_memory_followup": "SCIENCE03_MEMORY_BATCH.json"
 }
