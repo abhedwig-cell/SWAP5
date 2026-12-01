@@ -51,3 +51,5 @@ def apply_build(output, project, patched):
         raise ValueError('Foreign original root reference native namespace')
     native.write_text(text.replace("'S5WAT007'","'"+MAGIC.decode()+"'"),encoding='cp1252')
     return patched
+
+# NEVER MERGE actual source identity negative
