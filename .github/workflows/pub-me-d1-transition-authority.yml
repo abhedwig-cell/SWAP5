@@ -27,6 +27,12 @@ jobs:
       - name: Checkout candidate
         uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
           fetch-depth: 0
       - name: Select actual publication dependency changes
         id: publication_scope

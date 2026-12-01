@@ -60,6 +60,11 @@ def validate(bundle, project, identity):
                           active_ria is not None and not active_ria['heat']):
         form='water'
     source = (Path(bundle)/'headcalc.f90').read_bytes().replace(b'\r\n', b'\n')
+    if b'ria12_mean_chain' in source:
+        from ria12_active_mean_limits import selected as mean_limits_selected,inverse_headcalc
+        if mean_limits_selected(project) is None:
+            raise ValueError('Foreign active RIA zero-conductivity Jacobian')
+        source=inverse_headcalc(source.decode('cp1252')).encode('cp1252')
     from implicit_closed_desaturation import restore as restore_desaturation
     source=restore_desaturation(source.decode('cp1252')).encode('cp1252')
     from ria12_event_closure import head_parent as ria12_event_head_parent

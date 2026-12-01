@@ -1,0 +1,73 @@
+# Original hydraulic remainder: dry mean limits and coefficient dispatch
+
+This is a work in progress, based on actual canonical
+`49ce65ebbba6791eb1a9790295ea7ae28d507e4a`. Its first exact admission source is
+`5a139aea8d4ec3ead69edf22b14dd936aa47fcff`. The existing 1,644 bounded contexts
+are admitted at that canonical postimage. Historical completion remains PARTIAL,
+scientific equivalence NOT_QUALIFIED, global counts UNKNOWN and fixed RC3 unchanged.
+
+## Original zero-conductivity mean interface
+
+The accepted signed RIA component contains sixteen actual HeatOn=true,
+VaporCond=false queries with exactly zero conductivity on the original dry branch.
+The existing original geometric and harmonic mean interfaces are therefore
+examined before selecting a large campaign of additional physical compositions.
+
+The real original mixed SDK hcomean object and complete, byte-exact internal
+dkmean procedure are exercised independently. At each optimization, 48 positive
+operator queries return finite results; five zero-conductivity cases refuse with
+SIGFPE. These are controlled production-interface observations, not newly found
+historical project files or a claim that a complete model period has failed.
+All original positive controls and failures retain their roles and raw bytes.
+
+For geometric means and positive layer thicknesses, a zero constituent gives
+zero mean. For harmonic means the same value follows from the continuous limit.
+The original active RIA dry plateau also has zero head derivative. Its composite
+head derivative is zero, even where an isolated geometric partial with respect to
+conductivity is infinite. At a zero main conductivity and positive neighbour,
+the harmonic conductivity partial is 2 (unweighted) or 1/a (weighted). With a
+zero neighbour the corresponding coordinate partial is zero. No finite
+geometric conductivity partial is invented for a nonzero main tangent at zero.
+
+The proposed active-only correction selects original means3..6. It supplies
+these exact zero limits and evaluates the composite Jacobian term before an
+undefined bare partial can be multiplied by zero. Every positive-conductivity
+expression, original internal dkmean body and multiplication order remains
+literal. Mean1/2, inactive RIA and other hydraulic owners retain their existing
+emitted providers. Actual pressure, conductivity, dates, counters and tolerances
+are never clipped, floored or normalized. No physical state field or native codec
+is added. The existing active codec already binds the original mean selector.
+
+The source renderer has a complete inverse for all eight Jacobian sites and the
+inserted procedure. The existing ordinary HeadCalc authority is checked after
+that exact inverse; its authority hash table is unchanged. Current bundle
+validation separately requires the complete actual corrected provider and caller.
+
+Implementation is proposed. Required next checks are genuine committed-source
+O0/O2 normal and dry production-interface controls, source preservation for
+unaffected owners, selected water/heat/Snow native/cold/rollback/transaction
+compositions, strict budgets and actual admission. A full input cross product is
+not selected merely because the source accepts additional valid mean values.
+
+## Original external coefficient tables
+
+The earlier source discriminator is now executed against the complete original
+module. Each optimization retains 48 actual original derivative/finite-difference
+mismatches, including 24 unchanged-derivative pairs despite changed conductivity
+slopes. An exactly invertible derivative proposal passes 48 component comparisons
+per optimization, with maximum absolute error approximately 5.53e-12. Original
+water content, capacity, conductivity and neighbour values remain exact.
+
+These are explicitly controlled interface arrays. They are not historical input
+files. External coefficient reader/native composition still lacks a trusted
+immutable input source; SWSOPHY=-1 is not activated by this work. Explicit mean7
+likewise retains its original missing Szymkiewicz-table data requirement.
+Tillage/reconsolidation inputs and remaining original reader reachability stay open.
+
+## CI transport preservation
+
+Nine proposed workflow checkout changes retain fetch-depth0, test commands,
+authority refs, event filters and scientific criteria. An exact whole-workflow
+inverse removes only filtered/sparse checkout options. The original complete
+histories remain available; large proof archives are read from their actual Git
+objects. These changes still require their real PR and canonical checks.

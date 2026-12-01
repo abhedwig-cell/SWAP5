@@ -35,6 +35,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
           fetch-depth: 0
       - run: sudo apt-get update && sudo apt-get install -y gfortran
       - run: |

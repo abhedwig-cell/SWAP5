@@ -966,6 +966,8 @@ end module plant_interface""")
     patched=plate_terminal_build(output,project,patched)
     from implicit_hydraulic_state import apply_build as implicit_hydraulic_build
     patched=implicit_hydraulic_build(output,project,patched)
+    from ria12_active_mean_limits import apply_build as active_ria_mean_limits_build
+    patched=active_ria_mean_limits_build(output,donor_build,project,patched)
     if source_only:
         # Actual production emitters, stopped before the first compiler call.
         # This is evidence eligibility, never a compiled/model PASS or BUILD.
