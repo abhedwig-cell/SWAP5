@@ -61,7 +61,7 @@ def parent_admission(current):
   controls=json.loads(prior.get('TILLAGE_WORKSPACE34_FOUR_CURRENT_NEGATIVES_INDEPENDENT_GIT_CUSTODY_V1.json'))
   assert controls['status']=='FOUR_GENUINE_CURRENT_COMMITTED_PUSHED_NEGATIVES_EXACT_DELTAS_SAME_OWNER_BODY_AND_EXPECTED_PUBLIC_REFUSALS_PASS'
   assert controls['actual_candidate']==C and {v['role'] for v in controls['controls']}=={'SOURCE','RAW','INHERITED','PUBLICATION'}
-  owner='tests/nomacro_drainage/optional_selector33_verify.py';normalize=lambda b:re.sub(br"(?m)^SEALED='[0-9a-f]{40}'$",b"SEALED='ACTUAL_ANCHOR'",b)
+  owner='tests/nomacro_drainage/tillage_workspace34_verify.py';normalize=lambda b:re.sub(br"(?m)^SEALED='[0-9a-f]{40}'$",b"SEALED='ACTUAL_ANCHOR'",b)
   for item in controls['controls']:
    head,anchor=item['actual_head'],item['actual_anchor'];assert git('show','-s','--format=%P',head).decode().split()==[anchor]
    assert git('show','-s','--format=%P',anchor).decode().split()==[C] and SHA(git('cat-file','commit',head))==item['actual_HEAD_commit_SHA256']
