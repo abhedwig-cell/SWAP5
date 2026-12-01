@@ -32,6 +32,8 @@ class Model:
         self.initial_matrix=depth*soil.evaluate(old_head)[0]
         self.sorption,self.initial_age=sorption,initial_age
         if sorption is not None:
+            if not all(math.isfinite(x) for x in asdict(sorption).values()):
+                raise ValueError('Native sorption nonfinite parameters')
             if not (sorption.theta_s==soil.theta_s and sorption.theta_r==soil.theta_r and sorption.depth==depth
                     and 0<=sorption.alpha<=1 and sorption.smax>=0 and sorption.wall_to_matrix>0
                     and math.isfinite(initial_age) and initial_age>0):
@@ -87,15 +89,19 @@ class Model:
             amount+=c.speed*self.wall.age_integral(c,end,theta,level,level,head_override=head,darcy_override=effective)
         return amount
 
+    def equations(self,old,end):
+        dt=end-old.time
+        memory=None if self.sorption is None else dict(parameters=asdict(self.sorption),end=end,
+            initial_age=self.initial_age,initial_s0=self.initial_s0,initial_level=self.old_level,
+            cohorts=[(c.begin,c.end,c.speed,c.initial_sorptivity) for c in old.cohorts])
+        return Equations(self.coefficients,old.matrix,old.level,dt,self.soil.parallel,
+                           self.area,self.inflow,self.vertical,self.boundary_head,self.geometry,self.depth,memory)
+
     def advance(self,old,end,policy=Policy()):
         self.validate(old);dt=end-old.time
         if not math.isfinite(dt) or dt<=0 or type(policy.max_evaluations) is not int or policy.max_evaluations<1:
             raise ValueError('Native head step/work bounds')
-        memory=None if self.sorption is None else dict(parameters=asdict(self.sorption),end=end,
-            initial_age=self.initial_age,initial_s0=self.initial_s0,initial_level=self.old_level,
-            cohorts=[(c.begin,c.end,c.speed,c.initial_sorptivity) for c in old.cohorts])
-        equation=Equations(self.coefficients,old.matrix,old.level,dt,self.soil.parallel,
-                           self.area,self.inflow,self.vertical,self.boundary_head,self.geometry,self.depth,memory)
+        equation=self.equations(old,end)
         certificate=equation.certify(old.head,budget=min(256,policy.max_evaluations))
         work=certificate['boxes_used']
         if certificate['status']!='EXACTLY_ONE_ROOT':

@@ -52,7 +52,7 @@ def run(opt,sorption=False):
             (RAW/f'{route}-layer{layer}-dt{dt}.bin').write_bytes(model.native(state))
             rows.append(dict(layer=layer,dt=dt,state=asdict(state),boxes_used=audit['boxes_used'],
                              matrix_residual=info['matrix_residual'],macro_residual=info['macro_residual']))
-        equation=Equations(coefficients,old.matrix,old.level,.01,soil.parallel)
+        equation=model.equations(old,.01)
         unknown=equation.certify(old.head,budget=1)
         assert unknown['status']=='UNKNOWN' and unknown['unresolved']
         (RAW/f'{route}-layer{layer}-budget-UNKNOWN.json').write_text(json.dumps(unknown,indent=2))
