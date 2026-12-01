@@ -21,7 +21,7 @@ class I:
     def __add__(self,other):
         b=interval(other);return I.out(self.lo+b.lo,self.hi+b.hi)
     __radd__=__add__
-    def __neg__(self):return I(-self.hi,-self.lo)
+    def __neg__(self):return I(self.hi.copy_negate(),self.lo.copy_negate())
     def __sub__(self,other):return self+-interval(other)
     def __rsub__(self,other):return interval(other)+-self
     def __mul__(self,other):
@@ -99,18 +99,18 @@ class Equations:
         else:
             se=((1+(-alpha*h)**n)**(-m))/senpr
             term1=(1-(se*senpr)**c[31])**m
-            term2=(1-senpr**c[31])**m
+            term2=(1-V(senpr)**c[31])**m
             conductivity=(ks*(se**lam)*((1-term1)/(1-term2))**2).cap(ks)
         return theta,conductivity
 
     def evaluate(self,box,region,derivative=False):
         h=V(box,1 if derivative else 0)
         theta,k=self.curves(h,region)
-        deficit=(self.c[1]-theta)/(self.c[1]-self.c[0])
+        deficit=(self.c[1]-theta)/self.c[24]
         if deficit.v.lo<0:
             if derivative:raise ValueError('Derivative unresolved at saturation')
             deficit=V(I(0,max(D(0),deficit.v.hi)))
-        factor=1-(1-self.parallel)*(deficit**D('.5'))
+        factor=1-(V(1)-self.parallel)*(deficit**D('.5'))
         level=self.old_level+(self.old_matrix-self.depth*theta+self.dt*(self.inflow+self.vertical*(self.boundary_head-h)))/self.area
         if level.v.hi<0:return None,level.v
         physical=level
