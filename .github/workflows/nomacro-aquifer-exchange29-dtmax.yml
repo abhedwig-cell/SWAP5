@@ -57,14 +57,14 @@ jobs:
       - name: Explicit configured-DTMAX initial daily trials with all original acceptance criteria
         run: |
           proof="$RUNNER_TEMP/exchange29-dtmax"
-          python3 -B tests/nomacro_drainage/aquifer_exchange29_dtmax_portable.py --optimization ${{ matrix.optimization }} --inputs "$proof/inputs" --reference-work "$RUNNER_TEMP/provider" --oracle "$RUNNER_TEMP/proof/reader" --build-root "$proof/compiled" --output "$proof/runtime" --water-polish-policy ria12-aquifer-complete-terminal-configured-dtmax-trial-v2
+          python3 -B tests/nomacro_drainage/aquifer_exchange29_portable.py --optimization ${{ matrix.optimization }} --inputs "$proof/inputs" --reference-work "$RUNNER_TEMP/provider" --oracle "$RUNNER_TEMP/proof/reader" --build-root "$proof/compiled" --output "$proof/runtime" --water-polish-policy ria12-aquifer-complete-terminal-configured-dtmax-trial-v2
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: aquifer-exchange29-dtmax-${{ matrix.optimization }}
           path: |
-            ${{ runner.temp }}/exchange29
-            !${{ runner.temp }}/exchange29/compiled/**/*.o
-            !${{ runner.temp }}/exchange29/compiled/**/*.mod
+            ${{ runner.temp }}/exchange29-dtmax
+            !${{ runner.temp }}/exchange29-dtmax/compiled/**/*.o
+            !${{ runner.temp }}/exchange29-dtmax/compiled/**/*.mod
           if-no-files-found: error
           retention-days: 14

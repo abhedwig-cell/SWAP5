@@ -170,3 +170,19 @@ status text; existing35-day evidence format stays unchanged. No completed
 qualified prefix is rerun. Actual original executable, BUILD and checkpoint
 binding remain authoritative at their actual paths. Independently validate the
 new5-prefix reader branch and the retained35-prefix archive branch.
+
+
+V2 Windows O0 soil-transfer completes the genuine original1096-day period:
+1091new primary days from its actual day5 checkpoint, primary225.483seconds,
+five exact cold/native/output windows, independent Decimal80 complete ledgers
+PASS. No accepted prefix repeated; actual producerfed6596 and observer4a5b467
+remain distinct, original BUILD/native identities unchanged.
+
+First V2 Ubuntu run46717381804 fails before any model or Fortran compiler call:
+both actual source inverses pass, then the workflow names a nonexistent test
+controller and uploads a different root. Both original terminal API/log streams
+and the zero-artifact API response are preserved; the original capsule outputs
+were not downloadable and are not claimed as archived evidence. Repair exactly
+the controller pathname and three upload root strings. Seven referenced Python
+entrypoints and the capture/upload roots are independently checked before the
+repaired source-selected execution. No physical/numerical criterion changes.
