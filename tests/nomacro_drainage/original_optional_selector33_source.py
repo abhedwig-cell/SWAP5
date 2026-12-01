@@ -56,7 +56,10 @@ def main():
                 else:
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_bytes(body if relative.as_posix() == 'swap.swp' else path.read_bytes())
-            project = frontend.load(inputs, original_output=True)
+            # Named original decks use their admitted compatibility output;
+            # the accepted hourly deck explicitly owns original-output state.
+            original_output = label == 'original-hourly'
+            project = frontend.load(inputs, original_output=original_output)
             build = root / 'source'; build.mkdir()
             def no_compiler(command, *args, **kwargs):
                 assert Path(command[0]).name.lower() in ['git', 'git.exe'], command[0]
@@ -70,7 +73,7 @@ def main():
             assert result['compiler_executions'] == result['model_executions'] == 0
             assert not list(build.glob('*.o'))
             (root / 'RESULT.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf8')
-            generated[name] = (result, build, frontend.inspect(inputs, original_output=True), project.case)
+            generated[name] = (result, build, frontend.inspect(inputs, original_output=original_output), project.case)
         for before_name, after_name in pairs:
             before, after = generated[before_name], generated[after_name]
             assert before[2]['selectors'] == after[2]['selectors']
