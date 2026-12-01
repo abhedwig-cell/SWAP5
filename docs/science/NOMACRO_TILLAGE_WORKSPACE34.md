@@ -53,3 +53,5 @@ NAMED_RELEASE_READINESS=QUALIFIED_TECHNICAL_ONLY_FIXED_RC3
 NOMACRO_FUNCTIONAL_COMPLETENESS=PARTIAL_DENOMINATOR_UNKNOWN
 
 NOMACRO_SCIENTIFIC_EQUIVALENCE=NOT_QUALIFIED
+
+Actual Ubuntu run46758240084 on ffd389ffa2efb4f08d76e6475e21597c027aeb58 completes O0/O2 successfully. Its two original artifacts are preserved against their official SHA256 digests. Independent read-only audit verifies all original controller-capsule inventory/Git blobs, actual producer application source,61original SDK objects, compiler identity, original physical source/four codecs, all native layouts and all corruption roles. Windows/Ubuntu generated modules and all defined-state native bytes are exact:24fresh cold contexts and192corruption refusals in total,0physical model days. Current public and canonical admission remain pending. The initial reader's overly broad controller-capsule expectation and the local accepted-metadata Git text conversion are preserved separately; accepted original bytes and source identities are unchanged.
