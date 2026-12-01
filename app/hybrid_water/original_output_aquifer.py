@@ -125,7 +125,8 @@ def render_macro(source,project):
     result=prefix+source+suffix
     from ria12_active_state import selected as active_selected,render_macro as active_macro
     active=active_selected(project)
-    if active is not None and active['kind']=='cde_aquifer':result=active_macro(result,project)
+    # The implicit state owner appends this same tail later in its build route.
+    if active is not None and active['kind']=='cde_aquifer' and not active['implicit']:result=active_macro(result,project)
     return result
 
 

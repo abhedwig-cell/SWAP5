@@ -39183,7 +39183,7 @@
     "migrated_admission_mapping": "STILL_OPEN"
   },
   "ria_aquifer27": {
-    "status": "FIRST_TWO_DAY_O0_O2_COLD_PASS_NATIVE_FOREIGN_DECSAT_ACCEPTANCE_FOUND_INPUT_BINDING_IMPLEMENTED_NOT_QUALIFIED",
+    "status": "COMPLETE_COMPOSED_NATIVE_OWNER_AND_ORIGINAL_READER_INPUT_BINDING_IMPLEMENTED_FIRST_EXPLICIT_O0_O2_CONTROLS_PASS_MATRIX_QUALIFICATION_PENDING",
     "parent_canonical": "306589fea3353cde0fe61d04d018d3bf93cef759",
     "parent_admission_source": "5c36dcb34d33e99c6f99b24cef0e132084649b4c",
     "scope": "Compose original active RIA and existing corrected aquifer CDE native/ledger owners; daily no-Snow drainage1 only. Preserve every old zero-aquifer path.",
@@ -39193,12 +39193,17 @@
     "new_full_periods_selected": false,
     "canonical_admission": false,
     "RC3_changed": false,
-    "source_edits": "RIA_AQUIFER27_PHYSICAL_SOURCE_EDITS_V1.json",
+    "source_edits": "RIA_AQUIFER27_PHYSICAL_SOURCE_EDITS_V2.json",
     "original_AQ_RIA_Fortran_providers_changed": false,
     "first_actual_binary_producer": "dd4bc1714992f91225edf9b3fa97c766c3ef31c5",
     "first_two_day_O0_O2_cold_pass": true,
     "initial_foreign_DECSAT_native_acceptances": 2,
     "initial_foreign_DECSAT_observation": "ria-aquifer27-actual-immutable-input-discriminator-v1/RESULT.json",
-    "native_input_binding": "Original reader capture of five real64 input values before any native hydration; explicit paired S5AQIN01 binding only for new active RIA aquifer domain."
+    "native_input_binding": "Original reader capture of five real64 input values before any native hydration; explicit paired S5AQIN01 binding only for new active RIA aquifer domain.",
+    "first_complete_explicit_binary_source": "86bdc62ef60f173160de1e63e847373c38d744e2",
+    "first_complete_explicit_native_input_refusals": 10,
+    "first_complete_explicit_RIA_native_refusals": 60,
+    "first_complete_explicit_physical_ledger_and_original_native_prefix_unchanged": true,
+    "implicit_native_tail_ownership": "single existing implicit owner; full matrix source check pending"
   }
 }
