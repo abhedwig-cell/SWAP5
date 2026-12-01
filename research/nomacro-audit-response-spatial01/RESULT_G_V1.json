@@ -1,0 +1,423 @@
+{
+  "audit": "60527ce30ef106ba37dda708d5c56769e49ed6e7",
+  "scope": "CORRECTED_PHYSICAL_REFERENCE_NOT_ORIGINAL_NOT_ADMISSION",
+  "cases": [
+    {
+      "label": "grass-g1-O0",
+      "actual_status": "EXECUTED_370_CORRECTED_REFERENCE_DAYS",
+      "actual_producer_source": "24b766238125e0150f2c1a61ea9afc6a47eb2bcc",
+      "actual_primary_journal_sha256": "ec3640e066d8397ecb6d6030539aaeee2ff2b42bfe3c30c3d3eea8732edf6297",
+      "actual_continuation_sha256": "5d0415ea91db74ea53f55a9fa6ce058f3d6b9613fc1b6eecf5da24ada121ee4a",
+      "advancing_days_recorded": 370,
+      "original_result_status": "FAILED_OR_CENSORED_NOT_PROMOTED",
+      "initial_inventory": {
+        "initial_stores": [
+          "217.01743631333005",
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.0"
+        ],
+        "initial_total_water": "217.01743631333005",
+        "initial_solute": "0",
+        "inactive_chemical_zero_by_configuration": true,
+        "max_daily_water_residual": "4.2656E-14",
+        "max_daily_solute_residual": "0"
+      },
+      "derived_400_day_combination_sha256": "094b3a0ebfb598f67f58c6e5aec84a5cf104a3556a5c45f138c0d6eab1815ffd",
+      "accepted_day400_package_sha256": "4a37ab70251dc88b109a09e5369fd933d999795684811b238e8fd336cd513360",
+      "day31_cold_prefix_consistent": true
+    },
+    {
+      "label": "grass-g2-O0",
+      "actual_status": "EXECUTED_370_CORRECTED_REFERENCE_DAYS",
+      "actual_producer_source": "814cd0a1411fe803e672233a8e97b01da8e9b055",
+      "actual_primary_journal_sha256": "434e212e373f41279af5f4696cdac950c80eed8db92193b4bdd5ef7873a9a750",
+      "actual_continuation_sha256": "bcdc6fafdf09933c60e158c12a53de02d33b2e60432916e8055f85e8208729b0",
+      "advancing_days_recorded": 370,
+      "original_result_status": "CORRECTED_REFERENCE_31_DAYS_AND_FRESH_DAY31_EXACT",
+      "initial_inventory": {
+        "initial_stores": [
+          "217.016433818079",
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.0"
+        ],
+        "initial_total_water": "217.016433818079",
+        "initial_solute": "0",
+        "inactive_chemical_zero_by_configuration": true,
+        "max_daily_water_residual": "6.6938E-14",
+        "max_daily_solute_residual": "0"
+      },
+      "derived_400_day_combination_sha256": "569fef804e52f2618a8975189d1c590551cd82c0f584161b1f2cd4f048fdc0a6",
+      "accepted_day400_package_sha256": "2a6da2a227949734c6bc8e069e5303aca441f9fe1afadee15d660d79aa5f3c16",
+      "day31_cold_prefix_consistent": true
+    },
+    {
+      "label": "grass-g4-O0",
+      "actual_status": "EXECUTED_370_CORRECTED_REFERENCE_DAYS",
+      "actual_producer_source": "814cd0a1411fe803e672233a8e97b01da8e9b055",
+      "actual_primary_journal_sha256": "390b9494f133138341bf64b5e294e546e8cdbada472657cc7e7f39c7b6a4adaa",
+      "actual_continuation_sha256": "454c8a855c641f7dc4f52acfd75327ebb47626d1cd1d238f8651b1a6434cbb58",
+      "advancing_days_recorded": 370,
+      "original_result_status": "CORRECTED_REFERENCE_31_DAYS_AND_FRESH_DAY31_EXACT",
+      "initial_inventory": {
+        "initial_stores": [
+          "217.01632317952044",
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.0"
+        ],
+        "initial_total_water": "217.01632317952044",
+        "initial_solute": "0",
+        "inactive_chemical_zero_by_configuration": true,
+        "max_daily_water_residual": "6.216E-14",
+        "max_daily_solute_residual": "0"
+      },
+      "derived_400_day_combination_sha256": "66dc4bba48e52bc7361722d572350744000bfc0a837467357f7c9fb736ef0fdf",
+      "accepted_day400_package_sha256": "b821f619c1b19aa7211478a48604027752437cb52e52b5eb51c595d303d8e65b",
+      "day31_cold_prefix_consistent": true
+    },
+    {
+      "label": "grass-g1-O2",
+      "actual_status": "EXECUTED_370_CORRECTED_REFERENCE_DAYS",
+      "actual_producer_source": "814cd0a1411fe803e672233a8e97b01da8e9b055",
+      "actual_primary_journal_sha256": "ec3640e066d8397ecb6d6030539aaeee2ff2b42bfe3c30c3d3eea8732edf6297",
+      "actual_continuation_sha256": "5d0415ea91db74ea53f55a9fa6ce058f3d6b9613fc1b6eecf5da24ada121ee4a",
+      "advancing_days_recorded": 370,
+      "original_result_status": "CORRECTED_REFERENCE_31_DAYS_AND_FRESH_DAY31_EXACT",
+      "initial_inventory": {
+        "initial_stores": [
+          "217.01743631333005",
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.0"
+        ],
+        "initial_total_water": "217.01743631333005",
+        "initial_solute": "0",
+        "inactive_chemical_zero_by_configuration": true,
+        "max_daily_water_residual": "4.2656E-14",
+        "max_daily_solute_residual": "0"
+      },
+      "derived_400_day_combination_sha256": "094b3a0ebfb598f67f58c6e5aec84a5cf104a3556a5c45f138c0d6eab1815ffd",
+      "accepted_day400_package_sha256": "4dc4ccde3496de8b49532aa52915ae03a9996b746f3509c1b8df6367bd6f34a1",
+      "day31_cold_prefix_consistent": true
+    },
+    {
+      "label": "grass-g2-O2",
+      "actual_status": "EXECUTED_370_CORRECTED_REFERENCE_DAYS",
+      "actual_producer_source": "814cd0a1411fe803e672233a8e97b01da8e9b055",
+      "actual_primary_journal_sha256": "434e212e373f41279af5f4696cdac950c80eed8db92193b4bdd5ef7873a9a750",
+      "actual_continuation_sha256": "bcdc6fafdf09933c60e158c12a53de02d33b2e60432916e8055f85e8208729b0",
+      "advancing_days_recorded": 370,
+      "original_result_status": "CORRECTED_REFERENCE_31_DAYS_AND_FRESH_DAY31_EXACT",
+      "initial_inventory": {
+        "initial_stores": [
+          "217.016433818079",
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.0"
+        ],
+        "initial_total_water": "217.016433818079",
+        "initial_solute": "0",
+        "inactive_chemical_zero_by_configuration": true,
+        "max_daily_water_residual": "6.6938E-14",
+        "max_daily_solute_residual": "0"
+      },
+      "derived_400_day_combination_sha256": "569fef804e52f2618a8975189d1c590551cd82c0f584161b1f2cd4f048fdc0a6",
+      "accepted_day400_package_sha256": "928fd940899779b463a708140d60e29ee3c1b3c82b64c829a9df4d1a91319ff6",
+      "day31_cold_prefix_consistent": true
+    },
+    {
+      "label": "grass-g4-O2",
+      "actual_status": "EXECUTED_370_CORRECTED_REFERENCE_DAYS",
+      "actual_producer_source": "814cd0a1411fe803e672233a8e97b01da8e9b055",
+      "actual_primary_journal_sha256": "390b9494f133138341bf64b5e294e546e8cdbada472657cc7e7f39c7b6a4adaa",
+      "actual_continuation_sha256": "454c8a855c641f7dc4f52acfd75327ebb47626d1cd1d238f8651b1a6434cbb58",
+      "advancing_days_recorded": 370,
+      "original_result_status": "CORRECTED_REFERENCE_31_DAYS_AND_FRESH_DAY31_EXACT",
+      "initial_inventory": {
+        "initial_stores": [
+          "217.01632317952044",
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.0"
+        ],
+        "initial_total_water": "217.01632317952044",
+        "initial_solute": "0",
+        "inactive_chemical_zero_by_configuration": true,
+        "max_daily_water_residual": "6.216E-14",
+        "max_daily_solute_residual": "0"
+      },
+      "derived_400_day_combination_sha256": "66dc4bba48e52bc7361722d572350744000bfc0a837467357f7c9fb736ef0fdf",
+      "accepted_day400_package_sha256": "df3812d63613b7897922b60d066e1ee22478a0f125a1df93d15e8538d55ec984",
+      "day31_cold_prefix_consistent": true
+    }
+  ],
+  "profiles": {
+    "O0": {
+      "status": "ALL_THREE_CORRECTED_REFERENCE_400_DAY_RECORDS_AVAILABLE",
+      "spatial_norms": {
+        "GWL": {
+          "coarse_medium_max": "8.1126077E-7",
+          "medium_fine_max": "8.1125846E-7",
+          "ratio": "0.99999715258017468291977190022389471636844956770188702702831298005448975426236868",
+          "original_audit_diagnostic_contraction_screen_only": false
+        },
+        "storage_delta": {
+          "coarse_medium_max": "0.06005428549335",
+          "medium_fine_max": "0.04492311889407",
+          "ratio": "0.74804185121883563681071947787625055547246609392916513051560572006020749407467981",
+          "original_audit_diagnostic_contraction_screen_only": true
+        },
+        "solute_stock_delta": {
+          "coarse_medium_max": "0",
+          "medium_fine_max": "0",
+          "ratio": null,
+          "original_audit_diagnostic_contraction_screen_only": true
+        },
+        "ET": {
+          "coarse_medium_max": "0.0650516392704802745071",
+          "medium_fine_max": "0.048847811848417542537",
+          "ratio": "0.75090823838138307460570857866449982215084102325110349468534794433872699310442326",
+          "original_audit_diagnostic_contraction_screen_only": true
+        },
+        "drainage": {
+          "coarse_medium_max": "1.1955924957E-9",
+          "medium_fine_max": "2.17330514E-12",
+          "ratio": "0.0018177641193102045329272971280661075163019693750993489110438550906672439730670350",
+          "original_audit_diagnostic_contraction_screen_only": true
+        },
+        "bottom": {
+          "coarse_medium_max": "0.04062127294989964532795",
+          "medium_fine_max": "0.04782189472782240106386",
+          "ratio": "1.1772623370716043707737533472346869578322588431842254346467609977059383218447247",
+          "original_audit_diagnostic_contraction_screen_only": false
+        },
+        "solute_drainage": {
+          "coarse_medium_max": "0",
+          "medium_fine_max": "0",
+          "ratio": null,
+          "original_audit_diagnostic_contraction_screen_only": true
+        },
+        "solute_bottom": {
+          "coarse_medium_max": "0",
+          "medium_fine_max": "0",
+          "ratio": null,
+          "original_audit_diagnostic_contraction_screen_only": true
+        }
+      },
+      "day31_corrected_ET_medium_fine": "0.00002698570443833710",
+      "day31_original_ET_medium_fine": "0.00009877688052160090"
+    },
+    "O2": {
+      "status": "ALL_THREE_CORRECTED_REFERENCE_400_DAY_RECORDS_AVAILABLE",
+      "spatial_norms": {
+        "GWL": {
+          "coarse_medium_max": "8.1126077E-7",
+          "medium_fine_max": "8.1125846E-7",
+          "ratio": "0.99999715258017468291977190022389471636844956770188702702831298005448975426236868",
+          "original_audit_diagnostic_contraction_screen_only": false
+        },
+        "storage_delta": {
+          "coarse_medium_max": "0.06005428549335",
+          "medium_fine_max": "0.04492311889407",
+          "ratio": "0.74804185121883563681071947787625055547246609392916513051560572006020749407467981",
+          "original_audit_diagnostic_contraction_screen_only": true
+        },
+        "solute_stock_delta": {
+          "coarse_medium_max": "0",
+          "medium_fine_max": "0",
+          "ratio": null,
+          "original_audit_diagnostic_contraction_screen_only": true
+        },
+        "ET": {
+          "coarse_medium_max": "0.0650516392704802745071",
+          "medium_fine_max": "0.048847811848417542537",
+          "ratio": "0.75090823838138307460570857866449982215084102325110349468534794433872699310442326",
+          "original_audit_diagnostic_contraction_screen_only": true
+        },
+        "drainage": {
+          "coarse_medium_max": "1.1955924957E-9",
+          "medium_fine_max": "2.17330514E-12",
+          "ratio": "0.0018177641193102045329272971280661075163019693750993489110438550906672439730670350",
+          "original_audit_diagnostic_contraction_screen_only": true
+        },
+        "bottom": {
+          "coarse_medium_max": "0.04062127294989964532795",
+          "medium_fine_max": "0.04782189472782240106386",
+          "ratio": "1.1772623370716043707737533472346869578322588431842254346467609977059383218447247",
+          "original_audit_diagnostic_contraction_screen_only": false
+        },
+        "solute_drainage": {
+          "coarse_medium_max": "0",
+          "medium_fine_max": "0",
+          "ratio": null,
+          "original_audit_diagnostic_contraction_screen_only": true
+        },
+        "solute_bottom": {
+          "coarse_medium_max": "0",
+          "medium_fine_max": "0",
+          "ratio": null,
+          "original_audit_diagnostic_contraction_screen_only": true
+        }
+      },
+      "day31_corrected_ET_medium_fine": "0.00002698570443833710",
+      "day31_original_ET_medium_fine": "0.00009877688052160090"
+    }
+  },
+  "cold_contracts": [
+    {
+      "label": "grass-g1-O0",
+      "all_physical_day31_values_exact": true,
+      "original_process_revision": 31,
+      "fresh_process_revision": 1,
+      "existing_source_contract_offset": 30,
+      "first_controller_failure_retained": true
+    },
+    {
+      "label": "grass-g2-O0",
+      "all_physical_day31_values_exact": true,
+      "original_process_revision": 31,
+      "fresh_process_revision": 1,
+      "existing_source_contract_offset": 30,
+      "first_controller_failure_retained": false
+    },
+    {
+      "label": "grass-g4-O0",
+      "all_physical_day31_values_exact": true,
+      "original_process_revision": 31,
+      "fresh_process_revision": 1,
+      "existing_source_contract_offset": 30,
+      "first_controller_failure_retained": false
+    },
+    {
+      "label": "grass-g1-O2",
+      "all_physical_day31_values_exact": true,
+      "original_process_revision": 31,
+      "fresh_process_revision": 1,
+      "existing_source_contract_offset": 30,
+      "first_controller_failure_retained": false
+    },
+    {
+      "label": "grass-g2-O2",
+      "all_physical_day31_values_exact": true,
+      "original_process_revision": 31,
+      "fresh_process_revision": 1,
+      "existing_source_contract_offset": 30,
+      "first_controller_failure_retained": false
+    },
+    {
+      "label": "grass-g4-O2",
+      "all_physical_day31_values_exact": true,
+      "original_process_revision": 31,
+      "fresh_process_revision": 1,
+      "existing_source_contract_offset": 30,
+      "first_controller_failure_retained": false
+    }
+  ],
+  "literal_original_O2_spatial_norms": {
+    "GWL": {
+      "coarse_medium_max": "8.1071081E-7",
+      "medium_fine_max": "8.1070843E-7",
+      "ratio": "0.99999706430459463097574830660022900151041528606236297749625418217872289133532091",
+      "original_audit_diagnostic_contraction_screen_only": false
+    },
+    "storage_delta": {
+      "coarse_medium_max": "0.05982097789252",
+      "medium_fine_max": "0.05123800629677",
+      "ratio": "0.85652237896928106544193123879885028870809215172553254591491697168400149052388412",
+      "original_audit_diagnostic_contraction_screen_only": false
+    },
+    "solute_stock_delta": {
+      "coarse_medium_max": "0",
+      "medium_fine_max": "0",
+      "ratio": null,
+      "original_audit_diagnostic_contraction_screen_only": true
+    },
+    "ET": {
+      "coarse_medium_max": "0.2206618716781437171541",
+      "medium_fine_max": "0.4826763448599793530400",
+      "ratio": "2.1874025684147581816832793610474977870212633501267951486243222978916711346961832",
+      "original_audit_diagnostic_contraction_screen_only": false
+    },
+    "drainage": {
+      "coarse_medium_max": "1.19556815435E-9",
+      "medium_fine_max": "2.17360915E-12",
+      "ratio": "0.0018180554091303444059487548527642831489575632322043707336223261791834126064266225",
+      "original_audit_diagnostic_contraction_screen_only": true
+    },
+    "bottom": {
+      "coarse_medium_max": "0.21970229496970649502195",
+      "medium_fine_max": "0.48255893726484445835086",
+      "ratio": "2.1964219232729534155181554632459574108954811538882675196613862873865397343587519",
+      "original_audit_diagnostic_contraction_screen_only": false
+    },
+    "solute_drainage": {
+      "coarse_medium_max": "0",
+      "medium_fine_max": "0",
+      "ratio": null,
+      "original_audit_diagnostic_contraction_screen_only": true
+    },
+    "solute_bottom": {
+      "coarse_medium_max": "0",
+      "medium_fine_max": "0",
+      "ratio": null,
+      "original_audit_diagnostic_contraction_screen_only": true
+    }
+  },
+  "O0_O2_observed_metric_differences": {
+    "1": {
+      "GWL": "0E-14",
+      "storage_delta": "0E-14",
+      "solute_stock_delta": "0",
+      "ET": "0E-19",
+      "drainage": "0.0",
+      "bottom": "0E-23",
+      "solute_drainage": "0",
+      "solute_bottom": "0"
+    },
+    "2": {
+      "GWL": "0E-14",
+      "storage_delta": "0E-14",
+      "solute_stock_delta": "0",
+      "ET": "0E-19",
+      "drainage": "0.0",
+      "bottom": "0E-23",
+      "solute_drainage": "0",
+      "solute_bottom": "0"
+    },
+    "4": {
+      "GWL": "0E-14",
+      "storage_delta": "0E-14",
+      "solute_stock_delta": "0",
+      "ET": "0E-19",
+      "drainage": "0.0",
+      "bottom": "0E-23",
+      "solute_drainage": "0",
+      "solute_bottom": "0"
+    }
+  },
+  "judgments": {
+    "NAMED_RELEASE_READINESS": "QUALIFIED_TECHNICAL_ONLY_FIXED_RC3",
+    "NOMACRO_FUNCTIONAL_COMPLETENESS": "PARTIAL_NOT_QUALIFIED_DENOMINATOR_UNKNOWN",
+    "NOMACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+  },
+  "limits": [
+    "Units correction is not proof of whole oxygen physics/continuum equivalence",
+    "Corrected research reference remains separate from original literal execution and canonical admission",
+    "Public external caller discard/rollback not qualified here; Hupsel Darcy limitation remains separate",
+    "Whole-energy advective/latent/atmospheric donor completeness remains unqualified"
+  ]
+}
