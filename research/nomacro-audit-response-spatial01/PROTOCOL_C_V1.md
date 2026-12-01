@@ -42,6 +42,15 @@ source/object hashes, exact commands/input/output and every failure. No toleranc
 production code, physical rule or historical input is changed. No solver/TRIDAG
 investigation is triggered by this test.
 
+Pre-compilation custody clarification: the provider stores source after the
+established standalone compiler selection (linux=true, multiswap=false,
+with_sss=false, with_animo=false). Its module is not byte-identical to the ZIP
+because three inactive Intel DEC multiswap regions are removed. Preserve both
+versions; require exact equality to the official select_dec_branches output and
+literal equality of initialize_rootextension itself. Compile this selected
+original module, not raw Intel directives interpreted as comments by gfortran.
+The two zero-execution custody failures remain separately retained.
+
 NAMED_RELEASE_READINESS: QUALIFIED_TECHNICAL_ONLY_FIXED_RC3.
 NOMACRO_FUNCTIONAL_COMPLETENESS: PARTIAL_NOT_QUALIFIED; denominator UNKNOWN.
 NOMACRO_SCIENTIFIC_EQUIVALENCE: NOT_QUALIFIED.

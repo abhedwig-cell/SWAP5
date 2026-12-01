@@ -7,7 +7,7 @@ from retained_spatial_diagnosis import grid_and_tokens
 
 R=Path(__file__).resolve().parents[2]
 W=Path('C:/Users/Veldh012/SWAP5-work/01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600')
-E=W/'evidence/audit-response-spatial01/block-C-v2'
+E=W/'evidence/audit-response-spatial01/block-C-v3'
 S=Path('C:/Users/Veldh012/OneDrive - Wageningen University & Research/Documents/ChatGPT/SWAP5-finaliseren')
 P=Path('C:/Users/Veldh012/swap5-coverage-evidence/J_windows_provider')
 TASK='01a1e8b4-228b-75f1-8ac4-b07ca1e15713'
@@ -78,7 +78,16 @@ def main():
         assert SHA(originalarchive.read_bytes())=='1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151'
         originalzip=zipfile.ZipFile(originalarchive)
         matches=[n for n in originalzip.namelist() if n.lower().endswith('/mod_cropdevelopment.f90') or n.lower()=='mod_cropdevelopment.f90']
-        assert len(matches)==1 and originalzip.read(matches[0])==original
+        assert len(matches)==1
+        literal=originalzip.read(matches[0]);(E/'literal-ZIP-MOD_cropdevelopment.f90').write_bytes(literal)
+        sys.path.insert(0,str(R/'tools/vq'))
+        from b0_source_runner import select_dec_branches
+        assert select_dec_branches(literal.decode('cp1252')).encode('cp1252')==original
+        routine=lambda b:b.split(b'   subroutine initialize_rootextension ()',1)[1].split(b'   end subroutine initialize_rootextension',1)[0]
+        assert routine(literal)==routine(original)
+        report['literal_ZIP_module_sha256']=SHA(literal)
+        report['official_compiler_selection_source_sha256']=SHA((R/'tools/vq/b0_source_runner.py').read_bytes())
+        report['literal_root_projection_routine_unchanged']=True
         (E/'literal-original-MOD_cropdevelopment.f90').write_bytes(original)
         obj=P/'build/swap-obj';tt=P/'build/ttutil-obj/libttutil.a'
         originalobjs=[p for p in sorted(obj.glob('*.o')) if p.name.lower() not in ['swap_main.o','mod_cropdevelopment.o']]
@@ -86,7 +95,7 @@ def main():
             original_provider_SHA256=SHA((P/'PREPARED.json').read_bytes()),provider_objects={p.name:SHA(p.read_bytes()) for p in originalobjs},
             original_ttutil_sha256=SHA(tt.read_bytes()),compiler_sha256=SHA(Path('C:/msys64/ucrt64/bin/gfortran.exe').read_bytes()),profiles={});save()
         for opt in ['O0','O2']:
-            allocation=subprocess.check_output([sys.executable,'-B',str(S/'tools/storage/cleanup.py'),'allocate','--task',TASK,'--kind','build','--name','spatialC-root-'+opt+'-v2','--variant',opt,'--source-ref',head,'--recipe','Literal original MOD_cropdevelopment.f90 and root_projection.f90 -'+opt+'; link unchanged provider object manifest and TTUTIL; exact argv in block-C-v2/RESULT.json'],cwd=S)
+            allocation=subprocess.check_output([sys.executable,'-B',str(S/'tools/storage/cleanup.py'),'allocate','--task',TASK,'--kind','build','--name','spatialC-root-'+opt+'-v3','--variant',opt,'--source-ref',head,'--recipe','Compiler-selected original MOD_cropdevelopment.f90 and root_projection.f90 -'+opt+'; link unchanged provider object manifest and TTUTIL; exact argv in block-C-v3/RESULT.json'],cwd=S)
             (E/(opt+'-allocation.json')).write_bytes(allocation);build=Path(json.loads(allocation)['path'])
             flags=['gfortran','-'+opt,'-ffree-line-length-none','-fcheck=all','-ffp-contract=off','-march=x86-64','-mtune=generic','-I'+str(obj),'-I'+str(P/'build/ttutil-obj')]
             run(opt+'-module',flags+['-c',E/'literal-original-MOD_cropdevelopment.f90','-o',build/'original_crop.o'],build,120)
