@@ -13,6 +13,7 @@ def inverse():
  assert set(q['files'])==set(expected)
  changed=set(git('diff','--name-only',PARENT,'HEAD','--','app','src','tools','reference').decode().splitlines());assert changed==set(q['files'])|set(q['new_files'])
  assert not git('diff','--name-only',PARENT,'HEAD','--','src','reference')
+ assert git('show','HEAD:.gitattributes')==git('show',PARENT+':.gitattributes')+b'\n/integration/f-ci/nomacro-complete01/ROOT_CONCENTRATION28_MERGE_RECEIPT_V1.json -text\n/integration/f-ci/nomacro-complete01/ROOT_CONCENTRATION28_ADMISSION_RAW_V1.json -text\n'
  def bodies(raw):
   lines=raw.decode().splitlines(keepends=True)
   return {n.name:''.join(lines[n.lineno-1:n.end_lineno]) for n in ast.parse(raw).body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}

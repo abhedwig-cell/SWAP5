@@ -1,0 +1,24 @@
+{
+  "status": "ORIGINAL_PARENT_ADMISSION_WRAPPER_EOL_COPY_FAILURE_PRESERVED_EXACT_ORIGINAL_GIT_BYTES_RESTORED",
+  "actual_failed_observer": "36580f8d8bc4c6c5f42e19bc8186a51de52a8974",
+  "error": "Exact copied root admission JSON assertion refused: normal Git add had normalized original retained CRLF wrapper metadata to LF. Original ZIP/API/native/input bytes and immutable f309 admission were unchanged.",
+  "repair": "Two explicit -text attributes for these two new copied custody JSON files only; store actual immutable original Git bytes. Keep exact reader assertions, all originals and independent source identities.",
+  "files": [
+    {
+      "path": "integration/f-ci/nomacro-complete01/ROOT_CONCENTRATION28_MERGE_RECEIPT_V1.json",
+      "previous_index_sha256": "64834ee4d8b57c48b6c4c955d73925d7f228bbb8d1eebe2a05dd7478ee3332ae",
+      "actual_original_sha256": "667a4102b35a1a75b24e33406bafcc87c41eb20494f47764b792db9f3266275c",
+      "only_previous_git_text_EOL_normalization": true
+    },
+    {
+      "path": "integration/f-ci/nomacro-complete01/ROOT_CONCENTRATION28_ADMISSION_RAW_V1.json",
+      "previous_index_sha256": "e5480008ce48e2faef677293969ebc944b78b89490aba737329c7461f7ff54dd",
+      "actual_original_sha256": "fa9059f3a333ff1914461b6ea42d42192c465eb73dd3cae817276a4b6930b938",
+      "only_previous_git_text_EOL_normalization": true
+    }
+  ],
+  "original_raw_zip_byte_identical": true,
+  "original_API_input_or_native_bytes_modified": false,
+  "model_executions": 0,
+  "compiler_executions": 0
+}
