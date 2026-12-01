@@ -1,5 +1,5 @@
 {
-  "status": "RUNNING_SIGNED_ACTIVE_RIA_COHERENT_BATCH_NOT_ADMITTED",
+  "status": "ALL240_ORIGINAL_PHYSICAL_CONTEXTS_PASS_THERMAL_RAW_SEALING_AND_CURRENT_SOURCE_QUALIFICATION_IN_PROGRESS",
   "task": "01a1e8b4-228b-75f1-8ac4-b07ca1e15713",
   "scope": "ONLY_USER_PART1_NOMACRO",
   "actual_running_local_HEAD": "4303d13090feb765135454f79fac659424b5a380",
@@ -15,33 +15,90 @@
   "Windows": {
     "O0": {
       "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\ria12-active-signed-Windows-O0-v3\\BATCH.json",
-      "status": "RUNNING_ACTUAL_ACTIVE_RIA_COHERENT_BATCH_NOT_ADMITTED",
-      "contexts": 13,
-      "last": "thermal-water-snow0-mean2-i0-h1-v0",
+      "status": "SIXTY_ACTUAL_ACTIVE_RIA_FULL35_NATIVE_COLD_PUBLIC_CONTEXTS_PASS_NOT_ADMITTED",
+      "contexts": 60,
+      "last": "thermal-cde-snow1-mean6-i1-h1-v1",
       "controller_source": "4303d13090feb765135454f79fac659424b5a380",
       "build_root": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure23-active-signed-Windows-O0-v2",
       "reused_first_completed_period_original_profile": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\ria12-active-signed-Windows-O0-v2\\current\\noheat-water-d0-b5-mean2-i0-h0-v1"
     },
     "O2": {
       "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\ria12-active-signed-Windows-O2-v3\\BATCH.json",
-      "status": "RUNNING_ACTUAL_ACTIVE_RIA_COHERENT_BATCH_NOT_ADMITTED",
-      "contexts": 11,
-      "last": "noheat-cde-wet8-d1-mean2-i0-h0-v1",
+      "status": "SIXTY_ACTUAL_ACTIVE_RIA_FULL35_NATIVE_COLD_PUBLIC_CONTEXTS_PASS_NOT_ADMITTED",
+      "contexts": 60,
+      "last": "thermal-cde-snow1-mean6-i1-h1-v1",
       "controller_source": "4303d13090feb765135454f79fac659424b5a380",
       "build_root": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure23-active-signed-Windows-O2-v2",
       "reused_first_completed_period_original_profile": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\ria12-active-signed-Windows-O2-v2\\current\\noheat-water-d0-b5-mean2-i0-h0-v1"
     }
   },
   "rules": [
-    "Keep current local HEAD and checkout clean while Windows controllers run.",
-    "Do not interrupt safe active processes or rerun completed unchanged periods.",
-    "Remote source branch is two commits ahead of running local HEAD; retained source capsule adds three further files. Fast-forward only after actual active controllers finish.",
-    "All unique E evidence and current reader executables remain protected.",
-    "No whole migration or macro completion claim."
+    "Both original model controllers are complete and naturally exited zero; their actual producers remain aee587dc and4303d13.",
+    "Current checkout genuinely fast-forwarded to837 then committed six actual reader files asd598; no HEAD or source projection.",
+    "Thermal packagers record actual start/end observers separately and permit only unchanged complete production source while packaging immutable completed data.",
+    "Keep current HEAD stable while current read-only scientific reader commands run; private archive retention can advance separate refs safely.",
+    "Do not change app/src/tools/reference or normalize physical inputs/states/dates/counters/tolerances.",
+    "Preserve primary E and original reader executables, J/B/AGE3, current raw evidence and source identities.",
+    "Do not finish main task, spawn agents, create automation/timer/goal, contact other chats or claim full historical completion."
   ],
   "next": "Complete current original60 Windows and Ubuntu O0/O2 cohort; independently audit original artifacts and native byte pairs; wire new actual source owner; current PUBLIC/publication negatives PR and actual canonical postimage; continue next functional batch.",
   "functional_completeness": "PARTIAL",
   "scientific_equivalence": "NOT_QUALIFIED",
   "global_family_and_gap_counts": "UNKNOWN",
-  "RC3_changed": false
+  "RC3_changed": false,
+  "actual_remote_source_tip": "83738d7d62aa9278e5299b860b453e7da921998b",
+  "actual_local_running_HEAD": "d598230082a483de2c9e488f2dbff64530a95e91",
+  "Windows_sessions": {
+    "O0": 16377,
+    "O2": 11659
+  },
+  "portable_status": "BOTH_ORIGINAL_JOBS_SUCCESS_FULL120_EXTERNAL_READONLY_ARCHIVE_CONTEXTS_PASS_NOT_CURRENT_COMMITTED_PUBLIC_OWNER",
+  "retained_NoHeat_Windows": "036ca36eb214c4498c16bec6b34f4320e7382be5",
+  "retained_Ubuntu_O0": "fee3d8b5f5c286abaa8600964add0a0959985875",
+  "retained_Ubuntu_O2": "4267dade8e4211059e91e019172e30f15fe2e7ae",
+  "retained_original_portable_CI": "c5c2748061fe5aed9bbfcc35d63f3fd70ac5e07b",
+  "retained_portable_checkpoint": "83738d7d62aa9278e5299b860b453e7da921998b",
+  "all_these_refs_pushed": true,
+  "NoHeat_archive_sha256": "feca5adaa754159be25f7647686788e8f7a0bb8647705fe248c0589f7fefd66e",
+  "Ubuntu_archives_sha256": {
+    "O0": "22f5ebcebfa36b9871ba9514e407ecb9b608b513033926cfb171282d84307360",
+    "O2": "18cd7464f5c05e99bbdc5b120cece1440b32089cad103bfb18ae9c2c78fb68cd"
+  },
+  "original_CI_archive_sha256": "eec50f6f685266417b7c0628eec52835effd2999c508d0bce81071e0e43f9b08",
+  "Windows_thermal_archive_strategy": "Separate genuine completed O0/O2 archives, each48 contexts. Launch ria12-active23-seal-thermal-windows-v1.py --optimization O0 or O2 only after that original BATCH says sixty PASS. Seal O0 while O2 continues. Do not repeat sealed archives or existing exclusive indexes.",
+  "required_archive_reader_fix": "Current committed ria12_active_science.observe calls filesystem e.load(inputs) and cannot read immutable ReadView. Draft parses original geometry directly, checks actual paths against e.load and avoids any filesystem or HEAD projection. External prototype uses distinct explicit E modules and passed24 Windows NoHeat plus120 Ubuntu. Install actual committed reader only after Windows controllers finish; then execute real current source/PUBLIC/publication qualification.",
+  "prepared_final_owner_drafts": [
+    "ria12-active23-source-inverse-draft-v1.py",
+    "ria12-active23-inherited-draft-v1.py",
+    "ria12-active23-archive-compatible-science-draft-v1.py",
+    "ria12-active23-context-archive-science-draft-v1.py",
+    "ria12-active23-windows-archive-science-draft-v1.py",
+    "ria12-active23-portable-archive-science-draft-v1.py",
+    "ria12-active23-verify-draft-v1.py"
+  ],
+  "draft_remaining_placeholders": [
+    "Fill the two actual thermal raw SHA256 strings in Windows archive owner after real sealing.",
+    "Set SEALED only to actual first committed source-owner template commit, followed by real anchor-only commit. Never fake HEAD or historical producers.",
+    "Wire exactly four existing closed_owner imports in initial_profile_age_groundwater_verify.py from M22 owner to new ria12_active_verify.",
+    "New source owner asserts prepared bounded1644/1534short35/4872cold; keep actual canonical admission false until genuine final merge and actual postimage qualification."
+  ],
+  "Windows_sessions_completed": {
+    "O0": 16377,
+    "O2": 11659
+  },
+  "all_Windows_model_controllers_naturally_exited_zero": true,
+  "thermal_sealer_sessions": {
+    "O0": 2165,
+    "O2": 1889
+  },
+  "actual_current_reader_source": "d598230082a483de2c9e488f2dbff64530a95e91",
+  "first_actual_current_production_inverse": "PASS_THIRTEEN_COMPLETE_FILES_AND_FSI35_TRANSPORT",
+  "first_actual_current_inherited_and_default64_component_preservation": "PASS",
+  "actual_current_archive_reader_sessions": {
+    "Windows_NoHeat": 51601,
+    "Ubuntu120": 36036
+  },
+  "retention_next_parent": "d598230082a483de2c9e488f2dbff64530a95e91",
+  "retention_strategy": "Thermal raw retainers must now parent actual d598 reader commit, then parent each other; this preserves a fast-forward chain and all six genuine current reader files. Do not fork new archive retention from stale837.",
+  "remaining": "Wait for O0/O2 thermal sealers and SHA256; run generic exact archive retainer with parent d598 then prior retained thermal commit. Wait for actual current reader preflights. Install full current owner after both actual thermal manifests exist, fill real hashes, preserve current code, commit source template then real anchor-only commit, actual current PUBLIC/publication four negatives PR and actual canonical postimage. No new model periods."
 }
