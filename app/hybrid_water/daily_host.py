@@ -62,6 +62,7 @@ class HybridProject:
     age_irrigation_source: bool = False
     age_direct_soil_source: bool = False
     water_polish_policy: str = ALWAYS_WATER_POLISH
+    root_mass_reference: str = ''
 
     @property
     def last_day(self):
@@ -969,6 +970,8 @@ end module plant_interface""")
     patched=implicit_hydraulic_build(output,project,patched)
     from ria12_active_mean_limits import apply_build as active_ria_mean_limits_build
     patched=active_ria_mean_limits_build(output,donor_build,project,patched)
+    from root_mass_reference import apply_build as root_mass_reference_build
+    patched=root_mass_reference_build(output,project,patched)
     if source_only:
         # Actual production emitters, stopped before the first compiler call.
         # This is evidence eligibility, never a compiled/model PASS or BUILD.
@@ -1134,6 +1137,8 @@ end module plant_interface""")
     selected_output=original_output_metadata(project)
     if selected_output is not None:build_identity['original_output']=selected_output
     if project.input_directory:
+        from root_mass_reference import enabled as root_reference_enabled,identity as root_reference_identity
+        if root_reference_enabled(project):build_identity['root_mass_reference']=root_reference_identity()
         from hydraulic_vapor import metadata as hydraulic_vapor_metadata
         vapor_identity = hydraulic_vapor_metadata(project)
         if vapor_identity is not None:build_identity['hydraulic_vapor'] = vapor_identity
