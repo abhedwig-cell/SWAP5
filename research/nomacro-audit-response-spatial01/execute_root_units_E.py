@@ -6,7 +6,7 @@ from retained_spatial_diagnosis import grid_and_tokens
 
 R=Path(__file__).resolve().parents[2]
 W=Path('C:/Users/Veldh012/SWAP5-work/01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600')
-E=W/'evidence/audit-response-spatial01/block-E-v1'
+E=W/'evidence/audit-response-spatial01/block-E-v2'
 B=W/'evidence/audit-response-spatial01/block-B-v2'
 P=Path('C:/Users/Veldh012/swap5-coverage-evidence/J_windows_provider')
 S=Path('C:/Users/Veldh012/OneDrive - Wageningen University & Research/Documents/ChatGPT/SWAP5-finaliseren')
@@ -19,7 +19,7 @@ use MOD_swap_base,only:unit_err
 use MOD_cropdevelopment,only:read_rootdistribution,initialize_rootextension,initialize_rootdistribution,rdm,rdi,srl,wroot_node,wroot_node_top
 implicit none
 integer::i,g,ngrid
-unit_crp=500;unit_err=501;crpfilnam='grass.crp'
+unit_crp=500;unit_err=900;crpfilnam='grass.crp'
 open(unit_err,file='component-errors.log',status='new',action='write')
 call read_rootdistribution()
 read(*,*)ngrid
@@ -86,7 +86,7 @@ def main():
         for mode in ['original','corrected-reference']:
             for opt in ['O0','O2']:
                 label=mode+'-'+opt
-                allocation=subprocess.check_output([sys.executable,'-B',S/'tools/storage/cleanup.py','allocate','--task',TASK,'--kind','build','--name','spatialE-'+label+'-v1','--variant',opt,'--source-ref',head,'--recipe','Frozen original public root distribution with independent mass-volume oracle; exact source and commands at protected block-E-v1'],cwd=S)
+                allocation=subprocess.check_output([sys.executable,'-B',S/'tools/storage/cleanup.py','allocate','--task',TASK,'--kind','build','--name','spatialE-'+label+'-v2','--variant',opt,'--source-ref',head,'--recipe','Frozen original public root distribution with independent mass-volume oracle; exact source and commands at protected block-E-v2'],cwd=S)
                 (E/(label+'-allocation.json')).write_bytes(allocation);build=Path(json.loads(allocation)['path'])
                 (build/'grass.crp').write_bytes(crp)
                 flags=['gfortran','-'+opt,'-ffree-line-length-none','-fcheck=all','-ffp-contract=off','-march=x86-64','-mtune=generic','-I'+str(build),'-I'+str(obj),'-I'+str(P/'build/ttutil-obj')]
