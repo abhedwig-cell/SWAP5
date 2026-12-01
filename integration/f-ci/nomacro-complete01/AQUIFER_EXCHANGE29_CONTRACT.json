@@ -18,5 +18,14 @@
   "NAMED_RELEASE_READINESS": "QUALIFIED_TECHNICAL_ONLY_FIXED_RC3",
   "NOMACRO_FUNCTIONAL_COMPLETENESS": "PARTIAL_DENOMINATOR_UNKNOWN",
   "NOMACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "first_preflight": "Original SWRES=0 cumulative reporting rejected by unchanged active RIA daily owner before compiler/model; retain failure and explicitly compose exact original RIA SWRES/PERIOD reporting cards"
+  "first_preflight": "Original SWRES=0 cumulative reporting rejected by unchanged active RIA daily owner before compiler/model; retain failure and explicitly compose exact original RIA SWRES/PERIOD reporting cards",
+  "implementation": {
+    "path": "app/hybrid_water/experimental_project.py",
+    "change": "Admit original SWENDTYPE1/2 for bounded active RIA CDE/aquifer original-output native route; retain original reader validation and existing native state",
+    "original_reference_source": "reference/swap-4.3.1/b1_11_frost_source/SWAP/swap_base.f90",
+    "reference_source_git_sha256": "572f5e99fba692f31a5dc30a7bd438628c1afec37edf5423b7e30a7f5ce40424",
+    "owning_native_host": "daily_host.prepare_column already sets SWENDTYPE2 on every native CDE call",
+    "physical_equations_or_numerical_policy_changed": false,
+    "global_other_selector_domains_changed": false
+  }
 }
