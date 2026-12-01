@@ -4575,7 +4575,7 @@
     "actual_admission_source": "22dc808d77fda62f1377cc8626c50eabb4427571"
   },
   "inactive_aquifer26": {
-    "status": "FOUR_WAY_RAW_INDEPENDENT_PROGRAM_BUDGET_COLD_NATIVE_AND_PARENT_ADMISSION_PASS_CURRENT_PUBLIC_GATES_PENDING",
+    "status": "FOUR_GENUINE_CURRENT_NEGATIVES_REFUSED_FINAL_CURRENT_PUBLIC_GATES_PENDING",
     "parent_canonical": "b574e1b677ceead5a80ccafb0bf28c3d9b571a4c",
     "parent_admission_source": "22dc808d77fda62f1377cc8626c50eabb4427571",
     "scope": "Only original active RIA water with SWSOLU0: allow inactive SWBR1 or omitted SWBR card; keep active CDE aquifer restriction and every physical equation/state owner.",
@@ -4627,6 +4627,19 @@
     "current_registered_owner": "tests/nomacro_drainage/ria12_inactive_aquifer_verify.py",
     "actual_independent_archive_reader_source": "cc48ae25aa",
     "independent_Windows_and_Ubuntu_archive_science_pass": true,
-    "independent_whole_O0_O2_primary_ledger_and_native_pairs_exact_per_platform": true
+    "independent_whole_O0_O2_primary_ledger_and_native_pairs_exact_per_platform": true,
+    "negative_baseline": "ec1e22e2f00e8f1f39a418b5f50c670fc2812330",
+    "negative_raw": "INACTIVE_AQUIFER26_CURRENT_NEGATIVE_CUSTODY_RAW_V1.json",
+    "current_negative_archive_sha256": "e774461cc30e5099f758567e36eb0587ebb790406e71b1b225c6126675cff094"
+  },
+  "original_reader_state30": {
+    "status": "ORIGINAL293_LEXICALLY_SCOPED_LOCAL_DUMMY_AND_LOCAL_HOST_READER_SYMBOL_BINDINGS_RETAINED_VALID_REACHABILITY_STILL_OPEN",
+    "raw": "ORIGINAL_READER_STATE30_SCOPED_BINDINGS_RAW_V1.json",
+    "sha256": "e20cad18e50215896a426d8befc6876f64168ba20a3521ea3145be392258ebfb",
+    "unique_local_or_host_symbols_bound": 293,
+    "actual_dummy_symbols": 40,
+    "valid_configuration_reachability": "STILL_OPEN",
+    "dummy_actual_argument_dataflow": "STILL_OPEN",
+    "new_physical_coverage_claimed": false
   }
 }
