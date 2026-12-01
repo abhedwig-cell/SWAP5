@@ -54,7 +54,10 @@ def validate(bundle, project, identity):
             form='water'
     # NoHeat daily RIA CDE carries private output state with the water trial.
     from implicit_ria12_noheat_state import selected as noheat_ria12_selected
-    if project.solute and noheat_ria12_selected(project) is not None:
+    from ria12_active_state import selected as active_ria_selected
+    active_ria=active_ria_selected(project)
+    if project.solute and (noheat_ria12_selected(project) is not None or
+                          active_ria is not None and not active_ria['heat']):
         form='water'
     source = (Path(bundle)/'headcalc.f90').read_bytes().replace(b'\r\n', b'\n')
     from implicit_closed_desaturation import restore as restore_desaturation

@@ -997,6 +997,7 @@ end module plant_interface""")
                     *([str(output/'cde_interval_receipt.o')] if age_calendar and age_calendar.get('cde_interval_output',False) else []),
                     *([str(output/'implicit_tabular_output_domain.o')] if 'implicit_tabular_output_domain' in patched else []),
                     *([str(output/'implicit_ria12_state_native.o')] if 'implicit_ria12_state_native' in patched else []),
+                    *([str(output/'ria12_active_native.o')] if 'ria12_active_native' in patched else []),
                     *([str(output/'implicit_ria12_noheat_state_native.o')] if 'implicit_ria12_noheat_state_native' in patched else []),
                     *([str(output/'cde_clock_events.o')] if age_calendar and age_calendar.get('cde_clock_output',False) else []),
                     *([str(output/'original_output_hysteresis_domain.o')] if age_calendar and age_calendar.get('swhyst',0) in (1,2) and not age_calendar.get('aquifer_output',False) and not age_calendar.get('thermal_output',False) else []),

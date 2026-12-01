@@ -194,6 +194,8 @@ def validate_bundle(bundle, reference, project):
         original=(reference/'build/swap-selected/MOD_meteo.f90').read_text(encoding='cp1252')
         if (bundle/'MOD_meteo.f90').read_text(encoding='cp1252')!=implicit_interception_source(original):
             raise ValueError('Foreign actual original implicit interception partition provider')
+    from ria12_active_state import validate as validate_active_ria
+    validate_active_ria(bundle,reference,project)
     from implicit_saturation_derivative import metadata as implicit_saturation_metadata,source as implicit_saturation_source
     implicit_saturation=implicit_saturation_metadata(project)
     if identity.get('implicit_saturation_derivative')!=implicit_saturation:
@@ -205,8 +207,9 @@ def validate_bundle(bundle, reference, project):
             original=tabular_derivative_source((reference/'build/swap-selected/MOD_MvG_functions.f90').read_bytes()).decode('cp1252').replace('\r\n','\n')
         from implicit_ria12_state import selected as ria12_selected,source as ria12_source
         if ria12_selected(project) is not None:
-            original=ria12_source((reference/'build/swap-selected/MOD_MvG_functions.f90').read_bytes(),'MOD_MvG_functions.f90').decode('cp1252').replace('\r\n','\n')
-            expected_ria=ria12_source((reference/'build/swap-selected/MOD_RIA.f90').read_bytes(),'MOD_RIA.f90')
+            active_ria=ria12_selected(project).get('active_constitutive',False)
+            original=ria12_source((reference/'build/swap-selected/MOD_MvG_functions.f90').read_bytes(),'MOD_MvG_functions.f90',active=active_ria).decode('cp1252').replace('\r\n','\n')
+            expected_ria=ria12_source((reference/'build/swap-selected/MOD_RIA.f90').read_bytes(),'MOD_RIA.f90',active=active_ria)
             if (bundle/'MOD_RIA.f90').read_bytes()!=expected_ria:
                 raise ValueError('Foreign actual implicit RIA12 constitutive module')
         expected_saturation=implicit_saturation_source(original)
