@@ -27,7 +27,7 @@ def diagnostic(raw):
         '      MaxNumSoilCP=NumNod; MaxNumSoilHo=NumLay; iRedist=1',
         '      do node=1,NumNod',
         '         theta(node)=watcon(node,h(node))',
-        '         if(theta(node)>=ParamVG(2,layer(node))) error stop "unsaturated witness required"',
+        '         if(theta(node)>ParamVG(2,layer(node))) error stop "non-oversaturated witness required"',
         '      end do',
         '      pond=1d0; before_pond=pond',
         '      before_water=pond+sum(theta(1:NumNod)*dz(1:NumNod))',
