@@ -11,7 +11,7 @@ from explicit_bottom9_analytical_inherited_custody import tracked_working_files
 from ci_checkout_scope07_inherited_custody import original_git_payload
 from implicit_ria12_source_text import attributes as source_attributes,indexed_text
 from ria12_active_mean_limits_working_files import observe as working_metadata
-SEALED='296b866e1914d7df54245612ae74acaf453e997a'
+SEALED='edbda98c8cb584d78f59b625c07968cbb3c2ef94'
 PREFIX='integration/f-ci/nomacro-complete01/'
 SELF='tests/nomacro_drainage/root_mass_reference28_verify.py'
 PARENT='03ed8c1158115a7d949c5b9ab1abb551bd438af3'
@@ -77,7 +77,10 @@ def publication_dependencies_unchanged():
 
 def strip_current_evidence(text):
  from implicit_ria12_means_verify import strip_current_evidence as previous_strip
- return previous_strip(text)
+ # Exact one-line operational checkout addition; original job bodies survive.
+ extra='            /integration/f-ci/nomacro-complete01/*.json\n'
+ assert text.count(extra)==1,'Missing/ambiguous current MC metadata checkout'
+ return previous_strip(text.replace(extra,'',1))
 
 
 def verify():
