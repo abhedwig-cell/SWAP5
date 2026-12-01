@@ -196,3 +196,25 @@ and independent complete daily/cumulative chemical ledgers. Reuse unchanged
 original RIA/TTUTIL readers without compilation. Expected1200seconds for these
 three contexts; original per-context900second primary cap remains. A context
 failure retains its role and does not qualify another context.
+
+
+All four V2 Windows contexts complete their genuine1096-day periods and retain
+28cold/native/output windows,8native positives/260refusals and16public complete
+native endpoints. Other three primary times are270.903,272.109,268.917seconds,
+under unchanged900second per-context caps. Nine genuine current default/root
+source images remain exact with original producer flags and SDK, zero compilers
+or models. These counts describe the distinct numerical cohort, no feature
+coverage denominator or global completeness percentage.
+
+Repaired Ubuntu run46718996246 executes genuine V2 binaries at3d53c67398.
+Both original soil35/native/public gates pass, but full continuations retain
+1018accepted new rows through1053, then original clock refusal1054. Original O0
+artifact19040125bytes SHA8902c06f7b2cff9f2df69b7b7b64c177b5e10d9ea25c2b58b62c21189863f21a;
+O2 artifact19018279bytes SHA152e756ffc0116036b9b11eded926dce6e5c9f60c970c3268b8e12d7c3816623.
+Both exact original artifacts/API/logs and first workflow setup failures remain.
+The V2 dayseed is therefore not a portable numerical solution. No canonical
+admission or relaxation follows from Windows success. Select the independent
+original Ubuntu box-release role next, without repeating soil periods or
+recompiling unchanged original reader executables. Further numerical tuning is
+not selected by this checkpoint. The actual migration canonical branch remains
+integration/f-ci-canonical at63a6b574; main is a separate line of work.
