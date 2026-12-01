@@ -46,7 +46,7 @@ def ledgers(data,days=400):
 
 
 def audit(path,opt):
-    raw=Path(path).read_bytes();assert SHA(raw)==SHAS[opt]
+    raw=path.read_bytes();assert SHA(raw)==SHAS[opt]
     q=dict(platform='Ubuntu',optimization=opt,actual_source=PRODUCER,original_archive_sha256=SHA(raw),contexts=[])
     sequences=[];allrows=[]
     with zipfile.ZipFile(io.BytesIO(raw)) as z:

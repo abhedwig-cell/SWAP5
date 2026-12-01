@@ -7,11 +7,10 @@ R=Path(__file__).resolve().parents[2]
 SHA=lambda b:hashlib.sha256(b).hexdigest()
 
 
-def main():
-    p=argparse.ArgumentParser();p.add_argument('--local',type=Path,required=True);p.add_argument('--source-proof',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
-    source=json.loads(a.source_proof.read_text());assert source['status']=='NINE_ACTUAL_DEFAULT_AND_CORRECTED_PRODUCTION_EMISSIONS_EXACT_WITH_GENUINE_PRODUCER_FLAGS_SDK_AND_NATIVE_INVERSE'
+def audit(local,source_proof,raw):
+    """Paths or explicit immutable ZIP member views; never fake working paths."""
+    source=json.loads(source_proof.read_text());assert source['status']=='NINE_ACTUAL_DEFAULT_AND_CORRECTED_PRODUCTION_EMISSIONS_EXACT_WITH_GENUINE_PRODUCER_FLAGS_SDK_AND_NATIVE_INVERSE'
     assert len(source['contexts'])==9 and source['compiler_executions']==source['model_executions']==0
-    raw=subprocess.check_output(['git','-c','gc.auto=0','-c','maintenance.auto=false','show','HEAD:research/nomacro-audit-response-spatial01/evidence/A_G_RAW_V1.zip'],cwd=R)
     assert SHA(raw)=='8036d6d21cd8ebe41dc20d4ee585855352cdeb42f69a8388233344ec92f2f799'
     original=zipfile.ZipFile(io.BytesIO(raw));result=dict(status='RUNNING',contexts=[],scope='CURRENT_SHORT_PUBLIC_NATIVE_AND_UNCHANGED_CORRECTED_FULL_NUMERICS_INHERITANCE')
     series=[]
@@ -19,7 +18,7 @@ def main():
         with localcontext() as ctx:
             ctx.prec=80
             for opt in ['O0','O2']:
-                root=a.local/opt;report=json.loads((root/'RESULT.json').read_text());assert report['status']=='ACTUAL_CORRECTED_ROOT_CLI_COLD_NATIVE_DISCARD_REPLAY_ACCEPT_RECOVERY_AND_FOREIGN_NATIVE_PASS'
+                root=local/opt;report=json.loads((root/'RESULT.json').read_text());assert report['status']=='ACTUAL_CORRECTED_ROOT_CLI_COLD_NATIVE_DISCARD_REPLAY_ACCEPT_RECOVERY_AND_FOREIGN_NATIVE_PASS'
                 expected_source=subprocess.check_output(['git','-c','gc.auto=0','-c','maintenance.auto=false','rev-parse','1d2806da63^{commit}'],cwd=R).decode().strip()
                 assert report['source']==expected_source
                 primary=rows((root/'primary/daily.jsonl').read_bytes());cold=rows((root/'cold/daily.jsonl').read_bytes());assert len(primary)==32 and len(cold)==2
@@ -59,7 +58,13 @@ def main():
             O0_O2_primary_exact=True,existing_corrected_full_trajectories_inherited_without_repetition=6,
             whole_functional_completeness='PARTIAL_DENOMINATOR_UNKNOWN',whole_scientific_equivalence='NOT_QUALIFIED')
     except Exception as exc:result.update(status='FAILED_WINDOWS_INDEPENDENT_QUALIFICATION_NOT_ADMITTED',error=repr(exc));raise
-    finally:a.output.write_text(json.dumps(result,indent=2,default=str)+'\n')
-    print(result['status'])
+    return result
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--local',type=Path,required=True);p.add_argument('--source-proof',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    raw=subprocess.check_output(['git','-c','gc.auto=0','-c','maintenance.auto=false','show','HEAD:research/nomacro-audit-response-spatial01/evidence/A_G_RAW_V1.zip'],cwd=R)
+    result=audit(a.local,a.source_proof,raw)
+    a.output.write_text(json.dumps(result,indent=2,default=str)+'\n');print(result['status'])
 
 if __name__=='__main__':main()
