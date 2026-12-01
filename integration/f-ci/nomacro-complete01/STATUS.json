@@ -1,7 +1,7 @@
 {
   "work_unit": "SWAP5-NOMACRO-COMPLETE01",
   "baseline": "b6dc588ef283fc141cb2d6b942c29912ba6bde96",
-  "canonical": "0805908fc55c5c74951053a4803a6e6134311523",
+  "canonical": "306589fea3353cde0fe61d04d018d3bf93cef759",
   "branch": "codex/nomacro-temperature-composition25",
   "last_commit": "bc4de84e791efeb2811efc5e49a5a63d40c16b5c",
   "status": "PARTIAL",
@@ -33840,8 +33840,8 @@
     "actual43_observers": "EV INITIAL_PROFILE_FROST_PUBLIC_OBSERVE_V1.py/PUBLICATION_OBSERVE_V1.py/initial-profile-frost-final-negatives-controller-v1.py syntaxchecked; actual43before/afterhead/tree/status,7200sreadonlycap,timeoutneverclassifiedasgenuinecontrolrefusal. Noactualfinalcandidateyet."
   },
   "coadmission": {
-    "contexts": 1900,
-    "short35_contexts": 1790,
+    "contexts": 1988,
+    "short35_contexts": 1878,
     "year367_contexts": 2,
     "new_short_calendar_contexts": 12,
     "new_frost_calendar_state_contexts": 28,
@@ -33849,7 +33849,7 @@
     "new_frost_boundary_state_calendar_contexts": 44,
     "reopened_parent_plate_contexts": 8,
     "native_calendar_samples": 7122,
-    "exact_cold_windows": 5640,
+    "exact_cold_windows": 5904,
     "compiled_initialization_postimages": 375,
     "current_unselected_dense_compiled_postimages": 4,
     "current_bottom5_generated_compiled_postimages": 16,
@@ -33936,7 +33936,13 @@
     "requalified_existing_active_ria_mean6_contexts": 120,
     "additional_inactive_card_short_discriminators": 48,
     "additional_inactive_card_native_cold_windows": 48,
-    "additional_inactive_card_native_refusals": 1404
+    "additional_inactive_card_native_refusals": 1404,
+    "new_active_RIA_aquifer_contexts": 88,
+    "new_active_RIA_aquifer_primary_days": 3080,
+    "new_active_RIA_aquifer_exact_cold_windows": 264,
+    "new_active_RIA_aquifer_native_own_positives": 176,
+    "new_active_RIA_aquifer_native_refusals": 5648,
+    "new_active_RIA_aquifer_public_transactions": 88
   },
   "current_workbranch": "codex/nomacro-ria12-active-constitutive23",
   "joint74_live_admission": {
@@ -38622,7 +38628,7 @@
     "audit": "ORIGINAL_SOURCE_STATE23_COEFFICIENT_TABLE_SOURCE_AUDIT_V1.json",
     "historical_input_found": false
   },
-  "coadmission_role": "ACTUAL_CANONICAL_BOUNDED_1740_VERIFIED_BY_HYDRAULIC24_MERGE_RECEIPT_V1",
+  "coadmission_role": "CURRENT_BOUNDED_1988_CANDIDATE_REQUIRES_M27_ACTUAL_MERGE_RECEIPT; ACTUAL_ADMITTED_PARENT_M26_HAS1900_CONTEXTS",
   "historical_overlap_note": "PR1735 SaltFarm Newton work is open/unmerged on its own branch; not imported or modified by this historical migration batch.",
   "ria12_active_constitutive23": {
     "status": "ACTUAL_CANONICAL1644_ADMITTED_PR1821_COMPLETE_POSTIMAGE_AND_ORIGINAL_CI_CUSTODY_PASS",
@@ -38999,7 +39005,7 @@
     "actual_admission_receipt": "HYDRAULIC24_MERGE_RECEIPT_V1.json",
     "actual_verified_canonical": "0805908fc55c5c74951053a4803a6e6134311523"
   },
-  "last_integrated_pr": 1823,
+  "last_integrated_pr": 1824,
   "temperature_routes25": {
     "status": "ACTUAL_CANONICAL_ADMITTED_ORIGINAL_CONSTANT_ANALYTICAL_RIA_TEMPERATURE_COMPOSITIONS",
     "parent_canonical": "0805908fc55c5c74951053a4803a6e6134311523",
@@ -39073,7 +39079,7 @@
     "actual_admission_source": "22dc808d77fda62f1377cc8626c50eabb4427571"
   },
   "test_selection_temperature_routes25_v1": "HYDRAULIC25_TEST_SELECTION_V1.json",
-  "next_original_inventory": "Exact GNU submodule namespaces and31 original submodule state owners established; general local/host ownership and valid configuration reachability remain open. No new historical family/gap counts inferred.",
+  "next_original_inventory": "STATE31 binds all977 typed original reader calls to944 scoped symbols, including293 local/dummy/host bindings. Valid configuration reachability, actual dummy-call dataflow and complete migration mapping remain open. Next bounded composition uses retained original positive-exchange aquifer inputs; no mean7 or external coefficient fixtures invented.",
   "inactive_aquifer26": {
     "status": "ACTUAL_CANONICAL_ADMISSION_VERIFIED_ALL_REQUIRED_ORIGINAL_LOGS_RETAINED",
     "parent_canonical": "b574e1b677ceead5a80ccafb0bf28c3d9b571a4c",
@@ -39163,7 +39169,7 @@
     "migrated_admission_mapping": "STILL_OPEN"
   },
   "ria_aquifer27": {
-    "status": "ALL22_CURRENT_DOMAINS44_SOURCE_CLOSURES_PASS_FIRST_COMPLETE_NATIVE_SUITE_PASS_FULL35_FOURWAY_SELECTED_NOT_YET_QUALIFIED",
+    "status": "INDEPENDENT_FOURWAY_FULL35_NATIVE_INPUT_SOURCE_SDK_AND_BUDGET_QUALIFIED_CANDIDATE_ACTUAL_CANONICAL_ADMISSION_PENDING",
     "parent_canonical": "306589fea3353cde0fe61d04d018d3bf93cef759",
     "parent_admission_source": "5c36dcb34d33e99c6f99b24cef0e132084649b4c",
     "scope": "Compose original active RIA and existing corrected aquifer CDE native/ledger owners; daily no-Snow drainage1 only. Preserve every old zero-aquifer path.",
@@ -39189,8 +39195,58 @@
     "actual_initial_raw_sha256": "2f1094dae1bec4e7cfea6f98c07a7f154f0668cc0b917b94a46e9a03a6d71e14",
     "input_raw": "RIA_AQUIFER27_ORIGINAL_PARAMETER_INPUTS_RAW_V1.json",
     "first_complete_extra_AQ_and_RIA_refusals": 130,
-    "actual_source_closures_passed": 44,
+    "actual_source_closures_passed": 88,
     "full_period_selection": "RIA_AQUIFER27_FULL35_SELECTION_V1.json",
-    "actually_executed_new_full35_contexts": 0
+    "actually_executed_new_full35_contexts": 88,
+    "actual_Windows_binary_producer": "184bd0a5849286c90e274628cbb1af4429e0ae98",
+    "actual_Ubuntu_binary_producer": "5384eafc1db12ed1794de495492b4169233131f2",
+    "original_Ubuntu_run": 46633576281,
+    "actual_primary_days": 3080,
+    "actual_exact_cold_windows": 264,
+    "actual_native_own_positives": 176,
+    "actual_native_refusals": 5648,
+    "actual_nonzero_soil_aquifer_exchange_days": 0,
+    "active_exchange_trajectory_coverage_claimed": false,
+    "Windows_raw": "RIA_AQUIFER27_WINDOWS_FULL35_NATIVE_AND_SOURCE_RAW_V1.json",
+    "Windows_raw_sha256": "21b87df031c631176ed1dc54a5fa6edab485c6b42a90ff3c1e0df6eb03ecad90",
+    "Ubuntu_raw": {
+      "O0": {
+        "manifest": "RIA_AQUIFER27_FIRST_SUCCESS_UBUNTU_O0_ORIGINAL_V1.json",
+        "sha256": "e05624967f319fc15ca1325cef8008a01891ef922b2792186d70f16a5a96d128",
+        "official_artifact_id": 15481113472
+      },
+      "O2": {
+        "manifest": "RIA_AQUIFER27_FIRST_SUCCESS_UBUNTU_O2_ORIGINAL_V1.json",
+        "sha256": "81ffc3212a0614a5f6e389c0e8e33b7146038450d4bbff4d45e471a499df7837",
+        "official_artifact_id": 15481013837
+      }
+    },
+    "source_closures": 88,
+    "existing_original_physical_AQ_RIA_providers_changed": false,
+    "original_inputs_coefficients_or_dates_invented": false,
+    "old_SOURCE_BUILD_or_checkpoint_envelopes_rebound": false,
+    "actual_public_transactions": 88,
+    "actual_complete_native_transaction_endpoints": 352,
+    "actual_transaction_trial_days": 264,
+    "transaction_compiler_executions": 0,
+    "transaction_full_periods_replayed": 0,
+    "actual_transaction_observer": "a56b4f51f3815e96f56539279186503270b3875a",
+    "original_transaction_Ubuntu_run": 46639623458,
+    "accepted_original_program_subset": "RIA_AQUIFER27_ACCEPTED_ORIGINAL_PROGRAMS_AND_INPUTS_RAW_V1.json",
+    "accepted_original_program_subset_sha256": "b15d5644a4b1d1852855aaeb914a62be4bb10173bedc796381c2a0a7fd69fcd4",
+    "positive_exchange_composition": {
+      "status": "COMPOSITION_MISSING",
+      "reason": "All88 selected bounded original35-day contexts have zero soil-aquifer exchange; seeded aquifer state, decay, native/input binding and cold composition pass, but these runs cannot establish active exchange trajectory coverage.",
+      "next_original_input_decision": "RIA_AQUIFER27_NEXT_POSITIVE_EXCHANGE_COMPOSITION_DECISION_V1.json",
+      "original_source_and_input_values_retained": true
+    }
+  },
+  "M27_parent_recovery_reconciliation": {
+    "previous_literal_canonical": "0805908fc55c5c74951053a4803a6e6134311523",
+    "actual_admitted_parent": "306589fea3353cde0fe61d04d018d3bf93cef759",
+    "actual_parent_receipt": "INACTIVE_AQUIFER26_MERGE_RECEIPT_V1.json",
+    "actual_parent_receipt_source": "5c36dcb34d33e99c6f99b24cef0e132084649b4c",
+    "actual_parent_admitted_contexts": 1900,
+    "current_candidate_requires_own_actual_merge_receipt": true
   }
 }

@@ -1,6 +1,6 @@
 # Active RIA and original aquifer CDE composition
 
-Status: implemented composition; qualification and admission pending.
+Status: bounded fourway physical/native/public-transaction qualification passed; actual canonical admission pending.
 
 The actual parent canonical is
 `306589fea3353cde0fe61d04d018d3bf93cef759`. Its first admission, including all
@@ -58,3 +58,29 @@ they must not be treated as ignored cards merely because heat is disabled.
 Keep functional completeness PARTIAL, scientific equivalence NOT_QUALIFIED,
 global family/gap counts UNKNOWN and fixed named RC3 unchanged. No macropore
 development is part of this block.
+
+The actual current cohorts contain88 new original35-day contexts,3080 primary
+days,264 exact cold windows,176 native own-positive startups and5648 native
+refusals. All88 public discard/replay/accept/recover contexts pass, with352
+complete native endpoints exact to the uninterrupted trajectories. These short
+transaction controls reuse the actual original bundles and checkpoints; no
+compiler or full-period replay is required. Actual Windows binary source is
+184bd0a5849286c90e274628cbb1af4429e0ae98; Ubuntu binary source is
+5384eafc1db12ed1794de495492b4169233131f2. Their original identities remain
+unchanged. The later transaction observer is
+a56b4f51f3815e96f56539279186503270b3875a.
+
+The original corrected aquifer reference helper is whole-file identical to
+its accepted reference source e05f04f29dae90aee855877deaf0a3cb4c4dab28,
+including the unchanged loss-limited forward Euler policy, safety0.9 and
+chemical guard1e-10. This is exact inherited physical dependency closure.
+All88 current contexts have zero soil-aquifer transfer. Active exchange
+trajectory coverage therefore remains COMPOSITION_MISSING. The retained
+original soil-transfer and box-release inputs have the same34-node, two-layer
+grid and original shallow groundwater; they are the next small discriminator,
+not an invented field-soil or coefficient fixture.
+
+The candidate bounded coadmission would contain1988 contexts,1878 short35
+contexts and5904 exact cold windows; the actual admitted parent remains1900
+contexts until the new genuine merge receipt is retained. The existing7122
+native calendar samples and fixed RC3 are unchanged.
