@@ -1,0 +1,24 @@
+{
+  "stage": "refine",
+  "events": [
+    {
+      "label": "prepare",
+      "command": [
+        "C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit\\tools\\solute\\run_water.py",
+        "--no-macro-release",
+        "--prepare-sources",
+        "--reference-work",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\refine-provider"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit",
+      "returncode": 2,
+      "error": null,
+      "seconds": 0.6444141999818385,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "5e743ec81cb42872bedc17fb546fa9e3a9a4706439c3f07878cdeb71d30972ad"
+    }
+  ],
+  "results": []
+}
