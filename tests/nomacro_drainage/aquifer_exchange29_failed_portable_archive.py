@@ -94,12 +94,14 @@ def audit(revision):
         original_inputs = material(proof)
         for variant, producer, workflow, case in [('V1', '178c3e8321490800961830ea38704841703ff936', '.github/workflows/nomacro-aquifer-exchange29-ubuntu.yml', 'soil-transfer'),
                                              ('V2', '3d53c67398d6ec1491a8909f918f1bebba5651ce', '.github/workflows/nomacro-aquifer-exchange29-dtmax.yml', 'soil-transfer'),
-                                             ('V1-box', '9b64cc8f49f34f8ab93c544a568892e53ae91f8f', '.github/workflows/nomacro-aquifer-exchange29-box-release.yml', 'box-release')]:
-            for opt in ['O0', 'O2']:
+                                             ('V1-box', '9b64cc8f49f34f8ab93c544a568892e53ae91f8f', '.github/workflows/nomacro-aquifer-exchange29-box-release.yml', 'box-release'),
+                                             ('V3', 'efe54107a920d83d94690126c2853491b07d0a43', '.github/workflows/nomacro-aquifer-exchange29-bracket.yml', 'soil-transfer')]:
+            for opt in (['O0'] if variant == 'V3' else ['O0', 'O2']):
                 stem = 'AQUIFER_EXCHANGE29_' + ('DTMAX_' if variant == 'V2' else '') + 'FIRST_UBUNTU_' + opt + '_ORIGINAL_V1'
                 if variant == 'V1-box': stem = 'AQUIFER_EXCHANGE29_ORIGINAL_BOX_UBUNTU_' + opt + '_V1'
+                if variant == 'V3': stem = 'AQUIFER_EXCHANGE29_BRACKET_FIRST_UBUNTU_O0_ORIGINAL_V1'
                 store = Archive(proof, stem, stack)
-                if variant == 'V1-box':
+                if variant in ['V1-box', 'V3']:
                     original_oracle = Archive(proof, 'AQUIFER_EXCHANGE29_DTMAX_FIRST_UBUNTU_' + opt + '_ORIGINAL_V1', stack)
                     restored = json.loads(store.get('original-aquifer-reuse/RESULT.json'))
                     assert restored['status'] == 'EXACT_ORIGINAL_TTUTIL_READER_RESTORED_AT_UNCHANGED_PATH_WITH_ORIGINAL_SOURCE_COMPILER_SDK_IDENTITY'
@@ -119,8 +121,13 @@ def audit(revision):
                 profile = 'runtime/' + case + '-first35'; full = 'runtime/' + case + '-full'
                 first = json.loads(store.get(profile + '/RESULT.json')); failed = json.loads(store.get(full + '/RESULT.json'))
                 assert first['actual_source'] == first['actual_binary_producer_source'] == producer and first['days'] == 35
-                assert first['water_polish_policy'] == ('ria12-aquifer-complete-terminal-water-receipt-v1' if variant != 'V2'
-                    else 'ria12-aquifer-complete-terminal-configured-dtmax-trial-v2')
+                expected_policy = ('ria12-aquifer-complete-water-rejected-bracket-trial-v3' if variant == 'V3' else
+                    ('ria12-aquifer-complete-terminal-configured-dtmax-trial-v2' if variant == 'V2' else 'ria12-aquifer-complete-terminal-water-receipt-v1'))
+                assert first['water_polish_policy'] == expected_policy
+                if variant == 'V3':
+                    component = json.loads(store.get('component-observations/RESULT.json'))
+                    assert component['physical_model_days'] == 0 and component['compiler_executions'] == 1
+                    assert component['numerical_component_executions'] == 2 and component['active_native_transient_state_refused'] is True
                 assert failed['status'] == 'FAILED_ACTUAL_FULL_CONTINUATION_NOT_QUALIFIED'
                 assert failed['failure_phase'] == 'PRIMARY_CONTINUATION' and 'Missing' in failed['error'] and 'HYBRID_DAY_RETURN' in failed['error']
                 assert failed['actual_preserved_continuation_rows'] == 1018 and failed['actual_binary_producer'] == producer
@@ -148,10 +155,10 @@ def audit(revision):
                     passed_original35=short_ledger(ReadView(store, profile)),
                     exact_original_short_cold=cold(store, profile, store, profile + '/trajectory', plain, first['cold']),
                     native=native_report, public=public, actual_original_full_failure_sha256=SHA(store.get(full + '/RESULT.json')),
-                    full_period_status_unchanged=failed['status'], original_case=case, original_TTUTIL_reader_reused_without_recompilation=(case == 'box-release'))
-        return dict(status='SIX_GENUINE_PORTABLE_FULL_CLOCK_FAILURES_AND_PASSED_SHORT_NATIVE_PUBLIC_ACCEPTED_PREFIX_ROLES_INDEPENDENTLY_VERIFIED',
+                    full_period_status_unchanged=failed['status'], original_case=case, original_TTUTIL_reader_reused_without_recompilation=(variant in ['V1-box', 'V3']))
+        return dict(status='SEVEN_GENUINE_PORTABLE_FULL_CLOCK_FAILURES_AND_PASSED_SHORT_NATIVE_PUBLIC_ACCEPTED_PREFIX_ROLES_INDEPENDENTLY_VERIFIED',
                     archive_source=revision, actual_controller_sha256=SHA(Path(__file__).read_bytes()), contexts=reports,
-                    full_period_passes=0, failed_full_periods=6, original_accepted_prefix_days_per_context=1053,
+                    full_period_passes=0, failed_full_periods=7, original_accepted_prefix_days_per_context=1053,
                     original_failure_roles_preserved=True, model_executions=0, compiler_executions=0, canonical_admission=False)
 
 
