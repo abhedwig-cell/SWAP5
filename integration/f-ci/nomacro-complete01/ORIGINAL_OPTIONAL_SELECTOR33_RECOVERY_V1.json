@@ -1,0 +1,34 @@
+{
+  "work_unit": "ORIGINAL_OPTIONAL_SELECTOR33",
+  "baseline": "0d2df1fba03057648244614da7c388ad5e015fbe",
+  "parent_canonical": "63a6b5741dbd9ddb551025f4aceedfa32794f131",
+  "status": "IMPLEMENTED_NOT_QUALIFIED",
+  "source_authority": {
+    "file": "SWAP/readswap.f90",
+    "sha256": "3ab42ae4ad9a76d96b01d90b173cf821a9add8514620a965bf31eaf874405cf2",
+    "lines_SWPONDMX": [
+      303,
+      304,
+      305
+    ],
+    "lines_SWDIVIDE": [
+      340,
+      341
+    ]
+  },
+  "scope": "Resolve only absent original optional SWPONDMX/SWDIVIDE to original zero. Supplied cards retain literal duplicate/integer/bounds validation. Existing equations, actual supplied selectors, native formats and named RC3 untouched.",
+  "implementation": [
+    "app/hybrid_water/original_optional_selectors.py",
+    "experimental_project.switches return only"
+  ],
+  "original_parameters_invented": false,
+  "tests_selected": [
+    "Original TTUTIL reader snippet numeric component O0/O2 for actual optional-zero card semantics",
+    "Frontend original deck omission vs explicit-default guards and source emissions",
+    "Small genuine physical/native composition only where changed input identity requires it; no unchanged full model period"
+  ],
+  "next_safe_action": "Persist then compile actual original TTUTIL optional-selector fragments O0/O2 in registered own builds; source inversion and independent literal input effects before selecting physical proof.",
+  "NAMED_RELEASE_READINESS": "QUALIFIED_TECHNICAL_ONLY_FIXED_RC3",
+  "NOMACRO_FUNCTIONAL_COMPLETENESS": "PARTIAL_DENOMINATOR_UNKNOWN",
+  "NOMACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+}

@@ -22,7 +22,8 @@ def switches(text):
         if name in result or not re.fullmatch(r'[+-]?\d+', value):
             raise ValueError('Ambiguous/noninteger process selector: '+name)
         result[name] = int(value)
-    return result
+    from original_optional_selectors import resolve
+    return resolve(result)
 
 
 def one(text, name, pattern):
