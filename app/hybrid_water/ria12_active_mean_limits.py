@@ -138,3 +138,5 @@ def metadata(project):
     return dict(policy=POLICY,source_sha256=hashlib.sha256(Path(__file__).read_bytes().replace(b'\r\n',b'\n')).hexdigest(),
                 original_functions_LF_sha256=FUNCTIONS_LF_SHA256,original_positive_K_expressions_and_multiplication_order_unchanged=True,
                 zero_K_or_actual_pressure_normalized=False,new_physical_state=False,native_codec_unchanged=True)
+
+# NEVER MERGE actual source identity negative
