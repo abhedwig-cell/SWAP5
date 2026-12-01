@@ -102,8 +102,13 @@ def main():
                 first=resumed[0]['day']; exact=resumed==rows[first-1:]
                 # Byte compare all physical record fields; parser equality above
                 # handles line endings but never removes fields or projects values.
+                physical=lambda rr:[{k:v for k,v in x.items() if k!='revision'} for x in rr]
                 restart.append(dict(platform=platform,project=project,opt=opt,first_day=first,
-                                    suffix_records=len(resumed),all_record_fields_exact=exact))
+                                    suffix_records=len(resumed),all_record_fields_exact=exact,
+                                    revision_excluded_fields_exact=physical(resumed)==physical(rows[first-1:]),
+                                    exclusion_reason='Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded',
+                                    result_end_bytes_exact=z.read(prefix+'original/result.end')==z.read(f'{project}-{opt}-own-resume/original/result.end'),
+                                    macro_bin_bytes_exact=z.read(prefix+'original/macro.bin')==z.read(f'{project}-{opt}-own-resume/original/macro.bin')))
                 allsummary.append(dict(platform=platform,project=project,opt=opt,days=len(rows),
                     max_water_cm=max(map(abs,wr)),signed_water_cm=sum(wr),sum_abs_water_cm=sum(map(abs,wr)),
                     max_solute_mg_cm2=max(map(abs,sr)),signed_solute_mg_cm2=sum(sr),
@@ -118,6 +123,11 @@ def main():
     z=zipfile.ZipFile(io.BytesIO(package)); manifest=json.loads(z.read('RELEASE_MANIFEST.json'))
     save('package_manifest_schema.json',manifest)
     assert SHA(package)=='cfcb0b5ab515dc8aeb8b5e5e2259556145f2129faf8116d1624e9438bd2f913e'
+    package_checks=[]
+    for p,digest in manifest['files'].items():
+        bb=z.read(p);assert SHA(bb)==digest
+        package_checks.append(dict(path=p,sha256=SHA(bb),manifest_match=True))
+    table('package_file_checks.csv',package_checks)
     # Preserve complete source-line locators for architectural and numeric review.
     arch=[]
     for p in paths:
