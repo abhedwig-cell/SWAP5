@@ -51,7 +51,7 @@ class WorkLimit(RuntimeError):
 
 class Model:
     def __init__(self, problem: Problem, hydraulic: Hydraulics, matrix: float, macro: float,
-                 wall_height=None):
+                 wall_height=None, soil=None):
         problem.validate()
         p = problem.parameters
         if not (p.theta_r*p.depth <= matrix < p.theta_s*p.depth and macro > 0):
@@ -62,9 +62,12 @@ class Model:
                 hydraulic.conductivity >= 0 and hydraulic.contact_coefficient >= 0):
             raise ValueError('Hydraulics bounds')
         initial_head = (matrix/p.depth-p.theta_s)/hydraulic.retention_slope
-        if hydraulic.contact_coefficient*math.sqrt(-initial_head) > 1:
+        if soil is None and hydraulic.contact_coefficient*math.sqrt(-initial_head) > 1:
             raise ValueError('Outside supported contact multiplier')
         self.problem, self.hydraulic = problem, hydraulic
+        self.soil = soil
+        if soil is not None and (p.theta_s != soil.theta_s or p.theta_r != soil.theta_r):
+            raise ValueError('Soil/stock parameter mismatch')
         if wall_height is not None and not (math.isfinite(wall_height) and wall_height > 0):
             raise ValueError('Wall height')
         self.wall_height = wall_height
@@ -73,7 +76,8 @@ class Model:
 
     def identity(self):
         return dict(problem=asdict(self.problem), hydraulics=asdict(self.hydraulic),
-                    initial_matrix=self.initial_matrix, total=self.total, wall_height=self.wall_height)
+                    initial_matrix=self.initial_matrix, total=self.total, wall_height=self.wall_height,
+                    soil=None if self.soil is None else self.soil.identity())
 
     def initial(self):
         return self.at_time(State(0., self.initial_matrix, self.total-self.initial_matrix,
@@ -182,6 +186,10 @@ class Model:
                 hm = (theta-p.theta_s)/h.retention_slope
                 hw = h.base_head+macro/h.macro_area
                 darcy = h.conductivity*(1-h.contact_coefficient*math.sqrt(-hm))*max(hw-hm, 0.)
+                if self.soil is not None:
+                    hm, conductivity = self.soil.from_theta(theta)
+                    factor = 1-(1-self.soil.parallel)*((p.theta_s-theta)/(p.theta_s-p.theta_r))**p.alpha
+                    darcy = h.conductivity*conductivity*factor*max(hw-hm, 0.)
                 transformed = 0.
                 for patch, wall, age0 in zip(state.patches, self.problem.walls, ages):
                     if not patch.wet:
