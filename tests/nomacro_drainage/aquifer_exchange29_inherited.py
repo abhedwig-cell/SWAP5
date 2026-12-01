@@ -23,7 +23,7 @@ def parent_admission(current):
  assert q['functional_completeness']=='PARTIAL' and q['scientific_equivalence']=='NOT_QUALIFIED' and q['fixed_RC3_changed'] is False
  assert q['old_SOURCE_BUILD_or_reader_identities_rebound'] is False and q['kernel_and_global_B1_manifest_changed'] is False
  for name in ['ROOT_CONCENTRATION28_MERGE_RECEIPT_V1.json','ROOT_CONCENTRATION28_ADMISSION_RAW_V1.json','ROOT_CONCENTRATION28_ADMISSION_RAW_V1.zip']:assert (current/name).read_bytes()==(proof/name).read_bytes()
- logs=0
+ logs=0;explicit_head_checkouts=0
  with ExitStack() as stack:
   admitted=Archive(proof,'ROOT_CONCENTRATION28_ADMISSION_RAW_V1',stack)
   assert admitted.record['sha256']==q['admission_archive']['sha256']=='88f23ee17d483d20b674a8dc0919e5bb98e5388303167d21c0829a9e50881fcb'
@@ -38,13 +38,26 @@ def parent_admission(current):
   for store,name,count,source,workflows in [(prior,'ROOT_CONCENTRATION28_PR_FINAL_SUCCESS_ORIGINAL_LOG_CUSTODY_V1.json',40,q['qualified_candidate'],25),(admitted,'ROOT_CONCENTRATION28_ACTUAL_MERGE_SUCCESS_ORIGINAL_LOG_CUSTODY_V1.json',7,PARENT,6)]:
    custody=json.loads(store.get(name));assert len(custody['jobs'])==count and custody['workflow_count']==workflows and custody['original_bytes_normalized'] is False
    for item in custody['jobs']:
-    assert item['actual_source']==source and item['conclusion']=='success' and item['exact_checkout_printed_in_original_log'] is True
+    assert item['actual_source']==source and item['conclusion']=='success'
+    expected_checkout=q['synthetic_merge'] if source==q['qualified_candidate'] else PARENT
+    assert item['actual_synthetic_or_merge']==expected_checkout
     original=store.get(item['original_log']);assert len(original)==item['bytes'] and SHA(original)==item['sha256']
     prefix=item['original_log'].removesuffix('_ORIGINAL_CI_V1.log');job_raw=store.get(prefix+'_ORIGINAL_API_V1.json');run_raw=store.get(prefix+'_RUN_ORIGINAL_API_V1.json')
     assert SHA(job_raw)==item['original_job_api_sha256'] and SHA(run_raw)==item['original_run_api_sha256']
     job,run=json.loads(job_raw),json.loads(run_raw);assert job['id']==item['job_id'] and job['run_id']==run['id']==item['run_id']
-    assert job['head_sha']==run['head_sha']==source and job['conclusion']==run['conclusion']=='success';logs+=1
+    assert job['head_sha']==run['head_sha']==source and job['conclusion']==run['conclusion']=='success'
+    if item['exact_checkout_printed_in_original_log'] is True:
+     assert expected_checkout.encode() in original
+    else:
+     assert item['exact_checkout_printed_in_original_log'] is False and source==q['qualified_candidate']
+     assert run['path']=='.github/workflows/f-mig431-low08a-qualification.yml' and job['name']=='qualify'
+     workflow=git('show',source+':'+run['path'])
+     assert b'ref: ${{ github.event.pull_request.head.sha || github.sha }}' in workflow
+     assert ('git checkout --progress --force '+source).encode() in original and source.encode() in original
+     explicit_head_checkouts+=1
+    logs+=1
   controls=Archive(proof,'ROOT_CONCENTRATION28_CURRENT_NEGATIVE_CUSTODY_RAW_V2',stack);assert controls.record['sha256']=='e3a656b8e53ffb9ca968bdfb1fb3dd89a61410c927165393cacf4c88d42fae74'
   for store in [admitted,prior,controls]:
    for name in store.names:store.get(name)
- return dict(status='GENUINE_ROOT28_MERGE_PUBLIC_PUBLICATION47_ORIGINAL_CI_LOGS_AND_CURRENT_CONTROL_CUSTODY_PASS',actual_parent=PARENT,actual_immutable_admission=ADMISSION,actual_receipt_sha256=SHA(raw),actual_terminal_original_logs=logs,inherited_default_contexts=1988,corrected_reference_contexts=12,old_frozen_owner_executed_on_current_HEAD=False,old_HEAD_or_source_projected=False,compiler_executions=0,model_executions=0)
+ assert explicit_head_checkouts==1
+ return dict(actual_explicit_PR_head_checkout_jobs=explicit_head_checkouts,status='GENUINE_ROOT28_MERGE_PUBLIC_PUBLICATION47_ORIGINAL_CI_LOGS_AND_CURRENT_CONTROL_CUSTODY_PASS',actual_parent=PARENT,actual_immutable_admission=ADMISSION,actual_receipt_sha256=SHA(raw),actual_terminal_original_logs=logs,inherited_default_contexts=1988,corrected_reference_contexts=12,old_frozen_owner_executed_on_current_HEAD=False,old_HEAD_or_source_projected=False,compiler_executions=0,model_executions=0)

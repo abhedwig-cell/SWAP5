@@ -27,5 +27,15 @@
     "repair": "Use new original-schema reader supporting original parts, byte_parts and genuine single-file metadata; retain literal original manifest and raw hashes",
     "model_executions": 0,
     "compiler_executions": 0
+  },
+  "third_original_reader_failure": {
+    "actual_observer": "5239021de804263cb5bae46c9057d92c5309d21a",
+    "error": "Observer wrongly required synthetic checkout flag True for every PR job; original LOW08A workflow deliberately checks out PR head",
+    "actual_original_job": 142742312882,
+    "actual_original_checkout": "4f08dad09687bf0cb7c1d42f1541ca9d2939054f",
+    "same_whole_tree_as_actual_canonical_and_synthetic": true,
+    "repair": "Preserve original False collector flag and all raw bytes. Independently require exact versioned explicit-head workflow, authentic job/run API source, original literal checkout command and full source SHA. All other39 PR and7 canonical logs require original expected synthetic/actual checkout.",
+    "compiler_executions": 0,
+    "model_executions": 0
   }
 }
