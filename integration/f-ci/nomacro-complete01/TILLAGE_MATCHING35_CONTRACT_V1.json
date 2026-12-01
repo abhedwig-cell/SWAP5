@@ -1,5 +1,5 @@
 {
-  "status": "IMPLEMENTED_NOT_QUALIFIED",
+  "status": "WINDOWS_ORIGINAL_REFERENCE_COMPONENT_PASS_INDEPENDENT_AND_PORTABLE_PENDING",
   "parent_canonical": "b9200802b93ff8d9bbbdf5d078c28052a11e6dff",
   "owning_reference": "reference/swap-4.3.1/patches/NOMACRO-TILLAGE-MATCHING-READS-01/manifest.json",
   "scope": "Original matching table lifetime and derived-slope read guard; explicit separate reference, original code/data and native identities retained.",
@@ -13,5 +13,10 @@
   ],
   "functional_completeness": "PARTIAL_DENOMINATOR_UNKNOWN",
   "scientific_equivalence": "NOT_QUALIFIED",
-  "fixed_RC3_changed": false
+  "fixed_RC3_changed": false,
+  "actual_Windows_source": "e0e573ffc339539c3c4e40af931831af7e0c30ae",
+  "actual_fresh_cold_contexts": 24,
+  "actual_native_corruption_refusals": 192,
+  "actual_foreign_original_reference_refusals": 24,
+  "canonical_parent_admission": "604d8acd5f50345c39bc06051aa8cbf0b8683d42; actual canonicalb920 public/publication and all4push workflows pass"
 }
