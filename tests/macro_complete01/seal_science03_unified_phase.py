@@ -22,6 +22,14 @@ def run():
             for d in (r['diagnostics'],r['followup']):
                 assert d['work_evaluations']<=20000
                 assert max(abs(d['matrix_residual']),abs(d['macro_residual']))<2e-14
+                for segment in d['segments']:
+                    if segment['phase']=='SATURATED':
+                        signs=segment['certificate']['endpoint_signs']
+                        assert float(signs[0]['residual'][1])<0<float(signs[1]['residual'][0])
+            with zipfile.ZipFile(RAW/'before-outward-endpoint-proof.zip') as before:
+                previous=json.loads(before.read('raw/'+r['optimization']+'-'+seep+'.json'))
+                assert r['whole_native_sha256']==previous['whole_native_sha256']
+                assert r['final_native_sha256']==previous['final_native_sha256']
             rows.append(r)
     routes=[json.loads(p.read_text()) for p in RAW.glob('*-route.json')]
     assert len(routes)==4 and all(r['returncode']==0 and r['seconds']<20 for r in routes)
@@ -34,7 +42,8 @@ def run():
         initial_ray_root='EXACTLY_ONE_ROOT_REAL_FROZEN_QUADRATURE_INITIAL_DRY_RAY',
         initial_ray_time_bracket=rows[0]['ray_certificate']['time_bracket'],
         ray_scope=rows[0]['ray_certificate']['limitation'],
-        saturated_root='Full selected physical z bracket has outward positive derivative bound and numerical opposite endpoint signs; isolated root unique in declared real equation.',
+        saturated_root='Full selected physical z bracket has outward positive derivative bound and outward strict opposite endpoint signs; exactly one root in declared real equation.',
+        strengthened_endpoint_proof_native_postimages_unchanged=True,
         max_normalized_native_quadrature_difference=max(x['maximum_difference'] for r in rows for x in r['normalized_quadrature_controls']),
         independent_reference='Fortran real128 Youngs quadratic and Ernst quartic; saturated segment only, actual same post-event stock and native Ksat.',
         max_independent_fortran_difference=max(r['independent_fortran_max_difference'] for r in rows),
@@ -73,7 +82,9 @@ def run():
         r=json.loads((RECORD/(stem+'_PRESERVATION.json')).read_text());assert sha(RECORD/r['archive'])==r['sha256'];priors.append(r)
     manifest=dict(format='CONTENT_ADDRESSED_SCIENTIFIC_EVIDENCE_V1',files=files,required_prior_archives=priors,
                   source_checkpoint=q['source_checkpoint'])
-    archive=RECORD/'SCIENCE03_UNIFIED_PHASE_EVIDENCE.zip'
+    prior_archive=RECORD/'SCIENCE03_UNIFIED_PHASE_EVIDENCE.zip'
+    priors.append(dict(archive=prior_archive.name,sha256=sha(prior_archive),scope='Immutable earlier qualification, before stronger endpoint signs'))
+    archive=RECORD/'SCIENCE03_UNIFIED_PHASE_R1_EVIDENCE.zip'
     with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
         z.writestr('MANIFEST.json',json.dumps(manifest,indent=2))
         for name,value in blobs.items():z.writestr(name,value)
@@ -84,11 +95,14 @@ def run():
         blobs=len(blobs),all_members_read_and_hash_verified=True,required_prior_archives=[r['archive'] for r in priors])
     (RECORD/'SCIENCE03_UNIFIED_PHASE_PRESERVATION.json').write_text(json.dumps(receipt,indent=2)+'\n')
     status=json.loads((RECORD/'STATUS.json').read_text())
+    later_progress={k:status[k] for k in ('stage','current_hypothesis','next_action')} if status['science03'].get('desaturation_memory_contract') else {}
     status['stage']='SCIENCE03_INITIAL_DRY_SATURATION_RAY_AND_SATURATED_PRESSURE_PHASE_QUALIFIED_SELECTED'
     status['current_hypothesis']='The intrinsic-basis material owner now crosses its certified initial-dry saturation ray without stock/reference/history jumps and continues under one saturated pressure/stock owner with both explicit Youngs/Ernst unit-cell dry-wall options. O0/O2 native/history/rollback/retry are exact, and independent real128 saturated polynomials agree. The proof covers declared real quadrature equations only; arbitrary-prefix saturation, desaturation, overflow, topology, complete accuracy and field integration remain open. Original full day66 root remains UNKNOWN; whole production science RouteC.'
     status['next_action']='Close the absorption activation-epoch/reference contract for desaturation while retaining physical wet-birth history and accumulated common T. Qualify an independently derived drainage-onset limit before cycle implementation. Then establish arbitrary-prefix event/root guards, complete phase-cycle accuracy/topology and bounded history cost before canonical/full-profile integration. No original field period has been repeated.'
     status['science03']['unified_phase_qualification']='SCIENCE03_UNIFIED_PHASE_QUALIFICATION.json'
     status['science03']['unified_phase_preservation']='SCIENCE03_UNIFIED_PHASE_PRESERVATION.json'
+    status['science03']['unified_phase_outward_endpoint_signs']=True
+    status.update(later_progress)
     (RECORD/'STATUS.json').write_text(json.dumps(status,indent=2)+'\n')
     print(json.dumps({k:q[k] for k in ('status','max_proposal_work','max_separate_stock_residual','max_independent_fortran_difference','max_route_seconds')}));print(json.dumps(receipt))
 

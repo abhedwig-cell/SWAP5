@@ -70,22 +70,31 @@ class PhaseModel(Model):
 
     def saturated_certificate(self,old,dt,tick):
         pending=[(old.level,1.)];accepted=[];queries=0
+        def pressure(z):
+            dry=V(I(max(0,(1-z).v.lo),max(0,(1-z).v.hi)),-1)
+            H=self.H*dry if self.seepage=='youngs' else self.Ksat*dry/(100/8+dry*dry+(10*math.log(10)/math.pi)*dry)
+            return (self.vertical*.5+self.E*z*z/2)/(self.vertical+self.E*z+H)
         while pending:
             tick();queries+=1
             if queries>256:raise WorkLimit('Saturated phase interval box limit')
             a,b=pending.pop();z=V(I(a,b),1)
             # d=1-z is a known physical nonnegative dry height. Intersect
             # outward roundoff with that domain, preserving derivative -1.
-            dry=V(I(max(0,(1-z).v.lo),max(0,(1-z).v.hi)),-1)
-            H=self.H*dry if self.seepage=='youngs' else self.Ksat*dry/(100/8+dry*dry+(10*math.log(10)/math.pi)*dry)
-            head=(self.vertical*.5+self.E*z*z/2)/(self.vertical+self.E*z+H)
-            derivative=I(.05)+I(dt*self.vertical)*head.d
+            head=pressure(z)
+            derivative=I(.05)+I(dt)*I(self.vertical)*head.d
             if derivative.lo>0:
                 accepted.append(dict(level=[a,b],derivative=derivative.record()));continue
             if a==b or (a+b)/2 in (a,b):raise WorkLimit('Saturated phase derivative unresolved')
             mid=(a+b)/2;pending.extend(((a,mid),(mid,b)))
+        endpoints=[]
+        R=self.rate(old.time,old.time+dt)
+        for endpoint in (old.level,1.):
+            tick();z=V(I(endpoint),1);head=pressure(z)
+            residual=I(.05)*z.v-old.macro-I(dt)*(I(R)+I(self.vertical)*(I(.5)-head.v))
+            endpoints.append(dict(level=endpoint,residual=residual.record()))
         return dict(status='STRICTLY_INCREASING_SATURATED_STOCK_RESIDUAL_REAL_EQUATION',
                     boxes=accepted,queries=queries,box_cap=256,
+                    endpoint_signs=endpoints,
                     scope='Frozen native saturated conductance and declared unit-cell seepage law; no full-profile equivalence or IEEE/libm proof')
 
     def saturated(self,old,end,tick):
@@ -95,6 +104,9 @@ class PhaseModel(Model):
             tick();return .05*z-old.macro-dt*(R+self.vertical*(.5-self.pressure(z)))
         lo=old.level;hi=1.;fl=residual(lo);fh=residual(hi)
         if fl>2e-15 or fh<0:raise EventRequired('Saturated storage endpoint requires overflow/event controller')
+        if not (float(certificate['endpoint_signs'][0]['residual'][1])<0
+                and float(certificate['endpoint_signs'][1]['residual'][0])>0):
+            raise WorkLimit('Saturated real-equation endpoint signs unresolved')
         if abs(fl)<=2e-15:z=lo
         elif abs(fh)<=2e-15:z=hi
         else:
