@@ -11,7 +11,8 @@ def audit(prefix,continuation=None):
  parts=[raw]
  if continuation is not None:
   result=json.loads((continuation/'RESULT.json').read_bytes())
-  assert result['status']=='ACTUAL_ORIGINAL1096_DAY_PERIOD_WITH1061_NEW_CONTINUATION_DAYS_AND_FIVE_EXACT_COLD_NATIVE_OUTPUT_WINDOWS_PASS'
+  assert result['status']==('ACTUAL_ORIGINAL1096_DAY_PERIOD_WITH1061_NEW_CONTINUATION_DAYS_AND_FIVE_EXACT_COLD_NATIVE_OUTPUT_WINDOWS_PASS' if first['days']==35 else 'ACTUAL_ORIGINAL1096_DAY_PERIOD_WITH1091_NEW_CONTINUATION_DAYS_AND_FIVE_EXACT_COLD_NATIVE_OUTPUT_WINDOWS_PASS')
+  assert first['days'] in (5,35) and result['original_prefix_days']==first['days'] and result['actual_new_primary_days']==1096-first['days']
   assert result['actual_original_profile_sha256']==SHA((prefix/'RESULT.json').read_bytes())
   assert result['original_prefix_journal_sha256']==SHA(raw) and len(result['cold'])==5
   parts.append((continuation/'continuation/daily.jsonl').read_bytes())

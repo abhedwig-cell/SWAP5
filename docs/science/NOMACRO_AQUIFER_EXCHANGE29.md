@@ -160,3 +160,13 @@ two-case job, original900second primary cap. The source change affects daily
 integration throughout, so original V1 full qualifications cannot qualify V2.
 The original unchanged V1 Ubuntu cohort is not retriggered. No RC3/default or
 scientific-equivalence claim changes; V2 remains unadmitted pending actual proof.
+
+
+Select Windows O0 V2 soil-transfer continuation from the genuine existing day5
+native checkpoint:1091new primary days, five original cold/native/output windows,
+unchanged900second primary cap. The test controller accepts precisely5or35-day
+qualified prefixes and records the actual prefix/new-day counts and distinct
+status text; existing35-day evidence format stays unchanged. No completed
+qualified prefix is rerun. Actual original executable, BUILD and checkpoint
+binding remain authoritative at their actual paths. Independently validate the
+new5-prefix reader branch and the retained35-prefix archive branch.
