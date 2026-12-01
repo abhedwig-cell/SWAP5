@@ -11,19 +11,36 @@ import zipfile
 
 R = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(R / 'tests/nomacro_drainage'), str(R / 'tests/nomacro_scheduled_subsurface'), str(R / 'app/hybrid_water')]
-from explicit_bottom9_runtime import m, own
+from explicit_bottom9_runtime import m
 
 SHA = lambda raw: hashlib.sha256(raw).hexdigest()
+
+
+def retained_cold(build, reference, project, out):
+    """Audit already executed compatibility cold worker; do not run it again."""
+    m.validate_bundle(build, reference, project)
+    warm, cold = out / 'trajectory', out / 'own1'
+    data, resumed = m.rows(warm), m.rows(cold)
+    assert len(data) == 2 and len(resumed) == 1
+    m.check(data); m.check(resumed)
+    assert m.physical(resumed) == m.physical(data[1:2])
+    assert m.csvlines(cold / 'original/result_output.csv')[-1:] == m.csvlines(warm / 'original/result_output.csv')[3:4]
+    with zipfile.ZipFile(warm / 'accepted-column-1-day-2.zip') as left, zipfile.ZipFile(cold / 'accepted-column-1-day-2.zip') as right:
+        for name in ['macro.bin', 'result.end']: assert left.read(name) == right.read(name)
+    return dict(start=1, end=2, exact_physical=True, exact_csv=True, exact_native=True,
+                original_executed_cold_reused=True, new_model_executions=0)
 
 
 def main():
     p = argparse.ArgumentParser()
     for key in ['reference-work', 'input-root', 'build-root', 'output']: p.add_argument('--' + key, type=Path, required=True)
     p.add_argument('--optimization', choices=['O0', 'O2'], required=True)
+    p.add_argument('--reuse-actual-first', type=Path)
     a = p.parse_args(); git = lambda *args: subprocess.check_output(['git', *args], cwd=R)
     head = git('rev-parse', 'HEAD').decode().strip()
     assert not git('status', '--porcelain=v1', '--untracked-files=all', '--ignored')
-    assert a.build_root.is_dir() and not list(a.build_root.iterdir())
+    assert a.build_root.is_dir()
+    if not a.reuse_actual_first: assert not list(a.build_root.iterdir())
     a.output.mkdir()
     q = dict(status='RUNNING_CONTROLLED_ORIGINAL_DEFAULT_ZERO_SEAM_NOT_FIELD_DATA_OR_ADMISSION',
              actual_source=head, optimization=a.optimization, primary_days_selected=4,
@@ -42,15 +59,31 @@ def main():
                    '--reference-work', str(a.reference_work), '--build-only', '--donor-opt', a.optimization,
                    '--kernel-opt', a.optimization, '--output', str(build)]
             started = time.perf_counter()
-            with (out / 'build.stdout').open('xb') as stdout, (out / 'build.stderr').open('xb') as stderr:
-                result = subprocess.run(cmd, cwd=R, stdout=stdout, stderr=stderr, timeout=240)
-            result.check_returncode()
+            producer = head
+            if a.reuse_actual_first and variant == 'controlled-explicit-zero':
+                prior_raw = (a.reuse_actual_first / 'RESULT.json').read_bytes(); prior = json.loads(prior_raw)
+                assert prior['status'] == 'FAILED_ACTUAL_ORIGINAL_OPTIONAL_DEFAULT_SEAM_NOT_QUALIFIED'
+                assert prior['optimization'] == a.optimization and prior['error'] == 'TypeError("\'NoneType\' object is not subscriptable")'
+                producer = prior['actual_source']
+                assert not git('diff', '--name-only', producer, head, '--', 'app', 'src', 'tools', 'reference')
+                out = a.reuse_actual_first / variant
+                cold = retained_cold(build, a.reference_work, project, out)
+                data = m.rows(out / 'trajectory')
+                trajectory = dict(status='RETAINED_ACTUAL_TWO_DAY_PASS_ORIGINAL_JOURNAL_NOT_REWRITTEN', days=2,
+                                  budgets=m.check(data), actual_prior_failed_observer_sha256=SHA(prior_raw),
+                                  new_model_executions=0, new_compiler_executions=0)
+            else:
+                with (out / 'build.stdout').open('xb') as stdout, (out / 'build.stderr').open('xb') as stderr:
+                    result = subprocess.run(cmd, cwd=R, stdout=stdout, stderr=stderr, timeout=240)
+                result.check_returncode()
+                trajectory, data = m.trajectory(build, a.reference_work, project, out / 'trajectory', 2, {1, 2}, 120)
+                cold = m.own(build, a.reference_work, project, out / 'trajectory', data, 1, 2, out / 'own1')
             meta, _ = m.validate_bundle(build, a.reference_work, project)
-            trajectory, data = m.trajectory(build, a.reference_work, project, out / 'trajectory', 2, {1, 2}, 120)
-            cold = own(build, a.reference_work, project, out / 'trajectory', data, 1, 2, out / 'own1')
-            item = dict(variant=variant, actual_binary_producer_source=head, input_root=str(inputs),
+            item = dict(variant=variant, actual_binary_producer_source=producer, input_root=str(inputs),
                         input_inventory=m.e.inventory(inputs), actual_project_case=project.case, build_root=str(build),
                         actual_BUILD_sha256=SHA((build / 'BUILD.json').read_bytes()), build_command=cmd,
+                        actual_trajectory_root=str(out / 'trajectory'), actual_cold_root=str(out / 'own1'),
+                        build_mode='RETAINED_GENUINE_PRIOR_SOURCE' if producer != head else 'FRESH_OWN_SOURCE',
                         trajectory=trajectory, cold=cold, seconds=time.perf_counter() - started,
                         original_BUILD_source_or_native_envelopes_rewritten=False)
             q['contexts'].append(item); save(); products[variant] = (out, build, meta)
@@ -66,6 +99,7 @@ def main():
                 for member in ['macro.bin', 'result.end']: assert left.read(member) == right.read(member)
         q.update(status='ACTUAL_ORIGINAL_DEFAULT_ZERO_EXPLICIT_OMITTED_TWO_DAY_NATIVE_COLD_AND_COMPLETE_JOURNALS_EXACT_NOT_ADMITTED',
                  actual_primary_days=4, actual_cold_windows=2, both_complete_native_payload_pairs_exact=True,
+                 new_primary_days_executed_by_current_observer=2 if a.reuse_actual_first else 4,
                  distinct_original_input_and_native_binding_preserved=True)
     except Exception as error:
         q.update(status='FAILED_ACTUAL_ORIGINAL_OPTIONAL_DEFAULT_SEAM_NOT_QUALIFIED', error=repr(error)); raise
