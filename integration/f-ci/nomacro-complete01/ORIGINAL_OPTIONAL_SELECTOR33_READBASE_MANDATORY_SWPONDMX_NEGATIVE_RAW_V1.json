@@ -1,0 +1,637 @@
+{
+  "archive": "ORIGINAL_OPTIONAL_SELECTOR33_READBASE_MANDATORY_SWPONDMX_NEGATIVE_RAW_V1.zip",
+  "bytes": 2755942,
+  "sha256": "7c4b47816ac223b67d2fbe75a507d7325cdac8dfd6aa59921d6e3a934c54ce73",
+  "parts": [
+    {
+      "file": "ORIGINAL_OPTIONAL_SELECTOR33_READBASE_MANDATORY_SWPONDMX_NEGATIVE_RAW_V1.zip",
+      "bytes": 2755942,
+      "sha256": "7c4b47816ac223b67d2fbe75a507d7325cdac8dfd6aa59921d6e3a934c54ce73"
+    }
+  ],
+  "members": {
+    "observations/O0/RESULT.json": {
+      "bytes": 4512,
+      "sha256": "6e3366428bc6d028b28eba618827b189a01bd2170af9f0b63472aa4979dec623"
+    },
+    "observations/O0/omitted-both/build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/O0/omitted-both/build.stdout": {
+      "bytes": 101,
+      "sha256": "d021fa9b8bb72bfb22f3a967492ae8e6a333a4ba3ae5c9497610ce5a26a3175f"
+    },
+    "observations/O0/omitted-both/trajectory/BUILD.json": {
+      "bytes": 38780,
+      "sha256": "0cddd3e84385d6ce3c71c2f11c4f8c595d3f2e0615b60b6c1a31fd7cdb0f9f58"
+    },
+    "observations/O0/omitted-both/trajectory/kernel.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/O0/omitted-both/trajectory/kernel.stdout": {
+      "bytes": 34,
+      "sha256": "bf7876ea2cd9f1f13a31b3e1f7fde3104305669046aca240404542a2da18fc34"
+    },
+    "observations/O0/omitted-both/trajectory/original/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "observations/O0/omitted-both/trajectory/original/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "observations/O0/omitted-both/trajectory/original/donor.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/O0/omitted-both/trajectory/original/donor.stdout": {
+      "bytes": 392,
+      "sha256": "dd9feedcfcacecacd25e357880d25d4ee174a3990a8dbc0bfeb05d1f92559266"
+    },
+    "observations/O0/omitted-both/trajectory/original/grass.crp": {
+      "bytes": 30659,
+      "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882"
+    },
+    "observations/O0/omitted-both/trajectory/original/maize.crp": {
+      "bytes": 24168,
+      "sha256": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33"
+    },
+    "observations/O0/omitted-both/trajectory/original/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "observations/O0/omitted-both/trajectory/original/potato.crp": {
+      "bytes": 30701,
+      "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707"
+    },
+    "observations/O0/omitted-both/trajectory/original/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "observations/O0/omitted-both/trajectory/original/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "observations/O0/omitted-both/trajectory/original/swap.err": {
+      "bytes": 662,
+      "sha256": "2fad189cf2d7be51d4505381107d6952fb58c913971f6fcf574c8a4eee73e3c8"
+    },
+    "observations/O0/omitted-both/trajectory/original/swap.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/O0/omitted-both/trajectory/original/swap.swp": {
+      "bytes": 36866,
+      "sha256": "d22c2c5eb2ac6e5ef6ca53c73d7a9f58ad487cfeb2515b31ba20739e2fac13e0"
+    },
+    "builds/O0/omitted-both/boundtop.f90": {
+      "bytes": 12149,
+      "sha256": "e8ea2890edd6bdcf0446ce6e7c60562da23ecd6dc0019584b9ea6a2de9c24010"
+    },
+    "builds/O0/omitted-both/boundtop.o": {
+      "bytes": 21317,
+      "sha256": "0d525256795be44c8452acf4948b794270517c082c74aaca34f57d9304e8d96c"
+    },
+    "builds/O0/omitted-both/BUILD.json": {
+      "bytes": 38782,
+      "sha256": "64a058248f9ada0f70fd96df1a8f6ea156392409d560d66eea4d3396ede379a3"
+    },
+    "builds/O0/omitted-both/day_donor.exe": {
+      "bytes": 2105088,
+      "sha256": "042fac3014d120c287c8de2390a2b1898d05beffd2f8ee78ac601449acdc0acc"
+    },
+    "builds/O0/omitted-both/day_kernel.exe": {
+      "bytes": 364079,
+      "sha256": "fb130f92757aaa33b5b0f6c6737e6bd3274a7728d3df9ab8dd4802b618e4efb4"
+    },
+    "builds/O0/omitted-both/headcalc.f90": {
+      "bytes": 27262,
+      "sha256": "fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b"
+    },
+    "builds/O0/omitted-both/headcalc.o": {
+      "bytes": 56054,
+      "sha256": "b0cff3d8f4448acc06984e550f57cfddaa0d491fdbec1f97451110ca2a9167a7"
+    },
+    "builds/O0/omitted-both/hybrid_day_window.mod": {
+      "bytes": 366,
+      "sha256": "911b49f55990e262040cce187c963668eba4d0993e826894a20bec2d971f04fc"
+    },
+    "builds/O0/omitted-both/hybrid_step_budget.mod": {
+      "bytes": 1099,
+      "sha256": "fea8cd19ba097c0487ec766ecd545e1d61609f06459de05dc4fa3016ff22d4f7"
+    },
+    "builds/O0/omitted-both/hybrid_step_budget.o": {
+      "bytes": 12352,
+      "sha256": "e000a43d12f7e5d184597a72d6cb5cc2af1a07b5cb13a417f1acc529869808bd"
+    },
+    "builds/O0/omitted-both/irrigation.f90": {
+      "bytes": 82984,
+      "sha256": "62b07bc97439845dd88e764eff979dc173faeed0492651a87e4a4c1255137c66"
+    },
+    "builds/O0/omitted-both/irrigation.o": {
+      "bytes": 82092,
+      "sha256": "ff5b87299ebe42116ce97649f0aaf43723af3776369ca55496392fd28503507a"
+    },
+    "builds/O0/omitted-both/macropore.f90": {
+      "bytes": 90397,
+      "sha256": "aa4e1788a4882c119527d47f358e1d2b90b72780294d290eb3ab7388261f35af"
+    },
+    "builds/O0/omitted-both/macropore.o": {
+      "bytes": 504976,
+      "sha256": "49704703125979275fc35548dee9a55c878039eed328bbb1a1880a9a1cd21cb9"
+    },
+    "builds/O0/omitted-both/mod_accepted_trajectory_directional_publication.mod": {
+      "bytes": 4417,
+      "sha256": "54184df44f860cbba7c53c94035f4df3d4ec150403dcdf1c6b8444934489a92f"
+    },
+    "builds/O0/omitted-both/mod_accepted_trajectory_directional_sensitivity.mod": {
+      "bytes": 4709,
+      "sha256": "cadc559986ceecd90866c3f9e9635224699063d96052f409a4e272c0922d7f93"
+    },
+    "builds/O0/omitted-both/mod_canonical_contracts.mod": {
+      "bytes": 12974,
+      "sha256": "9e38688b54853b5c7a1b4ed4f8a4a90f27edbe8719edafe8c5fb95d74e095482"
+    },
+    "builds/O0/omitted-both/mod_canonical_interval_runtime.mod": {
+      "bytes": 12951,
+      "sha256": "48b870166a41bd2323be5ecd7dce5632faebfe590ee7b3e52ee9d29d30bac263"
+    },
+    "builds/O0/omitted-both/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "builds/O0/omitted-both/mod_cropdevelopment.mod": {
+      "bytes": 2349,
+      "sha256": "c47ba6f4f7b48624986fc6063592e773ce8cf83b3d971b0bde7a851cc4a2066b"
+    },
+    "builds/O0/omitted-both/MOD_cropdevelopment.o": {
+      "bytes": 113618,
+      "sha256": "6a444a351d376aab7c70b2a9c44636203d69090973395a6b91897292e94ae309"
+    },
+    "builds/O0/omitted-both/mod_fmr_soil_water_application_host.mod": {
+      "bytes": 1313,
+      "sha256": "0f29a4e295f13b5cac97fe7900e8dd0829e1ab4d7adcd25b4f43b1cbf721101c"
+    },
+    "builds/O0/omitted-both/mod_groundwater_coupling_contract.mod": {
+      "bytes": 4100,
+      "sha256": "dd3624fda727a7dd40cb1458256662d7c107636179f6d8e3e0b32ce019c0e6b0"
+    },
+    "builds/O0/omitted-both/mod_groundwater_interface_mass_ledger.mod": {
+      "bytes": 6592,
+      "sha256": "a8f874e48ac1c86f42d29003b7ac0c2a4e5c067fd69999582370eeecfc9bb6c8"
+    },
+    "builds/O0/omitted-both/mod_groundwater_swap_forcing_adapter.mod": {
+      "bytes": 24540,
+      "sha256": "3ac8dbbdaa9632a473fef14721974b5de64dbb39d1df3c8ced8f02bc3a49189f"
+    },
+    "builds/O0/omitted-both/mod_groundwater_swap_transaction_participant.mod": {
+      "bytes": 27203,
+      "sha256": "d792c0b8ae3e103cc9bd1a73370a91b1c92ef0555e836c7f3395e1bfb5b3fc78"
+    },
+    "builds/O0/omitted-both/mod_irrigation.mod": {
+      "bytes": 4286,
+      "sha256": "618b437ce47a9911ba93e91d8c30f32cd14683088d2669449f63c694a0409765"
+    },
+    "builds/O0/omitted-both/mod_kernel_transactions.mod": {
+      "bytes": 23972,
+      "sha256": "1721cee5a08145e6945c26002cc2e126a41449672c8d767da799a79cb0f903d3"
+    },
+    "builds/O0/omitted-both/mod_macropore.mod": {
+      "bytes": 4157,
+      "sha256": "458782f1f2ac8affcbfdd7e1f2c32bf765bdc2c4431d3a530a40fc77c560e92b"
+    },
+    "builds/O0/omitted-both/mod_soil_water_accepted_step_direction_contract.mod": {
+      "bytes": 2006,
+      "sha256": "db54ebc9c6d2f1e5db4c907169f53bb1ae0bb5ca8c55e0863ba22d629068f58f"
+    },
+    "builds/O0/omitted-both/mod_solute.mod": {
+      "bytes": 897,
+      "sha256": "e870a752a45b72bf167f82715fe4b7a253772dc6a0226aa311a83787257bc66c"
+    },
+    "builds/O0/omitted-both/mod_solute.smod": {
+      "bytes": 1041,
+      "sha256": "2df1b7931fa7117b84cc3412985d73cfaa100799d62d6fc834c11a01d2d27e83"
+    },
+    "builds/O0/omitted-both/mod_solute@mod_calc_agetracer.smod": {
+      "bytes": 1420,
+      "sha256": "f67be816147a7f6978c302b4d95799dfe40b7b135fe7ab419caacddddf889226"
+    },
+    "builds/O0/omitted-both/mod_solute@mod_solute_cde.smod": {
+      "bytes": 1740,
+      "sha256": "cdc2aa77294de233e720e05d7fd173f11d0f4e5b9f8c4c170782faae95cbaa42"
+    },
+    "builds/O0/omitted-both/mod_subsurface_solute_source.f90": {
+      "bytes": 3023,
+      "sha256": "0a5cf80aa06eecf23ad408292b710e56d616a2236acb8b26f14527f0f838fd0f"
+    },
+    "builds/O0/omitted-both/mod_subsurface_solute_source.mod": {
+      "bytes": 1868,
+      "sha256": "a5cb6f76850e945fce2e5105a3c2eea27b0affc245746eca3300d9cd897d1254"
+    },
+    "builds/O0/omitted-both/mod_subsurface_solute_source.o": {
+      "bytes": 4106,
+      "sha256": "dd0186422bb4ae72c067d99e33d34380c8d4483ec2be3a23fb670f04176b0c5a"
+    },
+    "builds/O0/omitted-both/mod_top.mod": {
+      "bytes": 433,
+      "sha256": "1eb23fb10c946b5bedbedc0fde0dd2d2a743e8e80e89782138c2486aa241208d"
+    },
+    "builds/O0/omitted-both/mod_transaction_reference.mod": {
+      "bytes": 6815,
+      "sha256": "b46e6f85c656b446bab5ab0359533fc06c39198baaa5a21303714461fcd61bef"
+    },
+    "builds/O0/omitted-both/mod_wofost.mod": {
+      "bytes": 4134,
+      "sha256": "9cd3f46ded050cc8678a2f51b40f6b69aadb31ba25fd64f0166430e304fab08a"
+    },
+    "builds/O0/omitted-both/probe_kernel_donor.mod": {
+      "bytes": 36537,
+      "sha256": "1ef66137dc1539d56845abf27a661c11ec953fd9888bd84a1f89a74a655ee922"
+    },
+    "builds/O0/omitted-both/restart_publish.dll": {
+      "bytes": 30291,
+      "sha256": "028fa6849ee1e2fc823194052a98455510a9459dd4d31a7b679b26b8ce1c0df1"
+    },
+    "builds/O0/omitted-both/solute.f90": {
+      "bytes": 53859,
+      "sha256": "e6e85c2bebf7412985c973f7d690890361910ae54be615af6db90fd2513fc0fa"
+    },
+    "builds/O0/omitted-both/solute.o": {
+      "bytes": 99676,
+      "sha256": "995f220d9d049de6fc295ecc8508a98e9f3e6fe4ce504c795aef2e2e0e79ac09"
+    },
+    "builds/O0/omitted-both/swap.f90": {
+      "bytes": 28968,
+      "sha256": "8b9f03a74823fc60511ee0c06ce27111f07e97c552318b78ab11ca7019749a71"
+    },
+    "builds/O0/omitted-both/swap.o": {
+      "bytes": 47083,
+      "sha256": "9e4b793c6fc3728166f6ee2acebd3649c416e108d84b449b6f6d5368c5a71aa7"
+    },
+    "builds/O0/omitted-both/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "builds/O0/omitted-both/swapoutput.o": {
+      "bytes": 108185,
+      "sha256": "a7bc8f01faf46f34bdfb93aa7157fa1f0b54a3a801606a91012176efec8a03f1"
+    },
+    "builds/O0/omitted-both/swap_csv_output.f90": {
+      "bytes": 128040,
+      "sha256": "80ec8fd2df2fdbd3c7af634aeec2f8f6e525afae84e1aee46566420a76a4fa1d"
+    },
+    "builds/O0/omitted-both/swap_csv_output.mod": {
+      "bytes": 2955,
+      "sha256": "9cf061d7f26367fe26da8438746e423134b9c0fbeaf813fa68b1047fb9b16388"
+    },
+    "builds/O0/omitted-both/swap_csv_output.o": {
+      "bytes": 287733,
+      "sha256": "3e17bb5b18c3fb9d3e4f16c01987a269950d9342842ee5d2bbf21b5719ccd64a"
+    },
+    "builds/O0/omitted-both/swap_exchange.mod": {
+      "bytes": 1470,
+      "sha256": "1f666015d2741e0835066e4d51345d88165a713dd7f8fe068c3a7a5057ddf876"
+    },
+    "builds/O0/omitted-both/swap_main.f90": {
+      "bytes": 11632,
+      "sha256": "34b848057ef88bd3daada99ee9f9bb0ad11cc6b60f97596440b0ddb477fd4b7b"
+    },
+    "builds/O0/omitted-both/swap_main.o": {
+      "bytes": 11430,
+      "sha256": "ef9653a8b637b2767b13fd711b1b65bbc99fc2b8c5b5ff13ee3b453d3893dd81"
+    },
+    "builds/O0/omitted-both/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "builds/O0/omitted-both/wofost.o": {
+      "bytes": 105446,
+      "sha256": "6cf07dfdde8ad4a738b6ade18e54d3bf009f3125e40c9ddf9cb6a0516a8afcc4"
+    },
+    "observations/O2/RESULT.json": {
+      "bytes": 4511,
+      "sha256": "64b5657733235e1e0e22c287b228b7eaba977dd69fdeeecbfd42fbb7b2eb0977"
+    },
+    "observations/O2/omitted-both/build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/O2/omitted-both/build.stdout": {
+      "bytes": 101,
+      "sha256": "4b901a38e94ad02a6cd848854e6daddccf114f981c7429269ab7a4c3e74c0502"
+    },
+    "observations/O2/omitted-both/trajectory/BUILD.json": {
+      "bytes": 38780,
+      "sha256": "cfa0bb576b0c96a5ae251dd2a8a5dcd591e2a8371df6b0d6870f8f3be831f1ec"
+    },
+    "observations/O2/omitted-both/trajectory/kernel.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/O2/omitted-both/trajectory/kernel.stdout": {
+      "bytes": 34,
+      "sha256": "bf7876ea2cd9f1f13a31b3e1f7fde3104305669046aca240404542a2da18fc34"
+    },
+    "observations/O2/omitted-both/trajectory/original/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "observations/O2/omitted-both/trajectory/original/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "observations/O2/omitted-both/trajectory/original/donor.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/O2/omitted-both/trajectory/original/donor.stdout": {
+      "bytes": 392,
+      "sha256": "dd9feedcfcacecacd25e357880d25d4ee174a3990a8dbc0bfeb05d1f92559266"
+    },
+    "observations/O2/omitted-both/trajectory/original/grass.crp": {
+      "bytes": 30659,
+      "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882"
+    },
+    "observations/O2/omitted-both/trajectory/original/maize.crp": {
+      "bytes": 24168,
+      "sha256": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33"
+    },
+    "observations/O2/omitted-both/trajectory/original/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "observations/O2/omitted-both/trajectory/original/potato.crp": {
+      "bytes": 30701,
+      "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707"
+    },
+    "observations/O2/omitted-both/trajectory/original/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "observations/O2/omitted-both/trajectory/original/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "observations/O2/omitted-both/trajectory/original/swap.err": {
+      "bytes": 662,
+      "sha256": "2fad189cf2d7be51d4505381107d6952fb58c913971f6fcf574c8a4eee73e3c8"
+    },
+    "observations/O2/omitted-both/trajectory/original/swap.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/O2/omitted-both/trajectory/original/swap.swp": {
+      "bytes": 36866,
+      "sha256": "d22c2c5eb2ac6e5ef6ca53c73d7a9f58ad487cfeb2515b31ba20739e2fac13e0"
+    },
+    "builds/O2/omitted-both/boundtop.f90": {
+      "bytes": 12149,
+      "sha256": "e8ea2890edd6bdcf0446ce6e7c60562da23ecd6dc0019584b9ea6a2de9c24010"
+    },
+    "builds/O2/omitted-both/boundtop.o": {
+      "bytes": 18533,
+      "sha256": "00246fb917f11824bee971880e510d047f466a96bdf0cdda2b9149741187f9c4"
+    },
+    "builds/O2/omitted-both/BUILD.json": {
+      "bytes": 38782,
+      "sha256": "3ef111d863435e795ec3c65e04654d030fa99e337259fcf3530429092f2620fb"
+    },
+    "builds/O2/omitted-both/day_donor.exe": {
+      "bytes": 1999266,
+      "sha256": "0551e9c7194268a4c95b4486b52b71d6de2345da731daea3d2b7f87eafd41591"
+    },
+    "builds/O2/omitted-both/day_kernel.exe": {
+      "bytes": 255284,
+      "sha256": "d70629ddc5032617370663a9e9d8569022310410885b40e3384b2388d6616bfc"
+    },
+    "builds/O2/omitted-both/headcalc.f90": {
+      "bytes": 27262,
+      "sha256": "fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b"
+    },
+    "builds/O2/omitted-both/headcalc.o": {
+      "bytes": 46467,
+      "sha256": "2ca4854bf22bfef07deb5a44e1b939a118e75f2e37c10eb1f21d4ab9d60e1864"
+    },
+    "builds/O2/omitted-both/hybrid_day_window.mod": {
+      "bytes": 366,
+      "sha256": "911b49f55990e262040cce187c963668eba4d0993e826894a20bec2d971f04fc"
+    },
+    "builds/O2/omitted-both/hybrid_step_budget.mod": {
+      "bytes": 1099,
+      "sha256": "fea8cd19ba097c0487ec766ecd545e1d61609f06459de05dc4fa3016ff22d4f7"
+    },
+    "builds/O2/omitted-both/hybrid_step_budget.o": {
+      "bytes": 12192,
+      "sha256": "dd438c094fbaa7e8b306962d0621176f3b014c74c60f923c742ae045bdff7358"
+    },
+    "builds/O2/omitted-both/irrigation.f90": {
+      "bytes": 82984,
+      "sha256": "62b07bc97439845dd88e764eff979dc173faeed0492651a87e4a4c1255137c66"
+    },
+    "builds/O2/omitted-both/irrigation.o": {
+      "bytes": 79148,
+      "sha256": "26bf6a21e73e37e7240e8e390cbf68d8473f76507ebdb9be3b265dcbba3906bd"
+    },
+    "builds/O2/omitted-both/macropore.f90": {
+      "bytes": 90397,
+      "sha256": "aa4e1788a4882c119527d47f358e1d2b90b72780294d290eb3ab7388261f35af"
+    },
+    "builds/O2/omitted-both/macropore.o": {
+      "bytes": 486676,
+      "sha256": "0f6ffdde0d63faf8b1fa553bc4fe2d89086ff284eb0686d9898f9523e26136e3"
+    },
+    "builds/O2/omitted-both/mod_accepted_trajectory_directional_publication.mod": {
+      "bytes": 4417,
+      "sha256": "54184df44f860cbba7c53c94035f4df3d4ec150403dcdf1c6b8444934489a92f"
+    },
+    "builds/O2/omitted-both/mod_accepted_trajectory_directional_sensitivity.mod": {
+      "bytes": 4709,
+      "sha256": "cadc559986ceecd90866c3f9e9635224699063d96052f409a4e272c0922d7f93"
+    },
+    "builds/O2/omitted-both/mod_canonical_contracts.mod": {
+      "bytes": 12974,
+      "sha256": "9e38688b54853b5c7a1b4ed4f8a4a90f27edbe8719edafe8c5fb95d74e095482"
+    },
+    "builds/O2/omitted-both/mod_canonical_interval_runtime.mod": {
+      "bytes": 12951,
+      "sha256": "48b870166a41bd2323be5ecd7dce5632faebfe590ee7b3e52ee9d29d30bac263"
+    },
+    "builds/O2/omitted-both/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "builds/O2/omitted-both/mod_cropdevelopment.mod": {
+      "bytes": 2349,
+      "sha256": "c47ba6f4f7b48624986fc6063592e773ce8cf83b3d971b0bde7a851cc4a2066b"
+    },
+    "builds/O2/omitted-both/MOD_cropdevelopment.o": {
+      "bytes": 102048,
+      "sha256": "b8c540340b3e4b09f311dab978a3a0930c63233149835951f9e564564b5e4db5"
+    },
+    "builds/O2/omitted-both/mod_fmr_soil_water_application_host.mod": {
+      "bytes": 1313,
+      "sha256": "0f29a4e295f13b5cac97fe7900e8dd0829e1ab4d7adcd25b4f43b1cbf721101c"
+    },
+    "builds/O2/omitted-both/mod_groundwater_coupling_contract.mod": {
+      "bytes": 4100,
+      "sha256": "dd3624fda727a7dd40cb1458256662d7c107636179f6d8e3e0b32ce019c0e6b0"
+    },
+    "builds/O2/omitted-both/mod_groundwater_interface_mass_ledger.mod": {
+      "bytes": 6592,
+      "sha256": "a8f874e48ac1c86f42d29003b7ac0c2a4e5c067fd69999582370eeecfc9bb6c8"
+    },
+    "builds/O2/omitted-both/mod_groundwater_swap_forcing_adapter.mod": {
+      "bytes": 24540,
+      "sha256": "3ac8dbbdaa9632a473fef14721974b5de64dbb39d1df3c8ced8f02bc3a49189f"
+    },
+    "builds/O2/omitted-both/mod_groundwater_swap_transaction_participant.mod": {
+      "bytes": 27203,
+      "sha256": "d792c0b8ae3e103cc9bd1a73370a91b1c92ef0555e836c7f3395e1bfb5b3fc78"
+    },
+    "builds/O2/omitted-both/mod_irrigation.mod": {
+      "bytes": 4286,
+      "sha256": "618b437ce47a9911ba93e91d8c30f32cd14683088d2669449f63c694a0409765"
+    },
+    "builds/O2/omitted-both/mod_kernel_transactions.mod": {
+      "bytes": 23972,
+      "sha256": "1721cee5a08145e6945c26002cc2e126a41449672c8d767da799a79cb0f903d3"
+    },
+    "builds/O2/omitted-both/mod_macropore.mod": {
+      "bytes": 4157,
+      "sha256": "458782f1f2ac8affcbfdd7e1f2c32bf765bdc2c4431d3a530a40fc77c560e92b"
+    },
+    "builds/O2/omitted-both/mod_soil_water_accepted_step_direction_contract.mod": {
+      "bytes": 2006,
+      "sha256": "db54ebc9c6d2f1e5db4c907169f53bb1ae0bb5ca8c55e0863ba22d629068f58f"
+    },
+    "builds/O2/omitted-both/mod_solute.mod": {
+      "bytes": 897,
+      "sha256": "e870a752a45b72bf167f82715fe4b7a253772dc6a0226aa311a83787257bc66c"
+    },
+    "builds/O2/omitted-both/mod_solute.smod": {
+      "bytes": 1041,
+      "sha256": "2df1b7931fa7117b84cc3412985d73cfaa100799d62d6fc834c11a01d2d27e83"
+    },
+    "builds/O2/omitted-both/mod_solute@mod_calc_agetracer.smod": {
+      "bytes": 1420,
+      "sha256": "f67be816147a7f6978c302b4d95799dfe40b7b135fe7ab419caacddddf889226"
+    },
+    "builds/O2/omitted-both/mod_solute@mod_solute_cde.smod": {
+      "bytes": 1740,
+      "sha256": "cdc2aa77294de233e720e05d7fd173f11d0f4e5b9f8c4c170782faae95cbaa42"
+    },
+    "builds/O2/omitted-both/mod_subsurface_solute_source.f90": {
+      "bytes": 3023,
+      "sha256": "0a5cf80aa06eecf23ad408292b710e56d616a2236acb8b26f14527f0f838fd0f"
+    },
+    "builds/O2/omitted-both/mod_subsurface_solute_source.mod": {
+      "bytes": 1868,
+      "sha256": "a5cb6f76850e945fce2e5105a3c2eea27b0affc245746eca3300d9cd897d1254"
+    },
+    "builds/O2/omitted-both/mod_subsurface_solute_source.o": {
+      "bytes": 2398,
+      "sha256": "eda9c98efb6b92a08716392bfa82bd53682fb97c4fa35abfa0e13908680d2cc4"
+    },
+    "builds/O2/omitted-both/mod_top.mod": {
+      "bytes": 433,
+      "sha256": "1eb23fb10c946b5bedbedc0fde0dd2d2a743e8e80e89782138c2486aa241208d"
+    },
+    "builds/O2/omitted-both/mod_transaction_reference.mod": {
+      "bytes": 6815,
+      "sha256": "b46e6f85c656b446bab5ab0359533fc06c39198baaa5a21303714461fcd61bef"
+    },
+    "builds/O2/omitted-both/mod_wofost.mod": {
+      "bytes": 4134,
+      "sha256": "9cd3f46ded050cc8678a2f51b40f6b69aadb31ba25fd64f0166430e304fab08a"
+    },
+    "builds/O2/omitted-both/probe_kernel_donor.mod": {
+      "bytes": 36537,
+      "sha256": "1ef66137dc1539d56845abf27a661c11ec953fd9888bd84a1f89a74a655ee922"
+    },
+    "builds/O2/omitted-both/restart_publish.dll": {
+      "bytes": 30291,
+      "sha256": "cdfc6f83629fe6f08bae0d62c87c73274b3ae1655359519ec387724dfa1c0374"
+    },
+    "builds/O2/omitted-both/solute.f90": {
+      "bytes": 53859,
+      "sha256": "e6e85c2bebf7412985c973f7d690890361910ae54be615af6db90fd2513fc0fa"
+    },
+    "builds/O2/omitted-both/solute.o": {
+      "bytes": 72022,
+      "sha256": "25190c7278e237d85a26a420f95f7efaeb52c2847501dbe74807d4c816155159"
+    },
+    "builds/O2/omitted-both/swap.f90": {
+      "bytes": 28968,
+      "sha256": "8b9f03a74823fc60511ee0c06ce27111f07e97c552318b78ab11ca7019749a71"
+    },
+    "builds/O2/omitted-both/swap.o": {
+      "bytes": 45486,
+      "sha256": "d969eba26b9c59326aea4f45faf74a0b8765a40bffa7e4427a049c4670251f86"
+    },
+    "builds/O2/omitted-both/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "builds/O2/omitted-both/swapoutput.o": {
+      "bytes": 100115,
+      "sha256": "b4a5f306d7879db15feb2b3cac2345dd8a4e391413d13dcd60665f5117d54577"
+    },
+    "builds/O2/omitted-both/swap_csv_output.f90": {
+      "bytes": 128040,
+      "sha256": "80ec8fd2df2fdbd3c7af634aeec2f8f6e525afae84e1aee46566420a76a4fa1d"
+    },
+    "builds/O2/omitted-both/swap_csv_output.mod": {
+      "bytes": 2955,
+      "sha256": "9cf061d7f26367fe26da8438746e423134b9c0fbeaf813fa68b1047fb9b16388"
+    },
+    "builds/O2/omitted-both/swap_csv_output.o": {
+      "bytes": 246469,
+      "sha256": "cb4eb9de6e0e5d85b03601bede454c85d1a23286ed2ad4e8bb2173b47a0b109c"
+    },
+    "builds/O2/omitted-both/swap_exchange.mod": {
+      "bytes": 1470,
+      "sha256": "1f666015d2741e0835066e4d51345d88165a713dd7f8fe068c3a7a5057ddf876"
+    },
+    "builds/O2/omitted-both/swap_main.f90": {
+      "bytes": 11632,
+      "sha256": "34b848057ef88bd3daada99ee9f9bb0ad11cc6b60f97596440b0ddb477fd4b7b"
+    },
+    "builds/O2/omitted-both/swap_main.o": {
+      "bytes": 11606,
+      "sha256": "d0ffdd730d6151732aba58a4f77e9a050a1d22ad0515301419e211e5463e9b2e"
+    },
+    "builds/O2/omitted-both/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "builds/O2/omitted-both/wofost.o": {
+      "bytes": 85613,
+      "sha256": "8a770a8b1bf8870576499b1a6c395406217c80eb6e5ec2de191f12bf03f50e73"
+    },
+    "actual-original-source/swap_base.f90": {
+      "bytes": 22920,
+      "sha256": "572f5e99fba692f31a5dc30a7bd438628c1afec37edf5423b7e30a7f5ce40424"
+    },
+    "actual-original-source/readswap.f90": {
+      "bytes": 61300,
+      "sha256": "3ab42ae4ad9a76d96b01d90b173cf821a9add8514620a965bf31eaf874405cf2"
+    },
+    "actual-original-source/MOD_meteo.f90": {
+      "bytes": 85550,
+      "sha256": "5a095c16ec82fa544f7dd20ba568ba3a2b72906bff7dd3505af16e6722d86822"
+    },
+    "actual-original-source/swap.f90": {
+      "bytes": 27711,
+      "sha256": "3cb72036e2628148cb9b0844852b3190256b326c1f16d9dfa1258e3de4598ec4"
+    }
+  },
+  "actual_failed_binary_producer_source": "ae4ff2824e",
+  "role": "GENUINE_ORIGINAL_REQUIRED_CARD_REFUSAL_BEFORE_READY_AND_BEFORE_ANY_OMITTED_MODEL_DAY",
+  "original_SWPONDMX_read_path": "ReadBase requires SWPONDMX via unconditional rdsinr at swap_base.f90:274; later ReadSwap conditional/default does not make omission valid.",
+  "original_SWDIVIDE_read_path": "All found original ReadSwap and ReadMeteo reads are conditional with original0 default; no SWDIVIDE read in ReadBase.",
+  "scope_correction": "Withdraw SWPONDMX default only; preserve its original guard. Keep SWDIVIDE default for separately qualified valid omission. All earlier snippets/source-only roles retained as scoped evidence, not full reachability.",
+  "actual_omitted_accepted_model_days": 0,
+  "canonical_admission": false
+}

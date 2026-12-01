@@ -22,6 +22,9 @@ def switches(text):
         if name in result or not re.fullmatch(r'[+-]?\d+', value):
             raise ValueError('Ambiguous/noninteger process selector: '+name)
         result[name] = int(value)
+    # Original ReadSwap and ReadMeteo both default absent SWDIVIDE to zero.
+    # SWPONDMX remains mandatory in the earlier ReadBase reader.
+    result.setdefault('SWDIVIDE', 0)
     return result
 
 
