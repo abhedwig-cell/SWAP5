@@ -12,7 +12,20 @@
   "source_owner": "Existing daily original water/CDE/RIA/aquifer providers; no copied physical solver",
   "first_test": "Small real runtime35-day O0/O2 discriminator with complete daily journal and three exact relevant cold windows. Measure nonzero exchange explicitly; zero transfer never establishes active exchange coverage.",
   "expected_seconds_per_context": 300,
-  "test_selection": "Selected original composition discriminator, not repeated prior zero-exchange periods. All errors/failures/censors retained; unchanged water/chemical1e-10, nonlinear/restart guards.",
+  "test_selection": {
+    "candidate": "3b132033f55a7fc8181a2cec943a5b80597c083b",
+    "groups": {
+      "aquifer_exchange29_portable": {
+        "changed_dependency": "First authentic positive soil/aquifer original parameter composition and distinct reservoir-release full1096 with explicit complete thermal RIA water receipt on original Ubuntu SDK",
+        "scientific_claim": "Four Ubuntu original1096-day O0/O2 contexts, 32 short/full cold windows, original TTUTIL input bits, 8native positives/260compiled refusals, 16complete public native endpoints and independent water/soil/aquifer exchange/cumulative chemical budgets at unchanged1e-10",
+        "owner": "SWAP5-NOMACRO-COMPLETE01",
+        "authority": "docs/science/NOMACRO_AQUIFER_EXCHANGE29.md",
+        "existing_evidence": "All4 actual Windows1096 contexts and20cold windows; current4 fresh5day native/public source binding, source image equality, all47 genuine parent CI logs and actual root canonical postimages. Original1054 refusals and1e-12-polish censor preserved. No qualified unchanged Ubuntu positive-exchange full period exists.",
+        "expected_seconds": 2400,
+        "prior_execution": "NONE"
+      }
+    }
+  },
   "full_period_selection": {
     "status": "SELECTED_AFTER_FOUR_WINDOWS_REAL35_DAY_COLD_PUBLIC_NATIVE_AND_ORIGINAL_TTUTIL_INPUT_GATES_PASS",
     "original_period_days": 1096,
@@ -174,5 +187,6 @@
     "existing_evidence": "All4 actual Windows1096 contexts and20cold windows; current4 fresh5day native/public source binding, unchanged source images and original failure/censor roles. No qualified unchanged Ubuntu positive-exchange full period exists.",
     "owning_gate": "aquifer_exchange29_portable",
     "prior_execution": "NONE"
-  }
+  },
+  "original_first35_test_selection_reason": "Selected original composition discriminator, not repeated prior zero-exchange periods. All errors/failures/censors retained; unchanged water/chemical1e-10, nonlinear/restart guards."
 }
