@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "SCIENCE03_INTRINSIC_LATERAL_BASIS_AND_SATURATION_LEFT_BOUNDARY_QUALIFIED_SELECTED",
+  "stage": "SCIENCE03_INITIAL_DRY_SATURATION_RAY_AND_SATURATED_PRESSURE_PHASE_QUALIFIED_SELECTED",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -11,7 +11,7 @@
   "MACRO_NUMERICAL_QUALIFICATION": "PARTIAL_SELECTED_CURRENT_DIFFERENTIAL_AND_REJECTION_ONLY",
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
   "MACRO_RELEASE_READINESS": "NOT_READY",
-  "current_hypothesis": "Native interface controls confirm the documented lateral intrinsic-K law is suppressed by the fixed vertical matrix-area factor in original ABSORPTION while SATFLOW is not. A minimal experimental basis correction restores the documented ratios; six one-owner pulse/pure O0/O2 routes retain inventories/native/rollback/retry, and the unchanged source-basis native continuation remains exact. The new saturation left boundary has finite nonzero Philip absorption and must be an explicit constrained pressure event. No saturated/desaturated history contract is yet admitted; original full day66 root remains UNKNOWN and whole production science RouteC.",
+  "current_hypothesis": "The intrinsic-basis material owner now crosses its certified initial-dry saturation ray without stock/reference/history jumps and continues under one saturated pressure/stock owner with both explicit Youngs/Ernst unit-cell dry-wall options. O0/O2 native/history/rollback/retry are exact, and independent real128 saturated polynomials agree. The proof covers declared real quadrature equations only; arbitrary-prefix saturation, desaturation, overflow, topology, complete accuracy and field integration remain open. Original full day66 root remains UNKNOWN; whole production science RouteC.",
   "first_code_change": "src/legacy/b1_10_port/headcalc.f90: reuse unchanged criteria; refresh macro rates/residual at provisional convergence. Existing typed legacy-fldtmin validation stays unchanged.",
   "interfaces_changed": [],
   "invariants_affected": [
@@ -28,7 +28,7 @@
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Compose saturation/pressure and desaturation sorption-memory contracts for the same intrinsic-basis material owner, with applicable root/phase checks. The current read-only h=0 solve is not a causal first-event proof. Retain the original perched criterion, dry-wall seepage options and all state/budget contracts; no full field period before independent composition qualification. Reconcile canonical before integration, then qualify day65/66/full481-day/cold and an independent application.",
+  "next_action": "Close the absorption activation-epoch/reference contract for desaturation while retaining physical wet-birth history and accumulated common T. Qualify an independently derived drainage-onset limit before cycle implementation. Then establish arbitrary-prefix event/root guards, complete phase-cycle accuracy/topology and bounded history cost before canonical/full-profile integration. No original field period has been repeated.",
   "recovery_point": "integration/macro-complete01/STATUS.json; CONTRACT.md; RECONCILIATION.json",
   "baseline_discriminator": {
     "optimization": "O0",
@@ -262,6 +262,8 @@
     "unified_contact_qualification": "SCIENCE03_UNIFIED_CONTACT_QUALIFICATION.json",
     "unified_contact_preservation": "SCIENCE03_UNIFIED_CONTACT_PRESERVATION.json",
     "lateral_basis_qualification": "SCIENCE03_LATERAL_BASIS_QUALIFICATION.json",
-    "lateral_basis_preservation": "SCIENCE03_LATERAL_BASIS_PRESERVATION.json"
+    "lateral_basis_preservation": "SCIENCE03_LATERAL_BASIS_PRESERVATION.json",
+    "unified_phase_qualification": "SCIENCE03_UNIFIED_PHASE_QUALIFICATION.json",
+    "unified_phase_preservation": "SCIENCE03_UNIFIED_PHASE_PRESERVATION.json"
   }
 }
