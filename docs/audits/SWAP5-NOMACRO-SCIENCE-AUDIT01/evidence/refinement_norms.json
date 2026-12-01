@@ -1,0 +1,522 @@
+[
+  {
+    "project": "grass",
+    "family": "time",
+    "status": "EXECUTED",
+    "labels": [
+      "grass-dt0.04-grid1",
+      "grass-dt0.02-grid1",
+      "grass-dt0.01-grid1"
+    ],
+    "metrics": {
+      "GWL": {
+        "coarse_medium_max": "2.0403000E-7",
+        "medium_fine_max": "2.3398800E-7",
+        "ratio": "1.14683134833112777532715777091604175856491692398176738714895",
+        "finest_series_scale": "140.99999999944856",
+        "relative_to_finest_scale": "1.65948936170861779300440141982818685899964578270586357922280E-9",
+        "worst_day": 189,
+        "contraction_screen_pass": false,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": null
+      },
+      "storage_delta": {
+        "coarse_medium_max": "0.04852575023103",
+        "medium_fine_max": "0.03118972378723",
+        "ratio": "0.642745833680807201222507891203412660191250482805838157212763",
+        "finest_series_scale": "9.00817822294422",
+        "relative_to_finest_scale": "0.00346237863142942964396333231667015994346228439641811094567553",
+        "worst_day": 167,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.6376797414387292
+      },
+      "solute_stock_delta": {
+        "coarse_medium_max": "0",
+        "medium_fine_max": "0",
+        "ratio": null,
+        "finest_series_scale": "0",
+        "relative_to_finest_scale": null,
+        "worst_day": 1,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": null
+      },
+      "ET": {
+        "coarse_medium_max": "0.0715758773736537904257",
+        "medium_fine_max": "0.0307072431754122702483",
+        "ratio": "0.429016650611330582671562971930036446097529617791631579605893",
+        "finest_series_scale": "48.4439714262321481437861",
+        "relative_to_finest_scale": "0.000633871300625540051949507561604638893277253191123676554815218",
+        "worst_day": 167,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 1.2208944534836768
+      },
+      "drainage": {
+        "coarse_medium_max": "0.00027295201464661024",
+        "medium_fine_max": "0.00013804373947095076",
+        "ratio": "0.505743618158215010218786054719597330573673793718178795200895",
+        "finest_series_scale": "0.7217807652301503676",
+        "relative_to_finest_scale": "0.000191254389311598643107124171347561701489112538263054546654466",
+        "worst_day": 389,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.9835218849670476
+      },
+      "bottom": {
+        "coarse_medium_max": "0.071831934205708934948229",
+        "medium_fine_max": "0.040512105300082692330767",
+        "ratio": "0.563984608629165117042062114149224487940129764869411190739504",
+        "finest_series_scale": "46.43805624874803025318562",
+        "relative_to_finest_scale": "0.000872390202619105067987495420631964201951549595748909780401962",
+        "worst_day": 189,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.8262723034642966
+      },
+      "solute_drainage": {
+        "coarse_medium_max": "0",
+        "medium_fine_max": "0",
+        "ratio": null,
+        "finest_series_scale": "0",
+        "relative_to_finest_scale": null,
+        "worst_day": 1,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": null
+      },
+      "solute_bottom": {
+        "coarse_medium_max": "0",
+        "medium_fine_max": "0",
+        "ratio": null,
+        "finest_series_scale": "0",
+        "relative_to_finest_scale": null,
+        "worst_day": 1,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": null
+      }
+    },
+    "all_screens_pass": false
+  },
+  {
+    "project": "grass",
+    "family": "space",
+    "status": "EXECUTED",
+    "labels": [
+      "grass-dt0.01-grid1",
+      "grass-dt0.01-grid2",
+      "grass-dt0.01-grid4"
+    ],
+    "metrics": {
+      "GWL": {
+        "coarse_medium_max": "8.1071081E-7",
+        "medium_fine_max": "8.1070843E-7",
+        "ratio": "0.999997064304594630975748306600229001510415286062362977496254",
+        "finest_series_scale": "140.999999999633",
+        "relative_to_finest_scale": "5.74970517731993008368848520809016790121538362850883720419619E-9",
+        "worst_day": 237,
+        "contraction_screen_pass": false,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 4.235319419624883e-06
+      },
+      "storage_delta": {
+        "coarse_medium_max": "0.05982097789252",
+        "medium_fine_max": "0.05123800629677",
+        "ratio": "0.856522378969281065441931238798850288708092151725532545914917",
+        "finest_series_scale": "8.94318300640870",
+        "relative_to_finest_scale": "0.00572928075608569772288832611423981645368000277902185007173427",
+        "worst_day": 176,
+        "contraction_screen_pass": false,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.22343715376639117
+      },
+      "solute_stock_delta": {
+        "coarse_medium_max": "0",
+        "medium_fine_max": "0",
+        "ratio": null,
+        "finest_series_scale": "0",
+        "relative_to_finest_scale": null,
+        "worst_day": 1,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": null
+      },
+      "ET": {
+        "coarse_medium_max": "0.2206618716781437171541",
+        "medium_fine_max": "0.4826763448599793530400",
+        "ratio": "2.18740256841475818168327936104749778702126335012679514862432",
+        "finest_series_scale": "47.740633209694025073592",
+        "relative_to_finest_scale": "0.0101103884135740577955941112286362329732035855803048388208409",
+        "worst_day": 400,
+        "contraction_screen_pass": false,
+        "resolution_screen_pass": false,
+        "empirical_log2_order": null
+      },
+      "drainage": {
+        "coarse_medium_max": "1.19556815435E-9",
+        "medium_fine_max": "2.17360915E-12",
+        "ratio": "0.00181805540913034440594875485276428314895756323220437073362233",
+        "finest_series_scale": "0.7217807640354123270",
+        "relative_to_finest_scale": "3.01145341952249288090282397474130682455125820216740940505782E-12",
+        "worst_day": 356,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 9.103388115240405
+      },
+      "bottom": {
+        "coarse_medium_max": "0.21970229496970649502195",
+        "medium_fine_max": "0.48255893726484445835086",
+        "ratio": "2.19642192327295341551815546324595741089548115388826751966139",
+        "finest_series_scale": "47.14026396773661942455843",
+        "relative_to_finest_scale": "0.0102366617546968717096007919781658993372158866678713366703236",
+        "worst_day": 400,
+        "contraction_screen_pass": false,
+        "resolution_screen_pass": false,
+        "empirical_log2_order": null
+      },
+      "solute_drainage": {
+        "coarse_medium_max": "0",
+        "medium_fine_max": "0",
+        "ratio": null,
+        "finest_series_scale": "0",
+        "relative_to_finest_scale": null,
+        "worst_day": 1,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": null
+      },
+      "solute_bottom": {
+        "coarse_medium_max": "0",
+        "medium_fine_max": "0",
+        "ratio": null,
+        "finest_series_scale": "0",
+        "relative_to_finest_scale": null,
+        "worst_day": 1,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": null
+      }
+    },
+    "all_screens_pass": false
+  },
+  {
+    "project": "hupsel",
+    "family": "time",
+    "status": "EXECUTED",
+    "labels": [
+      "hupsel-dt0.04-grid1",
+      "hupsel-dt0.02-grid1",
+      "hupsel-dt0.01-grid1"
+    ],
+    "metrics": {
+      "GWL": {
+        "coarse_medium_max": "0.25485555743730",
+        "medium_fine_max": "0.11025700894143",
+        "ratio": "0.432625484215919512998409514632618033324484794448499309699852",
+        "finest_series_scale": "165.7526659767621",
+        "relative_to_finest_scale": "0.000665189958132484081601962600347304499528294930891721311888695",
+        "worst_day": 356,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 1.2088094437598238
+      },
+      "storage_delta": {
+        "coarse_medium_max": "0.00961102033957",
+        "medium_fine_max": "0.00483021298493",
+        "ratio": "0.502570259376446727146544785345133736102196981358583276287624",
+        "finest_series_scale": "11.74001064564583",
+        "relative_to_finest_scale": "0.000411431738072694485244268849689334659781744771720618467469854",
+        "worst_day": 36,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.9926027955741514
+      },
+      "solute_stock_delta": {
+        "coarse_medium_max": "0.003271904384554",
+        "medium_fine_max": "0.002595647705896",
+        "ratio": "0.793314046140690649974096975296681003403563618353715850955638",
+        "finest_series_scale": "47.999999269243396",
+        "relative_to_finest_scale": "0.0000540759946960914633757877052058541516913146001926231985912307",
+        "worst_day": 394,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.3340360018208264
+      },
+      "ET": {
+        "coarse_medium_max": "0.00834933047845661811",
+        "medium_fine_max": "0.00418515045522529130",
+        "ratio": "0.501255815184706935616862022856287852281200006331262057941627",
+        "finest_series_scale": "51.27712815775274934561",
+        "relative_to_finest_scale": "0.0000816182693061472733052610704394986951776075309682754600904906",
+        "worst_day": 170,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.9963810261836968
+      },
+      "drainage": {
+        "coarse_medium_max": "0.009611020339560174",
+        "medium_fine_max": "0.004830212984994910",
+        "ratio": "0.502570259383714244319630843817580137959931838179666674252321",
+        "finest_series_scale": "43.86786171882740003605",
+        "relative_to_finest_scale": "0.000110108238599691266570642321648630040098829961607410097111477",
+        "worst_day": 36,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.9926027955532889
+      },
+      "bottom": {
+        "coarse_medium_max": "0.0",
+        "medium_fine_max": "0.0",
+        "ratio": null,
+        "finest_series_scale": "0.0",
+        "relative_to_finest_scale": null,
+        "worst_day": 1,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": null
+      },
+      "solute_drainage": {
+        "coarse_medium_max": "0.00327190438147594960396",
+        "medium_fine_max": "0.00259564769820540435933",
+        "ratio": "0.793314044536507148622856903974799377595088249130946486111532",
+        "finest_series_scale": "15.43713276582037512648996",
+        "relative_to_finest_scale": "0.000168143122015020379617659580199646958524498965357594912374211",
+        "worst_day": 394,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.33403600473814216
+      },
+      "solute_bottom": {
+        "coarse_medium_max": "0.0",
+        "medium_fine_max": "0.0",
+        "ratio": null,
+        "finest_series_scale": "0.0",
+        "relative_to_finest_scale": null,
+        "worst_day": 1,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": null
+      }
+    },
+    "all_screens_pass": true
+  },
+  {
+    "project": "hupsel",
+    "family": "space",
+    "status": "EXECUTED",
+    "labels": [
+      "hupsel-dt0.01-grid1",
+      "hupsel-dt0.01-grid2",
+      "hupsel-dt0.01-grid4"
+    ],
+    "metrics": {
+      "GWL": {
+        "coarse_medium_max": "0.67242854793142",
+        "medium_fine_max": "0.61972919438974",
+        "ratio": "0.921628322140994630008524581151460297273647500146032981276718",
+        "finest_series_scale": "165.4165485262824",
+        "relative_to_finest_scale": "0.00374647639496161781417571275198447419646918370672398793368849",
+        "worst_day": 313,
+        "contraction_screen_pass": false,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.11774304262045565
+      },
+      "storage_delta": {
+        "coarse_medium_max": "0.01843380013783",
+        "medium_fine_max": "0.04444986034160",
+        "ratio": "2.41132376445698909312747199677985736439758809714114466746064",
+        "finest_series_scale": "11.677126985166544",
+        "relative_to_finest_scale": "0.00380657505892199884845106825938859697069641702677024848014818",
+        "worst_day": 252,
+        "contraction_screen_pass": false,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": null
+      },
+      "solute_stock_delta": {
+        "coarse_medium_max": "0.03439581037957",
+        "medium_fine_max": "0.0301406854724",
+        "ratio": "0.876289441643816983384208356100816764449303002836044832597996",
+        "finest_series_scale": "47.99999999137644",
+        "relative_to_finest_scale": "0.000627930947454479170858969758305262026019394279106245994365197",
+        "worst_day": 355,
+        "contraction_screen_pass": false,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.1905206188358969
+      },
+      "ET": {
+        "coarse_medium_max": "0.01573684093894540600",
+        "medium_fine_max": "0.04409451410038724900",
+        "ratio": "2.80199274247365009805177941586952446259519131170084211235421",
+        "finest_series_scale": "51.21732514162680704701",
+        "relative_to_finest_scale": "0.000860929655706472971210632354205806743056704799608228354347207",
+        "worst_day": 252,
+        "contraction_screen_pass": false,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": null
+      },
+      "drainage": {
+        "coarse_medium_max": "0.01181253134265474725",
+        "medium_fine_max": "0.04335590973784031789",
+        "ratio": "3.67033182644631312082124583551461543691393265197002125418254",
+        "finest_series_scale": "43.91399210489108117619",
+        "relative_to_finest_scale": "0.000987291468156259817123024185336014681426717949461950652954967",
+        "worst_day": 349,
+        "contraction_screen_pass": false,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": null
+      },
+      "bottom": {
+        "coarse_medium_max": "0.0",
+        "medium_fine_max": "0.0",
+        "ratio": null,
+        "finest_series_scale": "0.0",
+        "relative_to_finest_scale": null,
+        "worst_day": 1,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": null
+      },
+      "solute_drainage": {
+        "coarse_medium_max": "0.0343958103786710206185376",
+        "medium_fine_max": "0.0301406854721822621711998",
+        "ratio": "0.876289441660389592232647271918352462055693157246020591014123",
+        "finest_series_scale": "15.4570166428061959824426222",
+        "relative_to_finest_scale": "0.00194996784752832291908392048769030375798836186431685198506475",
+        "worst_day": 355,
+        "contraction_screen_pass": false,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.19052061880861218
+      },
+      "solute_bottom": {
+        "coarse_medium_max": "0.0",
+        "medium_fine_max": "0.0",
+        "ratio": null,
+        "finest_series_scale": "0.0",
+        "relative_to_finest_scale": null,
+        "worst_day": 1,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": null
+      }
+    },
+    "all_screens_pass": false
+  },
+  {
+    "project": "saltfarm",
+    "family": "time",
+    "status": "EXECUTED",
+    "labels": [
+      "saltfarm-dt0.04-grid1",
+      "saltfarm-dt0.02-grid1",
+      "saltfarm-dt0.01-grid1"
+    ],
+    "metrics": {
+      "GWL": {
+        "coarse_medium_max": "0.09506237863304",
+        "medium_fine_max": "0.052082150573275",
+        "ratio": "0.547873420823211572532660040588558471636581036455649580763860",
+        "finest_series_scale": "108.69368244369048",
+        "relative_to_finest_scale": "0.000479164468461692989563888137010240225587543804006514450208097",
+        "worst_day": 277,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.868085479519919
+      },
+      "storage_delta": {
+        "coarse_medium_max": "0.01477998403493",
+        "medium_fine_max": "0.00741155089037",
+        "ratio": "0.501458653328315459559492148136759773595355793911158639866134",
+        "finest_series_scale": "10.9081673617538",
+        "relative_to_finest_scale": "0.000679449686145847797153472729020563865628454667609795107135755",
+        "worst_day": 277,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.9957973433964868
+      },
+      "solute_stock_delta": {
+        "coarse_medium_max": "0.1377155413634",
+        "medium_fine_max": "0.0682252183839",
+        "ratio": "0.495406819800164468617381622197915328185637158680148208804075",
+        "finest_series_scale": "2564.9169625621557",
+        "relative_to_finest_scale": "0.0000265993867948645906676966876512813599482572922379603562783351",
+        "worst_day": 243,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 1.01331436593943
+      },
+      "ET": {
+        "coarse_medium_max": "0.000483116868540115572",
+        "medium_fine_max": "0.000225223140326306555",
+        "ratio": "0.466187696999458359578069761013414196033280485326719289029919",
+        "finest_series_scale": "52.40672342828198033301",
+        "relative_to_finest_scale": "0.00000429760010916389238014229995974133490424260051090022775094734",
+        "worst_day": 400,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 1.1010171635910628
+      },
+      "drainage": {
+        "coarse_medium_max": "0.0133339313260350020",
+        "medium_fine_max": "0.0066698733291922041",
+        "ratio": "0.500218065182998638407901507866101532029269633436232046204440",
+        "finest_series_scale": "151.2344320941186590663",
+        "relative_to_finest_scale": "0.0000441028754949223507345861978998256844053656070150171475960571",
+        "worst_day": 295,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.9993709340512068
+      },
+      "bottom": {
+        "coarse_medium_max": "0.011210448582049686",
+        "medium_fine_max": "0.005607941076684795",
+        "ratio": "0.500242344063225280033033613778032374179067858058754248198602",
+        "finest_series_scale": "161.481978715146771516",
+        "relative_to_finest_scale": "0.0000347279685405463662138139765632887782670481109361229039229696",
+        "worst_day": 364,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.9993009122496753
+      },
+      "solute_drainage": {
+        "coarse_medium_max": "0.031408876052298864",
+        "medium_fine_max": "0.015766834883845783",
+        "ratio": "0.501986599507491261468103714863632925879043970358245196173658",
+        "finest_series_scale": "607.502955957214950138",
+        "relative_to_finest_scale": "0.0000259535113849819774024283736672620490215974760860411950476742",
+        "worst_day": 116,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.9942792428271111
+      },
+      "solute_bottom": {
+        "coarse_medium_max": "0.1256216171128373",
+        "medium_fine_max": "0.0639279146166124",
+        "ratio": "0.508892626013485641493760716557852251635533859801579971713078",
+        "finest_series_scale": "2195.2221438999383374",
+        "relative_to_finest_scale": "0.0000291213874615171221808785638615469647105958974404941832322528",
+        "worst_day": 277,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.9745668084471816
+      }
+    },
+    "all_screens_pass": true
+  },
+  {
+    "project": "saltfarm",
+    "family": "space",
+    "status": "NOT_TESTED_COMPLETE_LADDER_UNAVAILABLE",
+    "labels": [
+      "saltfarm-dt0.01-grid1",
+      "saltfarm-dt0.01-grid2",
+      "saltfarm-dt0.01-grid4"
+    ],
+    "completed_records": [
+      400,
+      0,
+      0
+    ]
+  }
+]
