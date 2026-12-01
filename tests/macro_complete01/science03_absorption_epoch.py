@@ -75,6 +75,10 @@ class EpochModel:
 
     def __init__(self,soil,calibration,seepage='youngs'):
         self.seed=PhaseModel(soil,calibration,seepage)
+        if not (math.isfinite(self.seed.alpha) and self.seed.alpha>0
+                and math.isfinite(self.seed.smax) and self.seed.smax>=0
+                and math.isfinite(calibration['factor']) and 0<=calibration['factor']<=1):
+            raise ValueError('Epoch root proof requires nonnegative sorption and Darcy factors')
         self.gamma=.4*math.sqrt(.95)
 
     def identity(self):
