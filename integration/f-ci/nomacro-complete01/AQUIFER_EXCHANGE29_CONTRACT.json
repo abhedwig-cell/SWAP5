@@ -26,6 +26,8 @@
     "reference_source_git_sha256": "572f5e99fba692f31a5dc30a7bd438628c1afec37edf5423b7e30a7f5ce40424",
     "owning_native_host": "daily_host.prepare_column already sets SWENDTYPE2 on every native CDE call",
     "physical_equations_or_numerical_policy_changed": false,
-    "global_other_selector_domains_changed": false
-  }
+    "global_other_selector_domains_changed": false,
+    "descriptor_contract": "inspect(...original_output=None) exposes same original selectors to process helpers; only load(...True) selects original execution, False remains refused by owning RIA domain"
+  },
+  "retained_first_build_failures": "Both O0/O2 original build.stderr preserved under evidence/aquifer-exchange29-v1; descriptor-only micro_lookup_state.inspect had rejected original SWENDTYPE2 before compiler/model"
 }

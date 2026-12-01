@@ -145,7 +145,7 @@ def inspect(directory, *, original_output=None):
         paired_boundary=snow_paired_selection(directory,original_output)
     # Original SWENDTYPE selects formatted/unformatted END output, not physics.
     # The existing native host already emits type2 for these aquifer calls.
-    if original_output and ria12 is not None and ria12.get('kind')=='cde_aquifer':
+    if original_output is not False and ria12 is not None and ria12.get('kind')=='cde_aquifer':
         allowed['SWENDTYPE']={1,2}
     if paired_boundary is not None:allowed['SWBOTB'].add(9)
     if extended is not None:allowed['SWDRA']={2}
