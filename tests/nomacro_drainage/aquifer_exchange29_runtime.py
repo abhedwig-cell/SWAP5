@@ -14,7 +14,7 @@ def main():
     p.add_argument('--optimization',choices=['O0','O2'],required=True)
     p.add_argument('--days',type=int,choices=[2,5,35],default=2)
     p.add_argument('--time-step-policy',choices=['original-adaptive-day-seed-v1','original-adaptive-event-closure-v1'],default='original-adaptive-day-seed-v1')
-    p.add_argument('--water-polish-policy',choices=['strict-water-always-polish-v1','ria12-strict-water-1e-12-polish-v1','ria12-aquifer-complete-terminal-water-receipt-v1'],default='ria12-strict-water-1e-12-polish-v1')
+    p.add_argument('--water-polish-policy',choices=['strict-water-always-polish-v1','ria12-strict-water-1e-12-polish-v1','ria12-aquifer-complete-terminal-water-receipt-v1','ria12-aquifer-complete-terminal-configured-dtmax-trial-v2'],default='ria12-strict-water-1e-12-polish-v1')
     p.add_argument('--reuse-build-from-profile',type=Path);a=p.parse_args()
     git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
     head=git('rev-parse','HEAD').decode().strip()
