@@ -3,6 +3,7 @@ from dataclasses import dataclass,asdict
 import hashlib
 import json
 import math
+import sys
 import time
 
 from science03_contact_memory import Parameters, encoded, _sorption_integral
@@ -95,7 +96,7 @@ class Model:
         self.validate(state);return state
 
 
-def run():
+def run(selected_alpha):
     start=time.monotonic();controls=[]
     model=Model(Parameters(alpha=0.,smax=.03))
     a=AbelState();s=State()
@@ -105,9 +106,9 @@ def run():
         assert abs(s.level-a.level)<2e-13
     controls.append(dict(alpha=0.,Abel_discrete_level_difference=s.level-a.level))
     rows=[]
-    for alpha in (.25,.5,1.):
+    for alpha in (selected_alpha,):
         model=Model(Parameters(alpha=alpha,smax=.03));refinements=[]
-        for n in (16,32,64,128):
+        for n in (16,32,64,128,256,512):
             state=State();max_residual=0.
             for j in range(n):state,info=model.advance(state,(j+1)/n);max_residual=max(max_residual,abs(info['balance_residual']))
             (RAW/f'cohort-alpha{alpha}-n{n}.bin').write_bytes(model.native(state))
@@ -134,8 +135,8 @@ def run():
                 direct_smaller_retry_exact=True,own_full_history_native_exact=True,
                 same_state_balance_tolerance=2e-14,seconds=time.monotonic()-start)
     assert report['seconds']<20
-    (OUT/'SCIENCE03_RISING_COHORT_QUALIFICATION.json').write_text(json.dumps(report,indent=2)+'\n')
+    (OUT/('SCIENCE03_RISING_COHORT_ALPHA'+str(selected_alpha)+'.json')).write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k!='variable_alpha_refinement'}))
 
 
-if __name__=='__main__':run()
+if __name__=='__main__':run(float(sys.argv[1]))
