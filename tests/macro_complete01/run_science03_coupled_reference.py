@@ -8,7 +8,7 @@ from run_science03_coupled_path import RAW
 
 def run(opt):
     resources=json.loads((RECORD/'RESOURCE_PATHS.json').read_text())
-    folder=Path(resources[opt]['path'])/'worker-science03-coupled-path'
+    folder=Path(resources[opt]['path'])/'worker-science03-coupled-path-r1'
     folder.mkdir(exist_ok=False)
     source=Path(__file__).parent/'science03_coupled_reference.f90'
     executable=folder/'reference.exe'
@@ -33,7 +33,7 @@ def run(opt):
 
 def assess():
     a,b=[json.loads((RAW/('reference-'+opt+'.json')).read_text()) for opt in ('O0','O2')]
-    assert len(a['rows'])==len(b['rows'])==9
+    assert len(a['rows'])==len(b['rows'])==12
     differences=[abs(x[k]-y[k]) for x,y in zip(a['rows'],b['rows']) for k in ('matrix','macro','transfer')]
     assert max(differences)<2e-14
     qualification=json.loads((RECORD/'SCIENCE03_COUPLED_PATH_QUALIFICATION.json').read_text())

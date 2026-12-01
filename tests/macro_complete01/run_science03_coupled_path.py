@@ -72,7 +72,7 @@ def run():
     for n, moving in [(1, False), (8, True), (32, True)]:
         model = Model(problem(n=n, moving=moving), Hydraulics(), .2, .15)
         states = []
-        for tolerance in (1e-7, 1e-9, 1e-11):
+        for tolerance in (1e-7, 1e-9, 1e-11, 1e-13):
             final, info = model.advance(model.initial(), 1., Policy(atol=tolerance))
             save(f'nonlinear-n{n}-tol{tolerance}', model, final)
             states.append(dict(tolerance=tolerance, state=asdict(final), diagnostics=info))

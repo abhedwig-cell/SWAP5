@@ -9,7 +9,7 @@ program coupled_reference
     nwall=1
     if(mode==2)nwall=8
     if(mode==3)nwall=32
-    do refine=1,3
+    do refine=1,4
       nstep=64*4**(refine-1)
       m=.2_real64; wet=.false.; ages=0; s0=0
       on=0
