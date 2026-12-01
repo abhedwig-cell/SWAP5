@@ -4,7 +4,7 @@ import argparse, hashlib, io, json, os, subprocess, sys, threading, time, zipfil
 
 R=Path(__file__).resolve().parents[2]
 W=Path('C:/Users/Veldh012/SWAP5-work/01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600')
-E=W/'evidence/audit-response-spatial01/block-D-v1'
+E=W/'evidence/audit-response-spatial01/block-D-v2'
 B=W/'evidence/audit-response-spatial01/block-B-v2'
 P=Path('C:/Users/Veldh012/swap5-coverage-evidence/J_windows_provider')
 S=Path('C:/Users/Veldh012/OneDrive - Wageningen University & Research/Documents/ChatGPT/SWAP5-finaliseren')
@@ -71,7 +71,7 @@ def main():
             for factor in [2,4]:
                 label=f'{project}-g{factor}';prior=next(c for c in br['cases'] if c['label']==label);bundle=Path(prior['build'])
                 meta=json.loads((bundle/'BUILD.json').read_text())
-                allocation=subprocess.check_output([sys.executable,'-B',S/'tools/storage/cleanup.py','allocate','--task',TASK,'--kind','build','--name','spatialD-'+label+'-O2-v1','--variant','O2','--source-ref',head,'--recipe','Read-only decision observer copies of three units; exact sources/object manifests/commands in protected block-D-v1 evidence'],cwd=S)
+                allocation=subprocess.check_output([sys.executable,'-B',S/'tools/storage/cleanup.py','allocate','--task',TASK,'--kind','build','--name','spatialD-'+label+'-O2-v2','--variant','O2','--source-ref',head,'--recipe','Read-only decision observer copies of three units; exact sources/object manifests/commands in protected block-D-v2 evidence'],cwd=S)
                 (E/(label+'-allocation.json')).write_bytes(allocation);build=Path(json.loads(allocation)['path'])
                 evidence=E/(label+'-sources');evidence.mkdir()
                 obj=P/'build/swap-obj';tt=P/'build/ttutil-obj/libttutil.a'
@@ -96,10 +96,10 @@ def main():
                 anchor="write(*,'(a,*(1x,es25.17e3))') 'HYBRID_HYDRAULIC'"
                 extra="write(*,'(a,*(1x,es25.17e3))') 'SPATIAL_ROOT_SCALARS',t1900,rd,real(noddrz,8)\n   write(*,'(a,*(1x,es25.17e3))') 'SPATIAL_ROOT_DENS',cumdens_top(1:max(1,noddrz+1))\n   write(*,'(a,*(1x,es25.17e3))') 'SPATIAL_ROOT_WEIGHT',wroot_node(1:max(1,noddrz))\n   write(*,'(a,*(1x,es25.17e3))') 'SPATIAL_THETA',theta(1:numnod)\n   write(*,'(a,*(1x,es25.17e3))') 'SPATIAL_K',k(1:numnod)\n   write(*,'(a,*(1x,es25.17e3))') 'SPATIAL_TSOIL',tsoil(1:numnod)\n   "
                 insert('swap_main',anchor,extra,True,2)
-                insert('rootextraction','subroutine RootExtraction_MACRO(iTask)\n', '\nuse variables,only:t1900,dt\n')
+                insert('rootextraction','subroutine RootExtraction_MACRO(iTask)', '\nuse variables,only:t1900,dt\n')
                 insert('rootextraction','               call OxygenStress(node,alpwet)',
                     f"\n               if{guard}write(*,'(a,1x,i0,*(1x,es25.17e3))') 'SPATIAL_OXY',node,t1900,dt,h(node),theta(node),tsoil(node),alpwet,rd,cumdens_top(node),cumdens_top(node+1),qrot(node)")
-                insert('boundtop','      subroutine boundtop(iTask)\n','      use variables,only:t1900\n')
+                insert('boundtop','      subroutine boundtop(iTask)','\n      use variables,only:t1900\n')
                 insert('boundtop','!     H I G H   A T M O S P H E R I C   D E M A N D',
                     f"      if{guard}write(*,'(a,*(1x,es25.17e3))') 'SPATIAL_CAP',t1900,dt,peva,empreva,Emax,reva,h(1),disnod(1),k1Atm,hatm,pondm1,epd\n\n",True)
                 for change in reversed(changes):
