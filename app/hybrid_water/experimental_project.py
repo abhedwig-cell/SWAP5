@@ -409,9 +409,9 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
         raise ValueError('Chemical substep policy requires active SWSOLU1')
     if age_irrigation_source:report={**report,'age_irrigation_source_policy':'original-fixed-current-irrigation-age-days-v1'}
     if age_direct_soil_source:report={**report,'age_direct_soil_source_policy':'original-fixed-direct-soil-age-transport-then-input-v1'}
-    from daily_host import ALWAYS_WATER_POLISH, RIA12_WATER_POLISH
+    from daily_host import ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_TERMINAL_WATER
     polish = ALWAYS_WATER_POLISH if water_polish_policy is None else water_polish_policy
-    if polish not in (ALWAYS_WATER_POLISH, RIA12_WATER_POLISH):
+    if polish not in (ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_TERMINAL_WATER):
         raise ValueError('Unknown experimental water polishing policy')
     if polish == RIA12_WATER_POLISH:
         from ria12_water_polish import thermal_aquifer_selection
@@ -424,6 +424,11 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
             from ria12_water_polish import TIME_POLICY as RIA_POLISH_TIME_POLICY
             if policy != RIA_POLISH_TIME_POLICY:
                 raise ValueError('RIA water polishing requires physical-iteration growth v2')
+    if polish == RIA12_AQUIFER_TERMINAL_WATER:
+        from ria12_water_polish import thermal_aquifer_selection
+        if thermal_aquifer_selection(directory,original_output,policy,report['nodes']) is None:
+            raise ValueError('Complete aquifer receipt requires bounded original thermal RIA12 aquifer')
+        report={**report,'thermal_aquifer_terminal_water_policy':polish}
     if root_mass_reference is not None:
         from root_mass_reference import POLICY,validate_domain
         if root_mass_reference!=POLICY:raise ValueError('Unknown corrected root mass reference')
