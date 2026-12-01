@@ -315,6 +315,7 @@ def build(reference, output, trace_richards=False, checkpoint_day=None, budget_r
                           management_state=management_state,
                           plant_et_state=bool(project.input_directory and selector('SWCFBS')==1),
                           micro_lookup_state=micro_state,
+                          analytical_snow=bool(micro_state and selector('SWSNOW')>0 and selector('SWCALT')==1),
                           scheduled_pond_history=bool(micro_state and selector('SWPONDMX')==1))
         imports = "return_at_day_end"
         if runtime_checkpoint:
