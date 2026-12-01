@@ -49,6 +49,10 @@ def selection(project):
 
 def magic(project):
     selected=selection(project)
+    if selected is not None:
+        from ria12_active_state import selected as active_selected,CODECS as active_codecs
+        active=active_selected(project)
+        if active is not None and active['kind']=='cde_aquifer':return active_codecs['cde_aquifer']
     return ordinary.magic(project) if selected is None else MAGICS[selected['kind']]
 
 
@@ -118,7 +122,11 @@ def render_macro(source,project):
     for restore in ('.true.','.false.'):
         anchor=f'        call hybrid_output_calendar_checkpoint(unit,{restore})';assert source.count(anchor)==1
         source=source.replace(anchor,f'        call hybrid_output_aquifer_checkpoint(unit,{restore})\n'+anchor,1)
-    return prefix+source+suffix
+    result=prefix+source+suffix
+    from ria12_active_state import selected as active_selected,render_macro as active_macro
+    active=active_selected(project)
+    if active is not None and active['kind']=='cde_aquifer':result=active_macro(result,project)
+    return result
 
 
 def apply_build(output,donor_build,project,patched):
