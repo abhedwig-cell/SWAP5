@@ -1,0 +1,1167 @@
+{
+  "status": "ACTUAL_CURRENT_DEFAULT64_SOURCE_CLOSURES_EXACT_AND_ACTIVE120_WHOLE_SOURCE_BRIDGES_PASS",
+  "actual_observer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+  "actual_source_emitter": "ef65bcdab61c7d3fe86d7887c0a99338e5089eef",
+  "whole_production_unchanged_since_actual_emission": true,
+  "default_complete_source_flags_and_SDK_closures_exact": 64,
+  "original_SDK_manifest_members_verified": 281,
+  "active_source_contexts": [
+    {
+      "family": "noheat",
+      "case": "noheat-water-d0-b5-mean2-i0-h0-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 18,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-water-d0-b5-mean2-i0-h0-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 18,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-water-d0-b5-mean2-i1-h0-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 23,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-water-d0-b5-mean2-i1-h0-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 23,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-cde-d1-b5-mean6-i0-h0-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 20,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-cde-d1-b5-mean6-i0-h0-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 20,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-cde-d1-b5-mean6-i1-h0-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 25,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-cde-d1-b5-mean6-i1-h0-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 25,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-water-d1-b6-mean2-i0-h0-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 18,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-water-d1-b6-mean2-i0-h0-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 18,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-water-d1-b6-mean2-i1-h0-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 23,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-water-d1-b6-mean2-i1-h0-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 23,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-cde-d0-b6-mean6-i0-h0-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 20,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-cde-d0-b6-mean6-i0-h0-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 20,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-cde-d0-b6-mean6-i1-h0-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 25,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-cde-d0-b6-mean6-i1-h0-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 25,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-water-d0-b8-mean6-i0-h0-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 17,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-water-d0-b8-mean6-i0-h0-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 17,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-water-d0-b8-mean6-i1-h0-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 22,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-water-d0-b8-mean6-i1-h0-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 22,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-cde-wet8-d1-mean2-i0-h0-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 21,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-cde-wet8-d1-mean2-i0-h0-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 21,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-cde-wet8-d1-mean2-i1-h0-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 26,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "noheat",
+      "case": "noheat-cde-wet8-d1-mean2-i1-h0-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 26,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean2-i0-h1-v0",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 18,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean2-i0-h0-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 18,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean2-i0-h1-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 18,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean2-i1-h1-v0",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 23,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean2-i1-h0-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 23,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean2-i1-h1-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 23,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean6-i0-h1-v0",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 17,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean6-i0-h0-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 17,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean6-i0-h1-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 17,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean6-i1-h1-v0",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 22,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean6-i1-h0-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 22,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean6-i1-h1-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 22,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean2-i0-h1-v0",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 21,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean2-i0-h0-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 21,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean2-i0-h1-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 21,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean2-i1-h1-v0",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 25,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean2-i1-h0-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 25,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean2-i1-h1-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 25,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean6-i0-h1-v0",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 20,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean6-i0-h0-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 20,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean6-i0-h1-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 20,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean6-i1-h1-v0",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 24,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean6-i1-h0-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 24,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean6-i1-h1-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 24,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean2-i0-h1-v0",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 21,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean2-i0-h0-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 21,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean2-i0-h1-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 21,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean2-i1-h1-v0",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 26,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean2-i1-h0-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 26,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean2-i1-h1-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 26,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean6-i0-h1-v0",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 20,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean6-i0-h0-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 20,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean6-i0-h1-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 20,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean6-i1-h1-v0",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 25,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean6-i1-h0-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 25,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean6-i1-h1-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 25,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean2-i0-h1-v0",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 24,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean2-i0-h0-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 24,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean2-i0-h1-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 24,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean2-i1-h1-v0",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 29,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean2-i1-h0-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 29,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean2-i1-h1-v1",
+      "optimization": "O0",
+      "mean": 2,
+      "whole_generated_sources_exact": 29,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean6-i0-h1-v0",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 23,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean6-i0-h0-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 23,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean6-i0-h1-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 23,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean6-i1-h1-v0",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 28,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean6-i1-h0-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 28,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean6-i1-h1-v1",
+      "optimization": "O0",
+      "mean": 6,
+      "whole_generated_sources_exact": 28,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean2-i0-h1-v0",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 18,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean2-i0-h0-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 18,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean2-i0-h1-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 18,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean2-i1-h1-v0",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 23,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean2-i1-h0-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 23,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean2-i1-h1-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 23,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean6-i0-h1-v0",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 17,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean6-i0-h0-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 17,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean6-i0-h1-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 17,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean6-i1-h1-v0",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 22,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean6-i1-h0-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 22,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow0-mean6-i1-h1-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 22,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean2-i0-h1-v0",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 21,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean2-i0-h0-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 21,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean2-i0-h1-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 21,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean2-i1-h1-v0",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 25,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean2-i1-h0-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 25,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean2-i1-h1-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 25,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean6-i0-h1-v0",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 20,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean6-i0-h0-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 20,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean6-i0-h1-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 20,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean6-i1-h1-v0",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 24,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean6-i1-h0-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 24,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-water-snow1-mean6-i1-h1-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 24,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean2-i0-h1-v0",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 21,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean2-i0-h0-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 21,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean2-i0-h1-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 21,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean2-i1-h1-v0",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 26,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean2-i1-h0-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 26,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean2-i1-h1-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 26,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean6-i0-h1-v0",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 20,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean6-i0-h0-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 20,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean6-i0-h1-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 20,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean6-i1-h1-v0",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 25,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean6-i1-h0-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 25,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow0-mean6-i1-h1-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 25,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean2-i0-h1-v0",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 24,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean2-i0-h0-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 24,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean2-i0-h1-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 24,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean2-i1-h1-v0",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 29,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean2-i1-h0-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 29,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean2-i1-h1-v1",
+      "optimization": "O2",
+      "mean": 2,
+      "whole_generated_sources_exact": 29,
+      "complete_source_inverse_files": []
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean6-i0-h1-v0",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 23,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean6-i0-h0-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 23,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean6-i0-h1-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 23,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean6-i1-h1-v0",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 28,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean6-i1-h0-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 28,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    },
+    {
+      "family": "thermal",
+      "case": "thermal-cde-snow1-mean6-i1-h1-v1",
+      "optimization": "O2",
+      "mean": 6,
+      "whole_generated_sources_exact": 28,
+      "complete_source_inverse_files": [
+        "headcalc.f90",
+        "functions.f90"
+      ]
+    }
+  ],
+  "unchanged_mean2_emitted_source_contexts": 60,
+  "inherited_unchanged_mean2_physical_contexts": 120,
+  "mean6_emitted_source_inverse_contexts": 60,
+  "mean6_changed_implementation_requires_separate_physical_requalification": true,
+  "accepted_active_source_subset_sha256": "670a7dd7edb3b308052023ae839a06a0643dca3bbfd6dca8b21a25d62cd4ac2b",
+  "accepted_source_bytes_checked_against_original_immutable_member_manifests": true,
+  "original_active_large_model_archives_not_re_read_by_this_observer": true,
+  "original_complete_archives_still_centrally_retained": true,
+  "old_source_or_BUILD_rebound": false,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "external_readonly_controller_in_Git_at_execution": false,
+  "external_controller_sha256": {
+    "ria12_active_mean_limits_preservation.py": "d24b45c3928d5a531c3f7674714d4d60d77c3a2ddca0d49a583484ca71630178",
+    "ria12_active_mean_limits_accepted_sources.py": "5ba0af942bf28504cfdb0989d418a234d937fa1edbe462dc6f21dd687a8964ab"
+  },
+  "seconds": 5.8118500001728535
+}

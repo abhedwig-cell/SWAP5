@@ -1,0 +1,127 @@
+{
+  "status": "FOUR_ACTUAL_COMMITTED_PUSHED_CLEAN3_PUBLIC_NEGATIVES_REFUSED",
+  "candidate": "6797b9fd6764b4911e415efe9fda4f0aa22a2418",
+  "owner_task": "01a1e8b4-228b-75f1-8ac4-b07ca1e15713",
+  "never_merge": true,
+  "controls": [
+    {
+      "role": "SOURCE",
+      "path": "app/hybrid_water/ria12_active_mean_limits.py",
+      "branch": "codex/nomacro-hydraulic-remainder24-negative-source01",
+      "head": "11ef69bc00b5faccd92d37313f8b9e12267e088d",
+      "exact_parent": "6797b9fd6764b4911e415efe9fda4f0aa22a2418",
+      "actual_original_file_sha256": "0e58d1de5f515843b5d8234faaf639b4cc617a5f59c9f5c0a74695ff3542e98b",
+      "actual_mutated_file_sha256": "e3b92a34a1c3cee3679f1e07c1a0480359aff15f07b6905c7c6892be317f1de9",
+      "mutation_recipe": {
+        "append_only_source_comment": true,
+        "never_merge_test_guard": "Changed actual generator source; no model execution"
+      },
+      "status": "ACTUAL_COMMITTED_PUSHED_CLEAN3_PUBLIC_REFUSED",
+      "never_merge": true,
+      "resumed_push_attempts": [
+        {
+          "returncode": 0,
+          "stdout": "HYDRAULIC24_FINAL1_SOURCE_PUSH_ATTEMPT1.stdout.txt",
+          "stderr": "HYDRAULIC24_FINAL1_SOURCE_PUSH_ATTEMPT1.stderr.txt"
+        }
+      ],
+      "actual_refusal": true,
+      "actual_one_file_delta": true,
+      "actual_public_seconds": 2.5216866000555456,
+      "actual_public_returncode": 1,
+      "actual_public_stderr_sha256": "1713f23855806e14c1dce7d5f01e1ae926ea946167f09d7a54cca31acb9428de",
+      "actual_observation": "HYDRAULIC24_FINAL1_SOURCE_PUBLIC_V1"
+    },
+    {
+      "role": "RAW",
+      "path": "integration/f-ci/nomacro-complete01/HYDRAULIC24_FIRST_UBUNTU_O0_ORIGINAL_V1.zip.part001",
+      "branch": "codex/nomacro-hydraulic-remainder24-negative-raw01",
+      "head": "e26a8b5122186c6820c5d454f38d30448b068209",
+      "exact_parent": "6797b9fd6764b4911e415efe9fda4f0aa22a2418",
+      "actual_original_file_sha256": "bb7a86781075f34145680dbf180be7f95062d99feb768729a0c3ac5ce0e5d757",
+      "actual_mutated_file_sha256": "7bfd0186d1ee5579c84671abff7e7246f8acd264d239545c9fd6f2f41ef4e218",
+      "mutation_recipe": {
+        "offset": 33554432,
+        "xor_hex": "01",
+        "old_byte": 224,
+        "new_byte": 225
+      },
+      "status": "ACTUAL_COMMITTED_PUSHED_CLEAN3_PUBLIC_REFUSED",
+      "never_merge": true,
+      "resumed_push_attempts": [
+        {
+          "returncode": 0,
+          "stdout": "HYDRAULIC24_FINAL1_RAW_PUSH_ATTEMPT1.stdout.txt",
+          "stderr": "HYDRAULIC24_FINAL1_RAW_PUSH_ATTEMPT1.stderr.txt"
+        }
+      ],
+      "actual_refusal": true,
+      "actual_one_file_delta": true,
+      "actual_public_seconds": 39.2712117000483,
+      "actual_public_returncode": 1,
+      "actual_public_stderr_sha256": "8ca7e95f91f082d388030e451af74b72a36e6efd26539e8fafe2a675b58b4d2c",
+      "actual_observation": "HYDRAULIC24_FINAL1_RAW_PUBLIC_V1"
+    },
+    {
+      "role": "INHERITED",
+      "path": "integration/f-ci/nomacro-complete01/RIA12_ACTIVE_CONSTITUTIVE23_ADMISSION_RAW_V1.zip",
+      "branch": "codex/nomacro-hydraulic-remainder24-negative-inherited01",
+      "head": "28fcf172d6612f27a800e2b441710ad2f8ddbecc",
+      "exact_parent": "6797b9fd6764b4911e415efe9fda4f0aa22a2418",
+      "actual_original_file_sha256": "d86ef76a11ce8d90a7acf36e3e117d53968440c2b8ba01f7eb8d3a6041c02f09",
+      "actual_mutated_file_sha256": "ae1613ca9a97e92a1312ee7c2692eb473b55409135562ed229d554ae5a92525d",
+      "mutation_recipe": {
+        "offset": 6463367,
+        "xor_hex": "01",
+        "old_byte": 150,
+        "new_byte": 151
+      },
+      "status": "ACTUAL_COMMITTED_PUSHED_CLEAN3_PUBLIC_REFUSED",
+      "never_merge": true,
+      "resumed_push_attempts": [
+        {
+          "returncode": 0,
+          "stdout": "HYDRAULIC24_FINAL1_INHERITED_PUSH_ATTEMPT1.stdout.txt",
+          "stderr": "HYDRAULIC24_FINAL1_INHERITED_PUSH_ATTEMPT1.stderr.txt"
+        }
+      ],
+      "actual_refusal": true,
+      "actual_one_file_delta": true,
+      "actual_public_seconds": 9.15443170024082,
+      "actual_public_returncode": 1,
+      "actual_public_stderr_sha256": "305ad3e37c4db5d699bd32551c344cc95aeee4f5a6929a3d1b7ad0108a7d6d4b",
+      "actual_observation": "HYDRAULIC24_FINAL1_INHERITED_PUBLIC_V1"
+    },
+    {
+      "role": "PUBLICATION",
+      "path": "docs/publication/P2E09_REFERENCE_ONLY_THRESHOLD_FREEZE_PREREGISTRATION.json",
+      "branch": "codex/nomacro-hydraulic-remainder24-negative-publication01",
+      "head": "bb6bb6415c62077f3f8ce00195eddd945f8667ba",
+      "exact_parent": "6797b9fd6764b4911e415efe9fda4f0aa22a2418",
+      "actual_original_file_sha256": "f1c94cf6d3f62904d6ee4c3a79b0384a39784f3cc2daf3c692b04d8c5048e562",
+      "actual_mutated_file_sha256": "6d6bfa46955d8c5e4b2e53dc7a586329d543361bbe74c4a2e996e74ee79b0d4c",
+      "mutation_recipe": {
+        "append_only_JSON_whitespace": true,
+        "original_document_values_unchanged": true
+      },
+      "status": "ACTUAL_COMMITTED_PUSHED_CLEAN3_PUBLIC_REFUSED",
+      "never_merge": true,
+      "resumed_push_attempts": [
+        {
+          "returncode": 0,
+          "stdout": "HYDRAULIC24_FINAL1_PUBLICATION_PUSH_ATTEMPT1.stdout.txt",
+          "stderr": "HYDRAULIC24_FINAL1_PUBLICATION_PUSH_ATTEMPT1.stderr.txt"
+        }
+      ],
+      "actual_refusal": true,
+      "actual_one_file_delta": true,
+      "actual_public_seconds": 2.518008700106293,
+      "actual_public_returncode": 1,
+      "actual_public_stderr_sha256": "8aee41e6496e38e75755927cde28757f0389f297f3fd56081c4afb2b6e7218f0",
+      "actual_observation": "HYDRAULIC24_FINAL1_PUBLICATION_PUBLIC_V1",
+      "actual_publication_replay_selected": true
+    }
+  ],
+  "compiler_executions": 0,
+  "model_executions": 0
+}

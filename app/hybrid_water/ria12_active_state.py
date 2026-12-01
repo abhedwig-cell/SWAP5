@@ -94,11 +94,15 @@ def metadata(project):
     item=selected(project)
     if item is None:return None
     sha=lambda p:hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
-    return dict(item,native_codec=CODECS[item['kind']].decode(),source_sha256=sha(Path(__file__)),
+    result=dict(item,native_codec=CODECS[item['kind']].decode(),source_sha256=sha(Path(__file__)),
                 native_provider_sha256=sha(PROVIDER),constitutive_patch_sha256=sha(PATCH),
                 constitutive_manifest_sha256=sha(PATCH.with_name('manifest.json')),
                 input_capture='Actual flags/DP inputs and fixed original cache captured before native read; never deserialized',
                 dynamic_cache_capture='Exact original cache only after actual original temperature refresh; explicit definedness preserved')
+    from ria12_active_mean_limits import metadata as mean_limits_metadata
+    limits=mean_limits_metadata(project)
+    if limits is not None:result['mean_zero_limits']=limits
+    return result
 
 
 def apply_build(output,donor_build,project,patched):
@@ -138,6 +142,8 @@ def render_macro(text,project):
 def validate(bundle,reference,project):
     item=selected(project)
     if item is None:return
+    from ria12_active_mean_limits import validate as validate_mean_limits
+    validate_mean_limits(bundle,reference,project)
     original=reference/'build/swap-selected'
     if (bundle/'MOD_RIA.f90').read_bytes()!=source((original/'MOD_RIA.f90').read_bytes(),'MOD_RIA.f90'):
         raise ValueError('Foreign actual active RIA constitutive source')
