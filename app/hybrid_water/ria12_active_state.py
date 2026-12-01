@@ -40,8 +40,12 @@ def text_domain(text,original_output=True):
     from experimental_project import switches
     s=switches(active)
     fixed=dict(SWMACRO=0,SWSOPHY=0,SWHYST=0,SWFROST=0,
-               SWBR=0,SWMETDETAIL=0,SWMONTH=0,SWODAT=0,SWRES=1)
-    if any(s.get(k)!=v for k,v in fixed.items()) or s.get('SWSOLU') not in (0,1) or s.get('SWINCO') not in (1,2) or s.get('SWKIMPL') not in (0,1):
+               SWMETDETAIL=0,SWMONTH=0,SWODAT=0,SWRES=1)
+    # Original read_solute_cde reads its private SWBR only for SWSOLU=1.
+    # Water-only inputs may retain or omit that inactive card. Active CDE
+    # aquifer state still requires its separately qualified composition owner.
+    aquifer_allowed=(None,0,1) if s.get('SWSOLU')==0 else (0,)
+    if any(s.get(k)!=v for k,v in fixed.items()) or s.get('SWBR') not in aquifer_allowed or s.get('SWSOLU') not in (0,1) or s.get('SWINCO') not in (1,2) or s.get('SWKIMPL') not in (0,1):
         raise ValueError('Active RIA requires its bounded original primary daily water/CDE state domain')
     if s.get('SWKMEAN') not in range(1,7):
         raise ValueError('Active RIA mean7 needs its distinct original explicit input-data qualification; implicit mean7 is excluded by the original reader')
