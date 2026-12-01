@@ -4,7 +4,7 @@ import hashlib, io, json, os, subprocess, sys, time, zipfile
 
 R = Path(__file__).resolve().parents[2]
 W = Path('C:/Users/Veldh012/SWAP5-work/01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600')
-D = W/'evidence/audit-response-spatial01/block-B-v1'
+D = W/'evidence/audit-response-spatial01/block-B-v2'
 SHARED = Path('C:/Users/Veldh012/OneDrive - Wageningen University & Research/Documents/ChatGPT/SWAP5-finaliseren')
 TASK = '01a1e8b4-228b-75f1-8ac4-b07ca1e15713'
 PROVIDER = Path('C:/Users/Veldh012/swap5-coverage-evidence/J_windows_provider')
@@ -53,10 +53,10 @@ def main():
                         target.parent.mkdir(parents=True,exist_ok=True);data=z.read(name);target.write_bytes(data);hashes[relative]=SHA(data)
                 assert len(hashes)==(10 if project=='grass' else 9)
                 recipe='python -B tools/solute/run_water.py --model HYBRID_NOMACRO_WATER --experimental-project '+str(inp)+' --reference-work '+str(PROVIDER)+' --experimental-time-step-policy configured-dtmax-daily-v1 --kernel-opt O2 --donor-opt O2 --build-only --output <allocated>'
-                allocation=subprocess.check_output([sys.executable,'-B',str(SHARED/'tools/storage/cleanup.py'),'allocate','--task',TASK,'--kind','build','--name','spatialB-'+label+'-O2-v1','--variant','O2','--source-ref',head,'--recipe',recipe],cwd=SHARED)
+                allocation=subprocess.check_output([sys.executable,'-B',str(SHARED/'tools/storage/cleanup.py'),'allocate','--task',TASK,'--kind','build','--name','spatialB-'+label+'-O2-v2','--variant','O2','--source-ref',head,'--recipe',recipe],cwd=SHARED)
                 (D/(label+'-allocation.json')).write_bytes(allocation)
                 meta=json.loads(allocation)
-                build=Path(meta.get('path',meta.get('directory',meta.get('resource',{}).get('path',''))))
+                build=Path(meta['path'])
                 assert build.is_absolute() and build.is_relative_to(W),meta
                 # The allocator creates the container; production creates its output child.
                 bundle=build/'bundle'
