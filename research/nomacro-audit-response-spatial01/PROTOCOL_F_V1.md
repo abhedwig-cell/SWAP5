@@ -41,6 +41,15 @@ or extend caps automatically. Preserve failures, old negatives and original
 source identity separately. This block does not repeat the400-day ladder and
 does not qualify Hupsel's separate surface evaporation issue.
 
+Controller contract clarification after the first actual O0/grid1 execution:
+all physical fields were exact, but the original research controller incorrectly
+required process-local revision31 to equal fresh-process revision1. The existing
+production daily_host.restart already specifies revision+cut comparison. Retain
+the original F-v1 failure unchanged, compare the exact existing ownership rule
+(+30, no physical-field exclusion/tolerance), and reuse those actual31+1days;
+do not rerun them. V2 executes only the five remaining cases. This is a controller
+identity correction, not a physical tolerance or admission-criterion change.
+
 NAMED_RELEASE_READINESS: QUALIFIED_TECHNICAL_ONLY_FIXED_RC3.
 NOMACRO_FUNCTIONAL_COMPLETENESS: PARTIAL_NOT_QUALIFIED; denominator UNKNOWN.
 NOMACRO_SCIENTIFIC_EQUIVALENCE: NOT_QUALIFIED.

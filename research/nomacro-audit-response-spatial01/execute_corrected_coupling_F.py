@@ -4,7 +4,7 @@ import argparse, hashlib, json, os, subprocess, sys, threading, time
 
 R=Path(__file__).resolve().parents[2]
 W=Path('C:/Users/Veldh012/SWAP5-work/01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600')
-E=W/'evidence/audit-response-spatial01/block-F-v1'
+E=W/'evidence/audit-response-spatial01/block-F-v2'
 B=W/'evidence/audit-response-spatial01/block-B-v2'
 P=Path('C:/Users/Veldh012/swap5-coverage-evidence/J_windows_provider')
 S=Path('C:/Users/Veldh012/OneDrive - Wageningen University & Research/Documents/ChatGPT/SWAP5-finaliseren')
@@ -75,7 +75,7 @@ def child(label):
         report['cold']=run_model('cold',checkpoint_day=30,origin=origin,origin_receipt=receipt,checkpoint_binding=binding);save()
         full=[json.loads(l) for l in (dest/'primary/daily.jsonl').read_text().splitlines()]
         cold=[json.loads(l) for l in (dest/'cold/daily.jsonl').read_text().splitlines()]
-        assert len(full)==31 and len(cold)==1 and full[-1]==cold[0]
+        assert len(full)==31 and len(cold)==1 and full[-1]==dict(cold[0],revision=cold[0]['revision']+30)
         assert SHA(package.read_bytes())==beforehash
         report.update(status='CORRECTED_REFERENCE_31_DAYS_AND_FRESH_DAY31_EXACT',checkpoint_sha256=beforehash,
             primary_journal_sha256=SHA((dest/'primary/daily.jsonl').read_bytes()),cold_journal_sha256=SHA((dest/'cold/daily.jsonl').read_bytes()),
@@ -96,7 +96,20 @@ def main():
         for opt in ['O0','O2']:
             for factor in [1,2,4]:
                 label=f'grass-g{factor}-{opt}'
-                raw=subprocess.check_output([sys.executable,'-B',S/'tools/storage/cleanup.py','allocate','--task',TASK,'--kind','build','--name','spatialF-'+label+'-v1','--variant',opt,'--source-ref',head,'--recipe','Actual production build/run APIs with two-line research root concentration reference; exact hook/source/binding/argv at protected block-F-v1'],cwd=S)
+                if opt=='O0' and factor==1:
+                    prior=W/'evidence/audit-response-spatial01/block-F-v1'/label
+                    actual=json.loads((prior/'RESULT.json').read_text())
+                    full=[json.loads(l) for l in (prior/'primary/daily.jsonl').read_text().splitlines()]
+                    cold=[json.loads(l) for l in (prior/'cold/daily.jsonl').read_text().splitlines()]
+                    assert len(full)==31 and len(cold)==1 and full[-1]==dict(cold[0],revision=cold[0]['revision']+30)
+                    package=prior/'primary/accepted-column-1-day-30.zip'
+                    report['cases'].append(dict(label=label,status='RETAINED_ACTUAL_EXECUTION_INDEPENDENTLY_MATCHES_EXISTING_REVISION_OFFSET_CONTRACT',
+                        actual_evidence_directory=str(prior),original_controller_status=actual['status'],
+                        original_controller_failure_retained=True,actual_source=json.loads((prior.parent/(label+'-REQUEST.json')).read_text())['source'],
+                        original_result_sha256=SHA((prior/'RESULT.json').read_bytes()),checkpoint_sha256=SHA(package.read_bytes()),
+                        exact_original_process_revision=full[-1]['revision'],exact_fresh_process_revision=cold[0]['revision'],physical_fields_exact=True,new_model_executions=0))
+                    save();continue
+                raw=subprocess.check_output([sys.executable,'-B',S/'tools/storage/cleanup.py','allocate','--task',TASK,'--kind','build','--name','spatialF-'+label+'-v2','--variant',opt,'--source-ref',head,'--recipe','Actual production build/run APIs with two-line research root concentration reference; exact hook/source/binding/argv at protected block-F-v2'],cwd=S)
                 (E/(label+'-allocation.json')).write_bytes(raw)
                 request=dict(label=label,factor=factor,opt=opt,allocation=json.loads(raw)['path'],source=head)
                 (E/(label+'-REQUEST.json')).write_text(json.dumps(request,indent=2)+'\n')
