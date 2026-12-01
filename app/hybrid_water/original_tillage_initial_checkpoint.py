@@ -82,3 +82,27 @@ def source(original):
     result = text.replace(decl, decl + declaration, 1).replace(body, body + routines, 1)
     assert result.replace(decl + declaration, decl, 1).replace(body + routines, body, 1) == text
     return result.encode('cp1252')
+
+
+def combined_source(original):
+    """Compose distinct pre/post-event owners, preserving each stream format.
+
+    No event or phase inference is added: the original iTill value selects
+    which capture routine is valid. Switching phases requires its explicit
+    validated restore; neither routine can consume the other's native stream.
+    """
+    initial = source(original)
+    lo = initial.index(b'   ! Explicit pre-event checkpoint;')
+    end = b'   public :: hybrid_tillage_write_initial, hybrid_tillage_read_initial\r\n'
+    hi = initial.index(end) + len(end)
+    declaration = initial[lo:hi]
+    lo = initial.index(b'   logical function hybrid_tillage_valid')
+    end = b'   end subroutine hybrid_tillage_read_initial\r\n\r\n'
+    hi = initial.index(end) + len(end)
+    routines = initial[lo:hi].replace(b'hybrid_tillage_valid', b'hybrid_tillage_initial_valid')
+    base = post.source(original)
+    decl = b'   public :: DoTillage\r\n'; body = b'   contains\r\n'
+    assert base.count(decl) == base.count(body) == 1
+    result = base.replace(decl, decl + declaration, 1).replace(body, body + routines, 1)
+    assert result.replace(decl + declaration, decl, 1).replace(body + routines, body, 1) == base
+    return result
