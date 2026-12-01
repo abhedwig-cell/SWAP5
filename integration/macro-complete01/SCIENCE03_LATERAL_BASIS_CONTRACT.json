@@ -1,0 +1,22 @@
+{
+  "status": "EXPERIMENTAL_CONSTITUTIVE_BASIS_CORRECTION_NOT_PRODUCTION_ADMISSION",
+  "baseline": "be681d1d0b",
+  "authority": "Original manual equations6.32/6.35 and Appendix2 geometry; original SOILWATER, ABSORPTION and MACROINI/SATFLOW definitions; real source-interface controls.",
+  "derivation": "For fixed polygon diameter, actual wall density and lateral distance have the same sqrt(1-Vmacro) correction, which cancels in their Darcy quotient. q per bulk soil depth is 8*shape*Pp*K_intrinsic*(Hmp-Hmatrix)/dpol^2. The matrix intrinsic conductivity is the same hydraulic constitutive quantity as its saturated limit. Fixed FrArMtrx scales matrix storage and the bulk vertical K used by the host; it is not an additional lateral wall fraction. Wall support and Pp already account for the actual exchange geometry.",
+  "source_mismatch": "SOILWATER stores K=FrArMtrx*HCONDUC. ABSORPTION uses that K without undoing the vertical-area conversion. MACROINI/SATFLOW uses Ksatfit directly. For the declared full wet-contact Darcy-only controls, literal unsaturated/manual flux ratio is exactly FrArMtrx, whereas saturated/manual ratio is1. This is a constitutive basis inconsistency relative to the documented lateral law, not proof about a full original root.",
+  "minimal_source_experiment": "Only in a disposable copy of ABSORPTION, import FrArMtrx and replace lateral K by K/FrArMtrx. Retain all original selectors, source SorpFac, geometry, budgets and other routines. The known h_enpr Darcy gate remains, so this experiment does not claim to close that discontinuity or implement the final contact operator.",
+  "unified_experiment": "Existing qualified source_bulk basis remains unchanged and remains the default comparison identity. Add an explicitly typed intrinsic option to the same material-history owner; only lateral E changes from geometry*FrArMtrx*K_intrinsic*SorpFac to geometry*K_intrinsic*SorpFac. Matrix storage, theoretical-counter normalization, birth history, vertical external boundary and all acceptance/budget guards remain literal. Cross-basis native recovery refuses.",
+  "scope": "Selected layer1 no-frost Darcy law. No independent proof for anisotropy/frost/diffusion options or the full profile is inherited. Do not divide matrix storage or theoretical reference a second time.",
+  "saturation_event": "Native retention reaches theta_s at h=0, not at h_enpr=-10. Under the existing common reference, the unsaturated Philip left limit can remain positive at theta_s. Thus the finite matrix storage constraint needs an explicit located phase event and a saturated pressure balance, not a smooth residual continuation. The existing constant-coefficient phase experiment is navigation, not qualified inheritance for this new owner.",
+  "remaining_phase_contract": [
+    "Use one matrix/pore state and the same exchange amount on both balances, locate actual saturation before switching to a pressure DAE, and preserve continuous stocks.",
+    "Use the same intrinsic lateral conductivity basis on both sides. Resolve signed saturated wet-wall Darcy and the dry-wall seepage options separately.",
+    "Define saturation/desaturation sorption memory explicitly; do not silently discard or revive common-reference contributions or infer it from the old domain flags.",
+    "Require applicable mathematical phase/root checks. Selected numerical roots and restricted earlier interval certificates do not establish the full-profile root count."
+  ],
+  "production_changed": false,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}

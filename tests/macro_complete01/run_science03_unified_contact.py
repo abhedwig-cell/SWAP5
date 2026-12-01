@@ -13,16 +13,17 @@ from run_science03 import RECORD,command,sha
 RAW=PREVIOUS.parent/'unified-contact';RAW.mkdir(exist_ok=True)
 
 
-def child(opt,n,mode,rule):
+def child(opt,n,mode,rule,basis='source_bulk'):
     begin=time.monotonic()
     calibration=json.loads((RECORD/'SCIENCE03_REFERENCE_BASIS_QUALIFICATION.json').read_text())['original_parlange'][0]
     def owner():
         soil=Soil(json.loads((SOILS/('soil-build-'+opt+'.json')).read_text()),1)
-        if mode=='pure':return Model(soil,calibration,False,False,0.,((.35,.05),),rule)
-        return Model(soil,calibration,True,True,.001,((.1,.05),(.25,0.)),rule)
+        if mode=='pure':return Model(soil,calibration,False,False,0.,((.35,.05),),rule,basis)
+        return Model(soil,calibration,True,True,.001,((.1,.05),(.25,0.)),rule,basis)
     model=owner();store=Store(model);trace=[];cold=None;checkpoint=None;rejection=None;controls=[]
     phases=((0.,.3),) if mode=='pure' else ((0.,.1),(.1,.2))
     label=opt+'-N'+str(n)+'-'+mode+'-'+rule
+    if basis!='source_bulk':label+='-'+basis
     for phase,(start,stop) in enumerate(phases):
         for k in range(1,n+1):
             end=stop if k==n else start+(stop-start)*k/n
@@ -82,13 +83,17 @@ def child(opt,n,mode,rule):
     try:wrong.restore(final)
     except ValueError:pass
     else:raise AssertionError('Wrong unified physics restored')
+    other_basis=owner();other_basis.lateral_basis='intrinsic' if basis=='source_bulk' else 'source_bulk'
+    try:other_basis.restore(final)
+    except ValueError:pass
+    else:raise AssertionError('Foreign lateral conductivity basis restored')
     assert any(x['state']['level']>0 for x in trace)
     if mode=='pulse':
         assert any(a['state']['level']>b['state']['level'] for a,b in zip(trace,trace[1:]))
         assert any(len(x['info']['path_segments'])>1 for x in trace)
         assert trace[-1]['state']['capacity']==.05
     else:assert max(abs(x['mean_compensation_invariant']) for x in trace)<2e-13
-    report=dict(optimization=opt,n=n,mode=mode,temporal_rule=rule,seconds=time.monotonic()-begin,
+    report=dict(optimization=opt,n=n,mode=mode,temporal_rule=rule,lateral_basis=basis,seconds=time.monotonic()-begin,
                 final=asdict(store.state),native_sha256=sha(RAW/(label+'.bin')),trace=trace,rejection=rejection,
                 solver_controls=controls,own_cold_followup_exact=True,own_final_cold_extension_exact=True,
                 wrong_physics_and_corrupt_native_refused=True,
@@ -98,7 +103,7 @@ def child(opt,n,mode,rule):
 
 
 if __name__=='__main__':
-    if sys.argv[1]=='child':child(sys.argv[2],int(sys.argv[3]),sys.argv[4],sys.argv[5])
+    if sys.argv[1]=='child':child(sys.argv[2],int(sys.argv[3]),sys.argv[4],sys.argv[5],*(sys.argv[6:7]))
     else:
         result=command([sys.executable,'-B',Path(__file__).resolve(),'child',*sys.argv[1:]],RAW)
         (RAW/('-'.join(sys.argv[1:])+'-route.json')).write_text(json.dumps(result,indent=2)+'\n')

@@ -132,13 +132,15 @@ class State:
 
 class Model:
     def __init__(self,soil,calibration,dynamic=True,darcy=True,vertical=.001,
-                 schedule=((.1,.05),(.2,0.)),temporal_rule='integrated'):
+                 schedule=((.1,.05),(.2,0.)),temporal_rule='integrated',lateral_basis='source_bulk'):
         if soil.layer!=1 or calibration['layer']!=1:raise ValueError('Unified selected layer1 scope')
         self.soil,self.calibration=soil,dict(calibration)
         self.smax,self.alpha=calibration['smax'],calibration['alpha']
         self.dynamic,self.darcy,self.vertical=dynamic,darcy,vertical
         if temporal_rule not in ('integrated','end_rate'):raise ValueError('Unified temporal rule')
         self.temporal_rule=temporal_rule
+        if lateral_basis not in ('source_bulk','intrinsic'):raise ValueError('Unified lateral conductivity basis')
+        self.lateral_basis=lateral_basis
         self.schedule=tuple(tuple(x) for x in schedule);self.range=soil.coefficients()[24]
         self.theta0=soil.evaluate(-100.)[0];self.initial_matrix=.95*self.theta0
         last=0.
@@ -146,10 +148,14 @@ class Model:
             if not(math.isfinite(stop) and stop>last and math.isfinite(rate) and rate>=0):raise ValueError('Unified forcing')
             last=stop
     def identity(self):
-        return dict(soil=self.soil.identity(),coefficients=self.soil.coefficients(),calibration=self.calibration,
+        identity=dict(soil=self.soil.identity(),coefficients=self.soil.coefficients(),calibration=self.calibration,
                     dynamic=self.dynamic,darcy=self.darcy,vertical=self.vertical,schedule=self.schedule,
                     fraction=.95,depth=1.,static_volume=.05,diameter=10.,shape=1.5,boundary_head=.5,
                     quadrature=GAUSS,temporal_rule=self.temporal_rule,law='UNSATURATED_COMMON_MATERIAL_MASS_PATH_V2')
+        # Keep the qualified literal-comparison payload identity unchanged.
+        # A corrected intrinsic lateral law is explicitly foreign to that law.
+        if self.lateral_basis=='intrinsic':identity['lateral_basis']='INTRINSIC_MATRIX_K_MANUAL_6_32_6_35'
+        return identity
     def supply(self,t):
         begin=total=0.
         for stop,rate in self.schedule:
@@ -207,7 +213,8 @@ class Model:
         if not(0<=w<=old.capacity and old.theta<=theta<=.405):raise EventRequired('Outside unsaturated water/capacity bracket')
         path=Path(old,end,theta,w,self.dynamic)
         factor=1-(1-self.calibration['factor'])*((.405-theta)/self.range)**self.alpha
-        E=(8*1.5/100)*.95*k*factor if self.darcy else 0.
+        basis=.95 if self.lateral_basis=='source_bulk' else 1.
+        E=(8*1.5/100)*basis*k*factor if self.darcy else 0.
         points=[];theory=0.;births=path.births(0.)
         if self.temporal_rule=='integrated':groups=((False,old.cohorts),(True,births))
         else:
