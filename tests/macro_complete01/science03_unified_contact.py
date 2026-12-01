@@ -45,9 +45,17 @@ class Birth:
     right:float
 
     def fraction(self,x):
+        # These are known material/time endpoints. Re-inverting them can lose
+        # one ulp in time; sqrt(age) then amplifies that to a false flux jump.
+        if x==self.extent(self.first):return self.first
+        if x==self.extent(self.last):return self.last
         value=(self.w0-x*self.c0)/(x*self.dc-self.dw)
         return min(self.last,max(self.first,value))
-    def born(self,x):return self.begin+(self.end-self.begin)*self.fraction(x)
+    def born(self,x):
+        f=self.fraction(x)
+        if f==0.:return self.begin
+        if f==1.:return self.end
+        return self.begin+(self.end-self.begin)*f
     def extent(self,f):return (self.w0+self.dw*f)/(self.c0+self.dc*f)
     def speed(self,f):
         return (self.dw*self.c0-self.w0*self.dc)/((self.end-self.begin)*(self.c0+self.dc*f)**2)
@@ -124,11 +132,13 @@ class State:
 
 class Model:
     def __init__(self,soil,calibration,dynamic=True,darcy=True,vertical=.001,
-                 schedule=((.1,.05),(.2,0.))):
+                 schedule=((.1,.05),(.2,0.)),temporal_rule='integrated'):
         if soil.layer!=1 or calibration['layer']!=1:raise ValueError('Unified selected layer1 scope')
         self.soil,self.calibration=soil,dict(calibration)
         self.smax,self.alpha=calibration['smax'],calibration['alpha']
         self.dynamic,self.darcy,self.vertical=dynamic,darcy,vertical
+        if temporal_rule not in ('integrated','end_rate'):raise ValueError('Unified temporal rule')
+        self.temporal_rule=temporal_rule
         self.schedule=tuple(tuple(x) for x in schedule);self.range=soil.coefficients()[24]
         self.theta0=soil.evaluate(-100.)[0];self.initial_matrix=.95*self.theta0
         last=0.
@@ -139,7 +149,7 @@ class Model:
         return dict(soil=self.soil.identity(),coefficients=self.soil.coefficients(),calibration=self.calibration,
                     dynamic=self.dynamic,darcy=self.darcy,vertical=self.vertical,schedule=self.schedule,
                     fraction=.95,depth=1.,static_volume=.05,diameter=10.,shape=1.5,boundary_head=.5,
-                    quadrature=GAUSS,law='UNSATURATED_COMMON_MATERIAL_MASS_PATH_V1')
+                    quadrature=GAUSS,temporal_rule=self.temporal_rule,law='UNSATURATED_COMMON_MATERIAL_MASS_PATH_V2')
     def supply(self,t):
         begin=total=0.
         for stop,rate in self.schedule:
@@ -182,9 +192,9 @@ class Model:
         if abs(height-s.level)>2e-14:raise ValueError('Unified wet extent/history')
     def native(self,s):
         self.validate(s);body=encoded(dict(identity=self.identity(),state=asdict(s)))
-        return b'S3U00001'+hashlib.sha256(body).digest()+body
+        return b'S3U00002'+hashlib.sha256(body).digest()+body
     def restore(self,data):
-        if not(40<=len(data)<=8000000) or data[:8]!=b'S3U00001':raise ValueError('Unified native format')
+        if not(40<=len(data)<=8000000) or data[:8]!=b'S3U00002':raise ValueError('Unified native format')
         if hashlib.sha256(data[40:]).digest()!=data[8:40]:raise ValueError('Unified native checksum')
         d=json.loads(data[40:])
         if set(d)!={'identity','state'} or encoded(d['identity'])!=encoded(self.identity()):raise ValueError('Unified native identity')
@@ -199,10 +209,15 @@ class Model:
         factor=1-(1-self.calibration['factor'])*((.405-theta)/self.range)**self.alpha
         E=(8*1.5/100)*.95*k*factor if self.darcy else 0.
         points=[];theory=0.;births=path.births(0.)
-        for is_new,profiles in ((False,old.cohorts),(True,births)):
+        if self.temporal_rule=='integrated':groups=((False,old.cohorts),(True,births))
+        else:
+            live=path.committed(old.cohorts,0.)
+            groups=((False,tuple(p for p in live if p.end<=old.time)),
+                    (True,tuple(p for p in live if p.end==end)))
+        for is_new,profiles in groups:
             for profile in profiles:
                 cuts=sorted(set([profile.left,profile.right]+[x for x in path.levels if profile.left<x<profile.right]))
-                anchor=end if is_new else old.time
+                anchor=end if (is_new or self.temporal_rule=='end_rate') else old.time
                 for left,right in zip(cuts,cuts[1:]):
                     a=profile.born(left);b=profile.born(right)
                     low=math.sqrt(max(0.,anchor-b));high=math.sqrt(max(0.,anchor-a));half=(high-low)/2
@@ -212,6 +227,13 @@ class Model:
                         x=profile.extent(f);dx=half*weight*2*u*profile.speed(f)
                         theta_birth=profile.theta0+(profile.theta1-profile.theta0)*f
                         S0=self.smax*((.405-theta_birth)/self.range)**self.alpha
+                        if self.temporal_rule=='end_rate':
+                            c,z,gamma=path.at(1.)
+                            kernel=dt*gamma/(2*u)
+                            theory+=dx*S0*kernel
+                            birth_counter=profile.reference0+(profile.reference1-profile.reference0)*f
+                            points.append((dx,((dt,gamma/(2*u),E*max(0.,z-head-x)),),is_new,f,birth_counter))
+                            continue
                         first=(born-old.time)/dt if is_new else 0.
                         stop=old.time+dt*path.death(x,first)
                         start=born if is_new else old.time
@@ -267,14 +289,20 @@ class Model:
         while water(hi)<0:hi=math.nextafter(hi,lo)
         fl,_,_=self.candidate(old,end,lo,tick);fh,_,_=self.candidate(old,end,hi,tick)
         if not(fl<0<fh):raise EventRequired('Unsaturated physical root bracket unavailable; event/controller required')
+        root_trace=[]
         for iterations in range(64):
             head=(lo+hi)/2;r,state,info=self.candidate(old,end,head,tick)
+            root_trace.append(dict(iteration=iterations,kind='mid',head=head,residual=r,lo=lo,hi=hi,
+                                   level=state.level,reference=state.reference,material_nodes=info['material_nodes']))
             if abs(r)<=2e-15:break
             if solver=='ridders':
                 denominator=math.sqrt(r*r-fl*fh)
                 trial=head-(head-lo)*r/denominator if denominator else head
                 if lo<trial<hi and trial!=head:
                     ftrial,candidate_state,candidate_info=self.candidate(old,end,trial,tick)
+                    root_trace.append(dict(iteration=iterations,kind='ridders',head=trial,residual=ftrial,
+                                           level=candidate_state.level,reference=candidate_state.reference,
+                                           material_nodes=candidate_info['material_nodes']))
                     if abs(ftrial)<=2e-15:
                         head,r,state,info=trial,ftrial,candidate_state,candidate_info;break
                     if r*ftrial<0:
@@ -285,7 +313,8 @@ class Model:
                     continue
             if r>0:hi,fh=head,r
             else:lo,fl=head,r
-        else:raise WorkLimit('Unified scalar iteration bound')
+        else:
+            error=WorkLimit('Unified scalar iteration bound');error.root_trace=root_trace;raise error
         self.validate(state)
         matrix=state.matrix-old.matrix-info['integrated_boundary']-info['integrated_exchange']
         macro=state.macro-old.macro-dt*self.rate(old.time,end)+info['integrated_exchange']
