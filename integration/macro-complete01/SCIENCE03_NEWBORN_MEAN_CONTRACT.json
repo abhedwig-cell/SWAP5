@@ -1,0 +1,32 @@
+{
+  "status": "IMPLEMENTED_CAUSAL_NEWBORN_COMMON_REFERENCE_BENCHMARK_QUALIFICATION_PENDING",
+  "baseline": "badf4ff8a81b089f55df93b16d4ef65ee75468c8",
+  "implementation": "tests/macro_complete01/science03_newborn_mean.py",
+  "scope": "Pure absorption, initially dry wall, fixed rigid pore capacityC=.05, fixed matrix fractionF=.95, fixed bulk wall factorGamma=.4*sqrt(.95), constant inflowR=.05. Native layer1 initial theta at h=-100 and actual measured original Parlange SP(theta). The rigid geometry and Darcy-off limit are declared process controls, not the original shrinking field trajectory.",
+  "continuous_law": {
+    "mass": "F*(theta-theta0)+C*z=R*t; common theoretical counter T=theta-theta0 in pure absorption.",
+    "birth": "Every newly contacted strip at time s has S0(s)=SP(theta0+T(s)) and T_birth(s)=T(s). Because theta-T is constant, Sact(s,t)=S0(s) for every age. No artificial clock or endpoint-only birth theta is used.",
+    "volterra": "T(t)=Gamma/F * integral_0^t S0(s)*sqrt(t-s)*dz(s). Wall level z is nondecreasing and birth geometry density dz is a positive material measure.",
+    "mean_reference": "A cell-common T does not mean all patches have the same T_birth. Each continuous birth interval retains its counter profile, initial SP profile and true age distribution."
+  },
+  "discretization": {
+    "history": "Piecewise linear z(t) and common T(t) on each stored birth interval. Birth theta is theta0+that same interpolated T. This is a declared product-integration/collocation approximation; it is not an exact solution inside a time step.",
+    "kernel": "Transform u=sqrt(t-s): integral SP(theta_birth(s))*sqrt(t-s) ds becomes integral2*u^2*SP(theta_birth(t-u^2))du. Positive eight-node Gauss quadrature removes the endpoint square-root singularity. Nodes, weights and frozen birth-profile coefficients define the reconstructed real discrete equations.",
+    "step": "Use total-water elimination Tnew=(R*tnew-C*znew)/F. Frozen old births contribute a known positive term; the new birth interval has speed(znew-zold)/dt and SP evaluated over its full birth-time counter profile.",
+    "monotonicity": "On zold<=znew<=(R*tnew-F*Told)/C, Tnew decreases with znew, each new birth theta decreases, SP increases, and nonnegative new birth speed increases. Thus the scalar residual Tnew-theoretical_T has derivative<=-C/F<0. Strict outward endpoint signs prove exactly one root on the whole selected physical bracket.",
+    "state": "Store accepted time/extent/common counter and all continuous birth intervals, with speeds and counter endpoints. Matrix/pore water are independently reconstructed and checked at every accepted and historical endpoint. Experimental S3B00001 binds complete coefficients/source identity, birth history, checksum and physical options.",
+    "cost": "History grows linearly with accepted birth intervals; each step queries all past intervals. This is an explicit O(N^2) qualification prototype, not a long-run bounded-cohort policy. Existing experimental work cap20000, root maximum64 and cohort-format maximum4096 refuse before publication; no production budget is changed."
+  },
+  "independent_checks": [
+    "Constant-SP limit with the same initial sorption strength has an independent erfcx/Abel solution for z(t).",
+    "Variable-SP birth profiles are compared against an independently coded original-coefficient Fortran product integration and a distinct instantaneous-rate Volterra discretization, with refinement limits separated from formal continuous-time proof.",
+    "Compare actual birth-time integral with the wrong endpoint-only S0 substitution; do not treat decreasing theta error as proof that endpoint-only birth was the physical law.",
+    "Qualify separate water and potential residuals, own native cold continuation, true fixed-work refusal and direct smaller retry."
+  ],
+  "time_and_input_bounds": "Selected Tfinal=.3d ensures theta0+R*Tfinal/F<thetaS even for zero pore uptake, and z<1 on the qualified path. At most20seconds per selected route, no original model period.",
+  "production_changed": false,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}
