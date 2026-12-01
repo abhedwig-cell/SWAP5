@@ -1,7 +1,7 @@
 # Explicit corrected original root concentration reference
 
-Status: implemented and locally exercised; portable qualification and canonical
-admission pending. This is the NOMACRO historical migration, not active macros.
+Status: source/raw and actual public qualified on candidate44bfa84be149;
+canonical admission and final postimage pending. This is the NOMACRO historical migration, not active macros.
 
 ADR-0005 owns the B0/corrected-reference distinction. Audit identifier
 NOMACRO-ROOT-MASS-CONCENTRATION-01 corrects two demonstrated dimensional errors
@@ -40,3 +40,19 @@ source/raw/inherited/publication negatives, complete actual PR CI and canonical
 postimage checks. An implementation or green isolated run is not admission.
 After this batch, continue with authentic positive-exchange aquifer composition
 and source-selected remaining crop/weather/chemical/boundary gaps.
+
+Actual portable run46663338002 on73229ba8c5e8 completed both O0/O2 jobs:
+six400-day trajectories,12cold physical days and18public trial days. Independent
+readers retain exact original artifact bytes, full ledgers/native payloads and
+initial failed selection/reader roles. No whole-science or monotone bottom claim.
+
+Registered PUBLIC and ordinary PUBLICATION passed on actual44bfa84be149 with
+clean unchanged source/input/sparse snapshots. The first public output failed
+only on JSON Decimal serialization; its complete original streams and exact
+report-boundary correction are retained. Four committed and pushed one-file
+source/raw/inherited/publication controls were refused by the actual registered
+PUBLIC; ordinary publication selected replay for its real changed input.
+ROOT_CONCENTRATION28_CURRENT_NEGATIVE_CUSTODY_RAW_V1 retains original streams,
+working/Git EOL distinctions, genuine commit/tree objects and earlier operational
+failures. The final source seal and actual PR/canonical postimage must pass before
+admission. ROOT_CONCENTRATION28_RECOVERY_V1 records the exact continuation.
