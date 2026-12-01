@@ -218,3 +218,22 @@ original Ubuntu box-release role next, without repeating soil periods or
 recompiling unchanged original reader executables. Further numerical tuning is
 not selected by this checkpoint. The actual migration canonical branch remains
 integration/f-ci-canonical at63a6b574; main is a separate line of work.
+
+
+The next portable discriminator deliberately selects only the original
+box-release role with V1 original-dayseed/complete-water policy. It repeats no
+failed soil-transfer period and makes no V2 portable-solution claim. Reuse the
+unchanged genuine original TTUTIL reader from3d53c673 at its original path,
+including exact original source/record/executable/compiler/library hashes;
+its role is an independent input-bit oracle, independent of the model's daily
+numerical policy. Restore the accepted original SDK/RIA reader as before. Both
+oracle dependencies and all eight workflow entrypoints/capture/upload roots pass
+an offline exact-byte preflight. Expected1200seconds per one-case O0/O2 job.
+A full refusal remains a refusal even if its short/native/public gates pass.
+
+The first expanded independent archive reader refused the public accept binding
+because it intentionally contains the existing external_daily namespace. The
+reader now independently validates exactly that one published checkpoint's
+version/forcing/coupling ID and original producer daily_coupling source hash;
+all original base binding fields and every other checkpoint binding stay exact.
+That reader preflight failure is retained, no model or original bytes changed.

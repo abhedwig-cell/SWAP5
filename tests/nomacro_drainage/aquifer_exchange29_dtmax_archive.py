@@ -26,7 +26,7 @@ class WithInputs:
         return (self.first if name.startswith('actual-inputs/') else self.store).get(name)
 
 
-def bound_checkpoints(store, prefixes, binding):
+def bound_checkpoints(store, prefixes, binding, public_binding=None):
     count = 0
     for name in sorted(store.names):
         if not name.endswith('.zip') or not any(name.startswith(prefix + '/') for prefix in prefixes): continue
@@ -34,7 +34,17 @@ def bound_checkpoints(store, prefixes, binding):
             assert z.testzip() is None
             envelope = json.loads(z.read('checkpoint.json'))
             assert set(envelope) == {'schema', 'binding', 'receipt', 'files'}
-            assert envelope['schema'] == 'swap5-hybrid-water-checkpoint-3' and envelope['binding'] == binding
+            assert envelope['schema'] == 'swap5-hybrid-water-checkpoint-3'
+            expected = binding
+            if public_binding and name == public_binding[0]:
+                # The actual public publisher deliberately adds its own source
+                # namespace at accept. Validate exactly that original extension.
+                extra = envelope['binding']['external_daily']
+                assert extra['source_sha256'] in public_binding[1]
+                assert extra == dict(version=1, source_sha256=extra['source_sha256'],
+                                     coupling_id='original-output', forcing='original-project')
+                expected = dict(binding, external_daily=extra)
+            assert envelope['binding'] == expected, name
             assert set(z.namelist()) == {'checkpoint.json'} | set(envelope['files'])
             for file, digest in envelope['files'].items(): assert SHA(z.read(file)) == digest
             count += 1
@@ -88,7 +98,13 @@ def one(store, profile, full_store, full, compiled, native_prefix, public_prefix
     assert result['actual_source_checkpoint_sha256'] == SHA(origin)
     for name, value in checkpoint(store, profile + '/trajectory', prefix_day, original_rows[-1]).items():
         assert full_store.get(full + '/origin' + str(prefix_day) + '/' + name) == value
-    bound = bound_checkpoints(store, [profile, public_prefix], build['binding'])
+    from aquifer_exchange29_native_archive import R as source_repository
+    original_public_source = subprocess.check_output(['git', 'show', first['actual_binary_producer_source'] +
+        ':app/hybrid_water/daily_coupling.py'], cwd=source_repository)
+    original_public_hashes = {SHA(original_public_source), SHA(original_public_source.replace(b'\n', b'\r\n'))}
+    public_result = json.loads(store.get(public_prefix + '/RESULT.json'))
+    published_path = public_prefix + '/external/accepted-column-1-day-' + str(public_result['origin_day'] + 1) + '.zip'
+    bound = bound_checkpoints(store, [profile, public_prefix], build['binding'], (published_path, original_public_hashes))
     bound += bound_checkpoints(full_store, [full], build['binding'])
     short_cold = cold(store, profile, store, profile + '/trajectory', original_rows, first['cold'])
     full_cold = cold(full_store, full, full_store, full + '/continuation', complete, result['cold'])

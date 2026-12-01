@@ -14,6 +14,8 @@ def main():
  for name in ['inputs','reference-work','build-root','output','oracle']:p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--optimization',choices=['O0','O2'],required=True)
  p.add_argument('--water-polish-policy',choices=[POLICY,'ria12-aquifer-complete-terminal-configured-dtmax-trial-v2'],default=POLICY)
+ p.add_argument('--cases',nargs='+',choices=['soil-transfer','box-release'],default=['soil-transfer','box-release'])
+ p.add_argument('--reuse-aquifer-oracle',type=Path)
  a=p.parse_args();selected_policy=a.water_polish_policy
  git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
  head=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain=v1','--untracked-files=all','--ignored')
@@ -25,9 +27,18 @@ def main():
    child=subprocess.run(command,cwd=R,stdout=stdout,stderr=stderr,timeout=timeout)
   child.check_returncode()
  try:
-  oracle=a.output/'original-aquifer-reader'
-  run('aquifer_exchange29_input_reference.py',['--reference-work',a.reference_work,'--build-root',a.build_root/'original-aquifer-reader','--output',oracle,'--optimization',a.optimization],'original-aquifer-reader')
-  for case in ['soil-transfer','box-release']:
+  if a.reuse_aquifer_oracle:
+   oracle=a.reuse_aquifer_oracle;original=json.loads((oracle/'RESULT.json').read_bytes())
+   assert original['status']=='ACTUAL_ORIGINAL_TTUTIL_AQUIFER_INPUT_READER_BUILT_ZERO_MODEL_DAYS' and original['optimization']==a.optimization
+   assert SHA(Path(original['executable']).read_bytes())==original['executable_sha256']
+   assert SHA((a.reference_work/'build/ttutil-obj/libttutil.a').read_bytes())==original['actual_original_ttutil_library_sha256']
+   q['reused_original_aquifer_oracle']=dict(actual_record_sha256=SHA((oracle/'RESULT.json').read_bytes()),actual_original_binary_producer=original['actual_source'],original_record_and_executable_paths_rewritten=False);save()
+  else:
+   oracle=a.output/'original-aquifer-reader'
+   run('aquifer_exchange29_input_reference.py',['--reference-work',a.reference_work,'--build-root',a.build_root/'original-aquifer-reader','--output',oracle,'--optimization',a.optimization],'original-aquifer-reader')
+  assert len(a.cases)==len(set(a.cases))
+  q['selected_original_cases']=a.cases;save()
+  for case in a.cases:
    inputs=a.inputs/case;profile=a.output/(case+'-first35');full=a.output/(case+'-full');native=a.output/(case+'-native');transactions=a.output/(case+'-public')
    project=experimental.load(inputs,original_output=True,water_polish_policy=selected_policy)
    emission_root=a.output/(case+'-actual-source-emission');emission_root.mkdir()
@@ -48,8 +59,8 @@ def main():
    q['contexts'].append(dict(case=case,actual_profile_sha256=SHA((profile/'RESULT.json').read_bytes()),actual_BUILD_sha256=short['actual_BUILD_sha256'],actual_full_result_sha256=SHA((full/'RESULT.json').read_bytes()),actual_native_result_sha256=SHA((native/'RESULT.json').read_bytes()),actual_public_result_sha256=SHA((transactions/'RESULT.json').read_bytes()),actual_original_input_inventory=short['input_inventory'],short_budget=short_budget,complete_budget=complete,exact_cold_windows=8,complete_public_native_endpoints=4,native_own_positives=2,compiled_native_refusals=65));save()
    assert head==git('rev-parse','HEAD').decode().strip() and not git('status','--porcelain=v1','--untracked-files=all','--ignored')
    print('ACTUAL_ORIGINAL_FULL1096_NATIVE_PUBLIC_COMPLETE_LEDGER_PASS',a.optimization,case,flush=True)
-  assert len(q['contexts'])==2
-  q.update(status='TWO_ACTUAL_ORIGINAL1096_AQUIFER_EXCHANGE_FULL_COLD_NATIVE_PUBLIC_AND_INDEPENDENT_LEDGER_CONTEXTS_PASS',actual_primary_days=2192,actual_exact_cold_windows=16,actual_native_own_positives=4,actual_compiled_native_refusals=130,actual_complete_public_native_endpoints=8)
+  count=len(a.cases);assert len(q['contexts'])==count
+  q.update(status=('TWO_ACTUAL_ORIGINAL1096_AQUIFER_EXCHANGE_FULL_COLD_NATIVE_PUBLIC_AND_INDEPENDENT_LEDGER_CONTEXTS_PASS' if count==2 else 'ONE_ACTUAL_SELECTED_ORIGINAL1096_AQUIFER_FULL_COLD_NATIVE_PUBLIC_AND_INDEPENDENT_LEDGER_CONTEXT_PASS'),actual_primary_days=1096*count,actual_exact_cold_windows=8*count,actual_native_own_positives=2*count,actual_compiled_native_refusals=65*count,actual_complete_public_native_endpoints=4*count)
  except Exception as error:q.update(status='FAILED_ACTUAL_ORIGINAL_AQUIFER_EXCHANGE_PORTABLE_NOT_QUALIFIED',error=repr(error));raise
  finally:q['seconds']=time.perf_counter()-started;save()
  print(q['status'],a.optimization,flush=True)
