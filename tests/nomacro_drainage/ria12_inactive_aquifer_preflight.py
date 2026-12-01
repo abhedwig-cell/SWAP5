@@ -7,6 +7,7 @@ sys.path[:0]=[str(R/'tests/nomacro_drainage'),str(R/'app/hybrid_water')]
 from analytical_hydraulic_archives import Archive
 from frost_boundary_git_archive import GitArchiveSource
 from ria12_inactive_aquifer_inputs import PARENT,EXPECTED
+from ria12_inactive_aquifer_accepted_prefixes import capsule,original as original_archive
 from ria12_temperature_routes_portable_bootstrap import native_parent
 from ria12_active_state import selected,text_domain
 from experimental_project import load
@@ -39,6 +40,7 @@ def main():
  for name in ['inputs','reference-work','output','source-output']:p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--platform',choices=['Windows','Ubuntu'],default='Windows')
  p.add_argument('--optimization',choices=['O0','O2','both'],default='both')
+ p.add_argument('--baseline-source')
  a=p.parse_args();git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
  optimizations=['O0','O2'] if a.optimization=='both' else [a.optimization]
  head=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain=v1','--untracked-files=all','--ignored')
@@ -50,12 +52,13 @@ def main():
  try:
   with ExitStack() as stack:
    proof=GitArchiveSource(R,PARENT)
+   transport=capsule(a.baseline_source,stack)
    for stem in EXPECTED:
     with ExitStack() as current:
      stores={};addresses={}
      for opt in optimizations:
       actual_stem,digest=archive_identity(stem,a.platform,opt)
-      store=Archive(proof,actual_stem,current);assert store.record['sha256']==digest
+      store=original_archive(proof,actual_stem,current,transport);assert store.record['sha256']==digest
       stores[opt]=store;addresses[opt]=locations(store,a.platform)
      store=stores[optimizations[0]]
      for item in manifest['records']:

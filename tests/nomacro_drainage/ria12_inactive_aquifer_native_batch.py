@@ -8,6 +8,7 @@ from analytical_hydraulic_archives import Archive
 from frost_boundary_git_archive import GitArchiveSource
 from ria12_inactive_aquifer_inputs import PARENT,EXPECTED
 from ria12_inactive_aquifer_preflight import archive_identity,locations
+from ria12_inactive_aquifer_accepted_prefixes import capsule,original as original_archive
 SHA=lambda b:hashlib.sha256(b).hexdigest()
 
 
@@ -15,7 +16,7 @@ def main():
  p=argparse.ArgumentParser()
  for name in ['inputs','reference-work','build-root','output','oracle','preflight']:p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--platform',choices=['Windows','Ubuntu'],required=True)
- p.add_argument('--optimization',choices=['O0','O2'],required=True);a=p.parse_args()
+ p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--baseline-source');a=p.parse_args()
  git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
  head=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain=v1','--untracked-files=all','--ignored')
  manifest_raw=(a.inputs/'SOURCE.json').read_bytes();manifest=json.loads(manifest_raw)
@@ -34,12 +35,14 @@ def main():
   with (a.output/(label+'.stdout.txt')).open('xb') as stdout,(a.output/(label+'.stderr.txt')).open('xb') as stderr:
    child=subprocess.run(command,cwd=R,stdout=stdout,stderr=stderr,timeout=420)
   child.check_returncode()
+ transport_stack=ExitStack()
  try:
   proof=GitArchiveSource(R,PARENT)
+  transport=capsule(a.baseline_source,transport_stack)
   for stem in EXPECTED:
    with ExitStack() as stack:
     actual_stem,digest=archive_identity(stem,a.platform,a.optimization)
-    old=Archive(proof,actual_stem,stack);assert old.record['sha256']==digest;addresses=locations(old,a.platform)
+    old=original_archive(proof,actual_stem,stack,transport);assert old.record['sha256']==digest;addresses=locations(old,a.platform)
     for item in selected:
      if item['actual_immutable_input_archive']!=stem:continue
      case=item['case'];variant=item['variant'];inputs=a.inputs/variant/case;profile=a.output/case;build=a.build_root/case/'bundle';address=addresses[case]
@@ -78,7 +81,7 @@ def main():
   assert len(q['contexts'])==12
   q.update(status='TWELVE_FRESH_CURRENT_INACTIVE_AQUIFER_CARD_TWO_DAY_COLD_WHOLE_ORIGINAL_LEDGER_NATIVE_AND_REFUSALS_PASS',actual_primary_days=24,actual_exact_cold_windows=12,actual_native_own_positives=12,actual_compiled_native_refusals=sum(v['current_compiled_native_refusals'] for v in q['contexts']))
  except Exception as error:q.update(status='FAILED_ACTUAL_CURRENT_INACTIVE_AQUIFER_NATIVE_QUALIFICATION_NOT_ADMITTED',error=repr(error));raise
- finally:q['seconds']=time.perf_counter()-started;save()
+ finally:transport_stack.close();q['seconds']=time.perf_counter()-started;save()
  print(q['status'],a.platform,a.optimization,q['seconds'],flush=True)
 
 

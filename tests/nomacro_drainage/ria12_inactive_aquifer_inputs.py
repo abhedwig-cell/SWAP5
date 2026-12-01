@@ -4,6 +4,7 @@ from pathlib import Path
 import argparse,hashlib,json,re,subprocess
 from analytical_hydraulic_archives import Archive
 from frost_boundary_git_archive import GitArchiveSource
+from ria12_inactive_aquifer_accepted_prefixes import capsule,original as original_archive
 R=Path(__file__).resolve().parents[2]
 SHA=lambda b:hashlib.sha256(b).hexdigest()
 PARENT='b574e1b677ceead5a80ccafb0bf28c3d9b571a4c'
@@ -41,7 +42,7 @@ def transform(raw,variant):
  return changed,dict(offset=offset,before_hex=before.hex(),after_hex=after.hex(),whole_literal_inverse_exact=True)
 
 
-def materialize(output,admission_source):
+def materialize(output,admission_source,baseline_source=None):
  git=lambda *a:subprocess.check_output(['git',*a],cwd=R)
  head=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain=v1','--untracked-files=all','--ignored')
  receipt=json.loads(git('show',admission_source+':integration/f-ci/nomacro-complete01/HYDRAULIC25_MERGE_RECEIPT_V1.json'))
@@ -49,9 +50,10 @@ def materialize(output,admission_source):
  output=Path(output);output.mkdir();records=[]
  with ExitStack() as stack:
   proof=GitArchiveSource(R,PARENT)
+  transport=capsule(baseline_source,stack)
   for stem,cases in CASES.items():
    with ExitStack() as current:
-    store=Archive(proof,stem,current);assert store.record['sha256']==EXPECTED[stem]
+    store=original_archive(proof,stem,current,transport);assert store.record['sha256']==EXPECTED[stem]
     source_raw=store.get('inputs/SOURCE.json');source=json.loads(source_raw);items={v['case']:v for v in source['records']}
     assert set(cases)<=items.keys()
     for index,case in enumerate(cases):
@@ -71,4 +73,4 @@ def materialize(output,admission_source):
 
 
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--admission-source',required=True);a=p.parse_args();print(materialize(a.output,a.admission_source)['status'])
+ p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--admission-source',required=True);p.add_argument('--baseline-source');a=p.parse_args();print(materialize(a.output,a.admission_source,a.baseline_source)['status'])
