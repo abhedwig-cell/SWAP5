@@ -1,0 +1,908 @@
+{
+  "archive": "ORIGINAL_OPTIONAL_SELECTOR33_VALID_OMITTED_SWDIVIDE_WINDOWS_RAW_V1.zip",
+  "bytes": 2951347,
+  "sha256": "58f6a24c3b9aee5666956e246b493c885b192ddc0546c51406378e154e991152",
+  "parts": [
+    {
+      "file": "ORIGINAL_OPTIONAL_SELECTOR33_VALID_OMITTED_SWDIVIDE_WINDOWS_RAW_V1.zip",
+      "bytes": 2951347,
+      "sha256": "58f6a24c3b9aee5666956e246b493c885b192ddc0546c51406378e154e991152"
+    }
+  ],
+  "members": {
+    "observations/O0/RESULT.json": {
+      "bytes": 4378,
+      "sha256": "b3a2151b5e055e7393986e7c0065e5c6da3a77d84acdcefa907229c788e664ba"
+    },
+    "observations/O0/omitted-divide/build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/O0/omitted-divide/build.stdout": {
+      "bytes": 101,
+      "sha256": "d021fa9b8bb72bfb22f3a967492ae8e6a333a4ba3ae5c9497610ce5a26a3175f"
+    },
+    "observations/O0/omitted-divide/own1/accepted-column-1-day-2.zip": {
+      "bytes": 1384161,
+      "sha256": "935ff41ac1ffd1bd7ee01f6d61c29bf12423790c374f42973b96a273c207c846"
+    },
+    "observations/O0/omitted-divide/own1/daily.jsonl": {
+      "bytes": 1523,
+      "sha256": "d9d4e11e0f02898ea02d958169072ecde45addd25611c2a378b018b1965a6085"
+    },
+    "observations/O0/omitted-divide/own1/kernel.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/O0/omitted-divide/own1/kernel.stdout": {
+      "bytes": 161,
+      "sha256": "187738f4753ac6210b3076f3a89c556cc9cfa5f594941bb0800bb17d11b5e955"
+    },
+    "observations/O0/omitted-divide/own1-origin/macro.bin": {
+      "bytes": 1361096,
+      "sha256": "6d30e314b16b76231a43e05ad6f7c386cc862b7fe07075a9b63b3e52a564829b"
+    },
+    "observations/O0/omitted-divide/own1-origin/result.end": {
+      "bytes": 1032,
+      "sha256": "ca66dc53e859e4bb199aa926a0a1c68b5e5fc0f2146b8057a104b3e61493dde4"
+    },
+    "observations/O0/omitted-divide/trajectory/accepted-column-1-day-1.zip": {
+      "bytes": 1384150,
+      "sha256": "f372b25f73485bc694f84086b373a97b8d09d5083edbec8538ab4f142cb4a17c"
+    },
+    "observations/O0/omitted-divide/trajectory/accepted-column-1-day-2.zip": {
+      "bytes": 1384161,
+      "sha256": "c94be6c4811f414a5012c59ca061a84ce6b57a79afc768d3c56e10b54c1e409e"
+    },
+    "observations/O0/omitted-divide/trajectory/BUILD.json": {
+      "bytes": 38780,
+      "sha256": "0cdc8ac3511be56e87d6a2fba47d23fd4edf3d1c392ef20e76596403e1db07a5"
+    },
+    "observations/O0/omitted-divide/trajectory/daily.jsonl": {
+      "bytes": 3035,
+      "sha256": "92766e493db32611fafc389e7f6e35a6b43265fe6149e560bc402a86d60eb6c6"
+    },
+    "observations/O0/omitted-divide/trajectory/kernel.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/O0/omitted-divide/trajectory/kernel.stdout": {
+      "bytes": 288,
+      "sha256": "a09e07b64e1a381ddab68118c48ca31fa61ade8542385606f6f84c89fa81946a"
+    },
+    "observations/O0/omitted-divide/trajectory/original/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "observations/O0/omitted-divide/trajectory/original/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "observations/O0/omitted-divide/trajectory/original/donor.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/O0/omitted-divide/trajectory/original/donor.stdout": {
+      "bytes": 6759,
+      "sha256": "478b127ad17139231cf7613630dceb635ae1b80b4b8659e0e5cac4ae41d82eda"
+    },
+    "observations/O0/omitted-divide/trajectory/original/grass.crp": {
+      "bytes": 30659,
+      "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882"
+    },
+    "observations/O0/omitted-divide/trajectory/original/macro.bin": {
+      "bytes": 1361096,
+      "sha256": "32fe752b6b224e14647f250a1730dd09ce2c7bed84dc9ae2bb8dd92db1f3b0bd"
+    },
+    "observations/O0/omitted-divide/trajectory/original/maize.crp": {
+      "bytes": 24168,
+      "sha256": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33"
+    },
+    "observations/O0/omitted-divide/trajectory/original/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "observations/O0/omitted-divide/trajectory/original/potato.crp": {
+      "bytes": 30701,
+      "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707"
+    },
+    "observations/O0/omitted-divide/trajectory/original/result.bal": {
+      "bytes": 194,
+      "sha256": "5ebd220bda9109cef15105cc95004fdbc0277905681f5885dbeece9248f079e5"
+    },
+    "observations/O0/omitted-divide/trajectory/original/result.blc": {
+      "bytes": 190,
+      "sha256": "b7eef0c5fba80a382550483d83bfb4db7ff87c410f1b4f330f5ea9007181906d"
+    },
+    "observations/O0/omitted-divide/trajectory/original/result.end": {
+      "bytes": 1032,
+      "sha256": "044f546277797d2a572eee06a6d6f1c72e003e6d9f18d645f79ce6c91b263619"
+    },
+    "observations/O0/omitted-divide/trajectory/original/result_output.csv": {
+      "bytes": 3925,
+      "sha256": "5e40ebff3ec7e1878cffbb960ef495a76deba1744a65c9d8df5e39841ca53b06"
+    },
+    "observations/O0/omitted-divide/trajectory/original/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "observations/O0/omitted-divide/trajectory/original/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "observations/O0/omitted-divide/trajectory/original/swap.log": {
+      "bytes": 918,
+      "sha256": "679633644f1343286d8c299023660a38e96ee24b0aa1e44f7c9a6859a6c5fdce"
+    },
+    "observations/O0/omitted-divide/trajectory/original/swap.ok": {
+      "bytes": 170,
+      "sha256": "ee06080e5eb27bf6392e49e5668b9a1c4cd30b6c896d1de604868da2504bfa7a"
+    },
+    "observations/O0/omitted-divide/trajectory/original/swap.swp": {
+      "bytes": 36943,
+      "sha256": "aaeb31a82b13d55ec5571dff681f3df29695a4a807445dc1e7e1f36668fdc15d"
+    },
+    "observations/O0/omitted-divide/trajectory/original/swap.wrn": {
+      "bytes": 133,
+      "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+    },
+    "observations/O0/omitted-divide/own1/original/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "observations/O0/omitted-divide/own1/original/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "observations/O0/omitted-divide/own1/original/donor.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/O0/omitted-divide/own1/original/donor.stdout": {
+      "bytes": 4518,
+      "sha256": "1a6ceb717a5b9a14cbff588a1983e61bfb60a266ec3a489ffee71bc6a64ca7be"
+    },
+    "observations/O0/omitted-divide/own1/original/grass.crp": {
+      "bytes": 30659,
+      "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882"
+    },
+    "observations/O0/omitted-divide/own1/original/macro-origin.bin": {
+      "bytes": 1361096,
+      "sha256": "6d30e314b16b76231a43e05ad6f7c386cc862b7fe07075a9b63b3e52a564829b"
+    },
+    "observations/O0/omitted-divide/own1/original/macro.bin": {
+      "bytes": 1361096,
+      "sha256": "32fe752b6b224e14647f250a1730dd09ce2c7bed84dc9ae2bb8dd92db1f3b0bd"
+    },
+    "observations/O0/omitted-divide/own1/original/maize.crp": {
+      "bytes": 24168,
+      "sha256": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33"
+    },
+    "observations/O0/omitted-divide/own1/original/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "observations/O0/omitted-divide/own1/original/potato.crp": {
+      "bytes": 30701,
+      "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707"
+    },
+    "observations/O0/omitted-divide/own1/original/restart.end": {
+      "bytes": 1032,
+      "sha256": "ca66dc53e859e4bb199aa926a0a1c68b5e5fc0f2146b8057a104b3e61493dde4"
+    },
+    "observations/O0/omitted-divide/own1/original/result.bal": {
+      "bytes": 194,
+      "sha256": "124ac6dd142aca67026a29c2a64fb96025901ab86e117c83fd75d097ebc89488"
+    },
+    "observations/O0/omitted-divide/own1/original/result.blc": {
+      "bytes": 190,
+      "sha256": "0781760b787c03395094a7b856cd5fa462380bf5a8a12766f2059d503d8eeaed"
+    },
+    "observations/O0/omitted-divide/own1/original/result.end": {
+      "bytes": 1032,
+      "sha256": "044f546277797d2a572eee06a6d6f1c72e003e6d9f18d645f79ce6c91b263619"
+    },
+    "observations/O0/omitted-divide/own1/original/result_output.csv": {
+      "bytes": 2987,
+      "sha256": "156ff08697938409f14dc32a275a57da442caa980e7bb9eae2dddf4e1e691111"
+    },
+    "observations/O0/omitted-divide/own1/original/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "observations/O0/omitted-divide/own1/original/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "observations/O0/omitted-divide/own1/original/swap.log": {
+      "bytes": 918,
+      "sha256": "cbbab5596be3e135b6525e78ff05c0f792407e255f805e409c87389d4104c47a"
+    },
+    "observations/O0/omitted-divide/own1/original/swap.ok": {
+      "bytes": 170,
+      "sha256": "7b0b4049ecf8741ffea2c5ccb906b6f9c3aea9854007f3bf2eae3d9c3f525e45"
+    },
+    "observations/O0/omitted-divide/own1/original/swap.swp": {
+      "bytes": 36887,
+      "sha256": "48472e0c0d16cf6813e45f3af6d44ede6f16da8cc9934a76cb187050a2f5bf64"
+    },
+    "observations/O0/omitted-divide/own1/original/swap.wrn": {
+      "bytes": 133,
+      "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+    },
+    "builds/O0/omitted-divide/boundtop.f90": {
+      "bytes": 12149,
+      "sha256": "e8ea2890edd6bdcf0446ce6e7c60562da23ecd6dc0019584b9ea6a2de9c24010"
+    },
+    "builds/O0/omitted-divide/boundtop.o": {
+      "bytes": 21317,
+      "sha256": "0d525256795be44c8452acf4948b794270517c082c74aaca34f57d9304e8d96c"
+    },
+    "builds/O0/omitted-divide/BUILD.json": {
+      "bytes": 38782,
+      "sha256": "5ee785c67bd66622452fb7bd5d2681f80359f25a5d202e34a04614ac1b3dccb1"
+    },
+    "builds/O0/omitted-divide/day_donor.exe": {
+      "bytes": 2105088,
+      "sha256": "ca281db1e9af2efea3acb209ac1cc2be97625769c662d509d4ec0f57aa247d1d"
+    },
+    "builds/O0/omitted-divide/day_kernel.exe": {
+      "bytes": 364079,
+      "sha256": "161ab28fa755daadb5272293ada2c34ebc2966ddea5ac05af624b6eadf165faa"
+    },
+    "builds/O0/omitted-divide/headcalc.f90": {
+      "bytes": 27262,
+      "sha256": "fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b"
+    },
+    "builds/O0/omitted-divide/headcalc.o": {
+      "bytes": 56054,
+      "sha256": "b0cff3d8f4448acc06984e550f57cfddaa0d491fdbec1f97451110ca2a9167a7"
+    },
+    "builds/O0/omitted-divide/hybrid_day_window.mod": {
+      "bytes": 366,
+      "sha256": "911b49f55990e262040cce187c963668eba4d0993e826894a20bec2d971f04fc"
+    },
+    "builds/O0/omitted-divide/hybrid_step_budget.mod": {
+      "bytes": 1099,
+      "sha256": "fea8cd19ba097c0487ec766ecd545e1d61609f06459de05dc4fa3016ff22d4f7"
+    },
+    "builds/O0/omitted-divide/hybrid_step_budget.o": {
+      "bytes": 12352,
+      "sha256": "e000a43d12f7e5d184597a72d6cb5cc2af1a07b5cb13a417f1acc529869808bd"
+    },
+    "builds/O0/omitted-divide/irrigation.f90": {
+      "bytes": 82984,
+      "sha256": "62b07bc97439845dd88e764eff979dc173faeed0492651a87e4a4c1255137c66"
+    },
+    "builds/O0/omitted-divide/irrigation.o": {
+      "bytes": 82092,
+      "sha256": "ff5b87299ebe42116ce97649f0aaf43723af3776369ca55496392fd28503507a"
+    },
+    "builds/O0/omitted-divide/macropore.f90": {
+      "bytes": 90397,
+      "sha256": "aa4e1788a4882c119527d47f358e1d2b90b72780294d290eb3ab7388261f35af"
+    },
+    "builds/O0/omitted-divide/macropore.o": {
+      "bytes": 504976,
+      "sha256": "49704703125979275fc35548dee9a55c878039eed328bbb1a1880a9a1cd21cb9"
+    },
+    "builds/O0/omitted-divide/mod_accepted_trajectory_directional_publication.mod": {
+      "bytes": 4417,
+      "sha256": "54184df44f860cbba7c53c94035f4df3d4ec150403dcdf1c6b8444934489a92f"
+    },
+    "builds/O0/omitted-divide/mod_accepted_trajectory_directional_sensitivity.mod": {
+      "bytes": 4709,
+      "sha256": "cadc559986ceecd90866c3f9e9635224699063d96052f409a4e272c0922d7f93"
+    },
+    "builds/O0/omitted-divide/mod_canonical_contracts.mod": {
+      "bytes": 12974,
+      "sha256": "9e38688b54853b5c7a1b4ed4f8a4a90f27edbe8719edafe8c5fb95d74e095482"
+    },
+    "builds/O0/omitted-divide/mod_canonical_interval_runtime.mod": {
+      "bytes": 12951,
+      "sha256": "48b870166a41bd2323be5ecd7dce5632faebfe590ee7b3e52ee9d29d30bac263"
+    },
+    "builds/O0/omitted-divide/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "builds/O0/omitted-divide/mod_cropdevelopment.mod": {
+      "bytes": 2349,
+      "sha256": "c47ba6f4f7b48624986fc6063592e773ce8cf83b3d971b0bde7a851cc4a2066b"
+    },
+    "builds/O0/omitted-divide/MOD_cropdevelopment.o": {
+      "bytes": 113618,
+      "sha256": "6a444a351d376aab7c70b2a9c44636203d69090973395a6b91897292e94ae309"
+    },
+    "builds/O0/omitted-divide/mod_fmr_soil_water_application_host.mod": {
+      "bytes": 1313,
+      "sha256": "0f29a4e295f13b5cac97fe7900e8dd0829e1ab4d7adcd25b4f43b1cbf721101c"
+    },
+    "builds/O0/omitted-divide/mod_groundwater_coupling_contract.mod": {
+      "bytes": 4100,
+      "sha256": "dd3624fda727a7dd40cb1458256662d7c107636179f6d8e3e0b32ce019c0e6b0"
+    },
+    "builds/O0/omitted-divide/mod_groundwater_interface_mass_ledger.mod": {
+      "bytes": 6592,
+      "sha256": "a8f874e48ac1c86f42d29003b7ac0c2a4e5c067fd69999582370eeecfc9bb6c8"
+    },
+    "builds/O0/omitted-divide/mod_groundwater_swap_forcing_adapter.mod": {
+      "bytes": 24540,
+      "sha256": "3ac8dbbdaa9632a473fef14721974b5de64dbb39d1df3c8ced8f02bc3a49189f"
+    },
+    "builds/O0/omitted-divide/mod_groundwater_swap_transaction_participant.mod": {
+      "bytes": 27203,
+      "sha256": "d792c0b8ae3e103cc9bd1a73370a91b1c92ef0555e836c7f3395e1bfb5b3fc78"
+    },
+    "builds/O0/omitted-divide/mod_irrigation.mod": {
+      "bytes": 4286,
+      "sha256": "618b437ce47a9911ba93e91d8c30f32cd14683088d2669449f63c694a0409765"
+    },
+    "builds/O0/omitted-divide/mod_kernel_transactions.mod": {
+      "bytes": 23972,
+      "sha256": "1721cee5a08145e6945c26002cc2e126a41449672c8d767da799a79cb0f903d3"
+    },
+    "builds/O0/omitted-divide/mod_macropore.mod": {
+      "bytes": 4157,
+      "sha256": "458782f1f2ac8affcbfdd7e1f2c32bf765bdc2c4431d3a530a40fc77c560e92b"
+    },
+    "builds/O0/omitted-divide/mod_soil_water_accepted_step_direction_contract.mod": {
+      "bytes": 2006,
+      "sha256": "db54ebc9c6d2f1e5db4c907169f53bb1ae0bb5ca8c55e0863ba22d629068f58f"
+    },
+    "builds/O0/omitted-divide/mod_solute.mod": {
+      "bytes": 897,
+      "sha256": "e870a752a45b72bf167f82715fe4b7a253772dc6a0226aa311a83787257bc66c"
+    },
+    "builds/O0/omitted-divide/mod_solute.smod": {
+      "bytes": 1041,
+      "sha256": "2df1b7931fa7117b84cc3412985d73cfaa100799d62d6fc834c11a01d2d27e83"
+    },
+    "builds/O0/omitted-divide/mod_solute@mod_calc_agetracer.smod": {
+      "bytes": 1420,
+      "sha256": "f67be816147a7f6978c302b4d95799dfe40b7b135fe7ab419caacddddf889226"
+    },
+    "builds/O0/omitted-divide/mod_solute@mod_solute_cde.smod": {
+      "bytes": 1740,
+      "sha256": "cdc2aa77294de233e720e05d7fd173f11d0f4e5b9f8c4c170782faae95cbaa42"
+    },
+    "builds/O0/omitted-divide/mod_subsurface_solute_source.f90": {
+      "bytes": 3023,
+      "sha256": "0a5cf80aa06eecf23ad408292b710e56d616a2236acb8b26f14527f0f838fd0f"
+    },
+    "builds/O0/omitted-divide/mod_subsurface_solute_source.mod": {
+      "bytes": 1868,
+      "sha256": "a5cb6f76850e945fce2e5105a3c2eea27b0affc245746eca3300d9cd897d1254"
+    },
+    "builds/O0/omitted-divide/mod_subsurface_solute_source.o": {
+      "bytes": 4106,
+      "sha256": "dd0186422bb4ae72c067d99e33d34380c8d4483ec2be3a23fb670f04176b0c5a"
+    },
+    "builds/O0/omitted-divide/mod_top.mod": {
+      "bytes": 433,
+      "sha256": "1eb23fb10c946b5bedbedc0fde0dd2d2a743e8e80e89782138c2486aa241208d"
+    },
+    "builds/O0/omitted-divide/mod_transaction_reference.mod": {
+      "bytes": 6815,
+      "sha256": "b46e6f85c656b446bab5ab0359533fc06c39198baaa5a21303714461fcd61bef"
+    },
+    "builds/O0/omitted-divide/mod_wofost.mod": {
+      "bytes": 4134,
+      "sha256": "9cd3f46ded050cc8678a2f51b40f6b69aadb31ba25fd64f0166430e304fab08a"
+    },
+    "builds/O0/omitted-divide/probe_kernel_donor.mod": {
+      "bytes": 36537,
+      "sha256": "1ef66137dc1539d56845abf27a661c11ec953fd9888bd84a1f89a74a655ee922"
+    },
+    "builds/O0/omitted-divide/restart_publish.dll": {
+      "bytes": 30291,
+      "sha256": "538e698b5451534838075df64c576fad9e5287be2d03f25272aa7828b2904bf1"
+    },
+    "builds/O0/omitted-divide/solute.f90": {
+      "bytes": 53859,
+      "sha256": "e6e85c2bebf7412985c973f7d690890361910ae54be615af6db90fd2513fc0fa"
+    },
+    "builds/O0/omitted-divide/solute.o": {
+      "bytes": 99676,
+      "sha256": "995f220d9d049de6fc295ecc8508a98e9f3e6fe4ce504c795aef2e2e0e79ac09"
+    },
+    "builds/O0/omitted-divide/swap.f90": {
+      "bytes": 28968,
+      "sha256": "8b9f03a74823fc60511ee0c06ce27111f07e97c552318b78ab11ca7019749a71"
+    },
+    "builds/O0/omitted-divide/swap.o": {
+      "bytes": 47083,
+      "sha256": "9e4b793c6fc3728166f6ee2acebd3649c416e108d84b449b6f6d5368c5a71aa7"
+    },
+    "builds/O0/omitted-divide/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "builds/O0/omitted-divide/swapoutput.o": {
+      "bytes": 108185,
+      "sha256": "a7bc8f01faf46f34bdfb93aa7157fa1f0b54a3a801606a91012176efec8a03f1"
+    },
+    "builds/O0/omitted-divide/swap_csv_output.f90": {
+      "bytes": 128040,
+      "sha256": "80ec8fd2df2fdbd3c7af634aeec2f8f6e525afae84e1aee46566420a76a4fa1d"
+    },
+    "builds/O0/omitted-divide/swap_csv_output.mod": {
+      "bytes": 2955,
+      "sha256": "9cf061d7f26367fe26da8438746e423134b9c0fbeaf813fa68b1047fb9b16388"
+    },
+    "builds/O0/omitted-divide/swap_csv_output.o": {
+      "bytes": 287733,
+      "sha256": "3e17bb5b18c3fb9d3e4f16c01987a269950d9342842ee5d2bbf21b5719ccd64a"
+    },
+    "builds/O0/omitted-divide/swap_exchange.mod": {
+      "bytes": 1470,
+      "sha256": "1f666015d2741e0835066e4d51345d88165a713dd7f8fe068c3a7a5057ddf876"
+    },
+    "builds/O0/omitted-divide/swap_main.f90": {
+      "bytes": 11632,
+      "sha256": "34b848057ef88bd3daada99ee9f9bb0ad11cc6b60f97596440b0ddb477fd4b7b"
+    },
+    "builds/O0/omitted-divide/swap_main.o": {
+      "bytes": 11430,
+      "sha256": "ef9653a8b637b2767b13fd711b1b65bbc99fc2b8c5b5ff13ee3b453d3893dd81"
+    },
+    "builds/O0/omitted-divide/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "builds/O0/omitted-divide/wofost.o": {
+      "bytes": 105446,
+      "sha256": "6cf07dfdde8ad4a738b6ade18e54d3bf009f3125e40c9ddf9cb6a0516a8afcc4"
+    },
+    "observations/O2/RESULT.json": {
+      "bytes": 4379,
+      "sha256": "4b9400cfd80bae15d483e1c3737dcba181dbdd19876daa84fd7637c1be7bed7e"
+    },
+    "observations/O2/omitted-divide/build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/O2/omitted-divide/build.stdout": {
+      "bytes": 101,
+      "sha256": "4b901a38e94ad02a6cd848854e6daddccf114f981c7429269ab7a4c3e74c0502"
+    },
+    "observations/O2/omitted-divide/own1/accepted-column-1-day-2.zip": {
+      "bytes": 1384161,
+      "sha256": "488a4307200c22b2664e2ba1d43476c71832995e018d68c65d4499216d9bff22"
+    },
+    "observations/O2/omitted-divide/own1/daily.jsonl": {
+      "bytes": 1523,
+      "sha256": "d9d4e11e0f02898ea02d958169072ecde45addd25611c2a378b018b1965a6085"
+    },
+    "observations/O2/omitted-divide/own1/kernel.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/O2/omitted-divide/own1/kernel.stdout": {
+      "bytes": 161,
+      "sha256": "187738f4753ac6210b3076f3a89c556cc9cfa5f594941bb0800bb17d11b5e955"
+    },
+    "observations/O2/omitted-divide/own1-origin/macro.bin": {
+      "bytes": 1361096,
+      "sha256": "6d30e314b16b76231a43e05ad6f7c386cc862b7fe07075a9b63b3e52a564829b"
+    },
+    "observations/O2/omitted-divide/own1-origin/result.end": {
+      "bytes": 1032,
+      "sha256": "ca66dc53e859e4bb199aa926a0a1c68b5e5fc0f2146b8057a104b3e61493dde4"
+    },
+    "observations/O2/omitted-divide/trajectory/accepted-column-1-day-1.zip": {
+      "bytes": 1384150,
+      "sha256": "e88ed91c5789a29b0d687bcf9491c5baaf11105f8dcfc6578d8c9e803b6c356e"
+    },
+    "observations/O2/omitted-divide/trajectory/accepted-column-1-day-2.zip": {
+      "bytes": 1384161,
+      "sha256": "4beefa73685e5ec38b3d3ed8137044b42dff61146de20a6e95073f21bfe5d0a8"
+    },
+    "observations/O2/omitted-divide/trajectory/BUILD.json": {
+      "bytes": 38780,
+      "sha256": "3267d199eca38b5d214e2d971a55ed0ef752fe6c197e59fdfcb67ce5b2bcbbe1"
+    },
+    "observations/O2/omitted-divide/trajectory/daily.jsonl": {
+      "bytes": 3035,
+      "sha256": "92766e493db32611fafc389e7f6e35a6b43265fe6149e560bc402a86d60eb6c6"
+    },
+    "observations/O2/omitted-divide/trajectory/kernel.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/O2/omitted-divide/trajectory/kernel.stdout": {
+      "bytes": 288,
+      "sha256": "a09e07b64e1a381ddab68118c48ca31fa61ade8542385606f6f84c89fa81946a"
+    },
+    "observations/O2/omitted-divide/trajectory/original/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "observations/O2/omitted-divide/trajectory/original/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "observations/O2/omitted-divide/trajectory/original/donor.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/O2/omitted-divide/trajectory/original/donor.stdout": {
+      "bytes": 6759,
+      "sha256": "478b127ad17139231cf7613630dceb635ae1b80b4b8659e0e5cac4ae41d82eda"
+    },
+    "observations/O2/omitted-divide/trajectory/original/grass.crp": {
+      "bytes": 30659,
+      "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882"
+    },
+    "observations/O2/omitted-divide/trajectory/original/macro.bin": {
+      "bytes": 1361096,
+      "sha256": "32fe752b6b224e14647f250a1730dd09ce2c7bed84dc9ae2bb8dd92db1f3b0bd"
+    },
+    "observations/O2/omitted-divide/trajectory/original/maize.crp": {
+      "bytes": 24168,
+      "sha256": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33"
+    },
+    "observations/O2/omitted-divide/trajectory/original/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "observations/O2/omitted-divide/trajectory/original/potato.crp": {
+      "bytes": 30701,
+      "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707"
+    },
+    "observations/O2/omitted-divide/trajectory/original/result.bal": {
+      "bytes": 194,
+      "sha256": "3aeddb5adae43e86d788a8d0e6b5efd4416bfd6a2a6e1df781cbb02661cbd1c4"
+    },
+    "observations/O2/omitted-divide/trajectory/original/result.blc": {
+      "bytes": 190,
+      "sha256": "6e456c0dc209fab6f2176e19b3b17b38583d4c899520fb6e07744d305bf2bac7"
+    },
+    "observations/O2/omitted-divide/trajectory/original/result.end": {
+      "bytes": 1032,
+      "sha256": "044f546277797d2a572eee06a6d6f1c72e003e6d9f18d645f79ce6c91b263619"
+    },
+    "observations/O2/omitted-divide/trajectory/original/result_output.csv": {
+      "bytes": 3925,
+      "sha256": "c593a9b86f16625634fd660b32b188396f21a8705a26cea5533936ca766b60a1"
+    },
+    "observations/O2/omitted-divide/trajectory/original/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "observations/O2/omitted-divide/trajectory/original/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "observations/O2/omitted-divide/trajectory/original/swap.log": {
+      "bytes": 918,
+      "sha256": "2816545bdeffffe49e1e0b489ad46cf7bb2c64dc40cb5e68dcf40a03f80bbae0"
+    },
+    "observations/O2/omitted-divide/trajectory/original/swap.ok": {
+      "bytes": 170,
+      "sha256": "0d8666a233e7f9d16862869727117ce01c56a4f8fe7efb2e5300851c0d9cb2a4"
+    },
+    "observations/O2/omitted-divide/trajectory/original/swap.swp": {
+      "bytes": 36943,
+      "sha256": "aaeb31a82b13d55ec5571dff681f3df29695a4a807445dc1e7e1f36668fdc15d"
+    },
+    "observations/O2/omitted-divide/trajectory/original/swap.wrn": {
+      "bytes": 133,
+      "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+    },
+    "observations/O2/omitted-divide/own1/original/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "observations/O2/omitted-divide/own1/original/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "observations/O2/omitted-divide/own1/original/donor.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/O2/omitted-divide/own1/original/donor.stdout": {
+      "bytes": 4518,
+      "sha256": "1a6ceb717a5b9a14cbff588a1983e61bfb60a266ec3a489ffee71bc6a64ca7be"
+    },
+    "observations/O2/omitted-divide/own1/original/grass.crp": {
+      "bytes": 30659,
+      "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882"
+    },
+    "observations/O2/omitted-divide/own1/original/macro-origin.bin": {
+      "bytes": 1361096,
+      "sha256": "6d30e314b16b76231a43e05ad6f7c386cc862b7fe07075a9b63b3e52a564829b"
+    },
+    "observations/O2/omitted-divide/own1/original/macro.bin": {
+      "bytes": 1361096,
+      "sha256": "32fe752b6b224e14647f250a1730dd09ce2c7bed84dc9ae2bb8dd92db1f3b0bd"
+    },
+    "observations/O2/omitted-divide/own1/original/maize.crp": {
+      "bytes": 24168,
+      "sha256": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33"
+    },
+    "observations/O2/omitted-divide/own1/original/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "observations/O2/omitted-divide/own1/original/potato.crp": {
+      "bytes": 30701,
+      "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707"
+    },
+    "observations/O2/omitted-divide/own1/original/restart.end": {
+      "bytes": 1032,
+      "sha256": "ca66dc53e859e4bb199aa926a0a1c68b5e5fc0f2146b8057a104b3e61493dde4"
+    },
+    "observations/O2/omitted-divide/own1/original/result.bal": {
+      "bytes": 194,
+      "sha256": "838ce1f8af13743210b3f69cb34b6599ab4c76658112b752979568587217d30c"
+    },
+    "observations/O2/omitted-divide/own1/original/result.blc": {
+      "bytes": 190,
+      "sha256": "bccf5cfeca56099d7ce49e64670bf3df6e04c66eaeea63742850ad339ce21181"
+    },
+    "observations/O2/omitted-divide/own1/original/result.end": {
+      "bytes": 1032,
+      "sha256": "044f546277797d2a572eee06a6d6f1c72e003e6d9f18d645f79ce6c91b263619"
+    },
+    "observations/O2/omitted-divide/own1/original/result_output.csv": {
+      "bytes": 2987,
+      "sha256": "f9e1b093cf0e131f6968418afee1e6031bc946511959575d075bb1b7a9aef6a2"
+    },
+    "observations/O2/omitted-divide/own1/original/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "observations/O2/omitted-divide/own1/original/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "observations/O2/omitted-divide/own1/original/swap.log": {
+      "bytes": 918,
+      "sha256": "fb6ba3a662952f515561fcabb0f80057952843d550d3fce1427bd6f90e56ad11"
+    },
+    "observations/O2/omitted-divide/own1/original/swap.ok": {
+      "bytes": 170,
+      "sha256": "e07b4911cf43402bd44a32ca6e21ad112838e2ac0a0a785dcbd74f63c2adaa8c"
+    },
+    "observations/O2/omitted-divide/own1/original/swap.swp": {
+      "bytes": 36887,
+      "sha256": "48472e0c0d16cf6813e45f3af6d44ede6f16da8cc9934a76cb187050a2f5bf64"
+    },
+    "observations/O2/omitted-divide/own1/original/swap.wrn": {
+      "bytes": 133,
+      "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+    },
+    "builds/O2/omitted-divide/boundtop.f90": {
+      "bytes": 12149,
+      "sha256": "e8ea2890edd6bdcf0446ce6e7c60562da23ecd6dc0019584b9ea6a2de9c24010"
+    },
+    "builds/O2/omitted-divide/boundtop.o": {
+      "bytes": 18533,
+      "sha256": "00246fb917f11824bee971880e510d047f466a96bdf0cdda2b9149741187f9c4"
+    },
+    "builds/O2/omitted-divide/BUILD.json": {
+      "bytes": 38782,
+      "sha256": "f4ebee84764468a2ba1462a64618f8fa24f8e3a9e1e7d7488e2ca5c0cfd7f4a4"
+    },
+    "builds/O2/omitted-divide/day_donor.exe": {
+      "bytes": 1999266,
+      "sha256": "c46a732d8eba9d6f037b3650aef4976d810b113758aa83e93bfdfa37a2d6a512"
+    },
+    "builds/O2/omitted-divide/day_kernel.exe": {
+      "bytes": 255284,
+      "sha256": "f3311db093a087ea976d06674631d40c664f98a30ef34368e58780583b037161"
+    },
+    "builds/O2/omitted-divide/headcalc.f90": {
+      "bytes": 27262,
+      "sha256": "fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b"
+    },
+    "builds/O2/omitted-divide/headcalc.o": {
+      "bytes": 46467,
+      "sha256": "2ca4854bf22bfef07deb5a44e1b939a118e75f2e37c10eb1f21d4ab9d60e1864"
+    },
+    "builds/O2/omitted-divide/hybrid_day_window.mod": {
+      "bytes": 366,
+      "sha256": "911b49f55990e262040cce187c963668eba4d0993e826894a20bec2d971f04fc"
+    },
+    "builds/O2/omitted-divide/hybrid_step_budget.mod": {
+      "bytes": 1099,
+      "sha256": "fea8cd19ba097c0487ec766ecd545e1d61609f06459de05dc4fa3016ff22d4f7"
+    },
+    "builds/O2/omitted-divide/hybrid_step_budget.o": {
+      "bytes": 12192,
+      "sha256": "dd438c094fbaa7e8b306962d0621176f3b014c74c60f923c742ae045bdff7358"
+    },
+    "builds/O2/omitted-divide/irrigation.f90": {
+      "bytes": 82984,
+      "sha256": "62b07bc97439845dd88e764eff979dc173faeed0492651a87e4a4c1255137c66"
+    },
+    "builds/O2/omitted-divide/irrigation.o": {
+      "bytes": 79148,
+      "sha256": "26bf6a21e73e37e7240e8e390cbf68d8473f76507ebdb9be3b265dcbba3906bd"
+    },
+    "builds/O2/omitted-divide/macropore.f90": {
+      "bytes": 90397,
+      "sha256": "aa4e1788a4882c119527d47f358e1d2b90b72780294d290eb3ab7388261f35af"
+    },
+    "builds/O2/omitted-divide/macropore.o": {
+      "bytes": 486676,
+      "sha256": "0f6ffdde0d63faf8b1fa553bc4fe2d89086ff284eb0686d9898f9523e26136e3"
+    },
+    "builds/O2/omitted-divide/mod_accepted_trajectory_directional_publication.mod": {
+      "bytes": 4417,
+      "sha256": "54184df44f860cbba7c53c94035f4df3d4ec150403dcdf1c6b8444934489a92f"
+    },
+    "builds/O2/omitted-divide/mod_accepted_trajectory_directional_sensitivity.mod": {
+      "bytes": 4709,
+      "sha256": "cadc559986ceecd90866c3f9e9635224699063d96052f409a4e272c0922d7f93"
+    },
+    "builds/O2/omitted-divide/mod_canonical_contracts.mod": {
+      "bytes": 12974,
+      "sha256": "9e38688b54853b5c7a1b4ed4f8a4a90f27edbe8719edafe8c5fb95d74e095482"
+    },
+    "builds/O2/omitted-divide/mod_canonical_interval_runtime.mod": {
+      "bytes": 12951,
+      "sha256": "48b870166a41bd2323be5ecd7dce5632faebfe590ee7b3e52ee9d29d30bac263"
+    },
+    "builds/O2/omitted-divide/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "builds/O2/omitted-divide/mod_cropdevelopment.mod": {
+      "bytes": 2349,
+      "sha256": "c47ba6f4f7b48624986fc6063592e773ce8cf83b3d971b0bde7a851cc4a2066b"
+    },
+    "builds/O2/omitted-divide/MOD_cropdevelopment.o": {
+      "bytes": 102048,
+      "sha256": "b8c540340b3e4b09f311dab978a3a0930c63233149835951f9e564564b5e4db5"
+    },
+    "builds/O2/omitted-divide/mod_fmr_soil_water_application_host.mod": {
+      "bytes": 1313,
+      "sha256": "0f29a4e295f13b5cac97fe7900e8dd0829e1ab4d7adcd25b4f43b1cbf721101c"
+    },
+    "builds/O2/omitted-divide/mod_groundwater_coupling_contract.mod": {
+      "bytes": 4100,
+      "sha256": "dd3624fda727a7dd40cb1458256662d7c107636179f6d8e3e0b32ce019c0e6b0"
+    },
+    "builds/O2/omitted-divide/mod_groundwater_interface_mass_ledger.mod": {
+      "bytes": 6592,
+      "sha256": "a8f874e48ac1c86f42d29003b7ac0c2a4e5c067fd69999582370eeecfc9bb6c8"
+    },
+    "builds/O2/omitted-divide/mod_groundwater_swap_forcing_adapter.mod": {
+      "bytes": 24540,
+      "sha256": "3ac8dbbdaa9632a473fef14721974b5de64dbb39d1df3c8ced8f02bc3a49189f"
+    },
+    "builds/O2/omitted-divide/mod_groundwater_swap_transaction_participant.mod": {
+      "bytes": 27203,
+      "sha256": "d792c0b8ae3e103cc9bd1a73370a91b1c92ef0555e836c7f3395e1bfb5b3fc78"
+    },
+    "builds/O2/omitted-divide/mod_irrigation.mod": {
+      "bytes": 4286,
+      "sha256": "618b437ce47a9911ba93e91d8c30f32cd14683088d2669449f63c694a0409765"
+    },
+    "builds/O2/omitted-divide/mod_kernel_transactions.mod": {
+      "bytes": 23972,
+      "sha256": "1721cee5a08145e6945c26002cc2e126a41449672c8d767da799a79cb0f903d3"
+    },
+    "builds/O2/omitted-divide/mod_macropore.mod": {
+      "bytes": 4157,
+      "sha256": "458782f1f2ac8affcbfdd7e1f2c32bf765bdc2c4431d3a530a40fc77c560e92b"
+    },
+    "builds/O2/omitted-divide/mod_soil_water_accepted_step_direction_contract.mod": {
+      "bytes": 2006,
+      "sha256": "db54ebc9c6d2f1e5db4c907169f53bb1ae0bb5ca8c55e0863ba22d629068f58f"
+    },
+    "builds/O2/omitted-divide/mod_solute.mod": {
+      "bytes": 897,
+      "sha256": "e870a752a45b72bf167f82715fe4b7a253772dc6a0226aa311a83787257bc66c"
+    },
+    "builds/O2/omitted-divide/mod_solute.smod": {
+      "bytes": 1041,
+      "sha256": "2df1b7931fa7117b84cc3412985d73cfaa100799d62d6fc834c11a01d2d27e83"
+    },
+    "builds/O2/omitted-divide/mod_solute@mod_calc_agetracer.smod": {
+      "bytes": 1420,
+      "sha256": "f67be816147a7f6978c302b4d95799dfe40b7b135fe7ab419caacddddf889226"
+    },
+    "builds/O2/omitted-divide/mod_solute@mod_solute_cde.smod": {
+      "bytes": 1740,
+      "sha256": "cdc2aa77294de233e720e05d7fd173f11d0f4e5b9f8c4c170782faae95cbaa42"
+    },
+    "builds/O2/omitted-divide/mod_subsurface_solute_source.f90": {
+      "bytes": 3023,
+      "sha256": "0a5cf80aa06eecf23ad408292b710e56d616a2236acb8b26f14527f0f838fd0f"
+    },
+    "builds/O2/omitted-divide/mod_subsurface_solute_source.mod": {
+      "bytes": 1868,
+      "sha256": "a5cb6f76850e945fce2e5105a3c2eea27b0affc245746eca3300d9cd897d1254"
+    },
+    "builds/O2/omitted-divide/mod_subsurface_solute_source.o": {
+      "bytes": 2398,
+      "sha256": "eda9c98efb6b92a08716392bfa82bd53682fb97c4fa35abfa0e13908680d2cc4"
+    },
+    "builds/O2/omitted-divide/mod_top.mod": {
+      "bytes": 433,
+      "sha256": "1eb23fb10c946b5bedbedc0fde0dd2d2a743e8e80e89782138c2486aa241208d"
+    },
+    "builds/O2/omitted-divide/mod_transaction_reference.mod": {
+      "bytes": 6815,
+      "sha256": "b46e6f85c656b446bab5ab0359533fc06c39198baaa5a21303714461fcd61bef"
+    },
+    "builds/O2/omitted-divide/mod_wofost.mod": {
+      "bytes": 4134,
+      "sha256": "9cd3f46ded050cc8678a2f51b40f6b69aadb31ba25fd64f0166430e304fab08a"
+    },
+    "builds/O2/omitted-divide/probe_kernel_donor.mod": {
+      "bytes": 36537,
+      "sha256": "1ef66137dc1539d56845abf27a661c11ec953fd9888bd84a1f89a74a655ee922"
+    },
+    "builds/O2/omitted-divide/restart_publish.dll": {
+      "bytes": 30291,
+      "sha256": "149e86d9098a6063c9eca4bcaf5a2a1e55ced4a713b81c47f6de7cf391b4ae1a"
+    },
+    "builds/O2/omitted-divide/solute.f90": {
+      "bytes": 53859,
+      "sha256": "e6e85c2bebf7412985c973f7d690890361910ae54be615af6db90fd2513fc0fa"
+    },
+    "builds/O2/omitted-divide/solute.o": {
+      "bytes": 72022,
+      "sha256": "25190c7278e237d85a26a420f95f7efaeb52c2847501dbe74807d4c816155159"
+    },
+    "builds/O2/omitted-divide/swap.f90": {
+      "bytes": 28968,
+      "sha256": "8b9f03a74823fc60511ee0c06ce27111f07e97c552318b78ab11ca7019749a71"
+    },
+    "builds/O2/omitted-divide/swap.o": {
+      "bytes": 45486,
+      "sha256": "d969eba26b9c59326aea4f45faf74a0b8765a40bffa7e4427a049c4670251f86"
+    },
+    "builds/O2/omitted-divide/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "builds/O2/omitted-divide/swapoutput.o": {
+      "bytes": 100115,
+      "sha256": "b4a5f306d7879db15feb2b3cac2345dd8a4e391413d13dcd60665f5117d54577"
+    },
+    "builds/O2/omitted-divide/swap_csv_output.f90": {
+      "bytes": 128040,
+      "sha256": "80ec8fd2df2fdbd3c7af634aeec2f8f6e525afae84e1aee46566420a76a4fa1d"
+    },
+    "builds/O2/omitted-divide/swap_csv_output.mod": {
+      "bytes": 2955,
+      "sha256": "9cf061d7f26367fe26da8438746e423134b9c0fbeaf813fa68b1047fb9b16388"
+    },
+    "builds/O2/omitted-divide/swap_csv_output.o": {
+      "bytes": 246469,
+      "sha256": "cb4eb9de6e0e5d85b03601bede454c85d1a23286ed2ad4e8bb2173b47a0b109c"
+    },
+    "builds/O2/omitted-divide/swap_exchange.mod": {
+      "bytes": 1470,
+      "sha256": "1f666015d2741e0835066e4d51345d88165a713dd7f8fe068c3a7a5057ddf876"
+    },
+    "builds/O2/omitted-divide/swap_main.f90": {
+      "bytes": 11632,
+      "sha256": "34b848057ef88bd3daada99ee9f9bb0ad11cc6b60f97596440b0ddb477fd4b7b"
+    },
+    "builds/O2/omitted-divide/swap_main.o": {
+      "bytes": 11606,
+      "sha256": "d0ffdd730d6151732aba58a4f77e9a050a1d22ad0515301419e211e5463e9b2e"
+    },
+    "builds/O2/omitted-divide/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "builds/O2/omitted-divide/wofost.o": {
+      "bytes": 85613,
+      "sha256": "8a770a8b1bf8870576499b1a6c395406217c80eb6e5ec2de191f12bf03f50e73"
+    }
+  },
+  "actual_binary_producer_source": "0329654101cbf4f5eb2d57aea51950cafcc5e7c8",
+  "status": "TWO_GENUINE_WINDOWS_OMITTED_SWDIVIDE_TWO_DAY_PRIMARY_AND_OWN_COLD_PASS",
+  "actual_primary_days": 4,
+  "actual_cold_windows": 2,
+  "unchanged_explicit_primary_or_cold_repeated": false,
+  "canonical_admission": false
+}
