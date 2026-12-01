@@ -1,0 +1,137 @@
+{
+  "status": "ACTUAL_CURRENT_MC_REPAIR_POSITIVE_AND_FOUR_GENUINE_PUSHED_ONE_FILE_NEGATIVES_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+  "actual_candidate": "4f08dad09687bf0cb7c1d42f1541ca9d2939054f",
+  "whole_tree": "f6805393497c1a6b5e400a554854306141890beb",
+  "positive_observer_version": "MC_REPAIR1",
+  "current_controls": [
+    {
+      "role": "SOURCE",
+      "path": "app/hybrid_water/root_mass_reference.py",
+      "branch": "codex/nomacro-root-density-reference28-negative-source02",
+      "head": "02b28fd875a234ae305e5a8a1f58386293e998af",
+      "exact_parent": "4f08dad09687bf0cb7c1d42f1541ca9d2939054f",
+      "actual_original_file_sha256": "e464c127042ea99ad13f465e549878690c7db1691a77e0d0cab6daa868d9185b",
+      "actual_mutated_file_sha256": "ead5bd99a5cd6485b619d8852a951c0c474e9b66ec3ce9cea5b1e9d1b9fe23cf",
+      "mutation_recipe": {
+        "append_only_source_comment": true,
+        "never_merge_test_guard": "Changed actual generator source; no model execution"
+      },
+      "status": "ACTUAL_COMMITTED_PUSHED_CLEAN3_PUBLIC_REFUSED",
+      "never_merge": true,
+      "resumed_push_attempts": [
+        {
+          "returncode": 0,
+          "stdout": "ROOT_CONCENTRATION28_FINAL2_SOURCE_PUSH_ATTEMPT1.stdout.txt",
+          "stderr": "ROOT_CONCENTRATION28_FINAL2_SOURCE_PUSH_ATTEMPT1.stderr.txt"
+        }
+      ],
+      "actual_refusal": true,
+      "actual_one_file_delta": true,
+      "actual_public_seconds": 1.9243079000152647,
+      "actual_public_returncode": 1,
+      "actual_public_stderr_sha256": "5a6e5d69bdf1a2e94569220a6b866187b2da3ad6837f93745102bbba60a0bf06",
+      "actual_observation": "ROOT_CONCENTRATION28_FINAL2_SOURCE_PUBLIC_V1"
+    },
+    {
+      "role": "RAW",
+      "path": "integration/f-ci/nomacro-complete01/ROOT_CONCENTRATION28_UBUNTU_O0_ORIGINAL_RAW_V1.zip",
+      "branch": "codex/nomacro-root-density-reference28-negative-raw02",
+      "head": "42e6fe13798e6dd9b2948bd51b7558cdcca3c751",
+      "exact_parent": "4f08dad09687bf0cb7c1d42f1541ca9d2939054f",
+      "actual_original_file_sha256": "c4ee6e2946a22f549133c467252b9af029e9fb53a5c8ed549ff2303890a20142",
+      "actual_mutated_file_sha256": "cd2674e8d0c1868ae0876efd60d0c15db1b96b4d836178bd77aff81e63104db9",
+      "mutation_recipe": {
+        "offset": 9175736,
+        "xor_hex": "01",
+        "old_byte": 114,
+        "new_byte": 115
+      },
+      "status": "ACTUAL_COMMITTED_PUSHED_CLEAN3_PUBLIC_REFUSED",
+      "never_merge": true,
+      "resumed_push_attempts": [
+        {
+          "returncode": 0,
+          "stdout": "ROOT_CONCENTRATION28_FINAL2_RAW_PUSH_ATTEMPT1.stdout.txt",
+          "stderr": "ROOT_CONCENTRATION28_FINAL2_RAW_PUSH_ATTEMPT1.stderr.txt"
+        }
+      ],
+      "actual_refusal": true,
+      "actual_one_file_delta": true,
+      "actual_public_seconds": 12.405657100025564,
+      "actual_public_returncode": 1,
+      "actual_public_stderr_sha256": "0ac6a0f3198b61709442510938510caae89a6059ef4b7e773c69a9bc81213e4f",
+      "actual_observation": "ROOT_CONCENTRATION28_FINAL2_RAW_PUBLIC_V1"
+    },
+    {
+      "role": "INHERITED",
+      "path": "integration/f-ci/nomacro-complete01/RIA_AQUIFER27_ADMISSION_RAW_V1.zip",
+      "branch": "codex/nomacro-root-density-reference28-negative-inherited02",
+      "head": "668bf689667b32e770d3b59d1e52bf62ec78e484",
+      "exact_parent": "4f08dad09687bf0cb7c1d42f1541ca9d2939054f",
+      "actual_original_file_sha256": "4bb6fa3e1415143cba5406155c493d4f3a431a6506818260e3a4960edcfc6477",
+      "actual_mutated_file_sha256": "e96f155a4541b07514637f6096082e06144dc79d7c776c059d3da506ba70a3e4",
+      "mutation_recipe": {
+        "offset": 4926605,
+        "xor_hex": "01",
+        "old_byte": 106,
+        "new_byte": 107
+      },
+      "status": "ACTUAL_COMMITTED_PUSHED_CLEAN3_PUBLIC_REFUSED",
+      "never_merge": true,
+      "resumed_push_attempts": [
+        {
+          "returncode": 0,
+          "stdout": "ROOT_CONCENTRATION28_FINAL2_INHERITED_PUSH_ATTEMPT1.stdout.txt",
+          "stderr": "ROOT_CONCENTRATION28_FINAL2_INHERITED_PUSH_ATTEMPT1.stderr.txt"
+        }
+      ],
+      "actual_refusal": true,
+      "actual_one_file_delta": true,
+      "actual_public_seconds": 75.05021509993821,
+      "actual_public_returncode": 1,
+      "actual_public_stderr_sha256": "92bc583b4367e6206955b9c1959cd697cd622d0639874e3c6fa0820dddf95dcf",
+      "actual_observation": "ROOT_CONCENTRATION28_FINAL2_INHERITED_PUBLIC_V1"
+    },
+    {
+      "role": "PUBLICATION",
+      "path": "docs/publication/P2E09_REFERENCE_ONLY_THRESHOLD_FREEZE_PREREGISTRATION.json",
+      "branch": "codex/nomacro-root-density-reference28-negative-publication02",
+      "head": "ebce60c05469377522a1ae6418a0a94e4a3bf935",
+      "exact_parent": "4f08dad09687bf0cb7c1d42f1541ca9d2939054f",
+      "actual_original_file_sha256": "f1c94cf6d3f62904d6ee4c3a79b0384a39784f3cc2daf3c692b04d8c5048e562",
+      "actual_mutated_file_sha256": "6d6bfa46955d8c5e4b2e53dc7a586329d543361bbe74c4a2e996e74ee79b0d4c",
+      "mutation_recipe": {
+        "append_only_JSON_whitespace": true,
+        "original_document_values_unchanged": true
+      },
+      "status": "ACTUAL_COMMITTED_PUSHED_CLEAN3_PUBLIC_REFUSED",
+      "never_merge": true,
+      "resumed_push_attempts": [
+        {
+          "returncode": 0,
+          "stdout": "ROOT_CONCENTRATION28_FINAL2_PUBLICATION_PUSH_ATTEMPT1.stdout.txt",
+          "stderr": "ROOT_CONCENTRATION28_FINAL2_PUBLICATION_PUSH_ATTEMPT1.stderr.txt"
+        }
+      ],
+      "actual_refusal": true,
+      "actual_one_file_delta": true,
+      "actual_public_seconds": 48.89142440026626,
+      "actual_public_returncode": 1,
+      "actual_public_stderr_sha256": "fad7ce04bdccae2cb6117df0a87570e5f5da83083e12e0dcd1cd86c0fa466180",
+      "actual_observation": "ROOT_CONCENTRATION28_FINAL2_PUBLICATION_PUBLIC_V1",
+      "actual_publication_replay_selected": true
+    }
+  ],
+  "actual_negative_whole_owner_body_identical": true,
+  "current_negative_custody": "ROOT_CONCENTRATION28_CURRENT_NEGATIVE_CUSTODY_RAW_V2.json",
+  "controllers": "ROOT_CONCENTRATION28_ADMISSION_CONTROLLERS_RAW_V1.json",
+  "first_failed_PR_workflows": 2,
+  "first_failure_role": "Missing metadata checkout; complete original artifacts/logs retained separately",
+  "data_branch_not_executed_as_current_source": true,
+  "canonical_admission": false,
+  "next_action": "Wait current25 source-selected PR workflows to terminal; preserve complete original success logs; merge only expected qualified source4f08; real canonical PUBLIC/ordinary PUBLICATION plus actual push CI; retain final admission receipt and SELECT NEXT",
+  "next_independent_work": "codex/nomacro-positive-aquifer-exchange29 at a51e8427e4; copy exact original RIA CASE label before next O0/O2 tests; all previous refusals retained",
+  "NAMED_RELEASE_READINESS": "QUALIFIED_TECHNICAL_ONLY_FIXED_RC3",
+  "NOMACRO_FUNCTIONAL_COMPLETENESS": "PARTIAL_DENOMINATOR_UNKNOWN",
+  "NOMACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+}
