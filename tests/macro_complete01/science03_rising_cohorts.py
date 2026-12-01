@@ -70,13 +70,16 @@ class Model:
                 amount+=c.speed*_sorption_integral(math.sqrt(end-c.end),math.sqrt(end-c.begin),p,c.initial_sorptivity,theta)
             return self.area*speed+amount-self.inflow,s0,speed,theta
         lo=old.level;hi=lo+self.inflow*dt/self.area
-        if residual(lo)[0]>2e-14:raise ValueError('Outside monotone rising regime')
-        if residual(hi)[0]<-2e-14:raise RuntimeError('Invalid rising bracket')
+        rlo=residual(lo)[0];rhi=residual(hi)[0]
+        if rlo>2e-14:raise ValueError('Outside monotone rising regime')
+        if rhi<-2e-14:raise RuntimeError('Invalid rising bracket')
         for iterations in range(1,65):
-            level=(lo+hi)/2;r,s0,speed,theta=residual(level)
+            level=lo-rlo*(hi-lo)/(rhi-rlo) if rhi!=rlo else (lo+hi)/2
+            if not lo<level<hi:level=(lo+hi)/2
+            r,s0,speed,theta=residual(level)
             if abs(r)<2e-14:break
-            if r>0:hi=level
-            else:lo=level
+            if r>0:hi,rhi=level,r
+            else:lo,rlo=level,r
         else:raise RuntimeError('Declared cohort bisection limit')
         candidate=State(end,level,old.cohorts+(Cohort(old.time,end,speed,s0),))
         self.validate(candidate)
