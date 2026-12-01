@@ -20,16 +20,19 @@ from run_science03_common_contact_reference import SOILS
 from run_science03 import RECORD,sha
 
 RAW=PREVIOUS.parent/'flux-kink-time';RAW.mkdir(exist_ok=True)
+FAST=PREVIOUS.parent/'flux-kink-fast'
+BOUNDED=PREVIOUS.parent/'flux-kink-bounded'
 
 
-def child(opt,n,panel,wall_order=8):
+def child(opt,n,panel,wall_order=8,narrow=False,bounded=False):
     begin=time.monotonic();source=json.loads((PREVIOUS/(opt+'-result.json')).read_text())
+    output=BOUNDED if bounded else (FAST if narrow else RAW);output.mkdir(exist_ok=True)
     soil=Soil(json.loads((SOILS/('soil-build-'+opt+'.json')).read_text()),1)
     cal=json.loads((RECORD/'SCIENCE03_REFERENCE_BASIS_QUALIFICATION.json').read_text())['original_parlange'][0]
     owner=SourceAgeOwner(soil,cal,source['source_identity']['anchor_sha256'])
     history=owner.restore((PREVIOUS/(opt+'-reference.bin')).read_bytes());point=Candidate(**dict(source['candidate'],history=history))
     used,tick=owner.budget(20000);model=IntegratedReferenceCandidate(owner)
-    control=KinkControl(model,history,point,tick,GAUSS if wall_order==8 else gauss(wall_order))
+    control=KinkControl(model,history,point,tick,GAUSS if wall_order==8 else gauss(wall_order),narrow=narrow,bounded_cut=bounded)
     event=control.time_event();cuts=(0.,math.sqrt(event['elapsed']),math.sqrt(point.time-history.anchor.time))
     panels=(0,1) if panel=='both' else (int(panel),)
     nodes=GAUSS if n==8 else gauss(n);result=[]
@@ -43,21 +46,34 @@ def child(opt,n,panel,wall_order=8):
         result.append(dict(index=index,begin=history.anchor.time+lo*lo,end=history.anchor.time+hi*hi,
             integrated_exchange=J,integrated_boundary=B,trace=trace))
     J=sum(p['integrated_exchange'] for p in result);B=sum(p['integrated_boundary'] for p in result)
-    record=dict(optimization=opt,time_order=n,wall_order=wall_order,panel=panel,seconds=time.monotonic()-begin,
+    record=dict(optimization=opt,time_order=n,wall_order=wall_order,narrow=narrow,bounded=bounded,panel=panel,seconds=time.monotonic()-begin,
         work=used[0],time_event=event,panels=result,integrated_exchange=J,integrated_boundary=B,
-        source_candidate_sha256=sha(PREVIOUS/(opt+'-result.json')),source_sha256=sha(Path(__file__)),
+        source_candidate_sha256=sha(PREVIOUS/(opt+'-result.json')),source_sha256=sha(Path(__file__)),kernel_sha256=sha(Path(__file__).with_name('science03_flux_kink_control.py')),
         scope='Fixed prescribed path flux reference only. Whole8route is counted as a whole;16panel routes are separate reference controls and do not claim a combined20kproposal.')
     if panel=='both':
         record.update(matrix_defect=point.matrix-history.anchor.matrix-B-J,
             macro_defect=point.macro-history.anchor.macro-.05*(point.time-history.anchor.time)+J)
     label=opt+'-'+str(n)+'-'+panel+('' if wall_order==8 else '-wall'+str(wall_order))
-    (RAW/(label+'-result.json')).write_text(json.dumps(record,indent=2)+'\n')
+    (output/(label+'-result.json')).write_text(json.dumps(record,indent=2)+'\n')
     print(json.dumps({k:record[k] for k in ('optimization','time_order','panel','seconds','work','integrated_exchange','integrated_boundary')}))
 
 
 if __name__=='__main__':
-    if len(sys.argv)==5:child(sys.argv[1],int(sys.argv[2]),sys.argv[3],int(sys.argv[4]))
+    if len(sys.argv)==6:child(sys.argv[1],int(sys.argv[2]),sys.argv[3],int(sys.argv[4]),sys.argv[5]=='--narrow',sys.argv[5]=='--bounded')
+    elif len(sys.argv)==5:child(sys.argv[1],int(sys.argv[2]),sys.argv[3],int(sys.argv[4]))
     elif len(sys.argv)==4:child(sys.argv[1],int(sys.argv[2]),sys.argv[3])
+    elif len(sys.argv)==2 and sys.argv[1]=='--bounded':
+        BOUNDED.mkdir(exist_ok=True)
+        for opt in ('O0','O2'):
+            t=time.monotonic();r=subprocess.run([sys.executable,'-B',__file__,opt,'8','both','2','--bounded'],capture_output=True,text=True,timeout=20)
+            (BOUNDED/(opt+'-route.json')).write_text(json.dumps(dict(returncode=r.returncode,stdout=r.stdout,stderr=r.stderr,seconds=time.monotonic()-t),indent=2)+'\n')
+            print(r.stdout or r.stderr,flush=True);assert r.returncode==0
+    elif len(sys.argv)==2 and sys.argv[1]=='--narrow':
+        FAST.mkdir(exist_ok=True)
+        for opt in ('O0','O2'):
+            t=time.monotonic();r=subprocess.run([sys.executable,'-B',__file__,opt,'8','both','2','--narrow'],capture_output=True,text=True,timeout=20)
+            (FAST/(opt+'-route.json')).write_text(json.dumps(dict(returncode=r.returncode,stdout=r.stdout,stderr=r.stderr,seconds=time.monotonic()-t),indent=2)+'\n')
+            print(r.stdout or r.stderr,flush=True);assert r.returncode==0
     elif len(sys.argv)==2 and sys.argv[1]=='--wall-controls':
         for opt in ('O0','O2'):
             for wall_order in (2,4):

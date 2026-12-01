@@ -1,0 +1,28 @@
+{
+  "status": "SELECTED_BOUNDED_CROSSOVER_FLUX_CONTROL_QUALIFIED_COUPLED_ROOT_OPEN",
+  "source_checkpoint": "5da93919f075ad80e7c04c7bd41c85db09e290af",
+  "o0_o2_exact": true,
+  "new_wall_interval_cuts": 8,
+  "certified_locator": "Physical source derivative bounds supply a narrow bracket and negative scaled-gap derivative. One outward interval-Newton evaluation encloses the root; the old iterative roots lie in every enclosure.",
+  "integral_error": "For g(u)=u*(Phi-Darcy), the wrong-branch integral between cut and true root is bounded by birth_speed*max|g_prime|*radius^2. Whole-step bound is constrained below one matrix-inventory ULP, rather than solving an unrelated point flux to excessive precision.",
+  "max_whole_step_cut_error_bound": "1.02074171359882146926787524855701420645196787224959219104487E-21",
+  "same_split_reference_exchange_difference": 0.0,
+  "integrated_exchange": 0.0003632882604887372,
+  "integrated_boundary": 0.00010683521927594747,
+  "whole_fixed_path_work": 5713,
+  "work_cap": 20000,
+  "max_route_seconds": 0.7431009998545051,
+  "route_cap": 20,
+  "limitations": [
+    "Only moving new-wall cutoff error is enclosed for the selected frozen-real reference function.",
+    "This does not enclose all Gaussian quadrature, initial old-wall root or IEEE/libm errors.",
+    "Full-path controls still use the same prescribed physical path; no corrected coupled root or water transaction is claimed."
+  ],
+  "next": "Implement the same cut-aware coupled water candidate with a cheap Darcy algebraic predictor and actual same-state full-flux checks. Use the structural monotonicity contract below and count the entire solve; refuse if it exceeds20k/20seconds. Then native/rollback/retry/continuation and independent cut-aware flux qualification.",
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}

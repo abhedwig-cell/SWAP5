@@ -30,12 +30,14 @@ def ridders(function,lo,hi):
 
 
 class KinkControl:
-    def __init__(self,model,history,point,tick,quadrature):
+    def __init__(self,model,history,point,tick,quadrature,narrow=False,bounded_cut=False):
         self.model,self.owner,self.history,self.point,self.tick=model,model.reference,history,point,tick
         self.a=history.anchor;self.dt=point.time-self.a.time
         self.frame=history.future[0]
         self.speed=(self.frame.right-self.frame.left)/self.dt
         self.quadrature=quadrature
+        self.narrow=narrow
+        self.bounded_cut=bounded_cut;self.enclosures={}
         self.cache=self.owner.prepare(history,tick)
         self.gamma=self.owner.gamma;self.alpha=self.owner.seed.alpha;self.range=self.owner.seed.range;self.smax=self.owner.seed.smax
         if self.alpha<.5:raise WorkLimit('Selected old-wall shape requires alpha>=.5')
@@ -112,6 +114,58 @@ class KinkControl:
 
     def reference(self,t):return self.owner.value(self.history,t,self.tick,cache=self.cache)
 
+    def reference_enclosure(self,t):
+        t=t if isinstance(t,I) else I(t);key=(t.lo,t.hi)
+        if key in self.enclosures:return self.enclosures[key]
+        if t.lo<decimal(self.a.time) or t.hi>decimal(self.point.time):
+            raise WorkLimit('Reference enclosure outside represented path')
+        elapsed=t-self.a.time;value=I(self.a.reference)
+        if elapsed.hi==0:return value
+        for dx,age,S0 in self.cache.points:
+            self.tick();value+=I(dx)*self.gamma*S0*elapsed/((elapsed+age)**D('.5')+I(age)**D('.5'))/.95
+        for frame in self.history.future:
+            if t.hi<=decimal(frame.begin):continue
+            tau=t-frame.begin
+            if tau.lo<0 or t.hi>decimal(frame.end):raise WorkLimit('Selected source enclosure interval')
+            for node,w in self.owner.nodes:
+                self.tick();v=I((node+1)/2);u=(tau**D('.5'))*v
+                f=(tau-u*u)/(frame.end-frame.begin)
+                f=I(max(D(0),f.lo),min(D(1),f.hi))
+                theta=I(frame.theta0)+(frame.theta1-frame.theta0)*f
+                S0=I(self.smax)*((I(.405)-theta)/self.range)**decimal(self.alpha)
+                dx=I(w)*(frame.right-frame.left)/(frame.end-frame.begin)*tau*v
+                value+=dx*self.gamma*S0*u/.95
+        self.enclosures[key]=value
+        return value
+
+    def enclosed_cut(self,t,theta,h,E,age):
+        if not .5<=self.alpha<=1:raise WorkLimit('Crossover enclosure alpha domain')
+        d=I(.405)-theta;C0=I(self.gamma)*self.smax*(d/self.range)**decimal(self.alpha)/2
+        low_bound=C0/(I(E)*(-h+self.speed*age))
+        high_bound=I(self.gamma)*self.smax*((d+self.derivative_upper*age)/self.range)**decimal(self.alpha)/(2*I(E)*(-h))
+        low=max(0.,math.nextafter(float(low_bound.lo),-math.inf))
+        high=min(math.sqrt(age),math.nextafter(float(high_bound.hi),math.inf))
+        if not low<high:raise WorkLimit('Crossover enclosure bracket')
+        mid=(low+high)/2;u=I(mid)
+        T=self.reference_enclosure(I(t));Tb=self.reference_enclosure(I(t)-u*u)
+        gap=I(.405)+T-Tb-theta
+        value=I(self.gamma)*self.smax*(gap/self.range)**decimal(self.alpha)/2-u*E*(-h+self.speed*u*u)
+        derivative_low=-I(E)*(-h+3*I(self.speed)*I(high)*high)
+        positive=I(self.gamma)*self.smax*self.alpha/self.range*(d/self.range)**decimal(self.alpha-1)*high*self.derivative_upper
+        derivative_high=positive-I(E)*(-h+3*I(self.speed)*I(low)*low)
+        derivative=I(derivative_low.lo,derivative_high.hi)
+        if derivative.hi>=0:raise WorkLimit('Crossover enclosure derivative')
+        root=I(mid)-value/derivative
+        root=I(max(root.lo,decimal(low)),min(root.hi,decimal(high)))
+        cut=float((root.lo+root.hi)/2)
+        radius=max(abs(decimal(cut)-root.lo),abs(root.hi-decimal(cut)))
+        error=I(self.speed)*max(abs(derivative.lo),abs(derivative.hi))*I(radius)*radius
+        if (error*self.dt).hi>decimal(math.ulp(self.a.matrix)):
+            raise WorkLimit('Crossover integral error exceeds one inventory ULP')
+        return cut,dict(root=root.record(),scaled_function=value.record(),derivative=derivative.record(),
+            flux_error_upper=str(error.hi),whole_step_error_upper=str((error*self.dt).hi),
+            policy='One interval-Newton evaluation; moving max boundary integral error <=speed*max|g_prime|*radius^2. Frozen real reference, not IEEE/libm proof.')
+
     def rate(self,t):
         a=self.a;age=t-a.time;fraction=age/self.dt
         theta=a.theta+(self.point.theta-a.theta)*fraction
@@ -149,8 +203,19 @@ class KinkControl:
             gap=.405-theta if u==0 else .405+T-self.reference(birth)-theta
             return self.gamma*self.smax*(max(0.,gap)/self.range)**self.alpha/2-u*E*(-h+self.speed*u*u)
         maximum=math.sqrt(age)
+        cut_certificate=None
         if new_difference(maximum)>=0:cut=maximum;kind='PHI';iterations=0
-        else:cut,iterations=ridders(new_difference,0.,maximum);kind='CROSSOVER'
+        elif self.bounded_cut:
+            cut,cut_certificate=self.enclosed_cut(t,theta,h,E,age);kind='CROSSOVER';iterations=1
+        else:
+            low,high=0.,maximum
+            if self.narrow:
+                # Positive source derivative and its bound give a physical
+                # bracket before any expensive birth-reference evaluation.
+                d=.405-theta
+                low=self.gamma*self.smax*(d/self.range)**self.alpha/(2*E*(-h+self.speed*age))
+                high=min(maximum,self.gamma*self.smax*((d+float(self.derivative_upper.hi)*age)/self.range)**self.alpha/(2*E*(-h)))
+            cut,iterations=ridders(new_difference,low,high);kind='CROSSOVER'
         phi=0.
         for node,w in self.quadrature:
             self.tick();u=cut*(node+1)/2
@@ -158,5 +223,5 @@ class KinkControl:
             phi+=cut*w/2*self.gamma*self.speed*self.smax*(max(0.,gap)/self.range)**self.alpha
         darcy=E*self.speed*(-h*(age-cut*cut)+self.speed*(age*age-cut**4)/2)
         return dict(time=t,head=h,theta=theta,reference=T,flux=old_flux+phi+darcy,
-            old=old_rows,new=dict(kind=kind,cut_age=cut*cut,iterations=iterations,phi=phi,darcy=darcy),
+            old=old_rows,new=dict(kind=kind,cut_age=cut*cut,iterations=iterations,phi=phi,darcy=darcy,cut_certificate=cut_certificate),
             boundary=.001*(.5-h))
