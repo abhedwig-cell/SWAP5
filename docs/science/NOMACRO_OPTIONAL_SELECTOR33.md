@@ -47,3 +47,5 @@ NAMED_RELEASE_READINESS=QUALIFIED_TECHNICAL_ONLY_FIXED_RC3
 NOMACRO_FUNCTIONAL_COMPLETENESS=PARTIAL_DENOMINATOR_UNKNOWN
 
 NOMACRO_SCIENTIFIC_EQUIVALENCE=NOT_QUALIFIED
+
+Windows O0/O2 valid omitted-SWDIVIDE contexts from0329654101 each complete2primary days and own1to2 cold. Independent original-byte/source/Decimal80 analysis confirms equality to retained explicit826 journals and complete native payloads, with distinct unchanged source/BUILD/native bindings. ReadBase negatives remain actual failures. Only the transaction-local cold revision1 differs from warm revision2, explicitly checked against each original receipt; physical fields are exact. Next is the same small original Ubuntu O0/O2 scope, not full-period replay or canonical admission.

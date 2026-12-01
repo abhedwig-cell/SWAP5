@@ -1,0 +1,58 @@
+name: Original valid optional SWDIVIDE native seam without full period replay
+on:
+  push:
+    branches: [codex/nomacro-positive-aquifer-exchange29]
+    paths: ['.github/workflows/nomacro-optional-selector33-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nomacro-optional-selector33-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    env:
+      OMP_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      SWAP5_TEST_SELECTION_RECORD: integration/f-ci/nomacro-complete01/ORIGINAL_OPTIONAL_SELECTOR33_CONTRACT_V1.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install original compiler identity
+        run: sudo apt-get update && sudo apt-get install -y gfortran
+      - name: Verify selection and restore only exact accepted SDK and valid input bytes
+        run: |
+          proof="$RUNNER_TEMP/optional-selector33"
+          mkdir -p "$proof/build"
+          python3 -B tests/modularity/run_modular_tests.py --check-selection optional_selector33_Ubuntu_native > "$proof/actual-selection.json"
+          python3 -B tests/nomacro_drainage/controller_source_capsule.py --output "$proof/controller-source.tar"
+          cp .github/workflows/nomacro-optional-selector33-native.yml "$proof/actual-workflow.yml"
+          python3 -B tests/nomacro_drainage/ria12_inactive_aquifer_portable_provider.py --optimization ${{ matrix.opt }} --output "$proof/original-reuse"
+          python3 -B tests/nomacro_drainage/original_optional_selector33_restore_inputs.py --output "$proof/inputs"
+      - name: Genuine own builds and two-day explicit versus omitted native cold contexts
+        run: |
+          python3 -B tests/nomacro_drainage/original_optional_selector33_runtime.py --reference-work "$RUNNER_TEMP/provider" --input-root "$RUNNER_TEMP/optional-selector33/inputs" --build-root "$RUNNER_TEMP/optional-selector33/build" --output "$RUNNER_TEMP/optional-selector33/observations" --optimization ${{ matrix.opt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-optional-selector33-native-${{ matrix.opt }}
+          path: ${{ runner.temp }}/optional-selector33
+          if-no-files-found: error
+          retention-days: 14

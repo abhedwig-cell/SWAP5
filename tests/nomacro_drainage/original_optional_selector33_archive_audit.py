@@ -123,9 +123,10 @@ def audit(revision):
             rows, budget = ledger(after); assert len(rows) == 2
             for store, observation, meta in [(explicit, old_obs, left), (omitted, new_obs, right)]:
                 cold_rows, _ = ledger(store.get(observation + '/own1/daily.jsonl'))
-                assert cold_rows == rows[1:2]
+                assert len(cold_rows) == 1 and cold_rows[0]['revision'] == 1 and rows[1]['revision'] == 2
+                assert {k: v for k, v in cold_rows[0].items() if k != 'revision'} == {k: v for k, v in rows[1].items() if k != 'revision'}
                 warm_native, _ = native(store, observation + '/trajectory', 2, meta, rows[1])
-                cold_native, _ = native(store, observation + '/own1', 2, meta, rows[1])
+                cold_native, _ = native(store, observation + '/own1', 2, meta, cold_rows[0])
                 assert warm_native == cold_native
             for day in [1, 2]:
                 a, ab = native(explicit, old_obs + '/trajectory', day, left, rows[day-1])
