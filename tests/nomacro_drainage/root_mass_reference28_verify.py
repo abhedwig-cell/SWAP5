@@ -11,7 +11,7 @@ from explicit_bottom9_analytical_inherited_custody import tracked_working_files
 from ci_checkout_scope07_inherited_custody import original_git_payload
 from implicit_ria12_source_text import attributes as source_attributes,indexed_text
 from ria12_active_mean_limits_working_files import observe as working_metadata
-SEALED='UNSEALED'
+SEALED='03ed8c1158115a7d949c5b9ab1abb551bd438af3'
 PREFIX='integration/f-ci/nomacro-complete01/'
 SELF='tests/nomacro_drainage/root_mass_reference28_verify.py'
 PARENT='03ed8c1158115a7d949c5b9ab1abb551bd438af3'
