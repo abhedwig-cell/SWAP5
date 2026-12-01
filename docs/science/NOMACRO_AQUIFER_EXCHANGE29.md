@@ -98,3 +98,21 @@ Select the first Ubuntu O0/O2 positive-exchange/release cohort: two original
 Expected2400seconds per two-case job. Original failures/censors keep their roles;
 portable and canonical admission are pending. Full historical closure remains
 PARTIAL/UNKNOWN, named RC3 technical only and whole science NOT_QUALIFIED.
+
+
+First Ubuntu run46707873091 at178c3e8321 preserves two original failed jobs and
+official artifact digests. Both soil-transfer35-day/cold/native/public gates pass;
+their original full continuations accept through1053 then stop at the existing
+clock-resolution floor during1054. This is a genuine numerical failure, not a
+full-period PASS or a timeout. The original1053native checkpoints are present.
+Box-release Ubuntu periods were not executed. All Windows successes remain.
+
+Select observation of only original O0 day1054 from its genuine1053checkpoint:
+strictly restore the original executable, SDK, input, BUILD and checkpoint at
+original paths; first use cold control, then debugger breakpoints reading actual
+original28-term receipt/clock doubles. Original executable file and physical
+state are not rewritten; no injected original function call, changed tolerance,
+clock floor, nonlinear rule, native/source/BUILD envelope or repeated qualified
+prefix. Debugger instrumentation is explicitly observation-only, never new model
+qualification. Expected600seconds, bounded600per one-day observation. This
+isolates the uncovered cross-platform failure without a whole-period repeat.
