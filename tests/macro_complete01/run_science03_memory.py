@@ -35,12 +35,12 @@ def analytic(p,theta=.3,age=1.0,theta_sqrt_rate=0.0,spatial_mean=False):
             return float(coefficient*(integral-deficit**power*a)/a)
         return float(coefficient*(v**power-deficit**power))
 
-def trajectory(model,n,theta=lambda t:.3,darcy=0.0,allowance=math.inf,label=None):
+def trajectory(model,n,theta=lambda t:.3,darcy=0.0,allowance=math.inf,label=None,actual_fraction=1.0):
     start=time.monotonic();store=Store(model);rows=[];max_balance=0.0
     def wet_fraction(t):return sum(w.weight for w in model.walls if any(on<=t<off for on,off in w.contacts))
     for j in range(n):
         t0=j/n;t1=(j+1)/n;trial=Trial(t1,theta(t0),theta(t1),darcy)
-        proposal=store.propose(trial);accepted=min(proposal.potential_cm,allowance)
+        proposal=store.propose(trial);accepted=min(actual_fraction*proposal.potential_cm,allowance)
         ledger=store.commit(proposal,accepted,trial)
         # Explicit prescribed reservoirs: signed sources hold theta and wet area.
         m0,m1=theta(t0)*model.parameters.depth,theta(t1)*model.parameters.depth
@@ -67,6 +67,7 @@ def refuses(operation,store):
     raise AssertionError('Expected refusal')
 
 def run():
+    batch_start=time.monotonic()
     RAW.mkdir(exist_ok=True);p=Parameters();report={'scope':'Experimental history-only component. Prescribed fixed material-wall events and trial theta; explicit reservoir ledgers, not a closed coupled Richards/macro model.','source_sha256':hashlib.sha256(Path(__file__).with_name('science03_contact_memory.py').read_bytes()).hexdigest()}
     exact=analytic(p);fixed=[]
     for n in (1,8,64):
@@ -96,6 +97,12 @@ def run():
     for kind in ('wetting','drying'):
         seq=[x['error'] for x in spatial if x['kind']==kind];assert all(a>b for a,b in zip(seq,seq[1:]))
     report['moving_wall_spatial_refinement']=spatial
+    partial_max=[]
+    for n in (4,8,16,32,64,128):
+        s,_,_=trajectory(problem(n,'wetting'),1,darcy=.08,actual_fraction=.5,label='wetting-max-'+str(n))
+        assert s.state.cumulative_actual_cm==.5*s.state.cumulative_exchange_potential_cm
+        partial_max.append({'patches':n,'actual':s.state.cumulative_actual_cm,'potential':s.state.cumulative_exchange_potential_cm})
+    report['partial_wall_nonlinear_max']=partial_max
     unlimited,_,_=trajectory(problem(),16,darcy=1.0,label='darcy-unlimited')
     blocked,_,_=trajectory(problem(),16,darcy=1.0,allowance=0.0,label='zero-actual-allowance')
     assert unlimited.state.patches==blocked.state.patches
@@ -124,6 +131,19 @@ def run():
     assert all(x.age==.5 for x in warm.state.patches)
     (RAW/'warm-final.bin').write_bytes(native(warm.state,model));(RAW/'cold-final.bin').write_bytes(native(cold.state,model))
     report['wet_dry_wet_native']={'exact_payload':True,'checkpoint_time':.25,'final_age':.5,'actual':warm.state.cumulative_actual_cm,'analytic':expected_pulse,'format':'S3H00001 history only, not S5MAC006'}
+    mixed_model=problem(32,'wetting');mixed=Store(mixed_model)
+    for j in range(16):
+        trial=Trial((j+1)/32,.3,.3,.08);proposal=mixed.propose(trial);mixed.commit(proposal,.5*proposal.potential_cm,trial)
+    midpoint=native(mixed.state,mixed_model);assert sum(s.wet for s in mixed.state.patches)==16
+    restored=Store(mixed_model,restore(midpoint,mixed_model));(RAW/'moving-midpoint.bin').write_bytes(midpoint)
+    for j in range(16,32):
+        trial=Trial((j+1)/32,.3,.3,.08)
+        for owner in (mixed,restored):
+            proposal=owner.propose(trial);owner.commit(proposal,.5*proposal.potential_cm,trial)
+    assert native(mixed.state,mixed_model)==native(restored.state,mixed_model)
+    assert len({s.age for s in mixed.state.patches})==32
+    (RAW/'moving-warm.bin').write_bytes(native(mixed.state,mixed_model));(RAW/'moving-cold.bin').write_bytes(native(restored.state,mixed_model))
+    report['moving_wall_native']={'exact_payload':True,'midpoint_wet_patches':16,'final_distinct_ages':32,'actual_fraction':.5,'contact_memory_not_averaged':True}
     model=problem(4,'wetting');store=Store(model);trial=Trial(.75,.3,.3,.08)
     before=native(store.state,model);proposal=store.propose(trial)
     assert proposal.potential_cm>0 and proposal.theoretical_cm>0
@@ -131,6 +151,11 @@ def run():
     rejected_error=refuses(lambda:store.commit(proposal,0.0,trial),store)
     fresh=store.propose(trial);assert fresh.sequence!=proposal.sequence
     store.reject(fresh,trial)
+    replay=Store(model,restore(before,model));first=replay.propose(trial);replay.reject(first,trial)
+    second=replay.propose(trial);replay.commit(second,0.0,trial)
+    ordinary=Store(model,restore(before,model));q=ordinary.propose(trial);ordinary.commit(q,0.0,trial)
+    assert native(replay.state,model)==native(ordinary.state,model)
+    (RAW/'same-trial-retry.bin').write_bytes(native(replay.state,model));(RAW/'same-trial-direct.bin').write_bytes(native(ordinary.state,model))
     (RAW/'rejection-before.bin').write_bytes(before);(RAW/'rejection-after.bin').write_bytes(native(store.state,model))
     small=Trial(.5,.3,.3,.08);retry=store.propose(small);store.commit(retry,retry.potential_cm,small)
     direct=Store(model,restore(before,model));q=direct.propose(small);direct.commit(q,q.potential_cm,small)
@@ -153,7 +178,7 @@ def run():
     refusals['invalid_history']=refuses(lambda:restore(bad_native,model),store)
     different=replace(model,walls=tuple(replace(w,contacts=((0.0,2.0),)) for w in model.walls))
     refusals['foreign_contact_layout']=refuses(lambda:restore(payload,different),store)
-    report['transactions']={'completed_trial_refused_without_commit':True,'direct_small_exact':True,'scope':'Explicit outer transaction rejection, not a naturally refusing original hydraulic solve.','refusals':refusals}
+    report['transactions']={'completed_trial_refused_without_commit':True,'direct_small_exact':True,'fresh_identical_trial_after_rejection_exact':True,'scope':'Explicit outer transaction rejection, not a naturally refusing original hydraulic solve.','refusals':refusals}
     phase=Store(problem());q=Trial(.5,.3,.3)
     proposed=phase.propose(q);phase.commit(proposed,0.0,q)
     q=Trial(1.0,.3,.4,.08,False);proposed=phase.propose(q);phase.commit(proposed,0.0,q)
@@ -164,6 +189,7 @@ def run():
     (RAW/'refusals.json').write_text(json.dumps(refusals,indent=2))
     report['theory_note']='Under this fixed geometry and constant event S0, b=gamma*S0*sqrt(age) is mathematically reconstructible. It is serialized and strictly validated; changing the material-wall mapping is not qualified.'
     report['limitations']=['History only; matrix/macro stocks and full pressure vectors remain outer-owner state','Supplied outgoing Darcy and allowance; no incoming exchange or full original active-stock branch','Fixed material patches and wall-to-matrix ratio; no shrinkage/remeshing','Python implementation has independent analytic/Fortran reference controls; no production Fortran integration claim','No day65/66 or481day model run or graph-state promotion']
+    report['seconds']=time.monotonic()-batch_start;assert report['seconds']<20
     (RECORD/'SCIENCE03_MOVING_CONTACT_QUALIFICATION.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({'fixed_error':max(x['error'] for x in fixed),'variable_last_error':variable[-1]['error'],'moving_last_error':spatial[-1]['error'],'native_exact':True,'refusals':len(refusals)}),flush=True)
 

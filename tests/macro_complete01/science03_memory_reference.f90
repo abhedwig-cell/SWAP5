@@ -16,6 +16,12 @@ program memory_reference
   end do
   write(*,'(A,1X,I5,3(1X,ES24.16))')'WET',n,amount,theory,meanage
   write(*,'(A,1X,I5,3(1X,ES24.16))')'DRY',n,amount,theory,0d0
+  amount=0d0
+  do j=1,n
+   x=(j-.5d0)/n;a=1d0-x
+   amount=amount+maximum(a,.08d0)/n
+  end do
+  write(*,'(A,1X,I5,3(1X,ES24.16))')'WETMAX',n,amount,theory,meanage
  end do
  write(*,'(A,1X,I5,3(1X,ES24.16))')'PULSE',8,integral(.25d0,b)+integral(.5d0,b),depth*b*(sqrt(.25d0)+sqrt(.5d0)),.5d0
  write(*,'(A,1X,I5,3(1X,ES24.16))')'DARCY',1,maximum(1d0,1d0),depth*b,1d0
