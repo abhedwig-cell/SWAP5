@@ -12,10 +12,12 @@ SHA=lambda raw:hashlib.sha256(raw).hexdigest()
 def main():
  p=argparse.ArgumentParser()
  for name in ['inputs','reference-work','build-root','output','oracle']:p.add_argument('--'+name,type=Path,required=True)
- p.add_argument('--optimization',choices=['O0','O2'],required=True);a=p.parse_args()
+ p.add_argument('--optimization',choices=['O0','O2'],required=True)
+ p.add_argument('--water-polish-policy',choices=[POLICY,'ria12-aquifer-complete-terminal-configured-dtmax-trial-v2'],default=POLICY)
+ a=p.parse_args();selected_policy=a.water_polish_policy
  git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
  head=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain=v1','--untracked-files=all','--ignored')
- a.output.mkdir();a.build_root.mkdir();q=dict(status='RUNNING_ACTUAL_TWO_ORIGINAL_FULL_AQUIFER_EXCHANGE_CONTEXTS',actual_source=head,actual_controller_sha256=SHA(Path(__file__).read_bytes()),optimization=a.optimization,water_polish_policy=POLICY,platform='Ubuntu',contexts=[],canonical_admission=False)
+ a.output.mkdir();a.build_root.mkdir();q=dict(status='RUNNING_ACTUAL_TWO_ORIGINAL_FULL_AQUIFER_EXCHANGE_CONTEXTS',actual_source=head,actual_controller_sha256=SHA(Path(__file__).read_bytes()),optimization=a.optimization,water_polish_policy=selected_policy,platform='Ubuntu',contexts=[],canonical_admission=False)
  save=lambda:(a.output/'BATCH.json').write_text(json.dumps(q,indent=2)+'\n',encoding='utf8');save();started=time.perf_counter()
  def run(script,args,label,timeout=300):
   command=[sys.executable,'-B',str(R/'tests/nomacro_drainage'/script),*map(str,args)]
@@ -27,12 +29,12 @@ def main():
   run('aquifer_exchange29_input_reference.py',['--reference-work',a.reference_work,'--build-root',a.build_root/'original-aquifer-reader','--output',oracle,'--optimization',a.optimization],'original-aquifer-reader')
   for case in ['soil-transfer','box-release']:
    inputs=a.inputs/case;profile=a.output/(case+'-first35');full=a.output/(case+'-full');native=a.output/(case+'-native');transactions=a.output/(case+'-public')
-   project=experimental.load(inputs,original_output=True,water_polish_policy=POLICY)
+   project=experimental.load(inputs,original_output=True,water_polish_policy=selected_policy)
    emission_root=a.output/(case+'-actual-source-emission');emission_root.mkdir()
    emission=host.build(a.reference_work,emission_root,budget_retry=True,shared_pond_transfer=False,refresh_macro_final=False,runtime_checkpoint=True,donor_opt=a.optimization,kernel_opt=a.optimization,project=project,source_only=True)
    assert emission['compiler_executions']==emission['model_executions']==0 and not list(emission_root.glob('*.o'))
    (emission_root/'RESULT.json').write_text(json.dumps(emission,indent=2)+'\n',encoding='utf8')
-   run('aquifer_exchange29_runtime.py',['--input',inputs,'--reference-work',a.reference_work,'--build-root',a.build_root/case,'--output',profile,'--optimization',a.optimization,'--days',35,'--time-step-policy','original-adaptive-day-seed-v1','--water-polish-policy',POLICY],case+'-first35',600)
+   run('aquifer_exchange29_runtime.py',['--input',inputs,'--reference-work',a.reference_work,'--build-root',a.build_root/case,'--output',profile,'--optimization',a.optimization,'--days',35,'--time-step-policy','original-adaptive-day-seed-v1','--water-polish-policy',selected_policy],case+'-first35',600)
    short=json.loads((profile/'RESULT.json').read_bytes());assert short['actual_source']==short['actual_binary_producer_source']==head
    meta=json.loads((Path(short['build_root'])/'BUILD.json').read_bytes())['identity'];assert meta['donor_generated']==emission['generated']
    for field,emitted in [('donor_flags','donor_flags'),('donor_objects','unchanged_donor_objects'),('donor_modules','donor_modules'),('ttutil_modules','ttutil_modules'),('ttutil_library','ttutil_library')]:assert meta[field]==emission[emitted]

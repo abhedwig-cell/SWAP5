@@ -136,3 +136,27 @@ compiler calls. Its first wrapper-copy check failed on a missing final CRLF;
 that original failure is preserved and the corrected reader allows precisely
 that terminal wrapper newline, without changing original data or identities.
 Portable admission and full functional/scientific closure remain pending.
+
+
+The distinct explicit policy
+`ria12-aquifer-complete-terminal-configured-dtmax-trial-v2` retains the literal
+V1 complete receipt, all nonlinear/mass criteria, original rollback/reduction,
+event cap and8ULP floor. Only the daily initial trial assignment uses the
+original configured DTMAX. Actual source-only emitter pairs for both authentic
+decks show exactly this one changed timecontrol assignment, all other generated
+files/flags/SDK literal, zero compiler/model calls. Cases differ explicitly.
+
+First actual V2 Windows O0 soil-transfer5-day discriminator passes two exact
+cold/native/output windows, original readers, two native positives/65compiled
+refusals and four public transaction native endpoints. Independent Decimal80
+budgets pass unchanged1e-10. This is a new numerical trajectory, never a V1
+source/native projection. A typed228f build-root component was immediately
+registered as this task's exact active resource; its actual BUILD/path identity
+is retained. An earlier empty preflight failed on missing output parent, zero
+compiler/model. The registered correct-path empty allocation remains unused.
+
+Select four affected V2 Ubuntu full contexts at O0/O2, expected2400seconds per
+two-case job, original900second primary cap. The source change affects daily
+integration throughout, so original V1 full qualifications cannot qualify V2.
+The original unchanged V1 Ubuntu cohort is not retriggered. No RC3/default or
+scientific-equivalence claim changes; V2 remains unadmitted pending actual proof.
