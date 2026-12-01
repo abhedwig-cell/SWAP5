@@ -1,0 +1,2775 @@
+{
+  "scope": "Actual pristine native hydraulic body O0/O2 within experimental closed common stock/history paths. Other donor dependencies remain original O2. No whole-model or original day66 qualification.",
+  "original_soil_rows": 8,
+  "property_cases": 72,
+  "closed_paths": 3,
+  "O0_O2_properties_exact": true,
+  "O0_O2_paths_and_native_exact": true,
+  "all_warm_cold_and_work_refusal_retry_exact": true,
+  "runs": [
+    {
+      "optimization": "O0",
+      "sorption_cap": 1000.0,
+      "scope": "Actual original MOD_MvG functions recompiled with named optimization; unchanged original O2 donor dependency pool, not whole-model O0/O2.",
+      "original_input_sha256": "c87ef0f8561f90277a2ae22f74fd12e050e4cafb26cb3b475768a737c76c059b",
+      "actual_soil_rows_match_pristine_input": true,
+      "properties": [
+        {
+          "layer": 1,
+          "head": -1000.0,
+          "theta": 0.3154639208792989,
+          "k": 0.006305172215220149,
+          "capacity": 2.3625262877425416e-05,
+          "inverse": -1000.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 1,
+          "head": -100.0,
+          "theta": 0.37093244155470373,
+          "k": 0.09677471878819213,
+          "capacity": 0.00022369013397374756,
+          "inverse": -100.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 1,
+          "head": -60.0,
+          "theta": 0.3817065552173639,
+          "k": 0.17227064666543918,
+          "capacity": 0.00032714498004960725,
+          "inverse": -60.000000000009095,
+          "inverse_theta_error": -3.0531133177191805e-15
+        },
+        {
+          "layer": 1,
+          "head": -10.5,
+          "theta": 0.4046679977760079,
+          "k": 0.9603754205637164,
+          "capacity": 0.0006614881715836141,
+          "inverse": -10.499999999992724,
+          "inverse_theta_error": 4.829470157119431e-15
+        },
+        {
+          "layer": 1,
+          "head": -10.0,
+          "theta": 0.40483773273684404,
+          "k": 1.0,
+          "capacity": 0.00017421298319549334,
+          "inverse": -10.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 1,
+          "head": -1.0,
+          "theta": 0.40499833786122,
+          "k": 1.0,
+          "capacity": 1.8279034798615383e-06,
+          "inverse": -1.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 1,
+          "head": -0.01,
+          "theta": 0.4049999848722156,
+          "k": 1.0,
+          "capacity": 1.5141515599100255e-06,
+          "inverse": -0.009999990463256836,
+          "inverse_theta_error": 1.4432899320127035e-14
+        },
+        {
+          "layer": 1,
+          "head": 0.0,
+          "theta": 0.405,
+          "k": 1.0,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 1,
+          "head": 1.0,
+          "theta": 0.405,
+          "k": 1.0,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 2,
+          "head": -1000.0,
+          "theta": 0.3154639208792989,
+          "k": 0.01941993042287806,
+          "capacity": 2.3625262877425416e-05,
+          "inverse": -1000.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 2,
+          "head": -100.0,
+          "theta": 0.37093244155470373,
+          "k": 0.2980661338676318,
+          "capacity": 0.00022369013397374756,
+          "inverse": -100.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 2,
+          "head": -60.0,
+          "theta": 0.3817065552173639,
+          "k": 0.5305935917295527,
+          "capacity": 0.00032714498004960725,
+          "inverse": -60.000000000009095,
+          "inverse_theta_error": -3.0531133177191805e-15
+        },
+        {
+          "layer": 2,
+          "head": -10.5,
+          "theta": 0.4046679977760079,
+          "k": 2.9579562953362464,
+          "capacity": 0.0006614881715836141,
+          "inverse": -10.499999999992724,
+          "inverse_theta_error": 4.829470157119431e-15
+        },
+        {
+          "layer": 2,
+          "head": -10.0,
+          "theta": 0.40483773273684404,
+          "k": 3.08,
+          "capacity": 0.00017421298319549334,
+          "inverse": -10.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 2,
+          "head": -1.0,
+          "theta": 0.40499833786122,
+          "k": 3.08,
+          "capacity": 1.8279034798615383e-06,
+          "inverse": -1.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 2,
+          "head": -0.01,
+          "theta": 0.4049999848722156,
+          "k": 3.08,
+          "capacity": 1.5141515599100255e-06,
+          "inverse": -0.009999990463256836,
+          "inverse_theta_error": 1.4432899320127035e-14
+        },
+        {
+          "layer": 2,
+          "head": 0.0,
+          "theta": 0.405,
+          "k": 3.08,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 2,
+          "head": 1.0,
+          "theta": 0.405,
+          "k": 3.08,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 3,
+          "head": -1000.0,
+          "theta": 0.3346294281049538,
+          "k": 0.0066935821346195195,
+          "capacity": 2.288532982002954e-05,
+          "inverse": -1000.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 3,
+          "head": -100.0,
+          "theta": 0.37930019091223244,
+          "k": 0.03609804022072765,
+          "capacity": 0.0001269861747139385,
+          "inverse": -100.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 3,
+          "head": -60.0,
+          "theta": 0.3848215314955543,
+          "k": 0.05311790533568266,
+          "capacity": 0.00014980224533743612,
+          "inverse": -59.99999999992724,
+          "inverse_theta_error": 1.0880185641326534e-14
+        },
+        {
+          "layer": 3,
+          "head": -10.5,
+          "theta": 0.3929150187699674,
+          "k": 0.16558771974510053,
+          "capacity": 0.00017012900436312502,
+          "inverse": -10.499999999992724,
+          "inverse_theta_error": 1.2212453270876722e-15
+        },
+        {
+          "layer": 3,
+          "head": -10.0,
+          "theta": 0.39295856653666345,
+          "k": 0.17,
+          "capacity": 4.45875291238572e-05,
+          "inverse": -10.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 3,
+          "head": -1.0,
+          "theta": 0.3929995765663147,
+          "k": 0.17,
+          "capacity": 4.6567373307620295e-07,
+          "inverse": -1.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 3,
+          "head": -0.01,
+          "theta": 0.39299999614625314,
+          "k": 0.17,
+          "capacity": 3.857245659866681e-07,
+          "inverse": -0.009999990463256836,
+          "inverse_theta_error": 3.7192471324942744e-15
+        },
+        {
+          "layer": 3,
+          "head": 0.0,
+          "theta": 0.393,
+          "k": 0.17,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 3,
+          "head": 1.0,
+          "theta": 0.393,
+          "k": 0.17,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 4,
+          "head": -1000.0,
+          "theta": 0.308251644813039,
+          "k": 0.003838844004000542,
+          "capacity": 2.6408164696644898e-05,
+          "inverse": -1000.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 4,
+          "head": -100.0,
+          "theta": 0.36686622872678964,
+          "k": 0.13247661144409847,
+          "capacity": 0.00021256411892703813,
+          "inverse": -100.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 4,
+          "head": -60.0,
+          "theta": 0.37673383100569063,
+          "k": 0.26145558996437257,
+          "capacity": 0.000287554198499214,
+          "inverse": -60.000000000009095,
+          "inverse_theta_error": -2.609024107869118e-15
+        },
+        {
+          "layer": 4,
+          "head": -10.5,
+          "theta": 0.39477327855511374,
+          "k": 1.5687794414080758,
+          "capacity": 0.0004527479230490164,
+          "inverse": -10.499999999992724,
+          "inverse_theta_error": 3.2751579226442118e-15
+        },
+        {
+          "layer": 4,
+          "head": -10.0,
+          "theta": 0.39488931728585613,
+          "k": 1.63,
+          "capacity": 0.00011896233066406566,
+          "inverse": -10.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 4,
+          "head": -1.0,
+          "theta": 0.3949988674926522,
+          "k": 1.63,
+          "capacity": 1.2454661267240759e-06,
+          "inverse": -1.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 4,
+          "head": -0.01,
+          "theta": 0.39499998969271694,
+          "k": 1.63,
+          "capacity": 1.0316639838289076e-06,
+          "inverse": -0.009999990463256836,
+          "inverse_theta_error": 9.880984919163893e-15
+        },
+        {
+          "layer": 4,
+          "head": 0.0,
+          "theta": 0.395,
+          "k": 1.63,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 4,
+          "head": 1.0,
+          "theta": 0.395,
+          "k": 1.63,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 5,
+          "head": -1000.0,
+          "theta": 0.3712398368529498,
+          "k": 0.0025370640240578585,
+          "capacity": 2.546927785973774e-05,
+          "inverse": -1000.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 5,
+          "head": -100.0,
+          "theta": 0.42363618248352486,
+          "k": 0.18675085519356427,
+          "capacity": 0.00016877528550206976,
+          "inverse": -100.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 5,
+          "head": -60.0,
+          "theta": 0.43123937537832197,
+          "k": 0.3945750432954788,
+          "capacity": 0.00021456588190878553,
+          "inverse": -59.99999999992724,
+          "inverse_theta_error": 1.559863349598345e-14
+        },
+        {
+          "layer": 5,
+          "head": -10.5,
+          "theta": 0.4438518755382908,
+          "k": 2.419411481817307,
+          "capacity": 0.00029600473110608577,
+          "inverse": -10.499999999992724,
+          "inverse_theta_error": 2.1094237467877974e-15
+        },
+        {
+          "layer": 5,
+          "head": -10.0,
+          "theta": 0.44392771364625433,
+          "k": 2.51,
+          "capacity": 7.772063099122694e-05,
+          "inverse": -10.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 5,
+          "head": -1.0,
+          "theta": 0.4439992606182113,
+          "k": 2.51,
+          "capacity": 8.131322374070724e-07,
+          "inverse": -1.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 5,
+          "head": -0.01,
+          "theta": 0.4439999932706921,
+          "k": 2.51,
+          "capacity": 6.735416869726269e-07,
+          "inverse": -0.009999990463256836,
+          "inverse_theta_error": 6.439293542825908e-15
+        },
+        {
+          "layer": 5,
+          "head": 0.0,
+          "theta": 0.444,
+          "k": 2.51,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 5,
+          "head": 1.0,
+          "theta": 0.444,
+          "k": 2.51,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 6,
+          "head": -1000.0,
+          "theta": 0.3692798920547907,
+          "k": 0.008146870573988406,
+          "capacity": 2.862324371129221e-05,
+          "inverse": -1000.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 6,
+          "head": -100.0,
+          "theta": 0.42463561847341663,
+          "k": 0.17437549816981013,
+          "capacity": 0.00015804006994881014,
+          "inverse": -100.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 6,
+          "head": -60.0,
+          "theta": 0.43153960535865915,
+          "k": 0.3014045894503592,
+          "capacity": 0.00018840845944716298,
+          "inverse": -59.99999999992724,
+          "inverse_theta_error": 1.3711254354120683e-14
+        },
+        {
+          "layer": 6,
+          "head": -10.5,
+          "theta": 0.441888175175814,
+          "k": 1.2134503965165835,
+          "capacity": 0.00022373421064415518,
+          "inverse": -10.499999999992724,
+          "inverse_theta_error": 1.609823385706477e-15
+        },
+        {
+          "layer": 6,
+          "head": -10.0,
+          "theta": 0.4419454618672256,
+          "k": 1.25,
+          "capacity": 5.8672565155586694e-05,
+          "inverse": -10.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 6,
+          "head": -1.0,
+          "theta": 0.4419994424799514,
+          "k": 1.25,
+          "capacity": 6.131341768671168e-07,
+          "inverse": -1.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 6,
+          "head": -0.01,
+          "theta": 0.44199999492589376,
+          "k": 1.25,
+          "capacity": 5.078712891195053e-07,
+          "inverse": -0.009999990463256836,
+          "inverse_theta_error": 4.829470157119431e-15
+        },
+        {
+          "layer": 6,
+          "head": 0.0,
+          "theta": 0.442,
+          "k": 1.25,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 6,
+          "head": 1.0,
+          "theta": 0.442,
+          "k": 1.25,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 7,
+          "head": -1000.0,
+          "theta": 0.4586629042807232,
+          "k": 0.011763693347533495,
+          "capacity": 3.052549462219191e-05,
+          "inverse": -1000.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 7,
+          "head": -100.0,
+          "theta": 0.5118669458232162,
+          "k": 0.23330312494878783,
+          "capacity": 0.00012893028410698948,
+          "inverse": -100.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 7,
+          "head": -60.0,
+          "theta": 0.5173380724635103,
+          "k": 0.38458190154933103,
+          "capacity": 0.00014483900515564,
+          "inverse": -59.99999999992724,
+          "inverse_theta_error": 1.0547118733938987e-14
+        },
+        {
+          "layer": 7,
+          "head": -10.5,
+          "theta": 0.5249219500537844,
+          "k": 1.3342408097766028,
+          "capacity": 0.00015623051391056047,
+          "inverse": -10.499999999992724,
+          "inverse_theta_error": 1.1102230246251565e-15
+        },
+        {
+          "layer": 7,
+          "head": -10.0,
+          "theta": 0.5249619431664856,
+          "k": 1.37,
+          "capacity": 4.095100306585999e-05,
+          "inverse": -10.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 7,
+          "head": -1.0,
+          "theta": 0.5249996110473054,
+          "k": 1.37,
+          "capacity": 4.277527521527577e-07,
+          "inverse": -1.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 7,
+          "head": -0.01,
+          "theta": 0.5249999964600685,
+          "k": 1.37,
+          "capacity": 3.5431454668656676e-07,
+          "inverse": -0.009999990463256836,
+          "inverse_theta_error": 3.3306690738754696e-15
+        },
+        {
+          "layer": 7,
+          "head": 0.0,
+          "theta": 0.525,
+          "k": 1.37,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 7,
+          "head": 1.0,
+          "theta": 0.525,
+          "k": 1.37,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 8,
+          "head": -1000.0,
+          "theta": 0.4586629042807232,
+          "k": 0.08586637479951456,
+          "capacity": 3.052549462219191e-05,
+          "inverse": -1000.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 8,
+          "head": -100.0,
+          "theta": 0.5118669458232162,
+          "k": 1.7029425178743636,
+          "capacity": 0.00012893028410698948,
+          "inverse": -100.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 8,
+          "head": -60.0,
+          "theta": 0.5173380724635103,
+          "k": 2.807167164593657,
+          "capacity": 0.00014483900515564,
+          "inverse": -59.99999999992724,
+          "inverse_theta_error": 1.0547118733938987e-14
+        },
+        {
+          "layer": 8,
+          "head": -10.5,
+          "theta": 0.5249219500537844,
+          "k": 9.738984012967903,
+          "capacity": 0.00015623051391056047,
+          "inverse": -10.499999999992724,
+          "inverse_theta_error": 1.1102230246251565e-15
+        },
+        {
+          "layer": 8,
+          "head": -10.0,
+          "theta": 0.5249619431664856,
+          "k": 10.0,
+          "capacity": 4.095100306585999e-05,
+          "inverse": -10.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 8,
+          "head": -1.0,
+          "theta": 0.5249996110473054,
+          "k": 10.0,
+          "capacity": 4.277527521527577e-07,
+          "inverse": -1.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 8,
+          "head": -0.01,
+          "theta": 0.5249999964600685,
+          "k": 10.0,
+          "capacity": 3.5431454668656676e-07,
+          "inverse": -0.009999990463256836,
+          "inverse_theta_error": 3.3306690738754696e-15
+        },
+        {
+          "layer": 8,
+          "head": 0.0,
+          "theta": 0.525,
+          "k": 10.0,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 8,
+          "head": 1.0,
+          "theta": 0.525,
+          "k": 10.0,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        }
+      ],
+      "paths": [
+        {
+          "layer": 1,
+          "initial_theta": 0.37093244155470373,
+          "refinements": [
+            {
+              "atol": 1e-09,
+              "state": {
+                "time": 0.1,
+                "matrix": 0.3799938763751279,
+                "macro": 0.14093856517957587,
+                "transfer": 0.009061434820424152,
+                "patches": [
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  }
+                ],
+                "revision": 1
+              },
+              "diagnostics": {
+                "evaluations": 264,
+                "rejected_substeps": 7,
+                "accepted_substeps": 15,
+                "events": [],
+                "integrated_exchange": 0.009061434820424152,
+                "matrix_increment": 0.009061434820424152,
+                "macro_increment": -0.009061434820424152
+              }
+            },
+            {
+              "atol": 1e-11,
+              "state": {
+                "time": 0.1,
+                "matrix": 0.3799938781561445,
+                "macro": 0.14093856339855926,
+                "transfer": 0.009061436601440764,
+                "patches": [
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  }
+                ],
+                "revision": 1
+              },
+              "diagnostics": {
+                "evaluations": 324,
+                "rejected_substeps": 8,
+                "accepted_substeps": 19,
+                "events": [],
+                "integrated_exchange": 0.009061436601440764,
+                "matrix_increment": 0.009061436601440764,
+                "macro_increment": -0.009061436601440764
+              }
+            }
+          ],
+          "warm_state": {
+            "time": 0.1,
+            "matrix": 0.37999387810128304,
+            "macro": 0.1409385634534207,
+            "transfer": 0.009061436546579316,
+            "patches": [
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.09359609668412867,
+                "theoretical_theta": 0.011839073824927195
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.09359609668412867,
+                "theoretical_theta": 0.011839073824927195
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.09359609668412867,
+                "theoretical_theta": 0.011839073824927195
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.09359609668412867,
+                "theoretical_theta": 0.011839073824927195
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.09359609668412867,
+                "theoretical_theta": 0.011839073824927195
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.09359609668412867,
+                "theoretical_theta": 0.011839073824927195
+              },
+              {
+                "wet": false,
+                "event": -1,
+                "age": 0.0,
+                "initial_sorptivity": 0.0,
+                "theoretical_theta": 0.0
+              },
+              {
+                "wet": false,
+                "event": -1,
+                "age": 0.0,
+                "initial_sorptivity": 0.0,
+                "theoretical_theta": 0.0
+              }
+            ],
+            "revision": 4
+          },
+          "native_exact": true,
+          "retry_exact": true
+        },
+        {
+          "layer": 3,
+          "initial_theta": 0.37930019091223244,
+          "refinements": [
+            {
+              "atol": 1e-09,
+              "state": {
+                "time": 0.1,
+                "matrix": 0.39228270965537654,
+                "macro": 0.13701748125685592,
+                "transfer": 0.0129825187431441,
+                "patches": [
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  }
+                ],
+                "revision": 1
+              },
+              "diagnostics": {
+                "evaluations": 568,
+                "rejected_substeps": 6,
+                "accepted_substeps": 18,
+                "events": [
+                  {
+                    "time": 0.09173770056350687,
+                    "kind": "WALL_DRY",
+                    "localization_stock_error": -1.8707257964933888e-14,
+                    "time_bracket": 6.901562654704207e-13
+                  }
+                ],
+                "integrated_exchange": 0.0129825187431441,
+                "matrix_increment": 0.0129825187431441,
+                "macro_increment": -0.0129825187431441
+              }
+            },
+            {
+              "atol": 1e-11,
+              "state": {
+                "time": 0.1,
+                "matrix": 0.3922827104523407,
+                "macro": 0.13701748045989176,
+                "transfer": 0.012982519540108262,
+                "patches": [
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  }
+                ],
+                "revision": 1
+              },
+              "diagnostics": {
+                "evaluations": 676,
+                "rejected_substeps": 8,
+                "accepted_substeps": 25,
+                "events": [
+                  {
+                    "time": 0.09173768697840669,
+                    "kind": "WALL_DRY",
+                    "localization_stock_error": -8.326672684688674e-15,
+                    "time_bracket": 7.875783358812782e-13
+                  }
+                ],
+                "integrated_exchange": 0.012982519540108262,
+                "matrix_increment": 0.012982519540108262,
+                "macro_increment": -0.012982519540108262
+              }
+            }
+          ],
+          "warm_state": {
+            "time": 0.1,
+            "matrix": 0.3922827104684247,
+            "macro": 0.13701748044380774,
+            "transfer": 0.012982519556192285,
+            "patches": [
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.12974024023867395,
+                "theoretical_theta": 0.01641098653326549
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.12974024023867395,
+                "theoretical_theta": 0.01641098653326549
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.12974024023867395,
+                "theoretical_theta": 0.01641098653326549
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.12974024023867395,
+                "theoretical_theta": 0.01641098653326549
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.12974024023867395,
+                "theoretical_theta": 0.01641098653326549
+              },
+              {
+                "wet": false,
+                "event": -1,
+                "age": 0.0,
+                "initial_sorptivity": 0.0,
+                "theoretical_theta": 0.0
+              },
+              {
+                "wet": false,
+                "event": -1,
+                "age": 0.0,
+                "initial_sorptivity": 0.0,
+                "theoretical_theta": 0.0
+              },
+              {
+                "wet": false,
+                "event": -1,
+                "age": 0.0,
+                "initial_sorptivity": 0.0,
+                "theoretical_theta": 0.0
+              }
+            ],
+            "revision": 4
+          },
+          "native_exact": true,
+          "retry_exact": true
+        },
+        {
+          "layer": 7,
+          "initial_theta": 0.5118669458232162,
+          "refinements": [
+            {
+              "atol": 1e-09,
+              "state": {
+                "time": 0.1,
+                "matrix": 0.525,
+                "macro": 0.13686694582321624,
+                "transfer": 0.013133054176783787,
+                "patches": [
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  }
+                ],
+                "revision": 1
+              },
+              "diagnostics": {
+                "evaluations": 868,
+                "rejected_substeps": 17,
+                "accepted_substeps": 18,
+                "events": [
+                  {
+                    "time": 0.002417164725313435,
+                    "kind": "WALL_DRY",
+                    "localization_stock_error": -4.808375919651553e-13,
+                    "time_bracket": 7.944903415713078e-13
+                  },
+                  {
+                    "time": 0.0027036377443731214,
+                    "kind": "SATURATION",
+                    "localization_stock_error": 1.1470824290427117e-12,
+                    "time_bracket": 5.928950906619601e-13
+                  }
+                ],
+                "integrated_exchange": 0.013133054176783787,
+                "matrix_increment": 0.013133054176783787,
+                "macro_increment": -0.013133054176783787
+              }
+            },
+            {
+              "atol": 1e-11,
+              "state": {
+                "time": 0.1,
+                "matrix": 0.525,
+                "macro": 0.13686694582321624,
+                "transfer": 0.013133054176783787,
+                "patches": [
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  }
+                ],
+                "revision": 1
+              },
+              "diagnostics": {
+                "evaluations": 980,
+                "rejected_substeps": 17,
+                "accepted_substeps": 28,
+                "events": [
+                  {
+                    "time": 0.002417164019500654,
+                    "kind": "WALL_DRY",
+                    "localization_stock_error": 1.1457501614131615e-12,
+                    "time_bracket": 8.248358593365701e-13
+                  },
+                  {
+                    "time": 0.0027036370178129487,
+                    "kind": "SATURATION",
+                    "localization_stock_error": 4.076738946423575e-13,
+                    "time_bracket": 5.254442714264229e-13
+                  }
+                ],
+                "integrated_exchange": 0.013133054176783787,
+                "matrix_increment": 0.013133054176783787,
+                "macro_increment": -0.013133054176783787
+              }
+            }
+          ],
+          "warm_state": {
+            "time": 0.1,
+            "matrix": 0.525,
+            "macro": 0.13686694582321624,
+            "transfer": 0.013133054176783787,
+            "patches": [
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.7984528175074722,
+                "theoretical_theta": 0.10099718030009519
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.7984528175074722,
+                "theoretical_theta": 0.10099718030009519
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.7984528175074722,
+                "theoretical_theta": 0.10099718030009519
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.7984528175074722,
+                "theoretical_theta": 0.10099718030009519
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.7984528175074722,
+                "theoretical_theta": 0.10099718030009519
+              },
+              {
+                "wet": false,
+                "event": -1,
+                "age": 0.0,
+                "initial_sorptivity": 0.0,
+                "theoretical_theta": 0.0
+              },
+              {
+                "wet": false,
+                "event": -1,
+                "age": 0.0,
+                "initial_sorptivity": 0.0,
+                "theoretical_theta": 0.0
+              },
+              {
+                "wet": false,
+                "event": -1,
+                "age": 0.0,
+                "initial_sorptivity": 0.0,
+                "theoretical_theta": 0.0
+              }
+            ],
+            "revision": 4
+          },
+          "native_exact": true,
+          "retry_exact": true
+        }
+      ],
+      "seconds": 0.9078740002587438
+    },
+    {
+      "optimization": "O2",
+      "sorption_cap": 1000.0,
+      "scope": "Actual original MOD_MvG functions recompiled with named optimization; unchanged original O2 donor dependency pool, not whole-model O0/O2.",
+      "original_input_sha256": "c87ef0f8561f90277a2ae22f74fd12e050e4cafb26cb3b475768a737c76c059b",
+      "actual_soil_rows_match_pristine_input": true,
+      "properties": [
+        {
+          "layer": 1,
+          "head": -1000.0,
+          "theta": 0.3154639208792989,
+          "k": 0.006305172215220149,
+          "capacity": 2.3625262877425416e-05,
+          "inverse": -1000.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 1,
+          "head": -100.0,
+          "theta": 0.37093244155470373,
+          "k": 0.09677471878819213,
+          "capacity": 0.00022369013397374756,
+          "inverse": -100.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 1,
+          "head": -60.0,
+          "theta": 0.3817065552173639,
+          "k": 0.17227064666543918,
+          "capacity": 0.00032714498004960725,
+          "inverse": -60.000000000009095,
+          "inverse_theta_error": -3.0531133177191805e-15
+        },
+        {
+          "layer": 1,
+          "head": -10.5,
+          "theta": 0.4046679977760079,
+          "k": 0.9603754205637164,
+          "capacity": 0.0006614881715836141,
+          "inverse": -10.499999999992724,
+          "inverse_theta_error": 4.829470157119431e-15
+        },
+        {
+          "layer": 1,
+          "head": -10.0,
+          "theta": 0.40483773273684404,
+          "k": 1.0,
+          "capacity": 0.00017421298319549334,
+          "inverse": -10.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 1,
+          "head": -1.0,
+          "theta": 0.40499833786122,
+          "k": 1.0,
+          "capacity": 1.8279034798615383e-06,
+          "inverse": -1.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 1,
+          "head": -0.01,
+          "theta": 0.4049999848722156,
+          "k": 1.0,
+          "capacity": 1.5141515599100255e-06,
+          "inverse": -0.009999990463256836,
+          "inverse_theta_error": 1.4432899320127035e-14
+        },
+        {
+          "layer": 1,
+          "head": 0.0,
+          "theta": 0.405,
+          "k": 1.0,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 1,
+          "head": 1.0,
+          "theta": 0.405,
+          "k": 1.0,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 2,
+          "head": -1000.0,
+          "theta": 0.3154639208792989,
+          "k": 0.01941993042287806,
+          "capacity": 2.3625262877425416e-05,
+          "inverse": -1000.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 2,
+          "head": -100.0,
+          "theta": 0.37093244155470373,
+          "k": 0.2980661338676318,
+          "capacity": 0.00022369013397374756,
+          "inverse": -100.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 2,
+          "head": -60.0,
+          "theta": 0.3817065552173639,
+          "k": 0.5305935917295527,
+          "capacity": 0.00032714498004960725,
+          "inverse": -60.000000000009095,
+          "inverse_theta_error": -3.0531133177191805e-15
+        },
+        {
+          "layer": 2,
+          "head": -10.5,
+          "theta": 0.4046679977760079,
+          "k": 2.9579562953362464,
+          "capacity": 0.0006614881715836141,
+          "inverse": -10.499999999992724,
+          "inverse_theta_error": 4.829470157119431e-15
+        },
+        {
+          "layer": 2,
+          "head": -10.0,
+          "theta": 0.40483773273684404,
+          "k": 3.08,
+          "capacity": 0.00017421298319549334,
+          "inverse": -10.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 2,
+          "head": -1.0,
+          "theta": 0.40499833786122,
+          "k": 3.08,
+          "capacity": 1.8279034798615383e-06,
+          "inverse": -1.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 2,
+          "head": -0.01,
+          "theta": 0.4049999848722156,
+          "k": 3.08,
+          "capacity": 1.5141515599100255e-06,
+          "inverse": -0.009999990463256836,
+          "inverse_theta_error": 1.4432899320127035e-14
+        },
+        {
+          "layer": 2,
+          "head": 0.0,
+          "theta": 0.405,
+          "k": 3.08,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 2,
+          "head": 1.0,
+          "theta": 0.405,
+          "k": 3.08,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 3,
+          "head": -1000.0,
+          "theta": 0.3346294281049538,
+          "k": 0.0066935821346195195,
+          "capacity": 2.288532982002954e-05,
+          "inverse": -1000.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 3,
+          "head": -100.0,
+          "theta": 0.37930019091223244,
+          "k": 0.03609804022072765,
+          "capacity": 0.0001269861747139385,
+          "inverse": -100.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 3,
+          "head": -60.0,
+          "theta": 0.3848215314955543,
+          "k": 0.05311790533568266,
+          "capacity": 0.00014980224533743612,
+          "inverse": -59.99999999992724,
+          "inverse_theta_error": 1.0880185641326534e-14
+        },
+        {
+          "layer": 3,
+          "head": -10.5,
+          "theta": 0.3929150187699674,
+          "k": 0.16558771974510053,
+          "capacity": 0.00017012900436312502,
+          "inverse": -10.499999999992724,
+          "inverse_theta_error": 1.2212453270876722e-15
+        },
+        {
+          "layer": 3,
+          "head": -10.0,
+          "theta": 0.39295856653666345,
+          "k": 0.17,
+          "capacity": 4.45875291238572e-05,
+          "inverse": -10.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 3,
+          "head": -1.0,
+          "theta": 0.3929995765663147,
+          "k": 0.17,
+          "capacity": 4.6567373307620295e-07,
+          "inverse": -1.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 3,
+          "head": -0.01,
+          "theta": 0.39299999614625314,
+          "k": 0.17,
+          "capacity": 3.857245659866681e-07,
+          "inverse": -0.009999990463256836,
+          "inverse_theta_error": 3.7192471324942744e-15
+        },
+        {
+          "layer": 3,
+          "head": 0.0,
+          "theta": 0.393,
+          "k": 0.17,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 3,
+          "head": 1.0,
+          "theta": 0.393,
+          "k": 0.17,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 4,
+          "head": -1000.0,
+          "theta": 0.308251644813039,
+          "k": 0.003838844004000542,
+          "capacity": 2.6408164696644898e-05,
+          "inverse": -1000.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 4,
+          "head": -100.0,
+          "theta": 0.36686622872678964,
+          "k": 0.13247661144409847,
+          "capacity": 0.00021256411892703813,
+          "inverse": -100.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 4,
+          "head": -60.0,
+          "theta": 0.37673383100569063,
+          "k": 0.26145558996437257,
+          "capacity": 0.000287554198499214,
+          "inverse": -60.000000000009095,
+          "inverse_theta_error": -2.609024107869118e-15
+        },
+        {
+          "layer": 4,
+          "head": -10.5,
+          "theta": 0.39477327855511374,
+          "k": 1.5687794414080758,
+          "capacity": 0.0004527479230490164,
+          "inverse": -10.499999999992724,
+          "inverse_theta_error": 3.2751579226442118e-15
+        },
+        {
+          "layer": 4,
+          "head": -10.0,
+          "theta": 0.39488931728585613,
+          "k": 1.63,
+          "capacity": 0.00011896233066406566,
+          "inverse": -10.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 4,
+          "head": -1.0,
+          "theta": 0.3949988674926522,
+          "k": 1.63,
+          "capacity": 1.2454661267240759e-06,
+          "inverse": -1.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 4,
+          "head": -0.01,
+          "theta": 0.39499998969271694,
+          "k": 1.63,
+          "capacity": 1.0316639838289076e-06,
+          "inverse": -0.009999990463256836,
+          "inverse_theta_error": 9.880984919163893e-15
+        },
+        {
+          "layer": 4,
+          "head": 0.0,
+          "theta": 0.395,
+          "k": 1.63,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 4,
+          "head": 1.0,
+          "theta": 0.395,
+          "k": 1.63,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 5,
+          "head": -1000.0,
+          "theta": 0.3712398368529498,
+          "k": 0.0025370640240578585,
+          "capacity": 2.546927785973774e-05,
+          "inverse": -1000.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 5,
+          "head": -100.0,
+          "theta": 0.42363618248352486,
+          "k": 0.18675085519356427,
+          "capacity": 0.00016877528550206976,
+          "inverse": -100.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 5,
+          "head": -60.0,
+          "theta": 0.43123937537832197,
+          "k": 0.3945750432954788,
+          "capacity": 0.00021456588190878553,
+          "inverse": -59.99999999992724,
+          "inverse_theta_error": 1.559863349598345e-14
+        },
+        {
+          "layer": 5,
+          "head": -10.5,
+          "theta": 0.4438518755382908,
+          "k": 2.419411481817307,
+          "capacity": 0.00029600473110608577,
+          "inverse": -10.499999999992724,
+          "inverse_theta_error": 2.1094237467877974e-15
+        },
+        {
+          "layer": 5,
+          "head": -10.0,
+          "theta": 0.44392771364625433,
+          "k": 2.51,
+          "capacity": 7.772063099122694e-05,
+          "inverse": -10.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 5,
+          "head": -1.0,
+          "theta": 0.4439992606182113,
+          "k": 2.51,
+          "capacity": 8.131322374070724e-07,
+          "inverse": -1.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 5,
+          "head": -0.01,
+          "theta": 0.4439999932706921,
+          "k": 2.51,
+          "capacity": 6.735416869726269e-07,
+          "inverse": -0.009999990463256836,
+          "inverse_theta_error": 6.439293542825908e-15
+        },
+        {
+          "layer": 5,
+          "head": 0.0,
+          "theta": 0.444,
+          "k": 2.51,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 5,
+          "head": 1.0,
+          "theta": 0.444,
+          "k": 2.51,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 6,
+          "head": -1000.0,
+          "theta": 0.3692798920547907,
+          "k": 0.008146870573988406,
+          "capacity": 2.862324371129221e-05,
+          "inverse": -1000.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 6,
+          "head": -100.0,
+          "theta": 0.42463561847341663,
+          "k": 0.17437549816981013,
+          "capacity": 0.00015804006994881014,
+          "inverse": -100.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 6,
+          "head": -60.0,
+          "theta": 0.43153960535865915,
+          "k": 0.3014045894503592,
+          "capacity": 0.00018840845944716298,
+          "inverse": -59.99999999992724,
+          "inverse_theta_error": 1.3711254354120683e-14
+        },
+        {
+          "layer": 6,
+          "head": -10.5,
+          "theta": 0.441888175175814,
+          "k": 1.2134503965165835,
+          "capacity": 0.00022373421064415518,
+          "inverse": -10.499999999992724,
+          "inverse_theta_error": 1.609823385706477e-15
+        },
+        {
+          "layer": 6,
+          "head": -10.0,
+          "theta": 0.4419454618672256,
+          "k": 1.25,
+          "capacity": 5.8672565155586694e-05,
+          "inverse": -10.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 6,
+          "head": -1.0,
+          "theta": 0.4419994424799514,
+          "k": 1.25,
+          "capacity": 6.131341768671168e-07,
+          "inverse": -1.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 6,
+          "head": -0.01,
+          "theta": 0.44199999492589376,
+          "k": 1.25,
+          "capacity": 5.078712891195053e-07,
+          "inverse": -0.009999990463256836,
+          "inverse_theta_error": 4.829470157119431e-15
+        },
+        {
+          "layer": 6,
+          "head": 0.0,
+          "theta": 0.442,
+          "k": 1.25,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 6,
+          "head": 1.0,
+          "theta": 0.442,
+          "k": 1.25,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 7,
+          "head": -1000.0,
+          "theta": 0.4586629042807232,
+          "k": 0.011763693347533495,
+          "capacity": 3.052549462219191e-05,
+          "inverse": -1000.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 7,
+          "head": -100.0,
+          "theta": 0.5118669458232162,
+          "k": 0.23330312494878783,
+          "capacity": 0.00012893028410698948,
+          "inverse": -100.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 7,
+          "head": -60.0,
+          "theta": 0.5173380724635103,
+          "k": 0.38458190154933103,
+          "capacity": 0.00014483900515564,
+          "inverse": -59.99999999992724,
+          "inverse_theta_error": 1.0547118733938987e-14
+        },
+        {
+          "layer": 7,
+          "head": -10.5,
+          "theta": 0.5249219500537844,
+          "k": 1.3342408097766028,
+          "capacity": 0.00015623051391056047,
+          "inverse": -10.499999999992724,
+          "inverse_theta_error": 1.1102230246251565e-15
+        },
+        {
+          "layer": 7,
+          "head": -10.0,
+          "theta": 0.5249619431664856,
+          "k": 1.37,
+          "capacity": 4.095100306585999e-05,
+          "inverse": -10.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 7,
+          "head": -1.0,
+          "theta": 0.5249996110473054,
+          "k": 1.37,
+          "capacity": 4.277527521527577e-07,
+          "inverse": -1.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 7,
+          "head": -0.01,
+          "theta": 0.5249999964600685,
+          "k": 1.37,
+          "capacity": 3.5431454668656676e-07,
+          "inverse": -0.009999990463256836,
+          "inverse_theta_error": 3.3306690738754696e-15
+        },
+        {
+          "layer": 7,
+          "head": 0.0,
+          "theta": 0.525,
+          "k": 1.37,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 7,
+          "head": 1.0,
+          "theta": 0.525,
+          "k": 1.37,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 8,
+          "head": -1000.0,
+          "theta": 0.4586629042807232,
+          "k": 0.08586637479951456,
+          "capacity": 3.052549462219191e-05,
+          "inverse": -1000.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 8,
+          "head": -100.0,
+          "theta": 0.5118669458232162,
+          "k": 1.7029425178743636,
+          "capacity": 0.00012893028410698948,
+          "inverse": -100.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 8,
+          "head": -60.0,
+          "theta": 0.5173380724635103,
+          "k": 2.807167164593657,
+          "capacity": 0.00014483900515564,
+          "inverse": -59.99999999992724,
+          "inverse_theta_error": 1.0547118733938987e-14
+        },
+        {
+          "layer": 8,
+          "head": -10.5,
+          "theta": 0.5249219500537844,
+          "k": 9.738984012967903,
+          "capacity": 0.00015623051391056047,
+          "inverse": -10.499999999992724,
+          "inverse_theta_error": 1.1102230246251565e-15
+        },
+        {
+          "layer": 8,
+          "head": -10.0,
+          "theta": 0.5249619431664856,
+          "k": 10.0,
+          "capacity": 4.095100306585999e-05,
+          "inverse": -10.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 8,
+          "head": -1.0,
+          "theta": 0.5249996110473054,
+          "k": 10.0,
+          "capacity": 4.277527521527577e-07,
+          "inverse": -1.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 8,
+          "head": -0.01,
+          "theta": 0.5249999964600685,
+          "k": 10.0,
+          "capacity": 3.5431454668656676e-07,
+          "inverse": -0.009999990463256836,
+          "inverse_theta_error": 3.3306690738754696e-15
+        },
+        {
+          "layer": 8,
+          "head": 0.0,
+          "theta": 0.525,
+          "k": 10.0,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        },
+        {
+          "layer": 8,
+          "head": 1.0,
+          "theta": 0.525,
+          "k": 10.0,
+          "capacity": 0.0,
+          "inverse": 0.0,
+          "inverse_theta_error": 0.0
+        }
+      ],
+      "paths": [
+        {
+          "layer": 1,
+          "initial_theta": 0.37093244155470373,
+          "refinements": [
+            {
+              "atol": 1e-09,
+              "state": {
+                "time": 0.1,
+                "matrix": 0.3799938763751279,
+                "macro": 0.14093856517957587,
+                "transfer": 0.009061434820424152,
+                "patches": [
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  }
+                ],
+                "revision": 1
+              },
+              "diagnostics": {
+                "evaluations": 264,
+                "rejected_substeps": 7,
+                "accepted_substeps": 15,
+                "events": [],
+                "integrated_exchange": 0.009061434820424152,
+                "matrix_increment": 0.009061434820424152,
+                "macro_increment": -0.009061434820424152
+              }
+            },
+            {
+              "atol": 1e-11,
+              "state": {
+                "time": 0.1,
+                "matrix": 0.3799938781561445,
+                "macro": 0.14093856339855926,
+                "transfer": 0.009061436601440764,
+                "patches": [
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.09359609668412867,
+                    "theoretical_theta": 0.011839073824927195
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  }
+                ],
+                "revision": 1
+              },
+              "diagnostics": {
+                "evaluations": 324,
+                "rejected_substeps": 8,
+                "accepted_substeps": 19,
+                "events": [],
+                "integrated_exchange": 0.009061436601440764,
+                "matrix_increment": 0.009061436601440764,
+                "macro_increment": -0.009061436601440764
+              }
+            }
+          ],
+          "warm_state": {
+            "time": 0.1,
+            "matrix": 0.37999387810128304,
+            "macro": 0.1409385634534207,
+            "transfer": 0.009061436546579316,
+            "patches": [
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.09359609668412867,
+                "theoretical_theta": 0.011839073824927195
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.09359609668412867,
+                "theoretical_theta": 0.011839073824927195
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.09359609668412867,
+                "theoretical_theta": 0.011839073824927195
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.09359609668412867,
+                "theoretical_theta": 0.011839073824927195
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.09359609668412867,
+                "theoretical_theta": 0.011839073824927195
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.09359609668412867,
+                "theoretical_theta": 0.011839073824927195
+              },
+              {
+                "wet": false,
+                "event": -1,
+                "age": 0.0,
+                "initial_sorptivity": 0.0,
+                "theoretical_theta": 0.0
+              },
+              {
+                "wet": false,
+                "event": -1,
+                "age": 0.0,
+                "initial_sorptivity": 0.0,
+                "theoretical_theta": 0.0
+              }
+            ],
+            "revision": 4
+          },
+          "native_exact": true,
+          "retry_exact": true
+        },
+        {
+          "layer": 3,
+          "initial_theta": 0.37930019091223244,
+          "refinements": [
+            {
+              "atol": 1e-09,
+              "state": {
+                "time": 0.1,
+                "matrix": 0.39228270965537654,
+                "macro": 0.13701748125685592,
+                "transfer": 0.0129825187431441,
+                "patches": [
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  }
+                ],
+                "revision": 1
+              },
+              "diagnostics": {
+                "evaluations": 568,
+                "rejected_substeps": 6,
+                "accepted_substeps": 18,
+                "events": [
+                  {
+                    "time": 0.09173770056350687,
+                    "kind": "WALL_DRY",
+                    "localization_stock_error": -1.8707257964933888e-14,
+                    "time_bracket": 6.901562654704207e-13
+                  }
+                ],
+                "integrated_exchange": 0.0129825187431441,
+                "matrix_increment": 0.0129825187431441,
+                "macro_increment": -0.0129825187431441
+              }
+            },
+            {
+              "atol": 1e-11,
+              "state": {
+                "time": 0.1,
+                "matrix": 0.3922827104523407,
+                "macro": 0.13701748045989176,
+                "transfer": 0.012982519540108262,
+                "patches": [
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.12974024023867395,
+                    "theoretical_theta": 0.01641098653326549
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  }
+                ],
+                "revision": 1
+              },
+              "diagnostics": {
+                "evaluations": 676,
+                "rejected_substeps": 8,
+                "accepted_substeps": 25,
+                "events": [
+                  {
+                    "time": 0.09173768697840669,
+                    "kind": "WALL_DRY",
+                    "localization_stock_error": -8.326672684688674e-15,
+                    "time_bracket": 7.875783358812782e-13
+                  }
+                ],
+                "integrated_exchange": 0.012982519540108262,
+                "matrix_increment": 0.012982519540108262,
+                "macro_increment": -0.012982519540108262
+              }
+            }
+          ],
+          "warm_state": {
+            "time": 0.1,
+            "matrix": 0.3922827104684247,
+            "macro": 0.13701748044380774,
+            "transfer": 0.012982519556192285,
+            "patches": [
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.12974024023867395,
+                "theoretical_theta": 0.01641098653326549
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.12974024023867395,
+                "theoretical_theta": 0.01641098653326549
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.12974024023867395,
+                "theoretical_theta": 0.01641098653326549
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.12974024023867395,
+                "theoretical_theta": 0.01641098653326549
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.12974024023867395,
+                "theoretical_theta": 0.01641098653326549
+              },
+              {
+                "wet": false,
+                "event": -1,
+                "age": 0.0,
+                "initial_sorptivity": 0.0,
+                "theoretical_theta": 0.0
+              },
+              {
+                "wet": false,
+                "event": -1,
+                "age": 0.0,
+                "initial_sorptivity": 0.0,
+                "theoretical_theta": 0.0
+              },
+              {
+                "wet": false,
+                "event": -1,
+                "age": 0.0,
+                "initial_sorptivity": 0.0,
+                "theoretical_theta": 0.0
+              }
+            ],
+            "revision": 4
+          },
+          "native_exact": true,
+          "retry_exact": true
+        },
+        {
+          "layer": 7,
+          "initial_theta": 0.5118669458232162,
+          "refinements": [
+            {
+              "atol": 1e-09,
+              "state": {
+                "time": 0.1,
+                "matrix": 0.525,
+                "macro": 0.13686694582321624,
+                "transfer": 0.013133054176783787,
+                "patches": [
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  }
+                ],
+                "revision": 1
+              },
+              "diagnostics": {
+                "evaluations": 868,
+                "rejected_substeps": 17,
+                "accepted_substeps": 18,
+                "events": [
+                  {
+                    "time": 0.002417164725313435,
+                    "kind": "WALL_DRY",
+                    "localization_stock_error": -4.808375919651553e-13,
+                    "time_bracket": 7.944903415713078e-13
+                  },
+                  {
+                    "time": 0.0027036377443731214,
+                    "kind": "SATURATION",
+                    "localization_stock_error": 1.1470824290427117e-12,
+                    "time_bracket": 5.928950906619601e-13
+                  }
+                ],
+                "integrated_exchange": 0.013133054176783787,
+                "matrix_increment": 0.013133054176783787,
+                "macro_increment": -0.013133054176783787
+              }
+            },
+            {
+              "atol": 1e-11,
+              "state": {
+                "time": 0.1,
+                "matrix": 0.525,
+                "macro": 0.13686694582321624,
+                "transfer": 0.013133054176783787,
+                "patches": [
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": true,
+                    "event": 0,
+                    "age": 0.1,
+                    "initial_sorptivity": 0.7984528175074722,
+                    "theoretical_theta": 0.10099718030009519
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  },
+                  {
+                    "wet": false,
+                    "event": -1,
+                    "age": 0.0,
+                    "initial_sorptivity": 0.0,
+                    "theoretical_theta": 0.0
+                  }
+                ],
+                "revision": 1
+              },
+              "diagnostics": {
+                "evaluations": 980,
+                "rejected_substeps": 17,
+                "accepted_substeps": 28,
+                "events": [
+                  {
+                    "time": 0.002417164019500654,
+                    "kind": "WALL_DRY",
+                    "localization_stock_error": 1.1457501614131615e-12,
+                    "time_bracket": 8.248358593365701e-13
+                  },
+                  {
+                    "time": 0.0027036370178129487,
+                    "kind": "SATURATION",
+                    "localization_stock_error": 4.076738946423575e-13,
+                    "time_bracket": 5.254442714264229e-13
+                  }
+                ],
+                "integrated_exchange": 0.013133054176783787,
+                "matrix_increment": 0.013133054176783787,
+                "macro_increment": -0.013133054176783787
+              }
+            }
+          ],
+          "warm_state": {
+            "time": 0.1,
+            "matrix": 0.525,
+            "macro": 0.13686694582321624,
+            "transfer": 0.013133054176783787,
+            "patches": [
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.7984528175074722,
+                "theoretical_theta": 0.10099718030009519
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.7984528175074722,
+                "theoretical_theta": 0.10099718030009519
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.7984528175074722,
+                "theoretical_theta": 0.10099718030009519
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.7984528175074722,
+                "theoretical_theta": 0.10099718030009519
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1,
+                "initial_sorptivity": 0.7984528175074722,
+                "theoretical_theta": 0.10099718030009519
+              },
+              {
+                "wet": false,
+                "event": -1,
+                "age": 0.0,
+                "initial_sorptivity": 0.0,
+                "theoretical_theta": 0.0
+              },
+              {
+                "wet": false,
+                "event": -1,
+                "age": 0.0,
+                "initial_sorptivity": 0.0,
+                "theoretical_theta": 0.0
+              },
+              {
+                "wet": false,
+                "event": -1,
+                "age": 0.0,
+                "initial_sorptivity": 0.0,
+                "theoretical_theta": 0.0
+              }
+            ],
+            "revision": 4
+          },
+          "native_exact": true,
+          "retry_exact": true
+        }
+      ],
+      "seconds": 0.8507052999921143
+    }
+  ],
+  "sorption_cap": 1000.0,
+  "production_changes": false
+}

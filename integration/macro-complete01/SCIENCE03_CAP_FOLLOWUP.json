@@ -1,0 +1,26 @@
+{
+  "status": "SPATIALLY_LOCAL_PEAK_CAP_DISCRIMINATED_AND_ORIGINAL_SOIL_COMPOSITION_QUALIFIED",
+  "source_checkpoint": "4d6f8515fe2059c35a87605584eb5bae6dd749cd",
+  "original_source_control": "SCIENCE03_CAP_PARTITION_QUALIFICATION.json",
+  "composition": "SCIENCE03_CAPPED_SOIL_PATH_QUALIFICATION.json",
+  "findings": [
+    "18 original ABSORPTION controls exact O0/O2. Same material contact as one partial cell vs a resolved wet subcell gives different peak-limited transfer.",
+    "Exact full-time-limit difference f*(1-f)*a^2/(4cap). For f=1/4,a=.12,cap=1000 this is27/40000000cm, independent of solver choice.",
+    "Local peak cap1000 composed with actual original soil laws, nonlinear history and hydraulically receding wall: all three trajectories, true work refusal/smaller retry and own native restart are exact O0/O2. Eight soil rows verified against pristine original input bytes."
+  ],
+  "decision": "Route B justified for the isolated spatially extensive finite-peak limit; full production formulation remains route C pending remaining process/topology composition.",
+  "mathematical_scope": "Exact alpha0 cap-partition limit; native original source witnesses. Variable-alpha real-soil closed process evidence is a separate numerical composition, not a proof of full original operator equivalence.",
+  "production_changes": false,
+  "original_model_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "full_macro_goal_achieved": false,
+  "canonical_admission": false,
+  "runtime_limit_seconds": 20,
+  "prior_evidence": "SCIENCE03_COUPLED_PATH_EVIDENCE.zip",
+  "new_evidence": "SCIENCE03_CAP_FOLLOWUP_EVIDENCE.zip",
+  "next_required_work": [
+    "Define and qualify rising hydraulic contact with active internal inflow and saturated bidirectional exchange in a bounded shared-stock/history process; use an independently closed water ledger and avoid prescribing the event time.",
+    "Qualify independently perched/attached topology and dynamic geometry; identify all active original physical options before choosing the full successor operator.",
+    "Compose the scientifically selected operator into existing SWAP architecture, reconcile canonical, preserve coupled same-state/mass/native guards, then qualify original day65/66 and owning full applications."
+  ]
+}
