@@ -1,5 +1,5 @@
 """Independent immutable byte views; no restored producer paths or model execution."""
-from decimal import localcontext
+from decimal import Decimal,localcontext
 import hashlib,io,json,zipfile
 from root_mass_reference28_science import audit as ubuntu_audit
 from root_mass_reference28_windows_science import audit as windows_audit
@@ -29,6 +29,15 @@ def archive(proof,stem):
     for name,item in record['members'].items():
         raw=z.read(name);assert len(raw)==item['bytes'] and SHA(raw)==item['sha256']
     return z
+
+
+def report_value(value):
+    """Keep exact decimal spellings at the public JSON reporting boundary."""
+    if isinstance(value,Decimal):return str(value)
+    if isinstance(value,dict):return {key:report_value(item) for key,item in value.items()}
+    if isinstance(value,list):return [report_value(item) for item in value]
+    if value is None or isinstance(value,(str,int,float,bool)):return value
+    raise TypeError('Unsupported public report value: '+type(value).__name__)
 
 
 def observe(proof,original_research):
@@ -74,10 +83,10 @@ def observe(proof,original_research):
             before,after=units['profiles']['original-'+opt],units['profiles']['corrected-reference-'+opt]
             assert [len(x['failed_units_oracle_nodes']) for x in before]==[0,40,80]
             assert all(not x['failed_units_oracle_nodes'] for x in after)
-        return dict(status='INDEPENDENT_CURRENT_ROOT_REFERENCE_WHOLE_RAW_SOURCE_NATIVE_LEDGER_ORACLE_AND_OFFICIAL_CI_CUSTODY_PASS',
+        return report_value(dict(status='INDEPENDENT_CURRENT_ROOT_REFERENCE_WHOLE_RAW_SOURCE_NATIVE_LEDGER_ORACLE_AND_OFFICIAL_CI_CUSTODY_PASS',
             Windows=current,Ubuntu_O0=o0,Ubuntu_O2=o2,Ubuntu_original_O0_O2_full_journals_exact=True,
             original_unit_defect_and_corrected_reference_separate=True,original_failed_preflight_and_reader_roles_retained=True,
             actual_primary_Ubuntu_days=2400,actual_Ubuntu_cold_days=12,actual_public_trial_days=24,
             earlier_corrected_Windows_400day_trajectories_inherited=6,compiler_executions=0,model_executions=0,
-            whole_functional='PARTIAL_DENOMINATOR_UNKNOWN',whole_science='NOT_QUALIFIED',canonical_admission=False)
+            whole_functional='PARTIAL_DENOMINATOR_UNKNOWN',whole_science='NOT_QUALIFIED',canonical_admission=False))
     finally:windows.close();custody.close()
