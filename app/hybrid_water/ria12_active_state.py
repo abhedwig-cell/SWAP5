@@ -159,3 +159,5 @@ def validate(bundle,reference,project):
         raise ValueError('Foreign actual active RIA native provider')
     if not item['implicit'] and (bundle/'MOD_MvG_functions.f90').read_bytes()!=source((original/'MOD_MvG_functions.f90').read_bytes(),'MOD_MvG_functions.f90'):
         raise ValueError('Foreign actual explicit active RIA conductivity source')
+
+# NEVER MERGE actual source identity negative
