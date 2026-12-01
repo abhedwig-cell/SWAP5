@@ -100,6 +100,7 @@ def source():
     actual=git('show','HEAD:'+route);prior=git('show',PARENT+':'+route)
     new=b' import optional_selector33_verify as closed_owner\n';old=b' import root_mass_reference28_verify as closed_owner\n'
     assert actual.count(new)==4 and actual.replace(new,old)==prior
+    assert not git('diff','--name-only',PARENT,'HEAD','--','src','tests/publication','docs/publication','docs/publications','docs/verification','docs/performance/evidence','tools/vq','tests/fsi/fsi04_real_headcalc_stubs.f90'),'Changed prior publication dependency'
     physical=inverse();status=json.loads((R/(PREFIX+'STATUS.json')).read_bytes())
     assert status['functional_completeness']=='PARTIAL' and status['scientific_equivalence']=='NOT_QUALIFIED'
     assert status['release_readiness']=='RC3_QUALIFIED_FIXED_NAMED_PROFILES_ONLY'
