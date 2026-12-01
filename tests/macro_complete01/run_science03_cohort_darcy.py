@@ -22,7 +22,7 @@ def run():
         max_error=max(max_error,abs(state.level-exact_level))
     assert max_error<2e-13
     model=Model(darcy=.01);rows=[];warm=None
-    for n in (16,32,64,128,256):
+    for n in (16,32,64,128,256,512,1024):
         state=State()
         for j in range(n):state,info=model.advance(state,(j+1)/n)
         (RAW/('cohort-darcy-n'+str(n)+'.bin')).write_bytes(model.native(state))
