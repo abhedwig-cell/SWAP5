@@ -15,6 +15,7 @@ from closed_default_calendar_source_custody import tree,actual_eol_inventory
 from explicit_bottom9_analytical_inherited_custody import tracked_working_files,materialized
 from ci_checkout_scope07_inherited_custody import original_git_payload
 from implicit_ria12_source_text import attributes as source_attributes,indexed_text
+from ria12_active_mean_limits_working_files import observe as working_metadata
 SEALED='386a423f3003b9969936eeafb451ad7bb0a0b464'
 PREFIX='integration/f-ci/nomacro-complete01/'
 SELF='tests/nomacro_drainage/ria12_active_mean_limits_verify.py'
@@ -32,10 +33,11 @@ def source():
     assert re.fullmatch('[0-9a-f]{40}',SEALED),'Final real current source tree has not been sealed'
     current,frozen=tree('HEAD'),tree(SEALED);assert current.keys()==frozen.keys()
     tracked=tracked_working_files();metadata={PREFIX+'STATUS.json',PREFIX+'GAP_MATRIX.json'};pending=[];observed=0
+    present,actual_metadata=working_metadata(R,tracked)
     for path,(mode,kind,digest) in current.items():
         assert mode!='120000' and kind=='blob' and tracked[path][1:]==(mode,digest)
         if path not in metadata|{SELF}:assert current[path]==frozen[path],'Changed actual frozen dependency: '+path
-        if not materialized(path,tracked):continue
+        if not present[path]:continue
         raw=(R/path).read_bytes()
         if hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()!=digest:pending.append((path,digest,SHA(raw)))
         observed+=1
@@ -61,7 +63,7 @@ def source():
     assert status['coadmission']['exact_cold_windows']==5160 and status['coadmission']['native_calendar_samples']==7122
     assert status['hydraulic_remainder24']['RC3_changed'] is False
     assert git('rev-parse','HEAD')==head and tracked_working_files()==tracked
-    return dict(actual_head=head.decode().strip(),source_anchor=SEALED,materialized_files_checked=observed,actual_eol_batch_commands=commands,actual_git_attribute_commands=attribute_commands,plain_text_identity='Entire canonical text spelling equals actual indexed Git blob; raw observed bytes and actual attributes retained separately',physical_source_inverse=physical,whole_previous_registration_body_inverse=True,source_or_HEAD_projected=False)
+    return dict(actual_head=head.decode().strip(),source_anchor=SEALED,materialized_files_checked=observed,actual_working_metadata=actual_metadata,actual_eol_batch_commands=commands,actual_git_attribute_commands=attribute_commands,plain_text_identity='Entire canonical text spelling equals actual indexed Git blob; raw observed bytes and actual attributes retained separately',physical_source_inverse=physical,whole_previous_registration_body_inverse=True,source_or_HEAD_projected=False)
 
 
 def custody():
