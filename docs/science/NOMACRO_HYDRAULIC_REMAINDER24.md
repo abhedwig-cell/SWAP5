@@ -49,6 +49,37 @@ unaffected owners, selected water/heat/Snow native/cold/rollback/transaction
 compositions, strict budgets and actual admission. A full input cross product is
 not selected merely because the source accepts additional valid mean values.
 
+## First committed component and source results
+
+Actual source `4a6cd2e703fda48a4bbfe514f88077f35c1327fd` passes both
+optimizations:48 original positive operator rows remain exact, five dry value
+and composite derivative cases pass, and the undefined bare geometric tangent
+still refuses. This is component qualification, with zero field model days.
+
+Actual `ef65bcdab61c7d3fe86d7887c0a99338e5089eef` emits all64 unchanged
+default closures and120 original active donor programs. Every default complete
+source/flags/SDK closure equals its accepted original bytes. All60 mean2 donor
+program emissions equal the accepted M23 programs; all60 mean6 emissions differ
+only by the two intended complete source inverses. All281 original SDK object,
+module and library manifest entries remain exact. The donor generator outside
+the new dispatch, including its kernel generator and compile/link body, has an
+exact whole-file inverse. No old BUILD is relabelled as a new execution.
+
+The next targeted cohort contains30 affected existing mean6 input cases and24
+new representative mean1/3/4/5 cases per platform/optimization. It separates
+requalification of existing contexts from new contexts. The other120 existing
+mean2 physical contexts are inherited on the measured unchanged source surface.
+The earlier proposed156-case full cross product is not selected. Before portable
+execution, genuine Windows O0/O2 feedback must pass NoHeat CDE and implicit
+Snow/CDE event-closure cases with complete cold/native/transaction checks.
+
+The original mean operator oracle is rebuilt from the actual platform SDK and
+the exact original internal dkmean body. Windows floating-point output is not
+used as a Linux value or ABI oracle. Original RIA component/provider and reader
+evidence can be reused only after checking their exact unchanged dependencies
+and the current compiler/library bytes. Required scientific roles, source and
+BUILD identities remain separate from later packaging observations.
+
 ## Original external coefficient tables
 
 The earlier source discriminator is now executed against the complete original

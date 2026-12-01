@@ -4354,7 +4354,7 @@
     "merge_receipt": "RIA12_ACTIVE_CONSTITUTIVE23_MERGE_RECEIPT_V1.json"
   },
   "hydraulic_remainder24": {
-    "status": "IMPLEMENTATION_PROPOSED_COMMITTED_COMPONENT_AND_NATIVE_QUALIFICATION_PENDING",
+    "status": "FIRST_CURRENT_COMPONENT_AND_184_EMISSIONS_PASS_TARGETED_PLATFORM_ORACLE_NATIVE_FEEDBACK_PENDING",
     "actual_admitted_parent": "49ce65ebbba6791eb1a9790295ea7ae28d507e4a",
     "original_zero_K_failures_per_optimization": 5,
     "original_positive_controls_per_optimization": 48,
@@ -4365,6 +4365,43 @@
     "coefficient_frontend_activated": false,
     "model_periods_repeated": 0,
     "large_cross_product_selected": false,
-    "next": "Persist source, compile real corrected operator closure O0/O2 and verify exact normal outputs/zero limits; decide targeted composition and unchanged evidence inheritance from actual dependencies."
+    "next": "Persist source, compile real corrected operator closure O0/O2 and verify exact normal outputs/zero limits; decide targeted composition and unchanged evidence inheritance from actual dependencies.",
+    "actual_first_implementation_source": "462e597d14bf9038a1a983f1354640b2c27522de",
+    "actual_component_producer": "4a6cd2e703fda48a4bbfe514f88077f35c1327fd",
+    "components": {
+      "O0": {
+        "actual_source": "4a6cd2e703fda48a4bbfe514f88077f35c1327fd",
+        "raw_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\hydraulic24-active-mean-limits-O0-v1\\RESULT.json",
+        "raw_result_sha256": "6696f486d708e4b38d785216687f581a99ec7d5f0db5ce42144fe6eeaef50542",
+        "positive_original_rows_exact": 48,
+        "dry_limits_pass": 5,
+        "undefined_bare_geometric_tangent_refused": 1,
+        "actual_executable_sha256": "248b4f0311c352ebfbbd7fd8d431102e708d4d8e0f98c094ef5931b83de324de"
+      },
+      "O2": {
+        "actual_source": "4a6cd2e703fda48a4bbfe514f88077f35c1327fd",
+        "raw_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\hydraulic24-active-mean-limits-O2-v1\\RESULT.json",
+        "raw_result_sha256": "222600265ab44e127bcfeadbd6b75b0d3c994d46b00065562800ebfe84b2c06f",
+        "positive_original_rows_exact": 48,
+        "dry_limits_pass": 5,
+        "undefined_bare_geometric_tangent_refused": 1,
+        "actual_executable_sha256": "2207a8e6450e6c16c2ad067854731e00f09086e1f6a9a0c0c3133c3d74887b18"
+      }
+    },
+    "source_producer": "ef65bcdab61c7d3fe86d7887c0a99338e5089eef",
+    "component_and_source_raw": "HYDRAULIC24_COMPONENT_AND_SOURCE_RAW_V1.json",
+    "source_bridge": "HYDRAULIC24_ACTIVE_SOURCE_BRIDGE_V1.json",
+    "zero_K_head_derivative_witness": "HYDRAULIC24_ORIGINAL_ZERO_K_HEAD_DERIVATIVE_WITNESS_V1.json",
+    "default_source_closures_exact": 64,
+    "active_source_emissions": 120,
+    "original_SDK_manifest_entries_exact": 281,
+    "unchanged_existing_mean2_physical_contexts_not_selected_for_replay": 120,
+    "affected_existing_mean6_input_cases": 30,
+    "new_representative_input_cases": 24,
+    "actual_new_field_model_days": 0,
+    "first_feedback_cases": [
+      "noheat-cde-d1-b5-mean6-i1-h0-v1",
+      "thermal-cde-snow1-mean6-i1-h1-v1"
+    ]
   }
 }
