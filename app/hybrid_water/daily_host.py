@@ -311,7 +311,7 @@ def build(reference, output, trace_richards=False, checkpoint_day=None, budget_r
         render_checkpoint(donor_build, output, checkpoint_day, RESTART_WINDOWS.get(checkpoint_day, 2),
                           runtime=runtime_checkpoint, nonmacro=not project.macro, solute_state=project.solute, age_state=project.age,
                           hydraulic_history=bool(project.input_directory and selector('SWHYST')>0) or vapor_history,
-                          thermal_history=bool(project.input_directory and selector('SWSNOW')>0) or vapor_history,
+                          thermal_history=bool(project.input_directory and selector('SWSNOW')>0 and selector('SWCALT')!=1) or vapor_history,
                           management_state=management_state,
                           plant_et_state=bool(project.input_directory and selector('SWCFBS')==1),
                           micro_lookup_state=micro_state,

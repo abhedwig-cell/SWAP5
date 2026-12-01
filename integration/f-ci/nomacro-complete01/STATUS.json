@@ -1,9 +1,9 @@
 {
   "work_unit": "SWAP5-NOMACRO-COMPLETE01",
   "baseline": "b6dc588ef283fc141cb2d6b942c29912ba6bde96",
-  "canonical": "49ce65ebbba6791eb1a9790295ea7ae28d507e4a",
-  "branch": "codex/nomacro-hydraulic-remainder24",
-  "last_commit": "ae75375b1880a816746c7fa06f1a52c5d0ed51e1",
+  "canonical": "0805908fc55c5c74951053a4803a6e6134311523",
+  "branch": "codex/nomacro-temperature-composition25",
+  "last_commit": "bb3982a16f725bdafef4a99db157e55794176f64",
   "status": "PARTIAL",
   "functional_completeness": "PARTIAL",
   "scientific_equivalence": "NOT_QUALIFIED",
@@ -357,8 +357,8 @@
     "Actual085canonical preservationCI jobs136630795180/136630794710 fail beforemodel at stale verify_dataqual12_current source succession assertion; rawlogsretained in analyticalCDEarchive. Unresolved evidence/source succession, no claim of allcanonicalpushCIgreen."
   ],
   "running_ci": [],
-  "next_code_change": "Finish selected54-case Windows/Ubuntu O0/O2 changed-source and representative cohort; keep original roles, qualify current PUBLIC and actual canonical postimage, then continue remaining original reader/input functionality.",
-  "recovery_point": "docs/science/NOMACRO_RIA12_ACTIVE_CONSTITUTIVE23.md",
+  "next_code_change": "Reconcile any real original temperature/native/rollback dependency exposed by the selected component and feedback.",
+  "recovery_point": "docs/science/NOMACRO_RIA12_TEMPERATURE_ROUTES25.md",
   "external_blocker": null,
   "test_selection": {
     "candidate": "d4c56d0390d99654fdf68570048916b60faf3901",
@@ -715,7 +715,7 @@
       }
     }
   },
-  "pr": 1792,
+  "pr": null,
   "qualified_source": "120d329b0b65ebbb0daa5d5a9ad5088400f8ddae",
   "qualified_ubuntu_carrier": "8110b4e8bdb6ff1fc9d05e0414c0fecf7b93869e",
   "canonical_pulse_baseline": "fd162a1ea22c41e798a431f39957aaff9c173e46",
@@ -727,7 +727,7 @@
   "qualified_scheduled_chemical_runtime": "6c5b084d93724be546daf387f8bd1d0a31add3c9",
   "qualified_scheduled_chemical_ubuntu_carrier": "70293c7e7807d02c08643617e63b49e054044221",
   "scheduled_chemical_sealed_proof": "a5ee02d766a6c5434eeb613d95bc003e9a301ef7",
-  "next_action": "Finish selected54-case Windows/Ubuntu O0/O2 changed-source and representative cohort; keep original roles, qualify current PUBLIC and actual canonical postimage, then continue remaining original reader/input functionality.",
+  "next_action": "Persist source, execute independent real original/current analytical component O0/O2, then original2-day production feedback before selecting the coherent35-day cohort.",
   "qualified_aquifer_runtime": "931f4c033361bfb5139e706d92641aeafc9292df",
   "qualified_aquifer_ubuntu_carrier": "fbe3347a484ca78cb4ce46c217b4977cc4485545",
   "aquifer_sealed_proof": "680df6a5cea1b66b3b79d36d1f9230db0f33ed61",
@@ -739,8 +739,8 @@
   "qualified_age_fixed_runtime": "67ef706a42dd894a9b67cf0e86ad90ce48ac1de6",
   "qualified_age_fixed_ubuntu": "58468f98452d55e556f0aa6420e074714154ba7e",
   "age_fixed_sealed_proof": "56ae017e413503891d6c1a9709d1c882f2a14edb",
-  "active_branch": "codex/nomacro-ria12-active-constitutive23",
-  "canonical_baseline": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+  "active_branch": "codex/nomacro-temperature-composition25",
+  "canonical_baseline": "0805908fc55c5c74951053a4803a6e6134311523",
   "calendar_results": {
     "source": "7943551d0",
     "pilot": "O0/O2 ten-day and1096days/seven exact native windows PASS",
@@ -33856,7 +33856,7 @@
     "current_unselected_dense_compiled_postimages": 4,
     "current_bottom5_generated_compiled_postimages": 16,
     "current_bottom5_object_comparisons": 432,
-    "previous_canonical": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+    "previous_canonical": "0805908fc55c5c74951053a4803a6e6134311523",
     "new_frost_implicit_plate_contexts": 32,
     "new_frost_implicit_plate_current_postimages": 16,
     "new_frost_implicit_plate_object_comparisons": 468,
@@ -34476,7 +34476,7 @@
     "CDE_calendar_pure_qbot_seam": "EV/EXPLICIT_BOTTOM9_CDE_CLOCK_PRESCRIBED_QBOT_PROPOSAL_V3.json",
     "actual_canonical_legacy_SOURCE_failures": "EXPLICIT_BOTTOM9_CANONICAL4D_LEGACY_SOURCE_FAILURES_V1.json: WOF43A45199685882 andFSI3545199685998 failedsameoldD12 beforeoracles; fulloriginalHTTPrawlogsretained, no waiver"
   },
-  "current_canonical_verified": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+  "current_canonical_verified": "0805908fc55c5c74951053a4803a6e6134311523",
   "explicit_bottom9_cde_calendar_recovery_v1": {
     "status": "FINAL67_CI45_TERMINAL_ALL16SUCCESS_FOUR_REAL_NEGATIVES_PASS_LOCAL_PUBLICATION_FALSE_PASS_PUBLIC216_RUNNING",
     "actual_first_producer": "3e0f10165ed67422ecfa7a0245d2c2b45a0af793",
@@ -35047,7 +35047,7 @@
     "old_checkpoint_bindings_rewritten": false,
     "global_functional_family_counts": "UNKNOWN"
   },
-  "last_fully_public_verified_canonical": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+  "last_fully_public_verified_canonical": "0805908fc55c5c74951053a4803a6e6134311523",
   "canonical2500_public_refusal": {
     "status": "PATCH_CRLF_TEXT_READER_REFUSAL_NOT_SCIENTIFIC_FAILURE",
     "PR": 1791,
@@ -36362,7 +36362,7 @@
     "PR": 1801,
     "ci_materialization": "Same original8 consumers, one exact added archive pattern each. MC-SOL original workflows have no dispatch and are now triggered by their actual workflow changes. No model source changed."
   },
-  "active_functional_batch": "Original RIA12 active HeatOn/VaporCond constitutive derivative and native/cache state composition",
+  "active_functional_batch": "Original RIA constant and analytical temperature water/CDE/Snow composition",
   "frost_calendar_state02_recovery": {
     "PR": 1801,
     "actual_merge": "1c3b8725548c836c9a73570c2579dd6cdc683217",
@@ -38621,7 +38621,7 @@
     "audit": "ORIGINAL_SOURCE_STATE23_COEFFICIENT_TABLE_SOURCE_AUDIT_V1.json",
     "historical_input_found": false
   },
-  "coadmission_role": "PROPOSED_CURRENT_BOUNDED_1740_REQUIRES_CURRENT_PUBLIC_PUBLICATION_NEGATIVES_PR_AND_ACTUAL_CANONICAL_ADMISSION",
+  "coadmission_role": "ACTUAL_CANONICAL_BOUNDED_1740_VERIFIED_BY_HYDRAULIC24_MERGE_RECEIPT_V1",
   "historical_overlap_note": "PR1735 SaltFarm Newton work is open/unmerged on its own branch; not imported or modified by this historical migration batch.",
   "ria12_active_constitutive23": {
     "status": "ACTUAL_CANONICAL1644_ADMITTED_PR1821_COMPLETE_POSTIMAGE_AND_ORIGINAL_CI_CUSTODY_PASS",
@@ -38968,7 +38968,7 @@
     "coefficient_historical_input_found": false,
     "Szymkiewicz_table_invented": false,
     "tillage_original_management_case_found": false,
-    "canonical_admission": false,
+    "canonical_admission": true,
     "RC3_changed": false,
     "next_step": "Install the real current source/raw owner and its four registered routes. Seal the entire actual current tree; qualify clean actual PUBLIC and ordinary Python PUBLICATION, real committed SOURCE/RAW/INHERITED/PUBLICATION negatives, required PR checks and the actual signed canonical merge postimage plus owning push gates. Then continue original valid-reader inventory and the next supported NOMACRO block; missing historical coefficient/Szymkiewicz/tillage data remain explicitly unresolved.",
     "whole_historical_counts": "UNKNOWN",
@@ -38994,6 +38994,44 @@
     "preliminary_actual_PUBLIC_seconds": 244.38679450005293,
     "preliminary_actual_ordinary_PUBLICATION_seconds": 85.99884589994326,
     "strict_documentation_build_pass": true,
-    "negative_guard_whole_body_equal_except_literal_source_anchor": true
-  }
+    "negative_guard_whole_body_equal_except_literal_source_anchor": true,
+    "actual_admission_receipt": "HYDRAULIC24_MERGE_RECEIPT_V1.json",
+    "actual_verified_canonical": "0805908fc55c5c74951053a4803a6e6134311523"
+  },
+  "last_integrated_pr": 1822,
+  "temperature_routes25": {
+    "status": "IMPLEMENTED_PERSISTENCE_PENDING_NOT_TESTED_OR_ADMITTED",
+    "parent_canonical": "0805908fc55c5c74951053a4803a6e6134311523",
+    "parent_admission_source": "bb3982a16f725bdafef4a99db157e55794176f64",
+    "scope": "Only original NOMACRO RIA constant and analytical temperature compositions; no macropore development",
+    "physical_source_edits": "HYDRAULIC25_PHYSICAL_SOURCE_EDITS_V1.json",
+    "original_authority": "Original swap.f90: SWHEA0 sets TSOIL to original KVapor DefaultTemperature12 C; temperature.f90 SoilTemperature dispatches SWCALT1 analytical. Original readswap prohibits Snow without SWHEA, not Snow with analytical temperature. Original physical oxygen-stress reader still requires numerical temperature.",
+    "implementation": "Add literal supported temperature selectors to active RIA input/native guards; keep the original temperature equations and fixed DefaultTemperature; carry numerical thermal history only when numerical heat is actually used. Existing native header already binds SWHEA/SWCALT and all immutable RIA inputs.",
+    "next_selected_tests": [
+      {
+        "command": "python -B tests/nomacro_drainage/ria12_temperature_routes_component.py --reference-work <registered-original-SDK> --input <exact-existing-input> --build-root <allocated-O0-or-O2> --output <protected-raw-evidence> --optimization O0|O2",
+        "role": "Actual original reader/SoilTemperature against current production analytical provider;30 bit-exact field rows, original reader reinitialization, invalid-day refusals",
+        "expected_seconds_per_optimization": 30,
+        "compiler_execution": true,
+        "model_period_execution": false
+      }
+    ],
+    "broader_execution": "Not selected until independent component and real2-day constant/analytical water/CDE/Snow feedback pass. Subsequent coherent original35 cohort spans flags, implicit/explicit, means2/6 and water/CDE/Snow; unchanged numeric periods inherited only after exact source/native dependency proof.",
+    "new_contexts_admitted": 0,
+    "canonical_admission": false,
+    "functional_completeness": "PARTIAL",
+    "scientific_equivalence": "NOT_QUALIFIED",
+    "global_family_and_gap_counts": "UNKNOWN",
+    "fixed_RC3_changed": false,
+    "missing_original_coefficient_mean7_tillage_inputs_not_invented": true
+  },
+  "test_selection_temperature_routes25_v1": [
+    {
+      "command": "python -B tests/nomacro_drainage/ria12_temperature_routes_component.py --reference-work <registered-original-SDK> --input <exact-existing-input> --build-root <allocated-O0-or-O2> --output <protected-raw-evidence> --optimization O0|O2",
+      "role": "Actual original reader/SoilTemperature against current production analytical provider;30 bit-exact field rows, original reader reinitialization, invalid-day refusals",
+      "expected_seconds_per_optimization": 30,
+      "compiler_execution": true,
+      "model_period_execution": false
+    }
+  ]
 }
