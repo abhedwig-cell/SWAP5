@@ -1034,6 +1034,7 @@ end module plant_interface""")
                     *([str(output/'implicit_pond_availability.o')] if 'implicit_pond_availability' in patched else []),
                     *([str(output / "terminal_water_receipt.o")] if project.time_step_policy==EVENT_CLOSURE_TIME_POLICY else []),
                     *([str(output/'hybrid_weather_terminal_receipt.o')] if 'hybrid_weather_terminal_receipt' in patched else []),
+                    *([str(output/'hybrid_ria12_aquifer_terminal_water.o')] if 'hybrid_ria12_aquifer_terminal_water' in patched else []),
                     *([str(output/'hybrid_weather_root_state.o')] if 'hybrid_weather_root_state' in patched else []),
                     *([str(output/'hybrid_extended_drainage_state.o')] if 'hybrid_extended_drainage_state' in patched else []),
                     *([str(output/'hybrid_extended_drain_terminal.o')] if 'hybrid_extended_drain_terminal' in patched else []),
