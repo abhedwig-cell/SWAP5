@@ -56,9 +56,10 @@ def main():
                 else:
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_bytes(body if relative.as_posix() == 'swap.swp' else path.read_bytes())
-            # Named original decks use their admitted compatibility output;
-            # the accepted hourly deck explicitly owns original-output state.
-            original_output = label == 'original-hourly'
+            # These accepted named/hourly fixtures all use compatibility output.
+            # Their physical SWCSV cards are retained byte-for-byte; choosing a
+            # different original-output pilot would add an unrelated domain.
+            original_output = False
             project = frontend.load(inputs, original_output=original_output)
             build = root / 'source'; build.mkdir()
             def no_compiler(command, *args, **kwargs):
