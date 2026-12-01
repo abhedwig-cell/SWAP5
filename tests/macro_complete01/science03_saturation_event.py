@@ -7,6 +7,7 @@ import math
 from science03_contact_memory import Parameters,encoded
 from science03_rising_cohorts import Model as WallModel,Cohort,State as WallState
 from science03_coupled_path import Policy,WorkLimit
+from science03_native_head_step import Model as NativeHeadModel,State as NativeHeadState
 
 
 @dataclass(frozen=True)
@@ -18,11 +19,12 @@ class State:
     phase:str
     cohorts:tuple[Cohort,...]
     revision:int=0
+    native_head:float | None=None
 
 
 class Model:
     def __init__(self,p=Parameters(smax=.03),area=.2,inflow=.05,initial_matrix=.35,
-                 retention_slope=.1,lateral=.04,vertical=.1,boundary_head=.5):
+                 retention_slope=.1,lateral=.04,vertical=.1,boundary_head=.5,soil=None):
         scalars=(area,inflow,initial_matrix,retention_slope,lateral,vertical,boundary_head)
         if not all(math.isfinite(x) for x in (*asdict(p).values(),*scalars)):
             raise ValueError('Nonfinite event parameters')
@@ -34,17 +36,26 @@ class Model:
         self.retention_slope,self.lateral,self.vertical,self.boundary_head=retention_slope,lateral,vertical,boundary_head
         self.saturated_stock=p.depth*p.theta_s
         self.wall=WallModel(p,area,max(inflow,1e-30),initial_matrix,lateral,retention_slope,True)
+        self.soil=soil
+        self.saturated_lateral=lateral if soil is None else lateral*soil.evaluate(0.)[1]
+        if soil is not None:
+            if p.theta_s!=soil.theta_s or p.theta_r!=soil.theta_r:raise ValueError('Saturation native soil identity')
+            initial_head=soil.from_theta(initial_matrix/p.depth)[0]
+            self.native_owner=NativeHeadModel(soil,initial_head,0.,area,inflow,vertical,boundary_head,lateral,p.depth,p)
 
     def identity(self):
-        return dict(parameters=asdict(self.p),area=self.area,inflow=self.inflow,initial_matrix=self.initial_matrix,
+        return json.loads(encoded(dict(parameters=asdict(self.p),area=self.area,inflow=self.inflow,initial_matrix=self.initial_matrix,
                     retention_slope=self.retention_slope,lateral=self.lateral,
-                    vertical=self.vertical,boundary_head=self.boundary_head)
+                    vertical=self.vertical,boundary_head=self.boundary_head,
+                    soil=None if self.soil is None else self.native_owner.identity())))
 
-    def initial(self):return State(0.,self.initial_matrix,0.,0.,'UNSATURATED',())
+    def initial(self):return State(0.,self.initial_matrix,0.,0.,'UNSATURATED',(),0,
+                                   None if self.soil is None else self.native_owner.old_head)
 
     def pressure(self,state):
-        if state.phase=='UNSATURATED':return (state.matrix/self.p.depth-self.p.theta_s)/self.retention_slope
-        v,k,h=self.vertical,self.lateral,self.boundary_head
+        if state.phase=='UNSATURATED':
+            return (state.matrix/self.p.depth-self.p.theta_s)/self.retention_slope if self.soil is None else state.native_head
+        v,k,h=self.vertical,self.saturated_lateral,self.boundary_head
         return (v*h+k*state.level**2/2)/(v+k*state.level)
 
     def validate(self,state):
@@ -56,6 +67,12 @@ class Model:
             raise ValueError('Event matrix stock')
         if state.phase not in ('UNSATURATED','SATURATED') or ((state.phase=='SATURATED')!=(state.matrix==self.saturated_stock)):
             raise ValueError('Event phase/stock')
+        if self.soil is not None and state.phase=='UNSATURATED':
+            if state.native_head is None or not(math.isfinite(state.native_head) and state.native_head<0):
+                raise ValueError('Event native unsaturated head')
+            if abs(self.soil.evaluate(state.native_head)[0]*self.p.depth-state.matrix)>2e-14:
+                raise ValueError('Event native retention/stock')
+        elif state.native_head is not None:raise ValueError('Unexpected event native head')
         if abs(state.matrix+self.area*state.level-self.initial_matrix-self.inflow*state.time-state.boundary)>2e-14:
             raise ValueError('Event external water ledger')
         last=level=0.
@@ -107,10 +124,12 @@ class Model:
             tick();history=self.history(base,stop,level,theta);height=amount=0.
             for c in history:
                 tick();height+=c.speed*(c.end-c.begin)
-                amount+=c.speed*self.wall.age_integral(c,stop,theta,level,height,left_limit=(theta==self.p.theta_s))
+                amount+=c.speed*self.wall.age_integral(c,stop,theta,level,height,left_limit=(theta==self.p.theta_s),
+                    head_override=0. if self.soil is not None else None,
+                    darcy_override=self.saturated_lateral if self.soil is not None else None)
             return amount,history
-        def accept(base,stop,matrix,level,boundary,phase,history,head,j):
-            candidate=State(stop,matrix,level,boundary,phase,history,base.revision)
+        def accept(base,stop,matrix,level,boundary,phase,history,head,j,native_head=None):
+            candidate=State(stop,matrix,level,boundary,phase,history,base.revision,native_head)
             self.validate(candidate)
             dt=stop-base.time;v=self.vertical*(self.boundary_head-head)
             rm=matrix-base.matrix-dt*(v+j)
@@ -120,7 +139,7 @@ class Model:
                                  integrated_boundary=v*dt,matrix_residual=rm,macro_residual=rw))
             return candidate
         def saturated(base,stop):
-            tick();dt=stop-base.time;v,k,h,A=self.vertical,self.lateral,self.boundary_head,self.area
+            tick();dt=stop-base.time;v,k,h,A=self.vertical,self.saturated_lateral,self.boundary_head,self.area
             aa=A*k/dt+v*k/2
             bb=A*v/dt-A*k*base.level/dt-v*k*h-self.inflow*k
             cc=-A*v*base.level/dt-self.inflow*v
@@ -160,6 +179,16 @@ class Model:
                                    matrix=self.saturated_stock,macro=self.area*level,
                                    stock_jump=0.,history_jump=False))
                 return saturated(event_state,stop) if stop_event<stop else event_state
+            if self.soil is not None:
+                native_old=NativeHeadState(base.time,base.native_head,base.matrix,base.level,base.boundary,base.revision,base.cohorts)
+                remaining=policy.max_evaluations-work
+                if remaining<=0:raise WorkLimit('No remaining native event-work budget')
+                result,diagnostic=self.native_owner.advance(native_old,stop,replace(policy,max_evaluations=remaining))
+                for _ in range(diagnostic['work_evaluations']):tick()
+                candidate=accept(base,stop,result.matrix,result.level,result.boundary,'UNSATURATED',result.cohorts,
+                                 result.head,diagnostic['native_flux'],result.head)
+                segments[-1]['native_certificate']=diagnostic['certificate']
+                return candidate
             lower=max(0.,ez)
             upper=base.level+dt*(self.inflow+v*(self.boundary_head-self.pressure(base)))/self.area
             def residual(level):

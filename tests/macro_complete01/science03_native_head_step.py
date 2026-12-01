@@ -105,7 +105,10 @@ class Model:
         certificate=equation.certify(old.head,budget=min(256,policy.max_evaluations))
         work=certificate['boxes_used']
         if certificate['status']!='EXACTLY_ONE_ROOT':
-            raise WorkLimit('Native coefficient root not certified: '+certificate['status'])
+            error=WorkLimit('Native coefficient root not certified: '+certificate['status'])
+            error.certificate=certificate
+            error.context=dict(old=asdict(old),end=end,dt=dt)
+            raise error
         lo,hi=map(float,certificate['roots'][0]['head'])
         def residual(head):
             nonlocal work
