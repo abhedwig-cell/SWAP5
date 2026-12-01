@@ -1,0 +1,109 @@
+{
+  "status": "CAUSAL_NEWBORN_COMMON_MEAN_REFERENCE_QUALIFIED_SELECTED",
+  "contract": "SCIENCE03_NEWBORN_MEAN_CONTRACT.json",
+  "implementation": "tests/macro_complete01/science03_newborn_mean.py",
+  "result": "Birth-time theta and the same common counter profile determine a continuous S0/age distribution. Each selected step has a full-bracket outward sign certificate and an analytic strict monotonicity proof. Same-state theoretical/actual water and native history are qualified in the pure-absorption rising limit.",
+  "qualification": [
+    "SCIENCE03_NEWBORN_N16_VARIABLE.json",
+    "SCIENCE03_NEWBORN_N32_VARIABLE.json",
+    "SCIENCE03_NEWBORN_N64_VARIABLE.json",
+    "SCIENCE03_NEWBORN_N16_CONSTANT.json",
+    "SCIENCE03_NEWBORN_N32_CONSTANT.json",
+    "SCIENCE03_NEWBORN_N64_CONSTANT.json"
+  ],
+  "reference": "SCIENCE03_NEWBORN_REFERENCE_QUALIFICATION.json",
+  "exact_o0_o2_state_native_and_own_cold_followup": true,
+  "actual_fixed_work_refusal_immutable_and_smaller_retry_exact": true,
+  "rejection_scope": "Declared one-evaluation history/quadrature-budget refusal and explicit rejected-proposal replay, not an original naturally occurring full-profile nonlinear rejection.",
+  "max_separate_stock_potential_residual": 3.5884923504925226e-15,
+  "max_step_work": 1808,
+  "step_work_cap": 20000,
+  "max_route_seconds": 6.697409600019455,
+  "route_cap": 20,
+  "constant_SP_analytic_errors": [
+    1.5770055479369383e-05,
+    3.986799943289654e-06,
+    1.0048760217262753e-06
+  ],
+  "variable_SP_errors_to_fine_discrete_reference": [
+    1.8686380929194835e-05,
+    4.719198182401296e-06,
+    1.1857395065262288e-06
+  ],
+  "independent_fortran_comparison": {
+    "status": "CAUSAL_NEWBORN_TWO_DISCRETIZATIONS_AND_NATIVE_BACKENDS_QUALIFIED_SELECTED",
+    "original_coefficients_source": "SCIENCE03_REFERENCE_BASIS_QUALIFICATION.json",
+    "native_cases_per_variant": 9,
+    "o0_o2_exact_native_endpoint_rows": true,
+    "python_fortran_same_equation_max_difference": 8.326672684688674e-17,
+    "integrated_levels_64_512_1024": [
+      0.1518688963965815,
+      0.1518677247765024,
+      0.15186771065707488
+    ],
+    "instantaneous_rate_levels_1024_2048_4096": [
+      0.1518366110229406,
+      0.1518521198664303,
+      0.1518598994100784
+    ],
+    "integrated_fine_level": 0.15186771065707488,
+    "python_16_32_64_errors_to_fine_discrete_reference": [
+      1.8686380929194835e-05,
+      4.719198182401296e-06,
+      1.1857395065262288e-06
+    ],
+    "integrated_second_order_extrapolation": 0.15186770595059904,
+    "rate_first_order_extrapolation": 0.15186767895372652,
+    "extrapolated_discretization_difference": 2.69968725152836e-08,
+    "exact_constant_sp_level": 0.14710410176699462,
+    "constant_sp_integrated512_error": 1.590592127453938e-08,
+    "max_native_seconds": 2.3636765996925533,
+    "route_cap": 20,
+    "limitation": "Fortran method1 independently implements the same integrated collocation equation. Method2 collocates instantaneous Abel rate and refines toward the same continuous limit. Extrapolations are numerical estimates, not validated continuous-time bounds or a full-profile root proof.",
+    "production_changed": false,
+    "original_periods_launched": 0,
+    "canonical_admission": false,
+    "full_macro_goal_achieved": false
+  },
+  "endpoint_only_birth_counterfactual": [
+    {
+      "n": 16,
+      "actual_common_counter": 0.007795452787473469,
+      "wrong_endpoint_only_counter": 0.007753001134642821,
+      "relative_underestimate": 0.005445694302563586
+    },
+    {
+      "n": 32,
+      "actual_common_counter": 0.00779618790235488,
+      "wrong_endpoint_only_counter": 0.007775143616290013,
+      "relative_underestimate": 0.0026993046253426245
+    },
+    {
+      "n": 64,
+      "actual_common_counter": 0.007796373873864136,
+      "wrong_endpoint_only_counter": 0.007785896439518294,
+      "relative_underestimate": 0.0013438855697988084
+    }
+  ],
+  "potential_audit": "Initial diagnostics used the current cumulative potential residual. The final owner independently evaluates the two cumulative physical Philip potentials, uses their difference as one interval exchange on both water balances, and checks both step residuals. Every selected grid/variant was requalified; all saved native payloads are byte-identical.",
+  "before_after_audit_native_payloads_identical": 24,
+  "compiler_observed_at_qualification": {
+    "path": "C:\\msys64\\ucrt64\\bin\\gfortran.exe",
+    "sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+    "version": "GNU Fortran (Rev4, Built by MSYS2 project) 16.2.0"
+  },
+  "optimization_scope": "Python owner common across variants with original native hydraulic initial theta observed under O0/O2; independent complete Fortran discretizations compiled O0/O2. No whole SWAP optimization/admission claim.",
+  "history_cost": "One continuous birth profile per accepted interval, O(N) stored history and O(N^2) prefix query work. Format4096 and fixed work refusal are explicit; no long-profile bounded-memory/throughput claim.",
+  "production_changed": false,
+  "original_model_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "next_required_work": [
+    "Unify qualified newborn and receding limits in one unsaturated owner with native hydraulic/Darcy feedback and dynamic geometry; do not build a permanent parallel SWAP runtime.",
+    "For mixed feedback retain birth theta and common-counter profiles separately, or an equivalent native-head/compensation-defect profile. Pure-limit theta0+T is insufficient after external or Darcy water changes.",
+    "Define the actual within-step common mass/contact path, split genuine capacity/contact turning events and integrate only real wet support. Keep the same physical flux on both balances.",
+    "Compose saturation/desaturation, empty storage, perched/attached topology and bounded-cohort cost; then reconcile canonical and qualify original day65/66 and the required full/independent applications."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "status": "CAUSAL_NEWBORN_TWO_DISCRETIZATIONS_AND_NATIVE_BACKENDS_QUALIFIED_SELECTED",
+  "original_coefficients_source": "SCIENCE03_REFERENCE_BASIS_QUALIFICATION.json",
+  "native_cases_per_variant": 9,
+  "o0_o2_exact_native_endpoint_rows": true,
+  "python_fortran_same_equation_max_difference": 8.326672684688674e-17,
+  "integrated_levels_64_512_1024": [
+    0.1518688963965815,
+    0.1518677247765024,
+    0.15186771065707488
+  ],
+  "instantaneous_rate_levels_1024_2048_4096": [
+    0.1518366110229406,
+    0.1518521198664303,
+    0.1518598994100784
+  ],
+  "integrated_fine_level": 0.15186771065707488,
+  "python_16_32_64_errors_to_fine_discrete_reference": [
+    1.8686380929194835e-05,
+    4.719198182401296e-06,
+    1.1857395065262288e-06
+  ],
+  "integrated_second_order_extrapolation": 0.15186770595059904,
+  "rate_first_order_extrapolation": 0.15186767895372652,
+  "extrapolated_discretization_difference": 2.69968725152836e-08,
+  "exact_constant_sp_level": 0.14710410176699462,
+  "constant_sp_integrated512_error": 1.590592127453938e-08,
+  "max_native_seconds": 2.3636765996925533,
+  "route_cap": 20,
+  "limitation": "Fortran method1 independently implements the same integrated collocation equation. Method2 collocates instantaneous Abel rate and refines toward the same continuous limit. Extrapolations are numerical estimates, not validated continuous-time bounds or a full-profile root proof.",
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}

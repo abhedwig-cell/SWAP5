@@ -1,8 +1,10 @@
 {
-  "status": "IMPLEMENTED_CAUSAL_NEWBORN_COMMON_REFERENCE_BENCHMARK_QUALIFICATION_PENDING",
+  "status": "CAUSAL_NEWBORN_COMMON_REFERENCE_VOLTERRA_BENCHMARK_QUALIFIED_SELECTED",
+  "qualification": "SCIENCE03_NEWBORN_MEAN_FOLLOWUP.json",
   "baseline": "badf4ff8a81b089f55df93b16d4ef65ee75468c8",
   "implementation": "tests/macro_complete01/science03_newborn_mean.py",
   "scope": "Pure absorption, initially dry wall, fixed rigid pore capacityC=.05, fixed matrix fractionF=.95, fixed bulk wall factorGamma=.4*sqrt(.95), constant inflowR=.05. Native layer1 initial theta at h=-100 and actual measured original Parlange SP(theta). The rigid geometry and Darcy-off limit are declared process controls, not the original shrinking field trajectory.",
+  "units": "Fixed reference heightH=1cm is implicit in the benchmark arithmetic. C=.05 is the dimensionless pore cross-section, F=.95 the fixed matrix fraction, z is cm, R is cm/day, Gamma is1/cm and SP is cm/sqrt(day). General-dimensional matrix storage isF*H*theta and the counter coefficient isGamma/(F*H); H=1cm numerically yields the implemented equations. This is not an arbitrary-depth API.",
   "continuous_law": {
     "mass": "F*(theta-theta0)+C*z=R*t; common theoretical counter T=theta-theta0 in pure absorption.",
     "birth": "Every newly contacted strip at time s has S0(s)=SP(theta0+T(s)) and T_birth(s)=T(s). Because theta-T is constant, Sact(s,t)=S0(s) for every age. No artificial clock or endpoint-only birth theta is used.",

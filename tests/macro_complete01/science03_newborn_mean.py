@@ -86,10 +86,11 @@ class Model:
             nonlocal work
             work+=n
             if work>policy.max_evaluations:raise WorkLimit('Newborn history/quadrature work limit')
-        dt=end-old.time;past=0.;pastI=I(0)
+        dt=end-old.time;past=0.;past_old=0.;pastI=I(0)
         for c in old.cohorts:
-            tick(16)
+            tick(24)
             past+=c.speed*self.profile(c.reference_begin,c.reference_end,c.begin,c.end,end)
+            past_old+=c.speed*self.profile(c.reference_begin,c.reference_end,c.begin,c.end,old.time)
             pastI=pastI+self.profile(I(c.reference_begin),I(c.reference_end),c.begin,c.end,end,True)*c.speed
         def residual(z,interval=False):
             tick(8)
@@ -116,16 +117,20 @@ class Model:
         else:raise WorkLimit('Newborn root iteration limit')
         c=Birth(old.time,end,(z-old.level)/dt,old.reference,T)
         s=State(end,z,T,old.cohorts+(c,),old.revision+1);self.validate(s)
-        exchange=self.fraction*(T-old.reference)
+        # Form one physical interval exchange from the independently evaluated
+        # two cumulative Philip potentials, rather than define it by stock change.
+        exchange=self.gamma*(past+c.speed*integral-past_old)
+        matrix=self.fraction*(T-old.reference)-exchange
         macro=self.area*(z-old.level)-self.inflow*dt+exchange
-        if abs(macro)>2e-14:raise ValueError('Newborn independent pore residual')
+        if max(abs(matrix),abs(macro))>2e-14:raise ValueError('Newborn independent stock/potential residuals')
         if self.constant:wrong=integral
         else:
             endS=self.smax*((.405-self.theta0-T)/self.range)**self.alpha
             wrong=endS*(2/3)*dt**1.5
             if integral+1e-16<wrong:raise ValueError('Birth-time sorptivity monotonicity')
         return s,dict(certificate=cert,work_evaluations=work,iterations=iterations+1,
-                      matrix_potential_residual=self.fraction*r,macro_residual=macro,
+                      matrix_potential_residual=matrix,macro_residual=macro,
+                      cumulative_potential_residual=self.fraction*r,
                       integrated_exchange=exchange,newborn_kernel=integral,
                       wrong_endpoint_only_kernel=wrong,birth_profile_counter=asdict(c))
     def native(self,s):
