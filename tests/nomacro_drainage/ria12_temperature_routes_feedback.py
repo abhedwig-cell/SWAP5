@@ -16,7 +16,9 @@ SHA=lambda b:hashlib.sha256(b).hexdigest()
 def main():
  p=argparse.ArgumentParser()
  for name in ['reference-work','input-root','build-root','output','component']:p.add_argument('--'+name,type=Path,required=True)
- p.add_argument('--optimization',choices=['O0','O2'],required=True);a=p.parse_args()
+ p.add_argument('--optimization',choices=['O0','O2'],required=True)
+ p.add_argument('--snow-only',action='store_true');a=p.parse_args()
+ cases=CASES[-2:] if a.snow_only else CASES
  git=lambda *v:subprocess.check_output(['git','-c','gc.auto=0','-c','maintenance.auto=false',*v],cwd=R)
  head=git('rev-parse','HEAD');assert not git('status','--porcelain=v1','--untracked-files=all','--ignored')
  assert a.build_root.is_dir() and not any(a.build_root.iterdir());a.output.mkdir()
@@ -26,12 +28,12 @@ def main():
  for name,record in component['source_files'].items():
   if name.startswith(('src/','tests/')):assert SHA((R/name).read_bytes())==record['sha256']
  manifest=json.loads((a.input_root/'SOURCE.json').read_bytes());assert len(manifest['records'])==40
- records={v['case']:v for v in manifest['records']};assert set(CASES)<=records.keys()
- q=dict(status='RUNNING_ACTUAL_TWO_DAY_TEMPERATURE_FEEDBACK',actual_source=head.decode().strip(),optimization=a.optimization,actual_controller_sha256=SHA(Path(__file__).read_bytes()),selected_cases=CASES,original_component_producer=component['actual_source'],original_component_result_sha256=SHA((a.component/'RESULT.json').read_bytes()),contexts=[],planned_primary_days=12,full35_model_periods_selected=False,canonical_admission=False)
+ records={v['case']:v for v in manifest['records']};assert set(cases)<=records.keys()
+ q=dict(status='RUNNING_ACTUAL_TWO_DAY_TEMPERATURE_FEEDBACK',actual_source=head.decode().strip(),optimization=a.optimization,actual_controller_sha256=SHA(Path(__file__).read_bytes()),selected_cases=cases,original_component_producer=component['actual_source'],original_component_result_sha256=SHA((a.component/'RESULT.json').read_bytes()),contexts=[],planned_primary_days=2*len(cases),full35_model_periods_selected=False,canonical_admission=False)
  save=lambda:(a.output/'FEEDBACK.json').write_bytes((json.dumps(q,indent=2)+'\n').encode());save()
  start=time.perf_counter()
  try:
-  for case in CASES:
+  for case in cases:
    item=records[case]
    for name,record in item['files'].items():assert SHA((a.input_root/case/name).read_bytes())==record['actual_sha256']
    output=a.output/case
@@ -43,7 +45,7 @@ def main():
    assert runtime['days']==2 and len(runtime['cold'])==1 and runtime['actual_source']==head.decode().strip()
    assert git('rev-parse','HEAD')==head and not git('status','--porcelain=v1','--untracked-files=all','--ignored')
    print('ACTUAL_TWO_DAY_TEMPERATURE_COLD_PASS',a.optimization,case,len(q['contexts']),flush=True)
-  q['status']='SIX_ACTUAL_TWO_DAY_TEMPERATURE_COMPOSITIONS_COLD_PASS_NOT_FULL_PERIOD_QUALIFIED'
+  q['status']=('TWO_ACTUAL_TWO_DAY_ANALYTICAL_SNOW_COMPOSITIONS_COLD_PASS_NOT_FULL_PERIOD_QUALIFIED' if a.snow_only else 'SIX_ACTUAL_TWO_DAY_TEMPERATURE_COMPOSITIONS_COLD_PASS_NOT_FULL_PERIOD_QUALIFIED')
  except Exception as error:q.update(status='FAILED_ACTUAL_TWO_DAY_TEMPERATURE_FEEDBACK_NOT_QUALIFIED',error=repr(error));raise
  finally:q['seconds']=time.perf_counter()-start;save()
  print(q['status'],a.optimization,q['seconds'],flush=True)
