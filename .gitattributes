@@ -417,3 +417,11 @@ integration/f-ci/nomacro-complete01/EXPLICIT_BOTTOM9_COMBINED_EB0_ORIGINAL_SPARS
 # Preserve exact accepted optional-selector admission metadata bytes.
 integration/f-ci/nomacro-complete01/OPTIONAL_SELECTOR33_MERGE_RECEIPT_V1.json -text
 integration/f-ci/nomacro-complete01/OPTIONAL_SELECTOR33_ADMISSION_RAW_V1.json -text
+
+# Preserve literal original and explicit matching-read reference bytes.
+reference/swap-4.3.1/patches/NOMACRO-TILLAGE-MATCHING-READS-01/original-tillage.f90 -text
+reference/swap-4.3.1/patches/NOMACRO-TILLAGE-MATCHING-READS-01/reference-tillage.f90 -text
+
+# Preserve exact accepted workspace34 admission metadata bytes.
+integration/f-ci/nomacro-complete01/TILLAGE_WORKSPACE34_MERGE_RECEIPT_V1.json -text
+integration/f-ci/nomacro-complete01/TILLAGE_WORKSPACE34_ADMISSION_RAW_V1.json -text
