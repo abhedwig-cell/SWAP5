@@ -50,7 +50,8 @@ class WorkLimit(RuntimeError):
 
 
 class Model:
-    def __init__(self, problem: Problem, hydraulic: Hydraulics, matrix: float, macro: float):
+    def __init__(self, problem: Problem, hydraulic: Hydraulics, matrix: float, macro: float,
+                 wall_height=None):
         problem.validate()
         p = problem.parameters
         if not (p.theta_r*p.depth <= matrix < p.theta_s*p.depth and macro > 0):
@@ -64,12 +65,15 @@ class Model:
         if hydraulic.contact_coefficient*math.sqrt(-initial_head) > 1:
             raise ValueError('Outside supported contact multiplier')
         self.problem, self.hydraulic = problem, hydraulic
+        if wall_height is not None and not (math.isfinite(wall_height) and wall_height > 0):
+            raise ValueError('Wall height')
+        self.wall_height = wall_height
         self.initial_matrix, self.total = matrix, matrix+macro
         self.limit = min(p.theta_s*p.depth, self.total)
 
     def identity(self):
         return dict(problem=asdict(self.problem), hydraulics=asdict(self.hydraulic),
-                    initial_matrix=self.initial_matrix, total=self.total)
+                    initial_matrix=self.initial_matrix, total=self.total, wall_height=self.wall_height)
 
     def initial(self):
         return self.at_time(State(0., self.initial_matrix, self.total-self.initial_matrix,
@@ -79,6 +83,14 @@ class Model:
         p = self.problem.parameters
         patches = []
         for old, wall in zip(state.patches, self.problem.walls):
+            if self.wall_height is not None:
+                threshold = self.total-self.hydraulic.macro_area*wall.position*self.wall_height
+                if state.matrix >= threshold:
+                    patches.append(Patch())
+                else:
+                    s0 = p.smax*((p.theta_s-self.initial_matrix/p.depth)/(p.theta_s-p.theta_r))**p.alpha
+                    patches.append(Patch(True, 0, time, s0, p.wall_to_matrix*s0*math.sqrt(time)))
+                continue
             active = next((i for i, (on, off) in enumerate(wall.contacts) if on <= time < off), -1)
             if active < 0:
                 patches.append(Patch())
@@ -148,9 +160,16 @@ class Model:
         state = old
         boundaries = sorted({end} | {t for w in self.problem.walls for pair in w.contacts
                                      for t in pair if old.time < t < end})
-        for finish in boundaries:
+        pending = list(boundaries)
+        while pending:
+            finish = pending.pop(0)
             start = state.time
+            segment_end = finish
             ages = tuple(patch.age for patch in state.patches)
+            bound = self.limit
+            if self.wall_height is not None:
+                bound = min([bound]+[self.total-h.macro_area*w.position*self.wall_height
+                                     for w, patch in zip(self.problem.walls, state.patches) if patch.wet])
 
             def rhs(u, matrix):
                 nonlocal evaluations
@@ -185,7 +204,7 @@ class Model:
             u, top = 0., math.sqrt(finish-start)
             step = top/4
             matrix = state.matrix
-            while u < top and matrix < self.limit:
+            while u < top and matrix < bound:
                 step = min(step, top-u)
                 if step <= 0 or u+step == u:
                     raise RuntimeError('Common-path step underflow')
@@ -197,15 +216,15 @@ class Model:
                     rejected += 1
                     step *= max(.1, .8*(policy.atol/error)**.2)
                     continue
-                if fine >= self.limit:
+                if fine >= bound:
                     lo, hi = 0., step
                     event_error = math.inf
                     for _ in range(64):
                         mid = (lo+hi)/2
                         a = rk(u, matrix, mid/2)
                         value = rk(u+mid/2, a, mid/2)
-                        event_error = value-self.limit
-                        if value < self.limit:
+                        event_error = value-bound
+                        if value < bound:
                             lo = mid
                         else:
                             hi = mid
@@ -213,11 +232,16 @@ class Model:
                             break
                     else:
                         raise WorkLimit('Common-path event bisection limit')
-                    events.append(dict(time=start+(u+(lo+hi)/2)**2,
-                                       kind='SATURATION' if self.limit == p.theta_s*p.depth else 'EMPTY',
+                    hit = start+(u+(lo+hi)/2)**2
+                    wall_event = bound < self.limit
+                    events.append(dict(time=hit,
+                                       kind='WALL_DRY' if wall_event else ('SATURATION' if self.limit == p.theta_s*p.depth else 'EMPTY'),
                                        localization_stock_error=event_error,
                                        time_bracket=(u+hi)**2-(u+lo)**2))
-                    matrix = self.limit
+                    matrix = bound
+                    if wall_event:
+                        segment_end = hit
+                        pending.insert(0, finish)
                     accepted += 1
                     break
                 matrix = fine
@@ -225,7 +249,7 @@ class Model:
                 accepted += 1
                 step *= 2 if error == 0 else min(2., max(.5, .9*(policy.atol/error)**.2))
             state = self.at_time(replace(state, matrix=matrix, macro=self.total-matrix,
-                                        transfer=matrix-self.initial_matrix), finish)
+                                        transfer=matrix-self.initial_matrix), segment_end)
         state = replace(state, revision=old.revision+1)
         self.validate(state)
         return state, dict(evaluations=evaluations, rejected_substeps=rejected,
