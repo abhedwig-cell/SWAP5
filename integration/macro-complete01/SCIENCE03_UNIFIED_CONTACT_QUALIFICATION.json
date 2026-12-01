@@ -1,0 +1,123 @@
+{
+  "status": "UNSATURATED_COMMON_MATERIAL_OWNER_NUMERICAL_COMPOSITION_QUALIFIED_SELECTED",
+  "cases": 32,
+  "o0_o2_state_native_exact": true,
+  "pure_limit_fortran_controls": [
+    {
+      "n": 4,
+      "rule": "integrated",
+      "fortran_level": 0.15215834252530838,
+      "unified_level": 0.15215834252528454,
+      "difference": 2.3842039453825237e-14
+    },
+    {
+      "n": 4,
+      "rule": "end_rate",
+      "fortran_level": 0.14531274139557127,
+      "unified_level": 0.14531274139557654,
+      "difference": 5.2735593669694936e-15
+    },
+    {
+      "n": 8,
+      "rule": "integrated",
+      "fortran_level": 0.1519414358972426,
+      "unified_level": 0.15194143589723014,
+      "difference": 1.2462253451417382e-14
+    },
+    {
+      "n": 8,
+      "rule": "end_rate",
+      "fortran_level": 0.14833175800584966,
+      "unified_level": 0.14833175800582493,
+      "difference": 2.4730217873525362e-14
+    },
+    {
+      "n": 16,
+      "rule": "integrated",
+      "fortran_level": 0.151886397038038,
+      "unified_level": 0.151886397037991,
+      "difference": 4.699018951725975e-14
+    },
+    {
+      "n": 16,
+      "rule": "end_rate",
+      "fortran_level": 0.15001804753400164,
+      "unified_level": 0.1500180475340237,
+      "difference": 2.2065682614424986e-14
+    }
+  ],
+  "mixed_temporal_refinement": [
+    {
+      "n": 4,
+      "matrix_difference": 0.0001367553130826593,
+      "macro_difference": 0.0001154356559870352,
+      "head_difference": 0.3483985680829349
+    },
+    {
+      "n": 8,
+      "matrix_difference": 7.054499116460056e-05,
+      "macro_difference": 5.9113551214145035e-05,
+      "head_difference": 0.17806026029069955
+    },
+    {
+      "n": 16,
+      "matrix_difference": 3.5963195863963904e-05,
+      "macro_difference": 3.0004492738589167e-05,
+      "head_difference": 0.09033072213321702
+    },
+    {
+      "n": 32,
+      "matrix_difference": 1.8200232447307396e-05,
+      "macro_difference": 1.5122508508853632e-05,
+      "head_difference": 0.04559990985569584
+    }
+  ],
+  "max_separate_stock_residual": 1.9183873239958515e-15,
+  "max_work": 19641,
+  "work_cap": 20000,
+  "max_route_seconds": 1.247638599947095,
+  "route_cap": 20,
+  "exact_own_native_across_forcing_and_capacity_seam": true,
+  "active_fixed_work_refusal_immutable_and_smaller_retry_exact": true,
+  "max_same_operator_solver_physical_difference": 2.0702189962307216e-14,
+  "common_state_whole_step_temporal_outcomes": [
+    {
+      "rule": "integrated",
+      "status": "REFUSED_UNCHANGED",
+      "reason": "Unsaturated physical root bracket unavailable; event/controller required"
+    },
+    {
+      "rule": "end_rate",
+      "status": "NUMERIC_ROOT_FOUND",
+      "reason": null
+    }
+  ],
+  "reduced_positivity_limit": {
+    "scope": "Isolated constant-head Darcy transport to an external matrix reservoir, rigid unit-height cell, native initial hydraulic conductance scale. Not a full input or coupled-state equivalence claim.",
+    "initial_water": 0.0025000000000000005,
+    "head": -100.0,
+    "conductance": 0.009851565368436024,
+    "critical_linear_path_dt": 0.10148979616071004,
+    "dt": 0.20297959232142007,
+    "integrated_polynomial_coefficients": [
+      0.1333111148141976,
+      3.0,
+      0.0025000000000000005
+    ],
+    "integrated_status": "ROOT_NONEXISTENCE_PROVEN_REDUCED_NONNEGATIVE_WATER_LIMIT",
+    "integrated_proof": "All coefficients a,b,c of a*Wnew^2+b*Wnew+c are strictly positive. Thus no Wnew>=0 root exists. This applies only to the reduced frozen-head Darcy/linear-water-path equation.",
+    "end_rate_status": "EXACTLY_ONE_POSITIVE_ROOT_REDUCED_LIMIT",
+    "end_rate_water": 0.000500046661378203,
+    "end_rate_proof": "Residual Wnew-Wold+dt*E*(Wnew^2/(2*C^2)-h*Wnew/C) is strictly increasing on Wnew>=0, negative at0 and positive atWold for everydt>0.",
+    "independent_external_matrix_gain": 0.0019999533386217973,
+    "mass_residual": 0.0
+  },
+  "temporal_candidate": "End-rate preferred for subsequent constrained/event composition: exact stock positivity in the reduced isolated Darcy limit, substantially lower query work and selected convergence to the same pulse limit. Integrated-path route remains an explicit comparison reference.",
+  "root_claim": "Selected numerical roots only. Global validated root count, mixed-profile mathematical acceptance and original day66 root remain UNKNOWN. No restricted scalar interval certificate is inherited.",
+  "scientific_limit": "One original-layer1 control cell and one inflow pulse; not original full-profile, all-options or independent application admission.",
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}

@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "SCIENCE03_CAUSAL_NEWBORN_AND_RECEDING_COMMON_REFERENCE_LIMITS_QUALIFIED",
+  "stage": "SCIENCE03_UNSATURATED_UNIFIED_MATERIAL_OWNER_NUMERICALLY_QUALIFIED_SELECTED",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -11,7 +11,7 @@
   "MACRO_NUMERICAL_QUALIFICATION": "PARTIAL_SELECTED_CURRENT_DIFFERENTIAL_AND_REJECTION_ONLY",
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
   "MACRO_RELEASE_READINESS": "NOT_READY",
-  "current_hypothesis": "Common-reference receding/dynamic-capacity and causal newborn/rising limits are now separately qualified. Newborn SP uses its birth-time mean theta and counter profile, not one candidate-end value for all births. A whole-bracket monotonicity certificate, exact O0/O2 native/rollback/retry, analytical constant-SP limit and independent Fortran integrated/rate collocation controls pass on selected refinements. Independent step potential differences drive both water balances. Unification with native Darcy/external feedback, turning contact, saturation/topology and field integration remains open. Original full day66 root is UNKNOWN; whole production science remains RouteC.",
+  "current_hypothesis": "One unsaturated material-wall owner now composes native hydraulic/Darcy feedback, common reference, continuous births/deaths and dynamic capacity. Thirty-two selected O0/O2 routes pass with exact native/rollback/retry. End-rate and integrated methods approach the same selected limits; reduced Darcy positivity favors end-rate for further phase composition. Numerical roots only: full unified root count and original day66 root remain UNKNOWN; whole production science remains RouteC.",
   "first_code_change": "src/legacy/b1_10_port/headcalc.f90: reuse unchanged criteria; refresh macro rates/residual at provisional convergence. Existing typed legacy-fldtmin validation stays unchanged.",
   "interfaces_changed": [],
   "invariants_affected": [
@@ -28,7 +28,7 @@
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Unify SCIENCE03_NEWBORN_MEAN_FOLLOWUP.json and SCIENCE03_COMMON_CONTACT_FOLLOWUP.json in one unsaturated physical owner: native hydraulic/Darcy feedback, dynamic capacity, continuous birth/death support and one common counter. Mixed feedback requires separate birth theta and counter profiles (or native-head/compensation-defect profiles); pure-limit theta0+T cannot be reused blindly. Define the actual common mass/contact path, split genuine capacity/contact turning events, retain ceased contributions in T, and preserve independent water/native/work guards. Then compose saturation/desaturation, empty storage, perched/attached topology and bounded history cost before canonical/full-profile qualification. No original model period has been launched in this phase.",
+  "next_action": "Define and qualify saturation/desaturation and empty-stock phase composition for the same material-history owner; retain physical topology, original perched criterion and bounded budgets. Establish applicable mathematical root/phase guards before production integration. Reconcile canonical before integration, then qualify day65/66, full481-day/cold and independent application. Do not inherit a restricted scalar proof or launch unchanged field periods.",
   "recovery_point": "integration/macro-complete01/STATUS.json; CONTRACT.md; RECONCILIATION.json",
   "baseline_discriminator": {
     "optimization": "O0",
@@ -258,6 +258,8 @@
     "joint_contact_followup": "SCIENCE03_JOINT_CONTACT_FOLLOWUP.json",
     "saturation_followup": "SCIENCE03_SATURATION_FOLLOWUP.json",
     "native_root_followup": "SCIENCE03_NATIVE_ROOT_FOLLOWUP.json",
-    "native_hybrid_followup": "SCIENCE03_NATIVE_HYBRID_FOLLOWUP.json"
+    "native_hybrid_followup": "SCIENCE03_NATIVE_HYBRID_FOLLOWUP.json",
+    "unified_contact_qualification": "SCIENCE03_UNIFIED_CONTACT_QUALIFICATION.json",
+    "unified_contact_preservation": "SCIENCE03_UNIFIED_CONTACT_PRESERVATION.json"
   }
 }
