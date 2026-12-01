@@ -1,6 +1,6 @@
 {
   "status": "VARIABLE_ALPHA_RISING_AND_SATURATED_DAE_LIMITS_QUALIFIED_FULL_COMPOSITION_OPEN",
-  "source_checkpoint": "693f7ca5ff7c49a1a02903847b28e02ac31f20de",
+  "source_checkpoint": "2d9addc90c7fba9770536c949550eb0b6275f9d4",
   "rising": {
     "contract": "SCIENCE03_RISING_COHORT_CONTRACT.json",
     "reports": [
@@ -9,7 +9,9 @@
       "SCIENCE03_RISING_COHORT_ALPHA1.0.json"
     ],
     "scope": "Pure-sorption rising continuum, unsaturated regime, common end theta, explicit first-order cohort initialization. Monotone scalar uniqueness proof. Not original full-system root proof.",
-    "compiled_variable_alpha_control": false
+    "compiled_variable_alpha_control": true,
+    "compiled_report": "SCIENCE03_RISING_COHORT_O0_O2.json",
+    "compiled_result": "18controls O0/O2exact; independent Gauss quadrature/bisection differs from Python analytic integrals/bracketed interpolation by at most4.476974346800944e-14cm in level."
   },
   "saturated": {
     "report": "SCIENCE03_SATURATED_DAE_QUALIFICATION.json",
@@ -20,7 +22,7 @@
   "original_day66_root": "UNKNOWN",
   "full_macro_goal_achieved": false,
   "next_required_work": [
-    "Independently compile/check the variable-alpha cohort solve; compose Darcy with continuous recruitment and explicit saturation events without silently using the monotone pure-sorption uniqueness proof outside its scope.",
+    "Compose Darcy with continuous recruitment and explicit saturation events without silently using the monotone pure-sorption uniqueness proof outside its scope.",
     "Unify rising/receding and unsaturated/saturated contact with all physical options and independently perched/attached dynamic geometry under one accepted owner.",
     "Integrate the selected conservative operator into existing SWAP architecture after canonical reconciliation; preserve original same-state/mass/native guards and qualify original day65/66 and full applications."
   ]

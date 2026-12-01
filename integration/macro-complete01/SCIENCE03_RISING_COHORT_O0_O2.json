@@ -1,0 +1,451 @@
+{
+  "scope": "Independent Fortran four-point Gauss quadrature and bisection vs analytic age integral and bracketed interpolation in Python, for declared variable-alpha rising-cohort temporal law. Not an independent physical oracle or full original-model qualification.",
+  "O0_O2_exact": true,
+  "O0_O2_max_stock_difference": 0.0,
+  "controls": [
+    {
+      "optimization": "O0",
+      "rows": [
+        {
+          "mode": 1,
+          "steps": 16,
+          "alpha": 0.25,
+          "level": 0.24119438481924504,
+          "theta": 0.20176112303615099,
+          "matrix_gain": 0.0017611230361509883,
+          "max_residual": 1.922236241708175e-14
+        },
+        {
+          "mode": 1,
+          "steps": 32,
+          "alpha": 0.25,
+          "level": 0.24135907135616108,
+          "theta": 0.20172818572876777,
+          "matrix_gain": 0.0017281857287677824,
+          "max_residual": 1.735748047029806e-14
+        },
+        {
+          "mode": 1,
+          "steps": 64,
+          "alpha": 0.25,
+          "level": 0.24144478159000649,
+          "theta": 0.20171104368199871,
+          "matrix_gain": 0.001711043681998703,
+          "max_residual": 1.986675797829851e-14
+        },
+        {
+          "mode": 1,
+          "steps": 128,
+          "alpha": 0.25,
+          "level": 0.24148885398909492,
+          "theta": 0.201702229202181,
+          "matrix_gain": 0.0017022292021810145,
+          "max_residual": 1.9569063166788303e-14
+        },
+        {
+          "mode": 1,
+          "steps": 256,
+          "alpha": 0.25,
+          "level": 0.2415113269329736,
+          "theta": 0.2016977346134053,
+          "matrix_gain": 0.0016977346134052773,
+          "max_residual": 1.9961761193662553e-14
+        },
+        {
+          "mode": 1,
+          "steps": 512,
+          "alpha": 0.25,
+          "level": 0.24152271934670355,
+          "theta": 0.20169545613065928,
+          "matrix_gain": 0.001695456130659287,
+          "max_residual": 1.995166456093128e-14
+        },
+        {
+          "mode": 2,
+          "steps": 16,
+          "alpha": 0.5,
+          "level": 0.24229103233424354,
+          "theta": 0.2015417935331513,
+          "matrix_gain": 0.0015417935331512936,
+          "max_residual": 1.8196598741693215e-14
+        },
+        {
+          "mode": 2,
+          "steps": 32,
+          "alpha": 0.5,
+          "level": 0.2424360342077776,
+          "theta": 0.20151279315844448,
+          "matrix_gain": 0.0015127931584444781,
+          "max_residual": 1.9767932950276457e-14
+        },
+        {
+          "mode": 2,
+          "steps": 64,
+          "alpha": 0.5,
+          "level": 0.2425114911975914,
+          "theta": 0.2014977017604817,
+          "matrix_gain": 0.0014977017604817164,
+          "max_residual": 1.907908509998779e-14
+        },
+        {
+          "mode": 2,
+          "steps": 128,
+          "alpha": 0.5,
+          "level": 0.24255028883705787,
+          "theta": 0.20148994223258843,
+          "matrix_gain": 0.0014899422325884287,
+          "max_residual": 1.9967886935937096e-14
+        },
+        {
+          "mode": 2,
+          "steps": 256,
+          "alpha": 0.5,
+          "level": 0.24257007138418318,
+          "theta": 0.20148598572316337,
+          "matrix_gain": 0.0014859857231633647,
+          "max_residual": 1.9953412836934414e-14
+        },
+        {
+          "mode": 2,
+          "steps": 512,
+          "alpha": 0.5,
+          "level": 0.24258009970751382,
+          "theta": 0.20148398005849724,
+          "matrix_gain": 0.0014839800584972376,
+          "max_residual": 1.991240288976015e-14
+        },
+        {
+          "mode": 3,
+          "steps": 16,
+          "alpha": 1.0,
+          "level": 0.24411319719604307,
+          "theta": 0.20117736056079139,
+          "matrix_gain": 0.0011773605607913878,
+          "max_residual": 1.978940015329167e-14
+        },
+        {
+          "mode": 3,
+          "steps": 32,
+          "alpha": 1.0,
+          "level": 0.24422498585671448,
+          "theta": 0.20115500282865711,
+          "matrix_gain": 0.0011550028286571035,
+          "max_residual": 1.91757959337735e-14
+        },
+        {
+          "mode": 3,
+          "steps": 64,
+          "alpha": 1.0,
+          "level": 0.24428315033267367,
+          "theta": 0.20114336993346527,
+          "matrix_gain": 0.0011433699334652686,
+          "max_residual": 1.977191739326034e-14
+        },
+        {
+          "mode": 3,
+          "steps": 128,
+          "alpha": 1.0,
+          "level": 0.24431305440436102,
+          "theta": 0.2011373891191278,
+          "matrix_gain": 0.0011373891191277935,
+          "max_residual": 1.982629013221049e-14
+        },
+        {
+          "mode": 3,
+          "steps": 256,
+          "alpha": 1.0,
+          "level": 0.2443283016333484,
+          "theta": 0.20113433967333033,
+          "matrix_gain": 0.0011343396733303202,
+          "max_residual": 1.9604435262665643e-14
+        },
+        {
+          "mode": 3,
+          "steps": 512,
+          "alpha": 1.0,
+          "level": 0.24433603074062638,
+          "theta": 0.2011327938518747,
+          "matrix_gain": 0.0011327938518747235,
+          "max_residual": 1.9972508347697315e-14
+        }
+      ],
+      "source_sha256": "eb001983f25093a1e32e5accc6205ef6752e39bd72d152bc8182032efb66cd2e",
+      "executable_sha256": "dcfc6101a9075ceab1c38bd34293ce5fd8bf2266697b14996bc3cd365d07cfd6",
+      "flags": [
+        "-O0",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-g"
+      ],
+      "seconds": 1.7309917001985013
+    },
+    {
+      "optimization": "O2",
+      "rows": [
+        {
+          "mode": 1,
+          "steps": 16,
+          "alpha": 0.25,
+          "level": 0.24119438481924504,
+          "theta": 0.20176112303615099,
+          "matrix_gain": 0.0017611230361509883,
+          "max_residual": 1.922236241708175e-14
+        },
+        {
+          "mode": 1,
+          "steps": 32,
+          "alpha": 0.25,
+          "level": 0.24135907135616108,
+          "theta": 0.20172818572876777,
+          "matrix_gain": 0.0017281857287677824,
+          "max_residual": 1.735748047029806e-14
+        },
+        {
+          "mode": 1,
+          "steps": 64,
+          "alpha": 0.25,
+          "level": 0.24144478159000649,
+          "theta": 0.20171104368199871,
+          "matrix_gain": 0.001711043681998703,
+          "max_residual": 1.986675797829851e-14
+        },
+        {
+          "mode": 1,
+          "steps": 128,
+          "alpha": 0.25,
+          "level": 0.24148885398909492,
+          "theta": 0.201702229202181,
+          "matrix_gain": 0.0017022292021810145,
+          "max_residual": 1.9569063166788303e-14
+        },
+        {
+          "mode": 1,
+          "steps": 256,
+          "alpha": 0.25,
+          "level": 0.2415113269329736,
+          "theta": 0.2016977346134053,
+          "matrix_gain": 0.0016977346134052773,
+          "max_residual": 1.9961761193662553e-14
+        },
+        {
+          "mode": 1,
+          "steps": 512,
+          "alpha": 0.25,
+          "level": 0.24152271934670355,
+          "theta": 0.20169545613065928,
+          "matrix_gain": 0.001695456130659287,
+          "max_residual": 1.995166456093128e-14
+        },
+        {
+          "mode": 2,
+          "steps": 16,
+          "alpha": 0.5,
+          "level": 0.24229103233424354,
+          "theta": 0.2015417935331513,
+          "matrix_gain": 0.0015417935331512936,
+          "max_residual": 1.8196598741693215e-14
+        },
+        {
+          "mode": 2,
+          "steps": 32,
+          "alpha": 0.5,
+          "level": 0.2424360342077776,
+          "theta": 0.20151279315844448,
+          "matrix_gain": 0.0015127931584444781,
+          "max_residual": 1.9767932950276457e-14
+        },
+        {
+          "mode": 2,
+          "steps": 64,
+          "alpha": 0.5,
+          "level": 0.2425114911975914,
+          "theta": 0.2014977017604817,
+          "matrix_gain": 0.0014977017604817164,
+          "max_residual": 1.907908509998779e-14
+        },
+        {
+          "mode": 2,
+          "steps": 128,
+          "alpha": 0.5,
+          "level": 0.24255028883705787,
+          "theta": 0.20148994223258843,
+          "matrix_gain": 0.0014899422325884287,
+          "max_residual": 1.9967886935937096e-14
+        },
+        {
+          "mode": 2,
+          "steps": 256,
+          "alpha": 0.5,
+          "level": 0.24257007138418318,
+          "theta": 0.20148598572316337,
+          "matrix_gain": 0.0014859857231633647,
+          "max_residual": 1.9953412836934414e-14
+        },
+        {
+          "mode": 2,
+          "steps": 512,
+          "alpha": 0.5,
+          "level": 0.24258009970751382,
+          "theta": 0.20148398005849724,
+          "matrix_gain": 0.0014839800584972376,
+          "max_residual": 1.991240288976015e-14
+        },
+        {
+          "mode": 3,
+          "steps": 16,
+          "alpha": 1.0,
+          "level": 0.24411319719604307,
+          "theta": 0.20117736056079139,
+          "matrix_gain": 0.0011773605607913878,
+          "max_residual": 1.978940015329167e-14
+        },
+        {
+          "mode": 3,
+          "steps": 32,
+          "alpha": 1.0,
+          "level": 0.24422498585671448,
+          "theta": 0.20115500282865711,
+          "matrix_gain": 0.0011550028286571035,
+          "max_residual": 1.91757959337735e-14
+        },
+        {
+          "mode": 3,
+          "steps": 64,
+          "alpha": 1.0,
+          "level": 0.24428315033267367,
+          "theta": 0.20114336993346527,
+          "matrix_gain": 0.0011433699334652686,
+          "max_residual": 1.977191739326034e-14
+        },
+        {
+          "mode": 3,
+          "steps": 128,
+          "alpha": 1.0,
+          "level": 0.24431305440436102,
+          "theta": 0.2011373891191278,
+          "matrix_gain": 0.0011373891191277935,
+          "max_residual": 1.982629013221049e-14
+        },
+        {
+          "mode": 3,
+          "steps": 256,
+          "alpha": 1.0,
+          "level": 0.2443283016333484,
+          "theta": 0.20113433967333033,
+          "matrix_gain": 0.0011343396733303202,
+          "max_residual": 1.9604435262665643e-14
+        },
+        {
+          "mode": 3,
+          "steps": 512,
+          "alpha": 1.0,
+          "level": 0.24433603074062638,
+          "theta": 0.2011327938518747,
+          "matrix_gain": 0.0011327938518747235,
+          "max_residual": 1.9972508347697315e-14
+        }
+      ],
+      "source_sha256": "eb001983f25093a1e32e5accc6205ef6752e39bd72d152bc8182032efb66cd2e",
+      "executable_sha256": "4e94e5dcdd6dcb5f18854c47e08f3e71653fa72d1cec265ca52160c26183bd74",
+      "flags": [
+        "-O2",
+        "-ffree-line-length-none"
+      ],
+      "seconds": 1.1762961000204086
+    }
+  ],
+  "comparisons": [
+    {
+      "alpha": 0.25,
+      "steps": 16,
+      "level_difference": 4.08006961549745e-15
+    },
+    {
+      "alpha": 0.25,
+      "steps": 32,
+      "level_difference": 2.6950663922775675e-14
+    },
+    {
+      "alpha": 0.25,
+      "steps": 64,
+      "level_difference": 6.13398221105399e-15
+    },
+    {
+      "alpha": 0.25,
+      "steps": 128,
+      "level_difference": 4.551914400963142e-15
+    },
+    {
+      "alpha": 0.25,
+      "steps": 256,
+      "level_difference": 3.3306690738754696e-15
+    },
+    {
+      "alpha": 0.25,
+      "steps": 512,
+      "level_difference": 3.6637359812630166e-15
+    },
+    {
+      "alpha": 0.5,
+      "steps": 16,
+      "level_difference": 1.6209256159527285e-14
+    },
+    {
+      "alpha": 0.5,
+      "steps": 32,
+      "level_difference": 1.5265566588595902e-15
+    },
+    {
+      "alpha": 0.5,
+      "steps": 64,
+      "level_difference": 3.200217868482014e-14
+    },
+    {
+      "alpha": 0.5,
+      "steps": 128,
+      "level_difference": 1.3877787807814457e-16
+    },
+    {
+      "alpha": 0.5,
+      "steps": 256,
+      "level_difference": 6.938893903907228e-16
+    },
+    {
+      "alpha": 0.5,
+      "steps": 512,
+      "level_difference": 1.5543122344752192e-15
+    },
+    {
+      "alpha": 1.0,
+      "steps": 16,
+      "level_difference": 1.1324274851176597e-14
+    },
+    {
+      "alpha": 1.0,
+      "steps": 32,
+      "level_difference": 2.4452662117369073e-14
+    },
+    {
+      "alpha": 1.0,
+      "steps": 64,
+      "level_difference": 4.476974346800944e-14
+    },
+    {
+      "alpha": 1.0,
+      "steps": 128,
+      "level_difference": 1.3183898417423734e-14
+    },
+    {
+      "alpha": 1.0,
+      "steps": 256,
+      "level_difference": 2.581268532253489e-15
+    },
+    {
+      "alpha": 1.0,
+      "steps": 512,
+      "level_difference": 1.5265566588595902e-15
+    }
+  ],
+  "max_Python_Fortran_level_difference": 4.476974346800944e-14
+}
