@@ -74,6 +74,12 @@ def run():
         error=abs(s.state.cumulative_actual_cm-exact);assert error<2e-13
         fixed.append({'steps':n,'actual':s.state.cumulative_actual_cm,'analytic':exact,'error':error,'seconds':seconds,'max_reservoir_balance_error':balance})
     report['constant_theta_nonlinear_reference']=fixed
+    alpha_controls=[]
+    for alpha in (0.0,.25,.75,1.0):
+        props=replace(p,alpha=alpha);s,_,_=trajectory(problem(parameters=props),8,label='alpha-'+str(alpha))
+        target=analytic(props);error=abs(s.state.cumulative_actual_cm-target);assert error<2e-13
+        alpha_controls.append({'alpha':alpha,'actual':s.state.cumulative_actual_cm,'analytic':target,'error':error})
+    report['alpha_controls']=alpha_controls
     variable=[];exact_variable=analytic(p,theta_sqrt_rate=.01)
     for n in (8,16,32,64,128,256,512,1024,2048,4096):
         s,seconds,balance=trajectory(problem(),n,theta=lambda t:.3+.01*math.sqrt(t),label='variable-'+str(n))
@@ -122,12 +128,15 @@ def run():
     before=native(store.state,model);proposal=store.propose(trial)
     assert proposal.potential_cm>0 and proposal.theoretical_cm>0
     store.reject(proposal,trial);assert native(store.state,model)==before
+    rejected_error=refuses(lambda:store.commit(proposal,0.0,trial),store)
+    fresh=store.propose(trial);assert fresh.sequence!=proposal.sequence
+    store.reject(fresh,trial)
     (RAW/'rejection-before.bin').write_bytes(before);(RAW/'rejection-after.bin').write_bytes(native(store.state,model))
     small=Trial(.5,.3,.3,.08);retry=store.propose(small);store.commit(retry,retry.potential_cm,small)
     direct=Store(model,restore(before,model));q=direct.propose(small);direct.commit(q,q.potential_cm,small)
     assert native(store.state,model)==native(direct.state,model)
     (RAW/'retry.bin').write_bytes(native(store.state,model));(RAW/'direct-small.bin').write_bytes(native(direct.state,model))
-    refusals={}
+    refusals={'explicitly_rejected_token':rejected_error}
     refusals['stale']=refuses(lambda:store.commit(proposal,0.0,trial),store)
     next_trial=Trial(1.0,.3,.3,.08);proposal=store.propose(next_trial)
     refusals['wrong_input']=refuses(lambda:store.commit(proposal,0.0,replace(next_trial,theta_end=.31)),store)
@@ -142,7 +151,16 @@ def run():
     document=json.loads(payload[40:]);document['state']['patches'][0]['age']=-1.0
     body=json.dumps(document,sort_keys=True,separators=(',',':'),allow_nan=False).encode();bad_native=b'S3H00001'+hashlib.sha256(body).digest()+body
     refusals['invalid_history']=refuses(lambda:restore(bad_native,model),store)
+    different=replace(model,walls=tuple(replace(w,contacts=((0.0,2.0),)) for w in model.walls))
+    refusals['foreign_contact_layout']=refuses(lambda:restore(payload,different),store)
     report['transactions']={'completed_trial_refused_without_commit':True,'direct_small_exact':True,'scope':'Explicit outer transaction rejection, not a naturally refusing original hydraulic solve.','refusals':refusals}
+    phase=Store(problem());q=Trial(.5,.3,.3)
+    proposed=phase.propose(q);phase.commit(proposed,0.0,q)
+    q=Trial(1.0,.3,.4,.08,False);proposed=phase.propose(q);phase.commit(proposed,0.0,q)
+    assert phase.state.patches[0].age==1.0 and phase.state.patches[0].theoretical_theta==p.wall_to_matrix*phase.state.patches[0].initial_sorptivity
+    assert proposed.sorption_cm==0.0 and proposed.theoretical_cm>0
+    (RAW/'saturated-wet-contact.bin').write_bytes(native(phase.state,phase.problem))
+    report['saturated_matrix_wet_wall']={'age_continues':True,'sorption_masked':True,'theoretical_reference_continues':True,'meaning':'Declared wet-contact memory semantics. It is not a qualified replacement for all original saturation/history regimes.'}
     (RAW/'refusals.json').write_text(json.dumps(refusals,indent=2))
     report['theory_note']='Under this fixed geometry and constant event S0, b=gamma*S0*sqrt(age) is mathematically reconstructible. It is serialized and strictly validated; changing the material-wall mapping is not qualified.'
     report['limitations']=['History only; matrix/macro stocks and full pressure vectors remain outer-owner state','Supplied outgoing Darcy and allowance; no incoming exchange or full original active-stock branch','Fixed material patches and wall-to-matrix ratio; no shrinkage/remeshing','Python implementation has independent analytic/Fortran reference controls; no production Fortran integration claim','No day65/66 or481day model run or graph-state promotion']

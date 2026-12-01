@@ -75,6 +75,7 @@ class Trial:
 @dataclass(frozen=True)
 class Proposal:
     owner:str
+    sequence:int
     base_digest:str
     trial:Trial
     candidate:State
@@ -193,21 +194,24 @@ class Store:
     def __init__(self,problem,state=None):
         problem.validate();self.problem=problem
         self._state=state if state is not None else State(0.0,0,tuple(Patch() for _ in problem.walls))
-        validate_state(self._state,problem);self._owner=secrets.token_hex(16)
+        validate_state(self._state,problem);self._owner=secrets.token_hex(16);self._sequence=0;self._retired=set()
     @property
     def state(self):return self._state
     def _seal(self,proposal):return digest(asdict(replace(proposal,seal='')))
     def propose(self,trial):
         candidate,theory,phi,potential=_advance(self._state,trial,self.problem)
-        proposal=Proposal(self._owner,hashlib.sha256(native(self._state,self.problem)).hexdigest(),trial,candidate,theory,phi,potential)
+        self._sequence+=1
+        proposal=Proposal(self._owner,self._sequence,hashlib.sha256(native(self._state,self.problem)).hexdigest(),trial,candidate,theory,phi,potential)
         return replace(proposal,seal=self._seal(proposal))
     def _check(self,proposal,trial):
         if proposal.owner!=self._owner or proposal.trial!=trial or proposal.seal!=self._seal(proposal):raise ValueError('Foreign, altered or wrong-input proposal')
+        if proposal.sequence in self._retired:raise ValueError('Retired proposal')
         if proposal.base_digest!=hashlib.sha256(native(self._state,self.problem)).hexdigest():raise ValueError('Stale proposal')
-    def reject(self,proposal,trial):self._check(proposal,trial)
+    def reject(self,proposal,trial):
+        self._check(proposal,trial);self._retired.add(proposal.sequence)
     def commit(self,proposal,actual,trial):
         self._check(proposal,trial)
         if not(math.isfinite(actual) and 0<=actual<=proposal.potential_cm):raise ValueError('Actual water outside proposed allowance')
         candidate=replace(proposal.candidate,cumulative_actual_cm=self._state.cumulative_actual_cm+actual)
-        validate_state(candidate,self.problem);self._state=candidate
+        validate_state(candidate,self.problem);self._state=candidate;self._retired.add(proposal.sequence)
         return {'matrix_increment_cm':actual,'macro_increment_cm':-actual}
