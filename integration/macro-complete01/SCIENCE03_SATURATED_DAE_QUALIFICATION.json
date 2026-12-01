@@ -1,0 +1,352 @@
+{
+  "scope": "Incompressible saturated matrix with zero storage change, fixed-head vertical boundary and finite macropore reservoir. Actual original SATFLOW in both directions. Manufactured geometry/full contact only; not full Richards/perched/dynamic topology.",
+  "continuous_law": "h_matrix=(kv*Hb+kl*W/A)/(kv+kl); Wdot=g*(Hb-W/A), g=kv*kl/(kv+kl); boundary flux equals Wdot. Matrix storage stays fixed, without artificial compressibility.",
+  "O0_O2_exact": true,
+  "all_14_own_native_payloads_exact": true,
+  "all_14_cold_continuations_exact": true,
+  "controls": [
+    {
+      "optimization": "O0",
+      "source_sha256": "b71ef77967337b7bb81eaabf1a031a5f4e75657d48f7159af982ff4f50f65701",
+      "probe_sha256": "32bab32249a4dffccf7bb2296558d6c08126b530bc60974b5192fdc585406bf1",
+      "fixture_sha256": "d67fa8fa0d33b4309a477d17fab729b553aa0ce3d6d869821f5367de024113dd",
+      "executable_sha256": "d6228ff69a2f9294ca324502aeb34f235f78031f126fc75e0f56a4df3509480d",
+      "flags": [
+        "-O0",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-g"
+      ],
+      "seconds": 0.2986746998503804,
+      "rows": [
+        {
+          "mode": 1,
+          "steps": 8,
+          "macro": 0.18679713109271964,
+          "analytic": 0.18668778997501817,
+          "error": 0.00010934111770147248,
+          "external": -0.01320286890728039,
+          "max_balance_error": 2.0816681711721685e-17,
+          "max_actual_source_error": 1.3444106938820255e-17,
+          "matrix_head": 0.6239959015610279
+        },
+        {
+          "mode": 1,
+          "steps": 16,
+          "macro": 0.18674276608771767,
+          "analytic": 0.18668778997501817,
+          "error": 5.4976112699500757e-05,
+          "external": -0.013257233912282439,
+          "max_balance_error": 9.8879238130678e-17,
+          "max_actual_source_error": 1.5287250632045613e-17,
+          "matrix_head": 0.6239182372681681
+        },
+        {
+          "mode": 1,
+          "steps": 32,
+          "macro": 0.18671535515114665,
+          "analytic": 0.18668778997501817,
+          "error": 2.7565176128480084e-05,
+          "external": -0.013284644848852726,
+          "max_balance_error": 6.349087922075114e-16,
+          "max_actual_source_error": 3.344763702117781e-17,
+          "matrix_head": 0.6238790787873523
+        },
+        {
+          "mode": 1,
+          "steps": 64,
+          "macro": 0.1867015919355429,
+          "analytic": 0.18668778997501817,
+          "error": 1.3801960524723045e-05,
+          "external": -0.013298408064457777,
+          "max_balance_error": 6.591949208711867e-16,
+          "max_actual_source_error": 2.485533480423019e-17,
+          "matrix_head": 0.6238594170507755
+        },
+        {
+          "mode": 1,
+          "steps": 128,
+          "macro": 0.18669469581003142,
+          "analytic": 0.18668778997501817,
+          "error": 6.90583501325448e-06,
+          "external": -0.013305304189971032,
+          "max_balance_error": 2.445960101127298e-15,
+          "max_actual_source_error": 3.333921680392926e-17,
+          "matrix_head": 0.623849565442902
+        },
+        {
+          "mode": 1,
+          "steps": 256,
+          "macro": 0.18669124410766344,
+          "analytic": 0.18668778997501817,
+          "error": 3.454132645269725e-06,
+          "external": -0.013308755892330028,
+          "max_balance_error": 6.543376951384516e-15,
+          "max_actual_source_error": 3.983087731168622e-17,
+          "matrix_head": 0.6238446344395191
+        },
+        {
+          "mode": 1,
+          "steps": 512,
+          "macro": 0.18668951734532366,
+          "analytic": 0.18668778997501817,
+          "error": 1.727370305487641e-06,
+          "external": -0.0133104826546879,
+          "max_balance_error": 1.1546319456101628e-14,
+          "max_actual_source_error": 3.6629092771064964e-17,
+          "matrix_head": 0.6238421676361765
+        },
+        {
+          "mode": 2,
+          "steps": 8,
+          "macro": 0.2264057378145609,
+          "analytic": 0.2266244200499637,
+          "error": 0.00021868223540280618,
+          "external": 0.026405737814560785,
+          "max_balance_error": 9.020562075079397e-17,
+          "max_actual_source_error": 1.9949319973733282e-17,
+          "matrix_head": 1.7520081968779442
+        },
+        {
+          "mode": 2,
+          "steps": 16,
+          "macro": 0.22651446782456475,
+          "analytic": 0.2266244200499637,
+          "error": 0.000109952225398946,
+          "external": 0.026514467824564895,
+          "max_balance_error": 1.6653345369377348e-16,
+          "max_actual_source_error": 1.951563910473908e-17,
+          "matrix_head": 1.7521635254636638
+        },
+        {
+          "mode": 2,
+          "steps": 32,
+          "macro": 0.22656928969770473,
+          "analytic": 0.2266244200499637,
+          "error": 5.513035225895857e-05,
+          "external": 0.02656928969770562,
+          "max_balance_error": 8.951173136040325e-16,
+          "max_actual_source_error": 4.0549161250957866e-17,
+          "matrix_head": 1.7522418424252926
+        },
+        {
+          "mode": 2,
+          "steps": 64,
+          "macro": 0.2265968161289161,
+          "analytic": 0.2266244200499637,
+          "error": 2.7603921047586466e-05,
+          "external": 0.026596816128915426,
+          "max_balance_error": 6.696032617270475e-16,
+          "max_actual_source_error": 2.439454888092385e-17,
+          "matrix_head": 1.7522811658984516
+        },
+        {
+          "mode": 2,
+          "steps": 128,
+          "macro": 0.22661060837994257,
+          "analytic": 0.2266244200499637,
+          "error": 1.3811670021124378e-05,
+          "external": 0.026610608379941662,
+          "max_balance_error": 8.951173136040325e-16,
+          "max_actual_source_error": 1.8865117801247777e-17,
+          "matrix_head": 1.7523008691142035
+        },
+        {
+          "mode": 2,
+          "steps": 256,
+          "macro": 0.22661751178465597,
+          "analytic": 0.2266244200499637,
+          "error": 6.908265307720152e-06,
+          "external": 0.02661751178466132,
+          "max_balance_error": 5.35682609381638e-15,
+          "max_actual_source_error": 3.5453411040275995e-17,
+          "matrix_head": 1.752310731120937
+        },
+        {
+          "mode": 2,
+          "steps": 512,
+          "macro": 0.22662096530938713,
+          "analytic": 0.2266244200499637,
+          "error": 3.4547405765583683e-06,
+          "external": 0.026620965309373232,
+          "max_balance_error": 1.3891665595622271e-14,
+          "max_actual_source_error": 4.1057381019310446e-17,
+          "matrix_head": 1.7523156647276958
+        }
+      ]
+    },
+    {
+      "optimization": "O2",
+      "source_sha256": "b71ef77967337b7bb81eaabf1a031a5f4e75657d48f7159af982ff4f50f65701",
+      "probe_sha256": "32bab32249a4dffccf7bb2296558d6c08126b530bc60974b5192fdc585406bf1",
+      "fixture_sha256": "d67fa8fa0d33b4309a477d17fab729b553aa0ce3d6d869821f5367de024113dd",
+      "executable_sha256": "706b9394461370353bbb45b27f0d866812cc3ba3a474f94083f58f9177a2f3b9",
+      "flags": [
+        "-O2",
+        "-ffree-line-length-none"
+      ],
+      "seconds": 0.21531020011752844,
+      "rows": [
+        {
+          "mode": 1,
+          "steps": 8,
+          "macro": 0.18679713109271964,
+          "analytic": 0.18668778997501817,
+          "error": 0.00010934111770147248,
+          "external": -0.01320286890728039,
+          "max_balance_error": 2.0816681711721685e-17,
+          "max_actual_source_error": 1.3444106938820255e-17,
+          "matrix_head": 0.6239959015610279
+        },
+        {
+          "mode": 1,
+          "steps": 16,
+          "macro": 0.18674276608771767,
+          "analytic": 0.18668778997501817,
+          "error": 5.4976112699500757e-05,
+          "external": -0.013257233912282439,
+          "max_balance_error": 9.8879238130678e-17,
+          "max_actual_source_error": 1.5287250632045613e-17,
+          "matrix_head": 0.6239182372681681
+        },
+        {
+          "mode": 1,
+          "steps": 32,
+          "macro": 0.18671535515114665,
+          "analytic": 0.18668778997501817,
+          "error": 2.7565176128480084e-05,
+          "external": -0.013284644848852726,
+          "max_balance_error": 6.349087922075114e-16,
+          "max_actual_source_error": 3.344763702117781e-17,
+          "matrix_head": 0.6238790787873523
+        },
+        {
+          "mode": 1,
+          "steps": 64,
+          "macro": 0.1867015919355429,
+          "analytic": 0.18668778997501817,
+          "error": 1.3801960524723045e-05,
+          "external": -0.013298408064457777,
+          "max_balance_error": 6.591949208711867e-16,
+          "max_actual_source_error": 2.485533480423019e-17,
+          "matrix_head": 0.6238594170507755
+        },
+        {
+          "mode": 1,
+          "steps": 128,
+          "macro": 0.18669469581003142,
+          "analytic": 0.18668778997501817,
+          "error": 6.90583501325448e-06,
+          "external": -0.013305304189971032,
+          "max_balance_error": 2.445960101127298e-15,
+          "max_actual_source_error": 3.333921680392926e-17,
+          "matrix_head": 0.623849565442902
+        },
+        {
+          "mode": 1,
+          "steps": 256,
+          "macro": 0.18669124410766344,
+          "analytic": 0.18668778997501817,
+          "error": 3.454132645269725e-06,
+          "external": -0.013308755892330028,
+          "max_balance_error": 6.543376951384516e-15,
+          "max_actual_source_error": 3.983087731168622e-17,
+          "matrix_head": 0.6238446344395191
+        },
+        {
+          "mode": 1,
+          "steps": 512,
+          "macro": 0.18668951734532366,
+          "analytic": 0.18668778997501817,
+          "error": 1.727370305487641e-06,
+          "external": -0.0133104826546879,
+          "max_balance_error": 1.1546319456101628e-14,
+          "max_actual_source_error": 3.6629092771064964e-17,
+          "matrix_head": 0.6238421676361765
+        },
+        {
+          "mode": 2,
+          "steps": 8,
+          "macro": 0.2264057378145609,
+          "analytic": 0.2266244200499637,
+          "error": 0.00021868223540280618,
+          "external": 0.026405737814560785,
+          "max_balance_error": 9.020562075079397e-17,
+          "max_actual_source_error": 1.9949319973733282e-17,
+          "matrix_head": 1.7520081968779442
+        },
+        {
+          "mode": 2,
+          "steps": 16,
+          "macro": 0.22651446782456475,
+          "analytic": 0.2266244200499637,
+          "error": 0.000109952225398946,
+          "external": 0.026514467824564895,
+          "max_balance_error": 1.6653345369377348e-16,
+          "max_actual_source_error": 1.951563910473908e-17,
+          "matrix_head": 1.7521635254636638
+        },
+        {
+          "mode": 2,
+          "steps": 32,
+          "macro": 0.22656928969770473,
+          "analytic": 0.2266244200499637,
+          "error": 5.513035225895857e-05,
+          "external": 0.02656928969770562,
+          "max_balance_error": 8.951173136040325e-16,
+          "max_actual_source_error": 4.0549161250957866e-17,
+          "matrix_head": 1.7522418424252926
+        },
+        {
+          "mode": 2,
+          "steps": 64,
+          "macro": 0.2265968161289161,
+          "analytic": 0.2266244200499637,
+          "error": 2.7603921047586466e-05,
+          "external": 0.026596816128915426,
+          "max_balance_error": 6.696032617270475e-16,
+          "max_actual_source_error": 2.439454888092385e-17,
+          "matrix_head": 1.7522811658984516
+        },
+        {
+          "mode": 2,
+          "steps": 128,
+          "macro": 0.22661060837994257,
+          "analytic": 0.2266244200499637,
+          "error": 1.3811670021124378e-05,
+          "external": 0.026610608379941662,
+          "max_balance_error": 8.951173136040325e-16,
+          "max_actual_source_error": 1.8865117801247777e-17,
+          "matrix_head": 1.7523008691142035
+        },
+        {
+          "mode": 2,
+          "steps": 256,
+          "macro": 0.22661751178465597,
+          "analytic": 0.2266244200499637,
+          "error": 6.908265307720152e-06,
+          "external": 0.02661751178466132,
+          "max_balance_error": 5.35682609381638e-15,
+          "max_actual_source_error": 3.5453411040275995e-17,
+          "matrix_head": 1.752310731120937
+        },
+        {
+          "mode": 2,
+          "steps": 512,
+          "macro": 0.22662096530938713,
+          "analytic": 0.2266244200499637,
+          "error": 3.4547405765583683e-06,
+          "external": 0.026620965309373232,
+          "max_balance_error": 1.3891665595622271e-14,
+          "max_actual_source_error": 4.1057381019310446e-17,
+          "matrix_head": 1.7523156647276958
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No saturation transition, empty pore seepage, flow limiter or full macro native claim.",
+    "Positive-pressure algebraic state is solved jointly with actual exchange; it is not inferred by inverting constant saturated theta."
+  ]
+}

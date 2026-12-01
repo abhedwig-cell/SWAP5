@@ -1,0 +1,59 @@
+{
+  "scope": "Variable-alpha/common-theta continuum recruitment with pure sorption and active inflow. Rising unsaturated regime only; independent Abel discrete limit plus temporal refinement, not full original model.",
+  "controls": [
+    {
+      "alpha": 0.0,
+      "Abel_discrete_level_difference": 0.0
+    }
+  ],
+  "variable_alpha_refinement": [
+    {
+      "alpha": 0.5,
+      "refinement": [
+        {
+          "steps": 16,
+          "level": 0.24229103233425975,
+          "theta": 0.20154179353314805,
+          "max_balance_residual": 3.469446951953614e-17
+        },
+        {
+          "steps": 32,
+          "level": 0.24243603420777912,
+          "theta": 0.20151279315844417,
+          "max_balance_residual": 1.7839896226945484e-14
+        },
+        {
+          "steps": 64,
+          "level": 0.2425114911975594,
+          "theta": 0.20149770176048812,
+          "max_balance_residual": 1.1220191442617988e-14
+        },
+        {
+          "steps": 128,
+          "level": 0.242550288837058,
+          "theta": 0.2014899422325884,
+          "max_balance_residual": 1.6306400674181987e-15
+        },
+        {
+          "steps": 256,
+          "level": 0.24257007138418388,
+          "theta": 0.20148598572316323,
+          "max_balance_residual": 8.326672684688674e-16
+        },
+        {
+          "steps": 512,
+          "level": 0.24258009970751226,
+          "theta": 0.20148398005849755,
+          "max_balance_residual": 1.429412144204889e-15
+        }
+      ],
+      "last_level_gap": 1.0028323328387101e-05
+    }
+  ],
+  "real_work_refusal": "Declared cohort age-integral work limit",
+  "refusal_state_unchanged": true,
+  "direct_smaller_retry_exact": true,
+  "own_full_history_native_exact": true,
+  "same_state_balance_tolerance": 2e-14,
+  "seconds": 1.3220438999123871
+}
