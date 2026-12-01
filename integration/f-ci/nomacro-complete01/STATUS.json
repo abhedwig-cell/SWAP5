@@ -369,7 +369,7 @@
   "recovery_point": "docs/science/NOMACRO_RIA12_TEMPERATURE_ROUTES25.md",
   "external_blocker": null,
   "test_selection": {
-    "candidate": "12839fb7d90fa7b37e978c70e00ce464b24e27e0",
+    "candidate": "f827dad8b99434b67272d9dc0f42edc38f552f8d",
     "groups": {
       "inactive_aquifer26_preflight": {
         "changed_dependency": "Only active RIA input admission for SWBR=1 or absent card when SWSOLU=0; original private CDE reader is guarded by actual mod_swap_base:SWSOLU1. Physical equations and native provider unchanged.",
@@ -39105,7 +39105,7 @@
     "scientific_equivalence": "NOT_QUALIFIED",
     "canonical_admission": false,
     "RC3_changed": false,
-    "qualification_selection_candidate": "12839fb7d90fa7b37e978c70e00ce464b24e27e0",
+    "qualification_selection_candidate": "f827dad8b99434b67272d9dc0f42edc38f552f8d",
     "preflight_failure_v1": "Real original output adapter retained a redundant inactive SWBR0 guard; failed before compiler/model execution, original RESULT preserved.",
     "actual_Windows_source_preflight": "eeb9d120342e51057e03ecf79253819746e4abb3",
     "actual_source_preflight_result": "inactive-aquifer-reader26-source-preflight-v2/RESULT.json",
@@ -39122,6 +39122,7 @@
     "actual_Windows_O2_seconds": 565.2874539000914,
     "accepted_original_prefix_subset": "INACTIVE_AQUIFER26_ACCEPTED_ORIGINAL_PREFIXES_RAW_V1.json",
     "accepted_original_prefix_subset_sha256": "9c205dc8d2c837c5597e06f86c657ec3968d61013d51b1c3f41ba68b0f257d1a",
-    "old_full35_periods_replayed": 0
+    "old_full35_periods_replayed": 0,
+    "portable_status": "SELECTED_EXACT_COMPACT_ACCEPTED_PREFIX_TRANSPORT_FRESH_TWO_DAY_NATIVE_NO_OLD_FULL_PERIODS"
   }
 }
