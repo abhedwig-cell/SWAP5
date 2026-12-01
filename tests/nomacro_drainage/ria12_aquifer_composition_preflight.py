@@ -65,8 +65,12 @@ def main():
       for name,path in providers:
        relative=path.relative_to(R).as_posix();working=path.read_bytes();canonical=git('show','HEAD:'+relative);blob=git('rev-parse','HEAD:'+relative).decode().strip()
        assert indexed_text(working,relative,blob,attrs[relative]),'Foreign actual working source: '+name
-       assert (output/name).read_bytes()==canonical,'Changed existing physical/native provider: '+name
-       provider_custody[name]=dict(actual_Git_blob=blob,actual_Git_sha256=SHA(canonical),actual_working_raw_sha256=SHA(working),actual_attributes=attrs[relative],emitted_bytes_exact_to_actual_Git=True,working_and_Git_byte_identities_not_conflated=True)
+       # The reservoir helper is emitted through the existing text writer;
+       # both native providers are copied with write_bytes. Preserve each
+       # actual writer's bytes rather than rewriting the emitted program.
+       expected=canonical if name=='mod_aquifer_solute_reservoir.f90' else working
+       emitted=(output/name).read_bytes();assert emitted==expected,'Changed existing physical/native provider: '+name
+       provider_custody[name]=dict(actual_Git_blob=blob,actual_Git_sha256=SHA(canonical),actual_working_raw_sha256=SHA(working),actual_attributes=attrs[relative],actual_emitted_sha256=SHA(emitted),actual_writer='existing-canonical-text-writer' if name=='mod_aquifer_solute_reservoir.f90' else 'existing-raw-byte-copy',emitted_bytes_exact_to_actual_writer=True,working_and_Git_byte_identities_not_conflated=True)
       for field in ['donor_flags','unchanged_donor_objects','donor_modules','ttutil_modules','ttutil_library']:assert after[field]==before[field]
       changed=sorted(name for name in set(before['generated'])|set(after['generated']) if before['generated'].get(name)!=after['generated'].get(name))
       q['contexts'].append(dict(case=case,optimization=opt,actual_domain=domain,actual_zero_aquifer_domain=prior_domain,actual_accepted_archive=previous.record['archive'],actual_accepted_archive_sha256=previous.record['sha256'],actual_original_BUILD_sha256=SHA(previous.get(address+'/BUILD.json')),complete_old_zero_aquifer_program_closure=True,zero_aquifer_input_is_program_comparison_not_old_trajectory_rebinding=True,actual_zero_aquifer_emission=before,actual_aquifer_emission=after,actual_changed_or_added_generated_sources=changed,existing_physical_AQ_and_RIA_providers_literal=True,actual_provider_custody=provider_custody,actual_provider_attribute_commands=commands));save()
