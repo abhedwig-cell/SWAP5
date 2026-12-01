@@ -414,11 +414,16 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
     if polish not in (ALWAYS_WATER_POLISH, RIA12_WATER_POLISH):
         raise ValueError('Unknown experimental water polishing policy')
     if polish == RIA12_WATER_POLISH:
-        from ria12_water_polish import selection as polish_selection
-        polish_selection(directory, original_output)
-        from ria12_water_polish import TIME_POLICY as RIA_POLISH_TIME_POLICY
-        if policy != RIA_POLISH_TIME_POLICY:
-            raise ValueError('RIA water polishing requires physical-iteration growth v2')
+        from ria12_water_polish import thermal_aquifer_selection
+        thermal=thermal_aquifer_selection(directory,original_output,policy,report['nodes'])
+        if thermal is not None:
+            report={**report,'thermal_aquifer_water_polish_policy':polish}
+        else:
+            from ria12_water_polish import selection as polish_selection
+            polish_selection(directory, original_output)
+            from ria12_water_polish import TIME_POLICY as RIA_POLISH_TIME_POLICY
+            if policy != RIA_POLISH_TIME_POLICY:
+                raise ValueError('RIA water polishing requires physical-iteration growth v2')
     if root_mass_reference is not None:
         from root_mass_reference import POLICY,validate_domain
         if root_mass_reference!=POLICY:raise ValueError('Unknown corrected root mass reference')
