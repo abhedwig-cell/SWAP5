@@ -258,3 +258,17 @@ matched against actual retained Git ZIP members before own-resource release.
 The shared cleanup preserves original TTUTIL/RIA readers, J and current inputs;
 its two known absent worktree administration records remain blocked with no
 deletion or permissions workaround. The main migration lifecycle stays active.
+
+
+Independent original V1 box-release run46722510615 at9b64cc8f49 completes both
+35-day/cold/native/public gates, then both full continuations stop at the same
+original1054 clock floor after1018new accepted rows through1053. O0 original ZIP
+18771982bytes SHA5e431724d94ed50b9c03dd8c4cf860a9130e922ca0d4a9e5979ecce206103835;
+O2 original ZIP18750140bytes SHAef14dd9e117a97a70843e7ec636a79ede738381146d9bc88a1bc277d11800250.
+Both original artifacts, source/controller capsules, reader reuse and API/logs
+remain exact. No original TTUTIL executable was recompiled or its source/path
+rewritten. The workflow step label inherited the earlier configured-DTMAX name;
+the actual CLI and genuine BUILD explicitly select V1, and those original bytes
+stay unchanged. This failure now spans both authentic controlled chemical roles;
+it is not attributed solely to positive soil-aquifer transfer. No full portable
+PASS or global closure follows from a successful accepted prefix.

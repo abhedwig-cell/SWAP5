@@ -92,14 +92,34 @@ def audit(revision):
     proof = GitArchiveSource(R, revision); reports = {}
     with ExitStack() as stack:
         original_inputs = material(proof)
-        for variant, producer, workflow in [('V1', '178c3e8321490800961830ea38704841703ff936', '.github/workflows/nomacro-aquifer-exchange29-ubuntu.yml'),
-                                             ('V2', '3d53c67398d6ec1491a8909f918f1bebba5651ce', '.github/workflows/nomacro-aquifer-exchange29-dtmax.yml')]:
+        for variant, producer, workflow, case in [('V1', '178c3e8321490800961830ea38704841703ff936', '.github/workflows/nomacro-aquifer-exchange29-ubuntu.yml', 'soil-transfer'),
+                                             ('V2', '3d53c67398d6ec1491a8909f918f1bebba5651ce', '.github/workflows/nomacro-aquifer-exchange29-dtmax.yml', 'soil-transfer'),
+                                             ('V1-box', '9b64cc8f49f34f8ab93c544a568892e53ae91f8f', '.github/workflows/nomacro-aquifer-exchange29-box-release.yml', 'box-release')]:
             for opt in ['O0', 'O2']:
                 stem = 'AQUIFER_EXCHANGE29_' + ('DTMAX_' if variant == 'V2' else '') + 'FIRST_UBUNTU_' + opt + '_ORIGINAL_V1'
-                store = Archive(proof, stem, stack); profile = 'runtime/soil-transfer-first35'; full = 'runtime/soil-transfer-full'
+                if variant == 'V1-box': stem = 'AQUIFER_EXCHANGE29_ORIGINAL_BOX_UBUNTU_' + opt + '_V1'
+                store = Archive(proof, stem, stack)
+                if variant == 'V1-box':
+                    original_oracle = Archive(proof, 'AQUIFER_EXCHANGE29_DTMAX_FIRST_UBUNTU_' + opt + '_ORIGINAL_V1', stack)
+                    restored = json.loads(store.get('original-aquifer-reuse/RESULT.json'))
+                    assert restored['status'] == 'EXACT_ORIGINAL_TTUTIL_READER_RESTORED_AT_UNCHANGED_PATH_WITH_ORIGINAL_SOURCE_COMPILER_SDK_IDENTITY'
+                    assert restored['original_source_path_or_record_fields_rewritten'] is False
+                    assert restored['compiler_executions'] == restored['model_executions'] == 0
+                    assert restored['actual_original_archive_sha256'] == original_oracle.record['sha256']
+                    assert restored['actual_original_record_sha256'] == SHA(original_oracle.get('runtime/original-aquifer-reader/RESULT.json'))
+                    for name, record in restored['copied'].items():
+                        raw = original_oracle.get(name)
+                        assert len(raw) == record['bytes'] and SHA(raw) == record['sha256']
+                        assert record['path'] == '/home/runner/work/_temp/exchange29-dtmax/' + name
+                    class OriginalReaderDependency:
+                        def __init__(self, base, original): self.base, self.original, self.names = base, original, base.names
+                        def get(self, name):
+                            return (self.original if name.startswith(('compiled/original-aquifer-reader/', 'runtime/original-aquifer-reader/')) else self.base).get(name)
+                    store = OriginalReaderDependency(store, original_oracle)
+                profile = 'runtime/' + case + '-first35'; full = 'runtime/' + case + '-full'
                 first = json.loads(store.get(profile + '/RESULT.json')); failed = json.loads(store.get(full + '/RESULT.json'))
                 assert first['actual_source'] == first['actual_binary_producer_source'] == producer and first['days'] == 35
-                assert first['water_polish_policy'] == ('ria12-aquifer-complete-terminal-water-receipt-v1' if variant == 'V1'
+                assert first['water_polish_policy'] == ('ria12-aquifer-complete-terminal-water-receipt-v1' if variant != 'V2'
                     else 'ria12-aquifer-complete-terminal-configured-dtmax-trial-v2')
                 assert failed['status'] == 'FAILED_ACTUAL_FULL_CONTINUATION_NOT_QUALIFIED'
                 assert failed['failure_phase'] == 'PRIMARY_CONTINUATION' and 'Missing' in failed['error'] and 'HYBRID_DAY_RETURN' in failed['error']
@@ -114,24 +134,24 @@ def audit(revision):
                 assert b'Implicit original retry reached clock resolution' in store.get(full + '/continuation/original/donor.stderr')
                 assert b'HYBRID_DAY_RETURN 1053' in store.get(full + '/continuation/original/donor.stdout')
                 assert b'HYBRID_DAY_RETURN 1054' not in store.get(full + '/continuation/original/donor.stdout')
-                assert not any(name.startswith('runtime/box-release-') for name in store.names)
-                build = 'compiled/soil-transfer/bundle'; raw_build = store.get(build + '/BUILD.json'); compiled = json.loads(raw_build)
+                assert not any(name.startswith('runtime/' + ('box-release' if case == 'soil-transfer' else 'soil-transfer') + '-') for name in store.names)
+                build = 'compiled/' + case + '/bundle'; raw_build = store.get(build + '/BUILD.json'); compiled = json.loads(raw_build)
                 assert SHA(raw_build) == first['actual_BUILD_sha256'] == failed['actual_BUILD_sha256']
                 for name, digest in compiled['identity']['donor_generated'].items(): assert SHA(store.get(build + '/' + name)) == digest
                 for key, name in [('donor', 'day_donor'), ('kernel', 'day_kernel')]: assert SHA(store.get(build + '/' + name)) == compiled['executable_sha256'][key]
                 last = json.loads(continuation.splitlines()[-1]); checkpoint(store, full + '/continuation', 1053, last)
-                native_report = native(store, 'runtime/soil-transfer-native', profile, build, 'inputs/soil-transfer', first['selected'], 34,
+                native_report = native(store, 'runtime/' + case + '-native', profile, build, 'inputs/' + case, first['selected'], 34,
                                        'compiled/original-aquifer-reader/original_aquifer_reader')
-                public = observe(store, 'runtime/soil-transfer-public', store, profile)
+                public = observe(store, 'runtime/' + case + '-public', store, profile)
                 reports[variant + '-' + opt] = dict(source=source(store, producer, workflow),
                     original_input_inverse=inputs(store, 'inputs', original_inputs), accepted_prefix=budget,
                     passed_original35=short_ledger(ReadView(store, profile)),
                     exact_original_short_cold=cold(store, profile, store, profile + '/trajectory', plain, first['cold']),
                     native=native_report, public=public, actual_original_full_failure_sha256=SHA(store.get(full + '/RESULT.json')),
-                    full_period_status_unchanged=failed['status'], original_box_release_executed=False)
-        return dict(status='FOUR_GENUINE_PORTABLE_FULL_CLOCK_FAILURES_AND_PASSED_SHORT_NATIVE_PUBLIC_ACCEPTED_PREFIX_ROLES_INDEPENDENTLY_VERIFIED',
+                    full_period_status_unchanged=failed['status'], original_case=case, original_TTUTIL_reader_reused_without_recompilation=(case == 'box-release'))
+        return dict(status='SIX_GENUINE_PORTABLE_FULL_CLOCK_FAILURES_AND_PASSED_SHORT_NATIVE_PUBLIC_ACCEPTED_PREFIX_ROLES_INDEPENDENTLY_VERIFIED',
                     archive_source=revision, actual_controller_sha256=SHA(Path(__file__).read_bytes()), contexts=reports,
-                    full_period_passes=0, failed_full_periods=4, original_accepted_prefix_days_per_context=1053,
+                    full_period_passes=0, failed_full_periods=6, original_accepted_prefix_days_per_context=1053,
                     original_failure_roles_preserved=True, model_executions=0, compiler_executions=0, canonical_admission=False)
 
 
