@@ -36,9 +36,10 @@ class WaterState:
 
 class CutAwareWater(IntegratedReferenceCandidate):
     tag=b'S3W00001'
+    reference_type=SourceAgeOwner
 
     def __init__(self,soil,calibration,anchor_hash,anchor=None):
-        super().__init__(SourceAgeOwner(soil,calibration,anchor_hash))
+        super().__init__(self.reference_type(soil,calibration,anchor_hash))
         self.anchor=anchor
 
     def identity(self):
@@ -143,11 +144,11 @@ class CutAwareWater(IntegratedReferenceCandidate):
         _,base=self.basis(old,end,head,tick)
         if base['macro']<=old.macro:raise WorkLimit('Full candidate needs strictly growing support')
         frame=FutureMaterial(old.time,end,old.theta,base['theta'],old.macro/.05,base['macro']/.05)
-        history=ReferenceHistory(old.history.anchor,(frame,),1)
+        history=ReferenceHistory(old.history.anchor,old.history.future+(frame,),old.history.revision+1)
         self.reference.validate(history,tick)
         T=self.reference.value(history,end,tick)
-        point=WaterState(end,head,base['theta'],base['matrix'],base['macro'],old.boundary+base['boundary'],T,history,1)
-        control=KinkControl(self,history,point,tick,PHI2,bounded_cut=True)
+        point=WaterState(end,head,base['theta'],base['matrix'],base['macro'],old.boundary+base['boundary'],T,history,old.revision+1)
+        control=self.make_control(old,history,point,tick)
         event=control.time_event();cuts=(0.,math.sqrt(event['elapsed']),math.sqrt(end-old.time))
         J=0.;Bcheck=0.;pieces=[]
         for lo,hi in zip(cuts,cuts[1:]):
@@ -164,11 +165,17 @@ class CutAwareWater(IntegratedReferenceCandidate):
         return r,point,dict(integrated_exchange=J,integrated_boundary=base['boundary'],matrix_residual=r,macro_residual=rm,
             independent_boundary_quadrature_difference=Bcheck-base['boundary'],panels=pieces,time_event=event)
 
+    def make_control(self,old,history,point,tick):
+        return KinkControl(self,history,point,tick,PHI2,bounded_cut=True)
+
+    def prepare_step(self,old,end,tick):
+        if old.history.future:raise WorkLimit('Committed-source continuation not yet qualified')
+
     def advance(self,old,end,policy=Policy()):
         used,tick=self.reference.budget(policy.max_evaluations)
         self.validate(old,tick)
-        if old.history.future:raise WorkLimit('Committed-source continuation not yet qualified')
         if not math.isfinite(end) or not old.time<end<=1.3:raise ValueError('Coupled step time domain')
+        self.prepare_step(old,end,tick)
         proof,upper=self.structure(old,end,tick)
         lo=old.head;hi=upper;fl,_=self.basis(old,end,lo,tick);fh,_=self.basis(old,end,hi,tick)
         if not fl<0<fh:raise WorkLimit('Darcy predictor bracket')

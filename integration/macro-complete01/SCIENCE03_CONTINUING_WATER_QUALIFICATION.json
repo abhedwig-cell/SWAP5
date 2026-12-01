@@ -1,0 +1,165 @@
+{
+  "status": "SELECTED_SECOND_AND_THIRD_OWN_WATER_CONTINUATION_QUALIFIED",
+  "contract": "SCIENCE03_CONTINUING_WATER_CONTRACT.json",
+  "source_checkpoint": "c256410c121d042ea226b21f7c9a6af0e229c634",
+  "complete_native": "S3W00002",
+  "O0_O2_state_and_diagnostics_exact": true,
+  "first_physical_state_exact_to_preceding_owner": true,
+  "first_time": 0.5078125,
+  "second_time": 0.515625,
+  "third_time": 0.51953125,
+  "second_head": -12.019715022829912,
+  "third_head": -11.642498594778099,
+  "second_work": 14153,
+  "third_work": 17600,
+  "real_refusal": {
+    "reason": "Reference-history material work limit",
+    "work": 8001,
+    "trace": [
+      {
+        "head": -12.019735293966397,
+        "residual": -1.376052007935483e-08,
+        "work": 5241
+      }
+    ],
+    "cap": 8000
+  },
+  "refusal_state_exact": true,
+  "direct_smaller_retry_exact": true,
+  "rejected_token_refused": true,
+  "proposal_cache_cleared": true,
+  "cold_own_second_and_third_exact": true,
+  "source_reference_queries": [
+    {
+      "time": 0.5,
+      "reference": 0.0016314066216105896,
+      "work": 5
+    },
+    {
+      "time": 0.5077125,
+      "reference": 0.0016563217514126165,
+      "work": 77
+    },
+    {
+      "time": 0.5078124,
+      "reference": 0.001656641397583995,
+      "work": 77
+    },
+    {
+      "time": 0.5078124999,
+      "reference": 0.0016566417171909118,
+      "work": 77
+    },
+    {
+      "time": 0.5078124999999,
+      "reference": 0.0016566417175105184,
+      "work": 77
+    },
+    {
+      "time": 0.5078124999999999,
+      "reference": 0.0016566417175108382,
+      "work": 77
+    },
+    {
+      "time": 0.5078125,
+      "reference": 0.0016566417175108387,
+      "work": 77
+    },
+    {
+      "time": 0.5078125000000001,
+      "reference": 0.0016566417175108389,
+      "work": 85
+    },
+    {
+      "time": 0.5078125000001,
+      "reference": 0.0016566417175111585,
+      "work": 85
+    },
+    {
+      "time": 0.5078125001,
+      "reference": 0.0016566417178307661,
+      "work": 85
+    },
+    {
+      "time": 0.5078126,
+      "reference": 0.0016566420374541674,
+      "work": 85
+    },
+    {
+      "time": 0.5079125,
+      "reference": 0.0016569616047402381,
+      "work": 85
+    },
+    {
+      "time": 0.51171875,
+      "reference": 0.001669078642355529,
+      "work": 85
+    }
+  ],
+  "source_real128_max_difference": 2.168404344971009e-19,
+  "bounded_source_preparation": {
+    "order": 12,
+    "total_material_points": 64,
+    "explicit_young_points": 20,
+    "deep_points": 44,
+    "moment_coefficients": 12,
+    "uniform_truncation_error_upper": "9.38011888287091277566200640519719700531606292035201770036841E-20",
+    "queried_rounded_curve_error_upper": "2.0209624880631237163420275989447223723407136E-19",
+    "maximum_time": 0.515625,
+    "work_policy": "Prepare all moments in one visit per fixed material point; every polynomial coefficient and explicit young source visited on a cache miss is charged. No native/state history cache required."
+  },
+  "source_direct80digit_queries": 137,
+  "source_all_values_enclosed": true,
+  "source_direct80digit_max_rounded_difference": "1.87110818570061709230114571673757819582055464511972354333654E-19",
+  "independent_continuing_flux": [
+    {
+      "time_order": 8,
+      "wall_order": 4,
+      "integrated_exchange": 0.00036631046056604603,
+      "integrated_boundary": 0.00010079561114275244,
+      "differences_from_owner": [
+        -2.168404344971009e-19,
+        -3.9302328752599536e-19,
+        -2.168404344971009e-19
+      ],
+      "matrix_defect": 2.0057740190981832e-18,
+      "macro_defect": 1.5178830414797062e-17,
+      "time_event": 2.8624616338791262e-05,
+      "max_panel_work": 10054.0
+    },
+    {
+      "time_order": 16,
+      "wall_order": 4,
+      "integrated_exchange": 0.0003663104605660458,
+      "integrated_boundary": 0.00010079561114275229,
+      "differences_from_owner": [
+        -4.336808689942018e-19,
+        -5.421010862427522e-19,
+        -2.168404344971009e-19
+      ],
+      "matrix_defect": 2.3852447794681098e-18,
+      "macro_defect": 1.496198998029996e-17,
+      "time_event": 2.8624616338791262e-05,
+      "max_panel_work": 18823.0
+    }
+  ],
+  "independent_flux_max_difference": 5.421010862427522e-19,
+  "independent_time8_to16_exchange_difference": 2.168404344971009e-19,
+  "max_reference_panel_work": 18823.0,
+  "max_route_seconds": 15.749159200116992,
+  "route_cap": 20,
+  "work_cap": 20000,
+  "limitations": [
+    "Outward real interval calculations use frozen coefficients; no formal IEEE/libm or all-quadrature global proof.",
+    "Source preparation bound covers the literal selected finite prefix sum, not its continuum quadrature error.",
+    "Independent reference panels are separate bounded assessor routes; their work counts cannot be combined and called one admitted proposal.",
+    "No production runtime change, original day66 root proof or full-period admission."
+  ],
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "next": "Bound the next own trajectory against the native DRY/WET retention seam, qualify the actual native constitutive branch and its continuous-history/cut structure before crossing it. Preserve all earlier birth maps; do not inherit phase/cycle proofs from the older reference law. Then establish time/grid/phase/options gates before production/canonical/day65/66/full-period admission."
+}
