@@ -29,5 +29,11 @@ class Archive:
   assert self.z.testzip() is None
   self.manifest_sha256=SHA(manifest)
  def get(self,name):
-  raw=self.z.read(name);item=self.names[name];assert len(raw)==item['bytes'] and SHA(raw)==item['sha256'];return raw
+  raw=self.z.read(name);item=self.names[name]
+  if isinstance(item,str):
+   # Older accepted manifests store member SHA alone; size/CRC remain in ZIP.
+   assert len(item)==64 and all(c in '0123456789abcdef' for c in item)
+   assert len(raw)==self.z.getinfo(name).file_size and SHA(raw)==item
+  else:assert len(raw)==item['bytes'] and SHA(raw)==item['sha256']
+  return raw
  def view(self,name):return View(self,name)
