@@ -182,7 +182,8 @@ class Equations:
         pending=[(a,b,'DRY' if a<wet_start else ('POLYNOMIAL' if a<entry else 'WET'))
                  for a,b in zip(seams,seams[1:])]
         audit=[];roots=[];used=0
-        while pending and used<budget:
+        reserve=1 if budget>=3 else 0
+        while pending and used<budget-reserve:
             lo,hi,region=pending.pop();used+=1
             box=I(lo,hi);result,level=self.evaluate(box,region)
             item=dict(head=[str(lo),str(hi)],region=region,level=level.record())
@@ -207,6 +208,30 @@ class Equations:
                 pending.append((lo,hi,region));break
             item['decision']='SUBDIVIDED';audit.append(item)
             pending.extend([(lo,mid,region),(mid,hi,region)])
+        # Value bounds on max(Phi,Darcy) may have irreducible width at a point.
+        # A binary split can cut that uncertainty band in two, while its union
+        # still has strict endpoint signs and a negative derivative bound.
+        # Spend one RESERVED box evaluation on that union; never increase budget.
+        if pending and used<budget and not roots and len({c for _,_,c in pending})==1:
+            region=pending[0][2];lo=min(a for a,_,_ in pending);hi=max(b for _,b,_ in pending)
+            leaves=[x for x in audit if x['region']==region and x['decision']=='RESIDUAL_EXCLUDED']
+            left=[x for x in leaves if decimal(x['head'][1])<=lo]
+            right=[x for x in leaves if decimal(x['head'][0])>=hi]
+            if left:lo=decimal(max(left,key=lambda x:decimal(x['head'][1]))['head'][0])
+            if right:hi=decimal(min(right,key=lambda x:decimal(x['head'][0]))['head'][1])
+            used+=1
+            item=dict(head=[str(lo),str(hi)],region=region,decision='UNION_UNRESOLVED')
+            try:
+                result,level=self.evaluate(I(lo,hi),region,derivative=True)
+                left_value,_=self.evaluate(I(lo),region);right_value,_=self.evaluate(I(hi),region)
+                if level.lo>0 and result.d.hi<0 and left_value.v.lo>0 and right_value.v.hi<0:
+                    item.update(decision='ONE_ROOT_IVT_MONOTONE_UNION',residual=result.v.record(),level=level.record(),
+                                derivative=result.d.record(),left_residual=left_value.v.record(),right_residual=right_value.v.record(),
+                                covered_unresolved_boxes=len(pending))
+                    roots.append(item);pending=[]
+            except ValueError:
+                pass
+            audit.append(item)
         status='UNKNOWN' if pending else ('EXACTLY_ONE_ROOT' if len(roots)==1 else 'ROOT_COUNT_'+str(len(roots)))
         return dict(status=status,boxes_used=used,budget=budget,roots=roots,audit=audit,
                     unresolved=[dict(head=[str(a),str(b)],region=c) for a,b,c in pending],
