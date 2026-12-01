@@ -1,0 +1,167 @@
+{
+  "status": "SELECTED_CONSTITUTIVE_TIME_CORRECTION_NATIVE_RETRY_QUALIFIED",
+  "source_checkpoint": "54e0db3fe53974b8893bdc0d990a09e45266e198",
+  "native": "S3W00006",
+  "physical_law_unchanged": "max(Phi,Darcy)=whole-wall Darcy+nonnegative absorption excess; same actual state, material birth maps and source reference.",
+  "numerical_change": "Split the stock/boundary and Darcy integral at native constitutive theta seams. Use the same split Darcy8integral in predictor and full residual; integrate only the smaller absorption excess with sqrt-time4and its contact/constitutive cuts. Different unsplit time rules had introduced a spurious correction much larger than the true excess.",
+  "O0_O2_water_native_diagnostics_exact": true,
+  "head": -9.645939078911683,
+  "time": 0.53515625,
+  "work": 12175,
+  "matrix_residual": 9.025983085941824e-18,
+  "macro_residual": -2.404218317486606e-17,
+  "integrated_whole_wall_Darcy": 0.00018446957625178358,
+  "integrated_absorption_excess": 3.2673680496941017e-10,
+  "whole_Darcy_moving_cut_derivative_fine_FD_max_difference": 7.632597082574827e-13,
+  "source_preparation": {
+    "origin": 0.53125,
+    "maximum_time": 0.53515625,
+    "completed_frames": 6,
+    "material_points": 112,
+    "deep_points": 96,
+    "explicit_young_points": 16,
+    "moment_coefficients": 12,
+    "uniform_truncation_error_upper": "4.62319281969014078217813250782565904322815316733396618375019E-19",
+    "initial_clock_enclosure": [
+      "0.00172912445205158491977158497210268141717324009074356684090573",
+      "0.00172912445205158503587494767117505034548230469226837158203125"
+    ],
+    "queried_rounded_curve_error_upper": "6.2758283378636727242673770179970868611043611E-19",
+    "policy": "One charged visit per completed material point prepares all moments. Every coefficient/young point is charged on a cache miss. Represents only completed sources for t>=origin; never a replacement for past birth maps or new sources.",
+    "method": "CENTERED12_COMPLETED_SOURCES_AGE_AT_LEAST_2_MAX_ELAPSED",
+    "center_elapsed": [
+      "0.00195312499999999999999999999999999999999999999999999999999999",
+      "0.00195312500000000000000000000000000000000000000000000000000002"
+    ],
+    "tail": "For either sign of z, bound the absolute tail by the first omitted term/(1-rho). Include tails at query z and origin z=-center; do not assume alternation for negative z."
+  },
+  "source_direct80digit_queries": 97,
+  "source_all_values_enclosed": true,
+  "source_real128_max_difference": 2.168404344971009e-19,
+  "independent_split_references": [
+    {
+      "time_order": 8,
+      "wall_order": 4,
+      "exchange": 0.00018446990298961351,
+      "boundary": 4.19361191688122e-05,
+      "difference_J": 1.0249776288134838e-15,
+      "difference_B": 6.21044556926853e-16,
+      "matrix_defect": -1.636996202654395e-15,
+      "macro_defect": 1.0009354456386177e-15,
+      "max_panel_work": 14661.0
+    },
+    {
+      "time_order": 10,
+      "wall_order": 4,
+      "exchange": 0.00018446990298866446,
+      "boundary": 4.1936119168193305e-05,
+      "difference_J": 7.592125712829745e-17,
+      "difference_B": 2.1480755542369057e-18,
+      "matrix_defect": -6.904334959659253e-17,
+      "macro_defect": 5.187907395343139e-17,
+      "max_panel_work": 17785.0
+    }
+  ],
+  "reference_panel2_time10_to12_change": 3.9302328752599536e-18,
+  "max_independent_fine_physical_difference": 7.592125712829745e-17,
+  "strict_budget_refusal": {
+    "reason": "Reference-history material work limit",
+    "work": 7001,
+    "trace": [
+      {
+        "head": -9.645942363917106,
+        "residual": -3.2674623803071595e-10,
+        "work": 5556
+      }
+    ],
+    "cap": 7000
+  },
+  "refusal_native_exact": true,
+  "direct_smaller_retry_exact": true,
+  "rejected_token_refused": true,
+  "proposal_cache_cleared": true,
+  "cold_own_step_state_native_and_diagnostics_exact": true,
+  "conditional_time_refinement": [
+    {
+      "steps": 1,
+      "max_step_work": 12175,
+      "sum_step_work": 12175,
+      "separate_final_external_inventory": -2.1521413123837263e-17
+    },
+    {
+      "steps": 2,
+      "max_step_work": 8593,
+      "sum_step_work": 16130,
+      "separate_final_external_inventory": -5.187907395343139e-17
+    },
+    {
+      "steps": 4,
+      "max_step_work": 8467,
+      "sum_step_work": 30149,
+      "separate_final_external_inventory": -6.055269133331542e-17
+    },
+    {
+      "steps": 8,
+      "max_step_work": 9530,
+      "sum_step_work": 61961,
+      "separate_final_external_inventory": 6.2341624917916505e-18
+    }
+  ],
+  "conditional_time_refinement_differences": {
+    "head": [
+      0.00029366953956788677,
+      0.00016575034222121587,
+      8.430583010543558e-05
+    ],
+    "matrix": [
+      2.6883864301385785e-08,
+      1.5178599765963696e-08,
+      7.721710881813948e-09
+    ],
+    "macro": [
+      2.2109183281469186e-08,
+      1.2656815814166e-08,
+      6.685861000249593e-09
+    ],
+    "boundary": [
+      4.774681009074577e-09,
+      2.5217839396546315e-09,
+      1.035849917126186e-09
+    ],
+    "reference": [
+      8.016171229412172e-10,
+      3.401860657319816e-10,
+      1.2909934492960629e-10
+    ]
+  },
+  "time_refinement_scope": "Same retained sixth-to-seventh span,1/2/4/8real own steps. Every step has its own unchanged20kbudget; a route is limited to20seconds. Sums over several physical steps are not one proposal. Decreasing differences do not prove full-period, full-prefix or spatial convergence, or asymptotic full-source order.",
+  "Darcy_only_negative_control": {
+    "matrix_errors_against_RK4_512": [
+      5.2345673240417057e-08,
+      2.5473072706727606e-08,
+      1.02983317429306e-08,
+      2.577765112476982e-09
+    ],
+    "RK4_256_to512_change": 3.851974295088212e-12,
+    "last_error_ratio": 3.99506211527353,
+    "scope": "Isolates coarse temporal behavior; no absorption in this reference, so it is not an oracle for the full source-history operator."
+  },
+  "next_fill_contract": "SCIENCE03_INTEGRATED_FILL_CONTRACT.json",
+  "max_route_seconds": 13.89652829989791,
+  "max_reference_panel_work": 17785.0,
+  "route_cap": 20,
+  "work_cap": 20000,
+  "limitations": [
+    "Selected static/growing unsaturated process geometry only, not the original day65/66field profile.",
+    "Counter bounds concern the retained finite material source sum. No formal all-quadrature/IEEE global root-count proof.",
+    "Conditional time refinement is incomplete as a global time/grid qualification. Full phase/cycle, dynamic geometry, topology, internal inflow, bounded stock/options and independent field applications remain open.",
+    "Independent reference panels are separate bounded assessors, not pooled proposal work."
+  ],
+  "next": "Localize and independently qualify the integrated saturation-fill event specified in SCIENCE03_INTEGRATED_FILL_CONTRACT.json, using the retained seventh native state. Handle the actual max-law contact topology without assuming the previous single-cut shape near saturation. Then compose the active/closed epoch and saturated pressure branch and qualify the own native cycle. Preserve budgets and all remaining process/time/grid/architecture/canonical/day65/66/full-application gates.",
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}

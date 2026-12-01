@@ -1,0 +1,46 @@
+{
+  "status": "SELECTED_INTEGRATED_FILL_EVENT_EXISTS_NOT_LOCALIZED",
+  "source": "audit_science03_fill_event_bounds.py",
+  "source_native_sha256": "7cf3b940fc4deb6699e99f444bc694cc3b4a18b3156135bf0fb4c8083af90f86",
+  "old_time": 0.53515625,
+  "old_head": -9.645939078911683,
+  "retained_forcing": "Same R=.05,g=.001,boundary head.5,C=.05,F=.95and original layer1. Current h is above h_entry, so the complete old->theta_s unsaturated path has rational retention and Ksat.",
+  "physical_epoch_contract": "SCIENCE03_DESATURATION_MEMORY_CONTRACT.json",
+  "event_equation": "D=F*(theta_s-theta_old); h(f) is the native inverse of theta_old+(theta_s-theta_old)*f. Bbar=g*(boundary_head-integral(h(f),f=0..1)); W_end=Wold-D+(R+Bbar)*tau. Solve D-Bbar*tau-J_integrated(tau)=0 using the actual max(Phi,Darcy) law and common nonlinear theoretical reference. No end-rate cubic is inherited.",
+  "neutral_duration": [
+    "0.00189842591597472054922254188743916097451982778431655985519385",
+    "0.00189842591597472054922254188743916097451982778431655985519399"
+  ],
+  "selected_upper_duration": [
+    "0.00390625",
+    "0.00390625"
+  ],
+  "earlier_domain_proof": "At tau<=neutral, old support can only shrink. max(Phi,D)<=Phi+D, full old support bounds Phi, and z<=zold bounds Darcy. All positive upper integrals increase with tau, so the positive bound at neutral excludes that whole earlier domain. At the selected growing upper duration, max(Phi,D)>=D and z>=zold give a strictly negative residual. Continuity of the integrable max law on the growth interval gives at least one fill-duration root.",
+  "earlier_domain_lower": [
+    "0.0000242527006355755973710962224070271776150020129188776536435246",
+    "0.0000244117074869071499371211115818916222006332741358679799552061"
+  ],
+  "upper_duration_upper": [
+    "-0.0000649524473113795941417740895266438609301986347197956584371179",
+    "-0.0000649524473113795941417740895266438609301986347197956584370903"
+  ],
+  "growth_uniqueness_derivation": "Parameterize time f=t/tau and new material birth b in[0,f]. Let q=(P*tau-D)/C>=0. For old material, tau/sqrt(age+tau*f), its common-reference gap and Darcy time amount all increase with tau. Old counter differences at tau*f and tau*b increase because x/sqrt(age+tau*x) increases with x. New theoretical production is q*sqrt(tau)*A(f), with A nondecreasing by the already proved weighted finite-source time margin. Thus new gaps and both new branch amounts q*sqrt(tau)*Phi_factor and tau*q*Darcy_factor increase. The integral of their pointwise maximum is nondecreasing. Bbar>0 makes the event residual strictly decreasing on the growth interval. Together with the two sign bounds and continuity of the integrable max law, this gives exactly one selected continuum growth-side duration root.",
+  "uniqueness_scope": "Analytical monotonicity derivation for the selected integrated continuum wall flux with its retained finite source rule, not a certificate for an unimplemented event quadrature or rounded IEEE root count.",
+  "closure": "At the located fill time retain all actual water/exchange/boundary inventories and physical wet-birth geometry. Close the active absorption epoch and retain its total theoretical contribution separately. Theoretical history is not a water inventory. Do not reuse the old active birth-reference deficit after a later release.",
+  "saturated_selected_limit": "With M=F*theta_s and intrinsic E=.12*Ksat, solve h_sat=(g*boundary_head+E*z^2/2)/(g+E*z), J=E*(z^2/2-h_sat*z), B=g*(boundary_head-h_sat). Then B+J=0 and Wprime=R-J=R+B. Stocks are continuous at fill; algebraic pressure may adjust. Qualify this branch rather than extending unsaturated Phi into a full matrix.",
+  "native_requirements": [
+    "One exact phase owner, located event time, complete active/closed theoretical history, physical birth geometry, signed ledgers, transactional trial/accepted ownership and a new explicit codec.",
+    "A release at h_sat=0 or an actual forcing event starts a new absorption activation. Existing wet material has S0_activation0and active birth-reference0; retain physical wet age separately.",
+    "Do not inherit full-cycle tests from the older end-rate or reset-reference prototypes; qualify this integrated source law with own restart, true refusal and smaller retry."
+  ],
+  "limitations": [
+    "Selected same-state linear-theta/linear-level time-integrated continuum event only; no uniqueness, localized event, discrete-quadrature root or accepted phase state.",
+    "Source counter is the retained finite material source rule with outward real bounds; no formal IEEE/libm enclosure claim.",
+    "Zero new width at neutral is a limiting contact geometry, not an accepted zero-width FutureMaterial native frame.",
+    "No original day66 root or full-field implication; no saturation epoch closure, saturated continuation or desaturation inherited from the older end-rate prototype."
+  ],
+  "production_changed": false,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}

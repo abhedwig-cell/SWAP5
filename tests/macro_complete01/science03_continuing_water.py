@@ -142,6 +142,7 @@ class ContinuingControl(KinkControl):
             phi+=cut*w/2*self.gamma*self.speed*self.smax*(gap/self.range)**self.alpha
         darcy=E*self.speed*(-h*(age-cut*cut)+self.speed*(age*age-cut**4)/2)
         return dict(time=t,head=h,theta=theta,reference=T,flux=old_flux+phi+darcy,old=old_rows,
+            whole_wall_darcy=E*(z*z/2-h*z),
             new=dict(kind=mode,cut_age=cut*cut,iterations=iterations,phi=phi,darcy=darcy,cut_certificate=witness),boundary=.001*(.5-h))
 
 
