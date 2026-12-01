@@ -23,8 +23,8 @@ def native(raw,day,nodes):
     return files,meta
 
 
-def ledgers(data):
-    assert len(data)==400 and [r['day'] for r in data]==list(range(1,401))
+def ledgers(data,days=400):
+    assert len(data)==days and [r['day'] for r in data]==list(range(1,days+1))
     initial=sum(data[0]['stock_start_cm']);running=D(0);cumulative_ET=D(0);cumulative_bottom=D(0);cumulative_drain=D(0)
     maximum=D(0);integrated=D(0);sequence=[]
     for i,r in enumerate(data):
