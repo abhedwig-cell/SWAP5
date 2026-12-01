@@ -53,7 +53,7 @@ class WorkLimit(RuntimeError):
 
 class Model:
     def __init__(self, problem: Problem, hydraulic: Hydraulics, matrix: float, macro: float,
-                 wall_height=None, soil=None):
+                 wall_height=None, soil=None, sorption_cap=None):
         problem.validate()
         p = problem.parameters
         if not (p.theta_r*p.depth <= matrix < p.theta_s*p.depth and macro > 0):
@@ -68,6 +68,9 @@ class Model:
             raise ValueError('Outside supported contact multiplier')
         self.problem, self.hydraulic = problem, hydraulic
         self.soil = soil
+        if sorption_cap is not None and not (math.isfinite(sorption_cap) and sorption_cap > 0):
+            raise ValueError('Sorption peak cap')
+        self.sorption_cap = sorption_cap
         if soil is not None and (p.theta_s != soil.theta_s or p.theta_r != soil.theta_r):
             raise ValueError('Soil/stock parameter mismatch')
         if wall_height is not None and not (math.isfinite(wall_height) and wall_height > 0):
@@ -79,7 +82,8 @@ class Model:
     def identity(self):
         return dict(problem=asdict(self.problem), hydraulics=asdict(self.hydraulic),
                     initial_matrix=self.initial_matrix, total=self.total, wall_height=self.wall_height,
-                    soil=None if self.soil is None else self.soil.identity())
+                    soil=None if self.soil is None else self.soil.identity(),
+                    sorption_cap=self.sorption_cap)
 
     def initial(self):
         return self.at_time(State(0., self.initial_matrix, self.total-self.initial_matrix,
@@ -201,6 +205,8 @@ class Model:
                     sorptivity = p.smax*((reference-theta)/(p.theta_s-p.theta_r))**p.alpha
                     ratio = u/math.sqrt(age) if age > 0 else 1.
                     phi = p.depth*p.wall_to_matrix*sorptivity*ratio
+                    if self.sorption_cap is not None:
+                        phi = min(phi, 2*u*self.sorption_cap*p.depth)
                     transformed += wall.weight*max(phi, 2*u*darcy)
                 return transformed
 
