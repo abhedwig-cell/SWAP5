@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "C:\Users\Veldh012\SWAP5-work\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\audit\tools\solute\run_water.py", line 417, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\Veldh012\SWAP5-work\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\audit\tools\solute\run_water.py", line 383, in main
+    result = run(donor, kernel, case, output, args.days, checkpoint_day=first, origin=origin,
+                 origin_receipt=receipt, runtime=True, publish_day=args.checkpoint_at,
+                 checkpoint_binding=binding if (args.checkpoint_at is not None or build_id.get('direct_day_kernel')) else None, model=args.model, project=project)
+  File "C:\Users\Veldh012\SWAP5-work\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\audit\app\hybrid_water\daily_host.py", line 1725, in run
+    host = DailyHost(stack, donor, kernel, case, output, starts,
+                     checkpoint_enabled=checkpoint_day is not None or runtime,
+                     runtime=runtime, binding=checkpoint_binding, model=model, project=project)
+  File "C:\Users\Veldh012\SWAP5-work\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\audit\app\hybrid_water\daily_host.py", line 1538, in __init__
+    _, initial = receive(worker, transcript, {"HYBRID_READY"})
+                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Veldh012\SWAP5-work\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\audit\app\hybrid_water\daily_host.py", line 1275, in receive
+    raise RuntimeError(f"Missing {prefixes}, process exited with {process.wait()}")
+RuntimeError: Missing {'HYBRID_READY'}, process exited with 0
