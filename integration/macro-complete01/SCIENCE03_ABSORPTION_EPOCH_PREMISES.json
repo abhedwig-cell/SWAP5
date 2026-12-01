@@ -1,0 +1,44 @@
+{
+  "scope": "Postimage sign-premise guards and actual unchanged valid-parameter native continuation; no extension of scientific admission.",
+  "source_checkpoint": "43a66a79bde4eb73ad1056302965d0645017bb95",
+  "source_sha256": "fcd66eed8ce930dd1c453e0eb1805c7ce05f01e77aff6e7f4baea1e6059d33a8",
+  "invalid_inputs": [
+    {
+      "parameter": "alpha",
+      "value": 0.0,
+      "result": "REFUSED",
+      "reason": "Epoch root proof requires nonnegative sorption and Darcy factors"
+    },
+    {
+      "parameter": "alpha",
+      "value": -0.2,
+      "result": "REFUSED",
+      "reason": "Epoch root proof requires nonnegative sorption and Darcy factors"
+    },
+    {
+      "parameter": "smax",
+      "value": -0.1,
+      "result": "REFUSED",
+      "reason": "Epoch root proof requires nonnegative sorption and Darcy factors"
+    },
+    {
+      "parameter": "factor",
+      "value": -0.1,
+      "result": "REFUSED",
+      "reason": "Epoch root proof requires nonnegative sorption and Darcy factors"
+    },
+    {
+      "parameter": "factor",
+      "value": 1.1,
+      "result": "REFUSED",
+      "reason": "Epoch root proof requires nonnegative sorption and Darcy factors"
+    }
+  ],
+  "input_native_sha256": "c99cf18c7350d69f84402d9c402300be0631dbcb6ae32fe48ca11e973fa88e3c",
+  "output_native_sha256": "fd4132d5fb0c10dba98b1fda329424689314db65e43bebe352248afde8bb2bed",
+  "matrix_residual": -1.2951472576697154e-15,
+  "macro_residual": 1.2963263275322934e-15,
+  "root_status": "EXACTLY_ONE_ROOT",
+  "work": 60,
+  "production_changed": false
+}
