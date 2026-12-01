@@ -1,0 +1,365 @@
+{
+  "status": "SELECTED_FILL_DURATION_LOCALIZED_QUADRATURE_AND_PHASE_ADMISSION_OPEN",
+  "source_checkpoint": "cb7340c3433b7b507588b5c1063ede734ebc9f10",
+  "prior_contract": "SCIENCE03_INTEGRATED_FILL_CONTRACT.json",
+  "O0_O2_oracle_and_localization_values_exact": true,
+  "input_native_sha256": "7cf3b940fc4deb6699e99f444bc694cc3b4a18b3156135bf0fb4c8083af90f86",
+  "host_native_unchanged": true,
+  "nonlinear_birth_oracle": "Prepare each original accepted frame from its actual prefix using bounded centered completed-source moments and its original nonlinear partial eight-node source. Keep every physical birth map and common-reference law. No linear endpoint interpolation, epoch reset or native state substitution.",
+  "oracle_direct80digit_queries": 49,
+  "oracle_all_direct80digit_values_enclosed": true,
+  "oracle_max_direct_float_difference": 2.168404344971009e-19,
+  "oracle_max_direct80digit_error": "1.49764640728197410796680815173034541431233943148087307413882E-19",
+  "oracle_qualification_work": 12692,
+  "oracle": {
+    "completed": {
+      "origin": 0.53515625,
+      "maximum_time": 0.5390625000000001,
+      "completed_frames": 7,
+      "material_points": 120,
+      "deep_points": 104,
+      "explicit_young_points": 16,
+      "moment_coefficients": 20,
+      "uniform_truncation_error_upper": "2.47898218448489490238846369278056173161332297475813525275101E-25",
+      "initial_clock_enclosure": [
+        "0.00174072506610871097196406251620320164766291802455093109593763",
+        "0.00174072506610871099476389733951009475276805460453033447265625"
+      ],
+      "queried_rounded_curve_error_upper": "0",
+      "policy": "One charged visit per completed material point prepares all moments. Every coefficient/young point is charged on a cache miss. Represents only completed sources for t>=origin; never a replacement for past birth maps or new sources.",
+      "method": "CENTERED20_COMPLETED_SOURCES_AGE_AT_LEAST_2_MAX_ELAPSED",
+      "center_elapsed": [
+        "0.00195312500000005551115123125782702118158340454101562499999999",
+        "0.00195312500000005551115123125782702118158340454101562500000002"
+      ],
+      "tail": "For either sign of z, bound the absolute tail by the first omitted term/(1-rho). Include tails at query z and origin z=-center; do not assume alternation for negative z."
+    },
+    "curves": [
+      {
+        "index": 0,
+        "begin": 0.5,
+        "end": 0.5078125,
+        "completed": {
+          "origin": 0.5,
+          "maximum_time": 0.5078125,
+          "completed_frames": 0,
+          "material_points": 64,
+          "deep_points": 54,
+          "explicit_young_points": 10,
+          "moment_coefficients": 20,
+          "uniform_truncation_error_upper": "5.57015333888214567418078778157726676758514725105433229661253E-24",
+          "initial_clock_enclosure": [
+            "0.00163140662161058956625137028595418087206780910491943359374936",
+            "0.00163140662161058956625137028595418087206780910491943359375064"
+          ],
+          "queried_rounded_curve_error_upper": "0",
+          "policy": "One charged visit per completed material point prepares all moments. Every coefficient/young point is charged on a cache miss. Represents only completed sources for t>=origin; never a replacement for past birth maps or new sources.",
+          "method": "CENTERED20_COMPLETED_SOURCES_AGE_AT_LEAST_2_MAX_ELAPSED",
+          "center_elapsed": [
+            "0.00390624999999999999999999999999999999999999999999999999999999",
+            "0.00390625000000000000000000000000000000000000000000000000000002"
+          ],
+          "tail": "For either sign of z, bound the absolute tail by the first omitted term/(1-rho). Include tails at query z and origin z=-center; do not assume alternation for negative z."
+        },
+        "counter_derivative_upper": [
+          "0.00336668141145582244927184257892825198956383202373373471557726",
+          "0.00336668141145582244927184257892825198956383202373373471557850"
+        ],
+        "max_queried_rounding_error": "1.0014221257808087029920316803670255005186216E-19",
+        "policy": "Derived on the original frame from all earlier actual sources. The frame partial source remains nonlinear; complete original history remains authoritative."
+      },
+      {
+        "index": 1,
+        "begin": 0.5078125,
+        "end": 0.515625,
+        "completed": {
+          "origin": 0.5078125,
+          "maximum_time": 0.515625,
+          "completed_frames": 1,
+          "material_points": 72,
+          "deep_points": 56,
+          "explicit_young_points": 16,
+          "moment_coefficients": 20,
+          "uniform_truncation_error_upper": "1.01666934950246383968552553894959358132031168803434607505695E-23",
+          "initial_clock_enclosure": [
+            "0.00165664171751083853450752664962437592873154472023285429572224",
+            "0.00165664171751083865065379274739143511396832764148712158203125"
+          ],
+          "queried_rounded_curve_error_upper": "0",
+          "policy": "One charged visit per completed material point prepares all moments. Every coefficient/young point is charged on a cache miss. Represents only completed sources for t>=origin; never a replacement for past birth maps or new sources.",
+          "method": "CENTERED20_COMPLETED_SOURCES_AGE_AT_LEAST_2_MAX_ELAPSED",
+          "center_elapsed": [
+            "0.00390624999999999999999999999999999999999999999999999999999999",
+            "0.00390625000000000000000000000000000000000000000000000000000002"
+          ],
+          "tail": "For either sign of z, bound the absolute tail by the first omitted term/(1-rho). Include tails at query z and origin z=-center; do not assume alternation for negative z."
+        },
+        "counter_derivative_upper": [
+          "0.00327569505862328307331181681058269162492653363013910805077957",
+          "0.00327569505862328307331181681058269162492653363013910805078087"
+        ],
+        "max_queried_rounding_error": "1.5198730258942273811224056431070928488684636E-19",
+        "policy": "Derived on the original frame from all earlier actual sources. The frame partial source remains nonlinear; complete original history remains authoritative."
+      },
+      {
+        "index": 2,
+        "begin": 0.515625,
+        "end": 0.51953125,
+        "completed": {
+          "origin": 0.515625,
+          "maximum_time": 0.51953125,
+          "completed_frames": 2,
+          "material_points": 80,
+          "deep_points": 72,
+          "explicit_young_points": 8,
+          "moment_coefficients": 20,
+          "uniform_truncation_error_upper": "7.54603634044503753541984221495992667445198808664695723863599E-25",
+          "initial_clock_enclosure": [
+            "0.00168134883574167824565814336400831802839292292638437286255448",
+            "0.00168134883574167838006518937987721074023284018039703369140625"
+          ],
+          "queried_rounded_curve_error_upper": "0",
+          "policy": "One charged visit per completed material point prepares all moments. Every coefficient/young point is charged on a cache miss. Represents only completed sources for t>=origin; never a replacement for past birth maps or new sources.",
+          "method": "CENTERED20_COMPLETED_SOURCES_AGE_AT_LEAST_2_MAX_ELAPSED",
+          "center_elapsed": [
+            "0.00195312499999999999999999999999999999999999999999999999999999",
+            "0.00195312500000000000000000000000000000000000000000000000000002"
+          ],
+          "tail": "For either sign of z, bound the absolute tail by the first omitted term/(1-rho). Include tails at query z and origin z=-center; do not assume alternation for negative z."
+        },
+        "counter_derivative_upper": [
+          "0.00316799885307610190600935955458899524577175902160540618876594",
+          "0.00316799885307610190600935955458899524577175902160540618876743"
+        ],
+        "max_queried_rounding_error": "1.4976602632511840043333092608201737810997939E-19",
+        "policy": "Derived on the original frame from all earlier actual sources. The frame partial source remains nonlinear; complete original history remains authoritative."
+      },
+      {
+        "index": 3,
+        "begin": 0.51953125,
+        "end": 0.5234375,
+        "completed": {
+          "origin": 0.51953125,
+          "maximum_time": 0.5234375,
+          "completed_frames": 3,
+          "material_points": 88,
+          "deep_points": 75,
+          "explicit_young_points": 13,
+          "moment_coefficients": 20,
+          "uniform_truncation_error_upper": "6.34377968939568002612256909887098917408328895741840814586169E-25",
+          "initial_clock_enclosure": [
+            "0.00169349888976545368511616995732538271113298833370208740234375",
+            "0.00169349888976545375211537825746640866792762852132003670675333"
+          ],
+          "queried_rounded_curve_error_upper": "0",
+          "policy": "One charged visit per completed material point prepares all moments. Every coefficient/young point is charged on a cache miss. Represents only completed sources for t>=origin; never a replacement for past birth maps or new sources.",
+          "method": "CENTERED20_COMPLETED_SOURCES_AGE_AT_LEAST_2_MAX_ELAPSED",
+          "center_elapsed": [
+            "0.00195312499999999999999999999999999999999999999999999999999999",
+            "0.00195312500000000000000000000000000000000000000000000000000002"
+          ],
+          "tail": "For either sign of z, bound the absolute tail by the first omitted term/(1-rho). Include tails at query z and origin z=-center; do not assume alternation for negative z."
+        },
+        "counter_derivative_upper": [
+          "0.00312510804503902149054310860935724003868602430611836286776341",
+          "0.00312510804503902149054310860935724003868602430611836286776505"
+        ],
+        "max_queried_rounding_error": "1.2492992609577025592388445395889627551657815E-19",
+        "policy": "Derived on the original frame from all earlier actual sources. The frame partial source remains nonlinear; complete original history remains authoritative."
+      },
+      {
+        "index": 4,
+        "begin": 0.5234375,
+        "end": 0.52734375,
+        "completed": {
+          "origin": 0.5234375,
+          "maximum_time": 0.52734375,
+          "completed_frames": 4,
+          "material_points": 96,
+          "deep_points": 80,
+          "explicit_young_points": 16,
+          "moment_coefficients": 20,
+          "uniform_truncation_error_upper": "5.26199107360043966672488037811233846946827680510535706824931E-25",
+          "initial_clock_enclosure": [
+            "0.00170551131443714972044821671466950120882869820604119270161333",
+            "0.00170551131443714976132497440630686469376087188720703125"
+          ],
+          "queried_rounded_curve_error_upper": "0",
+          "policy": "One charged visit per completed material point prepares all moments. Every coefficient/young point is charged on a cache miss. Represents only completed sources for t>=origin; never a replacement for past birth maps or new sources.",
+          "method": "CENTERED20_COMPLETED_SOURCES_AGE_AT_LEAST_2_MAX_ELAPSED",
+          "center_elapsed": [
+            "0.00195312499999999999999999999999999999999999999999999999999999",
+            "0.00195312500000000000000000000000000000000000000000000000000002"
+          ],
+          "tail": "For either sign of z, bound the absolute tail by the first omitted term/(1-rho). Include tails at query z and origin z=-center; do not assume alternation for negative z."
+        },
+        "counter_derivative_upper": [
+          "0.00308322244191517345057162832114417419639778883898292116087892",
+          "0.00308322244191517345057162832114417419639778883898292116088075"
+        ],
+        "max_queried_rounding_error": "1.1160414856156402482452604915965714153917771E-19",
+        "policy": "Derived on the original frame from all earlier actual sources. The frame partial source remains nonlinear; complete original history remains authoritative."
+      },
+      {
+        "index": 5,
+        "begin": 0.52734375,
+        "end": 0.53125,
+        "completed": {
+          "origin": 0.52734375,
+          "maximum_time": 0.53125,
+          "completed_frames": 5,
+          "material_points": 104,
+          "deep_points": 88,
+          "explicit_young_points": 16,
+          "moment_coefficients": 20,
+          "uniform_truncation_error_upper": "4.18132605750743846587809733168231776762826830622004176158205E-25",
+          "initial_clock_enclosure": [
+            "0.00171738662695989043406181563630408723364040092279440972913062",
+            "0.00171738662695989047039801800309533064137212932109832763671875"
+          ],
+          "queried_rounded_curve_error_upper": "0",
+          "policy": "One charged visit per completed material point prepares all moments. Every coefficient/young point is charged on a cache miss. Represents only completed sources for t>=origin; never a replacement for past birth maps or new sources.",
+          "method": "CENTERED20_COMPLETED_SOURCES_AGE_AT_LEAST_2_MAX_ELAPSED",
+          "center_elapsed": [
+            "0.00195312499999999999999999999999999999999999999999999999999999",
+            "0.00195312500000000000000000000000000000000000000000000000000002"
+          ],
+          "tail": "For either sign of z, bound the absolute tail by the first omitted term/(1-rho). Include tails at query z and origin z=-center; do not assume alternation for negative z."
+        },
+        "counter_derivative_upper": [
+          "0.00304155860105649629116099992678363943947013296088518686717078",
+          "0.00304155860105649629116099992678363943947013296088518686717276"
+        ],
+        "max_queried_rounding_error": "1.1615710656335274982998215045064309842846775E-19",
+        "policy": "Derived on the original frame from all earlier actual sources. The frame partial source remains nonlinear; complete original history remains authoritative."
+      },
+      {
+        "index": 6,
+        "begin": 0.53125,
+        "end": 0.53515625,
+        "completed": {
+          "origin": 0.53125,
+          "maximum_time": 0.53515625,
+          "completed_frames": 6,
+          "material_points": 112,
+          "deep_points": 96,
+          "explicit_young_points": 16,
+          "moment_coefficients": 20,
+          "uniform_truncation_error_upper": "3.31086879436674718918610666865169856023222103002821275379205E-25",
+          "initial_clock_enclosure": [
+            "0.00172912445205158491977158497210268141717324009074356684090573",
+            "0.00172912445205158503587494767117505034548230469226837158203125"
+          ],
+          "queried_rounded_curve_error_upper": "0",
+          "policy": "One charged visit per completed material point prepares all moments. Every coefficient/young point is charged on a cache miss. Represents only completed sources for t>=origin; never a replacement for past birth maps or new sources.",
+          "method": "CENTERED20_COMPLETED_SOURCES_AGE_AT_LEAST_2_MAX_ELAPSED",
+          "center_elapsed": [
+            "0.00195312499999999999999999999999999999999999999999999999999999",
+            "0.00195312500000000000000000000000000000000000000000000000000002"
+          ],
+          "tail": "For either sign of z, bound the absolute tail by the first omitted term/(1-rho). Include tails at query z and origin z=-center; do not assume alternation for negative z."
+        },
+        "counter_derivative_upper": [
+          "0.00300055458680170202799696337838869869153692943772664335843704",
+          "0.00300055458680170202799696337838869869153692943772664335843913"
+        ],
+        "max_queried_rounding_error": "1.1610369378595180560302798321219166991098156E-19",
+        "policy": "Derived on the original frame from all earlier actual sources. The frame partial source remains nonlinear; complete original history remains authoritative."
+      }
+    ],
+    "weighted_source_positive_time_margin": [
+      "0.388397118362058197104559654544276550073082589407799088511659",
+      "0.388397118362058197104559654544276550073082589407799088511719"
+    ],
+    "scope": "Bounded derived evaluation of the old nonlinear birth clocks and held-old future source. No native state, contact geometry or active epoch is reset; not a new flow quadrature or a saturation admission."
+  },
+  "sampled_localization": {
+    "duration": 0.0024458835285500868,
+    "trace": [
+      {
+        "duration": 0.0024458855852066558,
+        "residual": -9.534393980163876e-11,
+        "work": 8783
+      },
+      {
+        "duration": 0.0024458835285500868,
+        "residual": 7.062221901027455e-17,
+        "work": 13519
+      }
+    ],
+    "work": 13519,
+    "old_excess": 9.523973911830082e-11,
+    "new_excess": 1.0412808203715347e-13,
+    "scope": "Positive fixed sampled wall/birth/time quadrature root only; no continuous-flow error or phase admission."
+  },
+  "joint_quadrature_refinement_at_sampled_duration": [
+    {
+      "level": 1,
+      "wall_order": 16,
+      "new_order": 8,
+      "time_order": 8,
+      "fixed_duration": 0.0024458835285500868,
+      "old_excess": 9.824237400231365e-11,
+      "new_excess": 6.87941950466748e-11,
+      "max_panel_work": 10823,
+      "total_excess": 1.6703656904898846e-10
+    },
+    {
+      "level": 2,
+      "wall_order": 24,
+      "new_order": 12,
+      "time_order": 10,
+      "fixed_duration": 0.0024458835285500868,
+      "old_excess": 1.0031897192782793e-10,
+      "new_excess": 1.2642076292385947e-10,
+      "max_panel_work": 16839,
+      "total_excess": 2.267397348516874e-10
+    }
+  ],
+  "refinement_difference": 5.970316580269893e-11,
+  "young_cut_derivation": "For0<alpha<=1, (d+L*a)^alpha<=d^alpha+(L*a)^alpha. Thus Phi(a)<=A/sqrt(a)+B*a^(alpha-.5). For alpha>.5 and a<=elapsed, let Q=B*elapsed^(alpha-.5). If E*(-h)>Q, every older age beyond [A/(E*(-h)-Q)]^2 is provably Darcy. A negative scaled-g derivative on the remaining young interval proves a single cut without assuming Phi decreases over the whole support. Root/flow quadrature remains numerical; late unresolved topology is explicitly retained as unqualified sampling.",
+  "young_cut_localization": {
+    "duration": 0.002445880765113452,
+    "trace": [
+      {
+        "duration": 0.0024458855852066558,
+        "residual": -2.234532897799936e-10,
+        "work": 11331
+      },
+      {
+        "duration": 0.002445880765113452,
+        "residual": 1.287191924229103e-15,
+        "work": 18615
+      }
+    ],
+    "work": 18615,
+    "old_excess": 9.523964228480387e-11,
+    "new_excess": 1.282123493946893e-10,
+    "contact_modes": {
+      "DIRECT_SAMPLED_UNRESOLVED_TOPOLOGY": 2,
+      "ONE_YOUNG_CUT_WITH_GLOBAL_DARCY_TAIL": 14
+    },
+    "scope": "Old wall/time and two new-wall topology cases remain sampled. This is not a qualified fill state or a native phase owner."
+  },
+  "max_route_seconds": 6.4108226001262665,
+  "max_refinement_panel_work": 16839,
+  "work_cap": 20000,
+  "route_cap": 20,
+  "accepted_fill_state": false,
+  "saturation_native_committed": false,
+  "finding": "The birth-clock cost can be reduced without changing its nonlinear law. Initial pointwise sampling misses the narrow young Phi band. A whole-support tail/derivative bound resolves14of16selected time points, but the flow quadrature is not converged and the other2cases are unresolved. Do not promote either localized sampled root.",
+  "next": "Replace the remaining unaligned old-wall/time max sampling and unresolved late new-wall topology with a bounded complete partition or controlled quadrature for this same fill duration. Qualify against refined and independent flow integrals before event/epoch/native publication. Then compose the active/closed theoretical epoch and signed saturated Darcy pressure branch, with rollback/retry and own restart. Retain the full time/grid/options/geometry/architecture/canonical/day65/66/full-application objective.",
+  "limitations": [
+    "Same selected seventh process native state only; no original day66 root statement.",
+    "The oracle has outward frozen-real source remainder bounds and independent80digit controls, not a formal IEEE/libm proof.",
+    "Joint quadrature refinement shares the equation implementation; it is a numerical discriminator, not independent full-flow verification.",
+    "Each reference pressure panel is a separate bounded assessor. Its work is not pooled or relabeled as an admitted proposal.",
+    "No matrix saturation event, phase/cycle, spatial/profile, option surface or full-period admission."
+  ],
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}
