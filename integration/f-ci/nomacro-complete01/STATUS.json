@@ -369,7 +369,7 @@
   "recovery_point": "docs/science/NOMACRO_RIA12_TEMPERATURE_ROUTES25.md",
   "external_blocker": null,
   "test_selection": {
-    "candidate": "6c60a7c094ae1e1af07d48fce146d8187bdf9db6",
+    "candidate": "d37d99c1386b01a545f26827d24d10f5397c95e9",
     "groups": {
       "inactive_aquifer26_preflight": {
         "changed_dependency": "Only active RIA input admission for SWBR=1 or absent card when SWSOLU=0; original private CDE reader is guarded by actual mod_swap_base:SWSOLU1. Physical equations and native provider unchanged.",
@@ -39104,7 +39104,7 @@
     "scientific_equivalence": "NOT_QUALIFIED",
     "canonical_admission": false,
     "RC3_changed": false,
-    "qualification_selection_candidate": "6c60a7c094ae1e1af07d48fce146d8187bdf9db6",
+    "qualification_selection_candidate": "d37d99c1386b01a545f26827d24d10f5397c95e9",
     "preflight_failure_v1": "Real original output adapter retained a redundant inactive SWBR0 guard; failed before compiler/model execution, original RESULT preserved."
   }
 }
