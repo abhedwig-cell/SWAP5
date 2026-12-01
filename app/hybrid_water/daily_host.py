@@ -36,7 +36,8 @@ INTERIOR_WATER_POLISH = 'strict-water-half-interior-polish-v1'
 from ria12_water_polish import POLICY as RIA12_WATER_POLISH
 from ria12_aquifer_terminal_water import POLICY as RIA12_AQUIFER_TERMINAL_WATER
 from ria12_aquifer_dtmax_trial import POLICY as RIA12_AQUIFER_DTMAX_TRIAL
-WATER_POLISH_POLICIES = (ALWAYS_WATER_POLISH, INTERIOR_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_TERMINAL_WATER, RIA12_AQUIFER_DTMAX_TRIAL)
+from ria12_aquifer_bracket_trial import POLICY as RIA12_AQUIFER_BRACKET_TRIAL
+WATER_POLISH_POLICIES = (ALWAYS_WATER_POLISH, INTERIOR_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_TERMINAL_WATER, RIA12_AQUIFER_DTMAX_TRIAL, RIA12_AQUIFER_BRACKET_TRIAL)
 NO_MACRO_FP_FLAGS = ('-ffp-contract=off', '-march=x86-64', '-mtune=generic')
 
 
@@ -164,6 +165,11 @@ def build(reference, output, trace_richards=False, checkpoint_day=None, budget_r
         if not strict_water or not budget_retry:
             raise ValueError('Configured-DTMAX aquifer trial requires unchanged strict-water receipt')
         from ria12_aquifer_dtmax_trial import require_project
+        require_project(project)
+    if project.water_polish_policy == RIA12_AQUIFER_BRACKET_TRIAL:
+        if not strict_water or not budget_retry:
+            raise ValueError('Aquifer bracket trial requires unchanged strict-water receipt')
+        from ria12_aquifer_bracket_trial import require_project
         require_project(project)
     management_state = project.solute or bool(project.input_directory)
     if donor_opt not in ('O0','O2') or (donor_opt!='O2' and project.macro):
@@ -982,6 +988,8 @@ end module plant_interface""")
     patched=aquifer_terminal_build(output,donor_build,project,patched)
     from ria12_aquifer_dtmax_trial import apply_build as aquifer_dtmax_build
     patched=aquifer_dtmax_build(output,donor_build,project,patched)
+    from ria12_aquifer_bracket_trial import apply_build as aquifer_bracket_build
+    patched=aquifer_bracket_build(output,donor_build,project,patched)
     from frost_boundary_terminal_trial import apply_build as plate_terminal_build
     patched=plate_terminal_build(output,project,patched)
     from implicit_hydraulic_state import apply_build as implicit_hydraulic_build
@@ -1045,6 +1053,7 @@ end module plant_interface""")
                     *([str(output / "terminal_water_receipt.o")] if project.time_step_policy==EVENT_CLOSURE_TIME_POLICY else []),
                     *([str(output/'hybrid_weather_terminal_receipt.o')] if 'hybrid_weather_terminal_receipt' in patched else []),
                     *([str(output/'hybrid_ria12_aquifer_terminal_water.o')] if 'hybrid_ria12_aquifer_terminal_water' in patched else []),
+                    *([str(output/'hybrid_aquifer_trial_bracket.o')] if 'hybrid_aquifer_trial_bracket' in patched else []),
                     *([str(output/'hybrid_weather_root_state.o')] if 'hybrid_weather_root_state' in patched else []),
                     *([str(output/'hybrid_extended_drainage_state.o')] if 'hybrid_extended_drainage_state' in patched else []),
                     *([str(output/'hybrid_extended_drain_terminal.o')] if 'hybrid_extended_drain_terminal' in patched else []),
@@ -1244,6 +1253,9 @@ end module plant_interface""")
         if project.water_polish_policy == RIA12_AQUIFER_DTMAX_TRIAL:
             from ria12_aquifer_dtmax_trial import metadata as aquifer_dtmax_metadata
             build_identity['ria12_aquifer_dtmax_trial'] = aquifer_dtmax_metadata(project)
+        if project.water_polish_policy == RIA12_AQUIFER_BRACKET_TRIAL:
+            from ria12_aquifer_bracket_trial import metadata as aquifer_bracket_metadata
+            build_identity['ria12_aquifer_bracket_trial'] = aquifer_bracket_metadata(project)
         build_identity['time_step_policy_source'] = sha(APP/'donor_sources.py')
         library = compile_restart_publisher(output)
         build_identity['restart_publisher'] = {

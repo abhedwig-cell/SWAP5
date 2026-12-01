@@ -444,6 +444,13 @@ def validate_bundle(bundle, reference, project):
         raise ValueError('Foreign corrected root mass reference; rebuild without rebinding')
     if not project.macro and identity.get('water_polish_policy') != project.water_polish_policy:
         raise ValueError('Bundle strict-water polishing policy differs; rebuild without rebinding checkpoints')
+    from ria12_aquifer_bracket_trial import POLICY as AQUIFER_BRACKET_POLICY
+    if project.water_polish_policy == AQUIFER_BRACKET_POLICY:
+        from ria12_aquifer_bracket_trial import metadata as bracket_metadata, source as bracket_source, MODULE as BRACKET_MODULE
+        if identity.get('ria12_aquifer_bracket_trial') != bracket_metadata(project):
+            raise ValueError('Foreign actual aquifer bracket numerical policy source')
+        if (bundle/(BRACKET_MODULE+'.f90')).read_text(encoding='cp1252') != bracket_source():
+            raise ValueError('Foreign actual aquifer transient bracket module')
     from ria12_water_polish import POLICY as RIA12_WATER_POLISH
     if project.water_polish_policy == RIA12_WATER_POLISH:
         if identity.get('ria12_water_polish_source') != h.sha(h.APP/'ria12_water_polish.py'):

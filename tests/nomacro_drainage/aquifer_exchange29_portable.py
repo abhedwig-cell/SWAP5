@@ -13,7 +13,7 @@ def main():
  p=argparse.ArgumentParser()
  for name in ['inputs','reference-work','build-root','output','oracle']:p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--optimization',choices=['O0','O2'],required=True)
- p.add_argument('--water-polish-policy',choices=[POLICY,'ria12-aquifer-complete-terminal-configured-dtmax-trial-v2'],default=POLICY)
+ p.add_argument('--water-polish-policy',choices=[POLICY,'ria12-aquifer-complete-terminal-configured-dtmax-trial-v2','ria12-aquifer-complete-water-rejected-bracket-trial-v3'],default=POLICY)
  p.add_argument('--cases',nargs='+',choices=['soil-transfer','box-release'],default=['soil-transfer','box-release'])
  p.add_argument('--reuse-aquifer-oracle',type=Path)
  a=p.parse_args();selected_policy=a.water_polish_policy
