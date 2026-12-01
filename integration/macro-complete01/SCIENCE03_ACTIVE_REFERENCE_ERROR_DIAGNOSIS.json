@@ -1,0 +1,127 @@
+{
+  "status": "SELECTED_TIME_DISCRETIZATION_DOMINANT_INDICATOR_NOT_ACCURACY_QUALIFICATION",
+  "source_checkpoint": "58b27cc36d29779f26cb39ee3a6d05bd7649a8d5",
+  "o0_o2_fixed_state_diagnostics_exact": true,
+  "max_diagnostic_work": 8085,
+  "work_cap": 20000,
+  "max_route_seconds": 0.29876449983567,
+  "route_cap": 20,
+  "old8replay_tolerance": 2e-14,
+  "diagnostic_quadrature_orders": [
+    8,
+    16,
+    32
+  ],
+  "fixed_prefix_event_comparison": [
+    {
+      "order": 8,
+      "time": 0.8239485867895155,
+      "residual": 1.9949319973733282e-16,
+      "reference": 0.0033213238789410503,
+      "exchange": 0.002034506068781277,
+      "global_root_count": "Only order8 has the separate interval certificate"
+    },
+    {
+      "order": 16,
+      "time": 0.8240775518761894,
+      "residual": 1.4857906571741353e-15,
+      "reference": 0.0033222038897333184,
+      "exchange": 0.0020344415862366535,
+      "global_root_count": "Only order8 has the separate interval certificate"
+    },
+    {
+      "order": 32,
+      "time": 0.8240023471232576,
+      "residual": 2.962040335230398e-16,
+      "reference": 0.003321692939438369,
+      "exchange": 0.002034479188614309,
+      "global_root_count": "Only order8 has the separate interval certificate"
+    }
+  ],
+  "max_compared_event_shift": 0.00012896508667381568,
+  "max_first_step_exchange_change": 7.012603215348148e-09,
+  "max_first_step_theory_change": 3.801345404251533e-09,
+  "refinement_to_event": [
+    {
+      "n": 2,
+      "event_time": 0.7500518484698626,
+      "boundary_to_event": 0.0001629003930151177,
+      "exchange_to_event": 0.002033579969162936,
+      "reference_at_closure": 0.0028420292463817365,
+      "unsaturated_proposals": 2
+    },
+    {
+      "n": 4,
+      "event_time": 0.6260984091346091,
+      "boundary_to_event": 0.00019199413325549195,
+      "exchange_to_event": 0.0020044862289189226,
+      "reference_at_closure": 0.0021377518051256274,
+      "unsaturated_proposals": 2
+    },
+    {
+      "n": 8,
+      "event_time": 0.5728156083973761,
+      "boundary_to_event": 0.00029099957339786625,
+      "exchange_to_event": 0.001905480788778403,
+      "reference_at_closure": 0.0018741201170532976,
+      "unsaturated_proposals": 2
+    },
+    {
+      "n": 16,
+      "event_time": 0.5649516568988374,
+      "boundary_to_event": 0.00040364807431962597,
+      "exchange_to_event": 0.0017928322878549379,
+      "reference_at_closure": 0.001825034070106101,
+      "unsaturated_proposals": 3
+    },
+    {
+      "n": 32,
+      "event_time": 0.5546732631846342,
+      "boundary_to_event": 0.00042971037129242213,
+      "exchange_to_event": 0.0017667699908829372,
+      "reference_at_closure": 0.0017958723844783552,
+      "unsaturated_proposals": 4
+    },
+    {
+      "n": 64,
+      "event_time": 0.5475494825191488,
+      "boundary_to_event": 0.0004436854748696402,
+      "exchange_to_event": 0.0017527948873050415,
+      "reference_at_closure": 0.001775642482089786,
+      "unsaturated_proposals": 7
+    }
+  ],
+  "last_two_time_refinement_shift": 0.0071237806654853575,
+  "last_time_shift_over_max_fixed_prefix_quadrature_shift": 55.238055889522606,
+  "actual_initial_native": {
+    "head": -13.565932631401965,
+    "theta": 0.40268791540823556,
+    "K": 0.7707650749323941,
+    "capacity": 0.0006301115803528428,
+    "range": 0.35000000000000003,
+    "sorption_darcy_factor": 0.9871292910403742,
+    "intrinsic_wet_Darcy_rate": 0.04626946769030702,
+    "boundary_rate": 0.014065932631401965
+  },
+  "source_explanation": "The actual candidate multiplies end-state lateral/boundary rates by dt while old head is strongly negative and event head is0. These driving rates vary substantially through the step. Tiny scalar/water residuals establish algebraic closure, not time accuracy. Active common theory and new material births must also converge; merely replacing event localization cannot repair within-step rate history.",
+  "inference": "For this fixed prefix, observed time refinement shifts exceed tested fixed-prefix quadrature shifts by more than55. This indicates dominant time discretization error in this discriminator; it does not bound quadrature/history errors along the whole refined path.",
+  "limitations": [
+    "No continuous-time reference, verified accuracy tolerance or convergence order established.",
+    "Higher quadrature comparison roots have no transferred interval root-count proof.",
+    "Only known prefix and first-step heads replayed; entire higher-order history was not substituted.",
+    "Absolute-clock translation issue is separate and remains unchanged."
+  ],
+  "next_contract": {
+    "physical_unknowns": "M(t),W(t),T_active(t),material birth theta/T/time maps, common phase event and saturated pressure",
+    "continuous_rates": "Mdot=g*(.5-h)+J; Wdot=R-J; Tdot=(Gamma/F)*integral(S0(x)/(2*sqrt(t-birth(x))))dx; J=integral(max(Gamma*Sact(theta,T,Tbirth)/(2*sqrt(t-birth)),E(theta,K)*(z-h-x)))dx.",
+    "scope": "Same unit static-capacity process, selected original layer1, actual retained own.5prefix, before forcing1.3. Material/support/history stay owned by same physical state; no full field model assumed.",
+    "gates": "Source-grounded reference evaluation must handle integrable newborn age singularity and common reference feedback, locate saturation with separate stocks, and demonstrate bounded time plus wall/history error. Do not select tolerance solely to pass this prefix.",
+    "policy": "No128route after64already18.5seconds. No increased20second route or20000work budget, no physics modification, no original field-period runs."
+  },
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}
