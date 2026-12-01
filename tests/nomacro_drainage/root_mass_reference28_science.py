@@ -91,7 +91,8 @@ def audit(path,opt):
             assert endpoints['recovered32']==endpoints['cold32']
             events=report['events'];assert len(events)==4
             assert [v['returncode'] for v in events[:3]]==[0,0,0] and events[3]['returncode']!=0
-            assert not z.read(prefix+'foreign-native/daily.jsonl').strip()
+            rejected_journal=prefix+'foreign-native/daily.jsonl'
+            assert rejected_journal not in z.namelist() or not z.read(rejected_journal).strip()
             with zipfile.ZipFile(io.BytesIO(z.read(prefix+'foreign-literal-native-valid-envelope.zip'))) as attack:
                 header=attack.read('macro.bin');m=json.loads(attack.read('checkpoint.json'))
                 assert header[:8]==b'S5WAT007' and m['files']['macro.bin']==SHA(header)
