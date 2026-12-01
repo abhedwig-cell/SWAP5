@@ -8,7 +8,7 @@ from run_science03_coupled_path import RAW
 
 def run(opt):
     resources=json.loads((RECORD/'RESOURCE_PATHS.json').read_text());root=Path(resources[opt]['path'])
-    folder=root/'worker-science03-saturated-dae';folder.mkdir(exist_ok=False)
+    folder=root/'worker-science03-saturated-dae-r1';folder.mkdir(exist_ok=False)
     source=folder/'satflow.f90';source.write_bytes((root/'worker-science03-satflow-component/satflow.f90').read_bytes())
     fixture=Path(__file__).parent/'science03_satflow_fixture.f90';probe=Path(__file__).parent/'science03_saturated_dae.f90'
     flags=['-'+opt,'-ffree-line-length-none']
@@ -36,7 +36,7 @@ def assess():
         assert 1.9<rows[-2]['error']/rows[-1]['error']<2.1
         assert rows[-1]['external']*(1 if mode==2 else -1)>0
     resources=json.loads((RECORD/'RESOURCE_PATHS.json').read_text())
-    x,y=[Path(resources[v]['path'])/'worker-science03-saturated-dae' for v in ('O0','O2')]
+    x,y=[Path(resources[v]['path'])/'worker-science03-saturated-dae-r1' for v in ('O0','O2')]
     payloads=list(x.glob('dae-*.bin'));assert len(payloads)==14
     assert all(p.read_bytes()==(y/p.name).read_bytes() for p in payloads)
     report=dict(scope='Incompressible saturated matrix with zero storage change, fixed-head vertical boundary and finite macropore reservoir. Actual original SATFLOW in both directions. Manufactured geometry/full contact only; not full Richards/perched/dynamic topology.',

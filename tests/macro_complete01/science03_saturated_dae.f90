@@ -8,6 +8,7 @@ program saturated_dae
   integer::mode,n,j,k,unit
   real(8)::w,wold,hb,hm,hw,g,kv,kl,a,external,initial,exact,matrix_res,balance,source_error
   real(8)::fi(macp),fit(madm),fo(madm,macp),fot(madm),coldw,coldext,coldt,clock
+  real(8)::restored_parameters(5),coldhead,coldmacrohead
   character(32)::tag
   a=.2d0;kv=.1d0;kl=.04d0;g=kv*kl/(kv+kl);initial=.2d0
   z=0d0;dz=2d0;ICpBtDm=1;cdarcy=kl;numnod=1
@@ -35,12 +36,15 @@ program saturated_dae
           write(unit)'S3D00001',a,kv,kl,hb,initial,w,external,j*dt
           close(unit)
           open(newunit=unit,file=trim(tag)//'.bin',access='stream',form='unformatted',status='old')
-          read(unit)tag(1:8),coldw,coldext,coldt,clock,hw,coldw,coldext,coldt
+          read(unit)tag(1:8),restored_parameters,coldw,coldext,coldt
           close(unit)
           if(tag(1:8)/='S3D00001'.or.coldw/=w.or.coldext/=external.or.coldt/=j*dt)error stop 71
+          if(any(restored_parameters/=[a,kv,kl,hb,initial]))error stop 73
         else if(j>n/2)then
           coldw=(coldw+g*hb*dt)/(1d0+g*dt/a)
-          coldext=coldext+kv*(hb-(kv*hb+kl*coldw/a)/(kv+kl))*dt
+          coldmacrohead=coldw/a
+          coldhead=(kv*hb+kl*coldmacrohead)/(kv+kl)
+          coldext=coldext+kv*(hb-coldhead)*dt
           if(coldw/=w.or.coldext/=external)error stop 72
         endif
       enddo
