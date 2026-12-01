@@ -28,7 +28,7 @@ def core(s,reference=None):
 class DrainEquations(Equations):
     def __init__(self,model,old,end,tick):
         super().__init__(model.seed.soil.coefficients(),old.matrix,old.level,end-old.time,.33,
-            area=.05,inflow=0.,vertical=.001,boundary_head=-100.,geometry=.12,depth=.95)
+            area=.05,inflow=0.,vertical=.001,boundary_head=model.boundary(end),geometry=.12,depth=.95)
         self.owner,self.old,self.end,self.tick=model,old,end,tick
 
     def evaluate(self,box,region,derivative=False):
@@ -72,6 +72,7 @@ class DrainEquations(Equations):
 class EpochModel:
     release=1.3
     stop=1.5
+    native_tag=b'S3P00002'
 
     def __init__(self,soil,calibration,seepage='youngs'):
         self.seed=PhaseModel(soil,calibration,seepage)
@@ -90,6 +91,8 @@ class EpochModel:
     def initial(self):return EpochState(**asdict(self.seed.initial()))
 
     def supply(self,t):return .05*min(t,self.release)
+
+    def boundary(self,t):return -100.
 
     def validate(self,s):
         if type(s) is not EpochState:raise ValueError('Explicit epoch state required')
@@ -126,10 +129,10 @@ class EpochModel:
 
     def native(self,s):
         self.validate(s);body=encoded(dict(identity=self.identity(),state=asdict(s)))
-        return b'S3P00002'+hashlib.sha256(body).digest()+body
+        return self.native_tag+hashlib.sha256(body).digest()+body
 
     def restore(self,data):
-        if not(40<=len(data)<=8000000) or data[:8]!=b'S3P00002':raise ValueError('Epoch native format')
+        if not(40<=len(data)<=8000000) or data[:8]!=self.native_tag:raise ValueError('Epoch native format')
         if hashlib.sha256(data[40:]).digest()!=data[8:40]:raise ValueError('Epoch native checksum')
         d=json.loads(data[40:])
         if set(d)!={'identity','state'} or encoded(d['identity'])!=encoded(self.identity()):raise ValueError('Epoch native identity')
@@ -140,7 +143,7 @@ class EpochModel:
 
     def candidate(self,old,end,head,tick):
         tick();dt=end-old.time;theta,k,_=self.seed.soil.evaluate(head)
-        m=.95*theta;v=.001*(-100-head);A=m-old.matrix-dt*v;w=old.macro-A
+        m=.95*theta;v=.001*(self.boundary(end)-head);A=m-old.matrix-dt*v;w=old.macro-A
         if A<0:return -A,None,None  # rigorous positive sign exclusion, no candidate
         if not(0<=w<=old.macro and theta>.385):raise EventRequired('Drain storage/geometry event required')
         z=w/.05;age=end-self.release

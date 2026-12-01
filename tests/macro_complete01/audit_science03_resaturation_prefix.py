@@ -15,7 +15,7 @@ from run_science03_absorption_epoch import RAW
 from run_science03 import RECORD,sha
 
 
-def prove(model,old,budget=256):
+def prove(model,old,budget=256,tick=lambda:None):
     if not(old.activation_time is not None and old.reference==0 and .385<old.theta<.405
            and old.capacity==.05 and all(b.end<=old.activation_time for b in old.cohorts)):
         raise ValueError('Resaturation proof requires zero active theory and old receding wet support')
@@ -27,6 +27,7 @@ def prove(model,old,budget=256):
         nonlocal queries
         queries+=1
         if queries>budget:raise WorkLimit('Next saturation interval query cap')
+        tick()
         water=I(W-D)+I(V)*t
         result=I(D)-I(V)*t-I(E)*t*water*water/(2*I(C)*I(C))
         trace.append(dict(duration=str(t),residual=result.record()))

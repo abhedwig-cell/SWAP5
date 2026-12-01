@@ -1,0 +1,19 @@
+{
+  "status": "IMPLEMENTED_EXPERIMENTAL_SAME_OWNER_RESATURATION_QUALIFICATION_PENDING",
+  "baseline": "d9ca168eac848d4b21718cc4b3c075042deda96e",
+  "authorities": ["SCIENCE03_ABSORPTION_EPOCH_QUALIFICATION.json", "SCIENCE03_RESATURATION_PREFIX_PROOF.json", "SCIENCE03_UNIFIED_PHASE_QUALIFICATION.json"],
+  "implementation": "tests/macro_complete01/science03_resaturation_cycle.py",
+  "forcing": "Own fixed trajectory: original selected process supply.05/Hb.5 until1.3, supply0/Hb-100 from1.3 through1.32, then supply0/Hb.5. Proposals must split at both explicit forcing boundaries. These are process-control inputs, not an original field-period claim.",
+  "same_owner": "CycleModel extends the existing EpochModel, same EpochState/Birth, native soil and material/storage equations. Its saturated tail reuses the already qualified pressure/seepage component with zero macro supply and the actual cumulative.065 external macro inventory. Coordinate views change only active/global reference representation; no branch-stock averaging or foreign-native reinterpretation occurs.",
+  "resaturation": "Reuse the proved unique cubic duration from the actual own drained prefix. Zero active reference and all surviving absorption S0=0 imply Phi(theta_s)=0. Support recedes, theta stays above.385 so C=.05, and no new wet births occur before the event. Locate the first theta_s point on the declared path, independently evaluate Darcy exchange and both water ledgers, retain closed theoretical total and every surviving material frame, deactivate the absorption epoch, and switch pressure to the saturated right limit.",
+  "pre_event_steps": "If the requested end precedes that event, solve the same native uniform-reactivation residual with Hb=.5. Cover the complete selected[-100,0] head domain and stock constraints under the existing interval proof with the actual boundary value. Do not inherit a certificate evaluated at Hb=-100.",
+  "post_event": "Continue M=M_s under signed saturated wet-wall and selected Youngs/Ernst dry-wall exchange, zero R, actual external matrix boundary and outward whole-bracket derivative/endpoint checks. New wet strips during this saturated tail have zero active absorption reference. Preserve the closed-total witness and original physical wet-birth times.",
+  "native": "S3P00003 binds the complete new forcing identity and all mandatory epoch fields. Generate the prefix under this owner from its own initial state. Refuse S3P00002 and changed forcing; compare physical prefixes explicitly rather than restoring an old changed-forcing payload. Qualify own native checkpoints in drainage, before the next saturation, and after the saturated tail.",
+  "budget": "20000actual work queries per proposal,256interval boxes,64numerical-root iterations, native water residual2e-15cm where applicable and separate inventory guards2e-14cm,20seconds per selected route. All event and delegated step work shares the one budget. No production budget, acceptance or physics change.",
+  "remaining_scope": "This closes one specified wet/saturated/draining/resaturated trajectory. General active-reference/new-birth saturation, repeated arbitrary events, empty/overflow/perched-attached topology, complete options and bounded history cost remain open before production, field and independent-application admission.",
+  "production_changed": false,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}
