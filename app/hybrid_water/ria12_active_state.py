@@ -7,6 +7,7 @@ POLICY='original-ria12-active-signed-physical-pressure-state-v2'
 REFERENCE_CORRECTION='NOMACRO-RIA12-SIGNED-PHYSICAL-PRESSURE-VAPOR-01'
 CODECS={'water':b'S5RAPW01','cde':b'S5RAPC01','cde_aquifer':b'S5RAQC01'}
 PROVIDER=Path(__file__).with_name('ria12_active_native.f90')
+AQUIFER_PROVIDER=Path(__file__).with_name('ria12_active_aquifer_native.f90')
 PATCH=ROOT/'reference/swap-4.3.1/patches/NOMACRO-RIA12-ACTIVE-CONSTITUTIVE-01/source.py'
 
 
@@ -109,6 +110,10 @@ def metadata(project):
     from ria12_active_mean_limits import metadata as mean_limits_metadata
     limits=mean_limits_metadata(project)
     if limits is not None:result['mean_zero_limits']=limits
+    if item['kind']=='cde_aquifer':
+        result['original_aquifer_input_binding']=dict(policy='original-reader-five-real64-aquifer-input-bits-before-native-hydration-v1',
+            input_keys=['DAQUIF','POROS','KFSAT','DECSAT','CDRAINI'],native_marker='S5AQIN01',
+            source_sha256=sha(AQUIFER_PROVIDER),physical_equations_changed=False)
     return result
 
 
@@ -126,7 +131,19 @@ def apply_build(output,donor_build,project,patched):
     text=(reader if reader.exists() else donor_build/'swap-selected/readswap.f90').read_text(encoding='cp1252')
     reader.write_text(correction.source(text),encoding='cp1252')
     (output/PROVIDER.name).write_bytes(PROVIDER.read_bytes())
-    return ['MOD_RIA','MOD_MvG_functions','ria12_active_native',*(n for n in patched if n not in ('MOD_RIA','MOD_MvG_functions','readswap')),'readswap']
+    result=['MOD_RIA','MOD_MvG_functions','ria12_active_native',*(n for n in patched if n not in ('MOD_RIA','MOD_MvG_functions','readswap')),'readswap']
+    if selected(project)['kind']=='cde_aquifer':
+        (output/AQUIFER_PROVIDER.name).write_bytes(AQUIFER_PROVIDER.read_bytes())
+        solute=output/'solute.f90';text=solute.read_text(encoding='cp1252')
+        anchor='submodule (MOD_Solute) MOD_Solute_CDE\n'
+        if text.count(anchor)!=1:raise ValueError('Foreign original aquifer input namespace')
+        text=text.replace(anchor,anchor+'      use hybrid_ria12_active_aquifer_inputs,only:ria12_aquifer_inputs_capture\n',1)
+        anchor="          call rdsdor ('cdraini',0.0d0,100.0d0,cdrain)\n"
+        if text.count(anchor)!=1:raise ValueError('Foreign original aquifer input reader')
+        text=text.replace(anchor,anchor+'          call ria12_aquifer_inputs_capture([daquif,poros,kfsat,decsat,cdrain])\n',1)
+        solute.write_text(text,encoding='cp1252')
+        result.insert(result.index('solute'),'ria12_active_aquifer_native')
+    return result
 
 
 def render_macro(text,project):
@@ -143,6 +160,14 @@ def render_macro(text,project):
     for restoring,anchor in [('.true.','        read(unit,iostat=ios) trailing'),('.false.','      end if\n      close(unit)')]:
         if body.count(anchor)!=1:raise ValueError('Changed active RIA native EOF owner')
         body=body.replace(anchor,'        call ria12_active_checkpoint(unit,'+restoring+')\n'+anchor,1)
+    if selected(project)['kind']=='cde_aquifer':
+        anchor='      use hybrid_ria12_active_native,only:ria12_active_capture,ria12_active_checkpoint\n'
+        if body.count(anchor)!=1:raise ValueError('Foreign active RIA aquifer native imports')
+        body=body.replace(anchor,anchor+'      use hybrid_ria12_active_aquifer_inputs,only:ria12_aquifer_inputs_checkpoint\n',1)
+        for restoring in ['.true.','.false.']:
+            anchor='        call ria12_active_checkpoint(unit,'+restoring+')'
+            if body.count(anchor)!=1:raise ValueError('Foreign active RIA aquifer checkpoint placement')
+            body=body.replace(anchor,'        call ria12_aquifer_inputs_checkpoint(unit,'+restoring+')\n'+anchor,1)
     return text[:low]+body+text[high:]
 
 
@@ -160,5 +185,11 @@ def validate(bundle,reference,project):
         raise ValueError('Foreign actual active RIA constitutive source')
     if (bundle/PROVIDER.name).read_bytes()!=PROVIDER.read_bytes():
         raise ValueError('Foreign actual active RIA native provider')
+    if item['kind']=='cde_aquifer':
+        if (bundle/AQUIFER_PROVIDER.name).read_bytes()!=AQUIFER_PROVIDER.read_bytes():
+            raise ValueError('Foreign original reader aquifer input binding provider')
+        reader=(bundle/'solute.f90').read_text(encoding='cp1252')
+        anchor="          call rdsdor ('cdraini',0.0d0,100.0d0,cdrain)\n          call ria12_aquifer_inputs_capture([daquif,poros,kfsat,decsat,cdrain])\n"
+        if reader.count(anchor)!=1:raise ValueError('Missing actual original aquifer reader input capture')
     if not item['implicit'] and (bundle/'MOD_MvG_functions.f90').read_bytes()!=source((original/'MOD_MvG_functions.f90').read_bytes(),'MOD_MvG_functions.f90'):
         raise ValueError('Foreign actual explicit active RIA conductivity source')
