@@ -1,6 +1,7 @@
 """Source-backed original soil laws in a bounded closed coupled process."""
 from dataclasses import asdict
 import json
+import hashlib
 import math
 import sys
 import time
@@ -14,6 +15,14 @@ from science03_coupled_path import Model, Hydraulics, Store, Policy, WorkLimit
 def run(opt, cap=None):
     start=time.monotonic()
     build=json.loads((RAW/('soil-build-'+opt+'.json')).read_text())
+    resources=json.loads((OUT/'RESOURCE_PATHS.json').read_text())
+    from pathlib import Path
+    original_input=Path(resources['O2']['path'])/'original-worker-reference/distribution/SWAP_4.3.1/cases/3.macroporeflow/swap.swp'
+    input_bytes=original_input.read_bytes()
+    lines=input_bytes.decode('cp1252').splitlines()
+    index=next(i for i,line in enumerate(lines) if line.split()==['ORES','OSAT','ALFA','NPAR','LEXP','KSATFIT','KSATEXM','H_ENPR','BDENS'])
+    actual_parameters=tuple(tuple(map(float,line.split()[:8])) for line in lines[index+1:index+9])
+    assert actual_parameters==PARAMETERS
     properties=[]; paths=[]
     tag='' if cap is None else 'cap'+str(cap)+'-'
     for layer in range(1,9):
@@ -58,7 +67,10 @@ def run(opt, cap=None):
             (RAW/f'soil-{tag}{opt}-layer{layer}-{label}.bin').write_bytes(model.native(state))
         paths.append(dict(layer=layer,initial_theta=initial,refinements=refinements,
                           warm_state=asdict(store.state),native_exact=True,retry_exact=True))
-    report=dict(optimization=opt,sorption_cap=cap,scope=build['scope'],properties=properties,paths=paths,seconds=time.monotonic()-start)
+    report=dict(optimization=opt,sorption_cap=cap,scope=build['scope'],
+                original_input_sha256=hashlib.sha256(input_bytes).hexdigest(),
+                actual_soil_rows_match_pristine_input=True,
+                properties=properties,paths=paths,seconds=time.monotonic()-start)
     assert report['seconds']<20
     (RAW/('soil-path-'+tag+opt+'.json')).write_text(json.dumps(report,indent=2))
     print(json.dumps(dict(opt=opt,properties=len(properties),closed_paths=len(paths),seconds=report['seconds'])))
