@@ -95,7 +95,7 @@ def restore(payload,p):
 
 def run():
     start=time.monotonic();p=Physics();exact,velocity=analytic(1.,p);rows=[]
-    for n in (8,16,32,64,128,256,512,1024):
+    for n in (8,16,32,64,128,256,512,1024,2048):
         state=State();residuals=[]
         for j in range(n):state,r=advance(state,(j+1)/n,p);residuals.append(abs(r))
         error=abs(state.level-exact)
