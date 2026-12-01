@@ -98,14 +98,22 @@ def run():
         (RAW/(name+'-checkpoint.bin')).write_bytes(before)
         cold=Store(nonlinear,nonlinear.restore(before))
         if checkpoint_time==.5:
-            try:warm.propose(1.,Policy(max_evaluations=1))
+            failed=Store(nonlinear,nonlinear.restore(before))
+            try:failed.propose(1.,Policy(max_evaluations=1))
             except WorkLimit as error:refusal=str(error)
             else:raise AssertionError('Expected genuine event work refusal')
-            assert nonlinear.native(warm.state)==before
-            retry=Store(nonlinear,nonlinear.restore(before));direct=Store(nonlinear,nonlinear.restore(before))
+            assert nonlinear.native(failed.state)==before
+            refused_bytes=nonlinear.native(failed.state)
+            retry=failed;direct=Store(nonlinear,nonlinear.restore(before))
             retry.commit(retry.propose(.55));direct.commit(direct.propose(.55))
             assert nonlinear.native(retry.state)==nonlinear.native(direct.state)
-            for label,payload in [('before',before),('refused',nonlinear.native(warm.state)),('retry',nonlinear.native(retry.state)),('direct',nonlinear.native(direct.state))]:
+            rejected=Store(nonlinear,nonlinear.restore(before));proposal=rejected.propose(.55)
+            rejected.reject(proposal)
+            try:rejected.commit(proposal)
+            except ValueError:pass
+            else:raise AssertionError('Explicitly rejected event proposal reused')
+            assert nonlinear.native(rejected.state)==before
+            for label,payload in [('before',before),('refused',refused_bytes),('retry',nonlinear.native(retry.state)),('direct',nonlinear.native(direct.state)),('explicit-reject',nonlinear.native(rejected.state))]:
                 (RAW/(label+'.bin')).write_bytes(payload)
         for end in ((.6,.7,.8,1.) if checkpoint_time==.5 else (.9,1.)):
             warm.commit(warm.propose(end));cold.commit(cold.propose(end))
@@ -125,6 +133,7 @@ def run():
                 boundary_analytic_event=exact_time,boundary_refinement=boundary_rows,
                 independent_Darcy_RK4=refs,Darcy_refinement=darcy_rows,variable_sorption_refinement=nonlinear_rows,
                 native_checks=native_checks,real_work_refusal=refusal,direct_smaller_retry_exact=True,
+                same_failed_store_smaller_retry=True,completed_proposal_rejection_exact=True,
                 native_forgery_refusals=refusals,production_changes=False,seconds=time.monotonic()-start)
     assert report['seconds']<20
     (OUT/'SCIENCE03_SATURATION_EVENT_QUALIFICATION.json').write_text(json.dumps(report,indent=2)+'\n')
