@@ -38974,11 +38974,25 @@
     "whole_historical_counts": "UNKNOWN",
     "current_owner_source_anchor": "885c03da76e4ac0cff9425befa7d8b7422721a13",
     "current_owner_code_commit": "d8c96ab59cb62834e6b85e99f430bb0f27a54901",
-    "current_registered_publication_status": "SELECTED_NOT_YET_QUALIFIED",
+    "current_registered_publication_status": "PRELIMINARY_ACTUAL_CURRENT_COMMANDS_PASS_FINAL_NEGATIVE_CUSTODY_TREE_REQUALIFICATION_PENDING",
     "actual_working_file_metadata_reader": "tests/nomacro_drainage/ria12_active_mean_limits_working_files.py",
     "complete_original_source_guard_baseline_seconds": 332.8683286998421,
     "metadata_original_indexed_materialized_files_checked": 16653,
     "actual_directory_metadata_scans": 408,
-    "metadata_fields_and_source_bytes_synthesized": false
+    "metadata_fields_and_source_bytes_synthesized": false,
+    "actual_negative_baseline": "6797b9fd6764b4911e415efe9fda4f0aa22a2418",
+    "actual_committed_pushed_negative_controls": {
+      "SOURCE": "11ef69bc00b5faccd92d37313f8b9e12267e088d",
+      "RAW": "e26a8b5122186c6820c5d454f38d30448b068209",
+      "INHERITED": "28fcf172d6612f27a800e2b441710ad2f8ddbecc",
+      "PUBLICATION": "bb6bb6415c62077f3f8ce00195eddd945f8667ba"
+    },
+    "actual_publication_only_control_replay_selected": true,
+    "negative_raw": "HYDRAULIC24_CURRENT_NEGATIVE_CUSTODY_RAW_V1.json",
+    "negative_raw_sha256": "ec14d230a89e40193e99179dff8d98c9f78cdb6e599270636412660263990af6",
+    "preliminary_actual_PUBLIC_and_ordinary_PUBLICATION_pass": "6797b9fd6764b4911e415efe9fda4f0aa22a2418",
+    "preliminary_actual_PUBLIC_seconds": 244.38679450005293,
+    "preliminary_actual_ordinary_PUBLICATION_seconds": 85.99884589994326,
+    "strict_documentation_build_pass": true
   }
 }
