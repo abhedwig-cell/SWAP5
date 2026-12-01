@@ -1,0 +1,25 @@
+{
+  "status": "SELECTED_FOR_NEXT_BATCH_NOT_IMPLEMENTED_OR_QUALIFIED",
+  "source": "637e75151e31f6b8c06efcf037be78dcf8848868",
+  "actual_original_sha256": "731a873e0aa5ac25626a6d392c1668e66e57ee3fdc1d94b3eab127b8e343a486",
+  "exact_original_snippets": {
+    "71-77": "      if (allocated(Rho_tillage)) deallocate(Rho_tillage); allocate(Rho_tillage(NumLay))\n      if (allocated(Rho_cons))    deallocate(Rho_cons);    allocate(Rho_cons(NumLay))\n      if (allocated(Rho_last))    deallocate(Rho_last);    allocate(Rho_last(NumLay))\n      if (allocated(K_R_cons))    deallocate(K_R_cons);    allocate(K_R_cons(NumLay))\n      if (allocated(Rho_match))   deallocate(Rho_match);   allocate(Rho_match(NumLay))\n      if (allocated(N_match))     deallocate(N_match);     allocate(N_match(NumLay))\n      if (allocated(Slope_match)) deallocate(Slope_match); allocate(Slope_match(NumLay))",
+    "112-122": "      do i = 1, NumLay\n         if (botcom(i) == MaxNumSoilCP) then\n            fine = .TRUE.\n            exit\n         end if\n      end do\n      if (.NOT. fine) call swap_error ('dotillage', 'Bottom of soil horizon does not coincide with tillage depth(s)')\n      \n   case (2)\n      ! RATE/STATE EVENT\n      Rho_last(1:MaxNumSoilHo) = Bdens(1:MaxNumSoilHo)",
+    "483-497": "         if (allocated(iType_Tillage))    deallocate(iType_Tillage);    allocate(iType_Tillage(Ntypes))\n         if (allocated(TAB_Rho_cons))     deallocate(TAB_Rho_cons);     allocate(TAB_Rho_cons(Ntypes))\n         if (allocated(TAB_Rho_tillage))  deallocate(TAB_Rho_tillage);  allocate(TAB_Rho_tillage(Ntypes))\n         if (allocated(TAB_K_R_cons))     deallocate(TAB_K_R_cons);     allocate(TAB_K_R_cons(Ntypes))\n         if (allocated(TAB_Rho_match))    deallocate(TAB_Rho_match);    allocate(TAB_Rho_match(Ntypes))\n         if (allocated(TAB_N_match))      deallocate(TAB_N_match);      allocate(TAB_N_match(Ntypes))\n \n         call RDfinr ('iType_Tillage', tmin,     tmax,     iType_Tillage,     Ntypes, Ntypes)\n         call RDfdor ('Rho_cons',      100.0d0,  3000.0d0, TAB_Rho_cons,      Ntypes, Ntypes)\n         call RDfdor ('Rho_tillage',   100.0d0,  3000.0d0, TAB_Rho_tillage,   Ntypes, Ntypes)\n         call RDfdor ('k_R',             1.0d-4,   10.0d0, TAB_K_R_cons,      Ntypes, Ntypes)\n         \n         if (i_n_model == 3) then\n            call RDfdor('Rho_match', 100.0d0, 3000.0d0, TAB_Rho_match, Ntypes, Ntypes)\n            call RDfdor('N_match',   1.001d0,   10.0d0, TAB_N_match,   Ntypes, Ntypes)",
+    "522-537": "   subroutine Change_Tillage_Info (iTill)\n   implicit none\n   ! global\n   integer, intent(in) :: iTill\n   ! local\n   integer :: itype, nlay\n   \n   itype               = Type_Tillage(iTill)\n   nlay                = iTT2(itype) - iTT1(itype) + 1\n   Rho_tillage(1:nlay) = TAB_Rho_tillage(iTT1(itype):iTT2(itype))\n   Rho_cons(1:nlay)    = TAB_Rho_cons(iTT1(itype):iTT2(itype))\n   K_R_cons(1:nlay)    = TAB_K_R_cons(iTT1(itype):iTT2(itype))\n   Rho_match(1:nlay)   = TAB_Rho_match(iTT1(itype):iTT2(itype))\n   N_match(1:nlay)     = TAB_N_match(iTT1(itype):iTT2(itype))\n   Slope_match(1:nlay) = (ParamVG(6,1:nlay) - N_match(1:nlay)) / (Rho_cons(1:nlay) - Rho_match(1:nlay))\n   end subroutine Change_Tillage_Info"
+  },
+  "localization": "Existing pre/post codecs store only defined live prefixes. Fresh cold restores also need the original complete allocation topology: full NumLay workspaces including Rho_last, and inactive matching table storage allocated at Ntypes. Never serialize or fabricate undefined inactive values.",
+  "proposed_scope": "Add explicit workspace-complete composed factory while retaining old bounded generators/codecs and original physics bytes. Stage and validate all allocations before module mutation; preserve original native formats for defined state. Keep reader active-SWTILL admission closed.",
+  "selected_new_technical_contexts": [
+    "initial and post phase, original i_n_model1/2/3",
+    "fresh cold for each model and phase, NumLay3 greater than MaxNumSoilHo2",
+    "undefined inactive tables and working tails must neither enter native streams nor be used as evidence",
+    "rollback and corruption refusals with original state preserved",
+    "O0/O2 Windows and Ubuntu original SDK objects and actual source/BUILD/native custody"
+  ],
+  "model_periods_selected": 0,
+  "authentic_physical_management_or_density_inputs_invented": false,
+  "full_active_tillage_admission": false,
+  "next": "After OPTIONAL_SELECTOR33 actual canonical admission, create next branch from that actual canonical in the same checkout; implement complete restore workspace topology, qualify component before active process admission.",
+  "actual_parent": "ec3242c2f5b2036c6ccd20a122b6b268ccda7838"
+}
