@@ -60,9 +60,9 @@ def main():
                 assert record['unchanged_donor_objects'] == actual['donor_objects']
                 emissions[label] = record
             old_names = set(old_meta['donor_generated'])
-            assert set(new_meta['donor_generated']) == old_names | {terminal.MODULE + '.f90'}
+            assert set(new_meta['donor_generated']) == old_names | {terminal.MODULE + '.f90', 'timecontrol.f90'}
             changed = {name for name in old_names if (old_build / name).read_bytes() != (new_build / name).read_bytes()}
-            assert changed == {'headcalc.f90', 'timecontrol.f90'}, changed
+            assert changed == {'headcalc.f90'}, changed
             before = (old_build / 'headcalc.f90').read_text(encoding='cp1252')
             anchor = '   use hybrid_step_budget, only: projected_water_residual'
             assert before.count(anchor) == 1
@@ -72,7 +72,9 @@ def main():
             expected = expected.replace(anchor, anchor + '\n         if(abs(terminal_water_residual())>1d-10*(t1900-budget_start+dt))flnonconv=.true.', 1)
             expected = headcalc_source(expected).replace('swmacro==0.and.swkimpl==1', 'swmacro==0.and.swkimpl==0')
             assert expected == (new_build / 'headcalc.f90').read_text(encoding='cp1252')
-            expected = time_source((old_build / 'timecontrol.f90').read_text(encoding='cp1252')).replace('swmacro==0.and.swkimpl==1', 'swmacro==0.and.swkimpl==0')
+            original_time = args.reference_work / 'build/swap-selected/timecontrol.f90'
+            assert SHA((args.reference_work / 'build/swap-obj/timecontrol.o').read_bytes()) == old_meta['donor_objects']['timecontrol.o']
+            expected = time_source(original_time.read_text(encoding='cp1252')).replace('swmacro==0.and.swkimpl==1', 'swmacro==0.and.swkimpl==0')
             assert expected == (new_build / 'timecontrol.f90').read_text(encoding='cp1252')
             assert terminal.source() == (new_build / (terminal.MODULE + '.f90')).read_text(encoding='cp1252')
             reports.append(dict(optimization=opt, actual_original_binary_producer=original['actual_binary_producer_source'],

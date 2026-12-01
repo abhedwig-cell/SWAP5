@@ -4,5 +4,12 @@
   "error": "FileNotFoundError O0-default/swap.f90: direct host.build caller must create output directory",
   "repair": "Create each new exact target directory before actual production source emitter",
   "compiler_executions": 0,
-  "model_executions": 0
+  "model_executions": 0,
+  "second_observer_failure": {
+    "actual_observer": "bba286055e",
+    "error": "Expected only own new module in generated inventory; original timecontrol was an unchanged SDK object, terminal route also generates its strict retry timecontrol",
+    "actual_source_emissions_before_refusal": "O0 default and terminal emissions already equal genuine compiled BUILD source/flags/SDK with no compiler or model",
+    "repair": "Require exactly two additional generated files: own receipt and original timecontrol with literal accepted retry body; check genuine original SDK timecontrol object hash before source inverse",
+    "original_partial_emissions_retained": true
+  }
 }
