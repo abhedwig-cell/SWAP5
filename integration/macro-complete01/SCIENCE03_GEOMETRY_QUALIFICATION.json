@@ -1,0 +1,26 @@
+{
+  "status": "CROSS_DOMAIN_SHARED_GEOMETRY_DEFECT_AND_MINIMAL_REPAIR_QUALIFIED_NATIVE",
+  "contract": "SCIENCE03_GEOMETRY_CONTRACT.json",
+  "scope": "One active cell with inactive fixed-array padding, two identical fully wet domains. Full original MACROSTATE and MPVOLUME(2); original macropore/probe recompiled O0/O2, unchanged O2 donor dependency pool. Repair removes exactly one shared-factor reset; production unchanged.",
+  "source_sha256": "1cb5a2ce30610c05a4da5655bff217d6f52052d57d99efe8af7928f1d2187d0b",
+  "repaired_source_sha256": "95235cd908918ff62923c0c740b7a2bf2e910c199b66cd6c247e1066cd4a32ac",
+  "original_increment_suppressed": 9.463233747458721e-05,
+  "repair_increment_suppressed": 0.0,
+  "o0_o2_rows_exact": true,
+  "water_and_capacity_unchanged_in_event_controls": true,
+  "pore_closure_control": {
+    "predicted_capacity": 0.06,
+    "water": 0.08,
+    "old_capacity": 0.1,
+    "held_open_capacity": 0.08,
+    "water_change": 0.0,
+    "dynamic_volume": 0.03,
+    "static_volume": 0.05
+  },
+  "max_execution_seconds": 0.29551800014451146,
+  "route_cap_seconds": 20,
+  "original_periods_launched": 0,
+  "production_changed": false,
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}

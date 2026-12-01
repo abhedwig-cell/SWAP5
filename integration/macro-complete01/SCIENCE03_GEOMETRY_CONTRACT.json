@@ -1,0 +1,44 @@
+{
+  "status": "SCOPED_PHYSICAL_GEOMETRY_AND_HISTORY_CONTRACT_WITH_NATIVE_DEFECT_WITNESS",
+  "baseline": "16d9fe42da19587cc47ba300eb649fb5d191d1d0",
+  "original_source_sha256": "1cb5a2ce30610c05a4da5655bff217d6f52052d57d99efe8af7928f1d2187d0b",
+  "manual": {
+    "title": "Wageningen Environmental Research report 2780, SWAP version 4",
+    "sha256": "1cf1c350870fc7f7923dc17878fefa0dd2dc58b40fffb34b8d255d5a7fd2a82e",
+    "equations": ["6.10", "6.11", "6.12", "6.13", "A2.9", "A2.11", "A2.12"],
+    "fixed_reference": "The manual explicitly retains the fixed vertical coordinate despite vertical shrinkage. Do not introduce a moving Richards mesh or a dilution term from a moving matrix volume without a distinct justified model change.",
+    "capacity": "Vdynamic=(1-Vstatic)*(Vshrink-Vsubsidence)/(1-Vsubsidence); subsidence=1-(1-Vshrink)^(1/GeomFac), before the documented hysteresis/water-held-open restrictions.",
+    "wall": "The fixed polygon diameter remains the reference. Actual wall correction sqrt(1-Vmacro) applies to absorption; wall area/distance corrections cancel in the documented Darcy quotient."
+  },
+  "source_ownership": {
+    "geometry": "AwlCorFac is per cell and determined by pore geometry, not per-domain sorption-event status.",
+    "sorption": "Age, event S0 and theoretical reference are per domain/material contact. Reset only the ended event's fields.",
+    "water": "MPVOLUME(2) reduces pore closure to accommodate present water. Geometry closure must not silently remove water or create an unbooked exchange flux.",
+    "normalization_open": "Source matrix storage uses fixed FrArMtrx=1-Vstatic. Original theoretical reference normalization and Parlange calibration still require joint reconciliation; no automatic division by the current matrix fraction is adopted."
+  },
+  "confirmed_defect": {
+    "location": "Original MACROSTATE event-ending branch: AwlCorFac(ic)=0",
+    "cause": "Domain 1 event ending changes the shared geometry factor before continuing domain 2 is updated. Reversing the ended/continuing domains changes the continuing domain result despite identical geometry and material state.",
+    "minimal_reference_repair": "Remove only the shared geometric-factor zeroing from the domain-local event reset. Preserve age/S0/reference reset and the independent final geometry update.",
+    "implementation_scope": "Recompiled experimental copy of actual original macropore.f90. No app/src production or V44 patch applied."
+  },
+  "continuous_material_reference": {
+    "law": "B_b(t)=S0_b*integral_b^t Gamma(s) d sqrt(s-b), while that material patch remains in its wet event.",
+    "units": "S0 has L/T^0.5; Gamma is wall area divided by fixed reference volume, 1/L; B is dimensionless theoretical moisture increment. B is not an actual-water ledger.",
+    "gamma": "Full geometric wall/reference-volume coefficient, including the applicable physical wall correction; wet contact is represented by the material patch support rather than duplicated inside Gamma.",
+    "affine_law": "For Gamma(t)=g0+k*t, B=S0*((g0+k*b)*sqrt(t-b)+(k/3)*(t-b)^1.5). Current Gamma(t)*S0*sqrt(t-b) is generally wrong by (2/3)*k*S0*(t-b)^1.5.",
+    "native_state": "Preserve the accepted geometry epochs or a separately certified equivalent representation, plus event birth/S0. Age and current geometry alone do not determine the reference.",
+    "prototype": "tests/macro_complete01/science03_geometry_memory.py, S3G00001 experimental constitutive-history format; not production S5MAC006.",
+    "cost": "Validation linear in total geometry epochs, integration linear in overlapping epochs per patch, storage linear in epochs. Existing contact cohorts can multiply this cost. No long-run bounded-memory claim.",
+    "coupled_root_limit": "Crack closure can increase Gamma, and changing capacity changes water level even at constant water. The earlier constant-geometry negative-derivative proof is not inherited."
+  },
+  "preserved_options": ["Documented perched-water classification including the 0.1 cm deficit criterion", "Original physical shrinkage/soil options and water-held-open hysteresis", "All existing production budget, clock, stock and rejection contracts"],
+  "next_required_work": [
+    "Qualify actual SHRINK/MPVOLUME(1) geometry from original soil inputs and accepted hysteresis origin, including water-held-open correction.",
+    "Compose the material geometry history with capacity, contact births/deaths and exchange in one conservative owner; derive an applicable bounded root certificate rather than inheriting the fixed-geometry certificate.",
+    "Qualify real cold restart/rollback of that composition and its bounded history cost before production integration."
+  ],
+  "original_day66_root": "UNKNOWN",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}

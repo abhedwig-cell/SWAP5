@@ -1,0 +1,178 @@
+{
+  "status": "DYNAMIC_GEOMETRY_REFERENCE_INTEGRAL_QUALIFIED_COMPONENT",
+  "scope": "Continuously wet material patch, prescribed nonnegative piecewise affine wall/reference-volume coefficient. No coupled water/geometry solve, no turning contact, no production native format.",
+  "source_sha256": "c243625e4b608e24cee1047b442dccbb35fba31fd46f3cf34b2161e1c201ef3a",
+  "affine_controls": [
+    {
+      "gamma0": 0.8,
+      "gamma1": 0.2,
+      "birth": 0.0,
+      "exact": 0.10182337649086286,
+      "value": 0.10182337649086283,
+      "quadrature_error": 8.092194941911046e-09,
+      "midpoint_error_bound": 8.092194914091655e-09,
+      "naive_current_gamma_error": -0.06788225099390857,
+      "work": 1
+    },
+    {
+      "gamma0": 0.8,
+      "gamma1": 0.2,
+      "birth": 0.37,
+      "exact": 0.08058622135328099,
+      "value": 0.08058622135328097,
+      "quadrature_error": 5.953916609735543e-09,
+      "midpoint_error_bound": 5.953916615218173e-09,
+      "naive_current_gamma_error": -0.0499450725497521,
+      "work": 1
+    },
+    {
+      "gamma0": 0.8,
+      "gamma1": 0.2,
+      "birth": 1.9,
+      "exact": 0.008348413022844524,
+      "value": 0.008348413022844526,
+      "quadrature_error": 9.047348807633693e-11,
+      "midpoint_error_bound": 9.047348957543516e-11,
+      "naive_current_gamma_error": -0.0007589466384404107,
+      "work": 1
+    },
+    {
+      "gamma0": 0.2,
+      "gamma1": 0.8,
+      "birth": 0.0,
+      "exact": 0.06788225099390857,
+      "value": 0.06788225099390856,
+      "quadrature_error": 8.092194886399895e-09,
+      "midpoint_error_bound": 8.092194914091655e-09,
+      "naive_current_gamma_error": 0.06788225099390857,
+      "work": 1
+    },
+    {
+      "gamma0": 0.2,
+      "gamma1": 0.8,
+      "birth": 0.37,
+      "exact": 0.07261952266436349,
+      "value": 0.07261952266436349,
+      "quadrature_error": 5.953916623613331e-09,
+      "midpoint_error_bound": 5.953916615218173e-09,
+      "naive_current_gamma_error": 0.049945072549752084,
+      "work": 1
+    },
+    {
+      "gamma0": 0.2,
+      "gamma1": 0.8,
+      "birth": 1.9,
+      "exact": 0.029598918899176044,
+      "value": 0.029598918899176048,
+      "quadrature_error": 9.047349328050736e-11,
+      "midpoint_error_bound": 9.047348957543516e-11,
+      "naive_current_gamma_error": 0.0007589466384404081,
+      "work": 1
+    },
+    {
+      "gamma0": 0.4,
+      "gamma1": 0.4,
+      "birth": 0.0,
+      "exact": 0.06788225099390857,
+      "value": 0.06788225099390856,
+      "quadrature_error": 1.3877787807814457e-17,
+      "midpoint_error_bound": 0.0,
+      "naive_current_gamma_error": 0.0,
+      "work": 1
+    },
+    {
+      "gamma0": 0.4,
+      "gamma1": 0.4,
+      "birth": 0.37,
+      "exact": 0.061282297607057785,
+      "value": 0.061282297607057785,
+      "quadrature_error": 6.938893903907228e-18,
+      "midpoint_error_bound": 0.0,
+      "naive_current_gamma_error": 0.0,
+      "work": 1
+    },
+    {
+      "gamma0": 0.4,
+      "gamma1": 0.4,
+      "birth": 1.9,
+      "exact": 0.015178932768808226,
+      "value": 0.01517893276880823,
+      "quadrature_error": 3.469446951953614e-18,
+      "midpoint_error_bound": 0.0,
+      "naive_current_gamma_error": 0.0,
+      "work": 1
+    },
+    {
+      "gamma0": 0.0,
+      "gamma1": 0.9,
+      "birth": 0.0,
+      "exact": 0.05091168824543143,
+      "value": 0.050911688245431415,
+      "quadrature_error": 1.2138292357355418e-08,
+      "midpoint_error_bound": 1.2138292371137483e-08,
+      "naive_current_gamma_error": 0.10182337649086284,
+      "work": 1
+    },
+    {
+      "gamma0": 0.0,
+      "gamma1": 0.9,
+      "birth": 0.37,
+      "exact": 0.06296756079125186,
+      "value": 0.06296756079125188,
+      "quadrature_error": 8.930874928481103e-09,
+      "midpoint_error_bound": 8.930874922827259e-09,
+      "naive_current_gamma_error": 0.07491760882462815,
+      "work": 1
+    },
+    {
+      "gamma0": 0.0,
+      "gamma1": 0.9,
+      "birth": 1.9,
+      "exact": 0.03301417877215789,
+      "value": 0.0330141787721579,
+      "quadrature_error": 1.357102416554845e-10,
+      "midpoint_error_bound": 1.3571023436315274e-10,
+      "naive_current_gamma_error": 0.001138419957660619,
+      "work": 1
+    }
+  ],
+  "nonlinear_geometry_exact": 0.09788392311080822,
+  "convergence": [
+    {
+      "epochs": 8,
+      "value": 0.09788125796581974,
+      "error": 2.665144988478474e-06,
+      "work": 8
+    },
+    {
+      "epochs": 16,
+      "value": 0.09788323844916913,
+      "error": 6.846616390915328e-07,
+      "work": 16
+    },
+    {
+      "epochs": 32,
+      "value": 0.09788374874791657,
+      "error": 1.7436289165284613e-07,
+      "work": 32
+    },
+    {
+      "epochs": 64,
+      "value": 0.09788387895989577,
+      "error": 4.415091245379976e-08,
+      "work": 64
+    },
+    {
+      "epochs": 128,
+      "value": 0.09788391197453283,
+      "error": 1.1136275387957362e-08,
+      "work": 128
+    }
+  ],
+  "native_exact": true,
+  "corrupt_native_rejected": true,
+  "actual_work_refusal_immutable": true,
+  "direct_smaller_retry_exact": true,
+  "history_cost": "Validation O(total epochs), integration O(overlapping epochs), storage O(total epochs). max_epochs counts integral terms only; the fixed 20000-epoch format bound limits validation separately. No production work-budget, bounded-memory or whole-run cost claim.",
+  "fixed_geometry_root_proof_inherited": false
+}
