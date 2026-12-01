@@ -15,6 +15,7 @@ import time
 
 REPO=Path(__file__).resolve().parents[2]
 OUT=REPO/'integration/macro-complete01/SCIENCE03_CONSERVATIVE_REFERENCE.json'
+RAW=Path(json.loads((REPO/'integration/macro-complete01/RESOURCE_PATHS.json').read_text())['O0']['path']).parent/'science03-independent-benchmarks/conservative-reference'
 
 @dataclass(frozen=True)
 class Properties:
@@ -122,35 +123,47 @@ def run():
     start=time.monotonic();p=Properties();results=[]
     cases=[('MACRO_TO_MATRIX',4.0,.18),('MATRIX_TO_MACRO',4.45,.01),('INITIALLY_EMPTY_MACRO',4.45,0.0),('DRY_MATRIX',2.0,.05)]
     for name,m,w in cases:
+        raw=RAW/name;raw.mkdir(parents=True,exist_ok=False)
         old=State(m,w,m+w);duration=5.0
+        (raw/'initial.bin').write_bytes(native(old,p))
         reference=rk4_reference(old,duration,p,8192)
         fine=rk4_reference(old,duration,p,16384)
         assert abs(reference-fine)<2e-12
         errors=[];paths=[]
         for n in (4,8,16,32,64,128):
             state=old;max_balance=0.0;max_iterations=0
+            trace=[]
             for _ in range(n):
+                previous=state
                 state,count=step(state,duration/n,p)
                 max_iterations=max(max_iterations,count)
                 max_balance=max(max_balance,abs(state.matrix+state.macro-old.total))
+                trace.append({'before':astuple(previous),'after':astuple(state),'step_exchange':state.matrix-previous.matrix,'implicit_exchange':duration/n*flux(state.macro,state.total,p),'iterations':count})
+            (raw/('trajectory-'+str(n)+'.json')).write_text(json.dumps(trace,indent=2))
             errors.append(abs(state.macro-fine));paths.append({'steps':n,'matrix':state.matrix,'macro':state.macro,'max_inventory_error':max_balance,'max_iterations':max_iterations})
         assert all(a>b for a,b in zip(errors,errors[1:])),(name,errors)
         assert 1.8<errors[-2]/errors[-1]<2.2,(name,errors)
         warm=old
         for _ in range(13):warm,_=step(warm,.1,p)
+        (raw/'midpoint.bin').write_bytes(native(warm,p))
         cold=restore(native(warm,p),p)
         for _ in range(17):
             warm,_=step(warm,.1,p);cold,_=step(cold,.1,p)
         assert native(warm,p)==native(cold,p)
+        (raw/'warm-final.bin').write_bytes(native(warm,p));(raw/'cold-final.bin').write_bytes(native(cold,p))
         payload=native(old,p)
+        (raw/'rejection-before.bin').write_bytes(payload)
         try:step(old,.2,p,budget=1)
         except StepRejected:pass
         else:raise AssertionError('Expected declared-work-limit rejection')
         assert native(old,p)==payload
+        (raw/'rejection-after.bin').write_bytes(native(old,p))
         retry,_=step(old,.1,p);direct,_=step(restore(payload,p),.1,p)
         assert native(retry,p)==native(direct,p)
+        (raw/'retry.bin').write_bytes(native(retry,p));(raw/'direct-small.bin').write_bytes(native(direct,p))
         try:restore(payload,replace(p,conductance=p.conductance*2))
-        except ValueError:pass
+        except ValueError as error:
+            (raw/'wrong-properties-refusal.json').write_text(json.dumps({'properties':astuple(replace(p,conductance=p.conductance*2)),'error':str(error)},indent=2))
         else:raise AssertionError('Wrong-physics prototype native accepted')
         # Analytic common-head equilibrium in the upper retention regime.
         if 4.0<old.total<4.7:
