@@ -24,6 +24,11 @@ def materialize(output):
             card=bytes.fromhex(item['whole_literal_line_hex']);offset=item['original_offset']
             assert ria[offset:offset+len(card)]==card and SHA(card)==item['whole_literal_line_sha256']
             cards.append((item['key'],card))
+        # Compose original daily reporting; keep the existing state guard strict.
+        for key in ['SWRES','PERIOD']:
+            matches=list(re.finditer(rb'(?mi)^[ \t]*'+key.encode()+rb'[ \t]*=[^\r\n]*(?:\r\n|\n|$)',ria))
+            assert len(matches)==1
+            cards.append((key,matches[0][0]))
         for case in ['soil-transfer','box-release']:
             prefix='original-aquifer/'+case+'/'
             target=output/case;target.mkdir();files={};edits=[]
@@ -41,7 +46,7 @@ def materialize(output):
                             changed=changed[:offset]+after+changed[m.end():]
                         else:
                             offset=len(changed);before=b'';after=b'\n'+card;changed+=after
-                        edits.append(dict(key=key,offset=offset,before_hex=before.hex(),after_hex=after.hex(),original_RIA_card_sha256=SHA(card)))
+                        edits.append(dict(key=key,offset=offset,before_hex=before.hex(),after_hex=after.hex(),original_RIA_card_sha256=SHA(card),role='REPORTING_COUNTER_POLICY' if key in ['SWRES','PERIOD'] else 'ORIGINAL_CONSTITUTIVE_INPUT'))
                     inverse=changed
                     for edit in reversed(edits):
                         offset=edit['offset'];before=bytes.fromhex(edit['before_hex']);after=bytes.fromhex(edit['after_hex'])
@@ -51,7 +56,7 @@ def materialize(output):
                 (target/filename).write_bytes(changed)
                 files[filename]=dict(original_member=name,original_member_identity=origin,original_sha256=SHA(original),actual_sha256=SHA(changed))
             assert len(files)==10
-            records.append(dict(case=case,literal_RIA_card_edits=edits,files=files,all_other_original_input_bytes_exact=True,original_geometry_aquifer_drainage_crop_weather_dates_and_numerical_values_unchanged=True,active_exchange='NOT_MEASURED'))
+            records.append(dict(case=case,literal_original_RIA_card_and_reporting_edits=edits,files=files,all_other_original_input_bytes_exact=True,original_geometry_aquifer_drainage_crop_weather_dates_and_numerical_values_unchanged=True,active_exchange='NOT_MEASURED'))
     q=dict(status='TWO_EXACT_ORIGINAL_AQUIFER_RIA_COMPOSITIONS_MATERIALIZED_NOT_EXECUTED',actual_source=head,material_sha256=EXPECTED,actual_controller_sha256=SHA(Path(__file__).read_bytes()),records=records,scientific_role='CONTROLLED_ORIGINAL_PARAMETER_COMPOSITION_NOT_NEW_FIELD_DATA',compiler_executions=0,model_executions=0,canonical_admission=False)
     (output/'SOURCE.json').write_text(json.dumps(q,indent=2)+'\n',encoding='utf8')
     assert git('rev-parse','HEAD').decode().strip()==head
