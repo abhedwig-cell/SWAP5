@@ -1,0 +1,28 @@
+{
+  "work_unit": "ORIGINAL_TILLAGE_INITIAL_STATE32",
+  "baseline": "e90b0297fb2d484ef50af1e84b97cce744036439",
+  "parent_canonical": "63a6b5741dbd9ddb551025f4aceedfa32794f131",
+  "status": "IMPLEMENTED_NOT_COMPILED_OR_QUALIFIED",
+  "source_authority": {
+    "file": "SWAP/tillage.f90",
+    "sha256": "731a873e0aa5ac25626a6d392c1668e66e57ee3fdc1d94b3eab127b8e343a486",
+    "initialization": "DoTillage(1) allocates seven working arrays; Read_Tillage defines input tables; set_iTill initializes1; Slope_match=0. Consolidate_Bdens returns before first event. Working density/matching arrays otherwise undefined."
+  },
+  "scope": "Distinct pre-event private state codec; restore original allocation shape and zero Slope_match without reading or serializing undefined working arrays; physical BDENS/MvG/water remain caller-owned.",
+  "immutable_input_binding": "Host must bind authentic input tables, original source and all external physical state; no active host admission here.",
+  "native_magic": "SW5TIP01",
+  "post_event_magic_unchanged": "SW5TIL01",
+  "original_physical_bodies_changed": false,
+  "frontend_activation": false,
+  "scientific_parameters_invented": false,
+  "tests_selected": [
+    "WindowsO0 original-module technical deep-copy/rollback/native/corruption processes",
+    "WindowsO2 same technical component"
+  ],
+  "physical_model_days_selected": 0,
+  "qualification": "TECHNICAL_COMPONENT_ONLY_AUTHENTIC_ACTIVE_INPUT_STILL_MISSING",
+  "next_safe_action": "Commit/push then compile actual original module O0/O2 in registered own builds; independently invert source and parse original native bytes before any wider action.",
+  "NAMED_RELEASE_READINESS": "QUALIFIED_TECHNICAL_ONLY_FIXED_RC3",
+  "NOMACRO_FUNCTIONAL_COMPLETENESS": "PARTIAL_DENOMINATOR_UNKNOWN",
+  "NOMACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+}
