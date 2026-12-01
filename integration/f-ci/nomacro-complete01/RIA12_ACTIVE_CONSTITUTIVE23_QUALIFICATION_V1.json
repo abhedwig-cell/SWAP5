@@ -1,0 +1,115 @@
+{
+  "status": "BOUNDED240_ORIGINAL_ACTIVE_RIA_PHYSICAL_CHECKS_PASS_CURRENT_SOURCE_PUBLICATION_PR_AND_ACTUAL_CANONICAL_ADMISSION_PENDING",
+  "actual_admitted_parent": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+  "actual_parent_first_admission_source": "987ac385c1091bc3df81260a6256964497290f53",
+  "actual_parent_admitted_contexts": 1404,
+  "actual_scientific_producers": {
+    "first_Windows_signed_case": "aee587dc0c7422af0658b02c532a3caef9f5e5ec",
+    "remaining_Windows": "4303d13090feb765135454f79fac659424b5a380",
+    "original_Ubuntu": "b5c49d1888e8f79fca53e1a80d7657cee3d11549"
+  },
+  "actual_component_producer": "aee587dc0c7422af0658b02c532a3caef9f5e5ec",
+  "declared_input_producer": "38b9cf1306d487d40988ef18e12e3d1143e95301",
+  "accepted_original_input_source": "574d6fa2952fde87cec6157cd7bf401f3a1e1ab8",
+  "accepted_original_NoHeat_input_sha256": "4a1ffad231cf2421ba13d57bbc3b99110f84af31cb166414d8636e537726db57",
+  "accepted_original_thermal_input_sha256": "65ce8a454e5355c4ebeadc0f9f6376fa901092876b79dfc11f1d9e0c5aaf550b",
+  "original_period": "2002-01-01 through2002-02-04 inclusive",
+  "declared_input_cases": 60,
+  "declared_NoHeat_cases": 12,
+  "declared_numerical_heat_Snow_cases": 48,
+  "platforms": [
+    "Windows",
+    "Ubuntu"
+  ],
+  "optimizations": [
+    "O0",
+    "O2"
+  ],
+  "qualified_original_means": [
+    2,
+    6
+  ],
+  "new_contexts": 240,
+  "new_primary_days": 8400,
+  "new_exact_cold_windows": 720,
+  "new_native_own_positives": 240,
+  "new_compiled_native_refusals": 7008,
+  "new_public_transactions": 240,
+  "separate_genuine_legacy_native_stream_refusals": 2,
+  "new_native_samples": 2640,
+  "proposed_bounded_coadmitted_contexts": 1644,
+  "proposed_bounded_coadmitted_short35_contexts": 1534,
+  "proposed_bounded_coadmitted_exact_cold_windows": 4872,
+  "old_native_calendar_samples_unchanged": 7122,
+  "exact_current_default_generated_Fortran_flags_and_SDK_contexts": 64,
+  "actual_current_default_emission_source": "4303d13090feb765135454f79fac659424b5a380",
+  "consistent_original_component_rows_exact_per_optimization": 6960,
+  "declared_positive_pressure_reference_corrections_per_optimization": 48,
+  "finite_difference_comparisons_per_optimization": 6816,
+  "maximum_component_relative_error": "4.518389081906631121734062114993366E-13",
+  "declared_reference_correction": "NOMACRO-RIA12-SIGNED-PHYSICAL-PRESSURE-VAPOR-01",
+  "original_scalar_API_retained_as_reference": true,
+  "consistent_original_equations_unchanged": true,
+  "whole_original_positive_suction_API_behavior_equality_claimed": false,
+  "actual_pressure_state_or_inputs_normalized": false,
+  "model_dates_or_counters_normalized": false,
+  "immutable_original_DP_inputs_and_flags_captured_before_native_read": true,
+  "uninitialized_original_cache_read_or_zero_normalized": false,
+  "new_native_semantic_version": 2,
+  "new_native_codecs": [
+    "S5RAPW01",
+    "S5RAPC01"
+  ],
+  "old_native_version1_or_BUILD_rebound": false,
+  "original_default_and_legacy_failures_preserved": true,
+  "original_scratch_technical_failures_preserved": 2,
+  "real_completed_periods_reused_after_scratch_only_controller_fix": 2,
+  "unchanged_historical_model_periods_replayed": 0,
+  "automatic_fallback": false,
+  "mass_or_nonlinear_limits_relaxed": false,
+  "new_thermal_global_water_limit_invented": false,
+  "event_policy": "Explicit predeclared existing original-adaptive-event-closure-v1 on implicit cde-snow1 cases; seed policy elsewhere",
+  "current_committed_owner": "tests/nomacro_drainage/ria12_active_verify.py",
+  "current_clean_PUBLIC_and_ordinary_publication_required": true,
+  "four_genuine_committed_pushed_negative_controls_required": true,
+  "all_required_PR_and_actual_canonical_postimage_checks_required": true,
+  "current_source_owner_and_publication_admission": false,
+  "canonical_admission": false,
+  "other_active_means_or_explicit7_qualification_claimed": false,
+  "whole_historical_family_closed": false,
+  "functional_completeness": "PARTIAL",
+  "scientific_equivalence": "NOT_QUALIFIED",
+  "global_family_and_gap_counts": "UNKNOWN",
+  "RC3_changed": false,
+  "macro_work_touched": false,
+  "archives": {
+    "RIA12_ACTIVE_CONSTITUTIVE23_SIGNED_SOURCE_COMPONENT_RAW_V3": {
+      "bytes": 25204556,
+      "sha256": "979edffc544aadbe232f33dda804af268fadfb370fbbcd5e3b51d7aaebf7b1ad"
+    },
+    "RIA12_ACTIVE_CONSTITUTIVE23_NOHEAT_WINDOWS_RAW_V1": {
+      "bytes": 136642036,
+      "sha256": "feca5adaa754159be25f7647686788e8f7a0bb8647705fe248c0589f7fefd66e"
+    },
+    "RIA12_ACTIVE_CONSTITUTIVE23_THERMAL_WINDOWS_O0_RAW_V1": {
+      "bytes": 273719185,
+      "sha256": "24b94d87386802ab4e42d0db3ec3255ff6c1df5b83605d1e0bcc13bae3dbb6f7"
+    },
+    "RIA12_ACTIVE_CONSTITUTIVE23_THERMAL_WINDOWS_O2_RAW_V1": {
+      "bytes": 274001164,
+      "sha256": "38dfb675dd20f1e2f1ec25f5c194933eaf0462f3b7da76d5badf1e629582bd26"
+    },
+    "RIA12_ACTIVE_CONSTITUTIVE23_FIRST_UBUNTU_O0_ORIGINAL_V1": {
+      "bytes": 347666835,
+      "sha256": "22f5ebcebfa36b9871ba9514e407ecb9b608b513033926cfb171282d84307360"
+    },
+    "RIA12_ACTIVE_CONSTITUTIVE23_FIRST_UBUNTU_O2_ORIGINAL_V1": {
+      "bytes": 347827330,
+      "sha256": "18cd7464f5c05e99bbdc5b120cece1440b32089cad103bfb18ae9c2c78fb68cd"
+    },
+    "RIA12_ACTIVE_CONSTITUTIVE23_ORIGINAL_PORTABLE_CI_RAW_V1": {
+      "bytes": 165403,
+      "sha256": "eec50f6f685266417b7c0628eec52835effd2999c508d0bce81071e0e43f9b08"
+    }
+  }
+}
