@@ -1,0 +1,151 @@
+{
+  "status": "SEVENTH_NUMERICAL_CANDIDATE_REJECTED_BY_CONSTITUTIVE_TIME_QUADRATURE",
+  "source_checkpoint": "fac729446cdc8e5c920c6b0bbd97368fb82a2bde",
+  "physical_law": "The selected wall operator is max(Phi,Darcy). Young wall uses Phi where it exceeds Darcy; the remaining wall uses Darcy. Do not substitute min. Whole-wall Darcy plus nonnegative absorption excess is an equivalent decomposition.",
+  "prototype_context": "Same original layer1 hydraulic/Parlange data in the selected process geometry.05andF.95; not an original day66field state.",
+  "retained_work_refusal": {
+    "status": "REFUSED",
+    "reason": "Reference-history material work limit",
+    "work": 20001,
+    "trace": [
+      {
+        "head": -9.646020819451115,
+        "residual": -6.870031756027678e-08,
+        "work": 8192
+      },
+      {
+        "head": -9.645328809294824,
+        "residual": 5.230399854005106e-10,
+        "work": 15157
+      }
+    ],
+    "trial_head": -9.645334038006562,
+    "unchanged_native": true,
+    "optimization": "O2",
+    "seconds": 4.6494245999492705,
+    "anchor_sha256": "e5d47ee24fbfbe9ba368aaf2157bf57d492c4c7774b53e42c995909bda279435",
+    "explicit_codec_migration_physical_and_history_exact": true,
+    "foreign_codecs_refused_both_directions": true,
+    "source_native_sha256": "026e92bcf09286f0ca387521023c2be4780170bf4347cbe304d76fb2db2bcb51",
+    "source_sha256": "9e0a1eb8e5a01bded9d9e9baaa819f5becffe884555d8eacb449516622032263",
+    "kernel_sha256": "5e2cc4a227d63e7b4662796d4fd4bad3182b56ca82da901a5e55d19088bd60b3",
+    "scope": "Seventh selected static/growing unsaturated own step across the retention seam; prepared completed source sum, full original nonlinear birth maps and current new source law retained. No phase/production admission."
+  },
+  "preseam_fifth_complete_native_regression_exact": true,
+  "interval_primitive_tightening": "Monotone endpoint evaluation removes repeated-variable dependency in rational retention/inverse values. Positive simplified derivatives retained;88points/24boxes repeat with O0/O2exact.",
+  "weighted_source_time_proof": "For r in[0,1],q=1-v^2 and.5<=alpha<=1, f(r)=(1-q*r)^(alpha-1)*(1.5-(1.5+alpha)*q*r) decreases, since fprime=-q*alpha*(1-q*r)^(alpha-2)*(2.5-(1.5+alpha)*q*r)<=0. The positive weighted sum at r=1 bounds the complete finite current-source time derivative; requiring every individual bracket positive was unnecessarily strong.",
+  "old_support_proof": "Uniform Phi upper bound and Darcy lower bound on each completed old frame; only the youngest active frame needs nonlinear birth-reference shape. Current clock derivative uses completed sources at the current time; T_B derivative is bounded on its actual youngest prior birth interval.",
+  "source_preparation": {
+    "origin": 0.53125,
+    "maximum_time": 0.53515625,
+    "completed_frames": 6,
+    "material_points": 112,
+    "deep_points": 96,
+    "explicit_young_points": 16,
+    "moment_coefficients": 20,
+    "uniform_truncation_error_upper": "3.31086879436674718918610666865169856023222103002821275379205E-25",
+    "initial_clock_enclosure": [
+      "0.00172912445205158491977158497210268141717324009074356684090573",
+      "0.00172912445205158503587494767117505034548230469226837158203125"
+    ],
+    "queried_rounded_curve_error_upper": "1.6482937116354343851576016091823370158008461E-19",
+    "policy": "One charged visit per completed material point prepares all moments. Every coefficient/young point is charged on a cache miss. Represents only completed sources for t>=origin; never a replacement for past birth maps or new sources.",
+    "method": "CENTERED20_COMPLETED_SOURCES_AGE_AT_LEAST_2_MAX_ELAPSED",
+    "center_elapsed": [
+      "0.00195312499999999999999999999999999999999999999999999999999999",
+      "0.00195312500000000000000000000000000000000000000000000000000002"
+    ],
+    "tail": "For either sign of z, bound the absolute tail by the first omitted term/(1-rho). Include tails at query z and origin z=-center; do not assume alternation for negative z."
+  },
+  "source_direct80digit_queries": 97,
+  "source_all_values_enclosed": true,
+  "source_direct80digit_max_difference": "1.64601075303143254652626993699078528014066018231562256904577E-19",
+  "source_real128_max_difference": 2.168404344971009e-19,
+  "numerical_native": "S3W00005",
+  "numerical_candidate_time": 0.53515625,
+  "numerical_candidate_head": -9.645334040533344,
+  "numerical_candidate_work": 18862,
+  "numerical_candidate_trace": [
+    {
+      "head": -9.646020819451115,
+      "residual": -6.870031756027678e-08,
+      "work": 6608
+    },
+    {
+      "head": -9.645328809294824,
+      "residual": 5.230399854005106e-10,
+      "work": 12061
+    },
+    {
+      "head": -9.645334038006562,
+      "residual": 2.5263767315132635e-13,
+      "work": 16515
+    },
+    {
+      "head": -9.645334040533344,
+      "residual": -3.5453411040275995e-17,
+      "work": 18731
+    }
+  ],
+  "numerical_candidate_matrix_residual": -3.5453411040275995e-17,
+  "numerical_candidate_macro_residual": 2.0464316005663896e-17,
+  "O0_O2_numerical_candidate_and_references_exact": true,
+  "independent_references": [
+    {
+      "family": "unsplit",
+      "time_order": 8,
+      "wall_order": 4,
+      "exchange": 0.000184525819392199,
+      "boundary": 4.19355538258979e-05,
+      "exchange_difference_from_candidate": -3.06287113727155e-18,
+      "boundary_difference_from_candidate": -9.179465794797483e-13,
+      "max_panel_work": 14641.0
+    },
+    {
+      "family": "unsplit",
+      "time_order": 10,
+      "wall_order": 4,
+      "exchange": 0.00018444326198796467,
+      "boundary": 4.193554749897702e-05,
+      "exchange_difference_from_candidate": -8.255740423739446e-08,
+      "boundary_difference_from_candidate": -7.244867459589837e-12,
+      "max_panel_work": 17773.0
+    },
+    {
+      "family": "constitutive_split",
+      "time_order": 8,
+      "wall_order": 4,
+      "exchange": 0.00018446566292889852,
+      "boundary": 4.193555584468464e-05,
+      "exchange_difference_from_candidate": -6.015646330354528e-08,
+      "boundary_difference_from_candidate": 1.100840162841614e-12,
+      "max_panel_work": 14643.0
+    },
+    {
+      "family": "constitutive_split",
+      "time_order": 10,
+      "wall_order": 4,
+      "exchange": 0.0001844656629279483,
+      "boundary": 4.193555584406564e-05,
+      "exchange_difference_from_candidate": -6.015646425376717e-08,
+      "boundary_difference_from_candidate": 1.100221157940024e-12,
+      "max_panel_work": 17775.0
+    }
+  ],
+  "split_panel2_time10_to12_exchange_difference": 3.903127820947816e-18,
+  "split_time8_to10_exchange_difference": 9.502218890206082e-16,
+  "independent_split_matrix_defect": 6.015536399715582e-08,
+  "independent_split_macro_defect": -6.015646423330285e-08,
+  "independent_split_external_defect": -1.100221157940024e-12,
+  "accepted_for_further_own_trajectory": false,
+  "scientifically_qualified": false,
+  "finding": "Numerical stock closure with the same unsplit quadrature is insufficient. Both retention and K transitions occur inside the time step. Independent split integration is stable and demonstrates a flux discrepancy and a boundary-ledger discrepancy above admission tolerances. The old numerical candidate must not become a qualified checkpoint.",
+  "reference_scope": "Every panel is a separate20k/20second fixed-endpoint assessor route. Neither their work nor the separately budgeted rejected-trial assessor is pooled into an admitted proposal.",
+  "next": "Implement constitutive time cuts in both the boundary/stock ledger and exchange integration. Use the equivalent whole-wall Darcy plus absorption-excess decomposition so cheap native Darcy quadrature and more expensive source-history excess quadrature can be controlled separately. Qualify centered finite-source preparation with a sufficient derived remainder, then the same original seventh attempt with independent split-time reference, real rejection/retry and own native restart. Do not raise caps, loosen tolerances, publish the rejected candidate or launch field periods.",
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}

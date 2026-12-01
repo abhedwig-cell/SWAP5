@@ -9,10 +9,13 @@ from science03_memoized_continuation import MemoizedWater
 
 
 class HistoryPreparation:
+    completed_type=RecenteredSources
+
     def __init__(self,owner,old,end,tick):
-        self.whole=RecenteredSources(owner,old,end,tick)
+        self.whole=self.completed_type(owner,old,end,tick)
         self.derivative_upper=self.whole.prefix_derivative_at_anchor
         self.old_history=old.history;self.past=None
+        self.past_values={};self.past_enclosures={}
 
     def past_curve(self,owner,tick):
         if self.past is None:self.past=SourceMoments(owner,self.old_history,self.whole.origin,tick)
@@ -28,7 +31,9 @@ class PreparedHistoryOwner(CommittedSourceOwner):
         if not isinstance(cache,HistoryPreparation):return super().value(s,t,tick,cache)
         if not math.isfinite(t) or not s.anchor.time<=t<=s.time:raise ValueError('Prepared reference outside history')
         cache.whole.check(self,s)
-        if t<cache.whole.origin:return super().value(s,t,tick,cache.past_curve(self,tick))
+        if t<cache.whole.origin:
+            if t not in cache.past_values:cache.past_values[t]=super().value(s,t,tick,cache.past_curve(self,tick))
+            return cache.past_values[t]
         base=cache.whole.value(self,s,t,tick);future=0.
         for frame in s.future:
             if frame.end<=cache.whole.origin or frame.begin>=t:continue
@@ -48,7 +53,10 @@ class PreparedHistoryOwner(CommittedSourceOwner):
     def enclosure(self,s,t,tick,cache):
         if not isinstance(cache,HistoryPreparation):return super().enclosure(s,t,tick,cache)
         cache.whole.check(self,s);t=t if isinstance(t,I) else I(t);origin=decimal(cache.whole.origin)
-        if t.hi<origin:return super().enclosure(s,t,tick,cache.past_curve(self,tick))
+        if t.hi<origin:
+            key=(t.lo,t.hi)
+            if key not in cache.past_enclosures:cache.past_enclosures[key]=super().enclosure(s,t,tick,cache.past_curve(self,tick))
+            return cache.past_enclosures[key]
         if t.lo<origin:raise WorkLimit('Prepared source interval crosses current time')
         value=cache.whole.enclosure(self,s,t,tick)
         for frame in s.future:

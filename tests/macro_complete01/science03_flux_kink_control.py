@@ -54,13 +54,21 @@ class KinkControl:
             new_Phi_decreasing_margin=decrease.record(),scope='Selected frozen real reference functional; not formal IEEE/libm enclosure')
         self.derivative_upper=L
 
+    def head_from_theta(self,theta):
+        c=self.model.coefficients
+        return -((c[24]/((theta-c[0])*c[27]))**decimal(1/c[6])-1)**decimal(1/c[5])/c[3]
+
+    def curves_at_head(self,h):
+        eq=Equations(self.model.coefficients,self.a.matrix,self.a.level,self.dt,.33)
+        return eq.curves(h,'DRY')
+
     def time_event(self):
         a=self.a;dt=self.dt;c=self.model.coefficients
         eq=Equations(c,a.matrix,a.level,dt,.33)
         upper=math.sqrt(dt);u=V(I(0,upper),1)
         theta=a.theta+(self.point.theta-a.theta)/dt*u*u
-        h=-((c[24]/((theta-c[0])*c[27]))**decimal(1/c[6])-1)**decimal(1/c[5])/c[3]
-        self.tick();_,K=eq.curves(h,'DRY')
+        h=self.head_from_theta(theta)
+        self.tick();_,K=self.curves_at_head(h)
         factor=1-(1-self.owner.seed.calibration['factor'])*((.405-theta)/self.range)**decimal(self.alpha)
         E=.12*K*factor
         # Interface is the old wet front x=z_anchor, not the advancing front.
@@ -88,8 +96,8 @@ class KinkControl:
                 if phi.hi>=interface.v.lo:raise WorkLimit('Additional old endpoint time event unresolved')
                 other_endpoints.append(dict(birth=born,phi_upper=str(phi.hi),darcy_lower=str(interface.v.lo),shape_margin=shape.record()))
         initial=I(self.gamma)*self.smax*(I(.405-a.theta)/self.range)**decimal(self.alpha)/2
-        end_h=-((c[24]/((V(I(self.point.theta))-c[0])*c[27]))**decimal(1/c[6])-1)**decimal(1/c[5])/c[3]
-        self.tick();_,end_K=eq.curves(end_h,'DRY')
+        end_h=self.head_from_theta(V(I(self.point.theta)))
+        self.tick();_,end_K=self.curves_at_head(end_h)
         end_E=.12*end_K*(1-(1-self.owner.seed.calibration['factor'])*((.405-self.point.theta)/self.range)**self.alpha)
         end_gap=I(.405-self.point.theta)+self.derivative_upper*dt
         end_upper=I(self.gamma)*self.smax*(end_gap/self.range)**decimal(self.alpha)/2-I(upper)*end_E.v*(-end_h.v+self.speed*dt)

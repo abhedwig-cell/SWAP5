@@ -51,7 +51,9 @@ class PiecewiseHydraulics:
             if denominator.v.lo<=0:raise WorkLimit('Rational dual inverse denominator')
             # Use the simplified positive derivative; generic quotient AD on
             # a wide box loses the repeated-delta cancellation ab-a*d+a*d=ab.
-            parts.append(V(delta.v/denominator.v,I(c[41])/(denominator.v**2)*theta.d))
+            low=I(delta.v.lo)/(I(c[41])-c[40]*I(delta.v.lo))
+            high=I(delta.v.hi)/(I(c[41])-c[40]*I(delta.v.hi))
+            parts.append(V(I(low.lo,high.hi),I(c[41])/(denominator.v**2)*theta.d))
         return union(parts)
 
     def curves(self,h,tick=None):
@@ -66,6 +68,8 @@ class PiecewiseHydraulics:
             if region!='DRY':
                 denominator=1+I(self.c[40])*local.v
                 if denominator.lo<=0:raise WorkLimit('Rational retention denominator')
-                theta=V(theta.v,I(self.c[41])/(denominator**2)*h.d)
+                low=I(self.c[1])+I(self.c[41])*I(lo)/(1+I(self.c[40])*I(lo))
+                high=I(self.c[1])+I(self.c[41])*I(hi)/(1+I(self.c[40])*I(hi))
+                theta=V(I(low.lo,high.hi),I(self.c[41])/(denominator**2)*h.d)
             parts.append((theta,k))
         return tuple(union([p[i] for p in parts]) for i in (0,1))
