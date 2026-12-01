@@ -272,3 +272,22 @@ the actual CLI and genuine BUILD explicitly select V1, and those original bytes
 stay unchanged. This failure now spans both authentic controlled chemical roles;
 it is not attributed solely to positive soil-aquifer transfer. No full portable
 PASS or global closure follows from a successful accepted prefix.
+
+
+The independent reader now verifies all six original portable full failures,
+their1053-day accepted prefixes, exact source/controller Git custody, authentic
+inputs, native/public controls and unchanged original reader dependencies.
+No RESULT is rewritten and no failed original full period is relabelled.
+
+Select a cause-based numerical component discriminator before further physical
+execution: on the last originally nonlinear-converged but mass-rejected trial,
+when its unchanged elapsed-day bound is below half one original stock ULP, try
+one midpoint between the current trial and its original factor-reduced endpoint.
+If rejected, try that exact original endpoint. Preserve all original nonlinear,
+water/chemical/event/clock criteria; no accepted state or forcing is corrected.
+Transient bracket state resets on each original accepted physical step and must
+be inactive at native checkpoint boundaries, with no native layout change.
+First require actual source inverse and standalone original-observation-derived
+numeric sequence/reset checks (zero physical model days). Only after those pass,
+select at most one genuine new-source Ubuntu O0soil period, not another whole
+four-context cohort. All prior policies/results remain unchanged and retained.
