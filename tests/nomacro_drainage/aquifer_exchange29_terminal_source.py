@@ -47,6 +47,7 @@ def main():
                                           ('terminal', terminal.POLICY, new_meta)):
                 project = experimental.load(args.input, original_output=True, water_polish_policy=policy)
                 target = args.source_root / (opt + '-' + label)
+                target.mkdir()
                 record = host.build(args.reference_work, target, budget_retry=True,
                                     shared_pond_transfer=False, refresh_macro_final=False,
                                     runtime_checkpoint=True, donor_opt=opt, kernel_opt=opt,
