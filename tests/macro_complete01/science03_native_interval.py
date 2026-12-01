@@ -54,6 +54,11 @@ class I:
 def interval(x):return x if isinstance(x,I) else I(x)
 
 
+def nonnegative(x):
+    value=interval(x)
+    return I(max(D(0),value.lo),max(D(0),value.hi))
+
+
 class V:
     def __init__(self,value,derivative=0):self.v=interval(value);self.d=interval(derivative)
     def __add__(self,other):
@@ -86,6 +91,9 @@ class Equations:
     def __init__(self,coefficients,old_matrix,old_level,dt,parallel,
                  area=.2,inflow=.05,vertical=.001,boundary_head=.5,geometry=.0001,depth=1.,sorption=None):
         self.c=tuple(decimal(x) for x in coefficients)
+        if not (len(self.c)==42 and self.c[24]>0 and self.c[41]>0 and self.c[3]>0
+                and self.c[5]>1 and self.c[6]>0 and 0<self.c[27]<=1):
+            raise ValueError('Unsupported native coefficient monotonic retention')
         self.old_matrix=decimal(old_matrix);self.old_level=decimal(old_level);self.dt=decimal(dt)
         self.parallel=decimal(parallel);self.area=decimal(area);self.inflow=decimal(inflow)
         self.vertical=decimal(vertical);self.boundary_head=decimal(boundary_head)
@@ -115,9 +123,9 @@ class Equations:
             amount=amount+I(0,upper)
         difference=level-self.old_level
         new_width=I(max(D(0),difference.lo),max(D(0),difference.hi))
-        s0=smax*(deficit**alpha);span=I(self.dt)**D('.5')
+        s0=nonnegative(smax*(deficit**alpha));span=I(self.dt)**D('.5')
         g0=prefactor*(deficit**alpha)
-        g1=prefactor*((deficit+gamma*s0*span/self.c[24])**alpha)
+        g1=prefactor*(nonnegative(deficit+gamma*s0*span/self.c[24])**alpha)
         contribution=new_width/self.dt*I((span*g0).lo,(span*g1).hi)
         return amount+contribution
 

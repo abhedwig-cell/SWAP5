@@ -57,6 +57,8 @@ class Model:
         if abs(state.matrix+self.area*state.level-self.initial_matrix-self.area*self.old_level-self.inflow*state.time-state.boundary)>2e-14:
             raise ValueError('Native head external water ledger')
         if self.sorption is not None:
+            if not all(math.isfinite(x) for x in asdict(self.sorption).values()):
+                raise ValueError('Native sorption nonfinite parameters')
             if state.level<self.old_level:raise ValueError('Native sorption retained initial wall')
             level=self.old_level;last=0.
             for c in state.cohorts:
