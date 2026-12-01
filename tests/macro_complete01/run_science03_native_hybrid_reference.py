@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import time
+import sys
 from science03_original_soil import Soil
 from run_science03_native_root import RAW as PARENT,OUT
 from run_science03_native_hybrid import RAW
@@ -58,15 +59,27 @@ def reference(soil,tolerance):
                 rhs_calls=rhs_calls,accepted=accepted,rejected=rejected,max_mass_error=mass_error)
 
 
-def run():
-    start=time.monotonic();soil=Soil(json.loads((PARENT/'soil-build-O2.json').read_text()),1)
-    rows=[reference(soil,tolerance) for tolerance in (1e-10,2.5e-11)]
+def run(saved=False):
+    start=time.monotonic()
+    if saved:rows=json.loads((RAW/'continuous-reference.json').read_text())['controls']
+    else:
+        soil=Soil(json.loads((PARENT/'soil-build-O2.json').read_text()),1)
+        rows=[reference(soil,tolerance) for tolerance in (1e-10,2.5e-11)]
     assert abs(rows[0]['event_time']-rows[1]['event_time'])<5e-6
     assert abs(rows[0]['level']-rows[1]['level'])<2e-8
     source=json.loads((RAW/'O2-s0.0-n32-qualification.json').read_text())
+    refinement=[]
+    for n in (32,64,128):
+        current=json.loads((RAW/f'O2-s0.0-n{n}-qualification.json').read_text())
+        refinement.append(dict(steps=n,event_error=abs(current['events'][0]['time']-rows[-1]['event_time']),
+                               level_error=abs(current['end']['level']-rows[-1]['level'])))
+    assert all(a['event_error']>b['event_error'] and a['level_error']>b['level_error'] for a,b in zip(refinement,refinement[1:]))
+    assert refinement[-1]['level_error']<1e-4
     report=dict(scope='Independent adaptive explicit RK4/continuous-time saturation reference calling actual native soil functions and bounded moisture inverse. Darcy-only, no cohort solver or interval root selection reused.',
                 controls=rows,implicit32_event_error=abs(source['events'][0]['time']-rows[-1]['event_time']),
                 implicit32_level_error=abs(source['end']['level']-rows[-1]['level']),
+                implicit_time_refinement=refinement,reference_reused=saved,
+                limit='Convergent selected time grids, not a fully time-converged original application or a production time-accuracy claim.',
                 seconds=time.monotonic()-start)
     assert report['seconds']<20
     (OUT/'SCIENCE03_NATIVE_HYBRID_CONTINUOUS_REFERENCE.json').write_text(json.dumps(report,indent=2)+'\n')
@@ -74,4 +87,4 @@ def run():
     print(json.dumps(report))
 
 
-if __name__=='__main__':run()
+if __name__=='__main__':run(len(sys.argv)>1 and sys.argv[1]=='assess-saved')
