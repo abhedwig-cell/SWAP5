@@ -72,11 +72,14 @@ def expected_native(phase,model,variant):
 
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--build-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--reference-work',type=Path,required=True)
+ p=argparse.ArgumentParser();p.add_argument('--build-root',type=Path);p.add_argument('--build-O0',type=Path);p.add_argument('--build-O2',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--reference-work',type=Path,required=True)
  p.add_argument('--optimization',nargs='+',choices=['O0','O2'],default=['O0','O2']);p.add_argument('--compiler',type=Path)
  a=p.parse_args();head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip()
  assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all','--ignored'],cwd=R)
- assert a.build_root.is_dir() and not list(a.build_root.iterdir()) and len(a.optimization)==len(set(a.optimization));a.output.mkdir()
+ assert len(a.optimization)==len(set(a.optimization))
+ assert a.build_root is None or len(a.optimization)==1
+ roots={opt:(a.build_root if a.build_root is not None else getattr(a,'build_'+opt)) for opt in a.optimization}
+ assert all(root is not None and root.is_dir() and not list(root.iterdir()) for root in roots.values());a.output.mkdir()
  provider=a.reference_work;prepared=json.loads((provider/'PREPARED.json').read_bytes())
  for name,digest in prepared['provider_files'].items():assert SHA((provider/name).read_bytes())==digest
  compiler=a.compiler or (Path('C:/msys64/ucrt64/bin/gfortran.exe') if os.name=='nt' else Path(shutil.which('gfortran')))
@@ -90,7 +93,7 @@ def main():
   old=Archive(GitArchiveSource(R,'b9200802b93ff8d9bbbdf5d078c28052a11e6dff'),'ORIGINAL_TILLAGE_WORKSPACE34_WINDOWS_RAW_V1',stack)
   for opt in a.optimization:
    for variant in ['original','reference']:
-    build=a.build_root/(opt+'-'+variant);build.mkdir();production=workspace.source(original) if variant=='original' else reference.source(original);instrumented=diagnostic_wrapper(production)
+    build=roots[opt]/(opt+'-'+variant);build.mkdir();production=workspace.source(original) if variant=='original' else reference.source(original);instrumented=diagnostic_wrapper(production)
     (build/'production-tillage.f90').write_bytes(production);(build/'tillage.f90').write_bytes(instrumented);(build/'technical_driver.f90').write_text(driver(variant=='reference'),encoding='utf8',newline='\n')
     flags=['-'+opt,'-fcheck=all','-ffree-line-length-none','-ffp-contract=off','-fno-fast-math','-fsignaling-nans','-frounding-math','-march=x86-64','-mtune=generic','-I.','-I'+str(provider/'build/swap-obj'),'-I'+str(provider/'build/ttutil-obj')]
     commands=[]
