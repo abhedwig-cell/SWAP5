@@ -1,0 +1,76 @@
+{
+  "status": "EXACT_ORIGINAL_API_LOGS_WINDOWS_READER_RESULT_AND_CLOSED_COPY_CLEANUP_CUSTODY",
+  "archive": "AQUIFER_EXCHANGE29_WINDOWS_INDEPENDENT_DIAGNOSTIC_API_AND_CLOSED_COPY_STORAGE_RAW_V1.zip",
+  "bytes": 103961,
+  "sha256": "71073b4fd4955cd822dfd119aec841c6487e8ef1d3b33fc7e6fad8eb68ba3cc5",
+  "members": {
+    "AQUIFER_EXCHANGE29_WINDOWS_WHOLE_ARCHIVE_INDEPENDENT_V1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "AQUIFER_EXCHANGE29_WINDOWS_WHOLE_ARCHIVE_INDEPENDENT_V1.stderr": {
+      "bytes": 625,
+      "sha256": "b5adcee74f86312b48c55cbd453b0a204042f0a9e7b763af93ebfc8ab6c0fe9a"
+    },
+    "AQUIFER_EXCHANGE29_WINDOWS_WHOLE_ARCHIVE_INDEPENDENT_V2.json": {
+      "bytes": 58722,
+      "sha256": "aa4954e14a33091f738fc97926f6b8752ba2fc54f1b71cd44c5ca13488607181"
+    },
+    "AQUIFER_EXCHANGE29_WINDOWS_WHOLE_ARCHIVE_INDEPENDENT_V2.stdout": {
+      "bytes": 114,
+      "sha256": "9f7546efdce09bf957c0ad3ef0f35a6fd43387af2538fb7f92230912647e39ca"
+    },
+    "AQUIFER_EXCHANGE29_WINDOWS_WHOLE_ARCHIVE_INDEPENDENT_V2.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "AQUIFER_EXCHANGE29_CLOCK_OBSERVATION_RUN_ORIGINAL_API_V1.json": {
+      "bytes": 12446,
+      "sha256": "88ef2c3796444b9746298a0b402985287e8911471334631da92354579e420e79"
+    },
+    "AQUIFER_EXCHANGE29_CLOCK_OBSERVATION_ARTIFACTS_ORIGINAL_API_V1.json": {
+      "bytes": 784,
+      "sha256": "2da3a0543840f1c57e5194012bdcfc11dc93c62fa76f691da0f9388714d5284b"
+    },
+    "AQUIFER_EXCHANGE29_CLOCK_OBSERVATION_JOB_ORIGINAL_API_V1.json": {
+      "bytes": 2759,
+      "sha256": "104b56d3a793c212d27e8802535fb5d4e50e9a8994ef8ef1c022ed1e0807ead9"
+    },
+    "AQUIFER_EXCHANGE29_CLOCK_OBSERVATION_JOB_ORIGINAL_CI_V1.log": {
+      "bytes": 592961,
+      "sha256": "3f080fdc082ddf370040cbc7b240047a872a528854c2154e6136d120be3b5d8a"
+    },
+    "AQUIFER_EXCHANGE29_CLOCK_OBSERVATION_ORIGINAL_CUSTODY_V1.json": {
+      "bytes": 1280,
+      "sha256": "d9849b3f3421a67e528bbb68d8dc19c715fe7ed9055ed0fbe800d4b868796f70"
+    },
+    "aquifer-exchange29-preserve-clock-observation-api-v1.py": {
+      "bytes": 4112,
+      "sha256": "b82012da92232a54f528bf30e2f61d070dcd94062b428445dcb457cc2947962e"
+    },
+    "AQUIFER_EXCHANGE29_CLOSED_M27_RUNTIME_ACTUAL_MEMBER_PROOF_V1.json": {
+      "bytes": 3048,
+      "sha256": "00ac34c180472d1cb7ee91d564b47f27c8899b60265bcc8252140b6533b187b7"
+    },
+    "AQUIFER_EXCHANGE29_CLOSED_M27_CLEANUP_PREVIEW_V1.json": {
+      "bytes": 36244,
+      "sha256": "92c0da1a0d8e0aea461b73f6ad01c9aa5e9867be48d46a29e091913f3463806a"
+    },
+    "AQUIFER_EXCHANGE29_CLOSED_M27_CLEANUP_APPLY_V1.json": {
+      "bytes": 36290,
+      "sha256": "f13e5c16ee8892de4b3fa30e359a56fd37f764e8edb57ced0a3e65cd49de9778"
+    },
+    "aquifer-exchange29-retire-closed-m27-runtimes-v1.py": {
+      "bytes": 5897,
+      "sha256": "45df65208624e248d2937780a284266b4d47b9ac11973e62f9eaa320c33d9d99"
+    },
+    "actual-Windows-archive-controller.py": {
+      "bytes": 10155,
+      "sha256": "5c54638c3c84442221284ce582a4591a18c721cf9954b73586e9e4d5dbd66a93"
+    }
+  },
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "original_reader_setup_failure": "V1 refused solely because host trajectory BUILD wrapper omits final CRLF; V2 checks complete literal original bytes except precisely that trailing CRLF, both original hashes retained. No scientific bytes changed.",
+  "storage": "72698 files fully compared to actual canonical ZIP member bytes before and after staging, then shared cleanup; no unique evidence deleted. Two absent worktree administration records remain blocked without deletion attempt."
+}

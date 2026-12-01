@@ -116,3 +116,23 @@ clock floor, nonlinear rule, native/source/BUILD envelope or repeated qualified
 prefix. Debugger instrumentation is explicitly observation-only, never new model
 qualification. Expected600seconds, bounded600per one-day observation. This
 isolates the uncovered cross-platform failure without a whole-period repeat.
+
+
+Original observational run46713212275 succeeds as a diagnostic only: both cold
+control and GDB attempt reproduce the original day1054 clock refusal. The exact
+7,129,635-byte official artifact has SHA256
+342c62d2d5e808fd7f9233c727ae60105f1d5884438c207185f77845e3636453.
+It contains24 complete receipt and9 original retry records. All sampled trial
+limits are below half an original soil-stock ULP, with no first physical step
+accepted. This identifies a precision-scale obstruction; it does not prove that
+every possible timestep fails. Select an explicitly separate configured-DTMAX
+initial daily trial, bounded by unchanged original event handling, Newton,
+rollback, mass criteria and8ULP floor. Never replace or rebind old results.
+
+The independent Windows ZIP reader now verifies4384full plus20current days,
+40exact cold windows,16native positives,520compiled native refusals and32public
+native endpoints directly from original Git archive members, zero models or
+compiler calls. Its first wrapper-copy check failed on a missing final CRLF;
+that original failure is preserved and the corrected reader allows precisely
+that terminal wrapper newline, without changing original data or identities.
+Portable admission and full functional/scientific closure remain pending.
