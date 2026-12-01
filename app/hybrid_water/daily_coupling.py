@@ -438,6 +438,10 @@ def validate_bundle(bundle, reference, project):
         raise ValueError('Bundle time-step generator source differs')
     if not project.macro and identity.get('time_step_policy') != project.time_step_policy:
         raise ValueError('Bundle time-step policy differs; rebuild at current source')
+    from root_mass_reference import enabled as root_reference_enabled,identity as root_reference_identity
+    expected_root_reference=root_reference_identity() if root_reference_enabled(project) else None
+    if identity.get('root_mass_reference')!=expected_root_reference:
+        raise ValueError('Foreign corrected root mass reference; rebuild without rebinding')
     if not project.macro and identity.get('water_polish_policy') != project.water_polish_policy:
         raise ValueError('Bundle strict-water polishing policy differs; rebuild without rebinding checkpoints')
     from ria12_water_polish import POLICY as RIA12_WATER_POLISH
