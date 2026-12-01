@@ -1,0 +1,29 @@
+{
+  "status": "NATIVE_GEOMETRY_AND_MATERIAL_REFERENCE_COMPONENTS_QUALIFIED_COMPOSITION_PENDING",
+  "contract": "SCIENCE03_GEOMETRY_CONTRACT.json",
+  "native_qualification": "SCIENCE03_GEOMETRY_QUALIFICATION.json",
+  "shrinkage_qualification": "SCIENCE03_SHRINK_QUALIFICATION.json",
+  "history_qualification": "SCIENCE03_GEOMETRY_MEMORY_QUALIFICATION.json",
+  "preservation": ["SCIENCE03_GEOMETRY_PRESERVATION.json", "SCIENCE03_SHRINK_PRESERVATION.json"],
+  "confirmed_source_defect": "Original MACROSTATE zeroes cell-owned AwlCorFac during domain-local event reset. With two identical wet domains, ending earlier domain suppresses 9.463233747458721e-05 theoretical theta in the later domain. Reversing roles preserves the continuing earlier domain increment. Removing exactly that reset restores independence; other event fields, water and final geometric factor unchanged. Full actual original MACROSTATE witness, O0/O2 exact.",
+  "capacity": "Actual original MPVOLUME(2) keeps 0.08 cm water while reducing proposed closure from 0.10 to 0.06 cm capacity to an actual 0.08 cm capacity. No artificial exchange or discarded water.",
+  "source_geometry": "Actual original SHRINKPAR/SHRINK/MPVOLUME(1), 96 controls per O0/O2 with original eight Andelst soil rows and selected one-cell geometry. Named optimization applies to original macropore and probe, unchanged donor dependencies are O2. All rows exact across variants. No model period.",
+  "geometry_projection_caution": "Original minimum-subsidence/negative-volume projection differs from the unconstrained manual identity at zero crack volume; largest dimensionless volume residual 0.00030842037572344574. Wet/precracked versus dry/uncracked origins give identical dynamic volume in these controls but subsidence differs by up to 0.00032032854209445606 cm. This is a scoped consistency finding, not an adopted new shrinkage law or proof that all physical hysteresis is irrelevant.",
+  "dynamic_history": "B_b(t)=S0 integral Gamma(s) d sqrt(s-b), fixed reference volume. Exact affine epochs pass 12 analytic and independent midpoint-rule controls; nonlinear wall sqrt(0.6+0.2t) converges at approximately second order, 128-epoch error 1.1136275387957362e-08. Current Gamma(t)*S0*sqrt(age) fails the variable-geometry analytic contract.",
+  "native_and_refusal_scope": "S3G00001 geometry-history component roundtrips exactly; checksum corruption rejected; genuine integration-term-budget refusal leaves immutable history unchanged and direct smaller query agrees exactly. This is not the coupled host rollback/native qualification or a production budget change.",
+  "retained_negative_control": "Initial one-node full MACROSTATE witness failed on original fixed output array assignment (5000/1). Preserved probe, native failure log and executable. Corrected fixture pads only inactive slots to declared original length; no original source repair was needed for the final witness.",
+  "cost_limit": "Geometry history validation O(all epochs), integration O(overlapping epochs), memory O(all epochs); contact-cohort multiplication still needs a bounded qualified execution strategy. The component integral-term cap is separate from unchanged production work budgets.",
+  "production_changed": false,
+  "original_model_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "full_macro_goal_achieved": false,
+  "canonical_admission": false,
+  "next_required_work": [
+    "Use the measured native soil/shrinkage identities to define the capacity versus matrix-state map with explicit accepted hysteresis origin and water-held-open constraint. Keep vertical coordinates and fixed matrix reference normalization.",
+    "Compose geometry epochs, contact recruitment/deactivation, real exchange, matrix and pore stocks and saturation pressure in one experimental conservative owner. Shared cell geometry must never be reset by a domain-local event.",
+    "Include Gamma derivatives and capacity-induced water-level derivatives in a new validated root method; do not inherit negative derivatives from constant geometry. Return UNKNOWN on unresolved bounded work.",
+    "Qualify exact own native/rollback/direct retry and long-history cost, then reconcile relevant canonical changes and integrate one complete operator in the existing architecture.",
+    "Qualify original day65/66 and owning complete/independent applications before marking the full goal achieved."
+  ],
+  "autonomous_goal": "Active and unfinished; component checkpoints do not require another user go."
+}
