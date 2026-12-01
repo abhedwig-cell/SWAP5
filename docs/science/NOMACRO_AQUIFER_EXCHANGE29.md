@@ -311,3 +311,30 @@ Reuse unchanged original TTUTIL/RIA readers. Expect1200seconds. Runtime addition
 checks the actual bracket policy metadata/current helper hash and entire bracket
 module source. No original V1/V2 helper, physical src/reference, nonlinear or
 water/chemical/event/clock criterion is changed. All prior failure roles remain.
+
+
+Single V3 Ubuntu O0 run46726858897 at efe54107a9 passes original-platform
+source/numeric component and35-day/cold/native/public gates, then full continuation
+retains1018new accepted rows through1053 and refuses1054 at the original clock
+floor (147.433seconds). Exact19010542-byte artifact SHA
+50c6ddd0e65ad6645653552694ea4643ebe046c1be20ea22d492ba05787c4900
+and original API/logs are retained. This is not a full-period or portable PASS.
+Nine current default/root source images also remain exact, zero compilers/models.
+
+Select only actual persisted V3 day1054: exact original cold control then GDB
+reads of mark inputs/returned flag and retry choice before/after state. Six actual
+ELF symbols and scalar widths have been verified in the unchanged donor. Restore
+its real original input/binary/BUILD/native/source paths and validate normally.
+Debugger breakpoints instrument the process explicitly; no original physical or
+numerical state assignment or original function injection occurs. Zero compiler
+calls, zero qualified-prefix replay, two failed-day attempts,600seconds estimated.
+No further numerical source change or whole-cohort replay is selected first.
+
+A parallel public primary-source search did not acquire an accepted historical
+active-tillage deck. The pinned modern [soil configuration](https://github.com/SWAP-model/SWAP/blob/c22bd832ddf3e53e330a552f5e31e74f183362d1/src/config/soil_config.f90)
+describes its own inactive/stubbed route; that is no reason to remove the original
+historical function from this task. [Official downloads](https://swap.wur.nl/downloads.html)
+and [case descriptions](https://swap.wur.nl/manual/12_case_studies.html) did not
+supply the missing complete original management/density tables in this search.
+Its scope is not exhaustive and original valid reachability remains UNKNOWN.
+Raw primary snapshots/hashes are retained, no input coefficients/dates invented.
