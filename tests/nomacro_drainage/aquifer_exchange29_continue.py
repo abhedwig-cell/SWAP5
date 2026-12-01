@@ -40,7 +40,8 @@ def main():
  save=lambda:(a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n',encoding='utf8')
  started=time.perf_counter();save();phase='PRIMARY_CONTINUATION'
  windows=[(100,102),(180,182),(364,366),(729,731),(1094,1096)]
- cuts={day for pair in windows for day in pair};unpacked=a.output/'origin35';receipt=m.h.verify_checkpoint(origin,35,meta['binding'],unpacked)
+ q['additional_diagnostic_native_days']=list(range(1053,1059));save()
+ cuts={day for pair in windows for day in pair}|set(q['additional_diagnostic_native_days']);unpacked=a.output/'origin35';receipt=m.h.verify_checkpoint(origin,35,meta['binding'],unpacked)
  def warm():
   with contextlib.ExitStack() as stack:
    host=m.h.DailyHost(stack,m.h.executable(bundle,'day_donor'),m.h.executable(bundle,'day_kernel'),case,trajectory,[m.h.ColumnStart('original',35,unpacked,receipt)],checkpoint_enabled=True,runtime=True,binding=meta['binding'],model=project.model,project=project)

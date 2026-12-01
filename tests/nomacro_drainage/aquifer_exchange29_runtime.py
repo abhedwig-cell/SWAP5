@@ -12,7 +12,7 @@ def main():
     p=argparse.ArgumentParser()
     for name in ['input','reference-work','build-root','output']:p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--optimization',choices=['O0','O2'],required=True)
-    p.add_argument('--days',type=int,choices=[2,35],default=2)
+    p.add_argument('--days',type=int,choices=[2,5,35],default=2)
     p.add_argument('--time-step-policy',choices=['original-adaptive-day-seed-v1','original-adaptive-event-closure-v1'],default='original-adaptive-day-seed-v1')
     p.add_argument('--water-polish-policy',choices=['strict-water-always-polish-v1','ria12-strict-water-1e-12-polish-v1','ria12-aquifer-complete-terminal-water-receipt-v1'],default='ria12-strict-water-1e-12-polish-v1')
     p.add_argument('--reuse-build-from-profile',type=Path);a=p.parse_args()
@@ -42,7 +42,7 @@ def main():
             q['build']=dict(command=command,returncode=child.returncode);q['actual_binary_producer_source']=head;save();child.check_returncode()
         q['actual_BUILD_sha256']=SHA((bundle/'BUILD.json').read_bytes())
         m.validate_bundle(bundle,a.reference_work,project)
-        windows=[(1,2)] if a.days==2 else [(1,3),(15,17),(33,35)]
+        windows=[(1,2)] if a.days==2 else ([(1,3),(3,5)] if a.days==5 else [(1,3),(15,17),(33,35)])
         snapshots={v for low,high in windows for v in range(max(1,low-1),high+1)}
         q['trajectory'],data=m.trajectory(bundle,a.reference_work,project,a.output/'trajectory',a.days,snapshots,180)
         q['cold']=[];save()
