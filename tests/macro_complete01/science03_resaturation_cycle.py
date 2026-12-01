@@ -55,7 +55,7 @@ class CycleModel(EpochModel):
             raise ValueError('Cycle time/work bound')
         if old.time<self.return_time<end:raise EventRequired('Split at explicit return-boundary event')
         if end<=self.return_time:return super().advance(old,end,policy)
-        work=0;segments=[];events=[]
+        work=0;segments=[];events=[];prospective=None
         def tick():
             nonlocal work
             work+=1
@@ -63,7 +63,7 @@ class CycleModel(EpochModel):
         if old.head>=0:
             state,info=self.tail_step(old,end,tick);segments.append(info)
         else:
-            certificate=prove(self,old,budget=256,tick=tick)
+            certificate=prove(self,old,budget=256,tick=tick);prospective=certificate
             a,b=map(float,certificate['duration_bracket']);hit=old.time+(a+b)/2
             if end<hit:
                 remaining=policy.max_evaluations-work
@@ -94,4 +94,5 @@ class CycleModel(EpochModel):
         if max(abs(rm),abs(rw))>2e-14:raise ValueError('Cycle separate water inventories')
         return state,dict(work_evaluations=work,segments=segments,events=events,integrated_exchange=J,
             integrated_boundary=B,matrix_residual=rm,macro_residual=rw,
+            next_saturation_certificate=prospective,
             root_scope='Certified zero-active-theory receding resaturation ray and saturated stock bracket; source/frozen real equations, not full-profile admission')
