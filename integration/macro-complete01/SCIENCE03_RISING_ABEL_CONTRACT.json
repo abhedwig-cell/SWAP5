@@ -1,0 +1,10 @@
+{
+  "status": "INDEPENDENT_MOVING_FRONT_REFERENCE_NOT_PRODUCTION_OPERATOR",
+  "scope": "Constant inflow R into an initially empty reservoir of area A, unsaturated material wall, alpha0 constant sorptivity C per unit wall height, zero Darcy, fixed geometry, no stock constraint reached. z(t) rises and each newly submerged wall strip keeps its own contact age.",
+  "law": "R=A*z'(t)+(C/2)*integral_0^t z'(s)/sqrt(t-s) ds. W=A*z, matrix_gain=R*t-W. This is one common moving front and one transfer on both ledgers; no prescribed wetting time.",
+  "analytic": "b=C*sqrt(pi)/(2A), z'=(R/A)*exp(b*b*t)*erfc(b*sqrt(t)); z=(R/A)*[2sqrt(t)/(b*sqrt(pi))+(exp(b*b*t)*erfc(b*sqrt(t))-1)/(b*b)].",
+  "numerical": "Causal product integration: z' is constant on each accepted time interval, the singular kernel is integrated exactly on every interval. Solve the newest rate from R=A*v_new+sum_j v_j*Kweights. Every retained segment is accepted contact history, not a proposal cache. General positive time increments, explicit segment-work budget, full history native and refusal/direct smaller retry.",
+  "finite_peak": "Optional local peak cap replaces C/(2sqrt(age)) by min(C/(2sqrt(age)),cap). The integrated kernel is cap*age before crossing age=(C/(2cap))^2 and C*sqrt(age)-C^2/(4cap) afterwards. Uncapped analytic reference and capped numerical controls have separate claims.",
+  "point_patch_limit": "A newly wet point patch with nonzero weight has singular initial uptake without cap. With cap its initial rate is weight*cap, which can still exceed supplied R. A rising front cannot be justified by carrying over a receding fixed-weight event algorithm. The continuum contact integral has zero initial total uptake and increasing positive uptake thereafter.",
+  "limits": "No varying alpha/theta, Darcy, perched or saturated matrix, shrinkage, finite wall end, or original application qualification. Native S3A00001 is a reference format only. Full production route C remains until the complete operator is composed."
+}
