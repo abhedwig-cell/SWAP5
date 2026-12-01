@@ -5,7 +5,11 @@
     "opt": "O0",
     "first_day": 3,
     "suffix_records": 2,
-    "all_record_fields_exact": false
+    "all_record_fields_exact": false,
+    "revision_excluded_fields_exact": true,
+    "exclusion_reason": "Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded",
+    "result_end_bytes_exact": false,
+    "macro_bin_bytes_exact": false
   },
   {
     "platform": "local",
@@ -13,7 +17,11 @@
     "opt": "O2",
     "first_day": 366,
     "suffix_records": 1462,
-    "all_record_fields_exact": false
+    "all_record_fields_exact": false,
+    "revision_excluded_fields_exact": true,
+    "exclusion_reason": "Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded",
+    "result_end_bytes_exact": false,
+    "macro_bin_bytes_exact": false
   },
   {
     "platform": "local",
@@ -21,7 +29,11 @@
     "opt": "O0",
     "first_day": 3,
     "suffix_records": 2,
-    "all_record_fields_exact": false
+    "all_record_fields_exact": false,
+    "revision_excluded_fields_exact": true,
+    "exclusion_reason": "Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded",
+    "result_end_bytes_exact": false,
+    "macro_bin_bytes_exact": false
   },
   {
     "platform": "local",
@@ -29,7 +41,11 @@
     "opt": "O2",
     "first_day": 366,
     "suffix_records": 731,
-    "all_record_fields_exact": false
+    "all_record_fields_exact": false,
+    "revision_excluded_fields_exact": true,
+    "exclusion_reason": "Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded",
+    "result_end_bytes_exact": false,
+    "macro_bin_bytes_exact": false
   },
   {
     "platform": "local",
@@ -37,7 +53,11 @@
     "opt": "O0",
     "first_day": 3,
     "suffix_records": 2,
-    "all_record_fields_exact": false
+    "all_record_fields_exact": false,
+    "revision_excluded_fields_exact": true,
+    "exclusion_reason": "Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded",
+    "result_end_bytes_exact": false,
+    "macro_bin_bytes_exact": false
   },
   {
     "platform": "local",
@@ -45,7 +65,11 @@
     "opt": "O2",
     "first_day": 110,
     "suffix_records": 1352,
-    "all_record_fields_exact": false
+    "all_record_fields_exact": false,
+    "revision_excluded_fields_exact": true,
+    "exclusion_reason": "Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded",
+    "result_end_bytes_exact": false,
+    "macro_bin_bytes_exact": false
   },
   {
     "platform": "ubuntu",
@@ -53,7 +77,11 @@
     "opt": "O0",
     "first_day": 3,
     "suffix_records": 2,
-    "all_record_fields_exact": false
+    "all_record_fields_exact": false,
+    "revision_excluded_fields_exact": true,
+    "exclusion_reason": "Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded",
+    "result_end_bytes_exact": false,
+    "macro_bin_bytes_exact": false
   },
   {
     "platform": "ubuntu",
@@ -61,7 +89,11 @@
     "opt": "O2",
     "first_day": 366,
     "suffix_records": 1462,
-    "all_record_fields_exact": false
+    "all_record_fields_exact": false,
+    "revision_excluded_fields_exact": true,
+    "exclusion_reason": "Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded",
+    "result_end_bytes_exact": false,
+    "macro_bin_bytes_exact": false
   },
   {
     "platform": "ubuntu",
@@ -69,7 +101,11 @@
     "opt": "O0",
     "first_day": 3,
     "suffix_records": 2,
-    "all_record_fields_exact": false
+    "all_record_fields_exact": false,
+    "revision_excluded_fields_exact": true,
+    "exclusion_reason": "Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded",
+    "result_end_bytes_exact": false,
+    "macro_bin_bytes_exact": false
   },
   {
     "platform": "ubuntu",
@@ -77,7 +113,11 @@
     "opt": "O2",
     "first_day": 366,
     "suffix_records": 731,
-    "all_record_fields_exact": false
+    "all_record_fields_exact": false,
+    "revision_excluded_fields_exact": true,
+    "exclusion_reason": "Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded",
+    "result_end_bytes_exact": false,
+    "macro_bin_bytes_exact": false
   },
   {
     "platform": "ubuntu",
@@ -85,7 +125,11 @@
     "opt": "O0",
     "first_day": 3,
     "suffix_records": 2,
-    "all_record_fields_exact": false
+    "all_record_fields_exact": false,
+    "revision_excluded_fields_exact": true,
+    "exclusion_reason": "Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded",
+    "result_end_bytes_exact": false,
+    "macro_bin_bytes_exact": false
   },
   {
     "platform": "ubuntu",
@@ -93,7 +137,11 @@
     "opt": "O2",
     "first_day": 110,
     "suffix_records": 1352,
-    "all_record_fields_exact": false
+    "all_record_fields_exact": false,
+    "revision_excluded_fields_exact": true,
+    "exclusion_reason": "Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded",
+    "result_end_bytes_exact": false,
+    "macro_bin_bytes_exact": false
   },
   {
     "platform": "windows",
@@ -101,7 +149,11 @@
     "opt": "O0",
     "first_day": 3,
     "suffix_records": 2,
-    "all_record_fields_exact": false
+    "all_record_fields_exact": false,
+    "revision_excluded_fields_exact": true,
+    "exclusion_reason": "Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded",
+    "result_end_bytes_exact": false,
+    "macro_bin_bytes_exact": false
   },
   {
     "platform": "windows",
@@ -109,7 +161,11 @@
     "opt": "O2",
     "first_day": 366,
     "suffix_records": 1462,
-    "all_record_fields_exact": false
+    "all_record_fields_exact": false,
+    "revision_excluded_fields_exact": true,
+    "exclusion_reason": "Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded",
+    "result_end_bytes_exact": false,
+    "macro_bin_bytes_exact": false
   },
   {
     "platform": "windows",
@@ -117,7 +173,11 @@
     "opt": "O0",
     "first_day": 3,
     "suffix_records": 2,
-    "all_record_fields_exact": false
+    "all_record_fields_exact": false,
+    "revision_excluded_fields_exact": true,
+    "exclusion_reason": "Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded",
+    "result_end_bytes_exact": false,
+    "macro_bin_bytes_exact": false
   },
   {
     "platform": "windows",
@@ -125,7 +185,11 @@
     "opt": "O2",
     "first_day": 366,
     "suffix_records": 731,
-    "all_record_fields_exact": false
+    "all_record_fields_exact": false,
+    "revision_excluded_fields_exact": true,
+    "exclusion_reason": "Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded",
+    "result_end_bytes_exact": false,
+    "macro_bin_bytes_exact": false
   },
   {
     "platform": "windows",
@@ -133,7 +197,11 @@
     "opt": "O0",
     "first_day": 3,
     "suffix_records": 2,
-    "all_record_fields_exact": false
+    "all_record_fields_exact": false,
+    "revision_excluded_fields_exact": true,
+    "exclusion_reason": "Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded",
+    "result_end_bytes_exact": false,
+    "macro_bin_bytes_exact": false
   },
   {
     "platform": "windows",
@@ -141,6 +209,10 @@
     "opt": "O2",
     "first_day": 110,
     "suffix_records": 1352,
-    "all_record_fields_exact": false
+    "all_record_fields_exact": false,
+    "revision_excluded_fields_exact": true,
+    "exclusion_reason": "Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded",
+    "result_end_bytes_exact": false,
+    "macro_bin_bytes_exact": false
   }
 ]

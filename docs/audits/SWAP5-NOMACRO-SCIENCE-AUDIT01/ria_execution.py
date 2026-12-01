@@ -44,7 +44,7 @@ def main():
     stdout=run([str(exe),str(wd/'input.swp')],wd,label+'-run');values[context]=stdout
    parse=lambda b:[l.split() for l in b.decode().splitlines() if l.startswith('ROW ')]
    old=parse(values['original']);cur=parse(values['current']);assert len(old)==len(cur)
-   corrections=[];derivatives=[];parameters={}
+   corrections=[];derivatives=[];parameters={};boundaries=[];preserved=0
    for l in values['current'].decode().splitlines():
     if l.startswith('PARAM '):
      ss=l.split();parameters[tuple(map(int,ss[1:4]))]=list(map(D,ss[4:]))
@@ -52,8 +52,13 @@ def main():
     flags=tuple(map(int,c[1:4]));h,k,kl,kv,theta,capacity,derivative,fd,porosity=map(D,c[5:]);original=list(map(D,o[5:]))
     if h>0 and original[3]!=0:
      corrections.append(dict(flags=flags,h=h,original_vapor=original[3],current_vapor=kv,porosity=porosity,theta=theta));assert kv==0 and theta==porosity
+    if h<=0:
+     assert original[:6]==[h,k,kl,kv,theta,capacity];preserved+=1
     if h<0 and abs(fd)>D('1e-50'):
-     relative=abs(derivative-fd)/max(abs(derivative),abs(fd));derivatives.append(dict(flags=flags,h=h,relative=relative,d=derivative,fd=fd))
+     relative=abs(derivative-fd)/max(abs(derivative),abs(fd));item=dict(flags=flags,h=h,relative=relative,d=derivative,fd=fd)
+     if h==parameters[flags][0]:
+      item['status']='BOUNDARY_STENCIL_CROSSES_ORIGINAL_AIR_ENTRY_SWITCH';boundaries.append(item)
+     else:derivatives.append(item)
    # Separate Decimal analytic liquid oracle: differentiate the constitutive
    # product in its real branch, using only dumped original parameters.
    algebra=[]
@@ -67,7 +72,7 @@ def main():
     da=expo*A/h;df=-(da*G+A*dg)
     expected=kval*(tau*dg/G+gamma*df/F)
     algebra.append(dict(flags=flags,h=h,K_relative=abs(kval-kl)/max(abs(kl),D('1e-50')),d_relative=abs(expected-d)/max(abs(d),D('1e-50'))))
-   record['results'].append(dict(opt=opt,rows=len(cur),positive_head_vapor_counterexamples=corrections,derivative_checks=derivatives,independent_liquid_algebra=algebra,max_FD_relative=max((x['relative'] for x in derivatives),default=None),max_algebra_relative=max((x['d_relative'] for x in algebra),default=None)))
+   record['results'].append(dict(opt=opt,rows=len(cur),literal_original_nonpositive_rows_preserved=preserved,positive_head_vapor_counterexamples=corrections,derivative_checks=derivatives,boundary_crossing_stencils=boundaries,independent_liquid_algebra=algebra,max_FD_relative=max((x['relative'] for x in derivatives),default=None),max_algebra_relative=max((x['d_relative'] for x in algebra),default=None)))
    save()
   record['status']='EXECUTED_INDEPENDENT_COMPONENT_COMPARISON';save()
  except Exception as e:record['status']='FAILED_OR_CENSORED';record['error']=repr(e);save();raise

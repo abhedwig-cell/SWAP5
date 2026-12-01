@@ -1,0 +1,3442 @@
+{
+  "original_sha256": "a8695bbcb45ae4967686ae4dfbb7e365e91658a190165e86487ee9e5f1ffa9b3",
+  "current_sha256": "4d267eb61e6ddbae7a43f2d225fff53bd8bc4b5fd29a519740188bdc03c7cca8",
+  "manifest_sha256": "f64ab973db7b4c88040d5bf4ac2e1ca47250e32c769529b23a9b8d6e2ee95749",
+  "input_archive": "integration/f-ci/nomacro-complete01/RIA12_CORRECTED_KSAT_INPUTS_V1.zip",
+  "input_archive_sha256": "4a1ffad231cf2421ba13d57bbc3b99110f84af31cb166414d8636e537726db57",
+  "input_member": "water-d1-b6/swap.swp",
+  "input_sha256": "55aef1bbe19eba9d6b6758c5e9483fe31fec0831a73947f50b1cb6947642fca2",
+  "events": [
+    {
+      "command": [
+        "gfortran",
+        "-O0",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-c",
+        "swap_base.f90",
+        "-o",
+        "swap_base.f90.o"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O0-original",
+      "returncode": 0,
+      "seconds": 0.2873675003647804
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O0",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-c",
+        "MOD_RIA.f90",
+        "-o",
+        "MOD_RIA.f90.o"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O0-original",
+      "returncode": 0,
+      "seconds": 0.6225681998766959
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O0",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-c",
+        "swap_error.f90",
+        "-o",
+        "swap_error.f90.o"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O0-original",
+      "returncode": 0,
+      "seconds": 0.17809119960293174
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O0",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-c",
+        "driver.F90",
+        "-o",
+        "driver.F90.o"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O0-original",
+      "returncode": 0,
+      "seconds": 0.19877170026302338
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O0",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-Wl,--gc-sections",
+        "swap_base.f90.o",
+        "MOD_RIA.f90.o",
+        "swap_error.f90.o",
+        "driver.F90.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj\\variables.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj\\description.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj\\libttutil.a",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O0-original\\audit-ria.exe"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O0-original",
+      "returncode": 0,
+      "seconds": 0.21284929988905787
+    },
+    {
+      "command": [
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O0-original\\audit-ria.exe",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O0-original\\input.swp"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O0-original",
+      "returncode": 0,
+      "seconds": 0.17861289996653795
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O0",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-DCORRECTED",
+        "-c",
+        "swap_base.f90",
+        "-o",
+        "swap_base.f90.o"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O0-current",
+      "returncode": 0,
+      "seconds": 0.30916439974680543
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O0",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-DCORRECTED",
+        "-c",
+        "MOD_RIA.f90",
+        "-o",
+        "MOD_RIA.f90.o"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O0-current",
+      "returncode": 0,
+      "seconds": 0.7567286998964846
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O0",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-DCORRECTED",
+        "-c",
+        "swap_error.f90",
+        "-o",
+        "swap_error.f90.o"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O0-current",
+      "returncode": 0,
+      "seconds": 0.1782753998413682
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O0",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-DCORRECTED",
+        "-c",
+        "driver.F90",
+        "-o",
+        "driver.F90.o"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O0-current",
+      "returncode": 0,
+      "seconds": 0.197223000228405
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O0",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-Wl,--gc-sections",
+        "swap_base.f90.o",
+        "MOD_RIA.f90.o",
+        "swap_error.f90.o",
+        "driver.F90.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj\\variables.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj\\description.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj\\libttutil.a",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O0-current\\audit-ria.exe"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O0-current",
+      "returncode": 0,
+      "seconds": 0.26625030022114515
+    },
+    {
+      "command": [
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O0-current\\audit-ria.exe",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O0-current\\input.swp"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O0-current",
+      "returncode": 0,
+      "seconds": 0.2607248001731932
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O2",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-c",
+        "swap_base.f90",
+        "-o",
+        "swap_base.f90.o"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O2-original",
+      "returncode": 0,
+      "seconds": 0.5067313001491129
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O2",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-c",
+        "MOD_RIA.f90",
+        "-o",
+        "MOD_RIA.f90.o"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O2-original",
+      "returncode": 0,
+      "seconds": 1.546642899978906
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O2",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-c",
+        "swap_error.f90",
+        "-o",
+        "swap_error.f90.o"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O2-original",
+      "returncode": 0,
+      "seconds": 0.2759259999729693
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O2",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-c",
+        "driver.F90",
+        "-o",
+        "driver.F90.o"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O2-original",
+      "returncode": 0,
+      "seconds": 0.2541348999366164
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O2",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-Wl,--gc-sections",
+        "swap_base.f90.o",
+        "MOD_RIA.f90.o",
+        "swap_error.f90.o",
+        "driver.F90.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj\\variables.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj\\description.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj\\libttutil.a",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O2-original\\audit-ria.exe"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O2-original",
+      "returncode": 0,
+      "seconds": 0.23394590010866523
+    },
+    {
+      "command": [
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O2-original\\audit-ria.exe",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O2-original\\input.swp"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O2-original",
+      "returncode": 0,
+      "seconds": 0.2421267000027001
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O2",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-DCORRECTED",
+        "-c",
+        "swap_base.f90",
+        "-o",
+        "swap_base.f90.o"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O2-current",
+      "returncode": 0,
+      "seconds": 0.5384427001699805
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O2",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-DCORRECTED",
+        "-c",
+        "MOD_RIA.f90",
+        "-o",
+        "MOD_RIA.f90.o"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O2-current",
+      "returncode": 0,
+      "seconds": 1.749920400325209
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O2",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-DCORRECTED",
+        "-c",
+        "swap_error.f90",
+        "-o",
+        "swap_error.f90.o"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O2-current",
+      "returncode": 0,
+      "seconds": 0.15481509966775775
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O2",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-DCORRECTED",
+        "-c",
+        "driver.F90",
+        "-o",
+        "driver.F90.o"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O2-current",
+      "returncode": 0,
+      "seconds": 0.363467900082469
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O2",
+        "-ffree-line-length-none",
+        "-fallow-argument-mismatch",
+        "-finit-local-zero",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fcheck=all",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj",
+        "-I.",
+        "-J.",
+        "-Wl,--gc-sections",
+        "swap_base.f90.o",
+        "MOD_RIA.f90.o",
+        "swap_error.f90.o",
+        "driver.F90.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj\\variables.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj\\description.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj\\libttutil.a",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O2-current\\audit-ria.exe"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O2-current",
+      "returncode": 0,
+      "seconds": 0.22730869986116886
+    },
+    {
+      "command": [
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O2-current\\audit-ria.exe",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O2-current\\input.swp"
+      ],
+      "cwd": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\ria-independent\\O2-current",
+      "returncode": 0,
+      "seconds": 0.18926450004801154
+    }
+  ],
+  "results": [
+    {
+      "opt": "O0",
+      "rows": 180,
+      "positive_head_vapor_counterexamples": [
+        {
+          "flags": [
+            1,
+            1,
+            1
+          ],
+          "h": "100.0000000000000000000000000000000",
+          "original_vapor": "1.687005643799249498251969989927250E-9",
+          "current_vapor": "0E-33",
+          "porosity": "0.4300000000000000000000000000000000",
+          "theta": "0.4300000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            1
+          ],
+          "h": "10000.00000000000000000000000000000",
+          "original_vapor": "9.931347809677640877618802940732176E-9",
+          "current_vapor": "0E-33",
+          "porosity": "0.4300000000000000000000000000000000",
+          "theta": "0.4300000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            2
+          ],
+          "h": "100.0000000000000000000000000000000",
+          "original_vapor": "2.443952768980385824412456714355940E-10",
+          "current_vapor": "0E-33",
+          "porosity": "0.4000000000000000000000000000000000",
+          "theta": "0.4000000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            2
+          ],
+          "h": "10000.00000000000000000000000000000",
+          "original_vapor": "6.624354526325125712653655588426803E-9",
+          "current_vapor": "0E-33",
+          "porosity": "0.4000000000000000000000000000000000",
+          "theta": "0.4000000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            1
+          ],
+          "h": "100.0000000000000000000000000000000",
+          "original_vapor": "1.344975888447963506045263473465319E-8",
+          "current_vapor": "0E-33",
+          "porosity": "0.4300000000000000000000000000000000",
+          "theta": "0.4300000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            1
+          ],
+          "h": "10000.00000000000000000000000000000",
+          "original_vapor": "7.924311879137510166588272481525527E-8",
+          "current_vapor": "0E-33",
+          "porosity": "0.4300000000000000000000000000000000",
+          "theta": "0.4300000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            2
+          ],
+          "h": "100.0000000000000000000000000000000",
+          "original_vapor": "1.948456757608458007919668319168760E-9",
+          "current_vapor": "0E-33",
+          "porosity": "0.4000000000000000000000000000000000",
+          "theta": "0.4000000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            2
+          ],
+          "h": "10000.00000000000000000000000000000",
+          "original_vapor": "5.285632148883566261501055575897857E-8",
+          "current_vapor": "0E-33",
+          "porosity": "0.4000000000000000000000000000000000",
+          "theta": "0.4000000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            1
+          ],
+          "h": "100.0000000000000000000000000000000",
+          "original_vapor": "5.452587768908941616387527134249714E-8",
+          "current_vapor": "0E-33",
+          "porosity": "0.4300000000000000000000000000000000",
+          "theta": "0.4300000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            1
+          ],
+          "h": "10000.00000000000000000000000000000",
+          "original_vapor": "3.214361343056206381126333570002452E-7",
+          "current_vapor": "0E-33",
+          "porosity": "0.4300000000000000000000000000000000",
+          "theta": "0.4300000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            2
+          ],
+          "h": "100.0000000000000000000000000000000",
+          "original_vapor": "7.899124122621693546219122283955328E-9",
+          "current_vapor": "0E-33",
+          "porosity": "0.4000000000000000000000000000000000",
+          "theta": "0.4000000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            2
+          ],
+          "h": "10000.00000000000000000000000000000",
+          "original_vapor": "2.144026120137467757665985564821360E-7",
+          "current_vapor": "0E-33",
+          "porosity": "0.4000000000000000000000000000000000",
+          "theta": "0.4000000000000000000000000000000000"
+        }
+      ],
+      "derivative_checks": [
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "1.09099868200022442474520775426364569319486831307583809607475E-19",
+          "d": "2.069089276492824988734781075692004E-14",
+          "fd": "2.069089276492824988509043708332557E-14"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "1.08958134130307868107944793151528681184016885403213308837792E-19",
+          "d": "1.305362700160292479260721573247367E-8",
+          "fd": "1.305362700160292479118491689074601E-8"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "1.07708211750110099139870010835463390382583638916634637535494E-19",
+          "d": "0.00001032448626853609685839236336612237",
+          "fd": "0.00001032448626853609685728033141289978"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "1.00546766381063415501713198830271471863264023294575214873608E-19",
+          "d": "0.0003304569238345712275560289292059717",
+          "fd": "0.0003304569238345712275228025540861722"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "6.95756287127509412635915829268866098812630941111856901135424E-20",
+          "d": "0.006973895740662782757324869688416600",
+          "fd": "0.006973895740662782756839656507682811"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "3.15376854309798908783847037051769847879289219963555874561846E-20",
+          "d": "0.03883663361099623781038569352077316",
+          "fd": "0.03883663361099623780916087598675134"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1.61080584970197058133820734556377915371449212331163159816113E-21",
+          "d": "0.4436718978701420024013525053582757",
+          "fd": "0.4436718978701420024006378360698381"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "7.21875000474838749027870651746102774619334454382144676624902E-20",
+          "d": "4.577602166625159637960088505305660E-13",
+          "fd": "4.577602166625159637629642848685044E-13"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "8.02420752270975049281464779752910795367180664801085707941098E-20",
+          "d": "7.582445403994370378619780966613897E-8",
+          "fd": "7.582445403994370378011349812101221E-8"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "7.72115932741435389508242833968097180022397759441192690621205E-20",
+          "d": "0.00002972125046924833184462876485964050",
+          "fd": "0.00002972125046924833184233393975680995"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "6.51557853401138417311061392103253057889725377161230731572316E-20",
+          "d": "0.0006346969314034124264705130333245805",
+          "fd": "0.0006346969314034124264291588563060308"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "3.41080160860189553753720584972227808708922557311908290598117E-20",
+          "d": "0.008386518094160811766466592758355986",
+          "fd": "0.008386518094160811766180545264294660"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "1.38327404916621812098280527500285939074596744034739713257198E-20",
+          "d": "0.03249366432597909900635296476969160",
+          "fd": "0.03249366432597909900590348834344715"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1",
+          "d": "0E-33",
+          "fd": "0.1143479733443096602398313771842379"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "1.09099868200022442474520775426364569319486831307583809607475E-19",
+          "d": "2.069089276492824988734781075692004E-14",
+          "fd": "2.069089276492824988509043708332557E-14"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "1.08958134130307868107944793151528681184016885403213308837792E-19",
+          "d": "1.305362700160292479260721573247367E-8",
+          "fd": "1.305362700160292479118491689074601E-8"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "1.07708211750110099139870010835463390382583638916634637535494E-19",
+          "d": "0.00001032448626853609685839236336612237",
+          "fd": "0.00001032448626853609685728033141289978"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "1.00546766381063415501713198830271471863264023294575214873608E-19",
+          "d": "0.0003304569238345712275560289292059717",
+          "fd": "0.0003304569238345712275228025540861722"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "6.95756287127509412635915829268866098812630941111856901135424E-20",
+          "d": "0.006973895740662782757324869688416600",
+          "fd": "0.006973895740662782756839656507682811"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "3.15376854309798908783847037051769847879289219963555874561846E-20",
+          "d": "0.03883663361099623781038569352077316",
+          "fd": "0.03883663361099623780916087598675134"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1.61080584970197058133820734556377915371449212331163159816113E-21",
+          "d": "0.4436718978701420024013525053582757",
+          "fd": "0.4436718978701420024006378360698381"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "7.21875000428040079218906895428709853411827290691669573270129E-20",
+          "d": "4.577616136025387811604428077317429E-13",
+          "fd": "4.577616136025387811273981412302156E-13"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "8.02420752270975049281464779752910795367180664801085707941098E-20",
+          "d": "7.582445403994370378619780966613897E-8",
+          "fd": "7.582445403994370378011349812101221E-8"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "7.72115932741435389508242833968097180022397759441192690621205E-20",
+          "d": "0.00002972125046924833184462876485964050",
+          "fd": "0.00002972125046924833184233393975680995"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "6.51557853401138417311061392103253057889725377161230731572316E-20",
+          "d": "0.0006346969314034124264705130333245805",
+          "fd": "0.0006346969314034124264291588563060308"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "3.41080160860189553753720584972227808708922557311908290598117E-20",
+          "d": "0.008386518094160811766466592758355986",
+          "fd": "0.008386518094160811766180545264294660"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "1.38327404916621812098280527500285939074596744034739713257198E-20",
+          "d": "0.03249366432597909900635296476969160",
+          "fd": "0.03249366432597909900590348834344715"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1",
+          "d": "0E-33",
+          "fd": "0.1143479733443096602398313771842379"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "1.09099868200022442474520775426364569319486831307583809607475E-19",
+          "d": "2.069089276492824988734781075692004E-14",
+          "fd": "2.069089276492824988509043708332557E-14"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "1.08958134130307868107944793151528681184016885403213308837792E-19",
+          "d": "1.305362700160292479260721573247367E-8",
+          "fd": "1.305362700160292479118491689074601E-8"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "1.07708211750110099139870010835463390382583638916634637535494E-19",
+          "d": "0.00001032448626853609685839236336612237",
+          "fd": "0.00001032448626853609685728033141289978"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "1.00546766381063415501713198830271471863264023294575214873608E-19",
+          "d": "0.0003304569238345712275560289292059717",
+          "fd": "0.0003304569238345712275228025540861722"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "6.95756287127509412635915829268866098812630941111856901135424E-20",
+          "d": "0.006973895740662782757324869688416600",
+          "fd": "0.006973895740662782756839656507682811"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "3.15376854309798908783847037051769847879289219963555874561846E-20",
+          "d": "0.03883663361099623781038569352077316",
+          "fd": "0.03883663361099623780916087598675134"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1.61080584970197058133820734556377915371449212331163159816113E-21",
+          "d": "0.4436718978701420024013525053582757",
+          "fd": "0.4436718978701420024006378360698381"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "7.21875000511614978853058905921589206990475360858780772239355E-20",
+          "d": "4.577630105468240166779207616124777E-13",
+          "fd": "4.577630105468240166448759942652090E-13"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "8.02420752270975049281464779752910795367180664801085707941098E-20",
+          "d": "7.582445403994370378619780966613897E-8",
+          "fd": "7.582445403994370378011349812101221E-8"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "7.72115932741435389508242833968097180022397759441192690621205E-20",
+          "d": "0.00002972125046924833184462876485964050",
+          "fd": "0.00002972125046924833184233393975680995"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "6.51557853401138417311061392103253057889725377161230731572316E-20",
+          "d": "0.0006346969314034124264705130333245805",
+          "fd": "0.0006346969314034124264291588563060308"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "3.41080160860189553753720584972227808708922557311908290598117E-20",
+          "d": "0.008386518094160811766466592758355986",
+          "fd": "0.008386518094160811766180545264294660"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "1.38327404916621812098280527500285939074596744034739713257198E-20",
+          "d": "0.03249366432597909900635296476969160",
+          "fd": "0.03249366432597909900590348834344715"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1",
+          "d": "0E-33",
+          "fd": "0.1143479733443096602398313771842379"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            1
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "9.16839635037359620879226479929196147280316032886611680804177E-20",
+          "d": "2.461681236714000177654688299136509E-14",
+          "fd": "2.461681236714000177428991606471791E-14"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            1
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "1.08958454838097433669830184408383221659909481834022596764872E-19",
+          "d": "1.305357732709579691678014402406608E-8",
+          "fd": "1.305357732709579691535784640839610E-8"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            1
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "1.07708228486834321250945885971239163213014798792544410144833E-19",
+          "d": "0.00001032448440789552903067169760216989",
+          "fd": "0.00001032448440789552902955966567655552"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            1
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "1.00546768992250988644471688276983931967664529916954094528946E-19",
+          "d": "0.0003304569148333957343329136288865982",
+          "fd": "0.0003304569148333957342996872538089528"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            1
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "6.95756289680193791170993477639439900473401722498615161835935E-20",
+          "d": "0.006973895717669609785686251630740555",
+          "fd": "0.006973895717669609785201038449826315"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            1
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "3.15376854482188253728562702036963433239812029333068609799120E-20",
+          "d": "0.03883663358848151700211345785292642",
+          "fd": "0.03883663358848151700088864031894516"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            1
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1.61080585375261945068499610613415050792662613820669471492424E-21",
+          "d": "0.4436718978697949267638185370836659",
+          "fd": "0.4436718978697949267631038677934317"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            2
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "7.16698336977521267238912889488833233926953646486892330360863E-20",
+          "d": "4.610430241124483911428235507282951E-13",
+          "fd": "4.610430241124483911097806738626472E-13"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            2
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "8.02421706758640711332555912376264023928507060986255842803320E-20",
+          "d": "7.582434564325340481863367012344453E-8",
+          "fd": "7.582434564325340481254936003895288E-8"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            2
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "7.72115974401086966789329667476611802542111909849338197565829E-20",
+          "d": "0.00002972124875439721764894826203666092",
+          "fd": "0.00002972124875439721764665343694241907"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            2
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "6.51557858365526981987592529874610012418196521179599611381740E-20",
+          "d": "0.0006346969267886400778764737476427987",
+          "fd": "0.0006346969267886400778351195706098399"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            2
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "3.41080161072916094199961240700518428378278133784355084392515E-20",
+          "d": "0.008386518088943665817657757996404147",
+          "fd": "0.008386518088943665817371710502342364"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            2
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "1.38327404887436070794487461797871225577322204936046584735598E-20",
+          "d": "0.03249366432345719585018835753350063",
+          "fd": "0.03249366432345719584973888110738590"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            2
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1",
+          "d": "0E-33",
+          "fd": "0.1143479733443096602398313771842379"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            1
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "4.40013679375187539725972075454049963651803888156327940473409E-20",
+          "d": "5.119293733619801349286236334115281E-14",
+          "fd": "5.119293733619801349060980406962042E-14"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            1
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "1.08960748542386426337823200746979001555168634009832662068357E-19",
+          "d": "1.305322409387267084049048213483539E-8",
+          "fd": "1.305322409387267083906819306667551E-8"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            1
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "1.07708345266555541691656645029016079893685847824071632403937E-19",
+          "d": "0.00001032447142848119080932089436130513",
+          "fd": "0.00001032447142848119080820886262799159"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            1
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "1.00546787190702911644706821663596004271671842882845120720738E-19",
+          "d": "0.0003304568520679066168241263811027629",
+          "fd": "0.0003304568520679066167909000063221815"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            1
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "6.95756307258964388955803315446684268911190862430757235549995E-20",
+          "d": "0.006973895557347149421313120847172983",
+          "fd": "0.006973895557347149420827907665154028"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            1
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "3.15376855715049987733569030135004796309948296655927982969820E-20",
+          "d": "0.03883663343149663199347718900446472",
+          "fd": "0.03883663343149663199225237147064638"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            1
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1.61080585165061146671591154291244014984540622767507431625965E-21",
+          "d": "0.4436718978673749402639058849520623",
+          "fd": "0.4436718978673749402631912156627646"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            2
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "6.83598663377124810475548468424673166217091327988619381160668E-20",
+          "d": "4.831526950217252421091721738264134E-13",
+          "fd": "4.831526950217252420761439201740227E-13"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            2
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "8.02428416185583369420045739574983802390562733208545513615422E-20",
+          "d": "7.582358476379917191021772925119732E-8",
+          "fd": "7.582358476379917190413342934804445E-8"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            2
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "7.72116265137697627843869776092472494184127592029527257327362E-20",
+          "d": "0.00002972123679432793220181044008595383",
+          "fd": "0.00002972123679432793219951561505106287"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            2
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "6.51557892878093905997656775626338081960714145011692551314986E-20",
+          "d": "0.0006346968946103771922188470405091469",
+          "fd": "0.0006346968946103771921774928633822862"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            2
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "3.41080162624185244376605938681957693153892486547615003671494E-20",
+          "d": "0.008386518052566625613042494866665341",
+          "fd": "0.008386518052566625612756447372543332"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            2
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "1.38327404861752874988079375818007224231095897531516357388909E-20",
+          "d": "0.03249366430587312522337439162820006",
+          "fd": "0.03249366430587312522292491520241202"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            2
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1",
+          "d": "0E-33",
+          "fd": "0.1143479733443096602398313771842379"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            1
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "1.58193977744711424800448755899375942308049158929834397464453E-20",
+          "d": "1.412593937836490171110059805743456E-13",
+          "fd": "1.412593937836490171087713420347014E-13"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            1
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "1.08968894868992886089221783724046909467801199977600498994331E-19",
+          "d": "1.305197436119482988147771729599559E-8",
+          "fd": "1.305197436119482988005545807399776E-8"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            1
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "1.07708753214813395501367340892230035778180755721824220641376E-19",
+          "d": "0.00001032442608962713527176654559683612",
+          "fd": "0.00001032442608962713527065451453506389"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            1
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "1.00546850747305867641994119851930373343455080690186794244600E-19",
+          "d": "0.0003304566328777432535106386501243165",
+          "fd": "0.0003304566328777432534774122763799008"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            1
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "6.95756368828357543087109061417880311167906484651621533358300E-20",
+          "d": "0.006973894997490531734710996592435098",
+          "fd": "0.006973894997490531734225783406430672"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            1
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "3.15376860155027240296558650178494028802122233526304177009713E-20",
+          "d": "0.03883663288329861608011327789848522",
+          "fd": "0.03883663288329861607888846036471240"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            1
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1.61080585400012331593094803835297269046663688818564867690672E-21",
+          "d": "0.4436718978589242749218864235447036",
+          "fd": "0.4436718978589242749211717542543771"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            2
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "5.91143034912420721748044114815900813727935573040810417498727E-20",
+          "d": "5.578329653592190399254365108648804E-13",
+          "fd": "5.578329653592190398924606036532160E-13"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            2
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "8.02451974287591729471252319263474307973838840800823805875757E-20",
+          "d": "7.582091575433900260816795571851720E-8",
+          "fd": "7.582091575433900260208369136458095E-8"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            2
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "7.72117280359134437148356376938286945462105540578128700130952E-20",
+          "d": "0.00002972119502172065797374437716978828",
+          "fd": "0.00002972119502172065797144955234286884"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            2
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "6.51558013602402694499232356471626177097901194523595684782095E-20",
+          "d": "0.0006346967822388164662005997601738586",
+          "fd": "0.0006346967822388164661592455827063226"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            2
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "3.41080167922784762209737523401360959323536366049680750962368E-20",
+          "d": "0.008386517925535814136964265440512095",
+          "fd": "0.008386517925535814136678217946279175"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            2
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "1.38327405115494618870427434194250015363261473116185286491701E-20",
+          "d": "0.03249366424446881391566218514700741",
+          "fd": "0.03249366424446881391521270872124426"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            2
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1",
+          "d": "0E-33",
+          "fd": "0.1143479733443096602398313771842379"
+        }
+      ],
+      "independent_liquid_algebra": [
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "K_relative": "3.32629168500973498995481387142245102120976629430707321952083E-26",
+          "d_relative": "7.93692534752354504376197577913692773328961136034761578923881E-28"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "K_relative": "1.37071095685010875861161694709204142795922107822747800174878E-29",
+          "d_relative": "2.11810213139026217219158998028273274451393200350256529053592E-30"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "K_relative": "1.39017946803895658784967454714927255122355279296259637419335E-31",
+          "d_relative": "8.19353736348715841455978845321652819855386083585279879402630E-33"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "K_relative": "3.91448606606579144775428458963165763726655124972478714458163E-33",
+          "d_relative": "4.00591873300336262300656297944610390572259430141221491762171E-33"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "K_relative": "4.15154514384876457703941247484532106218471040770086845781263E-34",
+          "d_relative": "1.77735718155927044985507213197286177030623773399792603472403E-33"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "K_relative": "8.85693011673176848240208145365319407552914678803081208400263E-34",
+          "d_relative": "7.27391851098720536271050587978892831775141582201842653558340E-34"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "K_relative": "8.33445676868765821335361831149458355074445518005607183384646E-35",
+          "d_relative": "3.22862927621186214985165229858890987491371331544071034884357E-36"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "K_relative": "3.68540034962975512604592821992295438736851547211926652014386E-30",
+          "d_relative": "8.42356107360265203551995552682107518567171497824465081313444E-32"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "K_relative": "1.69376460259448693369945538805644498263824695943407521551633E-32",
+          "d_relative": "2.12842656337775933909192690722106346100901845364213875108374E-32"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "K_relative": "1.23563051732685511210180282307775232169954843330897212175109E-32",
+          "d_relative": "3.88526892805284285828041250718516581793890541368330604687721E-33"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "K_relative": "2.39676192329229006053435638842170281554673220807057463422396E-33",
+          "d_relative": "5.06115725835169340989686783927615842749907823792422862758363E-34"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "K_relative": "1.68854521294507310624697397131398501632191050489959764853289E-34",
+          "d_relative": "5.03561435755544050155420121744197496820386406270250359223867E-35"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "K_relative": "3.32629168500973498995481387142245102120976629430707321952083E-26",
+          "d_relative": "7.93692534752354504376197577913692773328961136034761578923881E-28"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "K_relative": "1.37071095685010875861161694709204142795922107822747800174878E-29",
+          "d_relative": "2.11810213139026217219158998028273274451393200350256529053592E-30"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "K_relative": "1.39017946803895658784967454714927255122355279296259637419335E-31",
+          "d_relative": "8.19353736348715841455978845321652819855386083585279879402630E-33"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "K_relative": "3.91448606606579144775428458963165763726655124972478714458163E-33",
+          "d_relative": "4.00591873300336262300656297944610390572259430141221491762171E-33"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "K_relative": "4.15154514384876457703941247484532106218471040770086845781263E-34",
+          "d_relative": "1.77735718155927044985507213197286177030623773399792603472403E-33"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "K_relative": "8.85693011673176848240208145365319407552914678803081208400263E-34",
+          "d_relative": "7.27391851098720536271050587978892831775141582201842653558340E-34"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "K_relative": "8.33445676868765821335361831149458355074445518005607183384646E-35",
+          "d_relative": "3.22862927621186214985165229858890987491371331544071034884357E-36"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "K_relative": "3.68540034962975512604592821992295438736851547211926652014386E-30",
+          "d_relative": "8.42356107360265203551995552682107518567171497824465081313444E-32"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "K_relative": "1.69376460259448693369945538805644498263824695943407521551633E-32",
+          "d_relative": "2.12842656337775933909192690722106346100901845364213875108374E-32"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "K_relative": "1.23563051732685511210180282307775232169954843330897212175109E-32",
+          "d_relative": "3.88526892805284285828041250718516581793890541368330604687721E-33"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "K_relative": "2.39676192329229006053435638842170281554673220807057463422396E-33",
+          "d_relative": "5.06115725835169340989686783927615842749907823792422862758363E-34"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "K_relative": "1.68854521294507310624697397131398501632191050489959764853289E-34",
+          "d_relative": "5.03561435755544050155420121744197496820386406270250359223867E-35"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "K_relative": "3.32629168500973498995481387142245102120976629430707321952083E-26",
+          "d_relative": "7.93692534752354504376197577913692773328961136034761578923881E-28"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "K_relative": "1.37071095685010875861161694709204142795922107822747800174878E-29",
+          "d_relative": "2.11810213139026217219158998028273274451393200350256529053592E-30"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "K_relative": "1.39017946803895658784967454714927255122355279296259637419335E-31",
+          "d_relative": "8.19353736348715841455978845321652819855386083585279879402630E-33"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "K_relative": "3.91448606606579144775428458963165763726655124972478714458163E-33",
+          "d_relative": "4.00591873300336262300656297944610390572259430141221491762171E-33"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "K_relative": "4.15154514384876457703941247484532106218471040770086845781263E-34",
+          "d_relative": "1.77735718155927044985507213197286177030623773399792603472403E-33"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "K_relative": "8.85693011673176848240208145365319407552914678803081208400263E-34",
+          "d_relative": "7.27391851098720536271050587978892831775141582201842653558340E-34"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "K_relative": "8.33445676868765821335361831149458355074445518005607183384646E-35",
+          "d_relative": "3.22862927621186214985165229858890987491371331544071034884357E-36"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "K_relative": "3.68540034962975512604592821992295438736851547211926652014386E-30",
+          "d_relative": "8.42356107360265203551995552682107518567171497824465081313444E-32"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "K_relative": "1.69376460259448693369945538805644498263824695943407521551633E-32",
+          "d_relative": "2.12842656337775933909192690722106346100901845364213875108374E-32"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "K_relative": "1.23563051732685511210180282307775232169954843330897212175109E-32",
+          "d_relative": "3.88526892805284285828041250718516581793890541368330604687721E-33"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "K_relative": "2.39676192329229006053435638842170281554673220807057463422396E-33",
+          "d_relative": "5.06115725835169340989686783927615842749907823792422862758363E-34"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "K_relative": "1.68854521294507310624697397131398501632191050489959764853289E-34",
+          "d_relative": "5.03561435755544050155420121744197496820386406270250359223867E-35"
+        }
+      ],
+      "max_FD_relative": "1",
+      "max_algebra_relative": "7.93692534752354504376197577913692773328961136034761578923881E-28"
+    },
+    {
+      "opt": "O2",
+      "rows": 180,
+      "positive_head_vapor_counterexamples": [
+        {
+          "flags": [
+            1,
+            1,
+            1
+          ],
+          "h": "100.0000000000000000000000000000000",
+          "original_vapor": "1.687005643799249498251969989927250E-9",
+          "current_vapor": "0E-33",
+          "porosity": "0.4300000000000000000000000000000000",
+          "theta": "0.4300000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            1
+          ],
+          "h": "10000.00000000000000000000000000000",
+          "original_vapor": "9.931347809677640877618802940732176E-9",
+          "current_vapor": "0E-33",
+          "porosity": "0.4300000000000000000000000000000000",
+          "theta": "0.4300000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            2
+          ],
+          "h": "100.0000000000000000000000000000000",
+          "original_vapor": "2.443952768980385824412456714355940E-10",
+          "current_vapor": "0E-33",
+          "porosity": "0.4000000000000000000000000000000000",
+          "theta": "0.4000000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            2
+          ],
+          "h": "10000.00000000000000000000000000000",
+          "original_vapor": "6.624354526325125712653655588426803E-9",
+          "current_vapor": "0E-33",
+          "porosity": "0.4000000000000000000000000000000000",
+          "theta": "0.4000000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            1
+          ],
+          "h": "100.0000000000000000000000000000000",
+          "original_vapor": "1.344975888447963506045263473465319E-8",
+          "current_vapor": "0E-33",
+          "porosity": "0.4300000000000000000000000000000000",
+          "theta": "0.4300000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            1
+          ],
+          "h": "10000.00000000000000000000000000000",
+          "original_vapor": "7.924311879137510166588272481525527E-8",
+          "current_vapor": "0E-33",
+          "porosity": "0.4300000000000000000000000000000000",
+          "theta": "0.4300000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            2
+          ],
+          "h": "100.0000000000000000000000000000000",
+          "original_vapor": "1.948456757608458007919668319168760E-9",
+          "current_vapor": "0E-33",
+          "porosity": "0.4000000000000000000000000000000000",
+          "theta": "0.4000000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            2
+          ],
+          "h": "10000.00000000000000000000000000000",
+          "original_vapor": "5.285632148883566261501055575897857E-8",
+          "current_vapor": "0E-33",
+          "porosity": "0.4000000000000000000000000000000000",
+          "theta": "0.4000000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            1
+          ],
+          "h": "100.0000000000000000000000000000000",
+          "original_vapor": "5.452587768908941616387527134249714E-8",
+          "current_vapor": "0E-33",
+          "porosity": "0.4300000000000000000000000000000000",
+          "theta": "0.4300000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            1
+          ],
+          "h": "10000.00000000000000000000000000000",
+          "original_vapor": "3.214361343056206381126333570002452E-7",
+          "current_vapor": "0E-33",
+          "porosity": "0.4300000000000000000000000000000000",
+          "theta": "0.4300000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            2
+          ],
+          "h": "100.0000000000000000000000000000000",
+          "original_vapor": "7.899124122621693546219122283955328E-9",
+          "current_vapor": "0E-33",
+          "porosity": "0.4000000000000000000000000000000000",
+          "theta": "0.4000000000000000000000000000000000"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            2
+          ],
+          "h": "10000.00000000000000000000000000000",
+          "original_vapor": "2.144026120137467757665985564821360E-7",
+          "current_vapor": "0E-33",
+          "porosity": "0.4000000000000000000000000000000000",
+          "theta": "0.4000000000000000000000000000000000"
+        }
+      ],
+      "derivative_checks": [
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "1.09099868200022442474520775426364569319486831307583809607475E-19",
+          "d": "2.069089276492824988734781075692004E-14",
+          "fd": "2.069089276492824988509043708332557E-14"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "1.08958134130307868107944793151528681184016885403213308837792E-19",
+          "d": "1.305362700160292479260721573247367E-8",
+          "fd": "1.305362700160292479118491689074601E-8"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "1.07708211750110099139870010835463390382583638916634637535494E-19",
+          "d": "0.00001032448626853609685839236336612237",
+          "fd": "0.00001032448626853609685728033141289978"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "1.00546766381063415501713198830271471863264023294575214873608E-19",
+          "d": "0.0003304569238345712275560289292059717",
+          "fd": "0.0003304569238345712275228025540861722"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "6.95756287127509412635915829268866098812630941111856901135424E-20",
+          "d": "0.006973895740662782757324869688416600",
+          "fd": "0.006973895740662782756839656507682811"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "3.15376854309798908783847037051769847879289219963555874561846E-20",
+          "d": "0.03883663361099623781038569352077316",
+          "fd": "0.03883663361099623780916087598675134"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1.61080584970197058133820734556377915371449212331163159816113E-21",
+          "d": "0.4436718978701420024013525053582757",
+          "fd": "0.4436718978701420024006378360698381"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "7.21875000474838749027870651746102774619334454382144676624902E-20",
+          "d": "4.577602166625159637960088505305660E-13",
+          "fd": "4.577602166625159637629642848685044E-13"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "8.02420752270975049281464779752910795367180664801085707941098E-20",
+          "d": "7.582445403994370378619780966613897E-8",
+          "fd": "7.582445403994370378011349812101221E-8"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "7.72115932741435389508242833968097180022397759441192690621205E-20",
+          "d": "0.00002972125046924833184462876485964050",
+          "fd": "0.00002972125046924833184233393975680995"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "6.51557853401138417311061392103253057889725377161230731572316E-20",
+          "d": "0.0006346969314034124264705130333245805",
+          "fd": "0.0006346969314034124264291588563060308"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "3.41080160860189553753720584972227808708922557311908290598117E-20",
+          "d": "0.008386518094160811766466592758355986",
+          "fd": "0.008386518094160811766180545264294660"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "1.38327404916621812098280527500285939074596744034739713257198E-20",
+          "d": "0.03249366432597909900635296476969160",
+          "fd": "0.03249366432597909900590348834344715"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1",
+          "d": "0E-33",
+          "fd": "0.1143479733443096602398313771842379"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "1.09099868200022442474520775426364569319486831307583809607475E-19",
+          "d": "2.069089276492824988734781075692004E-14",
+          "fd": "2.069089276492824988509043708332557E-14"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "1.08958134130307868107944793151528681184016885403213308837792E-19",
+          "d": "1.305362700160292479260721573247367E-8",
+          "fd": "1.305362700160292479118491689074601E-8"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "1.07708211750110099139870010835463390382583638916634637535494E-19",
+          "d": "0.00001032448626853609685839236336612237",
+          "fd": "0.00001032448626853609685728033141289978"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "1.00546766381063415501713198830271471863264023294575214873608E-19",
+          "d": "0.0003304569238345712275560289292059717",
+          "fd": "0.0003304569238345712275228025540861722"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "6.95756287127509412635915829268866098812630941111856901135424E-20",
+          "d": "0.006973895740662782757324869688416600",
+          "fd": "0.006973895740662782756839656507682811"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "3.15376854309798908783847037051769847879289219963555874561846E-20",
+          "d": "0.03883663361099623781038569352077316",
+          "fd": "0.03883663361099623780916087598675134"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1.61080584970197058133820734556377915371449212331163159816113E-21",
+          "d": "0.4436718978701420024013525053582757",
+          "fd": "0.4436718978701420024006378360698381"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "7.21875000428040079218906895428709853411827290691669573270129E-20",
+          "d": "4.577616136025387811604428077317429E-13",
+          "fd": "4.577616136025387811273981412302156E-13"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "8.02420752270975049281464779752910795367180664801085707941098E-20",
+          "d": "7.582445403994370378619780966613897E-8",
+          "fd": "7.582445403994370378011349812101221E-8"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "7.72115932741435389508242833968097180022397759441192690621205E-20",
+          "d": "0.00002972125046924833184462876485964050",
+          "fd": "0.00002972125046924833184233393975680995"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "6.51557853401138417311061392103253057889725377161230731572316E-20",
+          "d": "0.0006346969314034124264705130333245805",
+          "fd": "0.0006346969314034124264291588563060308"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "3.41080160860189553753720584972227808708922557311908290598117E-20",
+          "d": "0.008386518094160811766466592758355986",
+          "fd": "0.008386518094160811766180545264294660"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "1.38327404916621812098280527500285939074596744034739713257198E-20",
+          "d": "0.03249366432597909900635296476969160",
+          "fd": "0.03249366432597909900590348834344715"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1",
+          "d": "0E-33",
+          "fd": "0.1143479733443096602398313771842379"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "1.09099868200022442474520775426364569319486831307583809607475E-19",
+          "d": "2.069089276492824988734781075692004E-14",
+          "fd": "2.069089276492824988509043708332557E-14"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "1.08958134130307868107944793151528681184016885403213308837792E-19",
+          "d": "1.305362700160292479260721573247367E-8",
+          "fd": "1.305362700160292479118491689074601E-8"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "1.07708211750110099139870010835463390382583638916634637535494E-19",
+          "d": "0.00001032448626853609685839236336612237",
+          "fd": "0.00001032448626853609685728033141289978"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "1.00546766381063415501713198830271471863264023294575214873608E-19",
+          "d": "0.0003304569238345712275560289292059717",
+          "fd": "0.0003304569238345712275228025540861722"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "6.95756287127509412635915829268866098812630941111856901135424E-20",
+          "d": "0.006973895740662782757324869688416600",
+          "fd": "0.006973895740662782756839656507682811"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "3.15376854309798908783847037051769847879289219963555874561846E-20",
+          "d": "0.03883663361099623781038569352077316",
+          "fd": "0.03883663361099623780916087598675134"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1.61080584970197058133820734556377915371449212331163159816113E-21",
+          "d": "0.4436718978701420024013525053582757",
+          "fd": "0.4436718978701420024006378360698381"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "7.21875000511614978853058905921589206990475360858780772239355E-20",
+          "d": "4.577630105468240166779207616124777E-13",
+          "fd": "4.577630105468240166448759942652090E-13"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "8.02420752270975049281464779752910795367180664801085707941098E-20",
+          "d": "7.582445403994370378619780966613897E-8",
+          "fd": "7.582445403994370378011349812101221E-8"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "7.72115932741435389508242833968097180022397759441192690621205E-20",
+          "d": "0.00002972125046924833184462876485964050",
+          "fd": "0.00002972125046924833184233393975680995"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "6.51557853401138417311061392103253057889725377161230731572316E-20",
+          "d": "0.0006346969314034124264705130333245805",
+          "fd": "0.0006346969314034124264291588563060308"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "3.41080160860189553753720584972227808708922557311908290598117E-20",
+          "d": "0.008386518094160811766466592758355986",
+          "fd": "0.008386518094160811766180545264294660"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "1.38327404916621812098280527500285939074596744034739713257198E-20",
+          "d": "0.03249366432597909900635296476969160",
+          "fd": "0.03249366432597909900590348834344715"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1",
+          "d": "0E-33",
+          "fd": "0.1143479733443096602398313771842379"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            1
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "9.16839635037359620879226479929196147280316032886611680804177E-20",
+          "d": "2.461681236714000177654688299136509E-14",
+          "fd": "2.461681236714000177428991606471791E-14"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            1
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "1.08958454838097433669830184408383221659909481834022596764872E-19",
+          "d": "1.305357732709579691678014402406608E-8",
+          "fd": "1.305357732709579691535784640839610E-8"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            1
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "1.07708228486834321250945885971239163213014798792544410144833E-19",
+          "d": "0.00001032448440789552903067169760216989",
+          "fd": "0.00001032448440789552902955966567655552"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            1
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "1.00546768992250988644471688276983931967664529916954094528946E-19",
+          "d": "0.0003304569148333957343329136288865982",
+          "fd": "0.0003304569148333957342996872538089528"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            1
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "6.95756289680193791170993477639439900473401722498615161835935E-20",
+          "d": "0.006973895717669609785686251630740555",
+          "fd": "0.006973895717669609785201038449826315"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            1
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "3.15376854482188253728562702036963433239812029333068609799120E-20",
+          "d": "0.03883663358848151700211345785292642",
+          "fd": "0.03883663358848151700088864031894516"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            1
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1.61080585375261945068499610613415050792662613820669471492424E-21",
+          "d": "0.4436718978697949267638185370836659",
+          "fd": "0.4436718978697949267631038677934317"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            2
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "7.16698336977521267238912889488833233926953646486892330360863E-20",
+          "d": "4.610430241124483911428235507282951E-13",
+          "fd": "4.610430241124483911097806738626472E-13"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            2
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "8.02421706758640711332555912376264023928507060986255842803320E-20",
+          "d": "7.582434564325340481863367012344453E-8",
+          "fd": "7.582434564325340481254936003895288E-8"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            2
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "7.72115974401086966789329667476611802542111909849338197565829E-20",
+          "d": "0.00002972124875439721764894826203666092",
+          "fd": "0.00002972124875439721764665343694241907"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            2
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "6.51557858365526981987592529874610012418196521179599611381740E-20",
+          "d": "0.0006346969267886400778764737476427987",
+          "fd": "0.0006346969267886400778351195706098399"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            2
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "3.41080161072916094199961240700518428378278133784355084392515E-20",
+          "d": "0.008386518088943665817657757996404147",
+          "fd": "0.008386518088943665817371710502342364"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            2
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "1.38327404887436070794487461797871225577322204936046584735598E-20",
+          "d": "0.03249366432345719585018835753350063",
+          "fd": "0.03249366432345719584973888110738590"
+        },
+        {
+          "flags": [
+            1,
+            1,
+            2
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1",
+          "d": "0E-33",
+          "fd": "0.1143479733443096602398313771842379"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            1
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "4.40013679375187539725972075454049963651803888156327940473409E-20",
+          "d": "5.119293733619801349286236334115281E-14",
+          "fd": "5.119293733619801349060980406962042E-14"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            1
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "1.08960748542386426337823200746979001555168634009832662068357E-19",
+          "d": "1.305322409387267084049048213483539E-8",
+          "fd": "1.305322409387267083906819306667551E-8"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            1
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "1.07708345266555541691656645029016079893685847824071632403937E-19",
+          "d": "0.00001032447142848119080932089436130513",
+          "fd": "0.00001032447142848119080820886262799159"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            1
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "1.00546787190702911644706821663596004271671842882845120720738E-19",
+          "d": "0.0003304568520679066168241263811027629",
+          "fd": "0.0003304568520679066167909000063221815"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            1
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "6.95756307258964388955803315446684268911190862430757235549995E-20",
+          "d": "0.006973895557347149421313120847172983",
+          "fd": "0.006973895557347149420827907665154028"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            1
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "3.15376855715049987733569030135004796309948296655927982969820E-20",
+          "d": "0.03883663343149663199347718900446472",
+          "fd": "0.03883663343149663199225237147064638"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            1
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1.61080585165061146671591154291244014984540622767507431625965E-21",
+          "d": "0.4436718978673749402639058849520623",
+          "fd": "0.4436718978673749402631912156627646"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            2
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "6.83598663377124810475548468424673166217091327988619381160668E-20",
+          "d": "4.831526950217252421091721738264134E-13",
+          "fd": "4.831526950217252420761439201740227E-13"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            2
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "8.02428416185583369420045739574983802390562733208545513615422E-20",
+          "d": "7.582358476379917191021772925119732E-8",
+          "fd": "7.582358476379917190413342934804445E-8"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            2
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "7.72116265137697627843869776092472494184127592029527257327362E-20",
+          "d": "0.00002972123679432793220181044008595383",
+          "fd": "0.00002972123679432793219951561505106287"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            2
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "6.51557892878093905997656775626338081960714145011692551314986E-20",
+          "d": "0.0006346968946103771922188470405091469",
+          "fd": "0.0006346968946103771921774928633822862"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            2
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "3.41080162624185244376605938681957693153892486547615003671494E-20",
+          "d": "0.008386518052566625613042494866665341",
+          "fd": "0.008386518052566625612756447372543332"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            2
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "1.38327404861752874988079375818007224231095897531516357388909E-20",
+          "d": "0.03249366430587312522337439162820006",
+          "fd": "0.03249366430587312522292491520241202"
+        },
+        {
+          "flags": [
+            1,
+            2,
+            2
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1",
+          "d": "0E-33",
+          "fd": "0.1143479733443096602398313771842379"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            1
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "1.58193977744711424800448755899375942308049158929834397464453E-20",
+          "d": "1.412593937836490171110059805743456E-13",
+          "fd": "1.412593937836490171087713420347014E-13"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            1
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "1.08968894868992886089221783724046909467801199977600498994331E-19",
+          "d": "1.305197436119482988147771729599559E-8",
+          "fd": "1.305197436119482988005545807399776E-8"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            1
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "1.07708753214813395501367340892230035778180755721824220641376E-19",
+          "d": "0.00001032442608962713527176654559683612",
+          "fd": "0.00001032442608962713527065451453506389"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            1
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "1.00546850747305867641994119851930373343455080690186794244600E-19",
+          "d": "0.0003304566328777432535106386501243165",
+          "fd": "0.0003304566328777432534774122763799008"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            1
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "6.95756368828357543087109061417880311167906484651621533358300E-20",
+          "d": "0.006973894997490531734710996592435098",
+          "fd": "0.006973894997490531734225783406430672"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            1
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "3.15376860155027240296558650178494028802122233526304177009713E-20",
+          "d": "0.03883663288329861608011327789848522",
+          "fd": "0.03883663288329861607888846036471240"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            1
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1.61080585400012331593094803835297269046663688818564867690672E-21",
+          "d": "0.4436718978589242749218864235447036",
+          "fd": "0.4436718978589242749211717542543771"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            2
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "relative": "5.91143034912420721748044114815900813727935573040810417498727E-20",
+          "d": "5.578329653592190399254365108648804E-13",
+          "fd": "5.578329653592190398924606036532160E-13"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            2
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "relative": "8.02451974287591729471252319263474307973838840800823805875757E-20",
+          "d": "7.582091575433900260816795571851720E-8",
+          "fd": "7.582091575433900260208369136458095E-8"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            2
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "relative": "7.72117280359134437148356376938286945462105540578128700130952E-20",
+          "d": "0.00002972119502172065797374437716978828",
+          "fd": "0.00002972119502172065797144955234286884"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            2
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "relative": "6.51558013602402694499232356471626177097901194523595684782095E-20",
+          "d": "0.0006346967822388164662005997601738586",
+          "fd": "0.0006346967822388164661592455827063226"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            2
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "relative": "3.41080167922784762209737523401360959323536366049680750962368E-20",
+          "d": "0.008386517925535814136964265440512095",
+          "fd": "0.008386517925535814136678217946279175"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            2
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "relative": "1.38327405115494618870427434194250015363261473116185286491701E-20",
+          "d": "0.03249366424446881391566218514700741",
+          "fd": "0.03249366424446881391521270872124426"
+        },
+        {
+          "flags": [
+            1,
+            3,
+            2
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "relative": "1",
+          "d": "0E-33",
+          "fd": "0.1143479733443096602398313771842379"
+        }
+      ],
+      "independent_liquid_algebra": [
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "K_relative": "3.32629168500973498995481387142245102120976629430707321952083E-26",
+          "d_relative": "7.93692534752354504376197577913692773328961136034761578923881E-28"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "K_relative": "1.37071095685010875861161694709204142795922107822747800174878E-29",
+          "d_relative": "2.11810213139026217219158998028273274451393200350256529053592E-30"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "K_relative": "1.39017946803895658784967454714927255122355279296259637419335E-31",
+          "d_relative": "8.19353736348715841455978845321652819855386083585279879402630E-33"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "K_relative": "3.91448606606579144775428458963165763726655124972478714458163E-33",
+          "d_relative": "4.00591873300336262300656297944610390572259430141221491762171E-33"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "K_relative": "4.15154514384876457703941247484532106218471040770086845781263E-34",
+          "d_relative": "1.77735718155927044985507213197286177030623773399792603472403E-33"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "K_relative": "8.85693011673176848240208145365319407552914678803081208400263E-34",
+          "d_relative": "7.27391851098720536271050587978892831775141582201842653558340E-34"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            1
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "K_relative": "8.33445676868765821335361831149458355074445518005607183384646E-35",
+          "d_relative": "3.22862927621186214985165229858890987491371331544071034884357E-36"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "K_relative": "3.68540034962975512604592821992295438736851547211926652014386E-30",
+          "d_relative": "8.42356107360265203551995552682107518567171497824465081313444E-32"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "K_relative": "1.69376460259448693369945538805644498263824695943407521551633E-32",
+          "d_relative": "2.12842656337775933909192690722106346100901845364213875108374E-32"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "K_relative": "1.23563051732685511210180282307775232169954843330897212175109E-32",
+          "d_relative": "3.88526892805284285828041250718516581793890541368330604687721E-33"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "K_relative": "2.39676192329229006053435638842170281554673220807057463422396E-33",
+          "d_relative": "5.06115725835169340989686783927615842749907823792422862758363E-34"
+        },
+        {
+          "flags": [
+            0,
+            1,
+            2
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "K_relative": "1.68854521294507310624697397131398501632191050489959764853289E-34",
+          "d_relative": "5.03561435755544050155420121744197496820386406270250359223867E-35"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "K_relative": "3.32629168500973498995481387142245102120976629430707321952083E-26",
+          "d_relative": "7.93692534752354504376197577913692773328961136034761578923881E-28"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "K_relative": "1.37071095685010875861161694709204142795922107822747800174878E-29",
+          "d_relative": "2.11810213139026217219158998028273274451393200350256529053592E-30"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "K_relative": "1.39017946803895658784967454714927255122355279296259637419335E-31",
+          "d_relative": "8.19353736348715841455978845321652819855386083585279879402630E-33"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "K_relative": "3.91448606606579144775428458963165763726655124972478714458163E-33",
+          "d_relative": "4.00591873300336262300656297944610390572259430141221491762171E-33"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "K_relative": "4.15154514384876457703941247484532106218471040770086845781263E-34",
+          "d_relative": "1.77735718155927044985507213197286177030623773399792603472403E-33"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "K_relative": "8.85693011673176848240208145365319407552914678803081208400263E-34",
+          "d_relative": "7.27391851098720536271050587978892831775141582201842653558340E-34"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            1
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "K_relative": "8.33445676868765821335361831149458355074445518005607183384646E-35",
+          "d_relative": "3.22862927621186214985165229858890987491371331544071034884357E-36"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "K_relative": "3.68540034962975512604592821992295438736851547211926652014386E-30",
+          "d_relative": "8.42356107360265203551995552682107518567171497824465081313444E-32"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "K_relative": "1.69376460259448693369945538805644498263824695943407521551633E-32",
+          "d_relative": "2.12842656337775933909192690722106346100901845364213875108374E-32"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "K_relative": "1.23563051732685511210180282307775232169954843330897212175109E-32",
+          "d_relative": "3.88526892805284285828041250718516581793890541368330604687721E-33"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "K_relative": "2.39676192329229006053435638842170281554673220807057463422396E-33",
+          "d_relative": "5.06115725835169340989686783927615842749907823792422862758363E-34"
+        },
+        {
+          "flags": [
+            0,
+            2,
+            2
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "K_relative": "1.68854521294507310624697397131398501632191050489959764853289E-34",
+          "d_relative": "5.03561435755544050155420121744197496820386406270250359223867E-35"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-1000000.000000000000000000000000000",
+          "K_relative": "3.32629168500973498995481387142245102120976629430707321952083E-26",
+          "d_relative": "7.93692534752354504376197577913692773328961136034761578923881E-28"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "K_relative": "1.37071095685010875861161694709204142795922107822747800174878E-29",
+          "d_relative": "2.11810213139026217219158998028273274451393200350256529053592E-30"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "K_relative": "1.39017946803895658784967454714927255122355279296259637419335E-31",
+          "d_relative": "8.19353736348715841455978845321652819855386083585279879402630E-33"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "K_relative": "3.91448606606579144775428458963165763726655124972478714458163E-33",
+          "d_relative": "4.00591873300336262300656297944610390572259430141221491762171E-33"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "K_relative": "4.15154514384876457703941247484532106218471040770086845781263E-34",
+          "d_relative": "1.77735718155927044985507213197286177030623773399792603472403E-33"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "K_relative": "8.85693011673176848240208145365319407552914678803081208400263E-34",
+          "d_relative": "7.27391851098720536271050587978892831775141582201842653558340E-34"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            1
+          ],
+          "h": "-10.00000000000000000000000000000000",
+          "K_relative": "8.33445676868765821335361831149458355074445518005607183384646E-35",
+          "d_relative": "3.22862927621186214985165229858890987491371331544071034884357E-36"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-10000.00000000000000000000000000000",
+          "K_relative": "3.68540034962975512604592821992295438736851547211926652014386E-30",
+          "d_relative": "8.42356107360265203551995552682107518567171497824465081313444E-32"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-1000.000000000000000000000000000000",
+          "K_relative": "1.69376460259448693369945538805644498263824695943407521551633E-32",
+          "d_relative": "2.12842656337775933909192690722106346100901845364213875108374E-32"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-300.0000000000000000000000000000000",
+          "K_relative": "1.23563051732685511210180282307775232169954843330897212175109E-32",
+          "d_relative": "3.88526892805284285828041250718516581793890541368330604687721E-33"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-100.0000000000000000000000000000000",
+          "K_relative": "2.39676192329229006053435638842170281554673220807057463422396E-33",
+          "d_relative": "5.06115725835169340989686783927615842749907823792422862758363E-34"
+        },
+        {
+          "flags": [
+            0,
+            3,
+            2
+          ],
+          "h": "-50.00000000000000000000000000000000",
+          "K_relative": "1.68854521294507310624697397131398501632191050489959764853289E-34",
+          "d_relative": "5.03561435755544050155420121744197496820386406270250359223867E-35"
+        }
+      ],
+      "max_FD_relative": "1",
+      "max_algebra_relative": "7.93692534752354504376197577913692773328961136034761578923881E-28"
+    }
+  ],
+  "status": "EXECUTED_INDEPENDENT_COMPONENT_COMPARISON"
+}

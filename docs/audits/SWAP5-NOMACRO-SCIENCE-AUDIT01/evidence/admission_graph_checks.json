@@ -1,0 +1,26 @@
+{
+  "pin": "306589fea3353cde0fe61d04d018d3bf93cef759",
+  "pin_parents": [
+    "b574e1b677ceead5a80ccafb0bf28c3d9b571a4c",
+    "cf8f96ce711d131fcf1bb23926258c6078cf7e4b"
+  ],
+  "pin_tree": "e2204138a9d4b1dcb8e6e7ef3637e6e9ebd5a10f",
+  "pin_second_parent_tree": "e2204138a9d4b1dcb8e6e7ef3637e6e9ebd5a10f",
+  "receipt": "integration/f-ci/nomacro-complete01/HYDRAULIC25_MERGE_RECEIPT_V1.json",
+  "receipt_sha256": "c511556bc5a210605852b373d4365a61d7e76265a1ba6d97a86e15abef01dcc6",
+  "actual_parents": [
+    "0805908fc55c5c74951053a4803a6e6134311523",
+    "cf19d264fe965f51d50899085c6e9a2b511c2cd0"
+  ],
+  "expected_parents": [
+    "0805908fc55c5c74951053a4803a6e6134311523",
+    "cf19d264fe965f51d50899085c6e9a2b511c2cd0"
+  ],
+  "parents_match": true,
+  "actual_merge_tree": "b110e0a805b31b837e8a842ca22dc0b664fbbc09",
+  "qualified_candidate_tree": "b110e0a805b31b837e8a842ca22dc0b664fbbc09",
+  "declared_tree": "b110e0a805b31b837e8a842ca22dc0b664fbbc09",
+  "whole_tree_match": true,
+  "latest_self_merge_receipt_present": false,
+  "note": "An actual merge exists even when an earlier status file still says pending; CI claims need original run/log custody, not graph alone."
+}

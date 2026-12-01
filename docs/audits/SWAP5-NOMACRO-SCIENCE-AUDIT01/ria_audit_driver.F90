@@ -34,6 +34,8 @@ program audit_ria
      dh=max(1.0_dp,abs(h))*1.0e-5_dp
      call cond(h-2*dh,km2);call cond(h-dh,km1);call cond(h+dh,kp1);call cond(h+2*dh,kp2)
      fd=(km2-8*km1+8*kp1-kp2)/(12*dh)
+     write(*,'(a,4(1x,i0),3(1x,es43.33e4))')'SIDES',v,it,iLayer,j,h, &
+       (3*k-4*km1+km2)/(2*dh),(-3*k+4*kp1-kp2)/(2*dh)
      write(*,'(a,4(1x,i0),9(1x,es43.33e4))')'ROW',v,it,iLayer,j,h,k,kl,kv,t,c,d,fd,SWRCpars(iLayer,1)
     end do
    end do

@@ -1,0 +1,338 @@
+[
+  {
+    "path": "reference/swap-4.3.1/patches/NOMACRO-AGE-IRRIGATION-SOURCE-01/manifest.json",
+    "sha256": "f1e1a4207bf7ed0380c4883f8dbc068dcfd308123b9b6e0a0960a0cd358ba83a",
+    "declared_authority": {
+      "audit_id": "NOMACRO-AGE-IRRIGATION-SOURCE-01",
+      "status": "ORIGINAL_SOURCE_CAPTURE_COUNTEREXAMPLE_QUALIFIED_EXPLICIT_ADAPTER_NOT_QUALIFIED",
+      "original_sha256": "2fc8592001cdcd2de95a252d8b9099416c94e4d2654c335908858a735f80e7a2",
+      "corrected_canonical_sha256": "4a5fb3b41c4619c84fe7ebbb5c357a2922a36520bf0a8ad1d8e551edbe143a09",
+      "base_age_adapter_canonical_sha256": "5c7f3654c323dae8c3e5f70cd12b4359eda3ecef771cad6afa37a0c16be642e7",
+      "scope": "Originaltask1Ageirr capturesCIRR0; task3irrigationCIRR changesperfixedsprinkler/surfacegift; sourcecorrectionconsumescurrentCIRR. SWAP5adapterfeedsactualcurrentvalue toexistingphysicalsurfaceprovider withoutchangingstaticnativeparameters.",
+      "reference_policy": "docs/verification/principles.md#reference-chain",
+      "SWAP5_activation": "EXPLICIT_UNQUALIFIED_PROTOTYPE_ONLY",
+      "scientific_equivalence": "NOT_QUALIFIED",
+      "evidence": "integration/f-ci/nomacro-complete01/AGE_IRRIGATION_SOURCE_ORIGINAL.json",
+      "actual_controls": "O0/O2actualoriginalsurface/sprinkler8days IRCONC0/20: literaloriginalprofilesexact,diagnosticnonmutation,actual2.4cm*20days=48cmday ignored; refreshpreserveszeroandchangespositiveprofile. Actualproviderobjects/libraryunchanged."
+    },
+    "auditor_disposition": "SOURCE_RECIPE_REVIEW_ONLY_INDEPENDENT_ORACLE_NOT_EXECUTED"
+  },
+  {
+    "path": "reference/swap-4.3.1/patches/NOMACRO-BINARY-OUTPUT-01/manifest.json",
+    "sha256": "113d2058cc040dfd54f9c7f58955bbfe8aa3895c6539773735973810b85574b5",
+    "declared_authority": {
+      "audit_id": "NOMACRO-BINARY-OUTPUT-01",
+      "status": "BOUNDED_ORIGINAL_BINARY_LIFETIME_AND_REAL4_COMPONENT_QUALIFIED_NOT_ACTIVE_IN_SWAP5",
+      "original_canonical_sha256": "a1b1b261ec05153d2075099c04cc6bb656f657344d4c1ceb5c9e43d0fd225355",
+      "corrected_canonical_sha256": "94a50f29f199a441942ed8c719b77480e4fcab3d0886c3021fab764f1d51a3bb",
+      "scope": "csv_out localallocatable buffer: case1allocation diesonreturn; allocate actual scratch insidecase2beforebinarywrite. ExactoriginalREAL4streamformat preserved; ASCIIbranch andphysicalformulas unchanged.",
+      "reference_policy": "docs/verification/principles.md#reference-chain",
+      "SWAP5_activation": false,
+      "scientific_equivalence": "NOT_QUALIFIED",
+      "evidence": "integration/f-ci/nomacro-complete01/ORIGINAL_BINARY_OUTPUT_COMPONENT.json",
+      "actual_API": "Original csv_out called through real original initialization;63originalobjectproviderclosure measured, providerobjects/library unchanged.",
+      "controls": "O0/O2 actualoriginalbinaryfailure; explicit allocated(buffer)false observation; correctedASCIIexact5records; correctedbinary5recordsofREAL4valuesbit-exacttoactualoriginalsourceRHS; diagnosticprobeunchangedpayload."
+    },
+    "auditor_disposition": "SOURCE_RECIPE_REVIEW_ONLY_INDEPENDENT_ORACLE_NOT_EXECUTED"
+  },
+  {
+    "path": "reference/swap-4.3.1/patches/NOMACRO-IMPLICIT-RIA12-DERIVATIVE-01/manifest.json",
+    "sha256": "e9237aacfa5e22426482b694050c1da646abceb5a4df73e5b33ce97ef30a923d",
+    "declared_authority": {
+      "audit_id": "NOMACRO-IMPLICIT-RIA12-DERIVATIVE-01",
+      "status": "COMPONENT_IMPLEMENTED_NOT_QUALIFIED",
+      "original_archive_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+      "scope": "NoVapor NoHeat RIA12 liquid Jacobian; original K and all physical inputs unchanged",
+      "files": {
+        "MOD_RIA.f90": {
+          "ordered_literal_edits": [
+            {
+              "before": " END SUBROUTINE SingleKcomponents\n",
+              "after": " END SUBROUTINE SingleKcomponents\n\n! Derivative of the unchanged original SingleKcomponents liquid branches.\n! No vapor/temperature-dependent constitutive extension is selected here.\n FUNCTION RIA12LiquidDerivative(hIn) RESULT(dKdh)\n USE DoublePrec, ONLY: dp\n USE Numbers, ONLY: zero, one\n USE SHPvariables, ONLY: iLayer, mu, UHCChj, UHCCExpo, hdTarget, UHCCpars, HeatOn\n USE KVapor, ONLY: VaporCond\n IMPLICIT NONE\n REAL(dp), INTENT(IN) :: hIn\n REAL(dp) :: dKdh,h,k,alpha,n,gamma,tau,x,g,ag,f,dlogg,dlogk\n IF (VaporCond.OR.HeatOn) ERROR STOP 'RIA12 liquid Jacobian requires inactive VaporCond and HeatOn'\n dKdh=zero\n h=-ABS(hIn)\n ! Preserve the exact original branch order and strict/inclusive boundaries.\n IF (hIn>UHCCpars(iLayer,1)) RETURN\n IF (h < -ABS(hdTarget(iLayer))) RETURN\n IF (h >= -ABS(UHCCpars(iLayer,1))) RETURN\n CALL SingleKcomponents(hIn,zero,k)\n ! SingleKcomponents owns both original Kmin floors, including their equality.\n IF (k==zero) RETURN\n IF (h < -ABS(UHCChj(iLayer))) THEN\n   dKdh=k*mu/h\n ELSE\n   alpha=UHCCpars(iLayer,2)\n   n=UHCCpars(iLayer,3)\n   gamma=UHCCpars(iLayer,5)\n   tau=UHCCpars(iLayer,6)\n   x=ABS(alpha*h)**n\n   g=vGfactor(h,alpha,n)\n   dlogg=(one-n)*x/(h*(one+x))\n   dlogk=tau*dlogg\n   IF (gamma/=zero) THEN\n     ag=ABS(alpha*h)**UHCCExpo(iLayer)*g\n     f=one-ag\n     dlogk=dlogk-gamma*ag*(UHCCExpo(iLayer)/h+dlogg)/f\n   END IF\n   dKdh=k*dlogk\n END IF\n END FUNCTION RIA12LiquidDerivative\n\n"
+            }
+          ],
+          "variants": [
+            {
+              "ending": "CRLF",
+              "original_sha256": "a8695bbcb45ae4967686ae4dfbb7e365e91658a190165e86487ee9e5f1ffa9b3",
+              "corrected_sha256": "c73a40e1aea3a834af5c2f92344a562d48e7fbe1fa5ab4bdfa9dd96c50f54e6f"
+            },
+            {
+              "ending": "LF",
+              "original_sha256": "454b3949827917ce0ca32ce044e6368faffbf6c4c14266f1f969c2e3b038a01a",
+              "corrected_sha256": "e9e83ae452afa6949f5c7b93cc3d02b58288dff495f9b94e05243d43bf04af7c"
+            }
+          ]
+        },
+        "MOD_MvG_functions.f90": {
+          "ordered_literal_edits": [
+            {
+              "before": "   use MOD_RIA,      only: WCRIA, SingleKcomponents, RIAderivative\n",
+              "after": "   use MOD_RIA,      only: WCRIA, SingleKcomponents, RIAderivative, RIA12LiquidDerivative\n"
+            },
+            {
+              "before": "            dhconduc = alfamg(node)*ksatfit(node)*dexp(alfamg(node)*head)\n\n         else  ! use default MvG",
+              "after": "            dhconduc = alfamg(node)*ksatfit(node)*dexp(alfamg(node)*head)\n\n         else if (imod == 12) then\n            iLayer = layer(node)\n            dhconduc = dble(RIA12LiquidDerivative(real(head,dp)))\n\n         else  ! use default MvG"
+            }
+          ],
+          "variants": [
+            {
+              "ending": "CRLF",
+              "original_sha256": "a27252d216da65ce20ed3a173ade5404a0f31241ac87349edadb3b3ff9d63390",
+              "corrected_sha256": "9abe9c164c1649310994eefc3e1a0277d77ffe7337a188aa71e8dca745a4a714"
+            },
+            {
+              "ending": "LF",
+              "original_sha256": "bdff5a553bd7587e10bdb7cb802d31ee0d4923649f8adae3583426940545ae6d",
+              "corrected_sha256": "59537c494563c6e2a7cb154db892048a43d5f0c1fdc834954fe0e1c610c1db2e"
+            }
+          ]
+        }
+      }
+    },
+    "auditor_disposition": "INDEPENDENT_RIA_CHECK_EXECUTED"
+  },
+  {
+    "path": "reference/swap-4.3.1/patches/NOMACRO-IMPLICIT-TABULAR-DERIVATIVE-01/manifest.json",
+    "sha256": "012c944ed259db13a4d5f44e0733f15b10de1e1afde7b1fae10a85c6cfacbd39",
+    "declared_authority": {
+      "audit_id": "NOMACRO-IMPLICIT-TABULAR-DERIVATIVE-01",
+      "status": "PROPOSED_COMPONENT_ONLY_NOT_FULL_RUNTIME_OR_B1_ADMISSION",
+      "original_sha256": "a27252d216da65ce20ed3a173ade5404a0f31241ac87349edadb3b3ff9d63390",
+      "corrected_sha256": "0599b6e67753ef8aeb7197da003786401a4a43d2f607334de8442051bd9e8cc2",
+      "original_lf_sha256": "bdff5a553bd7587e10bdb7cb802d31ee0d4923649f8adae3583426940545ae6d",
+      "corrected_lf_sha256": "7401f1bc602c1afd93e46e4f3276a72aa0d5a5752bb36d49a110d26f69a845e5",
+      "ordered_literal_edits": [
+        {
+          "before": "         if (theta >= sptab(2,node,numtab(node))-1.0d-9) then\r\n            dhconduc = 1.0d+08\r\n",
+          "after": "         if (theta >= sptab(2,node,numtab(node))-1.0d-9 .OR. &\r\n             theta <= sptab(2,node,1)+1.0d-9) then\r\n            dhconduc = 0.0d0\r\n"
+        }
+      ],
+      "physical_equations_changed": false,
+      "original_hconduc_and_watcon_bytes_changed": false,
+      "numerical_tolerance_changed": false,
+      "scope": "Derivative of original actual constant saturated and dry-end tabular K branches. Unsaturated original derivative unchanged. Frost/other active compositions not yet qualified.",
+      "original_component_raw": "HISTORICAL_TABULAR_IMPLICIT_STATE19_ORIGINAL_COMPONENT_RAW_V1.json",
+      "original_component_raw_sha256": "4de892d82da2ba1ef50bc0e91e89be58320deee36427b3eefff8e74c9f8e2cd3"
+    },
+    "auditor_disposition": "SOURCE_RECIPE_REVIEW_ONLY_INDEPENDENT_ORACLE_NOT_EXECUTED"
+  },
+  {
+    "path": "reference/swap-4.3.1/patches/NOMACRO-RIA12-ACTIVE-CONSTITUTIVE-01/manifest.json",
+    "sha256": "8d6922e8b5e9e1b6ae9ecc19874702c74a841fede951e72fb62b6858de51ce25",
+    "declared_authority": {
+      "audit_id": "NOMACRO-RIA12-ACTIVE-CONSTITUTIVE-01",
+      "status": "SIGNED_PHYSICAL_PRESSURE_REFERENCE_CONTEXT_CORRECTION_COMPONENT_PROVEN_CURRENT_RUNTIME_PENDING",
+      "original_archive_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+      "scope": "Active all12 RIA signed physical pressure context. Original SingleKcomponents/WCRIA/CondVap numeric equations retained as legacy oracle; zero air-filled volume at positive physical pressure gives zero vapor and constant liquid conductivity. All consistent original branches remain exact.",
+      "source_component_research_retained_commit": "ceb1efccf9e8b24bea519f12fb0e8d938a3c1706",
+      "new_physical_equations": false,
+      "all_original_inactive_generated_source_paths_changed": false,
+      "global_functional_completion": "PARTIAL",
+      "scientific_equivalence": "NOT_QUALIFIED",
+      "files": {
+        "MOD_RIA.f90": {
+          "ordered_literal_edits": [
+            {
+              "before": "   LOGICAL :: HeatOn\n",
+              "after": "   LOGICAL :: HeatOn\n LOGICAL :: ria12_cache_initialized=.false. ! Definedness of original active-temperature scratch\n"
+            },
+            {
+              "before": " USE SHPvariables, ONLY : iLayer, mu, UHCCGhae, UHCChj, UHCCExpo, hdTarget, JU3, JU4, SWRCpars, UHCCpars, HeatOn\n",
+              "after": " USE SHPvariables, ONLY : iLayer, mu, UHCCGhae, UHCChj, UHCCExpo, hdTarget, JU3, JU4, SWRCpars, UHCCpars, HeatOn, ria12_cache_initialized\n"
+            },
+            {
+              "before": "     IF (HeatOn) CALL TempDependentTerms(Temp, KvapV%WaterDensity, KvapV%T, KvapV%SaturatedVaporDensity, KvapV%Diffusivity)\n",
+              "after": "     IF (HeatOn) CALL TempDependentTerms(Temp, KvapV%WaterDensity, KvapV%T, KvapV%SaturatedVaporDensity, KvapV%Diffusivity)\n     IF (HeatOn) ria12_cache_initialized=.true.\n"
+            },
+            {
+              "before": " END SUBROUTINE SingleKcomponents\n",
+              "after": " END SUBROUTINE SingleKcomponents\n\n! Signed physical pressure context only; original positive-suction API retained.\n SUBROUTINE RIA12SignedPressureConductivity(hIn,Temperature,K,Kliq_out,Kvap_out)\n USE DoublePrec,ONLY:dp\n USE Numbers,ONLY:zero\n IMPLICIT NONE\n REAL(dp),INTENT(IN)::hIn,Temperature\n REAL(dp),INTENT(OUT)::K\n REAL(dp),INTENT(OUT),OPTIONAL::Kliq_out,Kvap_out\n REAL(dp)::Kliq,Kvap\n CALL SingleKcomponents(hIn,Temperature,K,Kliq,Kvap)\n ! Positive physical pressure has WCRIA(hIn)=porosity and zero air-filled volume.\n ! Preserve actual pressure state and original constant liquid conductivity.\n IF(hIn>=zero)THEN\n   Kvap=zero\n   K=Kliq\n END IF\n IF(PRESENT(Kliq_out))Kliq_out=Kliq\n IF(PRESENT(Kvap_out))Kvap_out=Kvap\n END SUBROUTINE RIA12SignedPressureConductivity\n\n! Component draft: derivative of unchanged original SingleKcomponents.\n! Apply only to the explicitly selected active RIA constitutive domain.\n! No derivative of the temperature is included: the head Jacobian holds the\n! actual node temperature fixed, as the original conductivity call does.\n FUNCTION RIA12ActiveDerivative(hIn,Temperature) RESULT(dKdh)\n USE DoublePrec, ONLY: dp\n USE Numbers, ONLY: zero,one,two,three,ten,hundred\n USE SHPvariables, ONLY: iLayer,mu,UHCChj,UHCCExpo,hdTarget,UHCCpars, &\n                        SWRCpars,SWRCbeta,SWRCGhae,SWRChj,SWRCExpo\n USE KVapor, ONLY: VaporCond,KvapV,M_H2O,g,R\n IMPLICIT NONE\n REAL(dp),INTENT(IN)::hIn,Temperature\n REAL(dp)::dKdh,h,k,kliq,kvap,alpha,n,gamma,tau,x,vg,ag,f,dlogg,dlogk\n REAL(dp)::wc,dwcdh,help,dh_dhin\n h=-ABS(hIn)\n ! This original routine owns all branch order, temperature cache updates,\n ! individual conductivity floors, and the unchanged liquid/vapor values.\n CALL RIA12SignedPressureConductivity(hIn,Temperature,k,kliq,kvap)\n dKdh=zero\n IF(hIn<=UHCCpars(iLayer,1).AND.h>=-ABS(hdTarget(iLayer)).AND. &\n    h<-ABS(UHCCpars(iLayer,1)).AND.kliq/=zero)THEN\n   IF(h<-ABS(UHCChj(iLayer)))THEN\n     dKdh=kliq*mu/h\n   ELSE\n     alpha=UHCCpars(iLayer,2)\n     n=UHCCpars(iLayer,3)\n     gamma=UHCCpars(iLayer,5)\n     tau=UHCCpars(iLayer,6)\n     x=ABS(alpha*h)**n\n     vg=vGfactor(h,alpha,n)\n     dlogg=(one-n)*x/(h*(one+x))\n     dlogk=tau*dlogg\n     IF(gamma/=zero)THEN\n       ag=ABS(alpha*h)**UHCCExpo(iLayer)*vg\n       f=one-ag\n       dlogk=dlogk-gamma*ag*(UHCCExpo(iLayer)/h+dlogg)/f\n     END IF\n     dKdh=kliq*dlogk\n   END IF\n END IF\n IF(VaporCond.AND.kvap/=zero.AND.h<-ABS(SWRCpars(iLayer,2)))THEN\n   wc=WCRIA(h)\n   dwcdh=zero\n   ! Differentiate WCRIA itself. RIAderivative contains SpecificStorage,\n   ! which is absent from the original vapor conductivity's water content.\n   IF(h<=SWRCpars(iLayer,2).AND.ABS(h)<ABS(hdTarget(iLayer)))THEN\n     IF(ABS(h)>=ABS(SWRChj(iLayer)))THEN\n       dwcdh=SWRCpars(iLayer,1)*SWRCbeta(iLayer)/ABS(h)\n     ELSE\n       help=ABS(SWRCpars(iLayer,4)*h)\n       dwcdh=SWRCpars(iLayer,1)*SWRCpars(iLayer,4)* &\n         help**SWRCExpo(iLayer)*SWRCExpo(iLayer)/SWRCGhae(iLayer)\n       dwcdh=dwcdh*(help**SWRCpars(iLayer,5)+one)** &\n         (one/SWRCpars(iLayer,5)-two)\n     END IF\n   END IF\n   dh_dhin=one\n   IF(hIn>zero)dh_dhin=-one\n   dKdh=dKdh+dh_dhin*kvap*(M_H2O*g/(hundred*R*KvapV%T)- &\n     (ten/three)*dwcdh/(SWRCpars(iLayer,1)-wc))\n END IF\n END FUNCTION RIA12ActiveDerivative\n\n"
+            }
+          ],
+          "variants": [
+            {
+              "ending": "LF",
+              "original_sha256": "454b3949827917ce0ca32ce044e6368faffbf6c4c14266f1f969c2e3b038a01a",
+              "corrected_sha256": "afa7d32b1962caa4cbfb53edc0245238429900834ae89a4057226f7cf6ffad5f"
+            },
+            {
+              "ending": "CRLF",
+              "original_sha256": "a8695bbcb45ae4967686ae4dfbb7e365e91658a190165e86487ee9e5f1ffa9b3",
+              "corrected_sha256": "4d267eb61e6ddbae7a43f2d225fff53bd8bc4b5fd29a519740188bdc03c7cca8"
+            }
+          ]
+        },
+        "MOD_MvG_functions.f90": {
+          "ordered_literal_edits": [
+            {
+              "before": "   use MOD_RIA,      only: WCRIA, SingleKcomponents, RIAderivative\n",
+              "after": "   use MOD_RIA,      only: WCRIA, SingleKcomponents, RIAderivative, RIA12ActiveDerivative, RIA12SignedPressureConductivity\n"
+            },
+            {
+              "before": "      real(8) function dhconduc (node,head,theta,dimocap,rfcp)\n! ----------------------------------------------------------------------\n!     Update             : 20090630\n!     Date               : 2005\n!     Purpose            : calculate derivative of hydraulic conductivity (as a     \n!                          function of THETA)\n!     Subroutines called : TTutil\n!     Functions called   : - \n!     File usage         : -\n! ----------------------------------------------------------------------\n      use MOD_grid,      only: layer\n      use MOD_swap_base, only: swfrost\n      implicit none\n\n! --- global \n      integer, intent(in)  :: node\n      real(8), intent(in)  :: dimocap,theta,head,rfcp\n\n! --- local\n      integer              :: imod\n      real(8)              :: term0,term1,term2,term3,term4,relsat,dummy,lochead\n      character(len=200)   :: message\n! ----------------------------------------------------------------------\n      if (swsophy == 0) then\n         imod = iHWCKmodel(layer(node))\n         if (imod == 2) then\n            dhconduc = alfamg(node)*ksatfit(node)*dexp(alfamg(node)*head)\n\n         else  ! use default MvG\n\n! --- For modified VanGenuchten model:\n            relsat = (theta-wcr(node))/wcsMINwcr(node)\n            if (cofgen(10,node) > 0.0d0 .AND.  relsat > cofgen(11,node)) then\n               message = 'Linear interpolation option for examined ksat not yet implemented for implicit hydraulic conductivity (swKimpl=1) in iteration scheme'\n               call swap_error ('dhconduc', message)\n            end if\n\n            if (relsat < 0.001d0) then\n               dhconduc = 0.0d0\n            else if (head >= 0.0d0 .OR. relsat > s_enpr(node)) then\n               dhconduc = 1.0d-12\n            else\n! checked with Mathematica; note that Senpr = (wcs-wcr)/(thetam-wcr), consistent with K(S) in hconduc\n! Mathematica result differentily expressed, but equal to expression given here\n! TO DO: some constants could be computed only once and stored for later use (s_enpr [per layer]; term4^2 [per layer])\n               if (head > h_power(node) .OR. .NOT.fl_use_kh_power) then\n                  dhconduc = dimocap / wcsMINwcr(node)\n                  term0    = (s_enpr(node)*relsat)**oneOVERm(node)\n                  term1    = 1.0d0 - term0\n                  term2    = lambdaPLUS2(node)*term0 - lambda(node)\n                  term3    = term1**mMIN1(node)\n                  term4    = 1.d0 - (1.d0 - s_enpr(node)**oneOVERm(node))**m(node)\n                  dhconduc = dhconduc * ksatfit(node) * relsat**lambdaMIN1(node)\n                  dhconduc = dhconduc * (1.0d0 - term1**m(node))\n                  dhconduc = dhconduc * (lambda(node) + term2 * term3)\n                  dhconduc = dhconduc / (term4**2)\n               else\n                  dhconduc = k_power(node) * (dabs(h_power(node))/dabs(head))**n2mlambda(node) * n2mlambda(node) / dabs(head)\n               end if\n            end if\n         end if\n\n!     Use tabulated function. \"dhconduc\" is calclated as a function of \"head\"\n      else if (swsophy == 1) then\n         if (theta >= sptab(2,node,numtab(node))-1.0d-9) then\n            dhconduc = 1.0d+08\n         else\n           lochead = head\n            call EvalTabulatedFunction(0,numtab(node),1,3,5,node,sptab,ientrytab,lochead,dummy,dhconduc,4)\n         end if\n      end if\n\n! --- in case of frost conditions\n      if (swfrost == 1) then\n         dhconduc = dhconduc * rfcp\n      end if  \n\n      return\n      end function dhconduc\n",
+              "after": "      real(8) function dhconduc (node,head,theta,dimocap,rfcp)\n! ----------------------------------------------------------------------\n!     Update             : 20090630\n!     Date               : 2005\n!     Purpose            : calculate derivative of hydraulic conductivity (as a     \n!                          function of THETA)\n!     Subroutines called : TTutil\n!     Functions called   : - \n!     File usage         : -\n! ----------------------------------------------------------------------\n      use MOD_grid,      only: layer\n      use MOD_swap_base, only: swfrost\n      use MOD_SoilTemperature, only: tsoil\n      implicit none\n\n! --- global \n      integer, intent(in)  :: node\n      real(8), intent(in)  :: dimocap,theta,head,rfcp\n\n! --- local\n      integer              :: imod\n      real(8)              :: term0,term1,term2,term3,term4,relsat,dummy,lochead\n      character(len=200)   :: message\n! ----------------------------------------------------------------------\n      if (swsophy == 0) then\n         imod = iHWCKmodel(layer(node))\n         if (imod == 2) then\n            dhconduc = alfamg(node)*ksatfit(node)*dexp(alfamg(node)*head)\n\n         else if (imod == 12) then\n            iLayer = layer(node)\n            dhconduc = dble(RIA12ActiveDerivative(real(head,dp),real(tsoil(node),dp)))\n\n         else  ! use default MvG\n\n! --- For modified VanGenuchten model:\n            relsat = (theta-wcr(node))/wcsMINwcr(node)\n            if (cofgen(10,node) > 0.0d0 .AND.  relsat > cofgen(11,node)) then\n               message = 'Linear interpolation option for examined ksat not yet implemented for implicit hydraulic conductivity (swKimpl=1) in iteration scheme'\n               call swap_error ('dhconduc', message)\n            end if\n\n            if (relsat < 0.001d0) then\n               dhconduc = 0.0d0\n            else if (head >= 0.0d0 .OR. relsat > s_enpr(node)) then\n               dhconduc = 1.0d-12\n            else\n! checked with Mathematica; note that Senpr = (wcs-wcr)/(thetam-wcr), consistent with K(S) in hconduc\n! Mathematica result differentily expressed, but equal to expression given here\n! TO DO: some constants could be computed only once and stored for later use (s_enpr [per layer]; term4^2 [per layer])\n               if (head > h_power(node) .OR. .NOT.fl_use_kh_power) then\n                  dhconduc = dimocap / wcsMINwcr(node)\n                  term0    = (s_enpr(node)*relsat)**oneOVERm(node)\n                  term1    = 1.0d0 - term0\n                  term2    = lambdaPLUS2(node)*term0 - lambda(node)\n                  term3    = term1**mMIN1(node)\n                  term4    = 1.d0 - (1.d0 - s_enpr(node)**oneOVERm(node))**m(node)\n                  dhconduc = dhconduc * ksatfit(node) * relsat**lambdaMIN1(node)\n                  dhconduc = dhconduc * (1.0d0 - term1**m(node))\n                  dhconduc = dhconduc * (lambda(node) + term2 * term3)\n                  dhconduc = dhconduc / (term4**2)\n               else\n                  dhconduc = k_power(node) * (dabs(h_power(node))/dabs(head))**n2mlambda(node) * n2mlambda(node) / dabs(head)\n               end if\n            end if\n         end if\n\n!     Use tabulated function. \"dhconduc\" is calclated as a function of \"head\"\n      else if (swsophy == 1) then\n         if (theta >= sptab(2,node,numtab(node))-1.0d-9) then\n            dhconduc = 1.0d+08\n         else\n           lochead = head\n            call EvalTabulatedFunction(0,numtab(node),1,3,5,node,sptab,ientrytab,lochead,dummy,dhconduc,4)\n         end if\n      end if\n\n! --- in case of frost conditions\n      if (swfrost == 1) then\n         dhconduc = dhconduc * rfcp\n      end if  \n\n      return\n      end function dhconduc\n"
+            },
+            {
+              "before": "            call SingleKcomponents(head*1.0_dp, tsoil(node)*1.0_dp, K)\n",
+              "after": "            call RIA12SignedPressureConductivity(head*1.0_dp, tsoil(node)*1.0_dp, K)\n"
+            }
+          ],
+          "variants": [
+            {
+              "ending": "LF",
+              "original_sha256": "bdff5a553bd7587e10bdb7cb802d31ee0d4923649f8adae3583426940545ae6d",
+              "corrected_sha256": "d52878bd17ad11c488a06e732d6fd8eeaf7b0796646cc0043e44fc9a9b4676fe"
+            },
+            {
+              "ending": "CRLF",
+              "original_sha256": "a27252d216da65ce20ed3a173ade5404a0f31241ac87349edadb3b3ff9d63390",
+              "corrected_sha256": "2dc93cba3c3b9a8b1743fcbeab794b2edd1c5c88f92e67ab34b03c21aefe52b8"
+            }
+          ]
+        }
+      },
+      "actual_merged_parent": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+      "parent_final_canonical_preservation_pending": false,
+      "actual_admitted_parent": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+      "parent_admission_first_retained_source": "987ac385c1091bc3df81260a6256964497290f53",
+      "reference_correction": "NOMACRO-RIA12-SIGNED-PHYSICAL-PRESSURE-VAPOR-01",
+      "original_positive_suction_API_source_retained": true,
+      "actual_input_or_model_pressure_heads_normalized": false,
+      "signed_pressure_component_consistent_original_rows_per_optimization": 6960,
+      "signed_pressure_component_reference_defect_corrections_per_optimization": 48,
+      "signed_pressure_component_maximum_relative_derivative_error": "4.518389081906631121734062114993366E-13",
+      "current_native_semantic_version": 2,
+      "previous_legacy_native_version_rebound": false
+    },
+    "auditor_disposition": "INDEPENDENT_RIA_CHECK_EXECUTED"
+  },
+  {
+    "path": "reference/swap-4.3.1/patches/NOMACRO-SUBSURFACE-SOLUTE-01/manifest.json",
+    "sha256": "11fa3e67454c01addade815e8385f8c1bb380ff50fc0228ff1cbb04e149ac731",
+    "declared_authority": {
+      "audit_id": "NOMACRO-SUBSURFACE-SOLUTE-01",
+      "status": "WINDOWS_ORIGINAL_PRODUCER_CDE_O0_O2_PAIRED_SOURCE_LEDGER_PASS",
+      "original_sha256": "2fc8592001cdcd2de95a252d8b9099416c94e4d2654c335908858a735f80e7a2",
+      "corrected_sha256": "7731a8db5712fd3d2c6631ee910d79c1801b5b762673c9427a30cfdfb5f29c0b",
+      "helper_canonical_LF_sha256": "0a5cf80aa06eecf23ad408292b710e56d616a2236acb8b26f14527f0f838fd0f",
+      "helper": "src/process/mod_subsurface_solute_source.f90",
+      "b1_promotion": false,
+      "active_macropore_qualification": false,
+      "scope": "Conserved nodal chemical irrigation source and matching original ledgers only; SWMACRO0, no physics/solver tolerance change.",
+      "original_irrigation_sha256": "65830c1e030be8030995547729d9298e6352778f132e5195af2962baa38a3bf1",
+      "corrected_irrigation_sha256": "92ca8e7ea395a66a1023b24dfe1c73cd561fc1d9e07370fdef84812a7a3508a2",
+      "evidence": "integration/f-ci/nomacro-complete01/CHEMICAL_CORRECTED_REFERENCE.json"
+    },
+    "auditor_disposition": "SOURCE_RECIPE_REVIEW_ONLY_INDEPENDENT_ORACLE_NOT_EXECUTED"
+  },
+  {
+    "path": "reference/swap-4.3.1/patches/NOMACRO-TSPACK-OPTIONAL-COSH-01/manifest.json",
+    "sha256": "d5c91b1c3a87f27a11324e12405785d7a11fad6a93ed96d0f595b1d07ba76ecb",
+    "declared_authority": {
+      "audit_id": "NOMACRO-TSPACK-OPTIONAL-COSH-01",
+      "status": "PROPOSED_NOT_QUALIFIED_NOT_B1_ADMISSION",
+      "original_sha256": "bd7c58107c866580b0a30fd4ff2fa9aa022ab9aa970e87ce6886ba99e44a94b9",
+      "corrected_sha256": "d1d112e3b423659e3feef957fb84be72fda26f6abaa6692af53a0e6ba8ed6f02",
+      "scope": "Original SNHCSH optional-output independence; complete modified cosh value for small X whether COSHMM is present, and no write to absent SINHM for negative large X.",
+      "original_sig2_observation": "128 original inner iterations on unchanged topsoil_sand_b2 K table, finite repeated state at SIG=.189894240496395278; both output profiles identical.",
+      "physical_table_values_changed": false,
+      "interpolation_policy_changed": false,
+      "nonlinear_tolerances_changed": false,
+      "original_B0_modified": false,
+      "ordered_literal_edits": [
+        {
+          "before": "        COSHM = XSD2\r\n        if (present(COSHMM)) COSHM = COSHM + COSHMM",
+          "after": "        COSHM = XSD2 + XSD2*F*(F+2.D0)"
+        },
+        {
+          "before": "        IF (X < 0.D0) SINHM = -SINHM",
+          "after": "        IF (X < 0.D0 .AND. present(SINHM)) SINHM = -SINHM"
+        }
+      ],
+      "acceptance": [
+        "Every original source byte outside two literal edits unchanged.",
+        "Original full four-output calls remain bit exact on a symmetric signed argument grid.",
+        "Optional 2/3-output calls match full calls bit exactly after correction.",
+        "Independent Decimal100-digit modified hyperbolic functions establish numerical accuracy.",
+        "Original negative-x absent-SINHM failure is retained separately.",
+        "Original topsoil and subsoil default TSPACK preprocessing terminate with finite coefficients in O0/O2; retain prior censors and exact input hashes."
+      ],
+      "full_model_periods_selected": 0,
+      "original_lf_sha256": "c52278b36eb0aad701171bf9608bb5e318384695eaa79862671770759182d807",
+      "corrected_lf_sha256": "040e4b955e8dccc2bc4cdcbecd8a243663b389d9bac155ee51f59be12fd36c8b",
+      "source_encodings": "Two explicitly hashed pure CRLF/LF sources; preserve actual input encoding and every byte outside literal edits. Mixed or foreign sources refused."
+    },
+    "auditor_disposition": "SOURCE_RECIPE_REVIEW_ONLY_INDEPENDENT_ORACLE_NOT_EXECUTED"
+  },
+  {
+    "path": "reference/swap-4.3.1/patches/NOMACRO-TSPACK-WORKSPACE-01/manifest.json",
+    "sha256": "ba2905f32b20509058126fb88fbbd9f817b39b3d7e59f26847dc6a7cc001e8d6",
+    "declared_authority": {
+      "audit_id": "NOMACRO-TSPACK-WORKSPACE-01",
+      "status": "PROPOSED_NOT_QUALIFIED_NOT_B1_ADMISSION",
+      "ordered_predecessor": "NOMACRO-TSPACK-OPTIONAL-COSH-01",
+      "original_sha256": "d1d112e3b423659e3feef957fb84be72fda26f6abaa6692af53a0e6ba8ed6f02",
+      "corrected_sha256": "b64ffcb0dc17dba5ecc889090e3e7d63194c4112ade9175395d1037b8608a242",
+      "scope": "TSPBI stores prior derivatives in WK(1:N-1); current YPC2/P calls overwrite those same slots. Restore disjoint solver scratch WK(N), as already documented by the original commented calls. Correct YPC2 dummy extent to actual accesses1:N-1 so documented minimum LWK=2*(N-1) remains valid.",
+      "original_tolerances_changed": false,
+      "physical_parameters_changed": false,
+      "interpolation_policy_changed": false,
+      "ordered_literal_edits": [
+        {
+          "before": "          CALL YPC2 (NN,X,Y,SIGMA,IENDC,IENDC,YP1,YPN,                  &\r\n                     WK,YP,IERR)",
+          "after": "          CALL YPC2 (NN,X,Y,SIGMA,IENDC,IENDC,YP1,YPN,                  &\r\n                     WK(NN),YP,IERR)"
+        },
+        {
+          "before": "          CALL YPC2P (NN,X,Y,SIGMA,WK,YP,IERR)",
+          "after": "          CALL YPC2P (NN,X,Y,SIGMA,WK(NN),YP,IERR)"
+        },
+        {
+          "before": "      real(8), intent(inout)  :: WK(N)",
+          "after": "      real(8), intent(inout)  :: WK(N-1)"
+        }
+      ],
+      "acceptance": [
+        "Complete source inverse for three literal edits.",
+        "Unchanged SNHCSH mathematical API inherited bit exactly.",
+        "Original default topsoil and subsoil preprocessing completes with independently inspected convergence output and exact inputs.",
+        "Minimum legal workspace exercised under strict bounds.",
+        "No PCHIP substitution or branch-specific output fudge."
+      ],
+      "original_lf_sha256": "040e4b955e8dccc2bc4cdcbecd8a243663b389d9bac155ee51f59be12fd36c8b",
+      "corrected_lf_sha256": "ea8ba4a66a1fa7a590c83f9cacb604af5ccae723844cd634f18795505973900b",
+      "source_encodings": "Two explicitly hashed pure CRLF/LF sources; preserve actual input encoding and every byte outside literal edits. Mixed or foreign sources refused."
+    },
+    "auditor_disposition": "SOURCE_RECIPE_REVIEW_ONLY_INDEPENDENT_ORACLE_NOT_EXECUTED"
+  },
+  {
+    "path": "reference/swap-4.3.1/patches/NOMACRO-VECTOR-OUTPUT-01/manifest.json",
+    "sha256": "baee874016b0d9227cd422111ce0427251b7368d8eb1330d68d4ba5b0ebcb741",
+    "declared_authority": {
+      "audit_id": "NOMACRO-VECTOR-OUTPUT-01",
+      "status": "BOUNDED_ORIGINAL_GNU_VECTOR_CATALOG_AND_SERIALIZATION_COMPONENT_QUALIFIED_NOT_CANONICALLY_ACTIVE",
+      "original_canonical_sha256": "a1b1b261ec05153d2075099c04cc6bb656f657344d4c1ceb5c9e43d0fd225355",
+      "scope": "Actual original GNU-built vars_v names/units are NUL at startup despite DATA declarations. Explicitly assign all58 catalog records and five attributes mechanically extracted from the SHA-pinned original DATA table before csv_out initialization. No vector values, physical equations, numerical guards or native state changed.",
+      "SWAP5_activation": false,
+      "scientific_equivalence": "NOT_QUALIFIED",
+      "qualification": "ORIGINAL_VECTOR_CATALOG_O0_O2_EXACT_TABLE_SCALAR_PRESERVATION_AND_VECTOR_SERIALIZATION_PASS_NOT_ACTIVE",
+      "corrected_canonical_sha256": "c958b0fb873180e9b32060b7223f87f1aeb55526e455a08beed3124036731ff8",
+      "evidence": "integration/f-ci/nomacro-complete01/ORIGINAL_VECTOR_OUTPUT_COMPONENT.json"
+    },
+    "auditor_disposition": "SOURCE_RECIPE_REVIEW_ONLY_INDEPENDENT_ORACLE_NOT_EXECUTED"
+  },
+  {
+    "path": "reference/swap-4.3.1/patches/TIME-EVENT-CLOSURE-01/manifest.json",
+    "sha256": "f7a8a8acbcf7b18735267bd417726fcfae693c3c43504b207bb5fda2238d4162",
+    "declared_authority": {
+      "audit_id": "TIME-EVENT-CLOSURE-01",
+      "status": "BOUNDED_NATIVE_COMPONENT_QUALIFIED_MODEL_REPLAY_PENDING",
+      "original_sha256": "6d2a62db0ff1e3ea00693f7b39bdb36e1811ba79011f15feef5a656ddf3181b8",
+      "corrected_sha256": "7419088428e538da100a2c30c4b32f90fc2799d34f3336f4139cb55fb0f84f57",
+      "base": "immutable original timecontrol.f90, no prior patch to this file",
+      "scope": "case3 next-proposal event clipping matches case1/2; original dtCrit1e-8 unchanged",
+      "b1_promotion": false
+    },
+    "auditor_disposition": "SOURCE_RECIPE_REVIEW_ONLY_INDEPENDENT_ORACLE_NOT_EXECUTED"
+  }
+]
