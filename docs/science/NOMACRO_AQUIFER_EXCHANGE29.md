@@ -186,3 +186,13 @@ were not downloadable and are not claimed as archived evidence. Repair exactly
 the controller pathname and three upload root strings. Seven referenced Python
 entrypoints and the capture/upload roots are independently checked before the
 repaired source-selected execution. No physical/numerical criterion changes.
+
+
+Select the remaining V2 Windows optimization/role contexts: O2soil-transfer,
+O0box-release, O2box-release. Each first qualifies a genuine new5-day build,
+original-reader native controls and public transactions, then continues the
+existing native day5 through1096 (1091new days), retaining all seven cold windows
+and independent complete daily/cumulative chemical ledgers. Reuse unchanged
+original RIA/TTUTIL readers without compilation. Expected1200seconds for these
+three contexts; original per-context900second primary cap remains. A context
+failure retains its role and does not qualify another context.
