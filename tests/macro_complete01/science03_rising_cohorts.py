@@ -44,8 +44,8 @@ class Model:
         def phi(a,b):return _sorption_integral(a,b,p,c.initial_sorptivity,theta)
         if self.darcy==0:return phi(u0,u1)
         head=(theta-p.theta_s)/self.retention_slope
-        offset=level-cohort_end_level-head
-        if offset<0:raise ValueError('Unsupported Darcy contact head')
+        offset=level-cohort_end_level-c.speed*(end-c.end)-head
+        if offset+c.speed*u0*u0<0:raise ValueError('Unsupported Darcy contact head')
         def darcy(a,b):
             return self.darcy*(offset*(b*b-a*a)+c.speed*(b**4-a**4)/2)
         def difference(u):
