@@ -1,5 +1,7 @@
 {
-  "status": "DERIVED_CONTACT_HISTORY_CANDIDATE_REQUIRES_IMPLEMENTATION_AND_QUALIFICATION",
+  "status": "IMPLEMENTED_AND_QUALIFIED_SELECTED_UNIFORM_RECEDING_CONTACT_BRANCH",
+  "implementation": "tests/macro_complete01/science03_common_contact.py",
+  "qualification": "SCIENCE03_COMMON_CONTACT_FOLLOWUP.json",
   "baseline": "52e48973134a1c3551c4dabdf33b4d79bec016bf",
   "dependency": "SCIENCE03_REFERENCE_BASIS_CONTRACT.json and native qualification",
   "problem": "A matrix cell has one native mean theta. A separately evolving virtual reference for each material wall patch cannot automatically be compared with this mean theta: a local strip-volume reference and a common matrix mean have different meanings. Normalizing the wall factor alone does not resolve partial-contact feedback. Previous material-wall prototypes remain selected research controls, not admission authority for this mean-field closure.",
@@ -10,6 +12,7 @@
     "pure_absorption_invariant": "With no other matrix source and sorption winning everywhere, theta-T is constant. Thus thetaS+T-T_birth,j-theta=thetaS-theta_birth,j, Sact_j=S0_j, and actual exchange is precisely the sum of original Philip kernels on the active wall. This invariant holds with changing active extent and geometry. It is the independent discriminator for the new mean-field compensation closure.",
     "limits": "For one fully wet uniform cohort, the law reduces to the qualified normalized single-reference law. For partially wet extent z, the common theoretical increment includes z; replacing it by a per-strip full-wall reference would fail the mean-theta invariant. No claim is made that instantaneous intramatrix mixing is a spatially resolved 2D diffusion law."
   },
+  "newborn_causality_constraint": "For future within-step births, S0_j must use theta at that birth, and T_birth,j must use the same causal cell counter. Independent linear interpolation of theta and nonlinear T can violate the pure-Philip invariant even if endpoint water balances pass. A candidate may interpolate the compensation defect theta-T, but the resulting newborn S0/T path is a causal nonlinear Volterra problem and needs its own derivation/qualification. Do not silently use the candidate endpoint theta for all birth times.",
   "next_receding_branch": {
     "scope": "One original layer1 cell initially fully wet, one uniform age cohort, no inflow, nonincreasing wet height. Use actual native Parlange smax/alpha. Fixed matrix fraction .95, original normal-shrink predicted capacity, water-held-open actual capacity C=max(Cpred,W), wet height z=W/C. Initially all surviving wall strips share birth/S0/T_birth; recession requires no new cohort and admits constant-size physical memory.",
     "actual_constitutive_inputs": "Measured layer1 Parlange smax2.129973435840454 and alpha0.7873493975544719, factor0.33. Original Darcy SorpFac uses this measured alpha, not a hardcoded square root. Original SOILWATER multiplies intrinsic native K by fixed FrArMtrx for the no-frost branch. Preserve these bases explicitly; the original ShapeFac1.5 gives geometric Darcy factor8*1.5/10^2 for the selected diameter10. Original Andelst surface static fraction is0.04; the .05 one-cell control remains a declared independent geometry, not an actual profile checkpoint.",
