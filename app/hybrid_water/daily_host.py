@@ -840,7 +840,8 @@ end module plant_interface""")
             if lower_boundary==1:
                 reaction=output/'mod_prescribed_groundwater_reaction.f90'
                 reaction.write_bytes((ROOT/'src/process/mod_prescribed_groundwater_reaction.f90').read_bytes())
-                subprocess.run([*common,'-c',str(reaction)],cwd=output,check=True)
+                if not source_only:
+                    subprocess.run([*common,'-c',str(reaction)],cwd=output,check=True)
             budget_source=output/'hybrid_step_budget.f90'
             budget_source.write_text(render_budget((APP/'hybrid_step_budget.f90').read_text(encoding='cp1252'),lower_boundary),encoding='cp1252')
             path=output/'headcalc.f90'
@@ -858,7 +859,8 @@ end module plant_interface""")
                 source=(path if path.exists() else donor_build/'swap-selected/timecontrol.f90').read_text(encoding='cp1252')
                 path.write_text(render_timecontrol(source),encoding='cp1252')
                 if 'timecontrol' not in patched:patched.append('timecontrol')
-        subprocess.run([*common, "-c", str(budget_source)], cwd=output, check=True)
+        if not source_only:
+            subprocess.run([*common, "-c", str(budget_source)], cwd=output, check=True)
     from surface_schedule import enabled as surface_schedule_enabled
     scheduled_pond=surface_schedule_enabled(project)
     if scheduled_pond:
