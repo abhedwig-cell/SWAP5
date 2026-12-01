@@ -21,7 +21,9 @@ def payload(path):
 def main():
     p=argparse.ArgumentParser()
     for key in ['reference-work','input','build-root','output']:p.add_argument('--'+key,type=Path,required=True)
-    p.add_argument('--optimization',choices=['O0','O2'],required=True);a=p.parse_args()
+    p.add_argument('--optimization',choices=['O0','O2'],required=True)
+    p.add_argument('--days',type=int,default=32);a=p.parse_args()
+    if not 32<=a.days<=400:p.error('Selected root-reference period must be32..400days')
     os.environ.update(PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',OMP_NUM_THREADS='1')
     head=subprocess.check_output(['git','-c','gc.auto=0','-c','maintenance.auto=false','rev-parse','HEAD'],cwd=R).decode().strip()
     a.output.mkdir();report=dict(source=head,optimization=a.optimization,status='RUNNING',events=[],canonical_admission=False)
@@ -41,13 +43,13 @@ def main():
         project=load(a.input,time_step_policy='configured-dtmax-daily-v1',root_mass_reference=POLICY)
         meta,case=validate_bundle(bundle,a.reference_work,project)
         assert meta['identity']['root_mass_reference']['policy']==POLICY
-        call('primary32',base+['--build-bundle',bundle,'--days','32','--checkpoint-at','30','--output',a.output/'primary'])
+        call('primary',base+['--build-bundle',bundle,'--days',str(a.days),'--checkpoint-at','30','--output',a.output/'primary'])
         origin=a.output/'primary/accepted-column-1-day-30.zip';original_hash=SHA(origin.read_bytes())
         assert payload(origin)['macro.bin'][:8]==MAGIC
         call('cold31to32',base+['--build-bundle',bundle,'--days','32','--restart-day','30','--restart',origin,'--checkpoint-at','32','--output',a.output/'cold'])
         rows=[json.loads(l) for l in (a.output/'primary/daily.jsonl').read_text().splitlines()]
         cold=[json.loads(l) for l in (a.output/'cold/daily.jsonl').read_text().splitlines()]
-        assert len(rows)==32 and len(cold)==2
+        assert len(rows)==a.days and len(cold)==2
         assert all(dict(c,revision=c['revision']+30)==w for c,w in zip(cold,rows[30:]))
         column=CoupledDailyColumn(bundle,a.reference_work,a.output/'external',project,'root-corrected-'+a.optimization,origin=origin,day=30,adopt_native=True)
         trial=column.prepare();assert physical(trial.budget)==physical(rows[30]);native1=payload(column._candidate[3])
@@ -86,7 +88,7 @@ def main():
                 else:raise AssertionError('Unknown reference accepted')
         report.update(status='ACTUAL_CORRECTED_ROOT_CLI_COLD_NATIVE_DISCARD_REPLAY_ACCEPT_RECOVERY_AND_FOREIGN_NATIVE_PASS',
             actual_BUILD_sha256=SHA((bundle/'BUILD.json').read_bytes()),actual_origin_sha256=original_hash,
-            actual_accepted31_sha256=SHA(accepted.read_bytes()),primary_days=32,exact_cold_days=2,
+            actual_accepted31_sha256=SHA(accepted.read_bytes()),primary_days=a.days,exact_cold_days=2,
             public_trial_days=3,complete_native_replay_accept_and_recovered_endpoints=True,
             old_literal_codec_refused_by_real_consumer=True,whole_science='NOT_QUALIFIED')
     except Exception as exc:report.update(status='FAILED_NOT_QUALIFIED',error=repr(exc));raise
