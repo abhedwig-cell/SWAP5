@@ -33,3 +33,5 @@ def head_parent(source,project):
               b'         end if')
     if source.count(anchor+addition)!=1:raise ValueError('Foreign RIA event terminal water guard')
     return source.replace(anchor+addition,anchor,1)
+
+# NEVER MERGE actual source identity negative
