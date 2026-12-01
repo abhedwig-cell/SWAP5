@@ -1,0 +1,1756 @@
+{
+  "scope": "Original unchanged SATFLOW/ABSORPTION bodies, or one explicitly changed Darcy head selector; declared smooth manufactured theta(h), constantK=.25 and geometry. Not full original WATCON, current Andelst soil evaluation, accepted macro state or a production patch.",
+  "O0_O2_rows_exact": true,
+  "observations": [
+    {
+      "operator": "ORIGINAL",
+      "case": "ORIGINAL_INPUT",
+      "jumps": [
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "minus": 0.005320816705520778,
+          "plus": 0.00020232233153405415,
+          "jump": -0.005118494373986724
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "minus": 0.005320499189650685,
+          "plus": 0.00020233234724314366,
+          "jump": -0.005118166842407542
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "minus": 0.005320496014477971,
+          "plus": 0.00020233244739773065,
+          "jump": -0.005118163567080241
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "minus": 0.005320495982726243,
+          "plus": 0.00020233244839927604,
+          "jump": -0.005118163534326967
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "minus": 0.005320495982408724,
+          "plus": 0.00020233244840929193,
+          "jump": -0.005118163533999433
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "minus": 2.023324483055199e-06,
+          "plus": 0.0019996,
+          "jump": 0.0019975766755169445
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "minus": 0.0,
+          "plus": 0.0019999960000000004,
+          "jump": 0.0019999960000000004
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "minus": 0.0,
+          "plus": 0.0019999999599999998,
+          "jump": 0.0019999999599999998
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "minus": 0.0,
+          "plus": 0.0019999999996,
+          "jump": 0.0019999999996
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "minus": 0.0,
+          "plus": 0.001999999999996,
+          "jump": 0.001999999999996
+        }
+      ]
+    },
+    {
+      "operator": "ORIGINAL",
+      "case": "COUNTERFACTUAL_HE0",
+      "jumps": [
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "minus": 0.005320816705520778,
+          "plus": 0.005320175256458993,
+          "jump": -6.414490617851626e-07
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "minus": 0.005320499189650685,
+          "plus": 0.0053204927751600685,
+          "jump": -6.414490616619972e-09
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "minus": 0.005320496014477971,
+          "plus": 0.0053204959503330655,
+          "jump": -6.414490553302565e-11
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "minus": 0.005320495982726243,
+          "plus": 0.005320495982084795,
+          "jump": -6.41447832350206e-13
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "minus": 0.005320495982408724,
+          "plus": 0.005320495982402311,
+          "jump": -6.413272690686256e-15
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "minus": 0.0019981345335946775,
+          "plus": 0.0019996,
+          "jump": 1.465466405322323e-06
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "minus": 0.00199977749820679,
+          "plus": 0.0019999960000000004,
+          "jump": 2.18501793210462e-07
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "minus": 0.0019999773898645833,
+          "plus": 0.0019999999599999998,
+          "jump": 2.2570135416438014e-08
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "minus": 0.0,
+          "plus": 0.0019999999996,
+          "jump": 0.0019999999996
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "minus": 0.0,
+          "plus": 0.001999999999996,
+          "jump": 0.001999999999996
+        }
+      ]
+    },
+    {
+      "operator": "EXPERIMENTAL_GATE_ZERO",
+      "case": "ORIGINAL_INPUT",
+      "jumps": [
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "minus": 0.005320816705520778,
+          "plus": 0.005320175256458993,
+          "jump": -6.414490617851626e-07
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "minus": 0.005320499189650685,
+          "plus": 0.0053204927751600685,
+          "jump": -6.414490616619972e-09
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "minus": 0.005320496014477971,
+          "plus": 0.0053204959503330655,
+          "jump": -6.414490553302565e-11
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "minus": 0.005320495982726243,
+          "plus": 0.005320495982084795,
+          "jump": -6.41447832350206e-13
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "minus": 0.005320495982408724,
+          "plus": 0.005320495982402311,
+          "jump": -6.413272690686256e-15
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "minus": 0.0019981345335946775,
+          "plus": 0.0019996,
+          "jump": 1.465466405322323e-06
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "minus": 0.00199977749820679,
+          "plus": 0.0019999960000000004,
+          "jump": 2.18501793210462e-07
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "minus": 0.0019999773898645833,
+          "plus": 0.0019999999599999998,
+          "jump": 2.2570135416438014e-08
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "minus": 0.0019999977354116503,
+          "plus": 0.0019999999996,
+          "jump": 2.2641883498306092e-09
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "minus": 0.0019999997735931966,
+          "plus": 0.001999999999996,
+          "jump": 2.2640280362279386e-10
+        }
+      ]
+    },
+    {
+      "operator": "EXPERIMENTAL_GATE_ZERO",
+      "case": "COUNTERFACTUAL_UNIT_FACTOR",
+      "jumps": [
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "minus": 0.006000400004,
+          "plus": 0.005999600004000001,
+          "jump": -7.999999999995858e-07
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "minus": 0.006000004004000001,
+          "plus": 0.005999996004000001,
+          "jump": -7.9999999992586e-09
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "minus": 0.006000000044,
+          "plus": 0.005999999964000001,
+          "jump": -7.999999881297404e-11
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "minus": 0.0060000000044000005,
+          "plus": 0.006000000003600001,
+          "jump": -7.999998233310102e-13
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "minus": 0.006000000004004,
+          "plus": 0.006000000003996002,
+          "jump": -7.998809947729058e-15
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "minus": 0.0020004000000000003,
+          "plus": 0.0019996,
+          "jump": -8.000000000004531e-07
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "minus": 0.002000004,
+          "plus": 0.0019999960000000004,
+          "jump": -7.999999999692281e-09
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "minus": 0.0020000000400000003,
+          "plus": 0.0019999999599999998,
+          "jump": -8.000000054769751e-11
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "minus": 0.0020000000004000004,
+          "plus": 0.0019999999996,
+          "jump": -8.000002570118792e-13
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "minus": 0.002000000000004,
+          "plus": 0.001999999999996,
+          "jump": -7.999677309467046e-15
+        }
+      ]
+    }
+  ],
+  "raw_controls": [
+    {
+      "operator": "ORIGINAL",
+      "case": "ORIGINAL_INPUT",
+      "optimization": "O0",
+      "flags": [
+        "-O0",
+        "-finit-local-zero",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-g"
+      ],
+      "seconds": 0.1539998003281653,
+      "executable_sha256": "b8f55a815a7479b299f7b8e17eb462f782eb4a4e4e4b5535a4673c1de7c0bb43",
+      "source_sha256": "739cba5eb118b89e16a9fc845525ec8d331e3eff1dc7fba285782535b43be2fd",
+      "fixture_sha256": "e4ff29197f2dc8275da14cfe98ebd904001f8dbc4a4b2246f687e13bca6516ce",
+      "input_probe_sha256": "ebae77ec255d108acff668c0aeabcd713482f432b263df3770f794c8178a22df",
+      "rows": [
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "side": -1,
+          "unsaturated_amount": 0.005320816705520778,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320816705520778
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "side": 1,
+          "unsaturated_amount": 0.00020232233153405415,
+          "saturated_amount": 0.0,
+          "total_amount": 0.00020232233153405415
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "side": -1,
+          "unsaturated_amount": 0.005320499189650685,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320499189650685
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "side": 1,
+          "unsaturated_amount": 0.00020233234724314366,
+          "saturated_amount": 0.0,
+          "total_amount": 0.00020233234724314366
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "side": -1,
+          "unsaturated_amount": 0.005320496014477971,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320496014477971
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "side": 1,
+          "unsaturated_amount": 0.00020233244739773065,
+          "saturated_amount": 0.0,
+          "total_amount": 0.00020233244739773065
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "side": -1,
+          "unsaturated_amount": 0.005320495982726243,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982726243
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "side": 1,
+          "unsaturated_amount": 0.00020233244839927604,
+          "saturated_amount": 0.0,
+          "total_amount": 0.00020233244839927604
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "side": -1,
+          "unsaturated_amount": 0.005320495982408724,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982408724
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "side": 1,
+          "unsaturated_amount": 0.00020233244840929193,
+          "saturated_amount": 0.0,
+          "total_amount": 0.00020233244840929193
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "side": -1,
+          "unsaturated_amount": 2.023324483055199e-06,
+          "saturated_amount": 0.0,
+          "total_amount": 2.023324483055199e-06
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019996,
+          "total_amount": 0.0019996
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "side": -1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999960000000004,
+          "total_amount": 0.0019999960000000004
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "side": -1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999999599999998,
+          "total_amount": 0.0019999999599999998
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "side": -1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999999996,
+          "total_amount": 0.0019999999996
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "side": -1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.001999999999996,
+          "total_amount": 0.001999999999996
+        }
+      ]
+    },
+    {
+      "operator": "ORIGINAL",
+      "case": "COUNTERFACTUAL_HE0",
+      "optimization": "O0",
+      "flags": [
+        "-O0",
+        "-finit-local-zero",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-g"
+      ],
+      "seconds": 0.04176060017198324,
+      "executable_sha256": "b8f55a815a7479b299f7b8e17eb462f782eb4a4e4e4b5535a4673c1de7c0bb43",
+      "source_sha256": "739cba5eb118b89e16a9fc845525ec8d331e3eff1dc7fba285782535b43be2fd",
+      "fixture_sha256": "e4ff29197f2dc8275da14cfe98ebd904001f8dbc4a4b2246f687e13bca6516ce",
+      "input_probe_sha256": "ebae77ec255d108acff668c0aeabcd713482f432b263df3770f794c8178a22df",
+      "rows": [
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "side": -1,
+          "unsaturated_amount": 0.005320816705520778,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320816705520778
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "side": 1,
+          "unsaturated_amount": 0.005320175256458993,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320175256458993
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "side": -1,
+          "unsaturated_amount": 0.005320499189650685,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320499189650685
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "side": 1,
+          "unsaturated_amount": 0.0053204927751600685,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0053204927751600685
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "side": -1,
+          "unsaturated_amount": 0.005320496014477971,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320496014477971
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "side": 1,
+          "unsaturated_amount": 0.0053204959503330655,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0053204959503330655
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "side": -1,
+          "unsaturated_amount": 0.005320495982726243,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982726243
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "side": 1,
+          "unsaturated_amount": 0.005320495982084795,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982084795
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "side": -1,
+          "unsaturated_amount": 0.005320495982408724,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982408724
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "side": 1,
+          "unsaturated_amount": 0.005320495982402311,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982402311
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "side": -1,
+          "unsaturated_amount": 0.0019981345335946775,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0019981345335946775
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019996,
+          "total_amount": 0.0019996
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "side": -1,
+          "unsaturated_amount": 0.00199977749820679,
+          "saturated_amount": 0.0,
+          "total_amount": 0.00199977749820679
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999960000000004,
+          "total_amount": 0.0019999960000000004
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "side": -1,
+          "unsaturated_amount": 0.0019999773898645833,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0019999773898645833
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999999599999998,
+          "total_amount": 0.0019999999599999998
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "side": -1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999999996,
+          "total_amount": 0.0019999999996
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "side": -1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.001999999999996,
+          "total_amount": 0.001999999999996
+        }
+      ]
+    },
+    {
+      "operator": "EXPERIMENTAL_GATE_ZERO",
+      "case": "ORIGINAL_INPUT",
+      "optimization": "O0",
+      "flags": [
+        "-O0",
+        "-finit-local-zero",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-g"
+      ],
+      "seconds": 0.13992800004780293,
+      "executable_sha256": "d907ed4818fd11d0b3dc7d2a343e42034f7995b5077418ae074ccf6c9d7bc69a",
+      "source_sha256": "cd7f3e12d9da53d0d8b33fb3a0ff13263429e935b1d92da130fd2545cf05d8eb",
+      "fixture_sha256": "e4ff29197f2dc8275da14cfe98ebd904001f8dbc4a4b2246f687e13bca6516ce",
+      "input_probe_sha256": "ebae77ec255d108acff668c0aeabcd713482f432b263df3770f794c8178a22df",
+      "rows": [
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "side": -1,
+          "unsaturated_amount": 0.005320816705520778,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320816705520778
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "side": 1,
+          "unsaturated_amount": 0.005320175256458993,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320175256458993
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "side": -1,
+          "unsaturated_amount": 0.005320499189650685,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320499189650685
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "side": 1,
+          "unsaturated_amount": 0.0053204927751600685,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0053204927751600685
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "side": -1,
+          "unsaturated_amount": 0.005320496014477971,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320496014477971
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "side": 1,
+          "unsaturated_amount": 0.0053204959503330655,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0053204959503330655
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "side": -1,
+          "unsaturated_amount": 0.005320495982726243,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982726243
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "side": 1,
+          "unsaturated_amount": 0.005320495982084795,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982084795
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "side": -1,
+          "unsaturated_amount": 0.005320495982408724,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982408724
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "side": 1,
+          "unsaturated_amount": 0.005320495982402311,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982402311
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "side": -1,
+          "unsaturated_amount": 0.0019981345335946775,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0019981345335946775
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019996,
+          "total_amount": 0.0019996
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "side": -1,
+          "unsaturated_amount": 0.00199977749820679,
+          "saturated_amount": 0.0,
+          "total_amount": 0.00199977749820679
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999960000000004,
+          "total_amount": 0.0019999960000000004
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "side": -1,
+          "unsaturated_amount": 0.0019999773898645833,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0019999773898645833
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999999599999998,
+          "total_amount": 0.0019999999599999998
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "side": -1,
+          "unsaturated_amount": 0.0019999977354116503,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0019999977354116503
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999999996,
+          "total_amount": 0.0019999999996
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "side": -1,
+          "unsaturated_amount": 0.0019999997735931966,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0019999997735931966
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.001999999999996,
+          "total_amount": 0.001999999999996
+        }
+      ]
+    },
+    {
+      "operator": "EXPERIMENTAL_GATE_ZERO",
+      "case": "COUNTERFACTUAL_UNIT_FACTOR",
+      "optimization": "O0",
+      "flags": [
+        "-O0",
+        "-finit-local-zero",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-g"
+      ],
+      "seconds": 0.03869930002838373,
+      "executable_sha256": "d907ed4818fd11d0b3dc7d2a343e42034f7995b5077418ae074ccf6c9d7bc69a",
+      "source_sha256": "cd7f3e12d9da53d0d8b33fb3a0ff13263429e935b1d92da130fd2545cf05d8eb",
+      "fixture_sha256": "e4ff29197f2dc8275da14cfe98ebd904001f8dbc4a4b2246f687e13bca6516ce",
+      "input_probe_sha256": "ebae77ec255d108acff668c0aeabcd713482f432b263df3770f794c8178a22df",
+      "rows": [
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "side": -1,
+          "unsaturated_amount": 0.006000400004,
+          "saturated_amount": 0.0,
+          "total_amount": 0.006000400004
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "side": 1,
+          "unsaturated_amount": 0.005999600004000001,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005999600004000001
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "side": -1,
+          "unsaturated_amount": 0.006000004004000001,
+          "saturated_amount": 0.0,
+          "total_amount": 0.006000004004000001
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "side": 1,
+          "unsaturated_amount": 0.005999996004000001,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005999996004000001
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "side": -1,
+          "unsaturated_amount": 0.006000000044,
+          "saturated_amount": 0.0,
+          "total_amount": 0.006000000044
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "side": 1,
+          "unsaturated_amount": 0.005999999964000001,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005999999964000001
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "side": -1,
+          "unsaturated_amount": 0.0060000000044000005,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0060000000044000005
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "side": 1,
+          "unsaturated_amount": 0.006000000003600001,
+          "saturated_amount": 0.0,
+          "total_amount": 0.006000000003600001
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "side": -1,
+          "unsaturated_amount": 0.006000000004004,
+          "saturated_amount": 0.0,
+          "total_amount": 0.006000000004004
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "side": 1,
+          "unsaturated_amount": 0.006000000003996002,
+          "saturated_amount": 0.0,
+          "total_amount": 0.006000000003996002
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "side": -1,
+          "unsaturated_amount": 0.0020004000000000003,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0020004000000000003
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019996,
+          "total_amount": 0.0019996
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "side": -1,
+          "unsaturated_amount": 0.002000004,
+          "saturated_amount": 0.0,
+          "total_amount": 0.002000004
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999960000000004,
+          "total_amount": 0.0019999960000000004
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "side": -1,
+          "unsaturated_amount": 0.0020000000400000003,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0020000000400000003
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999999599999998,
+          "total_amount": 0.0019999999599999998
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "side": -1,
+          "unsaturated_amount": 0.0020000000004000004,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0020000000004000004
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999999996,
+          "total_amount": 0.0019999999996
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "side": -1,
+          "unsaturated_amount": 0.002000000000004,
+          "saturated_amount": 0.0,
+          "total_amount": 0.002000000000004
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.001999999999996,
+          "total_amount": 0.001999999999996
+        }
+      ]
+    },
+    {
+      "operator": "ORIGINAL",
+      "case": "ORIGINAL_INPUT",
+      "optimization": "O2",
+      "flags": [
+        "-O2",
+        "-finit-local-zero",
+        "-ffree-line-length-none"
+      ],
+      "seconds": 0.11999490018934011,
+      "executable_sha256": "0f180dec84ffc0d2246f14f101422976569a5133cf2f6813b7f62ed399d0b379",
+      "source_sha256": "739cba5eb118b89e16a9fc845525ec8d331e3eff1dc7fba285782535b43be2fd",
+      "fixture_sha256": "e4ff29197f2dc8275da14cfe98ebd904001f8dbc4a4b2246f687e13bca6516ce",
+      "input_probe_sha256": "ebae77ec255d108acff668c0aeabcd713482f432b263df3770f794c8178a22df",
+      "rows": [
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "side": -1,
+          "unsaturated_amount": 0.005320816705520778,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320816705520778
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "side": 1,
+          "unsaturated_amount": 0.00020232233153405415,
+          "saturated_amount": 0.0,
+          "total_amount": 0.00020232233153405415
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "side": -1,
+          "unsaturated_amount": 0.005320499189650685,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320499189650685
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "side": 1,
+          "unsaturated_amount": 0.00020233234724314366,
+          "saturated_amount": 0.0,
+          "total_amount": 0.00020233234724314366
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "side": -1,
+          "unsaturated_amount": 0.005320496014477971,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320496014477971
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "side": 1,
+          "unsaturated_amount": 0.00020233244739773065,
+          "saturated_amount": 0.0,
+          "total_amount": 0.00020233244739773065
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "side": -1,
+          "unsaturated_amount": 0.005320495982726243,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982726243
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "side": 1,
+          "unsaturated_amount": 0.00020233244839927604,
+          "saturated_amount": 0.0,
+          "total_amount": 0.00020233244839927604
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "side": -1,
+          "unsaturated_amount": 0.005320495982408724,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982408724
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "side": 1,
+          "unsaturated_amount": 0.00020233244840929193,
+          "saturated_amount": 0.0,
+          "total_amount": 0.00020233244840929193
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "side": -1,
+          "unsaturated_amount": 2.023324483055199e-06,
+          "saturated_amount": 0.0,
+          "total_amount": 2.023324483055199e-06
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019996,
+          "total_amount": 0.0019996
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "side": -1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999960000000004,
+          "total_amount": 0.0019999960000000004
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "side": -1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999999599999998,
+          "total_amount": 0.0019999999599999998
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "side": -1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999999996,
+          "total_amount": 0.0019999999996
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "side": -1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.001999999999996,
+          "total_amount": 0.001999999999996
+        }
+      ]
+    },
+    {
+      "operator": "ORIGINAL",
+      "case": "COUNTERFACTUAL_HE0",
+      "optimization": "O2",
+      "flags": [
+        "-O2",
+        "-finit-local-zero",
+        "-ffree-line-length-none"
+      ],
+      "seconds": 0.044283799827098846,
+      "executable_sha256": "0f180dec84ffc0d2246f14f101422976569a5133cf2f6813b7f62ed399d0b379",
+      "source_sha256": "739cba5eb118b89e16a9fc845525ec8d331e3eff1dc7fba285782535b43be2fd",
+      "fixture_sha256": "e4ff29197f2dc8275da14cfe98ebd904001f8dbc4a4b2246f687e13bca6516ce",
+      "input_probe_sha256": "ebae77ec255d108acff668c0aeabcd713482f432b263df3770f794c8178a22df",
+      "rows": [
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "side": -1,
+          "unsaturated_amount": 0.005320816705520778,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320816705520778
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "side": 1,
+          "unsaturated_amount": 0.005320175256458993,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320175256458993
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "side": -1,
+          "unsaturated_amount": 0.005320499189650685,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320499189650685
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "side": 1,
+          "unsaturated_amount": 0.0053204927751600685,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0053204927751600685
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "side": -1,
+          "unsaturated_amount": 0.005320496014477971,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320496014477971
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "side": 1,
+          "unsaturated_amount": 0.0053204959503330655,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0053204959503330655
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "side": -1,
+          "unsaturated_amount": 0.005320495982726243,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982726243
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "side": 1,
+          "unsaturated_amount": 0.005320495982084795,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982084795
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "side": -1,
+          "unsaturated_amount": 0.005320495982408724,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982408724
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "side": 1,
+          "unsaturated_amount": 0.005320495982402311,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982402311
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "side": -1,
+          "unsaturated_amount": 0.0019981345335946775,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0019981345335946775
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019996,
+          "total_amount": 0.0019996
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "side": -1,
+          "unsaturated_amount": 0.00199977749820679,
+          "saturated_amount": 0.0,
+          "total_amount": 0.00199977749820679
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999960000000004,
+          "total_amount": 0.0019999960000000004
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "side": -1,
+          "unsaturated_amount": 0.0019999773898645833,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0019999773898645833
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999999599999998,
+          "total_amount": 0.0019999999599999998
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "side": -1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999999996,
+          "total_amount": 0.0019999999996
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "side": -1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.001999999999996,
+          "total_amount": 0.001999999999996
+        }
+      ]
+    },
+    {
+      "operator": "EXPERIMENTAL_GATE_ZERO",
+      "case": "ORIGINAL_INPUT",
+      "optimization": "O2",
+      "flags": [
+        "-O2",
+        "-finit-local-zero",
+        "-ffree-line-length-none"
+      ],
+      "seconds": 0.13109409995377064,
+      "executable_sha256": "ba4ab7d9eecb0189d206c73f02b80b5195a16fcb721e1592b6ea81e4177eca4b",
+      "source_sha256": "cd7f3e12d9da53d0d8b33fb3a0ff13263429e935b1d92da130fd2545cf05d8eb",
+      "fixture_sha256": "e4ff29197f2dc8275da14cfe98ebd904001f8dbc4a4b2246f687e13bca6516ce",
+      "input_probe_sha256": "ebae77ec255d108acff668c0aeabcd713482f432b263df3770f794c8178a22df",
+      "rows": [
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "side": -1,
+          "unsaturated_amount": 0.005320816705520778,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320816705520778
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "side": 1,
+          "unsaturated_amount": 0.005320175256458993,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320175256458993
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "side": -1,
+          "unsaturated_amount": 0.005320499189650685,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320499189650685
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "side": 1,
+          "unsaturated_amount": 0.0053204927751600685,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0053204927751600685
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "side": -1,
+          "unsaturated_amount": 0.005320496014477971,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320496014477971
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "side": 1,
+          "unsaturated_amount": 0.0053204959503330655,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0053204959503330655
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "side": -1,
+          "unsaturated_amount": 0.005320495982726243,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982726243
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "side": 1,
+          "unsaturated_amount": 0.005320495982084795,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982084795
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "side": -1,
+          "unsaturated_amount": 0.005320495982408724,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982408724
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "side": 1,
+          "unsaturated_amount": 0.005320495982402311,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005320495982402311
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "side": -1,
+          "unsaturated_amount": 0.0019981345335946775,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0019981345335946775
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019996,
+          "total_amount": 0.0019996
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "side": -1,
+          "unsaturated_amount": 0.00199977749820679,
+          "saturated_amount": 0.0,
+          "total_amount": 0.00199977749820679
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999960000000004,
+          "total_amount": 0.0019999960000000004
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "side": -1,
+          "unsaturated_amount": 0.0019999773898645833,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0019999773898645833
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999999599999998,
+          "total_amount": 0.0019999999599999998
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "side": -1,
+          "unsaturated_amount": 0.0019999977354116503,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0019999977354116503
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999999996,
+          "total_amount": 0.0019999999996
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "side": -1,
+          "unsaturated_amount": 0.0019999997735931966,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0019999997735931966
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.001999999999996,
+          "total_amount": 0.001999999999996
+        }
+      ],
+      "near_zero_secant_slopes": [
+        0.0018654664053225495,
+        0.022250179321009127,
+        0.22610135416711863,
+        2.2645883497422745,
+        22.640680346144862
+      ]
+    },
+    {
+      "operator": "EXPERIMENTAL_GATE_ZERO",
+      "case": "COUNTERFACTUAL_UNIT_FACTOR",
+      "optimization": "O2",
+      "flags": [
+        "-O2",
+        "-finit-local-zero",
+        "-ffree-line-length-none"
+      ],
+      "seconds": 0.03257790021598339,
+      "executable_sha256": "ba4ab7d9eecb0189d206c73f02b80b5195a16fcb721e1592b6ea81e4177eca4b",
+      "source_sha256": "cd7f3e12d9da53d0d8b33fb3a0ff13263429e935b1d92da130fd2545cf05d8eb",
+      "fixture_sha256": "e4ff29197f2dc8275da14cfe98ebd904001f8dbc4a4b2246f687e13bca6516ce",
+      "input_probe_sha256": "ebae77ec255d108acff668c0aeabcd713482f432b263df3770f794c8178a22df",
+      "rows": [
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "side": -1,
+          "unsaturated_amount": 0.006000400004,
+          "saturated_amount": 0.0,
+          "total_amount": 0.006000400004
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 0.001,
+          "side": 1,
+          "unsaturated_amount": 0.005999600004000001,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005999600004000001
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "side": -1,
+          "unsaturated_amount": 0.006000004004000001,
+          "saturated_amount": 0.0,
+          "total_amount": 0.006000004004000001
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-05,
+          "side": 1,
+          "unsaturated_amount": 0.005999996004000001,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005999996004000001
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "side": -1,
+          "unsaturated_amount": 0.006000000044,
+          "saturated_amount": 0.0,
+          "total_amount": 0.006000000044
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-07,
+          "side": 1,
+          "unsaturated_amount": 0.005999999964000001,
+          "saturated_amount": 0.0,
+          "total_amount": 0.005999999964000001
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "side": -1,
+          "unsaturated_amount": 0.0060000000044000005,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0060000000044000005
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-09,
+          "side": 1,
+          "unsaturated_amount": 0.006000000003600001,
+          "saturated_amount": 0.0,
+          "total_amount": 0.006000000003600001
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "side": -1,
+          "unsaturated_amount": 0.006000000004004,
+          "saturated_amount": 0.0,
+          "total_amount": 0.006000000004004
+        },
+        {
+          "centre": -10.00000001,
+          "epsilon": 1e-11,
+          "side": 1,
+          "unsaturated_amount": 0.006000000003996002,
+          "saturated_amount": 0.0,
+          "total_amount": 0.006000000003996002
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "side": -1,
+          "unsaturated_amount": 0.0020004000000000003,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0020004000000000003
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 0.001,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019996,
+          "total_amount": 0.0019996
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "side": -1,
+          "unsaturated_amount": 0.002000004,
+          "saturated_amount": 0.0,
+          "total_amount": 0.002000004
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-05,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999960000000004,
+          "total_amount": 0.0019999960000000004
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "side": -1,
+          "unsaturated_amount": 0.0020000000400000003,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0020000000400000003
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-07,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999999599999998,
+          "total_amount": 0.0019999999599999998
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "side": -1,
+          "unsaturated_amount": 0.0020000000004000004,
+          "saturated_amount": 0.0,
+          "total_amount": 0.0020000000004000004
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-09,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.0019999999996,
+          "total_amount": 0.0019999999996
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "side": -1,
+          "unsaturated_amount": 0.002000000000004,
+          "saturated_amount": 0.0,
+          "total_amount": 0.002000000000004
+        },
+        {
+          "centre": 0.0,
+          "epsilon": 1e-11,
+          "side": 1,
+          "unsaturated_amount": 0.0,
+          "saturated_amount": 0.001999999999996,
+          "total_amount": 0.001999999999996
+        }
+      ]
+    }
+  ],
+  "findings": [
+    "Pristine point exchange has a finite gap at the configured air-entry Darcy gate and at h=0 for positive wet-pore head, in this fixed-contact manufactured constitutive limit.",
+    "Changing only the test Darcy selector to h<0 removes that finite point jump but does not yield a generally locally Lipschitz point law: original SorpFac with alpha=.5 produces a square-root wet-end correction.",
+    "The counterfactual unit SorpFac removes that cusp here; it changes physical parameters and is a discriminator, not a recommended correction.",
+    "HE0 alone retains the original1e-8 negative-head deadband, so does not establish a continuous limiting point law at h=0.",
+    "These limits do not identify the sole cause of day66 or prove full original root nonexistence. No default, original input or native wire has changed."
+  ],
+  "asymptotic": "With smooth theta_s-theta~c*(-h), constant K and0<SorpFacParl<1, original multiplier=1-(1-SorpFacParl)*(deficit/(theta_s-theta_r))^alpha. For alpha=.5 and a nonzero Darcy head difference, the corrected point flux differs from its limit by O(sqrt(-h)); derivative is unbounded.",
+  "production_disposition": "OriginalV44 retained. Gate-zero is a test-only changed operator; a continuity repair alone is insufficient to justify semismooth Newton or a history/native law."
+}

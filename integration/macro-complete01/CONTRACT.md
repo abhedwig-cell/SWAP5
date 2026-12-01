@@ -141,3 +141,43 @@ No graph result is committed or published as a native model state. The accepted 
 ROBUSTNESS02_GRAPH_FEASIBILITY.json and ROBUSTNESS02_GRAPH_COMMIT_CONTRACT.json record the numerical result and unresolved physical/transactional contract. The initial prototype had a compile-time loop-name shadowing error; two pilots queried derivative scratch before the original jacobian_F preparation and produced no candidate. These controls are retained and have no mathematical verdict. The corrected preparation order and derivative-qualified prototype retain the exact original path. Current production remains V44 with unchanged physics and source binding.
 
 At this resumption canonical is b574e1b677ceead5a80ccafb0bf28c3d9b571a4c; newer host/admission changes are observed but not imported mid-experiment. Storage was about49GiB free. Shared cleanup removed only five already-released eligible registered copies, net104779776bytes; seven absent registry paths had no deletion attempt. All active inputs and unique scientific raw remain protected. Only bounded small prototypes were run, with unchanged20secondroutecaps; no bulk campaign or additional checkout was started.
+
+## SCIENCE03 source point law, multiple roots and constant-contact memory
+
+`SCIENCE03_POINT_CONTACT.json` compares unmodified original exchange bodies, an
+explicit test-only zero-head selector, HE0 and unit-factor counterfactuals, on
+the same declared smooth manufactured theta/K state. The original source
+predicate includes its1e-8 offset. The initial nominal-boundary probe missed
+that offset for smaller epsilons; its failed assessment and raw observations
+are retained. Corrected probes cross the actual predicate. Finite point gaps
+are measured; removing the gate gap does not remove the original alpha0.5
+square-root multiplier cusp. No changed selector is installed in the runtime.
+
+The common-end-state empirical point-law limit has two negative-head roots
+and one saturated root. `SCIENCE03_MULTIROOT.json` uses exact rational Sturm
+counts and isolated intervals for that reduced model;
+`SCIENCE03_MULTIROOT_NATIVE.json` checks all three using compiled source
+primitives O0/O2, with common water inventory and residuals below5e-15. The
+unchanged original gate refuses the two negative candidate roots. None of
+these certificates excludes roots of the complete original day66 operator.
+
+`SCIENCE03_CLOCK_CONTRACT.json` holds contact, theta and head constant with
+explicit external reservoirs and alpha0. Original source flags plus the
+selected scalar history update reset the clock when Darcy wins. At8192steps
+this gives0.558154cm uptake versus0.307037cm for the analytic continuous-wet-
+contact limit. Both compiled optimizations agree exactly. This is not full
+MACROSTATE or proof that changing one flag is sufficient for variable-alpha
+reference evolution. Water balance alone does not choose the correct clock.
+
+The separate conservative hydrostatic Darcy reference has four closed cases,
+first-order time refinement, analytic equilibria, two independent RK4
+resolutions, raw104byte prototype native payloads and exact retry controls.
+Its constant-conductance uniqueness proof excludes the empirical multiplier
+and cannot be transferred to the multiple-root example. Its wire format is a
+test artifact, not S5MAC006 or a production-format change.
+
+Production scientific route remains C: no justified complete successor yet.
+Bounded contact/history corrective research is warranted, but actual variable
+sorptivity, moving walls, geometry and causal time-event selection must be
+defined and qualified together. `SCIENCE03_DECISION.json` owns current scope
+and the next dependency-ordered work. No unchanged long model period is run.

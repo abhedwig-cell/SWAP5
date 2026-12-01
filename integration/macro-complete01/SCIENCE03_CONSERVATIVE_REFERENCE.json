@@ -1,0 +1,341 @@
+{
+  "scope": "Independent fixed-geometry Darcy-only hydrostatic two-domain reference; not the production SWAP operator and not an Andelst day66 claim.",
+  "properties": [
+    -10.0,
+    0.0,
+    0.02,
+    0.45,
+    0.05,
+    0.01,
+    0.0002
+  ],
+  "properties_order": [
+    "bottom",
+    "top",
+    "area",
+    "theta_s",
+    "theta_r",
+    "retention_slope",
+    "conductance"
+  ],
+  "source_sha256": "7ee80436ade111f8fdc6b0aba88d678e23389fab4cadb18e6e97498e4a35a3b5",
+  "seconds": 0.6110159000381827,
+  "cases": [
+    {
+      "case": "MACRO_TO_MATRIX",
+      "initial": [
+        4.0,
+        0.18,
+        4.18,
+        0.0,
+        0.0
+      ],
+      "RK4_macro": 0.12587865545328764,
+      "RK4_refinement_difference": 1.1102230246251565e-15,
+      "implicit_Euler_errors": [
+        0.0033197191251487235,
+        0.0017369451031085392,
+        0.0008894221269669933,
+        0.0004501828188962498,
+        0.00022649039192534914,
+        0.0001135989390163572
+      ],
+      "last_error_ratio": 1.9937720711699307,
+      "trajectories": [
+        {
+          "steps": 4,
+          "matrix": 4.050801625421563,
+          "macro": 0.12919837457843636,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        },
+        {
+          "steps": 8,
+          "matrix": 4.0523843994436035,
+          "macro": 0.12761560055639617,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        },
+        {
+          "steps": 16,
+          "matrix": 4.053231922419745,
+          "macro": 0.12676807758025463,
+          "max_inventory_error": 0.0,
+          "max_iterations": 42
+        },
+        {
+          "steps": 32,
+          "matrix": 4.053671161727816,
+          "macro": 0.12632883827218389,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        },
+        {
+          "steps": 64,
+          "matrix": 4.053894854154787,
+          "macro": 0.12610514584521298,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        },
+        {
+          "steps": 128,
+          "matrix": 4.054007745607696,
+          "macro": 0.125992254392304,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        }
+      ],
+      "analytic_equilibrium": {
+        "eta": -8.392304845413268,
+        "macro": 0.032153903091734645,
+        "flux_error": 0.0
+      },
+      "prototype_native_exact": true,
+      "work_limit_rejection_and_direct_retry_exact": true,
+      "rejection_scope": "Explicit one-iteration work-limit control, not a naturally refusing original Andelst timestep.",
+      "wrong_properties_refused": true
+    },
+    {
+      "case": "MATRIX_TO_MACRO",
+      "initial": [
+        4.45,
+        0.01,
+        4.46,
+        0.0,
+        0.0
+      ],
+      "RK4_macro": 0.03067765915734648,
+      "RK4_refinement_difference": 1.214306433183765e-16,
+      "implicit_Euler_errors": [
+        0.0005292152650793816,
+        0.0002693113169255773,
+        0.00013586729210268364,
+        6.824116908440633e-05,
+        3.419805168626555e-05,
+        1.711846657721436e-05
+      ],
+      "last_error_ratio": 1.9977286827656096,
+      "trajectories": [
+        {
+          "steps": 4,
+          "matrix": 4.4298515561077325,
+          "macro": 0.030148443892267097,
+          "max_inventory_error": 0.0,
+          "max_iterations": 42
+        },
+        {
+          "steps": 8,
+          "matrix": 4.429591652159579,
+          "macro": 0.030408347840420902,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        },
+        {
+          "steps": 16,
+          "matrix": 4.429458208134756,
+          "macro": 0.030541791865243795,
+          "max_inventory_error": 0.0,
+          "max_iterations": 42
+        },
+        {
+          "steps": 32,
+          "matrix": 4.429390582011738,
+          "macro": 0.030609417988262073,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        },
+        {
+          "steps": 64,
+          "matrix": 4.42935653889434,
+          "macro": 0.030643461105660214,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        },
+        {
+          "steps": 128,
+          "matrix": 4.42933945930923,
+          "macro": 0.030660540690769265,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        }
+      ],
+      "analytic_equilibrium": {
+        "eta": -5.211102550927982,
+        "macro": 0.09577794898144036,
+        "flux_error": -8.5067907368455e-18
+      },
+      "prototype_native_exact": true,
+      "work_limit_rejection_and_direct_retry_exact": true,
+      "rejection_scope": "Explicit one-iteration work-limit control, not a naturally refusing original Andelst timestep.",
+      "wrong_properties_refused": true
+    },
+    {
+      "case": "INITIALLY_EMPTY_MACRO",
+      "initial": [
+        4.45,
+        0.0,
+        4.45,
+        0.0,
+        0.0
+      ],
+      "RK4_macro": 0.02104022660505599,
+      "RK4_refinement_difference": 9.71445146547012e-17,
+      "implicit_Euler_errors": [
+        0.000490389640368457,
+        0.00024914614209683994,
+        0.00012558784974409098,
+        6.305108245306668e-05,
+        3.159026941922799e-05,
+        1.5811372123621104e-05
+      ],
+      "last_error_ratio": 1.9979461094356445,
+      "trajectories": [
+        {
+          "steps": 4,
+          "matrix": 4.4294501630353125,
+          "macro": 0.020549836964687533,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        },
+        {
+          "steps": 8,
+          "matrix": 4.429208919537041,
+          "macro": 0.02079108046295915,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        },
+        {
+          "steps": 16,
+          "matrix": 4.429085361244688,
+          "macro": 0.0209146387553119,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        },
+        {
+          "steps": 32,
+          "matrix": 4.429022824477397,
+          "macro": 0.020977175522602923,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        },
+        {
+          "steps": 64,
+          "matrix": 4.428991363664363,
+          "macro": 0.021008636335636762,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        },
+        {
+          "steps": 128,
+          "matrix": 4.428975584767068,
+          "macro": 0.02102441523293237,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        }
+      ],
+      "analytic_equilibrium": {
+        "eta": -5.348469228349534,
+        "macro": 0.09303061543300933,
+        "flux_error": -4.957667099941221e-18
+      },
+      "prototype_native_exact": true,
+      "work_limit_rejection_and_direct_retry_exact": true,
+      "rejection_scope": "Explicit one-iteration work-limit control, not a naturally refusing original Andelst timestep.",
+      "wrong_properties_refused": true
+    },
+    {
+      "case": "DRY_MATRIX",
+      "initial": [
+        2.0,
+        0.05,
+        2.05,
+        0.0,
+        0.0
+      ],
+      "RK4_macro": 0.017210560918256727,
+      "RK4_refinement_difference": -1.3877787807814457e-16,
+      "implicit_Euler_errors": [
+        0.00230431342902606,
+        0.0012115566912639583,
+        0.0006220437431507346,
+        0.0003152877539191884,
+        0.00015873691636855702,
+        7.9645148734514e-05
+      ],
+      "last_error_ratio": 1.993051917043741,
+      "trajectories": [
+        {
+          "steps": 4,
+          "matrix": 2.030485125652717,
+          "macro": 0.019514874347282787,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        },
+        {
+          "steps": 8,
+          "matrix": 2.0315778823904793,
+          "macro": 0.018422117609520686,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        },
+        {
+          "steps": 16,
+          "matrix": 2.0321673953385924,
+          "macro": 0.017832604661407462,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        },
+        {
+          "steps": 32,
+          "matrix": 2.0324741513278237,
+          "macro": 0.017525848672175916,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        },
+        {
+          "steps": 64,
+          "matrix": 2.0326307021653744,
+          "macro": 0.017369297834625284,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        },
+        {
+          "steps": 128,
+          "matrix": 2.0327097939330088,
+          "macro": 0.01729020606699124,
+          "max_inventory_error": 0.0,
+          "max_iterations": 43
+        }
+      ],
+      "analytic_equilibrium": {
+        "eta_macro": -10.0,
+        "macro": 0.0,
+        "flux_error": 0.0
+      },
+      "prototype_native_exact": true,
+      "work_limit_rejection_and_direct_retry_exact": true,
+      "rejection_scope": "Explicit one-iteration work-limit control, not a naturally refusing original Andelst timestep.",
+      "wrong_properties_refused": true
+    }
+  ],
+  "native_format": {
+    "magic": "S3P00001",
+    "bytes": 104,
+    "state_fields": [
+      "matrix",
+      "macro",
+      "total",
+      "time",
+      "cumulative_exchange"
+    ],
+    "meaning": "Isolated test-reference format only, NOT original S5MAC006 or a proposed production wire change."
+  },
+  "limitations": [
+    "Constant conductivity and clipped linear retention",
+    "Hydrostatic shape and fixed geometric capacity",
+    "Zero sorptivity: event/reference history deliberately inactive, not qualified by this restart",
+    "No external forcing, drainage, shrinkage, solute or full Richards spatial residual",
+    "Python independent numerical reference; no whole-operator Fortran O0/O2 or production admission claim"
+  ],
+  "well_posedness": "On the stock interval max(0,total-Ms)<=W<=min(V,total-Mr), eta_p increases and eta_m decreases with W; integrated J is continuous and nondecreasing. R(W)=W-Wold+dt*J is strictly increasing with opposite endpoint signs, so this manufactured step has one root. This theorem does not apply to the original topological floor operator."
+}

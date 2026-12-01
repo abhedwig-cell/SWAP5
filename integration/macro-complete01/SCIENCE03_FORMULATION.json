@@ -4,7 +4,10 @@
     "manual": "Pinned 2017 report2780, equations6.24,6.29..6.38,6.54..6.64; source-bound numerical page108 visually checked",
     "source": "Archived SWAP.ZIP. CALCGWL, MACRORATE and MACROPORE logically identical to qualified original provider after newline normalization. SHA identities in SCIENCE03_RECONCILIATION.json.",
     "successor_manual": "https://tmp.swap.alterra.nl/manual/06_macropore_flow.html; contextual successor, not retroactive authority for changed defaults",
-    "numerical_references": ["https://pubsonline.informs.org/doi/abs/10.1287/moor.18.1.227", "https://epubs.siam.org/doi/10.1137/S1052623401383558"],
+    "numerical_references": [
+      "https://pubsonline.informs.org/doi/abs/10.1287/moor.18.1.227",
+      "https://epubs.siam.org/doi/10.1137/S1052623401383558"
+    ],
     "limit": "Source establishes implemented choices; it does not by itself establish the uniquely correct continuous model or existence of its discrete roots."
   },
   "conventions": {
@@ -62,7 +65,7 @@
     {
       "process": "Contact memory and theoretical sorption",
       "law": "Fixed wall and initial S: I_theory=S*sqrt(a), increment=S*(sqrt(a+dt)-sqrt(a)). Original theta_ref increments represent theoretical, not necessarily stock-limited actual, uptake.",
-      "source_finding": "RATE sets event termination from potential sorption. Accepted MACROSTATE advances/resets history. V44 has additional accepted-RATE token ownership and transactional restoration.",
+      "source_finding": "Original RATE zeroes losing absorption after max selection, then sets FlEndSrpEvt from the selected potential absorption. Thus a Darcy winner can reset age despite continuous wet contact. The alpha0 constant-contact source fixture measures this discrepancy. V44 accepted-RATE token/transaction guards remain unchanged.",
       "distinction": "Philip half-space behavior is constitutive; frozen within-step S is temporal discretization; one age/reference per domain/cell is a lumped history model. Moving partial wall contact generally needs an age distribution or an independently justified closure. Mean gamma or mean age cannot reproduce this history automatically."
     }
   ],
@@ -77,18 +80,39 @@
     "reduced_models": "Exact rational branch enumeration and restricted-pressure-family/constant-potential budget certificates prove nonexistence only for their declared reduced problems, never the full Richards system",
     "bounded_method": "Enumerate sign/contact/projector regimes and equality faces over an explicit physical state box. Exclude only by a rigorous F interval disjoint from0; certify roots by interval Newton/Krawczyk with verified derivative enclosures. Subdivide undecided boxes; return UNKNOWN at a declared bound.",
     "implementation_limit": "Reduced rational certificates are implemented. No validated interval extension of the full original constitutive/global-GWL/history operator is available here. FD samples and rootmaps cannot replace it.",
-    "solver_limit": "Discontinuous original F fails locally Lipschitz assumptions. Even geometric contact requires a separate regularity check of actual retention/conductivity cutoffs before semismooth Newton is justified."
+    "solver_limit": "Discontinuous original F fails locally Lipschitz assumptions. Even geometric contact requires a separate regularity check of actual retention/conductivity cutoffs before semismooth Newton is justified.",
+    "continuous_candidate": "Even an explicitly changed continuous gate can retain a square-root SorpFac cusp. An exact reduced cubic certificate and compiled source witnesses demonstrate three physical conservative step roots for declared common-end-state manufactured inputs. This is not a full original root result."
   },
   "candidate_comparison": [
-    {"candidate":"A original discrete operator","result":"Reproducible research reference. Finite nonlocal jump remains; no accepted66. A better smooth Jacobian alone cannot remove it."},
-    {"candidate":"B continuous wall overlap","result":"Analytic constant-coefficient wall integral and continuity pass. Does not remove the independently measured G_main storage-floor jump. Real heterogeneous fluxes, moving-wall memory and geometry remain unqualified."},
-    {"candidate":"C conservative storage/contact complementarity","result":"Common-transfer bounded-stock tests conserve exactly. Actual reaction/constraint law, common water level and event/history ownership remain to be derived; do not install a complementarity solver around an unjustified physical constraint."},
-    {"candidate":"D graph completion","result":"One shadow algebraic root only. No identification of gamma as wall fraction/front location/occupation. Equal occupation fractions have different final age/reference; branch averaging is not a state law."}
+    {
+      "candidate": "A original discrete operator",
+      "result": "Reproducible research reference. Finite nonlocal jump remains; no accepted66. A better smooth Jacobian alone cannot remove it."
+    },
+    {
+      "candidate": "B continuous wall overlap",
+      "result": "Analytic constant-coefficient wall integral and continuity pass. Does not remove the independently measured G_main storage-floor jump. Real heterogeneous fluxes, moving-wall memory and geometry remain unqualified."
+    },
+    {
+      "candidate": "C conservative storage/contact complementarity",
+      "result": "Common-transfer bounded-stock tests conserve exactly. Actual reaction/constraint law, common water level and event/history ownership remain to be derived; do not install a complementarity solver around an unjustified physical constraint."
+    },
+    {
+      "candidate": "D graph completion",
+      "result": "One shadow algebraic root only. No identification of gamma as wall fraction/front location/occupation. Equal occupation fractions have different final age/reference; branch averaging is not a state law."
+    }
   ],
   "decision": {
-    "route":"C: SCIENTIFIC_PRODUCTION_DECISION_NOT_YET_POSSIBLE",
-    "disposition":"Retain V44 research reference. Graph is diagnostic only. No new physical runtime, tolerance, budget or long-run campaign.",
-    "next":"Develop a conservative experimental h,W,eta/contact model and test local constitutive regularity and moving-front history before runtime integration. Source-derived whole-cell behavior, nonlocal floor and new temporal treatment require distinct controls.",
-    "still_open":"Global original root existence/uniqueness, realistic time/grid convergence, physical validity of gamma, full481days, independent hydrological application and release readiness."
+    "route": "C: SCIENTIFIC_PRODUCTION_DECISION_NOT_YET_POSSIBLE",
+    "disposition": "Retain V44 research reference. Graph is diagnostic only. No new physical runtime, tolerance, budget or long-run campaign.",
+    "next": "Develop a conservative experimental h,W,eta/contact model and test local constitutive regularity and moving-front history before runtime integration. Source-derived whole-cell behavior, nonlocal floor and new temporal treatment require distinct controls.",
+    "still_open": "Global original root existence/uniqueness, realistic time/grid convergence, physical validity of gamma, full481days, independent hydrological application and release readiness.",
+    "additional_evidence": [
+      "SCIENCE03_CONSERVATIVE_REFERENCE.json",
+      "SCIENCE03_POINT_CONTACT.json",
+      "SCIENCE03_MULTIROOT.json",
+      "SCIENCE03_MULTIROOT_NATIVE.json",
+      "SCIENCE03_CLOCK_CONTRACT.json",
+      "SCIENCE03_DECISION.json"
+    ]
   }
 }

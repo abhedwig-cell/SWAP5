@@ -1,0 +1,92 @@
+{
+  "scope": "Changed gate-zero, original empirical SorpFac, manufactured linear wet-end retention and constant conductivity; one active wall cell, common end-state macro level. NOT original temporal operator, not full Richards or day66.",
+  "parameters_exact": {
+    "matrix_saturated_stock": "2/5",
+    "matrix_retention_capacity": "1/1000",
+    "macro_area": "1/50",
+    "macro_capacity": "3/50",
+    "macro_stock_at_matrix_saturation": "3/100",
+    "macro_head_at_wall_when_matrix_saturated": "1",
+    "dt": "1/10",
+    "Darcy_reciprocal_resistance": "1/10",
+    "sorptivity_exponent": "1/2",
+    "SorpFacParl": "33/100",
+    "theta_s": "2/5",
+    "theta_r": "3/10",
+    "theta_deficit_per_negative_head": "1/1000",
+    "sqrt_factor_coefficient": "67/1000",
+    "initial_matrix": "390001/1000000",
+    "initial_macro": "39999/1000000"
+  },
+  "reduction": "For h<0 put t=sqrt(-h). Conservation gives W=Wsat-Cm*h; hmp=Hs-(Cm/area)*h. In the Darcy-dominant regime F=D0-Cm*t^2-dt*kappa*(1-c*t)*(Hs+(1+Cm/area)*t^2).",
+  "polynomial_coefficients_ascending": [
+    "-1/1000000",
+    "67/100000",
+    "-23/2000",
+    "1407/2000000"
+  ],
+  "sturm_chain_ascending": [
+    [
+      "-1/1000000",
+      "67/100000",
+      "-23/2000",
+      "1407/2000000"
+    ],
+    [
+      "67/100000",
+      "-23/1000",
+      "4221/2000000"
+    ],
+    [
+      "-229811/189000000",
+      "26167193/633150000"
+    ],
+    [
+      "2660989294415143251/547777591599399200000000"
+    ]
+  ],
+  "sturm_count_on_t_0_to_6": 2,
+  "physical_interval": "0<=t<=sqrt(30)<6 from W<=.06; both isolated roots have t<1, so both are physical. There are no additional negative-head roots in the physical interval.",
+  "positive_head_root_count": 1,
+  "candidates": [
+    {
+      "sqrt_negative_head_interval": [
+        "883635766310469/576460752303423488",
+        "7069086130483755/4611686018427387904"
+      ],
+      "head_interval": [
+        "-49971978720197788421870318900025/21267647932558653966460912964485513216",
+        "-780812167503089781364898999961/332306998946228968225951765070086144"
+      ],
+      "head": -2.3496711474001614e-06,
+      "matrix": 0.39999999765032884,
+      "macro": 0.030000002349671148,
+      "nominal_exact_water_balance": "0",
+      "polynomial_residual_float": 1.0387752194896526e-22
+    },
+    {
+      "sqrt_negative_head_interval": [
+        "262551432220836615/4611686018427387904",
+        "131275716110418309/2305843009213693952"
+      ],
+      "head_interval": [
+        "-17233313640303141159160690962419481/5316911983139663491615228241121378304",
+        "-68933254561212563061334170524658225/21267647932558653966460912964485513216"
+      ],
+      "head": -0.003241226052820002,
+      "matrix": 0.3999967587739472,
+      "macro": 0.03000324122605282,
+      "nominal_exact_water_balance": "0",
+      "polynomial_residual_float": -5.948438392584933e-23
+    },
+    {
+      "head": 0.0001,
+      "head_exact": "1/10000",
+      "matrix": 0.4,
+      "macro": 0.03,
+      "nominal_exact_water_balance": "0"
+    }
+  ],
+  "verdict": "THREE_DISTINCT_CONSERVATIVE_STEP_ROOTS_IN_THIS_DECLARED_CONTINUOUS_REFERENCE_LIMIT",
+  "limits": "The negative-root reduction assumes Darcy dominates Philip absorption; validate with actual source primitive before claiming source-kernel compatibility. Nominal exact real arithmetic certificate and floating native witnesses are separate. No original root nonexistence/uniqueness claim."
+}

@@ -1,0 +1,205 @@
+{
+  "scope": "Changed gate-zero plus common END-state macro level, isolated one active wall cell with manufactured linear wet retention, constant conductivity and declared geometry. Not original temporal coupling, full Richards or day66.",
+  "certificate": "SCIENCE03_MULTIROOT.json: exact nominal rational cubic root count; native source calls separately check Darcy dominance and floating residuals.",
+  "root_witnesses": [
+    [
+      {
+        "operator": "ORIGINAL",
+        "optimization": "O0",
+        "seconds": 0.15755340037867427,
+        "flags": [
+          "-O0",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffpe-trap=invalid,zero,overflow",
+          "-g"
+        ],
+        "executable_sha256": "a1c170a6582354e736b27d619bf817f2b404050dd5241e19afbefec969a706a9",
+        "source_sha256": "739cba5eb118b89e16a9fc845525ec8d331e3eff1dc7fba285782535b43be2fd",
+        "input_sha256": "dcd91442fac9a00d454227737eb358b660446a8dc91f7f15b572246c706bc225",
+        "probe_sha256": "eef42b9c4fb349cbcde9c0cacfd18326665db44d1a1afea2579a1492347f076a",
+        "rows": [
+          {
+            "index": 1,
+            "head": -2.3496711474001614e-06,
+            "matrix": 0.3999999976503289,
+            "macro": 0.030000002349671095,
+            "exchange_amount": 0.0,
+            "matrix_step_residual": 0.009998997650328911,
+            "water_inventory_error": 0.0,
+            "Darcy_dominant_event_ends": true
+          },
+          {
+            "index": 2,
+            "head": -0.003241226052820002,
+            "matrix": 0.3999967587739472,
+            "macro": 0.0300032412260528,
+            "exchange_amount": 3.334528744828883e-05,
+            "matrix_step_residual": 0.009962413486498917,
+            "water_inventory_error": 0.0,
+            "Darcy_dominant_event_ends": false
+          },
+          {
+            "index": 3,
+            "head": 0.0001,
+            "matrix": 0.4,
+            "macro": 0.02999999999999997,
+            "exchange_amount": 0.009998999999999987,
+            "matrix_step_residual": 4.85722573273506e-17,
+            "water_inventory_error": 0.0,
+            "Darcy_dominant_event_ends": true
+          }
+        ]
+      },
+      {
+        "operator": "EXPERIMENTAL_GATE_ZERO",
+        "optimization": "O0",
+        "seconds": 0.1293346001766622,
+        "flags": [
+          "-O0",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffpe-trap=invalid,zero,overflow",
+          "-g"
+        ],
+        "executable_sha256": "204ba89a492172c5b4eeb3f193292ce7153e68e1f659653ca2c1649cdad687c4",
+        "source_sha256": "cd7f3e12d9da53d0d8b33fb3a0ff13263429e935b1d92da130fd2545cf05d8eb",
+        "input_sha256": "dcd91442fac9a00d454227737eb358b660446a8dc91f7f15b572246c706bc225",
+        "probe_sha256": "eef42b9c4fb349cbcde9c0cacfd18326665db44d1a1afea2579a1492347f076a",
+        "rows": [
+          {
+            "index": 1,
+            "head": -2.3496711474001614e-06,
+            "matrix": 0.3999999976503289,
+            "macro": 0.030000002349671095,
+            "exchange_amount": 0.009998997650333867,
+            "matrix_step_residual": -4.956104970865738e-15,
+            "water_inventory_error": 0.0,
+            "Darcy_dominant_event_ends": true
+          },
+          {
+            "index": 2,
+            "head": -0.003241226052820002,
+            "matrix": 0.3999967587739472,
+            "macro": 0.0300032412260528,
+            "exchange_amount": 0.009995758773947112,
+            "matrix_step_residual": 9.367506770274758e-17,
+            "water_inventory_error": 0.0,
+            "Darcy_dominant_event_ends": true
+          },
+          {
+            "index": 3,
+            "head": 0.0001,
+            "matrix": 0.4,
+            "macro": 0.02999999999999997,
+            "exchange_amount": 0.009998999999999987,
+            "matrix_step_residual": 4.85722573273506e-17,
+            "water_inventory_error": 0.0,
+            "Darcy_dominant_event_ends": true
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "operator": "ORIGINAL",
+        "optimization": "O2",
+        "seconds": 0.14801760017871857,
+        "flags": [
+          "-O2",
+          "-finit-local-zero",
+          "-ffree-line-length-none"
+        ],
+        "executable_sha256": "b87fbd1a2ed667720119ff3bd9abcd00ba095d2f0bf4f797a23900b3319fa9ee",
+        "source_sha256": "739cba5eb118b89e16a9fc845525ec8d331e3eff1dc7fba285782535b43be2fd",
+        "input_sha256": "dcd91442fac9a00d454227737eb358b660446a8dc91f7f15b572246c706bc225",
+        "probe_sha256": "eef42b9c4fb349cbcde9c0cacfd18326665db44d1a1afea2579a1492347f076a",
+        "rows": [
+          {
+            "index": 1,
+            "head": -2.3496711474001614e-06,
+            "matrix": 0.3999999976503289,
+            "macro": 0.030000002349671095,
+            "exchange_amount": 0.0,
+            "matrix_step_residual": 0.009998997650328911,
+            "water_inventory_error": 0.0,
+            "Darcy_dominant_event_ends": true
+          },
+          {
+            "index": 2,
+            "head": -0.003241226052820002,
+            "matrix": 0.3999967587739472,
+            "macro": 0.0300032412260528,
+            "exchange_amount": 3.334528744828883e-05,
+            "matrix_step_residual": 0.009962413486498917,
+            "water_inventory_error": 0.0,
+            "Darcy_dominant_event_ends": false
+          },
+          {
+            "index": 3,
+            "head": 0.0001,
+            "matrix": 0.4,
+            "macro": 0.02999999999999997,
+            "exchange_amount": 0.009998999999999987,
+            "matrix_step_residual": 4.85722573273506e-17,
+            "water_inventory_error": 0.0,
+            "Darcy_dominant_event_ends": true
+          }
+        ]
+      },
+      {
+        "operator": "EXPERIMENTAL_GATE_ZERO",
+        "optimization": "O2",
+        "seconds": 0.15302559966221452,
+        "flags": [
+          "-O2",
+          "-finit-local-zero",
+          "-ffree-line-length-none"
+        ],
+        "executable_sha256": "78e524b6333bfedf325f484fe4d388227f209b822c5115b7e551507f9c9b784d",
+        "source_sha256": "cd7f3e12d9da53d0d8b33fb3a0ff13263429e935b1d92da130fd2545cf05d8eb",
+        "input_sha256": "dcd91442fac9a00d454227737eb358b660446a8dc91f7f15b572246c706bc225",
+        "probe_sha256": "eef42b9c4fb349cbcde9c0cacfd18326665db44d1a1afea2579a1492347f076a",
+        "rows": [
+          {
+            "index": 1,
+            "head": -2.3496711474001614e-06,
+            "matrix": 0.3999999976503289,
+            "macro": 0.030000002349671095,
+            "exchange_amount": 0.009998997650333867,
+            "matrix_step_residual": -4.956104970865738e-15,
+            "water_inventory_error": 0.0,
+            "Darcy_dominant_event_ends": true
+          },
+          {
+            "index": 2,
+            "head": -0.003241226052820002,
+            "matrix": 0.3999967587739472,
+            "macro": 0.0300032412260528,
+            "exchange_amount": 0.009995758773947112,
+            "matrix_step_residual": 9.367506770274758e-17,
+            "water_inventory_error": 0.0,
+            "Darcy_dominant_event_ends": true
+          },
+          {
+            "index": 3,
+            "head": 0.0001,
+            "matrix": 0.4,
+            "macro": 0.02999999999999997,
+            "exchange_amount": 0.009998999999999987,
+            "matrix_step_residual": 4.85722573273506e-17,
+            "water_inventory_error": 0.0,
+            "Darcy_dominant_event_ends": true
+          }
+        ]
+      }
+    ]
+  ],
+  "O0_O2_max_residual_difference": 0.0,
+  "O0_O2_all_rows_exact": true,
+  "max_candidate_residual": 4.956104970865738e-15,
+  "meaning": "Three distinct conservative end-step solutions are compatible with the compiled changed point law. Continuity and exact Jacobian evaluation do not imply root uniqueness. The unchanged original gate is a distinct operator and refuses the two negative-head candidate roots in this same held-state kernel comparison.",
+  "limitations": "Exact-root count applies to nominal real coefficients and the stated bounded manufactured family. Floating source witnesses are not interval enclosures of the whole code. Nonlocal floor inactive here; current original model root status remains UNKNOWN."
+}

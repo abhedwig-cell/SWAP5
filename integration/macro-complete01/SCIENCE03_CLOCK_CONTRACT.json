@@ -1,0 +1,295 @@
+{
+  "scope": "Constant head/moisture and permanently wet wall reservoir experiment. Original ABSORPTION body supplies potential rates and flags; selected original scalar MACROSTATE clock/reference equations are copied explicitly. Not full MACROSTATE, no finite-water/native trajectory claim.",
+  "parameters": {
+    "SorpAlfa": 0,
+    "SorpFacParl": 1,
+    "constant_sorptivity_wall_coefficient_cm_sqrt_day": 0.2,
+    "Darcy_rate_cm_day": 0.27,
+    "theta_s": 0.4,
+    "theta_r": 0.05,
+    "head": -11,
+    "K": 0.25,
+    "wall_length": 1,
+    "polygon_diameter": 10,
+    "MP_water_elevation": 0,
+    "external_reservoirs": "Macro resupply and matrix withdrawal each equal actual transfer; reservoirs hold h/theta/wet geometry fixed. Conservation alone cannot choose the history law."
+  },
+  "original_source_controls": [
+    {
+      "optimization": "O0",
+      "flags": [
+        "-O0",
+        "-finit-local-zero",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-g"
+      ],
+      "seconds": 0.09506680024787784,
+      "executable_sha256": "520552d46d88572f133dd4b2ec3f252e9be3c76e1aa9d9137780a755d4c40da3",
+      "source_sha256": "739cba5eb118b89e16a9fc845525ec8d331e3eff1dc7fba285782535b43be2fd",
+      "probe_sha256": "a6c96db7157f8fb4a89041210320bc921a11f61156c94607808fa5f932b80e7d",
+      "rows": [
+        {
+          "mode": 1,
+          "steps": 64,
+          "integrated_transfer_cm": 0.5253124999999998,
+          "final_age_days": 0.0625,
+          "end_flags_taken": 6
+        },
+        {
+          "mode": 1,
+          "steps": 128,
+          "integrated_transfer_cm": 0.528800032776615,
+          "final_age_days": 0.109375,
+          "end_flags_taken": 6
+        },
+        {
+          "mode": 1,
+          "steps": 256,
+          "integrated_transfer_cm": 0.5500397935212163,
+          "final_age_days": 0.015625,
+          "end_flags_taken": 7
+        },
+        {
+          "mode": 1,
+          "steps": 512,
+          "integrated_transfer_cm": 0.5555810471152891,
+          "final_age_days": 0.029296875,
+          "end_flags_taken": 7
+        },
+        {
+          "mode": 1,
+          "steps": 1024,
+          "integrated_transfer_cm": 0.5575199499605803,
+          "final_age_days": 0.0361328125,
+          "end_flags_taken": 7
+        },
+        {
+          "mode": 1,
+          "steps": 2048,
+          "integrated_transfer_cm": 0.5575206619887886,
+          "final_age_days": 0.0361328125,
+          "end_flags_taken": 7
+        },
+        {
+          "mode": 1,
+          "steps": 4096,
+          "integrated_transfer_cm": 0.5579479066368858,
+          "final_age_days": 0.037841796875,
+          "end_flags_taken": 7
+        },
+        {
+          "mode": 1,
+          "steps": 8192,
+          "integrated_transfer_cm": 0.5581540022275974,
+          "final_age_days": 0.0386962890625,
+          "end_flags_taken": 7
+        },
+        {
+          "mode": 2,
+          "steps": 64,
+          "integrated_transfer_cm": 0.30703124999999964,
+          "final_age_days": 1.0,
+          "end_flags_taken": 0
+        },
+        {
+          "mode": 2,
+          "steps": 128,
+          "integrated_transfer_cm": 0.3070312500000004,
+          "final_age_days": 1.0,
+          "end_flags_taken": 0
+        },
+        {
+          "mode": 2,
+          "steps": 256,
+          "integrated_transfer_cm": 0.3070369347887457,
+          "final_age_days": 1.0,
+          "end_flags_taken": 0
+        },
+        {
+          "mode": 2,
+          "steps": 512,
+          "integrated_transfer_cm": 0.3070369347887461,
+          "final_age_days": 1.0,
+          "end_flags_taken": 0
+        },
+        {
+          "mode": 2,
+          "steps": 1024,
+          "integrated_transfer_cm": 0.30703693478874533,
+          "final_age_days": 1.0,
+          "end_flags_taken": 0
+        },
+        {
+          "mode": 2,
+          "steps": 2048,
+          "integrated_transfer_cm": 0.3070370365070503,
+          "final_age_days": 1.0,
+          "end_flags_taken": 0
+        },
+        {
+          "mode": 2,
+          "steps": 4096,
+          "integrated_transfer_cm": 0.307037036507045,
+          "final_age_days": 1.0,
+          "end_flags_taken": 0
+        },
+        {
+          "mode": 2,
+          "steps": 8192,
+          "integrated_transfer_cm": 0.3070370365070449,
+          "final_age_days": 1.0,
+          "end_flags_taken": 0
+        }
+      ]
+    },
+    {
+      "optimization": "O2",
+      "flags": [
+        "-O2",
+        "-finit-local-zero",
+        "-ffree-line-length-none"
+      ],
+      "seconds": 0.11414740001782775,
+      "executable_sha256": "cd339585b8c1023cb8b48e8494abb232243ee9654c484d002130be1932b77c2d",
+      "source_sha256": "739cba5eb118b89e16a9fc845525ec8d331e3eff1dc7fba285782535b43be2fd",
+      "probe_sha256": "a6c96db7157f8fb4a89041210320bc921a11f61156c94607808fa5f932b80e7d",
+      "rows": [
+        {
+          "mode": 1,
+          "steps": 64,
+          "integrated_transfer_cm": 0.5253124999999998,
+          "final_age_days": 0.0625,
+          "end_flags_taken": 6
+        },
+        {
+          "mode": 1,
+          "steps": 128,
+          "integrated_transfer_cm": 0.528800032776615,
+          "final_age_days": 0.109375,
+          "end_flags_taken": 6
+        },
+        {
+          "mode": 1,
+          "steps": 256,
+          "integrated_transfer_cm": 0.5500397935212163,
+          "final_age_days": 0.015625,
+          "end_flags_taken": 7
+        },
+        {
+          "mode": 1,
+          "steps": 512,
+          "integrated_transfer_cm": 0.5555810471152891,
+          "final_age_days": 0.029296875,
+          "end_flags_taken": 7
+        },
+        {
+          "mode": 1,
+          "steps": 1024,
+          "integrated_transfer_cm": 0.5575199499605803,
+          "final_age_days": 0.0361328125,
+          "end_flags_taken": 7
+        },
+        {
+          "mode": 1,
+          "steps": 2048,
+          "integrated_transfer_cm": 0.5575206619887886,
+          "final_age_days": 0.0361328125,
+          "end_flags_taken": 7
+        },
+        {
+          "mode": 1,
+          "steps": 4096,
+          "integrated_transfer_cm": 0.5579479066368858,
+          "final_age_days": 0.037841796875,
+          "end_flags_taken": 7
+        },
+        {
+          "mode": 1,
+          "steps": 8192,
+          "integrated_transfer_cm": 0.5581540022275974,
+          "final_age_days": 0.0386962890625,
+          "end_flags_taken": 7
+        },
+        {
+          "mode": 2,
+          "steps": 64,
+          "integrated_transfer_cm": 0.30703124999999964,
+          "final_age_days": 1.0,
+          "end_flags_taken": 0
+        },
+        {
+          "mode": 2,
+          "steps": 128,
+          "integrated_transfer_cm": 0.3070312500000004,
+          "final_age_days": 1.0,
+          "end_flags_taken": 0
+        },
+        {
+          "mode": 2,
+          "steps": 256,
+          "integrated_transfer_cm": 0.3070369347887457,
+          "final_age_days": 1.0,
+          "end_flags_taken": 0
+        },
+        {
+          "mode": 2,
+          "steps": 512,
+          "integrated_transfer_cm": 0.3070369347887461,
+          "final_age_days": 1.0,
+          "end_flags_taken": 0
+        },
+        {
+          "mode": 2,
+          "steps": 1024,
+          "integrated_transfer_cm": 0.30703693478874533,
+          "final_age_days": 1.0,
+          "end_flags_taken": 0
+        },
+        {
+          "mode": 2,
+          "steps": 2048,
+          "integrated_transfer_cm": 0.3070370365070503,
+          "final_age_days": 1.0,
+          "end_flags_taken": 0
+        },
+        {
+          "mode": 2,
+          "steps": 4096,
+          "integrated_transfer_cm": 0.307037036507045,
+          "final_age_days": 1.0,
+          "end_flags_taken": 0
+        },
+        {
+          "mode": 2,
+          "steps": 8192,
+          "integrated_transfer_cm": 0.3070370365070449,
+          "final_age_days": 1.0,
+          "end_flags_taken": 0
+        }
+      ]
+    }
+  ],
+  "O0_O2_rows_exact": true,
+  "continuous_wet_contact_reference": {
+    "switch_age_days": 0.1371742112482853,
+    "analytic_integrated_transfer_cm": 0.30703703703703705,
+    "derivation": "Integral0..T max(S/(2sqrt(t)),q) dt; contact never disappears.",
+    "last_discrete_transfer": 0.3070370365070449
+  },
+  "source_reset_model": {
+    "formal_reset_cycle_age_days": 0.1371742112482853,
+    "formal_reset_cycle_limit_cm": 0.5584086282009963,
+    "last_discrete_transfer": 0.5581540022275974,
+    "last_age_days": 0.0386962890625,
+    "last_resets": 7
+  },
+  "finding": "Original end-event flag becomes true when Darcy wins the maximum, even with permanently wet contact and no stock limiter. Clock resets and creates repeated Philip starts. This is different from elapsed time since first continuous wet contact as described in the manual. Alpha0 isolates that clock effect from nonlinear sorptivity-reference feedback.",
+  "scientific_disposition": "The original source defines a mechanism-selected sorption age; it is not automatically equivalent to wet-contact age. A history successor must choose and qualify clock AND theoretical-reference ownership together, not change only the event flag or average branch clocks.",
+  "limits": [
+    "Manufactured constant-alpha0 limit, not actual Andelst alpha.5 evolution",
+    "No assertion that mode2 alone is a complete correction for variable sorptivity or moving walls",
+    "No production state/native interpretation silently changed"
+  ]
+}
