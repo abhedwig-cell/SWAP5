@@ -1,0 +1,258 @@
+{
+  "scope": "Independent fixed-step Fortran integration vs adaptive Python common-path owner. Manufactured constitutive law/prescribed contacts; not full SWAP O0/O2 qualification.",
+  "controls": [
+    {
+      "optimization": "O0",
+      "flags": [
+        "-O0",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-g"
+      ],
+      "source_sha256": "4baf7660cf29b4ee9039f11bb379c06b9491838769fd0bb490006607b4ad7c90",
+      "executable_sha256": "ae8f4756d47acfa200bb2cf0c516087c2783b26080868fb2b547be6029d24852",
+      "seconds": 0.3071357998996973,
+      "rows": [
+        {
+          "mode": 1,
+          "patches": 1,
+          "steps_per_event": 64,
+          "matrix": 0.22407782800761591,
+          "macro": 0.12592217199238406,
+          "transfer": 0.024077828007615903
+        },
+        {
+          "mode": 1,
+          "patches": 1,
+          "steps_per_event": 256,
+          "matrix": 0.22407771290271514,
+          "macro": 0.12592228709728484,
+          "transfer": 0.024077712902715126
+        },
+        {
+          "mode": 1,
+          "patches": 1,
+          "steps_per_event": 1024,
+          "matrix": 0.22407770887721107,
+          "macro": 0.1259222911227889,
+          "transfer": 0.024077708877211057
+        },
+        {
+          "mode": 1,
+          "patches": 1,
+          "steps_per_event": 4096,
+          "matrix": 0.22407770835534052,
+          "macro": 0.12592229164465946,
+          "transfer": 0.02407770835534051
+        },
+        {
+          "mode": 2,
+          "patches": 8,
+          "steps_per_event": 64,
+          "matrix": 0.21284890949538723,
+          "macro": 0.13715109050461274,
+          "transfer": 0.012848909495387223
+        },
+        {
+          "mode": 2,
+          "patches": 8,
+          "steps_per_event": 256,
+          "matrix": 0.2128489108191828,
+          "macro": 0.13715108918081717,
+          "transfer": 0.012848910819182796
+        },
+        {
+          "mode": 2,
+          "patches": 8,
+          "steps_per_event": 1024,
+          "matrix": 0.21284891069020126,
+          "macro": 0.13715108930979872,
+          "transfer": 0.012848910690201248
+        },
+        {
+          "mode": 2,
+          "patches": 8,
+          "steps_per_event": 4096,
+          "matrix": 0.21284891070459488,
+          "macro": 0.1371510892954051,
+          "transfer": 0.012848910704594874
+        },
+        {
+          "mode": 3,
+          "patches": 32,
+          "steps_per_event": 64,
+          "matrix": 0.21284602437184363,
+          "macro": 0.13715397562815634,
+          "transfer": 0.012846024371843623
+        },
+        {
+          "mode": 3,
+          "patches": 32,
+          "steps_per_event": 256,
+          "matrix": 0.2128460243656217,
+          "macro": 0.13715397563437828,
+          "transfer": 0.012846024365621683
+        },
+        {
+          "mode": 3,
+          "patches": 32,
+          "steps_per_event": 1024,
+          "matrix": 0.21284602436128017,
+          "macro": 0.1371539756387198,
+          "transfer": 0.012846024361280156
+        },
+        {
+          "mode": 3,
+          "patches": 32,
+          "steps_per_event": 4096,
+          "matrix": 0.21284602436160757,
+          "macro": 0.1371539756383924,
+          "transfer": 0.012846024361607561
+        }
+      ]
+    },
+    {
+      "optimization": "O2",
+      "flags": [
+        "-O2",
+        "-ffree-line-length-none"
+      ],
+      "source_sha256": "4baf7660cf29b4ee9039f11bb379c06b9491838769fd0bb490006607b4ad7c90",
+      "executable_sha256": "6600074dd6f134d810da62ee00edc91f0db29c36e33f503a112d323b0a78fb4e",
+      "seconds": 0.2023002002388239,
+      "rows": [
+        {
+          "mode": 1,
+          "patches": 1,
+          "steps_per_event": 64,
+          "matrix": 0.22407782800761591,
+          "macro": 0.12592217199238406,
+          "transfer": 0.024077828007615903
+        },
+        {
+          "mode": 1,
+          "patches": 1,
+          "steps_per_event": 256,
+          "matrix": 0.22407771290271514,
+          "macro": 0.12592228709728484,
+          "transfer": 0.024077712902715126
+        },
+        {
+          "mode": 1,
+          "patches": 1,
+          "steps_per_event": 1024,
+          "matrix": 0.22407770887721107,
+          "macro": 0.1259222911227889,
+          "transfer": 0.024077708877211057
+        },
+        {
+          "mode": 1,
+          "patches": 1,
+          "steps_per_event": 4096,
+          "matrix": 0.22407770835534052,
+          "macro": 0.12592229164465946,
+          "transfer": 0.02407770835534051
+        },
+        {
+          "mode": 2,
+          "patches": 8,
+          "steps_per_event": 64,
+          "matrix": 0.21284890949538723,
+          "macro": 0.13715109050461274,
+          "transfer": 0.012848909495387223
+        },
+        {
+          "mode": 2,
+          "patches": 8,
+          "steps_per_event": 256,
+          "matrix": 0.2128489108191828,
+          "macro": 0.13715108918081717,
+          "transfer": 0.012848910819182796
+        },
+        {
+          "mode": 2,
+          "patches": 8,
+          "steps_per_event": 1024,
+          "matrix": 0.21284891069020126,
+          "macro": 0.13715108930979872,
+          "transfer": 0.012848910690201248
+        },
+        {
+          "mode": 2,
+          "patches": 8,
+          "steps_per_event": 4096,
+          "matrix": 0.21284891070459488,
+          "macro": 0.1371510892954051,
+          "transfer": 0.012848910704594874
+        },
+        {
+          "mode": 3,
+          "patches": 32,
+          "steps_per_event": 64,
+          "matrix": 0.21284602437184363,
+          "macro": 0.13715397562815634,
+          "transfer": 0.012846024371843623
+        },
+        {
+          "mode": 3,
+          "patches": 32,
+          "steps_per_event": 256,
+          "matrix": 0.2128460243656217,
+          "macro": 0.13715397563437828,
+          "transfer": 0.012846024365621683
+        },
+        {
+          "mode": 3,
+          "patches": 32,
+          "steps_per_event": 1024,
+          "matrix": 0.21284602436128017,
+          "macro": 0.1371539756387198,
+          "transfer": 0.012846024361280156
+        },
+        {
+          "mode": 3,
+          "patches": 32,
+          "steps_per_event": 4096,
+          "matrix": 0.21284602436160757,
+          "macro": 0.1371539756383924,
+          "transfer": 0.012846024361607561
+        }
+      ]
+    }
+  ],
+  "O0_O2_exact": true,
+  "O0_O2_max_difference": 0.0,
+  "comparisons": [
+    {
+      "patches": 1,
+      "Python_adaptive_matrix": 0.22407770832228258,
+      "Fortran_fixed_refinement_errors": [
+        1.1968533333850395e-07,
+        4.58043256101881e-09,
+        5.549284920469688e-10,
+        3.305794527008743e-11
+      ]
+    },
+    {
+      "patches": 8,
+      "Python_adaptive_matrix": 0.21284891070250114,
+      "Fortran_fixed_refinement_errors": [
+        1.2071139088298821e-09,
+        1.166816643305424e-10,
+        1.2299883334065953e-11,
+        2.093741846564967e-12
+      ]
+    },
+    {
+      "patches": 32,
+      "Python_adaptive_matrix": 0.21284602437177136,
+      "Fortran_fixed_refinement_errors": [
+        7.227551890309769e-14,
+        6.14966411127682e-12,
+        1.0491191249073495e-11,
+        1.0163786479111536e-11
+      ]
+    }
+  ]
+}

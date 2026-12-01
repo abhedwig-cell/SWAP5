@@ -1,0 +1,1496 @@
+{
+  "scope": "Closed experimental common hydraulic/history owner. Prescribed wet/dry events, linear retention, constant conductivity, fixed geometry; no production admission.",
+  "analytic_cases": [
+    {
+      "kind": "analytic_sorption",
+      "alpha": 0.0,
+      "expected": 0.21200000000000002,
+      "errors": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "kind": "analytic_sorption",
+      "alpha": 1.0,
+      "expected": 0.20685714285714285,
+      "errors": [
+        5.551115123125783e-17,
+        5.551115123125783e-17,
+        5.551115123125783e-17
+      ]
+    },
+    {
+      "kind": "analytic_Darcy",
+      "expected": 0.22553687098873942,
+      "actual": 0.22553687098628508,
+      "diagnostics": {
+        "evaluations": 108,
+        "rejected_substeps": 3,
+        "accepted_substeps": 6,
+        "events": [],
+        "integrated_exchange": 0.02553687098628507,
+        "matrix_increment": 0.02553687098628507,
+        "macro_increment": -0.02553687098628507
+      }
+    }
+  ],
+  "constrained_events": [
+    {
+      "kind": "EMPTY",
+      "expected_time": 0.015625,
+      "actual": {
+        "time": 0.015624999999545253,
+        "kind": "EMPTY",
+        "localization_stock_error": -1.4555023852835802e-13,
+        "time_bracket": 9.094947017729282e-13
+      }
+    },
+    {
+      "kind": "SATURATION",
+      "expected_time": 0.06250000000000011,
+      "actual": {
+        "time": 0.06249999999954525,
+        "kind": "SATURATION",
+        "localization_stock_error": -7.271960811294775e-14,
+        "time_bracket": 9.094947017729282e-13
+      }
+    }
+  ],
+  "nonlinear_refinement": [
+    {
+      "patches": 1,
+      "moving": false,
+      "refinements": [
+        {
+          "tolerance": 1e-07,
+          "state": {
+            "time": 1.0,
+            "matrix": 0.22407808019556932,
+            "macro": 0.12592191980443065,
+            "transfer": 0.024078080195569312,
+            "patches": [
+              {
+                "wet": true,
+                "event": 0,
+                "age": 1.0,
+                "initial_sorptivity": 0.02267786838055363,
+                "theoretical_theta": 0.009071147352221453
+              }
+            ],
+            "revision": 1
+          },
+          "diagnostics": {
+            "evaluations": 156,
+            "rejected_substeps": 5,
+            "accepted_substeps": 8,
+            "events": [],
+            "integrated_exchange": 0.024078080195569312,
+            "matrix_increment": 0.024078080195569312,
+            "macro_increment": -0.024078080195569312
+          }
+        },
+        {
+          "tolerance": 1e-09,
+          "state": {
+            "time": 1.0,
+            "matrix": 0.22407771105667368,
+            "macro": 0.1259222889433263,
+            "transfer": 0.024077711056673667,
+            "patches": [
+              {
+                "wet": true,
+                "event": 0,
+                "age": 1.0,
+                "initial_sorptivity": 0.02267786838055363,
+                "theoretical_theta": 0.009071147352221453
+              }
+            ],
+            "revision": 1
+          },
+          "diagnostics": {
+            "evaluations": 240,
+            "rejected_substeps": 6,
+            "accepted_substeps": 14,
+            "events": [],
+            "integrated_exchange": 0.024077711056673667,
+            "matrix_increment": 0.024077711056673667,
+            "macro_increment": -0.024077711056673667
+          }
+        },
+        {
+          "tolerance": 1e-11,
+          "state": {
+            "time": 1.0,
+            "matrix": 0.22407770829334356,
+            "macro": 0.12592229170665642,
+            "transfer": 0.024077708293343547,
+            "patches": [
+              {
+                "wet": true,
+                "event": 0,
+                "age": 1.0,
+                "initial_sorptivity": 0.02267786838055363,
+                "theoretical_theta": 0.009071147352221453
+              }
+            ],
+            "revision": 1
+          },
+          "diagnostics": {
+            "evaluations": 324,
+            "rejected_substeps": 7,
+            "accepted_substeps": 20,
+            "events": [],
+            "integrated_exchange": 0.024077708293343547,
+            "matrix_increment": 0.024077708293343547,
+            "macro_increment": -0.024077708293343547
+          }
+        },
+        {
+          "tolerance": 1e-13,
+          "state": {
+            "time": 1.0,
+            "matrix": 0.22407770832228258,
+            "macro": 0.1259222916777174,
+            "transfer": 0.024077708322282565,
+            "patches": [
+              {
+                "wet": true,
+                "event": 0,
+                "age": 1.0,
+                "initial_sorptivity": 0.02267786838055363,
+                "theoretical_theta": 0.009071147352221453
+              }
+            ],
+            "revision": 1
+          },
+          "diagnostics": {
+            "evaluations": 576,
+            "rejected_substeps": 11,
+            "accepted_substeps": 37,
+            "events": [],
+            "integrated_exchange": 0.024077708322282565,
+            "matrix_increment": 0.024077708322282565,
+            "macro_increment": -0.024077708322282565
+          }
+        }
+      ]
+    },
+    {
+      "patches": 8,
+      "moving": true,
+      "refinements": [
+        {
+          "tolerance": 1e-07,
+          "state": {
+            "time": 1.0,
+            "matrix": 0.21285044528497607,
+            "macro": 0.1371495547150239,
+            "transfer": 0.012850445284976059,
+            "patches": [
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.9375,
+                "initial_sorptivity": 0.02267786838055363,
+                "theoretical_theta": 0.0087831006565368
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.8125,
+                "initial_sorptivity": 0.02264993781107105,
+                "theoretical_theta": 0.008166551216388726
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.6875,
+                "initial_sorptivity": 0.022600044781952378,
+                "theoretical_theta": 0.007495586878696545
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.5625,
+                "initial_sorptivity": 0.022528333595889426,
+                "theoretical_theta": 0.006758500078766827
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.4375,
+                "initial_sorptivity": 0.022435017056848583,
+                "theoretical_theta": 0.00593574757919136
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.3125,
+                "initial_sorptivity": 0.02232037576685814,
+                "theoretical_theta": 0.0049909877498033805
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1875,
+                "initial_sorptivity": 0.02218475720092019,
+                "theoretical_theta": 0.003842512662557328
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.0625,
+                "initial_sorptivity": 0.02202857456962989,
+                "theoretical_theta": 0.002202857456962989
+              }
+            ],
+            "revision": 1
+          },
+          "diagnostics": {
+            "evaluations": 492,
+            "rejected_substeps": 7,
+            "accepted_substeps": 34,
+            "events": [],
+            "integrated_exchange": 0.012850445284976059,
+            "matrix_increment": 0.012850445284976059,
+            "macro_increment": -0.012850445284976059
+          }
+        },
+        {
+          "tolerance": 1e-09,
+          "state": {
+            "time": 1.0,
+            "matrix": 0.21284892582009246,
+            "macro": 0.13715107417990752,
+            "transfer": 0.01284892582009245,
+            "patches": [
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.9375,
+                "initial_sorptivity": 0.02267786838055363,
+                "theoretical_theta": 0.0087831006565368
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.8125,
+                "initial_sorptivity": 0.02264995033051714,
+                "theoretical_theta": 0.008166555730339208
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.6875,
+                "initial_sorptivity": 0.022600069809187714,
+                "theoretical_theta": 0.00749559517929146
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.5625,
+                "initial_sorptivity": 0.0225283711127255,
+                "theoretical_theta": 0.006758511333817651
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.4375,
+                "initial_sorptivity": 0.02243506701160512,
+                "theoretical_theta": 0.00593576079597762
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.3125,
+                "initial_sorptivity": 0.022320438018517706,
+                "theoretical_theta": 0.004991001669697631
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1875,
+                "initial_sorptivity": 0.022184832138523358,
+                "theoretical_theta": 0.0038425256421309364
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.0625,
+                "initial_sorptivity": 0.02202866145089286,
+                "theoretical_theta": 0.002202866145089286
+              }
+            ],
+            "revision": 1
+          },
+          "diagnostics": {
+            "evaluations": 1152,
+            "rejected_substeps": 34,
+            "accepted_substeps": 62,
+            "events": [],
+            "integrated_exchange": 0.01284892582009245,
+            "matrix_increment": 0.01284892582009245,
+            "macro_increment": -0.01284892582009245
+          }
+        },
+        {
+          "tolerance": 1e-11,
+          "state": {
+            "time": 1.0,
+            "matrix": 0.212848910759203,
+            "macro": 0.13715108924079697,
+            "transfer": 0.012848910759202997,
+            "patches": [
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.9375,
+                "initial_sorptivity": 0.02267786838055363,
+                "theoretical_theta": 0.0087831006565368
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.8125,
+                "initial_sorptivity": 0.022649950387772178,
+                "theoretical_theta": 0.008166555750982804
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.6875,
+                "initial_sorptivity": 0.022600069935080562,
+                "theoretical_theta": 0.0074955952210453945
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.5625,
+                "initial_sorptivity": 0.02252837132948638,
+                "theoretical_theta": 0.006758511398845915
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.4375,
+                "initial_sorptivity": 0.022435067368020162,
+                "theoretical_theta": 0.0059357608902761766
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.3125,
+                "initial_sorptivity": 0.022320438628021064,
+                "theoretical_theta": 0.0049910018059867245
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1875,
+                "initial_sorptivity": 0.02218483252687927,
+                "theoretical_theta": 0.003842525709396154
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.0625,
+                "initial_sorptivity": 0.022028662149558117,
+                "theoretical_theta": 0.0022028662149558118
+              }
+            ],
+            "revision": 1
+          },
+          "diagnostics": {
+            "evaluations": 2136,
+            "rejected_substeps": 58,
+            "accepted_substeps": 120,
+            "events": [],
+            "integrated_exchange": 0.012848910759202997,
+            "matrix_increment": 0.012848910759202997,
+            "macro_increment": -0.012848910759202997
+          }
+        },
+        {
+          "tolerance": 1e-13,
+          "state": {
+            "time": 1.0,
+            "matrix": 0.21284891070250114,
+            "macro": 0.13715108929749883,
+            "transfer": 0.012848910702501132,
+            "patches": [
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.9375,
+                "initial_sorptivity": 0.02267786838055363,
+                "theoretical_theta": 0.0087831006565368
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.8125,
+                "initial_sorptivity": 0.022649950387785778,
+                "theoretical_theta": 0.008166555750987708
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.6875,
+                "initial_sorptivity": 0.022600069936477517,
+                "theoretical_theta": 0.007495595221508712
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.5625,
+                "initial_sorptivity": 0.022528371332423767,
+                "theoretical_theta": 0.006758511399727131
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.4375,
+                "initial_sorptivity": 0.022435067372417034,
+                "theoretical_theta": 0.0059357608914394795
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.3125,
+                "initial_sorptivity": 0.022320438633235393,
+                "theoretical_theta": 0.004991001807152684
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.1875,
+                "initial_sorptivity": 0.022184832531052828,
+                "theoretical_theta": 0.0038425257101190355
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.0625,
+                "initial_sorptivity": 0.0220286621520361,
+                "theoretical_theta": 0.00220286621520361
+              }
+            ],
+            "revision": 1
+          },
+          "diagnostics": {
+            "evaluations": 2796,
+            "rejected_substeps": 69,
+            "accepted_substeps": 164,
+            "events": [],
+            "integrated_exchange": 0.012848910702501132,
+            "matrix_increment": 0.012848910702501132,
+            "macro_increment": -0.012848910702501132
+          }
+        }
+      ]
+    },
+    {
+      "patches": 32,
+      "moving": true,
+      "refinements": [
+        {
+          "tolerance": 1e-07,
+          "state": {
+            "time": 1.0,
+            "matrix": 0.21284599302004795,
+            "macro": 0.13715400697995203,
+            "transfer": 0.012845993020047936,
+            "patches": [
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.984375,
+                "initial_sorptivity": 0.02267786838055363,
+                "theoretical_theta": 0.009000000000000001
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.953125,
+                "initial_sorptivity": 0.022675021638382083,
+                "theoretical_theta": 0.008854879020117503
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.921875,
+                "initial_sorptivity": 0.022670795172302975,
+                "theoretical_theta": 0.008706884096926758
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.890625,
+                "initial_sorptivity": 0.022665191385070036,
+                "theoretical_theta": 0.008555922120050186
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.859375,
+                "initial_sorptivity": 0.02265821118301216,
+                "theoretical_theta": 0.00840188957478744
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.828125,
+                "initial_sorptivity": 0.022649855742884924,
+                "theoretical_theta": 0.008244671939227684
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.796875,
+                "initial_sorptivity": 0.022640126511662556,
+                "theoretical_theta": 0.008084142154809683
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.765625,
+                "initial_sorptivity": 0.022629025206273957,
+                "theoretical_theta": 0.007920158822195884
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.734375,
+                "initial_sorptivity": 0.022616553813282845,
+                "theoretical_theta": 0.007752564059762515
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.703125,
+                "initial_sorptivity": 0.02260271458851202,
+                "theoretical_theta": 0.0075811809443908605
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.671875,
+                "initial_sorptivity": 0.022587510056611717,
+                "theoretical_theta": 0.007405810430664227
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.640625,
+                "initial_sorptivity": 0.022570943010572053,
+                "theoretical_theta": 0.007226227612635474
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.609375,
+                "initial_sorptivity": 0.022553016511179576,
+                "theoretical_theta": 0.007042177148508124
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.578125,
+                "initial_sorptivity": 0.022533733886417842,
+                "theoretical_theta": 0.006853367607600687
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.546875,
+                "initial_sorptivity": 0.02251309873081212,
+                "theoretical_theta": 0.006659464412814162
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.515625,
+                "initial_sorptivity": 0.02249111490471816,
+                "theoretical_theta": 0.006460080928031933
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.484375,
+                "initial_sorptivity": 0.022467786533555,
+                "theoretical_theta": 0.00625476705865999
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.453125,
+                "initial_sorptivity": 0.022443118006981864,
+                "theoretical_theta": 0.006042994462678271
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.421875,
+                "initial_sorptivity": 0.022417113978019175,
+                "theoretical_theta": 0.0058241370553487526
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.390625,
+                "initial_sorptivity": 0.022389779362113574,
+                "theoretical_theta": 0.005597444840528394
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.359375,
+                "initial_sorptivity": 0.022361119336147102,
+                "theoretical_theta": 0.0053620080504425925
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.328125,
+                "initial_sorptivity": 0.02233113933739045,
+                "theoretical_theta": 0.005116706818409886
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.296875,
+                "initial_sorptivity": 0.022299845062400365,
+                "theoretical_theta": 0.004860138554180883
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.265625,
+                "initial_sorptivity": 0.02226724246586116,
+                "theoretical_theta": 0.00459050963389923
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.234375,
+                "initial_sorptivity": 0.022233337759370437,
+                "theoretical_theta": 0.004305467343632312
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.203125,
+                "initial_sorptivity": 0.02219813741016901,
+                "theoretical_theta": 0.004001826132607989
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.171875,
+                "initial_sorptivity": 0.022161648139815037,
+                "theoretical_theta": 0.003675093580782209
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.140625,
+                "initial_sorptivity": 0.022123876922802488,
+                "theoretical_theta": 0.0033185815384203735
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.109375,
+                "initial_sorptivity": 0.022084830985123885,
+                "theoretical_theta": 0.002921548526676571
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.078125,
+                "initial_sorptivity": 0.022044517802777497,
+                "theoretical_theta": 0.002464652016910739
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.046875,
+                "initial_sorptivity": 0.022002945100218958,
+                "theoretical_theta": 0.001905510941486396
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.015625,
+                "initial_sorptivity": 0.02196012053048991,
+                "theoretical_theta": 0.0010980060265244954
+              }
+            ],
+            "revision": 1
+          },
+          "diagnostics": {
+            "evaluations": 1188,
+            "rejected_substeps": 0,
+            "accepted_substeps": 99,
+            "events": [],
+            "integrated_exchange": 0.012845993020047936,
+            "matrix_increment": 0.012845993020047936,
+            "macro_increment": -0.012845993020047936
+          }
+        },
+        {
+          "tolerance": 1e-09,
+          "state": {
+            "time": 1.0,
+            "matrix": 0.21284602159580865,
+            "macro": 0.13715397840419133,
+            "transfer": 0.012846021595808638,
+            "patches": [
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.984375,
+                "initial_sorptivity": 0.02267786838055363,
+                "theoretical_theta": 0.009000000000000001
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.953125,
+                "initial_sorptivity": 0.022675021638382083,
+                "theoretical_theta": 0.008854879020117503
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.921875,
+                "initial_sorptivity": 0.022670795172302975,
+                "theoretical_theta": 0.008706884096926758
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.890625,
+                "initial_sorptivity": 0.022665191385070036,
+                "theoretical_theta": 0.008555922120050186
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.859375,
+                "initial_sorptivity": 0.02265821118301216,
+                "theoretical_theta": 0.00840188957478744
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.828125,
+                "initial_sorptivity": 0.022649855742884924,
+                "theoretical_theta": 0.008244671939227684
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.796875,
+                "initial_sorptivity": 0.022640126511662556,
+                "theoretical_theta": 0.008084142154809683
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.765625,
+                "initial_sorptivity": 0.022629025206273957,
+                "theoretical_theta": 0.007920158822195884
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.734375,
+                "initial_sorptivity": 0.022616553813282845,
+                "theoretical_theta": 0.007752564059762515
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.703125,
+                "initial_sorptivity": 0.02260271458851202,
+                "theoretical_theta": 0.0075811809443908605
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.671875,
+                "initial_sorptivity": 0.022587510056611717,
+                "theoretical_theta": 0.007405810430664227
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.640625,
+                "initial_sorptivity": 0.022570943010572053,
+                "theoretical_theta": 0.007226227612635474
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.609375,
+                "initial_sorptivity": 0.022553016511179576,
+                "theoretical_theta": 0.007042177148508124
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.578125,
+                "initial_sorptivity": 0.022533733886417842,
+                "theoretical_theta": 0.006853367607600687
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.546875,
+                "initial_sorptivity": 0.02251309873081212,
+                "theoretical_theta": 0.006659464412814162
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.515625,
+                "initial_sorptivity": 0.02249111490471816,
+                "theoretical_theta": 0.006460080928031933
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.484375,
+                "initial_sorptivity": 0.022467786533555,
+                "theoretical_theta": 0.00625476705865999
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.453125,
+                "initial_sorptivity": 0.022443118006981864,
+                "theoretical_theta": 0.006042994462678271
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.421875,
+                "initial_sorptivity": 0.022417113978019175,
+                "theoretical_theta": 0.0058241370553487526
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.390625,
+                "initial_sorptivity": 0.022389779362113574,
+                "theoretical_theta": 0.005597444840528394
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.359375,
+                "initial_sorptivity": 0.022361119336147102,
+                "theoretical_theta": 0.0053620080504425925
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.328125,
+                "initial_sorptivity": 0.02233113933739045,
+                "theoretical_theta": 0.005116706818409886
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.296875,
+                "initial_sorptivity": 0.022299845062400365,
+                "theoretical_theta": 0.004860138554180883
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.265625,
+                "initial_sorptivity": 0.02226724246586116,
+                "theoretical_theta": 0.00459050963389923
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.234375,
+                "initial_sorptivity": 0.022233337759370437,
+                "theoretical_theta": 0.004305467343632312
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.203125,
+                "initial_sorptivity": 0.02219813741016901,
+                "theoretical_theta": 0.004001826132607989
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.171875,
+                "initial_sorptivity": 0.022161648139815037,
+                "theoretical_theta": 0.003675093580782209
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.140625,
+                "initial_sorptivity": 0.022123876922802488,
+                "theoretical_theta": 0.0033185815384203735
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.109375,
+                "initial_sorptivity": 0.022084830679081773,
+                "theoretical_theta": 0.0029215484861910054
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.078125,
+                "initial_sorptivity": 0.022044516935687937,
+                "theoretical_theta": 0.0024646519199671793
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.046875,
+                "initial_sorptivity": 0.0220029434204283,
+                "theoretical_theta": 0.0019055107960122574
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.015625,
+                "initial_sorptivity": 0.021960118854012584,
+                "theoretical_theta": 0.0010980059427006291
+              }
+            ],
+            "revision": 1
+          },
+          "diagnostics": {
+            "evaluations": 1224,
+            "rejected_substeps": 3,
+            "accepted_substeps": 99,
+            "events": [],
+            "integrated_exchange": 0.012846021595808638,
+            "matrix_increment": 0.012846021595808638,
+            "macro_increment": -0.012846021595808638
+          }
+        },
+        {
+          "tolerance": 1e-11,
+          "state": {
+            "time": 1.0,
+            "matrix": 0.21284602439993133,
+            "macro": 0.13715397560006864,
+            "transfer": 0.012846024399931322,
+            "patches": [
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.984375,
+                "initial_sorptivity": 0.02267786838055363,
+                "theoretical_theta": 0.009000000000000001
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.953125,
+                "initial_sorptivity": 0.022675021638382083,
+                "theoretical_theta": 0.008854879020117503
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.921875,
+                "initial_sorptivity": 0.022670795267886266,
+                "theoretical_theta": 0.008706884133636216
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.890625,
+                "initial_sorptivity": 0.02266519157820409,
+                "theoretical_theta": 0.008555922192956691
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.859375,
+                "initial_sorptivity": 0.022658211476649898,
+                "theoretical_theta": 0.008401889683671228
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.828125,
+                "initial_sorptivity": 0.022649856141256614,
+                "theoretical_theta": 0.008244672084237167
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.796875,
+                "initial_sorptivity": 0.022640127019979167,
+                "theoretical_theta": 0.008084142336315018
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.765625,
+                "initial_sorptivity": 0.022629025832572685,
+                "theoretical_theta": 0.00792015904140044
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.734375,
+                "initial_sorptivity": 0.02261655456303466,
+                "theoretical_theta": 0.0077525643167644905
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.703125,
+                "initial_sorptivity": 0.02260271546489409,
+                "theoretical_theta": 0.007581181238338343
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.671875,
+                "initial_sorptivity": 0.022587511067775026,
+                "theoretical_theta": 0.007405810762196289
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.640625,
+                "initial_sorptivity": 0.022570944160992427,
+                "theoretical_theta": 0.007226227980949702
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.609375,
+                "initial_sorptivity": 0.02255301780349205,
+                "theoretical_theta": 0.007042177552032564
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.578125,
+                "initial_sorptivity": 0.02253373531498034,
+                "theoretical_theta": 0.006853368042081007
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.546875,
+                "initial_sorptivity": 0.022513100294729332,
+                "theoretical_theta": 0.006659464875427111
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.515625,
+                "initial_sorptivity": 0.02249111659338896,
+                "theoretical_theta": 0.006460081413065693
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.484375,
+                "initial_sorptivity": 0.022467788340016375,
+                "theoretical_theta": 0.0062547675615575535
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.453125,
+                "initial_sorptivity": 0.022443119915113545,
+                "theoretical_theta": 0.006042994976458448
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.421875,
+                "initial_sorptivity": 0.022417115968273237,
+                "theoretical_theta": 0.005824137572431925
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.390625,
+                "initial_sorptivity": 0.022389781414235647,
+                "theoretical_theta": 0.005597445353558912
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.359375,
+                "initial_sorptivity": 0.022361121415698088,
+                "theoretical_theta": 0.005362008549101402
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.328125,
+                "initial_sorptivity": 0.02233114141279031,
+                "theoretical_theta": 0.005116707293943735
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.296875,
+                "initial_sorptivity": 0.02229984711506177,
+                "theoretical_theta": 0.004860139001548066
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.265625,
+                "initial_sorptivity": 0.022267244413733896,
+                "theoretical_theta": 0.004590510035463484
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.234375,
+                "initial_sorptivity": 0.022233339539143263,
+                "theoretical_theta": 0.004305467688283837
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.203125,
+                "initial_sorptivity": 0.02219813894284264,
+                "theoretical_theta": 0.0040018264089146565
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.171875,
+                "initial_sorptivity": 0.02216164933302752,
+                "theoretical_theta": 0.003675093778654114
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.140625,
+                "initial_sorptivity": 0.02212387768038063,
+                "theoretical_theta": 0.0033185816520570942
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.109375,
+                "initial_sorptivity": 0.022084831194291242,
+                "theoretical_theta": 0.0029215485543468115
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.078125,
+                "initial_sorptivity": 0.022044517332680768,
+                "theoretical_theta": 0.0024646519643523276
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.046875,
+                "initial_sorptivity": 0.022002943806093505,
+                "theoretical_theta": 0.0019055108294118441
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.015625,
+                "initial_sorptivity": 0.021960118563462666,
+                "theoretical_theta": 0.0010980059281731334
+              }
+            ],
+            "revision": 1
+          },
+          "diagnostics": {
+            "evaluations": 3636,
+            "rejected_substeps": 96,
+            "accepted_substeps": 207,
+            "events": [],
+            "integrated_exchange": 0.012846024399931322,
+            "matrix_increment": 0.012846024399931322,
+            "macro_increment": -0.012846024399931322
+          }
+        },
+        {
+          "tolerance": 1e-13,
+          "state": {
+            "time": 1.0,
+            "matrix": 0.21284602437177136,
+            "macro": 0.13715397562822862,
+            "transfer": 0.012846024371771347,
+            "patches": [
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.984375,
+                "initial_sorptivity": 0.02267786838055363,
+                "theoretical_theta": 0.009000000000000001
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.953125,
+                "initial_sorptivity": 0.022675021638382083,
+                "theoretical_theta": 0.008854879020117503
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.921875,
+                "initial_sorptivity": 0.022670795266609513,
+                "theoretical_theta": 0.008706884133145871
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.890625,
+                "initial_sorptivity": 0.022665191577005778,
+                "theoretical_theta": 0.008555922192504338
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.859375,
+                "initial_sorptivity": 0.02265821147673148,
+                "theoretical_theta": 0.00840188968370148
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.828125,
+                "initial_sorptivity": 0.022649856143273483,
+                "theoretical_theta": 0.00824467208497132
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.796875,
+                "initial_sorptivity": 0.022640127023953283,
+                "theoretical_theta": 0.00808414233773406
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.765625,
+                "initial_sorptivity": 0.022629025836137028,
+                "theoretical_theta": 0.00792015904264796
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.734375,
+                "initial_sorptivity": 0.02261655456628709,
+                "theoretical_theta": 0.007752564317879367
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.703125,
+                "initial_sorptivity": 0.022602715469801866,
+                "theoretical_theta": 0.007581181239984461
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.671875,
+                "initial_sorptivity": 0.022587511070725874,
+                "theoretical_theta": 0.007405810763163789
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.640625,
+                "initial_sorptivity": 0.022570944160873116,
+                "theoretical_theta": 0.007226227980911504
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.609375,
+                "initial_sorptivity": 0.022553017799573836,
+                "theoretical_theta": 0.007042177550809103
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.578125,
+                "initial_sorptivity": 0.02253373531280537,
+                "theoretical_theta": 0.006853368041419517
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.546875,
+                "initial_sorptivity": 0.022513100292553323,
+                "theoretical_theta": 0.006659464874783439
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.515625,
+                "initial_sorptivity": 0.022491116596069283,
+                "theoretical_theta": 0.006460081413835557
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.484375,
+                "initial_sorptivity": 0.022467788345137518,
+                "theoretical_theta": 0.0062547675629832196
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.453125,
+                "initial_sorptivity": 0.022443119925136576,
+                "theoretical_theta": 0.006042994979157233
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.421875,
+                "initial_sorptivity": 0.022417115983983518,
+                "theoretical_theta": 0.005824137576513576
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.390625,
+                "initial_sorptivity": 0.02238978143158827,
+                "theoretical_theta": 0.005597445357897068
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.359375,
+                "initial_sorptivity": 0.022361121438390343,
+                "theoretical_theta": 0.005362008554542812
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.328125,
+                "initial_sorptivity": 0.022331141434316304,
+                "theoretical_theta": 0.005116707298875959
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.296875,
+                "initial_sorptivity": 0.022299847108028355,
+                "theoretical_theta": 0.004860139000015167
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.265625,
+                "initial_sorptivity": 0.022267244405182615,
+                "theoretical_theta": 0.004590510033700591
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.234375,
+                "initial_sorptivity": 0.02223333952754531,
+                "theoretical_theta": 0.004305467686037904
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.203125,
+                "initial_sorptivity": 0.022198138931568603,
+                "theoretical_theta": 0.004001826406882201
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.171875,
+                "initial_sorptivity": 0.022161649327059944,
+                "theoretical_theta": 0.003675093777664504
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.140625,
+                "initial_sorptivity": 0.022123877675663973,
+                "theoretical_theta": 0.003318581651349596
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.109375,
+                "initial_sorptivity": 0.022084831189513612,
+                "theoretical_theta": 0.00292154855371479
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.078125,
+                "initial_sorptivity": 0.02204451732959473,
+                "theoretical_theta": 0.002464651964007298
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.046875,
+                "initial_sorptivity": 0.022002943804301855,
+                "theoretical_theta": 0.0019055108292566824
+              },
+              {
+                "wet": true,
+                "event": 0,
+                "age": 0.015625,
+                "initial_sorptivity": 0.021960118567486996,
+                "theoretical_theta": 0.0010980059283743498
+              }
+            ],
+            "revision": 1
+          },
+          "diagnostics": {
+            "evaluations": 7896,
+            "rejected_substeps": 237,
+            "accepted_substeps": 421,
+            "events": [],
+            "integrated_exchange": 0.012846024371771347,
+            "matrix_increment": 0.012846024371771347,
+            "macro_increment": -0.012846024371771347
+          }
+        }
+      ]
+    }
+  ],
+  "actual_work_refusal": "Declared common-path RHS evaluation limit",
+  "refusal_native_unchanged": true,
+  "direct_smaller_retry_exact": true,
+  "warm_cold_payload_exact": true,
+  "distinct_final_ages": 8,
+  "native_refusals": {
+    "changed_live_physics": "Changed path physics",
+    "resealed_forgery": "Altered path proposal",
+    "checksum": "Path checksum",
+    "ledger": "Total stock",
+    "foreign_physics": "Path physical identity"
+  },
+  "source_sha256": "2a3db12655f438f9a76680d354f509cdea7655c4bdc74c1c11db2ca0b1a8be7d",
+  "production_changes": false,
+  "seconds": 0.2710188999772072
+}

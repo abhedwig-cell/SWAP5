@@ -1,0 +1,89 @@
+{
+  "scope": "Full wet wall, alpha0 and zero Darcy analytical finite-peak contract. Original QSorpMax=1000 and a scaled .3 discriminator. Not partial-wall cap equivalence or original production qualification.",
+  "continuous_law": "Integral min(a/(2sqrt(t)),cap) dt = a sqrt(T)-a^2/(4cap) for T>=a^2/(4cap^2).",
+  "controls": [
+    {
+      "cap": 0.3,
+      "crossover_time": 0.04000000000000001,
+      "analytic": 0.108,
+      "actual": 0.1079999999999916,
+      "error": 8.396061623727746e-15,
+      "theoretical_theta": 0.12,
+      "diagnostics": {
+        "evaluations": 468,
+        "rejected_substeps": 11,
+        "accepted_substeps": 28,
+        "events": [],
+        "integrated_exchange": 0.1079999999999916,
+        "matrix_increment": 0.1079999999999916,
+        "macro_increment": -0.1079999999999916
+      }
+    },
+    {
+      "cap": 1000.0,
+      "crossover_time": 3.5999999999999996e-09,
+      "analytic": 0.11999639999999999,
+      "actual": 0.11999640000000011,
+      "error": 1.249000902703301e-16,
+      "theoretical_theta": 0.12,
+      "diagnostics": {
+        "evaluations": 288,
+        "rejected_substeps": 5,
+        "accepted_substeps": 19,
+        "events": [],
+        "integrated_exchange": 0.11999640000000011,
+        "matrix_increment": 0.11999640000000011,
+        "macro_increment": -0.11999640000000011
+      }
+    }
+  ],
+  "original_step_average_refinement": [
+    {
+      "steps": 1,
+      "amount": 0.12,
+      "error": 0.011999999999999997
+    },
+    {
+      "steps": 4,
+      "amount": 0.12,
+      "error": 0.011999999999999997
+    },
+    {
+      "steps": 16,
+      "amount": 0.10874999999999999,
+      "error": 0.0007499999999999868
+    },
+    {
+      "steps": 64,
+      "amount": 0.10808173788646684,
+      "error": 8.173788646684277e-05
+    },
+    {
+      "steps": 256,
+      "amount": 0.10800166754873715,
+      "error": 1.6675487371498043e-06
+    },
+    {
+      "steps": 1024,
+      "amount": 0.10800000285962681,
+      "error": 2.8596268131231284e-09
+    },
+    {
+      "steps": 4096,
+      "amount": 0.10800000285962681,
+      "error": 2.8596268131231284e-09
+    },
+    {
+      "steps": 16384,
+      "amount": 0.10800000090549426,
+      "error": 9.05494262903872e-10
+    }
+  ],
+  "theoretical_reference_uncapped": true,
+  "limits": [
+    "Pointwise cap per material patch is an explicit local law; original whole-cell cap after contact weighting has a different partial-wall meaning.",
+    "Current experimental soil path without sorption_cap does not inherit finite-peak qualification.",
+    "No production coefficient or budget changed."
+  ],
+  "seconds": 0.007322999648749828
+}

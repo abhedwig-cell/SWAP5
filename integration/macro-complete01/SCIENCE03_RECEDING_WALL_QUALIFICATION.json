@@ -1,0 +1,796 @@
+{
+  "scope": "Endogenous receding level in a closed reservoir with fixed vertical material patches. Alpha0/zero-Darcy exact discrete and continuous-contact laws; nonlinear history restart separately. No rising/perched topology or production qualification.",
+  "refinement": [
+    {
+      "patches": 4,
+      "macro": 0.08166666666666966,
+      "exact_discrete": 0.08166666666666667,
+      "continuum": 0.08232174541410398,
+      "continuum_error": 0.0006550787474343123,
+      "events": 1,
+      "evaluations": 372
+    },
+    {
+      "patches": 8,
+      "macro": 0.08250000000002367,
+      "exact_discrete": 0.0825,
+      "continuum": 0.08232174541410398,
+      "continuum_error": 0.00017825458591969046,
+      "events": 3,
+      "evaluations": 1020
+    },
+    {
+      "patches": 16,
+      "macro": 0.08226010101009706,
+      "exact_discrete": 0.082260101010101,
+      "continuum": 0.08232174541410398,
+      "continuum_error": 6.164440400691085e-05,
+      "events": 5,
+      "evaluations": 1632
+    },
+    {
+      "patches": 32,
+      "macro": 0.08234302600464449,
+      "exact_discrete": 0.0823430260045215,
+      "continuum": 0.08232174541410398,
+      "continuum_error": 2.1280590540517785e-05,
+      "events": 11,
+      "evaluations": 3484
+    },
+    {
+      "patches": 64,
+      "macro": 0.0823218143650884,
+      "exact_discrete": 0.08232181436482057,
+      "continuum": 0.08232174541410398,
+      "continuum_error": 6.895098442205594e-08,
+      "events": 22,
+      "evaluations": 6804
+    },
+    {
+      "patches": 128,
+      "macro": 0.08232199338523905,
+      "exact_discrete": 0.08232199338563584,
+      "continuum": 0.08232174541410398,
+      "continuum_error": 2.479711350700242e-07,
+      "events": 43,
+      "evaluations": 13172
+    }
+  ],
+  "nonlinear_warm_cold_exact": true,
+  "nonlinear_history": [
+    {
+      "end": 0.6,
+      "state": {
+        "time": 0.6,
+        "matrix": 0.24545421994428737,
+        "macro": 0.1045457800557126,
+        "transfer": 0.04545421994428736,
+        "patches": [
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.6,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.0702648052522944
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.6,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.0702648052522944
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.6,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.0702648052522944
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.6,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.0702648052522944
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.6,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.0702648052522944
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.6,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.0702648052522944
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.6,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.0702648052522944
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.6,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.0702648052522944
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.6,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.0702648052522944
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.6,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.0702648052522944
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.6,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.0702648052522944
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.6,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.0702648052522944
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.6,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.0702648052522944
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.6,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.0702648052522944
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.6,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.0702648052522944
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.6,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.0702648052522944
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.6,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.0702648052522944
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          }
+        ],
+        "revision": 2
+      },
+      "events": [
+        {
+          "time": 0.46196141844700195,
+          "kind": "WALL_DRY",
+          "localization_stock_error": -1.9095836023552692e-14,
+          "time_bracket": 7.029377080414179e-13
+        }
+      ]
+    },
+    {
+      "end": 0.8,
+      "state": {
+        "time": 0.8,
+        "matrix": 0.25133159140322237,
+        "macro": 0.09866840859677761,
+        "transfer": 0.051331591403222354,
+        "patches": [
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.8,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.08113480845393758
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.8,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.08113480845393758
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.8,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.08113480845393758
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.8,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.08113480845393758
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.8,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.08113480845393758
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.8,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.08113480845393758
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.8,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.08113480845393758
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.8,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.08113480845393758
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.8,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.08113480845393758
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.8,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.08113480845393758
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.8,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.08113480845393758
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.8,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.08113480845393758
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.8,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.08113480845393758
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.8,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.08113480845393758
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.8,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.08113480845393758
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 0.8,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.08113480845393758
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          }
+        ],
+        "revision": 3
+      },
+      "events": [
+        {
+          "time": 0.6437990753978977,
+          "kind": "WALL_DRY",
+          "localization_stock_error": -8.18789480661053e-15,
+          "time_bracket": 6.996625501187737e-13
+        }
+      ]
+    },
+    {
+      "end": 1.0,
+      "state": {
+        "time": 1.0,
+        "matrix": 0.2562794142979831,
+        "macro": 0.09372058570201686,
+        "transfer": 0.05627941429798311,
+        "patches": [
+          {
+            "wet": true,
+            "event": 0,
+            "age": 1.0,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.09071147352221454
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 1.0,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.09071147352221454
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 1.0,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.09071147352221454
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 1.0,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.09071147352221454
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 1.0,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.09071147352221454
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 1.0,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.09071147352221454
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 1.0,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.09071147352221454
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 1.0,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.09071147352221454
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 1.0,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.09071147352221454
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 1.0,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.09071147352221454
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 1.0,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.09071147352221454
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 1.0,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.09071147352221454
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 1.0,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.09071147352221454
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 1.0,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.09071147352221454
+          },
+          {
+            "wet": true,
+            "event": 0,
+            "age": 1.0,
+            "initial_sorptivity": 0.2267786838055363,
+            "theoretical_theta": 0.09071147352221454
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          },
+          {
+            "wet": false,
+            "event": -1,
+            "age": 0.0,
+            "initial_sorptivity": 0.0,
+            "theoretical_theta": 0.0
+          }
+        ],
+        "revision": 4
+      },
+      "events": [
+        {
+          "time": 0.8672324134970262,
+          "kind": "WALL_DRY",
+          "localization_stock_error": 5.2735593669694936e-15,
+          "time_bracket": 7.154277170684509e-13
+        }
+      ]
+    }
+  ],
+  "continuous_law": "W(t)=W0*exp(-gamma*Smax*sqrt(t)/(macro_area*wall_height)), while 0<W<area*height; alpha0 and zero Darcy.",
+  "seconds": 0.8330419999547303
+}

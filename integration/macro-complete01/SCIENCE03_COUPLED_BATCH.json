@@ -1,0 +1,44 @@
+{
+  "status": "CLOSED_COMMON_PATH_AND_RECEDING_CONTACT_QUALIFIED_FULL_OPERATOR_OPEN",
+  "source_checkpoint": "c17aa8e20a94b09ef7d7a0ce59588993481a2028",
+  "assignment": "SWAP5-MACRO-SCIENCE03",
+  "implemented": [
+    "One common changing matrix stock, reservoir stock, theta-dependent exchange and per-material-wall sorption reference",
+    "Exact equal/opposite integrated transfer and bounded saturation/empty/drying events",
+    "Source-backed actual original WATCON/HCONDUC, not copied MvG formula",
+    "Owned S3P00001 native, true work-limit refusal, direct smaller retry, private proposal seals and live physical identity"
+  ],
+  "qualification": {
+    "common_path": "SCIENCE03_COUPLED_PATH_QUALIFICATION.json",
+    "independent_compiled_reference": "SCIENCE03_COUPLED_PATH_O0_O2.json",
+    "receding_contact": "SCIENCE03_RECEDING_WALL_QUALIFICATION.json",
+    "real_soil": "SCIENCE03_ORIGINAL_SOIL_PATH_QUALIFICATION.json",
+    "finite_peak": "SCIENCE03_PEAK_CAP_QUALIFICATION.json"
+  },
+  "O0_O2_scope": "12 independent manufactured Fortran controls exact; actual original hydraulic body at O0/O2 with unchanged O2 dependency pool: 72 property cases and 3 closed process paths/native exact. Not whole-model qualification.",
+  "scientific_findings": [
+    "Common variable-theta/flux history gap closed for one-cell finite-reservoir limit with prescribed contacts and endogenous receding contact.",
+    "Alpha0 receding continuum W=.15*exp(-.12*sqrt(t)/.2); 128 patches error2.479711350700242e-7cm, exact discrete stock error below4e-13cm. Error is not monotone at every grid (64-patch accidental cancellation).",
+    "Original QSorpMax=1000 changes even full-wall alpha0 integrated uptake: uncapped .12cm vs pointwise capped .1199964cm; reproduced to1.25e-16cm. Original interval-average cap is a separate temporal law, approaching the pointwise reference under refinement.",
+    "Finite-peak qualification is separate from the current uncapped soil paths. Partial-wall local and original whole-cell caps are not declared equivalent."
+  ],
+  "negative_controls": [
+    "Initial fixed-step reference did not meet2e-10 comparison; both integrators refined without changing threshold.",
+    "Receding local restart coordinate exceeded event error; tighter tolerance hit the unchanged20000-RHS budget. Shared contact sqrt(time) coordinate fixed it within13172RHS.",
+    "Initial native theta inverse failed under64calls with fixed -1e12 bracket; bounded geometric bracketing preserved64calls and2e-14theta error."
+  ],
+  "production_changes": false,
+  "original_model_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "route_cap_seconds": 20,
+  "full_operator_qualified": false,
+  "canonical_admission": false,
+  "migration_complete": false,
+  "retention": "Actual raw/native payloads, compiled controls and native soil DLLs sealed once in SCIENCE03_COUPLED_PATH_EVIDENCE.zip; accepted manifest/source identities retained. Existing raw assessor inputs and original donor pool remain named live dependencies.",
+  "next_required_work": [
+    "Close the physical interpretation of partial-wall peak limiting, rising contacts with internal inflow, and bidirectional saturated exchange before claiming a complete conservative contact operator.",
+    "Qualify independently perched/attached topology and dynamic geometry under one physical state/history owner; preserve original active physical options and parameters.",
+    "Choose and justify one operator, compose it into existing SWAP architecture (no permanent second runtime), reconcile canonical and retain full same-state/mass/native guards.",
+    "Only then qualify original day65/66, distinguishing Andelst regimes, full original/cold periods and an independent hydrologic application with O0/O2 within authorized route limits."
+  ]
+}

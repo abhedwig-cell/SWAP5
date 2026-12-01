@@ -1,7 +1,7 @@
 {
   "assignment": "SWAP5-MACRO-SCIENCE03",
   "source_baseline": "17479858fac8085550d90b711113e55726217ab3",
-  "code_checkpoint": "f16598069e0e057bc97338a264d2cde179e63386",
+  "code_checkpoint": "c17aa8e20a94b09ef7d7a0ce59588993481a2028",
   "scientific_route": "C: FULL_PRODUCTION_FORMULATION_NOT_YET_JUSTIFIED",
   "experimental_direction": "Conservative common-state contact/storage and physically defined contact history; bounded corrective research is justified by source/manual mismatches, but is not production adoption.",
   "original_day66_classification": {
@@ -102,13 +102,14 @@
     "No production admission based on a small benchmark or481day success alone"
   ],
   "next_required_work": [
-    "Define one common variable hydraulic flux/theta path and event integration contract shared by water balance and material-wall history; the current history component freezes supplied theta/Darcy per segment.",
-    "Compose and qualify that small closed coupled owner, including saturation events, stock limits, rollback and own native restart against independent references. Do not select an arbitrary endpoint root or accept the causal endpoint against the old backward-Euler residual.",
-    "Qualify real soil constitutive functions, dynamic geometry and independently perched/attached contacts on bounded process benchmarks.",
-    "Reconcile current canonical dependencies before production composition; only then qualify original day65/66 and subsequent owning application/admission gates."
+    "Close the physical interpretation of partial-wall peak limiting, rising contacts with internal inflow, and bidirectional saturated exchange before claiming a complete conservative contact operator.",
+    "Qualify independently perched/attached topology and dynamic geometry under one physical state/history owner; preserve original active physical options and parameters.",
+    "Choose and justify one operator, compose it into existing SWAP architecture (no permanent second runtime), reconcile canonical and retain full same-state/mass/native guards.",
+    "Only then qualify original day65/66, distinguishing Andelst regimes, full original/cold periods and an independent hydrologic application with O0/O2 within authorized route limits."
   ],
   "canonical_admission": false,
   "migration_complete": false,
   "retained_initial_controls": "First partial-wall weight pilot and nominal-vs-offset gate boundary failure are retained with source commits and raw observations.",
-  "moving_memory_followup": "SCIENCE03_MEMORY_BATCH.json"
+  "moving_memory_followup": "SCIENCE03_MEMORY_BATCH.json",
+  "coupled_followup": "SCIENCE03_COUPLED_BATCH.json"
 }
