@@ -61,6 +61,21 @@
           "after": "thermal_history=bool(project.input_directory and selector('SWSNOW')>0 and selector('SWCALT')!=1) or vapor_history,"
         }
       ]
+    },
+    "app/hybrid_water/ria12_event_closure.py": {
+      "parent_git_sha256": "9c1831e1eaed30e1aabd67178ea7e5628faafe12c806b6b6bf6691081384d1a2",
+      "staged_git_sha256": "4da84c90b5144f9b2b47ff53657e05865de49b7554fe89a3637a4cb26ae520c8",
+      "complete_literal_parent_inverse": true,
+      "literal_edits": [
+        {
+          "before": "fixed=dict(SWMACRO=0,SWHEA=1,SWCALT=2,SWSNOW=1,SWSOLU=1,SWFROST=0,",
+          "after": "fixed=dict(SWMACRO=0,SWHEA=1,SWSNOW=1,SWSOLU=1,SWFROST=0,"
+        },
+        {
+          "before": "            and all(selectors.get(k)==v for k,v in fixed.items())\n",
+          "after": "            and all(selectors.get(k)==v for k,v in fixed.items())\n            and (selectors.get('SWCALT')==2 or\n                 owner.get('policy')==ACTIVE_POLICY and selectors.get('SWCALT')==1)\n"
+        }
+      ]
     }
   },
   "physical_equations_changed": false,
@@ -71,5 +86,6 @@
   "existing_numeric_compositions_must_remain_exact": true,
   "compiler_executions": 0,
   "model_executions": 0,
-  "canonical_admission": false
+  "canonical_admission": false,
+  "event_closure": "Existing original implicit Snow/CDE event policy now admits active RIA analytical temperature too; same actual TimeControl and terminal water guard, no fallback or relaxed criterion"
 }
