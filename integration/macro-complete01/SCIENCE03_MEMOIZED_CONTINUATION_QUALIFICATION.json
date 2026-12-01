@@ -1,0 +1,196 @@
+{
+  "status": "SELECTED_FOURTH_OWN_CONTINUATION_QUALIFIED_WITH_EXACT_SCALAR_MEMOIZATION",
+  "source_checkpoint": "0780f8df4b685caa04b0ec4df38e30e091c3c570",
+  "contract": "Each controller owns one immutable trial history. Exact binary64 scalar query keys reuse the identical common reference result, including future contributions. Scalar results do not replace interval enclosures. No cache crosses a trial/proposal, changes native identity or enters native payload. Uncached numerical operations and source law remain unchanged.",
+  "O0_O2_states_diagnostics_reference_exact": true,
+  "second_and_third_complete_native_exact_to_uncached": true,
+  "uncached_fourth_refusal": {
+    "status": "REFUSED",
+    "reason": "Reference-history material work limit",
+    "work": 20001,
+    "trace": [
+      {
+        "head": -11.269179151994898,
+        "residual": -2.84543296314322e-09,
+        "work": 8007
+      },
+      {
+        "head": -11.269174798342021,
+        "residual": 7.163361429637222e-13,
+        "work": 15343
+      }
+    ],
+    "trial_head": -11.269174799437776,
+    "native_unchanged": true,
+    "optimization": "O0",
+    "seconds": 2.587384699843824,
+    "old": {
+      "time": 0.51953125,
+      "head": -11.642498594778099,
+      "theta": 0.4039188789436763,
+      "matrix": 0.38372293499649246,
+      "macro": 0.0019282117763618064,
+      "boundary": 0.007288764795885746,
+      "reference": 0.0016934988897654537,
+      "history": {
+        "anchor": {
+          "time": 0.5,
+          "head": -13.565932631401965,
+          "theta": 0.40268791540823556,
+          "matrix": 0.38255351963782375,
+          "macro": 0.0018652661548457447,
+          "boundary": 0.007032966315700983,
+          "reference": 0.0016314066216105896,
+          "capacity": 0.05,
+          "level": 0.037305323096914894,
+          "cohorts": [
+            {
+              "begin": 0.0,
+              "end": 0.5,
+              "theta0": 0.37093244155470373,
+              "theta1": 0.40268791540823556,
+              "reference0": 0.0,
+              "reference1": 0.0016314066216105896,
+              "w0": 0.0,
+              "dw": 0.0018652661548457447,
+              "c0": 0.06363691890105252,
+              "dc": -0.030783367511076777,
+              "first": 0.0,
+              "last": 0.44299633222861484,
+              "left": 0.0,
+              "right": 0.016526121304536727
+            },
+            {
+              "begin": 0.0,
+              "end": 0.5,
+              "theta0": 0.37093244155470373,
+              "theta1": 0.40268791540823556,
+              "reference0": 0.0,
+              "reference1": 0.0016314066216105896,
+              "w0": 0.0,
+              "dw": 0.0018652661548457447,
+              "c0": 0.05,
+              "dc": 0.0,
+              "first": 0.44299633222861484,
+              "last": 1.0,
+              "left": 0.016526121304536727,
+              "right": 0.037305323096914894
+            }
+          ],
+          "revision": 1
+        },
+        "future": [
+          {
+            "begin": 0.5,
+            "end": 0.5078125,
+            "theta0": 0.40268791540823556,
+            "theta1": 0.40318278217595754,
+            "left": 0.037305323096914894,
+            "right": 0.03785205883452957,
+            "reference_law": "COMMON_ANCHORED_HISTORY"
+          },
+          {
+            "begin": 0.5078125,
+            "end": 0.515625,
+            "theta0": 0.40318278217595754,
+            "theta1": 0.40367447277775625,
+            "left": 0.03785205883452957,
+            "right": 0.03833834962320896,
+            "reference_law": "COMMON_ANCHORED_HISTORY"
+          },
+          {
+            "begin": 0.515625,
+            "end": 0.51953125,
+            "theta0": 0.40367447277775625,
+            "theta1": 0.4039188789436763,
+            "left": 0.03833834962320896,
+            "right": 0.038564235527236125,
+            "reference_law": "COMMON_ANCHORED_HISTORY"
+          }
+        ],
+        "revision": 3
+      },
+      "revision": 3
+    },
+    "end": 0.5234375,
+    "source_native_sha256": "f41470e391d4fe5e8bc764018deac770694c7af5c8736961e3a75b12d8a30293",
+    "native_retention_seam_head": -10.5,
+    "native_retention_seam_theta": 0.4046679977760079,
+    "inventory_only_upper_theta": [
+      "0.404174399085924550208357634016499290348710229994080313525372",
+      "0.404174399085924550208357634016499290348710229994080313525374"
+    ],
+    "source_sha256": "ba9e00866ed77dcd208dee41b743ae7e8fd7757e9a160f6135802f1a17cdfcbf",
+    "scope": "Exactly one selected next step from the qualified third own state. No parameter/solver search and no field period."
+  },
+  "cached_fourth_time": 0.5234375,
+  "cached_fourth_head": -11.269174799437776,
+  "cached_fourth_work": 18868,
+  "strict_subbudget_refusal": {
+    "reason": "Reference-history material work limit",
+    "work": 10001,
+    "trace": [
+      {
+        "head": -11.269179151994898,
+        "residual": -2.84543296314322e-09,
+        "work": 7087
+      }
+    ],
+    "cap": 10000
+  },
+  "smaller_retry_direct_native_exact": true,
+  "rejected_token_refused": true,
+  "proposal_cache_cleared": true,
+  "cold_fourth_native_and_diagnostics_exact": true,
+  "independent_continuing_flux": [
+    {
+      "time_order": 8,
+      "wall_order": 4,
+      "exchange": 0.00018445135330498588,
+      "boundary": 4.6701775067537995e-05,
+      "difference_from_owner": [
+        5.421010862427522e-20,
+        5.421010862427522e-20,
+        0.0
+      ],
+      "matrix_defect": -5.095750210681871e-18,
+      "macro_defect": 1.962405932198763e-17,
+      "max_panel_work": 11593.0,
+      "time_event": 1.2875761966798923e-05
+    },
+    {
+      "time_order": 12,
+      "wall_order": 4,
+      "exchange": 0.00018445135330498574,
+      "boundary": 4.6701775067538e-05,
+      "difference_from_owner": [
+        -8.131516293641283e-20,
+        6.098637220230962e-20,
+        0.0
+      ],
+      "matrix_defect": -4.960224939121183e-18,
+      "macro_defect": 1.9488534050426942e-17,
+      "max_panel_work": 16599.0,
+      "time_event": 1.2875761966798923e-05
+    }
+  ],
+  "max_independent_difference": 8.131516293641283e-20,
+  "time8_to12_exchange_difference": 1.3552527156068805e-19,
+  "max_reference_panel_work": 16599.0,
+  "max_route_seconds": 10.453727500047535,
+  "work_cap": 20000,
+  "route_cap": 20,
+  "limitations": [
+    "Same selected static/growing unsaturated DRY context only; native retention seam remains closed.",
+    "Finite exact memoization does not establish bounded runtime for arbitrary growing histories.",
+    "Independent reference panels are separate bounded assessor routes, not one admitted proposal.",
+    "No formal all-quadrature/IEEE proof, production integration or full-field admission."
+  ],
+  "next": "Bound the remaining completed-source history evaluation cost without changing or discarding nonlinear birth maps. Recenter derived source preparation at the current state with a uniform remainder and explicit past-query fallback, and independently check the whole finite source sum before the next own step. Retention/phase and time/grid/options gates remain open.",
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}
