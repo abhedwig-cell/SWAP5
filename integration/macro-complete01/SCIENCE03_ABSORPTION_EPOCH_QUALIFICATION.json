@@ -1,0 +1,78 @@
+{
+  "status": "EXPLICIT_ABSORPTION_EPOCH_NATIVE_DRAIN_CYCLE_QUALIFIED_SELECTED",
+  "source_checkpoint": "c10281d64f7b7f74c7da8da1a0c7e9500c9bfb71",
+  "contract": "SCIENCE03_ABSORPTION_EPOCH_CONTRACT.json",
+  "implementation": "tests/macro_complete01/science03_absorption_epoch.py",
+  "native": "S3P00002",
+  "cases": 4,
+  "refinement_routes": 4,
+  "o0_o2_state_native_certificates_exact": true,
+  "actual_absorption_contribution_at_first_two_release_steps": true,
+  "closed_theoretical_reference_retained": 0.03342893954451403,
+  "activation_reference_zero_without_large_counter_subtraction": true,
+  "physical_birth_frames_retained_and_clipped_only_by_actual_recession": true,
+  "own_native_before_and_after_activation_exact": true,
+  "actual_work_refusal_rollback_direct_retry_exact": true,
+  "missing_changed_epoch_state_and_old_codec_refused": true,
+  "max_separate_stock_residual": 1.9676372076810056e-15,
+  "max_owner_work": 75,
+  "work_cap": 20000,
+  "max_root_certificate_boxes": 25,
+  "box_cap": 256,
+  "independent_fortran": "Actual native soil ABI plus256panel trapezoidal integration of pointwise wall max; no owner analytic crossing/root code reused.",
+  "max_independent_fortran_physical_difference": 5.828670879282072e-15,
+  "max_independent_fortran_head_difference": 3.819877747446299e-09,
+  "max_independent_fortran_work": 11613.0,
+  "temporal_refinement": {
+    "youngs": [
+      {
+        "head": 5.411777692643227e-06,
+        "matrix": 9.407530310312495e-12,
+        "macro": 1.2184039267781888e-07,
+        "boundary": 1.2184980020856287e-07
+      },
+      {
+        "head": 2.691149347811006e-06,
+        "matrix": 4.678146758863022e-12,
+        "macro": 6.074590224586229e-08,
+        "boundary": 6.075058039045275e-08
+      },
+      {
+        "head": 1.3418912203633226e-06,
+        "matrix": 2.332634085888685e-12,
+        "macro": 3.032935443764151e-08,
+        "boundary": 3.033168706782427e-08
+      }
+    ],
+    "ernst": [
+      {
+        "head": 5.416552539827535e-06,
+        "matrix": 9.416800672568115e-12,
+        "macro": 1.218962558044434e-07,
+        "boundary": 1.2190567260945279e-07
+      },
+      {
+        "head": 2.69353677140316e-06,
+        "matrix": 4.682698673263985e-12,
+        "macro": 6.077368472356959e-08,
+        "boundary": 6.077836742115865e-08
+      },
+      {
+        "head": 1.3430963008431718e-06,
+        "matrix": 2.3350210653916292e-12,
+        "macro": 3.034320801564849e-08,
+        "boundary": 3.034554302435398e-08
+      }
+    ]
+  },
+  "accuracy_scope": "Decreasing4/8/16/32 differences after common resolved onset prefix; not a validated continuous-time bound or full-cycle grid study.",
+  "max_route_seconds": 1.7560546002350748,
+  "route_cap": 20,
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "next": "Use an actual own drained prefix for the next saturation event; T_active=0 with receding support gives a monotone cubic event equation. Then general active-theory/birth events, topology/history cost and field integration remain required."
+}
