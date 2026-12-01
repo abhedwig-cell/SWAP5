@@ -61,11 +61,13 @@ class BirthCurve:
 
 
 class BirthOracle:
+    completed_type=CenteredSources
+
     def __init__(self,model,old,maximum_duration,tick):
         self.model=model;self.owner=model.reference;self.old=old
         model.validate(old,tick)
         self.future_end=math.nextafter(old.time+maximum_duration,math.inf)
-        self.completed=CenteredSources(self.owner,old,self.future_end,tick)
+        self.completed=self.completed_type(self.owner,old,self.future_end,tick)
         self.curves=tuple(BirthCurve(self.owner,old,i,tick) for i in range(len(old.history.future)))
         self.source_time_positive=model.source_time_margin(tick)
         if self.source_time_positive.lo<=0:raise WorkLimit('Birth oracle finite-source monotonicity premise')

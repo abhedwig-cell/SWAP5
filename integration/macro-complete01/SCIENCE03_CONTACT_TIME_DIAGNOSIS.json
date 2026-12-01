@@ -1,0 +1,147 @@
+{
+  "status": "COMPLETE_NEW_CONTACT_PARTITION_CONTROLLED_OLD_TIME_SAMPLING_DEFECT_IDENTIFIED",
+  "source_checkpoint": "5c2c54ee992495760b9503cd73011e7740565238",
+  "input_native_sha256": "7cf3b940fc4deb6699e99f444bc694cc3b4a18b3156135bf0fb4c8083af90f86",
+  "host_native_unchanged": true,
+  "O0_O2_values_exact": true,
+  "selected_sampled_duration": 0.0024458807650321965,
+  "sampled_duration_work": 19969,
+  "contact_modes": {
+    "COMPLETE_NEW_AGE_PARTITION": 2,
+    "ONE_YOUNG_CUT_WITH_GLOBAL_DARCY_TAIL": 14
+  },
+  "new_contact_derivation": "Cover the whole physical square-root-age support by outward value/derivative intervals. Do not assume one crossing. Retain proven Phi and Darcy segments; omit tiny unresolved boxes only within an explicit positive-part flux quota. Bound the directed endpoint tail separately.",
+  "new_contact_findings": [
+    {
+      "head": -0.000482078098942602,
+      "segments": [
+        "PHI"
+      ],
+      "rate_contact_error_upper": "5.70023527472550445552524596547299580833316202403199842352745E-22"
+    },
+    {
+      "head": -0.010890625570683383,
+      "segments": [
+        "PHI",
+        "BOUNDED_CONTACT",
+        "DARCY",
+        "BOUNDED_CONTACT",
+        "PHI"
+      ],
+      "rate_contact_error_upper": "2.31019412958728736781482289700045358164562347483348807637324E-18"
+    }
+  ],
+  "independent_new_contact": {
+    "method": "Separate Fortran real128 raw-history counter and adaptive positive-part integration, two requested tolerances, no assumed root count.",
+    "weighted_controls": [
+      {
+        "optimization": "O0",
+        "points": [
+          {
+            "index": 0,
+            "head": -0.000482078098942602,
+            "time_weight_days": 7.671278211577701e-08,
+            "candidate_rate": 7.876496355530168e-07,
+            "independent_rate": 7.877460558952755e-07,
+            "weighted_difference_cm": 7.396672707215353e-18,
+            "weighted_independent_estimated_error_cm": 1.5681489591173143e-20,
+            "weighted_independent_refinement_difference_cm": 1.1093348966769726e-21,
+            "weighted_contact_omission_bound_cm": 4.3728090663868395e-29,
+            "coarse_result_sha256": "5f31f5293d2693eafb9fa20e3d14bf0f7387aa0f864b9878733cc93c44f82523",
+            "fine_result_sha256": "52bb4b233ba80f62db7bf0bccc1f4a79474275bbf9d5ea6312fa70385bd6aef5"
+          },
+          {
+            "index": 1,
+            "head": -0.010890625570683383,
+            "time_weight_days": 6.848602355926358e-07,
+            "candidate_rate": 6.931550024685864e-08,
+            "independent_rate": 6.931525363908848e-08,
+            "weighted_difference_cm": -1.6889185557527621e-19,
+            "weighted_independent_estimated_error_cm": 3.2524581339963924e-20,
+            "weighted_independent_refinement_difference_cm": 9.886050290512255e-24,
+            "weighted_contact_omission_bound_cm": 1.5821600958538736e-24,
+            "coarse_result_sha256": "6ffefc3d2bc6bc16ad880a5cf140be54925cacac72f886d1988c8d3f84228ed8",
+            "fine_result_sha256": "b65a9e38e06b5b7834f253fe5435f5452fa80a18defc597de2eab2a1ec333a1c"
+          }
+        ],
+        "sum_absolute_weighted_difference_cm": 7.565564562790629e-18,
+        "candidate_native_unchanged": true,
+        "candidate_work": 19969
+      },
+      {
+        "optimization": "O2",
+        "points": [
+          {
+            "index": 0,
+            "head": -0.000482078098942602,
+            "time_weight_days": 7.671278211577701e-08,
+            "candidate_rate": 7.876496355530168e-07,
+            "independent_rate": 7.877460558952755e-07,
+            "weighted_difference_cm": 7.396672707215353e-18,
+            "weighted_independent_estimated_error_cm": 1.5681489591173143e-20,
+            "weighted_independent_refinement_difference_cm": 1.1093348966769726e-21,
+            "weighted_contact_omission_bound_cm": 4.3728090663868395e-29,
+            "coarse_result_sha256": "06046b9f86c6f1bfe535eb03af3a311ecf3f51f74ec9fe07cac752311131f644",
+            "fine_result_sha256": "7f3a1398d1c585c314cfa295bccbf375ad9110e08778d0766d328ca11dc1343d"
+          },
+          {
+            "index": 1,
+            "head": -0.010890625570683383,
+            "time_weight_days": 6.848602355926358e-07,
+            "candidate_rate": 6.931550024685864e-08,
+            "independent_rate": 6.931525363908848e-08,
+            "weighted_difference_cm": -1.6889185557527621e-19,
+            "weighted_independent_estimated_error_cm": 3.2524581339963924e-20,
+            "weighted_independent_refinement_difference_cm": 9.886050290512255e-24,
+            "weighted_contact_omission_bound_cm": 1.5821600958538736e-24,
+            "coarse_result_sha256": "20d7849dce73ce548ff5e07bd4c5ebcc48aa26ccb1762833385c72deb637a180",
+            "fine_result_sha256": "5e444b10104f39d1f789f82a9fc51993500f29aedd982840a827c2482fe417cf"
+          }
+        ],
+        "sum_absolute_weighted_difference_cm": 7.565564562790629e-18,
+        "candidate_native_unchanged": true,
+        "candidate_work": 19969
+      }
+    ],
+    "limitation": "Adaptive numerical real128 reference and two tolerances; not a formal IEEE or quadrature enclosure. Only the two late nodes of the original time-order-four rule."
+  },
+  "selected_time_panel": {
+    "pressure_range_cm": [
+      0.0,
+      0.1
+    ],
+    "time_order": 8,
+    "work": 9055,
+    "old_excess_cm": 9.821129936694473e-11,
+    "new_excess_cm": 1.5407568666994528e-13,
+    "difference_from_time_four_old_excess_cm": 2.9716570849882558e-12
+  },
+  "old_time_control": {
+    "material_nodes": 72,
+    "sampled_time_four_old_excess_cm": 9.523964228195648e-11,
+    "lower_clock_envelope_integral_cm": 1.0017058096868195e-10,
+    "upper_clock_envelope_integral_cm": 1.0017059148314989e-10,
+    "envelope_difference_cm": 1.051446793458094e-17,
+    "lower_difference_from_time_four_cm": 4.930938686725475e-12,
+    "max_order_eight_twelve_difference_cm": 2.590109293056668e-23,
+    "numerical_assessor_work": 17791,
+    "topology_assessor_work": 2327,
+    "topology_interval_boxes": 27,
+    "frozen_real_topology_cases": 144,
+    "derivation": "For each frozen finite old material point retain its original nonlinear birth reference. Bound common T(f) between directed T(1)-tau*Lupper*(1-f) and T(1)-tau*Llower*(1-f). Integrate each positive envelope excess on its actual time cut. A separate shared interval tree proves exactly one crossing over the full deficit coordinate for both recorded floating coefficient envelopes and all72points.",
+    "limitation": "Topology proof is separate from the numerical envelope quadrature. Continuous old material quadrature and the complete event remain unqualified. Assessor work is not pooled into an admitted proposal."
+  },
+  "max_route_seconds": 6.686932800337672,
+  "work_cap": 20000,
+  "route_cap_seconds": 20,
+  "endpoint_negative_control": "Preserved initial failure from a square-root-age float endpoint outside the physical support. Corrected by a directed lower endpoint and a bounded physical tail; not by an invalid-age clamp.",
+  "accepted_fill_state": false,
+  "saturation_native_committed": false,
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "next": "Use contact-aligned time integration for the existing wall in the same fixed fill context. Retain bounded clock envelopes or an equivalent controlled common-reference evaluation. Establish material and outer-time error controls and an independent integrated inventory before admission. Fit the complete root proposal within the unchanged20000work/20second caps; separate assessor budgets are not transferable. Then qualify active/closed absorption epochs, native phase transition, rollback/retry and own restart. Full geometry/options/time/grid/architecture/canonical/day65/66/full-application gates remain open."
+}

@@ -12,10 +12,12 @@ from science03_coupled_path import WorkLimit
 
 
 class FillProbe:
+    oracle_type=BirthOracle
+
     def __init__(self,model,old,tick,wall_order=8,new_order=4,time_order=4):
         self.model=model;self.old=old;self.o=model.reference;self.tick=tick
         self.maximum=.00390625;self.wall_order=wall_order;self.new_order=new_order;self.time_order=time_order
-        self.oracle=BirthOracle(model,old,self.maximum,tick)
+        self.oracle=self.oracle_type(model,old,self.maximum,tick)
         c=model.coefficients;self.a,self.ab=c[40],c[41];self.d0=.405-old.theta
         self.need=.95*self.d0;self.z0=old.macro/.05
         self.hbar=-(1-self.ab/(self.a*self.d0)*math.log1p(self.a*self.d0/self.ab))/self.a
