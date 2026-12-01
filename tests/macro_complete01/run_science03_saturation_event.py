@@ -91,7 +91,9 @@ def run():
     native_checks=[]
     for checkpoint_time in (.5,.8):
         warm=Store(nonlinear)
-        for end in (.25,checkpoint_time):warm.commit(warm.propose(end))
+        prefix=(.125,.25,.375,.5) if checkpoint_time==.5 else (.125,.25,.375,.5,.625,.75,.8)
+        for end in prefix:warm.commit(warm.propose(end))
+        assert warm.state.phase==('UNSATURATED' if checkpoint_time==.5 else 'SATURATED')
         before=nonlinear.native(warm.state);name='native-'+str(checkpoint_time)
         (RAW/(name+'-checkpoint.bin')).write_bytes(before)
         cold=Store(nonlinear,nonlinear.restore(before))
