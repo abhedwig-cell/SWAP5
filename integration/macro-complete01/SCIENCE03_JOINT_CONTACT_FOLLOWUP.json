@@ -1,0 +1,36 @@
+{
+  "status": "JOINT_CONSTANT_DARCY_COHORTS_AND_TURNING_WALL_IMPLEMENTED_BOUNDED_QUALIFICATION",
+  "source_checkpoint": "8366674f143be753aaeefebdd9e968949a1ff78e",
+  "implementation": "tests/macro_complete01/science03_rising_cohorts.py",
+  "contract": "SCIENCE03_RISING_COHORT_CONTRACT.json",
+  "results": {
+    "Darcy_composition": "SCIENCE03_COHORT_DARCY_QUALIFICATION.json",
+    "independent_compiled": "SCIENCE03_COHORT_DARCY_O0_O2.json",
+    "turning_wall": "SCIENCE03_TURNING_WALL_QUALIFICATION.json"
+  },
+  "findings": [
+    "One same-state theta/level and one integrated pointwise max flux on each actual material wetting-time distribution. Pure Darcy independently matches whole-wall quadratic to3.00e-14cm.",
+    "Four combined rising-wall controls O0/O2exact; Gauss/bisection reference differs from analytic-integral/bracketed-interpolation owner by1.77e-14cm.",
+    "One accepted history stack supports rise, recession, renewed rise. Retained strips keep original wetting-time intervals and S0; upper dry material is removed, renewed contact gets a new event.",
+    "Turning-wall supply/matrix/macro balance passes2e-14cm and own post-recession native continuation is bitexact. Successive time-grid gaps decrease; no small continuum-error bound or whole turning-wall O0/O2 claim is made."
+  ],
+  "negative_controls": [
+    "Independent pure-Darcy quadratic caught missing elapsed-time term in old-cohort physical position. Original source/postimage identity and raw failure record retained; corrected geometry passes without changing criterion.",
+    "Combined128/256level gap4.63716e-5 exceeded2e-5; refinement512/1024 reached1.16899e-5 without weakening criterion or budgets."
+  ],
+  "production_changes": false,
+  "original_model_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "full_macro_goal_achieved": false,
+  "canonical_admission": false,
+  "remaining_scientific_boundary": [
+    "Variable native K(theta)/SorpFac can destroy the proved constant-conductance monotonicity; no uniqueness theorem is inherited there.",
+    "Saturation events and positive-pressure matrix DAE must join the unsaturated cohort process under one time/stock/history transaction.",
+    "Original manual explicitly defines perched classification by0.1cm saturation deficit; a topology jump is not by itself permission to remove this physical option. Qualify its causal event/discretization contract and dynamic geometry.",
+    "Finite-peak, diffusion/other active original options, bounded history cost and actual production-native ownership are not silently covered by the new cohort controls."
+  ],
+  "next_required_work": [
+    "Join the unsaturated wall process to explicit saturation events and the already qualified saturated-pressure DAE; then qualify variable native soil coefficients and perched/dynamic geometry with bounded process cases.",
+    "Select one fully specified conservative operator, compose into existing SWAP architecture after canonical reconciliation, preserve coupled same-state/mass/native guards, and qualify original day65/66 and owning full applications."
+  ]
+}

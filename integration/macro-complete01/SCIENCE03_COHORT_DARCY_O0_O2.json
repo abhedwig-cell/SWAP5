@@ -1,0 +1,90 @@
+{
+  "scope": "Independent four-point Gauss age integral and bisection vs analytic age integral and bracketed interpolation for combined Darcy/Philip on a common rising wall. Constant conductance/linear retention only; not turning-wall or variable-K/full-original-model O0/O2.",
+  "O0_O2_exact": true,
+  "max_Python_Fortran_level_difference": 1.7735812818386876e-14,
+  "controls": [
+    {
+      "optimization": "O0",
+      "rows": [
+        {
+          "steps": 16,
+          "level": 0.23564498021282532,
+          "theta": 0.20287100395743493,
+          "flux": 0.005154041994772686,
+          "residual": -1.4779844015322396e-15
+        },
+        {
+          "steps": 32,
+          "level": 0.23600562354931398,
+          "theta": 0.2027988752901372,
+          "flux": 0.0051636938994533855,
+          "residual": -6.938893903907228e-18
+        },
+        {
+          "steps": 64,
+          "level": 0.2361882125969057,
+          "theta": 0.20276235748061885,
+          "flux": 0.0051686232754880835,
+          "residual": -6.529499163576702e-15
+        },
+        {
+          "steps": 128,
+          "level": 0.23628034933640496,
+          "theta": 0.20274393013271902,
+          "flux": 0.005171127869702403,
+          "residual": 3.941291737419306e-15
+        }
+      ],
+      "source_sha256": "8a3f42bf8075ecee4f4e9b418253fd2191cf7de764fd1a588d23aac53a19ccbe",
+      "executable_sha256": "8996ed0d07cb4caebd2dba80f50c585ea876bffb9827d5fcadf4c5f658a593de",
+      "flags": [
+        "-O0",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-g"
+      ],
+      "seconds": 0.6782343997620046
+    },
+    {
+      "optimization": "O2",
+      "rows": [
+        {
+          "steps": 16,
+          "level": 0.23564498021282532,
+          "theta": 0.20287100395743493,
+          "flux": 0.005154041994772686,
+          "residual": -1.4779844015322396e-15
+        },
+        {
+          "steps": 32,
+          "level": 0.23600562354931398,
+          "theta": 0.2027988752901372,
+          "flux": 0.0051636938994533855,
+          "residual": -6.938893903907228e-18
+        },
+        {
+          "steps": 64,
+          "level": 0.2361882125969057,
+          "theta": 0.20276235748061885,
+          "flux": 0.0051686232754880835,
+          "residual": -6.529499163576702e-15
+        },
+        {
+          "steps": 128,
+          "level": 0.23628034933640496,
+          "theta": 0.20274393013271902,
+          "flux": 0.005171127869702403,
+          "residual": 3.941291737419306e-15
+        }
+      ],
+      "source_sha256": "8a3f42bf8075ecee4f4e9b418253fd2191cf7de764fd1a588d23aac53a19ccbe",
+      "executable_sha256": "a9bce53067f9f915d81d375254b45ab600e63a1c750cb4549d5f66ce3e36a390",
+      "flags": [
+        "-O2",
+        "-ffree-line-length-none"
+      ],
+      "seconds": 0.6562606999650598
+    }
+  ]
+}
