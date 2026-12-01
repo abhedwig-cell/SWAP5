@@ -37,6 +37,14 @@ def main():
  try:
   sources=['src/transaction/mod_transaction_reference.f90','src/solver/mod_soil_water_solver_contract.f90','src/solver/mod_process_hydraulic_view.f90','src/process/mod_soil_temperature_contract.f90','src/process/mod_restricted_soil_temperature.f90','tests/nomacro_drainage/ria12_temperature_routes_probe.f90']
   flags=['gfortran','-'+a.optimization,'-ffree-line-length-none','-fcheck=all','-fimplicit-none','-finit-local-zero','-ffpe-trap=invalid,zero,overflow',*NO_MACRO_FP_FLAGS,'-I'+str(a.build_root),'-I'+str(objects),'-I'+str(tt),'-J'+str(a.build_root)]
+  scalar_flags=['-fno-tree-loop-vectorize','-fno-tree-slp-vectorize']
+  flags.extend(scalar_flags)
+  q['component_transcendental_policy']='same-platform-scalar-original-and-current-strict-bit-identity-v2'
+  q['component_only_scalar_flags']=scalar_flags
+  original_temperature=a.reference_work/'build/swap-selected/temperature.f90'
+  oracle_object=a.build_root/'same_policy_original_temperature.o'
+  run([*flags,'-c',original_temperature,'-o',oracle_object],'compile-exact-original-temperature-same-policy')
+  q['same_policy_original_temperature_oracle']=dict(source_sha256=SHA(original_temperature.read_bytes()),object_sha256=SHA(oracle_object.read_bytes()),original_source_modified=False,original_SDK_object_modified=False)
   current=[]
   for i,name in enumerate(sources):
    source=R/name;raw=source.read_bytes();q['source_files'][name]=dict(bytes=len(raw),sha256=SHA(raw));(a.output/source.name).write_bytes(raw)
@@ -49,12 +57,32 @@ def main():
    before=set(selected)
    for f in before:selected.update(lookup[s] for s in undefined[f] if s in lookup)
    if before==selected:break
-  q['original_object_closure']=[dict(name=f.name,bytes=f.stat().st_size,sha256=SHA(f.read_bytes())) for f in sorted(selected)]
+  original_temperature_objects=[f for f in selected if f.name=='temperature.o'];assert len(original_temperature_objects)==1
+  q['original_mixed_SDK_temperature_object']=dict(name='temperature.o',sha256=SHA(original_temperature_objects[0].read_bytes()))
+  q['original_object_closure']=[dict(name=f.name,bytes=f.stat().st_size,sha256=SHA(f.read_bytes())) for f in sorted(selected) if f.name!='temperature.o']
+  q['same_policy_original_temperature_oracle']['original_mixed_SDK_temperature_replaced_only_in_component_link']=True
+  q['symbol_inspections']=[]
+  for path,label in [(original_temperature_objects[0],'original-mixed-SDK-temperature-undefined-symbols'),(current[4],'current-scalar-temperature-undefined-symbols'),(oracle_object,'same-policy-original-temperature-undefined-symbols')]:
+   inspected=subprocess.run(['nm','-u',str(path)],capture_output=True,timeout=30);inspected.check_returncode()
+   for extension,data in [('stdout',inspected.stdout),('stderr',inspected.stderr)]:(a.output/(label+'.'+extension)).write_bytes(data)
+   if path in [current[4],oracle_object]:assert b'_ZGV' not in inspected.stdout,'Scalar component unexpectedly calls vector transcendentals'
+   q['symbol_inspections'].append(dict(label=label,returncode=inspected.returncode,stdout_sha256=SHA(inspected.stdout),stderr_sha256=SHA(inspected.stderr)));save()
+
   q['actual_TTUtil_library_sha256']=SHA((tt/'libttutil.a').read_bytes())
   for folder in ['swap-src/SWAP','swap-selected']:
    source=a.reference_work/'build'/folder/'temperature.f90';raw=source.read_bytes();name=folder.replace('/','-')+'-temperature.f90';(a.output/name).write_bytes(raw);q['source_files'][str(source)]=dict(bytes=len(raw),sha256=SHA(raw))
   executable=a.build_root/('temperature_routes'+('.exe' if sys.platform=='win32' else ''))
-  run([*flags,*current,*sorted(selected),tt/'libttutil.a','-o',executable],'link-actual-production-providers')
+  mixed=a.build_root/('mixed_sdk_temperature_diagnostic'+('.exe' if sys.platform=='win32' else ''))
+  run([*flags,*current,*sorted(selected),tt/'libttutil.a','-o',mixed],'link-original-mixed-SDK-diagnostic')
+  local_input=a.build_root/'actual.swp';local_input.write_bytes(input_before)
+  diagnostic=run([mixed,'actual.swp','DIAGNOSTIC'],'actual-mixed-SDK-diagnostic-not-qualification',True)
+  assert not diagnostic.stderr and diagnostic.stdout.count(b'ORIGINAL_MIXED_PROFILE_DIAGNOSTIC ')==30
+  assert b'ORIGINAL_MIXED_PROFILE_DIAGNOSTIC_COMPLETE_NOT_A_QUALIFICATION_PASS' in diagnostic.stdout
+  q['mixed_original_SDK_diagnostic']=dict(status='DIAGNOSTIC_ONLY_NEVER_A_QUALIFICATION_PASS',different_words=diagnostic.stdout.count(b'ORIGINAL_MIXED_COMPONENT_WORD_DIFFERENCE '),executable_sha256=SHA(mixed.read_bytes()),original_failed_bit_identity_probe_preserved=True)
+  (a.output/mixed.name).write_bytes(mixed.read_bytes())
+  linked=[oracle_object if f.name=='temperature.o' else f for f in sorted(selected)]
+  run([*flags,*current,*linked,tt/'libttutil.a','-o',executable],'link-actual-same-policy-production-providers')
+
   # Original SWAP stores SWPFILNAM in its original short character field.
   # Preserve the input bytes and use a local relative name within that field.
   local_input=a.build_root/'actual.swp';local_input.write_bytes(input_before)

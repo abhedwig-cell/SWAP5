@@ -1,7 +1,7 @@
 name: Original active RIA constant and analytical temperature compositions Ubuntu
 on:
   push:
-    branches: [codex/nomacro-temperature-composition25]
+    branches: [codex/nomacro-temperature-composition25, codex/nomacro-temperature-composition25-portable01]
     paths: ['.github/workflows/nomacro-temperature-composition25-ubuntu.yml']
   workflow_dispatch:
 permissions:

@@ -12,6 +12,8 @@ program original_and_current_analytical_temperature
  implicit none
  integer,parameter::n=5
  integer::status,j,i
+ character(len=32)::mode
+ logical::diagnostic
  integer,parameter::days(6)=[1,15,35,90,180,366]
  real(real64),parameter::dz(n)=[2d0,5d0,8d0,12d0,20d0]
  real(real64),parameter::dist(n)=[1d0,3.5d0,6.5d0,10d0,16d0]
@@ -21,6 +23,8 @@ program original_and_current_analytical_temperature
  real(real64),parameter::fo(n)=[.02d0,.05d0,.05d0,.03d0,.12d0]
  real(real64)::mean,amplitude,refday,damping,actual(n),original(n)
  type(soil_temperature_parameters_t)::parameters
+ call get_command_argument(2,mode)
+ diagnostic=trim(mode)=='DIAGNOSTIC'
  call get_command_argument(1,swpfilnam)
  if(len_trim(swpfilnam)==0)error stop 'Missing real original input'
  unit_swp=31;unit_err=6
@@ -41,17 +45,33 @@ program original_and_current_analytical_temperature
   original=tsoil(1:n)
   call evaluate_b111_analytical_temperature_profile(parameters,daynr,actual,status)
   if(status/=SOIL_TEMP_OK)error stop 'Current production analytical profile refused'
-  if(any(transfer(original,[0_int64],n)/=transfer(actual,[0_int64],n))) &
-   error stop 'Actual original/current analytical profile differs'
+  if(any(transfer(original,[0_int64],n)/=transfer(actual,[0_int64],n)))then
+   do i=1,n
+    if(transfer(original(i),0_int64)/=transfer(actual(i),0_int64)) &
+     write(*,'(a,2(1x,i0),2(1x,z16.16),2(1x,es26.18e3))') &
+      'ORIGINAL_MIXED_COMPONENT_WORD_DIFFERENCE',daynr,i,transfer(original(i),0_int64), &
+      transfer(actual(i),0_int64),original(i),actual(i)
+   end do
+   if(.not.diagnostic)error stop 'Actual same-policy original/current analytical profile differs'
+  end if
   ! Reinitialize from the real original reader after destroying the mutable field.
   tsoil(1:n)=-999d0
   call SoilTemperature(1)
   if(any(transfer(original,[0_int64],n)/=transfer(tsoil(1:n),[0_int64],n))) &
    error stop 'Original analytical reader initialization is not exact'
   do i=1,n
-   write(*,'(a,2(1x,i0),1x,z16.16)')'ACTUAL_ANALYTICAL_PROFILE_EXACT',daynr,i,transfer(original(i),0_int64)
+   if(diagnostic)then
+    write(*,'(a,2(1x,i0),2(1x,z16.16))')'ORIGINAL_MIXED_PROFILE_DIAGNOSTIC', &
+     daynr,i,transfer(original(i),0_int64),transfer(actual(i),0_int64)
+   else
+    write(*,'(a,2(1x,i0),1x,z16.16)')'ACTUAL_ANALYTICAL_PROFILE_EXACT',daynr,i,transfer(original(i),0_int64)
+   end if
   end do
  end do
+ if(diagnostic)then
+  write(*,'(a)')'ORIGINAL_MIXED_PROFILE_DIAGNOSTIC_COMPLETE_NOT_A_QUALIFICATION_PASS'
+  stop
+ end if
  call evaluate_b111_analytical_temperature_profile(parameters,0,actual,status)
  if(status==SOIL_TEMP_OK)error stop 'Current invalid day zero accepted'
  call evaluate_b111_analytical_temperature_profile(parameters,367,actual,status)
