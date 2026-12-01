@@ -1,0 +1,94 @@
+{
+  "status": "INDEPENDENT_RECONSTRUCTION_AND_BOUNDED_COMPONENT_TESTS_NOT_PRODUCTION_ADMISSION",
+  "authority": {
+    "manual": "Pinned 2017 report2780, equations6.24,6.29..6.38,6.54..6.64; source-bound numerical page108 visually checked",
+    "source": "Archived SWAP.ZIP. CALCGWL, MACRORATE and MACROPORE logically identical to qualified original provider after newline normalization. SHA identities in SCIENCE03_RECONCILIATION.json.",
+    "successor_manual": "https://tmp.swap.alterra.nl/manual/06_macropore_flow.html; contextual successor, not retroactive authority for changed defaults",
+    "numerical_references": ["https://pubsonline.informs.org/doi/abs/10.1287/moor.18.1.227", "https://epubs.siam.org/doi/10.1137/S1052623401383558"],
+    "limit": "Source establishes implemented choices; it does not by itself establish the uniquely correct continuous model or existence of its discrete roots."
+  },
+  "conventions": {
+    "coordinate": "z upward, surface0; pressure h and elevation eta in cm; time days",
+    "matrix": "M_i=theta_i*dz_i cm; saturated matrix theta excludes static macropore volume",
+    "macro": "W_di water stock cm; V_di geometric capacity cm; eta_d macro water elevation cm",
+    "exchange": "J_di cm/day positive out of macro into matrix, consistent with QExcMtxDmCp",
+    "vertical": "q_down=K(h)*(dh/dz+1) cm/day; finite-volume balance is upper minus lower downward face flux",
+    "history": "Age a in days, sorptivity S in cm/sqrt(day), theoretical theta_ref dimensionless; these are memory, not additional water stocks"
+  },
+  "continuous_processes": [
+    {
+      "process": "Matrix conservation",
+      "law": "dM_i/dt=q_upper-q_lower-R_i+sum_d J_di",
+      "distinction": "Conservation law; theta(h), K(h) and root extraction are closures. Cell integration is spatial discretization. Do not count macro water inside theta again."
+    },
+    {
+      "process": "Macro conservation",
+      "law": "dW_di/dt=Q_upper-Q_lower-J_di-D_di; summed dW_d/dt=I_top,d-sum_i J_di-D_d",
+      "distinction": "Conservation law with0<=W<=V. A storage reaction must modify the same exchange on both ledgers. Clipping stock alone is not a conservation proof."
+    },
+    {
+      "process": "Vertical macro transport",
+      "law": "Pooled hydrostatic closure W_d(eta)=integral A_d(z)*1[z<eta] dz; reconstruct throughflow from local conservation",
+      "distinction": "Instantaneous hydrostatic redistribution is a lumped closure. Original SWMBF2 MB kinematic wave is a separate closure, not qualified by the current constant-capacity benchmarks."
+    },
+    {
+      "process": "Unsaturated contact, sorption and Darcy",
+      "law": "j_u=max(j_Philip,C_D(h,z)*max(h_mp-h_matrix,0)); J_di is the depth integral on stored-water/unsaturated-matrix contact; C_D=8*shape*P_d*K/d_polygon^2; h_mp=max(eta_d-z,0)",
+      "units": "C_D in1/(cm*day); j in1/day; integrated J in cm/day",
+      "distinction": "Point process law, actual wall overlap, whole-cell exclusion, SorpFac and available-water projection are distinct. Original absorption option/coefficients are not replaced by the manufactured benchmark values."
+    },
+    {
+      "process": "Saturated contact and seepage",
+      "law": "Wet pore/wet matrix: j_s=C_D,sat*(h_mp-h_matrix), either sign. Wet matrix/empty pore: one-sided Ernst/Youngs seepage closure.",
+      "source_finding": "Native SATFLOW applies the matrix containing-cell fraction to incoming Darcy/seepage but not outgoing Darcy; outgoing uses MP wet fraction. Exact-source O0/O2 probes reproduce finite outgoing centre-head sign jump and analytic partial-in/out/seepage amounts.",
+      "distinction": "This source-defined asymmetry is measured, not automatically an unintended coding error. Its full-cell contribution shrinks with cell width in the constant-coefficient benchmark."
+    },
+    {
+      "process": "Storage, geometry and shrinkage",
+      "law": "W_d=sum_i W_di; V_di=V_static,di+V_dynamic,di; eta obtained by inversion of W(eta) under the hydrostatic closure",
+      "source_finding": "Standard IC additionally constrains minimum storage L=min(VOLUNDR(G_main(h)),W_old). MB may use a lower rapid-drainage floor. This is a nonlocal algebraic availability constraint, not the finite local Darcy law.",
+      "distinction": "Capacity is not water. Shrinkage needs explicit conservative redistribution/expulsion. In the native topology fixture, the G_main volume has a finite limiting jump under refinement; no physical event/impulse or finite-connection-time law is established here."
+    },
+    {
+      "process": "Drainage, interflow and lateral connections",
+      "law": "D_MB=(eta_MB-eta_drain)/resistance_actual when active, with original width/transmissivity correction; IC has no rapid drainage. Matrix-to-macro interflow is negative J.",
+      "distinction": "Resistance/connectivity are constitutive closures. Potential rates and stock-limited accepted rates are separate. Internal inflow must be debited from matrix once."
+    },
+    {
+      "process": "Surface storage and preferential infiltration",
+      "law": "dPond/dt=forcing-matrix_top-sum_d macro_top,d-runoff; direct macro input=A_surface*forcing; lateral input=pond/resistance when selected",
+      "distinction": "Surface conservation is physical; direct partition and microrelief resistance are closures. Excess macro-capacity input must be routed conservatively. Original forcing and interfaces are unchanged."
+    },
+    {
+      "process": "Contact memory and theoretical sorption",
+      "law": "Fixed wall and initial S: I_theory=S*sqrt(a), increment=S*(sqrt(a+dt)-sqrt(a)). Original theta_ref increments represent theoretical, not necessarily stock-limited actual, uptake.",
+      "source_finding": "RATE sets event termination from potential sorption. Accepted MACROSTATE advances/resets history. V44 has additional accepted-RATE token ownership and transactional restoration.",
+      "distinction": "Philip half-space behavior is constitutive; frozen within-step S is temporal discretization; one age/reference per domain/cell is a lumped history model. Moving partial wall contact generally needs an age distribution or an independently justified closure. Mean gamma or mean age cannot reproduce this history automatically."
+    }
+  ],
+  "time_discretization": {
+    "original": "Current matrix pressures are iterated while original accepted macro storage/level feed RATE. Accepted Q increments then update macro stock in MACROSTATE. This is not automatically a fully implicit solve in h and all W_d. Trial event/reference writes require rollback.",
+    "successor": "A common end-state h,W,eta and one J can be solved with conservative constraints. Moving old-level terms to end-state changes temporal discretization and must be separated from solver changes.",
+    "benchmark_scope": "Two-reservoir implicit Euler conserves water and has first-order analytic convergence. Prescribed wet/dry fronts and wall-history quadrature have separate reference limits; these are not full SWAP convergence proofs."
+  },
+  "root_assessment": {
+    "full_day66": "OPERATOR_DISCONTINUITY confirmed; full112-head root existence remains UNKNOWN",
+    "jacobian": "Existing smooth FD/rank/condition witnesses remain valid only on their tested states; they do not prove global nonsingularity or exclude every Jacobian defect",
+    "reduced_models": "Exact rational branch enumeration and restricted-pressure-family/constant-potential budget certificates prove nonexistence only for their declared reduced problems, never the full Richards system",
+    "bounded_method": "Enumerate sign/contact/projector regimes and equality faces over an explicit physical state box. Exclude only by a rigorous F interval disjoint from0; certify roots by interval Newton/Krawczyk with verified derivative enclosures. Subdivide undecided boxes; return UNKNOWN at a declared bound.",
+    "implementation_limit": "Reduced rational certificates are implemented. No validated interval extension of the full original constitutive/global-GWL/history operator is available here. FD samples and rootmaps cannot replace it.",
+    "solver_limit": "Discontinuous original F fails locally Lipschitz assumptions. Even geometric contact requires a separate regularity check of actual retention/conductivity cutoffs before semismooth Newton is justified."
+  },
+  "candidate_comparison": [
+    {"candidate":"A original discrete operator","result":"Reproducible research reference. Finite nonlocal jump remains; no accepted66. A better smooth Jacobian alone cannot remove it."},
+    {"candidate":"B continuous wall overlap","result":"Analytic constant-coefficient wall integral and continuity pass. Does not remove the independently measured G_main storage-floor jump. Real heterogeneous fluxes, moving-wall memory and geometry remain unqualified."},
+    {"candidate":"C conservative storage/contact complementarity","result":"Common-transfer bounded-stock tests conserve exactly. Actual reaction/constraint law, common water level and event/history ownership remain to be derived; do not install a complementarity solver around an unjustified physical constraint."},
+    {"candidate":"D graph completion","result":"One shadow algebraic root only. No identification of gamma as wall fraction/front location/occupation. Equal occupation fractions have different final age/reference; branch averaging is not a state law."}
+  ],
+  "decision": {
+    "route":"C: SCIENTIFIC_PRODUCTION_DECISION_NOT_YET_POSSIBLE",
+    "disposition":"Retain V44 research reference. Graph is diagnostic only. No new physical runtime, tolerance, budget or long-run campaign.",
+    "next":"Develop a conservative experimental h,W,eta/contact model and test local constitutive regularity and moving-front history before runtime integration. Source-derived whole-cell behavior, nonlocal floor and new temporal treatment require distinct controls.",
+    "still_open":"Global original root existence/uniqueness, realistic time/grid convergence, physical validity of gamma, full481days, independent hydrological application and release readiness."
+  }
+}

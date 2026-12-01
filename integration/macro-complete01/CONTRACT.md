@@ -1,5 +1,43 @@
 # MACRO-COMPLETE01: same-state coupled acceptance
 
+## SCIENCE03 independent formulation and benchmarks
+
+`SCIENCE03_RECONCILIATION.json` pins the archived original source, manual,
+compiler, current V44 executables/forcing and canonical306589fea3. No canonical
+merge or automatic inheritance of incoming output/native changes is claimed.
+`SCIENCE03_FORMULATION.json` separates conservation, constitutive laws, contact
+geometry, time integration and historical implementation choices.
+
+The first exact-source component experiments use original CALCGWL and extracted
+unchanged VOLUNDR/SATFLOW bodies with declared fixture modules, not the whole
+Andelst runtime. O0 has runtime checks; O2 is independently compiled. Both give
+identical observations. The standard IC nonlocal minimum-volume geometry keeps
+a finite0.1cm topology jump in the manufactured shrinking-air-lens family over
+five grids. The manufactured full-cell outgoing wall jump instead scales with
+cell width. Exact overlap integration has the analytic0.495cm/day flux and a
+vanishing two-sided difference. These are different discontinuities.
+
+The first wall-comparator pilot weighted outgoing SATFLOW by the matrix partial
+fraction. Direct source review and native SATFLOW controls show that original
+outgoing Darcy uses only the MP wet fraction; matrix partial weighting occurs
+on incoming Darcy/seepage. R1 corrects the comparator and the jump coefficient
+from0.3/n to0.6/n. Original pilot source, binaries and observations remain
+retained; the pilot is not a native SATFLOW equivalence proof.
+
+Independent conservative two-storage and bounded-transfer limits close their
+water ledgers and approach analytic references under refinement. Exact reduced
+root certificates do not exclude roots of the complete112-head day66 problem,
+whose existence remains UNKNOWN. Whole-system Jacobian and restart assertions
+retain only their earlier source-bound scope.
+
+Equal graph occupation fractions can give different final event clocks and
+theoretical sorption references; averaging ages also fails the square-root
+uptake identity. Gamma alone does not determine a physical commit/restart law.
+For production the scientific decision is route C, insufficient evidence; V44
+remains the research reference and graph completion remains diagnostic only.
+Experimental geometric-contact/conservative-storage work continues separately
+from runtime integration. No production physical/solver/budget change is made.
+
 Authority: new complete-migration user assignment, pinned current canonical and existing source-bound audits/B1 evidence. This contract does not promote any legacy/reference trajectory.
 
 For an active macro candidate, cached provisional convergence is insufficient. Before success, clear the three source-freezing flags, evaluate the existing complete residual at the same pressure/theta candidate using the original numerical conductivity policy, then apply the unchanged local equation, pressure increment, pond and total equation criteria. Preserve that fresh exchange for subsequent storage integration. A failed fresh check continues the same bounded Newton loop, with refreshed merit and derivative, or returns the existing refusal; no extra iteration budget, tolerance relaxation, stock correction or decoupled fallback. Nonfinite fresh residuals must refuse. Minimum-step acceptance must not bypass convergence. The current typed binding already rejects legacy fldtmin requests at validation; preserve that admitted boundary. Do not claim numerical dtmin qualification through an early input refusal. Independent integrated water inventory remains a separate required gate.
