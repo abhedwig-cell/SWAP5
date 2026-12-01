@@ -1,0 +1,57 @@
+name: Original tillage pre and post event state components without physical model days
+on:
+  push:
+    branches: [codex/nomacro-positive-aquifer-exchange29]
+    paths: ['.github/workflows/nomacro-tillage-state32-component.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nomacro-tillage-state32-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  component:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    env:
+      OMP_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      SWAP5_TEST_SELECTION_RECORD: integration/f-ci/nomacro-complete01/ORIGINAL_TILLAGE_INITIAL_STATE32_CONTRACT_V1.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install original compiler identity
+        run: sudo apt-get update && sudo apt-get install -y gfortran
+      - name: Verify component selection and restore accepted original SDK bytes
+        run: |
+          proof="$RUNNER_TEMP/tillage-state32"
+          mkdir -p "$proof/build"
+          python3 -B tests/modularity/run_modular_tests.py --check-selection tillage_state32_component > "$proof/actual-selection.json"
+          python3 -B tests/nomacro_drainage/controller_source_capsule.py --output "$proof/controller-source.tar"
+          cp .github/workflows/nomacro-tillage-state32-component.yml "$proof/actual-workflow.yml"
+          python3 -B tests/nomacro_drainage/ria12_inactive_aquifer_portable_provider.py --optimization ${{ matrix.opt }} --output "$proof/original-reuse"
+      - name: Compile actual original module and check phase ownership and native streams
+        run: |
+          python3 -B tests/nomacro_drainage/original_tillage_composed_state_probe.py --reference-work "$RUNNER_TEMP/provider" --optimization ${{ matrix.opt }} --build-${{ matrix.opt }} "$RUNNER_TEMP/tillage-state32/build" --output "$RUNNER_TEMP/tillage-state32/observations"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-tillage-state32-${{ matrix.opt }}
+          path: ${{ runner.temp }}/tillage-state32
+          if-no-files-found: error
+          retention-days: 14
