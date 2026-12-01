@@ -13,6 +13,7 @@ from ria12_temperature_routes_portable_bootstrap import native_parent
 from experimental_project import load,auxiliary_magic
 from ria12_active_state import selected
 from daily_host import build as emit
+from implicit_ria12_source_text import attributes,indexed_text
 
 
 def main():
@@ -28,6 +29,8 @@ def main():
   for stem,digest in EXPECTED.items():
    with ExitStack() as stack:
     old=Archive(GitArchiveSource(R,PARENT),stem,stack);assert old.record['sha256']==digest;addresses=locations(old,'Windows')
+    optimized=Archive(GitArchiveSource(R,PARENT),stem.replace('_O0_','_O2_'),stack)
+    addresses_by_opt={'O0':addresses,'O2':locations(optimized,'Windows')}
     for item in source['records']:
      if item['actual_original_input_archive']!=stem:continue
      case=item['case'];original_case=item['actual_original_case'];inputs=a.inputs/case
@@ -46,9 +49,8 @@ def main():
       before=emit(a.reference_work,parent_output,budget_retry=True,runtime_checkpoint=True,kernel_opt=opt,project=parent,donor_opt=opt,source_only=True)
       # Use the actual matching optimization's accepted original archive.
       if opt=='O0':previous=old
-      else:
-       previous=Archive(GitArchiveSource(R,PARENT),stem.replace('_O0_','_O2_'),stack)
-      address=locations(previous,'Windows')[original_case]['archive_build'];identity=json.loads(previous.get(address+'/BUILD.json'))['identity']
+      else:previous=optimized
+      address=addresses_by_opt[opt][original_case]['archive_build'];identity=json.loads(previous.get(address+'/BUILD.json'))['identity']
       assert set(before['generated'])==set(identity['donor_generated'])
       for name,digest in before['generated'].items():
        current=(parent_output/name).read_bytes();assert SHA(current)==digest;original=previous.get(address+'/'+name)
@@ -58,11 +60,16 @@ def main():
       after=emit(a.reference_work,output,budget_retry=True,runtime_checkpoint=True,kernel_opt=opt,project=project,donor_opt=opt,source_only=True)
       assert after['actual_head']==before['actual_head']==head and after['compiler_executions']==after['model_executions']==before['compiler_executions']==before['model_executions']==0
       assert all(SHA((output/name).read_bytes())==digest for name,digest in after['generated'].items())
-      for name,path in [('mod_aquifer_solute_reservoir.f90',R/'src/process/mod_aquifer_solute_reservoir.f90'),('original_output_aquifer_domain.f90',R/'app/hybrid_water/original_output_aquifer_domain.f90'),('ria12_active_native.f90',R/'app/hybrid_water/ria12_active_native.f90')]:
-       assert (output/name).read_bytes()==path.read_bytes(),'Changed existing physical/native provider: '+name
+      providers=[('mod_aquifer_solute_reservoir.f90',R/'src/process/mod_aquifer_solute_reservoir.f90'),('original_output_aquifer_domain.f90',R/'app/hybrid_water/original_output_aquifer_domain.f90'),('ria12_active_native.f90',R/'app/hybrid_water/ria12_active_native.f90')]
+      paths=[path.relative_to(R).as_posix() for _,path in providers];attrs,commands=attributes(R,paths);provider_custody={}
+      for name,path in providers:
+       relative=path.relative_to(R).as_posix();working=path.read_bytes();canonical=git('show','HEAD:'+relative);blob=git('rev-parse','HEAD:'+relative).decode().strip()
+       assert indexed_text(working,relative,blob,attrs[relative]),'Foreign actual working source: '+name
+       assert (output/name).read_bytes()==canonical,'Changed existing physical/native provider: '+name
+       provider_custody[name]=dict(actual_Git_blob=blob,actual_Git_sha256=SHA(canonical),actual_working_raw_sha256=SHA(working),actual_attributes=attrs[relative],emitted_bytes_exact_to_actual_Git=True,working_and_Git_byte_identities_not_conflated=True)
       for field in ['donor_flags','unchanged_donor_objects','donor_modules','ttutil_modules','ttutil_library']:assert after[field]==before[field]
       changed=sorted(name for name in set(before['generated'])|set(after['generated']) if before['generated'].get(name)!=after['generated'].get(name))
-      q['contexts'].append(dict(case=case,optimization=opt,actual_domain=domain,actual_zero_aquifer_domain=prior_domain,actual_accepted_archive=previous.record['archive'],actual_accepted_archive_sha256=previous.record['sha256'],actual_original_BUILD_sha256=SHA(previous.get(address+'/BUILD.json')),complete_old_zero_aquifer_program_closure=True,zero_aquifer_input_is_program_comparison_not_old_trajectory_rebinding=True,actual_zero_aquifer_emission=before,actual_aquifer_emission=after,actual_changed_or_added_generated_sources=changed,existing_physical_AQ_and_RIA_providers_literal=True));save()
+      q['contexts'].append(dict(case=case,optimization=opt,actual_domain=domain,actual_zero_aquifer_domain=prior_domain,actual_accepted_archive=previous.record['archive'],actual_accepted_archive_sha256=previous.record['sha256'],actual_original_BUILD_sha256=SHA(previous.get(address+'/BUILD.json')),complete_old_zero_aquifer_program_closure=True,zero_aquifer_input_is_program_comparison_not_old_trajectory_rebinding=True,actual_zero_aquifer_emission=before,actual_aquifer_emission=after,actual_changed_or_added_generated_sources=changed,existing_physical_AQ_and_RIA_providers_literal=True,actual_provider_custody=provider_custody,actual_provider_attribute_commands=commands));save()
       print('ACTUAL_AQUIFER_RIA_PROGRAM_SDK_AND_OLD_PROGRAM_CLOSURE_PASS',opt,case,flush=True)
   assert len(q['contexts'])==44
   q['status']='TWENTY_TWO_CURRENT_AQUIFER_RIA_DOMAINS44_SOURCE_SDK_CLOSURES_OLD_PROGRAMS_EXACT_PASS_NOT_MODEL_QUALIFIED'
