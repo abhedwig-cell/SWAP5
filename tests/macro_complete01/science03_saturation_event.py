@@ -143,7 +143,7 @@ class Model:
                 j,history=flux(base,base.time+duration,level,p.theta_s)
                 return duration*(v*self.boundary_head+j)-deficit,level,j,history
             e,ez,ej,eh=at_event(dt)
-            if e>=0 and ez>=0:
+            if e>=-2e-14 and ez>=0:
                 lo=0.;hi=dt
                 for _ in range(64):
                     duration=(lo+hi)/2
