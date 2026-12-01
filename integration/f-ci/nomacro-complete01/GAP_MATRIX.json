@@ -4748,7 +4748,38 @@
       "reason": "All88 selected bounded original35-day contexts have zero soil-aquifer exchange; seeded aquifer state, decay, native/input binding and cold composition pass, but these runs cannot establish active exchange trajectory coverage.",
       "next_original_input_decision": "RIA_AQUIFER27_NEXT_POSITIVE_EXCHANGE_COMPOSITION_DECISION_V1.json",
       "original_source_and_input_values_retained": true
-    }
+    },
+    "actual_committed_pushed_negatives": 4,
+    "actual_negative_baseline": "84600769e71388170a08185f998f792cb8c3080e",
+    "actual_negatives": [
+      {
+        "role": "SOURCE",
+        "head": "7c84a9353c3c86138cb796987b418b9cdf7c6394",
+        "branch": "codex/nomacro-ria-aquifer-composition27-negative-source01"
+      },
+      {
+        "role": "RAW",
+        "head": "bb8cc133c3c8925e44c48e1152358ece34701073",
+        "branch": "codex/nomacro-ria-aquifer-composition27-negative-raw01"
+      },
+      {
+        "role": "INHERITED",
+        "head": "6bbfe06e9a0f526299d4ed69db8ec3a08c6b8ba0",
+        "branch": "codex/nomacro-ria-aquifer-composition27-negative-inherited01"
+      },
+      {
+        "role": "PUBLICATION",
+        "head": "f7fa5aa8d1b79d858470bbf5177fa7b250ba5fe8",
+        "branch": "codex/nomacro-ria-aquifer-composition27-negative-publication01"
+      }
+    ],
+    "actual_negative_custody": "RIA_AQUIFER27_CURRENT_NEGATIVE_CUSTODY_RAW_V1.json",
+    "actual_negative_custody_sha256": "58f8766f54086bec7de2ed6b2b6476a1cab07b54564062fb28b2f85420526ed1",
+    "actual_baseline_PUBLIC_positive_before_after_exact": true,
+    "actual_baseline_ordinary_PUBLICATION_positive_before_after_exact": true,
+    "actual_baseline_ordinary_PUBLICATION_replay_selected": false,
+    "all_four_actual_one_file_negative_refusals": true,
+    "actual_publication_only_negative_replay_selected": true
   },
   "M27_parent_recovery_reconciliation": {
     "previous_literal_canonical": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
