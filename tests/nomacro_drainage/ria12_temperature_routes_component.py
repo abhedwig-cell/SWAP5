@@ -55,7 +55,15 @@ def main():
    source=a.reference_work/'build'/folder/'temperature.f90';raw=source.read_bytes();name=folder.replace('/','-')+'-temperature.f90';(a.output/name).write_bytes(raw);q['source_files'][str(source)]=dict(bytes=len(raw),sha256=SHA(raw))
   executable=a.build_root/('temperature_routes'+('.exe' if sys.platform=='win32' else ''))
   run([*flags,*current,*sorted(selected),tt/'libttutil.a','-o',executable],'link-actual-production-providers')
-  child=run([executable,a.input],'actual-original-and-current-profiles',True)
+  # Original SWAP stores SWPFILNAM in its original short character field.
+  # Preserve the input bytes and use a local relative name within that field.
+  local_input=a.build_root/'actual.swp';local_input.write_bytes(input_before)
+  assert local_input.read_bytes()==input_before
+  q['actual_executable_sha256']=SHA(executable.read_bytes())
+  q['actual_original_reader_argument']='actual.swp'
+  q['original_input_bytes_unchanged']=True
+  save()
+  child=run([executable,'actual.swp'],'actual-original-and-current-profiles',True)
   assert not child.stderr and child.stdout.count(b'ACTUAL_ANALYTICAL_PROFILE_EXACT ')==30
   assert b'ORIGINAL_CURRENT_ANALYTICAL_COMPONENT_30_EXACT_ROWS_TWO_INVALID_DAYS_REFUSED' in child.stdout
   (a.output/executable.name).write_bytes(executable.read_bytes());(a.output/'actual-original-input.swp').write_bytes(input_before)
