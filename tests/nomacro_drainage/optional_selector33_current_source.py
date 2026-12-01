@@ -11,7 +11,7 @@ R = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(R / 'app/hybrid_water'), str(R / 'tests/nomacro_drainage'), str(R / 'tests/nomacro_scheduled_subsurface')]
 import daily_host as host
 from experimental_project import load
-from analytical_hydraulic_archives import Archive
+from optional_selector33_archives import Archive
 from frost_boundary_git_archive import GitArchiveSource
 
 SHA = lambda raw: hashlib.sha256(raw).hexdigest()
