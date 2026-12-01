@@ -12,9 +12,10 @@ from science03_coupled_path import WorkLimit
 
 
 class SaturationRay:
-    def __init__(self,model):
+    def __init__(self,model,tick=lambda:None):
         if model.temporal_rule!='end_rate' or model.lateral_basis!='intrinsic':raise ValueError('Selected end-rate intrinsic law')
         self.model=model;self.old=model.initial()
+        if not math.isfinite(model.alpha) or model.alpha<=0:raise ValueError('Ray requires positive sorptivity exponent')
         if self.old.macro!=0 or self.old.cohorts or self.old.reference!=0:raise ValueError('Initial dry ray only')
         self.R=model.rate(0.,2.);self.V=model.vertical*.5
         if self.R<=0 or self.V<=0:raise ValueError('Selected positive constant forcing')
@@ -32,6 +33,7 @@ class SaturationRay:
                 low=math.sqrt(max(0.,1-profile.fraction(right)))
                 high=math.sqrt(max(0.,1-profile.fraction(left)));half=(high-low)/2
                 for node,weight in GAUSS:
+                    tick()
                     v=low+half*(1+node);f=1-v*v
                     f=min(profile.last,max(profile.first,f))
                     x=profile.extent(f)/W
@@ -40,11 +42,11 @@ class SaturationRay:
                     S0=model.smax*((model.soil.theta_s-theta_b)/model.range)**model.alpha
                     nodes.append(dict(f=f,x=x,weight=dx,v=v,S0=S0))
         self.K=sum(p['weight']*gamma*p['S0']/(2*p['v']) for p in nodes)/.95
-        E=(8*1.5/100)*model.soil.evaluate(0.)[1] if model.darcy else 0.
+        tick();E=(8*1.5/100)*model.soil.evaluate(0.)[1] if model.darcy else 0.
         for p in nodes:
             p['A']=p['weight']*gamma*model.smax*(self.K*(1-p['f'])/model.range)**model.alpha/(2*p['v'])
             p['B']=p['weight']*E*(1/self.C-p['x'])
-            if not (p['A']>=0 and p['B']>=0 and 0<p['f']<1 and p['weight']>0):raise ValueError('Ray coefficient positivity')
+            if not (all(math.isfinite(x) for x in p.values()) and p['A']>=0 and p['B']>=0 and 0<p['f']<1 and p['weight']>0):raise ValueError('Ray coefficient positivity')
         self.nodes=tuple(nodes)
 
     def residual(self,t):
@@ -64,13 +66,14 @@ class SaturationRay:
         amount=sum(max(p['A']*w**(1+alpha)*t**((1+alpha)/2),p['B']*t*w*w) for p in self.nodes)
         return self.D-self.V*t-amount,amount,self.K*w*math.sqrt(t)
 
-    def certify(self,max_queries=256):
+    def certify(self,max_queries=256,tick=lambda:None):
         if type(max_queries) is not int or max_queries<1:raise ValueError('Ray work bound')
         used=0;trace=[]
         def evaluate(t):
             nonlocal used
             used+=1
             if used>max_queries:raise WorkLimit('Saturation ray interval work limit')
+            tick()
             result=self.residual(t);trace.append(dict(time=str(t),residual=result.record()));return result
         # Strictly interior rational water bounds avoid outward arithmetic
         # straddling zero. This removes no potential root: the omitted end
