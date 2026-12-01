@@ -58,10 +58,18 @@ class Soil:
             raise ValueError('Unsupported native theta')
         if theta == self.theta_s:
             return 0.,self.evaluate(0.)[1]
-        lo,hi=-1e12,0.
-        if self.evaluate(lo)[0] > theta:
-            raise ValueError('Theta outside bounded inverse')
-        for _ in range(64):
+        lo,hi=-1.,0.
+        used=0
+        while True:
+            used+=1
+            value=self.evaluate(lo)[0]
+            if abs(value-theta)<2e-14:
+                return lo,self.evaluate(lo)[1]
+            if value < theta:break
+            if lo <= -1e12 or used>=64:
+                raise ValueError('Theta outside bounded inverse')
+            hi,lo=lo,10*lo
+        for _ in range(64-used):
             head=(lo+hi)/2
             current,conductivity,_=self.evaluate(head)
             if abs(current-theta)<2e-14:
