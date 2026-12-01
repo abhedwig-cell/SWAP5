@@ -100,3 +100,5 @@ def source(original):
     for old,new in changes:assert inverse.count(new)==1;inverse=inverse.replace(new,old,1)
     assert inverse==base
     return result
+
+# NEVER MERGE original workspace source ownership negative
