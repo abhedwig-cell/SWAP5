@@ -42,6 +42,14 @@ class Soil:
                     probe_sha256=self.build['probe_sha256'],layer=self.layer,
                     parameters=PARAMETERS[self.layer-1],parallel=self.parallel)
 
+    def coefficients(self):
+        function=self.library.science03_soil_coefficients
+        function.argtypes=[ctypes.c_int,ctypes.POINTER(ctypes.c_double)]
+        function.restype=None
+        values=(ctypes.c_double*42)()
+        function(self.layer,values)
+        return tuple(values)
+
     def evaluate(self, head):
         if not math.isfinite(head):
             raise ValueError('Nonfinite head')

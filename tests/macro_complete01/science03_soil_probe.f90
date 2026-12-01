@@ -27,6 +27,15 @@ subroutine science03_soil_init() bind(C)
   call calc_cofgen_extra(8)
 end subroutine
 
+subroutine science03_soil_coefficients(node,values) bind(C)
+  use iso_c_binding
+  use MOD_MvG, only: cofgen
+  implicit none
+  integer(c_int),value :: node
+  real(c_double),intent(out) :: values(42)
+  values=cofgen(1:42,node)
+end subroutine
+
 subroutine science03_soil_eval(node,head,theta,conductivity,capacity) bind(C)
   use iso_c_binding
   use MOD_MvG, only: watcon,hconduc,moiscap
