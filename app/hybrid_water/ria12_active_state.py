@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 POLICY='original-ria12-active-signed-physical-pressure-state-v2'
 REFERENCE_CORRECTION='NOMACRO-RIA12-SIGNED-PHYSICAL-PRESSURE-VAPOR-01'
-CODECS={'water':b'S5RAPW01','cde':b'S5RAPC01'}
+CODECS={'water':b'S5RAPW01','cde':b'S5RAPC01','cde_aquifer':b'S5RAQC01'}
 PROVIDER=Path(__file__).with_name('ria12_active_native.f90')
 PATCH=ROOT/'reference/swap-4.3.1/patches/NOMACRO-RIA12-ACTIVE-CONSTITUTIVE-01/source.py'
 
@@ -43,10 +43,13 @@ def text_domain(text,original_output=True):
                SWMETDETAIL=0,SWMONTH=0,SWODAT=0,SWRES=1)
     # Original read_solute_cde reads its private SWBR only for SWSOLU=1.
     # Water-only inputs may retain or omit that inactive card. Active CDE
-    # aquifer state still requires its separately qualified composition owner.
-    aquifer_allowed=(None,0,1) if s.get('SWSOLU')==0 else (0,)
+    # uses the existing aquifer ledger, native state and private selector owner.
+    aquifer_allowed=(None,0,1) if s.get('SWSOLU')==0 else (0,1)
     if any(s.get(k)!=v for k,v in fixed.items()) or s.get('SWBR') not in aquifer_allowed or s.get('SWSOLU') not in (0,1) or s.get('SWINCO') not in (1,2) or s.get('SWKIMPL') not in (0,1):
         raise ValueError('Active RIA requires its bounded original primary daily water/CDE state domain')
+    aquifer=s.get('SWSOLU')==1 and s.get('SWBR')==1
+    if aquifer and (s.get('SWDRA')!=1 or s.get('SWSNOW')!=0):
+        raise ValueError('Active RIA aquifer requires its existing drainage1 no-Snow CDE state owner')
     if s.get('SWKMEAN') not in range(1,7):
         raise ValueError('Active RIA mean7 needs its distinct original explicit input-data qualification; implicit mean7 is excluded by the original reader')
     if s.get('SWHEA')==0:
@@ -75,7 +78,7 @@ def text_domain(text,original_output=True):
     if table is None:raise ValueError('Missing original active RIA geometry')
     physical={int(line.split('!')[0].split()[1]) for line in table[1].splitlines() if line.split('!')[0].strip()}
     if physical!=set(range(1,layers+1)):raise ValueError('Active RIA parameter and geometry layers differ')
-    return dict(policy=POLICY,active_constitutive=True,models=[12]*layers,kind='cde' if s['SWSOLU'] else 'water',
+    return dict(policy=POLICY,active_constitutive=True,models=[12]*layers,kind='cde_aquifer' if aquifer else 'cde' if s['SWSOLU'] else 'water',
                 implicit=s['SWKIMPL'],mean=s['SWKMEAN'],heat=s['SWHEA'],heat_method=heat_method,snow=s['SWSNOW'],
                 drainage=s['SWDRA'],bottom=s['SWBOTB'],HeatOn=flags['HeatOn'],VaporCond=flags['VaporCond'],
                 physical_equations_changed=False,new_physical_state=False,cache_definedness_is_metadata=True,

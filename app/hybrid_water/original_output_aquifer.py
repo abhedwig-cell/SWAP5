@@ -49,6 +49,10 @@ def selection(project):
 
 def magic(project):
     selected=selection(project)
+    if selected is not None:
+        from ria12_active_state import selected as active_selected,CODECS as active_codecs
+        active=active_selected(project)
+        if active is not None and active['kind']=='cde_aquifer':return active_codecs['cde_aquifer']
     return ordinary.magic(project) if selected is None else MAGICS[selected['kind']]
 
 

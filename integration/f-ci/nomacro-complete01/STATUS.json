@@ -39183,15 +39183,17 @@
     "migrated_admission_mapping": "STILL_OPEN"
   },
   "ria_aquifer27": {
-    "status": "RECONCILED_IMPLEMENTATION_NOT_STARTED",
+    "status": "IMPLEMENTED_NOT_QUALIFIED_ACTUAL_SOURCE_PREFLIGHT_REQUIRED",
     "parent_canonical": "306589fea3353cde0fe61d04d018d3bf93cef759",
     "parent_admission_source": "5c36dcb34d33e99c6f99b24cef0e132084649b4c",
     "scope": "Compose original active RIA and existing corrected aquifer CDE native/ledger owners; daily no-Snow drainage1 only. Preserve every old zero-aquifer path.",
     "physical_equations_changed": false,
     "new_native_domain_codec_proposed": "S5RAQC01",
-    "new_native_domain_codec_enabled": false,
+    "new_native_domain_codec_enabled": true,
     "new_full_periods_selected": false,
     "canonical_admission": false,
-    "RC3_changed": false
+    "RC3_changed": false,
+    "source_edits": "RIA_AQUIFER27_PHYSICAL_SOURCE_EDITS_V1.json",
+    "original_AQ_RIA_Fortran_providers_changed": false
   }
 }
