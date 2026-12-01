@@ -1,0 +1,311 @@
+{
+  "scope": "Actual native soil layer1, variable K/SorpFac, selected sorption history and continuous wall recruitment through explicit saturation and positive-pressure DAE. All unsaturated accepted segments require full-box real-equation certificates. No original application or full floating-point proof.",
+  "controls": [
+    {
+      "label": "O0-s0.03-n16",
+      "optimization": "O0",
+      "smax": 0.03,
+      "steps": 16,
+      "end": {
+        "time": 3.0,
+        "matrix": 0.405,
+        "level": 0.7479431977642792,
+        "boundary": 0.033656197998152115,
+        "phase": "SATURATED",
+        "cohorts": [
+          {
+            "begin": 0.0,
+            "end": 0.1875,
+            "speed": 0.24832634271125567,
+            "initial_sorptivity": 0.007672100520823023
+          },
+          {
+            "begin": 0.1875,
+            "end": 0.375,
+            "speed": 0.24803371185225534,
+            "initial_sorptivity": 0.00629916043753402
+          },
+          {
+            "begin": 0.375,
+            "end": 0.5625,
+            "speed": 0.24801504134625052,
+            "initial_sorptivity": 0.00510176583691937
+          },
+          {
+            "begin": 0.5625,
+            "end": 0.75,
+            "speed": 0.2481540114700307,
+            "initial_sorptivity": 0.003991780156833324
+          },
+          {
+            "begin": 0.75,
+            "end": 0.9375,
+            "speed": 0.2483651996758837,
+            "initial_sorptivity": 0.002879078747598496
+          },
+          {
+            "begin": 0.9375,
+            "end": 1.125,
+            "speed": 0.24847167356450228,
+            "initial_sorptivity": 0.0015483791239518773
+          },
+          {
+            "begin": 1.125,
+            "end": 1.3125,
+            "speed": 0.2492343514995031,
+            "initial_sorptivity": 0.00016435899413363826
+          },
+          {
+            "begin": 1.3125,
+            "end": 1.3290834734636974,
+            "speed": 0.24933257027140218,
+            "initial_sorptivity": 0.0
+          },
+          {
+            "begin": 1.3290834734636974,
+            "end": 1.5,
+            "speed": 0.25005635757193023,
+            "initial_sorptivity": 0.0
+          },
+          {
+            "begin": 1.5,
+            "end": 1.6875,
+            "speed": 0.250058436991661,
+            "initial_sorptivity": 0.0
+          },
+          {
+            "begin": 1.6875,
+            "end": 1.875,
+            "speed": 0.2500594476402253,
+            "initial_sorptivity": 0.0
+          },
+          {
+            "begin": 1.875,
+            "end": 2.0625,
+            "speed": 0.2500594038061725,
+            "initial_sorptivity": 0.0
+          },
+          {
+            "begin": 2.0625,
+            "end": 2.25,
+            "speed": 0.2500583195417967,
+            "initial_sorptivity": 0.0
+          },
+          {
+            "begin": 2.25,
+            "end": 2.4375,
+            "speed": 0.25005620866787953,
+            "initial_sorptivity": 0.0
+          },
+          {
+            "begin": 2.4375,
+            "end": 2.625,
+            "speed": 0.2500530847783183,
+            "initial_sorptivity": 0.0
+          },
+          {
+            "begin": 2.625,
+            "end": 2.8125,
+            "speed": 0.25004896124464854,
+            "initial_sorptivity": 0.0
+          },
+          {
+            "begin": 2.8125,
+            "end": 3.0,
+            "speed": 0.2500438512204646,
+            "initial_sorptivity": 0.0
+          }
+        ],
+        "revision": 16,
+        "native_head": null
+      },
+      "events": [
+        {
+          "time": 1.3290834734636974,
+          "time_bracket": 6.821210263296962e-13,
+          "event_balance_residual": -3.669685540684531e-17,
+          "left_head": 0.0,
+          "right_head": 0.48929627450359514,
+          "matrix": 0.405,
+          "macro": 0.0660244724670343,
+          "stock_jump": 0.0,
+          "history_jump": false
+        }
+      ],
+      "native_checks": [
+        {
+          "index": 7,
+          "phase": "UNSATURATED",
+          "exact_payload": true
+        },
+        {
+          "index": 8,
+          "phase": "SATURATED",
+          "exact_payload": true
+        }
+      ],
+      "certified_unsaturated_segments": 7,
+      "union_proofs": 0,
+      "max_boxes": 7,
+      "real_work_refusal": "No remaining native event-work budget",
+      "same_failed_owner_retry_exact": true,
+      "source_checkpoint": "596c4bc4a6efdbb939fd96766b6e8a0f137e5212",
+      "seconds": 0.7408806001767516
+    },
+    {
+      "label": "O2-s0.03-n16",
+      "optimization": "O2",
+      "smax": 0.03,
+      "steps": 16,
+      "end": {
+        "time": 3.0,
+        "matrix": 0.405,
+        "level": 0.7479431977642792,
+        "boundary": 0.033656197998152115,
+        "phase": "SATURATED",
+        "cohorts": [
+          {
+            "begin": 0.0,
+            "end": 0.1875,
+            "speed": 0.24832634271125567,
+            "initial_sorptivity": 0.007672100520823023
+          },
+          {
+            "begin": 0.1875,
+            "end": 0.375,
+            "speed": 0.24803371185225534,
+            "initial_sorptivity": 0.00629916043753402
+          },
+          {
+            "begin": 0.375,
+            "end": 0.5625,
+            "speed": 0.24801504134625052,
+            "initial_sorptivity": 0.00510176583691937
+          },
+          {
+            "begin": 0.5625,
+            "end": 0.75,
+            "speed": 0.2481540114700307,
+            "initial_sorptivity": 0.003991780156833324
+          },
+          {
+            "begin": 0.75,
+            "end": 0.9375,
+            "speed": 0.2483651996758837,
+            "initial_sorptivity": 0.002879078747598496
+          },
+          {
+            "begin": 0.9375,
+            "end": 1.125,
+            "speed": 0.24847167356450228,
+            "initial_sorptivity": 0.0015483791239518773
+          },
+          {
+            "begin": 1.125,
+            "end": 1.3125,
+            "speed": 0.2492343514995031,
+            "initial_sorptivity": 0.00016435899413363826
+          },
+          {
+            "begin": 1.3125,
+            "end": 1.3290834734636974,
+            "speed": 0.24933257027140218,
+            "initial_sorptivity": 0.0
+          },
+          {
+            "begin": 1.3290834734636974,
+            "end": 1.5,
+            "speed": 0.25005635757193023,
+            "initial_sorptivity": 0.0
+          },
+          {
+            "begin": 1.5,
+            "end": 1.6875,
+            "speed": 0.250058436991661,
+            "initial_sorptivity": 0.0
+          },
+          {
+            "begin": 1.6875,
+            "end": 1.875,
+            "speed": 0.2500594476402253,
+            "initial_sorptivity": 0.0
+          },
+          {
+            "begin": 1.875,
+            "end": 2.0625,
+            "speed": 0.2500594038061725,
+            "initial_sorptivity": 0.0
+          },
+          {
+            "begin": 2.0625,
+            "end": 2.25,
+            "speed": 0.2500583195417967,
+            "initial_sorptivity": 0.0
+          },
+          {
+            "begin": 2.25,
+            "end": 2.4375,
+            "speed": 0.25005620866787953,
+            "initial_sorptivity": 0.0
+          },
+          {
+            "begin": 2.4375,
+            "end": 2.625,
+            "speed": 0.2500530847783183,
+            "initial_sorptivity": 0.0
+          },
+          {
+            "begin": 2.625,
+            "end": 2.8125,
+            "speed": 0.25004896124464854,
+            "initial_sorptivity": 0.0
+          },
+          {
+            "begin": 2.8125,
+            "end": 3.0,
+            "speed": 0.2500438512204646,
+            "initial_sorptivity": 0.0
+          }
+        ],
+        "revision": 16,
+        "native_head": null
+      },
+      "events": [
+        {
+          "time": 1.3290834734636974,
+          "time_bracket": 6.821210263296962e-13,
+          "event_balance_residual": -3.669685540684531e-17,
+          "left_head": 0.0,
+          "right_head": 0.48929627450359514,
+          "matrix": 0.405,
+          "macro": 0.0660244724670343,
+          "stock_jump": 0.0,
+          "history_jump": false
+        }
+      ],
+      "native_checks": [
+        {
+          "index": 7,
+          "phase": "UNSATURATED",
+          "exact_payload": true
+        },
+        {
+          "index": 8,
+          "phase": "SATURATED",
+          "exact_payload": true
+        }
+      ],
+      "certified_unsaturated_segments": 7,
+      "union_proofs": 0,
+      "max_boxes": 7,
+      "real_work_refusal": "No remaining native event-work budget",
+      "same_failed_owner_retry_exact": true,
+      "source_checkpoint": "596c4bc4a6efdbb939fd96766b6e8a0f137e5212",
+      "seconds": 0.7407280998304486
+    }
+  ],
+  "O0_O2_end_event_and_native_exact": true,
+  "all_warm_cold_and_actual_work_refusal_retry_exact": true,
+  "production_changes": false,
+  "original_model_periods_launched": 0
+}

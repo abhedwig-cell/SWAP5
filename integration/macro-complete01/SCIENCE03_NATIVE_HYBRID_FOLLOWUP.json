@@ -1,0 +1,66 @@
+{
+  "status": "CERTIFIED_NATIVE_COEFFICIENT_HISTORY_SATURATION_PATH_QUALIFIED_LIMITS",
+  "source_checkpoint": "d9c8f45271d30ca0bbdaca750255deb100d52fce",
+  "implementation": "tests/macro_complete01/science03_saturation_event.py",
+  "qualification": [
+    "SCIENCE03_NATIVE_HYBRID_S0.03_N16.json",
+    "SCIENCE03_NATIVE_HYBRID_S0.03_N32.json",
+    "SCIENCE03_NATIVE_HYBRID_S0.0_N32.json",
+    "SCIENCE03_NATIVE_HYBRID_S0.0_N64.json",
+    "SCIENCE03_NATIVE_HYBRID_S0.0_N128.json"
+  ],
+  "result": "Actual native soil layer1 functions, variable K/SorpFac, selected sorption and material recruitment, explicit saturation event and positive-pressure DAE now share one stock/history owner. Every accepted unsaturated segment has a complete declared real-equation interval root certificate. All selected O0/O2 end states/events/native payloads, pre/post-event cold owners and actual failed-owner smaller retries are exact.",
+  "independent_reference": {
+    "report": "SCIENCE03_NATIVE_HYBRID_CONTINUOUS_REFERENCE.json",
+    "method": "Adaptive explicit RK4/continuous-time native-soil Darcy-only ODE/DAE, independent of cohort/interval solve.",
+    "event_refinement_difference": 1.3808984866696686e-07,
+    "mass_error_max": 3.469446951953614e-16,
+    "implicit_event_errors_32_64_128": [
+      0.18085096048769045,
+      0.08997535015503089,
+      0.047542475737985646
+    ],
+    "implicit_level_errors_32_64_128": [
+      0.00020260632842450388,
+      9.96866495753812e-05,
+      4.931327539869912e-05
+    ],
+    "limit": "Selected implicit grids converge; this is not a time-converged original application or a production time-accuracy claim."
+  },
+  "interval_budget": {
+    "maximum_unchanged": 256,
+    "initial_late_state": "UNKNOWN at fixed box budget; no commit",
+    "strict_union_proof": "All unresolved boxes in one native branch can be enclosed by one physical interval with strict opposite endpoint signs and a negative derivative bound. All other boxes excluded. Count union evaluation inside the same256box budget.",
+    "same_sorption32_case_before": 256,
+    "same_sorption32_case_after": 17,
+    "physical_equations_and_guards_unchanged": true
+  },
+  "retained_negative_controls": [
+    "Original late-state UNKNOWN certificate and trial context retained.",
+    "Metadata collection initially used RAW cwd outside Git after all physical assertions passed; explicit source cwd fixed. Exact final physical hashes before/after metadata-only fix match.",
+    "Zero sorptivity took a generic fractional-power path through outward roundoff at a zero reference; exact zero-limit and known nonnegative-domain intersection fixed without changing coefficients/tolerances."
+  ],
+  "regression": "Earlier constant-coefficient saturation owner, independent12path/8left-limit Fortran controls, and source-native9Darcy/9sorption point certificates requalified after optional native integration.",
+  "scope_limits": [
+    "One uniform matrix control volume, constant geometry and fixed positive boundary/supply. No original field profile or model period launched.",
+    "Reconstructed real-equation root certificates are not formal libm/IEEE or full112-head root proofs.",
+    "No desaturation, empty-pore seepage, perched/dynamic geometry, all diffusion/peak options or long-history cost admission is inherited."
+  ],
+  "production_changes": false,
+  "original_model_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "full_macro_goal_achieved": false,
+  "canonical_admission": false,
+  "raw_route_seconds_cap": 20,
+  "selected_sorption32_seconds_after_early_union": [
+    1.2827036995440722,
+    1.3010033001191914
+  ],
+  "autonomous_goal": "User explicitly requested autonomous continuation until the full goal. Thread goal is active; a process milestone is not completion. Continue from next_required_work without another go/approval request.",
+  "next_required_work": [
+    "Derive the material-wall/reference and storage contract for actual dynamic geometry from the original manual and source; retain the documented perched/attached classification and physical options rather than silently deleting them.",
+    "Qualify that geometry/topology composition and bounded history cost; select one complete conservative operator before production composition.",
+    "Integrate into existing SWAP architecture after canonical reconciliation, preserve coupled same-state/mass/native guards, and qualify original day65/66 and owning full applications."
+  ],
+  "current_dependencies": "Registered science03-native-coefficient-root incl hybrid raw audits and current soil-certificate O0/O2 libraries remain live assessor inputs. Required unique bytes preserved in source-bound central archives."
+}

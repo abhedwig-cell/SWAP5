@@ -1,0 +1,49 @@
+{
+  "scope": "Independent adaptive explicit RK4/continuous-time saturation reference calling actual native soil functions and bounded moisture inverse. Darcy-only, no cohort solver or interval root selection reused.",
+  "controls": [
+    {
+      "tolerance": 1e-10,
+      "matrix": 0.405,
+      "level": 0.7494553359898636,
+      "boundary": 0.033958625643269034,
+      "event_time": 1.0402540917066023,
+      "rhs_calls": 1048,
+      "accepted": 50,
+      "rejected": 17,
+      "max_mass_error": 1.8735013540549517e-16
+    },
+    {
+      "tolerance": 2.5e-11,
+      "matrix": 0.405,
+      "level": 0.7494553358179682,
+      "boundary": 0.03395862560888965,
+      "event_time": 1.0402539536167537,
+      "rhs_calls": 1184,
+      "accepted": 60,
+      "rejected": 19,
+      "max_mass_error": 3.469446951953614e-16
+    }
+  ],
+  "implicit32_event_error": 0.18085096048769045,
+  "implicit32_level_error": 0.00020260632842450388,
+  "implicit_time_refinement": [
+    {
+      "steps": 32,
+      "event_error": 0.18085096048769045,
+      "level_error": 0.00020260632842450388
+    },
+    {
+      "steps": 64,
+      "event_error": 0.08997535015503089,
+      "level_error": 9.96866495753812e-05
+    },
+    {
+      "steps": 128,
+      "event_error": 0.047542475737985646,
+      "level_error": 4.931327539869912e-05
+    }
+  ],
+  "reference_reused": true,
+  "limit": "Convergent selected time grids, not a fully time-converged original application or a production time-accuracy claim.",
+  "seconds": 0.0013675997033715248
+}
