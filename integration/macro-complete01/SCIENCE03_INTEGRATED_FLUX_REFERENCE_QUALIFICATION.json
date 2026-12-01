@@ -1,0 +1,31 @@
+{
+  "status": "INDEPENDENT_NATIVE_INTEGRATED_FLUX_CONFIRMED_QUADRATURE_ACCURACY_OPEN",
+  "source_checkpoint": "fc99f7df7dd047e587a4c28830617093548952b6",
+  "source": "tests/macro_complete01/science03_integrated_flux_reference.f90",
+  "cases": 4,
+  "o0_o2_exact": true,
+  "independent": "Separate Fortran real128 wall/history arithmetic, actual pristine native soil ABI with bounded numerical theta inverse, independent input-only physical prefix/path. Does not import candidate or history Python equations.",
+  "same_rule8_max_difference": 3.663248090285398e-17,
+  "order8_to16_changes": {
+    "exchange": 3.604706139701333e-10,
+    "boundary": -3.0560948736935156e-17,
+    "reference": 2.381019719561138e-08
+  },
+  "order16_separate_path_defects": {
+    "matrix": -3.6047062990052555e-10,
+    "macro": 3.604705722198869e-10,
+    "external": -5.768063865576956e-17
+  },
+  "max_reference_work": 14536.0,
+  "work_cap": 20000,
+  "max_route_seconds": 0.37046829983592033,
+  "route_cap": 20,
+  "finding": "Independent implementation confirms the declared8point integrated equation, but16point wall/time refinement changes theory by2.38e-8 and produces separate path defects near3.60e-10. No accuracy tolerance or trajectory equivalence is inferred from algebraic closure.",
+  "next": "Qualify an explicit old-source integration rule using sqrt(age at the immutable anchor) as material coordinate. This removes the square-root corner from the analytic theoretical age increment while retaining original material/birth maps. Compare source-only8/16/32/64 and full fixed-path8/16 controls before changing the candidate/native identity or admitting water steps.",
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}
