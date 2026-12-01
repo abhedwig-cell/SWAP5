@@ -4886,7 +4886,7 @@
     "receipt": "TILLAGE_WORKSPACE34_MERGE_RECEIPT_V1.json"
   },
   "tillage_matching35": {
-    "status": "WINDOWS_ORIGINAL_REFERENCE_IEEE_AND_NATIVE_COMPONENT_PASS_INDEPENDENT_UBUNTU_AND_CURRENT_ADMISSION_PENDING",
+    "status": "WINDOWS_UBUNTU_ORIGINAL_REFERENCE_IEEE_NATIVE_AND_INDEPENDENT_PASS_CURRENT_PUBLIC_ADMISSION_PENDING",
     "actual_Windows_source": "e0e573ffc339539c3c4e40af931831af7e0c30ae",
     "raw": "ORIGINAL_TILLAGE_MATCHING35_WINDOWS_RAW_V1.json",
     "original_source_sha256": "731a873e0aa5ac25626a6d392c1668e66e57ee3fdc1d94b3eab127b8e343a486",
@@ -4895,6 +4895,14 @@
     "actual_native_corruptions": 192,
     "actual_foreign_reference_refusals": 24,
     "physical_model_days": 0,
-    "active_SWTILL_input_admitted": false
+    "active_SWTILL_input_admitted": false,
+    "actual_Ubuntu_source": "a36bf9be394e1566dd1d77e7d68598ee78aa4563",
+    "actual_Ubuntu_run": 46766927928,
+    "actual_fresh_native_cold_contexts_all_platforms": 48,
+    "actual_native_corruptions_all_platforms": 384,
+    "actual_foreign_reference_refusals_all_platforms": 48,
+    "independent": "ORIGINAL_TILLAGE_MATCHING35_FOUR_WAY_INDEPENDENT_V1.json",
+    "canonical_admission": false,
+    "next": "Seal current whole source/raw owner; verify new reference, unchanged previous dependency blobs and genuine actual parent admission, clean current public/publication and real same-body negatives. Required PR and actual canonical postimage follow. Continue next functional block afterward."
   }
 }

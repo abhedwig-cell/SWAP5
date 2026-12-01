@@ -1,5 +1,5 @@
 {
-  "status": "EXPLICIT_REFERENCE_IMPLEMENTED_NOT_COMPILED_OR_QUALIFIED",
+  "status": "WINDOWS_UBUNTU_COMPONENT_QUALIFIED_CURRENT_PUBLIC_AND_CANONICAL_ADMISSION_PENDING",
   "reference_choice": "NOMACRO-TILLAGE-MATCHING-READS-01",
   "parent_canonical": "b9200802b93ff8d9bbbdf5d078c28052a11e6dff",
   "original_source_sha256": "731a873e0aa5ac25626a6d392c1668e66e57ee3fdc1d94b3eab127b8e343a486",
@@ -21,5 +21,8 @@
   "kernel_global_B1_or_active_input_guard_changed": false,
   "scientific_equivalence": "NOT_QUALIFIED",
   "active_physical_tillage_admitted": false,
-  "authentic_physical_management_or_density_inputs_invented": false
+  "authentic_physical_management_or_density_inputs_invented": false,
+  "actual_Windows_source": "e0e573ffc339539c3c4e40af931831af7e0c30ae",
+  "actual_Ubuntu_source": "a36bf9be394e1566dd1d77e7d68598ee78aa4563",
+  "actual_Ubuntu_run": 46766927928
 }
