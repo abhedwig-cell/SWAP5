@@ -28,16 +28,41 @@ class State:
 
 class Model:
     def __init__(self,p=Parameters(smax=.03),area=.2,inflow=.05,initial_matrix=.2,
-                 darcy=0.,retention_slope=.1):
+                 darcy=0.,retention_slope=.1,receding=False,schedule=()):
         self.p,self.area,self.inflow,self.initial_matrix=p,area,inflow,initial_matrix
         if not (math.isfinite(darcy) and darcy>=0 and math.isfinite(retention_slope) and retention_slope>0):
             raise ValueError('Cohort Darcy parameters')
         self.darcy,self.retention_slope=darcy,retention_slope
+        self.receding,self.schedule=receding,tuple(tuple(x) for x in schedule)
+        last=0.
+        for end,rate in self.schedule:
+            if not(math.isfinite(end) and end>last and math.isfinite(rate) and rate>=0):
+                raise ValueError('Cohort forcing schedule')
+            last=end
         if not (p.theta_r*p.depth<initial_matrix<p.theta_s*p.depth and area>0 and inflow>0 and 0<=p.alpha<=1):
             raise ValueError('Cohort physical bounds')
 
     def identity(self):return dict(parameters=asdict(self.p),area=self.area,inflow=self.inflow,initial_matrix=self.initial_matrix,
-                                   darcy=self.darcy,retention_slope=self.retention_slope)
+                                   darcy=self.darcy,retention_slope=self.retention_slope,
+                                   receding=self.receding,schedule=[list(x) for x in self.schedule])
+
+    def supply(self,t):
+        if not self.schedule:return self.inflow*t
+        total=begin=0.
+        for end,rate in self.schedule:
+            total+=rate*max(0.,min(t,end)-begin)
+            begin=end
+        return total
+
+    def interval_rate(self,begin,end):
+        if not self.schedule:return self.inflow
+        last=0.
+        for boundary,rate in self.schedule:
+            if last<=begin<boundary:
+                if end>boundary:raise ValueError('Split at actual forcing boundary')
+                return rate
+            last=boundary
+        return 0.
 
     def age_integral(self,c,end,theta,level,cohort_end_level):
         p=self.p;u0=math.sqrt(end-c.end);u1=math.sqrt(end-c.begin)
@@ -63,7 +88,7 @@ class Model:
         crossing=(lo+hi)/2
         return phi(u0,crossing)+darcy(crossing,u1)
 
-    def theta(self,state):return (self.initial_matrix+self.inflow*state.time-self.area*state.level)/self.p.depth
+    def theta(self,state):return (self.initial_matrix+self.supply(state.time)-self.area*state.level)/self.p.depth
 
     def validate(self,state):
         if not all(math.isfinite(x) and x>=0 for x in (state.time,state.level)):
@@ -71,36 +96,58 @@ class Model:
         last=level=0.
         for c in state.cohorts:
             if not all(math.isfinite(x) for x in asdict(c).values()):raise ValueError('Cohort nonfinite')
-            if c.begin!=last or c.end<=c.begin or c.speed<0 or not 0<=c.initial_sorptivity<=self.p.smax:
+            ordered=c.begin>=last if self.receding else c.begin==last
+            if not ordered or c.end<=c.begin or c.speed<0 or not 0<=c.initial_sorptivity<=self.p.smax:
                 raise ValueError('Cohort history')
             level+=c.speed*(c.end-c.begin);last=c.end
-        if last!=state.time or abs(level-state.level)>2e-14:raise ValueError('Cohort stock/history')
+        time_valid=last<=state.time if self.receding else last==state.time
+        if not time_valid or abs(level-state.level)>2e-14:raise ValueError('Cohort stock/history')
         if not self.initial_matrix/self.p.depth<=self.theta(state)<self.p.theta_s:
             raise ValueError('Cohort matrix bounds')
-        if self.inflow*state.time-self.area*state.level < -2e-14:raise ValueError('Cohort water ledger')
+        if self.supply(state.time)-self.area*state.level < -2e-14:raise ValueError('Cohort water ledger')
 
     def advance(self,old,end,budget=20000):
         self.validate(old)
         dt=end-old.time;p=self.p
         if not math.isfinite(dt) or dt<=0:raise ValueError('Cohort time order')
         # This experiment deliberately refuses saturation rather than hiding a gate jump.
-        if self.theta(old)+self.inflow*dt/p.depth>=p.theta_s:
+        inflow=self.interval_rate(old.time,end)
+        maximum_theta=(self.initial_matrix+self.supply(end))/p.depth if self.receding else self.theta(old)+inflow*dt/p.depth
+        if maximum_theta>=p.theta_s:
             raise ValueError('Cohort saturation event needs separate contract')
         calls=0
+        def history(level,s0):
+            if not self.receding or level>old.level:
+                speed=(level-old.level)/dt
+                return old.cohorts+(Cohort(old.time,end,speed,s0),)
+            remaining=level;kept=[]
+            for c in old.cohorts:
+                width=c.speed*(c.end-c.begin)
+                if remaining<=0:break
+                if width<=remaining:
+                    kept.append(c);remaining-=width
+                else:
+                    kept.append(Cohort(c.begin,c.begin+remaining/c.speed,c.speed,c.initial_sorptivity))
+                    break
+            return tuple(kept)
         def residual(level):
             nonlocal calls
-            theta=(self.initial_matrix+self.inflow*end-self.area*level)/p.depth
+            theta=(self.initial_matrix+self.supply(end)-self.area*level)/p.depth
             s0=p.smax*((p.theta_s-theta)/(p.theta_s-p.theta_r))**p.alpha
             speed=(level-old.level)/dt
             amount=0.
             cohort_level=0.
-            for c in (*old.cohorts,Cohort(old.time,end,speed,s0)):
+            for c in history(level,s0):
                 calls+=1
                 if calls>budget:raise RuntimeError('Declared cohort age-integral work limit')
                 cohort_level+=c.speed*(c.end-c.begin)
                 amount+=c.speed*self.age_integral(c,end,theta,level,cohort_level)
-            return self.area*speed+amount-self.inflow,s0,speed,theta
-        lo=old.level;hi=lo+self.inflow*dt/self.area
+            return self.area*speed+amount-inflow,s0,speed,theta
+        lo=0. if self.receding else old.level;hi=old.level+inflow*dt/self.area
+        if hi==0.:
+            candidate=State(end,0.,())
+            self.validate(candidate)
+            return candidate,dict(balance_residual=0.,iterations=0,age_integrals=0,theta=self.theta(candidate),macro=0.,matrix_gain=self.supply(end))
         rlo=residual(lo)[0];rhi=residual(hi)[0]
         if rlo>2e-14:raise ValueError('Outside monotone rising regime')
         if rhi<-2e-14:raise RuntimeError('Invalid rising bracket')
@@ -112,10 +159,10 @@ class Model:
             if r>0:hi,rhi=level,r
             else:lo,rlo=level,r
         else:raise RuntimeError('Declared cohort bisection limit')
-        candidate=State(end,level,old.cohorts+(Cohort(old.time,end,speed,s0),))
+        candidate=State(end,level,history(level,s0))
         self.validate(candidate)
         return candidate,dict(balance_residual=r,iterations=iterations,age_integrals=calls,theta=theta,
-                              macro=self.area*level,matrix_gain=self.inflow*end-self.area*level)
+                              macro=self.area*level,matrix_gain=self.supply(end)-self.area*level)
 
     def native(self,state):
         self.validate(state);body=encoded(dict(identity=self.identity(),state=asdict(state)))
