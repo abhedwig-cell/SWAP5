@@ -137,10 +137,38 @@ def child(opt,seep):
     print(json.dumps({k:report[k] for k in ('optimization','seepage','seconds','closed_theoretical_contribution','actual_absorption_winning_at_first_two_steps')}))
 
 
+def refine(opt,seep):
+    begin=time.monotonic()
+    native=json.loads((SOILS/('soil-build-'+opt+'.json')).read_text())
+    calibration=json.loads((RECORD/'SCIENCE03_REFERENCE_BASIS_QUALIFICATION.json').read_text())['original_parlange'][0]
+    rows=[]
+    for n in (4,8,16,32):
+        model=EpochModel(Soil(native,1),calibration,seep);store=Store(model)
+        for end in (1.3,1.3000001,1.3000002):store.commit(store.propose(end))
+        start=store.state.time;trace=[]
+        for i in range(1,n+1):
+            end=1.32 if i==n else start+(1.32-start)*i/n
+            p=store.propose(end);store.commit(p)
+            trace.append(dict(state=asdict(store.state),info=p.diagnostics))
+        rows.append(dict(n=n,final=asdict(store.state),trace=trace,native_sha256=hashlib.sha256(model.native(store.state)).hexdigest()))
+    changes=[]
+    for a,b in zip(rows,rows[1:]):
+        changes.append({k:abs(a['final'][k]-b['final'][k]) for k in ('head','matrix','macro','boundary')})
+    for key in ('head','matrix','macro','boundary'):
+        assert all(a[key]>b[key] for a,b in zip(changes,changes[1:])),(key,changes)
+    result=dict(optimization=opt,seepage=seep,rows=rows,successive_changes=changes,seconds=time.monotonic()-begin,
+        scope='Native receding-drain refinement after identical resolved activation prefix, same law and budgets. Decreasing differences are empirical convergence evidence, not a validated continuous-time error bound or full-cycle grid study.')
+    (RAW/(opt+'-'+seep+'-refinement.json')).write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(dict(optimization=opt,seepage=seep,seconds=result['seconds'],successive_changes=changes)))
+
+
 if __name__=='__main__':
     if sys.argv[1]=='build':build(sys.argv[2])
     elif sys.argv[1]=='child':child(sys.argv[2],sys.argv[3])
+    elif sys.argv[1]=='refine-child':refine(sys.argv[2],sys.argv[3])
     else:
-        row=command([sys.executable,'-B',Path(__file__).resolve(),'child',*sys.argv[1:]],RAW,20)
+        mode='refine-child' if sys.argv[1]=='refine' else 'child'
+        args=sys.argv[2:] if mode=='refine-child' else sys.argv[1:]
+        row=command([sys.executable,'-B',Path(__file__).resolve(),mode,*args],RAW,20)
         (RAW/('-'.join(sys.argv[1:])+'-route.json')).write_text(json.dumps(row,indent=2)+'\n')
         print(json.dumps(row));assert row['returncode']==0
