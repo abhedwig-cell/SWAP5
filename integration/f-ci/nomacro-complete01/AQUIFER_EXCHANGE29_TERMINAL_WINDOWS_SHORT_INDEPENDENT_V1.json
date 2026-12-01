@@ -1,0 +1,114 @@
+{
+  "O0-box-release-full35": {
+    "status": "ACTUAL_IMPLICIT_RIA12_PHYSICAL_NATIVE_COLD_PASS_NOT_ADMITTED",
+    "water": {
+      "days": 35,
+      "independent_Decimal80_water_max_cm": "9.96938847E-11",
+      "independent_Decimal80_solute_max_mg_cm2": "0",
+      "every_chemical_prefix_max_mg_cm2": "0",
+      "unchanged_daily_limits": true,
+      "accumulated_water_limit_not_invented": true
+    },
+    "compound": {
+      "status": "INDEPENDENT_DECIMAL80_SOIL_AQUIFER_STOCK_EXCHANGE_AND_COMPOUND_BUDGET_PASS",
+      "max_abs": {
+        "soil": "0",
+        "aquifer": "1.0128E-13",
+        "exchange": "0",
+        "compound": "1.0128E-13",
+        "stock": "7.00E-15",
+        "water": "0"
+      },
+      "actual_days_with_nonzero_aquifer_soil_exchange": 0,
+      "unchanged_chemical_limit": "1e-10",
+      "new_thermal_total_water_limit_invented": false,
+      "whole_daily_ledger_sha256": "ead8011d549df234c21b285b6b0cd8b39db68a3cd9e288d0f6105d90f15d9432"
+    },
+    "seconds": 106.05477570043877,
+    "cold": 3
+  },
+  "O0-soil-transfer-full35": {
+    "status": "ACTUAL_IMPLICIT_RIA12_PHYSICAL_NATIVE_COLD_PASS_NOT_ADMITTED",
+    "water": {
+      "days": 35,
+      "independent_Decimal80_water_max_cm": "9.96938847E-11",
+      "independent_Decimal80_solute_max_mg_cm2": "1.899E-14",
+      "every_chemical_prefix_max_mg_cm2": "2.4874E-14",
+      "unchanged_daily_limits": true,
+      "accumulated_water_limit_not_invented": true
+    },
+    "compound": {
+      "status": "INDEPENDENT_DECIMAL80_SOIL_AQUIFER_STOCK_EXCHANGE_AND_COMPOUND_BUDGET_PASS",
+      "max_abs": {
+        "soil": "1.899E-14",
+        "aquifer": "8.72E-16",
+        "exchange": "3.066E-15",
+        "compound": "1.913113E-14",
+        "stock": "2.50E-16",
+        "water": "0"
+      },
+      "actual_days_with_nonzero_aquifer_soil_exchange": 35,
+      "unchanged_chemical_limit": "1e-10",
+      "new_thermal_total_water_limit_invented": false,
+      "whole_daily_ledger_sha256": "3695542117543e64931ee01e9f2df212b62cfad6d9d406aa5cd4d0eb7e13124f"
+    },
+    "seconds": 89.05761140026152,
+    "cold": 3
+  },
+  "O2-box-release-full35": {
+    "status": "ACTUAL_IMPLICIT_RIA12_PHYSICAL_NATIVE_COLD_PASS_NOT_ADMITTED",
+    "water": {
+      "days": 35,
+      "independent_Decimal80_water_max_cm": "9.96938847E-11",
+      "independent_Decimal80_solute_max_mg_cm2": "0",
+      "every_chemical_prefix_max_mg_cm2": "0",
+      "unchanged_daily_limits": true,
+      "accumulated_water_limit_not_invented": true
+    },
+    "compound": {
+      "status": "INDEPENDENT_DECIMAL80_SOIL_AQUIFER_STOCK_EXCHANGE_AND_COMPOUND_BUDGET_PASS",
+      "max_abs": {
+        "soil": "0",
+        "aquifer": "1.0128E-13",
+        "exchange": "0",
+        "compound": "1.0128E-13",
+        "stock": "7.00E-15",
+        "water": "0"
+      },
+      "actual_days_with_nonzero_aquifer_soil_exchange": 0,
+      "unchanged_chemical_limit": "1e-10",
+      "new_thermal_total_water_limit_invented": false,
+      "whole_daily_ledger_sha256": "ead8011d549df234c21b285b6b0cd8b39db68a3cd9e288d0f6105d90f15d9432"
+    },
+    "seconds": 110.74463810026646,
+    "cold": 3
+  },
+  "O2-soil-transfer-full35": {
+    "status": "ACTUAL_IMPLICIT_RIA12_PHYSICAL_NATIVE_COLD_PASS_NOT_ADMITTED",
+    "water": {
+      "days": 35,
+      "independent_Decimal80_water_max_cm": "9.96938847E-11",
+      "independent_Decimal80_solute_max_mg_cm2": "1.899E-14",
+      "every_chemical_prefix_max_mg_cm2": "2.4874E-14",
+      "unchanged_daily_limits": true,
+      "accumulated_water_limit_not_invented": true
+    },
+    "compound": {
+      "status": "INDEPENDENT_DECIMAL80_SOIL_AQUIFER_STOCK_EXCHANGE_AND_COMPOUND_BUDGET_PASS",
+      "max_abs": {
+        "soil": "1.899E-14",
+        "aquifer": "8.72E-16",
+        "exchange": "3.066E-15",
+        "compound": "1.913113E-14",
+        "stock": "2.50E-16",
+        "water": "0"
+      },
+      "actual_days_with_nonzero_aquifer_soil_exchange": 35,
+      "unchanged_chemical_limit": "1e-10",
+      "new_thermal_total_water_limit_invented": false,
+      "whole_daily_ledger_sha256": "3695542117543e64931ee01e9f2df212b62cfad6d9d406aa5cd4d0eb7e13124f"
+    },
+    "seconds": 114.12488669995219,
+    "cold": 3
+  }
+}
