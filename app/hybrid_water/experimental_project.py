@@ -23,9 +23,9 @@ def switches(text):
             raise ValueError('Ambiguous/noninteger process selector: '+name)
         result[name] = int(value)
     # Original readswap.f90 (SHA256 3ab42ae4ad9a76d96b01d90b173cf821a9add8514620a965bf31eaf874405cf2)
-    # initializes these to zero before conditional RDinqr/rdsinr. Keep this
-    # logic in the already source-bound adapter; supplied cards are unchanged.
-    result.setdefault('SWPONDMX', 0)
+    # initializes SWDIVIDE to zero before conditional RDinqr/rdsinr, as does
+    # MOD_meteo. SWPONDMX remains mandatory in the earlier ReadBase reader.
+    # Keep this in the source-bound adapter; supplied cards are unchanged.
     result.setdefault('SWDIVIDE', 0)
     return result
 

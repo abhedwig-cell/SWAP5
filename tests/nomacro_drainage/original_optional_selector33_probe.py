@@ -82,7 +82,11 @@ def main():
             if expected is not None:
                 result.check_returncode(); raw = dump.read_bytes(); assert len(raw) == 8
                 actual = struct.unpack('<2i', raw); assert actual == expected
-                parsed = frontend.switches(text); assert tuple(parsed[k] for k in ['SWPONDMX', 'SWDIVIDE']) == actual
+                parsed = frontend.switches(text)
+                assert parsed['SWDIVIDE'] == actual[1]
+                # The earlier original ReadBase makes SWPONDMX mandatory.
+                # This later ReadSwap fragment is not full input reachability.
+                if 'SWPONDMX' in parsed: assert parsed['SWPONDMX'] == actual[0]
             else:
                 assert result.returncode != 0 and not dump.exists()
             item['cases'].append(dict(index=index, literal=text, expected=expected, actual=actual,

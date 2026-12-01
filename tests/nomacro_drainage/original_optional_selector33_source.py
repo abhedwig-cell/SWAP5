@@ -37,15 +37,14 @@ def main():
     for label, original in fixtures:
         base = (original / 'swap.swp').read_bytes()
         assert frontend.switches(base.decode('cp1252'))['SWPONDMX'] == 0
-        variants = {'explicit': base, 'omitted-pond': omit(base, ['SWPONDMX'])}
-        pairs = [('explicit', 'omitted-pond')]
-        if label == 'hupsel':
-            controlled, count = re.subn(rb'(?mi)^([ \t]*SWDIVIDE[ \t]*=[ \t]*)[+-]?\d+', rb'\g<1>0', base)
-            assert count == 1
-            variants.update({'controlled-explicit-zero': controlled,
-                             'omitted-divide': omit(controlled, ['SWDIVIDE']),
-                             'omitted-both': omit(controlled, ['SWDIVIDE', 'SWPONDMX'])})
-            pairs += [('controlled-explicit-zero', 'omitted-divide'), ('controlled-explicit-zero', 'omitted-both')]
+        controlled, count = re.subn(rb'(?mi)^([ \t]*SWDIVIDE[ \t]*=[ \t]*)[+-]?\d+', rb'\g<1>0', base)
+        assert count == 1
+        variants = {'controlled-explicit-zero': controlled, 'omitted-divide': omit(controlled, ['SWDIVIDE'])}
+        pairs = [('controlled-explicit-zero', 'omitted-divide')]
+        # ReadBase makes SWPONDMX mandatory before ReadSwap. Its later default
+        # is not evidence that omission is a valid original configuration.
+        forbidden = frontend.switches(omit(controlled, ['SWPONDMX']).decode('cp1252'))
+        assert 'SWPONDMX' not in forbidden
         generated = {}
         for name, body in variants.items():
             root = a.work_root / label / name; inputs = root / 'input'; inputs.mkdir(parents=True)
@@ -89,10 +88,10 @@ def main():
                                 source_case_identity_distinct=True, explicit_case=before[3], omitted_case=after[3],
                                 unchanged_original_input_inventory=frontend.inventory(original),
                                 controlled_original_default_zero_composition=(before_name == 'controlled-explicit-zero')))
-    q = dict(status='SIX_ORIGINAL_OPTIONAL_DEFAULT_SOURCE_PAIRS_EXACT_ALL_SUPPLIED_PHYSICAL_CARDS_PRESERVED_NOT_MODEL_QUALIFICATION',
+    q = dict(status='FOUR_VALID_ORIGINAL_OPTIONAL_SWDIVIDE_SOURCE_PAIRS_EXACT_MANDATORY_SWPONDMX_NOT_DEFAULTED_NOT_MODEL_QUALIFICATION',
              actual_source=head, actual_controller_sha256=SHA(Path(__file__).read_bytes()), contexts=reports,
              compiler_executions=0, model_executions=0, canonical_admission=False)
-    assert len(reports) == 6
+    assert len(reports) == 4
     (a.output / 'RESULT.json').write_text(json.dumps(q, indent=2) + '\n', encoding='utf8')
     print(q['status'], flush=True)
 

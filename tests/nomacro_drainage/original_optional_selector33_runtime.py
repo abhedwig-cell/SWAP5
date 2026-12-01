@@ -37,19 +37,22 @@ def main():
     p.add_argument('--optimization', choices=['O0', 'O2'], required=True)
     p.add_argument('--reuse-actual-first', type=Path)
     p.add_argument('--reuse-build-root', type=Path)
+    p.add_argument('--contexts', nargs='+', choices=['controlled-explicit-zero', 'omitted-divide'],
+                   default=['controlled-explicit-zero', 'omitted-divide'])
     a = p.parse_args(); git = lambda *args: subprocess.check_output(['git', *args], cwd=R)
     head = git('rev-parse', 'HEAD').decode().strip()
     assert not git('status', '--porcelain=v1', '--untracked-files=all', '--ignored')
     assert a.build_root.is_dir() and not list(a.build_root.iterdir())
     assert bool(a.reuse_actual_first) == bool(a.reuse_build_root)
+    assert len(a.contexts) == len(set(a.contexts))
     a.output.mkdir()
     q = dict(status='RUNNING_CONTROLLED_ORIGINAL_DEFAULT_ZERO_SEAM_NOT_FIELD_DATA_OR_ADMISSION',
-             actual_source=head, optimization=a.optimization, primary_days_selected=4,
+             actual_source=head, optimization=a.optimization, primary_days_selected=2*len(a.contexts),
              unchanged_qualified_full_periods_repeated=0, contexts=[], canonical_admission=False)
     save = lambda: (a.output / 'RESULT.json').write_text(json.dumps(q, indent=2) + '\n', encoding='utf8')
     save(); products = {}
     try:
-        for variant in ['controlled-explicit-zero', 'omitted-both']:
+        for variant in a.contexts:
             inputs = a.input_root / variant / 'input'
             project = m.e.load(inputs, original_output=False)
             selected = m.e.inspect(inputs, original_output=False)['selectors']
@@ -90,20 +93,22 @@ def main():
                         trajectory=trajectory, cold=cold, seconds=time.perf_counter() - started,
                         original_BUILD_source_or_native_envelopes_rewritten=False)
             q['contexts'].append(item); save(); products[variant] = (out, build, meta)
-        before, after = [products[name] for name in ['controlled-explicit-zero', 'omitted-both']]
-        assert q['contexts'][0]['actual_project_case'] != q['contexts'][1]['actual_project_case']
-        assert (before[0] / 'trajectory/daily.jsonl').read_bytes() == (after[0] / 'trajectory/daily.jsonl').read_bytes()
-        for key in ['donor_generated', 'donor_objects', 'donor_flags', 'kernel_flags']:
-            assert before[2]['identity'][key] == after[2]['identity'][key]
-        for day in [1, 2]:
-            name = 'trajectory/accepted-column-1-day-' + str(day) + '.zip'
-            with zipfile.ZipFile(before[0] / name) as left, zipfile.ZipFile(after[0] / name) as right:
-                assert json.loads(left.read('checkpoint.json'))['binding'] != json.loads(right.read('checkpoint.json'))['binding']
-                for member in ['macro.bin', 'result.end']: assert left.read(member) == right.read(member)
-        q.update(status='ACTUAL_ORIGINAL_DEFAULT_ZERO_EXPLICIT_OMITTED_TWO_DAY_NATIVE_COLD_AND_COMPLETE_JOURNALS_EXACT_NOT_ADMITTED',
-                 actual_primary_days=4, actual_cold_windows=2, both_complete_native_payload_pairs_exact=True,
-                 new_primary_days_executed_by_current_observer=2 if a.reuse_actual_first else 4,
-                 distinct_original_input_and_native_binding_preserved=True)
+        if len(a.contexts) == 2:
+            before, after = [products[name] for name in ['controlled-explicit-zero', 'omitted-divide']]
+            assert q['contexts'][0]['actual_project_case'] != q['contexts'][1]['actual_project_case']
+            assert (before[0] / 'trajectory/daily.jsonl').read_bytes() == (after[0] / 'trajectory/daily.jsonl').read_bytes()
+            for key in ['donor_generated', 'donor_objects', 'donor_flags', 'kernel_flags']:
+                assert before[2]['identity'][key] == after[2]['identity'][key]
+            for day in [1, 2]:
+                name = 'trajectory/accepted-column-1-day-' + str(day) + '.zip'
+                with zipfile.ZipFile(before[0] / name) as left, zipfile.ZipFile(after[0] / name) as right:
+                    assert json.loads(left.read('checkpoint.json'))['binding'] != json.loads(right.read('checkpoint.json'))['binding']
+                    for member in ['macro.bin', 'result.end']: assert left.read(member) == right.read(member)
+            q.update(both_complete_native_payload_pairs_exact=True, distinct_original_input_and_native_binding_preserved=True)
+        q.update(status=('ACTUAL_ORIGINAL_OPTIONAL_SWDIVIDE_TWO_CONTEXT_JOURNALS_NATIVE_COLD_EXACT_NOT_ADMITTED' if len(a.contexts)==2 else
+                         'ACTUAL_ORIGINAL_OPTIONAL_SWDIVIDE_SINGLE_CONTEXT_TWO_DAY_NATIVE_COLD_PASS_NOT_ADMITTED'),
+                 actual_primary_days=2*len(a.contexts), actual_cold_windows=len(a.contexts),
+                 new_primary_days_executed_by_current_observer=2*len(a.contexts)-(2 if a.reuse_actual_first else 0))
     except Exception as error:
         q.update(status='FAILED_ACTUAL_ORIGINAL_OPTIONAL_DEFAULT_SEAM_NOT_QUALIFIED', error=repr(error)); raise
     finally: save()

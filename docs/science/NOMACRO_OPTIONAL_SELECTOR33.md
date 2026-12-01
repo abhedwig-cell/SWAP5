@@ -1,43 +1,46 @@
-# Original optional zero selectors
+# Original optional SWDIVIDE selector
 
-Original readswap.f90, SHA256
-3ab42ae4ad9a76d96b01d90b173cf821a9add8514620a965bf31eaf874405cf2,
-sets SWPONDMX and SWDIVIDE to zero before conditional RDinqr/rdsinr calls
-(lines303..305 and340..341). MOD_meteo independently retains the optional zero
-SWDIVIDE default. The frontend previously required both cards explicitly.
+ReadSwap and ReadMeteo set SWDIVIDE to zero before conditional RDinqr/rdsinr
+calls. The original source files and complete failed/accepted observations are
+retained in the selector33 raw archives. The frontend previously required an
+explicit SWDIVIDE card. Its source-bound switches function now defaults only
+an absent SWDIVIDE to original0; supplied cards retain all existing lexical,
+duplicate and process-domain checks. No equation, native format or threshold changes.
 
-The implementation adds only two setdefault calls inside the existing
-source-bound experimental adapter. Supplied cards retain their previous parser,
-duplicate refusal and process bounds. No equation, native format, numerical
-threshold, original physical parameter table or named release profile changes.
+The first source finding incorrectly inferred that SWPONDMX omission was also
+valid from the later ReadSwap default. Actual original donor initialization
+refused the missing card before HYBRID_READY. ReadBase calls rdsinr unconditionally
+for SWPONDMX at swap_base.f90:274, before ReadSwap. That default was withdrawn.
+The original mandatory guard remains. Later reader snippets and source-only
+emission equality never establish complete original valid-configuration reachability.
+All original first findings, snippet observations, six source-only pairs,
+postprocessor failures and original no-day input refusals retain their roles.
 
-Two genuine Windows TTUTIL components execute literal original selector
-assignment/reader statements with O0/O2. Twelve valid integer-word pairs and
-four original range refusals pass. These fragments do not validate a complete
-physical configuration: selector1 alone does not establish management-table
-validity. Existing frontend noninteger/duplicate refusals remain.
+Two genuine Windows TTUTIL components execute literal original later-reader
+statements with O0/O2: twelve integer-word pairs and four range refusals pass.
+These are scoped selector components, not complete configuration validation.
+The corrected source campaign selects four valid explicit SWDIVIDE0 versus
+omitted-SWDIVIDE pairs in Hupsel, Grassgrowth, salinity and hourly weather,
+retaining their actual compatibility output and mandatory SWPONDMX card.
+The explicit0 composition uses original default-selector semantics, not invented
+scientific parameter tables or new field data.
 
-Six actual source-only pairs cover Hupsel, Grassgrowth, salinity and the accepted
-hourly weather deck. Each omitted-card variant has the same effective selectors,
-complete generated Fortran, flags and original SDK dependency closure as its
-explicit-card counterpart. Case/input identities remain different. Two Hupsel
-pairs use controlled explicit SWDIVIDE0 versus its original omitted default0;
-this selector composition is not new field data. Named and hourly fixtures retain
-their actual compatibility-output mode. Two earlier output-pilot selection
-failures, including their original partial sources, are retained separately;
-the owning original-output guards were not relaxed.
+Windows explicit0 O0/O2 actual two-day warm and own1to2 cold workers already
+completed. Their original observer then failed by calling an original-output
+comparator with None metadata for compatibility mode. Independent read-only
+checks confirm exact warm/cold physical journals, CSV and complete native payloads.
+Their original826 producer, executable, BUILD, input/native binding and failure
+record remain unchanged. Do not execute a current-source validator as if its
+changed adapter hash were the original826 source. A source-scoped independent
+archive bridge must prove any inheritance; no old source/HEAD/BUILD projection.
 
-Next select a small genuine physical/native seam, explicit-zero versus omitted
-both, on Windows O0/O2. Each context gets its own current build, input identity,
-native origin and cold restart. Require exact journals and complete native payloads
-within each pair, distinct envelopes, unchanged1e-10 water/kernel limits, no
-source/BUILD rebinding, and no unchanged qualified full-period replay. Existing
-source equality and actual original TTUTIL words support inheritance only within
-their declared dependency surface; neither source emission nor this small seam
-qualifies the full historical denominator or scientific equivalence.
-
-Canonical admission is pending. The frozen root owner must not be executed
-against this changed parser and mistaken for an AQ29/selector33 admission owner.
+Next select only new valid omitted-SWDIVIDE2day+owncold Windows O0/O2 contexts.
+Compare their complete journal/native bytes with the actual retained explicit0
+bytes through the independently checked original source/input/generated/SDK
+surface. Require distinct native envelopes and unchanged1e-10 water/kernel
+criteria. Do not repeat the already completed explicit calculations. No full
+historical denominator, active tillage, portable scope or scientific equivalence
+is established by this small seam. Canonical admission remains pending.
 
 NAMED_RELEASE_READINESS=QUALIFIED_TECHNICAL_ONLY_FIXED_RC3
 
