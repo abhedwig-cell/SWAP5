@@ -11,7 +11,7 @@ a=p.parse_args();head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).
 prior=json.loads((a.profile/'RESULT.json').read_bytes());full=json.loads((a.full/'RESULT.json').read_bytes())
 assert prior['status']=='ACTUAL_IMPLICIT_RIA12_PHYSICAL_NATIVE_COLD_PASS_NOT_ADMITTED'
 assert full['status']=='FAILED_ACTUAL_FULL_CONTINUATION_NOT_QUALIFIED'
-project=m.e.load(prior['input_root'],original_output=True,time_step_policy=prior['time_step_policy'])
+project=m.e.load(prior['input_root'],original_output=True,time_step_policy=prior['time_step_policy'],water_polish_policy=prior.get('water_polish_policy',m.h.ALWAYS_WATER_POLISH))
 bundle=Path(prior['build_root']);m.validate_bundle(bundle,a.reference_work,project)
 prefix=m.rows(a.profile/'trajectory');fresh=m.rows(a.full/'continuation');assert fresh[-1]['day']==1054 and not fresh[-1]['committed']
 data=prefix+fresh[:-1];assert len(data)==1053 and all(r['committed'] for r in data)

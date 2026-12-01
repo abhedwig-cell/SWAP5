@@ -16,7 +16,7 @@ def main():
  assert prior['status']=='ACTUAL_IMPLICIT_RIA12_PHYSICAL_NATIVE_COLD_PASS_NOT_ADMITTED' and prior['days']==35
  producer=prior['actual_binary_producer_source']
  assert not git('diff','--name-only',producer,head,'--','app','src','tools','reference')
- project=m.e.load(prior['input_root'],original_output=True,time_step_policy=prior['time_step_policy'])
+ project=m.e.load(prior['input_root'],original_output=True,time_step_policy=prior['time_step_policy'],water_polish_policy=prior.get('water_polish_policy',m.h.ALWAYS_WATER_POLISH))
  assert not project.macro and project.last_day==1096 and prior['selected']['kind']=='cde_aquifer'
  bundle=Path(prior['build_root']);meta,case=m.validate_bundle(bundle,a.reference_work,project)
  assert SHA((bundle/'BUILD.json').read_bytes())==prior['actual_BUILD_sha256']

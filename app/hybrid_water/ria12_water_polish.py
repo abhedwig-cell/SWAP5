@@ -20,6 +20,19 @@ def selection(directory, original_output):
 def require_project(project):
     if project.water_polish_policy != POLICY:
         return None
+    # Explicit bounded thermal/aquifer composition of the SAME stricter target.
+    # Keep the qualified NoHeat/time-policy path below literal and unchanged.
+    if (not project.macro and not project.age and project.original_output
+            and project.time_step_policy == 'original-adaptive-day-seed-v1'
+            and project.nodes == 34):
+        from ria12_active_state import selection as active_selection
+        active = active_selection(project.input_directory, project.original_output)
+        if (active is not None and active['kind'] == 'cde_aquifer'
+                and active['models'] == [12,12] and active['heat'] == 1
+                and active['heat_method'] == 2 and active['snow'] == 0
+                and active['drainage'] == 1 and active['bottom'] == 6
+                and active['implicit'] == 0 and active['mean'] == 2):
+            return active
     if project.macro or project.age or project.time_step_policy != TIME_POLICY:
         raise ValueError('RIA water polishing requires physical-iteration growth v2 and no-macro water/CDE')
     return selection(project.input_directory, project.original_output)

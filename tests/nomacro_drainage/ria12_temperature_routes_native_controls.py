@@ -13,7 +13,7 @@ def controls(profile,reference,oracle,out,checkpoint_day=15):
     q=json.loads((profile/'RESULT.json').read_bytes());assert q['status']=='ACTUAL_IMPLICIT_RIA12_PHYSICAL_NATIVE_COLD_PASS_NOT_ADMITTED'
     assert checkpoint_day in (2,15) and q['days']>=checkpoint_day
     item=q['selected'];assert item['active_constitutive']
-    project=m.e.load(q['input_root'],original_output=True,time_step_policy=q['time_step_policy'])
+    project=m.e.load(q['input_root'],original_output=True,time_step_policy=q['time_step_policy'],water_polish_policy=q.get('water_polish_policy',m.h.ALWAYS_WATER_POLISH))
     build=Path(q['build_root']);meta,inputs=m.validate_bundle(build,reference,project)
     source=profile/f'trajectory/accepted-column-1-day-{checkpoint_day}.zip';source_digest=SHA(source.read_bytes())
     with zipfile.ZipFile(source) as z:raw=z.read('macro.bin')

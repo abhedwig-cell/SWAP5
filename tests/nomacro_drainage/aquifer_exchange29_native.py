@@ -15,7 +15,7 @@ def controls(profile,reference,oracle,out,day=15,*,aquifer_oracle):
  q=json.loads((profile/'RESULT.json').read_bytes());assert q['status']=='ACTUAL_IMPLICIT_RIA12_PHYSICAL_NATIVE_COLD_PASS_NOT_ADMITTED'
  assert q['selected']['kind']=='cde_aquifer';out.mkdir()
  ria=ria_controls(profile,reference,oracle,out/'ria',day)
- project=m.e.load(q['input_root'],original_output=True,time_step_policy=q['time_step_policy']);build=Path(q['build_root']);meta,inputs=m.validate_bundle(build,reference,project)
+ project=m.e.load(q['input_root'],original_output=True,time_step_policy=q['time_step_policy'],water_polish_policy=q.get('water_polish_policy',m.h.ALWAYS_WATER_POLISH));build=Path(q['build_root']);meta,inputs=m.validate_bundle(build,reference,project)
  source=profile/('trajectory/accepted-column-1-day-'+str(day)+'.zip');source_sha=SHA(source.read_bytes())
  with zipfile.ZipFile(source) as z:raw=z.read('macro.bin')
  assert raw[:8]==b'S5RAQC01' and raw.count(b'S5AQIN01')==1
