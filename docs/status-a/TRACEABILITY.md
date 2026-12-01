@@ -1917,3 +1917,16 @@ Actual ordinary implicit pond admission: PR1768 canonical `c22d6ec1c5ede56b93d7f
 
 
 [Root concentration28 qualification](../science/NOMACRO_ROOT_CONCENTRATION28.md) traces the original units defect and mass/volume oracle to immutable research6390d5f467 and exact A-G raw8036d6d2; the explicit minimal patch is NOMACRO-ROOT-MASS-CONCENTRATION-01. ROOT_CONCENTRATION28_SOURCE_EDITS_V1 binds all four adapter inverses and three new patch/identity files. Four ROOT_CONCENTRATION28 raw archives preserve exact original Ubuntu artifacts46663338002, actual current Windows source/program/native proofs, official job/API custody and initial failed selection/reader roles. Independent root_mass_reference28 science/native/archive readers verify budgets, exact cold physical data, complete public native endpoints and original source/input identities without model replay. Real parent M27 admission at ab2e90ac owns canonical03ed8c and35original terminal success logs. New canonical admission is pending its actual registered owner, committed controls and merge/postimage; whole historical closure/science/RC3 scope remains unchanged.
+
+
+Actual bounded root-reference admission: PR1827 canonical `63a6b5741d`, exact
+ordered parents/tree,25 terminal successful PR workflows (40success/17skip),
+six successful canonical workflows and actual clean PUBLIC/ordinary PUBLICATION
+postimages. Immutable receipt/archive at `f309519e2036f7ef43c6bb781462b9895aa9a98b`
+retains all47 original successful job logs and actual current four-control custody.
+Twelve corrected-reference contexts remain separate from1988 default contexts;
+whole historical closure PARTIAL/UNKNOWN, science NOT_QUALIFIED and fixed RC3
+remain unchanged. The next positive-exchange RIA/aquifer batch has four actual
+short/native/public profiles and exact accepted-prefix restart windows; all four
+original1096-day attempts refuse1054 under the unchanged1e-10 water gate.
+The explicit stricter-policy composition is implemented but not yet qualified.

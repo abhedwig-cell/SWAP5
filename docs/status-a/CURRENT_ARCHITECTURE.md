@@ -830,3 +830,16 @@ The [bounded original detailed-weather correction and hourly root carry](../scie
 ## Explicit corrected root-mass reference adapter
 
 [Root concentration28](../science/NOMACRO_ROOT_CONCENTRATION28.md) adds an explicit reference-build selection in the experimental legacy adapter, outside the SWAP5 kernel. ADR-0005 owns its isolated two-expression corrected-reference patch. Default/named source emission stays literal; corrected cases carry a distinct case/build binding and S5RCU001 native namespace with the existing complete private root payload. Source, input, compiler/SDK, native and public caller ownership are checked independently; old B0 BUILD/checkpoint envelopes are never rebound. No Richards/thermal equation, forcing, nonlinear/mass criterion, global B1 manifest or physical store changes. Canonical admission is pending.
+
+
+Actual bounded root-reference admission: PR1827 canonical `63a6b5741d`, exact
+ordered parents/tree,25 terminal successful PR workflows (40success/17skip),
+six successful canonical workflows and actual clean PUBLIC/ordinary PUBLICATION
+postimages. Immutable receipt/archive at `f309519e2036f7ef43c6bb781462b9895aa9a98b`
+retains all47 original successful job logs and actual current four-control custody.
+Twelve corrected-reference contexts remain separate from1988 default contexts;
+whole historical closure PARTIAL/UNKNOWN, science NOT_QUALIFIED and fixed RC3
+remain unchanged. The next positive-exchange RIA/aquifer batch has four actual
+short/native/public profiles and exact accepted-prefix restart windows; all four
+original1096-day attempts refuse1054 under the unchanged1e-10 water gate.
+The explicit stricter-policy composition is implemented but not yet qualified.

@@ -2615,7 +2615,7 @@
     "remaining_unnecessary_admission_guards": "UNKNOWN",
     "remaining_numerical_blockers": "UNKNOWN",
     "remaining_evidence_only_functions": "UNKNOWN",
-    "current_canonical": "306589fea3353cde0fe61d04d018d3bf93cef759",
+    "current_canonical": "63a6b5741dbd9ddb551025f4aceedfa32794f131",
     "next_dependency_ordered_blocks": [
       "Actual original positive-exchange RIA/aquifer composition using retained34-node two-layer original inputs",
       "Original external coefficient/mean7 data contracts and source-valid original tillage/management inputs",
@@ -3722,7 +3722,7 @@
     },
     "qualified_contexts": 56
   },
-  "canonical": "03ed8c1158115a7d949c5b9ab1abb551bd438af3",
+  "canonical": "63a6b5741dbd9ddb551025f4aceedfa32794f131",
   "closed_implicit_state13_admission": {
     "status": "ACTUAL_CANONICAL1004_CLOSED_IMPLICIT_STATE_ADMISSION_VERIFIED",
     "PR": 1812,
@@ -4822,7 +4822,7 @@
     "original_source_reachability_unresolved": "UNKNOWN"
   },
   "root_concentration28": {
-    "status": "SOURCE_RAW_PHYSICAL_REFERENCE_AND_PUBLIC_TRANSACTION_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+    "status": "ACTUAL_CANONICAL_BOUNDED_EXPLICIT_CORRECTED_REFERENCE_ADMITTED",
     "actual_parent_canonical": "03ed8c1158115a7d949c5b9ab1abb551bd438af3",
     "reference_policy": "corrected-root-mass-concentration-kg-m3-v1",
     "codec": "S5RCU001",
@@ -4840,6 +4840,43 @@
     "RC3_changed": false,
     "whole_science": "NOT_QUALIFIED",
     "global_denominator": "UNKNOWN",
-    "next_functional_batch": "Active original positive-exchange RIA/aquifer composition using retained authentic materials; other external-data dependencies do not stop independent work"
+    "next_functional_batch": "Active original positive-exchange RIA/aquifer composition using retained authentic materials; other external-data dependencies do not stop independent work",
+    "canonical_admission": true,
+    "actual_merge": "63a6b5741dbd9ddb551025f4aceedfa32794f131",
+    "actual_admission_source": "f309519e2036f7ef43c6bb781462b9895aa9a98b"
+  },
+  "R28_actual_admission_reconciliation": {
+    "actual_parent_canonical": "63a6b5741dbd9ddb551025f4aceedfa32794f131",
+    "actual_pr": 1827,
+    "receipt": "ROOT_CONCENTRATION28_MERGE_RECEIPT_V1.json",
+    "immutable_retained_admission": "f309519e2036f7ef43c6bb781462b9895aa9a98b",
+    "whole_tree": "f6805393497c1a6b5e400a554854306141890beb",
+    "actual_PR_workflows_success": 25,
+    "actual_PR_success_checks": 40,
+    "actual_PR_skipped_checks": 17,
+    "actual_canonical_push_workflows_success": 6,
+    "actual_canonical_PUBLIC_and_ordinary_PUBLICATION_pass": true,
+    "default_coadmitted_contexts": 1988,
+    "corrected_reference_contexts_separate": 12,
+    "global_denominator": "UNKNOWN",
+    "RC3_changed": false
+  },
+  "aquifer_exchange29": {
+    "status": "CANDIDATE_SHORT_NATIVE_PUBLIC_AND_ACCEPTED_PREFIX_COLD_QUALIFIED_FULL_ORIGINAL_POLICY_REFUSES1054_STRICTER_POLICY_EXTENSION_NOT_YET_QUALIFIED",
+    "actual_original_primary_producer": "93f00eaa511e819108345bfac97a010deff94db7",
+    "new_short_primary_days": 140,
+    "short_nonzero_exchange_days": 70,
+    "short_contexts": 4,
+    "actual_original_accepted_period_per_context": 1053,
+    "actual_original_refused_day": 1054,
+    "original_policy": "strict-water-always-polish-v1",
+    "actual_accepted_prefix_cold_windows": 16,
+    "explicit_new_numerical_composition": "ria12-strict-water-1e-12-polish-v1 with original-adaptive-day-seed-v1",
+    "external_limits_relaxed": false,
+    "physical_inputs_or_equations_changed": false,
+    "original_failure_archive": "AQUIFER_EXCHANGE29_ORIGINAL_FULL_REFUSAL_AND_ACCEPTED_PREFIX_COLD_RAW_V1.json",
+    "original_policy_native_envelopes_rebound": false,
+    "canonical_admission": false,
+    "global_denominator": "UNKNOWN"
   }
 }

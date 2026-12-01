@@ -1884,3 +1884,16 @@ registered release scope are unchanged. Whole science/energy/history stays open.
 
 
 [Explicit corrected root concentration](../science/NOMACRO_ROOT_CONCENTRATION28.md) is implemented and source/raw qualified on the current NOMACRO workbranch; canonical admission is pending. Actual Ubuntu O0/O2 completes six original nested-grid400-day corrected-reference trajectories,12exact cold days and18public trial days; two current Windows32-day contexts/four cold days/six public trial days and nine exact producer-source/flags/SDK comparisons inherit six earlier corrected Windows400-day trajectories without repeating them. Complete native endpoints, original input/producer identity and old-codec consumer refusals pass independent readers. B0, corrected reference and independent units oracle remain distinct. The original root-density extra thickness factors are a confirmed legacy defect; corrected ET improves while Grass bottom remains noncontracting and Hupsel Darcy limitation remains separate. Current canonical03ed8c1158 and technically usable fixed RC3 are unchanged; historical closure PARTIAL, valid denominator UNKNOWN and whole science NOT_QUALIFIED.
+
+
+Actual bounded root-reference admission: PR1827 canonical `63a6b5741d`, exact
+ordered parents/tree,25 terminal successful PR workflows (40success/17skip),
+six successful canonical workflows and actual clean PUBLIC/ordinary PUBLICATION
+postimages. Immutable receipt/archive at `f309519e2036f7ef43c6bb781462b9895aa9a98b`
+retains all47 original successful job logs and actual current four-control custody.
+Twelve corrected-reference contexts remain separate from1988 default contexts;
+whole historical closure PARTIAL/UNKNOWN, science NOT_QUALIFIED and fixed RC3
+remain unchanged. The next positive-exchange RIA/aquifer batch has four actual
+short/native/public profiles and exact accepted-prefix restart windows; all four
+original1096-day attempts refuse1054 under the unchanged1e-10 water gate.
+The explicit stricter-policy composition is implemented but not yet qualified.
