@@ -1,0 +1,118 @@
+{
+  "status": "FOUR_ACTUAL_WINDOWS_ORIGINAL1096_COMPLETE_LEDGER_AND_OPTIMIZATION_NATIVE_PAYLOAD_COMPARISONS_PASS",
+  "actual_observer": "5f6e3da3f0b58e959ff0c5ddd5dce9b78c4a09db",
+  "contexts": {
+    "O0-soil-transfer": {
+      "actual_controller_sha256": "d8e77a31444c5aa41c8a7adeb2bd083d75f79e6a8b0f5c497c97a7affcb88270",
+      "status": "INDEPENDENT_DECIMAL80_COMPLETE_WATER_SOIL_AQUIFER_DAILY_AND_PREFIX_BUDGETS_PASS",
+      "actual_days": 1096,
+      "actual_nonzero_soil_aquifer_exchange_days": 495,
+      "max_abs": {
+        "water": "9.9995352E-11",
+        "soil": "8.93E-14",
+        "aquifer": "2.5900E-13",
+        "exchange": "1.4341E-13",
+        "compound": "2.54005E-13",
+        "capacity": "5.0E-15",
+        "cumulative_compound": "1.317541042E-12"
+      },
+      "water_and_chemical_limit": "1e-10",
+      "cumulative_water_limit_invented": false,
+      "actual_original_profile_sha256": "66494aa80fc4f098aa7a05b0e286426e31558736e4a3ec4b28813dd37be9677d",
+      "actual_original_journal_sha256": [
+        "3695542117543e64931ee01e9f2df212b62cfad6d9d406aa5cd4d0eb7e13124f",
+        "05044e90b96c4115c6e771a6124fdb5336b89331fa2b68b827f334e33a0252c3"
+      ],
+      "model_executions": 0,
+      "compiler_executions": 0
+    },
+    "O0-box-release": {
+      "actual_controller_sha256": "d8e77a31444c5aa41c8a7adeb2bd083d75f79e6a8b0f5c497c97a7affcb88270",
+      "status": "INDEPENDENT_DECIMAL80_COMPLETE_WATER_SOIL_AQUIFER_DAILY_AND_PREFIX_BUDGETS_PASS",
+      "actual_days": 1096,
+      "actual_nonzero_soil_aquifer_exchange_days": 0,
+      "max_abs": {
+        "water": "9.9995352E-11",
+        "soil": "0",
+        "aquifer": "1.238696E-13",
+        "exchange": "0",
+        "compound": "1.238696E-13",
+        "capacity": "7.00E-15",
+        "cumulative_compound": "4.269035645E-13"
+      },
+      "water_and_chemical_limit": "1e-10",
+      "cumulative_water_limit_invented": false,
+      "actual_original_profile_sha256": "d2e825b1265cbfda4764265bbef10fdf45052832129b9ff7b3671f76374907ae",
+      "actual_original_journal_sha256": [
+        "ead8011d549df234c21b285b6b0cd8b39db68a3cd9e288d0f6105d90f15d9432",
+        "c43e88e653107b4c8d91a35d2fd9bfbe0aa1edf7c9139b78d03980be332af437"
+      ],
+      "model_executions": 0,
+      "compiler_executions": 0
+    },
+    "O2-soil-transfer": {
+      "actual_controller_sha256": "d8e77a31444c5aa41c8a7adeb2bd083d75f79e6a8b0f5c497c97a7affcb88270",
+      "status": "INDEPENDENT_DECIMAL80_COMPLETE_WATER_SOIL_AQUIFER_DAILY_AND_PREFIX_BUDGETS_PASS",
+      "actual_days": 1096,
+      "actual_nonzero_soil_aquifer_exchange_days": 495,
+      "max_abs": {
+        "water": "9.9995352E-11",
+        "soil": "8.93E-14",
+        "aquifer": "2.5900E-13",
+        "exchange": "1.4341E-13",
+        "compound": "2.54005E-13",
+        "capacity": "5.0E-15",
+        "cumulative_compound": "1.317541042E-12"
+      },
+      "water_and_chemical_limit": "1e-10",
+      "cumulative_water_limit_invented": false,
+      "actual_original_profile_sha256": "1650b5f5d01d2ef7cb40c0a90ce897d3548a506eae16dc9d155f3fbb439491b3",
+      "actual_original_journal_sha256": [
+        "3695542117543e64931ee01e9f2df212b62cfad6d9d406aa5cd4d0eb7e13124f",
+        "05044e90b96c4115c6e771a6124fdb5336b89331fa2b68b827f334e33a0252c3"
+      ],
+      "model_executions": 0,
+      "compiler_executions": 0
+    },
+    "O2-box-release": {
+      "actual_controller_sha256": "d8e77a31444c5aa41c8a7adeb2bd083d75f79e6a8b0f5c497c97a7affcb88270",
+      "status": "INDEPENDENT_DECIMAL80_COMPLETE_WATER_SOIL_AQUIFER_DAILY_AND_PREFIX_BUDGETS_PASS",
+      "actual_days": 1096,
+      "actual_nonzero_soil_aquifer_exchange_days": 0,
+      "max_abs": {
+        "water": "9.9995352E-11",
+        "soil": "0",
+        "aquifer": "1.238696E-13",
+        "exchange": "0",
+        "compound": "1.238696E-13",
+        "capacity": "7.00E-15",
+        "cumulative_compound": "4.269035645E-13"
+      },
+      "water_and_chemical_limit": "1e-10",
+      "cumulative_water_limit_invented": false,
+      "actual_original_profile_sha256": "6f6f36e266dc2e59fb667135c2c0e575bccaf9fa0c4e5a1e1b53f60220625ed7",
+      "actual_original_journal_sha256": [
+        "ead8011d549df234c21b285b6b0cd8b39db68a3cd9e288d0f6105d90f15d9432",
+        "c43e88e653107b4c8d91a35d2fd9bfbe0aa1edf7c9139b78d03980be332af437"
+      ],
+      "model_executions": 0,
+      "compiler_executions": 0
+    }
+  },
+  "paired": [
+    {
+      "case": "soil-transfer",
+      "actual_new1061_day_journals_byte_identical": true,
+      "actual_complete_native_end_payloads_exact_at10_selected_days": true
+    },
+    {
+      "case": "box-release",
+      "actual_new1061_day_journals_byte_identical": true,
+      "actual_complete_native_end_payloads_exact_at10_selected_days": true
+    }
+  ],
+  "actual_full_primary_days": 4384,
+  "actual_nonzero_soil_aquifer_exchange_days": 990,
+  "compiler_executions": 0,
+  "model_executions": 0
+}
