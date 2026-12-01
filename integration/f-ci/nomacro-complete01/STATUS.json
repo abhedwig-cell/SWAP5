@@ -1,9 +1,9 @@
 {
   "work_unit": "SWAP5-NOMACRO-COMPLETE01",
   "baseline": "b6dc588ef283fc141cb2d6b942c29912ba6bde96",
-  "canonical": "49ce65ebbba6791eb1a9790295ea7ae28d507e4a",
-  "branch": "codex/nomacro-hydraulic-remainder24",
-  "last_commit": "ae75375b1880a816746c7fa06f1a52c5d0ed51e1",
+  "canonical": "0805908fc55c5c74951053a4803a6e6134311523",
+  "branch": "codex/nomacro-temperature-composition25",
+  "last_commit": "bc4de84e791efeb2811efc5e49a5a63d40c16b5c",
   "status": "PARTIAL",
   "functional_completeness": "PARTIAL",
   "scientific_equivalence": "NOT_QUALIFIED",
@@ -287,6 +287,14 @@
       "central": "PASS38contexts118cold272native500compiledrefusals39frontend6transactionpayloads5wholecompiledpostimages; EV CENTRAL_INDEPENDENT_V3",
       "model_executions": 0,
       "compiler_executions": 0
+    },
+    {
+      "block": "Temperature routes25",
+      "status": "WINDOWS_O0_O2_COMPONENT_SHORT_FEEDBACK_AND_COMPLETE_SOURCE_PRESERVATION_PASS_NOT_FULL_PERIOD_QUALIFIED",
+      "source": "c132fc9aece36635e99986517c99853006594836",
+      "summary": "HYDRAULIC25_WINDOWS_PREFLIGHT_V1.json",
+      "full35_qualification": false,
+      "canonical_admission": false
     }
   ],
   "failed_tests": [
@@ -357,11 +365,11 @@
     "Actual085canonical preservationCI jobs136630795180/136630794710 fail beforemodel at stale verify_dataqual12_current source succession assertion; rawlogsretained in analyticalCDEarchive. Unresolved evidence/source succession, no claim of allcanonicalpushCIgreen."
   ],
   "running_ci": [],
-  "next_code_change": "Finish selected54-case Windows/Ubuntu O0/O2 changed-source and representative cohort; keep original roles, qualify current PUBLIC and actual canonical postimage, then continue remaining original reader/input functionality.",
-  "recovery_point": "docs/science/NOMACRO_RIA12_ACTIVE_CONSTITUTIVE23.md",
+  "next_code_change": "Only fix a reproducible source/native/physical qualification failure; do not extend unrelated macro or solver work.",
+  "recovery_point": "docs/science/NOMACRO_RIA12_TEMPERATURE_ROUTES25.md",
   "external_blocker": null,
   "test_selection": {
-    "candidate": "d4c56d0390d99654fdf68570048916b60faf3901",
+    "candidate": "038f9994c0f98c61a20eabef7a9343b31cad0330",
     "groups": {
       "closed_default_calendar_feedback": {
         "changed_dependency": "Actual original default model1 SWINCO1 closed drain0/bottom6 calendar composition; eight APP owners including complete original clock trial-domain and HeadCalc inverse, original native/calendar/hysteresis/private CDE state and external transaction interfaces.",
@@ -712,10 +720,22 @@
         "prior_execution": "PASS",
         "decision": "RUN",
         "diagnosis": "Actual6797b9fd current PUBLIC244.3868s and ordinary PUBLICATION85.9988s passed unchanged HEAD/tree/status/sparse/all56original files. Four real committed/pushed negatives refused; current guard whole body equals that baseline except literal source anchor. Append only exact custody bytes and requalify final real source, without compiler/model replay."
+      },
+      "temperature_routes25_portable": {
+        "changed_dependency": "Original constant and analytical temperature active RIA input/native composition; analytical Snow output-domain and original lookup history; no physical equation or tolerance change.",
+        "scientific_claim": "Forty declared NEW original35 water/CDE/Snow temperature contexts per platform/optimization with three exact cold windows, original reader/cache/native refusals and public rollback/recovery. Three OLD routes use only two-day whole-ledger/native preservation, never repeat old35 periods. Whole historical completion stays PARTIAL.",
+        "owner": "SWAP5-NOMACRO-COMPLETE01",
+        "authority": "docs/science/NOMACRO_RIA12_TEMPERATURE_ROUTES25.md",
+        "existing_evidence": "Actual Windows60 bit-exact analytical component rows,12 new short temperature contexts,80 real new source emissions,64 exact default source closures,6 exact old-route current native/ledger contexts. Original Ubuntu SDK/oracle from admitted M23 and real M24 reference profiles remain at their original paths and identities.",
+        "expected_seconds": 7200,
+        "wall_cap_seconds": 10800,
+        "prior_execution": "FAILED",
+        "decision": "RUN",
+        "diagnosis": "Original run46583840593 stopped before long periods: preserved original SDK temperature.o calls glibc vector sin/exp, while the component used scalar functions, and strict bits differ at day35. The component now recompiles the byte-exact original temperature module and current analytical module under the same explicit scalar-transcendental policy, keeps strict bit identity, and records the original mixed-SDK comparison as a separate nonqualifying diagnostic. No production APP/src/tools/reference or tolerance change; actual Windows full cohort continues at its real original HEAD."
       }
     }
   },
-  "pr": 1792,
+  "pr": null,
   "qualified_source": "120d329b0b65ebbb0daa5d5a9ad5088400f8ddae",
   "qualified_ubuntu_carrier": "8110b4e8bdb6ff1fc9d05e0414c0fecf7b93869e",
   "canonical_pulse_baseline": "fd162a1ea22c41e798a431f39957aaff9c173e46",
@@ -727,7 +747,7 @@
   "qualified_scheduled_chemical_runtime": "6c5b084d93724be546daf387f8bd1d0a31add3c9",
   "qualified_scheduled_chemical_ubuntu_carrier": "70293c7e7807d02c08643617e63b49e054044221",
   "scheduled_chemical_sealed_proof": "a5ee02d766a6c5434eeb613d95bc003e9a301ef7",
-  "next_action": "Finish selected54-case Windows/Ubuntu O0/O2 changed-source and representative cohort; keep original roles, qualify current PUBLIC and actual canonical postimage, then continue remaining original reader/input functionality.",
+  "next_action": "Execute the declared40 new original35 temperature contexts on Windows/Ubuntu O0/O2; preserve exact cold/native/transaction controls and all genuine source/build identities. Then qualify the actual current public gate and actual canonical merge.",
   "qualified_aquifer_runtime": "931f4c033361bfb5139e706d92641aeafc9292df",
   "qualified_aquifer_ubuntu_carrier": "fbe3347a484ca78cb4ce46c217b4977cc4485545",
   "aquifer_sealed_proof": "680df6a5cea1b66b3b79d36d1f9230db0f33ed61",
@@ -739,8 +759,8 @@
   "qualified_age_fixed_runtime": "67ef706a42dd894a9b67cf0e86ad90ce48ac1de6",
   "qualified_age_fixed_ubuntu": "58468f98452d55e556f0aa6420e074714154ba7e",
   "age_fixed_sealed_proof": "56ae017e413503891d6c1a9709d1c882f2a14edb",
-  "active_branch": "codex/nomacro-ria12-active-constitutive23",
-  "canonical_baseline": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+  "active_branch": "codex/nomacro-temperature-composition25-current",
+  "canonical_baseline": "0805908fc55c5c74951053a4803a6e6134311523",
   "calendar_results": {
     "source": "7943551d0",
     "pilot": "O0/O2 ten-day and1096days/seven exact native windows PASS",
@@ -33842,8 +33862,8 @@
     "actual43_observers": "EV INITIAL_PROFILE_FROST_PUBLIC_OBSERVE_V1.py/PUBLICATION_OBSERVE_V1.py/initial-profile-frost-final-negatives-controller-v1.py syntaxchecked; actual43before/afterhead/tree/status,7200sreadonlycap,timeoutneverclassifiedasgenuinecontrolrefusal. Noactualfinalcandidateyet."
   },
   "coadmission": {
-    "contexts": 1740,
-    "short35_contexts": 1630,
+    "contexts": 1900,
+    "short35_contexts": 1790,
     "year367_contexts": 2,
     "new_short_calendar_contexts": 12,
     "new_frost_calendar_state_contexts": 28,
@@ -33851,12 +33871,12 @@
     "new_frost_boundary_state_calendar_contexts": 44,
     "reopened_parent_plate_contexts": 8,
     "native_calendar_samples": 7122,
-    "exact_cold_windows": 5160,
+    "exact_cold_windows": 5640,
     "compiled_initialization_postimages": 375,
     "current_unselected_dense_compiled_postimages": 4,
     "current_bottom5_generated_compiled_postimages": 16,
     "current_bottom5_object_comparisons": 432,
-    "previous_canonical": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+    "previous_canonical": "0805908fc55c5c74951053a4803a6e6134311523",
     "new_frost_implicit_plate_contexts": 32,
     "new_frost_implicit_plate_current_postimages": 16,
     "new_frost_implicit_plate_object_comparisons": 468,
@@ -34476,7 +34496,7 @@
     "CDE_calendar_pure_qbot_seam": "EV/EXPLICIT_BOTTOM9_CDE_CLOCK_PRESCRIBED_QBOT_PROPOSAL_V3.json",
     "actual_canonical_legacy_SOURCE_failures": "EXPLICIT_BOTTOM9_CANONICAL4D_LEGACY_SOURCE_FAILURES_V1.json: WOF43A45199685882 andFSI3545199685998 failedsameoldD12 beforeoracles; fulloriginalHTTPrawlogsretained, no waiver"
   },
-  "current_canonical_verified": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+  "current_canonical_verified": "0805908fc55c5c74951053a4803a6e6134311523",
   "explicit_bottom9_cde_calendar_recovery_v1": {
     "status": "FINAL67_CI45_TERMINAL_ALL16SUCCESS_FOUR_REAL_NEGATIVES_PASS_LOCAL_PUBLICATION_FALSE_PASS_PUBLIC216_RUNNING",
     "actual_first_producer": "3e0f10165ed67422ecfa7a0245d2c2b45a0af793",
@@ -35047,7 +35067,7 @@
     "old_checkpoint_bindings_rewritten": false,
     "global_functional_family_counts": "UNKNOWN"
   },
-  "last_fully_public_verified_canonical": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+  "last_fully_public_verified_canonical": "0805908fc55c5c74951053a4803a6e6134311523",
   "canonical2500_public_refusal": {
     "status": "PATCH_CRLF_TEXT_READER_REFUSAL_NOT_SCIENTIFIC_FAILURE",
     "PR": 1791,
@@ -36362,7 +36382,7 @@
     "PR": 1801,
     "ci_materialization": "Same original8 consumers, one exact added archive pattern each. MC-SOL original workflows have no dispatch and are now triggered by their actual workflow changes. No model source changed."
   },
-  "active_functional_batch": "Original RIA12 active HeatOn/VaporCond constitutive derivative and native/cache state composition",
+  "active_functional_batch": "Original RIA constant and analytical temperature water/CDE/Snow composition",
   "frost_calendar_state02_recovery": {
     "PR": 1801,
     "actual_merge": "1c3b8725548c836c9a73570c2579dd6cdc683217",
@@ -38621,7 +38641,7 @@
     "audit": "ORIGINAL_SOURCE_STATE23_COEFFICIENT_TABLE_SOURCE_AUDIT_V1.json",
     "historical_input_found": false
   },
-  "coadmission_role": "PROPOSED_CURRENT_BOUNDED_1740_REQUIRES_CURRENT_PUBLIC_PUBLICATION_NEGATIVES_PR_AND_ACTUAL_CANONICAL_ADMISSION",
+  "coadmission_role": "ACTUAL_CANONICAL_BOUNDED_1740_VERIFIED_BY_HYDRAULIC24_MERGE_RECEIPT_V1",
   "historical_overlap_note": "PR1735 SaltFarm Newton work is open/unmerged on its own branch; not imported or modified by this historical migration batch.",
   "ria12_active_constitutive23": {
     "status": "ACTUAL_CANONICAL1644_ADMITTED_PR1821_COMPLETE_POSTIMAGE_AND_ORIGINAL_CI_CUSTODY_PASS",
@@ -38968,7 +38988,7 @@
     "coefficient_historical_input_found": false,
     "Szymkiewicz_table_invented": false,
     "tillage_original_management_case_found": false,
-    "canonical_admission": false,
+    "canonical_admission": true,
     "RC3_changed": false,
     "next_step": "Install the real current source/raw owner and its four registered routes. Seal the entire actual current tree; qualify clean actual PUBLIC and ordinary Python PUBLICATION, real committed SOURCE/RAW/INHERITED/PUBLICATION negatives, required PR checks and the actual signed canonical merge postimage plus owning push gates. Then continue original valid-reader inventory and the next supported NOMACRO block; missing historical coefficient/Szymkiewicz/tillage data remain explicitly unresolved.",
     "whole_historical_counts": "UNKNOWN",
@@ -38994,6 +39014,80 @@
     "preliminary_actual_PUBLIC_seconds": 244.38679450005293,
     "preliminary_actual_ordinary_PUBLICATION_seconds": 85.99884589994326,
     "strict_documentation_build_pass": true,
-    "negative_guard_whole_body_equal_except_literal_source_anchor": true
-  }
+    "negative_guard_whole_body_equal_except_literal_source_anchor": true,
+    "actual_admission_receipt": "HYDRAULIC24_MERGE_RECEIPT_V1.json",
+    "actual_verified_canonical": "0805908fc55c5c74951053a4803a6e6134311523"
+  },
+  "last_integrated_pr": 1822,
+  "temperature_routes25": {
+    "status": "ALL160_CONTEXTS_ACTUAL_CURRENT_PUBLIC_ORDINARY_PUBLICATION_AND_FOUR_PUSHED_NEGATIVES_PASS_FINAL_TREE_PENDING",
+    "parent_canonical": "0805908fc55c5c74951053a4803a6e6134311523",
+    "parent_admission_source": "bb3982a16f725bdafef4a99db157e55794176f64",
+    "scope": "Only original NOMACRO RIA constant and analytical temperature compositions; no macropore development",
+    "physical_source_edits": "HYDRAULIC25_PHYSICAL_SOURCE_EDITS_V1.json",
+    "original_authority": "Original swap.f90: SWHEA0 sets TSOIL to original KVapor DefaultTemperature12 C; temperature.f90 SoilTemperature dispatches SWCALT1 analytical. Original readswap prohibits Snow without SWHEA, not Snow with analytical temperature. Original physical oxygen-stress reader still requires numerical temperature.",
+    "implementation": "Add literal supported temperature selectors to active RIA input/native guards; keep the original temperature equations and fixed DefaultTemperature; carry numerical thermal history only when numerical heat is actually used. Existing native header already binds SWHEA/SWCALT and all immutable RIA inputs.",
+    "next_selected_tests": [],
+    "broader_execution": "Original40 coherent35-day cohort completed on Windows/Ubuntu O0/O2. No further model period selected by current archive readers.",
+    "new_contexts_admitted": 0,
+    "canonical_admission": false,
+    "functional_completeness": "PARTIAL",
+    "scientific_equivalence": "NOT_QUALIFIED",
+    "global_family_and_gap_counts": "UNKNOWN",
+    "fixed_RC3_changed": false,
+    "missing_original_coefficient_mean7_tillage_inputs_not_invented": true,
+    "qualification_selection": "HYDRAULIC25_TEST_SELECTION_V1.json",
+    "actual_feedback_summary": "HYDRAULIC25_WINDOWS_PREFLIGHT_V1.json",
+    "current_parent_native_preservation": "HYDRAULIC25_CURRENT_PARENT_NATIVE_PRESERVATION_V1.json",
+    "component_oracle_v2": {
+      "status": "ACTUAL_CURRENT_SAME_POLICY_ORIGINAL_CURRENT_COMPONENTS_PASS_WINDOWS_AND_UBUNTU_O0_O2",
+      "original_failed_source": "1b1bbfdfb457fccaad77e14fef4ebd9797d88c16",
+      "original_failed_run": 46583840593,
+      "diagnosis": "HYDRAULIC25_COMPONENT_ORACLE_DIAGNOSIS_V2.json",
+      "strict_bit_identity_unchanged": true,
+      "production_source_changed": false,
+      "original_failure_relabelled": false,
+      "original_mixed_diagnostic_never_qualifies": true,
+      "strict_original_current_rows_per_opt": 30,
+      "mixed_SDK_Windows_differences_per_opt": 0,
+      "mixed_SDK_Ubuntu_differences_per_opt": 4,
+      "original_failed_run_preserved_as_failure": true
+    },
+    "qualification_branch": "codex/nomacro-temperature-composition25-current",
+    "actual_Windows_producer": "1b1bbfdfb457fccaad77e14fef4ebd9797d88c16",
+    "actual_Ubuntu_and_current_component_producer": "2c7936ce7ea861de2874029bb02debdaf2cded16",
+    "evidence_bindings": "HYDRAULIC25_EVIDENCE_BINDINGS_V1.json",
+    "raw_retention_source": "b9eee0f17cf45791e5a772d3ac9a4a75bba00c42",
+    "raw_retention_ref": "refs/heads/codex/storage-retained/nomacro-temperature25-fourway-20261201",
+    "actually_new_executed_contexts": 160,
+    "primary_days": 5600,
+    "exact_cold_windows": 480,
+    "native_own_positives": 160,
+    "compiled_native_refusals": 4608,
+    "public_transactions": 160,
+    "source_default_closures_preserved": 64,
+    "new_program_emissions_preserved": 80,
+    "existing_native_current_short_contexts": 12,
+    "whole_O0_O2_ledger_and_eleven_native_pairs_exact_per_platform": true,
+    "next_step": "Seal actual current source/raw owner and qualify registered PUBLIC and ordinary PUBLICATION plus four genuine committed/pushed negatives; then PR checks and actual canonical merge postimage. Continue original valid-reader inventory afterward; no repeated unchanged model periods.",
+    "current_owner_source_anchor": "2c1c8dcf09bca3d0143771ee4180c67fbc792df9",
+    "current_registered_publication_status": "FINAL_COMPLETE_CUSTODY_POSTIMAGE_REQUALIFICATION_SELECTED",
+    "actual_negative_baseline": "a675f623c0ce5b1ef2b2bc19b74ecc3ba5416203",
+    "actual_committed_pushed_negative_controls": {
+      "SOURCE": "dbaa7c60ddf7d898d8e1f974bc4171fd127ade60",
+      "RAW": "48b5bfaf048676b4fae2b3322ff635aa594d096e",
+      "INHERITED": "e700d4da5d8d7a92443d1c07e0c062ad0bab9642",
+      "PUBLICATION": "c40df02e8e14cfdc0646ba67a3fa3f40b6a96448"
+    },
+    "actual_publication_only_control_replay_selected": true,
+    "negative_raw": "HYDRAULIC25_CURRENT_NEGATIVE_CUSTODY_RAW_V1.json",
+    "negative_raw_sha256": "aeea8cb1af76b104280644c1e4e9b92898821b8bee1cee00c75b53eee89a9b81",
+    "negative_guard_whole_body_equal_except_literal_source_anchor": true,
+    "preliminary_actual_PUBLIC_and_ordinary_PUBLICATION_pass": "a675f623c0ce5b1ef2b2bc19b74ecc3ba5416203",
+    "preliminary_actual_PUBLIC_seconds": 481.4158338997513,
+    "preliminary_actual_ordinary_PUBLICATION_seconds": 257.32081690011546,
+    "independent_readers_and_next_inventory_raw": "HYDRAULIC25_INDEPENDENT_READERS_AND_NEXT_INVENTORY_RAW_V1.json"
+  },
+  "test_selection_temperature_routes25_v1": "HYDRAULIC25_TEST_SELECTION_V1.json",
+  "next_original_inventory": "Original GNU full submodule namespaces reconstructed at977 reader sites;31 unique previously unresolved symbols are now bound to exact submodule HOST-ASSOC records. Ancestor state ownership and valid configuration reachability remain open; no new family/gap counts inferred."
 }

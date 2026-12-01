@@ -29,9 +29,9 @@ contains
    error stop 'Foreign active RIA native process domain'
   if(.not.(HeatOn.or.VaporCond))error stop 'Inactive RIA flags require original inactive codec'
   if(swhea==0)then
-   if(HeatOn.or.swsnow/=0.or.swcalt/=0)error stop 'Foreign active RIA NoHeat composition'
+   if(swsnow/=0.or.swcalt/=0)error stop 'Foreign active RIA NoHeat composition'
   else
-   if(swhea/=1.or.swcalt/=2.or.swdra/=1.or.swbotb/=6)error stop 'Foreign active RIA numerical heat composition'
+   if(swhea/=1.or.(swcalt/=1.and.swcalt/=2).or.swdra/=1.or.swbotb/=6)error stop 'Foreign active RIA heat composition'
   end if
   if(nLayer/=numlay.or.any(iHWCKmodel(1:numlay)/=12))error stop 'Foreign active RIA models'
   if(.not.allocated(SWRCpars).or..not.allocated(UHCCpars))error stop 'Missing active RIA parameters'

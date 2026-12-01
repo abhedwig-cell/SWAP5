@@ -5,10 +5,12 @@ def input_domain(report):
     from ria12_active_state import POLICY as ACTIVE_POLICY
     owner=report.get('implicit_conductivity',{})
     selectors=report['selectors']
-    fixed=dict(SWMACRO=0,SWHEA=1,SWCALT=2,SWSNOW=1,SWSOLU=1,SWFROST=0,
+    fixed=dict(SWMACRO=0,SWHEA=1,SWSNOW=1,SWSOLU=1,SWFROST=0,
                SWKIMPL=1,SWSOPHY=0,SWHYST=0,SWDRA=1,SWBOTB=6)
     return (owner.get('policy') in (POLICY,ACTIVE_POLICY) and owner.get('implicit_ria12_composition') is True
             and all(selectors.get(k)==v for k,v in fixed.items())
+            and (selectors.get('SWCALT')==2 or
+                 owner.get('policy')==ACTIVE_POLICY and selectors.get('SWCALT')==1)
             and selectors.get('SWKMEAN') in range(1,7) and report['boundary']['SWBOTB']==6)
 
 
