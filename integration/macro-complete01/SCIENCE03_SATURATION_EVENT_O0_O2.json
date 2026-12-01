@@ -1,0 +1,337 @@
+{
+  "scope": "Independent Fortran quadratic/event controls for boundary-only and Darcy-only saturation, plus exact sorption left-limit controls. Whole variable-sorptivity history/event implementation remains Python; no full SWAP O0/O2 claim.",
+  "O0_O2_exact": true,
+  "all_24_native_payloads_exact": true,
+  "all_cold_continuations_exact": true,
+  "max_owner_reference_difference": 2.4424906541753444e-15,
+  "max_left_limit_difference": 1.3877787807814457e-17,
+  "controls": [
+    {
+      "optimization": "O0",
+      "paths": [
+        {
+          "mode": 1,
+          "steps": 8,
+          "matrix": 0.4,
+          "level": 0.24999999999999267,
+          "boundary": 0.049999999999998546,
+          "event": 0.7348579146132579,
+          "mass_error": 4.85722573273506e-17
+        },
+        {
+          "mode": 1,
+          "steps": 16,
+          "matrix": 0.4,
+          "level": 0.24999999999994563,
+          "boundary": 0.0499999999999891,
+          "event": 0.7141246073167622,
+          "mass_error": 8.326672684688674e-17
+        },
+        {
+          "mode": 1,
+          "steps": 32,
+          "matrix": 0.4,
+          "level": 0.25000000000002565,
+          "boundary": 0.0500000000000053,
+          "event": 0.7038021431044399,
+          "mass_error": 1.734723475976807e-16
+        },
+        {
+          "mode": 1,
+          "steps": 64,
+          "matrix": 0.4,
+          "level": 0.24999999999996902,
+          "boundary": 0.04999999999999388,
+          "event": 0.6985232865695252,
+          "mass_error": 9.367506770274758e-17
+        },
+        {
+          "mode": 1,
+          "steps": 128,
+          "matrix": 0.4,
+          "level": 0.24999999999994063,
+          "boundary": 0.04999999999998823,
+          "event": 0.6958493252559492,
+          "mass_error": 1.4224732503009818e-16
+        },
+        {
+          "mode": 1,
+          "steps": 256,
+          "matrix": 0.4,
+          "level": 0.24999999999994668,
+          "boundary": 0.049999999999992197,
+          "event": 0.6944988492368793,
+          "mass_error": 2.914335439641036e-15
+        },
+        {
+          "mode": 2,
+          "steps": 8,
+          "matrix": 0.4,
+          "level": 0.25167572459996224,
+          "boundary": 0.05033514491999242,
+          "event": 0.7265044419245896,
+          "mass_error": 9.71445146547012e-17
+        },
+        {
+          "mode": 2,
+          "steps": 16,
+          "matrix": 0.4,
+          "level": 0.2521014777287305,
+          "boundary": 0.05042029554574611,
+          "event": 0.7067627471124069,
+          "mass_error": 9.71445146547012e-17
+        },
+        {
+          "mode": 2,
+          "steps": 32,
+          "matrix": 0.4,
+          "level": 0.2523099757810197,
+          "boundary": 0.05046199515620408,
+          "event": 0.6967103312663312,
+          "mass_error": 1.457167719820518e-16
+        },
+        {
+          "mode": 2,
+          "steps": 64,
+          "matrix": 0.4,
+          "level": 0.25241262886416715,
+          "boundary": 0.05048252577283323,
+          "event": 0.6915671105789443,
+          "mass_error": 2.983724378680108e-16
+        },
+        {
+          "mode": 2,
+          "steps": 128,
+          "matrix": 0.4,
+          "level": 0.2524635209102608,
+          "boundary": 0.05049270418205262,
+          "event": 0.6889653187035947,
+          "mass_error": 4.3021142204224816e-16
+        },
+        {
+          "mode": 2,
+          "steps": 256,
+          "matrix": 0.4,
+          "level": 0.25248885371886476,
+          "boundary": 0.050497770743773596,
+          "event": 0.6876567569934195,
+          "mass_error": 6.245004513516506e-16
+        }
+      ],
+      "left_limits": [
+        {
+          "alpha": 0.0,
+          "u0": 0.0,
+          "integral": 0.12
+        },
+        {
+          "alpha": 0.0,
+          "u0": 0.5,
+          "integral": 0.06
+        },
+        {
+          "alpha": 0.25,
+          "u0": 0.0,
+          "integral": 0.05581735074894906
+        },
+        {
+          "alpha": 0.25,
+          "u0": 0.5,
+          "integral": 0.03234904567207381
+        },
+        {
+          "alpha": 0.5,
+          "u0": 0.0,
+          "integral": 0.027044936151312534
+        },
+        {
+          "alpha": 0.5,
+          "u0": 0.5,
+          "integral": 0.017483107276637384
+        },
+        {
+          "alpha": 1.0,
+          "u0": 0.0,
+          "integral": 0.0068571428571428585
+        },
+        {
+          "alpha": 1.0,
+          "u0": 0.5,
+          "integral": 0.0051428571428571435
+        }
+      ],
+      "flags": [
+        "-O0",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-g"
+      ],
+      "source_sha256": "a2f0dcb6cbdcb18facf33ec867fbbc92b052e13aadd810108b2528bf01335da7",
+      "executable_sha256": "e0183da312aae8907210c89eab426629c3a0cb5a0e1c7853b9654ac5e40682c7",
+      "seconds": 0.793193900026381
+    },
+    {
+      "optimization": "O2",
+      "paths": [
+        {
+          "mode": 1,
+          "steps": 8,
+          "matrix": 0.4,
+          "level": 0.24999999999999267,
+          "boundary": 0.049999999999998546,
+          "event": 0.7348579146132579,
+          "mass_error": 4.85722573273506e-17
+        },
+        {
+          "mode": 1,
+          "steps": 16,
+          "matrix": 0.4,
+          "level": 0.24999999999994563,
+          "boundary": 0.0499999999999891,
+          "event": 0.7141246073167622,
+          "mass_error": 8.326672684688674e-17
+        },
+        {
+          "mode": 1,
+          "steps": 32,
+          "matrix": 0.4,
+          "level": 0.25000000000002565,
+          "boundary": 0.0500000000000053,
+          "event": 0.7038021431044399,
+          "mass_error": 1.734723475976807e-16
+        },
+        {
+          "mode": 1,
+          "steps": 64,
+          "matrix": 0.4,
+          "level": 0.24999999999996902,
+          "boundary": 0.04999999999999388,
+          "event": 0.6985232865695252,
+          "mass_error": 9.367506770274758e-17
+        },
+        {
+          "mode": 1,
+          "steps": 128,
+          "matrix": 0.4,
+          "level": 0.24999999999994063,
+          "boundary": 0.04999999999998823,
+          "event": 0.6958493252559492,
+          "mass_error": 1.4224732503009818e-16
+        },
+        {
+          "mode": 1,
+          "steps": 256,
+          "matrix": 0.4,
+          "level": 0.24999999999994668,
+          "boundary": 0.049999999999992197,
+          "event": 0.6944988492368793,
+          "mass_error": 2.914335439641036e-15
+        },
+        {
+          "mode": 2,
+          "steps": 8,
+          "matrix": 0.4,
+          "level": 0.25167572459996224,
+          "boundary": 0.05033514491999242,
+          "event": 0.7265044419245896,
+          "mass_error": 9.71445146547012e-17
+        },
+        {
+          "mode": 2,
+          "steps": 16,
+          "matrix": 0.4,
+          "level": 0.2521014777287305,
+          "boundary": 0.05042029554574611,
+          "event": 0.7067627471124069,
+          "mass_error": 9.71445146547012e-17
+        },
+        {
+          "mode": 2,
+          "steps": 32,
+          "matrix": 0.4,
+          "level": 0.2523099757810197,
+          "boundary": 0.05046199515620408,
+          "event": 0.6967103312663312,
+          "mass_error": 1.457167719820518e-16
+        },
+        {
+          "mode": 2,
+          "steps": 64,
+          "matrix": 0.4,
+          "level": 0.25241262886416715,
+          "boundary": 0.05048252577283323,
+          "event": 0.6915671105789443,
+          "mass_error": 2.983724378680108e-16
+        },
+        {
+          "mode": 2,
+          "steps": 128,
+          "matrix": 0.4,
+          "level": 0.2524635209102608,
+          "boundary": 0.05049270418205262,
+          "event": 0.6889653187035947,
+          "mass_error": 4.3021142204224816e-16
+        },
+        {
+          "mode": 2,
+          "steps": 256,
+          "matrix": 0.4,
+          "level": 0.25248885371886476,
+          "boundary": 0.050497770743773596,
+          "event": 0.6876567569934195,
+          "mass_error": 6.245004513516506e-16
+        }
+      ],
+      "left_limits": [
+        {
+          "alpha": 0.0,
+          "u0": 0.0,
+          "integral": 0.12
+        },
+        {
+          "alpha": 0.0,
+          "u0": 0.5,
+          "integral": 0.06
+        },
+        {
+          "alpha": 0.25,
+          "u0": 0.0,
+          "integral": 0.05581735074894906
+        },
+        {
+          "alpha": 0.25,
+          "u0": 0.5,
+          "integral": 0.03234904567207381
+        },
+        {
+          "alpha": 0.5,
+          "u0": 0.0,
+          "integral": 0.027044936151312534
+        },
+        {
+          "alpha": 0.5,
+          "u0": 0.5,
+          "integral": 0.017483107276637384
+        },
+        {
+          "alpha": 1.0,
+          "u0": 0.0,
+          "integral": 0.0068571428571428585
+        },
+        {
+          "alpha": 1.0,
+          "u0": 0.5,
+          "integral": 0.0051428571428571435
+        }
+      ],
+      "flags": [
+        "-O2",
+        "-ffree-line-length-none"
+      ],
+      "source_sha256": "a2f0dcb6cbdcb18facf33ec867fbbc92b052e13aadd810108b2528bf01335da7",
+      "executable_sha256": "60ef5f2e14134812655fe00e70d1749fbd7b55297dc39bdc5945d87b6a405fc1",
+      "seconds": 0.7908040997572243
+    }
+  ]
+}

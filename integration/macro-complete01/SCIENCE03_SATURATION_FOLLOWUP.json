@@ -1,0 +1,60 @@
+{
+  "status": "EXPLICIT_SATURATION_AND_PRESSURE_DAE_COMPOSITION_QUALIFIED_LIMITS",
+  "source_checkpoint": "821793d422102b97e1d94bbc0836c538c49b0e12",
+  "implementation": "tests/macro_complete01/science03_saturation_event.py",
+  "contract": "SCIENCE03_SATURATION_EVENT_CONTRACT.json",
+  "scope": "One matrix/reservoir and continuous material-wall history. Constant lateral/vertical conductance, linear unsaturated retention, nonnegative fixed boundary head and constant macro inflow. One-way saturation only; no full SWAP admission.",
+  "physics": [
+    "One integrated exchange on both water ledgers, with separately accepted external matrix-boundary history.",
+    "Locate the first saturation time and preserve matrix/macro stocks and wetting history across it. Record unsaturated pressure left limit0 and algebraic positive right pressure.",
+    "Exact unsaturated sorption left limit is evaluated analytically, without a pressure epsilon; sorption is masked in saturated segments while wet history continues."
+  ],
+  "qualification": {
+    "report": "SCIENCE03_SATURATION_EVENT_QUALIFICATION.json",
+    "independent_compiled": "SCIENCE03_SATURATION_EVENT_O0_O2.json",
+    "Fortran_paths": 12,
+    "Fortran_left_limits": 8,
+    "O0_O2_exact": true,
+    "all_24_native_payloads_exact": true,
+    "max_owner_reference_difference": 2.4424906541753444e-15,
+    "max_left_limit_difference": 1.3877787807814457e-17,
+    "native_before_and_after_event_exact": true,
+    "real_work_refusal_same_owner_retry_exact": true,
+    "completed_proposal_rejection_exact": true
+  },
+  "regression": {
+    "moving_memory": "24independent controls remain O0/O2exact; largest component difference2.22e-16.",
+    "pure_cohort": "Changed cohort helper pure-alpha0.5 route and independent Fortran comparison pass; optional left-limit argument leaves other strictly-unsaturated pure routes unchanged.",
+    "joint_Darcy": "Whole-wall quadratic, time refinement, refusal/retry/native and independent Fortran comparison pass after endpoint arithmetic change.",
+    "turning_wall": "One rising/receding/renewed-rise history and own restart preserved. No whole turning-wall O0/O2 claim."
+  },
+  "negative_controls": [
+    "Coarse native test assumed post-event state at0.8; actual native was unsaturated. Retain payload and source; choose actual bounded1/8prefix and assert both checkpoint phases.",
+    "At a zero-pressure material endpoint, reconstructing age from sqrt(age)^2 introduced a negative roundoff head. Direct endpoint/age differences now preserve the exact geometric limit; true negative heads still refuse."
+  ],
+  "production_changes": false,
+  "original_model_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "full_macro_goal_achieved": false,
+  "canonical_admission": false,
+  "raw_route_seconds_cap": 20,
+  "max_selected_measured_route_seconds": 10.092248999979347,
+  "limitations": [
+    "Compiled O0/O2 covers Darcy/boundary-only hybrid paths and sorption left-limit controls; full variable-sorptivity event/history composition is Python, not claimed as whole-Fortran qualification.",
+    "This changed path-integral residual is not relabeled as the original single backward-Euler same-endpoint residual.",
+    "No desaturation, empty-pore seepage, real variable K, perched/dynamic geometry or original application pass is claimed."
+  ],
+  "current_dependencies": [
+    "Registered science03-saturation-transition raw controls and current O0/O2 reference workers remain live assessor inputs.",
+    "Current science03-moving-contact and science03-coupled-path are named live affected-control inputs; previous source-bound central archives remain immutable."
+  ],
+  "recovery": [
+    "Read this record and STATUS.json; inspect SCIENCE03_SATURATION_EVIDENCE.zip manifest to recover exact source/raw/native bytes.",
+    "Run python -B tests/macro_complete01/run_science03_saturation_event.py for the bounded owner tests; assess saved compiled controls with run_science03_saturation_reference.py assess. Existing build directories are deliberately not overwritten by fresh compiles."
+  ],
+  "next_required_work": [
+    "Qualify variable native K(theta)/SorpFac in the common saturation/contact path without inheriting the constant-conductance root proof; bound or discriminate any additional roots within the same short process context.",
+    "Close perched/attached topology, dynamic geometry and active finite-peak/diffusion options and history cost. Original0.1cm perched criterion is a documented option and must not silently disappear.",
+    "Compose the selected operator into existing SWAP architecture after canonical reconciliation, preserve coupled same-state/mass/native guards, then qualify original day65/66 and owning full applications."
+  ]
+}

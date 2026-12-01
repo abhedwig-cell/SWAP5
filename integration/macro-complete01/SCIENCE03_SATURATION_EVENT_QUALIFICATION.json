@@ -1,0 +1,150 @@
+{
+  "scope": "One matrix/reservoir and material-wall history through explicit saturation and positive-pressure DAE. Manufactured constant lateral conductance/linear retention and fixed boundary; not original day65/66 qualification.",
+  "source_sha256": "ffcff2ff3d7b5514942196ba25dc1b183888255f19079c56a5b5e1ad65221df9",
+  "boundary_analytic_event": 0.6931471805599453,
+  "boundary_refinement": [
+    {
+      "steps": 8,
+      "event_time": 0.7348579146132579,
+      "event_error": 0.041710734053312604,
+      "macro_error": 1.4155343563970746e-15
+    },
+    {
+      "steps": 16,
+      "event_time": 0.7141246073167622,
+      "event_error": 0.020977426756816908,
+      "macro_error": 1.0810796702287462e-14
+    },
+    {
+      "steps": 32,
+      "event_time": 0.7038021431044399,
+      "event_error": 0.010654962544494606,
+      "macro_error": 4.8433479449272454e-15
+    },
+    {
+      "steps": 64,
+      "event_time": 0.6985232865695252,
+      "event_error": 0.0053761060095799396,
+      "macro_error": 6.58501031480796e-15
+    },
+    {
+      "steps": 128,
+      "event_time": 0.6958493252559492,
+      "event_error": 0.0027021446960039386,
+      "macro_error": 1.0304257447302234e-14
+    },
+    {
+      "steps": 256,
+      "event_time": 0.6944988492368793,
+      "event_error": 0.001351668676934037,
+      "macro_error": 7.098488463697095e-15
+    }
+  ],
+  "independent_Darcy_RK4": [
+    {
+      "steps": 512,
+      "matrix": 0.4,
+      "level": 0.2525141044003835,
+      "boundary": 0.05050282088007701,
+      "event_time": 0.6863423449165573,
+      "max_mass_error": 3.0531133177191805e-16
+    },
+    {
+      "steps": 2048,
+      "matrix": 0.4,
+      "level": 0.2525141044003821,
+      "boundary": 0.05050282088007653,
+      "event_time": 0.6863423449164578,
+      "max_mass_error": 4.2327252813834093e-16
+    }
+  ],
+  "Darcy_refinement": [
+    {
+      "steps": 16,
+      "event_time": 0.7067627471124069,
+      "event_error": 0.020420402195949094,
+      "level": 0.2521014777287291,
+      "level_error": 0.0004126266716529825
+    },
+    {
+      "steps": 32,
+      "event_time": 0.6967103312663312,
+      "event_error": 0.010367986349873348,
+      "level": 0.2523099757810195,
+      "level_error": 0.00020412861936258686
+    },
+    {
+      "steps": 64,
+      "event_time": 0.6915671105789443,
+      "event_error": 0.005224765662486419,
+      "level": 0.2524126288641647,
+      "level_error": 0.00010147553621736582
+    },
+    {
+      "steps": 128,
+      "event_time": 0.6889653187035947,
+      "event_error": 0.0026229737871368286,
+      "level": 0.25246352091025953,
+      "level_error": 5.058349012254659e-05
+    },
+    {
+      "steps": 256,
+      "event_time": 0.6876567569934195,
+      "event_error": 0.0013144120769617018,
+      "level": 0.25248885371886676,
+      "level_error": 2.525068151532084e-05
+    }
+  ],
+  "variable_sorption_refinement": [
+    {
+      "steps": 16,
+      "event_time": 0.7062319900419425,
+      "level": 0.2519131473471795,
+      "pressure": 0.4657596545656819,
+      "event_balance": 6.874167034209844e-15
+    },
+    {
+      "steps": 32,
+      "event_time": 0.6961697507749705,
+      "level": 0.25212000654953304,
+      "pressure": 0.4657435888699858,
+      "event_balance": -1.2770925809924005e-14
+    },
+    {
+      "steps": 64,
+      "event_time": 0.69102087947158,
+      "level": 0.2522216820565059,
+      "pressure": 0.46573569883800864,
+      "event_balance": 1.8163151104672037e-14
+    },
+    {
+      "steps": 128,
+      "event_time": 0.6884163024105874,
+      "level": 0.25227216253944046,
+      "pressure": 0.4657317831581978,
+      "event_balance": -1.9120298335069397e-14
+    }
+  ],
+  "native_checks": [
+    {
+      "checkpoint_time": 0.5,
+      "checkpoint_phase": "UNSATURATED",
+      "exact_payload": true
+    },
+    {
+      "checkpoint_time": 0.8,
+      "checkpoint_phase": "SATURATED",
+      "exact_payload": true
+    }
+  ],
+  "real_work_refusal": "Declared common saturation-event work limit",
+  "direct_smaller_retry_exact": true,
+  "same_failed_store_smaller_retry": true,
+  "completed_proposal_rejection_exact": true,
+  "native_forgery_refusals": {
+    "phase": "Event phase/stock",
+    "boundary": "Event external water ledger"
+  },
+  "production_changes": false,
+  "seconds": 1.497522700112313
+}

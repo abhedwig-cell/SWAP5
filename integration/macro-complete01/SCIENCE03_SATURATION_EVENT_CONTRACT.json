@@ -8,6 +8,14 @@
   "saturated_DAE": "M=M_s fixed, sorption masked while wet-contact ages/reference continue. Whole-wall Darcy J=kl*(z^2/2-h*z). Matrix balance V+J=0 determines h=[kv*Hb+kl*z^2/2]/[kv+kl*z], independently of the constant saturated theta. Solve A*(z-z_old)/dt+J-R=0 using its unique nonnegative quadratic root when W_old or R is positive. Serialize the integrated external boundary flow. The zero-reservoir/zero-supply degenerate branch remains zero; it is not evidence for the original empty-pore seepage option.",
   "transition_semantics": "Matrix and macro stocks and cohort memory are continuous at the event. Matrix pressure may change from its unsaturated left limit0 to the saturated algebraic right limit without a water jump. Record both. The accepted path integral, including left and right segments, is the residual contract; this must not be reported as a PASS of the original single backward-Euler endpoint residual.",
   "transactions": "Use the existing privately sealed proposal Store. Proposal work is side-effect-free, all root/event/age work consumes one declared per-proposal budget; a real budget refusal leaves native bytes unchanged. The S3E00001 reference native carries phase, matrix/macro geometry, accepted boundary integral and the full retained material history plus complete physical identity. It is not S5MAC006.",
-  "required_tests": ["Boundary-only analytic saturation time and time refinement", "Independent time-integration reference for Darcy-only transition", "Variable-sorptivity transition with continuous history", "Both water ledgers and external boundary ledger", "True work refusal, direct smaller retry, exact same-grid warm/cold restart on both sides", "Independent compiled O0/O2 controls"],
-  "budget": "Keep production physics, acceptance and budget rules unchanged. Experimental per-proposal default20000work evaluations,64root/event iterations, balance2e-14cm, event-time bracket1e-12day. Each selected route stays below20seconds. No broad model campaign."
+  "required_tests": [
+    "Boundary-only analytic saturation time and time refinement",
+    "Independent time-integration reference for Darcy-only transition",
+    "Variable-sorptivity transition with continuous history",
+    "Both water ledgers and external boundary ledger",
+    "True work refusal, direct smaller retry, exact same-grid warm/cold restart on both sides",
+    "Independent compiled O0/O2 controls"
+  ],
+  "budget": "Keep production physics, acceptance and budget rules unchanged. Experimental per-proposal default20000work evaluations,64root/event iterations, balance2e-14cm, event-time bracket1e-12day. Each selected route stays below20seconds. No broad model campaign.",
+  "roundoff_contract": "At a material wall endpoint with exactly zero hydrostatic head, evaluate the nonnegative age difference and endpoint head directly. Only a discrepancy within8ulps of the geometric endpoint is treated as roundoff; a genuinely negative contact head still refuses. Event endpoint inclusion uses its explicit2e-14cm balance criterion, not a head epsilon."
 }

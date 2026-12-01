@@ -1,13 +1,13 @@
 {
   "scope": "Experimental history-only component. Prescribed fixed material-wall events and trial theta; explicit reservoir ledgers, not a closed coupled Richards/macro model.",
-  "source_sha256": "7a898fdd7fdd1681421a17e769f442ac87d65510a1a7ddfc9e53b2fbd8632a79",
+  "source_sha256": "431105f9b57bb22823c621f253a066ce7af6ea922f46de649018b7d42ac785ba",
   "constant_theta_nonlinear_reference": [
     {
       "steps": 1,
       "actual": 0.0735310990843527,
       "analytic": 0.07353109908435268,
       "error": 1.3877787807814457e-17,
-      "seconds": 0.00033930037170648575,
+      "seconds": 0.00031610019505023956,
       "max_reservoir_balance_error": 0.0
     },
     {
@@ -15,7 +15,7 @@
       "actual": 0.0735310990843527,
       "analytic": 0.07353109908435268,
       "error": 1.3877787807814457e-17,
-      "seconds": 0.0014573996886610985,
+      "seconds": 0.0023090997710824013,
       "max_reservoir_balance_error": 0.0
     },
     {
@@ -23,7 +23,7 @@
       "actual": 0.07353109908435265,
       "analytic": 0.07353109908435268,
       "error": 2.7755575615628914e-17,
-      "seconds": 0.011443099938333035,
+      "seconds": 0.012828299775719643,
       "max_reservoir_balance_error": 0.0
     }
   ],
@@ -59,70 +59,70 @@
       "actual": 0.07188160775780841,
       "analytic": 0.07216753146487886,
       "error": 0.00028592370707045123,
-      "seconds": 0.0018853000365197659
+      "seconds": 0.001509899739176035
     },
     {
       "steps": 16,
       "actual": 0.07200781150257166,
       "analytic": 0.07216753146487886,
       "error": 0.00015971996230720875,
-      "seconds": 0.003319299779832363
+      "seconds": 0.0029194001108407974
     },
     {
       "steps": 32,
       "actual": 0.07207921670685095,
       "analytic": 0.07216753146487886,
       "error": 8.831475802791033e-05,
-      "seconds": 0.006566999945789576
+      "seconds": 0.0084282997995615
     },
     {
       "steps": 64,
       "actual": 0.07211911718693724,
       "analytic": 0.07216753146487886,
       "error": 4.841427794162467e-05,
-      "seconds": 0.013526999857276678
+      "seconds": 0.01148420013487339
     },
     {
       "steps": 128,
       "actual": 0.07214118459826382,
       "analytic": 0.07216753146487886,
       "error": 2.6346866615040154e-05,
-      "seconds": 0.02706350013613701
+      "seconds": 0.026006300002336502
     },
     {
       "steps": 256,
       "actual": 0.07215328393028998,
       "analytic": 0.07216753146487886,
       "error": 1.424753458888206e-05,
-      "seconds": 0.04858990013599396
+      "seconds": 0.045574200339615345
     },
     {
       "steps": 512,
       "actual": 0.0721598690764919,
       "analytic": 0.07216753146487886,
       "error": 7.662388386966978e-06,
-      "seconds": 0.08545450028032064
+      "seconds": 0.08351470017805696
     },
     {
       "steps": 1024,
       "actual": 0.07216343038433724,
       "analytic": 0.07216753146487886,
       "error": 4.1010805416213936e-06,
-      "seconds": 0.15355390030890703
+      "seconds": 0.16772709973156452
     },
     {
       "steps": 2048,
       "actual": 0.07216534577208038,
       "analytic": 0.07216753146487886,
       "error": 2.1856927984870156e-06,
-      "seconds": 0.3570580002851784
+      "seconds": 0.332986599765718
     },
     {
       "steps": 4096,
       "actual": 0.07216637096659166,
       "analytic": 0.07216753146487886,
       "error": 1.1604982872032155e-06,
-      "seconds": 0.7387790000066161
+      "seconds": 0.6733411997556686
     }
   ],
   "moving_wall_spatial_refinement": [
@@ -133,7 +133,7 @@
       "analytic_spatial_mean": 0.047534589707426834,
       "error": 0.00040752830078731594,
       "final_wet": 4,
-      "seconds": 0.0004976000636816025
+      "seconds": 0.00042449962347745895
     },
     {
       "patches": 4,
@@ -142,7 +142,7 @@
       "analytic_spatial_mean": 0.047534589707426834,
       "error": 0.00040752830078731594,
       "final_wet": 0,
-      "seconds": 0.0006452002562582493
+      "seconds": 0.0003832997754216194
     },
     {
       "patches": 8,
@@ -151,7 +151,7 @@
       "analytic_spatial_mean": 0.047534589707426834,
       "error": 0.00015245570166242534,
       "final_wet": 8,
-      "seconds": 0.0009838002733886242
+      "seconds": 0.0005173999816179276
     },
     {
       "patches": 8,
@@ -160,7 +160,7 @@
       "analytic_spatial_mean": 0.047534589707426834,
       "error": 0.00015245570166242534,
       "final_wet": 0,
-      "seconds": 0.0008977996185421944
+      "seconds": 0.0005431999452412128
     },
     {
       "patches": 16,
@@ -169,7 +169,7 @@
       "analytic_spatial_mean": 0.047534589707426834,
       "error": 5.5993426933152735e-05,
       "final_wet": 16,
-      "seconds": 0.0013470998965203762
+      "seconds": 0.0008268998935818672
     },
     {
       "patches": 16,
@@ -178,7 +178,7 @@
       "analytic_spatial_mean": 0.047534589707426834,
       "error": 5.5993426933152735e-05,
       "final_wet": 0,
-      "seconds": 0.0010931999422609806
+      "seconds": 0.0008151000365614891
     },
     {
       "patches": 32,
@@ -187,7 +187,7 @@
       "analytic_spatial_mean": 0.047534589707426834,
       "error": 2.031882763170456e-05,
       "final_wet": 32,
-      "seconds": 0.0016108998097479343
+      "seconds": 0.0013995002955198288
     },
     {
       "patches": 32,
@@ -196,7 +196,7 @@
       "analytic_spatial_mean": 0.047534589707426834,
       "error": 2.031882763170456e-05,
       "final_wet": 0,
-      "seconds": 0.0018887999467551708
+      "seconds": 0.0014198999851942062
     },
     {
       "patches": 64,
@@ -205,7 +205,7 @@
       "analytic_spatial_mean": 0.047534589707426834,
       "error": 7.3141278688973466e-06,
       "final_wet": 64,
-      "seconds": 0.003636700101196766
+      "seconds": 0.002599999774247408
     },
     {
       "patches": 64,
@@ -214,7 +214,7 @@
       "analytic_spatial_mean": 0.047534589707426834,
       "error": 7.3141278688973466e-06,
       "final_wet": 0,
-      "seconds": 0.002956999931484461
+      "seconds": 0.0025901002809405327
     },
     {
       "patches": 128,
@@ -223,7 +223,7 @@
       "analytic_spatial_mean": 0.047534589707426834,
       "error": 2.6184802620413117e-06,
       "final_wet": 128,
-      "seconds": 0.0047448002733290195
+      "seconds": 0.004763799719512463
     },
     {
       "patches": 128,
@@ -232,7 +232,7 @@
       "analytic_spatial_mean": 0.047534589707426834,
       "error": 2.6184802620413117e-06,
       "final_wet": 0,
-      "seconds": 0.004920899868011475
+      "seconds": 0.0049146004021167755
     }
   ],
   "partial_wall_nonlinear_max": [
@@ -331,5 +331,5 @@
     "Python implementation has independent analytic/Fortran reference controls; no production Fortran integration claim",
     "No day65/66 or481day model run or graph-state promotion"
   ],
-  "seconds": 1.762904700357467
+  "seconds": 1.670481700450182
 }

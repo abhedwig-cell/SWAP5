@@ -1,7 +1,7 @@
 {
   "scope": "Constant-conductance linear-retention rising material wall, variable-alpha sorption, pointwise max on the same recruited age/height distribution. Not variable-K or original application qualification.",
-  "source_sha256": "a193d4f4455d784bab78976f35bfd052ab0bd8c1eb924174f8d607e566f0b3e9",
-  "pure_Darcy_quadratic_max_level_error": 3.0003777240494856e-14,
+  "source_sha256": "d187d0a0af276bd4434a626bb8b46962ce2437283dbcd929a993cd75c1f13564",
+  "pure_Darcy_quadratic_max_level_error": 2.9976021664879227e-14,
   "refinement": [
     {
       "steps": 16,
@@ -34,7 +34,7 @@
       "level": 0.23618821259688796,
       "theta": 0.2027623574806224,
       "last_diagnostics": {
-        "balance_residual": 1.5265566588595902e-16,
+        "balance_residual": 1.3877787807814457e-16,
         "iterations": 3,
         "age_integrals": 320,
         "theta": 0.2027623574806224,
@@ -47,7 +47,7 @@
       "level": 0.23628034933639544,
       "theta": 0.2027439301327209,
       "last_diagnostics": {
-        "balance_residual": -7.743805596760467e-15,
+        "balance_residual": -7.757683384568281e-15,
         "iterations": 2,
         "age_integrals": 512,
         "theta": 0.2027439301327209,
@@ -57,53 +57,53 @@
     },
     {
       "steps": 256,
-      "level": 0.2363267209368395,
+      "level": 0.23632672093683954,
       "theta": 0.2027346558126321,
       "last_diagnostics": {
-        "balance_residual": -1.6237011735142914e-15,
+        "balance_residual": -2.220446049250313e-16,
         "iterations": 2,
         "age_integrals": 1024,
         "theta": 0.2027346558126321,
-        "macro": 0.04726534418736791,
-        "matrix_gain": 0.002734655812632096
+        "macro": 0.047265344187367914,
+        "matrix_gain": 0.002734655812632089
       }
     },
     {
       "steps": 512,
-      "level": 0.23635001931635174,
-      "theta": 0.20272999613672965,
+      "level": 0.23635001931635186,
+      "theta": 0.20272999613672962,
       "last_diagnostics": {
-        "balance_residual": 1.124100812432971e-15,
+        "balance_residual": 1.0824674490095276e-15,
         "iterations": 2,
         "age_integrals": 2048,
-        "theta": 0.20272999613672965,
-        "macro": 0.04727000386327035,
-        "matrix_gain": 0.002729996136729654
+        "theta": 0.20272999613672962,
+        "macro": 0.04727000386327038,
+        "matrix_gain": 0.002729996136729626
       }
     },
     {
       "steps": 1024,
-      "level": 0.23636170918827237,
-      "theta": 0.20272765816234553,
+      "level": 0.23636170918827254,
+      "theta": 0.2027276581623455,
       "last_diagnostics": {
-        "balance_residual": -1.6653345369377348e-15,
+        "balance_residual": -1.7416623698807143e-15,
         "iterations": 2,
         "age_integrals": 4096,
-        "theta": 0.20272765816234553,
-        "macro": 0.047272341837654476,
-        "matrix_gain": 0.0027276581623455268
+        "theta": 0.2027276581623455,
+        "macro": 0.04727234183765451,
+        "matrix_gain": 0.002727658162345492
       }
     }
   ],
-  "last_level_gap": 1.1689871920628203e-05,
+  "last_level_gap": 1.1689871920683714e-05,
   "common_end_fluxes": {
-    "philip": 0.0021167573805664823,
-    "Darcy": 0.0049420970770841215,
-    "integrated_pointwise_max": 0.005173355388954558
+    "philip": 0.0021167573805664845,
+    "Darcy": 0.004942097077084127,
+    "integrated_pointwise_max": 0.005173355388954482
   },
   "real_work_refusal": "Declared cohort age-integral work limit",
   "direct_smaller_retry_exact": true,
   "own_history_native_exact": true,
   "independent_O0_O2_composition_qualified": false,
-  "seconds": 8.54465419985354
+  "seconds": 10.092248999979347
 }

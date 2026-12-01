@@ -1,6 +1,6 @@
 {
   "scope": "One material history stack through endogenous rise/recession/renewed rise, piecewise positive/zero supplied inflow, variable-alpha sorption and constant Darcy/linear retention. No peak cap, real-soil K or original production qualification.",
-  "source_sha256": "a193d4f4455d784bab78976f35bfd052ab0bd8c1eb924174f8d607e566f0b3e9",
+  "source_sha256": "d187d0a0af276bd4434a626bb8b46962ce2437283dbcd929a993cd75c1f13564",
   "refinement": [
     {
       "steps_per_phase": 16,
@@ -32,8 +32,8 @@
     },
     {
       "steps_per_phase": 32,
-      "final_level": 0.2846283305931211,
-      "final_theta": 0.2130743338813758,
+      "final_level": 0.2846283305931212,
+      "final_theta": 0.21307433388137578,
       "phases": [
         {
           "begin": 0.0,
@@ -46,79 +46,79 @@
           "begin": 0.4,
           "end": 0.7,
           "initial_level": 0.08946631585135219,
-          "final_level": 0.07926527269340918,
+          "final_level": 0.07926527269340919,
           "cohorts": 29
         },
         {
           "begin": 0.7,
           "end": 1.2,
-          "initial_level": 0.07926527269340918,
-          "final_level": 0.2846283305931211,
+          "initial_level": 0.07926527269340919,
+          "final_level": 0.2846283305931212,
           "cohorts": 61
         }
       ]
     },
     {
       "steps_per_phase": 64,
-      "final_level": 0.2849864608851459,
-      "final_theta": 0.21300270782297084,
+      "final_level": 0.28498646088514595,
+      "final_theta": 0.21300270782297082,
       "phases": [
         {
           "begin": 0.0,
           "end": 0.4,
           "initial_level": 0.0,
-          "final_level": 0.08957767217702457,
+          "final_level": 0.08957767217702459,
           "cohorts": 64
         },
         {
           "begin": 0.4,
           "end": 0.7,
-          "initial_level": 0.08957767217702457,
-          "final_level": 0.07934376938493776,
+          "initial_level": 0.08957767217702459,
+          "final_level": 0.0793437693849378,
           "cohorts": 57
         },
         {
           "begin": 0.7,
           "end": 1.2,
-          "initial_level": 0.07934376938493776,
-          "final_level": 0.2849864608851459,
+          "initial_level": 0.0793437693849378,
+          "final_level": 0.28498646088514595,
           "cohorts": 121
         }
       ]
     },
     {
       "steps_per_phase": 128,
-      "final_level": 0.2851682123363512,
-      "final_theta": 0.21296635753272977,
+      "final_level": 0.2851682123363516,
+      "final_theta": 0.2129663575327297,
       "phases": [
         {
           "begin": 0.0,
           "end": 0.4,
           "initial_level": 0.0,
-          "final_level": 0.08963438946738293,
+          "final_level": 0.08963438946738295,
           "cohorts": 128
         },
         {
           "begin": 0.4,
           "end": 0.7,
-          "initial_level": 0.08963438946738293,
-          "final_level": 0.07938321627095797,
+          "initial_level": 0.08963438946738295,
+          "final_level": 0.07938321627095808,
           "cohorts": 113
         },
         {
           "begin": 0.7,
           "end": 1.2,
-          "initial_level": 0.07938321627095797,
-          "final_level": 0.2851682123363512,
+          "initial_level": 0.07938321627095808,
+          "final_level": 0.2851682123363516,
           "cohorts": 241
         }
       ]
     }
   ],
   "successive_level_gaps": [
-    0.0007005949494193753,
-    0.0003581302920248053,
-    0.00018175145120530312
+    0.0007005949494194863,
+    0.0003581302920247498,
+    0.00018175145120563618
   ],
   "all_three_front_directions": true,
   "wetting_time_gaps_retained": true,
@@ -126,5 +126,5 @@
   "common_supply_and_stock_balance_tolerance": 2e-14,
   "own_restart_after_recession_exact": true,
   "independent_O0_O2_composition_qualified": false,
-  "seconds": 0.8517159000039101
+  "seconds": 0.9793366999365389
 }

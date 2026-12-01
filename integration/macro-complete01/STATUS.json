@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "SCIENCE03_JOINT_DARCY_COHORT_AND_TURNING_CONTACT_QUALIFIED_LIMITS",
+  "stage": "SCIENCE03_EXPLICIT_SATURATION_HISTORY_AND_PRESSURE_DAE_QUALIFIED_LIMITS",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -28,7 +28,7 @@
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Join the unsaturated wall process to explicit saturation events and the already qualified saturated-pressure DAE; then qualify variable native soil coefficients and perched/dynamic geometry with bounded process cases.",
+  "next_action": "Qualify variable native K(theta)/SorpFac in the common saturation/contact path without inheriting the constant-conductance root proof; bound or discriminate any additional roots within the same short process context.",
   "recovery_point": "integration/macro-complete01/STATUS.json; CONTRACT.md; RECONCILIATION.json",
   "baseline_discriminator": {
     "optimization": "O0",
@@ -41,7 +41,7 @@
   "minimum_step_disposition": "The existing binding refuses fldtmin at validation (SW_SOLVE_FAILED), so new legacy fallback edit was removed rather than claim unsupported-path qualification. First control expected wrong refusal kind and remains retained. No guard relaxed.",
   "completed_block": "Fresh kernel residual gate; scoped Darcy first2days/own native; guarded stock rank1+rank2 actual linear systems O0checked/O2 exact, next contact refusal",
   "operational_note": "2026-12-01 SCIENCE03: shared Git relocated outsideOneDrive; prior controlled C cleanup retained all current inputs and scientific archives. One current checkout, two registered active O0/O2 containers, one small registered science03 temp. No model periods rerun; raw evidence sealed and all archive blobs read/hash checked; no other task released.",
-  "last_source_checkpoint": "8366674f143be753aaeefebdd9e968949a1ff78e",
+  "last_source_checkpoint": "821793d422102b97e1d94bbc0836c538c49b0e12",
   "completed_blocks": [
     "BLOCK01 actual typed Richards fresh residual gate, actual macro process/native and no-macro preservation bounds",
     "BLOCK02 scoped Darcy physical contract and exact own native2days",
@@ -223,17 +223,18 @@
     "native_component_route_seconds_max": 0.18085440015420318,
     "initial_wall_weight_pilot_retained": true,
     "runtime_changes": false,
-    "next_reference_scope": "Common variable flux/theta path and conservative event/history coupling; separate current components remain experimental.",
+    "next_reference_scope": "Variable native coefficients in the common saturation/contact path; constant-conductance limits do not establish the full operator.",
     "full_original_root_status": "UNKNOWN",
     "continuous_candidate_can_have_multiple_roots": true,
     "constant_contact_source_clock_mismatch_demonstrated": true,
     "scope_record": "SCIENCE03_DECISION.json",
     "production_runtime_changes": false,
     "next_required_work": [
-      "Join the unsaturated wall process to explicit saturation events and the already qualified saturated-pressure DAE; then qualify variable native soil coefficients and perched/dynamic geometry with bounded process cases.",
-      "Select one fully specified conservative operator, compose into existing SWAP architecture after canonical reconciliation, preserve coupled same-state/mass/native guards, and qualify original day65/66 and owning full applications."
+      "Qualify variable native K(theta)/SorpFac in the common saturation/contact path without inheriting the constant-conductance root proof; bound or discriminate any additional roots within the same short process context.",
+      "Close perched/attached topology, dynamic geometry and active finite-peak/diffusion options and history cost. Original0.1cm perched criterion is a documented option and must not silently disappear.",
+      "Compose the selected operator into existing SWAP architecture after canonical reconciliation, preserve coupled same-state/mass/native guards, then qualify original day65/66 and owning full applications."
     ],
-    "source_checkpoint": "8366674f143be753aaeefebdd9e968949a1ff78e",
+    "source_checkpoint": "821793d422102b97e1d94bbc0836c538c49b0e12",
     "evidence_archives": [
       "SCIENCE03_FIRST_EVIDENCE.zip",
       "SCIENCE03_FOLLOWUP_EVIDENCE.zip",
@@ -243,7 +244,8 @@
       "SCIENCE03_RISING_EVIDENCE.zip",
       "SCIENCE03_EVOLUTION_EVIDENCE.zip",
       "SCIENCE03_COHORT_COMPILED_EVIDENCE.zip",
-      "SCIENCE03_JOINT_CONTACT_EVIDENCE.zip"
+      "SCIENCE03_JOINT_CONTACT_EVIDENCE.zip",
+      "SCIENCE03_SATURATION_EVIDENCE.zip"
     ],
     "current_working_dependency": "Registered science03-moving-contact and science03-independent-benchmarks are named live raw assessor inputs. Small generated reference kernels remain in current registered O0/O2 containers; central archives retain raw bytes.",
     "moving_memory_batch": "SCIENCE03_MEMORY_BATCH.json",
@@ -251,6 +253,7 @@
     "cap_followup": "SCIENCE03_CAP_FOLLOWUP.json",
     "rising_followup": "SCIENCE03_RISING_FOLLOWUP.json",
     "evolution_followup": "SCIENCE03_EVOLUTION_FOLLOWUP.json",
-    "joint_contact_followup": "SCIENCE03_JOINT_CONTACT_FOLLOWUP.json"
+    "joint_contact_followup": "SCIENCE03_JOINT_CONTACT_FOLLOWUP.json",
+    "saturation_followup": "SCIENCE03_SATURATION_FOLLOWUP.json"
   }
 }
