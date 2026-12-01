@@ -66,9 +66,10 @@ class Model:
             level+=c.speed*(c.end-c.begin);last=c.end
         if abs(level-state.level)>2e-14:raise ValueError('Event material stock/history')
 
-    def history(self,old,end,level,theta):
+    def history(self,old,end,level,theta,saturated=False):
         if level>old.level:
             s0=self.p.smax*(max(0.,self.p.theta_s-theta)/(self.p.theta_s-self.p.theta_r))**self.p.alpha
+            if saturated:s0=0.
             return old.cohorts+(Cohort(old.time,end,(level-old.level)/(end-old.time),s0),)
         remaining=level;kept=[]
         for c in old.cohorts:
@@ -106,7 +107,7 @@ class Model:
             tick();history=self.history(base,stop,level,theta);height=amount=0.
             for c in history:
                 tick();height+=c.speed*(c.end-c.begin)
-                amount+=c.speed*self.wall.age_integral(c,stop,theta,level,height)
+                amount+=c.speed*self.wall.age_integral(c,stop,theta,level,height,left_limit=(theta==self.p.theta_s))
             return amount,history
         def accept(base,stop,matrix,level,boundary,phase,history,head,j):
             candidate=State(stop,matrix,level,boundary,phase,history,base.revision)
@@ -132,7 +133,7 @@ class Model:
             j=k*(level*level/2-head*level)
             boundary=base.boundary+dt*v*(h-head)
             return accept(base,stop,self.saturated_stock,level,boundary,'SATURATED',
-                          self.history(base,stop,level,self.p.theta_s),head,j)
+                          self.history(base,stop,level,self.p.theta_s,saturated=True),head,j)
         def unsaturated(base,stop):
             dt=stop-base.time;p=self.p;v=self.vertical;C=self.retention_slope
             deficit=self.saturated_stock-base.matrix

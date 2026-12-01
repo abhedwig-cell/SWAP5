@@ -65,9 +65,9 @@ class Model:
             last=boundary
         return 0.
 
-    def age_integral(self,c,end,theta,level,cohort_end_level):
+    def age_integral(self,c,end,theta,level,cohort_end_level,left_limit=False):
         p=self.p;u0=math.sqrt(end-c.end);u1=math.sqrt(end-c.begin)
-        def phi(a,b):return _sorption_integral(a,b,p,c.initial_sorptivity,theta)
+        def phi(a,b):return _sorption_integral(a,b,p,c.initial_sorptivity,theta,left_limit=left_limit)
         if self.darcy==0:return phi(u0,u1)
         head=(theta-p.theta_s)/self.retention_slope
         offset=level-cohort_end_level-c.speed*(end-c.end)-head
@@ -75,7 +75,13 @@ class Model:
         def darcy(a,b):
             return self.darcy*(offset*(b*b-a*a)+c.speed*(b**4-a**4)/2)
         def difference(u):
-            if u==0:return math.inf if p.smax>0 else -self.darcy*offset
+            if u==0:
+                if p.smax==0:limit=0.
+                elif theta<p.theta_s or p.alpha==0:limit=math.inf
+                elif c.initial_sorptivity>0 and p.alpha<1:limit=math.inf
+                elif p.alpha==1:limit=p.depth*p.wall_to_matrix*p.smax*p.wall_to_matrix*c.initial_sorptivity/(2*(p.theta_s-p.theta_r))
+                else:limit=0.
+                return limit-self.darcy*offset
             reference=p.theta_s+p.wall_to_matrix*c.initial_sorptivity*u
             sorption=p.depth*p.wall_to_matrix*p.smax*((reference-theta)/(p.theta_s-p.theta_r))**p.alpha/(2*u)
             return sorption-self.darcy*(offset+c.speed*u*u)

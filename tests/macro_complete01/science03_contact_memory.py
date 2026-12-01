@@ -88,8 +88,8 @@ def _sqrt_increment(a,dt):
     if dt==0:return 0.0
     return dt/(math.sqrt(a+dt)+math.sqrt(a))
 
-def _sorption_integral(u0,u1,p,initial_sorptivity,theta):
-    if u1<=u0 or p.smax==0 or theta>=p.theta_s:return 0.0
+def _sorption_integral(u0,u1,p,initial_sorptivity,theta,left_limit=False):
+    if u1<=u0 or p.smax==0 or theta>p.theta_s or (theta==p.theta_s and not left_limit):return 0.0
     b=p.wall_to_matrix*initial_sorptivity;d=p.theta_s-theta
     if b==0:return p.wall_to_matrix*p.smax*(d/(p.theta_s-p.theta_r))**p.alpha*(u1-u0)*p.depth
     power=1+p.alpha;v0=d+b*u0;dv=b*(u1-u0)
