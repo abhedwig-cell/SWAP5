@@ -47,6 +47,10 @@ def selection(project):
     active_ria=active_ria_selected(project)
     method=1 if active_ria is not None and active_ria['heat_method']==1 else 2
     for key,value in dict(SWMACRO=0,SWSNOW=1,SWHEA=1,SWCALT=method,SWBR=0,SWMETDETAIL=0,SWSOPHY=0).items():
+        if key=='SWBR' and not project.solute and not project.age:
+            from ria12_active_state import selected as active_ria_selected
+            active_ria=active_ria_selected(project)
+            if active_ria is not None and active_ria['kind']=='water':continue
         if one(key)!=value:raise ValueError('Original hysteresis output currently excludes '+key)
     precision=one('NUM_DECIMALS',5) if fmt else None
     if precision is not None and not 5<=precision<=12:raise ValueError('Invalid original hysteresis output precision')
