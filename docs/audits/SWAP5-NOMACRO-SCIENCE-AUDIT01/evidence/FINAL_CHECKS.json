@@ -33,5 +33,30 @@
     ],
     "returncode": 0,
     "seconds": 39.05978089990094
+  },
+  {
+    "label": "final-docs-source",
+    "command": [
+      "python",
+      "-B",
+      "tools/docs/check_docs.py"
+    ],
+    "returncode": 0,
+    "seconds": 1.0203697998076677
+  },
+  {
+    "label": "final-mkdocs-strict",
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "mkdocs",
+      "build",
+      "--strict",
+      "--site-dir",
+      "../audit-O2/final-docs-site"
+    ],
+    "returncode": 0,
+    "seconds": 45.25299140019342
   }
 ]

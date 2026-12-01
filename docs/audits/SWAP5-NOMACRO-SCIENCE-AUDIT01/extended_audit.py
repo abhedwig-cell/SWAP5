@@ -21,8 +21,10 @@ def main():
   for field in old[0]:
    if field=='DATE':continue
    pairs=[(i,D(x[field]),D(y[field])) for i,(x,y) in enumerate(zip(old,new)) if i>0 and x[field].strip() and y[field].strip()]
-   sentinel=[(i,x,y) for i,x,y in pairs if x<D('-900') or y<D('-900')]
-   available=[(i,x,y) for i,x,y in pairs if x>=D('-900') and y>=D('-900')]
+   # Exact original scalar no-data marker, never a generic negative cutoff:
+   # a physically valid deeply negative head must remain a comparison datum.
+   sentinel=[(i,x,y) for i,x,y in pairs if x==D('-999.999') or y==D('-999.999')]
+   available=[(i,x,y) for i,x,y in pairs if x!=D('-999.999') and y!=D('-999.999')]
    if available:
     i,x,y=max(available,key=lambda t:abs(t[2]-t[1]));fields[field]=dict(max_absolute=abs(y-x),signed_sum=sum(v-u for _,u,v in available),day=i,date=old[i]['DATE'],original=x,rc3=y,records=len(available),sentinel_pairs=len(sentinel))
    else:fields[field]=dict(records=0,sentinel_pairs=len(sentinel),status='NO_AVAILABLE_PAIRS')
