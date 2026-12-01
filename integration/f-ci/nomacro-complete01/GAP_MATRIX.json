@@ -4575,7 +4575,7 @@
     "actual_admission_source": "22dc808d77fda62f1377cc8626c50eabb4427571"
   },
   "inactive_aquifer26": {
-    "status": "FOUR_GENUINE_CURRENT_NEGATIVES_REFUSED_FINAL_CURRENT_PUBLIC_GATES_PENDING",
+    "status": "ACTUAL_CANONICAL_ADMISSION_VERIFIED_ALL_REQUIRED_ORIGINAL_LOGS_RETAINED",
     "parent_canonical": "b574e1b677ceead5a80ccafb0bf28c3d9b571a4c",
     "parent_admission_source": "22dc808d77fda62f1377cc8626c50eabb4427571",
     "scope": "Only original active RIA water with SWSOLU0: allow inactive SWBR1 or omitted SWBR card; keep active CDE aquifer restriction and every physical equation/state owner.",
@@ -4586,7 +4586,7 @@
     "primary_days_per_short_context": 2,
     "new_full35_periods_selected": false,
     "scientific_equivalence": "NOT_QUALIFIED",
-    "canonical_admission": false,
+    "canonical_admission": true,
     "RC3_changed": false,
     "qualification_selection_candidate": "f827dad8b99434b67272d9dc0f42edc38f552f8d",
     "preflight_failure_v1": "Real original output adapter retained a redundant inactive SWBR0 guard; failed before compiler/model execution, original RESULT preserved.",
@@ -4630,7 +4630,17 @@
     "independent_whole_O0_O2_primary_ledger_and_native_pairs_exact_per_platform": true,
     "negative_baseline": "ec1e22e2f00e8f1f39a418b5f50c670fc2812330",
     "negative_raw": "INACTIVE_AQUIFER26_CURRENT_NEGATIVE_CUSTODY_RAW_V1.json",
-    "current_negative_archive_sha256": "e774461cc30e5099f758567e36eb0587ebb790406e71b1b225c6126675cff094"
+    "current_negative_archive_sha256": "e774461cc30e5099f758567e36eb0587ebb790406e71b1b225c6126675cff094",
+    "actual_canonical": "306589fea3353cde0fe61d04d018d3bf93cef759",
+    "first_admission_source": "5c36dcb34d33e99c6f99b24cef0e132084649b4c",
+    "first_admission_raw_sha256": "f55a0a76be89f4a6d1d3a001e1c254821f6444a60245e8f72e0f653a175a1eed",
+    "PR": 1824,
+    "successful_PR_workflows": 14,
+    "successful_PR_checks": 28,
+    "skipped_PR_checks": 17,
+    "successful_canonical_workflows": 4,
+    "original_PR_logs": 28,
+    "original_canonical_logs": 5
   },
   "original_reader_state30": {
     "status": "ORIGINAL293_LEXICALLY_SCOPED_LOCAL_DUMMY_AND_LOCAL_HOST_READER_SYMBOL_BINDINGS_RETAINED_VALID_REACHABILITY_STILL_OPEN",
@@ -4641,5 +4651,26 @@
     "valid_configuration_reachability": "STILL_OPEN",
     "dummy_actual_argument_dataflow": "STILL_OPEN",
     "new_physical_coverage_claimed": false
+  },
+  "original_reader_state31": {
+    "status": "ALL977_ACTUAL_TYPED_READER_SITES_SCOPED_VALID_REACHABILITY_STILL_OPEN",
+    "raw": "ORIGINAL_READER_STATE31_SCOPED_CALL_CATALOG_RAW_V1.json",
+    "sha256": "1a0c732b0c9435aedff1d4501a77721dbd2266e16e41acf386b567efafca1613",
+    "actual_scoped_reader_sites": 977,
+    "distinct_scoped_symbols": 944,
+    "valid_configuration_reachability": "STILL_OPEN",
+    "migrated_admission_mapping": "STILL_OPEN"
+  },
+  "ria_aquifer27": {
+    "status": "RECONCILED_IMPLEMENTATION_NOT_STARTED",
+    "parent_canonical": "306589fea3353cde0fe61d04d018d3bf93cef759",
+    "parent_admission_source": "5c36dcb34d33e99c6f99b24cef0e132084649b4c",
+    "scope": "Compose original active RIA and existing corrected aquifer CDE native/ledger owners; daily no-Snow drainage1 only. Preserve every old zero-aquifer path.",
+    "physical_equations_changed": false,
+    "new_native_domain_codec_proposed": "S5RAQC01",
+    "new_native_domain_codec_enabled": false,
+    "new_full_periods_selected": false,
+    "canonical_admission": false,
+    "RC3_changed": false
   }
 }
