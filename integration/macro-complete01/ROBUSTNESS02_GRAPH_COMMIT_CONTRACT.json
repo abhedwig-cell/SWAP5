@@ -1,0 +1,73 @@
+{
+  "stage": "ROBUSTNESS02_GRAPH_CANDIDATE_COMMIT_CONTRACT",
+  "status": "NUMERICALLY_FEASIBLE_SHADOW_ONLY",
+  "operator": {
+    "original": "V44 single-valued originalF unchanged and stillrefuses66",
+    "candidate": "At the interface: G(h,gamma)=(1-gamma)Fminus(h)+gammaFplus(h), with COMMON other heads and coalescing +/-epsilon branch limits. gamma in[0,1] and h34 in normalcone_[0,1](gamma).",
+    "projection": "r_gamma=gamma-project_[0,1](gamma+rho*h34)=0. rho>0 is a numerical scaling, not a physical parameter. Interior branch is h34=0,0<gamma<1.",
+    "scientific_status": "Graph completion changes the discrete contact law at the discontinuity. Mathematical feasibility is established in this one original context; physical meaning and representative validity are not established."
+  },
+  "observed": {
+    "root_fraction": 0.9602859637969922,
+    "graph_residual_max": 9.614279858349839e-12,
+    "original_one_sided_residuals": [
+      0.5080046633254902,
+      0.021009278850763327
+    ],
+    "reduced_interior_FD_error": 1.6532002433677917e-09,
+    "all_diagnostics_restored": true,
+    "accepted_day66": false
+  },
+  "ownership": [
+    {
+      "surface": "Matrix pressure/moisture and frozen geometry",
+      "requirement": "One common accepted pressure state. Each limiting operator is evaluated from the identical accepted physical/history input. Do not mix independently solved pressure states."
+    },
+    {
+      "surface": "Matrix/macropore exchange and external fluxes",
+      "requirement": "Same gamma and same phase fluxes on both ledgers; integrate one common conservative macro candidate. Weighted residual alone does not provide committed stocks."
+    },
+    {
+      "surface": "Macro storage and water-level distribution",
+      "requirement": "Original MACROSTATE updates WaSrMpDm from accepted Q arrays and rapid drainage, then computes internal distribution. A graphfloor/state compatibility law must be derived before using one original branch to distribute mixed water."
+    },
+    {
+      "surface": "Theoretical sorption reference",
+      "requirement": "Existing macro_contact_take is a single-use accepted RATE task1 token stamped with complete pressure, time and timestep. +/-epsilon tokens cannot be consumed at common h34=0. Need one explicitly derived combined accepted-RATE token; do not weaken stamp/ownership guards."
+    },
+    {
+      "surface": "Sorption clock and event status",
+      "requirement": "Preserve the distinction between potential sorption/contact and storage-limited actual exchange. Do not weight TimAbsCum by gamma or average phase ages by assumption. Define how original event flags and theoretical increments extend to the common contact variable."
+    },
+    {
+      "surface": "Rollback",
+      "requirement": "All graph unknowns/trial caches and deferred history must restore, as must the existing25physical fields. No intermediate branch commit."
+    },
+    {
+      "surface": "Native restart",
+      "requirement": "Classify gamma as a uniquely reconstructible numerical unknown or accepted memory. If warm-start/physical selection depends on it, version and qualify native state; do not assume current S5MAC006 sufficient."
+    },
+    {
+      "surface": "Acceptance",
+      "requirement": "Full common-state graph residual, complementarity, unchanged numerical criteria and an independent integrated massguard. Call a successful day a graph-operator candidate result, never an original-operator pass."
+    }
+  ],
+  "prohibited": [
+    "Blending the25physical arrays as an undocumented shortcut",
+    "Passing the last branch contact-token into common-state MACROSTATE",
+    "Choosing a gamma from separately solved branch residuals",
+    "Calling the candidate unchanged original physics or interpreting gamma as measured wet-wall fraction without evidence",
+    "A permanent second runtime or automatic physical fallback"
+  ],
+  "next_batch": "Derive a single conservative graph RATE/state/history proposal from the original equations and accepted CONTACT47/FEEDBACK48 ownership contracts; first prove stock/history and rollback/native identities on an isolated common-state candidate before any original day66 commit or longer trajectory.",
+  "open_scientific_boundary": "The scientific definition of the relaxed contact variable and its common stock/history law is unresolved. A feasible mixed residual and algebraic trial-ledger cancellation alone do not authorize production adoption.",
+  "canonical": "b574e1b677ceead5a80ccafb0bf28c3d9b571a4c",
+  "capacity": {
+    "free_after_eligible_cleanup_bytes": 52738437120,
+    "registered_released_copies_deleted": 5,
+    "net_free_change_bytes": 104779776,
+    "missing_registered_paths_not_deleted": 7,
+    "cleanup_report": "C:/Users/Veldh012/.codex/storage/swap5/reports/20261201-085900-06fff129.json",
+    "restriction": "No bulk run/new checkout/source archive duplication. Only bounded small owned prototypes; active inputs/baselines and unique evidence retained."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "opt": "O2",
+  "status": "FAILED",
+  "models_launched": 0,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\build_robustness52.py\", line 36, in <module>\n    p=subprocess.run(cmd,cwd=out,capture_output=True,text=True,timeout=45);logs.append(dict(command=cmd,code=p.returncode,stdout=p.stdout,stderr=p.stderr));(out/'REPLAY_BUILD.json').write_text(json.dumps(logs,indent=2)+'\\n');assert p.returncode==0,p.stderr\n                                                                                                                                                                                                                                        ^^^^^^^^^^^^^^^\nAssertionError: headcalc.f90:510:21:\n\n  510 |       h=hs;theta=ts;k=ks;kmean=kms;hgrad=gs;dimoca=caps\n      |                     1\nError: Incompatible ranks 0 and 1 in assignment at (1)\n\n",
+  "seconds": 1.0090951998718083
+}

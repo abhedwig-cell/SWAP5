@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "ROBUSTNESS02_STRUCTURAL_DISCONTINUITY_LOCAL_FEASIBILITY_BOUNDARY",
+  "stage": "ROBUSTNESS02_GRAPH_FEASIBLE_COMMIT_LAW_UNRESOLVED",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -11,7 +11,7 @@
   "MACRO_NUMERICAL_QUALIFICATION": "PARTIAL_SELECTED_CURRENT_DIFFERENTIAL_AND_REJECTION_ONLY",
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
   "MACRO_RELEASE_READINESS": "NOT_READY",
-  "current_hypothesis": "D1/D2 prove a finite original-operator contact/minimum-stock jump at h34=0, not a missing smooth derivative or singular linear system in the measured states. All112columns at3states pass2.144e-9;210Jacobians invertible cond1412..1444. STRICT_DESCENT positivecontrols1/2,42,65pass but66fails. D4solves other111eq atbothfrontier sides; remainingF34=-.5963284 vs+.03490022, exactO0/O2 and exactprobe restore/nativefailuretrace. No globalnonexistence proof; no default solver or physical change installed.",
+  "current_hypothesis": "Originaloperator conditionalrootmap expanded to8FREE_SIGNsamples from-2to+2cm; nozero. Explicit changed-operator common-state graph shadow has gamma.960285964, maxG9.615e-12, all112 reducedJac columns FDerror1.6532e-9; originalbranchFmax .508/.021stillfail. Shadowphysical25/matrix/fluxrestore andoriginalfailuretrace exactO0/O2. No modelstatecommitted; acceptedcommonRATE/history/native contract unresolved.",
   "first_code_change": "src/legacy/b1_10_port/headcalc.f90: reuse unchanged criteria; refresh macro rates/residual at provisional convergence. Existing typed legacy-fldtmin validation stays unchanged.",
   "interfaces_changed": [],
   "invariants_affected": [
@@ -21,14 +21,14 @@
     "production no-macro preservation"
   ],
   "blockers": [
-    "No accepted66: finite strictmainGWL/minimumstock topology jump; localbranchfeasibilitygap demonstrated. A new solver is not justified as a cure, and any change of contact/inventory operator requires an explicit scientific formulation.",
-    "Originaloperator distant-root existence remainsunproven; representativefullydryindependentconfiguration and complete481/coldstart/canonicalintegration remainopen."
+    "No accepted66. Original sampledroot branches have nozero; graph root is a distinct, scientifically unadopted discrete law. Single conservative stock/sorption-event/reference/native commit law remains to be established.",
+    "Globaloriginalroot nonexistence unproven; graph generality, dryindependentapplication, full481/coldstart and canonical integration remainopen."
   ],
   "dependencies": {
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Resolve ROBUSTNESS02_DISCRETE_CONTRACT.json: original-operator global existence versus a scientifically supported connected-inventory or contact-complementarity formulation. Preserve originalF finalacceptance until a distinct changed-physics contract is supported. No further localJacobian patch or unchangedfailedrun. Use fullD1/D2/D4raw states, then only implement a mathematically justified method under explicit numerical choice.",
+  "next_action": "Resolve ROBUSTNESS02_GRAPH_COMMIT_CONTRACT: derive scientifically justified common stock/history proposal and contact-token ownership, then isolated conservative commit/rollback/native qualification before any GRAPH solver day acceptance. Keep V44 default, no claimedoriginal66pass. No broadcampaign while scientific contract and capacity constraints remain.",
   "recovery_point": "integration/macro-complete01/STATUS.json; CONTRACT.md; RECONCILIATION.json",
   "baseline_discriminator": {
     "optimization": "O0",
@@ -187,13 +187,13 @@
       "Dglobalisationnon-descentidentifiedbutstrictdescentdoesnotsolve",
       "Elocalmodelsinconsistent; nonlinearnearbyrootexistenceunproven"
     ],
-    "selected_strategy": "Keep V44 default; no general replacement selected. Cstrictdescent researchnotpromoted; Bsemismooth notvalidforcurrentdiscontinuousF. Separate scientificoperatorcontract required.",
+    "selected_strategy": "Candidate B after EXPLICIT graph completion is numerically feasible in the one interface interior; not a new default or validated physics. OriginalV44 retained.",
     "comparison_required": [
       "A existingNewton",
       "B semismooth/active-set if locallyLipschitz",
       "C boundedglobalization"
     ],
-    "acceptance_envelope": "Positivecontrolsoriginal1/2,42,65 plus currentFD/activeprojectors/trueperched/drywall, rejection/rollback/nativefailureproof. No accepted66/globalrobustness/fullmigrationclaim.",
-    "next_discriminator": "Independent original-operator root-existence or separately supported common-state contact/inventory formulation; not more day-specific tangents."
+    "acceptance_envelope": "OriginalV44accepted65; fullsmoothFD/currentrollbackfailureproof. Graphcandidate onlyshadowreducedinteriorroot+FD, notmodeldayacceptance or generalactive-setalgorithm.",
+    "next_discriminator": "Isolated common-state stock/history conservation and accepted-RATE token ownership for the scientific graph candidate."
   }
 }
