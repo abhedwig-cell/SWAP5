@@ -1,0 +1,31 @@
+{
+  "status": "ORIGINAL_SOURCE_ONLY_COMPILER_COUNT_RECTIFIED_RAW_SOURCE_COMPARISONS_UNCHANGED",
+  "actual_old_source": "618b1cd49eb6950ac0de805c0aca342ad629638b",
+  "finding": "source_only returned before final compilation loop but after one budget-object compilation per selected call; original reported compiler_executions0 was false. Existing source comparisons and model_executions0 remain valid; no original result/raw bytes rewritten.",
+  "observed_compiler_objects": [
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\aquifer-exchange29-polish-O0-v1\\source-original\\hybrid_step_budget.o",
+      "bytes": 12352,
+      "sha256": "e000a43d12f7e5d184597a72d6cb5cc2af1a07b5cb13a417f1acc529869808bd"
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\aquifer-exchange29-polish-O0-v1\\source-strict\\hybrid_step_budget.o",
+      "bytes": 12352,
+      "sha256": "e000a43d12f7e5d184597a72d6cb5cc2af1a07b5cb13a417f1acc529869808bd"
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\aquifer-exchange29-polish-O2-v1\\source-original\\hybrid_step_budget.o",
+      "bytes": 12192,
+      "sha256": "dd438c094fbaa7e8b306962d0621176f3b014c74c60f923c742ae045bdff7358"
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\aquifer-exchange29-polish-O2-v1\\source-strict\\hybrid_step_budget.o",
+      "bytes": 12192,
+      "sha256": "dd438c094fbaa7e8b306962d0621176f3b014c74c60f923c742ae045bdff7358"
+    }
+  ],
+  "actual_AQ29_prior_four_calls_compiler_executions": 4,
+  "repair": "Guard only two early compiler commands with not source_only; source_only=False build body literal; preserve actual original compiled producer, BUILD and native envelopes",
+  "inherited_scope": "Earlier source_only compiler-count0 claims using this build implementation also require this correction; this does not change original generated source equality, compiled/model qualifications or raw identity.",
+  "first_independent_mass_observer": "Wrong reused archive mass helper required exact Decimal incoming==soil_to_aquifer and refused actual day1 pair0.06215820114327919/0.06215820114327899. Correct existing ria12_aquifer_composition_batch.budget already independently checks exchange, soil, aquifer, compound and stock at unchanged1e-10. No helper or acceptance criteria weakened."
+}

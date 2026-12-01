@@ -15,7 +15,19 @@ def main():
  prior_raw=(a.profile/'RESULT.json').read_bytes();prior=json.loads(prior_raw)
  assert prior['status']=='ACTUAL_IMPLICIT_RIA12_PHYSICAL_NATIVE_COLD_PASS_NOT_ADMITTED' and prior['days']==35
  producer=prior['actual_binary_producer_source']
- assert not git('diff','--name-only',producer,head,'--','app','src','tools','reference')
+ changed=git('diff','--name-only',producer,head,'--','app','src','tools','reference').decode().splitlines()
+ if changed:
+  # Only the source-only compiler-count correction may differ. The exact
+  # executed build branch, every scientific provider and all other source stay
+  # literal; retain the genuine original producer/BUILD/checkpoint identity.
+  assert changed==['app/hybrid_water/daily_host.py'],changed
+  before=git('show',producer+':app/hybrid_water/daily_host.py').decode()
+  after=git('show',head+':app/hybrid_water/daily_host.py').decode()
+  edits=[("                subprocess.run([*common,'-c',str(reaction)],cwd=output,check=True)","                if not source_only:\n                    subprocess.run([*common,'-c',str(reaction)],cwd=output,check=True)"),('        subprocess.run([*common, "-c", str(budget_source)], cwd=output, check=True)','        if not source_only:\n            subprocess.run([*common, "-c", str(budget_source)], cwd=output, check=True)')]
+  for old,new in edits:
+   assert before.count(old)==1 and after.count(new)==1
+   after=after.replace(new,old,1)
+  assert before==after,'Changed actual production build body'
  project=m.e.load(prior['input_root'],original_output=True,time_step_policy=prior['time_step_policy'],water_polish_policy=prior.get('water_polish_policy',m.h.ALWAYS_WATER_POLISH))
  assert not project.macro and project.last_day==1096 and prior['selected']['kind']=='cde_aquifer'
  bundle=Path(prior['build_root']);meta,case=m.validate_bundle(bundle,a.reference_work,project)
