@@ -1,0 +1,95 @@
+{
+  "status": "SELECTED_SPLIT_WALL_AND_INITIAL_TIME_EVENT_FLUX_CONTROL_QUALIFIED_WATER_ROOT_OPEN",
+  "source_checkpoint": "cd63e97f31576a40eb6a562290e3dee9de444376",
+  "implementation": "tests/macro_complete01/science03_flux_kink_control.py",
+  "o0_o2_exact": true,
+  "source": "Same preserved own.5prefix/small path and source-age32common history; no physical water state changed.",
+  "shape_proofs": "Outward source derivative bounds prove selected new Phi decreases with birth age; old linear-reference frame shape inequalities prove old Phi decreases while Darcy increases. Each wall has at most one crossover; older frame endpoints are Darcy throughout the selected time interval.",
+  "unique_interface_time_event": {
+    "status": "EXACTLY_ONE_SELECTED_INTERFACE_FLUX_TIME_EVENT",
+    "time": 0.5000414016843686,
+    "elapsed": 4.1401684368568515e-05,
+    "iterations": 4,
+    "initial_scaled_gap": [
+      "0.00797615624200431058012854203353533435767376661665046842664912",
+      "0.00797615624200431058012854203353533435767376661665046842664973"
+    ],
+    "end_scaled_gap_upper": [
+      "-0.102262121124063931800451408323145590108323356289045803188356",
+      "-0.102262121124063931800451408323145590108323356289045803187669"
+    ],
+    "gap_decreases_margin": [
+      "0.0599761993467307860044505153711869178200844618504991226329604",
+      "0.0599761993467307860044505153711869178200844618504991226329630"
+    ],
+    "u_times_Darcy_positive_derivative": [
+      "0.954865908960632417005807895801823609932779516806026988608323",
+      "1.51793999381868507148783276010212127327953267055688911631609"
+    ],
+    "other_old_endpoints_always_Darcy": [
+      {
+        "birth": 0.0,
+        "phi_upper": "0.0172643444798641225454155679385906776566928236301894813269910",
+        "darcy_lower": "1.15002925389089199707712244559742359590322554944402833504021",
+        "shape_margin": [
+          "0.000839510682546974136770350446331806939467393747035557509291083",
+          "0.000839510682546974136770350446331806939467393747035557509291283"
+        ]
+      },
+      {
+        "birth": 0.22149816611430742,
+        "phi_upper": "0.0197472157530512006314798918219306309924015505390243239280918",
+        "darcy_lower": "1.15002925389089199707712244559742359590322554944402833504021",
+        "shape_margin": [
+          "0.000839510682546974136770350446331806939467393747035557509291083",
+          "0.000839510682546974136770350446331806939467393747035557509291283"
+        ]
+      },
+      {
+        "birth": 0.22149816611430742,
+        "phi_upper": "0.0197472157530512006314798918219306309924015505390243239280918",
+        "darcy_lower": "1.15002925389089199707712244559742359590322554944402833504021",
+        "shape_margin": [
+          "0.00125484961072317491465926556033139726532614730258804987403283",
+          "0.00125484961072317491465926556033139726532614730258804987403302"
+        ]
+      }
+    ],
+    "geometry": "Interface Darcy is E*(-h+birth_speed*tau), including advance beyond the old wet front.",
+    "scope": "Frozen-real reference derivative/shape proof and numerical event localization; not formal IEEE/libm or quadrature error proof"
+  },
+  "interface_geometry_correction": "The derived time-event formula now includes E*(-h+birth_speed*tau), because the interface is the old wet front. Initial contract omitted its growth distance; corrected before water admission. Original wall evaluator already used full geometry; previous contract bytes retained.",
+  "previously_missed_initial_old_wall_layer": true,
+  "pointwise_wall8_to16_change": 0.0,
+  "full_split8_exchange": 0.00036328826048873764,
+  "full_split8_boundary": 0.00010683521927594747,
+  "time8_to_independent_panel16_change": 4.336808689942018e-19,
+  "wall2_4_8_change": 4.336808689942018e-19,
+  "full_split8_work": 14569,
+  "full_split_wall2_work": 7369,
+  "full_split_wall4_work": 9769,
+  "max_control_work": 17303,
+  "work_cap": 20000,
+  "max_route_seconds": 0.32199630001559854,
+  "route_cap": 20,
+  "reference_budget_scope": "Each control route<=20k/20seconds. Full split8is one complete route. The two16panel reference routes are separate controls and are not represented as one20kproduction proposal.",
+  "old_unsplit_candidate_defect": {
+    "matrix": -5.232185477520475e-10,
+    "macro": 5.232185266101051e-10,
+    "flux_shift": 5.232188461244854e-10
+  },
+  "interpretation": "Cut-aware spatial integration and sqrt-time integration split at the proved interface event are stable in these tests. The old unsplit8point candidate does not close the corrected fixed-path flux balance and is not promoted.",
+  "limitations": [
+    "Shape/time-event proofs use frozen real coefficients; IEEE/libm and quadrature error are not formally enclosed.",
+    "Observed2/4/8/16quadrature agreement is selected fixed-path evidence, not a continuum theorem or full trajectory convergence.",
+    "No independent cut-aware whole-flux implementation or new coupled water root/native owner yet.",
+    "Whole proposal must include all root/proof/integration work; one14.6kflux evaluation does not authorize repeated uncounted evaluations."
+  ],
+  "next": "Build a cut-aware conservative candidate under the existing whole-proposal budget. Use source preparation/compression or counted derivative reuse; establish an independent flux control and actual same-state root gate. Then complete water transaction/native/refusal/retry and own continuation before broader physical regimes and field/canonical gates.",
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}
