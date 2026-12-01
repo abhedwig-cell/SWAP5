@@ -77,7 +77,10 @@ def publication_dependencies_unchanged():
 
 def strip_current_evidence(text):
  from implicit_ria12_means_verify import strip_current_evidence as previous_strip
- return previous_strip(text)
+ # Exact one-line operational checkout addition; original job bodies survive.
+ extra='            /integration/f-ci/nomacro-complete01/*.json\n'
+ assert text.count(extra)==1,'Missing/ambiguous current MC metadata checkout'
+ return previous_strip(text.replace(extra,'',1))
 
 
 def verify():
