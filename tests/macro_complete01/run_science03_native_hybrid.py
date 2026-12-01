@@ -59,7 +59,7 @@ def run(opt,smax=.03,n=32):
     report=dict(label=label,optimization=opt,smax=smax,steps=n,end=asdict(state),events=events,native_checks=native_checks,
                 certified_unsaturated_segments=len(certificates),union_proofs=sum(any(x['decision']=='ONE_ROOT_IVT_MONOTONE_UNION' for x in c['roots']) for c in certificates),
                 max_boxes=max(c['boxes_used'] for c in certificates),real_work_refusal=refusal,same_failed_owner_retry_exact=True,
-                source_checkpoint=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+                source_checkpoint=subprocess.check_output(['git','rev-parse','HEAD'],cwd=Path(__file__).resolve().parents[2],text=True).strip(),
                 seconds=time.monotonic()-start)
     assert report['seconds']<20
     (RAW/(label+'-qualification.json')).write_text(json.dumps(report,indent=2))
