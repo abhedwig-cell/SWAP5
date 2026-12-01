@@ -186,7 +186,7 @@ class Model:
                 for patch, wall, age0 in zip(state.patches, self.problem.walls, ages):
                     if not patch.wet:
                         continue
-                    age = age0+u*u
+                    age = u*u if self.wall_height is not None else age0+u*u
                     reference = p.theta_s+p.wall_to_matrix*patch.initial_sorptivity*math.sqrt(age)
                     sorptivity = p.smax*((reference-theta)/(p.theta_s-p.theta_r))**p.alpha
                     ratio = u/math.sqrt(age) if age > 0 else 1.
@@ -201,8 +201,10 @@ class Model:
                 k4 = rhs(u+step, matrix+step*k3)
                 return matrix+step*(k1+2*k2+2*k3+k4)/6
 
-            u, top = 0., math.sqrt(finish-start)
-            step = top/4
+            origin = 0. if self.wall_height is not None else start
+            u = math.sqrt(start) if self.wall_height is not None else 0.
+            top = math.sqrt(finish-origin)
+            step = (top-u)/4
             matrix = state.matrix
             while u < top and matrix < bound:
                 step = min(step, top-u)
@@ -232,7 +234,7 @@ class Model:
                             break
                     else:
                         raise WorkLimit('Common-path event bisection limit')
-                    hit = start+(u+(lo+hi)/2)**2
+                    hit = origin+(u+(lo+hi)/2)**2
                     wall_event = bound < self.limit
                     events.append(dict(time=hit,
                                        kind='WALL_DRY' if wall_event else ('SATURATION' if self.limit == p.theta_s*p.depth else 'EMPTY'),

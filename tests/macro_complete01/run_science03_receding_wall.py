@@ -33,7 +33,7 @@ def run():
     for n in (4, 8, 16, 32, 64, 128):
         model = Model(problem(alpha=0., smax=.3, n=n), Hydraulics(conductivity=0.),
                       .2, .15, wall_height=1.)
-        final, info = model.advance(model.initial(), 1., Policy(atol=1e-12))
+        final, info = model.advance(model.initial(), 1., Policy(atol=1e-14))
         exact, exact_events = exact_discrete(n)
         times = [e['time'] for e in info['events']]
         assert len(times) == len(exact_events)
