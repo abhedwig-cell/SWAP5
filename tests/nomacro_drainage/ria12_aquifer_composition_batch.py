@@ -43,7 +43,8 @@ def main():
  head=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain=v1','--untracked-files=all','--ignored')
  source_raw=(a.inputs/'SOURCE.json').read_bytes();source=json.loads(source_raw);assert len(source['records'])==22
  pref_raw=(a.preflight/'RESULT.json').read_bytes();pref=json.loads(pref_raw)
- assert pref['status']=='TWENTY_TWO_CURRENT_AQUIFER_RIA_DOMAINS44_SOURCE_SDK_CLOSURES_OLD_PROGRAMS_EXACT_PASS_NOT_MODEL_QUALIFIED'
+ assert pref['status'] in ['TWENTY_TWO_CURRENT_AQUIFER_RIA_DOMAINS44_SOURCE_SDK_CLOSURES_OLD_PROGRAMS_EXACT_PASS_NOT_MODEL_QUALIFIED','TWENTY_TWO_CURRENT_AQUIFER_RIA_DOMAINS_SOURCE_SDK_CLOSURES_OLD_PROGRAMS_EXACT_PASS_NOT_MODEL_QUALIFIED']
+ assert pref.get('platform','Windows')==a.platform
  assert pref['actual_input_SOURCE_sha256']==SHA(source_raw)
  assert not git('diff','--name-only',pref['actual_source'],head,'--','app','src','tools','reference')
  emissions={(v['case'],v['optimization']):v for v in pref['contexts']}

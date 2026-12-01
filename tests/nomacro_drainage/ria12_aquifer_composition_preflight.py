@@ -8,7 +8,7 @@ from analytical_hydraulic_archives import Archive
 from frost_boundary_git_archive import GitArchiveSource
 from ria12_aquifer_composition_inputs import PARENT,SHA,replace_token
 from ria12_inactive_aquifer_inputs import EXPECTED
-from ria12_inactive_aquifer_preflight import locations
+from ria12_inactive_aquifer_preflight import locations,archive_identity
 from ria12_temperature_routes_portable_bootstrap import native_parent
 from experimental_project import load,auxiliary_magic
 from ria12_active_state import selected
@@ -19,18 +19,21 @@ from implicit_ria12_source_text import attributes,indexed_text
 def main():
  p=argparse.ArgumentParser()
  for name in ['inputs','reference-work','source-output','output']:p.add_argument('--'+name,type=Path,required=True)
- a=p.parse_args();git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
+ p.add_argument('--platform',choices=['Windows','Ubuntu'],default='Windows');p.add_argument('--optimization',choices=['O0','O2','both'],default='both')
+ a=p.parse_args();optimizations=['O0','O2'] if a.optimization=='both' else [a.optimization];git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
  head=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain=v1','--untracked-files=all','--ignored')
  raw=(a.inputs/'SOURCE.json').read_bytes();source=json.loads(raw);assert source['actual_admitted_parent']==PARENT and len(source['records'])==22
  assert a.source_output.is_dir() and not any(a.source_output.iterdir());a.output.mkdir()
- q=dict(status='RUNNING_ACTUAL_AQUIFER_RIA_SOURCE_PREFLIGHT',actual_source=head,actual_controller_sha256=SHA(Path(__file__).read_bytes()),actual_input_SOURCE_sha256=SHA(raw),contexts=[],compiler_executions=0,model_executions=0,canonical_admission=False)
+ q=dict(status='RUNNING_ACTUAL_AQUIFER_RIA_SOURCE_PREFLIGHT',actual_source=head,platform=a.platform,optimizations=optimizations,actual_controller_sha256=SHA(Path(__file__).read_bytes()),actual_input_SOURCE_sha256=SHA(raw),contexts=[],compiler_executions=0,model_executions=0,canonical_admission=False)
  save=lambda:(a.output/'RESULT.json').write_bytes((json.dumps(q,indent=2)+'\n').encode());save()
  try:
   for stem,digest in EXPECTED.items():
    with ExitStack() as stack:
-    old=Archive(GitArchiveSource(R,PARENT),stem,stack);assert old.record['sha256']==digest;addresses=locations(old,'Windows')
-    optimized=Archive(GitArchiveSource(R,PARENT),stem.replace('_O0_','_O2_'),stack)
-    addresses_by_opt={'O0':addresses,'O2':locations(optimized,'Windows')}
+    stores={};addresses_by_opt={}
+    for opt in optimizations:
+     actual_stem,actual_sha=archive_identity(stem,a.platform,opt)
+     stores[opt]=Archive(GitArchiveSource(R,PARENT),actual_stem,stack);assert stores[opt].record['sha256']==actual_sha
+     addresses_by_opt[opt]=locations(stores[opt],a.platform)
     for item in source['records']:
      if item['actual_original_input_archive']!=stem:continue
      case=item['case'];original_case=item['actual_original_case'];inputs=a.inputs/case
@@ -44,12 +47,11 @@ def main():
       dest=parent_inputs/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
      parent=load(parent_inputs,original_output=True,time_step_policy=item['declared_time_policy']);prior_domain=selected(parent)
      assert prior_domain['kind']=='cde' and dict(domain,kind='cde')==prior_domain and auxiliary_magic(parent)==b'S5RAPC01'
-     for opt in ['O0','O2']:
+     for opt in optimizations:
       parent_output=a.source_output/'parent-programs'/case/opt;parent_output.mkdir(parents=True)
       before=emit(a.reference_work,parent_output,budget_retry=True,runtime_checkpoint=True,kernel_opt=opt,project=parent,donor_opt=opt,source_only=True)
       # Use the actual matching optimization's accepted original archive.
-      if opt=='O0':previous=old
-      else:previous=optimized
+      previous=stores[opt]
       address=addresses_by_opt[opt][original_case]['archive_build'];identity=json.loads(previous.get(address+'/BUILD.json'))['identity']
       assert set(before['generated'])==set(identity['donor_generated'])
       for name,digest in before['generated'].items():
@@ -86,8 +88,8 @@ def main():
       changed=sorted(name for name in set(before['generated'])|set(after['generated']) if before['generated'].get(name)!=after['generated'].get(name))
       q['contexts'].append(dict(case=case,optimization=opt,actual_domain=domain,actual_zero_aquifer_domain=prior_domain,actual_accepted_archive=previous.record['archive'],actual_accepted_archive_sha256=previous.record['sha256'],actual_original_BUILD_sha256=SHA(previous.get(address+'/BUILD.json')),complete_old_zero_aquifer_program_closure=True,zero_aquifer_input_is_program_comparison_not_old_trajectory_rebinding=True,actual_zero_aquifer_emission=before,actual_aquifer_emission=after,actual_changed_or_added_generated_sources=changed,existing_physical_AQ_and_RIA_providers_literal=True,actual_provider_custody=provider_custody,actual_provider_attribute_commands=commands));save()
       print('ACTUAL_AQUIFER_RIA_PROGRAM_SDK_AND_OLD_PROGRAM_CLOSURE_PASS',opt,case,flush=True)
-  assert len(q['contexts'])==44
-  q['status']='TWENTY_TWO_CURRENT_AQUIFER_RIA_DOMAINS44_SOURCE_SDK_CLOSURES_OLD_PROGRAMS_EXACT_PASS_NOT_MODEL_QUALIFIED'
+  assert len(q['contexts'])==22*len(optimizations)
+  q['status']='TWENTY_TWO_CURRENT_AQUIFER_RIA_DOMAINS_SOURCE_SDK_CLOSURES_OLD_PROGRAMS_EXACT_PASS_NOT_MODEL_QUALIFIED'
  except Exception as error:q.update(status='FAILED_ACTUAL_AQUIFER_RIA_SOURCE_PREFLIGHT_NOT_QUALIFIED',error=repr(error));raise
  finally:save()
  assert git('rev-parse','HEAD').decode().strip()==head and not git('status','--porcelain=v1','--untracked-files=all','--ignored')
