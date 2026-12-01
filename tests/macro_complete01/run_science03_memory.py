@@ -75,7 +75,7 @@ def run():
         fixed.append({'steps':n,'actual':s.state.cumulative_actual_cm,'analytic':exact,'error':error,'seconds':seconds,'max_reservoir_balance_error':balance})
     report['constant_theta_nonlinear_reference']=fixed
     variable=[];exact_variable=analytic(p,theta_sqrt_rate=.01)
-    for n in (8,16,32,64,128,256,512,1024):
+    for n in (8,16,32,64,128,256,512,1024,2048,4096):
         s,seconds,balance=trajectory(problem(),n,theta=lambda t:.3+.01*math.sqrt(t),label='variable-'+str(n))
         variable.append({'steps':n,'actual':s.state.cumulative_actual_cm,'analytic':exact_variable,'error':abs(s.state.cumulative_actual_cm-exact_variable),'seconds':seconds})
     assert all(a['error']>b['error'] for a,b in zip(variable,variable[1:]))
@@ -101,6 +101,8 @@ def run():
     expected=.27+.2*.2/(4*.27)
     assert abs(s.state.cumulative_actual_cm-expected)<1e-13
     report['alpha0_instantaneous_max']={'actual':s.state.cumulative_actual_cm,'analytic':expected,'contact_age':s.state.patches[0].age}
+    s,_,_=trajectory(problem(),16,darcy=.08,label='max-nonlinear')
+    report['nonlinear_instantaneous_max']={'actual':s.state.cumulative_actual_cm,'final_age':s.state.patches[0].age}
     model=problem(8,'pulse');warm=Store(model)
     for j in range(4):
         trial=Trial((j+1)/16,.3,.3);proposal=warm.propose(trial);warm.commit(proposal,proposal.potential_cm,trial)
