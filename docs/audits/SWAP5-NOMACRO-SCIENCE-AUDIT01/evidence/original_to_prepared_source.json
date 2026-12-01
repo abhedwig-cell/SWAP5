@@ -1,0 +1,443 @@
+[
+  {
+    "original_member": "SWAP/arrays.f90",
+    "original_sha256": "fc16661fceb3c806830e83fb790430dceb375bfbe0b9bbacf54ffa5e0db206a0",
+    "prepared_sha256": "3e57ad503aee98f86384b41c5fe31facddfb9e11f61e4ce039f270864ffa72bd",
+    "original_bytes_equal": false,
+    "all_text_lines_equal": false
+  },
+  {
+    "original_member": "SWAP/boundbottom.f90",
+    "original_sha256": "5735f2b6e70408d304f6f5fa35ba659fb3422e03109630e27368933f5c10836e",
+    "prepared_sha256": "5735f2b6e70408d304f6f5fa35ba659fb3422e03109630e27368933f5c10836e",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/boundtop.f90",
+    "original_sha256": "69d0d4703af64212d7200898f12568853d015cea29cb45f81915bece15b63c04",
+    "prepared_sha256": "69d0d4703af64212d7200898f12568853d015cea29cb45f81915bece15b63c04",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/calcgwl.f90",
+    "original_sha256": "d7649f02bf6cd629cc7eceb1c761a6c38d6f0adf0d0c072c7aaab3af4562f5eb",
+    "prepared_sha256": "d7649f02bf6cd629cc7eceb1c761a6c38d6f0adf0d0c072c7aaab3af4562f5eb",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/description.f90",
+    "original_sha256": "0290cd1df2ebbe64f578b9ecd6dbf03faacb88fdf1613ca051f81e5b7eafff76",
+    "prepared_sha256": "0290cd1df2ebbe64f578b9ecd6dbf03faacb88fdf1613ca051f81e5b7eafff76",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/divdra.f90",
+    "original_sha256": "d5917c80dde091f8264f875997ee7105d8b5f9b88e9d091ce162860930de8c91",
+    "prepared_sha256": "d5917c80dde091f8264f875997ee7105d8b5f9b88e9d091ce162860930de8c91",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/drainage.f90",
+    "original_sha256": "48e4792acd0a129a6939008bd51e82f9fed4668fcf8d28d03da0bc6efe6944cc",
+    "prepared_sha256": "48e4792acd0a129a6939008bd51e82f9fed4668fcf8d28d03da0bc6efe6944cc",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/fixed.f90",
+    "original_sha256": "1d57e86f0bf067e8432da69f46cd19e0df6768b9c6bcf560d2221248f3b12f75",
+    "prepared_sha256": "1d57e86f0bf067e8432da69f46cd19e0df6768b9c6bcf560d2221248f3b12f75",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/fluxes.f90",
+    "original_sha256": "b28b163520bc2ed873d98d4e0308d7b02a33577ee81b12a7f4bc1bc4cf746550",
+    "prepared_sha256": "b28b163520bc2ed873d98d4e0308d7b02a33577ee81b12a7f4bc1bc4cf746550",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/frozencond.f90",
+    "original_sha256": "edd16b08ff238ee41d264d1c4870726f1232fb1143c1340f2dc21f94a3b909cf",
+    "prepared_sha256": "edd16b08ff238ee41d264d1c4870726f1232fb1143c1340f2dc21f94a3b909cf",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/functions.f90",
+    "original_sha256": "b32dee127747e619cb92965d0473173ec7fd93c56128a0dbd5ebf5942c300527",
+    "prepared_sha256": "b32dee127747e619cb92965d0473173ec7fd93c56128a0dbd5ebf5942c300527",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/headcalc.f90",
+    "original_sha256": "db667598dd0a9dbc2cd651d63f0074d3051db748fa45ee460da9c61904c113f5",
+    "prepared_sha256": "db667598dd0a9dbc2cd651d63f0074d3051db748fa45ee460da9c61904c113f5",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/hysteresis.f90",
+    "original_sha256": "720094abf49eb95b032c96c6c7feeda632b9fdd5f40b397a20e5fbd27d9f39db",
+    "prepared_sha256": "720094abf49eb95b032c96c6c7feeda632b9fdd5f40b397a20e5fbd27d9f39db",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/initialize.f90",
+    "original_sha256": "8f1bc4c769c611506b0898300062edf2c92b410345881620897f2df1e762e577",
+    "prepared_sha256": "8f1bc4c769c611506b0898300062edf2c92b410345881620897f2df1e762e577",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/integral.f90",
+    "original_sha256": "bd37ebe5014f14ab2ff961a336cfa284266102d510617feef1c00f6616c64174",
+    "prepared_sha256": "bd37ebe5014f14ab2ff961a336cfa284266102d510617feef1c00f6616c64174",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/interface_atmosphere.f90",
+    "original_sha256": "4d902666dda8d9fe8fdc65e6751fb85b7948f68d7e3d9c78181a515a7e35124f",
+    "prepared_sha256": "4d902666dda8d9fe8fdc65e6751fb85b7948f68d7e3d9c78181a515a7e35124f",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/interface_plant.f90",
+    "original_sha256": "2295a17a9597f016ed8ec538eede7c9400da0819914e96f7d641597ce71f64df",
+    "prepared_sha256": "2295a17a9597f016ed8ec538eede7c9400da0819914e96f7d641597ce71f64df",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/irrigation.f90",
+    "original_sha256": "65830c1e030be8030995547729d9298e6352778f132e5195af2962baa38a3bf1",
+    "prepared_sha256": "65830c1e030be8030995547729d9298e6352778f132e5195af2962baa38a3bf1",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/macropore.f90",
+    "original_sha256": "1cb5a2ce30610c05a4da5655bff217d6f52052d57d99efe8af7928f1d2187d0b",
+    "prepared_sha256": "1cb5a2ce30610c05a4da5655bff217d6f52052d57d99efe8af7928f1d2187d0b",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/macroporeoutput.f90",
+    "original_sha256": "39a0497cfff82540a7323cecceafc3a17d389eb4708014bbf99f6256b65a8b0a",
+    "prepared_sha256": "39a0497cfff82540a7323cecceafc3a17d389eb4708014bbf99f6256b65a8b0a",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/macrorate.f90",
+    "original_sha256": "537a84861fb256be67298064177b3e578305c1d036fe7376471d5bd3f7d4dcc7",
+    "prepared_sha256": "537a84861fb256be67298064177b3e578305c1d036fe7376471d5bd3f7d4dcc7",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/management_soil.f90",
+    "original_sha256": "0edba713f71840fca320d17162fd3d3e59ff2acf702df3393188fe4a2fd6c43b",
+    "prepared_sha256": "0edba713f71840fca320d17162fd3d3e59ff2acf702df3393188fe4a2fd6c43b",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/MOD_cropdevelopment.f90",
+    "original_sha256": "c2df137291357553541d4d7026b8859242c32565affe173c66a685d565190ccf",
+    "prepared_sha256": "ff8245ac3d66a5c0df4d9b1e784f64ece6a075f7001f7c89901ddb7ded398927",
+    "original_bytes_equal": false,
+    "all_text_lines_equal": false
+  },
+  {
+    "original_member": "SWAP/MOD_drainage.f90",
+    "original_sha256": "cb354ea13a099422c9f3b9c87a60ccbe440c0dd3c83ba0502108da8ca70ff255",
+    "prepared_sha256": "cb354ea13a099422c9f3b9c87a60ccbe440c0dd3c83ba0502108da8ca70ff255",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/MOD_Kavg_Szym.f90",
+    "original_sha256": "8fbde60630f9af3c49daaf0c07d1ff3c763c730e107e515d3c00ae5f70980a91",
+    "prepared_sha256": "8fbde60630f9af3c49daaf0c07d1ff3c763c730e107e515d3c00ae5f70980a91",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/MOD_meteo.f90",
+    "original_sha256": "5a095c16ec82fa544f7dd20ba568ba3a2b72906bff7dd3505af16e6722d86822",
+    "prepared_sha256": "5a095c16ec82fa544f7dd20ba568ba3a2b72906bff7dd3505af16e6722d86822",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/MOD_MvG_functions.f90",
+    "original_sha256": "a27252d216da65ce20ed3a173ade5404a0f31241ac87349edadb3b3ff9d63390",
+    "prepared_sha256": "a27252d216da65ce20ed3a173ade5404a0f31241ac87349edadb3b3ff9d63390",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/MOD_out_PEARL_ANIMO.f90",
+    "original_sha256": "af12bf3b727b3c0a2e85a45e7cc6beb28a37ce3eb6472e64831b1f30c0857785",
+    "prepared_sha256": "af12bf3b727b3c0a2e85a45e7cc6beb28a37ce3eb6472e64831b1f30c0857785",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/MOD_RIA.f90",
+    "original_sha256": "a8695bbcb45ae4967686ae4dfbb7e365e91658a190165e86487ee9e5f1ffa9b3",
+    "prepared_sha256": "a8695bbcb45ae4967686ae4dfbb7e365e91658a190165e86487ee9e5f1ffa9b3",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/MOD_runon.f90",
+    "original_sha256": "9787ac6707019edc1b69612f511f54233eae94268718bff95145c1deec2e1437",
+    "prepared_sha256": "9787ac6707019edc1b69612f511f54233eae94268718bff95145c1deec2e1437",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/oxygenstress.f90",
+    "original_sha256": "2db206bf28e883a22a1419d4729e03c1bb6b1ec777f544511ffe95bdbf9e5735",
+    "prepared_sha256": "2db206bf28e883a22a1419d4729e03c1bb6b1ec777f544511ffe95bdbf9e5735",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/params.f90",
+    "original_sha256": "c51e7e9f094e6f15fbe078339e480476080829514814d2535cde4ea662bb566b",
+    "prepared_sha256": "c51e7e9f094e6f15fbe078339e480476080829514814d2535cde4ea662bb566b",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/readswap.f90",
+    "original_sha256": "3ab42ae4ad9a76d96b01d90b173cf821a9add8514620a965bf31eaf874405cf2",
+    "prepared_sha256": "3ab42ae4ad9a76d96b01d90b173cf821a9add8514620a965bf31eaf874405cf2",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/rootextraction.f90",
+    "original_sha256": "8b7b2846618a8f82f3ed676c2c489d2d34be8c44b0a0d952f7f22ff09af78cd5",
+    "prepared_sha256": "8b7b2846618a8f82f3ed676c2c489d2d34be8c44b0a0d952f7f22ff09af78cd5",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/RWU_micro.f90",
+    "original_sha256": "cac3d723cc11fb001878d53f2747bbff9fd53fb22949b682906df4361cb90477",
+    "prepared_sha256": "cac3d723cc11fb001878d53f2747bbff9fd53fb22949b682906df4361cb90477",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/snow.f90",
+    "original_sha256": "02f36d30448b94dfdf386bc43424f1fe0feff9eafd24a768a8c702843a0bf9b2",
+    "prepared_sha256": "02f36d30448b94dfdf386bc43424f1fe0feff9eafd24a768a8c702843a0bf9b2",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/soilwater.f90",
+    "original_sha256": "027cfefc3ba7a010a256db1e43bd6e9c9facc4bf6edb4984578ddf1ef48acac8",
+    "prepared_sha256": "0bca82a63a46a537776262d2f02901aae1cf7628f1f29c78ec50271c2f6fc20e",
+    "original_bytes_equal": false,
+    "all_text_lines_equal": false
+  },
+  {
+    "original_member": "SWAP/solute.f90",
+    "original_sha256": "2fc8592001cdcd2de95a252d8b9099416c94e4d2654c335908858a735f80e7a2",
+    "prepared_sha256": "2fc8592001cdcd2de95a252d8b9099416c94e4d2654c335908858a735f80e7a2",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/sptabulated.f90",
+    "original_sha256": "bd7c58107c866580b0a30fd4ff2fa9aa022ab9aa970e87ce6886ba99e44a94b9",
+    "prepared_sha256": "bd7c58107c866580b0a30fd4ff2fa9aa022ab9aa970e87ce6886ba99e44a94b9",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/surfacewater.f90",
+    "original_sha256": "d38e25da1b71cf3d7872df294b1de6080e070a314f9168b8a4e4d3ff1526089e",
+    "prepared_sha256": "d38e25da1b71cf3d7872df294b1de6080e070a314f9168b8a4e4d3ff1526089e",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/swap.f90",
+    "original_sha256": "39d1cbd93dbd0f99505e92ef94ac0d23bddb496529c280397d2d7c2b7eb9b58a",
+    "prepared_sha256": "3cb72036e2628148cb9b0844852b3190256b326c1f16d9dfa1258e3de4598ec4",
+    "original_bytes_equal": false,
+    "all_text_lines_equal": false
+  },
+  {
+    "original_member": "SWAP/swap_base.f90",
+    "original_sha256": "572f5e99fba692f31a5dc30a7bd438628c1afec37edf5423b7e30a7f5ce40424",
+    "prepared_sha256": "572f5e99fba692f31a5dc30a7bd438628c1afec37edf5423b7e30a7f5ce40424",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/swap_csv_output.f90",
+    "original_sha256": "4dd5dd58f66e7ed521ea42cd6a33d54c2d7c8ecac07b9e1fa0496e09b1df71f9",
+    "prepared_sha256": "bea2b2802d035baae032e9e8c830dbcfba79719f71c9abbf1218f846c3caac3e",
+    "original_bytes_equal": false,
+    "all_text_lines_equal": false
+  },
+  {
+    "original_member": "SWAP/swap_main.f90",
+    "original_sha256": "6cb51432fb86299438e0a244939a045673574dd605f2b1125c79ca977f935be5",
+    "prepared_sha256": "6cb51432fb86299438e0a244939a045673574dd605f2b1125c79ca977f935be5",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/swapoutput.f90",
+    "original_sha256": "9fe6d939bd5213777a8a63a9b99ce154cd1aaa0e15b74895e41a33c2acac05ee",
+    "prepared_sha256": "9fe6d939bd5213777a8a63a9b99ce154cd1aaa0e15b74895e41a33c2acac05ee",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/temperature.f90",
+    "original_sha256": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338",
+    "prepared_sha256": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/tillage.f90",
+    "original_sha256": "731a873e0aa5ac25626a6d392c1668e66e57ee3fdc1d94b3eab127b8e343a486",
+    "prepared_sha256": "731a873e0aa5ac25626a6d392c1668e66e57ee3fdc1d94b3eab127b8e343a486",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/timecontrol.f90",
+    "original_sha256": "6d2a62db0ff1e3ea00693f7b39bdb36e1811ba79011f15feef5a656ddf3181b8",
+    "prepared_sha256": "6d2a62db0ff1e3ea00693f7b39bdb36e1811ba79011f15feef5a656ddf3181b8",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/tridag.f90",
+    "original_sha256": "6aa6bb863ec296f47afda35a9871b16105087d0eed485e37f13f5f5cdad96651",
+    "prepared_sha256": "6aa6bb863ec296f47afda35a9871b16105087d0eed485e37f13f5f5cdad96651",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/variables.f90",
+    "original_sha256": "327a064ca74f6c4bebc327a38de367824c7fe535baa1a8611879f9a6a479c856",
+    "prepared_sha256": "327a064ca74f6c4bebc327a38de367824c7fe535baa1a8611879f9a6a479c856",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/watstor.f90",
+    "original_sha256": "f82ad4d35f98b7e9d7591762a0a986e0a070cfec13ec1ee1edb02f01fadd9b97",
+    "prepared_sha256": "f82ad4d35f98b7e9d7591762a0a986e0a070cfec13ec1ee1edb02f01fadd9b97",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/WC_K_models_04_11.f90",
+    "original_sha256": "1f956cae894e83e208630e234c9b2017c945b2c522daf8277e89541f598ae4fd",
+    "prepared_sha256": "1f956cae894e83e208630e234c9b2017c945b2c522daf8277e89541f598ae4fd",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/wofost.f90",
+    "original_sha256": "3f7daf222835c9b4b395feaa665614e8aef88a03125cdec9e0776ca793c6271b",
+    "prepared_sha256": "3f7daf222835c9b4b395feaa665614e8aef88a03125cdec9e0776ca793c6271b",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/wofost_soil_amendments.f90",
+    "original_sha256": "157caa9b6feafcd16f9505099874f0a8f56bc81618667d5acdafc17e40735df9",
+    "prepared_sha256": "157caa9b6feafcd16f9505099874f0a8f56bc81618667d5acdafc17e40735df9",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/wofost_soil_balancecheck.f90",
+    "original_sha256": "058abe7fa9afd4310f1714143cc5a826bcf00500c2ecaac21c040c694d84dfa3",
+    "prepared_sha256": "058abe7fa9afd4310f1714143cc5a826bcf00500c2ecaac21c040c694d84dfa3",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/wofost_soil_cropresidues.f90",
+    "original_sha256": "1f5d61e97d4a5d1dae7be604f0ed67ce5a780471d7db35236dbb0dc27d1ff8e9",
+    "prepared_sha256": "1f5d61e97d4a5d1dae7be604f0ed67ce5a780471d7db35236dbb0dc27d1ff8e9",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/wofost_soil_declarations.f90",
+    "original_sha256": "0f24a437b1374fcb92dfdb760ca960a602c8e97ce03baa934093065af85c527d",
+    "prepared_sha256": "0f24a437b1374fcb92dfdb760ca960a602c8e97ce03baa934093065af85c527d",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/wofost_soil_interface.f90",
+    "original_sha256": "cf0a990d45fe02dd381fb2903c1668cc4ce28673229a76087c69300f35e2fc37",
+    "prepared_sha256": "cf0a990d45fe02dd381fb2903c1668cc4ce28673229a76087c69300f35e2fc37",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/wofost_soil_orgmatn.f90",
+    "original_sha256": "85146e95249b41ed9b5202b507cb1647784592a313e36e75010da9bbf9a733f6",
+    "prepared_sha256": "85146e95249b41ed9b5202b507cb1647784592a313e36e75010da9bbf9a733f6",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/wofost_soil_parameters.f90",
+    "original_sha256": "4b91311612182ea3fc977051a3d52243957e32cbdbef413ab94b7cf8905f5f7a",
+    "prepared_sha256": "4b91311612182ea3fc977051a3d52243957e32cbdbef413ab94b7cf8905f5f7a",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/wofost_soil_rateconstants.f90",
+    "original_sha256": "0d869c9acbf290b731c2e7344a0a9df7413eba4da44dcd48d124da994f4adcc6",
+    "prepared_sha256": "0d869c9acbf290b731c2e7344a0a9df7413eba4da44dcd48d124da994f4adcc6",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/wofost_soil_watern.f90",
+    "original_sha256": "b343fa9e485e60d76e2bd49067a20cd5ec328264af5d99d7cf1e4ddf07278722",
+    "prepared_sha256": "b343fa9e485e60d76e2bd49067a20cd5ec328264af5d99d7cf1e4ddf07278722",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  },
+  {
+    "original_member": "SWAP/wofostnut.f90",
+    "original_sha256": "071e65763be9e771b32b417252584d50874715d9ff11d3482c131826cc80bbb2",
+    "prepared_sha256": "071e65763be9e771b32b417252584d50874715d9ff11d3482c131826cc80bbb2",
+    "original_bytes_equal": true,
+    "all_text_lines_equal": true
+  }
+]

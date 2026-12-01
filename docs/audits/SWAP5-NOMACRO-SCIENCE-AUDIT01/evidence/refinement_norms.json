@@ -507,16 +507,102 @@
   {
     "project": "saltfarm",
     "family": "space",
-    "status": "NOT_TESTED_COMPLETE_LADDER_UNAVAILABLE",
+    "status": "EXECUTED",
     "labels": [
       "saltfarm-dt0.01-grid1",
-      "saltfarm-dt0.01-grid2",
-      "saltfarm-dt0.01-grid4"
+      "saltfarm-dt0.01-grid2-mapped-v2",
+      "saltfarm-dt0.01-grid4-mapped-v2"
     ],
-    "completed_records": [
-      400,
-      0,
-      0
-    ]
+    "metrics": {
+      "GWL": {
+        "coarse_medium_max": "0.09155866867136",
+        "medium_fine_max": "0.04542368306511",
+        "ratio": "0.496115591502902122698111236233756048549172201216686015912395",
+        "finest_series_scale": "108.68600616032003",
+        "relative_to_finest_scale": "0.000417934973138185357261512851785845748681828054257112602763764",
+        "worst_day": 112,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 1.0112517971398283
+      },
+      "storage_delta": {
+        "coarse_medium_max": "0.01859616401677",
+        "medium_fine_max": "0.00943959207996",
+        "ratio": "0.507609637742890758279595834046805452083293767927792178636999",
+        "finest_series_scale": "10.88390325418283",
+        "relative_to_finest_scale": "0.000867298418545960352592568356243448535106577336021445718159008",
+        "worst_day": 366,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.9782086336833719
+      },
+      "solute_stock_delta": {
+        "coarse_medium_max": "0.5791049045718",
+        "medium_fine_max": "0.1184772789641",
+        "ratio": "0.204586903044283681008646045240977947807550960479592762691868",
+        "finest_series_scale": "2564.78587978331346",
+        "relative_to_finest_scale": "0.0000461938284587365167723385737725014351916574350201563361927868",
+        "worst_day": 301,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 2.2892143032637673
+      },
+      "ET": {
+        "coarse_medium_max": "0.00186088339256952000",
+        "medium_fine_max": "0.00063681302377056900",
+        "ratio": "0.342210063410396391289041633422813098507700306316611224582611",
+        "finest_series_scale": "52.40520633119944713001",
+        "relative_to_finest_scale": "0.0000121517129375644166611247645118529213596881360632530084399781",
+        "worst_day": 197,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 1.5470459089384738
+      },
+      "drainage": {
+        "coarse_medium_max": "0.0118585257128246833",
+        "medium_fine_max": "0.005871614249627517",
+        "ratio": "0.495138636270571206017290258326901303825845982530226916780431",
+        "finest_series_scale": "151.222930299296749553",
+        "relative_to_finest_scale": "0.0000388275391701943662460384765943092445858004049926229769974497",
+        "worst_day": 117,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 1.0140955659444872
+      },
+      "bottom": {
+        "coarse_medium_max": "0.007627940210500170",
+        "medium_fine_max": "0.003944889721571739",
+        "ratio": "0.517163167606038367002156639869170043407647163425891236537271",
+        "finest_series_scale": "161.473295860482179077",
+        "relative_to_finest_scale": "0.0000244306013607367206134720004099047390130915019726701554716273",
+        "worst_day": 366,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 0.951308564913809
+      },
+      "solute_drainage": {
+        "coarse_medium_max": "0.113744880037903221",
+        "medium_fine_max": "0.0556105486821974775",
+        "ratio": "0.488905950436330560218593719092945844736116070507396077062164",
+        "finest_series_scale": "607.3466301575631579695",
+        "relative_to_finest_scale": "0.0000915631139136649265975870974797584074884252353753992228387861",
+        "worst_day": 117,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 1.032371130505224
+      },
+      "solute_bottom": {
+        "coarse_medium_max": "0.6759354921624789",
+        "medium_fine_max": "0.1586892386361628",
+        "ratio": "0.234769797526799586290436843489607350208999583507780913465035",
+        "finest_series_scale": "2195.2292793131750840",
+        "relative_to_finest_scale": "0.0000722882298134307671813662590821298801459673005237721951854553",
+        "worst_day": 301,
+        "contraction_screen_pass": true,
+        "resolution_screen_pass": true,
+        "empirical_log2_order": 2.090681273155572
+      }
+    },
+    "all_screens_pass": true
   }
 ]

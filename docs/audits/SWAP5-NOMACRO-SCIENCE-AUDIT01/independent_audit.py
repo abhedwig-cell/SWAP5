@@ -103,12 +103,18 @@ def main():
                 # Byte compare all physical record fields; parser equality above
                 # handles line endings but never removes fields or projects values.
                 physical=lambda rr:[{k:v for k,v in x.items() if k!='revision'} for x in rr]
+                terminal_day=rows[-1]['day']
+                control_zip=zipfile.ZipFile(io.BytesIO(z.read(f'{project}-{opt}-control/accepted-column-1-day-{terminal_day}.zip')))
+                resume_zip=zipfile.ZipFile(io.BytesIO(z.read(f'{project}-{opt}-own-resume/accepted-column-1-day-{terminal_day}.zip')))
                 restart.append(dict(platform=platform,project=project,opt=opt,first_day=first,
                                     suffix_records=len(resumed),all_record_fields_exact=exact,
                                     revision_excluded_fields_exact=physical(resumed)==physical(rows[first-1:]),
                                     exclusion_reason='Revision is an instance-local acceptance counter, resets at cold start; no physical field excluded',
-                                    result_end_bytes_exact=z.read(prefix+'original/result.end')==z.read(f'{project}-{opt}-own-resume/original/result.end'),
-                                    macro_bin_bytes_exact=z.read(prefix+'original/macro.bin')==z.read(f'{project}-{opt}-own-resume/original/macro.bin')))
+                                    unmatched_original_dir_result_end_bytes_equal=z.read(prefix+'original/result.end')==z.read(f'{project}-{opt}-own-resume/original/result.end'),
+                                    unmatched_original_dir_macro_bin_bytes_equal=z.read(prefix+'original/macro.bin')==z.read(f'{project}-{opt}-own-resume/original/macro.bin'),
+                                    original_dir_comparison_disposition='NOT_A_TERMINAL_CHECK: candidate-full retains cut-day snapshot; compare actual same-day control/resume ZIP members',
+                                    terminal_result_end_control_vs_resume_equal=control_zip.read('result.end')==resume_zip.read('result.end'),
+                                    terminal_macro_bin_control_vs_resume_equal=control_zip.read('macro.bin')==resume_zip.read('macro.bin')))
                 allsummary.append(dict(platform=platform,project=project,opt=opt,days=len(rows),
                     max_water_cm=max(map(abs,wr)),signed_water_cm=sum(wr),sum_abs_water_cm=sum(map(abs,wr)),
                     max_solute_mg_cm2=max(map(abs,sr)),signed_solute_mg_cm2=sum(sr),

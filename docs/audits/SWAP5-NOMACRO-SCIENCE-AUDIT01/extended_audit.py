@@ -28,6 +28,13 @@ def main():
    else:fields[field]=dict(records=0,sentinel_pairs=len(sentinel),status='NO_AVAILABLE_PAIRS')
   comparison[project]=dict(records=len(new),original_sha256=SHA(oldb),rc3_sha256=SHA(newb),fields=fields)
  save('original431_independent_comparison.json',comparison)
+ measuredpath='reference/swap-4.3.1/projects/2.grassgrowth/observed/HRVDM.csv';measured=b(measuredpath);identities[measuredpath]=SHA(measured)
+ observations=list(csv.DictReader([l for l in measured.decode().splitlines() if l.strip() and not l.startswith('*')]))
+ observed={r['DATE']:D(r['VALUE']) for r in observations};observation_checks={}
+ for route,member in [('original431','grass/original431.csv'),('rc3','grass/rc3.csv')]:
+  predictions=parse(z.read(member));aligned=[dict(date=r['DATE'],observed=observed[r['DATE']],predicted=D(r['HRVDM']),difference=D(r['HRVDM'])-observed[r['DATE']]) for r in predictions if r['DATE'] in observed]
+  errors=[r['difference'] for r in aligned];observation_checks[route]=dict(pairs=aligned,n=len(aligned),bias_kg_ha=sum(errors)/len(errors),RMSE_kg_ha=(sum(e*e for e in errors)/len(errors)).sqrt(),max_error_kg_ha=max(map(abs,errors)))
+ save('grass_observation_comparison.json',dict(observed_input=measuredpath,sha256=SHA(measured),metric='cumulative harvested above-ground dry matter kg/ha',routes=observation_checks,claim_limit='Descriptive date-matched comparison only; measurement uncertainty, calibration independence and harvest-day support not supplied; no scientific PASS'))
  src=zipfile.ZipFile(io.BytesIO(b('reference/swap-4.3.1/source-archives/SWAP.ZIP')))
  sources={n:src.read(n).decode('cp1252').splitlines() for n in src.namelist() if n.endswith('.f90')}
  def locate(terms):

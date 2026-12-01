@@ -28,6 +28,8 @@ def main():
  save('fresh_rc3_independent_results.json',clean)
  config=[];series={};events=[]
  execution=json.loads((ev/'refinement-v2/execution.json').read_text())
+ followup=ev/'salt-grid-followup-v2/execution.json'
+ if followup.exists():execution['results']+=json.loads(followup.read_text())['results']
  for r in execution['results']:
   label=r['label'];full=Path(r['full']);rr=rows(full/'daily.jsonl');config.append(dict(label=label,project=r['project'],dtmax=r['dtmax'],grid_factor=r['grid_factor'],execution_status=r['status'],**stats(rr),complete=len(rr)==400))
   if not rr:continue
@@ -47,6 +49,9 @@ def main():
  comparisons=[]
  for name in ['grass','hupsel','saltfarm']:
   for family,labels in [('time',[f'{name}-dt{x}-grid1' for x in ['0.04','0.02','0.01']]),('space',[f'{name}-dt0.01-grid{x}' for x in [1,2,4]])]:
+   if name=='saltfarm' and family=='space' and followup.exists():
+    mapped=json.loads(followup.read_text())['results']
+    if len(mapped)==2 and all(r.get('initial_inventory_preserved') for r in mapped):labels=[labels[0],*[r['label'] for r in mapped]]
    lengths=[len(series.get(x,[])) for x in labels]
    if lengths!=[400]*3:
     comparisons.append(dict(project=name,family=family,status='NOT_TESTED_COMPLETE_LADDER_UNAVAILABLE',labels=labels,completed_records=lengths));continue

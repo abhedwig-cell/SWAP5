@@ -1,0 +1,77 @@
+{
+  "scope": "HISTORICAL_TYPED_HUPSEL_FINE_DTMAX0.01_COUNTERFACTUAL_NOT_RC3_NOT_CURRENT_CANONICAL_EXECUTION",
+  "source_archive": "integration/dataqual15_hupsel/SPRINT03_SCIENCE_EVIDENCE.tar.xz",
+  "source_archive_sha256": "b22758b72f94916a4d4c03bc9f472d1c957e81dc42c98cd7111bbda468ee484e",
+  "member_hashes": {
+    "native/native-dtmax-0.01/budget.csv": "bf5c65b88d282a95ed93653c403ad86a28e2d7fbd3e916b1f0be29341e8c27ac",
+    "native/native-dtmax-0.01/state.csv": "7bf1ca39eed473659eb9dd07dfc42cde9b77093b53b2b6c0231b4fd299050766",
+    "original/dtmax-0.0003125/result_output.csv": "f93a8d891b90b6861d3cd8bae93319e399081dd42494f92c35f144bc7f41587a",
+    "science/FROZEN_BOUNDS_BEFORE_HOLDOUT.json": "9fad4d3d5fab026ca97251fc47f3aa08a93eaf082fbd8af9b975b585de71a528"
+  },
+  "daily_windows": 1095,
+  "excluded_windows": [
+    {
+      "t0": "4.00000000000000000",
+      "t1": "4.08333333333333304",
+      "reason": "NOT_ONE_DAILY_WINDOW"
+    },
+    {
+      "t0": "4.08333333333333304",
+      "t1": "5.00000000000000000",
+      "reason": "NOT_ONE_DAILY_WINDOW"
+    }
+  ],
+  "primitive_final_water_cm": "76.01722625495006212000000000000000000",
+  "primitive_final_solute_mg_cm2": "14.031227872751885075994421",
+  "primitive_minus_receipt_water_cm": "-0.03019408934718878000000000000000000",
+  "primitive_minus_receipt_solute_mg_cm2": "6.75994421E-16",
+  "independent_daily_water_max_cm": "4.1045E-14",
+  "independent_daily_solute_max_mg_cm2": "9.739504931256957100E-12",
+  "metrics": {
+    "water_global": {
+      "maximum_error": "0.3103391166408532",
+      "day": 364,
+      "frozen_limit": "0.015894114055035997",
+      "inside_frozen_limit": false
+    },
+    "solute_stock": {
+      "maximum_error": "0.0072305350391156",
+      "day": 1096,
+      "frozen_limit": "0.006477510502005319",
+      "inside_frozen_limit": false
+    },
+    "actual_transpiration": {
+      "maximum_error": "0.0007140539126476075",
+      "day": 1080,
+      "frozen_limit": "0.0008978675050000667",
+      "inside_frozen_limit": true
+    },
+    "oxygen": {
+      "maximum_error": "0.00024451761361389820",
+      "day": 584,
+      "frozen_limit": "5.371840000016327E-7",
+      "inside_frozen_limit": false
+    },
+    "drought": {
+      "maximum_error": "0.0003968000350011056",
+      "day": 582,
+      "frozen_limit": "0.000897208738000002",
+      "inside_frozen_limit": true
+    },
+    "potential_transpiration": {
+      "maximum_error": "0.0006816279849828095",
+      "day": 1080,
+      "frozen_limit": "0.000007227756999989536",
+      "inside_frozen_limit": false
+    },
+    "drainage": {
+      "maximum_error": "0.0018950815851287036",
+      "day": 1058,
+      "frozen_limit": "0.007798663371999943",
+      "inside_frozen_limit": true
+    }
+  },
+  "scientific_promotion": "REFUSED_RETAINED_DIFFERENCES_EXCEED_FROZEN_BOUNDS",
+  "causal_attribution": "INCONCLUSIVE",
+  "current_route_defect_inferred": false
+}

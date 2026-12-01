@@ -1,0 +1,25 @@
+{
+  "id": 6075148711,
+  "url": "https://github.com/abhedwig-cell/SWAP5/issues/1458",
+  "title": "SWAP5-DATAQUAL01: configuratiegestuurde experimentele runtime en batchkwalificatie",
+  "issue_number": 1458,
+  "body": "## Doel\nVersnel de historische SWAP 4.3.1 → SWAP5-migratie door combinatie-specifieke admission-guards waar verantwoord te vervangen door configuratiegestuurde experimentele uitvoering en datagedreven kwalificatie. Leidend closure-issue: #1386.\n\n## Strikte scheiding\n- **Ongeldige fysica/invoer, niet-geïmplementeerde processen, transactionele foutpaden:** blijven hard afgewezen.\n- **Wel geïmplementeerd maar nog niet als combinatie gekwalificeerd:** kan uitsluitend in expliciete **experimental**-modus draaien, met onverzwakte water-/stofbalans, rollback, restart en diagnostiek.\n- **Production:** alleen canoniek gekwalificeerde scope, ongewijzigd.\n- **Comparison:** parallelle/differentiële beoordeling tegen SWAP 4.3.1 waar brondata en referentie beschikbaar zijn.\nGeen impliciete promotie van experimental naar production.\n\n## Eerste uitvoerbare batch\n1. Pin actuele `integration/f-ci-canonical` HEAD en lees `AGENTS.md`, Status-A en de relevante eigenaarcontracten. Inventariseer **uitsluitend guards langs de oorspronkelijke 112-node/vijf-domeinenroute**, met bronlocatie, reden en eigenaar; classificeer veiligheidsregel / ontbrekende implementatie / bewijsgebrek.\n2. Selecteer één guard die uitsluitend op bewijsgebrek rust. Implementeer een expliciet default-off experimenteel configuratiepad zonder productiegedrag te wijzigen; behoud vroege afwijzing van fysisch en technisch ongeldige invoer.\n3. Hergebruik de bestaande driver en MultiSWAP-mogelijkheden, of start onafhankelijke executables als MultiSWAP nog geen geïsoleerde runs ondersteunt. Geen nieuwe grote frameworkontwikkeling.\n4. Bouw een klein versieerbaar scenario-manifest met originele invoer en gevarieerde procescombinaties, bodem, weer, initiële verzadiging en maaiveldcondities; bepaal coverage met pairwise plus gerichte grensgevallen. Geen volledige combinatorische enumeratie.\n5. Schrijf per run machineleesbare data: configuratiehash, bron- en executable-commit, mode, begin/eindtijd, voltooiing, tijdstapafwijzingen per reden, solveriteraties, water-/stofbalans, runoff, restart, walltime en vergelijking met 4.3.1 indien beschikbaar. Noteer expliciet `not_tested` of `not_available`; geen fictieve referenties.\n6. Voer op eenzelfde postimage minimaal een beperkte batch uit die succes, ongeldige-inputrejectie en numerieke stagnatie zichtbaar maakt. Bewaar logs en geaggregeerde resultaten; kwalificeer aangeraakte code en verifieer canonical merge vóór enige productieclaim.\n\n## Maaiveldonderzoek\nVarieer flux/head-switching, neerslagpuls, infiltratiecapaciteit, oppervlakteberging en begintoestand in representatieve scenario's. Meet voortgang per CPU-seconde en trial/retry-oorzaken. Scheid runfalen, solverfalen, inputafwijzing en verschillen in fysische uitkomsten. Maak van dag 2–2.5 niet de enige migratiepoort. Gebruik bestaande herstartbewijzen.\n\n## Afbakening\nGeen verwijderen van massabalans-, atomische rollback-, restart-, compiler-, interface- of basis-invoercontroles. Geen algemene tolerantieversoepeling, geen omvangrijke nieuwe testarchitectuur, geen heropening MC-NUT01/MC-SOL01 enkel vanwege ontbrekende combinatiedekking.\n\n## Acceptance / deliverables\n- [ ] Guardinventaris met onderscheid werkelijke beperking versus bewijsgebrek.\n- [ ] Minimaal één concreet geïmplementeerd default-off experimental-pad (geen productieverruiming).\n- [ ] Herhaalbare inputgedreven batch met echte SWAP5-runs en bewaarde outputs.\n- [ ] Dashboard-geschikte tabel van resultaat, dekking, prestatie en foutcategorie per run.\n- [ ] Geverifieerde regressie van bestaande productieroute en exacte mergepostimage.\n- [ ] Korte conclusie: welke functionele blokkades blokkeren de meerderheid van configuraties, welke numerieke situaties veroorzaken de grootste rekenkosten, en welke volgende codewijziging sluit het meeste af?\n\nVooraf bekende status (26 oktober): PR #1455 slechts begrensde gecorrigeerde native 2-daagse oorspronkelijke macro/Rutter/heat-compositie; langer dag 2.5 CENSORED. Gebruik dit alleen als herstelcontext, niet als actuele branchwaarheid.",
+  "state": "open",
+  "user": {
+    "login": "abhedwig-cell",
+    "name": "abhedwig-cell",
+    "email": null,
+    "avatar_url": "https://avatars.githubusercontent.com/u/324926644?v=4",
+    "id": 324926644
+  },
+  "assignees": null,
+  "labels": null,
+  "milestone": null,
+  "state_reason": null,
+  "comments": 19,
+  "created_at": "2026-10-28T08:13:45Z",
+  "updated_at": "2026-11-02T13:01:05Z",
+  "closed_at": null,
+  "display_url": "https://github.com/abhedwig-cell/SWAP5/issues/1458",
+  "display_title": "SWAP5-DATAQUAL01: configuratiegestuurde experimentele runtime en batchkwalificatie"
+}

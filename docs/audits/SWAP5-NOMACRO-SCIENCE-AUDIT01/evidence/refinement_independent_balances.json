@@ -238,5 +238,37 @@
     "daily_guards_pass": false,
     "all_committed": true,
     "complete": false
+  },
+  {
+    "label": "saltfarm-dt0.01-grid2-mapped-v2",
+    "project": "saltfarm",
+    "dtmax": "0.01",
+    "grid_factor": 2,
+    "execution_status": "EXECUTED",
+    "records": 400,
+    "max_water_cm": "1.265860E-11",
+    "signed_water_cm": "-1.4924742549000000000000000E-10",
+    "max_solute_mg_cm2": "1.616862E-11",
+    "signed_solute_mg_cm2": "5.938363701E-11",
+    "water_origin_max_discontinuity_cm": "0",
+    "daily_guards_pass": true,
+    "all_committed": true,
+    "complete": true
+  },
+  {
+    "label": "saltfarm-dt0.01-grid4-mapped-v2",
+    "project": "saltfarm",
+    "dtmax": "0.01",
+    "grid_factor": 4,
+    "execution_status": "EXECUTED",
+    "records": 400,
+    "max_water_cm": "1.1993196E-11",
+    "signed_water_cm": "-1.436251164900000000000000E-10",
+    "max_solute_mg_cm2": "5.4576915E-11",
+    "signed_solute_mg_cm2": "-8.540791184E-11",
+    "water_origin_max_discontinuity_cm": "0",
+    "daily_guards_pass": true,
+    "all_committed": true,
+    "complete": true
   }
 ]

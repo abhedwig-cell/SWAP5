@@ -1,0 +1,142 @@
+{
+  "events": [
+    {
+      "command": [
+        "C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit\\tools\\solute\\run_water.py",
+        "--model",
+        "HYBRID_NOMACRO_WATER",
+        "--experimental-project",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\saltfarm-dt0.01-grid2-mapped-input",
+        "--experimental-time-step-policy",
+        "configured-dtmax-physical-growth-v2",
+        "--reference-work",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider",
+        "--kernel-opt",
+        "O2",
+        "--build-only",
+        "--output",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\saltfarm-dt0.01-grid2-mapped-build"
+      ],
+      "returncode": 0,
+      "seconds": 16.53745470009744
+    },
+    {
+      "command": [
+        "C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit\\tools\\solute\\run_water.py",
+        "--model",
+        "HYBRID_NOMACRO_WATER",
+        "--experimental-project",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\saltfarm-dt0.01-grid2-mapped-input",
+        "--experimental-time-step-policy",
+        "configured-dtmax-physical-growth-v2",
+        "--reference-work",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider",
+        "--kernel-opt",
+        "O2",
+        "--build-bundle",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\saltfarm-dt0.01-grid2-mapped-build",
+        "--days",
+        "400",
+        "--timeout-seconds",
+        "180",
+        "--output",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\saltfarm-dt0.01-grid2-mapped-full"
+      ],
+      "returncode": 1,
+      "seconds": 1.7139151999726892
+    },
+    {
+      "command": [
+        "C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit\\tools\\solute\\run_water.py",
+        "--model",
+        "HYBRID_NOMACRO_WATER",
+        "--experimental-project",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\saltfarm-dt0.01-grid4-mapped-input",
+        "--experimental-time-step-policy",
+        "configured-dtmax-physical-growth-v2",
+        "--reference-work",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider",
+        "--kernel-opt",
+        "O2",
+        "--build-only",
+        "--output",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\saltfarm-dt0.01-grid4-mapped-build"
+      ],
+      "returncode": 0,
+      "seconds": 18.765872000250965
+    },
+    {
+      "command": [
+        "C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit\\tools\\solute\\run_water.py",
+        "--model",
+        "HYBRID_NOMACRO_WATER",
+        "--experimental-project",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\saltfarm-dt0.01-grid4-mapped-input",
+        "--experimental-time-step-policy",
+        "configured-dtmax-physical-growth-v2",
+        "--reference-work",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider",
+        "--kernel-opt",
+        "O2",
+        "--build-bundle",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\saltfarm-dt0.01-grid4-mapped-build",
+        "--days",
+        "400",
+        "--timeout-seconds",
+        "180",
+        "--output",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\saltfarm-dt0.01-grid4-mapped-full"
+      ],
+      "returncode": 1,
+      "seconds": 1.8930704998783767
+    }
+  ],
+  "results": [
+    {
+      "label": "saltfarm-dt0.01-grid2-mapped",
+      "project": "saltfarm",
+      "dtmax": "0.01",
+      "grid_factor": 2,
+      "derived_initial_field": "PIECEWISE_CONSTANT_PARENT_CELL_SUBDIVISION",
+      "original_ini_sha256": "3f6539a9c6bfd1e9dfdbccc74418c9ed97e130445f7cd781e4d1e44353915b87",
+      "derived_ini_sha256": "d55a68a9ff3a69aaf5dadbad28a1cbce3825f3691156897711aa2e33105e7ebe",
+      "inputs": {
+        "235.met": "c2f62d3b9018325b308e4a25b1350ee9e54ccbb1a278a65efdc70b575304867a",
+        "fontane.crp": "000eeca30866de5bb015ebd0fe7f931b8675908d0bb908683e36bf8eebe73754",
+        "PREPARATION.json": "65147ab4cde9975dc67ff1f1e704a01ead0c1f9eb6e33b7bff6ed9efb86931bd",
+        "swap.dra": "0795c30750c9ea08afee9dbd8f72e4c9f3eb81755fa3bebdee5a9f78fcb42768",
+        "swap.ini": "d55a68a9ff3a69aaf5dadbad28a1cbce3825f3691156897711aa2e33105e7ebe",
+        "swap.swp": "3acd6d5f216c44436b74a175ff8a2777fa6c399588e89bb0a5545fb6325ca411"
+      },
+      "full": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\saltfarm-dt0.01-grid2-mapped-full",
+      "status": "FAILED_OR_CENSORED"
+    },
+    {
+      "label": "saltfarm-dt0.01-grid4-mapped",
+      "project": "saltfarm",
+      "dtmax": "0.01",
+      "grid_factor": 4,
+      "derived_initial_field": "PIECEWISE_CONSTANT_PARENT_CELL_SUBDIVISION",
+      "original_ini_sha256": "3f6539a9c6bfd1e9dfdbccc74418c9ed97e130445f7cd781e4d1e44353915b87",
+      "derived_ini_sha256": "d8c8c189836590c176253f9f2b0f912dbbedbb6bd1951e25637bab68e36d134b",
+      "inputs": {
+        "235.met": "c2f62d3b9018325b308e4a25b1350ee9e54ccbb1a278a65efdc70b575304867a",
+        "fontane.crp": "000eeca30866de5bb015ebd0fe7f931b8675908d0bb908683e36bf8eebe73754",
+        "PREPARATION.json": "65147ab4cde9975dc67ff1f1e704a01ead0c1f9eb6e33b7bff6ed9efb86931bd",
+        "swap.dra": "0795c30750c9ea08afee9dbd8f72e4c9f3eb81755fa3bebdee5a9f78fcb42768",
+        "swap.ini": "d8c8c189836590c176253f9f2b0f912dbbedbb6bd1951e25637bab68e36d134b",
+        "swap.swp": "014c3ff4e3f753b84c10e3edb332e6fea6c5600ef15bd615237422af00dbfdf8"
+      },
+      "full": "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\saltfarm-dt0.01-grid4-mapped-full",
+      "status": "FAILED_OR_CENSORED"
+    }
+  ]
+}

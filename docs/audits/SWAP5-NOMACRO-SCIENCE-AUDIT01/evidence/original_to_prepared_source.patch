@@ -1,0 +1,297 @@
+--- SWAP/arrays.f90
++++ canonical-prepared/arrays.f90
+@@ -3,37 +3,6 @@
+ !   $Id: arrays.fi 362 2018-01-08 13:08:33Z kroes006 $
+ ! ----------------------------------------------------------------------
+ 
+-!DEC$ IF DEFINED (multiswap)
+-   integer, parameter :: mayrs        = 30            ! maximum number of years in the simulation period
+-   integer, parameter :: fillen       = 100
+-   integer, parameter :: listlen      = 2048
+-   integer, parameter :: macp         = 100           ! maximum number of compartments
+-   integer, parameter :: maday        = 366           ! maximum number of days in the simulation period
+-   integer, parameter :: madr         = 5             ! maximum number of drainage systems
+-   integer, parameter :: magrs        = 366           ! maximum number of growth stages
+-   integer, parameter :: maho         = 10            ! maximum number of horizons
+-   integer, parameter :: mabbc        = 4             ! maximum number of time-dependent values for bottom boundary conditions
+-   integer, parameter :: mascale      = 10            ! maximum number of scaling factors
+-   integer, parameter :: mrain        = 4             ! maximum number of rainfall records in case of detailed rainfall
+-   integer, parameter :: mairg        = 4             ! maximum number of applied irrigations
+-   integer, parameter :: maout        = 30            ! maximum number of specified output dates
+-   integer, parameter :: maowl        = 20            ! maximum number of open water levels (basic drainage routine
+-   integer, parameter :: masme        = 10            ! maximum number of soil management events
+-   integer, parameter :: matab        = 1000          ! maximum number of data pairs in input tables for soil hydraulica relations
+-   integer, parameter :: matabentries = 50005         ! maximum number of data pairs in input tables for soil hydraulica relations
+-   integer, parameter :: mawlp        = 10            ! maximum number of water levels prim. system (ext. dr.
+-   integer, parameter :: mawls        = 10            ! maximum number of water levels sec. system (ext. dr.
+-   integer, parameter :: mamp         = 10            ! maximum number of surfacewater management periods (ext. dr.
+-   integer, parameter :: mamte        = 25            ! maximum number of surfacewater management table entries (ext. dr.
+-   integer, parameter :: madm         = 2             ! maximum number of macropore domains
+-   integer, parameter :: masteq       = 10            ! maximum number of static equilibrium relations
+-   integer, parameter :: nmetfile     = 17568         ! maximum number of weather records in one year (48 per day
+-   integer, parameter :: mcof         = 42            ! first dimension of matrix cofgen
+-
+-   integer, parameter :: macrop       = 100           ! maximum number of crops
+-   integer, parameter :: macroptb     = 40            ! maximum records crop development
+-   integer, parameter :: mahrv        = 100           ! maximum harvest events
+-!DEC$ ELSE
+    integer, parameter :: mayrs        = 100           ! maximum number of years in the simulation period
+    integer, parameter :: fillen       = 100
+    integer, parameter :: listlen      = 2048
+@@ -63,6 +32,5 @@
+    integer, parameter :: macrop       = 200           ! maximum number of crops
+    integer, parameter :: macroptb     = 40            ! maximum records crop development
+    integer, parameter :: mahrv        = 100           ! maximum harvest events
+-!DEC$ END IF
+ 
+ end module MOD_arrays
+--- SWAP/MOD_cropdevelopment.f90
++++ canonical-prepared/MOD_cropdevelopment.f90
+@@ -929,9 +929,6 @@
+       use MOD_wofost,         only: wofost
+       use MOD_swap_base,      only: fl_do_not_read_crpfile
+       use MOD_irrigation,     only: irrigation
+-!DEC$ IF DEFINED (multiswap)
+-      use MOD_swap_base,      only: id_rotation, id_crop
+-!DEC$ END IF
+ 
+       implicit none
+ 
+@@ -970,10 +967,6 @@
+             ! irrigation
+             call irrigation(1)
+          else
+-!DEC$ IF DEFINED (multiswap)
+-            call get_all_crop(id_rotation, id_crop)
+-            !!!call get_all_soil_crop(id_soil, id_crop)
+-!DEC$ END IF
+          end if
+          
+       case (2)
+@@ -988,10 +981,6 @@
+          call interception (2)
+          
+          ! root development
+-!DEC$ IF DEFINED (multiswap)
+-            call get_all_crop(id_rotation, id_crop)
+-            !!!call get_all_soil_crop(id_soil, id_crop)
+-!DEC$ END IF
+          call initialize_rootextension()
+          call initialize_rootdistribution()
+ 
+--- SWAP/soilwater.f90
++++ canonical-prepared/soilwater.f90
+@@ -13,9 +13,6 @@
+ !     Purpose            : calculate soil water state variables
+ ! ----------------------------------------------------------------------
+ !     input
+-!DEC$ IF DEFINED (with_sss)
+-      use MOD_sss
+-!DEC$ END IF
+       use MOD_swap_base, only: swmacro, swinco, swhyst, swsolve
+       use MOD_arrays,    only: mabbc
+       use MOD_grid,      only: z, dz, numnod
+@@ -127,12 +124,6 @@
+ 
+             call boundtop(1)
+          else
+-!DEC$ IF DEFINED (with_sss)
+-            ! nothing to do here: this is done later in SWAP_controller (because inital gwl needsto be determined first)
+-!!!            call allocate_sss_solver(numnod)
+-!!!            sss_itask = 0
+-!!!            call sss_solver()
+-!DEC$ END IF
+ !!!            call watstor ()
+             volini  = volact
+             pondini = pond
+@@ -151,9 +142,6 @@
+          if (swsolve == 1) then
+             call headcalc
+          else
+-!DEC$ IF DEFINED (with_sss)
+-            call sss_solver()
+-!DEC$ END IF
+          end if
+ 
+       case (3)
+@@ -174,9 +162,6 @@
+          if (swsolve == 1) then
+             call calcgwl ()
+          else
+-!DEC$ IF DEFINED (with_sss)
+-            gwl = sss_solver_gwl()
+-!DEC$ END IF
+          end if
+ 
+ ! ---    calculate actual water content of profile
+--- SWAP/swap.f90
++++ canonical-prepared/swap.f90
+@@ -83,9 +83,6 @@
+ subroutine SWAP_4_DFF(iCaller, iTask, toswap, fromswap) 
+ 
+ ! This is needed in case a swap.dll is to be constructed
+-!DEC$ IF (linux==0)
+-!dec$ attributes dllexport :: SWAP_4_DFF
+-!DEC$ END IF
+ 
+ use MOD_arrays, only: fillen
+ use swap_exchange
+@@ -145,19 +142,10 @@
+ ! -----------------------------------------------------------------------------------------------------------------------
+ 
+ ! This is needed in case a swap.dll is to be constructed
+-!DEC$ IF (linux==0)
+-!dec$ attributes dllexport :: SWAP
+-!DEC$ END IF
+ 
+ !     swap modules for data communication
+ use swap_exchange
+ 
+-!DEC$ IF DEFINED (with_animo)
+-use MOD_from_swap
+-use MOD_to_animo
+-use MOD_swap_base,         only: sw_animo
+-use wofost_soil_interface, only: NdemandSoil, NsupplySoil
+-!DEC$ END IF
+ 
+ use MOD_swap_base,       only: pathwork, swcrop, swhea, swsolu, swtill, unit_err, swsnow, swfrost, swdra, swmacro, swcropsnm, fl_initialize, &
+                                swinco, sw_end, swsolve, sw_multi_swap
+@@ -205,9 +193,6 @@
+ ! local
+ logical :: flError
+ 
+-!DEC$ IF DEFINED (with_animo)
+-real(8), save :: juda, judami, judama, N_demand, N_actual, N_actual_old
+-!DEC$ END IF
+ 
+ ! check if only version or help info should be written to screen
+ call swap_invoke()
+@@ -296,11 +281,6 @@
+ !  Specific for exchange when called as DLL
+    if (iCaller == 2) call handle_exchange(11, flError)
+ 
+-!DEC$ IF DEFINED (with_animo)
+-   if (sw_animo == 1) call fill_ta(iTask)
+-   if (sw_animo == 1) call animo(iTask, juda, judami, judama)
+-   N_actual_old = 0.0d0
+-!DEC$ END IF
+ 
+    return
+ end if
+@@ -493,18 +473,6 @@
+ !        Simulate Soil Nutrient processes
+          if (swcropsnm == 1) call Soilmanagement(4)
+          
+-!DEC$ IF DEFINED (with_animo)
+-         ! call ANIMO
+-         if (sw_animo == 1) then
+-            call fill_ta(iTask)
+-            call animo(iTask, juda, judami, judama)
+-            N_demand = ta%nutr%Ndemand
+-            N_actual = ta%nutr%Nuptake
+-            !write(990,'(5F15.5)') t1900, NdemandSoil, NsupplySoil, N_demand * 1.0d4, N_actual * 1.0d4
+-            NsupplySoil = max(0.0d0, (N_actual - N_actual_old) * 1.0d4)
+-            N_actual_old = N_actual
+-         end if
+-!DEC$ END IF
+ 
+ !        harvest of crop; this is skipped in case called externally
+          fl_cropharvestday = .FALSE.
+@@ -570,9 +538,6 @@
+    if (swmacro == 1)         call MacroPoreOutput(3)
+    if (swcropsnm == 1)       call Soilmanagement(7)
+ 
+-!DEC$ IF DEFINED (with_animo)
+-   if (sw_animo == 1) call animo(iTask, juda, judami, judama)
+-!DEC$ END IF
+ 
+    ! write okay file for external use
+    call swap_ok()
+--- SWAP/swap_csv_output.f90
++++ canonical-prepared/swap_csv_output.f90
+@@ -39,11 +39,7 @@
+    integer,              parameter           :: M_v = 58              ! total number of variables present in predifined vector list 
+       
+    type :: nod_array
+-!DEC$ IF DEFINED (multiswap)
+-      integer                                :: nod(macp+1,2)         ! Allocatable array for storage of relevant nodes
+-!DEC$ ELSE
+       integer,           allocatable         :: nod(:,:)              ! Allocatable array for storage of relevant nodes
+-!DEC$ END IF
+    end type nod_array
+    
+    type :: val_array
+@@ -966,19 +962,11 @@
+       ! output file; write header and initial information for binary file
+       iuncsv = getun (iun_min, iun_max)
+       if (swcsv < 3) then ! ascii
+-!DEC$ IF DEFINED (multiswap)
+-         if (allocated(line)) deallocate(line); allocate(character(len=parlen*(num_d+7)) :: line)
+-!DEC$ ELSE
+          allocate(character(len=parlen*(num_d+7)) :: line)
+-!DEC$ END IF
+          filcsv = trim(pathwork) // trim(outfil) // '_output.csv'
+          open(unit=iuncsv, file=filcsv, status="replace", action="write")
+       else if (swcsv == 3) then ! binary
+-!DEC$ IF DEFINED (multiswap)
+-         if (allocated(buffer)) deallocate(buffer); allocate(buffer(parlen-1))
+-!DEC$ ELSE
+          allocate(buffer(parlen-1))
+-!DEC$ END IF
+          filcsv = trim(pathwork) // trim(outfil) // '_output.bin'
+          open(unit=iuncsv, file=filcsv, status='replace', action='write',form='unformatted',access='stream')
+       end if
+@@ -1186,13 +1174,8 @@
+             if (trim(userlist(i)) == trim(vars_v%name(j))) then
+                if (vars_v%subr(j) == 1) call swap_error ("swap_csv", "Variable for subregions supplied without specifying subregions between [].")
+ 
+-!DEC$ IF DEFINED (multiswap)
+-               !if (allocated(vars_v%nodes(j)%nod)) deallocate(vars_v%nodes(j)%nod); allocate (vars_v%nodes(j)%nod(macp,2))
+-               if (allocated(vars_v%value(j)%val)) deallocate(vars_v%value(j)%val); allocate (vars_v%value(j)%val(macp+vars_v%itzq(j)))
+-!DEC$ ELSE
+                allocate (vars_v%nodes(j)%nod(nnodes,2))
+                allocate (vars_v%value(j)%val(nnodes+vars_v%itzq(j)))
+-!DEC$ END IF
+ 
+                vars_v%nodes(j)%nod(1:nnodes,1) = [(k, k = nod_1, nod_2)]
+                vars_v%nodes(j)%nod(1:nnodes,2) = [(k, k = nod_1, nod_2)]
+@@ -1212,13 +1195,8 @@
+                call det_nodes(str,vars_v%subr(j),vars_v%itzq(j),nnod,nodstart,nodend)            
+                call my_piksrt(nnod, nodstart(1:nnod), nodend(1:nnod))
+ 
+-!DEC$ IF DEFINED (multiswap)
+-               !if (allocated(vars_v%nodes(j)%nod)) deallocate(vars_v%nodes(j)%nod); allocate (vars_v%nodes(j)%nod(macp,2))
+-               if (allocated(vars_v%value(j)%val)) deallocate(vars_v%value(j)%val); allocate (vars_v%value(j)%val(macp+1))   
+-!DEC$ ELSE
+                allocate (vars_v%nodes(j)%nod(nnod,2))
+                allocate (vars_v%value(j)%val(nnod))
+-!DEC$ END IF
+ 
+                vars_v%nodes(j)%nod(1:nnod,1) = nodstart(1:nnod)
+                vars_v%nodes(j)%nod(1:nnod,2) = nodend(1:nnod)
+@@ -1529,13 +1507,8 @@
+    
+    ! datetime
+    if (swcsv < 3) then ! ascii
+-!DEC$ IF DEFINED (multiswap)
+-      if (allocated(csv_units)) deallocate(csv_units); allocate(character(len=parlen*12+12) :: csv_units)
+-      if (allocated(csv_names)) deallocate(csv_names); allocate(character(len=parlen*24+12) :: csv_names)
+-!DEC$ ELSE
+       allocate(character(len=parlen*12+12) :: csv_units)
+       allocate(character(len=parlen*24+12) :: csv_names)
+-!DEC$ END IF
+       csv_units = repeat(' ', parlen*12+12); il1 = 0
+       csv_names = repeat(' ', parlen*24+12); il2 = 0
+       if (.NOT. flprintshort) then
+@@ -1546,11 +1519,7 @@
+          call addstr(csv_names, il2,'DATETIME')
+       end if
+    else if (swcsv == 3) then ! binary
+-!DEC$ IF DEFINED (multiswap)
+-      if (allocated(bin_names)) deallocate(bin_names); allocate(bin_names(parlen))
+-!DEC$ ELSE
+       allocate(bin_names(parlen))
+-!DEC$ END IF
+       if (.NOT. flprintshort) then ! ensure 24 character length!
+          bin_names(1) = 'DATE                    '
+       else

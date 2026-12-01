@@ -1,0 +1,384 @@
+{
+  "observed_input": "reference/swap-4.3.1/projects/2.grassgrowth/observed/HRVDM.csv",
+  "sha256": "834a7aa8ebdb773e70d3bac588743edc50e980a5013a46fa1de1aec902859a88",
+  "metric": "cumulative harvested above-ground dry matter kg/ha",
+  "routes": {
+    "original431": {
+      "pairs": [
+        {
+          "date": "1980-05-06",
+          "observed": "3522",
+          "predicted": "2125.30523",
+          "difference": "-1396.69477"
+        },
+        {
+          "date": "1980-05-28",
+          "observed": "6497",
+          "predicted": "3194.95816",
+          "difference": "-3302.04184"
+        },
+        {
+          "date": "1980-06-24",
+          "observed": "8488",
+          "predicted": "4598.44799",
+          "difference": "-3889.55201"
+        },
+        {
+          "date": "1980-07-24",
+          "observed": "12073",
+          "predicted": "6393.79203",
+          "difference": "-5679.20797"
+        },
+        {
+          "date": "1980-08-19",
+          "observed": "14536",
+          "predicted": "8132.19560",
+          "difference": "-6403.80440"
+        },
+        {
+          "date": "1980-09-17",
+          "observed": "16505",
+          "predicted": "9595.83968",
+          "difference": "-6909.16032"
+        },
+        {
+          "date": "1980-10-23",
+          "observed": "18431",
+          "predicted": "10653.2",
+          "difference": "-7777.8"
+        },
+        {
+          "date": "1981-04-14",
+          "observed": "699",
+          "predicted": "1123.50954",
+          "difference": "424.50954"
+        },
+        {
+          "date": "1981-05-19",
+          "observed": "3756",
+          "predicted": "2711.75932",
+          "difference": "-1044.24068"
+        },
+        {
+          "date": "1981-06-16",
+          "observed": "7337",
+          "predicted": "5154.09047",
+          "difference": "-2182.90953"
+        },
+        {
+          "date": "1981-07-14",
+          "observed": "8985",
+          "predicted": "7110.61730",
+          "difference": "-1874.38270"
+        },
+        {
+          "date": "1981-08-05",
+          "observed": "11177",
+          "predicted": "8588.14628",
+          "difference": "-2588.85372"
+        },
+        {
+          "date": "1981-09-08",
+          "observed": "12709",
+          "predicted": "10796.7",
+          "difference": "-1912.3"
+        },
+        {
+          "date": "1981-10-28",
+          "observed": "14733",
+          "predicted": "12155.3",
+          "difference": "-2577.7"
+        },
+        {
+          "date": "1982-05-11",
+          "observed": "815",
+          "predicted": "2195.39835",
+          "difference": "1380.39835"
+        },
+        {
+          "date": "1982-06-01",
+          "observed": "4543",
+          "predicted": "3753.75798",
+          "difference": "-789.24202"
+        },
+        {
+          "date": "1982-07-06",
+          "observed": "6904",
+          "predicted": "6525.22426",
+          "difference": "-378.77574"
+        },
+        {
+          "date": "1982-08-10",
+          "observed": "8546",
+          "predicted": "8383.50446",
+          "difference": "-162.49554"
+        },
+        {
+          "date": "1982-10-13",
+          "observed": "10765",
+          "predicted": "10041.2",
+          "difference": "-723.8"
+        },
+        {
+          "date": "1983-05-19",
+          "observed": "3637",
+          "predicted": "3262.49984",
+          "difference": "-374.50016"
+        },
+        {
+          "date": "1983-06-15",
+          "observed": "6716",
+          "predicted": "5050.17525",
+          "difference": "-1665.82475"
+        },
+        {
+          "date": "1983-07-13",
+          "observed": "10367",
+          "predicted": "7259.19902",
+          "difference": "-3107.80098"
+        },
+        {
+          "date": "1983-08-17",
+          "observed": "11167",
+          "predicted": "8718.23026",
+          "difference": "-2448.76974"
+        },
+        {
+          "date": "1983-10-28",
+          "observed": "12828",
+          "predicted": "10872.4",
+          "difference": "-1955.6"
+        },
+        {
+          "date": "1984-05-15",
+          "observed": "3854",
+          "predicted": "2169.32061",
+          "difference": "-1684.67939"
+        },
+        {
+          "date": "1984-06-07",
+          "observed": "6581",
+          "predicted": "3250.65426",
+          "difference": "-3330.34574"
+        },
+        {
+          "date": "1984-07-05",
+          "observed": "9374",
+          "predicted": "5887.73112",
+          "difference": "-3486.26888"
+        },
+        {
+          "date": "1984-08-02",
+          "observed": "12141",
+          "predicted": "7934.34063",
+          "difference": "-4206.65937"
+        },
+        {
+          "date": "1984-09-11",
+          "observed": "12990",
+          "predicted": "8990.36883",
+          "difference": "-3999.63117"
+        },
+        {
+          "date": "1984-11-07",
+          "observed": "14832",
+          "predicted": "10327.8",
+          "difference": "-4504.2"
+        }
+      ],
+      "n": 30,
+      "bias_kg_ha": "-2618.41111766666666666666666666666666666666666666666666666667",
+      "RMSE_kg_ha": "3374.95286561428382120866381151685837723106397724469290352261",
+      "max_error_kg_ha": "7777.8"
+    },
+    "rc3": {
+      "pairs": [
+        {
+          "date": "1980-05-06",
+          "observed": "3522",
+          "predicted": "2123.78514",
+          "difference": "-1398.21486"
+        },
+        {
+          "date": "1980-05-28",
+          "observed": "6497",
+          "predicted": "3193.75234",
+          "difference": "-3303.24766"
+        },
+        {
+          "date": "1980-06-24",
+          "observed": "8488",
+          "predicted": "4597.45681",
+          "difference": "-3890.54319"
+        },
+        {
+          "date": "1980-07-24",
+          "observed": "12073",
+          "predicted": "6390.42666",
+          "difference": "-5682.57334"
+        },
+        {
+          "date": "1980-08-19",
+          "observed": "14536",
+          "predicted": "8128.85619",
+          "difference": "-6407.14381"
+        },
+        {
+          "date": "1980-09-17",
+          "observed": "16505",
+          "predicted": "9591.95976",
+          "difference": "-6913.04024"
+        },
+        {
+          "date": "1980-10-23",
+          "observed": "18431",
+          "predicted": "10650.0",
+          "difference": "-7781.0"
+        },
+        {
+          "date": "1981-04-14",
+          "observed": "699",
+          "predicted": "1123.50616",
+          "difference": "424.50616"
+        },
+        {
+          "date": "1981-05-19",
+          "observed": "3756",
+          "predicted": "2712.36748",
+          "difference": "-1043.63252"
+        },
+        {
+          "date": "1981-06-16",
+          "observed": "7337",
+          "predicted": "5141.94373",
+          "difference": "-2195.05627"
+        },
+        {
+          "date": "1981-07-14",
+          "observed": "8985",
+          "predicted": "7101.65636",
+          "difference": "-1883.34364"
+        },
+        {
+          "date": "1981-08-05",
+          "observed": "11177",
+          "predicted": "8586.55297",
+          "difference": "-2590.44703"
+        },
+        {
+          "date": "1981-09-08",
+          "observed": "12709",
+          "predicted": "10794.9",
+          "difference": "-1914.1"
+        },
+        {
+          "date": "1981-10-28",
+          "observed": "14733",
+          "predicted": "12153.7",
+          "difference": "-2579.3"
+        },
+        {
+          "date": "1982-05-11",
+          "observed": "815",
+          "predicted": "2195.39824",
+          "difference": "1380.39824"
+        },
+        {
+          "date": "1982-06-01",
+          "observed": "4543",
+          "predicted": "3753.75686",
+          "difference": "-789.24314"
+        },
+        {
+          "date": "1982-07-06",
+          "observed": "6904",
+          "predicted": "6528.55802",
+          "difference": "-375.44198"
+        },
+        {
+          "date": "1982-08-10",
+          "observed": "8546",
+          "predicted": "8386.05441",
+          "difference": "-159.94559"
+        },
+        {
+          "date": "1982-10-13",
+          "observed": "10765",
+          "predicted": "10042.2",
+          "difference": "-722.8"
+        },
+        {
+          "date": "1983-05-19",
+          "observed": "3637",
+          "predicted": "3263.24759",
+          "difference": "-373.75241"
+        },
+        {
+          "date": "1983-06-15",
+          "observed": "6716",
+          "predicted": "5050.35488",
+          "difference": "-1665.64512"
+        },
+        {
+          "date": "1983-07-13",
+          "observed": "10367",
+          "predicted": "7259.43827",
+          "difference": "-3107.56173"
+        },
+        {
+          "date": "1983-08-17",
+          "observed": "11167",
+          "predicted": "8718.45914",
+          "difference": "-2448.54086"
+        },
+        {
+          "date": "1983-10-28",
+          "observed": "12828",
+          "predicted": "10871.9",
+          "difference": "-1956.1"
+        },
+        {
+          "date": "1984-05-15",
+          "observed": "3854",
+          "predicted": "2163.95023",
+          "difference": "-1690.04977"
+        },
+        {
+          "date": "1984-06-07",
+          "observed": "6581",
+          "predicted": "3243.98879",
+          "difference": "-3337.01121"
+        },
+        {
+          "date": "1984-07-05",
+          "observed": "9374",
+          "predicted": "5881.16457",
+          "difference": "-3492.83543"
+        },
+        {
+          "date": "1984-08-02",
+          "observed": "12141",
+          "predicted": "7919.95393",
+          "difference": "-4221.04607"
+        },
+        {
+          "date": "1984-09-11",
+          "observed": "12990",
+          "predicted": "8982.18820",
+          "difference": "-4007.81180"
+        },
+        {
+          "date": "1984-11-07",
+          "observed": "14832",
+          "predicted": "10318.7",
+          "difference": "-4513.3"
+        }
+      ],
+      "n": 30,
+      "bias_kg_ha": "-2621.26077566666666666666666666666666666666666666666666666667",
+      "RMSE_kg_ha": "3378.32871708868519681198747439705589490762303268044415255687",
+      "max_error_kg_ha": "7781.0"
+    }
+  },
+  "claim_limit": "Descriptive date-matched comparison only; measurement uncertainty, calibration independence and harvest-day support not supplied; no scientific PASS"
+}
