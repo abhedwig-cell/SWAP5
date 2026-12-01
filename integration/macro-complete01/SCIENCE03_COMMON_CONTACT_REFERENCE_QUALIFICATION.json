@@ -1,0 +1,51 @@
+{
+  "status": "COMMON_MEAN_REFERENCE_RECEDING_CONTACT_INDEPENDENT_ODE_AND_ANALYTIC_LIMIT_QUALIFIED",
+  "contract": "SCIENCE03_COMMON_REFERENCE_CONTACT_CONTRACT.json",
+  "o0_o2_traces_exact": true,
+  "analytic": {
+    "held_to_partial_time": 0.010644858260492836,
+    "max_macro_error": 6.51324619238558e-11,
+    "max_mean_theta_reference_invariant": 8.847089727481716e-17,
+    "held_formula": "W=1-(sqrt(1-W0)+0.2*S0*sqrt(t))^2",
+    "receding_formula": "W=.05*exp(-Gamma_static*S0/.05*(sqrt(t)-sqrt(t_transition)))"
+  },
+  "actual_coefficient_transition_brackets": [
+    [
+      0.008797613544080913,
+      0.009326347815695423
+    ],
+    [
+      0.00878782599296644,
+      0.008815344945265365
+    ]
+  ],
+  "selected_unsaturated_implicit_end": 0.011537986875854878,
+  "selected_state": {
+    "time": 0.011537986875854878,
+    "matrix": 0.369773838808856,
+    "macro": 0.04694980164936516,
+    "reference": 0.014891148077170029,
+    "boundary": 0.0007009020802000673,
+    "capacity": 0.05,
+    "level": 0.9389960329873032,
+    "mass": 8.803721640582296e-17,
+    "pure_philip_invariant": 0.0034120301669220265
+  },
+  "max_mass_error": 2.0903417885520525e-16,
+  "seconds": [
+    0.055699100252240896,
+    0.0595252001658082,
+    0.07569230021908879,
+    0.08005769969895482,
+    0.04897719994187355,
+    0.05816859984770417,
+    0.061003999784588814,
+    0.07782069966197014
+  ],
+  "route_cap": 20,
+  "limitation": "Continuous-time independent small-process evidence only. New implicit contact owner, certificates and native/rollback are still unimplemented/unqualified. Pure-Philip invariant supports the common mean reference; no 2D nonlinear diffusion or whole-application equivalence claim.",
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}
