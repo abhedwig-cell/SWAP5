@@ -11,7 +11,7 @@ from run_science03 import COMPILER,REPO,RECORD,SOURCES,OUTPUT,command,sha
 
 def run(opt):
     resources=json.loads((RECORD/'RESOURCE_PATHS.json').read_text())
-    base=Path(resources[opt]['path'])/'worker-science03-absorption-component'
+    base=Path(resources[opt]['path'])/'worker-science03-absorption-component-r1'
     base.mkdir(exist_ok=False)
     with zipfile.ZipFile(REPO/'reference/swap-4.3.1/source-archives/SWAP.ZIP') as archive:
         text=archive.read('SWAP/macrorate.f90').decode('utf-8-sig').replace('\r\n','\n')
@@ -39,7 +39,11 @@ def run(opt):
                 t=line.split();rows.append({'centre':float(t[1]),'epsilon':float(t[2]),'side':int(t[3]),'unsaturated_amount':float(t[4]),'saturated_amount':float(t[5]),'total_amount':float(t[6])})
             results.append({'operator':label,'case':case,'optimization':opt,'flags':flags,'seconds':result['seconds'],'executable_sha256':sha(executable),'source_sha256':sha(path),'fixture_sha256':sha(SOURCES/'science03_absorption_fixture.f90'),'input_probe_sha256':sha(SOURCES/'science03_absorption_probe.f90'),'rows':rows})
     out={'results':results,'scope':'Original unchanged SATFLOW/ABSORPTION bodies, or one explicitly changed Darcy head selector; declared smooth manufactured theta(h), constantK=.25 and geometry. Not full original WATCON, current Andelst soil evaluation, accepted macro state or a production patch.','initialization_policy':'-finit-local-zero matches current original-provider compiler policy; no uninitialized-local failure is inferred from a different compiler policy.'}
-    (OUTPUT/('absorption-'+opt+'.json')).write_text(json.dumps(out,indent=2))
+    target=OUTPUT/('absorption-'+opt+'.json')
+    if target.exists():
+        pilot=OUTPUT/('absorption-'+opt+'-initial-nominal-boundary.json')
+        assert not pilot.exists();pilot.write_bytes(target.read_bytes())
+    target.write_text(json.dumps(out,indent=2))
     print(json.dumps({'opt':opt,'routes':len(results),'max_seconds':max(r['seconds'] for r in results)}))
 
 def assess():
@@ -54,7 +58,7 @@ def assess():
         if result['operator']=='ORIGINAL' and result['case']=='ORIGINAL_INPUT':
             near=[x for x in jumps if x['centre']==0 and x['epsilon']<=1e-7]
             assert all(x['minus']==0 and abs(x['plus']-.002)<1e-9 for x in near)
-            assert all(abs(x['jump'])>.004 for x in jumps if x['centre']==-10 and x['epsilon']<=1e-7)
+            assert all(abs(x['jump'])>.004 for x in jumps if x['centre']<-9 and x['epsilon']<=1e-7)
         if result['operator']=='EXPERIMENTAL_GATE_ZERO' and result['case']=='ORIGINAL_INPUT':
             near=[x for x in jumps if x['centre']==0]
             slopes=[abs(.002-x['minus'])/x['epsilon'] for x in near]

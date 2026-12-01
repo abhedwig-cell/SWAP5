@@ -17,7 +17,8 @@ program science03_absorption_probe
  call get_command_argument(2,option)
  if(trim(option)=='UNIT_FACTOR')SorpFacParl=1d0
  do c=1,2
-  centre=merge(-10d0,0d0,c==1)
+  ! Probe the actual source predicate, including its original 1e-8 offset.
+  centre=merge(-10d0-1d-8,0d0,c==1)
   do j=3,11,2
    eps=10d0**(-j)
    do sgn=-1,1,2
