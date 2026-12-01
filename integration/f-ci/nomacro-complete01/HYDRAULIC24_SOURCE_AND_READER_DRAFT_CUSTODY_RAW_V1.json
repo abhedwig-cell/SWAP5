@@ -1,0 +1,118 @@
+{
+  "status": "ACTUAL_CURRENT_SOURCE_AND_CONTROLLERS_PLUS_EXTERNAL_READONLY_PREFLIGHT_AND_UNSEALED_READER_DRAFTS_RETAINED_NOT_FINAL_COHORT_ADMISSION",
+  "archive": "HYDRAULIC24_SOURCE_AND_READER_DRAFT_CUSTODY_RAW_V1.zip",
+  "bytes": 6892753,
+  "sha256": "494e1a7f2a991518f7dfe56cffacefcfceb4f0a822e89c8dd14d2f51e581a13f",
+  "parts": [
+    {
+      "file": "HYDRAULIC24_SOURCE_AND_READER_DRAFT_CUSTODY_RAW_V1.zip",
+      "bytes": 6892753,
+      "sha256": "494e1a7f2a991518f7dfe56cffacefcfceb4f0a822e89c8dd14d2f51e581a13f"
+    }
+  ],
+  "members": {
+    "actual-controller-source.json": {
+      "bytes": 463815,
+      "sha256": "63ed07afd68c9bf55be3d4226690025b5189f18db3065b9b39a8c5cb32dea8ad"
+    },
+    "actual-controller-source.tar": {
+      "bytes": 9717760,
+      "sha256": "95313830dddf31f26775ee285205e2df5506f555e2c51c40152c9238e3031012"
+    },
+    "actual-source-custody/RESULT.json": {
+      "bytes": 576070,
+      "sha256": "a532cd2494985eb97182e99483700cc7f9196b6d61dbb6f3059686989581dd1a"
+    },
+    "actual-source-custody/actual-producer-source.zip": {
+      "bytes": 4539509,
+      "sha256": "71c3253dd82033ef9c21e71b1d40737c5b5c7224c000c92aa5f6ee18f1cf8d59"
+    },
+    "observations-and-controllers/HYDRAULIC24_EXTERNAL_READONLY_SOURCE_AND_COMPONENT_PREFLIGHT_V1.json": {
+      "bytes": 90418,
+      "sha256": "df31a6177905532aa04c9d8ff411b9d2ad142c28cbcb269dc9c0c502d7662c3c"
+    },
+    "observations-and-controllers/HYDRAULIC24_PHYSICAL_SOURCE_EDITS_V1.json": {
+      "bytes": 14890,
+      "sha256": "ade07f35f912fef080fc0eaf3ae1a4a5df9e078dd26386f35bfc81b8f1dfd244"
+    },
+    "observations-and-controllers/hydraulic24-observe-original-portable-ci-v1.py": {
+      "bytes": 2779,
+      "sha256": "f41aa7a9756ddedc066ddacc8e42b27e7a3c948cea5ab5480ca2958cb81c0e4a"
+    },
+    "observations-and-controllers/hydraulic24-original-artifact-custody-v1.py": {
+      "bytes": 5881,
+      "sha256": "daa10a873593f4cca0d0332bba4f21b54c11bffc67f92e290b1c2860be8b83e7"
+    },
+    "observations-and-controllers/hydraulic24-readonly-source-component-preflight-v1.py": {
+      "bytes": 5307,
+      "sha256": "77eddc2a20a5780ebe1abac3b89368c816c0e067affe3c14e02bdad1baeb51f5"
+    },
+    "observations-and-controllers/hydraulic24-ready-artifact-custody-v1.py": {
+      "bytes": 5619,
+      "sha256": "a6a50d6e075f07b6581e99fa58cdde3bcb02b6caa8dc8705a0b1371837468e52"
+    },
+    "observations-and-controllers/hydraulic24-retain-platform-components-git-v2.py": {
+      "bytes": 3378,
+      "sha256": "45f4c9996bb049da52e353fc11aaca3d38568b3564a271a48060d2f49e7999b0"
+    },
+    "observations-and-controllers/hydraulic24-seal-source-reader-drafts-v1.py": {
+      "bytes": 3808,
+      "sha256": "27e27adaff076607bdcb6b310dfeddc62159c274d1492c63da013f2b146450a2"
+    },
+    "observations-and-controllers/hydraulic24-seal-windows-cohort-v1.py": {
+      "bytes": 5999,
+      "sha256": "4dad417e7cb2b27ff72ba4eb8fed4fd446d1264bef90567b632a3914f7301786"
+    },
+    "observations-and-controllers/ria12_active_mean_limits_component_science.py": {
+      "bytes": 6963,
+      "sha256": "4a1e5ed446c2f35ed5bab7bd22e6a88e9c628f1dbc145cfd49f8118f73095a4e"
+    },
+    "observations-and-controllers/ria12_active_mean_limits_context_science.py": {
+      "bytes": 4186,
+      "sha256": "61d4f7c8787ac9ead52cc9b1bff1013a4ab1bb72d87fec0458377bdb5ab3fc67"
+    },
+    "observations-and-controllers/ria12_active_mean_limits_inherited.py": {
+      "bytes": 6256,
+      "sha256": "05a8dcbe6cd074d69acafaea780f3a2ecd83a025cb3653fb3897ced1466c7b1e"
+    },
+    "observations-and-controllers/ria12_active_mean_limits_portable_science.py": {
+      "bytes": 10520,
+      "sha256": "25bc09000f98cc9d94ebbd0c2d33dd3f511d6933e11d496259939c486bf3ec80"
+    },
+    "observations-and-controllers/ria12_active_mean_limits_preservation.py": {
+      "bytes": 6610,
+      "sha256": "b73cc4323b161308887d83359a259b51c9f1074c8b165afc08ed593432e8f743"
+    },
+    "observations-and-controllers/ria12_active_mean_limits_source_inverse.py": {
+      "bytes": 3864,
+      "sha256": "908813d5800638cfd2d243fdaafe5fb12e17fc5a8a67a212832ac9e28bef3a16"
+    },
+    "observations-and-controllers/ria12_active_mean_limits_verify.py": {
+      "bytes": 10182,
+      "sha256": "02a53497e7d4957539d92b99aa6ae3e9068756c2e4026435f83a29a6569012ff"
+    },
+    "observations-and-controllers/ria12_active_mean_limits_windows_science.py": {
+      "bytes": 6351,
+      "sha256": "c066d5747dbe091f2ef668b1ce7f5ee7d1150c21dd8ce88a6504c8ad8c2a2f79"
+    }
+  },
+  "actual_packaging_observer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+  "actual_source_capture": {
+    "actual_producer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+    "source_archive_sha256": "71c3253dd82033ef9c21e71b1d40737c5b5c7224c000c92aa5f6ee18f1cf8d59",
+    "source_members": 1585,
+    "absent_reference_members": 0,
+    "original_raw_source_bytes_preserved": true,
+    "actual_controller_producer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+    "controller_sha256": "95313830dddf31f26775ee285205e2df5506f555e2c51c40152c9238e3031012",
+    "controller_members": 1343,
+    "actual_attribute_commands": 1,
+    "raw_controller_bytes_normalized": false
+  },
+  "source_controller_in_Git_at_external_preflight": false,
+  "final_owner_source_seal": "UNRESOLVED_DRAFT",
+  "original_API_or_source_bytes_normalized": false,
+  "model_executions": 0,
+  "compiler_executions": 0,
+  "canonical_admission": false
+}
