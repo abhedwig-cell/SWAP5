@@ -103,13 +103,14 @@ class Equations:
     def sorption_bounds(self,theta,level):
         data=self.sorption;p=data['parameters'];alpha=decimal(p['alpha'])
         gamma=decimal(p['wall_to_matrix']);smax=decimal(p['smax']);L=decimal(p['depth'])
+        if smax==0:return I(0)
         deficit=(I(decimal(p['theta_s']))-theta.v)/self.c[24]
         deficit=I(max(D(0),deficit.lo),max(D(0),deficit.hi))
         end=decimal(data['end']);initial_age=decimal(data['initial_age'])
         age=(I(initial_age)+end)**D('.5')
         prefactor=I(L)*gamma*smax
         reference=I(gamma)*decimal(data['initial_s0'])*age/self.c[24]
-        rate=prefactor*((deficit+reference)**alpha)/(2*age)
+        rate=prefactor*(nonnegative(deficit+reference)**alpha)/(2*age)
         z0=decimal(data['initial_level'])
         old_width=I(min(max(D(0),level.lo),z0),min(max(D(0),level.hi),z0))
         amount=rate*old_width
