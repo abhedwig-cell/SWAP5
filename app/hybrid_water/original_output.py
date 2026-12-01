@@ -38,6 +38,10 @@ def selection(project):
     if project.solute and (nprint!=1 or monthly or dates or requested!=1 or perstep):
         raise ValueError('Original CDE output currently requires daily interval reset cadence')
     for key,value in dict(SWSNOW=0,SWBR=0,SWHYST=0,SWFROST=0,SWDRA=1,SWMETDETAIL=0).items():
+        if key=='SWBR' and not project.solute and not project.age:
+            from ria12_active_state import selected as active_ria_selected
+            active_ria=active_ria_selected(project)
+            if active_ria is not None and active_ria['kind']=='water':continue
         if key=='SWDRA':
             from closed_zero_boundary import input_domain as closed_domain
             from experimental_project import switches
