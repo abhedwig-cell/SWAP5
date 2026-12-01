@@ -4503,7 +4503,7 @@
     "whole_historical_counts": "UNKNOWN"
   },
   "temperature_routes25": {
-    "status": "ALL160_ACTUAL_FOUR_WAY_TEMPERATURE_CONTEXTS_AND_SOURCE_NATIVE_PRESERVATION_PASS_CURRENT_PUBLIC_GATES_PENDING",
+    "status": "ACTUAL_CANONICAL_ADMITTED_ORIGINAL_CONSTANT_ANALYTICAL_RIA_TEMPERATURE_COMPOSITIONS",
     "parent_canonical": "0805908fc55c5c74951053a4803a6e6134311523",
     "parent_admission_source": "bb3982a16f725bdafef4a99db157e55794176f64",
     "scope": "Only original NOMACRO RIA constant and analytical temperature compositions; no macropore development",
@@ -4512,8 +4512,8 @@
     "implementation": "Add literal supported temperature selectors to active RIA input/native guards; keep the original temperature equations and fixed DefaultTemperature; carry numerical thermal history only when numerical heat is actually used. Existing native header already binds SWHEA/SWCALT and all immutable RIA inputs.",
     "next_selected_tests": [],
     "broader_execution": "Original40 coherent35-day cohort completed on Windows/Ubuntu O0/O2. No further model period selected by current archive readers.",
-    "new_contexts_admitted": 0,
-    "canonical_admission": false,
+    "new_contexts_admitted": 160,
+    "canonical_admission": true,
     "functional_completeness": "PARTIAL",
     "scientific_equivalence": "NOT_QUALIFIED",
     "global_family_and_gap_counts": "UNKNOWN",
@@ -4552,6 +4552,41 @@
     "new_program_emissions_preserved": 80,
     "existing_native_current_short_contexts": 12,
     "whole_O0_O2_ledger_and_eleven_native_pairs_exact_per_platform": true,
-    "next_step": "Seal actual current source/raw owner and qualify registered PUBLIC and ordinary PUBLICATION plus four genuine committed/pushed negatives; then PR checks and actual canonical merge postimage. Continue original valid-reader inventory afterward; no repeated unchanged model periods."
+    "next_step": "Seal actual current source/raw owner and qualify registered PUBLIC and ordinary PUBLICATION plus four genuine committed/pushed negatives; then PR checks and actual canonical merge postimage. Continue original valid-reader inventory afterward; no repeated unchanged model periods.",
+    "current_owner_source_anchor": "2c1c8dcf09bca3d0143771ee4180c67fbc792df9",
+    "current_registered_publication_status": "FINAL_COMPLETE_CUSTODY_POSTIMAGE_REQUALIFICATION_SELECTED",
+    "actual_negative_baseline": "a675f623c0ce5b1ef2b2bc19b74ecc3ba5416203",
+    "actual_committed_pushed_negative_controls": {
+      "SOURCE": "dbaa7c60ddf7d898d8e1f974bc4171fd127ade60",
+      "RAW": "48b5bfaf048676b4fae2b3322ff635aa594d096e",
+      "INHERITED": "e700d4da5d8d7a92443d1c07e0c062ad0bab9642",
+      "PUBLICATION": "c40df02e8e14cfdc0646ba67a3fa3f40b6a96448"
+    },
+    "actual_publication_only_control_replay_selected": true,
+    "negative_raw": "HYDRAULIC25_CURRENT_NEGATIVE_CUSTODY_RAW_V1.json",
+    "negative_raw_sha256": "aeea8cb1af76b104280644c1e4e9b92898821b8bee1cee00c75b53eee89a9b81",
+    "negative_guard_whole_body_equal_except_literal_source_anchor": true,
+    "preliminary_actual_PUBLIC_and_ordinary_PUBLICATION_pass": "a675f623c0ce5b1ef2b2bc19b74ecc3ba5416203",
+    "preliminary_actual_PUBLIC_seconds": 481.4158338997513,
+    "preliminary_actual_ordinary_PUBLICATION_seconds": 257.32081690011546,
+    "independent_readers_and_next_inventory_raw": "HYDRAULIC25_INDEPENDENT_READERS_AND_NEXT_INVENTORY_RAW_V1.json",
+    "actual_admission_receipt": "HYDRAULIC25_MERGE_RECEIPT_V1.json",
+    "actual_verified_canonical": "b574e1b677ceead5a80ccafb0bf28c3d9b571a4c",
+    "actual_admission_source": "22dc808d77fda62f1377cc8626c50eabb4427571"
+  },
+  "inactive_aquifer26": {
+    "status": "IMPLEMENTED_NOT_QUALIFIED_OR_ADMITTED",
+    "parent_canonical": "b574e1b677ceead5a80ccafb0bf28c3d9b571a4c",
+    "parent_admission_source": "22dc808d77fda62f1377cc8626c50eabb4427571",
+    "scope": "Only original active RIA water with SWSOLU0: allow inactive SWBR1 or omitted SWBR card; keep active CDE aquifer restriction and every physical equation/state owner.",
+    "physical_source_edits": "INACTIVE_AQUIFER26_PHYSICAL_SOURCE_EDITS_V1.json",
+    "original_reader_bindings": "INACTIVE_AQUIFER26_ORIGINAL_READER_STATE_BINDINGS_RAW_V1.json",
+    "source_only_variants_selected": 24,
+    "short_current_native_contexts_per_platform_optimization": 12,
+    "primary_days_per_short_context": 2,
+    "new_full35_periods_selected": false,
+    "scientific_equivalence": "NOT_QUALIFIED",
+    "canonical_admission": false,
+    "RC3_changed": false
   }
 }
