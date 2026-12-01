@@ -68,7 +68,7 @@ def child(opt,n,time_order=8):
             for x,dx,born,S0,u in newpoints(t):
                 tick();amount+=dx*gamma*S0*u
             return old.reference+amount/.95
-        J=0.;B=0.;rates=[]
+        J=0.;B=0.;rates=[];birth_samples=[]
         for node,weight in gauss(time_order):
             t=old.time+dt*(node+1)/2
             h,k=soil.from_theta(theta(t));T=theory(t);z=old.level+speed*(t-old.time)
@@ -78,7 +78,7 @@ def child(opt,n,time_order=8):
                 tick();sact=smax*(max(0.,.405+T-Tb-theta(t))/range_)**alpha
                 flux+=dx*max(gamma*sact/(2*math.sqrt(t-born)),E*(z-h-x))
             for x,dx,born,S0,u in newpoints(t):
-                tick();Tb=theory(born)
+                tick();Tb=theory(born);birth_samples.append((born,Tb))
                 sact=smax*(max(0.,.405+T-Tb-theta(t))/range_)**alpha
                 flux+=dx*max(gamma*sact/(2*u),E*(z-h-x))
             boundary=.001*(.5-h)
@@ -87,6 +87,7 @@ def child(opt,n,time_order=8):
         T=theory(end)
         matrix_change=.95*(theta1-old.theta);macro_change=.05*(z1-old.level)
         rows.append(dict(wall_order=order,time_order=time_order,exchange=J,boundary=B,reference=T,
+            max_actual_birth_reference_difference_from_linear_endpoints=max(abs(Tb-(old.reference+(T-old.reference)*(born-old.time)/dt)) for born,Tb in birth_samples),
             matrix_defect=matrix_change-B-J,macro_defect=macro_change-.05*dt+J,
             external_defect=matrix_change+macro_change-.05*dt-B,
             endpoint_rule_exchange=step['integrated_exchange'],endpoint_rule_boundary=step['integrated_boundary'],
