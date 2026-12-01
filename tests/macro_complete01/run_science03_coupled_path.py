@@ -117,6 +117,27 @@ def run():
     save('warm', model, store.state)
     save('cold', model, cold.state)
     refusals = {}
+    guard = Store(model)
+    proposal = guard.propose(.2)
+    original_hydraulics = model.hydraulic
+    model.hydraulic = replace(original_hydraulics, conductivity=.02)
+    try:
+        guard.commit(proposal)
+    except ValueError as error:
+        refusals['changed_live_physics'] = str(error)
+    else:
+        raise AssertionError('Changed live physics accepted')
+    model.hydraulic = original_hydraulics
+    altered_proposal = replace(proposal, state=replace(proposal.state, time=.3), end=.3)
+    # Even knowledge of the public serialization/digest is not a valid new owner seal.
+    altered_proposal = replace(altered_proposal, seal=hashlib.sha256(encoded(asdict(replace(altered_proposal,seal='')))).hexdigest())
+    try:
+        guard.commit(altered_proposal)
+    except ValueError as error:
+        refusals['resealed_forgery'] = str(error)
+    else:
+        raise AssertionError('Forged path accepted')
+    assert model.native(guard.state) == model.native(model.initial())
     corrupt = bytearray(checkpoint); corrupt[-1] ^= 1
     altered = json.loads(checkpoint[40:]); altered['state']['macro'] += .001
     body = encoded(altered)

@@ -1,6 +1,7 @@
 """Experimental closed common stock/history path; no production provider."""
 from dataclasses import dataclass, asdict, replace
 import hashlib
+import hmac
 import json
 import math
 import secrets
@@ -39,6 +40,7 @@ class Proposal:
     session: str
     sequence: int
     base: str
+    physics: str
     end: float
     state: State
     diagnostics: dict
@@ -274,21 +276,28 @@ class Store:
         self.model, self.state = model, model.initial() if state is None else state
         model.validate(self.state)
         self.session = secrets.token_hex(16)
+        self.key = secrets.token_bytes(32)
         self.sequence, self.retired = 0, set()
 
     def propose(self, end, policy=Policy()):
         candidate, info = self.model.advance(self.state, end, policy)
         self.sequence += 1
-        proposal = Proposal(self.session, self.sequence, digest(asdict(self.state)), end, candidate, info)
-        return replace(proposal, seal=digest(asdict(proposal)))
+        proposal = Proposal(self.session, self.sequence, digest(asdict(self.state)),
+                            digest(self.model.identity()), end, candidate, info)
+        return replace(proposal, seal=hmac.new(self.key, encoded(asdict(proposal)), hashlib.sha256).hexdigest())
 
     def check(self, proposal):
         if proposal.sequence in self.retired:
             raise ValueError('Retired path proposal')
+        if type(proposal.sequence) is not int or not 1 <= proposal.sequence <= self.sequence:
+            raise ValueError('Unknown path proposal')
         if proposal.session != self.session or proposal.base != digest(asdict(self.state)):
             raise ValueError('Foreign or stale path proposal')
-        if proposal.seal != digest(asdict(replace(proposal, seal=''))):
+        expected = hmac.new(self.key, encoded(asdict(replace(proposal, seal=''))), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(proposal.seal, expected):
             raise ValueError('Altered path proposal')
+        if proposal.physics != digest(self.model.identity()):
+            raise ValueError('Changed path physics')
         if proposal.end != proposal.state.time:
             raise ValueError('Wrong path end')
         self.model.validate(proposal.state)
