@@ -1,0 +1,106 @@
+{
+  "status": "SELECTED_FIFTH_PREPARED_HISTORY_WATER_NATIVE_RETRY_QUALIFIED",
+  "source_checkpoint": "17dac2fa669af5f7d38e235435dc2ac7b0a285a2",
+  "native": "S3W00003",
+  "explicit_codec_migration_physical_and_history_exact": true,
+  "foreign_codecs_refused_both_directions": true,
+  "preparation": "Represent all completed sources at the current time using the same fixed material nodes. Twelve binomial moments for age>=8*maximum_elapsed, other points explicit; uniform13thterm remainder. Base enclosure includes both the real finite sum and published clock. Past queries fall back to the full retained nonlinear birth history; new trial sources remain separate. No original anchor, material map or epoch is reset.",
+  "source_preparation": {
+    "origin": 0.5234375,
+    "maximum_time": 0.52734375,
+    "completed_frames": 4,
+    "material_points": 96,
+    "deep_points": 56,
+    "explicit_young_points": 40,
+    "moment_coefficients": 12,
+    "uniform_truncation_error_upper": "1.36134051853654133088936399950942310667383009959025726840554E-20",
+    "initial_clock_enclosure": [
+      "0.00170551131443714972044821671466950120882869820604119270161333",
+      "0.00170551131443714976132497440630686469376087188720703125"
+    ],
+    "queried_rounded_curve_error_upper": "1.4223624505307678771599737392981105316016667E-19",
+    "policy": "One charged visit per completed material point prepares all moments. Every coefficient/young point is charged on a cache miss. Represents only completed sources for t>=origin; never a replacement for past birth maps or new sources."
+  },
+  "source_direct80digit_queries": 97,
+  "source_all_values_enclosed": true,
+  "source_direct80digit_max_rounded_difference": "1.21873418097152600023636318180250381136159136630174573725060E-19",
+  "source_real128_max_difference": 0.0,
+  "O0_O2_water_state_and_diagnostics_exact": true,
+  "fifth_time": 0.52734375,
+  "fifth_head": -10.89978495655426,
+  "fifth_work": 15769,
+  "real_refusal": {
+    "reason": "Reference-history material work limit",
+    "work": 10001,
+    "trace": [
+      {
+        "head": -10.89978761831195,
+        "residual": -1.7498141293944332e-09,
+        "work": 6649
+      }
+    ],
+    "cap": 10000
+  },
+  "refusal_state_exact": true,
+  "direct_smaller_retry_exact": true,
+  "cold_fifth_state_native_and_diagnostics_exact": true,
+  "rejected_token_refused": true,
+  "proposal_cache_cleared": true,
+  "independent_flux": [
+    {
+      "time_order": 8,
+      "wall_order": 4,
+      "exchange": 0.0001847967503271235,
+      "boundary": 4.5251184087867655e-05,
+      "differences_from_owner": [
+        -3.7947076036992655e-19,
+        -4.675621868843738e-19,
+        0.0
+      ],
+      "matrix_defect": -4.58346468418247e-17,
+      "macro_defect": 4.5319650809894085e-17,
+      "max_panel_work": 12611.0
+    },
+    {
+      "time_order": 12,
+      "wall_order": 4,
+      "exchange": 0.0001847967503271241,
+      "boundary": 4.52511840878683e-05,
+      "differences_from_owner": [
+        2.168404344971009e-19,
+        1.7618285302889447e-19,
+        0.0
+      ],
+      "matrix_defect": -4.708147934018303e-17,
+      "macro_defect": 4.591596200476111e-17,
+      "max_panel_work": 18043.0
+    }
+  ],
+  "max_independent_difference": 4.675621868843738e-19,
+  "time8_to12_exchange_difference": 5.963111948670274e-19,
+  "max_reference_panel_work": 18043.0,
+  "sixth_probe": {
+    "time": 0.53125,
+    "head": -10.534351856281388,
+    "work": 17036,
+    "O0_O2_exact": true,
+    "scope": "Short own-forward numerical probe only; not independently flux/native-retry qualified like the fifth step."
+  },
+  "retention_contract": "SCIENCE03_PREPARED_RETENTION_CONTRACT.json",
+  "max_route_seconds": 12.35329920006916,
+  "work_cap": 20000,
+  "route_cap": 20,
+  "limitations": [
+    "Same selected static/growing DRY process geometry only, not original Andelst/day66 geometry.",
+    "Source preparation bounds the represented finite material sum, not its continuum quadrature error or arbitrary history cost.",
+    "Reference panels are separate bounded assessor routes; no combined-budget water proposal claim.",
+    "No formal all-quadrature/IEEE proof, cross-retention/phase or time/grid/options/full-field/canonical admission."
+  ],
+  "next": "Qualify the algebraically equivalent factored deficit square in an isolated original-provider copy, O0/O2, keeping the pristine native bytes as negative control. Check fitted theta/C seams, constitutive inverse and untouched branches before deriving the piecewise full-flux/cut proof. Do not widen residual/mass/native tolerances or reuse phase proofs from another source law.",
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}

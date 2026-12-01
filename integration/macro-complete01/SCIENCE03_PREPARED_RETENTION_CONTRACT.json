@@ -1,0 +1,29 @@
+{
+  "status": "NEXT_NATIVE_RETENTION_SEAM_CLOSED_PENDING_STABLE_EQUIVALENT_FIT",
+  "original_source_sha256": "a27252d216da65ce20ed3a173ade5404a0f31241ac87349edadb3b3ff9d63390",
+  "manual_text_sha256": "f286d536a5bedb6cf90bcd8d47802aa5710ce960f43a92106b9caf4ca36e6849",
+  "manual": "Report2780 section2.2.2 explicitly requires continuity of retention and differential moisture capacity near saturation. It describes a cubic spline; actual selected4.3.1source instead uses a rational extension, so the exact source form is recorded rather than silently calling it a cubic.",
+  "actual": "DRY normalized MvG below1.05*h_entry; rational theta=theta_s+ab*h/(1+a*h) above that seam for h<0; K retains modified MvG until h_entry then caps atKsat. These are constitutive seams, not the physical saturated-contact epoch at h=0.",
+  "intended_fit": "At h0=1.05*h_entry, d=theta_DRY(h0)-theta_s and C=theta_DRY_prime(h0): a=(d-C*h0)/(C*h0^2), ab=d^2/(C*h0^2). This preserves theta and C algebraically. Rational inverse h=(theta-theta_s)/(ab-a*(theta-theta_s)); known branch endpoints need a clamp to avoid crossing on rounding.",
+  "demonstrated_numerical_defect": "Original b numerator expands the squared deficit as t105^2-2*t105*theta_s+theta_s^2. Loss of significant digits perturbs ab; the actualO0/O2 native curve has a small downward jump, so exact global monotonicity/continuity cannot simply be inherited across this seam.",
+  "native_one_sided_theta_jump": -5.256906021600116e-14,
+  "frozen_coefficient_theta_jump": [
+    "-5.25565452916677983910466483645918592251304029360000000000001E-14",
+    "-5.25565452916677983910466483645918592251304029119999999999999E-14"
+  ],
+  "stable_equivalent_a": [
+    "0.0906856963138104152615043832038001522429273997503218157467398",
+    "0.0906856963138104152615043832038001522429273997503218157470879"
+  ],
+  "stable_equivalent_ab": [
+    "0.00000151140656712244278939643482215191289214699609497461876067557",
+    "0.00000151140656712244278939643482215191289214699609497461876087634"
+  ],
+  "next_selected_state_time": 0.53125,
+  "next_selected_state_head": -10.534351856281388,
+  "selected_following_end": 0.53515625,
+  "closed_gate": "Structural proof reaches native retention seam",
+  "gate_state_unchanged": true,
+  "scope": "No claim that this tiny constitutive fitting defect causes the original day66 failure. No production/source-provider change or cross-seam water admission.",
+  "next": "Qualify the algebraically equivalent factored deficit square in an isolated original-provider copy, O0/O2, keeping the pristine native bytes as negative control. Check fitted theta/C seams, constitutive inverse and untouched branches before deriving the piecewise full-flux/cut proof. Do not widen residual/mass/native tolerances or reuse phase proofs from another source law."
+}
