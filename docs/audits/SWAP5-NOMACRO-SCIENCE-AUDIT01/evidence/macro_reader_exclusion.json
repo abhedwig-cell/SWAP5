@@ -1,0 +1,14 @@
+{
+  "pin": "306589fea3353cde0fe61d04d018d3bf93cef759",
+  "original_archive_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+  "sole_original_direct_call": [
+    {
+      "source": "SWAP/readswap.f90",
+      "line": 730,
+      "statement": "if (swmacro == 1) call read_macropore()"
+    }
+  ],
+  "excluded_direct_reader_CALL_sites": 42,
+  "lexical_pattern": "CALL RD... only; excludes function-form presence inquiries from the count",
+  "claim_scope": "Ordinary original model entry with SWMACRO0; not arbitrary external module calls or a complete valid-domain reachability analysis"
+}

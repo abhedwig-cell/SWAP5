@@ -1,4 +1,4 @@
-import argparse,hashlib,json,math,subprocess,time
+import argparse,hashlib,json,math,re,subprocess,time
 from decimal import Decimal as D,getcontext
 from pathlib import Path
 getcontext().prec=60
@@ -42,6 +42,7 @@ def gaussian(a,b,c,r):
 def main():
  ap=argparse.ArgumentParser()
  for n in ['provider','work','evidence']:ap.add_argument('--'+n,type=Path,required=True)
+ ap.add_argument('--attempt',default='v2')
  args=ap.parse_args();ev=args.evidence.resolve();ev.mkdir(parents=True,exist_ok=True);data=dict(events=[],results=[])
  raw=(args.provider/'build/swap-selected/tridag.f90').read_bytes();data['original_tridag_sha256']=hashlib.sha256(raw).hexdigest()
  cases=[]
@@ -53,14 +54,21 @@ def main():
  cases.extend([('invertible-zero-first-pivot',[0.,1.],[0.,1.],[1.,0.],[1.,2.]),('singular-zero-system',[0.,0.],[0.,0.],[0.,0.],[0.,0.])])
  def save():(ev/'RESULT.json').write_text(json.dumps(data,indent=2,default=str)+'\n')
  for opt in ['O0','O2']:
-  wd=args.work.resolve()/opt;wd.mkdir(parents=True);(wd/'tridag.f90').write_bytes(raw);(wd/'driver.f90').write_text(DRIVER)
-  cmd=['gfortran','-'+opt,'-ffunction-sections','-fdata-sections','-ffree-line-length-none','-I'+str((args.provider/'build/swap-obj').resolve()),'tridag.f90','driver.f90','-Wl,--gc-sections','-o','matrix.exe']
+  wd=args.work.resolve()/args.attempt/opt;wd.mkdir(parents=True);(wd/'tridag.f90').write_bytes(raw);(wd/'driver.f90').write_text(DRIVER)
+  original=args.provider/'build/swap-selected';obj=(args.provider/'build/swap-obj').resolve();tt=(args.provider/'build/ttutil-obj/libttutil.a').resolve()
+  (wd/'swap_base.f90').write_bytes((original/'swap_base.f90').read_bytes())
+  frag=re.search(rb'(?mi)^    subroutine swap_error \([^\r\n]*\r?\n.*?^    end[ \t]*\r?\n',(original/'swapoutput.f90').read_bytes(),re.S);assert frag
+  (wd/'swap_error.f90').write_bytes(frag[0])
+  cmd=['gfortran','-'+opt,'-ffunction-sections','-fdata-sections','-ffree-line-length-none','-I'+str(obj),'swap_base.f90','tridag.f90','swap_error.f90','driver.f90',str(obj/'variables.o'),str(obj/'description.o'),str(tt),'-Wl,--gc-sections','-o','matrix.exe']
   start=time.monotonic();cproc=subprocess.run(cmd,cwd=wd,capture_output=True,timeout=60)
   (ev/(opt+'-compile.stdout')).write_bytes(cproc.stdout);(ev/(opt+'-compile.stderr')).write_bytes(cproc.stderr);data['events'].append(dict(command=cmd,returncode=cproc.returncode,seconds=time.monotonic()-start));save();cproc.check_returncode()
+  data.setdefault('compiled_executable_sha256',{})[opt]=hashlib.sha256((wd/'matrix.exe').read_bytes()).hexdigest()
   for name,aa,bb,cc,rr in cases:
    rows=[[format(v,'.17e') for v in x] for x in zip(aa,bb,cc,rr)];inp=str(len(bb))+'\n'+'\n'.join(' '.join(x) for x in rows)+'\n';(ev/(opt+'-'+name+'.input')).write_text(inp)
    p=subprocess.run([str(wd/'matrix.exe')],input=inp.encode(),capture_output=True,timeout=10);(ev/(opt+'-'+name+'.stdout')).write_bytes(p.stdout);p.check_returncode();values=p.stdout.decode().split();status=int(values[0])
-   a,b,c,r=map(list,zip(*[[D(v) for v in row] for row in rows]));oracle=gaussian(a,b,c,r);record=dict(opt=opt,case=name,original_status=status,independent_matrix_nonsingular=oracle is not None)
+   # The Fortran input is binary64 after decimal READ. Reconstruct those exact
+   # binary values; a high-condition matrix amplifies decimal-text roundoff.
+   a,b,c,r=map(list,zip(*[[D.from_float(float(v)) for v in row] for row in rows]));oracle=gaussian(a,b,c,r);record=dict(opt=opt,case=name,original_status=status,independent_matrix_nonsingular=oracle is not None,oracle_input='EXACT_BINARY64_VALUES_RECONSTRUCTED_FROM_ROUNDTRIP_DECIMAL_INPUT')
    if status==0:
     actual=list(map(D,values[1:]));assert len(actual)==len(bb) and oracle is not None
     error=max(abs(x-y) for x,y in zip(actual,oracle))/max(D(1),*map(abs,oracle));back=[]

@@ -1,0 +1,23 @@
+{
+  "events": [
+    {
+      "command": [
+        "gfortran",
+        "-O0",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-ffree-line-length-none",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "tridag.f90",
+        "driver.f90",
+        "-Wl,--gc-sections",
+        "-o",
+        "matrix.exe"
+      ],
+      "returncode": 1,
+      "seconds": 1.6034526997245848
+    }
+  ],
+  "results": [],
+  "original_tridag_sha256": "6aa6bb863ec296f47afda35a9871b16105087d0eed485e37f13f5f5cdad96651"
+}

@@ -167,3 +167,24 @@ different historical typed route, not a newly demonstrated RC3 hybrid defect.
 Its primitive water and chemical inventories are recomputed from dz/theta and
 dissolved/sorbed fields. Full physical energy, broad AGE dryout semantics and
 all original-process reference oracles remain unqualified; see the reference matrix.
+
+## Separate real original linear solver benchmark
+
+MATRIX_SOLVER_PROTOCOL.md was persisted before execution. The literal original
+TRIDAG is compiled under O0/O2; a separate60-digit dense partial-pivoting solve
+uses the exact binary64 input values recovered from roundtrip decimal inputs.
+Six layered systems per optimization use N34/113/195 and storage1/1e-10.
+All12 solved cases have componentwise normalized backward error below1.51e-16.
+The low-storage N113/N195 cases fail the predeclared1e-10 normalized forward
+screen in both optimizations:5.16e-10 and4.21e-10. No bound is revised. Good
+backward accuracy does not ensure the chosen forward bound in sensitive systems.
+These are manufactured algebraic systems, not captured physical Jacobians; no
+general physical failure is inferred. An invertible zero-first-pivot system and
+an exactly singular system both return1000 in the isolated TRIDAG caller.
+Original HeadCalc:217..224 has a separate alternative_solver fallback, which
+this isolated benchmark does not exercise. Do not call the first isolated refusal
+a demonstrated complete HeadCalc refusal. Exact fallback-domain behavior remains
+NOT_TESTED. The initial link failure and earlier decimal-input oracle assessment
+are retained; the final binary64-bound analysis is matrix-audit-v3/RESULT.json.
+These later small matrix raw inputs/outputs are retained directly in Git beside
+the main sealed model capsule, rather than rewriting that67MB immutable archive.

@@ -38,3 +38,17 @@ routine eligible cleanup recovered no space. Seven absent registered legacy
 worktrees were reported blocked, not deleted or bypassed. Audit intermediates
 stay outside OneDrive; scientific evidence is retained in Git or a hash-bound
 central archive before disposal. No other task's lease is released.
+
+Original functional-domain supplement: the independently scoped reader catalog
+excludes42 direct CALL-RD sites in read_macropore on the normal SWMACRO0 model
+entry path. The sole original direct call is readswap.f90:730 under SWMACRO1.
+Function-form presence inquiries are a different lexical inventory, explaining
+why this count must not be equated to an older44-site catalog. The remaining
+sites retain UNKNOWN validity/reachability, not an asserted935-feature domain.
+Evidence: evidence/original_reader_sites_scoped.csv and macro_reader_exclusion.json.
+The original tillage module independently shows30 saved private variables and
+prohibits SWHYST>0, SWSOLU>0, SWCROPSNM1, SWMACRO1, examined Ksat and vertical
+rediscretization combinations at tillage.f90:85..118. Capturing some fields
+does not qualify an active physical management period. Historical issues1386
+and1458 are archived as contextual mandates; their macro entry work is excluded
+from this nonmacro audit and was not executed or interrupted.

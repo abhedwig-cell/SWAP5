@@ -1,0 +1,37 @@
+[
+  {
+    "label": "audit-integrity",
+    "command": [
+      "python",
+      "-B",
+      "docs/audits/SWAP5-NOMACRO-SCIENCE-AUDIT01/validate_audit.py"
+    ],
+    "returncode": 0,
+    "seconds": 1.7982924999669194
+  },
+  {
+    "label": "docs-source",
+    "command": [
+      "python",
+      "-B",
+      "tools/docs/check_docs.py"
+    ],
+    "returncode": 0,
+    "seconds": 1.253361999988556
+  },
+  {
+    "label": "mkdocs-strict",
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "mkdocs",
+      "build",
+      "--strict",
+      "--site-dir",
+      "../audit-O2/final-docs-site"
+    ],
+    "returncode": 0,
+    "seconds": 39.05978089990094
+  }
+]

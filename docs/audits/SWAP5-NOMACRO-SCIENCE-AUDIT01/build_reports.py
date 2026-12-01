@@ -173,6 +173,28 @@ Its primitive water and chemical inventories are recomputed from dz/theta and
 dissolved/sorbed fields. Full physical energy, broad AGE dryout semantics and
 all original-process reference oracles remain unqualified; see the reference matrix.
 '''
+ numerical+='''
+## Separate real original linear solver benchmark
+
+MATRIX_SOLVER_PROTOCOL.md was persisted before execution. The literal original
+TRIDAG is compiled under O0/O2; a separate60-digit dense partial-pivoting solve
+uses the exact binary64 input values recovered from roundtrip decimal inputs.
+Six layered systems per optimization use N34/113/195 and storage1/1e-10.
+All12 solved cases have componentwise normalized backward error below1.51e-16.
+The low-storage N113/N195 cases fail the predeclared1e-10 normalized forward
+screen in both optimizations:5.16e-10 and4.21e-10. No bound is revised. Good
+backward accuracy does not ensure the chosen forward bound in sensitive systems.
+These are manufactured algebraic systems, not captured physical Jacobians; no
+general physical failure is inferred. An invertible zero-first-pivot system and
+an exactly singular system both return1000 in the isolated TRIDAG caller.
+Original HeadCalc:217..224 has a separate alternative_solver fallback, which
+this isolated benchmark does not exercise. Do not call the first isolated refusal
+a demonstrated complete HeadCalc refusal. Exact fallback-domain behavior remains
+NOT_TESTED. The initial link failure and earlier decimal-input oracle assessment
+are retained; the final binary64-bound analysis is matrix-audit-v3/RESULT.json.
+These later small matrix raw inputs/outputs are retained directly in Git beside
+the main sealed model capsule, rather than rewriting that67MB immutable archive.
+'''
  write('NUMERICAL_VERIFICATION_PLAN_AND_RESULTS.md',numerical)
  reference='''# Scientific reference and defect matrix
 
@@ -195,6 +217,7 @@ routes keep distinct identities.
 | Pond/head switch and top tangent | Original boundtop/pondrunoff regime laws and deadbands | Linear elimination tangent c*(1+dt/r)/(1+dt*c+dt/r) in the applicable runoff branch; discontinuous switches need one-sided limits | Source equation reviewed; direct real Darcy residuals cover selected actual top regimes | Bounded residual PASS; independent complete top-law reference INCONCLUSIVE |
 | Day time proposal/event closure | Original adaptive dt seed and original event inequalities | End-time coverage and conservation must use the same physical interval; changing dt is numerical policy, not physical equivalence | Three prospective time ladders and actual rain/irrigation discontinuities | Two bounded screen PASS; Grass tiny GWL noncontracting; general event equivalence INCONCLUSIVE |
 | Vertical grid and root/drain projection | Original finite-volume geometry and crop/root distribution | Same continuum/material/forcing and declared initial field; stable refinement required | Three executed spatial ladders | Grass/Hupsel fail contraction screens; Salt mapped bounded PASS; no global convergence certification |
+| Linear matrix solve | Original TRIDAG plus separate HeadCalc alternative_solver fallback | Independent dense pivoted Gaussian solve on the same exact binary64 coefficients | O0/O2 layered manufactured systems | Backward errors small; four low-storage forward-screen failures retained; fallback not exercised |
 | Fixed/subsurface chemical source | Original ignored/current-concentration and nodal-source semantics depend on route | Extensive applied mass must enter the matching control-volume inventory exactly once | New complete daily salt inventories, original printed comparison; no new isolated source-stage oracle | PASS selected inventory consistency; arbitrary source interactions INCONCLUSIVE |
 | AGE source/current irrigation/dry pond | Original unit/source capture and retained moment may differ from actual gift/water state | d(first moment)/dt includes water-age production, source moments and exported moments; dry retained moment requires an explicit physical contract | Independent dimensional/source review; genuine dry-domain physical oracle unavailable | INCONCLUSIVE; no waiver or invented retained-moment evaporation rule |
 | Aquifer chemical store/bottom source | Original SWBR active chemistry differs from inactive water-only card | Separate reservoir inventory and correct flux sign/reference concentrations | Daily named ledgers do not independently cover all aquifer combinations | NOT_TESTED complete aquifer reference |
@@ -327,6 +350,7 @@ criteria or automatically revoke an unrelated bounded release qualification.
 | M07 Major product scope | Broad generic-input, native-state and compiler/platform coverage is not established by named routes. Actual guarded generated-source architecture has substantial composition/schema diversity. | Keep named technical readiness distinct from general public successor claims. Document externally testable physical domains and explicit compatible native schemas. |
 | m01 Minor authority | Latest actual Git merge and older status/pending fields differ; the pinned latest merge has no self-receipt in-tree. | Reconcile status with actual Git/CI custody. Do not relabel graph equality as executed actual-merge qualification. |
 | m02 Minor method | Initial audit native-file comparison used different snapshot days; initial RIA central stencils cross air entry; early observer analysis/input-format attempts fail. Every original result is retained. | Use actual same-day terminal ZIPs, one-sided kink interpretation and exact public prepared input requests. No failed/censored run becomes a model PASS. |
+| m03 Minor numerical scope | Isolated original TRIDAG low-storage N113/N195 forward-error screens fail at5.16e-10/4.21e-10 under both O0/O2 while backward errors stay below1.51e-16. | Preserve conditioning sensitivity and distinguish it from a production defect. The isolated pivot-required refusal does not exercise HeadCalc's alternative_solver fallback; physical Jacobian reachability and fallback remain unqualified. |
 
 Ranked follow-up: first prevent universal claims unsupported by the denominator;
 then resolve material spatial ET/recharge sensitivity and full energy/reference
@@ -375,12 +399,13 @@ are recorded in CLAIM_EVIDENCE_MATRIX.csv.
  ('A02','Complete original valid nonmacro denominator','INCONCLUSIVE','ORIGINAL_FUNCTIONAL_DENOMINATOR.csv; original_reader_sites.csv','Original reader/dispatch/state reconstruction','30 risk rows are not all valid configurations; dataflow and external inputs unresolved'),
  ('B01','Fresh named fixed RC3 full execution','PASS','fresh-rc3/execution.json; fresh_rc3_independent_results.json','Actual clean public preparation/build/full3','One fresh local x86-64/GNU16.2 environment; not canonical full release'),
  ('B02','Daily observed water/solute inventories','PASS','inventory_results.json; daily_independent_balances.csv','Decimal algebra on13188 archived plus fresh raw records','Ledger consistency is not every local physical flux independently measured'),
- ('B03','Selected local discrete Richards residual','PASS','richards-observer-v6/RESULT.json; RAW_AUDIT_OUTPUTS.zip','481 successful solver snapshots;48133 active matrix equations','Selected6days/config; Grass saturated tail and all historical domains unqualified'),
+ ('B03','Selected local discrete Richards residual','PASS','richards-observer-v6/RESULT.json; RAW_AUDIT_OUTPUTS.zip','473 successful solver snapshots;48133 active matrix equations','Selected6days/config; Grass saturated tail and all historical domains unqualified'),
  ('B04','Observed original water-trial rollback','PASS','richards-observer-v6/RESULT.json','2Grass+3Hupsel actual rejected h/theta/pond/gwl snapshots exact','Salt no rejected trial; not all coupled hidden state'),
  ('B05','Named own cold restart','PASS','restart_results.json; fresh_rc3_independent_results.json','18actual terminal native pairs and all archived/fresh physical suffixes','Instance-local revision reset; fresh terminal not requested; foreign portability not tested'),
  ('B06','External proposal lifecycle and isolation','PASS','independent-transactions/RESULT.json','Real independent API caller for3RC3 projects','Not full internal rejected-trial proof'),
  ('B07','Universal temporal consistency/convergence','FAIL','refinement_norms.json','3preregistered ladders executed; Grass tiny GWL contraction screen fails','Adaptive caps not asymptotic timestep sequence; other material Grass time metrics pass'),
  ('B08','Universal spatial convergence','FAIL','refinement_norms.json; forcing_discontinuities.csv','Grass material ET/bottom and Hupsel noncontraction','Finite3grid screens do not prove infinite-grid divergence; Salt mapped bounded screens pass'),
+ ('B09','Isolated TRIDAG manufactured-system forward screen','FAIL','matrix-audit-v3/RESULT.json','12layered O0/O2 solves independently compared to dense60digit pivoted Gaussian oracle','4low-storage forward failures; all backward errors small; not actual physical Jacobians or alternative_solver fallback'),
  ('C01','Active RIA corrected smooth derivative','PASS','ria-boundaries-v2/RESULT.json','Real source O0/O2 FD plus independent Decimal algebra','Exact branch kink not smooth; not arbitrary integrated thermal/vapor qualification'),
  ('C02','Original RIA positive-head physical consistency','FAIL','ria-boundaries-v2/RESULT.json','12original physical vapor counterexamples/opt','Current signed context corrects sampled inconsistency; legacy failure not current blanket defect'),
  ('C03','Whole physical energy','NOT_TESTED','heat_accounting.f90 source; reference matrix','Source identifies missing donors','No full available physical oracle; not invented as zero'),

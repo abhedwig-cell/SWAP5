@@ -31,7 +31,12 @@ def main():
  followup=ev/'salt-grid-followup-v2/execution.json'
  if followup.exists():execution['results']+=json.loads(followup.read_text())['results']
  for r in execution['results']:
-  label=r['label'];full=Path(r['full']);rr=rows(full/'daily.jsonl');config.append(dict(label=label,project=r['project'],dtmax=r['dtmax'],grid_factor=r['grid_factor'],execution_status=r['status'],**stats(rr),complete=len(rr)==400))
+  label=r['label'];basename=Path(r['full']).name
+  # Resolve retained relative experiment layout under the supplied archive
+  # extraction, never borrow an old absolute producer path from metadata.
+  candidates=[p for p in work.glob('*/'+basename) if p.is_dir()];assert len(candidates)<=1
+  full=candidates[0] if candidates else work/'UNAVAILABLE_NOT_EXECUTED'/basename
+  rr=rows(full/'daily.jsonl');config.append(dict(label=label,project=r['project'],dtmax=r['dtmax'],grid_factor=r['grid_factor'],execution_status=r['status'],**stats(rr),complete=len(rr)==400))
   if not rr:continue
   cum={k:D(0) for k in ['ET','drainage','bottom','solute_drainage','solute_bottom']};seq=[]
   initial=sum(map(D,rr[0]['stock_start_cm']));initial_s=D(rr[0].get('solute_start_mg_cm2',0));last_rain=D(0);last_irrig=D(0)

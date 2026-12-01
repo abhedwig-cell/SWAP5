@@ -1,0 +1,191 @@
+{
+  "events": [
+    {
+      "command": [
+        "gfortran",
+        "-O0",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-ffree-line-length-none",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "swap_base.f90",
+        "tridag.f90",
+        "swap_error.f90",
+        "driver.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj\\variables.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj\\description.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj\\libttutil.a",
+        "-Wl,--gc-sections",
+        "-o",
+        "matrix.exe"
+      ],
+      "returncode": 0,
+      "seconds": 0.7646094998344779
+    },
+    {
+      "command": [
+        "gfortran",
+        "-O2",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-ffree-line-length-none",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj",
+        "swap_base.f90",
+        "tridag.f90",
+        "swap_error.f90",
+        "driver.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj\\variables.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\swap-obj\\description.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\audit-O2\\canonical-v2\\refine-provider\\build\\ttutil-obj\\libttutil.a",
+        "-Wl,--gc-sections",
+        "-o",
+        "matrix.exe"
+      ],
+      "returncode": 0,
+      "seconds": 0.9251099997200072
+    }
+  ],
+  "results": [
+    {
+      "opt": "O0",
+      "case": "layered-N34-storage1.0",
+      "original_status": 0,
+      "independent_matrix_nonsingular": true,
+      "normalized_forward_error": "4.499852773040375149138978441649355460410615381E-15",
+      "componentwise_backward_error": "7.27376997503094465875220529072573639169320204014191590033192E-17",
+      "predeclared_screens_pass": true
+    },
+    {
+      "opt": "O0",
+      "case": "layered-N34-storage1e-10",
+      "original_status": 0,
+      "independent_matrix_nonsingular": true,
+      "normalized_forward_error": "8.1283736838303607022723526714963163622317273210204E-11",
+      "componentwise_backward_error": "8.30085290832023498932116296672897661093512979889708784619659E-17",
+      "predeclared_screens_pass": true
+    },
+    {
+      "opt": "O0",
+      "case": "layered-N113-storage1.0",
+      "original_status": 0,
+      "independent_matrix_nonsingular": true,
+      "normalized_forward_error": "3.144775082832886918677993791319396382639332102E-15",
+      "componentwise_backward_error": "1.49346934010946057863640400114965324592504322704335833894582E-16",
+      "predeclared_screens_pass": true
+    },
+    {
+      "opt": "O0",
+      "case": "layered-N113-storage1e-10",
+      "original_status": 0,
+      "independent_matrix_nonsingular": true,
+      "normalized_forward_error": "6.74818965016652484696617578316047325699914981530479111152643E-10",
+      "componentwise_backward_error": "1.24729241712538699707897076587789649203381024593504225772980E-16",
+      "predeclared_screens_pass": false
+    },
+    {
+      "opt": "O0",
+      "case": "layered-N195-storage1.0",
+      "original_status": 0,
+      "independent_matrix_nonsingular": true,
+      "normalized_forward_error": "2.990608183529193295874232439899157014672264953E-15",
+      "componentwise_backward_error": "1.34350403866168566593891805436053654431131429996291889595193E-16",
+      "predeclared_screens_pass": true
+    },
+    {
+      "opt": "O0",
+      "case": "layered-N195-storage1e-10",
+      "original_status": 0,
+      "independent_matrix_nonsingular": true,
+      "normalized_forward_error": "7.90436572993979045032329829886093078757659482914232955779473E-10",
+      "componentwise_backward_error": "1.10808286094060385802099661086372772366105158562255361984594E-16",
+      "predeclared_screens_pass": false
+    },
+    {
+      "opt": "O0",
+      "case": "invertible-zero-first-pivot",
+      "original_status": 1000,
+      "independent_matrix_nonsingular": true,
+      "disposition": "REFUSED_NONSINGULAR_NEEDS_PIVOT"
+    },
+    {
+      "opt": "O0",
+      "case": "singular-zero-system",
+      "original_status": 1000,
+      "independent_matrix_nonsingular": false,
+      "disposition": "SINGULAR_REFUSED"
+    },
+    {
+      "opt": "O2",
+      "case": "layered-N34-storage1.0",
+      "original_status": 0,
+      "independent_matrix_nonsingular": true,
+      "normalized_forward_error": "4.499852773040375149138978441649355460410615381E-15",
+      "componentwise_backward_error": "7.27376997503094465875220529072573639169320204014191590033192E-17",
+      "predeclared_screens_pass": true
+    },
+    {
+      "opt": "O2",
+      "case": "layered-N34-storage1e-10",
+      "original_status": 0,
+      "independent_matrix_nonsingular": true,
+      "normalized_forward_error": "8.1283736838303607022723526714963163622317273210204E-11",
+      "componentwise_backward_error": "8.30085290832023498932116296672897661093512979889708784619659E-17",
+      "predeclared_screens_pass": true
+    },
+    {
+      "opt": "O2",
+      "case": "layered-N113-storage1.0",
+      "original_status": 0,
+      "independent_matrix_nonsingular": true,
+      "normalized_forward_error": "3.144775082832886918677993791319396382639332102E-15",
+      "componentwise_backward_error": "1.49346934010946057863640400114965324592504322704335833894582E-16",
+      "predeclared_screens_pass": true
+    },
+    {
+      "opt": "O2",
+      "case": "layered-N113-storage1e-10",
+      "original_status": 0,
+      "independent_matrix_nonsingular": true,
+      "normalized_forward_error": "6.74818965016652484696617578316047325699914981530479111152643E-10",
+      "componentwise_backward_error": "1.24729241712538699707897076587789649203381024593504225772980E-16",
+      "predeclared_screens_pass": false
+    },
+    {
+      "opt": "O2",
+      "case": "layered-N195-storage1.0",
+      "original_status": 0,
+      "independent_matrix_nonsingular": true,
+      "normalized_forward_error": "2.990608183529193295874232439899157014672264953E-15",
+      "componentwise_backward_error": "1.34350403866168566593891805436053654431131429996291889595193E-16",
+      "predeclared_screens_pass": true
+    },
+    {
+      "opt": "O2",
+      "case": "layered-N195-storage1e-10",
+      "original_status": 0,
+      "independent_matrix_nonsingular": true,
+      "normalized_forward_error": "7.90436572993979045032329829886093078757659482914232955779473E-10",
+      "componentwise_backward_error": "1.10808286094060385802099661086372772366105158562255361984594E-16",
+      "predeclared_screens_pass": false
+    },
+    {
+      "opt": "O2",
+      "case": "invertible-zero-first-pivot",
+      "original_status": 1000,
+      "independent_matrix_nonsingular": true,
+      "disposition": "REFUSED_NONSINGULAR_NEEDS_PIVOT"
+    },
+    {
+      "opt": "O2",
+      "case": "singular-zero-system",
+      "original_status": 1000,
+      "independent_matrix_nonsingular": false,
+      "disposition": "SINGULAR_REFUSED"
+    }
+  ],
+  "original_tridag_sha256": "6aa6bb863ec296f47afda35a9871b16105087d0eed485e37f13f5f5cdad96651",
+  "compiled_executable_sha256": {
+    "O0": "fc7d5c2a4e47c3214d9cf18a58ec0023885d4512d4b439a09c196144f8c596a5",
+    "O2": "d0b1fe87c325f1569e89bcdf5a4fccba2f75c6bc08bc9ba5b02626f79b62f513"
+  }
+}
