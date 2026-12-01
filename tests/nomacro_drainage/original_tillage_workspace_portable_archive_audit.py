@@ -29,8 +29,19 @@ def audit(revision):
    for path in CRITICAL:assert git(SOURCE,path)==git(revision,path),'Changed actual portable qualified source: '+path
    assert q['actual_generator_sha256']==SHA(git(SOURCE,CRITICAL[0])) and q['actual_controller_sha256']==SHA(git(SOURCE,CRITICAL[-1]))
    assert q['actual_compiler_sha256']=='3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e'
-   with tarfile.open(fileobj=io.BytesIO(store.get('controller-source.tar'))) as tar:
-    for path in CRITICAL:assert tar.extractfile(path).read()==git(SOURCE,path)
+   capsule_raw=store.get('controller-source.tar');custody=json.loads(store.get('controller-source.json'))
+   assert custody['producer_head']==SOURCE and SHA(capsule_raw)==custody['sha256'] and len(capsule_raw)==custody['bytes']
+   declared=['tests/nomacro_drainage','tests/nomacro_scheduled_subsurface','tests/nomacro_mixtures','.github/workflows/nomacro-extended-implicit.yml']
+   entries={}
+   for row in subprocess.check_output(['git','ls-tree','-r','-z',SOURCE,'--',*declared],cwd=R).split(b'\0'):
+    if row:
+     fields,path=row.split(b'\t',1);mode,kind,blob=fields.decode().split();assert kind=='blob' and mode!='120000';entries[path.decode()]=blob
+   with tarfile.open(fileobj=io.BytesIO(capsule_raw)) as tar:
+    assert len(tar.getnames())==len(set(tar.getnames()))==len(custody['members']) and set(tar.getnames())==set(custody['members'])==set(entries)
+    for path,item in custody['members'].items():
+     raw=tar.extractfile(path).read();assert len(raw)==item['bytes'] and SHA(raw)==item['sha256']
+     assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==item['git_blob']==entries[path]
+    assert tar.extractfile(CRITICAL[-1]).read()==git(SOURCE,CRITICAL[-1])
    workflow='.github/workflows/nomacro-tillage-workspace34-component.yml';assert store.get('actual-workflow.yml')==git(SOURCE,workflow)
    selection=json.loads(store.get('actual-selection.json'));assert selection['status']=='SELECTED_NOT_QUALIFIED' and selection['group']=='tillage_workspace34_component'
    assert selection['candidate']=='928e5c34cf63afc90264e1f5e4ab8b85b630f159'
