@@ -43,11 +43,24 @@ def selection(project):
     if not 0<=requested<=366 or reset not in (0,1) or dates not in (0,1):raise ValueError('Invalid original hysteresis output schedule')
     if perstep and reset:raise ValueError('Original hysteresis per-step cumulative reset needs separate qualification')
     if nprint!=1 or monthly or dates or requested!=1 or perstep:raise ValueError('Original thermal output requires dense daily cadence')
-    for key,value in dict(SWMACRO=0,SWSNOW=1,SWHEA=1,SWCALT=2,SWBR=0,SWMETDETAIL=0,SWSOPHY=0).items():
+    from ria12_active_state import selected as active_ria_selected
+    active_ria=active_ria_selected(project)
+    method=1 if active_ria is not None and active_ria['heat_method']==1 else 2
+    for key,value in dict(SWMACRO=0,SWSNOW=1,SWHEA=1,SWCALT=method,SWBR=0,SWMETDETAIL=0,SWSOPHY=0).items():
         if one(key)!=value:raise ValueError('Original hysteresis output currently excludes '+key)
     precision=one('NUM_DECIMALS',5) if fmt else None
     if precision is not None and not 5<=precision<=12:raise ValueError('Invalid original hysteresis output precision')
-    return dict(thermal_output=True,swsnow=1,swhea=1,swcalt=2,swfrost=frost,swdra=drain,kind='cde' if project.solute else 'water',swhyst=mode,swcsv=fmt,nprintday=nprint,swmonth=monthly,swodat=dates,swres=reset,requested_period=requested,period=1 if nprint>1 or perstep else requested,flprintdt=perstep,groups=one('INLIST_CSV',quoted=True) if fmt else None,num_decimals=precision)
+    return dict(thermal_output=True,swsnow=1,swhea=1,swcalt=method,swfrost=frost,swdra=drain,kind='cde' if project.solute else 'water',swhyst=mode,swcsv=fmt,nprintday=nprint,swmonth=monthly,swodat=dates,swres=reset,requested_period=requested,period=1 if nprint>1 or perstep else requested,flprintdt=perstep,groups=one('INLIST_CSV',quoted=True) if fmt else None,num_decimals=precision)
+
+
+def domain_source(project):
+    raw=Path(__file__).with_name(DOMAIN+'.f90').read_bytes()
+    from ria12_active_state import selected as active_ria_selected
+    active=active_ria_selected(project)
+    if active is not None and active['heat_method']==1 and active['snow']:
+        if raw.count(b'swcalt/=2')!=1:raise ValueError('Changed original thermal output method guard')
+        raw=raw.replace(b'swcalt/=2',b'swcalt/=1',1)
+    return raw
 
 
 def magic(project):
@@ -75,7 +88,7 @@ def metadata(project):
     stock_offset=48+8*(14+2*vapor['numlay']) if vapor is not None else 48
     result=dict(policy=POLICY,native_codec=magic(project).decode(),**selected,
                 source_sha256=sha(Path(__file__)),ordinary_owner_sha256=sha(Path(ordinary.__file__)),
-                domain_source_sha256=sha(Path(__file__).with_name(DOMAIN+'.f90')),
+                domain_source_sha256=hashlib.sha256(domain_source(project).replace(b'\r\n',b'\n')).hexdigest(),
                 calendar_owner_sha256=sha(Path(regular.__file__)),clock_owner_sha256=sha(Path(clock.__file__)),
                 receipt_provider_sha256=sha(ROOT/'src/process/mod_original_output_receipt.f90'),
                 original_integral_sha256=regular.INTEGRAL_SHA,original_output_epoch=project.start_clock,
@@ -174,7 +187,7 @@ def apply_build(output,donor_build,project,patched):
     if hashlib.sha256((donor_build/'swap-selected/hysteresis.f90').read_bytes().replace(b'\r\n',b'\n')).hexdigest()!=HYSTERESIS_SHA:raise ValueError('Changed original hysteresis provider source')
     (output/(regular.PROVIDER+'.f90')).write_bytes((ROOT/'src/process'/(regular.PROVIDER+'.f90')).read_bytes())
     (output/'hybrid_age_output_state.f90').write_text(regular.state_source(project),encoding='cp1252')
-    (output/(DOMAIN+'.f90')).write_bytes(Path(__file__).with_name(DOMAIN+'.f90').read_bytes())
+    (output/(DOMAIN+'.f90')).write_bytes(domain_source(project))
     original=(donor_build/'swap-selected/integral.f90').read_text(encoding='cp1252');trial=selected['nprintday']>1 or selected['flprintdt']
     watstor=(donor_build/'swap-selected/watstor.f90').read_text(encoding='cp1252') if trial else None
     (output/'integral.f90').write_text(render_integral(original,watstor,selected),encoding='cp1252')

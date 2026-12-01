@@ -1,0 +1,40 @@
+{
+  "status": "ORIGINAL_PORTABLE_RUN_TWO_FAILED_JOBS_AND_EXACT_ARTIFACTS_RETAINED",
+  "actual_producer": "1b1bbfdfb457fccaad77e14fef4ebd9797d88c16",
+  "run": 46583840593,
+  "logs": [
+    {
+      "id": 142424750619,
+      "name": "qualify (O0)",
+      "log": "HYDRAULIC25_FAILED_PORTABLE_CI_V1_JOB142424750619_ORIGINAL_V1.log",
+      "bytes": 583272,
+      "sha256": "97d8fb2d05c5fe8cf79ce6cae7d7c39edfb9538db556713411d43dd04b5d84e1",
+      "actual_producer": "1b1bbfdfb457fccaad77e14fef4ebd9797d88c16"
+    },
+    {
+      "id": 142424750992,
+      "name": "qualify (O2)",
+      "log": "HYDRAULIC25_FAILED_PORTABLE_CI_V1_JOB142424750992_ORIGINAL_V1.log",
+      "bytes": 583268,
+      "sha256": "3747cef9421ca6742863cbe09523767ce368446bd086fbdd462cb5bf2722daa8",
+      "actual_producer": "1b1bbfdfb457fccaad77e14fef4ebd9797d88c16"
+    }
+  ],
+  "artifacts": [
+    {
+      "optimization": "O0",
+      "artifact_id": 15456132678,
+      "bytes": 14083105,
+      "sha256": "5cc2d497d2832342ade87c0fdbad8814104118db1a696cd9ff93d42277af7477",
+      "members": 803
+    },
+    {
+      "optimization": "O2",
+      "artifact_id": 15455767574,
+      "bytes": 14053934,
+      "sha256": "2f10f5cfeee53bdb0ec35da9e1a75b4d8303c951c601b80410bc7364834b26a9",
+      "members": 803
+    }
+  ],
+  "canonical_admission": false
+}

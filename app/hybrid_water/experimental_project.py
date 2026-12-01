@@ -230,7 +230,8 @@ def inspect(directory, *, original_output=None):
             limits.append(value)
         if limits[0]<=limits[1]:raise ValueError('Unordered original frost temperature limits')
     if selected['SWSNOW'] and selected['SWCALT'] != 2:
-        raise ValueError('Snow requires numerical thermal history integration')
+        if ria12 is None or not ria12.get('active_constitutive') or ria12.get('heat_method')!=1:
+            raise ValueError('Snow requires its qualified numerical or original active RIA analytical temperature owner')
     if selected['SWHYST'] and selected['SWSOPHY'] != 0:
         raise ValueError('Original hysteresis requires the analytical hydraulic family')
     if original_output is not False:allowed.update(SWCSV={0,1,2,3},SWMONTH={0,1},SWODAT={0,1},SWRES={0,1})

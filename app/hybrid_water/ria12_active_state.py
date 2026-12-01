@@ -46,13 +46,13 @@ def text_domain(text,original_output=True):
     if s.get('SWKMEAN') not in range(1,7):
         raise ValueError('Active RIA mean7 needs its distinct original explicit input-data qualification; implicit mean7 is excluded by the original reader')
     if s.get('SWHEA')==0:
-        if flags['HeatOn'] or s.get('SWSNOW')!=0:
-            raise ValueError('Active RIA HeatOn/Snow needs original numerical heat; NoHeat composition is not qualified for those flags')
+        if s.get('SWSNOW')!=0:
+            raise ValueError('Original Snow requires soil heat transport')
         if s.get('SWDRA') not in (0,1) or s.get('SWBOTB') not in (5,6,8):
             raise ValueError('Active RIA NoHeat requires its existing original drainage/bottom state owners')
         heat_method=0
-    elif s.get('SWHEA')==1 and s.get('SWCALT')==2 and s.get('SWSNOW') in (0,1) and s.get('SWDRA')==1 and s.get('SWBOTB')==6:heat_method=2
-    else:raise ValueError('Active RIA requires its original NoHeat or numerical-heat/Snow state owner')
+    elif s.get('SWHEA')==1 and s.get('SWCALT') in (1,2) and s.get('SWSNOW') in (0,1) and s.get('SWDRA')==1 and s.get('SWBOTB')==6:heat_method=s['SWCALT']
+    else:raise ValueError('Active RIA requires its original constant, analytical or numerical temperature state owner')
     for key in ['NPRINTDAY','PERIOD']:
         values=tokens(key)
         if len(values)!=1 or re.fullmatch(r'[+]?[0]*1[ \t]*',values[0]) is None:
@@ -145,6 +145,10 @@ def validate(bundle,reference,project):
     from ria12_active_mean_limits import validate as validate_mean_limits
     validate_mean_limits(bundle,reference,project)
     original=reference/'build/swap-selected'
+    if item['heat_method']==1 and item['snow']:
+        from original_output_thermal import domain_source
+        if (bundle/'original_output_thermal_domain.f90').read_bytes()!=domain_source(project):
+            raise ValueError('Foreign actual analytical RIA Snow output-domain provider')
     if (bundle/'MOD_RIA.f90').read_bytes()!=source((original/'MOD_RIA.f90').read_bytes(),'MOD_RIA.f90'):
         raise ValueError('Foreign actual active RIA constitutive source')
     if (bundle/PROVIDER.name).read_bytes()!=PROVIDER.read_bytes():
