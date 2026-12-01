@@ -77,7 +77,9 @@ contains
   if(top<=lo)return
   ! Manufactured counterpart of original selectors; not full ABSORPTION/SATFLOW.
   if(g-middle>=0d0)then
-   q=d*max(0d0,min(top,g)-lo)
+   ! Original SATFLOW outflow does not apply the matrix partial-cell fraction.
+   ! Its inflow branch does. This manufactured selector follows the outflow case.
+   q=d*(top-lo)
   else if(.not.(lo<g.and.g<=hi))then
    q=max(.03d0*(middle-g),d)*(top-lo)
   end if
