@@ -1,0 +1,69 @@
+name: Original positive RIA aquifer exchange and complete water receipt Ubuntu
+on:
+  push:
+    branches: [codex/nomacro-positive-aquifer-exchange29]
+    paths: ['.github/workflows/nomacro-aquifer-exchange29-ubuntu.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nomacro-aquifer-exchange29-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        optimization: [O0, O2]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    env:
+      OMP_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      GFORTRAN_UNBUFFERED_ALL: '1'
+      SWAP5_TEST_SELECTION_RECORD: integration/f-ci/nomacro-complete01/AQUIFER_EXCHANGE29_CONTRACT.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install original compiler prerequisite
+        run: sudo apt-get update && sudo apt-get install -y gfortran
+      - name: Capture actual source and restore exact accepted original provider
+        run: |
+          proof="$RUNNER_TEMP/exchange29"
+          mkdir -p "$proof"
+          python3 -B tests/modularity/run_modular_tests.py --check-selection aquifer_exchange29_portable > "$proof/actual-selection.json"
+          python3 -B tests/nomacro_scheduled_subsurface/implicit_conductivity_source_capsule.py --output "$proof/source"
+          python3 -B tests/nomacro_drainage/controller_source_capsule.py --output "$proof/controller-source.tar"
+          cp .github/workflows/nomacro-aquifer-exchange29-ubuntu.yml "$proof/actual-workflow.yml"
+          git rev-parse HEAD:.github/workflows/nomacro-aquifer-exchange29-ubuntu.yml > "$proof/actual-workflow-git-blob.txt"
+          gfortran --version > "$proof/actual-compiler-version.txt"
+          sha256sum "$(command -v gfortran)" > "$proof/actual-compiler-sha256.txt"
+          python3 -B tests/nomacro_drainage/ria12_inactive_aquifer_portable_provider.py --optimization ${{ matrix.optimization }} --output "$proof/original-reuse"
+          python3 -B tests/nomacro_drainage/aquifer_exchange29_inputs.py --output "$proof/inputs"
+      - name: Original positive-exchange and reservoir-release full native compositions
+        run: |
+          proof="$RUNNER_TEMP/exchange29"
+          python3 -B tests/nomacro_drainage/aquifer_exchange29_portable.py --optimization ${{ matrix.optimization }} --inputs "$proof/inputs" --reference-work "$RUNNER_TEMP/provider" --oracle "$RUNNER_TEMP/proof/reader" --build-root "$proof/compiled" --output "$proof/runtime"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aquifer-exchange29-${{ matrix.optimization }}
+          path: |
+            ${{ runner.temp }}/exchange29
+            !${{ runner.temp }}/exchange29/compiled/**/*.o
+            !${{ runner.temp }}/exchange29/compiled/**/*.mod
+          if-no-files-found: error
+          retention-days: 14

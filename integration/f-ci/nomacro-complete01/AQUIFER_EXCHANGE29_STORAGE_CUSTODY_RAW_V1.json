@@ -1,0 +1,43 @@
+{
+  "status": "FINISHED_OWN_REPRODUCIBLE_RESOURCES_AND65_EXACT_ACCEPTED_CANONICAL_ARCHIVE_COPIES_CLEANED_ACTIVE_TASK_INTACT",
+  "archive": "AQUIFER_EXCHANGE29_STORAGE_CUSTODY_RAW_V1.zip",
+  "bytes": 51333,
+  "sha256": "e194e7dd40920f67448182526b19ed54ce28986a37e58ba1ac5b441e3640da76",
+  "members": {
+    "AQUIFER_EXCHANGE29_FINISHED_SOURCE_AND_FAILED_BUILD_RELEASE_V1.json": {
+      "bytes": 2743,
+      "sha256": "53902c7b04d4870025efe5f4bdba0c8c2cd2bb5c3fcda057ddbc601a3659cfa6"
+    },
+    "AQUIFER_EXCHANGE29_FINISHED_RESOURCE_CLEANUP_PREVIEW_V1.json": {
+      "bytes": 36923,
+      "sha256": "eba834dca1e4889cf8c481cbd2072f20862dfb0397d84b89ce4a1275d6943636"
+    },
+    "AQUIFER_EXCHANGE29_FINISHED_RESOURCE_CLEANUP_APPLY_V1.json": {
+      "bytes": 36744,
+      "sha256": "33cada9321369fac31e7f4fe9c67345ae6949dac491c8a73d2d9b11565efd51a"
+    },
+    "AQUIFER_EXCHANGE29_CLOSED_ARCHIVE_RETIREMENT_ACTUAL_GIT_PROOF_V1.json": {
+      "bytes": 184916,
+      "sha256": "b480ec806d4b14c768d6d4480b9687e89577f385524ca663f8eac0bda44b525d"
+    },
+    "AQUIFER_EXCHANGE29_CLOSED_ARCHIVE_CLEANUP_PREVIEW_V1.json": {
+      "bytes": 35238,
+      "sha256": "4be87af33234c7418a326c579bd408aa39a7d057602031e40c3245e9c5799f13"
+    },
+    "AQUIFER_EXCHANGE29_CLOSED_ARCHIVE_CLEANUP_APPLY_V1.json": {
+      "bytes": 35289,
+      "sha256": "dfe6bfd119625840e16ea68f4c7309978e6814bcbe7060ddf063c5a8c8b710fe"
+    },
+    "aquifer-exchange29-retire-closed-archive-copies-v1.py": {
+      "bytes": 5225,
+      "sha256": "5a09adf3e8bac2cea5c8f5a9a060d7b0088c7478c45b69c56e35dd323a23d8c0"
+    }
+  },
+  "actual_retained_canonical": "63a6b5741dbd9ddb551025f4aceedfa32794f131",
+  "retained_ref": "refs/heads/codex/storage-retained/nomacro-owned-archive-copies-20261201",
+  "all65_local_files_and_actual_Git_parts_verified_before_and_after_staging": true,
+  "active_resources_dependencies_and_all_scientific_roles_preserved": true,
+  "two_known_absent_admin_records_not_removed": true,
+  "registry_or_tool_code_modified": false,
+  "audit_workbranch_HEAD_note": "Retirement proof field actual_source_HEAD_unchanged stores the observed working HEAD at completion, not a before/after equality. The main workbranch advanced concurrently while persisting completed science; the audit itself changed no source or HEAD. All retained-byte verification is pinned to immutable63a6b5741d."
+}

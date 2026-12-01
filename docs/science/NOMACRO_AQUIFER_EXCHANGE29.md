@@ -71,3 +71,30 @@ hashes and corrects that execution-count claim. Two explicit source-only guards
 now prevent early compilation; the actual production build body remains literal.
 The new emissions observe no compiler/model calls. No original scientific raw,
 compiled producer identity or successful model qualification is rewritten.
+
+
+All four genuine Windows terminal-receipt original1096-day periods now pass,
+including20 exact cold/native/original-output windows. There are495 nonzero
+soil-aquifer exchange days per soil-transfer optimization; box-release retains
+its distinct zero soil-input reservoir-release role. Independent daily water
+maximum is9.9995352e-11cm and cumulative compound chemical maximum1.317541042e-12
+mg/cm2, under the unchanged criteria. O0/O2 complete1061-day continuation journals
+and10 selected complete native payloads per case are byte-identical.
+
+Four fresh current-host5-day observations pass8cold windows,8native positives,
+260compiled refusals and16complete public native endpoints. Actual generated
+Fortran, kernel sources/flags and original SDK match the genuine full producer;
+first5journals and first3native payloads per context are exact, without repeating
+the qualified original full periods or rebinding their source/BUILD/checkpoints.
+Nine original/corrected root-reference source emissions also remain exact. The
+actual root28 canonical receipt, both public postimages and47original successful
+CIlogs are independently inherited at immutablef309519e. Original source-only
+compiler-count corrections, wrapper copy EOL refusals and different genuine PR
+checkout forms remain explicitly preserved.
+
+Select the first Ubuntu O0/O2 positive-exchange/release cohort: two original
+1096-day contexts per optimization, fresh35 followed by1061new days, unchanged
+900second primary cap, exact cold/native/public and independent complete ledgers.
+Expected2400seconds per two-case job. Original failures/censors keep their roles;
+portable and canonical admission are pending. Full historical closure remains
+PARTIAL/UNKNOWN, named RC3 technical only and whole science NOT_QUALIFIED.
