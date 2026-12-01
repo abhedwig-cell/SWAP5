@@ -102,3 +102,13 @@ authority refs, event filters and scientific criteria. An exact whole-workflow
 inverse removes only filtered/sparse checkout options. The original complete
 histories remain available; large proof archives are read from their actual Git
 objects. These changes still require their real PR and canonical checks.
+
+## Four-way targeted cohort completed; current admission pending
+
+Windows and Ubuntu O0/O2 each pass all54 original35 contexts,162 exact cold windows and54 public transactions. Across four groups this is216 physically executed contexts:120 changed-source mean6 requalifications and96 new representative mean1/3/4/5 contexts. The120 unchanged prior mean2 physical contexts are inherited through exact complete source/provider evidence; their periods are not replayed. Each platform independently retains54 exact O0/O2 raw-ledger and eleven-native-member pairs. No physical input dates, K values, pressure state, tolerances or BUILD identities are normalized.
+
+All48 positive original operator rows per platform/optimization remain exact. Five original zero-K interface refusals become five finite correct zero-mean/composite-head-derivative cases; the undefined nonzero bare geometric tangent still refuses. These controlled operator probes are not relabelled as historical project failures. The same-platform original oracle, exact40-object closure and immutable source/compiler/binary bytes are retained. Windows original mixed-provider provenance is explicit.
+
+A26.3MB exact member subset binds the accepted original active source and reader bytes to the immutable M23 canonical manifests, including original archive SHA256 and every selected member length/SHA256. Extraction read the real original Git archive bytes and member CRCs. The complete original archives remain centrally retained. Source-only preservation no longer reloads three large historical model archives. The64 default source closures and120 active source comparisons retain every previous scientific result.
+
+The proposed bounded total is1740 contexts,1630 short35 contexts and5160 exact cold windows; the existing7122 native-calendar samples are unchanged. Actual current registered PUBLIC/publication, real negative controls and canonical-postimage admission remain required. Whole functional closure stays PARTIAL, whole science NOT_QUALIFIED and global family/gap counts UNKNOWN. Fixed named RC3 is unchanged.
