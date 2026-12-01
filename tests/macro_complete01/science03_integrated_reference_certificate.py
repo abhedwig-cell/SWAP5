@@ -25,6 +25,8 @@ class IntegratedCertificate:
                 theta=b.theta0+(b.theta1-b.theta0)*f
                 S0=self.source.seed.smax*((.405-theta)/self.source.seed.range)**self.source.seed.alpha
                 self.points.append((x,w*(b.right-b.left)/2,born,S0,b.reference0+(b.reference1-b.reference0)*f))
+        self.source_points=None
+        if model.source_cache is not None:self.source_points=model.source_cache.points
 
     def inverse(self,theta):
         c=self.c
@@ -33,8 +35,9 @@ class IntegratedCertificate:
     def old_gain(self,s):
         if s not in self.cache:
             result=I(0);dt=I(self.dt)*s
-            for x,dx,born,S0,Tb in self.points:
-                self.tick();age=I(self.a.time)-born
+            points=self.source_points if self.source_points is not None else [(dx,self.a.time-born,S0) for x,dx,born,S0,Tb in self.points]
+            for dx,age0,S0 in points:
+                self.tick();age=I(age0)
                 result+=I(dx)*self.source.gamma*S0*dt/((age+dt)**D('.5')+age**D('.5'))/.95
             self.cache[s]=result
         return self.cache[s]
@@ -49,6 +52,7 @@ class IntegratedCertificate:
             B+=decimal(dt)*decimal(w)/2*decimal(.001)*(.5-hh)
             samples.append((s,w,th,hh,K))
         dw=(a.macro+a.matrix-.95*theta+.05*dt+B-a.macro)/.05
+        self.last_width_derivative=dw.d
         if dw.v.hi<=0:return None,dw.v
         # Restrict to the required growing-support domain, never extrapolate a
         # negative newly born width into a fractional reference formula.
@@ -85,6 +89,7 @@ class IntegratedCertificate:
         return .95*theta-a.matrix-B-J,dw.v
 
     def certify(self,budget=256):
+        if type(budget) is not int or not 1<=budget<=256:raise ValueError('Integrated certificate box budget')
         a=self.a;dt=self.dt
         # Since theta rises, h(t)>=h_old. Thus B<=dt*g*(.5-h_old).
         # Any larger theta requires W_end<=W_old and is outside this component.
@@ -92,7 +97,30 @@ class IntegratedCertificate:
         self.tick();dry_theta,_=self.eq.curves(V(I(self.model.dry_head)),'DRY')
         if max_theta.hi>=dry_theta.v.lo:raise WorkLimit('Integrated proof reaches native retention seam')
         upper=self.inverse(V(I(max_theta.hi))).v.hi
-        pending=[(decimal(a.head),upper)];roots=[];audit=[];used=0
+        # The valid growing-support heads form a connected interval if their
+        # stock width decreases strictly. A positive residual derivative on
+        # that physical intersection proves uniqueness without subdividing
+        # away a mathematically excluded negative-width tail.
+        whole=I(a.head,upper);full,width=self.evaluate(whole,True)
+        spent=1
+        width_derivative=self.last_width_derivative
+        if (budget>=3 and full is not None and full.d.lo>0 and width_derivative.hi<0
+                and I(a.level).hi+width.hi<1):
+            left_head=whole.lo+(whole.hi-whole.lo)/100
+            right_head=whole.hi-(whole.hi-whole.lo)/100
+            left,lwidth=self.evaluate(I(left_head));right,rwidth=self.evaluate(I(right_head))
+            spent=3
+            if (left is not None and right is not None and lwidth.lo>0 and rwidth.lo>0
+                    and left.v.hi<0<right.v.lo):
+                root=dict(head=[str(left_head),str(right_head)],decision='ONE_ROOT_CONNECTED_GROWING_DOMAIN',
+                    derivative=full.d.record(),left_residual=left.v.record(),right_residual=right.v.record())
+                return dict(status='EXACTLY_ONE_ROOT',roots=[root],audit=[root],boxes_used=3,budget=budget,
+                    head_domain=[str(whole.lo),str(whole.hi)],mass_upper_theta=max_theta.record(),
+                    admissible_width_derivative=width_derivative.record(),
+                    admissible_domain='Strictly decreasing new width, positive endpoint widths, upper total height<1: connected growing support. Residual derivative positive over its entire physical intersection.',
+                    excluded_higher_heads='Integrated boundary upper bound makes growing support impossible',
+                    scope='Complete selected monotone-wetting/static-growing first-candidate domain; frozen real Gaussian/native dry law, not IEEE/libm or other physical regimes')
+        pending=[(decimal(a.head),upper)];roots=[];audit=[];used=spent
         while pending:
             used+=1
             if used>budget:raise WorkLimit('Integrated head certificate box cap')

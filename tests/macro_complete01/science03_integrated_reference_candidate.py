@@ -27,6 +27,11 @@ class IntegratedReferenceCandidate:
         self.coefficients=self.soil.coefficients()
         self.dry_head=1.05*self.coefficients[8]
         self.dry_theta=self.soil.evaluate(self.dry_head)[0]
+        self.source_cache=None
+
+    def reference_value(self,history,t,tick):
+        if self.source_cache is None:return self.reference.value(history,t,tick)
+        return self.reference.value(history,t,tick,cache=self.source_cache)
 
     def inverse(self,theta,tick):
         if theta<=self.dry_theta:
@@ -78,9 +83,9 @@ class IntegratedReferenceCandidate:
         frame=FutureMaterial(a.time,end,a.theta,theta,a.level,level)
         history=ReferenceHistory(a,(frame,),1)
         self.reference.validate(history,tick)
-        speed=(level-a.level)/dt;J=0.;counter_at_end=self.reference.value(history,end,tick)
+        speed=(level-a.level)/dt;J=0.;counter_at_end=self.reference_value(history,end,tick)
         for f,weight,h,k,th in samples:
-            t=a.time+dt*f;T=self.reference.value(history,t,tick)
+            t=a.time+dt*f;T=self.reference_value(history,t,tick)
             z=a.level+(level-a.level)*f
             factor=1-(1-self.reference.seed.calibration['factor'])*((.405-th)/self.reference.seed.range)**self.reference.seed.alpha
             E=.12*k*factor;flux=0.
@@ -99,7 +104,7 @@ class IntegratedReferenceCandidate:
             for node,w in self.reference.nodes:
                 tick();v=(node+1)/2;u=math.sqrt(age)*v;born=t-u*u
                 x=a.level+speed*(born-a.time);dx=w*speed*age*v
-                Tb=self.reference.value(history,born,tick)
+                Tb=self.reference_value(history,born,tick)
                 Sact=self.reference.seed.smax*(max(0.,.405+T-Tb-th)/self.reference.seed.range)**self.reference.seed.alpha
                 flux+=dx*max(self.reference.gamma*Sact/(2*u),E*(z-h-x))
             J+=dt*weight*flux/2

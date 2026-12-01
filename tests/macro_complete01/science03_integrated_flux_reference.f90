@@ -16,22 +16,38 @@ program integrated_flux_reference
     end subroutine
   end interface
   real(q)::origin,initial,theta0,theta1,level0,level1,dt,gamma,smax,alpha,factor,range
-  real(q)::b(14,32),nodes(32),weights(32),xp(1024),wp(1024),bp(1024),sp(1024),tp(1024)
+  real(q)::b(14,32),nodes(64),weights(64),xp(1024),wp(1024),bp(1024),sp(1024),tp(1024)
+  real(q)::source_age(1024),source_weight(1024),source_s0(1024),low_age,high_age,age_u,frac,speed
   real(q)::f,x,born,th,s0,t,Tcur,z,h,Kcur,ef,flux,Jtotal,Btotal,v,u,dx,Tbirth,gap,refend
   real(q)::target,oldm,oldw,newm,neww,newboundary
-  integer::n,nb,np,i,j,work
-  character(2048)::path
+  real(q)::query_fraction(128)
+  integer::n,nb,np,i,j,work,source_rule,theory_only,index,nquery
+  character(2048)::path,option
+  source_rule=0;theory_only=0
+  call get_command_argument(2,option)
+  if(len_trim(option)>0)read(option,*)source_rule
+  call get_command_argument(3,option)
+  if(len_trim(option)>0)read(option,*)theory_only
+  if(source_rule<0.or.source_rule>1.or.theory_only<0.or.theory_only>2)error stop 'Reference rule'
   call get_command_argument(1,path)
   open(10,file=trim(path),status='old')
   read(10,*)origin,initial,theta0,theta1,level0,level1,dt,gamma,smax,alpha,factor,range
   read(10,*)n,nb
-  if(n<1.or.n>32.or.nb<1.or.nb>32)error stop 'Reference sizes'
+  if(n<1.or.n>64.or.nb<1.or.nb>32.or.n*nb>1024)error stop 'Reference sizes'
   do i=1,n
     read(10,*)nodes(i),weights(i)
   enddo
   do i=1,nb
     read(10,*)b(:,i)
   enddo
+  if(theory_only==2)then
+    read(10,*)nquery
+    if(nquery<1.or.nquery>128)error stop 'Reference query count'
+    do i=1,nquery
+      read(10,*)query_fraction(i)
+      if(query_fraction(i)<0.or.query_fraction(i)>1)error stop 'Reference query range'
+    enddo
+  endif
   close(10)
   call soil_init();work=0;np=0
   do i=1,nb
@@ -46,6 +62,42 @@ program integrated_flux_reference
       tp(np)=b(5,i)+(b(6,i)-b(5,i))*f
     enddo
   enddo
+  if(source_rule==0)then
+    source_age(1:np)=origin-bp(1:np)
+    source_weight(1:np)=wp(1:np);source_s0(1:np)=sp(1:np)
+  else
+    index=0
+    do i=1,nb
+      ! Selected full material frames: their original first/last coordinates
+      ! are retained exactly, so use those known birth-time endpoints.
+      if(abs(b(13,i)-(b(7,i)+b(8,i)*b(11,i))/(b(9,i)+b(10,i)*b(11,i)))>2.e-14_q.or. &
+         abs(b(14,i)-(b(7,i)+b(8,i)*b(12,i))/(b(9,i)+b(10,i)*b(12,i)))>2.e-14_q)error stop 'Selected full source support'
+      low_age=sqrt(origin-b(1,i)-(b(2,i)-b(1,i))*b(12,i))
+      high_age=sqrt(origin-b(1,i)-(b(2,i)-b(1,i))*b(11,i))
+      do j=1,n
+        call tick();index=index+1
+        age_u=(low_age+high_age)/2+(high_age-low_age)*nodes(j)/2
+        frac=(origin-b(1,i)-age_u*age_u)/(b(2,i)-b(1,i))
+        speed=(b(8,i)*b(9,i)-b(7,i)*b(10,i))/((b(2,i)-b(1,i))*(b(9,i)+b(10,i)*frac)**2)
+        source_age(index)=age_u*age_u
+        source_weight(index)=(high_age-low_age)*weights(j)*age_u*speed
+        th=b(3,i)+(b(4,i)-b(3,i))*frac
+        source_s0(index)=smax*((.405_q-th)/range)**alpha
+      enddo
+    enddo
+  endif
+  if(theory_only==2)then
+    do i=1,nquery
+      refend=theory(dt*query_fraction(i))
+      write(*,'(2(es45.34e4,1x),i0)')query_fraction(i),refend,work
+    enddo
+    stop
+  endif
+  if(theory_only==1)then
+    refend=theory(dt)
+    write(*,'(es45.34e4,1x,i0)')refend,work
+    stop
+  endif
   Jtotal=0;Btotal=0
   do i=1,n
     f=(nodes(i)+1)/2;t=dt*f;target=theta0+(theta1-theta0)*f
@@ -104,7 +156,7 @@ contains
     amount=0
     do l=1,np
       call tick()
-      amount=amount+wp(l)*gamma*sp(l)*(sqrt(origin+elapsed-bp(l))-sqrt(origin-bp(l)))
+      amount=amount+source_weight(l)*gamma*source_s0(l)*(sqrt(elapsed+source_age(l))-sqrt(source_age(l)))
     enddo
     do l=1,n
       call tick();vv=(nodes(l)+1)/2;uu=sqrt(elapsed)*vv;beta=elapsed-uu*uu
