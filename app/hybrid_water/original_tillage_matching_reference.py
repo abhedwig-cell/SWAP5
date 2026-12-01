@@ -28,3 +28,5 @@ def source(original):
  inverse=result.replace(REFERENCE_SHA.encode(),ORIGINAL_SHA.encode()).replace(b'SW5TMI01',b'SW5TIP01').replace(b'SW5TMP01',b'SW5TIL01').replace(NEW,OLD,1)
  assert inverse==base
  return result
+
+# NEVER MERGE explicit matching reference source ownership negative
