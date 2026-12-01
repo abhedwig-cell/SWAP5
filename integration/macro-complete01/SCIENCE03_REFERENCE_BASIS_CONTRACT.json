@@ -1,0 +1,26 @@
+{
+  "status": "SOURCE_CONFIRMED_REFERENCE_BASIS_DEFECT_WITH_EXPLICIT_RESEARCH_CORRECTION",
+  "baseline": "52e48973134a1c3551c4dabdf33b4d79bec016bf",
+  "basis": {
+    "matrix_water": "Original WATSTOR and HEAD/FLUXES use M=FrArMtrx*theta*Dz, with fixed FrArMtrx=1-Vstatic/Dz. Native theta is water per original matrix reference volume; it is not water per total bulk volume.",
+    "wall_absorption": "Original ABSORPTION returns a step water amount in cm per unit horizontal bulk area, using Pdomain*4*AwlCorFac*Dz/dpol*Sact*Delta(sqrt(age)). Its host MACRORATE divides that amount by dt when forming QExcMtxDmCp.",
+    "history_meaning": "Original source explicitly defines ThtSrpRef=thetaS+Delta_theta_theor and compares it directly with native theta in SorpAct. Accordingly theoretical Delta_theta must have native matrix-volume basis.",
+    "defect": "Original MACROSTATE accumulates the same bulk absorption amount divided by Dz, omitting FrArMtrx. It instead records a theoretical water increment per bulk volume. In the pure-absorption alpha0 limit this equals Delta_M/Dz, not Delta_theta=Delta_M/(FrArMtrx*Dz), except when FrArMtrx=1.",
+    "correction": "Keep the physical absorption amount and both water ledgers unchanged. Divide only the theoretical-reference increment by fixed FrArMtrx. Use distinct wall-per-bulk-volume and wall-per-matrix-reference-volume coefficients; never divide actual exchange twice or use the changing matrix volume as the denominator.",
+    "continuous_law": "B_b(t)=S0_b*integral Gamma_bulk(s)/FrArMtrx d sqrt(s-b). Actual potential per bulk volume still uses Gamma_bulk. Retain material-event age and S0 separately.",
+    "multi_domain_limit": "Each domain-local theoretical increment retains its documented Pdomain coefficient. This audit resolves bulk versus fixed matrix reference normalization; it does not prove that the original independent domain-local reference law is the final spatial multi-domain continuum closure."
+  },
+  "parlange": {
+    "actual_interface": "PARLANGE(SwSrp,il), not reversed. Actual original source calls intrinsic MOD_MvG watcon/prhead/hconduc/moiscap and SorpFacParl; it does not read FrArMtrx. It cannot implicitly supply the missing fixed-reference-volume division.",
+    "original_input": "All eight original layers use SWSORP1. SorpMax/SorpAlfa input columns are dummies. Actual native computed values are qualification evidence, not the previously declared smax0.03/alpha0.5 process controls.",
+    "preserved_scope": "Parlange is an original fitted constitutive approximation. Native reproduction alone is not independent validation of its diffusion model or the full dynamic multi-domain application."
+  },
+  "discriminator": "Actual original ABSORPTION + WATSTOR + MACROSTATE, alpha0 and Darcy off, fully wet contact retained while capacity closes to stored water. Same wall/cell and event at matrix fractions1,.95,.8; independent host conservation update is explicit. No wet-contact or geometric weighting change confounds the comparison.",
+  "candidate_scope": "Exactly one normalization division added to an experimental original-source copy. Production app/src and V44 remain unchanged. The separate shared-geometric-factor reset defect is already qualified and is not activated in this discriminator.",
+  "scientific_decision": "Route B for the scoped reference-volume inconsistency: normalize the theoretical moisture increment to the same fixed matrix reference as theta. Whole macropore production choice remains Route C pending contact/topology/application evidence. The alpha0 discriminator proves the basis identity; it does not qualify the changed nonlinear alpha>0 trajectory.",
+  "native_policy": "New physical normalization and actual sorption coefficients must be explicit restart identities; do not silently reinterpret archived legacy reference values. Old research owners and archives remain frozen as original-normalization controls.",
+  "production_changed": false,
+  "canonical_admission": false,
+  "original_day66_root": "UNKNOWN",
+  "full_macro_goal_achieved": false
+}

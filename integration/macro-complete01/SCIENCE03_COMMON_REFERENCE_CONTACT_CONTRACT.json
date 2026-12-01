@@ -1,0 +1,35 @@
+{
+  "status": "DERIVED_CONTACT_HISTORY_CANDIDATE_REQUIRES_IMPLEMENTATION_AND_QUALIFICATION",
+  "baseline": "52e48973134a1c3551c4dabdf33b4d79bec016bf",
+  "dependency": "SCIENCE03_REFERENCE_BASIS_CONTRACT.json and native qualification",
+  "problem": "A matrix cell has one native mean theta. A separately evolving virtual reference for each material wall patch cannot automatically be compared with this mean theta: a local strip-volume reference and a common matrix mean have different meanings. Normalizing the wall factor alone does not resolve partial-contact feedback. Previous material-wall prototypes remain selected research controls, not admission authority for this mean-field closure.",
+  "candidate": {
+    "cell_reference": "One cumulative theoretical moisture counter T per matrix cell, on fixed FrArMtrx*Dz reference. Every active material wall patch contributes its theoretical Philip amount to T. Actual matrix-macropore water remains separately booked with one shared physical exchange J.",
+    "patch_state": "Wet-event birth time, fixed initial sorptivity S0_j, and cell counter T_birth,j at patch birth. At birth S0_j=SP(theta_birth). Its current sorptivity uses SP(thetaS+T-T_birth,j-theta) with the selected empirical power/range; the counter offset ensures the event begins from theta_birth even while other patches are already active.",
+    "counter_rate": "dT/dt=sum_active Gamma_bulk,j(t)*S0_j/(2*sqrt(age_j))/FrArMtrx. Gamma_bulk includes domain proportion and active material-wall support exactly once. No reference contribution is subtracted when a previously wet wall strip dries: its hypothetical water already contributed to the common mean. Wet-event clocks remain patch-owned and cease/reset only when the physical material contact ends.",
+    "pure_absorption_invariant": "With no other matrix source and sorption winning everywhere, theta-T is constant. Thus thetaS+T-T_birth,j-theta=thetaS-theta_birth,j, Sact_j=S0_j, and actual exchange is precisely the sum of original Philip kernels on the active wall. This invariant holds with changing active extent and geometry. It is the independent discriminator for the new mean-field compensation closure.",
+    "limits": "For one fully wet uniform cohort, the law reduces to the qualified normalized single-reference law. For partially wet extent z, the common theoretical increment includes z; replacing it by a per-strip full-wall reference would fail the mean-theta invariant. No claim is made that instantaneous intramatrix mixing is a spatially resolved 2D diffusion law."
+  },
+  "next_receding_branch": {
+    "scope": "One original layer1 cell initially fully wet, one uniform age cohort, no inflow, nonincreasing wet height. Use actual native Parlange smax/alpha. Fixed matrix fraction .95, original normal-shrink predicted capacity, water-held-open actual capacity C=max(Cpred,W), wet height z=W/C. Initially all surviving wall strips share birth/S0/T_birth; recession requires no new cohort and admits constant-size physical memory.",
+    "actual_constitutive_inputs": "Measured layer1 Parlange smax2.129973435840454 and alpha0.7873493975544719, factor0.33. Original Darcy SorpFac uses this measured alpha, not a hardcoded square root. Original SOILWATER multiplies intrinsic native K by fixed FrArMtrx for the no-frost branch. Preserve these bases explicitly; the original ShapeFac1.5 gives geometric Darcy factor8*1.5/10^2 for the selected diameter10. Original Andelst surface static fraction is0.04; the .05 one-cell control remains a declared independent geometry, not an actual profile checkpoint.",
+    "preselection": "First locate held-open/receding and saturation events in an independent transformed-time ODE with the actual coefficients, within20seconds, then select a short unsaturated transition route. Do not select easy dummy sorption parameters or repeatedly trial original field periods to make the new branch pass.",
+    "geometry_path": "Within a proposed step, interpolate bulk wall factor Gamma and wet height z between their common accepted/candidate endpoints. This defines a declared space-time contact approximation; their product is quadratic in ordinary time. Do not equate the endpoint wet wall with the entire preceding step.",
+    "time_kernel": "Use u=sqrt(age) so the Philip singularity cancels. Gamma(u) and z(u) are quadratic in u; their product is quartic. Fixed positive Gauss quadrature of adequate degree integrates the theoretical kernel, with declared rounded nodes/weights as part of the reconstructed real discrete equations.",
+    "common_flux": "At each time node integrate max(Gamma*Sact, 2*u*E*(z-h-x)) for 0<=x<=z analytically in x, then sum positive time weights and divide by dt. Sact uses the common candidate end theta and T; Darcy E uses the same candidate native hydraulic state. The same quadrature sum is used with opposite signs in the two water balances.",
+    "compensation_check": "For pure sorption and one cohort, sum Gamma*z*Sact du=(Sact/S0)*FrArMtrx*DeltaT. Hence the common implicit end-state equation preserves the pure-Philip invariant at finite dt, subject to declared quadrature/roundoff, even during recession. This avoids mixing an exact theoretical integral with an inconsistent endpoint-only actual flux.",
+    "root": "New interval-AD residual must include capacity max, moving z, Gamma, the common reference T and the analytic clipped spatial crossing at every positive time node. Certify the declared real quadrature equations over the selected physical nonincreasing-contact domain. Return UNKNOWN on unresolved bounded work.",
+    "native": "Store one common T, one surviving uniform event S0/birth/T_birth, current stocks/head/capacity/contact extent and complete physical/quadrature identity. No past geometry epochs are needed for future constitutive queries in this uniform-cohort Markov branch; keep full past traces once in scientific evidence. New physical identity/format must refuse old unnormalized payloads.",
+    "open_events": "Empty-pore complementarity, saturation/desaturation, renewed rising contact and multiple age cohorts still need their own conservative composition; no direct continuation through an unsupported event."
+  },
+  "next_qualification": [
+    "Finite-step pure-Philip invariant with changing overlap, using an independent analytic integral.",
+    "Actual native layer1 hydraulics and measured Parlange coefficients across held-open to receding partial-wall transition, O0/O2 within20seconds per selected route.",
+    "New complete real-equation certificates, separate water ledgers, exact own native/rollback/retry, and independent continuous-time convergence.",
+    "Then add births/turning contact and required full-profile integrations without weakening physical/budget guards."
+  ],
+  "production_changed": false,
+  "canonical_admission": false,
+  "original_day66_root": "UNKNOWN",
+  "full_macro_goal_achieved": false
+}

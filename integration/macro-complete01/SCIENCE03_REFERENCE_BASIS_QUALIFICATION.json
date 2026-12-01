@@ -1,0 +1,93 @@
+{
+  "status": "ORIGINAL_REFERENCE_BASIS_DEFECT_AND_ONE_LINE_REPAIR_QUALIFIED_NATIVE",
+  "contract": "SCIENCE03_REFERENCE_BASIS_CONTRACT.json",
+  "scope": "Full original PARLANGE/ABSORPTION/MACROSTATE/WATSTOR interfaces, original or explicit one-line reference-basis repair. Eight original soil/coefficient rows; three declared pure-absorption basis controls with alpha0, fixed initial pore volume. Named modules/probe O0/O2, unchanged O2 donor dependencies. Host stock update is explicit in the driver; no field run.",
+  "original_parlange": [
+    {
+      "layer": 1,
+      "smax": 2.129973435840454,
+      "alpha": 0.7873493975544719,
+      "factor": 0.33
+    },
+    {
+      "layer": 2,
+      "smax": 3.7380882091182457,
+      "alpha": 0.7873493975544721,
+      "factor": 0.33
+    },
+    {
+      "layer": 3,
+      "smax": 1.7803260787646715,
+      "alpha": 0.9922122256510547,
+      "factor": 0.33
+    },
+    {
+      "layer": 4,
+      "smax": 3.612117626291869,
+      "alpha": 0.6551686551299005,
+      "factor": 0.5
+    },
+    {
+      "layer": 5,
+      "smax": 4.547230977200203,
+      "alpha": 0.5926564965661602,
+      "factor": 0.5
+    },
+    {
+      "layer": 6,
+      "smax": 4.492668254462821,
+      "alpha": 0.6673554033932817,
+      "factor": 0.5
+    },
+    {
+      "layer": 7,
+      "smax": 5.702713831392845,
+      "alpha": 0.6528880385316372,
+      "factor": 0.5
+    },
+    {
+      "layer": 8,
+      "smax": 15.407113970372682,
+      "alpha": 0.6528880385316372,
+      "factor": 0.5
+    }
+  ],
+  "controls": [
+    {
+      "matrix_fraction": 1.0,
+      "actual_exchange_cm": 0.00017277421968087207,
+      "actual_matrix_theta_gain": 0.00017277421968087125,
+      "original_theoretical_theta_gain": 0.00017277421968087125,
+      "corrected_theoretical_theta_gain": 0.00017277421968087125,
+      "original_relative_underestimate": 0.0
+    },
+    {
+      "matrix_fraction": 0.95,
+      "actual_exchange_cm": 0.00017277421968087207,
+      "actual_matrix_theta_gain": 0.00018186759966409838,
+      "original_theoretical_theta_gain": 0.00017277421968087125,
+      "corrected_theoretical_theta_gain": 0.00018186759966409838,
+      "original_relative_underestimate": 0.05000000000012206
+    },
+    {
+      "matrix_fraction": 0.8,
+      "actual_exchange_cm": 0.00017277421968087207,
+      "actual_matrix_theta_gain": 0.00021596777460108907,
+      "original_theoretical_theta_gain": 0.00017277421968087125,
+      "corrected_theoretical_theta_gain": 0.00021596777460108907,
+      "original_relative_underestimate": 0.19999999999999996
+    }
+  ],
+  "o0_o2_exact": true,
+  "actual_exchange_and_water_stocks_unchanged": true,
+  "original_intrinsic_parlange_unchanged": true,
+  "coefficient_sqrt_K_scaling_controls_pass": true,
+  "max_execution_seconds": 0.45893049985170364,
+  "route_cap": 20,
+  "retained_invalid_pilot": "Initial driver reversed PARLANGE arguments and treated ABSORPTION step amounts as rates. Its source, executables and raw outputs are retained as invalid harness evidence; corrected original/normalized controls alone support the findings.",
+  "scientific_limit": "Single-cell pure-absorption alpha0 reference-basis identity; does not validate multi-domain closure, full physical calibration or original field trajectory.",
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}
