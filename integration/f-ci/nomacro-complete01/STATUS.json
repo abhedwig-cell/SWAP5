@@ -759,7 +759,7 @@
   "qualified_age_fixed_runtime": "67ef706a42dd894a9b67cf0e86ad90ce48ac1de6",
   "qualified_age_fixed_ubuntu": "58468f98452d55e556f0aa6420e074714154ba7e",
   "age_fixed_sealed_proof": "56ae017e413503891d6c1a9709d1c882f2a14edb",
-  "active_branch": "codex/nomacro-temperature-composition25",
+  "active_branch": "codex/nomacro-temperature-composition25-current",
   "canonical_baseline": "0805908fc55c5c74951053a4803a6e6134311523",
   "calendar_results": {
     "source": "7943551d0",
@@ -33862,8 +33862,8 @@
     "actual43_observers": "EV INITIAL_PROFILE_FROST_PUBLIC_OBSERVE_V1.py/PUBLICATION_OBSERVE_V1.py/initial-profile-frost-final-negatives-controller-v1.py syntaxchecked; actual43before/afterhead/tree/status,7200sreadonlycap,timeoutneverclassifiedasgenuinecontrolrefusal. Noactualfinalcandidateyet."
   },
   "coadmission": {
-    "contexts": 1740,
-    "short35_contexts": 1630,
+    "contexts": 1900,
+    "short35_contexts": 1790,
     "year367_contexts": 2,
     "new_short_calendar_contexts": 12,
     "new_frost_calendar_state_contexts": 28,
@@ -33871,7 +33871,7 @@
     "new_frost_boundary_state_calendar_contexts": 44,
     "reopened_parent_plate_contexts": 8,
     "native_calendar_samples": 7122,
-    "exact_cold_windows": 5160,
+    "exact_cold_windows": 5640,
     "compiled_initialization_postimages": 375,
     "current_unselected_dense_compiled_postimages": 4,
     "current_bottom5_generated_compiled_postimages": 16,
@@ -39020,23 +39020,15 @@
   },
   "last_integrated_pr": 1822,
   "temperature_routes25": {
-    "status": "COMPONENT_SOURCE_SHORT_NATIVE_PASS_FULL40_COHORT_SELECTED_NOT_ADMITTED",
+    "status": "ALL160_ACTUAL_FOUR_WAY_TEMPERATURE_CONTEXTS_AND_SOURCE_NATIVE_PRESERVATION_PASS_CURRENT_PUBLIC_GATES_PENDING",
     "parent_canonical": "0805908fc55c5c74951053a4803a6e6134311523",
     "parent_admission_source": "bb3982a16f725bdafef4a99db157e55794176f64",
     "scope": "Only original NOMACRO RIA constant and analytical temperature compositions; no macropore development",
     "physical_source_edits": "HYDRAULIC25_PHYSICAL_SOURCE_EDITS_V1.json",
     "original_authority": "Original swap.f90: SWHEA0 sets TSOIL to original KVapor DefaultTemperature12 C; temperature.f90 SoilTemperature dispatches SWCALT1 analytical. Original readswap prohibits Snow without SWHEA, not Snow with analytical temperature. Original physical oxygen-stress reader still requires numerical temperature.",
     "implementation": "Add literal supported temperature selectors to active RIA input/native guards; keep the original temperature equations and fixed DefaultTemperature; carry numerical thermal history only when numerical heat is actually used. Existing native header already binds SWHEA/SWCALT and all immutable RIA inputs.",
-    "next_selected_tests": [
-      {
-        "command": "python -B tests/nomacro_drainage/ria12_temperature_routes_component.py --reference-work <registered-original-SDK> --input <exact-existing-input> --build-root <allocated-O0-or-O2> --output <protected-raw-evidence> --optimization O0|O2",
-        "role": "Actual original reader/SoilTemperature against current production analytical provider;30 bit-exact field rows, original reader reinitialization, invalid-day refusals",
-        "expected_seconds_per_optimization": 30,
-        "compiler_execution": true,
-        "model_period_execution": false
-      }
-    ],
-    "broader_execution": "Not selected until independent component and real2-day constant/analytical water/CDE/Snow feedback pass. Subsequent coherent original35 cohort spans flags, implicit/explicit, means2/6 and water/CDE/Snow; unchanged numeric periods inherited only after exact source/native dependency proof.",
+    "next_selected_tests": [],
+    "broader_execution": "Original40 coherent35-day cohort completed on Windows/Ubuntu O0/O2. No further model period selected by current archive readers.",
     "new_contexts_admitted": 0,
     "canonical_admission": false,
     "functional_completeness": "PARTIAL",
@@ -39048,15 +39040,36 @@
     "actual_feedback_summary": "HYDRAULIC25_WINDOWS_PREFLIGHT_V1.json",
     "current_parent_native_preservation": "HYDRAULIC25_CURRENT_PARENT_NATIVE_PRESERVATION_V1.json",
     "component_oracle_v2": {
-      "status": "PERSISTED_SAME_POLICY_ORACLE_CORRECTION_NOT_YET_EXECUTED",
+      "status": "ACTUAL_CURRENT_SAME_POLICY_ORIGINAL_CURRENT_COMPONENTS_PASS_WINDOWS_AND_UBUNTU_O0_O2",
       "original_failed_source": "1b1bbfdfb457fccaad77e14fef4ebd9797d88c16",
       "original_failed_run": 46583840593,
       "diagnosis": "HYDRAULIC25_COMPONENT_ORACLE_DIAGNOSIS_V2.json",
       "strict_bit_identity_unchanged": true,
       "production_source_changed": false,
       "original_failure_relabelled": false,
-      "original_mixed_diagnostic_never_qualifies": true
-    }
+      "original_mixed_diagnostic_never_qualifies": true,
+      "strict_original_current_rows_per_opt": 30,
+      "mixed_SDK_Windows_differences_per_opt": 0,
+      "mixed_SDK_Ubuntu_differences_per_opt": 4,
+      "original_failed_run_preserved_as_failure": true
+    },
+    "qualification_branch": "codex/nomacro-temperature-composition25-current",
+    "actual_Windows_producer": "1b1bbfdfb457fccaad77e14fef4ebd9797d88c16",
+    "actual_Ubuntu_and_current_component_producer": "2c7936ce7ea861de2874029bb02debdaf2cded16",
+    "evidence_bindings": "HYDRAULIC25_EVIDENCE_BINDINGS_V1.json",
+    "raw_retention_source": "b9eee0f17cf45791e5a772d3ac9a4a75bba00c42",
+    "raw_retention_ref": "refs/heads/codex/storage-retained/nomacro-temperature25-fourway-20261201",
+    "actually_new_executed_contexts": 160,
+    "primary_days": 5600,
+    "exact_cold_windows": 480,
+    "native_own_positives": 160,
+    "compiled_native_refusals": 4608,
+    "public_transactions": 160,
+    "source_default_closures_preserved": 64,
+    "new_program_emissions_preserved": 80,
+    "existing_native_current_short_contexts": 12,
+    "whole_O0_O2_ledger_and_eleven_native_pairs_exact_per_platform": true,
+    "next_step": "Seal actual current source/raw owner and qualify registered PUBLIC and ordinary PUBLICATION plus four genuine committed/pushed negatives; then PR checks and actual canonical merge postimage. Continue original valid-reader inventory afterward; no repeated unchanged model periods."
   },
   "test_selection_temperature_routes25_v1": "HYDRAULIC25_TEST_SELECTION_V1.json"
 }
