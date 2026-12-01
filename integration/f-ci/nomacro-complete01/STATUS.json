@@ -39183,17 +39183,17 @@
     "migrated_admission_mapping": "STILL_OPEN"
   },
   "ria_aquifer27": {
-    "status": "COMPLETE_COMPOSED_NATIVE_OWNER_AND_ORIGINAL_READER_INPUT_BINDING_IMPLEMENTED_FIRST_EXPLICIT_O0_O2_CONTROLS_PASS_MATRIX_QUALIFICATION_PENDING",
+    "status": "ALL22_CURRENT_DOMAINS44_SOURCE_CLOSURES_PASS_FIRST_COMPLETE_NATIVE_SUITE_PASS_FULL35_FOURWAY_SELECTED_NOT_YET_QUALIFIED",
     "parent_canonical": "306589fea3353cde0fe61d04d018d3bf93cef759",
     "parent_admission_source": "5c36dcb34d33e99c6f99b24cef0e132084649b4c",
     "scope": "Compose original active RIA and existing corrected aquifer CDE native/ledger owners; daily no-Snow drainage1 only. Preserve every old zero-aquifer path.",
     "physical_equations_changed": false,
     "new_native_domain_codec_proposed": "S5RAQC01",
     "new_native_domain_codec_enabled": true,
-    "new_full_periods_selected": false,
+    "new_full_periods_selected": true,
     "canonical_admission": false,
     "RC3_changed": false,
-    "source_edits": "RIA_AQUIFER27_PHYSICAL_SOURCE_EDITS_V2.json",
+    "source_edits": "RIA_AQUIFER27_PHYSICAL_SOURCE_EDITS_V3.json",
     "original_AQ_RIA_Fortran_providers_changed": false,
     "first_actual_binary_producer": "dd4bc1714992f91225edf9b3fa97c766c3ef31c5",
     "first_two_day_O0_O2_cold_pass": true,
@@ -39204,6 +39204,13 @@
     "first_complete_explicit_native_input_refusals": 10,
     "first_complete_explicit_RIA_native_refusals": 60,
     "first_complete_explicit_physical_ledger_and_original_native_prefix_unchanged": true,
-    "implicit_native_tail_ownership": "single existing implicit owner; full matrix source check pending"
+    "implicit_native_tail_ownership": "Aquifer output owner writes the one RIA/input tail for both execution modes; inherited implicit pond guard retained between input capture and hydration",
+    "initial_raw": "RIA_AQUIFER27_INITIAL_PREFLIGHT_NATIVE_FAILURE_AND_CORRECTION_RAW_V1.json",
+    "actual_initial_raw_sha256": "2f1094dae1bec4e7cfea6f98c07a7f154f0668cc0b917b94a46e9a03a6d71e14",
+    "input_raw": "RIA_AQUIFER27_ORIGINAL_PARAMETER_INPUTS_RAW_V1.json",
+    "first_complete_extra_AQ_and_RIA_refusals": 130,
+    "actual_source_closures_passed": 44,
+    "full_period_selection": "RIA_AQUIFER27_FULL35_SELECTION_V1.json",
+    "actually_executed_new_full35_contexts": 0
   }
 }
