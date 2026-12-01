@@ -1,0 +1,71 @@
+{
+  "status": "CONSERVATIVE_HELD_GEOMETRY_NATIVE_HISTORY_PATH_QUALIFIED_SELECTED",
+  "n": 8,
+  "smax": 0.0,
+  "contract": "SCIENCE03_HELD_GEOMETRY_CONTRACT.json",
+  "scope": "One fully wet held-open unit-height cell, actual native layer1 hydraulics; source-normal-shrink capacity map, declared smax control. No field run, no general moving-contact or production admission.",
+  "source_sha256": "f9f60e1298e1febb5beac11515e77d085192f8140a4269b8d5a72f71497ad211",
+  "seconds": [
+    2.4275012998841703,
+    2.451785400044173
+  ],
+  "route_cap": 20,
+  "exact_o0_o2_state_and_native": true,
+  "exact_own_cold_followup": true,
+  "actual_work_refusal_immutable": true,
+  "direct_smaller_retry_exact": true,
+  "max_separate_stock_residual": 1.6939574742913521e-15,
+  "max_proof_boxes": 26,
+  "initial_gamma": 0.3870634224204499,
+  "final_gamma": 0.3870802072189132,
+  "final": {
+    "time": 0.1,
+    "head": -67.14718817836211,
+    "matrix": 0.3604848835402384,
+    "macro": 0.06355570737102033,
+    "boundary": 0.008017852533237686,
+    "reference": 0.0,
+    "epochs": [
+      [
+        0.0,
+        0.3870634224204499
+      ],
+      [
+        0.0125,
+        0.3870654368596109
+      ],
+      [
+        0.025,
+        0.3870674771241054
+      ],
+      [
+        0.037500000000000006,
+        0.3870695421742144
+      ],
+      [
+        0.05,
+        0.3870716310389444
+      ],
+      [
+        0.0625,
+        0.38707374280813145
+      ],
+      [
+        0.07500000000000001,
+        0.38707587662572923
+      ],
+      [
+        0.08750000000000001,
+        0.38707803168406796
+      ],
+      [
+        0.1,
+        0.3870802072189132
+      ]
+    ],
+    "revision": 8
+  },
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "full_macro_goal_achieved": false
+}

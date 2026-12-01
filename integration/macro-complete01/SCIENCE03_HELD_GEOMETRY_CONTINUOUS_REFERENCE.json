@@ -1,0 +1,56 @@
+{
+  "status": "HELD_GEOMETRY_CONTINUOUS_STOCK_HISTORY_REFERENCE_QUALIFIED_SELECTED",
+  "method": "Adaptive explicit RK4 step doubling of independent M,W,B,boundary ODE, native hydraulic inverse and64point wall midpoint quadrature; no interval/head-owner residual or epoch-memory integration reused.",
+  "records": [
+    {
+      "tolerance": 1e-11,
+      "final": [
+        0.3607777274232651,
+        0.0633997320066572,
+        0.0028061956320377377,
+        0.00815472105190129
+      ],
+      "head": -66.13430521425471,
+      "steps": 7,
+      "rhs_evaluations": 84,
+      "mass_error_max": 6.245004513516506e-17,
+      "seconds": 0.01921970024704933
+    },
+    {
+      "tolerance": 2.5e-12,
+      "final": [
+        0.3607777274189287,
+        0.0633997320057643,
+        0.002806195632017206,
+        0.008154721046671995
+      ],
+      "head": -66.13430522915223,
+      "steps": 8,
+      "rhs_evaluations": 96,
+      "mass_error_max": 9.020562075079397e-17,
+      "seconds": 0.014436000026762486
+    }
+  ],
+  "refinement_difference_max": 5.229296162756469e-12,
+  "implicit_errors": [
+    {
+      "n": 8,
+      "matrix": 0.0001691152060772083,
+      "macro": 2.8762928154374423e-06,
+      "reference": 2.1419943856820778e-10
+    },
+    {
+      "n": 16,
+      "matrix": 8.589230709554752e-05,
+      "macro": 1.4512338439159889e-06,
+      "reference": 1.0600757381282189e-10
+    },
+    {
+      "n": 32,
+      "matrix": 4.328938415637529e-05,
+      "macro": 7.289661640569323e-07,
+      "reference": 5.272722666468943e-11
+    }
+  ],
+  "qualification_limit": "Convergence on selected smooth fully wet held-open branch. No field-period time-accuracy, contact-event, matrix normalization calibration, global full-profile root or long-history cost admission."
+}

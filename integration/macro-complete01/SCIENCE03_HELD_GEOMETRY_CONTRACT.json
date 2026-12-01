@@ -1,0 +1,18 @@
+{
+  "status": "EXPERIMENTAL_CONSERVATIVE_DYNAMIC_GEOMETRY_HISTORY_COMPOSITION",
+  "baseline": "f0f4924566bb64a668a59329e07f2d772df13874",
+  "implementation": "tests/macro_complete01/science03_held_geometry.py",
+  "source_geometry": "Original layer1, fixed unit-height/reference grid, static volume .05, diameter10; original normal-shrink branch S=thetaS-theta. Minimum subsidence is actual binary64 thetaS-thetaCritical. On h in [-100,0], minimum subsidence exceeds natural subsidence. Predicted capacity is .05+max(0,.95*(S-Smin)/(1-Smin)). The previously qualified original branch gives this same capacity for either selected accepted crack origin; subsidence is not claimed equivalent outside positive-crack conditions.",
+  "domain": "One fully wet fixed material wall, existing water holds closing pore space open, no new inflow. Actual capacity C=W, physical margins W>=Cpred and W<=Cold; water level is exactly one. This is a declared branch of the intended operator, not a surrogate for moving-contact or whole-field qualification.",
+  "stocks": "Matrix M=.95*theta(h), pore water W. Independent boundary V=.001*(.5-h); dM/dt=V+J, dW/dt=-J. Eliminate W by the total water ledger and solve only the native head residual. Actual pore capacity follows W; geometry change never creates an exchange or removes water.",
+  "geometry_history": "Gamma=.4*sqrt(1-W). Retain initial uniform wet age .5 and initial S0 from declared smax and actual native initial theta. Each accepted epoch linearly interpolates Gamma; integrate B'=Gamma*S0/(2*sqrt(age)) exactly against sqrt(age). Store complete epochs, B, stocks, boundary and head together. Original theoretical moisture normalization is retained explicitly; B is not an actual-water inventory. Its independent physical normalization/calibration remains a scientific scope limit.",
+  "flux": "At the common candidate end state, phi=Gamma*smax*sqrt((thetaS+B-theta)/(thetaS-thetaR))/(2*sqrt(age)); pointwise max with native K/SorpFac Darcy flux along the full wall is integrated analytically using the clipped crossing. No domain-local event can clear Gamma.",
+  "root": "Reuse only outward arithmetic, source-coefficient hydraulic curves and bounded box-search machinery. A new complete interval-AD residual includes W derivatives, Gamma derivatives and the new theoretical-memory derivative. Reject boxes outside physical held-open margins, require a fully physical derivative box for root certification. Do not inherit the fixed-geometry monotonicity lemma. Certificate applies to the declared reconstructed real equations, not IEEE/libm error or the full original profile.",
+  "state": "S3G10001 experimental owner format validates native retention/stock, independent total water, geometry endpoints, age/reference reconstructed from every epoch, complete physical identity and checksum. Generic existing experimental Store supplies private proposal seals and stale/foreign/rejected-token controls.",
+  "budget": "Unchanged experimental Policy default20000 box/source evaluations, unchanged certificate maximum256 and scalar root maximum64. Full epoch validation is separately bounded by format length20001, as in the component; no production budget or long-history cost admission is changed or claimed. Maximum20 seconds per selected process route.",
+  "next_scope": ["Moving contact births/deaths with the same geometry history", "Saturation/desaturation and pressure composition", "Multiple cells/domains and preserved physical options", "History cost and actual original applications"],
+  "production_changed": false,
+  "original_day66_root": "UNKNOWN",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}

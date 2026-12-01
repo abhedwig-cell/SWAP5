@@ -1,0 +1,103 @@
+{
+  "status": "CONSERVATIVE_HELD_GEOMETRY_NATIVE_HISTORY_PATH_QUALIFIED_SELECTED",
+  "n": 16,
+  "smax": 0.03,
+  "contract": "SCIENCE03_HELD_GEOMETRY_CONTRACT.json",
+  "scope": "One fully wet held-open unit-height cell, actual native layer1 hydraulics; source-normal-shrink capacity map, declared smax control. No field run, no general moving-contact or production admission.",
+  "source_sha256": "f9f60e1298e1febb5beac11515e77d085192f8140a4269b8d5a72f71497ad211",
+  "seconds": [
+    4.363290800247341,
+    4.381920199841261
+  ],
+  "route_cap": 20,
+  "exact_o0_o2_state_and_native": true,
+  "exact_own_cold_followup": true,
+  "actual_work_refusal_immutable": true,
+  "direct_smaller_retry_exact": true,
+  "max_separate_stock_residual": 1.666544099986414e-15,
+  "max_proof_boxes": 24,
+  "initial_gamma": 0.3870634224204499,
+  "final_gamma": 0.38711214225552615,
+  "final": {
+    "time": 0.1,
+    "head": -66.43026603660505,
+    "matrix": 0.36069183511183317,
+    "macro": 0.06340118323960822,
+    "boundary": 0.008070279973420287,
+    "reference": 0.002806195526009632,
+    "epochs": [
+      [
+        0.0,
+        0.3870634224204499
+      ],
+      [
+        0.00625,
+        0.38706680239296465
+      ],
+      [
+        0.0125,
+        0.38707013239600285
+      ],
+      [
+        0.018750000000000003,
+        0.3870734137236307
+      ],
+      [
+        0.025,
+        0.38707664761433946
+      ],
+      [
+        0.03125,
+        0.3870798352544924
+      ],
+      [
+        0.037500000000000006,
+        0.38708297778149137
+      ],
+      [
+        0.043750000000000004,
+        0.38708607628668523
+      ],
+      [
+        0.05,
+        0.38708913181805166
+      ],
+      [
+        0.05625,
+        0.3870921453826702
+      ],
+      [
+        0.0625,
+        0.3870951179490085
+      ],
+      [
+        0.06875,
+        0.3870980504490428
+      ],
+      [
+        0.07500000000000001,
+        0.3871009437802193
+      ],
+      [
+        0.08125,
+        0.38710379880728174
+      ],
+      [
+        0.08750000000000001,
+        0.3871066163639689
+      ],
+      [
+        0.09375,
+        0.3871093972545947
+      ],
+      [
+        0.1,
+        0.38711214225552615
+      ]
+    ],
+    "revision": 16
+  },
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "full_macro_goal_achieved": false
+}
