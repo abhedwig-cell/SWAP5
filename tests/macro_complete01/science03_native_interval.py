@@ -84,12 +84,42 @@ def variable(x):return x if isinstance(x,V) else V(x)
 
 class Equations:
     def __init__(self,coefficients,old_matrix,old_level,dt,parallel,
-                 area=.2,inflow=.05,vertical=.001,boundary_head=.5,geometry=.0001,depth=1.):
+                 area=.2,inflow=.05,vertical=.001,boundary_head=.5,geometry=.0001,depth=1.,sorption=None):
         self.c=tuple(decimal(x) for x in coefficients)
         self.old_matrix=decimal(old_matrix);self.old_level=decimal(old_level);self.dt=decimal(dt)
         self.parallel=decimal(parallel);self.area=decimal(area);self.inflow=decimal(inflow)
         self.vertical=decimal(vertical);self.boundary_head=decimal(boundary_head)
         self.geometry=decimal(geometry);self.depth=decimal(depth)
+        self.sorption=sorption
+
+    def sorption_bounds(self,theta,level):
+        data=self.sorption;p=data['parameters'];alpha=decimal(p['alpha'])
+        gamma=decimal(p['wall_to_matrix']);smax=decimal(p['smax']);L=decimal(p['depth'])
+        deficit=(I(decimal(p['theta_s']))-theta.v)/self.c[24]
+        deficit=I(max(D(0),deficit.lo),max(D(0),deficit.hi))
+        end=decimal(data['end']);initial_age=decimal(data['initial_age'])
+        age=(I(initial_age)+end)**D('.5')
+        prefactor=I(L)*gamma*smax
+        reference=I(gamma)*decimal(data['initial_s0'])*age/self.c[24]
+        rate=prefactor*((deficit+reference)**alpha)/(2*age)
+        z0=decimal(data['initial_level'])
+        old_width=I(min(max(D(0),level.lo),z0),min(max(D(0),level.hi),z0))
+        amount=rate*old_width
+        # A previous cohort's full contribution safely bounds any clipped prefix.
+        for item in data['cohorts']:
+            begin,finish,speed,s0=map(decimal,item)
+            u0=(I(end)-finish)**D('.5');u1=(I(end)-begin)**D('.5')
+            span=u1-u0
+            g1=prefactor*((deficit+I(gamma)*s0*u1/self.c[24])**alpha)
+            upper=(speed*span*g1).hi
+            amount=amount+I(0,upper)
+        difference=level-self.old_level
+        new_width=I(max(D(0),difference.lo),max(D(0),difference.hi))
+        s0=smax*(deficit**alpha);span=I(self.dt)**D('.5')
+        g0=prefactor*(deficit**alpha)
+        g1=prefactor*((deficit+gamma*s0*span/self.c[24])**alpha)
+        contribution=new_width/self.dt*I((span*g0).lo,(span*g1).hi)
+        return amount+contribution
 
     def curves(self,h,region):
         c=self.c;r,s,ks,alpha,lam,n,m=c[:7];senpr=c[27]
@@ -117,7 +147,19 @@ class Equations:
         if level.v.lo<0:
             if derivative:raise ValueError('Derivative box crosses stock constraint')
             physical=V(I(0,level.v.hi))
-        flux=self.geometry*k*factor*(physical*physical/2-h*physical)
+        effective=self.geometry*k*factor
+        gradient=physical*physical/2-h*physical
+        flux=effective*gradient
+        if self.sorption is not None:
+            phi=self.sorption_bounds(theta,physical.v)
+            flux_value=I(max(phi.lo,flux.v.lo),phi.hi+flux.v.hi)
+            residual_value=(self.old_matrix-self.depth*theta.v)/self.dt+self.vertical*(self.boundary_head-h.v)+flux_value
+            if derivative:
+                # All Phi, shrinking-domain, and gradient contributions are nonpositive
+                # as h grows. Only the effective Darcy coefficient can increase J.
+                bound=-self.depth*theta.d/self.dt-self.vertical+I(0,max(D(0),effective.d.hi))*I(0,gradient.v.hi)
+                return V(residual_value,I('-Infinity',bound.hi)),level.v
+            return V(residual_value),level.v
         residual=(self.old_matrix-self.depth*theta)/self.dt+self.vertical*(self.boundary_head-h)+flux
         return residual,level.v
 
@@ -127,8 +169,10 @@ class Equations:
         # Source multiplication here is binary64 h105=1.05d0*h_enpr.
         wet_start=decimal(float(1.05)*float(entry))
         old=decimal(old_head)
-        if not old<wet_start<entry<0:raise ValueError('Certificate head box/seams')
-        pending=[(old,wet_start,'DRY'),(wet_start,entry,'POLYNOMIAL'),(entry,D(0),'WET')]
+        if not(old<0 and wet_start<entry<0):raise ValueError('Certificate head box/seams')
+        seams=[old]+[x for x in (wet_start,entry) if old<x<0]+[D(0)]
+        pending=[(a,b,'DRY' if a<wet_start else ('POLYNOMIAL' if a<entry else 'WET'))
+                 for a,b in zip(seams,seams[1:])]
         audit=[];roots=[];used=0
         while pending and used<budget:
             lo,hi,region=pending.pop();used+=1

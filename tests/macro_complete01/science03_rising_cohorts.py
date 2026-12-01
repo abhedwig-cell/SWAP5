@@ -65,11 +65,13 @@ class Model:
             last=boundary
         return 0.
 
-    def age_integral(self,c,end,theta,level,cohort_end_level,left_limit=False):
+    def age_integral(self,c,end,theta,level,cohort_end_level,left_limit=False,
+                     head_override=None,darcy_override=None):
         p=self.p;u0=math.sqrt(end-c.end);u1=math.sqrt(end-c.begin)
         def phi(a,b):return _sorption_integral(a,b,p,c.initial_sorptivity,theta,left_limit=left_limit)
-        if self.darcy==0:return phi(u0,u1)
-        head=(theta-p.theta_s)/self.retention_slope
+        coefficient=self.darcy if darcy_override is None else darcy_override
+        if coefficient==0:return phi(u0,u1)
+        head=(theta-p.theta_s)/self.retention_slope if head_override is None else head_override
         basehead=level-cohort_end_level-head
         if basehead < -8*math.ulp(max(abs(level),abs(cohort_end_level),abs(head),1.)):
             raise ValueError('Unsupported Darcy contact head')
@@ -78,7 +80,7 @@ class Model:
         offset=basehead-c.speed*age0
         def darcy(a,b):
             aa=max(0.,a*a-age0);bb=max(0.,b*b-age0)
-            return self.darcy*(basehead*(bb-aa)+c.speed*(bb*bb-aa*aa)/2)
+            return coefficient*(basehead*(bb-aa)+c.speed*(bb*bb-aa*aa)/2)
         def difference(u):
             if u==0:
                 if p.smax==0:limit=0.
@@ -86,10 +88,10 @@ class Model:
                 elif c.initial_sorptivity>0 and p.alpha<1:limit=math.inf
                 elif p.alpha==1:limit=p.depth*p.wall_to_matrix*p.smax*p.wall_to_matrix*c.initial_sorptivity/(2*(p.theta_s-p.theta_r))
                 else:limit=0.
-                return limit-self.darcy*basehead
+                return limit-coefficient*basehead
             reference=p.theta_s+p.wall_to_matrix*c.initial_sorptivity*u
             sorption=p.depth*p.wall_to_matrix*p.smax*((reference-theta)/(p.theta_s-p.theta_r))**p.alpha/(2*u)
-            return sorption-self.darcy*(basehead+c.speed*max(0.,u*u-age0))
+            return sorption-coefficient*(basehead+c.speed*max(0.,u*u-age0))
         if difference(u1)>=0:return phi(u0,u1)
         if difference(u0)<=0:return darcy(u0,u1)
         lo,hi=u0,u1
