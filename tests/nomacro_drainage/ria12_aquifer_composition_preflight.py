@@ -74,7 +74,12 @@ def main():
       reader=(output/'solute.f90').read_text(encoding='cp1252')
       assert reader.count("          call rdsdor ('cdraini',0.0d0,100.0d0,cdrain)\n          call ria12_aquifer_inputs_capture([daquif,poros,kfsat,decsat,cdrain])\n")==1
       native=(output/'macropore.f90').read_text(encoding='cp1252')
-      assert native.count('      call ria12_active_capture()\n      if (restoring) then')==1
+      capture='      call ria12_active_capture()\n';restore='      if (restoring) then'
+      assert native.count(capture)==1
+      prior_native=(parent_output/'macropore.f90').read_text(encoding='cp1252');assert prior_native.count(capture)==1
+      actual_between=native[native.index(capture)+len(capture):native.index(restore,native.index(capture))]
+      original_between=prior_native[prior_native.index(capture)+len(capture):prior_native.index(restore,prior_native.index(capture))]
+      assert actual_between==original_between,'Changed original pre-hydration pond/other guards'
       for restoring in ['.true.','.false.']:
        assert native.count('        call ria12_aquifer_inputs_checkpoint(unit,'+restoring+')\n        call ria12_active_checkpoint(unit,'+restoring+')')==1
       for field in ['donor_flags','unchanged_donor_objects','donor_modules','ttutil_modules','ttutil_library']:assert after[field]==before[field]
