@@ -25,7 +25,7 @@ def materialize(output):
             assert ria[offset:offset+len(card)]==card and SHA(card)==item['whole_literal_line_sha256']
             cards.append((item['key'],card))
         # Compose original daily reporting; keep the existing state guard strict.
-        for key in ['SWRES','PERIOD']:
+        for key in ['SWRES','PERIOD','CASE']:
             matches=list(re.finditer(rb'(?mi)^[ \t]*'+key.encode()+rb'[ \t]*=[^\r\n]*(?:\r\n|\n|$)',ria))
             assert len(matches)==1
             cards.append((key,matches[0][0]))
@@ -46,7 +46,7 @@ def materialize(output):
                             changed=changed[:offset]+after+changed[m.end():]
                         else:
                             offset=len(changed);before=b'';after=b'\n'+card;changed+=after
-                        edits.append(dict(key=key,offset=offset,before_hex=before.hex(),after_hex=after.hex(),original_RIA_card_sha256=SHA(card),role='REPORTING_COUNTER_POLICY' if key in ['SWRES','PERIOD'] else 'ORIGINAL_CONSTITUTIVE_INPUT'))
+                        edits.append(dict(key=key,offset=offset,before_hex=before.hex(),after_hex=after.hex(),original_RIA_card_sha256=SHA(card),role='REPORTING_COUNTER_POLICY' if key in ['SWRES','PERIOD','CASE'] else 'ORIGINAL_CONSTITUTIVE_INPUT'))
                     inverse=changed
                     for edit in reversed(edits):
                         offset=edit['offset'];before=bytes.fromhex(edit['before_hex']);after=bytes.fromhex(edit['after_hex'])
