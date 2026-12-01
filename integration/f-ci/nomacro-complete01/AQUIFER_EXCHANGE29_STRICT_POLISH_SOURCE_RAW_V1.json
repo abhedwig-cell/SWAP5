@@ -1,0 +1,433 @@
+{
+  "status": "DEFAULT_SOURCE_EXACT_TO_ACTUAL_ORIGINAL93F_STRICT_DIFF_ONLY_EXISTING_ONE_1E12_GUARD_NO_NEW_MODEL_QUALIFICATION",
+  "archive": "AQUIFER_EXCHANGE29_STRICT_POLISH_SOURCE_RAW_V1.zip",
+  "sha256": "acfd378a3040054cf9910f75740dd7ecfd4aa8987c4dc13ec8d21dc513086398",
+  "bytes": 797492,
+  "parts": [
+    {
+      "file": "AQUIFER_EXCHANGE29_STRICT_POLISH_SOURCE_RAW_V1.zip",
+      "bytes": 797492,
+      "sha256": "acfd378a3040054cf9910f75740dd7ecfd4aa8987c4dc13ec8d21dc513086398"
+    }
+  ],
+  "members": {
+    "O0/original/age_output_calendar_probe.f90": {
+      "bytes": 1406,
+      "sha256": "d9a20fdce0dc8ab3c5762a1b7f31b554d78eea5b170540dc025088c3fbf7f408"
+    },
+    "O0/original/boundtop.f90": {
+      "bytes": 12149,
+      "sha256": "e8ea2890edd6bdcf0446ce6e7c60562da23ecd6dc0019584b9ea6a2de9c24010"
+    },
+    "O0/original/headcalc.f90": {
+      "bytes": 27262,
+      "sha256": "fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b"
+    },
+    "O0/original/hybrid_age_output_state.f90": {
+      "bytes": 852,
+      "sha256": "4b1657194d82b50358f8abbde0b019ab7ecb67d870d57edce92d01079d0c2e31"
+    },
+    "O0/original/hybrid_step_budget.mod": {
+      "bytes": 1099,
+      "sha256": "fea8cd19ba097c0487ec766ecd545e1d61609f06459de05dc4fa3016ff22d4f7"
+    },
+    "O0/original/hybrid_step_budget.o": {
+      "bytes": 12352,
+      "sha256": "e000a43d12f7e5d184597a72d6cb5cc2af1a07b5cb13a417f1acc529869808bd"
+    },
+    "O0/original/integral.f90": {
+      "bytes": 34807,
+      "sha256": "34f11e21dab1a568bb273215ebb2808d1d9b5227d4fe2709cebfd5a5717e038a"
+    },
+    "O0/original/irrigation.f90": {
+      "bytes": 82594,
+      "sha256": "eed36446c49d3d5fc72b4f1765aecf69c39f8121098db9aeece57b7a691696b7"
+    },
+    "O0/original/macropore.f90": {
+      "bytes": 91401,
+      "sha256": "a2204a321d0db28d0a8284d5a01f2b47dc7869321ccb7260ecfecc63ad904ae4"
+    },
+    "O0/original/mod_aquifer_solute_reservoir.f90": {
+      "bytes": 6918,
+      "sha256": "260e6c62d8bfa285c36c357e3cda57b46a25b43df2dc1408125c7c1592350823"
+    },
+    "O0/original/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "O0/original/MOD_MvG_functions.f90": {
+      "bytes": 38682,
+      "sha256": "2dc93cba3c3b9a8b1743fcbeab794b2edd1c5c88f92e67ab34b03c21aefe52b8"
+    },
+    "O0/original/mod_original_output_receipt.f90": {
+      "bytes": 2735,
+      "sha256": "fef3897c3b59efb198f601f50e01ce1f206294a13d6003e7ddff8d12c1ac060e"
+    },
+    "O0/original/MOD_RIA.f90": {
+      "bytes": 92143,
+      "sha256": "4d267eb61e6ddbae7a43f2d225fff53bd8bc4b5fd29a519740188bdc03c7cca8"
+    },
+    "O0/original/original_cde_output_state.f90": {
+      "bytes": 3406,
+      "sha256": "4d8f762d469c787736caae5f42c9cda0b0744d7c53b701f3aecbd5a5d316b00b"
+    },
+    "O0/original/original_output_aquifer_domain.f90": {
+      "bytes": 1070,
+      "sha256": "0752ac561926e0a51cb4e0c1b868bce0a9e9eecd54d37add9ae4c13250362db1"
+    },
+    "O0/original/readswap.f90": {
+      "bytes": 61300,
+      "sha256": "a3c78b3662b4494bbbc5697047adba3fb857a92e541f3bfdd5e3f3b87b4ed628"
+    },
+    "O0/original/ria12_active_aquifer_native.f90": {
+      "bytes": 1672,
+      "sha256": "a23a6d0437837d5221e8b650b10b3e10d6583a94659c63374419b76a545b735d"
+    },
+    "O0/original/ria12_active_native.f90": {
+      "bytes": 7052,
+      "sha256": "af207a00f4b2cf80a71efe0af92415d8034e54def7938acc91d50a9f2b49e487"
+    },
+    "O0/original/solute.f90": {
+      "bytes": 58503,
+      "sha256": "a34b1e359ac1c00fa6ccf8306b6fdd257ce1e143116c33d96d5f1cc368bf925b"
+    },
+    "O0/original/swap.f90": {
+      "bytes": 29176,
+      "sha256": "c0ca2990ca6a260d224b85ff650671c2f32df14e5ab40e81b9f6531b69092be9"
+    },
+    "O0/original/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "O0/original/swap_csv_output.f90": {
+      "bytes": 136339,
+      "sha256": "f4c2ccd0e37e32748086b1da5687435deb422510efd01ef0e1a85384a2cc6c6e"
+    },
+    "O0/original/swap_main.f90": {
+      "bytes": 12044,
+      "sha256": "14968cff5afa9185e2b7353e7f6764aad06f406bd900562243a4e5217cc5b131"
+    },
+    "O0/original/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "O0/strict/age_output_calendar_probe.f90": {
+      "bytes": 1406,
+      "sha256": "d9a20fdce0dc8ab3c5762a1b7f31b554d78eea5b170540dc025088c3fbf7f408"
+    },
+    "O0/strict/boundtop.f90": {
+      "bytes": 12149,
+      "sha256": "e8ea2890edd6bdcf0446ce6e7c60562da23ecd6dc0019584b9ea6a2de9c24010"
+    },
+    "O0/strict/headcalc.f90": {
+      "bytes": 27330,
+      "sha256": "978033e3067c22da9525568e841ec38b6a032e9683c33a17943bd72fbfeef7f3"
+    },
+    "O0/strict/hybrid_age_output_state.f90": {
+      "bytes": 852,
+      "sha256": "4b1657194d82b50358f8abbde0b019ab7ecb67d870d57edce92d01079d0c2e31"
+    },
+    "O0/strict/hybrid_step_budget.mod": {
+      "bytes": 1099,
+      "sha256": "fea8cd19ba097c0487ec766ecd545e1d61609f06459de05dc4fa3016ff22d4f7"
+    },
+    "O0/strict/hybrid_step_budget.o": {
+      "bytes": 12352,
+      "sha256": "e000a43d12f7e5d184597a72d6cb5cc2af1a07b5cb13a417f1acc529869808bd"
+    },
+    "O0/strict/integral.f90": {
+      "bytes": 34807,
+      "sha256": "34f11e21dab1a568bb273215ebb2808d1d9b5227d4fe2709cebfd5a5717e038a"
+    },
+    "O0/strict/irrigation.f90": {
+      "bytes": 82594,
+      "sha256": "eed36446c49d3d5fc72b4f1765aecf69c39f8121098db9aeece57b7a691696b7"
+    },
+    "O0/strict/macropore.f90": {
+      "bytes": 91401,
+      "sha256": "a2204a321d0db28d0a8284d5a01f2b47dc7869321ccb7260ecfecc63ad904ae4"
+    },
+    "O0/strict/mod_aquifer_solute_reservoir.f90": {
+      "bytes": 6918,
+      "sha256": "260e6c62d8bfa285c36c357e3cda57b46a25b43df2dc1408125c7c1592350823"
+    },
+    "O0/strict/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "O0/strict/MOD_MvG_functions.f90": {
+      "bytes": 38682,
+      "sha256": "2dc93cba3c3b9a8b1743fcbeab794b2edd1c5c88f92e67ab34b03c21aefe52b8"
+    },
+    "O0/strict/mod_original_output_receipt.f90": {
+      "bytes": 2735,
+      "sha256": "fef3897c3b59efb198f601f50e01ce1f206294a13d6003e7ddff8d12c1ac060e"
+    },
+    "O0/strict/MOD_RIA.f90": {
+      "bytes": 92143,
+      "sha256": "4d267eb61e6ddbae7a43f2d225fff53bd8bc4b5fd29a519740188bdc03c7cca8"
+    },
+    "O0/strict/original_cde_output_state.f90": {
+      "bytes": 3406,
+      "sha256": "4d8f762d469c787736caae5f42c9cda0b0744d7c53b701f3aecbd5a5d316b00b"
+    },
+    "O0/strict/original_output_aquifer_domain.f90": {
+      "bytes": 1070,
+      "sha256": "0752ac561926e0a51cb4e0c1b868bce0a9e9eecd54d37add9ae4c13250362db1"
+    },
+    "O0/strict/readswap.f90": {
+      "bytes": 61300,
+      "sha256": "a3c78b3662b4494bbbc5697047adba3fb857a92e541f3bfdd5e3f3b87b4ed628"
+    },
+    "O0/strict/ria12_active_aquifer_native.f90": {
+      "bytes": 1672,
+      "sha256": "a23a6d0437837d5221e8b650b10b3e10d6583a94659c63374419b76a545b735d"
+    },
+    "O0/strict/ria12_active_native.f90": {
+      "bytes": 7052,
+      "sha256": "af207a00f4b2cf80a71efe0af92415d8034e54def7938acc91d50a9f2b49e487"
+    },
+    "O0/strict/RIA12_WATER_POLISH_BUILD_V1.json": {
+      "bytes": 849,
+      "sha256": "8db5ecbabce9ab1189537361a979dfd40c66b911036d1112f5d43f9a6110ac1d"
+    },
+    "O0/strict/solute.f90": {
+      "bytes": 58503,
+      "sha256": "a34b1e359ac1c00fa6ccf8306b6fdd257ce1e143116c33d96d5f1cc368bf925b"
+    },
+    "O0/strict/swap.f90": {
+      "bytes": 29176,
+      "sha256": "c0ca2990ca6a260d224b85ff650671c2f32df14e5ab40e81b9f6531b69092be9"
+    },
+    "O0/strict/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "O0/strict/swap_csv_output.f90": {
+      "bytes": 136339,
+      "sha256": "f4c2ccd0e37e32748086b1da5687435deb422510efd01ef0e1a85384a2cc6c6e"
+    },
+    "O0/strict/swap_main.f90": {
+      "bytes": 12044,
+      "sha256": "14968cff5afa9185e2b7353e7f6764aad06f406bd900562243a4e5217cc5b131"
+    },
+    "O0/strict/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "O2/original/age_output_calendar_probe.f90": {
+      "bytes": 1406,
+      "sha256": "d9a20fdce0dc8ab3c5762a1b7f31b554d78eea5b170540dc025088c3fbf7f408"
+    },
+    "O2/original/boundtop.f90": {
+      "bytes": 12149,
+      "sha256": "e8ea2890edd6bdcf0446ce6e7c60562da23ecd6dc0019584b9ea6a2de9c24010"
+    },
+    "O2/original/headcalc.f90": {
+      "bytes": 27262,
+      "sha256": "fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b"
+    },
+    "O2/original/hybrid_age_output_state.f90": {
+      "bytes": 852,
+      "sha256": "4b1657194d82b50358f8abbde0b019ab7ecb67d870d57edce92d01079d0c2e31"
+    },
+    "O2/original/hybrid_step_budget.mod": {
+      "bytes": 1099,
+      "sha256": "fea8cd19ba097c0487ec766ecd545e1d61609f06459de05dc4fa3016ff22d4f7"
+    },
+    "O2/original/hybrid_step_budget.o": {
+      "bytes": 12192,
+      "sha256": "dd438c094fbaa7e8b306962d0621176f3b014c74c60f923c742ae045bdff7358"
+    },
+    "O2/original/integral.f90": {
+      "bytes": 34807,
+      "sha256": "34f11e21dab1a568bb273215ebb2808d1d9b5227d4fe2709cebfd5a5717e038a"
+    },
+    "O2/original/irrigation.f90": {
+      "bytes": 82594,
+      "sha256": "eed36446c49d3d5fc72b4f1765aecf69c39f8121098db9aeece57b7a691696b7"
+    },
+    "O2/original/macropore.f90": {
+      "bytes": 91401,
+      "sha256": "a2204a321d0db28d0a8284d5a01f2b47dc7869321ccb7260ecfecc63ad904ae4"
+    },
+    "O2/original/mod_aquifer_solute_reservoir.f90": {
+      "bytes": 6918,
+      "sha256": "260e6c62d8bfa285c36c357e3cda57b46a25b43df2dc1408125c7c1592350823"
+    },
+    "O2/original/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "O2/original/MOD_MvG_functions.f90": {
+      "bytes": 38682,
+      "sha256": "2dc93cba3c3b9a8b1743fcbeab794b2edd1c5c88f92e67ab34b03c21aefe52b8"
+    },
+    "O2/original/mod_original_output_receipt.f90": {
+      "bytes": 2735,
+      "sha256": "fef3897c3b59efb198f601f50e01ce1f206294a13d6003e7ddff8d12c1ac060e"
+    },
+    "O2/original/MOD_RIA.f90": {
+      "bytes": 92143,
+      "sha256": "4d267eb61e6ddbae7a43f2d225fff53bd8bc4b5fd29a519740188bdc03c7cca8"
+    },
+    "O2/original/original_cde_output_state.f90": {
+      "bytes": 3406,
+      "sha256": "4d8f762d469c787736caae5f42c9cda0b0744d7c53b701f3aecbd5a5d316b00b"
+    },
+    "O2/original/original_output_aquifer_domain.f90": {
+      "bytes": 1070,
+      "sha256": "0752ac561926e0a51cb4e0c1b868bce0a9e9eecd54d37add9ae4c13250362db1"
+    },
+    "O2/original/readswap.f90": {
+      "bytes": 61300,
+      "sha256": "a3c78b3662b4494bbbc5697047adba3fb857a92e541f3bfdd5e3f3b87b4ed628"
+    },
+    "O2/original/ria12_active_aquifer_native.f90": {
+      "bytes": 1672,
+      "sha256": "a23a6d0437837d5221e8b650b10b3e10d6583a94659c63374419b76a545b735d"
+    },
+    "O2/original/ria12_active_native.f90": {
+      "bytes": 7052,
+      "sha256": "af207a00f4b2cf80a71efe0af92415d8034e54def7938acc91d50a9f2b49e487"
+    },
+    "O2/original/solute.f90": {
+      "bytes": 58503,
+      "sha256": "a34b1e359ac1c00fa6ccf8306b6fdd257ce1e143116c33d96d5f1cc368bf925b"
+    },
+    "O2/original/swap.f90": {
+      "bytes": 29176,
+      "sha256": "c0ca2990ca6a260d224b85ff650671c2f32df14e5ab40e81b9f6531b69092be9"
+    },
+    "O2/original/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "O2/original/swap_csv_output.f90": {
+      "bytes": 136339,
+      "sha256": "f4c2ccd0e37e32748086b1da5687435deb422510efd01ef0e1a85384a2cc6c6e"
+    },
+    "O2/original/swap_main.f90": {
+      "bytes": 12044,
+      "sha256": "14968cff5afa9185e2b7353e7f6764aad06f406bd900562243a4e5217cc5b131"
+    },
+    "O2/original/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "O2/strict/age_output_calendar_probe.f90": {
+      "bytes": 1406,
+      "sha256": "d9a20fdce0dc8ab3c5762a1b7f31b554d78eea5b170540dc025088c3fbf7f408"
+    },
+    "O2/strict/boundtop.f90": {
+      "bytes": 12149,
+      "sha256": "e8ea2890edd6bdcf0446ce6e7c60562da23ecd6dc0019584b9ea6a2de9c24010"
+    },
+    "O2/strict/headcalc.f90": {
+      "bytes": 27330,
+      "sha256": "978033e3067c22da9525568e841ec38b6a032e9683c33a17943bd72fbfeef7f3"
+    },
+    "O2/strict/hybrid_age_output_state.f90": {
+      "bytes": 852,
+      "sha256": "4b1657194d82b50358f8abbde0b019ab7ecb67d870d57edce92d01079d0c2e31"
+    },
+    "O2/strict/hybrid_step_budget.mod": {
+      "bytes": 1099,
+      "sha256": "fea8cd19ba097c0487ec766ecd545e1d61609f06459de05dc4fa3016ff22d4f7"
+    },
+    "O2/strict/hybrid_step_budget.o": {
+      "bytes": 12192,
+      "sha256": "dd438c094fbaa7e8b306962d0621176f3b014c74c60f923c742ae045bdff7358"
+    },
+    "O2/strict/integral.f90": {
+      "bytes": 34807,
+      "sha256": "34f11e21dab1a568bb273215ebb2808d1d9b5227d4fe2709cebfd5a5717e038a"
+    },
+    "O2/strict/irrigation.f90": {
+      "bytes": 82594,
+      "sha256": "eed36446c49d3d5fc72b4f1765aecf69c39f8121098db9aeece57b7a691696b7"
+    },
+    "O2/strict/macropore.f90": {
+      "bytes": 91401,
+      "sha256": "a2204a321d0db28d0a8284d5a01f2b47dc7869321ccb7260ecfecc63ad904ae4"
+    },
+    "O2/strict/mod_aquifer_solute_reservoir.f90": {
+      "bytes": 6918,
+      "sha256": "260e6c62d8bfa285c36c357e3cda57b46a25b43df2dc1408125c7c1592350823"
+    },
+    "O2/strict/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "O2/strict/MOD_MvG_functions.f90": {
+      "bytes": 38682,
+      "sha256": "2dc93cba3c3b9a8b1743fcbeab794b2edd1c5c88f92e67ab34b03c21aefe52b8"
+    },
+    "O2/strict/mod_original_output_receipt.f90": {
+      "bytes": 2735,
+      "sha256": "fef3897c3b59efb198f601f50e01ce1f206294a13d6003e7ddff8d12c1ac060e"
+    },
+    "O2/strict/MOD_RIA.f90": {
+      "bytes": 92143,
+      "sha256": "4d267eb61e6ddbae7a43f2d225fff53bd8bc4b5fd29a519740188bdc03c7cca8"
+    },
+    "O2/strict/original_cde_output_state.f90": {
+      "bytes": 3406,
+      "sha256": "4d8f762d469c787736caae5f42c9cda0b0744d7c53b701f3aecbd5a5d316b00b"
+    },
+    "O2/strict/original_output_aquifer_domain.f90": {
+      "bytes": 1070,
+      "sha256": "0752ac561926e0a51cb4e0c1b868bce0a9e9eecd54d37add9ae4c13250362db1"
+    },
+    "O2/strict/readswap.f90": {
+      "bytes": 61300,
+      "sha256": "a3c78b3662b4494bbbc5697047adba3fb857a92e541f3bfdd5e3f3b87b4ed628"
+    },
+    "O2/strict/ria12_active_aquifer_native.f90": {
+      "bytes": 1672,
+      "sha256": "a23a6d0437837d5221e8b650b10b3e10d6583a94659c63374419b76a545b735d"
+    },
+    "O2/strict/ria12_active_native.f90": {
+      "bytes": 7052,
+      "sha256": "af207a00f4b2cf80a71efe0af92415d8034e54def7938acc91d50a9f2b49e487"
+    },
+    "O2/strict/RIA12_WATER_POLISH_BUILD_V1.json": {
+      "bytes": 849,
+      "sha256": "8db5ecbabce9ab1189537361a979dfd40c66b911036d1112f5d43f9a6110ac1d"
+    },
+    "O2/strict/solute.f90": {
+      "bytes": 58503,
+      "sha256": "a34b1e359ac1c00fa6ccf8306b6fdd257ce1e143116c33d96d5f1cc368bf925b"
+    },
+    "O2/strict/swap.f90": {
+      "bytes": 29176,
+      "sha256": "c0ca2990ca6a260d224b85ff650671c2f32df14e5ab40e81b9f6531b69092be9"
+    },
+    "O2/strict/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "O2/strict/swap_csv_output.f90": {
+      "bytes": 136339,
+      "sha256": "f4c2ccd0e37e32748086b1da5687435deb422510efd01ef0e1a85384a2cc6c6e"
+    },
+    "O2/strict/swap_main.f90": {
+      "bytes": 12044,
+      "sha256": "14968cff5afa9185e2b7353e7f6764aad06f406bd900562243a4e5217cc5b131"
+    },
+    "O2/strict/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "ACTUAL_SOURCE_PROOF.json": {
+      "bytes": 60668,
+      "sha256": "20d130a882c088ed74ae8ffaf43d875a7cb2d0573ade20adc1be76755dbe3f8a"
+    }
+  },
+  "actual_source": "618b1cd49eb6950ac0de805c0aca342ad629638b",
+  "original_registered_selection_checkpoint": "61046b26e7",
+  "actual_emission_source_from_original_proof": true,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "canonical_admission": false
+}
