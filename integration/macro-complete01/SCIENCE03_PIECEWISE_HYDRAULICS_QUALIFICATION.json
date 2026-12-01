@@ -1,0 +1,32 @@
+{
+  "status": "SELECTED_PIECEWISE_NATIVE_HYDRAULIC_PRIMITIVES_QUALIFIED",
+  "source_checkpoint": "913cac7b971eed0f6ca86e4fd422cde0ca79d4bc",
+  "provider": "ORIGINAL_NATIVE_EQUIVALENT_FACTORED_RETENTION_FIT_V1",
+  "O0_O2_native_points_and_interval_outputs_exact": true,
+  "layers": 8,
+  "points": 88,
+  "seam_boxes": 24,
+  "work_each": 616,
+  "work_cap": 20000,
+  "route_cap": 20,
+  "reconstruction": "Actual DRY inverse below the qualified retention seam; rational inverse above it. Native point agreement checked on every scalar inverse. Intervals split at retention seam and K cap; union retains all applicable branch values and derivatives.",
+  "derivative": "Use simplified positive rational derivatives theta_prime=ab/(1+a*h)^2 and inverse_prime=ab/(ab-a*delta_theta)^2. Generic quotient interval AD loses cancellation and can include negative values in a wide box even though the exact derivative is positive. Original failed dependency control is retained.",
+  "points_native_theta_tolerance": 2e-14,
+  "points_native_capacity_tolerance": 2e-13,
+  "inverse_head_control_tolerance": 2e-10,
+  "all_selected_storage_and_inverse_branch_derivatives_positive": true,
+  "max_route_seconds": 0.6103465999476612,
+  "limitations": [
+    "Primitive source/constitutive controls only; no full-flux/crossover/time-event proof or seventh water step.",
+    "Frozen-real interval branch unions and sampled native agreement are not a formal IEEE/native interval enclosure.",
+    "Positive branch derivatives do not alone prove exact global continuity or a full-system root count across rounded coefficient seams.",
+    "No saturation/phase, arbitrary hydraulic option, full-field or canonical admission."
+  ],
+  "next": "Compose these qualified constitutive primitives into the same selected water predictor, structural bound and old/new flux-event/cut proofs. Preserve nonlinear birth maps, new native/provider identity, unchanged caps and separate stock gates. Test the fixed next step.53515625 from the sixth own state, with independent flux/native/retry controls before further trajectory admission.",
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false
+}
