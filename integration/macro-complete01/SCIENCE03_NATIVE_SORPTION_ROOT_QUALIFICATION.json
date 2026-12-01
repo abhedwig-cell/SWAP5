@@ -1,0 +1,1074 @@
+{
+  "scope": "Variable native retention,K(h),SorpFac and variable-alpha sorption on a common material wall with accepted initial wet age and new recruitment cohorts. Certified real-equation root count; measured O0/O2 native equality. Rising/unsaturated limit, not a full saturation or original112-head certificate.",
+  "O0_O2_steps_coefficients_and_native_exact": true,
+  "certified_cases": 9,
+  "all_interval_budget_controls_UNKNOWN": true,
+  "all_true_refusals_same_owner_retry_and_native_exact": true,
+  "production_changes": false,
+  "original_model_periods_launched": 0,
+  "controls": [
+    {
+      "optimization": "O0",
+      "sorption": true,
+      "scope": "Actual original MOD_MvG functions recompiled with named optimization; unchanged original O2 donor dependency pool, not whole-model O0/O2.",
+      "arithmetic_exact_rational_controls": 384,
+      "original_source": "a27252d216da65ce20ed3a173ade5404a0f31241ac87349edadb3b3ff9d63390",
+      "probe_source": "ed18ec093754b12d456d5a25e0bd5efbe9e81549b40f7f84b67436b9af2154e5",
+      "source_sha256": {
+        "science03_native_interval.py": "fe826f67a82e0f097b9b4e225d0d4afc37eb4a8ee6f17486f42ebf34b965f251",
+        "science03_native_head_step.py": "8f76c1a2f6dee465eddeda3aa699d4fa6528f7535912ef72dffdb0948ae1379f",
+        "science03_original_soil.py": "c8748c7e211b2401e530f951e4fd887ac045afc92cfe01811de17e962cf00194"
+      },
+      "coefficients": {
+        "1": [
+          0.055,
+          0.405,
+          1.0,
+          0.0289,
+          -10.502,
+          1.093,
+          0.08508691674290936,
+          0.0289,
+          -10.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.35000000000000003,
+          0.40499596670246457,
+          0.0004033297535455116,
+          0.9806938425028988,
+          0.0026876999999999977,
+          0.09299999999999997,
+          1.0850869167429094,
+          11.75268817204302,
+          1.2093140000000009,
+          -8.502,
+          -0.9149130832570906,
+          -11.502,
+          0.0,
+          -1.0,
+          1.0,
+          0.0,
+          0.09068569631381028,
+          1.5114065673617462e-06
+        ],
+        "3": [
+          0.1,
+          0.393,
+          0.17,
+          0.0075,
+          -14.455,
+          1.108,
+          0.09747292418772568,
+          0.0075,
+          -10.0,
+          0.17,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.29300000000000004,
+          0.3929992320851122,
+          7.679148877892672e-05,
+          0.994638891029577,
+          0.0008100000000000005,
+          0.1080000000000001,
+          1.0974729241877257,
+          10.259259259259254,
+          0.6548599999999992,
+          -12.455,
+          -0.9025270758122743,
+          -15.455,
+          0.0,
+          -1.0,
+          1.0,
+          0.0,
+          0.09070738743528522,
+          3.850251220012837e-07
+        ],
+        "7": [
+          0.01,
+          0.525,
+          1.37,
+          0.005,
+          -7.465,
+          1.08,
+          0.07407407407407418,
+          0.005,
+          -10.0,
+          1.37,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.515,
+          0.5249991363141893,
+          8.636858107591294e-05,
+          0.9971455234531524,
+          0.0004000000000000006,
+          0.08000000000000007,
+          1.0740740740740742,
+          13.49999999999998,
+          1.5627999999999993,
+          -5.465,
+          -0.9259259259259258,
+          -8.465,
+          0.0,
+          -1.0,
+          1.0,
+          0.0,
+          0.09070673959970957,
+          3.5367206385993933e-07
+        ]
+      },
+      "steps": [
+        {
+          "layer": 1,
+          "dt": 0.001,
+          "state": {
+            "time": 0.001,
+            "head": -99.55156901976534,
+            "matrix": 0.37103293371658785,
+            "level": 0.1502477970356782,
+            "boundary": 0.00010005156901976534,
+            "revision": 1,
+            "cohorts": [
+              {
+                "begin": 0.0,
+                "end": 0.001,
+                "speed": 0.24779703567820444,
+                "initial_sorptivity": 0.009345795029251078
+              }
+            ]
+          },
+          "boxes_used": 5,
+          "matrix_residual": 1.4705440641235579e-15,
+          "macro_residual": -1.470184922153922e-15
+        },
+        {
+          "layer": 1,
+          "dt": 0.01,
+          "state": {
+            "time": 0.01,
+            "head": -95.74983771630599,
+            "matrix": 0.37189988500224275,
+            "level": 0.15247527464812022,
+            "boundary": 0.0009624983771630599,
+            "revision": 1,
+            "cohorts": [
+              {
+                "begin": 0.0,
+                "end": 0.01,
+                "speed": 0.24752746481202237,
+                "initial_sorptivity": 0.009225756414668903
+              }
+            ]
+          },
+          "boxes_used": 5,
+          "matrix_residual": -2.262729933977248e-16,
+          "macro_residual": 2.2920033926343564e-16
+        },
+        {
+          "layer": 1,
+          "dt": 0.1,
+          "state": {
+            "time": 0.1,
+            "head": -71.4408258002016,
+            "matrix": 0.3781865732285582,
+            "level": 0.17469975453082845,
+            "boundary": 0.0071940825800201605,
+            "revision": 1,
+            "cohorts": [
+              {
+                "begin": 0.0,
+                "end": 0.1,
+                "speed": 0.24699754530828455,
+                "initial_sorptivity": 0.008303542117554005
+              }
+            ]
+          },
+          "boxes_used": 3,
+          "matrix_residual": -1.0148132334464322e-16,
+          "macro_residual": 1.0061396160665481e-16
+        },
+        {
+          "layer": 3,
+          "dt": 0.001,
+          "state": {
+            "time": 0.001,
+            "head": -99.21356088786229,
+            "matrix": 0.3794002166670244,
+            "level": 0.15024843903047952,
+            "boundary": 9.971356088786229e-05,
+            "revision": 1,
+            "cohorts": [
+              {
+                "begin": 0.0,
+                "end": 0.001,
+                "speed": 0.24843903047952476,
+                "initial_sorptivity": 0.006463286973142592
+              }
+            ]
+          },
+          "boxes_used": 3,
+          "matrix_residual": -6.549936374528054e-17,
+          "macro_residual": 6.289727853131533e-17
+        },
+        {
+          "layer": 3,
+          "dt": 0.01,
+          "state": {
+            "time": 0.01,
+            "head": -92.73851360799131,
+            "matrix": 0.3802360157725504,
+            "level": 0.15248280137880976,
+            "boundary": 0.0009323851360799131,
+            "revision": 1,
+            "cohorts": [
+              {
+                "begin": 0.0,
+                "end": 0.01,
+                "speed": 0.2482801378809768,
+                "initial_sorptivity": 0.006261531561084682
+              }
+            ]
+          },
+          "boxes_used": 3,
+          "matrix_residual": -1.921206249644314e-15,
+          "macro_residual": 1.9191462655165914e-15
+        },
+        {
+          "layer": 3,
+          "dt": 0.1,
+          "state": {
+            "time": 0.1,
+            "head": -57.74186176876947,
+            "matrix": 0.3851613821502933,
+            "level": 0.17481497469408055,
+            "boundary": 0.005824186176876947,
+            "revision": 1,
+            "cohorts": [
+              {
+                "begin": 0.0,
+                "end": 0.1,
+                "speed": 0.2481497469408056,
+                "initial_sorptivity": 0.00490689981046612
+              }
+            ]
+          },
+          "boxes_used": 3,
+          "matrix_residual": 2.5326962749261384e-16,
+          "macro_residual": -2.5153490401663703e-16
+        },
+        {
+          "layer": 7,
+          "dt": 0.001,
+          "state": {
+            "time": 0.001,
+            "head": -99.2247838278821,
+            "matrix": 0.511967008089473,
+            "level": 0.15024831258785537,
+            "boundary": 9.972478382788211e-05,
+            "revision": 1,
+            "cohorts": [
+              {
+                "begin": 0.0,
+                "end": 0.001,
+                "speed": 0.24831258785537602,
+                "initial_sorptivity": 0.004772431494313064
+              }
+            ]
+          },
+          "boxes_used": 3,
+          "matrix_residual": -5.1506379456639495e-16,
+          "macro_residual": 5.144064969993256e-16
+        },
+        {
+          "layer": 7,
+          "dt": 0.01,
+          "state": {
+            "time": 0.01,
+            "head": -92.81026585237532,
+            "matrix": 0.512803750072932,
+            "level": 0.15248149204403996,
+            "boundary": 0.0009331026585237533,
+            "revision": 1,
+            "cohorts": [
+              {
+                "begin": 0.0,
+                "end": 0.01,
+                "speed": 0.2481492044039968,
+                "initial_sorptivity": 0.004616690895436078
+              }
+            ]
+          },
+          "boxes_used": 3,
+          "matrix_residual": 1.6699966062794225e-15,
+          "macro_residual": -1.6683703030206942e-15
+        },
+        {
+          "layer": 7,
+          "dt": 0.1,
+          "state": {
+            "time": 0.1,
+            "head": -57.46198284464481,
+            "matrix": 0.5177069836737904,
+            "level": 0.17478080216945147,
+            "boundary": 0.005796198284464481,
+            "revision": 1,
+            "cohorts": [
+              {
+                "begin": 0.0,
+                "end": 0.1,
+                "speed": 0.2478080216945147,
+                "initial_sorptivity": 0.0035700248003241375
+              }
+            ]
+          },
+          "boxes_used": 3,
+          "matrix_residual": 1.7104373473131318e-15,
+          "macro_residual": -1.7113047090511202e-15
+        }
+      ],
+      "native_function_checks": [
+        {
+          "layer": 1,
+          "head": -1000.0,
+          "errors": [
+            0.0,
+            2.0296264668928643e-16
+          ]
+        },
+        {
+          "layer": 1,
+          "head": -100.0,
+          "errors": [
+            5.551115123125783e-17,
+            8.326672684688674e-17
+          ]
+        },
+        {
+          "layer": 1,
+          "head": -60.0,
+          "errors": [
+            5.551115123125783e-17,
+            6.106226635438361e-16
+          ]
+        },
+        {
+          "layer": 1,
+          "head": -10.5,
+          "errors": [
+            0.0,
+            1.1102230246251565e-16
+          ]
+        },
+        {
+          "layer": 1,
+          "head": -10.0,
+          "errors": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": 1,
+          "head": -1.0,
+          "errors": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": 1,
+          "head": 0.0,
+          "errors": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": 3,
+          "head": -1000.0,
+          "errors": [
+            5.551115123125783e-17,
+            6.938893903907228e-17
+          ]
+        },
+        {
+          "layer": 3,
+          "head": -100.0,
+          "errors": [
+            0.0,
+            1.1102230246251565e-16
+          ]
+        },
+        {
+          "layer": 3,
+          "head": -60.0,
+          "errors": [
+            5.551115123125783e-17,
+            6.245004513516506e-17
+          ]
+        },
+        {
+          "layer": 3,
+          "head": -10.5,
+          "errors": [
+            0.0,
+            3.885780586188048e-16
+          ]
+        },
+        {
+          "layer": 3,
+          "head": -10.0,
+          "errors": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": 3,
+          "head": -1.0,
+          "errors": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": 3,
+          "head": 0.0,
+          "errors": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": 7,
+          "head": -1000.0,
+          "errors": [
+            0.0,
+            1.0755285551056204e-16
+          ]
+        },
+        {
+          "layer": 7,
+          "head": -100.0,
+          "errors": [
+            0.0,
+            8.326672684688674e-17
+          ]
+        },
+        {
+          "layer": 7,
+          "head": -60.0,
+          "errors": [
+            1.1102230246251565e-16,
+            1.1102230246251565e-16
+          ]
+        },
+        {
+          "layer": 7,
+          "head": -10.5,
+          "errors": [
+            0.0,
+            1.176836406102666e-14
+          ]
+        },
+        {
+          "layer": 7,
+          "head": -10.0,
+          "errors": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": 7,
+          "head": -1.0,
+          "errors": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": 7,
+          "head": 0.0,
+          "errors": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "real_budget_refusal": "Native coefficient root not certified: UNKNOWN",
+      "same_failed_owner_retry_exact": true,
+      "all_own_restarts_exact": true,
+      "root_claim": "Exactly one root of declared real-valued reconstructed equations on the full declared pressure box. Native libm is not formally verified.",
+      "seconds": 0.9300010004080832
+    },
+    {
+      "optimization": "O2",
+      "sorption": true,
+      "scope": "Actual original MOD_MvG functions recompiled with named optimization; unchanged original O2 donor dependency pool, not whole-model O0/O2.",
+      "arithmetic_exact_rational_controls": 384,
+      "original_source": "a27252d216da65ce20ed3a173ade5404a0f31241ac87349edadb3b3ff9d63390",
+      "probe_source": "ed18ec093754b12d456d5a25e0bd5efbe9e81549b40f7f84b67436b9af2154e5",
+      "source_sha256": {
+        "science03_native_interval.py": "fe826f67a82e0f097b9b4e225d0d4afc37eb4a8ee6f17486f42ebf34b965f251",
+        "science03_native_head_step.py": "8f76c1a2f6dee465eddeda3aa699d4fa6528f7535912ef72dffdb0948ae1379f",
+        "science03_original_soil.py": "c8748c7e211b2401e530f951e4fd887ac045afc92cfe01811de17e962cf00194"
+      },
+      "coefficients": {
+        "1": [
+          0.055,
+          0.405,
+          1.0,
+          0.0289,
+          -10.502,
+          1.093,
+          0.08508691674290936,
+          0.0289,
+          -10.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.35000000000000003,
+          0.40499596670246457,
+          0.0004033297535455116,
+          0.9806938425028988,
+          0.0026876999999999977,
+          0.09299999999999997,
+          1.0850869167429094,
+          11.75268817204302,
+          1.2093140000000009,
+          -8.502,
+          -0.9149130832570906,
+          -11.502,
+          0.0,
+          -1.0,
+          1.0,
+          0.0,
+          0.09068569631381028,
+          1.5114065673617462e-06
+        ],
+        "3": [
+          0.1,
+          0.393,
+          0.17,
+          0.0075,
+          -14.455,
+          1.108,
+          0.09747292418772568,
+          0.0075,
+          -10.0,
+          0.17,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.29300000000000004,
+          0.3929992320851122,
+          7.679148877892672e-05,
+          0.994638891029577,
+          0.0008100000000000005,
+          0.1080000000000001,
+          1.0974729241877257,
+          10.259259259259254,
+          0.6548599999999992,
+          -12.455,
+          -0.9025270758122743,
+          -15.455,
+          0.0,
+          -1.0,
+          1.0,
+          0.0,
+          0.09070738743528522,
+          3.850251220012837e-07
+        ],
+        "7": [
+          0.01,
+          0.525,
+          1.37,
+          0.005,
+          -7.465,
+          1.08,
+          0.07407407407407418,
+          0.005,
+          -10.0,
+          1.37,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.515,
+          0.5249991363141893,
+          8.636858107591294e-05,
+          0.9971455234531524,
+          0.0004000000000000006,
+          0.08000000000000007,
+          1.0740740740740742,
+          13.49999999999998,
+          1.5627999999999993,
+          -5.465,
+          -0.9259259259259258,
+          -8.465,
+          0.0,
+          -1.0,
+          1.0,
+          0.0,
+          0.09070673959970957,
+          3.5367206385993933e-07
+        ]
+      },
+      "steps": [
+        {
+          "layer": 1,
+          "dt": 0.001,
+          "state": {
+            "time": 0.001,
+            "head": -99.55156901976534,
+            "matrix": 0.37103293371658785,
+            "level": 0.1502477970356782,
+            "boundary": 0.00010005156901976534,
+            "revision": 1,
+            "cohorts": [
+              {
+                "begin": 0.0,
+                "end": 0.001,
+                "speed": 0.24779703567820444,
+                "initial_sorptivity": 0.009345795029251078
+              }
+            ]
+          },
+          "boxes_used": 5,
+          "matrix_residual": 1.4705440641235579e-15,
+          "macro_residual": -1.470184922153922e-15
+        },
+        {
+          "layer": 1,
+          "dt": 0.01,
+          "state": {
+            "time": 0.01,
+            "head": -95.74983771630599,
+            "matrix": 0.37189988500224275,
+            "level": 0.15247527464812022,
+            "boundary": 0.0009624983771630599,
+            "revision": 1,
+            "cohorts": [
+              {
+                "begin": 0.0,
+                "end": 0.01,
+                "speed": 0.24752746481202237,
+                "initial_sorptivity": 0.009225756414668903
+              }
+            ]
+          },
+          "boxes_used": 5,
+          "matrix_residual": -2.262729933977248e-16,
+          "macro_residual": 2.2920033926343564e-16
+        },
+        {
+          "layer": 1,
+          "dt": 0.1,
+          "state": {
+            "time": 0.1,
+            "head": -71.4408258002016,
+            "matrix": 0.3781865732285582,
+            "level": 0.17469975453082845,
+            "boundary": 0.0071940825800201605,
+            "revision": 1,
+            "cohorts": [
+              {
+                "begin": 0.0,
+                "end": 0.1,
+                "speed": 0.24699754530828455,
+                "initial_sorptivity": 0.008303542117554005
+              }
+            ]
+          },
+          "boxes_used": 3,
+          "matrix_residual": -1.0148132334464322e-16,
+          "macro_residual": 1.0061396160665481e-16
+        },
+        {
+          "layer": 3,
+          "dt": 0.001,
+          "state": {
+            "time": 0.001,
+            "head": -99.21356088786229,
+            "matrix": 0.3794002166670244,
+            "level": 0.15024843903047952,
+            "boundary": 9.971356088786229e-05,
+            "revision": 1,
+            "cohorts": [
+              {
+                "begin": 0.0,
+                "end": 0.001,
+                "speed": 0.24843903047952476,
+                "initial_sorptivity": 0.006463286973142592
+              }
+            ]
+          },
+          "boxes_used": 3,
+          "matrix_residual": -6.549936374528054e-17,
+          "macro_residual": 6.289727853131533e-17
+        },
+        {
+          "layer": 3,
+          "dt": 0.01,
+          "state": {
+            "time": 0.01,
+            "head": -92.73851360799131,
+            "matrix": 0.3802360157725504,
+            "level": 0.15248280137880976,
+            "boundary": 0.0009323851360799131,
+            "revision": 1,
+            "cohorts": [
+              {
+                "begin": 0.0,
+                "end": 0.01,
+                "speed": 0.2482801378809768,
+                "initial_sorptivity": 0.006261531561084682
+              }
+            ]
+          },
+          "boxes_used": 3,
+          "matrix_residual": -1.921206249644314e-15,
+          "macro_residual": 1.9191462655165914e-15
+        },
+        {
+          "layer": 3,
+          "dt": 0.1,
+          "state": {
+            "time": 0.1,
+            "head": -57.74186176876947,
+            "matrix": 0.3851613821502933,
+            "level": 0.17481497469408055,
+            "boundary": 0.005824186176876947,
+            "revision": 1,
+            "cohorts": [
+              {
+                "begin": 0.0,
+                "end": 0.1,
+                "speed": 0.2481497469408056,
+                "initial_sorptivity": 0.00490689981046612
+              }
+            ]
+          },
+          "boxes_used": 3,
+          "matrix_residual": 2.5326962749261384e-16,
+          "macro_residual": -2.5153490401663703e-16
+        },
+        {
+          "layer": 7,
+          "dt": 0.001,
+          "state": {
+            "time": 0.001,
+            "head": -99.2247838278821,
+            "matrix": 0.511967008089473,
+            "level": 0.15024831258785537,
+            "boundary": 9.972478382788211e-05,
+            "revision": 1,
+            "cohorts": [
+              {
+                "begin": 0.0,
+                "end": 0.001,
+                "speed": 0.24831258785537602,
+                "initial_sorptivity": 0.004772431494313064
+              }
+            ]
+          },
+          "boxes_used": 3,
+          "matrix_residual": -5.1506379456639495e-16,
+          "macro_residual": 5.144064969993256e-16
+        },
+        {
+          "layer": 7,
+          "dt": 0.01,
+          "state": {
+            "time": 0.01,
+            "head": -92.81026585237532,
+            "matrix": 0.512803750072932,
+            "level": 0.15248149204403996,
+            "boundary": 0.0009331026585237533,
+            "revision": 1,
+            "cohorts": [
+              {
+                "begin": 0.0,
+                "end": 0.01,
+                "speed": 0.2481492044039968,
+                "initial_sorptivity": 0.004616690895436078
+              }
+            ]
+          },
+          "boxes_used": 3,
+          "matrix_residual": 1.6699966062794225e-15,
+          "macro_residual": -1.6683703030206942e-15
+        },
+        {
+          "layer": 7,
+          "dt": 0.1,
+          "state": {
+            "time": 0.1,
+            "head": -57.46198284464481,
+            "matrix": 0.5177069836737904,
+            "level": 0.17478080216945147,
+            "boundary": 0.005796198284464481,
+            "revision": 1,
+            "cohorts": [
+              {
+                "begin": 0.0,
+                "end": 0.1,
+                "speed": 0.2478080216945147,
+                "initial_sorptivity": 0.0035700248003241375
+              }
+            ]
+          },
+          "boxes_used": 3,
+          "matrix_residual": 1.7104373473131318e-15,
+          "macro_residual": -1.7113047090511202e-15
+        }
+      ],
+      "native_function_checks": [
+        {
+          "layer": 1,
+          "head": -1000.0,
+          "errors": [
+            0.0,
+            2.0296264668928643e-16
+          ]
+        },
+        {
+          "layer": 1,
+          "head": -100.0,
+          "errors": [
+            5.551115123125783e-17,
+            8.326672684688674e-17
+          ]
+        },
+        {
+          "layer": 1,
+          "head": -60.0,
+          "errors": [
+            5.551115123125783e-17,
+            6.106226635438361e-16
+          ]
+        },
+        {
+          "layer": 1,
+          "head": -10.5,
+          "errors": [
+            0.0,
+            1.1102230246251565e-16
+          ]
+        },
+        {
+          "layer": 1,
+          "head": -10.0,
+          "errors": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": 1,
+          "head": -1.0,
+          "errors": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": 1,
+          "head": 0.0,
+          "errors": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": 3,
+          "head": -1000.0,
+          "errors": [
+            5.551115123125783e-17,
+            6.938893903907228e-17
+          ]
+        },
+        {
+          "layer": 3,
+          "head": -100.0,
+          "errors": [
+            0.0,
+            1.1102230246251565e-16
+          ]
+        },
+        {
+          "layer": 3,
+          "head": -60.0,
+          "errors": [
+            5.551115123125783e-17,
+            6.245004513516506e-17
+          ]
+        },
+        {
+          "layer": 3,
+          "head": -10.5,
+          "errors": [
+            0.0,
+            3.885780586188048e-16
+          ]
+        },
+        {
+          "layer": 3,
+          "head": -10.0,
+          "errors": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": 3,
+          "head": -1.0,
+          "errors": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": 3,
+          "head": 0.0,
+          "errors": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": 7,
+          "head": -1000.0,
+          "errors": [
+            0.0,
+            1.0755285551056204e-16
+          ]
+        },
+        {
+          "layer": 7,
+          "head": -100.0,
+          "errors": [
+            0.0,
+            8.326672684688674e-17
+          ]
+        },
+        {
+          "layer": 7,
+          "head": -60.0,
+          "errors": [
+            1.1102230246251565e-16,
+            1.1102230246251565e-16
+          ]
+        },
+        {
+          "layer": 7,
+          "head": -10.5,
+          "errors": [
+            0.0,
+            1.176836406102666e-14
+          ]
+        },
+        {
+          "layer": 7,
+          "head": -10.0,
+          "errors": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": 7,
+          "head": -1.0,
+          "errors": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "layer": 7,
+          "head": 0.0,
+          "errors": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "real_budget_refusal": "Native coefficient root not certified: UNKNOWN",
+      "same_failed_owner_retry_exact": true,
+      "all_own_restarts_exact": true,
+      "root_claim": "Exactly one root of declared real-valued reconstructed equations on the full declared pressure box. Native libm is not formally verified.",
+      "seconds": 0.9157072002999485
+    }
+  ],
+  "floating_native_global_proof": false
+}

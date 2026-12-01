@@ -1,0 +1,40 @@
+{
+  "status": "VARIABLE_NATIVE_COEFFICIENT_AND_SORPTION_ROOT_LIMITS_QUALIFIED",
+  "source_checkpoint": "f0d66dead7ee3f7c715261465f9f9687014214ac",
+  "implementation": [
+    "tests/macro_complete01/science03_native_interval.py",
+    "tests/macro_complete01/science03_native_head_step.py"
+  ],
+  "contract": "SCIENCE03_NATIVE_ROOT_CONTRACT.json",
+  "qualification": [
+    "SCIENCE03_NATIVE_ROOT_QUALIFICATION.json",
+    "SCIENCE03_NATIVE_SORPTION_ROOT_QUALIFICATION.json"
+  ],
+  "result": "Nine Darcy-only and nine sorption/history steps on selected original soil layers1/3/7, old head-100cm, dt0.001/0.01/0.1day. Complete declared old-head-to0 real-equation boxes covered; exactly one root in each. Native source steps/coefficients/history payloads exact O0/O2; actual interval-budget refusal, same-owner smaller retry and own restart exact.",
+  "mathematical_authority": "Outward Decimal60 interval operations, explicit source seams and a strict derivative upper bound. Source-native coefficient values read from the actual original MOD_MvG. Real-equation certificate is distinct from sampled validation or formal IEEE/libm verification.",
+  "derivative_scope": "Variable native K and SorpFac are bounded, not assumed monotone. Positive derivative of effective Darcy coefficient is bounded above against negative storage/boundary slope. Philip and shrinking/recruitment-domain contributions are nonpositive for the declared0<=alpha<=1 history model.",
+  "negative_controls": [
+    "One-box budget returns UNKNOWN with unresolved boxes, and actual proposal refuses without changing accepted native bytes.",
+    "Fractional power at a saturation endpoint initially saw a negative outward-rounding bound of a known nonnegative sorption term. Intersect its enclosure with the mathematically known nonnegative domain; no physical coefficient, accuracy criterion or work budget changed."
+  ],
+  "scope_limits": [
+    "Frozen source-coefficient real-valued equations; not formal verification of native libm or an exact floating-point zero.",
+    "Selected rising/unsaturated one-cell contexts only; no full original112-head root count, saturation/history composition or original application admission.",
+    "Smax0.03 and initial wet age0.5day are declared process-control history inputs, not an assertion that the full original Andelst case uses those values."
+  ],
+  "production_changes": false,
+  "original_model_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "full_macro_goal_achieved": false,
+  "canonical_admission": false,
+  "canonical_reconciled": "03ed8c1158115a7d949c5b9ab1abb551bd438af3; unchanged since prior phase. No canonical merge or runtime composition performed.",
+  "route_limit_seconds": 20,
+  "selected_owner_routes_seconds_max": 1.1018189997412264,
+  "evidence": "SCIENCE03_NATIVE_ROOT_EVIDENCE.zip with source-bound actual coefficient arrays, complete interval audits, source-native payloads, O0/O2 libraries/build commands and retained numerical negative control.",
+  "current_dependency": "Registered science03-native-coefficient-root and its current O0/O2 source-function workers remain live assessor inputs; shared original source/dependency pool is unchanged and retained.",
+  "next_required_work": [
+    "Connect the certified variable native coefficient/history step to the explicit saturation event and pressure DAE under one owner; do not inherit the constant-conductance root proof at later states.",
+    "Close perched/attached topology, dynamic geometry, active finite-peak/diffusion options and bounded history cost before selecting the complete successor.",
+    "Compose the selected conservative operator into existing SWAP architecture after canonical reconciliation and qualify original day65/66 plus owning full applications."
+  ]
+}
