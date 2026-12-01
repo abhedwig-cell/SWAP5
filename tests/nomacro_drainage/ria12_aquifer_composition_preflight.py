@@ -1,0 +1,75 @@
+"""Actual source-only aquifer composition and unchanged old program proof."""
+from contextlib import ExitStack
+from pathlib import Path
+import argparse,hashlib,json,subprocess,sys
+R=Path(__file__).resolve().parents[2]
+sys.path[:0]=[str(R/'tests/nomacro_drainage'),str(R/'app/hybrid_water')]
+from analytical_hydraulic_archives import Archive
+from frost_boundary_git_archive import GitArchiveSource
+from ria12_aquifer_composition_inputs import PARENT,SHA,replace_token
+from ria12_inactive_aquifer_inputs import EXPECTED
+from ria12_inactive_aquifer_preflight import locations
+from ria12_temperature_routes_portable_bootstrap import native_parent
+from experimental_project import load,auxiliary_magic
+from ria12_active_state import selected
+from daily_host import build as emit
+
+
+def main():
+ p=argparse.ArgumentParser()
+ for name in ['inputs','reference-work','source-output','output']:p.add_argument('--'+name,type=Path,required=True)
+ a=p.parse_args();git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
+ head=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain=v1','--untracked-files=all','--ignored')
+ raw=(a.inputs/'SOURCE.json').read_bytes();source=json.loads(raw);assert source['actual_admitted_parent']==PARENT and len(source['records'])==22
+ assert a.source_output.is_dir() and not any(a.source_output.iterdir());a.output.mkdir()
+ q=dict(status='RUNNING_ACTUAL_AQUIFER_RIA_SOURCE_PREFLIGHT',actual_source=head,actual_controller_sha256=SHA(Path(__file__).read_bytes()),actual_input_SOURCE_sha256=SHA(raw),contexts=[],compiler_executions=0,model_executions=0,canonical_admission=False)
+ save=lambda:(a.output/'RESULT.json').write_bytes((json.dumps(q,indent=2)+'\n').encode());save()
+ try:
+  for stem,digest in EXPECTED.items():
+   with ExitStack() as stack:
+    old=Archive(GitArchiveSource(R,PARENT),stem,stack);assert old.record['sha256']==digest;addresses=locations(old,'Windows')
+    for item in source['records']:
+     if item['actual_original_input_archive']!=stem:continue
+     case=item['case'];original_case=item['actual_original_case'];inputs=a.inputs/case
+     for name,v in item['files'].items():assert SHA((inputs/name).read_bytes())==v['actual_sha256']
+     project=load(inputs,original_output=True,time_step_policy=item['declared_time_policy']);domain=selected(project)
+     assert domain['kind']=='cde_aquifer' and domain['drainage']==1 and domain['snow']==0 and auxiliary_magic(project)==b'S5RAQC01'
+     parent_inputs=a.source_output/'parent-inputs'/case;parent_inputs.mkdir(parents=True)
+     for name in item['files']:
+      b=(inputs/name).read_bytes()
+      if name=='swap.swp':b,_=replace_token(b,'SWBR',b'1',b'0')
+      dest=parent_inputs/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
+     parent=load(parent_inputs,original_output=True,time_step_policy=item['declared_time_policy']);prior_domain=selected(parent)
+     assert prior_domain['kind']=='cde' and dict(domain,kind='cde')==prior_domain and auxiliary_magic(parent)==b'S5RAPC01'
+     for opt in ['O0','O2']:
+      parent_output=a.source_output/'parent-programs'/case/opt;parent_output.mkdir(parents=True)
+      before=emit(a.reference_work,parent_output,budget_retry=True,runtime_checkpoint=True,kernel_opt=opt,project=parent,donor_opt=opt,source_only=True)
+      # Use the actual matching optimization's accepted original archive.
+      if opt=='O0':previous=old
+      else:
+       previous=Archive(GitArchiveSource(R,PARENT),stem.replace('_O0_','_O2_'),stack)
+      address=locations(previous,'Windows')[original_case]['archive_build'];identity=json.loads(previous.get(address+'/BUILD.json'))['identity']
+      assert set(before['generated'])==set(identity['donor_generated'])
+      for name,digest in before['generated'].items():
+       current=(parent_output/name).read_bytes();assert SHA(current)==digest;original=previous.get(address+'/'+name)
+       if stem.startswith('HYDRAULIC24_') and name=='ria12_active_native.f90':assert native_parent(current)==original
+       else:assert current==original,'Changed original zero-aquifer program: '+case+' '+name
+      output=a.source_output/'aquifer-programs'/case/opt;output.mkdir(parents=True)
+      after=emit(a.reference_work,output,budget_retry=True,runtime_checkpoint=True,kernel_opt=opt,project=project,donor_opt=opt,source_only=True)
+      assert after['actual_head']==before['actual_head']==head and after['compiler_executions']==after['model_executions']==before['compiler_executions']==before['model_executions']==0
+      assert all(SHA((output/name).read_bytes())==digest for name,digest in after['generated'].items())
+      for name,path in [('mod_aquifer_solute_reservoir.f90',R/'src/process/mod_aquifer_solute_reservoir.f90'),('original_output_aquifer_domain.f90',R/'app/hybrid_water/original_output_aquifer_domain.f90'),('ria12_active_native.f90',R/'app/hybrid_water/ria12_active_native.f90')]:
+       assert (output/name).read_bytes()==path.read_bytes(),'Changed existing physical/native provider: '+name
+      for field in ['donor_flags','unchanged_donor_objects','donor_modules','ttutil_modules','ttutil_library']:assert after[field]==before[field]
+      changed=sorted(name for name in set(before['generated'])|set(after['generated']) if before['generated'].get(name)!=after['generated'].get(name))
+      q['contexts'].append(dict(case=case,optimization=opt,actual_domain=domain,actual_zero_aquifer_domain=prior_domain,actual_accepted_archive=previous.record['archive'],actual_accepted_archive_sha256=previous.record['sha256'],actual_original_BUILD_sha256=SHA(previous.get(address+'/BUILD.json')),complete_old_zero_aquifer_program_closure=True,zero_aquifer_input_is_program_comparison_not_old_trajectory_rebinding=True,actual_zero_aquifer_emission=before,actual_aquifer_emission=after,actual_changed_or_added_generated_sources=changed,existing_physical_AQ_and_RIA_providers_literal=True));save()
+      print('ACTUAL_AQUIFER_RIA_PROGRAM_SDK_AND_OLD_PROGRAM_CLOSURE_PASS',opt,case,flush=True)
+  assert len(q['contexts'])==44
+  q['status']='TWENTY_TWO_CURRENT_AQUIFER_RIA_DOMAINS44_SOURCE_SDK_CLOSURES_OLD_PROGRAMS_EXACT_PASS_NOT_MODEL_QUALIFIED'
+ except Exception as error:q.update(status='FAILED_ACTUAL_AQUIFER_RIA_SOURCE_PREFLIGHT_NOT_QUALIFIED',error=repr(error));raise
+ finally:save()
+ assert git('rev-parse','HEAD').decode().strip()==head and not git('status','--porcelain=v1','--untracked-files=all','--ignored')
+ print(q['status'],flush=True)
+
+
+if __name__=='__main__':main()
