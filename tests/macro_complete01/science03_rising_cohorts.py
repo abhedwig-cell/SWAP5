@@ -27,12 +27,41 @@ class State:
 
 
 class Model:
-    def __init__(self,p=Parameters(smax=.03),area=.2,inflow=.05,initial_matrix=.2):
+    def __init__(self,p=Parameters(smax=.03),area=.2,inflow=.05,initial_matrix=.2,
+                 darcy=0.,retention_slope=.1):
         self.p,self.area,self.inflow,self.initial_matrix=p,area,inflow,initial_matrix
+        if not (math.isfinite(darcy) and darcy>=0 and math.isfinite(retention_slope) and retention_slope>0):
+            raise ValueError('Cohort Darcy parameters')
+        self.darcy,self.retention_slope=darcy,retention_slope
         if not (p.theta_r*p.depth<initial_matrix<p.theta_s*p.depth and area>0 and inflow>0 and 0<=p.alpha<=1):
             raise ValueError('Cohort physical bounds')
 
-    def identity(self):return dict(parameters=asdict(self.p),area=self.area,inflow=self.inflow,initial_matrix=self.initial_matrix)
+    def identity(self):return dict(parameters=asdict(self.p),area=self.area,inflow=self.inflow,initial_matrix=self.initial_matrix,
+                                   darcy=self.darcy,retention_slope=self.retention_slope)
+
+    def age_integral(self,c,end,theta,level,cohort_end_level):
+        p=self.p;u0=math.sqrt(end-c.end);u1=math.sqrt(end-c.begin)
+        def phi(a,b):return _sorption_integral(a,b,p,c.initial_sorptivity,theta)
+        if self.darcy==0:return phi(u0,u1)
+        head=(theta-p.theta_s)/self.retention_slope
+        offset=level-cohort_end_level-head
+        if offset<0:raise ValueError('Unsupported Darcy contact head')
+        def darcy(a,b):
+            return self.darcy*(offset*(b*b-a*a)+c.speed*(b**4-a**4)/2)
+        def difference(u):
+            if u==0:return math.inf if p.smax>0 else -self.darcy*offset
+            reference=p.theta_s+p.wall_to_matrix*c.initial_sorptivity*u
+            sorption=p.depth*p.wall_to_matrix*p.smax*((reference-theta)/(p.theta_s-p.theta_r))**p.alpha/(2*u)
+            return sorption-self.darcy*(offset+c.speed*u*u)
+        if difference(u1)>=0:return phi(u0,u1)
+        if difference(u0)<=0:return darcy(u0,u1)
+        lo,hi=u0,u1
+        for _ in range(64):
+            mid=(lo+hi)/2
+            if difference(mid)>0:lo=mid
+            else:hi=mid
+        crossing=(lo+hi)/2
+        return phi(u0,crossing)+darcy(crossing,u1)
 
     def theta(self,state):return (self.initial_matrix+self.inflow*state.time-self.area*state.level)/self.p.depth
 
@@ -64,10 +93,12 @@ class Model:
             s0=p.smax*((p.theta_s-theta)/(p.theta_s-p.theta_r))**p.alpha
             speed=(level-old.level)/dt
             amount=0.
+            cohort_level=0.
             for c in (*old.cohorts,Cohort(old.time,end,speed,s0)):
                 calls+=1
                 if calls>budget:raise RuntimeError('Declared cohort age-integral work limit')
-                amount+=c.speed*_sorption_integral(math.sqrt(end-c.end),math.sqrt(end-c.begin),p,c.initial_sorptivity,theta)
+                cohort_level+=c.speed*(c.end-c.begin)
+                amount+=c.speed*self.age_integral(c,end,theta,level,cohort_level)
             return self.area*speed+amount-self.inflow,s0,speed,theta
         lo=old.level;hi=lo+self.inflow*dt/self.area
         rlo=residual(lo)[0];rhi=residual(hi)[0]
