@@ -1,0 +1,20 @@
+{
+  "status": "RISING_CONTINUUM_REFERENCE_QUALIFIED_VARIABLE_ALPHA_COMPOSITION_OPEN",
+  "source_checkpoint": "6bbb50a8bf7d598f8f663e20f63b6b0264b15709",
+  "physics": "SCIENCE03_RISING_ABEL_CONTRACT.json",
+  "qualification": "SCIENCE03_RISING_ABEL_QUALIFICATION.json",
+  "O0_O2": "SCIENCE03_RISING_ABEL_O0_O2.json",
+  "findings": [
+    "Rising continuum contact and active inflow conserve R*t=W+matrix_gain. Uncapped alpha0 exact Abel/Volterra solution recovered by time refinement.",
+    "Newest nonzero point-patch rate can exceed inflow even at original cap1000. Receding point-switch algorithm cannot be extended to rising contacts by assumption.",
+    "Own full accepted history survives restart; actual history-work refusal and smaller retry are exact. O0/O2 independent compiled reference exact; Python/Fortran level difference8.33e-17."
+  ],
+  "production_changes": false,
+  "original_model_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "full_macro_goal_achieved": false,
+  "next_required_work": [
+    "Compose variable-alpha/common-theta sorption with continuously recruited material-wall cohorts; derive a causal scalar stock/history solve and qualify against the Abel limit.",
+    "Then close saturated bidirectional/perched/dynamic geometry and production composition/admission."
+  ]
+}

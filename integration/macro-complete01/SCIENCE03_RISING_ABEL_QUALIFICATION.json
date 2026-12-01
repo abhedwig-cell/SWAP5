@@ -1,0 +1,130 @@
+{
+  "scope": "Continuous rising material wall and active external supply in an initially empty reservoir. Alpha0/zero Darcy analytical Volterra reference, not original SWAP qualification.",
+  "physics": {
+    "area": 0.2,
+    "inflow": 0.05,
+    "sorption": 0.12,
+    "peak": null
+  },
+  "refinement": [
+    {
+      "steps": 8,
+      "level": 0.1730869247727724,
+      "analytic_level": 0.17663946373078276,
+      "error": 0.0035525389580103595,
+      "final_rate": 0.15119054813690597,
+      "analytic_final_rate": 0.1499436317431601,
+      "macro": 0.034617384954554485,
+      "matrix_gain": 0.015382615045445518,
+      "max_balance_residual": 6.938893903907228e-18
+    },
+    {
+      "steps": 16,
+      "level": 0.17478187463868397,
+      "analytic_level": 0.17663946373078276,
+      "error": 0.0018575890920987936,
+      "final_rate": 0.15060576540176449,
+      "analytic_final_rate": 0.1499436317431601,
+      "macro": 0.034956374927736795,
+      "matrix_gain": 0.015043625072263207,
+      "max_balance_residual": 6.938893903907228e-18
+    },
+    {
+      "steps": 32,
+      "level": 0.175682890413145,
+      "analytic_level": 0.17663946373078276,
+      "error": 0.0009565733176377655,
+      "final_rate": 0.15028796276997705,
+      "analytic_final_rate": 0.1499436317431601,
+      "macro": 0.035136578082629,
+      "matrix_gain": 0.014863421917371,
+      "max_balance_residual": 1.3877787807814457e-17
+    },
+    {
+      "steps": 64,
+      "level": 0.17615167093772932,
+      "analytic_level": 0.17663946373078276,
+      "error": 0.00048779279305344314,
+      "final_rate": 0.15012035136506072,
+      "analytic_final_rate": 0.1499436317431601,
+      "macro": 0.03523033418754586,
+      "matrix_gain": 0.01476966581245414,
+      "max_balance_residual": 1.3877787807814457e-17
+    },
+    {
+      "steps": 128,
+      "level": 0.17639229638336812,
+      "analytic_level": 0.17663946373078276,
+      "error": 0.0002471673474146452,
+      "final_rate": 0.15003356351657976,
+      "analytic_final_rate": 0.1499436317431601,
+      "macro": 0.03527845927667363,
+      "matrix_gain": 0.014721540723326376,
+      "max_balance_residual": 1.3877787807814457e-17
+    },
+    {
+      "steps": 256,
+      "level": 0.17651474782989718,
+      "analytic_level": 0.17663946373078276,
+      "error": 0.00012471590088558582,
+      "final_rate": 0.14998914332337848,
+      "analytic_final_rate": 0.1499436317431601,
+      "macro": 0.03530294956597944,
+      "matrix_gain": 0.014697050434020566,
+      "max_balance_residual": 1.3877787807814457e-17
+    },
+    {
+      "steps": 512,
+      "level": 0.176576711808247,
+      "analytic_level": 0.17663946373078276,
+      "error": 6.275192253576978e-05,
+      "final_rate": 0.14996657787725057,
+      "analytic_final_rate": 0.1499436317431601,
+      "macro": 0.0353153423616494,
+      "matrix_gain": 0.014684657638350605,
+      "max_balance_residual": 1.3877787807814457e-17
+    },
+    {
+      "steps": 1024,
+      "level": 0.17660795010607225,
+      "analytic_level": 0.17663946373078276,
+      "error": 3.151362471051633e-05,
+      "final_rate": 0.1499551714513129,
+      "analytic_final_rate": 0.1499436317431601,
+      "macro": 0.035321590021214454,
+      "matrix_gain": 0.014678409978785549,
+      "max_balance_residual": 1.3877787807814457e-17
+    },
+    {
+      "steps": 2048,
+      "level": 0.1766236586609781,
+      "analytic_level": 0.17663946373078276,
+      "error": 1.580506980466967e-05,
+      "final_rate": 0.14994942499337563,
+      "analytic_final_rate": 0.1499436317431601,
+      "macro": 0.03532473173219562,
+      "matrix_gain": 0.014675268267804381,
+      "max_balance_residual": 1.3877787807814457e-17
+    }
+  ],
+  "initial_total_absorption_rate": 0.0,
+  "exact_level": 0.17663946373078276,
+  "exact_final_velocity": 0.1499436317431601,
+  "exact_total_absorption_rate": 0.02001127365136798,
+  "native_exact": true,
+  "real_work_refusal": "Declared Abel history-work limit",
+  "direct_smaller_retry_exact": true,
+  "cap1000": {
+    "level": 0.1765169634672744,
+    "macro": 0.03530339269345489,
+    "matrix_gain": 0.014696607306545116
+  },
+  "point_patch_capped_counterexample": {
+    "inflow": 0.05,
+    "patch_weight": 0.0078125,
+    "cap": 1000.0,
+    "initial_new_patch_rate": 7.8125,
+    "finding": "New point-patch rate7.8125 exceeds inflow0.05; do not extend the receding point-switch algorithm to rising fronts without a continuum/contact law."
+  },
+  "seconds": 2.323637599591166
+}
