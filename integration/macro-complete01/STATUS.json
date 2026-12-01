@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "SCIENCE03_INITIAL_DRY_SATURATION_RAY_AND_SATURATED_PRESSURE_PHASE_QUALIFIED_SELECTED",
+  "stage": "SCIENCE03_ONE_WAY_PHASE_QUALIFIED_AND_DESATURATION_ACTIVATION_CONTRACT_DERIVED",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -11,7 +11,7 @@
   "MACRO_NUMERICAL_QUALIFICATION": "PARTIAL_SELECTED_CURRENT_DIFFERENTIAL_AND_REJECTION_ONLY",
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
   "MACRO_RELEASE_READINESS": "NOT_READY",
-  "current_hypothesis": "The intrinsic-basis material owner now crosses its certified initial-dry saturation ray without stock/reference/history jumps and continues under one saturated pressure/stock owner with both explicit Youngs/Ernst unit-cell dry-wall options. O0/O2 native/history/rollback/retry are exact, and independent real128 saturated polynomials agree. The proof covers declared real quadrature equations only; arbitrary-prefix saturation, desaturation, overflow, topology, complete accuracy and field integration remain open. Original full day66 root remains UNKNOWN; whole production science RouteC.",
+  "current_hypothesis": "The intrinsic-basis material owner now crosses its certified initial-dry saturation ray without stock/reference/history jumps and continues under one saturated pressure/stock owner with both explicit Youngs/Ernst unit-cell dry-wall options. O0/O2 native/history/rollback/retry are exact, and independent real128 saturated polynomials agree. The proof covers declared real quadrature equations only; arbitrary-prefix saturation, desaturation, overflow, topology, complete accuracy and field integration remain open. Original full day66 root remains UNKNOWN; whole production science RouteC. The desaturation contract now distinguishes physical wet-birth age from absorption activation: close the old absorption epoch at saturation, retain its cumulative history, and open a fresh theta_s/zero-active-reference epoch on release. The exact alpha1/2 drainage limit and original-layer1 near-onset asymptotic/refinement controls support that contract; no native cyclic implementation or finite-pore drainage qualification is claimed.",
   "first_code_change": "src/legacy/b1_10_port/headcalc.f90: reuse unchanged criteria; refresh macro rates/residual at provisional convergence. Existing typed legacy-fldtmin validation stays unchanged.",
   "interfaces_changed": [],
   "invariants_affected": [
@@ -28,7 +28,7 @@
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Close the absorption activation-epoch/reference contract for desaturation while retaining physical wet-birth history and accumulated common T. Qualify an independently derived drainage-onset limit before cycle implementation. Then establish arbitrary-prefix event/root guards, complete phase-cycle accuracy/topology and bounded history cost before canonical/full-profile integration. No original field period has been repeated.",
+  "next_action": "Implement explicit absorption activation time, active theoretical reference and separately retained cumulative closed-epoch contribution in the same intrinsic-basis phase owner. Keep wet-birth geometry unchanged and use a new typed codec; never silently revive S3P00001 sorption histories or subtract large all-time counters to recover a tiny deficit. Qualify native-coupled drainage/release and one complete phase cycle O0/O2 within20seconds, then arbitrary-prefix saturation/root guards, complete topology/history cost and field/canonical integration.",
   "recovery_point": "integration/macro-complete01/STATUS.json; CONTRACT.md; RECONCILIATION.json",
   "baseline_discriminator": {
     "optimization": "O0",
@@ -264,6 +264,9 @@
     "lateral_basis_qualification": "SCIENCE03_LATERAL_BASIS_QUALIFICATION.json",
     "lateral_basis_preservation": "SCIENCE03_LATERAL_BASIS_PRESERVATION.json",
     "unified_phase_qualification": "SCIENCE03_UNIFIED_PHASE_QUALIFICATION.json",
-    "unified_phase_preservation": "SCIENCE03_UNIFIED_PHASE_PRESERVATION.json"
+    "unified_phase_preservation": "SCIENCE03_UNIFIED_PHASE_PRESERVATION.json",
+    "desaturation_memory_contract": "SCIENCE03_DESATURATION_MEMORY_CONTRACT.json",
+    "desaturation_onset_qualification": "SCIENCE03_DESATURATION_ONSET_QUALIFICATION.json",
+    "desaturation_onset_preservation": "SCIENCE03_DESATURATION_ONSET_PRESERVATION.json"
   }
 }
