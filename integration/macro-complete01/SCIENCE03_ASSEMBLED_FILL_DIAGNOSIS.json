@@ -1,0 +1,215 @@
+{
+  "status": "OWN_COMPLETE_SELECTED_FILL_ROOT_NUMERICALLY_QUALIFIED_NATIVE_PHASE_OPEN",
+  "source_checkpoint": "ee21dde722f79f3b602f5519bda7359e4c31eb1a",
+  "input_native_sha256": "7cf3b940fc4deb6699e99f444bc694cc3b4a18b3156135bf0fb4c8083af90f86",
+  "O0_O2_native_provider_results_exact": true,
+  "host_native_unchanged": true,
+  "actual_root_proposal": {
+    "duration": 0.0024458805543087197,
+    "source_work": 19877,
+    "work_cap": 20000,
+    "interval_boxes": 63,
+    "residual_cm": [
+      -5.181224880796816e-16,
+      5.181244228034356e-16
+    ],
+    "separate_inventories": {
+      "matrix_target_cm": 0.38475,
+      "macro_target_cm": 0.0020025670522139482,
+      "matrix_from_flux_cm": [
+        0.3847499999999995,
+        0.3847500000000005
+      ],
+      "macro_from_flux_cm": [
+        0.00200256705221343,
+        0.0020025670522144665
+      ],
+      "total_path_balance_cm": -4.445228907190568e-18
+    },
+    "max_separate_inventory_difference_cm": 5.182486384480711e-16,
+    "derivation": "One immutable original history preparation. Solve Darcy-only duration, then an explicitly approximate affine-clock pilot initializes the physical evaluation. Recompute all continuous old guards, analytic startup and aligned old/new clock-envelope integrals under the same counter. Correct duration using an outward bound for the full positive-excess derivative; max is1-Lipschitz. No component result/proof/flux or earlier root duration is read by the proposal."
+  },
+  "duration_transport": {
+    "duration_interval": [
+      "0.0024458805542681553470141242456747932010330259799957275390625",
+      "0.0024458805543087201207763659027705216431058943271636962890625"
+    ],
+    "old_derivative_upper": "0.00111664519654335834856401512373485777805037899630068416245388",
+    "new_derivative_upper": "0.000135110516514875407629604685544794306077521903539454215933022",
+    "total_derivative_upper": "0.00125175571305823375619361980927965208412790089984013837838691",
+    "inventory_transport_error_upper": "5.07761015807899219984848454735085624363404901486019403702474E-17",
+    "rows": [
+      {
+        "cohort": 0,
+        "minimum_gap": "0.00102522667430671646906257336380937928725718748337286667819650",
+        "potential_inventory_upper": "4.83504759264836249810650257761312492736260073002493030032544E-7",
+        "duration_derivative_upper": "0.000297643249391454876975547097961218085659585564711956663377299"
+      },
+      {
+        "cohort": 1,
+        "minimum_gap": "0.000116527202443093779959933592198912947036668846598009610514059",
+        "potential_inventory_upper": "0.00000121344276865114333483932082232965646119425913219510237109002",
+        "duration_derivative_upper": "0.000768935579399808185579440933385254803615237364801625596831449"
+      },
+      {
+        "cohort": 2,
+        "minimum_gap": "0.0000912921065428448122557330497816752074235424473161138555269499",
+        "potential_inventory_upper": "1.01066083707638533127502628998692016767075367497783942555774E-8",
+        "duration_derivative_upper": "0.00000646137011981466689941698827792266065094878220809961954092336"
+      },
+      {
+        "cohort": 3,
+        "minimum_gap": "0.0000665849883120049829590992998726453250728757455441904568167099",
+        "potential_inventory_upper": "9.60837960212663857044359679773255926256944887631298682789253E-9",
+        "duration_derivative_upper": "0.00000623570093597223291005264216316375222846365154353466742154571"
+      },
+      {
+        "cohort": 4,
+        "minimum_gap": "0.0000544349342882294596121705257082430204648543033887388125566199",
+        "potential_inventory_upper": "4.46732999912462643128473770184823752149319038608353446035512E-9",
+        "duration_derivative_upper": "0.00000293484015510111221263486180900453397146486161435417902267615"
+      },
+      {
+        "cohort": 5,
+        "minimum_gap": "0.0000424225096165336258400996158497788348768268744162843840552999",
+        "potential_inventory_upper": "4.63499796020315119275903090849350617688455080976214183235816E-9",
+        "duration_derivative_upper": "0.00000310231880597743408049571129583335544859119252161193266374884"
+      },
+      {
+        "cohort": 6,
+        "minimum_gap": "0.0000305471970937928707569470416297793248701298753877971503439999",
+        "potential_inventory_upper": "5.06380664668333829286778972111522203810851577955437717576800E-9",
+        "duration_derivative_upper": "0.00000349966679378796283907875747223201233194388493353865984143762"
+      },
+      {
+        "cohort": 7,
+        "minimum_gap": "0.0000188093720020983901564241383280484081794196921219156795587499",
+        "potential_inventory_upper": "6.17300408493676303897600182934990586710245228056518284471049E-9",
+        "duration_derivative_upper": "0.00000456609585522391968660207761379133456629071716777838192380458"
+      },
+      {
+        "cohort": 8,
+        "minimum_gap": "0.00000720875794497225804285067437557230293531901010943168802318999",
+        "potential_inventory_upper": "1.75252286873204132161785739169400811000548772295572464280714E-8",
+        "duration_derivative_upper": "0.0000165282974207738374155146584262805706031769661093323613782096"
+      }
+    ],
+    "derivation": "For old wall, gap decreases along f because tau*T_time<d0; its minimum is T_tau(1)-Tb and its maximum is d0+T0-Tb. Integrate Phi upper in f exactly using2*tau/(sqrt(age+tau)+sqrt(age)). Bound absolute derivative of tau*max(Phi-Darcy,0) by the full Phi potential and Darcy duration derivative. For new wall, every completed clock increment has logarithmic duration derivative<=1/tau; the current positive increment q*sqrt(tau)*(G(f)-G(b)) has ratio qprime/q+1/(2*tau). Nonnegative deficit/source terms bound gap_tau/gap by their maximum ratio. Integrate the whole new potential and Darcy derivative over0<=birth<=f<=1. max is1-Lipschitz; no derivative of moving contact roots is needed.",
+    "scope": "Outward frozen-real bound for the continuous finite-source old/new exchange laws. Numerical quadrature and IEEE errors of the reference integral remain separate."
+  },
+  "direct_full_flux_control": {
+    "work": 17065,
+    "direct_residual_cm": [
+      -4.673588989770328e-16,
+      4.673453464498767e-16
+    ],
+    "direct_exchange_cm": [
+      9.040643933219777e-05,
+      9.040643933313247e-05
+    ],
+    "within_transported_interval": true,
+    "max_separate_inventory_difference_cm": 4.675079767757495e-16,
+    "scope": "Fresh full evaluation, shared equation implementation, separate assessor budget. This is a transport control, not an independent-code water oracle."
+  },
+  "time_refinement": [
+    {
+      "tail_time_order": 8,
+      "body_time_order": 8,
+      "duration": 0.002445880554543281,
+      "work": 18461,
+      "max_residual_cm": 5.179940937770854e-16,
+      "max_separate_inventory_difference_cm": 5.182486384480711e-16,
+      "macro_target_cm": 0.002002567052227611,
+      "reference_duration": 0.0024458805545027173,
+      "transport_error_upper_cm": "5.07761015814687378387831781829083849176114115538006169841169E-17"
+    },
+    {
+      "tail_time_order": 12,
+      "body_time_order": 8,
+      "duration": 0.0024458805543090124,
+      "work": 18941,
+      "max_residual_cm": 5.180987057064925e-16,
+      "max_separate_inventory_difference_cm": 5.551115123125783e-16,
+      "macro_target_cm": 0.0020025670522139656,
+      "reference_duration": 0.0024458805542684463,
+      "transport_error_upper_cm": "5.07788158933178644266263345729701572028643271521810119265487E-17"
+    },
+    {
+      "tail_time_order": 16,
+      "body_time_order": 8,
+      "duration": 0.0024458805543087197,
+      "work": 19417,
+      "max_residual_cm": 5.181270153942705e-16,
+      "max_separate_inventory_difference_cm": 5.182486384480711e-16,
+      "macro_target_cm": 0.0020025670522139482,
+      "reference_duration": 0.0024458805542681558,
+      "transport_error_upper_cm": "5.07761015807899219984848454735085624363404901486019403702474E-17"
+    },
+    {
+      "tail_time_order": 16,
+      "body_time_order": 12,
+      "duration": 0.0024458805543087197,
+      "work": 19877,
+      "max_residual_cm": 5.181244228034356e-16,
+      "max_separate_inventory_difference_cm": 5.182486384480711e-16,
+      "macro_target_cm": 0.0020025670522139482,
+      "reference_duration": 0.0024458805542681558,
+      "transport_error_upper_cm": "5.07761015807899219984848454735085624363404901486019403702474E-17"
+    }
+  ],
+  "tail12_to16_macro_stock_change_cm": -1.734723475976807e-17,
+  "body8_to12_macro_stock_change_cm": 0.0,
+  "whole_Darcy_time16_24_difference_cm": 2.1200218230238432e-16,
+  "analytic_boundary_comparison_difference_cm": -4.242926416994502e-21,
+  "initial_and_late_new_contact_events": {
+    "lower": {
+      "late_head": -0.013664778247327538,
+      "initial_elapsed_age": 4.2998323864070904e-07,
+      "initial_head": -9.645726651858938,
+      "initial_path_head": -9.645939078911448
+    },
+    "upper": {
+      "late_head": -0.013712409940522452,
+      "initial_elapsed_age": 4.29983283459937e-07,
+      "initial_head": -9.64572665183679,
+      "initial_path_head": -9.645939078911448
+    }
+  },
+  "removed_redundant_old_time_diagnostic": {
+    "source_work_saved": 576,
+    "used_flux_and_root_values_exactly_unchanged": true,
+    "rationale": "The old time8rule is used in acceptance and already has independent4/8/12controls. Omit its unused per-proposal time4diagnostic, preserving the actual flux and all budget rules."
+  },
+  "negative_controls": {
+    "original_sampled_duration": 0.0024458807650321965,
+    "actual_full_residual_at_original_sampled_duration_cm": [
+      -9.758518795008157e-12,
+      -9.7575843753658e-12
+    ],
+    "pilot_without_duration_transport_residual_cm": [
+      1.3410903247287886e-15,
+      2.2759165429001027e-15
+    ],
+    "notes": "The earlier sampled duration does not close the complete flux. The untransported affine pilot also failed the unchanged2e-15cmresidual quota. Initial oldest-new contact and far-pressure time refinement were added before any phase admission; prior source/route capsules retained."
+  },
+  "remaining_general_new_contact_scans": 8,
+  "max_route_seconds": 4.363547099754214,
+  "max_single_proposal_work": 19877,
+  "accepted_fill_state": false,
+  "saturation_native_committed": false,
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "next": "Replace the remaining general new-age scans with a complete bounded partition, preferably batching the8hard cases to keep the shared work budget below20000. Qualify an independent complete exchange/inventory reference. Then implement the active/closed theoretical epoch and native saturated-contact phase state with retained physical birth history, true refusal/rollback/retry and own restart. Full time/grid/source-resolution/options/geometry/architecture/canonical/day65/66/full applications remain.",
+  "limitations": [
+    "Only the selected1cmoriginal process checkpoint; no original full-profile day66 root statement.",
+    "O0/O2isolation concerns the native constitutive provider. The new assembled process operator remains test Python until native/architecture integration.",
+    "Frozen-real source/support/transport bounds and numerical quadrature controls do not establish a formal IEEE/libm or all-quadrature proof.",
+    "Eight general new-contact scans still need complete topology control at these actual queries.",
+    "Independent raw-history Fortran controls exist for prior old-wall and selected new-wall components, not yet the complete current root water inventory.",
+    "Separate direct/reference assessor work is not pooled into the actual proposal. No native phase state was committed."
+  ]
+}
