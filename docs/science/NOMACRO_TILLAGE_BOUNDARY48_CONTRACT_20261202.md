@@ -4,7 +4,7 @@ Status: component preparation from actual merged47
 a49169998b7460cfd72d248b5a450129bad7178f, whose tree equals qualified
 131f9131b0766ed778f5213be1fdeb5aa65736ab. Its actual clean canonical public
 and ordinary publication commands pass; terminal canonical CI and final receipt
-remain required before48 admission. Never execute the frozen47 owner on48HEAD.
+are now preserved in data9cd42ff3bfc31cd1b62373f3a909d8c0ccc2056e. Never execute the frozen47 owner on48HEAD.
 
 The original reader permits ordinary drainage0/1 and bottom modes1..8 with
 active water-only tillage. This batch composes their existing process routes
@@ -46,3 +46,25 @@ active-tillage water route select drainage0 original output. Other original
 output domains and every remaining selector/numerical guard are unchanged.
 No model period ran in this first refusal; it is an integration guard failure,
 not evidence of a physical solver failure.
+
+Actual source a29f425996854946b87a331208e3ff0bc3088f10 passes real
+two-day O0/O2 hosts and independent native/cold/water/density observations.
+The first35-day O0 composition accepts32 days and refuses33 with independent
+water residual0.13327597349839052cm. The original zero-capacity iRedist2
+branch does not transfer expelled water when sumAvail1=0. Preserve this failure,
+all32 accepted natives and original source/build/input bytes. It is not PASS.
+
+Explicit proposed reference48 be602460e1f008522cf7d430c646d84f1fe0fdaa949dcde029e89da9b6303828
+adds sumDWC (already volume-weighted cm) to existing pond only when remaining
+affected soil capacity equals zero. Conservation requires Wsoil+Ppond remain
+constant across the instantaneous density update. The nonzero-capacity path,
+all density and hydraulic laws, previous reference38 and original source remain
+unchanged. Separate private/coupled namespaces identify the new physical
+reference. The new reference is component-only until actual production-host
+integration and its affected native/state/science gates pass. No old native or
+BUILD may be relabelled; any old-origin diagnostic must record its original
+identity explicitly and cannot publish a current-origin PASS. The component
+probe calls the real original Adapt_WC_H after authentic initialization and a
+declared synthetic density increment25kg/m3. It compares old/corrected saturated
+zero-capacity paths and an exact unchanged unsaturated path at O0/O2, with no
+dynamic SWAP task or model day. These tests are expected below120 seconds each.
