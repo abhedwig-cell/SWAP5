@@ -614,6 +614,12 @@ class CoupledDailyColumn:
         if self._origin is not None:
             self._origin_receipt = h.verify_checkpoint(self._origin, day, expected,
                                                        self.output / 'verified-initial-origin')
+            # Refuse a changed accepted tillage state before starting either
+            # native process, including the otherwise idle kernel process.
+            from active_tillage43 import enabled as tillage_enabled,validate_candidate as validate_tillage
+            if tillage_enabled(project):
+                validate_tillage((self.output/'verified-initial-origin/macro.bin').read_bytes(),
+                                 self._origin_receipt,project)
             if not adopt_native:
                 c = self._origin_receipt['coupling']
                 if c['id'] != coupling_id or type(c['revision']) is not int or c['revision'] < 1:
