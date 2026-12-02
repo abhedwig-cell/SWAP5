@@ -1,4 +1,4 @@
-"""Synthetic uniform three-/five-horizon controls from literal retained45 input files."""
+"""Synthetic uniform three-/four-/five-horizon controls from literal retained45 inputs."""
 from pathlib import Path
 from contextlib import ExitStack
 import argparse,hashlib,json,sys
@@ -13,7 +13,7 @@ def build(output):
  assert output.is_dir() and not list(output.iterdir());records=[]
  with ExitStack() as stack:
   old=Archive(GitArchiveSource(R,DATA),'TILLAGE45_WINDOWS_O2_HOST_COHORT_RAW_V1',stack)
-  for horizons in (3,5):
+  for horizons in (3,4,5):
    for model,redist,future in [(m,r,False) for m in (1,2,3) for r in (1,2)]+[(3,2,True)]:
     source=f'model{model}-redist{redist}-two-horizons'+('-future' if future else '');case=f'model{model}-redist{redist}-horizons{horizons}'+('-future' if future else '');target=output/case;target.mkdir();prefix='work/tillage45-inputs-v1/'+source+'/';before={}
     for name in sorted(old.names):
@@ -34,7 +34,7 @@ def build(output):
     text=replace_table(text,'DATE_TILLAGE',events);text=replace_table(text,'ITYPE_TILLAGE',coefficients);path.write_bytes(text.encode('cp1252'))
     inventory={p.relative_to(target).as_posix():SHA(p.read_bytes()) for p in sorted(target.rglob('*')) if p.is_file()};assert [n for n in inventory if inventory[n]!=before[n]]==['swap.swp']
     records.append(dict(case=case,affected_horizons=horizons,depth_cm=bottoms[horizons],n_model=model,redistribution=redist,actual_source45_case=source,source45_archive_sha256=old.record['sha256'],source45_input_inventory=before,inventory=inventory,explicit_synthetic_events=events,explicit_synthetic_coefficient_rows=coefficients,other_original_input_files_changed=False))
- q=dict(status='FOURTEEN_EXPLICIT_SYNTHETIC_UNIFORM_HORIZON_FIXTURES_NOT_HOST_QUALIFIED',source45_data=DATA,user_authorized_synthetic_inputs=True,authentic_historical_field_case=False,original_physical_equations_changed=False,original_rain_values_changed=False,rows=records,model_executions=0)
+ q=dict(status='TWENTY_ONE_EXPLICIT_SYNTHETIC_UNIFORM_HORIZON_FIXTURES_NOT_HOST_QUALIFIED',source45_data=DATA,user_authorized_synthetic_inputs=True,authentic_historical_field_case=False,original_physical_equations_changed=False,original_rain_values_changed=False,rows=records,model_executions=0)
  (output/'SOURCE.json').write_text(json.dumps(q,indent=2)+'\n');return q
 
 if __name__=='__main__':
