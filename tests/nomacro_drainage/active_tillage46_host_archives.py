@@ -55,7 +55,7 @@ def host_cohorts(proof=None):
     cases.append(science)
    assert sum(v['days'] for v in cases)==735 and sum(len(v['cold']) for v in cases)==87
    records.append(dict(platform=platform,optimization=opt,archive_sha256=store.record['sha256'],contexts=cases,model_executions=0))
- return dict(status='FOUR_GENUINE_ACTUAL_HOST_COHORTS_INDEPENDENT_SCIENCE_PASS',actual_data_commit=DATA,cohorts=records,contexts=84,primary_days=2940,exact_cold_windows=348,original_source_BUILD_or_path_fields_rewritten=False,qualified_periods_reexecuted=0)
+ return dict(status='FOUR_GENUINE_ACTUAL_HOST_COHORTS_INDEPENDENT_SCIENCE_PASS',actual_data_commit=proof.revision,retained_host_archive_data_commit=DATA,cohorts=records,contexts=84,primary_days=2940,exact_cold_windows=348,original_source_BUILD_or_path_fields_rewritten=False,qualified_periods_reexecuted=0)
 
 if __name__=='__main__':
  import argparse
