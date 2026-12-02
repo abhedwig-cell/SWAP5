@@ -178,3 +178,5 @@ def apply_build(output, project, patched):
 def owner(project):
     import sys,weather_root_state
     return sys.modules[__name__] if enabled(project) else weather_root_state
+
+# NEVER MERGE detailed weather source ownership negative
