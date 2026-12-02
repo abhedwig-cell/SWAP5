@@ -37,3 +37,12 @@ Cauchy suboptions and other maximum-horizon compositions stay explicit remaining
 scope. Full functional completion remains PARTIAL_DENOMINATOR_UNKNOWN;
 scientific equivalence NOT_QUALIFIED; named fixed RC3 is unchanged. This batch
 does not finish the migration goal.
+
+The first genuine48 build accepted the composed project, then refused it in
+the original-output selector because that route still required drainage1.
+Keep its original command/stdout/stderr, actual source68ce12d287c0f12adebd2de6c6a96893da44fd71
+and consumed input unchanged. The correction lets only the already validated
+active-tillage water route select drainage0 original output. Other original
+output domains and every remaining selector/numerical guard are unchanged.
+No model period ran in this first refusal; it is an integration guard failure,
+not evidence of a physical solver failure.

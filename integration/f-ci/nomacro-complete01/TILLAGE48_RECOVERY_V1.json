@@ -1,5 +1,5 @@
 {
-  "status": "COMPONENT_PREPARATION_NOT_HOST_OR_SOURCE_QUALIFIED",
+  "status": "FIRST_ORIGINAL_OUTPUT_DRAINAGE_GUARD_REFUSAL_PRESERVED_CORRECTION_IMPLEMENTED_NOT_YET_TESTED",
   "branch": "codex/nomacro-tillage-boundary48",
   "actual_parent_merge": "a49169998b7460cfd72d248b5a450129bad7178f",
   "actual_parent_qualified_candidate": "131f9131b0766ed778f5213be1fdeb5aa65736ab",
@@ -39,5 +39,10 @@
         "prior_execution": "NONE"
       }
     }
-  }
+  },
+  "actual_first_refused_source": "68ce12d287c0f12adebd2de6c6a96893da44fd71",
+  "actual_first_build_execution": "TILLAGE48_FIRST_HOST_BUILD_V1_EXECUTION.json",
+  "actual_first_build_stderr": "TILLAGE48_FIRST_HOST_BUILD_V1.stderr",
+  "actual_first_refused_phase": "original_output.selection SWDRA=1 restriction before Fortran compilation or any model period",
+  "correction_scope": "Only validated active tillage water selection may use drainage0 original output; other domains unchanged"
 }
