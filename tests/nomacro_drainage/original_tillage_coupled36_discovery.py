@@ -93,15 +93,25 @@ end program
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--provider', type=Path, required=True)
-    p.add_argument('--build-O0', type=Path, required=True)
-    p.add_argument('--build-O2', type=Path, required=True)
+    p.add_argument('--build-O0', type=Path)
+    p.add_argument('--build-O2', type=Path)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--variant', choices=('original','water-reference'), default='original')
+    p.add_argument('--optimization',nargs='+',choices=('O0','O2'),default=['O0','O2'])
     a = p.parse_args()
+    assert len(a.optimization)==len(set(a.optimization))
+    assert all(getattr(a,'build_'+opt) is not None for opt in a.optimization)
     git = lambda *v: subprocess.check_output(['git', *v], cwd=R)
     head = git('rev-parse', 'HEAD').decode().strip()
     assert not git('status', '--porcelain=v1', '--untracked-files=all', '--ignored')
     prepared = json.loads((a.provider/'PREPARED.json').read_bytes())
+    accepted='a2f529bc5d69c9e15bdda4c7aeb643a48685b50e10c2c1fce9eb639faf8a2da5'
+    if os.name=='posix':
+        assert len(a.optimization)==1
+        accepted={'O0':'0b1fa95b0a69410a7f8f0d5f57529008cbcaa7ffa438b51885d39c223d8d7912',
+                  'O2':'0fd5720c4b481c295895006186120782c6804aa2996f1454c5a776d0b8d16cbb'}[a.optimization[0]]
+    else:assert os.name=='nt'
+    assert SHA((a.provider/'PREPARED.json').read_bytes())==accepted
     for name, digest in prepared['provider_files'].items():
         assert SHA((a.provider/name).read_bytes()) == digest
     compiler = Path(shutil.which('gfortran'))
@@ -123,7 +133,7 @@ def main():
         assert SHA(raw) == digest
         assert raw.replace(b'\r\n',b'\n') == (R/'reference/swap-4.3.1/projects/2.grassgrowth'/name).read_bytes().replace(b'\r\n',b'\n')
     a.output.mkdir()
-    report = dict(status='RUNNING_ORIGINAL_COMPONENT_DISCOVERY', actual_source=head,
+    report = dict(status='RUNNING_ORIGINAL_COMPONENT_DISCOVERY', actual_source=head,selected_optimizations=a.optimization,
         original_physical_source_sha256=SHA(original), production_physical_source_sha256=SHA(production),variant=a.variant, diagnostic_source_sha256=SHA(source),
         diagnostic_exact_inverse=True, authentic_inputs=inputs,
         controller_sha256=SHA(Path(__file__).read_bytes()), provider_sha256=SHA((a.provider/'PREPARED.json').read_bytes()),
@@ -132,7 +142,7 @@ def main():
         sentinel_role='Technical existing pond store; not a management or field dataset', contexts=[])
     save = lambda: (a.output/'RESULT.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
     save()
-    for opt in ('O0','O2'):
+    for opt in a.optimization:
         root = getattr(a,'build_'+opt)
         assert root.is_dir() and not list(root.iterdir())
         build = root/'build';build.mkdir()

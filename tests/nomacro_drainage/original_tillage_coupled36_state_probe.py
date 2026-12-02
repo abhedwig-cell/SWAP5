@@ -169,13 +169,18 @@ def main():
  git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
  head=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain=v1','--untracked-files=all','--ignored')
  prepared=json.loads((a.provider/'PREPARED.json').read_bytes())
- assert SHA((a.provider/'PREPARED.json').read_bytes())=='a2f529bc5d69c9e15bdda4c7aeb643a48685b50e10c2c1fce9eb639faf8a2da5'
+ accepted='a2f529bc5d69c9e15bdda4c7aeb643a48685b50e10c2c1fce9eb639faf8a2da5'
+ if os.name=='posix':
+  assert len(a.optimization)==1
+  accepted={'O0':'0b1fa95b0a69410a7f8f0d5f57529008cbcaa7ffa438b51885d39c223d8d7912','O2':'0fd5720c4b481c295895006186120782c6804aa2996f1454c5a776d0b8d16cbb'}[a.optimization[0]]
+ else:assert os.name=='nt'
+ assert SHA((a.provider/'PREPARED.json').read_bytes())==accepted
  for name,digest in prepared['provider_files'].items():assert SHA((a.provider/name).read_bytes())==digest
  compiler=Path(shutil.which('gfortran'));assert SHA(compiler.read_bytes())==prepared['toolchain']['gfortran']['sha256']
  original=(a.provider/'build/swap-selected/tillage.f90').read_bytes();generated=coupled.source(original)
  case=a.provider/'distribution/SWAP_4.3.1/cases/2.grassgrowth';inputs=prepared['inputs']['HYBRID_GRASSGROWTH_WATER']
  for name,digest in inputs.items():assert SHA((case/name).read_bytes())==digest
- a.output.mkdir();report=dict(status='RUNNING_COUPLED_COMPONENT_NOT_MANAGEMENT_QUALIFICATION',actual_source=head,selected_optimizations=a.optimization,original_physical_source_sha256=SHA(original),water_reference_source_sha256=coupled.water.REFERENCE_SHA,generated_sha256=SHA(generated),controller_sha256=SHA(Path(__file__).read_bytes()),compiler_executions=0,link_executions=0,original_initialization_calls=0,dynamic_SWAP_calls=0,physical_model_days=0,authentic_inputs=inputs,technical_private_states_not_management_tables=True,contexts=[])
+ a.output.mkdir();report=dict(status='RUNNING_COUPLED_COMPONENT_NOT_MANAGEMENT_QUALIFICATION',actual_source=head,selected_optimizations=a.optimization,original_provider_record_sha256=SHA((a.provider/'PREPARED.json').read_bytes()),actual_compiler_sha256=SHA(compiler.read_bytes()),original_physical_source_sha256=SHA(original),water_reference_source_sha256=coupled.water.REFERENCE_SHA,generated_sha256=SHA(generated),controller_sha256=SHA(Path(__file__).read_bytes()),compiler_executions=0,link_executions=0,original_initialization_calls=0,dynamic_SWAP_calls=0,physical_model_days=0,authentic_inputs=inputs,technical_private_states_not_management_tables=True,contexts=[])
  save=lambda:(a.output/'RESULT.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8');save()
  for opt in a.optimization:
   root=getattr(a,'build_'+opt);assert root.is_dir() and not list(root.iterdir())
