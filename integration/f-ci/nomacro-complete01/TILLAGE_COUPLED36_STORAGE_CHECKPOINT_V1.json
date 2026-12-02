@@ -1,0 +1,37 @@
+{
+  "status": "OWN_EXACT_GIT_CUSTODY_VERIFIED_RELEASED_RESOURCES_CLEANED_TASK_ACTIVE",
+  "free_before": 63709696000,
+  "free_after": 63738949632,
+  "net_free_change": 29253632,
+  "deleted": [
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage-matching35-O0-v1",
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage-matching35-O2-v1",
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\matching35-admission-index-v1",
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage-coupled36-discovery-O0-v1",
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage-coupled36-discovery-O2-v1",
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage-coupled36-discovery-O0-v2",
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage-coupled36-discovery-O2-v2",
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage-coupled36-original-O0-v3",
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage-coupled36-original-O2-v3"
+  ],
+  "blocked": [
+    {
+      "resource": "faefee9ad020eff9ff603077",
+      "path": "C:\\Users\\Veldh012\\swap5-implicit-conductivity-canonical01",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    },
+    {
+      "resource": "e4cbecf145a311e53fb1501a",
+      "path": "C:\\Users\\Veldh012\\swap5-groundwater-composition-negative01",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    }
+  ],
+  "deletion_refusal_bypassed": false,
+  "main_task_finished": false,
+  "raw_custody_archive_sha256": "3f3cac9fb5faa38c2959e255fff124ce49df3bbd154a33d4c02032904d7532b2",
+  "matching35_admission_data": "3d4b0e9ea4dcc5e0256d5bc56fd203f31636c0f6"
+}
