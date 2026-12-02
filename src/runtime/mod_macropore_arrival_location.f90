@@ -15,7 +15,7 @@ module mod_macropore_arrival_location
     logical::valid=.false.,unique_boundary_root=.false.
     ! A unique endpoint equation is not yet a full trajectory/order proof.
     logical::trajectory_ordering_proven=.false.
-    integer::status=3,work_used=0,iterations=0,root_work=0
+    integer::status=3,work_used=0,iterations=0,root_work=0,pressure_solves=0
     character(48)::stage='input-contract'
     real(real64)::begin_day=0,end_day=0,previous_day=0,residual=0,previous_residual=0,water_margin=0
     type(arrival_preparation_report_t)::preparation
@@ -100,7 +100,7 @@ contains
       report%stage='boundary-root-not-bracketed';return
     endif
     report%stage='water-derivative-bound'
-    if(.not.charge(3))return
+    if(.not.charge(4))return
     call evaluate_signed_saturated_exchange(0d0,drop+oldwet,height,height,config%diameter_cm(2),shape(2), &
       saturated%horizontal_conductivity(2),saturated%wet_wall_conductance(2),0,intercept,ok)
     if(.not.ok)return
@@ -108,6 +108,7 @@ contains
       saturated%horizontal_conductivity(2),saturated%wet_wall_conductance(2),0,at_one,ok)
     if(.not.ok)return
     hs=(conductance*drop+intercept)/(conductance+(intercept-at_one))
+    report%pressure_solves=report%pressure_solves+1
     call evaluate_signed_saturated_exchange(0d0,oldwet,height,oldwet,config%diameter_cm(1),shape(1), &
       saturated%horizontal_conductivity(1),saturated%wet_wall_conductance(1),0,darcy_min,ok)
     if(.not.ok)return
@@ -183,6 +184,7 @@ contains
         alive=.false.;return
       endif
       lower_head=(conductance*drop+a0)/(conductance+(a0-a1))
+      report%pressure_solves=report%pressure_solves+1
       remaining=limit-used
       if(remaining<=0)then
         valid=charge(1);return

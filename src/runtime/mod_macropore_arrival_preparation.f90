@@ -1,7 +1,7 @@
 ! Trial-only terminal-left/closed-right preparation. This is not a kernel
 ! candidate or an ordinary interval soil_water_solve_result_t.
 module mod_macropore_arrival_preparation
-  use,intrinsic::iso_fortran_env,only:real64
+  use,intrinsic::iso_fortran_env,only:int64,real64
   use,intrinsic::ieee_arithmetic,only:ieee_is_finite
   use mod_soil_water_solver_contract
   use mod_reference_richards_state_binding,only:FSI_TOP_MODE_EXPLICIT_FLUX
@@ -17,16 +17,20 @@ module mod_macropore_arrival_preparation
   type,public::arrival_preparation_t
     private
     logical::valid=.false.
+    integer(int64)::origin_parameter_id=0
+    type(macropore_continuation_state_t)::origin_macro
+    type(soil_water_physical_state_t)::origin_matrix
     type(macropore_continuation_state_t)::left_macro,right_macro
     type(soil_water_physical_state_t)::left_matrix,right_matrix
     real(real64)::left_rate(2)=0,left_rows(2)=0,right_rows(2)=0,inventory=0,macro_row=0
   contains
     procedure::ready=>arrival_preparation_ready
     procedure::snapshot=>arrival_preparation_snapshot
+    procedure::matches_origin=>arrival_preparation_matches_origin
   end type
   type,public::arrival_preparation_report_t
     logical::valid=.false.
-    integer::status=3,work_used=0,right_work=0
+    integer::status=3,work_used=0,right_work=0,left_pressure_solves=0
     character(48)::stage='input-contract'
     type(soil_water_solver_diagnostics_t)::right_diagnostics
   end type
@@ -35,6 +39,26 @@ contains
   pure logical function arrival_preparation_ready(self) result(ok)
     class(arrival_preparation_t),intent(in)::self
     ok=self%valid
+  end function
+  logical function arrival_preparation_matches_origin(self,accepted,request) result(ok)
+    class(arrival_preparation_t),intent(in)::self
+    type(macropore_continuation_state_t),intent(in)::accepted
+    type(soil_water_solve_request_t),intent(in)::request
+    ok=.false.
+    if(.not.self%valid.or..not.associated(request%parameters))return
+    if(self%origin_parameter_id/=request%parameters%parameter_set_id)return
+    if(.not.self%origin_macro%same_values(accepted))return
+    if(self%origin_matrix%active_nodes/=request%base_state%active_nodes)return
+    if(.not.allocated(request%base_state%pressure_head).or..not.allocated(request%base_state%water_content))return
+    if(size(request%base_state%pressure_head)/=size(self%origin_matrix%pressure_head).or. &
+       size(request%base_state%water_content)/=size(self%origin_matrix%water_content))return
+    if(any(transfer(self%origin_matrix%pressure_head,[0_int64],size(self%origin_matrix%pressure_head))/= &
+           transfer(request%base_state%pressure_head,[0_int64],size(request%base_state%pressure_head))))return
+    if(any(transfer(self%origin_matrix%water_content,[0_int64],size(self%origin_matrix%water_content))/= &
+           transfer(request%base_state%water_content,[0_int64],size(request%base_state%water_content))))return
+    if(transfer(self%origin_matrix%ponding_depth,0_int64)/=transfer(request%base_state%ponding_depth,0_int64).or. &
+       transfer(self%origin_matrix%groundwater_level,0_int64)/=transfer(request%base_state%groundwater_level,0_int64))return
+    ok=.true.
   end function
   subroutine arrival_preparation_snapshot(self,left_macro,right_macro,left_matrix,right_matrix,rates,rows,right_rows, &
       macro_row,inventory,ok)
@@ -165,7 +189,9 @@ contains
       shape(2),saturated%horizontal_conductivity(2),saturated%wet_wall_conductance(2),0,at_one,ok)
     if(.not.ok)return
     slope=intercept-at_one
+    if(.not.charge(1))return
     h(2)=(conductance*drop+intercept)/(conductance+slope)
+    report%left_pressure_solves=1
     if(any(h<0).or.any(.not.ieee_is_finite(h)))return
     if(.not.charge(2))return
     call request%evaluation%constitutive%evaluate(h,theta,k,cap,dk)
@@ -289,6 +315,8 @@ contains
     report%right_work=report%work_used-remaining
     local%right_matrix=local%left_matrix;local%right_matrix%pressure_head=right_h
     if(local%right_macro%material_history%accepted_day/=day.or.any(local%right_macro%material_history%activation_epoch/=0))return
+    local%origin_macro=accepted;local%origin_matrix=request%base_state
+    local%origin_parameter_id=request%parameters%parameter_set_id
     local%valid=.true.;prepared=local;report%valid=.true.;report%status=1;report%stage='prepared-not-published'
   contains
     logical function charge(amount) result(alive)
