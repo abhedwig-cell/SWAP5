@@ -9,12 +9,16 @@ module mod_macropore_arrival_location
   use mod_macropore_arrival_source
   use mod_macropore_arrival_preparation
   use mod_macropore_signed_saturated_exchange
+  use mod_macropore_material_age_cache,only:material_age_cache_build_t
+  use mod_b110_source_sink_provider,only:b110_source_sink_provider_t
+  use mod_b110_default_mvg_provider,only:b110_default_mvg_provider_t
   implicit none
   private
   type,public::arrival_location_report_t
     logical::valid=.false.,unique_boundary_root=.false.
     ! A unique endpoint equation is not yet a full trajectory/order proof.
     logical::trajectory_ordering_proven=.false.
+    logical::grown_prefix=.false.
     integer::status=3,work_used=0,iterations=0,root_work=0,pressure_solves=0
     character(48)::stage='input-contract'
     real(real64)::begin_day=0,end_day=0,previous_day=0,residual=0,previous_residual=0,water_margin=0
@@ -36,12 +40,16 @@ contains
     type(arrival_preparation_t)::local
     type(soil_water_solve_request_t)::terminal
     type(arrival_source_result_t)::source,upper
+    type(grown_arrival_context_t)::grown_context
+    type(material_age_cache_build_t)::context_report
     real(real64)::theta(2),k(2),c(2),dk(2),inc(2),h(2),base_k,area,conductance,drop,begin,dmass
     real(real64)::oldwet,capacity,height,lo,hi,mid,rl,rh,rm,wet,hs,age0,alpha,gamma,A,phi_upper,qmin,margin
     real(real64)::intercept,at_one,darcy_min
+    real(real64)::point,rpoint,radicand,curve_a,curve_ab,deficit,hmin
     integer::limit,used,it
-    logical::ok,alive
+    logical::ok,alive,grown,closed
     prepared=arrival_preparation_t();report=arrival_location_report_t();limit=20000;used=0;alive=.true.
+    grown=.false.
     if(present(work_limit))limit=work_limit
     if(limit<1.or.limit>20000.or..not.accepted%ready())return
     if(accepted%num_nodes/=2.or.accepted%num_domains/=1.or..not.allocated(accepted%material_history))return
@@ -115,11 +123,26 @@ contains
     qmin=(conductance*(hs-drop)+darcy_min)*(1-128*epsilon(1d0))
     age0=begin-accepted%material_history%activation_begin_day(1);alpha=config%sorptivity_alpha(1)
     if(age0<=0.or.alpha<=.5d0.or.alpha>=1)return
-    gamma=4*sqrt(1-capacity/height)/config%diameter_cm(1)
-    A=gamma*config%sorptivity_max(1)/(config%theta_s(1)-config%theta_r(1))**alpha
-    phi_upper=A*upper%reference**alpha/(2*sqrt(age0))*(1+128*epsilon(1d0))
-    margin=qmin-(hi-begin)*oldwet*phi_upper/(2*age0)
-    if(.not.ieee_is_finite(margin).or.margin<=0.or.hi-begin>=2*(alpha-.5d0)*age0/alpha)return
+    if(grown)then
+      ! The valid grown source has certified every positive chronological
+      ! clock Q endpoint and the pending normalized P1. Its context pins all
+      ! those coefficients to this exact origin/configuration/horizon.
+      ! For each past physical birth, dt*Phi and dt*Darcy increase with dt.
+      ! For pending fraction r, gap/sqrt(dt) is nondecreasing: completed
+      ! roots give sqrt(a/dt+1)-sqrt(a/dt+r), and the pending term is a
+      ! positive normalized source difference times width(dt). Hence
+      ! dt*width*max(Phi,Darcy) is nondecreasing on the fixed r interval.
+      ! The lower affine SAT row supplies the strict positive derivative.
+      if(intercept-at_one<=0.or.source%p1_end<=0.or.upper%p1_end<=0)return
+      margin=conductance*(hs-drop)*(1-256*epsilon(1d0))
+      if(.not.ieee_is_finite(margin).or.margin<=0)return
+    else
+      gamma=4*sqrt(1-capacity/height)/config%diameter_cm(1)
+      A=gamma*config%sorptivity_max(1)/(config%theta_s(1)-config%theta_r(1))**alpha
+      phi_upper=A*upper%reference**alpha/(2*sqrt(age0))*(1+128*epsilon(1d0))
+      margin=qmin-(hi-begin)*oldwet*phi_upper/(2*age0)
+      if(.not.ieee_is_finite(margin).or.margin<=0.or.hi-begin>=2*(alpha-.5d0)*age0/alpha)return
+    endif
     report%stage='boundary-root'
     do it=1,64
       report%iterations=it
@@ -128,6 +151,32 @@ contains
       if(mid==lo.or.mid==hi)exit
       call value(mid,rm,wet,hs,source)
       if(.not.alive)return
+      if(grown)then
+        call adjacent_bracket(mid,rm,closed)
+        if(.not.alive)return
+        if(closed)exit
+        radicand=rm*rm-rl*rh;point=mid
+        if(radicand>0)point=mid+(mid-lo)*rm/sqrt(radicand)
+        if(point>lo.and.point<hi.and.point/=mid)then
+          call value(point,rpoint,wet,hs,source)
+          if(.not.alive)return
+          call adjacent_bracket(point,rpoint,closed)
+          if(.not.alive)return
+          if(closed)exit
+          if(rm*rpoint<0)then
+            if(mid<point)then
+              lo=mid;rl=rm;hi=point;rh=rpoint
+            else
+              lo=point;rl=rpoint;hi=mid;rh=rm
+            endif
+          else if(rl*rpoint<0)then
+            hi=point;rh=rpoint
+          else
+            lo=point;rl=rpoint
+          endif
+          cycle
+        endif
+      endif
       if(rm>0)then
         lo=mid;rl=rm
       else
@@ -137,10 +186,18 @@ contains
     if(it>64)return
     call value(hi,rh,wet,hs,source)
     if(.not.alive.or.abs(rh)>2d-15)return
+    if(grown)then
+      if(rl<=0.or.rh>=0.or.hi-lo>spacing(lo))return
+    endif
     report%root_work=used;report%stage='prepare-terminal-left-closed-right'
     terminal=request;terminal%step_duration=hi-begin
-    call prepare_static_prefix_arrival(terminal,accepted,geometry,config,inflow,shape,parallel,x,w,saturated,used, &
-      local,report%preparation,limit)
+    if(grown)then
+      call prepare_static_prefix_arrival(terminal,accepted,geometry,config,inflow,shape,parallel,x,w,saturated,used, &
+        local,report%preparation,limit,grown_context)
+    else
+      call prepare_static_prefix_arrival(terminal,accepted,geometry,config,inflow,shape,parallel,x,w,saturated,used, &
+        local,report%preparation,limit)
+    endif
     report%work_used=report%preparation%work_used
     if(.not.report%preparation%valid)then
       report%status=report%preparation%status;report%stage=report%preparation%stage;return
@@ -149,6 +206,71 @@ contains
     report%unique_boundary_root=.true.;report%begin_day=begin;report%end_day=hi;report%previous_day=lo
     report%residual=rh;report%previous_residual=rl;report%water_margin=margin;report%iterations=it
   contains
+    subroutine adjacent_bracket(time,residual,done)
+      real(real64),intent(in)::time,residual
+      logical,intent(out)::done
+      real(real64)::neighbor,rf,nwet,nh
+      type(arrival_source_result_t)::neighbor_source
+      done=.false.
+      if(residual==0.or.abs(residual)>4*margin*spacing(time))return
+      neighbor=nearest(time,sign(1d0,residual))
+      if(neighbor<lo.or.neighbor>hi)return
+      if(neighbor==lo)then
+        rf=rl
+      else if(neighbor==hi)then
+        rf=rh
+      else
+        call value(neighbor,rf,nwet,nh,neighbor_source)
+        if(.not.alive)return
+      endif
+      if(rf*residual>=0)return
+      if(residual>0)then
+        lo=time;rl=residual;hi=neighbor;rh=rf
+      else
+        lo=neighbor;rl=rf;hi=time;rh=residual
+      endif
+      done=.true.
+    end subroutine
+    subroutine grown_family_binding()
+      ! Bind the all-family source-free/Ksat/rational statements before a
+      ! grown root is certified. Endpoint zero samples alone cannot do this.
+      report%stage='grown-family-binding'
+      if(request%numerical%conductivity_implicit_mode/=0.or.request%numerical%conductivity_mean_method/=1)return
+      if(any(config%nominal_wall_fraction/=1d0))return
+      if(associated(request%evaluation%root_sink).or.associated(request%evaluation%dynamic_top_boundary))return
+      if(associated(request%evaluation%source_sink))then
+        select type(s=>request%evaluation%source_sink)
+        type is(b110_source_sink_provider_t)
+          if(s%active_nodes/=2.or.s%drainage_levels<1)return
+          if(.not.associated(s%drainage_flux_by_level).or..not.associated(s%subsurface_irrigation_source).or. &
+             .not.associated(s%root_extraction_sink))return
+          if(.not.charge(2*(s%drainage_levels+2)))return
+          if(any(s%drainage_flux_by_level/=0).or.any(s%subsurface_irrigation_source/=0).or. &
+             any(s%root_extraction_sink/=0))return
+        class default
+          return
+        end select
+      endif
+      if(.not.charge(2))return
+      select type(p=>request%evaluation%constitutive)
+      type is(b110_default_mvg_provider_t)
+        if(.not.associated(p%parameters))return
+        if(p%parameters%active_nodes/=2.or..not.allocated(p%parameters%cofgen))return
+        if(size(p%parameters%cofgen,1)<42.or.size(p%parameters%cofgen,2)/=2)return
+        if(p%parameters%elastic_storage_active.or.p%parameters%ksatexm_extension_enabled.or. &
+           p%parameters%conductivity_power_tail_enabled.or.p%parameters%continuous_saturation_conductivity)return
+        if(p%parameters%cofgen(9,1)>-1d-2)return
+        curve_a=p%parameters%cofgen(41,1);curve_ab=p%parameters%cofgen(42,1)
+        deficit=config%theta_s(1)-request%base_state%water_content(1)
+        if(deficit<=0.or.curve_ab<=0.or.curve_ab+curve_a*deficit<=0)return
+        hmin=min(request%base_state%pressure_head(1),-deficit/(curve_ab+curve_a*deficit))
+        if(hmin<p%parameters%cofgen(9,1).or.hmin<1.05d0*p%parameters%cofgen(9,1))return
+        if(any(p%parameters%cofgen(3,:)/=base_k))return
+      class default
+        return
+      end select
+      grown=.true.;report%grown_prefix=.true.
+    end subroutine
     logical function charge(amount) result(yes)
       integer,intent(in)::amount
       yes=amount<=limit-used
@@ -190,8 +312,37 @@ contains
       if(remaining<=0)then
         valid=charge(1);return
       endif
-      call evaluate_arrival_front_source(accepted,config,1,day,z,saturated%horizontal_conductivity(1),shape(1),x,w,s,remaining)
+      if(grown)then
+        call evaluate_grown_arrival_front_source(accepted,config,1,day,z,saturated%horizontal_conductivity(1),shape(1), &
+          x,w,s,remaining,grown_context)
+      else
+        call evaluate_arrival_front_source(accepted,config,1,day,z,saturated%horizontal_conductivity(1),shape(1),x,w,s,remaining)
+      endif
       used=used+s%work_used;report%work_used=used
+      if(.not.s%valid.and..not.grown.and.s%stage=='static-prefix-contract')then
+        ! The rejected static preflight remains charged; this is not a new
+        ! physical budget. Prepare one exact read-only grown context.
+        remaining=limit-used
+        if(remaining<=0)then
+          valid=charge(1);return
+        endif
+        call prepare_grown_arrival_context(accepted,config,1,begin+request%step_duration,grown_context,context_report,remaining)
+        used=used+context_report%work_used;report%work_used=used
+        if(.not.context_report%valid)then
+          alive=.false.;report%status=context_report%status;report%stage='grown-context-prepare';return
+        endif
+        call grown_family_binding()
+        if(.not.grown)then
+          alive=.false.;return
+        endif
+        remaining=limit-used
+        if(remaining<=0)then
+          valid=charge(1);return
+        endif
+        call evaluate_grown_arrival_front_source(accepted,config,1,day,z,saturated%horizontal_conductivity(1),shape(1), &
+          x,w,s,remaining,grown_context)
+        used=used+s%work_used;report%work_used=used
+      endif
       if(.not.s%valid)then
         alive=.false.;report%status=s%status;report%stage=s%stage;return
       endif

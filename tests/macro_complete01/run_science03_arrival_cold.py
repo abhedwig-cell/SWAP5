@@ -37,12 +37,12 @@ BUDGET='''
     write(*,*)'ARRIVAL_FMR_LARGER_REFUSAL_AND_SMALLER_RETRY'
     p%macropore%owned_material%work_limit=20000
     call backend%run_trial(column,template,p,committed,forcing,config,1d0,1d0+dt/2,checkpoint,result,candidate,diagnostics)
-    call require(.not.result%completed.and..not.candidate%ready(),'shorter full-half split remains unqualified')
-    call get_state(committed,after);call same(initial,after,'shorter split refusal restores owner')
+    call require(result%completed.and.candidate%ready(),'shorter grown full-half split qualified')
+    call get_state(committed,after);call same(initial,after,'uncommitted shorter trial leaves owner exact')
     block
       type(fmr_serialized_physical_observation_t)::short_obs
       short_obs=backend%observation()
-      write(*,*)'ARRIVAL_FMR_SHORTER_SPLIT_UNQUALIFIED ',short_obs%macropore_material_work_used, &
+      write(*,*)'ARRIVAL_FMR_SHORTER_SPLIT_QUALIFIED ',short_obs%macropore_material_work_used, &
         short_obs%macropore_material_failure_stage,short_obs%solver_status,short_obs%solver_diagnostics%route
     end block
 '''
@@ -119,69 +119,10 @@ def sealed(archive,label):
 
 
 def audit(opt,path,runs):
-    parent='SCIENCE03_ARRIVAL_INTERVAL_EVIDENCE.zip'
-    assert path.read_bytes()==sealed(parent,'raw/'+opt+'-input.txt')
-    old=json.loads(sealed(parent,'raw/'+opt+'-result.json'))
-    source=json.loads(sealed('SCIENCE03_ARRIVAL_SOURCE_EVIDENCE.zip','raw/'+opt+'-result.json'))
-    root=next(l.split()[3:] for l in old['native']['stdout'].splitlines() if l.startswith('ARRIVAL_SOURCE_ROOT '))
-    records=[];closed=[]
-    with localcontext() as ctx:
-        ctx.prec=80;B=lambda v:D.from_float(float(v));F=B(.95);C=B(.05);E=D('.12')
-        event_day=B(root[0]);wet_event=B(root[2])
-        left_h=(F+E*(wet_event+D('.5')))/(F+E)
-        qleft=D(source['independent_audit']['cases']['root']['source'][4])
-        wetlaw=next(l.split()[1:] for l in old['native']['stdout'].splitlines() if l.startswith('ARRIVAL_SOURCE_WET_LAW '))
-        wa,wab=map(B,wetlaw[:2])
-        left_rates=[qleft,E*(wet_event+D('.5')-left_h)]
-        for run in runs:
-            for line in run['stdout'].splitlines():
-                tok=line.split()
-                if tok and tok[0]=='ARRIVAL_FMR_CLOSED' and tok[1]=='1':
-                    assert B(tok[4])==event_day
-                    theory=D(source['independent_audit']['cases']['root']['source'][0])
-                    assert abs(B(tok[5])-theory)<128*D.from_float(sys.float_info.epsilon)*theory
-                    closed.append(tok[1:])
-            for line in run['stderr'].splitlines():
-                tok=line.split()
-                if not tok or tok[0]!='MATERIAL_INTERVAL_DIAGNOSTIC':continue
-                assert len(tok)==22,tok
-                event,status=map(int,tok[1:3]);v=list(map(B,tok[3:]))
-                t0,t1=v[:2];dt=t1-t0;h0=v[2:4];theta0=v[4:6];h=v[6:8];theta=v[8:10]
-                w0=v[10:12];water=v[12:14];rate=v[14:16]
-                assert status==(0 if event else 1)
-                wet=water[0]/C
-                sat_rates=[E*(wet*wet/2-(2-wet)*h[0]),E*(wet+D('.5')-h[1])]
-                face=F*(h[1]-h[0]-1)
-                increments=[(wab*(h[i]-h0[i])/((1+wa*h[i])*(1+wa*h0[i]))
-                    if h[i]<0 and h0[i]<0 else theta[i]-theta0[i]) for i in range(2)]
-                mass=[F*v for v in increments]
-                independent_source=True
-                if event:
-                    assert t0<event_day<=t1
-                    first=event_day-t0;tail=t1-event_day
-                    expected=[(first*left_rates[i]+tail*sat_rates[i])/dt for i in range(2)]
-                    faces=first*F*(left_h-1)+tail*face
-                elif all(t==B(.405) for t in theta0+theta):
-                    expected=sat_rates;faces=dt*face
-                else:
-                    # A successful unsaturated sibling inside the explicitly
-                    # rejected shorter-split control is not source-promoted.
-                    # Independently check its actual native increment/stencil
-                    # and ledger; retain its reported source as given.
-                    expected=rate;faces=dt*face;independent_source=False
-                assert max(abs(rate[i]-expected[i]) for i in range(2))<D('2e-15')
-                rows=[mass[0]-faces-dt*rate[0],mass[1]+faces-dt*rate[1]]
-                macro=sum(water[i]-w0[i] for i in range(2))-dt*(1-sum(rate))
-                inventory=sum(mass)+sum(water[i]-w0[i] for i in range(2))-dt
-                assert max(map(abs,[*rows,macro,inventory]))<D('2e-15')
-                records.append(dict(event=bool(event),producer_status=status,begin=str(t0),end=str(t1),
-                    independent_source=independent_source,
-                    actual_pressure=list(map(str,h)),actual_water=list(map(str,water)),
-                    per_cell_residual_cm=list(map(str,rows)),macro_residual_cm=str(macro),inventory_cm=str(inventory)))
-    assert closed and sum(r['event'] for r in records)>=2 and sum(not r['event'] for r in records)>=4
-    return dict(records=records,actual_closed_epochs=closed,
-        source_inheritance='SHA-verified preceding real128 source and same literal original input; actual native FMR invocation endpoints/stock and signed SAT constraints independently integrated in Decimal80.',
-        scope='Actual full/discarded and half/accepted invocation endpoints are distinguished by time bounds, not inferred from saturated theta. No global IEEE/ODE or full application certificate.')
+    # The current producer now qualifies the formerly refused grown split.
+    # Historical negative audits remain immutable in their original archives.
+    from run_science03_grown_cold import audit_records
+    return audit_records(opt,path,runs,accepted_kind='static')
 
 
 if __name__=='__main__':

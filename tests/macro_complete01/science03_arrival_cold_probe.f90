@@ -218,12 +218,12 @@ program science03_arrival_cold_probe
     write(*,*)'ARRIVAL_FMR_LARGER_REFUSAL_AND_SMALLER_RETRY'
     p%macropore%owned_material%work_limit=20000
     call backend%run_trial(column,template,p,committed,forcing,config,1d0,1d0+dt/2,checkpoint,result,candidate,diagnostics)
-    call require(.not.result%completed.and..not.candidate%ready(),'shorter full-half split remains unqualified')
-    call get_state(committed,after);call same(initial,after,'shorter split refusal restores owner')
+    call require(result%completed.and.candidate%ready(),'shorter grown full-half split qualified')
+    call get_state(committed,after);call same(initial,after,'uncommitted shorter trial leaves owner exact')
     block
       type(fmr_serialized_physical_observation_t)::short_obs
       short_obs=backend%observation()
-      write(*,*)'ARRIVAL_FMR_SHORTER_SPLIT_UNQUALIFIED ',short_obs%macropore_material_work_used, &
+      write(*,*)'ARRIVAL_FMR_SHORTER_SPLIT_QUALIFIED ',short_obs%macropore_material_work_used, &
         short_obs%macropore_material_failure_stage,short_obs%solver_status,short_obs%solver_diagnostics%route
     end block
     call trial_commit(backend,committed,1d0)

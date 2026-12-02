@@ -32,6 +32,7 @@ module mod_macropore_arrival_preparation
     logical::valid=.false.
     integer::status=3,work_used=0,right_work=0,left_pressure_solves=0
     character(48)::stage='input-contract'
+    real(real64)::left_source_error_cm=0
     type(soil_water_solver_diagnostics_t)::right_diagnostics
   end type
   public::prepare_static_prefix_arrival
@@ -76,7 +77,7 @@ contains
     macro_row=self%macro_row;inventory=self%inventory
   end subroutine
   subroutine prepare_static_prefix_arrival(request,accepted,geometry,config,inflow,shape,parallel,x,w, &
-      saturated,prior_work,prepared,report,work_limit)
+      saturated,prior_work,prepared,report,work_limit,grown_context)
     type(soil_water_solve_request_t),intent(in)::request
     type(macropore_continuation_state_t),intent(in)::accepted
     type(macropore_geometry_result_t),intent(in)::geometry
@@ -87,6 +88,7 @@ contains
     type(arrival_preparation_t),intent(out)::prepared
     type(arrival_preparation_report_t),intent(out)::report
     integer,intent(in),optional::work_limit
+    type(grown_arrival_context_t),intent(in),optional::grown_context
     type(arrival_preparation_t)::local
     type(arrival_source_result_t)::source
     type(macropore_history_reference_result_t)::reference
@@ -206,8 +208,13 @@ contains
     if(remaining<=0)then
       ok=charge(1);return
     endif
-    call evaluate_arrival_front_source(accepted,config,1,day,wet(1),saturated%horizontal_conductivity(1),shape(1), &
-      x,w,source,remaining)
+    if(present(grown_context))then
+      call evaluate_grown_arrival_front_source(accepted,config,1,day,wet(1),saturated%horizontal_conductivity(1),shape(1), &
+        x,w,source,remaining,grown_context)
+    else
+      call evaluate_arrival_front_source(accepted,config,1,day,wet(1),saturated%horizontal_conductivity(1),shape(1), &
+        x,w,source,remaining)
+    endif
     report%work_used=report%work_used+source%work_used
     if(.not.source%valid)then
       if(source%status==2)call budget_failure()
@@ -223,6 +230,9 @@ contains
     local%inventory=sum(mass)+sum(local%left_macro%water_domain_cp-accepted%water_domain_cp)-dt*inflow
     report%stage='left-mass-gate'
     if(maxval(abs(local%left_rows))>2d-15.or.abs(local%macro_row)>2d-15.or.abs(local%inventory)>2d-14)return
+    report%left_source_error_cm=dt*source%rate_error
+    if(maxval(abs(local%left_rows))+report%left_source_error_cm>2d-15.or. &
+       abs(local%macro_row)+report%left_source_error_cm>2d-15)return
     local%left_matrix=request%base_state;local%left_matrix%pressure_head=h;local%left_matrix%water_content=theta
     nf=size(accepted%material_history%frames)
     allocate(frames(nf+2));frames(:nf)=accepted%material_history%frames

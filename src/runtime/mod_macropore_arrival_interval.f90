@@ -152,6 +152,11 @@ contains
     local%macro_row=sum(local%macro%water_domain_cp-accepted%water_domain_cp)-dt*(inflow-sum(local%rate))
     local%inventory=sum(mass)+sum(local%macro%water_domain_cp-accepted%water_domain_cp)-dt*inflow
     if(maxval(abs(local%rows))>2d-15.or.abs(local%macro_row)>2d-15.or.abs(local%inventory)>2d-14)return
+    ! Preserve the terminal-source uncertainty through the complete interval,
+    ! as well as through the separate left preparation gate. It cancels in
+    ! the independently reconstructed total inventory, not in each cell/CP.
+    if(maxval(abs(local%rows))+report%location%preparation%left_source_error_cm>2d-15.or. &
+       abs(local%macro_row)+report%location%preparation%left_source_error_cm>2d-15)return
     if(local%macro%material_history%accepted_day/=last.or.any(local%macro%material_history%activation_epoch/=0))return
     local%begin_day=begin;local%end_day=last;local%arrival_day=report%location%end_day
     local%valid=.true.;interval=local;report%valid=.true.;report%status=1;report%stage='composed-not-published'
