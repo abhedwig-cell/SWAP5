@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "NATIVE_WATER_SUPPORTED_GEOMETRY_COMPONENT_QUALIFIED_COMMON_MATERIAL_HISTORY_COMPOSITION_OPEN",
+  "stage": "NATIVE_AFFINE_GEOMETRY_MATERIAL_REFERENCE_QUALIFIED_ACCEPTED_OWNER_COMPOSITION_OPEN",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -11,10 +11,11 @@
   "MACRO_NUMERICAL_QUALIFICATION": "PARTIAL_SELECTED_CURRENT_DIFFERENTIAL_AND_REJECTION_ONLY",
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
   "MACRO_RELEASE_READINESS": "NOT_READY",
-  "current_hypothesis": "Native standard-domain geometry can retain lost accepted capacity for candidate water, matching original MPVOLUME(2) on selected symmetric/asymmetric and prefix controls without an invented matrix transfer. Existing owner composes conserved water; real partial-work refusal/retry and fresh-process component transfer reproduce exactly O0/O2. Accepted capacities are required hysteresis state. The API is explicit and unwired; default native geometry regression passes. Material Gamma/common-reference coupling and full hydraulic/native/field gates remain open. Original day66 UNKNOWN, full science RouteC.",
+  "current_hypothesis": "Native wall-weighted material reference now integrates actual affine capacity history over stable root age. Four supported-geometry patches plus birth/death, geometry-sign, old-age and split controls agree with independent real128 elementary/Gauss checks, O0/O2 exact. Actual work exhaustion refuses without publishing an increment. This is an explicit unwired primitive, not a complete material owner or field operator. Original day66 UNKNOWN, full science RouteC.",
   "first_code_change": "src/legacy/b1_10_port/headcalc.f90: reuse unchanged criteria; refresh macro rates/residual at provisional convergence. Existing typed legacy-fldtmin validation stays unchanged.",
   "interfaces_changed": [
-    "Explicit experimental native retain_water_supported_macropore_geometry component; existing runtime default unchanged."
+    "Explicit experimental native retain_water_supported_macropore_geometry component; existing runtime default unchanged.",
+    "Explicit experimental native evaluate_material_reference_increment; default runtime unchanged."
   ],
   "invariants_affected": [
     "same-state coupled residual before accepted publication",
@@ -31,7 +32,7 @@
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Compose the actual supported cell/domain capacities and contact motion with the nonlinear common material reference. Integrate Gamma(s) over source age instead of multiplying an old counter by the new wall factor; keep physical wet age, absorption activation, accepted birth reference and closed contribution distinct. Port and qualify the history primitive in the existing native owner before selecting the complete operator and original field application gates.",
+  "next_action": "Bind material activation/birth reference and accumulated geometry epochs to the native accepted/trial owner; qualify actual rollback and fresh-process continuation without reinterpreting legacy scalar theta_ref. Keep history and source-work budgets explicit before full coupled operator and original field gates.",
   "recovery_point": "integration/macro-complete01/STATUS.json; CONTRACT.md; RECONCILIATION.json",
   "baseline_discriminator": {
     "optimization": "O0",
@@ -370,7 +371,9 @@
     "storage_reaction_contract": "SCIENCE03_STORAGE_REACTION_CONTRACT.json",
     "storage_reaction_preservation": "SCIENCE03_STORAGE_REACTION_PRESERVATION.json",
     "water_supported_geometry_qualification": "SCIENCE03_WATER_SUPPORTED_GEOMETRY_QUALIFICATION.json",
-    "water_supported_geometry_preservation": "SCIENCE03_WATER_SUPPORTED_GEOMETRY_PRESERVATION.json"
+    "water_supported_geometry_preservation": "SCIENCE03_WATER_SUPPORTED_GEOMETRY_PRESERVATION.json",
+    "material_reference_qualification": "SCIENCE03_MATERIAL_REFERENCE_QUALIFICATION.json",
+    "material_reference_preservation": "SCIENCE03_MATERIAL_REFERENCE_PRESERVATION.json"
   },
   "storage_last_operation_note": "The initial start retry failed safely while the shared register was locked. A later start succeeded; own task is active. Cleanup preview completed: no eligible own resources, one already absent historical worktree blocker, no deletion attempted. Active sources/builds/evidence dependencies retained."
 }
