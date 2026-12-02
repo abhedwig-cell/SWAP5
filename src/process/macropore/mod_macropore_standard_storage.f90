@@ -1,5 +1,6 @@
 module mod_macropore_standard_storage
   use, intrinsic :: iso_fortran_env, only: real64
+  use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   use mod_macropore_continuation_state, only: macropore_continuation_state_t, &
        copy_macropore_continuation_state
   use mod_ppa_wu05a5_top_partition, only: macropore_top_partition_result_t
@@ -30,11 +31,81 @@ module mod_macropore_standard_storage
   end type macropore_standard_candidate_receipt_t
 
   public :: derive_macropore_standard_storage_view
+  public :: derive_actual_macropore_contact_view
   public :: canonicalize_macropore_standard_storage
   public :: build_macropore_standard_candidate
   public :: apply_internal_covered_top_transfer
 
 contains
+
+  subroutine derive_actual_macropore_contact_view(state,top_node,z,dz,view,head_bottom_cm,ok,work_used,work_limit)
+    ! Read already-pooled actual stocks without re-packing a rounded domain
+    ! sum. A source evaluation must not silently change its candidate water.
+    type(macropore_continuation_state_t),intent(in)::state
+    integer,intent(in)::top_node
+    real(real64),intent(in)::z(:),dz(:)
+    type(macropore_standard_storage_view_t),intent(out)::view
+    real(real64),allocatable,intent(out)::head_bottom_cm(:,:)
+    logical,intent(out)::ok
+    integer,intent(out)::work_used
+    integer,intent(in),optional::work_limit
+    type(macropore_standard_storage_view_t)::local
+    real(real64),allocatable::heads(:,:)
+    integer::n,nd,id,ic,bottom,front,limit
+    real(real64)::capacity,water
+    logical::above_front
+    ok=.false.;work_used=0;limit=20000
+    if(present(work_limit))limit=work_limit
+    if(limit<1.or.limit>20000)return
+    if(.not.state%ready())return
+    n=state%num_nodes;nd=state%num_domains
+    if(top_node<1.or.top_node>n.or.size(z)/=n.or.size(dz)/=n)return
+    if(.not.all(ieee_is_finite(z)).or..not.all(ieee_is_finite(dz)))return
+    if(any(dz<=0))return
+    if(.not.all(ieee_is_finite(state%volume_domain_cp)).or..not.all(ieee_is_finite(state%water_domain_cp)))return
+    if(any(state%volume_domain_cp<0).or.any(state%water_domain_cp<0).or. &
+       any(state%water_domain_cp>state%volume_domain_cp))return
+    local%num_domains=nd;local%num_nodes=n;local%top_node=top_node
+    allocate(local%top_water_node(nd),local%wet_fraction(nd,n),local%normalized_water_cm(nd,n), &
+      local%water_level_cm(nd),local%total_water_cm(nd),heads(nd,n))
+    local%wet_fraction=0;local%normalized_water_cm=state%water_domain_cp;heads=0
+    do id=1,nd
+      bottom=state%icp_bottom_domain(id)
+      if(bottom<top_node.or.bottom>n)return
+      if(any(state%volume_domain_cp(id,:top_node-1)/=0).or.any(state%volume_domain_cp(id,bottom+1:)/=0))return
+      above_front=.false.;front=0
+      do ic=bottom,top_node,-1
+        if(.not.tick())return
+        capacity=state%volume_domain_cp(id,ic);water=state%water_domain_cp(id,ic)
+        if(capacity==0)cycle
+        if(above_front.and.water>0)return
+        if(water>0)front=ic
+        local%wet_fraction(id,ic)=water/capacity
+        if(water<capacity)above_front=.true.
+      enddo
+      local%total_water_cm(id)=sum(state%water_domain_cp(id,:))
+      if(front==0)then
+        local%top_water_node(id)=bottom;local%water_level_cm(id)=z(bottom)-dz(bottom)/2
+      else
+        local%top_water_node(id)=front
+        if(.not.tick())return
+        heads(id,front)=local%wet_fraction(id,front)*dz(front)
+        local%water_level_cm(id)=z(front)-dz(front)/2+heads(id,front)
+        ! Relative pressure coordinates retain exactly zero pressure at the
+        ! actual wet front, avoiding subtraction of two absolute elevations.
+        do ic=front+1,bottom
+          if(.not.tick())return
+          heads(id,ic)=heads(id,ic-1)+dz(ic)
+        enddo
+      endif
+    enddo
+    if(.not.all(ieee_is_finite(heads)).or..not.all(ieee_is_finite(local%water_level_cm)))return
+    local%valid=.true.;view=local;call move_alloc(heads,head_bottom_cm);ok=.true.
+  contains
+    logical function tick() result(available)
+      work_used=work_used+1;available=work_used<=limit
+    end function
+  end subroutine derive_actual_macropore_contact_view
 
   subroutine derive_macropore_standard_storage_view(state,top_node,z,dz,view)
     type(macropore_continuation_state_t),intent(in)::state

@@ -9,7 +9,7 @@ module mod_macropore_history_prefix_cache
   private
   public::build_history_prefix_age_cache
 contains
-  subroutine build_history_prefix_age_cache(accepted,config,node,end_day,power,absolute_tolerance,cache,report,work_limit)
+  subroutine build_history_prefix_age_cache(accepted,config,node,end_day,power,absolute_tolerance,cache,report,work_limit,frame_indices)
     type(macropore_continuation_state_t),intent(in)::accepted
     type(macropore_history_reference_config_t),intent(in)::config
     integer,intent(in)::node
@@ -17,11 +17,12 @@ contains
     type(material_age_cache_t),intent(out)::cache
     type(material_age_cache_build_t),intent(out)::report
     integer,intent(in),optional::work_limit
+    integer,intent(in),optional::frame_indices(:)
     type(macropore_history_reference_result_t)::reference
     type(material_age_cache_build_t)::built
     real(real64),allocatable::ages(:),weights(:)
     real(real64)::begin_day,normal,alpha,smax,height,diam,C,gamma,S0,width,duration,u,deficit,multiplier
-    integer::limit,used,first,last,nsource,i,j,id,k,remaining
+    integer::limit,used,first,last,nsource,i,j,id,k,remaining,scan,scan_count
     report=material_age_cache_build_t();limit=20000
     if(present(work_limit))limit=work_limit
     if(limit<1.or.limit>20000.or..not.ieee_is_finite(end_day))return
@@ -31,7 +32,7 @@ contains
     associate(h=>accepted%material_history)
       begin_day=h%accepted_day
       if(end_day<=begin_day.or.h%revision==huge(h%revision))return
-      call evaluate_history_reference(h,config,node,begin_day,2d-15,reference,limit)
+      call evaluate_history_reference(h,config,node,begin_day,2d-15,reference,limit,frame_indices)
       used=reference%work_used;report%work_used=used
       if(.not.reference%valid)then
         report%status=reference%status;return
@@ -42,8 +43,13 @@ contains
       if(abs(reference%reference-h%common_reference(node))> &
         max(reference%error_allowance,16*epsilon(1d0)*abs(reference%reference)))return
       first=0;last=0;nsource=0
-      do i=1,size(h%frames)
+      scan_count=size(h%frames)
+      if(present(frame_indices))scan_count=size(frame_indices)
+      do scan=1,scan_count
         if(.not.tick())return
+        i=scan
+        if(present(frame_indices))i=frame_indices(scan)
+        if(i<1.or.i>size(h%frames))return
         associate(f=>h%frames(i))
           if(f%node/=node.or.f%activation_epoch/=h%activation_epoch(node))cycle
           if(first==0)first=i
@@ -70,7 +76,9 @@ contains
         k=k+1;ages(k)=begin_day-h%activation_begin_day(node)
         weights(k)=multiplier*gamma*S0*width/h%matrix_reference_volume_cm(node)
       enddo
-      do i=first,last
+      do scan=1,scan_count
+        i=scan
+        if(present(frame_indices))i=frame_indices(scan)
         associate(f=>h%frames(i))
           if(f%node/=node.or.f%activation_epoch/=h%activation_epoch(node))cycle
           duration=f%end_day-f%begin_day

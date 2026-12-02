@@ -19,16 +19,17 @@ module mod_macropore_history_reference
   end type
   public::evaluate_history_reference
 contains
-  subroutine evaluate_history_reference(history,config,node,query_day,absolute_tolerance,result,work_limit)
+  subroutine evaluate_history_reference(history,config,node,query_day,absolute_tolerance,result,work_limit,frame_indices)
     type(macropore_material_history_t),intent(in)::history
     type(macropore_history_reference_config_t),intent(in)::config
     integer,intent(in)::node
     real(real64),intent(in)::query_day,absolute_tolerance
     type(macropore_history_reference_result_t),intent(out)::result
     integer,intent(in),optional::work_limit
+    integer,intent(in),optional::frame_indices(:)
     integer,allocatable::frames(:)
     real(real64),allocatable::parts(:),part_errors(:)
-    integer::n,nd,nq,nf,i,j,id,index,previous,limit,source_count,npieces,depth,span
+    integer::n,nd,nq,nf,i,j,id,index,previous,limit,source_count,npieces,depth,span,scan,scan_count
     real(real64)::height,normal,Cfixed,t,elapsed,duration,width,u,age_at_anchor,birth_fraction,deficit,S0
     real(real64)::accumulated,errors,source_tolerance,initial_theta
     logical::constant,available
@@ -72,10 +73,18 @@ contains
     endif
     allocate(frames(size(history%frames)));nf=0;previous=0;constant=.true.;source_count=0
     t=history%activation_begin_day(node)
-    do i=1,size(history%frames)
+    scan_count=size(history%frames)
+    if(present(frame_indices))scan_count=size(frame_indices)
+    do scan=1,scan_count
       if(.not.tick())return
+      i=scan
+      if(present(frame_indices))i=frame_indices(scan)
+      if(i<1.or.i>size(history%frames))return
       associate(f=>history%frames(i))
-        if(f%node/=node.or.f%activation_epoch/=history%activation_epoch(node))cycle
+        if(f%node/=node.or.f%activation_epoch/=history%activation_epoch(node))then
+          if(present(frame_indices))return
+          cycle
+        endif
         if(f%begin_day/=t)return
         if(min(f%theta_begin,f%theta_end)<config%theta_r(node).or. &
            max(f%theta_begin,f%theta_end)>config%theta_s(node))return

@@ -17,7 +17,7 @@ module mod_macropore_growing_history_exchange
   public::evaluate_growing_history_exchange
 contains
   subroutine evaluate_growing_history_exchange(candidate,config,node,domain,matrix_head_cm,macro_head_bottom_cm, &
-      conductivity_cm_per_day,shape_factor,parallel_factor,flux_nodes,flux_weights,result,work_limit,prefix_cache)
+      conductivity_cm_per_day,shape_factor,parallel_factor,flux_nodes,flux_weights,result,work_limit,prefix_cache,frame_indices)
     type(macropore_continuation_state_t),intent(in)::candidate
     type(macropore_history_reference_config_t),intent(in)::config
     integer,intent(in)::node,domain
@@ -26,8 +26,9 @@ contains
     type(macropore_growing_exchange_result_t),intent(out)::result
     integer,intent(in),optional::work_limit
     type(material_age_cache_t),intent(in),optional::prefix_cache
+    integer,intent(in),optional::frame_indices(:)
     type(macropore_history_reference_result_t)::clock
-    integer::limit,last,first,i,j,id,nq,remaining,iteration
+    integer::limit,last,first,i,j,id,nq,remaining,iteration,scan,scan_count
     real(real64)::now,begin,dt,wet,oldwet,newwidth,speed,theta,d,d0,normal,alpha,smax,cell_height,diam,C,gamma,A,Dcoef
     real(real64)::moisture,base,Lold,Lnew,Lmax,M2,M2b,initial_S0,age,coefficient,u,deficit,S0,duration,width
     real(real64)::dmin,dmax,delta,margin,Tcurrent,cut,fl,fh,lo,hi,mid,fm,square,trial,ft,integral,value
@@ -47,7 +48,7 @@ contains
     if(any(abs(flux_nodes)>=1).or.any(flux_weights<=0).or.abs(sum(flux_weights)-2)>32*nq*epsilon(1d0))return
     associate(h=>candidate%material_history)
       now=h%accepted_day
-      call evaluate_history_reference(h,config,node,now,2d-15,clock,limit)
+      call evaluate_history_reference(h,config,node,now,2d-15,clock,limit,frame_indices)
       result%work_used=clock%work_used
       if(.not.clock%valid)then
         result%status=clock%status;return
@@ -58,8 +59,16 @@ contains
       Tcurrent=clock%reference
       if(abs(Tcurrent-h%common_reference(node))>max(clock%error_allowance,16*epsilon(1d0)*abs(Tcurrent)))return
       last=0;first=0
-      do i=1,size(h%frames)
-        if(h%frames(i)%node/=node.or.h%frames(i)%activation_epoch/=h%activation_epoch(node))cycle
+      scan_count=size(h%frames)
+      if(present(frame_indices))scan_count=size(frame_indices)
+      do scan=1,scan_count
+        i=scan
+        if(present(frame_indices))i=frame_indices(scan)
+        if(i<1.or.i>size(h%frames))return
+        if(h%frames(i)%node/=node.or.h%frames(i)%activation_epoch/=h%activation_epoch(node))then
+          if(present(frame_indices))return
+          cycle
+        endif
         if(first==0)first=i
         last=i
       enddo
@@ -100,7 +109,10 @@ contains
               (2*h%matrix_reference_volume_cm(node)*sqrt(age))
           endif
         enddo
-        do i=first,last-1
+        do scan=1,scan_count
+          i=scan
+          if(present(frame_indices))i=frame_indices(scan)
+          if(i==last)exit
           associate(b=>h%frames(i))
             if(b%node/=node.or.b%activation_epoch/=h%activation_epoch(node))cycle
             duration=b%end_day-b%begin_day
@@ -263,7 +275,7 @@ contains
           Tbirth=cached%value+current_partial_reference(birth)
           if(.not.alive)return
         else
-          call evaluate_history_reference(candidate%material_history,config,node,birth,2d-15,clock,remaining)
+          call evaluate_history_reference(candidate%material_history,config,node,birth,2d-15,clock,remaining,frame_indices)
           result%work_used=result%work_used+clock%work_used;result%birth_queries=result%birth_queries+1
           if(.not.clock%valid)then
             result%status=clock%status;alive=.false.;return
