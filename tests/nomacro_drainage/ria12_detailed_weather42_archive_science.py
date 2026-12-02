@@ -133,7 +133,9 @@ def audit(proof,opt,output,platform='Ubuntu'):
    reports.append(dict(case=case,science=science,native=nv,public=public,original_convergence=convergence))
    print('ARCHIVED_ACTUAL_WEATHER_RIA_INDEPENDENT_PASS',platform,opt,case,flush=True)
  result=dict(status='SIX_ORIGINAL_'+platform.upper()+'_DETAILED_WEATHER_RIA_INPUT_SOURCE_NATIVE_BUDGET_COLD_PUBLIC_ARCHIVES_INDEPENDENT_PASS',platform=platform,optimization=opt,actual_binary_producers=sorted({v['science']['actual_binary_producer'] for v in reports}),actual_independent_observer=head,actual_independent_controller_sha256=SHA(Path(__file__).read_bytes()),primary_days=210,exact_cold_windows=18,compiled_native_refusals=sum(v['native']['compiled_native_refusals'] for v in reports),complete_public_native_endpoints=24,contexts=reports,model_executions=0,compiler_executions=0,canonical_admission=False)
- assert not output.exists();output.write_text(json.dumps(result,indent=2)+'\n');return result
+ if output is not None:
+  assert not output.exists();output.write_text(json.dumps(result,indent=2)+'\n')
+ return result
 
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--platform',choices=['Windows','Ubuntu'],default='Ubuntu');p.add_argument('--proof-directory',type=Path,required=True);p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();print(audit(a.proof_directory,a.optimization,a.output,a.platform)['status'])
