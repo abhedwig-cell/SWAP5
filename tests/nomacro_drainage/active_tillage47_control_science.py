@@ -32,7 +32,9 @@ def reader(host,old_prefix,ctl,new_prefix):
   assert SHA(original)==digest and SHA(current)==after['identity']['donor_generated'][name]
   if inverse(original,current):assert name=='hybrid_tillage_process_state.f90';changed.append(name)
  assert changed==['hybrid_tillage_process_state.f90']
- for name,digest in after['executable_sha256'].items():assert SHA(ctl.get(new_prefix+'/'+name))==digest
+ for role,digest in after['executable_sha256'].items():
+  names=[new_prefix+'/day_'+role+suffix for suffix in ('','.exe')];names=[name for name in names if name in ctl.names]
+  assert len(names)==1 and SHA(ctl.get(names[0]))==digest
  return before,after,SHA(before_raw),SHA(after_raw)
 
 def audit(proof,selected=(('Windows','O0'),('Windows','O2'),('Ubuntu','O0'),('Ubuntu','O2'))):
