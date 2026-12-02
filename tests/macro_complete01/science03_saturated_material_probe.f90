@@ -179,6 +179,18 @@ program saturated_material_probe
   call advance(request,workspace,rejected)
   if(rejected%valid.or.rejected%macro%ready())error stop 'undefined population mapping accepted'
   config%nominal_wall_fraction=1
+  if(mode==1)then
+    sat%horizontal_conductivity(2)=2
+    call advance(request,workspace,rejected)
+    if(rejected%valid.or.rejected%macro%ready().or.rejected%source_evaluations/=0) &
+      error stop 'unqualified heterogeneous Ernst zone accepted'
+    sat%horizontal_conductivity=1
+    config%diameter_cm(2)=11
+    call advance(request,workspace,rejected)
+    if(rejected%valid.or.rejected%macro%ready().or.rejected%source_evaluations/=0) &
+      error stop 'unqualified varying-diameter Ernst zone accepted'
+    config%diameter_cm=10
+  endif
   small=request;small%base_state%pressure_head(1)=-.1d0
   call advance(small,workspace,rejected)
   if(rejected%valid.or.rejected%macro%ready())error stop 'invalid SAT starting branch accepted'

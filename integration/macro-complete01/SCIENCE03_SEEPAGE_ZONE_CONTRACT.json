@@ -1,0 +1,20 @@
+{
+  "status": "PHYSICAL_SEEPAGE_ZONE_MAPPING_AND_SELECTED_NATIVE_PRESERVATION_QUALIFIED",
+  "source_checkpoint": "2bf77320f0c383dda89b52c3e79b933969cd553e",
+  "authority": [
+    "SCIENCE03_NATIVE_SATURATED_QUALIFICATION.json",
+    "manual_0.pdf chapter6 equations6.35-6.36 and defined Dseep",
+    "original macrorate.f90 SATFLOW case1",
+    "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90"
+  ],
+  "finding": "The manual defines Dseep as groundwater-zone elevation minus the bottom of the physical seepage zone (macro water level or macro bottom). Original SATFLOW substitutes each numerical DZ into all three Ernst resistances. For one homogeneous2cm empty wall at uniform matrix pressure.3cm, Kh1,d10,P1, splitting into16equal cells increases the actual native Ernst discharge by factor2.319772833096717...; Youngs remains additive. This is a grid-dependent resistance change, not a nonlinear-solver failure.",
+  "dimensional_mapping": "The three original resistances D/Kh, d^2/(8KhD), d*ln10/(piKh) have units day; head divided by their sum is an integrated discharge cm/day. For a homogeneous physical zone D with uniform head, Gzone=Kh*D/(d^2/8+D^2+d*ln10*D/pi). Its conservative local distribution over segment ell is Gsegment=(ell/D)*Gzone. Thus local source density uses Kh/(d^2/8+D^2+d*ln10*D/pi), not the reciprocal resistance of an independently redefined numerical mini-zone. This explicitly resolves the per-unit-depth/integrated label ambiguity by dimensional analysis and the actual source receipt units.",
+  "selected_scope": "One fixed standard pooled domain, P1, all matrix nodes saturated, no disconnected/perched zones. The actual candidate contact determines the single contiguous empty macropore zone from profile top to macro water level, D=sum(H_i-wet_i). Every segment receives the same physical D. Homogeneous d/Kh provide the first independent physical partition proof; heterogeneous/MB/perched mapping remains open.",
+  "implementation": "Extend the same signed wet/dry process interface with an optional explicit physical seepage depth. A lone-cell zone may omit it and retains its exact qualified formula. The selected native pooled provider always passes the actual whole-zone depth on every rate/Jacobian/final evaluation. No new runtime or state schema; Youngs and the wet-wall equation remain unchanged. Reject nonfinite or shorter-than-local physical depths. Full wet D0 has zero dry discharge. The configured Kh and cdarcy identities remain explicit.",
+  "qualification": "Actual original typed SATFLOW component and current local-depth implementation must reproduce the partition negative O0/O2. With the explicit physical depth, fixed2cm dry-wall uniform-pressure total is invariant under1/2/4/8/16segments. A fully wet hydrostatic manufactured profile has zero exchange at each cell. A fixed partial-front manufactured smooth pressure profile uses the same constant-pressure-per-cell model and must match its independently derived O(H^2) integrated source error bound. This is a source consistency test, not a full native grid/application admission.",
+  "preservation": "The already qualified two-cell Ernst context has only one dry segment, so physical D equals that segment height: prior endpoints/closed history and full cold files must remain exact. Charge the added whole-zone scan honestly to the same budget; work counters may increase by its actual visits. Requalify the affected full source/ABI closure and both selected laws; preserve existing active route and budgets. Keep actual local-depth negative bytes centrally.",
+  "next": "After source consistency, locate genuine native phase events and implement mixed-phase ownership/initial inherited absorption before fixed-physical-case native grid refinement and full applications. A coarse all-saturated branch may become inadmissible on a refined grid; report this rather than clamping heads or disabling dry exchange.",
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}

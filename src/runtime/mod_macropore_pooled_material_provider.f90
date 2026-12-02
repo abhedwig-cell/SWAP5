@@ -130,6 +130,15 @@ contains
       if(.not.allocated(config%nominal_wall_fraction).or..not.allocated(config%theta_s))return
       if(size(config%nominal_wall_fraction,1)/=1.or.size(config%nominal_wall_fraction,2)/=n.or.size(config%theta_s)/=n)return
       if(any(config%nominal_wall_fraction/=1d0))return
+      if(.not.allocated(config%diameter_cm).or..not.allocated(config%height_cm))return
+      if(size(config%diameter_cm)/=n.or.size(config%height_cm)/=n)return
+      if(saturated%swsep==1)then
+        ! The physical Ernst zone below is currently homogeneous. A composite
+        ! zone needs its own series/parallel hydraulic contract, not an
+        ! unqualified reuse of each layer's local K in a whole-zone formula.
+        if(any(saturated%horizontal_conductivity/=saturated%horizontal_conductivity(1)).or. &
+           any(config%diameter_cm/=config%diameter_cm(1)))return
+      endif
       if(any(request%base_state%pressure_head<0).or.any(request%base_state%water_content/=config%theta_s))return
       self%saturated=saturated;self%inactive_saturated=.true.
       self%configured=.true.;workspace%status=1;workspace%failure_stage='none';ok=.true.;return
@@ -206,7 +215,7 @@ contains
     type(material_node_frame_index_t),allocatable::indices(:)
     type(macropore_growing_exchange_result_t)::exchange
     real(real64),allocatable::water(:,:),heads(:,:),actual_theta(:),k(:),capacity(:),dk(:),source(:),sink(:),roots(:),increment(:)
-    real(real64)::boundary,conductance,delta,add,dt
+    real(real64)::boundary,conductance,delta,add,dt,seepage_depth
     integer::n,i,remaining
     logical::boundary_ok
     character(48)::failure
@@ -288,13 +297,18 @@ contains
     if(.not.built%valid)then
       call fail(self,built%status,'active-candidate-builder');return
     endif
+    seepage_depth=0
+    if(self%inactive_saturated)then
+      if(.not.charge(self,n))return
+      seepage_depth=sum(self%config%height_cm-view%wet_fraction(1,:)*self%config%height_cm)
+    endif
     do i=1,n
       if(self%inactive_saturated)then
         if(.not.charge(self,1))return
         call evaluate_signed_saturated_exchange(h(i),heads(1,i),self%config%height_cm(i), &
           view%wet_fraction(1,i)*self%config%height_cm(i),self%config%diameter_cm(i),self%shape(i), &
           self%saturated%horizontal_conductivity(i),self%saturated%wet_wall_conductance(i),self%saturated%swsep, &
-          flux(i),boundary_ok)
+          flux(i),boundary_ok,seepage_depth)
         if(.not.boundary_ok)then
           call fail(self,3,'signed-saturated-source');return
         endif

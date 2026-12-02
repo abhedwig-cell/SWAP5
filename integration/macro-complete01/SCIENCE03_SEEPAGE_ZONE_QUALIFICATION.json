@@ -1,0 +1,35 @@
+{
+  "status": "PHYSICAL_SEEPAGE_ZONE_MAPPING_AND_SELECTED_NATIVE_PRESERVATION_QUALIFIED",
+  "contract": "SCIENCE03_SEEPAGE_ZONE_CONTRACT.json",
+  "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+  "source_checkpoint": "2bf77320f0c383dda89b52c3e79b933969cd553e",
+  "authority": {
+    "manual_pdf_sha256": "1cf1c350870fc7f7923dc17878fefa0dd2dc58b40fffb34b8d255d5a7fd2a82e",
+    "manual_text_sha256": "f286d536a5bedb6cf90bcd8d47802aa5710ce960f43a92106b9caf4ca36e6849",
+    "original_macrorate_sha256": "537a84861fb256be67298064177b3e578305c1d036fe7376471d5bd3f7d4dcc7",
+    "manually_viewed_physical_page": 103,
+    "printed_page": 101,
+    "rendered_page_sha256": "079289052d86c3797636788e81fe63647d6f802184da2d002859badf9a83b6cb",
+    "original_source_archive_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151"
+  },
+  "finding": "Actual original typed SATFLOW and native local-depth control both change total Ernst discharge by factor2.31977283309671707684584833321663665303368937745719642736174180165549497460when only the same2cm wall subdivision changes from1to16segments. ManualDseep is a physical zone depth, not numericalDZ. Youngs remains additive.",
+  "correction": "Selected native provider explicitly computes the actual complete empty-zone depth from candidate contacts, charges every cell visit, and passes it to the same signed source. Ernst distributes the homogeneous zone conductance conservatively over each dry segment. Unqualified varying-Kh/diameter Ernst zones refuse before source evaluation. Existing native solver, state/schema/history, Kh/cdarcy identity, Youngs and wet Darcy are preserved.",
+  "partition": "Fixed physical2cm dry wall, pressure.3cm, Kh1,d10,P1: total explicit-zone source exactly equal over1/2/4/8/16segments and O0/O2. No state/history alteration or model period.",
+  "spatial": "Manufactured fixed2cm profile h(x)=.3+x and macro level-.2cm; wet Darcy difference exactly-.5. With D=.2 and kappa=Kh/(d^2/8+D^2+d*ln10*D/pi), continuum rate=-E*(.3+D)*(2-D)-kappa*(.3*D+D^2/2). Constant-cell-head source error exactly(E-kappa)*ell_dry*ell_wet/2 up to recorded rounding, hence <=abs(E-kappa)*H^2/8. Actual2/4/8/16/32cell native source sums satisfy this independent bound for both laws. Fully wet manufactured hydrostatic exchange is zero within2e-15cm/day at every selected grid. This is a source consistency proof/control, not complete native grid convergence.",
+  "branch": "Independent75decimal closed-column SPD pressure systems at the same physical macro level-.2cm have positive heads at2/4cells and negative upper heads at8/16cells for both laws. Positive pivots and residuals below1e-68 retained. A fixed-physical-case native refinement therefore requires mixed active/inactive phases; no clamping or all-SAT convergence claim.",
+  "preservation": "Fresh affected185-source FMR dependency closure. Both selected native SAT endpoints, entire closed/material history and full cold checkpoint/follow-up files stay exact to accepted prior evidence, O0/O2. Whole-zone scan adds exactly2*source_evaluations to two-cell component work; counters not concealed. Real work/capacity refusal, rollback, direct smaller retry, component decoding and separate-process cold continuation pass. Prior active FMR stdout and full active cold files remain exact;19file-corruption cases per optimization pass.",
+  "component_work": [
+    250,
+    268,
+    250,
+    268
+  ],
+  "maximum_independent_inventory_residual_cm": "5.80670369468105165247655522340290955180977815864092060134222E-20",
+  "maximum_native_route_seconds": 1.3536127000115812,
+  "budgets": "20000actual work per physical proposal,20s per native/model invocation,64root/256box caps unchanged. Compiler preparation separately bounded/recorded. No broad solver campaign or original periods.",
+  "limitations": "Homogeneous single connected P1 seepage zone only. Mixed phases, located saturation/desaturation events, initial inherited-Phi max integration, receding pool/drying, heterogeneous/MB/perched/geometry mapping, full temporal/source/grid/application and canonical gates remain open.",
+  "next": "Implement and qualify native phase-event/initial-activation ownership and inherited max-law integration in the same architecture; then mixed-column spatial qualification and original day65/66/full applications. Do not repair a physically inadmissible refined branch with a Jacobian tweak.",
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}
