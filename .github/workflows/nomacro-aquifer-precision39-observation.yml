@@ -44,6 +44,8 @@ jobs:
           cp .github/workflows/nomacro-aquifer-precision39-observation.yml "$proof/actual-workflow.yml"
           git switch --detach efe54107a920d83d94690126c2853491b07d0a43
           git rev-parse HEAD > "$proof/actual-original-controller.txt"
+          python3 -B -c 'import json,sys; from pathlib import Path; sys.path.insert(0,"app/hybrid_water"); import user_prepare; Path(sys.argv[1]).write_text(json.dumps(user_prepare.toolchain(),indent=2)+"\n")' "$proof/actual-toolchain.json"
+          trap 'if [ -f "$RUNNER_TEMP/provider/PREPARED.json" ]; then cp "$RUNNER_TEMP/provider/PREPARED.json" "$proof/expected-original-PREPARED.json"; fi' EXIT
           python3 -B tests/nomacro_drainage/ria12_inactive_aquifer_portable_provider.py --optimization O0 --output "$proof/original-reuse"
       - name: Read-only capped original day1054 terms diagnostic
         run: |
