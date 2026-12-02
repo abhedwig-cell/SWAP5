@@ -20,7 +20,7 @@ def build(output):
     for name in sorted(old.names):
      if name.startswith(prefix):
       relative=name.removeprefix(prefix);raw=old.get(name);p=target/relative;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw);before[relative]=SHA(raw)
-    path=target/'swap.swp';text=path.read_bytes().decode('cp1252');grid=table(text,'ISUBLAY');bottoms={};depth=0.0
+    path=target/'swap.swp';text=path.read_bytes().decode('cp1252');original_text=text;grid=table(text,'ISUBLAY');bottoms={};depth=0.0
     for row in grid:depth+=float(row['HSUBLAY']);bottoms[int(row['ISOILLAY'])]=depth
     # Derive the literal retained epoch; only management tables change.
     start=date.fromisoformat(re.search(r'(?mi)^\s*TSTART\s*=\s*(\d{4}-\d{2}-\d{2})',text)[1]);days=[6,10,14,18,22,26,30] if future else [1,5,9,15,20,25,30]
@@ -32,7 +32,10 @@ def build(output):
      a,b=by_type[1][j],by_type[2][j];cons=(float(a['RHO_CONS'])+float(b['RHO_CONS']))/2
      third.append(dict(ITYPE_TILLAGE='3',RHO_CONS=str(cons),RHO_TILLAGE=str((float(a['RHO_TILLAGE'])+float(b['RHO_TILLAGE']))/2),K_R=str((float(a['K_R'])+float(b['K_R']))/2),RHO_MATCH=str(cons-200.0),N_MATCH=str(float(bases[j]['NPAR'])+.075)))
     coefficients+=third;assert len(coefficients)==3*horizons
-    text=replace_table(text,'DATE_TILLAGE',events);text=replace_table(text,'ITYPE_TILLAGE',coefficients);path.write_bytes(text.encode('cp1252'))
+    text=replace_table(text,'DATE_TILLAGE',events);text=replace_table(text,'ITYPE_TILLAGE',coefficients)
+    without_management=lambda body:replace_table(replace_table(body,'DATE_TILLAGE',[]),'ITYPE_TILLAGE',[])
+    assert without_management(text)==without_management(original_text)
+    coefficients=table(text,'ITYPE_TILLAGE');path.write_bytes(text.encode('cp1252'))
     inventory={p.relative_to(target).as_posix():SHA(p.read_bytes()) for p in sorted(target.rglob('*')) if p.is_file()};assert [n for n in inventory if inventory[n]!=before[n]]==['swap.swp']
     records.append(dict(case=case,global_initialized_horizons=horizons,event_horizons=event_horizons,event_days=days,event_types=types,n_model=model,redistribution=redist,actual_source46_case=source,source46_archive_sha256=old.record['sha256'],source46_input_inventory=before,inventory=inventory,explicit_synthetic_events=events,explicit_synthetic_coefficient_rows=coefficients,all_types_initialize_full_global_workspace=True,other_original_input_files_changed=False))
  q=dict(status='TWENTY_ONE_EXPLICIT_SYNTHETIC_GENERAL_CALENDAR_MIXED_COMPLETE_DEPTH_FIXTURES_NOT_HOST_QUALIFIED',source46_data=DATA,user_authorized_synthetic_inputs=True,authentic_historical_field_case=False,original_physical_equations_changed=False,original_rain_values_changed=False,type3_rule='Per-horizon arithmetic means of retained type1/type2 consolidation density, target density and rate; Rho_match=Rho_cons-200; N_match=original_NPAR+0.075',rows=records,model_executions=0,compiler_executions=0)
