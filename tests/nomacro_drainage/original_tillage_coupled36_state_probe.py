@@ -162,7 +162,10 @@ def crc64(raw):
 
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--provider',type=Path,required=True);p.add_argument('--build-O0',type=Path,required=True);p.add_argument('--build-O2',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--provider',type=Path,required=True);p.add_argument('--build-O0',type=Path);p.add_argument('--build-O2',type=Path);p.add_argument('--output',type=Path,required=True)
+ p.add_argument('--optimization',nargs='+',choices=['O0','O2'],default=['O0','O2']);a=p.parse_args()
+ assert len(a.optimization)==len(set(a.optimization))
+ assert all(getattr(a,'build_'+opt) is not None for opt in a.optimization)
  git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
  head=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain=v1','--untracked-files=all','--ignored')
  prepared=json.loads((a.provider/'PREPARED.json').read_bytes())
@@ -172,17 +175,25 @@ def main():
  original=(a.provider/'build/swap-selected/tillage.f90').read_bytes();generated=coupled.source(original)
  case=a.provider/'distribution/SWAP_4.3.1/cases/2.grassgrowth';inputs=prepared['inputs']['HYBRID_GRASSGROWTH_WATER']
  for name,digest in inputs.items():assert SHA((case/name).read_bytes())==digest
- a.output.mkdir();report=dict(status='RUNNING_COUPLED_COMPONENT_NOT_MANAGEMENT_QUALIFICATION',actual_source=head,original_physical_source_sha256=SHA(original),water_reference_source_sha256=coupled.water.REFERENCE_SHA,generated_sha256=SHA(generated),controller_sha256=SHA(Path(__file__).read_bytes()),compiler_executions=0,link_executions=0,original_initialization_calls=0,dynamic_SWAP_calls=0,physical_model_days=0,authentic_inputs=inputs,technical_private_states_not_management_tables=True,contexts=[])
+ a.output.mkdir();report=dict(status='RUNNING_COUPLED_COMPONENT_NOT_MANAGEMENT_QUALIFICATION',actual_source=head,selected_optimizations=a.optimization,original_physical_source_sha256=SHA(original),water_reference_source_sha256=coupled.water.REFERENCE_SHA,generated_sha256=SHA(generated),controller_sha256=SHA(Path(__file__).read_bytes()),compiler_executions=0,link_executions=0,original_initialization_calls=0,dynamic_SWAP_calls=0,physical_model_days=0,authentic_inputs=inputs,technical_private_states_not_management_tables=True,contexts=[])
  save=lambda:(a.output/'RESULT.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8');save()
- for opt in ['O0','O2']:
+ for opt in a.optimization:
   root=getattr(a,'build_'+opt);assert root.is_dir() and not list(root.iterdir())
   build=root/'build';build.mkdir();(build/'tillage.f90').write_bytes(generated);(build/'driver.f90').write_text(driver(),encoding='utf8',newline='\n');commands=[]
   def run(command,kind,cwd=build):
-   started=time.perf_counter();child=subprocess.run(list(map(str,command)),cwd=cwd,capture_output=True,timeout=60)
-   stem='command-'+str(len(commands));(build/(stem+'.stdout')).write_bytes(child.stdout);(build/(stem+'.stderr')).write_bytes(child.stderr)
-   commands.append(dict(command=list(map(str,command)),kind=kind,cwd=str(cwd),returncode=child.returncode,seconds=time.perf_counter()-started,stdout=stem+'.stdout',stderr=stem+'.stderr'))
+   started=time.perf_counter();stem='command-'+str(len(commands))
    report[kind+'_executions']=report.get(kind+'_executions',0)+1
    if kind in ['warm','cold','native_negative']:report['original_initialization_calls']+=1
+   save()
+   try:child=subprocess.run(list(map(str,command)),cwd=cwd,capture_output=True,timeout=60)
+   except subprocess.TimeoutExpired as error:
+    (build/(stem+'.stdout')).write_bytes(error.stdout or b'');(build/(stem+'.stderr')).write_bytes(error.stderr or b'')
+    commands.append(dict(command=list(map(str,command)),kind=kind,cwd=str(cwd),returncode=None,seconds=time.perf_counter()-started,stdout=stem+'.stdout',stderr=stem+'.stderr',role='CENSORED_TECHNICAL_TIMEOUT_NOT_A_PASS'))
+    report['status']='CENSORED_TECHNICAL_TIMEOUT_NOT_A_PASS';save()
+    (build/'CENSORED_COMMANDS.json').write_text(json.dumps(commands,indent=2)+'\n',encoding='utf8')
+    raise
+   (build/(stem+'.stdout')).write_bytes(child.stdout);(build/(stem+'.stderr')).write_bytes(child.stderr)
+   commands.append(dict(command=list(map(str,command)),kind=kind,cwd=str(cwd),returncode=child.returncode,seconds=time.perf_counter()-started,stdout=stem+'.stdout',stderr=stem+'.stderr'))
    save();child.check_returncode();return child
   flags=['-'+opt,'-fcheck=all','-ffree-line-length-none','-ffp-contract=off','-march=x86-64','-mtune=generic','-I.','-I'+str(a.provider/'build/swap-obj'),'-I'+str(a.provider/'build/ttutil-obj')]
   run([compiler,*flags,'-c','tillage.f90'],'compiler');run([compiler,*flags,'-c','driver.f90'],'compiler')
