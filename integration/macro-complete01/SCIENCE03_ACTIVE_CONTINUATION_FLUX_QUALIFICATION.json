@@ -1,0 +1,145 @@
+{
+  "status": "SELECTED_ACTIVE_CONTINUATION_FULL_FLUX_AND_DIRECT_NONLINEAR_REFERENCE_PASSED_NATIVE_FOLLOWUP_OPEN",
+  "source_checkpoint": "4808a297de7110b8816e30f007ed3ebd5fe6764d",
+  "source_native_sha256": "40f8ead926f293ff09e63d26014ca858037089fff268d57622f66987c7d32cce",
+  "O0_O2_native_provider_and_all_candidate_values_exact": true,
+  "cases": [
+    {
+      "duration": 0.00048828125,
+      "state": {
+        "time": 0.5385786930543087,
+        "head": -0.06791229219427469,
+        "theta": 0.40499989672085307,
+        "matrix": 0.3847499018848104,
+        "macro": 0.0020510550141285885,
+        "boundary": 0.007486202769255027,
+        "inflow": 0.001928934652715436,
+        "exchange": 0.0017431457934326434,
+        "activation_time": 0.5376021305543087,
+        "active_reference": 8.940213618133946e-11,
+        "closed_reference": 0.0017479338240538043,
+        "source_frame": {
+          "begin": 0.5380904118043087,
+          "end": 0.5385786930543087,
+          "theta0": 0.40499989600658576,
+          "theta1": 0.40499989672085307,
+          "left": 0.04053704993103074,
+          "right": 0.04102110028257177,
+          "reference0": 2.1156702047286853e-11,
+          "reference1": 8.940213618133946e-11,
+          "law": "RETAINED_FINITE8_COMMON_NONLINEAR_ACTIVE_HISTORY"
+        }
+      },
+      "proposal_work": 12251,
+      "original_max_law_exchange_cm": [
+        2.115449229735565e-07,
+        2.1154492297363133e-07
+      ],
+      "excess_cm": [
+        5.349274443064227e-13,
+        5.349275191445314e-13
+      ],
+      "residual_cm": [
+        2.5476262894126795e-17,
+        2.5551092961060792e-17
+      ],
+      "matrix_residual_cm": -3.661591082082332e-17,
+      "macro_residual_cm": 2.52002360324403e-17,
+      "own_quadrature_changes_cm": [
+        1.0097419586828951e-28,
+        3.0292258760486853e-28
+      ],
+      "native_actual_clock_reference_change_cm": "1.45223407712E-30",
+      "direct_nonlinear_reference_inventory_differences": {
+        "matrix": "3.6617264801343451500149172401123046875E-17",
+        "macro": "-2.520292294409456507188514115814208984375000E-17",
+        "active_reference": "-8.454637707419516803402570980091695673763751983642578125E-27"
+      },
+      "direct_nonlinear_reference_work": 17870,
+      "direct_nonlinear_source_visits": 16040,
+      "direct_nonlinear_clock_queries": 1063,
+      "bulk16_24_difference_cm": -2.6469779601696886e-23,
+      "boundary16_24_difference_cm": -5.293955920339377e-23
+    },
+    {
+      "duration": 0.000244140625,
+      "state": {
+        "time": 0.5383345524293087,
+        "head": -0.0682461685414551,
+        "theta": 0.4049998962099411,
+        "matrix": 0.38474990139944404,
+        "macro": 0.002038953942185117,
+        "boundary": 0.007486308243195174,
+        "inflow": 0.001916727621465436,
+        "exchange": 0.0017430398341260745,
+        "activation_time": 0.5376021305543087,
+        "active_reference": 5.0952388520379515e-11,
+        "closed_reference": 0.0017479338240538043,
+        "source_frame": {
+          "begin": 0.5380904118043087,
+          "end": 0.5383345524293087,
+          "theta0": 0.40499989600658576,
+          "theta1": 0.4049998962099411,
+          "left": 0.04053704993103074,
+          "right": 0.040779078843702334,
+          "reference0": 2.1156702047286853e-11,
+          "reference1": 5.0952388520379515e-11,
+          "law": "RETAINED_FINITE8_COMMON_NONLINEAR_ACTIVE_HISTORY"
+        }
+      },
+      "proposal_work": 12217,
+      "original_max_law_exchange_cm": [
+        1.0558561640470797e-07,
+        1.055856164047361e-07
+      ],
+      "excess_cm": [
+        2.6785078881125804e-13,
+        2.678508169431316e-13
+      ],
+      "residual_cm": [
+        -1.5419414241596885e-17,
+        -1.5391290100770082e-17
+      ],
+      "matrix_residual_cm": 2.650757844696811e-17,
+      "macro_residual_cm": -1.5289209395736138e-17,
+      "own_quadrature_changes_cm": [
+        5.048709793414476e-29,
+        1.0097419586828951e-28
+      ],
+      "native_actual_clock_reference_change_cm": "9.3830441354E-31",
+      "direct_nonlinear_reference_inventory_differences": {
+        "matrix": "-2.6507293624971237799132860651855468750E-17",
+        "macro": "1.5288243214905381423774308320064544677734375E-17",
+        "active_reference": "-5.60381592863101047609052865461535475333221256732940673828125E-27"
+      },
+      "direct_nonlinear_reference_work": 17798,
+      "direct_nonlinear_source_visits": 15976,
+      "direct_nonlinear_clock_queries": 1061,
+      "bulk16_24_difference_cm": 2.6469779601696886e-23,
+      "boundary16_24_difference_cm": -1.3234889800848443e-23
+    }
+  ],
+  "max_proposal_work": 12251,
+  "max_independent_reference_work": 17870,
+  "work_cap": 20000,
+  "route_cap_seconds": 20,
+  "max_route_seconds": 0.5602393001317978,
+  "proposal": "Recompute all continuum existence/uniqueness/clock/contact guards from the own first active checkpoint. Old physical wet history and activation are unchanged. Lower/upper derivative curves enclose original nonlinear common-reference increments and actual old birth references. Complete old/new max-law contact-aligned quadratures give exchange intervals. A Darcy predictor only initializes the full root; the final original-law interval is re-evaluated at represented theta and actual endpoint birth width. Reconstruct the actual nonlinear16source counter separately for the prospective native history.",
+  "independent": "Standalone real128 Fortran O0/O2 receives physical/native inputs and original8weights, with no proposed derivative bound/flux/contact root/clock coefficient. Every actual nonzero common-reference query visits8completed+8current source points, charged explicitly. A cheap derivative-bound cut initializes true nonlinear curve evaluations only; the true nonlinear residual gate is checked before any physical integration. Native Gauss12/8and16/12actual nonlinear-clock fluxes independently verify both inventories and lie within the proposal derivative-envelope bounds.",
+  "physical_affine_reference_installed": false,
+  "activation_reset": false,
+  "active_native_followup_admitted": false,
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "limitations": [
+    "Same selected1cmprocess context and first active native after explicit forcing change; no original field/day66 inference.",
+    "Frozen-real continuum guards and numerical independent quadrature controls, not a formal IEEE/libm/all-quadrature certificate.",
+    "Quadrature refinement is separate from physical timestep/source/spatial convergence.",
+    "No active two-frame native followup, cold water continuation, true continuation rejection/retry, arbitrary long history/topology/options/general geometry or full native host integration admitted yet."
+  ],
+  "next": "Publish the complete two-frame active history without resetting activation or changing the closed/physical parent, then qualify actual native followup, true refusal/rollback/direct smaller retry and fresh-process cold continuation. Include a short own wet-saturated-draining trajectory; retain full migration gates."
+}
