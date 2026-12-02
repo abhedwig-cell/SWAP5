@@ -52,7 +52,8 @@ def main():
     start=time.perf_counter();save()
     try:
         windows=[(1,2)] if a.days==2 else [(1,3),(14,16),(32,35)]
-        snapshots={v for low,high in windows for v in range(max(1,low-1),high+1)}
+        if a.days==35 and 'future-event' in a.input.name:windows.append((4,7))
+        snapshots=set(range(1,a.days+1)) if 'uniform' in a.input.name else {v for low,high in windows for v in range(max(1,low-1),high+1)}
         if a.reuse_trajectory_from_profile:
             prior_raw=(a.reuse_trajectory_from_profile/'RESULT.json').read_bytes();prior=json.loads(prior_raw)
             assert prior['actual_binary_producer_source']==a.binary_producer and prior['actual_BUILD_sha256']==SHA(build)
@@ -62,6 +63,13 @@ def main():
             q['trajectory']=prior['trajectory'];q['reused_actual_warm_profile']=dict(path=str(a.reuse_trajectory_from_profile),original_RESULT_sha256=SHA(prior_raw),original_observer_status=prior['status'],original_observer_error=prior.get('error'),original_records_rewritten=False)
         else:
             full=a.output/'trajectory';q['trajectory'],data=m.trajectory(a.bundle,a.reference_work,project,full,a.days,snapshots,180)
+        if a.days==35 and 'uniform' in a.input.name:
+            positive=[int(v['day']) for v in data if v.get('active_tillage_state',{}).get('nraidt',0)>0 and v['day']<=33]
+            if not positive:raise ValueError('Uniform-rain host did not exercise nonzero original reconsolidation forcing')
+            extra=(positive[0],positive[0]+2)
+            if extra not in windows:windows.append(extra)
+            q['nonzero_original_nraidt_cold_origin_day']=positive[0]
+            assert len({tuple(v['active_tillage_memory'][3:]) for v in data})>1,'Reconsolidation density stayed inactive'
         q['cold']=[];save()
         for low,high in windows:
             existing=(a.reuse_trajectory_from_profile/('own-'+str(low))) if a.reuse_trajectory_from_profile else None
