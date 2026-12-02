@@ -1,0 +1,143 @@
+{
+  "status": "FOUR_ACTUAL_PLATFORM_OPTIMIZATION_ORIGINAL_SDK_RETENTION_AND_PRODUCTION_NUMERICAL_COMPONENTS_INDEPENDENT_PASS_NOT_HOST_QUALIFICATION",
+  "contexts": [
+    {
+      "platforms": [
+        "Windows",
+        "Ubuntu"
+      ],
+      "optimization": "O0",
+      "case": "gardner-snow-paired9-explicit-water",
+      "actual_original_dry_head": -1199.5,
+      "actual_original_theta": 0.02000000238418579,
+      "actual_original_moiscap": 4.7485958758039034e-14,
+      "actual_new_local_jacobian": 0.0,
+      "actual_original_wet_theta": 0.04041920295643772,
+      "actual_original_wet_capacity": 0.0004419736479920944,
+      "all_numeric_and_control_lines_equal": true,
+      "Windows_producer": "e612876aaeff173a9753f6607c120511584c1752",
+      "Ubuntu_producer": "c1fce409ff2ce84a3d2c4a1b71bfa0b62bcd135c",
+      "source_checks": {
+        "hybrid_gardner_finite_backtracking.f90": {
+          "Windows_actual_raw_sha256": "9952b137736d94e3f6b5ff7b7d3b235d4e6ef20f608b3920eb13addef84e5306",
+          "Ubuntu_actual_raw_sha256": "b8a3e169bebb804b53465116a5ad75de2f9c6367129e311b88f9a6944fd7f8ef",
+          "comparison_only_ignores_platform_EOL": true,
+          "original_raw_never_rewritten": true
+        },
+        "driver.f90": {
+          "Windows_actual_raw_sha256": "d31a38c24b7cdf50736496c255d4cc33b7a7522b37f00bcaf68c77faf4aadd11",
+          "Ubuntu_actual_raw_sha256": "ba0d79696c73185d1c68f68c51166e7398bd439ed9383f67b2ea3896ee69f036",
+          "comparison_only_ignores_platform_EOL": true,
+          "original_raw_never_rewritten": true
+        }
+      },
+      "original_physical_functions_called": true,
+      "physical_model_days": 0
+    },
+    {
+      "platforms": [
+        "Windows",
+        "Ubuntu"
+      ],
+      "optimization": "O0",
+      "case": "gardner-mixed2-1-snow-paired9-explicit-cde",
+      "actual_original_dry_head": -1199.5,
+      "actual_original_theta": 0.02000000238418579,
+      "actual_original_moiscap": 4.7485958758039034e-14,
+      "actual_new_local_jacobian": 0.0,
+      "actual_original_wet_theta": 0.04041920295643772,
+      "actual_original_wet_capacity": 0.0004419736479920944,
+      "all_numeric_and_control_lines_equal": true,
+      "Windows_producer": "e612876aaeff173a9753f6607c120511584c1752",
+      "Ubuntu_producer": "c1fce409ff2ce84a3d2c4a1b71bfa0b62bcd135c",
+      "source_checks": {
+        "hybrid_gardner_finite_backtracking.f90": {
+          "Windows_actual_raw_sha256": "9952b137736d94e3f6b5ff7b7d3b235d4e6ef20f608b3920eb13addef84e5306",
+          "Ubuntu_actual_raw_sha256": "b8a3e169bebb804b53465116a5ad75de2f9c6367129e311b88f9a6944fd7f8ef",
+          "comparison_only_ignores_platform_EOL": true,
+          "original_raw_never_rewritten": true
+        },
+        "driver.f90": {
+          "Windows_actual_raw_sha256": "d31a38c24b7cdf50736496c255d4cc33b7a7522b37f00bcaf68c77faf4aadd11",
+          "Ubuntu_actual_raw_sha256": "ba0d79696c73185d1c68f68c51166e7398bd439ed9383f67b2ea3896ee69f036",
+          "comparison_only_ignores_platform_EOL": true,
+          "original_raw_never_rewritten": true
+        }
+      },
+      "original_physical_functions_called": true,
+      "physical_model_days": 0
+    },
+    {
+      "platforms": [
+        "Windows",
+        "Ubuntu"
+      ],
+      "optimization": "O2",
+      "case": "gardner-snow-paired9-explicit-water",
+      "actual_original_dry_head": -1199.5,
+      "actual_original_theta": 0.02000000238418579,
+      "actual_original_moiscap": 4.7485958758039034e-14,
+      "actual_new_local_jacobian": 0.0,
+      "actual_original_wet_theta": 0.04041920295643772,
+      "actual_original_wet_capacity": 0.0004419736479920944,
+      "all_numeric_and_control_lines_equal": true,
+      "Windows_producer": "e612876aaeff173a9753f6607c120511584c1752",
+      "Ubuntu_producer": "c1fce409ff2ce84a3d2c4a1b71bfa0b62bcd135c",
+      "source_checks": {
+        "hybrid_gardner_finite_backtracking.f90": {
+          "Windows_actual_raw_sha256": "9952b137736d94e3f6b5ff7b7d3b235d4e6ef20f608b3920eb13addef84e5306",
+          "Ubuntu_actual_raw_sha256": "b8a3e169bebb804b53465116a5ad75de2f9c6367129e311b88f9a6944fd7f8ef",
+          "comparison_only_ignores_platform_EOL": true,
+          "original_raw_never_rewritten": true
+        },
+        "driver.f90": {
+          "Windows_actual_raw_sha256": "d31a38c24b7cdf50736496c255d4cc33b7a7522b37f00bcaf68c77faf4aadd11",
+          "Ubuntu_actual_raw_sha256": "ba0d79696c73185d1c68f68c51166e7398bd439ed9383f67b2ea3896ee69f036",
+          "comparison_only_ignores_platform_EOL": true,
+          "original_raw_never_rewritten": true
+        }
+      },
+      "original_physical_functions_called": true,
+      "physical_model_days": 0
+    },
+    {
+      "platforms": [
+        "Windows",
+        "Ubuntu"
+      ],
+      "optimization": "O2",
+      "case": "gardner-mixed2-1-snow-paired9-explicit-cde",
+      "actual_original_dry_head": -1199.5,
+      "actual_original_theta": 0.02000000238418579,
+      "actual_original_moiscap": 4.7485958758039034e-14,
+      "actual_new_local_jacobian": 0.0,
+      "actual_original_wet_theta": 0.04041920295643772,
+      "actual_original_wet_capacity": 0.0004419736479920944,
+      "all_numeric_and_control_lines_equal": true,
+      "Windows_producer": "e612876aaeff173a9753f6607c120511584c1752",
+      "Ubuntu_producer": "c1fce409ff2ce84a3d2c4a1b71bfa0b62bcd135c",
+      "source_checks": {
+        "hybrid_gardner_finite_backtracking.f90": {
+          "Windows_actual_raw_sha256": "9952b137736d94e3f6b5ff7b7d3b235d4e6ef20f608b3920eb13addef84e5306",
+          "Ubuntu_actual_raw_sha256": "b8a3e169bebb804b53465116a5ad75de2f9c6367129e311b88f9a6944fd7f8ef",
+          "comparison_only_ignores_platform_EOL": true,
+          "original_raw_never_rewritten": true
+        },
+        "driver.f90": {
+          "Windows_actual_raw_sha256": "d31a38c24b7cdf50736496c255d4cc33b7a7522b37f00bcaf68c77faf4aadd11",
+          "Ubuntu_actual_raw_sha256": "ba0d79696c73185d1c68f68c51166e7398bd439ed9383f67b2ea3896ee69f036",
+          "comparison_only_ignores_platform_EOL": true,
+          "original_raw_never_rewritten": true
+        }
+      },
+      "original_physical_functions_called": true,
+      "physical_model_days": 0
+    }
+  ],
+  "actual_original_source_fixture_preserved": true,
+  "actual_original_CI_run": 46836166876,
+  "original_success_logs_checked": true,
+  "model_executions": 0,
+  "canonical_admission": false,
+  "whole_host_qualified": false
+}

@@ -1,0 +1,148 @@
+{
+  "archive": "CLOSED_GARDNER_FINITE_BACKTRACK41_COMPONENT_UBUNTU_O0_ORIGINAL_V3.zip",
+  "bytes": 6543022,
+  "sha256": "5a6388e12f4d571e019190b2b88c52d256e6000da67084ee6bb1421db4cf6c17",
+  "parts": [
+    {
+      "file": "CLOSED_GARDNER_FINITE_BACKTRACK41_COMPONENT_UBUNTU_O0_ORIGINAL_V3.zip",
+      "bytes": 6543022,
+      "sha256": "5a6388e12f4d571e019190b2b88c52d256e6000da67084ee6bb1421db4cf6c17"
+    }
+  ],
+  "members": {
+    "actual-workflow-git-blob.txt": {
+      "bytes": 41,
+      "sha256": "e58c8e8784f476dd7759560b5579ba0561aefa58a2bcfd48a7e910f79ce9f0d4"
+    },
+    "actual-source.txt": {
+      "bytes": 41,
+      "sha256": "b460b7e1900cbb4469da966c5ddb6890449a0a17c274d5e6179c6ec909484016"
+    },
+    "actual-workflow.yml": {
+      "bytes": 2801,
+      "sha256": "6f2b1ef42d5e68a28e303cb624152c8a4273720267572140ae3aab024460c73c"
+    },
+    "actual-tree.txt": {
+      "bytes": 41,
+      "sha256": "d6de09136b972b9ca68604611cf080398fb1904ef161d94e5d8f6c18d7025bcf"
+    },
+    "build/driver.f90": {
+      "bytes": 1914,
+      "sha256": "e8cf8f543eff1507e973f0aade2a08a8f71133a7cc6b439cfe984d3a0829f605"
+    },
+    "build/gardner-mixed2-1-snow-paired9-explicit-cde.bin": {
+      "bytes": 352,
+      "sha256": "c997cac2c93a120272cf5b223282fd8cc8e2cb35d61651d244b6965e412a9bf6"
+    },
+    "build/gardner-snow-paired9-explicit-water.bin": {
+      "bytes": 352,
+      "sha256": "ad318416065e60738859ebbf2ce5f24216a457f08f3fbb807f0adebce90aa51d"
+    },
+    "build/hybrid_gardner_finite_backtracking.f90": {
+      "bytes": 4092,
+      "sha256": "b8a3e169bebb804b53465116a5ad75de2f9c6367129e311b88f9a6944fd7f8ef"
+    },
+    "build/hybrid_gardner_finite_backtracking.mod": {
+      "bytes": 2137,
+      "sha256": "71f4df76a3216ced0222119d77b027f4df595d7bd6058898a35da60cef4e726a"
+    },
+    "build/probe": {
+      "bytes": 38584,
+      "sha256": "4b4c9e12bed42fda4606f2a336279951f5812a6aa982f091da75f307731ecc15"
+    },
+    "observations/RESULT.json": {
+      "bytes": 3355,
+      "sha256": "307532824d447c2a39a29eb20264a1192bbe0ad159c798cf051955e3828af40f"
+    },
+    "observations/compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-mixed2-1-snow-paired9-explicit-cde.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-mixed2-1-snow-paired9-explicit-cde.stdout": {
+      "bytes": 178,
+      "sha256": "530b4079919c25f24244d00e6158d12302795932b2873d946f16386a65df5873"
+    },
+    "observations/gardner-snow-paired9-explicit-water.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-snow-paired9-explicit-water.stdout": {
+      "bytes": 178,
+      "sha256": "d4423ca32b7c8141a1aa9c879cd65ca93b29b1188c9840ccccc57da598795aa3"
+    },
+    "original-platform-custody/RESULT.json": {
+      "bytes": 162194,
+      "sha256": "8db8a55d986e8591cee1c07fa80c7a59ef7407b54924102ffe3ea2bd91d544c7"
+    },
+    "retention-build/driver.f90": {
+      "bytes": 2950,
+      "sha256": "ba0d79696c73185d1c68f68c51166e7398bd439ed9383f67b2ea3896ee69f036"
+    },
+    "retention-build/gardner-mixed2-1-snow-paired9-explicit-cde.bin": {
+      "bytes": 352,
+      "sha256": "c997cac2c93a120272cf5b223282fd8cc8e2cb35d61651d244b6965e412a9bf6"
+    },
+    "retention-build/gardner-snow-paired9-explicit-water.bin": {
+      "bytes": 352,
+      "sha256": "ad318416065e60738859ebbf2ce5f24216a457f08f3fbb807f0adebce90aa51d"
+    },
+    "retention-build/hybrid_gardner_finite_backtracking.f90": {
+      "bytes": 4092,
+      "sha256": "b8a3e169bebb804b53465116a5ad75de2f9c6367129e311b88f9a6944fd7f8ef"
+    },
+    "retention-build/hybrid_gardner_finite_backtracking.mod": {
+      "bytes": 2137,
+      "sha256": "71f4df76a3216ced0222119d77b027f4df595d7bd6058898a35da60cef4e726a"
+    },
+    "retention-build/probe": {
+      "bytes": 1755120,
+      "sha256": "8a98a63aaf515639b2b3659e72b4db253a44b864fc2d406db5b08f433fe232b5"
+    },
+    "retention-observations/RESULT.json": {
+      "bytes": 40107,
+      "sha256": "3e79f894e48c738a9932685e145ef507a1faa83ac600a0687e2cb763f5595940"
+    },
+    "retention-observations/compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "retention-observations/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "retention-observations/gardner-mixed2-1-snow-paired9-explicit-cde.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "retention-observations/gardner-mixed2-1-snow-paired9-explicit-cde.stdout": {
+      "bytes": 360,
+      "sha256": "115acfa51ed7a94351c0c466b3295a7d01646dd287ba338030d8003d54a9b5d5"
+    },
+    "retention-observations/gardner-snow-paired9-explicit-water.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "retention-observations/gardner-snow-paired9-explicit-water.stdout": {
+      "bytes": 360,
+      "sha256": "1d8f58350d1c6b30430ced003aa2d9ee0b97babd62435613ca68bc9f46648167"
+    },
+    "source/actual-producer-source.zip": {
+      "bytes": 6249803,
+      "sha256": "c41ea5c2d08bfd07da53a998380b8014a002bc31e54804c938126b001a96f262"
+    }
+  },
+  "actual_source": "c1fce409ff2ce84a3d2c4a1b71bfa0b62bcd135c",
+  "official_artifact_id": 15582093537,
+  "original_run": 46836166876,
+  "original_bytes_normalized": false,
+  "model_days": 0,
+  "canonical_admission": false
+}
