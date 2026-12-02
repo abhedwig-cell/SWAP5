@@ -56,7 +56,7 @@ def main():
         if a.reuse_trajectory_from_profile:
             prior_raw=(a.reuse_trajectory_from_profile/'RESULT.json').read_bytes();prior=json.loads(prior_raw)
             assert prior['actual_binary_producer_source']==a.binary_producer and prior['actual_BUILD_sha256']==SHA(build)
-            assert prior['optimization']==a.optimization and prior['days']==a.days and prior['input_inventory']==q['input_inventory']
+            assert prior['optimization']==a.optimization and prior['days']==a.days and dict(prior['input_inventory'])==dict(q['input_inventory'])
             assert prior['trajectory']['status']=='SHORT_PASS' and prior['trajectory']['days']==a.days
             full=a.reuse_trajectory_from_profile/'trajectory';data=m.rows(full);m.check(data)
             q['trajectory']=prior['trajectory'];q['reused_actual_warm_profile']=dict(path=str(a.reuse_trajectory_from_profile),original_RESULT_sha256=SHA(prior_raw),original_observer_status=prior['status'],original_observer_error=prior.get('error'),original_records_rewritten=False)
