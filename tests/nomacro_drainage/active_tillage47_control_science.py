@@ -49,6 +49,39 @@ def reader(host,old_prefix,ctl,new_prefix):
   assert len(names)==1 and SHA(ctl.get(names[0]))==digest
  return before,after,SHA(before_raw),SHA(after_raw)
 
+def discovery(proof):
+ """Preserve the accepted pre-fix mutant and independently check the correction."""
+ with ExitStack() as stack:
+  failed=Archive(proof,'TILLAGE47_CALENDAR_GUARD_DISCOVERY_AND_FIRST_CORRECTED_READER_RAW_V1',stack)
+  current=Archive(proof,'TILLAGE47_WINDOWS_CURRENT_READER_CONTROLS_RAW_V2',stack)
+  host=Archive(proof,'TILLAGE47_WINDOWS_O0_HOST_COHORT_RAW_V1',stack)
+  q=json.loads(failed.get('TILLAGE47_CALENDAR_SENTINEL_ACCEPTANCE_DISCOVERY_V1.json'))
+  assert q['status']=='GENUINE_CHECKSUM_CONSISTENT_DERIVED_END_SENTINEL_MUTATION_ACCEPTED_BY_PRE_GUARD_READER' and q['actual_binary_producer']=='87160bca06cf45d8dfad686a2cb335b469120916' and q['physical_model_days']==0
+  warm='evidence/tillage47-first-host-O0-full35-v1/trajectory/';files,_=checkpoint(host.get(warm+'accepted-column-1-day-6.zip'));genuine=files['macro.bin']
+  base='tillage47-deep-native-controls-O0-v1/O0-model1-redist2-calendar-depths3-day6/immutable-end-of-calendar-sentinel';mutant=failed.get(base+'/origin/macro.bin');stdout=failed.get(base+'/donor.stdout');stderr=failed.get(base+'/donor.stderr')
+  assert SHA(genuine)==q['original_native_sha256'] and SHA(mutant)==q['mutant_native_sha256'] and SHA(stdout)==q['actual_donor_stdout_sha256'] and SHA(stderr)==q['actual_donor_stderr_sha256']
+  assert b'HYBRID_READY' in stdout and b'HYBRID_DAY_RETURN' not in stdout and not stderr
+  footer=len(genuine)-struct.unpack_from('<q',genuine,len(genuine)-8)[0];payload=footer+160;_,phase,nl,nn,nc=struct.unpack_from('<5i',genuine,payload+136);assert phase==2;at=payload+164
+  for kind,n in [('i',nn),('i',nl),('d',nn),('d',nn),('d',nn),('d',nl),('d',nc*nl),('d',nc*nn),('d',nn),('d',nn),('d',nn),('d',nn),('d',nl),('d',nl)]:at+=(4 if kind=='i' else 8)*n
+  private=at+8;ntill,=struct.unpack_from('<i',genuine,private+140);ntypes,=struct.unpack_from('<i',genuine,private+148);assert ntill==7 and ntypes==9
+  sentinel=private+176+4*(3*ntill+ntypes)+8*ntill;allowed=set(range(sentinel,sentinel+8))|set(range(len(genuine)-40,len(genuine)-32))|set(range(len(genuine)-16,len(genuine)-8));changes=[i for i,(a,b) in enumerate(zip(genuine,mutant,strict=True)) if a!=b]
+  assert changes==q['changed_offsets'] and set(changes)<=allowed and struct.unpack_from('<d',mutant,sentinel)[0]==struct.unpack_from('<d',genuine,sentinel)[0]+1
+  for raw in (genuine,mutant):
+   part=raw[footer:];body=part[160:-32];assert crc64(part[:-16])==struct.unpack_from('<Q',part,len(part)-16)[0] and crc64(body[136:-8])==struct.unpack_from('<Q',body,len(body)-8)[0]
+  probe=json.loads(failed.get('TILLAGE47_FIRST_CORRECTED_READER_PROBE_V1.json'));old,new,old_sha,new_sha=reader(host,'work/tillage47-first-host-O0-v1/bundle',current,'work/tillage47-first-corrected-reader-O0-v1/bundle');source_identity(new,'cb2c8f3c12d254566865b558014ad4abc9122a00')
+  assert probe['actual_original_BUILD_sha256']==old_sha==q['actual_BUILD_sha256'] and probe['actual_reader_BUILD_sha256']==new_sha and len(probe['controls'])==3
+  for c in probe['controls']:
+   base='tillage47-first-corrected-reader-probe-v1/'+c['role'];raw=failed.get(base+'/origin/macro.bin');stdout,stderr=failed.get(base+'/donor.stdout'),failed.get(base+'/donor.stderr');positive=c['role'].startswith('genuine')
+   assert raw==(genuine if positive else mutant) and SHA(raw)==c['native_sha256'] and c['ready']==positive and b'HYBRID_DAY_RETURN' not in stdout
+   if positive:assert b'HYBRID_READY' in stdout and not stderr and c['returncode']==100
+   else:assert b'HYBRID_READY' not in stdout and b'ERROR STOP' in stderr and c['returncode'] not in (0,100)
+  refused=json.loads(failed.get('tillage47-corrected-public-O0-model1-redist2-calendar-depths3-day4-v1/RESULT.json'));assert refused['status']=='FAILED_CURRENT_GENERAL_CALENDAR_TILLAGE_PUBLIC_TRANSACTIONS_NOT_QUALIFIED' and 'Foreign source, build, project or coupling origin' in refused['error']
+  seam=json.loads(failed.get('tillage47-current-reader-postimage-probe-v1/RESULT.json'));assert seam['status']=='GENUINE_CURRENT_READER_ONE_DAY_POSTIMAGE_AND_PUBLIC_ADOPTION_PASS' and seam['original_checkpoint_or_BUILD_rebound'] is False
+  actual,binding=checkpoint(failed.get('tillage47-current-reader-postimage-probe-v1/one-current-reader-day/accepted-column-1-day-4.zip'));previous,_=checkpoint(host.get(warm+'accepted-column-1-day-4.zip'))
+  assert binding['binding']==new['binding'] and binding['binding']!=old['binding']
+  for name in ('macro.bin','result.end'):assert actual[name]==previous[name]
+ return dict(status='ORIGINAL_SENTINEL_ACCEPTANCE_STRICT_FOREIGN_PUBLIC_REFUSAL_AND_GENUINE_CORRECTED_READER_SEAMS_INDEPENDENT_PASS',original_failure_role_reclassified=False,original_source_BUILD_or_native_rebound=False,compiler_executions=0,model_executions=0)
+
 def audit(proof,selected=(('Windows','O0'),('Windows','O2'),('Ubuntu','O0'),('Ubuntu','O2'))):
  assert selected and len(set(selected))==len(selected) and all(v in [('Windows','O0'),('Windows','O2'),('Ubuntu','O0'),('Ubuntu','O2')] for v in selected)
  records=[];public_count=early_count=0;readers=set()
