@@ -38,6 +38,15 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/gardner41/build"
           python -B tests/nomacro_drainage/gardner_finite_backtrack41_component.py --optimization ${{ matrix.optimization }} --build-root "$RUNNER_TEMP/gardner41/build" --output "$RUNNER_TEMP/gardner41/observations"
+      - name: Restore exact accepted original platform SDK without compiling it
+        shell: bash
+        run: |
+          python -B tests/nomacro_drainage/ria12_inactive_aquifer_portable_provider.py --optimization ${{ matrix.optimization }} --output "$RUNNER_TEMP/gardner41/original-platform-custody"
+      - name: Check actual original watcon and moiscap against production retention Jacobian
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/gardner41/retention-build"
+          python -B tests/nomacro_drainage/gardner_finite_backtrack41_retention_component.py --provider "$RUNNER_TEMP/provider" --optimization ${{ matrix.optimization }} --build-root "$RUNNER_TEMP/gardner41/retention-build" --output "$RUNNER_TEMP/gardner41/retention-observations"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
