@@ -1,0 +1,169 @@
+{
+  "status": "INDEPENDENT_COMPLETE_SELECTED_REFINED_PERIOD_EXCHANGE_AND_INVENTORY_PASSED",
+  "source_checkpoint": "2cf11519172786deb6b82b1a4b0a821f25cbb17c",
+  "cases": [
+    {
+      "steps": 2,
+      "source_nodes": 8,
+      "matrix_residual": [
+        "-1.1086760517337481922075302889404296875E-17",
+        "7.67443881922587707716056897110595703125E-16"
+      ],
+      "macro_residual": [
+        "-7.91998331993193612186298613408183753490447998046875000000E-16",
+        "-1.3467689553268422548166413408183753490447998046875000000E-17"
+      ],
+      "exchange": [
+        "3.4016308537324616871553111019988522E-7",
+        "3.4016308615177681115545629983801742E-7"
+      ]
+    },
+    {
+      "steps": 4,
+      "source_nodes": 8,
+      "matrix_residual": [
+        "-9.1665657129892480624952942554931640625E-17",
+        "8.54022319859012129332733683445068359375E-16"
+      ],
+      "macro_residual": [
+        "-8.96049616906920106834676852648521125316619873046875000000E-16",
+        "4.9638360081984503123009773351478874683380126953125000000E-17"
+      ],
+      "exchange": [
+        "3.41256767743819751551091387855251895E-7",
+        "3.41256768689507728539995997812938521E-7"
+      ]
+    },
+    {
+      "steps": 8,
+      "source_nodes": 8,
+      "matrix_residual": [
+        "-3.17717334540813542328439358185546875000E-16",
+        "8.82333204825571308833510115814453125000E-16"
+      ],
+      "macro_residual": [
+        "-9.21601277893716938945354408060733497142791748046875000000E-16",
+        "2.78449261472667912216595065939266502857208251953125000000E-16"
+      ],
+      "exchange": [
+        "3.41631824789309111305735773782087638E-7",
+        "3.41631825989359650672120624944037112E-7"
+      ]
+    },
+    {
+      "steps": 16,
+      "source_nodes": 8,
+      "matrix_residual": [
+        "-4.77334423348205630294995419029443359375E-16",
+        "1.197997307382361990550608617970556640625E-15"
+      ],
+      "macro_residual": [
+        "-1.225758407977667887511603514473316276073455810546875000000E-15",
+        "4.49573322752899733334000522526683723926544189453125000000E-16"
+      ],
+      "exchange": [
+        "3.417274536033843475481164353450974504E-7",
+        "3.417274552787160782786840561907014874E-7"
+      ]
+    },
+    {
+      "steps": 16,
+      "source_nodes": 16,
+      "matrix_residual": [
+        "-4.77334419380347207176088090629443359375E-16",
+        "1.197993652955546352594532777370556640625E-15"
+      ],
+      "macro_residual": [
+        "-1.225754753550852249555527673873316276073455810546875000000E-15",
+        "4.49573318785041310215093194126683723926544189453125000000E-16"
+      ],
+      "exchange": [
+        "3.417274536033843515159748584640047788E-7",
+        "3.417274552787124238518684182346256468E-7"
+      ]
+    },
+    {
+      "steps": 16,
+      "source_nodes": 32,
+      "matrix_residual": [
+        "-4.77334419018397932874040750129443359375E-16",
+        "1.197993319504579653068059750870556640625E-15"
+      ],
+      "macro_residual": [
+        "-1.225754420099885550029054647373316276073455810546875000000E-15",
+        "4.49573318423092035913045853626683723926544189453125000000E-16"
+      ],
+      "exchange": [
+        "3.417274536033843518779241327660521193E-7",
+        "3.417274552787120904009017187081526203E-7"
+      ]
+    }
+  ],
+  "independent_analytical_contract": {
+    "continuous_law": "On this positive-deficit growing frame, point exchange=max(Phi,Darcy), Phi=A*(d+T(t)-T(b))**alpha/(2*sqrt(age)); Darcy=E*(H+material_depth), A=gamma*Smax/range**alpha.",
+    "raw_clock_bound": "Each completed positive source grows with sqrt(age). A partial current-frame source is const*f**1.5*sum(w*v**2*(d0+delta*f*(1-v**2))**alpha). Its derivative is positive for increasing deficit, or when1.5-alpha*abs(delta)/min(d)>0. These margins are recomputed from every raw frame. Thus0<=T(b)<=T(t)<=T_end, where T_end is independently reconstructed from all raw material sources.",
+    "global_support": "With Pmax=A*(dmax+T_end)**alpha/2 and Dmin=E(dmax)*H(dmin)>0, positive excess is confined to age<=(Pmax/Dmin)**2. Inherited activation material and each older full cohort are eliminated only when Pmax/sqrt(minimum_age)<Dmin.",
+    "new_material": "For a current birth speed v, the infinite-age excess integral for constant P,D is P**2/D. At each time use Plo=A*d**alpha/2, Phi=A*(d+T_end)**alpha/2; Darcy lies between E*H and E*(H+v*amax) on possible positive support. Integrating v*Plo**2/[E*(H+v*amax)] and v*Phi**2/(E*H) gives lower/upper infinite-age totals. The finite startup omission is at most v*Pmax**4/(6*Dmin**3), subtracted from the lower total.",
+    "old_young_material": "For previous birth speed v_old, bound all unresolved old-young positive excess by extending the finite material/time rectangle to the positive quadrant: v_old*integral_0^amax a*(Pmax/sqrt(a)-Dmin)da = v_old*Pmax**4/(6*Dmin**3). Its lower bound is zero.",
+    "whole_exchange": "Add the independent whole-support Darcy time integral to these positive excess bounds. First activation, where Dmin=0 at its start, uses the earlier direct real128 nonlinear-clock oracle instead. No singular positive-D bound is applied there.",
+    "numerical_limits": "Analytical contact/clock bounds are separate from numerical Gauss16/24 integration of smooth positive-deficit functions. Observed quadrature agreement is not a formal quadrature remainder or IEEE/libm proof. Native accepted states retain finite root/stock residuals, so proposed ledger values need not lie strictly inside the exact-path reference interval; all distances and independent inventories are checked against the unchanged2e-14cm criterion."
+  },
+  "O0_O2_independent_water_clock_and_all_step_results_exact": true,
+  "maximum_complete_period_inventory_error_cm": "1.225758407977667887511603514473316276073455810546875000000E-15",
+  "inventory_criterion_cm": "2e-14",
+  "maximum_observed_Gauss16_24_difference_cm": "5.57171666193164E-27",
+  "maximum_actual_work_per_independent_step_or_crosscheck": 17870,
+  "work_cap_per_independent_step": 20000,
+  "route_cap_seconds": 20,
+  "maximum_complete_period_route_seconds": 1.3511080997996032,
+  "ledger_outside_exact_path_enclosure_count_across_O0_O2": 12,
+  "maximum_distance_of_ledger_outside_exact_path_enclosure_cm": "1.047738439602847831750152692089080810546875E-19",
+  "direct_nonlinear_crosscheck": {
+    "status": "INDEPENDENT_ANALYTICAL_CONTACT_BOUNDS_AND_NEGATIVE_CONTROLS_PASSED",
+    "optimization": "O2",
+    "seconds": 0.3412661999464035,
+    "direct_quadrature12_16_difference": "1.45223407712E-30",
+    "direct_exchange": [
+      "2.1154492297359525618364942623603995E-7",
+      "2.1154492297359525618364797400196283E-7"
+    ],
+    "analytic_exchange_enclosure": [
+      "2.1154492294764883414207234300949628E-7",
+      "2.1154492372617947658199753264762848E-7"
+    ],
+    "actual_nonlinear_direct_clock_oracle_strictly_inside": true,
+    "maximum_direct_work": 17870,
+    "negative_controls": {
+      "broken_chronology": {
+        "refused": true,
+        "expected_reason": "Raw chronological material continuity"
+      },
+      "nonmonotone_partial_clock": {
+        "refused": true,
+        "expected_reason": "Raw common clock monotonicity unresolved"
+      },
+      "older_not_wholly_Darcy": {
+        "refused": true,
+        "expected_reason": "Inherited material not wholly Darcy"
+      }
+    },
+    "source_sha256": "3d6e52eb7d8450babc8bf7f244b5a959f6e9e91694853675cb338f23606aa6b2",
+    "direct_executable_sha256": "0c65b2d44cbce460461c9db764bd590171d77acc04ab265fa087075957808441"
+  },
+  "changed_production": false,
+  "physical_law_changed": false,
+  "reference_history_interpolated_or_reset": false,
+  "root_or_water_criteria_relaxed": false,
+  "work_or_route_caps_increased": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "limitations": [
+    "Same selected static1cm process and artificial explicit boundary event; no original field forcing/geometry qualification.",
+    "This closes the independent full short-period exchange/inventory gate for the selected refined paths; it is not an absolute continuous-time trajectory solution.",
+    "Physical matrix-grid convergence, general contact/geometry/options, scalable history, native Fortran host, canonical/day65/66/full applications remain open."
+  ],
+  "next": "Use the qualified short-process findings to define the production temporal/spatial operator and history integration contract in the existing native architecture. Retain the temporal invariant and all original field/full-application admission gates; avoid more unmotivated selected solver sweeps."
+}
