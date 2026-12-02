@@ -1,0 +1,205 @@
+{
+  "status": "LOCAL_CLOCK_AND_ALIGNED_TIME_CONTROLS_PASSED_CONTINUOUS_OLD_STARTUP_BAND_BOUNDED",
+  "source_checkpoint": "1edf27d713a32a4d8f28f4d8ddd871370e9fb260",
+  "input_native_sha256": "7cf3b940fc4deb6699e99f444bc694cc3b4a18b3156135bf0fb4c8083af90f86",
+  "O0_O2_values_exact": true,
+  "host_native_unchanged": true,
+  "local_clock_profile": {
+    "grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "derivative_bounds": [
+      [
+        "0.00294411632105032813507603658663873367694599984483103411933213",
+        "0.00296203597588913474805348411267467385152165616270426937930071"
+      ],
+      [
+        "0.00294547259631285277258685836769834328690716582017488102500318",
+        "0.00295671612535315126413714065866547982009094005459281103299424"
+      ],
+      [
+        "0.00294059269172298166476657744614553211878272233953123567341713",
+        "0.00295092539406384050811950076771890187460202898945138027971608"
+      ],
+      [
+        "0.00293371842145807143782212489715531505340072878011704054687670",
+        "0.00294402951644052960332219932588337723236366507580477356502831"
+      ]
+    ],
+    "directed_coefficients": {
+      "lower": [
+        0.002944116321050328,
+        0.002945472596312852,
+        0.002940592691722981,
+        0.002933718421458071
+      ],
+      "upper": [
+        0.002962035975889135,
+        0.0029567161253531518,
+        0.002950925394063841,
+        0.00294402951644053
+      ]
+    },
+    "partial_source_endpoint_B": [
+      "0.388397118362058197104559654544276550073082589407799088511662",
+      "0.388397118362058197104559654544276550073082589407799088511719"
+    ],
+    "proof": "Each completed coefficient/(2*sqrt(age+tau*f)) decreases. The finite current source has derivative K*sqrt(f)*B(f). Every node has b=1-v^2 in(0,1). B is decreasing for0<alpha<1, and its outward endpoint sum B(1)>0 proves positivity over the entire interval. On each block use sqrt(left)*B(right) and sqrt(right)*B(left).",
+    "policy": "Derived source derivative bounds only. Original nonlinear history and native clock remain authoritative. Every preparation source point, primitive prefix and derivative coefficient visit is charged."
+  },
+  "local_clock_bound_control": {
+    "fixed_time_nodes": 16,
+    "lower_new_excess_cm": 1.282154762054397e-10,
+    "upper_new_excess_cm": 1.2821682055075006e-10,
+    "width_cm": 1.3443453103469338e-15,
+    "midpoint_half_width_cm": 6.721726551734669e-16,
+    "numerical_assessor_work": 16543,
+    "topology_assessor_work": 697,
+    "topology_interval_boxes": 23,
+    "topology_cases": 32,
+    "crossing_count_distribution": {
+      "0": 2,
+      "2": 2,
+      "1": 28
+    },
+    "independent_raw_history_real128_point_controls": [
+      {
+        "optimization": "O0",
+        "index": 0,
+        "lower_rate": 7.866308968409947e-07,
+        "independent_rate": 7.877460558952755e-07,
+        "independent_estimated_error": 2.044182098298327e-13,
+        "upper_rate": 7.890779282431067e-07,
+        "independent_result_sha256": "52bb4b233ba80f62db7bf0bccc1f4a79474275bbf9d5ea6312fa70385bd6aef5"
+      },
+      {
+        "optimization": "O0",
+        "index": 1,
+        "lower_rate": 6.849776923755156e-08,
+        "independent_rate": 6.931525363908848e-08,
+        "independent_estimated_error": 4.749083046385247e-14,
+        "upper_rate": 7.018116417800355e-08,
+        "independent_result_sha256": "b65a9e38e06b5b7834f253fe5435f5452fa80a18defc597de2eab2a1ec333a1c"
+      },
+      {
+        "optimization": "O2",
+        "index": 0,
+        "lower_rate": 7.866308968409947e-07,
+        "independent_rate": 7.877460558952755e-07,
+        "independent_estimated_error": 2.044182098298327e-13,
+        "upper_rate": 7.890779282431067e-07,
+        "independent_result_sha256": "7f3a1398d1c585c314cfa295bccbf375ad9110e08778d0766d328ca11dc1343d"
+      },
+      {
+        "optimization": "O2",
+        "index": 1,
+        "lower_rate": 6.849776923755156e-08,
+        "independent_rate": 6.931525363908848e-08,
+        "independent_estimated_error": 4.749083046385247e-14,
+        "upper_rate": 7.018116417800355e-08,
+        "independent_result_sha256": "5e444b10104f39d1f789f82a9fc51993500f29aedd982840a827c2482fe417cf"
+      }
+    ],
+    "scope": "Four local derivative blocks bound the unchanged finite common clock. All32bound age topologies are certified at the original16time points. Flux integrals have8/16Gauss controls and two independent real128 point comparisons. No outer time or continuous material qualification."
+  },
+  "late_time_panel": {
+    "pressure_range_cm": [
+      0.0,
+      0.1
+    ],
+    "unaligned_orders": [
+      8,
+      16
+    ],
+    "unaligned": [
+      {
+        "work": 11677,
+        "lower_cm": 1.5373404448485292e-13,
+        "upper_cm": 1.5449616180054647e-13,
+        "midpoint_cm": 1.541151031426997e-13,
+        "age_order_eight_sixteen_change_cm": 1.94779272045109e-20
+      },
+      {
+        "work": 18725,
+        "lower_cm": 1.4709693419532323e-13,
+        "upper_cm": 1.479843003818639e-13,
+        "midpoint_cm": 1.4754061728859357e-13,
+        "age_order_eight_sixteen_change_cm": 1.724896186698707e-20
+      }
+    ],
+    "unaligned_midpoint_change_cm": -6.574485854106124e-15,
+    "aligned_orders_per_two_subpanels": [
+      4,
+      8
+    ],
+    "aligned": [
+      {
+        "work": 12039,
+        "lower_cm": 1.4881738064180257e-13,
+        "upper_cm": 1.4970776822035944e-13,
+        "midpoint_cm": 1.4926257443108102e-13,
+        "age_order_eight_sixteen_change_cm": 8.0446441236757e-21
+      },
+      {
+        "work": 19173,
+        "lower_cm": 1.4891735544460977e-13,
+        "upper_cm": 1.4980733103462749e-13,
+        "midpoint_cm": 1.4936234323961863e-13,
+        "age_order_eight_sixteen_change_cm": 8.524830244275815e-21
+      }
+    ],
+    "aligned_midpoint_change_cm": 9.976880853760636e-17,
+    "bound_contact_heads_cm": {
+      "lower": -0.01366477835620507,
+      "upper": -0.013712410060478523
+    },
+    "scope": "Split the outer pressure rule where the oldest new material reaches Phi=Darcy, independently for each clock bound. Numerical convergence discriminator only; full aligned age/outer-time topology and quadrature error remain open."
+  },
+  "continuous_old_startup": {
+    "frozen_node_count": 72,
+    "frozen_min_age_days": 1.5399370087756542e-06,
+    "frozen_max_Phi_Darcy_ratio": 0.5284872903776792,
+    "actual_age_one_e_minus_eight_ratio": 6.55802037905481,
+    "startup_window_days": [
+      "0.00001",
+      "0.00001"
+    ],
+    "old_material_age_extent_days": [
+      "0.000001",
+      "0.000001"
+    ],
+    "positive_excess_inventory_cm": [
+      "1.95311475295133063740723168987657213558727410762145257814886E-15",
+      "1.98330667510201448622025593328018400988607752002918063637881E-15"
+    ],
+    "bound_width_cm": "3.019192215068384881302424340361187429880341240772805822995E-17",
+    "frozen_rule_excess_cm": 0,
+    "assessor_work": 4851,
+    "derivation": "For0<=a<=age_max and0<=s<=elapsed_max, monotone old/future clocks and their derivative bounds enclose d(s)+T_future(s)-T_birth(a). Thus Phi lies between A_lower/sqrt(a+s) and A_upper/sqrt(a+s); Darcy has positive uniform bounds. Both positive supports fit inside the rectangle. Changing r=a+s gives integral_0^(A/D)^2 r*(A/sqrt(r)-D)dr=A^4/(6*D^3). Multiply by original last-frame material speed. Subadditivity bounds all older last-frame ages; a separate nonnegative-birth-clock bound excludes every earlier frame. Prior upper-envelope topology proves all72frozen nodes Darcy over the same future window.",
+    "finding": "Every frozen old material node is Darcy in the initial window, but the continuous actual newest old frame has a Phi band. Its whole initial-window positive excess is enclosed between1.9531e-15and1.9834e-15cm. All other old ages are bounded Darcy during that window. This component must be retained or explicitly budgeted; the72node time-topology proof is not a continuous old-wall proof."
+  },
+  "max_route_seconds": 4.027838999871165,
+  "max_single_assessor_work": 19173,
+  "work_cap": 20000,
+  "route_cap_seconds": 20,
+  "accepted_fill_state": false,
+  "saturation_native_committed": false,
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "next": "Compose a contact-aware continuous old-wall integral for the same fixed fill interval, retaining the now-bounded initial age/time corner and the late contact cuts. Use current material age or an equivalent controlled transformation, with the original nonlinear birth reference. Combine it with the local common-clock bounds and contact-aligned new-wall time rule; qualify integrated exchange and independent water inventories before a fill/native phase commit. Charge the complete proposal once within20000work/20seconds; no pooling of these separate assessors. Then native epoch/phase, rollback/retry, time/grid/options/geometry, architecture/canonical and full required applications remain.",
+  "limitations": [
+    "Same selected seventh process checkpoint. No original field day66 root result or complete application.",
+    "Clock derivative and startup-corner bounds are outward frozen-real statements; no formal IEEE/libm proof.",
+    "The aligned outer-time rules remain numerical convergence controls. Their change is not a rigorous integration-error bound.",
+    "The standalone startup corner proof does not qualify subsequent continuous old-wall material quadrature.",
+    "No active/closed absorption epoch or saturated native state is committed."
+  ]
+}
