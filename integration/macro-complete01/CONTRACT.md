@@ -181,3 +181,28 @@ Bounded contact/history corrective research is warranted, but actual variable
 sorptivity, moving walls, geometry and causal time-event selection must be
 defined and qualified together. `SCIENCE03_DECISION.json` owns current scope
 and the next dependency-ordered work. No unchanged long model period is run.
+
+Fixed-endpoint native time refinement is now recorded in
+`SCIENCE03_TIME_REFINEMENT_QUALIFICATION.json`. One, two and four actual FMR
+steps end at1+2^-15days with nearly identical SAT pressure/water, but the
+absorption closure time still changes by1.5764e-6 then1.0319e-6days. This is
+not time-convergence qualification. Four-step own cold continuation and all
+accepted owner bytes are exact O0/O2; independent total inventories close.
+
+The next eight-step route genuinely refuses its second proposal at the fixed
+20000work budget. Read-only private-body diagnostics preserve public module
+bytes, exact stdout and native accepted files. A separate test-only bounded
+four-neighbor root search reaches the same adjacent signed bracket and
+composes the private event in17050work, retaining all fresh gates. Actual
+full/half temporal assessment then refuses: the full endpoint is UNSAT while
+the two-half endpoint has closed its absorption epoch. This candidate is not
+integrated. Its genuine refusal also reproduces after own native restart.
+No state, source identity, codec, physics, tolerance or budget is changed.
+
+The full/half transaction stores its actual error separately from the unused
+model-certificate indicator. The canonical maximum indicator currently shows
+the latter's huge sentinel for this route; it must not be used as evidence of
+either accepted huge error or numerical accuracy. The literal actual error
+is retained by charged-query-free diagnostics. New-history independent source
+checks, physical time/grid convergence and all full-application gates remain
+open; the total inventory alone does not qualify the exchange law.
