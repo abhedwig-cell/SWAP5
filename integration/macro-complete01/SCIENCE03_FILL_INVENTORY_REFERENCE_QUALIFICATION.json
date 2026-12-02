@@ -1,0 +1,145 @@
+{
+  "status": "INDEPENDENT_COMPLETE_SELECTED_FILL_EXCHANGE_AND_WATER_INVENTORIES_PASSED",
+  "source_checkpoint": "d5ecbc14fec25b73e79311572107ac2dad8bd008",
+  "input_native_sha256": "7cf3b940fc4deb6699e99f444bc694cc3b4a18b3156135bf0fb4c8083af90f86",
+  "own_root_duration": 0.0024458805543087197,
+  "reference_duration": 0.0024458805542681558,
+  "O0_O2_independent_native_stdout_exact": true,
+  "max_separate_inventory_difference_cm": "8.38888168305004919209972323058536369013408497000000000000001E-16",
+  "inventory_quota_cm": "2e-14",
+  "exchange_numerical_interval_cm": [
+    "0.0000904064393324460852977834674883223515381170118581944555268605",
+    "0.0000904064393334817961526464005125057546347907303812128868947248"
+  ],
+  "matrix_inventory_minus_target_cm": [
+    "-1.96822686557928104973430773615182154005022875000000000000001E-16",
+    "8.38888168305004919209972323058536369013408497000000000000001E-16"
+  ],
+  "macro_inventory_minus_target_cm": [
+    "-8.16670056722281123426547271108473131142357928170000000000001E-16",
+    "2.19040798140651900756855825565245391876073439730000000000001E-16"
+  ],
+  "joint_target_balance_cm": [
+    "-2.22181115827237957834250519500632378710505667252000000000001E-17",
+    "-2.22181115827237957834250519500632378710505646995999999999999E-17"
+  ],
+  "original_root_proposal_work": 19517,
+  "independent_native_routes": [
+    {
+      "kind": "old",
+      "bound": "lower",
+      "time_tail_order": 12,
+      "source_work": 16402,
+      "native_queries": 144,
+      "seconds": 0.36669979989528656
+    },
+    {
+      "kind": "old",
+      "bound": "upper",
+      "time_tail_order": 12,
+      "source_work": 16402,
+      "native_queries": 144,
+      "seconds": 0.1128087998367846
+    },
+    {
+      "kind": "new",
+      "bound": "lower",
+      "time_tail_order": 20,
+      "source_work": 13652,
+      "native_queries": 72,
+      "seconds": 0.11539229983463883
+    },
+    {
+      "kind": "new",
+      "bound": "lower",
+      "time_tail_order": 24,
+      "source_work": 14152,
+      "native_queries": 76,
+      "seconds": 0.0541189000941813
+    },
+    {
+      "kind": "new",
+      "bound": "upper",
+      "time_tail_order": 20,
+      "source_work": 13652,
+      "native_queries": 72,
+      "seconds": 0.054083399940282106
+    },
+    {
+      "kind": "new",
+      "bound": "upper",
+      "time_tail_order": 24,
+      "source_work": 14152,
+      "native_queries": 76,
+      "seconds": 0.05418360000476241
+    }
+  ],
+  "max_reference_route_source_work": 16402,
+  "max_reference_route_seconds": 1.1280999002046883,
+  "analytic_reference_source_work": 516,
+  "analytic_Darcy_inventory_cm": [
+    "0.0000904062061069428604601272086346368279335639675206307960170093",
+    "0.0000904062061069428604601276708533979989064621440187765464045760"
+  ],
+  "analytic_bulk_proof": {
+    "fractional_moments": [
+      {
+        "exponent": "1.78734939755447186371384304948151111602783203125",
+        "terms": 256,
+        "integral": [
+          "41746.3663709911779101511634280200907189160276312343558398790",
+          "41746.3663709911779104272343313485257629077008616625797194921"
+        ],
+        "tail_upper": "2.76070903328435043991673230428223879565822388716972912860106E-16"
+      },
+      {
+        "exponent": "2.78734939755447186371384304948151111602783203125",
+        "terms": 256,
+        "integral": [
+          "28010.5743614111086922645176301017477987446675644599290750678",
+          "28010.5743614111086922674796914486891062164889427894546276151"
+        ],
+        "tail_upper": "2.96206134694130747182137832952555250231075957527734363635471E-18"
+      }
+    ],
+    "exchange_width_cm": "4.622187611709728981764981457503875667E-28",
+    "method": "K_s=integral_0^1 y^s/(ab+a*d0*y)dy. Expand denominator about y=1: positive term r^j*Beta(s+1,j+1)/(ab+a*d0). Successive ratio r*(j+1)/(s+j+2)<r, so omitted sum<=first_omitted/(1-r). Exact integer log moments and polynomial/fractional moments assemble the full Darcy and boundary integrals.",
+    "source": "Original native constitutive coefficients; reference empirical0.12constant evaluated in high precision, not a binary64 implementation-error enclosure."
+  },
+  "native_Darcy_minus_analytic_cm": [
+    "-7.62803819784128579064621440187765464045760E-23",
+    "-7.63093834279199679335639675206307960170093E-23"
+  ],
+  "native_boundary_minus_analytic_cm": [
+    "-1.91619729247168804182511523991940215431031E-23",
+    "-1.91619729165432684181155964614588530234393E-23"
+  ],
+  "max_old_time8_12_change_cm": "2.5877442645961949837822603345621094E-23",
+  "max_new_age12_20_change_cm": "1.1412018683291278031798920645935041E-21",
+  "max_new_time20_24_change_cm": "4.861084683229237017211058E-20",
+  "duration_transport_error_upper_cm": "5.07761015807899219984848454735085624363404901486019403702474E-17",
+  "method": [
+    "Two standalone Fortran real128programs independently integrate old and new positive exchange parts from input physics/history and bounding-clock parameters, never accepted Python flux values or contact roots.",
+    "Old reference rebuilds both rational prefix material and all7nonlinear future birth-clock frames from the raw original native checkpoint. It independently computes and bounds the initial old-material corner and excludes other initial ages.",
+    "New reference recomputes its growing stock path and both oldest-contact time events; integrates all pressure panels and profile knots, with its own quadrature/control resolutions.",
+    "Flow Gauss-Legendre nodes/weights are generated natively in real128. Frozen32/8source-rule nodes remain original state inputs because they define the declared finite clock identity.",
+    "A separate positive beta-series/log formulation bounds the full rational-retention Darcy and boundary integrals without pressure quadrature. Its geometric remainder is explicit.",
+    "Independent lower/upper exchange integrals, analytic bulk/boundary and the already validated duration transport produce separate matrix and macro inventories at the actual own root. All reference budgets remain separate from the original19517work proposal."
+  ],
+  "independence_limits": [
+    "The new-clock derivative enclosure coefficients and old future-clock bounds are supplied by the already qualified source preparation; the references independently evaluate the bounded flux laws. They are not an independent reinvention of that constitutive model.",
+    "The old birth-reference history is independently reconstructed in real128. New-clock source inequalities and earlier raw-history point controls remain required dependencies.",
+    "Native flux integrals and their refinement ranges are numerical controls, not formal all-quadrature/IEEE enclosures. Analytic bulk and source/transport remainder bounds are separate frozen-real statements."
+  ],
+  "work_cap": 20000,
+  "route_cap_seconds": 20,
+  "accepted_fill_state": false,
+  "saturation_native_committed": false,
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "next": "Implement the closed theoretical epoch and native saturated-contact phase state for this independently qualified selected root, retaining physical birth history and the actual nonlinear end reference. Qualify atomic commit, signed Darcy/boundary balance, genuine refusal/rollback/direct smaller retry and own cold restart with O0/O2 under the unchanged caps. Read the existing fill/desaturation/native contracts first. Full timestep/grid/source-resolution/options/geometry/architecture/canonical/day65/66/full applications remain."
+}
