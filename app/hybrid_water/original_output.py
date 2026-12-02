@@ -40,6 +40,7 @@ def selection(project):
     if project.solute and (nprint!=1 or monthly or dates or requested!=1 or perstep):
         raise ValueError('Original CDE output currently requires daily interval reset cadence')
     for key,value in dict(SWSNOW=0,SWBR=0,SWHYST=0,SWFROST=0,SWDRA=1,SWMETDETAIL=0).items():
+        if key=='SWBR' and tillage_enabled(project) and not re.search(r'(?mi)^\s*SWBR\s*=',text):continue
         if key=='SWMETDETAIL':
             from ria12_detailed_weather import enabled as detailed_weather_enabled
             if detailed_weather_enabled(project):continue
