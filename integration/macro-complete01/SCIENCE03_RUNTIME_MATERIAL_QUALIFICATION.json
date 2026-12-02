@@ -1,0 +1,272 @@
+{
+  "status": "EXPLICIT_OWNED_MATERIAL_ROUTE_IN_EXISTING_MACRO_RUNTIME_QUALIFIED",
+  "source_checkpoint": "0930d39a19101e8e61e66a7b547bc0f1e47f87a9",
+  "owner_integration": "The existing macropore_single_column_runtime.execute now accepts an explicit owned_material contract and an opt-in policy flag. It delegates the already qualified pooled material source to the existing native Richards solver, consumes the existing top-input partition, and publishes the usual macro candidate, exchange arrays, external-outflow arrays, input receipt and vertical face trace. There is one accepted/candidate owner; legacy scalar sorption is not applied to new history.",
+  "selection_contract": "Flag defaults off. New history without selection/contract refuses. A legacy state is not silently converted to material history. Selected physical theta_s/theta_r/Smax/alpha/nominal-wall arrays and geometry dimensions/diameter are bound to the existing physical template. Rapid drainage, source reduction, active shrinkage and unsupported topology remain explicit refusals in this route.",
+  "exact_zero_measure_contract": "With no current-born support in any domain of a cell, every current-born actual-water integral is exactly zero. The old-support pointwise Phi<=Darcy bound is still required: D*(Hp-h-oldwet)>A*(deficit+Tcurrent)^alpha/(2sqrt(dt)), since old activation ages>=dt and nonnegative birth references only reduce Phi. If this condition holds, the cell rate is its existing integrated Darcy term. Current theta variation cannot invalidate a nonexistent young-source integral. Older reference/history and all accepted stocks remain intact.",
+  "actual_component_gate": "A new optional native solve-result array exposes the actual time-integrated compartment residuals for accepted bottom modes2/3. No Richards equation or iteration criterion changes. The final macro source is freshly recomputed and the compartment residual is corrected by -dt*(fresh_source-native_source). Every actual cell residual plus its source uncertainty must satisfy the unchanged2e-15cm criterion; independent global matrix/macro and2e-14cm inventory guards remain. Missing, malformed or nonfinite actual residuals refuse; absent is never zero.",
+  "configured_tolerance_correction": "An initial conservative gate used dt*configured_compartment_tolerance instead of measured residuals. The same dt1e-3 attempt had total residuals about5e-18cm but was rejected by that configured bound. A retained negative record proves this distinction. Actual measured cells are now checked, including uncertainty, against the same physical limit; the criterion is not relaxed and no request tolerance is changed.",
+  "actual_matrix_storage": "The shared-stock closure and independent total matrix gate now consume the native constitutive evaluate_water_content_increment callback at the same candidate/base states, rather than assuming every storage increment equals theta_end-theta_old. These extra native queries are charged. A declared linear constitutive benchmark with additional elastic storage0.0002percm independently checks F*(deltaTheta+elastic*deltaHead)+deltaW=dt*inflow. This qualifies storage composition, not all original elastic soil physics.",
+  "shared_budget": "One20000 source/material work limit covers the material site geometry pass, pooled-provider preparation and all source/constitutive/storage/FD evaluations, fresh final acceptance and existing one-site-per-cell vertical reconstruction. The outer runtime adds its geometry/trace site work and passes only remaining budget inward. A final trace-budget refusal publishes no macro candidate although the inner matrix solve can correctly report convergence. No internal budget reset, source reduction or tolerance relaxation is introduced.",
+  "trace_and_retry": "Existing vertical reconstruction is used without clamping its small bottom residual. Actual top input, exchange/domain/node arrays, zero configured external sinks, local water trace, accepted state and nonzero legacy diagnostic fields are checked. After actual late aggregate-budget refusal and an unforced out-of-range unsaturated trial, retries reproduce direct smaller states. Halfdt retry traces and input receipts are exact across failed and fresh workspaces.",
+  "missing_diagnostic_negative": "A test solver delegates to real native Richards and then removes only the optional compartment-residual array. The existing runtime returns retry with no macro candidate and actual-compartment-residual-unavailable. Three guards separately refuse legacy scalar conversion, missing material contract and accidental use of the old scalar route.",
+  "contexts": "Same manufactured contiguous two-cell column as the preceding pooled qualification; original selected source8/16/32 quadratures; native matrix law is declared linear, not an original field profile. Macro inflow is now delivered through existing lateral-overland forcing, with fixed geometry and matrix area0.95. Nonzero old scalar diagnostics are preserved exactly. No original field period is launched.",
+  "larger_attempt": "The formerly rejected dt1e-3 context is accepted for all source orders after the zero-measure correction and measured-component gate. Separate real128 pointwise-max reconstruction and independently assembled cell-face/macro balances pass. A dt1e-2 extrapolated trial leaves the admitted theta range and refuses after active source evaluations; this is not a proof of root nonexistence or an original field saturation event.",
+  "independent_evidence": "Real128 chronological reference and pointwise-max flux with an independent bracketed secant and8/16positive age quadrature are inserted into separately assembled matrix-cell and pooled-macro balances for the initial step, owned follow-up and accepted larger attempt. All are below2e-15cm. Frozen-real/numerical comparison only; not a formal IEEE/libm certificate or full application/time/mesh proof.",
+  "O0_O2_all_reported_states_references_work_receipts_and_controls_exact": true,
+  "legacy_runtime_body_tokens_unchanged_after_guard": true,
+  "existing_geometry_default_and_real_native_failure_regressions_passed": true,
+  "retained_source32_flux_values_17442work_31queries_and_real128_exact": true,
+  "results": {
+    "8": {
+      "work_used": 3502,
+      "state": [
+        "-100.000746167281221",
+        "-99.9983693580008861",
+        "0.403999253832718785",
+        "0.404001630641999121",
+        "0.0200001597490180386",
+        "0.0500000000000000028",
+        "0.000173592976123903550",
+        "0.000433982437998274768"
+      ],
+      "values": [
+        "-4.27116363652980946E-19",
+        "7.33318774085410519E-19",
+        "3.06202410432429573E-19",
+        "1.69446947136951777E-20",
+        "1562.00000000000000"
+      ],
+      "continuation": [
+        "5639",
+        "5",
+        "2",
+        "0",
+        "9",
+        "3.51044334660072233E-17",
+        "-3.61859357209733546E-17",
+        "-1.08144931540692796E-18"
+      ],
+      "continuation_state": [
+        "-100.001489959611604",
+        "-99.9967410928168761",
+        "0.403998510040388448",
+        "0.404003258907183138",
+        "0.0200003194998070420",
+        "0.0500000000000000028",
+        "0.000173593064611458615",
+        "0.000433982654989222439"
+      ],
+      "medium": [
+        "T",
+        "5338",
+        "none",
+        "9",
+        "-5.42101086242752217E-18",
+        "4.11996825544491685E-18",
+        "-5.46784839627889620E-18",
+        "3.57491813929300415E-17",
+        "4.52845985082699171E-17"
+      ],
+      "medium_state": [
+        "-99.9540630778050030",
+        "-99.1615380422201156",
+        "0.404045936922195037",
+        "0.404838461957779894",
+        "0.0201598210640238640",
+        "0.0500000000000000028",
+        "0.000173708483404915798",
+        "0.000434199157897051412"
+      ],
+      "controls": [
+        "3501",
+        "3",
+        "3",
+        "1562",
+        "4.08977528824778613E-01"
+      ],
+      "refusal_stage": "active-candidate-builder",
+      "elastic_storage_control": [
+        "3634",
+        "1.65616117011897074E-18"
+      ],
+      "medium_real128_matrix_residuals": [
+        "3.029468246902503996173679679772128328199055363865721856602E-17",
+        "-3.57536384718224676068712642058894136246344007860279189338E-17"
+      ],
+      "medium_real128_macro_residual": "4.2053743696336302319231560530482781027489247449580034299E-18"
+    },
+    "16": {
+      "work_used": 5814,
+      "state": [
+        "-100.000746167281221",
+        "-99.9983693580008861",
+        "0.403999253832718785",
+        "0.404001630641999121",
+        "0.0200001597490180386",
+        "0.0500000000000000028",
+        "0.000173592976123903550",
+        "0.000433982437998274768"
+      ],
+      "values": [
+        "-4.27116363652980946E-19",
+        "7.33318774085410519E-19",
+        "3.06202410432429573E-19",
+        "1.71045749294709758E-20",
+        "2386.00000000000000"
+      ],
+      "continuation": [
+        "9676",
+        "5",
+        "2",
+        "0",
+        "9",
+        "3.51044334660072233E-17",
+        "-3.61859357209733546E-17",
+        "-1.08144931540692796E-18"
+      ],
+      "continuation_state": [
+        "-100.001489959611604",
+        "-99.9967410928168761",
+        "0.403998510040388448",
+        "0.404003258907183138",
+        "0.0200003194998070420",
+        "0.0500000000000000028",
+        "0.000173593064611458642",
+        "0.000433982654989222439"
+      ],
+      "medium": [
+        "T",
+        "8634",
+        "none",
+        "9",
+        "-5.42101086242752217E-18",
+        "4.11996825544491685E-18",
+        "-5.46784839627889620E-18",
+        "3.57491813929300415E-17",
+        "4.52897151335067401E-17"
+      ],
+      "medium_state": [
+        "-99.9540630778050030",
+        "-99.1615380422201156",
+        "0.404045936922195037",
+        "0.404838461957779894",
+        "0.0201598210640238640",
+        "0.0500000000000000028",
+        "0.000173708483404915798",
+        "0.000434199157897051412"
+      ],
+      "controls": [
+        "5813",
+        "3",
+        "3",
+        "2386",
+        "4.08977528824778613E-01"
+      ],
+      "refusal_stage": "active-candidate-builder",
+      "elastic_storage_control": [
+        "6042",
+        "1.65616117011897074E-18"
+      ],
+      "medium_real128_matrix_residuals": [
+        "3.029468246902503997841679679772128362921280459017492658351E-17",
+        "-3.57536384718224676068712642058894136246344007860279189338E-17"
+      ],
+      "medium_real128_macro_residual": "4.2053743696336302152431560530482777555266737934402954124E-18"
+    },
+    "32": {
+      "work_used": 10648,
+      "state": [
+        "-100.000746167281221",
+        "-99.9983693580008861",
+        "0.403999253832718785",
+        "0.404001630641999121",
+        "0.0200001597490180386",
+        "0.0500000000000000028",
+        "0.000173592976123903577",
+        "0.000433982437998274768"
+      ],
+      "values": [
+        "-4.27116363652980946E-19",
+        "7.33318774085410519E-19",
+        "3.06202410432429573E-19",
+        "1.72644551486542135E-20",
+        "4034.00000000000000"
+      ],
+      "continuation": [
+        "17477",
+        "5",
+        "2",
+        "1",
+        "9",
+        "3.51044334660072233E-17",
+        "-3.61859357209733546E-17",
+        "-1.08144931540692796E-18"
+      ],
+      "continuation_state": [
+        "-100.001489959611604",
+        "-99.9967410928168761",
+        "0.403998510040388448",
+        "0.404003258907183138",
+        "0.0200003194998070420",
+        "0.0500000000000000028",
+        "0.000173593064611458642",
+        "0.000433982654989222439"
+      ],
+      "medium": [
+        "T",
+        "15226",
+        "none",
+        "9",
+        "-5.42101086242752217E-18",
+        "4.11996825544491685E-18",
+        "-5.46784839627889620E-18",
+        "3.57491813929300415E-17",
+        "4.52948352020438533E-17"
+      ],
+      "medium_state": [
+        "-99.9540630778050030",
+        "-99.1615380422201156",
+        "0.404045936922195037",
+        "0.404838461957779894",
+        "0.0201598210640238640",
+        "0.0500000000000000028",
+        "0.000173708483404915798",
+        "0.000434199157897051412"
+      ],
+      "controls": [
+        "10647",
+        "3",
+        "3",
+        "4034",
+        "4.08977528824778613E-01"
+      ],
+      "refusal_stage": "active-candidate-builder",
+      "elastic_storage_control": [
+        "10858",
+        "1.65616117011897074E-18"
+      ],
+      "medium_real128_matrix_residuals": [
+        "3.029468246902503975108679679772127889695655106448424531155E-17",
+        "-3.57536384718224676068712642058894136246344007860279189338E-17"
+      ],
+      "medium_real128_macro_residual": "4.2053743696336304425731560530482824877829273191309766844E-18"
+    }
+  },
+  "maximum_initial_work": 10648,
+  "maximum_own_followup_work": 17477,
+  "maximum_larger_attempt_work": 15226,
+  "maximum_elastic_control_work": 10858,
+  "maximum_native_build_plus_selected_route_seconds": 14.067510799970478,
+  "maximum_independent_baseline_preparation_seconds": 12.39424220006913,
+  "build_identity": "One provisional O2 build timed out at20seconds and was not admitted; the compact event is retained, without claiming its temporary compiler bytes were preserved. Final builds reuse39 exact current object files from independently successful default-provider and real-native failure baselines, with full current source-closure/compiler/object/module hashes checked before linking. Each baseline preparation is separately below20seconds. Final selected new-component build plus route is below20seconds. This is explicit current build dependency reuse, not a cold-build claim or a split model proposal.",
+  "setup_negative_records": "Retained failed test adapters distinguished inner matrix convergence from outer trace-budget refusal, and initially attached the diagnostic-hiding decorator to a guard rather than the actual native solve. Both tests failed before correction; no production law or criterion was changed to satisfy them.",
+  "scope_limit": "Already-active unsaturated surviving/growing material; fixed actual geometry; one pooled domain; fixed-flux top and bottom2/3. The full FMR backend/factory does not yet select or persist this new contract. Native cold restart, phase/drying/activation ownership, multiple domains/MB, moving geometry, long bounded history, original day65/66/full481/cold-start/independent applications and canonical admission remain open.",
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "production_default_selection_changed": false,
+  "next": "Carry this explicit owned-material configuration and state through the existing FMR physical owner/template and native persistence, then qualify its own cold restart. Establish inactive/activation/SAT/drying ownership and multi-domain/geometry balances before original day65/66 and full application admission. Do not substitute these manufactured states for the original gates."
+}

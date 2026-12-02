@@ -23,6 +23,8 @@ module mod_macropore_single_column_runtime
        vertical_flux_reconstruction_result_t, reconstruct_vertical_flux
   use mod_ppa_wu05a16_inner_macropore_provider, only: ppa_wu05a16_inner_macropore_provider_t
   use mod_macropore_dynamic_shrinkage, only: dynamic_shrinkage_config_t
+  use mod_macropore_history_reference,only:macropore_history_reference_config_t
+  use mod_macropore_pooled_material_provider,only:pooled_material_step_t,execute_pooled_material_step
   use mod_ppa_wu05_perch19_reduction_controller, only: macropore_reduction_continuation_t, &
        reduction_after_retry, reduction_after_accept
   implicit none
@@ -34,6 +36,12 @@ module mod_macropore_single_column_runtime
   integer,parameter,public::MACRO_RUNTIME_RETRY=3
   integer,parameter,public::MACRO_RUNTIME_FAILED=4
 
+  type,public::macropore_owned_material_config_t
+    type(macropore_history_reference_config_t)::reference
+    real(real64),allocatable::flux_nodes(:),flux_weights(:)
+    integer::work_limit=20000
+  end type
+
   type, public :: macropore_runtime_policy_t
     ! Text-only stage observations. No accepted flux trace or state is disabled.
     logical :: emit_stage_diagnostics=.true.
@@ -41,6 +49,7 @@ module mod_macropore_single_column_runtime
     logical :: anchored_cauchy_step_ceiling=.false.
     logical :: enabled=.false.
     logical :: inner_richards_exchange_enabled=.false.
+    logical :: owned_material_exchange_enabled=.false.
     logical :: source_reduction_retry_enabled=.false.
     integer :: max_correctors=40
     real(real64) :: exchange_relative_tolerance=1.0e-8_real64
@@ -58,6 +67,14 @@ module mod_macropore_single_column_runtime
     integer :: predictor_solves=0
     integer :: corrector_solves=0
     integer :: outer_iterations=0
+    logical::owned_material_exchange_used=.false.
+    integer::material_work_used=0,material_rate_calls=0,material_jacobian_calls=0,material_source_evaluations=0
+    integer::material_cut_fallbacks=0,material_zero_new_calls=0
+    real(real64)::material_rate_error_cm_per_day=0
+    real(real64)::material_inventory_residual_cm=0
+    real(real64)::material_maximum_compartment_residual_cm=huge(1d0)
+    logical::material_mass_gate_evaluated=.false.
+    character(48)::material_failure_stage='not-selected'
     real(real64) :: final_relative_exchange_change=huge(1.0_real64)
     real(real64) :: requested_top_input_cm=0.0_real64
     real(real64) :: accepted_top_input_cm=0.0_real64
@@ -104,7 +121,7 @@ contains
 
   subroutine runtime_execute(self,solver,workspace,base_request,accepted_macro,geometry_config,rate_template, &
        history_request,policy,result,top_input,reduction_accepted,covering_minimum_polygon_diameter_cm,covering_ksat_cm_per_day, &
-       shrinkage_config,matrix_area_fraction)
+       shrinkage_config,matrix_area_fraction,owned_material)
     class(macropore_single_column_runtime_t),intent(inout)::self
     class(soil_water_solver_t),intent(inout)::solver
     class(soil_water_solver_workspace_base_t),intent(inout)::workspace
@@ -120,6 +137,7 @@ contains
     real(real64),intent(in),optional::covering_minimum_polygon_diameter_cm,covering_ksat_cm_per_day
     type(dynamic_shrinkage_config_t),intent(in),optional::shrinkage_config
     real(real64),intent(in),optional::matrix_area_fraction(:)
+    type(macropore_owned_material_config_t),intent(in),optional::owned_material
 
     type(soil_water_solve_request_t)::request
     type(soil_water_solve_result_t)::predictor,corrector
@@ -145,6 +163,23 @@ contains
     type(macropore_reduction_continuation_t)::reduction_attempt,reduction_next
 
     result=macropore_runtime_result_t()
+    if(policy%owned_material_exchange_enabled)then
+      result%status=MACRO_RUNTIME_FAILED
+      if(.not.present(owned_material).or..not.policy%enabled.or..not.policy%valid())return
+      if(.not.allocated(accepted_macro%material_history))return
+      if(policy%source_reduction_retry_enabled.or.present(reduction_accepted))return
+      if(present(shrinkage_config))then
+        if(shrinkage_config%enabled)return
+      endif
+      if(present(matrix_area_fraction))then
+        if(.not.allocated(base_request%physical%matrix_area_fraction))return
+        if(size(matrix_area_fraction)/=size(base_request%physical%matrix_area_fraction))return
+        if(any(matrix_area_fraction/=base_request%physical%matrix_area_fraction))return
+      endif
+      call execute_owned_material(solver,workspace,base_request,accepted_macro,geometry_config,rate_template, &
+        owned_material,result,top_input)
+      return
+    endif
     if(allocated(accepted_macro%material_history))then
       ! New-law state is not a request to apply the legacy scalar operator.
       result%status=MACRO_RUNTIME_FAILED
@@ -671,6 +706,110 @@ contains
     result%status=MACRO_RUNTIME_CONVERGED
     if(.not.same_type_as(self,self))result%status=MACRO_RUNTIME_FAILED
   end subroutine runtime_execute
+
+  subroutine execute_owned_material(solver,workspace,request,accepted,geometry_config,rates,owned,result,top_input)
+    class(soil_water_solver_t),intent(inout)::solver
+    class(soil_water_solver_workspace_base_t),intent(inout)::workspace
+    type(soil_water_solve_request_t),intent(in)::request
+    type(macropore_continuation_state_t),intent(in)::accepted
+    type(macropore_geometry_config_t),intent(in)::geometry_config
+    type(macropore_rate_bundle_request_t),intent(in)::rates
+    type(macropore_owned_material_config_t),intent(in)::owned
+    type(macropore_runtime_result_t),intent(inout)::result
+    type(fmr_macropore_top_input_forcing_t),intent(in),optional::top_input
+    type(macropore_geometry_result_t)::geometry
+    type(fmr_macropore_top_input_forcing_t)::forcing
+    type(pooled_material_step_t)::step
+    type(vertical_flux_reconstruction_request_t)::vertical
+    real(real64),allocatable::qvertical(:),qlateral(:),shape_factor(:)
+    real(real64)::dt,inflow
+    integer::n,pre_work,post_work,remaining
+    logical::ok
+    result%status=MACRO_RUNTIME_FAILED;result%owned_material_exchange_used=.true.
+    if(.not.accepted%ready().or..not.geometry_config%valid())return
+    n=accepted%num_nodes
+    if(accepted%num_domains/=1.or.geometry_config%num_domains/=1.or.geometry_config%num_nodes/=n.or. &
+       geometry_config%top_node/=1.or.rates%rapid%enabled)return
+    if(.not.associated(request%parameters))return
+    if(.not.allocated(owned%flux_nodes).or..not.allocated(owned%flux_weights))return
+    if(owned%work_limit<1.or.owned%work_limit>20000)return
+    ! Bind the new raw source identity/parameters to the existing immutable
+    ! physical rate template; legacy scalar histories are never interpreted.
+    associate(s=>rates%unsaturated%sorptivity,c=>owned%reference)
+      if(s%num_domains/=1.or.s%num_nodes/=n.or.s%flow_reduction/=1d0)return
+      if(.not.allocated(s%theta_s).or..not.allocated(s%theta_r).or..not.allocated(s%sorptivity_max).or. &
+         .not.allocated(s%sorptivity_alpha).or..not.allocated(s%domain_fraction))return
+      if(.not.allocated(c%theta_s).or..not.allocated(c%theta_r).or..not.allocated(c%sorptivity_max).or. &
+         .not.allocated(c%sorptivity_alpha).or..not.allocated(c%nominal_wall_fraction).or. &
+         .not.allocated(c%height_cm).or..not.allocated(c%diameter_cm))return
+      if(size(s%theta_s)/=n.or.size(s%theta_r)/=n.or.size(s%sorptivity_max)/=n.or.size(s%sorptivity_alpha)/=n)return
+      if(size(c%theta_s)/=n.or.size(c%theta_r)/=n.or.size(c%sorptivity_max)/=n.or.size(c%sorptivity_alpha)/=n.or. &
+         size(c%height_cm)/=n.or.size(c%diameter_cm)/=n)return
+      if(any(shape(s%domain_fraction)/=[1,n]).or.any(shape(c%nominal_wall_fraction)/=[1,n]))return
+      if(any(s%theta_s/=c%theta_s).or.any(s%theta_r/=c%theta_r).or.any(s%sorptivity_max/=c%sorptivity_max).or. &
+         any(s%sorptivity_alpha/=c%sorptivity_alpha).or.any(s%domain_fraction/=c%nominal_wall_fraction))return
+      if(any(c%height_cm/=geometry_config%dz).or.any(c%diameter_cm/=geometry_config%characteristic_diameter))return
+    end associate
+    if(.not.allocated(rates%unsaturated%sorp_fac_parallel))return
+    if(size(rates%unsaturated%sorp_fac_parallel)/=n)return
+    dt=request%step_duration
+    if(dt<=0)return
+    pre_work=n;post_work=n
+    if(owned%work_limit<=pre_work)then
+      result%status=MACRO_RUNTIME_RETRY;result%retry_advised=.true.
+      result%material_work_used=min(owned%work_limit+1,pre_work);return
+    endif
+    ! One fixed-geometry material site is evaluated per cell. The existing
+    ! vertical reconstruction is charged before its final publication.
+    call evaluate_macropore_geometry(geometry_config,accepted%dynamic_volume_cp,geometry)
+    result%material_work_used=pre_work
+    if(.not.geometry%valid)return
+    forcing=fmr_macropore_top_input_forcing_t()
+    if(present(top_input))forcing=top_input
+    call prepare_fmr_macropore_top_input(forcing,geometry_config,geometry,dt,qvertical,qlateral,ok)
+    if(.not.ok)return
+    inflow=sum(qvertical+qlateral)/dt
+    shape_factor=spread(rates%unsaturated%shape_factor,1,n)
+    remaining=owned%work_limit-pre_work
+    call execute_pooled_material_step(solver,workspace,request,accepted,geometry,owned%reference,inflow,shape_factor, &
+      rates%unsaturated%sorp_fac_parallel,owned%flux_nodes,owned%flux_weights,step,remaining)
+    result%material_work_used=pre_work+step%work_used
+    result%material_rate_calls=step%rate_calls;result%material_jacobian_calls=step%jacobian_calls
+    result%material_source_evaluations=step%source_evaluations;result%material_failure_stage=step%failure_stage
+    result%material_cut_fallbacks=step%cut_fallbacks;result%material_zero_new_calls=step%zero_new_material_calls
+    result%material_rate_error_cm_per_day=step%rate_error
+    result%material_inventory_residual_cm=step%inventory_residual_cm
+    result%material_maximum_compartment_residual_cm=step%maximum_compartment_residual_cm
+    result%material_mass_gate_evaluated=step%mass_gate_evaluated
+    if(step%mass_gate_evaluated)then
+      result%internal_exchange_residual_cm=step%matrix_residual_cm
+      result%macro_balance_residual_cm=step%macro_residual_cm
+    endif
+    result%matrix_result=step%matrix;result%corrector_solves=1;result%inner_richards_exchange_used=.true.
+    if(.not.step%valid)then
+      result%status=MACRO_RUNTIME_RETRY;result%retry_advised=.true.;return
+    endif
+    if(post_work>owned%work_limit-result%material_work_used)then
+      result%material_work_used=owned%work_limit+1
+      result%material_failure_stage='vertical-reconstruction-budget'
+      result%status=MACRO_RUNTIME_RETRY;result%retry_advised=.true.;return
+    endif
+    vertical%num_domains=1;vertical%num_nodes=n;vertical%top_node=1;vertical%step_duration=dt
+    vertical%bottom_domain=step%macro%icp_bottom_domain;vertical%top_inflow_rate=[inflow]
+    vertical%previous_water_cm=accepted%water_domain_cp;vertical%current_water_cm=step%macro%water_domain_cp
+    vertical%exchange_to_matrix_rate=reshape(step%exchange_rate_node,[1,n])
+    allocate(vertical%external_outflow_rate(1,n));vertical%external_outflow_rate=0
+    call reconstruct_vertical_flux(vertical,result%vertical_flux)
+    result%material_work_used=result%material_work_used+post_work
+    if(.not.result%vertical_flux%valid.or.abs(result%vertical_flux%vertical_face_rate(1,n+1))*dt>2d-15)then
+      result%status=MACRO_RUNTIME_RETRY;result%retry_advised=.true.;return
+    endif
+    result%macropore_candidate=step%macro;result%exchange_rate_domain_cp=vertical%exchange_to_matrix_rate
+    result%exchange_rate_node=step%exchange_rate_node;result%external_outflow_rate_domain_cp=vertical%external_outflow_rate
+    result%requested_top_input_cm=sum(qvertical+qlateral);result%accepted_top_input_cm=result%requested_top_input_cm
+    result%internal_exchange_residual_cm=step%matrix_residual_cm;result%macro_balance_residual_cm=step%macro_residual_cm
+    result%final_relative_exchange_change=0;result%status=MACRO_RUNTIME_CONVERGED
+  end subroutine execute_owned_material
 
 
 

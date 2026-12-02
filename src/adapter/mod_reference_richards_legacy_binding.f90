@@ -365,6 +365,7 @@ contains
           result%integrated_mass_balance_residual_available = .true.
           result%integrated_mass_balance_residual_cm = &
                request%step_duration * result%unrounded_mass_balance_residual
+          result%integrated_compartment_residual_cm = request%step_duration * ws%richards%residual(1:n)
        end if
 
        ! SWBOTB=7 free drainage owns qbot inside HeadCalc. For an accepted

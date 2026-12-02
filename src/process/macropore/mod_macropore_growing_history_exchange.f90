@@ -9,6 +9,7 @@ module mod_macropore_growing_history_exchange
   private
   type,public::macropore_growing_exchange_result_t
     logical::valid=.false.
+    logical::zero_new_material=.false.
     integer::status=0,work_used=0,birth_queries=0,cut_iterations=0,cut_refusal=0,cut_fallbacks=0
     real(real64)::reference=0,rate_cm_per_day=0,darcy_rate_cm_per_day=0,young_excess_cm_per_day=0
     real(real64)::clock_derivative_upper=0,old_darcy_margin=0,cut_derivative_margin=0,cut_root_age=0
@@ -133,6 +134,21 @@ contains
             enddo
           end associate
         enddo
+        if(all(f%wet_upper_end_cm==f%wet_upper_begin_cm))then
+          ! There is no current-born material in this cell. Its young
+          ! integral is exactly zero regardless of current theta variation.
+          ! Only the old-support Darcy dominance condition is relevant.
+          result%clock_derivative_upper=Lold
+          result%old_darcy_margin=Dcoef*(macro_head_bottom_cm-matrix_head_cm-oldwet)- &
+            A*(d+Tcurrent)**alpha/(2*sqrt(dt))
+          if(.not.ieee_is_finite(Lold).or.result%old_darcy_margin<=0)then
+            result%status=3;return
+          endif
+          result%darcy_rate_cm_per_day=Dcoef*wet*(macro_head_bottom_cm-matrix_head_cm-wet/2)
+          result%rate_cm_per_day=result%darcy_rate_cm_per_day;result%reference=Tcurrent
+          result%zero_new_material=.true.;result%valid=.true.;result%status=1
+          return
+        endif
         Lnew=0;M2=0;M2b=0
         do j=1,size(config%source_nodes)
           if(.not.tick())return

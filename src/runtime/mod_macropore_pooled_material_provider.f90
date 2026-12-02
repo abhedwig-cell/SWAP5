@@ -16,8 +16,10 @@ module mod_macropore_pooled_material_provider
   private
   type,public::pooled_material_workspace_t
     integer::limit=20000,work_used=0,rate_calls=0,jacobian_calls=0,source_evaluations=0,status=0,cut_fallbacks=0
+    integer::zero_new_material_calls=0
     logical::failed=.false.,has_candidate=.false.
     real(real64)::last_external_matrix_rate=0
+    real(real64)::trial_matrix_storage_change=0,last_matrix_storage_change=0
     character(48)::failure_stage='not-configured'
     type(macropore_continuation_state_t)::candidate
     real(real64),allocatable::last_head(:),last_theta(:),last_flux(:),last_error(:)
@@ -43,10 +45,14 @@ module mod_macropore_pooled_material_provider
   end type
   type,public::pooled_material_step_t
     logical::valid=.false.
+    logical::mass_gate_evaluated=.false.
     integer::work_used=0,rate_calls=0,jacobian_calls=0,source_evaluations=0,status=0,cut_fallbacks=0
+    integer::zero_new_material_calls=0
     type(soil_water_solve_result_t)::matrix
     type(macropore_continuation_state_t)::macro
+    real(real64),allocatable::exchange_rate_node(:)
     real(real64)::matrix_residual_cm=0,macro_residual_cm=0,inventory_residual_cm=0,rate_error=0
+    real(real64)::maximum_compartment_residual_cm=huge(1d0)
     character(48)::failure_stage='not-configured'
   end type
   public::execute_pooled_material_step
@@ -181,7 +187,7 @@ contains
     type(material_candidate_report_t)::built
     type(material_node_frame_index_t),allocatable::indices(:)
     type(macropore_growing_exchange_result_t)::exchange
-    real(real64),allocatable::water(:,:),heads(:,:),actual_theta(:),k(:),capacity(:),dk(:),source(:),sink(:),roots(:)
+    real(real64),allocatable::water(:,:),heads(:,:),actual_theta(:),k(:),capacity(:),dk(:),source(:),sink(:),roots(:),increment(:)
     real(real64)::boundary,conductance,delta,add,dt
     integer::n,i,remaining
     logical::boundary_ok
@@ -193,7 +199,7 @@ contains
       call fail(self,3,'candidate-shape');return
     endif
     if(.not.charge(self,n))return
-    allocate(actual_theta(n),k(n),capacity(n),dk(n),source(n),sink(n),roots(n))
+    allocate(actual_theta(n),k(n),capacity(n),dk(n),source(n),sink(n),roots(n),increment(n))
     call self%request%evaluation%constitutive%evaluate(h,actual_theta,k,capacity,dk)
     if(any(.not.ieee_is_finite(actual_theta)).or.any(.not.ieee_is_finite(k)).or.any(actual_theta/=theta))then
       call fail(self,3,'constitutive-tuple');return
@@ -221,8 +227,15 @@ contains
     endif
     dt=self%request%step_duration
     external_matrix_rate=boundary+sum(source-sink-roots)
+    if(.not.charge(self,n))return
+    call self%request%evaluation%constitutive%evaluate_water_content_increment(h,self%request%base_state%pressure_head, &
+      theta,self%request%base_state%water_content,increment)
+    if(any(.not.ieee_is_finite(increment)))then
+      call fail(self,3,'matrix-storage-increment');return
+    endif
+    self%work%trial_matrix_storage_change=sum(self%accepted%material_history%matrix_reference_volume_cm*increment)
     delta=dt*(self%inflow+external_matrix_rate)- &
-      sum(self%accepted%material_history%matrix_reference_volume_cm*(theta-self%request%base_state%water_content))
+      self%work%trial_matrix_storage_change
     if(.not.ieee_is_finite(delta).or.delta<0)then
       call fail(self,3,'nonpositive-or-receding-pool-increment');return
     endif
@@ -257,6 +270,7 @@ contains
         self%flux_nodes,self%flux_weights,exchange,remaining,self%work%prefix(i),indices(i)%candidate)
       self%work%work_used=self%work%work_used+exchange%work_used
       self%work%cut_fallbacks=self%work%cut_fallbacks+exchange%cut_fallbacks
+      if(exchange%zero_new_material)self%work%zero_new_material_calls=self%work%zero_new_material_calls+1
       if(.not.exchange%valid)then
         call fail(self,exchange%status,'growing-exchange')
         if(exchange%cut_refusal>0)then
@@ -286,6 +300,7 @@ contains
     call evaluate_candidate(self,pressure_head,water_content,candidate,exchange_flux,errors,external,ok)
     if(.not.ok)return
     self%work%last_external_matrix_rate=external
+    self%work%last_matrix_storage_change=self%work%trial_matrix_storage_change
     self%work%candidate=candidate;self%work%last_head=pressure_head;self%work%last_theta=water_content
     self%work%last_flux=exchange_flux;self%work%last_error=errors;self%work%has_candidate=.true.;active=.true.
   end subroutine
@@ -356,7 +371,7 @@ contains
     type(pooled_material_provider_t),target::provider
     type(pooled_material_workspace_t),target::workspace
     type(soil_water_solve_request_t)::trial
-    real(real64),allocatable::flux(:)
+    real(real64),allocatable::flux(:),native_flux(:),compartment_residual(:)
     real(real64)::dt,dm,dw,external
     logical::ok,active
     result=pooled_material_step_t()
@@ -364,16 +379,18 @@ contains
     if(ok)then
       trial=request;trial%physical%macropore_active=.true.;trial%evaluation%macropore=>provider
       call solver%solve(trial,solver_workspace,result%matrix)
+      if(result%matrix%status==SW_SOLVE_CONVERGED.and..not.workspace%has_candidate) &
+        call fail(provider,3,'native-source-candidate-unavailable')
       if(result%matrix%status==SW_SOLVE_CONVERGED.and..not.workspace%failed)then
         allocate(flux(accepted%num_nodes))
+        native_flux=workspace%last_flux
         ! A genuinely fresh final same-state source evaluation, charged to
         ! the same proposal, before any candidate macro state is published.
         call provider%evaluate_rate(result%matrix%candidate_state%pressure_head,result%matrix%candidate_state%water_content, &
           flux,active)
         if(active.and..not.workspace%failed)then
           dt=request%step_duration
-          dm=sum(accepted%material_history%matrix_reference_volume_cm* &
-            (result%matrix%candidate_state%water_content-request%base_state%water_content))
+          dm=workspace%last_matrix_storage_change
           dw=sum(workspace%candidate%water_domain_cp-accepted%water_domain_cp)
           ! Global external matrix flux includes any declared source/root
           ! terms through the exact closure used by evaluate_candidate.
@@ -382,11 +399,22 @@ contains
           result%macro_residual_cm=dw-dt*(inflow-sum(flux))
           result%inventory_residual_cm=dm+dw-dt*inflow-external
           result%rate_error=sum(workspace%last_error)
-          if(max(abs(result%matrix_residual_cm),abs(result%macro_residual_cm))+dt*result%rate_error<=2d-15.and. &
-             dt*request%numerical%compartment_balance_tolerance+dt*maxval(workspace%last_error)<=2d-15.and. &
-             abs(result%inventory_residual_cm)<=2d-14.and. &
-             abs(result%matrix%integrated_mass_balance_residual_cm)<=2d-15)then
-            result%macro=workspace%candidate;result%valid=.true.
+          result%mass_gate_evaluated=.true.
+          if(.not.allocated(result%matrix%integrated_compartment_residual_cm))then
+            call fail(provider,3,'actual-compartment-residual-unavailable')
+          else if(size(result%matrix%integrated_compartment_residual_cm)/=size(flux))then
+            call fail(provider,3,'actual-compartment-residual-shape')
+          else if(any(.not.ieee_is_finite(result%matrix%integrated_compartment_residual_cm)))then
+            call fail(provider,3,'actual-compartment-residual-nonfinite')
+          else
+            compartment_residual=result%matrix%integrated_compartment_residual_cm-dt*(flux-native_flux)
+            result%maximum_compartment_residual_cm=maxval(abs(compartment_residual))
+            if(max(abs(result%matrix_residual_cm),abs(result%macro_residual_cm))+dt*result%rate_error<=2d-15.and. &
+               maxval(abs(compartment_residual)+dt*workspace%last_error)<=2d-15.and. &
+               abs(result%inventory_residual_cm)<=2d-14.and. &
+               abs(result%matrix%integrated_mass_balance_residual_cm)<=2d-15)then
+              result%macro=workspace%candidate;result%exchange_rate_node=flux;result%valid=.true.
+            endif
           endif
         endif
       endif
@@ -395,8 +423,13 @@ contains
     result%jacobian_calls=workspace%jacobian_calls;result%source_evaluations=workspace%source_evaluations
     result%status=workspace%status
     result%cut_fallbacks=workspace%cut_fallbacks
+    result%zero_new_material_calls=workspace%zero_new_material_calls
     result%failure_stage=workspace%failure_stage
     if(workspace%failed.or..not.result%valid)then
+      if(.not.workspace%failed)then
+        result%failure_stage='native-solve-refused'
+        if(result%mass_gate_evaluated)result%failure_stage='native-final-mass-or-precision-gate'
+      endif
       result%matrix%status=SW_SOLVE_RETRY_ADVISED;result%matrix%retry_advised=.true.
       call result%macro%clear()
     endif
