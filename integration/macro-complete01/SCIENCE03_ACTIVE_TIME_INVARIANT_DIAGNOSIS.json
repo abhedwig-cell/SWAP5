@@ -1,0 +1,86 @@
+{
+  "status": "ONE_LARGE_SELECTED_INTEGRATED_STEP_VIOLATES_CONTINUOUS_MAX_LAW_HEAD_INVARIANT",
+  "one_native_sha256": "1f6d5d7cac1fdb065d01efe19ce1fe8f80daddc6fa0793125949cc4854cf5a28",
+  "two_native_sha256": "187da48059bad547004304353e368be4d990e27b805c5920a5ead21d535f1cba",
+  "initial_parent_native_sha256": "27a1561ba11bd176a38d7ac004f7393a3c77e77fb788533912c31aea14e32a15",
+  "same_initial_physical_parent": true,
+  "same_final_time": 0.5385786930543087,
+  "activation_time": 0.5376021305543087,
+  "horizon": 0.0009765625,
+  "original_continuous_head_lower_bound": [
+    "-0.0695392774550781040178956577277325481207752155646481097165216",
+    "-0.0695392774550781040178956577277325481207752155646481097165172"
+  ],
+  "coarse_head_box_cm": [
+    -0.1,
+    0.0
+  ],
+  "inward_lower_head_flux": [
+    "0.000176858894285754881897628047649727467341093842430908602140988",
+    "0.000176858894285754881897628047649727467341093842430908602141016"
+  ],
+  "inward_upper_head_flux_margin": [
+    "0.000384399703416365927744939462652237592345579318134869780588094",
+    "0.000384399703416365927744939462652237592345579318134869780588109"
+  ],
+  "strict_macro_level_growth_lower": [
+    "0.987841297217700369060229981657915900292444479524929353533048",
+    "0.987841297217700369060229981657915900292444479524929353533064"
+  ],
+  "full_Phi_plus_Darcy_upper": [
+    "0.000607935139114981580735680363311711244020410252137880871336758",
+    "0.000607935139114981580735680363311711244020410252137880871336776"
+  ],
+  "native_E_lower": [
+    "0.119999210887641266048896014045059150583407094305068648205514",
+    "0.119999210887641266048896014045059150583407094305068648205517"
+  ],
+  "source_measure_bound": [
+    "1.00000000000000015065239720550506699671934527331203337329680",
+    "1.00000000000000015065239720550506699671934527331203337329680"
+  ],
+  "active_theoretical_counter_upper": [
+    "6.81424370592323138672048576246077315369193089918639957352070E-10",
+    "6.81424370592323138672048576246077315369193089918639957352368E-10"
+  ],
+  "one_step_head": -0.0905606837121494,
+  "two_step_head": -0.06791229219427469,
+  "one_step_head_barrier_violation_cm": [
+    "0.0210214062570712939213327213452963702349281383171878277834783",
+    "0.0210214062570712939213327213452963702349281383171878277834829"
+  ],
+  "one_step_matrix_barrier_violation_cm": [
+    "3.06263681371692005383170749588525375235340214063637159999999E-8",
+    "3.06263681371692005383170749588525375235340214063637200000001E-8"
+  ],
+  "two_step_head_barrier_margin_cm": [
+    "0.00162698526080341135965550207614921182707785838691373471651719",
+    "0.00162698526080341135965550207614921182707785838691373471652161"
+  ],
+  "endpoint_changes": {
+    "head": 0.022648391517874705,
+    "matrix": 3.2991846088403776e-08,
+    "macro": -2.7329505043575952e-08,
+    "boundary": 5.6623410508993555e-09,
+    "exchange": 2.7329505138768903e-08
+  },
+  "active_reference_change": 1.4712888072220344e-11,
+  "hypotheses": "Selected1cmstaticC=.05,F=.95,original layer1 rational retention/Ksat/moisture multiplier, gamma and Parlange alpha>1/2. At the explicit boundary jump bh=-.5,R=.05,g=.001, unsaturated release begins at theta_s,h(0+)=0,activeT0=0with inherited activationS0=0. All material uses max(Phi,Darcy), one common active reference and physical wet births.",
+  "proof": "In the coarse box h in[-.1,0], J>=Darcy>=0 gives dprime<=Q/F and positive wet-birth speed<=R/C. Positive finite-source weights and wet-birth measure bound T(t)<=K*t^(alpha+1.5). Bound all inherited and new Phi potentials and whole Darcy above; their sum is<R, so z grows and z<=z0+R*t/C. Both head-box faces point strictly inward, closing the bootstrap. E>=Emin there. For bh<0, h_eq(z,E)=(g*bh+E*z^2/2)/(g+E*z) increases in z,E. Thus B+J>=B+Darcy>0 at every h<h_eq(z0,Emin); the continuous max-law solution cannot cross that lower barrier from0. The stored one-step endpoint lies strictly below it; the two-step endpoint lies inside.",
+  "interpretation": "This identifies a temporal-discretization limitation of the declared linear-theta/linear-level integrated path. Successful roots, mass, rollback and restart do not prove continuous-time admissibility. It is not a Jacobian or native-state defect, an original field nonexistence proof, or evidence that the physical max law should change.",
+  "next": "Derive and qualify a temporal admissibility contract using the continuous invariant and targeted timestep refinement. Reject or subdivide an incompatible large time path within the same physical law and existing20second/20kproposal budgets; do not relax root/water criteria or shift physical thresholds. Then extend bounded history as needed for4/8step and source-resolution controls before any production admission.",
+  "limitations": [
+    "Frozen-real analytical selected process invariant, not a formal IEEE/libm proof or a field-wide invariant.",
+    "The two-step endpoint satisfies this necessary invariant; that does not prove its temporal accuracy or full timestep convergence.",
+    "No new model period or solver campaign launched; both compared endpoints are existing accepted selected research natives."
+  ],
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false,
+  "source_checkpoint": "fa4a98d11f31e32bae6df02b6df85404e4d80721",
+  "O0_O2_native_provider_and_invariant_values_exact": true,
+  "previous_native_qualification": "SCIENCE03_CONTINUED_ACTIVE_NATIVE_QUALIFICATION.json; state/flux/budget/transaction/cold-memory controls remain scoped valid, while temporal scientific admission remains denied.",
+  "physical_temporal_qualification": "FAILED_FOR_ONE_SELECTED_LARGE_STEP_REFINEMENT_AND_ADMISSIBILITY_REQUIRED"
+}

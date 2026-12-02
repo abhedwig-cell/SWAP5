@@ -1,0 +1,75 @@
+{
+  "status": "SELECTED_CONTINUOUS_TEMPORAL_INVARIANT_ENFORCED_FULL_BUDGET_REFUSAL_AND_COLD_RETRY_PASSED",
+  "source_checkpoint": "fa4a98d11f31e32bae6df02b6df85404e4d80721",
+  "source_native_sha256": "27a1561ba11bd176a38d7ac004f7393a3c77e77fb788533912c31aea14e32a15",
+  "O0_O2_native_provider_and_all_checkpoint_bytes_exact": true,
+  "first_native_format": "S3A00003",
+  "continued_native_format": "S3A00004",
+  "temporal_contract": "For this actual activation/forcing/constitutive box, derive a continuous-time max-law head barrier from positive water/source bounds and inward face fluxes. A fully evaluated integrated time path outside that necessary invariant is refused. No clipping, smoothing, threshold shift, clock reset, flux reduction, residual relaxation or work increase occurs.",
+  "continuous_head_lower_cm": [
+    "-0.0695392774550781040178956577277325481207752155646481097165216",
+    "-0.0695392774550781040178956577277325481207752155646481097165172"
+  ],
+  "real_full_budget_temporal_refusal": {
+    "reason": "Selected time path violates continuous max-law head invariant",
+    "work": 10334,
+    "trial_head": -0.0905606837121494,
+    "continuous_proof": {
+      "head_lower_cm": [
+        "-0.0695392774550781040178956577277325481207752155646481097165216",
+        "-0.0695392774550781040178956577277325481207752155646481097165172"
+      ],
+      "macro_growth_lower": "0.987841297217700369060229981657915900292444479524929353533048",
+      "inward_lower_flux": "0.000176858894285754881897628047649727467341093842430908602140988",
+      "inward_upper_flux_margin": "0.000384399703416365927744939462652237592345579318134869780588094",
+      "maximum_exchange_upper": "0.000607935139114981580735680363311711244020410252137880871336776",
+      "activation_time": 0.5376021305543087,
+      "endpoint": 0.5385786930543087,
+      "scope": "Necessary selected frozen-real continuous-time invariant, not temporal accuracy or IEEE/libm proof"
+    },
+    "rate_queries": 384,
+    "age_queries": 9104,
+    "active_progress": {
+      "active_counter": 7.468924810911912e-11,
+      "fraction": 0.996633891447206,
+      "deficit": 1.3800740600311556e-07
+    }
+  },
+  "normal_proposal_work_cap": 20000,
+  "refused_proposal_used_full_normal_budget": true,
+  "accepted_first_proposal_work": 10334,
+  "accepted_continued_proposal_work": 12487,
+  "route_cap_seconds": 20,
+  "max_route_seconds": 0.6391878998838365,
+  "rollback_native_exact": true,
+  "direct_smaller_retry_exact": true,
+  "retry_then_actual_followup_exact": true,
+  "actual_fresh_process_cold_water_followup_exact": true,
+  "all_accepted_physical_source_and_water_fields_exactly_unchanged": true,
+  "native_binding": "New typed format identities require the continuous temporal contract. Foreign old formats and missing binding are refused. Re-encoding the physically incompatible legacy large state with the new valid format/identity/checksum still fails the actual temporal gate; the native loader cannot bypass it.",
+  "native_controls": {
+    "large_path_cannot_be_published_via_reencoded_native": "Native temporal admissibility refused: Selected time path violates continuous max-law head invariant",
+    "foreign_first_codec_refused": "Active native format",
+    "foreign_continued_codec_refused": "Continued active native format",
+    "missing_temporal_binding_refused": "Active native identity"
+  },
+  "physical_law_changed": false,
+  "root_criteria_changed": false,
+  "water_criteria_changed": false,
+  "work_or_route_caps_increased": false,
+  "independent_evidence": "SCIENCE03_ACTIVE_TIME_INVARIANT_DIAGNOSIS.json establishes the continuous barrier independently from existing native outputs. The accepted two-half-step state fields are exactly the earlier independently verified original nonlinear-clock flux/water states; only temporal admission and native format binding change.",
+  "temporal_accuracy_convergence": "NOT_QUALIFIED; necessary invariant preservation is not a timestep accuracy proof.",
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "limitations": [
+    "Selected1cmprocess context and explicit forcing event; no field-wide invariant or original day66 qualification.",
+    "Frozen-real source/constitutive bounds remain distinct from full IEEE/libm proof.",
+    "Only one active continuation is implemented; bounded general history and4/8step/source/spatial refinement remain open.",
+    "No production temporal controller, dtmin policy, full native Fortran host or canonical admission is changed."
+  ],
+  "next": "Extend the original-law active history with bounded source preparation and complete contact guards enough for targeted4/8step comparison at this same physical endpoint. Qualify actual temporal convergence and source/spatial resolution; retain the continuous invariant and genuine full-budget refusal/retry/cold contracts. Preserve all full migration requirements."
+}
