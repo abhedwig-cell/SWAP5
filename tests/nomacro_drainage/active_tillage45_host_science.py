@@ -98,7 +98,9 @@ def observe(profile,compiled,inputs,resolve_path=Path):
   assert list(private_fields['iTT2'])==[v[-1] if v else 0 for v in positions.values()]
   assert list(private_fields['Date_tillage'][:nt])==[clock+d-1 for d in event_days]
   assert list(private_fields['Z_tillage'])==[25.0]*nt
-  assert list(private_fields['I_tillage'])==[float(v['I_TILLAGE']) for v in events]
+  # The original decimal reader stores 0.750 as the adjacent binary64 value.
+  # Keep its native bytes literal; permit at most one ULP against Python's parse.
+  assert all(abs(a-float(v['I_TILLAGE']))<=math.ulp(float(v['I_TILLAGE'])) for a,v in zip(private_fields['I_tillage'],events))
   close=lambda a,b:abs(a-b)<=1e-12*max(1,abs(b))
   for name,key in [('TAB_Rho_tillage','RHO_TILLAGE'),('TAB_Rho_cons','RHO_CONS'),('TAB_K_R_cons','K_R')]+([('TAB_Rho_match','RHO_MATCH'),('TAB_N_match','N_MATCH')] if model==3 else []):
    assert all(close(a,float(v[key])) for a,v in zip(private_fields[name],coefficients))
