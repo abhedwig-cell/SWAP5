@@ -1,0 +1,23 @@
+{
+  "status": "NATIVE_PHASE_REPRESENTATION_AND_OPERATOR_GAPS_IDENTIFIED_NOT_A_FIELD_OR_ROOT_VERDICT",
+  "source_head": "2aa365d633ff4aeff5cbfd3976a9328f2f222313",
+  "source_sha256": {
+    "src/runtime/mod_macropore_continuation_state.f90": "39992c3d760a90c0ac8c40b83b6a021bebe869a5942d55e27e9330083d274316",
+    "src/runtime/mod_macropore_material_candidate.f90": "0a72fae93ef63c9ce91a600b13389ab124d056a7c19e5e908b52ae0614c6e7a0",
+    "src/process/macropore/mod_macropore_growing_history_exchange.f90": "7ee5d4e97fb7e48e3eaef90e719818135ff56c4934f3264316aa351475ac001b",
+    "src/process/macropore/mod_macropore_history_reference.f90": "b484af1f2125819306b13cbd44b6fbd444d97136fd86b0bfc861d933861c6552",
+    "integration/macro-complete01/SCIENCE03_CLOSED_FILL_PHASE_QUALIFICATION.json": "cc9eb4235dd7bfdd14fb7b6f93019b228b54b0427ed69b1c74a23a144d86088f",
+    "integration/macro-complete01/SCIENCE03_ENDPOINT_RELEASE_QUALIFICATION.json": "0ae1c989ba348693594fc06656db46b84f9c376786761868b7e15544dee31b57"
+  },
+  "authority": "The retained selected fill qualification explicitly has active counter0 and no active activation while saturated, a positive frozen closed counter, unchanged physical birth maps, continuous stocks and a separately determined saturated algebraic pressure. Endpoint release has a new zero active reference and preserves inherited physical wet birth. Neither allows a fabricated active saturation epoch.",
+  "current_native_gap": "Schema1 readiness requires every node activation_epoch>0 and every frame activation_epoch>0; each closed epoch must be smaller than the current active epoch. Thus the exact no-active-absorption saturated state is not representable. Existing closed/reactivated codec fixtures transport generic already-active-after-closure data; they are not live saturated-phase admission.",
+  "operator_gap": "The active native candidate builder refuses accepted/candidate theta>=theta_s and receding wet support. Growing exchange refuses matrix h>=0. These are explicit scope guards, not evidence that the physical saturated or drying problem has no root.",
+  "necessary_phase_contract": "Use the shared matrix pressure and actual wet support as physical regime authority. True saturation freezes the closed absorption counter and retains all physical wet-birth/geometry records and signed ledgers. Active reference must be zero and active epoch absent while absorption is inactive. Desaturation starts a distinct positive absorption epoch at its actual event with initial S0=0 at theta_s and Tbirth=0 for inherited wet material; physical wet birth does not reset. Define inactive physical wet frames separately from an active absorption epoch; no dummy active epoch. An explicit schema extension must fail closed in old readers.",
+  "source_rule_ownership": "A source_rule_identity is currently global to material history; closed epoch records do not carry a separate quadrature identity. Do not silently relabel a retained prototype with immutable32-point closed history and8-point active history as a uniform8-point native run. Either retain per-epoch source identities/recipes explicitly or qualify a uniformly selected source rule from the true native initial condition. This choice must be resolved before claiming prototype-to-native phase equivalence.",
+  "phase_solver_contract": "Keep the original max(Phi,Darcy) unsaturated law and the separately qualified signed saturated wet-wall/dry-wall Darcy laws distinct. Locate and commit a conservative actual first event; do not extend unsaturated Phi into h>=0, nudge theta, average branch states, or label a segmented solve as the original single-step BE residual. Same-state2e-15cm, inventory2e-14cm,20000actual work,64root/256interval bounds and20second model routes remain.",
+  "next": "Implement the explicit no-active-epoch/physical-wet-history schema and its validators/codec with both active-only regression and true saturated/released state controls, then integrate the corresponding signed source/event operations and independent phase balances. Keep full temporal/source/grid/topology/application gates open.",
+  "implemented_phase_support": false,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}
