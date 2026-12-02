@@ -14,7 +14,7 @@ R=Path(__file__).resolve().parents[2]
 PREFIX='integration/f-ci/nomacro-complete01/'
 SELF='tests/nomacro_drainage/ria12_detailed_weather42_verify.py'
 PARENT='be576dd85e48e7d61366231c1bc5743c7238d0d7'
-SEALED='7f371141a4167626cdea37a0b030b382cea8c8ad'
+SEALED='07aa7d63a3a95a7c898f9c8cbbfd814c23608e7e'
 SHA=lambda b:hashlib.sha256(b).hexdigest()
 git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
 def data_source():return GitArchiveSource(R,git('rev-parse','HEAD').decode().strip())
