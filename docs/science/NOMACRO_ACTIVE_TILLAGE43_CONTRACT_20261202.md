@@ -167,3 +167,14 @@ constructor positives and self-consistent forged ZIP/hash controls qualify this
 ordering with zero model processes. The original discovery, original first
 bootstrap failure and first cold-stock failure remain distinct retained roles.
 The current registered admission and actual canonical receipt are still pending.
+
+
+The legacy-source bridge reader records original compiled raw source hashes,
+actual producer Git-blob hashes, actual current Git-blob hashes and observed
+working-file hashes separately. Windows CRLF bytes remain their original
+compiled-source identity. Actual producer/current indexed source objects must
+be equal, and the saved raw hash must equal the corresponding literal LF or
+CRLF source bytes. Current materialized text is also checked; the registered
+source owner independently validates its actual Git attributes and EOL metadata.
+Raw scientific archives, native streams, BUILD fields and original identities
+are never normalized or rewritten by this source-text check.
