@@ -1,0 +1,176 @@
+{
+  "status": "SELECTED_ACTUAL_ACTIVE_NATIVE_FOLLOWUP_ROLLBACK_COLD_RESTART_AND_OWN_CYCLE_QUALIFIED",
+  "source_checkpoint": "13e26677c708d11895b1bbf74caf57db66e7210e",
+  "O0_O2_native_provider_and_all_checkpoint_bytes_exact": true,
+  "native_format": "S3A00002",
+  "source_native_sha256": "40f8ead926f293ff09e63d26014ca858037089fff268d57622f66987c7d32cce",
+  "cold_followup_native_sha256": "d63a590dcafc71024c04d29e3de0333812e950eb205282b39eb6e7c52786483a",
+  "accepted_proposal_work": [
+    12451,
+    12417
+  ],
+  "work_cap": 20000,
+  "route_cap_seconds": 20,
+  "max_route_seconds": 4.48073840001598,
+  "immutable_previous_physical_history": true,
+  "original_activation_preserved": true,
+  "history_contract": "The exact first-active/physical-saturated/closed-source parent is retained. The next actual material frame binds theta, physical birth support and current common nonlinear reference. Original activation stays unchanged. Published active endpoint is reconstructed bit-for-bit from completed8source increments and nonlinear current8partial source; actual birth references reconstruct from the same raw16source recipe. No affine clock or reset is installed.",
+  "true_active_continuation_refusal": {
+    "reason": "Reference-history material work limit",
+    "work": 2001,
+    "rate_queries": 41,
+    "age_queries": 1396,
+    "active_progress": {
+      "existing_reference": 2.1156702047286853e-11,
+      "clock_derivative_bound": 3.388242273266048e-08,
+      "endpoint_deficit": 1.0327942969273048e-07,
+      "fraction": 0.006569046176613691
+    }
+  },
+  "rollback_native_exact": true,
+  "direct_smaller_retry_exact": true,
+  "actual_fresh_process_cold_water_followup_exact": true,
+  "negative_native_controls": [
+    "missing_activation",
+    "reset_activation",
+    "zero_active_counter",
+    "changed_source_counter",
+    "reset_source_birth_reference",
+    "changed_source_birth",
+    "changed_geometry",
+    "missing_previous_physical_history",
+    "revived_closed_reference",
+    "changed_closed_history",
+    "changed_boundary_ledger",
+    "changed_phase",
+    "missing_phase",
+    "foreign_first_active_codec",
+    "damaged_checksum"
+  ],
+  "single_use_atomic_proposals_qualified": true,
+  "own_short_trajectory": [
+    {
+      "phase": "fill",
+      "time": 0.5376021305543087,
+      "work": 19823,
+      "head": 0.10269205467027549,
+      "closed_reference": 0.0017479338240538043
+    },
+    {
+      "phase": "saturated",
+      "time": 0.5380904118043087,
+      "work": 326,
+      "head": 0.10206377324907635,
+      "exchange": -1.9415212933144486e-07,
+      "closed_reference": 0.0017479338240538043
+    },
+    {
+      "phase": "saturated",
+      "time": 0.5385786930543087,
+      "work": 328,
+      "head": 0.10145291765126117,
+      "exchange": -1.9445463160540125e-07,
+      "closed_reference": 0.0017479338240538043
+    },
+    {
+      "phase": "new_activation",
+      "time": 0.5390669743043087,
+      "work": 10326,
+      "head": -0.0668944500720648,
+      "active_reference": 2.0789820796828047e-11,
+      "activation_time": 0.5385786930543087
+    },
+    {
+      "phase": "same_activation_continuation",
+      "time": 0.5395552555543087,
+      "work": 12455,
+      "head": -0.0657597073202353,
+      "active_reference": 8.770999496085895e-11,
+      "activation_time": 0.5385786930543087
+    }
+  ],
+  "own_trajectory_initial_native_sha256": "7cf3b940fc4deb6699e99f444bc694cc3b4a18b3156135bf0fb4c8083af90f86",
+  "own_cycle_closed_history_unchanged": true,
+  "own_cycle_positive_duration_saturated_steps": 2,
+  "own_cycle_active_cold_water_followup_exact": true,
+  "own_cycle_full_native_memory": {
+    "samples": [
+      {
+        "f": 0.0,
+        "reference": 2.0789820796828047e-11
+      },
+      {
+        "f": 1e-06,
+        "reference": 2.0789868381455475e-11
+      },
+      {
+        "f": 0.01,
+        "reference": 2.1267983641555415e-11
+      },
+      {
+        "f": 0.25,
+        "reference": 3.417259982157921e-11
+      },
+      {
+        "f": 0.5,
+        "reference": 5.0036412785323644e-11
+      },
+      {
+        "f": 0.75,
+        "reference": 6.79651246617225e-11
+      },
+      {
+        "f": 1.0,
+        "reference": 8.770999496085895e-11
+      }
+    ],
+    "work": 298,
+    "activation": 0.5385786930543087,
+    "closed_reference": 0.0017479338240538043,
+    "physical_previous_sha256": "76a3c1ee740385981004ab16f8ca6ac1017038b84a264091f59eff4c74e5e07e",
+    "previous_saturated_physical_birth_frames": 2,
+    "nonlinear_midpoint_difference": -4.213495093519856e-12
+  },
+  "independent_own_cycle_controls": [
+    {
+      "phase": "release",
+      "native_quadrature_exchange_change_cm": "7.5944161036E-31",
+      "independent_water_clock_differences": {
+        "matrix": "3.4754988492416972173831592926025390625E-17",
+        "macro": "-3.74031572557670788684254916495704650878906250E-17",
+        "source_counter": "-1.10631144951460476603918066757023552781902253627777099609375E-27",
+        "exchange_ledger": "-2.350173843253419351177903645992279052734375E-20"
+      },
+      "native_work": 10122,
+      "executable_sha256": "3fcd21fed6ee3614deb1178d6d1a7567f3a973b0869ad0bc1d32811627f33cca"
+    },
+    {
+      "phase": "continuation",
+      "native_quadrature_exchange_change_cm": "1.46123714122E-30",
+      "independent_water_clock_differences": {
+        "matrix": "-6.3589030519064812737618506591796875E-18",
+        "macro": "-2.0413677691543732131515662428188323974609375E-18",
+        "source_counter": "6.681522846249576117274756766992140910588204860687255859375E-28",
+        "exchange_ledger": "-4.03004020177953001427431348514556884765625E-20"
+      },
+      "native_work": 17902,
+      "executable_sha256": "0c65b2d44cbce460461c9db764bd590171d77acc04ab265fa087075957808441"
+    }
+  ],
+  "max_independent_own_cycle_work": 17902,
+  "independent_scope": "Both actual unsaturated steps after the two positive-duration saturated steps are independently recomputed by standalone real128 Fortran O0/O2 from raw native physical/source inputs, with quadrature refinement. Complete source counter, exchange ledger and separate water inventories pass. The continuation reference directly visits original16sources for every nonzero clock query. Earlier exact initial fill and saturated operator controls remain linked by preserved source/clock/physical history.",
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "limitations": [
+    "Selected1cmprocess using original layer1 hydraulic/Parlange parameters and an explicit process-control boundary jump. This is not original field geometry or forcing.",
+    "One active water continuation after the first activation. General arbitrary-length active histories, repeated saturation cycles, overflow/perched/attached topology and the full option/geometry surface remain open.",
+    "Root/contact frozen-real bounds and independent numerical references are separate from IEEE/libm/all-quadrature proof and full source/time/spatial convergence.",
+    "Prototype state/codec/transaction code remains Python with isolated native providers and reference programmes; full native Fortran host architecture/canonical integration remains.",
+    "No original day66, full481, final full coldstart or independent full application qualified."
+  ],
+  "next": "Establish physical timestep and source/spatial convergence for the integrated original-law trajectory. Extend the active history owner with bounded reusable source preparation and complete contact guards where needed, without resetting activation or increasing work/route caps. Then complete general geometry/options, native host architecture/canonical reconciliation and the original full applications."
+}
