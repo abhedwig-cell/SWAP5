@@ -8,6 +8,8 @@ from pathlib import Path
 import hashlib
 POLICY='original-gardner-finite-trial-and-merit-bracket-v1'
 MODULE='hybrid_gardner_finite_backtracking'
+NATIVE='hybrid_gardner_finite_native'
+NATIVE_TAG=b'S5GFB041'
 
 
 def source():
@@ -100,5 +102,99 @@ end module
 """
 
 
-def metadata():
-    return dict(policy=POLICY,numerical_owner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),generated_component_sha256=hashlib.sha256(source().encode('cp1252')).hexdigest(),physical_equations_changed=False,original_thresholds_relaxed=False,retained_state=False,whole_host_qualified=False)
+def native_source():
+    return """module hybrid_gardner_finite_native
+  implicit none
+  private
+  public::gardner_numerical_checkpoint
+contains
+  subroutine gardner_numerical_checkpoint(unit,restoring)
+    integer,intent(in)::unit
+    logical,intent(in)::restoring
+    character(len=8),parameter::identity='S5GFB041'
+    character(len=8)::observed
+    integer::ios
+    if(restoring)then
+      read(unit,iostat=ios)observed
+      if(ios/=0)error stop 'Missing Gardner finite trial numerical identity'
+      if(observed/=identity)error stop 'Foreign Gardner finite trial numerical identity'
+    else
+      write(unit)identity
+    endif
+  end subroutine
+end module
+"""
+
+
+def validate_native(raw,project):
+    if require_project(project) is None:return
+    if not raw.endswith(NATIVE_TAG):raise ValueError('Foreign or incomplete Gardner finite trial native identity')
+
+
+def describe(directory,original_output,time_step_policy,nodes):
+    if original_output is not True or time_step_policy!='original-adaptive-day-seed-v1' or nodes!=34:return None
+    import re
+    from experimental_project import switches
+    from implicit_hydraulic_state import _models_from_grid
+    text=(Path(directory)/'swap.swp').read_text(encoding='cp1252');selected=switches(text)
+    fixed=dict(SWMACRO=0,SWSOPHY=0,SWHYST=0,SWKIMPL=0,SWKMEAN=1,SWBOTB=9,SWDRA=0,SWBR=0,SWFROST=0,SWSNOW=1,SWHEA=1,SWCALT=2,SWMETDETAIL=0)
+    if any(selected.get(k)!=v for k,v in fixed.items()) or selected.get('SWSOLU') not in (0,1):return None
+    active='\n'.join(line.split('!',1)[0] for line in text.splitlines() if not line.lstrip().startswith('*'))
+    rows=re.findall(r'(?mi)^[ \t]*IHWCKMODEL[ \t]*=[ \t]*([^\r\n]*)',active)
+    if len(rows)!=1 or re.fullmatch(r'[+-]?[0-9]+(?:[ \t]+[+-]?[0-9]+)*[ \t]*',rows[0]) is None:return None
+    models=_models_from_grid(active,list(map(int,rows[0].split())))
+    if models not in ([2,2],[2,1]):return None
+    return dict(models=models,solute=selected['SWSOLU'],nodes=nodes,original_selectors=fixed)
+
+
+def require_project(project):
+    if project.water_polish_policy!=POLICY:return None
+    item=describe(project.input_directory,project.original_output,project.time_step_policy,project.nodes)
+    if project.macro or project.age or item is None:
+        raise ValueError('Gardner finite trial requires bounded original explicit model2 Snow paired9 water/CDE')
+    return item
+
+
+def apply_build(output,donor_build,project,patched):
+    if require_project(project) is None:return patched
+    output=Path(output);(output/(MODULE+'.f90')).write_text(source(),encoding='cp1252')
+    (output/(NATIVE+'.f90')).write_text(native_source(),encoding='cp1252')
+    path=output/'headcalc.f90';text=path.read_text(encoding='cp1252')
+    anchor='   implicit none';assert anchor in text
+    text=text.replace(anchor,'   use '+MODULE+',only:finite_newton_trial,merit_bracket_next\n   use MOD_grid,only:layer\n   use MOD_MvG,only:iHWCKmodel\n'+anchor,1)
+    anchor='!  local\n';assert text.count(anchor)==1
+    text=text.replace(anchor,anchor+'   real(8)::gardner_lower,gardner_upper,gardner_mass_origin\n   integer::gardner_halvings\n   logical::gardner_trial_valid\n')
+    anchor='      factor = 1.0d0';assert text.count(anchor)==1
+    text=text.replace(anchor,anchor+'\n      gardner_lower=0d0;gardner_upper=1d0\n      gardner_mass_origin=sum(F(1:NN))')
+    anchor='            factmax1 = min(1.0d0, 1.0d0 / factmax)';assert text.count(anchor)==1
+    text=text.replace(anchor,'            factmax1 = min(factor, 1.0d0, 1.0d0 / factmax)')
+    anchor='!        update theta';assert text.count(anchor)==1
+    extra="""         if(fldtmin.and.numbit>MaxIt)factor=min(factor,factmax1)
+         call finite_newton_trial(hold(1:NN),difh(1:NN),layer(1:NN),iHWCKmodel,cofgen(:,1:NN), &
+              factor,h(1:NN),gardner_upper,gardner_trial_valid,gardner_halvings)
+         if(.not.gardner_trial_valid)error stop 'Unrepresentable original Gardner Newton direction'
+         if(gardner_halvings>0)write(*,'(a,2i8,3es25.17e3)') &
+              'GARDNER_FINITE_DOMAIN_REFUSAL41',numbit,gardner_halvings,t1900,dt,factor
+
+"""
+    text=text.replace(anchor,extra+anchor)
+    anchor='         factor = factor / 3.0d0';assert text.count(anchor)==1
+    text=text.replace(anchor,'         call merit_bracket_next(gardner_mass_origin,sum1,sump,gardner_lower,gardner_upper,factor)')
+    path.write_text(text,encoding='cp1252')
+    import re
+    path=output/'macropore.f90';text=path.read_text(encoding='cp1252')
+    begin='    subroutine hybrid_macro_checkpoint(';end='    end subroutine hybrid_macro_checkpoint'
+    assert text.count(begin)==text.count(end)==1
+    lo=text.index(begin);hi=text.index(end,lo)+len(end);body=text[lo:hi]
+    imports=re.findall(r'(?m)^      use MOD_grid, only: numnod(?:,dz)?$',body);assert len(imports)==1
+    body=body.replace(imports[0],imports[0]+'\n      use '+NATIVE+',only:gardner_numerical_checkpoint')
+    for flag,anchor in [('.true.','        read(unit,iostat=ios) trailing'),('.false.','      end if\n      close(unit)')]:
+        assert body.count(anchor)==1
+        body=body.replace(anchor,'        call gardner_numerical_checkpoint(unit,'+flag+')\n'+anchor)
+    text=text[:lo]+body+text[hi:];path.write_text(text,encoding='cp1252')
+    return [MODULE,NATIVE,*patched]
+
+
+def metadata(project=None):
+    domain=None if project is None else require_project(project)
+    return dict(policy=POLICY,numerical_owner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),generated_component_sha256=hashlib.sha256(source().encode('cp1252')).hexdigest(),generated_native_identity_sha256=hashlib.sha256(native_source().encode('cp1252')).hexdigest(),native_identity=NATIVE_TAG.decode(),domain=domain,physical_equations_changed=False,original_thresholds_relaxed=False,retained_state=False,whole_host_qualified=False,original_Jacobian_direction_preserved=True,original_MaxBackTr_full_merit_evaluations_preserved=True,finite_domain_prechecks_do_not_evaluate_original_physics=True,late_DTMIN_original_cap_composed_with_actual_backtracking_factor=True,finite_trial_refusal_marker='GARDNER_FINITE_DOMAIN_REFUSAL41')

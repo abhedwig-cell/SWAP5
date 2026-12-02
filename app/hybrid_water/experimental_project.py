@@ -411,9 +411,9 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
         raise ValueError('Chemical substep policy requires active SWSOLU1')
     if age_irrigation_source:report={**report,'age_irrigation_source_policy':'original-fixed-current-irrigation-age-days-v1'}
     if age_direct_soil_source:report={**report,'age_direct_soil_source_policy':'original-fixed-direct-soil-age-transport-then-input-v1'}
-    from daily_host import ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2
+    from daily_host import ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, GARDNER_FINITE_BACKTRACK
     polish = ALWAYS_WATER_POLISH if water_polish_policy is None else water_polish_policy
-    if polish not in (ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2):
+    if polish not in (ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, GARDNER_FINITE_BACKTRACK):
         raise ValueError('Unknown experimental water polishing policy')
     if polish == RIA12_WATER_POLISH:
         from ria12_water_polish import selection as polish_selection
@@ -426,6 +426,11 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
         if thermal_aquifer_selection(directory,original_output,policy,report['nodes']) is None:
             raise ValueError('Committed aquifer receipt requires bounded original thermal RIA12 aquifer')
         report={**report,'thermal_aquifer_terminal_water_policy':polish}
+    if polish==GARDNER_FINITE_BACKTRACK:
+        from gardner_finite_backtracking import describe as gardner_description
+        if gardner_description(directory,original_output,policy,report['nodes']) is None:
+            raise ValueError('Gardner finite trial requires bounded original explicit Snow paired9 domain')
+        report={**report,'gardner_finite_trial_policy':polish}
     if root_mass_reference is not None:
         from root_mass_reference import POLICY,validate_domain
         if root_mass_reference!=POLICY:raise ValueError('Unknown corrected root mass reference')

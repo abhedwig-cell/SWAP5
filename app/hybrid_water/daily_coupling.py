@@ -454,6 +454,15 @@ def validate_bundle(bundle, reference, project):
         for component in (stock_reference,committed_reference,stock_day):
             if (bundle/(component.MODULE+'.f90')).read_text(encoding='cp1252') != component.source():
                 raise ValueError('Foreign generated aquifer stock/committed receipt module')
+    from gardner_finite_backtracking import POLICY as GARDNER_POLICY,metadata as gardner_metadata,source as gardner_source,MODULE as GARDNER_MODULE
+    if project.water_polish_policy==GARDNER_POLICY:
+        if identity.get('gardner_finite_backtracking')!=gardner_metadata(project):
+            raise ValueError('Foreign Gardner finite trial numerical policy source; rebuild without rebinding')
+        if (bundle/(GARDNER_MODULE+'.f90')).read_text(encoding='cp1252')!=gardner_source():
+            raise ValueError('Foreign generated Gardner finite trial numerical component')
+        from gardner_finite_backtracking import NATIVE as GARDNER_NATIVE,native_source as gardner_native_source
+        if (bundle/(GARDNER_NATIVE+'.f90')).read_text(encoding='cp1252')!=gardner_native_source():
+            raise ValueError('Foreign generated Gardner numerical native identity')
     from ria12_water_polish import POLICY as RIA12_WATER_POLISH
     if project.water_polish_policy == RIA12_WATER_POLISH:
         if identity.get('ria12_water_polish_source') != h.sha(h.APP/'ria12_water_polish.py'):
@@ -780,6 +789,8 @@ class CoupledDailyColumn:
             checked = h.verify_checkpoint(candidate, self._day+1, host.binding, ready)
             from implicit_hydraulic_state import validate_candidate as validate_implicit_hydraulic_candidate
             validate_implicit_hydraulic_candidate((ready/'macro.bin').read_bytes(),self.project)
+            from gardner_finite_backtracking import validate_native as validate_gardner_native
+            validate_gardner_native((ready/'macro.bin').read_bytes(),self.project)
             if (self.meta['identity'].get('frost_drainage_composition') or {}).get('analytical_frost_models'):
                 from frost_analytical_composition import validate_candidate as validate_analytical_frost
                 validate_analytical_frost((ready/'macro.bin').read_bytes(),self.project)
@@ -848,6 +859,8 @@ class CoupledDailyColumn:
         # Verify the bytes actually being published, not only the retained ZIP.
         from implicit_hydraulic_state import validate_candidate as validate_implicit_hydraulic_candidate
         validate_implicit_hydraulic_candidate((ready/'macro.bin').read_bytes(),self.project)
+        from gardner_finite_backtracking import validate_native as validate_gardner_native
+        validate_gardner_native((ready/'macro.bin').read_bytes(),self.project)
         if (self.meta['identity'].get('frost_drainage_composition') or {}).get('analytical_frost_models'):
             from frost_analytical_composition import validate_candidate as validate_analytical_frost
             validate_analytical_frost((ready/'macro.bin').read_bytes(),self.project)
