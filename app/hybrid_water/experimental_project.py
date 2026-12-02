@@ -147,7 +147,7 @@ def inspect(directory, *, original_output=None):
         from prescribed_snow_boundary import selection as snow_paired_selection
         paired_boundary=snow_paired_selection(directory,original_output)
     # SWENDTYPE selects original END formatting, never physical state.
-    if original_output is True and ria12 is not None and ria12.get('kind')=='cde_aquifer':
+    if original_output is not False and ria12 is not None and ria12.get('kind')=='cde_aquifer':
         allowed['SWENDTYPE']={1,2}
     if paired_boundary is not None:allowed['SWBOTB'].add(9)
     if extended is not None:allowed['SWDRA']={2}
