@@ -68,3 +68,20 @@ probe calls the real original Adapt_WC_H after authentic initialization and a
 declared synthetic density increment25kg/m3. It compares old/corrected saturated
 zero-capacity paths and an exact unchanged unsaturated path at O0/O2, with no
 dynamic SWAP task or model day. These tests are expected below120 seconds each.
+
+The real original-module probe passes O0 and O2 at actual source
+cd367246b1ec9156849164a67a24786878b17a6c: previous38 loses exactly the
+independently derived0.12052166666666586cm in its zero-capacity control;
+reference48 retains that water in pond. The unsaturated original/corrected
+physical observations are byte-exact. No dynamic model task/day ran.
+
+Reference48 is now explicitly selectable alongside38, never silently replacing
+it. Its outer native codec is S5TLP048, coupled payload S5TSJ048 and original
+private namespaces SW5TSI48/SW5TSP48. Reference38 retains all prior namespaces
+and hash. The current48 runtime and independent observer are distinct files;
+old frozen47 owner and historical runtime/science sources remain preserved.
+Fresh48 host qualification is pending and must own a genuinely new build and
+checkpoint origin. The first old allocation attempt used a mistyped local
+lifecycle ID; both component invocations stopped before compilation. Its exact
+records remain; the controller closed only that own empty mistaken lifecycle
+and resumed the actual chat ID before the successful component tests.

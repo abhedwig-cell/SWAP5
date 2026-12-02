@@ -456,8 +456,8 @@ def validate(project):
 
 
 def auxiliary_magic(project):
-    from active_tillage43 import enabled as tillage_enabled,MAGIC as TILLAGE_MAGIC
-    if tillage_enabled(project):return TILLAGE_MAGIC
+    from active_tillage43 import enabled as tillage_enabled,magic_for as tillage_magic
+    if tillage_enabled(project):return tillage_magic(project)
     from root_mass_reference import enabled as root_reference_enabled,MAGIC as ROOT_REFERENCE_MAGIC
     if root_reference_enabled(project):return ROOT_REFERENCE_MAGIC
     from frost_calendar_output import selection as frost_calendar_selection,codec as frost_calendar_codec

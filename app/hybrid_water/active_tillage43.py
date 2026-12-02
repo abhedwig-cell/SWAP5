@@ -3,13 +3,22 @@ from pathlib import Path
 from datetime import date
 import hashlib,json,math,re,struct
 import original_tillage_texture_reference as physical
+import original_tillage_saturated_reference48 as saturated
 
 POLICY='tillage-density-hydraulic-reference38-v1'
+SATURATED_POLICY=saturated.POLICY
+POLICIES=(POLICY,SATURATED_POLICY)
 MODULE='hybrid_tillage_process_state'
 MAGIC=b'S5TLP043'
 ENVELOPE=b'S5TC4301'
 MAX_BYTES=67108864
 SHA=lambda b:hashlib.sha256(b).hexdigest()
+
+def reference_for(project):
+    return saturated if project.tillage_reference==SATURATED_POLICY else physical
+
+def magic_for(project):
+    return b'S5TLP048' if project.tillage_reference==SATURATED_POLICY else MAGIC
 
 def table(text,first):
     lines=text.splitlines()
@@ -85,7 +94,7 @@ def describe(directory,selectors=None,original_output=True):
                 original_source_sha256=physical.ORIGINAL_SHA,native_codec=MAGIC.decode(),forcing_memory='MOD_meteo.nraidt')
 
 def enabled(project):
-    return getattr(project,'tillage_reference','')==POLICY and describe(project.input_directory,original_output=project.original_output) is not None
+    return getattr(project,'tillage_reference','') in POLICIES and describe(project.input_directory,original_output=project.original_output) is not None
 
 def require_project(project):
     if not getattr(project,'input_directory',''):
@@ -96,14 +105,14 @@ def require_project(project):
     if value is None:
         if policy:raise ValueError('Tillage reference requires active SWTILL1')
         return None
-    if policy!=POLICY:raise ValueError('Active tillage requires explicit '+POLICY)
+    if policy not in POLICIES:raise ValueError('Active tillage requires explicit physical reference')
     if project.time_step_policy!='configured-dtmax-physical-growth-v2' or project.water_polish_policy!='strict-water-always-polish-v1':
         raise ValueError('Active tillage requires explicit physical-growth-v2 and unchanged strict water polishing')
-    return value
+    return dict(value,policy=policy,physical_reference_sha256=reference_for(project).REFERENCE_SHA,native_codec=magic_for(project).decode())
 
 def binding(project):
-    return SHA(json.dumps(dict(inputs=list(project.input_inventory),policy=POLICY,
-        physical=physical.REFERENCE_SHA,time=project.time_step_policy,water=project.water_polish_policy,
+    return SHA(json.dumps(dict(inputs=list(project.input_inventory),policy=project.tillage_reference,
+        physical=reference_for(project).REFERENCE_SHA,time=project.time_step_policy,water=project.water_polish_policy,
         start=project.start_date,end=project.end_date,nodes=project.nodes),sort_keys=True,separators=(',',':')).encode())
 
 def metadata(project):
@@ -123,17 +132,18 @@ def crc64(raw):
     return crc
 
 def envelope(raw,project):
-    if raw[:8]!=MAGIC or len(raw)<200:raise ValueError('Foreign active tillage native codec')
+    if raw[:8]!=magic_for(project) or len(raw)<200:raise ValueError('Foreign active tillage native codec')
     total,=struct.unpack_from('<q',raw,len(raw)-8)
     if not 328<=total<=MAX_BYTES+192 or total>len(raw)-8:raise ValueError('Invalid tillage native envelope length')
     part=raw[-total:]
-    if part[:8]!=ENVELOPE or part[8:72]!=physical.REFERENCE_SHA.encode() or part[72:136]!=binding(project).encode():raise ValueError('Foreign tillage source/input/policy binding')
+    if part[:8]!=ENVELOPE or part[8:72]!=reference_for(project).REFERENCE_SHA.encode() or part[72:136]!=binding(project).encode():raise ValueError('Foreign tillage source/input/policy binding')
     clock,rain,length=struct.unpack_from('<ddq',part,136)
     if length+192!=total or not 136<=length<=MAX_BYTES or not math.isfinite(clock) or not math.isfinite(rain) or rain<0:raise ValueError('Invalid tillage clock/forcing/payload')
     copy_clock,copy_rain,crc,end=struct.unpack_from('<ddQq',part,total-32)
     if (clock,rain,total)!=(copy_clock,copy_rain,end) or crc64(part[:-16])!=crc:raise ValueError('Changed tillage native envelope checksum/witness')
     payload=part[160:-32]
-    if payload[:8]!=b'S5TXJ001' or payload[8:136]!=part[8:136]:raise ValueError('Foreign coupled tillage native payload')
+    coupled_magic=b'S5TSJ048' if project.tillage_reference==SATURATED_POLICY else b'S5TXJ001'
+    if payload[:8]!=coupled_magic or payload[8:136]!=part[8:136]:raise ValueError('Foreign coupled tillage native payload')
     schema,phase,layers,nodes,coefficients=struct.unpack_from('<5i',payload,136)
     if schema!=1 or phase not in (1,2) or not 1<=layers<=1000 or nodes!=project.nodes or not 12<=coefficients<=10000:raise ValueError('Foreign tillage dimensions/phase')
     at=164+4*nodes+4*layers+24*nodes
@@ -203,6 +213,7 @@ end if
 
 def source(project):
     digest=binding(project)
+    selected_reference=reference_for(project)
     management_types=table((Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252'),'ITYPE_TILLAGE')
     reader_checks=immutable_reader_checks() if len(management_types)==1 else multi_type_reader_checks()
     return f'''module {MODULE}
@@ -213,7 +224,7 @@ use MOD_tillage,only:hybrid_tillage_coupled_state,hybrid_tillage_capture_coupled
 implicit none
 private
 public::tillage_checkpoint,tillage_apply,tillage_witness
-character(len=64),parameter::binding='{digest}',reference='{physical.REFERENCE_SHA}'
+character(len=64),parameter::binding='{digest}',reference='{selected_reference.REFERENCE_SHA}'
 type(hybrid_tillage_coupled_state),save::pending_state
 logical,save::pending=.false.
 real(8),save::pending_clock=0d0,pending_rain=0d0
@@ -316,13 +327,13 @@ def apply_build(output,donor_build,project,patched):
     if not enabled(project):return patched
     require_project(project)
     original=(donor_build/'swap-selected/tillage.f90').read_bytes()
-    (output/'tillage.f90').write_bytes(physical.source(original))
+    (output/'tillage.f90').write_bytes(reference_for(project).source(original))
     (output/(MODULE+'.f90')).write_text(source(project),encoding='cp1252')
     path=output/'macropore.f90';text=path.read_text(encoding='cp1252')
     start=text.index('    subroutine hybrid_macro_checkpoint(');end=text.index('    end subroutine hybrid_macro_checkpoint',start);body=text[start:end]
     magics=re.findall(r"'(S5[A-Z0-9]{6})'",body)
     if len(magics)!=2 or len(set(magics))!=1:raise ValueError('Changed baseline tillage native anchor')
-    body=body.replace("'"+magics[0]+"'","'"+MAGIC.decode()+"'")
+    body=body.replace("'"+magics[0]+"'","'"+magic_for(project).decode()+"'")
     old='      use MOD_grid, only: numnod';assert body.count(old)==1
     body=body.replace(old,'      use '+MODULE+',only:tillage_checkpoint\n'+old,1)
     old='        read(unit,iostat=ios) trailing';assert body.count(old)==1
