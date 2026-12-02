@@ -1,7 +1,7 @@
 """Check genuine original V1 terminal proposals against unchanged final receipts."""
 from pathlib import Path
 from decimal import Decimal,localcontext
-import argparse,hashlib,json,os,struct,subprocess,sys
+import argparse,hashlib,json,os,struct,subprocess,sys,math
 R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R/'app/hybrid_water'))
 import aquifer_committed_water_reference as reference
 SHA=lambda b:hashlib.sha256(b).hexdigest()
@@ -36,7 +36,7 @@ with localcontext() as c:
  c.prec=100
  for i,(line,t) in enumerate(zip(lines,terms)):
   index,ind,ker=line.split();ind,ker=float(ind),float(ker);assert int(index)==i+1
-  exact=float(sum(map(Decimal.from_float,t),Decimal(0)));kernel=sum(-v for v in t[22:28])-sum(t[16:22])-(sum(t[:7])+sum(t[7:16]))
+  exact=float(sum(map(Decimal.from_float,t),Decimal(0)));kernel=math.fsum(-v for v in t[22:28])-math.fsum(t[16:22])-(math.fsum(t[:7])-math.fsum(-v for v in t[7:16]))
   assert struct.pack('<d',ind)==struct.pack('<d',exact) and struct.pack('<d',ker)==struct.pack('<d',kernel),(i,ind,exact,ker,kernel)
 assert ind==last['independent_residual_cm'] and ker==last['kernel_residual_cm'] and max(abs(ind),abs(ker))>1e-10
 q=dict(status='ALL_GENUINE_TERMINAL_PROPOSALS_ORIGINAL_FINAL_RECEIPTS_EXACT_AND_FAILED1057_REFUSED_PASS',actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip(),original_binary_source=q0['actual_binary_producer'],original_producer_stdout_sha256=SHA(raw),actual_fixture_sha256=SHA(fixture),reference_source_sha256=SHA(module.encode()),contexts=len(terms),optimization=a.optimization,commands=commands,actual_failed_day1057_independent=ind,actual_failed_day1057_kernel=ker,unchanged_final_bound=1e-10,failed_day1057_refused=True,original_failed_context_relabelled=False,model_executions=0)
