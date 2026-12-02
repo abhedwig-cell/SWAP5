@@ -37,20 +37,23 @@ def text_domain(text,original_output=True):
 
 def enabled(project):
     if not project.input_directory or project.macro:return False
+    if project.time_step_policy not in ('original-adaptive-day-seed-v1','configured-dtmax-physical-growth-v2'):return False
     return text_domain((Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252'),project.original_output) is not None
 
 
 def domain(project):
     q=text_domain((Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252'),project.original_output)
     if q is None:raise ValueError('Foreign detailed-weather RIA root domain')
-    return [42,project.nodes,q['weather'],q['rain'],0,2,1,6]
+    version=42 if project.time_step_policy=='original-adaptive-day-seed-v1' else 43
+    return [version,project.nodes,q['weather'],q['rain'],0,2,1,6]
 
 
 def metadata(project):
     if not enabled(project):
         return None
     return dict(policy=POLICY, source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-                codec='additional108byte_domain42_suffix_existing_RIA_header_unchanged', domain=domain(project), bytes=SIZE,
+                codec='additional108byte_weather_and_numerical_domain_suffix_existing_RIA_header_unchanged', domain=domain(project), bytes=SIZE,
+                actual_time_step_policy=project.time_step_policy,
                 fields=['MOD_re_global.alpwetnoddrz', 'MOD_re_global.alpdrynodrtz'],
                 ownership='Original saved root stress; immutable carry, no new physical store')
 
