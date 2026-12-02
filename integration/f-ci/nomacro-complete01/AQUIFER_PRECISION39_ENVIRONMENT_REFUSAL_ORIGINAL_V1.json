@@ -1,0 +1,40 @@
+{
+  "status": "ORIGINAL_ENVIRONMENT_REFUSAL_BEFORE_MODEL_EXECUTION_PRESERVED",
+  "archive": "AQUIFER_PRECISION39_ENVIRONMENT_REFUSAL_ORIGINAL_V1.zip",
+  "bytes": 6018,
+  "sha256": "4aeb28e807ab1fb9cd3a7f0b2a6be8e51dc8c62b5803c8f1bd8d8dc0288ae8cb",
+  "parts": [
+    {
+      "file": "AQUIFER_PRECISION39_ENVIRONMENT_REFUSAL_ORIGINAL_V1.zip",
+      "bytes": 6018,
+      "sha256": "4aeb28e807ab1fb9cd3a7f0b2a6be8e51dc8c62b5803c8f1bd8d8dc0288ae8cb"
+    }
+  ],
+  "members": {
+    "actual-observer-source.txt": {
+      "bytes": 41,
+      "sha256": "0f61027c9e5f2dc0602c5acec453a2cb0335ed94cc644fc06bd26967e5c23ac7"
+    },
+    "actual-original-controller.txt": {
+      "bytes": 41,
+      "sha256": "4dbcab0d3bb6c1c32e24b6d6384ece2885a221a06987ef5a4fbaddbb54db641f"
+    },
+    "actual-workflow.yml": {
+      "bytes": 2698,
+      "sha256": "27797acf3a5382a2326b645c4a6942c0961ec12aba3c5798ff6bd4faca27226f"
+    },
+    "observer/aquifer_precision39_diagnostic.py": {
+      "bytes": 7432,
+      "sha256": "078ea22de2411b3a5d726d7b22fa97f4146c089abf5217dce71338cffb1cf07f"
+    },
+    "observer/aquifer_precision39_terms_gdb_observer.py": {
+      "bytes": 2156,
+      "sha256": "70dc914e4a97c03e4df3483db94d43a4bf0bda6e862b9cd4e9466741ff055119"
+    }
+  },
+  "actual_source": "ccdff3b4416e58259049534fb57f4f20dfb216f9",
+  "original_run": 46804193767,
+  "original_artifact": 15566984144,
+  "original_bytes_normalized": false,
+  "model_executions": 0
+}
