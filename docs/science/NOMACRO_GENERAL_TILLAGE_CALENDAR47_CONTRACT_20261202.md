@@ -65,3 +65,14 @@ not metadata rebinding or a relaxed public origin policy. Record the one-day
 postimage cost separately from the public trial costs. Compile nine selected
 reader contexts per optimization/platform; reuse each reader for its selected
 transition controls, without reexecuting the completed full warm periods.
+
+The original Ubuntu O2 control attempt refused its copied provider at the
+current-toolchain binding gate before reader compilation. Preserve that failure
+with the original source/artifact. Both original host compiler binaries match,
+while the recorded ar binaries differ. The successful O0 control job remains
+its own qualified job in the overall failed workflow. Resume only O2 with a
+fresh source-only provider prepared under its actual current toolchain. Record
+both original/current toolchains, preserve the original provider manifest, and
+retain the new provider with the reader artifact. Keep all existing equality,
+native, receipt and public-origin guards. No completed O0 or full warm cohort
+is selected again for this infrastructure dependency correction.

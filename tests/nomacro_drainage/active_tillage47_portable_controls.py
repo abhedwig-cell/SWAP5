@@ -20,16 +20,25 @@ def build_readers(input_root,reference,optimization,root):
  return records
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--optimization',required=True)
+ p=argparse.ArgumentParser();p.add_argument('--optimization',required=True);p.add_argument('--fresh-provider',action='store_true')
  for n in ('observed','output'):p.add_argument('--'+n,type=Path,required=True)
  a=p.parse_args();a.output.mkdir();sdk=Path(os.environ['RUNNER_TEMP'])/'tillage47-original-provider'
- assert not sdk.exists();shutil.copytree(a.observed/'original-provider',sdk)
+ assert not sdk.exists()
+ provider_preparation=None
+ if a.fresh_provider:
+  sys.path.insert(0,str(R/'app/hybrid_water'));import user_prepare
+  original=json.loads((a.observed/'original-provider/PREPARED.json').read_bytes())
+  context=dict(original_provider_PREPARED_sha256=SHA((a.observed/'original-provider/PREPARED.json').read_bytes()),original_toolchain=original['toolchain'],actual_current_toolchain=user_prepare.toolchain(),original_provider_manifest_rewritten=False)
+  (a.output/'TOOLCHAIN_CONTEXT.json').write_text(json.dumps(context,indent=2)+'\n')
+  provider_preparation=user_prepare.prepare(sdk);assert provider_preparation['original_model_executions']==0
+  user_prepare.validate(sdk);shutil.copytree(sdk,a.output/'current-provider')
+ else:shutil.copytree(a.observed/'original-provider',sdk)
  # Artifact ZIP permissions are not executable; only restore the program mode.
  for name in ('day_donor','day_kernel'):
   for path in (a.observed/'builds').rglob(name):path.chmod(0o700)
  source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip()
  (a.output/'actual-source.txt').write_text(source+'\n');(a.output/'source').mkdir()
- subprocess.run(['git','archive','--format=zip','-o',str(a.output/'source/actual-control-source.zip'),'HEAD','app','src','tools','tests/nomacro_drainage','tests/nomacro_scheduled_subsurface','.github/workflows/nomacro-active-tillage47-controls.yml'],cwd=R,check=True)
+ subprocess.run(['git','archive','--format=zip','-o',str(a.output/'source/actual-control-source.zip'),'HEAD','app','src','tools','tests/nomacro_drainage','tests/nomacro_scheduled_subsurface','.github/workflows/nomacro-active-tillage47-controls.yml','.github/workflows/nomacro-active-tillage47-controls-current-provider.yml'],cwd=R,check=True)
  readers=a.output/'current-readers';build_records=build_readers(a.observed/'inputs',sdk,a.optimization,readers)
  subprocess.run([sys.executable,'-B',str(R/'tests/nomacro_drainage/active_tillage47_portable_deep_reader.py'),'--optimization',a.optimization,'--batch',str(a.observed/'observations/BATCH.json'),'--reference-work',str(sdk),'--reader-build-root',str(readers),'--output',str(a.output/'deep')],cwd=R,check=True)
  batch=json.loads((a.observed/'observations/BATCH.json').read_bytes());records=[]
@@ -42,6 +51,6 @@ def main():
   assert SHA((build/'BUILD.json').read_bytes())==before
   records.append(dict(case=case,origin_day=day,public=trial,preflight=refused))
   print('GENUINE_PORTABLE_MULTITYPE_PUBLIC_TRANSITION_AND_PREFLIGHT_PASS',case,day,flush=True)
- (a.output/'RESULT.json').write_text(json.dumps(dict(contexts=records,actual_observer=source,current_reader_builds=build_records,build_driver_executions=len(build_records),full_qualified_periods_reexecuted=0,original_source_BUILD_or_native_rebound=False),indent=2)+'\n')
+ (a.output/'RESULT.json').write_text(json.dumps(dict(contexts=records,actual_observer=source,current_reader_builds=build_records,build_driver_executions=len(build_records),fresh_source_only_provider_preparations=int(a.fresh_provider),actual_current_provider_preparation=provider_preparation,full_qualified_periods_reexecuted=0,original_source_BUILD_or_native_rebound=False),indent=2)+'\n')
 
 if __name__=='__main__':main()
