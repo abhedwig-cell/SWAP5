@@ -1,0 +1,8 @@
+{
+  "status": "PROVISIONAL_UNDERCOUNTED_CACHE_RUNS_NOT_ADMITTED",
+  "earlier_reported_source32_work": 4257,
+  "reason": "The provisional counter charged source visits but omitted the individual expansion coefficients and aggregated basis coefficients. Its eager constructor also generated all64degrees even when only4were needed. These provisional figures are superseded, not qualification evidence.",
+  "corrected_algorithm": "Adaptive generation stops at the first adequate degree. Every source visit, every generated individual coefficient including the next tail coefficient, every aggregated coefficient, and every evaluated polynomial term is now charged. No cap or acceptance tolerance changed.",
+  "current_source32_total_work": 7022,
+  "provenance_limit": "This is the compact counter-correction record; it does not claim that overwritten exploratory executable/source bytes were preserved. All accepted final source, executable, raw query and report bytes are preserved in the final archive."
+}

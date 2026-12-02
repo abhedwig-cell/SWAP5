@@ -29,6 +29,7 @@ def build(opt):
     sources=[REPO/'src/runtime/mod_macropore_continuation_state.f90',
         REPO/'src/process/macropore/mod_macropore_material_reference.f90',
         REPO/'src/process/macropore/mod_macropore_history_reference.f90',COMPONENT,HERE/'science03_growing_exchange_probe.f90']
+    sources.insert(3,REPO/'src/process/macropore/mod_macropore_material_age_cache.f90')
     exe=folder/'native.exe';flags=['-'+opt,'-std=f2008','-ffree-line-length-none','-I'+str(folder),'-J'+str(folder)]
     if opt=='O0':flags+=['-fcheck=all','-ffpe-trap=invalid,zero,overflow','-g']
     r=command([COMPILER,*flags,*sources,'-o',exe],folder)

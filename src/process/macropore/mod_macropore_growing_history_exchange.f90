@@ -4,6 +4,7 @@ module mod_macropore_growing_history_exchange
   use mod_macropore_continuation_state,only:macropore_continuation_state_t
   use mod_macropore_history_reference,only:macropore_history_reference_config_t, &
     macropore_history_reference_result_t,evaluate_history_reference
+  use mod_macropore_material_age_cache,only:material_age_cache_t,material_age_cache_value_t,evaluate_material_age_cache
   implicit none
   private
   type,public::macropore_growing_exchange_result_t
@@ -11,11 +12,12 @@ module mod_macropore_growing_history_exchange
     integer::status=0,work_used=0,birth_queries=0,cut_iterations=0
     real(real64)::reference=0,rate_cm_per_day=0,darcy_rate_cm_per_day=0,young_excess_cm_per_day=0
     real(real64)::clock_derivative_upper=0,old_darcy_margin=0,cut_derivative_margin=0,cut_root_age=0
+    real(real64)::rate_cache_error_cm_per_day=0
   end type
   public::evaluate_growing_history_exchange
 contains
   subroutine evaluate_growing_history_exchange(candidate,config,node,domain,matrix_head_cm,macro_head_bottom_cm, &
-      conductivity_cm_per_day,shape_factor,parallel_factor,flux_nodes,flux_weights,result,work_limit)
+      conductivity_cm_per_day,shape_factor,parallel_factor,flux_nodes,flux_weights,result,work_limit,prefix_cache)
     type(macropore_continuation_state_t),intent(in)::candidate
     type(macropore_history_reference_config_t),intent(in)::config
     integer,intent(in)::node,domain
@@ -23,11 +25,13 @@ contains
     real(real64),intent(in)::flux_nodes(:),flux_weights(:)
     type(macropore_growing_exchange_result_t),intent(out)::result
     integer,intent(in),optional::work_limit
+    type(material_age_cache_t),intent(in),optional::prefix_cache
     type(macropore_history_reference_result_t)::clock
     integer::limit,last,first,i,j,id,nq,remaining,iteration
     real(real64)::now,begin,dt,wet,oldwet,newwidth,speed,theta,d,d0,normal,alpha,smax,cell_height,diam,C,gamma,A,Dcoef
     real(real64)::moisture,base,Lold,Lnew,Lmax,M2,M2b,initial_S0,age,coefficient,u,deficit,S0,duration,width
     real(real64)::dmin,dmax,delta,margin,Tcurrent,cut,fl,fh,lo,hi,mid,fm,square,trial,ft,integral,value
+    real(real64)::reference_error,new_reference_upper
     logical::alive
     result=macropore_growing_exchange_result_t();limit=20000
     if(present(work_limit))limit=work_limit
@@ -151,6 +155,26 @@ contains
         if(min(result%old_darcy_margin,result%cut_derivative_margin)<=0)then
           result%status=3;return
         endif
+        if(present(prefix_cache))then
+          if(.not.prefix_cache%matches(h%physics_identity,h%source_rule_identity,h%lineage_id,h%revision,node, &
+            h%activation_epoch(node),begin,now,.5d0))return
+          new_reference_upper=0
+          do id=1,candidate%num_domains
+            width=f%wet_upper_end_cm(id)-f%wet_upper_begin_cm(id)
+            new_reference_upper=new_reference_upper+(4*config%nominal_wall_fraction(id,node)/diam)*sqrt(1-C/cell_height)* &
+              width/h%matrix_reference_volume_cm(node)*smax*(max(d0,d)/normal)**alpha*sqrt(dt)*M2
+          enddo
+          reference_error=prefix_cache%error_bound()+clock%error_allowance+128*epsilon(1d0)*abs(Tcurrent)+ &
+            (64+2*candidate%num_domains*size(config%source_nodes))*epsilon(1d0)*new_reference_upper
+          if(reference_error>=d)then
+            result%status=3;return
+          endif
+          ! Positive part is 1-Lipschitz. Under the proven exact-cut margin,
+          ! a perturbed cut cannot add more than this full root-age integral
+          ! bound. This is the cache perturbation, not a quadrature proof.
+          result%rate_cache_error_cm_per_day=speed*sqrt(dt)* &
+            (A*alpha*(d-reference_error)**(alpha-1)*reference_error+4d-20)
+        endif
         alive=.true.;lo=0;hi=sqrt(dt);fl=G(lo);fh=G(hi)
         if(.not.alive)return
         if(fh>=0)then
@@ -214,6 +238,7 @@ contains
     function G(root_age) result(value)
       real(real64),intent(in)::root_age
       real(real64)::value,birth,Tbirth,gap
+      type(material_age_cache_value_t)::cached
       value=0
       if(.not.tick())then
         alive=.false.;return
@@ -226,12 +251,25 @@ contains
         if(remaining==0)then
           result%work_used=result%work_used+1;result%status=2;alive=.false.;return
         endif
-        call evaluate_history_reference(candidate%material_history,config,node,birth,2d-15,clock,remaining)
-        result%work_used=result%work_used+clock%work_used;result%birth_queries=result%birth_queries+1
-        if(.not.clock%valid)then
-          result%status=clock%status;alive=.false.;return
+        if(present(prefix_cache))then
+          associate(h=>candidate%material_history)
+            call evaluate_material_age_cache(prefix_cache,h%physics_identity,h%source_rule_identity,h%lineage_id,h%revision, &
+              node,h%activation_epoch(node),birth,cached,remaining)
+          end associate
+          result%work_used=result%work_used+cached%work_used;result%birth_queries=result%birth_queries+1
+          if(.not.cached%valid)then
+            result%status=cached%status;alive=.false.;return
+          endif
+          Tbirth=cached%value+current_partial_reference(birth)
+          if(.not.alive)return
+        else
+          call evaluate_history_reference(candidate%material_history,config,node,birth,2d-15,clock,remaining)
+          result%work_used=result%work_used+clock%work_used;result%birth_queries=result%birth_queries+1
+          if(.not.clock%valid)then
+            result%status=clock%status;alive=.false.;return
+          endif
+          Tbirth=clock%reference
         endif
-        Tbirth=clock%reference
       endif
       gap=d+Tcurrent-Tbirth
       if(gap<=0)then
@@ -239,5 +277,30 @@ contains
       endif
       value=A*gap**alpha-2*root_age*Dcoef*(base+speed*root_age*root_age)
     end function G
+
+    function current_partial_reference(time) result(value)
+      real(real64),intent(in)::time
+      real(real64)::value,elapsed,source_width,v,birth_deficit,seed,gamma_id
+      integer::id,j
+      value=0;elapsed=time-begin
+      if(elapsed==0)return
+      associate(h=>candidate%material_history,f=>candidate%material_history%frames(last))
+        do id=1,candidate%num_domains
+          source_width=(f%wet_upper_end_cm(id)-f%wet_upper_begin_cm(id))*elapsed/dt
+          if(source_width==0)cycle
+          gamma_id=4*config%nominal_wall_fraction(id,node)/diam*sqrt(1-C/cell_height)
+          do j=1,size(config%source_nodes)
+            if(.not.tick())then
+              alive=.false.;return
+            endif
+            v=(config%source_nodes(j)+1)/2
+            birth_deficit=d0+(d-d0)*(elapsed/dt)*(1-v*v)
+            seed=smax*(birth_deficit/normal)**alpha
+            value=value+gamma_id*seed*(source_width*config%source_weights(j)*v)/h%matrix_reference_volume_cm(node)* &
+              sqrt(elapsed*v*v)
+          enddo
+        enddo
+      end associate
+    end function current_partial_reference
   end subroutine evaluate_growing_history_exchange
 end module mod_macropore_growing_history_exchange

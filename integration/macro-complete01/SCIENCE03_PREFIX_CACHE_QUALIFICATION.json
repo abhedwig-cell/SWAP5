@@ -1,0 +1,129 @@
+{
+  "status": "CONTROLLED_NATIVE_PREFIX_REUSE_WITH_FULL_BASIS_WORK_AND_UNCERTAINTY_GATE_QUALIFIED",
+  "source_checkpoint": "e14a45c6516973f2665351cb38adb1ac6cf0458c",
+  "native_components": [
+    "src/process/macropore/mod_macropore_material_age_cache.f90",
+    "src/process/macropore/mod_macropore_history_prefix_cache.f90"
+  ],
+  "integrated_component": "src/process/macropore/mod_macropore_growing_history_exchange.f90",
+  "cache_equation": "F_p(t)=sum_i w_i*(a_i+t-t0)^p, p=+1/2 or-1/2, positive immutable source weights/ages.",
+  "uniform_remainder_contract": [
+    "Keep sources with age_at_begin < horizon/2 individually and evaluate them directly.",
+    "For each older source use m=a+horizon/2, r=(horizon/2)/m<=1/2 and z=(t-t0-horizon/2)/(horizon/2). Aggregate w*m^p*binom(p,k)*r^k.",
+    "For every t in the declared horizon, the frozen-real tail after degreeM is bounded by sum_i w_i*m_i^p*abs(binom(p,M+1))*r_i^(M+1)/(1-r_i). Subsequent absolute term ratios are <=r_i.",
+    "Adapt degree up to64, stopping only when remainder plus exposed arithmetic allowance meets the requested tolerance. Unresolvable roundoff, exhausted work or invalid context publishes no cache.",
+    "Positive/same-sign per-degree and exact-source sums use recursive pairwise summation; exact endpoint sums are retained. The bound is analytical frozen-real plus explicit floating allowances, not a formal IEEE/libm certificate."
+  ],
+  "identity": "Opaque private cache state binds physics/source-rule identity, column lineage, target proposal revision, node, absorption activation epoch, half-power and fixed time horizon. In these fixtures the source-order IDs are distinct; actual raw source node/weight/input bytes are hash-bound. Full runtime must provide its real immutable identities.",
+  "physical_composition": "The prefix adapter extracts the actual accepted finite source cohorts. In the fixed shared-geometry branch, the +1/2 model represents their common-reference contribution; -1/2 with half weights represents its derivative. Variable shared geometry refuses this adapter: multiplying old counters by final Gamma is not introduced.",
+  "growing_flux_integration": "Optional prefix reuse supplies only the old contribution to birth T. The current partial frame keeps its original nonlinear finite source quadrature and is evaluated directly. Current T still reconstructs directly and checks the published cache. Accepted raw/material history is unchanged; scratch is not physical memory compression.",
+  "error_propagation": "A uniform reference error E (prefix remainder/arithmetic plus direct partial/current allowances) is propagated through the young-contact positive-part integral. For d>E, rate error <=front_speed*sqrt(dt)*[A*alpha*(d-E)^(alpha-1)*E+4e-20]; otherwise the branch refuses. The cut allowance is included; flux quadrature error is a separate qualification issue.",
+  "unchanged_acceptance": "The selected candidate passes abs(matrix_residual)+dt*rate_error<=2e-15cm and the analogous macro gate; separate inventories therefore also pass2e-14cm. This strengthens the test with uncertainty and does not relax the existing criteria.",
+  "contexts": "Same retained16step source8/16/32 current/previous native candidates as the prior growing-flux qualification. Uncached results reproduce exactly. Source extraction and all generated basis coefficients are included in each cached candidate budget.",
+  "independent_reference": "For27 actual-query/end/midpoint times, separate real128 direct sums reconstruct both accepted-prefix reference and inverse-root derivative from original raw sources; all values lie within reported intervals. A joint source query returns the two moments of the same cohort. The previous independent full nonlinear flux qualification remains the uncached reference.",
+  "O0_O2_all_reported_values_intervals_and_work_exact": true,
+  "results": {
+    "8": {
+      "values": [
+        "0.000425219623363416667",
+        "0.000425219623363426750",
+        "4.66097372128990730E-16",
+        "1.49328335180686921E-17",
+        "-3.16295469743454604E-17",
+        "1.30781311876997758E-15",
+        "2.39785336844211934E-24",
+        "1.26826025974996400E-15",
+        "6.89819524339433662E-21"
+      ],
+      "uncached_work": 4794,
+      "prefix_build_work": 1086,
+      "cached_flux_work": 848,
+      "total_cached_proposal_work": 1934,
+      "degree": 4,
+      "recent_sources": 5,
+      "inverse_degree": 17,
+      "inverse_build_work": 2594,
+      "independent_joint_source_work": 3240
+    },
+    "16": {
+      "values": [
+        "0.000425219623363416667",
+        "0.000425219623363426696",
+        "4.68853115249518920E-16",
+        "1.49328368267911423E-17",
+        "-3.16295502830679106E-17",
+        "1.31554540723276872E-15",
+        "2.47540277462976218E-24",
+        "1.82147456948281171E-15",
+        "7.03210766391317922E-21"
+      ],
+      "uncached_work": 9010,
+      "prefix_build_work": 2136,
+      "cached_flux_work": 1494,
+      "total_cached_proposal_work": 3630,
+      "degree": 4,
+      "recent_sources": 10,
+      "inverse_degree": 17,
+      "inverse_build_work": 5139,
+      "independent_joint_source_work": 6480
+    },
+    "32": {
+      "values": [
+        "0.000425219623363416667",
+        "0.000425219623363426642",
+        "4.65958681828313065E-16",
+        "1.49328401355135925E-17",
+        "-3.16295535917903608E-17",
+        "1.30742396988671556E-15",
+        "2.55320132452450885E-24",
+        "1.98501889410608714E-15",
+        "7.16975230865042201E-21"
+      ],
+      "uncached_work": 17442,
+      "prefix_build_work": 4236,
+      "cached_flux_work": 2786,
+      "total_cached_proposal_work": 7022,
+      "degree": 4,
+      "recent_sources": 20,
+      "inverse_degree": 17,
+      "inverse_build_work": 10229,
+      "independent_joint_source_work": 12960
+    }
+  },
+  "values_order": [
+    "uncached_rate",
+    "cached_rate",
+    "rate_error_bound",
+    "matrix_residual",
+    "macro_residual",
+    "prefix_remainder",
+    "prefix_roundoff",
+    "inverse_remainder",
+    "inverse_roundoff"
+  ],
+  "source_work_cap": 20000,
+  "maximum_cached_proposal_work": 7022,
+  "maximum_inverse_build_work": 10229,
+  "maximum_independent_source_work": 12960,
+  "work_definition": "Prefix validation/scans, source extraction, source visits, individual series coefficients including the tail coefficient, aggregated coefficients, evaluated polynomial terms, recent exact kernels, current source points and flux queries are all charged. Each native cached candidate passes only the remaining20000 budget from construction into flux. Ordinary arithmetic and allocation are not separate source/basis queries.",
+  "verification_budget": "Uncached replay, inverse-kernel controls, negative proposals and independent real128 verification are separate bounded validation calls. Their work is not pooled into or hidden inside the admitted cached candidate count.",
+  "counter_correction": "SCIENCE03_PREFIX_CACHE_COUNTER_CORRECTION.json",
+  "negative_controls": [
+    "Late actual constructor and cached-flux cap+1 refusals; no cache/rate publication, owned input states bitwise unchanged",
+    "Late kernel-evaluation cap+1 refusal and exact direct retry",
+    "Impossible1e-40 precision target refuses without a cache",
+    "Foreign revision, query horizon, node, activation epoch and source-rule identity refuse",
+    "Inverse-root model is refused as a reference-prefix model before any birth query"
+  ],
+  "route_cap_seconds": 20,
+  "maximum_route_seconds": 0.5808643000200391,
+  "maximum_build_plus_route_seconds": 3.816307599656284,
+  "scope_limit": "One-cell retained contexts, growing surviving contact and constant shared geometry. This is native candidate validation with bounded scratch reuse, not a new host Newton solve/commit, genuine hydraulic smaller-step retry, production codec or full native restart. Multi-node history indexing, phase/geometry ownership, aggregate host work and all original field/application gates remain open.",
+  "runtime_default_behavior_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "next": "Use the bounded accepted-prefix reuse in a genuine native coupled proposal, with one shared counter across every solver evaluation and acceptance gate. Build/validate actual candidate geometry, stocks and current history together; handle inactive/closed phases and multi-node indexing without repeated global scans. Then qualify real rejection/rollback/retry, production persistence, canonical composition and original day65/66/full applications."
+}
