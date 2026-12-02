@@ -1,0 +1,175 @@
+{
+  "status": "SELECTED_INTEGRATED_FILL_CLOSED_EPOCH_NATIVE_AND_SATURATED_CONTINUATION_QUALIFIED",
+  "source_checkpoint": "b0cf7465ae550e8d9e99e9b9d23e23af4cbdb017",
+  "source_native_sha256": "7cf3b940fc4deb6699e99f444bc694cc3b4a18b3156135bf0fb4c8083af90f86",
+  "selected_context": "Same original layer1 hydraulic/Parlange parameters in selected static1cm,C=.05process. This is not the original full-profile field geometry.",
+  "O0_O2_native_provider_and_all_state_bytes_exact": true,
+  "fill_work": 19823,
+  "work_cap": 20000,
+  "route_cap_seconds": 20,
+  "max_route_seconds": 9.285582200158387,
+  "fill_residual_cm": [
+    -5.182079808666029e-16,
+    5.180453505407301e-16
+  ],
+  "fill_arrival_head_cm": 0.0,
+  "saturated_right_head_cm": 0.10269205467027549,
+  "closed_reference": 0.0017479338240538043,
+  "physical_birth_frames_at_fill": 10,
+  "native_time_duration": 0.0024458805543087214,
+  "fill_native_sha256": "27a1561ba11bd176a38d7ac004f7393a3c77e77fb788533912c31aea14e32a15",
+  "closure": "True theta_s endpoint retained, no theta nudge. Binary64 native end time is admitted only after transport of the actual integrated excess to that duration. Original physical birth maps and common nonlinear theoretical recipes are retained in a typed closed absorption epoch; active counter0and no active activation are explicit. Algebraic saturated pressure owns the right limit; stocks stay continuous.",
+  "saturated_law": "M=F*theta_s; h=(g*bh+E*z^2/2)/(g+E*z); J=E*(z^2/2-h*z),B=g*(bh-h); B+J=0. Conservative AVF of the same law along the declared linear macro-stock path; independent24point pressure/Darcy quadrature verifies signed exchange. No unsaturated Phi is extended into saturation.",
+  "saturated_followups": [
+    {
+      "work": 326,
+      "iterations": 39,
+      "boundary": 1.9415212933144486e-07,
+      "exchange": -1.9415212933144486e-07,
+      "root_residual": 1.7838513869175565e-17,
+      "residual_derivative_lower": 0.9999777810487346,
+      "matrix_residual": 0.0,
+      "macro_residual": 1.7751322415167576e-17,
+      "closed_epoch_unchanged": true
+    },
+    {
+      "work": 328,
+      "iterations": 39,
+      "boundary": 1.9445463160540125e-07,
+      "exchange": -1.9445463160540125e-07,
+      "root_residual": -9.947554932554503e-18,
+      "residual_derivative_lower": 0.9999781274305207,
+      "matrix_residual": 0.0,
+      "macro_residual": -9.862692819151463e-18,
+      "closed_epoch_unchanged": true
+    }
+  ],
+  "true_fill_refusal": {
+    "reason": "Reference-history material work limit",
+    "work": 19401,
+    "stage": "COMPLETE_CONTINUOUS_FLUX",
+    "progress": {
+      "started_queries": 96,
+      "completed_queries": 95,
+      "last_head": -9.645934861133878,
+      "last_mode": "WHOLE_SUPPORT_YOUNG_CUT"
+    }
+  },
+  "true_saturated_refusal": {
+    "reason": "Reference-history material work limit",
+    "work": 181,
+    "stage": "SATURATED_ROOT",
+    "progress": {
+      "root_evaluations": 40,
+      "last_trial_level": 0.041035675679533735
+    }
+  },
+  "rollback_native_exact": true,
+  "direct_smaller_saturated_retry_exact": true,
+  "fill_retry_against_direct_same_fill_exact": true,
+  "fresh_process_cold_restart_both_followups_exact": true,
+  "negative_native_controls": [
+    "missing_closed_epoch",
+    "missing_phase",
+    "missing_active_reference",
+    "missing_active_epoch",
+    "missing_theoretical_total",
+    "changed_theoretical_total",
+    "false_active_epoch",
+    "nonzero_active_reference",
+    "changed_wet_birth",
+    "changed_exchange",
+    "changed_identity",
+    "wrong_phase",
+    "nonfinite_counter",
+    "foreign_codec",
+    "damaged_checksum"
+  ],
+  "proposal_controls": "Only an unaltered HMAC-bound proposal for the exact accepted base and local sequence may commit once. Foreign, changed, repeated and consumed proposals are refused. Native records carry no transient capability.",
+  "independent_closed_counter_difference": "1.4782239741399166861567207872867584228515625E-19",
+  "independent_reference_work": 1200,
+  "independent_closed_source_visits": 128,
+  "saturated_native_real128_AVF_errors_cm": [
+    "2.4792697578842664082739700690354394E-15",
+    "6.1996832150951801469126337883700777E-16",
+    "1.5500151330354831953380150408365937E-16",
+    "3.8750967654023215739129219251416554E-17"
+  ],
+  "saturated_native_real128_error_ratios": [
+    "3.9990265177544295142299969557964986",
+    "3.9997565720239042357549680572585509",
+    "3.9999391676469710381274770944315410"
+  ],
+  "independent_continuous_time_checks": [
+    "1.3945624457022595289326139456233927E-23",
+    "1.3945624457022407210230007890232652E-23"
+  ],
+  "saturated_own_step_refinement": [
+    {
+      "steps": 1,
+      "macro": 0.002051783783976732,
+      "work": [
+        327
+      ],
+      "difference_from_native_avf": "-1.23427645120165779452863515198230743408203125E-17",
+      "physical_wet_frames": 1,
+      "closed_epoch_unchanged": true
+    },
+    {
+      "steps": 2,
+      "macro": 0.002051783783974893,
+      "work": [
+        326,
+        328
+      ],
+      "difference_from_native_avf": "8.1517873273162955605736982047557830810546875E-18",
+      "physical_wet_frames": 2,
+      "closed_epoch_unchanged": true
+    },
+    {
+      "steps": 4,
+      "macro": 0.0020517837839744433,
+      "work": [
+        322,
+        327,
+        325,
+        331
+      ],
+      "difference_from_native_avf": "2.3391534386298751491882276403903961181640625E-17",
+      "physical_wet_frames": 4,
+      "closed_epoch_unchanged": true
+    },
+    {
+      "steps": 8,
+      "macro": 0.002051783783974309,
+      "work": [
+        323,
+        325,
+        328,
+        330,
+        331,
+        334,
+        334,
+        333
+      ],
+      "difference_from_native_avf": "5.20101064762130546955812909603118896484375E-18",
+      "physical_wet_frames": 8,
+      "closed_epoch_unchanged": true
+    }
+  ],
+  "native_reference_scope": "Standalone real128 Fortran O0/O2 computes the closed counter from raw original material/source nodes, continuous saturated endpoint from an analytic rational travel integral, independently checks time with native16/32Gauss, then independently computes AVF1/2/4/8. Prototype proposal/codec/transaction code remains Python; O0/O2 providers are isolated stable-fit native hydraulics, not a full native app integration.",
+  "earlier_controls_preserved": "initial-controls.zip retains first successful variant and its source/native/results before adding strict missing-field rejection and detailed refusal-stage instrumentation. Physics, root and state bytes remained unchanged.",
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "limitations": [
+    "Selected same-state integrated process qualification; underlying complete flux quadrature/error and IEEE/libm limits remain as documented by prior whole-root records.",
+    "Only one closed absorption epoch and positive growing saturated support. Desaturation/new activation, overflow, topology/options, arbitrary physical geometry and bounded long-history cost remain open.",
+    "Saturated second-order AVF time control is not full unsaturated/common-source timestep or spatial/source-resolution qualification.",
+    "No original day66/root, full481, final coldstart, independent field application, production architecture or canonical admission."
+  ],
+  "next": "Implement and independently qualify physical release/new absorption activation with inherited wet material and a fresh zero active reference, using the current integrated max law. Preserve same-state water/transaction/native budgets. Then complete full source/time/grid/geometry/options/native architecture and canonical/original full applications."
+}
