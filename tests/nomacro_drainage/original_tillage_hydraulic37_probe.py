@@ -23,6 +23,7 @@ def diagnostic(raw):
       '      integer,intent(in)::mode',
       '      real(8)::cache_error,alias_error,head,water,capacity,conductivity',
       '      real(8)::before(10),old_density,density,fields(42),step',
+      '      real(8)::water_before,water_after,head_error,bounds_error',
       '      integer::node,j,model,role',
       '      character(len=16)::argument',
       '      call get_command_argument(1,argument);read(argument,*)density',
@@ -34,6 +35,10 @@ def diagnostic(raw):
       '      if(allocated(Rho_last))deallocate(Rho_last)',
       '      allocate(Rho_last(NumLay));Rho_last=Bdens(1:NumLay)',
       '      before=ParamVG(1:10,1);old_density=Bdens(1)',
+      '      do node=1,NumNod',
+      '         theta(node)=watcon(node,h(node))',
+      '      end do',
+      '      water_before=pond+sum(theta(1:NumNod)*dz(1:NumNod))',
       '      if(model==2.and.pclay(1)<=0d0)error stop "actual positive clay required"',
       "      write(*,'(a,14(1x,es26.17))')'HYDRAULIC_BEFORE',before,old_density,density,psilt(1),pclay(1)",
       '      Bdens(1)=density',
@@ -53,6 +58,14 @@ def diagnostic(raw):
       '         conductivity=hconduc(1,head,water,1d0)',
       "         write(*,'(a,8(1x,es26.17))')'HYDRAULIC_FUNCTION',head,water,capacity,conductivity,step,watcon(1,head+step),watcon(1,head-step),CofGen(9,1)",
       '      end do',
+      '      call Adapt_WC_H(.false.)',
+      '      water_after=pond+sum(theta(1:NumNod)*dz(1:NumNod))',
+      '      head_error=0d0;bounds_error=0d0',
+      '      do node=1,NumNod',
+      '         head_error=max(head_error,abs(theta(node)-watcon(node,h(node))))',
+      '         bounds_error=max(bounds_error,theta(node)-CofGen(2,node),CofGen(1,node)-theta(node))',
+      '      end do',
+      "      write(*,'(a,5(1x,es26.17))')'HYDRAULIC_WATER_COMPOSITION',water_before,water_after,pond,head_error,bounds_error",
       '   end subroutine hybrid_tillage_hydraulic_cache_witness','',
     ])+'\r\n').encode('cp1252')
     assert raw.count(declaration)==raw.count(contains)==1
@@ -90,7 +103,10 @@ def check(stdout,model):
         assert abs(fd-capacity)<max(1e-14,abs(capacity)*2e-8)
         observed.append(dict(head=head,water=water,capacity=capacity,conductivity=conductivity,independent_errors=errors,independent_water_derivative_error=abs(fd-capacity)))
     assert len(observed)==3 and b'NO_DYNAMIC_SWAP_TASK_OR_MODEL_PERIOD_EXECUTED' in stdout
-    return dict(model=model,density=target,original_parameters=old,updated_parameters=after,independent_parameter_relative_error=parameter_error,cache_and_alias_residuals=aliases,constitutive_points=observed)
+    composition,=rows('HYDRAULIC_WATER_COMPOSITION')
+    water_before,water_after,pond,head_error,bounds_error=composition
+    assert abs(water_before-water_after)<1e-12 and pond>=0 and head_error<1e-12 and bounds_error<=0
+    return dict(model=model,density=target,original_parameters=old,updated_parameters=after,independent_parameter_relative_error=parameter_error,cache_and_alias_residuals=aliases,constitutive_points=observed,density_water_composition=dict(weighted_water_before=water_before,weighted_water_after=water_after,pond_after=pond,constitutive_head_residual=head_error,hydraulic_bounds_excess=bounds_error))
 
 
 def main():
