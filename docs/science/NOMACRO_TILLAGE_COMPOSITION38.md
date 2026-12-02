@@ -60,11 +60,20 @@ management or physical model period executes. The initial harness module-import
 compiler failure on`468cf57352a6c11ca8904cdb1b1bd6bdba1c6c1e` is retained; O2
 had not executed at that failure. Only the diagnostic import was repaired.
 
-Next: qualify the joined model2 read, density update and unchanged weighted-water
-operator, then native rollback on the new exact reference. The latter adds real
-previous-reference native streams as foreign-source refusal controls, preserving
-their actual source`89cac208f116b64ec26135f8cfd70c780eea75d9` and accepted Git raw
-archive. Preserve original inputs/build/log/source bytes and all failure roles.
+Actual source`2d9db55791ce4c03d196df90607bd1b10ccc6be1` passes Windows O0/O2
+joined model2 read/density/cache/alias/weighted-water controls:12 contexts with
+independent parameter and constitutive identities, conserved weighted water,
+valid bounds and consistent heads. Its native tests pass12 fresh cold contexts,
+132 mutant native refusals,96 restore refusals and12 genuine previous-reference
+refusals. The previous native streams keep actual source
+`89cac208f116b64ec26135f8cfd70c780eea75d9` and their accepted Git raw archive;
+they are never rebound to the new reference. Both private phases and three private
+model vectors are technical codec controls, not management tables.
+
+Next: preserve complete original Windows raw custody, independently read it and
+run the selected Ubuntu O0/O2 original/reader/process/native components once.
+Retain the original weighted positive roles, original texture dependency witness
+and initial harness compiler failure. No physical equation or tolerance changed.
 Reader work must request silt/clay only for model2, retain the original reader
 context and explicitly refuse its undefined zero-clay ratio without an invented
 epsilon. Full event/process-history semantics require their own owned history.
