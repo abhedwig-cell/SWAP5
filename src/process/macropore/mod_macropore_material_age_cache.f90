@@ -12,11 +12,15 @@ module mod_macropore_material_age_cache
     integer::owner_node=0
     real(real64)::begin_day=0,end_day=0,power=0,half_width=0,midpoint=0,error=0
     real(real64)::begin_value=0,end_value=0,begin_error=0,end_error=0
+    logical::mean_valid=.false.
+    real(real64)::mean_error=0,derivative_lower=0,derivative_upper=0,negative_curvature_upper=0
     real(real64),allocatable::polynomial(:),recent_ages(:),recent_weights(:)
   contains
     procedure::ready=>age_cache_ready
     procedure::matches=>age_cache_matches
     procedure::error_bound=>age_cache_error_bound
+    procedure::mean_error_bound=>age_cache_mean_error_bound
+    procedure::clock_bounds=>age_cache_clock_bounds
   end type
   type,public::material_age_cache_build_t
     logical::valid=.false.
@@ -28,10 +32,10 @@ module mod_macropore_material_age_cache
     integer::status=0,work_used=0
     real(real64)::value=0,lower=0,upper=0,error_allowance=0
   end type
-  public::build_material_age_cache,evaluate_material_age_cache
+  public::build_material_age_cache,evaluate_material_age_cache,evaluate_material_age_cache_mean
 contains
   subroutine build_material_age_cache(ages_at_begin,weights,begin_day,end_day,power,absolute_tolerance, &
-      physics,source,lineage,revision,owner_node,activation_epoch,cache,report,work_limit)
+      physics,source,lineage,revision,owner_node,activation_epoch,cache,report,work_limit,mean_absolute_tolerance)
     real(real64),intent(in)::ages_at_begin(:),weights(:),begin_day,end_day,power,absolute_tolerance
     integer(int64),intent(in)::physics,source,lineage,revision
     integer,intent(in)::owner_node
@@ -39,9 +43,11 @@ contains
     type(material_age_cache_t),intent(out)::cache
     type(material_age_cache_build_t),intent(out)::report
     integer,intent(in),optional::work_limit
+    real(real64),intent(in),optional::mean_absolute_tolerance
     type(material_age_cache_t)::local
     real(real64),allocatable::terms(:,:),tails(:,:),at_begin(:),at_end(:),recent_max(:),ratios(:)
     real(real64)::half,mid_age,r,term,following,analytic,roundoff,sum_abs,depth_scale
+    real(real64)::mean_analytic,mean_roundoff,mean_scale,deriv_begin,deriv_end,curvature_begin,margin_scale
     integer::limit,n,i,k,nfar,nrecent,chosen,depth,span
     report=material_age_cache_build_t();limit=20000
     if(present(work_limit))limit=work_limit
@@ -52,20 +58,36 @@ contains
     if(.not.all(ieee_is_finite([begin_day,end_day,power,absolute_tolerance])))return
     if(begin_day<0.or.end_day<=begin_day.or.absolute_tolerance<=0)return
     if(power/=.5d0.and.power/=-.5d0)return
+    if(present(mean_absolute_tolerance))then
+      if(.not.ieee_is_finite(mean_absolute_tolerance).or.mean_absolute_tolerance<=0.or.power/=.5d0)return
+    endif
     if(.not.all(ieee_is_finite(ages_at_begin)).or..not.all(ieee_is_finite(weights)))return
     if(any(ages_at_begin<0).or.any(weights<0))return
     if(power<0.and.any(ages_at_begin==0.and.weights>0))return
+    if(present(mean_absolute_tolerance))then
+      if(any(ages_at_begin==0.and.weights>0))return
+    endif
     half=(end_day-begin_day)/2
     if(half<=0.or..not.ieee_is_finite(half))return
     allocate(terms(n,0:max_degree+1),tails(n,0:max_degree),at_begin(n),at_end(n),recent_max(n),ratios(n))
     allocate(local%recent_ages(n),local%recent_weights(n));terms=0;tails=0;at_begin=0;at_end=0;recent_max=0
-    nfar=0;nrecent=0
+    nfar=0;nrecent=0;deriv_begin=0;deriv_end=0;curvature_begin=0
     do i=1,n
       report%work_used=report%work_used+1
       if(report%work_used>limit)then
         report%status=2;return
       endif
       if(weights(i)==0)cycle
+      if(present(mean_absolute_tolerance))then
+        ! Three fresh endpoint derivative/curvature evaluations, charged in
+        ! this same build budget. Legacy value-only builds do not do this work.
+        if(.not.tick())return
+        deriv_begin=deriv_begin+weights(i)/(2*sqrt(ages_at_begin(i)))
+        if(.not.tick())return
+        deriv_end=deriv_end+weights(i)/(2*sqrt(ages_at_begin(i)+(end_day-begin_day)))
+        if(.not.tick())return
+        curvature_begin=curvature_begin+weights(i)/(4*ages_at_begin(i)**1.5d0)
+      endif
       if(power>0)then
         at_begin(i)=weights(i)*sqrt(ages_at_begin(i))
         at_end(i)=weights(i)*sqrt(ages_at_begin(i)+(end_day-begin_day))
@@ -105,13 +127,43 @@ contains
       sum_abs=sum(abs(local%polynomial(:k)))
       roundoff=(64+8*real(k,real64)+4*depth_scale)*epsilon(1d0)*sum_abs+ &
         (32+4*depth_scale)*epsilon(1d0)*pair_sum(recent_max,1,nrecent)
+      mean_analytic=0;mean_roundoff=0
+      if(present(mean_absolute_tolerance))then
+        ! Differentiate the positive geometric majorant of the discarded
+        ! binomial tail. It bounds every divided difference, including lag0.
+        do i=1,nfar
+          if(.not.tick())return
+          r=ratios(i)
+          mean_analytic=mean_analytic+abs(terms(i,k+1))/half* &
+            (real(k+1,real64)/(1-r)+r/(1-r)**2)
+        enddo
+        mean_scale=0
+        do i=1,k
+          if(.not.tick())return
+          mean_scale=mean_scale+real(i,real64)*abs(local%polynomial(i))/half
+        enddo
+        ! Recent roots are evaluated by rationalized differences. Their
+        ! maximum mean is bounded by the positive initial derivative.
+        mean_roundoff=(256+16*real(k,real64)+8*depth_scale)*epsilon(1d0)*(mean_scale+deriv_begin)
+      endif
       if(analytic+roundoff<=absolute_tolerance)then
-        chosen=k;exit
+        if(present(mean_absolute_tolerance))then
+          if(mean_analytic+mean_roundoff<=mean_absolute_tolerance)then
+            chosen=k;exit
+          endif
+        else
+          chosen=k;exit
+        endif
       endif
       ! This allowance grows with degree. Do not spend the remaining work on
       ! coefficients that cannot satisfy the requested arithmetic resolution.
       if(roundoff>absolute_tolerance)then
         report%status=3;return
+      endif
+      if(present(mean_absolute_tolerance))then
+        if(mean_roundoff>mean_absolute_tolerance)then
+          report%status=3;return
+        endif
       endif
       if(k==max_degree)exit
       do i=1,nfar
@@ -127,6 +179,24 @@ contains
     if(chosen<0)then
       report%status=3;return
     endif
+    if(present(mean_absolute_tolerance))then
+      ! Keep exact positive roots when compression would visit at least as
+      ! many represented terms per mean query. Already spent build work is
+      ! retained; this changes neither source coefficients nor their rule.
+      ! Value-only legacy cache selection remains unchanged.
+      if(chosen+nrecent>=n)then
+        chosen=0;nrecent=n;nfar=0
+        local%polynomial=0
+        local%recent_ages=ages_at_begin;local%recent_weights=weights
+        analytic=0;mean_analytic=0
+        roundoff=(64+4*depth_scale)*epsilon(1d0)*max(pair_sum(at_begin,1,n),pair_sum(at_end,1,n))
+        mean_roundoff=(256+8*depth_scale)*epsilon(1d0)*deriv_begin
+        if(roundoff>absolute_tolerance.or.mean_roundoff>mean_absolute_tolerance)then
+          report%status=3;return
+        endif
+        report%recent_count=nrecent;report%approximate_count=nfar
+      endif
+    endif
     block
       real(real64),allocatable::retained(:)
       allocate(retained(0:chosen));retained=local%polynomial(:chosen)
@@ -140,6 +210,18 @@ contains
     local%begin_value=pair_sum(at_begin,1,n);local%end_value=pair_sum(at_end,1,n)
     local%begin_error=(32+4*depth_scale)*epsilon(1d0)*abs(local%begin_value)
     local%end_error=(32+4*depth_scale)*epsilon(1d0)*abs(local%end_value)
+    if(present(mean_absolute_tolerance))then
+      ! Endpoint derivatives above use a positive sequential accumulation;
+      ! its allowance must scale with source count, not merely tree depth.
+      margin_scale=(128+8*depth_scale+2*real(n,real64))*epsilon(1d0)
+      local%mean_error=mean_analytic+mean_roundoff
+      local%derivative_lower=max(0d0,ieee_next_after(deriv_end*(1-margin_scale),-huge(1d0)))
+      local%derivative_upper=ieee_next_after(deriv_begin*(1+margin_scale),huge(1d0))
+      local%negative_curvature_upper=ieee_next_after(curvature_begin*(1+margin_scale),huge(1d0))
+      if(.not.all(ieee_is_finite([local%mean_error,local%derivative_lower,local%derivative_upper, &
+        local%negative_curvature_upper])))return
+      local%mean_valid=.true.
+    endif
     if(.not.all(ieee_is_finite([local%begin_value,local%end_value,local%error])))return
     local%valid=.true.;cache=local
     report%valid=.true.;report%status=1;report%degree=chosen
@@ -163,6 +245,21 @@ contains
     bound=huge(1d0)
     if(self%valid)bound=self%error
   end function
+
+  pure real(real64) function age_cache_mean_error_bound(self) result(bound)
+    class(material_age_cache_t),intent(in)::self
+    bound=huge(1d0)
+    if(self%valid.and.self%mean_valid)bound=self%mean_error
+  end function
+
+  pure subroutine age_cache_clock_bounds(self,lower,upper,negative_curvature,ok)
+    class(material_age_cache_t),intent(in)::self
+    real(real64),intent(out)::lower,upper,negative_curvature
+    logical,intent(out)::ok
+    lower=0;upper=0;negative_curvature=0;ok=self%valid.and.self%mean_valid
+    if(.not.ok)return
+    lower=self%derivative_lower;upper=self%derivative_upper;negative_curvature=self%negative_curvature_upper
+  end subroutine
 
   pure logical function age_cache_matches(self,physics,source,lineage,revision,owner_node,activation_epoch, &
       begin_day,end_day,power) result(ok)
@@ -232,6 +329,60 @@ contains
       if(.not.ok)result%status=2
     end function
   end subroutine evaluate_material_age_cache
+
+  subroutine evaluate_material_age_cache_mean(cache,physics,source,lineage,revision,owner_node,activation_epoch, &
+      query_day,lag_days,result,work_limit)
+    type(material_age_cache_t),intent(in)::cache
+    integer(int64),intent(in)::physics,source,lineage,revision,activation_epoch
+    integer,intent(in)::owner_node
+    real(real64),intent(in)::query_day,lag_days
+    type(material_age_cache_value_t),intent(out)::result
+    integer,intent(in),optional::work_limit
+    real(real64),allocatable::recent(:)
+    real(real64)::elapsed,left_elapsed,zright,zleft,at_left,difference,value,error
+    integer::limit,i
+    result=material_age_cache_value_t();limit=20000
+    if(present(work_limit))limit=work_limit
+    if(limit<1.or.limit>20000.or..not.cache%valid.or..not.cache%mean_valid)return
+    if(cache%physics/=physics.or.cache%source/=source.or.cache%lineage/=lineage.or.cache%revision/=revision)return
+    if(cache%owner_node/=owner_node.or.cache%activation_epoch/=activation_epoch)return
+    if(.not.all(ieee_is_finite([query_day,lag_days])))return
+    if(query_day<cache%begin_day.or.query_day>cache%end_day.or.lag_days<0)return
+    elapsed=query_day-cache%begin_day
+    if(lag_days>elapsed)return
+    left_elapsed=elapsed-lag_days
+    zright=(elapsed-cache%half_width)/cache%half_width
+    zleft=(left_elapsed-cache%half_width)/cache%half_width
+    ! Simultaneous Horner divided difference. Never subtract two nearly
+    ! equal clock values; at lag0 this is the polynomial derivative.
+    if(.not.tick())return
+    at_left=cache%polynomial(ubound(cache%polynomial,1));difference=0
+    do i=ubound(cache%polynomial,1)-1,0,-1
+      if(.not.tick())return
+      difference=difference*zright+at_left
+      at_left=at_left*zleft+cache%polynomial(i)
+    enddo
+    value=difference/cache%half_width
+    allocate(recent(size(cache%recent_ages)))
+    do i=1,size(recent)
+      if(.not.tick())return
+      if(cache%recent_weights(i)==0)then
+        recent(i)=0;cycle
+      endif
+      recent(i)=cache%recent_weights(i)/(sqrt(cache%recent_ages(i)+elapsed)+ &
+        sqrt(cache%recent_ages(i)+left_elapsed))
+    enddo
+    value=value+pair_sum(recent,1,size(recent));error=cache%mean_error
+    if(.not.all(ieee_is_finite([value,error])).or.value<0)return
+    result%value=value;result%error_allowance=error
+    result%lower=max(0d0,ieee_next_after(value-error,-huge(value)))
+    result%upper=ieee_next_after(value+error,huge(value));result%valid=.true.;result%status=1
+  contains
+    logical function tick() result(ok)
+      result%work_used=result%work_used+1;ok=result%work_used<=limit
+      if(.not.ok)result%status=2
+    end function
+  end subroutine evaluate_material_age_cache_mean
 
   recursive pure function pair_sum(values,first,last) result(total)
     real(real64),intent(in)::values(:)
