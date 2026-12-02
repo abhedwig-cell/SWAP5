@@ -14,7 +14,7 @@ R=Path(__file__).resolve().parents[2]
 PREFIX='integration/f-ci/nomacro-complete01/'
 SELF='tests/nomacro_drainage/aquifer_stock_precision40_verify.py'
 PARENT='e59b1d01296579f7c5eb539d0a2e94d4510afb3a'
-SEALED='0000000000000000000000000000000000000000'
+SEALED='8afc784f02812d56af70258d93ae1613daf3d0c1'
 SHA=lambda b:hashlib.sha256(b).hexdigest()
 git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
 def data_source():return GitArchiveSource(R,git('rev-parse','HEAD').decode().strip())
