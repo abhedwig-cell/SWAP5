@@ -38,6 +38,9 @@ def selection(project):
     if project.solute and (nprint!=1 or monthly or dates or requested!=1 or perstep):
         raise ValueError('Original CDE output currently requires daily interval reset cadence')
     for key,value in dict(SWSNOW=0,SWBR=0,SWHYST=0,SWFROST=0,SWDRA=1,SWMETDETAIL=0).items():
+        if key=='SWMETDETAIL':
+            from ria12_detailed_weather import enabled as detailed_weather_enabled
+            if detailed_weather_enabled(project):continue
         if key=='SWBR' and not project.solute and not project.age:
             from ria12_active_state import selected as active_ria_selected
             active_ria=active_ria_selected(project)

@@ -42,6 +42,9 @@ def text_domain(text,original_output=True):
     s=switches(active)
     fixed=dict(SWMACRO=0,SWSOPHY=0,SWHYST=0,SWFROST=0,
                SWMETDETAIL=0,SWMONTH=0,SWODAT=0,SWRES=1)
+    from ria12_detailed_weather import text_domain as detailed_weather_domain
+    detailed=detailed_weather_domain(text,original_output)
+    if detailed is not None:fixed.pop('SWMETDETAIL')
     # Original read_solute_cde reads its private SWBR only for SWSOLU=1.
     # Water-only inputs may retain or omit that inactive card. Active CDE
     # uses the existing aquifer ledger, native state and private selector owner.
