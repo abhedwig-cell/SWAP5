@@ -5,6 +5,7 @@ R=Path(__file__).resolve().parents[2];sys.path[:0]=[str(R/'app/hybrid_water'),st
 from explicit_bottom9_runtime import m
 from daily_coupling import CoupledDailyColumn
 from active_tillage43 import POLICY
+from active_tillage47_current_reader import current_origin
 SHA=lambda b:hashlib.sha256(b).hexdigest()
 
 def controls(inputs,build,reference,prior_profile,out,origin_day=14):
@@ -17,14 +18,20 @@ def controls(inputs,build,reference,prior_profile,out,origin_day=14):
   actual={k:v for k,v in trial.budget.items() if k not in ('candidate_only','committed','revision','active_tillage_state','coupling')};expected={k:rows[index][k] for k in actual};assert actual==expected,[k for k in actual if actual[k]!=expected[k]]
  try:
   origin=full/f'accepted-column-1-day-{origin_day}.zip';original_origin_sha256=SHA(origin.read_bytes())
+  with zipfile.ZipFile(origin) as z:original_binding=json.loads(z.read('checkpoint.json'))['binding']
+  if original_binding!=meta['binding']:
+   origin,seam=current_origin(inputs,build,reference,project,prior,full,origin_day,out/'current-reader-origin')
+   q['actual_current_reader_origin']=seam
+  actual_origin_sha256=SHA(origin.read_bytes())
   c=CoupledDailyColumn(build,reference,out/'external',project,'tillage47-original-output',origin=origin,day=origin_day,adopt_native=True)
-  trial=c.prepare();compare(trial,origin_day);trial_raw=trial.budget;assert c.day==origin_day;c.discard(trial);assert c.day==origin_day and SHA(origin.read_bytes())==original_origin_sha256
+  trial=c.prepare();compare(trial,origin_day);trial_raw=trial.budget;assert c.day==origin_day;c.discard(trial);assert c.day==origin_day and SHA(origin.read_bytes())==actual_origin_sha256
   replay=c.prepare();assert replay.budget==trial_raw;c.accept(replay);assert c.day==origin_day+1 and c.revision==1
   with zipfile.ZipFile(c.checkpoint) as z:first_macro=z.read('macro.bin');first_manifest=json.loads(z.read('checkpoint.json'))
   assert first_manifest['binding']==c.binding
   recovered=CoupledDailyColumn(build,reference,out/'recovered',project,'tillage47-original-output',origin=c.checkpoint,day=origin_day+1)
   endpoint=recovered.prepare();compare(endpoint,origin_day+1);recovered.discard(endpoint);assert recovered.day==origin_day+1 and recovered.revision==1
-  q.update(status='CURRENT_GENERAL_CALENDAR_TILLAGE_PUBLIC_DISCARD_EXACT_REPLAY_ACCEPT_AND_DISK_RECOVERY_PASS',discard_no_state_advance=True,replay_exact=True,accept_exact=True,recovered_following_day_exact=True,genuine_current_native_sha256=SHA(first_macro),physical_days_per_trial=[1,1,1],accepted_current_reader_days=1,public_endpoints=4,origin_day=origin_day,original_origin_sha256=original_origin_sha256)
+  assert SHA((full/f'accepted-column-1-day-{origin_day}.zip').read_bytes())==original_origin_sha256
+  q.update(status='CURRENT_GENERAL_CALENDAR_TILLAGE_PUBLIC_DISCARD_EXACT_REPLAY_ACCEPT_AND_DISK_RECOVERY_PASS',discard_no_state_advance=True,replay_exact=True,accept_exact=True,recovered_following_day_exact=True,genuine_current_native_sha256=SHA(first_macro),physical_days_per_trial=[1,1,1],accepted_current_reader_days=1,public_endpoints=4,origin_day=origin_day,original_origin_sha256=original_origin_sha256,actual_public_origin_sha256=actual_origin_sha256,actual_current_reader_checkpoint=str(c.checkpoint))
  except Exception as error:q.update(status='FAILED_CURRENT_GENERAL_CALENDAR_TILLAGE_PUBLIC_TRANSACTIONS_NOT_QUALIFIED',error=repr(error));raise
  finally:save()
  assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip()==head

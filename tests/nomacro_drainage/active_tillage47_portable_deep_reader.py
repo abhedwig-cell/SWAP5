@@ -10,11 +10,15 @@ import argparse
 p=argparse.ArgumentParser()
 p.add_argument('--optimization',required=True)
 for n in ('batch','reference-work','output'):p.add_argument('--'+n,type=Path,required=True)
+p.add_argument('--reader-build-root',type=Path,required=True)
 a=p.parse_args();SHA=lambda b:hashlib.sha256(b).hexdigest();root=a.output;root.mkdir();reports=[]
 for opt in (a.optimization,):
  batch=json.loads((a.batch).read_bytes())
  for case,day in [(f'model{m}-redist{r}-calendar-depths{h}'+('-future' if future else ''),d) for h in (3,4,5) for m,r,future,d in [(1,2,False,6),(3,1,False,10),(3,1,False,16),(3,1,False,31),(3,2,True,4)]]:
-  item=next(v for v in batch['contexts'] if v['case']==case);profile=Path(item['runtime']);q=json.loads((profile/'RESULT.json').read_bytes());build=Path(item['bundle']);project=m.e.load(q['input_root'],original_output=True,time_step_policy='configured-dtmax-physical-growth-v2',tillage_reference=POLICY);meta,inputs=m.validate_bundle(build,a.reference_work,project)
+  item=next(v for v in batch['contexts'] if v['case']==case);profile=Path(item['runtime']);q=json.loads((profile/'RESULT.json').read_bytes());original_build=Path(item['bundle']);build=a.reader_build_root/case/'bundle';project=m.e.load(q['input_root'],original_output=True,time_step_policy='configured-dtmax-physical-growth-v2',tillage_reference=POLICY);meta,inputs=m.validate_bundle(build,a.reference_work,project)
+  from active_tillage47_current_reader import guard_inverse
+  inverse=guard_inverse(original_build,build);original_meta=json.loads((original_build/'BUILD.json').read_bytes())
+  assert SHA((original_build/'BUILD.json').read_bytes())==q['actual_BUILD_sha256']
   source=profile/'trajectory'/f'accepted-column-1-day-{day}.zip'
   with zipfile.ZipFile(source) as z:raw=z.read('macro.bin')
   total=struct.unpack_from('<q',raw,len(raw)-8)[0];footer=len(raw)-total;payload=footer+160;_,phase,nl,nn,nc=struct.unpack_from('<5i',raw,payload+136);at=payload+164
@@ -60,11 +64,12 @@ for opt in (a.optimization,):
    edited('valid-shallower-complete-horizon-context',edits)
   observed=[]
   for name,value in [('genuine-before',raw),*variations,('genuine-after',raw)]:
-   target=root/f'{opt}-{case}-day{day}'/name;target.mkdir(parents=True);origin=target/'origin';receipt=m.h.verify_checkpoint(source,day,meta['binding'],origin);(origin/'macro.bin').write_bytes(value);worker=target/'original';m.h.prepare_column(inputs,worker,m.h.ColumnStart('original',day,origin,receipt),True,True,project)
+   target=root/f'{opt}-{case}-day{day}'/name;target.mkdir(parents=True);origin=target/'origin';receipt=m.h.verify_checkpoint(source,day,original_meta['binding'],origin);(origin/'macro.bin').write_bytes(value);worker=target/'original';m.h.prepare_column(inputs,worker,m.h.ColumnStart('original',day,origin,receipt),True,True,project)
    p=subprocess.run([str(m.h.executable(build,'day_donor')),'./swap.swp'],cwd=worker,input=b'0 0\n',capture_output=True,timeout=20);(target/'donor.stdout').write_bytes(p.stdout);(target/'donor.stderr').write_bytes(p.stderr);ready=b'HYBRID_READY' in p.stdout;assert b'HYBRID_DAY_RETURN' not in p.stdout
    try:validate_candidate(value,receipt,project)
    except ValueError as error:refusal=str(error)
    else:refusal=None
    genuine=name.startswith('genuine');assert ready==genuine and (refusal is None)==genuine,(case,day,name,p.stderr[-500:]);observed.append(dict(role=name,sha256=SHA(value),ready=ready,returncode=p.returncode,receipt_refusal=refusal))
-  reports.append(dict(case=case,optimization=opt,day=day,phase=phase,actual_binary_producer=q['actual_binary_producer_source'],actual_BUILD_sha256=SHA((build/'BUILD.json').read_bytes()),actual_original_checkpoint_sha256=SHA(source.read_bytes()),controls=observed,physical_model_days=0));print('ACTUAL_UNIFORM_HORIZON_DEEP_COUNTER_AND_SELECTED_TABLE_CONTROLS_PASS',opt,case,day,len(observed),flush=True)
-(root/'RESULT.json').write_text(json.dumps(dict(contexts=reports,status='TWELVE_ACTUAL_UNIFORM_HORIZON_COMPILED_COUNTER_SLICE_HORIZON_AND_SELECTED_TABLE_CONTROLS_PASS',physical_model_days=0),indent=2)+'\n')
+  reports.append(dict(case=case,optimization=opt,day=day,phase=phase,actual_original_binary_producer=q['actual_binary_producer_source'],actual_reader_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip(),guard_inverse=inverse,actual_reader_BUILD_sha256=SHA((build/'BUILD.json').read_bytes()),actual_original_checkpoint_sha256=SHA(source.read_bytes()),controls=observed,physical_model_days=0));print('ACTUAL_GENERAL_CALENDAR_CURRENT_READER_CONTROLS_PASS',opt,case,day,len(observed),flush=True)
+assert len(reports)==15
+(root/'RESULT.json').write_text(json.dumps(dict(contexts=reports,status='FIFTEEN_ACTUAL_GENERAL_CALENDAR_CURRENT_COMPILED_READER_CONTEXTS_PASS',physical_model_days=0,original_checkpoint_or_BUILD_rebound=False),indent=2)+'\n')

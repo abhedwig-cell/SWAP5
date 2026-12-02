@@ -53,3 +53,15 @@ producer BUILD/native identities. Compile corrected reader bundles separately,
 verify a precise guard-only program inverse and genuine old-native acceptance,
 and exercise current native/public controls. No qualified full warm period is
 selected again solely for this restore validation change.
+
+Current-reader public seams keep the strict foreign-build refusal. A genuine
+old native checkpoint is first verified with its original build binding. After
+an exact generated-program guard-only inverse, the current reader executes one
+day and publishes its own checkpoint with its actual build identity. Its native
+and result.end bytes must exactly match the retained original warm day. The
+unchanged public API then exercises discard/replay/accept/disk recovery from
+that genuinely produced current checkpoint. This is an explicit test seam,
+not metadata rebinding or a relaxed public origin policy. Record the one-day
+postimage cost separately from the public trial costs. Compile nine selected
+reader contexts per optimization/platform; reuse each reader for its selected
+transition controls, without reexecuting the completed full warm periods.
