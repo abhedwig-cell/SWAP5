@@ -12,11 +12,12 @@ def windows_path(store,path):
   if value==original or value.startswith(original+'/'):return target+value[len(original):]
  raise ValueError('Unmapped retained Windows path: '+value)
 
-def audit(proof):
+def audit(proof,platforms=('Windows','Ubuntu')):
+ assert platforms in [('Windows',),('Windows','Ubuntu')]
  records=[]
  with ExitStack() as stack:
   local=Archive(proof,'TILLAGE44_WINDOWS_TARGETED_CONTROLS_RAW_V1',stack)
-  for platform in ('Windows','Ubuntu'):
+  for platform in platforms:
    for opt in ('O0','O2'):
     host=Archive(proof,'TILLAGE44_'+('WINDOWS_'+opt+'_HOST_COHORT_RAW_V1' if platform=='Windows' else 'UBUNTU_'+opt+'_ORIGINAL_ARTIFACT_V1'),stack)
     if platform=='Windows':
@@ -75,5 +76,5 @@ def audit(proof):
    assert c['actual_original_BUILD_sha256']==SHA(prior.get(prefix+'BUILD.json')) and emission['generated']==meta['identity']['donor_generated']
    for name,digest in emission['generated'].items():
     raw=local.get('work/tillage44-one-type-source-bridge-v2/'+case+'-'+opt+'/'+name);assert SHA(raw)==digest and raw==prior.get(prefix+name)
- assert len(records)==16 and sum(v['compiled_native_refusals'] for v in records)==104
- return dict(status='SIXTEEN_GENUINE_NATIVE_CONTEXTS_104_COMPILED_REFUSALS_64_PUBLIC_ENDPOINTS_48_EARLY_REFUSALS_AND_SIX_ONE_TYPE_BRIDGES_PASS',native_contexts=records,compiled_native_refusals=104,public_interface_endpoints=64,early_whole_public_refusals=48,compiler_executions=0,model_executions=0,full_qualified_periods_reexecuted=0)
+ assert len(records)==8*len(platforms) and sum(v['compiled_native_refusals'] for v in records)==52*len(platforms)
+ return dict(status='GENUINE_MULTITYPE_NATIVE_PUBLIC_PREFLIGHT_AND_UNCHANGED_ONE_TYPE_BRIDGES_INDEPENDENT_PASS',platforms=list(platforms),native_contexts=records,compiled_native_refusals=52*len(platforms),public_interface_endpoints=32*len(platforms),early_whole_public_refusals=24*len(platforms),compiler_executions=0,model_executions=0,full_qualified_periods_reexecuted=0)

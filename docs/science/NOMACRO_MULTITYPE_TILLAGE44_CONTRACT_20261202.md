@@ -1,6 +1,6 @@
-# Same-horizon multi-type tillage44 draft contract
+# Same-horizon multi-type tillage44 contract
 
-Status: implementation started on the actual44 branch; no44 host or canonical admission claim. Actual parent43 merge is
+Status: Windows/Ubuntu O0/O2 host cohorts independently pass; current portable interface and canonical admission gates remain pending. Actual parent43 merge is
 acc76e66f62f85d0dce97d4d58d8734420762c78. Its genuine final admission data is ab7d1b3f7db4c69699b4812260f31d2254058d06.
 
 The physical reference, original nraidt use, density/hydraulic equations,
@@ -36,3 +36,13 @@ and actual canonical receipt. Unchanged qualified full periods are inherited.
 Overall functional closure remains PARTIAL_DENOMINATOR_UNKNOWN; whole science
 remains NOT_QUALIFIED; named fixed RC3 remains unchanged. A successful batch is
 an intermediate result and the migration continues automatically.
+
+The retained host campaign has 28 genuine contexts, 980 primary days and 116
+exact cold windows. Every case has 35 independently observed daily native
+states. Original source identities remain d37d61e6b8461390ae207971907cd1e1c7c1ac84
+for the first Windows O0 host and d4067f3b433a2206b607bf22f91cb276b013caa4 for
+the other compiled hosts. The actual first completed period is reused with its
+original identity. No unchanged full period was repeated. Four original host
+archives are retained on the data lineage beginning at
+0c0361e2ca92f66d04f14e97f915b2d7265f0be9; subsequent custody includes the genuine
+Windows targeted controls and the failed first source-only harness comparison.
