@@ -32,7 +32,7 @@ def inverse():
  return dict(actual_first_compiled_source=EMISSION_SOURCE,subsequent_production_source_unchanged=True,sole_production_delta='Explicit complete-first-horizon multiple types and immutable selected-type/counter reader',physical_reference_equations_or_nraidt_substitution_changed=False,old_SOURCE_BUILD_or_native_rebound=False)
 
 def validate_raw(proof):
- assert len(EXPECTED)==7,'Complete current raw inventory has not been sealed'
+ assert len(EXPECTED)==8,'Complete current raw inventory has not been sealed'
  with ExitStack() as stack:
   for stem,(digest,manifest_digest) in EXPECTED.items():
    assert SHA((proof/(stem+'.json')).read_bytes())==manifest_digest,'Changed original raw manifest: '+stem
@@ -75,7 +75,16 @@ def science(proof,parent):
  from active_tillage44_control_science import audit
  host=host_cohorts(proof);assert (host['contexts'],host['primary_days'],host['exact_cold_windows'])==(28,980,116)
  controls=audit(proof);assert controls['platforms']==['Windows','Ubuntu'] and (controls['compiled_native_refusals'],controls['public_interface_endpoints'],controls['early_whole_public_refusals'])==(104,64,48)
- return dict(status='TWENTY_EIGHT_GENUINE_MULTITYPE_HOST_CONTEXTS_NATIVE_PUBLIC_AND_TRUE_PARENT_ADMISSION_PASS',actual_host=host,actual_native_public_and_source_bridges=controls,inherited_actual_canonical=parent,synthetic_inputs_not_authentic_historical_field_case=True,no_full_qualified_periods_reexecuted=True)
+ with ExitStack() as stack:
+  ci=Archive(proof,'TILLAGE44_QUALIFICATION_CI_CUSTODY_RAW_V1',stack);custody=json.loads(ci.get('TILLAGE44_QUALIFICATION_CI_CUSTODY_V1.json'));assert len(custody['jobs'])==4 and custody['decoded_text_not_claimed_as_direct_HTTP_response']
+  for item in custody['jobs']:
+   runraw=ci.get('TILLAGE44_QUALIFICATION_RUN_'+str(item['run'])+'_ORIGINAL_API_V1.json');jobraw=ci.get('TILLAGE44_QUALIFICATION_JOB_'+str(item['job'])+'_ORIGINAL_API_V1.json');r,j=json.loads(runraw),json.loads(jobraw)
+   assert SHA(runraw)==item['actual_run_api_sha256'] and SHA(jobraw)==item['actual_job_api_sha256']
+   assert r['conclusion']==j['conclusion']=='success' and j['run_id']==r['id']==item['run'] and j['id']==item['job'] and r['head_sha']==j['head_sha']==item['actual_source']
+   log=ci.get(item['decoded_UTF8_payload']);assert SHA(log)==item['sha256'] and len(log)==item['bytes'] and log.decode('utf-8').startswith('\ufeff') and item['actual_source'].encode() in log
+   assert item['original_HTTP_log_bytes_claimed'] is False and item['decoded_text_normalized'] is False
+   assert not git('diff','--name-only',item['actual_source'],'HEAD','--','app','src','tools','reference')
+ return dict(status='TWENTY_EIGHT_GENUINE_MULTITYPE_HOST_CONTEXTS_NATIVE_PUBLIC_AND_TRUE_PARENT_ADMISSION_PASS',actual_host=host,actual_native_public_and_source_bridges=controls,qualification_CI=custody,inherited_actual_canonical=parent,synthetic_inputs_not_authentic_historical_field_case=True,no_full_qualified_periods_reexecuted=True)
 
 def guard_previous_source():
  source();proof=data_source();validate_raw(proof);parent=parent_admission(proof);science(proof,parent);return True
