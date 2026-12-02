@@ -51,10 +51,20 @@ remains literal. New SW5TXI01/SW5TXP01/S5TXJ001 codecs bind its real physical SH
 `b7798e9a377756835da18f8c2958794983c7b4f70237082053b315c539939190`;
 all previous reference modules and streams remain unchanged.
 
-Next: compile the authentic model2 texture-reader/domain controls, including
-unused models and unaffected deep zero clay, then qualify weighted composition
-and native rollback on the new exact reference. Preserve original inputs/build/
-log/source bytes and all failure roles.
+Actual source`b5ce42dd4933a5ebdc46e302cfc49738ea4c8322` passes original Windows
+O0/O2 texture controls: model2 reloads every authentic silt/clay value without
+heat; models1/3 leave explicit canaries untouched. Seven domain outcomes per
+optimization distinguish valid input, active zero clay, active nonfinite silt,
+active out-of-range clay, unaffected deep zero clay and unused models1/3. No
+management or physical model period executes. The initial harness module-import
+compiler failure on`468cf57352a6c11ca8904cdb1b1bd6bdba1c6c1e` is retained; O2
+had not executed at that failure. Only the diagnostic import was repaired.
+
+Next: qualify the joined model2 read, density update and unchanged weighted-water
+operator, then native rollback on the new exact reference. The latter adds real
+previous-reference native streams as foreign-source refusal controls, preserving
+their actual source`89cac208f116b64ec26135f8cfd70c780eea75d9` and accepted Git raw
+archive. Preserve original inputs/build/log/source bytes and all failure roles.
 Reader work must request silt/clay only for model2, retain the original reader
 context and explicitly refuse its undefined zero-clay ratio without an invented
 epsilon. Full event/process-history semantics require their own owned history.
