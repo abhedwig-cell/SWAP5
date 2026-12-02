@@ -1,17 +1,46 @@
 """Actual active-tillage host trajectory and exact own cold/output windows."""
-import argparse,hashlib,json,subprocess,sys,time
+import argparse,hashlib,json,subprocess,sys,time,zipfile
 from pathlib import Path
 R=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(R/'tests/nomacro_drainage'),str(R/'tests/nomacro_scheduled_subsurface'),str(R/'app/hybrid_water')]
-from explicit_bottom9_runtime import m,own
+from explicit_bottom9_runtime import m
+from original_output_files import compare
+from groundwater_water_output import metadata as output_metadata
 from active_tillage43 import POLICY,metadata
 SHA=lambda b:hashlib.sha256(b).hexdigest()
+
+def own(build,reference,project,full,data,start,end,out,existing=None):
+    meta,case=m.validate_bundle(build,reference,project)
+    source=full/f'accepted-column-1-day-{start}.zip';digest=m.sha(source)
+    reused=existing is not None
+    if reused:
+        out=existing;seconds=0.0
+    else:
+        origin=out.with_name(out.name+'-origin');receipt=m.h.verify_checkpoint(source,start,meta['binding'],origin);out.mkdir()
+        result,seconds=m.bounded(90,lambda:m.h.run(m.h.executable(build,'day_donor'),m.h.executable(build,'day_kernel'),case,out,end,checkpoint_day=start,origin=origin,origin_receipt=receipt,runtime=True,publish_day=end,checkpoint_binding=meta['binding'],model=project.model,project=project))
+        assert result['first_refusal'] is None,result
+    actual=m.rows(out);m.check(actual);expected=data[start:end]
+    # Compare every physical observation, including the always-emitted tillage
+    # memory. The extra complete-state receipt is present only on checkpoint
+    # days. Keep the original dictionaries/streams unchanged and check all
+    # overlapping complete receipts and exact complete native endpoints below.
+    for warm,cold in zip(expected,actual):
+        if 'active_tillage_state' in warm and 'active_tillage_state' in cold:
+            assert warm['active_tillage_state']==cold['active_tillage_state']
+    view=lambda rows:m.physical([{k:v for k,v in row.items() if k!='active_tillage_state'} for row in rows])
+    assert len(actual)==end-start and view(actual)==view(expected)
+    with zipfile.ZipFile(full/f'accepted-column-1-day-{end}.zip') as a,zipfile.ZipFile(out/f'accepted-column-1-day-{end}.zip') as b:
+        assert a.read('macro.bin')[:8]==m.e.auxiliary_magic(project)
+        for name in ['result.end','macro.bin']:assert a.read(name)==b.read(name),name
+    outputs=compare(full/'original',out/'original',output_metadata(project),start,end,project.start_date)
+    assert m.sha(source)==digest
+    return dict(start=start,end=end,exact_physical=True,exact_complete_native=True,exact_user_output=outputs,origin_unchanged=True,seconds=seconds,actual_output=str(out),reused_existing_actual_cold_window=reused,optional_checkpoint_metadata_not_a_physical_observation=True)
 
 def main():
     p=argparse.ArgumentParser()
     for name in ['input','reference-work','bundle','output']:p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--binary-producer',required=True);p.add_argument('--optimization',choices=['O0','O2'],required=True)
-    p.add_argument('--days',type=int,choices=[2,35],default=35);a=p.parse_args()
+    p.add_argument('--days',type=int,choices=[2,35],default=35);p.add_argument('--reuse-trajectory-from-profile',type=Path);a=p.parse_args()
     git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
     head=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain=v1','--untracked-files=all','--','app','src','tools','tests','reference')
     assert not git('diff','--name-only',a.binary_producer,head,'--','app','src','tools','reference'),'Changed actual program dependency; cannot reuse original binary'
@@ -24,10 +53,20 @@ def main():
     try:
         windows=[(1,2)] if a.days==2 else [(1,3),(14,16),(32,35)]
         snapshots={v for low,high in windows for v in range(max(1,low-1),high+1)}
-        q['trajectory'],data=m.trajectory(a.bundle,a.reference_work,project,a.output/'trajectory',a.days,snapshots,180)
+        if a.reuse_trajectory_from_profile:
+            prior_raw=(a.reuse_trajectory_from_profile/'RESULT.json').read_bytes();prior=json.loads(prior_raw)
+            assert prior['actual_binary_producer_source']==a.binary_producer and prior['actual_BUILD_sha256']==SHA(build)
+            assert prior['optimization']==a.optimization and prior['days']==a.days and prior['input_inventory']==q['input_inventory']
+            assert prior['trajectory']['status']=='SHORT_PASS' and prior['trajectory']['days']==a.days
+            full=a.reuse_trajectory_from_profile/'trajectory';data=m.rows(full);m.check(data)
+            q['trajectory']=prior['trajectory'];q['reused_actual_warm_profile']=dict(path=str(a.reuse_trajectory_from_profile),original_RESULT_sha256=SHA(prior_raw),original_observer_status=prior['status'],original_observer_error=prior.get('error'),original_records_rewritten=False)
+        else:
+            full=a.output/'trajectory';q['trajectory'],data=m.trajectory(a.bundle,a.reference_work,project,full,a.days,snapshots,180)
         q['cold']=[];save()
         for low,high in windows:
-            q['cold'].append(own(a.bundle,a.reference_work,project,a.output/'trajectory',data,low,high,a.output/('own-'+str(low))));save()
+            existing=(a.reuse_trajectory_from_profile/('own-'+str(low))) if a.reuse_trajectory_from_profile else None
+            if existing is not None and not (existing/f'accepted-column-1-day-{high}.zip').is_file():existing=None
+            q['cold'].append(own(a.bundle,a.reference_work,project,full,data,low,high,a.output/('own-'+str(low)),existing));save()
         q['status']='ACTUAL_TILLAGE_HOST_PHYSICAL_NATIVE_EXACT_COLD_AND_ORIGINAL_OUTPUT_PASS_NOT_ADMITTED'
     except Exception as error:q.update(status='FAILED_ACTUAL_TILLAGE_HOST_NOT_QUALIFIED',error=repr(error));raise
     finally:q['seconds']=time.perf_counter()-start;save()
