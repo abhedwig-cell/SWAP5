@@ -1,11 +1,12 @@
 """Selected unchanged native/FMR controls for bounded adjacent-time search."""
 import sys
 import json
+import os
 from run_science03_cold_material import PREVIOUS
 from run_science03_saturated_material import build
 from run_science03_arrival_cold import sealed
 
-ROOT=PREVIOUS.parent/'adjacent-integrated';ROOT.mkdir(exist_ok=True)
+ROOT=PREVIOUS.parent/os.environ.get('SWAP5_ROOT_SEARCH_REGRESSION_DIR','adjacent-integrated');ROOT.mkdir(exist_ok=True)
 
 
 def run(opt,action):

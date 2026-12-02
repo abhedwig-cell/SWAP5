@@ -29,6 +29,11 @@ module mod_macropore_arrival_source
     type(macropore_continuation_state_t)::origin
     type(macropore_history_reference_config_t)::config
     type(material_age_cache_t)::prefix
+    integer,allocatable::birth_frames(:)
+    real(real64),allocatable::birth_amplitude(:,:),birth_age(:,:)
+    real(real64)::birth_geometry=0,initial_birth_amplitude=0
+  contains
+    procedure,public::birth_reference=>evaluate_planned_birth_reference
   end type
   public::evaluate_arrival_front_source
   public::evaluate_grown_arrival_front_source
@@ -55,13 +60,152 @@ contains
     type(material_age_cache_build_t),intent(out)::report
     integer,intent(in),optional::work_limit
     type(grown_arrival_context_t)::local
+    integer::limit
     report=material_age_cache_build_t()
     call build_history_prefix_age_cache(accepted,config,node,end_day,.5d0,2d-15,local%prefix,report,work_limit, &
       mean_absolute_tolerance=1d-16)
     if(.not.report%valid)return
-    local%origin=accepted;local%config=config;local%owner_node=node;local%end_day=end_day;local%valid=.true.
+    local%origin=accepted;local%config=config;local%owner_node=node;local%end_day=end_day
+    limit=20000
+    if(present(work_limit))limit=work_limit
+    call prepare_birth_reference_plan(local,report,limit)
+    if(.not.report%valid)return
+    local%valid=.true.
     context=local
   end subroutine
+  subroutine prepare_birth_reference_plan(context,report,limit)
+    type(grown_arrival_context_t),intent(inout)::context
+    type(material_age_cache_build_t),intent(inout)::report
+    integer,intent(in)::limit
+    integer::i,j,k,n,node,nq
+    real(real64)::normal,alpha,smax,C,height,duration,width,u,deficit,seed,length
+    report%valid=.false.;node=context%owner_node;n=0;nq=size(context%config%source_nodes)
+    ! The successful prefix constructor has validated the full raw history,
+    ! config and constant geometry. Its exact immutable owner is retained.
+    if(context%origin%num_domains/=1)return
+    associate(h=>context%origin%material_history,cfg=>context%config)
+      allocate(context%birth_frames(size(h%frames)))
+      do i=1,size(h%frames)
+        if(.not.tick())return
+        if(h%frames(i)%node/=node.or.h%frames(i)%activation_epoch/=h%activation_epoch(node))cycle
+        n=n+1;context%birth_frames(n)=i
+      enddo
+      if(n<1)return
+      context%birth_frames=context%birth_frames(:n)
+      allocate(context%birth_amplitude(nq,n),context%birth_age(nq,n))
+      context%birth_amplitude=0;context%birth_age=0
+      normal=cfg%theta_s(node)-cfg%theta_r(node);alpha=cfg%sorptivity_alpha(node);smax=cfg%sorptivity_max(node)
+      C=sum(h%frames(context%birth_frames(1))%capacity_begin_cm);height=cfg%height_cm(node)
+      context%birth_geometry=(4*cfg%nominal_wall_fraction(1,node)/cfg%diameter_cm(node))*sqrt(1-C/height)
+      if(.not.tick())return
+      i=context%birth_frames(1)
+      seed=smax*((cfg%theta_s(node)-h%frames(i)%theta_begin)/normal)**alpha
+      context%initial_birth_amplitude=context%birth_geometry*seed*h%frames(i)%wet_upper_begin_cm(1)/ &
+        h%matrix_reference_volume_cm(node)
+      do k=1,n
+        i=context%birth_frames(k)
+        associate(f=>h%frames(i))
+          duration=f%end_day-f%begin_day
+          ! Retain the literal old full-frame multiply/divide order.
+          width=(f%wet_upper_end_cm(1)-f%wet_upper_begin_cm(1))*duration/duration
+          if(width==0)cycle
+          do j=1,nq
+            if(.not.tick())return
+            u=(cfg%source_nodes(j)+1)/2
+            context%birth_age(j,k)=duration*u*u
+            deficit=(cfg%theta_s(node)-f%theta_begin)+ &
+              ((cfg%theta_s(node)-f%theta_end)-(cfg%theta_s(node)-f%theta_begin))*(1-u*u)
+            seed=smax*(deficit/normal)**alpha;length=width*cfg%source_weights(j)*u
+            context%birth_amplitude(j,k)=context%birth_geometry*seed*length/h%matrix_reference_volume_cm(node)
+          enddo
+        end associate
+      enddo
+    end associate
+    report%valid=.true.;report%status=1
+  contains
+    logical function tick() result(ok)
+      report%work_used=report%work_used+1;ok=report%work_used<=limit
+      if(.not.ok)report%status=2
+    end function
+  end subroutine
+  subroutine evaluate_planned_birth_reference(context,query_day,result,limit)
+    class(grown_arrival_context_t),intent(in)::context
+    real(real64),intent(in)::query_day
+    type(macropore_history_reference_result_t),intent(out)::result
+    integer,intent(in)::limit
+    real(real64),allocatable::parts(:),errors(:)
+    real(real64)::duration,elapsed,width,u,age,deficit,seed,length,amplitude,amount
+    integer::node,k,i,j,n,depth,span
+    result=macropore_history_reference_result_t();node=context%owner_node;n=0
+    if(.not.context%valid.or.limit<1.or.limit>20000.or..not.ieee_is_finite(query_day))return
+    if(.not.allocated(context%birth_frames))return
+    associate(h=>context%origin%material_history,cfg=>context%config)
+      if(query_day<h%activation_begin_day(node).or.query_day>h%accepted_day)return
+      allocate(parts(1+size(context%birth_amplitude)),errors(1+size(context%birth_amplitude)))
+      if(.not.tick())return
+      if(context%initial_birth_amplitude>0)then
+        result%source_queries=result%source_queries+1
+        amount=context%initial_birth_amplitude*sqrt(query_day-h%activation_begin_day(node))
+        n=n+1;parts(n)=amount;errors(n)=32*epsilon(1d0)*abs(amount)
+      endif
+      do k=1,size(context%birth_frames)
+        if(.not.tick())return
+        i=context%birth_frames(k)
+        associate(f=>h%frames(i))
+          if(query_day<=f%begin_day)exit
+          duration=f%end_day-f%begin_day;elapsed=min(query_day,f%end_day)-f%begin_day
+          width=(f%wet_upper_end_cm(1)-f%wet_upper_begin_cm(1))*elapsed/duration
+          if(width==0)cycle
+          do j=1,size(cfg%source_nodes)
+            if(.not.tick())return
+            result%source_queries=result%source_queries+1
+            if(query_day>=f%end_day)then
+              age=(query_day-f%end_day)+context%birth_age(j,k)
+              amplitude=context%birth_amplitude(j,k)
+            else
+              u=(cfg%source_nodes(j)+1)/2;age=elapsed*u*u
+              deficit=(cfg%theta_s(node)-f%theta_begin)+ &
+                ((cfg%theta_s(node)-f%theta_end)-(cfg%theta_s(node)-f%theta_begin))* &
+                ((elapsed/duration)*(1-u*u))
+              seed=cfg%sorptivity_max(node)*(deficit/(cfg%theta_s(node)-cfg%theta_r(node)))**cfg%sorptivity_alpha(node)
+              length=width*cfg%source_weights(j)*u
+              amplitude=context%birth_geometry*seed*length/h%matrix_reference_volume_cm(node)
+            endif
+            if(amplitude==0)cycle
+            amount=amplitude*sqrt(age);n=n+1;parts(n)=amount;errors(n)=32*epsilon(1d0)*abs(amount)
+          enddo
+        end associate
+      enddo
+      result%reference=positive_sum(parts,1,n);result%error_allowance=positive_sum(errors,1,n)
+      depth=0;span=1
+      do while(span<n)
+        span=2*span;depth=depth+1
+      enddo
+      result%error_allowance=result%error_allowance+(32d0+4d0*depth)*epsilon(1d0)*abs(result%reference)
+      if(.not.all(ieee_is_finite([result%reference,result%error_allowance])))return
+      if(result%error_allowance>2d-15)return
+      result%valid=.true.;result%constant_geometry=.true.;result%status=1
+    end associate
+  contains
+    logical function tick() result(ok)
+      result%work_used=result%work_used+1;ok=result%work_used<=limit
+      if(.not.ok)result%status=2
+    end function
+  end subroutine
+  recursive pure function positive_sum(values,first,last) result(total)
+    real(real64),intent(in)::values(:)
+    integer,intent(in)::first,last
+    real(real64)::total
+    integer::middle
+    if(last<first)then
+      total=0
+    else if(first==last)then
+      total=values(first)
+    else
+      middle=first+(last-first)/2
+      total=positive_sum(values,first,middle)+positive_sum(values,middle+1,last)
+    endif
+  end function
   logical function context_matches(context,accepted,config,node,end_day) result(ok)
     type(grown_arrival_context_t),intent(in)::context
     type(macropore_continuation_state_t),intent(in)::accepted
@@ -268,7 +412,11 @@ contains
           result%stage='grown-past-zero-crossing'
           if(crossing_margin<=128*epsilon(1d0))return
           if(.not.room())return
-          call evaluate_history_reference(h,config,node,past_end,2d-15,birth_value,limit-result%work_used)
+          if(present(context))then
+            call context%birth_reference(past_end,birth_value,limit-result%work_used)
+          else
+            call evaluate_history_reference(h,config,node,past_end,2d-15,birth_value,limit-result%work_used)
+          endif
           result%work_used=result%work_used+birth_value%work_used
           if(.not.birth_value%valid)return
           past_gap_lower=Tnow-birth_value%reference-Terror-birth_value%error_allowance
@@ -423,7 +571,11 @@ contains
       if(.not.room())then
         alive=.false.;return
       endif
-      call evaluate_history_reference(accepted%material_history,config,node,birth,2d-15,birth_value,limit-result%work_used)
+      if(present(context))then
+        call context%birth_reference(birth,birth_value,limit-result%work_used)
+      else
+        call evaluate_history_reference(accepted%material_history,config,node,birth,2d-15,birth_value,limit-result%work_used)
+      endif
       result%work_used=result%work_used+birth_value%work_used
       if(.not.birth_value%valid)then
         if(birth_value%status==2)result%status=2

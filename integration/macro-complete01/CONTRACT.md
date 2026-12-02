@@ -225,3 +225,30 @@ flux difference is2.98e-19 and reference difference2.22e-21. This finite
 comparison and the declared family regime proof do not establish formal
 IEEE/all-quadrature bounds, time-converged closure history or full application
 admission. Those scientific gates remain open.
+
+`SCIENCE03_BIRTH_PLAN_QUALIFICATION.json` records proposal-local immutable
+chronological preparation in the existing grown scratch context. Constant
+geometry factors, completed-frame amplitudes and anchored ages are prepared
+once; every partial affine source frame retains its original evaluation and
+positive pair sums. Twenty literal chronological queries preserve reference,
+error and contribution-count semantics; matched-horizon grown source values
+and error bits are exact O0/O2. Wrong owner/config/horizon/geometry and late
+budget controls refuse. Failed preparation invalidates any previous plan.
+No accepted history is truncated or serialized differently.
+
+The selected grown native interval drops from8483to8362work with exact
+physical output, and its genuine late refusal/direct smaller retry remains.
+Existing static/grown FMR accepted/cold native owners, independent source,
+cell/CP/inventory/CRC and active/macro-free controls pass after fresh192-source
+closure. The harder own continuation still refuses20000work: root18692,
+preparation source start18709, then the remaining1290work is insufficient.
+The exact accepted owner survives both direct and restarted refusals. Useful
+bounded reuse does not establish a fully scalable history/event producer.
+
+Further work must distinguish the invariant of a fresh source at the exact
+owner/point/parameters from repeated execution of the same calculation.
+Any single-evaluation ownership proposal needs a separate private receipt
+contract, complete identity/horizon/error/budget bindings and negative
+controls before implementation. An unkeyed cached result may not replace
+the current fresh final gates. Full temporal and application admission stays
+open.
