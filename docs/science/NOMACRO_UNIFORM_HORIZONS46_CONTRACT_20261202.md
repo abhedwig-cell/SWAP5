@@ -29,3 +29,22 @@ coverage and the exact boundary scope must be stated by actual evidence.
 Global functional closure remains PARTIAL_DENOMINATOR_UNKNOWN, scientific
 equivalence NOT_QUALIFIED; named fixed RC3 stays unchanged. Completion of a batch
 does not finish the migration goal.
+
+Qualification checkpoint (not current-source or canonical admission): all84
+Windows/Ubuntu O0/O2 contexts pass at three, four and five complete horizons
+(50/120/600cm),2940 primary days and348 exact own cold windows. Independent
+per-horizon laws, all daily native/cache/stock observations,504 compiled native
+refusals,192 public endpoints and144 pre-worker refusals pass. All28 prior
+one-/two-horizon generated programs, flags and provider bytes remain exact;
+their qualified full periods were not repeated. The original integer-density
+RDDATA refusal before day1 remains a separate retained negative role. The real
+reader's real-number lexical correction changes no numerical density.
+
+Nine exact raw records are retained at
+`a7c3bb406c945397dd98f750dd0dcb56d92df651`, including the genuine refusal and
+the four terminal official qualification jobs/artifact identities. Current
+source ownership, ordinary publication, real same-body corruption controls and
+actual canonical postimage are still required. CI logs are explicitly decoded
+connector text with exact returned Unicode/UTF8 custody; direct HTTP log bytes
+are not claimed. Scientific artifact ZIP, native and executable bytes remain
+original and separately hashed.

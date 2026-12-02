@@ -5109,7 +5109,7 @@
     "authentic_historical_field_case": false
   },
   "tillage_uniform_horizons45": {
-    "status": "HOST_NATIVE_PUBLIC_QUALIFIED_CURRENT_PUBLIC_AND_CANONICAL_ADMISSION_PENDING",
+    "status": "CANONICALLY_ADMITTED_BOUNDED_SYNTHETIC_TWO_HORIZON_HOST",
     "actual_parent": "c56816e33e831470cf1ece797b49ca45b60bd067",
     "actual_parent_admission": "720342bb6a8f57f7a42d7fd9d820785dc44a6bc7",
     "actual_raw_data": "67cd76c381a15e95a3f04ad2d2d023c85059bbbd",
@@ -5126,7 +5126,7 @@
     "authentic_historical_field_case": false,
     "original_source_BUILD_or_native_rebound": false,
     "physical_equations_or_nraidt_substitution_changed": false,
-    "canonical_admission": false,
+    "canonical_admission": true,
     "full_historical_family_closed": "UNKNOWN",
     "remaining": [
       "Uniform tillage across more than two horizons",
@@ -5141,6 +5141,46 @@
       "FLKSATEXM",
       "SWDISCRVERT1"
     ],
-    "next": "Complete current registered public/ordinary publication, real same-body refusals and actual canonical admission, then next independent process batch"
+    "next": "Complete current registered public/ordinary publication, real same-body refusals and actual canonical admission, then next independent process batch",
+    "actual_merge": "4847907ec058c851b08d77a8e500fb205a3a13d3",
+    "actual_PR": 1838,
+    "actual_admission_data": "12f9814d3387e56330f2af0003e7db5dbd15f44f"
+  },
+  "tillage_uniform_horizons46": {
+    "status": "HOST_NATIVE_PUBLIC_QUALIFIED_CURRENT_PUBLIC_AND_CANONICAL_ADMISSION_PENDING",
+    "actual_parent": "4847907ec058c851b08d77a8e500fb205a3a13d3",
+    "actual_parent_admission": "12f9814d3387e56330f2af0003e7db5dbd15f44f",
+    "actual_raw_data": "a7c3bb406c945397dd98f750dd0dcb56d92df651",
+    "scope": "Uniform complete horizon boundaries at50/120/600cm in the original five-horizon profile; n-model1/2/3 and redistribution1/2, plus future first events; unchanged one-/two-horizon programs inherited exactly",
+    "actual_host_contexts": 84,
+    "actual_primary_days": 2940,
+    "exact_cold_windows": 348,
+    "daily_native_samples": 2940,
+    "compiled_native_refusals": 504,
+    "public_interface_endpoints": 192,
+    "early_public_refusals": 144,
+    "unchanged_prior_horizon_programs": 28,
+    "separate_first_two_day_component_primary_days": 2,
+    "original_zero_day_input_refusal_preserved": true,
+    "synthetic_inputs_explicitly_user_authorized": true,
+    "authentic_historical_field_case": false,
+    "original_source_BUILD_or_native_rebound": false,
+    "physical_equations_or_nraidt_substitution_changed": false,
+    "canonical_admission": false,
+    "full_historical_family_closed": "UNKNOWN",
+    "remaining": [
+      "Separate original-validity decision for mixed/partial event depths",
+      "Other historically valid weather/boundary/heat compositions",
+      "Authentic field calibration remains external"
+    ],
+    "originally_forbidden_not_migration_gaps": [
+      "SWSOLU>0",
+      "SWHYST>0",
+      "SWCROPSNM1",
+      "SWMACRO1",
+      "FLKSATEXM",
+      "SWDISCRVERT1"
+    ],
+    "next": "Complete current registered public/ordinary publication, genuine same-body refusals and actual canonical admission; then next independent process batch"
   }
 }
