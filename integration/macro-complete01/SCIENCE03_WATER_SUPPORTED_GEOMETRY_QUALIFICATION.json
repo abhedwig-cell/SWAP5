@@ -1,0 +1,186 @@
+{
+  "status": "NATIVE_WATER_SUPPORTED_GEOMETRY_ORIGINAL_CAPACITY_AND_CONSERVATIVE_COMPOSITION_PASSED",
+  "source_checkpoint": "b59ca6c91ea9d7770d11182f1e79b5933cba7670",
+  "native_component": "src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90",
+  "public_procedure": "retain_water_supported_macropore_geometry",
+  "component_added": true,
+  "runtime_default_behavior_changed": false,
+  "existing_procedure_tokens_unchanged": true,
+  "geometry_contract": {
+    "prediction": "Original soil shrinkage/subsidence and nominal domain partition provide an equilibrium candidate. They do not uniquely define the accepted capacity when existing water limits closure.",
+    "accepted_state": "Keep actual accepted per-domain/per-cell capacities as hysteresis state, in addition to water. Do not regenerate them from current theta or force an equilibrium domain ratio after a water-supported event.",
+    "closure": "For each standard pooled domain, compare the common candidate water total with predicted capacity. If it is larger, restore only positive losses of accepted capacity, using the original top-down prefix and proportional lost-capacity rule. Refuse an unrecoverable shortage or nonphysical total void volume; do not create an unbooked opening or matrix exchange.",
+    "common_state": "The caller supplies the same candidate domain water used in its residual. Geometry support is not independent post-convergence clipping. It must be recomputed as part of that coupled candidate before same-state acceptance.",
+    "transfer": "Capacity changes are not water transfers. Existing standard-storage composition retains domain water and redistributes it bottom-up. A local old water pocket exceeding a new cell capacity need not leave the domain if total capacity suffices.",
+    "shared_cell_geometry": "Actual cell void volume is the sum of supported domain capacities. The cell wall correction follows that actual total. Nominal domain weights remain distinct from hysteretic actual volume ratios; their material-wall interpretation must be bound explicitly in the coupled history owner.",
+    "scope": "Standard pooled domains, qualified here on surviving one/two-cell topologies. MB kinematic-wave geometry and arbitrary topology recovery are not qualified by these controls.",
+    "diagnostics": "As in original MPVOLUME(2), predicted subsidence/surface-entry diagnostics are carried separately from the restored capacity. No claim is made that a water-supported state satisfies the unconstrained single-valued theta-to-capacity formula. The selected owner must bind surface connectivity and geometry-reference epochs explicitly."
+  },
+  "source_comparison": "Actual unmodified original MPVOLUME(2) is linked to each native witness. Symmetric/asymmetric domain water, prefix restoration, enough total capacity despite local overflow, reopening and domain permutation agree in capacity within roundoff.",
+  "O0_O2_scope": "New native component and probe compiled O0/O2; original macropore object uses its named O0/O2 variant, unchanged original donor dependency pool is O2. This is not a full native Richards trajectory.",
+  "O0_O2_all_reported_values_and_component_checkpoint_bytes_exact": true,
+  "cases": [
+    {
+      "case": 1,
+      "work": 11,
+      "values": [
+        0.0,
+        0.020000000000000004,
+        0.020000000000000004,
+        0.08,
+        0.0,
+        0.0,
+        0.04,
+        0.04,
+        0.9591663046625439
+      ]
+    },
+    {
+      "case": 2,
+      "work": 9,
+      "values": [
+        0.0,
+        0.010000000000000002,
+        0.010000000000000002,
+        0.05,
+        0.0,
+        0.0,
+        0.04,
+        0.03,
+        0.9643650760992954
+      ]
+    },
+    {
+      "case": 3,
+      "work": 18,
+      "values": [
+        6.938893903907228e-18,
+        0.04999999999999999,
+        0.030000000000000002,
+        0.1,
+        0.0,
+        0.0,
+        0.030000000000000002,
+        0.02,
+        0.04,
+        0.02,
+        0.9746794344808963,
+        0.9695359714832658
+      ]
+    },
+    {
+      "case": 4,
+      "work": 14,
+      "values": [
+        0.0,
+        0.009999999999999998,
+        0.0,
+        0.039999999999999994,
+        -6.938893903907228e-18,
+        0.0,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.9797958971132712,
+        0.9797958971132712
+      ]
+    },
+    {
+      "case": 5,
+      "work": 16,
+      "values": [
+        0.0,
+        0.030000000000000002,
+        0.010000000000000002,
+        0.060000000000000005,
+        0.0,
+        0.0,
+        0.030000000000000002,
+        0.02,
+        0.02,
+        0.02,
+        0.9746794344808963,
+        0.9797958971132712
+      ]
+    },
+    {
+      "case": 6,
+      "work": 14,
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        0.05,
+        0.05,
+        0.07,
+        0.07,
+        0.9486832980505138,
+        0.9273618495495703
+      ]
+    },
+    {
+      "case": 7,
+      "work": 9,
+      "values": [
+        0.0,
+        0.010000000000000002,
+        0.010000000000000002,
+        0.05,
+        0.0,
+        0.0,
+        0.03,
+        0.04,
+        0.9643650760992954
+      ]
+    }
+  ],
+  "maximum_original_capacity_difference_cm": 6.938893903907228e-18,
+  "maximum_zero_exchange_inventory_error_cm": 6.938893903907228e-18,
+  "contrasting_geometry_return": "The existing return-to-matrix closure transfers0.01cm in case4 although each domain still has enough total predicted capacity. The water-supported pooled closure retains the water and redistributes it within the domain. Both closures can conserve their own ledgers; they are different physical models.",
+  "work_cap": 20000,
+  "maximum_component_work": 18,
+  "actual_partial_geometry_work_refusal": {
+    "cap": 11,
+    "work": 12,
+    "invalid_output_unpublished": true,
+    "accepted_state_exact": true,
+    "retry_capacity_exact_to_direct": true
+  },
+  "rejected_controls": [
+    "Unrecoverable opening beyond accepted lost capacity",
+    "Nonfinite candidate water",
+    "Replacing actual accepted capacity by equilibrium capacity before the next transfer"
+  ],
+  "component_restart": {
+    "format": "S3WG0001_fixture_only",
+    "actual_fresh_process_followup_exact": true,
+    "all_current_typed_continuation_fields_preserved": true,
+    "prescribed_stock_transfer_to_matrix_cm": 0.001,
+    "missing_geometry_history_control_refused": true,
+    "negative_controls": {
+      "foreign_header": true,
+      "foreign_shape": true,
+      "truncated": true,
+      "trailing": true
+    },
+    "limitation": "This checks geometry/stock-transfer composition with the current typed scalar history fields. It is not the production S5MAC006 codec, a complete physical time step, or a full material/sorption-history restart qualification."
+  },
+  "default_native_geometry_regression": {
+    "test": "tests/fpm/test_ppa_wu05_migmac02_provider_geometry.f90",
+    "O0_O2_passed": true,
+    "unchanged_return_model_controls_retained": true
+  },
+  "route_cap_seconds": 20,
+  "maximum_route_seconds": 15.57543670013547,
+  "material_Gamma_history_and_complete_hydraulic_root_qualified": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "next": "Compose the actual supported cell/domain capacities and contact motion with the nonlinear common material reference. Integrate Gamma(s) over source age instead of multiplying an old counter by the new wall factor; keep physical wet age, absorption activation, accepted birth reference and closed contribution distinct. Port and qualify the history primitive in the existing native owner before selecting the complete operator and original field application gates."
+}

@@ -1,5 +1,6 @@
 module mod_ppa_wu05a5_multi_domain_process
   use, intrinsic :: iso_fortran_env, only: real64
+  use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   use mod_macropore_continuation_state, only: macropore_continuation_state_t, &
        copy_macropore_continuation_state
   use mod_ppa_wu05a5_top_partition, only: macropore_top_partition_result_t, &
@@ -49,8 +50,119 @@ module mod_ppa_wu05a5_multi_domain_process
   public :: evaluate_macropore_geometry
   public :: evaluate_macropore_geometry_return
   public :: compose_macropore_candidate
+  public :: retain_water_supported_macropore_geometry
 
 contains
+
+  subroutine retain_water_supported_macropore_geometry(config,accepted,predicted,domain_water_cm, &
+       supported,restored_capacity_cp,ok,work_limit,work_used)
+    ! Explicit experimental geometry closure for the standard pooled domains.
+    ! Restore only lost accepted capacity, in the original MPVOLUME(2) prefix
+    ! order. Capacity is not water: no transfer to the matrix is introduced.
+    ! The caller supplies its common candidate domain stocks, not guessed
+    ! stocks from an independent post-solve clipping step. Existing default
+    ! geometry-return behavior is unchanged until an owner selects this law.
+    type(macropore_geometry_config_t),intent(in)::config
+    type(macropore_continuation_state_t),intent(in)::accepted
+    type(macropore_geometry_result_t),intent(in)::predicted
+    real(real64),intent(in)::domain_water_cm(:)
+    type(macropore_geometry_result_t),intent(out)::supported
+    real(real64),allocatable,intent(out)::restored_capacity_cp(:,:)
+    logical,intent(out)::ok
+    integer,intent(in),optional::work_limit
+    integer,intent(out),optional::work_used
+    type(macropore_geometry_result_t)::trial
+    real(real64),allocatable::restored(:,:),loss(:)
+    real(real64)::capacity,excess,available,factor,total
+    integer::nd,n,id,ic,last,limit,work
+
+    supported=macropore_geometry_result_t();ok=.false.;work=0;limit=20000
+    if(present(work_used))work_used=0
+    if(present(work_limit))limit=work_limit
+    if(limit<1.or.limit>20000)return
+    nd=config%num_domains;n=config%num_nodes
+    if(nd<1.or.n<1)return
+    if(real(nd,real64)*real(n,real64)>real(limit,real64))return
+    if(.not.config%valid().or..not.accepted%ready().or..not.predicted%valid)return
+    work=nd*n
+    if(present(work_used))work_used=work
+    if(accepted%num_domains/=nd.or.accepted%num_nodes/=n.or. &
+        predicted%num_domains/=nd.or.predicted%num_nodes/=n.or.predicted%top_node/=config%top_node)return
+    if(size(domain_water_cm)/=nd.or..not.allocated(predicted%volume_domain_cp).or. &
+        .not.allocated(predicted%bottom_domain).or..not.allocated(predicted%total_volume_cp).or. &
+        .not.allocated(predicted%dynamic_volume_cp))return
+    if(any(shape(predicted%volume_domain_cp)/=[nd,n]).or.size(predicted%bottom_domain)/=nd.or. &
+        size(predicted%total_volume_cp)/=n.or.size(predicted%dynamic_volume_cp)/=n)return
+    if(any(predicted%bottom_domain<config%top_node).or.any(predicted%bottom_domain>config%potential_bottom_domain))return
+    if(any(accepted%icp_bottom_domain<config%top_node).or.any(accepted%icp_bottom_domain>config%potential_bottom_domain))return
+    if(any(.not.ieee_is_finite(domain_water_cm)))return
+    if(any(domain_water_cm<0.0_real64))return
+    trial=predicted
+    allocate(restored(nd,n),loss(n));restored=0.0_real64
+    do id=1,nd
+      loss=0.0_real64
+      do ic=1,n
+        if(.not.spend())return
+        if(.not.ieee_is_finite(accepted%volume_domain_cp(id,ic)).or. &
+            .not.ieee_is_finite(trial%volume_domain_cp(id,ic)))return
+        if(min(accepted%volume_domain_cp(id,ic),trial%volume_domain_cp(id,ic))<0.0_real64)return
+        if(ic<config%top_node.or.ic>config%potential_bottom_domain(id))then
+          if(accepted%volume_domain_cp(id,ic)/=0.0_real64.or.trial%volume_domain_cp(id,ic)/=0.0_real64)return
+        else
+          loss(ic)=max(0.0_real64,accepted%volume_domain_cp(id,ic)-trial%volume_domain_cp(id,ic))
+        endif
+      enddo
+      capacity=sum(trial%volume_domain_cp(id,:));excess=max(0.0_real64,domain_water_cm(id)-capacity)
+      if(excess>0.0_real64)then
+        available=0.0_real64;last=config%top_node-1
+        do ic=config%top_node,config%potential_bottom_domain(id)
+          if(.not.spend())return
+          available=available+loss(ic);last=ic
+          if(available>=excess)exit
+        enddo
+        ! Never invent an opening when the deficit is not attributable to a
+        ! recoverable loss of accepted geometry. Roundoff remains covered by
+        ! the separate2e-14cm stock/capacity guard below.
+        if(available<=0.0_real64.or.excess-available>2.0e-14_real64)return
+        factor=min(1.0_real64,excess/available)
+        do ic=config%top_node,last
+          if(.not.spend())return
+          restored(id,ic)=factor*loss(ic)
+          trial%volume_domain_cp(id,ic)=trial%volume_domain_cp(id,ic)+restored(id,ic)
+        enddo
+      endif
+      if(domain_water_cm(id)-sum(trial%volume_domain_cp(id,:))>2.0e-14_real64)return
+      do ic=config%top_node,config%potential_bottom_domain(id)
+        if(.not.spend())return
+        if(trial%volume_domain_cp(id,ic)>0.0_real64) &
+          trial%bottom_domain(id)=max(trial%bottom_domain(id),ic)
+      enddo
+    enddo
+    if(maxval(trial%bottom_domain)>config%potential_bottom_domain(1))return
+    trial%bottom_domain(1)=maxval(trial%bottom_domain)
+    ! Hysteretic domain openings need not retain the equilibrium partition
+    ! ratio. Carry their actual capacities; cell geometry is their sum.
+    do ic=1,n
+      if(.not.spend())return
+      total=sum(trial%volume_domain_cp(:,ic))
+      if(.not.ieee_is_finite(total).or.total>=config%dz(ic).or. &
+          total<config%static_volume_cp(ic)-2.0e-14_real64)return
+      trial%total_volume_cp(ic)=total
+      trial%dynamic_volume_cp(ic)=max(0.0_real64,total-config%static_volume_cp(ic))
+    enddo
+    trial%partition_residual_cm=0.0_real64
+    trial%valid=.true.
+    ! Equilibrium subsidence and surface-entry diagnostics remain predicted
+    ! quantities, as in original MPVOLUME(2). A coupled owner must bind its
+    ! selected surface/geometry-history law explicitly before publication.
+    supported=trial;call move_alloc(restored,restored_capacity_cp);ok=.true.
+  contains
+    logical function spend()
+      work=work+1
+      if(present(work_used))work_used=work
+      spend=work<=limit
+    end function
+  end subroutine retain_water_supported_macropore_geometry
 
   pure logical function geometry_config_valid(self) result(ok)
     class(macropore_geometry_config_t), intent(in) :: self

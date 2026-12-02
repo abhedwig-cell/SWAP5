@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "STORAGE_FINITE_CONTACT_SUBDECISION_B_NATIVE_CAPACITY_COMPONENT_QUALIFIED_GEOMETRY_COMPOSITION_OPEN",
+  "stage": "NATIVE_WATER_SUPPORTED_GEOMETRY_COMPONENT_QUALIFIED_COMMON_MATERIAL_HISTORY_COMPOSITION_OPEN",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -11,9 +11,11 @@
   "MACRO_NUMERICAL_QUALIFICATION": "PARTIAL_SELECTED_CURRENT_DIFFERENTIAL_AND_REJECTION_ONLY",
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
   "MACRO_RELEASE_READINESS": "NOT_READY",
-  "current_hypothesis": "Original main-GWL lower/upper stock bounds are extra hydrostatic-order reactions, distinct from finite local Darcy contact in transient saturated fields. Exact reduced coupled controls and native O0/O2show valid finite-contact solutions destroyed despite inactive physical0..capacity bounds. The experimental successor selects capacity-only availability, already implemented by the existing typed limiter and FMRdefault. Its native composition passes. Full dynamic geometry/history/native operator and field admission remain open; original day66 UNKNOWN, full science RouteC.",
+  "current_hypothesis": "Native standard-domain geometry can retain lost accepted capacity for candidate water, matching original MPVOLUME(2) on selected symmetric/asymmetric and prefix controls without an invented matrix transfer. Existing owner composes conserved water; real partial-work refusal/retry and fresh-process component transfer reproduce exactly O0/O2. Accepted capacities are required hysteresis state. The API is explicit and unwired; default native geometry regression passes. Material Gamma/common-reference coupling and full hydraulic/native/field gates remain open. Original day66 UNKNOWN, full science RouteC.",
   "first_code_change": "src/legacy/b1_10_port/headcalc.f90: reuse unchanged criteria; refresh macro rates/residual at provisional convergence. Existing typed legacy-fldtmin validation stays unchanged.",
-  "interfaces_changed": [],
+  "interfaces_changed": [
+    "Explicit experimental native retain_water_supported_macropore_geometry component; existing runtime default unchanged."
+  ],
   "invariants_affected": [
     "same-state coupled residual before accepted publication",
     "accepted/trial atomicity",
@@ -29,7 +31,7 @@
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Reuse the existing capacity-only native limiter. Compose the qualified common-endpoint/material-history primitive with actual water-held-open dynamic geometry and original geometry epochs, retaining fixed matrix coordinates and normalization. Complete the physical operator decision and native ownership in the existing architecture before original day65/66/full applications; do not start another legacy Jacobian campaign.",
+  "next_action": "Compose the actual supported cell/domain capacities and contact motion with the nonlinear common material reference. Integrate Gamma(s) over source age instead of multiplying an old counter by the new wall factor; keep physical wet age, absorption activation, accepted birth reference and closed contribution distinct. Port and qualify the history primitive in the existing native owner before selecting the complete operator and original field application gates.",
   "recovery_point": "integration/macro-complete01/STATUS.json; CONTRACT.md; RECONCILIATION.json",
   "baseline_discriminator": {
     "optimization": "O0",
@@ -366,7 +368,9 @@
     "endpoint_history_qualification": "SCIENCE03_ENDPOINT_HISTORY_QUALIFICATION.json",
     "endpoint_history_preservation": "SCIENCE03_ENDPOINT_HISTORY_PRESERVATION.json",
     "storage_reaction_contract": "SCIENCE03_STORAGE_REACTION_CONTRACT.json",
-    "storage_reaction_preservation": "SCIENCE03_STORAGE_REACTION_PRESERVATION.json"
+    "storage_reaction_preservation": "SCIENCE03_STORAGE_REACTION_PRESERVATION.json",
+    "water_supported_geometry_qualification": "SCIENCE03_WATER_SUPPORTED_GEOMETRY_QUALIFICATION.json",
+    "water_supported_geometry_preservation": "SCIENCE03_WATER_SUPPORTED_GEOMETRY_PRESERVATION.json"
   },
   "storage_last_operation_note": "The initial start retry failed safely while the shared register was locked. A later start succeeded; own task is active. Cleanup preview completed: no eligible own resources, one already absent historical worktree blocker, no deletion attempted. Active sources/builds/evidence dependencies retained."
 }
