@@ -1,0 +1,63 @@
+{
+  "status": "ACTUAL_ORIGINAL_PAIRED9_INTERFACE_VS_PRESCRIBED_FLUX_RECONCILIATION_NOT_FULL_HOST_QUALIFICATION",
+  "canonical": "be576dd85e48e7d61366231c1bc5743c7238d0d7",
+  "actual_V4_source": "041de17b2578024f3127ed29369c4da1b7f161a7",
+  "actual_V3_source": "e612876aaeff173a9753f6607c120511584c1752",
+  "original_boundary_equations_preserved": true,
+  "actual_observer_stdout_sha256": "4fe204eb5639a66cfe421bada6311318513b6ddcdd58ecc2e35391e819fd2f4a",
+  "independent_decimal_precision": 80,
+  "accepted_actual_substeps": [
+    {
+      "elapsed": 0.0,
+      "dt": 0.04000000000000714,
+      "original_prescribed_qbot": 0.0,
+      "independent_original_solved_interface_flux": "-6.6085428826723728665572421122625928845042174873071629827209378537809444931205860E-11",
+      "last_fixed_cell_delta_stock": "0E-58",
+      "independent_predicted_budget_residual": "-2.6434171530694210596628906625482366476544225880633682731655096612810430642101558E-12",
+      "actual_budget_residual": -2.6434047482935645e-12,
+      "actual_difference": "1.24047758565550719439226667625885793054768573135856655096612810430642101558E-17"
+    },
+    {
+      "elapsed": 0.04000000000000714,
+      "dt": 0.04000000000000714,
+      "original_prescribed_qbot": 0.0,
+      "independent_original_solved_interface_flux": "-9.2942089628244301761277690251174554803411334878695825461906188124684702334121766E-11",
+      "last_fixed_cell_delta_stock": "0E-58",
+      "independent_predicted_budget_residual": "-3.7176835851304357656837563270941663847927879008439088298590531026850636082703638E-12",
+      "actual_budget_residual": -3.717601035769635e-12,
+      "actual_difference": "8.25493608010504059247667514191323582957896378541423590531026850636082703638E-17"
+    },
+    {
+      "elapsed": 0.08000000000001428,
+      "dt": 0.004444444444445238,
+      "original_prescribed_qbot": 0.0,
+      "independent_original_solved_interface_flux": "-9.6021434558533639191180143524340749556513639051677249810737058187751213900185121E-11",
+      "last_fixed_cell_delta_stock": "0E-58",
+      "independent_predicted_budget_residual": "-4.2676193137133682432361232303632948134085440832632156778269356282140377410090065E-13",
+      "actual_budget_residual": -4.2685706230387093e-13,
+      "actual_difference": "-9.513093253410994309065143256941990935897630197433065480643717859622589909935E-17"
+    },
+    {
+      "elapsed": 0.08444444444445952,
+      "dt": 0.004444444444445238,
+      "original_prescribed_qbot": 0.0,
+      "independent_original_solved_interface_flux": "-9.9194421293420113637974056765253768740892993950574190451136967239557581943465436E-11",
+      "last_fixed_cell_delta_stock": "0E-58",
+      "independent_predicted_budget_residual": "-4.4086409463750145116026745991155148261279571079506237376683791937006663443845621E-13",
+      "actual_budget_residual": -4.4088056688366744e-13,
+      "actual_difference": "-1.647224616599165766151206491959270968329883323352467066208062993336556154379E-17"
+    }
+  ],
+  "explanation": "Original HeadCalc excludes final cell for SWBOTB9 (NN=numnod-1). Boundbottom fixes its head from the prescribed head and flux. HeadCalc solves a head-gradient interface flux; Fluxes deliberately does not reconstruct prescribed qbot for bottom9. For these actual accepted trials, the fixed-cell storage change is zero and the interface/prescribed flux difference accounts for the projected residual to recorded rounding. Tightening time-local budget does not remove that difference.",
+  "V3_role": "8days then240s censor",
+  "V4_role": "8days then clock-resolution refusal at113.683s, not wall censor",
+  "V4_error": "ERROR STOP Implicit original retry reached clock resolution",
+  "whole_host_qualified": false,
+  "canonical_admission": false,
+  "next": "Retain all original references and experimental finite-domain correction; do not silently substitute prescribed flux with computed flux or normalize storage. Continue independent original crop/weather/hydraulic composition while corrected paired9 physical/reference contract remains open.",
+  "judgments": {
+    "NAMED_RELEASE_READINESS": "QUALIFIED_TECHNICAL_ONLY_FIXED_RC3",
+    "NOMACRO_FUNCTIONAL_COMPLETENESS": "PARTIAL_DENOMINATOR_UNKNOWN",
+    "NOMACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+  }
+}

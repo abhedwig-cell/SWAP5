@@ -5058,5 +5058,23 @@
     "receipt": "TILLAGE_COMPOSITION38_MERGE_RECEIPT_V1.json",
     "original_admission_data": "d9af2152ff3b32c61550ec3d08ba05063b4d3f97",
     "original_contexts_and_scientific_roles_unchanged": true
+  },
+  "gardner_finite_backtrack41": {
+    "status": "EXPERIMENTAL_COMPONENTS_PASS_NO_HOST_ADMISSION",
+    "actual_original_nonfinite_cause": "Original Gardner exponential overflow from actual finite Newton proposal; original CPU Inf observed read-only",
+    "additional_observed_constraint": "Original paired9 solved interface flux differs from prescribed qbot, accounting for actual projected imbalance",
+    "water_variants": {
+      "V1": "8days then240s censor",
+      "V2": "8days then240s censor",
+      "V3": "8days then240s censor",
+      "V4": "8days then clock-resolution refusal"
+    },
+    "retained_data": "5ce158508b678ce43ae2a4497c4280822880cd18",
+    "original_failed_roles_preserved": true,
+    "component_ubuntu_run": 46836166876,
+    "component_ubuntu_status": "IN_PROGRESS",
+    "host_admission": false,
+    "physical_model_gap_closed": false,
+    "next_independent_batch": "Original detailed weather / RIA12 composition, using genuine accepted original weather and hydraulic inputs; no paired9 forcing substitution"
   }
 }
