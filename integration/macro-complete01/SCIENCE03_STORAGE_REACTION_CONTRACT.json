@@ -1,0 +1,322 @@
+{
+  "status": "GWL_REACTION_CLOSURES_SEPARATED_FROM_FINITE_DARCY_NATIVE_CAPACITY_ONLY_COMPONENT_QUALIFIED",
+  "source_checkpoint": "72730a85813b32d5568a962afb1981a40d61524f",
+  "original_archive_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+  "original_fragments_logically_exact": true,
+  "manual": {
+    "pdf_sha256": "1cf1c350870fc7f7923dc17878fefa0dd2dc58b40fffb34b8d255d5a7fd2a82e",
+    "extracted_text_sha256": "f286d536a5bedb6cf90bcd8d47802aa5710ce960f43a92106b9caf4ca36e6849",
+    "authority": "Pinned2017report2780, printedpp99,101,105; equations6.24,6.35,6.36and6.52.",
+    "comparison": "The documented finite local pressure-difference exchange and0<=storage<=actualvolume bounds do not specify a second nonlocal hydrostatic-order reaction on transient matrix pressure fields. The original source adds that reaction explicitly."
+  },
+  "source_lower_rule": "Wminimum=min(VOLUME_UNDER(mainGWL),Wold), with MB drainage-level adjustment. WhenWold is below that volume and potential net flow is negative, outgoing fluxes are reduced to preventW falling. This is not a requirement thatW must already exceed the GWL volume: it is a one-sided velocity reaction tied toWold.",
+  "source_upper_rule": "With only real-groundwater incoming flow, Wmaximum=VOLUME_UNDER(mainGWL). IfWold already exceeds that volume, the source can suppress all incoming flow while retaining outgoing flow, even with ample room below actual capacity.",
+  "hydrostatic_limit": {
+    "algebra": "If matrixh(z)=GWL-z and poreh(z)=eta-z on wet contact, their difference iseta-GWL everywhere. For an IC domain without rapid drainage, eta<=GWL then forbids positive Darcy outflow naturally; eta>=GWL forbids groundwater Darcy inflow naturally.",
+    "inference": "The extra bounds reproduce a hydrostatic matrix ordering that follows automatically from the local contact law in that special limit. Applying it additionally to nonhydrostatic Richards pressures is a distinct constitutive reaction. This interpretation is inferred from the equations and source comment; historical author intent is not claimed proven."
+  },
+  "exact_rational_and_actual_native_audit": {
+    "status": "ORIGINAL_GWL_LOWER_AND_UPPER_REACTIONS_DISTINCT_FROM_FINITE_DARCY_WITH_COUPLED_COUNTEREXAMPLES",
+    "seconds": 0.013137400150299072,
+    "exact_rational_coupled_certificates": [
+      {
+        "kind": "lower",
+        "dt": "1/1000",
+        "eta": "-50112321/20000000",
+        "water_old": "7/100",
+        "water_end": "69887679/1000000000",
+        "boundary_top": "487683/2000000",
+        "boundary_bottom": "28493/80000",
+        "polynomial_coefficients": [
+          "-6111293407/78125000000",
+          "-98547682431/625000000000",
+          "536757536710833/500000000000000000"
+        ],
+        "strict_residual_derivative_upper": "-2475914647589/15625000000000",
+        "initial_first_head_box": [
+          "1/200",
+          "1/100"
+        ],
+        "unique_root_bracket": [
+          "25034097318360722233/3689348814741910323200",
+          "12517048659180361117/1844674407370955161600"
+        ],
+        "root_bracket_values": [
+          "186329428105271107607316339555349/5316911983139663491615228241121378304000000000000000000",
+          "-10608990910345088402284621600499/1329227995784915872903807060280344576000000000000000000"
+        ],
+        "native_comparison_heads": [
+          0.006785505674695059,
+          0.0582396012785211,
+          0.005410958544334167
+        ],
+        "root_iterations": 64,
+        "exact_total_water_residual": "0",
+        "original_reaction_regime_exclusion": "In the declared fully saturated normal-groundwater regime with mainGWL in[-1,0], its volume floor is at least.1>Wold=.07. With no top forcing or IC drainage, original projection prevents macro water decreasing (apart from the1e-7rate deadband). Saturated matrix stocks cannot decrease. Fixed boundary net inflow is-(qb-qt)<0, so summing all matrix and macro residuals contradicts zero. This excludes this saturated normal-GWL regime, not other pressure/saturation regimes or original day66.",
+        "scope": "Exact nominal rational parameter problem; native binary64 code is compared separately. This is not a full IEEE certificate."
+      },
+      {
+        "kind": "lower",
+        "dt": "1/10000",
+        "eta": "-500112321/200000000",
+        "water_old": "7/100",
+        "water_end": "699887679/10000000000",
+        "boundary_top": "487683/2000000",
+        "boundary_bottom": "28493/80000",
+        "polynomial_coefficients": [
+          "-61146293407/781250000000",
+          "-986577682431/6250000000000",
+          "76758452413017153/50000000000000000000"
+        ],
+        "strict_residual_derivative_upper": "-24786734647589/156250000000000",
+        "initial_first_head_box": [
+          "1/200",
+          "1/100"
+        ],
+        "unique_root_bracket": [
+          "35708815287073030369/3689348814741910323200",
+          "3570881528707303037/368934881474191032320"
+        ],
+        "root_bracket_values": [
+          "458260170756531091773683874145337/265845599156983174580761412056068915200000000000000000000",
+          "-2756344793620075356162556585902247/66461399789245793645190353014017228800000000000000000000"
+        ],
+        "native_comparison_heads": [
+          0.009678893777782043,
+          0.062074117701796,
+          0.009541215228633337
+        ],
+        "root_iterations": 64,
+        "exact_total_water_residual": "0",
+        "original_reaction_regime_exclusion": "In the declared fully saturated normal-groundwater regime with mainGWL in[-1,0], its volume floor is at least.1>Wold=.07. With no top forcing or IC drainage, original projection prevents macro water decreasing (apart from the1e-7rate deadband). Saturated matrix stocks cannot decrease. Fixed boundary net inflow is-(qb-qt)<0, so summing all matrix and macro residuals contradicts zero. This excludes this saturated normal-GWL regime, not other pressure/saturation regimes or original day66.",
+        "scope": "Exact nominal rational parameter problem; native binary64 code is compared separately. This is not a full IEEE certificate."
+      },
+      {
+        "kind": "lower",
+        "dt": "1/100000",
+        "eta": "-5000112321/2000000000",
+        "water_old": "7/100",
+        "water_end": "6999887679/100000000000",
+        "boundary_top": "487683/2000000",
+        "boundary_bottom": "28493/80000",
+        "polynomial_coefficients": [
+          "-611496293407/7812500000000",
+          "-9866877682431/62500000000000",
+          "7907043177176080353/5000000000000000000000"
+        ],
+        "strict_residual_derivative_upper": "-247894934647589/1562500000000000",
+        "initial_first_head_box": [
+          "1/200",
+          "1/100"
+        ],
+        "unique_root_bracket": [
+          "36775033478712929483/3689348814741910323200",
+          "9193758369678232371/922337203685477580800"
+        ],
+        "root_bracket_values": [
+          "368966500252283661831880000424577781/13292279957849158729038070602803445760000000000000000000000",
+          "-12840138880203596846288671109346459/830767497365572420564879412675215360000000000000000000000"
+        ],
+        "native_comparison_heads": [
+          0.009967892797711929,
+          0.06245741333676428,
+          0.00995412270966991
+        ],
+        "root_iterations": 64,
+        "exact_total_water_residual": "0",
+        "original_reaction_regime_exclusion": "In the declared fully saturated normal-groundwater regime with mainGWL in[-1,0], its volume floor is at least.1>Wold=.07. With no top forcing or IC drainage, original projection prevents macro water decreasing (apart from the1e-7rate deadband). Saturated matrix stocks cannot decrease. Fixed boundary net inflow is-(qb-qt)<0, so summing all matrix and macro residuals contradicts zero. This excludes this saturated normal-GWL regime, not other pressure/saturation regimes or original day66.",
+        "scope": "Exact nominal rational parameter problem; native binary64 code is compared separately. This is not a full IEEE certificate."
+      },
+      {
+        "kind": "upper",
+        "dt": "1/1000",
+        "eta": "-2815413/5800000",
+        "water_old": "11/100",
+        "water_end": "31984587/290000000",
+        "boundary_top": "-401227/1160000",
+        "boundary_bottom": "-29583/46400",
+        "polynomial_coefficients": [
+          "0",
+          "-28143332643/181250000000",
+          "4322744142973441/1051250000000000000"
+        ],
+        "strict_residual_derivative_upper": "-28143332643/181250000000",
+        "initial_first_head_box": [
+          "1/200",
+          "1/10"
+        ],
+        "unique_root_bracket": [
+          "97702512414932257883/3689348814741910323200",
+          "48851256207466128951/1844674407370955161600"
+        ],
+        "root_bracket_values": [
+          "1488627729791207/2424017463435895767040000000000000000",
+          "-224872152997709/1212008731717947883520000000000000000"
+        ],
+        "native_comparison_heads": [
+          0.026482319054390382,
+          4.675281729311048,
+          10.015504423981724
+        ],
+        "root_iterations": 64,
+        "exact_total_water_residual": "0",
+        "original_reaction_regime_exclusion": "Throughout the declared positive-head box, only real-groundwater incoming flow is present andWold=.11 exceeds the GWL ceiling. The original inflow projection therefore suppresses incoming flow for these selected small steps while outgoing Darcy remains positive. It cannot provide the positive macro storage change required by the fixed boundary net inflow and zero saturated matrix stock change. This excludes that bounded active-ceiling regime, not all other pressure branches.",
+        "scope": "Exact nominal rational parameter problem; native binary64 code is compared separately. This is not a full IEEE certificate."
+      },
+      {
+        "kind": "upper",
+        "dt": "1/10000",
+        "eta": "-28915413/58000000",
+        "water_old": "11/100",
+        "water_end": "319084587/2900000000",
+        "boundary_top": "-401227/1160000",
+        "boundary_bottom": "-29583/46400",
+        "polynomial_coefficients": [
+          "0",
+          "-280452032643/1812500000000",
+          "189483482732173441/105125000000000000000"
+        ],
+        "strict_residual_derivative_upper": "-280452032643/1812500000000",
+        "initial_first_head_box": [
+          "1/200",
+          "1/10"
+        ],
+        "unique_root_bracket": [
+          "21488420572532598761/1844674407370955161600",
+          "42976841145065197541/3689348814741910323200"
+        ],
+        "root_bracket_values": [
+          "35930087723952833/60600436585897394176000000000000000000",
+          "-24720493293527459/121200873171794788352000000000000000000"
+        ],
+        "native_comparison_heads": [
+          0.011648896134011025,
+          4.661063080816624,
+          10.001550764464005
+        ],
+        "root_iterations": 64,
+        "exact_total_water_residual": "0",
+        "original_reaction_regime_exclusion": "Throughout the declared positive-head box, only real-groundwater incoming flow is present andWold=.11 exceeds the GWL ceiling. The original inflow projection therefore suppresses incoming flow for these selected small steps while outgoing Darcy remains positive. It cannot provide the positive macro storage change required by the fixed boundary net inflow and zero saturated matrix stock change. This excludes that bounded active-ceiling regime, not all other pressure branches.",
+        "scope": "Exact nominal rational parameter problem; native binary64 code is compared separately. This is not a full IEEE certificate."
+      },
+      {
+        "kind": "upper",
+        "dt": "1/100000",
+        "eta": "-289915413/580000000",
+        "water_old": "11/100",
+        "water_end": "3190084587/29000000000",
+        "boundary_top": "-401227/1160000",
+        "boundary_bottom": "-29583/46400",
+        "polynomial_coefficients": [
+          "0",
+          "-2803539032643/18125000000000",
+          "16528656422624173441/10512500000000000000000"
+        ],
+        "strict_residual_derivative_upper": "-2803539032643/18125000000000",
+        "initial_first_head_box": [
+          "1/200",
+          "1/10"
+        ],
+        "unique_root_bracket": [
+          "9375462011811235067/922337203685477580800",
+          "37501848047244940287/3689348814741910323200"
+        ],
+        "root_bracket_values": [
+          "340780614301454927/1515010914647434854400000000000000000000",
+          "-3464221314626345917/6060043658589739417600000000000000000000"
+        ],
+        "native_comparison_heads": [
+          0.01016489628126106,
+          4.65964079510792,
+          10.000155079679459
+        ],
+        "root_iterations": 64,
+        "exact_total_water_residual": "0",
+        "original_reaction_regime_exclusion": "Throughout the declared positive-head box, only real-groundwater incoming flow is present andWold=.11 exceeds the GWL ceiling. The original inflow projection therefore suppresses incoming flow for these selected small steps while outgoing Darcy remains positive. It cannot provide the positive macro storage change required by the fixed boundary net inflow and zero saturated matrix stock change. This excludes that bounded active-ceiling regime, not all other pressure branches.",
+        "scope": "Exact nominal rational parameter problem; native binary64 code is compared separately. This is not a full IEEE certificate."
+      }
+    ],
+    "O0_O2_original_component_results_exact": true,
+    "maximum_native_head_difference_from_independent_exact_root_cm": 3.552713678800501e-15,
+    "maximum_coupled_matrix_node_residual_amount_cm": 1.1102230246251566e-19,
+    "maximum_coupled_macro_water_residual_cm": 1.5214405798581743e-17,
+    "existing_typed_capacity_limiter_composition_passed": true,
+    "typed_capacity_limiter_maximum_water_difference_cm": 1.3877787807814457e-17,
+    "actual_empty_and_full_capacity_bound_controls_passed": true,
+    "source_sha256": "a107ad5e89c98e17ce0cda4c9aaa3852c7eb716828dd5dda89d2ba2e6e42a1e8",
+    "scope": "Source-derived3cell static saturated finite-volume benchmark and exact selected original projection statements, not complete MACRORATE or the original Andelst trajectory.",
+    "classification": "The extra GWL bounds are finite model reactions, not ordinary0..capacity water availability or a vanishing timestep error. Source intent is not proven to be a coding typo.",
+    "limits": "Exact root/exclusion proofs concern their declared saturated physical branch/box only. Original full day66 root remains UNKNOWN; no global original root nonexistence is claimed."
+  },
+  "fixed_native_controls_per_variant": 12,
+  "coupled_native_controls_per_variant": 6,
+  "actual_existing_typed_capacity_controls_per_variant": 8,
+  "O0_O2_compilation": "Original CALCGWL,SATFLOW,VOLUNDR, exact selected IC projection statements, current native typed limiter and fixture are all compiled under the named optimization; O0includes runtime checks.",
+  "O0_O2_all_reported_values_exact": true,
+  "max_native_route_seconds": 0.49547060020267963,
+  "selected_native_route_cap_seconds": 20,
+  "qualified_native_and_exact_root_iteration_cap": 64,
+  "development_controls_retained": [
+    "initial-driver-binding.py",
+    "initial-driver-binding-failure.txt",
+    "initial-eight-contexts.zip",
+    "before-coupled-neumann-certificate.zip",
+    "exploratory-exact-precheck.json",
+    "failed-zero-first-head-bracket.zip",
+    "failed-zero-first-head-bracket-note.txt",
+    "before-upper-groundwater-limit.zip",
+    "before-existing-typed-limiter-composition.zip"
+  ],
+  "development_limits": "An exploratory exact-arithmetic precheck used80bisections and is explicitly not qualification. All admitted native and independent exact coupled root certificates use64. The failed native zero-first-head bracket left the declared all-positive pressure branch; its corrected physical box is independently certified. No original equation or production budget was changed.",
+  "storage_subdecision": {
+    "route": "B_FOR_STORAGE_AVAILABILITY_IN_THE_EXPERIMENTAL_SUCCESSOR",
+    "chosen": "Finite local Darcy/seepage contact with physical0<=W<=actualcapacity bounds. Do not impose the extra main-GWL lower/upper ordering reaction. This is an explicit model correction relative to the historical source, not a Jacobian repair or a claim of identical original physics.",
+    "justification": "The extra reactions produce a finite dt-independent discrepancy in admissible saturated transient contact states and destroy valid bounded coupled finite-Darcy solutions while ordinary stock constraints are inactive. Hydrostatic ordering alone does not justify imposing them on nonhydrostatic Richards pressures.",
+    "existing_implementation": "The existing typed standard limiter and default FMRconfiguration already use minimum0 and maximum actual domain capacity. Their native composition with the source-derived coupled finite-Darcy controls passes; no duplicate limiter or new production implementation is necessary.",
+    "transfer_contract": "Any physical empty/full-stock reaction acts on the identical accepted internal/external transfer on every affected ledger. Rejected surface input returns through the existing surface receipt. The theoretical sorption counter remains separate from actual water.",
+    "preserved": "Retain the original groundwater/perched classification and critical-air parameter for their defined diagnostic, seepage and interflow roles. Retain finite local pressure laws, real physical storage limits, MB rapid-drainage law and original option availability. Treat changes to this selected storage closure as versioned experimental model identity.",
+    "rejected": [
+      "Treating the GWL reaction as ordinary lack of water whenW>0 andW<capacity.",
+      "Trying to remove this finite model discrepancy by more Jacobian terms, backtracking or timestep refinement.",
+      "Dropping physical empty/full stock constraints or changing only one side of the water ledger.",
+      "Promoting the finite-Darcy state through the old residual or reporting original day66 as solved."
+    ]
+  },
+  "existing_native_source_bindings": {
+    "src/process/macropore/mod_ppa_wu05a6_top_inflow_limiter.f90": {
+      "filesystem_sha256": "bf2d029ffed552ea36166742f61cb799fb57a4dce84fcf5396c9793e47a99c5e",
+      "git_blob": "68df541d407c5ff61a5d94c97662b79a170203c3",
+      "canonical_git_blob": "68df541d407c5ff61a5d94c97662b79a170203c3"
+    },
+    "src/runtime/mod_fmr_macropore_configuration.f90": {
+      "filesystem_sha256": "eb4b09559746f250e62050313ae04f0ca513fc6f23a8fb0e988576f06fdf2ead",
+      "git_blob": "9a9b5ac4cbba1d2e4cd097149ba5873e8f23018d",
+      "canonical_git_blob": "9a9b5ac4cbba1d2e4cd097149ba5873e8f23018d"
+    },
+    "src/runtime/mod_macropore_standard_rate_adapter.f90": {
+      "filesystem_sha256": "a97903e4e85c9db4200fa36e6ed9eb2695443415bad6023d7fc8893aca7a4c75",
+      "git_blob": "7f8fa0da8835db91d240e9c7bc26ef3197eb6700",
+      "canonical_git_blob": "7f8fa0da8835db91d240e9c7bc26ef3197eb6700"
+    },
+    "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90": {
+      "filesystem_sha256": "d2d5fb7c40ccad4ae3f51616bd497b3d29570d9f484dfc6819e15e95cf702f34",
+      "git_blob": "eed6a52d37f45ea1563df4a44cfaf2b3c8c9ef9c",
+      "canonical_git_blob": "eed6a52d37f45ea1563df4a44cfaf2b3c8c9ef9c"
+    }
+  },
+  "canonical_component_source": "e59b1d01296579f7c5eb539d0a2e94d4510afb3a",
+  "full_operator_route": "C_UNTIL_DYNAMIC_GEOMETRY_CONTACT_HISTORY_AND_COMPLETE_NATIVE_COMPOSITION_ARE_QUALIFIED",
+  "changed_production": false,
+  "original_model_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "canonical_merged": false,
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "scope_limits": [
+    "A declared3cell static saturated benchmark; not the original Andelst trajectory or a full MACRORATE call.",
+    "The exact lower/upper exclusion statements concern their declared saturated normal-GWL regime or bounded pressure box. Other original pressure/saturation branches and full day66 remain open.",
+    "Component selection does not imply the complete native history, dynamic geometry, topology, long-period or independent application gates pass.",
+    "The original projector can conserve its own scaled transfers; this finding distinguishes its model from the documented finite-contact law, not a claim that its every accepted budget leaks water."
+  ],
+  "next": "Reuse the existing capacity-only native limiter. Compose the qualified common-endpoint/material-history primitive with actual water-held-open dynamic geometry and original geometry epochs, retaining fixed matrix coordinates and normalization. Complete the physical operator decision and native ownership in the existing architecture before original day65/66/full applications; do not start another legacy Jacobian campaign."
+}
