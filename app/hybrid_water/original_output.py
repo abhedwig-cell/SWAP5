@@ -15,7 +15,8 @@ def selection(project):
     if not getattr(project,'original_output',False):return None
     if project.macro or not project.input_directory:raise ValueError('Original output requires an explicit nonmacro original project')
     from ria12_detailed_weather import enabled as detailed_weather_enabled
-    if project.time_step_policy!='original-adaptive-day-seed-v1' and not detailed_weather_enabled(project):
+    from active_tillage43 import enabled as tillage_enabled
+    if project.time_step_policy!='original-adaptive-day-seed-v1' and not detailed_weather_enabled(project) and not tillage_enabled(project):
         from ria12_water_polish import POLICY as RIA_POLISH_POLICY, require_project as require_ria_polish
         if project.water_polish_policy!=RIA_POLISH_POLICY or require_ria_polish(project) is None:
             raise ValueError('Original output requires original adaptive policy or explicit bounded RIA primary water polishing')
@@ -39,6 +40,7 @@ def selection(project):
     if project.solute and (nprint!=1 or monthly or dates or requested!=1 or perstep):
         raise ValueError('Original CDE output currently requires daily interval reset cadence')
     for key,value in dict(SWSNOW=0,SWBR=0,SWHYST=0,SWFROST=0,SWDRA=1,SWMETDETAIL=0).items():
+        if key=='SWBR' and tillage_enabled(project) and not re.search(r'(?mi)^\s*SWBR\s*=',text):continue
         if key=='SWMETDETAIL':
             from ria12_detailed_weather import enabled as detailed_weather_enabled
             if detailed_weather_enabled(project):continue

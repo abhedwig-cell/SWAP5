@@ -241,6 +241,9 @@ def inspect(directory, *, original_output=None):
     if selected['SWHYST'] and selected['SWSOPHY'] != 0:
         raise ValueError('Original hysteresis requires the analytical hydraulic family')
     if original_output is not False:allowed.update(SWCSV={0,1,2,3},SWMONTH={0,1},SWODAT={0,1},SWRES={0,1})
+    from active_tillage43 import describe as describe_tillage
+    tillage=describe_tillage(directory,selected,original_output)
+    allowed['SWTILL']={0,1} if tillage is not None else {0}
     for name, value in selected.items():
         if value not in allowed.get(name, set()):
             raise ValueError('Unimplemented experimental selector: '+name+'='+str(value))
@@ -340,6 +343,7 @@ def inspect(directory, *, original_output=None):
     report=dict(inputs=inputs, start_date=start, end_date=end, nodes=nodes,
                 solute=selected['SWSOLU']==1, selectors=selected, boundary=boundary)
     if extended is not None:report['extended_drainage']=extended
+    if tillage is not None:report['active_tillage43']=tillage
     if selected['SWSOLU']==2:report['age']=True
     from implicit_conductivity import selection as implicit_selection
     implicit = implicit_selection(text, selected, boundary,original_output=original_output)
@@ -347,7 +351,7 @@ def inspect(directory, *, original_output=None):
     return report
 
 
-def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_table_policy=None, water_polish_policy=None, root_mass_reference=None, original_output=False, age_irrigation_source=False, age_direct_soil_source=False):
+def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_table_policy=None, water_polish_policy=None, root_mass_reference=None, tillage_reference=None, original_output=False, age_irrigation_source=False, age_direct_soil_source=False):
     from daily_host import HybridProject, ORIGINAL_TIME_POLICY, TIME_POLICIES
     from solute_step_policy import LEGACY_SOLUTE_STEP_POLICY, SOLUTE_STEP_POLICIES
     policy=ORIGINAL_TIME_POLICY if time_step_policy is None else time_step_policy
@@ -434,22 +438,26 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
     key = hashlib.sha256(json.dumps(report, sort_keys=True).encode()).hexdigest()
     project=HybridProject('experimental-'+key, MODEL, report['start_date'], report['nodes'], 1e-10,
                          solute=report['solute'], age=report.get('age',False), end_date=report['end_date'],
-                         input_directory=str(Path(directory).resolve()), input_inventory=report['inputs'],time_step_policy=policy,solute_step_policy=chemical,soil_table_policy=soil,original_output=original_output,age_irrigation_source=age_irrigation_source,age_direct_soil_source=age_direct_soil_source,water_polish_policy=polish,root_mass_reference=root_mass_reference or '')
+                         input_directory=str(Path(directory).resolve()), input_inventory=report['inputs'],time_step_policy=policy,solute_step_policy=chemical,soil_table_policy=soil,original_output=original_output,age_irrigation_source=age_irrigation_source,age_direct_soil_source=age_direct_soil_source,water_polish_policy=polish,root_mass_reference=root_mass_reference or '',tillage_reference=tillage_reference or '')
     if age_irrigation_source or age_direct_soil_source:
         from age_direct_soil_source import selection
         selection(project)
     from ria12_detailed_weather import require_project as require_ria_weather
     require_ria_weather(project)
+    from active_tillage43 import require_project as require_tillage
+    require_tillage(project)
     return project
 
 
 def validate(project):
-    if not project.input_directory or load(project.input_directory,time_step_policy=project.time_step_policy,solute_step_policy=project.solute_step_policy,soil_table_policy=project.soil_table_policy,water_polish_policy=project.water_polish_policy,root_mass_reference=project.root_mass_reference or None,original_output=project.original_output,age_irrigation_source=project.age_irrigation_source,age_direct_soil_source=project.age_direct_soil_source) != project:
+    if not project.input_directory or load(project.input_directory,time_step_policy=project.time_step_policy,solute_step_policy=project.solute_step_policy,soil_table_policy=project.soil_table_policy,water_polish_policy=project.water_polish_policy,root_mass_reference=project.root_mass_reference or None,tillage_reference=project.tillage_reference or None,original_output=project.original_output,age_irrigation_source=project.age_irrigation_source,age_direct_soil_source=project.age_direct_soil_source) != project:
         raise ValueError('Experimental input, process configuration or metadata differs')
     return Path(project.input_directory)
 
 
 def auxiliary_magic(project):
+    from active_tillage43 import enabled as tillage_enabled,MAGIC as TILLAGE_MAGIC
+    if tillage_enabled(project):return TILLAGE_MAGIC
     from root_mass_reference import enabled as root_reference_enabled,MAGIC as ROOT_REFERENCE_MAGIC
     if root_reference_enabled(project):return ROOT_REFERENCE_MAGIC
     from frost_calendar_output import selection as frost_calendar_selection,codec as frost_calendar_codec

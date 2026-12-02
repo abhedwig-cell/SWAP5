@@ -64,6 +64,7 @@ class HybridProject:
     age_direct_soil_source: bool = False
     water_polish_policy: str = ALWAYS_WATER_POLISH
     root_mass_reference: str = ''
+    tillage_reference: str = ''
 
     @property
     def last_day(self):
@@ -160,6 +161,8 @@ def build(reference, output, trace_richards=False, checkpoint_day=None, budget_r
         require_project(project)
     from ria12_detailed_weather import require_project as require_ria_weather
     require_ria_weather(project)
+    from active_tillage43 import require_project as require_tillage
+    require_tillage(project)
     management_state = project.solute or bool(project.input_directory)
     if donor_opt not in ('O0','O2') or (donor_opt!='O2' and project.macro):
         raise ValueError('Generated-donor optimization requires explicit no-macro qualification')
@@ -985,6 +988,8 @@ end module plant_interface""")
     patched=root_mass_reference_build(output,project,patched)
     from ria12_detailed_weather import apply_build as ria_weather_build
     patched=ria_weather_build(output,project,patched)
+    from active_tillage43 import apply_build as tillage_build
+    patched=tillage_build(output,donor_build,project,patched)
     if source_only:
         # Actual production emitters, stopped before the first compiler call.
         # This is evidence eligibility, never a compiled/model PASS or BUILD.
@@ -1044,6 +1049,7 @@ end module plant_interface""")
                     *([str(output/(name+'.o')) for name in ('hybrid_aquifer_stock_precision_reference','hybrid_aquifer_precise_stock_day','hybrid_aquifer_committed_water_reference')] if project.water_polish_policy==RIA12_AQUIFER_STOCK_PRECISION_V2 else []),
                     *([str(output/'hybrid_weather_root_state.o')] if 'hybrid_weather_root_state' in patched else []),
                     *([str(output/'hybrid_ria12_weather_root.o')] if 'hybrid_ria12_weather_root' in patched else []),
+                    *([str(output/'hybrid_tillage_process_state.o')] if 'hybrid_tillage_process_state' in patched else []),
                     *([str(output/'hybrid_extended_drainage_state.o')] if 'hybrid_extended_drainage_state' in patched else []),
                     *([str(output/'hybrid_extended_drain_terminal.o')] if 'hybrid_extended_drain_terminal' in patched else []),
                     str(ttutil_library)], cwd=output, check=True)
@@ -1115,6 +1121,9 @@ end module plant_interface""")
     from ria12_detailed_weather import metadata as ria_weather_metadata
     ria_weather=ria_weather_metadata(project)
     if ria_weather is not None:build_identity['ria12_detailed_weather']=ria_weather
+    from active_tillage43 import metadata as tillage_metadata
+    tillage=tillage_metadata(project)
+    if tillage is not None:build_identity['active_tillage43']=tillage
     from implicit_conductivity import metadata as implicit_metadata
     implicit_policy=implicit_metadata(project)
     if implicit_policy is not None:build_identity['implicit_conductivity']=implicit_policy
@@ -1551,6 +1560,10 @@ class DailyHost:
             if start.origin is not None and weather_root_enabled(project):
                 if start.receipt is None:raise ValueError('Hourly root stress restore requires accepted receipt')
                 validate_weather_root((directory/'macro-origin.bin').read_bytes(),start.receipt,project)
+            from active_tillage43 import enabled as tillage_enabled,validate_candidate as validate_tillage
+            if start.origin is not None and tillage_enabled(project):
+                if start.receipt is None:raise ValueError('Active tillage restore requires accepted receipt')
+                validate_tillage((directory/'macro-origin.bin').read_bytes(),start.receipt,project)
             from implicit_groundwater_state import enabled as implicit_groundwater,validate_candidate as validate_implicit_groundwater
             if start.origin is not None and implicit_groundwater(project):
                 if start.receipt is None:raise ValueError('Implicit groundwater restore requires accepted receipt')
@@ -1699,6 +1712,17 @@ class DailyHost:
             from extended_drainage import flux_witness as extended_flux_witness
             budget['surfacewater']=extended_flux_witness(response.get('HYBRID_EXTENDED_DRAIN_FLUX',[]),self.project,budget,current.extended_drainage_state)
             if committed and checkpoint:validate_extended((current.directory/'macro.bin').read_bytes(),{**budget,**solute_budget},self.project)
+        from active_tillage43 import enabled as tillage_enabled,envelope as tillage_envelope
+        if tillage_enabled(self.project):
+            memory=list(map(float,response.get('HYBRID_TILLAGE_MEMORY',[])))
+            if len(memory)<4 or not all(map(math.isfinite,memory)) or memory[0]!=self.project.start_clock+day:
+                raise ValueError('Missing actual active tillage witness')
+            budget['active_tillage_memory']=memory
+            if committed and checkpoint:
+                state=tillage_envelope((current.directory/'macro.bin').read_bytes(),self.project)
+                if [state['clock'],state['nraidt'],float(state['phase']),*state['density']]!=memory:
+                    raise ValueError('Actual tillage native state differs from process witness')
+                budget['active_tillage_state']=state
         budget.update(solute_budget)
         if "HYBRID_BUDGET_RETRIES" in response:
             count, residual = response["HYBRID_BUDGET_RETRIES"]

@@ -1,0 +1,49 @@
+name: Original active tillage43 portable host cohort
+on:
+  push:
+    branches: [codex/nomacro-active-tillage43-portable, codex/nomacro-active-tillage43-o0-recovery]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        optimization: [O0]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - name: Record actual source and workflow closure
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/tillage43/source"
+          git rev-parse HEAD > "$RUNNER_TEMP/tillage43/actual-source.txt"
+          git rev-parse 'HEAD^{tree}' > "$RUNNER_TEMP/tillage43/actual-tree.txt"
+          cp .github/workflows/nomacro-active-tillage43-portable.yml "$RUNNER_TEMP/tillage43/actual-workflow.yml"
+          git archive --format=zip -o "$RUNNER_TEMP/tillage43/source/actual-producer-source.zip" HEAD app src tools tests/nomacro_drainage tests/nomacro_scheduled_subsurface .github/workflows/nomacro-active-tillage43-portable.yml
+      - name: Restore exact accepted original SDK
+        run: python -B tests/nomacro_drainage/active_tillage43_portable_provider.py --optimization ${{ matrix.optimization }} --output "$RUNNER_TEMP/tillage43/original-platform-custody"
+      - name: Materialize explicitly synthetic original-compatible inputs
+        run: |
+          mkdir -p "$RUNNER_TEMP/tillage43/inputs"
+          python -B tests/nomacro_drainage/active_tillage43_inputs.py --output "$RUNNER_TEMP/tillage43/inputs"
+      - name: Run actual host periods and exact event/reconsolidation cold windows
+        run: |
+          mkdir -p "$RUNNER_TEMP/tillage43/builds"
+          python -B tests/nomacro_drainage/active_tillage43_batch.py --reference-work "$RUNNER_TEMP/provider" --input-root "$RUNNER_TEMP/tillage43/inputs" --build-root "$RUNNER_TEMP/tillage43/builds" --output "$RUNNER_TEMP/tillage43/observations" --optimization ${{ matrix.optimization }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-active-tillage43-${{ matrix.optimization }}
+          path: ${{ runner.temp }}/tillage43
