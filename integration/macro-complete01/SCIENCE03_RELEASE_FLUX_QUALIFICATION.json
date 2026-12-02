@@ -1,0 +1,141 @@
+{
+  "status": "SELECTED_INTEGRATED_RELEASE_ROOT_AND_INDEPENDENT_EXCHANGE_WATER_CONTROLS_PASSED_NATIVE_EPOCH_OPEN",
+  "source_checkpoint": "4aca6742589573914e9f15e4e1cbeeaa061ae9fd",
+  "O0_O2_native_provider_and_all_candidate_values_exact": true,
+  "cases": [
+    {
+      "duration": 0.0009765625,
+      "state": {
+        "time": 0.5385786930543087,
+        "head": -0.0905606837121494,
+        "theta": 0.404999861992594,
+        "matrix": 0.3847498688929643,
+        "macro": 0.002051082343633632,
+        "boundary": 0.007486197106913976,
+        "inflow": 0.0019289346527154362,
+        "exchange": 0.0017431184639275046,
+        "activation_time": 0.5376021305543087,
+        "active_reference": 7.468924810911912e-11,
+        "closed_reference": 0.0017479338240538043,
+        "inherited_physical_level": 0.04005134104427896,
+        "new_physical_level": 0.04102164687267264,
+        "active_source": {
+          "begin": 0.5376021305543087,
+          "end": 0.5385786930543087,
+          "theta0": 0.405,
+          "theta1": 0.404999861992594,
+          "left": 0.04005134104427896,
+          "right": 0.04102164687267264,
+          "law": "ORIGINAL_FINITE8_COMMON_ACTIVATION_TB_K_B_POWER_P",
+          "K": 7.468924810911912e-11,
+          "p": 2.287349397554472
+        }
+      },
+      "root_residual_cm": -5.560678897076284e-17,
+      "matrix_residual_cm": 8.61379038402828e-17,
+      "macro_residual_cm": -5.567256394726897e-17,
+      "original_source_counter": 7.468924810911912e-11,
+      "whole_Darcy_cm": 3.12832778143228e-07,
+      "absorption_excess_cm": 8.021173019616539e-13,
+      "original_operator_exchange_cm": 3.1283358026052996e-07,
+      "outer_contact_fraction": 0.00175886529230605,
+      "root_work": 10155,
+      "contact_rate_modes": [
+        "ONE_YOUNG_CUT",
+        "WHOLE_NEW_PHI"
+      ],
+      "own_quadrature_refinement_changes_cm": [
+        2.4233807008389483e-27,
+        0.0
+      ],
+      "native_reference_changes_cm": "4.9304691388E-31",
+      "native_reference_differences": {
+        "matrix": "-8.6137943517099629493878424760742187500E-17",
+        "macro": "5.56698883846689935751962324848270416259765625E-17",
+        "exchange": "-3.494283123270673596050575243658386170864105224609375E-23",
+        "boundary": "-4.7339855950747844347216557036153972148895263671875E-24",
+        "active_reference": "-2.07960462868936059996076540834501429344527423381805419921875E-26",
+        "head": "-3.7831257422159770716442966461181640625E-18"
+      },
+      "native_geometry_width_correction": 4.336808689942018e-19
+    },
+    {
+      "duration": 0.00048828125,
+      "state": {
+        "time": 0.5380904118043087,
+        "head": -0.06837905374796024,
+        "theta": 0.40499989600658576,
+        "matrix": 0.38474990120625646,
+        "macro": 0.002026852496551537,
+        "boundary": 0.007486413635624028,
+        "inflow": 0.001904520590215436,
+        "exchange": 0.0017429342485096697,
+        "activation_time": 0.5376021305543087,
+        "active_reference": 2.1156702047286853e-11,
+        "closed_reference": 0.0017479338240538043,
+        "inherited_physical_level": 0.04005134104427896,
+        "new_physical_level": 0.04053704993103074,
+        "active_source": {
+          "begin": 0.5376021305543087,
+          "end": 0.5380904118043087,
+          "theta0": 0.405,
+          "theta1": 0.40499989600658576,
+          "left": 0.04005134104427896,
+          "right": 0.04053704993103074,
+          "law": "ORIGINAL_FINITE8_COMMON_ACTIVATION_TB_K_B_POWER_P",
+          "K": 2.1156702047286853e-11,
+          "p": 2.287349397554472
+        }
+      },
+      "root_residual_cm": 1.4324610659948966e-17,
+      "matrix_residual_cm": 2.1757629437002806e-17,
+      "macro_residual_cm": 1.4212524640657516e-17,
+      "original_source_counter": 2.1156702047286853e-11,
+      "whole_Darcy_cm": 1.286178213042789e-07,
+      "absorption_excess_cm": 3.4112131841732104e-13,
+      "original_operator_exchange_cm": 1.2861816242559732e-07,
+      "outer_contact_fraction": 0.003127998562267713,
+      "root_work": 10155,
+      "contact_rate_modes": [
+        "ONE_YOUNG_CUT",
+        "WHOLE_NEW_PHI"
+      ],
+      "own_quadrature_refinement_changes_cm": [
+        4.190429128534015e-27,
+        5.048709793414476e-29
+      ],
+      "native_reference_changes_cm": "7.7834451780E-31",
+      "native_reference_differences": {
+        "matrix": "-2.1757598887566436870077015290527343750E-17",
+        "macro": "-1.42138991561814805743511008820438385009765625E-17",
+        "exchange": "1.926280835812326763301667016115970909595489501953125E-23",
+        "boundary": "1.128662801102876096822744787321425974369049072265625E-23",
+        "active_reference": "-4.4588891192146870463629611529466956199030391871929168701171875E-27",
+        "head": "-4.5528037217025303332102222442626953125E-18"
+      },
+      "native_geometry_width_correction": 2.9815559743351372e-18
+    }
+  ],
+  "max_proposal_work": 10155,
+  "max_independent_reference_work": 10122,
+  "work_cap": 20000,
+  "route_cap_seconds": 20,
+  "max_route_seconds": 0.502449800260365,
+  "root_method": "Recompute the full frozen-real existence/uniqueness/contact contract from current native physical state in the proposal counter. A whole-Darcy root only initializes the full max-law correction. A monotone outer contact cut and one proved young-age crossing align integration; inherited-wet excess is integrated analytically in material space. The actual nonlinear original finite8node source counter and Tbirth=K*b^p remain unchanged. The final full flux is recomputed at represented theta and actual native endpoint birth width before separate inventory checks.",
+  "independent_reference": "Standalone Fortran real128 O0/O2 reads raw physical path/native coefficients/original8source weights, not any proposed flux/clock coefficient/contact root. Native Gauss generation, bisection and direct time quadrature compute complete Darcy plus old/new positive excess, active counter and both separate inventories.24/20and32/28time/age controls agree. These assessments do not lend work to the proposal.",
+  "preserved_initial_variant": "before-native-geometry-reconciliation.zip retains initial sources/results/native references. Later exact endpoint-width reconciliation re-evaluates all accepted fluxes and K on actual native birth support, without changing stocks/pressure or physical law.",
+  "active_native_admitted": false,
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "limitations": [
+    "Same selected static1cmprocess with a deliberate post-fill boundary-head jump. No original field forcing or day66 root claim.",
+    "Frozen-real continuum root/contact derivation plus independent numerical quadrature control, not a formal IEEE/libm/all-quadrature certificate.",
+    "Quadrature refinement at two different endpoint times is not physical timestep-convergence qualification.",
+    "No active-epoch native publication, own active continuation, active rejection/rollback/retry, overflow/topology/options/general geometry or production architecture admission yet."
+  ],
+  "next": "Implement the active epoch state/codec with full physical wet history and separate closed reference, preserving the represented-source recipe and explicit forcing event; qualify active native restore and complete continuation, true refusal/rollback/direct smaller retry. Full unsaturated/source/time/grid/geometry/options/architecture/canonical and original field applications remain."
+}
