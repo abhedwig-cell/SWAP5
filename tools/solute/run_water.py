@@ -198,7 +198,7 @@ def main():
                         help='Explicit experimental chemical execution policy; no automatic fallback')
     parser.add_argument('--experimental-soil-table-policy',choices=host_module.SOIL_TABLE_POLICIES,
                         help='Explicit original table interpolation branch; no automatic fallback')
-    parser.add_argument('--experimental-water-polish-policy',choices=(host_module.ALWAYS_WATER_POLISH,host_module.RIA12_WATER_POLISH,host_module.RIA12_AQUIFER_TERMINAL_WATER,host_module.RIA12_AQUIFER_DTMAX_TRIAL,host_module.RIA12_AQUIFER_BRACKET_TRIAL,host_module.RIA12_AQUIFER_STOCK_PRECISION),
+    parser.add_argument('--experimental-water-polish-policy',choices=(host_module.ALWAYS_WATER_POLISH,host_module.RIA12_WATER_POLISH,host_module.RIA12_AQUIFER_TERMINAL_WATER,host_module.RIA12_AQUIFER_DTMAX_TRIAL,host_module.RIA12_AQUIFER_BRACKET_TRIAL,host_module.RIA12_AQUIFER_STOCK_PRECISION,host_module.RIA12_AQUIFER_STOCK_PRECISION_V2),
                         help='Explicit stricter Newton water polishing for corrected NoHeat RIA primary1/6; no automatic fallback')
     from root_mass_reference import POLICY as ROOT_MASS_REFERENCE
     parser.add_argument('--experimental-root-mass-reference',choices=[ROOT_MASS_REFERENCE],
