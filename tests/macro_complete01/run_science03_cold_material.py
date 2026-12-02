@@ -147,7 +147,8 @@ def build(opt,folder_name='worker-science03-cold-material'):
                 modules={str(folder/(name.lower()+'.mod')):sha(folder/(name.lower()+'.mod')) for name in names}))
     exe=folder/'cold.exe';link=command([COMPILER,'-'+opt,*[e['object'] for e in records],'-o',exe],folder)
     result=dict(objects=records,link=link,executable=str(exe),executable_sha256=sha(exe) if link['returncode']==0 else None,
-        provenance='All prior184-source FMR object/module/source bytes and toolchain verified before reuse. Only new adapters and tracked test fixture compiled. No stale public-type ABI imported.')
+        verified_FMR_dependency_sources=len(cache),
+        provenance='All recorded FMR object/module/source bytes and toolchain verified before reuse. Only new adapters and tracked test fixture compiled. No stale public-type ABI imported.')
     (RAW/(opt+'-build.json')).write_text(json.dumps(result,indent=2)+'\n')
     assert link['returncode']==0,link
     print(opt,'COLD_BUILD_PASS',sum(not e.get('reused_from_qualified_FMR_cache',False) for e in records),flush=True)

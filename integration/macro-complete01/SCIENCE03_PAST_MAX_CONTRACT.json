@@ -1,0 +1,12 @@
+{
+  "status": "CONTINUOUS_PAST_COHORT_MAX_NATIVE_AND_FMR_RELEASE_COLD_QUALIFIED",
+  "source_checkpoint": "1d634a4fc64d8c8b1974f3b155b0a57f95e36c32",
+  "authority": "SCIENCE03_NATIVE_ACTIVATION_PROGRESS.json and preserved actual release capsules",
+  "law": "Retain the unchanged pointwise max(Phi,Darcy) on initial, past-grown and current-grown support. For past frame velocityv, ageu=sqrt(now-birth), tau=now-frame_end, y(birth)=wet_end-v*(u^2-tau). The exact excess is v*integral_[sqrt(tau),sqrt(now-frame_begin)] max(A*(d+Tnow-Tbirth)^alpha-2u*D*(Hp-h-wet_end+v*(u^2-tau)),0)du. It is not a set of source-quadrature atoms or max of integrated fluxes.",
+  "derivative": "For each candidate old interval independently bound T'(birth)<=L. The derivative of the transformed excess is at most2*A*alpha*u_max*L*d^(alpha-1)-2*D*(Hp-h-wet_end). Require this upper bound strictly negative before asserting a unique cut. Completed source terms have derivative coefficient/(2sqrt(age)), largest at interval begin. A local affine-deficit/growth frame uses the same positive source moments and dmin/dmax derivative enclosure as the existing current frame. The first theta_s activation frame has exact T(b)=T_first_end*f^(alpha+1.5). Refuse unsupported/nonmonotone/unbounded cases.",
+  "execution": "Leave the existing all-Darcy and refined bounds as fast paths. Only when they fail and the activation seed is zero, integrate the uniform inherited initial support and each past-grown frame that cannot independently be proved Darcy. Use bounded bracketed cuts and positive age quadrature, with all frame/source/reference/cut/quadrature work on the same20000counter,64iterations per cut and20s model route. Current-young proof remains enforced. Propagate actual reference and initial-frame coefficient errors; never conceal the negative old-Darcy diagnostic.",
+  "qualification": "Replay the preserved actual own next step, real late refusal/rollback/direct smaller retry and a short own trajectory. Independently integrate past cohorts and verify each matrix/macro/combined balance. Then requalify the changed shared native/FMR ABI and actual cold continuation; prior archives stay immutable. No original periods or broad solver campaign.",
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}

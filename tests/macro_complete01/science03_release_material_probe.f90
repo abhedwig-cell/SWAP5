@@ -162,6 +162,7 @@ program release_material_probe
   call derive_actual_macropore_contact_view(direct%macro,1,parameters%z,parameters%dz,view,heads,ok,view_work)
   if(.not.ok)error stop 'release contact export'
   write(*,'(A,2ES27.17)')'RELEASE_MACRO_HEAD ',heads
+  call export_stage(1,direct)
   cap=direct%work_used-1
   call advance(request,workspace,rejected,cap)
   if(rejected%valid.or.rejected%macro%ready().or.rejected%work_used/=cap+1)error stop 'release actual late budget refusal'
@@ -178,7 +179,78 @@ program release_material_probe
   call advance(request,workspace,continued)
   write(*,*)'RELEASE_FOLLOW ',continued%valid,continued%work_used,continued%failure_stage
   call diagnose_follow()
+  if(.not.continued%valid)error stop 'own next release step'
+  call export_stage(2,continued)
+  snapshot=accepted;cap=continued%work_used-1
+  call advance(request,workspace,rejected,cap)
+  if(rejected%valid.or.rejected%macro%ready().or.rejected%work_used/=cap+1)error stop 'old-Phi late budget refusal'
+  if(.not.accepted%same_values(snapshot))error stop 'old-Phi rollback owner'
+  small=request;small%step_duration=request%step_duration/2
+  call advance(small,workspace,retry);call advance(small,fresh,rejected)
+  if(.not.retry%valid.or..not.rejected%valid)error stop 'old-Phi smaller retry'
+  if(.not.retry%macro%same_values(rejected%macro))error stop 'old-Phi direct smaller macro'
+  if(any(transfer(retry%matrix%candidate_state%pressure_head,[0_int64],n)/= &
+    transfer(rejected%matrix%candidate_state%pressure_head,[0_int64],n)))error stop 'old-Phi direct smaller heads'
+  write(*,'(A,2I8)')'PAST_MAX_RETRY_PASS ',cap,retry%work_used
+  do node=3,4
+    accepted=continued%macro;request%base_state=continued%matrix%candidate_state
+    snapshot=accepted
+    call advance(request,workspace,continued)
+    write(*,*)'RELEASE_OWN_STEP ',node,continued%valid,continued%work_used,continued%failure_stage
+    if(.not.accepted%same_values(snapshot))error stop 'own continuation changed parent'
+    if(.not.continued%valid)exit
+    call export_stage(node,continued)
+  enddo
 contains
+  subroutine export_stage(stage,out)
+    integer,intent(in)::stage
+    type(pooled_material_step_t),intent(in)::out
+    integer::ic,j,nf,u,ix
+    real(real64)::face,external
+    call derive_actual_macropore_contact_view(out%macro,1,parameters%z,parameters%dz,view,heads,ok,view_work)
+    if(.not.ok)error stop 'own stage contact'
+    write(*,'(A,2I8,10ES27.17)')'RELEASE_STAGE ',stage,out%work_used,out%matrix%candidate_state%pressure_head, &
+      out%matrix%candidate_state%water_content,out%macro%water_domain_cp,out%exchange_rate_node, &
+      out%macro%material_history%common_reference
+    face=.95d0*(out%matrix%candidate_state%pressure_head(1)-out%matrix%candidate_state%pressure_head(2)+1)
+    do ic=1,n
+      write(file,'(A,I0,A,I0,A)')trim(path)//'.stage',stage,'-node',ic,'.txt'
+      open(newunit=u,file=trim(file),status='replace',action='write')
+      associate(h=>out%macro%material_history)
+        nf=count(h%frames%node==ic.and.h%frames%activation_epoch==h%activation_epoch(ic))
+        write(u,*)1,nf,nq,0
+        write(u,'(*(ES26.17,1X))')h%accepted_day,h%activation_begin_day(ic),h%common_reference(ic),1d0,10d0,.95d0, &
+          .405d0,.055d0,2.129973435840454d0,.7873493975544719d0,2d-15
+        write(u,*)1d0
+        do j=1,nq
+          write(u,'(*(ES26.17,1X))')config%source_nodes(j),config%source_weights(j)
+        enddo
+        do ix=1,size(h%frames)
+          associate(f=>h%frames(ix))
+            if(f%node/=ic.or.f%activation_epoch/=h%activation_epoch(ic))cycle
+            write(u,'(*(ES26.17,1X))')f%begin_day,f%end_day,f%theta_begin,f%theta_end
+            write(u,'(*(ES26.17,1X))')f%capacity_begin_cm,f%capacity_end_cm,f%wet_upper_begin_cm,f%wet_upper_end_cm
+          end associate
+        enddo
+      end associate
+      external=request%step_duration*(-request%boundary%top_flux-face)
+      if(ic==2)external=request%step_duration*(request%boundary%bottom_flux+face)
+      write(u,'(*(ES26.17,1X))')out%matrix%candidate_state%pressure_head(ic),heads(1,ic),1d0,1.5d0,.33d0, &
+        out%macro%water_domain_cp(1,ic),.95d0*out%matrix%candidate_state%water_content(ic), &
+        .95d0*request%base_state%water_content(ic),accepted%water_domain_cp(1,ic),external,0d0,request%step_duration
+      write(u,*)size(xn)
+      do j=1,size(xn)
+        write(u,'(*(ES26.17,1X))')xn(j),wn(j)
+      enddo
+      close(u)
+    enddo
+    write(file,'(A,I0,A)')trim(path)//'.stage',stage,'.macro.bin'
+    call encode_macropore_material_words(out%macro,words,ok)
+    if(.not.ok)error stop 'own stage actual capsule'
+    open(newunit=u,file=trim(file),access='stream',form='unformatted',status='replace',action='write')
+    write(u)words;close(u)
+  end subroutine
+
   subroutine diagnose_follow()
     type(macropore_continuation_state_t)::trial
     type(material_candidate_report_t)::built

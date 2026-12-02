@@ -13,9 +13,11 @@ module mod_macropore_growing_history_exchange
     logical::zero_new_material=.false.
     logical::refined_old_support_bound=.false.
     logical::uniform_initial_max_integrated=.false.
+    logical::past_support_max_integrated=.false.
     integer::status=0,work_used=0,birth_queries=0,cut_iterations=0,cut_refusal=0,cut_fallbacks=0
     real(real64)::reference=0,rate_cm_per_day=0,darcy_rate_cm_per_day=0,young_excess_cm_per_day=0
     real(real64)::initial_excess_cm_per_day=0
+    real(real64)::past_excess_cm_per_day=0,old_cut_derivative_margin=huge(1d0)
     real(real64)::clock_derivative_upper=0,old_darcy_margin=0,cut_derivative_margin=0,cut_root_age=0
     real(real64)::old_support_min_age_days=0
     real(real64)::rate_cache_error_cm_per_day=0
@@ -40,8 +42,10 @@ contains
     real(real64)::dmin,dmax,delta,margin,Tcurrent,cut,fl,fh,lo,hi,mid,fm,square,trial,ft,integral,value
     real(real64)::reference_error,new_reference_upper,old_youngest,old_age,old_phi_upper,birth_reference_lower
     real(real64)::initial_gap,initial_phi,initial_a,initial_b,initial_error
-    logical::alive
-    result=macropore_growing_exchange_result_t();limit=20000
+    real(real64)::old_begin,old_end,old_speed,old_wet_end,old_tau,old_Tend,old_Terror,old_query_error,old_round_scale
+    real(real64)::old_clock_lipschitz
+    logical::alive,old_support_done,old_power_clock,old_integral_ok
+    result=macropore_growing_exchange_result_t();limit=20000;old_support_done=.false.
     if(present(work_limit))limit=work_limit
     if(limit<1.or.limit>20000)return
     if(.not.candidate%ready())return
@@ -193,6 +197,7 @@ contains
               (oldwet*abs(initial_phi)+result%initial_excess_cm_per_day)
             if(.not.all(ieee_is_finite([result%initial_excess_cm_per_day,result%rate_cache_error_cm_per_day])))return
             result%uniform_initial_max_integrated=.true.
+            old_support_done=.true.
           endif
           if(result%old_darcy_margin<=0.and..not.result%uniform_initial_max_integrated)then
             ! The cheap bound combines the youngest age with birth reference
@@ -227,6 +232,12 @@ contains
             enddo
             result%old_darcy_margin=Dcoef*(macro_head_bottom_cm-matrix_head_cm-oldwet)-old_phi_upper
           endif
+          if(result%old_darcy_margin<=0.and..not.old_support_done.and.initial_S0==0)then
+            result%failure_stage='past-support-integral'
+            call integrate_past_support(old_integral_ok)
+            if(.not.old_integral_ok)return
+            old_support_done=.true.;result%past_support_max_integrated=.true.
+          endif
         endif
         if(all(f%wet_upper_end_cm==f%wet_upper_begin_cm))then
           ! There is no current-born material in this cell. Its young
@@ -235,11 +246,12 @@ contains
           ! the uniform inherited-support branch above.
           result%clock_derivative_upper=Lold
           if(.not.ieee_is_finite(Lold).or. &
-             (result%old_darcy_margin<=0.and..not.result%uniform_initial_max_integrated))then
+             (result%old_darcy_margin<=0.and..not.old_support_done))then
             result%status=3;return
           endif
           result%darcy_rate_cm_per_day=Dcoef*wet*(macro_head_bottom_cm-matrix_head_cm-wet/2)
-          result%rate_cm_per_day=result%darcy_rate_cm_per_day+result%initial_excess_cm_per_day;result%reference=Tcurrent
+          result%rate_cm_per_day=result%darcy_rate_cm_per_day+result%initial_excess_cm_per_day+ &
+            result%past_excess_cm_per_day;result%reference=Tcurrent
           result%zero_new_material=.true.;result%valid=.true.;result%status=1
           return
         endif
@@ -275,7 +287,7 @@ contains
         result%clock_derivative_upper=Lmax
         result%cut_derivative_margin=Dcoef*base-A*alpha*sqrt(dt)*Lmax*d**(alpha-1)
         if(result%cut_derivative_margin<=0.or. &
-           (result%old_darcy_margin<=0.and..not.result%uniform_initial_max_integrated))then
+           (result%old_darcy_margin<=0.and..not.old_support_done))then
           result%status=3;return
         endif
         if(present(prefix_cache))then
@@ -365,13 +377,249 @@ contains
         enddo
         result%darcy_rate_cm_per_day=Dcoef*wet*(macro_head_bottom_cm-matrix_head_cm-wet/2)
         result%young_excess_cm_per_day=speed*integral
-        result%rate_cm_per_day=result%darcy_rate_cm_per_day+result%young_excess_cm_per_day+result%initial_excess_cm_per_day
+        result%rate_cm_per_day=result%darcy_rate_cm_per_day+result%young_excess_cm_per_day+ &
+          result%initial_excess_cm_per_day+result%past_excess_cm_per_day
         result%reference=Tcurrent;result%cut_root_age=cut
         if(.not.all(ieee_is_finite([result%rate_cm_per_day,Lmax,cut])))return
         result%valid=.true.;result%status=1
       end associate
     end associate
   contains
+    subroutine integrate_past_support(ok)
+      logical,intent(out)::ok
+      type(macropore_history_reference_result_t)::at_end
+      real(real64)::extent,phi0,edge0,edge1,bound,derivative,lower,upper,glo,ghi,middle,gm,root,quadrature
+      real(real64)::radicand,point,gpoint
+      real(real64)::source_error,lower_gap,old_base
+      integer::sidx,idx,q,it,remain
+      logical::bound_ok
+      ok=.false.
+      associate(h=>candidate%material_history)
+        extent=h%frames(first)%wet_upper_begin_cm(domain)
+        if(extent>0)then
+          if(.not.tick())return
+          phi0=A*(d+Tcurrent)**alpha/(2*sqrt(now-h%activation_begin_day(node)))
+          edge1=phi0-Dcoef*((macro_head_bottom_cm-extent)-matrix_head_cm);edge0=edge1-Dcoef*extent
+          if(edge0>=0)then
+            result%initial_excess_cm_per_day=extent*edge0+Dcoef*extent**2/2
+          else if(edge1>0)then
+            result%initial_excess_cm_per_day=edge1**2/(2*Dcoef)
+          endif
+          lower_gap=d+Tcurrent-clock%error_allowance
+          if(lower_gap<=0)return
+          result%rate_cache_error_cm_per_day=extent*A*alpha*lower_gap**(alpha-1)* &
+            clock%error_allowance/(2*sqrt(now-h%activation_begin_day(node)))+ &
+            64*epsilon(1d0)*(extent*abs(phi0)+result%initial_excess_cm_per_day)
+          result%uniform_initial_max_integrated=.true.
+        endif
+        do sidx=1,scan_count
+          idx=sidx
+          if(present(frame_indices))idx=frame_indices(sidx)
+          if(idx==last)exit
+          if(h%frames(idx)%node/=node.or.h%frames(idx)%activation_epoch/=h%activation_epoch(node))cycle
+          associate(b=>h%frames(idx))
+            extent=b%wet_upper_end_cm(domain)-b%wet_upper_begin_cm(domain)
+            if(extent==0)cycle
+            if(.not.tick())return
+            old_begin=b%begin_day;old_end=b%end_day;old_wet_end=b%wet_upper_end_cm(domain)
+            old_tau=now-old_end;old_speed=extent/(old_end-old_begin)
+            if(old_tau<=0)return
+            old_base=(macro_head_bottom_cm-old_wet_end)-matrix_head_cm
+            bound=A*(d+Tcurrent)**alpha/(2*sqrt(old_tau))
+            if(Dcoef*old_base>bound)cycle
+            old_power_clock=idx==first
+            old_Tend=0;old_Terror=0;old_query_error=0;old_round_scale=0
+            if(old_power_clock)then
+              remain=limit-result%work_used
+              if(remain<=0)then
+                result%work_used=limit+1;result%status=2;return
+              endif
+              call evaluate_history_reference(h,config,node,old_end,2d-15,at_end,remain,frame_indices)
+              result%work_used=result%work_used+at_end%work_used
+              if(.not.at_end%valid)then
+                result%status=at_end%status;return
+              endif
+              old_Tend=at_end%reference;old_Terror=at_end%error_allowance
+              derivative=(alpha+1.5d0)*(old_Tend+old_Terror)/(old_end-old_begin)
+            else
+              call interval_clock_bound(idx,derivative,bound_ok)
+              if(.not.bound_ok)return
+            endif
+            old_clock_lipschitz=derivative
+            bound=Dcoef*old_base-A*alpha*sqrt(now-old_begin)*derivative*d**(alpha-1)
+            result%old_cut_derivative_margin=min(result%old_cut_derivative_margin,bound)
+            if(bound<=0)then
+              result%failure_stage='past-cut-derivative-bound';result%status=3;return
+            endif
+            alive=.true.;lower=sqrt(old_tau);upper=sqrt(now-old_begin)
+            glo=old_G(lower);ghi=old_G(upper)
+            if(.not.alive)return
+            if(glo<=0)cycle
+            root=upper
+            if(ghi<0)then
+              root=0
+              do it=1,64
+                middle=(lower+upper)/2;gm=old_G(middle)
+                if(.not.alive)return
+                if(abs(gm)<=2d-20)then
+                  root=middle;exit
+                endif
+                ! Same safeguarded Ridder update as the young-cohort cut.
+                ! Keep the actual sign bracket and all work/iteration limits.
+                radicand=gm*gm-glo*ghi
+                point=middle
+                if(radicand>0)point=middle+(middle-lower)*gm/sqrt(radicand)
+                if(point<=lower.or.point>=upper.or.point==middle)then
+                  if(gm>0)then
+                    lower=middle;glo=gm
+                  else
+                    upper=middle;ghi=gm
+                  endif
+                else
+                  gpoint=old_G(point)
+                  if(.not.alive)return
+                  if(abs(gpoint)<=2d-20)then
+                    root=point;exit
+                  endif
+                  if(gm*gpoint<0)then
+                    if(middle<point)then
+                      lower=middle;glo=gm;upper=point;ghi=gpoint
+                    else
+                      lower=point;glo=gpoint;upper=middle;ghi=gm
+                    endif
+                  else if(glo*gpoint<0)then
+                    upper=point;ghi=gpoint
+                  else
+                    lower=point;glo=gpoint
+                  endif
+                endif
+                if(upper-lower<=8*spacing((lower+upper)/2))then
+                  root=(lower+upper)/2;exit
+                endif
+              enddo
+              if(root==0)then
+                result%status=3;result%failure_stage='past-cut-iterations';return
+              endif
+            endif
+            lower=sqrt(old_tau);quadrature=0
+            do q=1,nq
+              gm=old_G(lower+(root-lower)*(flux_nodes(q)+1)/2)
+              if(.not.alive)return
+              quadrature=quadrature+(root-lower)*flux_weights(q)/2*max(gm,0d0)
+            enddo
+            result%past_excess_cm_per_day=result%past_excess_cm_per_day+old_speed*quadrature
+            lower_gap=d-clock%error_allowance-old_query_error
+            if(lower_gap<=0)then
+              result%status=3;return
+            endif
+            source_error=old_speed*(sqrt(now-old_begin)-sqrt(old_tau))*A*alpha*lower_gap**(alpha-1)* &
+              (clock%error_allowance+old_query_error)
+            result%rate_cache_error_cm_per_day=result%rate_cache_error_cm_per_day+source_error+ &
+              128*epsilon(1d0)*(abs(old_speed*quadrature)+ &
+                old_speed*(sqrt(now-old_begin)-sqrt(old_tau))*old_round_scale)
+          end associate
+        enddo
+      end associate
+      if(.not.all(ieee_is_finite([result%past_excess_cm_per_day,result%rate_cache_error_cm_per_day])))return
+      ok=.true.
+    end subroutine
+
+    function old_G(root_age) result(value)
+      real(real64),intent(in)::root_age
+      real(real64)::value,birth,fraction,Tbirth,phi_term,darcy_term,query_allowance
+      type(macropore_history_reference_result_t)::r
+      integer::remaining_old
+      value=0
+      if(.not.tick())then
+        alive=.false.;return
+      endif
+      birth=max(old_begin,min(old_end,now-root_age*root_age))
+      if(old_power_clock)then
+        fraction=(birth-old_begin)/(old_end-old_begin)
+        Tbirth=old_Tend*fraction**(alpha+1.5d0)
+        query_allowance=old_Terror+64*epsilon(1d0)*abs(Tbirth)
+      else
+        remaining_old=limit-result%work_used
+        if(remaining_old<=0)then
+          result%work_used=limit+1;result%status=2;alive=.false.;return
+        endif
+        call evaluate_history_reference(candidate%material_history,config,node,birth,2d-15,r,remaining_old,frame_indices)
+        result%work_used=result%work_used+r%work_used;result%birth_queries=result%birth_queries+1
+        if(.not.r%valid)then
+          result%status=r%status;alive=.false.;return
+        endif
+        Tbirth=r%reference;query_allowance=r%error_allowance
+      endif
+      old_query_error=max(old_query_error,query_allowance+old_clock_lipschitz*8*epsilon(1d0)*max(1d0,abs(now)))
+      if(d+Tcurrent-Tbirth<=0)then
+        result%status=3;alive=.false.;return
+      endif
+      phi_term=A*(d+Tcurrent-Tbirth)**alpha
+      darcy_term=2*root_age*Dcoef* &
+        (((macro_head_bottom_cm-old_wet_end)-matrix_head_cm)+old_speed*(root_age*root_age-old_tau))
+      old_round_scale=max(old_round_scale,abs(phi_term)+abs(darcy_term));value=phi_term-darcy_term
+    end function
+
+    subroutine interval_clock_bound(target,upper,ok)
+      integer,intent(in)::target
+      real(real64),intent(out)::upper
+      logical,intent(out)::ok
+      integer::sidx,idx,id,q
+      real(real64)::anchor,span,len,v,seed,coef,age0,gamma_id,def0,def1,dlo,dhi,change,moment2,momentb,local_new
+      upper=0;ok=.false.
+      associate(h=>candidate%material_history)
+        anchor=h%frames(target)%begin_day
+        do sidx=1,scan_count
+          idx=sidx
+          if(present(frame_indices))idx=frame_indices(sidx)
+          if(h%frames(idx)%node/=node.or.h%frames(idx)%activation_epoch/=h%activation_epoch(node))cycle
+          span=h%frames(idx)%end_day-h%frames(idx)%begin_day
+          do id=1,candidate%num_domains
+            len=h%frames(idx)%wet_upper_end_cm(id)-h%frames(idx)%wet_upper_begin_cm(id)
+            if(len==0)cycle
+            gamma_id=4*config%nominal_wall_fraction(id,node)/diam*sqrt(1-C/cell_height)
+            def0=config%theta_s(node)-h%frames(idx)%theta_begin
+            def1=config%theta_s(node)-h%frames(idx)%theta_end
+            if(idx==target)then
+              dlo=min(def0,def1);dhi=max(def0,def1);change=abs(def1-def0)
+              moment2=0;momentb=0;local_new=0
+              do q=1,size(config%source_nodes)
+                if(.not.tick())return
+                v=(config%source_nodes(q)+1)/2
+                moment2=moment2+config%source_weights(q)*v*v
+                momentb=momentb+config%source_weights(q)*v*v*(1-v*v)
+                local_new=local_new+config%source_weights(q)*v*v*(def0+(def1-def0)*(1-v*v))**alpha
+              enddo
+              if(dlo==0)then
+                if(def0/=0)then
+                  result%status=3;return
+                endif
+                upper=upper+(alpha+1.5d0)*gamma_id*len*smax/normal**alpha*sqrt(span)*local_new/ &
+                  (h%matrix_reference_volume_cm(node)*span)
+              else
+                if(1.5d0-alpha*max(0d0,def0-def1)/dlo<=0)then
+                  result%status=3;return
+                endif
+                upper=upper+gamma_id/h%matrix_reference_volume_cm(node)*(len/span)*sqrt(span)*smax/normal**alpha* &
+                  (1.5d0*dhi**alpha*moment2+alpha*change*dlo**(alpha-1)*momentb)
+              endif
+            else
+              do q=1,size(config%source_nodes)
+                if(.not.tick())return
+                v=(config%source_nodes(q)+1)/2;age0=anchor-h%frames(idx)%end_day+span*v*v
+                if(age0<=0)return
+                seed=smax*((def0+(def1-def0)*(1-v*v))/normal)**alpha
+                coef=gamma_id*len*config%source_weights(q)*v*seed/h%matrix_reference_volume_cm(node)
+                upper=upper+coef/(2*sqrt(age0))
+              enddo
+            endif
+          enddo
+          if(idx==target)exit
+        enddo
+      end associate
+      ok=ieee_is_finite(upper)
+    end subroutine
+
     logical function tick() result(ok)
       result%work_used=result%work_used+1;ok=result%work_used<=limit
       if(.not.ok)result%status=2
