@@ -27,6 +27,9 @@ module mod_macropore_continuation_state
   type, public :: macropore_material_closed_epoch_t
     integer :: node=0
     integer(int64) :: epoch_id=0
+    ! Schema2 retains the actual rule of each closed absorption episode.
+    ! Schema1 requires zero here and keeps its historical implicit rule.
+    integer(int64) :: source_rule_identity=0
     real(real64) :: begin_day=0,end_day=0,reference=0
   end type
 
@@ -190,12 +193,13 @@ contains
 
   pure logical function material_history_ready(self) result(ok)
     class(macropore_material_history_t),intent(in)::self
-    integer::n,nd,i,j,k
+    integer::n,nd,i,j,k,npositive
     real(real64),allocatable::last_frame_end(:)
+    integer,allocatable::positive_closed(:)
     type(macropore_material_patch_t)::p
     type(macropore_material_closed_epoch_t)::c
     ok=.false.;n=self%num_nodes;nd=self%num_domains
-    if(self%schema/=1.or.n<=0.or.nd<=0)return
+    if((self%schema/=1.and.self%schema/=2).or.n<=0.or.nd<=0)return
     if(min(self%physics_identity,self%source_rule_identity,self%lineage_id)<=0.or.self%revision<0)return
     if(.not.ieee_is_finite(self%accepted_day))return
     if(self%accepted_day<0)return
@@ -203,11 +207,20 @@ contains
        .not.allocated(self%matrix_reference_volume_cm).or..not.allocated(self%activation_begin_day))return
     if(size(self%activation_epoch)/=n.or.size(self%common_reference)/=n.or. &
        size(self%matrix_reference_volume_cm)/=n.or.size(self%activation_begin_day)/=n)return
-    if(any(self%activation_epoch<=0))return
+    if(self%schema==1)then
+      if(any(self%activation_epoch<=0))return
+    else
+      if(any(self%activation_epoch<0))return
+    endif
     if(.not.all(ieee_is_finite(self%common_reference)).or..not.all(ieee_is_finite(self%matrix_reference_volume_cm)).or. &
        .not.all(ieee_is_finite(self%activation_begin_day)))return
     if(any(self%common_reference<0).or.any(self%matrix_reference_volume_cm<=0).or. &
        any(self%activation_begin_day<0).or.any(self%activation_begin_day>self%accepted_day))return
+    do i=1,n
+      if(self%activation_epoch(i)==0)then
+        if(self%common_reference(i)/=0.or.self%activation_begin_day(i)/=0)return
+      endif
+    enddo
     if(.not.allocated(self%patches).or..not.allocated(self%frames).or..not.allocated(self%closed_epochs))return
     ! One bounded allocation contract, independent of proposal source work.
     ! A caller must refuse rather than truncate any of these exact histories.
@@ -215,7 +228,8 @@ contains
     allocate(last_frame_end(n));last_frame_end=-1.0_real64
     do i=1,size(self%frames)
       associate(f=>self%frames(i))
-        if(f%node<1.or.f%node>n.or.f%frame_id/=int(i,int64).or.f%activation_epoch<=0)return
+        if(f%node<1.or.f%node>n.or.f%frame_id/=int(i,int64).or.f%activation_epoch<0)return
+        if(self%schema==1.and.f%activation_epoch==0)return
         if(.not.all(ieee_is_finite([f%begin_day,f%end_day,f%theta_begin,f%theta_end])))return
         if(f%begin_day<0.or.f%end_day<=f%begin_day.or.f%end_day>self%accepted_day.or. &
            min(f%theta_begin,f%theta_end)<0.or.max(f%theta_begin,f%theta_end)>1)return
@@ -238,22 +252,40 @@ contains
     if(self%accepted_day>0)then
       if(any(last_frame_end/=self%accepted_day))return
     endif
+    allocate(positive_closed(size(self%closed_epochs)));npositive=0
     do i=1,size(self%closed_epochs)
       c=self%closed_epochs(i)
       if(c%node<1.or.c%node>n.or.c%epoch_id<=0)return
-      if(c%epoch_id>=self%activation_epoch(c%node))return
+      if(self%activation_epoch(c%node)>0)then
+        if(c%epoch_id>=self%activation_epoch(c%node))return
+      endif
+      if(self%schema==1.and.c%source_rule_identity/=0)return
+      if(self%schema==2.and.c%source_rule_identity<=0)return
       if(.not.all(ieee_is_finite([c%begin_day,c%end_day,c%reference])))return
-      if(c%begin_day<0.or.c%end_day<c%begin_day.or.c%end_day>self%activation_begin_day(c%node).or.c%reference<0)return
+      if(c%begin_day<0.or.c%end_day<c%begin_day.or.c%reference<0)return
+      if(self%activation_epoch(c%node)>0)then
+        if(c%end_day>self%activation_begin_day(c%node))return
+      else
+        if(c%end_day>self%accepted_day)return
+      endif
       if(i>1)then
         if(self%closed_epochs(i-1)%node>c%node)return
         if(self%closed_epochs(i-1)%node==c%node)then
           if(self%closed_epochs(i-1)%epoch_id>=c%epoch_id.or.self%closed_epochs(i-1)%end_day>c%begin_day)return
         endif
       endif
+      if(c%end_day>c%begin_day)then
+        npositive=npositive+1;positive_closed(npositive)=i
+      endif
     enddo
     do i=1,size(self%frames)
       associate(f=>self%frames(i))
-        if(f%activation_epoch==self%activation_epoch(f%node))then
+        if(f%activation_epoch==0)then
+          if(self%activation_epoch(f%node)>0)then
+            if(f%end_day>self%activation_begin_day(f%node))return
+          endif
+          if(inactive_frame_overlaps_closed(self,positive_closed(:npositive),f%node,f%begin_day,f%end_day))return
+        else if(f%activation_epoch==self%activation_epoch(f%node))then
           if(f%begin_day<self%activation_begin_day(f%node))return
         else
           k=closed_epoch_index(self,f%node,f%activation_epoch)
@@ -265,23 +297,34 @@ contains
     do i=1,size(self%patches)
       p=self%patches(i)
       if(p%domain<1.or.p%domain>nd.or.p%node<1.or.p%node>n.or.p%material_id<=0.or. &
-         p%activation_epoch<=0.or.p%source_frame_id<=0.or.p%disposition<0.or.p%disposition>3)return
+         p%activation_epoch<0.or.p%source_frame_id<=0.or.p%disposition<0.or.p%disposition>3)return
+      if(self%schema==1.and.p%activation_epoch==0)return
       if(.not.all(ieee_is_finite([p%wet_birth_day,p%activation_day,p%initial_sorptivity,p%birth_reference, &
            p%support_lower_cm,p%support_upper_cm,p%closed_day,p%closed_reference])))return
-      if(p%wet_birth_day<0.or.p%activation_day<p%wet_birth_day.or.p%activation_day>self%accepted_day.or. &
-         p%initial_sorptivity<0.or.p%birth_reference<0.or.p%support_lower_cm<0.or. &
+      if(p%wet_birth_day<0.or.p%initial_sorptivity<0.or.p%birth_reference<0.or.p%support_lower_cm<0.or. &
          p%support_upper_cm<=p%support_lower_cm)return
       if(p%source_frame_id>size(self%frames,kind=int64))return
       j=int(p%source_frame_id)
       if(self%frames(j)%node/=p%node.or.self%frames(j)%activation_epoch/=p%activation_epoch)return
-      if(p%activation_day<self%frames(j)%begin_day.or.p%activation_day>self%frames(j)%end_day)return
-      if(p%disposition==0)then
+      if(p%activation_epoch==0)then
+        if(p%disposition/=2.or.p%activation_day/=0.or.p%initial_sorptivity/=0.or.p%birth_reference/=0.or. &
+           p%closed_day/=0.or.p%closed_reference/=0)return
+        if(p%wet_birth_day<self%frames(j)%begin_day.or.p%wet_birth_day>self%frames(j)%end_day)return
+      else
+        if(p%activation_day<p%wet_birth_day.or.p%activation_day>self%accepted_day)return
+        if(p%activation_day<self%frames(j)%begin_day.or.p%activation_day>self%frames(j)%end_day)return
+      endif
+      if(p%activation_epoch==0)then
+        ! Physical-only wet material has never had an absorption activation.
+      else if(p%disposition==0)then
         if(p%activation_epoch/=self%activation_epoch(p%node).or.p%closed_day/=0.or.p%closed_reference/=0)return
         if(p%activation_day<self%activation_begin_day(p%node).or.p%birth_reference>self%common_reference(p%node))return
       else
         if(p%closed_day<p%activation_day.or.p%closed_day>self%accepted_day.or.p%closed_reference<p%birth_reference)return
-        if(p%activation_epoch>self%activation_epoch(p%node))return
-        if(p%activation_epoch<self%activation_epoch(p%node))then
+        if(self%activation_epoch(p%node)>0)then
+          if(p%activation_epoch>self%activation_epoch(p%node))return
+        endif
+        if(p%activation_epoch/=self%activation_epoch(p%node))then
           k=closed_epoch_index(self,p%node,p%activation_epoch)
           if(k==0)return
           if(p%closed_day>self%closed_epochs(k)%end_day.or.p%closed_reference>self%closed_epochs(k)%reference)return
@@ -305,6 +348,31 @@ contains
     enddo
     ok=.true.
   end function material_history_ready
+
+  pure logical function inactive_frame_overlaps_closed(self,indices,node,begin_day,end_day) result(overlap)
+    class(macropore_material_history_t),intent(in)::self
+    integer,intent(in)::indices(:),node
+    real(real64),intent(in)::begin_day,end_day
+    integer::lo,hi,mid,last
+    overlap=.false.;lo=1;hi=size(indices);last=0
+    ! Positive-length closed intervals are already sorted and disjoint. A
+    ! binary search avoids a frames-times-epochs scan at the allocation cap.
+    do while(lo<=hi)
+      mid=lo+(hi-lo)/2
+      associate(c=>self%closed_epochs(indices(mid)))
+        if(c%node<node.or.(c%node==node.and.c%begin_day<end_day))then
+          last=mid;lo=mid+1
+        else
+          hi=mid-1
+        endif
+      end associate
+    enddo
+    if(last>0)then
+      associate(c=>self%closed_epochs(indices(last)))
+        overlap=c%node==node.and.c%end_day>begin_day
+      end associate
+    endif
+  end function
 
   pure integer function closed_epoch_index(self,node,epoch) result(index)
     class(macropore_material_history_t),intent(in)::self
@@ -369,7 +437,7 @@ contains
     enddo
     do i=1,size(self%closed_epochs)
       associate(a=>self%closed_epochs(i),b=>other%closed_epochs(i))
-        if(a%node/=b%node.or.a%epoch_id/=b%epoch_id)return
+        if(a%node/=b%node.or.a%epoch_id/=b%epoch_id.or.a%source_rule_identity/=b%source_rule_identity)return
         if(.not.all(same_real_bits([a%begin_day,a%end_day,a%reference],[b%begin_day,b%end_day,b%reference])))return
       end associate
     enddo
@@ -386,7 +454,7 @@ contains
     if(allocated(self%matrix_reference_volume_cm))bytes=bytes+8_int64*size(self%matrix_reference_volume_cm,kind=int64)
     if(allocated(self%activation_begin_day))bytes=bytes+8_int64*size(self%activation_begin_day,kind=int64)
     if(allocated(self%patches))bytes=bytes+size(self%patches,kind=int64)*(3_int64*(storage_size(0)/8)+11_int64*8)
-    if(allocated(self%closed_epochs))bytes=bytes+size(self%closed_epochs,kind=int64)*((storage_size(0)/8)+4_int64*8)
+    if(allocated(self%closed_epochs))bytes=bytes+size(self%closed_epochs,kind=int64)*((storage_size(0)/8)+5_int64*8)
     if(allocated(self%frames))then
       bytes=bytes+size(self%frames,kind=int64)*((storage_size(0)/8)+6_int64*8)
       do i=1,size(self%frames)

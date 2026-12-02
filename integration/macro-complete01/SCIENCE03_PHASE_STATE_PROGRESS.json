@@ -1,0 +1,183 @@
+{
+  "status": "NATIVE_PHASE_SCHEMA2_AND_FRESH_COUNTER_CLOSURE_O0_O2_PASSED_FULL_FMR_ABI_REGRESSION_PENDING",
+  "source_head_before_changes": "83b8c8797524e73c294b6015a17cbc7a81056072",
+  "component_runs": {
+    "O0": {
+      "build": {
+        "recipe": {
+          "argv": [
+            "C:\\msys64\\ucrt64\\bin\\gfortran.exe",
+            "-O0",
+            "-std=f2008",
+            "-ffree-line-length-none",
+            "-IC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-phase-state",
+            "-JC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-phase-state",
+            "-fcheck=all",
+            "-ffpe-trap=invalid,zero,overflow",
+            "-g",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\src\\runtime\\mod_macropore_continuation_state.f90",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\src\\process\\macropore\\mod_macropore_material_reference.f90",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\src\\process\\macropore\\mod_macropore_history_reference.f90",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\src\\process\\macropore\\mod_macropore_material_age_cache.f90",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\src\\process\\macropore\\mod_macropore_history_prefix_cache.f90",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\src\\adapter\\mod_macropore_material_codec.f90",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\src\\runtime\\mod_macropore_absorption_epoch.f90",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\science03_phase_state_probe.f90",
+            "-o",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-phase-state\\phase.exe"
+          ],
+          "returncode": 0,
+          "seconds": 2.781902600079775,
+          "stdout": "",
+          "stderr": ""
+        },
+        "source_sha256": {
+          "src/runtime/mod_macropore_continuation_state.f90": "3e7c2d4fb8461944c7cc0264bec371567a58f5b675457656142604f655e61738",
+          "src/process/macropore/mod_macropore_material_reference.f90": "ffc057ebd92b5fca6ddc18294568061b77de67ad0a9f8ba04e5095b07824276f",
+          "src/process/macropore/mod_macropore_history_reference.f90": "44342442373366283dde99b4ccc5dc01d742ab592184b9cd43096d3b33c25ee7",
+          "src/process/macropore/mod_macropore_material_age_cache.f90": "6e2d174ea34d55fba83e0b2ade943a9e71450fd22a038606c3276a7d1eec706c",
+          "src/process/macropore/mod_macropore_history_prefix_cache.f90": "f1b55f42903069f364376e28773b26487d8e59bfa5550ac19131405f6fc63994",
+          "src/adapter/mod_macropore_material_codec.f90": "300715da65203122e4d840008979ecdf2963b35f50886d14035d207d40adaaff",
+          "src/runtime/mod_macropore_absorption_epoch.f90": "0ff1409a2fff0a4e0dd7218e5b76b4f35060c213f29f723e937df110430c6113",
+          "tests/macro_complete01/science03_phase_state_probe.f90": "ae6efb5ca61705e8300b6a79d9aad254c84f6936abd6d417fa8035dafa461248"
+        },
+        "executable": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-phase-state\\phase.exe",
+        "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "executable_sha256": "6a54f88840fcb0eae4a3df9b6c4c9e11485ff60dad4d6e5cf258b48a510c274e"
+      },
+      "result": {
+        "native": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-phase-state\\phase.exe",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\water-supported-native\\O0-geometry-state.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\fmr-owned-material\\O0-fmr-input.txt",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-phase-state"
+          ],
+          "returncode": 0,
+          "seconds": 0.148486299905926,
+          "stdout": "NATIVE_PHASE_STATE_PASS       14      13      14    1.06221834984155956E-03    1.42380466665909824E-03\n",
+          "stderr": ""
+        },
+        "fixture": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\water-supported-native\\O0-geometry-state.bin",
+        "fixture_sha256": "f3966975f0dab859fec506b736d2938f988a785cbb0407522eeeb18f60405287",
+        "input": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\fmr-owned-material\\O0-fmr-input.txt",
+        "input_sha256": "ddb2ba0a4b2db86e475b11654e34879b666bb6966c7dbf072e43bc56d004250f",
+        "capsules": {
+          "mixed-rule-carrier.bin": {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-phase-state\\mixed-rule-carrier.bin",
+            "sha256": "553684dde99730fcf789a580b163481a4bdec955f2b8fdc4bc1a303a59ed4e64",
+            "bytes": 760
+          },
+          "physical-only.bin": {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-phase-state\\physical-only.bin",
+            "sha256": "df03148e0890a0e3e64fb0f19b9757e5f95b7608cee0b8f84ebe29fb32293363",
+            "bytes": 776
+          },
+          "reactivated.bin": {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-phase-state\\reactivated.bin",
+            "sha256": "d00fc7b4f3aa0560b8d9649445faf033c6e576b3ca3fa8768b8ef3f08915211c",
+            "bytes": 1192
+          },
+          "saturated.bin": {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-phase-state\\saturated.bin",
+            "sha256": "673673b2ce76f39417623812955be697ea3242e1906c223681e5e643d643f307",
+            "bytes": 760
+          }
+        }
+      }
+    },
+    "O2": {
+      "build": {
+        "recipe": {
+          "argv": [
+            "C:\\msys64\\ucrt64\\bin\\gfortran.exe",
+            "-O2",
+            "-std=f2008",
+            "-ffree-line-length-none",
+            "-IC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-phase-state",
+            "-JC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-phase-state",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\src\\runtime\\mod_macropore_continuation_state.f90",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\src\\process\\macropore\\mod_macropore_material_reference.f90",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\src\\process\\macropore\\mod_macropore_history_reference.f90",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\src\\process\\macropore\\mod_macropore_material_age_cache.f90",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\src\\process\\macropore\\mod_macropore_history_prefix_cache.f90",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\src\\adapter\\mod_macropore_material_codec.f90",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\src\\runtime\\mod_macropore_absorption_epoch.f90",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\science03_phase_state_probe.f90",
+            "-o",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-phase-state\\phase.exe"
+          ],
+          "returncode": 0,
+          "seconds": 5.754902800079435,
+          "stdout": "",
+          "stderr": ""
+        },
+        "source_sha256": {
+          "src/runtime/mod_macropore_continuation_state.f90": "3e7c2d4fb8461944c7cc0264bec371567a58f5b675457656142604f655e61738",
+          "src/process/macropore/mod_macropore_material_reference.f90": "ffc057ebd92b5fca6ddc18294568061b77de67ad0a9f8ba04e5095b07824276f",
+          "src/process/macropore/mod_macropore_history_reference.f90": "44342442373366283dde99b4ccc5dc01d742ab592184b9cd43096d3b33c25ee7",
+          "src/process/macropore/mod_macropore_material_age_cache.f90": "6e2d174ea34d55fba83e0b2ade943a9e71450fd22a038606c3276a7d1eec706c",
+          "src/process/macropore/mod_macropore_history_prefix_cache.f90": "f1b55f42903069f364376e28773b26487d8e59bfa5550ac19131405f6fc63994",
+          "src/adapter/mod_macropore_material_codec.f90": "300715da65203122e4d840008979ecdf2963b35f50886d14035d207d40adaaff",
+          "src/runtime/mod_macropore_absorption_epoch.f90": "0ff1409a2fff0a4e0dd7218e5b76b4f35060c213f29f723e937df110430c6113",
+          "tests/macro_complete01/science03_phase_state_probe.f90": "ae6efb5ca61705e8300b6a79d9aad254c84f6936abd6d417fa8035dafa461248"
+        },
+        "executable": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-phase-state\\phase.exe",
+        "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "executable_sha256": "5fbcf5bc1c33868acbfbc1ed5b5e7b7da94869108c74baf7236929b9d2afc723"
+      },
+      "result": {
+        "native": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-phase-state\\phase.exe",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\water-supported-native\\O2-geometry-state.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\fmr-owned-material\\O2-fmr-input.txt",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-phase-state"
+          ],
+          "returncode": 0,
+          "seconds": 0.08393079973757267,
+          "stdout": "NATIVE_PHASE_STATE_PASS       14      13      14    1.06221834984155956E-03    1.42380466665909824E-03\n",
+          "stderr": ""
+        },
+        "fixture": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\water-supported-native\\O2-geometry-state.bin",
+        "fixture_sha256": "f3966975f0dab859fec506b736d2938f988a785cbb0407522eeeb18f60405287",
+        "input": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\fmr-owned-material\\O2-fmr-input.txt",
+        "input_sha256": "ddb2ba0a4b2db86e475b11654e34879b666bb6966c7dbf072e43bc56d004250f",
+        "capsules": {
+          "mixed-rule-carrier.bin": {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-phase-state\\mixed-rule-carrier.bin",
+            "sha256": "553684dde99730fcf789a580b163481a4bdec955f2b8fdc4bc1a303a59ed4e64",
+            "bytes": 760
+          },
+          "physical-only.bin": {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-phase-state\\physical-only.bin",
+            "sha256": "df03148e0890a0e3e64fb0f19b9757e5f95b7608cee0b8f84ebe29fb32293363",
+            "bytes": 776
+          },
+          "reactivated.bin": {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-phase-state\\reactivated.bin",
+            "sha256": "d00fc7b4f3aa0560b8d9649445faf033c6e576b3ca3fa8768b8ef3f08915211c",
+            "bytes": 1192
+          },
+          "saturated.bin": {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-phase-state\\saturated.bin",
+            "sha256": "673673b2ce76f39417623812955be697ea3242e1906c223681e5e643d643f307",
+            "bytes": 760
+          }
+        }
+      }
+    }
+  },
+  "independent_decimal_counter_errors": [
+    "-5.37651528564565784686093127970767774428870129451427362690971197E-20",
+    "-2.527892494241459724598563684020277555386676664158302325531561821E-19",
+    "-5.37651528564565784686093127970767774428870129451427362690971197E-20",
+    "-2.527892494241459724598563684020277555386676664158302325531561821E-19"
+  ],
+  "claim": "Actual history-only closure at declared true-theta_s endpoints preserves water/geometry/birth fields and freezes accepted references with source identities, while active episode/reference/begin become absent/zero. No hydraulic event/root solve is claimed. Four schema2 carrier fixtures, atomic decode/refusal,14malformed-state cases, real late closure work refusal13versus14, stale-reference refusal and exact direct retry pass.",
+  "scope": "Original S3WG0001 two-domain/two-cell geometry plus prescribed theta/contact histories; original Parlange parameters. Full FMR ABI/cold restart regression must be rebuilt because the public closed-epoch type changed.",
+  "phase_solver_admission": false,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}

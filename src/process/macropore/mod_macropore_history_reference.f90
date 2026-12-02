@@ -39,6 +39,9 @@ contains
     if(.not.history%ready())return
     n=history%num_nodes;nd=history%num_domains
     if(node<1.or.node>n)return
+    if(history%activation_epoch(node)==0)then
+      result%status=3;return
+    endif
     if(config%physics_identity/=history%physics_identity.or.config%source_rule_identity/=history%source_rule_identity)return
     if(.not.all(ieee_is_finite([query_day,absolute_tolerance])))return
     if(query_day<history%activation_begin_day(node).or.query_day>history%accepted_day.or.absolute_tolerance<=0)return

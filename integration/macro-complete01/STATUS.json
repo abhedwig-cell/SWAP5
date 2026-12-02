@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "EXPERIMENTAL_NATIVE_MATERIAL_COLD_PROCESS_RESTART_QUALIFIED_PHASES_AND_COMPLETE_APPLICATIONS_OPEN",
+  "stage": "NATIVE_PHASE_STATE2_COMPONENT_PASSED_FULL_FMR_ABI_AND_PHASE_EXECUTION_PENDING",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -43,7 +43,7 @@
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Implement the explicit no-active-epoch/physical-wet-history schema and its validators/codec with both active-only regression and true saturated/released state controls, then integrate the corresponding signed source/event operations and independent phase balances. Keep full temporal/source/grid/topology/application gates open.",
+  "next_action": "Rebuild affected FMR dependency closure and requalify active-only/cold continuation after the public state-schema change; then integrate actual saturated signed-source and first-event operations under the shared budget.",
   "recovery_point": "integration/macro-complete01/STATUS.json; CONTRACT.md; RECONCILIATION.json",
   "baseline_discriminator": {
     "optimization": "O0",
@@ -411,7 +411,9 @@
     "material_codec_preservation": "SCIENCE03_MATERIAL_CODEC_PRESERVATION.json",
     "cold_material_qualification": "SCIENCE03_COLD_MATERIAL_QUALIFICATION.json",
     "cold_material_preservation": "SCIENCE03_COLD_MATERIAL_PRESERVATION.json",
-    "native_phase_gap": "SCIENCE03_NATIVE_PHASE_GAP.json"
+    "native_phase_gap": "SCIENCE03_NATIVE_PHASE_GAP.json",
+    "native_phase_state_contract": "SCIENCE03_NATIVE_PHASE_STATE_CONTRACT.json",
+    "native_phase_state_progress": "SCIENCE03_PHASE_STATE_PROGRESS.json"
   },
   "storage_last_operation_note": "The initial start retry failed safely while the shared register was locked. A later start succeeded; own task is active. Cleanup preview completed: no eligible own resources, one already absent historical worktree blocker, no deletion attempted. Active sources/builds/evidence dependencies retained."
 }

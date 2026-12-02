@@ -6,16 +6,18 @@ module mod_macropore_material_codec
   use mod_macropore_continuation_state,only:macropore_continuation_state_t
   implicit none
   private
-  integer(int64),parameter::MAGIC=int(z'53354D4857303031',int64),SCHEMA=1
+  integer(int64),parameter::MAGIC=int(z'53354D4857303031',int64)
   integer(int64),parameter::MAX_WORDS=4194304,MAX_RECORDS=20000
   public::encode_macropore_material_words,decode_macropore_material_words
 contains
-  pure integer(int64) function word_count(nd,n,np,nf,nc) result(count)
-    integer(int64),intent(in)::nd,n,np,nf,nc
+  pure integer(int64) function word_count(schema,nd,n,np,nf,nc) result(count)
+    integer(int64),intent(in)::schema,nd,n,np,nf,nc
     count=-1
+    if(schema/=1.and.schema/=2)return
     if(min(nd,n)<=0.or.max(nd,n,np,nf,nc)>MAX_RECORDS.or.min(np,nf,nc)<0)return
     if(nd*n>MAX_RECORDS)return
     count=13+nd+5*n+5*nd*n+14*np+(7+6*nd)*nf+5*nc
+    if(schema==2)count=count+nc
     if(count>MAX_WORDS)count=-1
   end function
 
@@ -30,12 +32,12 @@ contains
     n=state%num_nodes;nd=state%num_domains
     associate(h=>state%material_history)
       np=size(h%patches);nf=size(h%frames);nc=size(h%closed_epochs)
-      count=word_count(int(nd,int64),int(n,int64),int(np,int64),int(nf,int64),int(nc,int64))
+      count=word_count(int(h%schema,int64),int(nd,int64),int(n,int64),int(np,int64),int(nf,int64),int(nc,int64))
       if(count<0)return
       allocate(words(count),stat=io)
       if(io/=0)return
       p=1
-      call ints([MAGIC,SCHEMA,int(nd,int64),int(n,int64),int(np,int64),int(nf,int64),int(nc,int64)])
+      call ints([MAGIC,int(h%schema,int64),int(nd,int64),int(n,int64),int(np,int64),int(nf,int64),int(nc,int64)])
       call ints(int(state%icp_bottom_domain,int64))
       call reals(reshape(state%sorptivity,[nd*n]));call reals(reshape(state%theta_sorption_ref,[nd*n]))
       call reals(reshape(state%absorption_time,[nd*n]));call reals(reshape(state%volume_domain_cp,[nd*n]))
@@ -63,6 +65,7 @@ contains
       do i=1,nc
         associate(c=>h%closed_epochs(i))
           call ints([int(c%node,int64),c%epoch_id]);call reals([c%begin_day,c%end_day,c%reference])
+          if(h%schema==2)call ints([c%source_rule_identity])
         end associate
       enddo
       ok=p==count+1
@@ -89,8 +92,8 @@ contains
     logical::valid,initialized
     ok=.false.
     if(size(words,kind=int64)<7.or.size(words,kind=int64)>MAX_WORDS)return
-    if(words(1)/=MAGIC.or.words(2)/=SCHEMA)return
-    count=word_count(words(3),words(4),words(5),words(6),words(7))
+    if(words(1)/=MAGIC)return
+    count=word_count(words(2),words(3),words(4),words(5),words(6),words(7))
     if(count<0.or.count/=size(words,kind=int64))return
     nd=int(words(3));n=int(words(4));np=int(words(5));nf=int(words(6));nc=int(words(7))
     call local%initialize(nd,n,initialized)
@@ -104,6 +107,7 @@ contains
     call matrix(local%volume_domain_cp);call matrix(local%water_domain_cp);call vector(local%dynamic_volume_cp)
     associate(h=>local%material_history)
       h%num_domains=nd;h%num_nodes=n;h%schema=default_integer()
+      if(int(h%schema,int64)/=words(2))return
       h%physics_identity=integer_word();h%source_rule_identity=integer_word()
       h%lineage_id=integer_word();h%revision=integer_word();h%accepted_day=real_word()
       allocate(h%activation_epoch(n),h%common_reference(n),h%matrix_reference_volume_cm(n), &
@@ -138,6 +142,7 @@ contains
         associate(c=>h%closed_epochs(i))
           c%node=default_integer();c%epoch_id=integer_word()
           c%begin_day=real_word();c%end_day=real_word();c%reference=real_word()
+          if(h%schema==2)c%source_rule_identity=integer_word()
         end associate
       enddo
     end associate

@@ -30,6 +30,9 @@ contains
     if(.not.allocated(accepted%material_history))return
     if(node<1.or.node>accepted%num_nodes)return
     associate(h=>accepted%material_history)
+      if(h%activation_epoch(node)==0)then
+        report%status=3;return
+      endif
       begin_day=h%accepted_day
       if(end_day<=begin_day.or.h%revision==huge(h%revision))return
       call evaluate_history_reference(h,config,node,begin_day,2d-15,reference,limit,frame_indices)

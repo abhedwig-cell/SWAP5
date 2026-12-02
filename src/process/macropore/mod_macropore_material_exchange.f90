@@ -56,6 +56,7 @@ contains
     if(allocated(local%points))deallocate(local%points)
     allocate(local%points(size(patch_indices)))
     associate(h=>candidate%material_history)
+      if(any(h%activation_epoch==0))return
       local%physics_identity=h%physics_identity;local%source_rule_identity=h%source_rule_identity
       local%candidate_day=h%accepted_day;local%common_reference=h%common_reference;local%current_epoch=h%activation_epoch
       local%capacity_cm=candidate%volume_domain_cp;local%water_cm=candidate%water_domain_cp

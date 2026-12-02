@@ -64,6 +64,9 @@ contains
        any(abs(sum(geometry%volume_domain_cp,dim=1)-geometry%total_volume_cp)>2d-14))return
     if(any(sum(geometry%volume_domain_cp,dim=1)>=config%height_cm))return
     associate(h=>accepted%material_history)
+      if(any(h%activation_epoch==0))then
+        report%status=3;return
+      endif
       if(end_day<=h%accepted_day.or.h%revision==huge(h%revision))return
       if(config%physics_identity/=h%physics_identity.or.config%source_rule_identity/=h%source_rule_identity)return
       if(any(accepted_theta<config%theta_r).or.any(accepted_theta>=config%theta_s).or. &
