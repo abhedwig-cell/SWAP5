@@ -2,7 +2,7 @@
 from pathlib import Path
 from contextlib import ExitStack
 import argparse,hashlib,json,sys
-R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R/'tests/nomacro_drainage'))
+R=Path(__file__).resolve().parents[2];sys.path[:0]=[str(R/'tests/nomacro_drainage'),str(R/'app/hybrid_water')]
 from active_tillage44_inputs import replace_table
 from active_tillage43 import table
 from optional_selector33_archives import Archive
