@@ -101,6 +101,7 @@ def observe(profile,compiled,inputs,resolve_path=Path):
   assert list(private_fields['iTT1'])==[v[0] if v else 0 for v in positions.values()]
   assert list(private_fields['iTT2'])==[v[-1] if v else 0 for v in positions.values()]
   assert list(private_fields['Date_tillage'][:nt])==[clock+d-1 for d in event_days]
+  assert private_fields['Date_tillage'][nt]==(date.fromisoformat(end)-date(1900,1,1)).days+2
   assert list(private_fields['Z_tillage'])==[float(v['Z_TILLAGE']) for v in events]
   # The original decimal reader stores 0.750 as the adjacent binary64 value.
   # Keep its native bytes literal; permit at most one ULP against Python's parse.
