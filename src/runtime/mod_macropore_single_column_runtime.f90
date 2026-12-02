@@ -26,6 +26,7 @@ module mod_macropore_single_column_runtime
   use mod_macropore_history_reference,only:macropore_history_reference_config_t
   use mod_macropore_pooled_material_provider,only:pooled_material_step_t,execute_pooled_material_step
   use mod_macropore_signed_saturated_exchange,only:signed_saturated_config_t
+  use mod_macropore_arrival_interval,only:arrival_interval_t,arrival_interval_report_t,execute_arrival_material_interval
   use mod_ppa_wu05_perch19_reduction_controller, only: macropore_reduction_continuation_t, &
        reduction_after_retry, reduction_after_accept
   implicit none
@@ -60,6 +61,8 @@ module mod_macropore_single_column_runtime
     real(real64) :: damping_previous_weight=0.5_real64
     real(real64) :: solver_mass_tolerance_cm=1.0e-10_real64
     real(real64) :: internal_exchange_tolerance_cm=1.0e-10_real64
+    ! Explicit numerical event-composition policy; no source/clock law change.
+    logical :: owned_material_arrival_enabled=.false.
   contains
     procedure,public::valid=>runtime_policy_valid
   end type macropore_runtime_policy_t
@@ -71,6 +74,12 @@ module mod_macropore_single_column_runtime
     integer :: corrector_solves=0
     integer :: outer_iterations=0
     logical::owned_material_exchange_used=.false.
+    logical::material_arrival_used=.false.
+    type(arrival_interval_t)::material_arrival_receipt
+    type(soil_water_physical_state_t)::material_arrival_matrix
+    type(arrival_interval_report_t)::material_arrival_report
+    integer::additional_material_pressure_solves=0
+    logical::material_source_evaluations_available=.true.
     integer::material_work_used=0,material_rate_calls=0,material_jacobian_calls=0,material_source_evaluations=0
     integer::material_cut_fallbacks=0,material_zero_new_calls=0
     real(real64)::material_rate_error_cm_per_day=0
@@ -120,6 +129,7 @@ contains
        self%exchange_floor>0.0_real64 .and. self%damping_previous_weight>=0.0_real64 .and. &
        self%damping_previous_weight<1.0_real64 .and. self%solver_mass_tolerance_cm>0.0_real64 .and. &
        self%internal_exchange_tolerance_cm>0.0_real64
+    if(self%owned_material_arrival_enabled.and..not.self%owned_material_exchange_enabled)ok=.false.
   end function runtime_policy_valid
 
   subroutine runtime_execute(self,solver,workspace,base_request,accepted_macro,geometry_config,rate_template, &
@@ -180,7 +190,7 @@ contains
         if(any(matrix_area_fraction/=base_request%physical%matrix_area_fraction))return
       endif
       call execute_owned_material(solver,workspace,base_request,accepted_macro,geometry_config,rate_template, &
-        owned_material,result,top_input)
+        owned_material,result,top_input,policy%owned_material_arrival_enabled)
       return
     endif
     if(allocated(accepted_macro%material_history))then
@@ -764,7 +774,7 @@ contains
     ok=.true.
   end function owned_material_config_valid
 
-  subroutine execute_owned_material(solver,workspace,request,accepted,geometry_config,rates,owned,result,top_input)
+  subroutine execute_owned_material(solver,workspace,request,accepted,geometry_config,rates,owned,result,top_input,arrival_enabled)
     class(soil_water_solver_t),intent(inout)::solver
     class(soil_water_solver_workspace_base_t),intent(inout)::workspace
     type(soil_water_solve_request_t),intent(in)::request
@@ -774,14 +784,20 @@ contains
     type(macropore_owned_material_config_t),intent(in)::owned
     type(macropore_runtime_result_t),intent(inout)::result
     type(fmr_macropore_top_input_forcing_t),intent(in),optional::top_input
+    logical,intent(in)::arrival_enabled
     type(macropore_geometry_result_t)::geometry
     type(fmr_macropore_top_input_forcing_t)::forcing
     type(pooled_material_step_t)::step
+    type(arrival_interval_t)::arrival
+    type(arrival_interval_report_t)::arrival_report
+    type(macropore_continuation_state_t)::arrival_macro
+    type(soil_water_physical_state_t)::arrival_matrix
+    real(real64)::arrival_rate(2),arrival_rows(2),arrival_macro_row,arrival_inventory,bt,et,at
     type(signed_saturated_config_t)::saturated
     type(vertical_flux_reconstruction_request_t)::vertical
     real(real64),allocatable::qvertical(:),qlateral(:),shape_factor(:)
     real(real64)::dt,inflow
-    integer::n,pre_work,post_work,remaining
+    integer::n,pre_work,post_work,remaining,preflight_work
     logical::ok
     result%status=MACRO_RUNTIME_FAILED;result%owned_material_exchange_used=.true.
     if(.not.accepted%ready().or..not.geometry_config%valid())return
@@ -812,7 +828,7 @@ contains
     if(.not.ok)return
     inflow=sum(qvertical+qlateral)/dt
     shape_factor=spread(rates%unsaturated%shape_factor,1,n)
-    remaining=owned%work_limit-pre_work
+    remaining=owned%work_limit-pre_work;preflight_work=0
     if(allocated(accepted%material_history))then
       if(any(accepted%material_history%activation_epoch==0))then
         ! Physical saturated coefficients come from the same immutable rate
@@ -825,6 +841,67 @@ contains
         saturated%swsep=rates%matrix_sat%swsep
         saturated%horizontal_conductivity=rates%matrix_sat%ksat_horizontal
         saturated%wet_wall_conductance=rates%matrix_sat%cdarcy(1,:)
+        if(arrival_enabled.and.n==2)then
+          if(accepted%material_history%activation_epoch(1)>0.and.accepted%material_history%activation_epoch(2)==0)then
+            result%material_source_evaluations_available=.false.
+            call execute_arrival_material_interval(solver,workspace,request,accepted,geometry,owned%reference,inflow, &
+              shape_factor,rates%unsaturated%sorp_fac_parallel,owned%flux_nodes,owned%flux_weights,saturated, &
+              arrival,arrival_report,remaining)
+            preflight_work=arrival_report%work_used
+            result%material_work_used=pre_work+preflight_work
+            result%material_arrival_report=arrival_report
+            result%matrix_result%diagnostics=arrival_report%remainder_diagnostics
+            result%matrix_result%diagnostics%linear_solves=arrival_report%linear_solves
+            result%matrix_result%diagnostics%nonlinear_iterations= &
+              result%matrix_result%diagnostics%nonlinear_iterations+arrival_report%location%iterations
+            if(arrival_report%location%iterations>0)result%matrix_result%diagnostics%alternative_solver_calls= &
+              result%matrix_result%diagnostics%alternative_solver_calls+1
+            result%matrix_result%diagnostics%route='material-arrival-composition'
+            if(arrival_report%valid)then
+              call arrival%snapshot(arrival_macro,arrival_matrix,arrival_rate,arrival_rows,arrival_macro_row, &
+                arrival_inventory,bt,et,at,ok)
+              if(.not.ok)return
+              if(post_work>owned%work_limit-result%material_work_used)then
+                result%material_work_used=owned%work_limit+1
+                result%material_failure_stage='arrival-vertical-budget'
+                result%status=MACRO_RUNTIME_RETRY;result%retry_advised=.true.;return
+              endif
+              vertical%num_domains=1;vertical%num_nodes=n;vertical%top_node=1;vertical%step_duration=dt
+              vertical%bottom_domain=arrival_macro%icp_bottom_domain;vertical%top_inflow_rate=[inflow]
+              vertical%previous_water_cm=accepted%water_domain_cp;vertical%current_water_cm=arrival_macro%water_domain_cp
+              vertical%exchange_to_matrix_rate=reshape(arrival_rate,[1,n])
+              allocate(vertical%external_outflow_rate(1,n));vertical%external_outflow_rate=0
+              call reconstruct_vertical_flux(vertical,result%vertical_flux)
+              result%material_work_used=result%material_work_used+post_work
+              if(.not.result%vertical_flux%valid.or.abs(result%vertical_flux%vertical_face_rate(1,n+1))*dt>2d-15)then
+                result%material_failure_stage='arrival-vertical-reconstruction'
+                result%status=MACRO_RUNTIME_RETRY;result%retry_advised=.true.;return
+              endif
+              result%material_arrival_used=.true.;result%material_arrival_receipt=arrival
+              result%material_source_evaluations_available=.false.
+              result%material_arrival_matrix=arrival_matrix
+              result%macropore_candidate=arrival_macro;result%exchange_rate_node=arrival_rate
+              result%exchange_rate_domain_cp=vertical%exchange_to_matrix_rate
+              result%external_outflow_rate_domain_cp=vertical%external_outflow_rate
+              result%material_inventory_residual_cm=arrival_inventory
+              result%material_maximum_compartment_residual_cm=maxval(abs(arrival_rows))
+              result%material_mass_gate_evaluated=.true.;result%internal_exchange_residual_cm=sum(arrival_rows)
+              result%macro_balance_residual_cm=arrival_macro_row
+              result%requested_top_input_cm=sum(qvertical+qlateral);result%accepted_top_input_cm=result%requested_top_input_cm
+              result%inner_richards_exchange_used=.true.;result%final_relative_exchange_change=0
+              result%material_failure_stage='arrival-composition';result%status=MACRO_RUNTIME_CONVERGED
+              return
+            endif
+            ! Once a root/phase or budget failure has consumed a physical
+            ! attempt it is not replaced by a fresh uncharged solver budget.
+            if(arrival_report%location%valid.or.arrival_report%status==2.or.preflight_work>=remaining)then
+              result%material_failure_stage=arrival_report%stage
+              result%status=MACRO_RUNTIME_RETRY;result%retry_advised=.true.;return
+            endif
+            remaining=remaining-preflight_work
+            result%additional_material_pressure_solves=arrival_report%linear_solves
+          endif
+        endif
         call execute_pooled_material_step(solver,workspace,request,accepted,geometry,owned%reference,inflow,shape_factor, &
           rates%unsaturated%sorp_fac_parallel,owned%flux_nodes,owned%flux_weights,step,remaining,saturated)
       else
@@ -834,7 +911,7 @@ contains
     else
       return
     endif
-    result%material_work_used=pre_work+step%work_used
+    result%material_work_used=pre_work+preflight_work+step%work_used
     result%material_rate_calls=step%rate_calls;result%material_jacobian_calls=step%jacobian_calls
     result%material_source_evaluations=step%source_evaluations;result%material_failure_stage=step%failure_stage
     result%material_cut_fallbacks=step%cut_fallbacks;result%material_zero_new_calls=step%zero_new_material_calls

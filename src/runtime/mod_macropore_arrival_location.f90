@@ -122,6 +122,7 @@ contains
     if(.not.ieee_is_finite(margin).or.margin<=0.or.hi-begin>=2*(alpha-.5d0)*age0/alpha)return
     report%stage='boundary-root'
     do it=1,64
+      report%iterations=it
       if(hi-lo<=spacing(lo))exit
       mid=lo+(hi-lo)/2
       if(mid==lo.or.mid==hi)exit

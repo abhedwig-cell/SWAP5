@@ -46,7 +46,7 @@ module mod_fmr_serialized_reference_backend
   use mod_fmr_top_sensible_boundary_carrier, only: fmr_top_sensible_boundary_carrier_t, &
        fmr_top_sensible_boundary_candidate_t
   use mod_soil_water_solver_contract, only: soil_water_parameter_set_t, soil_water_solve_request_t, &
-       soil_water_solve_result_t, soil_water_solver_diagnostics_t, &
+       soil_water_solve_result_t, soil_water_solver_diagnostics_t, soil_water_physical_state_t, &
        soil_water_top_boundary_result_t, top_boundary_provider_t, &
        SW_SOLVE_CONVERGED, SW_TOP_BOUNDARY_AVAILABLE, &
        soil_water_temporal_indicator_request_t, soil_water_temporal_indicator_result_t, &
@@ -571,6 +571,8 @@ module mod_fmr_serialized_reference_backend
 
   type, public :: fmr_serialized_physical_observation_t
     integer::macropore_material_work_used=0,macropore_material_source_evaluations=0
+    logical::macropore_material_arrival_used=.false.
+    logical::macropore_material_source_evaluations_available=.true.
     character(48)::macropore_material_failure_stage='not-selected'
     logical :: bartholomeus_executed = .false.
     integer :: bartholomeus_status = 0
@@ -3743,6 +3745,12 @@ contains
              parameters%macropore%valid_for_nodes(parameters%active_nodes)
         if(ok)then
           if(self%macropore_policy%owned_material_exchange_enabled.neqv.allocated(parameters%macropore%owned_material))ok=.false.
+          if(self%macropore_policy%owned_material_arrival_enabled)then
+            ok=ok.and.parameters%active_nodes==2.and..not.self%temporal_indicator_history_enabled.and. &
+              .not.self%accepted_water_flux_trace_enabled.and.self%solute_state_layout_id==FMR_SOLUTE_STATE_LAYOUT_NONE.and. &
+              .not.self%rutter_active.and..not.self%weather_surface_active.and..not.self%soil_temperature_active.and. &
+              .not.self%hysteresis_active.and..not.self%frost_active.and..not.self%fixed_weir_surface_water_active
+          endif
         endif
       else
         ok = ok .and. .not. allocated(parameters%macropore)
@@ -5032,6 +5040,7 @@ contains
     logical :: bottom_temperature_start_available, fixed_top_conductivity_ok
     logical :: trajectory_begin_ok, trajectory_request_ok, trajectory_stage_ok, trajectory_accept_ok
     logical :: trajectory_solver_used, rossfast_certificate_available, drainage_direction_available
+    logical :: material_arrival_used
     real(real64) :: rossfast_temporal_indicator, effective_bottom_flux
     real(real64) :: cauchy3_q4, cauchy3_q4_sample_t1900, low3_qbot, low3_gwlmean, low3_cvalprof
     real(real64), allocatable :: low3_ztop(:), low3_zbot(:), low3_ksat(:)
@@ -5078,6 +5087,7 @@ contains
     trajectory_stage_ok = .false.
     trajectory_accept_ok = .false.
     trajectory_solver_used = .false.
+    material_arrival_used=.false.
     drainage_direction_available = .true.
     drainage_direction_status = FMR_QBOT_DRAIN_DIRECTION_OK
     candidate_projection_status = FMR_QBOT_DRAIN_DIRECTION_OK
@@ -6188,8 +6198,37 @@ contains
         return
       end select
       solve_result = macropore_result%matrix_result
+      if(macropore_result%material_arrival_used)then
+        ! A typed material interval is an explicitly different producer. Keep
+        ! SW_SOLVE_NOT_RUN: these physical values did not come from an ordinary
+        ! HeadCalc solve of the complete event-containing interval.
+        if(macropore_result%status/=MACRO_RUNTIME_CONVERGED.or. &
+           .not.macropore_result%material_arrival_receipt%ready())return
+        if(.not.self%macropore_policy%owned_material_arrival_enabled)return
+        if(self%temporal_indicator_history_enabled.or.self%accepted_water_flux_trace_enabled.or. &
+           self%solute_state_layout_id/=FMR_SOLUTE_STATE_LAYOUT_NONE.or.trajectory_request_ok)return
+        if(self%rutter_active.or.self%weather_surface_active.or.self%soil_temperature_active.or. &
+           self%hysteresis_active.or.self%frost_active.or.self%fixed_weir_surface_water_active)return
+        block
+          type(macropore_continuation_state_t)::event_macro
+          type(soil_water_physical_state_t)::event_matrix
+          real(real64)::event_rate(2),event_rows(2),macro_row,inventory,bt,et,arrival_time
+          logical::event_ok
+          call macropore_result%material_arrival_receipt%snapshot(event_macro,event_matrix,event_rate,event_rows, &
+            macro_row,inventory,bt,et,arrival_time,event_ok)
+          if(.not.event_ok.or.bt/=t0.or.et/=t1.or.arrival_time<=t0.or.arrival_time>t1)return
+          if(.not.event_macro%same_values(macropore_result%macropore_candidate))return
+          solve_result%candidate_state=event_matrix
+          solve_result%integrated_mass_balance_residual_available=.true.
+          solve_result%integrated_mass_balance_residual_cm=sum(event_rows)
+          solve_result%integrated_compartment_residual_cm=event_rows
+        end block
+        material_arrival_used=.true.
+        self%last_observation%macropore_material_arrival_used=.true.
+      endif
       self%last_observation%macropore_material_work_used=macropore_result%material_work_used
       self%last_observation%macropore_material_source_evaluations=macropore_result%material_source_evaluations
+      self%last_observation%macropore_material_source_evaluations_available=macropore_result%material_source_evaluations_available
       self%last_observation%macropore_material_failure_stage=macropore_result%material_failure_stage
       macropore_pond_requested_cm=macropore_result%pond_requested_top_input_cm
       macropore_pond_accepted_cm=macropore_result%pond_accepted_top_input_cm
@@ -6237,6 +6276,7 @@ contains
         outcome%headcalc_calls = solve_result%diagnostics%headcalc_calls
         outcome%jacobian_builds = solve_result%diagnostics%jacobian_builds
         outcome%linear_solves = solve_result%diagnostics%linear_solves
+        outcome%linear_solves=outcome%linear_solves+macropore_result%additional_material_pressure_solves
         outcome%backtracking_attempts = solve_result%diagnostics%backtracking_attempts
         outcome%alternative_solver_calls = solve_result%diagnostics%alternative_solver_calls
         outcome%workspace_full_resets = solve_result%diagnostics%workspace_full_resets
@@ -6246,6 +6286,25 @@ contains
         if (macropore_result%status == MACRO_RUNTIME_RETRY) solve_result%retry_advised = .true.
         return
       end if
+      if(self%macropore_policy%owned_material_arrival_enabled)then
+        block
+          character(8)::setting
+          integer::setting_status
+          call get_environment_variable('SWAP5_DIAG_MATERIAL_EVENTS',setting,status=setting_status)
+          if(setting_status==0.and.trim(setting)=='1')then
+            select type(q=>state)
+            class is(fmr_b110_physical_state_t)
+              write(error_unit,'(A,2I8,*(ES27.17,1X))')'MATERIAL_INTERVAL_DIAGNOSTIC ', &
+                merge(1,0,material_arrival_used),solve_result%status,t0,t1, &
+                request%base_state%pressure_head,request%base_state%water_content, &
+                solve_result%candidate_state%pressure_head,solve_result%candidate_state%water_content, &
+                q%macropore%water_domain_cp,macropore_result%macropore_candidate%water_domain_cp, &
+                macropore_result%exchange_rate_node,macropore_result%internal_exchange_residual_cm, &
+                macropore_result%macro_balance_residual_cm,macropore_result%material_inventory_residual_cm
+            end select
+          endif
+        end block
+      endif
     else if (self%soil_water_selection%uses_rossfast()) then
       call self%soil_water_selection%solve(request, solve_result)
     else if (trajectory_request_ok) then
@@ -6292,6 +6351,7 @@ contains
     end if
     outcome%jacobian_builds = solve_result%diagnostics%jacobian_builds
     outcome%linear_solves = solve_result%diagnostics%linear_solves
+    outcome%linear_solves=outcome%linear_solves+macropore_result%additional_material_pressure_solves
     outcome%backtracking_attempts = solve_result%diagnostics%backtracking_attempts
     outcome%alternative_solver_calls = solve_result%diagnostics%alternative_solver_calls
     outcome%workspace_full_resets = solve_result%diagnostics%workspace_full_resets
@@ -6303,7 +6363,11 @@ contains
       outcome%jacobian_builds = outcome%jacobian_builds + direction_result%additional_jacobian_builds
       outcome%headcalc_calls = outcome%headcalc_calls + direction_result%additional_full_nonlinear_solves
     end if
-    if (solve_result%status /= SW_SOLVE_CONVERGED) return
+    if(material_arrival_used)then
+      if(.not.macropore_result%material_arrival_receipt%ready())return
+    else
+      if (solve_result%status /= SW_SOLVE_CONVERGED) return
+    endif
     if (self%hysteresis_active) then
       select type (physical => state)
       class is (fmr_b110_physical_state_t)

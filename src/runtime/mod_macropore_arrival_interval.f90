@@ -101,13 +101,14 @@ contains
     call locate_static_prefix_arrival(request,accepted,geometry,config,inflow,shape,parallel,x,w,saturated, &
       local%arrival,report%location,limit)
     report%work_used=report%location%work_used;report%stage=report%location%stage;report%status=report%location%status
+    report%linear_solves=report%location%pressure_solves+report%location%preparation%left_pressure_solves+ &
+      report%location%preparation%right_diagnostics%linear_solves
     if(.not.report%location%valid)return
     call prepare_arrival_phase_path(request,accepted,config,saturated,shape,local%arrival,report%work_used, &
       local%phase_path,report%phase_path,limit)
     report%work_used=report%phase_path%work_used;report%stage=report%phase_path%stage;report%status=report%phase_path%status
+    report%linear_solves=report%linear_solves+report%phase_path%linear_solves
     if(.not.report%phase_path%valid)return
-    report%linear_solves=report%location%pressure_solves+report%location%preparation%left_pressure_solves+ &
-      report%location%preparation%right_diagnostics%linear_solves+report%phase_path%linear_solves
     call local%arrival%snapshot(left,right,lm,rm,rates,rows,rrows,mr,inventory,ok)
     if(.not.ok)return
     first_dt=report%location%end_day-begin;last_dt=last-report%location%end_day
