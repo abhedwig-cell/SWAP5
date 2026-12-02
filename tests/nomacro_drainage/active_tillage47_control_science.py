@@ -1,10 +1,22 @@
 """Independent retained-byte audit of original producers and corrected readers."""
 from contextlib import ExitStack
-import hashlib,io,json,struct,zipfile
+import hashlib,io,json,struct,zipfile,subprocess
+from pathlib import Path
 from optional_selector33_archives import Archive
 from active_tillage46_control_science import windows_path
 from active_tillage47_host_science import crc64
 SHA=lambda b:hashlib.sha256(b).hexdigest()
+R=Path(__file__).resolve().parents[2]
+_SOURCES={}
+
+def source_identity(meta,source):
+ identity=meta['identity'];assert meta['binding']['build']==identity
+ fields=[(identity[key],'app/hybrid_water/'+name) for key,name in [('host','daily_host.py'),('driver','main.f90'),('adapter','donor_adapter.f90')]]
+ fields += [(identity['active_tillage43']['source_sha256'],'app/hybrid_water/active_tillage43.py')]+[(digest,name) for name,digest in identity['kernel_sources']]
+ for digest,name in fields:
+  key=(source,name)
+  if key not in _SOURCES:_SOURCES[key]=subprocess.check_output(['git','show',source+':'+name],cwd=R)
+  raw=_SOURCES[key];assert digest in (SHA(raw),SHA(raw.replace(b'\n',b'\r\n'))),(source,name)
 
 def checkpoint(raw):
  with zipfile.ZipFile(io.BytesIO(raw)) as z:
@@ -63,6 +75,7 @@ def audit(proof,selected=(('Windows','O0'),('Windows','O2'),('Ubuntu','O0'),('Ub
     before,after,old_sha,new_sha=reader(host,old_prefix,ctl,new_prefix);readers.add((platform,opt,case))
     assert old_sha==entry['actual_BUILD_sha256']==item['guard_inverse']['original_BUILD_sha256'] and new_sha==item['actual_reader_BUILD_sha256']==item['guard_inverse']['reader_BUILD_sha256']
     assert item['actual_original_binary_producer']==entry['actual_binary_producer'] and item['actual_reader_source']==summary.get('actual_source',summary.get('actual_observer'))
+    source_identity(before,entry['actual_binary_producer']);source_identity(after,item['actual_reader_source'])
     origin=host.get(warm+'/trajectory/accepted-column-1-day-'+str(day)+'.zip');genuine,_=checkpoint(origin);assert SHA(origin)==item['actual_original_checkpoint_sha256']
     roles={v['role'] for v in item['controls']};assert len(roles)==len(item['controls']) and {'genuine-before','genuine-after','immutable-end-of-calendar-sentinel'}<=roles
     assert len(roles)==(9 if item['phase']==1 else 15)
@@ -79,6 +92,7 @@ def audit(proof,selected=(('Windows','O0'),('Windows','O2'),('Ubuntu','O0'),('Ub
     case,day=item['case'],item['origin_day'];entry=next(v for v in batch['contexts'] if v['case']==case);runtime=resolve(entry['runtime']);original=json.loads(host.get(runtime+'/RESULT.json'));warm=resolve(original['reused_actual_warm_profile']['path']) if original.get('reused_actual_warm_profile') else runtime
     base=path(case+'-day'+str(day)+'-public');q=json.loads(ctl.get(base+'/RESULT.json'));seam=q['actual_current_reader_origin'];old_prefix=resolve(entry['bundle']);new_prefix=('work/tillage47-corrected-readers-'+opt+'-v1/contexts/' if platform=='Windows' else 'current-readers/')+case+'/bundle'
     before,after,old_sha,new_sha=reader(host,old_prefix,ctl,new_prefix)
+    source_identity(after,q['actual_observer'])
     assert q['status']=='CURRENT_GENERAL_CALENDAR_TILLAGE_PUBLIC_DISCARD_EXACT_REPLAY_ACCEPT_AND_DISK_RECOVERY_PASS' and q['origin_day']==day and q['public_endpoints']==4
     assert q['actual_current_reader_BUILD_sha256']==new_sha==seam['reader_BUILD_sha256'] and q['actual_original_comparison_BUILD_sha256']==old_sha==seam['original_BUILD_sha256']
     assert q['original_checkpoint_or_BUILD_rebound'] is False and q['full_qualified_periods_reexecuted']==q['compiler_executions']==0 and seam['accepted_reader_days']==1 and seam['original_checkpoint_or_BUILD_rebound'] is False
