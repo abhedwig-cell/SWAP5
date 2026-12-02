@@ -1,0 +1,185 @@
+{
+  "status": "NATIVE_CONTINUOUS_BIRTH_FLUX_AND_FRESH_CONSERVATIVE_CANDIDATE_VALIDATION_QUALIFIED",
+  "source_checkpoint": "458d1bdd5c99405e4bdf499caa9a0b2aa6185322",
+  "native_component": "src/process/macropore/mod_macropore_growing_history_exchange.f90",
+  "public_procedure": "evaluate_growing_history_exchange",
+  "implementation": [
+    "Reads owned raw continuously born material recipes, never substitutes uniform-age patches for them.",
+    "Reconstructs current common T and actual nonlinear Tbirth at each queried new contact, using the original selected finite source rule.",
+    "Binds candidate water/capacity to the last frame and hydrostatic wet support; theta comes from that same frame. A stale published common T refuses.",
+    "For this fixed shared-geometry/growing-support branch, derives an upper source-clock derivative from completed immutable sources and the current nonlinear partial source.",
+    "Uses a whole-old-support Darcy margin before eliminating its sorption branch. A positive derivative margin then proves at most one young-contact cut in root age.",
+    "Native midpoint/Ridder cut has64iterations maximum. Positive flux quadrature integrates actual nonlinear Phi excess over analytical whole-support Darcy; physical activation and all raw source history remain unchanged.",
+    "Reference reconstruction, derivative/source preparation, cut queries and flux queries consume one remaining material/source budget. Unsupported geometry/phase/contact certificates refuse, without a fallback physics substitution."
+  ],
+  "equation": "Rate = D*wet*(macro_head_bottom-matrix_head-wet/2) + birth_front_speed * integral_0^cut [Gamma*Smax*((theta_s-theta+T(now)-T(now-u^2))/(theta_s-theta_r))^alpha - 2*u*D*(macro_head_bottom-matrix_head-wet+birth_front_speed*u^2)] du.",
+  "same_state_context": "Read/hash-bound existing S3H00004 step15 and step16 candidates from the selected16step common-endpoint histories, source orders8/16/32. Current head/theta, macro water, raw sources, exact boundary/inflow ledger increments and previous stocks remain those original retained candidates. No trajectory regenerated.",
+  "physical_scope": "Selected one-cell process, fixedC=.05cm, H=1cm, Fref=.95, nominalP=1, diameter10cm, K=1cm/day, effective Darcy shape1.5 giving bulk coefficient0.12 before moisture reduction. These are the earlier declared process coefficients, not an assertion that the original Andelst field geometry/forcing uses them.",
+  "operator_scope": "Per-domain/node growing surviving unsaturated branch, fixed shared cell capacity during this active epoch, fixed soil/nominal-wall parameters, matrix head<0, and positive whole-old-Darcy and young-cut margins. Moving shared geometry, shrinking/death/phase transitions and unresolved old Phi supports refuse. Native raw common-reference reconstruction itself supports affine geometry, but its complete flux derivative/event handling is not claimed here.",
+  "fresh_acceptance": "New actual nonlinear native flux is used afresh in both matrix and macro water equations of the retained candidate. Coupled amount residuals pass2e-15cm; the separate inventories also pass2e-14cm. This validates the selected supplied candidate, not a new host Newton solve, host commit or full native trajectory.",
+  "independent_reference": "Separate real128 direct nonlinear source-clock sums; independent bracketed secant cut, positive Gauss8/16 flux checks agreeing below1e-24cm/day, and independent water inventories. Same native real64 inputs are promoted exactly; no native cut/Lbound/reference values are supplied to this assessor.",
+  "O0_O2_all_reported_values_work_and_independent_reference_exact": true,
+  "results": {
+    "8": {
+      "values": [
+        "0.000425219623363416667",
+        "0.000425218549166225725",
+        "1.07419719091828542E-9",
+        "8.95232959632232601E-11",
+        "2.07867622785959725E-7",
+        "0.00753702679043100413",
+        "0.00790453585962188308",
+        "0.000370216481970026478",
+        "1.49334489404444315E-17",
+        "-3.16301623967211998E-17"
+      ],
+      "value_order": [
+        "rate",
+        "Darcy",
+        "young_excess",
+        "T",
+        "Lmax",
+        "old_Darcy_margin",
+        "cut_margin",
+        "cut_root_age",
+        "matrix_residual",
+        "macro_residual"
+      ],
+      "work": 4794,
+      "birth_queries": 31,
+      "cut_iterations": 3,
+      "late_partial_refusal": {
+        "cap": 4793,
+        "work": 4794,
+        "rate_unpublished": true,
+        "full_input_state_exact": true
+      },
+      "independent_real128": [
+        "8.9523295963223257698361839430453931E-11",
+        "0.00037021648197002638911219694218361624",
+        "0.00042521854916622588239967192621026164",
+        "1.0741971909182851272365738123983248E-9",
+        "1.0741971909182851272365738123983241E-9",
+        "0.00042521962336341680068479916278407404",
+        "1.4933440787840441878333616796661999E-17",
+        "-3.1630154244117210162048389930059101E-17"
+      ],
+      "independent_work": 4507,
+      "actual_rate_reference_error": "1.3368479916278407404E-19"
+    },
+    "16": {
+      "values": [
+        "0.000425219623363416667",
+        "0.000425218549166225725",
+        "1.07419719091817582E-9",
+        "8.95230177939797879E-11",
+        "2.07867476020290327E-7",
+        "0.00753702679124995320",
+        "0.00790453585967463776",
+        "0.000370216481969969720",
+        "1.49334489404444315E-17",
+        "-3.16301623967211998E-17"
+      ],
+      "value_order": [
+        "rate",
+        "Darcy",
+        "young_excess",
+        "T",
+        "Lmax",
+        "old_Darcy_margin",
+        "cut_margin",
+        "cut_root_age",
+        "matrix_residual",
+        "macro_residual"
+      ],
+      "work": 9010,
+      "birth_queries": 31,
+      "cut_iterations": 3,
+      "late_partial_refusal": {
+        "cap": 9009,
+        "work": 9010,
+        "rate_unpublished": true,
+        "full_input_state_exact": true
+      },
+      "independent_real128": [
+        "8.9523017793979800435310285689120331E-11",
+        "0.00037021648196996969933765027200151499",
+        "0.00042521854916622588239967192621026164",
+        "1.0741971909181754700866783507446760E-9",
+        "1.0741971909181754700866783507446760E-9",
+        "0.00042521962336341680057514201288861241",
+        "1.4933440794533383156132788683916173E-17",
+        "-3.1630154250810151439847561817313275E-17"
+      ],
+      "independent_work": 8979,
+      "actual_rate_reference_error": "1.3357514201288861241E-19"
+    },
+    "32": {
+      "values": [
+        "0.000425219623363416667",
+        "0.000425218549166225725",
+        "1.07419719091816610E-9",
+        "8.95229923862486912E-11",
+        "2.07867462592435516E-7",
+        "0.00753702679132475448",
+        "0.00790453585967946550",
+        "0.000370216481969964516",
+        "1.49334489404444315E-17",
+        "-3.16301623967211998E-17"
+      ],
+      "value_order": [
+        "rate",
+        "Darcy",
+        "young_excess",
+        "T",
+        "Lmax",
+        "old_Darcy_margin",
+        "cut_margin",
+        "cut_root_age",
+        "matrix_residual",
+        "macro_residual"
+      ],
+      "work": 17442,
+      "birth_queries": 31,
+      "cut_iterations": 3,
+      "late_partial_refusal": {
+        "cap": 17441,
+        "work": 17442,
+        "rate_unpublished": true,
+        "full_input_state_exact": true
+      },
+      "independent_real128": [
+        "8.9522992386248690715291865018947022E-11",
+        "0.00037021648196996451296552865583983216",
+        "0.00042521854916622588239967192621026164",
+        "1.0741971909181654378935160905151247E-9",
+        "1.0741971909181654378935160905151243E-9",
+        "0.00042521962336341680056510981972635217",
+        "1.4933440795145699633321523868498143E-17",
+        "-3.1630154251422467917036297001895246E-17"
+      ],
+      "independent_work": 17923,
+      "actual_rate_reference_error": "1.3356510981972635217E-19"
+    }
+  },
+  "maximum_native_work": 17442,
+  "maximum_independent_assessor_work": 17923,
+  "maximum_actual_rate_reference_error": "1.3368479916278407404E-19",
+  "maximum_native_matrix_or_macro_residual_cm": "3.16301623967211998E-17",
+  "negative_controls": "A late actual material-flux work refusal at cap=direct_work-1 publishes no rate; the entire owned input state remains bitwise exact. Direct retry reproduces rate/reference exactly. Adding0.123 to the cached common T refuses. These are component/candidate controls, not a genuine full host hydraulic-step rollback or production restart qualification.",
+  "uncertainty": "Analytical monotonicity/branch margins are frozen-real arguments evaluated natively; no formal IEEE/libm or all-quadrature proof is claimed. Independent higher-precision checks establish the selected cases. Matrix head/K must still be prepared from the same real Richards candidate in the full runtime.",
+  "source_work_cap": 20000,
+  "route_cap_seconds": 20,
+  "maximum_route_seconds": 0.611731699667871,
+  "maximum_build_plus_route_seconds": 3.5012516998685896,
+  "work_definition": "All actual source/history/point queries of the native flux share20000. Structural readiness and ordinary arithmetic are not source queries. Independent reference work has its own cap and is never pooled into the admitted candidate.",
+  "runtime_default_behavior_changed": false,
+  "full_Richards_provider_wired": false,
+  "production_codec_extended": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "next": "Carry this actual native source/flux construction into a genuine coupled candidate proposal and commit. Source32 already uses17442of20000 queries for one fresh flux, so a host iteration must not reset that counter on each evaluation. Reuse accepted immutable source information and qualify a bounded error-controlled history/kernel evaluator where needed, before full runtime iteration, event/geometry options, production persistence and original application gates."
+}
