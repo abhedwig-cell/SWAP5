@@ -9,7 +9,7 @@ from run_science03_geometry import RES
 from run_science03_cold_material import PREVIOUS
 from run_science03_candidate_frontier import PROVIDER,PREFLIGHT
 
-RAW=PREVIOUS.parent/'time-refine18'
+RAW=PREVIOUS.parent/os.environ.get('SWAP5_REFINE_DIAG_PARENT','time-refine18')
 
 ADJACENT='''    subroutine adjacent_bracket(time,residual,done)
       real(real64),intent(in)::time,residual
@@ -68,6 +68,8 @@ def run(opt,candidate=False):
          "    write(0,*)'REFINE_ROOT_PREPARATION ',used,lo,hi,rl,rh,it\n"),
         ('src/transaction/mod_transaction_reference.f90','      result%temporal_error = terr',
          "      write(0,*)'REFINE_ACTUAL_TEMPORAL ',t0,attempt_dt,terr,policy%temporal_tolerance\n"),
+        ('src/runtime/mod_macropore_arrival_preparation.f90','    report%work_used=report%work_used+source%work_used',
+         "    write(0,*)'REFINE_PREPARATION_SOURCE ',report%work_used,source%work_used,source%valid,source%status,trim(source%stage)\n"),
     )
     replacements={};compiled=[]
     for label,marker,extra in changes:
@@ -94,8 +96,10 @@ def run(opt,candidate=False):
     while (RAW/f'{opt}-{kind}{index:03d}').exists():index+=1
     dest=RAW/f'{opt}-{kind}{index:03d}';dest.mkdir()
     os.environ['SWAP5_DIAG_MATERIAL_EVENTS']='1'
-    native=command([exe,RAW/(opt+'-input.txt'),'write',dest/'checkpoint.bin',dest],dest)
     old=json.loads((RAW/(opt+'-result.json')).read_text())
+    input_path=Path(old['runs'][0]['argv'][1])
+    capsule=dest/'checkpoint.bin' if RAW.name=='time-refine18' else Path(old['runs'][0]['argv'][3])
+    native=command([exe,input_path,'write',capsule,dest],dest)
     original=Path(old['folder'])
     if not candidate:
         assert native['stdout']==old['runs'][0]['stdout']
@@ -112,7 +116,7 @@ def run(opt,candidate=False):
             for before in root.glob('step*-before.bin'):
                 assert before.read_bytes()==before.with_name(before.name.replace('-before','-after')).read_bytes()
     result=dict(replacements=compiled,link=link,native=native,reused_objects=b['objects'],
-        executable=str(exe),executable_sha256=sha(exe),input_sha256=sha(RAW/(opt+'-input.txt')),
+        executable=str(exe),executable_sha256=sha(exe),input_sha256=sha(input_path),
         folder=str(dest),reader=reader,public_modules_exact=True,diagnostics_only=not candidate,full_macro_goal_achieved=False)
     (dest/(kind+'.json')).write_text(json.dumps(result,indent=2)+'\n')
     (RAW/(opt+'-'+kind+'.json')).write_text(json.dumps(result,indent=2)+'\n')
