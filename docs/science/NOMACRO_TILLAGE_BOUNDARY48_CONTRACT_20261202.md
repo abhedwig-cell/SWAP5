@@ -104,3 +104,47 @@ requires a separately explicit stricter local Newton polishing policy or an
 independently derived solver correction; neither has yet been implemented.
 The physical equations, both acceptance bounds and existing reference38 remain
 unchanged. No complete15-case cohort PASS or admission is claimed.
+
+The terminal original1317bcd4d7737474fe139c12e6f95b1c9c214dde Windows
+continuation has6 independent PASS and9 explicit refusals for each O0/O2.
+Drainage0/bottom1,6,7,8 and drainage1/bottom7,8 pass. Flux2 and drainage1/6
+exceed the independent cumulative prefix bound; bottom5 refuses day7 with
+2.0071201656114144cm residual. Original3/4 stop in original CalcGwl because
+groundwater falls below the finite profile. Those original dynamical domain
+refusals are not reclassified as migrated solver failures or PASS. A future
+valid3/4 composition must retain an unchanged wet soil tail below the affected
+management horizons, using the existing qualified three-horizon47 input
+context and identical supplied coefficients rather than tuning forcing.
+
+Original diagnostic and terminal bytes are retained in data
+8b7600e023dd91b01cc3731a64a0038a925cb29d, archiveSHA256
+e4d79562f44e912ddbea4a9e5283bdf40967b6665a901fac6c05aa671769221c,
+two numbered48MiB-or-smaller parts. The outer orchestration stdout erroneously
+said FIFTEEN...PASS for terminal child exit0; the actual cohort RESULT files
+and append-only clarification retain the true6PASS/9refused split.
+
+Two fresh one-day O0/O2 binary interventions from their genuinely verified
+old checkpoints, with no new native published and no old BUILD relabelled,
+support two targeted implementations. Adding the existing original watstor
+call immediately after daily DoTillage2 changes bottom5 day7 residual from
+-2.0071201656114144 to-3.137897927607547e-14cm. This refreshes only the derived
+soil volume cache before original Fluxes reconstructs qbot; it does not change
+physical water, forcing, original density equations, acceptance stocks or
+external flux records. This is now applied only under explicit reference48;
+reference38 retains its original generated execution order.
+
+Separate explicit numerical policy tillage-strict-water-1e-12-polish48-v1 adds
+a local original-Newton convergence target1e-12cm while retaining the literal
+strict1e-10 guard, daily1e-10 and every-prefix1e-10 scientific limits. A one-day
+O0/O2 intervention reduces flux2 day33 residual from about-9.77e-11 to
+-5.70835045898832e-13cm. It is not a new whole-period or policy qualification.
+The policy is supported only with explicit reference48 water-only growth-v2
+and existing strict explicit trial receipts for bottom2/4/6/7. It never silently
+follows a refusal. Its actual source and policy enter BUILD and restart binding.
+
+Select fresh actual production O0/O2 two-day and35-day flux2/tight-policy and
+pressure5/ordinary-policy hosts plus their cold/native/independent observations.
+These are changed numerical/coupling dependencies after failed old campaigns,
+not repeated unchanged qualified periods. Existing short original-module
+reference48 tests keep the unchanged density/parameter equation authority.
+Preserve all original failures before evaluating the new source.

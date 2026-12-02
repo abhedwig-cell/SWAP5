@@ -158,6 +158,8 @@ def validate_bundle(bundle, reference, project):
         raise ValueError('Detailed-weather RIA actual root state source differs')
     from active_tillage43 import metadata as tillage_metadata,MODULE as TILLAGE_MODULE,source as tillage_source,reference_for as tillage_reference_for
     expected_tillage=tillage_metadata(project)
+    from active_tillage48_water_polish import metadata as tillage_water_polish_metadata
+    if identity.get('active_tillage48_water_polish')!=tillage_water_polish_metadata(project):raise ValueError('Active tillage numerical polishing policy differs from build')
     if identity.get('active_tillage43')!=expected_tillage:raise ValueError('Active tillage source/input/policy differs from build')
     if expected_tillage is not None:
         if (bundle/(TILLAGE_MODULE+'.f90')).read_text(encoding='cp1252')!=tillage_source(project):raise ValueError('Foreign actual tillage process owner')

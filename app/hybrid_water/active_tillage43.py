@@ -106,7 +106,9 @@ def require_project(project):
         if policy:raise ValueError('Tillage reference requires active SWTILL1')
         return None
     if policy not in POLICIES:raise ValueError('Active tillage requires explicit physical reference')
-    if project.time_step_policy!='configured-dtmax-physical-growth-v2' or project.water_polish_policy!='strict-water-always-polish-v1':
+    from active_tillage48_water_polish import POLICY as TIGHT_POLISH
+    allowed_polish=('strict-water-always-polish-v1',TIGHT_POLISH) if policy==SATURATED_POLICY else ('strict-water-always-polish-v1',)
+    if project.time_step_policy!='configured-dtmax-physical-growth-v2' or project.water_polish_policy not in allowed_polish:
         raise ValueError('Active tillage requires explicit physical-growth-v2 and unchanged strict water polishing')
     return dict(value,policy=policy,physical_reference_sha256=reference_for(project).REFERENCE_SHA,native_codec=magic_for(project).decode())
 
@@ -117,8 +119,10 @@ def binding(project):
 
 def metadata(project):
     if not enabled(project):return None
+    order='before initial physical receipt with original WatStor cache refresh; before day-begin and Meteo2'
+    if project.tillage_reference==SATURATED_POLICY:order+='; refresh derived soil storage after each instantaneous daily tillage update before original flux reconstruction'
     return dict(**require_project(project),binding=binding(project),source_sha256=SHA(Path(__file__).read_bytes()),
-                original_private_source_sha256=physical.ORIGINAL_SHA,apply_order='before initial physical receipt with original WatStor cache refresh; before day-begin and Meteo2',
+                original_private_source_sha256=physical.ORIGINAL_SHA,apply_order=order,
                 process_equations_or_nraidt_substitution_changed=False)
 
 def crc64(raw):
@@ -345,7 +349,11 @@ def apply_build(output,donor_build,project,patched):
     old='use hybrid_day_window, only:';assert text.count(old)==1
     text=text.replace(old,'use '+MODULE+',only:tillage_apply\n'+old,1)
     old='      if (flDayStart) then';assert text.count(old)==1
-    path.write_text(text.replace(old,old+'\n         call tillage_apply()',1),encoding='cp1252')
+    text=text.replace(old,old+'\n         call tillage_apply()',1)
+    if project.tillage_reference==SATURATED_POLICY:
+        old='         if (swtill == 1) call DoTillage(2)';assert text.count(old)==1
+        text=text.replace(old,old+'\n         if (swtill == 1) call watstor()',1)
+    path.write_text(text,encoding='cp1252')
     path=output/'swap_main.f90';text=path.read_text(encoding='cp1252')
     old='use MOD_grid, only: numnod';assert text.count(old)==1
     text=text.replace(old,'use '+MODULE+',only:tillage_apply,tillage_witness\n'+old,1)

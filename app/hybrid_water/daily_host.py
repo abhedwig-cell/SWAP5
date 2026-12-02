@@ -35,7 +35,8 @@ ALWAYS_WATER_POLISH = 'strict-water-always-polish-v1'
 INTERIOR_WATER_POLISH = 'strict-water-half-interior-polish-v1'
 from ria12_water_polish import POLICY as RIA12_WATER_POLISH
 from ria12_aquifer_stock_precision_v2 import POLICY as RIA12_AQUIFER_STOCK_PRECISION_V2
-WATER_POLISH_POLICIES = (ALWAYS_WATER_POLISH, INTERIOR_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2)
+from active_tillage48_water_polish import POLICY as TILLAGE48_WATER_POLISH
+WATER_POLISH_POLICIES = (ALWAYS_WATER_POLISH, INTERIOR_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH)
 NO_MACRO_FP_FLAGS = ('-ffp-contract=off', '-march=x86-64', '-mtune=generic')
 
 
@@ -154,6 +155,10 @@ def build(reference, output, trace_richards=False, checkpoint_day=None, budget_r
         if not strict_water or not budget_retry:
             raise ValueError('RIA water polishing requires the unchanged strict-water receipt')
         from ria12_water_polish import require_project
+        require_project(project)
+    if project.water_polish_policy == TILLAGE48_WATER_POLISH:
+        if not strict_water or not budget_retry:raise ValueError('Tillage polishing requires the unchanged strict trial water receipt')
+        from active_tillage48_water_polish import require_project
         require_project(project)
     if project.water_polish_policy == RIA12_AQUIFER_STOCK_PRECISION_V2:
         if not strict_water or not budget_retry:raise ValueError('Committed receipt precision requires unchanged strict-water receipt')
@@ -976,6 +981,8 @@ end module plant_interface""")
         patched=ria12_corrected_build(output,donor_build,project,patched)
     from ria12_water_polish import apply_build as ria12_water_polish_build
     patched=ria12_water_polish_build(output,donor_build,project,patched)
+    from active_tillage48_water_polish import apply_build as tillage_water_polish_build
+    patched=tillage_water_polish_build(output,project,patched)
     from ria12_aquifer_stock_precision_v2 import apply_build as aquifer_stock_precision_v2_build
     patched=aquifer_stock_precision_v2_build(output,donor_build,project,patched)
     from frost_boundary_terminal_trial import apply_build as plate_terminal_build
@@ -1246,6 +1253,9 @@ end module plant_interface""")
             build_identity['solute_step_policy_source'] = sha(APP/'solute_step_policy.py')
         build_identity['time_step_policy'] = project.time_step_policy
         build_identity['water_polish_policy'] = project.water_polish_policy
+        if project.water_polish_policy == TILLAGE48_WATER_POLISH:
+            from active_tillage48_water_polish import metadata as tillage_water_polish_metadata
+            build_identity['active_tillage48_water_polish']=tillage_water_polish_metadata(project)
         if project.water_polish_policy == RIA12_AQUIFER_STOCK_PRECISION_V2:
             from ria12_aquifer_stock_precision_v2 import metadata as aquifer_stock_precision_v2_metadata
             build_identity['ria12_aquifer_stock_precision_v2'] = aquifer_stock_precision_v2_metadata(project)
