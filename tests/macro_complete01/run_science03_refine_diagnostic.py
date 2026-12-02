@@ -69,12 +69,12 @@ UPPER_FIRST='''    report%stage='upper-bound'
 '''
 
 
-def run(opt,candidate=False,upper_first=False,capture=False):
+def run(opt,candidate=False,upper_first=False,capture=False,lower_bound=False):
     b=json.loads((RAW/(opt+'-build.json')).read_text())
     number=1
-    kind='upper-first-capture' if capture else ('upper-first-candidate' if upper_first else ('adjacent-candidate' if candidate else 'diagnostic'))
+    kind='lower-bound-candidate' if lower_bound else ('upper-first-capture' if capture else ('upper-first-candidate' if upper_first else ('adjacent-candidate' if candidate else 'diagnostic')))
     any_candidate=candidate or upper_first
-    if upper_first:assert RAW.name=='source-receipt-continuation'
+    if upper_first:assert RAW.name in ('source-receipt-continuation','lower-bound-continuation')
     while (Path(RES[opt]['path'])/f'worker-science03-refine-{kind}{number:03d}').exists():number+=1
     folder=Path(RES[opt]['path'])/f'worker-science03-refine-{kind}{number:03d}';folder.mkdir()
     for e in b['objects']:
@@ -111,6 +111,9 @@ def run(opt,candidate=False,upper_first=False,capture=False):
         if upper_first and label.endswith('mod_macropore_arrival_location.f90') and not source.exists():
             assert text.count(ORIGINAL_ORDER)==1
             text=text.replace(ORIGINAL_ORDER,UPPER_FIRST)
+            if lower_bound:
+                from science03_lower_bound_patch import patch
+                text=patch(text)
             if capture:
                 marker_start='    prepared=arrival_preparation_t();report=arrival_location_report_t();limit=20000;used=0;alive=.true.'
                 interface='''    interface
@@ -188,7 +191,7 @@ def run(opt,candidate=False,upper_first=False,capture=False):
     result=dict(replacements=compiled,link=link,native=native,reused_objects=b['objects'],
         executable=str(exe),executable_sha256=sha(exe),input_sha256=sha(input_path),
         folder=str(dest),reader=reader,public_modules_exact=True,diagnostics_only=not any_candidate,
-        ordering_only_candidate=upper_first,capture_build=capture_build,full_macro_goal_achieved=False)
+        ordering_only_candidate=upper_first and not lower_bound,lower_bound_candidate=lower_bound,capture_build=capture_build,full_macro_goal_achieved=False)
     (dest/(kind+'.json')).write_text(json.dumps(result,indent=2)+'\n')
     (RAW/(opt+'-'+kind+'.json')).write_text(json.dumps(result,indent=2)+'\n')
     print(opt,kind,native['returncode'])
@@ -196,4 +199,5 @@ def run(opt,candidate=False,upper_first=False,capture=False):
 
 
 if __name__=='__main__':run(sys.argv[1],len(sys.argv)>2 and sys.argv[2]=='candidate',
-    len(sys.argv)>2 and sys.argv[2] in ('upper-first','upper-first-capture'),len(sys.argv)>2 and sys.argv[2]=='upper-first-capture')
+    len(sys.argv)>2 and sys.argv[2] in ('upper-first','upper-first-capture','lower-bound'),len(sys.argv)>2 and sys.argv[2]=='upper-first-capture',
+    len(sys.argv)>2 and sys.argv[2]=='lower-bound')

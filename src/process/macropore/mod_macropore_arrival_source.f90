@@ -21,6 +21,14 @@ module mod_macropore_arrival_source
     real(real64)::mean_at_fraction=0
     real(real64)::past_excess=0,rate_error=0,past_crossing_margin=huge(1d0),mean_error=0
   end type
+  ! An inequality for bracket construction, never a measured physical source.
+  type,public::arrival_source_bound_t
+    logical::valid=.false.
+    integer::status=3,work_used=0
+    character(40)::stage='bound-input-contract'
+    real(real64)::rate_upper=0,reference_upper=0,initial_upper=0,past_upper=0,young_upper=0
+    real(real64)::chronological_derivative_upper=0,p1_end=0
+  end type
   type,public::grown_arrival_context_t
     private
     logical::valid=.false.
@@ -39,6 +47,7 @@ module mod_macropore_arrival_source
   public::evaluate_grown_arrival_front_source
   public::prepare_grown_arrival_context
   public::same_grown_arrival_context_binding
+  public::bound_grown_arrival_front_source
   interface
     function c_log1p(x) bind(C,name='log1p') result(y)
       import::c_double
@@ -52,6 +61,148 @@ module mod_macropore_arrival_source
     end function
   end interface
 contains
+  subroutine bound_grown_arrival_front_source(accepted,config,node,end_day,new_wet,kh,shape,flux_nodes,flux_weights, &
+      context,result,work_limit)
+    type(macropore_continuation_state_t),intent(in)::accepted
+    type(macropore_history_reference_config_t),intent(in)::config
+    integer,intent(in)::node
+    real(real64),intent(in)::end_day,new_wet,kh,shape,flux_nodes(:),flux_weights(:)
+    type(grown_arrival_context_t),intent(in)::context
+    type(arrival_source_bound_t),intent(out)::result
+    integer,intent(in),optional::work_limit
+    type(material_age_cache_value_t)::prefix_value
+    real(real64)::begin,dt,height,capacity,normal,alpha,gamma,A,Cbase,Dcoef,oldwet,pending,d0,d1,delta
+    real(real64)::initial_width,initial_coefficient,earliest,span,width,u,y,q,seed,z,qa,qb,qscale,post,term,scale
+    real(real64)::margin,Mhist,fp,time_pad,B,p0,p1,p1scale,seeds,part_bound,new_reference,Tnow,Terror,Tupper
+    real(real64)::deriv_lower,deriv_upper,curvature,Meff,Mnew,phi,edge0,edge1,total_width,age_max
+    integer::limit,first,last,i,j,nq
+    logical::ok
+    result=arrival_source_bound_t();limit=20000
+    if(present(work_limit))limit=work_limit
+    if(limit<1.or.limit>20000)return
+    if(.not.all(ieee_is_finite([end_day,new_wet,kh,shape])).or.kh<=0.or.shape<=0)return
+    if(.not.tick())return
+    if(.not.context_matches(context,accepted,config,node,end_day))return
+    if(accepted%num_domains/=1)return
+    nq=size(flux_nodes)
+    if(nq<1.or.nq>64.or.size(flux_weights)/=nq)return
+    if(.not.all(ieee_is_finite(flux_nodes)).or..not.all(ieee_is_finite(flux_weights)))return
+    if(any(abs(flux_nodes)>=1).or.any(flux_weights<=0).or.abs(sum(flux_weights)-2)>32*nq*epsilon(1d0))return
+    associate(h=>accepted%material_history)
+      begin=h%accepted_day;dt=end_day-begin
+      if(dt<=0.or.h%activation_epoch(node)<=0)return
+      first=0;last=0;earliest=huge(1d0);total_width=0
+      do i=1,size(h%frames)
+        if(.not.tick())return
+        if(h%frames(i)%node/=node.or.h%frames(i)%activation_epoch/=h%activation_epoch(node))cycle
+        if(first==0)first=i
+        last=i
+        width=h%frames(i)%wet_upper_end_cm(1)-h%frames(i)%wet_upper_begin_cm(1)
+        if(width<0)return
+        if(width>0)earliest=min(earliest,h%frames(i)%begin_day)
+        total_width=total_width+width
+      enddo
+      if(first==0.or.last<=first.or.total_width<=0.or.earliest<=h%activation_begin_day(node))return
+      height=config%height_cm(node);capacity=sum(accepted%volume_domain_cp(:,node))
+      oldwet=h%frames(last)%wet_upper_end_cm(1);pending=new_wet-oldwet
+      if(pending<0.or.new_wet>height.or.capacity<=0.or.capacity>=height)return
+      if(h%frames(last)%theta_end>=config%theta_s(node))return
+      normal=config%theta_s(node)-config%theta_r(node);alpha=config%sorptivity_alpha(node)
+      if(normal<=0.or.alpha<=.5d0.or.alpha>=1)return
+      gamma=4*config%nominal_wall_fraction(1,node)/config%diameter_cm(node)*sqrt(1-capacity/height)
+      if(gamma<=0)return
+      A=gamma*config%sorptivity_max(node)/normal**alpha;Cbase=A/h%matrix_reference_volume_cm(node)
+      Dcoef=8*shape*config%nominal_wall_fraction(1,node)*kh/config%diameter_cm(node)**2
+      fp=(512+64*real(nq,real64)+16*real(size(config%source_nodes),real64)+ &
+        4*real(size(h%frames),real64))*epsilon(1d0)
+      initial_width=h%frames(first)%wet_upper_begin_cm(1)
+      initial_coefficient=Cbase*(config%theta_s(node)-h%frames(first)%theta_begin)**alpha*initial_width
+      if(initial_coefficient<=0)return
+      Mhist=initial_coefficient/(2*sqrt(earliest-h%activation_begin_day(node)))
+      result%stage='bound-chronological-envelope'
+      ! Qprime has the sign of Delta: its remaining bracket is
+      ! 2.5*d0+(alpha+1.5)*Delta*r*q > 0 for d0,d1>0, alpha in(.5,1).
+      ! Cover both the affine partial frame and its frozen completed roots.
+      do i=first,last
+        if(.not.tick())return
+        if(h%frames(i)%node/=node.or.h%frames(i)%activation_epoch/=h%activation_epoch(node))cycle
+        associate(f=>h%frames(i))
+          width=f%wet_upper_end_cm(1)-f%wet_upper_begin_cm(1)
+          if(width==0)cycle
+          span=f%end_day-f%begin_day;d0=config%theta_s(node)-f%theta_begin
+          d1=config%theta_s(node)-f%theta_end;delta=d1-d0
+          if(span<=0.or.min(d0,d1)<=0)return
+          qa=0;qb=0;qscale=0;post=0
+          do j=1,size(config%source_nodes)
+            if(.not.tick())return
+            u=(config%source_nodes(j)+1)/2;y=u*u;q=1-y;seed=config%source_weights(j)*y
+            z=d0+delta*q
+            if(z<=0)return
+            qa=qa+seed*1.5d0*d0**alpha
+            term=1.5d0*z**alpha;scale=alpha*delta*q*z**(alpha-1)
+            qb=qb+seed*(term+scale);qscale=qscale+seed*(abs(term)+abs(scale))
+            post=post+config%source_weights(j)*z**alpha/2
+          enddo
+          margin=128*epsilon(1d0)*(abs(qa)+qscale)
+          if(min(qa,qb)<=margin)return
+          Mhist=Mhist+Cbase*width/sqrt(span)*max(max(qa,qb)+margin,post)*(1+fp)
+        end associate
+      enddo
+      Mhist=Mhist*(1+fp)
+      if(.not.tick())return
+      call context%prefix%clock_bounds(deriv_lower,deriv_upper,curvature,ok)
+      if(.not.ok)return
+      if(result%work_used>=limit)then
+        ok=tick();return
+      endif
+      call evaluate_material_age_cache(context%prefix,h%physics_identity,h%source_rule_identity,h%lineage_id, &
+        h%revision+1,node,h%activation_epoch(node),end_day,prefix_value,limit-result%work_used)
+      result%work_used=result%work_used+prefix_value%work_used
+      if(.not.prefix_value%valid)then
+        result%status=prefix_value%status;return
+      endif
+      d0=config%theta_s(node)-h%frames(last)%theta_end
+      B=Cbase*(pending/dt)*d0**alpha;p0=0;p1=0;p1scale=0;seeds=0;part_bound=0
+      do j=1,size(config%source_nodes)
+        if(.not.tick())return
+        u=(config%source_nodes(j)+1)/2;y=u*u;q=1-y;seed=config%source_weights(j)*y
+        p0=p0+seed*y**alpha;seeds=seeds+seed
+        term=1.5d0*y**alpha;scale=-alpha*q*y**(alpha-1)
+        p1=p1+seed*(term+scale);p1scale=p1scale+seed*(abs(term)+abs(scale))
+        part_bound=part_bound+seed*(1.5d0+alpha*q*y**(alpha-1))
+      enddo
+      if(p1<=128*epsilon(1d0)*p1scale)return
+      new_reference=B*dt**1.5d0*p0;Tnow=prefix_value%value+new_reference
+      Terror=prefix_value%error_allowance+128*epsilon(1d0)*abs(Tnow);Tupper=(Tnow+Terror)*(1+fp)
+      time_pad=8*epsilon(1d0)*max(1d0,abs(end_day))
+      Meff=Mhist*(1+time_pad/dt)+(new_reference+Terror+256*epsilon(1d0)*Tupper)/dt
+      age_max=end_day-earliest+time_pad
+      phi=A*Meff**alpha*age_max**(alpha-.5d0)/2
+      ! Factor2 bounds the actual positive sqrt(age) cut quadrature as well
+      ! as the continuous wall integral: (hi-lo)*hi <= hi*hi-lo*lo.
+      result%past_upper=2*total_width*phi
+      phi=A*Tupper**alpha/(2*sqrt(end_day-h%activation_begin_day(node)))
+      edge1=phi-Dcoef*(new_wet-initial_width);edge0=edge1-Dcoef*initial_width
+      if(edge0>=0)then
+        result%initial_upper=initial_width*(edge0+edge1)/2
+      else if(edge1>0)then
+        result%initial_upper=edge1*edge1/(2*Dcoef)
+      endif
+      Mnew=deriv_upper+1.5d0*B*sqrt(dt)*seeds+context%prefix%mean_error_bound()+ &
+        128*epsilon(1d0)*(deriv_upper+B*sqrt(dt)*part_bound)
+      ! Both pending integration maps have positive Jacobian<=2.
+      result%young_upper=2*pending*A*Mnew**alpha*dt**(alpha-.5d0)
+      result%rate_upper=(Dcoef*new_wet*new_wet/2+result%initial_upper+result%past_upper+result%young_upper)*(1+fp)
+      result%reference_upper=Tupper;result%chronological_derivative_upper=Mhist;result%p1_end=p1
+      if(.not.all(ieee_is_finite([result%rate_upper,Tupper,Mhist,p1])).or.result%rate_upper<0)return
+      result%valid=.true.;result%status=1;result%stage='bound-not-physical-evaluation'
+    end associate
+  contains
+    logical function tick() result(ok)
+      result%work_used=result%work_used+1;ok=result%work_used<=limit
+      if(.not.ok)result%status=2
+    end function
+  end subroutine
   subroutine prepare_grown_arrival_context(accepted,config,node,end_day,context,report,work_limit)
     type(macropore_continuation_state_t),intent(in)::accepted
     type(macropore_history_reference_config_t),intent(in)::config
