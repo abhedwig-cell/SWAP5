@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "CONTINUOUS_OLD_WALL_CONTROLLED_COMPLETE_FILL_ASSEMBLY_OPEN",
+  "stage": "ALL_NEW_WALL_PANELS_ASSEMBLED_COMPLETE_FILL_PROPOSAL_OPEN",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -11,7 +11,7 @@
   "MACRO_NUMERICAL_QUALIFICATION": "PARTIAL_SELECTED_CURRENT_DIFFERENTIAL_AND_REJECTION_ONLY",
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
   "MACRO_RELEASE_READINESS": "NOT_READY",
-  "current_hypothesis": "All original old material has a bounded initial Phi corner, a rigorously Darcy middle and one late time cut per material point. Original8/16/24material and4/8time refinements are stable; an independent raw-history real12816material8/12time integral agrees within2.64e-23cm. Local clock bounds and new-wall contact-aligned time controls are available. Next compose one genuinely budgeted complete fill proposal; no native phase or original field admission. Day66 root UNKNOWN, science RouteC.",
+  "current_hypothesis": "All new-wall pressure panels now share9885work units including original history preparation and the local clock bounds. Whole-support tail/derivative guards safely replace general scans where applicable. All40queries agree with their original general-scan counterparts at negligible weighted difference. Continuous old-wall regions/integrals are separately qualified; composing an actual full fill/root/native phase within one budget remains open. Day66 root UNKNOWN, science RouteC.",
   "first_code_change": "src/legacy/b1_10_port/headcalc.f90: reuse unchanged criteria; refresh macro rates/residual at provisional convergence. Existing typed legacy-fldtmin validation stays unchanged.",
   "interfaces_changed": [],
   "invariants_affected": [
@@ -28,7 +28,7 @@
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Compose the same unchanged old startup, middle and late laws with the local-bound/contact-aligned new-wall integrals in one reusable proposal implementation. Reuse immutable history preparation, use the whole-support tail/derivative guard for simple young cuts instead of unneeded root scans, and charge every real query. Qualify the actual full duration root and independent inventories within20000work/20seconds; no pooling of assessor budgets. Then commit native phase/epoch state only after rollback/retry and own restart qualification. Full time/grid/options/geometry/architecture/canonical/day65/66/full applications remain.",
+  "next_action": "Reuse this prepared clock and guarded all-panel new-wall computation in the complete fill proposal. Add the independently controlled old startup and late integrals and continuous middle/late guards within the same shared counter, then localize the actual duration root and check separate inventories. Do not copy component budgets or accepted flux numbers into the proposal.",
   "recovery_point": "integration/macro-complete01/STATUS.json; CONTRACT.md; RECONCILIATION.json",
   "baseline_discriminator": {
     "optimization": "O0",
@@ -328,7 +328,9 @@
     "local_clock_diagnosis": "SCIENCE03_LOCAL_CLOCK_DIAGNOSIS.json",
     "local_clock_preservation": "SCIENCE03_LOCAL_CLOCK_PRESERVATION.json",
     "old_continuous_diagnosis": "SCIENCE03_OLD_CONTINUOUS_DIAGNOSIS.json",
-    "old_continuous_preservation": "SCIENCE03_OLD_CONTINUOUS_PRESERVATION.json"
+    "old_continuous_preservation": "SCIENCE03_OLD_CONTINUOUS_PRESERVATION.json",
+    "new_flux_assembly_diagnosis": "SCIENCE03_NEW_FLUX_ASSEMBLY_DIAGNOSIS.json",
+    "new_flux_assembly_preservation": "SCIENCE03_NEW_FLUX_ASSEMBLY_PRESERVATION.json"
   },
   "storage_last_operation_note": "The initial start retry failed safely while the shared register was locked. A later start succeeded; own task is active. Cleanup preview completed: no eligible own resources, one already absent historical worktree blocker, no deletion attempted. Active sources/builds/evidence dependencies retained."
 }

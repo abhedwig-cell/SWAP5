@@ -1,0 +1,51 @@
+{
+  "status": "ALL_NEW_WALL_PANELS_ASSEMBLED_WITH_GUARDED_SCAN_REDUCTION",
+  "input_native_sha256": "7cf3b940fc4deb6699e99f444bc694cc3b4a18b3156135bf0fb4c8083af90f86",
+  "fixed_duration": 0.0024458807650321965,
+  "O0_O2_values_exact": true,
+  "host_native_unchanged": true,
+  "work": 9885,
+  "max_route_seconds": 3.4967775996774435,
+  "contact_modes": {
+    "GENERAL_CONTACT_SCAN_NOT_TOPOLOGY_CERTIFICATE": 8,
+    "WHOLE_SUPPORT_YOUNG_CUT": 32
+  },
+  "new_excess_lower_cm": 1.2825637350105724e-10,
+  "new_excess_upper_cm": 1.282572676191999e-10,
+  "clock_bound_width_cm": 8.941181426516865e-16,
+  "age_order_four_eight_change_cm": 2.2354022781244418e-18,
+  "all_general_query_comparisons": [
+    {
+      "optimization": "O0",
+      "queries": 40,
+      "sum_absolute_weighted_difference_cm": 4.075422602847314e-26,
+      "max_absolute_weighted_difference_cm": 1.533100502358116e-26,
+      "general_result_sha256": "36cca813df8ccfc1fc7bba8b834226958808de39a304b8317826f9289a3b6bb9",
+      "aligned_result_sha256": "35d6a003b26357f9fcc21bf6b9f4eb60aca9f94accea33b1b5e177ba58f832b1"
+    },
+    {
+      "optimization": "O2",
+      "queries": 40,
+      "sum_absolute_weighted_difference_cm": 4.075422602847314e-26,
+      "max_absolute_weighted_difference_cm": 1.533100502358116e-26,
+      "general_result_sha256": "c2ce1b6bf69ff4221b5d1c06efea4fb96aa3db90a4bff62d3bf27ee3d4e09359",
+      "aligned_result_sha256": "0711be35008b2aa399a19aa58c9fa827aee9ab207a3aaee510a50bb8dc2c53eb"
+    }
+  ],
+  "derivation": "For each local derivative bound let L be its maximum. Subadditivity gives Phi(a)<=A/sqrt(a)+C*L^alpha*a^(alpha-.5). If E*(-h)>C*L^alpha*elapsed^(alpha-.5), every age beyond[A/floor]^2 is Darcy. A negative scaled-g derivative on the remaining young interval proves a single crossing. Only then omit the general scan. Split Phi quadrature at every actual clock-profile knot. Keep the general multi-cut evaluator otherwise.",
+  "work_cap": 20000,
+  "route_cap_seconds": 20,
+  "accepted_fill_state": false,
+  "saturation_native_committed": false,
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false,
+  "next": "Reuse this prepared clock and guarded all-panel new-wall computation in the complete fill proposal. Add the independently controlled old startup and late integrals and continuous middle/late guards within the same shared counter, then localize the actual duration root and check separate inventories. Do not copy component budgets or accepted flux numbers into the proposal.",
+  "limitations": [
+    "Same fixed duration only. Complete old-wall/mass/root assembly and native phase remain open.",
+    "General multi-cut scans remain on unresolved cases; whole-support topology there is not inferred from a scan.",
+    "Clock-bound integrals and outer/age Gauss controls are numerical, not a formal IEEE or full quadrature proof."
+  ]
+}
