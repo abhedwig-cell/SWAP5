@@ -8,7 +8,7 @@ from active_tillage43 import POLICY
 from active_tillage43_host_science import crc64
 SHA=lambda b:hashlib.sha256(b).hexdigest()
 
-def controls(inputs,build,reference,origin,out):
+def controls(inputs,build,reference,origin,out,adopt_native=False):
  out.mkdir();project=m.e.load(inputs,original_output=True,time_step_policy='configured-dtmax-physical-growth-v2',tillage_reference=POLICY);original_zip=origin.read_bytes();observed=[];attempts=[]
  with zipfile.ZipFile(io.BytesIO(original_zip)) as z:files={n:z.read(n) for n in z.namelist()}
  raw=files['macro.bin'];manifest=json.loads(files['checkpoint.json']);footer=len(raw)-struct.unpack_from('<q',raw,len(raw)-8)[0]
@@ -21,16 +21,21 @@ def controls(inputs,build,reference,origin,out):
   if Path(str(command[0])).stem in ('day_donor','day_kernel'):
    attempts.append(list(map(str,command)));raise AssertionError('Model launch before native receipt refusal')
   return original_popen(command,*args,**kwargs)
+ subprocess.Popen=no_model
+ try:
+  genuine=CoupledDailyColumn(build,reference,out/'genuine-initial-reader',project,'tillage43-original-output',origin=origin,day=1,adopt_native=adopt_native)
+  assert genuine.day==1 and genuine.checkpoint.read_bytes()==original_zip
+ finally:subprocess.Popen=original_popen
  for name,value in variants:
   target=out/(name+'.zip');parts=dict(files);q=json.loads(files['checkpoint.json']);q['files']['macro.bin']=SHA(value);parts['macro.bin']=value;parts['checkpoint.json']=(json.dumps(q,indent=2)+'\n').encode()
   with zipfile.ZipFile(target,'x',zipfile.ZIP_DEFLATED) as z:
    for key,b in parts.items():z.writestr(key,b)
   subprocess.Popen=no_model
   try:
-   c=CoupledDailyColumn(build,reference,out/name,project,'tillage43-original-output',origin=target,day=1);c.prepare()
+   c=CoupledDailyColumn(build,reference,out/name,project,'tillage43-original-output',origin=target,day=1,adopt_native=adopt_native);c.prepare()
   except ValueError as error:observed.append(dict(role=name,error=str(error),forged_zip_sha256=SHA(target.read_bytes()),mutant_native_sha256=SHA(value)))
   else:raise AssertionError('Forged whole public origin accepted')
   finally:subprocess.Popen=original_popen
  assert not attempts and origin.read_bytes()==original_zip
- result=dict(status='WHOLE_PUBLIC_RECOVERY_REFUSES_SELF_CONSISTENT_NATIVE_FORGERIES_BEFORE_MODEL_LAUNCH',controls=observed,actual_origin_sha256=SHA(original_zip),actual_BUILD_sha256=SHA((build/'BUILD.json').read_bytes()),actual_input_inventory=dict(m.e.inventory(inputs)),actual_observer=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip(),model_process_attempts=attempts,physical_model_days=0,original_accepted_stream_unchanged=True)
+ result=dict(status='WHOLE_PUBLIC_RECOVERY_REFUSES_SELF_CONSISTENT_NATIVE_FORGERIES_BEFORE_MODEL_LAUNCH',controls=observed,genuine_initial_reader_accepted=True,adopt_native=adopt_native,actual_origin_sha256=SHA(original_zip),actual_BUILD_sha256=SHA((build/'BUILD.json').read_bytes()),actual_input_inventory=dict(m.e.inventory(inputs)),actual_observer=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip(),model_process_attempts=attempts,physical_model_days=0,original_accepted_stream_unchanged=True)
  (out/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n');return result
