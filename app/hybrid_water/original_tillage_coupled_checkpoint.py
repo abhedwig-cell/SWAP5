@@ -263,3 +263,5 @@ def source(original):
  result=base.replace(contains,decl+contains+body,1)
  assert result.replace(decl+contains+body,contains,1)==base
  return result
+
+# NEVER MERGE coupled tillage source ownership negative
