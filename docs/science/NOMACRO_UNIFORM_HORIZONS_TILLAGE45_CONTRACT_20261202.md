@@ -1,9 +1,10 @@
 # Uniform two-horizon tillage45 development contract
 
-Status: implementation beginning from source-qualified candidate44
-a10ab6c8612dafeea2d7c31a669cb8bcdbae09b2. Actual canonical admission44 is pending
-PR1837's final CI and merge/postimage receipt. No45 qualification or canonical
-admission is claimed. Its accepted physical reference remains the explicit
+Status: implementation persisted from source-qualified candidate44
+a10ab6c8612dafeea2d7c31a669cb8bcdbae09b2 and reconciled with its actual merge
+c56816e33e831470cf1ece797b49ca45b60bd067. Actual44 canonical public and ordinary
+publication pass; canonical-push CI and the final admission receipt remain pending.
+No45 qualification or canonical admission is claimed. Its physical reference remains the explicit
 tillage-density-hydraulic-reference38-v1.
 
 The original Read_Tillage and Change_Tillage_Info support contiguous coefficient
