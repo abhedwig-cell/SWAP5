@@ -132,7 +132,7 @@ def audit(proof,opt,output,platform='Ubuntu'):
    assert len(nv and json.loads(raw.get(np+'/RESULT.json'))['refusals']) in (40,43)
    reports.append(dict(case=case,science=science,native=nv,public=public,original_convergence=convergence))
    print('ARCHIVED_ACTUAL_WEATHER_RIA_INDEPENDENT_PASS',platform,opt,case,flush=True)
- result=dict(status='SIX_ORIGINAL_UBUNTU_DETAILED_WEATHER_RIA_INPUT_SOURCE_NATIVE_BUDGET_COLD_PUBLIC_ARCHIVES_INDEPENDENT_PASS',platform=platform,optimization=opt,actual_binary_producers=sorted({v['science']['actual_binary_producer'] for v in reports}),actual_independent_observer=head,actual_independent_controller_sha256=SHA(Path(__file__).read_bytes()),primary_days=210,exact_cold_windows=18,compiled_native_refusals=sum(v['native']['compiled_native_refusals'] for v in reports),complete_public_native_endpoints=24,contexts=reports,model_executions=0,compiler_executions=0,canonical_admission=False)
+ result=dict(status='SIX_ORIGINAL_'+platform.upper()+'_DETAILED_WEATHER_RIA_INPUT_SOURCE_NATIVE_BUDGET_COLD_PUBLIC_ARCHIVES_INDEPENDENT_PASS',platform=platform,optimization=opt,actual_binary_producers=sorted({v['science']['actual_binary_producer'] for v in reports}),actual_independent_observer=head,actual_independent_controller_sha256=SHA(Path(__file__).read_bytes()),primary_days=210,exact_cold_windows=18,compiled_native_refusals=sum(v['native']['compiled_native_refusals'] for v in reports),complete_public_native_endpoints=24,contexts=reports,model_executions=0,compiler_executions=0,canonical_admission=False)
  assert not output.exists();output.write_text(json.dumps(result,indent=2)+'\n');return result
 
 if __name__=='__main__':
