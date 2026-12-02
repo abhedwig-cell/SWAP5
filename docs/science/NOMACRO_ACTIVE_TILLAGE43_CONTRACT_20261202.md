@@ -150,3 +150,20 @@ Only targeted interface trial days execute; no full35day cohort is repeated.
 Twelve current weather42 and four aquifer40 source-only emissions match their
 actual original generated sources, SDK dependencies, compiler flags and kernel
 hashes exactly. Portable deep-reader and public endpoint CI is in progress.
+
+
+Both original portable reader/public jobs at source
+`26f39b35c175b6de36c5763e13ea70a0426ce8b2` and both early-preflight jobs at
+`c0534eda4e8e61f4b7db4218fec33f6017d4706f` succeed. Independent readers verify
+124 compiled native refusals,48 public interface endpoints and36 early whole
+public-origin refusals across Windows/Ubuntu O0/O2. Genuine prior native
+origins retain their actual producers. Targeted endpoint macro.bin and
+result.end bytes equal the original qualified host observations.
+
+An additional process-spy control exposed kernel startup preceding accepted
+receipt validation. No model day executed. The current public constructor
+validates accepted tillage state before either native process starts. Genuine
+constructor positives and self-consistent forged ZIP/hash controls qualify this
+ordering with zero model processes. The original discovery, original first
+bootstrap failure and first cold-stock failure remain distinct retained roles.
+The current registered admission and actual canonical receipt are still pending.
