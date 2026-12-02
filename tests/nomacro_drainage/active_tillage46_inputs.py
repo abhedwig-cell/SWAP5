@@ -28,7 +28,9 @@ def build(output):
       cons=([1300,1325,1350,1375,1400] if typ==1 else [1350,1380,1390,1410,1420])[j]
       target_rho=([1000,1100,1150,1200,1250] if typ==1 else [1200,1050,1125,1175,1225])[j]
       rate=([.1,.075,.05,.06,.04] if typ==1 else [.05,.125,.08,.07,.045])[j]
-      coefficients.append(dict(ITYPE_TILLAGE=str(typ),RHO_CONS=str(cons),RHO_TILLAGE=str(target_rho),K_R=str(rate),RHO_MATCH=str(cons-200),N_MATCH=str(float(bases[j]['NPAR'])+.05)))
+      # RDDATA distinguishes real and integer columns lexically. Preserve the
+      # original real-field contract even for numerically integral densities.
+      coefficients.append(dict(ITYPE_TILLAGE=str(typ),RHO_CONS=str(float(cons)),RHO_TILLAGE=str(float(target_rho)),K_R=str(float(rate)),RHO_MATCH=str(float(cons-200)),N_MATCH=str(float(bases[j]['NPAR'])+.05)))
     text=replace_table(text,'DATE_TILLAGE',events);text=replace_table(text,'ITYPE_TILLAGE',coefficients);path.write_bytes(text.encode('cp1252'))
     inventory={p.relative_to(target).as_posix():SHA(p.read_bytes()) for p in sorted(target.rglob('*')) if p.is_file()};assert [n for n in inventory if inventory[n]!=before[n]]==['swap.swp']
     records.append(dict(case=case,affected_horizons=horizons,depth_cm=bottoms[horizons],n_model=model,redistribution=redist,actual_source45_case=source,source45_archive_sha256=old.record['sha256'],source45_input_inventory=before,inventory=inventory,explicit_synthetic_events=events,explicit_synthetic_coefficient_rows=coefficients,other_original_input_files_changed=False))
