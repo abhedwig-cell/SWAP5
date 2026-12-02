@@ -1,0 +1,31 @@
+{
+  "status": "UNIFORM_CLOCK_ENVELOPES_REDUCE_WORK_BUT_FILL_RESIDUAL_QUOTA_NOT_MET",
+  "prior_diagnosis": "SCIENCE03_CONTACT_TIME_DIAGNOSIS.json",
+  "input_native_sha256": "7cf3b940fc4deb6699e99f444bc694cc3b4a18b3156135bf0fb4c8083af90f86",
+  "O0_O2_values_exact": true,
+  "host_native_unchanged": true,
+  "work": 7759,
+  "max_route_seconds": 3.3261142997071147,
+  "fixed_time_nodes": 16,
+  "fixed_duration": 0.0024458807650321965,
+  "new_excess_lower_numerical_cm": 1.2821397397815028e-10,
+  "new_excess_upper_numerical_cm": 1.2821957093489126e-10,
+  "numerical_envelope_width_cm": 5.596956740980521e-15,
+  "midpoint_half_width_cm": 2.7984783704902605e-15,
+  "residual_quota_cm": 2e-15,
+  "max_order_eight_sixteen_change_cm": 3.654990594384465e-19,
+  "finding": "The uniform derivative envelopes contain the previously evaluated new sorption contribution, using7759work units including original history preparation. Their midpoint uncertainty exceeds the existing root residual quota. Do not admit or replace the nonlinear common clock by either linear envelope.",
+  "next": "Tighten the clock difference enclosure locally along the same future time interval, for example with a small derived piecewise bound on the derivative of the unchanged completed and current source sums. Preserve original nonlinear history and charge preparation and queries. Certify full contact topology and quadrature for the bounds, then combine with contact-aligned old-wall time integration within one unchanged proposal budget.",
+  "limitations": [
+    "Same fixed time-order-four16node rule; no outer time or continuous material qualification.",
+    "This control uses a root scan and8/16Gauss numerical convergence. No formal topology or quadrature certificate is inferred.",
+    "Separate assessor budget is not transferable to any admitted root proposal."
+  ],
+  "production_changed": false,
+  "accepted_fill_state": false,
+  "saturation_native_committed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}
