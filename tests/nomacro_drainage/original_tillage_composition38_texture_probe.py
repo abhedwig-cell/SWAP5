@@ -19,8 +19,7 @@ def diagnostic(raw, expected=ORIGINAL):
     added=b'   public :: hybrid_tillage_texture_component_witness\r\n'
     body=('\r\n'.join([
       '   subroutine hybrid_tillage_texture_component_witness(mode)',
-      '      use MOD_arrays, only: iun_min2,iun_max2',
-      '      use MOD_swap_base, only: unit_err,swhea,swcalt',
+      '      use MOD_swap_base, only: iun_min2,iun_max2,unit_err,swhea,swcalt',
       '      use,intrinsic::ieee_arithmetic,only:ieee_value,ieee_quiet_nan',
       '      integer,intent(in)::mode',
       '      integer::u,getun2,model,j,old_heat,old_calc',
