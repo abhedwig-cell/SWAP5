@@ -80,11 +80,15 @@ def apply_build(output,donor_build,project,patched):
     path.write_text(text,encoding='cp1252')
     path=output/'swap_main.f90';text=path.read_text(encoding='cp1252')
     old='use iso_fortran_env, only: output_unit';assert text.count(old)==1
-    text=text.replace(old,'use '+MODULE+',only:precise_begin_day,precise_end_day\n'+old)
+    text=text.replace(old,'use '+MODULE+',only:precise_begin_day\n'+old)
     old='      budget_start = t1900';assert text.count(old)==1
     text=text.replace(old,old+'\n      call precise_begin_day()')
-    old="      if (abs(t1900 - window_start - 1d0) > 1d-8) error stop 'Unexpected day boundary'";assert text.count(old)==1
-    text=text.replace(old,old+'\n      call precise_end_day()');path.write_text(text,encoding='cp1252')
+    path.write_text(text,encoding='cp1252')
+    path=output/'swap.f90';text=path.read_text(encoding='cp1252')
+    old='use MOD_macropore,       only: macrostatevar, macropore, hybrid_macro_checkpoint';assert text.count(old)==1
+    text=text.replace(old,'use '+MODULE+',only:precise_end_day\n'+old)
+    old='      if (flDayEnd .and. t1900 == checkpoint_clock) then';assert text.count(old)==1
+    text=text.replace(old,'      if(flDayEnd)call precise_end_day()\n'+old);path.write_text(text,encoding='cp1252')
     path=output/'macropore.f90';text=path.read_text(encoding='cp1252')
     old='      use hybrid_aquifer_trial_bracket,only:aq_assert_inactive';assert text.count(old)==1
     text=text.replace(old,old+'\n      use '+MODULE+',only:precise_assert_inactive')
