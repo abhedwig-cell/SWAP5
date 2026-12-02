@@ -22,8 +22,8 @@ def materialize(output):
   assert set(weather.namelist())==set(wm['members'])
   ria=Archive(store,RSTEM,stack);assert ria.record['sha256']==RSHA
   original_ria=ria.get('water-d1-b6/swap.swp')
-  rows=[line for line in original_ria.splitlines(keepends=True) if re.match(rb'(?i)^[ \t]*(IHWCKMODEL|HeatOn|VaporCond|RIA_\w+)[ \t]*=',line)]
-  assert len(rows)==15,len(rows)
+  rows=[line for line in original_ria.splitlines(keepends=True) if re.match(rb'(?i)^[ \t]*(CASE|IHWCKMODEL|HeatOn|VaporCond|RIA_\w+)[ \t]*=',line)]
+  assert len(rows)==16,len(rows)
   for family in ['pulsed','hourly','uniform']:
    prefix=family+'/input/';original={n[len(prefix):]:weather.read(n) for n in weather.namelist() if n.startswith(prefix)}
    assert original and all('/' not in n for n in original)
@@ -33,7 +33,7 @@ def materialize(output):
     for name,before in original.items():
      after=before
      if name=='swap.swp':
-      assert not re.search(rb'(?mi)^\s*(IHWCKMODEL|HeatOn|VaporCond|RIA_\w+)\s*=',before)
+      assert not re.search(rb'(?mi)^\s*(CASE|IHWCKMODEL|HeatOn|VaporCond|RIA_\w+)\s*=',before)
       for key in ['TEND','NPRINTDAY','PERIOD','SWMONTH','SWODAT','SWRES']:
        pat=rb'(?mi)^([ \t]*'+key.encode()+rb'[ \t]*=[ \t]*)([^\s!]+)'
        source=re.findall(pat,original_ria);matches=list(re.finditer(pat,after));assert len(source)==len(matches)==1,key
