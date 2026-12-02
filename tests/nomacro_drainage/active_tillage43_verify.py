@@ -14,7 +14,7 @@ R=Path(__file__).resolve().parents[2]
 PREFIX='integration/f-ci/nomacro-complete01/'
 SELF='tests/nomacro_drainage/active_tillage43_verify.py'
 PARENT='917126076a371ab8f4a0cf1ad89fa5c910dd0656'
-SEALED='fff0f4ee70b7cc6add18252ecb1bddab98a9d204'
+SEALED='a3da28a7f33388248f161d26c1b18ebefd880da4'
 SHA=lambda b:hashlib.sha256(b).hexdigest()
 git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
 def data_source():return GitArchiveSource(R,git('rev-parse','HEAD').decode().strip())
