@@ -17,6 +17,20 @@ def selection(directory, original_output):
     return selected
 
 
+def thermal_aquifer_selection(directory,original_output,time_step_policy,nodes):
+    if original_output is not True or time_step_policy!='original-adaptive-day-seed-v1' or nodes!=34:
+        return None
+    from ria12_active_state import selection as active_selection
+    active=active_selection(directory,original_output)
+    if (active is not None and active['kind']=='cde_aquifer'
+            and active['models']==[12,12] and active['heat']==1
+            and active['heat_method']==2 and active['snow']==0
+            and active['drainage']==1 and active['bottom']==6
+            and active['implicit']==0 and active['mean']==2):
+        return active
+    return None
+
+
 def require_project(project):
     if project.water_polish_policy != POLICY:
         return None

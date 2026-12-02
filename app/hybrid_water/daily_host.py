@@ -34,7 +34,8 @@ SOIL_TABLE_POLICIES = (ORIGINAL_SOIL_TABLE_POLICY,PCHIP_SOIL_TABLE_POLICY,CORREC
 ALWAYS_WATER_POLISH = 'strict-water-always-polish-v1'
 INTERIOR_WATER_POLISH = 'strict-water-half-interior-polish-v1'
 from ria12_water_polish import POLICY as RIA12_WATER_POLISH
-WATER_POLISH_POLICIES = (ALWAYS_WATER_POLISH, INTERIOR_WATER_POLISH, RIA12_WATER_POLISH)
+from ria12_aquifer_stock_precision_v2 import POLICY as RIA12_AQUIFER_STOCK_PRECISION_V2
+WATER_POLISH_POLICIES = (ALWAYS_WATER_POLISH, INTERIOR_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2)
 NO_MACRO_FP_FLAGS = ('-ffp-contract=off', '-march=x86-64', '-mtune=generic')
 
 
@@ -152,6 +153,10 @@ def build(reference, output, trace_richards=False, checkpoint_day=None, budget_r
         if not strict_water or not budget_retry:
             raise ValueError('RIA water polishing requires the unchanged strict-water receipt')
         from ria12_water_polish import require_project
+        require_project(project)
+    if project.water_polish_policy == RIA12_AQUIFER_STOCK_PRECISION_V2:
+        if not strict_water or not budget_retry:raise ValueError('Committed receipt precision requires unchanged strict-water receipt')
+        from ria12_aquifer_stock_precision_v2 import require_project
         require_project(project)
     management_state = project.solute or bool(project.input_directory)
     if donor_opt not in ('O0','O2') or (donor_opt!='O2' and project.macro):
@@ -966,6 +971,8 @@ end module plant_interface""")
         patched=ria12_corrected_build(output,donor_build,project,patched)
     from ria12_water_polish import apply_build as ria12_water_polish_build
     patched=ria12_water_polish_build(output,donor_build,project,patched)
+    from ria12_aquifer_stock_precision_v2 import apply_build as aquifer_stock_precision_v2_build
+    patched=aquifer_stock_precision_v2_build(output,donor_build,project,patched)
     from frost_boundary_terminal_trial import apply_build as plate_terminal_build
     patched=plate_terminal_build(output,project,patched)
     from implicit_hydraulic_state import apply_build as implicit_hydraulic_build
@@ -1028,6 +1035,9 @@ end module plant_interface""")
                     *([str(output/'implicit_pond_availability.o')] if 'implicit_pond_availability' in patched else []),
                     *([str(output / "terminal_water_receipt.o")] if project.time_step_policy==EVENT_CLOSURE_TIME_POLICY else []),
                     *([str(output/'hybrid_weather_terminal_receipt.o')] if 'hybrid_weather_terminal_receipt' in patched else []),
+                    *([str(output/'hybrid_ria12_aquifer_terminal_water.o')] if 'hybrid_ria12_aquifer_terminal_water' in patched else []),
+                    *([str(output/'hybrid_aquifer_trial_bracket.o')] if 'hybrid_aquifer_trial_bracket' in patched else []),
+                    *([str(output/(name+'.o')) for name in ('hybrid_aquifer_stock_precision_reference','hybrid_aquifer_precise_stock_day','hybrid_aquifer_committed_water_reference')] if project.water_polish_policy==RIA12_AQUIFER_STOCK_PRECISION_V2 else []),
                     *([str(output/'hybrid_weather_root_state.o')] if 'hybrid_weather_root_state' in patched else []),
                     *([str(output/'hybrid_extended_drainage_state.o')] if 'hybrid_extended_drainage_state' in patched else []),
                     *([str(output/'hybrid_extended_drain_terminal.o')] if 'hybrid_extended_drain_terminal' in patched else []),
@@ -1219,6 +1229,9 @@ end module plant_interface""")
             build_identity['solute_step_policy_source'] = sha(APP/'solute_step_policy.py')
         build_identity['time_step_policy'] = project.time_step_policy
         build_identity['water_polish_policy'] = project.water_polish_policy
+        if project.water_polish_policy == RIA12_AQUIFER_STOCK_PRECISION_V2:
+            from ria12_aquifer_stock_precision_v2 import metadata as aquifer_stock_precision_v2_metadata
+            build_identity['ria12_aquifer_stock_precision_v2'] = aquifer_stock_precision_v2_metadata(project)
         if project.water_polish_policy == RIA12_WATER_POLISH:
             build_identity['ria12_water_polish_source'] = sha(APP/'ria12_water_polish.py')
         build_identity['time_step_policy_source'] = sha(APP/'donor_sources.py')
