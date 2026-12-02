@@ -69,6 +69,13 @@ def source():
     head=git('rev-parse','HEAD');assert not git('status','--porcelain=v1','--untracked-files=all')
     assert re.fullmatch('[0-9a-f]{40}',SEALED),'Final real current source tree has not been sealed'
     current,frozen=tree('HEAD'),tree(SEALED);assert current.keys()==frozen.keys()
+    # Fail actual indexed mutations before the full working-file byte inventory.
+    # The complete materialized source and raw checks still run on valid trees.
+    physical=inverse();parent_admission(data_source())
+    retained=tree('5bdd9e5e76f03f34126f0393d40577aaca3106c0')
+    for path in retained:
+        if path.startswith(PREFIX+'RIA12_DETAILED_WEATHER42'):
+            assert current[path]==retained[path],'Changed original retained weather42 evidence: '+path
     tracked=tracked_working_files();metadata={PREFIX+'STATUS.json',PREFIX+'GAP_MATRIX.json'};pending=[];observed=0
     present,actual_metadata=working_metadata(R,tracked)
     for path,(mode,kind,digest) in current.items():
