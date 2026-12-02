@@ -101,6 +101,15 @@ class FlatOwner:
                 break
         return result
 
+    def boundary_amount(self,b,tick):
+        """Original integrated-path boundary rule (subclasses bind alternatives)."""
+        c=self.parent_owner.water.coefficients;B=0.
+        d0=.405-b.theta0;d1=.405-b.theta1;dt=b.end-b.begin
+        for x,w in gauss(16):
+            tick();d=d0+(d1-d0)*(x+1)/2;H=d/(c[41]+c[40]*d)
+            B+=dt*w/2*.001*(-.5+H)
+        return B
+
     def validate(self,s,tick):
         if type(s) is not FlatState or type(s.epoch) is not FlatEpoch or type(s.parent) is not FilledState:
             raise ValueError('Typed flat active history required')
@@ -122,10 +131,7 @@ class FlatOwner:
                 raise ValueError('Chronological physical/source continuity')
             d0=.405-b.theta0;d1=.405-b.theta1;dt=b.end-b.begin
             if min(-d/(c[41]+c[40]*d) for d in (d0,d1))<=-10:raise ValueError('Flat active Ksat/rational branch')
-            B=0.
-            for x,w in gauss(16):
-                tick();d=d0+(d1-d0)*(x+1)/2;H=d/(c[41]+c[40]*d)
-                B+=dt*w/2*.001*(-.5+H)
+            B=self.boundary_amount(b,tick)
             if max(abs(B-b.boundary),abs(.95*(b.theta1-b.theta0)-b.boundary-b.exchange),
                     abs(.05*(b.right-b.left)-.05*dt+b.exchange))>2e-14:
                 raise ValueError('Per-frame physical water/forcing inventory')

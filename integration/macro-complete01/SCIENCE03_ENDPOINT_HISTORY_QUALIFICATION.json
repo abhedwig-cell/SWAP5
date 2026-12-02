@@ -1,0 +1,301 @@
+{
+  "status": "SELECTED_COMMON_ENDPOINT_HISTORY_TIME_SOURCE_CONTRACTION_INDEPENDENT_PERIOD_AND_COLD_CONTINUATION_PASSED",
+  "source_checkpoint": "3a91d2c3d302da919c0026ac602a51031c0398c6",
+  "native_format": "S3H00004",
+  "explicit_contract": {
+    "water": "M_end-M_old=dt*(B_end+J_end), W_end-W_old=dt*(R-J_end), common h_end/theta_end/W_end; one J on both signed ledgers.",
+    "history": "One unchanged activation, immutable physical/closed parent, chronological raw material frames; T and every past birth reference reconstruct by the original positive nonlinear source rule. Endpoint residuals use bounds on that actual clock, not a replacement physical interpolation.",
+    "root": "On positive deficitbox[d_old/2,d_old+dt*Q/F], source partial-clock and endpoint-Phi monotonicity hold; only E(d) supplies a negative exchange derivative. A full flux upper bound excludes0..d_old/2. F-dt*max|Eprime|*fullDarcyGeometry>0 proves the frozen-real root derivative bound.",
+    "contact": "Every old patch has endpoint age>=dt; its whole-Darcy status is proved using d/T upper and E/H lower bounds over the complete admitted root box. Only new young material can have a Phi excess. Actual source derivative bounds enclose T_end-T_birth between Llower*age and Lupper*age; a strict transformed-age derivative proves one cut. The entire residual enclosure must meet the unchanged2e-15cm criterion.",
+    "independent": "Fortran real128 independently reconstructs all raw sources and their actual derivative bounds. Positive excess support is bounded by amax=(A*(d+Tend)^alpha/(2*E*H))^2<dt. New Phi lies between A*d^alpha/(2sqrt(age)) and A*(d+Lmax*amax)^alpha/(2sqrt(age)); the analytic infinite-age excess P^2/D encloses the finite actual endpoint rate. Older material is wholly Darcy. A direct nonlinear raw-clock cut/quadrature on the2step context lies strictly inside those independent bounds.",
+    "scope": "Selected positive growing static1cm process only. Original geometry/topology/saturated laws, full IEEE/quadrature proof and complete field operator are not inherited from these bounds."
+  },
+  "cases": [
+    {
+      "steps": 1,
+      "source_nodes": 8,
+      "endpoint": {
+        "time": 0.5385786930543087,
+        "head": -0.05392402839195989,
+        "theta": 0.40499991809835906,
+        "matrix": 0.38474992219344106,
+        "macro": 0.0020510373627068454,
+        "boundary": 0.007486205426463972,
+        "inflow": 0.0019289346527154362,
+        "exchange": 0.0017431634448544034,
+        "active_reference": 4.948050956145193e-11,
+        "activation_time": 0.5376021305543087
+      }
+    },
+    {
+      "steps": 2,
+      "source_nodes": 8,
+      "endpoint": {
+        "time": 0.5385786930543087,
+        "head": -0.060080282554938115,
+        "theta": 0.4049999086968081,
+        "matrix": 0.38474991326196767,
+        "macro": 0.0020510451994336753,
+        "boundary": 0.007486204331717368,
+        "inflow": 0.001928934652715436,
+        "exchange": 0.0017431556081275667,
+        "active_reference": 6.811575585439719e-11,
+        "activation_time": 0.5376021305543087
+      }
+    },
+    {
+      "steps": 4,
+      "source_nodes": 8,
+      "endpoint": {
+        "time": 0.5385786930543087,
+        "head": -0.06346256041758953,
+        "theta": 0.4049999035270535,
+        "matrix": 0.38474990835070083,
+        "macro": 0.0020510494781046567,
+        "boundary": 0.007486203699121509,
+        "inflow": 0.001928934652715436,
+        "exchange": 0.001743151329456484,
+        "active_reference": 7.967910876728054e-11,
+        "activation_time": 0.5376021305543087
+      }
+    },
+    {
+      "steps": 8,
+      "source_nodes": 8,
+      "endpoint": {
+        "time": 0.5385786930543087,
+        "head": -0.06510643941562248,
+        "theta": 0.40499990101326017,
+        "matrix": 0.3847499059625971,
+        "macro": 0.0020510515582146524,
+        "boundary": 0.007486203391127832,
+        "inflow": 0.0019289346527154368,
+        "exchange": 0.00174314924934653,
+        "active_reference": 8.61255971008275e-11,
+        "activation_time": 0.5376021305543087
+      }
+    },
+    {
+      "steps": 16,
+      "source_nodes": 8,
+      "endpoint": {
+        "time": 0.5385786930543087,
+        "head": -0.065872065877785,
+        "theta": 0.4049998998422191,
+        "matrix": 0.3847499048501081,
+        "macro": 0.0020510525296493815,
+        "boundary": 0.007486203250073572,
+        "inflow": 0.0019289346527154368,
+        "exchange": 0.001743148277911728,
+        "active_reference": 8.952329596322326e-11,
+        "activation_time": 0.5376021305543087
+      }
+    },
+    {
+      "steps": 16,
+      "source_nodes": 16,
+      "endpoint": {
+        "time": 0.5385786930543087,
+        "head": -0.065872065877785,
+        "theta": 0.4049998998422191,
+        "matrix": 0.3847499048501081,
+        "macro": 0.0020510525296493815,
+        "boundary": 0.007486203250073572,
+        "inflow": 0.0019289346527154368,
+        "exchange": 0.001743148277911728,
+        "active_reference": 8.952301779397985e-11,
+        "activation_time": 0.5376021305543087
+      }
+    },
+    {
+      "steps": 16,
+      "source_nodes": 32,
+      "endpoint": {
+        "time": 0.5385786930543087,
+        "head": -0.065872065877785,
+        "theta": 0.4049998998422191,
+        "matrix": 0.3847499048501081,
+        "macro": 0.0020510525296493815,
+        "boundary": 0.007486203250073572,
+        "inflow": 0.0019289346527154368,
+        "exchange": 0.001743148277911728,
+        "active_reference": 8.952299238624865e-11,
+        "activation_time": 0.5376021305543087
+      }
+    }
+  ],
+  "time_matrix_successive_differences_cm": [
+    8.931473394202527e-09,
+    4.9112668376594115e-09,
+    2.388103714778822e-09,
+    1.1124889898184165e-09
+  ],
+  "observed_time_orders": [
+    0.8628029825882165,
+    1.040229714923259,
+    1.1020744359122985
+  ],
+  "source_counter_successive_differences_cm": [
+    2.78169243407609e-16,
+    2.5407731200096627e-17
+  ],
+  "observed_source_order": 3.4526234530578215,
+  "source_refinement_endpoint_water_and_head_bit_exact": true,
+  "O0_O2_water_clock_reference_and_all_native_bytes_exact": true,
+  "maximum_proposal_work": 3157,
+  "proposal_work_cap": 20000,
+  "maximum_independent_reference_work": 1945,
+  "route_cap_seconds": 20,
+  "maximum_route_seconds": 5.143968199845403,
+  "maximum_independent_complete_period_error_cm": "9.6941065780494813926640577697753906250E-17",
+  "maximum_raw_source_counter_error_cm": "5.599462729501317957270852727759120170958340167999267578125E-26",
+  "independent_period_criterion_cm": "2e-14",
+  "root_enclosure_criterion_cm": "2e-15",
+  "cross_temporal_comparison": {
+    "BE_first_order_Richardson_matrix": 0.38474990373761914,
+    "averaged_path_second_order_Richardson_matrix": 0.38474990383705815,
+    "difference_cm": -9.943901257969401e-11,
+    "scope": "Observed consistency of extrapolations at finite resolution, not an absolute continuous ODE error certificate."
+  },
+  "controls": {
+    "transactions": {
+      "real_budget_refusal": {
+        "reason": "Reference-history material work limit",
+        "work": 1001,
+        "rate_queries": 10,
+        "age_queries": 660
+      },
+      "rollback_native_exact": true,
+      "valid_retry_native_exact_to_direct": true,
+      "foreign_altered_changed_physics_and_consumed_refused": true,
+      "work": 1166
+    },
+    "native": {
+      "native_roundtrip_exact": true,
+      "negative_controls": [
+        "missing_activation",
+        "changed_activation",
+        "wrong_activation_theta",
+        "zeroed_reference",
+        "nonfinite_reference",
+        "missing_physical_history",
+        "changed_closed_total",
+        "changed_birth_geometry",
+        "changed_birth_time",
+        "changed_exchange",
+        "changed_boundary",
+        "removed_frames",
+        "obsolete_per_frame_reference",
+        "wrong_actual_water_time_rule",
+        "wrong_active_source_quadrature",
+        "foreign_endpoint_format_to_integrated_owner",
+        "foreign_integrated_format_to_endpoint_owner",
+        "damaged_checksum"
+      ]
+    },
+    "cold8": {
+      "actual_fresh_process_remaining_water_steps_exact": true,
+      "remaining_steps": 4,
+      "complete_source_and_physical_history_exact": true,
+      "original_activation_preserved": true,
+      "work": [
+        1166,
+        1203,
+        1240,
+        1277
+      ]
+    },
+    "cold32": {
+      "actual_fresh_process_remaining_water_steps_exact": true,
+      "remaining_steps": 8,
+      "complete_source_and_physical_history_exact": true,
+      "original_activation_preserved": true,
+      "work": [
+        2226,
+        2359,
+        2492,
+        2625,
+        2758,
+        2891,
+        3024,
+        3157
+      ]
+    },
+    "legacy": {
+      "original_integrated_boundary_owner_all_saved_histories_still_exact": true,
+      "contexts": [
+        {
+          "steps": 2,
+          "source_nodes": 8,
+          "bytes": 10609,
+          "sha256": "1d43be167e2165cffa90ca90cb98088f3365780793596a0f8fdad81266936889"
+        },
+        {
+          "steps": 4,
+          "source_nodes": 8,
+          "bytes": 11072,
+          "sha256": "d4b117ac3ca84574738a8fb70c79126b6f3069fb26245e77f81a3648d843a4dc"
+        },
+        {
+          "steps": 8,
+          "source_nodes": 8,
+          "bytes": 12009,
+          "sha256": "13253abfb59a793c1ba50dbd3b9fc343f19282903ad9a92b1f50c8f4d2d007d9"
+        },
+        {
+          "steps": 16,
+          "source_nodes": 8,
+          "bytes": 13898,
+          "sha256": "4d4c46a0d348df13aa6b26b26954022254db1146bd113a4bb4556235840831c3"
+        },
+        {
+          "steps": 16,
+          "source_nodes": 16,
+          "bytes": 14245,
+          "sha256": "d50127e7afb0d45dde3a73e570f73638171d7fcea00ede406a3f71a65648700b"
+        },
+        {
+          "steps": 16,
+          "source_nodes": 32,
+          "bytes": 14914,
+          "sha256": "a8fd796fb8a3657c523e18951bdde28ae9b412cc03fae2bfd7f9b415d8b5e3ee"
+        }
+      ]
+    },
+    "reference": {
+      "independent_assumption_negative_controls": {
+        "broken_chronology": {
+          "refused": true,
+          "expected_reason": "Raw chronological material continuity"
+        },
+        "nonmonotone_partial_clock": {
+          "refused": true,
+          "expected_reason": "Raw partial common clock monotonicity unresolved"
+        },
+        "older_not_wholly_Darcy": {
+          "refused": true,
+          "expected_reason": "Endpoint previous material not wholly Darcy"
+        }
+      }
+    }
+  },
+  "O0_O2_scope": "Candidate/history/native encoding remains Python with qualified isolated native hydraulic providers; independent actual source/flux reference is Fortran real128 O0/O2. Not a complete Fortran hydraulic/native owner or productionS5MAC006 qualification.",
+  "physical_law_changed": false,
+  "clock_reset_or_birth_reference_interpolated": false,
+  "flux_reduction": false,
+  "root_water_or_budget_criteria_relaxed": false,
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "limitations": [
+    "One explicit selected boundary event and static1cm process, no original field geometry/forcing.",
+    "Observed first-order contraction and independent inventories do not establish full continuous-trajectory absolute accuracy or physical matrix-grid convergence.",
+    "Whole-old-Darcy/growing/positive-deficit certificates are required; other regimes refuse and are not silently approximated.",
+    "Real budget refusal uses explicit cap1000in the same active context; no genuine default20000physical refusal is claimed for this candidate.",
+    "Complete dynamic geometry/contact, nonlocal GWL storage-floor physics, bounded long history, native Fortran host, canonical/day65/66/full applications remain open."
+  ],
+  "next": "Use this qualified temporal/history primitive without further selected solver sweeps. Resolve the remaining original dynamic-geometry/contact and nonlocal GWL minimum-storage physical contracts in existing native contexts, select the complete conservative operator, then compose it in the existing Fortran Richards/provider/native architecture and retain all full-application gates."
+}
