@@ -31,7 +31,7 @@ def apply_build(output,donor_build,project,patched):
     text=text.replace(old,extra+old);path.write_text(text,encoding='cp1252')
     path=output/'headcalc.f90';text=path.read_text(encoding='cp1252')
     old='use hybrid_ria12_aquifer_terminal_water,only:terminal_water_residual';assert text.count(old)==1
-    text=text.replace(old,old+',committed_terminal_water_residual')
+    text=text.replace(old,old+',committed_terminal_water_residual\n   use variables,only:tcum')
     old='         if(abs(terminal_water_residual())>1d-10*(t1900-budget_start+dt))flnonconv=.true.';assert text.count(old)==1
     text=text.replace(old,old+"\n         if(tcum+dt>=1d0-1d-8)then\n            if(committed_terminal_water_residual()>1d-10)flnonconv=.true.\n         endif")
     path.write_text(text,encoding='cp1252')
