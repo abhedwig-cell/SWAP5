@@ -41,6 +41,15 @@ def enabled(project):
     return text_domain((Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252'),project.original_output) is not None
 
 
+def require_project(project):
+    if not project.input_directory or project.macro:return None
+    q=text_domain((Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252'),project.original_output)
+    if q is None:return None
+    if project.time_step_policy!='configured-dtmax-physical-growth-v2' or project.water_polish_policy!='strict-water-always-polish-v1':
+        raise ValueError('Detailed-weather active RIA requires explicit qualified configured-dtmax-physical-growth-v2 with strict-water-always-polish-v1; the original-seed attempt is retained as unqualified')
+    return q
+
+
 def domain(project):
     q=text_domain((Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252'),project.original_output)
     if q is None:raise ValueError('Foreign detailed-weather RIA root domain')
