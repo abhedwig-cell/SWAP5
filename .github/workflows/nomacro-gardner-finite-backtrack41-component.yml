@@ -1,0 +1,45 @@
+name: Original Gardner finite trial component41
+on:
+  push:
+    branches: [codex/nomacro-gardner-finite-backtrack41-component]
+permissions:
+  contents: read
+jobs:
+  component:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        optimization: [O0, O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - name: Record actual producer and original workflow
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/gardner41/source"
+          git rev-parse HEAD > "$RUNNER_TEMP/gardner41/actual-source.txt"
+          git rev-parse 'HEAD^{tree}' > "$RUNNER_TEMP/gardner41/actual-tree.txt"
+          cp .github/workflows/nomacro-gardner-finite-backtrack41-component.yml "$RUNNER_TEMP/gardner41/actual-workflow.yml"
+          git rev-parse HEAD:.github/workflows/nomacro-gardner-finite-backtrack41-component.yml > "$RUNNER_TEMP/gardner41/actual-workflow-git-blob.txt"
+          git archive --format=zip -o "$RUNNER_TEMP/gardner41/source/actual-producer-source.zip" HEAD app src tools tests/nomacro_drainage tests/nomacro_scheduled_subsurface .github/workflows/nomacro-gardner-finite-backtrack41-component.yml
+      - name: Execute actual real production component on original captured vectors
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/gardner41/build"
+          python -B tests/nomacro_drainage/gardner_finite_backtrack41_component.py --optimization ${{ matrix.optimization }} --build-root "$RUNNER_TEMP/gardner41/build" --output "$RUNNER_TEMP/gardner41/observations"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-gardner-finite-component41-${{ matrix.optimization }}
+          path: ${{ runner.temp }}/gardner41
