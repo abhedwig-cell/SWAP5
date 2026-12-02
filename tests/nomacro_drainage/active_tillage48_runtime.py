@@ -42,7 +42,7 @@ def main():
     for name in ['input','reference-work','bundle','output']:p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--binary-producer',required=True);p.add_argument('--optimization',choices=['O0','O2'],required=True)
     p.add_argument('--days',type=int,choices=[2,35],default=35);p.add_argument('--reuse-trajectory-from-profile',type=Path)
-    p.add_argument('--water-polish-policy',choices=['strict-water-always-polish-v1','tillage-strict-water-1e-12-polish48-v1','tillage-strict-water-1e-12-pond-jacobian48-v2'],default='strict-water-always-polish-v1');a=p.parse_args()
+    p.add_argument('--water-polish-policy',choices=['strict-water-always-polish-v1','tillage-strict-water-1e-12-polish48-v1','tillage-strict-water-1e-12-pond-jacobian48-v2','tillage-cauchy-strict-water-1e-12-pond-jacobian48-v3'],default='strict-water-always-polish-v1');a=p.parse_args()
     git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
     head=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain=v1','--untracked-files=all','--','app','src','tools','tests','reference')
     assert not git('diff','--name-only',a.binary_producer,head,'--','app','src','tools','reference'),'Changed actual program dependency; cannot reuse original binary'

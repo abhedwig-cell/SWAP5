@@ -194,3 +194,44 @@ Six closed original cohort copies were removed only after complete equality
 with retained actual Git members, freeing1847099392bytes. The two newest
 released build roots remain per policy. An older seven-day debug resource was
 protected pending its specific accepted raw-provenance review and was not swept.
+
+Actual e63e882a56c2c9dc0d94e3f210e72f92ce859c6e V2 flux2 O0/O2 two-day
+and35-day hosts pass all independent water/private-native/cold/output checks,
+eight cold windows per full host, water prefix3.72301618158680532e-13cm.
+The18 generated pressure5 sources, flags, provider objects/modules/library,
+all kernel/caller bytes and input inventory independently equal the retained
+qualified ebe4 production program. Its separate current-reader public seam
+remains required; no unchanged full pressure5 period is selected again.
+
+The28 created shallow Cauchy inputs use actual47 three-horizon management
+with maximum50cm and an unchanged550cm deep tail. Actual Cauchy3 O0/O2
+small hosts pass; full35 trajectories and all8cold windows finish inside the
+original CalcGwl domain, but the independent prefix reaches1.9599953314e-10cm
+and refuses on35. Original complete-host scientific qualification remains
+failed. The retained independent observer reproduces the actual AssertionError
+without any model execution; the host-only PASS is not a scientific PASS.
+Datafb8333a315ee34209c811a792d7328ea14bf5c11 retains these exact observations
+and source identities in archiveSHA256
+c2a611c26d67445c2f40bc8f10b5662ac3c284d0eb8907f7f6d3244299822bbd.
+
+A real O0/O2 one-day intervention from genuine Cauchy3 day31 applies a direct
+nonmacro trial receipt, existing exact pond derivative and additional1e-12
+Newton target. Actual day32 residual changes from about-9.85e-11 to
+7.095019016745141e-16cm. No new native is published or old BUILD relabelled.
+The direct receipt is the same finite-volume soil+pond change minus original
+external flux already used by the other explicit no-macro bottom modes; it
+returns before inactive macro arrays. It changes no physical equation or
+reported stock/flux.
+
+Explicit policy tillage-cauchy-strict-water-1e-12-pond-jacobian48-v3 limits this
+source copy to original water-only reference48, original tabulated aquifer
+head SW3=2, fixed positive resistance, SWBOTB3IMPL0/RESVERT0, SW4=0 and the
+same linear pond domain. The common budget source and V1/V2 policies remain
+unchanged. V3 creates its own exact-inverse selected budget source and binds
+its actual hash, extra Newton guard and existing pond derivative into BUILD
+and restart policy. Both1e-10 scientific limits remain mandatory. Select
+fresh actual V3 O0/O2 short and35-day Cauchy3/cold hosts. Then execute the
+unrun shallow tabulated4 composition using existing V2, and continue the
+remaining management/model/drainage cohort. Old failures and censors retain
+their original roles. No complete migration or generic historical denominator
+is established by these component results.

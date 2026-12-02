@@ -162,6 +162,8 @@ def validate_bundle(bundle, reference, project):
     if identity.get('active_tillage48_water_polish')!=tillage_water_polish_metadata(project):raise ValueError('Active tillage numerical polishing policy differs from build')
     from active_tillage48_pond_polish import metadata as tillage_pond_polish_metadata
     if identity.get('active_tillage48_pond_polish')!=tillage_pond_polish_metadata(project):raise ValueError('Active tillage pond numerical policy differs from build')
+    from active_tillage48_cauchy_polish import metadata as tillage_Cauchy_polish_metadata
+    if identity.get('active_tillage48_cauchy_polish')!=tillage_Cauchy_polish_metadata(project):raise ValueError('Active tillage Cauchy numerical policy differs from build')
     if identity.get('active_tillage43')!=expected_tillage:raise ValueError('Active tillage source/input/policy differs from build')
     if expected_tillage is not None:
         if (bundle/(TILLAGE_MODULE+'.f90')).read_text(encoding='cp1252')!=tillage_source(project):raise ValueError('Foreign actual tillage process owner')
