@@ -7,10 +7,10 @@ All bracket variables are local to one Newton iteration; no retained state.
 """
 from pathlib import Path
 import hashlib
-POLICY='original-gardner-finite-trial-retention-jacobian-v3'
+POLICY='original-gardner-finite-trial-local-budget-jacobian-v4'
 MODULE='hybrid_gardner_finite_backtracking'
 NATIVE='hybrid_gardner_finite_native'
-NATIVE_TAG=b'S5GFB043'
+NATIVE_TAG=b'S5GFB044'
 
 
 def source():
@@ -125,7 +125,7 @@ contains
   subroutine gardner_numerical_checkpoint(unit,restoring)
     integer,intent(in)::unit
     logical,intent(in)::restoring
-    character(len=8),parameter::identity='S5GFB043'
+    character(len=8),parameter::identity='S5GFB044'
     character(len=8)::observed
     integer::ios
     if(restoring)then
@@ -180,6 +180,8 @@ def head_source(text):
     start=text.index('subroutine jacobian_F');end=text.index('end subroutine jacobian_F',start)
     body=text[start:end];assert body.count('dimoca(i)')>=1
     text=text[:start]+body.replace('dimoca(', 'gardner_jacobian_capacity(')+text[end:]
+    anchor='         budget_step=projected_water_residual()';assert text.count(anchor)==1
+    text=text.replace(anchor,anchor+'\n         if(abs(budget_step)>1d-10*dt)flnonconv=.true.')
     anchor='      factor = 1.0d0';assert text.count(anchor)==1
     text=text.replace(anchor,anchor+'\n      gardner_lower=0d0;gardner_upper=1d0\n      gardner_mass_origin=sum(F(1:NN))\n      gardner_domain_active=.false.')
     anchor='            factmax1 = min(1.0d0, 1.0d0 / factmax)';assert text.count(anchor)==1
@@ -229,6 +231,9 @@ def restore_head_source(text,project):
     body=text[lo:hi]
     if body.count('gardner_jacobian_capacity(i)')<1:raise ValueError('Missing actual retention Jacobian capacity')
     text=text[:lo]+body.replace('gardner_jacobian_capacity(', 'dimoca(')+text[hi:]
+    extra='         if(abs(budget_step)>1d-10*dt)flnonconv=.true.\n'
+    if text.count(extra)!=1:raise ValueError('Foreign complete Gardner local budget guard')
+    text=text.replace(extra,'')
     start='         gardner_trial_factor=factor'
     end='!        update theta'
     if text.count(start)!=1 or text.count(end)!=1:raise ValueError('Foreign complete Gardner finite trial seam')
@@ -262,4 +267,4 @@ def apply_build(output,donor_build,project,patched):
 
 def metadata(project=None):
     domain=None if project is None else require_project(project)
-    return dict(policy=POLICY,numerical_owner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),generated_component_sha256=hashlib.sha256(source().encode('cp1252')).hexdigest(),generated_native_identity_sha256=hashlib.sha256(native_source().encode('cp1252')).hexdigest(),native_identity=NATIVE_TAG.decode(),domain=domain,physical_equations_changed=False,original_thresholds_relaxed=False,retained_state=False,whole_host_qualified=False,original_Jacobian_structure_preserved=True,Jacobian_only_exact_derivative_of_original_clamped_retention=True,original_global_dimoca_and_physical_functions_unmodified=True,nonpositive_exponent_shortcut_is_algebraically_equivalent=True,original_MaxBackTr_full_merit_evaluations_preserved=True,finite_domain_prechecks_do_not_evaluate_original_physics=True,ordinary_finite_backtracking_literal_unless_actual_domain_refusal=True,domain_bracket_flag_local_and_reset_per_Newton_iteration=True,late_DTMIN_original_cap_literal_unless_actual_domain_refusal=True,finite_trial_refusal_marker='GARDNER_FINITE_DOMAIN_REFUSAL41')
+    return dict(policy=POLICY,numerical_owner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),generated_component_sha256=hashlib.sha256(source().encode('cp1252')).hexdigest(),generated_native_identity_sha256=hashlib.sha256(native_source().encode('cp1252')).hexdigest(),native_identity=NATIVE_TAG.decode(),domain=domain,physical_equations_changed=False,original_thresholds_relaxed=False,additional_local_step_budget_bound_same_1e10_daily_rate=True,original_cumulative_budget_guard_unchanged=True,retained_state=False,whole_host_qualified=False,original_Jacobian_structure_preserved=True,Jacobian_only_exact_derivative_of_original_clamped_retention=True,original_global_dimoca_and_physical_functions_unmodified=True,nonpositive_exponent_shortcut_is_algebraically_equivalent=True,original_MaxBackTr_full_merit_evaluations_preserved=True,finite_domain_prechecks_do_not_evaluate_original_physics=True,ordinary_finite_backtracking_literal_unless_actual_domain_refusal=True,domain_bracket_flag_local_and_reset_per_Newton_iteration=True,late_DTMIN_original_cap_literal_unless_actual_domain_refusal=True,finite_trial_refusal_marker='GARDNER_FINITE_DOMAIN_REFUSAL41')

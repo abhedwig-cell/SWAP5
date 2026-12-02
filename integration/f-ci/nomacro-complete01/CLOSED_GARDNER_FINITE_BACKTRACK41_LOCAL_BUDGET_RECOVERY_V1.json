@@ -1,0 +1,20 @@
+{
+  "status": "V3_CENSORED8_DAYS_V4_STRONGER_LOCAL_STEP_BUDGET_SELECTED_NOT_QUALIFIED",
+  "canonical": "be576dd85e48e7d61366231c1bc5743c7238d0d7",
+  "retained_evidence_ref": "101350304dc0cf615c7884884a5055c3e83fe274",
+  "V3_actual_source": "e612876aae",
+  "V3_BUILD_sha256": "d856d3409f94cb286496dfe8ee750895c933dda2d52b1a85f38c41496bac9574",
+  "V3_actual_days": 8,
+  "V3_wall_cap_seconds": 240,
+  "actual_readonly_budget_probe": "gardner-finite41-day9-v3-budgets-v1",
+  "actual_observed_budget_total_cm": -1.3246733764068671e-11,
+  "actual_observed_elapsed_day": 0.13246810537170423,
+  "local_stricter_guard": "abs(projected_water_residual()) <= 1e-10 * dt",
+  "derivation": "For positive substeps, triangle inequality gives abs(sum residual_i) <= sum abs(residual_i) <= 1e-10 sum dt_i. Original cumulative and Snow guards remain literal. This is an additional sufficient condition, never a relaxation.",
+  "physical_equations_unchanged": true,
+  "original_criteria_unchanged": true,
+  "complete_source_roundtrip": true,
+  "scientific_equivalence": "NOT_QUALIFIED",
+  "canonical_admission": false,
+  "next": "Persist then test genuine V4 water35 O0; follow existing original Ubuntu V3 component CI to terminal; retain V3 censored raw and probe without rebind"
+}
