@@ -1,0 +1,382 @@
+{
+  "archive": "RIA12_DETAILED_WEATHER42_ROOT_UBUNTU_O0_ORIGINAL_V1.zip",
+  "bytes": 2221075,
+  "sha256": "478a0e6568458b7c51c162cc7ff1e181aadadf96ac3ca19588bb79481933471e",
+  "parts": [
+    {
+      "file": "RIA12_DETAILED_WEATHER42_ROOT_UBUNTU_O0_ORIGINAL_V1.zip",
+      "bytes": 2221075,
+      "sha256": "478a0e6568458b7c51c162cc7ff1e181aadadf96ac3ca19588bb79481933471e"
+    }
+  ],
+  "members": {
+    "actual-source.txt": {
+      "bytes": 41,
+      "sha256": "3ff9dff1aa0da9d832542b4d8adc0795fca292ea701a1964a0f159ab41cba4e5"
+    },
+    "actual-workflow.yml": {
+      "bytes": 2506,
+      "sha256": "6d04dd52ebb7f200c7726781f0d6c23326d8e9aa0b54e4a503ff1740ed6e8d0c"
+    },
+    "build/actual-original-root-fixture.bin": {
+      "bytes": 24,
+      "sha256": "e377b4bb4044d4e938340ed6e0c6b983c4cf76bb7fa5c688482209795fb28d0e"
+    },
+    "build/hourly-cde-heat-v0/driver.f90": {
+      "bytes": 1458,
+      "sha256": "36ef562fbb5b5fa2bd0a44532f36d41aea700761a6e698809d975fe4cbd7cf52"
+    },
+    "build/hourly-cde-heat-v0/hybrid_ria12_weather_root.f90": {
+      "bytes": 1784,
+      "sha256": "6b62a8a5a08e01b1772e43a3cbbbba72b032a3442b5564d7ccd2ab8dcd607a72"
+    },
+    "build/hourly-cde-heat-v0/hybrid_ria12_weather_root.mod": {
+      "bytes": 1628,
+      "sha256": "b8316d71c6de9baa9f51cc074e8ac29bd7628b32fd5d3d394fc3e6e46e23b5c5"
+    },
+    "build/hourly-cde-heat-v0/positive/actual-state.bin": {
+      "bytes": 108,
+      "sha256": "58d17df7131a5c3f08570aadf24d6592a81a00c935540d44acfe72f0cb0f4818"
+    },
+    "build/hourly-cde-heat-v0/probe": {
+      "bytes": 1734712,
+      "sha256": "4a82f86880f013dad24fec8d8bf7cbdfc9f37eb099c5d0172e689d9bfdd2c69b"
+    },
+    "build/hourly-cde-heat-v0/stale/actual-state.bin": {
+      "bytes": 108,
+      "sha256": "58d17df7131a5c3f08570aadf24d6592a81a00c935540d44acfe72f0cb0f4818"
+    },
+    "build/pulsed-cde-heat-v0/driver.f90": {
+      "bytes": 1458,
+      "sha256": "36ef562fbb5b5fa2bd0a44532f36d41aea700761a6e698809d975fe4cbd7cf52"
+    },
+    "build/pulsed-cde-heat-v0/hybrid_ria12_weather_root.f90": {
+      "bytes": 1784,
+      "sha256": "ee676242cff7a0bedc8b349d01ad31b9ef9ef4e226b81126b78ef06b13a7b100"
+    },
+    "build/pulsed-cde-heat-v0/hybrid_ria12_weather_root.mod": {
+      "bytes": 1628,
+      "sha256": "b8316d71c6de9baa9f51cc074e8ac29bd7628b32fd5d3d394fc3e6e46e23b5c5"
+    },
+    "build/pulsed-cde-heat-v0/positive/actual-state.bin": {
+      "bytes": 108,
+      "sha256": "2a463880bd8d11e950e75fcd25a9425e500515e7c90283bd59688f7ba1cb38ba"
+    },
+    "build/pulsed-cde-heat-v0/probe": {
+      "bytes": 1734712,
+      "sha256": "0fcb796580904148c8c975ca10ad5f9f6d7da8be2cd525428c1872b3301d3347"
+    },
+    "inputs/SOURCE.json": {
+      "bytes": 29686,
+      "sha256": "d3545b60df6102c97c9f96d40389ce9e07cee6c83a6b8693854c42197e226f37"
+    },
+    "build/pulsed-cde-heat-v0/stale/actual-state.bin": {
+      "bytes": 108,
+      "sha256": "2a463880bd8d11e950e75fcd25a9425e500515e7c90283bd59688f7ba1cb38ba"
+    },
+    "inputs/hourly-cde-heat-v0/283-hourly.met": {
+      "bytes": 1721092,
+      "sha256": "e3660f2c4272c67c4b3653ec9821302181732018dcbbec91154e591264f3c253"
+    },
+    "inputs/hourly-cde-heat-v0/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "inputs/hourly-cde-heat-v0/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "inputs/hourly-cde-heat-v0/grass.crp": {
+      "bytes": 30659,
+      "sha256": "5e7e81510c8660dc20d687e2ea93e5fb02c1394af3173b9bb83dac0a5cb5dd13"
+    },
+    "inputs/hourly-cde-heat-v0/maize.crp": {
+      "bytes": 24168,
+      "sha256": "37249182c739266d978a2257dedf7982ac292881ad1e6750db2af7ff05e0924a"
+    },
+    "inputs/hourly-cde-heat-v0/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "inputs/hourly-cde-heat-v0/potato.crp": {
+      "bytes": 30701,
+      "sha256": "ab5ccd95c5220b168675ac28b340d7e5267e6b6101f91d8b4a13ea82f229256a"
+    },
+    "inputs/hourly-cde-heat-v0/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "inputs/hourly-cde-heat-v0/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "inputs/hourly-cde-heat-v1/283-hourly.met": {
+      "bytes": 1721092,
+      "sha256": "e3660f2c4272c67c4b3653ec9821302181732018dcbbec91154e591264f3c253"
+    },
+    "inputs/hourly-cde-heat-v0/swap.swp": {
+      "bytes": 36601,
+      "sha256": "80f49a45c9e03e8ca522968ac7c8abbc895f44aae475299b1a30fc246b0afaed"
+    },
+    "inputs/hourly-cde-heat-v1/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "inputs/hourly-cde-heat-v1/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "inputs/hourly-cde-heat-v1/maize.crp": {
+      "bytes": 24168,
+      "sha256": "37249182c739266d978a2257dedf7982ac292881ad1e6750db2af7ff05e0924a"
+    },
+    "inputs/hourly-cde-heat-v1/grass.crp": {
+      "bytes": 30659,
+      "sha256": "5e7e81510c8660dc20d687e2ea93e5fb02c1394af3173b9bb83dac0a5cb5dd13"
+    },
+    "inputs/hourly-cde-heat-v1/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "inputs/hourly-cde-heat-v1/potato.crp": {
+      "bytes": 30701,
+      "sha256": "ab5ccd95c5220b168675ac28b340d7e5267e6b6101f91d8b4a13ea82f229256a"
+    },
+    "inputs/hourly-cde-heat-v1/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "inputs/hourly-cde-heat-v1/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "inputs/hourly-cde-heat-v1/swap.swp": {
+      "bytes": 36600,
+      "sha256": "9a5ef7542fa92f01743232d7262469ceca71d766c6444451c9e37b0d61e73838"
+    },
+    "inputs/pulsed-cde-heat-v0/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "inputs/pulsed-cde-heat-v0/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "inputs/pulsed-cde-heat-v0/grass.crp": {
+      "bytes": 30659,
+      "sha256": "5e7e81510c8660dc20d687e2ea93e5fb02c1394af3173b9bb83dac0a5cb5dd13"
+    },
+    "inputs/pulsed-cde-heat-v0/hupsel.rain": {
+      "bytes": 69494,
+      "sha256": "66ea9149d9dabb81754c80375239a7c5237462f2b474a1028db7d9f0333c5316"
+    },
+    "inputs/pulsed-cde-heat-v0/maize.crp": {
+      "bytes": 24168,
+      "sha256": "37249182c739266d978a2257dedf7982ac292881ad1e6750db2af7ff05e0924a"
+    },
+    "inputs/pulsed-cde-heat-v0/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "inputs/pulsed-cde-heat-v0/potato.crp": {
+      "bytes": 30701,
+      "sha256": "ab5ccd95c5220b168675ac28b340d7e5267e6b6101f91d8b4a13ea82f229256a"
+    },
+    "inputs/pulsed-cde-heat-v0/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "inputs/pulsed-cde-heat-v0/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "inputs/pulsed-cde-heat-v0/swap.swp": {
+      "bytes": 36594,
+      "sha256": "df9f56c92d0938b65d128b09cee93043dcaca4e6947d0698a7720ed06340f430"
+    },
+    "inputs/pulsed-cde-heat-v1/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "inputs/pulsed-cde-heat-v1/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "inputs/pulsed-cde-heat-v1/grass.crp": {
+      "bytes": 30659,
+      "sha256": "5e7e81510c8660dc20d687e2ea93e5fb02c1394af3173b9bb83dac0a5cb5dd13"
+    },
+    "inputs/pulsed-cde-heat-v1/hupsel.rain": {
+      "bytes": 69494,
+      "sha256": "66ea9149d9dabb81754c80375239a7c5237462f2b474a1028db7d9f0333c5316"
+    },
+    "inputs/pulsed-cde-heat-v1/maize.crp": {
+      "bytes": 24168,
+      "sha256": "37249182c739266d978a2257dedf7982ac292881ad1e6750db2af7ff05e0924a"
+    },
+    "inputs/pulsed-cde-heat-v1/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "inputs/pulsed-cde-heat-v1/potato.crp": {
+      "bytes": 30701,
+      "sha256": "ab5ccd95c5220b168675ac28b340d7e5267e6b6101f91d8b4a13ea82f229256a"
+    },
+    "inputs/pulsed-cde-heat-v1/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "inputs/pulsed-cde-heat-v1/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "inputs/pulsed-cde-heat-v1/swap.swp": {
+      "bytes": 36593,
+      "sha256": "58ed55fc2b24aa08826f12d4b87c43acf9a79498e274f5afd0ec65632be168f3"
+    },
+    "inputs/uniform-cde-heat-v0/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "inputs/uniform-cde-heat-v0/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "inputs/uniform-cde-heat-v0/grass.crp": {
+      "bytes": 30659,
+      "sha256": "5e7e81510c8660dc20d687e2ea93e5fb02c1394af3173b9bb83dac0a5cb5dd13"
+    },
+    "inputs/uniform-cde-heat-v0/maize.crp": {
+      "bytes": 24168,
+      "sha256": "37249182c739266d978a2257dedf7982ac292881ad1e6750db2af7ff05e0924a"
+    },
+    "inputs/uniform-cde-heat-v0/hupsel.rain": {
+      "bytes": 61862,
+      "sha256": "cbcb6c9a0bfde9963adf794803e704fddf7abf6a81275538741ab1f06837d85f"
+    },
+    "inputs/uniform-cde-heat-v0/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "inputs/uniform-cde-heat-v0/potato.crp": {
+      "bytes": 30701,
+      "sha256": "ab5ccd95c5220b168675ac28b340d7e5267e6b6101f91d8b4a13ea82f229256a"
+    },
+    "inputs/uniform-cde-heat-v0/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "inputs/uniform-cde-heat-v0/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "inputs/uniform-cde-heat-v0/swap.swp": {
+      "bytes": 36594,
+      "sha256": "df9f56c92d0938b65d128b09cee93043dcaca4e6947d0698a7720ed06340f430"
+    },
+    "inputs/uniform-cde-heat-v1/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "inputs/uniform-cde-heat-v1/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "inputs/uniform-cde-heat-v1/grass.crp": {
+      "bytes": 30659,
+      "sha256": "5e7e81510c8660dc20d687e2ea93e5fb02c1394af3173b9bb83dac0a5cb5dd13"
+    },
+    "inputs/uniform-cde-heat-v1/hupsel.rain": {
+      "bytes": 61862,
+      "sha256": "cbcb6c9a0bfde9963adf794803e704fddf7abf6a81275538741ab1f06837d85f"
+    },
+    "inputs/uniform-cde-heat-v1/maize.crp": {
+      "bytes": 24168,
+      "sha256": "37249182c739266d978a2257dedf7982ac292881ad1e6750db2af7ff05e0924a"
+    },
+    "inputs/uniform-cde-heat-v1/potato.crp": {
+      "bytes": 30701,
+      "sha256": "ab5ccd95c5220b168675ac28b340d7e5267e6b6101f91d8b4a13ea82f229256a"
+    },
+    "inputs/uniform-cde-heat-v1/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "inputs/uniform-cde-heat-v1/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "inputs/uniform-cde-heat-v1/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "inputs/uniform-cde-heat-v1/swap.swp": {
+      "bytes": 36593,
+      "sha256": "58ed55fc2b24aa08826f12d4b87c43acf9a79498e274f5afd0ec65632be168f3"
+    },
+    "observations/RESULT.json": {
+      "bytes": 65131,
+      "sha256": "6801d80a9291c754a8064ac99bb42797fa23eba321a9a70e366553e8b6292d74"
+    },
+    "observations/hourly-cde-heat-v0/compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/hourly-cde-heat-v0/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/hourly-cde-heat-v0/positive.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/hourly-cde-heat-v0/positive.stdout": {
+      "bytes": 142,
+      "sha256": "f92671af64c41b882068ff6a1217e9603636d84cf4debb5a00f7507bd2b63723"
+    },
+    "observations/hourly-cde-heat-v0/stale.stderr": {
+      "bytes": 260,
+      "sha256": "97fa672759c8758d0cb543e8d85b4881d958624d07a3c0c2b5128c5b03b6e82f"
+    },
+    "observations/hourly-cde-heat-v0/stale.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/pulsed-cde-heat-v0/compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/pulsed-cde-heat-v0/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/pulsed-cde-heat-v0/positive.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/pulsed-cde-heat-v0/positive.stdout": {
+      "bytes": 142,
+      "sha256": "f92671af64c41b882068ff6a1217e9603636d84cf4debb5a00f7507bd2b63723"
+    },
+    "observations/pulsed-cde-heat-v0/stale.stderr": {
+      "bytes": 260,
+      "sha256": "28c67eabffbfddf7711737d183d879e0ad46cb89c179a40febd841f70737ace0"
+    },
+    "observations/pulsed-cde-heat-v0/stale.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-platform-custody/RESULT.json": {
+      "bytes": 162194,
+      "sha256": "6e8e50fe128d74067d84dd788df2766dce1e1b9c050bd02e3ffee0514e847a8f"
+    },
+    "source/actual-producer-source.zip": {
+      "bytes": 22597,
+      "sha256": "1d4c5762616290063083b48f78c1d89512fa5b121ac4c83693e88ac81771768d"
+    }
+  },
+  "actual_source": "0f7f65ba3b9fbab387340b41f541ce226757b1c7",
+  "official_artifact_id": 15586478128,
+  "original_run": 46846233380,
+  "canonical_admission": false
+}
