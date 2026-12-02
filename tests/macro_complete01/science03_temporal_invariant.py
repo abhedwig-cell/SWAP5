@@ -12,7 +12,7 @@ from science03_continued_active_native import ContinuedOwner
 class TemporalInadmissible(WorkLimit):pass
 
 
-def temporal_proof(closed_owner,parent,end,tick):
+def temporal_proof(closed_owner,parent,end,tick,source_nodes=None):
     o=closed_owner.reference;c=closed_owner.water.coefficients
     tau=I(end-parent.time)
     if tau.lo<=0:raise ValueError('Positive absorption activation age required')
@@ -26,7 +26,7 @@ def temporal_proof(closed_owner,parent,end,tick):
     if abs(theta-float((I(.405)-d_box).lo))>2e-14 or K!=c[2] or capacity<=0:
         raise WorkLimit('Native temporal invariant constitutive premises differ')
     measure=I(0)
-    for node,w in o.nodes:tick();measure+=I(w)*I((node+1)/2)
+    for node,w in (o.nodes if source_nodes is None else source_nodes):tick();measure+=I(w)*I((node+1)/2)
     measure=I(max(D(1),measure.hi));speed=R/C
     tick();source=gamma/F*speed*smax*(Q/F/normal)**alpha*measure
     gap_slope=Q/F+source*tau**(alpha+D('.5'));A=gamma*smax/normal**alpha

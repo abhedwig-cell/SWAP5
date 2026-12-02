@@ -1,0 +1,241 @@
+{
+  "status": "SELECTED_TIME_AND_SOURCE_CONTRACTION_RAW_HISTORY_REFERENCE_AND_COLD_CONTINUATION_PASSED",
+  "source_checkpoint": "8398f96d63eeca72b104f0ad9cf85c515441e93a",
+  "native_format": "S3H00003",
+  "cases": [
+    {
+      "steps": 2,
+      "source_nodes": 8,
+      "endpoint": {
+        "time": 0.5385786930543087,
+        "head": -0.06791229219427469,
+        "theta": 0.40499989672085307,
+        "matrix": 0.3847499018848104,
+        "macro": 0.0020510550141285885,
+        "boundary": 0.007486202769255027,
+        "inflow": 0.001928934652715436,
+        "exchange": 0.0017431457934326434,
+        "active_reference": 8.940213618133946e-11,
+        "activation_time": 0.5376021305543087
+      },
+      "maximum_proposal_work": 12509
+    },
+    {
+      "steps": 4,
+      "source_nodes": 8,
+      "endpoint": {
+        "time": 0.5385786930543087,
+        "head": -0.06699049650199154,
+        "theta": 0.40499989813126297,
+        "matrix": 0.3847499032246998,
+        "macro": 0.002051053920446155,
+        "boundary": 0.007486203015461997,
+        "inflow": 0.001928934652715436,
+        "exchange": 0.0017431468871151037,
+        "active_reference": 9.20527366920152e-11,
+        "activation_time": 0.5376021305543087
+      },
+      "maximum_proposal_work": 12642
+    },
+    {
+      "steps": 8,
+      "source_nodes": 8,
+      "endpoint": {
+        "time": 0.5385786930543087,
+        "head": -0.06667603662033346,
+        "theta": 0.40499989861235364,
+        "matrix": 0.38474990368173595,
+        "macro": 0.0020510535453888805,
+        "boundary": 0.007486203097440857,
+        "inflow": 0.0019289346527154368,
+        "exchange": 0.0017431472621723134,
+        "active_reference": 9.277199993890305e-11,
+        "activation_time": 0.5376021305543087
+      },
+      "maximum_proposal_work": 12844
+    },
+    {
+      "steps": 16,
+      "source_nodes": 8,
+      "endpoint": {
+        "time": 0.5385786930543087,
+        "head": -0.06659588262362584,
+        "theta": 0.40499989873497644,
+        "matrix": 0.3847499037982276,
+        "macro": 0.0020510534497598953,
+        "boundary": 0.007486203118303533,
+        "inflow": 0.0019289346527154368,
+        "exchange": 0.001743147357801389,
+        "active_reference": 9.29640068361927e-11,
+        "activation_time": 0.5376021305543087
+      },
+      "maximum_proposal_work": 13524
+    },
+    {
+      "steps": 16,
+      "source_nodes": 16,
+      "endpoint": {
+        "time": 0.5385786930543087,
+        "head": -0.06659588262362584,
+        "theta": 0.40499989873497644,
+        "matrix": 0.3847499037982276,
+        "macro": 0.0020510534497598953,
+        "boundary": 0.007486203118303533,
+        "inflow": 0.0019289346527154368,
+        "exchange": 0.001743147357801389,
+        "active_reference": 9.296370460927443e-11,
+        "activation_time": 0.5376021305543087
+      },
+      "maximum_proposal_work": 14406
+    },
+    {
+      "steps": 16,
+      "source_nodes": 32,
+      "endpoint": {
+        "time": 0.5385786930543087,
+        "head": -0.06659588262362584,
+        "theta": 0.40499989873497644,
+        "matrix": 0.3847499037982276,
+        "macro": 0.0020510534497598953,
+        "boundary": 0.007486203118303533,
+        "inflow": 0.0019289346527154368,
+        "exchange": 0.001743147357801389,
+        "active_reference": 9.29636770041362e-11,
+        "activation_time": 0.5376021305543087
+      },
+      "maximum_proposal_work": 16164
+    }
+  ],
+  "time_matrix_successive_differences_cm": [
+    1.339889421636542e-09,
+    4.570361311628801e-10,
+    1.164916496598778e-10
+  ],
+  "observed_time_orders": [
+    1.5517338151901523,
+    1.972081679092586
+  ],
+  "source_counter_successive_differences_cm": [
+    3.022269182665562e-16,
+    2.7605138229253152e-17
+  ],
+  "observed_source_order": 3.452623431518836,
+  "source_refinement_endpoint_water_and_head_bit_exact": true,
+  "O0_O2_water_clock_and_all_native_bytes_exact": true,
+  "independent_reference": "Standalone Fortran real128 recomputes all raw source sums at every quarter-frame query and endpoint, without supplied counters, derivative bounds, interpolation or proposed clocks. This is a source-history reference, not a complete independent multi-frame flux/period oracle.",
+  "independent_source_maximum_difference_cm": 1.0700389528874877e-25,
+  "independent_source_maximum_work": 17408,
+  "source_history": "One immutable physical/closed parent, one absorption activation, chronological growing material frames; past nonlinear birth clocks reconstruct from the original positive source law. Only the current derived counter is stored. Active source quadrature is explicitly bound in native identity, separately from the closed parent source identity.",
+  "controls": {
+    "temporal": {
+      "real_normal_budget_temporal_refusal": {
+        "reason": "Selected time path violates continuous max-law head invariant",
+        "work": 10342,
+        "trial_head": -0.0905606837121494,
+        "proof": {
+          "head_lower_cm": [
+            "-0.0695392774550781040178956577277325481207752155646481097165216",
+            "-0.0695392774550781040178956577277325481207752155646481097165172"
+          ],
+          "macro_growth_lower": "0.987841297217700369060229981657915900292444479524929353533048",
+          "inward_lower_flux": "0.000176858894285754881897628047649727467341093842430908602140988",
+          "inward_upper_flux_margin": "0.000384399703416365927744939462652237592345579318134869780588094",
+          "maximum_exchange_upper": "0.000607935139114981580735680363311711244020410252137880871336776",
+          "activation_time": 0.5376021305543087,
+          "endpoint": 0.5385786930543087,
+          "scope": "Necessary selected frozen-real continuous-time invariant, not temporal accuracy or IEEE/libm proof"
+        }
+      },
+      "rollback_native_exact": true,
+      "direct_smaller_retry_exact": true
+    },
+    "transactions": {
+      "real_refusal": {
+        "reason": "Reference-history material work limit",
+        "work": 2001,
+        "rate_queries": 37,
+        "age_queries": 1284
+      },
+      "rollback_native_exact": true,
+      "work": 12576,
+      "foreign_altered_changed_physics_and_consumed_proposals_refused": true,
+      "accepted_native_exact": true
+    },
+    "native": {
+      "negative_controls": [
+        "missing_activation",
+        "changed_activation",
+        "wrong_activation_theta",
+        "zeroed_reference",
+        "nonfinite_reference",
+        "missing_physical_history",
+        "changed_closed_total",
+        "changed_birth_theta",
+        "changed_birth_geometry",
+        "changed_birth_time",
+        "changed_exchange",
+        "removed_frames",
+        "obsolete_cached_reference_field",
+        "missing_phase",
+        "wrong_active_source_quadrature",
+        "damaged_checksum"
+      ],
+      "native_roundtrip_exact": true
+    },
+    "cold8": {
+      "actual_fresh_process_remaining_water_steps_exact": true,
+      "remaining_steps": 4,
+      "work": [
+        12576,
+        12668,
+        12752,
+        12844
+      ],
+      "all_physical_and_source_history_exact": true,
+      "original_activation_preserved": true
+    },
+    "cold32": {
+      "actual_fresh_process_remaining_water_steps_exact": true,
+      "remaining_steps": 8,
+      "work": [
+        14352,
+        14612,
+        14864,
+        15124,
+        15384,
+        15644,
+        15904,
+        16164
+      ],
+      "all_physical_and_source_history_exact": true,
+      "original_activation_preserved": true
+    }
+  },
+  "maximum_proposal_work": 16164,
+  "proposal_work_cap": 20000,
+  "route_cap_seconds": 20,
+  "maximum_route_seconds": 8.73189020017162,
+  "preserved_negative_diagnostics": [
+    "initial-exact-end-age-domain.zip",
+    "before-derived-proof-time-band.zip",
+    "before-redundant-prefix-counter-removal.zip",
+    "before-active-source-resolution-binding.zip"
+  ],
+  "physical_law_changed": false,
+  "clock_reset": false,
+  "flux_reduction": false,
+  "root_or_water_criteria_relaxed": false,
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "limitations": [
+    "Selected static1cm process and explicit boundary forcing event, not original field geometry/forcing.",
+    "Observed endpoint contraction is not absolute continuous ODE accuracy or a formal all-quadrature/IEEE proof.",
+    "Independent complete integrated exchange/inventory assessment of the new multi-frame trajectories remains open.",
+    "Physical matrix-grid convergence, general geometry/options, native Fortran host, canonical/day65/66/full applications remain open."
+  ],
+  "next": "Independently assess the complete integrated exchange and water inventories of the accepted refined history with bounded actual source work. Then resolve physical spatial/temporal integration and native host/field admission, preserving the original full migration objective."
+}
