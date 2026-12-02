@@ -1,9 +1,12 @@
 # Original tillage calendar and defined mixed-depth development contract
 
-Status: implementation/component preparation from actual source-qualified46
-candidate c9e0c189310d95b89906b9e33ebc11c6d3f4bf4d. Its current source admission
-is retained at425a8b33c927b84fd105bd064fe8eb2a5de0f098; real canonical46
-admission remains pending the external GitHub Actions outage. No47 host or
+Status: active implementation/components composed with real canonical46
+90e18e06c81900bc385bf6d4f5201005d5749cfa. Its clean public/publication and
+four successful canonical workflows are retained in actual admission data
+ba21ceee04d9c692bbd6512c2cdad0d26021a8e9. All84 original47 hosts pass
+independent physical/cold/native observation. Current Windows controls pass;
+Ubuntu O0 control job passes and its separate O2 provider refusal is retained.
+Only O2 current-provider resumption is selected. No47 current-source-owner or
 canonical qualification is claimed. Never execute the frozen46 owner on47HEAD.
 
 Original Read_Tillage stores the maximum scheduled depth; det_MNSH and
@@ -32,9 +35,9 @@ cache and physical stock. Begin with a persisted small real host/cold seam,
 then the coherent Windows/Ubuntu O0/O2 cohort and genuine native/public controls.
 Reuse unchanged admitted periods only through exact source/program/input proofs.
 
-Real46 canonical admission is required before47 current-source/canonical
-admission. Local independent components may progress from its genuinely
-source-qualified predecessor. Functional closure remains
+Real46 canonical admission is now retained and is required by the47
+current-source/canonical admission authority. Original components retain their
+actual source-qualified predecessor identities. Functional closure remains
 PARTIAL_DENOMINATOR_UNKNOWN, scientific equivalence NOT_QUALIFIED; named fixed
 RC3 is unchanged. This batch and the outage do not finish the migration goal.
 
