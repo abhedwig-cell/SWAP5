@@ -1,0 +1,59 @@
+name: Observe original AQ29 failed-day exported water terms without replaying prefix
+on:
+  push:
+    branches: [codex/nomacro-aquifer-precision39]
+    paths: ['.github/workflows/nomacro-aquifer-precision39-observation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nomacro-aquifer-precision39-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-terms:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      GFORTRAN_UNBUFFERED_ALL: '1'
+      SWAP5_TEST_SELECTION_RECORD: integration/f-ci/nomacro-complete01/AQUIFER_EXCHANGE29_CONTRACT.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install original compiler identity and observational debugger
+        run: sudo apt-get update && sudo apt-get install -y gfortran gdb
+      - name: Preserve actual observer and switch same checkout to immutable original controller
+        run: |
+          proof="$RUNNER_TEMP/precision39"
+          mkdir -p "$proof/observer"
+          git rev-parse HEAD > "$proof/actual-observer-source.txt"
+          cp tests/nomacro_drainage/aquifer_precision39_diagnostic.py "$proof/observer/"
+          cp tests/nomacro_drainage/aquifer_precision39_terms_gdb_observer.py "$proof/observer/"
+          cp .github/workflows/nomacro-aquifer-precision39-observation.yml "$proof/actual-workflow.yml"
+          git switch --detach efe54107a920d83d94690126c2853491b07d0a43
+          git rev-parse HEAD > "$proof/actual-original-controller.txt"
+          python3 -B tests/nomacro_drainage/ria12_inactive_aquifer_portable_provider.py --optimization O0 --output "$proof/original-reuse"
+      - name: Read-only capped original day1054 terms diagnostic
+        run: |
+          export SWAP5_AQ39_OBSERVER_SOURCE="$(cat "$RUNNER_TEMP/precision39/actual-observer-source.txt")"
+          export SWAP5_AQ39_ORIGINAL_CONTROLLER="$GITHUB_WORKSPACE"
+          python3 -B "$RUNNER_TEMP/precision39/observer/aquifer_precision39_diagnostic.py" --reference-work "$RUNNER_TEMP/provider" --output "$RUNNER_TEMP/precision39/observations"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aquifer-precision39-original-O0-diagnostic
+          path: ${{ runner.temp }}/precision39
+          if-no-files-found: error
+          retention-days: 30

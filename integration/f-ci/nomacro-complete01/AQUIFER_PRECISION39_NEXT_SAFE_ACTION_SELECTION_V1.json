@@ -1,0 +1,25 @@
+{
+  "status": "NEXT_SAFE_PRECISION39_DISCRIMINATOR_SELECTED_NOT_MODEL_PASS",
+  "source_selection": "637e75151e31f6b8c06efcf037be78dcf8848868",
+  "original_binary_source": "efe54107a920d83d94690126c2853491b07d0a43",
+  "original_observer_source": "c8cdaec9280a04f4eb5d467ca83849f8a5fd8583",
+  "original_artifact_sha256": "50c6ddd0e65ad6645653552694ea4643ebe046c1be20ea22d492ba05787c4900",
+  "original_native_day": 1053,
+  "failed_selected_day": 1054,
+  "qualified_prefix_replay_allowed": false,
+  "root_cause_proven": false,
+  "production_physics_change_justified": false,
+  "prospective_observer_executed": false,
+  "requirements": [
+    "Verify immutable original ELF symbol and BUILD bytes before breakpoint selection",
+    "Capture actual exported28terms at original function return, raw binary64 bits, read-only no inferior calls or writes",
+    "Use original native1053 and actual original artifact paths, no source or BUILD identity rebinding",
+    "Bound record count128 and diagnostic wall clock; classify cap or failure as censored, never full model PASS",
+    "Independently recompute exact Decimal80 sum and IEEE rounding; retain original failure/censor roles"
+  ],
+  "files": {
+    "aquifer-precision39-retained-trace-exact-audit-v1.py": "3f3536233b4a1c8ad60d4ca56901cdb9c6728e9773f15232853be0811e629bd0",
+    "AQUIFER_PRECISION39_RETAINED_TRACE_EXACT_AUDIT_V1.json": "47ad927e2a449195268da6e4f198815b306b57d4054a7568f67280de1f7af30c",
+    "aquifer-precision39-prospective-terms-gdb-observer-v1.py": "70dc914e4a97c03e4df3483db94d43a4bf0bda6e862b9cd4e9466741ff055119"
+  }
+}
