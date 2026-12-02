@@ -1,0 +1,137 @@
+{
+  "status": "CONTINUOUS_OLD_WALL_THREE_REGION_CONTROL_AND_INDEPENDENT_LATE_INTEGRAL_PASSED",
+  "source_checkpoint": "d04bb05a416b23ac11f37d3584db5d7343d9cc2a",
+  "input_native_sha256": "7cf3b940fc4deb6699e99f444bc694cc3b4a18b3156135bf0fb4c8083af90f86",
+  "O0_O2_values_exact": true,
+  "host_native_unchanged": true,
+  "fixed_duration": 0.0024458807650321965,
+  "startup": {
+    "frozen_node_count": 72,
+    "frozen_min_age_days": 1.5399370087756542e-06,
+    "frozen_max_Phi_Darcy_ratio": 0.5284872903776792,
+    "actual_age_one_e_minus_eight_ratio": 6.55802037905481,
+    "startup_window_days": [
+      "0.00001",
+      "0.00001"
+    ],
+    "old_material_age_extent_days": [
+      "0.000001",
+      "0.000001"
+    ],
+    "positive_excess_inventory_cm": [
+      "1.95311475295133063740723168987657213558727410762145257814886E-15",
+      "1.98330667510201448622025593328018400988607752002918063637881E-15"
+    ],
+    "bound_width_cm": "3.019192215068384881302424340361187429880341240772805822995E-17",
+    "frozen_rule_excess_cm": 0,
+    "assessor_work": 4851,
+    "derivation": "For0<=a<=age_max and0<=s<=elapsed_max, monotone old/future clocks and their derivative bounds enclose d(s)+T_future(s)-T_birth(a). Thus Phi lies between A_lower/sqrt(a+s) and A_upper/sqrt(a+s); Darcy has positive uniform bounds. Both positive supports fit inside the rectangle. Changing r=a+s gives integral_0^(A/D)^2 r*(A/sqrt(r)-D)dr=A^4/(6*D^3). Multiply by original last-frame material speed. Subadditivity bounds all older last-frame ages; a separate nonnegative-birth-clock bound excludes every earlier frame. Prior upper-envelope topology proves all72frozen nodes Darcy over the same future window.",
+    "finding": "Every frozen old material node is Darcy in the initial window, but the continuous actual newest old frame has a Phi band. Its whole initial-window positive excess is enclosed between1.9531e-15and1.9834e-15cm. All other old ages are bounded Darcy during that window. This component must be retained or explicitly budgeted; the72node time-topology proof is not a continuous old-wall proof."
+  },
+  "middle": {
+    "future_elapsed_minimum_days": "0.00001",
+    "pressure_range_cm": [
+      0.1,
+      9.640981753018627
+    ],
+    "physical_pressure_maximum_cm": [
+      "9.64098175301862568054882826516450436065442417687747568287891",
+      "9.64098175301862568054882826516450436065442417687747568287960"
+    ],
+    "continuous_cohorts": 9,
+    "interval_boxes": 37,
+    "source_work": 5537,
+    "all_original_material_all_Darcy": true,
+    "certificate_tree_independently_rewalked": true,
+    "method": "Adaptive outward intervals jointly cover original future time and continuous material coordinates. Rational prefix birth maps and nonlinear accepted-frame birth clocks retained. Every final box has a strict whole-box Phi upper<Darcy lower."
+  },
+  "late_topology": {
+    "pressure_range_cm": [
+      "0",
+      "0.1"
+    ],
+    "Phi_range_cm": [
+      "0",
+      "0.001"
+    ],
+    "single_crossing_range_cm": [
+      "0.001",
+      "0.1"
+    ],
+    "continuous_cohorts": 9,
+    "interval_boxes": 26,
+    "source_work": 5349,
+    "certificate_tree_independently_rewalked": true,
+    "method": "For both clock envelopes every continuous material block is Phi on0..0.001cm, has negative g at0.1cm and strictly negative dg/dH on0.001..0.1cm. Thus every material point has exactly one late Phi-to-Darcy crossing."
+  },
+  "late_integral_material_refinement": [
+    {
+      "material_order": 8,
+      "source_work": 7407,
+      "lower_cm": 1.0017058096870784e-10,
+      "upper_cm": 1.0017059148317575e-10,
+      "midpoint_cm": 1.0017058622594179e-10,
+      "time_order_four_eight_change_cm": 1.0190464481044096e-20
+    },
+    {
+      "material_order": 16,
+      "source_work": 13011,
+      "lower_cm": 1.0017058097119103e-10,
+      "upper_cm": 1.0017059148565895e-10,
+      "midpoint_cm": 1.0017058622842499e-10,
+      "time_order_four_eight_change_cm": 1.0190542029226522e-20
+    },
+    {
+      "material_order": 24,
+      "source_work": 18631,
+      "lower_cm": 1.0017058097123463e-10,
+      "upper_cm": 1.0017059148570248e-10,
+      "midpoint_cm": 1.0017058622846856e-10,
+      "time_order_four_eight_change_cm": 1.0190580803317736e-20
+    }
+  ],
+  "successive_material_midpoint_changes_cm": [
+    2.483196198884189e-21,
+    4.3569153826816505e-23
+  ],
+  "independent_old_late_integral": {
+    "method": "Separate Fortran real128 reconstruction from the raw original native prefix and all7future frames. Recompute nonlinear T_birth from original32/8source rules; no Python birth curve or prepared moments. Time contact roots and8/12flow quadrature evaluated independently. Future T uses the midpoint of the already bounded clock envelopes.",
+    "original_material_nodes": 144,
+    "material_order": 16,
+    "time_orders": [
+      8,
+      12
+    ],
+    "source_work": 16042,
+    "integrals_cm": [
+      1.0017058622842452e-10,
+      1.0017058622839865e-10
+    ],
+    "time_order_change_cm": -2.5873409571766413e-23,
+    "difference_from_python_time8_envelope_midpoint_cm": -2.6340532630985475e-23,
+    "difference_same_time_order_cm": -4.652890945610781e-25,
+    "within_finest_clock_integrals": true
+  },
+  "max_route_seconds": 4.423527299892157,
+  "max_single_assessor_work": 18631,
+  "work_cap": 20000,
+  "route_cap_seconds": 20,
+  "interval_box_cap": 256,
+  "accepted_fill_state": false,
+  "saturation_native_committed": false,
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "finding": "The old wall now has a continuous-support startup enclosure, a verified Darcy middle and a unique late cut for every material point. Material8/16/24and time4/8refinement changes are negligible against the water quota. An independent raw-history real128 integral agrees within2.64e-23cm at the stated mixed time orders. This is a fixed-duration component qualification, not an accepted complete root or native phase.",
+  "next": "Compose the same unchanged old startup, middle and late laws with the local-bound/contact-aligned new-wall integrals in one reusable proposal implementation. Reuse immutable history preparation, use the whole-support tail/derivative guard for simple young cuts instead of unneeded root scans, and charge every real query. Qualify the actual full duration root and independent inventories within20000work/20seconds; no pooling of assessor budgets. Then commit native phase/epoch state only after rollback/retry and own restart qualification. Full time/grid/options/geometry/architecture/canonical/day65/66/full applications remain.",
+  "limitations": [
+    "Same fixed original seventh process checkpoint and duration only, not the original full-profile day66 root.",
+    "Frozen-real interval certificates do not certify IEEE/libm error.",
+    "Material/time refinement and native oracle integrals are numerical controls, not formal all-quadrature bounds.",
+    "The native reference future clock is a derived midpoint surrogate bracketed by the original nonlinear clock envelopes; it is not installed as a physical state law.",
+    "Independent assessor work is not transferable to any admitted proposal. No phase/epoch publication or full application."
+  ]
+}

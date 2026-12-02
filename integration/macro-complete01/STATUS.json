@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "LOCAL_CLOCK_BOUNDS_AND_ALIGNED_TIME_CONTROLLED_CONTINUOUS_OLD_WALL_OPEN",
+  "stage": "CONTINUOUS_OLD_WALL_CONTROLLED_COMPLETE_FILL_ASSEMBLY_OPEN",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -11,7 +11,7 @@
   "MACRO_NUMERICAL_QUALIFICATION": "PARTIAL_SELECTED_CURRENT_DIFFERENTIAL_AND_REJECTION_ONLY",
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
   "MACRO_RELEASE_READINESS": "NOT_READY",
-  "current_hypothesis": "Four local bounds tighten the new clock uncertainty to1.344e-15cm at the original16time nodes. Complete bound age topology is certified there; two independent raw-history real128 rates lie strictly inside the bounds. Contact-aligned late time rules differ by9.98e-17cm across orders. The actual old startup Phi band, missed by the frozen72node rule, contributes1.9531e-15to1.9834e-15cm in the initial window with a3.02e-17cm enclosure width. Continuous old-wall integration must retain this corner and late contact cuts. No fill/native phase admission; original day66 UNKNOWN, science RouteC.",
+  "current_hypothesis": "All original old material has a bounded initial Phi corner, a rigorously Darcy middle and one late time cut per material point. Original8/16/24material and4/8time refinements are stable; an independent raw-history real12816material8/12time integral agrees within2.64e-23cm. Local clock bounds and new-wall contact-aligned time controls are available. Next compose one genuinely budgeted complete fill proposal; no native phase or original field admission. Day66 root UNKNOWN, science RouteC.",
   "first_code_change": "src/legacy/b1_10_port/headcalc.f90: reuse unchanged criteria; refresh macro rates/residual at provisional convergence. Existing typed legacy-fldtmin validation stays unchanged.",
   "interfaces_changed": [],
   "invariants_affected": [
@@ -28,7 +28,7 @@
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Compose a contact-aware continuous old-wall integral for the same fixed fill interval, retaining the now-bounded initial age/time corner and the late contact cuts. Use current material age or an equivalent controlled transformation, with the original nonlinear birth reference. Combine it with the local common-clock bounds and contact-aligned new-wall time rule; qualify integrated exchange and independent water inventories before a fill/native phase commit. Charge the complete proposal once within20000work/20seconds; no pooling of these separate assessors. Then native epoch/phase, rollback/retry, time/grid/options/geometry, architecture/canonical and full required applications remain.",
+  "next_action": "Compose the same unchanged old startup, middle and late laws with the local-bound/contact-aligned new-wall integrals in one reusable proposal implementation. Reuse immutable history preparation, use the whole-support tail/derivative guard for simple young cuts instead of unneeded root scans, and charge every real query. Qualify the actual full duration root and independent inventories within20000work/20seconds; no pooling of assessor budgets. Then commit native phase/epoch state only after rollback/retry and own restart qualification. Full time/grid/options/geometry/architecture/canonical/day65/66/full applications remain.",
   "recovery_point": "integration/macro-complete01/STATUS.json; CONTRACT.md; RECONCILIATION.json",
   "baseline_discriminator": {
     "optimization": "O0",
@@ -326,7 +326,9 @@
     "new_clock_envelope_diagnosis": "SCIENCE03_NEW_CLOCK_ENVELOPE_DIAGNOSIS.json",
     "new_clock_envelope_preservation": "SCIENCE03_NEW_CLOCK_ENVELOPE_PRESERVATION.json",
     "local_clock_diagnosis": "SCIENCE03_LOCAL_CLOCK_DIAGNOSIS.json",
-    "local_clock_preservation": "SCIENCE03_LOCAL_CLOCK_PRESERVATION.json"
+    "local_clock_preservation": "SCIENCE03_LOCAL_CLOCK_PRESERVATION.json",
+    "old_continuous_diagnosis": "SCIENCE03_OLD_CONTINUOUS_DIAGNOSIS.json",
+    "old_continuous_preservation": "SCIENCE03_OLD_CONTINUOUS_PRESERVATION.json"
   },
   "storage_last_operation_note": "The initial start retry failed safely while the shared register was locked. A later start succeeded; own task is active. Cleanup preview completed: no eligible own resources, one already absent historical worktree blocker, no deletion attempted. Active sources/builds/evidence dependencies retained."
 }
