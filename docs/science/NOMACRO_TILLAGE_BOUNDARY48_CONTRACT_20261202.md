@@ -85,3 +85,22 @@ checkpoint origin. The first old allocation attempt used a mistyped local
 lifecycle ID; both component invocations stopped before compilation. Its exact
 records remain; the controller closed only that own empty mistaken lifecycle
 and resumed the actual chat ID before the successful component tests.
+
+The first original33a992b75437b095206c5d2fc5b83cf3e5656593 cohort
+independently passes drainage0/bottom1 at O0/O2, then fails the independent
+cumulative water-prefix observer for bottom2. All35 daily steps and cold
+windows execute, but the prefix first exceeds1e-10cm on day33 and reaches
+-3.94755330302598680532e-10cm. This remains failed qualification. No limit
+is relaxed and no forcing, density, crop or boundary coefficient is retuned.
+The separate saturated public trial passes eight endpoints and six early
+forgery refusals across O0/O2. Actual retained old/new physical observations
+are exact for days1..32; independently reconstructed lost pore volume on33 is
+0.13327597349811454cm, matching the original refused residual within1e-12cm.
+
+Resume still-unexecuted boundary cases through a separate controller, reusing
+only actual unchanged passed contexts. Preserve the original refused flux2
+context as negative and do not rerun it unchanged. Numerical closure for flux2
+requires a separately explicit stricter local Newton polishing policy or an
+independently derived solver correction; neither has yet been implemented.
+The physical equations, both acceptance bounds and existing reference38 remain
+unchanged. No complete15-case cohort PASS or admission is claimed.
