@@ -63,6 +63,9 @@ class FastClockFlux(ClockBoundFlux):
                             integrals[order]+=2*speed*(right-left)*w/2*max(scaled(u),0.)
                 return integrals,dict(fraction=f,head=h,E=E,measure=measure,
                     mode='WHOLE_SUPPORT_YOUNG_CUT',cut_physical_age=cut*cut,global_Darcy_tail_floor=floor.record(),scaled_derivative_upper=derivative.record())
+        return self.general_rate(s,label,orders)
+
+    def general_rate(self,s,label,orders):
         values,row=super().rate(s,label,orders)
         row['mode']='GENERAL_CONTACT_SCAN_NOT_TOPOLOGY_CERTIFICATE'
         return values,row

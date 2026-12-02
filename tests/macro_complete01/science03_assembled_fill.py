@@ -27,6 +27,7 @@ class PilotClock:
 
 
 class AssembledFill(PartitionProbe):
+    accepted_flux_type=FastClockFlux
     body_time_order=8
     tail_time_order=8
     startup_time_order=8
@@ -82,7 +83,7 @@ class AssembledFill(PartitionProbe):
         event=self.evaluate_complete(tau)
         event['pilot']=pilot_record;event['pilot_work_included']=True;event['work_at_complete_evaluation']=used[0]
         event['full_residual_within_quota']=max(map(abs,event['residual_cm']))<=2e-15
-        excess=[event['old_late_cm'][label][8]+event['new_cm'][label][8]+float(event['startup']['inventory_cm'][i]) for i,label in enumerate(('lower','upper'))]
+        excess=event['excess_cm']
         center=sum(excess)/2
         corrected,_=ridders(lambda t:self.darcy_residual(t)-center,first,self.maximum)
         proof=transport_bound(self,tau,corrected);error=float(proof['inventory_transport_error_upper'])
@@ -125,7 +126,8 @@ class AssembledFill(PartitionProbe):
                     totals[order]+=value;partial[order]=value
                 old_rows.append(dict(envelope=label,kind=point['kind'],frame=point['frame'],x=point['x'],cut_head=-cut*cut,integrals_cm=partial))
             old[label]=totals
-        flux=FastClockFlux(self,profile,tau);new={label:{4:0.,8:0.} for label in ('lower','upper')};new_rows=[];cuts={}
+        flux=self.accepted_flux_type(self,profile,tau);flux.box_cap=256-middle['interval_boxes']-late['interval_boxes']
+        new={label:{4:0.,8:0.} for label in ('lower','upper')};new_rows=[];cuts={};partition_error={label:0. for label in new}
         for label in ('lower','upper'):
             outer,cut_record=flux.outer_cuts(label);cuts[label]=cut_record
             for panel,(left,right) in enumerate(zip(outer,outer[1:])):
@@ -134,15 +136,20 @@ class AssembledFill(PartitionProbe):
                     rates,row=flux.rate(s,label);weight=tau*row['measure']*(right-left)*w/2
                     weighted={order:weight*value for order,value in rates.items()}
                     for order,value in weighted.items():new[label][order]+=value
+                    partition_error[label]+=abs(weight)*float(row.get('rate_root_truncation_error_upper',0.))
                     new_rows.append(dict(envelope=label,panel=panel,time_weight_days=weight,rate_integrals=rates,inventory_integrals_cm=weighted,**row))
-        Jd=self.darcy(tau);J=[Jd+old[label][8]+new[label][8]+float(startup['inventory_cm'][i]) for i,label in enumerate(('lower','upper'))]
+        excess=[old[label][8]+new[label][8]+float(startup['inventory_cm'][i])+(-1 if i==0 else 1)*partition_error[label] for i,label in enumerate(('lower','upper'))]
+        Jd=self.darcy(tau);J=[Jd+x for x in excess]
         residual=[self.need-self.B*tau-J[1],self.need-self.B*tau-J[0]]
         matrix_target=self.old.matrix+self.need;macro_target=self.old.macro-self.need+self.P*tau
         inventories=dict(matrix_target_cm=matrix_target,macro_target_cm=macro_target,
             matrix_from_flux_cm=[self.old.matrix+self.B*tau+j for j in J],
             macro_from_flux_cm=[self.old.macro+.05*tau-j for j in reversed(J)],
             total_path_balance_cm=matrix_target+macro_target-self.old.matrix-self.old.macro-self.P*tau)
-        return dict(duration=tau,residual_cm=residual,exchange_cm=J,whole_Darcy_cm=Jd,old_late_cm=old,new_cm=new,
-            startup=startup,middle_guard=middle,late_guard=late,interval_boxes=middle['interval_boxes']+late['interval_boxes'],
+        return dict(duration=tau,residual_cm=residual,exchange_cm=J,excess_cm=excess,whole_Darcy_cm=Jd,old_late_cm=old,new_cm=new,
+            complete_partition_root_error_cm=partition_error,
+            startup=startup,middle_guard=middle,late_guard=late,
+            interval_boxes=middle['interval_boxes']+late['interval_boxes']+getattr(flux,'interval_boxes',0),
+            new_contact_interval_boxes=getattr(flux,'interval_boxes',0),
             old_rows=old_rows,new_rows=new_rows,new_endpoint_contact_heads_cm=cuts,clock_profile=profile.record(),inventories=inventories,
             scope='Complete fixed-duration flux and inventory evaluation. Analytic frozen-real support guards and startup bounds, numerical old/new clock-envelope quadrature. No complete duration root or native phase admission.')
