@@ -1,0 +1,163 @@
+{
+  "status": "SELECTED_ACTIVE_CONTINUATION_COMPLETE_CONTINUUM_CONTRACT_DERIVED_FLUX_IMPLEMENTATION_OPEN",
+  "source_checkpoint": "6417016ffa53a5f8892a91ae8b02bada266b1de9",
+  "O0_O2_native_provider_contract_bounds_exact": true,
+  "cases": [
+    {
+      "status": "COMPLETE_SELECTED_ACTIVE_CONTINUATION_ROOT_AND_CONTACT_CONTRACT_DERIVED",
+      "horizon": 0.00048828125,
+      "source_native_sha256": "40f8ead926f293ff09e63d26014ca858037089fff268d57622f66987c7d32cce",
+      "source_sha256": "568184ef2808c4f722b9e6e7c6cf3bc9d950b8912a386e48665704f8495ec485",
+      "full_water_deficit_upper": "3.60983545847757754878408392913653154580447974101863660481353E-7",
+      "excluded_early_domain": [
+        "0",
+        "5.19967071344051845471767592243850231170654296875000000000002E-8"
+      ],
+      "early_domain_residual_upper": "-9.39954676956234406652230245657025570699560523677935548881908E-8",
+      "remaining_root_domain": [
+        "5.19967071344051845471767592243850231170654296874999999999998E-8",
+        "3.60983545847757754878408392913653154580447974101863660481353E-7"
+      ],
+      "remaining_residual_derivative_lower": "0.949986956361299297099823816027644574720077240507778075952200",
+      "finite8_source_time_margin": [
+        "0.388397118362058197104559654544276550073082589407799088511664",
+        "0.388397118362058197104559654544276550073082589407799088511718"
+      ],
+      "clock_derivative_lower": "3.38824227326604752477362409029682772579977512168071331152429E-8",
+      "clock_derivative_upper": "5.59112451883343999609979511154742601310417695166284584800378E-7",
+      "first_source_raw_minus_published": [
+        "-3.83709259362634837410834216911510534847074518719291687011720E-27",
+        "-3.83709259362634837410834216911510534847073388719291687011718E-27"
+      ],
+      "new_age_derivative_margin": [
+        "0.0000909250168812212845699418666651622065314033409291383321800439",
+        "0.0000909250168812212845699418666651622065314033409291383321800520"
+      ],
+      "old_birth_age_derivative_margin": [
+        "0.00411528620282826621894151288653991156976160959754411917202231",
+        "0.00411528620282826621894151288653991156976160959754411917202255"
+      ],
+      "inherited_whole_Darcy_margin": [
+        "0.00375180400243039544885355115907103917939176891062040337441290",
+        "0.00375180400243039544885355115907103917939176891062040337441332"
+      ],
+      "old_first_deep_Darcy_margin": [
+        "0.00375180400243039544885355115907103917939176891062040337441290",
+        "0.00375180400243039544885355115907103917939176891062040337441332"
+      ],
+      "initial_time_fraction_band": 0.02,
+      "initial_outer_log_ratio_derivative_margin": [
+        "16.1465846191657260258747743225903449320585431581228878427081",
+        "16.1465846191657260258747743225903449320585431581228878427099"
+      ],
+      "later_whole_old_Darcy_margin": [
+        "0.00154420294383123726732298307316149118617826645749181529915380",
+        "0.00154420294383123726732298307316149118617826645749181529915561"
+      ],
+      "work": 180,
+      "physical_counter": "Existing activation and closed reference stay unchanged. Completed first-frame finite8material sources have retained end-age nodes. Recenter current evaluation at the published active counter, adding exact sqrt(age+elapsed)-sqrt(age) increments and the current nonlinear partial8node source. This is derived source evaluation, not reactivation or a physical clock reset. Expose original real-sum vs published rounding separately.",
+      "new_partial": "Tnew(f)=gamma*q*sqrt(tau)/F*f^1.5*sum(w*v^2*Smax*((d0+(d1-d0)*f*(1-v^2))/range)^alpha). Every new Tbirth is the actual common history at its birth; neither linear interpolation nor zero reference is allowed.",
+      "clock_guard": "For decreasing birth deficit, source derivative B(r) decreases on0<=r<=1 for0<alpha<1. The recorded finite8B(1)>0 proves positive time production even at endpoint d1=0. For increasing deficit all terms are positive. Source increments differentiated in d1 contain f^2.5*d_birth^(alpha-1), increasing in f for either sign of d1-d0. Together with qprime>0, all Phi gaps increase in endpoint deficit.",
+      "root_guard": "J>=0 and B>=g*bh bound every admissible endpoint by dU=d0-tau*g*bh/F. On0..dL, max<=Phi+Darcy plus the concave retention mean and whole potential integrals give the strict negative upper residual. At dU, residual=tau*g*mean(H)+J>0. On dL..dUonly E can give a negative derivative; retain F and subtract the integrated upper loss. Thus exactly one selected continuum unsaturated root, without a pressure or root scan.",
+      "contact_guard": "Inherited pre-activation wall is wholly Darcy. The completed first active birth frame and every current new source have strictly decreasing scaled Phi-Darcy differences in square-root age. Old deepest material is Darcy, leaving at most one young old cutoff. Old-top/new-oldest contact ratio strictly decreases in the initial2percenttime band, starts infinite, and is negative beyond that band; hence exactly one outer time cut and no late old-excess tail.",
+      "limitations": [
+        "Frozen-real analytical selected two-frame root/contact/clock contract only. No integrated continuation flux/root, accepted water followup or active cold continuation yet.",
+        "The derivative envelopes bound actual nonlinear source increments; they do not prescribe affine physical history.",
+        "Own initial active checkpoint under explicit process-control forcing, not the original field/day66 context."
+      ],
+      "production_changed": false,
+      "original_periods_launched": 0,
+      "original_day66_root": "UNKNOWN",
+      "whole_scientific_route": "C",
+      "full_macro_goal_achieved": false
+    },
+    {
+      "status": "COMPLETE_SELECTED_ACTIVE_CONTINUATION_ROOT_AND_CONTACT_CONTRACT_DERIVED",
+      "horizon": 0.000244140625,
+      "source_native_sha256": "40f8ead926f293ff09e63d26014ca858037089fff268d57622f66987c7d32cce",
+      "source_sha256": "568184ef2808c4f722b9e6e7c6cf3bc9d950b8912a386e48665704f8495ec485",
+      "full_water_deficit_upper": "2.32488480058284061986380955681211600407289416738431830240679E-7",
+      "excluded_early_domain": [
+        "0",
+        "5.19967071344051845471767592243850231170654296875000000000002E-8"
+      ],
+      "early_domain_residual_upper": "-7.21142948201079017921471950613900751524766785052331046308116E-8",
+      "remaining_root_domain": [
+        "5.19967071344051845471767592243850231170654296874999999999998E-8",
+        "2.32488480058284061986380955681211600407289416738431830240679E-7"
+      ],
+      "remaining_residual_derivative_lower": "0.949995612618444298196814845614721394741954741666642229693175",
+      "finite8_source_time_margin": [
+        "0.388397118362058197104559654544276550073082589407799088511664",
+        "0.388397118362058197104559654544276550073082589407799088511718"
+      ],
+      "clock_derivative_lower": "4.34167445228412428908228819078493940246456331528509845451168E-8",
+      "clock_derivative_upper": "3.16365883828466193923332408408101065227956497617321488602895E-7",
+      "first_source_raw_minus_published": [
+        "-3.83709259362634837410834216911510534847074518719291687011720E-27",
+        "-3.83709259362634837410834216911510534847073388719291687011718E-27"
+      ],
+      "new_age_derivative_margin": [
+        "0.0000643000652115393672422634677438409912690589859547271943103666",
+        "0.0000643000652115393672422634677438409912690589859547271943103732"
+      ],
+      "old_birth_age_derivative_margin": [
+        "0.00411532376419756084804821326802088366797362136877868786823506",
+        "0.00411532376419756084804821326802088366797362136877868786823531"
+      ],
+      "inherited_whole_Darcy_margin": [
+        "0.00385837066931422472892378685982501060408705247128350701670542",
+        "0.00385837066931422472892378685982501060408705247128350701670583"
+      ],
+      "old_first_deep_Darcy_margin": [
+        "0.00385837066931422472892378685982501060408705247128350701670542",
+        "0.00385837066931422472892378685982501060408705247128350701670583"
+      ],
+      "initial_time_fraction_band": 0.02,
+      "initial_outer_log_ratio_derivative_margin": [
+        "20.5741897070074833643433946438986074660531608322485721955729",
+        "20.5741897070074833643433946438986074660531608322485721955744"
+      ],
+      "later_whole_old_Darcy_margin": [
+        "0.00154470013485459486829519631796209878956276338775016960820647",
+        "0.00154470013485459486829519631796209878956276338775016960820830"
+      ],
+      "work": 180,
+      "physical_counter": "Existing activation and closed reference stay unchanged. Completed first-frame finite8material sources have retained end-age nodes. Recenter current evaluation at the published active counter, adding exact sqrt(age+elapsed)-sqrt(age) increments and the current nonlinear partial8node source. This is derived source evaluation, not reactivation or a physical clock reset. Expose original real-sum vs published rounding separately.",
+      "new_partial": "Tnew(f)=gamma*q*sqrt(tau)/F*f^1.5*sum(w*v^2*Smax*((d0+(d1-d0)*f*(1-v^2))/range)^alpha). Every new Tbirth is the actual common history at its birth; neither linear interpolation nor zero reference is allowed.",
+      "clock_guard": "For decreasing birth deficit, source derivative B(r) decreases on0<=r<=1 for0<alpha<1. The recorded finite8B(1)>0 proves positive time production even at endpoint d1=0. For increasing deficit all terms are positive. Source increments differentiated in d1 contain f^2.5*d_birth^(alpha-1), increasing in f for either sign of d1-d0. Together with qprime>0, all Phi gaps increase in endpoint deficit.",
+      "root_guard": "J>=0 and B>=g*bh bound every admissible endpoint by dU=d0-tau*g*bh/F. On0..dL, max<=Phi+Darcy plus the concave retention mean and whole potential integrals give the strict negative upper residual. At dU, residual=tau*g*mean(H)+J>0. On dL..dUonly E can give a negative derivative; retain F and subtract the integrated upper loss. Thus exactly one selected continuum unsaturated root, without a pressure or root scan.",
+      "contact_guard": "Inherited pre-activation wall is wholly Darcy. The completed first active birth frame and every current new source have strictly decreasing scaled Phi-Darcy differences in square-root age. Old deepest material is Darcy, leaving at most one young old cutoff. Old-top/new-oldest contact ratio strictly decreases in the initial2percenttime band, starts infinite, and is negative beyond that band; hence exactly one outer time cut and no late old-excess tail.",
+      "limitations": [
+        "Frozen-real analytical selected two-frame root/contact/clock contract only. No integrated continuation flux/root, accepted water followup or active cold continuation yet.",
+        "The derivative envelopes bound actual nonlinear source increments; they do not prescribe affine physical history.",
+        "Own initial active checkpoint under explicit process-control forcing, not the original field/day66 context."
+      ],
+      "production_changed": false,
+      "original_periods_launched": 0,
+      "original_day66_root": "UNKNOWN",
+      "whole_scientific_route": "C",
+      "full_macro_goal_achieved": false
+    }
+  ],
+  "route_cap_seconds": 20,
+  "work_cap": 20000,
+  "max_route_seconds": 0.34348030015826225,
+  "root_scope": "Every physical growing unsaturated endpoint is bounded by water inventory. Whole potential integrals exclude the entire initial deficit domain; the remaining complete domain has strictly positive full max-law residual derivative. Opposite sign at the water upper bound gives one selected continuum continuation root. This is not a sampled root or a whole-field result.",
+  "contact_scope": "Inherited activated wall is wholly Darcy. Completed active material and current new material have strict scaled age derivatives. The old-top/new-oldest contact has one outer time cut in the initial2percentband, with the whole old wall Darcy thereafter. Full spatial/time support is covered by the recorded bounds, not a node-only scan.",
+  "clock_scope": "Finite8node positive-time production follows from an explicit weighted minimum even at zero endpoint deficit. Nonlinear source increments are monotone in endpoint deficit; lower/upper derivatives bound the actual common history for flux assessment only. Physical wet age, original activation time, published active counter, complete source recipes and closed reference stay distinct. Recentered evaluation is not reactivation.",
+  "implementation_gate": "Compute the integrated complete max-law flux with these whole-support guards and nonlinear reference derivative envelopes inside one20kproposal counter. If the flux interval is too wide, derive tighter clock bounds or evaluate the original clock within the same budget; never prescribe an affine physical reference or borrow an independent assessment budget. Independently qualify separate exchange/water and actual active source reconstruction before native continuation.",
+  "accepted_active_water_followup": false,
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "limitations": [
+    "Frozen-real analytical selected two-frame root/contact/clock contract only. No integrated continuation flux/root, accepted water followup or active cold continuation yet.",
+    "The derivative envelopes bound actual nonlinear source increments; they do not prescribe affine physical history.",
+    "Own initial active checkpoint under explicit process-control forcing, not the original field/day66 context."
+  ],
+  "next": "Implement integrated active continuation from the exact first active native with one original activation and nonlinear source history. Qualify full flux/inventory/root intervals and actual source counter, then active native followup, real rejection/rollback/direct smaller retry and cold continuation. Preserve full migration scope."
+}
