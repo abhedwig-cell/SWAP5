@@ -62,8 +62,8 @@ def inventory(store,stem,paths,expected_count):
     return contents
 
 
-def audit(provider):
-    win=windows();water=water_windows(provider);results=[];water_results=[]
+def audit(provider=None):
+    win=windows();results=[];water_results=[]
     test_paths=capsule_paths('tests/nomacro_drainage/controller_source_capsule.py')
     app_paths=capsule_paths('tests/nomacro_drainage/original_tillage_coupled36_source_capsule.py',True)
     with ExitStack() as stack:
@@ -71,6 +71,9 @@ def audit(provider):
         sdk=Archive(proof,STEM,stack)
         win_state=Archive(proof,'TILLAGE_COUPLED36_STATE_WINDOWS_RAW_V1',stack)
         win_water=Archive(proof,'TILLAGE_COUPLED36_COMPONENT_DISCOVERY_WINDOWS_RAW_V1',stack)
+        # This is the actual preserved PREPARED byte record, not a rewritten
+        # provider/BUILD or an execution of an old owner on the current HEAD.
+        water=water_windows(provider if provider is not None else win_state.view('original-provider'))
         for opt in ['O0','O2']:
             store=Archive(proof,'ORIGINAL_TILLAGE_COUPLED36_UBUNTU_'+opt+'_ORIGINAL_V1',stack)
             assert store.record['sha256']==EXPECTED[opt] and store.record['official_artifact']['digest']=='sha256:'+EXPECTED[opt]
@@ -156,7 +159,7 @@ def audit(provider):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--provider',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();started=time.monotonic();q=audit(a.provider)
+    p=argparse.ArgumentParser();p.add_argument('--provider',type=Path);p.add_argument('--output',type=Path,required=True);a=p.parse_args();started=time.monotonic();q=audit(a.provider)
     q['read_only_audit_seconds']=time.monotonic()-started
     q['actual_verifier_source_sha256']=SHA(Path(__file__).read_bytes())
     with a.output.open('x',encoding='utf8') as f:json.dump(q,f,indent=2);f.write('\n')
