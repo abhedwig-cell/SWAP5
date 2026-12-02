@@ -158,6 +158,8 @@ def build(reference, output, trace_richards=False, checkpoint_day=None, budget_r
         if not strict_water or not budget_retry:raise ValueError('Committed receipt precision requires unchanged strict-water receipt')
         from ria12_aquifer_stock_precision_v2 import require_project
         require_project(project)
+    from ria12_detailed_weather import require_project as require_ria_weather
+    require_ria_weather(project)
     management_state = project.solute or bool(project.input_directory)
     if donor_opt not in ('O0','O2') or (donor_opt!='O2' and project.macro):
         raise ValueError('Generated-donor optimization requires explicit no-macro qualification')
@@ -981,6 +983,8 @@ end module plant_interface""")
     patched=active_ria_mean_limits_build(output,donor_build,project,patched)
     from root_mass_reference import apply_build as root_mass_reference_build
     patched=root_mass_reference_build(output,project,patched)
+    from ria12_detailed_weather import apply_build as ria_weather_build
+    patched=ria_weather_build(output,project,patched)
     if source_only:
         # Actual production emitters, stopped before the first compiler call.
         # This is evidence eligibility, never a compiled/model PASS or BUILD.
@@ -1039,6 +1043,7 @@ end module plant_interface""")
                     *([str(output/'hybrid_aquifer_trial_bracket.o')] if 'hybrid_aquifer_trial_bracket' in patched else []),
                     *([str(output/(name+'.o')) for name in ('hybrid_aquifer_stock_precision_reference','hybrid_aquifer_precise_stock_day','hybrid_aquifer_committed_water_reference')] if project.water_polish_policy==RIA12_AQUIFER_STOCK_PRECISION_V2 else []),
                     *([str(output/'hybrid_weather_root_state.o')] if 'hybrid_weather_root_state' in patched else []),
+                    *([str(output/'hybrid_ria12_weather_root.o')] if 'hybrid_ria12_weather_root' in patched else []),
                     *([str(output/'hybrid_extended_drainage_state.o')] if 'hybrid_extended_drainage_state' in patched else []),
                     *([str(output/'hybrid_extended_drain_terminal.o')] if 'hybrid_extended_drain_terminal' in patched else []),
                     str(ttutil_library)], cwd=output, check=True)
@@ -1107,6 +1112,9 @@ end module plant_interface""")
     from weather_root_state import metadata as weather_root_metadata
     weather_root=weather_root_metadata(project)
     if weather_root is not None:build_identity['weather_root_state']=weather_root
+    from ria12_detailed_weather import metadata as ria_weather_metadata
+    ria_weather=ria_weather_metadata(project)
+    if ria_weather is not None:build_identity['ria12_detailed_weather']=ria_weather
     from implicit_conductivity import metadata as implicit_metadata
     implicit_policy=implicit_metadata(project)
     if implicit_policy is not None:build_identity['implicit_conductivity']=implicit_policy
@@ -1538,7 +1546,8 @@ class DailyHost:
                 raise ValueError("Column start day must match its origin")
             directory = output / name
             prepare_column(case, directory, start, checkpoint_enabled, runtime, project)
-            from weather_root_state import enabled as weather_root_enabled,validate_candidate as validate_weather_root
+            from ria12_detailed_weather import owner as weather_owner_for
+            weather_owner=weather_owner_for(project);weather_root_enabled=weather_owner.enabled;validate_weather_root=weather_owner.validate_candidate
             if start.origin is not None and weather_root_enabled(project):
                 if start.receipt is None:raise ValueError('Hourly root stress restore requires accepted receipt')
                 validate_weather_root((directory/'macro-origin.bin').read_bytes(),start.receipt,project)
@@ -1673,7 +1682,8 @@ class DailyHost:
                                                    *stocks[6:], *(-q for q in stocks[:6])]),
             "kernel_residual_cm": float(result[disposition][3]),
         }
-        from weather_root_state import enabled as weather_root_enabled
+        from ria12_detailed_weather import owner as weather_owner_for
+        weather_owner=weather_owner_for(self.project);weather_root_enabled=weather_owner.enabled
         if weather_root_enabled(self.project):
             memory=list(map(float,response.get('HYBRID_WEATHER_ROOT_MEMORY',[])))
             if (len(memory)!=3 or not all(map(math.isfinite,memory))
@@ -1681,7 +1691,7 @@ class DailyHost:
                 raise ValueError('Invalid original hourly root stress witness')
             budget['weather_root_memory']=memory[1:]
             if committed and checkpoint:
-                from weather_root_state import validate_candidate as validate_weather_root
+                validate_weather_root=weather_owner.validate_candidate
                 validate_weather_root((current.directory/'macro.bin').read_bytes(),budget,self.project)
         from extended_drainage import enabled as extended_enabled,state_witness as extended_witness,validate_candidate as validate_extended
         if extended_enabled(self.project):

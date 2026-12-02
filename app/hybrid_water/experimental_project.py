@@ -438,6 +438,8 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
     if age_irrigation_source or age_direct_soil_source:
         from age_direct_soil_source import selection
         selection(project)
+    from ria12_detailed_weather import require_project as require_ria_weather
+    require_ria_weather(project)
     return project
 
 

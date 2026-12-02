@@ -151,6 +151,11 @@ def validate_bundle(bundle, reference, project):
     from weather_root_state import metadata as weather_root_metadata
     if identity.get('weather_root_state')!=weather_root_metadata(project):
         raise ValueError('Hourly root stress native policy differs from build')
+    from ria12_detailed_weather import metadata as ria_weather_metadata,MODULE as RIA_WEATHER_MODULE,source as ria_weather_source
+    if identity.get('ria12_detailed_weather')!=ria_weather_metadata(project):
+        raise ValueError('Detailed-weather RIA root policy differs from build')
+    if ria_weather_metadata(project) is not None and (bundle/(RIA_WEATHER_MODULE+'.f90')).read_text(encoding='cp1252')!=ria_weather_source(project):
+        raise ValueError('Detailed-weather RIA actual root state source differs')
     from direct_day_kernel import validate as validate_direct
     validate_direct(bundle,identity.get('direct_day_kernel'),project)
     from implicit_conductivity import metadata as implicit_metadata
@@ -814,7 +819,8 @@ class CoupledDailyColumn:
             from extended_drainage import enabled as extended_enabled,validate_candidate as validate_extended
             if extended_enabled(self.project):
                 with zipfile.ZipFile(candidate) as z:validate_extended(z.read('macro.bin'),raw,self.project)
-            from weather_root_state import enabled as weather_root_enabled,validate_candidate as validate_weather_root
+            from ria12_detailed_weather import owner as weather_owner_for
+            weather_owner=weather_owner_for(self.project);weather_root_enabled=weather_owner.enabled;validate_weather_root=weather_owner.validate_candidate
             if weather_root_enabled(self.project):
                 with zipfile.ZipFile(candidate) as z:validate_weather_root(z.read('macro.bin'),raw,self.project)
             if checked != raw:
@@ -854,7 +860,8 @@ class CoupledDailyColumn:
         from extended_drainage import enabled as extended_enabled,validate_candidate as validate_extended
         if extended_enabled(self.project):validate_extended((ready/'macro.bin').read_bytes(),raw,self.project)
 
-        from weather_root_state import enabled as weather_root_enabled,validate_candidate as validate_weather_root
+        from ria12_detailed_weather import owner as weather_owner_for
+        weather_owner=weather_owner_for(self.project);weather_root_enabled=weather_owner.enabled;validate_weather_root=weather_owner.validate_candidate
         if weather_root_enabled(self.project):validate_weather_root((ready/'macro.bin').read_bytes(),raw,self.project)
         with zipfile.ZipFile(candidate) as z:
             for name in h.CHECKPOINT_FILES:
