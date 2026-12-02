@@ -1,0 +1,185 @@
+{
+  "status": "ORIGINAL_BOUNDED_FAILED_DAY_TERMS_DIAGNOSTIC_BYTES_PRESERVED_NOT_MODEL_PASS",
+  "archive": "AQUIFER_PRECISION39_FORMATION_OBSERVATION_UBUNTU_O0_ORIGINAL_V1.zip",
+  "bytes": 197936,
+  "sha256": "735f5a93948a561e00460f1fd6525bb1cb92548909c45ba487fe416a35aba2da",
+  "parts": [
+    {
+      "file": "AQUIFER_PRECISION39_FORMATION_OBSERVATION_UBUNTU_O0_ORIGINAL_V1.zip",
+      "bytes": 197936,
+      "sha256": "735f5a93948a561e00460f1fd6525bb1cb92548909c45ba487fe416a35aba2da"
+    }
+  ],
+  "members": {
+    "actual-original-controller.txt": {
+      "bytes": 41,
+      "sha256": "4dbcab0d3bb6c1c32e24b6d6384ece2885a221a06987ef5a4fbaddbb54db641f"
+    },
+    "actual-toolchain.json": {
+      "bytes": 540,
+      "sha256": "4780749733243a82f12d6e18dd13e623025267144900983c26488bff7a93f0b9"
+    },
+    "actual-observer-source.txt": {
+      "bytes": 41,
+      "sha256": "e6e2dd1b2bb4fb32dbb0a3a9748c8f3834294d05a19a63be97e03d99339253fd"
+    },
+    "actual-workflow.yml": {
+      "bytes": 3121,
+      "sha256": "a8943b41c8afe4f0973c4bf23584a52e346bb466a3fb4314dbad29bbf7555bbd"
+    },
+    "expected-original-PREPARED.json": {
+      "bytes": 40576,
+      "sha256": "0b1fa95b0a69410a7f8f0d5f57529008cbcaa7ffa438b51885d39c223d8d7912"
+    },
+    "observations/RESULT.json": {
+      "bytes": 1256,
+      "sha256": "e3cbc84166f9e23664879d2d0e71ed88eab494b7fc83c8b6b913437e3b47f606"
+    },
+    "observations/actual-gdb-version.txt": {
+      "bytes": 285,
+      "sha256": "9b5495d8757987c35c55cd0298b09d32ca596b86680fb4e538f72f038a69c34d"
+    },
+    "observations/observation.gdb": {
+      "bytes": 232,
+      "sha256": "769d0fc2ff028b1b7922206d4670232b2cd03edd4bdee1e8c060d3c3ba81a238"
+    },
+    "observations/origin1053/macro.bin": {
+      "bytes": 1467536,
+      "sha256": "c7bb25d570259959cf07b23d43801aace73dfe5ffbb932f9bcee58f7e79d63c6"
+    },
+    "observations/origin1053/result.end": {
+      "bytes": 3392,
+      "sha256": "f0d2632be395ff45f136b94e6eae275cf309a63381d3698fa137a9c12fdefefd"
+    },
+    "observations/original-cold-gdb-terms-observation/actual-persisted-v3-exported28terms.jsonl": {
+      "bytes": 713332,
+      "sha256": "a7cb47b9d2b649d3c1a2b3702c2be8922f6d63aaaf709595e1a1843f9b831115"
+    },
+    "observations/original-cold-gdb-terms-observation/daily.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/original-cold-gdb-terms-observation/kernel.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/original-cold-gdb-terms-observation/kernel.stdout": {
+      "bytes": 88,
+      "sha256": "e59d45a73ab2fee6ca2751b8acde2464d24d699479b12502909b62b47cd099be"
+    },
+    "observations/original-cold-gdb-terms-observation/original/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "observations/original-cold-gdb-terms-observation/original/283rd$00002.tmp": {
+      "bytes": 244992,
+      "sha256": "4bd4c4973a32fe6cd880ab8b5d4d9884edc6adfd9fc06662a21de9ea9782d13f"
+    },
+    "observations/original-cold-gdb-terms-observation/original/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "observations/original-cold-gdb-terms-observation/original/donor.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/original-cold-gdb-terms-observation/original/donor.stdout": {
+      "bytes": 3222,
+      "sha256": "65a1053de381e5d19ee509cc4ee079438e8f98d24969650ec91c86e9ad695c62"
+    },
+    "observations/original-cold-gdb-terms-observation/original/fixed-irrigation.irg": {
+      "bytes": 66,
+      "sha256": "121e9ee59d9adcd3fc7f746a3e4a2793a8a331ef27c960b60bfb79902fe20c26"
+    },
+    "observations/original-cold-gdb-terms-observation/original/grass.crp": {
+      "bytes": 31383,
+      "sha256": "4423dae21f1ebef492bbb427a45b0384b541035c6445ed1b9727b43ce2f2a2ee"
+    },
+    "observations/original-cold-gdb-terms-observation/original/macro-origin.bin": {
+      "bytes": 1467536,
+      "sha256": "c7bb25d570259959cf07b23d43801aace73dfe5ffbb932f9bcee58f7e79d63c6"
+    },
+    "observations/original-cold-gdb-terms-observation/original/grassrd$00004.tmp": {
+      "bytes": 15312,
+      "sha256": "65d255a8a855d1dcd1de44b90a8e97ded12362938cc6632d53e99b5ccd2545fd"
+    },
+    "observations/original-cold-gdb-terms-observation/original/maize.crp": {
+      "bytes": 24683,
+      "sha256": "4827e4d73b71832bedf7774717d51c8fc221bb52442751e43b867a51d3f009b7"
+    },
+    "observations/original-cold-gdb-terms-observation/original/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "observations/original-cold-gdb-terms-observation/original/potato.crp": {
+      "bytes": 31448,
+      "sha256": "7d4d581482ac22519d1f3d72acf388e84960a5457cf65cb4ca07a8a3fa2eea24"
+    },
+    "observations/original-cold-gdb-terms-observation/original/result.bal": {
+      "bytes": 189,
+      "sha256": "f6d73e2dfaf0339f994b9d3644f75db2aebf8f46024c5f174982935a89d032a6"
+    },
+    "observations/original-cold-gdb-terms-observation/original/restart.end": {
+      "bytes": 3392,
+      "sha256": "f0d2632be395ff45f136b94e6eae275cf309a63381d3698fa137a9c12fdefefd"
+    },
+    "observations/original-cold-gdb-terms-observation/original/result.blc": {
+      "bytes": 185,
+      "sha256": "86cd44e929c99bfa40a71dadd79c6c4cc2354deda1a9d78283f610a502723201"
+    },
+    "observations/original-cold-gdb-terms-observation/original/result_output.csv": {
+      "bytes": 1491,
+      "sha256": "0eeba8d3286078230a41fbb4b56414b32fe13b93e08e0af71ad779aa7402f0f7"
+    },
+    "observations/original-cold-gdb-terms-observation/original/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "observations/original-cold-gdb-terms-observation/original/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "observations/original-cold-gdb-terms-observation/original/swap.err": {
+      "bytes": 1368,
+      "sha256": "88dc55740c22a922feaffd8f944e1d0a71f581e871515a491bc40e9f720ad0d2"
+    },
+    "observations/original-cold-gdb-terms-observation/original/swap.log": {
+      "bytes": 951,
+      "sha256": "53ed73f173221213e771ea9338b1e0d469efa9d9e7e6bb7b34040fa614c7ae31"
+    },
+    "observations/original-cold-gdb-terms-observation/original/swap.swp": {
+      "bytes": 36423,
+      "sha256": "3e81c1c5e55f0f4576f3a8de7051167251d23b3464e8f20a1a4c939d1a97b3ea"
+    },
+    "observations/original-cold-gdb-terms-observation/original/swap.wrn": {
+      "bytes": 251,
+      "sha256": "3e51b999d0ba1507ae8929ca891f6f58e2a9fbde435367c352c2a6c12c52becc"
+    },
+    "observations/original-cold-gdb-terms-observation/original/swaprd$00001.tmp": {
+      "bytes": 21384,
+      "sha256": "05a4baf21610631ca6367439dbbf639c4d460eaf4ea8f2ab3f0f6133c7c78526"
+    },
+    "observations/original-cold-gdb-terms-observation/original/swaprd$00003.tmp": {
+      "bytes": 5940,
+      "sha256": "d4b9efe2a723608be369a857dd1681e2e2d86a2ae9c27a1fda2b5cb567391cca"
+    },
+    "observer/aquifer_precision39_diagnostic.py": {
+      "bytes": 7432,
+      "sha256": "078ea22de2411b3a5d726d7b22fa97f4146c089abf5217dce71338cffb1cf07f"
+    },
+    "observer/aquifer_precision39_terms_gdb_observer.py": {
+      "bytes": 3108,
+      "sha256": "b18bf70bbfd62879bb9ccff48fdca45fd296e4d9955d6cb360ded74965e724a8"
+    },
+    "original-reuse/RESULT.json": {
+      "bytes": 162194,
+      "sha256": "da3183828abdb55f6eec052ceed20da716778ea3dfd7781de0499f012b2d1837"
+    }
+  },
+  "actual_source": "6f6f03c08ffb8d306bdbe21b92444da54aac4a51",
+  "original_run": 46805227780,
+  "original_artifact": 15568443201,
+  "original_bytes_normalized": false,
+  "selected_failed_day_attempts": 1,
+  "qualified_prefix_days_repeated": 0
+}
