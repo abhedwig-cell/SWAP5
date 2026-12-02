@@ -55,6 +55,13 @@ def describe(directory,selectors=None,original_output=True):
     redist=int(one(text,'iRedist',r'[+-]?\d+')) if re.search(r'(?mi)^\s*iRedist\s*=',text) else 2
     if model not in (1,2,3) or redist not in (1,2):raise ValueError('Unqualified tillage model/redistribution')
     events=table(text,'DATE_TILLAGE');dates=[date.fromisoformat(v['DATE_TILLAGE'].strip("'\"")) for v in events]
+    types=table(text,'ITYPE_TILLAGE')
+    grid=table(text,'ISUBLAY');first_bottom=0.0
+    for row in grid:
+        if int(row['ISOILLAY'])!=1:break
+        first_bottom+=float(row['HSUBLAY'])
+    if len(types)!=1 or int(types[0]['ITYPE_TILLAGE'])!=1 or any(int(v['TYPE_TILLAGE'])!=1 or float(v['Z_TILLAGE'])!=first_bottom for v in events):
+        raise ValueError('Active tillage host qualification currently requires one type on the complete first soil horizon')
     start=date.fromisoformat(one(text,'TSTART',r'\d{4}-\d{2}-\d{2}'))
     if dates[0]<start or any(a>=b for a,b in zip(dates,dates[1:])):
         raise ValueError('Tillage requires ordered distinct events without unprovided pre-start process history')
@@ -129,6 +136,32 @@ def validate_candidate(raw,receipt,project):
     if value['clock']!=project.start_clock+receipt.get('day',-1) or value!=receipt.get('active_tillage_state'):
         raise ValueError('Active tillage native state differs from accepted receipt')
 
+def immutable_reader_checks():
+    lines=[]
+    scalars=['Ntill','Ntypes','i_n_model','iRedist','MaxNumSoilHo','MaxNumSoilCP','Max_Z_tillage']
+    arrays=['Type_Tillage','iType_Tillage','iTT1','iTT2','Z_tillage','I_tillage','TAB_Rho_tillage','TAB_Rho_cons','TAB_K_R_cons']
+    for phase,field in [(1,'before_event'),(2,'after_event')]:
+        left='state%'+field+'%';right='configured%before_event%'
+        lines.append('if(state%phase=='+str(phase)+')then')
+        for name in scalars:lines.append(" if("+left+name+"/="+right+name+")error stop 'Changed immutable tillage reader scalar'")
+        for name in arrays:
+            lines.append(" if(size("+left+name+")/=size("+right+name+"))error stop 'Changed immutable tillage reader shape'")
+            lines.append(" if(any("+left+name+"/="+right+name+"))error stop 'Changed immutable tillage reader table'")
+        lines.append(" if(any("+left+"Date_tillage(1:"+left+"Ntill)/="+right+"Date_tillage(1:"+right+"Ntill)))error stop 'Changed immutable tillage event dates'")
+        lines.append(' if('+right+'i_n_model==3)then')
+        for name in ['TAB_Rho_match','TAB_N_match']:
+            lines.append("  if(size("+left+name+")/=size("+right+name+"))error stop 'Changed immutable matching table shape'")
+            lines.append("  if(any("+left+name+"/="+right+name+"))error stop 'Changed immutable matching table'")
+        lines.append(' end if')
+        if phase==2:
+            for name,table_name in [('Rho_tillage','TAB_Rho_tillage'),('Rho_cons','TAB_Rho_cons'),('K_R_cons','TAB_K_R_cons')]:
+                lines.append(" if(any("+left+name+"/="+right+table_name+"))error stop 'Changed tillage working input parameters'")
+            lines.append(' if('+right+'i_n_model==3)then')
+            for name,table_name in [('Rho_match','TAB_Rho_match'),('N_match','TAB_N_match')]:lines.append("  if(any("+left+name+"/="+right+table_name+"))error stop 'Changed tillage working matching parameters'")
+            lines.append(' end if')
+        lines.append('end if')
+    return '\n'.join(lines)
+
 def source(project):
     digest=binding(project)
     return f'''module {MODULE}
@@ -163,7 +196,7 @@ use variables,only:t1900
 use MOD_meteo,only:nraidt
 integer,intent(in)::unit
 logical,intent(in)::restoring
-type(hybrid_tillage_coupled_state)::state
+type(hybrid_tillage_coupled_state)::state,configured
 integer::u,v,ios
 integer(int64)::length,total,crc,observed
 integer(int8),allocatable::blob(:),covered(:)
@@ -199,6 +232,9 @@ if(restoring)then
  open(newunit=u,status='scratch',access='stream',form='unformatted')
  write(u)blob;rewind(u);call hybrid_tillage_read_coupled(u,binding,state,ok);close(u)
  if(.not.ok)error stop 'Active tillage native state refused'
+ call hybrid_tillage_capture_coupled(binding,configured,ok)
+ if(.not.ok.or.configured%phase/=1)error stop 'Missing original immutable tillage reader context'
+{immutable_reader_checks()}
  pending_state=state;pending_clock=clock;pending_rain=rain;pending=.true.
 else
  write(unit)covered,crc,total

@@ -98,3 +98,11 @@ validated state and original WatStor before the first receipt corrects this
 ordering defect. The failed reader and its original trajectory remain distinct.
 A fresh program/native qualification is required; no old BUILD or checkpoint
 binding is rewritten to the changed reader.
+
+The first qualified host grid uses one management type on the complete first
+soil horizon. Other depth/type histories remain a named unqualified composition;
+the original working-parameter initialization beyond the first affected horizon
+needs separate resolution. The wrapper compares immutable selectors, table
+shapes/values, actual event dates and derived working input parameters against
+the genuine fresh original reader before applying restored state. A self-
+consistent checksum is not treated as proof of immutable input identity.
