@@ -162,7 +162,7 @@ def apply_build(output,donor_build,project,patched):
     path=output/'headcalc.f90';text=path.read_text(encoding='cp1252')
     anchor='   implicit none';assert anchor in text
     text=text.replace(anchor,'   use '+MODULE+',only:finite_newton_trial,merit_bracket_next\n   use MOD_grid,only:layer\n   use MOD_MvG,only:iHWCKmodel\n'+anchor,1)
-    anchor='!  local\n';assert text.count(anchor)==1
+    anchor='   real(8)                          :: factmax, factmax1, sump, sum1, sumold, deviat, q1\n';assert text.count(anchor)==1
     text=text.replace(anchor,anchor+'   real(8)::gardner_lower,gardner_upper,gardner_mass_origin\n   integer::gardner_halvings\n   logical::gardner_trial_valid\n')
     anchor='      factor = 1.0d0';assert text.count(anchor)==1
     text=text.replace(anchor,anchor+'\n      gardner_lower=0d0;gardner_upper=1d0\n      gardner_mass_origin=sum(F(1:NN))')
