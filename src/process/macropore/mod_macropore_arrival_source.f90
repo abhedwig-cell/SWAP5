@@ -1,12 +1,15 @@
-! One-sided theta_s source preparation for the first static-prefix arrival.
+! One-sided theta_s source preparation for static and explicitly grown prefixes.
 ! This module does not publish an event, close history, or replace HeadCalc.
 module mod_macropore_arrival_source
-  use,intrinsic::iso_fortran_env,only:real64
+  use,intrinsic::iso_fortran_env,only:real64,int64
   use,intrinsic::iso_c_binding,only:c_double
   use,intrinsic::ieee_arithmetic,only:ieee_is_finite
   use mod_macropore_continuation_state,only:macropore_continuation_state_t
   use mod_macropore_history_reference,only:macropore_history_reference_config_t, &
     macropore_history_reference_result_t,evaluate_history_reference
+  use mod_macropore_history_prefix_cache,only:build_history_prefix_age_cache
+  use mod_macropore_material_age_cache,only:material_age_cache_t,material_age_cache_build_t, &
+    material_age_cache_value_t,evaluate_material_age_cache,evaluate_material_age_cache_mean
   implicit none
   private
   type,public::arrival_source_result_t
@@ -16,8 +19,20 @@ module mod_macropore_arrival_source
     real(real64)::reference=0,rate=0,darcy=0,old_excess=0,young_excess=0,cut=0
     real(real64)::p1_end=0,p2_eta=0,p2_end=0,mean_lower=0,negative_curvature=0,cut_margin=0
     real(real64)::mean_at_fraction=0
+    real(real64)::past_excess=0,rate_error=0,past_crossing_margin=huge(1d0),mean_error=0
+  end type
+  type,public::grown_arrival_context_t
+    private
+    logical::valid=.false.
+    integer::owner_node=0
+    real(real64)::end_day=0
+    type(macropore_continuation_state_t)::origin
+    type(macropore_history_reference_config_t)::config
+    type(material_age_cache_t)::prefix
   end type
   public::evaluate_arrival_front_source
+  public::evaluate_grown_arrival_front_source
+  public::prepare_grown_arrival_context
   interface
     function c_log1p(x) bind(C,name='log1p') result(y)
       import::c_double
@@ -31,6 +46,446 @@ module mod_macropore_arrival_source
     end function
   end interface
 contains
+  subroutine prepare_grown_arrival_context(accepted,config,node,end_day,context,report,work_limit)
+    type(macropore_continuation_state_t),intent(in)::accepted
+    type(macropore_history_reference_config_t),intent(in)::config
+    integer,intent(in)::node
+    real(real64),intent(in)::end_day
+    type(grown_arrival_context_t),intent(out)::context
+    type(material_age_cache_build_t),intent(out)::report
+    integer,intent(in),optional::work_limit
+    type(grown_arrival_context_t)::local
+    report=material_age_cache_build_t()
+    call build_history_prefix_age_cache(accepted,config,node,end_day,.5d0,2d-15,local%prefix,report,work_limit, &
+      mean_absolute_tolerance=1d-16)
+    if(.not.report%valid)return
+    local%origin=accepted;local%config=config;local%owner_node=node;local%end_day=end_day;local%valid=.true.
+    context=local
+  end subroutine
+  logical function context_matches(context,accepted,config,node,end_day) result(ok)
+    type(grown_arrival_context_t),intent(in)::context
+    type(macropore_continuation_state_t),intent(in)::accepted
+    type(macropore_history_reference_config_t),intent(in)::config
+    integer,intent(in)::node
+    real(real64),intent(in)::end_day
+    ok=.false.
+    if(.not.context%valid.or.node/=context%owner_node.or..not.ieee_is_finite(end_day))return
+    if(end_day<=context%origin%material_history%accepted_day.or.end_day>context%end_day)return
+    if(.not.context%origin%same_values(accepted))return
+    if(config%physics_identity/=context%config%physics_identity.or. &
+       config%source_rule_identity/=context%config%source_rule_identity)return
+    if(.not.allocated(config%theta_s).or..not.allocated(config%theta_r).or. &
+       .not.allocated(config%sorptivity_max).or..not.allocated(config%sorptivity_alpha).or. &
+       .not.allocated(config%height_cm).or..not.allocated(config%diameter_cm).or. &
+       .not.allocated(config%nominal_wall_fraction).or..not.allocated(config%source_nodes).or. &
+       .not.allocated(config%source_weights))return
+    if(.not.same_vector(config%theta_s,context%config%theta_s).or. &
+       .not.same_vector(config%theta_r,context%config%theta_r).or. &
+       .not.same_vector(config%sorptivity_max,context%config%sorptivity_max).or. &
+       .not.same_vector(config%sorptivity_alpha,context%config%sorptivity_alpha).or. &
+       .not.same_vector(config%height_cm,context%config%height_cm).or. &
+       .not.same_vector(config%diameter_cm,context%config%diameter_cm).or. &
+       .not.same_vector(config%source_nodes,context%config%source_nodes).or. &
+       .not.same_vector(config%source_weights,context%config%source_weights))return
+    if(any(shape(config%nominal_wall_fraction)/=shape(context%config%nominal_wall_fraction)))return
+    if(.not.same_vector(reshape(config%nominal_wall_fraction,[size(config%nominal_wall_fraction)]), &
+       reshape(context%config%nominal_wall_fraction,[size(context%config%nominal_wall_fraction)])))return
+    ok=.true.
+  end function
+  pure logical function same_vector(a,b) result(ok)
+    real(real64),intent(in)::a(:),b(:)
+    ok=.false.
+    if(size(a)/=size(b))return
+    ok=all(transfer(a,[0_int64],size(a))==transfer(b,[0_int64],size(b)))
+  end function
+  subroutine evaluate_grown_arrival_front_source(accepted,config,node,end_day,new_wet,kh,shape,flux_nodes,flux_weights, &
+      result,work_limit,context)
+    type(macropore_continuation_state_t),intent(in)::accepted
+    type(macropore_history_reference_config_t),intent(in)::config
+    integer,intent(in)::node
+    real(real64),intent(in)::end_day,new_wet,kh,shape,flux_nodes(:),flux_weights(:)
+    type(arrival_source_result_t),intent(out)::result
+    integer,intent(in),optional::work_limit
+    type(grown_arrival_context_t),intent(in),optional::context
+    type(material_age_cache_t)::prefix
+    type(material_age_cache_build_t)::built
+    type(material_age_cache_value_t)::prefix_value,mean_value
+    type(macropore_history_reference_result_t)::birth_value
+    integer::limit,remaining,i,j,k,first,last,count,nq,it,idx
+    real(real64)::begin,dt,age,age0,C,height,diam,normal,alpha,smax,gamma,A,Dcoef,oldwet,speed,d0,B
+    real(real64)::p0,p1,p2,p2eta,round1,round2,eta,u,q,y,seed,term,scale,coefficient,initial_coefficient
+    real(real64)::deriv_lower,deriv_upper,curvature,Tnow,Terror,mean_lower,bminus,margin,whole_lower
+    real(real64)::initial_phi,edge0,edge1,initial_extra,past_extra,young_extra,rate_error,young_error
+    real(real64)::past_begin,past_end,past_tau,past_speed,past_wet_end,past_base,past_clock_upper,past_gap_lower
+    real(real64)::span,width,def0,def1,z,qa,qb,qscale,delta,v,L,clock_min,crossing_ratio,crossing_margin
+    real(real64)::lo,hi,fl,fh,mid,fm,root,amount,cut,denominator,jacobian,x,mean_error,past_query_error
+    real(real64)::part,part_scale,ratio,r,mu,mu_error,new_reference,phi_error,birth,cohort_age
+    real(real64)::part_bound,uniform_mean_error
+    logical::ok,alive,whole
+    result=arrival_source_result_t();limit=20000;alive=.true.
+    if(present(work_limit))limit=work_limit
+    if(limit<1.or.limit>20000.or..not.accepted%ready())return
+    if(.not.allocated(accepted%material_history).or.accepted%num_domains/=1)return
+    if(node<1.or.node>accepted%num_nodes)return
+    if(.not.all(ieee_is_finite([end_day,new_wet,kh,shape])).or.kh<=0.or.shape<=0)return
+    nq=size(flux_nodes)
+    if(nq<1.or.nq>64.or.size(flux_weights)/=nq)return
+    if(.not.all(ieee_is_finite(flux_nodes)).or..not.all(ieee_is_finite(flux_weights)))return
+    if(any(abs(flux_nodes)>=1).or.any(flux_weights<=0).or.abs(sum(flux_weights)-2)>32*nq*epsilon(1d0))return
+    associate(h=>accepted%material_history)
+      begin=h%accepted_day;dt=end_day-begin;age=end_day-h%activation_begin_day(node)
+      if(h%activation_epoch(node)<=0.or.dt<=0)return
+      result%stage='grown-prefix-clock'
+      if(present(context))then
+        result%stage='grown-context-contract'
+        if(.not.tick())return
+        if(.not.context_matches(context,accepted,config,node,end_day))return
+        prefix=context%prefix
+      else
+        call build_history_prefix_age_cache(accepted,config,node,end_day,.5d0,2d-15,prefix,built,limit, &
+          mean_absolute_tolerance=1d-16)
+        result%work_used=built%work_used
+        if(.not.built%valid)then
+          if(built%status==2)result%status=2
+          return
+        endif
+      endif
+      first=0;last=0;count=0
+      do i=1,size(h%frames)
+        if(.not.tick())return
+        if(h%frames(i)%node/=node.or.h%frames(i)%activation_epoch/=h%activation_epoch(node))cycle
+        if(first==0)first=i
+        last=i;count=count+1
+      enddo
+      result%stage='grown-prefix-contract'
+      if(count<2)return
+      height=config%height_cm(node);diam=config%diameter_cm(node);C=sum(accepted%volume_domain_cp(:,node))
+      oldwet=h%frames(last)%wet_upper_end_cm(1)
+      if(h%frames(last)%theta_end>=config%theta_s(node).or.new_wet<oldwet.or.new_wet>height)return
+      if(abs(accepted%water_domain_cp(1,node)-C*oldwet/height)>2d-14)return
+      normal=config%theta_s(node)-config%theta_r(node);alpha=config%sorptivity_alpha(node);smax=config%sorptivity_max(node)
+      if(alpha<=.5d0.or.alpha>=1.or.C<=0.or.C>=height.or.diam<=0.or.normal<=0)return
+      gamma=4*config%nominal_wall_fraction(1,node)/diam*sqrt(1-C/height)
+      if(gamma<=0)return
+      A=gamma*smax/normal**alpha;Dcoef=8*shape*config%nominal_wall_fraction(1,node)*kh/diam**2
+      d0=config%theta_s(node)-h%frames(last)%theta_end;speed=(new_wet-oldwet)/dt
+      B=gamma*smax*speed*d0**alpha/(h%matrix_reference_volume_cm(node)*normal**alpha)
+      initial_coefficient=gamma*smax*((config%theta_s(node)-h%frames(first)%theta_begin)/normal)**alpha* &
+        h%frames(first)%wet_upper_begin_cm(1)/h%matrix_reference_volume_cm(node)
+      if(initial_coefficient<=0)return
+      clock_min=initial_coefficient/(2*sqrt(age))*(1-128*epsilon(1d0))
+      call prefix%clock_bounds(deriv_lower,deriv_upper,curvature,ok)
+      if(.not.ok.or.clock_min<=0)return
+      if(.not.room())return
+      call evaluate_material_age_cache(prefix,h%physics_identity,h%source_rule_identity,h%lineage_id,h%revision+1, &
+        node,h%activation_epoch(node),end_day,prefix_value,limit-result%work_used)
+      result%work_used=result%work_used+prefix_value%work_used
+      if(.not.prefix_value%valid)return
+      p0=0;p1=0;p2=0;p2eta=0;round1=0;round2=0;part_bound=0;eta=.05d0
+      do j=1,size(config%source_nodes)
+        if(.not.tick())return
+        u=(config%source_nodes(j)+1)/2;q=1-u*u;y=u*u;seed=config%source_weights(j)*u*u
+        part_bound=part_bound+seed*(1.5d0+alpha*q*y**(alpha-1))
+        p0=p0+seed*y**alpha
+        term=seed*(1.5d0*y**alpha-alpha*q*y**(alpha-1));p1=p1+term;round1=round1+abs(term)
+        term=seed*(.75d0*y**alpha-3*alpha*q*y**(alpha-1)+alpha*(alpha-1)*q*q*y**(alpha-2))
+        p2=p2+term;round2=round2+abs(term)
+        y=1-eta*q
+        p2eta=p2eta+seed*(.75d0*y**alpha-3*alpha*eta*q*y**(alpha-1)+alpha*(alpha-1)*eta*eta*q*q*y**(alpha-2))
+      enddo
+      result%stage='grown-clock-positive'
+      if(p1<=64*epsilon(1d0)*round1.or.p2eta<=128*epsilon(1d0))return
+      new_reference=B*dt**1.5d0*p0
+      Tnow=prefix_value%value+new_reference
+      Terror=prefix_value%error_allowance+128*epsilon(1d0)*abs(Tnow)
+      mean_lower=(deriv_lower+(2d0/3)*B*sqrt(dt)*(p1-64*epsilon(1d0)*round1))*(1-128*epsilon(1d0))
+      bminus=(curvature+B*max(0d0,-p2+64*epsilon(1d0)*round2)/sqrt(eta*dt))*(1+128*epsilon(1d0))
+      if(Tnow<=Terror.or.mean_lower<=0)return
+      ! Uniform over every lag, not a maximum over sampled quadrature nodes.
+      ! Each pending-source divided difference is bounded by the supremum
+      ! absolute derivative of r^1.5*(1-r*q)^alpha on r in[0,1].
+      uniform_mean_error=prefix%mean_error_bound()+128*epsilon(1d0)*(deriv_upper+B*sqrt(dt)*part_bound)
+      initial_phi=A*Tnow**alpha/(2*sqrt(age))
+      edge1=initial_phi-Dcoef*(new_wet-h%frames(first)%wet_upper_begin_cm(1))
+      edge0=edge1-Dcoef*h%frames(first)%wet_upper_begin_cm(1)
+      initial_extra=0
+      if(edge0>=0)then
+        initial_extra=h%frames(first)%wet_upper_begin_cm(1)*(edge0+edge1)/2
+      else if(edge1>0)then
+        initial_extra=edge1*edge1/(2*Dcoef)
+      endif
+      rate_error=h%frames(first)%wet_upper_begin_cm(1)*A*alpha*(Tnow-Terror)**(alpha-1)*Terror/(2*sqrt(age))
+      past_extra=0
+      do idx=first,last
+        if(h%frames(idx)%node/=node.or.h%frames(idx)%activation_epoch/=h%activation_epoch(node))cycle
+        associate(f=>h%frames(idx))
+          width=f%wet_upper_end_cm(1)-f%wet_upper_begin_cm(1)
+          if(width==0)cycle
+          result%stage='grown-past-clock-bound'
+          past_begin=f%begin_day;past_end=f%end_day;span=past_end-past_begin
+          past_tau=end_day-past_end;past_speed=width/span;past_wet_end=f%wet_upper_end_cm(1)
+          past_base=new_wet-past_wet_end
+          if(past_begin<=h%activation_begin_day(node).or.past_tau<=0)return
+          ! Upper derivative over this physical frame: inherited contact,
+          ! all completed earlier roots, and its own monotone Q endpoint sum.
+          past_clock_upper=initial_coefficient/(2*sqrt(past_begin-h%activation_begin_day(node)))
+          do i=first,idx-1
+            if(h%frames(i)%node/=node.or.h%frames(i)%activation_epoch/=h%activation_epoch(node))cycle
+            if(h%frames(i)%wet_upper_end_cm(1)==h%frames(i)%wet_upper_begin_cm(1))cycle
+            do j=1,size(config%source_nodes)
+              if(.not.tick())return
+              v=(config%source_nodes(j)+1)/2
+              cohort_age=past_begin-h%frames(i)%end_day+(h%frames(i)%end_day-h%frames(i)%begin_day)*v*v
+              def0=config%theta_s(node)-h%frames(i)%theta_begin;def1=config%theta_s(node)-h%frames(i)%theta_end
+              z=def0+(def1-def0)*(1-v*v)
+              coefficient=gamma*smax*(z/normal)**alpha*(h%frames(i)%wet_upper_end_cm(1)- &
+                h%frames(i)%wet_upper_begin_cm(1))*config%source_weights(j)*v/h%matrix_reference_volume_cm(node)
+              if(cohort_age<=0)return
+              past_clock_upper=past_clock_upper+coefficient/(2*sqrt(cohort_age))
+            enddo
+          enddo
+          def0=config%theta_s(node)-f%theta_begin;def1=config%theta_s(node)-f%theta_end
+          if(min(def0,def1)<=0)return
+          qa=0;qb=0;qscale=0;delta=def1-def0
+          do j=1,size(config%source_nodes)
+            if(.not.tick())return
+            v=(config%source_nodes(j)+1)/2;q=1-v*v;seed=config%source_weights(j)*v*v;z=def0+delta*q
+            if(z<=0)return
+            qa=qa+seed*1.5d0*def0**alpha
+            term=1.5d0*z**alpha;scale=alpha*delta*q*z**(alpha-1)
+            qb=qb+seed*(term+scale);qscale=qscale+seed*(abs(term)+abs(scale))
+          enddo
+          margin=128*epsilon(1d0)*(abs(qa)+qscale)
+          if(min(qa,qb)<=margin)return
+          past_clock_upper=(past_clock_upper+gamma*smax/normal**alpha/h%matrix_reference_volume_cm(node)* &
+            past_speed*sqrt(span)*(max(qa,qb)+margin))*(1+(128+2*real(result%work_used,real64))*epsilon(1d0))
+          crossing_ratio=max(1d0,past_base/(past_speed*past_tau))*(1+128*epsilon(1d0))
+          crossing_margin=2-crossing_ratio*max(0d0,2*alpha*past_clock_upper/clock_min-1)
+          result%past_crossing_margin=min(result%past_crossing_margin,crossing_margin)
+          ! At every zero, Gprime/(2D)=delta*(2alpha*Tbirthprime/(gap/u²)-1)-2*vold*u².
+          ! gap/u²>=clock_min and delta/(vold*u²)<=crossing_ratio.
+          ! A positive margin forbids every upward crossing or tangency.
+          result%stage='grown-past-zero-crossing'
+          if(crossing_margin<=128*epsilon(1d0))return
+          if(.not.room())return
+          call evaluate_history_reference(h,config,node,past_end,2d-15,birth_value,limit-result%work_used)
+          result%work_used=result%work_used+birth_value%work_used
+          if(.not.birth_value%valid)return
+          past_gap_lower=Tnow-birth_value%reference-Terror-birth_value%error_allowance
+          if(past_gap_lower<=0)return
+          ! Constant-geometry chronological queries have at most20000 positive
+          ! pieces: (64+4*ceil(log2(20000)))*epsilon*Tbirth <=128*epsilon*Tnow.
+          ! Add the full birth-time rounding allowance over this whole frame.
+          past_query_error=128*epsilon(1d0)*(Tnow+Terror)+past_clock_upper*8*epsilon(1d0)*max(1d0,abs(end_day))
+          lo=sqrt(past_tau);hi=sqrt(end_day-past_begin)
+          fl=old_G(lo);fh=old_G(hi)
+          if(.not.alive)return
+          if(fl<=0)cycle
+          root=hi
+          if(fh<0)then
+            call bracketed_cut(lo,hi,fl,fh,.true.,root)
+            if(.not.alive)return
+            if(root==0)return
+          endif
+          lo=sqrt(past_tau);amount=0
+          do j=1,nq
+            u=lo+(root-lo)*(flux_nodes(j)+1)/2;y=old_G(u)
+            if(.not.alive)return
+            amount=amount+(root-lo)*flux_weights(j)/2*max(y,0d0)
+          enddo
+          past_extra=past_extra+past_speed*amount
+          if(past_gap_lower<=past_query_error)return
+          phi_error=A*alpha*(past_gap_lower-past_query_error)**(alpha-1)*(Terror+past_query_error)
+          rate_error=rate_error+past_speed*(sqrt(end_day-past_begin)-sqrt(past_tau))*phi_error+ &
+            128*epsilon(1d0)*abs(past_speed*amount)
+        end associate
+      enddo
+      result%stage='grown-young-cut'
+      mean_error=uniform_mean_error;young_extra=0;cut=0;whole=.false.
+      margin=2*Dcoef*speed*(3-2*alpha)-A*alpha*bminus*mean_lower**(alpha-1)*dt**(alpha-.5d0)
+      whole_lower=A*mean_lower**alpha-2*Dcoef*speed*dt**((3-2*alpha)/2)
+      if(speed>0)then
+        lo=0;hi=sqrt(dt)
+        if(whole_lower>=128*epsilon(1d0)*A*mean_lower**alpha)then
+          whole=.true.;cut=hi
+        else
+          if(margin<=128*epsilon(1d0)*max(1d0,abs(2*Dcoef*speed*(3-2*alpha))))return
+          fl=young_H(lo);fh=young_H(hi)
+          if(.not.alive.or.fl<=0)return
+          if(fh>=0)then
+            whole=.true.;cut=hi
+          else
+            call bracketed_cut(lo,hi,fl,fh,.false.,cut)
+            if(.not.alive)return
+            if(cut==0)return
+          endif
+        endif
+        amount=0
+        do j=1,nq
+          x=(flux_nodes(j)+1)/2
+          if(whole)then
+            denominator=x*x+(1-x)**2;u=cut*x*x/denominator;jacobian=2*x*(1-x)/denominator**2
+          else
+            u=cut*x*x;jacobian=2*x
+          endif
+          y=young_H(u)
+          if(.not.alive)return
+          amount=amount+cut*flux_weights(j)*jacobian/2*u**(2*alpha)*max(y,0d0)
+        enddo
+        young_extra=speed*amount
+        if(mean_error>=mean_lower)return
+        young_error=speed*dt**(alpha+.5d0)/(2*alpha+1)*A*alpha*(mean_lower-mean_error)**(alpha-1)*mean_error
+        rate_error=rate_error+young_error+128*epsilon(1d0)*abs(young_extra)
+      endif
+      result%stage='grown-final-source-gate'
+      rate_error=rate_error+128*epsilon(1d0)*(abs(Dcoef*new_wet*new_wet/2)+abs(initial_extra)+ &
+        abs(past_extra)+abs(young_extra))
+      if(.not.all(ieee_is_finite([Tnow,past_extra,young_extra,rate_error])).or.dt*rate_error>2d-15)return
+      result%reference=Tnow;result%darcy=Dcoef*new_wet*new_wet/2
+      result%old_excess=initial_extra+past_extra;result%past_excess=past_extra;result%young_excess=young_extra
+      result%rate=result%darcy+result%old_excess+young_extra;result%rate_error=rate_error
+      result%cut=cut;result%whole_young_phi=whole;result%no_growth=speed==0
+      result%p1_end=p1;result%p2_eta=p2eta;result%p2_end=p2
+      result%mean_lower=mean_lower;result%negative_curvature=bminus;result%cut_margin=margin;result%mean_error=mean_error
+      result%valid=.true.;result%status=1;result%stage='none'
+    end associate
+  contains
+    logical function tick() result(yes)
+      result%work_used=result%work_used+1;yes=result%work_used<=limit
+      if(.not.yes)result%status=2
+    end function
+    logical function room() result(yes)
+      yes=result%work_used<limit
+      if(.not.yes)then
+        result%work_used=limit+1;result%status=2
+      endif
+    end function
+    subroutine bracketed_cut(lower,upper,fleft,fright,past,cut_value)
+      real(real64),intent(in)::lower,upper,fleft,fright
+      logical,intent(in)::past
+      real(real64),intent(out)::cut_value
+      real(real64)::a0,a1,fa,fb,m,vm,radicand,point,vpoint
+      integer::iteration
+      a0=lower;a1=upper;fa=fleft;fb=fright;cut_value=0
+      do iteration=1,64
+        result%cut_iterations=max(result%cut_iterations,iteration)
+        m=a0+(a1-a0)/2;vm=cut_function(m,past)
+        if(.not.alive)return
+        if(abs(vm)<=2d-20.or.a1-a0<=8*spacing(m))then
+          cut_value=m;return
+        endif
+        radicand=vm*vm-fa*fb;point=m
+        if(radicand>0)point=m+(m-a0)*vm/sqrt(radicand)
+        if(point<=a0.or.point>=a1.or.point==m)then
+          if(vm>0)then
+            a0=m;fa=vm
+          else
+            a1=m;fb=vm
+          endif
+        else
+          vpoint=cut_function(point,past)
+          if(.not.alive)return
+          if(abs(vpoint)<=2d-20)then
+            cut_value=point;return
+          endif
+          if(vm*vpoint<0)then
+            if(m<point)then
+              a0=m;fa=vm;a1=point;fb=vpoint
+            else
+              a0=point;fa=vpoint;a1=m;fb=vm
+            endif
+          else if(fa*vpoint<0)then
+            a1=point;fb=vpoint
+          else
+            a0=point;fa=vpoint
+          endif
+        endif
+      enddo
+    end subroutine
+    function cut_function(x,past) result(value)
+      real(real64),intent(in)::x
+      logical,intent(in)::past
+      real(real64)::value
+      if(past)then
+        value=old_G(x)
+      else
+        value=young_H(x)
+      endif
+    end function
+    function old_G(root_age) result(value)
+      real(real64),intent(in)::root_age
+      real(real64)::value,Tbirth,gap,round_error
+      value=0
+      if(.not.tick())then
+        alive=.false.;return
+      endif
+      birth=max(past_begin,min(past_end,end_day-root_age*root_age))
+      if(.not.room())then
+        alive=.false.;return
+      endif
+      call evaluate_history_reference(accepted%material_history,config,node,birth,2d-15,birth_value,limit-result%work_used)
+      result%work_used=result%work_used+birth_value%work_used
+      if(.not.birth_value%valid)then
+        if(birth_value%status==2)result%status=2
+        alive=.false.;return
+      endif
+      Tbirth=birth_value%reference
+      round_error=birth_value%error_allowance+past_clock_upper*8*epsilon(1d0)*max(1d0,abs(end_day))
+      if(round_error>past_query_error)then
+        alive=.false.;return
+      endif
+      gap=Tnow-Tbirth
+      if(gap<=Terror+round_error)then
+        alive=.false.;return
+      endif
+      value=A*gap**alpha-2*root_age*Dcoef*(past_base+past_speed*(root_age*root_age-past_tau))
+    end function
+    function young_H(root_age) result(value)
+      real(real64),intent(in)::root_age
+      real(real64)::value,lag,s
+      value=0
+      if(.not.tick())then
+        alive=.false.;return
+      endif
+      lag=min(dt,root_age*root_age);s=lag/dt
+      if(.not.room())then
+        alive=.false.;return
+      endif
+      associate(h=>accepted%material_history)
+        call evaluate_material_age_cache_mean(prefix,h%physics_identity,h%source_rule_identity,h%lineage_id,h%revision+1, &
+          node,h%activation_epoch(node),end_day,lag,mean_value,limit-result%work_used)
+      end associate
+      result%work_used=result%work_used+mean_value%work_used
+      if(.not.mean_value%valid)then
+        if(mean_value%status==2)result%status=2
+        alive=.false.;return
+      endif
+      part=0;part_scale=0
+      do k=1,size(config%source_nodes)
+        if(.not.tick())then
+          alive=.false.;return
+        endif
+        v=(config%source_nodes(k)+1)/2;q=1-v*v;seed=config%source_weights(k)*v**(2+2*alpha)
+        if(s==0)then
+          ratio=1.5d0-alpha*q/(v*v)
+        else if(s==1)then
+          ratio=1
+        else
+          r=1.5d0*c_log1p(-s)+alpha*c_log1p(s*q/(v*v));ratio=-c_expm1(r)/s
+        endif
+        part=part+seed*ratio;part_scale=part_scale+abs(seed*ratio)
+      enddo
+      mu=mean_value%value+B*sqrt(dt)*part
+      mu_error=mean_value%error_allowance+128*epsilon(1d0)*(abs(mean_value%value)+B*sqrt(dt)*part_scale)
+      if(mu_error>uniform_mean_error)then
+        alive=.false.;return
+      endif
+      if(mu<=mu_error.or..not.ieee_is_finite(mu))then
+        alive=.false.;return
+      endif
+      value=A*mu**alpha-2*Dcoef*speed*root_age**(3-2*alpha)
+    end function
+  end subroutine evaluate_grown_arrival_front_source
   subroutine evaluate_arrival_front_source(accepted,config,node,end_day,new_wet,kh,shape,flux_nodes,flux_weights, &
       result,work_limit,mean_fraction)
     type(macropore_continuation_state_t),intent(in)::accepted
