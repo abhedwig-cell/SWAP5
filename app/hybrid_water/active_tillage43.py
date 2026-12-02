@@ -61,9 +61,11 @@ def describe(directory,selectors=None,original_output=True):
         depth+=float(row['HSUBLAY'])
         horizon_bottoms[int(row['ISOILLAY'])]=depth
     event_depths={float(v['Z_TILLAGE']) for v in events}
-    affected=[n for n in sorted(horizon_bottoms) if event_depths=={horizon_bottoms[n]}]
+    if not event_depths<=set(horizon_bottoms.values()):
+        raise ValueError('Active tillage requires every event at an existing complete soil horizon bottom')
+    affected=[n for n in sorted(horizon_bottoms) if max(event_depths)==horizon_bottoms[n]]
     if len(affected)!=1:
-        raise ValueError('Active tillage requires uniform depth on an existing complete soil horizon bottom')
+        raise ValueError('Active tillage requires a unique deepest complete soil horizon bottom')
     affected=affected[0]
     row_types=[int(v['ITYPE_TILLAGE']) for v in types]
     type_ids=sorted(set(row_types))

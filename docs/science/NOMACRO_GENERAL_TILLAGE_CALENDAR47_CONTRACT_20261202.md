@@ -1,0 +1,39 @@
+# Original tillage calendar and defined mixed-depth development contract
+
+Status: implementation/component preparation from actual source-qualified46
+candidate c9e0c189310d95b89906b9e33ebc11c6d3f4bf4d. Its current source admission
+is retained at425a8b33c927b84fd105bd064fe8eb2a5de0f098; real canonical46
+admission remains pending the external GitHub Actions outage. No47 host or
+canonical qualification is claimed. Never execute the frozen46 owner on47HEAD.
+
+Original Read_Tillage stores the maximum scheduled depth; det_MNSH and
+Consolidate_Bdens use that global workspace. Change_Bdens uses the current
+event's horizon prefix. Change_Tillage_Info updates only the selected coefficient
+slice. Therefore every used type in this bounded domain supplies one full
+global-maximum contiguous slice, initialized on the first event before any
+consolidation. Short shallow-type slices with unprovided deeper working values
+stay refused. Every event must coincide with a complete horizon bottom; partial
+depth validity is a separate unresolved decision.
+
+The original type/event arrays are variable length. This batch combines seven
+events and three management types with varying complete horizons, all model1/2/3
+and redistribution1/2, plus genuine delayed first events. Existing21 uniform46
+input cases provide literal original weather, soil, crop and boundary files.
+Only management tables change. Type3 consolidation/target/rate values are the
+declared per-horizon arithmetic means of retained type1/type2; matching values
+are explicitly synthetic. These are software controls, never field calibration.
+Preserve failures and do not retrospectively tune parameters to conceal them.
+
+Keep the accepted physical reference, nraidt forcing, equations, native formats,
+strict water/nonlinear limits and original forbidden compositions unchanged.
+The independent observer must separate each event's mechanical prefix from
+global consolidation and observe every type, counter, coefficient, hydraulic
+cache and physical stock. Begin with a persisted small real host/cold seam,
+then the coherent Windows/Ubuntu O0/O2 cohort and genuine native/public controls.
+Reuse unchanged admitted periods only through exact source/program/input proofs.
+
+Real46 canonical admission is required before47 current-source/canonical
+admission. Local independent components may progress from its genuinely
+source-qualified predecessor. Functional closure remains
+PARTIAL_DENOMINATOR_UNKNOWN, scientific equivalence NOT_QUALIFIED; named fixed
+RC3 is unchanged. This batch and the outage do not finish the migration goal.
