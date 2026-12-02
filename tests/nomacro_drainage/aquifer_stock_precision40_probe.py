@@ -1,7 +1,7 @@
 """Compile isolated stock precision reference on actual retained128 original snapshots."""
 from pathlib import Path
 from decimal import Decimal,localcontext
-import argparse,hashlib,json,os,struct,subprocess,sys,zipfile,time
+import argparse,hashlib,json,os,struct,subprocess,sys,zipfile,time,shutil
 R=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(R/'app/hybrid_water'))
 import aquifer_stock_precision_reference as reference
@@ -47,7 +47,9 @@ driver="""program captured_original_arrays
 end program
 """
 (a.build/'driver.f90').write_text(driver,encoding='utf8',newline='\n')
-compiler=Path('C:/msys64/ucrt64/bin/gfortran.exe');assert SHA(compiler.read_bytes())=='d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371'
+compiler=Path(shutil.which('gfortran') or 'C:/msys64/ucrt64/bin/gfortran.exe').resolve()
+expected_compiler='d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371' if os.name=='nt' else '3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e'
+assert SHA(compiler.read_bytes())==expected_compiler
 command=[str(compiler),'-'+a.optimization,'-std=f2018','-ffp-contract=off','-march=x86-64','-mtune=generic','-fcheck=all','-fbacktrace','reference.f90','driver.f90','-o','probe.exe']
 env=dict(os.environ,PATH=str(compiler.parent)+os.pathsep+os.environ['PATH'],OMP_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1')
 q=dict(status='RUNNING_STANDALONE_ORIGINAL_ARRAY_PRECISION_COMPONENT_NOT_HOST',actual_source=source,physical_reference_source='4eeeeea4bcae6376b821de2727030a593bf25304',actual_probe_source_sha256=SHA(Path(__file__).read_bytes()),reference_generated_source_sha256=SHA(module.encode()),actual_compiler_sha256=SHA(compiler.read_bytes()),optimization=a.optimization,original_archive_sha256=SHA(archive),original_trace_sha256=SHA(raw),actual_fixture_sha256=SHA(fixture),commands=[],physical_model_executions=0,qualified_periods_repeated=0)

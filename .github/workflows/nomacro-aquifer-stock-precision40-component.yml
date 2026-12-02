@@ -1,0 +1,53 @@
+name: Isolated original-array aquifer stock precision component
+on:
+  push:
+    branches: [codex/nomacro-aquifer-precision40-experiment]
+    paths: ['.github/workflows/nomacro-aquifer-stock-precision40-component.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nomacro-aquifer-stock-precision40-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-array-component:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        optimization: [O0, O2]
+    env:
+      OMP_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install exact compiler identity
+        run: sudo apt-get update && sudo apt-get install -y gfortran
+      - name: Actual retained original128 snapshots and isolated reference
+        run: |
+          proof="$RUNNER_TEMP/precision40"
+          mkdir -p "$proof/build"
+          git rev-parse HEAD > "$proof/actual-source.txt"
+          cp .github/workflows/nomacro-aquifer-stock-precision40-component.yml "$proof/actual-workflow.yml"
+          git show cc0573cccb0502c6d89c0c486a73a74c79106a19:integration/f-ci/nomacro-complete01/AQUIFER_PRECISION39_FORMATION_OBSERVATION_UBUNTU_O0_ORIGINAL_V1.zip > "$proof/original-formation.zip"
+          python3 -B tests/nomacro_drainage/aquifer_stock_precision40_probe.py --archive "$proof/original-formation.zip" --build "$proof/build" --output "$proof/observations" --optimization ${{ matrix.optimization }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aquifer-stock-precision40-original-array-${{ matrix.optimization }}
+          path: ${{ runner.temp }}/precision40
+          if-no-files-found: error
+          retention-days: 30
