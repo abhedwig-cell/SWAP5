@@ -1,6 +1,6 @@
 # Active tillage43 process and restart contract
 
-Status: implementation contract; full-host qualification is pending.
+Status: three actual host cohorts pass independent checks; current public and canonical admission is pending.
 
 Baseline is actual canonical `917126076a371ab8f4a0cf1ad89fa5c910dd0656`
 (PR1835), whose clean PUBLIC/PUBLICATION and four source-selected canonical
@@ -106,3 +106,29 @@ needs separate resolution. The wrapper compares immutable selectors, table
 shapes/values, actual event dates and derived working input parameters against
 the genuine fresh original reader before applying restored state. A self-
 consistent checksum is not treated as proof of immutable input identity.
+
+
+## Retained actual host evidence and reader transition
+
+The immutable data ref `95b30d780ea4bd9c90720f6e0e18c4eebc11bce9`
+retains the Windows O0/O2 and original Ubuntu O2 cohorts:33 contexts,
+1155 primary model days and102 exact cold windows. Original native streams,
+BUILD files, generated sources, ordinary output and units222/226 stay literal.
+All eleven synthetic management/rainfall contexts pass per platform/optimization.
+The original Ubuntu O0 bootstrap failure has zero model days and remains a
+failure; its O0-only recovery is separate and does not repeat successful O2.
+
+Six current Windows reader builds check phase1, phase2 and model3 native
+transitions. Genuine old producer checkpoints keep their actual producer and
+are positive controls. Deep mutations alter immutable mode, dates, depth,
+intensity, density, reconsolidation and matching tables with recomputed nested
+and outer checksums. Both compiled readers and accepted receipts refuse them.
+Exact generated-source inverses remove only the added immutable reader checks;
+the physical module and all other generated sources remain byte-identical.
+
+The first domain is explicitly one management type affecting the complete first
+soil horizon. Multi-type/depth working parameter initialization remains a named
+unqualified boundary. Synthetic results establish implementation behavior;
+authentic historical field provenance and whole scientific equivalence remain
+unqualified. Public transactions, portable reader controls, inherited source
+bridges, the current registered owner and actual canonical admission are pending.
