@@ -1,6 +1,6 @@
 # Same-horizon multi-type tillage44 contract
 
-Status: Windows/Ubuntu O0/O2 host cohorts independently pass; current portable interface and canonical admission gates remain pending. Actual parent43 merge is
+Status: Windows/Ubuntu O0/O2 host and targeted native/public cohorts independently pass; current registered source and canonical admission gates remain pending. Actual parent43 merge is
 acc76e66f62f85d0dce97d4d58d8734420762c78. Its genuine final admission data is ab7d1b3f7db4c69699b4812260f31d2254058d06.
 
 The physical reference, original nraidt use, density/hydraulic equations,
@@ -46,3 +46,19 @@ original identity. No unchanged full period was repeated. Four original host
 archives are retained on the data lineage beginning at
 0c0361e2ca92f66d04f14e97f915b2d7265f0be9; subsequent custody includes the genuine
 Windows targeted controls and the failed first source-only harness comparison.
+
+Sixteen native contexts independently retain 104 compiled refusals and genuine
+before/after transitions. Sixteen public transition contexts retain 64 endpoints
+and 48 whole-origin refusals before either native process starts. Every public
+trial, replay, accepted state and recovered following-day state has byte-equal
+macro.bin and result.end against its genuine retained warm trajectory. Six
+one-type Windows O0/O2 source bridges preserve every generated program, flags
+and original provider dependencies; the unchanged43 model periods are inherited.
+
+Official qualification runs46896466778 and46900295542 have four successful jobs.
+Their API responses remain exact. Direct job-log retrieval returned an external
+HTTP503 egress limit; the official GitHub connector supplied decoded text instead.
+Custody preserves its returned Unicode and UTF8 encoding with BOM, explicitly
+without claiming direct HTTP log response bytes. Original model artifacts,
+compiled executables, source capsules and native states retain their actual raw
+bytes, whole SHA256 and per-member hashes independently of that log transport.
