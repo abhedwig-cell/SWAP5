@@ -1,0 +1,781 @@
+{
+  "archive": "CLOSED_GARDNER_FINITE_BACKTRACK41_V2_CENSOR_DAY9_AND_V3_COMPONENT_RAW_V1.zip",
+  "bytes": 3189835,
+  "sha256": "bcd18e8e42e7ac297f7348ced5612830c471b8a738fd48af7b4cf6a30935413e",
+  "parts": [
+    {
+      "file": "CLOSED_GARDNER_FINITE_BACKTRACK41_V2_CENSOR_DAY9_AND_V3_COMPONENT_RAW_V1.zip",
+      "bytes": 3189835,
+      "sha256": "bcd18e8e42e7ac297f7348ced5612830c471b8a738fd48af7b4cf6a30935413e"
+    }
+  ],
+  "members": {
+    "builds/gardner-finite41-day9-observe-v1/RESULT.json": {
+      "bytes": 718,
+      "sha256": "a1f8ef890fe28b3cc9969e40f265ba36bb22c9f12b78a10535255fc24cb256ec"
+    },
+    "builds/gardner-finite41-day9-observe-v1/gdb.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "builds/gardner-finite41-day9-observe-v1/gdb.stdout": {
+      "bytes": 56088,
+      "sha256": "52ddaad3282f984327ecd8c9b23b8a00bdfab104f71ca983a82c6d4a2f79548c"
+    },
+    "builds/gardner-finite41-day9-observe-v1/observer.py": {
+      "bytes": 1445,
+      "sha256": "11f44ab208f0c8d1174694009cbbbbe3b6f1d38893ee3039a728a33f7082ed18"
+    },
+    "builds/gardner-finite41-day9-observe-v1/origin/macro.bin": {
+      "bytes": 1466196,
+      "sha256": "bb09732d20a95c42d813a6fdd431f0026e79c1362f7f355017bc18ac2b98adfd"
+    },
+    "builds/gardner-finite41-day9-observe-v1/origin/result.end": {
+      "bytes": 772,
+      "sha256": "18a2b10fc57dd24721ea78ea0b8d0aa7fbd2f03058e7221e83f63af354aabba8"
+    },
+    "builds/gardner-finite41-day9-observe-v1/requests.txt": {
+      "bytes": 14,
+      "sha256": "93d542e2b629f02e5451e482b9c8c613c3ac16867b14c77acae05c22ef3f08e3"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/283.met": {
+      "bytes": 67379,
+      "sha256": "138547fa9f8885a1352de44feba560e88ac45d6b24be66d4e7d26ecc916c72d4"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/283rd$00002.tmp": {
+      "bytes": 244992,
+      "sha256": "3e9dba33807b485c7791c91d5b1b1759bafe5fcd15c2fc8b336305a6fe3badcf"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/fixed-irrigation.irg": {
+      "bytes": 81,
+      "sha256": "eb8d1430b860b8c51a4173708089b595217314eaefa75e48e53a441cae194864"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/grass.crp": {
+      "bytes": 31349,
+      "sha256": "84f138f7e6ba4b20818d3bab15b70c1166b6e355081fb72740f6bc5b2a4884bf"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/macro-origin.bin": {
+      "bytes": 1466196,
+      "sha256": "bb09732d20a95c42d813a6fdd431f0026e79c1362f7f355017bc18ac2b98adfd"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/maize.crp": {
+      "bytes": 24649,
+      "sha256": "13855f12f18b2a2024a5ee1a82cd398722a6a8c680955d506c6e215b13a92900"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/potato.crp": {
+      "bytes": 31414,
+      "sha256": "5ec8406e555ec4f5958a7c9f405482a66414454fafdf5a24c9c06a861b9098e9"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/restart.end": {
+      "bytes": 772,
+      "sha256": "18a2b10fc57dd24721ea78ea0b8d0aa7fbd2f03058e7221e83f63af354aabba8"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/result.bal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/result.blc": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/result_output.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/swap.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/swap.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/swap.swp": {
+      "bytes": 36929,
+      "sha256": "f024eacd2c0bf8d54108bb41868f386258646b30196556c9db04d5328074c42e"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/swap.wrn": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "builds/gardner-finite41-day9-observe-v1/worker/swaprd$00001.tmp": {
+      "bytes": 21120,
+      "sha256": "c59802b6b2b842981880c5d4b2dab89099f17f952a74f231e67b3ba976fe2bf1"
+    },
+    "builds/gardner-finite41-retention-O0-v1/driver.f90": {
+      "bytes": 2997,
+      "sha256": "d31a38c24b7cdf50736496c255d4cc33b7a7522b37f00bcaf68c77faf4aadd11"
+    },
+    "builds/gardner-finite41-retention-O0-v1/gardner-mixed2-1-snow-paired9-explicit-cde.bin": {
+      "bytes": 352,
+      "sha256": "c997cac2c93a120272cf5b223282fd8cc8e2cb35d61651d244b6965e412a9bf6"
+    },
+    "builds/gardner-finite41-retention-O0-v1/gardner-snow-paired9-explicit-water.bin": {
+      "bytes": 352,
+      "sha256": "ad318416065e60738859ebbf2ce5f24216a457f08f3fbb807f0adebce90aa51d"
+    },
+    "builds/gardner-finite41-retention-O0-v1/hybrid_gardner_finite_backtracking.f90": {
+      "bytes": 4191,
+      "sha256": "9952b137736d94e3f6b5ff7b7d3b235d4e6ef20f608b3920eb13addef84e5306"
+    },
+    "builds/gardner-finite41-retention-O0-v1/hybrid_gardner_finite_backtracking.mod": {
+      "bytes": 2137,
+      "sha256": "54a99241d97f631184c271432c109e8316314697c92c3f4fa8dcdf0f0807ef67"
+    },
+    "builds/gardner-finite41-retention-O0-v1/probe.exe": {
+      "bytes": 2122359,
+      "sha256": "bfb09099289be13fa330c72ea33f74a798824f80c758ca04b2dee676aaefae04"
+    },
+    "builds/gardner-finite41-retention-O2-v1/driver.f90": {
+      "bytes": 2997,
+      "sha256": "d31a38c24b7cdf50736496c255d4cc33b7a7522b37f00bcaf68c77faf4aadd11"
+    },
+    "builds/gardner-finite41-retention-O2-v1/gardner-mixed2-1-snow-paired9-explicit-cde.bin": {
+      "bytes": 352,
+      "sha256": "c997cac2c93a120272cf5b223282fd8cc8e2cb35d61651d244b6965e412a9bf6"
+    },
+    "builds/gardner-finite41-retention-O2-v1/gardner-snow-paired9-explicit-water.bin": {
+      "bytes": 352,
+      "sha256": "ad318416065e60738859ebbf2ce5f24216a457f08f3fbb807f0adebce90aa51d"
+    },
+    "builds/gardner-finite41-retention-O2-v1/hybrid_gardner_finite_backtracking.f90": {
+      "bytes": 4191,
+      "sha256": "9952b137736d94e3f6b5ff7b7d3b235d4e6ef20f608b3920eb13addef84e5306"
+    },
+    "builds/gardner-finite41-retention-O2-v1/hybrid_gardner_finite_backtracking.mod": {
+      "bytes": 2137,
+      "sha256": "54a99241d97f631184c271432c109e8316314697c92c3f4fa8dcdf0f0807ef67"
+    },
+    "builds/gardner-finite41-retention-O2-v1/probe.exe": {
+      "bytes": 2108643,
+      "sha256": "552f6ec8bf7dc91dc4d68b7896ba66450528955ff81f37aadecc6e13165deb24"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/BUILD.json": {
+      "bytes": 49264,
+      "sha256": "508d60f37f10356f05b21bc52f25602e204adf8eddcd0e5850d2bd476b5021b2"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/MOD_cropdevelopment.o": {
+      "bytes": 113751,
+      "sha256": "9bf4457fe26b84c3ae397b53de7155bbfd3166d84d99be0da681e88ba84da4f4"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/MOD_meteo.f90": {
+      "bytes": 85547,
+      "sha256": "c265397927e219787d294b1cfa273871c0e2dd90ecc1af371b954cfcddac6fae"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/MOD_meteo.o": {
+      "bytes": 147425,
+      "sha256": "187f51d97e3add64adca7f813ec9a4f01c4871e10cc9382e26cb27c5717a6994"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/RWU_micro.f90": {
+      "bytes": 52700,
+      "sha256": "9ab7792d4a0532ee4c5f90ef837acd07e5418652c769987c75cf1c5ade4b7d0c"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/RWU_micro.o": {
+      "bytes": 74477,
+      "sha256": "219651f54dbc7d96f4cb43daf61c6070f9adb2c4028acad6088ad9ca31a9b3b6"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/age_output_calendar_probe.f90": {
+      "bytes": 1615,
+      "sha256": "52e5590e7106030ddb524541ef0f042a9402c74b35b47f5d83b0022b14e30817"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/age_output_calendar_probe.o": {
+      "bytes": 8579,
+      "sha256": "c3d4f57db8fec3cb20234d9ddecd4f05ca106f106c0297b4ac840ceffaa7fc7a"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/boundtop.f90": {
+      "bytes": 14609,
+      "sha256": "c609f1892e6f07a63f00512808c728d25619161b3734409e71a1472a276cbe61"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/boundtop.o": {
+      "bytes": 26162,
+      "sha256": "e97e8e245700c0a45ed2b21968dc73e79d86251de0dcb2d37b4ed739279574eb"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/day_donor.exe": {
+      "bytes": 2249966,
+      "sha256": "de16939021e5e60ee6a979ca054301ddcc6420c95f6707ccac454de60b8b1d4b"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/day_kernel.exe": {
+      "bytes": 364079,
+      "sha256": "77f47922cb2b4fd0de777330011c12d52ee0946925124824b5df37b1255a4af7"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/headcalc.f90": {
+      "bytes": 30006,
+      "sha256": "5ceea27912fad16657fcd1704b543e39b5af740c21c1c00e98aaff88a911b921"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/headcalc.o": {
+      "bytes": 60072,
+      "sha256": "db08968c29cb9582f1dcf402a9af7d1238c8fcac7964caac7b65d4ddc33f785d"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_age_output_state.f90": {
+      "bytes": 913,
+      "sha256": "8f10325b36ddffc52eb65d7dd450f8e9ea67ac9394fa556dc71b8236514c76de"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_age_output_state.mod": {
+      "bytes": 2780,
+      "sha256": "7f2b4641f3349535d1138390627dbe3b47f0c6bc58cc4c1cfe7f86bdbe3d8523"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_age_output_state.o": {
+      "bytes": 1834,
+      "sha256": "8271a7faf65ac5f3af9196bc1d9306b373820bee76b856c62f36b3a2d90ede7b"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_day_window.mod": {
+      "bytes": 366,
+      "sha256": "911b49f55990e262040cce187c963668eba4d0993e826894a20bec2d971f04fc"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_gardner_finite_backtracking.f90": {
+      "bytes": 3490,
+      "sha256": "fe61e334543f2468fc3d9292a0c3445ca4f275b846d8c0292368de00869b8c28"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_gardner_finite_backtracking.mod": {
+      "bytes": 2008,
+      "sha256": "738cb0f8bd92735090f151f23b01aad49c748442313eb4c25ea4d856257f7c79"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_gardner_finite_backtracking.o": {
+      "bytes": 8766,
+      "sha256": "cea484cfdd5d313ddbfc0eaf8c09b4a6be1f5d12f7250c2bf631f6fe2f9548c7"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_gardner_finite_native.f90": {
+      "bytes": 648,
+      "sha256": "fb5e8f05e2823cf1d597e676246bfdbb4e6cea0bc9f1a1209b3d21da2ce39913"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_gardner_finite_native.mod": {
+      "bytes": 308,
+      "sha256": "5035ae457d778bbad5f0b876736f93796cae60920c073b656c0cf1be27296970"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_gardner_finite_native.o": {
+      "bytes": 1831,
+      "sha256": "8bdd476994047a5564f4e16577025a1db8254f5e410379d3de5e59fe924a269e"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_implicit_pond_availability.mod": {
+      "bytes": 1653,
+      "sha256": "506074c6c5eb2bb7750b32772cd62bfaab5eed78cf331a7773a2a5ea4fd48906"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_implicit_pond_event_state.mod": {
+      "bytes": 1745,
+      "sha256": "728ff031457137d728f5b96155b4c18cb4423f6d457707b5f24114afa792f1ca"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_output_thermal_domain.mod": {
+      "bytes": 306,
+      "sha256": "0921e6d39f6d0cc3a8eea851599f19f1b1d1724d19329b77091afbf3bc748b5f"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_snow_analytical_native.mod": {
+      "bytes": 330,
+      "sha256": "0b4d1d5b85100e616b4080e25f39b8c610c30ed914f547e96830a6d70902c803"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_snow_undrained_root_state.mod": {
+      "bytes": 1610,
+      "sha256": "9527e1d1efb9e29aef6733a712dc03566e6fbfa842ba0554fc93a28267f84255"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_step_budget.f90": {
+      "bytes": 3652,
+      "sha256": "863f7c37a622df4eb0f18a48621a8c6a402fb18d735f6d48fc6d3f612b8a678c"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_step_budget.mod": {
+      "bytes": 1099,
+      "sha256": "fea8cd19ba097c0487ec766ecd545e1d61609f06459de05dc4fa3016ff22d4f7"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_step_budget.o": {
+      "bytes": 12378,
+      "sha256": "6d65663fc15f40f38c955dd88b2ebb0255511ef8da1b39145009390e78f33def"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/hybrid_thermal_output_snow_calendar_state.mod": {
+      "bytes": 1965,
+      "sha256": "a2d3ee111b225ee63beec5954be54879d9ec1c20eb6b85182295d21f47370959"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/implicit_pond_availability.f90": {
+      "bytes": 1078,
+      "sha256": "ddb9bf2a4f1755dac221d270f40f28a24ce81d1d8291c481913d51714cb25ec7"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/implicit_pond_availability.o": {
+      "bytes": 1861,
+      "sha256": "558981a46e549857b2a09db4016ca4a60eccbff5aa193b651ea939d6fdb02858"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/implicit_pond_event_state.f90": {
+      "bytes": 2081,
+      "sha256": "0aac6ca53c7d88a2793366ab726b56fbb1e71105cad62682a01867e7a3045651"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/implicit_pond_event_state.o": {
+      "bytes": 3790,
+      "sha256": "5412a8187f0558dae82539c1b076d35e593e3746aa661993699bacfe6fee1f16"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/integral.f90": {
+      "bytes": 41706,
+      "sha256": "0a3f61e43364f0a22715f8874978cd3022ad14f79d3c67b83aa57ff92c1fd9e3"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/integral.o": {
+      "bytes": 87547,
+      "sha256": "8298e640ffb18ba8fef82125b6b89c1733f5531ed9f6d96e1549ae5677c259b9"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/irrigation.f90": {
+      "bytes": 82594,
+      "sha256": "eed36446c49d3d5fc72b4f1765aecf69c39f8121098db9aeece57b7a691696b7"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/irrigation.o": {
+      "bytes": 81228,
+      "sha256": "9b935e7c0de41c23150d4d7c479ce72d8be218c42bbd18b73af3465bb680594b"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/macropore.f90": {
+      "bytes": 95867,
+      "sha256": "553bc4214998327d5e16691545151a9d10edbd8de0832063b09ba22b01cb9f44"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/macropore.o": {
+      "bytes": 521898,
+      "sha256": "ceb487ac04b9135e26dfe2ed4d25df9896077d8fd0e1317380870e6cd0e41c6d"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_accepted_trajectory_directional_publication.mod": {
+      "bytes": 4417,
+      "sha256": "54184df44f860cbba7c53c94035f4df3d4ec150403dcdf1c6b8444934489a92f"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_accepted_trajectory_directional_sensitivity.mod": {
+      "bytes": 4709,
+      "sha256": "cadc559986ceecd90866c3f9e9635224699063d96052f409a4e272c0922d7f93"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_canonical_contracts.mod": {
+      "bytes": 12974,
+      "sha256": "9e38688b54853b5c7a1b4ed4f8a4a90f27edbe8719edafe8c5fb95d74e095482"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_canonical_interval_runtime.mod": {
+      "bytes": 12951,
+      "sha256": "48b870166a41bd2323be5ecd7dce5632faebfe590ee7b3e52ee9d29d30bac263"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_cropdevelopment.mod": {
+      "bytes": 4009,
+      "sha256": "a41356a36a4447d608aafcf20c4d45c497cbb83b5139d1f07cb26fa0ec772717"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_fmr_soil_water_application_host.mod": {
+      "bytes": 1313,
+      "sha256": "0f29a4e295f13b5cac97fe7900e8dd0829e1ab4d7adcd25b4f43b1cbf721101c"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_groundwater_coupling_contract.mod": {
+      "bytes": 4100,
+      "sha256": "dd3624fda727a7dd40cb1458256662d7c107636179f6d8e3e0b32ce019c0e6b0"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_groundwater_interface_mass_ledger.mod": {
+      "bytes": 6592,
+      "sha256": "a8f874e48ac1c86f42d29003b7ac0c2a4e5c067fd69999582370eeecfc9bb6c8"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_groundwater_swap_forcing_adapter.mod": {
+      "bytes": 24540,
+      "sha256": "3ac8dbbdaa9632a473fef14721974b5de64dbb39d1df3c8ced8f02bc3a49189f"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_groundwater_swap_transaction_participant.mod": {
+      "bytes": 27203,
+      "sha256": "d792c0b8ae3e103cc9bd1a73370a91b1c92ef0555e836c7f3395e1bfb5b3fc78"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_integral.mod": {
+      "bytes": 4362,
+      "sha256": "8d1ba63d4a832ebd1f2295a7182e090a8db388aaa3b6710be5de54d6842d35ed"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_irrigation.mod": {
+      "bytes": 4286,
+      "sha256": "618b437ce47a9911ba93e91d8c30f32cd14683088d2669449f63c694a0409765"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_kernel_transactions.mod": {
+      "bytes": 23972,
+      "sha256": "1721cee5a08145e6945c26002cc2e126a41449672c8d767da799a79cb0f903d3"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_macropore.mod": {
+      "bytes": 4157,
+      "sha256": "458782f1f2ac8affcbfdd7e1f2c32bf765bdc2c4431d3a530a40fc77c560e92b"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_meteo.mod": {
+      "bytes": 1962,
+      "sha256": "c6c874d288bdac405d376a4fd42d819d491ee29778718d4660b287a549dcd33f"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_original_output_receipt.f90": {
+      "bytes": 2735,
+      "sha256": "fef3897c3b59efb198f601f50e01ce1f206294a13d6003e7ddff8d12c1ac060e"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_original_output_receipt.mod": {
+      "bytes": 2331,
+      "sha256": "5ec8ae83688d32ed90ce6b06b41ec605d5c08cbd530191bd870131e221bfec92"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_original_output_receipt.o": {
+      "bytes": 3663,
+      "sha256": "7ad0e5b64149f31ca86a78d64946971fafa6a308fa071bf848c9b76157138b8d"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_rwu_micro.mod": {
+      "bytes": 1154,
+      "sha256": "053e13a03d4daa76b5a84c0cb5eccbc7566fe10b0e9f9dc9d861a70e237f1448"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_soil_water_accepted_step_direction_contract.mod": {
+      "bytes": 2006,
+      "sha256": "db54ebc9c6d2f1e5db4c907169f53bb1ae0bb5ca8c55e0863ba22d629068f58f"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_timer.mod": {
+      "bytes": 222,
+      "sha256": "665bb47ce9f4ae69116d6db4e45c0147d55f27e5b1a9c80e6893e4235245569a"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_top.mod": {
+      "bytes": 587,
+      "sha256": "71cc3adc487720fb4ab43122906b6e6b10c2c489a85906fb9d994454f1bfa2ea"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_transaction_reference.mod": {
+      "bytes": 6815,
+      "sha256": "b46e6f85c656b446bab5ab0359533fc06c39198baaa5a21303714461fcd61bef"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/mod_wofost.mod": {
+      "bytes": 4134,
+      "sha256": "9cd3f46ded050cc8678a2f51b40f6b69aadb31ba25fd64f0166430e304fab08a"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/o2_pars.mod": {
+      "bytes": 1274,
+      "sha256": "e467aa7dc2f106e6e52762e06832aae20d286dd78e3017889e56ee7a78e24316"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/original_output_thermal_domain.f90": {
+      "bytes": 1084,
+      "sha256": "e3e3b5f66787349d3075b67a3e0893cbe18a6d33891d9a75ef4ab17f7a14e209"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/original_output_thermal_domain.o": {
+      "bytes": 5729,
+      "sha256": "6e63e6fa52e9c87016b3e1a6d87956be6707f8ac71be2a3910b457c9a7953aa5"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/oxygenstress.f90": {
+      "bytes": 66696,
+      "sha256": "92c2d871568acb6d48067b78e2e4c98e56e500b91e8c4aa27893e1933a28e07f"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/oxygenstress.o": {
+      "bytes": 47625,
+      "sha256": "6aa974ba2afdf8eba00b1c0157cd18673cd068929db1f5c3170a711009669705"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/probe_kernel_donor.mod": {
+      "bytes": 36537,
+      "sha256": "1ef66137dc1539d56845abf27a661c11ec953fd9888bd84a1f89a74a655ee922"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/readswap.f90": {
+      "bytes": 61302,
+      "sha256": "dbb82339f6d488e7ac5192bc7aa6b8546b0ed370a8ecd3d031225a0e2801f058"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/readswap.o": {
+      "bytes": 134539,
+      "sha256": "f7e41cc822e0eecfa8e91bbfe89445afc9ac20419748faebbb4751ae249c886c"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/restart_publish.dll": {
+      "bytes": 30291,
+      "sha256": "12891a4391d947c4988abed6df01de847aafd8aa73c7821ec6c8e8d5484b7924"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/snow_undrained_root_state.f90": {
+      "bytes": 3547,
+      "sha256": "f75fc263c6cb9f05338f98693fb791e45ec286c7b494f82b2724ff630f7624bf"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/swap.f90": {
+      "bytes": 29413,
+      "sha256": "82b37c566c7d35aa3b1d35897d70d73e989f23ecb4504ffb21fd04617b2e28c0"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/swap.o": {
+      "bytes": 47736,
+      "sha256": "5b5efab7154d84db3dfdc84e59c1ed5d5818fd95282c4b5ab402dc3d174be9df"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/swap_csv_output.f90": {
+      "bytes": 135962,
+      "sha256": "430425e333c1005e8656801cb018a8d17acd595f240e0ab6d9a2bfec39ba8375"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/swap_csv_output.mod": {
+      "bytes": 2955,
+      "sha256": "9cf061d7f26367fe26da8438746e423134b9c0fbeaf813fa68b1047fb9b16388"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/swap_csv_output.o": {
+      "bytes": 297397,
+      "sha256": "0e762f400f67c2db42e47a48f1088610da31d3a0d58287e22e637931fb073482"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/swap_exchange.mod": {
+      "bytes": 1470,
+      "sha256": "1f666015d2741e0835066e4d51345d88165a713dd7f8fe068c3a7a5057ddf876"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/swap_main.f90": {
+      "bytes": 11796,
+      "sha256": "4a45874ec164d601494ebf8a2e7126aa96e7dd6ce9f3343f2690d0fc3e9b0725"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/swap_main.o": {
+      "bytes": 11253,
+      "sha256": "ebb08fe373d8c2057420ebcf79573c70f58fc4b911f17168f3b57324ac67ddc7"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/swapoutput.o": {
+      "bytes": 108454,
+      "sha256": "f64f57828a50b2f8b692e61cdbd852523eb617e71e60e07f3cb40698b415a213"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/thermal_output_snow_calendar_state.f90": {
+      "bytes": 2033,
+      "sha256": "7cc3d72c8e235a68e16e856b20fe1b7fe75a25fafa902f19aec6af0fc5e48ce0"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/thermal_output_snow_calendar_state.o": {
+      "bytes": 8615,
+      "sha256": "55c55333e804f62dfe3a2b797ce8bf6def02fb6ce0d225c6248c625253bbc24f"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/timecontrol.f90": {
+      "bytes": 20042,
+      "sha256": "5fa11fda589ed87de9f7e4deb168bdcbe0da9212dfad8b7d85b1ab901f14347b"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/timecontrol.o": {
+      "bytes": 40996,
+      "sha256": "b9c1446a8676a4fa32a760223e318fbebc74a13ce2e5e78fc728a1f6a1f5914f"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "builds/gardner-finite41-water-O0-v3/bundle/wofost.o": {
+      "bytes": 105790,
+      "sha256": "36af1649a1a29edc122add1b6afd6a8e71d60a462d535468802f5fa4d5c36822"
+    },
+    "controllers-and-audits/CLOSED_GARDNER_FINITE_BACKTRACK41_COMPONENT_FOUR_WAY_INDEPENDENT_V1.json": {
+      "bytes": 10007,
+      "sha256": "32c22d1ae4ba5c73a016f1d62b342b3947a89821e2f4451930e093ffa30ab735"
+    },
+    "controllers-and-audits/CLOSED_GARDNER_FINITE_BACKTRACK41_COMPONENT_SUCCESS_ORIGINAL_LOG_CUSTODY_V1.json": {
+      "bytes": 1755,
+      "sha256": "cd4b31224f25f5853271655059703111bd5c8b6ddc53c29e3e7dc0cb30cd5766"
+    },
+    "controllers-and-audits/gardner-finite-backtrack41-component-api-v1.py": {
+      "bytes": 1810,
+      "sha256": "fdd68fa1cb7725c9447914cbe5feade08588b6f522411b70c07745f3e078afa3"
+    },
+    "controllers-and-audits/gardner-finite-backtrack41-day9-readonly-observe-v1.py": {
+      "bytes": 4137,
+      "sha256": "6b312f437195cd3338b8db4cacff4e44c4be3dd122d3088ce5c645b56ff8a142"
+    },
+    "controllers-and-audits/gardner-finite-backtrack41-day9-readonly-observe-v2.py": {
+      "bytes": 4178,
+      "sha256": "8863aec03d00b68dc99acd19170d7329f83a8d6f5ef42b855379c3941928d643"
+    },
+    "controllers-and-audits/gardner-finite-backtrack41-preserve-component-ubuntu-v1.py": {
+      "bytes": 3724,
+      "sha256": "7139977683101ef9dcf18a23a9f54a6475645d0a1db3242216c4662ffd741aef"
+    },
+    "controllers-and-audits/gardner-finite-backtrack41-preserve-first-windows-v1.py": {
+      "bytes": 2298,
+      "sha256": "2f78814a1d676b3b306d4a60cce7c4fa02f23013d808f0ae62d188ece99798ca"
+    },
+    "controllers-and-audits/gardner-finite-backtrack41-retain-data-proof-v1.py": {
+      "bytes": 2302,
+      "sha256": "5bef24c8ec3d3e450ef464220778f10a95314f6e9c3b24c60bade2473d30d91d"
+    },
+    "controllers-and-audits/gardner-finite-backtrack41-source-inverse-v2.py": {
+      "bytes": 3944,
+      "sha256": "05c356073873d029f93a31e75ad07f34d803bb9a555e6ea7584ad0eb0d1aeb0d"
+    },
+    "controllers-and-audits/gardner-finite-backtrack41-terminal-original-logs-v1.py": {
+      "bytes": 5547,
+      "sha256": "8105b82d168135cd132d29b641cb529fc566c3a2b0d4f40aeac3ad20db08eb59"
+    },
+    "observations/gardner-finite41-retention-O0-v1/RESULT.json": {
+      "bytes": 48411,
+      "sha256": "683e70c2968ab17195879d6e5f8801a08e2267cbff6feb666b21723adc65f674"
+    },
+    "observations/gardner-finite41-retention-O0-v1/compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-finite41-retention-O0-v1/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-finite41-retention-O0-v1/gardner-mixed2-1-snow-paired9-explicit-cde.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-finite41-retention-O0-v1/gardner-mixed2-1-snow-paired9-explicit-cde.stdout": {
+      "bytes": 363,
+      "sha256": "16d27c6c286603f3074299d715932dcbcb561a69e9e23d4781a1e667c765fe6b"
+    },
+    "observations/gardner-finite41-retention-O0-v1/gardner-snow-paired9-explicit-water.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-finite41-retention-O0-v1/gardner-snow-paired9-explicit-water.stdout": {
+      "bytes": 363,
+      "sha256": "7d990601095d40cf2ee14127118e9df5c034ecd13daa2012ce65fcd8a3ce85fb"
+    },
+    "observations/gardner-finite41-retention-O2-v1/RESULT.json": {
+      "bytes": 48408,
+      "sha256": "09b72ae6e2554503d56dd7e8f8e9e6ee61cf8298aa1d9d084c4149d3acfcfb51"
+    },
+    "observations/gardner-finite41-retention-O2-v1/compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-finite41-retention-O2-v1/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-finite41-retention-O2-v1/gardner-mixed2-1-snow-paired9-explicit-cde.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-finite41-retention-O2-v1/gardner-mixed2-1-snow-paired9-explicit-cde.stdout": {
+      "bytes": 363,
+      "sha256": "16d27c6c286603f3074299d715932dcbcb561a69e9e23d4781a1e667c765fe6b"
+    },
+    "observations/gardner-finite41-retention-O2-v1/gardner-snow-paired9-explicit-water.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-finite41-retention-O2-v1/gardner-snow-paired9-explicit-water.stdout": {
+      "bytes": 363,
+      "sha256": "7d990601095d40cf2ee14127118e9df5c034ecd13daa2012ce65fcd8a3ce85fb"
+    },
+    "observations/gardner-finite41-water-O0-v3/RESULT.json": {
+      "bytes": 3394,
+      "sha256": "61583ded663647ade872630b33fb14ee6fda87d075ff5cf0b2fd50000367909a"
+    },
+    "observations/gardner-finite41-water-O0-v3/build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-finite41-water-O0-v3/build.stdout": {
+      "bytes": 101,
+      "sha256": "d021fa9b8bb72bfb22f3a967492ae8e6a333a4ba3ae5c9497610ce5a26a3175f"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/BUILD.json": {
+      "bytes": 49262,
+      "sha256": "3d6bb0af9c71d3abcd11b7d436f6dbae3dc21ec072cc76d964b6e2507bcafdd8"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/accepted-column-1-day-2.zip": {
+      "bytes": 1493448,
+      "sha256": "e717670138a27384f061fcb1ac36b2645ff925a8a0a58e32ad14bb34d86e2e7d"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/accepted-column-1-day-4.zip": {
+      "bytes": 1493467,
+      "sha256": "7da2294c9bde010807e15867bf9ce920efd6b52d8f922d192aa3201bc4bb5635"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/accepted-column-1-day-5.zip": {
+      "bytes": 1493467,
+      "sha256": "52461cf59356d3e0f1670b4b047864b24e66ce41b17c7d415fedde65213e1679"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/accepted-column-1-day-6.zip": {
+      "bytes": 1493498,
+      "sha256": "496c76c34a02bb6f08a70566824590e416e02f77eac559c440cb183243e784c9"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/accepted-column-1-day-7.zip": {
+      "bytes": 1493912,
+      "sha256": "9b311a8a8dcafe9c81ef6e31881854a8f86785c6cd75d492b2cf300df2d7746e"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/daily.jsonl": {
+      "bytes": 7839,
+      "sha256": "003c6f0bfe8b091e36fb7cf1d566b1c4142f801a4d5acb2c07888b9e8e9306f4"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/kernel.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/kernel.stdout": {
+      "bytes": 1103,
+      "sha256": "2051383ef18d538c4c29f242d966007ec71dbb74fee448ee8e2f7867e01c0fc3"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/283.met": {
+      "bytes": 67379,
+      "sha256": "138547fa9f8885a1352de44feba560e88ac45d6b24be66d4e7d26ecc916c72d4"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/283rd$00002.tmp": {
+      "bytes": 244992,
+      "sha256": "3e9dba33807b485c7791c91d5b1b1759bafe5fcd15c2fc8b336305a6fe3badcf"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/donor.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/donor.stdout": {
+      "bytes": 30241,
+      "sha256": "dac89cd367ea76a158d1f82f1b8217543146e9c61377a932f1d884f790d6d5d0"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/fixed-irrigation.irg": {
+      "bytes": 81,
+      "sha256": "eb8d1430b860b8c51a4173708089b595217314eaefa75e48e53a441cae194864"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/grass.crp": {
+      "bytes": 31349,
+      "sha256": "84f138f7e6ba4b20818d3bab15b70c1166b6e355081fb72740f6bc5b2a4884bf"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/maize.crp": {
+      "bytes": 24649,
+      "sha256": "13855f12f18b2a2024a5ee1a82cd398722a6a8c680955d506c6e215b13a92900"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/potato.crp": {
+      "bytes": 31414,
+      "sha256": "5ec8406e555ec4f5958a7c9f405482a66414454fafdf5a24c9c06a861b9098e9"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/result.bal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/result.blc": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/result.end": {
+      "bytes": 772,
+      "sha256": "18a2b10fc57dd24721ea78ea0b8d0aa7fbd2f03058e7221e83f63af354aabba8"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/result_output.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/swap.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/swap.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/swap.swp": {
+      "bytes": 36985,
+      "sha256": "7272ee293010deca533e3a49f3cc0d03faf6eeefbf110fe6963cbb1e2dac8acc"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/swap.wrn": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/gardner-finite41-water-O0-v3/trajectory/original/swaprd$00001.tmp": {
+      "bytes": 20988,
+      "sha256": "cccfa70e74a9f269f994ece51aded941fa595f123e838ffee74973f7a92adb1c"
+    }
+  },
+  "roles": {
+    "water-O0-v3": "V2 ACTUAL 0ee1b0aecfe94a27c6963e0b6515ab4d36242b0e 8 accepted days then240s censor, NOT PASS",
+    "day9-observe": "read-only original V2 native7,100actual HeadCalc entries,0.132575118day in2.914s; NOT qualification",
+    "retention-components": "V3 actual original SDK O0/O2,zero modeldays"
+  },
+  "original_source_BUILD_native_identity_preserved": true,
+  "canonical_admission": false
+}

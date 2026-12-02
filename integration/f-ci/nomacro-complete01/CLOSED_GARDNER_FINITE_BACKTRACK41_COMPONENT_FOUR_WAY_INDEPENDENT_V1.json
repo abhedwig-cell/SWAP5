@@ -1,0 +1,165 @@
+{
+  "status": "FOUR_ACTUAL_WINDOWS_UBUNTU_O0_O2_ORIGINAL_VECTOR_NUMERICAL_COMPONENTS_INDEPENDENT_PASS",
+  "contexts": [
+    {
+      "platform": "WINDOWS",
+      "optimization": "O0",
+      "actual_source": "94150b1036054f96a5175492bcded591794ca698",
+      "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+      "actual_generated_source_sha256": "fe61e334543f2468fc3d9292a0c3445ca4f275b846d8c0292368de00869b8c28",
+      "actual_original_vectors": [
+        {
+          "case": "gardner-snow-paired9-explicit-water",
+          "actual_original_fixture_sha256": "ad318416065e60738859ebbf2ce5f24216a457f08f3fbb807f0adebce90aa51d",
+          "actual_original_alpha": 0.021645,
+          "halvings": 17,
+          "factor": 7.62939453125e-06,
+          "actual_numerical_trial_head": 20519.84715058389,
+          "independent_maximum_representable_factor": "0.00001194025389477134894651109985761947640889865850788399262955223286339290546445706686808044872507760673",
+          "independent_exponential_range_bound": "709.7827128933839967322233899106571455039731487366641630386030577147060593191686814398911079720157034",
+          "all_original_constitutive_inputs_unchanged": true,
+          "finite_literal_state_and_unit_corruption_controls": true,
+          "numerical_bracket_unit_controls_only_not_scientific_forcing": true,
+          "seconds": 0.11919769970700145
+        },
+        {
+          "case": "gardner-mixed2-1-snow-paired9-explicit-cde",
+          "actual_original_fixture_sha256": "c997cac2c93a120272cf5b223282fd8cc8e2cb35d61651d244b6965e412a9bf6",
+          "actual_original_alpha": 0.021645,
+          "halvings": 22,
+          "factor": 2.384185791015625e-07,
+          "actual_numerical_trial_head": 29317.790093863674,
+          "independent_maximum_representable_factor": "2.655610542918878224164230751259768382393619775551089440951899131234330682615475755235590124842332422E-7",
+          "independent_exponential_range_bound": "709.7827128933839967322233899106571455039731487366641630386030577147060593191686814398911079720157034",
+          "all_original_constitutive_inputs_unchanged": true,
+          "finite_literal_state_and_unit_corruption_controls": true,
+          "numerical_bracket_unit_controls_only_not_scientific_forcing": true,
+          "seconds": 0.042663800064474344
+        }
+      ],
+      "actual_qualified_scope": "STATELESS_FINITE_GUARD_AND_MERIT_OPERATOR_ONLY_NOT_HOST_TRIGGER_OR_NATIVE_IDENTITY"
+    },
+    {
+      "platform": "WINDOWS",
+      "optimization": "O2",
+      "actual_source": "94150b1036054f96a5175492bcded591794ca698",
+      "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+      "actual_generated_source_sha256": "fe61e334543f2468fc3d9292a0c3445ca4f275b846d8c0292368de00869b8c28",
+      "actual_original_vectors": [
+        {
+          "case": "gardner-snow-paired9-explicit-water",
+          "actual_original_fixture_sha256": "ad318416065e60738859ebbf2ce5f24216a457f08f3fbb807f0adebce90aa51d",
+          "actual_original_alpha": 0.021645,
+          "halvings": 17,
+          "factor": 7.62939453125e-06,
+          "actual_numerical_trial_head": 20519.84715058389,
+          "independent_maximum_representable_factor": "0.00001194025389477134894651109985761947640889865850788399262955223286339290546445706686808044872507760673",
+          "independent_exponential_range_bound": "709.7827128933839967322233899106571455039731487366641630386030577147060593191686814398911079720157034",
+          "all_original_constitutive_inputs_unchanged": true,
+          "finite_literal_state_and_unit_corruption_controls": true,
+          "numerical_bracket_unit_controls_only_not_scientific_forcing": true,
+          "seconds": 0.0773161998949945
+        },
+        {
+          "case": "gardner-mixed2-1-snow-paired9-explicit-cde",
+          "actual_original_fixture_sha256": "c997cac2c93a120272cf5b223282fd8cc8e2cb35d61651d244b6965e412a9bf6",
+          "actual_original_alpha": 0.021645,
+          "halvings": 22,
+          "factor": 2.384185791015625e-07,
+          "actual_numerical_trial_head": 29317.790093863674,
+          "independent_maximum_representable_factor": "2.655610542918878224164230751259768382393619775551089440951899131234330682615475755235590124842332422E-7",
+          "independent_exponential_range_bound": "709.7827128933839967322233899106571455039731487366641630386030577147060593191686814398911079720157034",
+          "all_original_constitutive_inputs_unchanged": true,
+          "finite_literal_state_and_unit_corruption_controls": true,
+          "numerical_bracket_unit_controls_only_not_scientific_forcing": true,
+          "seconds": 0.033275899942964315
+        }
+      ],
+      "actual_qualified_scope": "STATELESS_FINITE_GUARD_AND_MERIT_OPERATOR_ONLY_NOT_HOST_TRIGGER_OR_NATIVE_IDENTITY"
+    },
+    {
+      "platform": "UBUNTU",
+      "optimization": "O0",
+      "actual_source": "29fa49ad125629ea3c76dc757f62f33258f4edb6",
+      "actual_compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+      "actual_generated_source_sha256": "a5e2c40aa8d1c9ff28f61e58d0e42bf1e210b0a61e581a4f2f6420949e3dd706",
+      "actual_original_vectors": [
+        {
+          "case": "gardner-snow-paired9-explicit-water",
+          "actual_original_fixture_sha256": "ad318416065e60738859ebbf2ce5f24216a457f08f3fbb807f0adebce90aa51d",
+          "actual_original_alpha": 0.021645,
+          "halvings": 17,
+          "factor": 7.62939453125e-06,
+          "actual_numerical_trial_head": 20519.84715058389,
+          "independent_maximum_representable_factor": "0.00001194025389477134894651109985761947640889865850788399262955223286339290546445706686808044872507760673",
+          "independent_exponential_range_bound": "709.7827128933839967322233899106571455039731487366641630386030577147060593191686814398911079720157034",
+          "all_original_constitutive_inputs_unchanged": true,
+          "finite_literal_state_and_unit_corruption_controls": true,
+          "numerical_bracket_unit_controls_only_not_scientific_forcing": true,
+          "seconds": 0.03597509500002616
+        },
+        {
+          "case": "gardner-mixed2-1-snow-paired9-explicit-cde",
+          "actual_original_fixture_sha256": "c997cac2c93a120272cf5b223282fd8cc8e2cb35d61651d244b6965e412a9bf6",
+          "actual_original_alpha": 0.021645,
+          "halvings": 22,
+          "factor": 2.384185791015625e-07,
+          "actual_numerical_trial_head": 29317.790093863674,
+          "independent_maximum_representable_factor": "2.655610542918878224164230751259768382393619775551089440951899131234330682615475755235590124842332422E-7",
+          "independent_exponential_range_bound": "709.7827128933839967322233899106571455039731487366641630386030577147060593191686814398911079720157034",
+          "all_original_constitutive_inputs_unchanged": true,
+          "finite_literal_state_and_unit_corruption_controls": true,
+          "numerical_bracket_unit_controls_only_not_scientific_forcing": true,
+          "seconds": 0.0011337659999526295
+        }
+      ],
+      "actual_qualified_scope": "STATELESS_FINITE_GUARD_AND_MERIT_OPERATOR_ONLY_NOT_HOST_TRIGGER_OR_NATIVE_IDENTITY"
+    },
+    {
+      "platform": "UBUNTU",
+      "optimization": "O2",
+      "actual_source": "29fa49ad125629ea3c76dc757f62f33258f4edb6",
+      "actual_compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+      "actual_generated_source_sha256": "a5e2c40aa8d1c9ff28f61e58d0e42bf1e210b0a61e581a4f2f6420949e3dd706",
+      "actual_original_vectors": [
+        {
+          "case": "gardner-snow-paired9-explicit-water",
+          "actual_original_fixture_sha256": "ad318416065e60738859ebbf2ce5f24216a457f08f3fbb807f0adebce90aa51d",
+          "actual_original_alpha": 0.021645,
+          "halvings": 17,
+          "factor": 7.62939453125e-06,
+          "actual_numerical_trial_head": 20519.84715058389,
+          "independent_maximum_representable_factor": "0.00001194025389477134894651109985761947640889865850788399262955223286339290546445706686808044872507760673",
+          "independent_exponential_range_bound": "709.7827128933839967322233899106571455039731487366641630386030577147060593191686814398911079720157034",
+          "all_original_constitutive_inputs_unchanged": true,
+          "finite_literal_state_and_unit_corruption_controls": true,
+          "numerical_bracket_unit_controls_only_not_scientific_forcing": true,
+          "seconds": 0.024967530000026272
+        },
+        {
+          "case": "gardner-mixed2-1-snow-paired9-explicit-cde",
+          "actual_original_fixture_sha256": "c997cac2c93a120272cf5b223282fd8cc8e2cb35d61651d244b6965e412a9bf6",
+          "actual_original_alpha": 0.021645,
+          "halvings": 22,
+          "factor": 2.384185791015625e-07,
+          "actual_numerical_trial_head": 29317.790093863674,
+          "independent_maximum_representable_factor": "2.655610542918878224164230751259768382393619775551089440951899131234330682615475755235590124842332422E-7",
+          "independent_exponential_range_bound": "709.7827128933839967322233899106571455039731487366641630386030577147060593191686814398911079720157034",
+          "all_original_constitutive_inputs_unchanged": true,
+          "finite_literal_state_and_unit_corruption_controls": true,
+          "numerical_bracket_unit_controls_only_not_scientific_forcing": true,
+          "seconds": 0.0008810090000679338
+        }
+      ],
+      "actual_qualified_scope": "STATELESS_FINITE_GUARD_AND_MERIT_OPERATOR_ONLY_NOT_HOST_TRIGGER_OR_NATIVE_IDENTITY"
+    }
+  ],
+  "actual_original_fixture_and_numerical_results_identical": true,
+  "current_math_source_constant_literal_to_actual_portable_producer": true,
+  "actual_original_log_count": 2,
+  "source_RAW_EOL_identities_separate": true,
+  "new_V2_trigger_and_native_identity_not_qualified_by_this_component": true,
+  "physical_model_days": 0,
+  "model_executions": 0,
+  "canonical_admission": false
+}
