@@ -43,15 +43,19 @@ def metadata(project):
                 reported_stocks_or_fluxes_adjusted=False,automatic_fallback=False,
                 bottom=3,drainage=selected['selectors']['SWDRA'])
 
+def render_budget(before):
+    old=b'(swbotb==3 .and. swsnow==1)'
+    if before.count(old)!=1:raise ValueError('Foreign original no-macro trial receipt selector')
+    after=before.replace(old,b'swbotb==3',1)
+    assert after.replace(b'.or. swbotb==3)) then',b'.or. (swbotb==3 .and. swsnow==1))) then',1)==before
+    return after
+
 def budget_path(output,project,original):
     record=metadata(project)
     if record is None:return original
     original=Path(original)
     if original.resolve()!=(Path(__file__).parent/'hybrid_step_budget.f90').resolve():raise ValueError('Foreign Cauchy trial-budget owner')
-    before=original.read_bytes();old=b'(swbotb==3 .and. swsnow==1)'
-    if before.count(old)!=1:raise ValueError('Foreign original no-macro trial receipt selector')
-    after=before.replace(old,b'swbotb==3',1)
-    assert after.replace(b'.or. swbotb==3)) then',b'.or. (swbotb==3 .and. swsnow==1))) then',1)==before
+    before=original.read_bytes();after=render_budget(before)
     path=Path(output)/'hybrid_step_budget.f90';path.write_bytes(after)
     (Path(output)/'TILLAGE48_CAUCHY_BUDGET_BUILD_V3.json').write_text(json.dumps(dict(record,before_sha256=hashlib.sha256(before).hexdigest(),after_sha256=hashlib.sha256(after).hexdigest(),only_explicit_selected_Cauchy_source_copy_changed=True),indent=2)+'\n')
     return path

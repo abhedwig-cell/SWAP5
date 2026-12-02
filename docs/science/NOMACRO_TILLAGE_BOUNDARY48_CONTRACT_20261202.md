@@ -235,3 +235,13 @@ unrun shallow tabulated4 composition using existing V2, and continue the
 remaining management/model/drainage cohort. Old failures and censors retain
 their original roles. No complete migration or generic historical denominator
 is established by these component results.
+
+The first genuine94cd0c1b6e951a2ae1198561225cecd95f39885f V3 O0/O2 builds
+compile, but validate_bundle still compares their selected Cauchy budget SHA
+to the unrendered common source. Both runtime attempts stop before any
+trajectory/model day. Keep original commands and stderr as source-comparator
+refusals. The corrected validator compares every selected budget byte with
+the exact original-source renderer and its actual BUILD SHA. Other numerical
+policies retain their existing literal comparator. No scientific threshold
+or reference identity is relaxed. Fresh current builds are required; old
+BUILD metadata is not rewritten.

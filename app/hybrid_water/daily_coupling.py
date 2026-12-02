@@ -493,6 +493,12 @@ def validate_bundle(bundle, reference, project):
         raise ValueError('Bundle project differs')
     for key, name in [('host', 'daily_host.py'), ('adapter', 'donor_adapter.f90'),
                       ('driver', 'main.f90'), ('budget_source', 'hybrid_step_budget.f90')]:
+        if key=='budget_source':
+            from active_tillage48_cauchy_polish import POLICY as CAUCHY_POLISH,render_budget as render_Cauchy_budget
+            if project.water_polish_policy==CAUCHY_POLISH:
+                actual=(bundle/name).read_bytes()
+                if actual!=render_Cauchy_budget((h.APP/name).read_bytes()) or identity[key]!=h.sha(bundle/name):raise ValueError('Foreign explicitly selected no-macro Cauchy trial receipt source')
+                continue
         if key == 'budget_source' and (lower or not meta['binding']['budget_retry']):
             continue
         if identity[key] != h.sha(h.APP / name):
