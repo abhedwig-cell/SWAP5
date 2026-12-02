@@ -27,7 +27,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
         soil_water_top_boundary_result_t, SW_TOP_BOUNDARY_AVAILABLE, &
         SW_TOP_BOUNDARY_REGIME_FLUX, SW_TOP_BOUNDARY_REGIME_HEAD, &
         CONSTITUTIVE_DEMAND_WATER_CONTENT, CONSTITUTIVE_DEMAND_CAPACITY, evaluate_resistive_bottom_boundary, &
-        macropore_storage_coupling_provider_t
+        macropore_storage_coupling_provider_t, macropore_evaluation_failed
    use MOD_arrays,         only: mabbc
    use MOD_params,         only: nihil
    use MOD_grid,           only: legacy_numnod => numnod, legacy_z => z, legacy_dz => dz, legacy_disnod => disnod
@@ -801,6 +801,11 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
          if (.not.flnonconv .and. dabs(sum1) <= CritDevBalTot) then
             fsi_ws%unsaturated_flags(1:3) = .false.
             call vector_F(1)
+            if (typed_bottom_invalid) then
+               state%fldecdt=.true.
+               ctx%control%request_dt_reduction=.true.
+               return
+            end if
             sump = 0.5d0*dot_product(fsi_ws%residual(1:NN),fsi_ws%residual(1:NN))
             sum1 = sum(fsi_ws%residual(1:NN))
             Fmax = maxval(abs(fsi_ws%residual(1:NN)))
@@ -1307,6 +1312,9 @@ subroutine boundtop_state_bridge(task)
           associated(evaluation_context%macropore)) then
          call evaluation_context%macropore%evaluate_rate(state%h(1:numnod),state%theta(1:numnod), &
               provider_macropore_exchange,provider_macropore_rate_active,provider_macropore_surface_area_fraction)
+         if (macropore_evaluation_failed(evaluation_context%macropore)) then
+            typed_bottom_invalid=.true.;return
+         end if
          if (.not.ieee_is_finite(provider_macropore_surface_area_fraction) .or. &
              provider_macropore_surface_area_fraction<0.0d0 .or. provider_macropore_surface_area_fraction>1.0d0) &
               error stop 'HeadCalc: candidate macropore surface-area fraction unavailable'
@@ -1322,6 +1330,9 @@ subroutine boundtop_state_bridge(task)
               provider_dynamic_top_result%macropore_pond_requested_lateral_cm)
          call evaluation_context%macropore%evaluate_rate(state%h(1:numnod),state%theta(1:numnod), &
               provider_macropore_exchange,provider_macropore_rate_active,provider_macropore_surface_area_fraction)
+         if (macropore_evaluation_failed(evaluation_context%macropore)) then
+            typed_bottom_invalid=.true.;return
+         end if
       end if
       if (.not. provider_dynamic_top_result%carries_surface_mass_terms) &
            error stop 'HeadCalc: dynamic top-boundary provider omitted surface mass terms'
@@ -1440,6 +1451,7 @@ subroutine vector_F(iTask)
 !  take care of top BC
    provider_macropore_partition_evaluated = .false.
    call boundtop_state_bridge(2)
+   if (typed_bottom_invalid) return
 
 !  depending on iTask
    if (swmacro == 1) then
@@ -1453,6 +1465,9 @@ subroutine vector_F(iTask)
       if (.not. provider_macropore_partition_evaluated .and. .not. fsi_ws%unsaturated_flags(3)) then
          call evaluation_context%macropore%evaluate_rate(state%h(1:numnod),state%theta(1:numnod), &
               provider_macropore_exchange,provider_macropore_rate_active)
+         if (macropore_evaluation_failed(evaluation_context%macropore)) then
+            typed_bottom_invalid=.true.;return
+         end if
       end if
    else
       provider_macropore_rate_active=.false.
@@ -1702,12 +1717,18 @@ subroutine jacobian_F()
          call storage_provider%evaluate_storage_coupling(state%h(1:numnod),state%theta(1:numnod), &
               state%dimoca(1:numnod),provider_macropore_dqdh,provider_macropore_rate_active, &
               storage_left,storage_right,storage_diagonal_restore,storage_coupling_available)
+         if (macropore_evaluation_failed(evaluation_context%macropore)) then
+            typed_bottom_invalid=.true.;return
+         end if
          provider_macropore_derivative_available=storage_coupling_available
       class default
       call evaluation_context%macropore%evaluate_derivative(state%h(1:numnod),state%theta(1:numnod), &
            state%dimoca(1:numnod),provider_macropore_dqdh,provider_macropore_derivative_available, &
            provider_macropore_rate_active)
       end select
+      if (macropore_evaluation_failed(evaluation_context%macropore)) then
+         typed_bottom_invalid=.true.;return
+      end if
       if (provider_macropore_rate_active .and. .not.provider_macropore_derivative_available) &
            error stop 'HeadCalc: active macropore derivative unavailable'
       if (provider_macropore_rate_active) &

@@ -160,6 +160,15 @@ module mod_soil_water_solver_contract
      procedure(macropore_storage_coupling_ifc), deferred :: evaluate_storage_coupling
   end type macropore_storage_coupling_provider_t
 
+  ! Opt-in failure channel for bounded coupled evaluations. Existing provider
+  ! vtables/signatures remain unchanged. A failed trial is not inactive physics.
+  type, abstract, extends(macropore_storage_coupling_provider_t), public :: fallible_macropore_storage_provider_t
+   contains
+     procedure(macropore_evaluation_failed_ifc), deferred :: evaluation_failed
+  end type fallible_macropore_storage_provider_t
+
+  public :: macropore_evaluation_failed
+
   type, public :: hydraulic_evaluation_context_t
      class(constitutive_hydraulics_provider_t), pointer :: constitutive => null()
      class(source_sink_provider_t), pointer :: source_sink => null()
@@ -262,6 +271,10 @@ module mod_soil_water_solver_contract
   public :: evaluate_resistive_bottom_boundary
 
   abstract interface
+     logical function macropore_evaluation_failed_ifc(self) result(failed)
+       import :: fallible_macropore_storage_provider_t
+       class(fallible_macropore_storage_provider_t), intent(in) :: self
+     end function macropore_evaluation_failed_ifc
      subroutine constitutive_evaluate_ifc(self, pressure_head, water_content, conductivity, capacity, dconductivity_dhead)
        import :: constitutive_hydraulics_provider_t, real64
        class(constitutive_hydraulics_provider_t), intent(in) :: self
@@ -354,6 +367,15 @@ module mod_soil_water_solver_contract
   end interface
 
 contains
+
+  logical function macropore_evaluation_failed(provider) result(failed)
+    class(macropore_exchange_provider_t), intent(in) :: provider
+    failed=.false.
+    select type(provider)
+    class is(fallible_macropore_storage_provider_t)
+       failed=provider%evaluation_failed()
+    end select
+  end function macropore_evaluation_failed
 
   subroutine default_set_candidate_pond_lateral(self, amount_cm)
     class(macropore_exchange_provider_t), intent(inout) :: self

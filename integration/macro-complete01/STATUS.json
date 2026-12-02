@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "NATIVE_ACTIVE_CANDIDATE_COMPOSITION_QUALIFIED_TRUE_HOST_PROPOSAL_AND_PHASE_OWNER_OPEN",
+  "stage": "NATIVE_ACTIVE_CANDIDATE_AND_RECOVERABLE_HOST_FAILURE_QUALIFIED_FULL_MATERIAL_PROVIDER_OPEN",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -11,7 +11,7 @@
   "MACRO_NUMERICAL_QUALIFICATION": "PARTIAL_NATIVE_PROCESS_HISTORY_FLUX_AND_BOUNDED_REUSE; FULL_HOST_AND_APPLICATION_GATES_OPEN",
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
   "MACRO_RELEASE_READINESS": "NOT_READY",
-  "current_hypothesis": "Native active candidate composition now preserves actual cell water, derives contact/relative pressure without rounded total repacking, appends consistent node history and reconstructs current T. Source32 composition plus bounded prefix and actual flux uses7586work; two-node actual geometry snapshots and prescribed conservative transfer pass. O0/O2, real128 and existing default regression pass. Retained endpoints are supplied, not a native solved step. Host solve/commit, phase/death/MB ownership and original application gates remain open; day66 UNKNOWN, full science RouteC.",
+  "current_hypothesis": "Active candidate composition and actual flux are qualified separately. The real Richards host now has an opt-in recoverable source-failure channel, with unchanged old provider slots/defaults. Four controlled native failures per optimization return retry; accepted base and direct halfdt retry are exact, and preceding HeadCalc is a fatal negative control. Healthy hydraulic bits and existing geometry regression remain exact. The actual bounded material provider and new-law coupled solve/commit remain open; day66 UNKNOWN, full science RouteC.",
   "first_code_change": "src/legacy/b1_10_port/headcalc.f90: reuse unchanged criteria; refresh macro rates/residual at provisional convergence. Existing typed legacy-fldtmin validation stays unchanged.",
   "interfaces_changed": [
     "Explicit experimental native retain_water_supported_macropore_geometry component; existing runtime default unchanged.",
@@ -21,7 +21,8 @@
     "Explicit native chronological common-reference reconstruction with actual partial source rule and age-coordinate geometry integration; defaults unchanged.",
     "Explicit native continuous-birth growing-history domain flux with current/birth reference reconstruction and shared query budget; default runtime remains unchanged.",
     "Opaque finite-horizon age-kernel scratch cache and optional uncertainty-propagating prefix reuse; default runtime unchanged.",
-    "Explicit native active-continuation candidate builder, actual-stock pooled contact view and optional validated node-frame indices; defaults unchanged."
+    "Explicit native active-continuation candidate builder, actual-stock pooled contact view and optional validated node-frame indices; defaults unchanged.",
+    "Opt-in fallible storage-provider subtype and immediate native HeadCalc refusal checks; existing base/storage slots and default behavior retained."
   ],
   "invariants_affected": [
     "same-state coupled residual before accepted publication",
@@ -38,7 +39,7 @@
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Compose a genuine native coupled proposal with accepted state fixed and actual candidate stocks in every rate evaluation. One shared counter must include every root/Jacobian evaluation, prefix construction and final acceptance. Then qualify genuine hydraulic rejection/rollback/smaller retry, inactive/phase/geometry ownership and production persistence before original application gates.",
+  "next_action": "Use this recoverable channel in the real bounded material provider with accepted state fixed, actual candidate macro stocks, validated node indices and reusable prefix. Count all evaluations and final same-state acceptance against one20000-work proposal budget; then qualify new-law hydraulic rejection/rollback/smaller retry and persistence before original application gates.",
   "recovery_point": "integration/macro-complete01/STATUS.json; CONTRACT.md; RECONCILIATION.json",
   "baseline_discriminator": {
     "optimization": "O0",
@@ -393,7 +394,9 @@
     "native_prefix_cache_qualification": "SCIENCE03_PREFIX_CACHE_QUALIFICATION.json",
     "native_prefix_cache_preservation": "SCIENCE03_PREFIX_CACHE_PRESERVATION.json",
     "native_material_candidate_qualification": "SCIENCE03_MATERIAL_CANDIDATE_QUALIFICATION.json",
-    "native_material_candidate_preservation": "SCIENCE03_MATERIAL_CANDIDATE_PRESERVATION.json"
+    "native_material_candidate_preservation": "SCIENCE03_MATERIAL_CANDIDATE_PRESERVATION.json",
+    "native_provider_failure_qualification": "SCIENCE03_PROVIDER_FAILURE_QUALIFICATION.json",
+    "native_provider_failure_preservation": "SCIENCE03_PROVIDER_FAILURE_PRESERVATION.json"
   },
   "storage_last_operation_note": "The initial start retry failed safely while the shared register was locked. A later start succeeded; own task is active. Cleanup preview completed: no eligible own resources, one already absent historical worktree blocker, no deletion attempted. Active sources/builds/evidence dependencies retained."
 }
