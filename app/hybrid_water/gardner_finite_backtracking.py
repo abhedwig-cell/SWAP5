@@ -155,11 +155,7 @@ def require_project(project):
     return item
 
 
-def apply_build(output,donor_build,project,patched):
-    if require_project(project) is None:return patched
-    output=Path(output);(output/(MODULE+'.f90')).write_text(source(),encoding='cp1252')
-    (output/(NATIVE+'.f90')).write_text(native_source(),encoding='cp1252')
-    path=output/'headcalc.f90';text=path.read_text(encoding='cp1252')
+def head_source(text):
     anchor='   implicit none';assert anchor in text
     text=text.replace(anchor,'   use '+MODULE+',only:finite_newton_trial,merit_bracket_next\n   use MOD_grid,only:layer\n   use MOD_MvG,only:iHWCKmodel\n'+anchor,1)
     anchor='   real(8)                          :: factmax, factmax1, sump, sum1, sumold, deviat, q1\n';assert text.count(anchor)==1
@@ -180,9 +176,11 @@ def apply_build(output,donor_build,project,patched):
     text=text.replace(anchor,extra+anchor)
     anchor='         factor = factor / 3.0d0';assert text.count(anchor)==1
     text=text.replace(anchor,'         call merit_bracket_next(gardner_mass_origin,sum1,sump,gardner_lower,gardner_upper,factor)')
-    path.write_text(text,encoding='cp1252')
+    return text
+
+
+def macro_source(text):
     import re
-    path=output/'macropore.f90';text=path.read_text(encoding='cp1252')
     begin='    subroutine hybrid_macro_checkpoint(';end='    end subroutine hybrid_macro_checkpoint'
     assert text.count(begin)==text.count(end)==1
     lo=text.index(begin);hi=text.index(end,lo)+len(end);body=text[lo:hi]
@@ -191,7 +189,44 @@ def apply_build(output,donor_build,project,patched):
     for flag,anchor in [('.true.','        read(unit,iostat=ios) trailing'),('.false.','      end if\n      close(unit)')]:
         assert body.count(anchor)==1
         body=body.replace(anchor,'        call gardner_numerical_checkpoint(unit,'+flag+')\n'+anchor)
-    text=text[:lo]+body+text[hi:];path.write_text(text,encoding='cp1252')
+    return text[:lo]+body+text[hi:]
+
+
+def restore_head_source(text,project):
+    if require_project(project) is None:return text
+    candidate=text
+    parts=['   use '+MODULE+',only:finite_newton_trial,merit_bracket_next\n','   use MOD_grid,only:layer\n','   use MOD_MvG,only:iHWCKmodel\n','   real(8)::gardner_lower,gardner_upper,gardner_mass_origin\n','   integer::gardner_halvings\n','   logical::gardner_trial_valid\n','      gardner_lower=0d0;gardner_upper=1d0\n','      gardner_mass_origin=sum(F(1:NN))\n']
+    for part in parts:
+        if text.count(part)!=1:raise ValueError('Foreign complete Gardner numerical HeadCalc extension')
+        text=text.replace(part,'')
+    start='         if(fldtmin.and.numbit>MaxIt)factor=min(factor,factmax1)'
+    end='!        update theta'
+    if text.count(start)!=1 or text.count(end)!=1:raise ValueError('Foreign complete Gardner finite trial seam')
+    lo=text.index(start);hi=text.index(end,lo);text=text[:lo]+text[hi:]
+    for after,before in [('factmax1 = min(factor, 1.0d0, 1.0d0 / factmax)','factmax1 = min(1.0d0, 1.0d0 / factmax)'),('         call merit_bracket_next(gardner_mass_origin,sum1,sump,gardner_lower,gardner_upper,factor)','         factor = factor / 3.0d0')]:
+        if text.count(after)!=1:raise ValueError('Foreign complete Gardner numerical bracket body')
+        text=text.replace(after,before)
+    if head_source(text)!=candidate:raise ValueError('Incomplete Gardner numerical source roundtrip')
+    return text
+
+
+def restore_macro_source(text,project):
+    if require_project(project) is None:return text
+    candidate=text
+    for part in ['      use '+NATIVE+',only:gardner_numerical_checkpoint\n',*['        call gardner_numerical_checkpoint(unit,'+flag+')\n' for flag in ['.true.','.false.']]]:
+        if text.count(part)!=1:raise ValueError('Foreign complete Gardner numerical native extension')
+        text=text.replace(part,'')
+    if macro_source(text)!=candidate:raise ValueError('Incomplete Gardner native source roundtrip')
+    return text
+
+
+def apply_build(output,donor_build,project,patched):
+    if require_project(project) is None:return patched
+    output=Path(output)
+    (output/(MODULE+'.f90')).write_text(source(),encoding='cp1252')
+    (output/(NATIVE+'.f90')).write_text(native_source(),encoding='cp1252')
+    for name,render in [('headcalc.f90',head_source),('macropore.f90',macro_source)]:
+        path=output/name;path.write_text(render(path.read_text(encoding='cp1252')),encoding='cp1252')
     return [MODULE,NATIVE,*patched]
 
 

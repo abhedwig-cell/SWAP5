@@ -90,7 +90,8 @@ def validate_source(bundle,project,identity,reference):
     original_meteo=(Path(reference)/'build/swap-selected/MOD_meteo.f90').read_text(encoding='cp1252')
     equal('MOD_meteo.f90',exact_partition(original_meteo))
     from implicit_closed_desaturation import restore as restore_desaturation
-    source=restore_desaturation(actual('headcalc.f90'))
+    from gardner_finite_backtracking import restore_head_source,restore_macro_source
+    source=restore_desaturation(restore_head_source(actual('headcalc.f90'),project))
     if not selected['swkimpl']:source=inverse(source,head,HEAD_TEMPLATE)
     template=('   use hybrid_step_budget, only: projected_water_residual\n\n   implicit none\n'
         '         if (abs(budget_total+budget_step)>1d-10*(t1900-budget_start+dt)) flnonconv=.true.\n')
@@ -151,7 +152,7 @@ def validate_source(bundle,project,identity,reference):
         event='      use hybrid_implicit_pond_event_state,only:assert_no_implicit_pond_event\n'
         expected=state.replace(expected,root+event,event+root)
     from implicit_hydraulic_state import restore_macro
-    parent_macro=restore_macro(actual('macropore.f90'),project)
+    parent_macro=restore_macro(restore_macro_source(actual('macropore.f90'),project),project)
     body=parent_macro.split(begin,1)[1].split(end,1)[0]
     if body!=expected:raise ValueError('Foreign complete original undrained Snow checkpoint procedure')
     raw=(originals/'integral.f90').read_text(encoding='cp1252');stock=(originals/'watstor.f90').read_text(encoding='cp1252')

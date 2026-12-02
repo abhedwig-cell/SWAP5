@@ -1,0 +1,11 @@
+{
+  "status": "COMPILED_FIRST_HOST_REFUSED_BY_ORIGINAL_SNOW_SOURCE_OWNER_BEFORE_MODEL",
+  "actual_source": "74a4388c95b66ce98a4c701534e0e4a01b465aef",
+  "actual_BUILD_sha256": "8936efd8792ccc30cead37660e1818b3c21353aa8889ffdad0e50b40db04eef4",
+  "actual_model_executions": 0,
+  "actual_model_days": 0,
+  "reason": "Original explicit Snow parent source guard did not yet recognize the exact new numerical/native source extension",
+  "fix": "Typed exact inverse with checked full re-render; original parent comparison remains mandatory",
+  "physical_generated_code_changed_by_fix": false,
+  "old_FAILED_role_preserved": true
+}
