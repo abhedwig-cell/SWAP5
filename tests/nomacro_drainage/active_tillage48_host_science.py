@@ -9,6 +9,24 @@ from historical_tspack_archive_science import ledger
 from original_tillage_composition38_native_audit import crc64 as bit_crc64
 SHA=lambda b:hashlib.sha256(b).hexdigest()
 PHYSICAL='be602460e1f008522cf7d430c646d84f1fe0fdaa949dcde029e89da9b6303828'
+ORIGINAL_CRITICAL_HEAD_CM=-1e-2
+
+def original_zero_entry_water(parameters,head):
+ """Independent original zero-entry MvG law, including its critical secant.
+
+ Original MOD_MvG_functions: h_crit; calc_cofgen_extra26/27; WatCon.
+ The current retained soil inputs have zero air entry. No production function
+ or cached value is used to calculate this reference.
+ """
+ assert parameters[8]==0.0,'Outside the retained zero-air-entry input scope'
+ residual,saturated,_,alpha,_,power,exponent=parameters[:7]
+ analytic=lambda pressure:residual+(saturated-residual)/(1+abs(alpha*pressure)**power)**exponent
+ critical=analytic(ORIGINAL_CRITICAL_HEAD_CM)
+ capacity=(saturated-critical)/(-ORIGINAL_CRITICAL_HEAD_CM)
+ if head>=0:water=saturated
+ elif head>ORIGINAL_CRITICAL_HEAD_CM:water=min(saturated,critical+capacity*(head-ORIGINAL_CRITICAL_HEAD_CM))
+ else:water=analytic(head)
+ return water,critical,capacity
 
 # Independent byte contributions derived from the retained serial bit observer.
 _CRC_TABLE=tuple(bit_crc64(bytes([v])) for v in range(256))
@@ -58,6 +76,7 @@ def observe(profile,compiled,inputs,resolve_path=Path):
    f=row['external_flux_cm'];prefix+=sum(row['stock_start_cm'])-sum(row['stock_end_cm'])+sum(f[:7])-sum(f[7:]);prefix_max=max(prefix_max,abs(prefix));assert abs(prefix)<=Decimal('1e-10')
  rho=[float(v['BDENS']) for v in base_parameters];initial_rho=list(rho);previous_rain=0.0;index=1
  nvalue=[float(v['NPAR']) for v in base_parameters];slope=[0.0]*affected;selected_type=None;density_error=parameter_error=0.0;native=[]
+ critical_cache_error=water_law_error=0.0;critical_linear_native_samples=0
  for row in rows:
   day=row['day'];before=list(rho)
   if day in event_days:selected_type,intensity,mechanical_horizons=event_days[day]
@@ -125,7 +144,11 @@ def observe(profile,compiled,inputs,resolve_path=Path):
   for node,layer in enumerate(fields['layer']):
    par=p[(layer-1)*nc:layer*nc];hyd=h[node*nc:(node+1)*nc]
    assert hyd[:12]==par[:12] and hyd[24]==hyd[1]-hyd[0] and fields['residual'][node]==hyd[0] and fields['saturated'][node]==hyd[1]
-   head=fields['pressure'][node];theta=par[1] if head>=0 else par[0]+(par[1]-par[0])*(1+abs(par[3]*head)**par[5])**(-par[6])
+   head=fields['pressure'][node];theta,critical,capacity=original_zero_entry_water(par,head)
+   critical_cache_error=max(critical_cache_error,abs(hyd[25]-critical),abs(hyd[26]-capacity))
+   assert close(hyd[25],critical) and close(hyd[26],capacity)
+   if ORIGINAL_CRITICAL_HEAD_CM<head<0:critical_linear_native_samples+=1
+   water_law_error=max(water_law_error,abs(theta-fields['water'][node]))
    assert abs(theta-fields['water'][node])<=1e-10
   assert abs(math.fsum(v*d for v,d in zip(fields['water'],fields['dz']))-row['stock_end_cm'][0])<=1e-10 and pond==row['stock_end_cm'][1]
   state=row['active_tillage_state'];assert state['sha256']==SHA(part) and state['bytes']==total and state['clock']==t and state['nraidt']==rain
@@ -142,4 +165,4 @@ def observe(profile,compiled,inputs,resolve_path=Path):
    warm=(full/'original'/name).read_bytes().splitlines(keepends=True);actual=(out/'original'/name).read_bytes().splitlines(keepends=True)
    assert len(warm)==q['days'] and actual==warm[low:high],(name,low,high)
   cold.append(dict(start=low,end=high,complete_native_and_actual_tillage_output_exact=True))
- return dict(status='ACTUAL_GENERAL_CALENDAR_TILLAGE_INDEPENDENT_LAWS_HYDRAULICS_PRIVATE_STATE_BALANCES_AND_COLD_OUTPUT_PASS',case=q['case'],management_types=len(by_type),affected_horizons=affected,affected_depth_cm=bottoms[affected],affected_nodes=ncp,selected_type_sequence=[v[0] for v in event_days.values()],event_mechanical_horizon_sequence=[v[2] for v in event_days.values()],actual_binary_producer=q['actual_binary_producer_source'],actual_BUILD_sha256=SHA(meta_raw),days=q['days'],budgets=budgets,every_water_prefix_max_cm=str(prefix_max),maximum_density_error=density_error,maximum_parameter_relative_error=parameter_error,native=native,cold=cold,compiler_executions=0,model_executions=0)
+ return dict(status='ACTUAL_GENERAL_CALENDAR_TILLAGE_INDEPENDENT_LAWS_HYDRAULICS_PRIVATE_STATE_BALANCES_AND_COLD_OUTPUT_PASS',case=q['case'],management_types=len(by_type),affected_horizons=affected,affected_depth_cm=bottoms[affected],affected_nodes=ncp,selected_type_sequence=[v[0] for v in event_days.values()],event_mechanical_horizon_sequence=[v[2] for v in event_days.values()],actual_binary_producer=q['actual_binary_producer_source'],actual_BUILD_sha256=SHA(meta_raw),days=q['days'],budgets=budgets,every_water_prefix_max_cm=str(prefix_max),maximum_density_error=density_error,maximum_parameter_relative_error=parameter_error,constitutive_reference='ORIGINAL_ZERO_AIR_ENTRY_MVG_WITH_CRITICAL_SECANT',original_critical_head_cm=ORIGINAL_CRITICAL_HEAD_CM,maximum_critical_cache_error=critical_cache_error,maximum_water_law_error=water_law_error,critical_linear_native_samples=critical_linear_native_samples,native=native,cold=cold,compiler_executions=0,model_executions=0)

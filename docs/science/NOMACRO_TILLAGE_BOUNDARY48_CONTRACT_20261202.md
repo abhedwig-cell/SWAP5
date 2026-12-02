@@ -245,3 +245,33 @@ the exact original-source renderer and its actual BUILD SHA. Other numerical
 policies retain their existing literal comparator. No scientific threshold
 or reference identity is relaxed. Fresh current builds are required; old
 BUILD metadata is not rewritten.
+
+The actual7bda4cb5f64ca976957f06796bbd10487fc725ef V3 Cauchy3 short hosts
+pass, and both full35-day/eight-cold host executions finish. The independent
+analytical-only water/head comparison then refuses one original wet-entry
+sample: day10,node52,layer4,head-0.0011533714873564408cm. Actual water
+0.3640739763331474 differs from bare MvG0.3640739917592027 by
+1.542605526649865e-8. Original source defines hcrit=-1e-2cm and the secant
+between(theta(hcrit),hcrit) and(theta_s,0); the analytical-only observer had
+omitted this branch. All native critical-cache errors independently equal0.
+
+Fresh actual original MOD_MvG_functions source and real initialization are
+compiled/linked at O0/O2. Seven direct WatCon calls use the actual native
+layer4 parameters; no dynamic SWAP task or model day executes. Original
+critical-reference errors equal0, while the bare analytical reference retains
+the same1.542605526649865e-8 counterexample. Data
+42fb9f97b9cfe8e0814b852416c62b54415fb43f, archiveSHA256
+3f4238621c4cd22ef1b81ae6dafaa6115998f140d452a56c86b0873aa2170318,
+preserves the original observer refusals, complete original host/native/cold
+streams, initial comparator refusals and these genuine original-function
+components before the observer correction.
+
+Correct only the independent observer for the retained zero-air-entry input
+scope: derive the original critical secant directly from the independent
+parameters and verify both native critical caches under the existing
+coefficient criterion. Retain the existing1e-10 water/head comparison and
+all mass/native/cold assertions. No production source, physical equation,
+numerical policy, input or BUILD changes. Reobserve saved35-day/cold streams
+without another model period; record the actual original binary producer
+and current observation method separately. The original analytical-only
+refusals remain immutable evidence of an incomplete comparison reference.
