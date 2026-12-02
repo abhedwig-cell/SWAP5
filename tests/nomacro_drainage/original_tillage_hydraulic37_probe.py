@@ -31,7 +31,7 @@ def diagnostic(raw):
       '      if(mode/=1.or.(model/=1.and.model/=2))error stop "diagnostic role"',
       '      if(density/=1000d0.and.density/=1250d0.and.density/=1325d0)error stop "original TEST density required"',
       '      if(any(iHWCKmodel(1:NumLay)/=1).or.fl_use_tables.or.fl_use_kh_power)error stop "analytic original input required"',
-      '      MaxNumSoilCP=NumNod;MaxNumSoilHo=NumLay;i_n_model=model',
+      '      MaxNumSoilCP=NumNod;MaxNumSoilHo=NumLay;i_n_model=model;iRedist=1',
       '      if(allocated(Rho_last))deallocate(Rho_last)',
       '      allocate(Rho_last(NumLay));Rho_last=Bdens(1:NumLay)',
       '      before=ParamVG(1:10,1);old_density=Bdens(1)',
