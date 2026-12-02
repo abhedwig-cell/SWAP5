@@ -47,8 +47,9 @@ must remain literal. A daily rainfall total must not be substituted for it.
 A cold reader stages the complete component and envelope without writing live
 physical state. It validates dimensions, binding, clock, field definedness,
 finite values, exact length and checksum before any apply. The pending state
-is applied once at the start of the actual day branch, before the existing
-output day-begin, TimeControl and Meteo calls. This preserves the ordering of
+is applied once before the initial physical receipt, refreshing the original
+derived water-stock cache through original WatStor. The day-branch hook is then
+a no-op. Both positions precede output day-begin, TimeControl and Meteo calls. This preserves the ordering of
 the original caller: subsequent Meteo may update forcing normally before
 DoTillage(2). Applying after Meteo could incorrectly overwrite new weather.
 
@@ -88,3 +89,12 @@ source bridges. Unchanged qualified model periods must not be repeated.
 
 Full historical functional closure stays PARTIAL_DENOMINATOR_UNKNOWN; whole
 scientific equivalence stays NOT_QUALIFIED; the fixed named RC3 is unchanged.
+
+The first actual35day host trajectory passes water guards, but its cold reader
+exposes the old-initialization stock cache (217.5146352840741cm versus the actual
+217.52620539752664cm accepted day1 stock). Heads already agree exactly; the coupled
+native water agrees with the accepted physical state. Applying that fully
+validated state and original WatStor before the first receipt corrects this
+ordering defect. The failed reader and its original trajectory remain distinct.
+A fresh program/native qualification is required; no old BUILD or checkpoint
+binding is rewritten to the changed reader.

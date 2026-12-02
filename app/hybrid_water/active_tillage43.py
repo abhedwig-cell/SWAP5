@@ -91,7 +91,7 @@ def binding(project):
 def metadata(project):
     if not enabled(project):return None
     return dict(**require_project(project),binding=binding(project),source_sha256=SHA(Path(__file__).read_bytes()),
-                original_private_source_sha256=physical.ORIGINAL_SHA,apply_order='before original output day-begin, TimeControl2 and Meteo2',
+                original_private_source_sha256=physical.ORIGINAL_SHA,apply_order='before initial physical receipt with original WatStor cache refresh; before day-begin and Meteo2',
                 process_equations_or_nraidt_substitution_changed=False)
 
 def crc64(raw):
@@ -212,7 +212,10 @@ if(.not.pending)return
 if(t1900/=pending_clock)error stop 'Stale tillage restore clock'
 call hybrid_tillage_restore_coupled(pending_state,binding,ok)
 if(.not.ok)error stop 'Active tillage restore refused'
-nraidt=pending_rain;pending=.false.
+nraidt=pending_rain
+! Refresh the original derived stock cache from the restored actual water.
+call watstor()
+pending=.false.
 end subroutine
 subroutine tillage_witness()
 use variables,only:t1900
@@ -257,7 +260,9 @@ def apply_build(output,donor_build,project,patched):
     path.write_text(text.replace(old,old+'\n         call tillage_apply()',1),encoding='cp1252')
     path=output/'swap_main.f90';text=path.read_text(encoding='cp1252')
     old='use MOD_grid, only: numnod';assert text.count(old)==1
-    text=text.replace(old,'use '+MODULE+',only:tillage_witness\n'+old,1)
+    text=text.replace(old,'use '+MODULE+',only:tillage_apply,tillage_witness\n'+old,1)
+    old='   call hybrid_original_output_initial_emit()';assert text.count(old)==1
+    text=text.replace(old,'   call tillage_apply()\n'+old,1)
     lines=text.splitlines(keepends=True);assert sum("'HYBRID_HYDRAULIC'" in v for v in lines)==2
     path.write_text(''.join(v+('   call tillage_witness()\n' if "'HYBRID_HYDRAULIC'" in v else '') for v in lines),encoding='cp1252')
     return ['tillage',MODULE,*patched]
