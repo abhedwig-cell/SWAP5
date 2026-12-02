@@ -69,10 +69,10 @@ UPPER_FIRST='''    report%stage='upper-bound'
 '''
 
 
-def run(opt,candidate=False,upper_first=False,capture=False,lower_bound=False):
+def run(opt,candidate=False,upper_first=False,capture=False,lower_bound=False,source_cost=False):
     b=json.loads((RAW/(opt+'-build.json')).read_text())
     number=1
-    kind='lower-bound-candidate' if lower_bound else ('upper-first-capture' if capture else ('upper-first-candidate' if upper_first else ('adjacent-candidate' if candidate else 'diagnostic')))
+    kind='source-cost-diagnostic' if source_cost else ('lower-bound-candidate' if lower_bound else ('upper-first-capture' if capture else ('upper-first-candidate' if upper_first else ('adjacent-candidate' if candidate else 'diagnostic'))))
     any_candidate=candidate or upper_first
     if upper_first:assert RAW.name in ('source-receipt-continuation','lower-bound-continuation')
     while (Path(RES[opt]['path'])/f'worker-science03-refine-{kind}{number:03d}').exists():number+=1
@@ -100,6 +100,19 @@ def run(opt,candidate=False,upper_first=False,capture=False,lower_bound=False):
         ('src/runtime/mod_macropore_arrival_preparation.f90',"    report%stage='left-source';remaining=limit-report%work_used",
          "    write(0,'(A,4ES27.17)')'REFINE_PREPARATION_POINT ',day,wet(1),saturated%horizontal_conductivity(1),shape(1)\n"),
     )
+    if source_cost:
+        changes=changes+(
+            ('src/process/macropore/mod_macropore_arrival_source.f90',"          result%stage='grown-past-clock-bound'",
+             "          write(0,*)'COST_PAST_BEGIN ',end_day,idx,result%work_used,width\n"),
+            ('src/process/macropore/mod_macropore_arrival_source.f90',"          if(fl<=0)cycle",
+             "          if(fl<=0)write(0,*)'COST_PAST_DARCY ',end_day,idx,result%work_used,fl\n"),
+            ('src/process/macropore/mod_macropore_arrival_source.f90',"          past_extra=past_extra+past_speed*amount",
+             "          write(0,*)'COST_PAST_ACTIVE ',end_day,idx,result%work_used,past_speed*amount\n"),
+            ('src/process/macropore/mod_macropore_arrival_source.f90',"      result%stage='grown-young-cut'",
+             "      write(0,*)'COST_YOUNG_BEGIN ',end_day,result%work_used,past_extra\n"),
+            ('src/process/macropore/mod_macropore_arrival_source.f90',"      result%stage='grown-final-source-gate'",
+             "      write(0,*)'COST_YOUNG_END ',end_day,result%work_used,young_extra,cut,whole\n"),
+        )
     replacements={};compiled=[]
     for label,marker,extra in changes:
         e=next(e for e in b['objects'] if e['source']==label)
@@ -158,7 +171,7 @@ def run(opt,candidate=False,upper_first=False,capture=False,lower_bound=False):
     os.environ['SWAP5_DIAG_MATERIAL_EVENTS']='1'
     old=json.loads((RAW/(opt+'-result.json')).read_text())
     input_path=Path(old['runs'][0]['argv'][1])
-    capsule=dest/'checkpoint.bin' if RAW.name=='time-refine18' else Path(old['runs'][0]['argv'][3])
+    capsule=dest/'checkpoint.bin' if RAW.name in ('time-refine18','time-refine19') else Path(old['runs'][0]['argv'][3])
     native=command([exe,input_path,'write',capsule,dest],dest)
     (dest/'native.json').write_text(json.dumps(native,indent=2)+'\n')
     original=Path(old['folder'])
@@ -191,7 +204,7 @@ def run(opt,candidate=False,upper_first=False,capture=False,lower_bound=False):
     result=dict(replacements=compiled,link=link,native=native,reused_objects=b['objects'],
         executable=str(exe),executable_sha256=sha(exe),input_sha256=sha(input_path),
         folder=str(dest),reader=reader,public_modules_exact=True,diagnostics_only=not any_candidate,
-        ordering_only_candidate=upper_first and not lower_bound,lower_bound_candidate=lower_bound,capture_build=capture_build,full_macro_goal_achieved=False)
+        ordering_only_candidate=upper_first and not lower_bound,lower_bound_candidate=lower_bound,source_cost_only=source_cost,capture_build=capture_build,full_macro_goal_achieved=False)
     (dest/(kind+'.json')).write_text(json.dumps(result,indent=2)+'\n')
     (RAW/(opt+'-'+kind+'.json')).write_text(json.dumps(result,indent=2)+'\n')
     print(opt,kind,native['returncode'])
