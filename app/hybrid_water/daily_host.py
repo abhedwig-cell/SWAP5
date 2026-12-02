@@ -158,6 +158,8 @@ def build(reference, output, trace_richards=False, checkpoint_day=None, budget_r
         if not strict_water or not budget_retry:raise ValueError('Committed receipt precision requires unchanged strict-water receipt')
         from ria12_aquifer_stock_precision_v2 import require_project
         require_project(project)
+    from ria12_detailed_weather import require_project as require_ria_weather
+    require_ria_weather(project)
     management_state = project.solute or bool(project.input_directory)
     if donor_opt not in ('O0','O2') or (donor_opt!='O2' and project.macro):
         raise ValueError('Generated-donor optimization requires explicit no-macro qualification')
