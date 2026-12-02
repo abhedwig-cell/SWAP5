@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "PHYSICAL_SEEPAGE_ZONE_MAPPING_AND_SELECTED_NATIVE_PRESERVATION_QUALIFIED",
+  "stage": "UNIFORM_INHERITED_REACTIVATION_MAX_FLUX_QUALIFIED_NATIVE_PHASE_INITIALISATION_OPEN",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -11,7 +11,7 @@
   "MACRO_NUMERICAL_QUALIFICATION": "PARTIAL_NATIVE_PROCESS_HISTORY_FLUX_AND_BOUNDED_REUSE; FULL_HOST_AND_APPLICATION_GATES_OPEN",
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
   "MACRO_RELEASE_READINESS": "NOT_READY",
-  "current_hypothesis": "Actual original typed SATFLOW and native local-depth control both change total Ernst discharge by factor2.31977283309671707684584833321663665303368937745719642736174180165549497460when only the same2cm wall subdivision changes from1to16segments. ManualDseep is a physical zone depth, not numericalDZ. Youngs remains additive. Selected native provider explicitly computes the actual complete empty-zone depth from candidate contacts, charges every cell visit, and passes it to the same signed source. Ernst distributes the homogeneous zone conductance conservatively over each dry segment. Unqualified varying-Kh/diameter Ernst zones refuse before source evaluation. Existing native solver, state/schema/history, Kh/cdarcy identity, Youngs and wet Darcy are preserved. Homogeneous single connected P1 seepage zone only. Mixed phases, located saturation/desaturation events, initial inherited-Phi max integration, receding pool/drying, heterogeneous/MB/perched/geometry mapping, full temporal/source/grid/application and canonical gates remain open.",
+  "current_hypothesis": "Only when inherited initial S0_activation0 and old support exactly equals the first active support, integrate the uniform old Phi versus affine Darcy pointwise max in closed form. Preserve the actual negative old-Darcy margin and publish explicit uniform_initial_max_integrated/initial_excess diagnostics. Other past-grown old-support and current-young derivative/cut conditions remain. Stable front-distance ordering avoids subtracting two large Darcy values near a narrow Phi strip. Clock uncertainty and rounding allowance add to existing young cache allowance. No native activation publication, initial accepted cache/frame seed, one-sided h0 trial extension or genuine hydraulic release/fill event. Mixed columns, arbitrary older grown Phi, receding pool/drying, geometry/MB/options, complete time/source/grid and original/full applications remain open.",
   "first_code_change": "src/legacy/b1_10_port/headcalc.f90: reuse unchanged criteria; refresh macro rates/residual at provisional convergence. Existing typed legacy-fldtmin validation stays unchanged.",
   "interfaces_changed": [
     "Explicit experimental native retain_water_supported_macropore_geometry component; existing runtime default unchanged.",
@@ -29,7 +29,8 @@
     "Explicit experimental same-platform FMR material restart file adapter, bounded exact whole-owner encoding, CRC and existing kernel restore, unsupported-store refusal; default runtime selection unchanged.",
     "Explicit schema2 inactive absorption/physical-only history and per-closed-epoch source identity; versioned exact codec and fresh-gated history-only closure. Schema1 encoded bytes and active behavior requalified unchanged.",
     "Existing configure/execute pooled provider receives optional explicit signed_saturated_config_t (SWSEP, per-nodeKh and wetcdarcy). Runtime derives it only from immutable matrix_sat template for an all-epoch0 column. No schema/codec change. Mixed phases and missing/inconsistent coefficients refuse atomically.",
-    "Optional explicit physical seepage-zone depth in signed SAT source; selected provider supplies candidate whole-zone depth with charged scan. Heterogeneous Ernst zones explicitly refuse pending their physical mapping."
+    "Optional explicit physical seepage-zone depth in signed SAT source; selected provider supplies candidate whole-zone depth with charged scan. Heterogeneous Ernst zones explicitly refuse pending their physical mapping.",
+    "Explicit uniform-initial max-law diagnostics and analytic inherited excess in growing-history flux; no state schema/codec change. Generic old-grown and young derivative proofs retained."
   ],
   "invariants_affected": [
     "same-state coupled residual before accepted publication",
@@ -46,7 +47,7 @@
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Implement and qualify native phase-event/initial-activation ownership and inherited max-law integration in the same architecture; then mixed-column spatial qualification and original day65/66/full applications. Do not repair a physically inadmissible refined branch with a Jacobian tweak.",
+  "next_action": "Implement first native reactivation ownership at a verified common theta_s/h0 boundary without fake positive-duration frames: bind the initial zero sorptivity seed to actual outer matrix theta, construct an exact empty accepted prefix, append the first real active frame, and qualify the one-sided boundary extension only for nonlinear trials. Then solve the actual first release step and shared-budget events before mixed-column applications.",
   "recovery_point": "integration/macro-complete01/STATUS.json; CONTRACT.md; RECONCILIATION.json",
   "baseline_discriminator": {
     "optimization": "O0",
@@ -424,7 +425,9 @@
     "native_saturated_qualification": "SCIENCE03_NATIVE_SATURATED_QUALIFICATION.json",
     "native_saturated_preservation": "SCIENCE03_NATIVE_SATURATED_PRESERVATION.json",
     "seepage_zone_qualification": "SCIENCE03_SEEPAGE_ZONE_QUALIFICATION.json",
-    "seepage_zone_preservation": "SCIENCE03_SEEPAGE_ZONE_PRESERVATION.json"
+    "seepage_zone_preservation": "SCIENCE03_SEEPAGE_ZONE_PRESERVATION.json",
+    "inherited_max_qualification": "SCIENCE03_INHERITED_MAX_QUALIFICATION.json",
+    "inherited_max_preservation": "SCIENCE03_INHERITED_MAX_PRESERVATION.json"
   },
   "storage_last_operation_note": "The initial start retry failed safely while the shared register was locked. A later start succeeded; own task is active. Cleanup preview completed: no eligible own resources, one already absent historical worktree blocker, no deletion attempted. Active sources/builds/evidence dependencies retained."
 }

@@ -12,8 +12,10 @@ module mod_macropore_growing_history_exchange
     logical::valid=.false.
     logical::zero_new_material=.false.
     logical::refined_old_support_bound=.false.
+    logical::uniform_initial_max_integrated=.false.
     integer::status=0,work_used=0,birth_queries=0,cut_iterations=0,cut_refusal=0,cut_fallbacks=0
     real(real64)::reference=0,rate_cm_per_day=0,darcy_rate_cm_per_day=0,young_excess_cm_per_day=0
+    real(real64)::initial_excess_cm_per_day=0
     real(real64)::clock_derivative_upper=0,old_darcy_margin=0,cut_derivative_margin=0,cut_root_age=0
     real(real64)::old_support_min_age_days=0
     real(real64)::rate_cache_error_cm_per_day=0
@@ -37,6 +39,7 @@ contains
     real(real64)::moisture,base,Lold,Lnew,Lmax,M2,M2b,initial_S0,age,coefficient,u,deficit,S0,duration,width
     real(real64)::dmin,dmax,delta,margin,Tcurrent,cut,fl,fh,lo,hi,mid,fm,square,trial,ft,integral,value
     real(real64)::reference_error,new_reference_upper,old_youngest,old_age,old_phi_upper,birth_reference_lower
+    real(real64)::initial_gap,initial_phi,initial_a,initial_b,initial_error
     logical::alive
     result=macropore_growing_exchange_result_t();limit=20000
     if(present(work_limit))limit=work_limit
@@ -152,7 +155,34 @@ contains
           if(old_age<=0)return
           old_phi_upper=A*(d+Tcurrent)**alpha/(2*sqrt(old_age))
           result%old_darcy_margin=Dcoef*(macro_head_bottom_cm-matrix_head_cm-oldwet)-old_phi_upper
-          if(result%old_darcy_margin<=0)then
+          if(result%old_darcy_margin<=0.and.initial_S0==0d0.and. &
+             oldwet==h%frames(first)%wet_upper_begin_cm(domain))then
+            ! Inherited support at theta_s has one activation age/reference,
+            ! even when its physical wet births precede this activation.
+            ! Integrate its true pointwise max exactly instead of demanding
+            ! a false all-Darcy condition. Past-grown cohorts still require
+            ! their original bound; this branch cannot swallow those cohorts.
+            if(.not.tick())return
+            initial_gap=d+Tcurrent
+            if(clock%error_allowance>=initial_gap)then
+              result%status=3;return
+            endif
+            initial_phi=A*initial_gap**alpha/(2*sqrt(now-h%activation_begin_day(node)))
+            initial_b=initial_phi-Dcoef*((macro_head_bottom_cm-oldwet)-matrix_head_cm)
+            initial_a=initial_b-Dcoef*oldwet
+            if(initial_a>=0)then
+              result%initial_excess_cm_per_day=oldwet*initial_a+Dcoef*oldwet**2/2
+            else if(initial_b>0)then
+              result%initial_excess_cm_per_day=initial_b**2/(2*Dcoef)
+            endif
+            initial_error=oldwet*A*alpha*(initial_gap-clock%error_allowance)**(alpha-1)* &
+              clock%error_allowance/(2*sqrt(now-h%activation_begin_day(node)))
+            result%rate_cache_error_cm_per_day=initial_error+64*epsilon(1d0)* &
+              (oldwet*abs(initial_phi)+result%initial_excess_cm_per_day)
+            if(.not.all(ieee_is_finite([result%initial_excess_cm_per_day,result%rate_cache_error_cm_per_day])))return
+            result%uniform_initial_max_integrated=.true.
+          endif
+          if(result%old_darcy_margin<=0.and..not.result%uniform_initial_max_integrated)then
             ! The cheap bound combines the youngest age with birth reference
             ! zero. If inconclusive, bound each actual surviving birth frame:
             ! constant geometry makes T nondecreasing, so T(birth)>=T(begin).
@@ -189,13 +219,15 @@ contains
         if(all(f%wet_upper_end_cm==f%wet_upper_begin_cm))then
           ! There is no current-born material in this cell. Its young
           ! integral is exactly zero regardless of current theta variation.
-          ! Only the old-support Darcy dominance condition is relevant.
+          ! Old support is either Darcy-dominated or integrated exactly by
+          ! the uniform inherited-support branch above.
           result%clock_derivative_upper=Lold
-          if(.not.ieee_is_finite(Lold).or.result%old_darcy_margin<=0)then
+          if(.not.ieee_is_finite(Lold).or. &
+             (result%old_darcy_margin<=0.and..not.result%uniform_initial_max_integrated))then
             result%status=3;return
           endif
           result%darcy_rate_cm_per_day=Dcoef*wet*(macro_head_bottom_cm-matrix_head_cm-wet/2)
-          result%rate_cm_per_day=result%darcy_rate_cm_per_day;result%reference=Tcurrent
+          result%rate_cm_per_day=result%darcy_rate_cm_per_day+result%initial_excess_cm_per_day;result%reference=Tcurrent
           result%zero_new_material=.true.;result%valid=.true.;result%status=1
           return
         endif
@@ -230,7 +262,8 @@ contains
         if(.not.ieee_is_finite(Lmax))return
         result%clock_derivative_upper=Lmax
         result%cut_derivative_margin=Dcoef*base-A*alpha*sqrt(dt)*Lmax*d**(alpha-1)
-        if(min(result%old_darcy_margin,result%cut_derivative_margin)<=0)then
+        if(result%cut_derivative_margin<=0.or. &
+           (result%old_darcy_margin<=0.and..not.result%uniform_initial_max_integrated))then
           result%status=3;return
         endif
         if(present(prefix_cache))then
@@ -251,7 +284,7 @@ contains
           ! Positive part is 1-Lipschitz. Under the proven exact-cut margin,
           ! a perturbed cut cannot add more than this full root-age integral
           ! bound. This is the cache perturbation, not a quadrature proof.
-          result%rate_cache_error_cm_per_day=speed*sqrt(dt)* &
+          result%rate_cache_error_cm_per_day=result%rate_cache_error_cm_per_day+speed*sqrt(dt)* &
             (A*alpha*(d-reference_error)**(alpha-1)*reference_error+4d-20)
         endif
         result%failure_stage='young-cut'
@@ -320,7 +353,7 @@ contains
         enddo
         result%darcy_rate_cm_per_day=Dcoef*wet*(macro_head_bottom_cm-matrix_head_cm-wet/2)
         result%young_excess_cm_per_day=speed*integral
-        result%rate_cm_per_day=result%darcy_rate_cm_per_day+result%young_excess_cm_per_day
+        result%rate_cm_per_day=result%darcy_rate_cm_per_day+result%young_excess_cm_per_day+result%initial_excess_cm_per_day
         result%reference=Tcurrent;result%cut_root_age=cut
         if(.not.all(ieee_is_finite([result%rate_cm_per_day,Lmax,cut])))return
         result%valid=.true.;result%status=1
