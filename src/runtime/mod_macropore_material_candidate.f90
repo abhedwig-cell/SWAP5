@@ -136,7 +136,8 @@ contains
   end subroutine
 
   subroutine build_macropore_active_continuation_candidate(accepted,accepted_theta,candidate_theta,geometry, &
-      candidate_water_cp,z,dz,end_day,config,candidate,view,head_bottom_cm,report,work_limit,node_indices,boundary_trial)
+      candidate_water_cp,z,dz,end_day,config,candidate,view,head_bottom_cm,report,work_limit,node_indices,boundary_trial, &
+      allow_inactive_saturated)
     type(macropore_continuation_state_t),intent(in)::accepted
     real(real64),intent(in)::accepted_theta(:),candidate_theta(:),candidate_water_cp(:,:),z(:),dz(:),end_day
     type(macropore_geometry_result_t),intent(in)::geometry
@@ -148,6 +149,7 @@ contains
     integer,intent(in),optional::work_limit
     type(material_node_frame_index_t),allocatable,intent(out),optional::node_indices(:)
     logical,intent(in),optional::boundary_trial
+    logical,intent(in),optional::allow_inactive_saturated
     type(macropore_continuation_state_t)::local
     type(macropore_standard_storage_view_t)::old_view,new_view
     type(material_node_frame_index_t),allocatable::index(:)
@@ -156,10 +158,12 @@ contains
     real(real64),allocatable::old_heads(:,:),new_heads(:,:)
     integer,allocatable::count(:),position(:),physical_last(:)
     integer::limit,n,nd,nf,i,node,last,remaining,view_work
-    logical::ok,permit_boundary
+    logical::ok,permit_boundary,permit_inactive
     report=material_candidate_report_t();limit=20000
     permit_boundary=.false.
     if(present(boundary_trial))permit_boundary=boundary_trial
+    permit_inactive=.false.
+    if(present(allow_inactive_saturated))permit_inactive=allow_inactive_saturated
     if(present(work_limit))limit=work_limit
     if(limit<1.or.limit>20000)return
     if(.not.accepted%ready().or..not.geometry%valid)return
@@ -185,7 +189,9 @@ contains
     if(any(sum(geometry%volume_domain_cp,dim=1)>=config%height_cm))return
     associate(h=>accepted%material_history)
       if(any(h%activation_epoch==0))then
-        report%status=3;return
+        if(.not.permit_inactive.or.h%schema/=2.or.all(h%activation_epoch==0))then
+          report%status=3;return
+        endif
       endif
       if(end_day<=h%accepted_day.or.h%revision==huge(h%revision))return
       if(config%physics_identity/=h%physics_identity.or.config%source_rule_identity/=h%source_rule_identity)return
@@ -205,10 +211,15 @@ contains
         report%frame_scans=report%frame_scans+1
         node=h%frames(i)%node
         physical_last(node)=i
+        if(h%activation_epoch(node)==0)cycle
         if(h%frames(i)%activation_epoch==h%activation_epoch(node))count(node)=count(node)+1
       enddo
       do node=1,n
-        if(count(node)==0)then
+        if(h%activation_epoch(node)==0)then
+          if(accepted_theta(node)/=config%theta_s(node).or.candidate_theta(node)/=config%theta_s(node).or. &
+             physical_last(node)==0)return
+          allocate(index(node)%accepted(0),index(node)%candidate(0));cycle
+        else if(count(node)==0)then
           if(h%schema/=2.or.h%activation_begin_day(node)/=h%accepted_day.or.h%common_reference(node)/=0.or. &
              accepted_theta(node)/=config%theta_s(node).or.physical_last(node)==0)return
           if(candidate_theta(node)==config%theta_s(node).and..not.permit_boundary)return
@@ -222,6 +233,7 @@ contains
         if(.not.tick())return
         report%frame_scans=report%frame_scans+1
         node=h%frames(i)%node
+        if(h%activation_epoch(node)==0)cycle
         if(h%frames(i)%activation_epoch/=h%activation_epoch(node))cycle
         position(node)=position(node)+1;index(node)%accepted(position(node))=i
       enddo
@@ -230,8 +242,10 @@ contains
         if(count(node)>0)last=index(node)%accepted(count(node))
         if(h%frames(last)%end_day/=h%accepted_day.or.h%frames(last)%theta_end/=accepted_theta(node))return
         if(any(h%frames(last)%capacity_end_cm/=accepted%volume_domain_cp(:,node)))return
-        index(node)%candidate(:count(node))=index(node)%accepted
-        index(node)%candidate(count(node)+1)=nf+node
+        if(h%activation_epoch(node)>0)then
+          index(node)%candidate(:count(node))=index(node)%accepted
+          index(node)%candidate(count(node)+1)=nf+node
+        endif
       enddo
       remaining=limit-report%work_used
       if(remaining==0)then
@@ -275,6 +289,8 @@ contains
       call move_alloc(frames,local%material_history%frames)
       local%material_history%accepted_day=end_day;local%material_history%revision=h%revision+1
       do node=1,n
+        ! Inactive physical frames carry no absorption source or prefix.
+        if(h%activation_epoch(node)==0)cycle
         remaining=limit-report%work_used
         if(remaining==0)then
           report%work_used=report%work_used+1;report%status=2;return

@@ -1,5 +1,5 @@
 {
-  "status": "DERIVED_FIXED_MIXED_PHASE_OWNER_CONTRACT_IMPLEMENTATION_PENDING",
+  "status": "FIXED_MIXED_PHASE_NATIVE_AND_FMR_COLD_QUALIFIED",
   "source_checkpoint": "fc6fe98e08dd6f1266a829100d45df0f2b3da7cc",
   "authority": [
     "Original manual equations6.29-6.36 and6.54-6.57; full_manual.txt UTF-8 lines6175-6317 and6645-6719.",
@@ -22,7 +22,7 @@
     "Then implement qualified single-node known-boundary release and interior event localization, followed by physical grid/time/source refinement. No broad solver or field-period campaign."
   ],
   "budgets": "20000 actual source/material/native work per physical proposal,64 root iterations per cut,256 applicable interval/subdivision boxes,20seconds per selected native/model invocation. Dependency compilation remains separately recorded preparation. No relaxed residual or inventory tolerances.",
-  "implemented": false,
+  "implemented": true,
   "canonical_admission": false,
   "original_day66_root": "UNKNOWN",
   "whole_scientific_route": "C",

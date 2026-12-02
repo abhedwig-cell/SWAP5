@@ -31,6 +31,7 @@ module mod_macropore_pooled_material_provider
     private
     logical::configured=.false.
     logical::inactive_saturated=.false.
+    logical,allocatable::saturated_nodes(:)
     type(signed_saturated_config_t)::saturated
     type(pooled_material_workspace_t),pointer::work=>null()
     type(macropore_continuation_state_t)::accepted
@@ -77,7 +78,7 @@ contains
     type(material_age_cache_build_t)::built
     integer,allocatable::counts(:),position(:)
     integer::n,nf,i,node,remaining
-    logical::request_ok
+    logical::request_ok,seen_saturated
     self%configured=.false.;self%inactive_saturated=.false.;self%work=>workspace;ok=.false.
     workspace%limit=20000
     workspace%status=3
@@ -122,10 +123,8 @@ contains
     nullify(self%request%evaluation%macropore)
     self%shape=shape;self%parallel=parallel;self%flux_nodes=x;self%flux_weights=w;self%inflow=inflow
     self%end_day=accepted%material_history%accepted_day+request%step_duration
+    self%saturated_nodes=accepted%material_history%activation_epoch==0
     if(any(accepted%material_history%activation_epoch==0))then
-      ! Mixed phase columns need an explicit event/coupling contract. Do not
-      ! replace an inactive prefix by a spurious zero absorption clock.
-      if(any(accepted%material_history%activation_epoch/=0))return
       if(.not.present(saturated))return
       if(.not.allocated(saturated%horizontal_conductivity).or..not.allocated(saturated%wet_wall_conductance))return
       if(size(saturated%horizontal_conductivity)/=n.or.size(saturated%wet_wall_conductance)/=n)return
@@ -135,21 +134,39 @@ contains
       if(.not.allocated(config%diameter_cm).or..not.allocated(config%height_cm))return
       if(size(config%diameter_cm)/=n.or.size(config%height_cm)/=n)return
       if(saturated%swsep==1)then
+        ! Mixed Ernst zones require a separate physical groundwater/interface
+        ! map. An unsaturated empty segment cannot contribute to Dseep.
+        if(.not.all(self%saturated_nodes))return
         ! The physical Ernst zone below is currently homogeneous. A composite
         ! zone needs its own series/parallel hydraulic contract, not an
         ! unqualified reuse of each layer's local K in a whole-zone formula.
         if(any(saturated%horizontal_conductivity/=saturated%horizontal_conductivity(1)).or. &
            any(config%diameter_cm/=config%diameter_cm(1)))return
       endif
-      if(any(request%base_state%pressure_head<0).or.any(request%base_state%water_content/=config%theta_s))return
-      self%saturated=saturated;self%inactive_saturated=.true.
-      self%configured=.true.;workspace%status=1;workspace%failure_stage='none';ok=.true.;return
+      if(any(self%saturated_nodes.and.(request%base_state%pressure_head<0.or. &
+          request%base_state%water_content/=config%theta_s)))return
+      self%saturated=saturated;self%inactive_saturated=all(self%saturated_nodes)
+      if(self%inactive_saturated)then
+        self%configured=.true.;workspace%status=1;workspace%failure_stage='none';ok=.true.;return
+      endif
+      ! Only a bottom-attached saturated block is currently mapped. A SAT
+      ! cell above a later UNSAT cell would require perched-zone ownership.
+      seen_saturated=.false.
+      do node=1,n
+        if(.not.charge(self,1))return
+        if(self%saturated_nodes(node))then
+          seen_saturated=.true.
+        else if(seen_saturated)then
+          return
+        endif
+      enddo
     endif
     nf=size(accepted%material_history%frames)
     allocate(indices(n),counts(n),position(n),workspace%prefix(n));counts=0;position=0
     do i=1,nf
       if(.not.charge(self,1))return
       node=accepted%material_history%frames(i)%node
+      if(self%saturated_nodes(node))cycle
       if(accepted%material_history%frames(i)%activation_epoch==accepted%material_history%activation_epoch(node)) &
         counts(node)=counts(node)+1
     enddo
@@ -159,10 +176,12 @@ contains
     do i=1,nf
       if(.not.charge(self,1))return
       node=accepted%material_history%frames(i)%node
+      if(self%saturated_nodes(node))cycle
       if(accepted%material_history%frames(i)%activation_epoch/=accepted%material_history%activation_epoch(node))cycle
       position(node)=position(node)+1;indices(node)%accepted(position(node))=i
     enddo
     do node=1,n
+      if(self%saturated_nodes(node))cycle
       remaining=workspace%limit-workspace%work_used
       if(remaining==0)then
         call fail(self,2);workspace%work_used=workspace%limit+1;return
@@ -291,9 +310,12 @@ contains
         self%geometry,water,self%request%parameters%z,self%request%parameters%dz,self%end_day,self%config,candidate, &
         view,heads,built,remaining)
     else
+      if(any(self%saturated_nodes.and.(h<0.or.theta/=self%config%theta_s)))then
+        call fail(self,3,'mixed-saturated-phase-boundary');return
+      endif
       call build_macropore_active_continuation_candidate(self%accepted,self%request%base_state%water_content,theta, &
       self%geometry,water,self%request%parameters%z,self%request%parameters%dz,self%end_day,self%config,candidate, &
-      view,heads,built,remaining,indices,boundary_trial=.true.)
+      view,heads,built,remaining,indices,boundary_trial=.true.,allow_inactive_saturated=any(self%saturated_nodes))
     endif
     self%work%work_used=self%work%work_used+built%work_used
     if(.not.built%valid)then
@@ -305,8 +327,11 @@ contains
       seepage_depth=sum(self%config%height_cm-view%wet_fraction(1,:)*self%config%height_cm)
     endif
     do i=1,n
-      if(self%inactive_saturated)then
+      if(self%saturated_nodes(i))then
         if(.not.charge(self,1))return
+        ! Youngs is local. For an all-SAT column the already qualified whole
+        ! physical zone is retained; mixed Ernst was refused at configuration.
+        if(.not.self%inactive_saturated)seepage_depth=self%config%height_cm(i)*(1-view%wet_fraction(1,i))
         call evaluate_signed_saturated_exchange(h(i),heads(1,i),self%config%height_cm(i), &
           view%wet_fraction(1,i)*self%config%height_cm(i),self%config%diameter_cm(i),self%shape(i), &
           self%saturated%horizontal_conductivity(i),self%saturated%wet_wall_conductance(i),self%saturated%swsep, &
@@ -391,7 +416,7 @@ contains
     allocate(jac(n,n),h(n),theta(n),k(n),c(n),dk(n),flux(n),errors(n))
     do j=1,n
       h=pressure_head;delta=sqrt(epsilon(1d0))*max(1d0,abs(h(j)));h(j)=h(j)-delta
-      if(self%inactive_saturated.and.h(j)<0)h(j)=pressure_head(j)+delta
+      if(self%saturated_nodes(j).and.h(j)<0)h(j)=pressure_head(j)+delta
       delta=h(j)-pressure_head(j)
       if(.not.charge(self,n))return
       call self%request%evaluation%constitutive%evaluate(h,theta,k,c,dk)
@@ -408,7 +433,7 @@ contains
     allocate(left(n,n),right(n,n),diagonal_restore(n));left=-jac;right=0;diagonal_restore=0
     do j=1,n
       right(j,j)=1
-      if(self%inactive_saturated)then
+      if(self%saturated_nodes(j))then
         ! Put the actual local pressure sensitivity in the tridiagonal base.
         ! An incompressible closed column has a singular source-free base;
         ! relegating all of J to Woodbury would try to invert that singular

@@ -814,7 +814,7 @@ contains
     shape_factor=spread(rates%unsaturated%shape_factor,1,n)
     remaining=owned%work_limit-pre_work
     if(allocated(accepted%material_history))then
-      if(all(accepted%material_history%activation_epoch==0))then
+      if(any(accepted%material_history%activation_epoch==0))then
         ! Physical saturated coefficients come from the same immutable rate
         ! template as the unsaturated law. Unset cdarcy is refused by the
         ! signed source rather than silently reconstructed or ignored.
