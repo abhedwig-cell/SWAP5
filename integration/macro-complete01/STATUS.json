@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "SELECTED_REFINED_PERIOD_INDEPENDENT_EXCHANGE_PASSED_PRODUCTION_OPERATOR_CONTRACT_OPEN",
+  "stage": "SELECTED_FIRST_COMMON_ENDPOINT_INDEPENDENTLY_ASSESSED_NONLINEAR_HISTORY_CONTINUATION_OPEN",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -11,7 +11,7 @@
   "MACRO_NUMERICAL_QUALIFICATION": "PARTIAL_SELECTED_CURRENT_DIFFERENTIAL_AND_REJECTION_ONLY",
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
   "MACRO_RELEASE_READINESS": "NOT_READY",
-  "current_hypothesis": "Time/source-refined flat histories now pass independent complete short-period exchange/inventory assessment using raw nonlinear source history, analytical positive-contact bounds and real128 whole-Darcy quadrature. A direct nonlinear oracle lies strictly inside those bounds. O0/O2exact; no production/field admission. This completes the selected integrated-exchange gate, not absolute temporal accuracy or the full migration. Original day66 UNKNOWN, science RouteC.",
+  "current_hypothesis": "Selected first common-endpoint backward-Euler max-law proposals pass the continuous temporal barrier, unchanged root/water criteria and independent real128 nonlinear-source/exchange assessment. O0/O2exact;633proposalwork and no production publication. This temporal candidate aligns with the native Richards endstep balance and damps the exact frozen stiff limit, but full nonlinear time/source/grid, history continuation, native composition and field gates remain open. Original day66 UNKNOWN, science RouteC.",
   "first_code_change": "src/legacy/b1_10_port/headcalc.f90: reuse unchanged criteria; refresh macro rates/residual at provisional convergence. Existing typed legacy-fldtmin validation stays unchanged.",
   "interfaces_changed": [],
   "invariants_affected": [
@@ -21,14 +21,15 @@
     "production no-macro preservation"
   ],
   "blockers": [
-    "No accepted66. Original sampledroot branches have nozero; graph root is a distinct, scientifically unadopted discrete law. Single conservative stock/sorption-event/reference/native commit law remains to be established.",
-    "Globaloriginalroot nonexistence unproven; graph generality, dryindependentapplication, full481/coldstart and canonical integration remainopen."
+    "Full original day66 root remains UNKNOWN; selected conservative/refined process qualification is not an original field admission.",
+    "Full production operator still needs dynamic geometry/contact and nonlocal GWL minimum-storage physical contracts, physical grid convergence, bounded native history and same-state coupling.",
+    "Canonical composition, day65/66, full481Andelst, final coldstart and independent full application remain open."
   ],
   "dependencies": {
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Use the qualified short-process findings to define the production temporal/spatial operator and history integration contract in the existing native architecture. Retain the temporal invariant and all original field/full-application admission gates; avoid more unmotivated selected solver sweeps.",
+  "next_action": "Extend the common-endpoint law to the same actual flat nonlinear source history, qualify2/4/8/16steps to the identical physical endpoint and source8/16/32as warranted, with independent exchange/inventory and unchanged limits. Only then compose typed native rollback/restart and the existing Richards provider; retain all geometry/topology/full-application admission gates.",
   "recovery_point": "integration/macro-complete01/STATUS.json; CONTRACT.md; RECONCILIATION.json",
   "baseline_discriminator": {
     "optimization": "O0",
@@ -358,7 +359,10 @@
     "flat_time_refinement_qualification": "SCIENCE03_FLAT_TIME_REFINEMENT_QUALIFICATION.json",
     "flat_time_refinement_preservation": "SCIENCE03_FLAT_TIME_REFINEMENT_PRESERVATION.json",
     "flat_exchange_reference_qualification": "SCIENCE03_FLAT_EXCHANGE_REFERENCE_QUALIFICATION.json",
-    "flat_exchange_reference_preservation": "SCIENCE03_FLAT_EXCHANGE_REFERENCE_PRESERVATION.json"
+    "flat_exchange_reference_preservation": "SCIENCE03_FLAT_EXCHANGE_REFERENCE_PRESERVATION.json",
+    "host_temporal_contract": "SCIENCE03_HOST_TEMPORAL_CONTRACT.json",
+    "endpoint_release_qualification": "SCIENCE03_ENDPOINT_RELEASE_QUALIFICATION.json",
+    "endpoint_release_preservation": "SCIENCE03_ENDPOINT_RELEASE_PRESERVATION.json"
   },
   "storage_last_operation_note": "The initial start retry failed safely while the shared register was locked. A later start succeeded; own task is active. Cleanup preview completed: no eligible own resources, one already absent historical worktree blocker, no deletion attempted. Active sources/builds/evidence dependencies retained."
 }

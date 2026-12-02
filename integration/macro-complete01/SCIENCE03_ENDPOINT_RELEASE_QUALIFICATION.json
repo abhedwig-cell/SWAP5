@@ -1,0 +1,85 @@
+{
+  "status": "SELECTED_FIRST_COMMON_ENDPOINT_MAX_LAW_AND_INDEPENDENT_INVENTORY_PASSED_CONTINUATION_OPEN",
+  "source_checkpoint": "a2666326ecbadd4f2033ce5a6ed791ea9d6e8e15",
+  "host_contract": "SCIENCE03_HOST_TEMPORAL_CONTRACT.json",
+  "temporal_change": "Actual water uses dt*J_endpoint and dt*B_endpoint on both ledgers, with common current matrix theta and macro water. The max(Phi,Darcy) law, original selected material source quadrature and nonlinear first-activation T(f)=K*f**(alpha+1.5) remain explicit.",
+  "scientific_route": "C; selected temporal candidate, no full production operator adoption",
+  "cases": [
+    {
+      "denominator": 1024,
+      "state": {
+        "time": 0.5385786930543087,
+        "head": -0.05392402839195989,
+        "theta": 0.40499991809835906,
+        "matrix": 0.38474992219344106,
+        "macro": 0.0020510373627068454,
+        "boundary": 0.007486205426463972,
+        "inflow": 0.0019289346527154362,
+        "exchange": 0.0017431634448544034,
+        "active_reference": 4.948050956145194e-11
+      },
+      "work": 633,
+      "structural_root_proof": {
+        "deficit_box": [
+          8.030941611842105e-09,
+          5.139802631578947e-07
+        ],
+        "excluded_low_residual_upper": "-3.50824791791871738170396157697895886180832649949247006232167E-7",
+        "residual_derivative_lower": "0.949893024854942690429329147188583773142986427533725910185868",
+        "qualification": "Frozen-real structural monotonicity bound; no full IEEE/quadrature/field proof"
+      },
+      "matrix_residual": -5.37995623426529e-17,
+      "macro_residual": 5.642097049572735e-17
+    },
+    {
+      "denominator": 2048,
+      "state": {
+        "time": 0.5380904118043087,
+        "head": -0.04552573318516076,
+        "theta": 0.4049999309068546,
+        "matrix": 0.38474993436151184,
+        "macro": 0.002026824841939011,
+        "boundary": 0.007486419136266902,
+        "inflow": 0.001904520590215436,
+        "exchange": 0.001742961903122176,
+        "active_reference": 1.5315910621344562e-11
+      },
+      "work": 633,
+      "structural_root_proof": {
+        "deficit_box": [
+          4.0154708059210525e-09,
+          2.5699013157894736e-07
+        ],
+        "excluded_low_residual_upper": "-1.84372693307494537606155901053645848442230126691125152775111E-7",
+        "residual_derivative_lower": "0.949967193868854294452154194182263982398303684721522381653191",
+        "qualification": "Frozen-real structural monotonicity bound; no full IEEE/quadrature/field proof"
+      },
+      "matrix_residual": 1.651203380399573e-17,
+      "macro_residual": -5.2388193694290425e-18
+    }
+  ],
+  "O0_O2_native_hydraulic_provider_candidate_and_source_results_exact": true,
+  "independent_reference": "Standalone Fortran real128 recomputes endpoint spatial max-law exchange with actual nonlinear birth clock, analytic inherited-contact excess and independently generated24/48point contact quadratures. The selected native hydraulic provider is used by the Python candidate; this is not yet a full Fortran hydraulic owner.",
+  "maximum_independent_water_or_flux_error_cm": "5.6420903537626041747551085551194846630096435546875E-17",
+  "route_cap_seconds": 20,
+  "maximum_route_seconds": 0.5599056999199092,
+  "proposal_work_cap": 20000,
+  "maximum_proposal_work": 633,
+  "temporal_head_barrier_passed": true,
+  "accepted_original_parent_native_unchanged": true,
+  "native_publication_or_restart_admitted": false,
+  "transactional_commit_qualified": false,
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "limitations": [
+    "Only first positive growing desaturation frame from the same selected closed parent; no full field geometry/forcing.",
+    "First full and half proposals have different final times; they do not establish temporal convergence.",
+    "Full nonlinear arbitrary-history continuation, source/time/grid convergence and actual native transaction/restart remain open.",
+    "Frozen-real monotonicity and observed quadrature agreement are distinct from a full IEEE or quadrature-remainder proof."
+  ],
+  "next": "Extend the common-endpoint law to the same actual flat nonlinear source history, qualify2/4/8/16steps to the identical physical endpoint and source8/16/32as warranted, with independent exchange/inventory and unchanged limits. Only then compose typed native rollback/restart and the existing Richards provider; retain all geometry/topology/full-application admission gates."
+}

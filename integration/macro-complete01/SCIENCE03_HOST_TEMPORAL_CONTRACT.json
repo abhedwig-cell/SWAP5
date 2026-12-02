@@ -1,0 +1,169 @@
+{
+  "status": "SOURCE_BOUND_HOST_TEMPORAL_CONTRACT_AND_EXACT_FROZEN_STIFF_LIMIT_ASSESSED",
+  "source_checkpoint": "a2666326ecbadd4f2033ce5a6ed791ea9d6e8e15",
+  "canonical_fetched": "e59b1d01296579f7c5eb539d0a2e94d4510afb3a",
+  "previous_canonical": "03ed8c1158115a7d949c5b9ab1abb551bd438af3",
+  "canonical_src_app_changes_since_previous_check": [
+    "M\tapp/hybrid_water/daily_coupling.py",
+    "M\tapp/hybrid_water/daily_host.py",
+    "M\tapp/hybrid_water/experimental_project.py",
+    "A\tapp/hybrid_water/original_tillage_coupled_checkpoint.py",
+    "A\tapp/hybrid_water/original_tillage_hydraulic_reference.py",
+    "A\tapp/hybrid_water/original_tillage_initial_checkpoint.py",
+    "A\tapp/hybrid_water/original_tillage_matching_reference.py",
+    "A\tapp/hybrid_water/original_tillage_texture_reference.py",
+    "A\tapp/hybrid_water/original_tillage_water_reference.py",
+    "A\tapp/hybrid_water/original_tillage_workspace_checkpoint.py",
+    "A\tapp/hybrid_water/root_mass_reference.py"
+  ],
+  "branch_src_difference_against_canonical": [
+    "src/legacy/b1_10_port/headcalc.f90"
+  ],
+  "source_identities": {
+    "src/legacy/b1_10_port/headcalc.f90": {
+      "filesystem_sha256": "47984b62fe8ab5722ac55a6d118b0ce64f4467319dea304d118472247cbbadde",
+      "current_git_blob": "420a6e1f3edd2f3965345ff68a239bf4bd68c88e",
+      "canonical_git_blob": "6c11621c0686bb25d5b8b3e3a420ad1ceb7ffdd0"
+    },
+    "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90": {
+      "filesystem_sha256": "3d5140a5958541b5a355777277c523484e80736a9183ce2d08ee3c50db0b08a6",
+      "current_git_blob": "116c368e72098fd774b64e9090e796313002c476",
+      "canonical_git_blob": "116c368e72098fd774b64e9090e796313002c476"
+    },
+    "src/runtime/mod_macropore_standard_rate_adapter.f90": {
+      "filesystem_sha256": "a97903e4e85c9db4200fa36e6ed9eb2695443415bad6023d7fc8893aca7a4c75",
+      "current_git_blob": "7f8fa0da8835db91d240e9c7bc26ef3197eb6700",
+      "canonical_git_blob": "7f8fa0da8835db91d240e9c7bc26ef3197eb6700"
+    },
+    "src/runtime/mod_macropore_single_column_runtime.f90": {
+      "filesystem_sha256": "dc19535a4be1a29f4ba821786434a1ae12080a438376d1411225a624897fd78c",
+      "current_git_blob": "be35a540ef0121b5dab035bc1fd3b515e225cbbb",
+      "canonical_git_blob": "be35a540ef0121b5dab035bc1fd3b515e225cbbb"
+    },
+    "src/runtime/mod_macropore_continuation_state.f90": {
+      "filesystem_sha256": "2a8d2597041ebaab40f87d448eed7218784c97d931467cdade5ce65106728f8e",
+      "current_git_blob": "7b670c656998903f6c7da77182c2e2c6f5ab14ae",
+      "canonical_git_blob": "7b670c656998903f6c7da77182c2e2c6f5ab14ae"
+    },
+    "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": {
+      "filesystem_sha256": "e7458a536aa107c4e37cb70eaa450d567247f3560307ef4e26d1b791ab1f8a92",
+      "current_git_blob": "fb6a09d7bfa3f382a007309bc6ca5cef3a783ee7",
+      "canonical_git_blob": "fb6a09d7bfa3f382a007309bc6ca5cef3a783ee7"
+    },
+    "src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90": {
+      "filesystem_sha256": "625a6b00763665759255109e2726affe8dde4138f8f2d5d038d7b569640acf5b",
+      "current_git_blob": "c78a2442a9b52f15e754c57445fd90be01aa9592",
+      "canonical_git_blob": "c78a2442a9b52f15e754c57445fd90be01aa9592"
+    }
+  },
+  "qualified_closed_parent_native_sha256": "27a1561ba11bd176a38d7ac004f7393a3c77e77fb788533912c31aea14e32a15",
+  "actual_nonlinear_large_step_head": -0.0905606837121494,
+  "actual_nonlinear_continuous_head_lower": [
+    "-0.0695392774550781040178956577277325481207752155646481097165216",
+    "-0.0695392774550781040178956577277325481207752155646481097165172"
+  ],
+  "native_host_findings": [
+    "HeadCalc uses the accepted-to-current matrix water increment divided bydt and subtracts one provider macro exchange rate. A time-integrated macro amount must enter as amount/dt, exactly once; an endpoint scheme must use its one endpoint rate on both water ledgers.",
+    "The existing inner provider prepares current matrix/geometry rates using an accepted macro storage view. Moving to common end-state macro water is a temporal/coupling change; replacing only the history updater would not implement it.",
+    "The existing runtime composes macro water and updates scalar sorption history after the matrix solve. That scalar age/S0/theta_ref state cannot encode the qualified material birth distribution or distinguish physical wet age from an absorption activation.",
+    "Typed ownership and provider interfaces are reusable. Experimental material history must be part of the same accepted/candidate owner, rollback and versioned native state, not an external mutable cache or a permanent second runtime."
+  ],
+  "exact_frozen_relaxation": {
+    "equation": "C*h_dot=-(g+E*z)*(h-h_eq), frozen positive C,E,z; Darcy-only contact limit.",
+    "constitutive_linearization": "C=F*dtheta/dh at frozen h_eq, rational native branch. This is a declared exact linear benchmark, not the complete evolving nonlinear/source system.",
+    "equilibrium_head": "-0.06953878992106865788053152672037146235286311717518609551248037478987428",
+    "capacity_cm_inverse": "0.000001417896844834652457865982812782686638575768698686716255406061989862481",
+    "relaxation_days": "0.0002442055711292742226260656454765444352417315441910427997030748973864708",
+    "horizon_days": "0.0009765625",
+    "exact_endpoint_head": "-0.06826378693626785938935910203396221444541215445650997677157169352863443",
+    "refinement": [
+      {
+        "steps": 1,
+        "relaxation_ratio": "3.998936205607859088066485602497446205903202791180052783425397621263507",
+        "average_linear_path_amplification": "-0.3332151129960734852239892120405391250096721568273632477987386913641776",
+        "backward_euler_amplification": "0.2000425608308802795371653759404958207495657179677968475682998845236421",
+        "average_linear_path_head": "-0.09271016566222776671082019375603753590929658663410321245284933511656169",
+        "backward_euler_head": "-0.05562807230817747641405208128619035997124504184897855664985637948296799",
+        "average_linear_path_error": "0.02444637872595990732146109172207532146388443217759323568127764158792726",
+        "backward_euler_error": "0.01263571462809038297530702074777185447416711260753142012171531404566644"
+      },
+      {
+        "steps": 2,
+        "relaxation_ratio": "1.999468102803929544033242801248723102951601395590026391712698810631754",
+        "average_linear_path_amplification": "0.0001329919835333993075249976105778017033626028050437083976017391711492978",
+        "backward_euler_amplification": "0.3333924435019632573880053939797304374951639215863183761006306543179112",
+        "average_linear_path_head": "-0.06953878869114528163082892880387806222017670937620940265418537803180794",
+        "backward_euler_head": "-0.06180951716491484571288403434689723932379825355344617420572815378653065",
+        "average_linear_path_error": "0.00127500175487742224146982676991584777476455491969942588261368450317351",
+        "backward_euler_error": "0.00645426977135301367647506768706497512161390090306380256584353974210378"
+      },
+      {
+        "steps": 4,
+        "relaxation_ratio": "0.9997340514019647720166214006243615514758006977950131958563494053158768",
+        "average_linear_path_amplification": "0.3334515431894863850537482598060624773957798366637181055635463953872111",
+        "backward_euler_amplification": "0.5000664959917666996537624988052889008516813014025218541988008695855746",
+        "average_linear_path_head": "-0.06867906789082424941007923135198650499736770528896468055800040152202062",
+        "backward_euler_head": "-0.06519030306433867800324601897133668850367548329612684410656934107599727",
+        "average_linear_path_error": "0.00041528095455639002072012931802429055195555083245470378642870799338619",
+        "backward_euler_error": "0.00307348387192918138611308306262552594173667116038313266500235245263716"
+      },
+      {
+        "steps": 8,
+        "relaxation_ratio": "0.4998670257009823860083107003121807757379003488975065979281747026579384",
+        "average_linear_path_amplification": "0.6000851080782460911587668758169776652403049910788685861096569152945404",
+        "backward_euler_amplification": "0.6667257715947431925268741299030312386978899183318590527817731976936057",
+        "average_linear_path_head": "-0.06836947922210495814209999723126216052138428037813727403360048130291666",
+        "backward_euler_head": "-0.06682356963146848814111650611534384381457436313431411929217316934566988",
+        "average_linear_path_error": "0.00010569228583709875274089519729994607597212592162729726202878777428223",
+        "backward_euler_error": "0.00144021730479937124824259591861837063083779132219585747939852418296455"
+      },
+      {
+        "steps": 16,
+        "relaxation_ratio": "0.2499335128504911930041553501560903878689501744487532989640873513289692",
+        "average_linear_path_amplification": "0.7778303123865693043908030326121957139776310781377616402133826622295663",
+        "backward_euler_amplification": "0.8000425540391230455793834379084888326201524955394342930548284576472703",
+        "average_linear_path_head": "-0.06829030026177776324902755943953373804547174969556477224900102333113340",
+        "backward_euler_head": "-0.06757978047201767365745845509882139569190598096723199743845696907948424",
+        "average_linear_path_error": "0.00002651332550990385966845740557152360005959523905479547742932980249897",
+        "backward_euler_error": "0.00068400646425018573190064693514081875350617348927797933311472444915019"
+      }
+    ],
+    "last_observed_backward_euler_order": "1.074204642162698614294424485722523049867165573622027644438184659628239",
+    "last_observed_average_linear_path_order": "1.995080541748787785480737837334864701691215926044793705172650091412906",
+    "discrimination": "A fully converged average-linear-path step has negative amplification when dt>2*relaxation and can cross equilibrium. Backward Euler amplification1/(1+dt/relaxation) remains positive and tends to zero. This explains a possible stiff overshoot mechanism; it is not a full nonlinear stability theorem or an attribution of original day66."
+  },
+  "temporal_direction": {
+    "candidate": "COMMON_ENDPOINT_BACKWARD_EULER_WITH_ORIGINAL_NONLINEAR_MATERIAL_REFERENCE_HISTORY",
+    "disposition": "Selected next bounded experimental temporal candidate for the existing first-order Richards host; not a full scientific RouteB adoption or production implementation.",
+    "equations": [
+      "M_end-M_old=dt*(matrix_face_flux_end+J_end-root_and_other_sinks_end)",
+      "W_end-W_old=dt*(top_input_end-J_end-drainage_end)",
+      "J_end=integral_actual_contact max(Phi(actual_age,d_end+T_end-T_birth),Darcy(h_end,W_end)) dmaterial",
+      "T_birth andT_end follow the unchanged actual nonlinear theoretical source history. The state path used to approximate that history is explicit and must receive its own time/source convergence check."
+    ],
+    "no_substitution": "A known sqrt(age) integrated theoretical reference is not actual water. Neither averaging old point rates nor resetting history produces the endpoint law above. Newborn endpoint singularities require spatial/material integration, not evaluation of infinite point rates.",
+    "first_bounded_test": "Use the same qualified closed parent, original selected parameters, boundary event and1/1024endpoint. Compare endpoint max-law root, stocks and temporal barrier against the existing refined integrated paths, with actual source/history, no altered physical law or caps. Qualify time/source refinement and independent oracle before a native port.",
+    "guarantees_not_inherited": [
+      "Global nonlinear root uniqueness",
+      "All-regime invariant preservation",
+      "Dynamic geometry history",
+      "Nonlocal GWL minimum-stock physical law",
+      "Native host/full field convergence"
+    ]
+  },
+  "production_admission_gates": [
+    "Selected endpoint full nonlinear max/source law and independent physical inventories",
+    "Physical spatial-grid/contact/geometry and nonlocal storage-floor contract with original options",
+    "Bounded source preparation/long-history representation and native physical/activation/closed-memory state",
+    "Canonical composition including new daily-host/coupling changes and same-state/mass/rollback/no-macro controls",
+    "Original day65/66, full481Andelst, final coldstart and independent full hydrological application"
+  ],
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "permanent_second_runtime_created": false,
+  "canonical_merged": false,
+  "full_macro_goal_achieved": false,
+  "source_sha256": "5e566f76930be630cd42dcf829049eca39bbc06e03238cec57c00a84ddf15a3d"
+}
