@@ -1,7 +1,7 @@
 """Independent actual host science through literal archived producer/path mappings."""
 from contextlib import ExitStack
 from pathlib import Path
-import hashlib,json
+import hashlib,json,subprocess
 from analytical_hydraulic_archives import Archive
 from frost_boundary_git_archive import GitArchiveSource
 from active_tillage43_host_science import observe
@@ -10,7 +10,13 @@ DATA='149048c8581b1dac875e421a31e610836a44b73b'
 SHA=lambda b:hashlib.sha256(b).hexdigest()
 
 def host_cohorts(proof=None):
- proof=proof or GitArchiveSource(R,DATA);records=[]
+ proof=proof or GitArchiveSource(R,DATA);records=[];source_cache={}
+ def source_identity(digest,path,producer):
+  key=(producer,path)
+  if key not in source_cache:source_cache[key]=subprocess.check_output(['git','show',producer+':'+path],cwd=R)
+  body=source_cache[key]
+  assert digest in (SHA(body),SHA(body.replace(b'\n',b'\r\n'))),(producer,path)
+
  with ExitStack() as stack:
   for platform,opt in [('Windows','O0'),('Windows','O2'),('Ubuntu','O0'),('Ubuntu','O2')]:
    stem=('TILLAGE43_WINDOWS_'+opt+'_HOST_COHORT_RAW_V1' if platform=='Windows' else 'TILLAGE43_UBUNTU_'+opt+('_RECOVERY_ORIGINAL_V1' if opt=='O0' else '_FIRST_ORIGINAL_V1'))
@@ -36,6 +42,14 @@ def host_cohorts(proof=None):
     profile,bundle=resolve(item['runtime']),resolve(item['bundle'])
     assert SHA((profile/'RESULT.json').read_bytes())==item['original_RESULT_sha256']
     assert SHA((bundle/'BUILD.json').read_bytes())==item['actual_BUILD_sha256']
+    runtime=json.loads((profile/'RESULT.json').read_bytes());producer=runtime['actual_binary_producer_source'];meta=json.loads((bundle/'BUILD.json').read_bytes());identity=meta['identity']
+    for key,name in [('host','daily_host.py'),('driver','main.f90'),('adapter','donor_adapter.f90')]:source_identity(identity[key],'app/hybrid_water/'+name,producer)
+    source_identity(identity['active_tillage43']['source_sha256'],'app/hybrid_water/active_tillage43.py',producer)
+    for name,digest in identity['kernel_sources']:source_identity(digest,name,producer)
+    assert identity['compiler_sha256']==('d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371' if platform=='Windows' else '3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e')
+    for key in ('donor_flags','kernel_flags'):
+     assert all(flag in identity[key] for flag in ['-'+opt,'-ffp-contract=off','-march=x86-64','-mtune=generic'])
+    for role,digest in meta['executable_sha256'].items():assert SHA((bundle/('day_'+role+('.exe' if platform=='Windows' else ''))).read_bytes())==digest
     science=observe(profile,bundle,inputs/item['case'],resolve)
     assert science['actual_binary_producer']==item['actual_binary_producer']
     cases.append(science)
