@@ -1,0 +1,159 @@
+{
+  "status": "SELECTED_INTEGRATED_RELEASE_ROOT_AND_CONTACT_CONTRACT_DERIVED_IMPLEMENTATION_OPEN",
+  "source_checkpoint": "e1e372c74fa5527893811bc0484f151f682630ed",
+  "O0_O2_native_provider_contract_bounds_exact": true,
+  "cases": [
+    {
+      "status": "SELECTED_INTEGRATED_FIRST_RELEASE_ROOT_AND_CONTACT_CONTRACT_DERIVED",
+      "horizon": 0.0009765625,
+      "source_native_sha256": "27a1561ba11bd176a38d7ac004f7393a3c77e77fb788533912c31aea14e32a15",
+      "source_sha256": "70773f0b2f9059c028164bef726619b086faca0a916acc7c61e29fe0d43c0f44",
+      "forcing_jump": {
+        "time": 0.5376021305543087,
+        "old_boundary_head": 0.5,
+        "new_boundary_head": -0.5,
+        "inflow": 0.05
+      },
+      "saturated_candidate_head_cm": [
+        "-0.0695387899210686578805315267203714623528631171751860955124818",
+        "-0.0695387899210686578805315267203714623528631171751860955124789"
+      ],
+      "unsaturated_deficit_domain": [
+        "6.42475328947368464460137186162207770865792786817159151203351E-8",
+        "5.13980263157894771568109748929766216692634229453727320962702E-7"
+      ],
+      "excluded_early_deficit_residual_upper_cm": "-8.16831936050307490304848673611049220554447217510055796180628E-8",
+      "root_residual_derivative_lower": "0.949961538094543401840513169685893831430195531394896774797729",
+      "young_age_scaled_derivative_positive_margin": [
+        "0.000154610440689049443729645511190773991529336177589029152097965",
+        "0.000154610440689049443729645511190773991529336177589029152097989"
+      ],
+      "outer_old_top_log_ratio_derivative_upper": "-0.678436437549987352246285371509727180902587668018025762633581",
+      "old_deep_Darcy_margin": [
+        "0.00446656840783614031899066087013881197240017933189109553731021",
+        "0.00446656840783614031899066087013881197240017933189109553731058"
+      ],
+      "old_top_final_Darcy_margin": [
+        "0.00485798707656139465780332938645620858849347384993052836515159",
+        "0.00485798707656139465780332938645620858849347384993052836515237"
+      ],
+      "finite_source_moment": [
+        "0.310629728692026327755234882737803161433412836949794564193596",
+        "0.310629728692026327755234882737803161433412836949794564193618"
+      ],
+      "active_counter_endpoint_upper": "2.13067244286758079410602064134688025425481560264417995290008E-10",
+      "work": 154,
+      "equations": {
+        "path": "d(f)=d_end*f; theta=theta_s-d(f); h=-d(f)/(ab+a*d(f)); z=z0+q*f; tau>0.",
+        "boundary": "Bbar=g*(bh+integral_0^1 H(d*f)df); q=(F*d+tau*(R+Bbar))/C.",
+        "active_reference": "Inherited wet support has S0_activation=0, active Tb=0 and activation age tau*f. New wet births have S0(b)=Smax*(d*b/range)^alpha. The original finite8node age source rule gives T(f)=K*f^p, p=alpha+1.5, K=gamma*Smax/range^alpha/F*q*sqrt(tau)*d^alpha*sum(w*v^2*(1-v^2)^alpha). Thus actual Tbirth=K*b^p, with no endpoint interpolation.",
+        "inherited_Phi": "Phi_old(f)=A*(d*f+K*f^p)^alpha/(2*sqrt(tau*f)), uniform over inherited wet x. This uses activation age, not physical wet age.",
+        "new_scaled_difference": "u=sqrt(f-b); G(u)=A*(d*f+K*(f^p-(f-u^2)^p))^alpha-2*sqrt(tau)*u*E(f)*(H(f)+q*u^2). New total max integrates q/sqrt(tau)*max(G(u),0) plus whole new Darcy.",
+        "exchange": "Use exactly max(Phi,Darcy) for each material. Root F*d+tau*Bbar+J_integrated=0; matrix loses F*d, macro gains F*d+tau*(R+Bbar)."
+      },
+      "derivations": {
+        "existence": "J>=0 bounds every candidate d by dU=-tau*g*bh/F. On0..dU/8, max<=Phi+Darcy and nonnegative sources give the recorded strictly negative upper residual. At dU, F*dU+tau*Bbar+J=tau*g*mean(H)+J>0. The integrated max law is continuous and integrable; a selected unsaturated root exists.",
+        "uniqueness": "On the remaining positive interval, q, every common-reference gap and all unscaled Phi terms increase with d. Geometric/hydraulic Darcy factors increase. The only possible negative derivative is the decreasing E(f); integrate its upper loss f^alpha exactly and retain F. The recorded strictly positive residual derivative gives exactly one selected continuum root.",
+        "contact": "For all candidate d and f>0, G(0)>0. Bound its positive source derivative by2*A*alpha*K*p*d^(alpha-1)*f^(2alpha), and negative Darcy derivative by2*sqrt(tau)*Emin*d/(ab+a*d)*f. alpha>1/2and the recorded margin make G strictly decreasing on0..sqrt(f): either whole Phi or one young crossing.",
+        "time_cut": "Phi_old/Darcy_at_old_top has f-log-derivative bounded by alpha-1.5+alpha*(p-1)*K/d+alpha*k/(1-k)+a*d/ab<0. It starts infinite and ends below1, so exactly one positive outer contact cut. Deep old wall stays Darcy by the recorded positive margin; old excess has the analytic clipped triangular integral."
+      },
+      "native_contract": "A forcing event changes no stocks, ledgers, closed source history or physical wet births. Since the saturated algebraic pressure is negative, release at this exact event opens a new explicit activation at theta_s and zero active counter. Inherited wet material retains physical birth data but binds activation S0=0,Tbirth=0. New births bind actual nonlinear active reference in the new epoch. Closed and active counters remain separate; reject missing/changed activation in a new typed codec.",
+      "limitations": [
+        "Analytical selected continuum contract only; no evaluated exchange/root, accepted release, native active state or cold continuation.",
+        "The explicit -0.5cm boundary jump is a declared process control, not original Andelst forcing or a day66 solution.",
+        "Finite8node source identity retained; complete quadrature/IEEE and source/time/spatial convergence remain separate.",
+        "Fully surviving static growing support and original layer1 alpha between1/2and1; no general topology/overflow/draining wet-support claim."
+      ],
+      "production_changed": false,
+      "original_periods_launched": 0,
+      "original_day66_root": "UNKNOWN",
+      "whole_scientific_route": "C",
+      "full_macro_goal_achieved": false
+    },
+    {
+      "status": "SELECTED_INTEGRATED_FIRST_RELEASE_ROOT_AND_CONTACT_CONTRACT_DERIVED",
+      "horizon": 0.00048828125,
+      "source_native_sha256": "27a1561ba11bd176a38d7ac004f7393a3c77e77fb788533912c31aea14e32a15",
+      "source_sha256": "70773f0b2f9059c028164bef726619b086faca0a916acc7c61e29fe0d43c0f44",
+      "forcing_jump": {
+        "time": 0.5376021305543087,
+        "old_boundary_head": 0.5,
+        "new_boundary_head": -0.5,
+        "inflow": 0.05
+      },
+      "saturated_candidate_head_cm": [
+        "-0.0695387899210686578805315267203714623528631171751860955124818",
+        "-0.0695387899210686578805315267203714623528631171751860955124789"
+      ],
+      "unsaturated_deficit_domain": [
+        "3.21237664473684232230068593081103885432896393408579575601674E-8",
+        "2.56990131578947385784054874464883108346317114726863660481352E-7"
+      ],
+      "excluded_early_deficit_residual_upper_cm": "-1.03908803479190653637062516995020851703484891803886025496076E-7",
+      "root_residual_derivative_lower": "0.949988204864654784787466296610496323796083429099699483556490",
+      "young_age_scaled_derivative_positive_margin": [
+        "0.0000554965433568258341392304550391124804175883020763310074834815",
+        "0.0000554965433568258341392304550391124804175883020763310074834895"
+      ],
+      "outer_old_top_log_ratio_derivative_upper": "-0.695850421819071679300519258510607907690273525513850735493741",
+      "old_deep_Darcy_margin": [
+        "0.00452797017256331283377767872360891720828962123865793745835689",
+        "0.00452797017256331283377767872360891720828962123865793745835719"
+      ],
+      "old_top_final_Darcy_margin": [
+        "0.00232551191857350145394727279296881302987240142353943946305003",
+        "0.00232551191857350145394727279296881302987240142353943946305054"
+      ],
+      "finite_source_moment": [
+        "0.310629728692026327755234882737803161433412836949794564193596",
+        "0.310629728692026327755234882737803161433412836949794564193618"
+      ],
+      "active_counter_endpoint_upper": "4.35062786200406415603976477375257711013379359503621693882803E-11",
+      "work": 154,
+      "equations": {
+        "path": "d(f)=d_end*f; theta=theta_s-d(f); h=-d(f)/(ab+a*d(f)); z=z0+q*f; tau>0.",
+        "boundary": "Bbar=g*(bh+integral_0^1 H(d*f)df); q=(F*d+tau*(R+Bbar))/C.",
+        "active_reference": "Inherited wet support has S0_activation=0, active Tb=0 and activation age tau*f. New wet births have S0(b)=Smax*(d*b/range)^alpha. The original finite8node age source rule gives T(f)=K*f^p, p=alpha+1.5, K=gamma*Smax/range^alpha/F*q*sqrt(tau)*d^alpha*sum(w*v^2*(1-v^2)^alpha). Thus actual Tbirth=K*b^p, with no endpoint interpolation.",
+        "inherited_Phi": "Phi_old(f)=A*(d*f+K*f^p)^alpha/(2*sqrt(tau*f)), uniform over inherited wet x. This uses activation age, not physical wet age.",
+        "new_scaled_difference": "u=sqrt(f-b); G(u)=A*(d*f+K*(f^p-(f-u^2)^p))^alpha-2*sqrt(tau)*u*E(f)*(H(f)+q*u^2). New total max integrates q/sqrt(tau)*max(G(u),0) plus whole new Darcy.",
+        "exchange": "Use exactly max(Phi,Darcy) for each material. Root F*d+tau*Bbar+J_integrated=0; matrix loses F*d, macro gains F*d+tau*(R+Bbar)."
+      },
+      "derivations": {
+        "existence": "J>=0 bounds every candidate d by dU=-tau*g*bh/F. On0..dU/8, max<=Phi+Darcy and nonnegative sources give the recorded strictly negative upper residual. At dU, F*dU+tau*Bbar+J=tau*g*mean(H)+J>0. The integrated max law is continuous and integrable; a selected unsaturated root exists.",
+        "uniqueness": "On the remaining positive interval, q, every common-reference gap and all unscaled Phi terms increase with d. Geometric/hydraulic Darcy factors increase. The only possible negative derivative is the decreasing E(f); integrate its upper loss f^alpha exactly and retain F. The recorded strictly positive residual derivative gives exactly one selected continuum root.",
+        "contact": "For all candidate d and f>0, G(0)>0. Bound its positive source derivative by2*A*alpha*K*p*d^(alpha-1)*f^(2alpha), and negative Darcy derivative by2*sqrt(tau)*Emin*d/(ab+a*d)*f. alpha>1/2and the recorded margin make G strictly decreasing on0..sqrt(f): either whole Phi or one young crossing.",
+        "time_cut": "Phi_old/Darcy_at_old_top has f-log-derivative bounded by alpha-1.5+alpha*(p-1)*K/d+alpha*k/(1-k)+a*d/ab<0. It starts infinite and ends below1, so exactly one positive outer contact cut. Deep old wall stays Darcy by the recorded positive margin; old excess has the analytic clipped triangular integral."
+      },
+      "native_contract": "A forcing event changes no stocks, ledgers, closed source history or physical wet births. Since the saturated algebraic pressure is negative, release at this exact event opens a new explicit activation at theta_s and zero active counter. Inherited wet material retains physical birth data but binds activation S0=0,Tbirth=0. New births bind actual nonlinear active reference in the new epoch. Closed and active counters remain separate; reject missing/changed activation in a new typed codec.",
+      "limitations": [
+        "Analytical selected continuum contract only; no evaluated exchange/root, accepted release, native active state or cold continuation.",
+        "The explicit -0.5cm boundary jump is a declared process control, not original Andelst forcing or a day66 solution.",
+        "Finite8node source identity retained; complete quadrature/IEEE and source/time/spatial convergence remain separate.",
+        "Fully surviving static growing support and original layer1 alpha between1/2and1; no general topology/overflow/draining wet-support claim."
+      ],
+      "production_changed": false,
+      "original_periods_launched": 0,
+      "original_day66_root": "UNKNOWN",
+      "whole_scientific_route": "C",
+      "full_macro_goal_achieved": false
+    }
+  ],
+  "max_route_seconds": 0.5787185002118349,
+  "route_cap_seconds": 20,
+  "work_cap": 20000,
+  "negative_control": "The first conservative upper bound on the wider0..dU/4exclusion interval was insufficient. Its source and failing pre-model audit route are retained in quarter-domain-bound-not-sufficient.zip. Restricting that proof interval to0..dU/8gives the strict negative bound while the derivative proof covers the remaining domain. No physics, forcing, residual criteria or integration budget changed; no nonexistence conclusion follows from the failed bound.",
+  "implementation_gate": "Implement the located outer contact cut and unique young-age cut with the same linear stock path, actual nonlinear Tbirth=K*b^p and max law. Independently qualify full integrated exchange and separate inventories before admitting active native state. New epoch/physical wet memory and own cold continuation must remain explicit.",
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "limitations": [
+    "Analytical selected continuum contract only; no evaluated exchange/root, accepted release, native active state or cold continuation.",
+    "The explicit -0.5cm boundary jump is a declared process control, not original Andelst forcing or a day66 solution.",
+    "Finite8node source identity retained; complete quadrature/IEEE and source/time/spatial convergence remain separate.",
+    "Fully surviving static growing support and original layer1 alpha between1/2and1; no general topology/overflow/draining wet-support claim."
+  ],
+  "next": "Implement and independently qualify the first integrated drainage step under this derived release contract, then extend and qualify active-epoch native continuation/rollback/retry. Full source/time/spatial/geometry/options/architecture/canonical and original field applications remain."
+}

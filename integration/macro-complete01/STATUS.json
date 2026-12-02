@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "SELECTED_CLOSED_FILL_NATIVE_AND_SATURATED_CONTINUATION_PASSED_DESATURATION_OPEN",
+  "stage": "SELECTED_CLOSED_FILL_NATIVE_PASSED_INTEGRATED_RELEASE_CONTRACT_DERIVED",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -11,7 +11,7 @@
   "MACRO_NUMERICAL_QUALIFICATION": "PARTIAL_SELECTED_CURRENT_DIFFERENTIAL_AND_REJECTION_ONLY",
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
   "MACRO_RELEASE_READINESS": "NOT_READY",
-  "current_hypothesis": "Selected integrated own fill now closes the absorption epoch without losing physical wet-birth history. Typed native phase state, signed saturated followups, actual late budget refusals, exact rollback/retry and fresh-process two-step continuation pass O0/O2. Fill19823work, all routes<20s. Independent raw-source closed counter and saturated real128 time refinement pass. Original day66 UNKNOWN, science RouteC; production/full field not admitted.",
+  "current_hypothesis": "Selected closed fill and saturated continuation are native/rollback/retry/cold-start qualified. For an explicit post-fill process-control boundary jump, negative algebraic saturated pressure now justifies release. Frozen-real bounds give exactly one integrated unsaturated drainage root and complete simple contact topology for two selected durations. No drainage flux/root/native state has yet been evaluated or admitted. Original day66 UNKNOWN, science RouteC.",
   "first_code_change": "src/legacy/b1_10_port/headcalc.f90: reuse unchanged criteria; refresh macro rates/residual at provisional convergence. Existing typed legacy-fldtmin validation stays unchanged.",
   "interfaces_changed": [],
   "invariants_affected": [
@@ -28,7 +28,7 @@
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Implement and independently qualify physical release/new absorption activation with inherited wet material and a fresh zero active reference, using the current integrated max law. Preserve same-state water/transaction/native budgets. Then complete full source/time/grid/geometry/options/native architecture and canonical/original full applications.",
+  "next_action": "Implement and independently qualify the first integrated drainage step under this derived release contract, then extend and qualify active-epoch native continuation/rollback/retry. Full source/time/spatial/geometry/options/architecture/canonical and original field applications remain.",
   "recovery_point": "integration/macro-complete01/STATUS.json; CONTRACT.md; RECONCILIATION.json",
   "baseline_discriminator": {
     "optimization": "O0",
@@ -338,7 +338,9 @@
     "fill_inventory_reference_qualification": "SCIENCE03_FILL_INVENTORY_REFERENCE_QUALIFICATION.json",
     "fill_inventory_reference_preservation": "SCIENCE03_FILL_INVENTORY_REFERENCE_PRESERVATION.json",
     "closed_fill_phase_qualification": "SCIENCE03_CLOSED_FILL_PHASE_QUALIFICATION.json",
-    "closed_fill_phase_preservation": "SCIENCE03_CLOSED_FILL_PHASE_PRESERVATION.json"
+    "closed_fill_phase_preservation": "SCIENCE03_CLOSED_FILL_PHASE_PRESERVATION.json",
+    "integrated_release_contract": "SCIENCE03_INTEGRATED_RELEASE_CONTRACT.json",
+    "integrated_release_preservation": "SCIENCE03_INTEGRATED_RELEASE_PRESERVATION.json"
   },
   "storage_last_operation_note": "The initial start retry failed safely while the shared register was locked. A later start succeeded; own task is active. Cleanup preview completed: no eligible own resources, one already absent historical worktree blocker, no deletion attempted. Active sources/builds/evidence dependencies retained."
 }
