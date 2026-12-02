@@ -137,7 +137,7 @@ contains
                ((1.0_real64 + abs(alfa*parameters%cofgen(9,i))**parameters%cofgen(6,i))**parameters%cofgen(7,i)) / &
                ((1.0_real64 + abs(alfa*h105)**parameters%cofgen(6,i))**(parameters%cofgen(7,i)+1.0_real64))
           a = (t105 - parameters%cofgen(2,i) - c105*h105)/(c105*h105**2)
-          b = (t105**2 - 2.0_real64*t105*parameters%cofgen(2,i) + parameters%cofgen(2,i)**2) / &
+          b = ((t105-parameters%cofgen(2,i))**2) / &
                (t105 - parameters%cofgen(2,i) - c105*h105)
        else
           a = 0.0_real64

@@ -7,6 +7,8 @@ module mod_fmr_macropore_configuration
   use mod_ppa_wu05a6_sorptivity_history, only: sorptivity_history_update_request_t
   use mod_macropore_dynamic_shrinkage, only: dynamic_shrinkage_config_t, map_surface_crack_depth_to_node, &
        derive_dynamic_minimum_subsidence, prepare_rapid_drain_reference_kd
+  use mod_macropore_single_column_runtime,only:macropore_owned_material_config_t
+  use mod_macropore_continuation_state,only:macropore_continuation_state_t
   implicit none
   private
 
@@ -17,6 +19,7 @@ module mod_fmr_macropore_configuration
     type(macropore_rate_bundle_request_t) :: rate_template
     type(sorptivity_history_update_request_t) :: history_template
     type(dynamic_shrinkage_config_t) :: shrinkage
+    type(macropore_owned_material_config_t),allocatable::owned_material
     real(real64), allocatable :: matrix_area_fraction(:)
     logical :: covering_parameters_available = .false.
     real(real64) :: covering_minimum_polygon_diameter_cm = 0.0_real64
@@ -27,9 +30,25 @@ module mod_fmr_macropore_configuration
     real(real64) :: surface_macropore_conductivity_cm_per_day = 0.0_real64
   contains
     procedure, public :: valid_for_nodes => fmr_macropore_config_valid_for_nodes
+    procedure, public :: matches_material_state => fmr_macropore_matches_material_state
   end type fmr_macropore_physical_config_t
 
 contains
+
+  pure logical function fmr_macropore_matches_material_state(self,state) result(ok)
+    class(fmr_macropore_physical_config_t),intent(in)::self
+    type(macropore_continuation_state_t),intent(in)::state
+    ok=.false.
+    if(.not.state%ready())return
+    if(state%num_nodes/=self%geometry%num_nodes.or.state%num_domains/=self%geometry%num_domains)return
+    if(allocated(self%owned_material).neqv.allocated(state%material_history))return
+    if(allocated(self%owned_material))then
+      if(.not.self%owned_material%valid_for_template(self%geometry,self%rate_template))return
+      if(state%material_history%physics_identity/=self%owned_material%reference%physics_identity.or. &
+         state%material_history%source_rule_identity/=self%owned_material%reference%source_rule_identity)return
+    endif
+    ok=.true.
+  end function
 
 
   subroutine prepare_fmr_macropore_rapid_reference(config,z,theta_hydrostatic,static_bottom,ok)
@@ -296,6 +315,10 @@ contains
       if (.not. allocated(self%matrix_area_fraction)) return
     end if
     if (self%geometry%num_nodes /= active_nodes) return
+    if(allocated(self%owned_material))then
+      if(.not.self%owned_material%valid_for_template(self%geometry,self%rate_template))return
+      if(self%shrinkage%enabled.or.self%surface_pond_inflow_enabled.or.self%variable_surface_conductivity)return
+    endif
     if (.not. allocated(self%matrix_area_fraction)) return
     if (allocated(self%matrix_area_fraction)) then
       if (size(self%matrix_area_fraction) /= active_nodes) return

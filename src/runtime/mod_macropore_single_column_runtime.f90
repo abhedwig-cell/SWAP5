@@ -40,6 +40,8 @@ module mod_macropore_single_column_runtime
     type(macropore_history_reference_config_t)::reference
     real(real64),allocatable::flux_nodes(:),flux_weights(:)
     integer::work_limit=20000
+  contains
+    procedure::valid_for_template=>owned_material_config_valid
   end type
 
   type, public :: macropore_runtime_policy_t
@@ -707,6 +709,60 @@ contains
     if(.not.same_type_as(self,self))result%status=MACRO_RUNTIME_FAILED
   end subroutine runtime_execute
 
+  pure logical function owned_material_config_valid(self,geometry_config,rates) result(ok)
+    use,intrinsic::ieee_arithmetic,only:ieee_is_finite
+    class(macropore_owned_material_config_t),intent(in)::self
+    type(macropore_geometry_config_t),intent(in)::geometry_config
+    type(macropore_rate_bundle_request_t),intent(in)::rates
+    integer::n,nq
+    ok=.false.
+    if(.not.geometry_config%valid())return
+    n=geometry_config%num_nodes
+    if(geometry_config%num_domains/=1.or.geometry_config%top_node/=1.or.rates%rapid%enabled)return
+    if(rates%perched_detection_enabled.or.rates%unsaturated%sorptivity%swmbf/=1)return
+    if(self%work_limit<1.or.self%work_limit>20000)return
+    if(.not.allocated(self%flux_nodes).or..not.allocated(self%flux_weights))return
+    associate(s=>rates%unsaturated%sorptivity,c=>self%reference)
+      if(s%num_domains/=1.or.s%num_nodes/=n.or.s%flow_reduction/=1d0)return
+      if(.not.allocated(s%theta_s).or..not.allocated(s%theta_r).or..not.allocated(s%sorptivity_max).or. &
+         .not.allocated(s%sorptivity_alpha).or..not.allocated(s%domain_fraction))return
+      if(.not.allocated(c%theta_s).or..not.allocated(c%theta_r).or..not.allocated(c%sorptivity_max).or. &
+         .not.allocated(c%sorptivity_alpha).or..not.allocated(c%nominal_wall_fraction).or. &
+         .not.allocated(c%height_cm).or..not.allocated(c%diameter_cm))return
+      if(size(s%theta_s)/=n.or.size(s%theta_r)/=n.or.size(s%sorptivity_max)/=n.or.size(s%sorptivity_alpha)/=n)return
+      if(size(c%theta_s)/=n.or.size(c%theta_r)/=n.or.size(c%sorptivity_max)/=n.or.size(c%sorptivity_alpha)/=n.or. &
+         size(c%height_cm)/=n.or.size(c%diameter_cm)/=n)return
+      if(any(shape(s%domain_fraction)/=[1,n]).or.any(shape(c%nominal_wall_fraction)/=[1,n]))return
+      if(any(s%theta_s/=c%theta_s).or.any(s%theta_r/=c%theta_r).or.any(s%sorptivity_max/=c%sorptivity_max).or. &
+         any(s%sorptivity_alpha/=c%sorptivity_alpha).or.any(s%domain_fraction/=c%nominal_wall_fraction))return
+      if(any(c%height_cm/=geometry_config%dz).or.any(c%diameter_cm/=geometry_config%characteristic_diameter))return
+    end associate
+    if(.not.allocated(rates%unsaturated%sorp_fac_parallel))return
+    if(size(rates%unsaturated%sorp_fac_parallel)/=n)return
+
+    associate(c=>self%reference)
+      if(c%physics_identity<=0.or.c%source_rule_identity<=0)return
+      if(.not.allocated(c%source_nodes).or..not.allocated(c%source_weights))return
+      if(any(.not.ieee_is_finite(c%theta_s)).or.any(.not.ieee_is_finite(c%theta_r)).or. &
+         any(.not.ieee_is_finite(c%sorptivity_max)).or.any(.not.ieee_is_finite(c%sorptivity_alpha)).or. &
+         any(.not.ieee_is_finite(c%nominal_wall_fraction)))return
+      if(any(c%theta_s<=c%theta_r).or.any(c%sorptivity_max<0).or.any(c%sorptivity_alpha<=0).or. &
+         any(c%sorptivity_alpha>1).or.any(c%nominal_wall_fraction<0))return
+      nq=size(c%source_nodes)
+      if(nq<1.or.nq>64.or.size(c%source_weights)/=nq)return
+      if(any(.not.ieee_is_finite(c%source_nodes)).or.any(.not.ieee_is_finite(c%source_weights)))return
+      if(any(abs(c%source_nodes)>=1).or.any(c%source_weights<=0).or.abs(sum(c%source_weights)-2)>32*nq*epsilon(1d0))return
+    end associate
+    nq=size(self%flux_nodes)
+    if(nq<1.or.nq>64.or.size(self%flux_weights)/=nq)return
+    if(any(.not.ieee_is_finite(self%flux_nodes)).or.any(.not.ieee_is_finite(self%flux_weights)))return
+    if(any(abs(self%flux_nodes)>=1).or.any(self%flux_weights<=0).or.abs(sum(self%flux_weights)-2)>32*nq*epsilon(1d0))return
+    if(.not.ieee_is_finite(rates%unsaturated%shape_factor).or.rates%unsaturated%shape_factor<=0)return
+    if(any(.not.ieee_is_finite(rates%unsaturated%sorp_fac_parallel)))return
+    if(any(rates%unsaturated%sorp_fac_parallel<0).or.any(rates%unsaturated%sorp_fac_parallel>1))return
+    ok=.true.
+  end function owned_material_config_valid
+
   subroutine execute_owned_material(solver,workspace,request,accepted,geometry_config,rates,owned,result,top_input)
     class(soil_water_solver_t),intent(inout)::solver
     class(soil_water_solver_workspace_base_t),intent(inout)::workspace
@@ -735,23 +791,7 @@ contains
     if(owned%work_limit<1.or.owned%work_limit>20000)return
     ! Bind the new raw source identity/parameters to the existing immutable
     ! physical rate template; legacy scalar histories are never interpreted.
-    associate(s=>rates%unsaturated%sorptivity,c=>owned%reference)
-      if(s%num_domains/=1.or.s%num_nodes/=n.or.s%flow_reduction/=1d0)return
-      if(.not.allocated(s%theta_s).or..not.allocated(s%theta_r).or..not.allocated(s%sorptivity_max).or. &
-         .not.allocated(s%sorptivity_alpha).or..not.allocated(s%domain_fraction))return
-      if(.not.allocated(c%theta_s).or..not.allocated(c%theta_r).or..not.allocated(c%sorptivity_max).or. &
-         .not.allocated(c%sorptivity_alpha).or..not.allocated(c%nominal_wall_fraction).or. &
-         .not.allocated(c%height_cm).or..not.allocated(c%diameter_cm))return
-      if(size(s%theta_s)/=n.or.size(s%theta_r)/=n.or.size(s%sorptivity_max)/=n.or.size(s%sorptivity_alpha)/=n)return
-      if(size(c%theta_s)/=n.or.size(c%theta_r)/=n.or.size(c%sorptivity_max)/=n.or.size(c%sorptivity_alpha)/=n.or. &
-         size(c%height_cm)/=n.or.size(c%diameter_cm)/=n)return
-      if(any(shape(s%domain_fraction)/=[1,n]).or.any(shape(c%nominal_wall_fraction)/=[1,n]))return
-      if(any(s%theta_s/=c%theta_s).or.any(s%theta_r/=c%theta_r).or.any(s%sorptivity_max/=c%sorptivity_max).or. &
-         any(s%sorptivity_alpha/=c%sorptivity_alpha).or.any(s%domain_fraction/=c%nominal_wall_fraction))return
-      if(any(c%height_cm/=geometry_config%dz).or.any(c%diameter_cm/=geometry_config%characteristic_diameter))return
-    end associate
-    if(.not.allocated(rates%unsaturated%sorp_fac_parallel))return
-    if(size(rates%unsaturated%sorp_fac_parallel)/=n)return
+    if(.not.owned%valid_for_template(geometry_config,rates))return
     dt=request%step_duration
     if(dt<=0)return
     pre_work=n;post_work=n

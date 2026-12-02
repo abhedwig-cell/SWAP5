@@ -272,7 +272,7 @@ contains
       self%work%cut_fallbacks=self%work%cut_fallbacks+exchange%cut_fallbacks
       if(exchange%zero_new_material)self%work%zero_new_material_calls=self%work%zero_new_material_calls+1
       if(.not.exchange%valid)then
-        call fail(self,exchange%status,'growing-exchange')
+        call fail(self,exchange%status,'growing-'//trim(exchange%failure_stage))
         if(exchange%cut_refusal>0)then
           write(failure,'(A,I0,A,I0)')'growing-cut-',exchange%cut_refusal,'-iteration-',exchange%cut_iterations
           self%work%failure_stage=failure

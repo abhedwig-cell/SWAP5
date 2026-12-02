@@ -570,6 +570,8 @@ module mod_fmr_serialized_reference_backend
 
 
   type, public :: fmr_serialized_physical_observation_t
+    integer::macropore_material_work_used=0,macropore_material_source_evaluations=0
+    character(48)::macropore_material_failure_stage='not-selected'
     logical :: bartholomeus_executed = .false.
     integer :: bartholomeus_status = 0
     real(real64) :: root_oxygen_base_uptake = 0.0_real64
@@ -3739,6 +3741,9 @@ contains
                (self%rutter_active.and.macro_numeric_heat_valid(parameters).and.self%accepted_water_flux_trace_enabled)) .and. &
              .not. self%fixed_weir_surface_water_active .and. &
              parameters%macropore%valid_for_nodes(parameters%active_nodes)
+        if(ok)then
+          if(self%macropore_policy%owned_material_exchange_enabled.neqv.allocated(parameters%macropore%owned_material))ok=.false.
+        endif
       else
         ok = ok .and. .not. allocated(parameters%macropore)
       end if
@@ -6112,6 +6117,14 @@ contains
       self%last_observation%macropore_top_rain_rate_cm_per_day = macro_top_input_trial%net_rain_rate_cm_per_day
       self%last_observation%macropore_top_irrigation_rate_cm_per_day = &
            macro_top_input_trial%net_irrigation_rate_cm_per_day
+      select type(material_state=>state)
+      class is(fmr_b110_physical_state_t)
+        if(.not.allocated(material_state%macropore))return
+        if(.not.self%macropore_config%matches_material_state(material_state%macropore))return
+        if(allocated(material_state%macropore%material_history))then
+          if(material_state%macropore%material_history%accepted_day/=t0)return
+        endif
+      end select
       select type (physical_macro => state)
       type is (fmr_b110_macropore_reduction_state_t)
         if(self%accepted_water_flux_trace_enabled.or. &
@@ -6130,14 +6143,16 @@ contains
                covering_minimum_polygon_diameter_cm=self%macropore_config%covering_minimum_polygon_diameter_cm, &
                covering_ksat_cm_per_day=self%macropore_config%covering_ksat_cm_per_day, &
                shrinkage_config=self%macropore_config%shrinkage, &
-               matrix_area_fraction=self%macropore_config%matrix_area_fraction)
+               matrix_area_fraction=self%macropore_config%matrix_area_fraction, &
+               owned_material=self%macropore_config%owned_material)
         else
           call self%macropore_runtime%execute(self%solver, self%workspace, request, physical_macro%macropore, &
                self%macropore_config%geometry, self%macropore_config%rate_template, &
                self%macropore_config%history_template, self%macropore_policy, macropore_result, &
                top_input=macro_top_input_trial, reduction_accepted=physical_macro%reduction_continuation, &
                shrinkage_config=self%macropore_config%shrinkage, &
-               matrix_area_fraction=self%macropore_config%matrix_area_fraction)
+               matrix_area_fraction=self%macropore_config%matrix_area_fraction, &
+               owned_material=self%macropore_config%owned_material)
         end if
         if(macropore_result%status==MACRO_RUNTIME_CONVERGED) &
              physical_macro%reduction_continuation=macropore_result%reduction_candidate
@@ -6158,19 +6173,24 @@ contains
                covering_minimum_polygon_diameter_cm=self%macropore_config%covering_minimum_polygon_diameter_cm, &
                covering_ksat_cm_per_day=self%macropore_config%covering_ksat_cm_per_day, &
                shrinkage_config=self%macropore_config%shrinkage, &
-               matrix_area_fraction=self%macropore_config%matrix_area_fraction)
+               matrix_area_fraction=self%macropore_config%matrix_area_fraction, &
+               owned_material=self%macropore_config%owned_material)
         else
           call self%macropore_runtime%execute(self%solver, self%workspace, request, physical_macro%macropore, &
                self%macropore_config%geometry, self%macropore_config%rate_template, &
                self%macropore_config%history_template, self%macropore_policy, macropore_result, &
                top_input=macro_top_input_trial, &
                shrinkage_config=self%macropore_config%shrinkage, &
-               matrix_area_fraction=self%macropore_config%matrix_area_fraction)
+               matrix_area_fraction=self%macropore_config%matrix_area_fraction, &
+               owned_material=self%macropore_config%owned_material)
         end if
       class default
         return
       end select
       solve_result = macropore_result%matrix_result
+      self%last_observation%macropore_material_work_used=macropore_result%material_work_used
+      self%last_observation%macropore_material_source_evaluations=macropore_result%material_source_evaluations
+      self%last_observation%macropore_material_failure_stage=macropore_result%material_failure_stage
       macropore_pond_requested_cm=macropore_result%pond_requested_top_input_cm
       macropore_pond_accepted_cm=macropore_result%pond_accepted_top_input_cm
       macropore_pond_returned_cm=macropore_result%pond_returned_surface_cm
@@ -7443,6 +7463,7 @@ contains
         if (complete) complete = allocated(physical%macropore)
         if (complete) complete = physical%macropore%ready() .and. &
              physical%macropore%num_nodes == physical%active_nodes
+        if(complete)complete=self%macropore_config%matches_material_state(physical%macropore)
       end if
       if (complete .and. .not. self%macropore_active) complete = .not. allocated(physical%macropore)
       if(complete)complete=allocated(physical%reactive_solute).eqv.self%reactive_solute_active
@@ -8516,6 +8537,21 @@ contains
         value = max(value, maxval(abs(full%macropore%water_domain_cp-half%macropore%water_domain_cp)))
         value = max(value, maxval(abs(full%macropore%volume_domain_cp-half%macropore%volume_domain_cp)))
         value = max(value, maxval(abs(full%macropore%dynamic_volume_cp-half%macropore%dynamic_volume_cp)))
+        if(allocated(full%macropore%material_history).neqv.allocated(half%macropore%material_history))then
+          value=huge(0d0);return
+        endif
+        if(allocated(full%macropore%material_history))then
+          associate(f=>full%macropore%material_history,h=>half%macropore%material_history)
+            if(f%physics_identity/=h%physics_identity.or.f%source_rule_identity/=h%source_rule_identity.or. &
+               f%accepted_day/=h%accepted_day.or.any(f%activation_epoch/=h%activation_epoch))then
+              value=huge(0d0);return
+            endif
+            ! Necessary common-reference contribution to the temporal metric.
+            ! Raw birth distributions remain owned state; this single moment
+            ! is not advertised as a full future-history error bound.
+            value=max(value,maxval(abs((f%common_reference-h%common_reference)*f%matrix_reference_volume_cm)))
+          end associate
+        endif
         if (self%solute_state_layout_id == FMR_SOLUTE_STATE_LAYOUT_MOBILE_DISSOLVED_MACROPORE) then
           if (.not. allocated(full%salt) .or. .not. allocated(half%salt)) then
             value = huge(0.0_real64)

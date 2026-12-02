@@ -5,7 +5,7 @@ program growing_exchange_oracle
   integer,parameter::qp=real128
   real(qp),allocatable::begin(:),finish(:),theta0(:),theta1(:),left(:),right(:),nodes(:),weights(:)
   real(qp)::head(11),flow(12),P,C,current_T,gamma,Dcoef,alpha,normal,deficit,A,now,dt,speed,base,wet
-  real(qp)::lo,hi,fl,fh,trial,ft,cut,gx(16),gw(16),amount(2),u,rate,darcy,mr,wr,old_margin
+  real(qp)::lo,hi,fl,fh,trial,ft,cut,gx(16),gw(16),amount(2),u,rate,darcy,mr,wr,old_margin,old_phi,birth_T
   real(real64)::input_header(11),input_flow(12),input_frame(4),input_geometry(4),input_point(2),discard
   integer::nd,nf,nq,nt,nflux,i,j,n,pass,work,iteration
   character(2048)::path
@@ -41,7 +41,20 @@ program growing_exchange_oracle
   dt=finish(nf)-begin(nf);speed=(right(nf)-left(nf))/dt;wet=right(nf)
   base=flow(2)-flow(1)-wet;current_T=clock(now)
   old_margin=Dcoef*(flow(2)-flow(1)-left(nf))-A*(deficit+current_T)**alpha/(2*sqrt(dt))
-  if(old_margin<=0)error stop 'independent whole old-support Darcy bound'
+  if(old_margin<=0)then
+    old_phi=0
+    if(left(1)>0)old_phi=A*(deficit+current_T)**alpha/(2*sqrt(now-head(2)))
+    do i=1,nf-1
+      if(right(i)==left(i))cycle
+      birth_T=clock(begin(i))
+      old_phi=max(old_phi,A*(deficit+current_T-birth_T)**alpha/(2*sqrt(now-finish(i))))
+    enddo
+    old_margin=Dcoef*(flow(2)-flow(1)-left(nf))-old_phi
+    if(old_margin<=0)error stop 'independent per-birth-frame old-support Darcy bound'
+  endif
+  if(right(nf)==left(nf))then
+    cut=0;iteration=0;amount=0
+  else
   lo=0;hi=sqrt(dt);fl=A*deficit**alpha;fh=G(hi)
   if(fh>=0)then
     cut=hi;iteration=0
@@ -69,6 +82,7 @@ program growing_exchange_oracle
     enddo
   enddo
   amount=amount*speed
+  endif
   if(abs(amount(1)-amount(2))>1e-24_qp)error stop 'independent age quadrature unresolved'
   darcy=Dcoef*wet*(flow(2)-flow(1)-wet/2);rate=darcy+amount(2)
   mr=flow(7)-flow(8)-flow(10)-flow(12)*rate;wr=flow(6)-flow(9)-flow(11)+flow(12)*rate

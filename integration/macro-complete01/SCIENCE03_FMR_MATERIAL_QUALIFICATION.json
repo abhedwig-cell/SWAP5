@@ -1,0 +1,38 @@
+{
+  "status": "EXPERIMENTAL_OWNED_MATERIAL_FMR_TRIAL_COMMIT_AND_DECODED_RESTART_QUALIFIED",
+  "source_head": "eb60d69484c345794ff962a162ee32decaf532d4",
+  "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+  "source_order": 8,
+  "context": "Declared two-cell fixed geometry, single pooled domain, original layer1 hydraulic coefficients, wet hydrostatic initial heads[-1.5,-0.5], actual macro stocks[0.02,0.05], F0.95, external lateral input1cm/day, dt2^-20day. Not an original field checkpoint.",
+  "physical_config": "Explicit optional owned-material config binds physical/source-rule IDs and original rate template. FMR policy selection must match allocation. Accepted raw-history time must equal each proposal begin; mismatched state/config is refused before execution. Default operator selection remains off.",
+  "typed_coefficient_repair": "The already-qualified StableSoil cancellation repair is ported to the default typed provider: square(t105-thetaS) replaces its expanded polynomial. The real equation is identical. All eight original layers at heads-0.5,-1,-1.5 give exact paired theta/K/capacity/a/ab against StableSoil, O0/O2.",
+  "old_support_bound": "Cheap old-support Phi bound uses the youngest actual birth interval, not a fictional birth at every proposal begin. If inconclusive, separate inherited initial material and each positive-width surviving birth frame. Constant geometry and nonnegative source weights imply nondecreasing T; each frame uses Tbirth>=T(frame.begin)-reported error and age>=now-frame.end. Fresh native T queries are charged to the same20000 budget. Existing point law, source nodes, residual criteria, stocks and clocks are unchanged. This is a conservative frozen-real/explicit-FP bound, not a formal IEEE proof.",
+  "native_FMR": "Real existing serialized FMR backend runs full/two-half proposals through native Richards and material source. Trial leaves committed authority exact; commit owns raw frames. An unforced larger attempt and late aggregate-budget refusal are followed by an exact direct-smaller comparison. No source reduction or tolerance relaxation.",
+  "restart_scope": "Existing serialization-neutral FMR export/restore preserves full material payload in a fresh kernel registry. A fresh backend follow-up is bit-exact to direct continuation. This is an in-process decoded-record restore, NOT a disk codec, new OS process or cold restart.",
+  "temporal_scope": "Common T in matrix volume units is now a necessary addition to the FMR full/half physical metric. It is not a complete future-history metric; a loose temporal tolerance is deliberate for this ownership discriminator. No time convergence or global temporal admission is claimed.",
+  "maximum_reported_proposal_work": 11430,
+  "late_budget_refusal": {
+    "limit": 9270,
+    "reported_work": 9271,
+    "stage": "vertical-reconstruction-budget",
+    "candidate_published": false
+  },
+  "maximum_independent_cell_or_macro_residual_cm": "3.79550108331188683873686613654590883265531135413424395966718E-17",
+  "independent_reference": "Separate real128 chronological T and pointwise max flux, independent secant root and8/16positive age quadratures, inserted into separately assembled matrix-face and pooled-macro balances for all four committed half steps. Intermediate heads reconstructed from rounded native theta via the frozen wet rational law; explicit scope excludes formal IEEE/libm/all-quadrature certification.",
+  "O0_O2_all_reported_states_controls_frames_counters_exact": true,
+  "macro_free_FMR_hydrostatic_state_exact": true,
+  "retained_source32_values_17442work_31queries_and_real128_exact": true,
+  "maximum_selected_native_route_seconds": 3.1392591004259884,
+  "dependency_compilation_seconds": {
+    "O0": 11.84972480032593,
+    "O2": 59.969401999842376
+  },
+  "build_preparation": "Fresh184-source serial dependency closure with actual object/module/source/toolchain hashes. Model routes remain hard20seconds. One large O2 backend compiler preparation took about60seconds under its separate60second build bound; earlier20second compiler attempts, including no-inline, failed and are not admitted. Accepted native arithmetic uses plain O2. No sub20second cold-build claim.",
+  "production_codec_or_cold_restart": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "next": "Implement a bounded versioned adapter for the owned raw material and its exact FMR water owner; reject unsupported optional stores rather than discard them. Qualify actual cold process continuation, then phase/drying/multiple-domain/geometry and full-history temporal contracts before original field applications."
+}
