@@ -60,8 +60,10 @@ def describe(directory,selectors=None,original_output=True):
     for row in grid:
         if int(row['ISOILLAY'])!=1:break
         first_bottom+=float(row['HSUBLAY'])
-    if len(types)!=1 or int(types[0]['ITYPE_TILLAGE'])!=1 or any(int(v['TYPE_TILLAGE'])!=1 or float(v['Z_TILLAGE'])!=first_bottom for v in events):
-        raise ValueError('Active tillage host qualification currently requires one type on the complete first soil horizon')
+    type_ids=[int(v['ITYPE_TILLAGE']) for v in types]
+    used={int(v['TYPE_TILLAGE']) for v in events}
+    if type_ids!=list(range(1,len(types)+1)) or used!=set(type_ids) or any(float(v['Z_TILLAGE'])!=first_bottom for v in events):
+        raise ValueError('Active tillage requires one row per used type on the complete first soil horizon')
     start=date.fromisoformat(one(text,'TSTART',r'\d{4}-\d{2}-\d{2}'))
     if dates[0]<start or any(a>=b for a,b in zip(dates,dates[1:])):
         raise ValueError('Tillage requires ordered distinct events without unprovided pre-start process history')
@@ -162,8 +164,38 @@ def immutable_reader_checks():
         lines.append('end if')
     return '\n'.join(lines)
 
+def multi_type_reader_checks():
+    checks=immutable_reader_checks()
+    prefix="""block
+integer::expected_event,type_index,first_row,last_row
+expected_event=1+count(configured%before_event%Date_tillage(1:configured%before_event%Ntill)<clock)
+if(state%phase==1)then
+ if(expected_event/=1.or.state%before_event%iTill/=1)error stop 'Changed pre-event tillage chronology'
+else
+ if(expected_event<=1.or.state%after_event%iTill/=expected_event)error stop 'Changed post-event tillage chronology'
+ type_index=configured%before_event%Type_Tillage(expected_event-1)
+ if(type_index<1.or.type_index>size(configured%before_event%iTT1))error stop 'Invalid selected tillage type'
+ first_row=configured%before_event%iTT1(type_index);last_row=configured%before_event%iTT2(type_index)
+ if(first_row<1.or.last_row<first_row.or.last_row>configured%before_event%Ntypes)error stop 'Invalid selected tillage table slice'
+end if
+"""
+    for name,table_name in [('Rho_tillage','TAB_Rho_tillage'),('Rho_cons','TAB_Rho_cons'),('K_R_cons','TAB_K_R_cons'),('Rho_match','TAB_Rho_match'),('N_match','TAB_N_match')]:
+        lines=[v for v in checks.splitlines() if 'state%after_event%'+name+'/=' in v]
+        assert len(lines)==1
+        line=lines[0]
+        original='configured%before_event%'+table_name+'))'
+        replacement='configured%before_event%'+table_name+'(first_row:last_row)))'
+        assert line.count(original)==1
+        selected=line.replace(original,replacement)
+        shape=" if(size(state%after_event%"+name+")/=last_row-first_row+1)error stop 'Changed selected tillage working shape'"
+        checks=checks.replace(line,shape+'\n'+selected)
+    return prefix+checks+'\nend block'
+
+
 def source(project):
     digest=binding(project)
+    management_types=table((Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252'),'ITYPE_TILLAGE')
+    reader_checks=immutable_reader_checks() if len(management_types)==1 else multi_type_reader_checks()
     return f'''module {MODULE}
 use iso_fortran_env,only:int8,int64
 use ieee_arithmetic,only:ieee_is_finite
@@ -234,7 +266,7 @@ if(restoring)then
  if(.not.ok)error stop 'Active tillage native state refused'
  call hybrid_tillage_capture_coupled(binding,configured,ok)
  if(.not.ok.or.configured%phase/=1)error stop 'Missing original immutable tillage reader context'
-{immutable_reader_checks()}
+{reader_checks}
  pending_state=state;pending_clock=clock;pending_rain=rain;pending=.true.
 else
  write(unit)covered,crc,total
