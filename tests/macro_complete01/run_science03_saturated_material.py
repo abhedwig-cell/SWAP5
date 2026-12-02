@@ -19,15 +19,16 @@ RAW.mkdir(exist_ok=True)
 HERE=Path(__file__).parent
 
 
-def build(opt):
+def build(opt,seed_name='science03_saturated_material_probe.f90',folder_name='worker-science03-saturated-material',output=None):
+    output=RAW if output is None else Path(output)
     spec=importlib.util.spec_from_file_location('sat_dependencies',REPO/'tests/support/augment_bartholomeus_backend_sources.py')
     dep=importlib.util.module_from_spec(spec);spec.loader.exec_module(dep)
     dep.USE_RE=re.compile(dep.USE_RE.pattern.replace(r'use\s*',r'use\b\s*'),dep.USE_RE.flags)
-    seed=HERE/'science03_saturated_material_probe.f90';stub=HERE/'science03_fmr_material_stubs.f90'
+    seed=HERE/seed_name;stub=HERE/'science03_fmr_material_stubs.f90'
     ordered,_=dep.strict_closure(REPO,[seed.relative_to(REPO).as_posix()],
         [stub.relative_to(REPO).as_posix(),seed.relative_to(REPO).as_posix()])
     sources=list(ordered[:-1])+[REPO/'src/legacy/b1_10_port/headcalc.f90',seed]
-    folder=Path(RES[opt]['path'])/'worker-science03-saturated-material';folder.mkdir(exist_ok=True)
+    folder=Path(RES[opt]['path'])/folder_name;folder.mkdir(exist_ok=True)
     flags=['-'+opt,'-std=f2008','-ffree-line-length-none','-I'+str(folder),'-J'+str(folder)]
     if opt=='O0':flags+=['-fcheck=all','-ffpe-trap=invalid,zero,overflow','-g']
     records=[]
@@ -35,7 +36,7 @@ def build(opt):
         obj=folder/(src.stem+'.o');r=command([COMPILER,*flags,'-c',src,'-o',obj],folder)
         entry=dict(source=src.relative_to(REPO).as_posix(),source_sha256=sha(src),recipe=r)
         records.append(entry)
-        (RAW/(opt+'-build.json')).write_text(json.dumps(dict(complete=False,objects=records),indent=2)+'\n')
+        (output/(opt+'-build.json')).write_text(json.dumps(dict(complete=False,objects=records),indent=2)+'\n')
         assert r['returncode']==0,r
         entry.update(object=str(obj),object_sha256=sha(obj))
     exe=folder/'native.exe';link=command([COMPILER,*flags,*[e['object'] for e in records],'-o',exe],folder)
@@ -43,7 +44,7 @@ def build(opt):
     b=dict(complete=True,objects=records,link=link,compiler_sha256=sha(COMPILER),flags=flags,
         executable=str(exe),executable_sha256=sha(exe),
         modules={p.name:sha(p) for p in folder.glob('*.mod')})
-    (RAW/(opt+'-build.json')).write_text(json.dumps(b,indent=2)+'\n')
+    (output/(opt+'-build.json')).write_text(json.dumps(b,indent=2)+'\n')
     print(opt,'SATURATED_BUILD_PASS',len(records),flush=True)
 
 

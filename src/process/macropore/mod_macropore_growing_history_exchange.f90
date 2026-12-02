@@ -48,7 +48,7 @@ contains
     if(.not.allocated(candidate%material_history))return
     if(node<1.or.node>candidate%num_nodes.or.domain<1.or.domain>candidate%num_domains)return
     if(.not.all(ieee_is_finite([matrix_head_cm,macro_head_bottom_cm,conductivity_cm_per_day,shape_factor,parallel_factor])))return
-    if(matrix_head_cm>=0.or.conductivity_cm_per_day<=0.or.shape_factor<=0.or.parallel_factor<0.or.parallel_factor>1)return
+    if(matrix_head_cm>0.or.conductivity_cm_per_day<=0.or.shape_factor<=0.or.parallel_factor<0.or.parallel_factor>1)return
     nq=size(flux_nodes)
     if(nq<1.or.nq>64.or.size(flux_weights)/=nq)return
     if(.not.all(ieee_is_finite(flux_nodes)).or..not.all(ieee_is_finite(flux_weights)))return
@@ -99,6 +99,18 @@ contains
         result%failure_stage='point-law-input'
         normal=config%theta_s(node)-config%theta_r(node);alpha=config%sorptivity_alpha(node);smax=config%sorptivity_max(node)
         d=config%theta_s(node)-theta;d0=config%theta_s(node)-f%theta_begin
+        if(matrix_head_cm==0.and.d==0.and.d0==0.and.Tcurrent==0.and.first==last)then
+          ! One-sided nonlinear trial from a freshly opened zero seed. Its
+          ! actual positive-age Phi is exactly zero on every support. The
+          ! outer release gate never commits this provisional SAT endpoint.
+          if(.not.tick())return
+          Dcoef=8*shape_factor*config%nominal_wall_fraction(domain,node)*conductivity_cm_per_day/diam**2
+          result%darcy_rate_cm_per_day=Dcoef*wet*(macro_head_bottom_cm-wet/2)
+          if(.not.ieee_is_finite(result%darcy_rate_cm_per_day))return
+          result%rate_cm_per_day=result%darcy_rate_cm_per_day;result%reference=0
+          result%zero_new_material=all(f%wet_upper_end_cm==f%wet_upper_begin_cm)
+          result%valid=.true.;result%status=1;return
+        endif
         if(d<=0.or.alpha>1)return
         gamma=4*config%nominal_wall_fraction(domain,node)/diam*sqrt(1-C/cell_height)
         A=gamma*smax/normal**alpha

@@ -4,13 +4,14 @@ program inherited_flux_oracle
   implicit none
   integer,parameter::qp=real128
   real(qp),allocatable::x(:),w(:)
-  real(real64)::pair(2),data(6)
+  real(real64)::pair(2),data(7)
   real(qp)::dt,h,theta,k,w0,width,wet,ts,tr,smax,alpha,P,C,F,diam,shape,parallel
   real(qp)::gamma,A,Dcoef,d,M,T,phi,ycut,old_max,old_darcy,old_excess,old_excess2,darcy
-  real(qp)::lo,hi,u,cut,gx(16),gw(16),amount(2),gval,total,base
-  integer::nq,nflux,ncases,i,j,icase,pass,n,iteration,work
-  character(2048)::path
+  real(qp)::lo,hi,u,cut,gx(16),gw(16),amount(2),gval,total,base,hp
+  integer::nq,nflux,ncases,i,j,icase,pass,n,iteration,work,panels,panel
+  character(2048)::path,mode
   call get_command_argument(1,path)
+  call get_command_argument(2,mode)
   open(10,file=trim(path),status='old',action='read')
   read(10,*)nq;allocate(x(nq),w(nq))
   do i=1,nq
@@ -25,8 +26,15 @@ program inherited_flux_oracle
   diam=10;shape=real(1.5d0,qp);parallel=real(.33d0,qp)
   read(10,*)ncases
   do icase=1,ncases
-    read(10,*)data;dt=real(data(1),qp);h=real(data(2),qp);theta=real(data(3),qp)
+    if(trim(mode)=='generic')then
+      read(10,*)data
+    else
+      read(10,*)data(:6)
+      data(7)=data(5)+data(6)
+    endif
+    dt=real(data(1),qp);h=real(data(2),qp);theta=real(data(3),qp)
     k=real(data(4),qp);w0=real(data(5),qp);width=real(data(6),qp);wet=w0+width
+    hp=real(data(7),qp)
     d=ts-theta;gamma=4*P/diam*sqrt(1-C);A=gamma*smax/(ts-tr)**alpha
     Dcoef=8*shape*P*k/diam**2*(1-(1-parallel)*(d/(ts-tr))**alpha)
     work=0;M=0
@@ -35,19 +43,19 @@ program inherited_flux_oracle
       u=(x(j)+1)/2;M=M+w(j)*u*u*(1-u*u)**alpha
     enddo
     T=gamma/F*width*smax*(d/(ts-tr))**alpha*sqrt(dt)*M
-    phi=A*(d+T)**alpha/(2*sqrt(dt));base=-h
+    phi=A*(d+T)**alpha/(2*sqrt(dt));base=hp-h-wet
     ! Independent spatial breakpoint: integrate Darcy then constant Phi,
     ! rather than copying the production squared-positive excess formula.
-    ycut=min(w0,max(0.0_qp,wet-h-phi/Dcoef))
-    old_max=Dcoef*((wet-h)*ycut-ycut*ycut/2)+phi*(w0-ycut)
-    old_darcy=Dcoef*((wet-h)*w0-w0*w0/2);old_excess=old_max-old_darcy
+    ycut=min(w0,max(0.0_qp,hp-h-phi/Dcoef))
+    old_max=Dcoef*((hp-h)*ycut-ycut*ycut/2)+phi*(w0-ycut)
+    old_darcy=Dcoef*((hp-h)*w0-w0*w0/2);old_excess=old_max-old_darcy
     ! Independent direct two-point positive Gauss on the Phi-winning segment.
     old_excess2=0
     call gauss_rule(2,gx,gw)
     do j=1,2
       call tick()
       u=ycut+(w0-ycut)*(gx(j)+1)/2
-      old_excess2=old_excess2+(w0-ycut)*gw(j)/2*max(phi-Dcoef*(wet-h-u),0.0_qp)
+      old_excess2=old_excess2+(w0-ycut)*gw(j)/2*max(phi-Dcoef*(hp-h-u),0.0_qp)
     enddo
     if(abs(old_excess-old_excess2)>1e-32_qp)error stop 'independent old integral discrepancy'
     amount=0;cut=0;iteration=0
@@ -67,15 +75,24 @@ program inherited_flux_oracle
         enddo
         cut=(lo+hi)/2
       endif
-      do pass=1,2
-        n=4*2**pass;call gauss_rule(n,gx,gw)
-        do j=1,n
-          u=cut*(gx(j)+1)/2;amount(pass)=amount(pass)+cut*gw(j)/2*max(G(u),0.0_qp)*width/dt
+      panels=1
+      do
+        amount=0
+        do pass=1,2
+          n=4*2**pass;call gauss_rule(n,gx,gw)
+          do panel=1,panels
+            do j=1,n
+              u=cut*((panel-1)+(gx(j)+1)/2)/panels
+              amount(pass)=amount(pass)+cut*gw(j)/(2*panels)*max(G(u),0.0_qp)*width/dt
+            enddo
+          enddo
         enddo
+        if(abs(amount(1)-amount(2))<=1e-24_qp)exit
+        if(panels==256)error stop 'young quadrature unresolved'
+        panels=2*panels
       enddo
-      if(abs(amount(1)-amount(2))>1e-24_qp)error stop 'young quadrature unresolved'
     endif
-    darcy=Dcoef*wet*(wet-h-wet/2);total=darcy+old_excess2+amount(2)
+    darcy=Dcoef*wet*(hp-h-wet/2);total=darcy+old_excess2+amount(2)
     write(*,'(A,3I8,7ES45.34E4)')'INHERITED_ORACLE ',icase,work,min(iteration,64), &
       T,darcy,old_excess2,amount,cut,total
   enddo

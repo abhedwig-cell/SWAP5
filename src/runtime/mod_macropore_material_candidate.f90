@@ -136,7 +136,7 @@ contains
   end subroutine
 
   subroutine build_macropore_active_continuation_candidate(accepted,accepted_theta,candidate_theta,geometry, &
-      candidate_water_cp,z,dz,end_day,config,candidate,view,head_bottom_cm,report,work_limit,node_indices)
+      candidate_water_cp,z,dz,end_day,config,candidate,view,head_bottom_cm,report,work_limit,node_indices,boundary_trial)
     type(macropore_continuation_state_t),intent(in)::accepted
     real(real64),intent(in)::accepted_theta(:),candidate_theta(:),candidate_water_cp(:,:),z(:),dz(:),end_day
     type(macropore_geometry_result_t),intent(in)::geometry
@@ -147,16 +147,19 @@ contains
     type(material_candidate_report_t),intent(out)::report
     integer,intent(in),optional::work_limit
     type(material_node_frame_index_t),allocatable,intent(out),optional::node_indices(:)
+    logical,intent(in),optional::boundary_trial
     type(macropore_continuation_state_t)::local
     type(macropore_standard_storage_view_t)::old_view,new_view
     type(material_node_frame_index_t),allocatable::index(:)
     type(macropore_material_frame_t),allocatable::frames(:)
     type(macropore_history_reference_result_t)::reference
     real(real64),allocatable::old_heads(:,:),new_heads(:,:)
-    integer,allocatable::count(:),position(:)
+    integer,allocatable::count(:),position(:),physical_last(:)
     integer::limit,n,nd,nf,i,node,last,remaining,view_work
-    logical::ok
+    logical::ok,permit_boundary
     report=material_candidate_report_t();limit=20000
+    permit_boundary=.false.
+    if(present(boundary_trial))permit_boundary=boundary_trial
     if(present(work_limit))limit=work_limit
     if(limit<1.or.limit>20000)return
     if(.not.accepted%ready().or..not.geometry%valid)return
@@ -186,26 +189,31 @@ contains
       endif
       if(end_day<=h%accepted_day.or.h%revision==huge(h%revision))return
       if(config%physics_identity/=h%physics_identity.or.config%source_rule_identity/=h%source_rule_identity)return
-      if(any(accepted_theta<config%theta_r).or.any(accepted_theta>=config%theta_s).or. &
-         any(candidate_theta<config%theta_r).or.any(candidate_theta>=config%theta_s))then
+      if(any(accepted_theta<config%theta_r).or.any(accepted_theta>config%theta_s).or. &
+         any(candidate_theta<config%theta_r).or.any(candidate_theta>config%theta_s))then
         report%status=3;return
       endif
       nf=size(h%frames)
       if(nf+n>20000)then
         report%status=3;return
       endif
-      allocate(index(n),count(n),position(n));count=0
+      allocate(index(n),count(n),position(n),physical_last(n));count=0;physical_last=0
       ! Two linear passes build all node indices, instead of a separate global
       ! scan per node. Evaluation validates chronological completeness.
       do i=1,nf
         if(.not.tick())return
         report%frame_scans=report%frame_scans+1
         node=h%frames(i)%node
+        physical_last(node)=i
         if(h%frames(i)%activation_epoch==h%activation_epoch(node))count(node)=count(node)+1
       enddo
       do node=1,n
         if(count(node)==0)then
-          report%status=3;return
+          if(h%schema/=2.or.h%activation_begin_day(node)/=h%accepted_day.or.h%common_reference(node)/=0.or. &
+             accepted_theta(node)/=config%theta_s(node).or.physical_last(node)==0)return
+          if(candidate_theta(node)==config%theta_s(node).and..not.permit_boundary)return
+        else
+          if(accepted_theta(node)>=config%theta_s(node).or.candidate_theta(node)>=config%theta_s(node))return
         endif
         allocate(index(node)%accepted(count(node)),index(node)%candidate(count(node)+1))
       enddo
@@ -218,7 +226,8 @@ contains
         position(node)=position(node)+1;index(node)%accepted(position(node))=i
       enddo
       do node=1,n
-        last=index(node)%accepted(count(node))
+        last=physical_last(node)
+        if(count(node)>0)last=index(node)%accepted(count(node))
         if(h%frames(last)%end_day/=h%accepted_day.or.h%frames(last)%theta_end/=accepted_theta(node))return
         if(any(h%frames(last)%capacity_end_cm/=accepted%volume_domain_cp(:,node)))return
         index(node)%candidate(:count(node))=index(node)%accepted
@@ -249,7 +258,8 @@ contains
       allocate(frames(nf+n));frames(:nf)=h%frames
       do node=1,n
         if(.not.tick())return
-        last=index(node)%accepted(count(node))
+        last=physical_last(node)
+        if(count(node)>0)last=index(node)%accepted(count(node))
         if(any(h%frames(last)%wet_upper_end_cm/=old_view%wet_fraction(:,node)*dz(node)))return
         if(any(new_view%wet_fraction(:,node)<old_view%wet_fraction(:,node)))then
           report%status=3;return

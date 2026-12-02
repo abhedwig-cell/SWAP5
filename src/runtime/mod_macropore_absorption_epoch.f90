@@ -10,10 +10,64 @@ module mod_macropore_absorption_epoch
   private
   type,public::absorption_epoch_report_t
     logical::valid=.false.
-    integer::status=3,work_used=0,reference_work=0,closed_nodes=0
+    integer::status=3,work_used=0,reference_work=0,closed_nodes=0,opened_nodes=0
   end type
   public::close_macropore_absorption_epochs
+  public::open_macropore_absorption_epochs
 contains
+  subroutine open_macropore_absorption_epochs(accepted,config,matrix_head,matrix_theta,selected,candidate,report,work_limit)
+    type(macropore_continuation_state_t),intent(in)::accepted
+    type(macropore_history_reference_config_t),intent(in)::config
+    real(real64),intent(in)::matrix_head(:),matrix_theta(:)
+    logical,intent(in)::selected(:)
+    type(macropore_continuation_state_t),intent(out)::candidate
+    type(absorption_epoch_report_t),intent(out)::report
+    integer,intent(in),optional::work_limit
+    type(macropore_continuation_state_t)::local
+    integer(int64),allocatable::last_epoch(:)
+    integer,allocatable::last(:)
+    integer::n,i,node,limit
+    report=absorption_epoch_report_t();limit=20000
+    if(present(work_limit))limit=work_limit
+    if(limit<1.or.limit>20000.or..not.accepted%ready())return
+    if(.not.allocated(accepted%material_history).or..not.allocated(config%theta_s))return
+    n=accepted%num_nodes
+    if(size(matrix_head)/=n.or.size(matrix_theta)/=n.or.size(selected)/=n.or.size(config%theta_s)/=n)return
+    if(any(.not.ieee_is_finite(matrix_head)).or.any(.not.ieee_is_finite(matrix_theta)).or..not.any(selected))return
+    associate(h=>accepted%material_history)
+      if(h%schema/=2.or.h%revision==huge(h%revision).or.size(h%patches)>0)return
+      if(config%physics_identity/=h%physics_identity.or.config%source_rule_identity/=h%source_rule_identity)return
+      allocate(last(n),last_epoch(n));last=0;last_epoch=0
+      do i=1,size(h%frames)
+        if(.not.tick())return
+        node=h%frames(i)%node;last(node)=i;last_epoch(node)=max(last_epoch(node),h%frames(i)%activation_epoch)
+      enddo
+      do i=1,size(h%closed_epochs)
+        if(.not.tick())return
+        node=h%closed_epochs(i)%node;last_epoch(node)=max(last_epoch(node),h%closed_epochs(i)%epoch_id)
+      enddo
+      local=accepted
+      do node=1,n
+        if(.not.selected(node))cycle
+        if(.not.tick())return
+        if(h%activation_epoch(node)/=0.or.matrix_head(node)/=0.or.matrix_theta(node)/=config%theta_s(node))return
+        if(last(node)==0.or.last_epoch(node)==huge(last_epoch(node)))return
+        if(h%frames(last(node))%end_day/=h%accepted_day.or.h%frames(last(node))%theta_end/=matrix_theta(node))return
+        local%material_history%activation_epoch(node)=last_epoch(node)+1
+        local%material_history%activation_begin_day(node)=h%accepted_day
+        local%material_history%common_reference(node)=0
+      enddo
+      local%material_history%revision=h%revision+1
+      if(.not.local%ready())return
+    end associate
+    candidate=local;report%valid=.true.;report%status=1;report%opened_nodes=count(selected)
+  contains
+    logical function tick() result(ok)
+      report%work_used=report%work_used+1;ok=report%work_used<=limit
+      if(.not.ok)report%status=2
+    end function
+  end subroutine
+
   subroutine close_macropore_absorption_epochs(accepted,config,matrix_head,matrix_theta,selected,candidate,report,work_limit)
     type(macropore_continuation_state_t),intent(in)::accepted
     type(macropore_history_reference_config_t),intent(in)::config

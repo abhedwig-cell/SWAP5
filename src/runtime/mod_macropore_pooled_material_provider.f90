@@ -13,6 +13,7 @@ module mod_macropore_pooled_material_provider
   use mod_macropore_material_age_cache,only:material_age_cache_t,material_age_cache_build_t
   use mod_macropore_growing_history_exchange
   use mod_macropore_signed_saturated_exchange,only:signed_saturated_config_t,evaluate_signed_saturated_exchange
+  use mod_macropore_absorption_epoch,only:open_macropore_absorption_epochs,absorption_epoch_report_t
   implicit none
   private
   type,public::pooled_material_workspace_t
@@ -48,6 +49,7 @@ module mod_macropore_pooled_material_provider
   end type
   type,public::pooled_material_step_t
     logical::valid=.false.
+    logical::release_activated=.false.
     logical::mass_gate_evaluated=.false.
     integer::work_used=0,rate_calls=0,jacobian_calls=0,source_evaluations=0,status=0,cut_fallbacks=0
     integer::zero_new_material_calls=0
@@ -166,7 +168,7 @@ contains
         call fail(self,2);workspace%work_used=workspace%limit+1;return
       endif
       call build_history_prefix_age_cache(accepted,config,node,self%end_day,.5d0,2d-15, &
-        workspace%prefix(node),built,remaining,indices(node)%accepted)
+        workspace%prefix(node),built,remaining,indices(node)%accepted,request%base_state%water_content(node))
       workspace%work_used=workspace%work_used+built%work_used
       if(.not.built%valid)then
         call fail(self,built%status);return
@@ -291,7 +293,7 @@ contains
     else
       call build_macropore_active_continuation_candidate(self%accepted,self%request%base_state%water_content,theta, &
       self%geometry,water,self%request%parameters%z,self%request%parameters%dz,self%end_day,self%config,candidate, &
-      view,heads,built,remaining,indices)
+      view,heads,built,remaining,indices,boundary_trial=.true.)
     endif
     self%work%work_used=self%work%work_used+built%work_used
     if(.not.built%valid)then
@@ -389,6 +391,7 @@ contains
     allocate(jac(n,n),h(n),theta(n),k(n),c(n),dk(n),flux(n),errors(n))
     do j=1,n
       h=pressure_head;delta=sqrt(epsilon(1d0))*max(1d0,abs(h(j)));h(j)=h(j)-delta
+      if(self%inactive_saturated.and.h(j)<0)h(j)=pressure_head(j)+delta
       delta=h(j)-pressure_head(j)
       if(.not.charge(self,n))return
       call self%request%evaluation%constitutive%evaluate(h,theta,k,c,dk)
@@ -418,6 +421,57 @@ contains
   end subroutine
 
   subroutine execute_pooled_material_step(solver,solver_workspace,request,accepted,geometry,config,inflow,shape,parallel,x,w, &
+      result,work_limit,saturated)
+    class(soil_water_solver_t),intent(inout)::solver
+    class(soil_water_solver_workspace_base_t),intent(inout)::solver_workspace
+    type(soil_water_solve_request_t),intent(in)::request
+    type(macropore_continuation_state_t),intent(in)::accepted
+    type(macropore_geometry_result_t),intent(in)::geometry
+    type(macropore_history_reference_config_t),intent(in)::config
+    real(real64),intent(in)::inflow,shape(:),parallel(:),x(:),w(:)
+    type(pooled_material_step_t),intent(out)::result
+    integer,intent(in),optional::work_limit
+    type(signed_saturated_config_t),intent(in),optional::saturated
+    type(pooled_material_step_t)::first,active_result
+    type(macropore_continuation_state_t)::opened
+    type(absorption_epoch_report_t)::opening
+    integer::limit,used
+    limit=20000
+    if(present(work_limit))limit=work_limit
+    call execute_pooled_material_branch(solver,solver_workspace,request,accepted,geometry,config,inflow,shape,parallel,x,w, &
+      result,work_limit,saturated)
+    if(result%valid.or.trim(result%failure_stage)/='saturated-phase-boundary')return
+    if(.not.present(saturated).or..not.allocated(accepted%material_history))return
+    if(any(accepted%material_history%activation_epoch/=0).or.any(request%base_state%pressure_head/=0))return
+    first=result;used=first%work_used
+    if(used>=limit)then
+      result%work_used=limit+1;result%status=2;result%failure_stage='release-work-limit';return
+    endif
+    call open_macropore_absorption_epochs(accepted,config,request%base_state%pressure_head,request%base_state%water_content, &
+      spread(.true.,1,accepted%num_nodes),opened,opening,limit-used)
+    used=used+opening%work_used;result%work_used=used
+    if(.not.opening%valid)then
+      result%status=opening%status;result%failure_stage='release-activation-refused';return
+    endif
+    if(used>=limit)then
+      result%work_used=limit+1;result%status=2;result%failure_stage='release-work-limit';return
+    endif
+    call execute_pooled_material_branch(solver,solver_workspace,request,opened,geometry,config,inflow,shape,parallel,x,w, &
+      active_result,limit-used)
+    result=active_result;result%work_used=used+active_result%work_used
+    result%rate_calls=result%rate_calls+first%rate_calls;result%jacobian_calls=result%jacobian_calls+first%jacobian_calls
+    result%source_evaluations=result%source_evaluations+first%source_evaluations
+    if(result%valid)then
+      if(any(result%matrix%candidate_state%pressure_head>=0).or. &
+         any(result%matrix%candidate_state%water_content>=config%theta_s))then
+        result%valid=.false.;result%status=3;result%failure_stage='release-final-phase-refused'
+        result%matrix%status=SW_SOLVE_RETRY_ADVISED;result%matrix%retry_advised=.true.;call result%macro%clear();return
+      endif
+      result%release_activated=.true.
+    endif
+  end subroutine
+
+  subroutine execute_pooled_material_branch(solver,solver_workspace,request,accepted,geometry,config,inflow,shape,parallel,x,w, &
       result,work_limit,saturated)
     class(soil_water_solver_t),intent(inout)::solver
     class(soil_water_solver_workspace_base_t),intent(inout)::solver_workspace
@@ -474,7 +528,14 @@ contains
                maxval(abs(compartment_residual)+dt*workspace%last_error)<=2d-15.and. &
                abs(result%inventory_residual_cm)<=2d-14.and. &
                abs(result%matrix%integrated_mass_balance_residual_cm)<=2d-15)then
-              result%macro=workspace%candidate;result%exchange_rate_node=flux;result%valid=.true.
+              if(any((accepted%material_history%activation_epoch>0.and. &
+                  accepted%material_history%activation_begin_day==accepted%material_history%accepted_day).and. &
+                  (result%matrix%candidate_state%pressure_head>=0.or. &
+                   result%matrix%candidate_state%water_content>=config%theta_s)))then
+                call fail(provider,3,'activation-final-phase-refused')
+              else
+                result%macro=workspace%candidate;result%exchange_rate_node=flux;result%valid=.true.
+              endif
             endif
           endif
         endif
