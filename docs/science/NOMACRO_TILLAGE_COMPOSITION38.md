@@ -5,8 +5,7 @@ Its complete source tree equals qualified candidate
 `061d3c7f99b8a33fbd62c43514d4f4ce8422d303` and actual PR checkout
 `d808327488b68cdd62a8e7828661eef28d89aec5`. Actual canonical clean public and
 ordinary publication checks passed, with replay false. All22 PR workflows and
-36 checks passed (17 selected skips). Three canonical workflows have passed;
-the fixed-interface workflow is still running at this checkpoint. The final
+36 checks passed (17 selected skips). All four canonical workflows passed. The final
 hydraulic37 admission receipt will be closed from its original terminal logs.
 
 Hydraulic37 qualifies the separate density/cache/alias reference and conservative
@@ -32,9 +31,30 @@ This next work unit starts with two persisted original-source witnesses:
   remain failures. A bounded pass is retained when observed; no counterexample
   is manufactured to justify a new reference correction.
 
-Neither new witness has run at this source checkpoint. Next: compile O0/O2 on
-the immutable original Windows SDK, preserve original inputs/build/log/source
-bytes, inspect the actual outcomes and derive only warranted corrections.
+Actual source`1da25feb84cb233456ffc69a30c58d18fe18a357` runs both witnesses on
+the immutable original Windows SDK with O0/O2. The original texture reader leaves
+all five silt/clay canaries untouched under heat0/calc1/tillage1, despite authentic
+texture being present in the unchanged input. All twelve investigated iRedist2
+density-water contexts pass the bounded balance/bounds/head criteria. The largest
+observed weighted water residual is1.1368683772161603e-13 and maximum head-water
+residual5.551115123125783e-17. These bounded positive roles remain positive;
+no weighted process equation is changed without a demonstrated defect.
+
+A separate texture reference is implemented, not yet qualified. It reads PSILT
+and PCLAY only for model2 inside the existing RDinit context; models1/3 gain no new
+input requirement. Its mathematical-domain guard requires finite positive clay
+only on affected horizons, with original[0,1] fraction bounds. A zero-clay horizon
+below the affected range remains allowed. No epsilon or extrapolation is added.
+Domain checks run after the original affected-depth determination and before the
+original parameter update. The original cache/alias/density/weighted-water code
+remains literal. New SW5TXI01/SW5TXP01/S5TXJ001 codecs bind its real physical SHA256
+`b7798e9a377756835da18f8c2958794983c7b4f70237082053b315c539939190`;
+all previous reference modules and streams remain unchanged.
+
+Next: compile the authentic model2 texture-reader/domain controls, including
+unused models and unaffected deep zero clay, then qualify weighted composition
+and native rollback on the new exact reference. Preserve original inputs/build/
+log/source bytes and all failure roles.
 Reader work must request silt/clay only for model2, retain the original reader
 context and explicitly refuse its undefined zero-clay ratio without an invented
 epsilon. Full event/process-history semantics require their own owned history.
