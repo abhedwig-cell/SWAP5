@@ -460,20 +460,27 @@ contains
     type(pooled_material_step_t)::first,active_result
     type(macropore_continuation_state_t)::opened
     type(absorption_epoch_report_t)::opening
+    logical,allocatable::release_nodes(:)
     integer::limit,used
     limit=20000
     if(present(work_limit))limit=work_limit
     call execute_pooled_material_branch(solver,solver_workspace,request,accepted,geometry,config,inflow,shape,parallel,x,w, &
       result,work_limit,saturated)
-    if(result%valid.or.trim(result%failure_stage)/='saturated-phase-boundary')return
+    if(result%valid)return
+    if(trim(result%failure_stage)/='saturated-phase-boundary'.and. &
+       trim(result%failure_stage)/='mixed-saturated-phase-boundary')return
     if(.not.present(saturated).or..not.allocated(accepted%material_history))return
-    if(any(accepted%material_history%activation_epoch/=0).or.any(request%base_state%pressure_head/=0))return
+    ! Only a known accepted h0/theta_s boundary can open absorption. A trial
+    ! crossing is evidence for trying this branch, never an accepted event.
+    release_nodes=accepted%material_history%activation_epoch==0.and. &
+      request%base_state%pressure_head==0.and.request%base_state%water_content==config%theta_s
+    if(.not.any(release_nodes))return
     first=result;used=first%work_used
     if(used>=limit)then
       result%work_used=limit+1;result%status=2;result%failure_stage='release-work-limit';return
     endif
     call open_macropore_absorption_epochs(accepted,config,request%base_state%pressure_head,request%base_state%water_content, &
-      spread(.true.,1,accepted%num_nodes),opened,opening,limit-used)
+      release_nodes,opened,opening,limit-used)
     used=used+opening%work_used;result%work_used=used
     if(.not.opening%valid)then
       result%status=opening%status;result%failure_stage='release-activation-refused';return
@@ -482,13 +489,13 @@ contains
       result%work_used=limit+1;result%status=2;result%failure_stage='release-work-limit';return
     endif
     call execute_pooled_material_branch(solver,solver_workspace,request,opened,geometry,config,inflow,shape,parallel,x,w, &
-      active_result,limit-used)
+      active_result,limit-used,saturated)
     result=active_result;result%work_used=used+active_result%work_used
     result%rate_calls=result%rate_calls+first%rate_calls;result%jacobian_calls=result%jacobian_calls+first%jacobian_calls
     result%source_evaluations=result%source_evaluations+first%source_evaluations
     if(result%valid)then
-      if(any(result%matrix%candidate_state%pressure_head>=0).or. &
-         any(result%matrix%candidate_state%water_content>=config%theta_s))then
+      if(any(release_nodes.and.(result%matrix%candidate_state%pressure_head>=0.or. &
+         result%matrix%candidate_state%water_content>=config%theta_s)))then
         result%valid=.false.;result%status=3;result%failure_stage='release-final-phase-refused'
         result%matrix%status=SW_SOLVE_RETRY_ADVISED;result%matrix%retry_advised=.true.;call result%macro%clear();return
       endif

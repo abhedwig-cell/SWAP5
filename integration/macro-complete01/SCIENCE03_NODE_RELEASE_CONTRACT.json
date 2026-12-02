@@ -1,0 +1,25 @@
+{
+  "status": "KNOWN_SINGLE_NODE_RELEASE_NATIVE_AND_FMR_COLD_QUALIFIED",
+  "source_checkpoint": "8cbfa46b974a1bd9400be94c887eda60a59bcb1c",
+  "authority": [
+    "SCIENCE03_DESATURATION_MEMORY_CONTRACT.json: absorption epoch is per cell and distinct from physical wet history.",
+    "SCIENCE03_NATIVE_ACTIVATION_CONTRACT.json and SCIENCE03_PAST_MAX_QUALIFICATION.json: actual known common-boundary release, native source/rollback/shared work and full-owner cold continuation.",
+    "SCIENCE03_MIXED_PHASE_QUALIFICATION.json: native fixed mixed source, Youngs dry seepage, per-cell history, shared186-source ABI and actual separate-process full-file continuation."
+  ],
+  "problem": "The already qualified opener accepts a per-node selected mask, and the native provider now supports mixed phase owners. The outer release wrapper still requires all cells to have epoch0 and h0 and requires every final cell to become unsaturated. These whole-column gates prevent a valid known-boundary release of one cell while another remains saturated.",
+  "minimal_change": "After an actual saturated-phase-boundary or mixed-saturated-phase-boundary refusal, select only accepted epoch0 cells whose actual base head is exactly0 and actual base theta equals theta_s. Require a nonempty selection. Use the existing per-node opener at the unchanged accepted day; preserve all other cells/epochs/stocks/physical frames/closed counters. Pass the original immutable SAT configuration into the second branch, so cells remaining saturated keep their signed source. Require strictly negative final head and theta<theta_s only for cells actually opened; existing provider/builder gates enforce every other cell's regime.",
+  "event_boundary": "This is a prescribed forcing-switch boundary, not a time-localized interior event. Do not select cells merely because a trial head is negative, do not open positive-head SAT cells, and do not close an active epoch from a trial. If several accepted h0 SAT cells are selected and a selected cell does not actually release, final publication refuses; do not silently search arbitrary phase subsets or blend fluxes.",
+  "budget": "The failed ordinary branch, selected opening, rebuilt prefixes, all native source/Jacobian queries and final checks use one unchanged20000 physical-proposal counter.64 cut iterations,256 applicable interval/subdivision boxes and20seconds per selected native/model invocation remain. Compiler preparation is separate and bounded. No residual or inventory tolerance change.",
+  "selected_context": "Same declared original native layer1 two1cm cells and fixed pooled C.05each/W.04/.05/P1. Both initially saturated, upper h0 and lower h1cm. Prior positive closed absorption references retained. At an explicit forcing switch choose matrix top.0384+1e-4,bottom-.036,macro input1,dt2^-20. A real ordinary SAT refusal must precede opening only the upper epoch. Lower h remains positive/epoch0 and its closed/physical memory stays exact. Youngs only: mixed Ernst remains explicitly unmapped.",
+  "qualification": [
+    "Actual native first single-node release and own continuation, O0/O2; compare original constitutive tuples and independent active max/signed SAT source per actual cell and all water inventories.",
+    "Real late budget refusal/rollback, no public candidate, and smaller retry equal to a direct fresh retry. Preserve closed counters and all unselected fields.",
+    "Positive-head SAT cells cannot acquire an absorption activation. Ordinary admissible SAT behavior remains unchanged. Missing/inconsistent SAT coefficients and unmapped phase/topology combinations refuse.",
+    "Fresh affected native/FMR dependency ABI gates, old active/SAT/common-release/fixed-mixed preservation, actual single-node FMR full/two-half proposals and separate-process full-owner restart. Do not inherit a green result without verifying the current source identity."
+  ],
+  "implemented": true,
+  "canonical_admission": false,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}
