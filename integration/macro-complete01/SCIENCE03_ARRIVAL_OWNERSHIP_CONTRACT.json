@@ -1,0 +1,66 @@
+{
+  "status": "SELECTED_TERMINAL_LEFT_CLOSED_RIGHT_COMPOSITION_CONTRACT_DERIVED_IMPLEMENTATION_PENDING",
+  "source_checkpoint": "f7c48aeceb",
+  "source_qualification": "SCIENCE03_ARRIVAL_SOURCE_QUALIFICATION.json",
+  "discriminator": {
+    "right_heads_cm": [
+      "0.281028824642391292456968651660804843968337990716344647443341462121478594550",
+      "1.28317870505206880599675178644948728839572117590260272572345680969324014117"
+    ],
+    "right_rates_cm_day": [
+      "-0.0020423863891936377673201088086667323589136053760626729131851828368111830586",
+      "0.002042386389193637767320108808666732358913605376062672913185182836811183060"
+    ],
+    "zero_storage_algebraic_rows": [
+      "-3.465E-74",
+      "3.605E-74"
+    ],
+    "close_at_left_interval_source_defect_cm": "1.82901379302610454216188322627218940440058445615081927322915857476744148781E-12",
+    "substituting_right_pressure_into_previous_interval_residual_cm": [
+      "7.52016698324364775059562484432751361396185529883950948715209960937500000370E-7",
+      "-3.85071612674636742923439669539220631122589111328125E-79"
+    ]
+  },
+  "physical_result": "At the selected event both matrix cells are saturated. Their instantaneous right pressure constraints have unique positive heads about[.2810288246423913,1.283178705052069]cm. The signed SAT rates are opposite and total zero. The upper dry wall contributes -16*shape*Kh*dry/diameter^2*h even for positive h; omitting it gives the wrong right pressure. This algebraic zero-storage state is distinct from the interval-terminal left heads[0,1.033667131771441].",
+  "rejected_shortcuts": [
+    "Closing absorption before evaluating the interval removes1.8290137930261e-12cm of actual transfer in this discriminator.",
+    "Putting the right pressure state back into the previous interval destroys its upper matrix row by7.52016698324365e-7cm; a zero-storage right constraint is not the previous backward-Euler storage equation.",
+    "A candidate may not inherit SW_SOLVE_CONVERGED from a manually filled soil_water_solve_result_t. Current backend gates on the actual solver status before assigning candidate physical values.",
+    "kernel_sample_endpoint_event explicitly rejects linear solves/nonlinear iterations/HeadCalc/backtracking. The only current FMR command is canopy capacity and explicitly excludes macropores. Do not hide a2x2 pressure solve as arithmetic, precompute it in a command, reuse the canopy command or weaken this generic event guard."
+  ],
+  "chosen_composition": "Compose terminal-left and closed-right INSIDE one typed material interval result, validated by the material runtime and consumed through an explicit backend branch. The kernel still owns its ordinary positive-duration candidate clone, ledger, lineage, revision, commit/discard and native checkpoint. No generic zero-time kernel event change is needed for this first composition. The backend must distinguish an actual ordinary HeadCalc result from a specifically validated material-arrival result; neither status is forged from the other.",
+  "terminal_left_receipt": [
+    "Private construction from immutable accepted matrix/macro state, exact[begin,end] and forcing/config/source identities; arriving node mask and first-event ordering proof. Exact native constitutive increments, positive elapsed time and selected no-overflow/no-recede geometry.",
+    "Fresh reconstructed raw left history, finite active left-limit theory, interval exchange and matrix faces, per-cell/macro/global residuals and source error bounds. Preserve actual source identities and charge every material/source/pressure query to the same20000 proposal counter.",
+    "Store left heads/theta, integrated transfers and residual diagnostics independently from the eventual right pressure state. Interval external mass and transport traces use this receipt. Reconstruct vertical macro flux from actual stock changes and interval transfer once; never from the right SAT source."
+  ],
+  "closed_right_receipt": [
+    "Close precisely the arriving active epochs with the existing fresh-history closure; preserve physical births, all stocks and closed theory bits. No elapsed time or external transfer.",
+    "Solve and independently gate the right instantaneous matrix pressure constraints at the SAME theta_s/macro stock/geometry/forcing. Account the actual algebraic linear solve in diagnostics and proposal budget; it belongs to the material interval composition, not the solve-free endpoint API. Guard positive heads/phase consistency and well-posedness.",
+    "The selected all-SAT Youngs2x2 analytic discriminator is not a general matrix service. Implementation must derive the coefficients from the native hydraulic/operator owners, verify the returned pressure with fresh native flux/retention callbacks, and refuse unsupported conditions. Do not hard-code .95/.12 or substitute a guessed callback.",
+    "Publish right pressure, unchanged theta/stock and closed history only when both receipts validate. Reject any late pressure/closure/budget failure atomically. No partially closed accepted state."
+  ],
+  "temporal_and_other_owners": "A pressure jump is not a finite right derivative over the preceding interval. Do not feed(right_head-old_head)/dt into the existing temporal history or reuse an ordinary interval tangent. Initial implementation must explicitly refuse unqualified temporal-history/sensitivity/transport/other process profiles, then qualify their truthful event-aware continuation. Full-versus-two-half route comparisons must localize/order the same physical event without pooling work budgets or admitting different event meanings.",
+  "native_restart": "After accepted composition, serialize only the genuine committed right physical state with existing closed history if its codecs already cover it; a prepared receipt is scratch, not a second accepted store. A cold restored right state must execute the identical next step with the same clock, stock, source/window and parameter identities. Never omit a required persistent provenance field merely to avoid a versioned codec change.",
+  "qualification": [
+    "First implement and qualify an unpublishable typed receipt constructor/validator with actual native callbacks in the selected original-soil fixture; independent left/right inventories and callback identities, wrong-state/time/source/phase negative controls.",
+    "Then wire an explicit backend material-event branch and trace/temporal guards, preserving the ordinary SW_SOLVE_CONVERGED path unchanged; compile the full shared ABI with O0/O2.",
+    "Test genuine late refusal after active source/root/right-pressure work, atomic rollback, smaller direct retry, genuine native commit and separate-process own continuation. Keep20seconds/route,20000actual work,64scalar iterations and256boxes unchanged.",
+    "Generalize grown histories and first-arriving-node ordering, positive-head forcing jumps and topology/Ernst/options before field/day66/full-application admission."
+  ],
+  "observed_source_owner_hashes": {
+    "src/kernel/mod_kernel_transactions.f90": "07967d9d1ef3b421bc3fabf294d43ecda308c12f184980834fc2989e01154ab3",
+    "src/runtime/mod_fmr_serialized_reference_backend.f90": "5b246cefdedd36fe551f0ff0dc710c8e4b23814df6d5b49c212124d0346f2353",
+    "src/runtime/mod_macropore_pooled_material_provider.f90": "140d611d6c9425d6b9ad6a73feb4775c987eee1a9b3049c95ae7c8e4b6a94fe2",
+    "src/runtime/mod_macropore_single_column_runtime.f90": "fec279aef7254eb14ffbd5ed434dbbe628bec6816bb9831a1220fd28e6e0f515",
+    "src/solver/mod_soil_water_solver_contract.f90": "13b6edcffe3c40554953fc03a37aea3a1ec0d89bf6d5fe32cc00fb788d9afb9d",
+    "src/runtime/mod_macropore_absorption_epoch.f90": "9cab67ba339966e8c0e952d47874b4b5de6f7b0f5257433d85a25876d084da63"
+  },
+  "implemented": false,
+  "qualified": false,
+  "host_event_admitted": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}
