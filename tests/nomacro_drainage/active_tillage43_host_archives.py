@@ -6,14 +6,14 @@ from analytical_hydraulic_archives import Archive
 from frost_boundary_git_archive import GitArchiveSource
 from active_tillage43_host_science import observe
 R=Path(__file__).resolve().parents[2]
-DATA='95b30d780ea4bd9c90720f6e0e18c4eebc11bce9'
+DATA='149048c8581b1dac875e421a31e610836a44b73b'
 SHA=lambda b:hashlib.sha256(b).hexdigest()
 
 def host_cohorts(proof=None):
  proof=proof or GitArchiveSource(R,DATA);records=[]
  with ExitStack() as stack:
-  for platform,opt in [('Windows','O0'),('Windows','O2'),('Ubuntu','O2')]:
-   stem=('TILLAGE43_WINDOWS_'+opt+'_HOST_COHORT_RAW_V1' if platform=='Windows' else 'TILLAGE43_UBUNTU_'+opt+'_FIRST_ORIGINAL_V1')
+  for platform,opt in [('Windows','O0'),('Windows','O2'),('Ubuntu','O0'),('Ubuntu','O2')]:
+   stem=('TILLAGE43_WINDOWS_'+opt+'_HOST_COHORT_RAW_V1' if platform=='Windows' else 'TILLAGE43_UBUNTU_'+opt+('_RECOVERY_ORIGINAL_V1' if opt=='O0' else '_FIRST_ORIGINAL_V1'))
    store=Archive(proof,stem,stack)
    if platform=='Windows':
     roots=store.record['origins'];normal=lambda s:str(s).replace('\\','/').rstrip('/')
@@ -41,7 +41,7 @@ def host_cohorts(proof=None):
     cases.append(science)
    assert sum(v['days'] for v in cases)==385 and sum(len(v['cold']) for v in cases)==34
    records.append(dict(platform=platform,optimization=opt,archive_sha256=store.record['sha256'],contexts=cases,model_executions=0))
- return dict(status='THREE_GENUINE_ACTUAL_HOST_COHORTS_INDEPENDENT_SCIENCE_PASS',actual_data_commit=DATA,cohorts=records,contexts=33,primary_days=1155,exact_cold_windows=102,original_source_BUILD_or_path_fields_rewritten=False,qualified_periods_reexecuted=0)
+ return dict(status='FOUR_GENUINE_ACTUAL_HOST_COHORTS_INDEPENDENT_SCIENCE_PASS',actual_data_commit=DATA,cohorts=records,contexts=44,primary_days=1540,exact_cold_windows=136,original_source_BUILD_or_path_fields_rewritten=False,qualified_periods_reexecuted=0)
 
 if __name__=='__main__':
  import argparse

@@ -132,3 +132,21 @@ unqualified boundary. Synthetic results establish implementation behavior;
 authentic historical field provenance and whole scientific equivalence remain
 unqualified. Public transactions, portable reader controls, inherited source
 bridges, the current registered owner and actual canonical admission are pending.
+
+
+The separately retained Ubuntu O0 recovery at actual source
+`f3f0798be976c786262cb4b2a65546380c2fcf0f` passes all eleven contexts.
+The four-cohort immutable data is now
+`149048c8581b1dac875e421a31e610836a44b73b`:44 contexts,1540 primary days,
+136 cold windows. The independent reader checks actual source inventories and
+native bytes through explicit original-path mappings; no producer path, source
+or BUILD is rewritten. Bytewise CRC contributions are independently derived
+from the retained serial bit observer and cross-checked before use.
+
+Six Windows current-reader public contexts pass24 endpoints. Each starts a
+fresh genuine current native origin and checks discard, exact replay, accept
+and following-day disk recovery against the original physical observations.
+Only targeted interface trial days execute; no full35day cohort is repeated.
+Twelve current weather42 and four aquifer40 source-only emissions match their
+actual original generated sources, SDK dependencies, compiler flags and kernel
+hashes exactly. Portable deep-reader and public endpoint CI is in progress.
