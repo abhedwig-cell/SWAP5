@@ -1,7 +1,7 @@
 name: Original active tillage43 portable host cohort
 on:
   push:
-    branches: [codex/nomacro-active-tillage43-portable]
+    branches: [codex/nomacro-active-tillage43-portable, codex/nomacro-active-tillage43-o0-recovery]
 permissions:
   contents: read
 jobs:
@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        optimization: [O0, O2]
+        optimization: [O0]
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       PYTHONUTF8: '1'

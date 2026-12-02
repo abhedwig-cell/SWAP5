@@ -23,6 +23,11 @@ def main():
             target=provider/name.removeprefix('original-provider/');assert target.resolve().is_relative_to(temp)
             raw=original.get(name);target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw);assert target.read_bytes()==raw
             copied[name]=dict(bytes=len(raw),sha256=SHA(raw),actual_original_path=str(target))
+        expected=json.loads((provider/'PREPARED.json').read_bytes())
+        current=user_prepare.toolchain()
+        diagnostic=dict(expected_status=expected.get('status'),expected_toolchain=expected['toolchain'],actual_toolchain=current,exact_toolchain_match=expected['toolchain']==current,original_PREPARED_sha256=SHA((provider/'PREPARED.json').read_bytes()),actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip(),model_executions=0)
+        (a.output/'BOOTSTRAP_DIAGNOSTIC.json').write_text(json.dumps(diagnostic,indent=2)+'\n')
+        print(json.dumps(diagnostic,indent=2),flush=True)
         user_prepare.validate(provider)
         q=dict(status='EXACT_ACCEPTED_ORIGINAL_SDK_RESTORED_NO_REBUILD_OR_SOURCE_IDENTITY_REBINDING',actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip(),optimization=a.optimization,accepted_capsule_sha256=EXPECTED_SHA,whole_original_archive_sha256=original.original_record['sha256'],original_PREPARED_sha256=SHA((provider/'PREPARED.json').read_bytes()),restored=copied,old_SOURCE_BUILD_or_path_fields_rewritten=False,model_executions=0,compiler_executions=0)
         (a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n');print(q['status'],len(copied))
