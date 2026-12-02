@@ -49,8 +49,11 @@ contains
     real(real64)::point,rpoint,radicand,curve_a,curve_ab,deficit,hmin
     integer::limit,used,it
     logical::ok,alive,grown,closed
+    type(arrival_source_bound_t)::lower_source_bound
+    real(real64)::certified_lower_day
+    logical::lower_is_bound,bounded
     prepared=arrival_preparation_t();report=arrival_location_report_t();limit=20000;used=0;alive=.true.
-    grown=.false.
+    grown=.false.;lower_is_bound=.false.;certified_lower_day=0
     if(present(work_limit))limit=work_limit
     if(limit<1.or.limit>20000.or..not.accepted%ready())return
     if(accepted%num_nodes/=2.or.accepted%num_domains/=1.or..not.allocated(accepted%material_history))return
@@ -99,13 +102,25 @@ contains
     if(lo-begin<dmass/inflow)lo=nearest(lo,1d0)
     hi=begin+request%step_duration
     if(.not.ieee_is_finite(hi).or.hi<=lo)return
-    report%stage='lower-bound'
-    call value(lo,rl,wet,hs,source)
-    if(.not.alive)return
     report%stage='upper-bound'
     call value(hi,rh,wet,hs,upper)
     if(.not.alive)return
-    if(rl<=0.or.rh>=0)then
+    if(rh>=0)then
+      report%stage='boundary-root-not-bracketed';return
+    endif
+    ! A positive inequality can seed the bracket, but never supplies a
+    ! reported physical residual or replaces the final actual source query.
+    report%stage='lower-bound'
+    bounded=.false.
+    if(grown)call lower_sign_bound(lo,rl,wet,hs,bounded)
+    if(.not.alive)return
+    if(bounded)then
+      lower_is_bound=.true.;certified_lower_day=lo
+    else
+      call value(lo,rl,wet,hs,source)
+      if(.not.alive)return
+    endif
+    if(rl<=0)then
       report%stage='boundary-root-not-bracketed';return
     endif
     report%stage='water-derivative-bound'
@@ -134,7 +149,12 @@ contains
       ! positive normalized source difference times width(dt). Hence
       ! dt*width*max(Phi,Darcy) is nondecreasing on the fixed r interval.
       ! The lower affine SAT row supplies the strict positive derivative.
-      if(intercept-at_one<=0.or.source%p1_end<=0.or.upper%p1_end<=0)return
+      if(intercept-at_one<=0.or.upper%p1_end<=0)return
+      if(lower_is_bound)then
+        if(lower_source_bound%p1_end<=0)return
+      else
+        if(source%p1_end<=0)return
+      endif
       margin=conductance*(hs-drop)*(1-256*epsilon(1d0))
       if(.not.ieee_is_finite(margin).or.margin<=0)return
     else
@@ -185,6 +205,14 @@ contains
       endif
     enddo
     if(it>64)return
+    if(lower_is_bound.and.lo==certified_lower_day)then
+      call value(lo,rl,wet,hs,source)
+      if(.not.alive)return
+      lower_is_bound=.false.
+      if(rl<=0)then
+        report%stage='lower-bound-not-confirmed';return
+      endif
+    endif
     call value(hi,rh,wet,hs,source,capture=.true.)
     if(.not.alive.or.abs(rh)>2d-15)return
     if(grown)then
@@ -207,6 +235,45 @@ contains
     report%unique_boundary_root=.true.;report%begin_day=begin;report%end_day=hi;report%previous_day=lo
     report%residual=rh;report%previous_residual=rl;report%water_margin=margin;report%iterations=it
   contains
+    subroutine lower_sign_bound(day,res,z,lower_head,certified)
+      real(real64),intent(in)::day
+      real(real64),intent(out)::res,z,lower_head
+      logical,intent(out)::certified
+      real(real64)::dt,a0,a1,bound_face_rate,fp,padding
+      integer::remaining
+      logical::valid
+      certified=.false.;res=0;z=0;lower_head=0
+      if(.not.charge(4))return
+      dt=day-begin
+      z=(accepted%water_domain_cp(1,1)+(dt*inflow-dmass))/capacity*height
+      if(z<oldwet.or.z>=height)return
+      call evaluate_signed_saturated_exchange(0d0,drop+z,height,height,config%diameter_cm(2),shape(2), &
+        saturated%horizontal_conductivity(2),saturated%wet_wall_conductance(2),0,a0,valid)
+      if(.not.valid)return
+      call evaluate_signed_saturated_exchange(1d0,drop+z,height,height,config%diameter_cm(2),shape(2), &
+        saturated%horizontal_conductivity(2),saturated%wet_wall_conductance(2),0,a1,valid)
+      if(.not.valid)return
+      lower_head=(conductance*drop+a0)/(conductance+(a0-a1))
+      report%pressure_solves=report%pressure_solves+1;remaining=limit-used
+      if(remaining<=0)then
+        valid=charge(1);return
+      endif
+      call bound_grown_arrival_front_source(accepted,config,1,day,z,saturated%horizontal_conductivity(1), &
+        shape(1),x,w,grown_context,lower_source_bound,remaining)
+      used=used+lower_source_bound%work_used;report%work_used=used
+      if(.not.lower_source_bound%valid)then
+        if(lower_source_bound%status==2)then
+          alive=.false.;report%status=2;report%stage=lower_source_bound%stage
+        endif
+        return
+      endif
+      bound_face_rate=conductance*(lower_head-drop)
+      fp=(1024+64*real(size(x),real64)+16*real(size(config%source_nodes),real64)+ &
+        4*real(size(accepted%material_history%frames),real64))*epsilon(1d0)
+      padding=fp*(abs(dmass)+dt*(abs(bound_face_rate)+lower_source_bound%rate_upper))
+      res=dmass-dt*(max(bound_face_rate,0d0)+lower_source_bound%rate_upper)-padding
+      certified=ieee_is_finite(res).and.res>0
+    end subroutine
     subroutine adjacent_bracket(time,residual,done)
       real(real64),intent(in)::time,residual
       logical,intent(out)::done
@@ -224,6 +291,14 @@ contains
         neighbor=nearest(current,sign(1d0,current_residual))
         if(neighbor<lo.or.neighbor>hi)return
         if(neighbor==lo)then
+          if(lower_is_bound.and.lo==certified_lower_day)then
+            call value(lo,rl,nwet,nh,neighbor_source)
+            if(.not.alive)return
+            lower_is_bound=.false.
+            if(rl<=0)then
+              alive=.false.;report%stage='lower-bound-not-confirmed';return
+            endif
+          endif
           rf=rl
         else if(neighbor==hi)then
           rf=rh

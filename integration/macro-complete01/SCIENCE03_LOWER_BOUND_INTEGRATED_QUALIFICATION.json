@@ -1,0 +1,514 @@
+{
+  "status": "LOWER_SIGN_NATIVE_CONTINUATION_RESTART_AND_REAL_PHASE_ROLLBACK_RETRY_QUALIFIED_FINITE_EVENT_ERROR_CONTRACT_PASS",
+  "source_parent": "f17a21b6c1",
+  "profiles": {
+    "O0": {
+      "native_files": {
+        "read/continued.bin": "1328af55a6c7a102f3f7c06aa8cadf9b5cd686da5fea2108226fdc3224e82b54",
+        "read/step002-after.bin": "e5b5a174338dbf73bb6ae6334226e221ce88bd78dc79353ff2fde0ecc1dca1b1",
+        "read/step002-before.bin": "e5b5a174338dbf73bb6ae6334226e221ce88bd78dc79353ff2fde0ecc1dca1b1",
+        "write/continued.bin": "1328af55a6c7a102f3f7c06aa8cadf9b5cd686da5fea2108226fdc3224e82b54",
+        "write/retry.bin": "e5b5a174338dbf73bb6ae6334226e221ce88bd78dc79353ff2fde0ecc1dca1b1",
+        "write/step001-after.bin": "6867e35b772736f7dfb4ed73fd94927776afc59744e00badbe8138d01460864e",
+        "write/step001-before.bin": "6867e35b772736f7dfb4ed73fd94927776afc59744e00badbe8138d01460864e",
+        "write/step002-after.bin": "e5b5a174338dbf73bb6ae6334226e221ce88bd78dc79353ff2fde0ecc1dca1b1",
+        "write/step002-before.bin": "e5b5a174338dbf73bb6ae6334226e221ce88bd78dc79353ff2fde0ecc1dca1b1"
+      },
+      "independent_inventory": [
+        {
+          "begin": "1.000003814697265625",
+          "end": "1.0000057220458984375",
+          "event": false,
+          "inventory_cm": "-2.7523249425586582311956837016913964432747603922132241934976041014041E-18",
+          "pressure_begin": [
+            "-0.192513716364243692158453313822974450886249542236328125",
+            "0.86272896736316850851977733327657915651798248291015625"
+          ],
+          "pressure_end": [
+            "-0.08025559751000198305259658582144766114652156829833984375",
+            "0.96240129815374475530376230381079949438571929931640625"
+          ],
+          "theta_begin": [
+            "0.404999703863482329868617171086953021585941314697265625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.404999877811873465471848021479672752320766448974609375",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.000003814697265625",
+          "end": "1.00000476837158203125",
+          "event": false,
+          "inventory_cm": "-9.4889705364433104339348419464455636180897447919948836761029281353940E-19",
+          "pressure_begin": [
+            "-0.192513716364243692158453313822974450886249542236328125",
+            "0.86272896736316850851977733327657915651798248291015625"
+          ],
+          "pressure_end": [
+            "-0.1301282486892248735355082089881761930882930755615234375",
+            "0.91811986614461427169686658089631237089633941650390625"
+          ],
+          "theta_begin": [
+            "0.404999703863482329868617171086953021585941314697265625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.40499980097465793082989193862886168062686920166015625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.00000476837158203125",
+          "end": "1.0000057220458984375",
+          "event": false,
+          "inventory_cm": "-1.61097135303606451978871981012347660275524014993661821007263475235661E-18",
+          "pressure_begin": [
+            "-0.1301282486892248735355082089881761930882930755615234375",
+            "0.91811986614461427169686658089631237089633941650390625"
+          ],
+          "pressure_end": [
+            "-0.07441690397312115956562905694227083586156368255615234375",
+            "0.96758516586836373907232200508587993681430816650390625"
+          ],
+          "theta_begin": [
+            "0.40499980097465793082989193862886168062686920166015625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.404999886761607863494560888284468092024326324462890625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.0000057220458984375",
+          "end": "1.00000762939453125",
+          "event": true,
+          "inventory_cm": "-1.3877838095762557180453323865915783727069103699845731281214966656989E-18",
+          "pressure_begin": [
+            "-0.07441690397312115956562905694227083586156368255615234375",
+            "0.96758516586836373907232200508587993681430816650390625"
+          ],
+          "pressure_end": [
+            "0.280971250314129949998687152401544153690338134765625",
+            "1.28312074159366584780173070612363517284393310546875"
+          ],
+          "theta_begin": [
+            "0.404999886761607863494560888284468092024326324462890625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.4050000000000000266453525910037569701671600341796875",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.0000057220458984375",
+          "end": "1.00000667572021484375",
+          "event": false,
+          "inventory_cm": "-6.4603717665131122553164770319007565974065846401482868488033256251612E-19",
+          "pressure_begin": [
+            "-0.07441690397312115956562905694227083586156368255615234375",
+            "0.96758516586836373907232200508587993681430816650390625"
+          ],
+          "pressure_end": [
+            "-0.024782154732098160554443211367470212280750274658203125",
+            "1.011655378957740492040784374694339931011199951171875"
+          ],
+          "theta_begin": [
+            "0.404999886761607863494560888284468092024326324462890625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.404999962459721085661357165008666925132274627685546875",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.00000667572021484375",
+          "end": "1.00000762939453125",
+          "event": true,
+          "inventory_cm": "-1.66712328124525279386936427372822346477639413042659555230784463E-24",
+          "pressure_begin": [
+            "-0.024782154732098160554443211367470212280750274658203125",
+            "1.011655378957740492040784374694339931011199951171875"
+          ],
+          "pressure_end": [
+            "0.280971250314129894487535921143717132508754730224609375",
+            "1.28312074159366584780173070612363517284393310546875"
+          ],
+          "theta_begin": [
+            "0.404999962459721085661357165008666925132274627685546875",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.4050000000000000266453525910037569701671600341796875",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.0000057220458984375",
+          "end": "1.00000762939453125",
+          "event": true,
+          "inventory_cm": "-1.3877838095762557180453323865915783727069103699845731281214966656989E-18",
+          "pressure_begin": [
+            "-0.07441690397312115956562905694227083586156368255615234375",
+            "0.96758516586836373907232200508587993681430816650390625"
+          ],
+          "pressure_end": [
+            "0.280971250314129949998687152401544153690338134765625",
+            "1.28312074159366584780173070612363517284393310546875"
+          ],
+          "theta_begin": [
+            "0.404999886761607863494560888284468092024326324462890625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.4050000000000000266453525910037569701671600341796875",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.0000057220458984375",
+          "end": "1.00000667572021484375",
+          "event": false,
+          "inventory_cm": "-6.4603717665131122553164770319007565974065846401482868488033256251612E-19",
+          "pressure_begin": [
+            "-0.07441690397312115956562905694227083586156368255615234375",
+            "0.96758516586836373907232200508587993681430816650390625"
+          ],
+          "pressure_end": [
+            "-0.024782154732098160554443211367470212280750274658203125",
+            "1.011655378957740492040784374694339931011199951171875"
+          ],
+          "theta_begin": [
+            "0.404999886761607863494560888284468092024326324462890625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.404999962459721085661357165008666925132274627685546875",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.00000667572021484375",
+          "end": "1.00000762939453125",
+          "event": true,
+          "inventory_cm": "-1.66712328124525279386936427372822346477639413042659555230784463E-24",
+          "pressure_begin": [
+            "-0.024782154732098160554443211367470212280750274658203125",
+            "1.011655378957740492040784374694339931011199951171875"
+          ],
+          "pressure_end": [
+            "0.280971250314129894487535921143717132508754730224609375",
+            "1.28312074159366584780173070612363517284393310546875"
+          ],
+          "theta_begin": [
+            "0.404999962459721085661357165008666925132274627685546875",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.4050000000000000266453525910037569701671600341796875",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        }
+      ],
+      "comparisons": [
+        "grown native physical output exact;7588->6648work, actual late refusal and direct smaller retry pass",
+        "static native stdout and work exact, including established out-of-horizon refusal code",
+        "grown-cold exact accepted/full owner restart and independent process audit",
+        "static-cold exact accepted/full owner restart and independent process audit"
+      ],
+      "phase_retry_sha256": "e5b5a174338dbf73bb6ae6334226e221ce88bd78dc79353ff2fde0ecc1dca1b1",
+      "finite_event_audit": {
+        "status": "INDEPENDENT_LITERAL_EVENT_CELL_POOL_AND_NATIVE_SOURCE_ERROR_CONTRACT_PASS_SUBULP_TARGET_RETAINED_FAIL",
+        "independent_source": "0.038412533001799140333060600405535196",
+        "native_source": "0.038412533001799135934373197187596815638244152069091796875",
+        "absolute_rate_difference": "4.398687403217938380361755847930908203125E-18",
+        "binary64_ulp": "6.938893903907228377647697925567626953125E-18",
+        "rate_difference_in_ulp": "0.633917662401651263284762273919270912",
+        "nearest_binary64_distance": 1,
+        "independent_reference_error": "1.26799275138636503697649698145687580108642578125E-21",
+        "source_amount_error_cm": "2.2286420400425666860391047324080576779708876868080213995426674955524504184722900E-24",
+        "native_source_amount_uncertainty_cm": "5.64482898160629537636979005721005819903660333371855534708209055361205486178732826374471187591552734375E-22",
+        "cell_residual_cm": [
+          "-6.292332015833060220475964481976057735552446502883928504834837642159449E-18",
+          "-6.0495085436166836686641847428390089259051533642241529262243633732574417817273726E-23"
+        ],
+        "pool_residual_cm": "6.29239084379521514205985725445921239741824077802344031976854757794855E-18",
+        "inventory_cm": "-1.66712328124525279386936427372822346477639413042659555230784463E-24",
+        "independent_lower_source": "0.031976318906929231066480885707899065621322929941238222252177357159784606856081252",
+        "native_lower_source": "0.0319763189069292297350699527669348753988742828369140625",
+        "oracle_work": 19193,
+        "oracle_iterations": 0,
+        "oracle_created_boxes": 14,
+        "old_fixture_absolute_target": "2E-18",
+        "old_fixture_target_passed": false,
+        "native_physical_contract_passed": true,
+        "scope": "No relaxation of native2e-15cm per-cell or2e-14cm inventory gates,20000work/64roots/256totalboxes/20seconds. The inherited2e-18 rate comparison target is smaller than half a binary64 ULP at this source and remains recorded as failed, rather than silently broadened. Independent real128 quadratures satisfy the unchanged1e-24 coarse/fine threshold with positive rules and distinct transformed physical integrals; finite cross-check, not rigorous all-quadrature/IEEE/global-ODE certification.",
+        "full_macro_goal_achieved": false
+      },
+      "max_native_seconds": 2.7873728000558913
+    },
+    "O2": {
+      "native_files": {
+        "read/continued.bin": "1328af55a6c7a102f3f7c06aa8cadf9b5cd686da5fea2108226fdc3224e82b54",
+        "read/step002-after.bin": "e5b5a174338dbf73bb6ae6334226e221ce88bd78dc79353ff2fde0ecc1dca1b1",
+        "read/step002-before.bin": "e5b5a174338dbf73bb6ae6334226e221ce88bd78dc79353ff2fde0ecc1dca1b1",
+        "write/continued.bin": "1328af55a6c7a102f3f7c06aa8cadf9b5cd686da5fea2108226fdc3224e82b54",
+        "write/retry.bin": "e5b5a174338dbf73bb6ae6334226e221ce88bd78dc79353ff2fde0ecc1dca1b1",
+        "write/step001-after.bin": "6867e35b772736f7dfb4ed73fd94927776afc59744e00badbe8138d01460864e",
+        "write/step001-before.bin": "6867e35b772736f7dfb4ed73fd94927776afc59744e00badbe8138d01460864e",
+        "write/step002-after.bin": "e5b5a174338dbf73bb6ae6334226e221ce88bd78dc79353ff2fde0ecc1dca1b1",
+        "write/step002-before.bin": "e5b5a174338dbf73bb6ae6334226e221ce88bd78dc79353ff2fde0ecc1dca1b1"
+      },
+      "independent_inventory": [
+        {
+          "begin": "1.000003814697265625",
+          "end": "1.0000057220458984375",
+          "event": false,
+          "inventory_cm": "-2.7523249425586582311956837016913964432747603922132241934976041014041E-18",
+          "pressure_begin": [
+            "-0.192513716364243692158453313822974450886249542236328125",
+            "0.86272896736316850851977733327657915651798248291015625"
+          ],
+          "pressure_end": [
+            "-0.08025559751000198305259658582144766114652156829833984375",
+            "0.96240129815374475530376230381079949438571929931640625"
+          ],
+          "theta_begin": [
+            "0.404999703863482329868617171086953021585941314697265625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.404999877811873465471848021479672752320766448974609375",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.000003814697265625",
+          "end": "1.00000476837158203125",
+          "event": false,
+          "inventory_cm": "-9.4889705364433104339348419464455636180897447919948836761029281353940E-19",
+          "pressure_begin": [
+            "-0.192513716364243692158453313822974450886249542236328125",
+            "0.86272896736316850851977733327657915651798248291015625"
+          ],
+          "pressure_end": [
+            "-0.1301282486892248735355082089881761930882930755615234375",
+            "0.91811986614461427169686658089631237089633941650390625"
+          ],
+          "theta_begin": [
+            "0.404999703863482329868617171086953021585941314697265625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.40499980097465793082989193862886168062686920166015625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.00000476837158203125",
+          "end": "1.0000057220458984375",
+          "event": false,
+          "inventory_cm": "-1.61097135303606451978871981012347660275524014993661821007263475235661E-18",
+          "pressure_begin": [
+            "-0.1301282486892248735355082089881761930882930755615234375",
+            "0.91811986614461427169686658089631237089633941650390625"
+          ],
+          "pressure_end": [
+            "-0.07441690397312115956562905694227083586156368255615234375",
+            "0.96758516586836373907232200508587993681430816650390625"
+          ],
+          "theta_begin": [
+            "0.40499980097465793082989193862886168062686920166015625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.404999886761607863494560888284468092024326324462890625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.0000057220458984375",
+          "end": "1.00000762939453125",
+          "event": true,
+          "inventory_cm": "-1.3877838095762557180453323865915783727069103699845731281214966656989E-18",
+          "pressure_begin": [
+            "-0.07441690397312115956562905694227083586156368255615234375",
+            "0.96758516586836373907232200508587993681430816650390625"
+          ],
+          "pressure_end": [
+            "0.280971250314129949998687152401544153690338134765625",
+            "1.28312074159366584780173070612363517284393310546875"
+          ],
+          "theta_begin": [
+            "0.404999886761607863494560888284468092024326324462890625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.4050000000000000266453525910037569701671600341796875",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.0000057220458984375",
+          "end": "1.00000667572021484375",
+          "event": false,
+          "inventory_cm": "-6.4603717665131122553164770319007565974065846401482868488033256251612E-19",
+          "pressure_begin": [
+            "-0.07441690397312115956562905694227083586156368255615234375",
+            "0.96758516586836373907232200508587993681430816650390625"
+          ],
+          "pressure_end": [
+            "-0.024782154732098160554443211367470212280750274658203125",
+            "1.011655378957740492040784374694339931011199951171875"
+          ],
+          "theta_begin": [
+            "0.404999886761607863494560888284468092024326324462890625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.404999962459721085661357165008666925132274627685546875",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.00000667572021484375",
+          "end": "1.00000762939453125",
+          "event": true,
+          "inventory_cm": "-1.66712328124525279386936427372822346477639413042659555230784463E-24",
+          "pressure_begin": [
+            "-0.024782154732098160554443211367470212280750274658203125",
+            "1.011655378957740492040784374694339931011199951171875"
+          ],
+          "pressure_end": [
+            "0.280971250314129894487535921143717132508754730224609375",
+            "1.28312074159366584780173070612363517284393310546875"
+          ],
+          "theta_begin": [
+            "0.404999962459721085661357165008666925132274627685546875",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.4050000000000000266453525910037569701671600341796875",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.0000057220458984375",
+          "end": "1.00000762939453125",
+          "event": true,
+          "inventory_cm": "-1.3877838095762557180453323865915783727069103699845731281214966656989E-18",
+          "pressure_begin": [
+            "-0.07441690397312115956562905694227083586156368255615234375",
+            "0.96758516586836373907232200508587993681430816650390625"
+          ],
+          "pressure_end": [
+            "0.280971250314129949998687152401544153690338134765625",
+            "1.28312074159366584780173070612363517284393310546875"
+          ],
+          "theta_begin": [
+            "0.404999886761607863494560888284468092024326324462890625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.4050000000000000266453525910037569701671600341796875",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.0000057220458984375",
+          "end": "1.00000667572021484375",
+          "event": false,
+          "inventory_cm": "-6.4603717665131122553164770319007565974065846401482868488033256251612E-19",
+          "pressure_begin": [
+            "-0.07441690397312115956562905694227083586156368255615234375",
+            "0.96758516586836373907232200508587993681430816650390625"
+          ],
+          "pressure_end": [
+            "-0.024782154732098160554443211367470212280750274658203125",
+            "1.011655378957740492040784374694339931011199951171875"
+          ],
+          "theta_begin": [
+            "0.404999886761607863494560888284468092024326324462890625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.404999962459721085661357165008666925132274627685546875",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.00000667572021484375",
+          "end": "1.00000762939453125",
+          "event": true,
+          "inventory_cm": "-1.66712328124525279386936427372822346477639413042659555230784463E-24",
+          "pressure_begin": [
+            "-0.024782154732098160554443211367470212280750274658203125",
+            "1.011655378957740492040784374694339931011199951171875"
+          ],
+          "pressure_end": [
+            "0.280971250314129894487535921143717132508754730224609375",
+            "1.28312074159366584780173070612363517284393310546875"
+          ],
+          "theta_begin": [
+            "0.404999962459721085661357165008666925132274627685546875",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.4050000000000000266453525910037569701671600341796875",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        }
+      ],
+      "comparisons": [
+        "grown native physical output exact;7588->6648work, actual late refusal and direct smaller retry pass",
+        "static native stdout and work exact, including established out-of-horizon refusal code",
+        "grown-cold exact accepted/full owner restart and independent process audit",
+        "static-cold exact accepted/full owner restart and independent process audit"
+      ],
+      "phase_retry_sha256": "e5b5a174338dbf73bb6ae6334226e221ce88bd78dc79353ff2fde0ecc1dca1b1",
+      "finite_event_audit": {
+        "status": "INDEPENDENT_LITERAL_EVENT_CELL_POOL_AND_NATIVE_SOURCE_ERROR_CONTRACT_PASS_SUBULP_TARGET_RETAINED_FAIL",
+        "independent_source": "0.038412533001799140333060600405535196",
+        "native_source": "0.038412533001799135934373197187596815638244152069091796875",
+        "absolute_rate_difference": "4.398687403217938380361755847930908203125E-18",
+        "binary64_ulp": "6.938893903907228377647697925567626953125E-18",
+        "rate_difference_in_ulp": "0.633917662401651263284762273919270912",
+        "nearest_binary64_distance": 1,
+        "independent_reference_error": "1.26799275138636503697649698145687580108642578125E-21",
+        "source_amount_error_cm": "2.2286420400425666860391047324080576779708876868080213995426674955524504184722900E-24",
+        "native_source_amount_uncertainty_cm": "5.64482898160629537636979005721005819903660333371855534708209055361205486178732826374471187591552734375E-22",
+        "cell_residual_cm": [
+          "-6.292332015833060220475964481976057735552446502883928504834837642159449E-18",
+          "-6.0495085436166836686641847428390089259051533642241529262243633732574417817273726E-23"
+        ],
+        "pool_residual_cm": "6.29239084379521514205985725445921239741824077802344031976854757794855E-18",
+        "inventory_cm": "-1.66712328124525279386936427372822346477639413042659555230784463E-24",
+        "independent_lower_source": "0.031976318906929231066480885707899065621322929941238222252177357159784606856081252",
+        "native_lower_source": "0.0319763189069292297350699527669348753988742828369140625",
+        "oracle_work": 19193,
+        "oracle_iterations": 0,
+        "oracle_created_boxes": 14,
+        "old_fixture_absolute_target": "2E-18",
+        "old_fixture_target_passed": false,
+        "native_physical_contract_passed": true,
+        "scope": "No relaxation of native2e-15cm per-cell or2e-14cm inventory gates,20000work/64roots/256totalboxes/20seconds. The inherited2e-18 rate comparison target is smaller than half a binary64 ULP at this source and remains recorded as failed, rather than silently broadened. Independent real128 quadratures satisfy the unchanged1e-24 coarse/fine threshold with positive rules and distinct transformed physical integrals; finite cross-check, not rigorous all-quadrature/IEEE/global-ODE certification.",
+        "full_macro_goal_achieved": false
+      },
+      "max_native_seconds": 0.9912682003341615
+    }
+  },
+  "implementation": "Qualified private minimum integrated in the incumbent default-OFF arrival locator. Necessary upper-negative sign first; cheap separately typed conservative positive lower sign seeds safeguarded interpolation only. Any final or neighboring lower endpoint still carrying a bound is evaluated freshly; final upper source mint and terminal closure/phase/rows/inventory stay fresh. Failed/nonpositive bound falls back with paid work retained, bound exhaustion refuses. Existing boundary-root-not-bracketed refusal code is retained. No accepted state/codec, physical law, budget/tolerance or default selection changed.",
+  "native": "Same literal own retry window now accepts O0/O2 within20seconds and a19557work actual proposal, with exact separately read own native final owner. Private-vs-integrated final SHA exact. Native process replay of exact five-grown-frame prefix localizes at19153work; final actual opposite signed adjacent days and unchanged point source/uncertainty. Existing static stdout/work and static/grown cold bytes remain exact, grown native work7588->6648. Original earlier full/two-half discrete phase disagreement still truly refuses at12714work; exact rollback then direct smaller retry match. Active/macro-free controls exact.",
+  "independent": "Decimal80 inventories and fresh actual native event snapshots are compared with an independent real128 chronological source. Uniform past integration genuinely exhausts20000; adaptive sqrt(age) past integration preserves its1e-24 threshold and saves work. Rational young mapping still exhausts. The derived monotone polynomial F(x)=5*x^4-4*x^5 has Fprime=20*x^3*(1-x)>0, order4 at0 and order2 at1, regularizing endpoint behavior without rational-map complex poles. Positive8/16 adaptive rules finish unchanged1e-24 thresholds at19193work and14totalcreatedboxes, O0/O2 exact.",
+  "retained_negative": "The inherited fixture-only2e-18 absolute rate target fails: actual binary64-vs-real128 difference4.3986874032e-18=0.6339176624ULP, one ULP between native and rounded independent result. It remains FAIL in raw comparison and audit; no assertion silently broadened. Independent amount difference2.2286420400e-24cm is within the native source uncertainty5.6448289816e-22cm. Actual independent upper/lower cell and pool residuals about6.29e-18cm pass existing2e-15cm, inventory about1.67e-24cm passes2e-14cm. This finite agreement within the actual native error contract is not a rigorous libm/all-quadrature/global-ODE certificate.",
+  "scientific_scope": "One declared fixed two-cell/default-rational/Ksat/source-free family with chronological continuous birth supports. Full-owner rollback/restart and pointwise balances are qualified, not general temporal/grid/options/topology/dynamic-geometry or field admission. Closed epoch time/reference are still outside the full/half temporal metric. Source model remains experimental and whole scientific routeC; original day66 rootUNKNOWN.",
+  "next": "Continue the newly accepted own checkpoint through the short saturated remainder to the same fixed refinement endpoint, with exact native restart O0/O2 and independent signed-source/cell/inventory audit. Then assess event/history-sensitive temporal convergence and the next missing independent process/grid benchmark before longer original field applications. Reconcile canonical before integration. No broad solver campaign.",
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}
