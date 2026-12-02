@@ -1,13 +1,19 @@
 # Original tillage calendar and defined mixed-depth development contract
 
-Status: active implementation/components composed with real canonical46
-90e18e06c81900bc385bf6d4f5201005d5749cfa. Its clean public/publication and
-four successful canonical workflows are retained in actual admission data
+Status: component source-qualified and composed with actual admitted canonical46
+90e18e06c81900bc385bf6d4f5201005d5749cfa, whose clean admission is retained at
 ba21ceee04d9c692bbd6512c2cdad0d26021a8e9. All84 original47 hosts pass
-independent physical/cold/native observation. Current Windows controls pass;
-Ubuntu O0 control job passes and its separate O2 provider refusal is retained.
-Only O2 current-provider resumption is selected. No47 current-source-owner or
-canonical qualification is claimed. Never execute the frozen46 owner on47HEAD.
+independent physical/cold/native observation:2940 primary days and684 cold
+windows. All four corrected-reader Windows/Ubuntu O0/O2 contexts pass708 native
+refusals,240 public endpoints and180 preflight refusals. The genuine old sentinel
+acceptance, strict foreign-public-origin refusal, first O2 provider refusal and
+the overall failed first control workflow retain their original roles. Only
+the missing O2 controls were resumed with a fresh source-only provider; ar bytes
+changed while compiler bytes stayed identical. Ten exact raw archives are
+retained at4b766e43e8164988397745205494bf07850c6162. The independent method
+is pinned at1ed43f7ac0618458627a8223f82dde6440053fec. Current registered47
+source/publication gates and real canonical47 receipt are still required.
+Never execute the frozen46 owner on47HEAD.
 
 Original Read_Tillage stores the maximum scheduled depth; det_MNSH and
 Consolidate_Bdens use that global workspace. Change_Bdens uses the current
