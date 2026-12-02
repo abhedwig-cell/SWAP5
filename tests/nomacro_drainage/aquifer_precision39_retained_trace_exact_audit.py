@@ -5,8 +5,8 @@ from pathlib import Path
 from decimal import Decimal,localcontext
 import argparse,hashlib,json,math,struct,zipfile
 E=Path(__file__).parent
-parser=argparse.ArgumentParser();parser.add_argument('--archive',type=Path,required=True);parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
-p=args.archive
+parser=argparse.ArgumentParser();parser.add_argument('--archive',type=Path,required=True);parser.add_argument('--output',type=Path,required=True);options=parser.parse_args()
+p=options.archive
 b=p.read_bytes();sha=hashlib.sha256(b).hexdigest()
 assert sha=='186a5ff829406265b557181319e16e4693c750231fb6fbdd635a29df7345ee39'
 name='observations/original-cold-gdb-observation/actual-persisted-v3-mark-and-choice.jsonl'
@@ -57,6 +57,6 @@ out=dict(status='EXACT_RETAINED_FAILED_DAY_TRACE_AUDITED_NO_NEW_MODEL_EXECUTION'
  missing_discriminator='Actual 28 exported binary64 terms at rejected original trial; compare exact sum and formation rounding with hydraulic budget without changing state or limits.',
  retained_failure_and_censor_roles_unchanged=True,compiler_executions=0,model_executions=0,
  qualified_prefix_days_repeated=0,full_portable_pass=False)
-p=args.output;assert not p.exists()
+p=options.output;assert not p.exists()
 p.write_text(json.dumps(out,indent=2)+'\n',encoding='utf8',newline='\n')
 print(out['status'],len(marks),len(choices),out['residual_exceeds_limit_marks'])
