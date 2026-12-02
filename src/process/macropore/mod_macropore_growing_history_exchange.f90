@@ -1,5 +1,5 @@
 module mod_macropore_growing_history_exchange
-  use,intrinsic::iso_fortran_env,only:real64
+  use,intrinsic::iso_fortran_env,only:real64,error_unit
   use,intrinsic::ieee_arithmetic,only:ieee_is_finite
   use mod_macropore_continuation_state,only:macropore_continuation_state_t
   use mod_macropore_history_reference,only:macropore_history_reference_config_t, &
@@ -44,7 +44,8 @@ contains
     real(real64)::initial_gap,initial_phi,initial_a,initial_b,initial_error
     real(real64)::old_begin,old_end,old_speed,old_wet_end,old_tau,old_Tend,old_Terror,old_query_error,old_round_scale
     real(real64)::old_clock_lipschitz
-    logical::alive,old_support_done,old_power_clock,old_integral_ok
+    real(real64)::shape_upper,shape_seed
+    logical::alive,old_support_done,old_power_clock,old_integral_ok,shape_ok
     result=macropore_growing_exchange_result_t();limit=20000;old_support_done=.false.
     if(present(work_limit))limit=work_limit
     if(limit<1.or.limit>20000)return
@@ -256,13 +257,12 @@ contains
           return
         endif
         result%failure_stage='young-derivative-bound'
-        Lnew=0;M2=0;M2b=0
-        do j=1,size(config%source_nodes)
-          if(.not.tick())return
-          u=(config%source_nodes(j)+1)/2
-          M2=M2+config%source_weights(j)*u*u
-          M2b=M2b+config%source_weights(j)*u*u*(1-u*u)
-        enddo
+        Lnew=0
+        call source_clock_shape_bounds(d0,d,M2,M2b,shape_seed,shape_upper,shape_ok)
+        if(.not.shape_ok)then
+          if(result%status/=2)result%status=3
+          return
+        endif
         dmin=min(d0,d);dmax=max(d0,d);delta=abs(d-d0)
         if(dmin==0)then
           if(first/=last.or.d0/=0.or.initial_S0/=0)then
@@ -270,16 +270,12 @@ contains
           endif
           Lnew=(alpha+1.5d0)*Tcurrent/dt
         else
-          margin=1.5d0-alpha*max(0d0,d0-d)/dmin
-          if(margin<=0)then
-            result%status=3;return
-          endif
           do id=1,candidate%num_domains
             if(.not.tick())return
             width=f%wet_upper_end_cm(id)-f%wet_upper_begin_cm(id)
             Lnew=Lnew+(4*config%nominal_wall_fraction(id,node)/diam)*sqrt(1-C/cell_height)/ &
               h%matrix_reference_volume_cm(node)*(width/dt)*sqrt(dt)* &
-              (1.5d0*smax*(dmax/normal)**alpha*M2+alpha*delta*smax/normal**alpha*dmin**(alpha-1)*M2b)
+              smax/normal**alpha*shape_upper
           enddo
         endif
         Lmax=Lold+Lnew
@@ -288,6 +284,7 @@ contains
         result%cut_derivative_margin=Dcoef*base-A*alpha*sqrt(dt)*Lmax*d**(alpha-1)
         if(result%cut_derivative_margin<=0.or. &
            (result%old_darcy_margin<=0.and..not.old_support_done))then
+          call diagnose_young_bound('cut-monotonicity',result%cut_derivative_margin)
           result%status=3;return
         endif
         if(present(prefix_cache))then
@@ -385,6 +382,77 @@ contains
       end associate
     end associate
   contains
+    subroutine source_clock_shape_bounds(def0,def1,moment2,momentb,seed_moment,upper,ok)
+      real(real64),intent(in)::def0,def1
+      real(real64),intent(out)::moment2,momentb,seed_moment,upper
+      logical,intent(out)::ok
+      real(real64)::v,q,z,change,weight,positive_term,signed_term,qbegin,qend,scale,allowance
+      integer::k
+      moment2=0;momentb=0;seed_moment=0;upper=0;qend=0;scale=0;ok=.false.
+      if(min(def0,def1)<0.or.alpha<=0.or.alpha>1)return
+      change=def1-def0
+      do k=1,size(config%source_nodes)
+        if(.not.tick())return
+        v=(config%source_nodes(k)+1)/2;q=1-v*v
+        weight=config%source_weights(k)*v*v
+        z=def0+change*q
+        moment2=moment2+weight;momentb=momentb+weight*q
+        seed_moment=seed_moment+weight*z**alpha
+        if(min(def0,def1)==0)cycle
+        positive_term=1.5d0*z**alpha
+        signed_term=alpha*change*q*z**(alpha-1)
+        qend=qend+weight*(positive_term+signed_term)
+        scale=scale+weight*(abs(positive_term)+abs(signed_term))
+      enddo
+      ! Preserve the separate exact fresh-onset power branch. A terminal
+      ! zero deficit is not certified by this positive-deficit proof.
+      if(min(def0,def1)==0)then
+        ok=.true.;return
+      endif
+      ! For the actual frozen source rule, Tnew(t)=C*t**1.5*sum(w*v²*z**alpha),
+      ! z=def0+change*(t/span)*(1-v²). Its derivative is C*sqrt(t)*Q(t/span).
+      ! Q'(r)=sum(w*v²*alpha*change*q*z**(alpha-2)*
+      !                  (2.5*def0+(alpha+1.5)*change*r*q)).
+      ! The bracket is positive for positive endpoints and 0<alpha<=1.
+      ! Thus Q is monotone with sign(change); both bounds are endpoints.
+      ! Signed endpoint contributions need not individually be positive.
+      qbegin=1.5d0*def0**alpha*moment2
+      allowance=128*epsilon(1d0)*(abs(qbegin)+scale)
+      if(min(qbegin,qend)<=allowance)return
+      upper=max(qbegin,qend)+allowance
+      ok=ieee_is_finite(upper)
+    end subroutine
+    subroutine diagnose_young_bound(reason,bound)
+      character(*),intent(in)::reason
+      real(real64),intent(in)::bound
+      character(8)::setting
+      integer::env_status,idx,q
+      call get_environment_variable('SWAP5_DIAG_YOUNG_BOUND',setting,status=env_status)
+      if(env_status/=0.or.trim(setting)/='1')return
+      write(error_unit,'(A,A)')'GROWING_YOUNG_REFUSAL ',reason
+      write(error_unit,'(A,5I8,*(ES27.17,1X))')'GROWING_YOUNG_INPUT ',node,domain,first,last,result%work_used, &
+        matrix_head_cm,macro_head_bottom_cm,begin,now,oldwet,wet,d0,d,alpha,normal,gamma,A,Dcoef,base,Tcurrent, &
+        Lold,Lnew,M2,M2b,bound,cell_height,diam,C,candidate%material_history%matrix_reference_volume_cm(node), &
+        conductivity_cm_per_day,shape_factor,parallel_factor,smax
+      associate(h=>candidate%material_history)
+        write(error_unit,'(A,7I20)')'GROWING_YOUNG_IDS ',h%physics_identity,h%source_rule_identity,h%lineage_id, &
+          h%revision,h%activation_epoch(node),candidate%num_domains,candidate%num_nodes
+        do idx=1,size(h%frames)
+          associate(b=>h%frames(idx))
+            if(b%node/=node.or.b%activation_epoch/=h%activation_epoch(node))cycle
+            write(error_unit,'(A,3I20,*(ES27.17,1X))')'GROWING_YOUNG_FRAME ',b%node,b%activation_epoch,b%frame_id, &
+              b%begin_day,b%end_day,b%theta_begin,b%theta_end,b%capacity_begin_cm,b%capacity_end_cm, &
+              b%wet_lower_begin_cm,b%wet_lower_end_cm,b%wet_upper_begin_cm,b%wet_upper_end_cm
+          end associate
+        enddo
+      end associate
+      do q=1,size(config%source_nodes)
+        write(error_unit,'(A,2ES27.17)')'GROWING_YOUNG_SOURCE_RULE ',config%source_nodes(q),config%source_weights(q)
+      enddo
+      do q=1,size(flux_nodes)
+        write(error_unit,'(A,2ES27.17)')'GROWING_YOUNG_FLUX_RULE ',flux_nodes(q),flux_weights(q)
+      enddo
+    end subroutine
     subroutine integrate_past_support(ok)
       logical,intent(out)::ok
       type(macropore_history_reference_result_t)::at_end
@@ -565,7 +633,8 @@ contains
       real(real64),intent(out)::upper
       logical,intent(out)::ok
       integer::sidx,idx,id,q
-      real(real64)::anchor,span,len,v,seed,coef,age0,gamma_id,def0,def1,dlo,dhi,change,moment2,momentb,local_new
+      real(real64)::anchor,span,len,v,seed,coef,age0,gamma_id,def0,def1,dlo,moment2,momentb,local_new,shape_max
+      logical::shape_valid
       upper=0;ok=.false.
       associate(h=>candidate%material_history)
         anchor=h%frames(target)%begin_day
@@ -581,15 +650,12 @@ contains
             def0=config%theta_s(node)-h%frames(idx)%theta_begin
             def1=config%theta_s(node)-h%frames(idx)%theta_end
             if(idx==target)then
-              dlo=min(def0,def1);dhi=max(def0,def1);change=abs(def1-def0)
-              moment2=0;momentb=0;local_new=0
-              do q=1,size(config%source_nodes)
-                if(.not.tick())return
-                v=(config%source_nodes(q)+1)/2
-                moment2=moment2+config%source_weights(q)*v*v
-                momentb=momentb+config%source_weights(q)*v*v*(1-v*v)
-                local_new=local_new+config%source_weights(q)*v*v*(def0+(def1-def0)*(1-v*v))**alpha
-              enddo
+              dlo=min(def0,def1)
+              call source_clock_shape_bounds(def0,def1,moment2,momentb,local_new,shape_max,shape_valid)
+              if(.not.shape_valid)then
+                if(result%status/=2)result%status=3
+                return
+              endif
               if(dlo==0)then
                 if(def0/=0)then
                   result%status=3;return
@@ -597,11 +663,8 @@ contains
                 upper=upper+(alpha+1.5d0)*gamma_id*len*smax/normal**alpha*sqrt(span)*local_new/ &
                   (h%matrix_reference_volume_cm(node)*span)
               else
-                if(1.5d0-alpha*max(0d0,def0-def1)/dlo<=0)then
-                  result%status=3;return
-                endif
                 upper=upper+gamma_id/h%matrix_reference_volume_cm(node)*(len/span)*sqrt(span)*smax/normal**alpha* &
-                  (1.5d0*dhi**alpha*moment2+alpha*change*dlo**(alpha-1)*momentb)
+                  shape_max
               endif
             else
               do q=1,size(config%source_nodes)
