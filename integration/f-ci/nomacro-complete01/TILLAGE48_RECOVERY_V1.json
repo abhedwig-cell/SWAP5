@@ -1,5 +1,5 @@
 {
-  "status": "REAL_O0_O2_SATURATED_COUNTEREXAMPLE_AND_CORRECTION_PASS_NEW_HOST_POLICY_IMPLEMENTED_NOT_YET_TESTED",
+  "status": "REAL_COMPONENT_PASS_FIRST_NEW_HOST_VALIDATOR_REFUSAL_PRESERVED_CORRECTED",
   "branch": "codex/nomacro-tillage-boundary48",
   "actual_parent_merge": "a49169998b7460cfd72d248b5a450129bad7178f",
   "actual_parent_qualified_candidate": "131f9131b0766ed778f5213be1fdeb5aa65736ab",
@@ -85,5 +85,9 @@
   "independent_component_expelled_cm": 0.12052166666666586,
   "component_unchanged_unsaturated_actual_values_exact": true,
   "new_reference_native_codec": "S5TLP048",
-  "previous_reference38_retained": true
+  "previous_reference38_retained": true,
+  "actual_first_new_policy_build_producer": "c2b06b913293d0509ca9b46243e78ff82c40545c",
+  "actual_first_new_policy_O0_O2_builds_PASS": true,
+  "actual_first_new_policy_runtime_refusal": "daily_coupling.validate_bundle still expected fixed physical38 before any trajectory or model day",
+  "new_policy_validator_correction": "Retain exact physical source comparison against the explicitly selected physical reference; previous38 remains selectable and exact"
 }

@@ -156,12 +156,12 @@ def validate_bundle(bundle, reference, project):
         raise ValueError('Detailed-weather RIA root policy differs from build')
     if ria_weather_metadata(project) is not None and (bundle/(RIA_WEATHER_MODULE+'.f90')).read_text(encoding='cp1252')!=ria_weather_source(project):
         raise ValueError('Detailed-weather RIA actual root state source differs')
-    from active_tillage43 import metadata as tillage_metadata,MODULE as TILLAGE_MODULE,source as tillage_source,physical as tillage_physical
+    from active_tillage43 import metadata as tillage_metadata,MODULE as TILLAGE_MODULE,source as tillage_source,reference_for as tillage_reference_for
     expected_tillage=tillage_metadata(project)
     if identity.get('active_tillage43')!=expected_tillage:raise ValueError('Active tillage source/input/policy differs from build')
     if expected_tillage is not None:
         if (bundle/(TILLAGE_MODULE+'.f90')).read_text(encoding='cp1252')!=tillage_source(project):raise ValueError('Foreign actual tillage process owner')
-        if (bundle/'tillage.f90').read_bytes()!=tillage_physical.source((reference/'build/swap-selected/tillage.f90').read_bytes()):raise ValueError('Foreign corrected tillage physical source')
+        if (bundle/'tillage.f90').read_bytes()!=tillage_reference_for(project).source((reference/'build/swap-selected/tillage.f90').read_bytes()):raise ValueError('Foreign corrected tillage physical source')
     from direct_day_kernel import validate as validate_direct
     validate_direct(bundle,identity.get('direct_day_kernel'),project)
     from implicit_conductivity import metadata as implicit_metadata
