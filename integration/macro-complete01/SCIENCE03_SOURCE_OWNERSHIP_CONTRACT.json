@@ -1,0 +1,91 @@
+{
+  "status": "FOCUSED_SAME_POINT_SOURCE_EVALUATION_OWNERSHIP_CONTRACT_NOT_IMPLEMENTED",
+  "source_parent": "a23de90ca8",
+  "source_sha256": {
+    "src/process/macropore/mod_macropore_arrival_source.f90": "841d55bbd6dded655cff338e3ebe3475d27e56eefebf5b71ad3a5b4626bce10c",
+    "src/runtime/mod_macropore_arrival_location.f90": "0c404beba1481f5ca8760c007ea74d779ba359fd2e14476dd2e4abcc56dffb86",
+    "src/runtime/mod_macropore_arrival_preparation.f90": "e8658044d9966d9ea483567db293abcbfd0000bf43914177d07a9b269c8476fa",
+    "src/runtime/mod_macropore_arrival_phase_path.f90": "3aac1884dd1e0c9cc8a928012d6a365562fe5a8bd3f1ac8fda5e7a814bcef376",
+    "src/runtime/mod_macropore_arrival_interval.f90": "5e72480b9d3576bf546716c594b821f1149131bbd7b8c17c161a2c7b9200f609"
+  },
+  "profiles": {
+    "O0": {
+      "point": [
+        "1.00000725035683424E+00",
+        "8.00129966802718195E-01",
+        "1.00000000000000000E+00",
+        "1.50000000000000000E+00"
+      ],
+      "source_result": [
+        "3.8412663249735468E-002",
+        "2.5097615766339997E-005",
+        "8"
+      ],
+      "source_proof": [
+        "1.00000725035683424E+00",
+        "8.00129966802718195E-01",
+        "1.10468106185652403E-15",
+        "1.25791304286527117E+00",
+        "8.33939855571700366E-17"
+      ],
+      "final_fresh_source_work": 2130,
+      "root_work": 18692,
+      "preparation_start": 18709,
+      "direct_refusal_checkpoint_sha256": "e5b5a174338dbf73bb6ae6334226e221ce88bd78dc79353ff2fde0ecc1dca1b1",
+      "seconds": 2.8030377998948097
+    },
+    "O2": {
+      "point": [
+        "1.00000725035683424E+00",
+        "8.00129966802718195E-01",
+        "1.00000000000000000E+00",
+        "1.50000000000000000E+00"
+      ],
+      "source_result": [
+        "3.8412663249735468E-002",
+        "2.5097615766339997E-005",
+        "8"
+      ],
+      "source_proof": [
+        "1.00000725035683424E+00",
+        "8.00129966802718195E-01",
+        "1.10468106185652403E-15",
+        "1.25791304286527117E+00",
+        "8.33939855571700366E-17"
+      ],
+      "final_fresh_source_work": 2130,
+      "root_work": 18692,
+      "preparation_start": 18709,
+      "direct_refusal_checkpoint_sha256": "e5b5a174338dbf73bb6ae6334226e221ce88bd78dc79353ff2fde0ecc1dca1b1",
+      "seconds": 0.1930069997906685
+    }
+  },
+  "physical_proof": "The selected upper one-sided source is a deterministic function of exact accepted macro/history, exact reference configuration, node, endpoint day/wet, Kh, shape and both frozen quadrature arrays, together with the declared prepared-context horizon and error construction. It has no flux/state publication or mutable external forcing. Equal complete arguments under the pinned same-platform numerical environment give the same physical evaluation and uncertainty. The immutable birth-plan query preserves the literal chronological source. A second execution adds no new physical constraint; independent terminal native storage, lower source/rows, raw-reference/closure, phase path and whole inventory must still be evaluated.",
+  "scope": "Only the default-OFF selected two-cell, fixed one-domain/default rational/Ksat/full-wall/zero-matrix-source grown arrival producer. No static/default route change, general contact law, dynamic geometry, accepted-history change, codec, flux reduction, tolerance, budget or temporal phase-gate waiver.",
+  "proposed_minimum": "A stack-local private evaluation receipt minted only by a runtime producer that actually executes the native grown source at the final selected point. Locator final fresh query remains mandatory. The terminal preparer may consume that exact evaluation instead of executing the identical upper source again, only after all usual native geometry/constitutive/source-free gates and exact binding checks. No constructor accepts arbitrary caller-supplied source values. Empty/failed mint invalidates an old receipt; consumption or binding failure invalidates the receipt. No receipt is returned as accepted state or retained across the compound producer; none is serialized or stored globally.",
+  "identity_binding": [
+    "complete accepted macro/history bytes, including physics/source IDs, lineage, revision, node and activation epoch",
+    "original soil parameter_set_id and full original matrix state used by the compound producer",
+    "all reference configuration fields and both source/flux quadrature arrays, exact shapes and binary64 words",
+    "terminal endpoint day and wet height, horizontal conductivity and shape factor, exact binary64 words",
+    "the exact prepared-context horizon and native source route/error construction",
+    "the current monotonically accounted proposal prefix: prior_work must equal the recorded mint-end counter; no counter reset or new budget pool"
+  ],
+  "error_binding": "Retain the complete valid native source result and its existing rate_error/family certificate. Exact inputs and identity validation introduce no new numerical approximation. Propagate the original dt*rate_error into unchanged2e-15per-cell/CP gates; preserve2e-14independent total inventory. Independently reconstruct raw terminal reference and close the actual epoch through the existing fresh services. Different horizons or merely close floating inputs are not interchangeable under this receipt contract.",
+  "work_binding": "Source kernel work is charged once when the receipt is minted, together with actual mint/binding work. Receiver must validate the exact mint-end prefix against the incoming prior_work before spending further work and charge all new native/binding work. Never add the already-paid kernel cost a second time; never omit, reset or refund a failed preflight/query. All root/preparation/raw-reference/closure/phase/remainder/fresh whole rows remain inside20000. Unknown complete source-evaluation counts stay explicitly unavailable, rather than fabricated. This is native trusted composition with the existing explicit prior_work contract, not a security claim against forged arbitrary API accounting.",
+  "required_controls": [
+    "empty or previously failed mint cannot produce preparation",
+    "wrong owner, parameter identity, original matrix tuple, node, lineage/revision/epoch or physical/source identity refuses",
+    "one-ULP day/wet/Kh/shape/config/quadrature change, wrong shapes and wrong context horizon refuse",
+    "wrong/unpaid/reset prior_work and already-consumed receipt refuse without new source query or renewal",
+    "fresh mint under too-small budget invalidates an old receipt; no candidate leaks",
+    "ordinary fresh terminal evaluation and receipt consumption at the same point yield identical source/rows/reference/closure/physical owner; report the genuine work difference",
+    "late genuine refusal, exact full-owner rollback and direct smaller retry, followed by own native restart O0/O2",
+    "same current original retry continuation and selected static/grown/native/FMR/macro-free baselines,20seconds per route"
+  ],
+  "admission": "The mathematical ownership contract is justified for exact arguments and the actual selected point matches bitwise O0/O2. Implementation, negative controls and admission have not been performed. No claim that saved duplicate work will complete the whole window or resolve later histories, time convergence or full application gates.",
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}

@@ -64,12 +64,16 @@ def run(opt,candidate=False):
          "      write(0,*)'REFINE_SOURCE_QUERY ',begin,day,z,used,s%work_used,s%valid,s%status,trim(s%stage), &\n        s%rate,s%reference,s%cut_iterations\n"),
         ('src/runtime/mod_macropore_arrival_location.f90','      res=dmass-dt*(lower_rate+s%rate)',
          "      write(0,*)'REFINE_BOUNDARY_ROW ',begin,day,dmass-dt*(lower_rate+s%rate),used\n"),
+        ('src/runtime/mod_macropore_arrival_location.f90','      lower_rate=conductance*(lower_head-drop)',
+         "      write(0,'(A,5ES27.17)')'REFINE_POINT_SOURCE_PROOF ',day,z,s%rate_error,s%past_crossing_margin,s%mean_error\n"),
         ('src/runtime/mod_macropore_arrival_location.f90',"    report%root_work=used;report%stage='prepare-terminal-left-closed-right'",
          "    write(0,*)'REFINE_ROOT_PREPARATION ',used,lo,hi,rl,rh,it\n"),
         ('src/transaction/mod_transaction_reference.f90','      result%temporal_error = terr',
          "      write(0,*)'REFINE_ACTUAL_TEMPORAL ',t0,attempt_dt,terr,policy%temporal_tolerance\n"),
         ('src/runtime/mod_macropore_arrival_preparation.f90','    report%work_used=report%work_used+source%work_used',
          "    write(0,*)'REFINE_PREPARATION_SOURCE ',report%work_used,source%work_used,source%valid,source%status,trim(source%stage)\n"),
+        ('src/runtime/mod_macropore_arrival_preparation.f90',"    report%stage='left-source';remaining=limit-report%work_used",
+         "    write(0,'(A,4ES27.17)')'REFINE_PREPARATION_POINT ',day,wet(1),saturated%horizontal_conductivity(1),shape(1)\n"),
     )
     replacements={};compiled=[]
     for label,marker,extra in changes:

@@ -252,3 +252,28 @@ contract, complete identity/horizon/error/budget bindings and negative
 controls before implementation. An unkeyed cached result may not replace
 the current fresh final gates. Full temporal and application admission stays
 open.
+
+`SCIENCE03_SOURCE_OWNERSHIP_CONTRACT.json` bounds a separate proposal for the
+locator/preparer ownership of one freshly evaluated upper source. Read-only
+O0/O2 diagnostics prove that the selected final day/wet/Kh/shape point is
+bitwise identical at both calls. The complete native source is deterministic
+in its declared immutable inputs and prepared horizon. Exact argument identity
+can therefore justify sharing one freshly computed evaluation; merely close
+inputs, an unkeyed cache or a different context horizon cannot.
+
+The proposed stack-local receipt must be minted only by an actual native
+source execution. It binds the full original macro/matrix and parameter
+identity, all source configuration/quadrature words, point, horizon and exact
+mint-end prior_work. Failed mint/binding and consumption invalidate it. It is
+not accepted state, persistent history or a global cache. Current native
+prior_work accounting remains the trusted composition contract; no security
+claim against fabricated arbitrary API accounting is made. The final locator
+query remains fresh and paid once; all terminal geometry/constitutive/source-
+free checks, lower source, cell/CP rows, raw reference, closure, phase path,
+remainder and independent whole inventory remain freshly evaluated.
+
+This changes the proposed ownership of an identical calculation, not its
+physical law or uncertainty. Required wrong-key/horizon/budget/lifecycle and
+direct-fresh equivalence controls are listed before implementation. The
+receipt is not yet implemented or admitted, and no complete-window or
+time-convergence success is inferred from its potential work saving.
