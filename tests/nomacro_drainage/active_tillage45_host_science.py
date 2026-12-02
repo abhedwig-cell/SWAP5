@@ -86,14 +86,19 @@ def observe(profile,compiled,inputs,resolve_path=Path):
   assert at+nested_length+8==len(payload) and crc64(payload[136:-8])==struct.unpack('<Q',payload[-8:])[0]
   assert private[:8]==(b'SW5TXI01' if phase==1 else b'SW5TXP01') and private[8:136]==part[8:136]
   assert struct.unpack_from('<8i',private,136)==(1,len(events),index,len(coefficients),model,redist,2,25)
+  assert struct.unpack_from('<d',private,168)[0]==25.0
   pos=176;nt=len(events);nr=len(coefficients);private_fields={}
   for name,kind,count in [('Type_Tillage','i',nt),('iType_Tillage','i',nr),('iTT1','i',nt),('iTT2','i',nt),('Date_tillage','d',nt+1),('Z_tillage','d',nt),('I_tillage','d',nt),('TAB_Rho_tillage','d',nr),('TAB_Rho_cons','d',nr),('TAB_K_R_cons','d',nr)]+([('Rho_tillage','d',2),('Rho_cons','d',2),('K_R_cons','d',2)] if phase==2 else [])+([('TAB_Rho_match','d',nr),('TAB_N_match','d',nr)]+([('Rho_match','d',2),('N_match','d',2),('Slope_match','d',2)] if phase==2 else []) if model==3 else []):
    private_fields[name]=struct.unpack_from('<'+str(count)+kind,private,pos);pos+=(4 if kind=='i' else 8)*count
   assert pos==len(private)
   assert list(private_fields['Type_Tillage'])==[int(v['TYPE_TILLAGE']) for v in events]
   assert list(private_fields['iType_Tillage'])==[int(v['ITYPE_TILLAGE']) for v in coefficients]
+  positions={typ:[i+1 for i,v in enumerate(coefficients) if int(v['ITYPE_TILLAGE'])==typ] for typ in range(1,nt+1)}
+  assert list(private_fields['iTT1'])==[v[0] if v else 0 for v in positions.values()]
+  assert list(private_fields['iTT2'])==[v[-1] if v else 0 for v in positions.values()]
   assert list(private_fields['Date_tillage'][:nt])==[clock+d-1 for d in event_days]
   assert list(private_fields['Z_tillage'])==[25.0]*nt
+  assert list(private_fields['I_tillage'])==[float(v['I_TILLAGE']) for v in events]
   close=lambda a,b:abs(a-b)<=1e-12*max(1,abs(b))
   for name,key in [('TAB_Rho_tillage','RHO_TILLAGE'),('TAB_Rho_cons','RHO_CONS'),('TAB_K_R_cons','K_R')]+([('TAB_Rho_match','RHO_MATCH'),('TAB_N_match','N_MATCH')] if model==3 else []):
    assert all(close(a,float(v[key])) for a,v in zip(private_fields[name],coefficients))
