@@ -25,6 +25,7 @@ module mod_macropore_single_column_runtime
   use mod_macropore_dynamic_shrinkage, only: dynamic_shrinkage_config_t
   use mod_macropore_history_reference,only:macropore_history_reference_config_t
   use mod_macropore_pooled_material_provider,only:pooled_material_step_t,execute_pooled_material_step
+  use mod_macropore_signed_saturated_exchange,only:signed_saturated_config_t
   use mod_ppa_wu05_perch19_reduction_controller, only: macropore_reduction_continuation_t, &
        reduction_after_retry, reduction_after_accept
   implicit none
@@ -776,6 +777,7 @@ contains
     type(macropore_geometry_result_t)::geometry
     type(fmr_macropore_top_input_forcing_t)::forcing
     type(pooled_material_step_t)::step
+    type(signed_saturated_config_t)::saturated
     type(vertical_flux_reconstruction_request_t)::vertical
     real(real64),allocatable::qvertical(:),qlateral(:),shape_factor(:)
     real(real64)::dt,inflow
@@ -811,8 +813,27 @@ contains
     inflow=sum(qvertical+qlateral)/dt
     shape_factor=spread(rates%unsaturated%shape_factor,1,n)
     remaining=owned%work_limit-pre_work
-    call execute_pooled_material_step(solver,workspace,request,accepted,geometry,owned%reference,inflow,shape_factor, &
-      rates%unsaturated%sorp_fac_parallel,owned%flux_nodes,owned%flux_weights,step,remaining)
+    if(allocated(accepted%material_history))then
+      if(all(accepted%material_history%activation_epoch==0))then
+        ! Physical saturated coefficients come from the same immutable rate
+        ! template as the unsaturated law. Unset cdarcy is refused by the
+        ! signed source rather than silently reconstructed or ignored.
+        if(.not.allocated(rates%matrix_sat%ksat_horizontal).or..not.allocated(rates%matrix_sat%cdarcy))return
+        if(size(rates%matrix_sat%cdarcy,1)/=1.or.size(rates%matrix_sat%cdarcy,2)/=n)return
+        if(rates%matrix_sat%flow_reduction/=1d0.or. &
+           rates%matrix_sat%shape_factor/=rates%unsaturated%shape_factor)return
+        saturated%swsep=rates%matrix_sat%swsep
+        saturated%horizontal_conductivity=rates%matrix_sat%ksat_horizontal
+        saturated%wet_wall_conductance=rates%matrix_sat%cdarcy(1,:)
+        call execute_pooled_material_step(solver,workspace,request,accepted,geometry,owned%reference,inflow,shape_factor, &
+          rates%unsaturated%sorp_fac_parallel,owned%flux_nodes,owned%flux_weights,step,remaining,saturated)
+      else
+        call execute_pooled_material_step(solver,workspace,request,accepted,geometry,owned%reference,inflow,shape_factor, &
+          rates%unsaturated%sorp_fac_parallel,owned%flux_nodes,owned%flux_weights,step,remaining)
+      endif
+    else
+      return
+    endif
     result%material_work_used=pre_work+step%work_used
     result%material_rate_calls=step%rate_calls;result%material_jacobian_calls=step%jacobian_calls
     result%material_source_evaluations=step%source_evaluations;result%material_failure_stage=step%failure_stage

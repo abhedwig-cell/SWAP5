@@ -1,0 +1,28 @@
+{
+  "status": "SELECTED_NATIVE_SIGNED_SATURATED_CONTINUATION_AND_FMR_COLD_RESTART_QUALIFIED",
+  "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+  "contract": "SCIENCE03_NATIVE_SATURATED_CONTRACT.json",
+  "scope": "One fixed standard pooled domain with nominal wall P1. Two1cm original-soil cells, actual macro stocks.04/.05cm, saturated matrix, closed top/bottom matrix flux, macro input1cm/day. Old-stock independent SPD pressure initial state; ordinary nonzero dt2^-12 must solve a different endpoint. Youngs and Ernst selected explicitly with separate parameter IDs.",
+  "implementation": "Existing material provider and existing native Richards/FMR owner. Signed analytically integrated wet Darcy and dry Youngs/Ernst, actual candidate contact, explicitly configured Kh/cdarcy, no Phi or fictitious absorption clock. Append epoch0 physical frames; preserve closed references/source IDs. No capacity, source or mass tolerance relaxation.",
+  "linear_algebra": "Actual local source derivative is placed in the tridiagonal base only on the inactive SAT branch; remaining full FD tangent uses the existing low-rank ABI. Algebraically identical full Jacobian, no pressure regularizer/compressibility. The actual deliberately unsplit negative has identical public ABI and refuses both laws because the source-free incompressible closed base is singular.",
+  "independent": "75decimal frozen-binary input pressure coefficients and SPD2x2 solution. Native endpoint heads, signed wall flux, each matrix cell residual, macro balance and total water independently checked. This is a declared discretization/control, not a proof of arbitrary grids or all floating point/library inputs.",
+  "maximum_independent_residual_cm": "5.80670369468105165247655522340290955180977815864092060134222E-20",
+  "component_work": [
+    232,
+    250,
+    232,
+    250
+  ],
+  "controls": "Real late aggregate work refusal with limit work-1; accepted owner unchanged; shared-work smaller retry exactly equals fresh direct retry. Real capacity-excess rejection and retry, unset wet coefficient, undefined P mapping and invalid SAT starting pressure refuse. Wet/dry and zero-pressure signs/limits pass. Exact component decoding and same-state follow-up. Actual unsplit-base negative sources/objects/binaries/output retained.",
+  "actual_cold": "Existing FMR/kernel transaction and same-platform full-owner file adapter: writer commits real native full/two-half steps, exports checkpoint and direct follow-up, exits. A new OS process with a fresh backend/owner reads, continues, writes. Whole final files and all identities/history/CRC are exact to direct and acrossO0/O2 for both laws. Independent endpoint SPD/cell/inventory audit passes.",
+  "active_preservation": "Affected185-source FMR closure freshly reconciled/rebuilt, objects/modules/compiler/source identities checked. All prior active trial/refusal/budget/direct-retry/nomacro stdout is exact to the sealed phase evidence. Full active cold continued files remain exact to prior sealed bytes;19corrupt-file and existing identity/unsupported-store controls pass per optimization. Nonselected legacy/runtime branches remain unchanged.",
+  "budget": "Each physical proposal retains20000actual work, native model calls20s. Compiler preparation is separate, individually20s except the existing bounded60s FMR orchestration unit. No cold-build-under20s claim.",
+  "maximum_native_route_seconds": 1.025425000116229,
+  "maximum_backend_compilation_preparation_seconds": 29.51824579993263,
+  "limitations": "No located hydraulic saturation/release event, mixed active/inactive column, receding pool/drying, inherited old-Phi integration, evolving geometry, MB/multidomain/options, full history temporal metric, complete temporal/source/grid qualification, canonical admission or original/full application claim.",
+  "next": "Qualify physical SAT spatial/steady limits and define/implement first phase events with shared root+source+closure work. Desaturation needs a real reactivation builder and inherited old-Phi max integration before mixed-phase/full applications; never seed an end root, average branch states, nudge theta or silently reset work.",
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}

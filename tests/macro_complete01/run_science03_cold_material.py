@@ -107,7 +107,7 @@ def generated_probe():
     end=text.index('\ncontains\n',start)
     return text[:start]+BRANCH+text[end:]
 
-def build(opt):
+def build(opt,folder_name='worker-science03-cold-material'):
     assert PROBE.read_text()==generated_probe(),'Regenerate the explicitly tracked fixture when the base fixture changes'
     spec=importlib.util.spec_from_file_location('cold_dependencies',REPO/'tests/support/augment_bartholomeus_backend_sources.py')
     dep=importlib.util.module_from_spec(spec);spec.loader.exec_module(dep)
@@ -125,7 +125,7 @@ def build(opt):
         assert sha(COMPILER)==e['compiler_sha256']
         assert sha(e['object'])==e['object_sha256']
         for path,digest in e['modules'].items():assert sha(path)==digest
-    folder=Path(RES[opt]['path'])/'worker-science03-cold-material';folder.mkdir(exist_ok=True)
+    folder=Path(RES[opt]['path'])/folder_name;folder.mkdir(exist_ok=True)
     flags=['-'+opt,'-std=f2008','-ffree-line-length-none','-I'+str(folder),'-J'+str(folder)]
     if opt=='O0':flags+=['-fcheck=all','-ffpe-trap=invalid,zero,overflow','-g']
     records=[]

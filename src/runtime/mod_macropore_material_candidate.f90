@@ -17,7 +17,124 @@ module mod_macropore_material_candidate
     real(real64)::maximum_reference_error=0,macro_stock_change_cm=0,reference_matrix_stock_change_cm=0
   end type
   public::build_macropore_active_continuation_candidate
+  public::build_macropore_inactive_continuation_candidate
 contains
+  subroutine build_macropore_inactive_continuation_candidate(accepted,accepted_theta,candidate_theta,geometry, &
+      candidate_water_cp,z,dz,end_day,config,candidate,view,head_bottom_cm,report,work_limit)
+    type(macropore_continuation_state_t),intent(in)::accepted
+    real(real64),intent(in)::accepted_theta(:),candidate_theta(:),candidate_water_cp(:,:),z(:),dz(:),end_day
+    type(macropore_geometry_result_t),intent(in)::geometry
+    type(macropore_history_reference_config_t),intent(in)::config
+    type(macropore_continuation_state_t),intent(out)::candidate
+    type(macropore_standard_storage_view_t),intent(out)::view
+    real(real64),allocatable,intent(out)::head_bottom_cm(:,:)
+    type(material_candidate_report_t),intent(out)::report
+    integer,intent(in),optional::work_limit
+    type(macropore_continuation_state_t)::local
+    type(macropore_standard_storage_view_t)::old_view,new_view
+    type(macropore_material_frame_t),allocatable::frames(:)
+    real(real64),allocatable::old_heads(:,:),new_heads(:,:)
+    integer,allocatable::last(:)
+    integer::limit,n,nf,node,i,remaining,view_work
+    logical::ok
+    report=material_candidate_report_t();limit=20000
+    if(present(work_limit))limit=work_limit
+    if(limit<1.or.limit>20000)return
+    if(.not.accepted%ready().or..not.geometry%valid)return
+    if(.not.allocated(accepted%material_history))return
+    n=accepted%num_nodes
+    if(accepted%num_domains/=1.or.geometry%num_domains/=1.or.geometry%num_nodes/=n.or.geometry%top_node/=1)return
+    if(size(accepted_theta)/=n.or.size(candidate_theta)/=n.or.size(z)/=n.or.size(dz)/=n)return
+    if(any(shape(candidate_water_cp)/=[1,n]))return
+    if(any(.not.ieee_is_finite(candidate_water_cp)).or.any(.not.ieee_is_finite(z)).or. &
+       any(.not.ieee_is_finite(dz)).or..not.ieee_is_finite(end_day))return
+    if(.not.allocated(config%theta_s).or..not.allocated(config%height_cm))return
+    if(size(config%theta_s)/=n.or.size(config%height_cm)/=n)return
+    if(any(accepted_theta/=config%theta_s).or.any(candidate_theta/=config%theta_s).or. &
+       any(dz/=config%height_cm).or.any(dz<=0))return
+    if(.not.allocated(geometry%volume_domain_cp).or..not.allocated(geometry%dynamic_volume_cp).or. &
+       .not.allocated(geometry%bottom_domain))return
+    if(any(shape(geometry%volume_domain_cp)/=[1,n]).or.size(geometry%dynamic_volume_cp)/=n.or. &
+       size(geometry%bottom_domain)/=1)return
+    if(any(geometry%volume_domain_cp/=accepted%volume_domain_cp).or. &
+       any(geometry%dynamic_volume_cp/=accepted%dynamic_volume_cp).or. &
+       any(geometry%bottom_domain/=accepted%icp_bottom_domain))return
+    associate(h=>accepted%material_history)
+      if(h%schema/=2.or.any(h%activation_epoch/=0))return
+      if(config%physics_identity/=h%physics_identity.or.config%source_rule_identity/=h%source_rule_identity)return
+      if(end_day<=h%accepted_day.or.h%revision==huge(h%revision))return
+      nf=size(h%frames)
+      if(nf+n>20000)return
+      allocate(last(n));last=0
+      do i=1,nf
+        if(.not.tick())return
+        report%frame_scans=report%frame_scans+1;node=h%frames(i)%node
+        if(last(node)==0)then
+          last(node)=i
+        else if(h%frames(i)%end_day>h%frames(last(node))%end_day)then
+          last(node)=i
+        endif
+      enddo
+      do node=1,n
+        if(.not.tick())return
+        if(last(node)==0)return
+        associate(f=>h%frames(last(node)))
+          if(f%end_day/=h%accepted_day.or.f%theta_end/=config%theta_s(node))return
+          if(any(f%capacity_end_cm/=accepted%volume_domain_cp(:,node)))return
+        end associate
+      enddo
+      remaining=limit-report%work_used
+      if(remaining==0)then
+        report%work_used=limit+1;report%status=2;return
+      endif
+      call derive_actual_macropore_contact_view(accepted,1,z,dz,old_view,old_heads,ok,view_work,remaining)
+      report%work_used=report%work_used+view_work
+      if(.not.ok)then
+        if(view_work>remaining)report%status=2
+        return
+      endif
+      local=accepted;local%water_domain_cp=candidate_water_cp
+      remaining=limit-report%work_used
+      if(remaining==0)then
+        report%work_used=limit+1;report%status=2;return
+      endif
+      call derive_actual_macropore_contact_view(local,1,z,dz,new_view,new_heads,ok,view_work,remaining)
+      report%work_used=report%work_used+view_work
+      if(.not.ok)then
+        if(view_work>remaining)report%status=2
+        return
+      endif
+      allocate(frames(nf+n));frames(:nf)=h%frames
+      do node=1,n
+        if(.not.tick())return
+        if(any(h%frames(last(node))%wet_upper_end_cm/=old_view%wet_fraction(:,node)*dz(node)))return
+        if(any(new_view%wet_fraction(:,node)<old_view%wet_fraction(:,node)))return
+        associate(f=>frames(nf+node))
+          f%node=node;f%frame_id=nf+node;f%activation_epoch=0
+          f%begin_day=h%accepted_day;f%end_day=end_day
+          f%theta_begin=config%theta_s(node);f%theta_end=config%theta_s(node)
+          f%capacity_begin_cm=accepted%volume_domain_cp(:,node);f%capacity_end_cm=f%capacity_begin_cm
+          f%wet_lower_begin_cm=[0d0];f%wet_lower_end_cm=[0d0]
+          f%wet_upper_begin_cm=old_view%wet_fraction(:,node)*dz(node)
+          f%wet_upper_end_cm=new_view%wet_fraction(:,node)*dz(node)
+        end associate
+      enddo
+      call move_alloc(frames,local%material_history%frames)
+      local%material_history%accepted_day=end_day;local%material_history%revision=h%revision+1
+      ! No absorption reference/age query in this phase. Closed episodes,
+      ! source identities and physical material records remain bit exact.
+      if(.not.local%ready())return
+      report%macro_stock_change_cm=sum(candidate_water_cp)-sum(accepted%water_domain_cp)
+    end associate
+    candidate=local;view=new_view;call move_alloc(new_heads,head_bottom_cm)
+    report%valid=.true.;report%status=1
+  contains
+    logical function tick() result(ok)
+      report%work_used=report%work_used+1;ok=report%work_used<=limit
+      if(.not.ok)report%status=2
+    end function
+  end subroutine
+
   subroutine build_macropore_active_continuation_candidate(accepted,accepted_theta,candidate_theta,geometry, &
       candidate_water_cp,z,dz,end_day,config,candidate,view,head_bottom_cm,report,work_limit,node_indices)
     type(macropore_continuation_state_t),intent(in)::accepted

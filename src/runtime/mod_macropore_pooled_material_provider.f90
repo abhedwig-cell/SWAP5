@@ -12,6 +12,7 @@ module mod_macropore_pooled_material_provider
   use mod_macropore_history_prefix_cache,only:build_history_prefix_age_cache
   use mod_macropore_material_age_cache,only:material_age_cache_t,material_age_cache_build_t
   use mod_macropore_growing_history_exchange
+  use mod_macropore_signed_saturated_exchange,only:signed_saturated_config_t,evaluate_signed_saturated_exchange
   implicit none
   private
   type,public::pooled_material_workspace_t
@@ -28,6 +29,8 @@ module mod_macropore_pooled_material_provider
   type,extends(fallible_macropore_storage_provider_t),public::pooled_material_provider_t
     private
     logical::configured=.false.
+    logical::inactive_saturated=.false.
+    type(signed_saturated_config_t)::saturated
     type(pooled_material_workspace_t),pointer::work=>null()
     type(macropore_continuation_state_t)::accepted
     type(macropore_geometry_result_t)::geometry
@@ -57,7 +60,7 @@ module mod_macropore_pooled_material_provider
   end type
   public::execute_pooled_material_step
 contains
-  subroutine configure_pooled(self,accepted,geometry,config,request,inflow,shape,parallel,x,w,workspace,ok,work_limit)
+  subroutine configure_pooled(self,accepted,geometry,config,request,inflow,shape,parallel,x,w,workspace,ok,work_limit,saturated)
     class(pooled_material_provider_t),intent(inout)::self
     type(macropore_continuation_state_t),intent(in)::accepted
     type(macropore_geometry_result_t),intent(in)::geometry
@@ -67,12 +70,13 @@ contains
     type(pooled_material_workspace_t),target,intent(out)::workspace
     logical,intent(out)::ok
     integer,intent(in),optional::work_limit
+    type(signed_saturated_config_t),intent(in),optional::saturated
     type(material_node_frame_index_t),allocatable::indices(:)
     type(material_age_cache_build_t)::built
     integer,allocatable::counts(:),position(:)
     integer::n,nf,i,node,remaining
     logical::request_ok
-    self%configured=.false.;self%work=>workspace;ok=.false.
+    self%configured=.false.;self%inactive_saturated=.false.;self%work=>workspace;ok=.false.
     workspace%limit=20000
     workspace%status=3
     if(present(work_limit))workspace%limit=work_limit
@@ -116,6 +120,20 @@ contains
     nullify(self%request%evaluation%macropore)
     self%shape=shape;self%parallel=parallel;self%flux_nodes=x;self%flux_weights=w;self%inflow=inflow
     self%end_day=accepted%material_history%accepted_day+request%step_duration
+    if(any(accepted%material_history%activation_epoch==0))then
+      ! Mixed phase columns need an explicit event/coupling contract. Do not
+      ! replace an inactive prefix by a spurious zero absorption clock.
+      if(any(accepted%material_history%activation_epoch/=0))return
+      if(.not.present(saturated))return
+      if(.not.allocated(saturated%horizontal_conductivity).or..not.allocated(saturated%wet_wall_conductance))return
+      if(size(saturated%horizontal_conductivity)/=n.or.size(saturated%wet_wall_conductance)/=n)return
+      if(.not.allocated(config%nominal_wall_fraction).or..not.allocated(config%theta_s))return
+      if(size(config%nominal_wall_fraction,1)/=1.or.size(config%nominal_wall_fraction,2)/=n.or.size(config%theta_s)/=n)return
+      if(any(config%nominal_wall_fraction/=1d0))return
+      if(any(request%base_state%pressure_head<0).or.any(request%base_state%water_content/=config%theta_s))return
+      self%saturated=saturated;self%inactive_saturated=.true.
+      self%configured=.true.;workspace%status=1;workspace%failure_stage='none';ok=.true.;return
+    endif
     nf=size(accepted%material_history%frames)
     allocate(indices(n),counts(n),position(n),workspace%prefix(n));counts=0;position=0
     do i=1,nf
@@ -254,14 +272,34 @@ contains
     if(remaining==0)then
       self%work%work_used=self%work%limit+1;call fail(self,2);return
     endif
-    call build_macropore_active_continuation_candidate(self%accepted,self%request%base_state%water_content,theta, &
+    if(self%inactive_saturated)then
+      if(any(h<0).or.any(theta/=self%config%theta_s))then
+        call fail(self,3,'saturated-phase-boundary');return
+      endif
+      call build_macropore_inactive_continuation_candidate(self%accepted,self%request%base_state%water_content,theta, &
+        self%geometry,water,self%request%parameters%z,self%request%parameters%dz,self%end_day,self%config,candidate, &
+        view,heads,built,remaining)
+    else
+      call build_macropore_active_continuation_candidate(self%accepted,self%request%base_state%water_content,theta, &
       self%geometry,water,self%request%parameters%z,self%request%parameters%dz,self%end_day,self%config,candidate, &
       view,heads,built,remaining,indices)
+    endif
     self%work%work_used=self%work%work_used+built%work_used
     if(.not.built%valid)then
       call fail(self,built%status,'active-candidate-builder');return
     endif
     do i=1,n
+      if(self%inactive_saturated)then
+        if(.not.charge(self,1))return
+        call evaluate_signed_saturated_exchange(h(i),heads(1,i),self%config%height_cm(i), &
+          view%wet_fraction(1,i)*self%config%height_cm(i),self%config%diameter_cm(i),self%shape(i), &
+          self%saturated%horizontal_conductivity(i),self%saturated%wet_wall_conductance(i),self%saturated%swsep, &
+          flux(i),boundary_ok)
+        if(.not.boundary_ok)then
+          call fail(self,3,'signed-saturated-source');return
+        endif
+        cycle
+      endif
       remaining=self%work%limit-self%work%work_used
       if(remaining==0)then
         self%work%work_used=self%work%limit+1;call fail(self,2);return
@@ -353,12 +391,20 @@ contains
     allocate(left(n,n),right(n,n),diagonal_restore(n));left=-jac;right=0;diagonal_restore=0
     do j=1,n
       right(j,j)=1
+      if(self%inactive_saturated)then
+        ! Put the actual local pressure sensitivity in the tridiagonal base.
+        ! An incompressible closed column has a singular source-free base;
+        ! relegating all of J to Woodbury would try to invert that singular
+        ! base despite a unique coupled pressure root. This is the identical
+        ! full tangent: diag(dqdh)-left*transpose(right), with no regularizer.
+        dexchange_dhead(j)=jac(j,j);left(j,j)=0
+      endif
     enddo
     active=.true.;available=.true.
   end subroutine
 
   subroutine execute_pooled_material_step(solver,solver_workspace,request,accepted,geometry,config,inflow,shape,parallel,x,w, &
-      result,work_limit)
+      result,work_limit,saturated)
     class(soil_water_solver_t),intent(inout)::solver
     class(soil_water_solver_workspace_base_t),intent(inout)::solver_workspace
     type(soil_water_solve_request_t),intent(in)::request
@@ -368,6 +414,7 @@ contains
     real(real64),intent(in)::inflow,shape(:),parallel(:),x(:),w(:)
     type(pooled_material_step_t),intent(out)::result
     integer,intent(in),optional::work_limit
+    type(signed_saturated_config_t),intent(in),optional::saturated
     type(pooled_material_provider_t),target::provider
     type(pooled_material_workspace_t),target::workspace
     type(soil_water_solve_request_t)::trial
@@ -375,7 +422,7 @@ contains
     real(real64)::dt,dm,dw,external
     logical::ok,active
     result=pooled_material_step_t()
-    call provider%configure(accepted,geometry,config,request,inflow,shape,parallel,x,w,workspace,ok,work_limit)
+    call provider%configure(accepted,geometry,config,request,inflow,shape,parallel,x,w,workspace,ok,work_limit,saturated)
     if(ok)then
       trial=request;trial%physical%macropore_active=.true.;trial%evaluation%macropore=>provider
       call solver%solve(trial,solver_workspace,result%matrix)
