@@ -1,10 +1,11 @@
 # Uniform two-horizon tillage45 development contract
 
-Status: implementation persisted from source-qualified candidate44
+Status: four actual host cohorts and targeted native/public controls independently pass; current registered source and canonical45 admission remain pending. Implementation began from source-qualified candidate44
 a10ab6c8612dafeea2d7c31a669cb8bcdbae09b2 and reconciled with its actual merge
 c56816e33e831470cf1ece797b49ca45b60bd067. Actual44 canonical public and ordinary
-publication pass; canonical-push CI and the final admission receipt remain pending.
-No45 qualification or canonical admission is claimed. Its physical reference remains the explicit
+publication pass; all four canonical-push workflows and the final44 receipt pass.
+That genuine receipt is retained in720342bb6a8f57f7a42d7fd9d820785dc44a6bc7.
+No45 canonical admission is claimed. Its physical reference remains the explicit
 tillage-density-hydraulic-reference38-v1.
 
 The original Read_Tillage and Change_Tillage_Info support contiguous coefficient
@@ -39,3 +40,28 @@ host cohorts, type/slice/counter controls, public transitions/refusals, unchange
 one-horizon source bridges, current public/ordinary publication and genuine
 actual-parent canonical admission. Global closure remains PARTIAL with unknown
 denominator, science NOT_QUALIFIED and named fixed RC3 unchanged.
+
+Current qualification retains28 Windows/Ubuntu O0/O2 host contexts,980 primary
+days,116 exact own cold windows and980 independently parsed daily native states.
+Sixteen targeted native contexts retain156 compiled refusals, including wrong
+second-horizon working inputs, swapped horizon order, shifted selected table
+boundaries and coherent stale event/type state. Sixteen public contexts retain64
+transaction endpoints and48 whole-origin refusals before any model process.
+Every public trial/replay/accept/recovery native endpoint and original result.end
+matches its genuine warm trajectory. Fourteen one-horizon44 program emissions,
+flags and original SDK dependencies stay byte-equal without full-period replay.
+
+The first actual Windows O0 binary source is766a78003108234ca8e13bddb8c0ef6d99d74ab3;
+the other Windows hosts retain7e757f0bb73c88f93f954753bd1deb5a1329e249.
+Actual Ubuntu hosts retainf1873fab1d958d805d71b8770be220acd173563f and targeted
+controls retaindc1ffd94a12b26a2bb547d20fb345b8d95418d8b. Their source capsules,
+BUILD files, native streams and path fields remain literal. An added observer
+check found that the original decimal reader stores0.750 one binary64 ULP from
+Python's parse; the corrected comparison permits that single ULP while retaining
+the original bytes. Physical equations and all water/nonlinear limits are unchanged.
+
+Eight original custody archives are retained on the data lineage through
+67cd76c381a15e95a3f04ad2d2d023c85059bbbd. Official qualification APIs are exact;
+job logs use the official connector's explicitly decoded Unicode/UTF8 transport,
+with no claim to direct HTTP log response bytes. Original model artifact bytes
+retain their official sizes/SHA256, whole CRC and per-member hashes.

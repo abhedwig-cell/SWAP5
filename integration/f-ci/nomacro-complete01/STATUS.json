@@ -39644,7 +39644,7 @@
     "Ubuntu_state": "in_progress_as_of_last_official_snapshot"
   },
   "tillage_multitype44": {
-    "status": "HOST_NATIVE_PUBLIC_QUALIFIED_CURRENT_PUBLIC_AND_CANONICAL_ADMISSION_PENDING",
+    "status": "CANONICALLY_ADMITTED_BOUNDED_SYNTHETIC_MULTITYPE_HOST",
     "actual_parent": "acc76e66f62f85d0dce97d4d58d8734420762c78",
     "actual_parent_admission": "ab7d1b3f7db4c69699b4812260f31d2254058d06",
     "actual_raw_data": "558155a3c374178297fee529c288782eedf70223",
@@ -39660,14 +39660,25 @@
     "authentic_historical_field_case": false,
     "original_source_BUILD_or_native_rebound": false,
     "physical_equations_or_nraidt_substitution_changed": false,
-    "canonical_admission": false,
+    "canonical_admission": true,
     "full_historical_family_closed": "UNKNOWN",
     "remaining": [
       "Mixed/partial tillage depths and changing affected horizon",
-      "Tillage compositions with solute, hysteresis, frost/snow and unqualified bottom/drainage options",
-      "Authentic historical field datasets and externally supplied scientific matching/calibration coefficients"
+      "Other historically valid weather/boundary/heat combinations",
+      "Authentic field calibration or externally supplied scientific matching coefficients"
     ],
-    "next": "Complete current registered public/ordinary publication, real same-body refusals and actual canonical admission, then next independent process batch"
+    "next": "Complete current registered public/ordinary publication, real same-body refusals and actual canonical admission, then next independent process batch",
+    "actual_merge": "c56816e33e831470cf1ece797b49ca45b60bd067",
+    "actual_PR": 1837,
+    "actual_admission_data": "720342bb6a8f57f7a42d7fd9d820785dc44a6bc7",
+    "originally_forbidden_not_migration_gaps": [
+      "SWSOLU>0",
+      "SWHYST>0",
+      "SWCROPSNM1",
+      "SWMACRO1",
+      "FLKSATEXM",
+      "SWDISCRVERT1"
+    ]
   },
   "tillage43_actual_admission": {
     "status": "CANONICALLY_ADMITTED_BOUNDED_SYNTHETIC_ACTIVE_HOST",
@@ -39680,5 +39691,40 @@
     "exact_cold_windows": 136,
     "scientific_equivalence": "NOT_QUALIFIED",
     "authentic_historical_field_case": false
+  },
+  "tillage_uniform_horizons45": {
+    "status": "HOST_NATIVE_PUBLIC_QUALIFIED_CURRENT_PUBLIC_AND_CANONICAL_ADMISSION_PENDING",
+    "actual_parent": "c56816e33e831470cf1ece797b49ca45b60bd067",
+    "actual_parent_admission": "720342bb6a8f57f7a42d7fd9d820785dc44a6bc7",
+    "actual_raw_data": "67cd76c381a15e95a3f04ad2d2d023c85059bbbd",
+    "scope": "Uniform complete first-two-horizon tillage at25cm with two contiguous coefficient rows per type; all n-model1/2/3 and redistribution1/2, plus future first event",
+    "actual_host_contexts": 28,
+    "actual_primary_days": 980,
+    "exact_cold_windows": 116,
+    "daily_native_samples": 980,
+    "compiled_native_refusals": 156,
+    "public_interface_endpoints": 64,
+    "early_public_refusals": 48,
+    "unchanged_one_horizon_programs": 14,
+    "synthetic_inputs_explicitly_user_authorized": true,
+    "authentic_historical_field_case": false,
+    "original_source_BUILD_or_native_rebound": false,
+    "physical_equations_or_nraidt_substitution_changed": false,
+    "canonical_admission": false,
+    "full_historical_family_closed": "UNKNOWN",
+    "remaining": [
+      "Uniform tillage across more than two horizons",
+      "Separate original-validity decision for mixed depths",
+      "Other historically valid weather/boundary/heat compositions"
+    ],
+    "originally_forbidden_not_migration_gaps": [
+      "SWSOLU>0",
+      "SWHYST>0",
+      "SWCROPSNM1",
+      "SWMACRO1",
+      "FLKSATEXM",
+      "SWDISCRVERT1"
+    ],
+    "next": "Complete current registered public/ordinary publication, real same-body refusals and actual canonical admission, then next independent process batch"
   }
 }
