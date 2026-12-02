@@ -56,14 +56,21 @@ def describe(directory,selectors=None,original_output=True):
     if model not in (1,2,3) or redist not in (1,2):raise ValueError('Unqualified tillage model/redistribution')
     events=table(text,'DATE_TILLAGE');dates=[date.fromisoformat(v['DATE_TILLAGE'].strip("'\"")) for v in events]
     types=table(text,'ITYPE_TILLAGE')
-    grid=table(text,'ISUBLAY');first_bottom=0.0
+    grid=table(text,'ISUBLAY');depth=0.0;horizon_bottoms={}
     for row in grid:
-        if int(row['ISOILLAY'])!=1:break
-        first_bottom+=float(row['HSUBLAY'])
-    type_ids=[int(v['ITYPE_TILLAGE']) for v in types]
+        depth+=float(row['HSUBLAY'])
+        horizon_bottoms[int(row['ISOILLAY'])]=depth
+    event_depths={float(v['Z_TILLAGE']) for v in events}
+    affected=[n for n in (1,2) if n in horizon_bottoms and event_depths=={horizon_bottoms[n]}]
+    if len(affected)!=1:
+        raise ValueError('Active tillage requires uniform depth on the complete first one or two soil horizons')
+    affected=affected[0]
+    row_types=[int(v['ITYPE_TILLAGE']) for v in types]
+    type_ids=sorted(set(row_types))
     used={int(v['TYPE_TILLAGE']) for v in events}
-    if type_ids!=list(range(1,len(types)+1)) or used!=set(type_ids) or any(float(v['Z_TILLAGE'])!=first_bottom for v in events):
-        raise ValueError('Active tillage requires one row per used type on the complete first soil horizon')
+    expected=[typ for typ in range(1,len(type_ids)+1) for _ in range(affected)]
+    if row_types!=expected or used!=set(type_ids):
+        raise ValueError('Active tillage requires contiguous used types with one coefficient row per affected horizon')
     start=date.fromisoformat(one(text,'TSTART',r'\d{4}-\d{2}-\d{2}'))
     if dates[0]<start or any(a>=b for a,b in zip(dates,dates[1:])):
         raise ValueError('Tillage requires ordered distinct events without unprovided pre-start process history')
