@@ -13,6 +13,15 @@ def capsule(proof,stem,source,host):
  raw=b''.join(chunks);assert SHA(raw)==record['sha256'] and len(raw)==record['bytes']
  with zipfile.ZipFile(io.BytesIO(raw)) as z:
   name='source/actual-'+('producer' if host else 'control')+'-source.zip';payload=z.read(name);assert SHA(payload)==record['members'][name]['sha256'] and z.read('actual-source.txt').decode().strip()==source
+  if source=='59667ca3a768df4c744fe0437d5d28baab913ebe':
+   prepared=json.loads(z.read('current-provider/PREPARED.json'));context=json.loads(z.read('TOOLCHAIN_CONTEXT.json'));result=json.loads(z.read('RESULT.json'))
+   assert prepared==result['actual_current_provider_preparation'] and result['fresh_source_only_provider_preparations']==1 and prepared['original_model_executions']==prepared['active_macro_executions']==0 and context['actual_current_toolchain']==prepared['toolchain'] and context['original_provider_manifest_rewritten'] is False
+   for name,digest in prepared['provider_files'].items():assert SHA(z.read('current-provider/'+name))==digest
+   for item in result['current_reader_builds']:
+    identity=json.loads(z.read('current-readers/'+item['case']+'/bundle/BUILD.json'))['identity'];assert identity['compiler_sha256']==prepared['toolchain']['gfortran']['sha256'] and identity['restart_publisher']['gcc_sha256']==prepared['toolchain']['gcc']['sha256']
+    for field,folder in [('donor_objects','swap-obj'),('donor_modules','swap-obj'),('ttutil_modules','ttutil-obj')]:
+     for name,digest in identity[field].items():assert prepared['provider_files']['build/'+folder+'/'+name]==digest
+    assert prepared['provider_files']['build/ttutil-obj/libttutil.a']==identity['ttutil_library']
  paths=['app','src','tools','tests/nomacro_drainage','tests/nomacro_scheduled_subsurface','.github/workflows/nomacro-active-tillage47-'+('portable' if host else 'controls')+'.yml']
  if source=='59667ca3a768df4c744fe0437d5d28baab913ebe':paths.append('.github/workflows/nomacro-active-tillage47-controls-current-provider.yml')
  actual=subprocess.check_output(['git','-c','core.autocrlf=false','archive','--format=zip',source,*paths],cwd=R)
