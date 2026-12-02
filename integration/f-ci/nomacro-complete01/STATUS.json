@@ -39559,7 +39559,7 @@
     "accepted_admission_data": "b435876cd8d52d50ff7d38c6c33924912a81583c"
   },
   "active_tillage43": {
-    "status": "CONTRACT_AND_SYNTHETIC_COMPONENTS_PERSISTED_HOST_NOT_IMPLEMENTED",
+    "status": "IMPLEMENTED_NOT_BUILT_OR_HOST_QUALIFIED",
     "baseline": "917126076a371ab8f4a0cf1ad89fa5c910dd0656",
     "synthetic_input_explicitly_authorized": true,
     "raw_component_data": "846a5473e896181e38ec8da245894c6fc236771d",
@@ -39569,6 +39569,9 @@
     "full_host_qualified": false,
     "Ubuntu_component_qualified": false,
     "contract": "docs/science/NOMACRO_ACTIVE_TILLAGE43_CONTRACT_20261202.md",
-    "next": "Implement explicit admission, staged coupled native envelope including original nraidt memory, pre-Meteo apply, actual event/output/native/transaction gates"
+    "next": "Actual source-only emitter, compile/link, first bounded runtime and exact event/reconsolidation cold windows",
+    "host_implementation": "Explicit project/CLI policy; corrected physical module; staged coupled native envelope including nraidt; pre-Meteo apply; receipt and prepare/accept validation",
+    "frontend_preflights": 8,
+    "missing_explicit_policy_refused": true
   }
 }
