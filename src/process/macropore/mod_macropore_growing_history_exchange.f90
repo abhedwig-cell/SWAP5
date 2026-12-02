@@ -9,7 +9,7 @@ module mod_macropore_growing_history_exchange
   private
   type,public::macropore_growing_exchange_result_t
     logical::valid=.false.
-    integer::status=0,work_used=0,birth_queries=0,cut_iterations=0
+    integer::status=0,work_used=0,birth_queries=0,cut_iterations=0,cut_refusal=0,cut_fallbacks=0
     real(real64)::reference=0,rate_cm_per_day=0,darcy_rate_cm_per_day=0,young_excess_cm_per_day=0
     real(real64)::clock_derivative_upper=0,old_darcy_margin=0,cut_derivative_margin=0,cut_root_age=0
     real(real64)::rate_cache_error_cm_per_day=0
@@ -195,15 +195,31 @@ contains
           cut=0
           do iteration=1,64
             result%cut_iterations=iteration
+            if(hi-lo<=8*spacing((lo+hi)/2))then
+              cut=(lo+hi)/2;exit
+            endif
             mid=(lo+hi)/2;fm=G(mid)
             if(.not.alive)return
             if(abs(fm)<=2d-20)then
               cut=mid;exit
             endif
             square=fm*fm-fl*fh
-            if(square<=0)return
+            if(square<=0)then
+              result%cut_refusal=1;return
+            endif
             trial=mid+(mid-lo)*fm/sqrt(square)
-            if(trial<=lo.or.trial>=hi)return
+            if(trial<=lo.or.trial>=hi)then
+              ! A rounded Ridder point can coincide with a bracket endpoint
+              ! even for a regular root. Keep the existing bracket tolerance
+              ! and iteration/work caps; use the already evaluated midpoint.
+              result%cut_fallbacks=result%cut_fallbacks+1
+              if(fm>0)then
+                lo=mid;fl=fm
+              else
+                hi=mid;fh=fm
+              endif
+              cycle
+            endif
             ft=G(trial)
             if(.not.alive)return
             if(abs(ft)<=2d-20)then
@@ -285,6 +301,7 @@ contains
       endif
       gap=d+Tcurrent-Tbirth
       if(gap<=0)then
+        result%cut_refusal=3
         alive=.false.;return
       endif
       value=A*gap**alpha-2*root_age*Dcoef*(base+speed*root_age*root_age)
