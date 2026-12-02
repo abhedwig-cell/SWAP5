@@ -67,7 +67,7 @@ def parent_admission(current):
   for store in (admitted,source,ci):
    for name in store.names:store.get(name)
  assert logs==33 and direct==1 and parent_science and (connector_logs,http_logs)==(31,2)
- return dict(status='GENUINE_MULTITYPE_TILLAGE46_CANONICAL_PUBLIC_PUBLICATION_33_EXPLICIT_DECODED_LOGS_AND_FOUR_SAME_BODY_CONTROLS_PASS',actual_parent=PARENT,actual_immutable_admission=ADMISSION,actual_receipt_sha256=SHA(raw),actual_terminal_successful_jobs=logs,direct_candidate_PR_jobs=direct,CI_logs_explicit_mixed_transport=True,actual_connector_decoded_logs=connector_logs,actual_original_HTTP_logs=http_logs,inherited_parent_science=parent_science,inherited_default_contexts=1988,corrected_reference_contexts=12,previous_aquifer_numerical_contexts=8,old_frozen_owner_executed_on_current_HEAD=False,old_HEAD_or_source_projected=False,compiler_executions=0,model_executions=0)
+ return dict(status='GENUINE_UNIFORM_HORIZON_TILLAGE46_CANONICAL_PUBLIC_PUBLICATION_33_EXPLICIT_MIXED_LOGS_AND_FOUR_SAME_BODY_CONTROLS_PASS',actual_parent=PARENT,actual_immutable_admission=ADMISSION,actual_receipt_sha256=SHA(raw),actual_terminal_successful_jobs=logs,direct_candidate_PR_jobs=direct,CI_logs_explicit_mixed_transport=True,actual_connector_decoded_logs=connector_logs,actual_original_HTTP_logs=http_logs,inherited_parent_science=parent_science,inherited_default_contexts=1988,corrected_reference_contexts=12,previous_aquifer_numerical_contexts=8,old_frozen_owner_executed_on_current_HEAD=False,old_HEAD_or_source_projected=False,compiler_executions=0,model_executions=0)
 
 if __name__=='__main__':
  q=parent_admission(GitArchiveSource(R,git('rev-parse','HEAD').decode().strip()));print(q['status'],q['actual_terminal_successful_jobs'])
