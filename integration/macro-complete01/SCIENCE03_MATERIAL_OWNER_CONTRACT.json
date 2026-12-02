@@ -1,0 +1,647 @@
+{
+  "status": "NATIVE_MATERIAL_OWNER_CONTRACT_AND_SELECTED_AGE_MOMENT_NONCLOSURE_ESTABLISHED",
+  "source_checkpoint": "40d31d576a24e2cd72ef980882b539a426e08aad",
+  "runner_sha256": "bd5c20b1f4d5b831e5cb5e2c55f43f6fcb370eed77dc8ff2e5ec3fd644908d10",
+  "source_sha256": {
+    "src/runtime/mod_macropore_continuation_state.f90": "2a8d2597041ebaab40f87d448eed7218784c97d931467cdade5ce65106728f8e",
+    "src/runtime/mod_macropore_standard_rate_adapter.f90": "a97903e4e85c9db4200fa36e6ed9eb2695443415bad6023d7fc8893aca7a4c75",
+    "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": "e7458a536aa107c4e37cb70eaa450d567247f3560307ef4e26d1b791ab1f8a92",
+    "src/runtime/mod_macropore_single_column_runtime.f90": "dc19535a4be1a29f4ba821786434a1ae12080a438376d1411225a624897fd78c",
+    "src/runtime/mod_fmr_serialized_reference_backend.f90": "15115ea5c6e8b1fdcabe83d12b8fe2541cb27bb6fcc9d6542cb5c0bcbae4b55f",
+    "src/runtime/mod_fmr_committed_restart.f90": "8427926fc6725a78bca17676974d1f41bdac0c709e848b3b579a7dff3b670522",
+    "src/runtime/mod_fmr_restart_state_contract.f90": "e91b91198dcb21d98fd7acd1bf899e3223e5f2ca593f4762415a06a8051f28ad"
+  },
+  "results": {
+    "O0": {
+      "histories": {
+        "A": {
+          "weights": [
+            3,
+            7,
+            1,
+            5
+          ],
+          "total_length": 1,
+          "mean_age": "7.5",
+          "initial_S0": ".01",
+          "accumulated_reference": "0.00484022090842098894703229998311194882",
+          "future_reference": "0.000444443884949555325339839531201127644",
+          "native_accumulated_reference": "0.004840220908420989364",
+          "native_future_reference": "0.0004444438849495553499",
+          "native_work": 24,
+          "rows": [
+            {
+              "age": 1,
+              "length": 0.1875,
+              "interval": [
+                19.0,
+                20.0
+              ],
+              "value": "0.000363016568131574197",
+              "exact": "0.00036301656813157417102742249873339618",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 1,
+              "length": 0.1875,
+              "interval": [
+                20.0,
+                21.0
+              ],
+              "value": "0.000150366385886234726",
+              "exact": "0.00015036638588623470625133709790672159",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 4,
+              "length": 0.4375,
+              "interval": [
+                16.0,
+                20.0
+              ],
+              "value": "0.00169407731794734618",
+              "exact": "0.0016940773179473461314613049940891821",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 4,
+              "length": 0.4375,
+              "interval": [
+                20.0,
+                21.0
+              ],
+              "value": "0.000199958703088049097",
+              "exact": "0.00019995870308804909110170881104170407",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 9,
+              "length": 0.0625,
+              "interval": [
+                11.0,
+                20.0
+              ],
+              "value": "0.000363016568131574197",
+              "exact": "0.00036301656813157417102742249873339614",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 9,
+              "length": 0.0625,
+              "interval": [
+                20.0,
+                21.0
+              ],
+              "value": "0.0000196364930929156433",
+              "exact": "0.000019636493092915638612431734749678352",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 16,
+              "length": 0.3125,
+              "interval": [
+                4.0,
+                20.0
+              ],
+              "value": "0.00242011045421049479",
+              "exact": "0.0024201104542104944735161499915559744",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 16,
+              "length": 0.3125,
+              "interval": [
+                20.0,
+                21.0
+              ],
+              "value": "0.0000744823028823558836",
+              "exact": "0.000074482302882355889374361887503023632",
+              "native_work": 3,
+              "oracle_work": 96
+            }
+          ]
+        },
+        "B": {
+          "weights": [
+            5,
+            1,
+            7,
+            3
+          ],
+          "total_length": 1,
+          "mean_age": "7.5",
+          "initial_S0": ".01",
+          "accumulated_reference": "0.00484022090842098894703229998311194882",
+          "future_reference": "0.000461321005536125955916492840504818260",
+          "native_accumulated_reference": "0.004840220908420989342",
+          "native_future_reference": "0.0004613210055361260618",
+          "native_work": 24,
+          "rows": [
+            {
+              "age": 1,
+              "length": 0.3125,
+              "interval": [
+                19.0,
+                20.0
+              ],
+              "value": "0.000605027613552623698",
+              "exact": "0.00060502761355262361837903749788899359",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 1,
+              "length": 0.3125,
+              "interval": [
+                20.0,
+                21.0
+              ],
+              "value": "0.000250610643143724598",
+              "exact": "0.00025061064314372451041889516317786931",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 4,
+              "length": 0.0625,
+              "interval": [
+                16.0,
+                20.0
+              ],
+              "value": "0.000242011045421049474",
+              "exact": "0.00024201104542104944735161499915559743",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 4,
+              "length": 0.0625,
+              "interval": [
+                20.0,
+                21.0
+              ],
+              "value": "0.0000285655290125784449",
+              "exact": "0.000028565529012578441585958401577386295",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 9,
+              "length": 0.4375,
+              "interval": [
+                11.0,
+                20.0
+              ],
+              "value": "0.00254111597692101938",
+              "exact": "0.0025411159769210191971919574911337731",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 9,
+              "length": 0.4375,
+              "interval": [
+                20.0,
+                21.0
+              ],
+              "value": "0.000137455451650409486",
+              "exact": "0.00013745545165040947028702214324774847",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 16,
+              "length": 0.1875,
+              "interval": [
+                4.0,
+                20.0
+              ],
+              "value": "0.00145206627252629679",
+              "exact": "0.0014520662725262966841096899949335847",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 16,
+              "length": 0.1875,
+              "interval": [
+                20.0,
+                21.0
+              ],
+              "value": "0.0000446893817294135329",
+              "exact": "0.000044689381729413533624617132501814185",
+              "native_work": 3,
+              "oracle_work": 96
+            }
+          ]
+        }
+      },
+      "current_reference_difference": "0E-38",
+      "future_reference_difference": "0.000016877120586570630576653309303690616",
+      "seconds": 1.3755299001932144,
+      "source_executables": {
+        "native": {
+          "recipe": {
+            "argv": [
+              "C:\\msys64\\ucrt64\\bin\\gfortran.exe",
+              "-O0",
+              "-ffree-line-length-none",
+              "-IC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-material-reference",
+              "-JC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-material-reference",
+              "-fcheck=all",
+              "-ffpe-trap=invalid,zero,overflow",
+              "-g",
+              "C:\\Users\\Veldh012\\swap5-macro-complete01\\src\\process\\macropore\\mod_macropore_material_reference.f90",
+              "C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\science03_material_reference_probe.f90",
+              "-o",
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-material-reference\\native.exe"
+            ],
+            "returncode": 0,
+            "seconds": 0.4031901000998914,
+            "stdout": "",
+            "stderr": ""
+          },
+          "executable": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-material-reference\\native.exe",
+          "source_sha256": {
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\src\\process\\macropore\\mod_macropore_material_reference.f90": "ffc057ebd92b5fca6ddc18294568061b77de67ad0a9f8ba04e5095b07824276f",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\science03_material_reference_probe.f90": "128607835525a3f231031df804b9367da156359a9e5c57abc5536f1022359188"
+          },
+          "executable_sha256": "2887ef8a38594b72f1ddd51bbf0ab24d01a746e2dd08604f17c84330095124ac"
+        },
+        "oracle": {
+          "recipe": {
+            "argv": [
+              "C:\\msys64\\ucrt64\\bin\\gfortran.exe",
+              "-O0",
+              "-ffree-line-length-none",
+              "-IC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-material-reference",
+              "-JC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-material-reference",
+              "-fcheck=all",
+              "-ffpe-trap=invalid,zero,overflow",
+              "-g",
+              "C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\science03_reference_gauss.f90",
+              "C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\science03_material_reference_oracle.f90",
+              "-o",
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-material-reference\\oracle.exe"
+            ],
+            "returncode": 0,
+            "seconds": 0.40551359998062253,
+            "stdout": "",
+            "stderr": ""
+          },
+          "executable": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-material-reference\\oracle.exe",
+          "source_sha256": {
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\science03_reference_gauss.f90": "34557ca5ea9a1409708996612019e2dc7e3c00820eb2f578ba884f067c55a803",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\science03_material_reference_oracle.f90": "057275103acf31ccdd85a40025bbb90f6ce355615101fe0872e3187d6bb5f478"
+          },
+          "executable_sha256": "d9e4502baed8d803b093a56d62e42ad3968474cbdea63c4931d5a680c50c5476"
+        }
+      }
+    },
+    "O2": {
+      "histories": {
+        "A": {
+          "weights": [
+            3,
+            7,
+            1,
+            5
+          ],
+          "total_length": 1,
+          "mean_age": "7.5",
+          "initial_S0": ".01",
+          "accumulated_reference": "0.00484022090842098894703229998311194882",
+          "future_reference": "0.000444443884949555325339839531201127644",
+          "native_accumulated_reference": "0.004840220908420989364",
+          "native_future_reference": "0.0004444438849495553499",
+          "native_work": 24,
+          "rows": [
+            {
+              "age": 1,
+              "length": 0.1875,
+              "interval": [
+                19.0,
+                20.0
+              ],
+              "value": "0.000363016568131574197",
+              "exact": "0.00036301656813157417102742249873339618",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 1,
+              "length": 0.1875,
+              "interval": [
+                20.0,
+                21.0
+              ],
+              "value": "0.000150366385886234726",
+              "exact": "0.00015036638588623470625133709790672159",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 4,
+              "length": 0.4375,
+              "interval": [
+                16.0,
+                20.0
+              ],
+              "value": "0.00169407731794734618",
+              "exact": "0.0016940773179473461314613049940891821",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 4,
+              "length": 0.4375,
+              "interval": [
+                20.0,
+                21.0
+              ],
+              "value": "0.000199958703088049097",
+              "exact": "0.00019995870308804909110170881104170407",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 9,
+              "length": 0.0625,
+              "interval": [
+                11.0,
+                20.0
+              ],
+              "value": "0.000363016568131574197",
+              "exact": "0.00036301656813157417102742249873339614",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 9,
+              "length": 0.0625,
+              "interval": [
+                20.0,
+                21.0
+              ],
+              "value": "0.0000196364930929156433",
+              "exact": "0.000019636493092915638612431734749678352",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 16,
+              "length": 0.3125,
+              "interval": [
+                4.0,
+                20.0
+              ],
+              "value": "0.00242011045421049479",
+              "exact": "0.0024201104542104944735161499915559744",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 16,
+              "length": 0.3125,
+              "interval": [
+                20.0,
+                21.0
+              ],
+              "value": "0.0000744823028823558836",
+              "exact": "0.000074482302882355889374361887503023632",
+              "native_work": 3,
+              "oracle_work": 96
+            }
+          ]
+        },
+        "B": {
+          "weights": [
+            5,
+            1,
+            7,
+            3
+          ],
+          "total_length": 1,
+          "mean_age": "7.5",
+          "initial_S0": ".01",
+          "accumulated_reference": "0.00484022090842098894703229998311194882",
+          "future_reference": "0.000461321005536125955916492840504818260",
+          "native_accumulated_reference": "0.004840220908420989342",
+          "native_future_reference": "0.0004613210055361260618",
+          "native_work": 24,
+          "rows": [
+            {
+              "age": 1,
+              "length": 0.3125,
+              "interval": [
+                19.0,
+                20.0
+              ],
+              "value": "0.000605027613552623698",
+              "exact": "0.00060502761355262361837903749788899359",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 1,
+              "length": 0.3125,
+              "interval": [
+                20.0,
+                21.0
+              ],
+              "value": "0.000250610643143724598",
+              "exact": "0.00025061064314372451041889516317786931",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 4,
+              "length": 0.0625,
+              "interval": [
+                16.0,
+                20.0
+              ],
+              "value": "0.000242011045421049474",
+              "exact": "0.00024201104542104944735161499915559743",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 4,
+              "length": 0.0625,
+              "interval": [
+                20.0,
+                21.0
+              ],
+              "value": "0.0000285655290125784449",
+              "exact": "0.000028565529012578441585958401577386295",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 9,
+              "length": 0.4375,
+              "interval": [
+                11.0,
+                20.0
+              ],
+              "value": "0.00254111597692101938",
+              "exact": "0.0025411159769210191971919574911337731",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 9,
+              "length": 0.4375,
+              "interval": [
+                20.0,
+                21.0
+              ],
+              "value": "0.000137455451650409486",
+              "exact": "0.00013745545165040947028702214324774847",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 16,
+              "length": 0.1875,
+              "interval": [
+                4.0,
+                20.0
+              ],
+              "value": "0.00145206627252629679",
+              "exact": "0.0014520662725262966841096899949335847",
+              "native_work": 3,
+              "oracle_work": 96
+            },
+            {
+              "age": 16,
+              "length": 0.1875,
+              "interval": [
+                20.0,
+                21.0
+              ],
+              "value": "0.0000446893817294135329",
+              "exact": "0.000044689381729413533624617132501814185",
+              "native_work": 3,
+              "oracle_work": 96
+            }
+          ]
+        }
+      },
+      "current_reference_difference": "0E-38",
+      "future_reference_difference": "0.000016877120586570630576653309303690616",
+      "seconds": 1.1922488999553025,
+      "source_executables": {
+        "native": {
+          "recipe": {
+            "argv": [
+              "C:\\msys64\\ucrt64\\bin\\gfortran.exe",
+              "-O2",
+              "-ffree-line-length-none",
+              "-IC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-material-reference",
+              "-JC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-material-reference",
+              "C:\\Users\\Veldh012\\swap5-macro-complete01\\src\\process\\macropore\\mod_macropore_material_reference.f90",
+              "C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\science03_material_reference_probe.f90",
+              "-o",
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-material-reference\\native.exe"
+            ],
+            "returncode": 0,
+            "seconds": 0.5994505998678505,
+            "stdout": "",
+            "stderr": ""
+          },
+          "executable": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-material-reference\\native.exe",
+          "source_sha256": {
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\src\\process\\macropore\\mod_macropore_material_reference.f90": "ffc057ebd92b5fca6ddc18294568061b77de67ad0a9f8ba04e5095b07824276f",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\science03_material_reference_probe.f90": "128607835525a3f231031df804b9367da156359a9e5c57abc5536f1022359188"
+          },
+          "executable_sha256": "90eec5bc749619fd4a93dcff881986d5f68f4be0f93b9c06960ef5422d20c83c"
+        },
+        "oracle": {
+          "recipe": {
+            "argv": [
+              "C:\\msys64\\ucrt64\\bin\\gfortran.exe",
+              "-O2",
+              "-ffree-line-length-none",
+              "-IC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-material-reference",
+              "-JC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-material-reference",
+              "C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\science03_reference_gauss.f90",
+              "C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\science03_material_reference_oracle.f90",
+              "-o",
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-material-reference\\oracle.exe"
+            ],
+            "returncode": 0,
+            "seconds": 0.4448460000567138,
+            "stdout": "",
+            "stderr": ""
+          },
+          "executable": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-material-reference\\oracle.exe",
+          "source_sha256": {
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\science03_reference_gauss.f90": "34557ca5ea9a1409708996612019e2dc7e3c00820eb2f578ba884f067c55a803",
+            "C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\science03_material_reference_oracle.f90": "057275103acf31ccdd85a40025bbb90f6ce355615101fe0872e3187d6bb5f478"
+          },
+          "executable_sha256": "908fa79d0a414296d3b0d5d31f594395a9c1b1331212a768e240817a93602f43"
+        }
+      }
+    }
+  },
+  "witness_scope": "Uniform prescribed-S0 material reference under constant wall geometry only; positive four-age measures. Equal natural scalar moments do not determine their future root-age increment. This is not a pair of qualified complete hydraulic trajectories or a claimed automatic mapping of the legacy scalar law to these moments.",
+  "native_architecture": {
+    "state": "macropore_continuation_state_t owns per-domain/per-cell scalar sorptivity, theta_sorption_ref, absorption_time, actual capacities and water; no common per-cell T or distributed material births.",
+    "adapter": "prepare_standard_macropore_rate_request copies accepted scalar history into the legacy rate request.",
+    "update": "apply_sorptivity_history_update uses endpoint wall/wet fraction and one sqrt-age increment; cannot stand in for the new geometry-weighted distributed history.",
+    "copy": "copy_macropore_continuation_state, initialize, clear, ready, same_values and payload_bytes must all cover a new optional typed history member.",
+    "acceptance": "macropore_single_column_runtime builds a candidate; serialized reference backend publishes physical%macropore only after its coupled acceptance gates.",
+    "restart": "fmr_committed_restart_record_t is serialization-neutral, carrying polymorphic committed physical state with template, parameter, forcing, lineage/revision and time identity. It is not the old S5MAC006 wire or a file codec."
+  },
+  "required_state": {
+    "per_cell": [
+      "common active reference T",
+      "closed reference/activation epoch identity",
+      "fixed reference matrix volume"
+    ],
+    "per_material_patch": [
+      "stable domain/cell/material support identity",
+      "physical wet birth distinct from absorption activation time",
+      "activation S0",
+      "accepted actual common T at activation/birth",
+      "surviving support interval and death/closure disposition"
+    ],
+    "geometry": [
+      "actual accepted hysteretic capacities",
+      "declared chronological geometry epochs or independently qualified sufficient memory for every required past-time query"
+    ],
+    "source_rule": [
+      "explicit immutable source quadrature identity and nodes/weights for accepted frames",
+      "current partial-frame rescaled quadrature may ask new past birth times; retain evaluable actual nonlinear past T until a different source discretization is independently qualified"
+    ],
+    "identity": [
+      "physics and geometry/source discretization identity",
+      "accepted physical time",
+      "transaction lineage/revision"
+    ]
+  },
+  "implementation_contract": [
+    "Use an optional typed member of macropore_continuation_state_t; legacy-only state stays explicit and must not silently activate the new law.",
+    "New-law request refuses a missing or mismatched history. Never convert theta_sorption_ref or mean absorption_time into an invented material distribution.",
+    "Construct candidate common reference, material events and geometry together with candidate water; same-state root and independent mass gates precede atomic publication.",
+    "Rejected proposals preserve the complete accepted typed state bitwise. Charge all source/history queries to the same actual-work budget; never reset counters inside material loops.",
+    "Copy/equality/payload/restart validation must include all history. Extend the actual adapter codec with explicit schema/identity only after state ownership is implemented; no fixture restart substitutes for production qualification.",
+    "Do not merge old contacts solely by equal scalar moments; require an error-controlled future-kernel approximation before bounded compression. History capacity exhaustion refuses."
+  ],
+  "next": "Implement the optional native typed material history and its complete ownership/copy/validation contract before wiring its new rate request; qualify true partial-work refusal, exact rollback/retry and own native continuation with original data identities.",
+  "runtime_default_behavior_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false,
+  "prior_negative_control": "larger-S0-roundoff-refusal.zip retains the initial S0=.1 witness source and actual roundoff refusal (status4, no increment). Selected S0=.01 keeps the same 1e-16 tolerance and all budgets, reducing the entire reference scale; no root or mass admission test is involved."
+}
