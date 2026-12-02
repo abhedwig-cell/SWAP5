@@ -206,3 +206,22 @@ either accepted huge error or numerical accuracy. The literal actual error
 is retained by charged-query-free diagnostics. New-history independent source
 checks, physical time/grid convergence and all full-application gates remain
 open; the total inventory alone does not qualify the exchange law.
+
+`SCIENCE03_ADJACENT_INTEGRATED_QUALIFICATION.json` now qualifies the bounded
+four-neighbor search in the existing default-OFF experimental arrival route.
+It closes only actual opposite signs at adjacent native days and charges all
+new queries to the unchanged20000counter. The refined private event now fits
+in17054work; the actual full/half phase disagreement still refuses. Literal
+full-owner rollback and a direct half-duration retry agree exactly O0/O2.
+Static/grown native output/work, existing FMR commit/cold owner bytes and
+active FMR/macro-free controls remain exact after fresh192-source closure.
+
+The literal refined private event also has one independent real128 source
+comparison. Retained uniform cubic/quartic attempts exhaust20000work.
+Read-only diagnostics identify uniform young-support quadrature refinement
+as the cost; adaptive positive8/16Gauss leaf differences meet the unchanged
+1e-24comparison with18886work,64cut iterations and21created boxes. The native
+flux difference is2.98e-19 and reference difference2.22e-21. This finite
+comparison and the declared family regime proof do not establish formal
+IEEE/all-quadrature bounds, time-converged closure history or full application
+admission. Those scientific gates remain open.

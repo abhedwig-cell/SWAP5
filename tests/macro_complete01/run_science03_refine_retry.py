@@ -6,7 +6,8 @@ from pathlib import Path
 import run_science03_cold_material as cold
 from run_science03 import COMPILER,command,sha
 
-RAW=cold.PREVIOUS.parent/'refine-retry';RAW.mkdir(exist_ok=True)
+PRODUCTION=os.environ.get('SWAP5_REFINE_RETRY_PRODUCTION')=='1'
+RAW=cold.PREVIOUS.parent/('refine-retry-integrated' if PRODUCTION else 'refine-retry');RAW.mkdir(exist_ok=True)
 PARENT=cold.PREVIOUS.parent/'time-refine18'
 PROBE=Path(__file__).with_name('science03_refine_retry_probe.f90')
 MAIN='''
@@ -58,6 +59,10 @@ def build(opt):
     cold.RAW=RAW;cold.PROBE=PROBE;cold.generated_probe=lambda:PROBE.read_text()
     cold.build(opt,'worker-science03-refine-retry')
     b=json.loads((RAW/(opt+'-build.json')).read_text())
+    if PRODUCTION:
+        b['candidate_replacements']=[]
+        (RAW/(opt+'-candidate-build.json')).write_text(json.dumps(b,indent=2)+'\n')
+        return
     prior=json.loads((PARENT/(opt+'-adjacent-candidate.json')).read_text())
     replacements={e['original']:e for e in prior['replacements']}
     objects=[]
@@ -91,7 +96,7 @@ def route(opt):
     completed=all(r['returncode']==0 for r in runs)
     result=dict(status='REFINE_TRUE_PHASE_REFUSAL_ROLLBACK_SMALLER_RETRY_EXACT' if completed else 'REFINE_SMALLER_RETRY_REQUIRES_DIAGNOSIS',
         folder=str(folder),runs=runs,executable_sha256=sha(b['executable']),checkpoint_sha256=sha(capsule),
-        candidate_test_only=True,full_macro_goal_achieved=False)
+        candidate_test_only=not PRODUCTION,full_macro_goal_achieved=False)
     if completed:
         assert (folder/'reject-retry/retry.bin').read_bytes()==(folder/'direct/retry.bin').read_bytes()
         result['retry_sha256']=sha(folder/'direct/retry.bin')

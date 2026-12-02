@@ -209,27 +209,38 @@ contains
     subroutine adjacent_bracket(time,residual,done)
       real(real64),intent(in)::time,residual
       logical,intent(out)::done
-      real(real64)::neighbor,rf,nwet,nh
+      real(real64)::neighbor,rf,nwet,nh,current,current_residual
+      integer::step
       type(arrival_source_result_t)::neighbor_source
       done=.false.
       if(residual==0.or.abs(residual)>4*margin*spacing(time))return
-      neighbor=nearest(time,sign(1d0,residual))
-      if(neighbor<lo.or.neighbor>hi)return
-      if(neighbor==lo)then
-        rf=rl
-      else if(neighbor==hi)then
-        rf=rh
-      else
-        call value(neighbor,rf,nwet,nh,neighbor_source)
-        if(.not.alive)return
-      endif
-      if(rf*residual>=0)return
-      if(residual>0)then
-        lo=time;rl=residual;hi=neighbor;rh=rf
-      else
-        lo=neighbor;rl=rf;hi=time;rh=residual
-      endif
-      done=.true.
+      ! A near-root point can be more than one native time from the signed
+      ! bracket. Check at most four successive neighbors before returning to
+      ! safeguarded Ridder. Every new source query uses the same work counter;
+      ! only actual opposite signs at adjacent native days close the bracket.
+      current=time;current_residual=residual
+      do step=1,4
+        neighbor=nearest(current,sign(1d0,current_residual))
+        if(neighbor<lo.or.neighbor>hi)return
+        if(neighbor==lo)then
+          rf=rl
+        else if(neighbor==hi)then
+          rf=rh
+        else
+          call value(neighbor,rf,nwet,nh,neighbor_source)
+          if(.not.alive)return
+        endif
+        if(rf*current_residual<0)then
+          if(current_residual>0)then
+            lo=current;rl=current_residual;hi=neighbor;rh=rf
+          else
+            lo=neighbor;rl=rf;hi=current;rh=current_residual
+          endif
+          done=.true.;return
+        endif
+        if(rf==0)return
+        current=neighbor;current_residual=rf
+      enddo
     end subroutine
     subroutine grown_family_binding()
       ! Bind the all-family source-free/Ksat/rational statements before a
