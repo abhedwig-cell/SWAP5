@@ -48,7 +48,7 @@ def main():
     for name in ['macro.bin','result.end']:assert actual.read(name)==expected.read(name),(path,name)
    q['complete_public_native_endpoints'].append(dict(path=path,day=day,complete_native_and_end_bytes_equal_warm=True))
   q['original_convergence']=require_convergence(a.output)
-  marker='GARDNER_FINITE_DOMAIN_REFUSAL41';q['actual_finite_domain_refusal_markers']=sum(p.read_bytes().count(marker.encode()) for p in (a.output/'trajectory').glob('*.stdout'))
+  marker='GARDNER_FINITE_DOMAIN_REFUSAL41';q['actual_finite_domain_refusal_markers']=sum(p.read_bytes().count(marker.encode()) for p in (a.output/'trajectory').rglob('*.stdout'))
   assert git('rev-parse','HEAD').decode().strip()==head and m.e.inventory(a.input)==q['input_inventory']
   q['status']='ACTUAL_GARDNER_FINITE_TRIAL_35DAY_COMPLETE_BUDGET_NATIVE_COLD_AND_PUBLIC_ENDPOINTS_PASS_NOT_QUALIFIED'
  except Exception as error:q.update(status='FAILED_ACTUAL_GARDNER_FINITE_TRIAL_HOST_NOT_QUALIFIED',error=repr(error));raise

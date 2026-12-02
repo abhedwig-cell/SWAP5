@@ -1,15 +1,16 @@
 """Explicit finite exponential trial and safeguarded Newton merit backtracking.
 
 This owner changes numerical trial selection only. Original constitutive
-functions, Jacobian direction, all acceptance criteria and rollback stay literal.
+functions, all acceptance criteria and rollback stay literal. The local numerical
+Jacobian uses zero retention capacity on the original flat lower branch.
 All bracket variables are local to one Newton iteration; no retained state.
 """
 from pathlib import Path
 import hashlib
-POLICY='original-gardner-finite-domain-triggered-merit-bracket-v2'
+POLICY='original-gardner-finite-trial-retention-jacobian-v3'
 MODULE='hybrid_gardner_finite_backtracking'
 NATIVE='hybrid_gardner_finite_native'
-NATIVE_TAG=b'S5GFB042'
+NATIVE_TAG=b'S5GFB043'
 
 
 def source():
@@ -18,7 +19,7 @@ def source():
   use ieee_arithmetic,only:ieee_is_finite
   implicit none
   private
-  public::representable_exponential_trial,finite_newton_trial,merit_bracket_next
+  public::representable_exponential_trial,finite_newton_trial,merit_bracket_next,retention_jacobian_capacity
 contains
   logical function representable_exponential_trial(head,layer,models,cofgen) result(valid)
     real(8),intent(in)::head(:),cofgen(:,:)
@@ -44,6 +45,8 @@ contains
       rounded_argument=real(argument,8)
       ! Cover original retention, capacity, conductivity and derivative factors.
       scale=max(1.0_real128,abs(range),abs(alpha*range),abs(ksat),abs(alpha*ksat))
+      ! Exact shortcut: log(huge/scale)>=0, so a nonpositive argument passes.
+      if(rounded_argument<=0d0.and.scale<=real(huge(1d0),real128))cycle
       bound=log(real(huge(1d0),real128)/scale)
       if(real(rounded_argument,real128)>bound)return
     end do
@@ -75,6 +78,17 @@ contains
       head=previous-factor*direction
     enddo
   end subroutine
+
+  real(8) function retention_jacobian_capacity(model,actual_theta,residual_theta,original_capacity) result(value)
+    integer,intent(in)::model
+    real(8),intent(in)::actual_theta,residual_theta,original_capacity
+    real(8)::original_retention_floor
+    value=original_capacity
+    if(model/=2)return
+    ! Literal default-real constant from the original watcon MAX branch.
+    original_retention_floor=real(1.0000001,8)*residual_theta
+    if(actual_theta==original_retention_floor)value=0d0
+  end function
 
   subroutine merit_bracket_next(original_mass,trial_mass,trial_merit,lower,upper,factor)
     real(8),intent(in)::original_mass,trial_mass,trial_merit
@@ -111,7 +125,7 @@ contains
   subroutine gardner_numerical_checkpoint(unit,restoring)
     integer,intent(in)::unit
     logical,intent(in)::restoring
-    character(len=8),parameter::identity='S5GFB042'
+    character(len=8),parameter::identity='S5GFB043'
     character(len=8)::observed
     integer::ios
     if(restoring)then
@@ -157,9 +171,15 @@ def require_project(project):
 
 def head_source(text):
     anchor='   implicit none';assert anchor in text
-    text=text.replace(anchor,'   use '+MODULE+',only:finite_newton_trial,merit_bracket_next\n   use MOD_grid,only:layer\n   use MOD_MvG,only:iHWCKmodel\n'+anchor,1)
+    text=text.replace(anchor,'   use '+MODULE+',only:finite_newton_trial,merit_bracket_next,retention_jacobian_capacity\n   use MOD_grid,only:layer\n   use MOD_MvG,only:iHWCKmodel\n'+anchor,1)
     anchor='   real(8)                          :: factmax, factmax1, sump, sum1, sumold, deviat, q1\n';assert text.count(anchor)==1
-    text=text.replace(anchor,anchor+'   real(8)::gardner_lower,gardner_upper,gardner_mass_origin,gardner_trial_factor\n   integer::gardner_halvings\n   logical::gardner_trial_valid,gardner_domain_active\n')
+    text=text.replace(anchor,anchor+'   real(8)::gardner_lower,gardner_upper,gardner_mass_origin,gardner_trial_factor\n   integer::gardner_halvings\n   logical::gardner_trial_valid,gardner_domain_active\n   real(8),dimension(macp)::gardner_jacobian_capacity\n')
+    anchor='!     incorporate Jacobian information in coefficient matrix elements';assert text.count(anchor)==1
+    extra='      do i=1,NN\n         gardner_jacobian_capacity(i)=retention_jacobian_capacity(iHWCKmodel(layer(i)),theta(i),cofgen(1,i),dimoca(i))\n      enddo\n\n'
+    text=text.replace(anchor,extra+anchor)
+    start=text.index('subroutine jacobian_F');end=text.index('end subroutine jacobian_F',start)
+    body=text[start:end];assert body.count('dimoca(i)')>=1
+    text=text[:start]+body.replace('dimoca(', 'gardner_jacobian_capacity(')+text[end:]
     anchor='      factor = 1.0d0';assert text.count(anchor)==1
     text=text.replace(anchor,anchor+'\n      gardner_lower=0d0;gardner_upper=1d0\n      gardner_mass_origin=sum(F(1:NN))\n      gardner_domain_active=.false.')
     anchor='            factmax1 = min(1.0d0, 1.0d0 / factmax)';assert text.count(anchor)==1
@@ -198,10 +218,17 @@ def macro_source(text):
 def restore_head_source(text,project):
     if require_project(project) is None:return text
     candidate=text
-    parts=['   use '+MODULE+',only:finite_newton_trial,merit_bracket_next\n','   use MOD_grid,only:layer\n','   use MOD_MvG,only:iHWCKmodel\n','   real(8)::gardner_lower,gardner_upper,gardner_mass_origin,gardner_trial_factor\n','   integer::gardner_halvings\n','   logical::gardner_trial_valid,gardner_domain_active\n','      gardner_lower=0d0;gardner_upper=1d0\n','      gardner_mass_origin=sum(F(1:NN))\n','      gardner_domain_active=.false.\n']
+    parts=['   use '+MODULE+',only:finite_newton_trial,merit_bracket_next,retention_jacobian_capacity\n','   use MOD_grid,only:layer\n','   use MOD_MvG,only:iHWCKmodel\n','   real(8)::gardner_lower,gardner_upper,gardner_mass_origin,gardner_trial_factor\n','   integer::gardner_halvings\n','   logical::gardner_trial_valid,gardner_domain_active\n','   real(8),dimension(macp)::gardner_jacobian_capacity\n','      gardner_lower=0d0;gardner_upper=1d0\n','      gardner_mass_origin=sum(F(1:NN))\n','      gardner_domain_active=.false.\n']
     for part in parts:
         if text.count(part)!=1:raise ValueError('Foreign complete Gardner numerical HeadCalc extension')
         text=text.replace(part,'')
+    extra='      do i=1,NN\n         gardner_jacobian_capacity(i)=retention_jacobian_capacity(iHWCKmodel(layer(i)),theta(i),cofgen(1,i),dimoca(i))\n      enddo\n\n'
+    if text.count(extra)!=1:raise ValueError('Foreign complete Gardner retention Jacobian seam')
+    text=text.replace(extra,'')
+    lo=text.index('subroutine jacobian_F');hi=text.index('end subroutine jacobian_F',lo)
+    body=text[lo:hi]
+    if body.count('gardner_jacobian_capacity(i)')<1:raise ValueError('Missing actual retention Jacobian capacity')
+    text=text[:lo]+body.replace('gardner_jacobian_capacity(', 'dimoca(')+text[hi:]
     start='         gardner_trial_factor=factor'
     end='!        update theta'
     if text.count(start)!=1 or text.count(end)!=1:raise ValueError('Foreign complete Gardner finite trial seam')
@@ -235,4 +262,4 @@ def apply_build(output,donor_build,project,patched):
 
 def metadata(project=None):
     domain=None if project is None else require_project(project)
-    return dict(policy=POLICY,numerical_owner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),generated_component_sha256=hashlib.sha256(source().encode('cp1252')).hexdigest(),generated_native_identity_sha256=hashlib.sha256(native_source().encode('cp1252')).hexdigest(),native_identity=NATIVE_TAG.decode(),domain=domain,physical_equations_changed=False,original_thresholds_relaxed=False,retained_state=False,whole_host_qualified=False,original_Jacobian_direction_preserved=True,original_MaxBackTr_full_merit_evaluations_preserved=True,finite_domain_prechecks_do_not_evaluate_original_physics=True,ordinary_finite_backtracking_literal_unless_actual_domain_refusal=True,domain_bracket_flag_local_and_reset_per_Newton_iteration=True,late_DTMIN_original_cap_literal_unless_actual_domain_refusal=True,finite_trial_refusal_marker='GARDNER_FINITE_DOMAIN_REFUSAL41')
+    return dict(policy=POLICY,numerical_owner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),generated_component_sha256=hashlib.sha256(source().encode('cp1252')).hexdigest(),generated_native_identity_sha256=hashlib.sha256(native_source().encode('cp1252')).hexdigest(),native_identity=NATIVE_TAG.decode(),domain=domain,physical_equations_changed=False,original_thresholds_relaxed=False,retained_state=False,whole_host_qualified=False,original_Jacobian_structure_preserved=True,Jacobian_only_exact_derivative_of_original_clamped_retention=True,original_global_dimoca_and_physical_functions_unmodified=True,nonpositive_exponent_shortcut_is_algebraically_equivalent=True,original_MaxBackTr_full_merit_evaluations_preserved=True,finite_domain_prechecks_do_not_evaluate_original_physics=True,ordinary_finite_backtracking_literal_unless_actual_domain_refusal=True,domain_bracket_flag_local_and_reset_per_Newton_iteration=True,late_DTMIN_original_cap_literal_unless_actual_domain_refusal=True,finite_trial_refusal_marker='GARDNER_FINITE_DOMAIN_REFUSAL41')
