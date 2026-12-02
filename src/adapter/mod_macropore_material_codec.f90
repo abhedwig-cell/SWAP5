@@ -1,0 +1,195 @@
+! Experimental adapter component, not a complete FMR restart file. Every
+! integer/real is one64-bit word; real payload bits are retained exactly.
+! The enclosing file adapter must bind owner/configuration and integrity.
+module mod_macropore_material_codec
+  use,intrinsic::iso_fortran_env,only:int64,real64
+  use mod_macropore_continuation_state,only:macropore_continuation_state_t
+  implicit none
+  private
+  integer(int64),parameter::MAGIC=int(z'53354D4857303031',int64),SCHEMA=1
+  integer(int64),parameter::MAX_WORDS=4194304,MAX_RECORDS=20000
+  public::encode_macropore_material_words,decode_macropore_material_words
+contains
+  pure integer(int64) function word_count(nd,n,np,nf,nc) result(count)
+    integer(int64),intent(in)::nd,n,np,nf,nc
+    count=-1
+    if(min(nd,n)<=0.or.max(nd,n,np,nf,nc)>MAX_RECORDS.or.min(np,nf,nc)<0)return
+    if(nd*n>MAX_RECORDS)return
+    count=13+nd+5*n+5*nd*n+14*np+(7+6*nd)*nf+5*nc
+    if(count>MAX_WORDS)count=-1
+  end function
+
+  subroutine encode_macropore_material_words(state,words,ok)
+    type(macropore_continuation_state_t),intent(in)::state
+    integer(int64),allocatable,intent(out)::words(:)
+    logical,intent(out)::ok
+    integer(int64)::count,p
+    integer::n,nd,np,nf,nc,i,io
+    ok=.false.
+    if(.not.state%ready().or..not.allocated(state%material_history))return
+    n=state%num_nodes;nd=state%num_domains
+    associate(h=>state%material_history)
+      np=size(h%patches);nf=size(h%frames);nc=size(h%closed_epochs)
+      count=word_count(int(nd,int64),int(n,int64),int(np,int64),int(nf,int64),int(nc,int64))
+      if(count<0)return
+      allocate(words(count),stat=io)
+      if(io/=0)return
+      p=1
+      call ints([MAGIC,SCHEMA,int(nd,int64),int(n,int64),int(np,int64),int(nf,int64),int(nc,int64)])
+      call ints(int(state%icp_bottom_domain,int64))
+      call reals(reshape(state%sorptivity,[nd*n]));call reals(reshape(state%theta_sorption_ref,[nd*n]))
+      call reals(reshape(state%absorption_time,[nd*n]));call reals(reshape(state%volume_domain_cp,[nd*n]))
+      call reals(reshape(state%water_domain_cp,[nd*n]));call reals(state%dynamic_volume_cp)
+      call ints([int(h%schema,int64),h%physics_identity,h%source_rule_identity,h%lineage_id,h%revision])
+      call reals([h%accepted_day]);call ints(h%activation_epoch)
+      call reals(h%common_reference);call reals(h%matrix_reference_volume_cm);call reals(h%activation_begin_day)
+      do i=1,np
+        associate(a=>h%patches(i))
+          call ints([int(a%domain,int64),int(a%node,int64),int(a%disposition,int64), &
+            a%material_id,a%activation_epoch,a%source_frame_id])
+          call reals([a%wet_birth_day,a%activation_day,a%initial_sorptivity,a%birth_reference, &
+            a%support_lower_cm,a%support_upper_cm,a%closed_day,a%closed_reference])
+        end associate
+      enddo
+      do i=1,nf
+        associate(f=>h%frames(i))
+          call ints([int(f%node,int64),f%frame_id,f%activation_epoch])
+          call reals([f%begin_day,f%end_day,f%theta_begin,f%theta_end])
+          call reals(f%capacity_begin_cm);call reals(f%capacity_end_cm)
+          call reals(f%wet_lower_begin_cm);call reals(f%wet_lower_end_cm)
+          call reals(f%wet_upper_begin_cm);call reals(f%wet_upper_end_cm)
+        end associate
+      enddo
+      do i=1,nc
+        associate(c=>h%closed_epochs(i))
+          call ints([int(c%node,int64),c%epoch_id]);call reals([c%begin_day,c%end_day,c%reference])
+        end associate
+      enddo
+      ok=p==count+1
+      if(.not.ok)deallocate(words)
+    end associate
+  contains
+    subroutine ints(values)
+      integer(int64),intent(in)::values(:)
+      words(p:p+size(values)-1)=values;p=p+size(values)
+    end subroutine
+    subroutine reals(values)
+      real(real64),intent(in)::values(:)
+      call ints(transfer(values,[0_int64],size(values)))
+    end subroutine
+  end subroutine
+
+  subroutine decode_macropore_material_words(words,state,ok)
+    integer(int64),intent(in)::words(:)
+    type(macropore_continuation_state_t),intent(inout)::state
+    logical,intent(out)::ok
+    type(macropore_continuation_state_t)::local
+    integer(int64)::p,count
+    integer::n,nd,np,nf,nc,i,j,io
+    logical::valid,initialized
+    ok=.false.
+    if(size(words,kind=int64)<7.or.size(words,kind=int64)>MAX_WORDS)return
+    if(words(1)/=MAGIC.or.words(2)/=SCHEMA)return
+    count=word_count(words(3),words(4),words(5),words(6),words(7))
+    if(count<0.or.count/=size(words,kind=int64))return
+    nd=int(words(3));n=int(words(4));np=int(words(5));nf=int(words(6));nc=int(words(7))
+    call local%initialize(nd,n,initialized)
+    if(.not.initialized)return
+    allocate(local%material_history)
+    p=8;valid=.true.
+    do i=1,nd
+      local%icp_bottom_domain(i)=default_integer()
+    enddo
+    call matrix(local%sorptivity);call matrix(local%theta_sorption_ref);call matrix(local%absorption_time)
+    call matrix(local%volume_domain_cp);call matrix(local%water_domain_cp);call vector(local%dynamic_volume_cp)
+    associate(h=>local%material_history)
+      h%num_domains=nd;h%num_nodes=n;h%schema=default_integer()
+      h%physics_identity=integer_word();h%source_rule_identity=integer_word()
+      h%lineage_id=integer_word();h%revision=integer_word();h%accepted_day=real_word()
+      allocate(h%activation_epoch(n),h%common_reference(n),h%matrix_reference_volume_cm(n), &
+        h%activation_begin_day(n),h%patches(np),h%frames(nf),h%closed_epochs(nc),stat=io)
+      if(io/=0)return
+      do i=1,n
+        h%activation_epoch(i)=integer_word()
+      enddo
+      call vector(h%common_reference);call vector(h%matrix_reference_volume_cm);call vector(h%activation_begin_day)
+      do i=1,np
+        associate(a=>h%patches(i))
+          a%domain=default_integer();a%node=default_integer();a%disposition=default_integer()
+          a%material_id=integer_word();a%activation_epoch=integer_word();a%source_frame_id=integer_word()
+          a%wet_birth_day=real_word();a%activation_day=real_word();a%initial_sorptivity=real_word()
+          a%birth_reference=real_word();a%support_lower_cm=real_word();a%support_upper_cm=real_word()
+          a%closed_day=real_word();a%closed_reference=real_word()
+        end associate
+      enddo
+      do i=1,nf
+        associate(f=>h%frames(i))
+          f%node=default_integer();f%frame_id=integer_word();f%activation_epoch=integer_word()
+          f%begin_day=real_word();f%end_day=real_word();f%theta_begin=real_word();f%theta_end=real_word()
+          allocate(f%capacity_begin_cm(nd),f%capacity_end_cm(nd),f%wet_lower_begin_cm(nd),f%wet_lower_end_cm(nd), &
+            f%wet_upper_begin_cm(nd),f%wet_upper_end_cm(nd),stat=io)
+          if(io/=0)return
+          call vector(f%capacity_begin_cm);call vector(f%capacity_end_cm)
+          call vector(f%wet_lower_begin_cm);call vector(f%wet_lower_end_cm)
+          call vector(f%wet_upper_begin_cm);call vector(f%wet_upper_end_cm)
+        end associate
+      enddo
+      do i=1,nc
+        associate(c=>h%closed_epochs(i))
+          c%node=default_integer();c%epoch_id=integer_word()
+          c%begin_day=real_word();c%end_day=real_word();c%reference=real_word()
+        end associate
+      enddo
+    end associate
+    if(.not.valid.or.p/=count+1)return
+    if(.not.local%ready())return
+    ! Publish once, after complete structural and physical validation. Failed
+    ! decoding never clears or partially overwrites an existing accepted owner.
+    state=local;ok=.true.
+  contains
+    function integer_word() result(value)
+      integer(int64)::value
+      value=0
+      if(p>size(words,kind=int64))then
+        valid=.false.;return
+      endif
+      value=words(p);p=p+1
+    end function
+    function default_integer() result(value)
+      integer::value
+      integer(int64)::word
+      word=integer_word();value=0
+      if(word>int(huge(0),int64).or.word<(-int(huge(0),int64)-1))then
+        valid=.false.;return
+      endif
+      value=int(word)
+    end function
+    function real_word() result(value)
+      real(real64)::value
+      integer(int64)::word
+      word=integer_word();value=0
+      ! Reject both quiet and signalling NaNs and infinities by their bits,
+      ! before any floating operation can trigger a process-level exception.
+      if(iand(word,int(z'7FF0000000000000',int64))==int(z'7FF0000000000000',int64))then
+        valid=.false.;return
+      endif
+      value=transfer(word,0d0)
+    end function
+    subroutine vector(values)
+      real(real64),intent(out)::values(:)
+      integer::k
+      do k=1,size(values)
+        values(k)=real_word()
+      enddo
+    end subroutine
+    subroutine matrix(values)
+      real(real64),intent(out)::values(:,:)
+      integer::k,l
+      do l=1,size(values,2)
+        do k=1,size(values,1)
+          values(k,l)=real_word()
+        enddo
+      enddo
+    end subroutine
+  end subroutine
+end module

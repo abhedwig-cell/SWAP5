@@ -1,0 +1,35 @@
+{
+  "status": "BOUNDED_MATERIAL_WORD_COMPONENT_CODEC_EXACT_AND_ATOMIC_REFUSAL_QUALIFIED",
+  "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+  "format": "Same-platform fixed64-bit integer words, real64 raw payload bits, magicS5MHW001 and schema1. No allocatable descriptor, compiler padding or worker scratch is encoded.",
+  "fields": "All legacy macro continuation arrays plus optional owned material schema, identities, lineage/revision/time, node activation epochs/reference/volume/begin, every raw frame and its six geometry/support vectors, every patch including physical wet birth and separate activation/closed data, all closed epochs. Legacy-only input is explicitly refused; no implicit scalar-to-material conversion.",
+  "allocation_bounds": {
+    "maximum_words": 4194304,
+    "maximum_payload_bytes": 33554432,
+    "maximum_each_record_array": 20000,
+    "maximum_nodes_times_domains": 20000
+  },
+  "validation": "Validate magic/schema, signed counts and overflow-safe exact total length before allocation. Reject default-integer overflow and nonfinite binary64 exponent patterns before floating conversion, including signalling NaN under active invalid traps. Decode into a private candidate, then call existing full state readiness; publish once. Failed decode preserves an existing accepted target exactly.",
+  "qualified_contexts": "The original two-domain/two-cell S3WG0001 owned-state fixture and its existing closed-epoch/reactivated-contact fixture. Original25ownership/malformed-state controls and genuine partial-reference refusal/direct retry still pass.",
+  "codec_controls": {
+    "all_truncated_word_prefixes": 340,
+    "malformed_header_or_value_controls": 20,
+    "trailing_word_controls": 2,
+    "legacy_refusal": true,
+    "signed_zero_payload_exact": true,
+    "canonical_reencoding_exact": true
+  },
+  "O0_O2_actual_encoded_bytes_and_native_reports_exact": true,
+  "fixture_words": [
+    139,
+    201
+  ],
+  "maximum_compile_plus_native_seconds": 3.511703399941325,
+  "harness_corrections": "Initial fixture-path key lookup was corrected before the native test. Additional signed-zero checks first compared the wrong prepared target after a successful decode, then changed only one occurrence of an inherited material wet-birth value; the existing bitwise lineage guard correctly refused that invalid fixture. Both compact failure records are retained; all physical occurrences now receive the same signed-zero birth. No production validation was relaxed.",
+  "limitation": "This is an experimental material-component encoder/decoder only. It has no CRC/file integrity envelope, FMR water owner/template/parameter metadata or cold OS process. Structurally valid bit changes are not corruption-detected at this layer. The enclosing versioned file adapter must provide integrity and owner/configuration binding; no complete restart admission.",
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false,
+  "next": "Compose this exact bounded component with the existing FMR committed-record metadata and matrix water state in a versioned integrity-checked file adapter. Explicitly refuse unsupported optional stores; qualify writer and reader in separate OS processes with a fresh backend continuation and actual corruption/identity controls."
+}
