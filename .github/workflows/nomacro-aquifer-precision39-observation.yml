@@ -47,7 +47,7 @@ jobs:
           python3 -B -c 'import json,sys; from pathlib import Path; sys.path.insert(0,"app/hybrid_water"); import user_prepare; Path(sys.argv[1]).write_text(json.dumps(user_prepare.toolchain(),indent=2)+"\n")' "$proof/actual-toolchain.json"
           trap 'if [ -f "$RUNNER_TEMP/provider/PREPARED.json" ]; then cp "$RUNNER_TEMP/provider/PREPARED.json" "$proof/expected-original-PREPARED.json"; fi' EXIT
           python3 -B tests/nomacro_drainage/ria12_inactive_aquifer_portable_provider.py --optimization O0 --output "$proof/original-reuse"
-      - name: Read-only capped original day1054 terms diagnostic
+      - name: Read-only capped original day1054 terms and stock-formation diagnostic
         run: |
           export SWAP5_AQ39_OBSERVER_SOURCE="$(cat "$RUNNER_TEMP/precision39/actual-observer-source.txt")"
           export SWAP5_AQ39_ORIGINAL_CONTROLLER="$GITHUB_WORKSPACE"

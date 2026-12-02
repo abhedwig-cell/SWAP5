@@ -13,6 +13,23 @@ def scalar(symbol,code='d'):
     raw=bytes(gdb.selected_inferior().read_memory(address,struct.calcsize('<'+code)))
     return dict(raw_little_endian_hex=raw.hex(),value=struct.unpack('<'+code,raw)[0])
 
+def vector(symbol,count):
+    address=int(gdb.parse_and_eval('(void*)&'+symbol))
+    raw=bytes(gdb.selected_inferior().read_memory(address,count*8))
+    return dict(raw_little_endian_hex=raw.hex(),values=list(struct.unpack('<'+str(count)+'d',raw)))
+
+def formation_inputs():
+    count=scalar('__mod_grid_MOD_numnod','i')
+    n=count['value'];assert 1<=n<=1000
+    return dict(numnod=count,dz=vector('__mod_grid_MOD_dz',n),
+     theta=vector('__variables_MOD_theta',n),thetm1=vector('__variables_MOD_thetm1',n),
+     instantaneous={key:scalar(symbol) for key,symbol in {
+      'nraidt':'__mod_meteo_MOD_nraidt','nird':'__mod_irrigation_MOD_nird',
+      'qssdisum':'__mod_irrigation_MOD_qssdisum','qrosum':'__mod_re_global_MOD_qrosum',
+      'qdrtot':'__mod_drain_MOD_qdrtot',
+      **{key:'__variables_MOD_'+key for key in ['pond','pondm1','runon','runots','qbot','epd','reva']}
+     }.items()})
+
 class Returned(gdb.FinishBreakpoint):
     def __init__(self,address):
         super().__init__(gdb.newest_frame(),internal=True)
@@ -22,6 +39,7 @@ class Returned(gdb.FinishBreakpoint):
         raw=bytes(gdb.selected_inferior().read_memory(self.address,28*8))
         record=dict(kind='actual-original-28-exported-binary64-terms',index=COUNT,
                     terms_raw_little_endian_hex=raw.hex(),terms=list(struct.unpack('<28d',raw)),
+                    formation_inputs=formation_inputs(),
                     state={n:scalar('__variables_MOD_'+n) for n in ['dt','tcum','t1900','ivolbeg']},
                     budget={n:scalar('__hybrid_day_window_MOD_'+n) for n in ['budget_start','budget_total','budget_step']},
                     original_function_called_by_observer=False,inferior_state_written=False)
