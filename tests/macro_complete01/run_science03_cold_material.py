@@ -19,6 +19,34 @@ BRANCH='''
   call get_command_argument(2,mode);call get_command_argument(3,capsule);call get_command_argument(4,output)
   read_parameter_id=p%parameter_set_id
   select case(trim(mode))
+  case('write-phase-carrier')
+    ! Prescribed saturation-boundary carrier, not a solved hydraulic event.
+    physical=initial;physical%pressure_head=0;physical%water_content=.405d0
+    do i=1,size(physical%macropore%material_history%frames)
+      physical%macropore%material_history%frames(i)%theta_end=.405d0
+    enddo
+    call close_macropore_absorption_epochs(physical%macropore,p%macropore%owned_material%reference, &
+      physical%pressure_head,physical%water_content,[.true.,.true.],closed_macro,epoch_report)
+    call require(epoch_report%valid,'phase carrier closure')
+    physical%macropore=closed_macro
+    call fmr_new_b110_committed_state(cold_owner,5050303_int64,physical,1d0,ok)
+    call require(ok,'initialized phase carrier')
+    call write_fmr_macropore_material_restart(trim(capsule),column,template,p%parameter_set_id,p%macropore,cold_owner,status)
+    call require(status==MACRO_FILE_OK,'schema2 phase carrier file')
+    write(*,*)'COLD_PHASE_CARRIER_WRITE_PASS ',epoch_report%work_used
+  case('read-phase-carrier')
+    call read_fmr_macropore_material_restart(trim(capsule),column,template,p%parameter_set_id,p%macropore,cold_owner,status)
+    call require(status==MACRO_FILE_OK,'schema2 phase carrier fresh read')
+    call get_state(cold_owner,after)
+    call require(all(after%macropore%material_history%activation_epoch==0),'inactive phase retained')
+    call fmr_capture_checkpoint(cold_owner,checkpoint,ok);call require(ok,'inactive checkpoint')
+    call backend%run_trial(column,template,p,cold_owner,forcing,config,1d0,1d0+dt,checkpoint,result,candidate,diagnostics)
+    call require(.not.result%completed.and..not.candidate%ready(),'active-only operator refuses inactive phase')
+    call get_state(cold_owner,physical);call same(after,physical,'inactive refusal leaves owner exact')
+    call write_fmr_macropore_material_restart(trim(output)//'/phase-restored.bin',column,template,p%parameter_set_id, &
+      p%macropore,cold_owner,status)
+    call require(status==MACRO_FILE_OK,'inactive refusal/restoration output')
+    write(*,*)'COLD_PHASE_CARRIER_READ_PASS'
   case('write')
     call trial_commit(backend,committed,1d0)
     call write_fmr_macropore_material_restart(trim(capsule),column,template,p%parameter_set_id,p%macropore,committed,status)
@@ -73,7 +101,8 @@ def generated_probe():
     text=(HERE/'science03_fmr_material_probe.f90').read_text()
     text=text.replace('program science03_fmr_material_probe','program science03_cold_material_probe')
     text=text.replace('  use mod_macropore_history_reference','  use mod_fmr_macropore_material_restart_file\n  use mod_macropore_history_reference',1)
-    text=text.replace('  character(2048)::path','  character(2048)::path,mode,capsule,output\n  type(kernel_committed_state_t)::cold_owner\n  integer(int64)::read_parameter_id',1)
+    text=text.replace('  use mod_macropore_history_reference','  use mod_macropore_absorption_epoch\n  use mod_macropore_history_reference',1)
+    text=text.replace('  character(2048)::path','  character(2048)::path,mode,capsule,output\n  type(kernel_committed_state_t)::cold_owner\n  type(macropore_continuation_state_t)::closed_macro\n  type(absorption_epoch_report_t)::epoch_report\n  integer(int64)::read_parameter_id',1)
     start=text.index('  p%macropore%owned_material%reference%physics_identity=1005\n')
     end=text.index('\ncontains\n',start)
     return text[:start]+BRANCH+text[end:]
@@ -180,7 +209,25 @@ def route(opt):
     (RAW/(opt+'-result.json')).write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:result[k] for k in ('status','optimization','checkpoint_bytes','corruption_controls','maximum_native_route_seconds')}),flush=True)
 
+def phase_carrier(opt):
+    b=json.loads((RAW/(opt+'-build.json')).read_text());exe=b['executable'];assert sha(exe)==b['executable_sha256']
+    index=1
+    while (RAW/f'{opt}-phase-{index:03d}').exists():index+=1
+    folder=RAW/f'{opt}-phase-{index:03d}';folder.mkdir();capsule=folder/'phase.bin'
+    runs=[]
+    for mode in ('write-phase-carrier','read-phase-carrier'):
+        r=command([exe,PREVIOUS/(opt+'-fmr-input.txt'),mode,capsule,folder],folder)
+        runs.append(r);assert r['returncode']==0 and 'COLD_PHASE_CARRIER_' in r['stdout'],r
+    assert capsule.read_bytes()==(folder/'phase-restored.bin').read_bytes()
+    result=dict(status='SCHEMA2_INACTIVE_CARRIER_COLD_TRANSPORT_AND_ACTIVE_OPERATOR_REFUSAL_PASSED',
+        executable_sha256=sha(exe),folder=str(folder),runs=runs,capsule_sha256=sha(capsule),
+        restored_sha256=sha(folder/'phase-restored.bin'),
+        scope='Prescribed theta_s/head0 boundary and exact history-only closure. No hydraulic saturation-event root or saturated continuation is claimed.')
+    (RAW/(opt+'-phase-carrier.json')).write_text(json.dumps(result,indent=2)+'\n')
+    print(result['status'],flush=True)
+
 if __name__=='__main__':
     if sys.argv[1]=='generate':PROBE.write_text(generated_probe())
     elif len(sys.argv)>2 and sys.argv[2]=='route':route(sys.argv[1])
+    elif len(sys.argv)>2 and sys.argv[2]=='phase':phase_carrier(sys.argv[1])
     else:build(sys.argv[1])

@@ -1,0 +1,39 @@
+{
+  "status": "NATIVE_SIGNED_SATURATED_SOURCE_CONTRACT_DEFINED_IMPLEMENTATION_PENDING",
+  "authorities": [
+    "SCIENCE03_CLOSED_FILL_PHASE_QUALIFICATION.json",
+    "SCIENCE03_UNIFIED_PHASE_CONTRACT.json",
+    "SCIENCE03_NATIVE_PHASE_STATE_CONTRACT.json",
+    "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90"
+  ],
+  "model": "One fixed standard pooled domain, fixed cell capacities, matrix theta_s and h>=0, no active absorption. Use the same piecewise-constant matrix pressure per cell as the qualified active wall integral; do not silently substitute a different spatial reconstruction in saturation.",
+  "wet_wall": "For actual wet extent zeta in[0,H], macro pressure at cell bottom Hp, uniform cell matrix head h and intrinsic E=8*shape*P*K_h/d^2, integrate signed Darcy exactly: J_wet=E*((Hp-h)*zeta-zeta^2/2). No Phi in this phase and no extra Gamma or wet fraction multiplication. Both signs are physical.",
+  "dry_wall": "For the first single-domain P=1 qualification, dry=H-zeta and J_dry=-G_dry*h. Youngs (SWSEP!=1): G_dry=16*shape*K_h*dry/d^2. Ernst (SWSEP1): G_dry=K_h*dry/(d^2/8+dry^2+d*ln(10)*dry/pi). These agree with the retained unit-process dry limits and original source formula at the selected dry height. Multidomain wall populations/anisotropy still require their own physical mapping; do not guess a P factor from the inconsistent legacy branch syntax.",
+  "spatial_limit": "This pressure-per-cell discretization is continuous in the actual contact fraction, but is not advertised as exactly hydrostatic-balanced for a partial front cell. Its partial-cell spatial error must be measured and shown to converge before full spatial/application admission. Changing to a hydrostatic subcell matrix reconstruction only in saturation would change the already-qualified unsaturated limit and is not authorized by this contract.",
+  "state": "Append physical-only epoch0 raw wet/geometry frames at accepted native endpoints; retain closed references/rules/birth profiles exactly. Do not query or revive an active absorption prefix. The absence of Phi is a physical phase choice, not a zero-source failure fallback.",
+  "native_integration": "Extend the existing material provider and existing native Richards execution, not a second solver/runtime. Same-state fresh source, measured cell residuals2e-15cm, matrix/macro inventories2e-14cm, existing trace and transactions remain mandatory. One shared actual-work cap20000 includes setup, every rate/Jacobian/final evaluation and history publication. Preserve20second model route limits.",
+  "first_control": "Two1cm cells, F.95, C.05each, W[.04,.05] (front0.8), nominalP1, d10, shape1.5, K_h=K_v=1, prescribed top/bottom matrix flux0, no other sources, lateral macro input1. Matrix starts at its independently calculated saturated algebraic pressure for the OLD stock. Advance an ordinary nonzero dt so the END pressure differs and must be solved. Use both Youngs and Ernst with distinct immutable parameter identities.",
+  "independent_pressure_system": "With Q=F*(h1-h2+1), Ji=ai-si*hi, equations -Q+J1=0 and Q+J2=0 give [[F+s1,-F],[-F,F+s2]]h=[a1-F,F+a2]. si>0 makes the matrix positive definite and the unique root is admissible only if both heads>=0. For zero compressibility theta_s stays fixed, total W increment is exactly dt*macro input; actual native constitutive increments must verify that assumption.",
+  "frozen_input_old_stock_algebraic_controls": {
+    "Youngs": {
+      "head_cm": [
+        "0.2808415398388541152426116281530520396831512603623045827053522564712245",
+        "1.282990152193375154116793571238770007853843784633279877668784567558471"
+      ],
+      "determinant": "0.2680799999999999825739394054835431781689489039500259985185695848358688",
+      "dry_conductance": "0.047999999999999989341858963598497211933135986328125000"
+    },
+    "Ernst": {
+      "head_cm": [
+        "0.3245182113201393253172200211685505612834014041468118072041872665511613",
+        "1.321768505377693798372259873253092379328893430379530563196220693116824"
+      ],
+      "determinant": "0.2319993065835307000276888473816109037443748195412151502062146844143218",
+      "dry_conductance": "0.01427972577900065845986685932276344488519855393291344464383069061110140"
+    }
+  },
+  "scope": "Signed saturated continuation on the selected branch first. It does not locate a filling/release event, qualify unsaturated inherited-Phi integration, drying, all topology/options, or full field applications. All actual regime boundaries and full time/source/grid qualifications remain required.",
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}

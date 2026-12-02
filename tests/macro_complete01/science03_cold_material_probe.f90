@@ -15,6 +15,7 @@ program science03_cold_material_probe
   use mod_fmr_macropore_configuration,only:initialize_fmr_macropore_standard_config
   use mod_macropore_single_column_runtime,only:macropore_runtime_policy_t
   use mod_fmr_macropore_material_restart_file
+  use mod_macropore_absorption_epoch
   use mod_macropore_history_reference
   use mod_macropore_material_candidate
   use mod_macropore_continuation_state,only:macropore_continuation_state_t
@@ -53,6 +54,8 @@ program science03_cold_material_probe
   logical::ok,did_commit
   character(2048)::path,mode,capsule,output
   type(kernel_committed_state_t)::cold_owner
+  type(macropore_continuation_state_t)::closed_macro
+  type(absorption_epoch_report_t)::epoch_report
   integer(int64)::read_parameter_id
   call get_command_argument(1,path)
   open(10,file=trim(path),status='old',action='read')
@@ -150,6 +153,34 @@ program science03_cold_material_probe
   call get_command_argument(2,mode);call get_command_argument(3,capsule);call get_command_argument(4,output)
   read_parameter_id=p%parameter_set_id
   select case(trim(mode))
+  case('write-phase-carrier')
+    ! Prescribed saturation-boundary carrier, not a solved hydraulic event.
+    physical=initial;physical%pressure_head=0;physical%water_content=.405d0
+    do i=1,size(physical%macropore%material_history%frames)
+      physical%macropore%material_history%frames(i)%theta_end=.405d0
+    enddo
+    call close_macropore_absorption_epochs(physical%macropore,p%macropore%owned_material%reference, &
+      physical%pressure_head,physical%water_content,[.true.,.true.],closed_macro,epoch_report)
+    call require(epoch_report%valid,'phase carrier closure')
+    physical%macropore=closed_macro
+    call fmr_new_b110_committed_state(cold_owner,5050303_int64,physical,1d0,ok)
+    call require(ok,'initialized phase carrier')
+    call write_fmr_macropore_material_restart(trim(capsule),column,template,p%parameter_set_id,p%macropore,cold_owner,status)
+    call require(status==MACRO_FILE_OK,'schema2 phase carrier file')
+    write(*,*)'COLD_PHASE_CARRIER_WRITE_PASS ',epoch_report%work_used
+  case('read-phase-carrier')
+    call read_fmr_macropore_material_restart(trim(capsule),column,template,p%parameter_set_id,p%macropore,cold_owner,status)
+    call require(status==MACRO_FILE_OK,'schema2 phase carrier fresh read')
+    call get_state(cold_owner,after)
+    call require(all(after%macropore%material_history%activation_epoch==0),'inactive phase retained')
+    call fmr_capture_checkpoint(cold_owner,checkpoint,ok);call require(ok,'inactive checkpoint')
+    call backend%run_trial(column,template,p,cold_owner,forcing,config,1d0,1d0+dt,checkpoint,result,candidate,diagnostics)
+    call require(.not.result%completed.and..not.candidate%ready(),'active-only operator refuses inactive phase')
+    call get_state(cold_owner,physical);call same(after,physical,'inactive refusal leaves owner exact')
+    call write_fmr_macropore_material_restart(trim(output)//'/phase-restored.bin',column,template,p%parameter_set_id, &
+      p%macropore,cold_owner,status)
+    call require(status==MACRO_FILE_OK,'inactive refusal/restoration output')
+    write(*,*)'COLD_PHASE_CARRIER_READ_PASS'
   case('write')
     call trial_commit(backend,committed,1d0)
     call write_fmr_macropore_material_restart(trim(capsule),column,template,p%parameter_set_id,p%macropore,committed,status)
