@@ -6,10 +6,10 @@ All bracket variables are local to one Newton iteration; no retained state.
 """
 from pathlib import Path
 import hashlib
-POLICY='original-gardner-finite-trial-and-merit-bracket-v1'
+POLICY='original-gardner-finite-domain-triggered-merit-bracket-v2'
 MODULE='hybrid_gardner_finite_backtracking'
 NATIVE='hybrid_gardner_finite_native'
-NATIVE_TAG=b'S5GFB041'
+NATIVE_TAG=b'S5GFB042'
 
 
 def source():
@@ -111,7 +111,7 @@ contains
   subroutine gardner_numerical_checkpoint(unit,restoring)
     integer,intent(in)::unit
     logical,intent(in)::restoring
-    character(len=8),parameter::identity='S5GFB041'
+    character(len=8),parameter::identity='S5GFB042'
     character(len=8)::observed
     integer::ios
     if(restoring)then
@@ -159,23 +159,26 @@ def head_source(text):
     anchor='   implicit none';assert anchor in text
     text=text.replace(anchor,'   use '+MODULE+',only:finite_newton_trial,merit_bracket_next\n   use MOD_grid,only:layer\n   use MOD_MvG,only:iHWCKmodel\n'+anchor,1)
     anchor='   real(8)                          :: factmax, factmax1, sump, sum1, sumold, deviat, q1\n';assert text.count(anchor)==1
-    text=text.replace(anchor,anchor+'   real(8)::gardner_lower,gardner_upper,gardner_mass_origin\n   integer::gardner_halvings\n   logical::gardner_trial_valid\n')
+    text=text.replace(anchor,anchor+'   real(8)::gardner_lower,gardner_upper,gardner_mass_origin,gardner_trial_factor\n   integer::gardner_halvings\n   logical::gardner_trial_valid,gardner_domain_active\n')
     anchor='      factor = 1.0d0';assert text.count(anchor)==1
-    text=text.replace(anchor,anchor+'\n      gardner_lower=0d0;gardner_upper=1d0\n      gardner_mass_origin=sum(F(1:NN))')
+    text=text.replace(anchor,anchor+'\n      gardner_lower=0d0;gardner_upper=1d0\n      gardner_mass_origin=sum(F(1:NN))\n      gardner_domain_active=.false.')
     anchor='            factmax1 = min(1.0d0, 1.0d0 / factmax)';assert text.count(anchor)==1
-    text=text.replace(anchor,'            factmax1 = min(factor, 1.0d0, 1.0d0 / factmax)')
+    text=text.replace(anchor,anchor+'\n            if(gardner_domain_active)factmax1=min(factor,factmax1)')
     anchor='!        update theta';assert text.count(anchor)==1
-    extra="""         if(fldtmin.and.numbit>MaxIt)factor=min(factor,factmax1)
+    extra="""         gardner_trial_factor=factor
+         if(fldtmin.and.numbit>MaxIt)gardner_trial_factor=factmax1
          call finite_newton_trial(hold(1:NN),difh(1:NN),layer(1:NN),iHWCKmodel,cofgen(:,1:NN), &
-              factor,h(1:NN),gardner_upper,gardner_trial_valid,gardner_halvings)
+              gardner_trial_factor,h(1:NN),gardner_upper,gardner_trial_valid,gardner_halvings)
          if(.not.gardner_trial_valid)error stop 'Unrepresentable original Gardner Newton direction'
+         if(gardner_halvings>0)gardner_domain_active=.true.
+         if(gardner_domain_active)factor=gardner_trial_factor
          if(gardner_halvings>0)write(*,'(a,2i8,3es25.17e3)') &
               'GARDNER_FINITE_DOMAIN_REFUSAL41',numbit,gardner_halvings,t1900,dt,factor
 
 """
     text=text.replace(anchor,extra+anchor)
     anchor='         factor = factor / 3.0d0';assert text.count(anchor)==1
-    text=text.replace(anchor,'         call merit_bracket_next(gardner_mass_origin,sum1,sump,gardner_lower,gardner_upper,factor)')
+    text=text.replace(anchor,'         if(gardner_domain_active)then\n            call merit_bracket_next(gardner_mass_origin,sum1,sump,gardner_lower,gardner_upper,factor)\n         else\n'+anchor+'\n         endif')
     return text
 
 
@@ -195,15 +198,15 @@ def macro_source(text):
 def restore_head_source(text,project):
     if require_project(project) is None:return text
     candidate=text
-    parts=['   use '+MODULE+',only:finite_newton_trial,merit_bracket_next\n','   use MOD_grid,only:layer\n','   use MOD_MvG,only:iHWCKmodel\n','   real(8)::gardner_lower,gardner_upper,gardner_mass_origin\n','   integer::gardner_halvings\n','   logical::gardner_trial_valid\n','      gardner_lower=0d0;gardner_upper=1d0\n','      gardner_mass_origin=sum(F(1:NN))\n']
+    parts=['   use '+MODULE+',only:finite_newton_trial,merit_bracket_next\n','   use MOD_grid,only:layer\n','   use MOD_MvG,only:iHWCKmodel\n','   real(8)::gardner_lower,gardner_upper,gardner_mass_origin,gardner_trial_factor\n','   integer::gardner_halvings\n','   logical::gardner_trial_valid,gardner_domain_active\n','      gardner_lower=0d0;gardner_upper=1d0\n','      gardner_mass_origin=sum(F(1:NN))\n','      gardner_domain_active=.false.\n']
     for part in parts:
         if text.count(part)!=1:raise ValueError('Foreign complete Gardner numerical HeadCalc extension')
         text=text.replace(part,'')
-    start='         if(fldtmin.and.numbit>MaxIt)factor=min(factor,factmax1)'
+    start='         gardner_trial_factor=factor'
     end='!        update theta'
     if text.count(start)!=1 or text.count(end)!=1:raise ValueError('Foreign complete Gardner finite trial seam')
     lo=text.index(start);hi=text.index(end,lo);text=text[:lo]+text[hi:]
-    for after,before in [('factmax1 = min(factor, 1.0d0, 1.0d0 / factmax)','factmax1 = min(1.0d0, 1.0d0 / factmax)'),('         call merit_bracket_next(gardner_mass_origin,sum1,sump,gardner_lower,gardner_upper,factor)','         factor = factor / 3.0d0')]:
+    for after,before in [('            if(gardner_domain_active)factmax1=min(factor,factmax1)\n',''),('         if(gardner_domain_active)then\n            call merit_bracket_next(gardner_mass_origin,sum1,sump,gardner_lower,gardner_upper,factor)\n         else\n         factor = factor / 3.0d0\n         endif','         factor = factor / 3.0d0')]:
         if text.count(after)!=1:raise ValueError('Foreign complete Gardner numerical bracket body')
         text=text.replace(after,before)
     if head_source(text)!=candidate:raise ValueError('Incomplete Gardner numerical source roundtrip')
@@ -232,4 +235,4 @@ def apply_build(output,donor_build,project,patched):
 
 def metadata(project=None):
     domain=None if project is None else require_project(project)
-    return dict(policy=POLICY,numerical_owner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),generated_component_sha256=hashlib.sha256(source().encode('cp1252')).hexdigest(),generated_native_identity_sha256=hashlib.sha256(native_source().encode('cp1252')).hexdigest(),native_identity=NATIVE_TAG.decode(),domain=domain,physical_equations_changed=False,original_thresholds_relaxed=False,retained_state=False,whole_host_qualified=False,original_Jacobian_direction_preserved=True,original_MaxBackTr_full_merit_evaluations_preserved=True,finite_domain_prechecks_do_not_evaluate_original_physics=True,late_DTMIN_original_cap_composed_with_actual_backtracking_factor=True,finite_trial_refusal_marker='GARDNER_FINITE_DOMAIN_REFUSAL41')
+    return dict(policy=POLICY,numerical_owner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),generated_component_sha256=hashlib.sha256(source().encode('cp1252')).hexdigest(),generated_native_identity_sha256=hashlib.sha256(native_source().encode('cp1252')).hexdigest(),native_identity=NATIVE_TAG.decode(),domain=domain,physical_equations_changed=False,original_thresholds_relaxed=False,retained_state=False,whole_host_qualified=False,original_Jacobian_direction_preserved=True,original_MaxBackTr_full_merit_evaluations_preserved=True,finite_domain_prechecks_do_not_evaluate_original_physics=True,ordinary_finite_backtracking_literal_unless_actual_domain_refusal=True,domain_bracket_flag_local_and_reset_per_Newton_iteration=True,late_DTMIN_original_cap_literal_unless_actual_domain_refusal=True,finite_trial_refusal_marker='GARDNER_FINITE_DOMAIN_REFUSAL41')
