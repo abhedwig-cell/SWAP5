@@ -1,0 +1,76 @@
+{
+  "status": "OPTIONAL_NATIVE_MATERIAL_HISTORY_OWNERSHIP_QUALIFIED_PROVIDER_AND_PRODUCTION_CODEC_OPEN",
+  "source_checkpoint": "8670152098f75c76dc66fe808048c087675688ad",
+  "native_state": "src/runtime/mod_macropore_continuation_state.f90",
+  "optional_member": "material_history",
+  "schema": 1,
+  "new_types": [
+    "macropore_material_history_t",
+    "macropore_material_patch_t",
+    "macropore_material_frame_t",
+    "macropore_material_closed_epoch_t"
+  ],
+  "owned_history": [
+    "Per-cell common T, fixed reference volume and active epoch/begin time",
+    "Per-patch domain/node/stable physical material ID, source-frame ID, physical wet birth, absorption activation, S0, actual birth reference and support interval",
+    "Disposition and closing time/reference, plus separate closed-epoch reference records",
+    "Raw chronological per-cell theta, capacity and contact endpoint frames; geometry/source-rule meaning bound by immutable external identities",
+    "Physical time, physics/source identities, lineage and revision"
+  ],
+  "ownership_contract": "Optional member participates in initialize/clear, readiness, intrinsic deep assignment/copy, bitwise same_values and logical payload bytes. No legacy scalar is reinterpreted or converted.",
+  "validation_scope": "Structural and declared-history consistency: finite/nonnegative values, dimensions, chronological frames ending at accepted time, explicit frame/epoch references, active birth T<=common T, closed epoch records, and ordered material/activation identity. This does not independently reconstruct or prove actual S0/Tbirth from nonlinear hydraulic history.",
+  "physical_contact_activation": "Same physical material ID may survive a saturation closure and reactivate with a later absorption epoch, retaining exact physical wet birth and fixed support. Reuse after dry or geometry death is refused. Reopened zero S0 is retained as explicit state.",
+  "history_bound": {
+    "maximum_records_per_array": 20000,
+    "meaning": "New exact-memory allocation ceiling, not an increase of a solver/source-work budget. No truncation or moment compression.",
+    "validation_complexity": "Linear frame/patch ordering checks and indexed frame lookup; binary closed-epoch lookup, avoiding pairwise history scans."
+  },
+  "native_controls": {
+    "identity_shape_and_bitwise_mutation_controls": 25,
+    "deep_copy_no_alias": true,
+    "closed_epoch_copy_and_reference_change_detected": true,
+    "physical_contact_survives_saturation_reactivation": true,
+    "clear_and_legacy_initialize_remove_optional_history": true,
+    "legacy_array_payload_bytes": 184,
+    "optional_fixture_payload_bytes": 812
+  },
+  "selected_reference_proposal": {
+    "input": "Actual qualified two-domain/two-cell S3WG0001 geometry; explicitly declared uniform material patches and a fixed-capacity 1->1.01day reference increment.",
+    "rejection": "Actual source cap5: first patch reference accumulated only in a local candidate; second patch query exhausts budget at work6. Candidate remains unpublished, accepted complete state bitwise exact.",
+    "retry": "Cap20000 computes4patches/work12; direct and retried typed candidates, including raw appended frames, common reference, time and revision, are bitwise identical.",
+    "limitation": "Reference-only proposal in the qualification probe, not a production provider or a real coupled hydraulic rejection/step. No actual-water exchange or mass claim."
+  },
+  "legacy_guards": {
+    "source_sha256": {
+      "src/runtime/mod_macropore_single_column_runtime.f90": "ee128a8474f8f214f696b8ed5ae25c6ed0487966709f6083a0c08bee309ba9fe",
+      "src/runtime/mod_macropore_standard_rate_adapter.f90": "b6f8322f81ba15b110f3294ed0782082973998addcc47274307a47a8cb870383",
+      "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": "37d683a365ccbf1482c581e88bdf115113bb06e7611c0789abfbdef7ce48162e"
+    },
+    "source_verified": "Old runtime, scalar adapter and scalar history update explicitly refuse the optional new-law state until an explicit new provider is wired.",
+    "empirical_new_history_full_runtime_test": false
+  },
+  "default_regression": "Existing tests/fpm/test_ppa_wu05_migmac02_provider_geometry.f90 compiled and executed O0checked/O2 with changed native state; passes. This is the geometry/provider regression, not every application or a new-law full runtime test.",
+  "O0_O2_reported_fields_exact": true,
+  "reported_fields": [
+    "25",
+    "6",
+    "12",
+    "184",
+    "812",
+    "1.01984193558713994E-03",
+    "1.01973722807215247E-03"
+  ],
+  "route_cap_seconds": 20,
+  "maximum_route_seconds": 12.828874799888581,
+  "source_work_cap": 20000,
+  "runtime_legacy_default_behavior_changed": false,
+  "new_history_rate_provider_wired": false,
+  "production_codec_extended": false,
+  "full_native_restart_qualified": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "canonical_admission": false,
+  "full_macro_goal_achieved": false,
+  "next": "Implement the native common-reference evaluation/provider against the owned accepted history, preserving actual source quadrature and nonlinear birth T. Exercise it through same-state candidate construction and actual coupled acceptance. Extend the production persistence adapter with explicit identity/schema and qualify fresh-process continuation; then advance the original application gates."
+}

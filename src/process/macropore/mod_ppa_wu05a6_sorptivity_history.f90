@@ -61,6 +61,7 @@ contains
     real(real64)::time,delta_root,sorp,theta_ref
 
     ok=.false.
+    if(allocated(accepted_macro%material_history).or.allocated(candidate_macro%material_history))return
     if(.not.request%valid() .or. .not.accepted_macro%ready() .or. .not.candidate_macro%ready())return
     nd=request%num_domains
     n=request%num_nodes

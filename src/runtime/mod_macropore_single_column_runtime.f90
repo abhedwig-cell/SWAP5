@@ -145,6 +145,11 @@ contains
     type(macropore_reduction_continuation_t)::reduction_attempt,reduction_next
 
     result=macropore_runtime_result_t()
+    if(allocated(accepted_macro%material_history))then
+      ! New-law state is not a request to apply the legacy scalar operator.
+      result%status=MACRO_RUNTIME_FAILED
+      return
+    endif
     if(.not.policy%valid())then
       result%status=MACRO_RUNTIME_FAILED
       return

@@ -280,6 +280,9 @@ contains
 
     ok=.false.
     if(.not.accepted_macro%ready() .or. .not.geometry%valid .or. .not.macro_view%valid)return
+    ! Distributed material history requires its explicit common-reference
+    ! provider; the legacy scalar adapter must not silently consume it.
+    if(allocated(accepted_macro%material_history))return
     n=accepted_macro%num_nodes
     nd=accepted_macro%num_domains
     if(matrix%active_nodes/=n .or. size(z)/=n .or. size(dz)/=n .or. step_duration<=0.0_real64)return
