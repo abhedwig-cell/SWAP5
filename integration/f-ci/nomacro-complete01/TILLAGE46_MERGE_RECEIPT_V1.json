@@ -1,0 +1,143 @@
+{
+  "status": "ACTUAL_CANONICAL_UNIFORM_HORIZON_TILLAGE46_HOST_NATIVE_PUBLIC_AND_TRUE_PARENT_ADMISSION_VERIFIED",
+  "canonical_admission": true,
+  "actual_PR": 1839,
+  "previous_canonical": "4847907ec058c851b08d77a8e500fb205a3a13d3",
+  "qualified_candidate": "c9e0c189310d95b89906b9e33ebc11c6d3f4bf4d",
+  "synthetic_merge": "c2c9aa15b5e1b99fa1b44b3fded31a0eaa39d7da",
+  "actual_merge": "90e18e06c81900bc385bf6d4f5201005d5749cfa",
+  "ordered_parents": [
+    "4847907ec058c851b08d77a8e500fb205a3a13d3",
+    "c9e0c189310d95b89906b9e33ebc11c6d3f4bf4d"
+  ],
+  "whole_tree": "580035c3dffed41ddec66917b82cf696c003f598",
+  "actual_source_anchor": "cfb274ef71cd7e26398669ced86fc88a7050006f",
+  "qualified_raw_data": "a7c3bb406c945397dd98f750dd0dcb56d92df651",
+  "qualified_raw_records": {
+    "TILLAGE46_ORIGINAL_INTEGER_DENSITY_REFUSAL_RAW_V1": {
+      "sha256": "f222e53f46163af61e7e9c9e5969b1b40403e8f22460be18c7ad900f3da85ee4",
+      "bytes": 1536016,
+      "manifest_sha256": "610e303ff3bd65234540559e9e11314fca62a1485a784caa4f1302e89638ada1"
+    },
+    "TILLAGE46_QUALIFICATION_CI_CUSTODY_RAW_V1": {
+      "sha256": "e94aa261dbdfd3b0ddded4c6ed1192c18f756b79adc18743ab48eb0ead85e787",
+      "bytes": 608070,
+      "manifest_sha256": "7fe67b84810e52945f4dafba1505dd2756e603cc452b21d7df23ec73800e699b"
+    },
+    "TILLAGE46_UBUNTU_O0_CONTROLS_ORIGINAL_V1": {
+      "sha256": "99ecf3e73f501c797198ce868ec73baa6f965814a6bdaffbba7c23da86a9a801",
+      "bytes": 33104396,
+      "manifest_sha256": "c1ad94c4110a2683732d58a853ca7f9f46639893d5ec33b554eb2ff5dbc8e24c"
+    },
+    "TILLAGE46_UBUNTU_O0_ORIGINAL_ARTIFACT_V1": {
+      "sha256": "07d0f5064a30597d3c239d26d98e811b4ba33d52c50464b64ac15c45d78a6d49",
+      "bytes": 70449075,
+      "manifest_sha256": "5e40327294ba71d7da4c51cba74602208b0833f4ebf137de66943da3e7596c39"
+    },
+    "TILLAGE46_UBUNTU_O2_CONTROLS_ORIGINAL_V1": {
+      "sha256": "e464082a36c2a2b1f566b4a4ca3e07301c2cab5007a6c8bf34054fd7673b9af5",
+      "bytes": 33103227,
+      "manifest_sha256": "ca8b360f7f36b0f74c1e4f01cc9f4597bf4dea63b06ba362082512ce58ccfd07"
+    },
+    "TILLAGE46_UBUNTU_O2_ORIGINAL_ARTIFACT_V1": {
+      "sha256": "0c8f5595297015dc7426f4a99a97f93d588cb96a8178f34a2207f2d757a6b72a",
+      "bytes": 70869431,
+      "manifest_sha256": "6d6f392292f2a022ffb9632bba933b8cc69cf9c5aa0393f7d5126ae64faa12b3"
+    },
+    "TILLAGE46_WINDOWS_O0_HOST_COHORT_RAW_V1": {
+      "sha256": "dbbbb1f6a005542ef84a796e67c640230b4acbea6b8f7df26b04f9520d77c2f0",
+      "bytes": 64116585,
+      "manifest_sha256": "e025cf9b64cb009991870903de0cbee93fafb1dd33d408a09baea11a75e7f49a"
+    },
+    "TILLAGE46_WINDOWS_O2_HOST_COHORT_RAW_V1": {
+      "sha256": "a98f3a1029e422c8c6741f24f8075270a4965bd6fceb120f8e42bc6f0a299d55",
+      "bytes": 63924555,
+      "manifest_sha256": "b1602ba092167935890206497168fe7b7122b4be424cc3e007e44f8a4a9aacff"
+    },
+    "TILLAGE46_WINDOWS_TARGETED_CONTROLS_RAW_V1": {
+      "sha256": "6be39c9f474cd235ade1ac8aac220ab28b6eec585d6e92b851b4e0254784a97e",
+      "bytes": 59836483,
+      "manifest_sha256": "c757b42a63ad8921a1845851e8970252fc3a08fd766137ac7a488988cbd9e7ca"
+    }
+  },
+  "current_source_controls_data": "425a8b33c927b84fd105bd064fe8eb2a5de0f098",
+  "current_source_controls_archive_sha256": "d0ebe531e8937e521f64833c0655b1326669300aedd4bb9fe58f36c833666e97",
+  "premerge_CI_data": "9c652828ae49974df960b090505bb845fdc73482",
+  "premerge_CI_archive_sha256": "b2f451470e0d37c49334d806665256f3b992ffd32b05a772ba67233c74ada929",
+  "admission_archive": {
+    "archive": "TILLAGE46_ADMISSION_RAW_V1.zip",
+    "bytes": 4095842,
+    "sha256": "b6df99407913b54ad6c60d1e70d3db62c1918d0ddca669bb7c1ee4708cae546e"
+  },
+  "actual_commands": {
+    "CURRENT_SOURCE02_PUBLIC": {
+      "record": "TILLAGE46_CURRENT_SOURCE02_PUBLIC_V1.json",
+      "record_sha256": "dbe07017a319b9b517b453a0da98dc3555944329e9e95771d4ebc6e947380ed4",
+      "stdout_sha256": "c87b9e49131716f30d9e1fc2b6addf6e09acafd99b55179376387a7093e9f05c",
+      "seconds": 435.19881250010803,
+      "actual_HEAD": "c9e0c189310d95b89906b9e33ebc11c6d3f4bf4d"
+    },
+    "CURRENT_SOURCE02_PUBLICATION": {
+      "record": "TILLAGE46_CURRENT_SOURCE02_PUBLICATION_V1.json",
+      "record_sha256": "90e94a87f2476100c024140554bfac671a9e8c2b127590943662825274b48082",
+      "stdout_sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7",
+      "seconds": 434.83691219985485,
+      "actual_HEAD": "c9e0c189310d95b89906b9e33ebc11c6d3f4bf4d"
+    },
+    "ACTUAL_MERGE1_PUBLIC": {
+      "record": "TILLAGE46_ACTUAL_MERGE1_PUBLIC_V1.json",
+      "record_sha256": "5db124ab9fbaca9a437282a7ba4edff9b845d90dd9672da978067061826cbaf5",
+      "stdout_sha256": "8426cc8443a3ce775d143bc3dc45ce46aa71c1df39a3191c0ec9834becdc8bbd",
+      "seconds": 658.9439311004244,
+      "actual_HEAD": "90e18e06c81900bc385bf6d4f5201005d5749cfa"
+    },
+    "ACTUAL_MERGE1_PUBLICATION": {
+      "record": "TILLAGE46_ACTUAL_MERGE1_PUBLICATION_V1.json",
+      "record_sha256": "e0396f85c0adbd80edcb3862e3345fff805c8fff86b1bd44992460c3efa4d615",
+      "stdout_sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7",
+      "seconds": 630.2502442002296,
+      "actual_HEAD": "90e18e06c81900bc385bf6d4f5201005d5749cfa"
+    }
+  },
+  "successful_PR_workflows": 14,
+  "successful_PR_checks": 28,
+  "skipped_PR_checks": 17,
+  "successful_canonical_push_workflows": 4,
+  "successful_canonical_push_jobs": 5,
+  "skipped_canonical_push_jobs": 16,
+  "terminal_PR_connector_decoded_logs": 27,
+  "terminal_PR_original_HTTP_logs": 1,
+  "terminal_canonical_connector_decoded_logs": 4,
+  "terminal_canonical_original_HTTP_logs": 1,
+  "CI_log_transport": "Official exact API responses; PR27 connector Unicode/UTF8 logs and one original direct HTTP response after connector transport failure; canonical transport is recorded per job",
+  "actual_host_contexts": 84,
+  "actual_primary_days": 2940,
+  "actual_cold_windows": 348,
+  "daily_native_samples": 2940,
+  "actual_compiled_native_refusals": 504,
+  "actual_public_interface_endpoints": 192,
+  "actual_early_whole_public_refusals": 144,
+  "twenty_eight_prior_horizon_program_flags_and_provider_bridges_exact": true,
+  "four_real_two_commit_same_body_negative_roles": [
+    "SOURCE",
+    "RAW",
+    "INHERITED",
+    "PUBLICATION"
+  ],
+  "current_ordinary_publication_negative_replay_selected": true,
+  "synthetic_management_and_matching_user_authorized": true,
+  "authentic_historical_field_case": false,
+  "original_source_BUILD_or_reader_identities_rebound": false,
+  "original_failure_or_censor_roles_reclassified": false,
+  "physical_reference": "tillage-density-hydraulic-reference38-v1",
+  "physical_reference_SHA256": "b7798e9a377756835da18f8c2958794983c7b4f70237082053b315c539939190",
+  "physical_equations_or_nraidt_substitution_changed": false,
+  "fixed_RC3_changed": false,
+  "named_release_readiness": "QUALIFIED_TECHNICAL_ONLY_FIXED_RC3",
+  "functional_completeness": "PARTIAL_DENOMINATOR_UNKNOWN",
+  "scientific_equivalence": "NOT_QUALIFIED",
+  "historical_family_and_gap_counts": "UNKNOWN",
+  "original_tillage_solute_hysteresis_refusals_remain_original_exclusions_not_migration_gaps": true,
+  "next_independent_batch": "Seven-event three-type mixed complete-horizon calendars with separate corrected reader and original warm producer controls",
+  "goal_remains_active": true
+}
