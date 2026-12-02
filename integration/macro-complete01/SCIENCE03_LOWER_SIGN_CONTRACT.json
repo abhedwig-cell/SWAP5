@@ -1,0 +1,140 @@
+{
+  "status": "FOCUSED_CONTINUOUS_BIRTH_LOWER_SIGN_CONTRACT_AND_LITERAL_REPLAY_NOT_IMPLEMENTED",
+  "source_parent": "93da43abd6",
+  "profiles": {
+    "O0": {
+      "native_seconds": 1.9258901998400688,
+      "analytical_audit": {
+        "status": "EXACT_PRIVATE_LOWER_POSITIVE_SIGN_ANALYTICAL_BOUND_DIAGNOSTIC_PASS",
+        "chronological_derivative_upper": "0.000014413702395001908452598176013826999181712483705678835819599961344090099960354196",
+        "derivative_contributions": [
+          {
+            "begin": "1",
+            "end": "1.0000019073486328125",
+            "Q0": "0.000015703291942063122536837137170802564351184030321789556369226802272423531603089430",
+            "Q1": "0.000012733019103710421868441343478022453495518712100402961403368509504863166275504411",
+            "own": "7.4746720737768094953410201210700418585741299439002801322686231376294764509194771E-7",
+            "after": "6.0608401512577786540555015273863869185240538930688628884850038042865635036975408E-7"
+          },
+          {
+            "begin": "1.0000019073486328125",
+            "end": "1.000003814697265625",
+            "Q0": "0.000011206592983621664389818069181818765983132143329468224226865341235645445153383750",
+            "Q1": "0.0000085941385662814443564388144769020733313574002133803593494723563745553964381137308",
+            "own": "5.5076515190323058176097060053221185194035958091131937127072407011435413307691688E-7",
+            "after": "4.2237208399180960092093738292415965071894003441555879755857188858948801636949579E-7"
+          },
+          {
+            "begin": "1.000003814697265625",
+            "end": "1.00000476837158203125",
+            "Q0": "0.0000072407429793038056568949712602759808274990810923765191626757961006516833862304310",
+            "Q1": "0.0000059548953709531108564062651127491043643586236960063571175404098970237486306495327",
+            "own": "2.5519814057652479108179709192786934533971423323251597829526237050139922245183125E-7",
+            "after": "2.0987876939407039478076493873447523019820960015206215841451358103997701065558998E-7"
+          },
+          {
+            "begin": "1.00000476837158203125",
+            "end": "1.0000057220458984375",
+            "Q0": "0.0000052954094888700740213032673117685656700130825856474218838406579589201033543725549",
+            "Q1": "0.0000040449536934108633661017239962939033721569554424332736356554821927674494161013548",
+            "own": "1.8896619376385667558825301957722272754945122021741340738910202382220388090804891E-7",
+            "after": "1.4434379531976484105247450068648772414223788078667942645808018021956857311019850E-7"
+          },
+          {
+            "begin": "1.0000057220458984375",
+            "end": "1.00000667572021484375",
+            "Q0": "0.0000033967698328703259336183327721130977486274019192482728193874063541150326370295342",
+            "Q1": "0.0000021125504366951188431766798397797024901520793132901351465715361769497415057729940",
+            "own": "1.2254543516373755789614247039122871524436859722834729773695948237360903410296531E-7",
+            "after": "7.6214587760745964554774088188505768466410375589388131682928427799811585573179003E-8"
+          }
+        ],
+        "initial_excess_upper": "1.8768714738835464512888305938098971426226260537093008479181553815692631700873896E-7",
+        "past_excess_upper": "1.1383051454002496804663321859497740022780062380571535247384766272576407834901006E-9",
+        "pending_excess_upper": "1.3104654196354807905392468953440751376149597022469107154623783314354562970856807E-21",
+        "source_rate_upper": "0.038411631662029050093677783648999051023281976816303621517277971949996301520502165",
+        "native_source_rate": "0.03841163054211500782475496862389263696968555450439453125",
+        "native_rate_error": "1.138748542017766056198799472581912271883656574168741659747183803119696676731109619140625E-15",
+        "lower_residual_bound": "3.3153036651809677054074696393589707863332734874702469554457519795955927599034786E-8",
+        "native_lower_residual": "3.315303669176811287801190830833164557844838782330043613910675048828125E-8",
+        "interpolation_proxy_gap": "3.9958435823937211914741937715115652948597966584649230692325322400965214E-17",
+        "fp_allowance": "4.884981308350688777863979339599609375000E-13",
+        "scope": "Positive derivative endpoint proof for every affine historical frame and frozen post-frame roots. Continuous physical birth supports; no wall/source quadrature reinterpretation. Decimal80 mathematical evaluation of frozen binary64 inputs with explicit positive floating allowances; not a formal IEEE/libm certificate, final native candidate or time-convergence result.",
+        "full_macro_goal_achieved": false
+      }
+    },
+    "O2": {
+      "native_seconds": 0.6297468999400735,
+      "analytical_audit": {
+        "status": "EXACT_PRIVATE_LOWER_POSITIVE_SIGN_ANALYTICAL_BOUND_DIAGNOSTIC_PASS",
+        "chronological_derivative_upper": "0.000014413702395001908452598176013826999181712483705678835819599961344090099960354196",
+        "derivative_contributions": [
+          {
+            "begin": "1",
+            "end": "1.0000019073486328125",
+            "Q0": "0.000015703291942063122536837137170802564351184030321789556369226802272423531603089430",
+            "Q1": "0.000012733019103710421868441343478022453495518712100402961403368509504863166275504411",
+            "own": "7.4746720737768094953410201210700418585741299439002801322686231376294764509194771E-7",
+            "after": "6.0608401512577786540555015273863869185240538930688628884850038042865635036975408E-7"
+          },
+          {
+            "begin": "1.0000019073486328125",
+            "end": "1.000003814697265625",
+            "Q0": "0.000011206592983621664389818069181818765983132143329468224226865341235645445153383750",
+            "Q1": "0.0000085941385662814443564388144769020733313574002133803593494723563745553964381137308",
+            "own": "5.5076515190323058176097060053221185194035958091131937127072407011435413307691688E-7",
+            "after": "4.2237208399180960092093738292415965071894003441555879755857188858948801636949579E-7"
+          },
+          {
+            "begin": "1.000003814697265625",
+            "end": "1.00000476837158203125",
+            "Q0": "0.0000072407429793038056568949712602759808274990810923765191626757961006516833862304310",
+            "Q1": "0.0000059548953709531108564062651127491043643586236960063571175404098970237486306495327",
+            "own": "2.5519814057652479108179709192786934533971423323251597829526237050139922245183125E-7",
+            "after": "2.0987876939407039478076493873447523019820960015206215841451358103997701065558998E-7"
+          },
+          {
+            "begin": "1.00000476837158203125",
+            "end": "1.0000057220458984375",
+            "Q0": "0.0000052954094888700740213032673117685656700130825856474218838406579589201033543725549",
+            "Q1": "0.0000040449536934108633661017239962939033721569554424332736356554821927674494161013548",
+            "own": "1.8896619376385667558825301957722272754945122021741340738910202382220388090804891E-7",
+            "after": "1.4434379531976484105247450068648772414223788078667942645808018021956857311019850E-7"
+          },
+          {
+            "begin": "1.0000057220458984375",
+            "end": "1.00000667572021484375",
+            "Q0": "0.0000033967698328703259336183327721130977486274019192482728193874063541150326370295342",
+            "Q1": "0.0000021125504366951188431766798397797024901520793132901351465715361769497415057729940",
+            "own": "1.2254543516373755789614247039122871524436859722834729773695948237360903410296531E-7",
+            "after": "7.6214587760745964554774088188505768466410375589388131682928427799811585573179003E-8"
+          }
+        ],
+        "initial_excess_upper": "1.8768714738835464512888305938098971426226260537093008479181553815692631700873896E-7",
+        "past_excess_upper": "1.1383051454002496804663321859497740022780062380571535247384766272576407834901006E-9",
+        "pending_excess_upper": "1.3104654196354807905392468953440751376149597022469107154623783314354562970856807E-21",
+        "source_rate_upper": "0.038411631662029050093677783648999051023281976816303621517277971949996301520502165",
+        "native_source_rate": "0.03841163054211500782475496862389263696968555450439453125",
+        "native_rate_error": "1.138748542017766056198799472581912271883656574168741659747183803119696676731109619140625E-15",
+        "lower_residual_bound": "3.3153036651809677054074696393589707863332734874702469554457519795955927599034786E-8",
+        "native_lower_residual": "3.315303669176811287801190830833164557844838782330043613910675048828125E-8",
+        "interpolation_proxy_gap": "3.9958435823937211914741937715115652948597966584649230692325322400965214E-17",
+        "fp_allowance": "4.884981308350688777863979339599609375000E-13",
+        "scope": "Positive derivative endpoint proof for every affine historical frame and frozen post-frame roots. Continuous physical birth supports; no wall/source quadrature reinterpretation. Decimal80 mathematical evaluation of frozen binary64 inputs with explicit positive floating allowances; not a formal IEEE/libm certificate, final native candidate or time-convergence result.",
+        "full_macro_goal_achieved": false
+      }
+    }
+  },
+  "physical_definition": "Retain the chronological frozen positive reference rule and continuous physical wall births. At endpoint theta_s let A=gamma*Smax/normal^alpha, D=8*shape*P*Kh/diameter^2. The source is D*wet^2/2 plus initial, historical-grown and pending max(Phi-Darcy,0) excesses. Bound positive excess by Phi without locating a contact cut; no flux or accepted state is produced by a sign bound.",
+  "historical_clock_proof": "For affine frame deficit d(r)=d0+Delta*r and each positive source term with q=1-u^2, its own reference derivative is Cbase*width/sqrt(span)*sqrt(r)*Q(r), Q(r)=sum(seed*(1.5*z^alpha+alpha*Delta*r*q*z^(alpha-1))), z=d0+Delta*r*q, seed=w*u^2. Qprime has the sign of Delta because its bracket is 2.5*d0+(alpha+1.5)*Delta*r*q, bounded below by (1-alpha)*d0+(alpha+1.5)*d1 when Delta<0. Both endpoint Q values must be strictly positive with floating allowance. Thus own upper derivative uses max(Q0,Q1). After completion frozen positive roots have derivative <=Cbase*width/sqrt(span)*0.5*sum(w*z(1)^alpha). Sum the larger own/post bound over all frames plus the inherited initial root bound at first grown begin. This bounds all physical birth times through the query, not source atoms as physical walls.",
+  "past_excess_proof": "Let dt=query-accepted>0, Tnew>=0 and E be current-plus-birth reference and time rounding allowance. Every historical birth has age>=dt. Gap<=Mhist*age+Tnew+E, so Phi<=A/2*(Mhist+(Tnew+E)/dt)^alpha*age_max^(alpha-0.5). The actual positive cut quadrature in sqrt(age) is bounded by twice total physical grown width times this Phi upper bound: (hi-lo)*hi <= hi^2-lo^2. Factor2 is retained to cover the actual frozen positive rule without assuming exact integration.",
+  "pending_excess_proof": "The inherited future cache derivative upper plus 1.5*B*sqrt(dt)*sum(seed), its uniform mean error and roundoff bound the pending divided difference. The actual full-Phi rational map and partial-cut squared map both have Jacobian<=2. Hence pending excess<=2*pending_width*A*Mnew^alpha*dt^(alpha-0.5), with positive quadrature normalization allowance.",
+  "initial_and_row": "Bound the inherited initial excess using the same analytic linear-Darcy positive-part integral evaluated at current reference upper. Add Darcy and all padded excess bounds. With a fresh native affine lower-cell row, L=dmass-dt*(max(lower_rate,0)+source_upper)-row_rounding>0 certifies the positive lower sign. It is an inequality, never a measured residual/source value.",
+  "proposed_minimum": "Prepare a read-only historical derivative envelope in the existing opaque grown context, charging every frame/source term. An optional fallible point-bound query reuses its exact certified prefix and returns a distinct bound type, not a physical source result. Exact owner/config/node/horizon/point binding, failed/unavailable bound falls back to actual evaluation if remaining budget permits. Use upper-first preflight only in qualified scope. If L>0 it may seed safeguarded interpolation as a signed bound, every interior and final upper point remains a fresh actual source. Final reported adjacent signs must both be actual: if the lower endpoint still carries only a bound, evaluate it freshly before admission. Preserve final source receipt mint, all terminal/raw-reference/phase/rows/inventory gates and20000/64/256/20seconds limits.",
+  "scope": "One literal process input, five grown upper frames, fixed one-domain/default rational/Ksat/zero-source two-cell family. Native decoder replay matches private lower query O0/O2 including actual4167 source work. Independent Decimal80 envelope uses native certified prefix/cache values with their allowances and separately reconstructs all frame derivative bounds. Finite diagnostic and analytic contract; no formal IEEE/libm/all-quadrature certificate, charged native implementation or actual new FMR window qualification yet.",
+  "qualification": "Both checked/trapped O0 and plain O2 have exact replay and analytical audit. Conservative residual bound3.3153036651809677e-8 is below actual3.3153036691768113e-8. Full owner remains read-only. No original periods launched.",
+  "next": "Implement the separately typed fallible charged bound minimally in scratch context, test exact point/identity/horizon/budget/fallback controls and native-vs-independent envelope, then qualify actual same-window FMR outcome and own restart. Do not waive actual adjacent signs or mandatory final fresh source.",
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}

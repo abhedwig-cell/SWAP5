@@ -1,0 +1,71 @@
+{
+  "status": "PRIVATE_UPPER_FIRST_PREFLIGHT_SAVES_WORK_FIRST_HALF_PASSES_SECOND_HALF_REFUSES",
+  "source_parent": "93da43abd6",
+  "profiles": {
+    "O0": {
+      "snapshots": {
+        "private-half-macro.bin": {
+          "sha256": "d51aa80b5a5e8d8d8c22e7631d79413eae0504f62d5a876b18e2f7f12be2a38f",
+          "bytes": 1568
+        },
+        "private-half-matrix.bin": {
+          "sha256": "204d57e2952518ecc732a9b5693c2883110f45f80d61b76d4d630c10191987e3",
+          "bytes": 56
+        }
+      },
+      "preflight": [
+        "3",
+        "4579",
+        "upper-root-sign-not-negative",
+        "/",
+        "upper-root-sign-not-negative",
+        "1.0000057220458984",
+        "9.5367431640625000E-007"
+      ],
+      "root_preparations": [
+        " REFINE_ROOT_PREPARATION        18693   1.0000072503568340        1.0000072503568342        1.0825650166171395E-017  -4.8051517353246416E-018           1"
+      ],
+      "private_first_half_begin": 1.0000057220458984,
+      "private_first_half_end": 1.0000066757202148,
+      "retry_sha256": "e5b5a174338dbf73bb6ae6334226e221ce88bd78dc79353ff2fde0ecc1dca1b1",
+      "max_native_seconds": 3.531072699930519
+    },
+    "O2": {
+      "snapshots": {
+        "private-half-macro.bin": {
+          "sha256": "d51aa80b5a5e8d8d8c22e7631d79413eae0504f62d5a876b18e2f7f12be2a38f",
+          "bytes": 1568
+        },
+        "private-half-matrix.bin": {
+          "sha256": "204d57e2952518ecc732a9b5693c2883110f45f80d61b76d4d630c10191987e3",
+          "bytes": 56
+        }
+      },
+      "preflight": [
+        "3",
+        "4579",
+        "upper-root-sign-not-negative",
+        "/",
+        "upper-root-sign-not-negative",
+        "1.0000057220458984",
+        "9.5367431640625000E-007"
+      ],
+      "root_preparations": [
+        " REFINE_ROOT_PREPARATION        18693   1.0000072503568340        1.0000072503568342        1.0825650166171395E-017  -4.8051517353246416E-018           1"
+      ],
+      "private_first_half_begin": 1.0000057220458984,
+      "private_first_half_end": 1.0000066757202148,
+      "retry_sha256": "e5b5a174338dbf73bb6ae6334226e221ce88bd78dc79353ff2fde0ecc1dca1b1",
+      "max_native_seconds": 0.8499058000743389
+    }
+  },
+  "contract": "A valid upper residual>=0 violates the existing strict upper-negative bracket requirement regardless of the lower value. Test that necessary sign first and refuse this bracket without computing its lower endpoint. This proves neither global root nonexistence nor an admitted event. All actual source/error/root/fresh-source gates and one shared20000 counter remain.",
+  "qualification": "Private body replacement only; public modules exact. O0 checked/trapped and plain O2. Same own accepted retry checkpoint and exact full-owner rollback/direct-own-reader equivalence. Capture adds no model source work and has exact stdout against the ordering-only route. Each native invocation below20seconds.",
+  "actual": "No-bracket preflight7858->4579. First private half now completes. Second half reaches actual adjacent opposite signed native times with19713 work; mandatory final fresh source then exhausts20000 and refuses. Whole FMR window has no candidate and is not committed.",
+  "snapshot_scope": "The exact private first-half macro codec packet and matrix bit packet are preserved as process input for a focused diagnostic. They are not a full native FMR owner, accepted host checkpoint or new serialization contract.",
+  "next": "Independently replay this exact private input, derive and test a conservative inexpensive positive lower-endpoint sign bound, retaining final actual adjacent signs and mandatory final fresh source. Prototype and contract first; unchanged physics, tolerance, budget and route limits. Do not waive temporal phase disagreement.",
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}

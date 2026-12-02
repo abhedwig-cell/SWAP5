@@ -44,12 +44,37 @@ ADJACENT='''    subroutine adjacent_bracket(time,residual,done)
       enddo
     end subroutine
 '''
+ORIGINAL_ORDER='''    report%stage='lower-bound'
+    call value(lo,rl,wet,hs,source)
+    if(.not.alive)return
+    report%stage='upper-bound'
+    call value(hi,rh,wet,hs,upper)
+    if(.not.alive)return
+    if(rl<=0.or.rh>=0)then
+      report%stage='boundary-root-not-bracketed';return
+    endif
+'''
+UPPER_FIRST='''    report%stage='upper-bound'
+    call value(hi,rh,wet,hs,upper)
+    if(.not.alive)return
+    if(rh>=0)then
+      report%stage='upper-root-sign-not-negative';return
+    endif
+    report%stage='lower-bound'
+    call value(lo,rl,wet,hs,source)
+    if(.not.alive)return
+    if(rl<=0)then
+      report%stage='boundary-root-not-bracketed';return
+    endif
+'''
 
 
-def run(opt,candidate=False):
+def run(opt,candidate=False,upper_first=False,capture=False):
     b=json.loads((RAW/(opt+'-build.json')).read_text())
     number=1
-    kind='adjacent-candidate' if candidate else 'diagnostic'
+    kind='upper-first-capture' if capture else ('upper-first-candidate' if upper_first else ('adjacent-candidate' if candidate else 'diagnostic'))
+    any_candidate=candidate or upper_first
+    if upper_first:assert RAW.name=='source-receipt-continuation'
     while (Path(RES[opt]['path'])/f'worker-science03-refine-{kind}{number:03d}').exists():number+=1
     folder=Path(RES[opt]['path'])/f'worker-science03-refine-{kind}{number:03d}';folder.mkdir()
     for e in b['objects']:
@@ -83,6 +108,24 @@ def run(opt,candidate=False):
         if candidate and label.endswith('mod_macropore_arrival_location.f90') and not source.exists():
             a=text.index('    subroutine adjacent_bracket(');end=text.index('    subroutine grown_family_binding()',a)
             text=text[:a]+ADJACENT+text[end:]
+        if upper_first and label.endswith('mod_macropore_arrival_location.f90') and not source.exists():
+            assert text.count(ORIGINAL_ORDER)==1
+            text=text.replace(ORIGINAL_ORDER,UPPER_FIRST)
+            if capture:
+                marker_start='    prepared=arrival_preparation_t();report=arrival_location_report_t();limit=20000;used=0;alive=.true.'
+                interface='''    interface
+      subroutine capture_private_arrival_prefix(m,matrix)
+        import::macropore_continuation_state_t,soil_water_physical_state_t
+        type(macropore_continuation_state_t),intent(in)::m
+        type(soil_water_physical_state_t),intent(in)::matrix
+      end subroutine
+    end interface
+'''
+                assert text.count(marker_start)==1
+                text=text.replace(marker_start,interface+marker_start)
+                marker_ready='    if(.not.ok.or..not.associated(request%evaluation%constitutive))return'
+                assert text.count(marker_ready)==1
+                text=text.replace(marker_ready,marker_ready+'\n    call capture_private_arrival_prefix(accepted,request%base_state)')
         if source.exists():text=source.read_text()
         source.write_text(text.replace(marker,extra+marker))
         obj=folder/(source.stem+'.o')
@@ -94,7 +137,17 @@ def run(opt,candidate=False):
             object=str(obj),object_sha256=sha(obj),compile=recipe,public_modules_exact=True))
         replacements[label]=obj
     exe=folder/'diagnostic.exe'
-    link=command([COMPILER,'-'+opt,*[replacements.get(e['source'],e['object']) for e in b['objects']],'-o',exe],folder)
+    extra_objects=[];capture_build=None
+    if capture:
+        capture_source=REPO/'tests/macro_complete01/science03_capture_private_arrival.f90'
+        capture_object=folder/'capture.o'
+        flags=[f for f in b['objects'][0]['flags'] if not f.startswith(('-I','-J'))]+['-I'+str(folder),'-J'+str(folder)]
+        recipe=command([COMPILER,*flags,'-c',capture_source,'-o',capture_object],folder)
+        assert recipe['returncode']==0,recipe
+        capture_build=dict(source=str(capture_source),source_sha256=sha(capture_source),object=str(capture_object),
+            object_sha256=sha(capture_object),compile=recipe)
+        extra_objects.append(capture_object)
+    link=command([COMPILER,'-'+opt,*[replacements.get(e['source'],e['object']) for e in b['objects']],*extra_objects,'-o',exe],folder)
     assert link['returncode']==0,link
     index=1
     while (RAW/f'{opt}-{kind}{index:03d}').exists():index+=1
@@ -104,28 +157,43 @@ def run(opt,candidate=False):
     input_path=Path(old['runs'][0]['argv'][1])
     capsule=dest/'checkpoint.bin' if RAW.name=='time-refine18' else Path(old['runs'][0]['argv'][3])
     native=command([exe,input_path,'write',capsule,dest],dest)
+    (dest/'native.json').write_text(json.dumps(native,indent=2)+'\n')
     original=Path(old['folder'])
-    if not candidate:
+    if not any_candidate:
         assert native['stdout']==old['runs'][0]['stdout']
         for p in (original/'write').glob('*.bin'):assert (dest/p.name).read_bytes()==p.read_bytes()
-    else:
+    elif candidate:
         assert (dest/'checkpoint.bin').read_bytes()==(original/'checkpoint.bin').read_bytes()
+    else:
+        assert (dest/'retry.bin').read_bytes()==(original/'write/retry.bin').read_bytes()
     reader=None
-    if candidate:
+    if any_candidate:
         read_dest=dest/'read';read_dest.mkdir()
-        reader=command([exe,RAW/(opt+'-input.txt'),'read',dest/'checkpoint.bin',read_dest],read_dest)
-        assert reader['returncode']==native['returncode']!=0
-        assert (dest/'refusal-owner.bin').read_bytes()==(read_dest/'refusal-owner.bin').read_bytes()
+        own_capsule=dest/('retry.bin' if upper_first else 'checkpoint.bin')
+        reader=command([exe,input_path,'read',own_capsule,read_dest],read_dest)
+        (dest/'reader.json').write_text(json.dumps(reader,indent=2)+'\n')
+        assert reader['returncode']==native['returncode']
+        if native['returncode']==0:
+            assert upper_first and (dest/'continued.bin').read_bytes()==(read_dest/'continued.bin').read_bytes()
+        else:
+            assert (dest/'refusal-owner.bin').read_bytes()==(read_dest/'refusal-owner.bin').read_bytes()
         for root in (dest,read_dest):
             for before in root.glob('step*-before.bin'):
                 assert before.read_bytes()==before.with_name(before.name.replace('-before','-after')).read_bytes()
+        if capture:
+            for name in ('private-half-macro.bin','private-half-matrix.bin'):
+                assert (dest/name).read_bytes()==(read_dest/name).read_bytes()
+            previous=json.loads((RAW/(opt+'-upper-first-candidate.json')).read_text())
+            assert native['stdout']==previous['native']['stdout'] and reader['stdout']==previous['reader']['stdout']
     result=dict(replacements=compiled,link=link,native=native,reused_objects=b['objects'],
         executable=str(exe),executable_sha256=sha(exe),input_sha256=sha(input_path),
-        folder=str(dest),reader=reader,public_modules_exact=True,diagnostics_only=not candidate,full_macro_goal_achieved=False)
+        folder=str(dest),reader=reader,public_modules_exact=True,diagnostics_only=not any_candidate,
+        ordering_only_candidate=upper_first,capture_build=capture_build,full_macro_goal_achieved=False)
     (dest/(kind+'.json')).write_text(json.dumps(result,indent=2)+'\n')
     (RAW/(opt+'-'+kind+'.json')).write_text(json.dumps(result,indent=2)+'\n')
-    print(opt,'ADJACENT_CANDIDATE_RESULT' if candidate else 'READ_ONLY_PRIVATE_DIAGNOSTIC_EXACT',native['returncode'])
+    print(opt,kind,native['returncode'])
     print('\n'.join(l for l in native['stderr'].splitlines() if l.startswith((' REFINE',' ARRIVAL_PREFLIGHT'))))
 
 
-if __name__=='__main__':run(sys.argv[1],len(sys.argv)>2 and sys.argv[2]=='candidate')
+if __name__=='__main__':run(sys.argv[1],len(sys.argv)>2 and sys.argv[2]=='candidate',
+    len(sys.argv)>2 and sys.argv[2] in ('upper-first','upper-first-capture'),len(sys.argv)>2 and sys.argv[2]=='upper-first-capture')
