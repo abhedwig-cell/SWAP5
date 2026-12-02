@@ -38,6 +38,7 @@ module mod_macropore_arrival_source
   public::evaluate_arrival_front_source
   public::evaluate_grown_arrival_front_source
   public::prepare_grown_arrival_context
+  public::same_grown_arrival_context_binding
   interface
     function c_log1p(x) bind(C,name='log1p') result(y)
       import::c_double
@@ -205,6 +206,21 @@ contains
       middle=first+(last-first)/2
       total=positive_sum(values,first,middle)+positive_sum(values,middle+1,last)
     endif
+  end function
+  logical function same_grown_arrival_context_binding(a,b,accepted,config,node,day) result(ok)
+    type(grown_arrival_context_t),intent(in)::a,b
+    type(macropore_continuation_state_t),intent(in)::accepted
+    type(macropore_history_reference_config_t),intent(in)::config
+    integer,intent(in)::node
+    real(real64),intent(in)::day
+    ok=.false.
+    if(.not.a%valid.or..not.b%valid)return
+    if(.not.same_vector([a%end_day],[b%end_day]))return
+    if(.not.context_matches(a,accepted,config,node,day))return
+    if(.not.context_matches(b,accepted,config,node,day))return
+    ! These opaque immutable contexts share the exact deterministic
+    ! constructor inputs; no accepted state is held by an external pointer.
+    ok=.true.
   end function
   logical function context_matches(context,accepted,config,node,end_day) result(ok)
     type(grown_arrival_context_t),intent(in)::context

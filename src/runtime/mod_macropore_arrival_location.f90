@@ -41,6 +41,7 @@ contains
     type(soil_water_solve_request_t)::terminal
     type(arrival_source_result_t)::source,upper
     type(grown_arrival_context_t)::grown_context
+    type(arrival_source_evaluation_t)::final_source_evaluation
     type(material_age_cache_build_t)::context_report
     real(real64)::theta(2),k(2),c(2),dk(2),inc(2),h(2),base_k,area,conductance,drop,begin,dmass
     real(real64)::oldwet,capacity,height,lo,hi,mid,rl,rh,rm,wet,hs,age0,alpha,gamma,A,phi_upper,qmin,margin
@@ -184,7 +185,7 @@ contains
       endif
     enddo
     if(it>64)return
-    call value(hi,rh,wet,hs,source)
+    call value(hi,rh,wet,hs,source,capture=.true.)
     if(.not.alive.or.abs(rh)>2d-15)return
     if(grown)then
       if(rl<=0.or.rh>=0.or.hi-lo>spacing(lo))return
@@ -193,7 +194,7 @@ contains
     terminal=request;terminal%step_duration=hi-begin
     if(grown)then
       call prepare_static_prefix_arrival(terminal,accepted,geometry,config,inflow,shape,parallel,x,w,saturated,used, &
-        local,report%preparation,limit,grown_context)
+        local,report%preparation,limit,grown_context,final_source_evaluation)
     else
       call prepare_static_prefix_arrival(terminal,accepted,geometry,config,inflow,shape,parallel,x,w,saturated,used, &
         local,report%preparation,limit)
@@ -292,13 +293,14 @@ contains
       endif
       report%work_used=used
     end function
-    subroutine value(day,res,z,lower_head,s)
+    subroutine value(day,res,z,lower_head,s,capture)
       real(real64),intent(in)::day
       real(real64),intent(out)::res,z,lower_head
       type(arrival_source_result_t),intent(out)::s
+      logical,intent(in),optional::capture
       real(real64)::dt,a0,a1,lower_rate
       integer::remaining
-      logical::valid
+      logical::valid,mint
       res=0;z=0;lower_head=0;s=arrival_source_result_t()
       if(.not.charge(4))return
       dt=day-begin
@@ -323,7 +325,12 @@ contains
       if(remaining<=0)then
         valid=charge(1);return
       endif
-      if(grown)then
+      mint=.false.
+      if(present(capture))mint=capture
+      if(grown.and.mint)then
+        call mint_arrival_source_evaluation(request,accepted,config,grown_context,1,day,z, &
+          saturated%horizontal_conductivity(1),shape(1),x,w,used,limit,s,final_source_evaluation)
+      else if(grown)then
         call evaluate_grown_arrival_front_source(accepted,config,1,day,z,saturated%horizontal_conductivity(1),shape(1), &
           x,w,s,remaining,grown_context)
       else

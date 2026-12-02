@@ -277,3 +277,29 @@ physical law or uncertainty. Required wrong-key/horizon/budget/lifecycle and
 direct-fresh equivalence controls are listed before implementation. The
 receipt is not yet implemented or admitted, and no complete-window or
 time-convergence success is inferred from its potential work saving.
+
+`SCIENCE03_SOURCE_RECEIPT_QUALIFICATION.json` now qualifies that private
+runtime receipt. Minting executes the actual grown kernel and records its
+exact paid prefix; consumption validates five binding stages and invalidates
+the packet, including early native preparation failures. Thirty-five wrong
+bindings/lifecycle cases, genuine late mint/preparation failure and exact
+ordinary-fresh versus receipt source/matrix/macro/row/reference/closure/
+inventory comparisons pass O0/O2. Preparation work2322->1547; the existing
+whole grown native interval drops8362->7588 with exact physical output and
+genuine late refusal/direct smaller retry. Existing FMR accepted/cold/native
+owners and active/macro-free baselines remain exact after192-source closure.
+
+The actual own retry continuation's full private event now fits19234work.
+It is not a host commit: the FMR first-half ordinary route then refuses at
+20001work after14completed source evaluations. Its event preflight had spent
+7858 proving no strict arrival bracket. Both direct and own-restarted trials
+preserve the exact accepted owner and expose no rejected candidate. Full
+temporal/window admission therefore remains open.
+
+The next bounded test concerns evaluation order, not a new root criterion:
+an already valid upper residual>=0 cannot satisfy the required strict
+upper-negative bracket condition, whatever the lower evaluation returns.
+A private upper-first candidate must retain every actual source evaluation,
+strict bracket/root proof, fresh receipt and independent gate, and charge
+all actual work. This necessary-sign shortcut is not a proof of global root
+nonexistence or a waiver of an unresolved source bound.

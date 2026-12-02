@@ -36,7 +36,101 @@ module mod_macropore_arrival_preparation
     type(soil_water_solver_diagnostics_t)::right_diagnostics
   end type
   public::prepare_static_prefix_arrival
+  type,public::arrival_source_evaluation_t
+    private
+    logical::valid=.false.
+    integer::node=0,mint_end_work=0
+    type(arrival_preparation_t)::origin_binding
+    type(grown_arrival_context_t)::context
+    real(real64)::day=0,wet=0,kh=0,shape=0
+    real(real64),allocatable::x(:),w(:)
+    type(arrival_source_result_t)::source
+  contains
+    procedure::ready=>arrival_source_evaluation_ready
+  end type
+  public::mint_arrival_source_evaluation,consume_arrival_source_evaluation
 contains
+  pure logical function arrival_source_evaluation_ready(self) result(ok)
+    class(arrival_source_evaluation_t),intent(in)::self
+    ok=self%valid
+  end function
+  subroutine mint_arrival_source_evaluation(request,accepted,config,context,node,day,wet,kh,shape,x,w, &
+      prior_work,limit,source,receipt)
+    type(soil_water_solve_request_t),intent(in)::request
+    type(macropore_continuation_state_t),intent(in)::accepted
+    type(macropore_history_reference_config_t),intent(in)::config
+    type(grown_arrival_context_t),intent(in)::context
+    integer,intent(in)::node,prior_work,limit
+    real(real64),intent(in)::day,wet,kh,shape,x(:),w(:)
+    type(arrival_source_result_t),intent(out)::source
+    type(arrival_source_evaluation_t),intent(out)::receipt
+    type(arrival_source_evaluation_t)::local
+    logical::ok
+    source=arrival_source_result_t()
+    if(limit<1.or.limit>20000.or.prior_work<0.or.prior_work>limit)return
+    source%work_used=1
+    if(limit-prior_work<2)then
+      source%status=2;source%stage='work-limit';source%work_used=limit-prior_work+1;return
+    endif
+    if(.not.associated(request%parameters))return
+    call validate_soil_water_request(request,ok)
+    if(.not.ok)return
+    if(request%base_state%active_nodes/=2.or.node/=1)return
+    call evaluate_grown_arrival_front_source(accepted,config,node,day,wet,kh,shape,x,w,source,limit-prior_work-1,context)
+    source%work_used=source%work_used+1
+    if(.not.source%valid)return
+    local%origin_binding%valid=.true.;local%origin_binding%origin_macro=accepted
+    local%origin_binding%origin_parameter_id=request%parameters%parameter_set_id
+    local%origin_binding%origin_matrix=request%base_state
+    local%context=context;local%node=node;local%day=day;local%wet=wet;local%kh=kh;local%shape=shape
+    local%x=x;local%w=w;local%source=source;local%mint_end_work=prior_work+source%work_used
+    local%valid=.true.;receipt=local
+  end subroutine
+  subroutine consume_arrival_source_evaluation(receipt,request,accepted,config,context,node,day,wet,kh,shape,x,w, &
+      prior_work,limit,source,binding_work)
+    type(arrival_source_evaluation_t),intent(inout)::receipt
+    type(soil_water_solve_request_t),intent(in)::request
+    type(macropore_continuation_state_t),intent(in)::accepted
+    type(macropore_history_reference_config_t),intent(in)::config
+    type(grown_arrival_context_t),intent(in)::context
+    integer,intent(in)::node,prior_work,limit
+    real(real64),intent(in)::day,wet,kh,shape,x(:),w(:)
+    type(arrival_source_result_t),intent(out)::source
+    integer,intent(out)::binding_work
+    logical::available
+    source=arrival_source_result_t();binding_work=0
+    available=receipt%valid;receipt%valid=.false.
+    if(limit<1.or.limit>20000)return
+    if(.not.charge())return
+    if(.not.available)return
+    if(.not.charge())return
+    if(prior_work/=receipt%mint_end_work.or.prior_work<0.or.prior_work>20000)return
+    if(.not.charge())return
+    if(.not.receipt%origin_binding%matches_origin(accepted,request))return
+    if(.not.charge())return
+    if(node/=receipt%node)return
+    if(.not.same_words([day,wet,kh,shape],[receipt%day,receipt%wet,receipt%kh,receipt%shape]))return
+    if(.not.same_words(x,receipt%x).or..not.same_words(w,receipt%w))return
+    if(.not.charge())return
+    if(.not.same_grown_arrival_context_binding(context,receipt%context,accepted,config,node,day))return
+    source=receipt%source
+    ! Kernel work is already in the incoming prior_work; only binding_work
+    ! is newly charged. This receipt never becomes accepted/restart state.
+  contains
+    logical function charge() result(ok)
+      binding_work=binding_work+1
+      ok=binding_work<=limit.and.prior_work>=0.and.prior_work<=20000-binding_work
+      if(.not.ok)then
+        source%status=2;source%stage='work-limit'
+      endif
+    end function
+  end subroutine
+  pure logical function same_words(a,b) result(ok)
+    real(real64),intent(in)::a(:),b(:)
+    ok=.false.
+    if(size(a)/=size(b))return
+    ok=all(transfer(a,[0_int64],size(a))==transfer(b,[0_int64],size(b)))
+  end function
   pure logical function arrival_preparation_ready(self) result(ok)
     class(arrival_preparation_t),intent(in)::self
     ok=self%valid
@@ -77,7 +171,7 @@ contains
     macro_row=self%macro_row;inventory=self%inventory
   end subroutine
   subroutine prepare_static_prefix_arrival(request,accepted,geometry,config,inflow,shape,parallel,x,w, &
-      saturated,prior_work,prepared,report,work_limit,grown_context)
+      saturated,prior_work,prepared,report,work_limit,grown_context,source_evaluation)
     type(soil_water_solve_request_t),intent(in)::request
     type(macropore_continuation_state_t),intent(in)::accepted
     type(macropore_geometry_result_t),intent(in)::geometry
@@ -89,6 +183,8 @@ contains
     type(arrival_preparation_report_t),intent(out)::report
     integer,intent(in),optional::work_limit
     type(grown_arrival_context_t),intent(in),optional::grown_context
+    type(arrival_source_evaluation_t),intent(inout),optional::source_evaluation
+    type(arrival_source_evaluation_t)::local_evaluation
     type(arrival_preparation_t)::local
     type(arrival_source_result_t)::source
     type(macropore_history_reference_result_t)::reference
@@ -99,9 +195,12 @@ contains
     real(real64)::dt,day,theta(2),k(2),cap(2),dk(2),inc(2),src(2),sink(2),h(2),wet(2),oldwet(2)
     real(real64)::mass(2),delta,conductance,drop,intercept,at_one,slope,face,lower,reference_error
     real(real64)::a(2),b(2),diag(2),rhs(2),det,right_h(2),right_flux(2),base_k(2)
-    integer::limit,node,nf,remaining,view_work
+    integer::limit,node,nf,remaining,view_work,binding_work
     logical::ok
     prepared=arrival_preparation_t();report=arrival_preparation_report_t();limit=20000
+    if(present(source_evaluation))then
+      local_evaluation=source_evaluation;source_evaluation%valid=.false.
+    endif
     if(present(work_limit))limit=work_limit
     if(limit<1.or.limit>20000.or.prior_work<0)return
     report%work_used=prior_work
@@ -208,14 +307,20 @@ contains
     if(remaining<=0)then
       ok=charge(1);return
     endif
-    if(present(grown_context))then
+    if(present(source_evaluation))then
+      if(.not.present(grown_context))return
+      call consume_arrival_source_evaluation(local_evaluation,request,accepted,config,grown_context,1,day,wet(1), &
+        saturated%horizontal_conductivity(1),shape(1),x,w,prior_work,remaining,source,binding_work)
+      report%work_used=report%work_used+binding_work
+    else if(present(grown_context))then
       call evaluate_grown_arrival_front_source(accepted,config,1,day,wet(1),saturated%horizontal_conductivity(1),shape(1), &
         x,w,source,remaining,grown_context)
+      report%work_used=report%work_used+source%work_used
     else
       call evaluate_arrival_front_source(accepted,config,1,day,wet(1),saturated%horizontal_conductivity(1),shape(1), &
         x,w,source,remaining)
+      report%work_used=report%work_used+source%work_used
     endif
-    report%work_used=report%work_used+source%work_used
     if(.not.source%valid)then
       if(source%status==2)call budget_failure()
       return
