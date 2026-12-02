@@ -158,7 +158,7 @@ def immutable_reader_checks():
         for name in arrays:
             lines.append(" if(size("+left+name+")/=size("+right+name+"))error stop 'Changed immutable tillage reader shape'")
             lines.append(" if(any("+left+name+"/="+right+name+"))error stop 'Changed immutable tillage reader table'")
-        lines.append(" if(any("+left+"Date_tillage(1:"+left+"Ntill)/="+right+"Date_tillage(1:"+right+"Ntill)))error stop 'Changed immutable tillage event dates'")
+        lines.append(" if(any("+left+"Date_tillage(1:"+left+"Ntill+1)/="+right+"Date_tillage(1:"+right+"Ntill+1)))error stop 'Changed immutable tillage event dates'")
         lines.append(' if('+right+'i_n_model==3)then')
         for name in ['TAB_Rho_match','TAB_N_match']:
             lines.append("  if(size("+left+name+")/=size("+right+name+"))error stop 'Changed immutable matching table shape'")

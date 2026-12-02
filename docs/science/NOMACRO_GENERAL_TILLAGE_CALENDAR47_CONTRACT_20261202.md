@@ -37,3 +37,19 @@ admission. Local independent components may progress from its genuinely
 source-qualified predecessor. Functional closure remains
 PARTIAL_DENOMINATOR_UNKNOWN, scientific equivalence NOT_QUALIFIED; named fixed
 RC3 is unchanged. This batch and the outage do not finish the migration goal.
+
+New selected reader-context finding: the original reader derives the extra
+Date_tillage(Ntill+1) slot from tend+1, and the checkpoint stores/restores it.
+The existing input comparison checks only the scheduled1:Ntill dates. A genuine
+checksum-consistent last-slot mutation reaches READY under producer87160bca;
+its failed negative-test expectation, exact payload, stdout and source/BUILD
+identity remain a separate original observation. Prior qualified water/cold
+trajectories and selected refusal roles retain their recorded results.
+
+This batch strengthens the restore guard to compare the complete configured
+date array, including the derived end slot. Physical equations, writer bytes,
+native formats and input/calibration values remain unchanged. Preserve warm
+producer BUILD/native identities. Compile corrected reader bundles separately,
+verify a precise guard-only program inverse and genuine old-native acceptance,
+and exercise current native/public controls. No qualified full warm period is
+selected again solely for this restore validation change.
