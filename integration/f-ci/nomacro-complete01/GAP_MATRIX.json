@@ -5058,5 +5058,43 @@
     "receipt": "TILLAGE_COMPOSITION38_MERGE_RECEIPT_V1.json",
     "original_admission_data": "d9af2152ff3b32c61550ec3d08ba05063b4d3f97",
     "original_contexts_and_scientific_roles_unchanged": true
+  },
+  "tillage_multitype44": {
+    "status": "HOST_NATIVE_PUBLIC_QUALIFIED_CURRENT_PUBLIC_AND_CANONICAL_ADMISSION_PENDING",
+    "actual_parent": "acc76e66f62f85d0dce97d4d58d8734420762c78",
+    "actual_parent_admission": "ab7d1b3f7db4c69699b4812260f31d2254058d06",
+    "actual_raw_data": "558155a3c374178297fee529c288782eedf70223",
+    "scope": "Explicit original tillage density-hydraulic reference; complete first soil horizon, types1-2-1, all n-model1/2/3 and redistribution1/2; water, analytical1, no active macropores",
+    "actual_host_contexts": 28,
+    "actual_primary_days": 980,
+    "exact_cold_windows": 116,
+    "daily_native_samples": 980,
+    "compiled_native_refusals": 104,
+    "public_interface_endpoints": 64,
+    "early_public_refusals": 48,
+    "synthetic_inputs_explicitly_user_authorized": true,
+    "authentic_historical_field_case": false,
+    "original_source_BUILD_or_native_rebound": false,
+    "physical_equations_or_nraidt_substitution_changed": false,
+    "canonical_admission": false,
+    "full_historical_family_closed": "UNKNOWN",
+    "remaining": [
+      "Mixed/partial tillage depths and changing affected horizon",
+      "Tillage compositions with solute, hysteresis, frost/snow and unqualified bottom/drainage options",
+      "Authentic historical field datasets and externally supplied scientific matching/calibration coefficients"
+    ],
+    "next": "Complete current registered public/ordinary publication, real same-body refusals and actual canonical admission, then next independent process batch"
+  },
+  "tillage43_actual_admission": {
+    "status": "CANONICALLY_ADMITTED_BOUNDED_SYNTHETIC_ACTIVE_HOST",
+    "actual_merge": "acc76e66f62f85d0dce97d4d58d8734420762c78",
+    "PR": 1836,
+    "receipt_source": "ab7d1b3f7db4c69699b4812260f31d2254058d06",
+    "scope": "Single type complete first horizon",
+    "actual_host_contexts": 44,
+    "actual_primary_days": 1540,
+    "exact_cold_windows": 136,
+    "scientific_equivalence": "NOT_QUALIFIED",
+    "authentic_historical_field_case": false
   }
 }
