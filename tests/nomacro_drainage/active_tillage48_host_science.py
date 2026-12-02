@@ -47,7 +47,7 @@ def observe(profile,compiled,inputs,resolve_path=Path):
  event_days={(date.fromisoformat(v['DATE_TILLAGE'])-date.fromisoformat(start)).days+1:(int(v['TYPE_TILLAGE']),float(v['I_TILLAGE']),next(j for j,d in bottoms.items() if d==float(v['Z_TILLAGE']))) for v in events}
  assert all(float(v['Z_TILLAGE']) in bottoms.values() for v in events)
  cons=target=rate=None;selected_type=None
- water_policy=meta['identity']['water_polish_policy'];assert water_policy in ('strict-water-always-polish-v1','tillage-strict-water-1e-12-polish48-v1')
+ water_policy=meta['identity']['water_polish_policy'];assert water_policy in ('strict-water-always-polish-v1','tillage-strict-water-1e-12-polish48-v1','tillage-strict-water-1e-12-pond-jacobian48-v2')
  expected_binding=SHA(json.dumps(dict(inputs=sorted(inventory.items()),policy='tillage-saturated-redistribution-reference48-v1',physical=PHYSICAL,time='configured-dtmax-physical-growth-v2',water=water_policy,start=start,end=end,nodes=113),sort_keys=True,separators=(',',':')).encode())
  assert meta['identity']['active_tillage43']['binding']==expected_binding
  full=resolve_path(q['reused_actual_warm_profile']['path'])/'trajectory' if q.get('reused_actual_warm_profile') else profile/'trajectory'

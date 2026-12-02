@@ -107,7 +107,8 @@ def require_project(project):
         return None
     if policy not in POLICIES:raise ValueError('Active tillage requires explicit physical reference')
     from active_tillage48_water_polish import POLICY as TIGHT_POLISH
-    allowed_polish=('strict-water-always-polish-v1',TIGHT_POLISH) if policy==SATURATED_POLICY else ('strict-water-always-polish-v1',)
+    from active_tillage48_pond_polish import POLICY as POND_POLISH
+    allowed_polish=('strict-water-always-polish-v1',TIGHT_POLISH,POND_POLISH) if policy==SATURATED_POLICY else ('strict-water-always-polish-v1',)
     if project.time_step_policy!='configured-dtmax-physical-growth-v2' or project.water_polish_policy not in allowed_polish:
         raise ValueError('Active tillage requires explicit physical-growth-v2 and unchanged strict water polishing')
     return dict(value,policy=policy,physical_reference_sha256=reference_for(project).REFERENCE_SHA,native_codec=magic_for(project).decode())

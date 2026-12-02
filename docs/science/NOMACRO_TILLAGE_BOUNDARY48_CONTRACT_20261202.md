@@ -148,3 +148,49 @@ These are changed numerical/coupling dependencies after failed old campaigns,
 not repeated unchanged qualified periods. Existing short original-module
 reference48 tests keep the unchanged density/parameter equation authority.
 Preserve all original failures before evaluating the new source.
+
+The actual ebe4deaeda6d43ffa2a1b22b53054cdfe3e979b3 pressure5 O0/O2
+production two-day and35-day hosts pass all independent water, parameter,
+private-native and exact cold/output checks, eight cold windows per full host.
+The maximum independent35-day water prefix is8.6303664e-13cm. Do not repeat
+these unchanged qualified pressure5 periods.
+
+Explicit tight policy V1 completes35 warm days at O0/O2 and seven cold windows
+but its final32..35 window reaches the90-second cap. Original FAILED statuses
+remain censored, not complete-host PASS. Actual warm costs172.4999347999692s
+and116.45144520001486s and independent35-day water prefix3.4524007802598680532e-11cm
+are retained separately. Data7c52678c54761c99df58fe479c83f2ec5190a2e0,
+archiveSHA256772078dc0d3bfd6113d365e31dfdca3c369f507da0f4b010e7ad3d232fcfec19,
+retains these successes/censors, original source, builds, complete warm native
+streams, partial cold windows and the following one-day diagnostics.
+
+The existing production linear_pond_top_jacobian eliminates the original
+linear PondRunoff storage relation. For fixed conductance g and step dt its
+contribution is g*(1+r)/(1+dt*g+r), r=dt/rsro when pond exceeds its threshold
+and0 otherwise. Its original implementation and physical pond equation remain
+unchanged. A fresh exact compiled derivative intervention from genuine V1
+day34 completes day35 in0.5653706998564303s at O0, with independent residual
+-9.93658280656895e-14cm; O2 independently executes the same intervention. No
+new native is published and no old BUILD or numerical origin is relabelled.
+
+Explicit numerical successor tillage-strict-water-1e-12-pond-jacobian48-v2
+keeps V1 available. It combines the unchanged additional1e-12 local Newton
+target with this existing exact pond derivative, limited to explicit
+reference48 water-only growth-v2, original linear runoff RSROEXP1 with
+RSRO>=1e-3day and strict explicit receipt modes2/4/6/7. Already qualified
+zero-flux derivative code is retained literally when present. Its source and
+shared derivative source enter BUILD and policy binding. Both scientific
+1e-10 bounds remain unchanged; no automatic fallback or adjustment of reported
+water or fluxes is introduced. Select a fresh genuine V2 O0/O2 small host
+and full35/cold composition because the changed Newton derivative alters its
+relevant numerical dependency. V1's completed warm period is not reexecuted
+under its unchanged policy. V2 is not qualified until its own gates pass.
+
+The original3/4 full-depth CalcGwl refusals remain negative. Twenty-eight
+source-derived three-horizon47 compositions have been created with their
+unchanged550cm soil tail, unchanged supplied coefficients/weather/crop and
+the identical synthetic BBC3/4 tables; creation is not host qualification.
+Six closed original cohort copies were removed only after complete equality
+with retained actual Git members, freeing1847099392bytes. The two newest
+released build roots remain per policy. An older seven-day debug resource was
+protected pending its specific accepted raw-provenance review and was not swept.
