@@ -1,0 +1,8 @@
+{
+  "status": "REFUSED_BEFORE_SOURCE_EMISSION",
+  "actual_source": "e127b1dae6",
+  "error": "Internal inspect(original_output=None) refused original SWENDTYPE2 selected by typed CDE aquifer",
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "fix": "Allow original formatting selector for typed CDE aquifer when original_output is not False; original controller/domain validation remains"
+}
