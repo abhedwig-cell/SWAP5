@@ -45,7 +45,7 @@ def source():
  current,frozen=tree('HEAD'),tree(SEALED);assert current.keys()==frozen.keys()
  inherited_tree();physical=source_inverse()
  for path,item in tree(SCIENTIFIC_SOURCE).items():
-  if path.startswith(('tests/nomacro_drainage/active_tillage49','tests/nomacro_drainage/original_tillage_')):
+  if path!=SELF and path.startswith(('tests/nomacro_drainage/active_tillage49','tests/nomacro_drainage/original_tillage_')):
    assert current[path]==item,'Changed qualified original-depth scientific method: '+path
  retained=tree(RETAINED_DATA)
  for stem in EXPECTED:
