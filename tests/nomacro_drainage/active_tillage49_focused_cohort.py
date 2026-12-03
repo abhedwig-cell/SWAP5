@@ -44,8 +44,8 @@ def main():
    for selected in ('legacy-depths',variant):
     case=seed+'-'+selected;row=lookup[case];inputs=a.inputs/case
     for n,h in row['inventory'].items():assert H((inputs/n).read_bytes())==h
-    bundle=a.build/case/'bundle';profile=a.output/(case+'-three-day')
-    record=dict(case=case,selected_fixture=row,status='RUNNING_NOT_QUALIFIED');q['contexts'].append(record);save()
+    short='c'+format(len(q['contexts'])+1,'02d');bundle=a.build/short/'bundle';profile=a.output/(short+'w')
+    record=dict(case=case,selected_fixture=row,status='RUNNING_NOT_QUALIFIED',actual_short_label=short);q['contexts'].append(record);save()
     if case in reuse:
      prior=reuse[case];bundle=Path(prior['bundle']);profile=Path(prior['profile'])
      original=(profile/'RESULT.json').read_bytes();previous=json.loads(original)
@@ -58,12 +58,13 @@ def main():
     else:
      run([sys.executable,'-B',R/'tools/solute/run_water.py','--model','HYBRID_NOMACRO_WATER','--experimental-project',inputs,'--original-output','--experimental-tillage-reference','tillage-saturated-redistribution-reference48-v1','--experimental-time-step-policy','configured-dtmax-physical-growth-v2','--experimental-water-polish-policy','strict-water-always-polish-v1','--reference-work',a.reference_work,'--build-only','--donor-opt',a.optimization,'--kernel-opt',a.optimization,'--output',bundle],case+'-build')
      run([sys.executable,'-B',R/'tests/nomacro_drainage/active_tillage49_runtime.py','--input',inputs,'--reference-work',a.reference_work,'--bundle',bundle,'--binary-producer',head,'--optimization',a.optimization,'--output',profile],case+'-prefix')
-    science=observe(profile,bundle,inputs);(a.output/(case+'-INDEPENDENT.json')).write_text(json.dumps(science,indent=2)+'\n')
-    guards=compiled(inputs,bundle,a.reference_work,profile,a.output/(case+'-native-guards'),1,'strict-water-always-polish-v1')
+    record.update(actual_profile=str(profile),actual_bundle=str(bundle));save()
+    science=observe(profile,bundle,inputs);(a.output/(short+'-INDEPENDENT.json')).write_text(json.dumps(science,indent=2)+'\n')
+    guards=compiled(inputs,bundle,a.reference_work,profile,a.output/(short+'n'),1,'strict-water-always-polish-v1')
     roles={v['role']:v for v in guards['controls']}
     assert not roles['immutable-same-horizon-individual-depth']['ready'] and not roles['immutable-same-compartment-maximum-and-table']['ready']
-    public=transactions(inputs,bundle,a.reference_work,profile,a.output/(case+'-public'),1)
-    refusals=early(inputs,bundle,a.reference_work,Path(public['actual_current_reader_checkpoint']),a.output/(case+'-early'),False,2)
+    public=transactions(inputs,bundle,a.reference_work,profile,a.output/(short+'p'),1)
+    refusals=early(inputs,bundle,a.reference_work,Path(public['actual_current_reader_checkpoint']),a.output/(short+'e'),False,2)
     record.update(status='FOCUSED_ORIGINAL_DEPTH49_CURRENT_PHYSICAL_NATIVE_PUBLIC_AND_EARLY_SEAMS_PASS_NOT_ADMITTED',actual_BUILD_sha256=H((bundle/'BUILD.json').read_bytes()),actual_profile_RESULT_sha256=H((profile/'RESULT.json').read_bytes()),science=science,compiled=guards,public=public,early=refusals)
     save();pair.append(profile);print('FOCUSED_ORIGINAL_DEPTH49_CONTEXT_PASS',a.optimization,case,flush=True)
    rows=lambda path:[json.loads(v) for v in (path/'trajectory/daily.jsonl').read_bytes().splitlines()]

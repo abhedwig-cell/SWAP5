@@ -82,11 +82,11 @@ def controls(inputs,build,reference,prior_profile,out,day,water_polish_policy):
   edited('valid-shallower-complete-horizon-context',edits)
  observed=[]
  for name,value in [('genuine-before',raw),*variations,('genuine-after',raw)]:
-  target=root/name;target.mkdir(parents=True);origin=target/'origin';receipt=m.h.verify_checkpoint(source,day,original_meta['binding'],origin);(origin/'macro.bin').write_bytes(value);worker=target/'original';m.h.prepare_column(inputs,worker,m.h.ColumnStart('original',day,origin,receipt),True,True,project)
+  target=root/format(len(observed),'02d');target.mkdir(parents=True);origin=target/'origin';receipt=m.h.verify_checkpoint(source,day,original_meta['binding'],origin);(origin/'macro.bin').write_bytes(value);worker=target/'original';m.h.prepare_column(inputs,worker,m.h.ColumnStart('original',day,origin,receipt),True,True,project)
   p=subprocess.run([str(m.h.executable(build,'day_donor')),'./swap.swp'],cwd=worker,input=b'0 0\n',capture_output=True,timeout=20);(target/'donor.stdout').write_bytes(p.stdout);(target/'donor.stderr').write_bytes(p.stderr);ready=b'HYBRID_READY' in p.stdout;assert b'HYBRID_DAY_RETURN' not in p.stdout
   try:validate_candidate(value,receipt,project)
   except ValueError as error:refusal=str(error)
   else:refusal=None
-  genuine=name.startswith('genuine');assert ready==genuine and (refusal is None)==genuine,(case,day,name,p.stderr[-500:]);observed.append(dict(role=name,sha256=SHA(value),ready=ready,returncode=p.returncode,receipt_refusal=refusal))
+  genuine=name.startswith('genuine');assert ready==genuine and (refusal is None)==genuine,(case,day,name,p.stderr[-500:]);observed.append(dict(role=name,actual_output=str(target),sha256=SHA(value),ready=ready,returncode=p.returncode,receipt_refusal=refusal))
  result=dict(status='ACTUAL_REFERENCE48_CURRENT_COMPILED_AND_PYTHON_NATIVE_GUARDS_PASS',case=case,optimization=opt,day=day,phase=phase,actual_original_binary_producer=q['actual_binary_producer_source'],actual_reader_observer_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip(),exact_original_current_program_bridge=inverse,actual_reader_BUILD_sha256=SHA((build/'BUILD.json').read_bytes()),actual_original_checkpoint_sha256=SHA(source.read_bytes()),controls=observed,physical_model_days=0,original_checkpoint_or_BUILD_rebound=False)
  (root/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n');return result
