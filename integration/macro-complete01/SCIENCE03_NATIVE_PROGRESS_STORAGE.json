@@ -1,0 +1,91 @@
+{
+  "status": "FIVE_ALREADY_RELEASED_REGISTERED_RESOURCES_CLEANED_SEVEN_ABSENT_RECORDS_SKIPPED",
+  "tool_exit_code": 3,
+  "free_before": 51568992256,
+  "free_after": 51777527808,
+  "free_change_bytes": 208535552,
+  "deleted": [
+    {
+      "resource": "05e7c4943c02db5f-b5941477",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-undrained-state08-local-smoke-v1",
+      "kind": "debug",
+      "status": "deleted"
+    },
+    {
+      "resource": "7692bb4273422724-9f47f80e",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-undrained-state08-local-smoke-v2",
+      "kind": "debug",
+      "status": "deleted"
+    },
+    {
+      "resource": "8f4b5791e0582053-b831f214",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-undrained-state08-local-smoke-v3",
+      "kind": "debug",
+      "status": "deleted"
+    },
+    {
+      "resource": "a4d92542a8504691-6c0f547f",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-undrained-state08-active-frost-transaction-v1",
+      "kind": "debug",
+      "status": "deleted"
+    },
+    {
+      "resource": "5751087676e3c748-f38d2403",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-owner-docs-v1",
+      "kind": "temp",
+      "status": "deleted"
+    }
+  ],
+  "blocked": [
+    {
+      "resource": "0a32f7f13cbbb147f76b0e27",
+      "path": "C:\\SWAP5-testing\\saltfarm-guard-cost05\\canonical-implicit-baseline",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    },
+    {
+      "resource": "5f3db565157e97d28340f2fa",
+      "path": "C:\\SWAP5-testing\\saltfarm-guard-cost05\\canonical-postimage",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    },
+    {
+      "resource": "82911d9020e1c4bb5383208f",
+      "path": "C:\\Users\\Veldh012\\AppData\\Local\\Temp\\s5-hupsel51-fix",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    },
+    {
+      "resource": "fbace03f29ed3541df539ad5",
+      "path": "C:\\Users\\Veldh012\\swap431-state02",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    },
+    {
+      "resource": "faefee9ad020eff9ff603077",
+      "path": "C:\\Users\\Veldh012\\swap5-implicit-conductivity-canonical01",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    },
+    {
+      "resource": "e4cbecf145a311e53fb1501a",
+      "path": "C:\\Users\\Veldh012\\swap5-groundwater-composition-negative01",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    },
+    {
+      "resource": "ee3c6e37d8a2af50-030acdd7",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1f3ce-667e-7091-82ae-a62485d14eca-8c08570e\\follow67-checkout",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    }
+  ],
+  "scope": "Shared cleanup.py applied only its own eligible registered released reproducible resources, refreshed process/dependency/path/provenance guards. No task finished/released/unprotected and no active baseline or unique scientific input removed. Seven resources already absent were skipped without deletion or force; tool3is from these existing registry inconsistencies, no new deletion failure. Free space change may include concurrent writes."
+}
