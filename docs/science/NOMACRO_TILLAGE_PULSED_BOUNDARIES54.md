@@ -78,3 +78,12 @@ pure53 mathematical/byte readers; the frozen53 source owner is not invoked.
 The new header controls change both domain copies, including weather/rain,
 heat/temperature, boundary/drainage/ET/division bits and admitted bottom6/7.
 They never select the user-excluded tillage/bottom9 composition.
+
+The persisted54 independent observers at bf161a6407a201e9a9676503a1e08d939b10fe6f
+pass both initial Windows profiles:70 primary days,16 cold windows, nonzero
+original root memory on every primary day and all cold origins,108 compiled
+refusals,8 genuine startups,8 public endpoints and60 early public refusals.
+The maximum independent original water prefix residual is2.667583E-13cm,
+within the unchanged1e-10cm criterion. The52 input-only scope checks also
+pass without any child process. Full54 qualification/admission remains pending.
+The next selected cohort covers only new analytical/numerical pulsed contexts.
