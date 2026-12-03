@@ -1,3 +1,5 @@
+Selected Windows update: six local contexts now pass (210 primary days, 48 own cold windows). The four new analytical/numerical contexts retain actual producer 3667fda4903dbeea585e411869780a29058d2b75 in data 1273bcf0f981d676374b0dd2e6869828428e125f. Constant periods were not repeated. Ubuntu run 47181071407 is running; current source53 admission is pending. Numerical heat claims cover the inherited original process and exact native/output cold identity, without a new PDE equivalence claim. SWTILL=1 with SWBOTB=9 stays explicitly excluded. Earlier status paragraphs below retain their original historical roles.
+
 # Active tillage with original detailed weather
 
 The original reader accepts six zero-day O0/O2 initializations combining
