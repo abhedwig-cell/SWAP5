@@ -29,7 +29,7 @@ def audit(proof=None):
    value=str(path).replace('\\','/').rstrip('/')
    for prefix,target in [(W+'/evidence/','evidence/'),(W+'/','work/')]:
     if value.startswith(prefix):
-     name=target+value[len(prefix):];matches=[store for store in stores.values() if name+'/RESULT.json' in store.names or name+'/BUILD.json' in store.names or name+'/swap.swp' in store.names or name in store.names]
+     name=target+value[len(prefix):];matches=[store for store in stores.values() if name in store.names or any(n.startswith(name+'/') for n in store.names)]
      assert len(matches)==1,('Ambiguous or missing archived Windows53 location',name,len(matches));return matches[0].view(name)
    raise AssertionError('Unmapped original Windows53 path '+value)
   for opt,tag in [('O0','0'),('O2','2')]:
