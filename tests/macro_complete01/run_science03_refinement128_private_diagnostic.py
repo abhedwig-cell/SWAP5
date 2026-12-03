@@ -7,6 +7,7 @@ from run_science03_geometry import RES
 ROOT=PREVIOUS.parent;RAW=ROOT/'refinement128-private-diagnostic';RAW.mkdir(exist_ok=True)
 PRIOR=ROOT/'refinement128-private'
 FRESH_ABI=False
+EXTRA_SHADOWS={}
 def run(opt):
     prior=json.loads((PRIOR/(opt+'-result.json')).read_text());entries=prior['build']['objects'];ch=sha(COMPILER)
     dest=RAW/(opt+'-001');dest.mkdir();worker=Path(RES[opt]['path'])/('worker-science03-'+RAW.name);worker.mkdir()
@@ -15,9 +16,10 @@ def run(opt):
         for p,h in e['modules'].items():assert sha(p)==h;shutil.copyfile(p,worker/Path(p).name)
     assert sha(prior['object'])==prior['object_sha256']
     replacements={} if FRESH_ABI else {'src/process/macropore/mod_macropore_growing_history_exchange.f90':prior['object']};records=[]
-    for label in ('src/runtime/mod_macropore_single_column_runtime.f90','src/transaction/mod_transaction_reference.f90'):
+    for label in dict.fromkeys(('src/runtime/mod_macropore_single_column_runtime.f90','src/transaction/mod_transaction_reference.f90',*EXTRA_SHADOWS)):
         e=next(e for e in entries if e.get('original_source',e['source'])==label);text=(REPO/e['source']).read_text(encoding='utf-8')
-        if label.endswith('mod_transaction_reference.f90'):
+        if label in EXTRA_SHADOWS:text=EXTRA_SHADOWS[label]()
+        elif label.endswith('mod_transaction_reference.f90'):
             marker='      result%temporal_error = terr';assert text.count(marker)==1
             text=text.replace(marker,marker+"\n      write(0,*)'REFINE128_TEMPORAL ',t0,attempt_dt,terr,policy%temporal_tolerance")
         else:

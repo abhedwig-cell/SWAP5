@@ -4,6 +4,8 @@ from pathlib import Path
 from run_science03 import REPO,sha
 from run_science03_cold_material import PREVIOUS
 ROOT=PREVIOUS.parent;CACHE=ROOT/'arrival28-linear-private'
+TAG='arrival28-linear'
+CAP=19957
 def load(p):return json.loads(Path(p).read_text())
 def prepare(opt):
     r=load(CACHE/(opt+'-result.json'));b=r['build'];replacement=r['replacements'][0]
@@ -20,21 +22,21 @@ def prepare(opt):
         assert sha(REPO/e['source'])==e['source_sha256'] and sha(e['object'])==e['object_sha256']
         for p,h in e['modules'].items():assert sha(p)==h
     (CACHE/(opt+'-dependency-build.json')).write_text(json.dumps(out,indent=2)+'\n')
-    probe=ROOT/'arrival28-linear-probe';probe.mkdir(exist_ok=True)
+    probe=ROOT/(TAG+'-probe');probe.mkdir(exist_ok=True)
     r['result_owner_sha256']=sha(Path(r['folder'])/'result-owner.bin')
     (probe/(opt+'-result.json')).write_text(json.dumps(r,indent=2)+'\n');print(opt,'PRIVATE198_BODY_ABI_VERIFIED',r['result_owner_sha256'])
 def run(opt,case):
     if case=='prepare':return prepare(opt)
     if case=='reference':
         import run_science03_arrival15_policy_native as d
-        d.RAW=ROOT/'arrival28-linear-reference';d.RAW.mkdir(exist_ok=True)
+        d.RAW=ROOT/(TAG+'-reference');d.RAW.mkdir(exist_ok=True)
         target=d.RAW/(opt+'-dependency-build.json');assert not target.exists();target.write_bytes((CACHE/target.name).read_bytes());d.run(opt)
     elif case=='recovery':
         import run_science03_refinement128_recovery as d
-        d.CACHE=CACHE;d.PRIOR=ROOT/'arrival28-linear-probe';d.BASE_STEP=28;d.CAP=19957
-        d.RAW=ROOT/'arrival28-linear-recovery';d.RAW.mkdir(exist_ok=True);d.run(opt)
+        d.CACHE=CACHE;d.PRIOR=ROOT/(TAG+'-probe');d.BASE_STEP=28;d.CAP=CAP
+        d.RAW=ROOT/(TAG+'-recovery');d.RAW.mkdir(exist_ok=True);d.run(opt)
     elif case=='128':
         import run_science03_refinement128 as d
-        d.CACHE=CACHE;d.RAW=ROOT/'arrival28-linear-trajectory';d.RAW.mkdir(exist_ok=True);d.run(opt)
+        d.CACHE=CACHE;d.RAW=ROOT/(TAG+'-trajectory');d.RAW.mkdir(exist_ok=True);d.run(opt)
     else:raise ValueError(case)
 if __name__=='__main__':run(sys.argv[1],sys.argv[2])
