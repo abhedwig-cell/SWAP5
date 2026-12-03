@@ -1,0 +1,245 @@
+{
+  "status": "SELECTED_POOLED_OUTER_ANALYTIC_ENCLOSURE_CONTRACT_QUALIFIED_NATIVE_IMPLEMENTATION_PENDING",
+  "source_base_commit": "1d7b575074",
+  "sources": {
+    "derive_science03_pooled_outer_enclosure.py": {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\pooled-outer-contract\\capture-001\\derive_science03_pooled_outer_enclosure.py",
+      "sha256": "78a8147cfe4b71d28f633a75c7802fe990ab1dd65d1ea4de6d7f55c164b3f736"
+    },
+    "audit_science03_pooled_outer_disc.py": {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\pooled-outer-contract\\capture-001\\audit_science03_pooled_outer_disc.py",
+      "sha256": "4fdf9fc4f913f70c3817c6adbe9e0d939a2f5b5a173ba55374eae3d4ddcffff6"
+    },
+    "audit_science03_pooled_reference.py": {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\pooled-outer-contract\\capture-001\\audit_science03_pooled_reference.py",
+      "sha256": "31a82dbd5cc5f43794128f63c443f5d7e529495b7366e0b3008414a50a542043"
+    }
+  },
+  "selected": [
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\pooled-outer-contract\\capture-001\\calibrated-4-w20000-p256.json",
+      "sha256": "116159bde38246d4f01ccee99a6772fa4cc600b0977ab1b5ce02765f53bad712",
+      "result": {
+        "status": "SELECTED_ANALYTIC_DISC_GAUSS_ENCLOSURE_PASS",
+        "work": 17671,
+        "panels": 256,
+        "attempts": 508,
+        "seconds": 4.600470500066876,
+        "value": "0.27803972357260752867790709282783173488781467083959",
+        "allowance": "0.0000000000000017375065010751673975732520243734451775992326764555",
+        "independent_error": "0.0000000000000017373640745561347961199764178748395910082197327023",
+        "range_tails": 4,
+        "maximum_depth": 52,
+        "mode": "calibrated",
+        "day": "4",
+        "work_limit": 20000,
+        "panel_limit": 256,
+        "native_record_sha256": "4ddfded83f42219f5a957e35d6d7c95e214f92cdb28f8843d76fd63e4ff24f51",
+        "script_sha256": "78a8147cfe4b71d28f633a75c7802fe990ab1dd65d1ea4de6d7f55c164b3f736",
+        "rho": "4.0",
+        "gauss_points": 16,
+        "dps": 50,
+        "arithmetic": "Conditional high-precision complex-disc/Gauss contract. Not a formal IEEE/libm proof or native implementation.",
+        "current_native_rule_certified": false,
+        "production_changed": false,
+        "original_periods_launched": 0,
+        "full_macro_goal_achieved": false
+      }
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\pooled-outer-contract\\capture-001\\calibrated-2-w20000-p256.json",
+      "sha256": "330fe43ede6326e29f1db608349c77d2186c4058b4ca06dfa53dd6044902963d",
+      "result": {
+        "status": "SELECTED_ANALYTIC_DISC_GAUSS_ENCLOSURE_PASS",
+        "work": 12975,
+        "panels": 253,
+        "attempts": 502,
+        "seconds": 1.9744365001097322,
+        "value": "0.13540732995259791955005773783088079106332236970399",
+        "allowance": "0.0000000000000019110581858291603152789822034318967684948288986169",
+        "independent_error": "0.0000000000000019110029853450834655216916045817039916291128612808",
+        "range_tails": 4,
+        "maximum_depth": 51,
+        "mode": "calibrated",
+        "day": "2",
+        "work_limit": 20000,
+        "panel_limit": 256,
+        "native_record_sha256": "4ddfded83f42219f5a957e35d6d7c95e214f92cdb28f8843d76fd63e4ff24f51",
+        "script_sha256": "78a8147cfe4b71d28f633a75c7802fe990ab1dd65d1ea4de6d7f55c164b3f736",
+        "rho": "4.0",
+        "gauss_points": 16,
+        "dps": 50,
+        "arithmetic": "Conditional high-precision complex-disc/Gauss contract. Not a formal IEEE/libm proof or native implementation.",
+        "current_native_rule_certified": false,
+        "production_changed": false,
+        "original_periods_launched": 0,
+        "full_macro_goal_achieved": false
+      }
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\pooled-outer-contract\\capture-001\\cycle-4-w20000-p256.json",
+      "sha256": "2d8805b829426ce22203d2b1ba3b8f0374d3c95c8af89a31b49c8b3407076e52",
+      "result": {
+        "status": "SELECTED_ANALYTIC_DISC_GAUSS_ENCLOSURE_PASS",
+        "work": 16131,
+        "panels": 234,
+        "attempts": 464,
+        "seconds": 3.9563772999681532,
+        "value": "0.011980049441673699924175616241827253789236773221885",
+        "allowance": "0.0000000000000017401107895371225654862175182982798761841008776284",
+        "independent_error": "0.0000000000000017401046417525051367102460080792218847161415017449",
+        "range_tails": 4,
+        "maximum_depth": 47,
+        "mode": "cycle",
+        "day": "4",
+        "work_limit": 20000,
+        "panel_limit": 256,
+        "native_record_sha256": "4ddfded83f42219f5a957e35d6d7c95e214f92cdb28f8843d76fd63e4ff24f51",
+        "script_sha256": "78a8147cfe4b71d28f633a75c7802fe990ab1dd65d1ea4de6d7f55c164b3f736",
+        "rho": "4.0",
+        "gauss_points": 16,
+        "dps": 50,
+        "arithmetic": "Conditional high-precision complex-disc/Gauss contract. Not a formal IEEE/libm proof or native implementation.",
+        "current_native_rule_certified": false,
+        "production_changed": false,
+        "original_periods_launched": 0,
+        "full_macro_goal_achieved": false
+      }
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\pooled-outer-contract\\capture-001\\calibrated-4-w100-p256.json",
+      "sha256": "32bb209f854c11f21ab1551acec73df8cf324e94e5e42a39a6909807bb7610a2",
+      "result": {
+        "status": "REFUSED",
+        "reason": "work limit",
+        "work": 101,
+        "panels": 3,
+        "attempts": 4,
+        "seconds": 0.04883799981325865,
+        "mode": "calibrated",
+        "day": "4",
+        "work_limit": 100,
+        "panel_limit": 256,
+        "native_record_sha256": "4ddfded83f42219f5a957e35d6d7c95e214f92cdb28f8843d76fd63e4ff24f51",
+        "script_sha256": "78a8147cfe4b71d28f633a75c7802fe990ab1dd65d1ea4de6d7f55c164b3f736",
+        "rho": "4.0",
+        "gauss_points": 16,
+        "dps": 50,
+        "arithmetic": "Conditional high-precision complex-disc/Gauss contract. Not a formal IEEE/libm proof or native implementation.",
+        "current_native_rule_certified": false,
+        "production_changed": false,
+        "original_periods_launched": 0,
+        "full_macro_goal_achieved": false
+      }
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\pooled-outer-contract\\capture-001\\calibrated-4-w20000-p32.json",
+      "sha256": "e5c1ca1a5b531e2e6d98b7696d10bfacef569d9b253a919a619b2a4556f617f0",
+      "result": {
+        "status": "REFUSED",
+        "reason": "panel limit",
+        "work": 1925,
+        "panels": 32,
+        "attempts": 60,
+        "seconds": 0.430857100058347,
+        "mode": "calibrated",
+        "day": "4",
+        "work_limit": 20000,
+        "panel_limit": 32,
+        "native_record_sha256": "4ddfded83f42219f5a957e35d6d7c95e214f92cdb28f8843d76fd63e4ff24f51",
+        "script_sha256": "78a8147cfe4b71d28f633a75c7802fe990ab1dd65d1ea4de6d7f55c164b3f736",
+        "rho": "4.0",
+        "gauss_points": 16,
+        "dps": 50,
+        "arithmetic": "Conditional high-precision complex-disc/Gauss contract. Not a formal IEEE/libm proof or native implementation.",
+        "current_native_rule_certified": false,
+        "production_changed": false,
+        "original_periods_launched": 0,
+        "full_macro_goal_achieved": false
+      }
+    }
+  ],
+  "terminal_route": {
+    "argv": [
+      "C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "-B",
+      "C:\\Users\\Veldh012\\swap5-macro-complete01\\tests\\macro_complete01\\derive_science03_pooled_outer_enclosure.py",
+      "calibrated",
+      "4"
+    ],
+    "returncode": 0,
+    "seconds": 5.2390522002242506,
+    "stdout": "{\n  \"status\": \"SELECTED_ANALYTIC_DISC_GAUSS_ENCLOSURE_PASS\",\n  \"work\": 17671,\n  \"panels\": 256,\n  \"attempts\": 508,\n  \"seconds\": 4.600470500066876,\n  \"value\": \"0.27803972357260752867790709282783173488781467083959\",\n  \"allowance\": \"0.0000000000000017375065010751673975732520243734451775992326764555\",\n  \"independent_error\": \"0.0000000000000017373640745561347961199764178748395910082197327023\",\n  \"range_tails\": 4,\n  \"maximum_depth\": 52,\n  \"mode\": \"calibrated\",\n  \"day\": \"4\",\n  \"work_limit\": 20000,\n  \"panel_limit\": 256,\n  \"native_record_sha256\": \"4ddfded83f42219f5a957e35d6d7c95e214f92cdb28f8843d76fd63e4ff24f51\",\n  \"script_sha256\": \"78a8147cfe4b71d28f633a75c7802fe990ab1dd65d1ea4de6d7f55c164b3f736\",\n  \"rho\": \"4.0\",\n  \"gauss_points\": 16,\n  \"dps\": 50,\n  \"arithmetic\": \"Conditional high-precision complex-disc/Gauss contract. Not a formal IEEE/libm proof or native implementation.\",\n  \"current_native_rule_certified\": false,\n  \"production_changed\": false,\n  \"original_periods_launched\": 0,\n  \"full_macro_goal_achieved\": false\n}\n",
+    "stderr": ""
+  },
+  "complex_controls": {
+    "status": "SELECTED_COMPLEX_CONTOUR_NORM_CONTROLS_PASS",
+    "rows": [
+      {
+        "domain": 1,
+        "angle_pi_over4": 1,
+        "bound": "0.23929817623981782734953277917998364078659324452954536999701271722",
+        "complex_modulus": "0.20532972242018208061433419017960956381487709137420017764397173954"
+      },
+      {
+        "domain": 1,
+        "angle_pi_over4": 3,
+        "bound": "0.23929817623981782734953277917998364078659324452954536999701271722",
+        "complex_modulus": "0.22063180915856645771091438400164656149634287358973709631844796294"
+      },
+      {
+        "domain": 1,
+        "angle_pi_over4": 5,
+        "bound": "0.23929817623981782734953277917998364078659324452954536999701271722",
+        "complex_modulus": "0.22063180915856645771091438400164656149634287358973709631844796294"
+      },
+      {
+        "domain": 1,
+        "angle_pi_over4": 7,
+        "bound": "0.23929817623981782734953277917998364078659324452954536999701271722",
+        "complex_modulus": "0.20532972242018208061433419017960956381487709137420017764397173954"
+      },
+      {
+        "domain": 2,
+        "angle_pi_over4": 1,
+        "bound": "0.11902721535262558866699855671217073254139031137185862519136015163",
+        "complex_modulus": "0.094198928562109825555909074355596678428335081917978748380453380577"
+      },
+      {
+        "domain": 2,
+        "angle_pi_over4": 3,
+        "bound": "0.11902721535262558866699855671217073254139031137185862519136015163",
+        "complex_modulus": "0.10059334168055873557425569552605884357938328045083193320994597532"
+      },
+      {
+        "domain": 2,
+        "angle_pi_over4": 5,
+        "bound": "0.11902721535262558866699855671217073254139031137185862519136015163",
+        "complex_modulus": "0.10059334168055873557425569552605884357938328045083193320994597532"
+      },
+      {
+        "domain": 2,
+        "angle_pi_over4": 7,
+        "bound": "0.11902721535262558866699855671217073254139031137185862519136015163",
+        "complex_modulus": "0.094198928562109825555909074355596678428335081917978748380453380577"
+      }
+    ],
+    "work": 782,
+    "seconds": 0.189213200006634,
+    "script_sha256": "4fdf9fc4f913f70c3817c6adbe9e0d939a2f5b5a173ba55374eae3d4ddcffff6",
+    "contract_script_sha256": "78a8147cfe4b71d28f633a75c7802fe990ab1dd65d1ea4de6d7f55c164b3f736",
+    "scope": "Numerical controls of the analytic norm derivation, not proof by sampling.",
+    "full_macro_goal_achieved": false
+  },
+  "native_input_owner_sha256": "4ddfded83f42219f5a957e35d6d7c95e214f92cdb28f8843d76fd63e4ff24f51",
+  "archive_owner": "SCIENCE03_POOLED_REFERENCE_EVIDENCE.zip",
+  "precursor": "First calibrated4 independent result has an earlier unretained orchestrator byte identity; its observations are not inherited. Final selected routes bind actual source snapshots. No original field periods repeated.",
+  "limits": "Conditional mpmath complex-disc arithmetic, analytic fixed templates, exact ideal Gauss16 and positive tail envelopes. Not formal IEEE/libm proof. Independent proof/group work is not a native source/proposal cost or batched-reference guarantee.",
+  "current_native_rule_certified": false,
+  "full_column_native_budget_qualified": false,
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "scientific_route": "C",
+  "full_macro_goal_achieved": false
+}
