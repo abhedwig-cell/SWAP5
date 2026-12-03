@@ -35,6 +35,7 @@ module mod_macropore_pooled_material_provider
     private
     logical::configured=.false.
     logical::inactive_saturated=.false.
+    logical::bounded_source_enclosures=.false.
     logical,allocatable::saturated_nodes(:)
     type(signed_saturated_config_t)::saturated
     type(pooled_material_workspace_t),pointer::work=>null()
@@ -67,7 +68,7 @@ module mod_macropore_pooled_material_provider
   end type
   public::execute_pooled_material_step
 contains
-  subroutine configure_pooled(self,accepted,geometry,config,request,inflow,shape,parallel,x,w,workspace,ok,work_limit,saturated)
+  subroutine configure_pooled(self,accepted,geometry,config,request,inflow,shape,parallel,x,w,workspace,ok,work_limit,saturated,bounded_source_enclosures)
     class(pooled_material_provider_t),intent(inout)::self
     type(macropore_continuation_state_t),intent(in)::accepted
     type(macropore_geometry_result_t),intent(in)::geometry
@@ -78,6 +79,7 @@ contains
     logical,intent(out)::ok
     integer,intent(in),optional::work_limit
     type(signed_saturated_config_t),intent(in),optional::saturated
+    logical,intent(in),optional::bounded_source_enclosures
     type(material_node_frame_index_t),allocatable::indices(:)
     type(material_age_cache_build_t)::built
     type(history_prefix_report_t)::immutable_built
@@ -87,6 +89,8 @@ contains
     integer::n,nf,i,node,remaining
     logical::request_ok,seen_saturated
     self%configured=.false.;self%inactive_saturated=.false.;self%work=>workspace;ok=.false.
+    self%bounded_source_enclosures=.false.
+    if(present(bounded_source_enclosures))self%bounded_source_enclosures=bounded_source_enclosures
     workspace%limit=20000
     workspace%status=3
     if(present(work_limit))workspace%limit=work_limit
@@ -393,7 +397,7 @@ contains
       endif
       call evaluate_growing_history_exchange(candidate,self%config,i,1,h(i),heads(1,i),k(i),self%shape(i),self%parallel(i), &
         self%flux_nodes,self%flux_weights,exchange,remaining,self%work%prefix(i),indices(i)%candidate,self%work%past_begin(i), &
-        current_receipt,self%work%work_used)
+        current_receipt,self%work%work_used,bounded_source_enclosures=self%bounded_source_enclosures)
       self%work%work_used=self%work%work_used+exchange%work_used
       self%work%cut_fallbacks=self%work%cut_fallbacks+exchange%cut_fallbacks
       if(exchange%zero_new_material)self%work%zero_new_material_calls=self%work%zero_new_material_calls+1
@@ -496,7 +500,7 @@ contains
   end subroutine
 
   subroutine execute_pooled_material_step(solver,solver_workspace,request,accepted,geometry,config,inflow,shape,parallel,x,w, &
-      result,work_limit,saturated)
+      result,work_limit,saturated,bounded_source_enclosures)
     class(soil_water_solver_t),intent(inout)::solver
     class(soil_water_solver_workspace_base_t),intent(inout)::solver_workspace
     type(soil_water_solve_request_t),intent(in)::request
@@ -507,6 +511,7 @@ contains
     type(pooled_material_step_t),intent(out)::result
     integer,intent(in),optional::work_limit
     type(signed_saturated_config_t),intent(in),optional::saturated
+    logical,intent(in),optional::bounded_source_enclosures
     type(pooled_material_step_t)::first,active_result
     type(macropore_continuation_state_t)::opened
     type(absorption_epoch_report_t)::opening
@@ -515,7 +520,7 @@ contains
     limit=20000
     if(present(work_limit))limit=work_limit
     call execute_pooled_material_branch(solver,solver_workspace,request,accepted,geometry,config,inflow,shape,parallel,x,w, &
-      result,work_limit,saturated)
+      result,work_limit,saturated,bounded_source_enclosures)
     if(result%valid)return
     if(trim(result%failure_stage)/='saturated-phase-boundary'.and. &
        trim(result%failure_stage)/='mixed-saturated-phase-boundary')return
@@ -539,7 +544,7 @@ contains
       result%work_used=limit+1;result%status=2;result%failure_stage='release-work-limit';return
     endif
     call execute_pooled_material_branch(solver,solver_workspace,request,opened,geometry,config,inflow,shape,parallel,x,w, &
-      active_result,limit-used,saturated)
+      active_result,limit-used,saturated,bounded_source_enclosures)
     result=active_result;result%work_used=used+active_result%work_used
     result%rate_calls=result%rate_calls+first%rate_calls;result%jacobian_calls=result%jacobian_calls+first%jacobian_calls
     result%source_evaluations=result%source_evaluations+first%source_evaluations
@@ -554,7 +559,7 @@ contains
   end subroutine
 
   subroutine execute_pooled_material_branch(solver,solver_workspace,request,accepted,geometry,config,inflow,shape,parallel,x,w, &
-      result,work_limit,saturated)
+      result,work_limit,saturated,bounded_source_enclosures)
     class(soil_water_solver_t),intent(inout)::solver
     class(soil_water_solver_workspace_base_t),intent(inout)::solver_workspace
     type(soil_water_solve_request_t),intent(in)::request
@@ -565,6 +570,7 @@ contains
     type(pooled_material_step_t),intent(out)::result
     integer,intent(in),optional::work_limit
     type(signed_saturated_config_t),intent(in),optional::saturated
+    logical,intent(in),optional::bounded_source_enclosures
     type(pooled_material_provider_t),target::provider
     type(pooled_material_workspace_t),target::workspace
     type(soil_water_solve_request_t)::trial
@@ -572,7 +578,7 @@ contains
     real(real64)::dt,dm,dw,external
     logical::ok,active
     result=pooled_material_step_t()
-    call provider%configure(accepted,geometry,config,request,inflow,shape,parallel,x,w,workspace,ok,work_limit,saturated)
+    call provider%configure(accepted,geometry,config,request,inflow,shape,parallel,x,w,workspace,ok,work_limit,saturated,bounded_source_enclosures)
     if(ok)then
       trial=request;trial%physical%macropore_active=.true.;trial%evaluation%macropore=>provider
       call solver%solve(trial,solver_workspace,result%matrix)

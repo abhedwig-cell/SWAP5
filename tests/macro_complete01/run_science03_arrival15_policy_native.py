@@ -5,6 +5,7 @@ from run_science03 import REPO,COMPILER,command,sha
 from run_science03_cold_material import PREVIOUS
 from run_science03_arrival15_policy_build import RAW
 ROOT=PREVIOUS.parent
+RESUME=False
 
 def run(opt):
     b=json.loads((RAW/(opt+'-dependency-build.json')).read_text());entries=b['objects'];assert b['complete'] and len(entries)==198
@@ -12,15 +13,25 @@ def run(opt):
     for e in entries:
         assert sha(REPO/e['source'])==e['source_sha256'] and sha(e['object'])==e['object_sha256'] and ch==e['compiler_sha256']
         for p,h in e['modules'].items():assert sha(p)==h
-    number=1
-    while (RAW/f'{opt}-native{number:03d}').exists():number+=1
-    dest=RAW/f'{opt}-native{number:03d}';dest.mkdir();programs={};runs={};cases={}
+    existing=sorted(RAW.glob(opt+'-native*/partial-result.json')) if RESUME else []
+    if existing:
+        saved=json.loads(existing[-1].read_text());dest=existing[-1].parent
+        assert saved['build']==b
+        programs=saved['programs'];runs=saved['runs'];cases=saved['cases']
+    else:
+        number=1
+        while (RAW/f'{opt}-native{number:03d}').exists():number+=1
+        dest=RAW/f'{opt}-native{number:03d}';dest.mkdir();programs={};runs={};cases={}
     flags=[f for f in entries[-1]['flags'] if not f.startswith(('-I','-J'))]+['-I'+str(worker),'-J'+str(worker)]
     inp=ROOT/'incremental-integrated20'/(opt+'-input.txt')
     def persist():
         r=dict(build=b,folder=str(dest),programs=programs,runs=runs,cases=cases,input_sha256=sha(inp),full_macro_goal_achieved=False)
         (dest/'partial-result.json').write_text(json.dumps(r,indent=2)+'\n');return r
     def build(label,name=None):
+        if label in programs:
+            old=programs[label]
+            assert sha(old['source'])==old['source_sha256'] and sha(old['object'])==old['object_sha256'] and sha(old['executable'])==old['executable_sha256']
+            return Path(old['executable'])
         src=REPO/('tests/macro_complete01/'+name) if name else REPO/entries[-1]['source']
         exe=worker/(label+'.exe');rsp=worker/(label+'.rsp');cr=None
         if name:
@@ -32,7 +43,11 @@ def run(opt):
         programs[label]=dict(source=str(src),source_sha256=sha(src),object=str(obj),object_sha256=sha(obj),compile=cr,link=link,
             link_response=str(rsp),link_response_sha256=sha(rsp),executable=str(exe),executable_sha256=sha(exe));persist();return exe
     def invoke(key,exe,args):
-        out=dest/key;out.mkdir();trial=command([exe,*args],out);runs[key]=trial;persist()
+        out=dest/key
+        if key in runs:
+            trial=runs[key];assert trial['argv']==list(map(str,[exe,*args]))
+        else:
+            out.mkdir();trial=command([exe,*args],out);runs[key]=trial;persist()
         assert trial['returncode']==0,dict(key=key,trial=trial)
         for p in out.glob('step*-before.bin'):assert p.read_bytes()==p.with_name(p.name.replace('-before','-after')).read_bytes()
         return out

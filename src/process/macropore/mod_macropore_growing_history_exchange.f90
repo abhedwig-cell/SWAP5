@@ -27,7 +27,7 @@ module mod_macropore_growing_history_exchange
   public::evaluate_growing_history_exchange
 contains
   subroutine evaluate_growing_history_exchange(candidate,config,node,domain,matrix_head_cm,macro_head_bottom_cm, &
-      conductivity_cm_per_day,shape_factor,parallel_factor,flux_nodes,flux_weights,result,work_limit,prefix_cache,frame_indices,past_begin_cache,current_receipt,paid_prefix)
+      conductivity_cm_per_day,shape_factor,parallel_factor,flux_nodes,flux_weights,result,work_limit,prefix_cache,frame_indices,past_begin_cache,current_receipt,paid_prefix,bounded_source_enclosures)
     type(macropore_continuation_state_t),intent(in)::candidate
     type(macropore_history_reference_config_t),intent(in)::config
     integer,intent(in)::node,domain
@@ -40,6 +40,8 @@ contains
     type(past_begin_cache_t),intent(inout),optional::past_begin_cache
     type(current_reference_receipt_t),intent(inout),optional::current_receipt
     integer,intent(in),optional::paid_prefix
+    logical,intent(in),optional::bounded_source_enclosures
+    logical::use_bounded_source
     integer::receipt_work
     logical::current_supplied
     type(past_begin_report_t)::past_batch
@@ -55,7 +57,7 @@ contains
     real(real64)::old_clock_lipschitz
     real(real64)::shape_upper,shape_seed
     logical::nonzero_seed_static
-    logical::global_old_ready,old_certified
+    logical::global_old_ready,old_certified,old_enclosed
     real(real64)::global_old_clock
     logical::query_clock_bound_valid,young_boxed,young_full
     real(real64)::query_clock_bound,young_midpoint,young_allowance
@@ -63,6 +65,8 @@ contains
     result=macropore_growing_exchange_result_t();limit=20000;old_support_done=.false.
     query_clock_bound_valid=.false.;query_clock_bound=0;reference_error=0
     global_old_ready=.false.;global_old_clock=0
+    use_bounded_source=.false.
+    if(present(bounded_source_enclosures))use_bounded_source=bounded_source_enclosures
     if(present(work_limit))limit=work_limit
     if(limit<1.or.limit>20000)return
     if(.not.candidate%ready())return
@@ -247,7 +251,12 @@ contains
             call certify_old_by_clock(old_certified)
             if(result%status==2)return
           endif
-          if(result%old_darcy_margin<=0.and..not.result%uniform_initial_max_integrated)then
+          if(use_bounded_source.and.global_old_ready.and.result%old_darcy_margin<=0.and..not.result%uniform_initial_max_integrated)then
+            call try_all_old_enclosures(old_enclosed)
+            if(result%status==2)return
+            if(old_enclosed)old_support_done=.true.
+          endif
+          if(result%old_darcy_margin<=0.and..not.result%uniform_initial_max_integrated.and..not.old_support_done)then
             ! The cheap bound combines the youngest age with birth reference
             ! zero. If inconclusive, bound each actual surviving birth frame:
             ! constant geometry makes T nondecreasing, so T(birth)>=T(begin).
@@ -384,8 +393,15 @@ contains
           result%rate_cache_error_cm_per_day=result%rate_cache_error_cm_per_day+speed*sqrt(dt)* &
             (A*alpha*(d-reference_error)**(alpha-1)*reference_error+4d-20)
         endif
-        if(query_clock_bound_valid)then
+        young_boxed=.false.;young_full=.false.
+        if(use_bounded_source.and.global_old_ready)then
+          call enclose_current_young_cut(global_old_clock,reference_error,young_midpoint,young_allowance,young_full,young_boxed)
+          if(result%status==2)return
+        endif
+        if(query_clock_bound_valid.or.young_boxed)then
+          if(.not.young_boxed)then
           call enclose_current_young(query_clock_bound,reference_error,young_midpoint,young_allowance,young_full,young_boxed)
+          endif
           if(result%status==2)return
           if(young_boxed)then
             result%young_excess_cm_per_day=young_midpoint
@@ -511,6 +527,121 @@ contains
         midpoint=0;error=0;return
       endif
       full_support=gmin>0;boxed=.true.
+    end subroutine
+
+    subroutine enclose_current_young_cut(M,reference_allowance,midpoint,error,full_support,boxed)
+      use,intrinsic::iso_fortran_env,only:real128
+      real(real64),intent(in)::M,reference_allowance
+      real(real64),intent(out)::midpoint,error
+      logical,intent(out)::full_support,boxed
+      real(real128)::eps,time_pad,E,R,Plo,Phi,rl,rh,pad,v,glo,ghi,lower,upper,amount_error
+      real(real64)::lower64,upper64
+      integer::q
+      midpoint=0;error=0;full_support=.false.;boxed=.false.
+      if(.not.all(ieee_is_finite([M,reference_allowance])))return
+      if(M<0.or.reference_allowance<0.or.alpha<=0.or.alpha>1)return
+      if(dt<=0.or.speed<=0.or.base<=0.or.Dcoef<=0.or.A<=0.or.d<=0)return
+      if(.not.tick())return
+      eps=real(epsilon(1d0),real128);R=sqrt(real(dt,real128));pad=4096._real128*eps
+      time_pad=8._real128*eps*max(1._real128,abs(real(now,real128)))
+      E=max(8.e-15_real128,real(reference_allowance,real128))+2._real128*real(M,real128)*time_pad+ &
+        256._real128*eps*(abs(real(Tcurrent,real128))+8.e-15_real128)
+      if(real(d,real128)<=E)return
+      Plo=real(A,real128)*(real(d,real128)-E)**real(alpha,real128)
+      Phi=real(A,real128)*(real(d,real128)+real(M,real128)*real(dt,real128)+E)**real(alpha,real128)
+      ! The exact pointwise root and every original finite solver exit are
+      ! enclosed: residual<=2e-20 or an eight-spacing sign bracket. The
+      ! all-point amplitude interval also covers rounded birth timestamps.
+      rl=max(0._real128,min(R,(Plo-2.e-20_real128)/(2._real128*real(Dcoef,real128)* &
+        (real(base,real128)+real(speed,real128)*real(dt,real128))))-16._real128*eps*R)*(1._real128-pad)
+      rh=min(R,max(0._real128,(Phi+2.e-20_real128)/(2._real128*real(Dcoef,real128)* &
+        real(base,real128)))+16._real128*eps*R)*(1._real128+pad)
+      if(.not.all(ieee_is_finite([rl,rh,Plo,Phi])).or.rl<0.or.rh<rl)return
+      lower=0;upper=0
+      do q=1,nq
+        if(.not.tick())return
+        if(flux_weights(q)<=0.or.flux_nodes(q)<=-1.or.flux_nodes(q)>=1)return
+        v=(real(flux_nodes(q),real128)+1._real128)/2._real128
+        glo=Plo-2._real128*rh*v*real(Dcoef,real128)*(real(base,real128)+real(speed,real128)*(rh*v)**2)
+        ghi=Phi-2._real128*rl*v*real(Dcoef,real128)*(real(base,real128)+real(speed,real128)*(rl*v)**2)
+        lower=lower+real(speed,real128)*rl*real(flux_weights(q),real128)/2._real128*max(0._real128,glo)
+        upper=upper+real(speed,real128)*rh*real(flux_weights(q),real128)/2._real128*max(0._real128,ghi)
+      enddo
+      lower=max(0._real128,lower*(1._real128-pad));upper=upper*(1._real128+pad)
+      if(.not.all(ieee_is_finite([lower,upper])).or.lower<0.or.upper<lower.or.upper>=real(huge(1d0),real128))return
+      lower64=max(0d0,nearest(real(lower,real64),-1d0));upper64=nearest(real(upper,real64),1d0)
+      midpoint=real((real(lower64,real128)+real(upper64,real128))/2._real128,real64)
+      error=max(midpoint-lower64,upper64-midpoint)+128*epsilon(1d0)*(abs(midpoint)+abs(upper64))
+      amount_error=real(dt,real128)*(real(result%rate_cache_error_cm_per_day,real128)+real(error,real128))
+      if(.not.ieee_is_finite(amount_error).or.amount_error>2.e-15_real128)then
+        midpoint=0;error=0;return
+      endif
+      ! The outward lower cut is intentionally below R even when clipped.
+      ! Certify full support from a strict all-point amplitude/Darcy gap.
+      full_support=Plo>2._real128*R*real(Dcoef,real128)*(real(base,real128)+ &
+        real(speed,real128)*real(dt,real128))*(1._real128+pad)+2.e-20_real128
+      boxed=.true.
+    end subroutine
+
+    subroutine try_all_old_enclosures(enclosed)
+      use,intrinsic::iso_fortran_env,only:real128
+      logical,intent(out)::enclosed
+      real(real128)::eps,time_pad,E,age,initial_bound,Dmin,amount_error
+      real(real64)::past_sum,error_sum,extent,base_value,ratio,midpoint,allowance
+      integer::sidx,idx
+      logical::certified,boxed
+      enclosed=.false.;past_sum=0;error_sum=0
+      if(.not.global_old_ready.or.alpha<=0.or.alpha>1)return
+      if(.not.all(ieee_is_finite([global_old_clock,clock%error_allowance])))return
+      if(global_old_clock<0.or.clock%error_allowance<0.or.clock%error_allowance>2d-15)return
+      if(.not.tick())return
+      eps=real(epsilon(1d0),real128);time_pad=8._real128*eps*max(1._real128,abs(real(now,real128)))
+      E=8.e-15_real128+2._real128*real(global_old_clock,real128)*time_pad+ &
+        256._real128*eps*(abs(real(Tcurrent,real128))+8.e-15_real128)
+      associate(h=>candidate%material_history)
+        extent=h%frames(first)%wet_upper_begin_cm(domain)
+        if(extent>0)then
+          age=real(now-h%activation_begin_day(node),real128)-time_pad
+          if(age<=0)return
+          initial_bound=real(A,real128)*(real(d,real128)+real(Tcurrent,real128)+E)**real(alpha,real128)/(2._real128*sqrt(age))
+          Dmin=real(Dcoef,real128)*(real(macro_head_bottom_cm,real128)-real(matrix_head_cm,real128)-real(extent,real128))- &
+            512._real128*eps*real(Dcoef,real128)*(abs(real(macro_head_bottom_cm,real128))+ &
+            abs(real(matrix_head_cm,real128))+abs(real(extent,real128)))
+          if(.not.all(ieee_is_finite([initial_bound,Dmin])))return
+          if(Dmin-initial_bound<=4096._real128*eps*(abs(Dmin)+abs(initial_bound)))return
+        endif
+        do sidx=1,scan_count
+          idx=sidx
+          if(present(frame_indices))idx=frame_indices(sidx)
+          if(idx==last)exit
+          if(h%frames(idx)%node/=node.or.h%frames(idx)%activation_epoch/=h%activation_epoch(node))cycle
+          extent=h%frames(idx)%wet_upper_end_cm(domain)-h%frames(idx)%wet_upper_begin_cm(domain)
+          if(extent==0)cycle
+          if(.not.tick())return
+          if(extent<0.or.h%frames(idx)%end_day<=h%frames(idx)%begin_day)return
+          old_begin=h%frames(idx)%begin_day;old_end=h%frames(idx)%end_day
+          old_wet_end=h%frames(idx)%wet_upper_end_cm(domain)
+          old_tau=now-old_end;old_speed=extent/(old_end-old_begin)
+          if(old_tau<=0)return
+          base_value=(macro_head_bottom_cm-old_wet_end)-matrix_head_cm
+          certified=coarse_whole_Darcy(global_old_clock,base_value,ratio)
+          if(result%status==2)return
+          if(certified)cycle
+          call enclose_old_excess(ratio,base_value,extent,midpoint,allowance,boxed)
+          if(result%status==2)return
+          if(.not.boxed)return
+          past_sum=past_sum+midpoint
+          error_sum=error_sum+allowance+128*epsilon(1d0)*abs(past_sum)
+        enddo
+      end associate
+      if(.not.all(ieee_is_finite([past_sum,error_sum])))return
+      amount_error=real(dt,real128)*(real(result%rate_cache_error_cm_per_day,real128)+real(error_sum,real128))
+      if(.not.ieee_is_finite(amount_error).or.amount_error>2.e-15_real128)return
+      ! Only a complete supported proof publishes. Failed/unsupported attempts
+      ! leave no partial source or error, while all work remains charged.
+      result%initial_excess_cm_per_day=0;result%past_excess_cm_per_day=past_sum
+      result%rate_cache_error_cm_per_day=result%rate_cache_error_cm_per_day+error_sum
+      result%past_support_max_integrated=.true.;enclosed=.true.
     end subroutine
 
     subroutine certify_old_by_clock(certified)

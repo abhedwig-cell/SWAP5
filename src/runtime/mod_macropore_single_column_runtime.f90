@@ -907,10 +907,12 @@ contains
           endif
         endif
         call execute_pooled_material_step(solver,workspace,request,accepted,geometry,owned%reference,inflow,shape_factor, &
-          rates%unsaturated%sorp_fac_parallel,owned%flux_nodes,owned%flux_weights,step,remaining,saturated)
+          rates%unsaturated%sorp_fac_parallel,owned%flux_nodes,owned%flux_weights,step,remaining,saturated, &
+          bounded_source_enclosures=owned%arrival_source_policy==ARRIVAL_SOURCE_TWO_SIDED)
       else
         call execute_pooled_material_step(solver,workspace,request,accepted,geometry,owned%reference,inflow,shape_factor, &
-          rates%unsaturated%sorp_fac_parallel,owned%flux_nodes,owned%flux_weights,step,remaining)
+          rates%unsaturated%sorp_fac_parallel,owned%flux_nodes,owned%flux_weights,step,remaining, &
+          bounded_source_enclosures=owned%arrival_source_policy==ARRIVAL_SOURCE_TWO_SIDED)
       endif
     else
       return

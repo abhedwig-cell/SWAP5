@@ -45,5 +45,9 @@
       if(.not.ieee_is_finite(amount_error).or.amount_error>2.e-15_real128)then
         midpoint=0;error=0;return
       endif
-      full_support=rl>=R;boxed=.true.
+      ! The outward lower cut is intentionally below R even when clipped.
+      ! Certify full support from a strict all-point amplitude/Darcy gap.
+      full_support=Plo>2._real128*R*real(Dcoef,real128)*(real(base,real128)+ &
+        real(speed,real128)*real(dt,real128))*(1._real128+pad)+2.e-20_real128
+      boxed=.true.
     end subroutine
