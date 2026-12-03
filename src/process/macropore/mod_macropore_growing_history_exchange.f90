@@ -54,8 +54,12 @@ contains
     real(real64)::old_begin,old_end,old_speed,old_wet_end,old_tau,old_Tend,old_Terror,old_query_error,old_round_scale
     real(real64)::old_clock_lipschitz
     real(real64)::shape_upper,shape_seed
+    logical::nonzero_seed_static
+    logical::query_clock_bound_valid,young_boxed,young_full
+    real(real64)::query_clock_bound,young_midpoint,young_allowance
     logical::alive,old_support_done,old_power_clock,old_integral_ok,shape_ok
     result=macropore_growing_exchange_result_t();limit=20000;old_support_done=.false.
+    query_clock_bound_valid=.false.;query_clock_bound=0;reference_error=0
     if(present(work_limit))limit=work_limit
     if(limit<1.or.limit>20000)return
     if(.not.candidate%ready())return
@@ -290,7 +294,15 @@ contains
             enddo
             result%old_darcy_margin=Dcoef*(macro_head_bottom_cm-matrix_head_cm-oldwet)-old_phi_upper
           endif
-          if(result%old_darcy_margin<=0.and..not.old_support_done.and.initial_S0==0)then
+          nonzero_seed_static=.false.
+          if(result%old_darcy_margin<=0.and..not.old_support_done.and.initial_S0>0)then
+            nonzero_seed_static=.true.
+            do id=1,candidate%num_domains
+              if(.not.tick())return
+              if(h%frames(first)%wet_upper_end_cm(id)/=h%frames(first)%wet_upper_begin_cm(id))nonzero_seed_static=.false.
+            enddo
+          endif
+          if(result%old_darcy_margin<=0.and..not.old_support_done.and.(initial_S0==0.or.nonzero_seed_static))then
             result%failure_stage='past-support-integral'
             call integrate_past_support(old_integral_ok)
             if(.not.old_integral_ok)return
@@ -364,6 +376,21 @@ contains
           ! bound. This is the cache perturbation, not a quadrature proof.
           result%rate_cache_error_cm_per_day=result%rate_cache_error_cm_per_day+speed*sqrt(dt)* &
             (A*alpha*(d-reference_error)**(alpha-1)*reference_error+4d-20)
+        endif
+        if(query_clock_bound_valid)then
+          call enclose_current_young(query_clock_bound,reference_error,young_midpoint,young_allowance,young_full,young_boxed)
+          if(result%status==2)return
+          if(young_boxed)then
+            result%young_excess_cm_per_day=young_midpoint
+            result%rate_cache_error_cm_per_day=result%rate_cache_error_cm_per_day+young_allowance
+            result%darcy_rate_cm_per_day=Dcoef*wet*(macro_head_bottom_cm-matrix_head_cm-wet/2)
+            result%rate_cm_per_day=result%darcy_rate_cm_per_day+result%initial_excess_cm_per_day+ &
+              result%past_excess_cm_per_day+result%young_excess_cm_per_day
+            result%reference=Tcurrent;result%cut_root_age=0
+            if(young_full)result%cut_root_age=sqrt(dt)
+            if(.not.all(ieee_is_finite([result%rate_cm_per_day,result%rate_cache_error_cm_per_day])))return
+            result%failure_stage='young-range-enclosed';result%valid=.true.;result%status=1;return
+          endif
         endif
         result%failure_stage='young-cut'
         alive=.true.;lo=0;hi=sqrt(dt);fl=G(lo);fh=G(hi)
@@ -439,6 +466,46 @@ contains
       end associate
     end associate
   contains
+    subroutine enclose_current_young(M,reference_allowance,midpoint,error,full_support,boxed)
+      use,intrinsic::iso_fortran_env,only:real128
+      real(real64),intent(in)::M,reference_allowance
+      real(real64),intent(out)::midpoint,error
+      logical,intent(out)::full_support,boxed
+      real(real128)::eps,time_pad,E,cut,phi_lower,phi_upper,Dmax,gmin,W,lower,upper,amount_error,pad
+      real(real64)::lower64,upper64
+      integer::q
+      midpoint=0;error=0;boxed=.false.;full_support=.false.
+      if(.not.ieee_is_finite(M).or.M<0.or.reference_allowance<0.or..not.ieee_is_finite(reference_allowance))return
+      if(dt<=0.or.speed<=0.or.base<=0.or.Dcoef<=0.or.A<=0.or.d<=0)return
+      if(.not.tick())return
+      eps=real(epsilon(1d0),real128);cut=sqrt(real(dt,real128))
+      time_pad=8._real128*eps*max(1._real128,abs(real(now,real128)))
+      E=max(8.e-15_real128,real(reference_allowance,real128))+2._real128*real(M,real128)*time_pad+ &
+        256._real128*eps*(abs(real(Tcurrent,real128))+8.e-15_real128)
+      phi_lower=real(A,real128)*max(0._real128,real(d,real128)-E)**real(alpha,real128)
+      phi_upper=real(A,real128)*(real(d,real128)+real(M,real128)*real(dt,real128)+E)**real(alpha,real128)
+      Dmax=2._real128*cut*real(Dcoef,real128)*(real(base,real128)+real(speed,real128)*real(dt,real128))
+      pad=512._real128*eps*(abs(phi_lower)+abs(Dmax))
+      gmin=max(0._real128,phi_lower-Dmax-pad)
+      W=0
+      do q=1,nq
+        if(.not.tick())return
+        W=W+real(flux_weights(q),real128)
+      enddo
+      lower=real(speed,real128)*cut*gmin*min(1._real128,W/2._real128)*(1._real128-512._real128*eps)
+      upper=real(speed,real128)*cut*phi_upper*max(1._real128,W/2._real128)*(1._real128+512._real128*eps)
+      if(.not.ieee_is_finite(lower).or..not.ieee_is_finite(upper).or.lower<0.or.upper<lower)return
+      if(upper>=real(huge(1d0),real128))return
+      lower64=max(0d0,nearest(real(lower,real64),-1d0));upper64=nearest(real(upper,real64),1d0)
+      midpoint=real((real(lower64,real128)+real(upper64,real128))/2._real128,real64)
+      error=max(midpoint-lower64,upper64-midpoint)+128*epsilon(1d0)*(abs(midpoint)+abs(upper64))
+      amount_error=real(dt,real128)*(real(result%rate_cache_error_cm_per_day,real128)+real(error,real128))
+      if(.not.ieee_is_finite(amount_error).or.amount_error>2.e-15_real128)then
+        midpoint=0;error=0;return
+      endif
+      full_support=gmin>0;boxed=.true.
+    end subroutine
+
     subroutine source_clock_shape_bounds(def0,def1,moment2,momentb,seed_moment,upper,ok)
       real(real64),intent(in)::def0,def1
       real(real64),intent(out)::moment2,momentb,seed_moment,upper
@@ -517,8 +584,16 @@ contains
       real(real64)::radicand,point,gpoint
       real(real64)::source_error,lower_gap,old_base
       integer::sidx,idx,q,it,remain
-      logical::bound_ok
+      logical::bound_ok,coarse_ok,certified,boxed
+      real(real64)::enclosed_mid,enclosed_error
+      real(real64)::global_clock_bound,ratio
       ok=.false.
+      coarse_ok=.false.;global_clock_bound=0
+      if(nonzero_seed_static)then
+        call coarse_clock_derivative(global_clock_bound,coarse_ok)
+        if(result%status==2)return
+        query_clock_bound_valid=coarse_ok;query_clock_bound=global_clock_bound
+      endif
       associate(h=>candidate%material_history)
         extent=h%frames(first)%wet_upper_begin_cm(domain)
         if(extent>0)then
@@ -550,6 +625,19 @@ contains
             old_tau=now-old_end;old_speed=extent/(old_end-old_begin)
             if(old_tau<=0)return
             old_base=(macro_head_bottom_cm-old_wet_end)-matrix_head_cm
+            if(coarse_ok)then
+              certified=coarse_whole_Darcy(global_clock_bound,old_base,ratio)
+              if(result%status==2)return
+              if(certified)cycle
+              call enclose_old_excess(ratio,old_base,extent,enclosed_mid,enclosed_error,boxed)
+              if(result%status==2)return
+              if(boxed)then
+                result%past_excess_cm_per_day=result%past_excess_cm_per_day+enclosed_mid
+                result%rate_cache_error_cm_per_day=result%rate_cache_error_cm_per_day+enclosed_error+ &
+                  128*epsilon(1d0)*abs(result%past_excess_cm_per_day)
+                cycle
+              endif
+            endif
             bound=A*(d+Tcurrent)**alpha/(2*sqrt(old_tau))
             if(Dcoef*old_base>bound)cycle
             old_power_clock=idx==first
@@ -567,8 +655,12 @@ contains
               old_Tend=at_end%reference;old_Terror=at_end%error_allowance
               derivative=(alpha+1.5d0)*(old_Tend+old_Terror)/(old_end-old_begin)
             else
-              call interval_clock_bound(idx,derivative,bound_ok)
-              if(.not.bound_ok)return
+              if(coarse_ok)then
+                derivative=global_clock_bound
+              else
+                call interval_clock_bound(idx,derivative,bound_ok)
+                if(.not.bound_ok)return
+              endif
             endif
             old_clock_lipschitz=derivative
             bound=Dcoef*old_base-A*alpha*sqrt(now-old_begin)*derivative*d**(alpha-1)
@@ -649,6 +741,141 @@ contains
       ok=.true.
     end subroutine
 
+    subroutine enclose_old_excess(ratio,base_value,extent,midpoint,error,boxed)
+      use,intrinsic::iso_fortran_env,only:real128
+      real(real64),intent(in)::ratio,base_value,extent
+      real(real64),intent(out)::midpoint,error
+      logical,intent(out)::boxed
+      real(real128)::eps,time_pad,measure,Dmax,Qfac,W,WX,Bmax,amount_error
+      real(real64)::Bup
+      integer::q
+      boxed=.false.;midpoint=0;error=0
+      if(.not.ieee_is_finite(ratio).or.ratio<1.or.ratio==huge(1d0))return
+      if(extent<=0.or.old_speed<=0)return
+      eps=real(epsilon(1d0),real128);time_pad=8._real128*eps*max(1._real128,abs(real(now,real128)))
+      W=0;WX=0
+      do q=1,nq
+        if(.not.tick())return
+        W=W+real(flux_weights(q),real128);WX=WX+real(flux_weights(q),real128)*real(flux_nodes(q),real128)
+      enddo
+      if(.not.tick())return
+      ! Positive quadrature of2u at any cut has a support-measure factor
+      ! <=(sumw+abs(sumw*x))/2. Include continuous support measure as well.
+      Qfac=max(1._real128,(W+abs(WX))/2._real128)*(1._real128+512._real128*eps)
+      measure=real(extent,real128)+2._real128*real(old_speed,real128)*time_pad
+      Dmax=real(Dcoef,real128)*(real(base_value,real128)+real(extent,real128)+ &
+        2._real128*real(old_speed,real128)*time_pad+256._real128*eps* &
+        (abs(real(macro_head_bottom_cm,real128))+abs(real(matrix_head_cm,real128))+abs(real(old_wet_end,real128))))
+      if(Dmax<=0.or.measure<=0)return
+      Bmax=measure*(real(ratio,real128)-1._real128)*Dmax*Qfac*(1._real128+512._real128*eps)
+      if(.not.ieee_is_finite(Bmax).or.Bmax<0.or.Bmax>=real(huge(1d0),real128))return
+      Bup=nearest(real(Bmax,real64),1d0);midpoint=Bup/2
+      error=max(midpoint,Bup-midpoint)+128*epsilon(1d0)*abs(midpoint)
+      amount_error=real(dt,real128)*(real(result%rate_cache_error_cm_per_day,real128)+real(error,real128))
+      if(.not.ieee_is_finite(amount_error).or.amount_error>2.e-15_real128)then
+        midpoint=0;error=0;return
+      endif
+      boxed=.true.
+    end subroutine
+
+    subroutine coarse_clock_derivative(upper,ok)
+      use,intrinsic::iso_fortran_env,only:real128
+      real(real64),intent(out)::upper
+      logical,intent(out)::ok
+      integer::scan0,idx0,id0
+      real(real64)::span0,len0,def0,def1,moment0,momentb0,seed0,shape0,earliest
+      real(real128)::accum,partial,frozen,factor,gamma0,pad
+      logical::shape_valid,found
+      upper=0;ok=.false.;accum=0;earliest=huge(1d0);found=.false.
+      if(clock%error_allowance<0.or.clock%error_allowance>2d-15)return
+      associate(h=>candidate%material_history)
+        do scan0=1,scan_count
+          idx0=scan0
+          if(present(frame_indices))idx0=frame_indices(scan0)
+          if(.not.tick())return
+          if(h%frames(idx0)%node/=node.or.h%frames(idx0)%activation_epoch/=h%activation_epoch(node))cycle
+          span0=h%frames(idx0)%end_day-h%frames(idx0)%begin_day
+          do id0=1,candidate%num_domains
+            if(.not.tick())return
+            len0=h%frames(idx0)%wet_upper_end_cm(id0)-h%frames(idx0)%wet_upper_begin_cm(id0)
+            if(len0==0)cycle
+            if(len0<0.or.span0<=0)return
+            earliest=min(earliest,h%frames(idx0)%begin_day);found=.true.
+            def0=config%theta_s(node)-h%frames(idx0)%theta_begin
+            def1=config%theta_s(node)-h%frames(idx0)%theta_end
+            if(min(def0,def1)<=0)return
+            call source_clock_shape_bounds(def0,def1,moment0,momentb0,seed0,shape0,shape_valid)
+            if(.not.shape_valid)return
+            if(.not.tick())return
+            gamma0=4._real128*real(config%nominal_wall_fraction(id0,node),real128)/real(diam,real128)* &
+              sqrt(1._real128-real(C,real128)/real(cell_height,real128))
+            factor=gamma0*real(len0,real128)*real(smax,real128)/ &
+              (real(normal,real128)**real(alpha,real128)*real(h%matrix_reference_volume_cm(node),real128)* &
+               sqrt(real(span0,real128)))
+            partial=factor*real(shape0,real128)
+            ! At a cohort's right endpoint every frozen positive atom has
+            ! its largest subsequent derivative. Bound its normalized sum
+            ! by max(deficit endpoints)^alpha * sum(weights)/2.
+            frozen=factor*real(max(def0,def1),real128)**real(alpha,real128)* &
+              (1._real128+32._real128*size(config%source_nodes)*epsilon(1d0))
+            accum=accum+max(partial,frozen)
+          enddo
+        enddo
+        if(.not.found)return
+        do id0=1,candidate%num_domains
+          if(.not.tick())return
+          len0=h%frames(first)%wet_upper_begin_cm(id0)
+          if(len0==0.or.initial_S0==0)cycle
+          if(earliest<=h%activation_begin_day(node))return
+          gamma0=4._real128*real(config%nominal_wall_fraction(id0,node),real128)/real(diam,real128)* &
+            sqrt(1._real128-real(C,real128)/real(cell_height,real128))
+          accum=accum+gamma0*real(len0,real128)*real(initial_S0,real128)/ &
+            (2._real128*real(h%matrix_reference_volume_cm(node),real128)* &
+             sqrt(real(earliest-h%activation_begin_day(node),real128)))
+        enddo
+      end associate
+      pad=256._real128*epsilon(1d0)*(2._real128+real(scan_count,real128)*size(config%source_nodes))
+      if(pad>=.25_real128.or..not.ieee_is_finite(accum).or.accum<0)return
+      accum=accum/(1._real128-pad)
+      if(accum>=real(huge(1d0),real128))return
+      upper=nearest(real(accum,real64),1d0);ok=ieee_is_finite(upper)
+    end subroutine
+
+    logical function coarse_whole_Darcy(M,base_value,ratio) result(certified)
+      use,intrinsic::iso_fortran_env,only:real128
+      real(real64),intent(in)::M,base_value
+      real(real64),intent(out)::ratio
+      real(real128)::eps,time_pad,xmin,base0,q0,E,s0,v,a0,b0,c0,bscale,r
+      certified=.false.;ratio=huge(1d0)
+      if(.not.tick())return
+      if(.not.ieee_is_finite(M).or.M<0)return
+      eps=real(epsilon(1d0),real128);v=real(old_speed,real128)
+      time_pad=8._real128*eps*max(1._real128,abs(real(now,real128)))
+      xmin=real(old_tau,real128)-time_pad
+      if(xmin<=0.or.v<=0)return
+      base0=real(base_value,real128)-2._real128*v*time_pad-256._real128*eps* &
+        (abs(real(macro_head_bottom_cm,real128))+abs(real(matrix_head_cm,real128))+abs(real(old_wet_end,real128)))
+      q0=base0-v*real(old_tau,real128)
+      if(q0<=256._real128*eps*(abs(base0)+abs(v*real(old_tau,real128))))return
+      ! Valid raw reference results each satisfy their literal2e-15 budget.
+      ! Widen both references and the rounded root-age/birth-time mapping.
+      E=8.e-15_real128+2._real128*real(M,real128)*time_pad+256._real128*eps* &
+        (abs(real(Tcurrent,real128))+8.e-15_real128)
+      s0=real(d,real128)+E
+      a0=real(M,real128)*v*(2._real128*real(alpha,real128)-3._real128)
+      b0=real(M,real128)*q0*(2._real128*real(alpha,real128)-1._real128)-3._real128*s0*v
+      c0=-s0*q0
+      bscale=abs(real(M,real128)*q0*(2._real128*real(alpha,real128)-1._real128))+abs(3._real128*s0*v)
+      if(a0>=0.or.b0>=-256._real128*eps*bscale.or.c0>=0)return
+      if(base0+v*(xmin-real(old_tau,real128))<=0)return
+      r=real(A,real128)*(s0+real(M,real128)*xmin)**real(alpha,real128)/ &
+        (2._real128*sqrt(xmin)*real(Dcoef,real128)*(base0+v*(xmin-real(old_tau,real128))))
+      if(.not.ieee_is_finite(r).or.r<0.or.r>=real(huge(1d0),real128))return
+      r=r*(1._real128+512._real128*eps)
+      ratio=nearest(real(r,real64),1d0)
+      certified=r<1._real128-512._real128*eps
+    end function
+
     function old_G(root_age) result(value)
       real(real64),intent(in)::root_age
       real(real64)::value,birth,fraction,Tbirth,phi_term,darcy_term,query_allowance
@@ -695,6 +922,19 @@ contains
       upper=0;ok=.false.
       associate(h=>candidate%material_history)
         anchor=h%frames(target)%begin_day
+        if(initial_S0>0)then
+          do id=1,candidate%num_domains
+            if(.not.tick())return
+            len=h%frames(first)%wet_upper_begin_cm(id)
+            if(len==0)cycle
+            age0=anchor-h%activation_begin_day(node)
+            if(age0<=0)then
+              result%failure_stage='initial-seed-derivative-bound';result%status=3;return
+            endif
+            gamma_id=4*config%nominal_wall_fraction(id,node)/diam*sqrt(1-C/cell_height)
+            upper=upper+gamma_id*len*initial_S0/(2*h%matrix_reference_volume_cm(node)*sqrt(age0))
+          enddo
+        endif
         do sidx=1,scan_count
           idx=sidx
           if(present(frame_indices))idx=frame_indices(sidx)

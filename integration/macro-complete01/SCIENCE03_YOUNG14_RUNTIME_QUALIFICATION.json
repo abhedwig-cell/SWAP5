@@ -1,0 +1,56 @@
+{
+  "status": "CURRENT198_ABI_YOUNG_INTERVAL_INTEGRATION_NATIVE_EQUIVALENCE_PASS",
+  "integration": {
+    "source": "src/process/macropore/mod_macropore_growing_history_exchange.f90",
+    "before_sha256": "f3272c741ebac397660b5eafe3ee62e36ac8fd18c36410c381806a34a3a25489",
+    "qualified_private_sha256": "5669054f738966fa11b7593bd91efa5294f1f2726a793b227ca376cbc6119536",
+    "integrated_sha256": "7c79f65e102aa2aba4a4a688cdbeb3f8f21a2eeb1c45f336d4918b6decc0850b",
+    "removed_diagnostic_statements": [
+      "          write(error_unit,*)'CURRENT_YOUNG_BOX ',young_boxed,young_full,young_midpoint,young_allowance, &\n            dt*(result%rate_cache_error_cm_per_day+young_allowance),result%work_used\n",
+      "        write(error_unit,*)'COARSE_SEED_CLOCK ',coarse_ok,global_clock_bound,result%work_used\n",
+      "              write(error_unit,*)'COARSE_SEED_DARCY ',idx,old_begin,old_end,ratio,certified,result%work_used\n",
+      "                write(error_unit,*)'OLD_EXCESS_ENCLOSED ',idx,enclosed_mid,enclosed_error, &\n                  result%rate_cache_error_cm_per_day,dt*result%rate_cache_error_cm_per_day,result%work_used\n",
+      "      write(error_unit,*)'STATIC_SEED_PAST_INTEGRATED ',result%work_used,result%initial_excess_cm_per_day, &\n        result%past_excess_cm_per_day,result%old_cut_derivative_margin,result%rate_cache_error_cm_per_day\n"
+    ],
+    "only_removed_capture_routine_call_and_five_diagnostic_writes": true,
+    "full_macro_goal_achieved": false,
+    "nonnumerical_cleanup": "Restore three original UTF-8 superscript comments and remove three blank lines."
+  },
+  "profiles": [
+    {
+      "optimization": "O0",
+      "native_files": 510,
+      "routes": 17,
+      "max_model_seconds": 1.830575400032103,
+      "candidate_owner_sha256": "41276215807ad31c06eb5acc7922aa75ae274a25e65c4628d4fb7be24dc6c382",
+      "retry_owner_sha256": "5d50263f78e1b05c1dbcbcb2cb70d89d7ceff2ae5a2f7feeb30a4359d2e7890f"
+    },
+    {
+      "optimization": "O2",
+      "native_files": 510,
+      "routes": 17,
+      "max_model_seconds": 0.632354499772191,
+      "candidate_owner_sha256": "41276215807ad31c06eb5acc7922aa75ae274a25e65c4628d4fb7be24dc6c382",
+      "retry_owner_sha256": "5d50263f78e1b05c1dbcbcb2cb70d89d7ceff2ae5a2f7feeb30a4359d2e7890f"
+    }
+  ],
+  "all_native_files_exact_to_sealed_private_reference": true,
+  "O0_O2_native_bytes_exact": true,
+  "physical_work": [
+    17691,
+    15190,
+    16381
+  ],
+  "physical_work_provenance": "Same mathematical body and exact native/source diagnostics as sealed private full/halves; read-only peakwork capture in prior qualification.",
+  "true_cap_refusal": 17689,
+  "cap": 17688,
+  "smaller_retry_sameprocess_direct_cold": "accepted exactnative",
+  "own14_cold15": "exact genuine20001arrival refusal",
+  "comparison_harness_corrections": "Initial comparisons included removed captured.macro.bin and different checkpoint placement. Both models completed; comparison code resumed actual preserved runs without repeating those model invocations.",
+  "limitations": "Controlled two-cell fixture; original temporal tolerance1 unchanged, no global time/grid/IEEE certificate, no field-period or canonical admission.",
+  "source_error_and_inventory_oracle": "Sealed private qualification retained; actual integrated native states/source work/result lines exact.",
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}
