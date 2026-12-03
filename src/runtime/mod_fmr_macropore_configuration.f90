@@ -43,6 +43,9 @@ contains
     if(state%num_nodes/=self%geometry%num_nodes.or.state%num_domains/=self%geometry%num_domains)return
     if(allocated(self%owned_material).neqv.allocated(state%material_history))return
     if(allocated(self%owned_material))then
+      ! This configuration selects the affine-height operator. Component
+      ! schema3 IO does not implicitly admit a pooled-path FMR continuation.
+      if(state%material_history%schema==3)return
       if(.not.self%owned_material%valid_for_template(self%geometry,self%rate_template))return
       if(state%material_history%physics_identity/=self%owned_material%reference%physics_identity.or. &
          state%material_history%source_rule_identity/=self%owned_material%reference%source_rule_identity)return

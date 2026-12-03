@@ -7,7 +7,7 @@ from run_science03_geometry import RES
 RAW=PREVIOUS.parent/'pooled-stock-host';RAW.mkdir(exist_ok=True)
 CHANGED={'src/runtime/mod_macropore_continuation_state.f90','src/adapter/mod_macropore_material_codec.f90',
  'src/process/macropore/mod_macropore_history_reference.f90','src/process/macropore/mod_macropore_growing_history_exchange.f90',
- 'src/process/macropore/mod_macropore_arrival_source.f90'}
+ 'src/process/macropore/mod_macropore_arrival_source.f90','src/runtime/mod_fmr_macropore_configuration.f90'}
 
 def run(opt):
     original=json.loads((PREVIOUS.parent/'arrival-group-runtime'/(opt+'-dependency-build.json')).read_text())

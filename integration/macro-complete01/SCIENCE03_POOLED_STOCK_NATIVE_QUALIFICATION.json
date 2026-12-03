@@ -1,0 +1,426 @@
+{
+  "status": "SCHEMA3_ACTUAL_STOCK_NATIVE_WORDS_AND_FRESH198_OLD_CONTEXT_REFUSAL_RETRY_COLD_PRESERVED_O0_O2",
+  "profiles": {
+    "O0": {
+      "schema3_sha256": "25abf3f9d2793fe8a344ac45fc0ba25015ebda1cd536fb1a8c883bf1c21ad05a",
+      "schema3_closed_format_sha256": "69a77d506b3a9a874a714875cf41201de65d41e942553a3ea2a4af1ee1dbeca3",
+      "prechange_schema1_sha256": "b4a826c81d3f018b4792f52ee0e3156f93577a7d1529770617eb3c2df21887f7",
+      "original_schema2_components_exact": 8,
+      "parsed": {
+        "words": 143,
+        "schema": 3,
+        "domains": 2,
+        "nodes": 2,
+        "identity": 1,
+        "frames": [
+          {
+            "node": 1,
+            "frameid": 1,
+            "epoch": 1,
+            "time": [
+              0.0,
+              1.0,
+              0.3,
+              0.3
+            ],
+            "capacity_begin": [
+              0.04,
+              0.04
+            ],
+            "capacity_end": [
+              0.04,
+              0.04
+            ],
+            "lower_begin": [
+              0.0,
+              0.0
+            ],
+            "lower_end": [
+              0.0,
+              0.0
+            ],
+            "upper_begin": [
+              0.2500000000000002,
+              0.0
+            ],
+            "upper_end": [
+              0.2500000000000002,
+              0.0
+            ],
+            "water_begin": [
+              0.010000000000000009,
+              0.0
+            ],
+            "water_end": [
+              0.010000000000000009,
+              0.0
+            ]
+          },
+          {
+            "node": 2,
+            "frameid": 2,
+            "epoch": 1,
+            "time": [
+              0.0,
+              1.0,
+              0.3,
+              0.3
+            ],
+            "capacity_begin": [
+              0.06,
+              0.06
+            ],
+            "capacity_end": [
+              0.06,
+              0.06
+            ],
+            "lower_begin": [
+              0.0,
+              0.0
+            ],
+            "lower_end": [
+              0.0,
+              0.0
+            ],
+            "upper_begin": [
+              1.0,
+              0.5
+            ],
+            "upper_end": [
+              1.0,
+              0.5
+            ],
+            "water_begin": [
+              0.06,
+              0.03
+            ],
+            "water_end": [
+              0.06,
+              0.03
+            ]
+          },
+          {
+            "node": 1,
+            "frameid": 3,
+            "epoch": 1,
+            "time": [
+              1.0,
+              2.0,
+              0.3,
+              0.3
+            ],
+            "capacity_begin": [
+              0.04,
+              0.04
+            ],
+            "capacity_end": [
+              0.030000000000000002,
+              0.02
+            ],
+            "lower_begin": [
+              0.0,
+              0.0
+            ],
+            "lower_end": [
+              0.0,
+              0.0
+            ],
+            "upper_begin": [
+              0.2500000000000002,
+              0.0
+            ],
+            "upper_end": [
+              1.0,
+              0.4999999999999999
+            ],
+            "water_begin": [
+              0.010000000000000009,
+              0.0
+            ],
+            "water_end": [
+              0.030000000000000002,
+              0.009999999999999998
+            ]
+          },
+          {
+            "node": 2,
+            "frameid": 4,
+            "epoch": 1,
+            "time": [
+              1.0,
+              2.0,
+              0.3,
+              0.3
+            ],
+            "capacity_begin": [
+              0.06,
+              0.06
+            ],
+            "capacity_end": [
+              0.04,
+              0.02
+            ],
+            "lower_begin": [
+              0.0,
+              0.0
+            ],
+            "lower_end": [
+              0.0,
+              0.0
+            ],
+            "upper_begin": [
+              1.0,
+              0.5
+            ],
+            "upper_end": [
+              1.0,
+              1.0
+            ],
+            "water_begin": [
+              0.06,
+              0.03
+            ],
+            "water_end": [
+              0.04,
+              0.02
+            ]
+          }
+        ],
+        "closed": [],
+        "water": [
+          0.030000000000000002,
+          0.009999999999999998,
+          0.04,
+          0.02
+        ],
+        "capacity": [
+          0.030000000000000002,
+          0.02,
+          0.04,
+          0.02
+        ]
+      },
+      "retry_owner_sha256": "739745b233734064b166429abe44ad2f235fdbe6b15f6fc6550615eb16f31030",
+      "own28_sha256": "14640993caf45e7e8e395426e7aeeba5c2c752ecde2286bc25146ab350ec046e",
+      "own29_sha256": "266beb50a2a693f5311c6eb81d1ea418e13319cff656c2ac440072dc26f5bae9",
+      "full198_fresh": true,
+      "old_source_identity_guards_pass": true,
+      "old_FMR_configuration_refuses_schema3": true
+    },
+    "O2": {
+      "schema3_sha256": "25abf3f9d2793fe8a344ac45fc0ba25015ebda1cd536fb1a8c883bf1c21ad05a",
+      "schema3_closed_format_sha256": "69a77d506b3a9a874a714875cf41201de65d41e942553a3ea2a4af1ee1dbeca3",
+      "prechange_schema1_sha256": "b4a826c81d3f018b4792f52ee0e3156f93577a7d1529770617eb3c2df21887f7",
+      "original_schema2_components_exact": 8,
+      "parsed": {
+        "words": 143,
+        "schema": 3,
+        "domains": 2,
+        "nodes": 2,
+        "identity": 1,
+        "frames": [
+          {
+            "node": 1,
+            "frameid": 1,
+            "epoch": 1,
+            "time": [
+              0.0,
+              1.0,
+              0.3,
+              0.3
+            ],
+            "capacity_begin": [
+              0.04,
+              0.04
+            ],
+            "capacity_end": [
+              0.04,
+              0.04
+            ],
+            "lower_begin": [
+              0.0,
+              0.0
+            ],
+            "lower_end": [
+              0.0,
+              0.0
+            ],
+            "upper_begin": [
+              0.2500000000000002,
+              0.0
+            ],
+            "upper_end": [
+              0.2500000000000002,
+              0.0
+            ],
+            "water_begin": [
+              0.010000000000000009,
+              0.0
+            ],
+            "water_end": [
+              0.010000000000000009,
+              0.0
+            ]
+          },
+          {
+            "node": 2,
+            "frameid": 2,
+            "epoch": 1,
+            "time": [
+              0.0,
+              1.0,
+              0.3,
+              0.3
+            ],
+            "capacity_begin": [
+              0.06,
+              0.06
+            ],
+            "capacity_end": [
+              0.06,
+              0.06
+            ],
+            "lower_begin": [
+              0.0,
+              0.0
+            ],
+            "lower_end": [
+              0.0,
+              0.0
+            ],
+            "upper_begin": [
+              1.0,
+              0.5
+            ],
+            "upper_end": [
+              1.0,
+              0.5
+            ],
+            "water_begin": [
+              0.06,
+              0.03
+            ],
+            "water_end": [
+              0.06,
+              0.03
+            ]
+          },
+          {
+            "node": 1,
+            "frameid": 3,
+            "epoch": 1,
+            "time": [
+              1.0,
+              2.0,
+              0.3,
+              0.3
+            ],
+            "capacity_begin": [
+              0.04,
+              0.04
+            ],
+            "capacity_end": [
+              0.030000000000000002,
+              0.02
+            ],
+            "lower_begin": [
+              0.0,
+              0.0
+            ],
+            "lower_end": [
+              0.0,
+              0.0
+            ],
+            "upper_begin": [
+              0.2500000000000002,
+              0.0
+            ],
+            "upper_end": [
+              1.0,
+              0.4999999999999999
+            ],
+            "water_begin": [
+              0.010000000000000009,
+              0.0
+            ],
+            "water_end": [
+              0.030000000000000002,
+              0.009999999999999998
+            ]
+          },
+          {
+            "node": 2,
+            "frameid": 4,
+            "epoch": 1,
+            "time": [
+              1.0,
+              2.0,
+              0.3,
+              0.3
+            ],
+            "capacity_begin": [
+              0.06,
+              0.06
+            ],
+            "capacity_end": [
+              0.04,
+              0.02
+            ],
+            "lower_begin": [
+              0.0,
+              0.0
+            ],
+            "lower_end": [
+              0.0,
+              0.0
+            ],
+            "upper_begin": [
+              1.0,
+              0.5
+            ],
+            "upper_end": [
+              1.0,
+              1.0
+            ],
+            "water_begin": [
+              0.06,
+              0.03
+            ],
+            "water_end": [
+              0.04,
+              0.02
+            ]
+          }
+        ],
+        "closed": [],
+        "water": [
+          0.030000000000000002,
+          0.009999999999999998,
+          0.04,
+          0.02
+        ],
+        "capacity": [
+          0.030000000000000002,
+          0.02,
+          0.04,
+          0.02
+        ]
+      },
+      "retry_owner_sha256": "739745b233734064b166429abe44ad2f235fdbe6b15f6fc6550615eb16f31030",
+      "own28_sha256": "14640993caf45e7e8e395426e7aeeba5c2c752ecde2286bc25146ab350ec046e",
+      "own29_sha256": "266beb50a2a693f5311c6eb81d1ea418e13319cff656c2ac440072dc26f5bae9",
+      "full198_fresh": true,
+      "old_source_identity_guards_pass": true,
+      "old_FMR_configuration_refuses_schema3": true
+    }
+  },
+  "scope": "Schema3 component codec and exact source-derived capacity/stock history. Explicit closed-epoch format metadata control is manufactured; it is not a physical saturation cycle. Old full-host actual refusal/retry/own-cold context retains exact prior native bytes after all198 fresh ABI compiles.",
+  "new_schema3_full_FMR_restart_admitted": false,
+  "new_schema3_reference_exchange_implemented": false,
+  "new_schema3_runtime_activated": false,
+  "old_history_conversion_performed": false,
+  "production_default_changed": false,
+  "model_period_invocations": 0,
+  "original_day66_root": "UNKNOWN",
+  "full_macro_goal_achieved": false
+}

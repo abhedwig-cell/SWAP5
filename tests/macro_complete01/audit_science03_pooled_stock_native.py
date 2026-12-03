@@ -60,6 +60,11 @@ def run():
         assert warm['stdout'].count('SCHEMA3_REFUSAL')==8 and 'SCHEMA3_CLOSED_FORMAT_PASS' in warm['stdout']
         assert r['old_affine_reference_refuses_schema3']
         b=load(ROOT/'pooled-stock-host'/(opt+'-dependency-build.json'));assert b['all198_fresh'] and len(b['objects'])==198
+        assert b['configuration_guard_body_only_exact_module']
+        cfg=next(e for e in b['objects'] if e['source']=='src/runtime/mod_fmr_macropore_configuration.f90')
+        prior_cfg=b['configuration_guard_prior']
+        assert list(cfg['modules'].values())==list(prior_cfg['modules'].values())
+        for module,h in {**cfg['modules'],**prior_cfg['modules']}.items():assert sha(module)==h
         for entry in b['objects']:
             assert entry['fresh_current_abi'] and sha(REPO/entry['source'])==entry['source_sha256']
             assert entry['recipe']['returncode']==0 and entry['recipe']['seconds']<entry['compiler_preparation_timeout_seconds']
@@ -73,10 +78,13 @@ def run():
         source_rows=[x.split() for x in host['runs']['retry-reject-retry']['stdout'].splitlines() if x.lstrip().startswith('FMR_SOURCE ')]
         assert [int(x[1]) for x in source_rows]==[18466,18338] and source_rows[0][3]=='arrival-vertical-budget'
         guards=load(ROOT/'pooled-stock-host-preservation'/(opt+'-guard-result.json'));assert 'SCHEMA3_CURRENT198_SOURCE_IDENTITY_GUARDS_PASS' in guards['trial']['stdout'] and guards['trial']['seconds']<20
+        configuration=load(ROOT/'pooled-stock-configuration'/(opt+'-result.json'))
+        assert configuration['actual_old_FMR_native_roundtrip_exact'] and configuration['synthetic_schema3_is_identity_negative_only']
+        assert configuration['trial']['seconds']<20 and 'OLD_FMR_CONFIG_REFUSES_SYNTHETIC_SCHEMA3_SAME_PHYSICS_SOURCE_IDS_PASS' in configuration['trial']['stdout']
         profiles[opt]=dict(schema3_sha256=sha(folder/'schema3.bin'),schema3_closed_format_sha256=sha(folder/'schema3-closed-format.bin'),
             prechange_schema1_sha256=sha(folder/'legacy1.bin'),original_schema2_components_exact=8,parsed=parsed,
             retry_owner_sha256=host['retry_owner_sha256'],own28_sha256=host['own28_sha256'],own29_sha256=host['own29_sha256'],
-            full198_fresh=True,old_source_identity_guards_pass=True)
+            full198_fresh=True,old_source_identity_guards_pass=True,old_FMR_configuration_refuses_schema3=True)
     assert profiles['O0']==profiles['O2']
     result=dict(status='SCHEMA3_ACTUAL_STOCK_NATIVE_WORDS_AND_FRESH198_OLD_CONTEXT_REFUSAL_RETRY_COLD_PRESERVED_O0_O2',profiles=profiles,
         scope='Schema3 component codec and exact source-derived capacity/stock history. Explicit closed-epoch format metadata control is manufactured; it is not a physical saturation cycle. Old full-host actual refusal/retry/own-cold context retains exact prior native bytes after all198 fresh ABI compiles.',
