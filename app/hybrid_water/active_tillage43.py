@@ -45,7 +45,7 @@ def describe(directory,selectors=None,original_output=True):
     if s.get('SWTILL')!=1:raise ValueError('Unknown original tillage selector')
     if original_output is False:raise ValueError('Active tillage requires explicit original-output state')
     domain={'SWMACRO':{0},'SWSOLU':{0},'SWHYST':{0},'SWSNOW':{0},'SWFROST':{0},
-            'SWSOPHY':{0},'SWHEA':{1},'SWCALT':{2},'SWMETDETAIL':{0},'SWKIMPL':{0},
+            'SWSOPHY':{0},'SWHEA':{0,1},'SWCALT':{1,2},'SWMETDETAIL':{0},'SWKIMPL':{0},
             'SWCFBS':{0},'SWDRA':{0,1},'SWBBCFILE':{0,1},'SWDISCRVERT':{0},
             'SWRAIN':{0,1,2,3},'SWDIVIDE':{0,1}}
     for key,allowed in domain.items():
