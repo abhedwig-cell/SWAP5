@@ -1,0 +1,21 @@
+{
+  "work_unit": "TILLAGE54_VALID_HOURLY_AND_PULSED_RAIN_BOUNDARY_COMPOSITIONS",
+  "status": "ORIGINAL_PROHIBITIONS_AND_RETAINED_RAIN_IDENTIFIED_INPUT_RECONCILIATION_PENDING",
+  "source_parent": "58b274617dfe98d53be86a6dfa539da6c3275f85",
+  "parent_admission_data": "60ad1eb7458f60e0975a840336ebd91a984b0db0",
+  "parent_PR": 1846,
+  "parent_actual_C_S_M_gates_and_original_CI_custody_verified": true,
+  "original_source_zip_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+  "retained_rain3_source_archive": "RIA12_DETAILED_WEATHER42_COMPONENT_SOURCE_AND_ORIGINAL_CI_CUSTODY_RAW_V1",
+  "retained_rain3_source_member": "actual-builds-and-observer/ria12-weather42-fullhost-nonzero-carry-v1/pulsed-cde-heat-v0/worker/hupsel.rain",
+  "retained_rain3_source_sha256": "66ea9149d9dabb81754c80375239a7c5237462f2b474a1028db7d9f0333c5316",
+  "retained_rain_calendar": "2002-01-01 through 2004-12-31; May2002 requires no rainfall-byte or date modification",
+  "production54_implemented": false,
+  "current_public_source_owner_needs_successor": true,
+  "excluded_tillage9_model_periods": 0,
+  "named_release_readiness": "QUALIFIED_TECHNICAL_ONLY_FIXED_RC3",
+  "functional_completeness": "PARTIAL_DENOMINATOR_UNKNOWN",
+  "scientific_equivalence": "NOT_QUALIFIED",
+  "next_action": "Implement source-only54 materializer from exact53 May root2 inputs and retained42 daily/rain3 files, then original ReadSWAP/tillage input probes. Keep all original model/BUILD identities, implement generic original-valid root-state composition in a coherent boundary/weather batch; no old frozen53 gate on changed54 HEAD.",
+  "goal_active": true
+}

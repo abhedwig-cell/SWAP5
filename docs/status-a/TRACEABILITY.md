@@ -1,5 +1,23 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Canonical hourly tillage53 and next original-valid compositions54 (2026-12-03)
+
+PR1846 is admitted at `58b274617dfe98d53be86a6dfa539da6c3275f85`. The actual C/S/M trees match.
+Both actual C and M PUBLIC/ordinary PUBLICATION commands pass; all15 PR workflows
+(30 successful jobs,17 skipped) and all4 canonical workflows(5 successful jobs,
+16 skipped) pass with35 original HTTP logs and genuine signed S/M objects.
+The bounded12 contexts cover420 primary days,96 exact cold windows,552 compiled
+refusals,48 genuine startups,48 public endpoints and264 early public refusals.
+The accepted receipt/archive is in `60ad1eb7458f60e0975a840336ebd91a984b0db0`. Original producers,
+reader identities, failures and censors retain their recorded roles. The full
+nonmacro migration remains active: functional completeness is
+PARTIAL_DENOMINATOR_UNKNOWN, scientific equivalence NOT_QUALIFIED and named
+fixed RC3 readiness unchanged. Work54 starts with original-valid pulsed-rain
+and wider boundary/weather compositions; its implementation and qualification
+are pending. SWTILL1 with SWBOTB9 stays excluded by user scope. The frozen53
+source owner must not be executed against changed54 source. Earlier notes below
+retain their historical checkpoint roles.
+
 ## Selected hourly tillage53 dual-host results (2026-12-03)
 
 Twelve selected Windows/Ubuntu O0/O2 constant, analytical and numerical contexts
