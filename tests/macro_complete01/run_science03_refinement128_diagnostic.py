@@ -8,11 +8,13 @@ ROOT=PREVIOUS.parent;RAW=ROOT/'refinement128-diagnostic';RAW.mkdir(exist_ok=True
 CACHE=None
 ORIGINAL=ROOT/'refinement128'
 STEP=18
+SOURCE_PATH=None
+CAPTURE_CONTEXT=False
 GROW='src/process/macropore/mod_macropore_growing_history_exchange.f90'
 PROVIDER='src/runtime/mod_macropore_pooled_material_provider.f90'
 
 def growing():
-    text=(REPO/GROW).read_text(encoding='utf-8');marker="        result%failure_stage='young-cut'";assert text.count(marker)==1
+    text=Path(SOURCE_PATH or REPO/GROW).read_text(encoding='utf-8');marker="        result%failure_stage='young-cut'";assert text.count(marker)==1
     text=text.replace(marker,'''        call capture_point()
         write(error_unit,*)'REFINE128_YOUNG ',paid_prefix,result%work_used,limit,query_clock_bound_valid, &
           query_clock_bound,Lmax,reference_error,result%old_darcy_margin,result%cut_derivative_margin
@@ -43,6 +45,23 @@ def growing():
 '''
     # h is an ASSOCIATE name outside the contains scope: use the actual owner.
     helper=helper.replace('h%matrix_reference_volume_cm(node)','candidate%material_history%matrix_reference_volume_cm(node)')
+    if CAPTURE_CONTEXT:
+        helper=helper.replace('write(stem,\'(A,"-",I0)\')trim(path),paid_prefix',
+            'write(stem,\'(A,"-",I0,"-",Z16.16,"-",Z16.16)\')trim(path),paid_prefix,transfer(begin,0_int64),transfer(now,0_int64)')
+        # A boxed source returns before the exact young-cut branch. Capture at
+        # the common pre-box point instead, once the original parameters exist.
+        text=text.replace('        call capture_point()\n','')
+        marker='        young_boxed=.false.;young_full=.false.';assert text.count(marker)==1
+        text=text.replace(marker,'        call capture_point()\n'+marker)
+        for marker in ('            call certify_old_by_clock(old_certified)',
+                       '            call integrate_past_support(old_integral_ok)'):
+            assert text.count(marker)==1
+            text=text.replace(marker,marker+"\n            write(error_unit,*)'REFINE21_OLD_PATH ',begin,now,result%work_used, &\n              global_old_ready,result%old_darcy_margin,result%initial_excess_cm_per_day,result%past_excess_cm_per_day")
+        marker='                result%work_used=result%work_used+past_batch%work_used';assert text.count(marker)==1
+        text=text.replace(marker,marker+"\n                write(error_unit,*)'REFINE21_PAST_BATCH ',begin,now,result%work_used, &\n                  past_batch%work_used,past_batch%valid,past_batch%status")
+        marker='            result%old_darcy_margin=Dcoef*(macro_head_bottom_cm-matrix_head_cm-oldwet)-old_phi_upper';assert text.count(marker)==1
+        text=text.replace(marker,marker+"\n            write(error_unit,*)'REFINE21_REFINED_OLD ',begin,now,result%work_used,result%old_darcy_margin")
+    marker='    subroutine source_clock_shape_bounds'
     return text.replace(marker,helper+'\n'+marker,1)
 
 def run(opt):
