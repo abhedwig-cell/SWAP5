@@ -7,14 +7,15 @@ from run_science03_geometry import RES
 from run_science03_refinement128_point_equivalence import program
 import run_science03_refinement128_frames as frames
 ROOT=PREVIOUS.parent;RAW=ROOT/'refinement21-points'
+CACHE=ROOT/'refinement128-runtime'
 
 def run(opt):
     frames.RAW=ROOT/'refinement21-diagnostic'
     if not (frames.RAW/(opt+'-frames.json')).exists():frames.run(opt)
-    b=json.loads((ROOT/'refinement128-runtime'/(opt+'-dependency-build.json')).read_text());entries=b['objects'];ch=sha(COMPILER)
+    b=json.loads((CACHE/(opt+'-dependency-build.json')).read_text());entries=b['objects'];ch=sha(COMPILER)
     number=1
     while (RAW/f'{opt}-{number:03d}').exists():number+=1
-    worker=Path(RES[opt]['path'])/f'worker-science03-refinement21-points-{number:03d}';worker.mkdir()
+    worker=Path(RES[opt]['path'])/f'worker-science03-{RAW.name}-{number:03d}';worker.mkdir()
     dest=RAW/f'{opt}-{number:03d}';dest.mkdir(parents=True)
     for e in entries:
         assert sha(REPO/e['source'])==e['source_sha256'] and sha(e['object'])==e['object_sha256'] and ch==e['compiler_sha256']
