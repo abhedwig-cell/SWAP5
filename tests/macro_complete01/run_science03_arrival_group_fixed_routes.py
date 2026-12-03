@@ -6,11 +6,12 @@ from run_science03_geometry import RES
 from run_science03_cold_material import PREVIOUS
 import run_science03_arrival28_linear_routes as d
 ROOT=PREVIOUS.parent;CACHE=ROOT/'arrival-group-fixed'
+PREFIX='arrival-group-fixed'
 def load(p):return json.loads(Path(p).read_text())
 def probe(opt):
-    raw=ROOT/'arrival-group-fixed-probe';raw.mkdir(exist_ok=True);dest=raw/(opt+'-001');dest.mkdir()
+    raw=ROOT/(PREFIX+'-probe');raw.mkdir(exist_ok=True);dest=raw/(opt+'-001');dest.mkdir()
     b=load(CACHE/(opt+'-dependency-build.json'));entries=b['objects'];prior=load(ROOT/'arrival-group-private'/(opt+'-result.json'));caller=prior['replacements'][-1]
-    worker=Path(RES[opt]['path'])/'worker-science03-arrival-group-fixed-probe';worker.mkdir();ch=sha(COMPILER)
+    worker=Path(RES[opt]['path'])/('worker-science03-'+PREFIX+'-probe');worker.mkdir();ch=sha(COMPILER)
     for e in entries:
         assert sha(REPO/e['source'])==e['source_sha256'] and sha(e['object'])==e['object_sha256'] and ch==e['compiler_sha256']
         for p,h in e['modules'].items():assert sha(p)==h
@@ -30,6 +31,6 @@ def run(opt,case):
     if case=='probe':return probe(opt)
     if case=='policy1':
         import run_science03_clock_prefix_policy1 as p
-        p.CACHE=CACHE;p.RAW=ROOT/'arrival-group-fixed-policy1';p.RAW.mkdir(exist_ok=True);return p.run(opt)
-    d.TAG='arrival-group-fixed';d.CACHE=CACHE;d.CAP=18465;d.run(opt,case)
+        p.CACHE=CACHE;p.RAW=ROOT/(PREFIX+'-policy1');p.RAW.mkdir(exist_ok=True);return p.run(opt)
+    d.TAG=PREFIX;d.CACHE=CACHE;d.CAP=18465;d.run(opt,case)
 if __name__=='__main__':run(sys.argv[1],sys.argv[2])
