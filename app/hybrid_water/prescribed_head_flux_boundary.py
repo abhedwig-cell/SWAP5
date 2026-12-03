@@ -12,17 +12,34 @@ POLICY='original-explicit-prescribed-head-flux-all-node-trial-v1'
 
 def selection(directory,original_output=True,*,hysteresis=0,snow=False):
  if not directory or original_output is False:return None
- from experimental_project import switches
+ from experimental_project import switches,one
  text=(Path(directory)/'swap.swp').read_text(encoding='cp1252');s=switches(text)
- if s.get('SWBOTB')!=9:return None
+ mode=s.get('SWBBCFILE')
+ if mode not in (0,1):return None
+ boundary_text=text
+ if mode==1:
+  # Read the original boundary unit separately: its unused global-looking
+  # fields cannot override the main project's physical selectors.
+  if hysteresis!=0 or snow:return None
+  name=one(text,'BBCFIL',r"'[^']+'").strip("'")
+  boundary_text=(Path(directory)/(name if name.lower().endswith('.bbc') else name+'.bbc')).read_text(encoding='cp1252')
+ boundary=switches(boundary_text)
+ if boundary.get('SWBOTB')!=9:return None
  active='\n'.join(line.split('!',1)[0] for line in text.splitlines() if not line.lstrip().startswith('*'))
+ boundary_active='\n'.join(line.split('!',1)[0] for line in boundary_text.splitlines() if not line.lstrip().startswith('*'))
  def integer(key):
-  rows=re.findall(r'(?mi)^[ \t]*'+key+r'[ \t]*=[ \t]*([^\r\n]*)',active)
+  owner=boundary_active if key=='SWBOTB' else active
+  rows=re.findall(r'(?mi)^[ \t]*'+key+r'[ \t]*=[ \t]*([^\r\n]*)',owner)
   if len(rows)!=1 or re.fullmatch(r'[+-]?[0-9]+[ \t]*',rows[0]) is None:return None
   return int(rows[0])
  if hysteresis not in (0,1,2):return None
- fixed=dict(SWMACRO=0,SWBOTB=9,SWKIMPL=0,SWHYST=hysteresis,SWSNOW=int(snow),SWFROST=0,SWHEA=1,SWCALT=2,SWBR=0,SWMETDETAIL=0,SWSOPHY=0,SWBBCFILE=0)
+ fixed=dict(SWMACRO=0,SWBOTB=9,SWKIMPL=0,SWHYST=hysteresis,SWSNOW=int(snow),SWFROST=0,SWHEA=1,SWCALT=2,SWMETDETAIL=0,SWSOPHY=0,SWBBCFILE=mode)
  if any(integer(key)!=value for key,value in fixed.items()):return None
+ # Original SWBR is local to the solute process and defaults to zero. A
+ # water-only project need not spell this inactive option; malformed or
+ # duplicate assignments must not acquire that default through integer().
+ absent_br=not re.search(r'(?mi)^[ \t]*SWBR[ \t]*=',active)
+ if integer('SWBR')!=0 and not (integer('SWSOLU')==0 and absent_br):return None
  if snow and (integer('SWSOLU') not in (0,1) or integer('SWDRA')!=0):return None
  if integer('SWINCO') not in (1,2) or integer('SWSOLU') not in (0,1,2) or integer('SWDRA') not in (0,1) or integer('SWKMEAN') not in range(1,7):return None
  if re.search(r'(?i)\bSWAP_SOILS_DB\b',active):return None
@@ -47,7 +64,7 @@ def selection(directory,original_output=True,*,hysteresis=0,snow=False):
   start,end=civil('TSTART'),civil('TEND');tables={}
   if end<start:return None
   for axis,value,lower,upper in [('DATE9A','HBOT9',-1.e10,1000.),('DATE9B','QBOT9',-100.,100.)]:
-   rows=re.findall(r'(?mis)^[ \t]*'+axis+r'[ \t]+'+value+r'[ \t]*(?:![^\r\n]*)?\r?\n(.*?)^[ \t]*\*[ \t]*End of table',text)
+   rows=re.findall(r'(?mis)^[ \t]*'+axis+r'[ \t]+'+value+r'[ \t]*(?:![^\r\n]*)?\r?\n(.*?)^[ \t]*\*[ \t]*End of table',boundary_text)
    if len(rows)!=1:return None
    values=[]
    for line in rows[0].splitlines():
