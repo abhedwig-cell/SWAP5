@@ -35,21 +35,21 @@ def audit(proof):
  with ExitStack() as stack:
   original=Archive(proof,ORIGINAL,stack);first=Archive(proof,FIRST,stack);second=Archive(proof,SECOND,stack);inline=Archive(proof,INLINE,stack)
   producer=Archive(proof,'TILLAGE49_REAL_ORIGINAL_INTERIOR_DEPTH_COMPONENT_DISCOVERY_RAW_V1',stack)
-  q=json.loads(original.get('evidence/tillage50-original-inline-boundary-v1/RESULT.json'));assert len(q['contexts'])==4 and q['original_dynamic_model_days']==q['compiler_executions']==0 and q['original_executable_producer']=='ff73aab35aaba5b43a6caad8d627e259248af1c9'
+  q=json.loads(original.get('tillage50-original-inline-boundary-v1/RESULT.json'));assert len(q['contexts'])==4 and q['original_dynamic_model_days']==q['compiler_executions']==0 and q['original_executable_producer']=='ff73aab35aaba5b43a6caad8d627e259248af1c9'
   for c in q['contexts']:
-   opt=c['optimization'];prefix='evidence/tillage50-original-inline-boundary-v1/'+opt+'-'+c['role'];stdout,checks=original_density(original,prefix,c['input_inventory']);assert H(stdout)==c['stdout_sha256'];density+=checks
+   opt=c['optimization'];prefix='tillage50-original-inline-boundary-v1/'+opt+'-'+c['role'];stdout,checks=original_density(original,prefix,c['input_inventory']);assert H(stdout)==c['stdout_sha256'];density+=checks
    source='work/tillage49-original-depth-discovery-'+opt+'-v1/'
    assert H(producer.get(source+'depth49.exe'))==c['original_executable_sha256'] and H(producer.get(source+'BUILD.json'))==c['original_BUILD_sha256']
    contexts.append(dict(optimization=opt,role=c['role'],original_density_checks=checks,actual_original_binary_producer=q['original_executable_producer']))
   named=json.loads(inline.get('evidence/tillage50-original-named-paired-reader-v1/RESULT.json'));assert len(named['records'])==2 and named['original_dynamic_model_days']==named['compiler_executions']==0
   for c in named['records']:
    opt=c['optimization'];prefix='evidence/tillage50-original-named-paired-reader-v1/'+opt;stdout,checks=original_density(inline,prefix,c['input_inventory']);assert H(stdout)==c['stdout_sha256'];density+=checks
-   previous=original.get('evidence/tillage50-original-inline-boundary-v1/'+opt+'-inline-synthetic-paired9/original.stdout')
+   previous=original.get('tillage50-original-inline-boundary-v1/'+opt+'-inline-synthetic-paired9/original.stdout')
    rows=lambda raw:[line.split() for line in raw.splitlines() if line.startswith(b'DEPTH49_DENSITY ')]
    assert rows(stdout)==rows(previous);source='work/tillage49-original-depth-discovery-'+opt+'-v1/'
    assert H(producer.get(source+'depth49.exe'))==c['actual_original_binary_sha256'] and H(producer.get(source+'BUILD.json'))==c['actual_original_BUILD_sha256']
    contexts.append(dict(optimization=opt,role='named-synthetic-paired9',original_density_checks=checks,exact_to_original_inline=True))
-  for store,label,build,input_store,input_prefix in [(first,'tillage50-first-paired-O0-v1','t50p0v1',original,'evidence/tillage50-original-inline-boundary-v1/O0-inline-synthetic-paired9/'),(second,'tillage50-hydrostatic-paired-O0-v2','t50p0v2',first,'evidence/tillage50-initially-hydrostatic-paired9-input-v1/')]:
+  for store,label,build,input_store,input_prefix in [(first,'tillage50-first-paired-O0-v1','t50p0v1',original,'tillage50-original-inline-boundary-v1/O0-inline-synthetic-paired9/'),(second,'tillage50-hydrostatic-paired-O0-v2','t50p0v2',first,'evidence/tillage50-initially-hydrostatic-paired9-input-v1/')]:
    prefix='evidence/'+label+'/p/';raw=store.get(prefix+'RESULT.json');q=json.loads(raw);bundle='work/'+build+'/b/';meta_raw=store.get(bundle+'BUILD.json');meta=json.loads(meta_raw)
    assert q['status']=='FAILED_FOCUSED_ORIGINAL_DEPTH49_PREFIX_NOT_QUALIFIED' and q['actual_binary_producer_source']=='baf1c4e57ca96ba2643dbdf33c07ae13621e3aab' and H(meta_raw)==q['actual_BUILD_sha256']
    source_identity(meta,q['actual_binary_producer_source']);assert dict(q['input_inventory'])==meta['inputs']
