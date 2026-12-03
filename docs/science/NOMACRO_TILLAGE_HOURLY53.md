@@ -28,3 +28,10 @@ No frozen52 owner may run on this changed HEAD. Actual canonical52 receipt
 must be established separately from its real candidate/merge executions.
 Whole functional closure remains PARTIAL_DENOMINATOR_UNKNOWN, scientific
 equivalence NOT_QUALIFIED and fixed named RC3 readiness unchanged.
+
+Windows O0/O2 winter prefixes at92538df9bb0cf663b4233ccafdb2f65bc0ba574d
+pass two35-day trajectories and18 exact own cold/output windows, with20
+nonzero original rain days per context. Root factors remain zero throughout
+these winter contexts. Preserve that limited coverage; the next changed May
+calendar keeps the retained weather bytes and shifts only management/crop
+calendar dates to exercise active root memory. No full qualification is claimed.
