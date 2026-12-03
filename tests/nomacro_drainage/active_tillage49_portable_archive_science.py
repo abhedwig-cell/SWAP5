@@ -1,7 +1,7 @@
 """Independent original Ubuntu49 artifact observations; no physical extraction."""
 from pathlib import Path
 from contextlib import ExitStack
-import hashlib,json,struct,subprocess
+import hashlib,io,json,struct,subprocess,zipfile
 from optional_selector33_archives import Archive
 from frost_boundary_git_archive import GitArchiveSource
 from active_tillage47_control_science import source_identity,checkpoint
@@ -9,6 +9,26 @@ from active_tillage49_host_science import observe,crc64
 from active_tillage49_windows_archive_science import same_horizon_mutants
 R=Path(__file__).resolve().parents[2];SOURCE='c2e8bc68b70e76372edb44d7e7e05596e7658be1';A='/home/runner/work/_temp/tillage49';H=lambda b:hashlib.sha256(b).hexdigest()
 SOURCES={'O2':SOURCE,'O0':'fb3bd57c2cd10398853bb500b7dca6fc72cbf302'}
+
+def indexed_source_capture(store,source):
+ from active_tillage49_source_snapshot import SCOPES
+ record=json.loads(store.get('source/actual-producer-source-inventory.json'))
+ raw=store.get('source/actual-producer-source.zip')
+ assert record['actual_source']==source and record['actual_tree']==git('rev-parse',source+'^{tree}').decode().strip()
+ assert (record['bytes'],record['sha256'])==(len(raw),H(raw))
+ assert record['network_or_git_archive_executions']==record['model_executions']==record['compiler_executions']==0
+ expected={}
+ for entry in git('ls-tree','-r','-z',source,'--',*SCOPES).split(b'\0'):
+  if entry:
+   header,name=entry.split(b'\t',1);mode,kind,oid=header.decode().split();assert kind=='blob';expected[name.decode()]=(mode,oid)
+ assert set(expected)==set(record['files'])
+ with zipfile.ZipFile(io.BytesIO(raw)) as z:
+  assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))==len(expected) and set(z.namelist())==set(expected)
+  for name,(mode,oid) in expected.items():
+   data=z.read(name);item=record['files'][name]
+   assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==oid
+   assert (item['mode'],item['indexed_git_blob'],item['bytes'],item['sha256'])==(mode,oid,len(data),H(data))
+ return dict(actual_source=source,indexed_blobs=len(expected),exact_original_Git_blob_IDs_verified=True,network_or_git_archive_executions=0)
 
 def audit(proof,optimizations=('O0','O2')):
  records=[]
@@ -22,6 +42,7 @@ def audit(proof,optimizations=('O0','O2')):
    workflow=store.get('actual-workflow-path.txt').decode().strip() if 'actual-workflow-path.txt' in store.names else '.github/workflows/nomacro-tillage49-focused.yml'
    assert workflow==('.github/workflows/nomacro-tillage49-resume-O0.yml' if opt=='O0' else '.github/workflows/nomacro-tillage49-focused.yml')
    assert store.get('actual-workflow.yml').replace(b'\r\n',b'\n')==git('show',source+':'+workflow).replace(b'\r\n',b'\n')
+   if opt=='O0':indexed_source_capture(store,source)
    assert portable['optimization']==opt and portable['returncode']==0 and portable['actual_PREPARED_sha256']==H(prepared_raw) and portable['source_only_provider_model_executions']==0
    assert batch['status'].startswith('FOCUSED_ORIGINAL_DEPTH49_FOUR_PAIRED') and len(batch['contexts'])==8 and len(batch['pairs'])==4 and not batch['old_qualified_full_periods_reexecuted'] and not batch['new_full35day_periods_selected']
    for name,digest in prepared['provider_files'].items():assert H(store.get('original-provider/'+name))==digest
