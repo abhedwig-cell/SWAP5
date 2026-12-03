@@ -1,0 +1,32 @@
+{
+  "status": "SELECTED_AFTER_S7_HOST_COMMIT_AND_COLD_QUALIFICATION",
+  "baseline": "107b3d55984cc01cc7b75c6798bb2395171a9b1c",
+  "prerequisite": "two-sided-fmr20/audit.json actual host commit, source/error/work trace and own full-native cold result",
+  "selection": [
+    {
+      "steps": 16,
+      "source_policy": 0,
+      "role": "unchanged original default16 endpoint preservation control",
+      "expected_sha256": "20f0b7493650f8e966c3ad1b422c4465d0fa77f9040c738419df731f1734fd72"
+    },
+    {
+      "steps": 16,
+      "source_policy": 2,
+      "role": "candidate own coarse trajectory and own active native reader"
+    },
+    {
+      "steps": 32,
+      "source_policy": 2,
+      "role": "candidate own fine trajectory and own active native reader, first7owners compare accepted original native packets"
+    }
+  ],
+  "physical_endpoint": "1+2^-15days from same original controlled initial two-cell context",
+  "limits": {
+    "native_route_seconds": 20,
+    "source_work_per_physical_proposal": 20000,
+    "root_each": 64,
+    "node_boxes": 256
+  },
+  "exclusions": "No64oradditional grid/parameter/native retry selection yet. No original field/model periods or full application claim.",
+  "full_macro_goal_achieved": false
+}

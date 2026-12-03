@@ -1,0 +1,141 @@
+{
+  "status": "TWO_SIDED_S7_FULL_INTERVAL_INVENTORY_ACTIVE_ROLLBACK_RETRY_AND_COMPONENT_COLD_PASS",
+  "source_parent": "107b3d55984cc01cc7b75c6798bb2395171a9b1c",
+  "audit": {
+    "status": "TWO_SIDED_S7_FULL_INTERVAL_INVENTORY_ACTIVE_ROLLBACK_RETRY_AND_COMPONENT_COLD_PASS",
+    "profiles": {
+      "O0": {
+        "states": [
+          {
+            "which": 1,
+            "work": 15288,
+            "begin": "1.00000667572021484375",
+            "end": "1.00000762939453125",
+            "event": "1.0000067835874026922482471491093747317790985107421875",
+            "stock_inventory_cm": "-3.549195283337513731850840670458629861065864841140893304327619262039661407470703125E-25",
+            "stable_retention_inventory_cm": "-2.54216440917313611864923997501997725997942560529431495203050886938495333927518777873562993E-17",
+            "per_cell_cm": [
+              "-1.2577375329051793314909717150292635674774934762433730597927294129868619760379660331709458689E-17",
+              "1.39255197169601260692729762847288400721629265482262646557447106693556413519584639146189E-22"
+            ],
+            "macro_row_cm": "1.257723571893509537989765123544572134051122702658176422119140625E-17",
+            "whole_source_error_cm": "1.1519973994340222992672740822541260289149072416710795248306897775592005928047001361846923828125E-19",
+            "SAT_pressure_difference": [
+              "3.22471644530260474492089322025117169896080031521691885219571865827561890460191137266E-17",
+              "1.70484837066814564613289327761868057238688589286302465786425543305775885141903391961E-16"
+            ],
+            "continuation_inventory_cm": "0E-104",
+            "final_macro_sha256": "acb57b7fb98c01a0c61b556883f7d883d67a0ffbee076cbe66123e93a9e3f2b2",
+            "continuation_macro_sha256": "053036dc68807a5b9b58d782387d91a71c7df73b90500ef6c5743fd41ba14554"
+          },
+          {
+            "which": 2,
+            "work": 15068,
+            "begin": "1.00000667572021484375",
+            "end": "1.000007152557373046875",
+            "event": "1.0000067835874026922482471491093747317790985107421875",
+            "stock_inventory_cm": "-3.549195283337513731850840670458629861065864841140893304327619262039661407470703125E-25",
+            "stable_retention_inventory_cm": "-2.54216440917313611864923997501997725997942560529431495203050886938495333927518777873562993E-17",
+            "per_cell_cm": [
+              "-1.2577274380975012023517479341136922769768307584245179371261166254087471468941606599643132801E-17",
+              "2.6726591812567481006720885445403914144529707378423675742071325545264975465852572820301E-23"
+            ],
+            "macro_row_cm": "1.257724729946367112228509943516741031999117694795131683349609375E-17",
+            "whole_source_error_cm": "1.151996848014142185185127126161336758194153072456782246034412420243597807711921632289886474609375E-19",
+            "SAT_pressure_difference": [
+              "1.1283040593904761309418005446524838355616873765303426423116632163655899700379854530E-18",
+              "2.3532850121709831706712014093568850022930531243593301803494191752842156497896293935E-17"
+            ],
+            "continuation_inventory_cm": "0E-104",
+            "final_macro_sha256": "2927ff8f524f415d4ad5675be8793fed5cbe7bf5a639ab8712614fcae87deddc",
+            "continuation_macro_sha256": "504374b5216b2daa1f3b3d290b67e1c24c2f1df770fab0cf42620444e0876dc5"
+          }
+        ],
+        "stdout": {
+          "original1": " TWO_SIDED_INTERVAL_STATUS            1           0 F F           2 grown-past-zero-crossing       20001\n TWO_SIDED_INTERVAL_NATIVE_OWNER_EXACT\n",
+          "original2": " TWO_SIDED_INTERVAL_STATUS            2           0 F F           2 grown-past-zero-crossing       20001\n TWO_SIDED_INTERVAL_NATIVE_OWNER_EXACT\n",
+          "bounded1": " TWO_SIDED_INTERVAL_STATUS            1           1 F F           2 grown-past-zero-crossing       20001\n TWO_SIDED_INTERVAL_NATIVE_OWNER_EXACT\n",
+          "bounded2": " TWO_SIDED_INTERVAL_STATUS            2           1 F F           2 grown-past-zero-crossing       20001\n TWO_SIDED_INTERVAL_NATIVE_OWNER_EXACT\n",
+          "two-sided1": " TWO_SIDED_INTERVAL_STATUS            1           2 T T           1 composed-not-published       15288\nTWO_SIDED_INTERVAL_WORK    14726   14764     520   15288       4    1.15199739943402230E-19    1.15199739943402230E-19\nTWO_SIDED_INTERVAL_FINAL     2.80971250314129395E-01    1.28312074159366540E+00    4.00068773778328793E-02    5.00000000000000028E-02    2.53358736186036753E-03    5.42769805374407159E-03   -1.25772861769524611E-17    5.04580173657346882E-23    1.25772745964238854E-17\n TWO_SIDED_INTERVAL_REFUSAL_RETRY_PASS        15287       15288       15068\n TWO_SIDED_SAT_CONTINUATION  T           1         538 none\n TWO_SIDED_INTERVAL_NATIVE_OWNER_EXACT\n",
+          "two-sided1-cold": " TWO_SIDED_SAT_CONTINUATION  T           1         538 none\n TWO_SIDED_INTERVAL_COMPONENT_COLD_PASS\n",
+          "two-sided2": " TWO_SIDED_INTERVAL_STATUS            2           2 T T           1 composed-not-published       15068\nTWO_SIDED_INTERVAL_WORK    14506   14544     520   15068       4    1.15199684801414219E-19    1.15199684801414219E-19\nTWO_SIDED_INTERVAL_FINAL     2.80962256104540176E-01    1.28311168653918917E+00    4.00064005406746762E-02    5.00000000000000028E-02    7.10923616616182183E-03    8.81333466504708070E-03   -1.25772745964238854E-17    2.72969602142499133E-23    1.25772745964238854E-17\n TWO_SIDED_INTERVAL_LATE_REFUSAL_PASS        15067       15068\n TWO_SIDED_SAT_CONTINUATION  T           1         538 none\n TWO_SIDED_INTERVAL_NATIVE_OWNER_EXACT\n",
+          "two-sided2-cold": " TWO_SIDED_SAT_CONTINUATION  T           1         538 none\n TWO_SIDED_INTERVAL_COMPONENT_COLD_PASS\n"
+        }
+      },
+      "O2": {
+        "states": [
+          {
+            "which": 1,
+            "work": 15288,
+            "begin": "1.00000667572021484375",
+            "end": "1.00000762939453125",
+            "event": "1.0000067835874026922482471491093747317790985107421875",
+            "stock_inventory_cm": "-3.549195283337513731850840670458629861065864841140893304327619262039661407470703125E-25",
+            "stable_retention_inventory_cm": "-2.54216440917313611864923997501997725997942560529431495203050886938495333927518777873562993E-17",
+            "per_cell_cm": [
+              "-1.2577375329051793314909717150292635674774934762433730597927294129868619760379660331709458689E-17",
+              "1.39255197169601260692729762847288400721629265482262646557447106693556413519584639146189E-22"
+            ],
+            "macro_row_cm": "1.257723571893509537989765123544572134051122702658176422119140625E-17",
+            "whole_source_error_cm": "1.1519973994340222992672740822541260289149072416710795248306897775592005928047001361846923828125E-19",
+            "SAT_pressure_difference": [
+              "3.22471644530260474492089322025117169896080031521691885219571865827561890460191137266E-17",
+              "1.70484837066814564613289327761868057238688589286302465786425543305775885141903391961E-16"
+            ],
+            "continuation_inventory_cm": "0E-104",
+            "final_macro_sha256": "acb57b7fb98c01a0c61b556883f7d883d67a0ffbee076cbe66123e93a9e3f2b2",
+            "continuation_macro_sha256": "053036dc68807a5b9b58d782387d91a71c7df73b90500ef6c5743fd41ba14554"
+          },
+          {
+            "which": 2,
+            "work": 15068,
+            "begin": "1.00000667572021484375",
+            "end": "1.000007152557373046875",
+            "event": "1.0000067835874026922482471491093747317790985107421875",
+            "stock_inventory_cm": "-3.549195283337513731850840670458629861065864841140893304327619262039661407470703125E-25",
+            "stable_retention_inventory_cm": "-2.54216440917313611864923997501997725997942560529431495203050886938495333927518777873562993E-17",
+            "per_cell_cm": [
+              "-1.2577274380975012023517479341136922769768307584245179371261166254087471468941606599643132801E-17",
+              "2.6726591812567481006720885445403914144529707378423675742071325545264975465852572820301E-23"
+            ],
+            "macro_row_cm": "1.257724729946367112228509943516741031999117694795131683349609375E-17",
+            "whole_source_error_cm": "1.151996848014142185185127126161336758194153072456782246034412420243597807711921632289886474609375E-19",
+            "SAT_pressure_difference": [
+              "1.1283040593904761309418005446524838355616873765303426423116632163655899700379854530E-18",
+              "2.3532850121709831706712014093568850022930531243593301803494191752842156497896293935E-17"
+            ],
+            "continuation_inventory_cm": "0E-104",
+            "final_macro_sha256": "2927ff8f524f415d4ad5675be8793fed5cbe7bf5a639ab8712614fcae87deddc",
+            "continuation_macro_sha256": "504374b5216b2daa1f3b3d290b67e1c24c2f1df770fab0cf42620444e0876dc5"
+          }
+        ],
+        "stdout": {
+          "original1": " TWO_SIDED_INTERVAL_STATUS            1           0 F F           2 grown-past-zero-crossing       20001\n TWO_SIDED_INTERVAL_NATIVE_OWNER_EXACT\n",
+          "original2": " TWO_SIDED_INTERVAL_STATUS            2           0 F F           2 grown-past-zero-crossing       20001\n TWO_SIDED_INTERVAL_NATIVE_OWNER_EXACT\n",
+          "bounded1": " TWO_SIDED_INTERVAL_STATUS            1           1 F F           2 grown-past-zero-crossing       20001\n TWO_SIDED_INTERVAL_NATIVE_OWNER_EXACT\n",
+          "bounded2": " TWO_SIDED_INTERVAL_STATUS            2           1 F F           2 grown-past-zero-crossing       20001\n TWO_SIDED_INTERVAL_NATIVE_OWNER_EXACT\n",
+          "two-sided1": " TWO_SIDED_INTERVAL_STATUS            1           2 T T           1 composed-not-published       15288\nTWO_SIDED_INTERVAL_WORK    14726   14764     520   15288       4    1.15199739943402230E-19    1.15199739943402230E-19\nTWO_SIDED_INTERVAL_FINAL     2.80971250314129395E-01    1.28312074159366540E+00    4.00068773778328793E-02    5.00000000000000028E-02    2.53358736186036753E-03    5.42769805374407159E-03   -1.25772861769524611E-17    5.04580173657346882E-23    1.25772745964238854E-17\n TWO_SIDED_INTERVAL_REFUSAL_RETRY_PASS        15287       15288       15068\n TWO_SIDED_SAT_CONTINUATION  T           1         538 none\n TWO_SIDED_INTERVAL_NATIVE_OWNER_EXACT\n",
+          "two-sided1-cold": " TWO_SIDED_SAT_CONTINUATION  T           1         538 none\n TWO_SIDED_INTERVAL_COMPONENT_COLD_PASS\n",
+          "two-sided2": " TWO_SIDED_INTERVAL_STATUS            2           2 T T           1 composed-not-published       15068\nTWO_SIDED_INTERVAL_WORK    14506   14544     520   15068       4    1.15199684801414219E-19    1.15199684801414219E-19\nTWO_SIDED_INTERVAL_FINAL     2.80962256104540176E-01    1.28311168653918917E+00    4.00064005406746762E-02    5.00000000000000028E-02    7.10923616616182183E-03    8.81333466504708070E-03   -1.25772745964238854E-17    2.72969602142499133E-23    1.25772745964238854E-17\n TWO_SIDED_INTERVAL_LATE_REFUSAL_PASS        15067       15068\n TWO_SIDED_SAT_CONTINUATION  T           1         538 none\n TWO_SIDED_INTERVAL_NATIVE_OWNER_EXACT\n",
+          "two-sided2-cold": " TWO_SIDED_SAT_CONTINUATION  T           1         538 none\n TWO_SIDED_INTERVAL_COMPONENT_COLD_PASS\n"
+        }
+      }
+    },
+    "scope": "Actual original controlled S7full2^-20/half2^-21requests through the existing whole interval/phase-path/provider services. Fresh46source ABI, same20000budget, O0checked/trapped and O2exact. Root14726/14506, phase38, remainder520, fresh wholegates4 ->15288/15068. Whole source error equals left error plus actual remainder error0; unchanged combined per-cell/CP and inventory gates.",
+    "controls": "Original0/one-sided1same20001refusals. True late full/half budget failures15287/15067leave no interval and exact origin. Smaller half after failed full using dirty workspace equals fresh direct half and separate-process direct half native packets. Original codec roundtrip of own final state. One538work closedSATcontinuation compares byte-exact with a new-process component native decode and fresh workspace. This is not a full FMR restart file/host commit.",
+    "independent": "Decimal100 actual native theta/macrostocks/external inflow, fresh first/remainder face composition and per-cell exchange, separate stable retention increment, independent Youngs wet/dry wall/gravity2x2pressure equations, and own continuation inventory. No use of reported residuals as independent inventory truth.",
+    "reader_correction": "Initial component test-reader hardcoded430S7words and thus truncated its own larger final packet. Production codec safely refused. Test reader now reads actual aligned packet length within the existing4194304word cap and checks topology; original source/decoder/budget unchanged. Failed native/raw/source bytes retained.",
+    "limitations": "Controlled two-cell/domain1source context, not originalday65/66field, all macrospecies/options/geometry or full application qualification. Conditional finite native/libm/error contracts, no global IEEE/ODE/grid certificate. Full runtime policy selection, complete current FMR ABI, host candidate/commit/cold file, full16/32trajectory/time/history and canonical/full481/independent applications remain open.",
+    "next": "Forward only explicit default0 numerical source policy through existing owned-material runtime configuration, preserve whole-interval uncertainty in public result, and build complete current FMR dependency ABI before selected host trajectory/restart/full16/32controls. No broadcampaign or changed limits.",
+    "automatic_integration_allowed": false,
+    "original_periods_launched": 0,
+    "original_day66_root": "UNKNOWN",
+    "whole_scientific_route": "C",
+    "full_macro_goal_achieved": false
+  },
+  "source_identity": "Fresh complete46source component ABI, source/object/module/compiler/executable and actual native snapshots/negative cold reader/input bytes retained. Existing whole interval service with explicit policy; full FMR cache still stale.",
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}

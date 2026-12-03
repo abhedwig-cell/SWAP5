@@ -1,0 +1,20 @@
+{
+  "status": "SELECTED_AFTER_ACTUAL_16_32_AUDIT",
+  "baseline": "107b3d55984cc01cc7b75c6798bb2395171a9b1c",
+  "prerequisite": "two-sided-trajectory20/audit.json",
+  "selection": {
+    "steps": 64,
+    "source_policy": 2,
+    "same_physical_endpoint": "1+2^-15days",
+    "role": "one further fixed-endpoint own trajectory/cold; closure sensitivity, no parameter/grid scan"
+  },
+  "limits": {
+    "route_seconds": 20,
+    "work_per_physical_proposal": 20000,
+    "root_each": 64,
+    "node_boxes": 256
+  },
+  "failure_contract": "Preserve true refusal/no candidate/exact origin; no limit raise or altered steps chosen automatically.",
+  "original_periods_launched": 0,
+  "full_macro_goal_achieved": false
+}

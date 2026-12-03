@@ -29,6 +29,7 @@ module mod_macropore_arrival_interval
   end type
   type,public::arrival_interval_report_t
     logical::valid=.false.
+    real(real64)::whole_source_error_cm=0
     integer::status=3,work_used=0,remainder_work=0,linear_solves=0
     character(48)::stage='interval-input'
     type(arrival_location_report_t)::location
@@ -71,7 +72,7 @@ contains
     call self%phase_path%snapshot(initial_right,ok)
   end subroutine
   subroutine execute_arrival_material_interval(solver,workspace,request,accepted,geometry,config,inflow,shape,parallel,x,w, &
-      saturated,interval,report,work_limit)
+      saturated,interval,report,work_limit,past_excess_policy)
     class(soil_water_solver_t),intent(inout)::solver
     class(soil_water_solver_workspace_base_t),intent(inout)::workspace
     type(soil_water_solve_request_t),intent(in)::request
@@ -82,7 +83,7 @@ contains
     type(signed_saturated_config_t),intent(in)::saturated
     type(arrival_interval_t),intent(out)::interval
     type(arrival_interval_report_t),intent(out)::report
-    integer,intent(in),optional::work_limit
+    integer,intent(in),optional::work_limit,past_excess_policy
     type(arrival_interval_t)::local
     type(macropore_continuation_state_t)::left,right
     type(soil_water_physical_state_t)::lm,rm
@@ -99,7 +100,7 @@ contains
     begin=accepted%material_history%accepted_day;dt=request%step_duration;last=begin+dt
     if(.not.ieee_is_finite(last).or.dt<=0.or.last-begin/=dt)return
     call locate_static_prefix_arrival(request,accepted,geometry,config,inflow,shape,parallel,x,w,saturated, &
-      local%arrival,report%location,limit)
+      local%arrival,report%location,limit,past_excess_policy=past_excess_policy)
     report%work_used=report%location%work_used;report%stage=report%location%stage;report%status=report%location%status
     report%linear_solves=report%location%pressure_solves+report%location%preparation%left_pressure_solves+ &
       report%location%preparation%right_diagnostics%linear_solves
@@ -111,6 +112,7 @@ contains
     if(.not.report%phase_path%valid)return
     call local%arrival%snapshot(left,right,lm,rm,rates,rows,rrows,mr,inventory,ok)
     if(.not.ok)return
+    report%whole_source_error_cm=report%location%preparation%left_source_error_cm
     first_dt=report%location%end_day-begin;last_dt=last-report%location%end_day
     if(first_dt<=0.or.last_dt<0.or.first_dt+last_dt/=dt)return
     local%macro=right;local%matrix=rm;local%rate=first_dt*rates
@@ -130,6 +132,9 @@ contains
       if(.not.remainder%valid)then
         report%status=remainder%status;report%stage=remainder%failure_stage;return
       endif
+      if(.not.ieee_is_finite(remainder%rate_error))return
+      if(remainder%rate_error<0)return
+      report%whole_source_error_cm=report%whole_source_error_cm+last_dt*remainder%rate_error
       local%macro=remainder%macro;local%matrix=remainder%matrix%candidate_state
       local%rate=local%rate+last_dt*remainder%exchange_rate_node
     endif
@@ -155,8 +160,10 @@ contains
     ! Preserve the terminal-source uncertainty through the complete interval,
     ! as well as through the separate left preparation gate. It cancels in
     ! the independently reconstructed total inventory, not in each cell/CP.
-    if(maxval(abs(local%rows))+report%location%preparation%left_source_error_cm>2d-15.or. &
-       abs(local%macro_row)+report%location%preparation%left_source_error_cm>2d-15)return
+    if(.not.ieee_is_finite(report%whole_source_error_cm))return
+    if(report%whole_source_error_cm<0)return
+    if(maxval(abs(local%rows))+report%whole_source_error_cm>2d-15.or. &
+       abs(local%macro_row)+report%whole_source_error_cm>2d-15)return
     if(local%macro%material_history%accepted_day/=last.or.any(local%macro%material_history%activation_epoch/=0))return
     local%begin_day=begin;local%end_day=last;local%arrival_day=report%location%end_day
     local%valid=.true.;interval=local;report%valid=.true.;report%status=1;report%stage='composed-not-published'

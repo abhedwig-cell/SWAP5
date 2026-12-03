@@ -26,6 +26,7 @@ module mod_macropore_single_column_runtime
   use mod_macropore_history_reference,only:macropore_history_reference_config_t
   use mod_macropore_pooled_material_provider,only:pooled_material_step_t,execute_pooled_material_step
   use mod_macropore_signed_saturated_exchange,only:signed_saturated_config_t
+  use mod_macropore_arrival_source,only:ARRIVAL_SOURCE_ORIGINAL,ARRIVAL_SOURCE_TWO_SIDED
   use mod_macropore_arrival_interval,only:arrival_interval_t,arrival_interval_report_t,execute_arrival_material_interval
   use mod_ppa_wu05_perch19_reduction_controller, only: macropore_reduction_continuation_t, &
        reduction_after_retry, reduction_after_accept
@@ -42,6 +43,7 @@ module mod_macropore_single_column_runtime
     type(macropore_history_reference_config_t)::reference
     real(real64),allocatable::flux_nodes(:),flux_weights(:)
     integer::work_limit=20000
+    integer::arrival_source_policy=ARRIVAL_SOURCE_ORIGINAL
   contains
     procedure::valid_for_template=>owned_material_config_valid
   end type
@@ -732,6 +734,7 @@ contains
     if(geometry_config%num_domains/=1.or.geometry_config%top_node/=1.or.rates%rapid%enabled)return
     if(rates%perched_detection_enabled.or.rates%unsaturated%sorptivity%swmbf/=1)return
     if(self%work_limit<1.or.self%work_limit>20000)return
+    if(self%arrival_source_policy<ARRIVAL_SOURCE_ORIGINAL.or.self%arrival_source_policy>ARRIVAL_SOURCE_TWO_SIDED)return
     if(.not.allocated(self%flux_nodes).or..not.allocated(self%flux_weights))return
     associate(s=>rates%unsaturated%sorptivity,c=>self%reference)
       if(s%num_domains/=1.or.s%num_nodes/=n.or.s%flow_reduction/=1d0)return
@@ -846,7 +849,7 @@ contains
             result%material_source_evaluations_available=.false.
             call execute_arrival_material_interval(solver,workspace,request,accepted,geometry,owned%reference,inflow, &
               shape_factor,rates%unsaturated%sorp_fac_parallel,owned%flux_nodes,owned%flux_weights,saturated, &
-              arrival,arrival_report,remaining)
+              arrival,arrival_report,remaining,past_excess_policy=owned%arrival_source_policy)
             preflight_work=arrival_report%work_used
             result%material_work_used=pre_work+preflight_work
             result%material_arrival_report=arrival_report
@@ -883,6 +886,7 @@ contains
               result%macropore_candidate=arrival_macro;result%exchange_rate_node=arrival_rate
               result%exchange_rate_domain_cp=vertical%exchange_to_matrix_rate
               result%external_outflow_rate_domain_cp=vertical%external_outflow_rate
+              result%material_rate_error_cm_per_day=arrival_report%whole_source_error_cm/dt
               result%material_inventory_residual_cm=arrival_inventory
               result%material_maximum_compartment_residual_cm=maxval(abs(arrival_rows))
               result%material_mass_gate_evaluated=.true.;result%internal_exchange_residual_cm=sum(arrival_rows)

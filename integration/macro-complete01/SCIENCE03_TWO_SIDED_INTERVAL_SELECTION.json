@@ -1,0 +1,13 @@
+{
+  "status": "SELECTED_BEFORE_INTERVAL_SERVICE_EDIT",
+  "baseline": "107b3d55984cc01cc7b75c6798bb2395171a9b1c",
+  "scope": "Same actual original controlled S7full2^-20/half2^-21 requests. Extend only existing interval service with optional explicit numerical policy2; existing runtime/FMR selection remains0. Whole interval combines left source error and actual remainder source error; same original per-cell/CP/inventory gates and20000budget.",
+  "qualification": "Fresh complete component dependency closure; full/half event-containing interval, independent native inventory, real active late refusal and smaller-after-rejection vs direct smaller in same contexts. No new field contexts or model periods.",
+  "limits": {
+    "work": 20000,
+    "seconds": 20,
+    "root_each": 64,
+    "node_boxes": 256
+  },
+  "full_macro_goal_achieved": false
+}
