@@ -6,6 +6,8 @@ module mod_macropore_material_candidate
   use mod_macropore_standard_storage,only:macropore_standard_storage_view_t,derive_actual_macropore_contact_view
   use mod_macropore_history_reference,only:macropore_history_reference_config_t, &
     macropore_history_reference_result_t,evaluate_history_reference
+  use mod_macropore_current_reference_receipt,only:current_reference_receipt_t,current_reference_receipt_report_t, &
+    current_reference_indices_t,build_current_reference_receipt
   implicit none
   private
   type,public::material_node_frame_index_t
@@ -137,7 +139,7 @@ contains
 
   subroutine build_macropore_active_continuation_candidate(accepted,accepted_theta,candidate_theta,geometry, &
       candidate_water_cp,z,dz,end_day,config,candidate,view,head_bottom_cm,report,work_limit,node_indices,boundary_trial, &
-      allow_inactive_saturated)
+      allow_inactive_saturated,current_receipt,paid_prefix)
     type(macropore_continuation_state_t),intent(in)::accepted
     real(real64),intent(in)::accepted_theta(:),candidate_theta(:),candidate_water_cp(:,:),z(:),dz(:),end_day
     type(macropore_geometry_result_t),intent(in)::geometry
@@ -150,6 +152,11 @@ contains
     type(material_node_frame_index_t),allocatable,intent(out),optional::node_indices(:)
     logical,intent(in),optional::boundary_trial
     logical,intent(in),optional::allow_inactive_saturated
+    type(current_reference_receipt_t),intent(out),optional::current_receipt
+    integer,intent(in),optional::paid_prefix
+    type(current_reference_receipt_report_t)::receipt_report
+    type(current_reference_indices_t),allocatable::receipt_indices(:)
+    logical::receipt_built
     type(macropore_continuation_state_t)::local
     type(macropore_standard_storage_view_t)::old_view,new_view
     type(material_node_frame_index_t),allocatable::index(:)
@@ -159,6 +166,8 @@ contains
     integer,allocatable::count(:),position(:),physical_last(:)
     integer::limit,n,nd,nf,i,node,last,remaining,view_work
     logical::ok,permit_boundary,permit_inactive
+    if(present(current_receipt))current_receipt=current_reference_receipt_t()
+    receipt_built=.false.
     report=material_candidate_report_t();limit=20000
     permit_boundary=.false.
     if(present(boundary_trial))permit_boundary=boundary_trial
@@ -288,21 +297,40 @@ contains
       enddo
       call move_alloc(frames,local%material_history%frames)
       local%material_history%accepted_day=end_day;local%material_history%revision=h%revision+1
-      do node=1,n
-        ! Inactive physical frames carry no absorption source or prefix.
-        if(h%activation_epoch(node)==0)cycle
+      if(present(current_receipt).and.present(paid_prefix))then
+        allocate(receipt_indices(n))
+        do node=1,n
+          if(.not.tick())return
+          receipt_indices(node)%frames=index(node)%candidate
+        enddo
         remaining=limit-report%work_used
-        if(remaining==0)then
-          report%work_used=report%work_used+1;report%status=2;return
+        call build_current_reference_receipt(local%material_history,config,receipt_indices, &
+          paid_prefix+report%work_used,current_receipt,receipt_report,remaining)
+        report%work_used=report%work_used+receipt_report%work_used
+        report%reference_work=report%reference_work+receipt_report%source_work
+        if(receipt_report%status==2)then
+          report%status=2;return
         endif
-        call evaluate_history_reference(local%material_history,config,node,end_day,2d-15,reference,remaining,index(node)%candidate)
-        report%work_used=report%work_used+reference%work_used;report%reference_work=report%reference_work+reference%work_used
-        if(.not.reference%valid)then
-          report%status=reference%status;return
-        endif
-        local%material_history%common_reference(node)=reference%reference
-        report%maximum_reference_error=max(report%maximum_reference_error,reference%error_allowance)
-      enddo
+        receipt_built=receipt_report%valid
+        if(receipt_built)report%maximum_reference_error=receipt_report%maximum_reference_error
+      endif
+      if(.not.receipt_built)then
+        do node=1,n
+          ! Inactive physical frames carry no absorption source or prefix.
+          if(h%activation_epoch(node)==0)cycle
+          remaining=limit-report%work_used
+          if(remaining==0)then
+            report%work_used=report%work_used+1;report%status=2;return
+          endif
+          call evaluate_history_reference(local%material_history,config,node,end_day,2d-15,reference,remaining,index(node)%candidate)
+          report%work_used=report%work_used+reference%work_used;report%reference_work=report%reference_work+reference%work_used
+          if(.not.reference%valid)then
+            report%status=reference%status;return
+          endif
+          local%material_history%common_reference(node)=reference%reference
+          report%maximum_reference_error=max(report%maximum_reference_error,reference%error_allowance)
+        enddo
+      endif
       if(.not.local%ready())return
       report%macro_stock_change_cm=sum(candidate_water_cp)-sum(accepted%water_domain_cp)
       report%reference_matrix_stock_change_cm=sum(h%matrix_reference_volume_cm*(candidate_theta-accepted_theta))

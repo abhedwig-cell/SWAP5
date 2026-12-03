@@ -15,6 +15,8 @@ module mod_macropore_pooled_material_provider
   use mod_macropore_signed_saturated_exchange,only:signed_saturated_config_t,evaluate_signed_saturated_exchange
   use mod_macropore_absorption_epoch,only:open_macropore_absorption_epochs,absorption_epoch_report_t
   use mod_macropore_past_begin_cache,only:past_begin_cache_t,past_begin_report_t,prepare_past_begin_cache
+  use mod_macropore_current_reference_receipt,only:current_reference_receipt_t,current_reference_receipt_report_t, &
+    advance_current_reference_receipt
   implicit none
   private
   type,public::pooled_material_workspace_t
@@ -256,6 +258,8 @@ contains
     type(material_candidate_report_t)::built
     type(material_node_frame_index_t),allocatable::indices(:)
     type(macropore_growing_exchange_result_t)::exchange
+    type(current_reference_receipt_t)::current_receipt
+    type(current_reference_receipt_report_t)::receipt_report
     real(real64),allocatable::water(:,:),heads(:,:),actual_theta(:),k(:),capacity(:),dk(:),source(:),sink(:),roots(:),increment(:)
     real(real64)::boundary,conductance,delta,add,dt,seepage_depth
     integer::n,i,remaining
@@ -336,7 +340,8 @@ contains
       endif
       call build_macropore_active_continuation_candidate(self%accepted,self%request%base_state%water_content,theta, &
       self%geometry,water,self%request%parameters%z,self%request%parameters%dz,self%end_day,self%config,candidate, &
-      view,heads,built,remaining,indices,boundary_trial=.true.,allow_inactive_saturated=any(self%saturated_nodes))
+      view,heads,built,remaining,indices,boundary_trial=.true.,allow_inactive_saturated=any(self%saturated_nodes), &
+      current_receipt=current_receipt,paid_prefix=self%work%work_used)
     endif
     self%work%work_used=self%work%work_used+built%work_used
     if(.not.built%valid)then
@@ -366,8 +371,20 @@ contains
       if(remaining==0)then
         self%work%work_used=self%work%limit+1;call fail(self,2);return
       endif
+      if(i>1.and.current_receipt%ready())then
+        call advance_current_reference_receipt(current_receipt,self%work%work_used,receipt_report,remaining)
+        self%work%work_used=self%work%work_used+receipt_report%work_used
+        if(receipt_report%status==2)then
+          call fail(self,2,'current-reference-work-limit');return
+        endif
+        remaining=self%work%limit-self%work%work_used
+        if(remaining<=0)then
+          self%work%work_used=self%work%limit+1;call fail(self,2);return
+        endif
+      endif
       call evaluate_growing_history_exchange(candidate,self%config,i,1,h(i),heads(1,i),k(i),self%shape(i),self%parallel(i), &
-        self%flux_nodes,self%flux_weights,exchange,remaining,self%work%prefix(i),indices(i)%candidate,self%work%past_begin(i))
+        self%flux_nodes,self%flux_weights,exchange,remaining,self%work%prefix(i),indices(i)%candidate,self%work%past_begin(i), &
+        current_receipt,self%work%work_used)
       self%work%work_used=self%work%work_used+exchange%work_used
       self%work%cut_fallbacks=self%work%cut_fallbacks+exchange%cut_fallbacks
       if(exchange%zero_new_material)self%work%zero_new_material_calls=self%work%zero_new_material_calls+1

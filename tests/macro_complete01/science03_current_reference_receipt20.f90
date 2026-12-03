@@ -279,6 +279,8 @@ program science03_current_reference_receipt20
     call build_current_reference_receipt(new_history,ref,new_groups,point_work,new_receipt,new_report,20000-point_work)
     point_work=point_work+new_report%work_used;new_mint_work=new_report%work_used
     call require(new_report%valid.and.new_receipt%ready(),'fresh source receipt minted')
+    call require(transfer(new_report%maximum_reference_error,0_int64)==transfer(source_clock%error_allowance,0_int64), &
+      'builder maximum reference uncertainty retained exactly')
     call require(new_history%same_values(point_candidate%material_history),'fresh batch publishes exact original reference')
     new_prefix=point_work
     if(point_case==1)then

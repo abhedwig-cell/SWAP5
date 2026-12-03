@@ -6,6 +6,7 @@ module mod_macropore_growing_history_exchange
     macropore_history_reference_result_t,evaluate_history_reference
   use mod_macropore_material_age_cache,only:material_age_cache_t,material_age_cache_value_t,evaluate_material_age_cache
   use mod_macropore_past_begin_cache,only:past_begin_cache_t,past_begin_report_t,evaluate_cached_past_begins
+  use mod_macropore_current_reference_receipt,only:current_reference_receipt_t,consume_current_reference_receipt
   implicit none
   private
   type,public::macropore_growing_exchange_result_t
@@ -26,7 +27,7 @@ module mod_macropore_growing_history_exchange
   public::evaluate_growing_history_exchange
 contains
   subroutine evaluate_growing_history_exchange(candidate,config,node,domain,matrix_head_cm,macro_head_bottom_cm, &
-      conductivity_cm_per_day,shape_factor,parallel_factor,flux_nodes,flux_weights,result,work_limit,prefix_cache,frame_indices,past_begin_cache)
+      conductivity_cm_per_day,shape_factor,parallel_factor,flux_nodes,flux_weights,result,work_limit,prefix_cache,frame_indices,past_begin_cache,current_receipt,paid_prefix)
     type(macropore_continuation_state_t),intent(in)::candidate
     type(macropore_history_reference_config_t),intent(in)::config
     integer,intent(in)::node,domain
@@ -37,6 +38,10 @@ contains
     type(material_age_cache_t),intent(in),optional::prefix_cache
     integer,intent(in),optional::frame_indices(:)
     type(past_begin_cache_t),intent(inout),optional::past_begin_cache
+    type(current_reference_receipt_t),intent(inout),optional::current_receipt
+    integer,intent(in),optional::paid_prefix
+    integer::receipt_work
+    logical::current_supplied
     type(past_begin_report_t)::past_batch
     logical::use_past_batch
     type(macropore_history_reference_result_t)::clock,birth_clock
@@ -65,8 +70,28 @@ contains
     associate(h=>candidate%material_history)
       now=h%accepted_day
       result%failure_stage='history-reference'
-      call evaluate_history_reference(h,config,node,now,2d-15,clock,limit,frame_indices)
-      result%work_used=clock%work_used
+      current_supplied=.false.;receipt_work=0
+      if(present(current_receipt).and.present(paid_prefix).and.present(frame_indices))then
+        if(current_receipt%ready())then
+          call consume_current_reference_receipt(current_receipt,h,config,node,frame_indices,now,2d-15, &
+            paid_prefix,clock,limit)
+          receipt_work=clock%work_used
+          if(clock%status==2)then
+            result%work_used=receipt_work;result%status=2;return
+          endif
+          current_supplied=clock%valid
+        endif
+      endif
+      if(current_supplied)then
+        result%work_used=receipt_work
+      else
+        remaining=limit-receipt_work
+        if(remaining<=0)then
+          result%work_used=limit+1;result%status=2;return
+        endif
+        call evaluate_history_reference(h,config,node,now,2d-15,clock,remaining,frame_indices)
+        result%work_used=receipt_work+clock%work_used
+      endif
       if(.not.clock%valid)then
         result%status=clock%status;return
       endif

@@ -6,7 +6,8 @@ from run_science03_cold_material import PREVIOUS
 from run_science03_geometry import RES
 ROOT=PREVIOUS.parent;PARENT=ROOT/'past-begin-integrated20';RAW=ROOT/'current-reference-receipt20';RAW.mkdir(exist_ok=True)
 def run(opt):
-    b=json.loads((PARENT/(opt+'-build.json')).read_text());objects=b['objects'][:-1]
+    b=json.loads((ROOT/'current-reference-integrated20'/(opt+'-build.json')).read_text())
+    objects=[e for e in b['objects'][:-1] if e['source']!='src/process/macropore/mod_macropore_current_reference_receipt.f90']
     number=1
     while (RAW/f'{opt}-native{number:03d}').exists() or (Path(RES[opt]['path'])/f'worker-science03-current-reference-receipt20-{number:03d}').exists():number+=1
     folder=Path(RES[opt]['path'])/f'worker-science03-current-reference-receipt20-{number:03d}';folder.mkdir(exist_ok=True)

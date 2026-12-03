@@ -23,6 +23,7 @@ module mod_macropore_current_reference_receipt
   type,public::current_reference_receipt_report_t
     logical::valid=.false.
     integer::status=3,work_used=0,source_work=0
+    real(real64)::maximum_reference_error=0
   end type
   public::build_current_reference_receipt,consume_current_reference_receipt,advance_current_reference_receipt
 contains
@@ -65,6 +66,7 @@ contains
       if(.not.clock%valid)then
         report%status=clock%status;return
       endif
+      report%maximum_reference_error=max(report%maximum_reference_error,clock%error_allowance)
       if(.not.clock%constant_geometry)return
       trial%common_reference(node)=clock%reference
       local%clocks(node)=clock;local%used(node)=.false.
