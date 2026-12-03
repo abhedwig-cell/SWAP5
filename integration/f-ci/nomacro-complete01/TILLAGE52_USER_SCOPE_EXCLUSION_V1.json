@@ -1,5 +1,5 @@
 {
-  "status": "EXCLUDED_BY_EXPLICIT_USER_SCOPE_IMPLEMENTED_EARLY_READER_REFUSAL_LOCAL_VERIFICATION_PENDING",
+  "status": "EXCLUDED_BY_EXPLICIT_USER_SCOPE_IMPLEMENTED_LOCAL_INPUT_ONLY_CHECKS_PASS",
   "user_instruction": "Niet verder werken aan SWTILL=1 met SWBOTB=9; sluit uit als optie.",
   "combination": {
     "SWTILL": 1,
@@ -12,5 +12,14 @@
   "existing_original_negative_evidence_preserved": true,
   "physics_or_native_format_changed": false,
   "canonical_admission": false,
-  "next_action": "Verify early refusal for inline and named BBC9 without starting compilers/models; preserve unaffected ordinary paired9 and active tillage1..8 selections. Admit explicit restriction, then continue remaining nonmacro work."
+  "next_action": "No further model work on the excluded combination. Canonical admission remains separate; continue remaining nonmacro scope.",
+  "local_verification": {
+    "record": "TILLAGE52_USER_SCOPE_EXCLUSION_PREFLIGHT_V1.json",
+    "sha256": "642447995c30143f3211f0f47c8404683ec4726b47ab00f72b4690fffe8b82ca",
+    "inline_and_named_refusals": 2,
+    "ordinary_paired9_selections_preserved": 6,
+    "positive_tillage_renderers_byte_exact": 2,
+    "compiler_executions": 0,
+    "model_executions": 0
+  }
 }
