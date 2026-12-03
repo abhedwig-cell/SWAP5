@@ -1,0 +1,148 @@
+{
+  "status": "EXPLICIT_ARITHMETIC_HELPER_AND_NATIVE_SOURCE_SEAM_PASS_COUPLED_RUNTIME_UNCHANGED",
+  "source_parent": "19c1a8156c",
+  "audit": {
+    "status": "EXPLICIT_ARITHMETIC_HELPER_AND_NATIVE_SOURCE_SEAM_PASS_COUPLED_RUNTIME_UNCHANGED",
+    "profiles": {
+      "O0": {
+        "rows": [
+          {
+            "route": "full",
+            "query": 1,
+            "day": "1.00000762939453125E+00",
+            "original_work": 5946,
+            "new_work": 1107,
+            "rate": "3.84133895284975158E-02",
+            "rate_error": "1.87094697997372806E-12",
+            "original_rate": "3.84133895269934758E-02",
+            "difference": "1.504039948141411286997026763856410980224609375E-12",
+            "integrated_error_cm": "1.784274082158783018486380639053295538232228364041863540034871249417847138829529285430908203125E-18",
+            "reference_words_exact": true
+          },
+          {
+            "route": "full",
+            "query": 2,
+            "day": "1.00000715635360971E+00",
+            "original_work": 9136,
+            "new_work": 1174,
+            "rate": "3.84124831360976998E-02",
+            "rate_error": "1.19631058189496087E-11",
+            "original_rate": "3.84124831304997125E-02",
+            "difference": "5.597987351446676029809168539941310882568359375E-12",
+            "integrated_error_cm": "5.749868162848935345030462913347743349562949554067855097309757456503948246944357865217956060632786830E-18",
+            "reference_words_exact": true
+          },
+          {
+            "route": "half",
+            "query": 1,
+            "day": "1.00000715255737305E+00",
+            "original_work": 9131,
+            "new_work": 1048,
+            "rate": "3.84124758622579540E-02",
+            "rate_error": "1.21009033402482193E-11",
+            "original_rate": "3.84124758565969546E-02",
+            "difference": "5.660999446988057570706587284803390502929687500E-12",
+            "integrated_error_cm": "5.77016036045466389976144122357513585755134691472416873236905843214117339812219142913818359375E-18",
+            "reference_words_exact": true
+          },
+          {
+            "route": "half",
+            "query": 2,
+            "day": "1.00000691793503060E+00",
+            "original_work": 12177,
+            "new_work": 1111,
+            "rate": "3.84120263165596970E-02",
+            "rate_error": "2.46540180514597457E-11",
+            "original_rate": "3.84120263035851242E-02",
+            "difference": "1.2974572805024564559062127955257892608642578125E-11",
+            "integrated_error_cm": "5.971568440076124094990634600581531439062421296952524178490239823939743002279684734590059491665670066E-18",
+            "reference_words_exact": true
+          }
+        ],
+        "guard_stdout": "EXCESS_ENCLOSURE_GUARDS_PASS       15     110    1.03098413022431152E-13    5.15492065112155758E-14    5.15492065112634692E-14\n",
+        "whole_units": {
+          "full": 12765,
+          "half": 12356
+        }
+      },
+      "O2": {
+        "rows": [
+          {
+            "route": "full",
+            "query": 1,
+            "day": "1.00000762939453125E+00",
+            "original_work": 5946,
+            "new_work": 1107,
+            "rate": "3.84133895284975158E-02",
+            "rate_error": "1.87094697997372806E-12",
+            "original_rate": "3.84133895269934758E-02",
+            "difference": "1.504039948141411286997026763856410980224609375E-12",
+            "integrated_error_cm": "1.784274082158783018486380639053295538232228364041863540034871249417847138829529285430908203125E-18",
+            "reference_words_exact": true
+          },
+          {
+            "route": "full",
+            "query": 2,
+            "day": "1.00000715635360971E+00",
+            "original_work": 9136,
+            "new_work": 1174,
+            "rate": "3.84124831360976998E-02",
+            "rate_error": "1.19631058189496087E-11",
+            "original_rate": "3.84124831304997125E-02",
+            "difference": "5.597987351446676029809168539941310882568359375E-12",
+            "integrated_error_cm": "5.749868162848935345030462913347743349562949554067855097309757456503948246944357865217956060632786830E-18",
+            "reference_words_exact": true
+          },
+          {
+            "route": "half",
+            "query": 1,
+            "day": "1.00000715255737305E+00",
+            "original_work": 9131,
+            "new_work": 1048,
+            "rate": "3.84124758622579540E-02",
+            "rate_error": "1.21009033402482193E-11",
+            "original_rate": "3.84124758565969546E-02",
+            "difference": "5.660999446988057570706587284803390502929687500E-12",
+            "integrated_error_cm": "5.77016036045466389976144122357513585755134691472416873236905843214117339812219142913818359375E-18",
+            "reference_words_exact": true
+          },
+          {
+            "route": "half",
+            "query": 2,
+            "day": "1.00000691793503060E+00",
+            "original_work": 12177,
+            "new_work": 1111,
+            "rate": "3.84120263165596970E-02",
+            "rate_error": "2.46540180514597457E-11",
+            "original_rate": "3.84120263035851242E-02",
+            "difference": "1.2974572805024564559062127955257892608642578125E-11",
+            "integrated_error_cm": "5.971568440076124094990634600581531439062421296952524178490239823939743002279684734590059491665670066E-18",
+            "reference_words_exact": true
+          }
+        ],
+        "guard_stdout": "EXCESS_ENCLOSURE_GUARDS_PASS       15     110    1.03098413022431152E-13    5.15492065112155758E-14    5.15492065112634692E-14\n",
+        "whole_units": {
+          "full": 12765,
+          "half": 12356
+        }
+      }
+    },
+    "implementation": "New mod_macropore_excess_enclosure is an explicit unused-by-runtime arithmetic primitive. Valid uniform ratio is a caller precondition, not established by this primitive. Stable span/(sqrt(tau)+sqrt(tau+span)) width, checked products/positive normalized weights, finite/sentinel/overflow/subnormal decline, fixed per-frame half-ceiling and atomic midpoint/error publication. Every scan/operation check charged.",
+    "controls": "Two-source native guard unit15work exact source result,110aggregate work: exact/onebelow, direct after refusal, invalid certificate, huge sentinel, NaN ratio/speed/weights, subnormal/overflow, excessive allocation, ratio one and negative/unnormalized weights. O0checked/trapped and O2exact. IndependentDecimal100 fixed-case geometric upper check.",
+    "native_source": "Fresh9source closure on actual430wordS7macro. Test-only private-body arrival shadow invokes the helper with explicit ratio_ready, completed-context presence and<=20000atom capacity. Existing production arrival module/default/FMR unchanged. Four captured queries, original native source and reference controls, source uncertainty, full unit budget/rollback/direct-retry all pass.",
+    "preparation_note": "The first guarded builder declined an existing worker name, then exposed the missing helper ordering in the unchanged production-source dependency scan. Unique worker label and an explicit intrinsic-only module prelude fixed the source-unit build. Failed build receipts/source bytes preserved. No model run, physics change, extra query or numerical limit change was involved.",
+    "limitations": "Finite scientific source seam, not a formal IEEE/libm certificate, coupled solver/receipt or event sign qualification. The physical ratio-valid and monotonicity assumptions remain owned by the source context; the primitive cannot validate an arbitrary asserted certificate. Outer uncertainty-separated adjacent signs, policy/receipt binding, same-state/mass/native temporal/grid and original applications remain open.",
+    "next": "Implement an explicit opt-in source policy plus error-aware locator/receipt contract. Use genuine interval-separated signs; preserve/refuse uncertain signs rather than fabricate an adjacent bracket. Charge all original fallbacks to the same budget. Qualify native full16/32 controls before any longer or original field run.",
+    "automatic_integration_allowed": false,
+    "original_periods_launched": 0,
+    "original_day66_root": "UNKNOWN",
+    "full_macro_goal_achieved": false
+  },
+  "reference_error_qualification": "SCIENCE03_RATIO_REFERENCE_ERROR_QUALIFICATION.json",
+  "existing_runtime_source_changed": false,
+  "experimental_unused_helper_added": true,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}

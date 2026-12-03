@@ -11,6 +11,8 @@ from run_science03_cold_material import PREVIOUS
 from run_science03_arrival_cold import sealed
 RAW=PREVIOUS.parent/'past-enclosure20';RAW.mkdir(exist_ok=True)
 PROBE=Path(__file__).with_name('science03_past_enclosure20.f90')
+WORKER_LABEL='worker-science03-past-enclosure20'
+PRELUDE_SOURCES=()
 
 def generated_source():
     text=(REPO/'src/process/macropore/mod_macropore_arrival_source.f90').read_text()
@@ -50,13 +52,18 @@ def run(opt,original=False):
     serial=1
     while (raw/f'{opt}-native{serial:03d}').exists():serial+=1
     dest=raw/f'{opt}-native{serial:03d}';dest.mkdir()
-    worker=Path(RES[opt]['path'])/f'worker-science03-past-enclosure20-{"original-" if original else ""}{serial:03d}';worker.mkdir()
+    worker=Path(RES[opt]['path'])/f'{WORKER_LABEL}-{"original-" if original else ""}{serial:03d}';worker.mkdir()
     source=worker/'mod_macropore_arrival_source.f90'
     source.write_text((REPO/'src/process/macropore/mod_macropore_arrival_source.f90').read_text() if original else generated_source())
     dep_spec=importlib.util.spec_from_file_location('deps',REPO/'tests/support/augment_bartholomeus_backend_sources.py')
     dep=importlib.util.module_from_spec(dep_spec);dep_spec.loader.exec_module(dep)
     dep.USE_RE=re.compile(dep.USE_RE.pattern.replace(r'use\s*',r'use\b\s*'),dep.USE_RE.flags)
     ordered,_=dep.strict_closure(REPO,[PROBE.relative_to(REPO).as_posix()],[PROBE.relative_to(REPO).as_posix()])
+    # Explicit dependencies of a private-body shadow are absent from the
+    # unchanged production file scanned by strict_closure. Include the named
+    # intrinsic-only arithmetic module before that shadow, without reuse.
+    prelude=[REPO/p for p in PRELUDE_SOURCES]
+    ordered=prelude+[p for p in ordered if p not in prelude]
     flags=['-'+opt,'-std=f2008','-ffree-line-length-none','-I'+str(worker),'-J'+str(worker)]
     if opt=='O0':flags+=['-fcheck=all','-ffpe-trap=invalid,zero,overflow','-g']
     objects=[]
