@@ -275,3 +275,8 @@ numerical policy, input or BUILD changes. Reobserve saved35-day/cold streams
 without another model period; record the actual original binary producer
 and current observation method separately. The original analytical-only
 refusals remain immutable evidence of an incomplete comparison reference.
+
+
+## Actual canonical admission
+
+Ordinary tillage/boundary48 is canonically admitted by PR1841 on `2bac2eb673ce830d43f5fe51b58d28ad52b0274e`: exact ordered parents/full C/S/M trees, clean actual owning public/ordinary-publication gates,17 PR workflows/32 successful jobs and6 canonical workflows/7 successful jobs. The immutable `TILLAGE48_MERGE_RECEIPT_V1.json` preserves420 bounded full35-day contexts,3420exact cold windows and84current reader contexts; original failures/censors and synthetic-input roles remain unchanged. Whole closure stays PARTIAL, science NOT_QUALIFIED and fixed RC3 unchanged.
