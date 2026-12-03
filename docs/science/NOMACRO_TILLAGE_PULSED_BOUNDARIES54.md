@@ -1,0 +1,47 @@
+# Original-valid tillage weather and boundary compositions54
+
+Proposed work unit. Parent is actual canonical53
+`58b274617dfe98d53be86a6dfa539da6c3275f85`; its genuine admission receipt is
+retained at `60ad1eb7458f60e0975a840336ebd91a984b0db0`. The complete historical
+nonmacro migration remains active. Functional completeness is
+PARTIAL_DENOMINATOR_UNKNOWN, scientific equivalence NOT_QUALIFIED and fixed
+named RC3 readiness unchanged.
+
+The original tillage reader prohibits active solute, hysteresis, nutrient crop,
+macropores, measured conductivity and vertical remapping. The original crop
+reader prohibits physical oxygen2 with active tillage. These procedural
+restrictions define the historically supported scope; they are not statements
+that the corresponding physical processes are universally invalid. SWTILL1
+with SWBOTB9 is separately excluded by explicit user scope.
+
+Work54 addresses the remaining original-valid pulsed-rain and broader hourly
+boundary compositions as one dependency-ordered batch. The retained42 pulsed
+rain inputs select SWMETDETAIL0/SWRAIN3 and provide exact daily `283.met` and
+`hupsel.rain` bytes. The rainfall record spans2002 through2004, so the accepted53
+May2002 tillage/root2 calendar needs no rainfall-date or amount modification.
+Meteorological station cards come from that same retained input. Soil,
+management, crop and allowed oxygen controls retain the accepted53 seed values.
+These are explicit software compositions, not historical field calibration.
+
+The first materializer prepares constant, analytical and numerical temperature
+inputs at the admitted zero-flux bottom6. Original ReadSWAP/tillage initialization
+and actual frontend selection are checked before runtime implementation. That
+component initialization does not establish full crop-reader or dynamic science
+qualification. The integrated batch must also reconcile the admitted bottom1..8,
+inline/file boundary, drainage and tillage model/redistribution representatives;
+its scope must not be reduced to the easiest passing seed.
+
+The intended state owner preserves the original two saved root factors with
+typed context and clock checks. It adds no uptake or heat equation or physical
+store. Old53 module/source bytes and native53 contexts remain distinct. Dispatch
+must choose the new owner before invoking old53 on a newly admitted context;
+old53's strict selector must not be weakened or run on a foreign context. A new
+native context needs an explicit compatibility contract and actual source/build
+identity. No old BUILD, native origin or reader identity may be rewritten.
+
+Use the existing explicit numerical policies and original day/prefix1e-10 water
+limits. Require original law/cache observations, genuine nonzero saved-root
+coverage, exact cold endpoints, real compiled refusals and public transaction
+and early-refusal controls. Preserve failures and censors. Inherit unchanged
+qualified periods through genuine53 custody; never execute the frozen53 source
+owner on changed54 HEAD. Qualification and canonical admission of54 are pending.
