@@ -13,6 +13,7 @@ CAPTURE_CONTEXT=False
 TRACE_PROVIDER=False
 CAPTURE_BUILDER=False
 EXPECT_REJECT=True
+EXTRA_SHADOWS={}
 GROW='src/process/macropore/mod_macropore_growing_history_exchange.f90'
 PROVIDER='src/runtime/mod_macropore_pooled_material_provider.f90'
 
@@ -81,9 +82,10 @@ def run(opt):
         assert sha(REPO/e['source'])==e['source_sha256'] and sha(e['object'])==e['object_sha256'] and ch==e['compiler_sha256']
         for path,h in e['modules'].items():assert sha(path)==h;shutil.copyfile(path,worker/Path(path).name)
     replacements={};records=[]
-    for label in (GROW,PROVIDER):
+    for label in (GROW,PROVIDER,*EXTRA_SHADOWS):
         e=next(e for e in entries if e.get('original_source',e['source'])==label)
-        if label==GROW:text=growing()
+        if label in EXTRA_SHADOWS:text=EXTRA_SHADOWS[label]()
+        elif label==GROW:text=growing()
         else:
             text=(REPO/e['source']).read_text(encoding='utf-8');marker='      self%work%work_used=self%work%work_used+exchange%work_used';assert text.count(marker)==1
             text=text.replace(marker,marker+"\n      write(0,*)'REFINE128_PROVIDER ',self%work%source_evaluations,i,self%work%work_used, &\n        exchange%valid,exchange%work_used,exchange%birth_queries,exchange%cut_iterations,exchange%failure_stage")
