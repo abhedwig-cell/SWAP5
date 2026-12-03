@@ -50,10 +50,12 @@ contains
     integer::limit,used,it
     logical::ok,alive,grown,closed
     type(arrival_source_bound_t)::lower_source_bound
-    real(real64)::certified_lower_day
-    logical::lower_is_bound,bounded
+    real(real64)::certified_lower_day,last_receipt_day
+    integer::last_receipt_work
+    logical::lower_is_bound,bounded,upper_sign_proven
     prepared=arrival_preparation_t();report=arrival_location_report_t();limit=20000;used=0;alive=.true.
-    grown=.false.;lower_is_bound=.false.;certified_lower_day=0
+    grown=.false.;lower_is_bound=.false.;certified_lower_day=0;upper_sign_proven=.false.
+    last_receipt_day=0;last_receipt_work=-1
     if(present(work_limit))limit=work_limit
     if(limit<1.or.limit>20000.or..not.accepted%ready())return
     if(accepted%num_nodes/=2.or.accepted%num_domains/=1.or..not.allocated(accepted%material_history))return
@@ -103,9 +105,9 @@ contains
     hi=begin+request%step_duration
     if(.not.ieee_is_finite(hi).or.hi<=lo)return
     report%stage='upper-bound'
-    call value(hi,rh,wet,hs,upper)
+    call value(hi,rh,wet,hs,upper,try_upper_bound=.true.)
     if(.not.alive)return
-    if(rh>=0)then
+    if(upper_sign_proven.or.rh>=0)then
       report%stage='boundary-root-not-bracketed';return
     endif
     ! A positive inequality can seed the bracket, but never supplies a
@@ -213,7 +215,12 @@ contains
         report%stage='lower-bound-not-confirmed';return
       endif
     endif
-    call value(hi,rh,wet,hs,source,capture=.true.)
+    ! If the last actual adjacent query is the final negative endpoint,
+    ! its fresh source already owns the exact current paid prefix. No source
+    ! or owner operation intervened. Consumption still rebinds every input.
+    if(.not.(grown.and.final_source_evaluation%ready().and.last_receipt_day==hi.and.last_receipt_work==used))then
+      call value(hi,rh,wet,hs,source,capture=.true.)
+    endif
     if(.not.alive.or.abs(rh)>2d-15)return
     if(grown)then
       if(rl<=0.or.rh>=0.or.hi-lo>spacing(lo))return
@@ -303,7 +310,7 @@ contains
         else if(neighbor==hi)then
           rf=rh
         else
-          call value(neighbor,rf,nwet,nh,neighbor_source)
+          call value(neighbor,rf,nwet,nh,neighbor_source,capture=.true.)
           if(.not.alive)return
         endif
         if(rf*current_residual<0)then
@@ -368,14 +375,14 @@ contains
       endif
       report%work_used=used
     end function
-    subroutine value(day,res,z,lower_head,s,capture)
+    subroutine value(day,res,z,lower_head,s,capture,try_upper_bound)
       real(real64),intent(in)::day
       real(real64),intent(out)::res,z,lower_head
       type(arrival_source_result_t),intent(out)::s
-      logical,intent(in),optional::capture
+      logical,intent(in),optional::capture,try_upper_bound
       real(real64)::dt,a0,a1,lower_rate
       integer::remaining
-      logical::valid,mint
+      logical::valid,mint,try_bound,positive
       res=0;z=0;lower_head=0;s=arrival_source_result_t()
       if(.not.charge(4))return
       dt=day-begin
@@ -400,6 +407,8 @@ contains
       if(remaining<=0)then
         valid=charge(1);return
       endif
+      try_bound=.false.
+      if(present(try_upper_bound))try_bound=try_upper_bound
       mint=.false.
       if(present(capture))mint=capture
       if(grown.and.mint)then
@@ -428,6 +437,16 @@ contains
         if(.not.grown)then
           alive=.false.;return
         endif
+        ! A conservative residual lower bound may disprove the necessary
+        ! strict negative upper-bracket sign. It is not a measured source or
+        ! a root-absence proof. Final/neighbor source queries never use it.
+        if(try_bound)then
+          call lower_sign_bound(day,res,z,lower_head,positive)
+          if(.not.alive)return
+          if(positive)then
+            upper_sign_proven=.true.;s=arrival_source_result_t();return
+          endif
+        endif
         remaining=limit-used
         if(remaining<=0)then
           valid=charge(1);return
@@ -438,6 +457,9 @@ contains
       endif
       if(.not.s%valid)then
         alive=.false.;report%status=s%status;report%stage=s%stage;return
+      endif
+      if(grown.and.mint.and.final_source_evaluation%ready())then
+        last_receipt_day=day;last_receipt_work=used
       endif
       lower_rate=conductance*(lower_head-drop)
       res=dmass-dt*(lower_rate+s%rate)
