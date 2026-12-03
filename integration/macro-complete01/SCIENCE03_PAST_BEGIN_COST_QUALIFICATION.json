@@ -1,0 +1,277 @@
+{
+  "status": "ACTUAL_SIXTH_WORK_COST_AND_ONE_HALF_RETRY_REFUSAL_WITH_EXACT_ROLLBACK_QUALIFIED",
+  "source_parent": "1b83cd45e3",
+  "audit": {
+    "status": "SIXTH_ORIGINAL_PROPOSAL_COST_LOCALIZED_ACTIVE_MEMO_AND_DECLARED_HALF_RETRY_WORK_REFUSAL_ROLLBACK_EXACT",
+    "profiles": {
+      "O0": {
+        "measured": {
+          "prefix_work": 560,
+          "prefix_configuration_ending_work": 606,
+          "ordinary_provider_limit": 14574,
+          "final_provider_work": 14575,
+          "prior_preflight_work": 5426,
+          "candidate_calls": 13,
+          "candidate_work": 2015,
+          "current_reference_calls": 13,
+          "current_reference_work": 1313,
+          "cache_miss_work": 516,
+          "cache_warm_work": 26,
+          "cache_total_work": 828,
+          "source_work": [
+            1360,
+            870,
+            870,
+            870,
+            870,
+            870,
+            870,
+            870,
+            870,
+            870,
+            870,
+            870,
+            863
+          ],
+          "source_total_work": 11793,
+          "young_cut_and_quadrature_work": 8352,
+          "successful_source_calls": 12,
+          "failed_source_status": 2,
+          "rate_jacobian_source_progress": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              3
+            ],
+            [
+              2,
+              2,
+              4
+            ],
+            [
+              2,
+              2,
+              5
+            ],
+            [
+              3,
+              2,
+              6
+            ],
+            [
+              3,
+              3,
+              7
+            ],
+            [
+              3,
+              3,
+              8
+            ],
+            [
+              4,
+              3,
+              9
+            ],
+            [
+              4,
+              4,
+              10
+            ],
+            [
+              4,
+              4,
+              11
+            ],
+            [
+              5,
+              4,
+              12
+            ]
+          ],
+          "pressure_progress": [
+            "-0.10906744133933213",
+            "-0.10906745624049333",
+            "-0.10906744133933213",
+            "-5.5871023624755330E-002",
+            "-5.5871038525916523E-002",
+            "-5.5871023624755330E-002",
+            "-5.5641174588327659E-002",
+            "-5.5641189489488853E-002",
+            "-5.5641174588327659E-002",
+            "-5.5641170328843324E-002",
+            "-5.5641185230004518E-002",
+            "-5.5641170328843324E-002",
+            "-5.5641170328843123E-002"
+          ]
+        },
+        "retry_sha256": "b6b85b0ef0bc1b4f1d2f30a86f83669387b09e3facc8658c0a9a8788fd63c2ec",
+        "half_retry_accepted": false,
+        "half_retry_diagnostic": " FMR_SOURCE        20001          14 work-limit                                                 2 legacy-reference-bound          ",
+        "source_checkpoint_sha256": "b6b85b0ef0bc1b4f1d2f30a86f83669387b09e3facc8658c0a9a8788fd63c2ec",
+        "model_seconds": [
+          3.3881964003667235,
+          0.3627597000449896,
+          0.13593519991263747,
+          0.044651399832218885
+        ]
+      },
+      "O2": {
+        "measured": {
+          "prefix_work": 560,
+          "prefix_configuration_ending_work": 606,
+          "ordinary_provider_limit": 14574,
+          "final_provider_work": 14575,
+          "prior_preflight_work": 5426,
+          "candidate_calls": 13,
+          "candidate_work": 2015,
+          "current_reference_calls": 13,
+          "current_reference_work": 1313,
+          "cache_miss_work": 516,
+          "cache_warm_work": 26,
+          "cache_total_work": 828,
+          "source_work": [
+            1360,
+            870,
+            870,
+            870,
+            870,
+            870,
+            870,
+            870,
+            870,
+            870,
+            870,
+            870,
+            863
+          ],
+          "source_total_work": 11793,
+          "young_cut_and_quadrature_work": 8352,
+          "successful_source_calls": 12,
+          "failed_source_status": 2,
+          "rate_jacobian_source_progress": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              3
+            ],
+            [
+              2,
+              2,
+              4
+            ],
+            [
+              2,
+              2,
+              5
+            ],
+            [
+              3,
+              2,
+              6
+            ],
+            [
+              3,
+              3,
+              7
+            ],
+            [
+              3,
+              3,
+              8
+            ],
+            [
+              4,
+              3,
+              9
+            ],
+            [
+              4,
+              4,
+              10
+            ],
+            [
+              4,
+              4,
+              11
+            ],
+            [
+              5,
+              4,
+              12
+            ]
+          ],
+          "pressure_progress": [
+            "-0.10906744133933213",
+            "-0.10906745624049333",
+            "-0.10906744133933213",
+            "-5.5871023624755330E-002",
+            "-5.5871038525916523E-002",
+            "-5.5871023624755330E-002",
+            "-5.5641174588327659E-002",
+            "-5.5641189489488853E-002",
+            "-5.5641174588327659E-002",
+            "-5.5641170328843324E-002",
+            "-5.5641185230004518E-002",
+            "-5.5641170328843324E-002",
+            "-5.5641170328843123E-002"
+          ]
+        },
+        "retry_sha256": "b6b85b0ef0bc1b4f1d2f30a86f83669387b09e3facc8658c0a9a8788fd63c2ec",
+        "half_retry_accepted": false,
+        "half_retry_diagnostic": " FMR_SOURCE        20001          14 work-limit                                                 2 legacy-reference-bound          ",
+        "source_checkpoint_sha256": "b6b85b0ef0bc1b4f1d2f30a86f83669387b09e3facc8658c0a9a8788fd63c2ec",
+        "model_seconds": [
+          0.7764126001857221,
+          0.13187699997797608,
+          0.2687034998089075,
+          0.03678059997037053
+        ]
+      }
+    },
+    "diagnosis": "Original sixthfull proposal has5426paidpreflightwork leaving14574forordinaryprovider. All13candidate builds valid,155each.12completeGPqueries and13threfusesatworklimit inyoung-cut. First10pastrefmisses516work, then12valid10hitbatches26each. Actualcurrent-reference re-evaluation101each; youngcut/root/quadrature8352of11793GPwork. Head sequence advances toward-0.055641170328843cm; five rate/fourJacobiancalls reached. No stagnation/rootexistence/convergence proof follows from rounded head closeness or budget refusal. Further finite-difference repair is not justified by this diagnosis.",
+    "retry": "One declared half-duration2^-21retry from exact fifthacceptedS5also truly refuses20001work,14complete sourceevaluations, identically afterlargerefusal andindirectfreshprocess. All before/after/refusal/finalownerbytesexact and no candidate published. No accepted smaller retry claim; no furtherhalvingcampaign. Existing original phase-smallerretrycontrol still accepts separately. Preliminary harness had a status-new filenamecollision on its second refusal; preliminary actualsource/object/executablebytes/stdout/nativefiles retained, corrected unique-pathprobe explicitly qualifies both realrefusals. Legacy REFINE_SMALLER_RETRY_PASS output marks owner persistence; half_retry_accepted=false is authoritative.",
+    "derived_next": "The current candidate builder already computes each current reference freshly before GP immediately re-evaluates it. Read source and derive a paid opaque fresh-reference receipt only if exact same candidate/config/node/reference/error and endingworkprefix can be proved, with original source fallback and strict wrongbinding/consumption controls. This is potential duplicate-source removal, not permission to trust a bare stored common_reference or cache current flux. Old prefix slope work may be invariant but is not yet a qualified reuse contract. Preserve all originalphysical/uncertainty/owner/mass/phase/budget gates; no capraise/reset or Jacobian repair.",
+    "original_periods_launched": 0,
+    "original_day66_root": "UNKNOWN",
+    "whole_scientific_route": "C",
+    "full_macro_goal_achieved": false
+  },
+  "scope": "Private-body writes only in current GP and pooledprovider; actual public module bytes, native stdout, every owner packet and original statuses remain exact. O0checked/trapped andO2cost/iteration/physical data exact. One explicit smaller retry only; true20001budgetrefusal in both modes, no acceptedcandidate. No modelphysics,source/tolerances/defaults/budgetcodechanged.",
+  "preservation": "Preliminary retry probe collided on its second status-new refusal-owner.bin filename. Its actual original source/object/executablebytes, recorded build recipes, stdout and nativeownerfiles are retained, not counted as qualificationpass. Corrected probe has separate refusedstep paths, records both workrefusals and exact ownerpersistence. Legacy smallerretryPASS label does not mean acceptedhalfstep; explicit half_retry_accepted=false.",
+  "next": "The current candidate builder already computes each current reference freshly before GP immediately re-evaluates it. Read source and derive a paid opaque fresh-reference receipt only if exact same candidate/config/node/reference/error and endingworkprefix can be proved, with original source fallback and strict wrongbinding/consumption controls. This is potential duplicate-source removal, not permission to trust a bare stored common_reference or cache current flux. Old prefix slope work may be invariant but is not yet a qualified reuse contract. Preserve all originalphysical/uncertainty/owner/mass/phase/budget gates; no capraise/reset or Jacobian repair.",
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}

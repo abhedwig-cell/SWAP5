@@ -1,0 +1,61 @@
+{
+  "status": "CANONICAL_SOURCE_TREE_UNCHANGED_SINCE_PREVIOUS_REVIEW_APPLICATION_RECONCILIATION_OPEN",
+  "checked_at": "2026-12-03T03:03:19.406992+00:00",
+  "previous": "4847907ec058c851b08d77a8e500fb205a3a13d3",
+  "current": "a49169998b7460cfd72d248b5a450129bad7178f",
+  "records": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "4847907ec058c851b08d77a8e500fb205a3a13d3:src",
+        "a49169998b7460cfd72d248b5a450129bad7178f:src"
+      ],
+      "stdout": "5c488f2b7c16e9823b3b9701168227647d72da43\n5c488f2b7c16e9823b3b9701168227647d72da43\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "4847907ec058c851b08d77a8e500fb205a3a13d3",
+        "a49169998b7460cfd72d248b5a450129bad7178f",
+        "--",
+        "src"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "4847907ec058c851b08d77a8e500fb205a3a13d3",
+        "a49169998b7460cfd72d248b5a450129bad7178f",
+        "--",
+        "app"
+      ],
+      "stdout": "app/hybrid_water/active_tillage43.py\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "git",
+        "log",
+        "-1",
+        "--format=%H%n%s",
+        "a49169998b7460cfd72d248b5a450129bad7178f"
+      ],
+      "stdout": "a49169998b7460cfd72d248b5a450129bad7178f\nMerge pull request #1840 from abhedwig-cell/codex/nomacro-tillage-calendar-depth47\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  ],
+  "scope": "Read-only canonical source identity check. New app/hybrid_water/active_tillage43.py and admission/test/evidence changes exist outside src. No merge, composite build, macro scientific admission or application compatibility claim. Existing macro experimental work remains separate and default off.",
+  "full_macro_goal_achieved": false
+}
