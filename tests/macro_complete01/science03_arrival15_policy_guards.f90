@@ -49,6 +49,16 @@ program science03_arrival15_policy_guards
   call require(.not.built%valid.and.built%status==2.and.built%work_used==3,'real plan budget refusal')
   call query(failed,owner,ref,day,20000);call require(.not.result%valid.and.result%work_used==1,'failed completion atomic')
   write(*,*)'ARRIVAL15_CONTEXT_GUARD failed-completion ',result%valid,result%work_used
+  failed=bound;call complete_grown_arrival_context(failed,built,-1,retain_exact_prefix=.true.)
+  call require(.not.built%valid.and.built%work_used==0,'negative completion limit')
+  write(*,*)'ARRIVAL15_CONTEXT_GUARD negative-limit ',built%valid,built%work_used
+  failed=bound;call complete_grown_arrival_context(failed,built,20001,retain_exact_prefix=.true.)
+  call require(.not.built%valid.and.built%work_used==0,'oversized completion limit')
+  write(*,*)'ARRIVAL15_CONTEXT_GUARD oversized-limit ',built%valid,built%work_used
+  failed=bound;call complete_grown_arrival_context(failed,built,0,retain_exact_prefix=.true.)
+  call require(.not.built%valid.and.built%status==2.and.built%work_used==1,'zero completion limit')
+  call query(failed,owner,ref,day,20000);call require(.not.result%valid.and.result%work_used==1,'zero completion atomic')
+  write(*,*)'ARRIVAL15_CONTEXT_GUARD zero-limit ',result%valid,result%work_used
   exact=bound;call complete_grown_arrival_context(exact,built,20000,retain_exact_prefix=.true.)
   call require(built%valid.and.built%work_used==3589,'all physical plans charged')
   call query(exact,owner,ref,day,20000);call require(result%valid,'exact physical source')

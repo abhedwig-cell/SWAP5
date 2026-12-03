@@ -478,7 +478,8 @@ contains
           if(remaining<=0)then
             valid=charge(1);return
           endif
-          call complete_grown_arrival_context(grown_context,context_report,remaining)
+          call complete_grown_arrival_context(grown_context,context_report,remaining, &
+            retain_exact_prefix=policy_kind==ARRIVAL_SOURCE_TWO_SIDED)
           used=used+context_report%work_used;report%work_used=used
           if(.not.context_report%valid)then
             alive=.false.;report%status=context_report%status;report%stage='grown-context-complete';return

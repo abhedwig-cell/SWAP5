@@ -265,17 +265,33 @@ contains
     local%valid=.true.
     context=local
   end subroutine
-  subroutine complete_grown_arrival_context(context,report,work_limit)
+  subroutine complete_grown_arrival_context(context,report,work_limit,retain_exact_prefix)
     type(grown_arrival_context_t),intent(inout)::context
     type(material_age_cache_build_t),intent(out)::report
     integer,intent(in),optional::work_limit
+    logical,intent(in),optional::retain_exact_prefix
+    logical::keep_exact
     type(grown_arrival_context_t)::local
     integer::limit
     report=material_age_cache_build_t();limit=20000
     if(present(work_limit))limit=work_limit
     if(.not.context%valid.or.allocated(context%birth_frames))return
     local=context
-    call complete_material_age_cache(local%prefix,report,limit)
+    keep_exact=.false.
+    if(present(retain_exact_prefix))keep_exact=retain_exact_prefix
+    if(keep_exact)then
+      if(limit==0)then
+        report%status=2;report%work_used=1;return
+      endif
+      if(limit<1.or.limit>20000)return
+      ! Only a validated bound-only context can reach this branch. Its opaque
+      ! prefix retains all original positive roots and exact-root allowances.
+      ! Physical source capability still requires BOTH original birth plans.
+      if(.not.local%prefix%ready())return
+      report%valid=.true.;report%status=1
+    else
+      call complete_material_age_cache(local%prefix,report,limit)
+    endif
     if(.not.report%valid)return
     call prepare_birth_reference_plan(local,report,limit)
     if(.not.report%valid)return
@@ -577,7 +593,8 @@ contains
     real(real64)::lo,hi,fl,fh,mid,fm,root,amount,cut,denominator,jacobian,x,mean_error,past_query_error
     real(real64)::part,part_scale,ratio,r,mu,mu_error,new_reference,phi_error,birth,cohort_age
     real(real64)::part_bound,uniform_mean_error,seed_sum,pending_clock_upper,domination_ratio
-    logical::ok,alive,whole,dominated
+    logical::ok,alive,whole,dominated,young_boxed
+    real(real64)::young_midpoint,young_allowance
     result=arrival_source_result_t();limit=20000;alive=.true.
     call resolve_arrival_source_policy(enclose_past_excess,past_excess_policy,policy_kind,ok)
     if(.not.ok)return
@@ -838,6 +855,14 @@ contains
             if(cut==0)return
           endif
         endif
+        young_boxed=.false.
+        if(policy_kind==ARRIVAL_SOURCE_TWO_SIDED.and.whole)then
+          call enclose_whole_young(young_midpoint,young_allowance,young_boxed)
+          if(result%status==2)return
+        endif
+        if(young_boxed)then
+          young_extra=young_midpoint;rate_error=rate_error+young_allowance
+        else
         amount=0
         do j=1,nq
           x=(flux_nodes(j)+1)/2
@@ -854,6 +879,7 @@ contains
         if(mean_error>=mean_lower)return
         young_error=speed*dt**(alpha+.5d0)/(2*alpha+1)*A*alpha*(mean_lower-mean_error)**(alpha-1)*mean_error
         rate_error=rate_error+young_error+128*epsilon(1d0)*abs(young_extra)
+        endif
       endif
       result%stage='grown-final-source-gate'
       rate_error=rate_error+128*epsilon(1d0)*(abs(Dcoef*new_wet*new_wet/2)+abs(initial_extra)+ &
@@ -868,6 +894,51 @@ contains
       result%valid=.true.;result%status=1;result%stage='none'
     end associate
   contains
+    subroutine enclose_whole_young(midpoint,error,boxed)
+      use,intrinsic::iso_fortran_env,only:real128
+      real(real64),intent(out)::midpoint,error
+      logical,intent(out)::boxed
+      real(real128)::eps,Mlo,Mhi,pad,root_age,power,Hmin,F,xc,den,jac,measure,lower,upper,amount_error
+      real(real64)::lower64,upper64
+      integer::qidx
+      midpoint=0;error=0;boxed=.false.
+      if(.not.all(ieee_is_finite([mean_lower,pending_clock_upper,uniform_mean_error,dt,speed,A,alpha,Dcoef])))return
+      if(mean_lower<=0.or.pending_clock_upper<mean_lower.or.uniform_mean_error<0)return
+      if(dt<=0.or.speed<=0.or.A<=0.or.Dcoef<=0.or.alpha<=.5d0.or.alpha>=1)return
+      if(.not.tick())return
+      eps=real(epsilon(1d0),real128)
+      pad=512._real128*eps*max(real(mean_lower,real128),real(pending_clock_upper,real128))
+      Mlo=max(0._real128,real(mean_lower,real128)-real(uniform_mean_error,real128)-pad)
+      Mhi=real(pending_clock_upper,real128)+real(uniform_mean_error,real128)+pad
+      root_age=sqrt(real(dt,real128));power=real(dt,real128)**(real(alpha,real128)+.5_real128)
+      Hmin=real(A,real128)*Mlo**real(alpha,real128)- &
+        2._real128*real(Dcoef,real128)*real(speed,real128)* &
+        real(dt,real128)**((3._real128-2._real128*real(alpha,real128))/2._real128)
+      if(Hmin<=0)return
+      F=0
+      do qidx=1,nq
+        if(.not.tick())return
+        xc=(real(flux_nodes(qidx),real128)+1._real128)/2._real128
+        den=xc*xc+(1._real128-xc)**2;jac=2._real128*xc*(1._real128-xc)/den**2
+        F=F+real(flux_weights(qidx),real128)/2._real128*(xc*xc/den)**(2._real128*real(alpha,real128))*jac
+      enddo
+      if(.not.tick())return
+      measure=1._real128/(2._real128*real(alpha,real128)+1._real128)
+      lower=real(speed,real128)*power*Hmin*min(F,measure)*(1._real128-2048._real128*eps)
+      upper=real(speed,real128)*power*real(A,real128)*Mhi**real(alpha,real128)* &
+        max(F,measure)*(1._real128+2048._real128*eps)
+      if(.not.ieee_is_finite(lower).or..not.ieee_is_finite(upper).or.lower<0.or.upper<lower)return
+      if(upper>=real(huge(1d0),real128))return
+      lower64=max(0d0,nearest(real(lower,real64),-1d0));upper64=nearest(real(upper,real64),1d0)
+      midpoint=real((real(lower64,real128)+real(upper64,real128))/2._real128,real64)
+      error=max(midpoint-lower64,upper64-midpoint)+128*epsilon(1d0)*(abs(midpoint)+abs(upper64))
+      amount_error=real(dt,real128)*(real(rate_error,real128)+real(error,real128))
+      if(.not.ieee_is_finite(amount_error).or.amount_error>2.e-15_real128)then
+        midpoint=0;error=0;return
+      endif
+      boxed=.true.
+    end subroutine
+
     subroutine strict_past_darcy_bound(frame,certified,ratio_upper)
       integer,intent(in)::frame
       logical,intent(out)::certified

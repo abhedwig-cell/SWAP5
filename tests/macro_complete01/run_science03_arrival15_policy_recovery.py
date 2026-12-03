@@ -5,6 +5,7 @@ from run_science03 import REPO,COMPILER,command,sha
 from run_science03_cold_material import PREVIOUS
 from run_science03_geometry import RES
 ROOT=PREVIOUS.parent;RAW=ROOT/'arrival15-policy-recovery';RAW.mkdir(exist_ok=True)
+CACHE=ROOT/'arrival15-policy'
 
 def program(label):
     name='science03_young14_box_'+label+'.f90';x=(REPO/'tests/macro_complete01'/name).read_text()
@@ -17,8 +18,11 @@ def program(label):
     return x
 
 def run(opt):
-    prior=json.loads((ROOT/'arrival15-policy'/(opt+'-result.json')).read_text());b=prior['build'];entries=b['objects'];ch=sha(COMPILER)
-    dest=RAW/(opt+'-001');dest.mkdir();worker=Path(RES[opt]['path'])/'worker-science03-arrival15-policy-recovery';worker.mkdir()
+    prior=json.loads((CACHE/(opt+'-result.json')).read_text());b=prior['build'];entries=b['objects'];ch=sha(COMPILER)
+    number=1
+    while (RAW/f'{opt}-{number:03d}').exists():number+=1
+    dest=RAW/f'{opt}-{number:03d}';dest.mkdir()
+    worker=Path(RES[opt]['path'])/('worker-science03-'+RAW.name+('' if number==1 else f'-{number:03d}'));worker.mkdir()
     for e in entries:
         assert sha(REPO/e['source'])==e['source_sha256'] and sha(e['object'])==e['object_sha256'] and ch==e['compiler_sha256']
     # Use exactly this fresh interface directory for all modules and objects.

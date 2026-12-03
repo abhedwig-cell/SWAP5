@@ -5,15 +5,16 @@ from run_science03 import REPO,COMPILER,command,sha
 from run_science03_cold_material import PREVIOUS
 from run_science03_geometry import RES
 ROOT=PREVIOUS.parent;RAW=ROOT/'arrival15-policy-guards';RAW.mkdir(exist_ok=True)
+CACHE=ROOT/'arrival15-policy'
 
 def run(opt):
-    b=json.loads((ROOT/'arrival15-policy'/(opt+'-dependency-build.json')).read_text());entries=b['objects'];ch=sha(COMPILER)
+    b=json.loads((CACHE/(opt+'-dependency-build.json')).read_text());entries=b['objects'];ch=sha(COMPILER)
     for e in entries:
         assert sha(REPO/e['source'])==e['source_sha256'] and sha(e['object'])==e['object_sha256'] and ch==e['compiler_sha256']
         for p,h in e['modules'].items():assert sha(p)==h
     number=1
     while (RAW/f'{opt}-{number:03d}').exists():number+=1
-    dest=RAW/f'{opt}-{number:03d}';dest.mkdir();worker=Path(RES[opt]['path'])/f'worker-science03-arrival15-policy-guards-{number:03d}';worker.mkdir()
+    dest=RAW/f'{opt}-{number:03d}';dest.mkdir();worker=Path(RES[opt]['path'])/f'worker-science03-{RAW.name}-{number:03d}';worker.mkdir()
     template=REPO/'tests/macro_complete01/science03_arrival15_policy_guards.f90';helper=REPO/'tests/macro_complete01/science03_arrival15_young_box.inc'
     src=worker/'guards.f90';text=template.read_text();assert text.count('  ! HELPER_INSERT')==1
     src.write_text(text.replace('  ! HELPER_INSERT',helper.read_text()));obj=worker/'guards.o';exe=worker/'guards.exe';rsp=worker/'link.rsp'

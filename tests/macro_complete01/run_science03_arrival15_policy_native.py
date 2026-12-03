@@ -12,7 +12,9 @@ def run(opt):
     for e in entries:
         assert sha(REPO/e['source'])==e['source_sha256'] and sha(e['object'])==e['object_sha256'] and ch==e['compiler_sha256']
         for p,h in e['modules'].items():assert sha(p)==h
-    dest=RAW/(opt+'-native001');dest.mkdir();programs={};runs={};cases={}
+    number=1
+    while (RAW/f'{opt}-native{number:03d}').exists():number+=1
+    dest=RAW/f'{opt}-native{number:03d}';dest.mkdir();programs={};runs={};cases={}
     flags=[f for f in entries[-1]['flags'] if not f.startswith(('-I','-J'))]+['-I'+str(worker),'-J'+str(worker)]
     inp=ROOT/'incremental-integrated20'/(opt+'-input.txt')
     def persist():
