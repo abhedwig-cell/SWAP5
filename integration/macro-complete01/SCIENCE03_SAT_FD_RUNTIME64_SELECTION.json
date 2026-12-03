@@ -1,0 +1,16 @@
+{
+  "status": "SELECTED_AFTER_RUNTIME_HOST_COLD_AND_ALL16_32_NATIVE_FILES_EXACT",
+  "baseline": "47bde5317d71e1be31e95b17d1d44ad23864f550",
+  "qualification": "sat-fd-runtime/audit.json",
+  "selection": "One64step policy2own trajectory and first-step own cold reader, same controlled originalinitialcontextandfixedphysicalendpoint1+2^-15days",
+  "limits": {
+    "route_seconds": 20,
+    "per_physical_proposal_work": 20000,
+    "root_each": 64,
+    "subdivision_boxes": 256
+  },
+  "failure_contract": "Record a genuine rejection and exact native rollback/prefix; still compare own cold continuation to that refusal. Do not select different steps or parameters after refusal.",
+  "production_source": "src/runtime/mod_macropore_pooled_material_provider.f90 guarded FD reuse",
+  "original_periods_launched": 0,
+  "full_macro_goal_achieved": false
+}

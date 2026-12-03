@@ -72,16 +72,17 @@ def provider_source():
     text=text.replace('end module mod_macropore_pooled_material_provider',helper+'\nend module mod_macropore_pooled_material_provider')
     return text
 
-def run(opt):
+def run(opt,modes=None,prepare=None):
     b=json.loads((PREVIOUS.parent/'two-sided-fmr20'/(opt+'-dependency-build.json')).read_text());entries=b['objects']
     number=1
     while (RAW/f'{opt}-{number:03d}').exists():number+=1
     dest=RAW/f'{opt}-{number:03d}';dest.mkdir()
-    worker=Path(RES[opt]['path'])/f'worker-science03-sat-fd-private-{number:03d}';worker.mkdir()
+    worker=Path(RES[opt]['path'])/f'worker-science03-{RAW.name}-{number:03d}';worker.mkdir()
     for e in entries:
         assert sha(REPO/e['source'])==e['source_sha256'] and sha(e['object'])==e['object_sha256'] and sha(COMPILER)==e['compiler_sha256']
         for path,digest in e['modules'].items():assert sha(path)==digest;shutil.copyfile(path,worker/Path(path).name)
     label='src/runtime/mod_macropore_pooled_material_provider.f90';e=next(e for e in entries if e['source']==label)
+    support=prepare(worker,entries) if prepare else []
     src=worker/Path(label).name;src.write_text(provider_source());obj=worker/(src.stem+'.o')
     flags=[f for f in e['flags'] if not f.startswith(('-I','-J'))]+['-I'+str(worker),'-J'+str(worker)]
     cr=command([COMPILER,*flags,'-c',src,'-o',obj],worker)
@@ -101,15 +102,15 @@ def run(opt):
     src=REPO/'tests/macro_complete01/science03_sat_fd_private.f90';driver_obj=worker/'probe.o'
     cr=command([COMPILER,*flags,'-c',src,'-o',driver_obj],worker);assert cr['returncode']==0,cr
     exe=worker/'private.exe';rsp=worker/'link.rsp'
-    arguments=[*flags,*[replacements.get(q['source'],q['object']) for q in entries[:-1]],driver_obj,'-o',exe]
+    arguments=[*flags,*[replacements.get(q['source'],q['object']) for q in entries[:-1]],*[s['object'] for s in support],driver_obj,'-o',exe]
     rsp.write_text('\n'.join('"'+str(a).replace('\\','/')+'"' for a in arguments)+'\n')
     link=command([COMPILER,'@'+str(rsp)],worker);assert link['returncode']==0,link
-    r=dict(build=b,replacements=replacement_records,source=str(src),source_sha256=sha(src),object=str(driver_obj),object_sha256=sha(driver_obj),compile=cr,
+    r=dict(build=b,replacements=replacement_records,support_objects=support,source=str(src),source_sha256=sha(src),object=str(driver_obj),object_sha256=sha(driver_obj),compile=cr,
         link=link,link_response=str(rsp),link_response_sha256=sha(rsp),executable=str(exe),executable_sha256=sha(exe),folder=str(dest),public_module_bytes_exact=True)
     (dest/'build.json').write_text(json.dumps(r,indent=2)+'\n')
     old=PREVIOUS.parent/'two-sided-refine64'/f'{opt}-native001/64-policy2/write';native=old/'step011.bin'
     inp=PREVIOUS.parent/'incremental-integrated20'/(opt+'-input.txt');os.environ['SWAP5_DIAG_MATERIAL_EVENTS']='1';r['runs']={}
-    for mode in ('audit','candidate',*[f'negative-{k}' for k in ('upper','theta','k','boundary','root','source','phase','geometry','config','history')]):
+    for mode in (modes if modes is not None else ('audit','candidate',*[f'negative-{k}' for k in ('upper','theta','k','boundary','root','source','phase','geometry','config','history')])):
         out=dest/mode;out.mkdir();os.environ['SWAP5_SAT_FD_MODE']=mode
         trial=command([exe,inp,'audit' if mode.startswith('negative-') else mode,native,out],out);r['runs'][mode]=trial
         (dest/'partial-result.json').write_text(json.dumps(r,indent=2)+'\n')

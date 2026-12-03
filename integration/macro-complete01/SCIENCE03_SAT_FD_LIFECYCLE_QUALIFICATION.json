@@ -1,0 +1,116 @@
+{
+  "status": "PRIVATE_SAT_FD_CONSTITUTIVE_INCREMENT_AND_ACTUAL_RECONFIGURATION_LIFECYCLE_GUARDS_PASS",
+  "profiles": {
+    "O0": {
+      "negative-increment": {
+        "rows": [
+          [
+            "SAT_FD_STORAGE_INCREMENT_REJECT",
+            "0.0000000000000000",
+            "0.0000000000000000",
+            "0.0000000000000000",
+            "-1.4901161193847657E-012"
+          ],
+          [
+            "SAT_FD_STORAGE_INCREMENT_REJECT",
+            "4.0286530032436357E-008",
+            "0.0000000000000000",
+            "4.0286530032436357E-008",
+            "-1.4901161193847657E-012"
+          ],
+          [
+            "SAT_FD_STORAGE_INCREMENT_REJECT",
+            "4.0377415171182918E-008",
+            "0.0000000000000000",
+            "4.0377415171182918E-008",
+            "-1.4901161193847657E-012"
+          ],
+          [
+            "SAT_FD_STORAGE_INCREMENT_REJECT",
+            "4.0377415635872671E-008",
+            "0.0000000000000000",
+            "4.0377415635872671E-008",
+            "-1.4901161193847657E-012"
+          ]
+        ],
+        "refusal_sha256": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb"
+      },
+      "negative-reconfigure": {
+        "rows": [
+          [
+            "SAT_FD_ACTUAL_RECONFIGURE",
+            "T",
+            "T",
+            "F",
+            "F",
+            "F",
+            "T",
+            "T",
+            "1745"
+          ]
+        ],
+        "refusal_sha256": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb"
+      }
+    },
+    "O2": {
+      "negative-increment": {
+        "rows": [
+          [
+            "SAT_FD_STORAGE_INCREMENT_REJECT",
+            "0.0000000000000000",
+            "0.0000000000000000",
+            "0.0000000000000000",
+            "-1.4901161193847657E-012"
+          ],
+          [
+            "SAT_FD_STORAGE_INCREMENT_REJECT",
+            "4.0286530032436357E-008",
+            "0.0000000000000000",
+            "4.0286530032436357E-008",
+            "-1.4901161193847657E-012"
+          ],
+          [
+            "SAT_FD_STORAGE_INCREMENT_REJECT",
+            "4.0377415171182918E-008",
+            "0.0000000000000000",
+            "4.0377415171182918E-008",
+            "-1.4901161193847657E-012"
+          ],
+          [
+            "SAT_FD_STORAGE_INCREMENT_REJECT",
+            "4.0377415635872671E-008",
+            "0.0000000000000000",
+            "4.0377415635872671E-008",
+            "-1.4901161193847657E-012"
+          ]
+        ],
+        "refusal_sha256": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb"
+      },
+      "negative-reconfigure": {
+        "rows": [
+          [
+            "SAT_FD_ACTUAL_RECONFIGURE",
+            "T",
+            "T",
+            "F",
+            "F",
+            "F",
+            "T",
+            "T",
+            "1745"
+          ]
+        ],
+        "refusal_sha256": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb"
+      }
+    }
+  },
+  "increment": "Test-only constitutive wrapper delegates original complete theta/K tuple unchanged and base storage increment unchanged, but supplies a different perturbed SAT storage increment. All4columns refuse reuse at actual computed increment comparison; original provider/request/candidate intact, charged full-source fallback and genuine work refusal retained.",
+  "lifecycle": "Existing public configure is called on a provider copied while it has a genuinely fresh valid candidate. New workspace initialization clears has_candidate; actual public coupling correctly refuses without a new rate evaluation. Original live candidate remains byte-value exact. All1745newsetup work plus control guard charged to same original proposal. O0checked/trapped and O2identical.",
+  "negative_harness": "Initial worker-name collision before compilation and reentrant test-coupling call are retained as failed harness attempts. O0correctly refused a nonrecursive procedure reentry; O2uncheckedinitial result not admitted. Actual lifecycle control now executes at original branch entry outside any active coupling call, no production recursion/ABI change.",
+  "next": "Integrate only the proven private SAT FD helper into the incumbent owned material provider; verify complete current198source ABI/module identity and actual original16/32preservation, then select original same64trajectory/cold without cap changes.",
+  "production_implemented": false,
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}

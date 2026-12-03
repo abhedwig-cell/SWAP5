@@ -1,0 +1,20 @@
+{
+  "status": "SELECTED_AFTER_ALL_PRIVATE_COMPONENT_GUARDS_PASS",
+  "baseline": "47bde5317d71e1be31e95b17d1d44ad23864f550",
+  "qualification": "SCIENCE03_SAT_FD_LIFECYCLE_QUALIFICATION.json",
+  "implementation": "Only private guarded FD helper and coupling dispatch, no new state/type/interface/default/physics.",
+  "ABI": "Verify all198originalsource/object/module/compiler records; replace only changed private provider object iff actual complete public .mod bytes exact. Refuse rather than import incompatible cached objects; retain old full198baseline and raw source.",
+  "routes": [
+    "Original S7host/native controls, own S8cold continuation with incumbent driver",
+    "Original default16and explicit candidate16/32fixed endpoint/native cold preservation"
+  ],
+  "limits": {
+    "route_seconds": 20,
+    "per_source_compiler_seconds": 20,
+    "work_per_physical_proposal": 20000,
+    "root_each": 64,
+    "subdivision_boxes": 256
+  },
+  "exclusions": "No64trajectory selected before preservation controls pass; no original field periods or general process/application admission.",
+  "full_macro_goal_achieved": false
+}
