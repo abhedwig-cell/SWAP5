@@ -13,7 +13,19 @@ def controls(inputs,build,reference,prior_profile,out,day,water_polish_policy):
  profile=prior_profile;q=json.loads((profile/'RESULT.json').read_bytes());case=q['case'];opt=q['optimization'];original_build=Path(q['build_root'])
  assert q['status']=='ACTUAL_GENERAL_CALENDAR_TILLAGE_HOST_PHYSICAL_NATIVE_EXACT_COLD_AND_ORIGINAL_OUTPUT_PASS_NOT_ADMITTED'
  project=m.e.load(inputs,original_output=True,time_step_policy='configured-dtmax-physical-growth-v2',tillage_reference=POLICY,water_polish_policy=water_polish_policy)
- meta,inputs=m.validate_bundle(build,reference,project);inverse=exact_program(original_build,build,q['actual_binary_producer_source']);original_meta=json.loads((original_build/'BUILD.json').read_bytes())
+ meta,inputs=m.validate_bundle(build,reference,project);original_meta=json.loads((original_build/'BUILD.json').read_bytes())
+ if original_build.resolve()==build.resolve():
+  # Own fresh profiles already use the same actual reader bundle. Check its
+  # complete recorded identity and actual bytes, including absent optional
+  # budget-source metadata, instead of an older cross-bundle field subset.
+  head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip()
+  assert not subprocess.check_output(['git','diff','--name-only',q['actual_binary_producer_source'],head,'--','app','src','tools','reference'],cwd=R)
+  assert (original_build/'BUILD.json').read_bytes()==(build/'BUILD.json').read_bytes()
+  assert original_meta==meta
+  for name,digest in meta['identity']['donor_generated'].items():assert SHA((build/name).read_bytes())==digest
+  for key,name in [('donor','day_donor'),('kernel','day_kernel')]:assert SHA(m.h.executable(build,name).read_bytes())==meta['executable_sha256'][key]
+  inverse=dict(same_actual_original_and_reader_bundle=True,complete_BUILD_identity_exact=True,all_generated_program_and_executable_bytes_verified=True,unchanged_actual_program_dependencies=True,original_binary_producer=q['actual_binary_producer_source'],actual_reader_observer_source=head,original_BUILD_sha256=SHA((build/'BUILD.json').read_bytes()),current_reader_BUILD_sha256=SHA((build/'BUILD.json').read_bytes()),optional_budget_source_present=('budget_source' in meta['identity']),original_metadata_rebound=False)
+ else:inverse=exact_program(original_build,build,q['actual_binary_producer_source'])
  assert SHA((original_build/'BUILD.json').read_bytes())==q['actual_BUILD_sha256'];root=out;root.mkdir()
  source=profile/'trajectory'/f'accepted-column-1-day-{day}.zip'
  with zipfile.ZipFile(source) as z:raw=z.read('macro.bin')
