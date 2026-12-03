@@ -36,7 +36,17 @@ def root_science(profile,bundle,inputs,resolve):
   name=one('BBCFIL').strip("'");body=(inputs/(name if name.lower().endswith('.bbc') else name+'.bbc')).read_text(encoding='cp1252')
   bottom=int(re.search(r'(?mi)^\s*SWBOTB\s*=\s*(\d+)',body)[1])
  flags=int(one('SWBBCFILE'))+2*int(one('SWDRA'))+4*int(one('SWETR'))+8*int(one('SWDIVIDE'))
- domain=[54,meta['project']['nodes'],int(one('SWMETDETAIL')),int(one('SWRAIN')),int(one('SWHEA')),int(one('SWCALT')),flags,bottom]
+ et=int(one('SWETR'))
+ has=lambda key:re.search(r'(?mi)^\s*'+key+r'\s*=',text) is not None
+ if has('SWMETDETAIL'):weather=int(one('SWMETDETAIL'))
+ else:
+  assert et==1
+  weather=0
+ if has('SWRAIN'):rain=int(one('SWRAIN'))
+ else:
+  assert et==0 and weather==1
+  rain=0
+ domain=[54,meta['project']['nodes'],weather,rain,int(one('SWHEA')),int(one('SWCALT')),flags,bottom]
  assert domain[2:4] in ([0,3],[1,0]) and domain[-1] in range(1,9) and meta['identity']['tillage_weather54']['domain']==domain
  rows=lambda root:[json.loads(line) for line in (root/'daily.jsonl').read_bytes().splitlines()]
  warm=rows(profile/'trajectory');assert q['trajectory']['days']==q['days']==len(warm)==35 and q['trajectory']['status']=='SHORT_PASS';native=[]
@@ -63,7 +73,13 @@ def audit_context(c,resolve,public_root,early_roots,producer,public_source,opt,p
  profile=resolve(c['actual_profile']);bundle=resolve(c['actual_bundle']);qraw=(profile/'RESULT.json').read_bytes();q=json.loads(qraw);inputs=resolve(q['input_root']);build=(bundle/'BUILD.json').read_bytes();meta=json.loads(build)
  assert q['actual_binary_producer_source']==producer and H(build)==q['actual_BUILD_sha256'];source_identity(meta,producer)
  for key in ['donor_flags','kernel_flags']:assert all(v in meta['identity'][key] for v in ['-'+opt,'-ffp-contract=off','-march=x86-64','-mtune=generic'])
- assert meta['identity']['water_polish_policy']=='tillage-strict-water-1e-12-pond-jacobian48-v2'
+ body=(inputs/'swap.swp').read_text(encoding='cp1252')
+ if int(re.search(r'(?mi)^\s*SWBBCFILE\s*=\s*(\d+)',body)[1])==1:
+  name=re.search(r"(?mi)^\s*BBCFIL\s*=\s*'([^']+)'",body)[1]
+  body=(inputs/(name if name.lower().endswith('.bbc') else name+'.bbc')).read_text(encoding='cp1252')
+ bottom=int(re.search(r'(?mi)^\s*SWBOTB\s*=\s*(\d+)',body)[1]);assert bottom in range(1,9)
+ expected_policy=('tillage-cauchy-strict-water-1e-12-pond-jacobian48-v3' if bottom==3 else 'tillage-strict-water-1e-12-pond-jacobian48-v2' if bottom in (2,4,6,7) else 'strict-water-always-polish-v1')
+ assert meta['identity']['water_polish_policy']==expected_policy
  for name,digest in meta['executable_sha256'].items():assert H((bundle/('day_'+name+('.exe' if platform=='Windows' else ''))).read_bytes())==digest
  source=subprocess.check_output(['git','show',producer+':app/hybrid_water/tillage_weather54.py'],cwd=R)
  assert meta['identity']['tillage_weather54']['source_sha256'] in [H(source),H(source.replace(b'\n',b'\r\n'))]

@@ -109,3 +109,23 @@ does not execute an obsolete current-application source guard. ReadSWAP/Till
 initialization is distinct from full crop initialization and coupled dynamics.
 Original ignored SWMETDETAIL values under SWETR1 still require separate
 effective-selector normalization; they are not claimed qualified here.
+
+The first wider34 campaign is terminal at actual producer
+6aaaca5121a4d6208abdf0f0e554665d22615459: per optimization14 full focused
+passes,16 pre-build policy-selection refusals and4 original CalcGwl domain
+refusals after four accepted days. All roles remain separate. Four separately
+composed original49 interior-depth3 variants pass140 primary days,32 cold
+windows,216 compiled refusals,16 genuine starts,16 public endpoints and120
+early refusals. They retain the full-profile predecessor failures.
+
+ReadMeteo evidence supersedes the earlier ReadSWAP-only inactive-selector
+hypothesis:18 genuine original probes yield4 acceptances and14 refusals.
+Only omitted SWMETDETAIL with SWETR1 and omitted SWRAIN with hourly weather
+are defaulted; present conflicting/string/duplicate declarations remain refused.
+The broad ignored-value prototype was never installed. The targeted source
+repair adds those two absent defaults, validates Cauchy RIMLAY from the actual
+inline boundary and selects the existing numerical policy by bottom. No
+physical law, native layout or acceptance limit changes. Retry selection
+requires original failed-build custody and prevents replay of successful or
+unchanged physical-failure periods. Current repaired-source qualification,
+Ubuntu, the54 source owner and canonical admission remain pending.

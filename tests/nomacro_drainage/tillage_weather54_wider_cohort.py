@@ -23,6 +23,7 @@ def main():
  for name in ['inputs','original-probes','reference-work','build','output']:p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--expected-head',required=True)
  p.add_argument('--cases',help='Comma-separated exact cases; default is the entire34-input batch')
+ p.add_argument('--prior-cohort',type=Path,help='Retry only prior pre-build failures; retain actual successful and other failed periods without replay')
  a=p.parse_args();git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
  head=git('rev-parse','HEAD').decode().strip();assert head==a.expected_head and not git('status','--porcelain=v1','--untracked-files=all','--ignored')
  assert a.build.is_dir() and not list(a.build.iterdir());a.output.mkdir()
@@ -33,8 +34,26 @@ def main():
  assert original['accepted_original_component_initializations']==68 and original['original_density_observations']==2380
  assert original['original_dynamic_model_days']==0 and original['full_crop_RDSDOR_reader_exercised'] is False
  cases=a.cases.split(',') if a.cases else [v['case'] for v in fixture['rows']]
+ inherited=[];retained_failures=[];prior_binding=None
+ if a.prior_cohort:
+  raw=a.prior_cohort.read_bytes();prior=json.loads(raw)
+  assert prior['status']=='WIDER34_SELECTED_COHORT_TERMINAL_WITH_UNQUALIFIED_CONTEXTS' and prior['optimization']==a.optimization
+  commands={v['role']:v for v in prior['commands']};eligible=[]
+  for previous in prior['contexts']:
+   if previous['status']=='WIDER54_CONTEXT_PHYSICAL_ROOT_NATIVE_PUBLIC_FOCUSED_PASS_NOT_ADMITTED':
+    original_profile=Path(previous['actual_profile']);record=(original_profile/'RESULT.json').read_bytes();value=json.loads(record)
+    selected=next(v for v in fixture['rows'] if v['case']==previous['case'])
+    assert dict(value['input_inventory'])==selected['inventory'] and H(record)==previous['actual_profile_RESULT_sha256']
+    assert H((Path(previous['actual_bundle'])/'BUILD.json').read_bytes())==previous['actual_BUILD_sha256']
+    inherited.append(dict(case=previous['case'],actual_original_source=prior['actual_source'],actual_BUILD_sha256=previous['actual_BUILD_sha256'],actual_profile_RESULT_sha256=H(record),original_identities_rebound=False,full_period_reexecuted=False))
+   elif commands.get(previous['case']+'-build',{}).get('returncode')!=0:eligible.append(previous['case'])
+   else:retained_failures.append(dict(case=previous['case'],actual_original_source=prior['actual_source'],actual_profile=previous['actual_profile'],error=previous['error'],role='PRIOR_PHYSICAL_FAILURE_RETAINED_NOT_REPLAYED_WITHOUT_CHANGED_CAUSE'))
+  if a.cases:assert set(cases)<=set(eligible),'Cannot replay a successful or unchanged physical-failure period'
+  else:cases=eligible
+  prior_binding=dict(actual_source=prior['actual_source'],actual_result_sha256=H(raw),inherited_actual_passed_contexts=inherited,retained_actual_physical_failures=retained_failures)
  assert cases and len(set(cases))==len(cases) and set(cases)<={v['case'] for v in fixture['rows']}
  q=dict(status='RUNNING_WIDER34_WEATHER_BOUNDARY54_COHORT_NOT_ADMITTED',actual_source=head,optimization=a.optimization,selected_cases=cases,original_component_probes_sha256=H(original_raw),commands=[],contexts=[],old_qualified_full_periods_reexecuted=0,new_full35day_periods_selected=len(cases),excluded_tillage9_model_periods=0,canonical_admission=False)
+ if prior_binding:q['prior_actual_cohort_custody']=prior_binding
  save=lambda:(a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n')
  def run(command,label):
   item=dict(command=list(map(str,command)),role=label);start=time.perf_counter()
@@ -47,7 +66,12 @@ def main():
  save()
  for case in cases:
   row=next(v for v in fixture['rows'] if v['case']==case);inputs=a.inputs/case
-  item=dict(case=case,mode=row['mode'],status='RUNNING_NOT_QUALIFIED',actual_bundle=str(a.build/case/'b'),actual_profile=str(a.output/(case+'-profile')))
+  if row['bottom']==3:policy='tillage-cauchy-strict-water-1e-12-pond-jacobian48-v3'
+  elif row['bottom'] in (2,4,6,7):policy=POLICY
+  else:
+   assert row['bottom'] in (1,5,8)
+   policy='strict-water-always-polish-v1'
+  item=dict(case=case,mode=row['mode'],water_polish_policy=policy,status='RUNNING_NOT_QUALIFIED',actual_bundle=str(a.build/case/'b'),actual_profile=str(a.output/(case+'-profile')))
   q['contexts'].append(item);save();started=time.perf_counter()
   try:
    free=shutil.disk_usage(a.build).free;item['free_before_bytes']=free
@@ -58,17 +82,17 @@ def main():
    assert len(witnesses)==2 and {v['optimization'] for v in witnesses}=={'O0','O2'}
    assert all(v['original_reader_accepted'] and v['original_density_observations']==35 and v['input_inventory']==row['inventory'] for v in witnesses)
    bundle=Path(item['actual_bundle']);profile=Path(item['actual_profile'])
-   run([sys.executable,'-B',R/'tools/solute/run_water.py','--model',MODEL,'--experimental-project',inputs,'--original-output','--experimental-tillage-reference','tillage-saturated-redistribution-reference48-v1','--experimental-time-step-policy','configured-dtmax-physical-growth-v2','--experimental-water-polish-policy',POLICY,'--reference-work',a.reference_work,'--build-only','--donor-opt',a.optimization,'--kernel-opt',a.optimization,'--output',bundle],case+'-build')
-   run([sys.executable,'-B',R/'tests/nomacro_drainage/active_tillage51_runtime.py','--input',inputs,'--reference-work',a.reference_work,'--bundle',bundle,'--binary-producer',head,'--optimization',a.optimization,'--days','35','--water-polish-policy',POLICY,'--output',profile],case+'-period')
+   run([sys.executable,'-B',R/'tools/solute/run_water.py','--model',MODEL,'--experimental-project',inputs,'--original-output','--experimental-tillage-reference','tillage-saturated-redistribution-reference48-v1','--experimental-time-step-policy','configured-dtmax-physical-growth-v2','--experimental-water-polish-policy',policy,'--reference-work',a.reference_work,'--build-only','--donor-opt',a.optimization,'--kernel-opt',a.optimization,'--output',bundle],case+'-build')
+   run([sys.executable,'-B',R/'tests/nomacro_drainage/active_tillage51_runtime.py','--input',inputs,'--reference-work',a.reference_work,'--bundle',bundle,'--binary-producer',head,'--optimization',a.optimization,'--days','35','--water-polish-policy',policy,'--output',profile],case+'-period')
    item['tillage']=observe(profile,bundle,inputs);item['root']=root(profile,inputs,bundle);save()
    if row['mode']!='numerical':item['temperature']=thermal(profile,inputs)
    else:item['temperature']=dict(scope='INHERITED_ORIGINAL_NUMERICAL_HEAT_PROCESS_AND_EXACT_COMPLETE_NATIVE_COLD_IDENTITY',independent_constant_or_analytical_law_selected=False,complete_native_and_user_output_cold_identity=True,new_heat_equation=False)
    item['compiled']=[]
-   for day in [1,14]:item['compiled'].append(compiled(inputs,bundle,a.reference_work,profile,a.output/(case+'-native-'+str(day)),day,POLICY));save()
-   item['public']=transactions(inputs,bundle,a.reference_work,profile,a.output/(case+'-public'),14,POLICY);save()
+   for day in [1,14]:item['compiled'].append(compiled(inputs,bundle,a.reference_work,profile,a.output/(case+'-native-'+str(day)),day,policy));save()
+   item['public']=transactions(inputs,bundle,a.reference_work,profile,a.output/(case+'-public'),14,policy);save()
    item['early']=[]
    for origin,target,adopt,day in [(Path(item['public']['actual_current_reader_checkpoint']),a.output/(case+'-early-public'),False,15),(profile/'trajectory/accepted-column-1-day-14.zip',a.output/(case+'-early-adopt'),True,14)]:
-    item['early'].append(early(inputs,bundle,a.reference_work,origin,target,adopt,day,POLICY));save()
+    item['early'].append(early(inputs,bundle,a.reference_work,origin,target,adopt,day,policy));save()
    item.update(status='WIDER54_CONTEXT_PHYSICAL_ROOT_NATIVE_PUBLIC_FOCUSED_PASS_NOT_ADMITTED',actual_BUILD_sha256=H((bundle/'BUILD.json').read_bytes()),actual_profile_RESULT_sha256=H((profile/'RESULT.json').read_bytes()))
   except Exception as error:
    item.update(status='FAILED_WIDER54_CONTEXT_NOT_QUALIFIED',error=repr(error),traceback=traceback.format_exc())

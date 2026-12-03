@@ -25,6 +25,12 @@ def switches(text):
     # Original ReadSwap and ReadMeteo both default absent SWDIVIDE to zero.
     # SWPONDMX remains mandatory in the earlier ReadBase reader.
     result.setdefault('SWDIVIDE', 0)
+    # ReadSWAP/ReadMeteo permit these absent selectors and default to zero.
+    # Present values retain the original type and compatibility checks.
+    if result.get('SWETR') == 1:
+        result.setdefault('SWMETDETAIL', 0)
+    elif result.get('SWETR') == 0 and result.get('SWMETDETAIL') == 1:
+        result.setdefault('SWRAIN', 0)
     return result
 
 
