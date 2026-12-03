@@ -1,6 +1,8 @@
 """Six original ReadSWAP/tillage-only initializations; retain sixteen input failures."""
 from contextlib import ExitStack
-import hashlib,json
+from pathlib import Path
+import hashlib,json,sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'app/hybrid_water'))
 from optional_selector33_archives import Archive
 from boundary_unit50_discovery_science import original_density
 H=lambda raw:hashlib.sha256(raw).hexdigest()
