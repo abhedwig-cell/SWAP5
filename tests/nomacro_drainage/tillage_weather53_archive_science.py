@@ -13,7 +13,7 @@ H=lambda raw:hashlib.sha256(raw).hexdigest()
 def root_edits(raw):
  total=struct.unpack_from('<q',raw,len(raw)-8)[0];at=len(raw)-total-108
  header=struct.unpack_from('<8i',raw,at);clock=struct.unpack_from('<d',raw,at+64)[0]
- edits=[('root-domain-version',[(at,'i',54),(at+32,'i',54)]),('root-domain-nodes',[(at+4,'i',header[1]+1),(at+36,'i',header[1]+1)]),('root-stale-clock',[(at+64,'d',clock+1)]),('root-negative-wet',[(at+72,'d',-.25),(at+88,'d',-.25)]),('root-above-one-dry',[(at+80,'d',1.25),(at+96,'d',1.25)]),('root-nonfinite',[(at+72,'d',float('nan')),(at+88,'d',float('nan'))]),('root-witness-copy',[(at+88,'d',.5)]),('root-size',[(at+104,'i',107)])]
+ edits=[('root-domain-version',[(at,'i',52),(at+32,'i',52)]),('root-domain-nodes',[(at+4,'i',header[1]+1),(at+36,'i',header[1]+1)]),('root-stale-clock',[(at+64,'d',clock+1)]),('root-negative-wet',[(at+72,'d',-.25),(at+88,'d',-.25)]),('root-above-one-dry',[(at+80,'d',1.25),(at+96,'d',1.25)]),('root-nonfinite',[(at+72,'d',float('nan')),(at+88,'d',float('nan'))]),('root-witness-copy',[(at+88,'d',.5)]),('root-size',[(at+104,'i',107)])]
  result={}
  for name,changes in edits:
   b=bytearray(raw)
