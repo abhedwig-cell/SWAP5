@@ -1,6 +1,6 @@
 """Independent actual-source, physics, thermal, native and public byte audit for one cohort."""
 from pathlib import Path
-import hashlib,json,struct,subprocess
+import hashlib,json,math,struct,subprocess
 from active_tillage47_control_science import source_identity,checkpoint
 from active_tillage49_host_science import observe,crc64
 from active_tillage51_temperature_science import observe as thermal
@@ -18,7 +18,15 @@ def audit_cohort(current,root,resolve,expected_source,opt,platform):
   assert platform!='Windows' or meta['identity']['compiler_sha256']=='d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371'
   for key in ('donor_flags','kernel_flags'):assert all(v in meta['identity'][key] for v in ('-'+opt,'-ffp-contract=off','-march=x86-64','-mtune=generic'))
   for name,digest in meta['executable_sha256'].items():assert H((bundle/('day_'+name+('.exe' if platform=='Windows' else ''))).read_bytes())==digest
-  science=observe(profile,bundle,resolve(q['input_root']),resolve);assert science==c['science'] and science['days']==35 and len(science['cold'])>=8
+  science=observe(profile,bundle,resolve(q['input_root']),resolve)
+  # This is a recomputed diagnostic, not native state. Windows/Linux pow()
+  # differ by one rounding step for the same retained MvG inputs. Keep both
+  # reports and independently enforce the original per-node 1e-10 law bound.
+  metric='maximum_water_law_error'
+  assert {k:v for k,v in science.items() if k!=metric}=={k:v for k,v in c['science'].items() if k!=metric}
+  assert all(math.isfinite(v) and 0<=v<=1e-10 for v in (science[metric],c['science'][metric]))
+  diagnostic=dict(original_report=c['science'][metric],independently_recomputed=science[metric],unchanged_per_node_acceptance_bound=1e-10)
+  assert science['days']==35 and len(science['cold'])>=8
   temperature=thermal(profile,resolve(q['input_root']),resolve)
   strip=lambda value:{k:([{a:b for a,b in v.items() if a!='path'} for v in x] if k=='observations' else x) for k,x in value.items()}
   assert strip(temperature)==strip(c['temperature'])
@@ -54,6 +62,6 @@ def audit_cohort(current,root,resolve,expected_source,opt,platform):
   for v in early['controls']:
    data=(earlyroot/(v['role']+'.zip')).read_bytes();files,_=checkpoint(data);assert H(data)==v['forged_zip_sha256'] and H(files['macro.bin'])==v['mutant_native_sha256'] and v['error']
   assert len(early['controls'])==3
-  records.append(dict(optimization=opt,case=c['case'],actual_model_producer=q['actual_binary_producer_source'],actual_control_observer=batch['actual_source'],science=science,temperature=strip(temperature),compiled_refusals=refusals,genuine_compiled=positive,new_same_horizon_and_compartment_mutants_exact=True,public_endpoints=4,early_refusals=3))
+  records.append(dict(optimization=opt,case=c['case'],actual_model_producer=q['actual_binary_producer_source'],actual_control_observer=batch['actual_source'],science=science,water_law_diagnostic_reporting=diagnostic,temperature=strip(temperature),compiled_refusals=refusals,genuine_compiled=positive,new_same_horizon_and_compartment_mutants_exact=True,public_endpoints=4,early_refusals=3))
  assert len(records)==8
  return records
