@@ -1,0 +1,485 @@
+{
+  "status": "ARRIVAL15_CONTRACT_AND_PRIVATE_EXACT_ROOT_PREFIX_PROGRESS_PRESERVED",
+  "contract": {
+    "status": "ARRIVAL15_FULL_YOUNG_INTERVAL_CONTRACT_INDEPENDENTLY_QUALIFIED",
+    "profiles": {
+      "O0": {
+        "cases": [
+          {
+            "end_day": "1.000007152557373046875",
+            "dt": "4.76837158203125E-7",
+            "work_before_young": 884,
+            "queried_means": 24,
+            "valid_means": 24,
+            "native_last_query": {
+              "index": 24,
+              "root": "0.000690529948027489141361423552467613262706436216831207275390625",
+              "lag": "4.7683160912284685815863672329883993228349936543963849544525146484375E-7",
+              "s": "0.99998836273519653428110132153960876166820526123046875",
+              "before": 1782,
+              "valid": true,
+              "status": 1,
+              "work": 30,
+              "after": 1812,
+              "mu": "0.000012998506655988256461927050910976078057501581497490406036376953125",
+              "mu_error": "6.68474440785890851717021049973047281085767074991672853645496843455475755035877227783203125E-17",
+              "H": "0.000120015074046274437639947318956501476350240409374237060546875",
+              "final": 1820
+            },
+            "native_mean_max_difference": "2.154524567808566002399837271491979278908352913464715302011553370558754027105459195049139E-17",
+            "independent_clock_mean_lower": "0.00001298100592703476100543818646012421203086223905501477941021215407023584448512578124832116153862493126",
+            "independent_clock_mean_upper": "0.00001302029836425863637376961143974123986351923073292137491246737649943648570836832280689364720641152933",
+            "native_mean_lower": "0.00001298100592703253612636427050119891646318137645721435546875",
+            "native_mean_upper": "0.000013020298364266418204393364888016293434702674858272075653076171875",
+            "positive_support_margin": "0.0001197276814518043706488762823458673137965311101377497281175533921625478677038610788100465906379592131",
+            "actual_full_young_rule_rate": "9.785032404374300676592276136380669328933745278730260599516991443879967581639109075849930431839729100E-12",
+            "quadrature_measure": "0.3883949461970782252815923494721001672467408858469126128391048230777355835548552062238589918331859770",
+            "continuous_measure": "0.3883949461970703283166820150533721398859910818584117165287916740101177667632119311207065638284030013",
+            "proposed_young_interval": [
+              "6.760540517464761531957883569165644831691136844462263422581131206841478930160823898487397403280114726E-12",
+              "1.526020320338063921812745154922399924116839107745818136825059413161572093880966726994867567094593748E-11"
+            ],
+            "proposed_midpoint": "1.101037186042270037504266755919482203642976396096022239541586266922859993448524558421803653711302610E-11",
+            "proposed_error": "4.249831342957938843084783990029177204738627116497958972834731462387121004324421685730639133832911377E-12",
+            "combined_source_error_amount_cm": "2.386458558322398754093165372573302239754407486406616002362139617298168812206488858763794542231756697E-18"
+          },
+          {
+            "end_day": "1.0000069143419743067369154232437722384929656982421875",
+            "dt": "2.386217594629869154232437722384929656982421875E-7",
+            "work_before_young": 1129,
+            "queried_means": 17,
+            "valid_means": 16,
+            "native_last_query": {
+              "index": 17,
+              "root": "0.000449590063464628338259221340678095657494850456714630126953125",
+              "lag": "2.0213122516612853968155194377132044536438115756027400493621826171875E-7",
+              "s": "0.84707792625878075565282188108540140092372894287109375",
+              "before": 1754,
+              "valid": false,
+              "status": 2,
+              "work": 19,
+              "after": 1773
+            },
+            "native_mean_max_difference": "5.99557469071742502010090992534881612523013165053975943638052278979280400211208869225E-21",
+            "independent_clock_mean_lower": "0.00001299739244799570126260065397298865690602036312404162480638383544237521058088600865696018977405923424",
+            "independent_clock_mean_upper": "0.00001301995872183757182006479467340191943875875408922284757424633220087666025066245920797017546901296955",
+            "native_mean_lower": "0.00001298091798294079260889417881674745558484573848545551300048828125",
+            "native_mean_upper": "0.000013019958721845354486621078315966570926320855505764484405517578125",
+            "positive_support_margin": "0.0001781740221308956638691779853256564939250023725277316865850898823348538537408475051284139831817462439",
+            "actual_full_young_rule_rate": "4.885241896142064493361624333123651359189595012838391571527641393126428082774967505523554551828387489E-12",
+            "quadrature_measure": "0.3883949461970782252815923494721001672467408858469126128391048230777355835548552062238589918331859770",
+            "continuous_measure": "0.3883949461970703283166820150533721398859910818584117165287916740101177667632119311207065638284030013",
+            "proposed_young_interval": [
+              "4.122937511076464048102245119987235716448052091795509644593180003631787399784301060472747979072118216E-12",
+              "6.253554193476337393986029684042039376131733033932358101473891145074183158218916144978040106033177996E-12"
+            ],
+            "proposed_midpoint": "5.188245852276400721044137402014637546289892562863933873033535574352985279001608602725394042552648105E-12",
+            "proposed_error": "1.065308341199936672941892282027401829841840471068424228440355570721197879217307542252646063480529890E-12",
+            "combined_source_error_amount_cm": "1.793544681243935014097356685956905135502268883784295808996589200668963003731002646602055246787809274E-18"
+          }
+        ],
+        "work": 12401,
+        "seconds": 0.5260524996556342,
+        "initial_owner_sha256": "41276215807ad31c06eb5acc7922aa75ae274a25e65c4628d4fb7be24dc6c382",
+        "capture_sha256": "cea3d96ed7267a549cb6e7a13098943bfbc0b3b5e3b8e3f0a996dbb189881808"
+      },
+      "O2": {
+        "cases": [
+          {
+            "end_day": "1.000007152557373046875",
+            "dt": "4.76837158203125E-7",
+            "work_before_young": 884,
+            "queried_means": 24,
+            "valid_means": 24,
+            "native_last_query": {
+              "index": 24,
+              "root": "0.000690529948027489141361423552467613262706436216831207275390625",
+              "lag": "4.7683160912284685815863672329883993228349936543963849544525146484375E-7",
+              "s": "0.99998836273519653428110132153960876166820526123046875",
+              "before": 1782,
+              "valid": true,
+              "status": 1,
+              "work": 30,
+              "after": 1812,
+              "mu": "0.000012998506655988256461927050910976078057501581497490406036376953125",
+              "mu_error": "6.68474440785890851717021049973047281085767074991672853645496843455475755035877227783203125E-17",
+              "H": "0.000120015074046274437639947318956501476350240409374237060546875",
+              "final": 1820
+            },
+            "native_mean_max_difference": "2.154524567808566002399837271491979278908352913464715302011553370558754027105459195049139E-17",
+            "independent_clock_mean_lower": "0.00001298100592703476100543818646012421203086223905501477941021215407023584448512578124832116153862493126",
+            "independent_clock_mean_upper": "0.00001302029836425863637376961143974123986351923073292137491246737649943648570836832280689364720641152933",
+            "native_mean_lower": "0.00001298100592703253612636427050119891646318137645721435546875",
+            "native_mean_upper": "0.000013020298364266418204393364888016293434702674858272075653076171875",
+            "positive_support_margin": "0.0001197276814518043706488762823458673137965311101377497281175533921625478677038610788100465906379592131",
+            "actual_full_young_rule_rate": "9.785032404374300676592276136380669328933745278730260599516991443879967581639109075849930431839729100E-12",
+            "quadrature_measure": "0.3883949461970782252815923494721001672467408858469126128391048230777355835548552062238589918331859770",
+            "continuous_measure": "0.3883949461970703283166820150533721398859910818584117165287916740101177667632119311207065638284030013",
+            "proposed_young_interval": [
+              "6.760540517464761531957883569165644831691136844462263422581131206841478930160823898487397403280114726E-12",
+              "1.526020320338063921812745154922399924116839107745818136825059413161572093880966726994867567094593748E-11"
+            ],
+            "proposed_midpoint": "1.101037186042270037504266755919482203642976396096022239541586266922859993448524558421803653711302610E-11",
+            "proposed_error": "4.249831342957938843084783990029177204738627116497958972834731462387121004324421685730639133832911377E-12",
+            "combined_source_error_amount_cm": "2.386458558322398754093165372573302239754407486406616002362139617298168812206488858763794542231756697E-18"
+          },
+          {
+            "end_day": "1.0000069143419743067369154232437722384929656982421875",
+            "dt": "2.386217594629869154232437722384929656982421875E-7",
+            "work_before_young": 1129,
+            "queried_means": 17,
+            "valid_means": 16,
+            "native_last_query": {
+              "index": 17,
+              "root": "0.000449590063464628338259221340678095657494850456714630126953125",
+              "lag": "2.0213122516612853968155194377132044536438115756027400493621826171875E-7",
+              "s": "0.84707792625878075565282188108540140092372894287109375",
+              "before": 1754,
+              "valid": false,
+              "status": 2,
+              "work": 19,
+              "after": 1773
+            },
+            "native_mean_max_difference": "5.99557469071742502010090992534881612523013165053975943638052278979280400211208869225E-21",
+            "independent_clock_mean_lower": "0.00001299739244799570126260065397298865690602036312404162480638383544237521058088600865696018977405923424",
+            "independent_clock_mean_upper": "0.00001301995872183757182006479467340191943875875408922284757424633220087666025066245920797017546901296955",
+            "native_mean_lower": "0.00001298091798294079260889417881674745558484573848545551300048828125",
+            "native_mean_upper": "0.000013019958721845354486621078315966570926320855505764484405517578125",
+            "positive_support_margin": "0.0001781740221308956638691779853256564939250023725277316865850898823348538537408475051284139831817462439",
+            "actual_full_young_rule_rate": "4.885241896142064493361624333123651359189595012838391571527641393126428082774967505523554551828387489E-12",
+            "quadrature_measure": "0.3883949461970782252815923494721001672467408858469126128391048230777355835548552062238589918331859770",
+            "continuous_measure": "0.3883949461970703283166820150533721398859910818584117165287916740101177667632119311207065638284030013",
+            "proposed_young_interval": [
+              "4.122937511076464048102245119987235716448052091795509644593180003631787399784301060472747979072118216E-12",
+              "6.253554193476337393986029684042039376131733033932358101473891145074183158218916144978040106033177996E-12"
+            ],
+            "proposed_midpoint": "5.188245852276400721044137402014637546289892562863933873033535574352985279001608602725394042552648105E-12",
+            "proposed_error": "1.065308341199936672941892282027401829841840471068424228440355570721197879217307542252646063480529890E-12",
+            "combined_source_error_amount_cm": "1.793544681243935014097356685956905135502268883784295808996589200668963003731002646602055246787809274E-18"
+          }
+        ],
+        "work": 12401,
+        "seconds": 0.5506865996867418,
+        "initial_owner_sha256": "41276215807ad31c06eb5acc7922aa75ae274a25e65c4628d4fb7be24dc6c382",
+        "capture_sha256": "cea3d96ed7267a549cb6e7a13098943bfbc0b3b5e3b8e3f0a996dbb189881808"
+      }
+    },
+    "diagnosis": "First measured source884workbeforeyoung completes24means; second1129beforeyoung completes16means and refuses17th with19paid mean operations, localwork1773andglobal20001. Both fullsupports already provenpositive.",
+    "contract": "Only policy2 and previously proven wholepositive young support: bound the entire physical/frozen-rule young integral by mean_lower/upper with uniform mean uncertainty. Use positive mapped-rule measure and continuous measure bounds. Retain midpoint and full outward uncertainty; retain original final2e-15amount gate, global paid work, context/source/bracket/phase gates. Unsupported/nonfinite/too-wide bounds fall through original integration with work already spent. No artificial cut or event.",
+    "strict_root": "Source uncertainty must propagate through existing residual_error. Every strict bracket sign, adjacent-time certificate and final native event remains required. If uncertainty prevents a strict sign or proof, fall through/refuse within remaining work; no root or acceptance inferred from this contract.",
+    "oracle": "Independent Decimal100 exact frozen8-rule sqrt divided differences and pending affine-source mean, full24mapped positive flux rule for BOTH actual source points including the7not reached natively; endpoint derivative/monotoneQ proof bounds all lags. Conditional fixed-rule/library/basic-roundoff proof; no IEEE/globalODE qualification.",
+    "implementation_pending": true,
+    "production_changed": false,
+    "original_periods_launched": 0,
+    "original_day66_root": "UNKNOWN",
+    "whole_scientific_route": "C",
+    "full_macro_goal_achieved": false
+  },
+  "private_young": {
+    "status": "PRIVATE_YOUNG_INTERVAL_PROGRESS_TRUE_REFUSAL_AND_COST_DECOMPOSITION_QUALIFIED",
+    "profiles": {
+      "O0": {
+        "native_owner_sha256": "41276215807ad31c06eb5acc7922aa75ae274a25e65c4628d4fb7be24dc6c382",
+        "seconds": 1.3918449999764562,
+        "private_sources_completed": 3,
+        "original_sources_completed": 1,
+        "boxes": [
+          [
+            "1.0000071525573730",
+            "4.7683715820312500E-007",
+            "T",
+            "1.1010371860422703E-011",
+            "4.2498313429586883E-012",
+            "910"
+          ],
+          [
+            "1.0000069143419743",
+            "2.3862175946298692E-007",
+            "T",
+            "5.1882458522764009E-012",
+            "1.0653083412002627E-012",
+            "1155"
+          ],
+          [
+            "1.0000066814934623",
+            "5.7732474356697594E-009",
+            "T",
+            "4.7759432357171016E-014",
+            "5.9332190109831940E-016",
+            "1233"
+          ]
+        ],
+        "physical_work": 20001,
+        "stage": "grown-past-darcy-bound",
+        "no_candidate": true,
+        "accepted_owner_unchanged": true,
+        "prefix_raw_exact_roots_work": 1466,
+        "compressed_cache_completion_work": 10243,
+        "birth_reference_plan_work": 283,
+        "birth_derivative_plan_work": 3306,
+        "source_local_remaining": [
+          3985,
+          2682,
+          1521,
+          281
+        ],
+        "last_adjacent_days": [
+          "1.0000066814934622794197593975695781409740447998046875",
+          "1.000006681493462057375154472538270056247711181640625"
+        ],
+        "public_module_bytes_exact": true
+      },
+      "O2": {
+        "native_owner_sha256": "41276215807ad31c06eb5acc7922aa75ae274a25e65c4628d4fb7be24dc6c382",
+        "seconds": 0.38176009990274906,
+        "private_sources_completed": 3,
+        "original_sources_completed": 1,
+        "boxes": [
+          [
+            "1.0000071525573730",
+            "4.7683715820312500E-007",
+            "T",
+            "1.1010371860422703E-011",
+            "4.2498313429586883E-012",
+            "910"
+          ],
+          [
+            "1.0000069143419743",
+            "2.3862175946298692E-007",
+            "T",
+            "5.1882458522764009E-012",
+            "1.0653083412002627E-012",
+            "1155"
+          ],
+          [
+            "1.0000066814934623",
+            "5.7732474356697594E-009",
+            "T",
+            "4.7759432357171016E-014",
+            "5.9332190109831940E-016",
+            "1233"
+          ]
+        ],
+        "physical_work": 20001,
+        "stage": "grown-past-darcy-bound",
+        "no_candidate": true,
+        "accepted_owner_unchanged": true,
+        "prefix_raw_exact_roots_work": 1466,
+        "compressed_cache_completion_work": 10243,
+        "birth_reference_plan_work": 283,
+        "birth_derivative_plan_work": 3306,
+        "source_local_remaining": [
+          3985,
+          2682,
+          1521,
+          281
+        ],
+        "last_adjacent_days": [
+          "1.0000066814934622794197593975695781409740447998046875",
+          "1.000006681493462057375154472538270056247711181640625"
+        ],
+        "public_module_bytes_exact": true
+      }
+    },
+    "scope": "No production arrival change. First2newyoung intervals independently qualified from actual native owner/full8/24rules; third is native contract execution only, not a complete host/root/continuation certificate. No15commit.",
+    "next_contract": "Investigate completing physical birth plans while retaining the already validated exact positive-root prefix instead of paying10243unused compression work up front. Existing roots-only cache already supplies point/mean/error/clock-bound methods and charged exact queries; constructor assigns the original exact-root error allowances. Require explicit numerical-policy selection, unchanged defaults, strong opaque owner/config/horizon binding, all work paid, fallback/refusal within remainder, strict signed adjacent root/source receipt/stock gates. Prove and privately qualify before integration; do not silently broaden bound-only source capability.",
+    "contract_notes": "Prefix constructor1466already validates raw history and exact positive roots. Existing context is deliberately bound-only until birth plans exist; retaining prefix representation must not waive absent birth plans. Cold/native codecs need no added accepted field. Default policy0/compressed pathway must remain unchanged.",
+    "oracle_budget_note": "The first oracle implementation repeated already evaluated means and correctly refused at20001independent operations. The qualified oracle reuses each independent mean exactly once per fixed node,12401total; no cap raise/reset/pooling and no rerun of native model routes.",
+    "full_macro_goal_achieved": false,
+    "original_periods_launched": 0,
+    "original_day66_root": "UNKNOWN",
+    "whole_scientific_route": "C"
+  },
+  "private_exact_prefix": {
+    "status": "PRIVATE_EXACT_POSITIVE_ROOT_PREFIX_STEP15_HOST_COMMIT_AND_INVENTORY_PROGRESS_PASS",
+    "profiles": {
+      "O0": {
+        "native_files": {
+          "result-owner.bin": "e48cdf77be02193c421d386b319444d4ba5a4d8f8732f29a7a0c82bd0e1c910b",
+          "step015-after.bin": "41276215807ad31c06eb5acc7922aa75ae274a25e65c4628d4fb7be24dc6c382",
+          "step015-before.bin": "41276215807ad31c06eb5acc7922aa75ae274a25e65c4628d4fb7be24dc6c382"
+        },
+        "inventory": [
+          {
+            "begin": "1.00000667572021484375",
+            "end": "1.000007152557373046875",
+            "event": true,
+            "inventory_cm": "1.38777876178562084362034136623747948227664439791589900963231229980011E-18",
+            "pressure_begin": [
+              "-0.000283005892848425311993099118268446545698679983615875244140625",
+              "1.0334068806219616210029244030010886490345001220703125"
+            ],
+            "pressure_end": [
+              "0.28096225610454028664975112405954860150814056396484375",
+              "1.283111686539189388867043817299418151378631591796875"
+            ],
+            "theta_begin": [
+              "0.40499999957225207847244519143714569509029388427734375",
+              "0.4050000000000000266453525910037569701671600341796875"
+            ],
+            "theta_end": [
+              "0.4050000000000000266453525910037569701671600341796875",
+              "0.4050000000000000266453525910037569701671600341796875"
+            ]
+          },
+          {
+            "begin": "1.00000667572021484375",
+            "end": "1.0000069141387939453125",
+            "event": true,
+            "inventory_cm": "1.38777876178562084362034136623747948227664439791589900963231229980011E-18",
+            "pressure_begin": [
+              "-0.000283005892848425311993099118268446545698679983615875244140625",
+              "1.0334068806219616210029244030010886490345001220703125"
+            ],
+            "pressure_end": [
+              "0.280957759046896404786508583129034377634525299072265625",
+              "1.28310715905381389490003130049444735050201416015625"
+            ],
+            "theta_begin": [
+              "0.40499999957225207847244519143714569509029388427734375",
+              "0.4050000000000000266453525910037569701671600341796875"
+            ],
+            "theta_end": [
+              "0.4050000000000000266453525910037569701671600341796875",
+              "0.4050000000000000266453525910037569701671600341796875"
+            ]
+          },
+          {
+            "begin": "1.0000069141387939453125",
+            "end": "1.000007152557373046875",
+            "event": false,
+            "inventory_cm": "0E-86",
+            "pressure_begin": [
+              "0.280957759046896404786508583129034377634525299072265625",
+              "1.28310715905381389490003130049444735050201416015625"
+            ],
+            "pressure_end": [
+              "0.280962256104540342160902355317375622689723968505859375",
+              "1.283111686539189388867043817299418151378631591796875"
+            ],
+            "theta_begin": [
+              "0.4050000000000000266453525910037569701671600341796875",
+              "0.4050000000000000266453525910037569701671600341796875"
+            ],
+            "theta_end": [
+              "0.4050000000000000266453525910037569701671600341796875",
+              "0.4050000000000000266453525910037569701671600341796875"
+            ]
+          }
+        ],
+        "closed_epoch": [
+          "1",
+          "1",
+          "0.00000000000000000E+00",
+          "1.00000668149346228E+00",
+          "2.50976080333543417E-05"
+        ],
+        "source_result_lines": [
+          " REFINE_ADMISSION    1.0000066757202148        1.0000071525573730                0 T T T   1.7976931348623157E+308   4.7683715820312500E-007   4.7683715820312500E-007",
+          " FMR_SOURCE          794           9 none                                                       1 legacy-reference-bound          ",
+          " FMR_TRIAL            0 T           0           1           0           3  -1.1102230246251565E-016"
+        ]
+      },
+      "O2": {
+        "native_files": {
+          "result-owner.bin": "e48cdf77be02193c421d386b319444d4ba5a4d8f8732f29a7a0c82bd0e1c910b",
+          "step015-after.bin": "41276215807ad31c06eb5acc7922aa75ae274a25e65c4628d4fb7be24dc6c382",
+          "step015-before.bin": "41276215807ad31c06eb5acc7922aa75ae274a25e65c4628d4fb7be24dc6c382"
+        },
+        "inventory": [
+          {
+            "begin": "1.00000667572021484375",
+            "end": "1.000007152557373046875",
+            "event": true,
+            "inventory_cm": "1.38777876178562084362034136623747948227664439791589900963231229980011E-18",
+            "pressure_begin": [
+              "-0.000283005892848425311993099118268446545698679983615875244140625",
+              "1.0334068806219616210029244030010886490345001220703125"
+            ],
+            "pressure_end": [
+              "0.28096225610454028664975112405954860150814056396484375",
+              "1.283111686539189388867043817299418151378631591796875"
+            ],
+            "theta_begin": [
+              "0.40499999957225207847244519143714569509029388427734375",
+              "0.4050000000000000266453525910037569701671600341796875"
+            ],
+            "theta_end": [
+              "0.4050000000000000266453525910037569701671600341796875",
+              "0.4050000000000000266453525910037569701671600341796875"
+            ]
+          },
+          {
+            "begin": "1.00000667572021484375",
+            "end": "1.0000069141387939453125",
+            "event": true,
+            "inventory_cm": "1.38777876178562084362034136623747948227664439791589900963231229980011E-18",
+            "pressure_begin": [
+              "-0.000283005892848425311993099118268446545698679983615875244140625",
+              "1.0334068806219616210029244030010886490345001220703125"
+            ],
+            "pressure_end": [
+              "0.280957759046896404786508583129034377634525299072265625",
+              "1.28310715905381389490003130049444735050201416015625"
+            ],
+            "theta_begin": [
+              "0.40499999957225207847244519143714569509029388427734375",
+              "0.4050000000000000266453525910037569701671600341796875"
+            ],
+            "theta_end": [
+              "0.4050000000000000266453525910037569701671600341796875",
+              "0.4050000000000000266453525910037569701671600341796875"
+            ]
+          },
+          {
+            "begin": "1.0000069141387939453125",
+            "end": "1.000007152557373046875",
+            "event": false,
+            "inventory_cm": "0E-86",
+            "pressure_begin": [
+              "0.280957759046896404786508583129034377634525299072265625",
+              "1.28310715905381389490003130049444735050201416015625"
+            ],
+            "pressure_end": [
+              "0.280962256104540342160902355317375622689723968505859375",
+              "1.283111686539189388867043817299418151378631591796875"
+            ],
+            "theta_begin": [
+              "0.4050000000000000266453525910037569701671600341796875",
+              "0.4050000000000000266453525910037569701671600341796875"
+            ],
+            "theta_end": [
+              "0.4050000000000000266453525910037569701671600341796875",
+              "0.4050000000000000266453525910037569701671600341796875"
+            ]
+          }
+        ],
+        "closed_epoch": [
+          "1",
+          "1",
+          "0.00000000000000000E+00",
+          "1.00000668149346228E+00",
+          "2.50976080333543417E-05"
+        ],
+        "source_result_lines": [
+          " REFINE_ADMISSION    1.0000066757202148        1.0000071525573730                0 T T T   1.7976931348623157E+308   4.7683715820312500E-007   4.7683715820312500E-007",
+          " FMR_SOURCE          794           9 none                                                       1 legacy-reference-bound          ",
+          " FMR_TRIAL            0 T           0           1           0           3  -1.1102230246251565E-016"
+        ]
+      }
+    },
+    "scope": "Private capability experiment only: skip polynomial compression when the opaque prefix is already ready, retain every positive root and its original exact-root error allowances, construct all original physical birth/reference/slope plans, and pay every actual point/mean/source operation. Young interval enabled only for policy2 wholepositive branch. Production arrival source unchanged.",
+    "negative": "First O0/O2compiler attempts correctly stopped on changed public module bytes after removing the last complete_material_age_cache reference; NOmodel/executable linked. Keeping the original nonready-cache completion branch retains the actual module dependency and byteexact public module files; second compilation/run admitted. Original failed source/object/module bytes retained.",
+    "limits": "This experiment changes complete-context representation without final explicit numerical-policy dispatch. It does NOT qualify default/reference preservation, actual peakwork, independent adjacent root/source-error/percell proof, active refusal/retry, own15native continuation, global time/grid convergence or field admission. Those gates remain required before integration.",
+    "next": "Qualify an explicit default-preserving policy2 exact-root physical-context completion contract, including all source errors, actual physical work, strict native adjacent root/receipts, adversarial absent-plan/binding/budget cases, true active refusal/retry and own15coldcontinuation. Rebuild the complete dependency closure if a new public optional parameter changes module bytes. No production arrival integration until qualified.",
+    "production_changed": false,
+    "original_periods_launched": 0,
+    "original_day66_root": "UNKNOWN",
+    "whole_scientific_route": "C",
+    "full_macro_goal_achieved": false
+  },
+  "full_macro_goal_achieved": false,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "original_periods_launched": 0
+}
