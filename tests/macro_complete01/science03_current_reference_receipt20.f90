@@ -393,6 +393,47 @@ program science03_current_reference_receipt20
   call build_current_reference_receipt(two_history,ref,two_groups,point_work,new_receipt,new_report,20000-point_work)
   point_work=point_work+new_report%work_used;new_prefix=point_work
   call require(new_report%valid,'two active source queries minted atomically')
+  trial_receipt=new_receipt
+  call advance_current_reference_receipt(trial_receipt,new_prefix-1,advance_report,20000-point_work)
+  point_work=point_work+advance_report%work_used
+  call require(.not.advance_report%valid.and..not.trial_receipt%ready(),'advance cannot roll paid prefix backward')
+  trial_receipt=new_receipt
+  call advance_current_reference_receipt(trial_receipt,new_prefix,advance_report,0)
+  point_work=point_work+advance_report%work_used
+  call require(.not.advance_report%valid.and.advance_report%status==2.and..not.trial_receipt%ready(), &
+    'zero remaining advance genuinely work refuses')
+  call consume_current_reference_receipt(empty_receipt,two_history,ref,1,two_groups(1)%frames,1d0,2d-15, &
+    new_prefix,received_clock,20000-point_work)
+  point_work=point_work+received_clock%work_used
+  call require(.not.received_clock%valid.and.received_clock%status==3,'empty receipt supplies no value')
+  trial_receipt=new_receipt
+  call consume_current_reference_receipt(trial_receipt,two_history,ref,1,two_groups(1)%frames,1d0,2d-15, &
+    new_prefix,received_clock,0)
+  point_work=point_work+received_clock%work_used
+  call require(.not.received_clock%valid.and.received_clock%status==2.and..not.trial_receipt%ready(), &
+    'zero remaining consumer genuinely work refuses')
+  bad_history=two_history;bad_history%common_reference=0;unchanged_history=bad_history
+  bad_config=ref;bad_config%theta_s(2)=.1d0
+  call build_current_reference_receipt(bad_history,bad_config,two_groups,point_work,trial_receipt,new_report, &
+    20000-point_work)
+  point_work=point_work+new_report%work_used
+  call require(.not.new_report%valid.and.new_report%source_work>0.and..not.trial_receipt%ready(), &
+    'later source failure after earlier actual source query refuses complete batch')
+  call require(bad_history%same_values(unchanged_history),'second source failure leaves earlier common reference exact')
+  call build_current_reference_receipt(bad_history,ref,two_groups,point_work,trial_receipt,new_report,0)
+  point_work=point_work+new_report%work_used
+  call require(.not.new_report%valid.and.new_report%status==2.and..not.trial_receipt%ready(), &
+    'zero remaining constructor genuinely work refuses')
+  call require(bad_history%same_values(unchanged_history),'zero budget constructor owner exact')
+  trial_receipt=new_receipt;bad_config=ref
+  deallocate(bad_config%nominal_wall_fraction);allocate(bad_config%nominal_wall_fraction(2,2))
+  bad_config%nominal_wall_fraction=1
+  call consume_current_reference_receipt(trial_receipt,two_history,bad_config,1,two_groups(1)%frames,1d0,2d-15, &
+    new_prefix,received_clock,20000-point_work)
+  point_work=point_work+received_clock%work_used
+  call require(.not.received_clock%valid.and..not.trial_receipt%ready(),'wrong config rank2 shape refuses safely')
+  write(*,*)'CURRENT_RECEIPT_EXTRA_GUARDS_PASS'
+
   do new_node=1,2
     call evaluate_history_reference(two_history,ref,new_node,1d0,2d-15,source_clock, &
       20000-point_work,two_groups(new_node)%frames)

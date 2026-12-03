@@ -42,6 +42,9 @@ contains
     type(macropore_material_history_t)::trial
     integer::node,n,remaining,cost
     receipt=current_reference_receipt_t();report=current_reference_receipt_report_t()
+    if(work_limit==0)then
+      report%work_used=1;report%status=2;return
+    endif
     if(work_limit<1.or.work_limit>20000.or.paid_prefix<0.or.paid_prefix>20000-work_limit)return
     if(.not.pay(report,work_limit,1))return
     if(.not.history%ready().or.history%num_domains/=1)return
@@ -87,6 +90,9 @@ contains
     integer::cost
     result=macropore_history_reference_result_t();result%status=3
     report=current_reference_receipt_report_t()
+    if(work_limit==0)then
+      result%work_used=1;result%status=2;receipt%valid=.false.;return
+    endif
     if(work_limit<1.or.work_limit>20000.or.paid_prefix<0.or.paid_prefix>20000-work_limit)then
       receipt%valid=.false.;return
     endif
@@ -134,7 +140,12 @@ contains
     integer,intent(in)::ending_paid_prefix,work_limit
     type(current_reference_receipt_report_t),intent(out)::report
     report=current_reference_receipt_report_t()
-    if(work_limit<1.or.work_limit>20000)return
+    if(work_limit==0)then
+      report%work_used=1;report%status=2;receipt%valid=.false.;return
+    endif
+    if(work_limit<1.or.work_limit>20000)then
+      receipt%valid=.false.;return
+    endif
     if(.not.pay(report,work_limit,1))then
       receipt%valid=.false.;return
     endif
