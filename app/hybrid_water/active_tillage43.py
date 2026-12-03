@@ -18,6 +18,8 @@ def reference_for(project):
     return saturated if project.tillage_reference==SATURATED_POLICY else physical
 
 def magic_for(project):
+    from tillage_weather53 import enabled as hourly_enabled,MAGIC as HOURLY_MAGIC
+    if hourly_enabled(project):return HOURLY_MAGIC
     return b'S5TLP048' if project.tillage_reference==SATURATED_POLICY else MAGIC
 
 def table(text,first):
@@ -45,7 +47,7 @@ def describe(directory,selectors=None,original_output=True):
     if s.get('SWTILL')!=1:raise ValueError('Unknown original tillage selector')
     if original_output is False:raise ValueError('Active tillage requires explicit original-output state')
     domain={'SWMACRO':{0},'SWSOLU':{0},'SWHYST':{0},'SWSNOW':{0},'SWFROST':{0},
-            'SWSOPHY':{0},'SWHEA':{0,1},'SWCALT':{1,2},'SWMETDETAIL':{0},'SWKIMPL':{0},
+            'SWSOPHY':{0},'SWHEA':{0,1},'SWCALT':{1,2},'SWMETDETAIL':{0,1},'SWKIMPL':{0},
             'SWCFBS':{0},'SWDRA':{0,1},'SWBBCFILE':{0,1},'SWDISCRVERT':{0},
             'SWRAIN':{0,1,2,3},'SWDIVIDE':{0,1}}
     for key,allowed in domain.items():
@@ -64,6 +66,9 @@ def describe(directory,selectors=None,original_output=True):
     if boundary.get('SWBOTB')==9:
         raise ValueError('SWTILL=1 with SWBOTB=9 is excluded by explicit user scope')
     elif boundary.get('SWBOTB') not in range(1,9):raise ValueError('Active tillage requires an admitted original bottom boundary1..8')
+    if s['SWMETDETAIL']==1:
+        from tillage_weather53 import selection as hourly_selection
+        assert hourly_selection(directory,s) is not None
     model=int(one(text,'i_n_model',r'[+-]?\d+')) if re.search(r'(?mi)^\s*i_n_model\s*=',text) else 2
     redist=int(one(text,'iRedist',r'[+-]?\d+')) if re.search(r'(?mi)^\s*iRedist\s*=',text) else 2
     if model not in (1,2,3) or redist not in (1,2):raise ValueError('Unqualified tillage model/redistribution')

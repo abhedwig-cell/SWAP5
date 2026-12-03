@@ -276,6 +276,10 @@ def inspect(directory, *, original_output=None):
     crop_signatures = [switches(p.read_text(encoding='cp1252')) for root in roots for p in root.glob('*.crp')]
     root_controls={'SWINTER':{0,1,2,3},'SWOXYGEN':{0,1,2},'SWDROUGHT':{1,2,3},
                    'SWSALINITY':{0,1},'SWCOMPENSATE':{0,1,2},'SWWRTNONOX':{0,1},'SWCF':{1,2}}
+    if tillage is not None and selected['SWMETDETAIL']==1:
+        # The typed hourly-tillage owner carries the original saved dry-root
+        # factor. Other compositions retain their existing crop structure.
+        root_controls['SWDMI2RD']={1,2}
     structure=lambda sig:{k:v for k,v in sig.items() if k not in root_controls}
     crop_structures=list(map(structure,crop_signatures))
     drain_signatures = [switches(p.read_text(encoding='cp1252')) for root in roots for p in root.glob('*.dra')]
@@ -294,6 +298,12 @@ def inspect(directory, *, original_output=None):
                 raise ValueError('Unsupported original irrigation schedule')
             if structure(sig) not in crop_structures or any(sig.get(k) not in values for k,values in root_controls.items()):
                 raise ValueError('Crop process/state combination is not implemented: '+path.name)
+            if tillage is not None and selected['SWMETDETAIL']==1 and sig.get('SWDMI2RD')==2:
+                from math import isfinite
+                pattern=r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eEdD][+-]?\d+)?'
+                values={key:float(one(body,key,pattern).replace('D','e').replace('d','e')) for key in ['RRI','RRIMIN','EXTENTCRIT']}
+                if (not all(map(isfinite,values.values())) or not 0<=values['RRIMIN']<=values['RRI']<=100 or not 1e-5<=values['EXTENTCRIT']<=1):
+                    raise ValueError('Original hourly tillage drought-root parameter bounds: '+path.name)
             if selected['SWFROST'] and sig['SWDROUGHT']!=1:
                 raise ValueError('Original microscopic root extraction does not implement frost: '+path.name)
             if sig['SWDROUGHT']>1 and sig['SWCOMPENSATE']>0:
