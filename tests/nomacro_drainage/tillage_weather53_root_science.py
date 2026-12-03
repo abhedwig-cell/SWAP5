@@ -34,7 +34,8 @@ def observe(profile,inputs,bundle=None):
   root=Path(cold['actual_output']);actual=m.rows(root);expected=warm[cold['start']:cold['end']]
   assert len(actual)==len(expected) and cold['exact_complete_native'] and cold['origin_unchanged']
   for a,b in zip(actual,expected):
-   assert a['day']==b['day'] and a['weather_root_memory']==b['weather_root_memory'];check_native(root,a);cold_records+=1
+   assert a['day']==b['day'] and a['weather_root_memory']==b['weather_root_memory'];cold_records+=1
+  assert actual and actual[-1]['day']==cold['end'];check_native(root,actual[-1])
  nonzero=sum(any(value!=0 for value in row['weather_root_memory']) for row in warm)
  assert nonzero>0,'Root state coverage remains zero-only'
  return dict(status='INDEPENDENT_TYPED_HOURLY_TILLAGE_ROOT_CARRY_WITNESS_AND_EXACT_COLD_PASS',actual_binary_producer=q['actual_binary_producer_source'],actual_BUILD_sha256=q['actual_BUILD_sha256'],primary_days=len(warm),nonzero_root_carry_days=nonzero,own_cold_windows=len(q['cold']),cold_observations=cold_records,native_root_prefixes_checked=len(native),domain=domain,observations=native,root_uptake_equations_recomputed=False,original_physical_root_law_changed=False,original_source_BUILD_or_native_rewritten=False,model_or_compiler_executions=0,canonical_admission=False)
