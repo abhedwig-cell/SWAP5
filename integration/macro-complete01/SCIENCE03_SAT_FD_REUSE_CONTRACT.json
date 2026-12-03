@@ -1,0 +1,28 @@
+{
+  "status": "BOUNDED_CONTRACT_ONLY_NO_OPTIMIZATION_IMPLEMENTED",
+  "basis": "SCIENCE03_REFINE64_COST_QUALIFICATION.json",
+  "physical_law": "Existing pointwise max absorption/Darcy, signed saturated Youngs exchange and coupled inventory candidate; no altered cap, source tolerance or final same-state gate.",
+  "candidate": "Restrict reuse to a finite-difference column perturbing only a pre-existing saturated bottom cell in the same configured two-cell mixed Youngs provider. Preserve the existing finite-difference tangent by recomputing the original signed SAT source at the exact perturbed head, using exactly the same reconstructed candidate storage view; do not substitute a different analytic derivative.",
+  "eligibility": [
+    "Same provider/request/config/history/endtime and immutable geometry, one domain/two cells, upper active/lower inactive saturated, Youngs swsep!=1; last valid candidate at the exact unperturbed head/theta tuple.",
+    "No pressure-dependent external source/root provider; exclude resistive bottom_mode3 and dynamic boundaries. Preserve the exact actual boundary tuple.",
+    "Fresh charged constitutive evaluations at base and perturbed heads must prove both complete theta and conductivity arrays exactly equal; all active heads exactly equal; lower pressure remains nonnegative and theta_s.",
+    "Fresh charged actual storage-increment evaluations must prove the complete matrix increment arrays exactly equal; only then does the pooled inventory map produce identical actual water stocks and chronological candidate.",
+    "Reconstruct candidate standard storage view with the incumbent original routine and actual stocks/geometry; identical wet lengths/macro heads are required, not inferred from rounded aggregate sums. Charge every validation/reconstruction/source operation to the existing proposal.",
+    "Re-evaluate the lower signed saturated source at the literal perturbed head and original immutable coefficients. Reuse active upper flux/error only after the above exact dependency proof; retain the original flux subtraction/delta arithmetic and existing low-rank representation.",
+    "Any unsupported/inconsistent case falls back to the original full fresh candidate route using only the actual remaining proposal budget. No consumed work is refunded/reset; a failed guard does not publish scratch candidates."
+  ],
+  "lifecycle": [
+    "No cache/receipt survives the current provider/proposal; no native scientific state/schema changes.",
+    "Never reuse the mandatory fresh final same-state source or final compartment/inventory guards; repeated converged-point calls remain charged and fresh.",
+    "No optimization of original arrival preflight or global source bounds in this contract."
+  ],
+  "qualification_before_production": [
+    "Original exact step011owner/step12: compare original and specialized lower-FD source, candidate/reference/storage view/tangent entries and all budgets, O0/O2.",
+    "Negative controls: active upper head/any theta/any conductivity/storage increment, pressure-dependent source/root or boundary, invalid phase, changed geometry/history/request/config and insufficient remaining budget.",
+    "Check genuine refusal/rollback/direct smaller retry and native continuation; default16original bytepreservation, same32prefix and64trajectory only after the component guards pass.",
+    "If fewer work units allow a previously refused trial to proceed, independently qualify its own full/half temporal/mass/native state; do not claim equivalence to a nonexistent original accepted step."
+  ],
+  "expected_scope": "Avoid four measured redundant active-history evaluations in lower SAT Jacobian columns; no promised complete64step success or general spatial/dynamic/GWL behavior.",
+  "full_macro_goal_achieved": false
+}
