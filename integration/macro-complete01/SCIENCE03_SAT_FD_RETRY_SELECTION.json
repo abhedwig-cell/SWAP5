@@ -1,0 +1,21 @@
+{
+  "status": "SELECTED_AFTER_EXACT_FD_AUDIT_AND_TEN_NEGATIVE_GUARDS",
+  "baseline": "71f2214b447d909ae9c12ef383d3ca737623fb37",
+  "input": "same original refused64step12 step011owner",
+  "candidate_full_measured_work": 17022,
+  "rejection_cap": 17019,
+  "selection": [
+    "True reduced-cap original full proposal with active4SAT FD columns, exact rollback then same-workspace half retry",
+    "Separate new-process direct half from identical original owner",
+    "New-process half from actual own refusal-owner native file"
+  ],
+  "limits": {
+    "work_limit_never_exceeds": 20000,
+    "route_seconds": 20,
+    "root_each": 64,
+    "subdivision_boxes": 256
+  },
+  "production_source_change": false,
+  "original_periods_launched": 0,
+  "full_macro_goal_achieved": false
+}

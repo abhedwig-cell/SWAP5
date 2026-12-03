@@ -1,0 +1,1056 @@
+{
+  "status": "PRIVATE_SAT_FD_EXACT_AUDIT_TEN_NEGATIVE_GUARDS_HOST_STEP_AND_ROLLBACK_PASS_SMALLER_RETRY_REFUSES",
+  "profiles": {
+    "O0": {
+      "candidate_sha256": "79293c27679860136d238ca423f0a9a21bd52b983ee0d7d6709722204d63f539",
+      "negative_controls": {
+        "negative-upper": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-upper",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-upper",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-upper",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-upper",
+            "F",
+            "10"
+          ]
+        ],
+        "negative-theta": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-theta",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-theta",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-theta",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-theta",
+            "F",
+            "10"
+          ]
+        ],
+        "negative-k": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-k",
+            "F",
+            "16"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-k",
+            "F",
+            "16"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-k",
+            "F",
+            "16"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-k",
+            "F",
+            "16"
+          ]
+        ],
+        "negative-boundary": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-boundary",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-boundary",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-boundary",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-boundary",
+            "F",
+            "10"
+          ]
+        ],
+        "negative-root": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-root",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-root",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-root",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-root",
+            "F",
+            "10"
+          ]
+        ],
+        "negative-source": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-source",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-source",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-source",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-source",
+            "F",
+            "10"
+          ]
+        ],
+        "negative-phase": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-phase",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-phase",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-phase",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-phase",
+            "F",
+            "10"
+          ]
+        ],
+        "negative-geometry": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-geometry",
+            "F",
+            "86"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-geometry",
+            "F",
+            "86"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-geometry",
+            "F",
+            "86"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-geometry",
+            "F",
+            "86"
+          ]
+        ],
+        "negative-config": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-config",
+            "F",
+            "86"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-config",
+            "F",
+            "86"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-config",
+            "F",
+            "86"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-config",
+            "F",
+            "86"
+          ]
+        ],
+        "negative-history": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-history",
+            "F",
+            "86"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-history",
+            "F",
+            "86"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-history",
+            "F",
+            "86"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-history",
+            "F",
+            "86"
+          ]
+        ]
+      },
+      "independent_cells": [
+        {
+          "mode": "candidate",
+          "begin": "1.000005245208740234375",
+          "end": "1.0000057220458984375",
+          "row_cm": [
+            "5.022535911741086517846680077125337671988818257626433824100145268077909988316265277319416782E-17",
+            "4.135555562794284172318293195768767043856879177757882546136768354061094554730004801968E-23"
+          ],
+          "source_error_cm": "1.316297166327392322707833989895741594693506166971418041205859825182322708769788732752203941345214844E-22",
+          "physical_work": 17022
+        },
+        {
+          "mode": "candidate",
+          "begin": "1.000005245208740234375",
+          "end": "1.0000054836273193359375",
+          "row_cm": [
+            "6.71061893960256086871563701875327604790961130245942002788401430329366464076767950786006622E-18",
+            "-3.8728979537915992002498214710556571610417445499800888249297298610842807398135789753724E-23"
+          ],
+          "source_error_cm": "1.458169496413392942330391499351648785537718308471910564301835498690618209138847305439412593841552734E-22",
+          "physical_work": 13694
+        },
+        {
+          "mode": "candidate",
+          "begin": "1.0000054836273193359375",
+          "end": "1.0000057220458984375",
+          "row_cm": [
+            "1.731021893918366794548967742300280522132936230621479958962393449030999631466087862463609781E-17",
+            "-2.0267172534737886673538009377681475124347995281277759685518622366495744557823854847811E-23"
+          ],
+          "source_error_cm": "1.412600535436575145382350588986288855024211998762085592213158264512928852241202548611909151077270508E-22",
+          "physical_work": 14201
+        },
+        {
+          "mode": "original-direct",
+          "begin": "1.000005245208740234375",
+          "end": "1.0000054836273193359375",
+          "row_cm": [
+            "6.71061893960256086871563701875327604790961130245942002788401430329366464076767950786006622E-18",
+            "-3.8728979537915992002498214710556571610417445499800888249297298610842807398135789753724E-23"
+          ],
+          "source_error_cm": "1.458169496413392942330391499351648785537718308471910564301835498690618209138847305439412593841552734E-22",
+          "physical_work": 15983
+        }
+      ],
+      "inventory": [
+        {
+          "begin": "1.000005245208740234375",
+          "end": "1.0000057220458984375",
+          "event": false,
+          "inventory_cm": "-2.6537207488529642456899464440859814493570339782024273818938207531365E-19",
+          "pressure_begin": [
+            "-0.0760810048114571590982535553848720155656337738037109375",
+            "0.96610662905338917649800123399472795426845550537109375"
+          ],
+          "pressure_end": [
+            "-0.049669703086160067739829315769384265877306461334228515625",
+            "0.98955689913535593849047700132359750568866729736328125"
+          ],
+          "theta_begin": [
+            "0.404999884211793725885542016840190626680850982666015625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.40499992458920941462707787650288082659244537353515625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.000005245208740234375",
+          "end": "1.0000054836273193359375",
+          "event": false,
+          "inventory_cm": "-2.54723831095211283916692462507102899256389852942431891346733639687084E-18",
+          "pressure_begin": [
+            "-0.0760810048114571590982535553848720155656337738037109375",
+            "0.96610662905338917649800123399472795426845550537109375"
+          ],
+          "pressure_end": [
+            "-0.062465910016917529368196682071356917731463909149169921875",
+            "0.97819528769505847964893519019824452698230743408203125"
+          ],
+          "theta_begin": [
+            "0.404999884211793725885542016840190626680850982666015625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.40499990505074823232689595897682011127471923828125",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.0000054836273193359375",
+          "end": "1.0000057220458984375",
+          "event": false,
+          "inventory_cm": "-6.5687002425866020282998056578239026914076589277575452546764231911855E-19",
+          "pressure_begin": [
+            "-0.062465910016917529368196682071356917731463909149169921875",
+            "0.97819528769505847964893519019824452698230743408203125"
+          ],
+          "pressure_end": [
+            "-0.049257081937658764303478164947591722011566162109375",
+            "0.9899232436739897611488459006068296730518341064453125"
+          ],
+          "theta_begin": [
+            "0.40499990505074823232689595897682011127471923828125",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.4049999252184803832932402656297199428081512451171875",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        }
+      ],
+      "work": [
+        17022,
+        13694,
+        14201,
+        15983
+      ],
+      "native": {
+        "point/audit/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/audit/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/audit/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/audit/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/candidate/result-owner.bin": "79293c27679860136d238ca423f0a9a21bd52b983ee0d7d6709722204d63f539",
+        "point/candidate/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/candidate/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-boundary/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-boundary/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-boundary/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-boundary/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-config/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-config/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-config/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-config/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-geometry/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-geometry/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-geometry/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-geometry/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-history/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-history/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-history/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-history/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-k/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-k/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-k/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-k/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-phase/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-phase/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-phase/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-phase/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-root/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-root/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-root/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-root/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-source/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-source/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-source/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-source/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-theta/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-theta/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-theta/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-theta/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-upper/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-upper/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-upper/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-upper/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/cold/refusal013-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/cold/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/cold/step013-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/cold/step013-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/direct/refusal013-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/direct/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/direct/step013-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/direct/step013-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/reject-retry/refusal012-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/reject-retry/refusal013-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/reject-retry/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/reject-retry/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/reject-retry/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/reject-retry/step013-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/reject-retry/step013-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "diagnostic/candidate/result-owner.bin": "79293c27679860136d238ca423f0a9a21bd52b983ee0d7d6709722204d63f539",
+        "diagnostic/candidate/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "diagnostic/candidate/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "diagnostic/original-direct/refusal013-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "diagnostic/original-direct/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "diagnostic/original-direct/step013-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "diagnostic/original-direct/step013-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb"
+      },
+      "exact_original_FD_audits": [
+        [
+          "SAT_FD_ORIGINAL_AUDIT",
+          "T",
+          "T",
+          "T",
+          "T"
+        ],
+        [
+          "SAT_FD_ORIGINAL_AUDIT",
+          "T",
+          "T",
+          "T",
+          "T"
+        ],
+        [
+          "SAT_FD_ORIGINAL_AUDIT",
+          "T",
+          "T",
+          "T",
+          "T"
+        ],
+        [
+          "SAT_FD_ORIGINAL_AUDIT",
+          "T",
+          "T",
+          "T",
+          "T"
+        ]
+      ],
+      "private_provider_counts": [
+        [
+          "SAT_FD_PROPOSAL",
+          "4.7683715820312500E-007",
+          "15293",
+          "7",
+          "11",
+          "4",
+          "F"
+        ],
+        [
+          "SAT_FD_PROPOSAL",
+          "2.3841857910156250E-007",
+          "11965",
+          "6",
+          "9",
+          "3",
+          "F"
+        ],
+        [
+          "SAT_FD_PROPOSAL",
+          "2.3841857910156250E-007",
+          "12396",
+          "6",
+          "9",
+          "3",
+          "F"
+        ]
+      ],
+      "rollback_owner_sha256": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+      "smaller_retry_refusal": [
+        "6082",
+        "0",
+        "growing-young-derivative-bound"
+      ]
+    },
+    "O2": {
+      "candidate_sha256": "79293c27679860136d238ca423f0a9a21bd52b983ee0d7d6709722204d63f539",
+      "negative_controls": {
+        "negative-upper": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-upper",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-upper",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-upper",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-upper",
+            "F",
+            "10"
+          ]
+        ],
+        "negative-theta": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-theta",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-theta",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-theta",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-theta",
+            "F",
+            "10"
+          ]
+        ],
+        "negative-k": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-k",
+            "F",
+            "16"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-k",
+            "F",
+            "16"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-k",
+            "F",
+            "16"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-k",
+            "F",
+            "16"
+          ]
+        ],
+        "negative-boundary": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-boundary",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-boundary",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-boundary",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-boundary",
+            "F",
+            "10"
+          ]
+        ],
+        "negative-root": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-root",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-root",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-root",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-root",
+            "F",
+            "10"
+          ]
+        ],
+        "negative-source": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-source",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-source",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-source",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-source",
+            "F",
+            "10"
+          ]
+        ],
+        "negative-phase": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-phase",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-phase",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-phase",
+            "F",
+            "10"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-phase",
+            "F",
+            "10"
+          ]
+        ],
+        "negative-geometry": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-geometry",
+            "F",
+            "86"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-geometry",
+            "F",
+            "86"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-geometry",
+            "F",
+            "86"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-geometry",
+            "F",
+            "86"
+          ]
+        ],
+        "negative-config": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-config",
+            "F",
+            "86"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-config",
+            "F",
+            "86"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-config",
+            "F",
+            "86"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-config",
+            "F",
+            "86"
+          ]
+        ],
+        "negative-history": [
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-history",
+            "F",
+            "86"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-history",
+            "F",
+            "86"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-history",
+            "F",
+            "86"
+          ],
+          [
+            "SAT_FD_NEGATIVE_GUARD",
+            "negative-history",
+            "F",
+            "86"
+          ]
+        ]
+      },
+      "independent_cells": [
+        {
+          "mode": "candidate",
+          "begin": "1.000005245208740234375",
+          "end": "1.0000057220458984375",
+          "row_cm": [
+            "5.022535911741086517846680077125337671988818257626433824100145268077909988316265277319416782E-17",
+            "4.135555562794284172318293195768767043856879177757882546136768354061094554730004801968E-23"
+          ],
+          "source_error_cm": "1.316297166327392322707833989895741594693506166971418041205859825182322708769788732752203941345214844E-22",
+          "physical_work": 17022
+        },
+        {
+          "mode": "candidate",
+          "begin": "1.000005245208740234375",
+          "end": "1.0000054836273193359375",
+          "row_cm": [
+            "6.71061893960256086871563701875327604790961130245942002788401430329366464076767950786006622E-18",
+            "-3.8728979537915992002498214710556571610417445499800888249297298610842807398135789753724E-23"
+          ],
+          "source_error_cm": "1.458169496413392942330391499351648785537718308471910564301835498690618209138847305439412593841552734E-22",
+          "physical_work": 13694
+        },
+        {
+          "mode": "candidate",
+          "begin": "1.0000054836273193359375",
+          "end": "1.0000057220458984375",
+          "row_cm": [
+            "1.731021893918366794548967742300280522132936230621479958962393449030999631466087862463609781E-17",
+            "-2.0267172534737886673538009377681475124347995281277759685518622366495744557823854847811E-23"
+          ],
+          "source_error_cm": "1.412600535436575145382350588986288855024211998762085592213158264512928852241202548611909151077270508E-22",
+          "physical_work": 14201
+        },
+        {
+          "mode": "original-direct",
+          "begin": "1.000005245208740234375",
+          "end": "1.0000054836273193359375",
+          "row_cm": [
+            "6.71061893960256086871563701875327604790961130245942002788401430329366464076767950786006622E-18",
+            "-3.8728979537915992002498214710556571610417445499800888249297298610842807398135789753724E-23"
+          ],
+          "source_error_cm": "1.458169496413392942330391499351648785537718308471910564301835498690618209138847305439412593841552734E-22",
+          "physical_work": 15983
+        }
+      ],
+      "inventory": [
+        {
+          "begin": "1.000005245208740234375",
+          "end": "1.0000057220458984375",
+          "event": false,
+          "inventory_cm": "-2.6537207488529642456899464440859814493570339782024273818938207531365E-19",
+          "pressure_begin": [
+            "-0.0760810048114571590982535553848720155656337738037109375",
+            "0.96610662905338917649800123399472795426845550537109375"
+          ],
+          "pressure_end": [
+            "-0.049669703086160067739829315769384265877306461334228515625",
+            "0.98955689913535593849047700132359750568866729736328125"
+          ],
+          "theta_begin": [
+            "0.404999884211793725885542016840190626680850982666015625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.40499992458920941462707787650288082659244537353515625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.000005245208740234375",
+          "end": "1.0000054836273193359375",
+          "event": false,
+          "inventory_cm": "-2.54723831095211283916692462507102899256389852942431891346733639687084E-18",
+          "pressure_begin": [
+            "-0.0760810048114571590982535553848720155656337738037109375",
+            "0.96610662905338917649800123399472795426845550537109375"
+          ],
+          "pressure_end": [
+            "-0.062465910016917529368196682071356917731463909149169921875",
+            "0.97819528769505847964893519019824452698230743408203125"
+          ],
+          "theta_begin": [
+            "0.404999884211793725885542016840190626680850982666015625",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.40499990505074823232689595897682011127471923828125",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        },
+        {
+          "begin": "1.0000054836273193359375",
+          "end": "1.0000057220458984375",
+          "event": false,
+          "inventory_cm": "-6.5687002425866020282998056578239026914076589277575452546764231911855E-19",
+          "pressure_begin": [
+            "-0.062465910016917529368196682071356917731463909149169921875",
+            "0.97819528769505847964893519019824452698230743408203125"
+          ],
+          "pressure_end": [
+            "-0.049257081937658764303478164947591722011566162109375",
+            "0.9899232436739897611488459006068296730518341064453125"
+          ],
+          "theta_begin": [
+            "0.40499990505074823232689595897682011127471923828125",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ],
+          "theta_end": [
+            "0.4049999252184803832932402656297199428081512451171875",
+            "0.4050000000000000266453525910037569701671600341796875"
+          ]
+        }
+      ],
+      "work": [
+        17022,
+        13694,
+        14201,
+        15983
+      ],
+      "native": {
+        "point/audit/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/audit/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/audit/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/audit/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/candidate/result-owner.bin": "79293c27679860136d238ca423f0a9a21bd52b983ee0d7d6709722204d63f539",
+        "point/candidate/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/candidate/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-boundary/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-boundary/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-boundary/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-boundary/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-config/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-config/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-config/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-config/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-geometry/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-geometry/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-geometry/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-geometry/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-history/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-history/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-history/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-history/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-k/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-k/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-k/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-k/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-phase/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-phase/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-phase/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-phase/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-root/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-root/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-root/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-root/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-source/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-source/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-source/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-source/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-theta/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-theta/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-theta/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-theta/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-upper/refusal-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-upper/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-upper/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "point/negative-upper/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/cold/refusal013-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/cold/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/cold/step013-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/cold/step013-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/direct/refusal013-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/direct/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/direct/step013-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/direct/step013-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/reject-retry/refusal012-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/reject-retry/refusal013-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/reject-retry/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/reject-retry/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/reject-retry/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/reject-retry/step013-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "retry/reject-retry/step013-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "diagnostic/candidate/result-owner.bin": "79293c27679860136d238ca423f0a9a21bd52b983ee0d7d6709722204d63f539",
+        "diagnostic/candidate/step012-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "diagnostic/candidate/step012-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "diagnostic/original-direct/refusal013-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "diagnostic/original-direct/result-owner.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "diagnostic/original-direct/step013-after.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+        "diagnostic/original-direct/step013-before.bin": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb"
+      },
+      "exact_original_FD_audits": [
+        [
+          "SAT_FD_ORIGINAL_AUDIT",
+          "T",
+          "T",
+          "T",
+          "T"
+        ],
+        [
+          "SAT_FD_ORIGINAL_AUDIT",
+          "T",
+          "T",
+          "T",
+          "T"
+        ],
+        [
+          "SAT_FD_ORIGINAL_AUDIT",
+          "T",
+          "T",
+          "T",
+          "T"
+        ],
+        [
+          "SAT_FD_ORIGINAL_AUDIT",
+          "T",
+          "T",
+          "T",
+          "T"
+        ]
+      ],
+      "private_provider_counts": [
+        [
+          "SAT_FD_PROPOSAL",
+          "4.7683715820312500E-007",
+          "15293",
+          "7",
+          "11",
+          "4",
+          "F"
+        ],
+        [
+          "SAT_FD_PROPOSAL",
+          "2.3841857910156250E-007",
+          "11965",
+          "6",
+          "9",
+          "3",
+          "F"
+        ],
+        [
+          "SAT_FD_PROPOSAL",
+          "2.3841857910156250E-007",
+          "12396",
+          "6",
+          "9",
+          "3",
+          "F"
+        ]
+      ],
+      "rollback_owner_sha256": "83bb173644338d67c49c52e4ec32ef6915dac136c1734dc51e2ab910d55d3bdb",
+      "smaller_retry_refusal": [
+        "6082",
+        "0",
+        "growing-young-derivative-bound"
+      ]
+    }
+  },
+  "scope": "Private-body candidate only, original exact controlled64trajectory step011native owner and same physical source law. Four lower SAT FD columns audited against complete original reconstruction with all extra work charged; every flux/error and entire candidate exact. Numerical tangent subtraction/division remains unchanged. Ten mutated dependency guards refuse reuse with actual charged original fallback. Public module bytes exact; no production implementation/default/state/codec change.",
+  "physical_accounting": "Accepted full17022,firsthalf13694,secondhalf14201include geometry, original failed arrival preflight, provider and final vertical guard. Original bypass direct-half15983. Each <=20000independently, no pooling/refund/reset. Mandatory fresh final source and independent cell/total inventory gates retained.",
+  "rollback": "Reduced cap17019causes genuine active full source refusal17020with4reused columns and10completed original source calls; exact accepted native owner/no candidate. Same-workspace smaller retry, separate-process direct smaller retry and own refusal-file cold retry all reproduce identical young-derivative-bound refusal6082work/no candidate/exact origin. A separate original-source bypass reproduces the same smaller refusal without any SAT FD reuse, so it is not shown to be a rollback defect or introduced by this optimization.",
+  "independent_ledger_scope": "Decimal100 actual theta stock increments, incumbent uniform hydraulic face and actual reported sources for3successful full/half physical proposals plus original bypass full half. Source-error amounts included in2e-15per-cell bound. Separate stable-retention+actualmacro inventory oracle passes all3successful candidate proposals. No all-quadrature/global ODE/history certificate.",
+  "remaining": "Before production: dedicated storage-increment sensitivity negative control and lifecycle/reconfiguration binding; original16/32preservation, own64trajectory/cold only after component gates. Diagnose the existing quarter-step growing-young-derivative-bound refusal in the same original context, without a broad campaign. No global temporal/grid/process/canonical/originalday66/fullapplication admission.",
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}

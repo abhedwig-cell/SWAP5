@@ -1,0 +1,15 @@
+{
+  "status": "PRIVATE_TYPED_CONSTANT_SOURCE_REFINEMENT_NO_PRODUCTION_ADMISSION",
+  "parent_contract": "SCIENCE03_SAT_FD_REUSE_CONTRACT.json",
+  "evidence": "SCIENCE03_SAT_FD_PRIVATE_QUALIFICATION.json",
+  "finding": "Original FMR attaches b110_source_sink_provider_t even for zero forcing. Its original evaluate implementation ignores pressure/head and copies only bound forcing vectors; association does not imply pressure dependence.",
+  "amendment": "Allow only the exact existing B110constant source type via procedure-local type selection. Fresh charged source evaluation and exact net inventory-rate comparison remain required. Arbitrary/overlay/RFM source types, any root provider and resistive/dynamic boundaries fall back. All original numerical model/cap/source/default contracts retained.",
+  "additional_binding": "Private candidate now checks accepted->candidate revision+1, lineage, physics/source IDs and exact endtime with charged validation, alongside original exact theta/K/storage increment/stock/geometry guards.",
+  "remaining": [
+    "Dedicated adversarial storage-increment sensitivity test",
+    "Actual provider reconfiguration/lifecycle reset control",
+    "Original16/32preservation and own64trajectory/cold before any production integration",
+    "Existing quarter-step young-derivative-bound contract"
+  ],
+  "full_macro_goal_achieved": false
+}
