@@ -1,0 +1,30 @@
+name: Original thermal tillage51 data-only reader portability
+on:
+  push:
+    branches: [codex/nomacro-tillage51-reader-correction]
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - name: Read existing original streams only; no model or compiler allowed
+        run: python -B tests/nomacro_drainage/active_tillage51_reader_portability.py --output "$RUNNER_TEMP/tillage51-reader"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-tillage51-reader-portability
+          path: ${{ runner.temp }}/tillage51-reader

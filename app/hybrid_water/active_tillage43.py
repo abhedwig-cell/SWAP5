@@ -45,7 +45,7 @@ def describe(directory,selectors=None,original_output=True):
     if s.get('SWTILL')!=1:raise ValueError('Unknown original tillage selector')
     if original_output is False:raise ValueError('Active tillage requires explicit original-output state')
     domain={'SWMACRO':{0},'SWSOLU':{0},'SWHYST':{0},'SWSNOW':{0},'SWFROST':{0},
-            'SWSOPHY':{0},'SWHEA':{1},'SWCALT':{2},'SWMETDETAIL':{0},'SWKIMPL':{0},
+            'SWSOPHY':{0},'SWHEA':{0,1},'SWCALT':{1,2},'SWMETDETAIL':{0},'SWKIMPL':{0},
             'SWCFBS':{0},'SWDRA':{0,1},'SWBBCFILE':{0,1},'SWDISCRVERT':{0},
             'SWRAIN':{0,1,2,3},'SWDIVIDE':{0,1}}
     for key,allowed in domain.items():
@@ -216,6 +216,13 @@ end if
 def source(project):
     digest=binding(project)
     selected_reference=reference_for(project)
+    from experimental_project import switches
+    selectors=switches((Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252'))
+    thermal=selectors['SWHEA']==0 or selectors['SWCALT']==1
+    thermal_use=('use variables,only:daynr\nuse MOD_grid,only:numnod,z\n'
+                 'use MOD_SoilTemperature,only:tsoil\n') if thermal else ''
+    thermal_write=("write(*,'(a,*(1x,es25.17e3))')'HYBRID_TILLAGE_TEMPERATURE',t1900,dble(daynr), &\n"
+                   ' z(1:numnod),tsoil(1:numnod)\n') if thermal else ''
     management_types=table((Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252'),'ITYPE_TILLAGE')
     reader_checks=immutable_reader_checks() if len(management_types)==1 else multi_type_reader_checks()
     return f'''module {MODULE}
@@ -310,7 +317,7 @@ end subroutine
 subroutine tillage_witness()
 use variables,only:t1900
 use MOD_meteo,only:nraidt
-type(hybrid_tillage_coupled_state)::state
+{thermal_use}type(hybrid_tillage_coupled_state)::state
 logical::ok
 real(8)::rain
 if(pending)then
@@ -321,7 +328,7 @@ else
  rain=nraidt
 end if
 write(*,'(a,*(1x,es25.17e3))')'HYBRID_TILLAGE_MEMORY',t1900,rain,dble(state%phase),state%density
-end subroutine
+{thermal_write}end subroutine
 end module
 '''
 
