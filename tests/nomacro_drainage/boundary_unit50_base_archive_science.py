@@ -34,7 +34,7 @@ def audit(proof=None):
    assert H(raw)==item['original_RESULT_sha256'] and H(meta_raw)==q['actual_BUILD_sha256']==item['actual_BUILD_sha256']
    assert q['status']=='BOUNDARY_UNIT50_THREE_DAY_PHYSICAL_DECIMAL_BUDGET_EXACT_NATIVE_OWN_COLD_AND_USER_OUTPUT_PASS_NOT_ADMITTED'
    assert q['actual_binary_producer_source']==item['actual_binary_producer']
-   fields=[(meta['identity'][key],'app/hybrid_water/'+name) for key,name in [('host','daily_host.py'),('driver','main.f90'),('adapter','donor_adapter.f90')]]+meta['identity']['kernel_sources']
+   fields=[(meta['identity'][key],'app/hybrid_water/'+name) for key,name in [('host','daily_host.py'),('driver','main.f90'),('adapter','donor_adapter.f90')]]+[(digest,name) for name,digest in meta['identity']['kernel_sources']]
    for digest,name in fields:
     body=subprocess.check_output(['git','show',item['actual_binary_producer']+':'+name],cwd=R)
     assert digest in (H(body),H(body.replace(b'\n',b'\r\n')))
