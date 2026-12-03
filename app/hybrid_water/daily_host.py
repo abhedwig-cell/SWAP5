@@ -1075,6 +1075,7 @@ end module plant_interface""")
                     *([str(output/'hybrid_weather_root_state.o')] if 'hybrid_weather_root_state' in patched else []),
                     *([str(output/'hybrid_ria12_weather_root.o')] if 'hybrid_ria12_weather_root' in patched else []),
                     *([str(output/'hybrid_tillage_process_state.o')] if 'hybrid_tillage_process_state' in patched else []),
+                    *([str(output/'hybrid_tillage_weather_root53.o')] if 'hybrid_tillage_weather_root53' in patched else []),
                     *([str(output/'hybrid_extended_drainage_state.o')] if 'hybrid_extended_drainage_state' in patched else []),
                     *([str(output/'hybrid_extended_drain_terminal.o')] if 'hybrid_extended_drain_terminal' in patched else []),
                     str(ttutil_library)], cwd=output, check=True)
