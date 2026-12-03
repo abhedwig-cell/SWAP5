@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "ORDINARY_SOURCE_REPEATED_PAST_BEGIN_COST_AND_FIXED_GEOMETRY_PREFIX_INVARIANCE_QUALIFIED_PLAN_IMPLEMENTATION_NEXT",
+  "stage": "NODE_LOCAL_PAST_BEGIN_MEMO_IMPLEMENTED_UNIT_QUALIFIED_COUPLED_INTEGRATION_NEXT",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -668,7 +668,7 @@
     "whole_science_route": "C",
     "full_goal_achieved": false
   },
-  "next_scientific_work": "Implement a small opaque node-local accepted-prefix reference memo in existing owned solver workspace. Prefer one batched past-begin query per GP evaluation: validate exact node prefix/config/identities/clock/indices and legal fixed-geometry tail once, then lazily compute missing values with the original evaluate_history_reference on the actual candidate and store only immutable historical reference/error values. Charge context, binding, lookup and every original query; reset with physical-proposal workspace. Avoid duplicating entire macro history per node. Preserve fresh Tcurrent, physical old/young integrals and same-state/error/phase/mass/native guards. Unsupported/wrong binding gives no cached value and uses paid original fallback or refuses. First unit-qualify wrong bindings and true budget refusal on exact8-grownowner, then same fifthfullproposal/full32steprequestedroute O0/O2 within unchanged20k/64/256/20seconds; no Jacobian/physics/quadrature/tolerance change. Full time/grid/process/options/topology/history/canonical/original field/application gates remain open.",
+  "next_scientific_work": "Connect the unit-qualified opaque node-local past-begin memo to existing physical-proposal workspace only for nodes with actual old grown supports. Preserve optional original GP path and fresh Tcurrent, physical old/young integrals and same-state/source-error/mass/phase/native guards. Rebuild affected cache ABI with exact source/object/module provenance; then qualify same original32stepand16stepcontexts plus true refusal/rollback/ownnative/directretry O0/O2 within unchanged20k/64/256/20seconds. Full time/grid/process/options/topology/history/canonical/original field/application gates remain open.",
   "independent_mean_contract": {
     "qualification": "SCIENCE03_MEAN_CONTRACT_QUALIFICATION.json",
     "archive": "SCIENCE03_MEAN_CONTRACT_EVIDENCE.zip",
@@ -750,5 +750,20 @@
     "independent_Decimal_precision": 100,
     "plan_implemented": false,
     "full_goal_achieved": false
+  },
+  "past_begin_cache_unit": {
+    "qualification": "SCIENCE03_PAST_BEGIN_CACHE_QUALIFICATION.json",
+    "archive": "SCIENCE03_PAST_BEGIN_CACHE_EVIDENCE.zip",
+    "archive_sha256": "ea98a6e3047f9c5e533c5a8e84d51edeebb7aa9795729d9bf01d2b9486c92412",
+    "source_checkpoint_sha256": "b295c0f2ba79de5ab62e02fa9f7c12ae2170d93863e5f73fbec1de67bb22a48c",
+    "context_work": 11,
+    "first_paid_batch_work": 334,
+    "reused_batch_work": 22,
+    "aggregate_unit_work": 2870,
+    "wrong_bindings": 34,
+    "exact_O0_O2_reference_error_bits": true,
+    "miss_batch_rollback": true,
+    "coupled_integration_qualified": false,
+    "whole_goal_achieved": false
   }
 }
