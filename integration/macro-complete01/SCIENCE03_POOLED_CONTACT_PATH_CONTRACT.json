@@ -1,0 +1,42 @@
+{
+  "status": "GENERAL_POOLED_CONTACT_PATH_AND_REQUIRED_NATIVE_HISTORY_CONTRACT_BOUNDED",
+  "source_base_commit": "5ae6c25c4a4968a62801052602c63922fe1c47a8",
+  "primary": {
+    "archive": "reference/swap-4.3.1/source-archives/SWAP.ZIP",
+    "archive_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+    "original_macropore_body_sha256": "1cb5a2ce30610c05a4da5655bff217d6f52052d57d99efe8af7928f1d2187d0b",
+    "procedures": [
+      "MPVOLUME(2)",
+      "MACROSTATE"
+    ],
+    "manual_pdf_sha256": "1cf1c350870fc7f7923dc17878fefa0dd2dc58b40fffb34b8d255d5a7fd2a82e",
+    "manual_equations": [
+      "6.10",
+      "6.11",
+      "6.12",
+      "6.13"
+    ]
+  },
+  "capacity": "Retain actual supported domain capacities and common candidate domain water. Nonlocal top-down capacity-loss restoration is not a local max(C,Wcell). Actual shared cell wall factor uses sum of supported capacities.",
+  "path": "For declared affine supported capacities and total actual domain-water path, pooled W_i=min(C_i,max(0,W_D-sum_below C)); partial z_i=H_i*W_i/C_i is rational. Split exact cumulative-capacity seams, inverse crossing identifies birth/death. End stock arrays remain authoritative.",
+  "minimal_native_extension": [
+    "Actual endpoint cell water arrays in each source/column time frame, not reconstruction from rounded contact fractions.",
+    "Distinct contact-path/source identity and common frame/group topology ownership. Existing affine-height states keep their identity.",
+    "Qualified first-death/surviving-support index; rewetting starts a fresh physical birth, independently of saturation absorption epochs.",
+    "Accumulated theoretical production retained after contact death; only live support contributes future production. New geometric wall/history integral uses actual shared cell capacities."
+  ],
+  "selected_negative_witness": "Actual current candidate builder in source-derived two-domain/two-cell closure has raw affine-contact implied midpath inventory excess7.5e-3cm under the same affine actual domain-water path. Dynamic GROW guard retained; no accepted field failure claimed.",
+  "unresolved": [
+    "A declared affine supported endpoint path is not a proof of the original nonlinear within-step shrinkage/hysteresis trajectory.",
+    "Native history extension, event-resolved reference/exchange, cyclic rollback/cold restart and host integration remain to implement/qualify.",
+    "Dynamic geometry/topology/process/options/grid and whole applications remain open."
+  ],
+  "helper_source": "src/process/macropore/mod_macropore_pooled_contact_path.f90",
+  "helper_source_sha256": "15b476782e92d5aaba2f53445ffdf065070f5a306917252965dc68cbb37a5edc",
+  "current198_runtime_integration": false,
+  "production_default_changed": false,
+  "native_codec_added": false,
+  "model_period_invocations": 0,
+  "original_day66_root": "UNKNOWN",
+  "full_macro_goal_achieved": false
+}
