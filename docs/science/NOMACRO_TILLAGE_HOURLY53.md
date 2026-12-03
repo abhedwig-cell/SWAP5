@@ -35,3 +35,13 @@ nonzero original rain days per context. Root factors remain zero throughout
 these winter contexts. Preserve that limited coverage; the next changed May
 calendar keeps the retained weather bytes and shifts only management/crop
 calendar dates to exercise active root memory. No full qualification is claimed.
+
+The May control at7472017165a27a57450c28e11721c29286a29359 also passes
+35days and8 exact cold windows, with zero root carry. It is preserved in
+0fa9edee63adb7659d8896a9a2c99fa558c99a9f without a nonzero-root qualification
+claim. Original rootextraction.f90 sets the dry factor to zero unless
+SWDMI2RD2. The seed uses1; exact retained weather42 grass input provides2.
+The next explicitly labelled software control selects that retained original
+option and keeps SWOXYGEN0. Do not import its physical oxygen2 setting, which
+remains outside the admitted active-tillage domain. No scientific constant is
+invented and no physical equation or acceptance bound changes.
