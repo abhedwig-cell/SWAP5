@@ -1,5 +1,48 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Selected hourly tillage53 dual-host results (2026-12-03)
+
+Twelve selected Windows/Ubuntu O0/O2 constant, analytical and numerical contexts
+pass local independent archive observations:420 primary days,96 exact cold
+windows,552 compiled refusals,48 genuine startups,48 public endpoints and264
+early whole-public refusals. Original Windows producers a023a8936ff4d88429f4fc18d80426de291937fe
+and3667fda4903dbeea585e411869780a29058d2b75 retain their real identities; Ubuntu
+run47181071407 completed successfully at3667fda4903dbeea585e411869780a29058d2b75.
+Official artifact/log bytes are in datae70da7a85de8cd41998d46f97d4d46b4f0ac7759.
+Independent Linux archive readers and current source53 admission remain pending.
+No prior full periods were repeated. SWTILL1 with SWBOTB9 remains excluded by
+user scope and is not an open migration gap. Fixed RC3 readiness is unchanged;
+whole functional completeness remains PARTIAL_DENOMINATOR_UNKNOWN and whole
+scientific equivalence NOT_QUALIFIED. Earlier progress notes below are historical.
+
+## Canonical user exclusion52 and local hourly tillage53 (2026-12-03)
+
+Canonical52 is `322cc1716fb2b17c1814bede659124979accc9eb` (PR1845).
+Both actual merge PUBLIC/PUBLICATION gates and all4 canonical workflows pass.
+Original API/log/gate custody and `TILLAGE52_MERGE_RECEIPT_V1.json` are in
+immutable data `644a153e51df58e9aacc4308bed1e914a1711da9`.
+The explicit user exclusion SWTILL1 with SWBOTB9 is canonically admitted;
+it is not a remaining migration gap. Ordinary paired9 without tillage stays
+available. Earlier pending-admission notes below are historical.
+
+Two selected Windows O0/O2 constant-temperature hourly tillage contexts pass
+70 primary days,16 exact cold windows,92 compiled refusals,8 genuine startups,
+8 public endpoints and44 early whole-public refusals, with nonzero original
+root carry on every selected day. Actual physical producer remains
+`a023a8936ff4d88429f4fc18d80426de291937fe`; the current public reader is
+`1190346894e7c5e47afec812df1a5553a74c694f`. Exact source inversion proves only
+the early constructor check changed after those binaries; identities are not
+rebound. Data `2bbb8f222a8abb4748918cb978756cdd9c88a769` preserves every
+original failure, corrected reader and selected native/public byte.
+
+These contexts explicitly use the existing pond-Jacobian1e-12 polishing policy;
+the original scientific day/prefix1e-10 limits remain unchanged. The earlier
+strict-prefix failures and tighter-target censors are retained separately.
+Analytical/numerical hourly routes and Ubuntu qualification remain pending;
+unit53 is not canonically admitted. See `../science/NOMACRO_TILLAGE_HOURLY53.md`.
+Whole functional completion remains PARTIAL_DENOMINATOR_UNKNOWN, scientific
+equivalence NOT_QUALIFIED and named release readiness fixed technical RC3.
+
 ## Canonical thermal tillage51 and explicit user exclusion52 (2026-12-03)
 
 PR1844 is merged as `f1274848b797eeccede0df9cac6a3a404be8d080`.
