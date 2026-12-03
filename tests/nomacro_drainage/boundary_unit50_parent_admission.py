@@ -40,7 +40,7 @@ def parent_admission(current):
     assert H(raw)==binding['record_sha256'] and H(stdout)==binding['stdout_sha256']
     assert value['returncode']==0 and value['before']==value['after'] and value['before']['head']==ref and not value['before']['status'] and value['before']['tree']==q['whole_tree']
     if mode=='PUBLIC':
-     result=json.loads(stdout[stdout.index(b'{'):]);assert result['status']=='BOUNDED_ORIGINAL_DEPTH49_CURRENT_READERS_AND_TRUE_PARENT_ADMISSION_PASS'
+     result=json.loads(stdout[stdout.index(b'{'):]);assert result['status']=='BOUNDED_ORIGINAL_TILLAGE_DEPTH49_CURRENT_READERS_AND_TRUE_PARENT_ADMISSION_PASS'
      assert result['actual_current_source']['source_or_HEAD_projected'] is False
      if ref==PARENT:inherited=result
     else:assert value['ordinary_python_default_dont_write_bytecode'] is False and value['child_bytecode_environment_variables_absent'] and b'PUBLICATION_REPLAY_SELECTED=false' in stdout
