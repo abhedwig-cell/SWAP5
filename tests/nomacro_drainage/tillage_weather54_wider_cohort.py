@@ -4,7 +4,7 @@ Every selected period has changed inputs. No earlier qualified period is replaye
 The original-only witnesses are required before compiling a current context.
 """
 from pathlib import Path
-import argparse,hashlib,json,shutil,subprocess,sys,time,traceback
+import argparse,hashlib,json,os,shutil,subprocess,sys,time,traceback
 R=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(R/'tests/nomacro_drainage'),str(R/'app/hybrid_water')]
 from tillage_weather54_host_science import observe
@@ -75,7 +75,9 @@ def main():
   q['contexts'].append(item);save();started=time.perf_counter()
   try:
    free=shutil.disk_usage(a.build).free;item['free_before_bytes']=free
-   if free<50*1024**3:raise OSError('Below explicit large-job capacity50GiB; preserve existing results and stop new periods')
+   required_capacity=(50 if os.name=='nt' else 10)*1024**3
+   item['required_capacity_bytes']=required_capacity
+   if free<required_capacity:raise OSError('Below explicit runner capacity; preserve existing results and stop new periods')
    assert head==git('rev-parse','HEAD').decode().strip() and not git('status','--porcelain=v1','--untracked-files=all','--ignored')
    for name,digest in row['inventory'].items():assert H((inputs/name).read_bytes())==digest
    witnesses=[v for v in original['records'] if v['mode']==case]
@@ -96,7 +98,7 @@ def main():
    item.update(status='WIDER54_CONTEXT_PHYSICAL_ROOT_NATIVE_PUBLIC_FOCUSED_PASS_NOT_ADMITTED',actual_BUILD_sha256=H((bundle/'BUILD.json').read_bytes()),actual_profile_RESULT_sha256=H((profile/'RESULT.json').read_bytes()))
   except Exception as error:
    item.update(status='FAILED_WIDER54_CONTEXT_NOT_QUALIFIED',error=repr(error),traceback=traceback.format_exc())
-   if isinstance(error,OSError) and 'capacity50GiB' in str(error):q['capacity_stop']=True;break
+   if isinstance(error,OSError) and 'runner capacity' in str(error):q['capacity_stop']=True;break
   finally:item['seconds']=time.perf_counter()-started;save()
   print(item['status'],a.optimization,case,item.get('error',''),flush=True)
   assert head==git('rev-parse','HEAD').decode().strip()

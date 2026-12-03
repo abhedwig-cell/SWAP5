@@ -26,7 +26,7 @@ def root_edits(raw):
  return result
 
 
-def root_science(profile,bundle,inputs,resolve):
+def root_science(profile,bundle,inputs,resolve,expected_days=35):
  q=json.loads((profile/'RESULT.json').read_bytes());build=(bundle/'BUILD.json').read_bytes();meta=json.loads(build);assert H(build)==q['actual_BUILD_sha256']
  text=(inputs/'swap.swp').read_text(encoding='cp1252')
  one=lambda key:re.search(r'(?mi)^\s*'+key+r'\s*=\s*([^!\r\n]+)',text)[1].strip()
@@ -49,7 +49,7 @@ def root_science(profile,bundle,inputs,resolve):
  domain=[54,meta['project']['nodes'],weather,rain,int(one('SWHEA')),int(one('SWCALT')),flags,bottom]
  assert domain[2:4] in ([0,3],[1,0]) and domain[-1] in range(1,9) and meta['identity']['tillage_weather54']['domain']==domain
  rows=lambda root:[json.loads(line) for line in (root/'daily.jsonl').read_bytes().splitlines()]
- warm=rows(profile/'trajectory');assert q['trajectory']['days']==q['days']==len(warm)==35 and q['trajectory']['status']=='SHORT_PASS';native=[]
+ warm=rows(profile/'trajectory');assert q['trajectory']['days']==q['days']==len(warm)==expected_days and q['trajectory']['status']=='SHORT_PASS';native=[]
  def check(root,row):
   data,_=checkpoint((root/('accepted-column-1-day-'+str(row['day'])+'.zip')).read_bytes());raw=data['macro.bin'];assert raw[:8]==b'S5TLP054'
   total=struct.unpack_from('<q',raw,len(raw)-8)[0];assert 328<=total<=len(raw)-8;prefix=raw[:-total];assert len(prefix)>=156
@@ -69,7 +69,8 @@ def root_science(profile,bundle,inputs,resolve):
  return dict(status='INDEPENDENT_TYPED_WEATHER_BOUNDARY54_ROOT_CARRY_WITNESS_AND_EXACT_COLD_PASS',actual_binary_producer=q['actual_binary_producer_source'],actual_BUILD_sha256=H(build),primary_days=len(warm),nonzero_root_carry_days=nonzero,nonzero_root_cold_origin_days=nonzero_origins,own_cold_windows=len(q['cold']),cold_observations=observations,native_root_prefixes_checked=len(native),domain=domain,observations=native,root_uptake_equations_recomputed=False,original_physical_root_law_changed=False,original_source_BUILD_or_native_rewritten=False,model_or_compiler_executions=0,canonical_admission=False)
 
 
-def audit_context(c,resolve,public_root,early_roots,producer,public_source,opt,platform):
+def audit_context(c,resolve,public_root,early_roots,producer,public_source,opt,platform,expected_days=35,origin_day=14):
+ assert expected_days in (3,35) and origin_day==(1 if expected_days==3 else 14)
  profile=resolve(c['actual_profile']);bundle=resolve(c['actual_bundle']);qraw=(profile/'RESULT.json').read_bytes();q=json.loads(qraw);inputs=resolve(q['input_root']);build=(bundle/'BUILD.json').read_bytes();meta=json.loads(build)
  assert q['actual_binary_producer_source']==producer and H(build)==q['actual_BUILD_sha256'];source_identity(meta,producer)
  for key in ['donor_flags','kernel_flags']:assert all(v in meta['identity'][key] for v in ['-'+opt,'-ffp-contract=off','-march=x86-64','-mtune=generic'])
@@ -86,8 +87,8 @@ def audit_context(c,resolve,public_root,early_roots,producer,public_source,opt,p
  if 'actual_profile_RESULT_sha256' in c:assert H(qraw)==c['actual_profile_RESULT_sha256'] and H(build)==c['actual_BUILD_sha256']
  science=observe(profile,bundle,inputs,resolve);original=c['tillage'];metric='maximum_water_law_error'
  assert {k:v for k,v in science.items() if k!=metric}=={k:v for k,v in original.items() if k!=metric}
- assert all(math.isfinite(v) and 0<=v<=1e-10 for v in [science[metric],original[metric]]) and science['days']==35 and len(science['cold'])>=8
- root=root_science(profile,bundle,inputs,resolve);assert root==c['root']
+ assert all(math.isfinite(v) and 0<=v<=1e-10 for v in [science[metric],original[metric]]) and science['days']==expected_days and len(science['cold'])>=(8 if expected_days==35 else 1)
+ root=root_science(profile,bundle,inputs,resolve,expected_days);assert root==c['root']
  temperature=None
  if c['mode']!='numerical':
   temperature=thermal(profile,inputs,resolve)
@@ -112,9 +113,9 @@ def audit_context(c,resolve,public_root,early_roots,producer,public_source,opt,p
    if item['role'] in horizons:assert raw==horizons[item['role']]
   assert roles==set(roots) and (yes_count,no_count)==(2,27);refusals+=no_count;positive+=yes_count
  public=c['public'];pub=resolve(public_root);assert json.loads((pub/'RESULT.json').read_bytes())==public
- assert all(public[k] for k in ['discard_no_state_advance','replay_exact','accept_exact','recovered_following_day_exact']) and public['public_endpoints']==4 and public['origin_day']==14 and public['full_qualified_periods_reexecuted']==0
- assert public['original_origin_sha256']==H((profile/'trajectory/accepted-column-1-day-14.zip').read_bytes())
- for folder,day in [('external/trial-1',15),('external/trial-2',15),('external',15),('recovered/trial-1',16)]:
+ assert all(public[k] for k in ['discard_no_state_advance','replay_exact','accept_exact','recovered_following_day_exact']) and public['public_endpoints']==4 and public['origin_day']==origin_day and public['full_qualified_periods_reexecuted']==0
+ assert public['original_origin_sha256']==H((profile/('trajectory/accepted-column-1-day-'+str(origin_day)+'.zip')).read_bytes())
+ for folder,day in [('external/trial-1',origin_day+1),('external/trial-2',origin_day+1),('external',origin_day+1),('recovered/trial-1',origin_day+2)]:
   filename='accepted-column-1-day-'+str(day)+'.zip';actual,manifest=checkpoint((pub/folder/filename).read_bytes());warm,_=checkpoint((profile/'trajectory'/filename).read_bytes())
   assert {k:v for k,v in manifest['binding'].items() if k!='external_daily'}==meta['binding'] and all(actual[k]==warm[k] for k in ['macro.bin','result.end'])
   coupling=manifest['binding'].get('external_daily')
@@ -126,10 +127,10 @@ def audit_context(c,resolve,public_root,early_roots,producer,public_source,opt,p
  assert len(c['early'])==len(early_roots)==2
  for early,path in zip(c['early'],early_roots):
   folder=resolve(path);assert json.loads((folder/'RESULT.json').read_bytes())==early and early['model_process_attempts']==early['model_prepare_attempts']==[] and early['physical_model_days']==0 and early['genuine_initial_reader_accepted'] and early['native_constructor_refusals_before_prepare']
-  origin=profile/'trajectory/accepted-column-1-day-14.zip' if early['adopt_native'] else resolve(public['actual_current_reader_checkpoint']);data=origin.read_bytes();genuine,_=checkpoint(data);assert H(data)==early['actual_origin_sha256'];roots=root_edits(genuine['macro.bin']);roles=set()
+  origin=profile/('trajectory/accepted-column-1-day-'+str(origin_day)+'.zip') if early['adopt_native'] else resolve(public['actual_current_reader_checkpoint']);data=origin.read_bytes();genuine,_=checkpoint(data);assert H(data)==early['actual_origin_sha256'];roots=root_edits(genuine['macro.bin']);roles=set()
   for item in early['controls']:
    raw=(folder/(item['role']+'.zip')).read_bytes();parts,_=checkpoint(raw);assert H(raw)==item['forged_zip_sha256'] and H(parts['macro.bin'])==item['mutant_native_sha256'] and item['error']
    if item['role'] in roots:assert parts['macro.bin']==roots[item['role']];roles.add(item['role'])
   assert roles==set(roots) and len(early['controls'])==15;early_count+=len(early['controls'])
- assert (refusals,positive,early_count)==(54,4,30)
+ assert (refusals,positive,early_count)==(27*len(c['compiled']),2*len(c['compiled']),30)
  return dict(mode=c['mode'],optimization=opt,platform=platform,actual_binary_producer=producer,actual_public_reader=public_source,actual_BUILD_sha256=H(build),science=science,water_diagnostic=dict(original=original[metric],recomputed=science[metric],unchanged_node_bound=1e-10),temperature=temperature,root=root,compiled_refusals=refusals,genuine_compiled=positive,public_endpoints=4,early_refusals=early_count,compiler_executions=0,model_executions=0)

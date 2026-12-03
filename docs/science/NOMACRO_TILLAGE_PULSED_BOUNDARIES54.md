@@ -129,3 +129,21 @@ physical law, native layout or acceptance limit changes. Retry selection
 requires original failed-build custody and prevents replay of successful or
 unchanged physical-failure periods. Current repaired-source qualification,
 Ubuntu, the54 source owner and canonical admission remain pending.
+
+Windows qualification is now terminal for the bounded batch:66 full contexts
+(2310 primary days) and4 optional-default short contexts(12 primary days).
+The repaired retry campaign adds24 full passes and preserves8 proper-policy
+CalcGwl domain failures. Four valid inline interior contexts also pass; the
+prior named contexts and full-depth failures keep their actual identities.
+All45 actual Git parts and55,609 members of the first wider campaign were
+byte/CRC/SHA verified. Only byte-proven closed packaging copies were cleaned.
+
+The new Ubuntu workflow selects the entire coherent scope per optimization:
+3 pulsed temperature contexts,34 wider contexts(26 required positives and8
+required original groundwater-domain failures),2 named and2 inline interior
+contexts, and2 short optional-default contexts. Expected failures remain
+failures and must match the original component guard after four accepted days.
+The dedicated source snapshot records actual indexed Git blobs and workflow.
+The local Windows50GiB storage floor remains; disposable Linux CI uses10GiB
+headroom. No numerical, conservation or per-trajectory timeout is relaxed.
+Ubuntu, the54 source owner/current gates and canonical admission remain open.
