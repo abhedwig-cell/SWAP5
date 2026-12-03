@@ -1,0 +1,375 @@
+{
+  "status": "TWO_SIDED_S7_ADJACENT_ROOT_PREPARATION_NATIVE_INVENTORY_AND_ACTIVE_REFUSAL_RETRY_PASS",
+  "source_parent": "2cee82f55e24e8f37d48d08c68b7faa43dba9a93",
+  "audit": {
+    "status": "TWO_SIDED_S7_ADJACENT_ROOT_PREPARATION_NATIVE_INVENTORY_AND_ACTIVE_REFUSAL_RETRY_PASS",
+    "profiles": {
+      "O0": {
+        "statuses": {
+          "original1": {
+            "status": [
+              "BOUNDED_LOCATION_STATUS",
+              "F",
+              "1",
+              "F",
+              "F",
+              "2",
+              "grown-past-zero-crossing",
+              "20001",
+              "0",
+              "0"
+            ],
+            "values": [
+              "BOUNDED_LOCATION_VALUES",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00"
+            ]
+          },
+          "original2": {
+            "status": [
+              "BOUNDED_LOCATION_STATUS",
+              "F",
+              "2",
+              "F",
+              "F",
+              "2",
+              "grown-past-zero-crossing",
+              "20001",
+              "0",
+              "0"
+            ],
+            "values": [
+              "BOUNDED_LOCATION_VALUES",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00"
+            ]
+          },
+          "bounded1": {
+            "status": [
+              "BOUNDED_LOCATION_STATUS",
+              "T",
+              "1",
+              "F",
+              "F",
+              "2",
+              "grown-past-zero-crossing",
+              "20001",
+              "3",
+              "1"
+            ],
+            "values": [
+              "BOUNDED_LOCATION_VALUES",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "5.77743710633322865E-18",
+              "1.00000678358740247E+00",
+              "-4.98114929989632417E-19",
+              "5.13275073968035344E-18"
+            ]
+          },
+          "bounded2": {
+            "status": [
+              "BOUNDED_LOCATION_STATUS",
+              "T",
+              "2",
+              "F",
+              "F",
+              "2",
+              "grown-past-zero-crossing",
+              "20001",
+              "3",
+              "1"
+            ],
+            "values": [
+              "BOUNDED_LOCATION_VALUES",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "5.98556882033481076E-18",
+              "1.00000678358740247E+00",
+              "-4.98114929989632417E-19",
+              "5.13275071233727120E-18"
+            ]
+          },
+          "two-sided1": {
+            "status": [
+              "BOUNDED_LOCATION_STATUS",
+              "T",
+              "1",
+              "T",
+              "T",
+              "1",
+              "located-prepared-not-published",
+              "14726",
+              "4",
+              "0"
+            ],
+            "values": [
+              "BOUNDED_LOCATION_VALUES",
+              "1.00000678358740247E+00",
+              "1.00000678358740269E+00",
+              "4.37677034343304824E-19",
+              "1.00000678358740269E+00",
+              "-1.25772663246177598E-17",
+              "1.21554314273288613E-19"
+            ]
+          },
+          "two-sided2": {
+            "status": [
+              "BOUNDED_LOCATION_STATUS",
+              "T",
+              "2",
+              "T",
+              "T",
+              "1",
+              "located-prepared-not-published",
+              "14506",
+              "4",
+              "0"
+            ],
+            "values": [
+              "BOUNDED_LOCATION_VALUES",
+              "1.00000678358740247E+00",
+              "1.00000678358740269E+00",
+              "4.39291113609780625E-19",
+              "1.00000678358740269E+00",
+              "-1.25772663246177598E-17",
+              "1.21554259131300602E-19"
+            ]
+          }
+        },
+        "states": [
+          {
+            "which": 1,
+            "work": 14726,
+            "day": "1.0000067835874026922482471491093747317790985107421875",
+            "left_sha256": "e0651607fc0a1d085cba43f7de26019e1380c360f9603a689830f033fd85bc65",
+            "right_sha256": "4c3bbd6ad91bb79234abae019f88417b99570a97c89300b9248104a92fc98ce7",
+            "native_stock_inventory_cm": "-3.549195283337513731850840670458629861065864841140893304327619262039661407470703125E-25",
+            "stable_retention_inventory_cm": "-2.54216440917313611864923997501997725997942560529431495203050886938495333927518777873562993E-17",
+            "per_cell_cm": [
+              "-1.2577266911522028192751414681861820271091768591975365434397778073986462856207226883068337358E-17",
+              "2.364039870082774004218632096542138230538705549451878763085224496347692999757398630610822306066687304E-23"
+            ],
+            "macro_row_cm": "1.25772429162037990312599993104567878038464770983333868015208167889795731753110885620117188E-17",
+            "source_error_cm": "1.1519973994340222992672740822541260289149072416710795248306897775592005928047001361846923828125E-19"
+          },
+          {
+            "which": 2,
+            "work": 14506,
+            "day": "1.0000067835874026922482471491093747317790985107421875",
+            "left_sha256": "e0651607fc0a1d085cba43f7de26019e1380c360f9603a689830f033fd85bc65",
+            "right_sha256": "4c3bbd6ad91bb79234abae019f88417b99570a97c89300b9248104a92fc98ce7",
+            "native_stock_inventory_cm": "-3.549195283337513731850840670458629861065864841140893304327619262039661407470703125E-25",
+            "stable_retention_inventory_cm": "-2.54216440917313611864923997501997725997942560529431495203050886938495333927518777873562993E-17",
+            "per_cell_cm": [
+              "-1.2577266911522028192751414681861820271091768591975365434397778073986462856207226883068337358E-17",
+              "2.364039870082774004218632096542138230538705549451878763085224496347692999757398630610822306066687304E-23"
+            ],
+            "macro_row_cm": "1.25772429162037990312599993104567878038464770983333868015208167889795731753110885620117188E-17",
+            "source_error_cm": "1.151996848014142185185127126161336758194153072456782246034412420243597807711921632289886474609375E-19"
+          }
+        ],
+        "receipt_work": 16960
+      },
+      "O2": {
+        "statuses": {
+          "original1": {
+            "status": [
+              "BOUNDED_LOCATION_STATUS",
+              "F",
+              "1",
+              "F",
+              "F",
+              "2",
+              "grown-past-zero-crossing",
+              "20001",
+              "0",
+              "0"
+            ],
+            "values": [
+              "BOUNDED_LOCATION_VALUES",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00"
+            ]
+          },
+          "original2": {
+            "status": [
+              "BOUNDED_LOCATION_STATUS",
+              "F",
+              "2",
+              "F",
+              "F",
+              "2",
+              "grown-past-zero-crossing",
+              "20001",
+              "0",
+              "0"
+            ],
+            "values": [
+              "BOUNDED_LOCATION_VALUES",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00"
+            ]
+          },
+          "bounded1": {
+            "status": [
+              "BOUNDED_LOCATION_STATUS",
+              "T",
+              "1",
+              "F",
+              "F",
+              "2",
+              "grown-past-zero-crossing",
+              "20001",
+              "3",
+              "1"
+            ],
+            "values": [
+              "BOUNDED_LOCATION_VALUES",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "5.77743710633322865E-18",
+              "1.00000678358740247E+00",
+              "-4.98114929989632417E-19",
+              "5.13275073968035344E-18"
+            ]
+          },
+          "bounded2": {
+            "status": [
+              "BOUNDED_LOCATION_STATUS",
+              "T",
+              "2",
+              "F",
+              "F",
+              "2",
+              "grown-past-zero-crossing",
+              "20001",
+              "3",
+              "1"
+            ],
+            "values": [
+              "BOUNDED_LOCATION_VALUES",
+              "0.00000000000000000E+00",
+              "0.00000000000000000E+00",
+              "5.98556882033481076E-18",
+              "1.00000678358740247E+00",
+              "-4.98114929989632417E-19",
+              "5.13275071233727120E-18"
+            ]
+          },
+          "two-sided1": {
+            "status": [
+              "BOUNDED_LOCATION_STATUS",
+              "T",
+              "1",
+              "T",
+              "T",
+              "1",
+              "located-prepared-not-published",
+              "14726",
+              "4",
+              "0"
+            ],
+            "values": [
+              "BOUNDED_LOCATION_VALUES",
+              "1.00000678358740247E+00",
+              "1.00000678358740269E+00",
+              "4.37677034343304824E-19",
+              "1.00000678358740269E+00",
+              "-1.25772663246177598E-17",
+              "1.21554314273288613E-19"
+            ]
+          },
+          "two-sided2": {
+            "status": [
+              "BOUNDED_LOCATION_STATUS",
+              "T",
+              "2",
+              "T",
+              "T",
+              "1",
+              "located-prepared-not-published",
+              "14506",
+              "4",
+              "0"
+            ],
+            "values": [
+              "BOUNDED_LOCATION_VALUES",
+              "1.00000678358740247E+00",
+              "1.00000678358740269E+00",
+              "4.39291113609780625E-19",
+              "1.00000678358740269E+00",
+              "-1.25772663246177598E-17",
+              "1.21554259131300602E-19"
+            ]
+          }
+        },
+        "states": [
+          {
+            "which": 1,
+            "work": 14726,
+            "day": "1.0000067835874026922482471491093747317790985107421875",
+            "left_sha256": "e0651607fc0a1d085cba43f7de26019e1380c360f9603a689830f033fd85bc65",
+            "right_sha256": "4c3bbd6ad91bb79234abae019f88417b99570a97c89300b9248104a92fc98ce7",
+            "native_stock_inventory_cm": "-3.549195283337513731850840670458629861065864841140893304327619262039661407470703125E-25",
+            "stable_retention_inventory_cm": "-2.54216440917313611864923997501997725997942560529431495203050886938495333927518777873562993E-17",
+            "per_cell_cm": [
+              "-1.2577266911522028192751414681861820271091768591975365434397778073986462856207226883068337358E-17",
+              "2.364039870082774004218632096542138230538705549451878763085224496347692999757398630610822306066687304E-23"
+            ],
+            "macro_row_cm": "1.25772429162037990312599993104567878038464770983333868015208167889795731753110885620117188E-17",
+            "source_error_cm": "1.1519973994340222992672740822541260289149072416710795248306897775592005928047001361846923828125E-19"
+          },
+          {
+            "which": 2,
+            "work": 14506,
+            "day": "1.0000067835874026922482471491093747317790985107421875",
+            "left_sha256": "e0651607fc0a1d085cba43f7de26019e1380c360f9603a689830f033fd85bc65",
+            "right_sha256": "4c3bbd6ad91bb79234abae019f88417b99570a97c89300b9248104a92fc98ce7",
+            "native_stock_inventory_cm": "-3.549195283337513731850840670458629861065864841140893304327619262039661407470703125E-25",
+            "stable_retention_inventory_cm": "-2.54216440917313611864923997501997725997942560529431495203050886938495333927518777873562993E-17",
+            "per_cell_cm": [
+              "-1.2577266911522028192751414681861820271091768591975365434397778073986462856207226883068337358E-17",
+              "2.364039870082774004218632096542138230538705549451878763085224496347692999757398630610822306066687304E-23"
+            ],
+            "macro_row_cm": "1.25772429162037990312599993104567878038464770983333868015208167889795731753110885620117188E-17",
+            "source_error_cm": "1.151996848014142185185127126161336758194153072456782246034412420243597807711921632289886474609375E-19"
+          }
+        ],
+        "receipt_work": 16960
+      }
+    },
+    "scope": "Same actual original controlled two-cell S7owner and matrix projection, full2^-20/half2^-21horizons. Explicit default-off numerical policy2, fresh43source ABI, O0checked/trapped and O2exact. Four active two-sided queries, no uncertain-sign fallback. Actual opposite signs remain separated by maximum reported source-plus-native-residual arithmetic error at adjacent native days. Existing per-cell/CP/inventory/source/phase preparation gates pass.",
+    "native": "Only trial preparation snapshots, not a kernel candidate/host commit/FMR file or full model period. Full/half left and right native macro bytes identical; left/right waterstocks equal while epochs close through original production closure. IndependentDecimal100 inventories reconstruct actual native theta/macrostocks/external input and stable retention increment; per-cell sources checked with actual independently reconstructed face. Right-head phase pressure jump does not alter theta or macro stocks.",
+    "rejection": "Genuine active late source/phase preparation budget refusal at14725/14505 leaves no preparation and exact S7owner. Within the full-request process, direct smaller half after that refusal prepares the same native event/pressure as the fresh direct half,14506work. Each physical attempt retains its own original budget, no work pooling/reset within an attempt.",
+    "policy": "Receipt privately binds actual numerical kind0/1/2, full state/context/config/paid prefix and error. Active2mint/consume exact; wrong0/2, wrong1/2, double use and inconsistent bool/explicit policy refuse. Whole native receipt unit16960work. Existing original and one-sided controls still20001refuse in same fresh ABI.",
+    "limitations": "Conditional finite real128/basic/library and physical L/M/E contracts, not formal IEEE/libm/global ODE or spatial convergence. No default/runtime/FMR policy selection, full remaining interval, host publication, own full native restart, full16/32trajectory, canonical/day65/66/full481 or independent application qualification. Existing full194source FMR cache remains stale after public interface/type additions and cannot be reused until completely refreshed.",
+    "next": "Qualify full remaining interval composition through the existing arrival interval/runtime service with explicit policy2. Then complete full current shared ABI, selected own trajectory/native/rollback and original full16/32controls before any longer/original application. Keep original uncertainty/refusal and independent source/inventory controls.",
+    "automatic_integration_allowed": false,
+    "original_periods_launched": 0,
+    "original_day66_root": "UNKNOWN",
+    "whole_scientific_route": "C",
+    "full_macro_goal_achieved": false
+  },
+  "source_identity": "Actual recorded43source component ABI, source/object/module/compiler/executable/native inputs and complete unique source bytes retained. Fresh current ABI; fresh inventory/retry/receipt programs only reuse verified43source modules/objects. No stale full FMR cache.",
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}

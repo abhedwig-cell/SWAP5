@@ -19,6 +19,7 @@ module mod_macropore_arrival_location
     ! A unique endpoint equation is not yet a full trajectory/order proof.
     logical::trajectory_ordering_proven=.false.
     logical::grown_prefix=.false.
+    integer::two_sided_source_queries=0
     integer::enclosed_source_queries=0,uncertain_sign_fallbacks=0
     real(real64)::maximum_sign_error=0,last_evaluation_day=0,last_evaluation_residual=0,last_evaluation_error=0
     integer::status=3,work_used=0,iterations=0,root_work=0,pressure_solves=0
@@ -29,7 +30,7 @@ module mod_macropore_arrival_location
   public::locate_static_prefix_arrival
 contains
   subroutine locate_static_prefix_arrival(request,accepted,geometry,config,inflow,shape,parallel,x,w,saturated, &
-      prepared,report,work_limit,enclose_past_excess)
+      prepared,report,work_limit,enclose_past_excess,past_excess_policy)
     type(soil_water_solve_request_t),intent(in)::request
     type(macropore_continuation_state_t),intent(in)::accepted
     type(macropore_geometry_result_t),intent(in)::geometry
@@ -40,6 +41,8 @@ contains
     type(arrival_location_report_t),intent(out)::report
     integer,intent(in),optional::work_limit
     logical,intent(in),optional::enclose_past_excess
+    integer,intent(in),optional::past_excess_policy
+    integer::policy_kind,last_receipt_policy
     logical::bounded_policy,last_receipt_bounded
     type(arrival_preparation_t)::local
     type(soil_water_solve_request_t)::terminal
@@ -58,8 +61,10 @@ contains
     integer::last_receipt_work
     logical::lower_is_bound,bounded,upper_sign_proven
     prepared=arrival_preparation_t();report=arrival_location_report_t();limit=20000;used=0;alive=.true.
-    bounded_policy=.false.;last_receipt_bounded=.false.
-    if(present(enclose_past_excess))bounded_policy=enclose_past_excess
+    call resolve_arrival_source_policy(enclose_past_excess,past_excess_policy,policy_kind,ok)
+    if(.not.ok)return
+    bounded_policy=policy_kind/=ARRIVAL_SOURCE_ORIGINAL
+    last_receipt_bounded=.false.;last_receipt_policy=ARRIVAL_SOURCE_ORIGINAL
     grown=.false.;lower_is_bound=.false.;certified_lower_day=0;upper_sign_proven=.false.
     last_receipt_day=0;last_receipt_work=-1
     if(present(work_limit))limit=work_limit
@@ -235,7 +240,7 @@ contains
     terminal=request;terminal%step_duration=hi-begin
     if(grown)then
       call prepare_static_prefix_arrival(terminal,accepted,geometry,config,inflow,shape,parallel,x,w,saturated,used, &
-        local,report%preparation,limit,grown_context,final_source_evaluation,last_receipt_bounded)
+        local,report%preparation,limit,grown_context,final_source_evaluation,last_receipt_bounded,last_receipt_policy)
     else
       call prepare_static_prefix_arrival(terminal,accepted,geometry,config,inflow,shape,parallel,x,w,saturated,used, &
         local,report%preparation,limit)
@@ -396,9 +401,10 @@ contains
       logical,intent(in),optional::capture,try_upper_bound
       real(real64)::dt,a0,a1,lower_rate,sign_error
       logical::actual_bounded
+      integer::actual_policy
       integer::remaining
       logical::valid,mint,try_bound,positive
-      res=0;z=0;lower_head=0;s=arrival_source_result_t();actual_bounded=bounded_policy
+      res=0;z=0;lower_head=0;s=arrival_source_result_t();actual_bounded=bounded_policy;actual_policy=policy_kind
       if(.not.charge(4))return
       dt=day-begin
       ! Preserve the native inventory addition order used by the stock owner.
@@ -431,10 +437,10 @@ contains
       if(present(capture))mint=capture
       if(grown.and.mint)then
         call mint_arrival_source_evaluation(request,accepted,config,grown_context,1,day,z, &
-          saturated%horizontal_conductivity(1),shape(1),x,w,used,limit,s,final_source_evaluation,actual_bounded)
+          saturated%horizontal_conductivity(1),shape(1),x,w,used,limit,s,final_source_evaluation,actual_bounded,actual_policy)
       else if(grown)then
         call evaluate_grown_arrival_front_source(accepted,config,1,day,z,saturated%horizontal_conductivity(1),shape(1), &
-          x,w,s,remaining,grown_context,actual_bounded)
+          x,w,s,remaining,grown_context,actual_bounded,actual_policy)
       else
         call evaluate_arrival_front_source(accepted,config,1,day,z,saturated%horizontal_conductivity(1),shape(1),x,w,s,remaining)
       endif
@@ -483,7 +489,7 @@ contains
           valid=charge(1);return
         endif
         call evaluate_grown_arrival_front_source(accepted,config,1,day,z,saturated%horizontal_conductivity(1),shape(1), &
-          x,w,s,remaining,grown_context,actual_bounded)
+          x,w,s,remaining,grown_context,actual_bounded,actual_policy)
         used=used+s%work_used;report%work_used=used
       endif
       if(.not.s%valid)then
@@ -493,6 +499,7 @@ contains
       res=dmass-dt*(lower_rate+s%rate)
       if(bounded_policy.and.grown)then
         if(s%enclosed_supports>0)report%enclosed_source_queries=report%enclosed_source_queries+1
+        if(s%two_sided_supports>0)report%two_sided_source_queries=report%two_sided_source_queries+1
         sign_error=residual_error(dt,lower_rate,lower_head,s)
         report%maximum_sign_error=max(report%maximum_sign_error,sign_error)
         report%last_evaluation_day=day;report%last_evaluation_residual=res;report%last_evaluation_error=sign_error
@@ -503,7 +510,7 @@ contains
           ! One original query at this exact day, charged to the same prefix.
           ! An interval overlapping zero supplies no signed bracket endpoint.
           report%uncertain_sign_fallbacks=report%uncertain_sign_fallbacks+1
-          actual_bounded=.false.
+          actual_bounded=.false.;actual_policy=ARRIVAL_SOURCE_ORIGINAL
           if(.not.charge(2))return
           remaining=limit-used
           if(remaining<=0)then
@@ -511,10 +518,10 @@ contains
           endif
           if(mint)then
             call mint_arrival_source_evaluation(request,accepted,config,grown_context,1,day,z, &
-              saturated%horizontal_conductivity(1),shape(1),x,w,used,limit,s,final_source_evaluation,.false.)
+              saturated%horizontal_conductivity(1),shape(1),x,w,used,limit,s,final_source_evaluation,.false.,ARRIVAL_SOURCE_ORIGINAL)
           else
             call evaluate_grown_arrival_front_source(accepted,config,1,day,z,saturated%horizontal_conductivity(1), &
-              shape(1),x,w,s,remaining,grown_context,.false.)
+              shape(1),x,w,s,remaining,grown_context,.false.,ARRIVAL_SOURCE_ORIGINAL)
           endif
           used=used+s%work_used;report%work_used=used
           if(.not.s%valid)then
@@ -528,7 +535,7 @@ contains
         endif
       endif
       if(grown.and.mint.and.final_source_evaluation%ready())then
-        last_receipt_day=day;last_receipt_work=used;last_receipt_bounded=actual_bounded
+        last_receipt_day=day;last_receipt_work=used;last_receipt_bounded=actual_bounded;last_receipt_policy=actual_policy
       endif
     end subroutine
   end subroutine

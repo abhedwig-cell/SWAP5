@@ -39,7 +39,7 @@ module mod_macropore_arrival_preparation
   type,public::arrival_source_evaluation_t
     private
     logical::valid=.false.,bounded_policy=.false.
-    integer::node=0,mint_end_work=0
+    integer::node=0,mint_end_work=0,source_policy=ARRIVAL_SOURCE_ORIGINAL
     type(arrival_preparation_t)::origin_binding
     type(grown_arrival_context_t)::context
     real(real64)::day=0,wet=0,kh=0,shape=0
@@ -55,7 +55,7 @@ contains
     ok=self%valid
   end function
   subroutine mint_arrival_source_evaluation(request,accepted,config,context,node,day,wet,kh,shape,x,w, &
-      prior_work,limit,source,receipt,enclose_past_excess)
+      prior_work,limit,source,receipt,enclose_past_excess,past_excess_policy)
     type(soil_water_solve_request_t),intent(in)::request
     type(macropore_continuation_state_t),intent(in)::accepted
     type(macropore_history_reference_config_t),intent(in)::config
@@ -66,9 +66,13 @@ contains
     type(arrival_source_evaluation_t),intent(out)::receipt
     type(arrival_source_evaluation_t)::local
     logical,intent(in),optional::enclose_past_excess
+    integer,intent(in),optional::past_excess_policy
     logical::ok,bounded_policy
-    source=arrival_source_result_t();bounded_policy=.false.
-    if(present(enclose_past_excess))bounded_policy=enclose_past_excess
+    integer::policy_kind
+    source=arrival_source_result_t()
+    call resolve_arrival_source_policy(enclose_past_excess,past_excess_policy,policy_kind,ok)
+    if(.not.ok)return
+    bounded_policy=policy_kind/=ARRIVAL_SOURCE_ORIGINAL
     if(limit<1.or.limit>20000.or.prior_work<0.or.prior_work>limit)return
     source%work_used=1
     if(limit-prior_work<2)then
@@ -78,7 +82,7 @@ contains
     call validate_soil_water_request(request,ok)
     if(.not.ok)return
     if(request%base_state%active_nodes/=2.or.node/=1)return
-    call evaluate_grown_arrival_front_source(accepted,config,node,day,wet,kh,shape,x,w,source,limit-prior_work-1,context,bounded_policy)
+    call evaluate_grown_arrival_front_source(accepted,config,node,day,wet,kh,shape,x,w,source,limit-prior_work-1,context,bounded_policy,policy_kind)
     source%work_used=source%work_used+1
     if(.not.source%valid)return
     local%origin_binding%valid=.true.;local%origin_binding%origin_macro=accepted
@@ -86,10 +90,10 @@ contains
     local%origin_binding%origin_matrix=request%base_state
     local%context=context;local%node=node;local%day=day;local%wet=wet;local%kh=kh;local%shape=shape
     local%x=x;local%w=w;local%source=source;local%mint_end_work=prior_work+source%work_used
-    local%bounded_policy=bounded_policy;local%valid=.true.;receipt=local
+    local%source_policy=policy_kind;local%bounded_policy=bounded_policy;local%valid=.true.;receipt=local
   end subroutine
   subroutine consume_arrival_source_evaluation(receipt,request,accepted,config,context,node,day,wet,kh,shape,x,w, &
-      prior_work,limit,source,binding_work,enclose_past_excess)
+      prior_work,limit,source,binding_work,enclose_past_excess,past_excess_policy)
     type(arrival_source_evaluation_t),intent(inout)::receipt
     type(soil_water_solve_request_t),intent(in)::request
     type(macropore_continuation_state_t),intent(in)::accepted
@@ -100,14 +104,19 @@ contains
     type(arrival_source_result_t),intent(out)::source
     integer,intent(out)::binding_work
     logical,intent(in),optional::enclose_past_excess
-    logical::available,bounded_policy
+    integer,intent(in),optional::past_excess_policy
+    logical::available,bounded_policy,policy_ok
+    integer::policy_kind
     source=arrival_source_result_t();binding_work=0;bounded_policy=.false.
-    if(present(enclose_past_excess))bounded_policy=enclose_past_excess
+    call resolve_arrival_source_policy(enclose_past_excess,past_excess_policy,policy_kind,policy_ok)
+    bounded_policy=policy_kind/=ARRIVAL_SOURCE_ORIGINAL
     available=receipt%valid;receipt%valid=.false.
+    if(.not.policy_ok)return
     if(limit<1.or.limit>20000)return
     if(.not.charge())return
     if(.not.available)return
     if(bounded_policy.neqv.receipt%bounded_policy)return
+    if(policy_kind/=receipt%source_policy)return
     if(.not.charge())return
     if(prior_work/=receipt%mint_end_work.or.prior_work<0.or.prior_work>20000)return
     if(.not.charge())return
@@ -176,7 +185,7 @@ contains
     macro_row=self%macro_row;inventory=self%inventory
   end subroutine
   subroutine prepare_static_prefix_arrival(request,accepted,geometry,config,inflow,shape,parallel,x,w, &
-      saturated,prior_work,prepared,report,work_limit,grown_context,source_evaluation,enclose_past_excess)
+      saturated,prior_work,prepared,report,work_limit,grown_context,source_evaluation,enclose_past_excess,past_excess_policy)
     type(soil_water_solve_request_t),intent(in)::request
     type(macropore_continuation_state_t),intent(in)::accepted
     type(macropore_geometry_result_t),intent(in)::geometry
@@ -190,6 +199,7 @@ contains
     type(grown_arrival_context_t),intent(in),optional::grown_context
     type(arrival_source_evaluation_t),intent(inout),optional::source_evaluation
     logical,intent(in),optional::enclose_past_excess
+    integer,intent(in),optional::past_excess_policy
     type(arrival_source_evaluation_t)::local_evaluation
     type(arrival_preparation_t)::local
     type(arrival_source_result_t)::source
@@ -316,11 +326,11 @@ contains
     if(present(source_evaluation))then
       if(.not.present(grown_context))return
       call consume_arrival_source_evaluation(local_evaluation,request,accepted,config,grown_context,1,day,wet(1), &
-        saturated%horizontal_conductivity(1),shape(1),x,w,prior_work,remaining,source,binding_work,enclose_past_excess)
+        saturated%horizontal_conductivity(1),shape(1),x,w,prior_work,remaining,source,binding_work,enclose_past_excess,past_excess_policy)
       report%work_used=report%work_used+binding_work
     else if(present(grown_context))then
       call evaluate_grown_arrival_front_source(accepted,config,1,day,wet(1),saturated%horizontal_conductivity(1),shape(1), &
-        x,w,source,remaining,grown_context,enclose_past_excess)
+        x,w,source,remaining,grown_context,enclose_past_excess,past_excess_policy)
       report%work_used=report%work_used+source%work_used
     else
       call evaluate_arrival_front_source(accepted,config,1,day,wet(1),saturated%horizontal_conductivity(1),shape(1), &

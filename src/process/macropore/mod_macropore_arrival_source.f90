@@ -4,6 +4,7 @@ module mod_macropore_arrival_source
   use,intrinsic::iso_fortran_env,only:real64,int64
   use,intrinsic::iso_c_binding,only:c_double
   use,intrinsic::ieee_arithmetic,only:ieee_is_finite
+  use mod_macropore_two_sided_excess,only:two_sided_excess_report_t,enclose_two_sided_past_excess
   use mod_macropore_excess_enclosure,only:excess_enclosure_result_t,enclose_positive_past_excess
   use mod_macropore_continuation_state,only:macropore_continuation_state_t
   use mod_macropore_history_reference,only:macropore_history_reference_config_t, &
@@ -21,7 +22,7 @@ module mod_macropore_arrival_source
     real(real64)::p1_end=0,p2_eta=0,p2_end=0,mean_lower=0,negative_curvature=0,cut_margin=0
     real(real64)::mean_at_fraction=0
     real(real64)::past_excess=0,rate_error=0,past_crossing_margin=huge(1d0),mean_error=0
-    integer::enclosed_supports=0
+    integer::enclosed_supports=0,two_sided_supports=0
     integer::past_darcy_certified=0
     real(real64)::past_darcy_margin=huge(1d0)
   end type
@@ -49,6 +50,8 @@ module mod_macropore_arrival_source
   contains
     procedure,public::birth_reference=>evaluate_planned_birth_reference
   end type
+  integer,parameter,public::ARRIVAL_SOURCE_ORIGINAL=0,ARRIVAL_SOURCE_ONE_SIDED=1,ARRIVAL_SOURCE_TWO_SIDED=2
+  public::resolve_arrival_source_policy
   public::evaluate_arrival_front_source
   public::evaluate_grown_arrival_front_source
   public::prepare_grown_arrival_context
@@ -68,6 +71,25 @@ module mod_macropore_arrival_source
     end function
   end interface
 contains
+
+  pure subroutine resolve_arrival_source_policy(enclose_past_excess,past_excess_policy,policy,ok)
+    logical,intent(in),optional::enclose_past_excess
+    integer,intent(in),optional::past_excess_policy
+    integer,intent(out)::policy
+    logical,intent(out)::ok
+    policy=ARRIVAL_SOURCE_ORIGINAL;ok=.false.
+    if(present(enclose_past_excess))then
+      if(enclose_past_excess)policy=ARRIVAL_SOURCE_ONE_SIDED
+    endif
+    if(present(past_excess_policy))then
+      if(past_excess_policy<ARRIVAL_SOURCE_ORIGINAL.or.past_excess_policy>ARRIVAL_SOURCE_TWO_SIDED)return
+      if(present(enclose_past_excess))then
+        if(enclose_past_excess.neqv.(past_excess_policy/=ARRIVAL_SOURCE_ORIGINAL))return
+      endif
+      policy=past_excess_policy
+    endif
+    ok=.true.
+  end subroutine
   subroutine bound_grown_arrival_front_source(accepted,config,node,end_day,new_wet,kh,shape,flux_nodes,flux_weights, &
       context,result,work_limit)
     type(macropore_continuation_state_t),intent(in)::accepted
@@ -526,7 +548,7 @@ contains
     ok=all(transfer(a,[0_int64],size(a))==transfer(b,[0_int64],size(b)))
   end function
   subroutine evaluate_grown_arrival_front_source(accepted,config,node,end_day,new_wet,kh,shape,flux_nodes,flux_weights, &
-      result,work_limit,context,enclose_past_excess)
+      result,work_limit,context,enclose_past_excess,past_excess_policy)
     type(macropore_continuation_state_t),intent(in)::accepted
     type(macropore_history_reference_config_t),intent(in)::config
     integer,intent(in)::node
@@ -535,6 +557,10 @@ contains
     integer,intent(in),optional::work_limit
     type(grown_arrival_context_t),intent(in),optional::context
     logical,intent(in),optional::enclose_past_excess
+    integer,intent(in),optional::past_excess_policy
+    integer::policy_kind
+    real(real64)::support_upper,support_error
+    type(two_sided_excess_report_t)::two_sided_report
     logical::bounded_policy,ratio_ready
     type(excess_enclosure_result_t)::enclosure
     type(material_age_cache_t)::prefix
@@ -553,8 +579,9 @@ contains
     real(real64)::part_bound,uniform_mean_error,seed_sum,pending_clock_upper,domination_ratio
     logical::ok,alive,whole,dominated
     result=arrival_source_result_t();limit=20000;alive=.true.
-    bounded_policy=.false.
-    if(present(enclose_past_excess))bounded_policy=enclose_past_excess
+    call resolve_arrival_source_policy(enclose_past_excess,past_excess_policy,policy_kind,ok)
+    if(.not.ok)return
+    bounded_policy=policy_kind/=ARRIVAL_SOURCE_ORIGINAL
     if(present(work_limit))limit=work_limit
     if(limit<1.or.limit>20000.or..not.accepted%ready())return
     if(.not.allocated(accepted%material_history).or.accepted%num_domains/=1)return
@@ -675,6 +702,28 @@ contains
               endif
               if(bounded_policy.and.ratio_ready.and.domination_ratio>=1)then
                 if(.not.room())return
+                if(policy_kind==ARRIVAL_SOURCE_TWO_SIDED)then
+                  if(.not.tick())return
+                  support_upper=max(context%birth_slope_upper(idx),pending_clock_upper)
+                  support_error=(Terror+128*epsilon(1d0)/(1-128*epsilon(1d0))*(Tnow+Terror)+ &
+                    support_upper*8*epsilon(1d0)*max(1d0,abs(end_day)))*(1+512*epsilon(1d0))
+                  if(.not.room())return
+                  call enclose_two_sided_past_excess(ratio_ready,clock_min,support_upper,support_error,A,alpha, &
+                    past_speed,past_tau,span,past_base,Dcoef,flux_nodes,flux_weights,dt,size(h%frames), &
+                    enclosure,two_sided_report,limit-result%work_used)
+                  result%work_used=result%work_used+enclosure%work_used
+                  if(enclosure%status==2)then
+                    result%status=2;return
+                  endif
+                  if(enclosure%valid.and.enclosure%selected)then
+                    past_extra=past_extra+enclosure%midpoint
+                    rate_error=rate_error+enclosure%error
+                    result%enclosed_supports=result%enclosed_supports+1
+                    result%two_sided_supports=result%two_sided_supports+1
+                    cycle
+                  endif
+                  if(.not.room())return
+                endif
                 call enclose_positive_past_excess(domination_ratio,ratio_ready,past_speed,past_tau,span,past_base, &
                   Dcoef,flux_weights,dt,size(h%frames),result%work_used,enclosure,limit-result%work_used)
                 result%work_used=result%work_used+enclosure%work_used
