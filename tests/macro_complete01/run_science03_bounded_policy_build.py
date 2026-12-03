@@ -5,6 +5,7 @@ from run_science03 import REPO,COMPILER,command,sha
 from run_science03_geometry import RES
 from run_science03_cold_material import PREVIOUS
 ROOT=PREVIOUS.parent;RAW=ROOT/'bounded-policy';RAW.mkdir(exist_ok=True)
+BASE_CACHE=ROOT/'refinement128-runtime'
 GROW='src/process/macropore/mod_macropore_growing_history_exchange.f90'
 PROVIDER='src/runtime/mod_macropore_pooled_material_provider.f90'
 RUNTIME='src/runtime/mod_macropore_single_column_runtime.f90'
@@ -57,8 +58,8 @@ def sources():
     return {GROW:x,PROVIDER:y,RUNTIME:z}
 
 def run(opt):
-    prior=json.loads((ROOT/'refinement128-runtime'/(opt+'-dependency-build.json')).read_text());entries=prior['objects'];compiler_sha=sha(COMPILER)
-    worker=Path(RES[opt]['path'])/'worker-science03-bounded-policy';worker.mkdir(exist_ok=True)
+    prior=json.loads((BASE_CACHE/(opt+'-dependency-build.json')).read_text());entries=prior['objects'];compiler_sha=sha(COMPILER)
+    worker=Path(RES[opt]['path'])/('worker-science03-'+RAW.name);worker.mkdir(exist_ok=True)
     path=RAW/(opt+'-dependency-build.json')
     result=json.loads(path.read_text()) if path.exists() else dict(objects=[],complete=False,worker=str(worker),compiler_sha256=compiler_sha,
         scope='Fresh complete198sourceprivate closure; changed optional public source/step/provider arguments, no cached dependent objects reused.',full_macro_goal_achieved=False)

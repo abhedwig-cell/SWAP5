@@ -6,6 +6,7 @@ from run_science03_cold_material import PREVIOUS
 from run_science03_geometry import RES
 ROOT=PREVIOUS.parent;RAW=ROOT/'refinement128-private-diagnostic';RAW.mkdir(exist_ok=True)
 PRIOR=ROOT/'refinement128-private'
+FRESH_ABI=False
 def run(opt):
     prior=json.loads((PRIOR/(opt+'-result.json')).read_text());entries=prior['build']['objects'];ch=sha(COMPILER)
     dest=RAW/(opt+'-001');dest.mkdir();worker=Path(RES[opt]['path'])/('worker-science03-'+RAW.name);worker.mkdir()
@@ -13,9 +14,9 @@ def run(opt):
         assert sha(REPO/e['source'])==e['source_sha256'] and sha(e['object'])==e['object_sha256'] and ch==e['compiler_sha256']
         for p,h in e['modules'].items():assert sha(p)==h;shutil.copyfile(p,worker/Path(p).name)
     assert sha(prior['object'])==prior['object_sha256']
-    replacements={'src/process/macropore/mod_macropore_growing_history_exchange.f90':prior['object']};records=[]
+    replacements={} if FRESH_ABI else {'src/process/macropore/mod_macropore_growing_history_exchange.f90':prior['object']};records=[]
     for label in ('src/runtime/mod_macropore_single_column_runtime.f90','src/transaction/mod_transaction_reference.f90'):
-        e=next(e for e in entries if e['source']==label);text=(REPO/label).read_text(encoding='utf-8')
+        e=next(e for e in entries if e.get('original_source',e['source'])==label);text=(REPO/e['source']).read_text(encoding='utf-8')
         if label.endswith('mod_transaction_reference.f90'):
             marker='      result%temporal_error = terr';assert text.count(marker)==1
             text=text.replace(marker,marker+"\n      write(0,*)'REFINE128_TEMPORAL ',t0,attempt_dt,terr,policy%temporal_tolerance")
@@ -27,9 +28,9 @@ def run(opt):
         cr=command([COMPILER,*flags,'-c',src,'-o',obj],worker);assert cr['returncode']==0,cr
         for p,h in e['modules'].items():assert sha(worker/Path(p).name)==h,'Diagnostic changed ABI'
         replacements[label]=obj;records.append(dict(source=str(src),source_sha256=sha(src),object=str(obj),object_sha256=sha(obj),compile=cr))
-    program=prior['driver'];assert sha(program['object'])==program['object_sha256']
+    program=prior if FRESH_ABI else prior['driver'];assert sha(program['object'])==program['object_sha256']
     exe=worker/'diagnostic.exe';rsp=worker/'link.rsp'
-    rsp.write_text('\n'.join('"'+str(a).replace('\\','/')+'"' for a in [*flags,*[replacements.get(e['source'],e['object']) for e in entries[:-1]],program['object'],'-o',exe])+'\n')
+    rsp.write_text('\n'.join('"'+str(a).replace('\\','/')+'"' for a in [*flags,*[replacements.get(e.get('original_source',e['source']),e['object']) for e in entries[:-1]],program['object'],'-o',exe])+'\n')
     link=command([COMPILER,'@'+str(rsp)],worker);assert link['returncode']==0,link
     args=prior['trial']['argv'].copy();args[0]=str(exe);args[4]=str(dest)
     os.environ['SWAP5_DIAG_MATERIAL_EVENTS']='1';os.environ['SWAP5_DIAG_YOUNG_BOUND']='1'
