@@ -5626,7 +5626,7 @@
     }
   ],
   "tillage52_user_scope_exclusion": {
-    "status": "EXCLUDED_BY_EXPLICIT_USER_SCOPE_IMPLEMENTED_EARLY_READER_REFUSAL_LOCAL_VERIFICATION_PENDING",
+    "status": "EXCLUDED_BY_USER_SCOPE_CANONICALLY_ADMITTED",
     "user_instruction": "Niet verder werken aan SWTILL=1 met SWBOTB=9; sluit uit als optie.",
     "combination": {
       "SWTILL": 1,
@@ -5638,7 +5638,75 @@
     "model_periods_for_excluded_combination_selected": 0,
     "existing_original_negative_evidence_preserved": true,
     "physics_or_native_format_changed": false,
+    "canonical_admission": true,
+    "next_action": "Do not select further model periods for excluded tillage9. Continue remaining nonmacro migration.",
+    "actual_merge": "322cc1716fb2b17c1814bede659124979accc9eb",
+    "admission_data": "644a153e51df58e9aacc4308bed1e914a1711da9",
+    "receipt": "TILLAGE52_MERGE_RECEIPT_V1.json"
+  },
+  "tillage51_actual_admission": {
+    "status": "ACTUAL_CANONICAL_THERMAL51_ADMISSION_VERIFIED",
+    "actual_merge": "f1274848b797eeccede0df9cac6a3a404be8d080",
+    "data": "6241dabb2ea1fa0bfb144ff6a8e0cd92920b11af",
+    "receipt": "TILLAGE51_MERGE_RECEIPT_V1.json"
+  },
+  "hourly_tillage53": {
+    "status": "SELECTED_WINDOWS_CONSTANT_LOCAL_LAWS_NATIVE_PUBLIC_PASS_UNADMITTED_PORTABLE_AND_OTHER_TEMPERATURES_PENDING",
+    "selected_summary": {
+      "status": "TWO_WINDOWS_CONSTANT_ACTIVE_ROOT_POND_POLICY_CONTEXTS_ORIGINAL_LAWS_BALANCE_NATIVE_PUBLIC_GUARDS_PASS_NOT_ADMITTED",
+      "actual_physical_binary_producer": "a023a8936ff4d88429f4fc18d80426de291937fe",
+      "actual_corrected_scientific_reader": "5921748a0879ddf1efa943ff3690df3d58b325f7",
+      "actual_compiled_control_observer": "122e9f2f5835633541ef9788501c37eb343917dc",
+      "actual_fixed_public_reader": "1190346894e7c5e47afec812df1a5553a74c694f",
+      "primary_days": 70,
+      "nonzero_root_carry_days": 70,
+      "exact_own_cold_windows": 16,
+      "compiled_refusals": 92,
+      "genuine_compiled": 8,
+      "public_endpoints": 8,
+      "early_whole_public_refusals": 44,
+      "policy": "tillage-strict-water-1e-12-pond-jacobian48-v2",
+      "scientific_day_and_prefix_water_limit_cm": "1e-10",
+      "strict_and_tight_failure_data": "1f892bc2af0bf44072197fc95990bf4edc3ec2c0",
+      "input_source": "TILLAGE53_ACTIVE_ROOT_INPUT_STRICT_BALANCE_FAILURES_AND_TIGHT_CENSORS_RAW_V5:work/t53iv5",
+      "earlier_codec_observer_and_public_constructor_failures_preserved": true,
+      "original_BUILD_or_native_rebound": false,
+      "original_full_periods_reexecuted_for_reader_or_constructor_corrections": false,
+      "Ubuntu_qualification": false,
+      "other_temperature_routes_qualified": false,
+      "canonical_admission": false,
+      "controls": [
+        {
+          "optimization": "O0",
+          "current_reader": "1190346894e7c5e47afec812df1a5553a74c694f",
+          "actual_binary_producer": "a023a8936ff4d88429f4fc18d80426de291937fe",
+          "actual_BUILD_sha256": "931389fd5fbd0315c14923b0d503a9d448de111de32061eb37c55af984db68db",
+          "compiled_refusals": 46,
+          "genuine_compiled": 4,
+          "public_endpoints": 4,
+          "early_refusals": 22
+        },
+        {
+          "optimization": "O2",
+          "current_reader": "1190346894e7c5e47afec812df1a5553a74c694f",
+          "actual_binary_producer": "a023a8936ff4d88429f4fc18d80426de291937fe",
+          "actual_BUILD_sha256": "de25ef0e485bd55cb2d7ebbb0d7ec4eee90b82161d2c68667eefa9c734d0fe1d",
+          "compiled_refusals": 46,
+          "genuine_compiled": 4,
+          "public_endpoints": 4,
+          "early_refusals": 22
+        }
+      ]
+    },
+    "data": "2bbb8f222a8abb4748918cb978756cdd9c88a769",
+    "actual_canonical_parent": "322cc1716fb2b17c1814bede659124979accc9eb",
+    "other_temperature_routes": "ORIGINAL_COMPONENT_INPUT_DISCOVERY_ONLY_DYNAMIC_QUALIFICATION_PENDING",
+    "Ubuntu": "PENDING",
+    "original_failures_and_censors_preserved": true,
+    "current_source_guard53_admitted": false,
+    "whole_functional_completion": "PARTIAL_DENOMINATOR_UNKNOWN",
+    "whole_scientific_equivalence": "NOT_QUALIFIED",
     "canonical_admission": false,
-    "next_action": "Verify early refusal for inline and named BBC9 without starting compilers/models; preserve unaffected ordinary paired9 and active tillage1..8 selections. Admit explicit restriction, then continue remaining nonmacro work."
+    "next_action": "Local analytical and numerical hourly root O0/O2 changed contexts, then portable qualification and current source admission. No unchanged full period replay."
   }
 }

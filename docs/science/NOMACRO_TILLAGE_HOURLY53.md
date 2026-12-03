@@ -45,3 +45,15 @@ The next explicitly labelled software control selects that retained original
 option and keeps SWOXYGEN0. Do not import its physical oxygen2 setting, which
 remains outside the admitted active-tillage domain. No scientific constant is
 invented and no physical equation or acceptance bound changes.
+
+Selected Windows constant contexts now pass the original laws, cumulative
+water limit, typed nonzero root recovery and current public controls. Their
+actual producera023a8936ff4d88429f4fc18d80426de291937fe remains unchanged;
+current constructor1190346894e7c5e47afec812df1a5553a74c694f adds only early
+root validation, with exact program inversion and no full-period repetition.
+The strict-prefix failures, tight-target180s censors, first codec reader failure
+and first public constructor failure retain their original roles. Data
+2bbb8f222a8abb4748918cb978756cdd9c88a769 owns this local evidence. It does
+not admit other temperature routes, Ubuntu or the whole tillage/weather family.
+Physical oxygen2 remains outside the current tillage admission; this is not
+a new claim that the original option is scientifically invalid.

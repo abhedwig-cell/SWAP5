@@ -1,0 +1,93 @@
+{
+  "status": "ACTUAL_CANONICAL_USER_SCOPE52_EXCLUSION_ADMISSION_VERIFIED_FROM_GENUINE_ACTUAL_HEAD_EXECUTIONS",
+  "canonical_admission": true,
+  "actual_PR": 1845,
+  "previous_canonical": "f1274848b797eeccede0df9cac6a3a404be8d080",
+  "qualified_candidate": "7b65a725f3a59f09ebac0c293d523589350cf5a0",
+  "synthetic_merge": "92686d98c1b2a38cf26f5bddd05a47145f3e5ec8",
+  "actual_merge": "322cc1716fb2b17c1814bede659124979accc9eb",
+  "ordered_parents": [
+    "f1274848b797eeccede0df9cac6a3a404be8d080",
+    "7b65a725f3a59f09ebac0c293d523589350cf5a0"
+  ],
+  "whole_tree": "bfc73a2ef9e30dc50bbc757980f02c52b3c3f23b",
+  "actual_source_anchor": "53d447125fe10294ec713d2d3fb95543299ba2e7",
+  "qualified_raw_data": "626874a34eb5f956f3e7804710e2f8496bda81f5",
+  "qualified_raw_records": {
+    "TILLAGE52_EXPLICIT_USER_EXCLUSION_INPUT_ONLY_RAW_V1": {
+      "sha256": "5c963c13d8b99a931f6ae96776ba108b83613c4969da5c3067e29441be7f1a56",
+      "bytes": 528561,
+      "manifest_sha256": "17bb4d754b336f5e23c733163b8911d789bd7c707dc76830dbe1441a0453a6bc"
+    }
+  },
+  "current_source_controls_data": "cdb7e2460fa5cd736cefe6a2255992dbf18fa248",
+  "current_source_controls_archive_sha256": "cdefd01ad979f26116aab31df07ee4eeb374bf87a842e1de2cbf43600dc88df1",
+  "premerge_CI_data": "3d2013da33741b5bb0630eefa34e8d49422c82ba",
+  "premerge_CI_archive_sha256": "99369f69d1ecfe4e00d7237207c80c8d00a2f9135deadb24b597bb2eb2b052ec",
+  "actual_commands": {
+    "CURRENT_SOURCE01_PUBLIC": {
+      "record": "TILLAGE52_CURRENT_SOURCE01_PUBLIC_V1.json",
+      "record_sha256": "cd068a11630daded243371b1c3e2a661fa5621acc83df9b054e801871da132f4",
+      "stdout_sha256": "cddcf32702e6143ba04ce325be879c2605b264fa1271aff1cab1ed5f79466dd8",
+      "seconds": 300.7673464003019,
+      "actual_HEAD": "7b65a725f3a59f09ebac0c293d523589350cf5a0",
+      "raw_custody": "TILLAGE52_CURRENT_SOURCE_ADMISSION_CONTROLS_RAW_V1"
+    },
+    "CURRENT_SOURCE01_PUBLICATION": {
+      "record": "TILLAGE52_CURRENT_SOURCE01_PUBLICATION_V1.json",
+      "record_sha256": "8d4ceab99d9e0c80d893eeb734587086617bd94a992f3e0937a74e5b1888c8d7",
+      "stdout_sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7",
+      "seconds": 300.77612760011107,
+      "actual_HEAD": "7b65a725f3a59f09ebac0c293d523589350cf5a0",
+      "raw_custody": "TILLAGE52_CURRENT_SOURCE_ADMISSION_CONTROLS_RAW_V1"
+    },
+    "ACTUAL_MERGE1_PUBLIC": {
+      "record": "TILLAGE52_ACTUAL_MERGE1_PUBLIC_V1.json",
+      "record_sha256": "2fd991f8e359260f5c7941ffd44c748d84046590f7f9d874820813d9b354f4f7",
+      "stdout_sha256": "f1b2aedaf39c9e29355fd1b0ff5307eaba8387b5b5969b13f6c7a321aaced9dd",
+      "seconds": 195.5199037003331,
+      "actual_HEAD": "322cc1716fb2b17c1814bede659124979accc9eb",
+      "raw_custody": "TILLAGE52_ADMISSION_RAW_V1"
+    },
+    "ACTUAL_MERGE1_PUBLICATION": {
+      "record": "TILLAGE52_ACTUAL_MERGE1_PUBLICATION_V1.json",
+      "record_sha256": "6835c6c05915d36e7dff87881f6c7e275455f4b8b217d6b3090a38fe62088fbc",
+      "stdout_sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7",
+      "seconds": 195.56245770025998,
+      "actual_HEAD": "322cc1716fb2b17c1814bede659124979accc9eb",
+      "raw_custody": "TILLAGE52_ADMISSION_RAW_V1"
+    }
+  },
+  "successful_PR_workflows": 14,
+  "successful_PR_checks": 28,
+  "skipped_PR_checks": 17,
+  "successful_canonical_push_workflows": 4,
+  "successful_canonical_push_jobs": 5,
+  "skipped_canonical_push_jobs": 16,
+  "terminal_PR_original_HTTP_logs": 28,
+  "terminal_canonical_original_HTTP_logs": 5,
+  "excluded_combination": "SWTILL=1 with SWBOTB=9",
+  "classification": "EXCLUDED_BY_USER_SCOPE_NOT_A_REMAINING_MIGRATION_GAP",
+  "inline_and_named_input_refusals": 2,
+  "ordinary_paired9_selections_preserved": 6,
+  "positive_tillage_renderers_byte_exact": 2,
+  "excluded_combination_model_periods_selected": 0,
+  "inherited_canonical51_admission": "6241dabb2ea1fa0bfb144ff6a8e0cd92920b11af",
+  "historical_negative_roles_preserved": true,
+  "original_SOURCE_BUILD_or_reader_identities_rebound": false,
+  "control_custody_expected_location_failure_and_correction_preserved": true,
+  "HTTP_capture_filename_collision_preserved": true,
+  "physical_equations_changed": false,
+  "native_format_changed": false,
+  "acceptance_limits_changed": false,
+  "model_or_compiler_executions_during_current_scope_checks": 0,
+  "observed_custodian_HEAD": "a023a8936ff4d88429f4fc18d80426de291937fe",
+  "frozen_owner_executed_on_later_HEAD": false,
+  "source_or_HEAD_projected": false,
+  "named_release_readiness": "QUALIFIED_TECHNICAL_ONLY_FIXED_RC3",
+  "functional_completeness": "PARTIAL_DENOMINATOR_UNKNOWN",
+  "scientific_equivalence": "NOT_QUALIFIED",
+  "historical_family_and_gap_counts": "UNKNOWN",
+  "next_independent_batch": "Original detailed-weather active tillage53 with actual saved root carry; preserve all input/link/strict-prefix failures, use explicit existing tight policy and unchanged science limits.",
+  "goal_remains_active": true
+}
