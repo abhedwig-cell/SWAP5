@@ -1013,6 +1013,8 @@ end module plant_interface""")
     patched=ria_weather_build(output,project,patched)
     from active_tillage43 import apply_build as tillage_build
     patched=tillage_build(output,donor_build,project,patched)
+    from tillage_weather53 import apply_build as tillage_weather_build
+    patched=tillage_weather_build(output,project,patched)
     if source_only:
         # Actual production emitters, stopped before the first compiler call.
         # This is evidence eligibility, never a compiled/model PASS or BUILD.
@@ -1147,6 +1149,9 @@ end module plant_interface""")
     from active_tillage43 import metadata as tillage_metadata
     tillage=tillage_metadata(project)
     if tillage is not None:build_identity['active_tillage43']=tillage
+    from tillage_weather53 import metadata as tillage_weather_metadata
+    tillage_weather=tillage_weather_metadata(project)
+    if tillage_weather is not None:build_identity['tillage_weather53']=tillage_weather
     from implicit_conductivity import metadata as implicit_metadata
     implicit_policy=implicit_metadata(project)
     if implicit_policy is not None:build_identity['implicit_conductivity']=implicit_policy

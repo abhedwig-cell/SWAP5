@@ -1,0 +1,30 @@
+# Active tillage with original detailed weather
+
+The original reader accepts six zero-day O0/O2 initializations combining
+hourly weather with constant, analytical or numerical temperature and active
+tillage on a zero-flux bottom boundary6. Original input discovery and sixteen
+input refusals are preserved at53a81e20bf907ef07162db2631072dd7f2d8e2fc.
+The inputs are explicitly synthetic software compositions using exact retained
+forcing and tillage parameters. They are not historical field calibration.
+
+This work composes the original saved root-stress factors
+MOD_re_global.alpwetnoddrz and alpdrynodrtz with the existing coupled tillage
+state. The108-byte typed carry precedes the unchanged tillage envelope.
+A separate hourly-tillage outer codec and domain prevent cross-composition
+native reuse. Apply original saved values before initial output and before
+continuation; retain strict receipt checks and transactional rollback.
+No uptake, root growth, tillage, reconsolidation or hydraulic law changes.
+
+The first implemented domain uses SWMETDETAIL1, SWETR0, SWRAIN0, SWDIVIDE1,
+inline SWBOTB6 and the existing explicit saturated reference48 and strict
+water policy. SWTILL1 with SWBOTB9 remains excluded by explicit user scope.
+Daily-weather routes must retain their exact generated physical source.
+
+Implementation is preliminary. Required next evidence: local O0/O2 changed
+composition prefixes, independently observed root carry and tillage laws,
+exact own cold fields and outputs, compiled corrupt-prefix refusals with
+genuine controls, public transaction/refusal checks and portable qualification.
+No frozen52 owner may run on this changed HEAD. Actual canonical52 receipt
+must be established separately from its real candidate/merge executions.
+Whole functional closure remains PARTIAL_DENOMINATOR_UNKNOWN, scientific
+equivalence NOT_QUALIFIED and fixed named RC3 readiness unchanged.
