@@ -428,7 +428,8 @@ contains
         if(remaining<=0)then
           valid=charge(1);return
         endif
-        call prepare_grown_arrival_context(accepted,config,1,begin+request%step_duration,grown_context,context_report,remaining)
+        call prepare_grown_arrival_context(accepted,config,1,begin+request%step_duration,grown_context,context_report,remaining, &
+          bound_only=try_bound)
         used=used+context_report%work_used;report%work_used=used
         if(.not.context_report%valid)then
           alive=.false.;report%status=context_report%status;report%stage='grown-context-prepare';return
@@ -445,6 +446,18 @@ contains
           if(.not.alive)return
           if(positive)then
             upper_sign_proven=.true.;s=arrival_source_result_t();return
+          endif
+          ! Complete the same paid immutable root preparation. The original
+          ! raw-history extraction and endpoint derivatives are not repeated.
+          ! All fresh revisits, polynomial and birth-plan work stay charged.
+          remaining=limit-used
+          if(remaining<=0)then
+            valid=charge(1);return
+          endif
+          call complete_grown_arrival_context(grown_context,context_report,remaining)
+          used=used+context_report%work_used;report%work_used=used
+          if(.not.context_report%valid)then
+            alive=.false.;report%status=context_report%status;report%stage='grown-context-complete';return
           endif
         endif
         remaining=limit-used
