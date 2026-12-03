@@ -39853,5 +39853,26 @@
     "actual_PR": 1840,
     "actual_immutable_admission": "9cd42ff3bfc31cd1b62373f3a909d8c0ccc2056e",
     "receipt": "TILLAGE47_MERGE_RECEIPT_V1.json"
+  },
+  "tillage48_actual_admission": {
+    "actual_PR": 1841,
+    "actual_canonical": "2bac2eb673ce830d43f5fe51b58d28ad52b0274e",
+    "canonical_admission": true,
+    "receipt": "TILLAGE48_MERGE_RECEIPT_V1.json",
+    "admission_data": "456823a8f8fa88f555d61ff2bd655301f4d70a5e"
+  },
+  "tillage_original_depth49": {
+    "status": "SOURCE_IMPLEMENTED_FOCUSED_CURRENT_NATIVE_QUALIFICATION_PENDING",
+    "original_source_sha256": "731a873e0aa5ac25626a6d392c1668e66e57ee3fdc1d94b3eab127b8e343a486",
+    "original_active_initializations": 10,
+    "original_density_observations": 210,
+    "exact_prior_reader_forms": 21,
+    "physical_reference": "tillage-saturated-redistribution-reference48-v1",
+    "physical_equations_changed": false,
+    "original_zero_event_fallback_explicit": true,
+    "new_current_native_profiles_executed": false,
+    "new_full35day_periods_selected": 0,
+    "canonical_admission": false,
+    "contract": "docs/science/NOMACRO_TILLAGE_ORIGINAL_DEPTH49_CONTRACT_20261203.md"
   }
 }
