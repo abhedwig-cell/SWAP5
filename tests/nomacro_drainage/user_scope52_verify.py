@@ -13,7 +13,7 @@ R=Path(__file__).resolve().parents[2]
 PARENT='f1274848b797eeccede0df9cac6a3a404be8d080'
 REVIEWED='1066359c3f76e9f99840ed248651b38356189c08'
 SELF='tests/nomacro_drainage/user_scope52_verify.py'
-SEALED='53d447125fe10294ec713d2d3fb95543299ba2e7'
+SEALED='b798126353a6a1dc43dd45747fa32f06e3da9689'
 PREFIX='integration/f-ci/nomacro-complete01/'
 SHA=lambda raw:hashlib.sha256(raw).hexdigest()
 git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
