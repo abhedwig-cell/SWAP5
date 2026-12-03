@@ -1,0 +1,22 @@
+{
+  "status": "SELECTED_AFTER_EXACT_READ_ONLY_PHYSICAL_COUNTERS",
+  "baseline": "7b716c670b",
+  "measured_physical_work": [
+    17691,
+    15190,
+    16381
+  ],
+  "selection": [
+    "Real active full-step rejection under reduced cap17688, same-workspace smaller retry, direct smaller retry and own refusal-file cold smaller retry",
+    "Actual same-process step13->14commit then one15continuation, own14checkpoint new-process cold15comparison"
+  ],
+  "limits": {
+    "route_seconds": 20,
+    "work_never_exceeds": 20000,
+    "rejection_cap": 17688,
+    "original_cell_gate_cm": 2e-15
+  },
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "full_macro_goal_achieved": false
+}
