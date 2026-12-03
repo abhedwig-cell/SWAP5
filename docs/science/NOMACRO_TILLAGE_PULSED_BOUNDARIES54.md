@@ -45,3 +45,10 @@ coverage, exact cold endpoints, real compiled refusals and public transaction
 and early-refusal controls. Preserve failures and censors. Inherit unchanged
 qualified periods through genuine53 custody; never execute the frozen53 source
 owner on changed54 HEAD. Qualification and canonical admission of54 are pending.
+
+The initial original ReadSWAP/tillage probes now accept all six O0/O2 thermal
+inputs and210 original density-law observations independently pass from Git
+archive bytes. All three observed preimplementation frontends refuse the retained
+root2 crop structure. This establishes a concrete implementation task; it does
+not qualify the full crop reader or coupled dynamics. Original inputs, outputs
+and the frontend refusals are retained at `e212ea4bb76344c91d42797981080546ab32704a`.
