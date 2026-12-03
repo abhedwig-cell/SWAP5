@@ -38,8 +38,8 @@ try:
   public=transactions(inputs,bundle,a.reference_work,profile,a.output/(label+'p'),14)
   refusals=early(inputs,bundle,a.reference_work,Path(public['actual_current_reader_checkpoint']),a.output/(label+'e'),False,15)
   item.update(status='THERMAL_TILLAGE51_PHYSICAL_NATIVE_PUBLIC_AND_EARLY_SEAMS_PASS_NOT_ADMITTED',actual_BUILD_sha256=H((bundle/'BUILD.json').read_bytes()),actual_profile_RESULT_sha256=H((profile/'RESULT.json').read_bytes()),science=science,temperature=temperature,compiled=guards,public=public,early=refusals);save()
-  print('CURRENT_INLINE_TILLAGE50_CONTEXT_PASS',a.optimization,row['case'],flush=True)
- q.update(status='FOUR_CURRENT_INLINE_TILLAGE50_PREFIXES_NATIVE_PUBLIC_EARLY_AND_INDEPENDENT_SCIENCE_PASS_NOT_ADMITTED',actual_primary_days=12,actual_own_cold_windows=4,compiled_native_refusals=sum(not v['ready'] for c in q['contexts'] for v in c['compiled']['controls']),compiled_genuine_controls=sum(v['ready'] for c in q['contexts'] for v in c['compiled']['controls']),public_interface_endpoints=sum(c['public']['public_endpoints'] for c in q['contexts']),early_whole_public_refusals=sum(len(c['early']['controls']) for c in q['contexts']))
-except Exception as error:q.update(status='FAILED_CURRENT_INLINE_TILLAGE50_CONTEXT_NOT_QUALIFIED',error=repr(error),traceback=traceback.format_exc());raise
+  print('CURRENT_INLINE_TILLAGE51_CONTEXT_PASS',a.optimization,row['case'],flush=True)
+ q.update(status='EIGHT_CURRENT_THERMAL_TILLAGE51_PERIODS_NATIVE_PUBLIC_EARLY_AND_INDEPENDENT_SCIENCE_PASS_NOT_ADMITTED',actual_primary_days=sum(c['science']['days'] for c in q['contexts']),actual_own_cold_windows=sum(len(c['science']['cold']) for c in q['contexts']),compiled_native_refusals=sum(not v['ready'] for c in q['contexts'] for v in c['compiled']['controls']),compiled_genuine_controls=sum(v['ready'] for c in q['contexts'] for v in c['compiled']['controls']),public_interface_endpoints=sum(c['public']['public_endpoints'] for c in q['contexts']),early_whole_public_refusals=sum(len(c['early']['controls']) for c in q['contexts']))
+except Exception as error:q.update(status='FAILED_CURRENT_INLINE_TILLAGE51_CONTEXT_NOT_QUALIFIED',error=repr(error),traceback=traceback.format_exc());raise
 finally:save()
 print(q['status'],a.optimization,flush=True)
