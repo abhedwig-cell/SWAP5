@@ -35,7 +35,8 @@ module mod_macropore_material_age_cache
   public::build_material_age_cache,evaluate_material_age_cache,evaluate_material_age_cache_mean
 contains
   subroutine build_material_age_cache(ages_at_begin,weights,begin_day,end_day,power,absolute_tolerance, &
-      physics,source,lineage,revision,owner_node,activation_epoch,cache,report,work_limit,mean_absolute_tolerance)
+      physics,source,lineage,revision,owner_node,activation_epoch,cache,report,work_limit,mean_absolute_tolerance, &
+      positive_roots_only)
     real(real64),intent(in)::ages_at_begin(:),weights(:),begin_day,end_day,power,absolute_tolerance
     integer(int64),intent(in)::physics,source,lineage,revision
     integer,intent(in)::owner_node
@@ -44,12 +45,17 @@ contains
     type(material_age_cache_build_t),intent(out)::report
     integer,intent(in),optional::work_limit
     real(real64),intent(in),optional::mean_absolute_tolerance
+    logical,intent(in),optional::positive_roots_only
+    logical::roots_only
     type(material_age_cache_t)::local
     real(real64),allocatable::terms(:,:),tails(:,:),at_begin(:),at_end(:),recent_max(:),ratios(:)
     real(real64)::half,mid_age,r,term,following,analytic,roundoff,sum_abs,depth_scale
     real(real64)::mean_analytic,mean_roundoff,mean_scale,deriv_begin,deriv_end,curvature_begin,margin_scale
     integer::limit,n,i,k,nfar,nrecent,chosen,depth,span
     report=material_age_cache_build_t();limit=20000
+    roots_only=.false.
+    if(present(positive_roots_only))roots_only=positive_roots_only
+    if(roots_only.and..not.present(mean_absolute_tolerance))return
     if(present(work_limit))limit=work_limit
     n=size(weights)
     if(limit<1.or.limit>20000.or.n>20000.or.size(ages_at_begin)/=n)return
@@ -95,7 +101,7 @@ contains
         at_begin(i)=weights(i)/sqrt(ages_at_begin(i))
         at_end(i)=weights(i)/sqrt(ages_at_begin(i)+(end_day-begin_day))
       endif
-      if(ages_at_begin(i)<half)then
+      if(roots_only.or.ages_at_begin(i)<half)then
         nrecent=nrecent+1;local%recent_ages(nrecent)=ages_at_begin(i);local%recent_weights(nrecent)=weights(i)
         recent_max(nrecent)=max(at_begin(i),at_end(i));cycle
       endif
@@ -120,6 +126,12 @@ contains
     depth_scale=real(depth,real64)
     allocate(local%polynomial(0:max_degree));local%polynomial=0
     chosen=-1
+    if(roots_only)then
+      ! Explicit staging for an endpoint inequality: retain the original
+      ! positive roots and use the existing exact-root fallback allowances
+      ! below. No unused series coefficients are generated or charged.
+      chosen=0;analytic=0;roundoff=0;mean_analytic=0;mean_roundoff=0
+    else
     do k=0,max_degree
       if(.not.tick())return
       local%polynomial(k)=pair_sum(terms(:,k),1,nfar)
@@ -176,6 +188,7 @@ contains
         tails(i,k+1)=abs(following)/(1-r)
       enddo
     enddo
+    endif
     if(chosen<0)then
       report%status=3;return
     endif

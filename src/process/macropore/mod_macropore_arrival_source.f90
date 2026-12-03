@@ -207,7 +207,7 @@ contains
       if(.not.ok)result%status=2
     end function
   end subroutine
-  subroutine prepare_grown_arrival_context(accepted,config,node,end_day,context,report,work_limit)
+  subroutine prepare_grown_arrival_context(accepted,config,node,end_day,context,report,work_limit,bound_only)
     type(macropore_continuation_state_t),intent(in)::accepted
     type(macropore_history_reference_config_t),intent(in)::config
     integer,intent(in)::node
@@ -215,13 +215,22 @@ contains
     type(grown_arrival_context_t),intent(out)::context
     type(material_age_cache_build_t),intent(out)::report
     integer,intent(in),optional::work_limit
+    logical,intent(in),optional::bound_only
+    logical::only_bound
     type(grown_arrival_context_t)::local
     integer::limit
     report=material_age_cache_build_t()
+    only_bound=.false.
+    if(present(bound_only))only_bound=bound_only
     call build_history_prefix_age_cache(accepted,config,node,end_day,.5d0,2d-15,local%prefix,report,work_limit, &
-      mean_absolute_tolerance=1d-16)
+      mean_absolute_tolerance=1d-16,positive_roots_only=only_bound)
     if(.not.report%valid)return
     local%origin=accepted;local%config=config;local%owner_node=node;local%end_day=end_day
+    if(only_bound)then
+      ! This immutable context supports only the necessary sign inequality.
+      ! An absent birth plan explicitly forbids physical source/receipt use.
+      local%valid=.true.;context=local;return
+    endif
     limit=20000
     if(present(work_limit))limit=work_limit
     call prepare_birth_reference_plan(local,report,limit)
@@ -448,6 +457,7 @@ contains
     real(real64),intent(in)::day
     ok=.false.
     if(.not.a%valid.or..not.b%valid)return
+    if(.not.allocated(a%birth_frames).or..not.allocated(b%birth_frames))return
     if(.not.same_vector([a%end_day],[b%end_day]))return
     if(.not.context_matches(a,accepted,config,node,day))return
     if(.not.context_matches(b,accepted,config,node,day))return
@@ -533,6 +543,7 @@ contains
         result%stage='grown-context-contract'
         if(.not.tick())return
         if(.not.context_matches(context,accepted,config,node,end_day))return
+        if(.not.allocated(context%birth_frames))return
         prefix=context%prefix
       else
         call build_history_prefix_age_cache(accepted,config,node,end_day,.5d0,2d-15,prefix,built,limit, &

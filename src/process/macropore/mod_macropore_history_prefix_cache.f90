@@ -10,7 +10,7 @@ module mod_macropore_history_prefix_cache
   public::build_history_prefix_age_cache
 contains
   subroutine build_history_prefix_age_cache(accepted,config,node,end_day,power,absolute_tolerance,cache,report,work_limit, &
-      frame_indices,initial_matrix_theta,mean_absolute_tolerance)
+      frame_indices,initial_matrix_theta,mean_absolute_tolerance,positive_roots_only)
     type(macropore_continuation_state_t),intent(in)::accepted
     type(macropore_history_reference_config_t),intent(in)::config
     integer,intent(in)::node
@@ -21,6 +21,7 @@ contains
     integer,intent(in),optional::frame_indices(:)
     real(real64),intent(in),optional::initial_matrix_theta
     real(real64),intent(in),optional::mean_absolute_tolerance
+    logical,intent(in),optional::positive_roots_only
     type(macropore_history_reference_result_t)::reference
     type(material_age_cache_build_t)::built
     real(real64),allocatable::ages(:),weights(:)
@@ -60,7 +61,7 @@ contains
         endif
         call build_material_age_cache(ages,weights,begin_day,end_day,power,absolute_tolerance, &
           h%physics_identity,h%source_rule_identity,h%lineage_id,h%revision+1,node,h%activation_epoch(node),cache,built,remaining, &
-          mean_absolute_tolerance)
+          mean_absolute_tolerance,positive_roots_only)
         report=built;report%work_used=used+built%work_used;return
       endif
       if(.not.reference%constant_geometry)then
@@ -133,7 +134,7 @@ contains
       ! It is scratch, not a replacement for accepted scientific/raw memory.
       call build_material_age_cache(ages,weights,begin_day,end_day,power,absolute_tolerance, &
         h%physics_identity,h%source_rule_identity,h%lineage_id,h%revision+1,node,h%activation_epoch(node),cache,built,remaining, &
-        mean_absolute_tolerance)
+        mean_absolute_tolerance,positive_roots_only)
       report=built;report%work_used=used+built%work_used
     end associate
   contains
