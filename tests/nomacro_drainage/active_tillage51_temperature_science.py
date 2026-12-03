@@ -38,11 +38,13 @@ def observe(profile,inputs):
     start_clock=warm[0]['clock'];start=date.fromisoformat(re.search(r'(?mi)^\s*TSTART\s*=\s*(\d{4}-\d{2}-\d{2})',text)[1])
     for day,row in enumerate(warm):
         assert row['clock']==start_clock+day
-        assert row['daynr']==start.timetuple().tm_yday+max(0,day-1)
+        # Original TimeControl initializes daynr=nint(tstart-timjan1),
+        # then increments at day start: Jan-1 initial receipt is day zero.
+        assert row['daynr']==start.timetuple().tm_yday-1+day
     for cold in q['cold']:
         root=Path(cold['actual_output']);actual=read(root)
         low,high=cold['start'],cold['end']
         assert len(actual)==high-low+1
-        # Every completed cold day must expose exactly the uninterrupted field.
-        assert actual[1:]==warm[low+1:high+1]
+        # The restored initial field and every completed cold day are exact.
+        assert actual==warm[low:high+1]
     return dict(status='INDEPENDENT_ORIGINAL_TILLAGE_TEMPERATURE_LAW_AND_COLD_ENDPOINTS_PASS',constant=constant,actual_binary_producer=q['actual_binary_producer_source'],observations=records,model_executions=0,compiler_executions=0,canonical_admission=False)
