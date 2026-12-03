@@ -1,5 +1,20 @@
 # SWAP5 Status-A current architecture
 
+## Selected hourly tillage53 dual-host results (2026-12-03)
+
+Twelve selected Windows/Ubuntu O0/O2 constant, analytical and numerical contexts
+pass local independent archive observations:420 primary days,96 exact cold
+windows,552 compiled refusals,48 genuine startups,48 public endpoints and264
+early whole-public refusals. Original Windows producers a023a8936ff4d88429f4fc18d80426de291937fe
+and3667fda4903dbeea585e411869780a29058d2b75 retain their real identities; Ubuntu
+run47181071407 completed successfully at3667fda4903dbeea585e411869780a29058d2b75.
+Official artifact/log bytes are in datae70da7a85de8cd41998d46f97d4d46b4f0ac7759.
+Independent Linux archive readers and current source53 admission remain pending.
+No prior full periods were repeated. SWTILL1 with SWBOTB9 remains excluded by
+user scope and is not an open migration gap. Fixed RC3 readiness is unchanged;
+whole functional completeness remains PARTIAL_DENOMINATOR_UNKNOWN and whole
+scientific equivalence NOT_QUALIFIED. Earlier progress notes below are historical.
+
 ## Canonical user exclusion52 and local hourly tillage53 (2026-12-03)
 
 Canonical52 is `322cc1716fb2b17c1814bede659124979accc9eb` (PR1845).
