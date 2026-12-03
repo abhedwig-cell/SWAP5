@@ -28,8 +28,15 @@ def audit_cohort(current,root,resolve,expected_source,opt,platform):
   diagnostic=dict(original_report=c['science'][metric],independently_recomputed=science[metric],unchanged_per_node_acceptance_bound=1e-10)
   assert science['days']==35 and len(science['cold'])>=8
   temperature=thermal(profile,resolve(q['input_root']),resolve)
-  strip=lambda value:{k:([{a:b for a,b in v.items() if a!='path'} for v in x] if k=='observations' else x) for k,x in value.items()}
+  # The temperature-law checker has already enforced 1e-12 at every node
+  # and exact restored fields. Compare immutable stream hashes and counts;
+  # retain both hosts' recomputed maxima instead of requiring their bits equal.
+  strip=lambda value:{k:([{a:b for a,b in v.items() if a not in ('path','maximum_temperature_error')} for v in x] if k=='observations' else x) for k,x in value.items()}
   assert strip(temperature)==strip(c['temperature'])
+  thermal_diagnostics=[]
+  for actual,original in zip(temperature['observations'],c['temperature']['observations']):
+   assert all(math.isfinite(v) and 0<=v<=1e-12 for v in (actual['maximum_temperature_error'],original['maximum_temperature_error']))
+   thermal_diagnostics.append(dict(stdout_sha256=actual['stdout_sha256'],original_report=original['maximum_temperature_error'],independently_recomputed=actual['maximum_temperature_error'],unchanged_per_node_acceptance_bound=1e-12))
   original_zip=(profile/'trajectory/accepted-column-1-day-1.zip').read_bytes();genuine,_=checkpoint(original_zip);native=c['compiled'];assert native['actual_original_checkpoint_sha256']==H(original_zip) and native['actual_reader_BUILD_sha256']==H(meta_raw)
   expected=same_horizon_mutants(genuine['macro.bin']);roles=set();refusals=positive=0
   for v in native['controls']:
@@ -62,6 +69,6 @@ def audit_cohort(current,root,resolve,expected_source,opt,platform):
   for v in early['controls']:
    data=(earlyroot/(v['role']+'.zip')).read_bytes();files,_=checkpoint(data);assert H(data)==v['forged_zip_sha256'] and H(files['macro.bin'])==v['mutant_native_sha256'] and v['error']
   assert len(early['controls'])==3
-  records.append(dict(optimization=opt,case=c['case'],actual_model_producer=q['actual_binary_producer_source'],actual_control_observer=batch['actual_source'],science=science,water_law_diagnostic_reporting=diagnostic,temperature=strip(temperature),compiled_refusals=refusals,genuine_compiled=positive,new_same_horizon_and_compartment_mutants_exact=True,public_endpoints=4,early_refusals=3))
+  records.append(dict(optimization=opt,case=c['case'],actual_model_producer=q['actual_binary_producer_source'],actual_control_observer=batch['actual_source'],science=science,water_law_diagnostic_reporting=diagnostic,temperature=strip(temperature),temperature_diagnostic_reporting=thermal_diagnostics,compiled_refusals=refusals,genuine_compiled=positive,new_same_horizon_and_compartment_mutants_exact=True,public_endpoints=4,early_refusals=3))
  assert len(records)==8
  return records
