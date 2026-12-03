@@ -39,7 +39,11 @@ def audit(proof):
    meta=json.loads((proof/('TILLAGE49_UBUNTU_'+opt+'_ORIGINAL_ARTIFACT_V1.json')).read_bytes())
    assert artifact['workflow_run']['head_sha']==source and artifact['workflow_run']['id']==run
    assert (artifact['id'],artifact['size_in_bytes'],artifact['digest'])==(meta['artifact_id'],meta['bytes'],'sha256:'+meta['sha256'])
-   assert meta['original_run_id']==run and meta['actual_observed_producer_source']==source and not meta['censored_job']
+   # The first O2 capture predates the explicit censored-artifact schema.
+   # Read each original form literally; do not rewrite either manifest.
+   assert meta['original_run_id']==run and meta['optimization']==opt
+   if opt=='O2':assert meta['actual_source']==source and meta['role']=='ORIGINAL_ACTUAL_UBUNTU_CURRENT49_FOCUSED_SEAM_ARTIFACT_ALL_SUCCESS_OR_FAILURE_ROLES_RETAINED'
+   else:assert meta['actual_observed_producer_source']==source and not meta['censored_job']
   censored=Archive(proof,'TILLAGE49_UBUNTU_O0_ORIGINAL_CENSORED_ARTIFACT_V1',stack)
   original=next(v for v in index['artifacts'] if v['id']==15692361734)
   assert original['digest']=='sha256:'+censored.record['sha256'] and censored.record['censored_job']
