@@ -52,3 +52,19 @@ archive bytes. All three observed preimplementation frontends refuse the retaine
 root2 crop structure. This establishes a concrete implementation task; it does
 not qualify the full crop reader or coupled dynamics. Original inputs, outputs
 and the frontend refusals are retained at `e212ea4bb76344c91d42797981080546ab32704a`.
+
+The proposed54 native discriminator is S5TLP054, with an independent108-byte
+root block before the existing tillage envelope. Its eight typed integers are
+schema54, nodes, weather, rain, heat, temperature, context flags and bottom.
+Context bits0/1/2/3 encode boundary-file selection, ordinary drainage,
+evapotranspiration selection and division respectively. Root values, duplicated
+headers/witnesses, finite/range checks and exact accepted clock retain the
+original53 emitter. The old53 module is byte-unchanged; its already-selected
+contexts keep S5TLP053. The new router selects54 before evaluating old53's
+strict selector, and validates the selected module at public construction,
+candidate acceptance and disk recovery.
+
+Runtime implementation is now persisted for the new owner and dispatch. The
+three retained pulsed inputs pass the actual frontend and select54 with their
+actual node/forcing/heat/context domains. Compilation, full crop-reader
+initialization and coupled/native/public qualification remain pending.

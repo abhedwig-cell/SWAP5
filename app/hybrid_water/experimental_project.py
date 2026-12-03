@@ -276,7 +276,7 @@ def inspect(directory, *, original_output=None):
     crop_signatures = [switches(p.read_text(encoding='cp1252')) for root in roots for p in root.glob('*.crp')]
     root_controls={'SWINTER':{0,1,2,3},'SWOXYGEN':{0,1,2},'SWDROUGHT':{1,2,3},
                    'SWSALINITY':{0,1},'SWCOMPENSATE':{0,1,2},'SWWRTNONOX':{0,1},'SWCF':{1,2}}
-    if tillage is not None and selected['SWMETDETAIL']==1:
+    if tillage is not None and (selected['SWMETDETAIL']==1 or selected['SWRAIN']==3):
         # The typed hourly-tillage owner carries the original saved dry-root
         # factor. Other compositions retain their existing crop structure.
         root_controls['SWDMI2RD']={1,2}
@@ -298,7 +298,7 @@ def inspect(directory, *, original_output=None):
                 raise ValueError('Unsupported original irrigation schedule')
             if structure(sig) not in crop_structures or any(sig.get(k) not in values for k,values in root_controls.items()):
                 raise ValueError('Crop process/state combination is not implemented: '+path.name)
-            if tillage is not None and selected['SWMETDETAIL']==1 and sig.get('SWDMI2RD')==2:
+            if tillage is not None and (selected['SWMETDETAIL']==1 or selected['SWRAIN']==3) and sig.get('SWDMI2RD')==2:
                 from math import isfinite
                 pattern=r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eEdD][+-]?\d+)?'
                 values={key:float(one(body,key,pattern).replace('D','e').replace('d','e')) for key in ['RRI','RRIMIN','EXTENTCRIT']}
