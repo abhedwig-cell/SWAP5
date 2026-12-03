@@ -50,7 +50,7 @@ def run(opt):
         else:
             assert status in (3,4) and work<=20000
             audits.append(dict(case=int(t[1]),status=status,work=work,panels=panels,refusal=True))
-    assert len(audits)==7
+    assert len(audits)==9
     result['independent_audit']=audits
     for p in (dest/'result.json',RAW/f'{opt}-result.json'):p.write_text(json.dumps(result,indent=2)+'\n')
     print(opt,json.dumps(audits))

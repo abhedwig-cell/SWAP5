@@ -77,6 +77,12 @@ contains
       endif
       result%panels=1;result%available=.true.;result%status=1;return
     endif
+    call analytic_increment(total,remainder,ok)
+    if(result%status==2)return
+    if(ok)then
+      result%value=total;result%error_allowance=remainder
+      result%available=.true.;result%status=1;result%panels=1;return
+    endif
     n=1;left(1)=0;right(1)=1
     call panel(left(1),right(1),value(1),error(1),ok)
     if(.not.ok)return
@@ -102,6 +108,49 @@ contains
     result%value=total;result%error_allowance=remainder+rounding
     result%available=.true.;result%status=1
   contains
+    subroutine analytic_increment(amount,bound,available)
+      real(real128),intent(out)::amount,bound
+      logical,intent(out)::available
+      real(real128)::small,linear,curvature,guard,a,b,c,disc,rootc,pref,term1,term2,arg0,arg1,x0,x1,scale
+      available=.false.;amount=0;bound=0
+      if(.not.pay())return
+      small=min(r0,r1);scale=abs(coefficient*du)
+      guard=4096*epsilon(1._real128)*(1+abs(delta))/sqrt(small)
+      if(small<=4096*epsilon(1._real128))return
+      linear=2._real128/3*(r0+r1+sqrt(r0*r1))/(sqrt(r0)+sqrt(r1))
+      curvature=abs(delta*beta)/(12*sqrt(small))
+      bound=scale*(curvature+guard)
+      if(bound<=tolerance)then
+        amount=coefficient*du*linear;available=.true.;return
+      endif
+      a=r0;b=delta*alpha;c=delta*beta
+      if(c==0)return
+      term1=((2*c+b)*sqrt(r1)-b*sqrt(r0))/(4*c)
+      if(c>0)then
+        rootc=sqrt(c)
+        x0=2*rootc*sqrt(r0)+b;x1=2*rootc*sqrt(r1)+2*c+b
+        if(min(x0,x1)<=0)return
+        pref=(4*a*c-b*b)/(8*c*rootc)
+        term2=pref*log(x1/x0)
+      else
+        disc=b*b-4*a*c
+        if(disc<=0)return
+        arg0=b/sqrt(disc);arg1=(2*c+b)/sqrt(disc)
+        if(max(abs(arg0),abs(arg1))>=1)return
+        ! Asin endpoint conditioning is part of the guard below. A near-zero
+        ! void must not acquire an apparently exact primitive by cancellation.
+        if(1-max(abs(arg0),abs(arg1))<=4096*epsilon(1._real128))return
+        pref=disc/(8*c*sqrt(-c));term2=pref*(asin(arg1)-asin(arg0))
+      endif
+      if(.not.all(ieee_is_finite([term1,term2,pref])))return
+      guard=4096*epsilon(1._real128)*(1+abs(term1)+abs(term2)+abs(pref))* &
+        (1+1/small+1/abs(c))
+      bound=scale*guard;amount=coefficient*du*(term1+term2)
+      if(.not.all(ieee_is_finite([amount,bound])))return
+      if(amount<0.or.bound>tolerance)return
+      available=.true.
+    end subroutine
+
     subroutine panel(l,r,amount,bound,available)
       real(real128),intent(in)::l,r
       real(real128),intent(out)::amount,bound
