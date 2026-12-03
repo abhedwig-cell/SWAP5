@@ -1,0 +1,452 @@
+{
+  "status": "NATIVE_PAST_DARCY_CERTIFICATE_EXACT_PHYSICS_ACTIVE_FALLBACK_BINDING_BUDGET_AND_OWNER_QUALIFIED_FMR_OPEN",
+  "source_parent": "7e6d0f5426",
+  "profiles": {
+    "O0": {
+      "audit": {
+        "status": "NATIVE_CHARGED_PAST_DARCY_CERTIFICATE_EXACT_PHYSICS_ACTIVE_FALLBACK_BINDING_BUDGET_AND_OWNER_PASS",
+        "source_checkpoint_sha256": "1b4fea83d3e82e9688078df4b36dd356e4faaa501b9e617f1e431cc2d1821fba",
+        "packets": {
+          "owner-roundtrip.bin": "1b4fea83d3e82e9688078df4b36dd356e4faaa501b9e617f1e431cc2d1821fba",
+          "prefix-macro.bin": "e8467422bae142e692272020c7b678db09449591c5351a9c1850260883346efe",
+          "prefix-matrix.bin": "c84341869d30aec67d8be3ae0519ab2dd31afb1ef9c7aa4c560991c702c7c0c2"
+        },
+        "cases": [
+          {
+            "source_work": 1808,
+            "old_source_work": 2523,
+            "certified_supports": 6,
+            "maximum_ratio_upper": "0.9686538408866398608",
+            "independent_maximum_ratio_upper": "0.96865384088549394594976898578756960699357390841758800023253395825758741617834916",
+            "physical_fields_exact": [
+              "1",
+              "2.50976125973417642E-05",
+              "3.84122230084913280E-02",
+              "1.10466847110181538E-15",
+              "1.86376898146276107E-07",
+              "0.00000000000000000E+00",
+              "1.68491014002284668E-11",
+              "1.10167902408696153E-03",
+              "3.88397118362058147E-01",
+              "4.60346489899741640E-01",
+              "-8.52179336111977381E-01",
+              "1.29858510925242682E-05",
+              "8.56182702894366621E+00",
+              "3.51125236333712776E+00",
+              "7.76735352247202102E-17"
+            ]
+          },
+          {
+            "source_work": 3470,
+            "old_source_work": 3975,
+            "certified_supports": 5,
+            "maximum_ratio_upper": "0.698710512435461006",
+            "independent_maximum_ratio_upper": "0.69871051243466173735391267506053924947455968120086573424307424074379998153214167",
+            "physical_fields_exact": [
+              "2",
+              "2.50976106417820774E-05",
+              "3.84119363902425334E-02",
+              "1.11090503147671019E-15",
+              "1.87010279351039899E-07",
+              "9.80879925520311387E-14",
+              "1.69087547728492906E-11",
+              "1.07189677596134457E-03",
+              "3.88397118362058147E-01",
+              "4.60346489899741640E-01",
+              "-8.52179336111977381E-01",
+              "1.29836037017932399E-05",
+              "8.58135908838645989E+00",
+              "3.54062196640451488E+00",
+              "7.76732225792243265E-17"
+            ]
+          }
+        ],
+        "new_preparation_work": 2983,
+        "old_preparation_work": 2801,
+        "extra_preparation_work": 182,
+        "primary_total_before": 9299,
+        "primary_total_after": 8261,
+        "aggregate_diagnostic_work": [
+          13078,
+          15013,
+          14649
+        ],
+        "wrong_bindings": 18,
+        "scope": "Actual full native owner read/write exact before extraction; no model proposal in extractor. Both14-field physical vectors, including rate/reference/error and active past excess, match full-proof and original-no-plan controls bit for bit. Changed proof diagnostics are separately named. Source and plan budgets genuinely refuse one unit below measured need without valid source/context or owner mutation. Experimental fixed geometry/one-domain source service only; actual coupled trajectory qualification remains open.",
+        "full_macro_goal_achieved": false
+      },
+      "max_native_seconds": 3.194748100358993,
+      "independent": {
+        "status": "INDEPENDENT_STRICT_PAST_DARCY_CERTIFICATE_NEAR_ROOT_PASS_ACTIVE_MIDPOINT_RETAINS_FALLBACK",
+        "checkpoint_sha256": "1b4fea83d3e82e9688078df4b36dd356e4faaa501b9e617f1e431cc2d1821fba",
+        "targets": [
+          {
+            "day": "1.0000070205956890223575328491278924047946929931640625",
+            "wet": "0.800125371579813560174443409778177738189697265625",
+            "native_source_rate": "3.8412223008491328E-002",
+            "reference_error": "2.311263027057784140945711345903473451496691794632942031031228876E-21",
+            "segment_derivative_upper": [
+              "0.000013067901933985367223366782391663436190481869940218994055277220949689895095235388",
+              "0.000013461194948985543727028618548282365464666641343214119568621103368491754832559062",
+              "0.000013518758896331283973407957195891010884970268633347734470352890185083001324445005",
+              "0.000013504962749964925594651376679197213040678491542689559492169456856469742608278064",
+              "0.000013448814110596617159617915735779357293901772997905506464050791965277767844780038",
+              "0.000013361733920373388578238895510104723890072534088157661497425246320458129070398898",
+              "0.000013266252087714762012967820382112324769793493258555688802518288077606925082567442"
+            ],
+            "sum_max_derivative_upper": "0.000014741751294564284056353023406269961127323280586478446828350248456073691922533107",
+            "supports": [
+              {
+                "index": 0,
+                "derivative_upper": "0.000013518758896331283973407957195891010884970268633347734470352890185083001324445005",
+                "ratio_upper": "0.33654089285392012075697508422598904090945859094138297714378557502859471036806463",
+                "loose_ratio_upper": "0.36028911260752994738044910527285522950240316048463010674786087287390371369204606",
+                "sampled_max_ratio": "0.32931084930222537297030685539955062218611234056570224531747642922527886021031401",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 1,
+                "derivative_upper": "0.000013518758896331283973407957195891010884970268633347734470352890185083001324445005",
+                "ratio_upper": "0.37736765170139314734340622112593858837391020380312821271106103722894304370538262",
+                "loose_ratio_upper": "0.40399671727090977872221474805669877585902771434742207167763131481832892949107990",
+                "sampled_max_ratio": "0.36951860095075378766586016510951976554359400933802653829064524298349303595671666",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 2,
+                "derivative_upper": "0.000013518758896331283973407957195891010884970268633347734470352890185083001324445005",
+                "ratio_upper": "0.43420492898609258171472317067445767075205996752126564322770902723753448181400137",
+                "loose_ratio_upper": "0.46484453313443154341790013258259842386355876495438849315206595386938252874085916",
+                "sampled_max_ratio": "0.42509944326912596439948462559898821851721037606674891428977307772115284207501705",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 3,
+                "derivative_upper": "0.000013504962749964925594651376679197213040678491542689559492169456856469742608278064",
+                "ratio_upper": "0.51904309286935129050092802137186440836553773475888365036612623177020916577637426",
+                "loose_ratio_upper": "0.55611577431861487857976656989028397553660410399300467622386006604687208631661035",
+                "sampled_max_ratio": "0.50814407722447176724354491049853938161148502550589515400928533710293501578319466",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 4,
+                "derivative_upper": "0.000013448814110596617159617915735779357293901772997905506464050791965277767844780038",
+                "ratio_upper": "0.66142858972282948247353261957760918305978108468267936101411612423222213747241223",
+                "loose_ratio_upper": "0.71099858346120378647628410567363682140337017748571263703221419571337044514432517",
+                "sampled_max_ratio": "0.64876671932273591788047567733177142894165534624649497439257691043377520469707116",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 5,
+                "derivative_upper": "0.000013361733920373388578238895510104723890072534088157661497425246320458129070398898",
+                "ratio_upper": "0.96865384088549394594976898578756960699357390841758800023253395825758741617834916",
+                "loose_ratio_upper": "1.0465835749903163961823742586742082281763301105993009407993811604928044135972907",
+                "sampled_max_ratio": "0.95316228908917141378024400375324698692185507677820091713049359709730836921090638",
+                "strictly_Darcy": true
+              }
+            ]
+          },
+          {
+            "day": "1.00000687100859675382480418193154036998748779296875",
+            "wet": "0.80012237983796818951987006585113704204559326171875",
+            "native_source_rate": "3.8411936390242533E-002",
+            "reference_error": "1.932906983257341239956438068449654603588900354593932116694155208E-21",
+            "segment_derivative_upper": [
+              "0.000013067901933985367223366782391663436190481869940218994055277220949689895095235388",
+              "0.000013461194948985543727028618548282365464666641343214119568621103368491754832559062",
+              "0.000013518758896331283973407957195891010884970268633347734470352890185083001324445005",
+              "0.000013504962749964925594651376679197213040678491542689559492169456856469742608278064",
+              "0.000013448814110596617159617915735779357293901772997905506464050791965277767844780038",
+              "0.000013361733920373388578238895510104723890072534088157661497425246320458129070398898",
+              "0.000013257572604945260128450553822925056063793484070049349017397941975808942234600476"
+            ],
+            "sum_max_derivative_upper": "0.000014733071811794782171835756847082692421323271397972107043229902354275709074566140",
+            "supports": [
+              {
+                "index": 0,
+                "derivative_upper": "0.000013518758896331283973407957195891010884970268633347734470352890185083001324445005",
+                "ratio_upper": "0.34354656174814652028761224772064495819768181374999995218086686177293239635956104",
+                "loose_ratio_upper": "0.36761862454577323247771103366760979655631778772984679664670556712007299001686271",
+                "sampled_max_ratio": "0.33620565246479139659236377136074664940329694433310062553765249795561337010614941",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 1,
+                "derivative_upper": "0.000013518758896331283973407957195891010884970268633347734470352890185083001324445005",
+                "ratio_upper": "0.38663657517210952106402720595673746994785198822172752823648284543114422026420182",
+                "loose_ratio_upper": "0.41372779545379932053815948697190650356151150843009590863908759018823437159307415",
+                "sampled_max_ratio": "0.37865587594881629968493167300523325509612213549149854476832671554067966417086776",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 2,
+                "derivative_upper": "0.000013518758896331283973407957195891010884970268633347734470352890185083001324445005",
+                "ratio_upper": "0.44727907861589604238687502777753132961891923861310679467448043208330754110595589",
+                "loose_ratio_upper": "0.47861923535769434631105000837488110830934342514082588530718283078562037267068921",
+                "sampled_max_ratio": "0.43798412306677007271793132452485568095469868620572674931871044205709119735350496",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 3,
+                "derivative_upper": "0.000013504962749964925594651376679197213040678491542689559492169456856469742608278064",
+                "ratio_upper": "0.53935911299336398987073353838453170331872393923348642043542464158186101176286053",
+                "loose_ratio_upper": "0.57761488883056693185620028474641312763657146254448271514881091612480167268460309",
+                "sampled_max_ratio": "0.52814612103477631930733644029500335997512893501151149009263325686928400683996908",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 4,
+                "derivative_upper": "0.000013448814110596617159617915735779357293901772997905506464050791965277767844780038",
+                "ratio_upper": "0.69871051243466173735391267506053924947455968120086573424307424074379998153214167",
+                "loose_ratio_upper": "0.75072614019609005326352381195328871241217938526399569784875641019231808971855558",
+                "sampled_max_ratio": "0.68548010139795065426414587929083996263943202909794957069565184497481166175957012",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 5,
+                "derivative_upper": "0.000013361733920373388578238895510104723890072534088157661497425246320458129070398898",
+                "ratio_upper": "1.0674696108775608491969108654749276749290850246711107654834924950060181851586370",
+                "loose_ratio_upper": "1.1528133296321647165819207814413796431786065967894986991138748042380141836353020",
+                "sampled_max_ratio": "1.0505446225414745532492177110264476114238510392793930994794605072412451714557815",
+                "strictly_Darcy": false
+              }
+            ]
+          }
+        ],
+        "work": 6382,
+        "seconds": 1.1774801001884043,
+        "proof": "On each affine frame Qprime has the sign of deficit slope. Positive Q0/Q1 therefore bound its entire partial derivative. Earlier frozen positive roots have maximal derivative at the segment left endpoint; later births do not yet exist. Include the current frame frozen right derivative as well, so an ensuing no-growth gap is covered. A suffix maximum of these segment bounds covers every chronological time between each physical birth support and the current point. With existing reference and birth-time allowances, gap<=M*age+E+M*time_pad. Thus Phi<=A/2*(M+(deficit+E+M*time_pad)/amin)^alpha*age^(alpha-0.5). The ratio to positive affine Darcy has derivative sign beta*(base-v*tau)-(1-beta)*v*age, so its maximum is at an endpoint or the clamped sole critical age. This proves an entire physical support, not just quadrature nodes. Finite Decimal80 point samples are independent negative/cross-checks of the analytic envelope, not the proof.",
+        "scope": "Literal globally finer six-grown-frame prefix and two actual theta_s query points. One near-root all-Darcy source point and one genuinely active midpoint. No native implementation, changed physics, tolerance/cap, or full time/field admission. Current born source/cut and all fresh gates stay mandatory.",
+        "full_macro_goal_achieved": false
+      }
+    },
+    "O2": {
+      "audit": {
+        "status": "NATIVE_CHARGED_PAST_DARCY_CERTIFICATE_EXACT_PHYSICS_ACTIVE_FALLBACK_BINDING_BUDGET_AND_OWNER_PASS",
+        "source_checkpoint_sha256": "1b4fea83d3e82e9688078df4b36dd356e4faaa501b9e617f1e431cc2d1821fba",
+        "packets": {
+          "owner-roundtrip.bin": "1b4fea83d3e82e9688078df4b36dd356e4faaa501b9e617f1e431cc2d1821fba",
+          "prefix-macro.bin": "e8467422bae142e692272020c7b678db09449591c5351a9c1850260883346efe",
+          "prefix-matrix.bin": "c84341869d30aec67d8be3ae0519ab2dd31afb1ef9c7aa4c560991c702c7c0c2"
+        },
+        "cases": [
+          {
+            "source_work": 1808,
+            "old_source_work": 2523,
+            "certified_supports": 6,
+            "maximum_ratio_upper": "0.9686538408866398608",
+            "independent_maximum_ratio_upper": "0.96865384088549394594976898578756960699357390841758800023253395825758741617834916",
+            "physical_fields_exact": [
+              "1",
+              "2.50976125973417642E-05",
+              "3.84122230084913280E-02",
+              "1.10466847110181538E-15",
+              "1.86376898146276107E-07",
+              "0.00000000000000000E+00",
+              "1.68491014002284668E-11",
+              "1.10167902408696153E-03",
+              "3.88397118362058147E-01",
+              "4.60346489899741640E-01",
+              "-8.52179336111977381E-01",
+              "1.29858510925242682E-05",
+              "8.56182702894366621E+00",
+              "3.51125236333712776E+00",
+              "7.76735352247202102E-17"
+            ]
+          },
+          {
+            "source_work": 3470,
+            "old_source_work": 3975,
+            "certified_supports": 5,
+            "maximum_ratio_upper": "0.698710512435461006",
+            "independent_maximum_ratio_upper": "0.69871051243466173735391267506053924947455968120086573424307424074379998153214167",
+            "physical_fields_exact": [
+              "2",
+              "2.50976106417820774E-05",
+              "3.84119363902425334E-02",
+              "1.11090503147671019E-15",
+              "1.87010279351039899E-07",
+              "9.80879925520311387E-14",
+              "1.69087547728492906E-11",
+              "1.07189677596134457E-03",
+              "3.88397118362058147E-01",
+              "4.60346489899741640E-01",
+              "-8.52179336111977381E-01",
+              "1.29836037017932399E-05",
+              "8.58135908838645989E+00",
+              "3.54062196640451488E+00",
+              "7.76732225792243265E-17"
+            ]
+          }
+        ],
+        "new_preparation_work": 2983,
+        "old_preparation_work": 2801,
+        "extra_preparation_work": 182,
+        "primary_total_before": 9299,
+        "primary_total_after": 8261,
+        "aggregate_diagnostic_work": [
+          13078,
+          15013,
+          14649
+        ],
+        "wrong_bindings": 18,
+        "scope": "Actual full native owner read/write exact before extraction; no model proposal in extractor. Both14-field physical vectors, including rate/reference/error and active past excess, match full-proof and original-no-plan controls bit for bit. Changed proof diagnostics are separately named. Source and plan budgets genuinely refuse one unit below measured need without valid source/context or owner mutation. Experimental fixed geometry/one-domain source service only; actual coupled trajectory qualification remains open.",
+        "full_macro_goal_achieved": false
+      },
+      "max_native_seconds": 0.8486291002482176,
+      "independent": {
+        "status": "INDEPENDENT_STRICT_PAST_DARCY_CERTIFICATE_NEAR_ROOT_PASS_ACTIVE_MIDPOINT_RETAINS_FALLBACK",
+        "checkpoint_sha256": "1b4fea83d3e82e9688078df4b36dd356e4faaa501b9e617f1e431cc2d1821fba",
+        "targets": [
+          {
+            "day": "1.0000070205956890223575328491278924047946929931640625",
+            "wet": "0.800125371579813560174443409778177738189697265625",
+            "native_source_rate": "3.8412223008491328E-002",
+            "reference_error": "2.311263027057784140945711345903473451496691794632942031031228876E-21",
+            "segment_derivative_upper": [
+              "0.000013067901933985367223366782391663436190481869940218994055277220949689895095235388",
+              "0.000013461194948985543727028618548282365464666641343214119568621103368491754832559062",
+              "0.000013518758896331283973407957195891010884970268633347734470352890185083001324445005",
+              "0.000013504962749964925594651376679197213040678491542689559492169456856469742608278064",
+              "0.000013448814110596617159617915735779357293901772997905506464050791965277767844780038",
+              "0.000013361733920373388578238895510104723890072534088157661497425246320458129070398898",
+              "0.000013266252087714762012967820382112324769793493258555688802518288077606925082567442"
+            ],
+            "sum_max_derivative_upper": "0.000014741751294564284056353023406269961127323280586478446828350248456073691922533107",
+            "supports": [
+              {
+                "index": 0,
+                "derivative_upper": "0.000013518758896331283973407957195891010884970268633347734470352890185083001324445005",
+                "ratio_upper": "0.33654089285392012075697508422598904090945859094138297714378557502859471036806463",
+                "loose_ratio_upper": "0.36028911260752994738044910527285522950240316048463010674786087287390371369204606",
+                "sampled_max_ratio": "0.32931084930222537297030685539955062218611234056570224531747642922527886021031401",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 1,
+                "derivative_upper": "0.000013518758896331283973407957195891010884970268633347734470352890185083001324445005",
+                "ratio_upper": "0.37736765170139314734340622112593858837391020380312821271106103722894304370538262",
+                "loose_ratio_upper": "0.40399671727090977872221474805669877585902771434742207167763131481832892949107990",
+                "sampled_max_ratio": "0.36951860095075378766586016510951976554359400933802653829064524298349303595671666",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 2,
+                "derivative_upper": "0.000013518758896331283973407957195891010884970268633347734470352890185083001324445005",
+                "ratio_upper": "0.43420492898609258171472317067445767075205996752126564322770902723753448181400137",
+                "loose_ratio_upper": "0.46484453313443154341790013258259842386355876495438849315206595386938252874085916",
+                "sampled_max_ratio": "0.42509944326912596439948462559898821851721037606674891428977307772115284207501705",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 3,
+                "derivative_upper": "0.000013504962749964925594651376679197213040678491542689559492169456856469742608278064",
+                "ratio_upper": "0.51904309286935129050092802137186440836553773475888365036612623177020916577637426",
+                "loose_ratio_upper": "0.55611577431861487857976656989028397553660410399300467622386006604687208631661035",
+                "sampled_max_ratio": "0.50814407722447176724354491049853938161148502550589515400928533710293501578319466",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 4,
+                "derivative_upper": "0.000013448814110596617159617915735779357293901772997905506464050791965277767844780038",
+                "ratio_upper": "0.66142858972282948247353261957760918305978108468267936101411612423222213747241223",
+                "loose_ratio_upper": "0.71099858346120378647628410567363682140337017748571263703221419571337044514432517",
+                "sampled_max_ratio": "0.64876671932273591788047567733177142894165534624649497439257691043377520469707116",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 5,
+                "derivative_upper": "0.000013361733920373388578238895510104723890072534088157661497425246320458129070398898",
+                "ratio_upper": "0.96865384088549394594976898578756960699357390841758800023253395825758741617834916",
+                "loose_ratio_upper": "1.0465835749903163961823742586742082281763301105993009407993811604928044135972907",
+                "sampled_max_ratio": "0.95316228908917141378024400375324698692185507677820091713049359709730836921090638",
+                "strictly_Darcy": true
+              }
+            ]
+          },
+          {
+            "day": "1.00000687100859675382480418193154036998748779296875",
+            "wet": "0.80012237983796818951987006585113704204559326171875",
+            "native_source_rate": "3.8411936390242533E-002",
+            "reference_error": "1.932906983257341239956438068449654603588900354593932116694155208E-21",
+            "segment_derivative_upper": [
+              "0.000013067901933985367223366782391663436190481869940218994055277220949689895095235388",
+              "0.000013461194948985543727028618548282365464666641343214119568621103368491754832559062",
+              "0.000013518758896331283973407957195891010884970268633347734470352890185083001324445005",
+              "0.000013504962749964925594651376679197213040678491542689559492169456856469742608278064",
+              "0.000013448814110596617159617915735779357293901772997905506464050791965277767844780038",
+              "0.000013361733920373388578238895510104723890072534088157661497425246320458129070398898",
+              "0.000013257572604945260128450553822925056063793484070049349017397941975808942234600476"
+            ],
+            "sum_max_derivative_upper": "0.000014733071811794782171835756847082692421323271397972107043229902354275709074566140",
+            "supports": [
+              {
+                "index": 0,
+                "derivative_upper": "0.000013518758896331283973407957195891010884970268633347734470352890185083001324445005",
+                "ratio_upper": "0.34354656174814652028761224772064495819768181374999995218086686177293239635956104",
+                "loose_ratio_upper": "0.36761862454577323247771103366760979655631778772984679664670556712007299001686271",
+                "sampled_max_ratio": "0.33620565246479139659236377136074664940329694433310062553765249795561337010614941",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 1,
+                "derivative_upper": "0.000013518758896331283973407957195891010884970268633347734470352890185083001324445005",
+                "ratio_upper": "0.38663657517210952106402720595673746994785198822172752823648284543114422026420182",
+                "loose_ratio_upper": "0.41372779545379932053815948697190650356151150843009590863908759018823437159307415",
+                "sampled_max_ratio": "0.37865587594881629968493167300523325509612213549149854476832671554067966417086776",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 2,
+                "derivative_upper": "0.000013518758896331283973407957195891010884970268633347734470352890185083001324445005",
+                "ratio_upper": "0.44727907861589604238687502777753132961891923861310679467448043208330754110595589",
+                "loose_ratio_upper": "0.47861923535769434631105000837488110830934342514082588530718283078562037267068921",
+                "sampled_max_ratio": "0.43798412306677007271793132452485568095469868620572674931871044205709119735350496",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 3,
+                "derivative_upper": "0.000013504962749964925594651376679197213040678491542689559492169456856469742608278064",
+                "ratio_upper": "0.53935911299336398987073353838453170331872393923348642043542464158186101176286053",
+                "loose_ratio_upper": "0.57761488883056693185620028474641312763657146254448271514881091612480167268460309",
+                "sampled_max_ratio": "0.52814612103477631930733644029500335997512893501151149009263325686928400683996908",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 4,
+                "derivative_upper": "0.000013448814110596617159617915735779357293901772997905506464050791965277767844780038",
+                "ratio_upper": "0.69871051243466173735391267506053924947455968120086573424307424074379998153214167",
+                "loose_ratio_upper": "0.75072614019609005326352381195328871241217938526399569784875641019231808971855558",
+                "sampled_max_ratio": "0.68548010139795065426414587929083996263943202909794957069565184497481166175957012",
+                "strictly_Darcy": true
+              },
+              {
+                "index": 5,
+                "derivative_upper": "0.000013361733920373388578238895510104723890072534088157661497425246320458129070398898",
+                "ratio_upper": "1.0674696108775608491969108654749276749290850246711107654834924950060181851586370",
+                "loose_ratio_upper": "1.1528133296321647165819207814413796431786065967894986991138748042380141836353020",
+                "sampled_max_ratio": "1.0505446225414745532492177110264476114238510392793930994794605072412451714557815",
+                "strictly_Darcy": false
+              }
+            ]
+          }
+        ],
+        "work": 6382,
+        "seconds": 1.2009018999524415,
+        "proof": "On each affine frame Qprime has the sign of deficit slope. Positive Q0/Q1 therefore bound its entire partial derivative. Earlier frozen positive roots have maximal derivative at the segment left endpoint; later births do not yet exist. Include the current frame frozen right derivative as well, so an ensuing no-growth gap is covered. A suffix maximum of these segment bounds covers every chronological time between each physical birth support and the current point. With existing reference and birth-time allowances, gap<=M*age+E+M*time_pad. Thus Phi<=A/2*(M+(deficit+E+M*time_pad)/amin)^alpha*age^(alpha-0.5). The ratio to positive affine Darcy has derivative sign beta*(base-v*tau)-(1-beta)*v*age, so its maximum is at an endpoint or the clamped sole critical age. This proves an entire physical support, not just quadrature nodes. Finite Decimal80 point samples are independent negative/cross-checks of the analytic envelope, not the proof.",
+        "scope": "Literal globally finer six-grown-frame prefix and two actual theta_s query points. One near-root all-Darcy source point and one genuinely active midpoint. No native implementation, changed physics, tolerance/cap, or full time/field admission. Current born source/cut and all fresh gates stay mandatory.",
+        "full_macro_goal_achieved": false
+      }
+    }
+  },
+  "implementation": "Existing immutable grown-arrival scratch context now prepares charged per-frame chronological derivative upper bounds and suffix maxima from its already owned literal birth coefficients. Q endpoints bound affine partial references; the maximum with the frozen right derivative covers any ensuing no-growth gap. Earlier positive roots decrease across each segment. Optional unsupported proof retains original full evaluation; construction exhaustion refuses. At each theta_s source query combine that suffix with the current pending-frame derivative upper and existing error/time allowances. A strict whole physical-support ratio bound discharges only old zero-excess supports. Current pending integration, actual active old support and all fresh source/native gates remain.",
+  "diagnostics": "past_darcy_certified and past_darcy_margin name the new proof separately. past_crossing_margin now covers only old supports that needed the original crossing proof; it can remain the no-crossing sentinel when all old supports were discharged. No invented measured source or uncertainty is returned by a bound, and no accepted history/codec/physics/default flag/tolerance/cap changes.",
+  "qualification": "Actual full finer native owner read/write exact before native macro/matrix extraction; decoder uses its pinned archived pre-edit ABI and original objects, no model proposal. O0 checked/trapped and plain O2. At both literal point arguments all14 physical fields, including exact reference/rate/error/cut and active past excess, match full-proof and original-no-plan controls bit for bit.18 wrong bindings refuse. Source and plan budgets one below measured need genuinely refuse without valid output or original owner mutation. Aggregate diagnostic work13078/15013/14649 all below20000 and all native calls below20seconds. Independent continuous-support envelope agrees, including active last support fallback.",
+  "actual_work": "Context preparation2801->2983 (+182 paid once). Near-root source2523->1808 with six old supports certified, active midpoint3975->3470 with five certified and the active sixth fully integrated. One preparation plus both queries9299->8261. Native source-body public ABI is unchanged by the final conservative right-derivative correction, verified before reusing41 unchanged unit objects. Raw pre-edit full-proof control and exact source identities remain preserved.",
+  "scope": "Source-only native qualification in the exact original global-finer six-grown-frame prefix and the independent actual active midpoint. Fresh current source native ABI has not yet been linked/qualified in the full coupled FMR route; its new scratch/result layout requires the affected existing dependency suffix rebuild. Whole temporal/grid/process/options/topology/dynamic-history/field/canonical gates stay open. Default owned-material route remains experimental/off, whole science RouteC and original day66 rootUNKNOWN.",
+  "next": "Refresh the affected modules in the existing registered O0/O2 FMR caches, retaining exact source/object/module provenance. Then qualify only the same globally finer19 native route and own reader within unchanged20000/64/256/20seconds; report actual admission/refusal, independent inventory and fresh point/phase gates. If another budget frontier remains, diagnose that exact stage rather than enlarging caps or starting a broad campaign.",
+  "original_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "whole_scientific_route": "C",
+  "full_macro_goal_achieved": false
+}

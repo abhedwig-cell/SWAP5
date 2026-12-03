@@ -60,7 +60,7 @@ def audit(opt):
         # plus its own partial-frame derivative; later frames are not born yet.
         segment=[]
         for j,f in enumerate(positive):
-            left=f[0];value=initial/(2*(left-age0).sqrt())+own[j]
+            left=f[0];value=initial/(2*(left-age0).sqrt())+max(own[j],post[j])
             for k,old in enumerate(positive[:j]):
                 for (x,w),coefficient in zip(quadrature,coefficients[k]):
                     charge();u=(x+1)/2;lag=left-old[1]+(old[1]-old[0])*u*u;assert lag>0
@@ -113,7 +113,7 @@ def audit(opt):
     elapsed=time.monotonic()-start;assert elapsed<20
     result=dict(status='INDEPENDENT_STRICT_PAST_DARCY_CERTIFICATE_NEAR_ROOT_PASS_ACTIVE_MIDPOINT_RETAINS_FALLBACK',
         checkpoint_sha256=sha(Path(native['folder'])/'write/step003.bin'),targets=targets,work=work,seconds=elapsed,
-        proof='On each affine frame Qprime has the sign of deficit slope. Positive Q0/Q1 therefore bound its entire partial derivative. Earlier frozen positive roots have maximal derivative at the segment left endpoint; later births do not yet exist. A suffix maximum of these segment bounds covers every chronological time between each physical birth support and the current point. With existing reference and birth-time allowances, gap<=M*age+E+M*time_pad. Thus Phi<=A/2*(M+(deficit+E+M*time_pad)/amin)^alpha*age^(alpha-0.5). The ratio to positive affine Darcy has derivative sign beta*(base-v*tau)-(1-beta)*v*age, so its maximum is at an endpoint or the clamped sole critical age. This proves an entire physical support, not just quadrature nodes. Finite Decimal80 point samples are independent negative/cross-checks of the analytic envelope, not the proof.',
+        proof='On each affine frame Qprime has the sign of deficit slope. Positive Q0/Q1 therefore bound its entire partial derivative. Earlier frozen positive roots have maximal derivative at the segment left endpoint; later births do not yet exist. Include the current frame frozen right derivative as well, so an ensuing no-growth gap is covered. A suffix maximum of these segment bounds covers every chronological time between each physical birth support and the current point. With existing reference and birth-time allowances, gap<=M*age+E+M*time_pad. Thus Phi<=A/2*(M+(deficit+E+M*time_pad)/amin)^alpha*age^(alpha-0.5). The ratio to positive affine Darcy has derivative sign beta*(base-v*tau)-(1-beta)*v*age, so its maximum is at an endpoint or the clamped sole critical age. This proves an entire physical support, not just quadrature nodes. Finite Decimal80 point samples are independent negative/cross-checks of the analytic envelope, not the proof.',
         scope='Literal globally finer six-grown-frame prefix and two actual theta_s query points. One near-root all-Darcy source point and one genuinely active midpoint. No native implementation, changed physics, tolerance/cap, or full time/field admission. Current born source/cut and all fresh gates stay mandatory.',full_macro_goal_achieved=False)
     (RAW/(opt+'-result.json')).write_text(json.dumps(result,indent=2)+'\n')
     print(opt,result['status'],work,elapsed,[(t['day'],[s['ratio_upper'] for s in t['supports']]) for t in targets])

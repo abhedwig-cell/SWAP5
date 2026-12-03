@@ -20,6 +20,8 @@ module mod_macropore_arrival_source
     real(real64)::p1_end=0,p2_eta=0,p2_end=0,mean_lower=0,negative_curvature=0,cut_margin=0
     real(real64)::mean_at_fraction=0
     real(real64)::past_excess=0,rate_error=0,past_crossing_margin=huge(1d0),mean_error=0
+    integer::past_darcy_certified=0
+    real(real64)::past_darcy_margin=huge(1d0)
   end type
   ! An inequality for bracket construction, never a measured physical source.
   type,public::arrival_source_bound_t
@@ -40,6 +42,8 @@ module mod_macropore_arrival_source
     integer,allocatable::birth_frames(:)
     real(real64),allocatable::birth_amplitude(:,:),birth_age(:,:)
     real(real64)::birth_geometry=0,initial_birth_amplitude=0
+    logical::past_slope_ready=.false.
+    real(real64),allocatable::birth_slope_upper(:)
   contains
     procedure,public::birth_reference=>evaluate_planned_birth_reference
   end type
@@ -222,8 +226,86 @@ contains
     if(present(work_limit))limit=work_limit
     call prepare_birth_reference_plan(local,report,limit)
     if(.not.report%valid)return
+    call prepare_birth_derivative_plan(local,report,limit)
+    if(.not.report%valid)return
     local%valid=.true.
     context=local
+  end subroutine
+  subroutine prepare_birth_derivative_plan(context,report,limit)
+    type(grown_arrival_context_t),intent(inout)::context
+    type(material_age_cache_build_t),intent(inout)::report
+    integer,intent(in)::limit
+    integer::node,k,l,i,j,old,n
+    real(real64)::alpha,normal,Cbase,span,width,d0,d1,delta,u,q,seed,z,qa,qb,qscale,term,variation
+    real(real64)::left,lag,value,margin,suffix,fp,post
+    ! Optional scratch proof. Unsupported shapes retain the original source
+    ! path. Work exhaustion is still a genuine shared-budget refusal.
+    context%past_slope_ready=.false.;node=context%owner_node;n=size(context%birth_frames)
+    alpha=context%config%sorptivity_alpha(node)
+    if(alpha<=.5d0.or.alpha>=1)return
+    associate(h=>context%origin%material_history,cfg=>context%config)
+      allocate(context%birth_slope_upper(size(h%frames)));context%birth_slope_upper=0
+      normal=cfg%theta_s(node)-cfg%theta_r(node)
+      Cbase=context%birth_geometry*cfg%sorptivity_max(node)/normal**alpha/h%matrix_reference_volume_cm(node)
+      do k=1,n
+        if(.not.tick())return
+        i=context%birth_frames(k)
+        associate(f=>h%frames(i))
+          span=f%end_day-f%begin_day;width=f%wet_upper_end_cm(1)-f%wet_upper_begin_cm(1)
+          if(width==0)cycle
+          if(width<0.or.span<=0.or.any(f%wet_lower_begin_cm/=0).or.any(f%wet_lower_end_cm/=0))return
+          left=f%begin_day
+          if(left<=h%activation_begin_day(node))return
+          d0=cfg%theta_s(node)-f%theta_begin;d1=cfg%theta_s(node)-f%theta_end;delta=d1-d0
+          if(d0<=0.or.d1<0)return
+          qa=0;qb=0;qscale=0;post=0
+          do j=1,size(cfg%source_nodes)
+            if(.not.tick())return
+            u=(cfg%source_nodes(j)+1)/2;q=1-u*u;seed=cfg%source_weights(j)*u*u;z=d0+delta*q
+            if(z<=0)return
+            qa=qa+seed*1.5d0*d0**alpha
+            term=1.5d0*z**alpha;variation=alpha*delta*q*z**(alpha-1)
+            qb=qb+seed*(term+variation);qscale=qscale+seed*(abs(term)+abs(variation))
+            post=post+cfg%source_weights(j)*z**alpha/2
+          enddo
+          margin=128*epsilon(1d0)*(abs(qa)+qscale)
+          if(min(qa,qb)<=margin)return
+          value=context%initial_birth_amplitude/(2*sqrt(left-h%activation_begin_day(node)))+ &
+            Cbase*width/sqrt(span)*max(max(qa,qb)+margin,post)
+          ! Earlier completed positive roots decrease across this segment.
+          ! Its own partial derivative is bounded by the Q endpoint maximum.
+          ! Also cover the right frozen derivative and any no-growth gap.
+          do l=1,k-1
+            old=context%birth_frames(l)
+            do j=1,size(cfg%source_nodes)
+              if(context%birth_amplitude(j,l)==0)cycle
+              if(.not.tick())return
+              lag=left-h%frames(old)%end_day+context%birth_age(j,l)
+              if(lag<=0)return
+              value=value+context%birth_amplitude(j,l)/(2*sqrt(lag))
+            enddo
+          enddo
+          fp=(2048+4*real(report%work_used,real64))*epsilon(1d0)
+          value=value*(1+fp)
+          if(.not.ieee_is_finite(value).or.value<0)return
+          context%birth_slope_upper(i)=value
+        end associate
+      enddo
+      suffix=0
+      do k=n,1,-1
+        if(.not.tick())return
+        i=context%birth_frames(k);suffix=max(suffix,context%birth_slope_upper(i))
+        context%birth_slope_upper(i)=suffix
+      enddo
+    end associate
+    context%past_slope_ready=.true.
+  contains
+    logical function tick() result(ok)
+      report%work_used=report%work_used+1;ok=report%work_used<=limit
+      if(.not.ok)then
+        report%valid=.false.;report%status=2
+      endif
+    end function
   end subroutine
   subroutine prepare_birth_reference_plan(context,report,limit)
     type(grown_arrival_context_t),intent(inout)::context
@@ -431,8 +513,8 @@ contains
     real(real64)::span,width,def0,def1,z,qa,qb,qscale,delta,v,L,clock_min,crossing_ratio,crossing_margin
     real(real64)::lo,hi,fl,fh,mid,fm,root,amount,cut,denominator,jacobian,x,mean_error,past_query_error
     real(real64)::part,part_scale,ratio,r,mu,mu_error,new_reference,phi_error,birth,cohort_age
-    real(real64)::part_bound,uniform_mean_error
-    logical::ok,alive,whole
+    real(real64)::part_bound,uniform_mean_error,seed_sum,pending_clock_upper,domination_ratio
+    logical::ok,alive,whole,dominated
     result=arrival_source_result_t();limit=20000;alive=.true.
     if(present(work_limit))limit=work_limit
     if(limit<1.or.limit>20000.or..not.accepted%ready())return
@@ -492,10 +574,11 @@ contains
         node,h%activation_epoch(node),end_day,prefix_value,limit-result%work_used)
       result%work_used=result%work_used+prefix_value%work_used
       if(.not.prefix_value%valid)return
-      p0=0;p1=0;p2=0;p2eta=0;round1=0;round2=0;part_bound=0;eta=.05d0
+      p0=0;p1=0;p2=0;p2eta=0;round1=0;round2=0;part_bound=0;seed_sum=0;eta=.05d0
       do j=1,size(config%source_nodes)
         if(.not.tick())return
         u=(config%source_nodes(j)+1)/2;q=1-u*u;y=u*u;seed=config%source_weights(j)*u*u
+        seed_sum=seed_sum+seed
         part_bound=part_bound+seed*(1.5d0+alpha*q*y**(alpha-1))
         p0=p0+seed*y**alpha
         term=seed*(1.5d0*y**alpha-alpha*q*y**(alpha-1));p1=p1+term;round1=round1+abs(term)
@@ -516,6 +599,9 @@ contains
       ! Each pending-source divided difference is bounded by the supremum
       ! absolute derivative of r^1.5*(1-r*q)^alpha on r in[0,1].
       uniform_mean_error=prefix%mean_error_bound()+128*epsilon(1d0)*(deriv_upper+B*sqrt(dt)*part_bound)
+      ! For this pending affine theta_s frame Q decreases from its positive
+      ! Q0. The inherited frozen-root derivative is bounded by the prefix.
+      pending_clock_upper=(deriv_upper+1.5d0*B*sqrt(dt)*seed_sum)*(1+2048*epsilon(1d0))
       initial_phi=A*Tnow**alpha/(2*sqrt(age))
       edge1=initial_phi-Dcoef*(new_wet-h%frames(first)%wet_upper_begin_cm(1))
       edge0=edge1-Dcoef*h%frames(first)%wet_upper_begin_cm(1)
@@ -537,6 +623,19 @@ contains
           past_tau=end_day-past_end;past_speed=width/span;past_wet_end=f%wet_upper_end_cm(1)
           past_base=new_wet-past_wet_end
           if(past_begin<=h%activation_begin_day(node).or.past_tau<=0)return
+          if(present(context))then
+            if(context%past_slope_ready)then
+              result%stage='grown-past-darcy-bound'
+              call strict_past_darcy_bound(idx,dominated,domination_ratio)
+              if(result%status==2)return
+              if(dominated)then
+                result%past_darcy_certified=result%past_darcy_certified+1
+                result%past_darcy_margin=min(result%past_darcy_margin,1-domination_ratio)
+                cycle
+              endif
+              result%stage='grown-past-clock-bound'
+            endif
+          endif
           ! Upper derivative over this physical frame: inherited contact,
           ! all completed earlier roots, and its own monotone Q endpoint sum.
           past_clock_upper=initial_coefficient/(2*sqrt(past_begin-h%activation_begin_day(node)))
@@ -665,6 +764,42 @@ contains
       result%valid=.true.;result%status=1;result%stage='none'
     end associate
   contains
+    subroutine strict_past_darcy_bound(frame,certified,ratio_upper)
+      integer,intent(in)::frame
+      logical,intent(out)::certified
+      real(real64),intent(out)::ratio_upper
+      real(real64)::M,amin,amax,base_lower,time_pad,E,Meff,factor,beta,critical,points(3),den,fp,bound
+      integer::k
+      certified=.false.;ratio_upper=huge(1d0)
+      if(.not.tick())return
+      if(.not.present(context))return
+      if(frame<1.or.frame>size(context%birth_slope_upper))return
+      M=max(context%birth_slope_upper(frame),pending_clock_upper)
+      time_pad=8*epsilon(1d0)*max(1d0,abs(end_day))
+      amin=past_tau-time_pad;amax=end_day-past_begin+time_pad
+      base_lower=past_base-past_speed*time_pad
+      if(amin<=0.or.amax<amin.or.past_speed<=0.or.M<0)return
+      if(base_lower+past_speed*(amin-past_tau)<=0)return
+      E=max(2d-15,Terror)+256*epsilon(1d0)*(Tnow+Terror)
+      Meff=M+(E+M*time_pad)/amin;beta=alpha-.5d0
+      if(.not.tick())return
+      factor=A*Meff**alpha/(2*Dcoef)
+      critical=beta*(base_lower-past_speed*past_tau)/((1-beta)*past_speed)
+      points=[amin,max(amin,min(amax,critical)),amax];bound=0
+      do k=1,3
+        if(.not.tick())return
+        den=base_lower+past_speed*(points(k)-past_tau)
+        if(den<=0)return
+        bound=max(bound,factor*points(k)**beta/den)
+      enddo
+      fp=(2048+4*real(result%work_used,real64))*epsilon(1d0)
+      ratio_upper=bound*(1+fp)
+      if(.not.ieee_is_finite(ratio_upper).or.ratio_upper<0)return
+      ! UNKNOWN is not a physical refusal: the original positive-part proof
+      ! remains mandatory unless the entire physical support is strictly dry
+      ! of sorptivity excess, including all declared reference/time errors.
+      certified=ratio_upper<1-fp
+    end subroutine
     logical function tick() result(yes)
       result%work_used=result%work_used+1;yes=result%work_used<=limit
       if(.not.yes)result%status=2
