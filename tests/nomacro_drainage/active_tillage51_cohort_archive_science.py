@@ -19,9 +19,9 @@ def audit_cohort(current,root,resolve,expected_source,opt,platform):
   for key in ('donor_flags','kernel_flags'):assert all(v in meta['identity'][key] for v in ('-'+opt,'-ffp-contract=off','-march=x86-64','-mtune=generic'))
   for name,digest in meta['executable_sha256'].items():assert H((bundle/('day_'+name+('.exe' if platform=='Windows' else ''))).read_bytes())==digest
   science=observe(profile,bundle,resolve(q['input_root']),resolve)
-  # This is a recomputed diagnostic, not native state. Windows/Linux pow()
-  # differ by one rounding step for the same retained MvG inputs. Keep both
-  # reports and independently enforce the original per-node 1e-10 law bound.
+  # The original Linux report and Windows readback differ slightly in this
+  # recomputed diagnostic, not in native state. Preserve both reports and
+  # independently enforce the original per-node 1e-10 water-law bound.
   metric='maximum_water_law_error'
   assert {k:v for k,v in science.items() if k!=metric}=={k:v for k,v in c['science'].items() if k!=metric}
   assert all(math.isfinite(v) and 0<=v<=1e-10 for v in (science[metric],c['science'][metric]))

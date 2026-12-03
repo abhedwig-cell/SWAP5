@@ -1,6 +1,6 @@
 # Active tillage with constant and analytical soil temperature — work unit 51
 
-Status: sixteen Windows O0/O2 full35-day compositions qualified; Ubuntu and canonical admission pending.
+Status:32 Windows/Ubuntu O0/O2 full35-day compositions independently qualified; current source and canonical admission pending.
 
 Parent admission is actual canonical commit
 `7292fd16383dbcee11486167006eb3e21c723d92`, with its original receipt and raw
@@ -53,3 +53,21 @@ run for this correction. The original source reconstructs the selected derived
 temperature field on initialization; no new native codec or physical equation
 is introduced. Data `4da83146522c63bda501913177771d1bb2d39c09` retains every
 actual Windows byte.
+
+Ubuntu run47115090872 has both jobs successful on actual producer
+`103c16199ec146d5e74c1947c8eec83770e5de63`. Its original ZIP/API/HTTP bytes
+are retained in `c5fd3f88993baa5bb1ba61af29d70ce9a8726082`; independent readback
+checks all source Git blobs, compiler/executables, laws, native checksums,
+full cold fields, public rollback/replay/recovery and early refusals. Together
+there are32 contexts,1120 primary days,264 exact cold windows,432 compiled
+refusals,64 genuine startups,128 public endpoints and96 early refusals.
+
+The first cross-platform report comparator rejected a diagnostic maximum:
+Linux originally reported zero water-law error; Windows recomputation from
+those same native bytes gives5.55e-17 to1.11e-16. Every other physical report
+field and every temperature report field is exact. Both diagnostic values
+remain recorded; every original per-node1e-10 water-law bound and every exact
+native/transactional comparison remain enforced. The failed observer and full
+difference audit are preserved; no model day was repeated. Original missing
+TAMPLI failures report their fatal error in swap.err despite returncode0;
+those are preserved input failures, with no positive initialization claim.
