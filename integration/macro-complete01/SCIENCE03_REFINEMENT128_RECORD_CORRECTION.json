@@ -1,0 +1,8 @@
+{
+  "source_commit": "69a7bc95d6b84106312fbb54e283a8a6c7ae34e1",
+  "old_sha256": "2368663a10a6089b3301003c65b716514b08535aee446b7f43cd71fdea7e19f9",
+  "corrected_sha256": "a59b7bd23e38ed5cd1f2aebe48f60050fd452e966b6196108076aa2a37393841",
+  "correction": "ARRIVAL_FMR_STATE columns4/5 contain macro stock, not theta. Rename final_theta to final_macro_stock. Numerical values, closure/order/inventory conclusions and production behavior unchanged. Original artifact bytes remain reachable in the named commit.",
+  "production_changed": false,
+  "full_macro_goal_achieved": false
+}

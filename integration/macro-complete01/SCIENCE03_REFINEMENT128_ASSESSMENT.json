@@ -10,7 +10,7 @@
             "0.281403120272224860354270958850975148379802703857421875",
             "1.28355551551966140522154091740958392620086669921875"
           ],
-          "final_theta": [
+          "final_macro_stock": [
             "0.0400297655614266501000741982352337799966335296630859375",
             "0.05000000000000000277555756156289135105907917022705078125"
           ],
@@ -27,7 +27,7 @@
             "0.281403120272225415465783271429245360195636749267578125",
             "1.283555515519661849310750767472200095653533935546875"
           ],
-          "final_theta": [
+          "final_macro_stock": [
             "0.040029765561426684794543717771375668235123157501220703125",
             "0.05000000000000000277555756156289135105907917022705078125"
           ],
@@ -44,7 +44,7 @@
             "0.28140312027222458279851480256184004247188568115234375",
             "1.283555515519660961132331067346967756748199462890625"
           ],
-          "final_theta": [
+          "final_macro_stock": [
             "0.040029765561426643161180294328005402348935604095458984375",
             "0.05000000000000000277555756156289135105907917022705078125"
           ],
@@ -61,7 +61,7 @@
             "0.28140312027222502688772465262445621192455291748046875",
             "1.28355551551966140522154091740958392620086669921875"
           ],
-          "final_theta": [
+          "final_macro_stock": [
             "0.04002976556142666397786200604969053529202938079833984375",
             "0.05000000000000000277555756156289135105907917022705078125"
           ],
@@ -120,7 +120,7 @@
             "0.281403120272224860354270958850975148379802703857421875",
             "1.28355551551966140522154091740958392620086669921875"
           ],
-          "final_theta": [
+          "final_macro_stock": [
             "0.0400297655614266501000741982352337799966335296630859375",
             "0.05000000000000000277555756156289135105907917022705078125"
           ],
@@ -137,7 +137,7 @@
             "0.281403120272225415465783271429245360195636749267578125",
             "1.283555515519661849310750767472200095653533935546875"
           ],
-          "final_theta": [
+          "final_macro_stock": [
             "0.040029765561426684794543717771375668235123157501220703125",
             "0.05000000000000000277555756156289135105907917022705078125"
           ],
@@ -154,7 +154,7 @@
             "0.28140312027222458279851480256184004247188568115234375",
             "1.283555515519660961132331067346967756748199462890625"
           ],
-          "final_theta": [
+          "final_macro_stock": [
             "0.040029765561426643161180294328005402348935604095458984375",
             "0.05000000000000000277555756156289135105907917022705078125"
           ],
@@ -171,7 +171,7 @@
             "0.28140312027222502688772465262445621192455291748046875",
             "1.28355551551966140522154091740958392620086669921875"
           ],
-          "final_theta": [
+          "final_macro_stock": [
             "0.04002976556142666397786200604969053529202938079833984375",
             "0.05000000000000000277555756156289135105907917022705078125"
           ],
@@ -252,6 +252,7 @@
   "interpretation": "Four fixed meshes show decreasing closure delay and near-first-order successive differences.128still lies above the independent continuum arrival interval. A first-order Richardson extrapolation inside that interval is supporting evidence, not proof of global error/asymptotic order. Near-identical saturated endpoint states do not qualify pre-event history.",
   "metric_scope": "Current source explicitly includes only a necessary common-reference moment for active history and checks physics/source/time/activation identity. It does not claim a full future-history norm and omits raw distributions and closed epoch records from the continuous error contribution. The tiny original28 temporal indicator cannot certify the closure/history functional.",
   "next": "Use existing accepted pre-arrival checkpoints at common physical times to define/measure a functional future-history/source error before another mesh. No blind256 campaign, tolerance/cap/physics/default change or field period. General process/topology/options/grid/canonical/originalday65/66/full481/finalcold/independent applications remain open.",
+  "record_correction": "The previous final_theta field label described ARRIVAL_FMR_STATE columns containing macro stock. Renamed final_macro_stock; no numerical value, time/order/inventory result or production behavior changes.",
   "model_invocations": 0,
   "production_changed": false,
   "original_day66_root": "UNKNOWN",

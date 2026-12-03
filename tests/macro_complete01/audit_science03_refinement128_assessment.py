@@ -11,7 +11,7 @@ def endpoint(trial):
     states=[l for l in rows if l[0]=='ARRIVAL_FMR_STATE'];closed={tuple(l[1:]) for l in rows if l[0]=='ARRIVAL_FMR_CLOSED' and l[1]=='1'}
     assert states and len(closed)==1;closed=next(iter(closed));state=states[-1]
     assert B(state[1])==B(1+2**-15)
-    return dict(arrival=str(B(closed[3])),closed_reference=str(B(closed[4])),final_pressure=[str(B(x)) for x in state[2:4]],final_theta=[str(B(x)) for x in state[4:6]])
+    return dict(arrival=str(B(closed[3])),closed_reference=str(B(closed[4])),final_pressure=[str(B(x)) for x in state[2:4]],final_macro_stock=[str(B(x)) for x in state[4:6]])
 def run():
     continuum=RECORD/'SCIENCE03_REFINEMENT64_ASSESSMENT.json'
     profiles={};inputs=[dict(path=str(continuum),sha256=sha(continuum))];bounds=load(continuum)['continuum_padded_arrival_interval_days']
@@ -51,6 +51,7 @@ def run():
         interpretation='Four fixed meshes show decreasing closure delay and near-first-order successive differences.128still lies above the independent continuum arrival interval. A first-order Richardson extrapolation inside that interval is supporting evidence, not proof of global error/asymptotic order. Near-identical saturated endpoint states do not qualify pre-event history.',
         metric_scope='Current source explicitly includes only a necessary common-reference moment for active history and checks physics/source/time/activation identity. It does not claim a full future-history norm and omits raw distributions and closed epoch records from the continuous error contribution. The tiny original28 temporal indicator cannot certify the closure/history functional.',
         next='Use existing accepted pre-arrival checkpoints at common physical times to define/measure a functional future-history/source error before another mesh. No blind256 campaign, tolerance/cap/physics/default change or field period. General process/topology/options/grid/canonical/originalday65/66/full481/finalcold/independent applications remain open.',
+        record_correction='The previous final_theta field label described ARRIVAL_FMR_STATE columns containing macro stock. Renamed final_macro_stock; no numerical value, time/order/inventory result or production behavior changes.',
         model_invocations=0,production_changed=False,original_day66_root='UNKNOWN',full_macro_goal_achieved=False)
     (RECORD/'SCIENCE03_REFINEMENT128_ASSESSMENT.json').write_text(json.dumps(result,indent=2)+'\n')
     print(result['status']);print('128 above upper',profiles['O0']['meshes']['128']['distance_above_continuum_upper']);print('orders',profiles['O0']['observed_orders'])
