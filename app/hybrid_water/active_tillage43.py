@@ -360,3 +360,5 @@ def apply_build(output,donor_build,project,patched):
     lines=text.splitlines(keepends=True);assert sum("'HYBRID_HYDRAULIC'" in v for v in lines)==2
     path.write_text(''.join(v+('   call tillage_witness()\n' if "'HYBRID_HYDRAULIC'" in v else '') for v in lines),encoding='cp1252')
     return ['tillage',MODULE,*patched]
+
+# NEVER MERGE active tillage source ownership negative
