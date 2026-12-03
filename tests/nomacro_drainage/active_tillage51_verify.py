@@ -15,10 +15,10 @@ R=Path(__file__).resolve().parents[2]
 PREFIX='integration/f-ci/nomacro-complete01/'
 SELF='tests/nomacro_drainage/active_tillage51_verify.py'
 PARENT='7292fd16383dbcee11486167006eb3e21c723d92'
-SCIENTIFIC_SOURCE='c40b8f47255e33dd920a6c8d17e559ba72bcbe50'
-RETAINED_DATA='b71a7fa5c20e9ff6eb42ab979d5c878ea3efbc3b'
-SEALED='4847b6b5553988597a4f1baa73d7c80ba2728106'
-EXPECTED={'TILLAGE51_ORIGINAL_CONSTANT_ANALYTICAL_READER_DISCOVERY_AND_MISSING_INPUT_FAILURES_RAW_V1': ('b3e32c5de3b7491c9fa7df1f9df112473cd483c031e821428e606297b71d0f70', '7902c700a17f212186fd32d50a4f9dc98c5772d1eea5df214547086e62dd6cd7'), 'TILLAGE51_FIRST_CONSTANT_ANALYTICAL_CURRENT_PREFIXES_THERMAL_FIELDS_AND_OBSERVER_FAILURE_RAW_V1': ('704a313c47def20a9092c8add338ebe89f60f35ad8243b86406d2b21f1f16653', 'b44b0bb68d0fd978c0f8b4a309b3a739cac1e6e679571b00d9be5b160273facb'), 'TILLAGE51_WINDOWS_SIXTEEN_THERMAL_FULL35DAY_NATIVE_PUBLIC_RAW_V1': ('48564f8e421f31030bad3616961b85c1a6728cc625541f04c044e321a1f76b8e', 'fc2abee23cd87da21f48df02997a03c6d1c339d0ab84a9f9b0897cef2af0143d'), 'TILLAGE51_UBUNTU_O0_ORIGINAL_ARTIFACT_V1': ('b158350cd9488a6e593e87ab83376f28e989a067346397084b4c0ab4109e947a', 'b2f544990a9711ba35749c921fe658531d3233b028642a2ec9af36d41ed6def4'), 'TILLAGE51_UBUNTU_O2_ORIGINAL_ARTIFACT_V1': ('0b1fb8d575875cf9b031d307cf426da03455b4afdec909d96177fa8b96a69ea7', '6c48cd6d18d2f688a45966222a01ab97cd3d17d1daf79c27a7203bf4d9661696'), 'TILLAGE51_PORTABLE_TERMINAL_ORIGINAL_HTTP_AND_PREFLIGHT_RAW_V1': ('35be5345129b6f03d4dcfe85872a533ba56e16410dca37c067427b34501fcf5c', 'cb63e73466dfc53f5d45e6a543c60ed86253d611cb431c598777fcd9c61216e5'), 'TILLAGE51_FOUR_PLATFORM_INDEPENDENT_METHODS_AND_OBSERVER_FAILURES_RAW_V1': ('693d2811214dd2ed62b369041d620d0ec31a00363c30e1355c897c1c5238dfac', '8e0971d69c9e033cd9dfef1fcbdf87c6d85816dcce8d9b7fd7fb4da457b0c27d')}
+SCIENTIFIC_SOURCE='16255479c88432ee6a55100832504211604d0646'
+RETAINED_DATA='ef8ac2c10bf7106ac9b973783c7703edbc1c8972'
+SEALED='0000000000000000000000000000000000000000'
+EXPECTED={'TILLAGE51_ORIGINAL_CONSTANT_ANALYTICAL_READER_DISCOVERY_AND_MISSING_INPUT_FAILURES_RAW_V1': ('b3e32c5de3b7491c9fa7df1f9df112473cd483c031e821428e606297b71d0f70', '7902c700a17f212186fd32d50a4f9dc98c5772d1eea5df214547086e62dd6cd7'), 'TILLAGE51_FIRST_CONSTANT_ANALYTICAL_CURRENT_PREFIXES_THERMAL_FIELDS_AND_OBSERVER_FAILURE_RAW_V1': ('704a313c47def20a9092c8add338ebe89f60f35ad8243b86406d2b21f1f16653', 'b44b0bb68d0fd978c0f8b4a309b3a739cac1e6e679571b00d9be5b160273facb'), 'TILLAGE51_WINDOWS_SIXTEEN_THERMAL_FULL35DAY_NATIVE_PUBLIC_RAW_V1': ('48564f8e421f31030bad3616961b85c1a6728cc625541f04c044e321a1f76b8e', 'fc2abee23cd87da21f48df02997a03c6d1c339d0ab84a9f9b0897cef2af0143d'), 'TILLAGE51_UBUNTU_O0_ORIGINAL_ARTIFACT_V1': ('b158350cd9488a6e593e87ab83376f28e989a067346397084b4c0ab4109e947a', 'b2f544990a9711ba35749c921fe658531d3233b028642a2ec9af36d41ed6def4'), 'TILLAGE51_UBUNTU_O2_ORIGINAL_ARTIFACT_V1': ('0b1fb8d575875cf9b031d307cf426da03455b4afdec909d96177fa8b96a69ea7', '6c48cd6d18d2f688a45966222a01ab97cd3d17d1daf79c27a7203bf4d9661696'), 'TILLAGE51_PORTABLE_TERMINAL_ORIGINAL_HTTP_AND_PREFLIGHT_RAW_V1': ('35be5345129b6f03d4dcfe85872a533ba56e16410dca37c067427b34501fcf5c', 'cb63e73466dfc53f5d45e6a543c60ed86253d611cb431c598777fcd9c61216e5'), 'TILLAGE51_FOUR_PLATFORM_INDEPENDENT_METHODS_AND_OBSERVER_FAILURES_RAW_V1': ('693d2811214dd2ed62b369041d620d0ec31a00363c30e1355c897c1c5238dfac', '8e0971d69c9e033cd9dfef1fcbdf87c6d85816dcce8d9b7fd7fb4da457b0c27d'), 'TILLAGE51_FIRST_PR_FAILURE_AND_DUAL_HOST_READER_CORRECTION_RAW_V1': ('4c028cca0487431bddd57a4a3231c433b93a2e18dcef2301e938ced78e83a6ef', 'e559303c4108e09a327e8318dba52b7dadd630ae9a53e285e817780c9a73cee6'), 'TILLAGE51_FOUR_PLATFORM_CORRECTED_INDEPENDENT_METHODS_RAW_V2': ('52ffa200ad0a02deedb6333ee4c29ae206c9f55fcf667b64fada90220890ae69', '1bf94b91df034c9df1ac5ae5cb675c9cff6ac2cd54c09a702d9c7a1f6fd4e148')}
 SHA=lambda b:hashlib.sha256(b).hexdigest()
 git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
 def data_source():return GitArchiveSource(R,git('rev-parse','HEAD').decode().strip())
@@ -85,11 +85,12 @@ def science(proof,parent):
  from active_tillage51_portable_archive_science import audit as ubuntu
  from active_tillage51_original_science import audit as original
  from active_tillage51_ci_custody import audit as ci
- w=windows(proof);u=ubuntu(proof);o=original(proof);c=ci(proof)
+ from active_tillage51_reader_custody import audit as reader
+ w=windows(proof);u=ubuntu(proof);o=original(proof);c=ci(proof);r=reader(proof)
  assert len(w['contexts'])+len(u['contexts'])==32
  counts={key:sum(item[key] for item in (w,u)) for key in ('actual_primary_days','exact_cold_windows','compiled_refusals','genuine_compiled','public_endpoints','early_refusals')}
  assert counts==dict(actual_primary_days=1120,exact_cold_windows=264,compiled_refusals=432,genuine_compiled=64,public_endpoints=128,early_refusals=96)
- return dict(status='THIRTY_TWO_ACTUAL_THERMAL_TILLAGE51_FOUR_PLATFORM_FULL35DAY_CONTEXTS_AND_TRUE50_ADMISSION_PASS',Windows=w,Ubuntu=u,original_components=o,actual_CI=c,counts=counts,synthetic_inputs_not_authentic_historical_field_case=True,no_full_qualified_periods_reexecuted=True,active_tillage_paired9_positive_dynamic_qualification=False)
+ return dict(status='THIRTY_TWO_ACTUAL_THERMAL_TILLAGE51_FOUR_PLATFORM_FULL35DAY_CONTEXTS_AND_TRUE50_ADMISSION_PASS',Windows=w,Ubuntu=u,original_components=o,actual_CI=c,portable_reader_correction=r,counts=counts,synthetic_inputs_not_authentic_historical_field_case=True,no_full_qualified_periods_reexecuted=True,active_tillage_paired9_positive_dynamic_qualification=False)
 
 
 def guard_previous_source():
