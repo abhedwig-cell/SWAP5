@@ -5,6 +5,7 @@ R=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(R/'tests/nomacro_drainage'),str(R/'app/hybrid_water')]
 import user_prepare
 from active_tillage49_materialize import materialize
+from active_tillage49_source_snapshot import capture
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--optimization',choices=('O0','O2'),required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
@@ -12,8 +13,13 @@ def main():
  assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all','--ignored'],cwd=R)
  provider=a.output/'original-provider';prepared=user_prepare.prepare(provider);assert prepared['original_model_executions']==0;user_prepare.validate(provider)
  (a.output/'actual-source.txt').write_text(head+'\n');(a.output/'actual-tree.txt').write_bytes(subprocess.check_output(['git','rev-parse','HEAD^{tree}'],cwd=R))
- (a.output/'actual-workflow.yml').write_bytes((R/'.github/workflows/nomacro-tillage49-focused.yml').read_bytes())
- source=a.output/'source';source.mkdir();subprocess.run(['git','archive','--format=zip','-o',str(source/'actual-producer-source.zip'),'HEAD','app','src','tools','tests/nomacro_drainage','tests/nomacro_scheduled_subsurface','.github/workflows/nomacro-tillage49-focused.yml'],cwd=R,check=True)
+ workflow_ref=os.environ.get('GITHUB_WORKFLOW_REF','')
+ workflow_path=('.github/workflows/'+workflow_ref.split('.github/workflows/',1)[1].split('@',1)[0]) if '.github/workflows/' in workflow_ref else '.github/workflows/nomacro-tillage49-focused.yml'
+ assert workflow_path in ('.github/workflows/nomacro-tillage49-focused.yml','.github/workflows/nomacro-tillage49-resume-O0.yml')
+ (a.output/'actual-workflow.yml').write_bytes((R/workflow_path).read_bytes());(a.output/'actual-workflow-path.txt').write_text(workflow_path+'\n')
+ source=a.output/'source';source.mkdir()
+ snapshot=capture(R,head,source/'actual-producer-source.zip',source/'actual-producer-source-inventory.json')
+ print('EXACT_CURRENT_SOURCE_CAPTURED_WITHOUT_LAZY_FETCH',head,len(snapshot['files']),flush=True)
  inputs=a.output/'inputs';inputs.mkdir();material=materialize(R,inputs)
  build=a.output/'builds';build.mkdir();observed=a.output/'observations'
  command=[sys.executable,'-B',str(R/'tests/nomacro_drainage/active_tillage49_focused_cohort.py'),'--inputs',str(inputs),'--reference-work',str(provider),'--build',str(build),'--output',str(observed),'--optimization',a.optimization,'--expected-head',head]
