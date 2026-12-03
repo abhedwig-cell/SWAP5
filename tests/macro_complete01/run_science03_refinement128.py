@@ -5,15 +5,16 @@ from run_science03 import REPO,COMPILER,command,sha
 from run_science03_cold_material import PREVIOUS
 from run_science03_geometry import RES
 ROOT=PREVIOUS.parent;RAW=ROOT/'refinement128';RAW.mkdir(exist_ok=True)
+CACHE=ROOT/'arrival15-runtime'
 
 def run(opt):
-    cache=ROOT/'arrival15-runtime'/(opt+'-dependency-build.json');full=json.loads(cache.read_text())
+    cache=CACHE/(opt+'-dependency-build.json');full=json.loads(cache.read_text())
     b={k:v for k,v in full.items() if k!='prior'};entries=b['objects'];assert b['complete'] and len(entries)==198
     ch=sha(COMPILER)
     for e in entries:
         assert sha(REPO/e['source'])==e['source_sha256'] and sha(e['object'])==e['object_sha256'] and ch==e['compiler_sha256']
         for p,h in e['modules'].items():assert sha(p)==h
-    worker=Path(RES[opt]['path'])/'worker-science03-refinement128';worker.mkdir()
+    worker=Path(RES[opt]['path'])/('worker-science03-'+RAW.name);worker.mkdir()
     dest=RAW/(opt+'-001');dest.mkdir()
     template=REPO/'tests/macro_complete01/science03_two_sided_refine64.f90';text=template.read_text()
     assert text.count("call require(nsteps==64,'selected trajectory only')")==1
