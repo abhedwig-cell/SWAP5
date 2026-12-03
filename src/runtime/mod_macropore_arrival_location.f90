@@ -428,8 +428,7 @@ contains
         if(remaining<=0)then
           valid=charge(1);return
         endif
-        call prepare_grown_arrival_context(accepted,config,1,begin+request%step_duration,grown_context,context_report,remaining, &
-          bound_only=try_bound)
+        call prepare_grown_arrival_context(accepted,config,1,begin+request%step_duration,grown_context,context_report,remaining)
         used=used+context_report%work_used;report%work_used=used
         if(.not.context_report%valid)then
           alive=.false.;report%status=context_report%status;report%stage='grown-context-prepare';return
@@ -446,18 +445,6 @@ contains
           if(.not.alive)return
           if(positive)then
             upper_sign_proven=.true.;s=arrival_source_result_t();return
-          endif
-          ! A bound-only context cannot evaluate a physical source. Retain
-          ! every spent charge, then build the original complete context.
-          remaining=limit-used
-          if(remaining<=0)then
-            valid=charge(1);return
-          endif
-          call prepare_grown_arrival_context(accepted,config,1,begin+request%step_duration, &
-            grown_context,context_report,remaining)
-          used=used+context_report%work_used;report%work_used=used
-          if(.not.context_report%valid)then
-            alive=.false.;report%status=context_report%status;report%stage='grown-context-prepare';return
           endif
         endif
         remaining=limit-used
