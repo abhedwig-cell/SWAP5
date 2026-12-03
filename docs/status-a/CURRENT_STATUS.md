@@ -2,6 +2,25 @@
 
 ## Thermal tillage51 Windows qualification; canonical50 verified (2026-12-03)
 
+Actual canonical50 is `7292fd16383dbcee11486167006eb3e21c723d92` (PR1843).
+Its exact C/S/M trees, clean actual source/publication gates and all selected
+PR/canonical workflows pass. `TILLAGE50_MERGE_RECEIPT_V1.json` and immutable
+data `216200b6e900e5a70afe9e8f66cc04635e1d3acb` own that admission and supersede
+older provisional boundary50 notes below.
+
+Sixteen new Windows O0/O2 full35-day active-tillage compositions pass original
+constant/analytical temperature laws, management/density/hydraulic laws, strict
+balances,132 exact cold windows,216 compiled refusals,32 genuine startups,
+64 public endpoints and48 early refusals. Actual producer is
+`8ee059d6a006f5cdb03df4c26224bf832ddc3caf`; original raw bytes are retained in
+`4da83146522c63bda501913177771d1bb2d39c09`. Ubuntu qualification and canonical51
+admission are pending. Four existing numerical route renderers are byte-exact;
+no old qualified full period was repeated. Whole closure stays
+PARTIAL_DENOMINATOR_UNKNOWN, scientific equivalence NOT_QUALIFIED and fixed RC3
+unchanged. See `../science/NOMACRO_TILLAGE_TEMPERATURE51.md`.
+
+## Thermal tillage51 Windows qualification; canonical50 verified (2026-12-03)
+
 Actual canonical50 is `7292fd16383dbcee11486167006eb3e21c723d92` (PR1843),
 with exact C/S/M trees, clean actual source/publication gates and all selected
 PR/canonical workflows successful. `TILLAGE50_MERGE_RECEIPT_V1.json` and immutable

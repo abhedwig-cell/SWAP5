@@ -1,5 +1,24 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Thermal tillage51 Windows qualification; canonical50 verified (2026-12-03)
+
+Actual canonical50 is `7292fd16383dbcee11486167006eb3e21c723d92` (PR1843).
+Its exact C/S/M trees, clean actual source/publication gates and all selected
+PR/canonical workflows pass. `TILLAGE50_MERGE_RECEIPT_V1.json` and immutable
+data `216200b6e900e5a70afe9e8f66cc04635e1d3acb` own that admission and supersede
+older provisional boundary50 notes below.
+
+Sixteen new Windows O0/O2 full35-day active-tillage compositions pass original
+constant/analytical temperature laws, management/density/hydraulic laws, strict
+balances,132 exact cold windows,216 compiled refusals,32 genuine startups,
+64 public endpoints and48 early refusals. Actual producer is
+`8ee059d6a006f5cdb03df4c26224bf832ddc3caf`; original raw bytes are retained in
+`4da83146522c63bda501913177771d1bb2d39c09`. Ubuntu qualification and canonical51
+admission are pending. Four existing numerical route renderers are byte-exact;
+no old qualified full period was repeated. Whole closure stays
+PARTIAL_DENOMINATOR_UNKNOWN, scientific equivalence NOT_QUALIFIED and fixed RC3
+unchanged. See `../science/NOMACRO_TILLAGE_TEMPERATURE51.md`.
+
 ## Boundary input units50 current qualification (2026-12-03)
 
 Forty selected Windows/Ubuntu O0/O2 input-unit contexts pass independent original-byte physics/native/public checks (120primary days,40exact own cold windows). Actual source13329749b31cbc5ff20c17f9758dd7b21754aaeb produced both successful Ubuntu jobs; scientific methodsb59a0713e798fd458eb75c51a925c29954bfe684 and immutable dataf0cccd382e434a1a1726269ae27f47fceb6ff856 preserve exact identities and all failures. Canonical49 remainsa9bd0da1098b3c5641934bd768ae6ebbca499db9; current50 source gates/admission are pending. Active tillage paired9 retains two zero-day numerical refusals and has no positive dynamic qualification. Whole functional closurePARTIAL/denominatorUNKNOWN, scienceNOT_QUALIFIED and fixedRC3 unchanged. See `../science/NOMACRO_BOUNDARY_UNIT_TILLAGE50_CONTRACT_20261203.md`.

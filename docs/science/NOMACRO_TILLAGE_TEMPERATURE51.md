@@ -1,6 +1,6 @@
 # Active tillage with constant and analytical soil temperature — work unit 51
 
-Status: implemented reader selection; dynamic qualification and canonical admission pending.
+Status: sixteen Windows O0/O2 full35-day compositions qualified; Ubuntu and canonical admission pending.
 
 Parent admission is actual canonical commit
 `7292fd16383dbcee11486167006eb3e21c723d92`, with its original receipt and raw
@@ -42,3 +42,14 @@ ownership. Numerical paired-bottom-9 remains an unqualified gap. Global
 functional completeness remains PARTIAL_DENOMINATOR_UNKNOWN; scientific
 equivalence remains NOT_QUALIFIED; named release readiness remains
 QUALIFIED_TECHNICAL_ONLY_FIXED_RC3.
+
+Windows qualification contains 560 primary days,132 exact own cold windows,
+216 compiled native refusals,32 genuine startups,64 public endpoints and48
+early refusals. The independent thermal observer checks the restored initial
+field and every completed cold field. Original TimeControl uses a zero-based
+initial day number; the initial observer failure is retained, and the same
+streams were re-read after correcting that observer. No extra model day was
+run for this correction. The original source reconstructs the selected derived
+temperature field on initialization; no new native codec or physical equation
+is introduced. Data `4da83146522c63bda501913177771d1bb2d39c09` retains every
+actual Windows byte.
