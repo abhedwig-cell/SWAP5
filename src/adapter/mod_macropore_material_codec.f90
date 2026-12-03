@@ -13,11 +13,12 @@ contains
   pure integer(int64) function word_count(schema,nd,n,np,nf,nc) result(count)
     integer(int64),intent(in)::schema,nd,n,np,nf,nc
     count=-1
-    if(schema/=1.and.schema/=2)return
+    if(schema/=1.and.schema/=2.and.schema/=3)return
     if(min(nd,n)<=0.or.max(nd,n,np,nf,nc)>MAX_RECORDS.or.min(np,nf,nc)<0)return
     if(nd*n>MAX_RECORDS)return
     count=13+nd+5*n+5*nd*n+14*np+(7+6*nd)*nf+5*nc
-    if(schema==2)count=count+nc
+    if(schema>=2)count=count+nc
+    if(schema==3)count=count+2+nd+n+2*nd*nf
     if(count>MAX_WORDS)count=-1
   end function
 
@@ -45,6 +46,10 @@ contains
       call ints([int(h%schema,int64),h%physics_identity,h%source_rule_identity,h%lineage_id,h%revision])
       call reals([h%accepted_day]);call ints(h%activation_epoch)
       call reals(h%common_reference);call reals(h%matrix_reference_volume_cm);call reals(h%activation_begin_day)
+      if(h%schema==3)then
+        call ints([h%contact_path_identity,int(h%contact_top_node,int64)])
+        call ints(int(h%contact_bottom_domain,int64));call reals(h%contact_height_cm)
+      endif
       do i=1,np
         associate(a=>h%patches(i))
           call ints([int(a%domain,int64),int(a%node,int64),int(a%disposition,int64), &
@@ -60,12 +65,15 @@ contains
           call reals(f%capacity_begin_cm);call reals(f%capacity_end_cm)
           call reals(f%wet_lower_begin_cm);call reals(f%wet_lower_end_cm)
           call reals(f%wet_upper_begin_cm);call reals(f%wet_upper_end_cm)
+          if(h%schema==3)then
+            call reals(f%water_begin_cm);call reals(f%water_end_cm)
+          endif
         end associate
       enddo
       do i=1,nc
         associate(c=>h%closed_epochs(i))
           call ints([int(c%node,int64),c%epoch_id]);call reals([c%begin_day,c%end_day,c%reference])
-          if(h%schema==2)call ints([c%source_rule_identity])
+          if(h%schema>=2)call ints([c%source_rule_identity])
         end associate
       enddo
       ok=p==count+1
@@ -117,6 +125,15 @@ contains
         h%activation_epoch(i)=integer_word()
       enddo
       call vector(h%common_reference);call vector(h%matrix_reference_volume_cm);call vector(h%activation_begin_day)
+      if(h%schema==3)then
+        h%contact_path_identity=integer_word();h%contact_top_node=default_integer()
+        allocate(h%contact_bottom_domain(nd),h%contact_height_cm(n),stat=io)
+        if(io/=0)return
+        do i=1,nd
+          h%contact_bottom_domain(i)=default_integer()
+        enddo
+        call vector(h%contact_height_cm)
+      endif
       do i=1,np
         associate(a=>h%patches(i))
           a%domain=default_integer();a%node=default_integer();a%disposition=default_integer()
@@ -136,13 +153,18 @@ contains
           call vector(f%capacity_begin_cm);call vector(f%capacity_end_cm)
           call vector(f%wet_lower_begin_cm);call vector(f%wet_lower_end_cm)
           call vector(f%wet_upper_begin_cm);call vector(f%wet_upper_end_cm)
+          if(h%schema==3)then
+            allocate(f%water_begin_cm(nd),f%water_end_cm(nd),stat=io)
+            if(io/=0)return
+            call vector(f%water_begin_cm);call vector(f%water_end_cm)
+          endif
         end associate
       enddo
       do i=1,nc
         associate(c=>h%closed_epochs(i))
           c%node=default_integer();c%epoch_id=integer_word()
           c%begin_day=real_word();c%end_day=real_word();c%reference=real_word()
-          if(h%schema==2)c%source_rule_identity=integer_word()
+          if(h%schema>=2)c%source_rule_identity=integer_word()
         end associate
       enddo
     end associate

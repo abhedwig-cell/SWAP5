@@ -192,6 +192,9 @@ contains
     if(limit<1.or.limit>20000)return
     if(.not.candidate%ready())return
     if(.not.allocated(candidate%material_history))return
+    if(candidate%material_history%schema==3)then
+      result%status=3;result%failure_stage='contact-path-identity';return
+    endif
     if(node<1.or.node>candidate%num_nodes.or.domain<1.or.domain>candidate%num_domains)return
     if(.not.all(ieee_is_finite([matrix_head_cm,macro_head_bottom_cm,conductivity_cm_per_day,shape_factor,parallel_factor])))return
     if(matrix_head_cm>0.or.conductivity_cm_per_day<=0.or.shape_factor<=0.or.parallel_factor<0.or.parallel_factor>1)return

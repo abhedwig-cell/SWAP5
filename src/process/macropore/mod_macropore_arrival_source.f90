@@ -733,6 +733,9 @@ contains
     bounded_policy=policy_kind/=ARRIVAL_SOURCE_ORIGINAL
     if(present(work_limit))limit=work_limit
     if(limit<1.or.limit>20000.or..not.accepted%ready())return
+    if(allocated(accepted%material_history))then
+      if(accepted%material_history%schema==3)return
+    endif
     if(.not.allocated(accepted%material_history).or.accepted%num_domains/=1)return
     if(node<1.or.node>accepted%num_nodes)return
     if(.not.all(ieee_is_finite([end_day,new_wet,kh,shape])).or.kh<=0.or.shape<=0)return
@@ -1272,6 +1275,9 @@ contains
     result=arrival_source_result_t();limit=20000
     if(present(work_limit))limit=work_limit
     if(limit<1.or.limit>20000.or..not.accepted%ready())return
+    if(allocated(accepted%material_history))then
+      if(accepted%material_history%schema==3)return
+    endif
     if(present(mean_fraction))then
       if(.not.ieee_is_finite(mean_fraction))return
       if(mean_fraction<0.or.mean_fraction>1)return

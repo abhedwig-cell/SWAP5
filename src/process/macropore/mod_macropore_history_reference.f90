@@ -350,6 +350,11 @@ contains
     if(present(work_limit))limit=work_limit
     if(limit<1.or.limit>20000)return
     if(.not.history%ready())return
+    ! Schema3 owns pooled actual-stock paths. The old affine-height rule
+    ! cannot consume it, even when its numerical source identity matches.
+    if(history%schema==3)then
+      result%status=3;return
+    endif
     n=history%num_nodes;nd=history%num_domains
     if(node<1.or.node>n)return
     if(history%activation_epoch(node)==0)then

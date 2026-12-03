@@ -3,6 +3,7 @@ module mod_macropore_continuation_state
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   implicit none
   private
+  integer(int64),parameter,public::MACRO_CONTACT_PATH_POOLED_AFFINE_ACTUAL=1_int64
 
   ! Explicit experimental material-history ownership. No implicit conversion
   ! from the legacy three scalar histories and no production codec implied.
@@ -22,6 +23,8 @@ module mod_macropore_continuation_state
     real(real64),allocatable :: capacity_begin_cm(:),capacity_end_cm(:)
     real(real64),allocatable :: wet_lower_begin_cm(:),wet_lower_end_cm(:)
     real(real64),allocatable :: wet_upper_begin_cm(:),wet_upper_end_cm(:)
+    ! Schema3 preserves the actual stock inputs of the pooled contact path.
+    real(real64),allocatable :: water_begin_cm(:),water_end_cm(:)
   end type
 
   type, public :: macropore_material_closed_epoch_t
@@ -36,6 +39,10 @@ module mod_macropore_continuation_state
   type, public :: macropore_material_history_t
     integer :: schema=1,num_domains=0,num_nodes=0
     integer(int64) :: physics_identity=0,source_rule_identity=0,lineage_id=0,revision=-1
+    integer(int64) :: contact_path_identity=0
+    integer :: contact_top_node=0
+    integer,allocatable :: contact_bottom_domain(:)
+    real(real64),allocatable :: contact_height_cm(:)
     real(real64) :: accepted_day=0
     integer(int64),allocatable :: activation_epoch(:)
     real(real64),allocatable :: common_reference(:),matrix_reference_volume_cm(:),activation_begin_day(:)
@@ -136,6 +143,10 @@ contains
       ready=self%material_history%ready()
       if (.not.ready) return
       ready=self%material_history%num_domains==self%num_domains.and.self%material_history%num_nodes==self%num_nodes
+      if(.not.ready)return
+      if(self%material_history%schema==3)then
+        ready=pooled_owner_matches_history(self)
+      endif
     endif
   end function macropore_state_ready
 
@@ -199,7 +210,19 @@ contains
     type(macropore_material_patch_t)::p
     type(macropore_material_closed_epoch_t)::c
     ok=.false.;n=self%num_nodes;nd=self%num_domains
-    if((self%schema/=1.and.self%schema/=2).or.n<=0.or.nd<=0)return
+    if((self%schema/=1.and.self%schema/=2.and.self%schema/=3).or.n<=0.or.nd<=0)return
+    if(self%schema/=3)then
+      if(self%contact_path_identity/=0.or.self%contact_top_node/=0.or. &
+         allocated(self%contact_bottom_domain).or.allocated(self%contact_height_cm))return
+    else
+      if(self%contact_path_identity/=MACRO_CONTACT_PATH_POOLED_AFFINE_ACTUAL)return
+      if(self%contact_top_node<1.or.self%contact_top_node>n)return
+      if(.not.allocated(self%contact_bottom_domain).or..not.allocated(self%contact_height_cm))return
+      if(size(self%contact_bottom_domain)/=nd.or.size(self%contact_height_cm)/=n)return
+      if(any(self%contact_bottom_domain<self%contact_top_node).or.any(self%contact_bottom_domain>n))return
+      if(.not.all(ieee_is_finite(self%contact_height_cm)))return
+      if(any(self%contact_height_cm<=0))return
+    endif
     if(min(self%physics_identity,self%source_rule_identity,self%lineage_id)<=0.or.self%revision<0)return
     if(.not.ieee_is_finite(self%accepted_day))return
     if(self%accepted_day<0)return
@@ -245,10 +268,16 @@ contains
         if(any(f%capacity_begin_cm<0).or.any(f%capacity_end_cm<0).or.any(f%wet_lower_begin_cm<0).or. &
            any(f%wet_lower_end_cm<0).or.any(f%wet_upper_begin_cm<f%wet_lower_begin_cm).or. &
            any(f%wet_upper_end_cm<f%wet_lower_end_cm))return
+        if(self%schema/=3)then
+          if(allocated(f%water_begin_cm).or.allocated(f%water_end_cm))return
+        endif
         if(last_frame_end(f%node)>f%begin_day)return
         last_frame_end(f%node)=f%end_day
       end associate
     enddo
+    if(self%schema==3)then
+      if(.not.pooled_history_frames_valid(self))return
+    endif
     if(self%accepted_day>0)then
       if(any(last_frame_end/=self%accepted_day))return
     endif
@@ -260,7 +289,7 @@ contains
         if(c%epoch_id>=self%activation_epoch(c%node))return
       endif
       if(self%schema==1.and.c%source_rule_identity/=0)return
-      if(self%schema==2.and.c%source_rule_identity<=0)return
+      if(self%schema>=2.and.c%source_rule_identity<=0)return
       if(.not.all(ieee_is_finite([c%begin_day,c%end_day,c%reference])))return
       if(c%begin_day<0.or.c%end_day<c%begin_day.or.c%reference<0)return
       if(self%activation_epoch(c%node)>0)then
@@ -396,6 +425,97 @@ contains
     enddo
   end function closed_epoch_index
 
+  pure logical function pooled_stock_arrays_valid(h,capacity,water) result(ok)
+    type(macropore_material_history_t),intent(in)::h
+    real(real64),intent(in)::capacity(:,:),water(:,:)
+    integer::id,node
+    logical::above
+    ok=.false.
+    if(.not.all(ieee_is_finite(capacity)).or..not.all(ieee_is_finite(water)))return
+    if(any(capacity<0).or.any(water<0).or.any(water>capacity))return
+    if(any(sum(capacity,dim=1)>=h%contact_height_cm))return
+    do id=1,h%num_domains
+      above=.false.
+      do node=h%num_nodes,1,-1
+        if(node<h%contact_top_node.or.node>h%contact_bottom_domain(id))then
+          if(capacity(id,node)/=0.or.water(id,node)/=0)return
+          cycle
+        endif
+        if(capacity(id,node)==0)cycle
+        if(above.and.water(id,node)>0)return
+        if(water(id,node)<capacity(id,node))above=.true.
+      enddo
+    enddo
+    ok=.true.
+  end function
+
+  pure logical function pooled_history_frames_valid(h) result(ok)
+    type(macropore_material_history_t),intent(in)::h
+    real(real64),allocatable::c0(:,:),c1(:,:),w0(:,:),w1(:,:)
+    real(real64)::height0,height1
+    integer::n,nd,nf,g,node,id,j,previous
+    ok=.false.;n=h%num_nodes;nd=h%num_domains;nf=size(h%frames)
+    if(mod(nf,n)/=0)return
+    if(nf==0)then
+      ok=h%accepted_day==0;return
+    endif
+    allocate(c0(nd,n),c1(nd,n),w0(nd,n),w1(nd,n))
+    do g=1,nf,n
+      do node=1,n
+        j=g+node-1
+        associate(f=>h%frames(j))
+          if(f%node/=node)return
+          if(.not.same_real_bits(f%begin_day,h%frames(g)%begin_day).or. &
+             .not.same_real_bits(f%end_day,h%frames(g)%end_day))return
+          if(.not.allocated(f%water_begin_cm).or..not.allocated(f%water_end_cm))return
+          if(size(f%water_begin_cm)/=nd.or.size(f%water_end_cm)/=nd)return
+          if(.not.all(ieee_is_finite(f%water_begin_cm)).or..not.all(ieee_is_finite(f%water_end_cm)))return
+          c0(:,node)=f%capacity_begin_cm;c1(:,node)=f%capacity_end_cm
+          w0(:,node)=f%water_begin_cm;w1(:,node)=f%water_end_cm
+          if(any(w0(:,node)<0).or.any(w1(:,node)<0).or.any(w0(:,node)>c0(:,node)).or. &
+             any(w1(:,node)>c1(:,node)))return
+          if(any((c0(:,node)==0).neqv.(c1(:,node)==0)))return
+          if(any(f%wet_lower_begin_cm/=0).or.any(f%wet_lower_end_cm/=0))return
+          do id=1,nd
+            height0=0;height1=0
+            if(c0(id,node)>0)height0=w0(id,node)/c0(id,node)*h%contact_height_cm(node)
+            if(c1(id,node)>0)height1=w1(id,node)/c1(id,node)*h%contact_height_cm(node)
+            if(.not.same_real_bits(height0,f%wet_upper_begin_cm(id)).or. &
+               .not.same_real_bits(height1,f%wet_upper_end_cm(id)))return
+          enddo
+          if(g>1)then
+            previous=j-n
+            if(.not.same_real_bits(f%begin_day,h%frames(previous)%end_day).or. &
+               .not.same_real_bits(f%theta_begin,h%frames(previous)%theta_end))return
+            if(.not.all(same_real_bits(f%capacity_begin_cm,h%frames(previous)%capacity_end_cm)).or. &
+               .not.all(same_real_bits(f%water_begin_cm,h%frames(previous)%water_end_cm)))return
+          endif
+        end associate
+      enddo
+      if(.not.pooled_stock_arrays_valid(h,c0,w0).or..not.pooled_stock_arrays_valid(h,c1,w1))return
+    enddo
+    ok=.true.
+  end function
+
+  pure logical function pooled_owner_matches_history(state) result(ok)
+    type(macropore_continuation_state_t),intent(in)::state
+    integer::n,nf,node,j
+    ok=.false.;n=state%num_nodes
+    associate(h=>state%material_history)
+      if(any(state%icp_bottom_domain/=h%contact_bottom_domain))return
+      if(.not.pooled_stock_arrays_valid(h,state%volume_domain_cp,state%water_domain_cp))return
+      nf=size(h%frames)
+      if(nf>0)then
+        do node=1,n
+          j=nf-n+node
+          if(.not.all(same_real_bits(state%volume_domain_cp(:,node),h%frames(j)%capacity_end_cm)).or. &
+             .not.all(same_real_bits(state%water_domain_cp(:,node),h%frames(j)%water_end_cm)))return
+        enddo
+      endif
+    end associate
+    ok=.true.
+  end function
+
   pure logical function material_history_same_values(self,other) result(same)
     class(macropore_material_history_t),intent(in)::self
     type(macropore_material_history_t),intent(in)::other
@@ -403,6 +523,11 @@ contains
     same=.false.
     if(.not.self%ready().or..not.other%ready())return
     if(self%schema/=other%schema.or.self%num_nodes/=other%num_nodes.or.self%num_domains/=other%num_domains)return
+    if(self%schema==3)then
+      if(self%contact_path_identity/=other%contact_path_identity.or.self%contact_top_node/=other%contact_top_node)return
+      if(any(self%contact_bottom_domain/=other%contact_bottom_domain).or. &
+         .not.all(same_real_bits(self%contact_height_cm,other%contact_height_cm)))return
+    endif
     if(self%physics_identity/=other%physics_identity.or.self%source_rule_identity/=other%source_rule_identity.or. &
        self%lineage_id/=other%lineage_id.or.self%revision/=other%revision)return
     if(.not.same_real_bits(self%accepted_day,other%accepted_day))return
@@ -433,6 +558,10 @@ contains
            .not.all(same_real_bits(a%wet_lower_end_cm,b%wet_lower_end_cm)).or. &
            .not.all(same_real_bits(a%wet_upper_begin_cm,b%wet_upper_begin_cm)).or. &
            .not.all(same_real_bits(a%wet_upper_end_cm,b%wet_upper_end_cm)))return
+        if(self%schema==3)then
+          if(.not.all(same_real_bits(a%water_begin_cm,b%water_begin_cm)).or. &
+             .not.all(same_real_bits(a%water_end_cm,b%water_end_cm)))return
+        endif
       end associate
     enddo
     do i=1,size(self%closed_epochs)
@@ -449,6 +578,9 @@ contains
     integer::i
     ! Logical payload, excluding allocatable descriptors/compiler padding.
     bytes=3_int64*(storage_size(0)/8)+5_int64*8_int64
+    if(self%schema==3)bytes=bytes+8_int64+(storage_size(0)/8)
+    if(allocated(self%contact_bottom_domain))bytes=bytes+(storage_size(0)/8)*size(self%contact_bottom_domain,kind=int64)
+    if(allocated(self%contact_height_cm))bytes=bytes+8_int64*size(self%contact_height_cm,kind=int64)
     if(allocated(self%activation_epoch))bytes=bytes+8_int64*size(self%activation_epoch,kind=int64)
     if(allocated(self%common_reference))bytes=bytes+8_int64*size(self%common_reference,kind=int64)
     if(allocated(self%matrix_reference_volume_cm))bytes=bytes+8_int64*size(self%matrix_reference_volume_cm,kind=int64)
@@ -465,6 +597,8 @@ contains
           if(allocated(f%wet_lower_end_cm))bytes=bytes+8_int64*size(f%wet_lower_end_cm,kind=int64)
           if(allocated(f%wet_upper_begin_cm))bytes=bytes+8_int64*size(f%wet_upper_begin_cm,kind=int64)
           if(allocated(f%wet_upper_end_cm))bytes=bytes+8_int64*size(f%wet_upper_end_cm,kind=int64)
+          if(allocated(f%water_begin_cm))bytes=bytes+8_int64*size(f%water_begin_cm,kind=int64)
+          if(allocated(f%water_end_cm))bytes=bytes+8_int64*size(f%water_end_cm,kind=int64)
         end associate
       enddo
     endif
