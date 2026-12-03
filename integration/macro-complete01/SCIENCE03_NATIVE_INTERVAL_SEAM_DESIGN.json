@@ -1,0 +1,33 @@
+{
+  "status": "RETAINED_ALTERNATIVE_NOT_NEXT_AUTOMATIC_IMPLEMENTATION",
+  "baseline": "292a934db6",
+  "contract": "SCIENCE03_BIRTH_INTERVAL_REFERENCE_CONTRACT.json",
+  "native_input": {
+    "owner_sha256": "7cd473420b437d35a402bb39a531846f3f33566d095961634954e64ce886042d",
+    "macro_sha256": "2e88dc1d276df39dfc0103bf48009f35db5b442b49a4b988942793411d76b310",
+    "words": 430,
+    "revision": 16,
+    "frames": 30,
+    "evidence": "SCIENCE03_BIRTH_OWNER_QUALIFICATION.json"
+  },
+  "design": [
+    "Keep a private per-original-frame plan array inside grown_arrival_context_t. The existing immutable origin/config/birth arrays stay the only owner of source history; no copied history, global ID or persisted scratch state.",
+    "Add explicit preparation/query methods only. Existing plain birth_reference and automatic source/locator dispatch remain unchanged during seam qualification. A bound-only/incomplete context, wrong frame, nonpositive support, unsupported geometry, wrong range or unavailable plan refuses.",
+    "Prepare earlier completed-root ages from native context birth_age/birth_amplitude and initial_birth_amplitude words. Count actual atom extraction, cache coefficients and metadata work. Use originalframebegin/end as the exact cache horizon. Atomic publication only after complete finite valid preparation.",
+    "For a future past-birth point role use the one predetermined value-only kernel allocation1e-15. The existing separate mean bounds the continuous target, not secants or derivatives of endpoint-shortcut returned values. Keep existing future-prefix young_H mean preparation unchanged.",
+    "Recompute the partial affine frame fresh with original8point arithmetic and report native construction, kernel, partial and recombination errors. Treat point results as intervals around the continuous physical target. Derivative/crossing bounds must concern that target and the context-owned physical birth plan; do not infer them from the separate cache mean.",
+    "A small standalone driver must decode the430word actual native macro anchor through production codec and use the original reference config and captured frame/day pairs. Compare against frozen raw queries and independentDecimal100, including changed words, source/error envelopes, genuine exact/onebelow budgets, atomic failures and totalactualwork. Do not copy/reconstruct an accepted physicalstate from stdout.",
+    "Changing the private grown-context type changes shared public type ABI. Before any FMR/native coupled run, refresh the owning dependency closure; never link new type layout against stale FMR objects. The source-unit driver should use a measured small real module closure, not a new complete checkout.",
+    "Only after seam/error/work qualification choose a separate numerical runtime candidate. Include current-plus-birth uncertainty in Darcy envelopes and the derived cut/node-map rate bound; keep every query/rate/cell/mass/native/rollback/budget guard. Any changed reference/trajectory words must be reported and scientifically qualified; do not silently inherit or weaken old exact-baseline claims."
+  ],
+  "remaining_proof_obligations": [
+    "Native amplitude and fresh partial-source error binding",
+    "Actual constructor/query/derivative envelopes on native atoms",
+    "Uniform cut/source allowance computed from actual finite runtime bounds, including unsupported/failed requests",
+    "Full same-state/native/mass controls and original16endpoint/32qualification under any explicitly selected numerical candidate",
+    "Full original scientific/canonical/application goals"
+  ],
+  "automatic_integration_allowed": false,
+  "full_macro_goal_achieved": false,
+  "preferred_next": "SCIENCE03_PAST_EXCESS_ENCLOSURE_CONTRACT.json: qualify the smaller whole-support source enclosure route before adding any approximate birth-reference plan. Native interval caching stays a scientifically documented alternative."
+}
