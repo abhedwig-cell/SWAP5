@@ -68,3 +68,13 @@ Runtime implementation is now persisted for the new owner and dispatch. The
 three retained pulsed inputs pass the actual frontend and select54 with their
 actual node/forcing/heat/context domains. Compilation, full crop-reader
 initialization and coupled/native/public qualification remain pending.
+
+The actual production54 commit5aa9062e2ac96a0ed1a08277650152aca3012bd9
+builds on Windows O0/O2. Two new constant-temperature pulsed-rain35day
+profiles and sixteen own cold windows pass the runtime checks. Independent
+physical/root observations and compiled/public negative controls are pending;
+these profiles are not canonically admitted. The54 observers derive from
+pure53 mathematical/byte readers; the frozen53 source owner is not invoked.
+The new header controls change both domain copies, including weather/rain,
+heat/temperature, boundary/drainage/ET/division bits and admitted bottom6/7.
+They never select the user-excluded tillage/bottom9 composition.
