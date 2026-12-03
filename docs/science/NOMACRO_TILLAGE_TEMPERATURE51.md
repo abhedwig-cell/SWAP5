@@ -71,3 +71,15 @@ native/transactional comparison remain enforced. The failed observer and full
 difference audit are preserved; no model day was repeated. Original missing
 TAMPLI failures report their fatal error in swap.err despite returncode0;
 those are preserved input failures, with no positive initialization claim.
+
+The first PR1844 F-CI run rejected exact equality of recomputed temperature
+error maxima when reading Windows data on Linux. All immutable stream hashes,
+counts, per-node1e-12 laws and exact cold/public fields remain enforced. Both
+maxima are now retained, with a maximum observed difference3.552713678800501e-15.
+Actual data-only reader source2eda4c473dfe3f7aa12c5802274c95b07cee6328 passes
+on Windows and original Ubuntu run47125701691, with Git as the only permitted
+subprocess. The first PR retains13 successful workflows and one failed owner
+workflow; no model period or compiler was rerun for this correction. Original
+APIs, all28 first-PR HTTP logs, actual failed source and both reader runs are
+preserved in51ba597bfaecbe376c602cb89e7e19cfa037b7fa. New source gates and
+canonical admission remain pending.
