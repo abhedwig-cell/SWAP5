@@ -5,8 +5,9 @@ program science03_pooled_contact_path_probe
   type(pooled_contact_path_t)::path,failed,retried
   type(pooled_contact_report_t)::report,negative,again
   real(real64),allocatable::height(:),c0(:),c1(:),w0(:),w1(:)
-  real(real128)::f,c,w,z,a,b,za,zb,q,day,allwater,expected,before(3),after(3)
+  real(real128)::f,c,w,z,a,b,za,zb,q,day,allwater,expected,before(3),after(3),fraction_error
   integer::unit,cases,k,n,i,j,index,direction,paid,buildwork,retrywork
+  logical::wet
   character(2048)::input
   call get_command_argument(1,input)
   open(newunit=unit,file=trim(input),status='old',action='read');read(unit,*)cases
@@ -49,6 +50,19 @@ program science03_pooled_contact_path_probe
         endif
       enddo
     enddo
+    do i=1,n
+      do j=0,3
+        q=real(height(i),real128)*j/4
+        call pooled_contact_point_window(path,i,q,.375_real128,a,b,wet,report,20000-paid)
+        paid=paid+report%work_used
+        call require(report%valid.and.report%work_used==1.and.paid<=20000,'bounded direct point window')
+        write(*,'(A,2I6,4ES46.35E4,L3,I10)')'PATH_POINT_WINDOW ',i,j,q,.375_real128,a,b,wet,paid
+        call pooled_contact_point_window(path,i,q,1._real128,a,b,wet,report,20000-paid)
+        paid=paid+report%work_used
+        call require(report%valid.and.report%work_used==1.and.paid<=20000,'bounded whole point window')
+        write(*,'(A,2I6,4ES46.35E4,L3,I10)')'PATH_POINT_WINDOW ',i,j,q,1._real128,a,b,wet,paid
+      enddo
+    enddo
     call evaluate_pooled_contact_path(path,1,.375_real128,c,w,z,report,20000-paid);paid=paid+report%work_used
     before=[c,w,z]
     call build_pooled_contact_path(1d0,2d0,height,c0,c1,w0,w1,failed,negative,1)
@@ -81,6 +95,18 @@ program science03_pooled_contact_path_probe
   call pooled_contact_crossing(path,1,1,.5_real128,f,day,negative,1)
   call require(.not.negative%valid.and.negative%status==CONTACT_PATH_WORK_LIMIT,'crossing cap status propagated')
   write(*,*)'PATH_QUERY_BUDGET_REFUSALS_PASS'
+  call build_pooled_contact_path(1d0,2d0,[1d0,1d0],[.05d0,.05d0],[.05d0,.05d0], &
+    [0d0,.05d0],[.025d0,.05d0],retried,again)
+  call require(again%valid,'endpoint uncertainty control path')
+  call pooled_contact_point_window(retried,1,0._real128,1._real128,a,b,wet,negative,1,fraction_error)
+  call require(.not.negative%valid.and.negative%status==CONTACT_PATH_ROUNDOFF_REQUIRED,'strict ambiguous contact endpoint refused')
+  call build_pooled_contact_path(1d0,2d0,[1d0,1d0],[.05d0,.05d0],[.05d0,.05d0], &
+    [2d0**(-60),.05d0],[2d0**(-59),.05d0],retried,again)
+  call require(again%valid,'flat front uncertainty control path')
+  q=3*2._real128**(-61)/real(.05d0,real128)
+  call pooled_contact_point_window(retried,1,q,1._real128,a,b,wet,negative,1,fraction_error)
+  call require(negative%valid.and.wet.and.fraction_error>1e-15_real128,'flat front conditioning propagated')
+  write(*,'(A,3ES46.35E4)')'PATH_POINT_WINDOW_CONDITIONING_PASS ',a,b,fraction_error
   ! More than256 physical seam intervals must not be silently truncated.
   n=257;allocate(height(n),c0(n),c1(n),w0(n),w1(n))
   height=1;c0=.01d0;c1=c0;w0=0;w1=c1

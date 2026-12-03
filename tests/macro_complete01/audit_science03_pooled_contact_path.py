@@ -42,7 +42,7 @@ def assess(r):
                 remaining=W0*(1-f)+W1*f-C0[i+1]*(1-f)-C1[i+1]*f
                 water=min(cap,max(F(0),remaining));z=h[i]*water/cap if cap else F(0)
                 return cap,water,z
-            maximum=D(0);ledger={};intervals=[];crossings=[];queries=0
+            maximum=D(0);ledger={};intervals=[];crossings=[];queries=0;windows=0
             def check(native,truth):
                 nonlocal maximum
                 err=abs(D(native)-decimal(truth));maximum=max(maximum,err)
@@ -64,6 +64,17 @@ def assess(r):
                     assert direction==((zb>za)-(zb<za))
                     for val,truth in zip(x[4:8],(a,b,za,zb)):check(val,truth)
                     intervals.append(dict(index=index,node=node,direction=direction,left=str(a),right=str(b),zleft=str(za),zright=str(zb)))
+                elif x[0]=='PATH_POINT_WINDOW':
+                    pay();node,j=map(int,x[1:3]);i=node-1;z=h[i]*F(j,4);end=F(D(x[4]));check(x[3],z)
+                    g0=W0-C0[i+1]-z/h[i]*c0[i]
+                    slope=W1-W0-(C1[i+1]-C0[i+1])-z/h[i]*(c1[i]-c0[i])
+                    g1=g0+slope*end
+                    a=b=F(0);wet=False
+                    if c0[i]>0 and max(g0,g1)>0:
+                        a=F(0) if g0>0 else -g0/slope
+                        b=end if g1>0 else -g0/slope;wet=b>a
+                    check(x[5],a);check(x[6],b);assert (x[7]=='T')==wet
+                    windows+=1
                 elif x[0]=='PATH_CROSSING':
                     index,node=map(int,x[1:3]);a,b=cuts[index-1:index+1];i=node-1
                     z=(at(node,a)[2]+at(node,b)[2])/2;check(x[3],z)
@@ -73,11 +84,12 @@ def assess(r):
                     assert a<=f<=b;check(x[4],f);check(x[5],1+f)
                     crossings.append(dict(interval=index,node=node,height=str(z),fraction=str(f),day=str(1+f)))
             assert queries==9*n
+            assert windows==8*n
             for j,total in ledger.items():assert total==(1-F(j,8))*W0+F(j,8)*W1
             control=next(x for x in case['rows'] if x[0]=='PATH_CONTROL')
             paid,refusal,retry=map(int,control[1:]);assert paid<=20000 and refusal==2 and retry<=20000
             out.append(dict(label=selected['label'],nodes=n,intervals=intervals,crossings=crossings,
-                native_profile_work=paid,native_refusal_work=refusal,native_separate_retry_work=retry,independent_operations=work,
+                direct_point_windows=windows,native_profile_work=paid,native_refusal_work=refusal,native_separate_retry_work=retry,independent_operations=work,
                 maximum_real128_absolute_difference=str(maximum),endpoint_actual_water_change_cm=str(W1-W0)))
         assert time.monotonic()-start<20
     assert len(out)==len(r['selection']) and 'POOLED_CONTACT_PATH_PASS' in t['stdout']

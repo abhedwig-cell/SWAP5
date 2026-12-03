@@ -27,6 +27,7 @@ module mod_macropore_pooled_contact_path
     procedure::interval_count=>path_interval_count
   end type
   public::build_pooled_contact_path,evaluate_pooled_contact_path,pooled_contact_interval,pooled_contact_crossing
+  public::pooled_contact_point_window
 contains
   pure logical function path_ready(self)
     class(pooled_contact_path_t),intent(in)::self
@@ -244,6 +245,53 @@ contains
         (path%water0-path%below0(node))*path%capacity_change(node)
       if(numerator>0)direction=1
       if(numerator<0)direction=-1
+    endif
+    report%valid=.true.;report%status=CONTACT_PATH_AVAILABLE
+  end subroutine
+
+  subroutine pooled_contact_point_window(path,node,height,last_fraction,first_wet,last_wet,is_wet,report,work_limit,fraction_error)
+    ! For an interior material height, wetness is exactly the affine sign
+    ! W_D(f)-C_below(f)-height/H*C_node(f)>0. Other-cell seams need no query.
+    type(pooled_contact_path_t),intent(in)::path
+    integer,intent(in)::node
+    real(real128),intent(in)::height,last_fraction
+    real(real128),intent(out)::first_wet,last_wet
+    logical,intent(out)::is_wet
+    type(pooled_contact_report_t),intent(out)::report
+    integer,intent(in),optional::work_limit
+    real(real128),intent(out),optional::fraction_error
+    real(real128)::g0,g1,change,c0,scale,guard
+    integer::limit
+    report=pooled_contact_report_t();is_wet=.false.;first_wet=0;last_wet=0;limit=20000
+    if(present(fraction_error))fraction_error=0
+    if(present(work_limit))limit=work_limit
+    if(limit<1.or.limit>20000.or..not.path%valid)return
+    if(node<1.or.node>path%n)return
+    if(.not.all(ieee_is_finite([height,last_fraction])))return
+    if(height<0.or.height>=path%height(node).or.last_fraction<0.or.last_fraction>1)return
+    report%work_used=1;c0=path%capacity0(node)
+    if(c0>0)then
+      g0=path%water0-path%below0(node)-height/path%height(node)*c0
+      change=path%water_change-path%below_change(node)-height/path%height(node)*path%capacity_change(node)
+      g1=g0+last_fraction*change
+      if(present(fraction_error))then
+        ! Conditional real128 summation/sign guard. A caller requesting an
+        ! event-time allowance must refuse ambiguous endpoint classification.
+        scale=abs(path%water0)+abs(path%below0(node))+height/path%height(node)*c0+ &
+          abs(path%water_change)+abs(path%below_change(node))+ &
+          height/path%height(node)*abs(path%capacity_change(node))
+        guard=(64._real128+4*path%n)*epsilon(1._real128)*scale
+        if(min(abs(g0),abs(g1))<=guard)then
+          report%status=CONTACT_PATH_ROUNDOFF_REQUIRED;return
+        endif
+        if(g0*g1<0)fraction_error=4*guard/abs(change)+16*epsilon(1._real128)
+      endif
+      if(g0>0.or.g1>0)then
+        first_wet=0;last_wet=last_fraction
+        if(g0<=0)first_wet=-g0/change
+        if(g1<=0)last_wet=-g0/change
+        is_wet=last_wet>first_wet
+      endif
     endif
     report%valid=.true.;report%status=CONTACT_PATH_AVAILABLE
   end subroutine
