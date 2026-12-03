@@ -415,9 +415,9 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
         raise ValueError('Chemical substep policy requires active SWSOLU1')
     if age_irrigation_source:report={**report,'age_irrigation_source_policy':'original-fixed-current-irrigation-age-days-v1'}
     if age_direct_soil_source:report={**report,'age_direct_soil_source_policy':'original-fixed-direct-soil-age-transport-then-input-v1'}
-    from daily_host import ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2
+    from daily_host import ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH
     polish = ALWAYS_WATER_POLISH if water_polish_policy is None else water_polish_policy
-    if polish not in (ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2):
+    if polish not in (ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH):
         raise ValueError('Unknown experimental water polishing policy')
     if polish == RIA12_WATER_POLISH:
         from ria12_water_polish import selection as polish_selection
@@ -456,8 +456,8 @@ def validate(project):
 
 
 def auxiliary_magic(project):
-    from active_tillage43 import enabled as tillage_enabled,MAGIC as TILLAGE_MAGIC
-    if tillage_enabled(project):return TILLAGE_MAGIC
+    from active_tillage43 import enabled as tillage_enabled,magic_for as tillage_magic
+    if tillage_enabled(project):return tillage_magic(project)
     from root_mass_reference import enabled as root_reference_enabled,MAGIC as ROOT_REFERENCE_MAGIC
     if root_reference_enabled(project):return ROOT_REFERENCE_MAGIC
     from frost_calendar_output import selection as frost_calendar_selection,codec as frost_calendar_codec

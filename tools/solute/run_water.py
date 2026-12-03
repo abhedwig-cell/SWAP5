@@ -198,13 +198,13 @@ def main():
                         help='Explicit experimental chemical execution policy; no automatic fallback')
     parser.add_argument('--experimental-soil-table-policy',choices=host_module.SOIL_TABLE_POLICIES,
                         help='Explicit original table interpolation branch; no automatic fallback')
-    parser.add_argument('--experimental-water-polish-policy',choices=(host_module.ALWAYS_WATER_POLISH,host_module.RIA12_WATER_POLISH,host_module.RIA12_AQUIFER_STOCK_PRECISION_V2),
+    parser.add_argument('--experimental-water-polish-policy',choices=(host_module.ALWAYS_WATER_POLISH,host_module.RIA12_WATER_POLISH,host_module.RIA12_AQUIFER_STOCK_PRECISION_V2,host_module.TILLAGE48_WATER_POLISH,host_module.TILLAGE48_POND_POLISH,host_module.TILLAGE48_CAUCHY_POLISH),
                         help='Explicit stricter Newton water polishing for corrected NoHeat RIA primary1/6; no automatic fallback')
     from root_mass_reference import POLICY as ROOT_MASS_REFERENCE
     parser.add_argument('--experimental-root-mass-reference',choices=[ROOT_MASS_REFERENCE],
                         help='Explicit corrected physical root concentration reference; separate from immutable original execution')
-    from active_tillage43 import POLICY as TILLAGE_REFERENCE
-    parser.add_argument('--experimental-tillage-reference',choices=[TILLAGE_REFERENCE],help='Explicit corrected original tillage density/hydraulic reference; requires original-output restart state')
+    from active_tillage43 import POLICIES as TILLAGE_REFERENCES
+    parser.add_argument('--experimental-tillage-reference',choices=TILLAGE_REFERENCES,help='Explicit corrected original tillage density/hydraulic reference; requires original-output restart state')
     parser.add_argument('--experimental-time-step-policy',choices=host_module.TIME_POLICIES,
                         help='Explicit experimental numerical policy; defaults to original adaptive daily seed, new policy is not qualified for all option mixes')
     parser.add_argument("--reference-work", type=Path, help="Original source provider prepared by --prepare-sources (or legacy Andelst archive)")

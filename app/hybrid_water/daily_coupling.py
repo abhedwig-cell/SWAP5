@@ -156,12 +156,18 @@ def validate_bundle(bundle, reference, project):
         raise ValueError('Detailed-weather RIA root policy differs from build')
     if ria_weather_metadata(project) is not None and (bundle/(RIA_WEATHER_MODULE+'.f90')).read_text(encoding='cp1252')!=ria_weather_source(project):
         raise ValueError('Detailed-weather RIA actual root state source differs')
-    from active_tillage43 import metadata as tillage_metadata,MODULE as TILLAGE_MODULE,source as tillage_source,physical as tillage_physical
+    from active_tillage43 import metadata as tillage_metadata,MODULE as TILLAGE_MODULE,source as tillage_source,reference_for as tillage_reference_for
     expected_tillage=tillage_metadata(project)
+    from active_tillage48_water_polish import metadata as tillage_water_polish_metadata
+    if identity.get('active_tillage48_water_polish')!=tillage_water_polish_metadata(project):raise ValueError('Active tillage numerical polishing policy differs from build')
+    from active_tillage48_pond_polish import metadata as tillage_pond_polish_metadata
+    if identity.get('active_tillage48_pond_polish')!=tillage_pond_polish_metadata(project):raise ValueError('Active tillage pond numerical policy differs from build')
+    from active_tillage48_cauchy_polish import metadata as tillage_Cauchy_polish_metadata
+    if identity.get('active_tillage48_cauchy_polish')!=tillage_Cauchy_polish_metadata(project):raise ValueError('Active tillage Cauchy numerical policy differs from build')
     if identity.get('active_tillage43')!=expected_tillage:raise ValueError('Active tillage source/input/policy differs from build')
     if expected_tillage is not None:
         if (bundle/(TILLAGE_MODULE+'.f90')).read_text(encoding='cp1252')!=tillage_source(project):raise ValueError('Foreign actual tillage process owner')
-        if (bundle/'tillage.f90').read_bytes()!=tillage_physical.source((reference/'build/swap-selected/tillage.f90').read_bytes()):raise ValueError('Foreign corrected tillage physical source')
+        if (bundle/'tillage.f90').read_bytes()!=tillage_reference_for(project).source((reference/'build/swap-selected/tillage.f90').read_bytes()):raise ValueError('Foreign corrected tillage physical source')
     from direct_day_kernel import validate as validate_direct
     validate_direct(bundle,identity.get('direct_day_kernel'),project)
     from implicit_conductivity import metadata as implicit_metadata
@@ -487,6 +493,12 @@ def validate_bundle(bundle, reference, project):
         raise ValueError('Bundle project differs')
     for key, name in [('host', 'daily_host.py'), ('adapter', 'donor_adapter.f90'),
                       ('driver', 'main.f90'), ('budget_source', 'hybrid_step_budget.f90')]:
+        if key=='budget_source':
+            from active_tillage48_cauchy_polish import POLICY as CAUCHY_POLISH,render_budget as render_Cauchy_budget
+            if project.water_polish_policy==CAUCHY_POLISH:
+                actual=(bundle/name).read_bytes()
+                if actual!=render_Cauchy_budget((h.APP/name).read_bytes()) or identity[key]!=h.sha(bundle/name):raise ValueError('Foreign explicitly selected no-macro Cauchy trial receipt source')
+                continue
         if key == 'budget_source' and (lower or not meta['binding']['budget_retry']):
             continue
         if identity[key] != h.sha(h.APP / name):
