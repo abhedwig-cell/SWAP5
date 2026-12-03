@@ -4,6 +4,7 @@ module mod_macropore_arrival_source
   use,intrinsic::iso_fortran_env,only:real64,int64
   use,intrinsic::iso_c_binding,only:c_double
   use,intrinsic::ieee_arithmetic,only:ieee_is_finite
+  use mod_macropore_excess_enclosure,only:excess_enclosure_result_t,enclose_positive_past_excess
   use mod_macropore_continuation_state,only:macropore_continuation_state_t
   use mod_macropore_history_reference,only:macropore_history_reference_config_t, &
     macropore_history_reference_result_t,evaluate_history_reference
@@ -20,6 +21,7 @@ module mod_macropore_arrival_source
     real(real64)::p1_end=0,p2_eta=0,p2_end=0,mean_lower=0,negative_curvature=0,cut_margin=0
     real(real64)::mean_at_fraction=0
     real(real64)::past_excess=0,rate_error=0,past_crossing_margin=huge(1d0),mean_error=0
+    integer::enclosed_supports=0
     integer::past_darcy_certified=0
     real(real64)::past_darcy_margin=huge(1d0)
   end type
@@ -524,7 +526,7 @@ contains
     ok=all(transfer(a,[0_int64],size(a))==transfer(b,[0_int64],size(b)))
   end function
   subroutine evaluate_grown_arrival_front_source(accepted,config,node,end_day,new_wet,kh,shape,flux_nodes,flux_weights, &
-      result,work_limit,context)
+      result,work_limit,context,enclose_past_excess)
     type(macropore_continuation_state_t),intent(in)::accepted
     type(macropore_history_reference_config_t),intent(in)::config
     integer,intent(in)::node
@@ -532,6 +534,9 @@ contains
     type(arrival_source_result_t),intent(out)::result
     integer,intent(in),optional::work_limit
     type(grown_arrival_context_t),intent(in),optional::context
+    logical,intent(in),optional::enclose_past_excess
+    logical::bounded_policy,ratio_ready
+    type(excess_enclosure_result_t)::enclosure
     type(material_age_cache_t)::prefix
     type(material_age_cache_build_t)::built
     type(material_age_cache_value_t)::prefix_value,mean_value
@@ -548,6 +553,8 @@ contains
     real(real64)::part_bound,uniform_mean_error,seed_sum,pending_clock_upper,domination_ratio
     logical::ok,alive,whole,dominated
     result=arrival_source_result_t();limit=20000;alive=.true.
+    bounded_policy=.false.
+    if(present(enclose_past_excess))bounded_policy=enclose_past_excess
     if(present(work_limit))limit=work_limit
     if(limit<1.or.limit>20000.or..not.accepted%ready())return
     if(.not.allocated(accepted%material_history).or.accepted%num_domains/=1)return
@@ -665,6 +672,21 @@ contains
                 result%past_darcy_certified=result%past_darcy_certified+1
                 result%past_darcy_margin=min(result%past_darcy_margin,1-domination_ratio)
                 cycle
+              endif
+              if(bounded_policy.and.ratio_ready.and.domination_ratio>=1)then
+                if(.not.room())return
+                call enclose_positive_past_excess(domination_ratio,ratio_ready,past_speed,past_tau,span,past_base, &
+                  Dcoef,flux_weights,dt,size(h%frames),result%work_used,enclosure,limit-result%work_used)
+                result%work_used=result%work_used+enclosure%work_used
+                if(enclosure%status==2)then
+                  result%status=2;return
+                endif
+                if(enclosure%valid.and.enclosure%selected)then
+                  past_extra=past_extra+enclosure%midpoint
+                  rate_error=rate_error+enclosure%error
+                  result%enclosed_supports=result%enclosed_supports+1
+                  cycle
+                endif
               endif
               result%stage='grown-past-clock-bound'
             endif
@@ -803,10 +825,14 @@ contains
       real(real64),intent(out)::ratio_upper
       real(real64)::M,amin,amax,base_lower,time_pad,E,Meff,factor,beta,critical,points(3),den,fp,bound
       integer::k
-      certified=.false.;ratio_upper=huge(1d0)
+      certified=.false.;ratio_upper=huge(1d0);ratio_ready=.false.
       if(.not.tick())return
       if(.not.present(context))return
       if(frame<1.or.frame>size(context%birth_slope_upper))return
+      if(bounded_policy)then
+        if(.not.allocated(context%birth_amplitude))return
+        if(1+size(context%birth_amplitude)>20000)return
+      endif
       M=max(context%birth_slope_upper(frame),pending_clock_upper)
       time_pad=8*epsilon(1d0)*max(1d0,abs(end_day))
       amin=past_tau-time_pad;amax=end_day-past_begin+time_pad
@@ -831,6 +857,7 @@ contains
       ! UNKNOWN is not a physical refusal: the original positive-part proof
       ! remains mandatory unless the entire physical support is strictly dry
       ! of sorptivity excess, including all declared reference/time errors.
+      ratio_ready=.true.
       certified=ratio_upper<1-fp
     end subroutine
     logical function tick() result(yes)
