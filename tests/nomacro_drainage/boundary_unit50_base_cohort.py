@@ -4,6 +4,7 @@ import argparse,hashlib,json,subprocess,sys,time,traceback
 R=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(R/'tests/nomacro_drainage'),str(R/'tests/nomacro_scheduled_subsurface'),str(R/'app/hybrid_water')]
 from explicit_bottom9_runtime import m
+from boundary_unit50_public import controls as public_controls
 H=lambda raw:hashlib.sha256(raw).hexdigest()
 
 
@@ -39,9 +40,11 @@ def main():
     item.update(status=result['status'],actual_BUILD_sha256=H((bundle/'BUILD.json').read_bytes()),profile_RESULT_sha256=H((profile/'RESULT.json').read_bytes()),budgets=result['independent_primary_budget']);save();pair.append(profile)
    values=[m.physical(m.rows(path/'trajectory')) for path in pair]
    assert values[0]==values[1],('Changed physical observations between actual boundary units',kind)
+   for index,profile in enumerate(pair):
+    q['contexts'][-2+index]['public']=public_controls(profile,pair[1-index],a.reference_work,a.output/(kind+'-'+str(index)+'p'));save()
    q['pairs'].append(dict(kind=kind,days=3,all_physical_observations_exact=True,native_input_bindings_kept_distinct=True,named_profile=str(pair[0]),inline_profile=str(pair[1])));save()
    print('CURRENT_BOUNDARY_UNIT50_ACTUAL_PAIR_PASS',kind,a.optimization,flush=True)
-  q.update(status='BOUNDARY_UNIT50_THREE_BASE_PAIRS_SIX_CURRENT_PREFIXES_AND_OWN_COLD_PASS_NOT_ADMITTED',actual_primary_days=18,actual_own_cold_windows=6)
+  q.update(status='BOUNDARY_UNIT50_THREE_BASE_PAIRS_SIX_CURRENT_PREFIXES_AND_OWN_COLD_PASS_NOT_ADMITTED',actual_primary_days=18,actual_own_cold_windows=6,public_endpoints=24,early_foreign_binding_refusals=6)
  except Exception as error:q.update(status='FAILED_BOUNDARY_UNIT50_BASE_PAIRS_NOT_QUALIFIED',error=repr(error),traceback=traceback.format_exc());raise
  finally:save()
  print(q['status'],a.optimization,flush=True)
