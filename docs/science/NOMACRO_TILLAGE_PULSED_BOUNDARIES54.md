@@ -87,3 +87,13 @@ The maximum independent original water prefix residual is2.667583E-13cm,
 within the unchanged1e-10cm criterion. The52 input-only scope checks also
 pass without any child process. Full54 qualification/admission remains pending.
 The next selected cohort covers only new analytical/numerical pulsed contexts.
+
+Four additional new Windows analytical/numerical pulsed contexts at actual
+producer fd4789969f5e488889f690e6271241eb0e677553 pass focused controls.
+The bounded six-context aggregate is210 primary days,48 own cold windows,
+324 compiled refusals,24 genuine startups,24 public endpoints and180 early
+public refusals. Original numerical heat is inherited with exact complete-state
+restart evidence; no new numerical-heat PDE-equivalence claim is made.
+The initial constant RAW_V3 is retained in8a9094d201b6c94e98804b2cbb52512deb0f4586;
+all4095 members were independently read back from actual Git bytes. Broader
+boundary/weather contexts, Ubuntu and whole current54 admission remain pending.
