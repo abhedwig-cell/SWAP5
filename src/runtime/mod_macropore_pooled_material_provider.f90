@@ -8,7 +8,7 @@ module mod_macropore_pooled_material_provider
   use mod_ppa_wu05a5_multi_domain_process,only:macropore_geometry_result_t
   use mod_macropore_standard_storage,only:macropore_standard_storage_view_t
   use mod_macropore_material_candidate
-  use mod_macropore_history_reference,only:macropore_history_reference_config_t
+  use mod_macropore_history_reference,only:macropore_history_reference_config_t,history_prefix_report_t
   use mod_macropore_history_prefix_cache,only:build_history_prefix_age_cache
   use mod_macropore_material_age_cache,only:material_age_cache_t,material_age_cache_build_t
   use mod_macropore_growing_history_exchange
@@ -80,6 +80,7 @@ contains
     type(signed_saturated_config_t),intent(in),optional::saturated
     type(material_node_frame_index_t),allocatable::indices(:)
     type(material_age_cache_build_t)::built
+    type(history_prefix_report_t)::immutable_built
     type(past_begin_report_t)::past_built
     logical,allocatable::past_needed(:)
     integer,allocatable::counts(:),position(:)
@@ -214,6 +215,14 @@ contains
         if(past_built%status==2)then
           call fail(self,2);return
         endif
+        if(past_built%valid)then
+          remaining=workspace%limit-workspace%work_used
+          call workspace%past_begin(node)%prepare_immutable(immutable_built,remaining)
+          workspace%work_used=workspace%work_used+immutable_built%work_used
+          if(immutable_built%status==2)then
+            call fail(self,2,'immutable-prefix-work-limit');return
+          endif
+        endif
       endif
     enddo
     self%configured=.true.;workspace%status=1;workspace%failure_stage='none';ok=.true.
@@ -341,7 +350,7 @@ contains
       call build_macropore_active_continuation_candidate(self%accepted,self%request%base_state%water_content,theta, &
       self%geometry,water,self%request%parameters%z,self%request%parameters%dz,self%end_day,self%config,candidate, &
       view,heads,built,remaining,indices,boundary_trial=.true.,allow_inactive_saturated=any(self%saturated_nodes), &
-      current_receipt=current_receipt,paid_prefix=self%work%work_used)
+      current_receipt=current_receipt,paid_prefix=self%work%work_used,prefixes=self%work%past_begin)
     endif
     self%work%work_used=self%work%work_used+built%work_used
     if(.not.built%valid)then

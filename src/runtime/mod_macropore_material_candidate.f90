@@ -8,6 +8,7 @@ module mod_macropore_material_candidate
     macropore_history_reference_result_t,evaluate_history_reference
   use mod_macropore_current_reference_receipt,only:current_reference_receipt_t,current_reference_receipt_report_t, &
     current_reference_indices_t,build_current_reference_receipt
+  use mod_macropore_past_begin_cache,only:past_begin_cache_t
   implicit none
   private
   type,public::material_node_frame_index_t
@@ -139,7 +140,7 @@ contains
 
   subroutine build_macropore_active_continuation_candidate(accepted,accepted_theta,candidate_theta,geometry, &
       candidate_water_cp,z,dz,end_day,config,candidate,view,head_bottom_cm,report,work_limit,node_indices,boundary_trial, &
-      allow_inactive_saturated,current_receipt,paid_prefix)
+      allow_inactive_saturated,current_receipt,paid_prefix,prefixes)
     type(macropore_continuation_state_t),intent(in)::accepted
     real(real64),intent(in)::accepted_theta(:),candidate_theta(:),candidate_water_cp(:,:),z(:),dz(:),end_day
     type(macropore_geometry_result_t),intent(in)::geometry
@@ -154,6 +155,7 @@ contains
     logical,intent(in),optional::allow_inactive_saturated
     type(current_reference_receipt_t),intent(out),optional::current_receipt
     integer,intent(in),optional::paid_prefix
+    type(past_begin_cache_t),intent(in),optional::prefixes(:)
     type(current_reference_receipt_report_t)::receipt_report
     type(current_reference_indices_t),allocatable::receipt_indices(:)
     logical::receipt_built
@@ -305,7 +307,7 @@ contains
         enddo
         remaining=limit-report%work_used
         call build_current_reference_receipt(local%material_history,config,receipt_indices, &
-          paid_prefix+report%work_used,current_receipt,receipt_report,remaining)
+          paid_prefix+report%work_used,current_receipt,receipt_report,remaining,prefixes)
         report%work_used=report%work_used+receipt_report%work_used
         report%reference_work=report%reference_work+receipt_report%source_work
         if(receipt_report%status==2)then

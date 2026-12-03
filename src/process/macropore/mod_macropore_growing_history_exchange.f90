@@ -155,45 +155,52 @@ contains
         if(min(A,Dcoef,base)<=0)return
         initial_S0=smax*((config%theta_s(node)-h%frames(first)%theta_begin)/normal)**alpha
         result%failure_stage='old-support-bound'
-        old_youngest=h%activation_begin_day(node)
-        Lold=0
-        do id=1,candidate%num_domains
+        if(clock%prefix_bound)then
+          ! Fresh raw-reference evaluation/opaque receipt attests the exact
+          ! immutable accepted-prefix slope at this same bound proposal point.
           if(.not.tick())return
-          width=h%frames(first)%wet_upper_begin_cm(id)
-          if(initial_S0>0.and.width>0)then
-            age=begin-h%activation_begin_day(node)
-            if(age<=0)then
-              result%status=3;return
+          Lold=clock%old_clock_slope;old_youngest=clock%old_youngest_day
+        else
+          old_youngest=h%activation_begin_day(node)
+          Lold=0
+          do id=1,candidate%num_domains
+            if(.not.tick())return
+            width=h%frames(first)%wet_upper_begin_cm(id)
+            if(initial_S0>0.and.width>0)then
+              age=begin-h%activation_begin_day(node)
+              if(age<=0)then
+                result%status=3;return
+              endif
+              Lold=Lold+(4*config%nominal_wall_fraction(id,node)/diam)*sqrt(1-C/cell_height)*initial_S0*width/ &
+                (2*h%matrix_reference_volume_cm(node)*sqrt(age))
             endif
-            Lold=Lold+(4*config%nominal_wall_fraction(id,node)/diam)*sqrt(1-C/cell_height)*initial_S0*width/ &
-              (2*h%matrix_reference_volume_cm(node)*sqrt(age))
-          endif
-        enddo
-        do scan=1,scan_count
-          i=scan
-          if(present(frame_indices))i=frame_indices(scan)
-          if(i==last)exit
-          associate(b=>h%frames(i))
-            if(b%node/=node.or.b%activation_epoch/=h%activation_epoch(node))cycle
-            duration=b%end_day-b%begin_day
-            do id=1,candidate%num_domains
-              width=b%wet_upper_end_cm(id)-b%wet_upper_begin_cm(id)
-              if(width==0)cycle
-              if(id==domain)old_youngest=max(old_youngest,b%end_day)
-              do j=1,size(config%source_nodes)
-                if(.not.tick())return
-                u=(config%source_nodes(j)+1)/2;age=begin-b%end_day+duration*u*u
-                if(age<=0)return
-                deficit=(config%theta_s(node)-b%theta_begin)+ &
-                  ((config%theta_s(node)-b%theta_end)-(config%theta_s(node)-b%theta_begin))*(1-u*u)
-                S0=smax*(deficit/normal)**alpha
-                coefficient=width*config%source_weights(j)*u*(4*config%nominal_wall_fraction(id,node)/diam)* &
-                  sqrt(1-C/cell_height)*S0/h%matrix_reference_volume_cm(node)
-                Lold=Lold+coefficient/(2*sqrt(age))
+          enddo
+          do scan=1,scan_count
+            i=scan
+            if(present(frame_indices))i=frame_indices(scan)
+            if(i==last)exit
+            associate(b=>h%frames(i))
+              if(b%node/=node.or.b%activation_epoch/=h%activation_epoch(node))cycle
+              duration=b%end_day-b%begin_day
+              do id=1,candidate%num_domains
+                width=b%wet_upper_end_cm(id)-b%wet_upper_begin_cm(id)
+                if(width==0)cycle
+                if(id==domain)old_youngest=max(old_youngest,b%end_day)
+                do j=1,size(config%source_nodes)
+                  if(.not.tick())return
+                  u=(config%source_nodes(j)+1)/2;age=begin-b%end_day+duration*u*u
+                  if(age<=0)return
+                  deficit=(config%theta_s(node)-b%theta_begin)+ &
+                    ((config%theta_s(node)-b%theta_end)-(config%theta_s(node)-b%theta_begin))*(1-u*u)
+                  S0=smax*(deficit/normal)**alpha
+                  coefficient=width*config%source_weights(j)*u*(4*config%nominal_wall_fraction(id,node)/diam)* &
+                    sqrt(1-C/cell_height)*S0/h%matrix_reference_volume_cm(node)
+                  Lold=Lold+coefficient/(2*sqrt(age))
+                enddo
               enddo
-            enddo
-          end associate
-        enddo
+            end associate
+          enddo
+        endif
         old_age=now-old_youngest
         result%old_support_min_age_days=old_age
         result%old_darcy_margin=huge(1d0)

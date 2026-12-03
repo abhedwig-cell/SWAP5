@@ -3,6 +3,7 @@ module mod_macropore_current_reference_receipt
   use mod_macropore_continuation_state,only:macropore_material_history_t
   use mod_macropore_history_reference,only:macropore_history_reference_config_t, &
     macropore_history_reference_result_t,evaluate_history_reference
+  use mod_macropore_past_begin_cache,only:past_begin_cache_t
   implicit none
   private
   type,public::current_reference_indices_t
@@ -31,11 +32,13 @@ contains
     class(current_reference_receipt_t),intent(in)::self
     ok=self%valid
   end function
-  subroutine build_current_reference_receipt(history,config,indices,paid_prefix,receipt,report,work_limit)
+  subroutine build_current_reference_receipt(history,config,indices,paid_prefix,receipt,report,work_limit,prefixes)
     type(macropore_material_history_t),intent(inout)::history
     type(macropore_history_reference_config_t),intent(in)::config
     type(current_reference_indices_t),intent(in)::indices(:)
     integer,intent(in)::paid_prefix,work_limit
+    type(past_begin_cache_t),intent(in),optional::prefixes(:)
+    logical::use_prefixes
     type(current_reference_receipt_t),intent(out)::receipt
     type(current_reference_receipt_report_t),intent(out)::report
     type(current_reference_receipt_t)::local
@@ -51,6 +54,8 @@ contains
     if(.not.history%ready().or.history%num_domains/=1)return
     n=history%num_nodes
     if(size(indices)/=n)return
+    use_prefixes=.false.
+    if(present(prefixes))use_prefixes=size(prefixes)==n
     trial=history
     allocate(local%clocks(n),local%used(n));local%used=.true.
     do node=1,n
@@ -61,7 +66,11 @@ contains
       if(remaining==0)then
         if(.not.pay(report,work_limit,1))return
       endif
+      if(use_prefixes)then
+        call prefixes(node)%evaluate_current_reference(trial,config,node,indices(node)%frames,clock,remaining)
+      else
       call evaluate_history_reference(trial,config,node,trial%accepted_day,2d-15,clock,remaining,indices(node)%frames)
+      endif
       report%work_used=report%work_used+clock%work_used;report%source_work=report%source_work+clock%work_used
       if(.not.clock%valid)then
         report%status=clock%status;return
