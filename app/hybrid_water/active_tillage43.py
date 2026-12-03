@@ -46,7 +46,7 @@ def describe(directory,selectors=None,original_output=True):
     if original_output is False:raise ValueError('Active tillage requires explicit original-output state')
     domain={'SWMACRO':{0},'SWSOLU':{0},'SWHYST':{0},'SWSNOW':{0},'SWFROST':{0},
             'SWSOPHY':{0},'SWHEA':{1},'SWCALT':{2},'SWMETDETAIL':{0},'SWKIMPL':{0},
-            'SWCFBS':{0},'SWDRA':{0,1},'SWBBCFILE':{1},'SWDISCRVERT':{0},
+            'SWCFBS':{0},'SWDRA':{0,1},'SWBBCFILE':{0,1},'SWDISCRVERT':{0},
             'SWRAIN':{0,1,2,3},'SWDIVIDE':{0,1}}
     for key,allowed in domain.items():
         if s.get(key) not in allowed:raise ValueError('Unqualified active tillage composition: '+key)
@@ -57,9 +57,14 @@ def describe(directory,selectors=None,original_output=True):
     if len(models)>1 or models and any(v!='1' for v in models[0].split()):raise ValueError('Active tillage requires analytical model1')
     for crop in directory.glob('*.crp'):
         if switches(crop.read_text(encoding='cp1252')).get('SWOXYGEN') not in (0,1):raise ValueError('Original tillage excludes physical oxygen stress')
-    bbc=one(text,'BBCFIL',r"'[^']+'").strip("'")
-    boundary=switches((directory/(bbc if bbc.lower().endswith('.bbc') else bbc+'.bbc')).read_text(encoding='cp1252'))
-    if boundary.get('SWBOTB') not in range(1,9):raise ValueError('Active tillage requires an ordinary original bottom boundary1..8')
+    if s['SWBBCFILE']==1:
+        bbc=one(text,'BBCFIL',r"'[^']+'").strip("'")
+        boundary=switches((directory/(bbc if bbc.lower().endswith('.bbc') else bbc+'.bbc')).read_text(encoding='cp1252'))
+    else:boundary=s
+    if boundary.get('SWBOTB')==9:
+        from prescribed_head_flux_boundary import selection as paired
+        if paired(directory,original_output) is None:raise ValueError('Unqualified active tillage paired head/flux boundary')
+    elif boundary.get('SWBOTB') not in range(1,9):raise ValueError('Active tillage requires an original bottom boundary1..9')
     model=int(one(text,'i_n_model',r'[+-]?\d+')) if re.search(r'(?mi)^\s*i_n_model\s*=',text) else 2
     redist=int(one(text,'iRedist',r'[+-]?\d+')) if re.search(r'(?mi)^\s*iRedist\s*=',text) else 2
     if model not in (1,2,3) or redist not in (1,2):raise ValueError('Unqualified tillage model/redistribution')
