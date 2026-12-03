@@ -97,3 +97,15 @@ restart evidence; no new numerical-heat PDE-equivalence claim is made.
 The initial constant RAW_V3 is retained in8a9094d201b6c94e98804b2cbb52512deb0f4586;
 all4095 members were independently read back from actual Git bytes. Broader
 boundary/weather contexts, Ubuntu and whole current54 admission remain pending.
+
+The next finite34-input batch crosses bottom1..8, pulsed/hourly weather and
+inline/named boundaries, mixing drainage, division, models1..3, redistribution
+and temperature modes. Two additional daily pulsed reference-ET controls use
+explicitly synthetic constant CFTB1.0; this is software input, not a field
+calibration. Weather/rainfall bytes and dates remain literal. Bottom1 moves
+the retained groundwater table calendar to the test start with values unchanged.
+The original-only probe verifies exact retained ff73 driver/BUILD bytes; it
+does not execute an obsolete current-application source guard. ReadSWAP/Till
+initialization is distinct from full crop initialization and coupled dynamics.
+Original ignored SWMETDETAIL values under SWETR1 still require separate
+effective-selector normalization; they are not claimed qualified here.
