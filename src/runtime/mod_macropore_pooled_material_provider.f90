@@ -14,6 +14,7 @@ module mod_macropore_pooled_material_provider
   use mod_macropore_growing_history_exchange
   use mod_macropore_signed_saturated_exchange,only:signed_saturated_config_t,evaluate_signed_saturated_exchange
   use mod_macropore_absorption_epoch,only:open_macropore_absorption_epochs,absorption_epoch_report_t
+  use mod_macropore_past_begin_cache,only:past_begin_cache_t,past_begin_report_t,prepare_past_begin_cache
   implicit none
   private
   type,public::pooled_material_workspace_t
@@ -26,6 +27,7 @@ module mod_macropore_pooled_material_provider
     type(macropore_continuation_state_t)::candidate
     real(real64),allocatable::last_head(:),last_theta(:),last_flux(:),last_error(:)
     type(material_age_cache_t),allocatable::prefix(:)
+    type(past_begin_cache_t),allocatable::past_begin(:)
   end type
   type,extends(fallible_macropore_storage_provider_t),public::pooled_material_provider_t
     private
@@ -76,6 +78,8 @@ contains
     type(signed_saturated_config_t),intent(in),optional::saturated
     type(material_node_frame_index_t),allocatable::indices(:)
     type(material_age_cache_build_t)::built
+    type(past_begin_report_t)::past_built
+    logical,allocatable::past_needed(:)
     integer,allocatable::counts(:),position(:)
     integer::n,nf,i,node,remaining
     logical::request_ok,seen_saturated
@@ -162,7 +166,8 @@ contains
       enddo
     endif
     nf=size(accepted%material_history%frames)
-    allocate(indices(n),counts(n),position(n),workspace%prefix(n));counts=0;position=0
+    allocate(indices(n),counts(n),position(n),workspace%prefix(n),workspace%past_begin(n),past_needed(n))
+    counts=0;position=0;past_needed=.false.
     do i=1,nf
       if(.not.charge(self,1))return
       node=accepted%material_history%frames(i)%node
@@ -179,6 +184,10 @@ contains
       if(self%saturated_nodes(node))cycle
       if(accepted%material_history%frames(i)%activation_epoch/=accepted%material_history%activation_epoch(node))cycle
       position(node)=position(node)+1;indices(node)%accepted(position(node))=i
+      if(accepted%material_history%frames(i)%begin_day>accepted%material_history%activation_begin_day(node))then
+        if(any(accepted%material_history%frames(i)%wet_upper_end_cm> &
+          accepted%material_history%frames(i)%wet_upper_begin_cm))past_needed(node)=.true.
+      endif
     enddo
     do node=1,n
       if(self%saturated_nodes(node))cycle
@@ -191,6 +200,18 @@ contains
       workspace%work_used=workspace%work_used+built%work_used
       if(.not.built%valid)then
         call fail(self,built%status);return
+      endif
+      if(past_needed(node))then
+        remaining=workspace%limit-workspace%work_used
+        if(remaining<=0)then
+          call fail(self,2);workspace%work_used=workspace%limit+1;return
+        endif
+        call prepare_past_begin_cache(accepted,config,node,self%end_day,indices(node)%accepted, &
+          workspace%past_begin(node),past_built,remaining)
+        workspace%work_used=workspace%work_used+past_built%work_used
+        if(past_built%status==2)then
+          call fail(self,2);return
+        endif
       endif
     enddo
     self%configured=.true.;workspace%status=1;workspace%failure_stage='none';ok=.true.
@@ -346,7 +367,7 @@ contains
         self%work%work_used=self%work%limit+1;call fail(self,2);return
       endif
       call evaluate_growing_history_exchange(candidate,self%config,i,1,h(i),heads(1,i),k(i),self%shape(i),self%parallel(i), &
-        self%flux_nodes,self%flux_weights,exchange,remaining,self%work%prefix(i),indices(i)%candidate)
+        self%flux_nodes,self%flux_weights,exchange,remaining,self%work%prefix(i),indices(i)%candidate,self%work%past_begin(i))
       self%work%work_used=self%work%work_used+exchange%work_used
       self%work%cut_fallbacks=self%work%cut_fallbacks+exchange%cut_fallbacks
       if(exchange%zero_new_material)self%work%zero_new_material_calls=self%work%zero_new_material_calls+1

@@ -5,6 +5,7 @@ module mod_macropore_growing_history_exchange
   use mod_macropore_history_reference,only:macropore_history_reference_config_t, &
     macropore_history_reference_result_t,evaluate_history_reference
   use mod_macropore_material_age_cache,only:material_age_cache_t,material_age_cache_value_t,evaluate_material_age_cache
+  use mod_macropore_past_begin_cache,only:past_begin_cache_t,past_begin_report_t,evaluate_cached_past_begins
   implicit none
   private
   type,public::macropore_growing_exchange_result_t
@@ -25,7 +26,7 @@ module mod_macropore_growing_history_exchange
   public::evaluate_growing_history_exchange
 contains
   subroutine evaluate_growing_history_exchange(candidate,config,node,domain,matrix_head_cm,macro_head_bottom_cm, &
-      conductivity_cm_per_day,shape_factor,parallel_factor,flux_nodes,flux_weights,result,work_limit,prefix_cache,frame_indices)
+      conductivity_cm_per_day,shape_factor,parallel_factor,flux_nodes,flux_weights,result,work_limit,prefix_cache,frame_indices,past_begin_cache)
     type(macropore_continuation_state_t),intent(in)::candidate
     type(macropore_history_reference_config_t),intent(in)::config
     integer,intent(in)::node,domain
@@ -35,6 +36,9 @@ contains
     integer,intent(in),optional::work_limit
     type(material_age_cache_t),intent(in),optional::prefix_cache
     integer,intent(in),optional::frame_indices(:)
+    type(past_begin_cache_t),intent(inout),optional::past_begin_cache
+    type(past_begin_report_t)::past_batch
+    logical::use_past_batch
     type(macropore_history_reference_result_t)::clock,birth_clock
     integer::limit,last,first,i,j,id,nq,remaining,iteration,scan,scan_count
     real(real64)::now,begin,dt,wet,oldwet,newwidth,speed,theta,d,d0,normal,alpha,smax,cell_height,diam,C,gamma,A,Dcoef
@@ -210,6 +214,23 @@ contains
             old_phi_upper=0
             if(h%frames(first)%wet_upper_begin_cm(domain)>0) &
               old_phi_upper=A*(d+Tcurrent)**alpha/(2*sqrt(now-h%activation_begin_day(node)))
+            use_past_batch=.false.
+            if(present(past_begin_cache).and.present(frame_indices))then
+              if(past_begin_cache%ready())then
+                remaining=limit-result%work_used
+                if(remaining<=0)then
+                  result%work_used=limit+1;result%status=2;return
+                endif
+                call evaluate_cached_past_begins(past_begin_cache,candidate,config,node,frame_indices,past_batch,remaining)
+                result%work_used=result%work_used+past_batch%work_used
+                if(past_batch%status==2)then
+                  result%status=2;return
+                endif
+                ! An unavailable/mismatched context supplies no value. The
+                ! original full path retains every already paid binding unit.
+                use_past_batch=past_batch%valid
+              endif
+            endif
             do scan=1,scan_count
               i=scan
               if(present(frame_indices))i=frame_indices(scan)
@@ -221,12 +242,16 @@ contains
               if(remaining<=0)then
                 result%status=2;return
               endif
-              call evaluate_history_reference(h,config,node,h%frames(i)%begin_day,2d-15,birth_clock,remaining,frame_indices)
-              result%work_used=result%work_used+birth_clock%work_used
-              if(.not.birth_clock%valid)then
-                result%status=birth_clock%status;return
+              if(use_past_batch)then
+                birth_reference_lower=max(0d0,past_batch%reference(scan)-past_batch%error(scan))
+              else
+                call evaluate_history_reference(h,config,node,h%frames(i)%begin_day,2d-15,birth_clock,remaining,frame_indices)
+                result%work_used=result%work_used+birth_clock%work_used
+                if(.not.birth_clock%valid)then
+                  result%status=birth_clock%status;return
+                endif
+                birth_reference_lower=max(0d0,birth_clock%reference-birth_clock%error_allowance)
               endif
-              birth_reference_lower=max(0d0,birth_clock%reference-birth_clock%error_allowance)
               age=now-h%frames(i)%end_day
               if(age<=0)return
               old_phi_upper=max(old_phi_upper,A*(max(0d0,d+Tcurrent-birth_reference_lower))**alpha/(2*sqrt(age)))
