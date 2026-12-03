@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "NATIVE_PAST_DARCY_SOURCE_PROOF_EXACT_QUALIFIED_COUPLED_FMR_REFRESH_OPEN",
+  "stage": "PRIVATE_UNIFORM19_TARGET_COMPLETE_UPPER_SIGN_AND_FRESH_ADJACENT_RECEIPT_SOURCE_QUALIFICATION_OPEN",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -606,10 +606,10 @@
     "full_goal_achieved": false
   },
   "storage_latest": {
-    "report": "C:/Users/Veldh012/.codex/storage/swap5/reports/20261203-003032-ea9cfba3.json",
-    "net_free_change_bytes": 783835136,
+    "report": "C:/Users/Veldh012/.codex/storage/swap5/reports/20261203-013112-aed37493.json",
+    "net_free_change_bytes": 47579136,
     "blocked_already_absent_paths": 7,
-    "free_latest_bytes": 50163798016,
+    "free_latest_bytes": 48778842112,
     "large_job_allowed_at_latest_measurement": false,
     "note": "No new large job below50GiB; read-only analysis and small bounded existing-build probes only. Review exact unused archived owned build copies for registered retirement before more large work. Active task remains active."
   },
@@ -633,6 +633,19 @@
     "primary_work_after": 8261,
     "context_extra_work": 182,
     "coupled_FMR_qualified": false,
+    "full_goal_achieved": false
+  },
+  "upper_sign_private": {
+    "qualification": "SCIENCE03_UPPER_SIGN_PRIVATE_QUALIFICATION.json",
+    "archive": "SCIENCE03_UPPER_SIGN_PRIVATE_EVIDENCE.zip",
+    "archive_sha256": "df98f809b6b7be89e02d92bc56d8e2e47e55e7d66e1981e4cf2ff6c855b905a5",
+    "uniform_proposals": 16,
+    "fixed_endpoint_reached": true,
+    "exact_O0_O2_and_own_restart": true,
+    "max_reported_route_work": 19250,
+    "private_body_only": true,
+    "seven_grown_independent_source_open": true,
+    "event_time_converged": false,
     "full_goal_achieved": false
   }
 }

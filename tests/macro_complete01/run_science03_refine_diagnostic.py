@@ -71,6 +71,7 @@ UPPER_FIRST='''    report%stage='upper-bound'
 
 def run(opt,candidate=False,upper_first=False,capture=False,lower_bound=False,source_cost=False):
     b=json.loads((RAW/(opt+'-build.json')).read_text())
+    uniform_refinement=Path(b['objects'][-1]['source']).name.startswith('science03_time_refine')
     number=1
     kind='source-cost-diagnostic' if source_cost else ('lower-bound-candidate' if lower_bound else ('upper-first-capture' if capture else ('upper-first-candidate' if upper_first else ('adjacent-candidate' if candidate else 'diagnostic'))))
     any_candidate=candidate or upper_first
@@ -171,7 +172,7 @@ def run(opt,candidate=False,upper_first=False,capture=False,lower_bound=False,so
     os.environ['SWAP5_DIAG_MATERIAL_EVENTS']='1'
     old=json.loads((RAW/(opt+'-result.json')).read_text())
     input_path=Path(old['runs'][0]['argv'][1])
-    capsule=dest/'checkpoint.bin' if RAW.name in ('time-refine18','time-refine19') else Path(old['runs'][0]['argv'][3])
+    capsule=dest/'checkpoint.bin' if uniform_refinement else Path(old['runs'][0]['argv'][3])
     native=command([exe,input_path,'write',capsule,dest],dest)
     (dest/'native.json').write_text(json.dumps(native,indent=2)+'\n')
     original=Path(old['folder'])
