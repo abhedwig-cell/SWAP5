@@ -9,7 +9,7 @@ module mod_macropore_arrival_source
     macropore_history_reference_result_t,evaluate_history_reference
   use mod_macropore_history_prefix_cache,only:build_history_prefix_age_cache
   use mod_macropore_material_age_cache,only:material_age_cache_t,material_age_cache_build_t, &
-    material_age_cache_value_t,evaluate_material_age_cache,evaluate_material_age_cache_mean
+    material_age_cache_value_t,evaluate_material_age_cache,evaluate_material_age_cache_mean,complete_material_age_cache
   implicit none
   private
   type,public::arrival_source_result_t
@@ -50,6 +50,7 @@ module mod_macropore_arrival_source
   public::evaluate_arrival_front_source
   public::evaluate_grown_arrival_front_source
   public::prepare_grown_arrival_context
+  public::complete_grown_arrival_context
   public::same_grown_arrival_context_binding
   public::bound_grown_arrival_front_source
   interface
@@ -240,6 +241,27 @@ contains
     local%valid=.true.
     context=local
   end subroutine
+  subroutine complete_grown_arrival_context(context,report,work_limit)
+    type(grown_arrival_context_t),intent(inout)::context
+    type(material_age_cache_build_t),intent(out)::report
+    integer,intent(in),optional::work_limit
+    type(grown_arrival_context_t)::local
+    integer::limit
+    report=material_age_cache_build_t();limit=20000
+    if(present(work_limit))limit=work_limit
+    if(.not.context%valid.or.allocated(context%birth_frames))return
+    local=context
+    call complete_material_age_cache(local%prefix,report,limit)
+    if(.not.report%valid)return
+    call prepare_birth_reference_plan(local,report,limit)
+    if(.not.report%valid)return
+    call prepare_birth_derivative_plan(local,report,limit)
+    if(.not.report%valid)return
+    ! A failed completion keeps the caller's original bound-only context;
+    ! physical source capability is published only with the complete plans.
+    context=local
+  end subroutine
+
   subroutine prepare_birth_derivative_plan(context,report,limit)
     type(grown_arrival_context_t),intent(inout)::context
     type(material_age_cache_build_t),intent(inout)::report

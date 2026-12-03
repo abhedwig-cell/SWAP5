@@ -13,6 +13,9 @@ module mod_macropore_material_age_cache
     real(real64)::begin_day=0,end_day=0,power=0,half_width=0,midpoint=0,error=0
     real(real64)::begin_value=0,end_value=0,begin_error=0,end_error=0
     logical::mean_valid=.false.
+    logical::positive_roots_only=.false.
+    real(real64)::absolute_tolerance=0,mean_absolute_tolerance=0
+    real(real64)::raw_derivative_begin=0,raw_derivative_end=0,raw_curvature_begin=0
     real(real64)::mean_error=0,derivative_lower=0,derivative_upper=0,negative_curvature_upper=0
     real(real64),allocatable::polynomial(:),recent_ages(:),recent_weights(:)
   contains
@@ -32,7 +35,7 @@ module mod_macropore_material_age_cache
     integer::status=0,work_used=0
     real(real64)::value=0,lower=0,upper=0,error_allowance=0
   end type
-  public::build_material_age_cache,evaluate_material_age_cache,evaluate_material_age_cache_mean
+  public::build_material_age_cache,evaluate_material_age_cache,evaluate_material_age_cache_mean,complete_material_age_cache
 contains
   subroutine build_material_age_cache(ages_at_begin,weights,begin_day,end_day,power,absolute_tolerance, &
       physics,source,lineage,revision,owner_node,activation_epoch,cache,report,work_limit,mean_absolute_tolerance, &
@@ -46,6 +49,46 @@ contains
     integer,intent(in),optional::work_limit
     real(real64),intent(in),optional::mean_absolute_tolerance
     logical,intent(in),optional::positive_roots_only
+    call build_material_age_cache_core(ages_at_begin,weights,begin_day,end_day,power,absolute_tolerance, &
+      physics,source,lineage,revision,owner_node,activation_epoch,cache,report,work_limit,mean_absolute_tolerance, &
+      positive_roots_only)
+  end subroutine
+
+  subroutine complete_material_age_cache(cache,report,work_limit)
+    type(material_age_cache_t),intent(inout)::cache
+    type(material_age_cache_build_t),intent(out)::report
+    integer,intent(in),optional::work_limit
+    type(material_age_cache_t)::local
+    integer::limit
+    report=material_age_cache_build_t();limit=20000
+    if(present(work_limit))limit=work_limit
+    if(limit==0)then
+      report%status=2;report%work_used=1;return
+    endif
+    if(limit<1.or.limit>20000)return
+    if(.not.cache%valid.or..not.cache%mean_valid.or..not.cache%positive_roots_only)return
+    ! All inputs are read from this opaque immutable root preparation. Its
+    ! raw derivative sums are distinct from the outward rounded bounds.
+    call build_material_age_cache_core(cache%recent_ages,cache%recent_weights,cache%begin_day,cache%end_day, &
+      cache%power,cache%absolute_tolerance,cache%physics,cache%source,cache%lineage,cache%revision, &
+      cache%owner_node,cache%activation_epoch,local,report,limit,cache%mean_absolute_tolerance, &
+      prepared_endpoints=cache)
+    if(report%valid)cache=local
+  end subroutine
+
+  subroutine build_material_age_cache_core(ages_at_begin,weights,begin_day,end_day,power,absolute_tolerance, &
+      physics,source,lineage,revision,owner_node,activation_epoch,cache,report,work_limit,mean_absolute_tolerance, &
+      positive_roots_only,prepared_endpoints)
+    real(real64),intent(in)::ages_at_begin(:),weights(:),begin_day,end_day,power,absolute_tolerance
+    integer(int64),intent(in)::physics,source,lineage,revision
+    integer,intent(in)::owner_node
+    integer(int64),intent(in)::activation_epoch
+    type(material_age_cache_t),intent(out)::cache
+    type(material_age_cache_build_t),intent(out)::report
+    integer,intent(in),optional::work_limit
+    real(real64),intent(in),optional::mean_absolute_tolerance
+    logical,intent(in),optional::positive_roots_only
+    type(material_age_cache_t),intent(in),optional::prepared_endpoints
     logical::roots_only
     type(material_age_cache_t)::local
     real(real64),allocatable::terms(:,:),tails(:,:),at_begin(:),at_end(:),recent_max(:),ratios(:)
@@ -78,13 +121,18 @@ contains
     allocate(terms(n,0:max_degree+1),tails(n,0:max_degree),at_begin(n),at_end(n),recent_max(n),ratios(n))
     allocate(local%recent_ages(n),local%recent_weights(n));terms=0;tails=0;at_begin=0;at_end=0;recent_max=0
     nfar=0;nrecent=0;deriv_begin=0;deriv_end=0;curvature_begin=0
+    if(present(prepared_endpoints))then
+      deriv_begin=prepared_endpoints%raw_derivative_begin
+      deriv_end=prepared_endpoints%raw_derivative_end
+      curvature_begin=prepared_endpoints%raw_curvature_begin
+    endif
     do i=1,n
       report%work_used=report%work_used+1
       if(report%work_used>limit)then
         report%status=2;return
       endif
       if(weights(i)==0)cycle
-      if(present(mean_absolute_tolerance))then
+      if(present(mean_absolute_tolerance).and..not.present(prepared_endpoints))then
         ! Three fresh endpoint derivative/curvature evaluations, charged in
         ! this same build budget. Legacy value-only builds do not do this work.
         if(.not.tick())return
@@ -220,10 +268,14 @@ contains
     local%owner_node=owner_node;local%activation_epoch=activation_epoch
     local%begin_day=begin_day;local%end_day=end_day;local%midpoint=begin_day+half;local%half_width=half
     local%power=power;local%error=analytic+roundoff
+    local%positive_roots_only=roots_only;local%absolute_tolerance=absolute_tolerance
     local%begin_value=pair_sum(at_begin,1,n);local%end_value=pair_sum(at_end,1,n)
     local%begin_error=(32+4*depth_scale)*epsilon(1d0)*abs(local%begin_value)
     local%end_error=(32+4*depth_scale)*epsilon(1d0)*abs(local%end_value)
     if(present(mean_absolute_tolerance))then
+      local%mean_absolute_tolerance=mean_absolute_tolerance
+      local%raw_derivative_begin=deriv_begin;local%raw_derivative_end=deriv_end
+      local%raw_curvature_begin=curvature_begin
       ! Endpoint derivatives above use a positive sequential accumulation;
       ! its allowance must scale with source count, not merely tree depth.
       margin_scale=(128+8*depth_scale+2*real(n,real64))*epsilon(1d0)
@@ -246,7 +298,7 @@ contains
       report%work_used=report%work_used+1;ok=report%work_used<=limit
       if(.not.ok)report%status=2
     end function tick
-  end subroutine build_material_age_cache
+  end subroutine build_material_age_cache_core
 
   pure logical function age_cache_ready(self) result(ok)
     class(material_age_cache_t),intent(in)::self
