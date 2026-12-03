@@ -28,7 +28,23 @@ module mod_macropore_pooled_reference
   contains
     procedure::ready=>context_ready
   end type
+  type,public::pooled_reference_enclosure_report_t
+    logical::available=.false.,spatial_error_bound_available=.false.
+    integer::status=0,work_used=0,panels=0,range_panels=0,maximum_depth=0
+    real(real64)::reference=0,error_allowance=0
+  end type
   public::prepare_pooled_reference,evaluate_pooled_reference_point,evaluate_pooled_reference_rule
+  public::evaluate_pooled_reference_enclosed
+  interface
+    module subroutine evaluate_pooled_reference_enclosed(context,query_day,absolute_tolerance,result,work_limit,panel_limit)
+      type(pooled_reference_context_t),intent(in)::context
+      real(real128),intent(in)::query_day
+      real(real64),intent(in)::absolute_tolerance
+      type(pooled_reference_enclosure_report_t),intent(out)::result
+      integer,intent(in)::work_limit
+      integer,intent(in),optional::panel_limit
+    end subroutine
+  end interface
 contains
   pure logical function context_ready(self)
     class(pooled_reference_context_t),intent(in)::self

@@ -51,6 +51,11 @@ def assess(r):
                 if x[0]=='PATH_INPUT':
                     i=int(x[1])-1
                     assert list(map(exact,x[2:]))==[h[i],c0[i],c1[i],w0[i],w1[i]]
+                elif x[0]=='PATH_POINT_COEFFICIENTS':
+                    pay();i=int(x[1])-1;truths=(W0-C0[i+1],W1-W0-(C1[i+1]-C0[i+1]),c0[i],c1[i]-c0[i])
+                    assert D(x[6])>=0
+                    for val,truth in zip(x[2:6],truths):
+                        check(val,truth);assert abs(D(val)-decimal(truth))<=D(x[6])+D('1e-35')
                 elif x[0]=='PATH_QUERY':
                     j,i=map(int,x[1:3]);fraction=F(j,8);check(x[3],fraction)
                     values=at(i,fraction)

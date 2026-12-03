@@ -6,6 +6,7 @@ program science03_pooled_contact_path_probe
   type(pooled_contact_report_t)::report,negative,again
   real(real64),allocatable::height(:),c0(:),c1(:),w0(:),w1(:)
   real(real128)::f,c,w,z,a,b,za,zb,q,day,allwater,expected,before(3),after(3),fraction_error
+  real(real128)::coefficients(4),coefficient_error
   integer::unit,cases,k,n,i,j,index,direction,paid,buildwork,retrywork
   logical::wet
   character(2048)::input
@@ -23,6 +24,12 @@ program science03_pooled_contact_path_probe
     paid=report%work_used;buildwork=paid
     write(*,*)'PATH_BUILD ',report%valid,report%status,paid,path%interval_count()
     call require(report%valid,'selected pooled path')
+    do i=1,n
+      call pooled_contact_affine_point_coefficients(path,i,coefficients,coefficient_error,report,20000-paid)
+      paid=paid+report%work_used
+      call require(report%valid.and.report%work_used==1,'one paid affine coefficient query')
+      write(*,'(A,I6,5ES46.35E4,I10)')'PATH_POINT_COEFFICIENTS ',i,coefficients,coefficient_error,paid
+    enddo
     do j=0,8
       f=real(j,real128)/8;allwater=0
       do i=1,n

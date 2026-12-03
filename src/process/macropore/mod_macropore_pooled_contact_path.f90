@@ -28,6 +28,7 @@ module mod_macropore_pooled_contact_path
   end type
   public::build_pooled_contact_path,evaluate_pooled_contact_path,pooled_contact_interval,pooled_contact_crossing
   public::pooled_contact_point_window
+  public::pooled_contact_affine_point_coefficients
 contains
   pure logical function path_ready(self)
     class(pooled_contact_path_t),intent(in)::self
@@ -246,6 +247,26 @@ contains
       if(numerator>0)direction=1
       if(numerator<0)direction=-1
     endif
+    report%valid=.true.;report%status=CONTACT_PATH_AVAILABLE
+  end subroutine
+
+  subroutine pooled_contact_affine_point_coefficients(path,node,coefficients,absolute_error,report,work_limit)
+    type(pooled_contact_path_t),intent(in)::path
+    integer,intent(in)::node
+    real(real128),intent(out)::coefficients(4),absolute_error
+    type(pooled_contact_report_t),intent(out)::report
+    integer,intent(in),optional::work_limit
+    integer::limit
+    report=pooled_contact_report_t();coefficients=0;absolute_error=0;limit=20000
+    if(present(work_limit))limit=work_limit
+    if(limit<1.or.limit>20000.or..not.path%valid)return
+    if(node<1.or.node>path%n)return
+    report%work_used=1
+    coefficients=[path%water0-path%below0(node),path%water_change-path%below_change(node), &
+      path%capacity0(node),path%capacity_change(node)]
+    absolute_error=128._real128*(path%n+1)*epsilon(1._real128)* &
+      (abs(path%water0)+abs(path%water_change)+abs(path%below0(node))+ &
+       abs(path%below_change(node))+abs(path%capacity0(node))+abs(path%capacity_change(node)))
     report%valid=.true.;report%status=CONTACT_PATH_AVAILABLE
   end subroutine
 
