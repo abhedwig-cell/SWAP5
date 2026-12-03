@@ -39864,7 +39864,7 @@
     "admission_data": "456823a8f8fa88f555d61ff2bd655301f4d70a5e"
   },
   "tillage_original_depth49": {
-    "status": "ALL32_CURRENT_CONTEXTS_INDEPENDENTLY_QUALIFIED_FROZEN_OWNER_ADMISSION_PENDING",
+    "status": "ACTUAL_CANONICAL_ADMISSION_VERIFIED_SEE_TILLAGE49_ACTUAL_ADMISSION",
     "original_source_sha256": "731a873e0aa5ac25626a6d392c1668e66e57ee3fdc1d94b3eab127b8e343a486",
     "original_active_initializations": 10,
     "original_density_observations": 210,
@@ -39874,7 +39874,7 @@
     "original_zero_event_fallback_explicit": true,
     "new_current_native_profiles_executed": true,
     "new_full35day_periods_selected": 0,
-    "canonical_admission": false,
+    "canonical_admission": true,
     "contract": "docs/science/NOMACRO_TILLAGE_ORIGINAL_DEPTH49_CONTRACT_20261203.md",
     "actual_raw_data": "dcac891e017667f66d5a77472ef7ef74666eee45",
     "actual_current_reader_control_contexts": 32,
@@ -39888,6 +39888,37 @@
     "terminal_successful_CI_jobs": 2,
     "terminal_original_censored_jobs": 1,
     "qualification": "TILLAGE49_QUALIFICATION_V1.json",
-    "owner": "tests/nomacro_drainage/active_tillage49_verify.py"
+    "owner": "tests/nomacro_drainage/active_tillage49_verify.py",
+    "actual_merge": "a9bd0da1098b3c5641934bd768ae6ebbca499db9"
+  },
+  "tillage49_actual_admission": {
+    "actual_PR": 1842,
+    "actual_canonical": "a9bd0da1098b3c5641934bd768ae6ebbca499db9",
+    "canonical_admission": true,
+    "receipt": "TILLAGE49_MERGE_RECEIPT_V1.json",
+    "admission_data": "94b76b2569577a7cb205f1c46b2b74dc741e094d"
+  },
+  "boundary_unit_tillage50": {
+    "status": "SOURCE_IMPLEMENTED_CURRENT_QUALIFICATION_PENDING",
+    "actual_parent_canonical": "a9bd0da1098b3c5641934bd768ae6ebbca499db9",
+    "parent49_admission_data": "94b76b2569577a7cb205f1c46b2b74dc741e094d",
+    "original_boundary_reader_sha256": "3ab42ae4ad9a76d96b01d90b173cf821a9add8514620a965bf31eaf874405cf2",
+    "original_full_reader_initializations": 4,
+    "original_dynamic_model_days": 0,
+    "original_discovery_data": "0a1ffaa6ddd5a5f88109cbe21fe15f63f1993dc8",
+    "selected_new_contexts": 60,
+    "selected_primary_days": 180,
+    "selected_cold_windows": 60,
+    "selected_days_per_profile": 3,
+    "old_full_periods_selected": 0,
+    "new_full35day_periods_selected": 0,
+    "physical_equations_changed": false,
+    "current_scientific_qualification": false,
+    "canonical_admission": false,
+    "contract": "docs/science/NOMACRO_BOUNDARY_UNIT_TILLAGE50_CONTRACT_20261203.md",
+    "external_paired_history_and_Snow": "UNSELECTED_SEPARATE_STATE_DOMAIN_COMPOSITION",
+    "functional_completeness": "PARTIAL_DENOMINATOR_UNKNOWN",
+    "scientific_equivalence": "NOT_QUALIFIED",
+    "fixed_RC3_changed": false
   }
 }

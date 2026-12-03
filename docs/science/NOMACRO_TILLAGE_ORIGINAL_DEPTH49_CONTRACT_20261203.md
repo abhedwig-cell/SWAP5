@@ -19,3 +19,8 @@ An independent observer separately reconstructs original compartment boundaries 
 Prior full scientific observations are inherited only after verifying the real48 canonical admission, exact source/raw custody, unchanged physical/native execution and the exact narrower old input-admission behavior. Frozen48 must never execute on49 HEAD. Inheritance must remain explicit rather than being presented as fresh model or scientific-observer execution. Current new depth seams require their own real source, builds, inputs, checkpoint and original log bytes.
 
 Canonical49 admission, current native execution and the new bounded qualification are still pending. Named release readiness remains QUALIFIED_TECHNICAL_ONLY_FIXED_RC3. Whole functional completeness remains PARTIAL_DENOMINATOR_UNKNOWN; whole scientific equivalence remains NOT_QUALIFIED. No overall historical denominator or completion percentage is claimed. After this batch, continue with the next original supported nonmacro composition.
+
+
+## Actual canonical admission
+
+PR1842 admits original depth49 on a9bd0da1098b3c5641934bd768ae6ebbca499db9. Exact ordered parents/full C/S/M trees, clean actual PUBLIC/ordinary PUBLICATION and all14PR/4canonical workflows pass; the immutable TILLAGE49_MERGE_RECEIPT_V1.json preserves32 bounded current contexts/32cold, all actual producers, the original cancelled O0 job and the first Linux archived-Windows-path reader failure. Whole historical closure remains PARTIAL and science NOT_QUALIFIED; fixed RC3 is unchanged.
