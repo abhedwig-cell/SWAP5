@@ -123,7 +123,7 @@ def observe(profile,compiled,inputs,resolve_path=Path):
   assert at+nested_length+8==len(payload) and crc64(payload[136:-8])==struct.unpack('<Q',payload[-8:])[0]
   assert private[:8]==(b'SW5TSI48' if phase==1 else b'SW5TSP48') and private[8:136]==part[8:136]
   assert struct.unpack_from('<8i',private,136)==(1,len(events),index,len(coefficients),model,redist,affected,ncp)
-  assert struct.unpack_from('<d',private,168)[0]==bottoms[affected]
+  assert struct.unpack_from('<d',private,168)[0]==maximum
   pos=176;nt=len(events);nr=len(coefficients);private_fields={}
   for name,kind,count in [('Type_Tillage','i',nt),('iType_Tillage','i',nr),('iTT1','i',nt),('iTT2','i',nt),('Date_tillage','d',nt+1),('Z_tillage','d',nt),('I_tillage','d',nt),('TAB_Rho_tillage','d',nr),('TAB_Rho_cons','d',nr),('TAB_K_R_cons','d',nr)]+([('Rho_tillage','d',affected),('Rho_cons','d',affected),('K_R_cons','d',affected)] if phase==2 else [])+([('TAB_Rho_match','d',nr),('TAB_N_match','d',nr)]+([('Rho_match','d',affected),('N_match','d',affected),('Slope_match','d',affected)] if phase==2 else []) if model==3 else []):
    private_fields[name]=struct.unpack_from('<'+str(count)+kind,private,pos);pos+=(4 if kind=='i' else 8)*count
