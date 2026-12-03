@@ -40195,5 +40195,34 @@
     "corrected_reader_data": "51ba597bfaecbe376c602cb89e7e19cfa037b7fa",
     "qualification_models_reexecuted_for_correction": 0,
     "compiler_executions_for_correction": 0
+  },
+  "explicit_user_scope_exclusions": [
+    {
+      "combination": {
+        "SWTILL": 1,
+        "SWBOTB": 9
+      },
+      "classification": "EXCLUDED_BY_USER_SCOPE",
+      "reason": "User directive2026-12-03",
+      "further_work_selected": false,
+      "scientifically_qualified": false,
+      "existing_failures_preserved": true
+    }
+  ],
+  "tillage52_user_scope_exclusion": {
+    "status": "EXCLUDED_BY_EXPLICIT_USER_SCOPE_IMPLEMENTED_EARLY_READER_REFUSAL_LOCAL_VERIFICATION_PENDING",
+    "user_instruction": "Niet verder werken aan SWTILL=1 met SWBOTB=9; sluit uit als optie.",
+    "combination": {
+      "SWTILL": 1,
+      "SWBOTB": 9
+    },
+    "classification": "EXCLUDED_BY_USER_SCOPE_NOT_A_REMAINING_MIGRATION_GAP",
+    "actual_parent": "f1274848b797eeccede0df9cac6a3a404be8d080",
+    "ordinary_paired9_without_active_tillage_affected": false,
+    "model_periods_for_excluded_combination_selected": 0,
+    "existing_original_negative_evidence_preserved": true,
+    "physics_or_native_format_changed": false,
+    "canonical_admission": false,
+    "next_action": "Verify early refusal for inline and named BBC9 without starting compilers/models; preserve unaffected ordinary paired9 and active tillage1..8 selections. Admit explicit restriction, then continue remaining nonmacro work."
   }
 }

@@ -62,9 +62,8 @@ def describe(directory,selectors=None,original_output=True):
         boundary=switches((directory/(bbc if bbc.lower().endswith('.bbc') else bbc+'.bbc')).read_text(encoding='cp1252'))
     else:boundary=s
     if boundary.get('SWBOTB')==9:
-        from prescribed_head_flux_boundary import selection as paired
-        if paired(directory,original_output) is None:raise ValueError('Unqualified active tillage paired head/flux boundary')
-    elif boundary.get('SWBOTB') not in range(1,9):raise ValueError('Active tillage requires an original bottom boundary1..9')
+        raise ValueError('SWTILL=1 with SWBOTB=9 is excluded by explicit user scope')
+    elif boundary.get('SWBOTB') not in range(1,9):raise ValueError('Active tillage requires an admitted original bottom boundary1..8')
     model=int(one(text,'i_n_model',r'[+-]?\d+')) if re.search(r'(?mi)^\s*i_n_model\s*=',text) else 2
     redist=int(one(text,'iRedist',r'[+-]?\d+')) if re.search(r'(?mi)^\s*iRedist\s*=',text) else 2
     if model not in (1,2,3) or redist not in (1,2):raise ValueError('Unqualified tillage model/redistribution')

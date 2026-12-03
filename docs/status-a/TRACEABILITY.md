@@ -1,5 +1,27 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Canonical thermal tillage51 and explicit user exclusion52 (2026-12-03)
+
+PR1844 is merged as `f1274848b797eeccede0df9cac6a3a404be8d080`.
+The actual candidate and merge PUBLIC/PUBLICATION gates passed; all14 PR
+workflows (28 successful jobs) and all4 canonical workflows (5 successful jobs)
+passed. The receipt and original HTTP logs are preserved in immutable data
+`6241dabb2ea1fa0bfb144ff6a8e0cd92920b11af` and
+`integration/f-ci/nomacro-complete01/TILLAGE51_MERGE_RECEIPT_V1.json`.
+Earlier pending-admission notes below are historical and superseded.
+
+The user explicitly excludes `SWTILL=1` with `SWBOTB=9`. This is a scope
+choice, not a remaining migration gap or a scientific invalidity claim.
+The current restriction refuses inline and named input before model startup;
+local input-only checks pass. Canonical admission of this restriction is pending.
+Ordinary paired9 input without active tillage remains available. Historical
+negative evidence is preserved; no further model period for the excluded
+combination is selected. See `../science/NOMACRO_TILLAGE_USER_SCOPE52.md`.
+
+The separate judgments remain QUALIFIED_TECHNICAL_ONLY_FIXED_RC3,
+PARTIAL_DENOMINATOR_UNKNOWN and NOT_QUALIFIED for named release readiness,
+whole functional completeness and whole scientific equivalence respectively.
+
 ## Thermal tillage51 four-platform qualification; canonical50 verified (2026-12-03)
 
 Actual canonical50 is `7292fd16383dbcee11486167006eb3e21c723d92` (PR1843).
