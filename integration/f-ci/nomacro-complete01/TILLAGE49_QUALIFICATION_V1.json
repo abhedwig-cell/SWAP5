@@ -29,5 +29,13 @@
   "canonical_admission": false,
   "functional_completeness": "PARTIAL_DENOMINATOR_UNKNOWN",
   "scientific_equivalence": "NOT_QUALIFIED",
-  "fixed_RC3_changed": false
+  "fixed_RC3_changed": false,
+  "first_PR_number": 1842,
+  "first_PR_actual_candidate": "ccfa022f974ec3ca6ea242acfead1c36acc50040",
+  "first_PR_actual_synthetic": "794f35fed503a1e6731b41700beb48e56e2b849e",
+  "first_PR_result": "13_SUCCESSFUL_WORKFLOWS_ONE_ARCHIVED_WINDOWS_CWD_OBSERVER_FAILURE_RETAINED",
+  "retained_actual_data": "4a455644c1d30d46aac3b0bace3accde8d0b6d30",
+  "portable_archived_path_fix": "Use PureWindowsPath to read original Windows cwd on every platform; original paths and all input/native/BUILD bytes unchanged.",
+  "physical_model_periods_reexecuted_for_reader_fix": 0,
+  "current_source_admission": "NEW_SCIENTIFIC_ANCHOR_CURRENT_PUBLIC_GATES_AND_PR_CHECKS_PENDING"
 }

@@ -1,6 +1,6 @@
 """Compare current geometry with genuine original initialization/density bytes."""
 from contextlib import ExitStack
-from pathlib import Path
+from pathlib import Path,PureWindowsPath
 import hashlib,json,subprocess,sys
 from optional_selector33_archives import Archive
 R=Path(__file__).resolve().parents[2]
@@ -38,7 +38,7 @@ def audit(proof):
     if store is edge:stdout=edge.get('evidence/tillage49-original-zero-and-first-compartment-v1/'+context['stdout'])
     else:
      commands=original['commands'] if opt=='O0' else p['commands']
-     command=next(v for v in commands if v['role']=='original_initialization_and_direct_density_update' and Path(v['cwd']).name==role)
+     command=next(v for v in commands if v['role']=='original_initialization_and_direct_density_update' and PureWindowsPath(v['cwd']).name==role)
      stdout=first.get('evidence/tillage49-original-depth-discovery-v1/'+command['stdout'])
     lines=[v.split() for v in stdout.decode().splitlines()];init=next(v for v in lines if v and v[0]=='DEPTH49_INITIALIZED')
     assert (int(init[1]),int(init[2]),float(init[4]))==(mapping['maximum_horizon'],mapping['maximum_compartment'],mapping['maximum_depth'])
