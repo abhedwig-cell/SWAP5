@@ -5,6 +5,9 @@ from run_science03 import REPO,COMPILER,command,sha
 from run_science03_cold_material import PREVIOUS
 from run_science03_geometry import RES
 ROOT=PREVIOUS.parent;RAW=ROOT/'refinement128-diagnostic';RAW.mkdir(exist_ok=True)
+CACHE=None
+ORIGINAL=ROOT/'refinement128'
+STEP=18
 GROW='src/process/macropore/mod_macropore_growing_history_exchange.f90'
 PROVIDER='src/runtime/mod_macropore_pooled_material_provider.f90'
 
@@ -43,8 +46,10 @@ def growing():
     return text.replace(marker,helper+'\n'+marker,1)
 
 def run(opt):
-    original=json.loads((ROOT/'refinement128'/(opt+'-result.json')).read_text());b=original['build'];entries=b['objects'];ch=sha(COMPILER)
-    dest=RAW/(opt+'-001');dest.mkdir();worker=Path(RES[opt]['path'])/'worker-science03-refinement128-diagnostic';worker.mkdir()
+    original=json.loads((ORIGINAL/(opt+'-result.json')).read_text())
+    b=json.loads((CACHE/(opt+'-dependency-build.json')).read_text()) if CACHE else original['build']
+    entries=b['objects'];ch=sha(COMPILER)
+    dest=RAW/(opt+'-001');dest.mkdir();worker=Path(RES[opt]['path'])/('worker-science03-'+RAW.name);worker.mkdir()
     for e in entries:
         assert sha(REPO/e['source'])==e['source_sha256'] and sha(e['object'])==e['object_sha256'] and ch==e['compiler_sha256']
         for path,h in e['modules'].items():assert sha(path)==h;shutil.copyfile(path,worker/Path(path).name)
@@ -55,6 +60,13 @@ def run(opt):
         else:
             text=(REPO/label).read_text(encoding='utf-8');marker='      self%work%work_used=self%work%work_used+exchange%work_used';assert text.count(marker)==1
             text=text.replace(marker,marker+"\n      write(0,*)'REFINE128_PROVIDER ',self%work%source_evaluations,i,self%work%work_used, &\n        exchange%valid,exchange%work_used,exchange%birth_queries,exchange%cut_iterations,exchange%failure_stage")
+            if STEP==21:
+                marker='    if(self%evaluation_failed())return\n    n=self%accepted%num_nodes';assert text.count(marker)==1
+                text=text.replace(marker,"    write(0,*)'REFINE21_CANDIDATE_BEGIN ',self%accepted%material_history%accepted_day,self%end_day, &\n      self%work%work_used,self%work%source_evaluations,self%work%rate_calls,self%work%jacobian_calls,h\n"+marker)
+                marker='    self%work%work_used=self%work%work_used+built%work_used';assert text.count(marker)==1
+                text=text.replace(marker,marker+"\n    write(0,*)'REFINE21_BUILDER_END ',self%work%work_used,built%work_used,built%valid,built%status")
+                marker="    self%configured=.true.;workspace%status=1;workspace%failure_stage='none';ok=.true.\n  end subroutine";assert text.count(marker)==1
+                text=text.replace(marker,"    write(0,*)'REFINE21_CONFIGURED ',accepted%material_history%accepted_day,self%end_day,workspace%work_used\n"+marker)
         src=worker/Path(label).name;src.write_text(text,encoding='utf-8');obj=worker/(src.stem+'.o')
         flags=[f for f in e['flags'] if not f.startswith(('-I','-J'))]+['-I'+str(worker),'-J'+str(worker)]
         cr=command([COMPILER,*flags,'-c',src,'-o',obj],worker)
@@ -62,19 +74,19 @@ def run(opt):
         for p,h in e['modules'].items():assert sha(worker/Path(p).name)==h,'Diagnostic changed ABI'
         replacements[label]=obj;records.append(dict(source=str(src),source_sha256=sha(src),object=str(obj),object_sha256=sha(obj),compile=cr))
     template=REPO/'tests/macro_complete01/science03_young14_private.f90';text=template.read_text()
-    text=text.replace('dt=2d0**(-21)','dt=2d0**(-22)').replace('time==1d0+13*dt','time==1d0+17*dt').replace('j=14;call trial_commit','j=18;call trial_commit')
-    src=worker/'point18.f90';src.write_text(text);obj=worker/'point18.o';cr=command([COMPILER,*flags,'-c',src,'-o',obj],worker);assert cr['returncode']==0,cr
+    text=text.replace('dt=2d0**(-21)','dt=2d0**(-22)').replace('time==1d0+13*dt',f'time==1d0+{STEP-1}*dt').replace('j=14;call trial_commit',f'j={STEP};call trial_commit')
+    src=worker/f'point{STEP}.f90';src.write_text(text);obj=worker/f'point{STEP}.o';cr=command([COMPILER,*flags,'-c',src,'-o',obj],worker);assert cr['returncode']==0,cr
     records.append(dict(source=str(src),source_sha256=sha(src),object=str(obj),object_sha256=sha(obj),compile=cr))
     exe=worker/'point18.exe';rsp=worker/'link.rsp'
     rsp.write_text('\n'.join('"'+str(a).replace('\\','/')+'"' for a in [*flags,*[replacements.get(e['source'],e['object']) for e in entries[:-1]],obj,'-o',exe])+'\n')
     link=command([COMPILER,'@'+str(rsp)],worker);assert link['returncode']==0,link
-    initial=Path(original['folder'])/'write/step017.bin';inp=ROOT/'incremental-integrated20'/(opt+'-input.txt')
+    initial=Path(original['folder'])/f'write/step{STEP-1:03d}.bin';inp=ROOT/'incremental-integrated20'/(opt+'-input.txt')
     os.environ['SWAP5_REFINE128_CAPTURE']=str(dest/'point');os.environ['SWAP5_DIAG_MATERIAL_EVENTS']='1'
     trial=command([exe,inp,'candidate',initial,dest],dest)
     r=dict(build=b,replacements=records,folder=str(dest),link=link,link_response=str(rsp),link_response_sha256=sha(rsp),
         executable=str(exe),executable_sha256=sha(exe),trial=trial,initial_owner_sha256=sha(initial),full_macro_goal_achieved=False)
     (dest/'partial-result.json').write_text(json.dumps(r,indent=2)+'\n');assert trial['returncode']==0,trial
-    assert (dest/'result-owner.bin').read_bytes()==initial.read_bytes()==(dest/'step018-before.bin').read_bytes()==(dest/'step018-after.bin').read_bytes()
+    assert (dest/'result-owner.bin').read_bytes()==initial.read_bytes()==(dest/f'step{STEP:03d}-before.bin').read_bytes()==(dest/f'step{STEP:03d}-after.bin').read_bytes()
     r['public_module_bytes_exact']=True
     for p in (dest/'result.json',RAW/(opt+'-result.json')):p.write_text(json.dumps(r,indent=2)+'\n')
     print(opt,trial['stderr'][-3800:],flush=True)

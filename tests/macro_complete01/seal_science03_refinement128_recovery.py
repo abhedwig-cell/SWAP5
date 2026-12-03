@@ -5,10 +5,15 @@ from run_science03 import REPO,RECORD,sha
 from run_science03_cold_material import PREVIOUS
 from run_science03_geometry import RES
 ROOT=PREVIOUS.parent;RAW=ROOT/'refinement128-recovery'
+NAME='SCIENCE03_REFINEMENT128_RECOVERY'
+FOLDERS=('refinement128-cache','refinement128-recovery','refinement128-reference','refinement128-guards','refinement128-private-trajectory')
+PRIORS=('SCIENCE03_REFINEMENT128_EVIDENCE.zip','SCIENCE03_TWO_SIDED_LOCATION_EVIDENCE.zip','SCIENCE03_BOUNDED_LOCATOR_EVIDENCE.zip')
+WORKERS=('worker-science03-refinement128*',)
+RUNNERS=('*science03_refinement128*',)
 
 def load(p):return json.loads(Path(p).read_text())
 def run():
-    name='SCIENCE03_REFINEMENT128_RECOVERY_EVIDENCE.zip';opened={};external={};artifacts={};seen=set()
+    name=NAME+'_EVIDENCE.zip';opened={};external={};artifacts={};seen=set()
     def prior(archive):
         if archive in opened:return
         assert sha(RECORD/archive)==load(RECORD/archive.replace('_EVIDENCE.zip','_PRESERVATION.json'))['sha256']
@@ -26,7 +31,7 @@ def run():
         if not p.is_absolute():p=REPO/p
         if sha(p)!=digest:
             if digest not in external:
-                matches=[q for folder in ('refinement128-cache','refinement128-recovery','refinement128-reference','refinement128-guards','refinement128-private-trajectory')
+                matches=[q for folder in FOLDERS
                     for q in (ROOT/folder).glob('before*.f90') if sha(q)==digest]
                 assert matches,(p,digest)
                 p=matches[0]
@@ -59,10 +64,8 @@ def run():
         for p in folder.rglob('*'):
             if p.is_file():add(label+'/'+p.relative_to(folder).as_posix(),p)
     try:
-        prior('SCIENCE03_REFINEMENT128_EVIDENCE.zip')
-        prior('SCIENCE03_TWO_SIDED_LOCATION_EVIDENCE.zip')
-        prior('SCIENCE03_BOUNDED_LOCATOR_EVIDENCE.zip')
-        for folder in ('refinement128-cache','refinement128-recovery','refinement128-reference','refinement128-guards','refinement128-private-trajectory'):
+        for archive in PRIORS:prior(archive)
+        for folder in FOLDERS:
             raw=ROOT/folder
             for p in raw.rglob('*.json'):walk(load(p))
             tree(raw,'raw/'+folder)
@@ -70,13 +73,13 @@ def run():
         # source, partial modules and completed objects are retained without inferring success.
         for opt in ('O0','O2'):
             parent=Path(RES[opt]['path'])
-            for pattern in ('worker-science03-refinement128*',):
+            for pattern in WORKERS:
                 for worker in parent.glob(pattern):tree(worker,'workers/'+opt+'/'+worker.name)
         result=load(RAW/'audit.json')
-        q=RECORD/'SCIENCE03_REFINEMENT128_RECOVERY_QUALIFICATION.json';q.write_text(json.dumps(result,indent=2)+'\n');add('qualification.json',q)
-        for pattern in ('*science03_refinement128*',):
+        q=RECORD/(NAME+'_QUALIFICATION.json');q.write_text(json.dumps(result,indent=2)+'\n');add('qualification.json',q)
+        for pattern in RUNNERS:
             for p in (REPO/'tests/macro_complete01').glob(pattern):add('runners/'+p.name,p)
-        add('selection.json',RECORD/'SCIENCE03_REFINEMENT128_RECOVERY_SELECTION.json')
+        add('selection.json',RECORD/(NAME+'_SELECTION.json'))
         files=[];written=set()
         with zipfile.ZipFile(RECORD/name,'x',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
             for label,p in sorted(artifacts.items()):
@@ -93,7 +96,7 @@ def run():
                 assert len(data)==row['size'] and hashlib.sha256(data).hexdigest()==row['sha256']
         receipt=dict(archive=name,sha256=sha(RECORD/name),bytes=(RECORD/name).stat().st_size,logical_files=len(files),new_blobs=len(written),external_files=sum('archive' in r for r in files),
             verification='All actual new/external members read and SHA256-checked; all owner archives SHA256-checked.',full_macro_goal_achieved=False)
-        (RECORD/'SCIENCE03_REFINEMENT128_RECOVERY_PRESERVATION.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt))
+        (RECORD/(NAME+'_PRESERVATION.json')).write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt))
     finally:
         for z in opened.values():z.close()
 

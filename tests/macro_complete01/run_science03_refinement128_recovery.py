@@ -5,6 +5,7 @@ from run_science03 import REPO,COMPILER,command,sha
 from run_science03_cold_material import PREVIOUS
 from run_science03_geometry import RES
 ROOT=PREVIOUS.parent;RAW=ROOT/'refinement128-recovery';RAW.mkdir(exist_ok=True)
+CACHE=ROOT/'refinement128-cache'
 def program(label):
     x=(REPO/f'tests/macro_complete01/science03_young14_box_{label}.f90').read_text()
     x=x.replace('dt=2d0**(-21)','dt=2d0**(-22)').replace('time==1d0+13*dt','time==1d0+17*dt')
@@ -13,9 +14,9 @@ def program(label):
     if label=='retry':x=x.replace('budget==17688','budget==18212')
     return re.sub(r'j=(14|15)\b',lambda m:'j='+str(int(m[1])+4),x)
 def run(opt):
-    b=json.loads((ROOT/'refinement128-cache'/(opt+'-dependency-build.json')).read_text());entries=b['objects'];ch=sha(COMPILER)
+    b=json.loads((CACHE/(opt+'-dependency-build.json')).read_text());entries=b['objects'];ch=sha(COMPILER)
     prior=json.loads((ROOT/'refinement128-private'/(opt+'-result.json')).read_text())
-    dest=RAW/(opt+'-001');dest.mkdir();worker=Path(RES[opt]['path'])/'worker-science03-refinement128-recovery';worker.mkdir()
+    dest=RAW/(opt+'-001');dest.mkdir();worker=Path(RES[opt]['path'])/('worker-science03-'+RAW.name);worker.mkdir()
     for e in entries:
         assert sha(REPO/e['source'])==e['source_sha256'] and sha(e['object'])==e['object_sha256'] and ch==e['compiler_sha256']
         for p,h in e['modules'].items():assert sha(p)==h

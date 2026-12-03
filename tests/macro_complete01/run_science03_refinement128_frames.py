@@ -6,7 +6,7 @@ from run_science03_cold_material import PREVIOUS
 from run_science03_geometry import RES
 ROOT=PREVIOUS.parent;RAW=ROOT/'refinement128-diagnostic'
 def run(opt):
-    prior=json.loads((RAW/(opt+'-result.json')).read_text());b=prior['build'];entries=b['objects'];worker=Path(RES[opt]['path'])/'worker-science03-refinement128-frames';worker.mkdir()
+    prior=json.loads((RAW/(opt+'-result.json')).read_text());b=prior['build'];entries=b['objects'];worker=Path(RES[opt]['path'])/('worker-science03-'+RAW.name+'-frames');worker.mkdir()
     src=REPO/'tests/macro_complete01/science03_arrival15_frames.f90';obj=worker/'frames.o';exe=worker/'frames.exe';rsp=worker/'link.rsp'
     ch=sha(COMPILER)
     for e in entries:
