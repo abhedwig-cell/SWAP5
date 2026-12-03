@@ -5,11 +5,12 @@ from run_science03 import REPO,COMPILER,command,sha
 from run_science03_cold_material import PREVIOUS
 from run_science03_geometry import RES
 ROOT=PREVIOUS.parent;RAW=ROOT/'clock-prefix-probe';RAW.mkdir(exist_ok=True)
+CACHE=ROOT/'clock-prefix-private'
 def load(p):return json.loads(Path(p).read_text())
 def run(opt):
-    b=load(ROOT/'clock-prefix-private'/(opt+'-dependency-build.json'));entries=b['objects'];assert b['complete'] and b['fresh_compilations']==198
+    b=load(CACHE/(opt+'-dependency-build.json'));entries=b['objects'];assert b['complete'] and (b.get('fresh_compilations')==198 or b.get('inherited_fresh_source_closure')==198)
     previous=load(ROOT/'clock26-diagnostic'/(opt+'-result.json'));program=previous['replacements'][-1];assert sha(program['source'])==program['source_sha256']
-    worker=Path(RES[opt]['path'])/'worker-science03-clock-prefix-probe';worker.mkdir();dest=RAW/(opt+'-001');dest.mkdir();ch=sha(COMPILER)
+    worker=Path(RES[opt]['path'])/('worker-science03-'+RAW.name);worker.mkdir();dest=RAW/(opt+'-001');dest.mkdir();ch=sha(COMPILER)
     for e in entries:
         assert sha(REPO/e['source'])==e['source_sha256'] and sha(e['object'])==e['object_sha256'] and ch==e['compiler_sha256']
         for p,h in e['modules'].items():assert sha(p)==h

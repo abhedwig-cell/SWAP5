@@ -30,6 +30,7 @@ module mod_macropore_pooled_material_provider
     real(real64),allocatable::last_head(:),last_theta(:),last_flux(:),last_error(:)
     type(material_age_cache_t),allocatable::prefix(:)
     type(past_begin_cache_t),allocatable::past_begin(:)
+    type(growing_clock_prefix_t),allocatable::clock_prefix(:)
   end type
   type,extends(fallible_macropore_storage_provider_t),public::pooled_material_provider_t
     private
@@ -82,7 +83,7 @@ contains
     logical,intent(in),optional::bounded_source_enclosures
     type(material_node_frame_index_t),allocatable::indices(:)
     type(material_age_cache_build_t)::built
-    type(history_prefix_report_t)::immutable_built
+    type(history_prefix_report_t)::immutable_built,clock_built
     type(past_begin_report_t)::past_built
     logical,allocatable::past_needed(:)
     integer,allocatable::counts(:),position(:)
@@ -174,6 +175,7 @@ contains
     endif
     nf=size(accepted%material_history%frames)
     allocate(indices(n),counts(n),position(n),workspace%prefix(n),workspace%past_begin(n),past_needed(n))
+    if(self%bounded_source_enclosures)allocate(workspace%clock_prefix(n))
     counts=0;position=0;past_needed=.false.
     do i=1,nf
       if(.not.charge(self,1))return
@@ -226,6 +228,18 @@ contains
           if(immutable_built%status==2)then
             call fail(self,2,'immutable-prefix-work-limit');return
           endif
+        endif
+      endif
+      if(self%bounded_source_enclosures)then
+        remaining=workspace%limit-workspace%work_used
+        if(remaining<=0)then
+          workspace%work_used=workspace%limit+1;call fail(self,2,'clock-prefix-work-limit');return
+        endif
+        call prepare_growing_clock_prefix(accepted,config,node,self%end_day,indices(node)%accepted, &
+          workspace%clock_prefix(node),clock_built,remaining)
+        workspace%work_used=workspace%work_used+clock_built%work_used
+        if(clock_built%status==2)then
+          call fail(self,2,'clock-prefix-work-limit');return
         endif
       endif
     enddo
@@ -395,9 +409,15 @@ contains
           self%work%work_used=self%work%limit+1;call fail(self,2);return
         endif
       endif
+      if(self%bounded_source_enclosures)then
+      call evaluate_growing_history_exchange(candidate,self%config,i,1,h(i),heads(1,i),k(i),self%shape(i),self%parallel(i), &
+        self%flux_nodes,self%flux_weights,exchange,remaining,self%work%prefix(i),indices(i)%candidate,self%work%past_begin(i), &
+        current_receipt,self%work%work_used,bounded_source_enclosures=self%bounded_source_enclosures,clock_prefix=self%work%clock_prefix(i))
+      else
       call evaluate_growing_history_exchange(candidate,self%config,i,1,h(i),heads(1,i),k(i),self%shape(i),self%parallel(i), &
         self%flux_nodes,self%flux_weights,exchange,remaining,self%work%prefix(i),indices(i)%candidate,self%work%past_begin(i), &
         current_receipt,self%work%work_used,bounded_source_enclosures=self%bounded_source_enclosures)
+      endif
       self%work%work_used=self%work%work_used+exchange%work_used
       self%work%cut_fallbacks=self%work%cut_fallbacks+exchange%cut_fallbacks
       if(exchange%zero_new_material)self%work%zero_new_material_calls=self%work%zero_new_material_calls+1

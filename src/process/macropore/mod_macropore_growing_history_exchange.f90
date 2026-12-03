@@ -1,9 +1,10 @@
 module mod_macropore_growing_history_exchange
-  use,intrinsic::iso_fortran_env,only:real64,error_unit
+  use,intrinsic::iso_fortran_env,only:real64,real128,error_unit
   use,intrinsic::ieee_arithmetic,only:ieee_is_finite
   use mod_macropore_continuation_state,only:macropore_continuation_state_t
   use mod_macropore_history_reference,only:macropore_history_reference_config_t, &
-    macropore_history_reference_result_t,evaluate_history_reference
+    macropore_history_reference_result_t,evaluate_history_reference,history_reference_prefix_t,history_prefix_report_t, &
+    prepare_history_reference_prefix,bind_history_reference_prefix
   use mod_macropore_material_age_cache,only:material_age_cache_t,material_age_cache_value_t,evaluate_material_age_cache
   use mod_macropore_past_begin_cache,only:past_begin_cache_t,past_begin_report_t,evaluate_cached_past_begins
   use mod_macropore_current_reference_receipt,only:current_reference_receipt_t,consume_current_reference_receipt
@@ -24,10 +25,129 @@ module mod_macropore_growing_history_exchange
     real(real64)::old_support_min_age_days=0
     real(real64)::rate_cache_error_cm_per_day=0
   end type
+  type,public::growing_clock_prefix_t
+    private
+    logical::valid=.false.,found=.false.
+    integer::old_count=0
+    real(real128)::past_value=0
+    real(real64)::earliest=huge(1d0)
+    type(history_reference_prefix_t)::context
+  end type
+  public::prepare_growing_clock_prefix
   public::evaluate_growing_history_exchange
 contains
+  subroutine prepare_growing_clock_prefix(accepted,config,node,end_day,indices,cache,report,work_limit)
+    type(macropore_continuation_state_t),intent(in)::accepted
+    type(macropore_history_reference_config_t),intent(in)::config
+    integer,intent(in)::node,indices(:),work_limit
+    real(real64),intent(in)::end_day
+    type(growing_clock_prefix_t),intent(out)::cache
+    type(history_prefix_report_t),intent(out)::report
+    type(growing_clock_prefix_t)::local
+    type(history_prefix_report_t)::checked
+    real(real64)::normal,alpha,smax,cell_height,diam,C,span0,len0,def0,def1,moment0,momentb0,seed0,shape0
+    real(real64)::earliest
+    real(real128)::accum,partial,frozen,factor,gamma0
+    integer::limit,scan0,idx0,id0
+    logical::found,shape_valid
+    cache=growing_clock_prefix_t();report=history_prefix_report_t();limit=work_limit
+    if(limit==0)then
+      report%work_used=1;report%status=2;return
+    endif
+    if(limit<1.or.limit>20000)return
+    call prepare_history_reference_prefix(accepted,config,node,end_day,indices,local%context,checked,limit)
+    report%work_used=checked%work_used
+    if(.not.checked%valid)then
+      if(checked%status==2)report%status=2
+      return
+    endif
+    normal=config%theta_s(node)-config%theta_r(node);alpha=config%sorptivity_alpha(node);smax=config%sorptivity_max(node)
+    cell_height=config%height_cm(node);diam=config%diameter_cm(node);C=sum(accepted%volume_domain_cp(:,node))
+    if(C/=sum(accepted%material_history%frames(indices(1))%capacity_begin_cm))return
+    accum=0;earliest=huge(1d0);found=.false.
+    associate(h=>accepted%material_history)
+      do scan0=1,size(indices)
+        idx0=indices(scan0)
+        if(.not.tick())return
+        if(h%frames(idx0)%node/=node.or.h%frames(idx0)%activation_epoch/=h%activation_epoch(node))cycle
+        span0=h%frames(idx0)%end_day-h%frames(idx0)%begin_day
+        do id0=1,accepted%num_domains
+          if(.not.tick())return
+          len0=h%frames(idx0)%wet_upper_end_cm(id0)-h%frames(idx0)%wet_upper_begin_cm(id0)
+          if(len0==0)cycle
+          if(len0<0.or.span0<=0)return
+          earliest=min(earliest,h%frames(idx0)%begin_day);found=.true.
+          def0=config%theta_s(node)-h%frames(idx0)%theta_begin
+          def1=config%theta_s(node)-h%frames(idx0)%theta_end
+          if(min(def0,def1)<=0)return
+          call source_clock_shape_bounds(def0,def1,moment0,momentb0,seed0,shape0,shape_valid)
+          if(.not.shape_valid)return
+          if(.not.tick())return
+          gamma0=4._real128*real(config%nominal_wall_fraction(id0,node),real128)/real(diam,real128)* &
+            sqrt(1._real128-real(C,real128)/real(cell_height,real128))
+          factor=gamma0*real(len0,real128)*real(smax,real128)/ &
+            (real(normal,real128)**real(alpha,real128)*real(h%matrix_reference_volume_cm(node),real128)*sqrt(real(span0,real128)))
+          partial=factor*real(shape0,real128)
+          frozen=factor*real(max(def0,def1),real128)**real(alpha,real128)* &
+            (1._real128+32._real128*size(config%source_nodes)*epsilon(1d0))
+          accum=accum+max(partial,frozen)
+        enddo
+      enddo
+    end associate
+    if(.not.ieee_is_finite(accum).or.accum<0)return
+    if(.not.tick())return
+    local%past_value=accum;local%earliest=earliest;local%found=found;local%old_count=size(indices);local%valid=.true.
+    cache=local;report%valid=.true.;report%status=1
+  contains
+    logical function tick() result(ok)
+      report%work_used=report%work_used+1;ok=report%work_used<=limit
+      if(.not.ok)report%status=2
+    end function
+    subroutine source_clock_shape_bounds(def0,def1,moment2,momentb,seed_moment,upper,ok)
+      real(real64),intent(in)::def0,def1
+      real(real64),intent(out)::moment2,momentb,seed_moment,upper
+      logical,intent(out)::ok
+      real(real64)::v,q,z,change,weight,positive_term,signed_term,qbegin,qend,scale,allowance
+      integer::k
+      moment2=0;momentb=0;seed_moment=0;upper=0;qend=0;scale=0;ok=.false.
+      if(min(def0,def1)<0.or.alpha<=0.or.alpha>1)return
+      change=def1-def0
+      do k=1,size(config%source_nodes)
+        if(.not.tick())return
+        v=(config%source_nodes(k)+1)/2;q=1-v*v
+        weight=config%source_weights(k)*v*v
+        z=def0+change*q
+        moment2=moment2+weight;momentb=momentb+weight*q
+        seed_moment=seed_moment+weight*z**alpha
+        if(min(def0,def1)==0)cycle
+        positive_term=1.5d0*z**alpha
+        signed_term=alpha*change*q*z**(alpha-1)
+        qend=qend+weight*(positive_term+signed_term)
+        scale=scale+weight*(abs(positive_term)+abs(signed_term))
+      enddo
+      ! Preserve the separate exact fresh-onset power branch. A terminal
+      ! zero deficit is not certified by this positive-deficit proof.
+      if(min(def0,def1)==0)then
+        ok=.true.;return
+      endif
+      ! For the actual frozen source rule, Tnew(t)=C*t**1.5*sum(w*v²*z**alpha),
+      ! z=def0+change*(t/span)*(1-v²). Its derivative is C*sqrt(t)*Q(t/span).
+      ! Q'(r)=sum(w*v²*alpha*change*q*z**(alpha-2)*
+      !                  (2.5*def0+(alpha+1.5)*change*r*q)).
+      ! The bracket is positive for positive endpoints and 0<alpha<=1.
+      ! Thus Q is monotone with sign(change); both bounds are endpoints.
+      ! Signed endpoint contributions need not individually be positive.
+      qbegin=1.5d0*def0**alpha*moment2
+      allowance=128*epsilon(1d0)*(abs(qbegin)+scale)
+      if(min(qbegin,qend)<=allowance)return
+      upper=max(qbegin,qend)+allowance
+      ok=ieee_is_finite(upper)
+    end subroutine
+
+  end subroutine
+
   subroutine evaluate_growing_history_exchange(candidate,config,node,domain,matrix_head_cm,macro_head_bottom_cm, &
-      conductivity_cm_per_day,shape_factor,parallel_factor,flux_nodes,flux_weights,result,work_limit,prefix_cache,frame_indices,past_begin_cache,current_receipt,paid_prefix,bounded_source_enclosures)
+      conductivity_cm_per_day,shape_factor,parallel_factor,flux_nodes,flux_weights,result,work_limit,prefix_cache,frame_indices,past_begin_cache,current_receipt,paid_prefix,bounded_source_enclosures,clock_prefix)
     type(macropore_continuation_state_t),intent(in)::candidate
     type(macropore_history_reference_config_t),intent(in)::config
     integer,intent(in)::node,domain
@@ -41,6 +161,7 @@ contains
     type(current_reference_receipt_t),intent(inout),optional::current_receipt
     integer,intent(in),optional::paid_prefix
     logical,intent(in),optional::bounded_source_enclosures
+    type(growing_clock_prefix_t),intent(in),optional::clock_prefix
     logical::use_bounded_source
     integer::receipt_work
     logical::current_supplied
@@ -981,14 +1102,35 @@ contains
       use,intrinsic::iso_fortran_env,only:real128
       real(real64),intent(out)::upper
       logical,intent(out)::ok
-      integer::scan0,idx0,id0
+      integer::scan0,idx0,id0,scan_first,cache_remaining
+      type(history_prefix_report_t)::cache_bound
       real(real64)::span0,len0,def0,def1,moment0,momentb0,seed0,shape0,earliest
       real(real128)::accum,partial,frozen,factor,gamma0,pad
       logical::shape_valid,found
       upper=0;ok=.false.;accum=0;earliest=huge(1d0);found=.false.
       if(clock%error_allowance<0.or.clock%error_allowance>2d-15)return
+      scan_first=1
+      if(use_bounded_source.and.present(clock_prefix).and.present(frame_indices))then
+        if(clock_prefix%valid)then
+          cache_remaining=limit-result%work_used
+          if(cache_remaining<=0)then
+            result%work_used=limit+1;result%status=2;return
+          endif
+          call bind_history_reference_prefix(clock_prefix%context,candidate%material_history,config,node, &
+            frame_indices,cache_bound,cache_remaining)
+          result%work_used=result%work_used+cache_bound%work_used
+          if(cache_bound%status==2)then
+            result%status=2;return
+          endif
+          if(cache_bound%valid)then
+            if(.not.tick())return
+            accum=clock_prefix%past_value;earliest=clock_prefix%earliest;found=clock_prefix%found
+            scan_first=clock_prefix%old_count+1
+          endif
+        endif
+      endif
       associate(h=>candidate%material_history)
-        do scan0=1,scan_count
+        do scan0=scan_first,scan_count
           idx0=scan0
           if(present(frame_indices))idx0=frame_indices(scan0)
           if(.not.tick())return
