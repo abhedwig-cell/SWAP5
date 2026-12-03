@@ -8,7 +8,7 @@ import run_science03_cold_material as cold
 from run_science03 import command,sha
 
 EXPONENT=int(os.environ.get('SWAP5_REFINE_EXPONENT','17'))
-assert EXPONENT in (17,18,19)
+assert EXPONENT in (17,18,19,20)
 STEPS=2**(EXPONENT-15)
 SUFFIX='' if EXPONENT==17 else str(EXPONENT)
 RAW=cold.PREVIOUS.parent/('time-refine'+SUFFIX);RAW.mkdir(exist_ok=True)
