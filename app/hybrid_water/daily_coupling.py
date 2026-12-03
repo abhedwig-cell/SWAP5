@@ -636,6 +636,10 @@ class CoupledDailyColumn:
             if tillage_enabled(project):
                 validate_tillage((self.output/'verified-initial-origin/macro.bin').read_bytes(),
                                  self._origin_receipt,project)
+                from tillage_weather53 import enabled as hourly_tillage_enabled,validate_candidate as validate_hourly_root
+                if hourly_tillage_enabled(project):
+                    validate_hourly_root((self.output/'verified-initial-origin/macro.bin').read_bytes(),
+                                         self._origin_receipt,project)
             if not adopt_native:
                 c = self._origin_receipt['coupling']
                 if c['id'] != coupling_id or type(c['revision']) is not int or c['revision'] < 1:
