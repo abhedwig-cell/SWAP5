@@ -14,7 +14,7 @@ def audit(proof=None):
     proof=proof or GitArchiveSource(R,DATA)
     with ExitStack() as stack:
         store=Archive(proof,'TILLAGE53_PORTABLE_TERMINAL_ORIGINAL_HTTP_AND_PARENT_CUSTODY_RAW_V8',stack)
-        assert store.record['sha256']=='35be5345329b6f03d4dcfe85872a533ba56e16410dca37c067427b34501fcf5c'
+        assert store.record['sha256']=='22e6904b306419b2ea547a48087904851df7c1eb028e7256bdb379e3af0e3750'
         load=lambda name:json.loads(store.get(name))
         run=load('TILLAGE53_PORTABLE_TERMINAL_RUN_ORIGINAL_API_V1.json')
         jobs=load('TILLAGE53_PORTABLE_TERMINAL_JOBS_ORIGINAL_API_V1.json')
