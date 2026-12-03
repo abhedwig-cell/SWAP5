@@ -298,6 +298,12 @@ def inspect(directory, *, original_output=None):
                 raise ValueError('Unsupported original irrigation schedule')
             if structure(sig) not in crop_structures or any(sig.get(k) not in values for k,values in root_controls.items()):
                 raise ValueError('Crop process/state combination is not implemented: '+path.name)
+            if tillage is not None and selected['SWMETDETAIL']==1 and sig.get('SWDMI2RD')==2:
+                from math import isfinite
+                pattern=r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eEdD][+-]?\d+)?'
+                values={key:float(one(body,key,pattern).replace('D','e').replace('d','e')) for key in ['RRI','RRIMIN','EXTENTCRIT']}
+                if (not all(map(isfinite,values.values())) or not 0<=values['RRIMIN']<=values['RRI']<=100 or not 1e-5<=values['EXTENTCRIT']<=1):
+                    raise ValueError('Original hourly tillage drought-root parameter bounds: '+path.name)
             if selected['SWFROST'] and sig['SWDROUGHT']!=1:
                 raise ValueError('Original microscopic root extraction does not implement frost: '+path.name)
             if sig['SWDROUGHT']>1 and sig['SWCOMPENSATE']>0:
