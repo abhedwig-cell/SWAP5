@@ -83,3 +83,8 @@ workflow; no model period or compiler was rerun for this correction. Original
 APIs, all28 first-PR HTTP logs, actual failed source and both reader runs are
 preserved in51ba597bfaecbe376c602cb89e7e19cfa037b7fa. New source gates and
 canonical admission remain pending.
+
+Canonical admission is now verified by TILLAGE51_MERGE_RECEIPT_V1.json at
+immutable data6241dabb2ea1fa0bfb144ff6a8e0cd92920b11af. Earlier pending
+notes are historical. The later explicit user decision excludes SWTILL=1 with
+SWBOTB=9 from further migration work; its prior refusals retain their roles.
