@@ -25,7 +25,7 @@ def source():
 def run(opt):
     prior=json.loads((ROOT/'refinement21-diagnostic'/(opt+'-result.json')).read_text())
     b=json.loads((ROOT/'refinement128-runtime'/(opt+'-dependency-build.json')).read_text());entries=b['objects'];ch=sha(COMPILER)
-    dest=RAW/(opt+'-001');dest.mkdir();worker=Path(RES[opt]['path'])/'worker-science03-refinement21-private';worker.mkdir()
+    dest=RAW/(opt+'-001');dest.mkdir();worker=Path(RES[opt]['path'])/('worker-science03-'+RAW.name);worker.mkdir()
     for e in entries:
         assert sha(REPO/e['source'])==e['source_sha256'] and sha(e['object'])==e['object_sha256'] and ch==e['compiler_sha256']
         for p,h in e['modules'].items():assert sha(p)==h;shutil.copyfile(p,worker/Path(p).name)
