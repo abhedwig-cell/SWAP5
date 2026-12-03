@@ -33,8 +33,13 @@ def selection(directory,original_output=True,*,hysteresis=0,snow=False):
   if len(rows)!=1 or re.fullmatch(r'[+-]?[0-9]+[ \t]*',rows[0]) is None:return None
   return int(rows[0])
  if hysteresis not in (0,1,2):return None
- fixed=dict(SWMACRO=0,SWBOTB=9,SWKIMPL=0,SWHYST=hysteresis,SWSNOW=int(snow),SWFROST=0,SWHEA=1,SWCALT=2,SWBR=0,SWMETDETAIL=0,SWSOPHY=0,SWBBCFILE=mode)
+ fixed=dict(SWMACRO=0,SWBOTB=9,SWKIMPL=0,SWHYST=hysteresis,SWSNOW=int(snow),SWFROST=0,SWHEA=1,SWCALT=2,SWMETDETAIL=0,SWSOPHY=0,SWBBCFILE=mode)
  if any(integer(key)!=value for key,value in fixed.items()):return None
+ # Original SWBR is local to the solute process and defaults to zero. A
+ # water-only project need not spell this inactive option; malformed or
+ # duplicate assignments must not acquire that default through integer().
+ absent_br=not re.search(r'(?mi)^[ \t]*SWBR[ \t]*=',active)
+ if integer('SWBR')!=0 and not (integer('SWSOLU')==0 and absent_br):return None
  if snow and (integer('SWSOLU') not in (0,1) or integer('SWDRA')!=0):return None
  if integer('SWINCO') not in (1,2) or integer('SWSOLU') not in (0,1,2) or integer('SWDRA') not in (0,1) or integer('SWKMEAN') not in range(1,7):return None
  if re.search(r'(?i)\bSWAP_SOILS_DB\b',active):return None
