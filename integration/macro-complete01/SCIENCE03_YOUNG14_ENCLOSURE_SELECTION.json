@@ -1,0 +1,17 @@
+{
+  "status": "SELECTED_BOUNDED_OLD_EXCESS_MIDPOINT_AFTER_COARSE_RAW_CUT_BUDGET_REFUSAL",
+  "baseline": "2c3e0956bf",
+  "scope": "Same fixed captured source and logicalstep14, private only; retain actual old max law, initial/current-born sources and all current gates.",
+  "proof": "For a valid whole-support ratio upper R, excess<=max(0,R-1)*Darcy_upper everywhere. Positive flux quadrature at any moving cut is bounded by the widened support measure times max(1,(sumw+abs(sumw*x))/2); this covers the literal linear2uJacobian and continuous integral. Use0..B midpoint with outward error=max(midpoint,Bup-midpoint), never drop it as zero. Fall back to original full integration when unsupported or accumulated amount error would exceed the original2e-15gate; caller retains unchanged row+error admission.",
+  "limits": {
+    "route_seconds": 20,
+    "per_source_compiler_seconds": 20,
+    "work_per_physical_proposal_or_component": 20000,
+    "original_cell_gate_cm": 2e-15,
+    "root_each": 64,
+    "subdivision_boxes": 256
+  },
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "full_macro_goal_achieved": false
+}
