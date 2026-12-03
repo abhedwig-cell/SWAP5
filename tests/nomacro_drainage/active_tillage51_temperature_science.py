@@ -3,8 +3,9 @@ from datetime import date
 from pathlib import Path
 import hashlib,json,math,re
 
-def observe(profile,inputs):
-    profile,inputs=Path(profile),Path(inputs)
+def observe(profile,inputs,resolve_path=Path):
+    profile=Path(profile) if isinstance(profile,str) else profile
+    inputs=Path(inputs) if isinstance(inputs,str) else inputs
     q=json.loads((profile/'RESULT.json').read_bytes())
     text=(inputs/'swap.swp').read_text(encoding='cp1252')
     def parameter(name):
@@ -42,7 +43,7 @@ def observe(profile,inputs):
         # then increments at day start: Jan-1 initial receipt is day zero.
         assert row['daynr']==start.timetuple().tm_yday-1+day
     for cold in q['cold']:
-        root=Path(cold['actual_output']);actual=read(root)
+        root=resolve_path(cold['actual_output']);actual=read(root)
         low,high=cold['start'],cold['end']
         assert len(actual)==high-low+1
         # The restored initial field and every completed cold day are exact.
