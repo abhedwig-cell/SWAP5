@@ -3191,5 +3191,11 @@
     "standard_preservation": "O0/O2each18routes; all prior version2 standard and macro-off native bytes unchanged.",
     "maximum_native_seconds": 0.867953899782151,
     "limitation": "Initial dry window: gross/net rain and canopy stock zero; active source clock and nonzero bound demand/capacity survive exact restart. Nonzero canopy mass not qualified here."
+  },
+  "PRIORITY04_SURFACE_ATOMIC_RUNTIME": {
+    "receipt": "PRIORITY04_SURFACE_RUNTIME_RECEIPT.json",
+    "archive": "PRIORITY04_SURFACE_RUNTIME_EVIDENCE.zip",
+    "qualified": "O0/O2rain, nonzero canopy and original dry interface; true rejection/rollback/retry/cold; standard native bytes preserved.",
+    "next_batch": "Original static crop and normal drainage input mapping; then bounded full forcing window and canopy transition before historical day/period."
   }
 }
