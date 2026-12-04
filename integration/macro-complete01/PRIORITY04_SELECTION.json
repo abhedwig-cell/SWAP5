@@ -1,0 +1,72 @@
+{
+  "authority": "SWAP5-MACRO-PRIORITY04",
+  "request_sha256": "648ad704325b726df45b1861ec9ef3f45027cd3fc2e1541ce1e4d510bfc1f0c4",
+  "baseline": "c6d2025c071fd3447f6711b246c9d3fdd4fa52c7",
+  "canonical": "33000391f7a654756ba63d07b06fd9730536bb08",
+  "scope": "First usable modular core, not exhaustive historical configuration coverage.",
+  "classification": {
+    "A_core": [
+      "same-state matrix/macro exchange and opposite balance signs",
+      "macro storage and nonnegative stocks",
+      "preferential input and vertical routing",
+      "physical drainage/outflow for selected cases",
+      "full nonlinear residual and independent mass guards",
+      "transactional rollback and exact restart",
+      "documented real hydraulic forcing; representative wet/dry cases",
+      "optional module interface and nonmacro preservation"
+    ],
+    "B_extensions": [
+      "additional contact geometries and domains",
+      "advanced sorption/contact history families",
+      "additional process combinations",
+      "macro solute transport unless chosen core case needs it"
+    ],
+    "C_parked": [
+      "prescribed four-group two-domain source-budget experiments",
+      "artificial topology/geometry edge cases",
+      "uninterpreted graph-completion physics",
+      "per-fixture numerical optimizations; validated crossing remains experimental"
+    ]
+  },
+  "cases": [
+    {
+      "id": "CORE1",
+      "name": "Preferential rain input",
+      "input": "priority04_core_case.f90 rain: existing A8real MvG coefficients and2cell grid,1standard domain, documented0.1cm/day rain,dt1e-3day; process fixture, not field equivalence",
+      "criteria": "nonzero accepted MPinput, real Richards convergence, integrated complete water ledger; then rollback/cold exactness and temporal checks"
+    },
+    {
+      "id": "CORE2",
+      "name": "Matrix/macropore exchange",
+      "input": "same A8physical column, zero external top forcing, initial0.2cm macro water, actual real MvG",
+      "criteria": "active exchange, opposite matrix/macro signs, independent rows/inventory and fresh same-state residual"
+    },
+    {
+      "id": "CORE3",
+      "name": "Wet/dry transition",
+      "input": "existing original declared one-domain FMR mixed/arrival source cases; exact retained input hashes selected before execution",
+      "criteria": "activation/deactivation and receding water, nonnegative storage, history/rollback/restart"
+    },
+    {
+      "id": "CORE4",
+      "name": "Drainage/outflow",
+      "input": "same real column free-drainage boundary; next select retained authentic application forcing before extension",
+      "criteria": "actual outflow booked once, shared storage coupling, independent water balance"
+    },
+    {
+      "id": "CORE5",
+      "name": "Historical Andelst",
+      "input": "retained original V44/day65/66 and original historical forcing",
+      "criteria": "stressor after core gates; preserve day65, day66 remainsUNKNOWN until actual evidence; eventual full/cold/independent applications"
+    }
+  ],
+  "science03_decision": "Prescribed source represents theoretical sorption/common-reference memory under imposed geometry/contact history. It proves bounded positive-source integration/cache/budget properties, not physical column acceptance. Generic clock/mass/ownership invariants remain A; this fixture and validated-crossing optimization are C, parked and not release blockers absent demonstrated core defect.",
+  "first_action": "Execute CORE2and CORE1using actual existing FMR/HeadCalc/MvG on current branch, compare executed dependency surface with exact canonical; no mass rebase/merge.",
+  "release": {
+    "MACRO_CORE_READY": false,
+    "MACRO_EXTENDED_READY": false,
+    "MACRO_HISTORICAL_COMPLETE": false,
+    "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+  },
+  "full_macro_goal_achieved": false
+}
