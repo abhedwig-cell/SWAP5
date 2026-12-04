@@ -4,12 +4,14 @@ import hashlib,json,os,stat,subprocess,zipfile
 SCOPES=('app','src','tools','tests','.github/workflows/nomacro-external-coefficient57.yml')
 H=lambda b:hashlib.sha256(b).hexdigest()
 
-def capture(repository,expected_head,output,manifest):
+def capture(repository,expected_head,output,manifest,scopes=None):
  repository=Path(repository);output=Path(output);manifest=Path(manifest)
  env=dict(os.environ,GIT_NO_LAZY_FETCH='1')
  git=lambda *v:subprocess.check_output(['git',*v],cwd=repository,env=env,timeout=30)
  assert git('rev-parse','HEAD').decode().strip()==expected_head
- entries=git('ls-files','--stage','-z','--',*SCOPES).split(b'\0');records={}
+ selected=SCOPES if scopes is None else tuple(scopes)
+ assert selected and all(value in (*SCOPES,'.github/workflows/nomacro-nearest-coefficient57.yml') for value in selected)
+ entries=git('ls-files','--stage','-z','--',*selected).split(b'\0');records={}
  assert not output.exists() and not manifest.exists()
  blob=lambda b:hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
  with zipfile.ZipFile(output,'x',zipfile.ZIP_DEFLATED,compresslevel=6) as z:

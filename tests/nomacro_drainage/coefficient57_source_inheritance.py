@@ -2,15 +2,18 @@
 from pathlib import Path
 import ast,hashlib,subprocess
 PARENT='33000391f7a654756ba63d07b06fd9730536bb08'
-REVIEWED='5f8cacac883b8fc6f19fcf62f70b693cd743a6c3'
+REVIEWED='95b6111c29654508ec1aad489fd49a91f0997ad8'
 H=lambda b:hashlib.sha256(b).hexdigest()
 EXPECTED={
  'app/hybrid_water/age_groundwater_output.py':dict(new_functions=[],removed_functions=[],changed_functions=['active_selection','magic']),
  'app/hybrid_water/coefficient57_process.py':dict(new=True),
- 'app/hybrid_water/experimental_project.py':dict(new_functions=[],removed_functions=[],changed_functions=['inspect']),
- 'app/hybrid_water/external_coefficients55.py':dict(new_functions=['process_code'],removed_functions=[],changed_functions=['domain','magic_for','metadata','root_domain','selection','tag_for']),
+ 'app/hybrid_water/experimental_project.py':dict(new_functions=[],removed_functions=[],changed_functions=['inspect','load']),
+ 'app/hybrid_water/external_coefficients55.py':dict(new_functions=['process_code'],removed_functions=[],changed_functions=['domain','enabled','magic_for','metadata','root_domain','selection','tag_for']),
  'app/hybrid_water/groundwater_native.py':dict(new_functions=[],removed_functions=[],changed_functions=['magic']),
  'app/hybrid_water/ordinary_pond_source_guard.py':dict(new_functions=[],removed_functions=[],changed_functions=['validate']),
+ 'app/hybrid_water/daily_host.py':dict(new_functions=[],removed_functions=[],changed_functions=['build']),
+ 'app/hybrid_water/daily_coupling.py':dict(new_functions=[],removed_functions=[],changed_functions=['validate_bundle']),
+ 'app/hybrid_water/coefficient57_stagnation_polish.py':dict(new=True),
 }
 
 
