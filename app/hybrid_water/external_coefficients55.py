@@ -269,7 +269,14 @@ def root_source(project):
 def metadata(project):
  if not enabled(project):return None
  q=selection(project.input_directory)
- return dict(policy=project.soil_table_policy,native_codec=magic_for(project).decode(),input_binding=binding(project),input_domain=domain(project),root_domain=root_domain(project),backend_sha256=H(Path(__file__).read_bytes()),native_provider_sha256=H(native_source(project).encode('cp1252')),root_provider_sha256=H(root_source(project).encode('cp1252')),original_derivative_preimage_sha256=ORIGINAL_MVG_SHA256,actual_input_bit_words=6*q['n_entries']*q['layers']+12*project.nodes,static_inputs_compared_never_restored=True,original_root_stress_carry=True,new_physical_store=False)
+ result=dict(policy=project.soil_table_policy,native_codec=magic_for(project).decode(),input_binding=binding(project),input_domain=domain(project),root_domain=root_domain(project),backend_sha256=H(Path(__file__).read_bytes()),native_provider_sha256=H(native_source(project).encode('cp1252')),root_provider_sha256=H(root_source(project).encode('cp1252')),original_derivative_preimage_sha256=ORIGINAL_MVG_SHA256,actual_input_bit_words=6*q['n_entries']*q['layers']+12*project.nodes,static_inputs_compared_never_restored=True,original_root_stress_carry=True,new_physical_store=False)
+ from coefficient57_process import selection as process_selection
+ process=process_selection(project)
+ if process is not None:
+  from coefficient57_process import __file__ as process_file
+  result['process57']=dict(process,backend_sha256=H(Path(process_file).read_bytes()))
+ return result
+
 
 def implicit_selection(selectors,boundary):
  if selectors['SWKIMPL']==0:return None
