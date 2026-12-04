@@ -33,12 +33,15 @@ def main():
  p.add_argument('--proof',choices=('tillage','crop'),required=True)
  for n in ('provider','build','output'):p.add_argument('--'+n,type=Path,required=True)
  p.add_argument('--input',type=Path);p.add_argument('--opt',choices=('O0','O2'),required=True)
+ p.add_argument('--reuse-build',action='store_true');p.add_argument('--crop-full',action='store_true')
  a=p.parse_args();a.output.mkdir()
  if a.proof=='tillage':
   project=e.load(a.input,original_output=True,time_step_policy='configured-dtmax-physical-growth-v2',tillage_reference='tillage-saturated-redistribution-reference48-v1',water_polish_policy='tillage-strict-water-1e-12-pond-jacobian48-v2')
   last=35;cuts=set(range(1,36));windows=[(1,4),(10,13),(30,35)]
  else:
-  project=h.HUPSEL;last=365;cuts={149,153,180,185,365};windows=[(149,153),(180,185)]
+  project=h.HUPSEL;last=1096 if a.crop_full else 365
+  windows=[(149,153),(530,535),(900,905)] if a.crop_full else [(149,153),(180,185)]
+  cuts={x for pair in windows for x in pair}|{last}
  q=dict(status='RUNNING',proof=a.proof,optimization=a.opt,source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),canonical_source='33000391f7a654756ba63d07b06fd9730536bb08',production_code_modified=False)
  def save():(a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n')
  save()
@@ -47,9 +50,11 @@ def main():
   if a.proof=='tillage':
    command+=['--experimental-project',str(a.input),'--original-output','--experimental-time-step-policy',project.time_step_policy,'--experimental-tillage-reference',project.tillage_reference,'--experimental-water-polish-policy',project.water_polish_policy]
   else:command+=['--no-macro-release']
-  t=time.perf_counter();result=subprocess.run(command,cwd=ROOT,capture_output=True,text=True,timeout=300)
-  (a.output/'build.stdout').write_text(result.stdout);(a.output/'build.stderr').write_text(result.stderr)
-  q['build']=dict(command=command,seconds=time.perf_counter()-t,returncode=result.returncode);save();result.check_returncode()
+  if a.reuse_build:q['build']=dict(reused_existing_exact_bundle=True,path=str(a.build),compiler_executions=0)
+  else:
+   t=time.perf_counter();result=subprocess.run(command,cwd=ROOT,capture_output=True,text=True,timeout=300)
+   (a.output/'build.stdout').write_text(result.stdout);(a.output/'build.stderr').write_text(result.stderr)
+   q['build']=dict(command=command,seconds=time.perf_counter()-t,returncode=result.returncode);save();result.check_returncode()
   t=time.perf_counter();meta,case=validate_bundle(a.build,a.provider,project);q['source_evidence_check_seconds']=time.perf_counter()-t
   q['binding']=meta['binding'];q['inputs']=meta['inputs'];q['build_manifest_sha256']=sha(a.build/'BUILD.json');save()
   donor=h.executable(a.build,'day_donor');kernel=h.executable(a.build,'day_kernel')
@@ -93,7 +98,7 @@ def main():
    assert sha(source)==digest
    q['cold'].append(dict(start=start,end=end,seconds=seconds,all_physical_receipts_exact=True,complete_native_exact=native,water=ledger(out/'daily.jsonl'),origin_unchanged=True));save()
   # Corrupt ZIP content while keeping ZIP CRC correct: production manifest must refuse.
-  accepted=full/f'accepted-column-1-day-{windows[0][0]}.zip';bad=a.output/'corrupt.zip'
+  accepted=full/f'accepted-column-1-day-{windows[0][0]}.zip';accepted_digest=sha(accepted);bad=a.output/'corrupt.zip'
   with zipfile.ZipFile(accepted) as z,zipfile.ZipFile(bad,'w') as target:
    for name in z.namelist():
     raw=z.read(name)
@@ -119,7 +124,7 @@ def main():
    assert not list(out.glob('accepted-*.zip'))
    host.close()
   (out/'REFUSAL.json').write_text(json.dumps(refused,indent=2))
-  assert sha(accepted)==sha(full/f'accepted-column-1-day-{start}.zip')
+  assert sha(accepted)==accepted_digest
   q['transaction_negative']=dict(injected_water_cm=1,refused=True,accepted_owner_unchanged=True,no_checkpoint_published=True,private_worker_terminated=True,limitation='Does not prove every internal donor substep rollback path')
   q['status']='BOUNDED_COMPOSITION_AND_NEGATIVE_CONTROLS_PASS'
  except Exception as error:q.update(status='FAILED',error=repr(error));raise

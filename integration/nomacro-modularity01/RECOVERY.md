@@ -32,3 +32,13 @@ No broad campaign selected. No mass, convergence, rollback or source-binding
 criterion is relaxed. Expensive stages require this persisted checkpoint.
 Own disposable execution root is sibling modularity-execution, registered to
 chat 01a23116-4ee5-7922-9f1c-e6a43d5c7b4d. Preserve unique evidence before cleanup.
+
+Checkpoint2: both 35-day tillage and 365-day crop proofs passed O0/O2 with exact
+cold native and rejection controls. Independent observation found WRT=0 in
+year1 because maize uses the original simple crop mode, although DVS, LAI,
+root depth and uptake evolve. Do not equate WRT=0 with inactive roots.
+An initial observer assertion requiring WRT>0 was invalid for that mode;
+retain it as an observer failure. Extend crop observation to the supported
+1096-day rotation with the EXACT existing bundles to cover WOFOST modes too;
+select cold windows149-153,530-535,900-905. This tests newly identified mode
+coverage rather than repeating module qualification. No production changes.
