@@ -13,6 +13,7 @@ def fixture():
   assert s.count(old)==count,(old,s.count(old),count)
   s=s.replace(old,new)
  swap('  implicit none','  use mod_fmr_macropore_core_profile\n  implicit none')
+ swap('  call initialize_forcing(forcing)',"  call prepare_fmr_b110_default_mvg(parameters,ok)\n  call require(ok,'constitutive provider prepared for origin conductivity')\n  call initialize_forcing(forcing)")
  swap('  real(real64) :: macro_before, macro_after','  real(real64) :: macro_before, macro_after, cumulative_exchange=0d0, vertical_transport=0d0')
  swap('dz=2d0/numnod','dz=10d0/numnod')
  swap('static_volume=0.25_real64*dz','static_volume=0.05_real64*dz')
