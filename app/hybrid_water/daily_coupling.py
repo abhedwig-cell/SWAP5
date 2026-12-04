@@ -221,6 +221,14 @@ def validate_bundle(bundle, reference, project):
     from ria12_active_state import validate as validate_active_ria
     validate_active_ria(bundle,reference,project)
     from implicit_saturation_derivative import metadata as implicit_saturation_metadata,source as implicit_saturation_source
+    from external_coefficients55 import validate_bundle as validate_coefficients,enabled as coefficients_enabled,constitutive_source as coefficient_source
+    validate_coefficients(bundle,reference,project,identity)
+    from coefficient55_water_polish import metadata as coefficient_polish_metadata,validate_sources as validate_coefficient_polish_sources
+    if identity.get('coefficient55_water_polish')!=coefficient_polish_metadata(project):raise ValueError('Foreign external coefficient Newton target policy')
+    validate_coefficient_polish_sources(bundle,reference,project)
+    from coefficient55_affine_polish import metadata as coefficient_affine_metadata,validate_sources as validate_coefficient_affine_sources
+    if identity.get('coefficient55_affine_polish')!=coefficient_affine_metadata(project):raise ValueError('Foreign affine coefficient55 Newton policy')
+    validate_coefficient_affine_sources(bundle,reference,project)
     implicit_saturation=implicit_saturation_metadata(project)
     if identity.get('implicit_saturation_derivative')!=implicit_saturation:
         raise ValueError('Foreign original implicit saturated conductivity derivative policy')
@@ -237,6 +245,7 @@ def validate_bundle(bundle, reference, project):
             if (bundle/'MOD_RIA.f90').read_bytes()!=expected_ria:
                 raise ValueError('Foreign actual implicit RIA12 constitutive module')
         expected_saturation=implicit_saturation_source(original)
+        if coefficients_enabled(project):expected_saturation=coefficient_source((reference/'build/swap-selected/MOD_MvG_functions.f90').read_bytes(),project)
         from extended_implicit_saturation import enabled as continuous_saturation_enabled,source as continuous_saturation_source
         if continuous_saturation_enabled(project):expected_saturation=continuous_saturation_source(expected_saturation)
         from implicit_analytical_saturation import enabled as analytical_saturation_enabled,source as analytical_saturation_source
@@ -394,10 +403,15 @@ def validate_bundle(bundle, reference, project):
     lower_boundary=selected_boundary(project)
     lower=lower_boundary is not None
     expected_lower=lower_metadata(project,h.sha,h.APP,h.ROOT)
-    if identity.get('lower_boundary_receipt')!=expected_lower:raise ValueError('Foreign original lower-boundary receipt')
+    if identity.get('lower_boundary_receipt')!=expected_lower:
+        from coefficient55_groundwater_reader_bridge import unchanged_metadata as unchanged_coefficient_lower_reader
+        if not unchanged_coefficient_lower_reader(identity.get('lower_boundary_receipt'),expected_lower,project,'composition_sha256'):
+            raise ValueError('Foreign original lower-boundary receipt')
     from implicit_groundwater_state import native_metadata as groundwater_native_metadata,enabled as implicit_groundwater,state_source as implicit_state_source
     if identity.get('groundwater_native_state')!=groundwater_native_metadata(project,h.sha,h.APP):
-        raise ValueError('Foreign prescribed groundwater native carry policy')
+        from coefficient55_groundwater_reader_bridge import unchanged_metadata as unchanged_coefficient_groundwater_reader
+        if not unchanged_coefficient_groundwater_reader(identity.get('groundwater_native_state'),groundwater_native_metadata(project,h.sha,h.APP),project):
+            raise ValueError('Foreign prescribed groundwater native carry policy')
     if (implicit_groundwater(project) and not (identity.get('original_output') or {}).get('groundwater_snow_water_output') and
             (bundle/'implicit_groundwater_native_state.f90').read_text(encoding='cp1252')!=implicit_state_source(project)):
         raise ValueError('Foreign actual implicit groundwater native provider')
@@ -442,7 +456,7 @@ def validate_bundle(bundle, reference, project):
         tables=False
         if project.input_directory:
             from experimental_project import inspect
-            tables=inspect(project.input_directory)['selectors']['SWSOPHY']==1
+            tables=inspect(project.input_directory)['selectors']['SWSOPHY'] in (-1,1)
         expected=project.soil_table_policy if tables else None
         if identity.get('soil_table_policy') != expected:
             raise ValueError('Bundle soil-table interpolation policy differs')
@@ -509,6 +523,8 @@ def validate_bundle(bundle, reference, project):
         if key == 'budget_source' and (lower or not meta['binding']['budget_retry']):
             continue
         if identity[key] != h.sha(h.APP / name):
+            from coefficient55_polish_source_bridge import compatible_source_file
+            if key=='host' and compatible_source_file(name,identity[key],project):continue
             raise ValueError('Bundle source differs: ' + name)
     for name, digest in identity['kernel_sources']:
         if h.sha(h.ROOT / name) != digest:
@@ -536,7 +552,8 @@ def validate_bundle(bundle, reference, project):
             raise ValueError('Foreign irrigation extension source/object')
     case = h.project_case(reference, project)
     if project.input_directory and identity.get('experimental_input_adapter') != h.sha(h.APP/'experimental_project.py'):
-        raise ValueError('Experimental input adapter differs')
+        from coefficient55_polish_source_bridge import compatible_source_file
+        if not compatible_source_file('experimental_project.py',identity.get('experimental_input_adapter'),project):raise ValueError('Experimental input adapter differs')
     for name, digest in meta['inputs'].items():
         if h.sha(case / name) != digest:
             raise ValueError('Original input differs: ' + name)
@@ -644,6 +661,8 @@ class CoupledDailyColumn:
                 if actual_weather_owner is not None:
                     actual_weather_owner.validate_candidate((self.output/'verified-initial-origin/macro.bin').read_bytes(),
                                                             self._origin_receipt,project)
+            from external_coefficients55 import enabled as coefficient_enabled,validate_candidate as validate_coefficient_candidate
+            if coefficient_enabled(project):validate_coefficient_candidate((self.output/'verified-initial-origin/macro.bin').read_bytes(),self._origin_receipt,project)
             if not adopt_native:
                 c = self._origin_receipt['coupling']
                 if c['id'] != coupling_id or type(c['revision']) is not int or c['revision'] < 1:

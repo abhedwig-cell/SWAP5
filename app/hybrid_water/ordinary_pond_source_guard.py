@@ -60,6 +60,10 @@ def validate(bundle, project, identity):
                           active_ria is not None and not active_ria['heat']):
         form='water'
     source = (Path(bundle)/'headcalc.f90').read_bytes().replace(b'\r\n', b'\n')
+    from coefficient55_water_polish import head_parent as coefficient_head_parent
+    source=coefficient_head_parent(source.decode('cp1252'),project).encode('cp1252')
+    from coefficient55_affine_polish import head_parent as coefficient_affine_head_parent
+    source=coefficient_affine_head_parent(source.decode('cp1252'),project).encode('cp1252')
     if b'ria12_mean_chain' in source:
         from ria12_active_mean_limits import selected as mean_limits_selected,inverse_headcalc
         if mean_limits_selected(project) is None:
@@ -123,8 +127,9 @@ def validate(bundle, project, identity):
         from closed_zero_boundary import input_domain as closed_domain
         from implicit_tabular_conductivity import enabled as tabular_implicit_enabled
         from implicit_ria12_state import selected as ria12_implicit_selected
+        from external_coefficients55 import enabled as coefficient_enabled
         text=(Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252')
-        if closed_domain(text,report['selectors'],project.original_output) or tabular_implicit_enabled(project) or ria12_implicit_selected(project) is not None:
+        if closed_domain(text,report['selectors'],project.original_output) or tabular_implicit_enabled(project) or ria12_implicit_selected(project) is not None or coefficient_enabled(project):
             # The newly composed ordinary closed6 dense domains all retain
             # the exact qualified water HeadCalc. Reconstruct only the known
             # independent bottom8 receipt before comparing the WHOLE body.

@@ -1,5 +1,124 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Dual-host coefficient55 scientific qualification; current admission pending (2026-12-04)
+
+The selected original-derived external-coefficient batch now passes28 full35
+contexts on Windows/Ubuntu O0/O2:980 primary days,84 exact complete native and
+user-output cold windows,289 integrated malformed/input refusals,34 genuine
+compiled controls,17 valid alternative dynamic-state initializations and272
+public structural receipt refusals. Public transactions supply136 endpoints;
+their one-day trials and short feedback remain separate from primary days.
+Original component evidence adds four unmodified initializations,120 exact
+derivative observations and64 genuine compiled input refusals. Independent
+native water-volume laws cover31640 nodes; actual native theta13560 and the
+original analytical temperature law4520. Numerical heat has no new PDE
+equivalence claim. The actual Ubuntu run47262953951 succeeds in both jobs;
+original artifacts, official digests, source/provider bytes and HTTP logs are
+preserved without source, BUILD, native or log normalization.
+
+Qualification is retained at `57f3e661ac4f074dcf5973d07ae341ef6e1f2278`.
+The current55 source owner is implemented but unsealed and its actual
+PUBLIC/PUBLICATION and four committed negative controls remain required.
+Canonical remains54 `1fe792db48772b4598e13a98a4fd9d12f5446a96`;55 is not
+canonically admitted. Earlier model and observer failures retain their original
+roles. Historical external field tables remain unavailable; these are explicitly
+labelled user-authorized software fixtures. Fixed RC3 readiness stays unchanged,
+functional completeness PARTIAL_DENOMINATOR_UNKNOWN and whole scientific
+equivalence NOT_QUALIFIED. SWTILL1 with SWBOTB9 stays excluded with zero new
+periods. Earlier headings below are historical checkpoints.
+
+## Fourteen Windows coefficient55 contexts and portable checkpoint (2026-12-04)
+
+Seven selected original-derived software compositions now pass Windows O0/O2
+full35:490 positive primary days and42 exact complete native/user-output cold
+windows. Default explicit cumulative-prefix failures, the first stronger-target
+failures and the constant V2 clock-floor refusal remain separate negative or
+censored evidence. Numerical closed mean3 uses explicit finite rollback/retry
+V2; constant closed mean1 uses explicit affine error-allocation V3. Neither
+changes the1e-10 day/every-prefix acceptance or physical equations. All four
+repaired full35 periods pass independent native pressure-to-water volume laws.
+Three integrated native cohorts supply51 malformed/input refusals, six genuine
+controls, three valid alternative dynamic-state initializations and48 public
+structural receipt refusals. One public context passes discard/replay/accept,
+disk recovery and exact complete native identity. No passed full period or
+original BUILD/source identity was replayed or rebound for bookkeeping.
+
+Fresh Linux O0/O2 qualification is implemented but not yet executed at this
+checkpoint. Current55 source ownership, full preserved independent archive
+qualification, public controls and actual canonical admission remain required.
+Canonical remains54 `1fe792db48772b4598e13a98a4fd9d12f5446a96`.
+Fixed RC3 readiness is unchanged; functional completeness remains
+PARTIAL_DENOMINATOR_UNKNOWN and scientific equivalence NOT_QUALIFIED.
+Original external field tables remain unavailable; these are explicitly labelled
+software fixtures. SWTILL1 with SWBOTB9 stays excluded. Recovery is
+`integration/f-ci/nomacro-complete01/COEFFICIENT55_RECOVERY_V1.json`.
+
+## Wider coefficient55 failures and explicit repair checkpoint (2026-12-04)
+
+Canonical remains54 at `1fe792db48772b4598e13a98a4fd9d12f5446a96`.
+Data `28cb994212332b86fb9fa422a1126952a8a0bd11` preserves six wider
+Windows contexts: four O0 full35 successes, two O0 full35 strict-prefix
+failures first on day32, and six O2 short3 feedback successes. The failed
+periods and short feedback are not positive full35 qualification. The original
+oxygen2/non-numerical-heat refusals are retained. The candidate explicitly
+selected closed-explicit Newton target1e-12 retains all original equations,
+convergence and day/every-prefix1e-10 acceptance. Full repair qualification,
+wider O2 full35, current55 controls, Ubuntu and admission remain pending.
+Existing default builds keep their actual producer/BUILD bytes; exact complete
+Python-source bridges permit reuse without replaying passed full periods.
+Fixed RC3 readiness stays unchanged; global functional completeness remains
+PARTIAL_DENOMINATOR_UNKNOWN and scientific equivalence NOT_QUALIFIED.
+SWTILL1 with SWBOTB9 stays excluded, with zero new selected periods.
+
+## External coefficient55 implementation and first bounded Windows results (2026-12-04)
+
+External SWSOPHY=-1 input now has an explicit experimental reference policy,
+the original six-array reader, exact affine-conductivity derivative dispatch,
+bit-exact initialized-input witnesses and original saved root-stress carry.
+The original TTUTIL parser's last-bit differences are preserved; another decimal
+parser is not substituted. No new physical store or budget tolerance is added.
+
+Actual original component evidence contains4 initializations,32 genuine compiled
+input refusals and60 exact affine-derivative observations. Two selected Windows
+O0/O2 full35 contexts pass70 primary days,6 exact complete native/user-output
+cold windows and2260 independent water-law node checks. Short3day feedback and
+all compilation, initial input-witness, codec and Python-reader failures remain
+separate. Correcting the Python codec reader did not rewrite/rebind BUILD/native
+bytes or repeat the completed primary days. Original SWHEA1/CALT2 numerical heat
+is retained; no new heat-PDE equivalence is claimed.
+
+Proof and exact recovery bytes are in
+`08309211c579f6a8fa160eea1b0ef1ceae36c964`. Six related mean/implicit/closed/thermal
+input compositions are prepared; their execution and Ubuntu qualification are
+pending. Current55 source guards, public controls and canonical admission are
+pending. This is not a new qualified named release. Fixed RC3 readiness stays
+unchanged, whole functional completeness PARTIAL_DENOMINATOR_UNKNOWN and whole
+scientific equivalence NOT_QUALIFIED. SWTILL1 with SWBOTB9 remains excluded, with
+zero selected new periods. Earlier notes below are historical snapshots.
+
+## Canonical weather/boundary tillage54 and coefficient reader work55 (2026-12-04)
+
+PR1847 is admitted at `1fe792db48772b4598e13a98a4fd9d12f5446a96`.
+Actual C, both genuine PR synthetic commits and M have the same complete tree.
+Actual C/M PUBLIC and ordinary PUBLICATION pass. All15 selected PR workflows
+and all4 canonical workflows pass; both original PR event sets are preserved
+as60 original HTTP logs, with5 canonical logs. Duplicate events do not multiply
+science counts. Independent Windows/Ubuntu O0/O2 evidence covers132 full and8
+short contexts,4644 positive days,1064 exact cold windows,7344 native refusals,
+544 genuine controls and560 public endpoints. Original86 ReadSWAP/Till
+acceptances and3010 density checks remain component evidence, not full original
+crop/coupled equivalence. All original CalcGwl partial failures and observer
+corrections retain their negative or metadata roles.
+
+Final receipt and original custody are in
+`ed9647872e1efa2f67ada072e4f47c8bc880c004`. Work55 investigates original
+external coefficient inputs and native composition using explicitly labelled
+software fixtures. Historical external tables remain unavailable. The frozen54
+owner must not run against changed55 source. SWTILL1 with SWBOTB9 stays excluded;
+no new periods are selected. Fixed RC3 readiness is unchanged; global functional
+completion remains PARTIAL_DENOMINATOR_UNKNOWN and scientific equivalence
+NOT_QUALIFIED. Earlier notes below are historical snapshots.
+
 ## Work54 persisted composition and original component checks (2026-12-04)
 
 Implementation and literal retry RAW are persisted at checkpoint

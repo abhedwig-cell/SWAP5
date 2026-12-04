@@ -30,7 +30,8 @@ TIME_POLICIES = (ORIGINAL_TIME_POLICY,NO_MACRO_TIME_POLICY,PHYSICAL_GROWTH_TIME_
 ORIGINAL_SOIL_TABLE_POLICY = 'original-tspack-v1'
 PCHIP_SOIL_TABLE_POLICY = 'original-pchip-v1'
 from corrected_tspack import POLICY as CORRECTED_TSPACK_SOIL_TABLE_POLICY
-SOIL_TABLE_POLICIES = (ORIGINAL_SOIL_TABLE_POLICY,PCHIP_SOIL_TABLE_POLICY,CORRECTED_TSPACK_SOIL_TABLE_POLICY)
+from external_coefficients55 import POLICY as EXTERNAL_COEFFICIENT_POLICY
+SOIL_TABLE_POLICIES = (ORIGINAL_SOIL_TABLE_POLICY,PCHIP_SOIL_TABLE_POLICY,CORRECTED_TSPACK_SOIL_TABLE_POLICY,EXTERNAL_COEFFICIENT_POLICY)
 ALWAYS_WATER_POLISH = 'strict-water-always-polish-v1'
 INTERIOR_WATER_POLISH = 'strict-water-half-interior-polish-v1'
 from ria12_water_polish import POLICY as RIA12_WATER_POLISH
@@ -38,7 +39,9 @@ from ria12_aquifer_stock_precision_v2 import POLICY as RIA12_AQUIFER_STOCK_PRECI
 from active_tillage48_water_polish import POLICY as TILLAGE48_WATER_POLISH
 from active_tillage48_pond_polish import POLICY as TILLAGE48_POND_POLISH
 from active_tillage48_cauchy_polish import POLICY as TILLAGE48_CAUCHY_POLISH
-WATER_POLISH_POLICIES = (ALWAYS_WATER_POLISH, INTERIOR_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH)
+from coefficient55_water_polish import POLICY as COEFFICIENT55_WATER_POLISH
+from coefficient55_affine_polish import POLICY as COEFFICIENT55_AFFINE_POLISH
+WATER_POLISH_POLICIES = (ALWAYS_WATER_POLISH, INTERIOR_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH)
 NO_MACRO_FP_FLAGS = ('-ffp-contract=off', '-march=x86-64', '-mtune=generic')
 
 
@@ -201,7 +204,7 @@ def build(reference, output, trace_richards=False, checkpoint_day=None, budget_r
             raise ValueError(f"Original project input differs: {name}")
     control=(case/'swap.swp').read_text(encoding='cp1252')
     def selector(name):
-        values=re.findall(r'(?mi)^\s*'+name+r'\s*=\s*(\d+)\b',control)
+        values=re.findall(r'(?mi)^\s*'+name+r'\s*=\s*([+-]?\d+)\b',control)
         if len(values)!=1:raise ValueError('Missing/ambiguous physical selector: '+name)
         return int(values[0])
     from micro_lookup_state import enabled as micro_lookup_enabled
@@ -241,7 +244,7 @@ def build(reference, output, trace_richards=False, checkpoint_day=None, budget_r
     if lower_receipt and not budget_retry:raise ValueError('Implicit lower boundary requires independent strict trial receipt')
     if selector('SWMACRO')!=int(project.macro) or selector('SWSOLU')!=(2 if project.age else int(project.solute)):
         raise ValueError('Original physical options disagree with declared project; no implicit disabling')
-    soil_tables = selector('SWSOPHY')==1
+    soil_tables = selector('SWSOPHY') in (-1,1)
     if project.soil_table_policy != ORIGINAL_SOIL_TABLE_POLICY and not soil_tables:
         raise ValueError('Soil-table interpolation policy requires active SWSOPHY1')
     donor_build = reference / "build"
@@ -1015,6 +1018,12 @@ end module plant_interface""")
     patched=tillage_build(output,donor_build,project,patched)
     from tillage_weather_dispatch54 import apply_build as tillage_weather_build
     patched=tillage_weather_build(output,project,patched)
+    from external_coefficients55 import apply_build as coefficient_build
+    patched=coefficient_build(output,donor_build,project,patched)
+    from coefficient55_water_polish import apply_build as coefficient_polish_build
+    patched=coefficient_polish_build(output,donor_build,project,patched)
+    from coefficient55_affine_polish import apply_build as coefficient_affine_build
+    patched=coefficient_affine_build(output,donor_build,project,patched)
     if source_only:
         # Actual production emitters, stopped before the first compiler call.
         # This is evidence eligibility, never a compiled/model PASS or BUILD.
@@ -1077,6 +1086,7 @@ end module plant_interface""")
                     *([str(output/'hybrid_tillage_process_state.o')] if 'hybrid_tillage_process_state' in patched else []),
                     *([str(output/'hybrid_tillage_weather_root53.o')] if 'hybrid_tillage_weather_root53' in patched else []),
                     *([str(output/'hybrid_tillage_weather_root54.o')] if 'hybrid_tillage_weather_root54' in patched else []),
+                    *([str(output/(name+'.o')) for name in ('hybrid_external_coefficient_inputs55','hybrid_external_coefficient_root55') if name in patched]),
                     *([str(output/'hybrid_extended_drainage_state.o')] if 'hybrid_extended_drainage_state' in patched else []),
                     *([str(output/'hybrid_extended_drain_terminal.o')] if 'hybrid_extended_drain_terminal' in patched else []),
                     str(ttutil_library)], cwd=output, check=True)
@@ -1156,6 +1166,15 @@ end module plant_interface""")
         tillage_weather=tillage_weather_metadata(project,weather_version)
         if tillage_weather is not None:build_identity['tillage_weather'+str(weather_version)]=tillage_weather
     from implicit_conductivity import metadata as implicit_metadata
+    from external_coefficients55 import metadata as coefficient_metadata
+    coefficient=coefficient_metadata(project)
+    if coefficient is not None:build_identity['external_coefficient55']=coefficient
+    from coefficient55_water_polish import metadata as coefficient_polish_metadata
+    coefficient_polish=coefficient_polish_metadata(project)
+    if coefficient_polish is not None:build_identity['coefficient55_water_polish']=coefficient_polish
+    from coefficient55_affine_polish import metadata as coefficient_affine_metadata
+    coefficient_affine=coefficient_affine_metadata(project)
+    if coefficient_affine is not None:build_identity['coefficient55_affine_polish']=coefficient_affine
     implicit_policy=implicit_metadata(project)
     if implicit_policy is not None:build_identity['implicit_conductivity']=implicit_policy
     from implicit_groundwater_trial import metadata as implicit_trial_metadata
