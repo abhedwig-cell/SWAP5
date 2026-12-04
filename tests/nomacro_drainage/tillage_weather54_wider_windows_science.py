@@ -59,7 +59,7 @@ def audit(data,progress=None):
       continue
      current=dict(c)
      if days==3:
-      current['mode']='analytical'
+      current['mode']='constant' if c['temperature']['constant'] else 'analytical'
       assert isinstance(c['compiled'],dict) and c['compiled']['day']==1
       current['compiled']=[c['compiled']]
       assert c['status']=='OPTIONAL_WEATHER_DEFAULT_THREE_DAY_NATIVE_PUBLIC_FOCUSED_PASS_NOT_FULL_PERIOD_QUALIFICATION'
