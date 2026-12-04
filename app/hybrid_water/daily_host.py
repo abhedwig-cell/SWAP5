@@ -1013,7 +1013,7 @@ end module plant_interface""")
     patched=ria_weather_build(output,project,patched)
     from active_tillage43 import apply_build as tillage_build
     patched=tillage_build(output,donor_build,project,patched)
-    from tillage_weather53 import apply_build as tillage_weather_build
+    from tillage_weather_dispatch54 import apply_build as tillage_weather_build
     patched=tillage_weather_build(output,project,patched)
     if source_only:
         # Actual production emitters, stopped before the first compiler call.
@@ -1076,6 +1076,7 @@ end module plant_interface""")
                     *([str(output/'hybrid_ria12_weather_root.o')] if 'hybrid_ria12_weather_root' in patched else []),
                     *([str(output/'hybrid_tillage_process_state.o')] if 'hybrid_tillage_process_state' in patched else []),
                     *([str(output/'hybrid_tillage_weather_root53.o')] if 'hybrid_tillage_weather_root53' in patched else []),
+                    *([str(output/'hybrid_tillage_weather_root54.o')] if 'hybrid_tillage_weather_root54' in patched else []),
                     *([str(output/'hybrid_extended_drainage_state.o')] if 'hybrid_extended_drainage_state' in patched else []),
                     *([str(output/'hybrid_extended_drain_terminal.o')] if 'hybrid_extended_drain_terminal' in patched else []),
                     str(ttutil_library)], cwd=output, check=True)
@@ -1150,9 +1151,10 @@ end module plant_interface""")
     from active_tillage43 import metadata as tillage_metadata
     tillage=tillage_metadata(project)
     if tillage is not None:build_identity['active_tillage43']=tillage
-    from tillage_weather53 import metadata as tillage_weather_metadata
-    tillage_weather=tillage_weather_metadata(project)
-    if tillage_weather is not None:build_identity['tillage_weather53']=tillage_weather
+    from tillage_weather_dispatch54 import metadata as tillage_weather_metadata
+    for weather_version in (53,54):
+        tillage_weather=tillage_weather_metadata(project,weather_version)
+        if tillage_weather is not None:build_identity['tillage_weather'+str(weather_version)]=tillage_weather
     from implicit_conductivity import metadata as implicit_metadata
     implicit_policy=implicit_metadata(project)
     if implicit_policy is not None:build_identity['implicit_conductivity']=implicit_policy
