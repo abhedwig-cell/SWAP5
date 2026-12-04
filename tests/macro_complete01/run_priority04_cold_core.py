@@ -15,6 +15,12 @@ def run(opt):
     result=dict(optimization=opt,worker=str(worker),folder=str(dest),compiler_sha256=sha(COMPILER),compiled=[],runs={})
     def persist():(dest/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     objects=[]
+    for src in ['src/adapter/mod_macropore_standard_codec.f90','src/adapter/mod_fmr_macropore_restart_container.f90','src/adapter/mod_fmr_macropore_standard_restart_file.f90']:
+        p=REPO/src;snapshot=worker/p.name;snapshot.write_bytes(p.read_bytes());target=worker/(p.stem+'.o')
+        c=command([COMPILER,*flags,'-c',snapshot,'-o',target],worker)
+        row=dict(source=src,source_sha256=sha(snapshot),compile=c,object=str(target));result['compiled'].append(row);persist();assert c['returncode']==0,c
+        row['object_sha256']=sha(target);objects.append(target)
+    prefix_objects=objects.copy()
     for e in entries:
         src=e['source']
         if src in changed:
@@ -79,7 +85,7 @@ def run(opt):
     persist();assert c['returncode']==0,c;assert legacy.read_bytes()==(dest/'legacy-roundtrip.bin').read_bytes()
     # Same caller/unchanged objects, replacing only the two guarded shared
     # implementations with their verified original objects for macro-off.
-    old_objects=[e['object'] if e['source'] in replacements else objpath for e,objpath in zip(entries,objects)]
+    old_objects=prefix_objects+[e['object'] if e['source'] in replacements else objpath for e,objpath in zip(entries,objects[len(prefix_objects):])]
     old_exe=worker/'matrix-baseline.exe';rsp=worker/'matrix-baseline-link.rsp'
     rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in [*flags,*old_objects,obj,'-o',old_exe]))
     c=command([COMPILER,'@'+str(rsp)],worker);result['macro_off_baseline_link']=c;persist();assert c['returncode']==0,c

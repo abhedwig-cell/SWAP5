@@ -1,0 +1,46 @@
+{
+  "canonical": "33000391f7a654756ba63d07b06fd9730536bb08",
+  "sources": {
+    "src/adapter/mod_reference_richards_legacy_binding.f90": {
+      "original_blob": "bebb605f0144b9a1b1cd3fc7701a148073dd6c4a",
+      "canonical_sha256": "0e5bfb442b265b6536e088a26e93961eca282498c307cafb1372a45c411d0cbd",
+      "postimage_sha256": "d64370623817ae428282c338c6480e531006fe361d91e386448f9f771583fbfb",
+      "normalized_postimage_sha256": "dea8990c15e0097f49e762d1a3e8c2669a3148cfd6ac14f1f14d5c21e6f8572c"
+    },
+    "src/legacy/b1_10_port/headcalc.f90": {
+      "original_blob": "6c11621c0686bb25d5b8b3e3a420ad1ceb7ffdd0",
+      "canonical_sha256": "862e1ab60ebcc319853a7247c61513a900a90bc418c125a03ce789ff414ed3e9",
+      "postimage_sha256": "2335170cb4a13f6fd818e2ea609915f1afe71febf2da9f18416c0f54d43ab021",
+      "normalized_postimage_sha256": "d2d2f4d8b89929f6c930138ead68106feb71fdd7db5293f13c3145bf5da0e9a3"
+    },
+    "src/runtime/mod_fmr_serialized_reference_backend.f90": {
+      "original_blob": "44917a77dcf58d108efba9e8b266ab7d1a43d761",
+      "canonical_sha256": "8c7499de470536467285bbfb7a7e266b053b531fd9494677c12f47f7f1af1d51",
+      "postimage_sha256": "516055a43119527fa0a5e9dec9eadf80682b750e97089232f023238488b767b0",
+      "normalized_postimage_sha256": "c97aa3b317b1c4d58f7806048be0a306994f21bde83c84d3b8a4348c04978417"
+    },
+    "src/solver/mod_soil_water_solver_contract.f90": {
+      "original_blob": "f41e789d6bd27bfbf7046c1226371356e3c7ed25",
+      "canonical_sha256": "91471a4dd3085adfa9eefc9e0dfce6fcee43a342557efc1dec33d8b1d4e21d9c",
+      "postimage_sha256": "f496bcfb697c88e51d58de7651a78eb9795ff21d03a74e96147f6801cb969c2b",
+      "normalized_postimage_sha256": "7bc8e80dfe2e8ac774ebbd0c4d878e4bf5d6a64b73efece2fd8a8a32367465f8"
+    },
+    "src/adapter/mod_macropore_standard_codec.f90": {
+      "canonical_absent": true,
+      "postimage_sha256": "9995627e616b02d29a0b1f1f6779001d7525244363d375bc01dc522a81aca799",
+      "normalized_postimage_sha256": "de05c84b5ba52a6059e9fa253783f9bfb457cc3b34263b13cb33bc2cc68822ed"
+    },
+    "src/adapter/mod_fmr_macropore_restart_container.f90": {
+      "canonical_absent": true,
+      "postimage_sha256": "54b1abd5db7962a9e91f1656fddf4ec386feba6eb7e2501f3aa8ed8c9f1802ae",
+      "normalized_postimage_sha256": "41840c79ccd29d6ad5fe232a71003f0027a4952bdf9da3fbeb2e461dad6fb6f6"
+    },
+    "src/adapter/mod_fmr_macropore_standard_restart_file.f90": {
+      "canonical_absent": true,
+      "postimage_sha256": "28bf4e901a29218e2c792f54e1516700ff9568b41a156bccb7d36f8d0358d95e",
+      "normalized_postimage_sha256": "882759e825c83277186dea3e4e4dec3d7ec1e246a350efcf24769291acfdb4e5"
+    }
+  },
+  "patch_sha256": "ce5488ed7afc50ee60e8ba0d948029c3cc61c2c89bf758f06555ffcfaae008eb",
+  "source_transport": "Compiled postimage7files use CRLF, canonical originals use original Git bytes. Portable patch normalizes text to LF; both raw and normalized identities are explicit. Source snapshots remain immutable while builds run."
+}

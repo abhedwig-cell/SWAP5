@@ -1,0 +1,625 @@
+--- a/src/adapter/mod_reference_richards_legacy_binding.f90
++++ b/src/adapter/mod_reference_richards_legacy_binding.f90
+@@ -332,6 +332,14 @@
+           end if
+        end if
+ 
++       ! Optional macro coupling needs the actual local equations, including
++       ! free drainage. A total residual may hide opposite local defects.
++       ! Keep nonmacro result payloads unchanged; no worker internals escape.
++       if(request%physical%macropore_active.and..not.ws%state_binding%fldecdt.and. &
++            .not.ws%legacy_worker%control%request_dt_reduction)then
++          result%integrated_compartment_residual_cm=request%step_duration*ws%richards%residual(1:n)
++       endif
++
+        ! B1.10 SWBOTB=5 and active SWBOTB=8 prescribe head at the lower boundary face, so qbot is
+        ! an output rather than an input boundary condition. HeadCalc already
+        ! leaves the exact unrounded compartment residual vector in worker scratch.
+--- a/src/legacy/b1_10_port/headcalc.f90
++++ b/src/legacy/b1_10_port/headcalc.f90
+@@ -767,75 +767,7 @@
+ 
+ !     check on convergence of solution
+ 
+-!     initialize flags
+-!     main flag for testing the convergence
+-      flnonconv = .FALSE.
+-
+-!     flags introduced for debugging/macropore iteration policy
+-      if (macropore_iteration_policy_active()) then
+-         fsi_ws%nonconverged_balance(1:numnod) = .FALSE.
+-         fsi_ws%nonconverged_head(1:numnod) = .FALSE.
+-      end if
+-      flnonconv3 = .FALSE.
+-
+-!     apply performance criteria per compartment
+-      do i = 1, NN
+-
+-!        test for water balance deviation of soil compartments
+-         if (dabs(fsi_ws%residual(i)) >  CritDevBalCp) then
+-            if (macropore_iteration_policy_active()) fsi_ws%nonconverged_balance(i) = .TRUE.
+-            flnonconv     = .TRUE.
+-         end if
+-
+-!        test for change of pressure head
+-         if (dabs(fsi_ws%old_head(i)) < 1.0d0) then
+-            if (abs(state%h(i)-fsi_ws%old_head(i) ) > CritDevh2Cp) then
+-               if (macropore_iteration_policy_active()) fsi_ws%nonconverged_head(i) = .TRUE.
+-               flnonconv     = .TRUE.
+-            end if
+-         else
+-            if (abs(state%h(i)-fsi_ws%old_head(i) )/abs(fsi_ws%old_head(i)) > CritDevh1Cp) then
+-               if (macropore_iteration_policy_active()) fsi_ws%nonconverged_head(i) = .TRUE.
+-               flnonconv     = .TRUE.
+-            end if
+-         end if
+-    
+-      end do
+-
+-!     test for waterbalance of ponding layer
+-      if (provider_dynamic_top_active) then
+-         if (state%ftoph) state%qtop = -state%kmean(1)*((state%hsurf - state%h(1))/grid_disnod(1) + 1.0d0)
+-         if (.NOT.flnonconv .AND. pond_balance_option_allows()) then
+-            deviat = state%pond - state%pondm1 - provider_dynamic_top_result%net_potential_surface_flux*dt + &
+-                     state%runots - state%qtop * dt
+-            if (abs(deviat) > CritDevPondDt) then
+-               flnonconv3 = .TRUE.
+-               flnonconv  = .TRUE.
+-            end if
+-         end if
+-      else if (state%ftoph) then
+-         state%qtop = -state%kmean(1)*((state%hsurf - state%h(1))/grid_disnod(1) + 1.0d0)
+-         if (.NOT.flnonconv .AND. pond_balance_option_allows()) then
+-            deviat = state%pond - state%pondm1 + epd*dt + reva*dt - (nraidt+nird+Melt)*dt - runon*dt + state%runots - state%qtop * dt
+-            if (abs(deviat) > CritDevPondDt) then
+-               flnonconv3 = .TRUE.
+-               flnonconv  = .TRUE.
+-            end if
+-         end if
+-      end if
+-
+-!     in case of macropores
+-      if (swmacro == 1) then
+-         if (IcTopMp == 1) then
+-            deviat = state%pond - state%pondm1 + epd*dt + reva*dt - (nraidt+nird+Melt)*dt - runon*dt + state%runots - state%qtop * dt + macropore_surface_fraction() * (nraidt+nird+Melt)*dt + QMpLatSs
+-            if (abs(deviat) > CritDevPondDt) then
+-               flnonconv3 = .TRUE.
+-               flnonconv  = .TRUE.
+-            end if
+-         end if
+-         if (fldecMPmbf) flnonconv = .TRUE.
+-      end if
+-      
++      call check_candidate_convergence()
+ 
+ !     implemented to improve iteration performance in case of macropores
+       if (dt < 0.01d0 .AND. macropore_iteration_policy_active() .AND. .NOT.flnonconv3) then
+@@ -857,6 +789,28 @@
+             end if
+          else
+             fsi_ws%unsaturated_flags(1:3) = .FALSE.
++         end if
++      end if
++
++      ! The frozen-source solve is only a provisional candidate. Reevaluate
++      ! the complete coupling at exactly these heads before any success return.
++      ! The original conductivity policy, criteria and iteration budget remain
++      ! unchanged. A failed fresh check resumes Newton with current rates.
++      if (swmacro == 1 .or. provider_macropore_active) then
++         if (.not.ieee_is_finite(sum1)) flnonconv = .true.
++         if (.not.flnonconv .and. dabs(sum1) <= CritDevBalTot) then
++            fsi_ws%unsaturated_flags(1:3) = .false.
++            call vector_F(1)
++            if (typed_bottom_invalid) then
++               state%fldecdt=.true.
++               ctx%control%request_dt_reduction=.true.
++               return
++            end if
++            sump = 0.5d0*dot_product(fsi_ws%residual(1:NN),fsi_ws%residual(1:NN))
++            sum1 = sum(fsi_ws%residual(1:NN))
++            Fmax = maxval(abs(fsi_ws%residual(1:NN)))
++            call check_candidate_convergence()
++            if (any(.not.ieee_is_finite(fsi_ws%residual(1:NN))) .or. typed_bottom_invalid) flnonconv = .true.
+          end if
+       end if
+ 
+@@ -1031,6 +985,79 @@
+    end if
+ 
+ contains
++
++subroutine check_candidate_convergence()
++!     initialize flags
++!     main flag for testing the convergence
++      flnonconv = .FALSE.
++
++!     flags introduced for debugging/macropore iteration policy
++      if (macropore_iteration_policy_active()) then
++         fsi_ws%nonconverged_balance(1:numnod) = .FALSE.
++         fsi_ws%nonconverged_head(1:numnod) = .FALSE.
++      end if
++      flnonconv3 = .FALSE.
++
++!     apply performance criteria per compartment
++      do i = 1, NN
++
++!        test for water balance deviation of soil compartments
++         if (dabs(fsi_ws%residual(i)) >  CritDevBalCp) then
++            if (macropore_iteration_policy_active()) fsi_ws%nonconverged_balance(i) = .TRUE.
++            flnonconv     = .TRUE.
++         end if
++
++!        test for change of pressure head
++         if (dabs(fsi_ws%old_head(i)) < 1.0d0) then
++            if (abs(state%h(i)-fsi_ws%old_head(i) ) > CritDevh2Cp) then
++               if (macropore_iteration_policy_active()) fsi_ws%nonconverged_head(i) = .TRUE.
++               flnonconv     = .TRUE.
++            end if
++         else
++            if (abs(state%h(i)-fsi_ws%old_head(i) )/abs(fsi_ws%old_head(i)) > CritDevh1Cp) then
++               if (macropore_iteration_policy_active()) fsi_ws%nonconverged_head(i) = .TRUE.
++               flnonconv     = .TRUE.
++            end if
++         end if
++    
++      end do
++
++!     test for waterbalance of ponding layer
++      if (provider_dynamic_top_active) then
++         if (state%ftoph) state%qtop = -state%kmean(1)*((state%hsurf - state%h(1))/grid_disnod(1) + 1.0d0)
++         if (.NOT.flnonconv .AND. pond_balance_option_allows()) then
++            deviat = state%pond - state%pondm1 - provider_dynamic_top_result%net_potential_surface_flux*dt + &
++                     state%runots - state%qtop * dt
++            if (abs(deviat) > CritDevPondDt) then
++               flnonconv3 = .TRUE.
++               flnonconv  = .TRUE.
++            end if
++         end if
++      else if (state%ftoph) then
++         state%qtop = -state%kmean(1)*((state%hsurf - state%h(1))/grid_disnod(1) + 1.0d0)
++         if (.NOT.flnonconv .AND. pond_balance_option_allows()) then
++            deviat = state%pond - state%pondm1 + epd*dt + reva*dt - (nraidt+nird+Melt)*dt - runon*dt + state%runots - state%qtop * dt
++            if (abs(deviat) > CritDevPondDt) then
++               flnonconv3 = .TRUE.
++               flnonconv  = .TRUE.
++            end if
++         end if
++      end if
++
++!     in case of macropores
++      if (swmacro == 1) then
++         if (IcTopMp == 1) then
++            deviat = state%pond - state%pondm1 + epd*dt + reva*dt - (nraidt+nird+Melt)*dt - runon*dt + state%runots - state%qtop * dt + macropore_surface_fraction() * (nraidt+nird+Melt)*dt + QMpLatSs
++            if (abs(deviat) > CritDevPondDt) then
++               flnonconv3 = .TRUE.
++               flnonconv  = .TRUE.
++            end if
++         end if
++         if (fldecMPmbf) flnonconv = .TRUE.
++      end if
++      
++
++end subroutine check_candidate_convergence
+ 
+ logical function picard_corner_restart_admitted() result(ok)
+    ok = .false.
+--- a/src/runtime/mod_fmr_serialized_reference_backend.f90
++++ b/src/runtime/mod_fmr_serialized_reference_backend.f90
+@@ -6262,6 +6262,17 @@
+     self%last_observation%bottom_flux = solve_result%bottom_flux
+     self%last_observation%solver_diagnostics = solve_result%diagnostics
+     self%last_observation%solver_equation_residual_available = .false.
++    if(self%macropore_active.and.macropore_result%inner_richards_exchange_used.and. &
++         solve_result%status==SW_SOLVE_CONVERGED)then
++      if(allocated(solve_result%integrated_compartment_residual_cm))then
++        if(size(solve_result%integrated_compartment_residual_cm)==solve_result%candidate_state%active_nodes.and. &
++             all(ieee_is_finite(solve_result%integrated_compartment_residual_cm)).and.t1>t0)then
++          self%last_observation%solver_equation_residual= &
++               maxval(abs(solve_result%integrated_compartment_residual_cm))/(t1-t0)
++          self%last_observation%solver_equation_residual_available=.true.
++        endif
++      endif
++    endif
+     call populate_snow_observation(self)
+     outcome%nonlinear_iterations = solve_result%diagnostics%nonlinear_iterations
+     outcome%internal_retries = solve_result%diagnostics%internal_retries
+--- a/src/solver/mod_soil_water_solver_contract.f90
++++ b/src/solver/mod_soil_water_solver_contract.f90
+@@ -221,6 +221,9 @@
+      ! residual in cm. This is not the canonical transaction mass ledger.
+      logical :: integrated_mass_balance_residual_available = .false.
+      real(real64) :: integrated_mass_balance_residual_cm = 0.0_real64
++     ! Optional actual native compartment residuals at the returned state.
++     ! Absence must not be interpreted as a zero compartment residual.
++     real(real64), allocatable :: integrated_compartment_residual_cm(:)
+      ! Optional solver-native equation-balance rate residual in cm/day. The
+      ! Reference HeadCalc route exposes this directly; other solvers may leave
+      ! it unavailable when no equivalent native rate diagnostic exists.
+--- a/src/adapter/mod_macropore_standard_codec.f90
++++ b/src/adapter/mod_macropore_standard_codec.f90
+@@ -0,0 +1,88 @@
++! Exact same-platform standard macro continuation. No research-history dependency.
++module mod_macropore_standard_codec
++  use,intrinsic::iso_fortran_env,only:int64,real64
++  use mod_macropore_continuation_state,only:macropore_continuation_state_t
++  implicit none
++  private
++  integer(int64),parameter::STANDARD_MAGIC=int(z'53354D5357303031',int64)
++  integer(int64),parameter::MAX_WORDS=4194304,MAX_RECORDS=20000
++  public::encode_macropore_standard_words,decode_macropore_standard_words
++contains
++  logical function standard_values_valid(s) result(ok)
++    type(macropore_continuation_state_t),intent(in)::s
++    ! Shape/finiteness have already been checked before arithmetic here.
++    ok=all(s%icp_bottom_domain>=0).and.all(s%icp_bottom_domain<=s%num_nodes).and. &
++      all(s%sorptivity>=0).and.all(s%theta_sorption_ref>=0).and.all(s%theta_sorption_ref<=1).and. &
++      all(s%absorption_time>=0).and.all(s%volume_domain_cp>=0).and.all(s%water_domain_cp>=0).and. &
++      all(s%dynamic_volume_cp>=0)
++  end function
++
++  ! Standard continuation has no material-history owner. Use a distinct payload
++  ! identity, preserving every native stock and sorption-memory bit.
++  subroutine encode_macropore_standard_words(state,words,ok)
++    type(macropore_continuation_state_t),intent(in)::state
++    integer(int64),allocatable,intent(out)::words(:)
++    logical,intent(out)::ok
++    integer::n,nd,p
++    integer(int64)::count
++    ok=.false.
++    if(.not.state%ready())return
++    if(state%payload_bytes()/=int(storage_size(0)/8,int64)*state%num_domains+ &
++      8_int64*(5_int64*state%num_domains*state%num_nodes+state%num_nodes))return
++    n=state%num_nodes;nd=state%num_domains
++    if(max(n,nd)>MAX_RECORDS.or.int(n,int64)*nd>MAX_RECORDS)return
++    count=7_int64+nd+5_int64*nd*n+n
++    allocate(words(count));words(:7)=[STANDARD_MAGIC,0_int64,int(nd,int64),int(n,int64),0_int64,0_int64,0_int64]
++    words(8:7+nd)=int(state%icp_bottom_domain,int64);p=8+nd
++    call reals(reshape(state%sorptivity,[nd*n]));call reals(reshape(state%theta_sorption_ref,[nd*n]))
++    call reals(reshape(state%absorption_time,[nd*n]));call reals(reshape(state%volume_domain_cp,[nd*n]))
++    call reals(reshape(state%water_domain_cp,[nd*n]));call reals(state%dynamic_volume_cp)
++    ok=p==count+1
++    if(any(iand(words(8+nd:),int(z'7FF0000000000000',int64))==int(z'7FF0000000000000',int64)))ok=.false.
++    if(ok)ok=standard_values_valid(state)
++    if(.not.ok)deallocate(words)
++  contains
++    subroutine reals(v)
++      real(real64),intent(in)::v(:)
++      words(p:p+size(v)-1)=transfer(v,[0_int64],size(v));p=p+size(v)
++    end subroutine
++  end subroutine
++
++  subroutine decode_macropore_standard_words(words,state,ok)
++    integer(int64),intent(in)::words(:)
++    type(macropore_continuation_state_t),intent(inout)::state
++    logical,intent(out)::ok
++    type(macropore_continuation_state_t)::local
++    integer(int64)::nd64,n64,count
++    integer::nd,n,p,k
++    ok=.false.
++    if(size(words)<7.or.size(words,kind=int64)>MAX_WORDS)return
++    if(words(1)/=STANDARD_MAGIC.or.words(2)/=0.or.any(words(5:7)/=0))return
++    nd64=words(3);n64=words(4)
++    if(min(nd64,n64)<1.or.max(nd64,n64)>MAX_RECORDS)return
++    if(nd64*n64>MAX_RECORDS)return
++    count=7+nd64+5*nd64*n64+n64
++    if(size(words,kind=int64)/=count)return
++    nd=int(nd64);n=int(n64)
++    if(any(words(8:7+nd)<0).or.any(words(8:7+nd)>n))return
++    ! Validate all real bits before transfer, including signalling NaNs.
++    do k=8+nd,size(words)
++      if(iand(words(k),int(z'7FF0000000000000',int64))==int(z'7FF0000000000000',int64))return
++    enddo
++    call local%initialize(nd,n,ok);ok=.false.
++    if(.not.allocated(local%icp_bottom_domain))return
++    local%icp_bottom_domain=int(words(8:7+nd));p=8+nd
++    local%sorptivity=matrix();local%theta_sorption_ref=matrix();local%absorption_time=matrix()
++    local%volume_domain_cp=matrix();local%water_domain_cp=matrix()
++    local%dynamic_volume_cp=transfer(words(p:p+n-1),[0d0],n);p=p+n
++    if(p/=count+1.or..not.local%ready())return
++    if(.not.standard_values_valid(local))return
++    state=local;ok=.true.
++  contains
++    function matrix() result(v)
++      real(real64)::v(nd,n)
++      v=reshape(transfer(words(p:p+nd*n-1),[0d0],nd*n),[nd,n]);p=p+nd*n
++    end function
++  end subroutine
++
++end module
+--- a/src/adapter/mod_fmr_macropore_restart_container.f90
++++ b/src/adapter/mod_fmr_macropore_restart_container.f90
+@@ -0,0 +1,237 @@
++! Shared bounded native FMR envelope. Codec/route selection is explicit;
++! this unit owns IO/integrity and FMR retains provenance/publication authority.
++module mod_fmr_macropore_restart_container
++  use,intrinsic::iso_fortran_env,only:int8,int32,int64,real64,iostat_end
++  use,intrinsic::ieee_arithmetic,only:ieee_is_finite
++  use mod_kernel_transactions,only:kernel_committed_state_t
++  use mod_fmr_runtime_core,only:fmr_logical_column_t,fmr_template_t,FMR_OPTIONAL_STATE_LAYOUT_MACROPORE, &
++    FMR_NUMERICAL_CONTINUATION_NONE,FMR_SOLUTE_STATE_LAYOUT_NONE,FMR_BACKEND_SERIALIZED_REFERENCE
++  use mod_fmr_serialized_reference_backend,only:fmr_b110_physical_state_t
++  use mod_fmr_macropore_configuration,only:fmr_macropore_physical_config_t
++  use mod_fmr_committed_restart,only:fmr_committed_restart_bundle_t,fmr_export_committed_restart, &
++    fmr_restore_committed_restart,FMR_RESTART_OK
++  use mod_macropore_continuation_state,only:macropore_continuation_state_t
++  implicit none
++  private
++  integer,parameter,public::MACRO_FILE_OK=0,MACRO_FILE_INVALID=1,MACRO_FILE_IO=2,MACRO_FILE_CHECKSUM=3
++  integer(int64),parameter::MAGIC=int(z'53354D4D30303031',int64),MAX_BYTES=34603008
++  public::write_fmr_macropore_container,read_fmr_macropore_container
++  abstract interface
++    subroutine encode_macro_iface(state,words,ok)
++      import::macropore_continuation_state_t,int64
++      type(macropore_continuation_state_t),intent(in)::state
++      integer(int64),allocatable,intent(out)::words(:)
++      logical,intent(out)::ok
++    end subroutine
++    subroutine decode_macro_iface(words,state,ok)
++      import::macropore_continuation_state_t,int64
++      integer(int64),intent(in)::words(:)
++      type(macropore_continuation_state_t),intent(inout)::state
++      logical,intent(out)::ok
++    end subroutine
++    logical function validate_macro_iface(q,c,time) result(ok)
++      import::fmr_b110_physical_state_t,fmr_macropore_physical_config_t,real64
++      type(fmr_b110_physical_state_t),intent(in)::q
++      type(fmr_macropore_physical_config_t),intent(in)::c
++      real(real64),intent(in)::time
++    end function
++  end interface
++contains
++  function template_words(t) result(w)
++    type(fmr_template_t),intent(in)::t
++    integer(int64)::w(9)
++    w=[t%template_id,t%physics_topology_id,t%vertical_layout_id,t%state_layout_id,t%solver_interface_id, &
++      t%optional_state_layout_id,t%solute_state_layout_id,t%numerical_continuation_layout_id,int(t%compatible_backend_id,int64)]
++  end function
++
++  logical function template_supported(t) result(ok)
++    type(fmr_template_t),intent(in)::t
++    ok=t%optional_state_layout_id==FMR_OPTIONAL_STATE_LAYOUT_MACROPORE.and. &
++      t%numerical_continuation_layout_id==FMR_NUMERICAL_CONTINUATION_NONE.and. &
++      t%solute_state_layout_id==FMR_SOLUTE_STATE_LAYOUT_NONE.and. &
++      t%compatible_backend_id==FMR_BACKEND_SERIALIZED_REFERENCE
++  end function
++
++  logical function physical_supported(q,c,time) result(ok)
++    type(fmr_b110_physical_state_t),intent(in)::q
++    type(fmr_macropore_physical_config_t),intent(in)::c
++    real(real64),intent(in)::time
++    integer::n
++    ok=.false.;n=q%active_nodes
++    if(n<1.or.n>20000.or..not.ieee_is_finite(time))return
++    if(.not.allocated(q%pressure_head).or..not.allocated(q%water_content))return
++    if(size(q%pressure_head)/=n.or.size(q%water_content)/=n)return
++    if(any(.not.ieee_is_finite(q%pressure_head)).or.any(.not.ieee_is_finite(q%water_content)))return
++    if(any(q%water_content<0).or.any(q%water_content>1))return
++    if(.not.ieee_is_finite(q%ponding_depth).or..not.ieee_is_finite(q%groundwater_level))return
++    if(q%ponding_depth<0)return
++    ! Every other physical store must be added explicitly to a future format.
++    ! Never export a partial state under the appearance of a full restart.
++    if(allocated(q%snow).or.allocated(q%soil_temperature).or.allocated(q%salt).or.allocated(q%rutter).or. &
++      allocated(q%hysteresis).or.allocated(q%reactive_solute).or.allocated(q%micro_drought_factor_carry))return
++    if(.not.allocated(q%macropore))return
++    if(.not.c%valid_for_nodes(n).or..not.q%macropore%ready())return
++    if(q%macropore%num_nodes/=n.or.q%macropore%num_domains/=c%geometry%num_domains)return
++    ok=.true.
++  end function
++
++  subroutine write_fmr_macropore_container(path,column,template,parameter_id,config,owner,status,version,encode,validate)
++    character(*),intent(in)::path
++    type(fmr_logical_column_t),intent(in)::column
++    type(fmr_template_t),intent(in)::template
++    integer(int64),intent(in)::parameter_id
++    type(fmr_macropore_physical_config_t),intent(in)::config
++    type(kernel_committed_state_t),intent(in)::owner
++    integer,intent(out)::status
++    integer(int64),intent(in)::version
++    procedure(encode_macro_iface)::encode
++    procedure(validate_macro_iface)::validate
++    type(fmr_committed_restart_bundle_t)::b
++    integer(int64),allocatable::words(:),material(:)
++    integer(int8),allocatable::bytes(:)
++    integer(int64)::count
++    integer(int32)::checksum
++    integer::n,u,io,close_io
++    logical::ok
++    status=MACRO_FILE_INVALID
++    if(column%state_handle/=1.or..not.template_supported(template))return
++    call fmr_export_committed_restart([column],[template],[owner],parameter_id,b,ok,io)
++    if(.not.ok.or.io/=FMR_RESTART_OK)return
++    associate(r=>b%records(1))
++      if(.not.r%time_bound)return
++      select type(q=>r%physical_state)
++      type is(fmr_b110_physical_state_t)
++        if(.not.physical_supported(q,config,r%committed_time))return
++        if(.not.validate(q,config,r%committed_time))return
++        call encode(q%macropore,material,ok)
++        if(.not.ok)return
++        n=q%active_nodes;count=26_int64+2_int64*n+size(material,kind=int64)
++        if(8*count+4>MAX_BYTES)return
++        allocate(words(count),stat=io)
++        if(io/=0)return
++        words(:15)=[MAGIC,version,int(b%schema_version,int64),parameter_id,int(r%schema_version,int64), &
++          int(r%kernel_schema_version,int64),r%column_id,r%parameter_ref,r%forcing_handle,r%lineage_id,r%revision, &
++          transfer(r%committed_time,0_int64),1_int64,int(n,int64),size(material,kind=int64)]
++        words(16:24)=template_words(template)
++        words(25:26)=transfer([q%ponding_depth,q%groundwater_level],[0_int64],2)
++        words(27:26+n)=transfer(q%pressure_head,[0_int64],n)
++        words(27+n:26+2*n)=transfer(q%water_content,[0_int64],n)
++        words(27+2*n:)=material
++      class default
++        return
++      end select
++    end associate
++    bytes=transfer(words,[0_int8],8*size(words));checksum=crc32(bytes)
++    ! Immutable checkpoint creation: semantic refusal never touches a path,
++    ! and an existing checkpoint is never replaced by this adapter.
++    status=MACRO_FILE_IO
++    open(newunit=u,file=path,access='stream',form='unformatted',status='new',action='write',iostat=io)
++    if(io/=0)return
++    write(u,iostat=io)bytes,checksum
++    close(u,iostat=close_io)
++    if(io==0.and.close_io==0)status=MACRO_FILE_OK
++  end subroutine
++
++  subroutine read_fmr_macropore_container(path,column,template,parameter_id,config,owner,status,version,decode,validate)
++    character(*),intent(in)::path
++    type(fmr_logical_column_t),intent(in)::column
++    type(fmr_template_t),intent(in)::template
++    integer(int64),intent(in)::parameter_id
++    type(fmr_macropore_physical_config_t),intent(in)::config
++    type(kernel_committed_state_t),intent(inout)::owner
++    integer,intent(out)::status
++    integer(int64),intent(in)::version
++    procedure(decode_macro_iface)::decode
++    procedure(validate_macro_iface)::validate
++    type(fmr_committed_restart_bundle_t)::b
++    type(kernel_committed_state_t)::trial(1)
++    type(fmr_b110_physical_state_t)::q
++    integer(int8),allocatable::bytes(:)
++    integer(int64),allocatable::words(:)
++    integer(int64)::length,count,nm
++    integer(int32)::expected
++    integer(int8)::extra
++    integer::n,u,io,close_io,end_io
++    logical::ok
++    status=MACRO_FILE_INVALID
++    if(owner%ready().or.column%state_handle/=1.or..not.template_supported(template))return
++    status=MACRO_FILE_IO
++    inquire(file=path,size=length,iostat=io)
++    if(io/=0)return
++    status=MACRO_FILE_INVALID
++    if(length<212.or.length>MAX_BYTES)return
++    if(mod(length-4,8_int64)/=0)return
++    allocate(bytes(length),stat=io)
++    if(io/=0)return
++    status=MACRO_FILE_IO
++    open(newunit=u,file=path,access='stream',form='unformatted',status='old',action='read',iostat=io)
++    if(io/=0)return
++    read(u,iostat=io)bytes
++    end_io=0
++    if(io==0)read(u,iostat=end_io)extra
++    close(u,iostat=close_io)
++    if(io/=0.or.close_io/=0)return
++    status=MACRO_FILE_INVALID
++    if(end_io/=iostat_end)return
++    ! Decode exactly the bytes whose CRC was checked, without reopening the
++    ! path or rereading mutable on-disk fields after integrity validation.
++    expected=transfer(bytes(length-3:length),0_int32)
++    status=MACRO_FILE_CHECKSUM
++    if(crc32(bytes(:length-4))/=expected)return
++    status=MACRO_FILE_INVALID
++    count=(length-4)/8;words=transfer(bytes(:length-4),[0_int64],int(count))
++    if(words(1)/=MAGIC.or.words(2)/=version.or.words(4)/=parameter_id)return
++    if(any(words(16:24)/=template_words(template)).or.words(13)/=1)return
++    if(words(14)<1.or.words(14)>20000.or.words(15)<1.or.words(15)>4194304)return
++    n=int(words(14));nm=words(15)
++    if(count/=26+2_int64*n+nm)return
++    if(any(words([3,5,6])<0).or.any(words([3,5,6])>int(huge(0),int64)))return
++    if(.not.finite_word(words(12)))return
++    do io=25,26+2*n
++      if(.not.finite_word(words(io)))return
++    enddo
++    q%active_nodes=n;q%ponding_depth=transfer(words(25),0d0);q%groundwater_level=transfer(words(26),0d0)
++    q%pressure_head=transfer(words(27:26+n),[0d0],n)
++    q%water_content=transfer(words(27+n:26+2*n),[0d0],n)
++    allocate(q%macropore)
++    call decode(words(27+2*n:),q%macropore,ok)
++    if(.not.ok)return
++    if(.not.physical_supported(q,config,transfer(words(12),0d0)))return
++    if(.not.validate(q,config,transfer(words(12),0d0)))return
++    b%schema_version=int(words(3));b%parameter_set_identity=words(4);allocate(b%records(1))
++    associate(r=>b%records(1))
++      r%schema_version=int(words(5));r%kernel_schema_version=int(words(6));r%column_id=words(7)
++      r%parameter_ref=words(8);r%forcing_handle=words(9);r%lineage_id=words(10);r%revision=words(11)
++      r%committed_time=transfer(words(12),0d0);r%time_bound=.true.;r%template_identity=template
++      allocate(r%physical_state,source=q)
++    end associate
++    call fmr_restore_committed_restart(b,parameter_id,[column],[template],trial,ok,io)
++    if(.not.ok.or.io/=FMR_RESTART_OK)return
++    owner=trial(1);status=MACRO_FILE_OK
++  end subroutine
++
++  pure logical function finite_word(word) result(finite)
++    integer(int64),intent(in)::word
++    finite=iand(word,int(z'7FF0000000000000',int64))/=int(z'7FF0000000000000',int64)
++  end function
++
++  function crc32(bytes) result(crc)
++    integer(int8),intent(in)::bytes(:)
++    integer(int32)::crc,table(0:255),entry
++    integer::i,j,k
++    ! Same reflected CRC-32/ISO-HDLC algorithm as the existing joint adapters.
++    do k=0,255
++      entry=int(k,int32)
++      do j=1,8
++        entry=ieor(shiftr(entry,1),iand(-iand(entry,1_int32),int(z'EDB88320',int32)))
++      enddo
++      table(k)=entry
++    enddo
++    crc=not(0_int32)
++    do i=1,size(bytes)
++      k=int(iand(ieor(crc,int(bytes(i),int32)),255_int32))
++      crc=ieor(shiftr(crc,8),table(k))
++    enddo
++    crc=not(crc)
++  end function
++end module
+--- a/src/adapter/mod_fmr_macropore_standard_restart_file.f90
++++ b/src/adapter/mod_fmr_macropore_standard_restart_file.f90
+@@ -0,0 +1,54 @@
++! Standard macro native file adapter; existing FMR owns identity and publication.
++module mod_fmr_macropore_standard_restart_file
++  use,intrinsic::iso_fortran_env,only:int64,real64
++  use mod_kernel_transactions,only:kernel_committed_state_t
++  use mod_fmr_runtime_core,only:fmr_logical_column_t,fmr_template_t
++  use mod_fmr_serialized_reference_backend,only:fmr_b110_physical_state_t
++  use mod_fmr_macropore_configuration,only:fmr_macropore_physical_config_t
++  use mod_macropore_standard_codec,only:encode_macropore_standard_words,decode_macropore_standard_words
++  use mod_fmr_macropore_restart_container,only:write_fmr_macropore_container,read_fmr_macropore_container, &
++    MACRO_FILE_OK,MACRO_FILE_INVALID,MACRO_FILE_IO,MACRO_FILE_CHECKSUM
++  implicit none
++  private
++  public::write_fmr_macropore_standard_restart,read_fmr_macropore_standard_restart
++  public::MACRO_FILE_OK,MACRO_FILE_INVALID,MACRO_FILE_IO,MACRO_FILE_CHECKSUM
++contains
++  subroutine write_fmr_macropore_standard_restart(path,column,template,parameter_id,config,owner,status)
++    character(*),intent(in)::path
++    type(fmr_logical_column_t),intent(in)::column
++    type(fmr_template_t),intent(in)::template
++    integer(int64),intent(in)::parameter_id
++    type(fmr_macropore_physical_config_t),intent(in)::config
++    type(kernel_committed_state_t),intent(in)::owner
++    integer,intent(out)::status
++    call write_fmr_macropore_container(path,column,template,parameter_id,config,owner,status,2_int64, &
++      encode_macropore_standard_words,validate_standard)
++  end subroutine
++
++  subroutine read_fmr_macropore_standard_restart(path,column,template,parameter_id,config,owner,status)
++    character(*),intent(in)::path
++    type(fmr_logical_column_t),intent(in)::column
++    type(fmr_template_t),intent(in)::template
++    integer(int64),intent(in)::parameter_id
++    type(fmr_macropore_physical_config_t),intent(in)::config
++    type(kernel_committed_state_t),intent(inout)::owner
++    integer,intent(out)::status
++    call read_fmr_macropore_container(path,column,template,parameter_id,config,owner,status,2_int64, &
++      decode_macropore_standard_words,validate_standard)
++  end subroutine
++
++  logical function validate_standard(q,c,time) result(ok)
++    type(fmr_b110_physical_state_t),intent(in)::q
++    type(fmr_macropore_physical_config_t),intent(in)::c
++    real(real64),intent(in)::time
++    integer(int64)::expected
++    ok=.false.
++    if(.not.allocated(q%macropore))return
++    if(.not.q%macropore%ready())return
++    expected=int(storage_size(0)/8,int64)*q%macropore%num_domains+ &
++      8_int64*(5_int64*q%macropore%num_domains*q%macropore%num_nodes+q%macropore%num_nodes)
++    ! The existing byte-inventory contract detects any unrepresented extension
++    ! without importing an experimental history type into the standard codec.
++    ok=q%macropore%payload_bytes()==expected
++  end function
++end module

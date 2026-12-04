@@ -1,0 +1,43 @@
+{
+  "canonical": "33000391f7a654756ba63d07b06fd9730536bb08",
+  "resource": "718d4f28f118dee6-4bca79da",
+  "root": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-canonical-source-postimage",
+  "manifest_sha256": "565fd73d6c3ebcb3b7b84d285ec4bc98a9cba8a5a75af811a78f96551ab88f93",
+  "modified_sources": [
+    "src/adapter/mod_reference_richards_legacy_binding.f90",
+    "src/legacy/b1_10_port/headcalc.f90",
+    "src/runtime/mod_fmr_serialized_reference_backend.f90",
+    "src/solver/mod_soil_water_solver_contract.f90",
+    "src/adapter/mod_macropore_standard_codec.f90",
+    "src/adapter/mod_fmr_macropore_restart_container.f90",
+    "src/adapter/mod_fmr_macropore_standard_restart_file.f90"
+  ],
+  "closure_sources": 180,
+  "next_action": "Compile actual postimage O0/O2, run selected core/native/off; no canonical admission implied.",
+  "O0": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-canonical-O0",
+    "resource": "74daa2785e5f741b-36bcfbe2"
+  },
+  "O2": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-canonical-O2",
+    "resource": "354d05373cc657cc-71a67349"
+  },
+  "build_recipe": "python -B tests/macro_complete01/run_priority04_canonical.py O0 build (then O2 build); each model route20s; compiler-only backend cap60s",
+  "evidence": {
+    "path": "PRIORITY04_CANONICAL_EVIDENCE.zip",
+    "sha256": "6c202267f34e3ace368ff46b0bcab52cf6ade95084d2f44993fd2c7e8a495cbd",
+    "bytes": 332167,
+    "manifest_records": 108,
+    "distinct_bodies": 42,
+    "all_members_fully_read_back": true
+  },
+  "portable_patch": {
+    "path": "PRIORITY04_CANONICAL_CORE.patch",
+    "sha256": "ce5488ed7afc50ee60e8ba0d948029c3cc61c2c89bf758f06555ffcfaae008eb",
+    "source_manifest": "PRIORITY04_CANONICAL_PORTABLE_MANIFEST.json",
+    "all_seven_normalized_postimages_reconstructed_from_actual_canonical_Git": true
+  },
+  "qualified_receipt": "PRIORITY04_CANONICAL_RECEIPT.json",
+  "qualified_postimage": true,
+  "canonical_admitted": false
+}

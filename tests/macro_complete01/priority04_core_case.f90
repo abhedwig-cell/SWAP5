@@ -18,7 +18,8 @@ program test_ppa_wu05a8_fmr_macropore_trial
   use mod_macropore_standard_storage, only: macropore_standard_storage_view_t, canonicalize_macropore_standard_storage
   use mod_b110_default_mvg_provider, only: b110_default_mvg_parameters_t, b110_default_mvg_provider_t, &
        initialize_b110_default_mvg_parameters, bind_b110_default_mvg_provider
-  use mod_fmr_macropore_material_restart_file
+  use mod_fmr_macropore_standard_restart_file
+  use mod_fmr_macropore_material_restart_file,only:read_fmr_macropore_material_restart
   use mod_fixed_flux_top_boundary_provider, only: fixed_flux_top_boundary_provider_t
   implicit none
 
