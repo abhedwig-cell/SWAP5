@@ -2,7 +2,7 @@
   "work_unit": "EXTERNAL_COEFFICIENT57_AGE_AND_GROUNDWATER_CDE",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
   "previous_admission_data": "62f36ea991db3cce6feb8dd965b3c9936a6f4c77",
-  "status": "IMPLEMENTATION_SELECTED_NOT_TESTED_NOT_ADMITTED",
+  "status": "IMPLEMENTED_REVIEWED_INITIALIZER_SHORT_NATIVE_SOURCE_FEEDBACK_PASS_FULL35_SELECTED_NOT_YET_QUALIFIED",
   "scope": [
     "Original SWSOPHY=-1 six-array inputs with original explicit AGE, bottom6 and numerical-heat bottom1",
     "Original external-table groundwater CDE bottom1, conservative/reactive"
@@ -42,8 +42,8 @@
     "support_C_compiler_accounting": "New public observer records actual support C compile commands/timing and separate Fortran count; no inherited generic zero-compiler claim."
   },
   "claims": {
-    "implemented": false,
-    "tested": false,
+    "implemented": true,
+    "tested": "Actual original initializer, three3day compositions, native law/refusal probes, source-only preservation; full35 pending",
     "qualified": false,
     "canonical_admission": false,
     "named_release_readiness": "QUALIFIED_TECHNICAL_ONLY_FIXED_RC3",
