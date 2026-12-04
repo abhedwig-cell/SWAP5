@@ -2,7 +2,7 @@ submodule(mod_macropore_pooled_point_source) mod_macropore_pooled_potential_part
   implicit none
 contains
   module procedure partition_owned_pooled_potential
-    type(reference_disc_t)::A(2),B(2),C(2),D(2),Rmax(2),wall(2),bulk(2),head(2)
+    type(reference_disc_t)::geom_a(2),geom_b(2),geom_c(2),geom_d(2),Rmax(2),wall(2),bulk(2),head(2)
     type(reference_disc_t)::deficit,range,sm,height,alpha_disc,cs,moisture,w0,w1,c0,c1,z0,z1,t
     type(pooled_potential_region_t)::regions(256),first,second,old
     type(reference_disc_t)::cached_root(512),cached_window(512)
@@ -38,18 +38,18 @@ contains
       do domain=1,2
         w0=reference_disc(real(f(7)%water_begin_cm(domain),real128))+real(f(8)%water_begin_cm(domain),real128)
         w1=reference_disc(real(f(7)%water_end_cm(domain),real128))+real(f(8)%water_end_cm(domain),real128)
-        A(domain)=w0-real(f(8)%capacity_begin_cm(domain),real128)
-        B(domain)=w1-real(f(8)%capacity_end_cm(domain),real128)-A(domain)
-        C(domain)=reference_disc(real(f(7)%capacity_begin_cm(domain),real128))
-        D(domain)=reference_disc(real(f(7)%capacity_end_cm(domain),real128))-C(domain)
-        t=B(domain)*C(domain)-A(domain)*D(domain)
-        if(.not.t%valid.or.t%c<=t%r.or.B(domain)%c<=B(domain)%r.or.D(domain)%c+D(domain)%r>=0)then
+        geom_a(domain)=w0-real(f(8)%capacity_begin_cm(domain),real128)
+        geom_b(domain)=w1-real(f(8)%capacity_end_cm(domain),real128)-geom_a(domain)
+        geom_c(domain)=reference_disc(real(f(7)%capacity_begin_cm(domain),real128))
+        geom_d(domain)=reference_disc(real(f(7)%capacity_end_cm(domain),real128))-geom_c(domain)
+        t=geom_b(domain)*geom_c(domain)-geom_a(domain)*geom_d(domain)
+        if(.not.t%valid.or.t%c<=t%r.or.geom_b(domain)%c<=geom_b(domain)%r.or.geom_d(domain)%c+geom_d(domain)%r>=0)then
           status=3;goto 900
         endif
-        if(A(domain)%c>A(domain)%r)then
+        if(geom_a(domain)%c>geom_a(domain)%r)then
           Rmax(domain)=reference_disc(1._real128)
-        else if(A(domain)%c< -A(domain)%r)then
-          Rmax(domain)=reference_disc_power(1._real128+A(domain)/B(domain),.5_real128)
+        else if(geom_a(domain)%c< -geom_a(domain)%r)then
+          Rmax(domain)=reference_disc_power(1._real128+geom_a(domain)/geom_b(domain),.5_real128)
         else
           status=3;goto 900
         endif
@@ -76,7 +76,7 @@ contains
         real(physical%nominal_wall_fraction(domain,node),real128)*real(physical%conductivity_cm_per_day(node),real128)/ &
         (reference_disc(real(physical%diameter_cm(node),real128))*real(physical%diameter_cm(node),real128))*moisture
       head(domain)=reference_disc(real(physical%macro_head_bottom_cm(domain,node),real128))-real(physical%matrix_head_cm(node),real128)
-      z0=height*(A(domain)+B(domain))/(C(domain)+D(domain))
+      z0=height*(geom_a(domain)+geom_b(domain))/(geom_c(domain)+geom_d(domain))
       ! Positive current top head and positive affine-front derivative prove
       ! monotone nonnegative Darcy coefficient as root age increases.
       t=head(domain)-z0
@@ -183,8 +183,8 @@ contains
       if(u==1.and.Rmax(d)%c==1.and.Rmax(d)%r==0)root=reference_disc(1._real128)
       call window_at(root,window,valid);if(.not.valid)return
       born=1._real128-root*root
-      capacity=C(d)+D(d)*born
-      z=height*(A(d)+B(d)*born)/capacity
+      capacity=geom_c(d)+geom_d(d)*born
+      z=height*(geom_a(d)+geom_b(d)*born)/capacity
       phi=wall(d)*sm*reference_disc_power((deficit+window)/range,alpha)
       darcy=2._real128*root*bulk(d)*(head(d)-z)
       valid=phi%valid.and.darcy%valid.and.capacity%valid
@@ -211,7 +211,7 @@ contains
       r%darcy_lower=da%c-da%r;r%darcy_upper=db%c+db%r
       if(r%phi_lower>r%darcy_upper)r%kind=1
       if(r%darcy_lower>r%phi_upper)r%kind=2
-      kappa=B(d)*C(d)-A(d)*D(d);lower_capacity=min(ca%c-ca%r,cb%c-cb%r)
+      kappa=geom_b(d)*geom_c(d)-geom_a(d)*geom_d(d);lower_capacity=min(ca%c-ca%r,cb%c-cb%r)
       if(lower_capacity<=0.or..not.kappa%valid)then
         status=4;valid=.false.;return
       endif
