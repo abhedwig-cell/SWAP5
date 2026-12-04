@@ -31,3 +31,5 @@ def descriptor(selectors,boundary,text):
  if fmt not in (0,1,2,3) or precision is not None and not 5<=precision<=12:raise ValueError('Unqualified external calendar59 output representation')
  identity=('G' if bottom==1 else 'C')+('A' if kind==2 else 'C')+'C'
  return dict(kind='age' if kind==2 else 'groundwater_cde' if bottom==1 else 'closed_cde',input_domain=5902 if kind==2 else 5904,native_codec='S5'+identity+'059',input_tag='S5CFXA59' if kind==2 else 'S5CFXC59',physical_state_owner='existing-original-AGE' if kind==2 else 'existing-original-CDE',calendar_state_owner='existing-original-AGE-calendar' if kind==2 else 'existing-original-CDE-clock',clock=True,perstep=perstep,month=1,dates=0,nprintday=npd,requested_period=0,new_physical_store=False,physical_equations_changed=False,calendar59=True)
+
+# NEVER MERGE external coefficient source ownership negative
