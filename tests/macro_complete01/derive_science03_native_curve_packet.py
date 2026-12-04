@@ -32,8 +32,11 @@ def run(opt='O0',cap=20000):
                 del d['p'];del d['tail_rate']
             actual=parse(data)
             for source,frame in zip(actual['frames'],self.o.frames,strict=True):
+                assert source['node']==frame['node']
                 for ep in (0,1):
-                    self.o.pay();suffix='begin' if ep==0 else 'end'
+                    # Preserve the existing two original source-vector
+                    # visits per endpoint (capacity and actual stock).
+                    self.o.pay();self.o.pay();suffix='begin' if ep==0 else 'end'
                     for field,key in (('capacity','c'),('water','w')):
                         assert list(map(mp.mpf,source[field+'_'+suffix]))==frame[key+str(ep)]
                     assert mp.mpf(source['time'][ep])==frame['t'+str(ep)]
