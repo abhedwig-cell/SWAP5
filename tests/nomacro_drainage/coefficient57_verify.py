@@ -27,7 +27,9 @@ def data_source():return GitArchiveSource(R,git('rev-parse','HEAD').decode().str
 
 def inherited_tree():
  previous,current=tree(PARENT),tree('HEAD');assert previous.keys()<=current.keys()
- allowed=set(PROGRAM_FILES)|{'tests/nomacro_drainage/initial_profile_age_groundwater_verify.py',PREFIX+'STATUS.json',PREFIX+'GAP_MATRIX.json','docs/status-a/CURRENT_STATUS.md','docs/status-a/CURRENT_ARCHITECTURE.md','docs/status-a/TRACEABILITY.md'}
+ reader='tests/nomacro_drainage/frost_boundary_git_archive.py'
+ assert git('cat-file','blob','HEAD:'+reader)==git('cat-file','blob',QUALIFIED_METHOD_SOURCE+':'+reader),'Changed reviewed immutable Git reader'
+ allowed=set(PROGRAM_FILES)|{reader,'tests/nomacro_drainage/initial_profile_age_groundwater_verify.py',PREFIX+'STATUS.json',PREFIX+'GAP_MATRIX.json','docs/status-a/CURRENT_STATUS.md','docs/status-a/CURRENT_ARCHITECTURE.md','docs/status-a/TRACEABILITY.md'}
  for path in previous:
   if path not in allowed:assert previous[path]==current[path],'Changed inherited canonical dependency: '+path
  return True
