@@ -40,6 +40,7 @@ def audit():
  raw=git('show','HEAD:reference/swap-4.3.1/source-archives/SWAP.ZIP');assert H(raw)=='1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151'
  sys.path.insert(0,str(R/'app/hybrid_water'));import external_coefficients55 as owner
  from importlib.util import spec_from_file_location,module_from_spec
+ sys.path.insert(0,str(R/'tools/vq'))
  spec=spec_from_file_location('coefficient55_original_branch_selector',R/'tools/vq/b0_source_runner.py');selector=module_from_spec(spec);sys.modules[spec.name]=selector;spec.loader.exec_module(selector)
  with zipfile.ZipFile(io.BytesIO(raw)) as z:original=selector.select_dec_branches(z.read('SWAP/MOD_MvG_functions.f90').decode('cp1252')).encode('cp1252')
  assert H(original)==owner.ORIGINAL_MVG_SHA256;corrected=owner.derivative_source(original)
