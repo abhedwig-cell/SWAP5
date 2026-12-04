@@ -2602,7 +2602,8 @@ contains
        committed%current_revision()/=self%endpoint_origin_revision)return
     if(column%column_id/=self%endpoint_origin_lineage.or.column%backend_id/=FMR_BACKEND_SERIALIZED_REFERENCE.or. &
        column%template_id/=template%template_id.or.template%compatible_backend_id/=FMR_BACKEND_SERIALIZED_REFERENCE)return
-    if(template%optional_state_layout_id/=FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BLACK.or. &
+    if((template%optional_state_layout_id/=FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BLACK.and. &
+        template%optional_state_layout_id/=FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BOESTEN_MACROPORE).or. &
        template%solute_state_layout_id/=FMR_SOLUTE_STATE_LAYOUT_NONE.or. &
        template%numerical_continuation_layout_id/=FMR_NUMERICAL_CONTINUATION_NONE)return
     command%capacity_cm=capacity_cm;command%time=time
@@ -2617,12 +2618,19 @@ contains
     type(rutter_source_restart_t)::source_record
     integer::source_status
     ok=.false.
-    if(.not.self%state_profile_admitted.or..not.self%rutter_active.or..not.self%black_evaporation_active)return
+    if(.not.self%state_profile_admitted.or..not.self%rutter_active)return
     if(.not.self%soil_water_selection%uses_reference())return
     select type(parameters)
     type is(fmr_b110_physical_parameters_t)
-      if(.not.parameters%black_evaporation_active.or.parameters%macropore_active.or.parameters%snow_active.or. &
-         parameters%frost_active.or.parameters%boesten_evaporation_active)return
+      if(parameters%snow_active.or.parameters%frost_active)return
+      if(parameters%macropore_active)then
+        if(.not.parameters%boesten_evaporation_active.or.parameters%black_evaporation_active.or. &
+           parameters%soil_temperature_active)return
+        if(.not.self%macropore_active.or..not.self%boesten_evaporation_active)return
+      else
+        if(.not.parameters%black_evaporation_active.or.parameters%boesten_evaporation_active)return
+        if(.not.self%black_evaporation_active)return
+      endif
     class default
       return
     end select

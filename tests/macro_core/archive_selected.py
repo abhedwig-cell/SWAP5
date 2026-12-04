@@ -13,6 +13,18 @@ def main():
   for directory in found:
    for path in directory.rglob('*'):
     if path.is_file():files['raw/'+path.relative_to(RAW).as_posix()]=path
+ # Preserve actual generated/recompiled source bytes and their small includes.
+ for label,path in list(files.items()):
+  if path.name!='result.json':continue
+  d=json.loads(path.read_text())
+  for row in d.get('objects',[]):
+   name=row.get('compiled_snapshot')
+   if not name:continue
+   source=Path(name)
+   assert source.exists()and sha(source)==row['source_sha256'],name
+   files['producer/'+sha(source)+'/'+source.name]=source
+   for include in source.parent.glob('*.inc'):
+    files['producer/'+sha(include)+'/'+include.name]=include
  for name in ('src/runtime/mod_fmr_macropore_core_profile.f90','src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90','src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90','tests/macro_core/andelst.py','tests/macro_core/andelst_initial_case.f90','integration/macro-core-priority04/PERIOD_RESIDUAL_CONTRACT.md','integration/macro-core-priority04/SATURATED_EQUILIBRIUM_CONTRACT.md'):
   files['source/'+name]=ROOT/name
  target=CENTRAL/(a.name+'_EVIDENCE.zip');manifest=[];bodies=set()

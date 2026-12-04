@@ -1,0 +1,42 @@
+# Prescribed-harvest canopy endpoint contract
+
+Original swap.f90day end: cropdevelopment(4), integral(4), standard output,
+then reset_crop. MOD_cropdevelopment read_interception task3 exports all
+remaining SICACT to SICCAPLOSS and sets SICACT0. Integral4books SICCAPLOSS
+once as interception export and clears pending loss. This is a zero-duration
+physical stock export before output, not a later water-step source.
+
+Reuse existing kernel sample_endpoint_event and backend run_canopy_capacity_event.
+Keep cloned-state proposal, complete independent mass test, guarded commit,
+same time, revision+1, no Newton/HeadCalc/Jacobian/linear solve and no new native
+state field. Existing backend proof of the immediately preceding accepted
+hydraulic endpoint and closed source window remains mandatory. Duplicate
+publication consumes that proof and refuses until another water step.
+
+Minimal extension: admit the already qualified water-only Rutter/Boesten/macro
+carrier alongside existing nonmacro Rutter/Black; no snow/frost/heat or new
+physics admitted. Add one application-owned method delegating this same backend
+and committing only its certified candidate into its owned column. No caller
+state setters, kernel duplication or custom harvest mass compensation.
+
+Hydrological forcing knows the original read-only prescribed calendar. At an
+integer harvest boundary, export to capacity0AFTER last crop hydraulic step
+and BEFORE cumulative period output and native boundary checkpoint. Then
+prepare the next bare/crop forcing window. A native application checkpoint is
+canonical only AFTER all due endpoint events; cold import continues forward
+without replaying an already applied endpoint. A pre-event scratch snapshot
+is diagnostic, not an accepted application restart point.
+
+The event has one separate physical endpoint receipt with allocated depth
+budget1e-9/16, no enlargement of water-step16transaction/4retry/30Newton/
+4backtracking or DTMIN/DTMAX. Add export once to cumulative external outflow
+and compare against independent canopy stock decrease; matrix/macro/pond,
+clock, lineage, source-window progress and Boesten history must be unchanged.
+
+Predeclare controlled positive test at original first daily boundary1(native
+canopy.001174224515606612cm). This explicit management perturbation is process
+verification, never original historical forcing. Reject negative capacity and
+duplicate endpoint without mutation. Exact own postevent cold continuation,
+whole native delta limited to canopy/revision/CRC, O0/O2exact,20sper route.
+Then qualify actual original first harvest232with the same component and
+continue the fixed original application. Preserve old nonmacro behavior.

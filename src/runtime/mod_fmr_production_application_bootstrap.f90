@@ -351,6 +351,7 @@ module mod_fmr_production_application_bootstrap
     procedure, public :: capture_weather_crop_continuation => production_application_capture_weather_crop_continuation
     procedure, public :: restore_weather_crop_continuation => production_application_restore_weather_crop_continuation
     procedure, public :: copy_committed_for_crop => production_application_copy_committed_for_crop
+    procedure, public :: run_canopy_capacity_event => production_application_canopy_capacity_event
     procedure, public :: materialize_groundwater_context => production_application_materialize_groundwater_context
     procedure, public :: release_groundwater_context => production_application_release_groundwater_context
     procedure, public :: copy_committed_revisions => production_application_copy_committed_revisions
@@ -977,6 +978,38 @@ contains
     if (.not. self%ready()) return
     count = self%groundwater_parallel_workers
   end function production_application_groundwater_worker_count
+
+  subroutine production_application_canopy_capacity_event(self,tile,capacity_cm,time,result,status)
+    class(fmr_production_application_bootstrap_t),intent(inout)::self
+    integer,intent(in)::tile
+    real(real64),intent(in)::capacity_cm,time
+    type(kernel_result_t),intent(out)::result
+    integer,intent(out)::status
+    type(kernel_candidate_state_t)::candidate
+    type(kernel_diagnostics_t)::diagnostics
+    type(canonical_numerical_config_t)::event_config
+    logical::did_commit
+    integer::commit_status
+    result=kernel_result_t();status=FMR_APP_BOOT_NOT_READY
+    if(.not.self%ready())return
+    status=FMR_APP_BOOT_PROFILE_NOT_ADMITTED
+    if(size(self%committed)/=1.or.tile/=1.or.associated(self%active_context))return
+    if(.not.self%parameters(tile)%macropore_active.or..not.self%parameters(tile)%boesten_evaporation_active)return
+    if(self%parameters(tile)%soil_temperature_active)return
+    event_config=self%numerical
+    if(self%allocate_macro_interval_mass)event_config%transaction%mass_tolerance= &
+      event_config%transaction%mass_tolerance/real(event_config%max_committed_substeps,real64)
+    status=FMR_APP_BOOT_CROP_TRANSACTION_FAILED
+    call self%backend%run_canopy_capacity_event(self%columns(tile),self%templates(tile),self%parameters(tile), &
+      self%committed(tile),capacity_cm,time,event_config,result,candidate,diagnostics)
+    if(.not.result%completed.or..not.result%mass%complete.or..not.candidate%ready())return
+    call self%backend%commit_trial_candidate(self%committed(tile),candidate,diagnostics,did_commit,commit_status)
+    if(.not.did_commit)then
+      call self%backend%discard_trial_candidate(candidate,diagnostics)
+      return
+    endif
+    status=FMR_APP_BOOT_OK
+  end subroutine
 
   subroutine production_application_copy_committed_for_crop(self, tile, snapshot, status)
     class(fmr_production_application_bootstrap_t), intent(in) :: self
