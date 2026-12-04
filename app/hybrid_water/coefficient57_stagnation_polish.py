@@ -24,7 +24,7 @@ def require_project(project):
 
 
 def changes():
-    use='      use ieee_arithmetic,only:ieee_is_finite\n'
+    use='      use ieee_arithmetic,only:ieee_is_finite\n      use MOD_swap_base,       only: swinco, swhea\n'
     stop='                        if(abs(theta(i)*cml(i)+bdenskfcref(i)*(cml(i)/cref)**frexp-cmsy(i))*dz(i) &\n'
     block='''                        if(cml(i)==old)then
                            block
