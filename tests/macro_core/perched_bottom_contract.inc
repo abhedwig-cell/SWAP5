@@ -1,0 +1,51 @@
+  subroutine qualify_perched_bottom_contract()
+    use mod_ppa_wu05a16_inner_macropore_provider,only:ppa_wu05a16_inner_macropore_provider_t
+    use mod_macropore_standard_rate_adapter,only:matrix_saturated_zone_view_t,matrix_perched_zone_view_t, &
+      derive_matrix_saturated_zone_view,derive_matrix_perched_zone_view
+    use mod_soil_water_solver_contract,only:soil_water_physical_state_t
+    type(ppa_wu05a16_inner_macropore_provider_t)::provider
+    type(soil_water_physical_state_t)::matrix
+    type(matrix_saturated_zone_view_t)::ordinary
+    type(matrix_perched_zone_view_t)::perched
+    real(real64)::head(n),water(n),conductivity(n),cap0(n),dconductivity(n),flux(n),threshold,spacing,boundary
+    real(real64)::offsets(8)=[-1d-2,1d-2,-1d-4,1d-4,-1d-6,1d-6,-1d-8,1d-8]
+    real(real64)::values(8)
+    integer::ic,st
+    call write_native(trim(output)//'-before.bin',owner,st);call require(st==0,'frozen contract accepted origin')
+    call owner%snapshot(snapshot,available);call require(available,'frozen original authority snapshot')
+    select type(q=>snapshot)
+    class is(fmr_b110_physical_state_t)
+      call hyd%evaluate(q%pressure_head,water,conductivity,cap0,dconductivity)
+      call evaluate_macropore_geometry(p%macropore%geometry,q%macropore%dynamic_volume_cp,geometry)
+      call require(geometry%valid,'frozen original geometry')
+      call provider%configure(q%macropore,geometry,p%macropore%rate_template,o_z,o_dz,.001d0, &
+        q%ponding_depth,q%groundwater_level,ok,geometry_config=p%macropore%geometry, &
+        shrinkage=p%macropore%shrinkage,accepted_matrix_theta=q%water_content, &
+        matrix_area_fraction=p%macropore%matrix_area_fraction,bottom_boundary_mode=p%bottom_mode)
+      call require(ok,'frozen actual provider configuration')
+      provider%rate_template%unsaturated%conductivity=conductivity
+      matrix%active_nodes=n;allocate(matrix%pressure_head(n),matrix%water_content(n))
+      matrix%ponding_depth=q%ponding_depth;matrix%groundwater_level=q%groundwater_level
+      spacing=o_z(32)-o_z(33);boundary=o_z(32)-.5d0*o_dz(32)
+      threshold=(boundary-o_z(33))*q%pressure_head(32)/(boundary-o_z(33)-spacing)
+      do ic=1,size(offsets)
+        head=q%pressure_head;head(33)=threshold+offsets(ic)
+        call hyd%evaluate(head,water,conductivity,cap0,dconductivity)
+        call provider%evaluate_rate(head,water,flux,ok)
+        matrix%pressure_head=head;matrix%water_content=water
+        call derive_matrix_saturated_zone_view(matrix,o_z,o_dz,ordinary)
+        call derive_matrix_perched_zone_view(matrix,p%macropore%rate_template%unsaturated%sorptivity%theta_s, &
+          o_z,o_dz,ordinary,p%macropore%rate_template%critical_under_saturated_volume_cm,perched,.true.)
+        call require(ordinary%valid.and.perched%valid.and.perched%active,'frozen actual perched views')
+        values(ic)=flux(33)
+        write(*,*)'PERCHED_BOTTOM_FROZEN ',offsets(ic),head(33),water(33),perched%bottom_node, &
+          perched%bottom_level_cm,values(ic),threshold
+      enddo
+      call require(abs(values(7)-values(8))>1d-4,'retained finite legacy whole-cell mask gap')
+    class default
+      error stop 'frozen actual macro owner type'
+    end select
+    deallocate(snapshot)
+    call write_native(trim(output)//'-after.bin',owner,st);call require(st==0,'frozen contract preserves authority')
+    write(*,*)'PERCHED_BOTTOM_GAP_REPRODUCED'
+  end subroutine

@@ -162,7 +162,7 @@ def main():
             assert 1<=a.diagnose_operator_node<=112
             marker='    if(.not.derivative%valid)return';assert body.count(marker)==1
             diagnostic='''
-    if(n==112)then
+    if(size(pressure_head)==112)then
       block
         integer::id_diag,node_diag
         node_diag=OPERATOR_NODE
@@ -396,7 +396,10 @@ def main():
             for marker in ('OPTIONAL_BOOTSTRAP_IMPORTS','OPTIONAL_BOOTSTRAP_CALL','OPTIONAL_BOOTSTRAP_PROBE'):assert body.count(marker)==1
             body=body.replace('  ! OPTIONAL_BOOTSTRAP_IMPORTS','  use mod_fmr_production_application_bootstrap\n  use mod_fmr_serialized_multiswap_runtime,only:fmr_serialized_column_result_t')
             body=body.replace('  ! OPTIONAL_BOOTSTRAP_CALL',"  if(trim(application_route)=='matrix-retry')then\n    call qualify_matrix_reject_retry()\n    stop\n  endif\n  if(trim(application_route)=='bootstrap')then\n    call require(day_boundary,'selected production bootstrap scope')\n    call qualify_production_bootstrap()\n    stop\n  endif")
-            body=body.replace('  ! OPTIONAL_BOOTSTRAP_PROBE',(ROOT/'tests/macro_core/andelst_bootstrap_probe.inc').read_text())
+            component_marker="  if(trim(application_route)=='matrix-retry')then"
+            assert body.count(component_marker)==1
+            body=body.replace(component_marker,"  if(trim(application_route)=='perched-bottom-contract')then\n    call qualify_perched_bottom_contract()\n    stop\n  endif\n"+component_marker,1)
+            body=body.replace('  ! OPTIONAL_BOOTSTRAP_PROBE',(ROOT/'tests/macro_core/andelst_bootstrap_probe.inc').read_text()+'\n'+(ROOT/'tests/macro_core/perched_bottom_contract.inc').read_text())
             source=build/Path(label).name;source.write_text(body)
         if 'object' in old:assert sha(old['object'])==old['object_sha256']
         if a.diagnose_admission and label.endswith('/mod_fmr_serialized_reference_backend.f90'):
