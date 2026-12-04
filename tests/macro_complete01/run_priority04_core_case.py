@@ -20,7 +20,7 @@ def run(opt):
     replacements={};r['changed_implementations']=[]
     for e in entries:
         if e['source'] not in changed:continue
-        p=REPO/e['source'];snapshot=worker/p.name;snapshot.write_bytes(p.read_bytes());target=worker/(p.stem+'.o')
+        p=REPO/e['source'];snapshot=worker/Path(e.get('compiled_snapshot',str(p))).name;snapshot.write_bytes(p.read_bytes());target=worker/(p.stem+'.o')
         timeout=60 if 'serialized_reference_backend' in p.name else 20
         t=command([COMPILER,*flags,'-c',snapshot,'-o',target],worker,timeout=timeout)
         row=dict(source=str(snapshot),original_source=e['source'],source_sha256=sha(snapshot),compile=t,compiler_preparation_limit=timeout)
