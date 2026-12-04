@@ -56,3 +56,25 @@ as the existing large reference backend. Every selected **native model route**
 still has its unchanged20second limit. This changes neither physical equations,
 nonlinear/transaction budgets nor model acceptance. Reuse verified completed
 object units; a partial build is never a completed-build or model PASS.
+
+## Native owner initialization phase
+
+The next selected seam is an optional array of already identity-checked typed
+committed owners at bootstrap initialization. The existing native file adapter
+remains responsible for disk schema, CRC, column/template/parameter/forcing
+identity. The bootstrap does not read files. It accepts this seam only for the
+explicit standard macro profile, before publishing any application state.
+
+Require exact lineage and configured initial clock, nonnegative revision, exact
+matrix/pond/GWL bits, complete standard macro words, correct optional-state type
+and exact Boesten/Rutter words against the declared initial physical inputs.
+Reject unrepresented physical stores. Then copy the complete opaque committed
+owner, preserving its actual accepted revision and histories. Do not construct
+a new revision-zero owner from an accepted physical snapshot. Nonmacro and
+three-argument initialization retain their existing semantics.
+
+Qualify the existing accepted own day1native file in a fresh process, map its
+actual physical inputs/memories explicitly, apply the same next-day fixed-crop
+forcing and compare1.0to1.002with the accepted direct production bootstrap.
+Also test mismatched lineage/clock/physical memory before publication. This seam
+does not establish general crop/rotation or immutable input-manifest binding.
