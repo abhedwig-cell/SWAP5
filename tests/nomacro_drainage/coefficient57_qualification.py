@@ -1,7 +1,7 @@
 """Actual host process57 qualification; retain completed full35 once."""
 from pathlib import Path
 import argparse,hashlib,json,os,platform,shutil,subprocess,sys,time,traceback
-R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R/'tests/nomacro_drainage'))
+R=Path(__file__).resolve().parents[2];sys.path[:0]=[str(R/'tests/nomacro_drainage'),str(R/'app/hybrid_water')]
 from coefficient57_cde_checkpoint_science import observe as cde_observe
 from coefficient57_age_checkpoint_science import observe as age_observe
 from coefficient57_policies import policies
