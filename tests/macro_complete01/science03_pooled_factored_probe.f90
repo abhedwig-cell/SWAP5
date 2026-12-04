@@ -12,13 +12,14 @@ program science03_pooled_factored_probe
   type(pooled_reference_enclosure_report_t)::r
   integer(int64),allocatable::words(:),after(:)
   integer::unit,bytes,cap,node,paid,panels,uses
-  logical::ok
+  logical::ok,capture
   real(real128)::query
   character(2048)::capsule,arg
   call get_command_argument(1,capsule);call get_command_argument(2,arg);read(arg,*)query
   cap=20000;call get_command_argument(3,arg);if(len_trim(arg)>0)read(arg,*)cap
   node=1;call get_command_argument(4,arg);if(len_trim(arg)>0)read(arg,*)node
   panels=256;call get_command_argument(5,arg);if(len_trim(arg)>0)read(arg,*)panels
+  capture=.true.;call get_command_argument(6,arg);if(trim(arg)=='missing')capture=.false.
   inquire(file=trim(capsule),size=bytes);allocate(words(bytes/8))
   open(newunit=unit,file=trim(capsule),access='stream',form='unformatted',status='old');read(unit)words;close(unit)
   call decode_macropore_material_words(words,state,ok);call require(ok,'actual prior schema3 component')
@@ -28,7 +29,7 @@ program science03_pooled_factored_probe
   config%sorptivity_max=spread(2.129973435840454d0,1,2);config%sorptivity_alpha=spread(.7873493975544719d0,1,2)
   config%height_cm=[1d0,1d0];config%diameter_cm=[10d0,10d0]
   allocate(config%nominal_wall_fraction(2,2));config%nominal_wall_fraction=.5d0
-  call prepare_pooled_reference(state,config,node,context,prepared,cap,.true.);paid=prepared%work_used
+  call prepare_pooled_reference(state,config,node,context,prepared,cap,capture);paid=prepared%work_used
   call require(prepared%available,'declared paid front provenance')
   call evaluate_pooled_reference_factored(context,query,2d-15,r,cap-paid,panels,uses)
   paid=paid+r%work_used

@@ -38,6 +38,17 @@ def run(opt):
         assert trial['returncode']==0 and trial['seconds']<20,trial
         assert (out/'own-component.bin').read_bytes()==capsule.read_bytes()
         print(opt,label,trial['stdout'],flush=True)
+        cold=out/'cold';cold.mkdir();ctr=command([exe,out/'own-component.bin',q],cold)
+        r['runs'][label+'-cold']=ctr;persist()
+        assert ctr['returncode']==0 and ctr['stdout']==trial['stdout'] and (cold/'own-component.bin').read_bytes()==capsule.read_bytes(),ctr
+    for label,cap,panels,mode in (('work-refusal',1000,256,'normal'),('panel-refusal',20000,32,'normal'),('missing-provenance',20000,256,'missing')):
+        out=dest/label;out.mkdir();trial=command([exe,capsule,'4',str(cap),'1',str(panels),mode],out)
+        r['runs'][label]=trial;persist();assert trial['returncode']==0 and trial['seconds']<20,trial
+        assert (out/'own-component.bin').read_bytes()==capsule.read_bytes()
+        retry=out/'retry';retry.mkdir();ctr=command([exe,out/'own-component.bin','4'],retry)
+        r['runs'][label+'-retry']=ctr;persist()
+        assert ctr['returncode']==0 and ctr['stdout']==r['runs']['end']['stdout'] and (retry/'own-component.bin').read_bytes()==capsule.read_bytes(),ctr
+        print(opt,label,trial['stdout'],flush=True)
     r.update(production_changed=False,current198_runtime_integration=False,original_model_periods_launched=0,full_macro_goal_achieved=False)
     for p in (dest/'result.json',RAW/f'{opt}-result.json'):p.write_text(json.dumps(r,indent=2)+'\n')
 if __name__=='__main__':run(sys.argv[1])
