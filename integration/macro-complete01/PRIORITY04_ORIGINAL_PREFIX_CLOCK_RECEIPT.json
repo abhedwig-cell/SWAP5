@@ -1,0 +1,81 @@
+{
+  "outcome": "FIXED_ORIGINAL_PREFIX_THROUGH_DAY19_002_CONSERVATIVE_OWN_NATIVE_EXACT_SUBMINIMUM_CLOCK_REFUSAL_O0_O2",
+  "scope": "One fixed declared509401original application, completed original-initial prefix to19.002. Attempt toward65/66stopped at first actual clock refusal. No day65/66, full480dayperiod or canonical admission claim.",
+  "statistics": [
+    {
+      "optimization": "O0",
+      "completed_original_days": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "actual_accepted_end_days": 19.002,
+      "refused_duration_days": 4.085620730620576e-13,
+      "original_DTMIN_days": 1e-05,
+      "original_DTMAX_days": 0.002,
+      "maximum_native_seconds": 5.88560129981488,
+      "maximum_original_initial_observed_interval_inventory_residual_cm": 1.7403800622872723e-10,
+      "actual_refusal_origin_sha256": "6f8573ac0e42df0d10b76b988ad5d9976c11632904a4159a9df75ca0e0a67a6d",
+      "last_completed_boundary_sha256": "791dce7b9f71ec68449fc9dd073e5b7a34ba8d0f1f35745c0fbdff81fb7f5f30",
+      "absolute_rain_table_sha256": "b920d9143d8436595f2913715c3d4ecf39ddbf11332d125e44cbb8824ab5f0de"
+    },
+    {
+      "optimization": "O2",
+      "completed_original_days": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "actual_accepted_end_days": 19.002,
+      "refused_duration_days": 4.085620730620576e-13,
+      "original_DTMIN_days": 1e-05,
+      "original_DTMAX_days": 0.002,
+      "maximum_native_seconds": 2.3722736998461187,
+      "maximum_original_initial_observed_interval_inventory_residual_cm": 1.7403800622872723e-10,
+      "actual_refusal_origin_sha256": "6f8573ac0e42df0d10b76b988ad5d9976c11632904a4159a9df75ca0e0a67a6d",
+      "last_completed_boundary_sha256": "791dce7b9f71ec68449fc9dd073e5b7a34ba8d0f1f35745c0fbdff81fb7f5f30",
+      "absolute_rain_table_sha256": "b920d9143d8436595f2913715c3d4ecf39ddbf11332d125e44cbb8824ab5f0de"
+    }
+  ],
+  "diagnosis": "Original rain20January1998fraction0.00200is added to a large epoch and later subtracted. Local offset differs from19+.002by4.0856e-13day, producing an illegal sub-DTMINtail. Existing refusal remains correct; repair input-frame/scheduler rather than relax solver gates.",
+  "archive": {
+    "path": "PRIORITY04_ORIGINAL_PREFIX_CLOCK_EVIDENCE.zip",
+    "bytes": 1707246,
+    "sha256": "683d6689ec777347476f9d95c04b18996b2d3bb1593249b33883dab0cdaef52d",
+    "identities": 216,
+    "unique_bodies": 114,
+    "all_members_fully_read_and_verified": true
+  },
+  "next_batch": "Implement and component-check explicit origin-aware rain frame plus feasible outer tail partition. Preserve full absolute/default table, lexical rain amounts, native semantics and all original numerical budgets. Requalify own source-clock boundaries before a fresh original-initial prefix.",
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}
