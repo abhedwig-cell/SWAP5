@@ -75,6 +75,7 @@ module mod_macropore_pooled_point_source
   type,public::pooled_potential_partition_report_t
     logical::available=.false.
     integer::status=0,work_used=0,attempts=0
+    integer::curve_calls=0,curve_work=0,cache_probes=0,cache_hits=0,active_scans=0
     character(32)::stage='input-contract'
     real(real128)::unresolved_bound(2)=0
     type(pooled_potential_region_t),allocatable::regions(:)

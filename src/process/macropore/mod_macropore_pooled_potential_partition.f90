@@ -3,7 +3,7 @@ submodule(mod_macropore_pooled_point_source) mod_macropore_pooled_potential_part
 contains
   module procedure partition_owned_pooled_potential
     type(reference_disc_t)::geom_a(2),geom_b(2),geom_c(2),geom_d(2),Rmax(2),wall(2),bulk(2),head(2)
-    type(reference_disc_t)::deficit,range,sm,height,alpha_disc,cs,moisture,w0,w1,c0,c1,z0,z1,t
+    type(reference_disc_t)::deficit,range,sm,height,cs,moisture,w0,w1,z0,t
     type(pooled_potential_region_t)::regions(256),pending(256),first,second,old
     type(reference_disc_t)::cached_root(512),cached_window(512)
     logical::occupied(512),ok
@@ -94,6 +94,7 @@ contains
       ! are retained once and never repeatedly scanned as active work.
       do i=1,np
         if(.not.pay(1))goto 900
+        result%active_scans=result%active_scans+1
         total=total+pending(i)%excess_bound
         if(pending(i)%excess_bound>best)then
           best=pending(i)%excess_bound;index=i
@@ -162,8 +163,10 @@ contains
       slot=1+int(iand(key,511_int64))
       do j=1,512
         if(.not.pay(1))return
+        result%cache_probes=result%cache_probes+1
         if(.not.occupied(slot))exit
         if(cached_root(slot)%c==root%c.and.cached_root(slot)%r==root%r)then
+          result%cache_hits=result%cache_hits+1
           value=cached_window(slot);valid=.true.;return
         endif
         slot=1+mod(slot,512)
@@ -179,6 +182,7 @@ contains
       endif
       call evaluate_current_reference_delta(owner%curve,delta%c,r,owner%limit-owner%used,delta%r)
       owner%used=owner%used+r%work_used
+      result%curve_calls=result%curve_calls+1;result%curve_work=result%curve_work+r%work_used
       if(.not.r%available)then
         status=r%status;return
       endif

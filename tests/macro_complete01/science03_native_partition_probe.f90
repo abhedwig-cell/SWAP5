@@ -95,6 +95,7 @@ program science03_pooled_window_point_probe
   call partition_owned_pooled_potential(owner,state,config,physical,1,1.e-17_real128,partition)
   write(*,'(a,4i10,l3,1x,a)')'PARTITION_RESULT ',partition%status,partition%work_used,owner%work_used(),partition%attempts, &
     partition%available,trim(partition%stage)
+  write(*,'(a,5i10)')'PARTITION_WORK ',partition%curve_calls,partition%curve_work,partition%cache_probes,partition%cache_hits,partition%active_scans
   if(trim(mode)=='budget')then
     call require(.not.partition%available.and.partition%status==2.and..not.owner%ready(),'genuine budget refusal')
     call require(.not.allocated(partition%regions).and.all(partition%unresolved_bound==0),'no partial partition')
