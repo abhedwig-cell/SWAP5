@@ -202,7 +202,7 @@ def build(reference, output, trace_richards=False, checkpoint_day=None, budget_r
             raise ValueError(f"Original project input differs: {name}")
     control=(case/'swap.swp').read_text(encoding='cp1252')
     def selector(name):
-        values=re.findall(r'(?mi)^\s*'+name+r'\s*=\s*(\d+)\b',control)
+        values=re.findall(r'(?mi)^\s*'+name+r'\s*=\s*([+-]?\d+)\b',control)
         if len(values)!=1:raise ValueError('Missing/ambiguous physical selector: '+name)
         return int(values[0])
     from micro_lookup_state import enabled as micro_lookup_enabled

@@ -22,6 +22,9 @@ def enabled(project):
     report=inspect(project.input_directory)
     s=report['selectors']
     if report['boundary']['SWBOTB']!=1:return False
+    if s['SWSOPHY']==-1:
+        from external_coefficients55 import enabled as coefficient_enabled
+        return coefficient_enabled(project)
     if s['SWKIMPL']==1:return True
     text=(Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252')
     active='\n'.join(line.split('!',1)[0] for line in text.splitlines() if not line.lstrip().startswith('*'))

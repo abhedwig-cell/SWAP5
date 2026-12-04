@@ -51,6 +51,7 @@ def selection(directory,selectors=None,original_output=True):
  if s.get('SWBR',0)!=0 or s.get('SWCROPSNM',0)!=0:raise ValueError('Unqualified external coefficient aquifer/nutrient composition')
  name=one(text,'BBCFIL',r"'[^']+'").strip("'");boundary=switches((directory/(name if name.lower().endswith('.bbc') else name+'.bbc')).read_text(encoding='cp1252'))
  if boundary.get('SWBOTB') not in (1,6):raise ValueError('External coefficient first batch requires original bottom1/6')
+ if boundary['SWBOTB']==1 and (s['SWHEA'],s['SWCALT'])!=(1,2):raise ValueError('External coefficient groundwater requires existing analytical-temperature native owner')
  matches=re.findall(r'(?mi)^\s*TABNAMES\s*=\s*([^!\r\n]+)',text)
  if len(matches)!=1:raise ValueError('Missing/ambiguous external coefficient filenames')
  check_paths('TABNAMES = '+matches[0],'TABNAMES')
