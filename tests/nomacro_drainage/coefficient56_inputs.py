@@ -32,7 +32,7 @@ def main():
    for key,value in values.items():
     assert not re.search(r'(?mi)^\s*'+key+r'\s*=',text),key
     text+='\n'+key+' = '+value+'\n'
-   text+='\n* Explicit controlled chemical software fixture; no historical calibration\nCMLTB\n 0.0 0.001\n -300.0 0.001\n* End of table\n'
+   text+='\n* Explicit controlled chemical software fixture; no historical calibration\nCMLTB =\n 0.0 0.001\n -300.0 0.001\n* End of table\n'
    path.write_bytes(text.encode('cp1252'))
    rows.append(dict(name=name,parent=parent,base_inventory=originals,inventory={p.relative_to(target).as_posix():H(p.read_bytes()) for p in target.rglob('*') if p.is_file()},transferred_original_chemical_scalars=transferred,controlled_reactive_scalars={k:v for k,v in values.items() if k not in transferred or v!=transferred[k]},controlled_initial_concentration_mg_cm3='0.001',layer_dispersion_note='Original equal two-layer10cm expanded explicitly to five controlled layers; no field attribution',historical_field_case=False))
  q=dict(status='ORIGINAL_DERIVED_AND_CONTROLLED_CDE56_SOFTWARE_INPUTS_ONLY_NOT_RUNTIME_QUALIFIED',actual_factory=head,source_manifest_sha256=H((a.base/'SOURCE.json').read_bytes()),original_chemical_input=str(original.relative_to(R)),original_chemical_working_sha256=H(original.read_bytes()),rows=rows,excluded_tillage9_model_periods_selected=0,model_executions=0,canonical_admission=False)
