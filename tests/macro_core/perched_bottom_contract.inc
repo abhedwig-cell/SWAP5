@@ -9,8 +9,8 @@
     type(matrix_saturated_zone_view_t)::ordinary
     type(matrix_perched_zone_view_t)::perched
     real(real64)::head(n),water(n),conductivity(n),cap0(n),dconductivity(n),flux(n),threshold,spacing,boundary
-    real(real64)::offsets(8)=[-1d-2,1d-2,-1d-4,1d-4,-1d-6,1d-6,-1d-8,1d-8]
-    real(real64)::values(8)
+    real(real64)::offsets(10)=[-1d-2,1d-2,-1d-4,1d-4,-1d-6,1d-6,-1d-8,1d-8,0d0,0d0]
+    real(real64)::values(10),local_phase_values(10)
     real(real64)::reference_flux(n),oracle,conductance,mobility,deficit,hmp
     integer::ic,st
     call write_native(trim(output)//'-before.bin',owner,st);call require(st==0,'frozen contract accepted origin')
@@ -36,6 +36,7 @@
       matrix%ponding_depth=q%ponding_depth;matrix%groundwater_level=q%groundwater_level
       spacing=o_z(32)-o_z(33);boundary=o_z(32)-.5d0*o_dz(32)
       threshold=(boundary-o_z(33))*q%pressure_head(32)/(boundary-o_z(33)-spacing)
+      offsets(9:10)=-threshold+[-1d-8,1d-8]
       do ic=1,size(offsets)
         head=q%pressure_head;head(33)=threshold+offsets(ic)
         call hyd%evaluate(head,water,conductivity,cap0,dconductivity)
@@ -55,11 +56,15 @@
           o_z,o_dz,ordinary,p%macropore%rate_template%critical_under_saturated_volume_cm,perched,.true.)
         call require(ordinary%valid.and.perched%valid.and.perched%active,'frozen actual perched views')
         values(ic)=flux(33)
+        local_phase_values(ic)=merge(reference_flux(33),flux(33),head(33)<0d0)
         write(*,*)'PERCHED_BOTTOM_FROZEN ',offsets(ic),head(33),water(33),perched%bottom_node, &
           perched%bottom_level_cm,values(ic),threshold
         write(*,*)'PERCHED_BOTTOM_MANUAL ',offsets(ic),oracle,reference_flux(33)
+        write(*,*)'PERCHED_BOTTOM_LOCAL_PHASE ',head(33),local_phase_values(ic)
       enddo
       call require(abs(values(7)-values(8))>1d-4,'retained finite legacy whole-cell mask gap')
+      call require(abs(local_phase_values(7)-local_phase_values(8))<1d-8,'negative-head local phase removes geometric gap')
+      call require(abs(local_phase_values(9)-local_phase_values(10))<1d-8,'same actual full-wet-wall local phase matches h0limit')
     class default
       error stop 'frozen actual macro owner type'
     end select
