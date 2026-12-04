@@ -1,0 +1,36 @@
+{
+  "status": "ORIGINAL_NEAREST57_FAILED_STEP_DIAGNOSTIC_APIS_AND_HTTP_LOGS_PRESERVED_NOT_QUALIFICATION",
+  "actual_workflow_source": "289c2a3528b17b267817660bfa160d96ad6bd8ff",
+  "original_run": 47331102268,
+  "original_run_conclusion": "success",
+  "jobs": [
+    {
+      "file": "COEFFICIENT57_NEAREST_DIAG_PORTABLE_JOB_145034636515_ORIGINAL_HTTP_V1.log",
+      "job_id": 145034636515,
+      "run_id": 47331102268,
+      "actual_workflow_source": "289c2a3528b17b267817660bfa160d96ad6bd8ff",
+      "job_name": "diagnose (O0)",
+      "conclusion": "success",
+      "bytes": 609460,
+      "sha256": "a5cb684b13e43b3f0404b611beae59d25330b5bd7e5317a16254f37c681a4ca1",
+      "original_HTTP_log_bytes_claimed": true,
+      "authorization_not_forwarded_to_signed_blob": true,
+      "decoded_text_normalized": false
+    },
+    {
+      "file": "COEFFICIENT57_NEAREST_DIAG_PORTABLE_JOB_145034636933_ORIGINAL_HTTP_V1.log",
+      "job_id": 145034636933,
+      "run_id": 47331102268,
+      "actual_workflow_source": "289c2a3528b17b267817660bfa160d96ad6bd8ff",
+      "job_name": "diagnose (O2)",
+      "conclusion": "success",
+      "bytes": 608383,
+      "sha256": "e9b04419624883e351fba204fc72add1ded1188f86ba1b6604fd92f6e68384f0",
+      "original_HTTP_log_bytes_claimed": true,
+      "authorization_not_forwarded_to_signed_blob": true,
+      "decoded_text_normalized": false
+    }
+  ],
+  "success_and_censor_roles_not_reclassified": true,
+  "source_BUILD_and_original_log_bytes_rewritten": false
+}
