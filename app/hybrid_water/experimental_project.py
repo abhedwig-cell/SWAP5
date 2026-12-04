@@ -275,7 +275,7 @@ def inspect(directory, *, original_output=None):
         age_groundwater=(original_output is not False and selected['SWSOLU']==2
                          and selected['SWSNOW']==0 and selected['SWHEA']==1
                          and selected['SWCALT']==2)
-        if ((selected['SWSOLU']!=1 and not age_groundwater) or selected['SWSOPHY']!=0
+        if ((selected['SWSOLU']!=1 and not age_groundwater) or selected['SWSOPHY']!=0 and coefficient is None
                 or selected['SWFROST']!=0 or selected['SWBR']!=0
                 or selected['SWMETDETAIL']!=0):
             raise ValueError('Prescribed groundwater CDE trial receipt requires analytical daily no-frost/no-aquifer process history')
@@ -431,9 +431,10 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
     if soil not in SOIL_TABLE_POLICIES:raise ValueError('Unknown original soil-table interpolation policy')
     from external_coefficients55 import POLICY as COEFFICIENT_POLICY
     from coefficient56_sorption_polish import POLICY as SORPTION_POLICY
-    if report['selectors']['SWSOPHY']==-1 and soil not in (COEFFICIENT_POLICY,SORPTION_POLICY):raise ValueError('External coefficient input requires explicit corrected coefficient policy')
-    if soil in (COEFFICIENT_POLICY,SORPTION_POLICY) and report['selectors']['SWSOPHY']!=-1:raise ValueError('External coefficient policy requires SWSOPHY=-1')
-    if soil not in (ORIGINAL_SOIL_TABLE_POLICY,COEFFICIENT_POLICY,SORPTION_POLICY) and report['selectors']['SWSOPHY']!=1:
+    from coefficient57_stagnation_polish import POLICY as STAGNATION_POLICY
+    if report['selectors']['SWSOPHY']==-1 and soil not in (COEFFICIENT_POLICY,SORPTION_POLICY,STAGNATION_POLICY):raise ValueError('External coefficient input requires explicit corrected coefficient policy')
+    if soil in (COEFFICIENT_POLICY,SORPTION_POLICY,STAGNATION_POLICY) and report['selectors']['SWSOPHY']!=-1:raise ValueError('External coefficient policy requires SWSOPHY=-1')
+    if soil not in (ORIGINAL_SOIL_TABLE_POLICY,COEFFICIENT_POLICY,SORPTION_POLICY,STAGNATION_POLICY) and report['selectors']['SWSOPHY']!=1:
         raise ValueError('Soil-table policy requires active SWSOPHY1')
     if chemical!=LEGACY_SOLUTE_STEP_POLICY and not report['solute']:
         raise ValueError('Chemical substep policy requires active SWSOLU1')

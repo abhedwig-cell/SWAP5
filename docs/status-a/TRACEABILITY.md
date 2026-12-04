@@ -1,5 +1,19 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Actual CDE56 canonical admission; process57 selected (2026-12-04)
+
+PR1849 is canonically admitted at `33000391f7a654756ba63d07b06fd9730536bb08`.
+The genuine C/S/M gates,15 successful PR workflows and four successful canonical
+workflows are preserved in `COEFFICIENT56_MERGE_RECEIPT_V1.json`; final admission
+raw data are retained at `62f36ea991db3cce6feb8dd965b3c9936a6f4c77`.
+The24 full35 contexts and72 exact cold windows are bounded CDE56 evidence.
+The next coherent process57 batch composes external tables with existing AGE
+and prescribed-groundwater CDE owners. Its contract/recovery is recorded;
+implementation, qualification and canonical admission remain pending.
+SWTILL1 with SWBOTB9 is excluded. Fixed RC3 readiness stays bounded; functional
+completeness remains PARTIAL_DENOMINATOR_UNKNOWN and whole scientific
+equivalence NOT_QUALIFIED. Earlier sections are historical checkpoints.
+
 ## Bounded CDE56 science qualified; current source admission pending (2026-12-04)
 
 The original external-coefficient/CDE composition passes24 full35 contexts on
@@ -2216,3 +2230,8 @@ Actual ordinary implicit pond admission: PR1768 canonical `c22d6ec1c5ede56b93d7f
 
 
 [Root concentration28 qualification](../science/NOMACRO_ROOT_CONCENTRATION28.md) traces the original units defect and mass/volume oracle to immutable research6390d5f467 and exact A-G raw8036d6d2; the explicit minimal patch is NOMACRO-ROOT-MASS-CONCENTRATION-01. ROOT_CONCENTRATION28_SOURCE_EDITS_V1 binds all four adapter inverses and three new patch/identity files. Four ROOT_CONCENTRATION28 raw archives preserve exact original Ubuntu artifacts46663338002, actual current Windows source/program/native proofs, official job/API custody and initial failed selection/reader roles. Independent root_mass_reference28 science/native/archive readers verify budgets, exact cold physical data, complete public native endpoints and original source/input identities without model replay. Real parent M27 admission at ab2e90ac owns canonical03ed8c and35original terminal success logs. New canonical admission is pending its actual registered owner, committed controls and merge/postimage; whole historical closure/science/RC3 scope remains unchanged.
+
+
+Process57 bounded checkpoint: external SWSOPHY=-1 closed-bottom explicit AGE and groundwater AGE/CDE are qualified only for the exact archived input/policy contexts. Current selection contains20 unchanged35-day contexts and8 reactive v4 120-day contexts, plus2 Windows AGE35-to120 continuations:1830 primary days and88 exact cold windows. Daily/every-prefix water maxima are1.9964353e-12/9.75709571e-12cm; CDE maxima1.133417281e-13/2.397847152e-13mg/cm2. Native AGE moment and CDE constituent laws are separately checked. New v4 nearest-CML fallback retains original256 iterations and stock/physical limits; failed original111/116/115 trajectories and missing114 observer failures remain archived with their real identities. Source-only inheritance covers23 prior providers and14 original process57 providers; no old full campaign is replayed for source renaming. Actual grass WOFOST growth, uptake and soil temperature change are observed; no universal stress, internal donor-substep rollback or heat-energy/PDE equivalence claim.
+
+Qualification receipt: integration/f-ci/nomacro-complete01/COEFFICIENT57_QUALIFICATION_RECEIPT_V1.json, data48bf6d200952440b48acaa0209ee6242fd00eb28. Current source owner57 replaces four owner56 routes; immutable56 C/S/M and original HTTP custody are read without executing the frozen56 owner on changed source. Canonical admission is pending actual current C/S/M gates. Implicit AGE remains excluded pending its pond-state contract; SWTILL1/SWBOTB9 is explicitly out of scope and selects zero model periods. Hupsel1096 daily guard remains qualified separately from its2.6692277665e-10cm prefix finding. Global functional coverage remains PARTIAL_DENOMINATOR_UNKNOWN, scientific equivalence NOT_QUALIFIED and fixed RC3 QUALIFIED_TECHNICAL_ONLY_FIXED_RC3.

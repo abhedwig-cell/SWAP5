@@ -28,7 +28,11 @@ class GitArchiveSource:
 
 class GitArchiveFile:
     def __init__(self,source,path):self.source=source;self.path=source.safe(path)
-    def read_bytes(self):return self.source.git('show',self.source.revision+':'+self.path)
+    def read_bytes(self):
+        # cat-file addresses an explicit immutable object expression. Unlike
+        # show, it does not first stat the long "revision:path" as a Windows
+        # working-tree filename. The requested original path/bytes stay exact.
+        return self.source.git('cat-file','blob',self.source.revision+':'+self.path)
     def read_text(self,encoding='utf8',**kwargs):return self.read_bytes().decode(encoding,**kwargs)
     def is_file(self):
         response=subprocess.run(['git','cat-file','-t',self.source.revision+':'+self.path],cwd=self.source.repository,capture_output=True)

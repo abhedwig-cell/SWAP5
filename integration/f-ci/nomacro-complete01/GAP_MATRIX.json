@@ -6052,5 +6052,34 @@
     "numerical_heat_PDE_equivalence": false,
     "canonical_admission": false,
     "excluded_tillage9_model_periods": 0
+  },
+  "process57_current_work": {
+    "status": "IMPLEMENTED_SHORT_FEEDBACK_ONLY_NOT_QUALIFIED",
+    "contract": "COEFFICIENT57_PROCESS_CONTRACT_V1.json",
+    "recovery": "COEFFICIENT57_RECOVERY_V1.json",
+    "scope": [
+      "External coefficients with explicit AGE and closed/prescribed groundwater",
+      "External coefficients with groundwater conservative/reactive CDE"
+    ],
+    "excluded_tillage9": true,
+    "implicit_AGE_dryout_block_preserved": true,
+    "canonical_baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
+    "phase1_data": "6350ed702f2dd5828b6f4322364eb33c3e3db857",
+    "full_historical_family_closed": "UNKNOWN"
+  },
+  "external_coefficient_process57": {
+    "status": "BOUNDED_SELECTED_DUAL_HOST_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+    "actual_parent": "33000391f7a654756ba63d07b06fd9730536bb08",
+    "qualification_data": "48bf6d200952440b48acaa0209ee6242fd00eb28",
+    "receipt_sha256": "67476b85f097d5185b024094b41a477cb6ba6d047d5dab03bf908198d883d0b6",
+    "current_contexts": 28,
+    "primary_days": 1830,
+    "exact_cold_windows": 88,
+    "current_reactive_policy": "original-external-affine-cde-nearest-stock-polish57-v4",
+    "original_failed_policies_retained": true,
+    "implicit_AGE_qualified": false,
+    "whole_heat_energy_PDE_equivalence": false,
+    "canonical_admission": false,
+    "excluded_tillage9_model_periods": 0
   }
 }

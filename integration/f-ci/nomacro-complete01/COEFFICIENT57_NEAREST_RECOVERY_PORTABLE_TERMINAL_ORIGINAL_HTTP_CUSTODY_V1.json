@@ -1,0 +1,36 @@
+{
+  "status": "ORIGINAL_NEAREST57_OBSERVER_RECOVERY_TERMINAL_APIS_AND_HTTP_LOGS_PRESERVED",
+  "actual_workflow_source": "97cdbddb4b02ee0c11f51ac7aca8ea4cd87cd70f",
+  "original_run": 47335841793,
+  "original_run_conclusion": "success",
+  "jobs": [
+    {
+      "file": "COEFFICIENT57_NEAREST_RECOVERY_PORTABLE_JOB_145050859965_ORIGINAL_HTTP_V1.log",
+      "job_id": 145050859965,
+      "run_id": 47335841793,
+      "actual_workflow_source": "97cdbddb4b02ee0c11f51ac7aca8ea4cd87cd70f",
+      "job_name": "recover (O2)",
+      "conclusion": "success",
+      "bytes": 609092,
+      "sha256": "8b79b7d5a785985c406490d49a9528f5b5927d4ee1e68a956cea615890cee114",
+      "original_HTTP_log_bytes_claimed": true,
+      "authorization_not_forwarded_to_signed_blob": true,
+      "decoded_text_normalized": false
+    },
+    {
+      "file": "COEFFICIENT57_NEAREST_RECOVERY_PORTABLE_JOB_145050860320_ORIGINAL_HTTP_V1.log",
+      "job_id": 145050860320,
+      "run_id": 47335841793,
+      "actual_workflow_source": "97cdbddb4b02ee0c11f51ac7aca8ea4cd87cd70f",
+      "job_name": "recover (O0)",
+      "conclusion": "success",
+      "bytes": 610618,
+      "sha256": "8075924315e08f52aae61bfe752424c3d963505706ab54436a9c86cd7ac1fd0c",
+      "original_HTTP_log_bytes_claimed": true,
+      "authorization_not_forwarded_to_signed_blob": true,
+      "decoded_text_normalized": false
+    }
+  ],
+  "success_and_censor_roles_not_reclassified": true,
+  "source_BUILD_and_original_log_bytes_rewritten": false
+}
