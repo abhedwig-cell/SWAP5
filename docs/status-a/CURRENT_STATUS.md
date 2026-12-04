@@ -1,5 +1,23 @@
 # SWAP5 Status-A current status
 
+## Actual coefficient55 admission and next CDE composition56 (2026-12-04)
+
+Canonical `5a81ad9260fffcb4a6636714314481a4a8f87633` admits PR1848 with
+the exact qualified candidate tree. Actual C/S/M gates,17 PR workflows and
+32 original HTTP job logs, six canonical workflows and seven original logs
+pass. Admission is retained at `0caeea2b4d4c7d43c556e696185a18a960905719`;
+`COEFFICIENT55_MERGE_RECEIPT_V1.json` is the current bounded authority.
+The28 dual-host full35 contexts qualify980 primary days and84 complete
+native/user-output cold windows. Historical field coefficient data remain
+unavailable; these are explicitly labelled software fixtures.
+
+The next56 original CDE state composition is selected and its contract recorded;
+it has no qualification or canonical admission. Fixed RC3 readiness stays
+bounded, functional completeness PARTIAL_DENOMINATOR_UNKNOWN and whole
+scientific equivalence NOT_QUALIFIED. SWTILL1 with SWBOTB9 stays excluded.
+Earlier paragraphs below describe their historical checkpoints.
+
+
 ## Dual-host coefficient55 scientific qualification; current admission pending (2026-12-04)
 
 The selected original-derived external-coefficient batch now passes28 full35

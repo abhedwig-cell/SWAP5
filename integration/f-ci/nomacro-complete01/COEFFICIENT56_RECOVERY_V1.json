@@ -1,0 +1,31 @@
+{
+  "work_unit": "EXTERNAL_COEFFICIENT56_CDE_EXISTING_STATE_COMPOSITION",
+  "status": "SOURCE_RECONCILED_CONTRACT_PERSISTENCE_BEFORE_IMPLEMENTATION",
+  "baseline": "5a81ad9260fffcb4a6636714314481a4a8f87633",
+  "parent_admission_data": "0caeea2b4d4c7d43c556e696185a18a960905719",
+  "branch": "codex/nomacro-external-coefficient-cde56",
+  "implemented": false,
+  "persisted": "This contract checkpoint; no56 runtime implemented",
+  "tested": false,
+  "qualified": false,
+  "canonical_admission": false,
+  "next_action": "Implement distinct original coefficient/CDE domain and existing dense CDE native/output composition. Preserve default55 emitted bytes; start small compiled contract and short feedback only after source checkpoint. No frozen55 owner on changed56 source.",
+  "recovery_point": "This branch contract checkpoint after101f01001f exact admission import",
+  "relevant_paths": [
+    "app/hybrid_water/external_coefficients55.py",
+    "app/hybrid_water/experimental_project.py",
+    "app/hybrid_water/original_output.py",
+    "app/hybrid_water/daily_coupling.py"
+  ],
+  "authority_paths": [
+    "integration/f-ci/nomacro-complete01/COEFFICIENT56_DOMAIN_CONTRACT_V1.json",
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_MERGE_RECEIPT_V1.json"
+  ],
+  "test_paths": [
+    "tests/nomacro_drainage"
+  ],
+  "dependency_surface": "Original external coefficient reader, original CDE state/output, parameter witnesses, root carry and native namespace",
+  "blockers": [],
+  "excluded_tillage9_model_periods_selected": 0,
+  "goal_remains_active": true
+}
