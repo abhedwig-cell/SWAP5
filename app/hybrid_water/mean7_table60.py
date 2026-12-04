@@ -6,6 +6,8 @@ replace the original bilinear implementation, or authorize a physical run.
 from dataclasses import dataclass
 import hashlib
 import math
+from pathlib import Path
+import re
 import struct
 
 POLICY = 'original-explicit-mean7-little-endian-record32-input60-v1'
@@ -108,3 +110,66 @@ def decode(raw, *, expected_layer, expected_dz):
         raise ValueError('Nonfinite/negative original mean7 conductivity parameter')
     return Table(profile, layers, nodes, numh, log81, actual_layer, actual_dz,
                  heads, values, hashlib.sha256(raw).hexdigest(), len(raw))
+
+
+def grid(text):
+    """Describe the unchanged original unregridded per-compartment geometry."""
+    pattern = (r'(?mi)^[ \t]*ISUBLAY[ \t]+ISOILLAY[ \t]+HSUBLAY[ \t]+NCOMP'
+               r'[^\n]*\n((?:[ \t]*\d+[^\n]*\n)+)')
+    matches = re.findall(pattern, text)
+    if len(matches) != 1:
+        raise ValueError('Missing/ambiguous original mean7 grid')
+    layers, thickness = [], []
+    last_layer = 0
+    for ordinal, line in enumerate(matches[0].splitlines(), 1):
+        fields = line.split('!', 1)[0].split()
+        if (len(fields) != 4 or any(re.fullmatch(r'\+?\d+', fields[i]) is None
+                                    for i in (0, 1, 3))):
+            raise ValueError('Invalid original mean7 grid row')
+        sublayer, layer, count = (int(fields[i]) for i in (0, 1, 3))
+        if (sublayer != ordinal or layer not in (last_layer, last_layer + 1)
+                or ordinal == 1 and layer != 1 or not 1 <= layer <= 25
+                or count < 1 or re.fullmatch(r'[+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[dDeE][+-]?\d+)?', fields[2]) is None):
+            raise ValueError('Outside original mean7 grid sequence/domain')
+        height = float(fields[2].replace('D', 'e').replace('d', 'e'))
+        if (not math.isfinite(height) or not 0 < height <= 1e4
+                or height / count > 1000 or len(layers) + count > MAX_NODES):
+            raise ValueError('Outside original mean7 compartment domain')
+        layers.extend([layer] * count)
+        thickness.extend([height / count] * count)
+        last_layer = layer
+    return tuple(layers), tuple(thickness)
+
+
+def describe(directory, selectors=None, original_output=True):
+    """Bound the first parameter interface; this does not dispatch a project."""
+    from experimental_project import switches
+    directory = Path(directory)
+    text = (directory / 'swap.swp').read_text(encoding='cp1252')
+    selected = switches(text) if selectors is None else selectors
+    if selected.get('SWKMEAN') != 7:
+        return None
+    if original_output is False:
+        raise ValueError('Mean7 first domain requires explicit original output')
+    domain = dict(SWMACRO={0}, SWKIMPL={0}, SWTILL={0}, SWSOPHY={0},
+                  SWSOLU={0}, SWHYST={0}, SWSNOW={0}, SWFROST={0},
+                  SWHEA={0}, SWCALT={1, 2}, SWCROP={0}, SWDRA={1},
+                  SWBBCFILE={0}, SWBOTB={6}, SWMETDETAIL={0},
+                  SWDISCRVERT={0}, SWBR={0})
+    for key, values in domain.items():
+        default = 0 if key in ('SWTILL', 'SWBR') else None
+        if selected.get(key, default) not in values:
+            raise ValueError('Outside first explicit mean7 composition: ' + key)
+    layers, dz = grid(text)
+    filename = 'Kavg_Szymkiewicz_0001_' + str(len(layers)).zfill(4) + '.unf'
+    matches = [p for p in directory.iterdir() if p.name.casefold() == filename.casefold()]
+    if (len(matches) != 1 or matches[0].name != filename
+            or matches[0].is_symlink() or not matches[0].is_file()):
+        raise ValueError('Missing/ambiguous portable original mean7 filename')
+    raw = matches[0].read_bytes()
+    table = decode(raw, expected_layer=layers, expected_dz=dz)
+    return dict(policy=POLICY, filename=filename, table=table, layer=layers, dz=dz,
+                native_magic='S5WMT060', input_tag='S5KAV060',
+                parameter_owner='original-static-MOD_Kavg_Szym',
+                dynamic_state_owner='existing-water-owner',
+                immutable_table_sha256=table.sha256, project_dispatch_opened=False)
