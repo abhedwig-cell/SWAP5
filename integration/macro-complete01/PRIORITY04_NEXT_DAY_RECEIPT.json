@@ -1,0 +1,157 @@
+{
+  "outcome": "SECOND_ORIGINAL_WATER_DAY_OWN_NATIVE_AND_ACTIVE_ORDINARY_DRAINAGE_PASS_O0_O2",
+  "scope": "Actual original water inputs from owned day1to2plusoneDTMAX. Same production bootstrap/kernel, no new production physics or numerical policy. Original SWHEA1 heat/full period/crop rotation remain outside scope.",
+  "sources": {
+    "tests/macro_core/andelst.py": "c8585fb223df636a5771d47ffcc7f4746655c45e57e04198982fdcf2f1708ea4",
+    "tests/macro_core/andelst_initial_case.f90": "78d5318456bc4a7dd4cf309725ed534551d3e7932bf9018c261e0b36c911b5c1",
+    "tests/macro_core/andelst_bootstrap_probe.inc": "5f32f996a528fb9ca797f8fa6a5c2e5c8846a2d6498f571d4e2267a68cc70947",
+    "tests/macro_core/original_fixed_crop_forcing.f90": "52c7127290830a5972340861a526b9dbaed1f15095eab9d581ef19f2a66b47d2",
+    "tests/macro_core/package_next_day.py": "b079f0325a45f33457ef8aaf5d6f2e81dd85817435f3361b8f5573c4a127e067"
+  },
+  "statistics": [
+    {
+      "optimization": "O0",
+      "outer_intervals": 513,
+      "start_days": 1,
+      "end_days": 2.002,
+      "maximum_prefix_residual_cm": 1.1568117297411362e-10,
+      "independent_native_period_residual_cm": 1.130831539519761e-10,
+      "signed_sum_interval_residual_cm": 1.1311270217836775e-10,
+      "maximum_interval_residual_cm": 7.30581090416238e-12,
+      "actual_ordinary_drainage": {
+        "accepted_substeps": 14,
+        "amount_cm": 2.7576361425658063e-06,
+        "ledger_cm": 2.7576361425658063e-06,
+        "equation_residual_cm_day": 1.0206452349947881e-10,
+        "local_criterion_cm_day": 2.790178571428879e-10,
+        "native_endpoint_unchanged": true
+      },
+      "source_identity_control": {
+        "only_word_index": 3179,
+        "old_id": 509013,
+        "new_id": 512001,
+        "all_physical_and_other_memory_words_exact": true
+      },
+      "native_seconds": {
+        "forcing-window-day-cold-next": 8.70680519985035,
+        "forcing-window-day-cold-next2": 2.3965202001854777
+      }
+    },
+    {
+      "optimization": "O2",
+      "outer_intervals": 513,
+      "start_days": 1,
+      "end_days": 2.002,
+      "maximum_prefix_residual_cm": 1.1568117297411362e-10,
+      "independent_native_period_residual_cm": 1.130831539519761e-10,
+      "signed_sum_interval_residual_cm": 1.1311270217836775e-10,
+      "maximum_interval_residual_cm": 7.30581090416238e-12,
+      "actual_ordinary_drainage": {
+        "accepted_substeps": 14,
+        "amount_cm": 2.7576361425658063e-06,
+        "ledger_cm": 2.7576361425658063e-06,
+        "equation_residual_cm_day": 1.0206452349947881e-10,
+        "local_criterion_cm_day": 2.790178571428879e-10,
+        "native_endpoint_unchanged": true
+      },
+      "source_identity_control": {
+        "only_word_index": 3179,
+        "old_id": 509013,
+        "new_id": 512001,
+        "all_physical_and_other_memory_words_exact": true
+      },
+      "native_seconds": {
+        "forcing-window-day-cold-next": 3.841596500016749,
+        "forcing-window-day-cold-next2": 1.2403199998661876
+      }
+    }
+  ],
+  "native_inventories": [
+    {
+      "optimization": "O0",
+      "begin": {
+        "clock": 1.0,
+        "revision": 502,
+        "matrix_cm": 153.0545124563071,
+        "macro_cm": 1.6075706425893816,
+        "pond_cm": 0.0,
+        "canopy_cm": 0.0011742245156082303,
+        "total_cm": 154.6632573234121,
+        "sha256": "131c7838024c249d1937dc17ed0a1734f905f0e6df0c8c38df633d93c07c49a3"
+      },
+      "day2": {
+        "clock": 2.0,
+        "revision": 1014,
+        "matrix_cm": 153.88478368736648,
+        "macro_cm": 1.7715592713867159,
+        "pond_cm": 0.24879098680135348,
+        "canopy_cm": 0.0025926018136131464,
+        "total_cm": 155.90772654736816,
+        "sha256": "a6c2420ef51b672efd6f8e7c3c88de1204f99aaa8eeee9da1a2f3a50ad3e7cea"
+      },
+      "end": {
+        "clock": 2.002,
+        "revision": 1015,
+        "matrix_cm": 153.88595091704804,
+        "macro_cm": 1.7732311559557832,
+        "pond_cm": 0.2459444085857642,
+        "canopy_cm": 0.0025923046120624425,
+        "total_cm": 155.90771878620163,
+        "sha256": "06b3d8c54e9bc5376d83fc2e8e4dc1c797084e98353bae4a6f0874c5727d889b"
+      }
+    },
+    {
+      "optimization": "O2",
+      "begin": {
+        "clock": 1.0,
+        "revision": 502,
+        "matrix_cm": 153.0545124563071,
+        "macro_cm": 1.6075706425893816,
+        "pond_cm": 0.0,
+        "canopy_cm": 0.0011742245156082303,
+        "total_cm": 154.6632573234121,
+        "sha256": "131c7838024c249d1937dc17ed0a1734f905f0e6df0c8c38df633d93c07c49a3"
+      },
+      "day2": {
+        "clock": 2.0,
+        "revision": 1014,
+        "matrix_cm": 153.88478368736648,
+        "macro_cm": 1.7715592713867159,
+        "pond_cm": 0.24879098680135348,
+        "canopy_cm": 0.0025926018136131464,
+        "total_cm": 155.90772654736816,
+        "sha256": "a6c2420ef51b672efd6f8e7c3c88de1204f99aaa8eeee9da1a2f3a50ad3e7cea"
+      },
+      "end": {
+        "clock": 2.002,
+        "revision": 1015,
+        "matrix_cm": 153.88595091704804,
+        "macro_cm": 1.7732311559557832,
+        "pond_cm": 0.2459444085857642,
+        "canopy_cm": 0.0025923046120624425,
+        "total_cm": 155.90771878620163,
+        "sha256": "06b3d8c54e9bc5376d83fc2e8e4dc1c797084e98353bae4a6f0874c5727d889b"
+      }
+    }
+  ],
+  "source_identity": "Rain windows derive ID from immutable original event index and calendar day; complete interval bounds reconstruct independently of substep/retry. Old first-step native differs only in the explicit window-ID word plus CRC; all physical and other memory words exact.",
+  "inventory": "Independent Python CRC/native reader uses actual matrix theta with source dz/matrix area, complete macro water, pond and nonzero canopy. Every accepted outer prefix separately closes1e-9in the production driver; interval storage increment checked against owned physical inventory.",
+  "active_drainage": "Two short own day2cold observations, not period replays. IO-only serialized observer retains exact public module bytes and exact native endpoint. All14accepted children have positive actual ordinary drainage; nodal/level sums agree, integrated amount equals existing authoritative signed exchange ledger. Fresh full residual is below the actual unchanged allocated criterion.",
+  "budgets": "Original DTMAX.002, DTMIN,30iterations/4backtracks/4retries/16committed transactions; same explicit outer1e-9/16allocation. No flux reduction or tolerance relaxation. Every native route below20s.",
+  "maximum_native_seconds": 8.70680519985035,
+  "archive": {
+    "path": "PRIORITY04_NEXT_DAY_EVIDENCE.zip",
+    "bytes": 924885,
+    "sha256": "c518232a12866c993640bb6df91dbb6fe74178faf643f1ae1422d00ca665d47f",
+    "identities": 779,
+    "unique_bodies": 201,
+    "all_members_fully_read_and_verified": true
+  },
+  "next_batch": "Replace the selected first-two-day fixture boundary with one source-backed prescribed crop/calendar application adapter; assess original thermal feedback and conservative canopy capacity decreases before full historical period/day65/66and independent application. No per-day solver repairs or unrelated campaign.",
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}
