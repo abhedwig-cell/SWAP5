@@ -1,0 +1,88 @@
+{
+  "outcome": "ACTUAL_MANUAL_INITIAL_PREFIX_AND_PERCHED_DIAGNOSIS_O0_O2",
+  "statistics": [
+    {
+      "optimization": "O0",
+      "original_initial_inventory_cm": 154.7122696654261,
+      "whole_initial_to_day2_002_residual_cm": 1.1423245682706806e-10,
+      "selected_interval_enabled_inventory_residual_cm": -4.297468414113381e-14,
+      "whole_initial_to_refusal_residual_cm": 1.0450784682092262e-10,
+      "refusal_time_days": 2.2059999999999773,
+      "full_cell_FD_maximum_error": 3.8721803541363897e-13,
+      "omitted_partial_top_FD_maximum_error": 0.17894923201124124,
+      "baseline_work": [
+        20,
+        13,
+        7,
+        13,
+        0,
+        0,
+        34,
+        754,
+        1455
+      ],
+      "enabled_work": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        9,
+        9
+      ],
+      "refusal_origin_sha256": "60174c1004cac707c3b908795df14d65a631499e3a16081cd7d2ef0f55ac3a52"
+    },
+    {
+      "optimization": "O2",
+      "original_initial_inventory_cm": 154.7122696654261,
+      "whole_initial_to_day2_002_residual_cm": 1.1423245682706806e-10,
+      "selected_interval_enabled_inventory_residual_cm": -4.297468414113381e-14,
+      "whole_initial_to_refusal_residual_cm": 1.0450784682092262e-10,
+      "refusal_time_days": 2.2059999999999773,
+      "full_cell_FD_maximum_error": 3.8721803541363897e-13,
+      "omitted_partial_top_FD_maximum_error": 0.17894923201124124,
+      "baseline_work": [
+        20,
+        13,
+        7,
+        13,
+        0,
+        0,
+        34,
+        754,
+        1455
+      ],
+      "enabled_work": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        9,
+        9
+      ],
+      "refusal_origin_sha256": "60174c1004cac707c3b908795df14d65a631499e3a16081cd7d2ef0f55ac3a52"
+    }
+  ],
+  "scope": "Actual509301prefix from original initial state to2.002, own daily/cold states. One planned day2to3.002without tangent censored20sbothvariants; with existing full-cell tangent naturally refuses2.206. Not a complete day3or historical period qualification.",
+  "diagnostic_failure": "111generator variable shadowing bypassed optional bootstrap injection and used direct test route, ending on rain assertion. Original raw retained.112corrects the generator and matches uninstrumented fullnative endpoint exactly.111is not a production route pass.",
+  "derivative_scope": "Full-cell tangent matches fullmacro columns at actualorigin. Partial top excluded by existing numerical policy;120FDrows per variant during30full-step derivative observations locate missing partial-top chain. All actual stock factors1.",
+  "archive": {
+    "path": "PRIORITY04_MANUAL_PREFIX_PERCHED_DIAGNOSIS.zip",
+    "bytes": 2356579,
+    "sha256": "bc7821f9b749640d6e02b6fcc728cbc487825e3a9c50d85953ff5b642db84e31",
+    "identities": 2658,
+    "unique_bodies": 257,
+    "all_members_fully_read_and_verified": true
+  },
+  "next_batch": "Qualify separately designed analytic partial-top water-level chain with the unchanged physical flux and existing low-rank provider channel. Then original own continuation under20s; no raised budgets.",
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}
