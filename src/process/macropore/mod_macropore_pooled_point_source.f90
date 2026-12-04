@@ -11,7 +11,7 @@ module mod_macropore_pooled_point_source
   private
   type,public::pooled_point_source_owner_t
     private
-    logical::valid=.false.
+    logical::valid=.false.,window_enabled=.false.
     integer::used=0,limit=0
     type(macropore_continuation_state_t)::candidate
     type(macropore_history_reference_config_t)::config
@@ -31,8 +31,11 @@ module mod_macropore_pooled_point_source
     type(macropore_material_point_law_t)::law
     type(material_point_error_t)::law_errors
     type(material_point_bound_t)::point
+    logical::increment_available=.false.
+    real(real64)::reference_increment=0
+    real(real128)::increment_error=0
   end type
-  public::prepare_pooled_point_source_owner,evaluate_owned_pooled_point
+  public::prepare_pooled_point_source_owner,prepare_pooled_window_point_source_owner,evaluate_owned_pooled_point
 contains
   pure logical function owner_ready(self)
     class(pooled_point_source_owner_t),intent(in)::self
@@ -49,10 +52,29 @@ contains
     type(pooled_point_source_owner_t),intent(out)::owner
     type(pooled_point_source_report_t),intent(out)::report
     integer,intent(in)::work_limit
+    call prepare_owner_impl(candidate,config,physical,owner,report,work_limit,.false.)
+  end subroutine
+  subroutine prepare_pooled_window_point_source_owner(candidate,config,physical,owner,report,work_limit)
+    type(macropore_continuation_state_t),intent(in)::candidate
+    type(macropore_history_reference_config_t),intent(in)::config
+    type(macropore_material_exchange_request_t),intent(in)::physical
+    type(pooled_point_source_owner_t),intent(out)::owner
+    type(pooled_point_source_report_t),intent(out)::report
+    integer,intent(in)::work_limit
+    call prepare_owner_impl(candidate,config,physical,owner,report,work_limit,.true.)
+  end subroutine
+  subroutine prepare_owner_impl(candidate,config,physical,owner,report,work_limit,window_enabled)
+    type(macropore_continuation_state_t),intent(in)::candidate
+    type(macropore_history_reference_config_t),intent(in)::config
+    type(macropore_material_exchange_request_t),intent(in)::physical
+    type(pooled_point_source_owner_t),intent(out)::owner
+    type(pooled_point_source_report_t),intent(out)::report
+    integer,intent(in)::work_limit
+    logical,intent(in)::window_enabled
     type(pooled_reference_report_t)::prep
     integer::i,n,fee
     real(real128)::distance,sigma
-    owner=pooled_point_source_owner_t();report=pooled_point_source_report_t();owner%limit=work_limit
+    owner=pooled_point_source_owner_t();report=pooled_point_source_report_t();owner%limit=work_limit;owner%window_enabled=window_enabled
     if(work_limit<1.or.work_limit>20000.or..not.candidate%ready())return
     if(.not.allocated(candidate%material_history))return
     if(candidate%material_history%schema/=3)return
@@ -115,10 +137,10 @@ contains
     type(pooled_point_source_report_t),intent(out)::result
     type(pooled_point_clock_report_t)::clock
     type(pooled_reference_time_bound_t)::time_bound
-    type(pooled_reference_enclosure_report_t)::birth
+    type(pooled_reference_enclosure_report_t)::birth,increment
     type(pooled_point_source_report_t)::local
     type(reference_disc_t)::theta,range,gap,age,wall,head,Csum
-    real(real128)::radius,shift,qday,sigma,delta
+    real(real128)::radius,shift,qday,sigma,delta,increment_sigma,birth_centre
     real(real64)::total,theta64,ts64,tr64,h64
     integer::before,fee,d
     result=pooled_point_source_report_t();local=pooled_point_source_report_t();before=owner%used
@@ -153,15 +175,43 @@ contains
     if(.not.time_bound%available)then
       result%status=time_bound%status;result%stage='birth-time-bound';goto 900
     endif
-    if(.not.room(owner))then
-      result%status=2;result%stage='reference-birth';goto 900
+    if(owner%window_enabled)then
+      if(clock%birth_day==real(candidate%material_history%activation_begin_day(node),real128).and.clock%birth_error==0)then
+        increment=owner%current(node);increment%work_used=0
+        increment_sigma=real(increment%error_allowance,real128)
+        birth=pooled_reference_enclosure_report_t();birth%available=.true.;birth%spatial_error_bound_available=.true.
+        birth%status=1;sigma=0
+      else
+        if(.not.room(owner))then
+          result%status=2;result%stage='reference-window';goto 900
+        endif
+        call evaluate_pooled_reference_window(owner%contexts(node),clock%birth_day,qday,2d-15,increment,owner%limit-owner%used)
+        owner%used=owner%used+increment%work_used
+        if(.not.increment%available)then
+          result%status=increment%status;result%stage='reference-window';goto 900
+        endif
+        increment_sigma=real(increment%error_allowance,real128)+time_bound%error_allowance
+        if(increment%reference<0)then
+          increment_sigma=increment_sigma+abs(real(increment%reference,real128));increment%reference=0
+        endif
+        birth_centre=real(owner%current(node)%reference,real128)-real(increment%reference,real128)
+        birth=pooled_reference_enclosure_report_t();birth%reference=max(0d0,real(birth_centre,real64))
+        sigma=real(owner%current(node)%error_allowance,real128)+increment_sigma+ &
+          abs(real(birth%reference,real128)-birth_centre)+4096*epsilon(1._real128)* &
+          max(abs(real(owner%current(node)%reference,real128)),abs(real(increment%reference,real128)))
+      endif
+      local%increment_available=.true.;local%reference_increment=increment%reference;local%increment_error=increment_sigma
+    else
+      if(.not.room(owner))then
+        result%status=2;result%stage='reference-birth';goto 900
+      endif
+      call evaluate_pooled_reference_factored(owner%contexts(node),clock%birth_day,2d-15,birth,owner%limit-owner%used)
+      owner%used=owner%used+birth%work_used
+      if(.not.birth%available)then
+        result%status=birth%status;result%stage='reference-birth';goto 900
+      endif
+      sigma=real(birth%error_allowance,real128)+time_bound%error_allowance
     endif
-    call evaluate_pooled_reference_factored(owner%contexts(node),clock%birth_day,2d-15,birth,owner%limit-owner%used)
-    owner%used=owner%used+birth%work_used
-    if(.not.birth%available)then
-      result%status=birth%status;result%stage='reference-birth';goto 900
-    endif
-    sigma=real(birth%error_allowance,real128)+time_bound%error_allowance
     delta=max(0._real128,real(birth%reference,real128)-real(owner%current(node)%reference,real128))
     sigma=sigma+delta
     if(delta>0)birth%reference=owner%current(node)%reference
@@ -176,6 +226,7 @@ contains
     range=reference_disc(real(ts64,real128))-real(tr64,real128)
     gap=theta+reference_disc(real(owner%current(node)%reference,real128),real(owner%current(node)%error_allowance,real128))- &
       reference_disc(real(birth%reference,real128),sigma)
+    if(owner%window_enabled)gap=theta+reference_disc(real(increment%reference,real128),increment_sigma)
     age=reference_disc(qday)-reference_disc(clock%birth_day,clock%birth_error)
     Csum=reference_disc(0._real128)
     do d=1,candidate%num_domains
@@ -193,6 +244,7 @@ contains
     ! scalar kind; rounding the absolute birth day first can erase a newborn.
     local%law%age=real(age%c,real64)
     local%law%gap=ts64-theta64+owner%current(node)%reference-birth%reference
+    if(owner%window_enabled)local%law%gap=ts64-theta64+increment%reference
     local%law%parallel=physical%parallel_factor(node);local%law%shape=physical%shape_factor(node)
     local%law%nominal=physical%nominal_wall_fraction(domain,node);local%law%conductivity=physical%conductivity_cm_per_day(node)
     local%law%diameter=physical%diameter_cm(node)
