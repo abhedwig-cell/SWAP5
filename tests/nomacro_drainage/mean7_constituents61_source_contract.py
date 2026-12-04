@@ -34,8 +34,10 @@ def main():
   decl='\npublic :: mean7_capture_inputs,mean7_checkpoint,mean7_input_witness\ninteger(kind=8),allocatable,save :: mean7_input_bits(:)\n';assert inverse.count(decl)==1;inverse=inverse.replace(decl,'',1)
   assert inverse==original_text
   macro=inverse_macro((root/'macropore.f90').read_text(encoding='cp1252'),project);assert macro==(baseline/'macropore.f90').read_text(encoding='cp1252');kind='age' if project.age else 'cde';assert H(macro.encode('cp1252'))==BASE_MACRO[kind]
-  for key in ['donor_flags','unchanged_donor_objects','donor_modules','ttutil_modules','ttutil_library']:assert e[key]==before[key]
-  contexts.append(dict(name=new['name'],actual_source_emission=current['actual_source'],actual_mean2_parent_emission=parent['actual_source'],actual_original_numeric_module_LF_sha256=H(original_text.encode('cp1252')),whole_original_numeric_module_inverse_exact=True,whole_original_constituent_native_parent_inverse_exact=True,actual_native_parent_LF_sha256=BASE_MACRO[kind],all_other_generated_sources_exact=True,all_unpatched_provider_objects_modules_and_flags_exact=True))
+  assert set(before['unchanged_donor_objects'])-set(e['unchanged_donor_objects'])=={'MOD_Kavg_Szym.o'}
+  assert e['unchanged_donor_objects']=={k:v for k,v in before['unchanged_donor_objects'].items() if k!='MOD_Kavg_Szym.o'}
+  for key in ['donor_flags','donor_modules','ttutil_modules','ttutil_library']:assert e[key]==before[key]
+  contexts.append(dict(name=new['name'],actual_source_emission=current['actual_source'],actual_mean2_parent_emission=parent['actual_source'],actual_original_numeric_module_LF_sha256=H(original_text.encode('cp1252')),whole_original_numeric_module_inverse_exact=True,whole_original_constituent_native_parent_inverse_exact=True,actual_native_parent_LF_sha256=BASE_MACRO[kind],all_other_generated_sources_exact=True,all_actually_unpatched_provider_objects_modules_and_flags_exact=True,original_MOD_Kavg_object_explicitly_replaced_by_fresh_wrapped_original_module=True,original_provider_MOD_Kavg_object_sha256=before['unchanged_donor_objects']['MOD_Kavg_Szym.o'],new_module_object_compilation_not_yet_performed_or_claimed=True))
  inherited=[]
  with ExitStack() as stack:
   archive=Archive(GitArchiveSource(R,'634bcc90edcf2105726a8acd9729fe878a8fee44'),'SWKMEAN60_WINDOWS_FOUR_CONTEXT_NATIVE_PUBLIC_COLD_AND_ORIGINAL_PROBE_OBSERVER_RAW_V1',stack)
