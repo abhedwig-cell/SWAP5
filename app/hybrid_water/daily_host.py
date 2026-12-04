@@ -1043,7 +1043,7 @@ end module plant_interface""")
         patched=coefficient_native_state_build(output,project,patched)
         from coefficient57_stagnation_polish import apply_build as coefficient_stagnation_build
         patched=coefficient_stagnation_build(output,project,patched)
-    from mean7_table60_native import apply_build as mean7_build
+    from mean7_dispatch61 import apply_build as mean7_build
     patched=mean7_build(output,reference,project,patched)
     if source_only:
         # Actual production emitters, stopped before the first compiler call.
@@ -1188,9 +1188,9 @@ end module plant_interface""")
         if tillage_weather is not None:build_identity['tillage_weather'+str(weather_version)]=tillage_weather
     from implicit_conductivity import metadata as implicit_metadata
     from external_coefficients55 import metadata as coefficient_metadata
-    from mean7_table60_native import metadata as mean7_metadata
+    from mean7_dispatch61 import metadata as mean7_metadata
     mean7=mean7_metadata(project)
-    if mean7 is not None:build_identity['mean7_table60']=mean7
+    if mean7 is not None:build_identity['mean7_constituents61' if project.solute or project.age else 'mean7_table60']=mean7
     coefficient=coefficient_metadata(project)
     if coefficient is not None:build_identity['external_coefficient55']=coefficient
     from coefficient55_water_polish import metadata as coefficient_polish_metadata
@@ -1808,7 +1808,7 @@ class DailyHost:
                 validate_weather_root=weather_owner.validate_candidate
                 validate_weather_root((current.directory/'macro.bin').read_bytes(),budget,self.project)
         from extended_drainage import enabled as extended_enabled,state_witness as extended_witness,validate_candidate as validate_extended
-        from mean7_table60_native import enabled as mean7_enabled,validate_candidate as validate_mean7
+        from mean7_dispatch61 import enabled as mean7_enabled,validate_candidate as validate_mean7
         if committed and checkpoint and mean7_enabled(self.project):
             validate_mean7((current.directory/'macro.bin').read_bytes(),budget,self.project)
         if extended_enabled(self.project):

@@ -223,7 +223,7 @@ def validate_bundle(bundle, reference, project):
     from implicit_saturation_derivative import metadata as implicit_saturation_metadata,source as implicit_saturation_source
     from external_coefficients55 import validate_bundle as validate_coefficients,enabled as coefficients_enabled,constitutive_source as coefficient_source
     validate_coefficients(bundle,reference,project,identity)
-    from mean7_table60_native import validate_bundle as validate_mean7_bundle
+    from mean7_dispatch61 import validate_bundle as validate_mean7_bundle
     validate_mean7_bundle(bundle,reference,project,identity)
     from coefficient55_water_polish import metadata as coefficient_polish_metadata,validate_sources as validate_coefficient_polish_sources
     if identity.get('coefficient55_water_polish')!=coefficient_polish_metadata(project):raise ValueError('Foreign external coefficient Newton target policy')
@@ -686,7 +686,7 @@ class CoupledDailyColumn:
                                                             self._origin_receipt,project)
             from external_coefficients55 import enabled as coefficient_enabled,validate_candidate as validate_coefficient_candidate
             if coefficient_enabled(project):validate_coefficient_candidate((self.output/'verified-initial-origin/macro.bin').read_bytes(),self._origin_receipt,project)
-            from mean7_table60_native import enabled as mean7_enabled,validate_candidate as validate_mean7
+            from mean7_dispatch61 import enabled as mean7_enabled,validate_candidate as validate_mean7
             if mean7_enabled(project):validate_mean7((self.output/'verified-initial-origin/macro.bin').read_bytes(),self._origin_receipt,project)
             if not adopt_native:
                 c = self._origin_receipt['coupling']
@@ -906,7 +906,7 @@ class CoupledDailyColumn:
             from active_tillage43 import enabled as tillage_enabled,validate_candidate as validate_tillage
             if tillage_enabled(self.project):
                 with zipfile.ZipFile(candidate) as z:validate_tillage(z.read('macro.bin'),raw,self.project)
-            from mean7_table60_native import enabled as mean7_enabled,validate_candidate as validate_mean7
+            from mean7_dispatch61 import enabled as mean7_enabled,validate_candidate as validate_mean7
             if mean7_enabled(self.project):
                 with zipfile.ZipFile(candidate) as z:validate_mean7(z.read('macro.bin'),raw,self.project)
             if checked != raw:
@@ -945,7 +945,7 @@ class CoupledDailyColumn:
             validate_analytical_frost((ready/'macro.bin').read_bytes(),self.project)
         from extended_drainage import enabled as extended_enabled,validate_candidate as validate_extended
         if extended_enabled(self.project):validate_extended((ready/'macro.bin').read_bytes(),raw,self.project)
-        from mean7_table60_native import enabled as mean7_enabled,validate_candidate as validate_mean7
+        from mean7_dispatch61 import enabled as mean7_enabled,validate_candidate as validate_mean7
         if mean7_enabled(self.project):validate_mean7((ready/'macro.bin').read_bytes(),raw,self.project)
 
         from ria12_detailed_weather import owner as weather_owner_for
