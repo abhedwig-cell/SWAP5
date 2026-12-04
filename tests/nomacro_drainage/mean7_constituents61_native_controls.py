@@ -11,9 +11,16 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 def main():
  p=argparse.ArgumentParser()
  for key in ['inputs','reference-work','build','profile','output']:p.add_argument('--'+key,type=Path,required=True)
+ p.add_argument('--bridge-profile',action='store_true');p.add_argument('--day',type=int,default=2)
  a=p.parse_args();a.output.mkdir();project=m.e.load(a.inputs,original_output=True);meta,inputs=m.validate_bundle(a.build,a.reference_work,project)
- build=(a.build/'BUILD.json').read_bytes();prior=json.loads((a.profile/'RESULT.json').read_bytes());assert prior['status']=='BOUNDED_MEAN7_CONSTITUENT61_FOURDAY_WATER_CONSTITUENT_EXACT_FULL_NATIVE_COLD_AND_OUTPUT_PASS_NOT_ADMITTED' and prior['actual_BUILD_sha256']==H(build)
- source=a.profile/'trajectory/accepted-column-1-day-2.zip';original=source.read_bytes()
+ build=(a.build/'BUILD.json').read_bytes();prior=json.loads((a.profile/'RESULT.json').read_bytes())
+ if a.bridge_profile:
+  assert a.day==4 and prior['status']=='EXPLICIT_OLD_ORIGIN_NEW_READONLY_GUARD_NATIVE_REFUSAL_AND_DAY2_TO4_EXACT_PASS_NOT_ADMITTED' and prior['actual_new_BUILD_sha256']==H(build)
+  producer=prior['actual_observer']
+ else:
+  assert prior['status']=='BOUNDED_MEAN7_CONSTITUENT61_FOURDAY_WATER_CONSTITUENT_EXACT_FULL_NATIVE_COLD_AND_OUTPUT_PASS_NOT_ADMITTED' and prior['actual_BUILD_sha256']==H(build)
+  producer=prior['actual_source']
+ source=a.profile/'trajectory'/f'accepted-column-1-day-{a.day}.zip';original=source.read_bytes()
  with zipfile.ZipFile(io.BytesIO(original)) as z:files={n:z.read(n) for n in z.namelist()}
  raw=files['macro.bin'];manifest=json.loads(files['checkpoint.json']);receipt=manifest['receipt'];validate_candidate(raw,receipt,project);at=len(raw)-FOOTER.size;assert raw[at:at+8]==TAG
  variants=[]
@@ -35,12 +42,12 @@ def main():
  for name,value in [('nan',math.nan),('infinite',math.inf)]:changed('clock-both-'+name,[(at+312,'d',value),(at+320,'d',value)])
  changed('footer-size-small',[(at+328,'i',FOOTER.size-1)]);changed('footer-size-negative',[(at+328,'i',-1)])
  variants.extend([('truncated',raw[:-1]),('trailing',raw+b'X'),('absent-input-footer',raw[:-FOOTER.size])]);assert len(variants)==29
- q=dict(status='RUNNING_ACTUAL_MEAN7_COMPILED_FOOTER_AND_PUBLIC_REFUSALS',actual_observer=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),actual_model_producer=prior['actual_source'],actual_BUILD_sha256=H(build),actual_original_profile_result_sha256=H((a.profile/'RESULT.json').read_bytes()),actual_original_checkpoint_sha256=H(original),controls=[],Fortran_compiler_executions=0,support_C_compiler_commands=[],physical_model_days=0,original_BUILD_native_or_source_rebound=False,canonical_admission=False)
+ q=dict(status='RUNNING_ACTUAL_MEAN7_COMPILED_FOOTER_AND_PUBLIC_REFUSALS',actual_observer=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),actual_model_producer=producer,actual_BUILD_sha256=H(build),actual_original_profile_result_sha256=H((a.profile/'RESULT.json').read_bytes()),actual_original_checkpoint_sha256=H(original),day=a.day,explicit_scientific_bridge_origin=a.bridge_profile,controls=[],Fortran_compiler_executions=0,support_C_compiler_commands=[],physical_model_days=0,original_BUILD_native_or_source_rebound=False,canonical_admission=False)
  save=lambda:(a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n',encoding='utf8');save()
  try:
   for role,value in [('genuine-before',raw),*variants,('genuine-after',raw)]:
-   target=a.output/role;target.mkdir();origin=target/'origin';verified=m.h.verify_checkpoint(source,2,meta['binding'],origin);(origin/'macro.bin').write_bytes(value)
-   worker=target/'original';m.h.prepare_column(inputs,worker,m.h.ColumnStart('original',2,origin,verified),True,True,project)
+   target=a.output/role;target.mkdir();origin=target/'origin';verified=m.h.verify_checkpoint(source,a.day,meta['binding'],origin);(origin/'macro.bin').write_bytes(value)
+   worker=target/'original';m.h.prepare_column(inputs,worker,m.h.ColumnStart('original',a.day,origin,verified),True,True,project)
    started=time.perf_counter();v=subprocess.run([str(m.h.executable(a.build,'day_donor')),'./swap.swp'],cwd=worker,input=b'0 0\n',capture_output=True,timeout=20);(target/'donor.stdout').write_bytes(v.stdout);(target/'donor.stderr').write_bytes(v.stderr)
    genuine=role.startswith('genuine');ready=b'HYBRID_READY' in v.stdout;assert ready==genuine and b'HYBRID_DAY_RETURN' not in v.stdout,(role,v.stdout[-800:],v.stderr[-800:])
    if genuine:assert v.returncode==100 and b'Swap normal completion!' in v.stdout
@@ -63,7 +70,7 @@ def main():
      if stem in ('gcc','clang','cc'):q['support_C_compiler_commands'].append(list(map(str,command)))
      return old(command,*args,**kwargs)
     subprocess.Popen=guarded
-    try:CoupledDailyColumn(a.build,a.reference_work,target/'public',project,'mean7-constituents61',origin=forged,day=2,adopt_native=True)
+    try:CoupledDailyColumn(a.build,a.reference_work,target/'public',project,'mean7-constituents61',origin=forged,day=a.day,adopt_native=True)
     except ValueError as error:item.update(public_constructor_refusal=str(error),forged_zip_sha256=H(forged.read_bytes()))
     else:raise AssertionError('Mean7 footer forgery accepted by public constructor')
     finally:subprocess.Popen=old
