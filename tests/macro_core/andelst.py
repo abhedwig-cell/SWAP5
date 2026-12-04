@@ -142,7 +142,7 @@ def main():
         if label.endswith('priority04_core_case.f90'):label='tests/macro_core/andelst_initial_case.f90'
         source=ROOT/label;body=source.read_text()
         if a.diagnose_perched_fd and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':
-            assert a.continuation_origin and a.macro_hydraulic_profile=='manual-gradient-native'
+            assert a.continuation_origin and a.macro_hydraulic_profile and a.macro_hydraulic_profile.startswith(('manual-gradient','surface-connected'))
             origin=a.continuation_origin.read_bytes();head24=struct.unpack_from('<d',origin,(26+23)*8)[0]
             marker='    if(.not.derivative%valid)return';assert body.count(marker)==1
             fd_probe='''
@@ -150,6 +150,7 @@ def main():
       if(pressure_head(24)==ORIGIN_HEAD24)then
         block
           type(macropore_exchange_derivative_result_t)::test_derivative
+          type(ppa_wu05a16_inner_macropore_provider_t)::fd_provider
           type(macropore_rate_bundle_request_t)::fd_request
           type(macropore_rate_bundle_result_t)::fd_plus,fd_minus
           type(matrix_saturated_zone_view_t)::fd_view
@@ -175,9 +176,17 @@ def main():
                 wp(column_fd)=wp(column_fd)+capacity(column_fd)*epsilon_fd
                 wm(column_fd)=wm(column_fd)-capacity(column_fd)*epsilon_fd
               endif
-              call evaluate_current_rates(self,hp,wp,fd_request,fd_plus,fd_view,fd_matrix,fd_ok)
+              fd_provider=self
+              if(column_fd==1.and.self%rate_template%perched_surface_connection) &
+                fd_provider%candidate_ponding_depth=self%candidate_ponding_depth+ &
+                  epsilon_fd*self%candidate_pond_head_derivative
+              call evaluate_current_rates(fd_provider,hp,wp,fd_request,fd_plus,fd_view,fd_matrix,fd_ok)
               if(.not.fd_ok)error stop 'positive perched FD rate unavailable'
-              call evaluate_current_rates(self,hm,wm,fd_request,fd_minus,fd_view,fd_matrix,fd_ok)
+              fd_provider=self
+              if(column_fd==1.and.self%rate_template%perched_surface_connection) &
+                fd_provider%candidate_ponding_depth=self%candidate_ponding_depth- &
+                  epsilon_fd*self%candidate_pond_head_derivative
+              call evaluate_current_rates(fd_provider,hm,wm,fd_request,fd_minus,fd_view,fd_matrix,fd_ok)
               if(.not.fd_ok)error stop 'negative perched FD rate unavailable'
               fd=sum(fd_plus%qexc_to_matrix_rate-fd_minus%qexc_to_matrix_rate,dim=1)/(2d0*epsilon_fd)
               predicted=0d0;predicted(column_fd)=test_derivative%total_dqdh_node(column_fd)
@@ -197,7 +206,7 @@ def main():
             if a.perched_fd_iterations:fd_probe=fd_probe.replace('if(pressure_head(24)=='+format(head24,'.17e').replace('e','d')+')then','if(.true.)then')
             body=body.replace(marker,marker+fd_probe,1);source=build/Path(label).name;source.write_text(body)
             result['perched_FD_diagnostic']=dict(origin_sha256=sha(a.continuation_origin),origin_head24=head24,columns=a.perched_fd_columns,epsilons=[.001,.0001],extra_rate_evaluations_per_observation=4*len(a.perched_fd_columns),
-              scope='Actual columns on their constitutive tangent dtheta=C*dh (exact constant theta for positive heads), complete macro exchange vector. Existing proposed perched tangent versus currently disabled tangent, no numerical option activation.')
+              candidate_pond_tangent='Corrected profile column1also follows the explicit current dynamic-top pond tangent on a private copied provider; actual provider never mutated.',scope='Actual columns on their constitutive tangent dtheta=C*dh (exact constant theta for positive heads), complete macro exchange vector. Existing proposed perched tangent versus currently disabled tangent, no numerical option activation.')
         if a.diagnose_surface and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':
             marker='    if(.not.derivative%valid)return';assert body.count(marker)==1
             body=body.replace(marker,marker+'''
