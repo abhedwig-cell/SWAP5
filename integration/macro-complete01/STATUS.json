@@ -2760,6 +2760,44 @@
     "complete_flux_quadrature_qualified": false,
     "whole_coupled_source_qualified": false,
     "original_periods_launched": 0,
-    "next_action": "Bound the complex smooth-branch spatial integrand using the qualified current-group reference; then qualify native typed ownership and complete-source work, without treating imported source values as free."
+    "next_action": "Bound the complex smooth-branch spatial integrand using the qualified current-group reference; then qualify native typed ownership and complete-source work, without treating imported source values as free.",
+    "default_factory_preserved_exact": true,
+    "optimized_ODE_Horner_preparation_work": 2516
+  },
+  "science03_smooth_outer": {
+    "archive": "SCIENCE03_SMOOTH_OUTER_EVIDENCE.zip",
+    "sha256": "8ab5e13c3fe179a06e29243c337978b660a6ddef8c6ab4065d6d77e018a901b6",
+    "bytes": 373568,
+    "logical_files": 56,
+    "new_blobs": 36,
+    "external_files": 13,
+    "verification": "All actual new/external members read and SHA256-checked; all owner archives SHA256-checked.",
+    "full_macro_goal_achieved": false,
+    "qualification": "SCIENCE03_SMOOTH_OUTER_QUALIFICATION.json",
+    "derivation": "SCIENCE03_SMOOTH_OUTER_DERIVATION.md",
+    "coefficient_preparation_work": 2516,
+    "original_Horner_preparation_work": 5678,
+    "work": 18019,
+    "cap": 20000,
+    "final_panels": 12,
+    "attempted_panels": 22,
+    "per_domain_accumulator_work": 266,
+    "late_limit": 18018,
+    "late_refusal_work": 18019,
+    "domain_values": [
+      "0.14343429035390045",
+      "0.15534128710830449"
+    ],
+    "domain_allowances": [
+      "3.6365e-17",
+      "3.1517e-17"
+    ],
+    "certified_sum_allowance": "6.7881e-17",
+    "selected_newborn_K1_flux_qualified": true,
+    "complete_flux_quadrature_qualified": false,
+    "full_physical_source_qualified": false,
+    "whole_coupled_source_qualified": false,
+    "native_implementation": false,
+    "original_periods_launched": 0
   }
 }

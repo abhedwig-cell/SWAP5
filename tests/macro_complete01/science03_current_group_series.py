@@ -44,27 +44,30 @@ class CurrentGroupSeries:
             S_E=D(sm)*((D(ts)-D(thetaE))/(D(ts)-D(tr))).power(alpha)
             F_E=D(m(kappa))/(D(self.span)*D(CE)*D(CE))
             K=D(4*(p1,p2)[d]/diam*H/M)*D(Gamma2).power(mp.mpf('.5'))*S_E*F_E
-            b=[Disc(1),(2*c-alpha*a)/mp.mpf('1.5')];h=[Disc(1)]
-            self.o.pay();self.o.pay()
-            for n in range(1,self.N):
-                self.o.pay();self.o.pay();self.o.pay()
-                b.append(((n*(a+c)+2*c-alpha*a)/(n+mp.mpf('1.5')))*b[n]+a*c*(alpha-n-1)*n/((n+mp.mpf('.5'))*(n+mp.mpf('1.5')))*b[n-1])
-            for n in range(self.N):
-                self.o.pay();self.o.pay();h.append(h[n]*g*(mp.mpf('.5')-n)/(n+1))
-            p=[]
-            for n in range(self.N+1):
-                total=Disc(0)
-                for j in range(n+1):
-                    # Two coefficient accesses and one accumulated output write.
-                    for _ in range(3):self.o.pay()
-                    total=total+h[j]*b[n-j]
-                p.append(total)
+            p=self._coefficients(a,c,g,alpha)
             norm=mp.sqrt(1+g.upper()*rho)*(1+a.upper()*rho)**alpha/(1-c.upper()*rho)**2
             norm*=1+mp.mpf('1e-35')
             tail_rate=K.upper()*mp.sqrt(Lq)*norm*z**(self.N+1)/(1-z)
             self.new.append(dict(E=m(E),Lq=Lq,a=a,c=c,g=g,rho=rho,K=K,p=p,tail_rate=tail_rate))
             self.proof.append(dict(domain=d+1,entry=str(m(E)),Lq=str(Lq),a=str(a.c),c=str(c.c),g=str(g.c),rho=str(rho),ratio=str(z),norm=str(norm),tail_rate_bound=str(tail_rate)))
         self.preparation_work=self.o.work;self.ready=True
+    def _coefficients(self,a,c,g,alpha):
+        b=[Disc(1),(2*c-alpha*a)/mp.mpf('1.5')];h=[Disc(1)]
+        self.o.pay();self.o.pay()
+        for n in range(1,self.N):
+            self.o.pay();self.o.pay();self.o.pay()
+            b.append(((n*(a+c)+2*c-alpha*a)/(n+mp.mpf('1.5')))*b[n]+a*c*(alpha-n-1)*n/((n+mp.mpf('.5'))*(n+mp.mpf('1.5')))*b[n-1])
+        for n in range(self.N):
+            self.o.pay();self.o.pay();h.append(h[n]*g*(mp.mpf('.5')-n)/(n+1))
+        p=[]
+        for n in range(self.N+1):
+            total=Disc(0)
+            for j in range(n+1):
+                # Two coefficient accesses and one accumulated output write.
+                for _ in range(3):self.o.pay()
+                total=total+h[j]*b[n-j]
+            p.append(total)
+        return p
     def evaluate_delta(self,delta):
         if not self.ready:raise Unsupported('unprepared series')
         try:return self._evaluate_delta(delta)

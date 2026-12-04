@@ -303,3 +303,15 @@ A private upper-first candidate must retain every actual source evaluation,
 strict bracket/root proof, fresh receipt and independent gate, and charge
 all actual work. This necessary-sign shortcut is not a proof of global root
 nonexistence or a waiver of an unresolved source bound.
+
+
+`SCIENCE03_SMOOTH_OUTER_QUALIFICATION.json` now qualifies the complete selected
+node1 CURRENT NEWBORN K1 physical flux in both domains, conditionally on the
+explicit guarded high-precision/analytic-disc contract. Whole-wall sorptivity
+max dominance,12 final panels, all22 attempts,18019visits, per-domain errors
+and genuine late refusal/fresh recovery are covered. The new finite Euler-ODE
+coefficient recurrence is algebraically equivalent to the original convolution;
+all41coefficients and33windows agree within their original enclosures. No
+physical clock, law or budget changes. Uniform old physical flux, full two-cell
+source/amount/both rows/inventory, native and coupled/application admission
+remain open; this is not complete flux or runtime qualification.
