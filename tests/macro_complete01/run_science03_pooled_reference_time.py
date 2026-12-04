@@ -33,6 +33,12 @@ def run(opt):
     assert (out/'own-component.bin').read_bytes()==capsule.read_bytes()
     cold=dest/'cold';cold.mkdir();r['cold']=command([exe,out/'own-component.bin','0'],cold);persist()
     assert r['cold']['returncode']==0 and r['cold']['stdout']==r['trial']['stdout'] and (cold/'own-component.bin').read_bytes()==capsule.read_bytes(),r['cold']
+    refused=dest/'late-refusal';refused.mkdir();r['late_refusal']=command([exe,capsule,'0','18948'],refused);persist()
+    assert r['late_refusal']['returncode']==0 and (refused/'own-component.bin').read_bytes()==capsule.read_bytes(),r['late_refusal']
+    retry=refused/'retry';retry.mkdir();r['retry']=command([exe,refused/'own-component.bin','0'],retry);persist()
+    assert r['retry']['returncode']==0 and r['retry']['stdout']==r['trial']['stdout'] and (retry/'own-component.bin').read_bytes()==capsule.read_bytes(),r['retry']
+    out=dest/'controls';out.mkdir();r['controls']=command([exe,capsule,'0','20000','1','256','controls'],out);persist()
+    assert r['controls']['returncode']==0 and r['controls']['seconds']<20 and (out/'own-component.bin').read_bytes()==capsule.read_bytes(),r['controls']
     r.update(production_changed=False,current198_runtime_integration=False,original_model_periods_launched=0,full_macro_goal_achieved=False)
     for p in (dest/'result.json',RAW/f'{opt}-result.json'):p.write_text(json.dumps(r,indent=2)+'\n')
     print(opt,r['trial']['stdout'])

@@ -1,0 +1,23 @@
+{
+  "authority_ref": "origin/integration/f-ci-canonical",
+  "previous": "58b274617dfe98d53be86a6dfa539da6c3275f85",
+  "current": "1fe792db48772b4598e13a98a4fd9d12f5446a96",
+  "source_tree": "5c488f2b7c16e9823b3b9701168227647d72da43",
+  "entire_src_tree_unchanged": true,
+  "changed_application_files": [
+    "app/hybrid_water/active_tillage43.py",
+    "app/hybrid_water/active_tillage48_cauchy_polish.py",
+    "app/hybrid_water/daily_coupling.py",
+    "app/hybrid_water/daily_host.py",
+    "app/hybrid_water/experimental_project.py",
+    "app/hybrid_water/original_output.py",
+    "app/hybrid_water/ria12_detailed_weather.py",
+    "app/hybrid_water/tillage_weather54.py",
+    "app/hybrid_water/tillage_weather_dispatch54.py"
+  ],
+  "all_changed_path_count": 265,
+  "macro_dependency_surface_changed_paths": [],
+  "canonical_merge_performed": false,
+  "application_qualification_inherited": false,
+  "scope": "Relevant src delta is empty. Nomacro tillage/weather app/docs/tests/evidence changes are recorded for later full integration; no unrelated periods selected."
+}
