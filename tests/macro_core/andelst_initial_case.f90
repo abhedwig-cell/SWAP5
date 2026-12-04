@@ -806,6 +806,7 @@ contains
     call resolve_original_fixed_crop_day(daily_crop,time,o_z-.5d0*o_dz,daily_view,daily_etref,status)
     call require(status==0.and.daily_view%valid,'fixed crop daily forcing view')
     f%substep_root%parameters=daily_crop%roots
+    f%substep_root%parameters%active_nodes=n
     canopy%crop_emerged=daily_view%canopy%crop_emerged;canopy%vegetation_cover_fraction=daily_view%canopy%vegetation_cover_fraction
     canopy%crop_factor=daily_view%canopy%crop_factor;canopy%co2_transpiration_factor=1d0
     call evaluate_daily_atmospheric_demand(demand_parameters,weather,daily_etref,canopy,dry_demand,status)
