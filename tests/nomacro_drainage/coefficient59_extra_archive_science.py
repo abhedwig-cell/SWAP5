@@ -15,7 +15,7 @@ STEM='COEFFICIENT59_CURRENT_FOUR_HOST_SCIENCE_ORIGINAL_CI_AND_COHERENT_RAW_V5'
 
 
 def audit():
- g=lambda *a:subprocess.check_output(['git',*a],cwd=R);head=g('rev-parse','HEAD').decode().strip();before=g('status','--porcelain=v1','--untracked-files=all','--ignored');assert not before
+ g=lambda *a:subprocess.check_output(['git',*a],cwd=R);head=g('rev-parse','HEAD').decode().strip();initial_status=g('status','--porcelain=v1','--untracked-files=all','--ignored');assert not initial_status
  assert not g('diff','--name-only',WINDOWS_SOURCE,head,'--','app','src','tools','reference')
  with ExitStack() as stack:
   extra=Archive(GitArchiveSource(R,DATA),STEM,stack)
@@ -66,5 +66,5 @@ def audit():
   for path,pin in inverse['production_files'].items():assert H(g('cat-file','blob',head+':'+path))==pin['sha256']
   for path,digest in inverse['unchanged_constitutive_numerical_and_calendar_owner_modules'].items():assert H(g('cat-file','blob',head+':'+path))==digest
   parent=parent_admission(head)
- assert g('rev-parse','HEAD').decode().strip()==head and g('status','--porcelain=v1','--untracked-files=all','--ignored')==before
+ assert g('rev-parse','HEAD').decode().strip()==head and g('status','--porcelain=v1','--untracked-files=all','--ignored')==initial_status
  return dict(status='CURRENT59_EXTRA_COHERENT_PUBLIC_REFUSALS_ORIGINAL_CI_SIX_PRIOR58_SOURCES_AND_TRUE58_ADMISSION_INDEPENDENT_GIT_SCIENCE_PASS_NOT_GLOBAL_QUALIFICATION',actual_reader_source=head,actual_base_reader_source=BASE_METHOD,actual_base_host_reports=reports,actual_coherent_public_native_refusals=coherent,original_Ubuntu_workflow=47396494284,original_Ubuntu_HTTP_logs=2,original_two_source_only_refusals_preserved=True,all_eight_source_interfaces_pass=True,actual_prior58_complete_source_provider_contexts=6,actual_immutable58_parent=parent,compiler_executions=0,model_executions=0,excluded_tillage9_model_periods=0,source_or_HEAD_projected=False,old_SOURCE_BUILD_or_reader_rebound=False,internal_donor_substep_rollback_claimed=False,all_stress_or_heat_energy_PDE_equivalence_claimed=False,canonical_admission=False)
