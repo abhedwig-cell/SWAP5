@@ -46,11 +46,15 @@ def selection(directory,selectors=None,original_output=True):
  if s.get('SWSOPHY')!=-1:return None
  if original_output is False:raise ValueError('External coefficient composition requires original output')
  domain=dict(SWMACRO={0},SWTILL={0},SWSOLU={0},SWHYST={0},SWSNOW={0},SWFROST={0},SWHEA={0,1},SWCALT={1,2},SWKIMPL={0,1},SWKMEAN=set(range(1,7)),SWDRA={1},SWBBCFILE={1},SWMETDETAIL={0},SWRAIN={0,1,2},SWETR={0,1},SWDIVIDE={0,1},SWDISCRVERT={0},SWCFBS={0})
+ if s.get('SWSOLU')==1:domain['SWSOLU']={1}
  for key,allowed in domain.items():
   if s.get(key,0 if key=='SWTILL' else None) not in allowed:raise ValueError('Unqualified external coefficient composition: '+key)
  if s.get('SWBR',0)!=0 or s.get('SWCROPSNM',0)!=0:raise ValueError('Unqualified external coefficient aquifer/nutrient composition')
  name=one(text,'BBCFIL',r"'[^']+'").strip("'");boundary=switches((directory/(name if name.lower().endswith('.bbc') else name+'.bbc')).read_text(encoding='cp1252'))
  if boundary.get('SWBOTB') not in (1,6):raise ValueError('External coefficient first batch requires original bottom1/6')
+ if s.get('SWSOLU')==1:
+  from coefficient56_chemical import require_selection
+  require_selection(s,boundary,text)
  if boundary['SWBOTB']==1 and (s['SWHEA'],s['SWCALT'])!=(1,2):raise ValueError('External coefficient groundwater requires existing analytical-temperature native owner')
  matches=re.findall(r'(?mi)^\s*TABNAMES\s*=\s*([^!\r\n]+)',text)
  if len(matches)!=1:raise ValueError('Missing/ambiguous external coefficient filenames')
@@ -62,14 +66,28 @@ def selection(directory,selectors=None,original_output=True):
  return dict(selectors=s,bottom=boundary['SWBOTB'],names=tokens,tables=tables,n_entries=len(tables[0]['rows']),layers=len(tables),policy=POLICY)
 
 def binding(project):
- details=dict(inputs=list(project.input_inventory),policy=POLICY,nodes=project.nodes)
+ details=dict(inputs=list(project.input_inventory),policy=getattr(project,'soil_table_policy',POLICY),nodes=project.nodes)
  numerical=getattr(project,'water_polish_policy','strict-water-always-polish-v1')
  if numerical!='strict-water-always-polish-v1':details['water_polish_policy']=numerical
  return H(json.dumps(details,sort_keys=True,separators=(',',':')).encode())
 
 def domain(project):
  q=selection(project.input_directory);s=q['selectors']
- return [55,project.nodes,q['layers'],q['n_entries'],s['SWKIMPL'],s['SWKMEAN'],s['SWHEA'],s['SWCALT'],s['SWETR'],s['SWDIVIDE']]
+ return [56 if s['SWSOLU']==1 else 55,project.nodes,q['layers'],q['n_entries'],s['SWKIMPL'],s['SWKMEAN'],s['SWHEA'],s['SWCALT'],s['SWETR'],s['SWDIVIDE']]
+
+
+def magic_for(project):
+ if selection(project.input_directory)['selectors']['SWSOLU']==1:
+  from coefficient56_chemical import MAGIC as chemical_magic
+  return chemical_magic
+ return MAGIC
+
+
+def tag_for(project):
+ if selection(project.input_directory)['selectors']['SWSOLU']==1:
+  from coefficient56_chemical import TAG as chemical_tag
+  return chemical_tag
+ return TAG
 
 def derivative_source(raw):
  assert H(raw)==ORIGINAL_MVG_SHA256
@@ -126,7 +144,7 @@ subroutine coefficient_capture_inputs()
 integer::table_words,words
 real(8),allocatable::values(:)
 integer(int64),allocatable::bits(:)
-if(swmacro/=0.or.swsolu/=0.or.swtill/=0.or.swsophy/=0.or..not.fl_use_tables) &
+if(swmacro/=0.or.swsolu/={q['selectors']['SWSOLU']}.or.swtill/=0.or.swsophy/=0.or..not.fl_use_tables) &
  error stop 'Foreign external coefficient runtime domain'
 if(numnod/={project.nodes}.or.numlay/={q['layers']}.or.n_entries/={q['n_entries']}) &
  error stop 'Foreign original external coefficient dimensions'
@@ -172,11 +190,11 @@ if(restoring)then
  read(unit,iostat=ios)tag,header,mirror,binding,mirror_binding,stored_clock,mirror_clock,bytes
  if(ios/=0)error stop 'Incomplete external coefficient input witness'
 else
- tag='{TAG.decode()}';header=expected;mirror=expected
+ tag='{tag_for(project).decode()}';header=expected;mirror=expected
  binding=input_binding;mirror_binding=input_binding
  stored_clock=clock;mirror_clock=clock;bytes={FOOTER.size}
 end if
-if(tag/='{TAG.decode()}'.or.any(header/=expected).or.any(mirror/=expected).or. &
+if(tag/='{tag_for(project).decode()}'.or.any(header/=expected).or.any(mirror/=expected).or. &
  binding/=input_binding.or.mirror_binding/=input_binding.or.bytes/={FOOTER.size}) &
  error stop 'Foreign external coefficient native input binding'
 if(.not.ieee_is_finite(stored_clock).or..not.ieee_is_finite(mirror_clock).or. &
@@ -191,15 +209,15 @@ end module
 
 def validate_candidate(raw,receipt,project):
  if not enabled(project):return
- if len(raw)<108+FOOTER.size+48 or raw[:8]!=MAGIC:raise ValueError('Foreign external coefficient native codec')
+ if len(raw)<108+FOOTER.size+48 or raw[:8]!=magic_for(project):raise ValueError('Foreign external coefficient native codec')
  root=raw[-108:]
  first,second=struct.unpack_from('<8i',root,0),struct.unpack_from('<8i',root,32)
  clock,wet,dry,wet_copy,dry_copy,size=struct.unpack_from('<5di',root,64)
  if list(first)!=root_domain(project) or first!=second or size!=108 or not all(map(math.isfinite,(clock,wet,dry))) or clock!=project.start_clock+receipt['day'] or not 0<=wet<=1 or not 0<=dry<=1 or (wet,dry)!=(wet_copy,dry_copy) or [wet,dry]!=receipt.get('weather_root_memory'):raise ValueError('Foreign external coefficient saved root-stress carry')
  raw=raw[:-108]
- if len(raw)<FOOTER.size+48 or raw[:8]!=MAGIC:raise ValueError('Foreign external coefficient native codec')
+ if len(raw)<FOOTER.size+48 or raw[:8]!=magic_for(project):raise ValueError('Foreign external coefficient native codec')
  values=FOOTER.unpack(raw[-FOOTER.size:]);tag,*rest=values
- if tag!=TAG or list(rest[:10])!=domain(project) or rest[:10]!=rest[10:20] or rest[20]!=binding(project).encode() or rest[21]!=rest[20] or rest[-1]!=FOOTER.size:raise ValueError('Foreign external coefficient native input binding')
+ if tag!=tag_for(project) or list(rest[:10])!=domain(project) or rest[:10]!=rest[10:20] or rest[20]!=binding(project).encode() or rest[21]!=rest[20] or rest[-1]!=FOOTER.size:raise ValueError('Foreign external coefficient native input binding')
  clock=project.start_clock+receipt['day']
  if rest[22]!=clock or rest[23]!=clock:raise ValueError('Foreign external coefficient native clock')
  q=selection(project.input_directory);words=6*q['n_entries']*q['layers']+12*project.nodes
@@ -212,13 +230,15 @@ def enabled(project):
  if not project.input_directory or project.macro:return False
  q=selection(project.input_directory,original_output=project.original_output)
  if q is None:return False
- if project.soil_table_policy!=POLICY:raise ValueError('External coefficient input requires explicit corrected coefficient policy')
+ from coefficient56_sorption_polish import POLICY as SORPTION_POLICY,require_project as require_sorption
+ if project.soil_table_policy not in (POLICY,SORPTION_POLICY):raise ValueError('External coefficient input requires explicit corrected coefficient policy')
+ if project.soil_table_policy==SORPTION_POLICY:require_sorption(project)
  if project.time_step_policy!='original-adaptive-day-seed-v1':raise ValueError('External coefficient composition requires original adaptive time policy')
  return True
 
 def root_domain(project):
  q=selection(project.input_directory);s=q['selectors']
- return [55,project.nodes,q['layers'],q['n_entries'],s['SWKIMPL'],s['SWKMEAN'],s['SWHEA'],s['SWCALT']]
+ return [56 if s['SWSOLU']==1 else 55,project.nodes,q['layers'],q['n_entries'],s['SWKIMPL'],s['SWKMEAN'],s['SWHEA'],s['SWCALT']]
 
 ROOT_MODULE='hybrid_external_coefficient_root55'
 
@@ -233,7 +253,7 @@ def root_source(project):
 def metadata(project):
  if not enabled(project):return None
  q=selection(project.input_directory)
- return dict(policy=POLICY,native_codec=MAGIC.decode(),input_binding=binding(project),input_domain=domain(project),root_domain=root_domain(project),backend_sha256=H(Path(__file__).read_bytes()),native_provider_sha256=H(native_source(project).encode('cp1252')),root_provider_sha256=H(root_source(project).encode('cp1252')),original_derivative_preimage_sha256=ORIGINAL_MVG_SHA256,actual_input_bit_words=6*q['n_entries']*q['layers']+12*project.nodes,static_inputs_compared_never_restored=True,original_root_stress_carry=True,new_physical_store=False)
+ return dict(policy=project.soil_table_policy,native_codec=magic_for(project).decode(),input_binding=binding(project),input_domain=domain(project),root_domain=root_domain(project),backend_sha256=H(Path(__file__).read_bytes()),native_provider_sha256=H(native_source(project).encode('cp1252')),root_provider_sha256=H(root_source(project).encode('cp1252')),original_derivative_preimage_sha256=ORIGINAL_MVG_SHA256,actual_input_bit_words=6*q['n_entries']*q['layers']+12*project.nodes,static_inputs_compared_never_restored=True,original_root_stress_carry=True,new_physical_store=False)
 
 def implicit_selection(selectors,boundary):
  if selectors['SWKIMPL']==0:return None
@@ -250,7 +270,7 @@ def render_macro(text,project):
  first=text.index('    subroutine hybrid_macro_checkpoint(');last=text.index('    end subroutine hybrid_macro_checkpoint',first);body=text[first:last]
  magics=re.findall(r"'(S5[A-Z0-9]{6})'",body)
  assert len(magics)==2 and len(set(magics))==1
- body=body.replace("'"+magics[0]+"'","'"+MAGIC.decode()+"'")
+ body=body.replace("'"+magics[0]+"'","'"+magic_for(project).decode()+"'")
  anchor='      use MOD_grid, only: numnod';assert body.count(anchor)==1
  body=body.replace(anchor,'      use '+MODULE+',only:coefficient_capture_inputs,coefficient_checkpoint\n      use '+ROOT_MODULE+',only:weather_root_checkpoint\n'+anchor,1)
  anchor='      if (restoring) then';assert body.count(anchor)==1;body=body.replace(anchor,'      call coefficient_capture_inputs()\n'+anchor,1)

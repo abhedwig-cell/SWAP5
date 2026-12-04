@@ -132,8 +132,8 @@ def age_identity(original,project):
 
 
 def magic(project):
-    from external_coefficients55 import enabled as coefficient_enabled,MAGIC as COEFFICIENT_MAGIC
-    if coefficient_enabled(project):return COEFFICIENT_MAGIC
+    from external_coefficients55 import enabled as coefficient_enabled,magic_for as coefficient_magic
+    if coefficient_enabled(project):return coefficient_magic(project)
     from implicit_ria12_state import selected as ria12_implicit_selected,native_magic as ria12_implicit_magic
     ria12_implicit=ria12_implicit_selected(project)
     if ria12_implicit is not None:return ria12_implicit_magic(ria12_implicit)

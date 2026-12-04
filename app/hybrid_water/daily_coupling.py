@@ -229,6 +229,12 @@ def validate_bundle(bundle, reference, project):
     from coefficient55_affine_polish import metadata as coefficient_affine_metadata,validate_sources as validate_coefficient_affine_sources
     if identity.get('coefficient55_affine_polish')!=coefficient_affine_metadata(project):raise ValueError('Foreign affine coefficient55 Newton policy')
     validate_coefficient_affine_sources(bundle,reference,project)
+    from coefficient56_sorption_polish import metadata as coefficient_sorption_metadata,validate_sources as validate_sorption_sources
+    if identity.get('coefficient56_sorption_polish')!=coefficient_sorption_metadata(project):raise ValueError('Foreign coefficient56 sorption numerical policy')
+    validate_sorption_sources(bundle,project)
+    from coefficient56_chemical_state import metadata as coefficient_native_state_metadata,validate_sources as validate_native_state_sources
+    if identity.get('coefficient56_native_constitutive_witness')!=coefficient_native_state_metadata(project):raise ValueError('Foreign coefficient56 native constitutive witness')
+    validate_native_state_sources(bundle,project)
     implicit_saturation=implicit_saturation_metadata(project)
     if identity.get('implicit_saturation_derivative')!=implicit_saturation:
         raise ValueError('Foreign original implicit saturated conductivity derivative policy')

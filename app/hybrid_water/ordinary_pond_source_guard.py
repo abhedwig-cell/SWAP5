@@ -31,7 +31,8 @@ def validate(bundle, project, identity):
         if type(step) is not bool:
             raise ValueError('Foreign ordinary implicit original output source form')
         form = ('cde' if project.solute else 'water')+('-step' if step else '')
-    if project.solute and identity['original_output'].get('native_codec') == 'S5IOC001':
+    from coefficient56_chemical import enabled as coefficient_cde_enabled
+    if project.solute and (identity['original_output'].get('native_codec') == 'S5IOC001' or coefficient_cde_enabled(project)):
         # The original dense daily CDE route adds private solute output state,
         # but its HeadCalc has the ordinary water trial body, not a subdaily
         # CDE output-clock trial. Bind that choice to actual original inputs.

@@ -430,9 +430,10 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
     soil=ORIGINAL_SOIL_TABLE_POLICY if soil_table_policy is None else soil_table_policy
     if soil not in SOIL_TABLE_POLICIES:raise ValueError('Unknown original soil-table interpolation policy')
     from external_coefficients55 import POLICY as COEFFICIENT_POLICY
-    if report['selectors']['SWSOPHY']==-1 and soil!=COEFFICIENT_POLICY:raise ValueError('External coefficient input requires explicit corrected coefficient policy')
-    if soil==COEFFICIENT_POLICY and report['selectors']['SWSOPHY']!=-1:raise ValueError('External coefficient policy requires SWSOPHY=-1')
-    if soil not in (ORIGINAL_SOIL_TABLE_POLICY,COEFFICIENT_POLICY) and report['selectors']['SWSOPHY']!=1:
+    from coefficient56_sorption_polish import POLICY as SORPTION_POLICY
+    if report['selectors']['SWSOPHY']==-1 and soil not in (COEFFICIENT_POLICY,SORPTION_POLICY):raise ValueError('External coefficient input requires explicit corrected coefficient policy')
+    if soil in (COEFFICIENT_POLICY,SORPTION_POLICY) and report['selectors']['SWSOPHY']!=-1:raise ValueError('External coefficient policy requires SWSOPHY=-1')
+    if soil not in (ORIGINAL_SOIL_TABLE_POLICY,COEFFICIENT_POLICY,SORPTION_POLICY) and report['selectors']['SWSOPHY']!=1:
         raise ValueError('Soil-table policy requires active SWSOPHY1')
     if chemical!=LEGACY_SOLUTE_STEP_POLICY and not report['solute']:
         raise ValueError('Chemical substep policy requires active SWSOLU1')
@@ -485,8 +486,8 @@ def validate(project):
 
 
 def auxiliary_magic(project):
-    from external_coefficients55 import enabled as coefficient_enabled,MAGIC as COEFFICIENT_MAGIC
-    if coefficient_enabled(project):return COEFFICIENT_MAGIC
+    from external_coefficients55 import enabled as coefficient_enabled,magic_for as coefficient_magic
+    if coefficient_enabled(project):return coefficient_magic(project)
     from active_tillage43 import enabled as tillage_enabled,magic_for as tillage_magic
     if tillage_enabled(project):return tillage_magic(project)
     from root_mass_reference import enabled as root_reference_enabled,MAGIC as ROOT_REFERENCE_MAGIC

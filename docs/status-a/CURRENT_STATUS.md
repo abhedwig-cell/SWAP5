@@ -1,5 +1,50 @@
 # SWAP5 Status-A current status
 
+## Bounded CDE56 science qualified; current source admission pending (2026-12-04)
+
+The original external-coefficient/CDE composition passes24 full35 contexts on
+Windows/Ubuntu O0/O2:840 primary days and72 exact complete native/user-output
+cold windows. Actual Git archive rereading independently verifies water/solute
+prefix budgets,29832 native water/CML/CMSY nodes,9944 original analytical
+thermal nodes,432 compiled native refusals,96 genuine controls and192 public
+endpoints. One additional coherent-carrier public constitutive refusal prevents
+readiness, advancement and publication. Original nonlinear-stock failure,
+pre-guard readiness gap and operational/observer failures remain preserved.
+The generic zero-compiler label in original public reports omits support C
+publisher builds; dedicated accounting explicitly corrects that claim without
+rewriting original bytes. Physical Fortran models were not rebuilt by those
+public controls. All14 earlier Windows water55 donor sources, unreplaced
+objects/modules/library and kernel sources match their original bytes in a
+source-only preservation check, with no model or compiler execution.
+
+Scientific receipt: `COEFFICIENT56_QUALIFICATION_RECEIPT_V1.json`, retained at
+`402115c6b0db73acf8c6f9f514cb12dbee397036`. Current56 source ownership is
+implemented and unsealed; current PUBLIC/PUBLICATION, genuine negatives and
+canonical admission remain pending. These labelled software fixtures establish
+no field calibration, numerical-heat PDE equivalence or global completion.
+Fixed RC3 readiness stays bounded; functional completeness remains
+PARTIAL_DENOMINATOR_UNKNOWN and whole scientific equivalence NOT_QUALIFIED.
+SWTILL1 with SWBOTB9 stays excluded. Earlier sections retain their historical
+checkpoint labels.
+
+## Actual coefficient55 admission and next CDE composition56 (2026-12-04)
+
+Canonical `5a81ad9260fffcb4a6636714314481a4a8f87633` admits PR1848 with
+the exact qualified candidate tree. Actual C/S/M gates,17 PR workflows and
+32 original HTTP job logs, six canonical workflows and seven original logs
+pass. Admission is retained at `0caeea2b4d4c7d43c556e696185a18a960905719`;
+`COEFFICIENT55_MERGE_RECEIPT_V1.json` is the current bounded authority.
+The28 dual-host full35 contexts qualify980 primary days and84 complete
+native/user-output cold windows. Historical field coefficient data remain
+unavailable; these are explicitly labelled software fixtures.
+
+The next56 original CDE state composition is selected and its contract recorded;
+it has no qualification or canonical admission. Fixed RC3 readiness stays
+bounded, functional completeness PARTIAL_DENOMINATOR_UNKNOWN and whole
+scientific equivalence NOT_QUALIFIED. SWTILL1 with SWBOTB9 stays excluded.
+Earlier paragraphs below describe their historical checkpoints.
+
+
 ## Dual-host coefficient55 scientific qualification; current admission pending (2026-12-04)
 
 The selected original-derived external-coefficient batch now passes28 full35

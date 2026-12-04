@@ -1,0 +1,95 @@
+{
+  "status": "ALL12_WINDOWS_SHORT_CDE56_CONTEXTS_LEDGER_NATIVE_OUTPUT_AND_INDEPENDENT_LAWS_PASS_NATIVE_ADMISSION_WITNESS_PENDING",
+  "new_cohort_contexts": [
+    {
+      "optimization": "O0",
+      "name": "closed-analytical-implicit-mean6-conservative-cde",
+      "actual_source": "d1768853e60be19b0df8f1fd7d2fd6f1aaa4082e",
+      "actual_BUILD_sha256": "dbd2c291b14d35a1b1f9534e4701cfabadc7e30d55542ba305a573c6618a0089",
+      "maximum_native_inventory_error": 3.3306690738754696e-16,
+      "analytical_temperature_nodes": 339
+    },
+    {
+      "optimization": "O0",
+      "name": "closed-analytical-implicit-mean6-reactive-cde",
+      "actual_source": "d1768853e60be19b0df8f1fd7d2fd6f1aaa4082e",
+      "actual_BUILD_sha256": "c40e5d03c2bcf718383a9f6d400bdea3a25337da4a9e79308b45267cd19aec03",
+      "maximum_native_inventory_error": 3.055333763768431e-13,
+      "analytical_temperature_nodes": 339
+    },
+    {
+      "optimization": "O0",
+      "name": "closed-numerical-explicit-mean3-conservative-cde",
+      "actual_source": "d1768853e60be19b0df8f1fd7d2fd6f1aaa4082e",
+      "actual_BUILD_sha256": "2ef8bc5154530623fe6fe54f7bab40eb87d564b9326601cbea33718595ae12d1",
+      "maximum_native_inventory_error": 3.3306690738754696e-16,
+      "analytical_temperature_nodes": 0
+    },
+    {
+      "optimization": "O0",
+      "name": "closed-numerical-explicit-mean3-reactive-cde",
+      "actual_source": "d1768853e60be19b0df8f1fd7d2fd6f1aaa4082e",
+      "actual_BUILD_sha256": "108441e196a22fd1fbf7d27c5d8489ced1ce7c6bab2628107ff7950194937191",
+      "maximum_native_inventory_error": 3.552713678800501e-13,
+      "analytical_temperature_nodes": 0
+    },
+    {
+      "optimization": "O2",
+      "name": "closed-constant-implicit-mean4-reactive-cde",
+      "actual_source": "d1768853e60be19b0df8f1fd7d2fd6f1aaa4082e",
+      "actual_BUILD_sha256": "f6feaf9e70264f69f20bb9e406fb8bcde85b26ada80fda2b674e6fbbf567e22b",
+      "maximum_native_inventory_error": 7.815970093361102e-14,
+      "analytical_temperature_nodes": 0
+    },
+    {
+      "optimization": "O2",
+      "name": "closed-analytical-implicit-mean6-conservative-cde",
+      "actual_source": "d1768853e60be19b0df8f1fd7d2fd6f1aaa4082e",
+      "actual_BUILD_sha256": "1ac7080db7c5b4e84729cee83f02a9b1990b5239defa9546d3669cbbcc742226",
+      "maximum_native_inventory_error": 3.3306690738754696e-16,
+      "analytical_temperature_nodes": 339
+    },
+    {
+      "optimization": "O2",
+      "name": "closed-analytical-implicit-mean6-reactive-cde",
+      "actual_source": "d1768853e60be19b0df8f1fd7d2fd6f1aaa4082e",
+      "actual_BUILD_sha256": "a90e56b97aa314415d2074acc6b295772f61870b16e844affcf16f7f383de4cb",
+      "maximum_native_inventory_error": 3.055333763768431e-13,
+      "analytical_temperature_nodes": 339
+    },
+    {
+      "optimization": "O2",
+      "name": "closed-numerical-explicit-mean3-conservative-cde",
+      "actual_source": "d1768853e60be19b0df8f1fd7d2fd6f1aaa4082e",
+      "actual_BUILD_sha256": "3565dfa7b34bfda74eac02135b3c701b1096c1bbf0b144b72c47590e07b3c2d5",
+      "maximum_native_inventory_error": 3.3306690738754696e-16,
+      "analytical_temperature_nodes": 0
+    },
+    {
+      "optimization": "O2",
+      "name": "closed-numerical-explicit-mean3-reactive-cde",
+      "actual_source": "d1768853e60be19b0df8f1fd7d2fd6f1aaa4082e",
+      "actual_BUILD_sha256": "3572fe8da0cc5c31ddb6d9c7f6cc833a3753fa07ec456bc1f5686cd84856d7ee",
+      "maximum_native_inventory_error": 3.552713678800501e-13,
+      "analytical_temperature_nodes": 0
+    }
+  ],
+  "earlier_actual_constant_contexts": [
+    "coefficient56-feedback-O0-conservative-v1",
+    "coefficient56-feedback-O2-conservative-v1",
+    "coefficient56-polish-O0-reactive-v1"
+  ],
+  "positive_short_contexts": 12,
+  "positive_short_model_days": 36,
+  "exact_short_native_output_cold_windows": 12,
+  "unqualified_original_reactive_B0_days_separate": 3,
+  "original_component_exact_derivatives": 120,
+  "original_component_compiled_refusals": 64,
+  "real_sorption_loop_O0_O2_original_residual": 0.008431086816084704,
+  "real_sorption_loop_O0_O2_corrected_residual": 5.684064330324645e-13,
+  "real_loop_genuine_failure_controls": 4,
+  "CMSY_and_conserved_mass_not_adjusted": true,
+  "qualified_full35_contexts": 0,
+  "native_readiness_gap": "REAL_COMPILED_FINITE_CML_CMSY_INCONSISTENCY_REACHED_READY_GAP_NOT_QUALIFIED",
+  "canonical_admission": false
+}
