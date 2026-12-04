@@ -62,10 +62,10 @@ program science03_pooled_window_point_probe
     0.12151857068790318468941480907247662595666934569_real128, &
     0.0801580871597602098056332770628543095836977853946_real128, &
     0.0351194603317518630318328761381917806197056092771_real128]
-  integer::external,nf,g,ep,jd,jp,visited,failed_at
+  integer::external,nf,g,ep,jd,jp,visited,failed_at,panel_domain(3)
   real(real128)::A(2),B(2),C(2),D(2),entry(2),old_width(2),end_width(2),phi_sum(2),rate_sum(2),inner_error(2)
   real(real128)::cover_sum(2),cover_error(2),span,last,qday,u,lo,hi,split,weight,jac,old_phi,old_D,bulk_D,Dtop,width_cm
-  real(real128)::wp,cp,w0,c0
+  real(real128)::wp,cp,w0,c0,panel_bounds(2,3)
   type(reference_disc_t)::Jdisc
   logical::complete
   call get_command_argument(1,capsule);call get_command_argument(2,arg);read(arg,*)query
@@ -144,9 +144,15 @@ program science03_pooled_window_point_probe
       enddo
     endif
   enddo
-  external=external+3
   split=sqrt((qday-entry(2))/(qday-entry(1)))
   call require(entry(1)<entry(2).and.split>0.and.split<1,'actual coupled entry split')
+  do jp=1,3
+    external=external+1;panel_domain(jp)=1;panel_bounds(:,jp)=[0._real128,split]
+    if(jp==2)panel_bounds(:,jp)=[split,1._real128]
+    if(jp==3)then
+      panel_domain(jp)=2;panel_bounds(:,jp)=[0._real128,1._real128]
+    endif
+  enddo
   call prepare_pooled_birth_point_source_owner(state,config,physical,owner,prepared_owner,cap-external)
   call require(prepared_owner%available.and.owner%ready(),'owned full-profile preparation')
   write(*,'(a,3i10,es46.36e4)')'PROFILE_PREP ',external,owner%work_used(),external+owner%work_used(),split
@@ -175,12 +181,7 @@ program science03_pooled_window_point_probe
   enddo
   if(complete)then
     do jp=1,3
-      jd=1;lo=0;hi=split
-      if(jp==2)then
-        lo=split;hi=1
-      else if(jp==3)then
-        jd=2;lo=0;hi=1
-      endif
+      jd=panel_domain(jp);lo=panel_bounds(1,jp);hi=panel_bounds(2,jp)
       do k=1,14
         u=(lo+hi)/2+(hi-lo)*gx(k)/2;weight=(hi-lo)*gw(k)/2
         call evaluate_owned_pooled_root(owner,state,config,physical,1,jd,u,0._real128,root_result)
