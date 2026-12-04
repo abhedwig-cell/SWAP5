@@ -9,7 +9,7 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 def control(text,key,value):
  pattern=r'(?mi)^([ \t]*'+re.escape(key)+r'[ \t]*=[ \t]*)([^!\r\n]+)'
  if not re.search(pattern,text):
-  if key not in ('SWTILL',):raise ValueError('Missing actual parent selector: '+key)
+  if key not in ('SWTILL','NUM_DECIMALS','FLPRINTDT'):raise ValueError('Missing actual parent selector: '+key)
   return text+'\n'+key+' = '+value+'\n'
  result,n=re.subn(pattern,lambda m:m[1]+value+' ',text)
  if n!=1:raise ValueError('Ambiguous actual parent selector: '+key)
