@@ -1,0 +1,83 @@
+{
+  "outcome": "ORIGINAL_CALCGWL_SURFACE_INDEX_PRIORITY_DEFECT_COMPONENT_CONFIRMED_O0_O2",
+  "scope": "Actual same-state refusal and original source component controls only; no corrected core implementation or trajectory admission.",
+  "statistics": [
+    {
+      "optimization": "O0",
+      "original_component_rows": 21,
+      "nearby_source_top_nodes": [
+        22.0,
+        22.0,
+        22.0,
+        22.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "corrected_top_nodes": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actual_gap_deficit_cm": 0.00011186342516772418,
+      "critical_volume_cm": 0.1,
+      "negative_controls_exact": 14,
+      "point_rows_sha256": "6bf9b7bfb68f7eae77b5411b492adb54500d390bc66082110be62684c2dbecba",
+      "natural_refusal_owner_exact": true
+    },
+    {
+      "optimization": "O2",
+      "original_component_rows": 21,
+      "nearby_source_top_nodes": [
+        22.0,
+        22.0,
+        22.0,
+        22.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "corrected_top_nodes": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actual_gap_deficit_cm": 0.00011186342516772418,
+      "critical_volume_cm": 0.1,
+      "negative_controls_exact": 14,
+      "point_rows_sha256": "6bf9b7bfb68f7eae77b5411b492adb54500d390bc66082110be62684c2dbecba",
+      "natural_refusal_owner_exact": true
+    }
+  ],
+  "authority": {
+    "original_calcgwl_sha256": "d7649f02bf6cd629cc7eceb1c761a6c38d6f0adf0d0c072c7aaab3af4562f5eb",
+    "original_source_archive_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+    "manual_pdf_sha256": "1cf1c350870fc7f7923dc17878fefa0dd2dc58b40fffb34b8d255d5a7fd2a82e",
+    "manual_text_sha256": "f286d536a5bedb6cf90bcd8d47802aa5710ce960f43a92106b9caf4ca36e6849",
+    "printed_page": 102
+  },
+  "contract": "A found saturated surface cell below the critical separating deficit must follow the existing saturated continuation. Exhausted index is a termination only if no saturated cell was found. Other volume/head/flux/stock rules unchanged.",
+  "qualification_scope": "Only originalCALCGWL/caller compiled O0/O2, other original donor objects verified O2.127CLI wrapper failure retained;128uses original CLI and reaches all21points. No dynamic model steps.",
+  "archive": {
+    "path": "PRIORITY04_SURFACE_CONNECTION_CONTRACT_EVIDENCE.zip",
+    "bytes": 841955,
+    "sha256": "982eb25c8bd5aadaedf467dd73df70cc1434e2241ac8ef012e0ef7055b3f053b",
+    "identities": 462,
+    "unique_bodies": 230,
+    "all_members_fully_read_and_verified": true
+  },
+  "next_batch": "Implement one-condition physical restoration under explicit509401immutable input identity. Qualify actual509301origin transfer, same-state rates, negative/rollback/directretry and own cold under O0/O2and20sroute cap; no full-prefix relabelling.",
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}
