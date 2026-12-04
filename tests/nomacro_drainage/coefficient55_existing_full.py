@@ -16,7 +16,8 @@ def main():
  feedback=json.loads((a.feedback/'RESULT.json').read_bytes());build_raw=(a.build/'BUILD.json').read_bytes()
  assert feedback['actual_BUILD_sha256']==H(build_raw) and feedback['trajectory']['days']==3
  project=m.e.load(a.inputs,original_output=True,soil_table_policy=POLICY);meta,_=m.validate_bundle(a.build,a.reference_work,project)
- a.output.mkdir();q=dict(status='RUNNING_NEW35_DAY_EXTERNAL_COEFFICIENT55_SCOPE_NOT_ADMITTED',actual_current_reader=head,actual_binary_producer=feedback['actual_source'],actual_BUILD_sha256=H(build_raw),optimization=feedback['optimization'],retained_three_day_feedback=str(a.feedback),retained_feedback_RESULT_sha256=H((a.feedback/'RESULT.json').read_bytes()),selected_new_primary_days=35,unchanged_qualified_full35_day_periods_reexecuted=0,compiler_executions=0,old_BUILD_or_native_bytes_rebound=False,canonical_admission=False)
+ producer=feedback['actual_binary_producer'] if 'actual_binary_producer' in feedback else feedback['actual_source']
+ a.output.mkdir();q=dict(status='RUNNING_NEW35_DAY_EXTERNAL_COEFFICIENT55_SCOPE_NOT_ADMITTED',actual_current_reader=head,actual_binary_producer=producer,actual_BUILD_sha256=H(build_raw),optimization=feedback['optimization'],retained_three_day_feedback=str(a.feedback),retained_feedback_RESULT_sha256=H((a.feedback/'RESULT.json').read_bytes()),selected_new_primary_days=35,unchanged_qualified_full35_day_periods_reexecuted=0,compiler_executions=0,old_BUILD_or_native_bytes_rebound=False,canonical_admission=False)
  save=lambda:(a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n',encoding='utf8');save()
  try:
   q['trajectory'],data=m.trajectory(a.build,a.reference_work,project,a.output/'trajectory',35,{2,4,7,9,30,34,35},300);save()
