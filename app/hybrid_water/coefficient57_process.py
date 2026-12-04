@@ -18,6 +18,9 @@ def descriptor(selectors, boundary, text):
             raise ValueError('Unsupported external coefficient/process57: ' + key)
     if bottom not in (1, 6):
         raise ValueError('External coefficient/process57 requires bottom1/6')
+    if kind == 2 and selectors.get('SWKIMPL') != 0:
+        from implicit_conductivity_admission import AGE_REFUSAL
+        raise ValueError(AGE_REFUSAL)
     if bottom == 1 and (selectors.get('SWHEA'), selectors.get('SWCALT')) != (1, 2):
         raise ValueError('External coefficient/process57 groundwater requires numerical heat1/2')
     from experimental_project import one

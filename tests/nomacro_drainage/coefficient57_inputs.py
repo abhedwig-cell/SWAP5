@@ -8,13 +8,14 @@ def create(base,chemical,output):
  assert not output.exists();output.mkdir()
  head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip()
  water=json.loads((base/'SOURCE.json').read_bytes());chem=json.loads((chemical/'SOURCE.json').read_bytes());rows=[]
- parents=['closed-constant-implicit-mean4','closed-analytical-implicit-mean6','groundwater-implicit-numerical-mean2','groundwater-explicit-numerical-mean5']
+ parents=['closed-constant-explicit-mean1','closed-numerical-explicit-mean3','groundwater-implicit-numerical-mean2','groundwater-explicit-numerical-mean5']
  def assign(text,key,value):
   pattern=r'(?mi)^(\s*'+key+r'\s*=\s*)[^!\r\n]+'
   text,n=re.subn(pattern,lambda m:m[1]+str(value)+' ',text);assert n==1,key;return text
  for index,parent in enumerate(parents):
   source=next(v for v in water['rows'] if v['name']==parent)
   for kind in (['age'] if parent.startswith('closed') else ['age','conservative-cde','reactive-cde']):
+   if kind=='age' and parent=='groundwater-implicit-numerical-mean2':continue
    name=parent+'-'+kind;target=output/name;target.mkdir();before={}
    for name_,digest in source['inventory'].items():
     raw=(base/parent/name_).read_bytes();assert H(raw)==digest
