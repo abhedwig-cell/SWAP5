@@ -18,6 +18,7 @@ def run(opt):
     for label in ('src/process/macropore/mod_macropore_pooled_contact_path.f90','src/process/macropore/mod_macropore_pooled_geometry_integral.f90',
         'src/process/macropore/mod_macropore_reference_disc.f90','src/process/macropore/mod_macropore_pooled_reference.f90',
         'src/process/macropore/mod_macropore_reference_endpoint_root.f90','src/process/macropore/mod_macropore_pooled_reference_factored.f90',
+        'src/process/macropore/mod_macropore_pooled_reference_birth_window.f90',
         'src/process/macropore/mod_macropore_pooled_reference_time.f90','src/process/macropore/mod_macropore_material_exchange.f90','src/process/macropore/mod_macropore_material_point_bounds.f90',
         'src/process/macropore/mod_macropore_pooled_point_source.f90','tests/macro_complete01/science03_pooled_point_source_probe.f90'):
         p=REPO/label;s=worker/p.name;s.write_bytes(p.read_bytes());obj=worker/(p.stem+'.o');cr=command([COMPILER,*flags,'-c',s,'-o',obj],worker)

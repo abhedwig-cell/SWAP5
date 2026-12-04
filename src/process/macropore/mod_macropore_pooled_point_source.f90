@@ -11,7 +11,7 @@ module mod_macropore_pooled_point_source
   private
   type,public::pooled_point_source_owner_t
     private
-    logical::valid=.false.,window_enabled=.false.
+    logical::valid=.false.,window_enabled=.false.,birth_window_enabled=.false.
     integer::used=0,limit=0
     type(macropore_continuation_state_t)::candidate
     type(macropore_history_reference_config_t)::config
@@ -34,8 +34,10 @@ module mod_macropore_pooled_point_source
     logical::increment_available=.false.
     real(real64)::reference_increment=0
     real(real128)::increment_error=0
+    integer::birth_chart_work=0,generic_window_work=0
   end type
   public::prepare_pooled_point_source_owner,prepare_pooled_window_point_source_owner,evaluate_owned_pooled_point
+  public::prepare_pooled_birth_point_source_owner
 contains
   pure logical function owner_ready(self)
     class(pooled_point_source_owner_t),intent(in)::self
@@ -63,7 +65,16 @@ contains
     integer,intent(in)::work_limit
     call prepare_owner_impl(candidate,config,physical,owner,report,work_limit,.true.)
   end subroutine
-  subroutine prepare_owner_impl(candidate,config,physical,owner,report,work_limit,window_enabled)
+  subroutine prepare_pooled_birth_point_source_owner(candidate,config,physical,owner,report,work_limit)
+    type(macropore_continuation_state_t),intent(in)::candidate
+    type(macropore_history_reference_config_t),intent(in)::config
+    type(macropore_material_exchange_request_t),intent(in)::physical
+    type(pooled_point_source_owner_t),intent(out)::owner
+    type(pooled_point_source_report_t),intent(out)::report
+    integer,intent(in)::work_limit
+    call prepare_owner_impl(candidate,config,physical,owner,report,work_limit,.true.,.true.)
+  end subroutine
+  subroutine prepare_owner_impl(candidate,config,physical,owner,report,work_limit,window_enabled,birth_window_enabled)
     type(macropore_continuation_state_t),intent(in)::candidate
     type(macropore_history_reference_config_t),intent(in)::config
     type(macropore_material_exchange_request_t),intent(in)::physical
@@ -71,10 +82,12 @@ contains
     type(pooled_point_source_report_t),intent(out)::report
     integer,intent(in)::work_limit
     logical,intent(in)::window_enabled
+    logical,intent(in),optional::birth_window_enabled
     type(pooled_reference_report_t)::prep
     integer::i,n,fee
     real(real128)::distance,sigma
     owner=pooled_point_source_owner_t();report=pooled_point_source_report_t();owner%limit=work_limit;owner%window_enabled=window_enabled
+    if(present(birth_window_enabled))owner%birth_window_enabled=birth_window_enabled
     if(work_limit<1.or.work_limit>20000.or..not.candidate%ready())return
     if(.not.allocated(candidate%material_history))return
     if(candidate%material_history%schema/=3)return
@@ -185,7 +198,25 @@ contains
         if(.not.room(owner))then
           result%status=2;result%stage='reference-window';goto 900
         endif
-        call evaluate_pooled_reference_window(owner%contexts(node),clock%birth_day,qday,2d-15,increment,owner%limit-owner%used)
+        if(owner%birth_window_enabled)then
+          call evaluate_pooled_reference_birth_window(owner%contexts(node),clock%birth_day,qday,2d-15,increment,owner%limit-owner%used)
+          local%birth_chart_work=increment%work_used
+          owner%used=owner%used+increment%work_used
+          ! Unsupported chart families may use the established generic route.
+          ! All attempted work remains charged to this same source proposal.
+          ! Numerical precision/panel/work refusal never grants a second try.
+          if(.not.increment%available.and.increment%status==POOLED_REFERENCE_UNSUPPORTED)then
+            if(.not.room(owner))then
+              result%status=2;result%stage='reference-window';goto 900
+            endif
+            call evaluate_pooled_reference_window(owner%contexts(node),clock%birth_day,qday,2d-15,increment,owner%limit-owner%used)
+            local%generic_window_work=increment%work_used
+          else
+            increment%work_used=0
+          endif
+        else
+          call evaluate_pooled_reference_window(owner%contexts(node),clock%birth_day,qday,2d-15,increment,owner%limit-owner%used)
+        endif
         owner%used=owner%used+increment%work_used
         if(.not.increment%available)then
           result%status=increment%status;result%stage='reference-window';goto 900
