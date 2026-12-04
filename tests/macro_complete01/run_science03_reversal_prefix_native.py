@@ -6,12 +6,14 @@ from run_science03_geometry import RES
 from run_science03_cold_material import PREVIOUS
 RAW=PREVIOUS.parent/'reversal-prefix-native'
 
-def run(opt):
-    RAW.mkdir(exist_ok=True)
+def run(opt,node='1'):
+    node=int(node);assert node in (1,2)
+    raw=RAW if node==1 else PREVIOUS.parent/'clipped-prefix-native'
+    raw.mkdir(exist_ok=True)
     i=1
-    while (RAW/f'{opt}-{i:03d}').exists():i+=1
-    dest=RAW/f'{opt}-{i:03d}';dest.mkdir()
-    worker=Path(RES[opt]['path'])/f'worker-science03-reversal-prefix-native-{i:03d}';worker.mkdir()
+    while (raw/f'{opt}-{i:03d}').exists():i+=1
+    dest=raw/f'{opt}-{i:03d}';dest.mkdir()
+    worker=Path(RES[opt]['path'])/f'worker-science03-{raw.name}-{i:03d}';worker.mkdir()
     build=json.loads((PREVIOUS.parent/'pooled-stock-host'/f'{opt}-dependency-build.json').read_text());entries=build['objects']
     for e in entries:assert sha(REPO/e['source'])==e['source_sha256'] and sha(e['object'])==e['object_sha256']
     flags=[f for f in entries[-1]['flags'] if not f.startswith(('-I','-J'))]+['-I'+str(worker),'-I'+build['worker'],'-J'+str(worker)]
@@ -44,13 +46,14 @@ def run(opt):
     rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in [*flags,*[e['object'] for e in entries[:-1]],*objects,'-o',exe])+'\n')
     result['link']=command([COMPILER,'@'+str(rsp)],worker);persist();assert result['link']['returncode']==0,result['link']
     result.update(executable=str(exe),executable_sha256=sha(exe),link_response=str(rsp),link_response_sha256=sha(rsp))
-    result['trial']=command([exe,result['input'],negative,prior_negative],dest);persist()
+    mode='node2' if node==2 else 'controls'
+    result['trial']=command([exe,result['input'],negative,mode],dest);persist()
     assert result['trial']['returncode']==0 and result['trial']['seconds']<20,result['trial']
     assert (dest/'own-component.bin').read_bytes()==Path(result['input']).read_bytes()
-    cold=dest/'cold';cold.mkdir();result['cold']=command([exe,dest/'own-component.bin',negative,prior_negative],cold);persist()
+    cold=dest/'cold';cold.mkdir();result['cold']=command([exe,dest/'own-component.bin',negative,mode],cold);persist()
     assert result['cold']['returncode']==0 and result['cold']['stdout']==result['trial']['stdout'] and result['cold']['seconds']<20,result['cold']
     assert (cold/'own-component.bin').read_bytes()==Path(result['input']).read_bytes()
-    result.update(native_prefix_integrated=True,full_macro_goal_achieved=False,original_model_periods_launched=0)
-    for p in (dest/'result.json',RAW/f'{opt}-result.json'):p.write_text(json.dumps(result,indent=2)+'\n')
+    result.update(native_prefix_integrated=True,selected_node=node,full_macro_goal_achieved=False,original_model_periods_launched=0)
+    for p in (dest/'result.json',raw/f'{opt}-result.json'):p.write_text(json.dumps(result,indent=2)+'\n')
     print(opt,result['trial']['stdout'])
-if __name__=='__main__':run(sys.argv[1])
+if __name__=='__main__':run(*sys.argv[1:])

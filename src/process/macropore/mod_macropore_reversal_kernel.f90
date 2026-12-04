@@ -37,7 +37,10 @@ contains
     if(min(ge,be)<0.or.gamma2<=ge.or.beta<be)return
     if(gamma2-ge<2._real128**(-1000).or.gamma2+ge>2._real128**1000)return
     if(beta<=0.or.beta+be>2._real128**1000.or.root_max<=0.or.root_max>2._real128**500)return
-    if((beta+be)/(gamma2-ge)*root_max*root_max>=.04_real128)then
+    ! The same explicit geometric tail applies throughout z<1. The
+    ! selected clipped original node2 requires z about.06383; return the
+    ! actual larger tail, never relax the caller's reference error gate.
+    if((beta+be)/(gamma2-ge)*root_max*root_max>=.07_real128)then
       result%status=3;return
     endif
     local%gamma2=gamma2;local%beta=beta;local%root_max=root_max;local%gamma2_error=ge;local%beta_error=be

@@ -53,8 +53,8 @@ program science03_reversal_history_probe
   wrong=config;wrong%source_rule_identity=wrong%source_rule_identity+1
   call prepare_reversal_history(state,wrong,1,bad,refused,20000-total);total=total+refused%work_used
   call require(.not.refused%available,'foreign source config refuses')
-  call prepare_reversal_history(state,config,2,bad,refused,20000-total);total=total+refused%work_used
-  call require(.not.refused%available.and.refused%status==3,'unqualified node refuses')
+  call prepare_reversal_history(state,config,3,bad,refused,20000-total);total=total+refused%work_used
+  call require(.not.refused%available,'out-of-range node refuses')
   call load(path,negwords,negative)
   call prepare_reversal_history(negative,config,1,bad,refused,20000-total);total=total+refused%work_used
   call require(.not.refused%available.and.refused%status==3,'native-ready original-word reversal negative')

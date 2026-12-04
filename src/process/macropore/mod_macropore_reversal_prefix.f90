@@ -57,7 +57,7 @@ contains
     type(reference_disc_t)::h,m,diam,ts,tr,sm,theta_peak,theta_slope,alpha_disc
     type(reference_disc_t)::cv0,cv1,gamma,beta,ca,cb,water0,water1,below0,below1
     type(reference_disc_t)::prefactor,s0,integral,q,Rd,born,capacity,fd,cohort,total
-    type(reference_disc_t)::contour,theta,norm_gamma,zero,deficit
+    type(reference_disc_t)::contour,theta,norm_gamma,zero,deficit,cut,full,peak_gap
     real(real128)::alpha,lo,hi,width,mid,rr,rounderr,remainder,modulus,kernel_norm,u,g0,g1
     real(real128)::norms(2),rho,old_remainder,referr
     integer::d,i,g,chart,n,first,last
@@ -100,7 +100,7 @@ contains
             ! proves an unclipped peak without an uncertain sum equality.
             if(hist%frames(n+i)%water_end_cm(d)/=hist%frames(n+i)%capacity_end_cm(d))return
           else if(i<node)then
-            if(hist%frames(n+i)%water_end_cm(d)/=0)return
+            if(node==1.and.hist%frames(n+i)%water_end_cm(d)/=0)return
           endif
         enddo
         a(d)=water0-below0;b(d)=(water1-below1)-a(d)
@@ -110,8 +110,12 @@ contains
         if(.not.kappa(d)%valid)return
         if(kappa(d)%c<=kappa(d)%r)return
         if(a(d)%c>a(d)%r)then
-          old(d)=a(d)/c(d);root(d)=reference_disc(1._real128)
-          if(.not.old(d)%valid.or.reference_disc_upper(old(d))>=1)return
+          if(node==2.and.a(d)%c-a(d)%r>c(d)%c+c(d)%r)then
+            old(d)=reference_disc(1._real128);root(d)=zero
+          else
+            old(d)=a(d)/c(d);root(d)=reference_disc(1._real128)
+            if(.not.old(d)%valid.or.reference_disc_upper(old(d))>=1)return
+          endif
         else if(a(d)%c< -a(d)%r)then
           old(d)=zero
           root(d)=reference_disc_power(1._real128+a(d)/b(d),.5_real128)
@@ -121,7 +125,19 @@ contains
           return
         endif
       enddo
-      if(root(1)%c/=1.or.root(1)%r/=0.or.root(2)%c+root(2)%r>=1)return
+      if(node==1)then
+        if(root(1)%c/=1.or.root(1)%r/=0.or.root(2)%c+root(2)%r>=1)return
+        cut=root(2)
+      else
+        if(.not.pay(5))return
+        if(old(1)%c/=1.or.old(1)%r/=0.or.root(1)%c/=0)return
+        if(root(2)%c/=1.or.root(2)%r/=0.or.old(2)%c<=old(2)%r)return
+        peak_gap=a(2)+b(2)-c(2)-dc(2)
+        if(.not.peak_gap%valid.or.peak_gap%c<=peak_gap%r)return
+        full=(c(2)-a(2))/(b(2)-dc(2));cut=reference_disc_power(1._real128-full,.5_real128)
+        if(.not.cut%valid)return
+        if(cut%c<=cut%r.or.reference_disc_upper(cut)>=1)return
+      endif
       gamma=1._real128-cv1/h;beta=(cv0-cv1)/h
       if(.not.gamma%valid.or..not.beta%valid)return
       if(gamma%c<=gamma%r.or.beta%c<=beta%r)return
@@ -160,14 +176,23 @@ contains
       total=prefactor*integral
       remainder=old_remainder*reference_disc_upper(prefactor)
       do chart=1,2
-        if(chart==1)then
-          lo=0;hi=root(2)%c;first=1;last=2
+        if(node==2)then
+          ! Clip the actual inverse pooled front at physical height H.
+          ! Two fixed halves keep the complex capacity disc admissible.
+          first=2;last=2
+          if(chart==1)then
+            lo=cut%c;hi=(1+cut%c)/2
+          else
+            lo=(1+cut%c)/2;hi=1
+          endif
+        else if(chart==1)then
+          lo=0;hi=cut%c;first=1;last=2
         else
-          lo=root(2)%c;hi=1;first=1;last=1
+          lo=cut%c;hi=1;first=1;last=1
         endif
         if(.not.pay(1))return
         width=hi-lo;mid=(hi+lo)/2
-        contour=reference_disc(mid,width*(rho+1/rho)/4+2*root(2)%r+1.e-30_real128)
+        contour=reference_disc(mid,width*(rho+1/rho)/4+2*cut%r+1.e-30_real128)
         modulus=density_bound(contour,first,last,ok)
         if(.not.ok)return
         norms(chart)=modulus
@@ -198,7 +223,7 @@ contains
     end associate
     ! Guard both sides of the uncertain shared chart boundary. The inflated
     ! contour norms above also bound the small real boundary slabs.
-    remainder=remainder+2*root(2)%r*sum(norms)+total%r+1.e-28_real128*(1+abs(total%c))
+    remainder=remainder+2*cut%r*sum(norms)+total%r+1.e-28_real128*(1+abs(total%c))
     if(.not.total%valid.or..not.ieee_is_finite(remainder))return
     if(.not.pay(3))return
     if(abs(total%c)>real(huge(1d0),real128))return

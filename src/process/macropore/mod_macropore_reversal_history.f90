@@ -40,7 +40,7 @@ contains
     if(.not.pay(6))return
     associate(h=>state%material_history)
       ! Selected family only. Other families require their own support proof.
-      if(node/=1.or.h%schema/=3.or.h%num_nodes/=2.or.h%num_domains/=2)return
+      if(node<1.or.node>2.or.h%schema/=3.or.h%num_nodes/=2.or.h%num_domains/=2)return
       if(size(h%patches)/=0.or.size(h%closed_epochs)/=0.or.size(h%frames)/=8)return
       if(h%accepted_day/=4.or.any(h%activation_begin_day/=0))return
       n=h%num_nodes
