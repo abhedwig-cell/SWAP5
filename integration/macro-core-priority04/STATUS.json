@@ -152,5 +152,18 @@
         }
       }
     }
+  },
+  "application_mapping_selection": {
+    "status": "PRESELECTED_INITIALIZATION_EXPORT_BEFORE_MODEL",
+    "application": "Original SWAP4.3.1Andelst3.macroporeflow",
+    "input_swap_swp_sha256": "c87ef0f8561f90277a2ae22f74fd12e050e4cafb26cb3b475768a737c76c059b",
+    "nodes": 112,
+    "domains": 5,
+    "original_initialization": "OriginalSWAPtask1from retained pristine source/object pool; IO-only dump and stop before task2. No timestep/period, no checkpoint-history reinterpretation.",
+    "source_and_state": "Export exact original soil coefficients/grid, hydrostatic matrix/macroinitial state,5domain fractions/bottoms/static/dynamic geometry,Parlange-derived parameters/shrinkage/drainage settings and original numeric criteria. Validate mapping before a new FMRtrial.",
+    "not_claimed": [
+      "A task1parameter export is not a physically advanced model or accepted FMRstep.",
+      "No original65/66/fullperiod/native-scientific-equivalence claim follows from mapping."
+    ]
   }
 }
