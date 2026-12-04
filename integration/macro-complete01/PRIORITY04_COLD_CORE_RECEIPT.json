@@ -1,0 +1,940 @@
+{
+  "status": "STANDARD_CORE_COLD_RESTART_PAIRED_WATER_AND_FOCUSED_MACRO_OFF_QUALIFIED_O0_O2",
+  "base_commit": "c0f6067558b7723ef111372e2d683e43c09d1836",
+  "canonical": "33000391f7a654756ba63d07b06fd9730536bb08",
+  "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+  "production_sources": {
+    "src/adapter/mod_macropore_material_codec.f90": "72f62aae88cede0e152f44026b48bfd8dbbc18991257d8e9a7db094f7bddc302",
+    "src/adapter/mod_fmr_macropore_material_restart_file.f90": "1e502f6d764f473276adb6aa8aa8ea3c69af6e7dce687a6a663ee014efc658be"
+  },
+  "evidence": {
+    "path": "PRIORITY04_COLD_CORE_EVIDENCE.zip",
+    "sha256": "9f3f00764ba47449bd0b26d56682c9c1342ee351341fa73db63a061c5c93c5a8",
+    "bytes": 174991,
+    "manifest_records": 220,
+    "distinct_bodies": 62,
+    "all_members_fully_read_back": true
+  },
+  "optimizations": [
+    {
+      "optimization": "O0",
+      "raw_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\result.json",
+      "raw_result_sha256": "02c22e47278c466ac0fb1c3f339b5edad553e48e5ebf812aeb177f5fd9a735b7",
+      "executable_sha256": "0c3f84f114bdb4a965f64bfb22cee9014ed1d71de2d42c8f1e13c99ead82889a",
+      "probe_source_sha256": "3d891bc6fd2c60601ee1b24d28988681d4189fee4df739b5d0b22d7ed89b2f6c",
+      "compiled": [
+        {
+          "source": "src/adapter/mod_macropore_material_codec.f90",
+          "source_sha256": "72f62aae88cede0e152f44026b48bfd8dbbc18991257d8e9a7db094f7bddc302",
+          "compile": {
+            "argv": [
+              "C:\\msys64\\ucrt64\\bin\\gfortran.exe",
+              "-O0",
+              "-std=f2008",
+              "-ffree-line-length-none",
+              "-fcheck=all",
+              "-ffpe-trap=invalid,zero,overflow",
+              "-g",
+              "-IC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016",
+              "-IC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-pooled-stock-host-001",
+              "-JC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016",
+              "-c",
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\mod_macropore_material_codec.f90",
+              "-o",
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\mod_macropore_material_codec.o"
+            ],
+            "returncode": 0,
+            "seconds": 0.3970230999402702,
+            "stdout": "",
+            "stderr": ""
+          },
+          "object": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\mod_macropore_material_codec.o",
+          "object_sha256": "1e77de534c45d1150d884b96f2a8c99c499fbe6bf1128bc3b88dcf8d62f641a2"
+        },
+        {
+          "source": "src/adapter/mod_fmr_macropore_material_restart_file.f90",
+          "source_sha256": "1e502f6d764f473276adb6aa8aa8ea3c69af6e7dce687a6a663ee014efc658be",
+          "compile": {
+            "argv": [
+              "C:\\msys64\\ucrt64\\bin\\gfortran.exe",
+              "-O0",
+              "-std=f2008",
+              "-ffree-line-length-none",
+              "-fcheck=all",
+              "-ffpe-trap=invalid,zero,overflow",
+              "-g",
+              "-IC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016",
+              "-IC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O0\\worker-science03-pooled-stock-host-001",
+              "-JC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016",
+              "-c",
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\mod_fmr_macropore_material_restart_file.f90",
+              "-o",
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\mod_fmr_macropore_material_restart_file.o"
+            ],
+            "returncode": 0,
+            "seconds": 0.5403340999037027,
+            "stdout": "",
+            "stderr": ""
+          },
+          "object": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\mod_fmr_macropore_material_restart_file.o",
+          "object_sha256": "31c4a19bac94893d4a965d7b12e4c33bf8e6cfb359752647c8fa4b67bbfdd7c8"
+        }
+      ],
+      "runs": {
+        "cold-write": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "cold-write",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\direct.bin"
+          ],
+          "returncode": 0,
+          "seconds": 1.2283489000983536,
+          "stdout": "MIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\n PRIORITY04_PAIRED_WATER    0.0000000000000000        1.0000000000000000E-003  -1.5375280714144401E-005   8.2393432973559833E-006   1.6760656702647545E-005   7.5000000000000007E-005  -1.0713593741656726E-004   2.5000000000000001E-005  -3.5284275501368253E-018  -2.2469412398404276E-016   0.0000000000000000     \n PRIORITY04_COLD_STEP    0.0000000000000000       -2.9055262969895912E-016   8.1257917061705598E-014           3\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\n PRIORITY04_PAIRED_WATER    1.0000000000000000E-003   2.0000000000000000E-003  -2.5198600571693652E-005   1.8056873144323138E-005   6.9431268556889946E-006   7.5000000000000007E-005  -1.0714172742736990E-004   2.5000000000000001E-005  -1.2132655990981788E-017  -1.2758010251544272E-017  -1.6940658945086007E-021\n PRIORITY04_COLD_STEP    1.0000000000000000E-003   4.1009947174264205E-017   2.3336367560577997E-014           3\n PRIORITY04_COLD_PASS cold-write\n",
+          "stderr": ""
+        },
+        "cold-read": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "cold-read",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\restarted.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.0379097000695765,
+          "stdout": "MIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\n PRIORITY04_PAIRED_WATER    1.0000000000000000E-003   2.0000000000000000E-003  -2.5198600571693652E-005   1.8056873144323138E-005   6.9431268556889946E-006   7.5000000000000007E-005  -1.0714172742736990E-004   2.5000000000000001E-005  -1.2132655990981788E-017  -1.2758010251544272E-017  -1.6940658945086007E-021\n PRIORITY04_COLD_STEP    1.0000000000000000E-003   4.1009947174264205E-017   2.3336367560577997E-014           3\n PRIORITY04_COLD_PASS cold-read\n",
+          "stderr": ""
+        },
+        "exchange": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "exchange",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.03452849993482232,
+          "stdout": "MIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\n PRIORITY04_CORE_OBS    0.0000000000000000      T T   3.4330177589581012E-014\n PRIORITY04_PAIRED_WATER    0.0000000000000000        1.0000000000000000E-003  -9.0359598678591002E-005  -1.6760522446257475E-005   1.6760522446255558E-005   0.0000000000000000       -1.0712012112470398E-004   0.0000000000000000        1.9186041644303484E-018  -1.4257936194542187E-016   0.0000000000000000     \n PRIORITY04_CORE_STATE   -100.10671725087806       -99.992200514670046       0.22916564550033389       0.22930513848807318        0.0000000000000000       0.19998323947755375     \nPPA_WU05A8_FMR_MACRO_TRIAL|MASS=-0.88985893306747776E-016|MACRO_BEFORE=0.20000000000000001|MACRO_AFTER=0.19998323947755375|HEAD_CALC=3|NONLINEAR=13\nPPA_WU05A8_FMR_MACRO_TRIAL=PASS\n",
+          "stderr": "PPA_WU05A8_FMR_DIAG|STATUS=0|COMPLETED=T|ADMISSION_REJECTIONS=0|TRANSACTION_CALLS=1|ATTEMPTS=1|RETRIES=0|HEAD_CALC=3|NONLINEAR=13|CANDIDATE_READY=T\n"
+        },
+        "rain": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "rain",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.03295559994876385,
+          "stdout": "MIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\n PRIORITY04_CORE_OBS    1.2500000000000001E-005 T T   8.1257917061705598E-014\n PRIORITY04_PAIRED_WATER    0.0000000000000000        1.0000000000000000E-003  -1.5375280714144401E-005   8.2393432973559833E-006   1.6760656702647545E-005   7.5000000000000007E-005  -1.0713593741656726E-004   2.5000000000000001E-005  -3.5284275501368253E-018  -2.2469412398404276E-016   0.0000000000000000     \n PRIORITY04_CORE_STATE   -100.03087370529371       -99.985952933783636       0.22925800878570332       0.22931275429332301        0.0000000000000000       0.20000823934329737     \nPPA_WU05A8_FMR_MACRO_TRIAL|MASS=-0.29055262969895912E-015|MACRO_BEFORE=0.20000000000000001|MACRO_AFTER=0.20000823934329737|HEAD_CALC=3|NONLINEAR=13\nPPA_WU05A8_FMR_MACRO_TRIAL=PASS\n",
+          "stderr": "PPA_WU05A8_FMR_DIAG|STATUS=0|COMPLETED=T|ADMISSION_REJECTIONS=0|TRANSACTION_CALLS=1|ATTEMPTS=1|RETRIES=0|HEAD_CALC=3|NONLINEAR=13|CANDIDATE_READY=T\n"
+        },
+        "reject-retry": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "reject-retry",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.03358730021864176,
+          "stdout": "MIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\n PRIORITY04_REJECT  F F           1\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\n PRIORITY04_CORE_OBS    1.2500000000000001E-005 T T   8.1257917061705598E-014\n PRIORITY04_PAIRED_WATER    0.0000000000000000        1.0000000000000000E-003  -1.5375280714144401E-005   8.2393432973559833E-006   1.6760656702647545E-005   7.5000000000000007E-005  -1.0713593741656726E-004   2.5000000000000001E-005  -3.5284275501368253E-018  -2.2469412398404276E-016   0.0000000000000000     \n PRIORITY04_CORE_STATE   -100.03087370529371       -99.985952933783636       0.22925800878570332       0.22931275429332301        0.0000000000000000       0.20000823934329737     \nPPA_WU05A8_FMR_MACRO_TRIAL|MASS=-0.29055262969895912E-015|MACRO_BEFORE=0.20000000000000001|MACRO_AFTER=0.20000823934329737|HEAD_CALC=3|NONLINEAR=13\nPPA_WU05A8_FMR_MACRO_TRIAL=PASS\n",
+          "stderr": "PPA_WU05A8_FMR_DIAG|STATUS=0|COMPLETED=T|ADMISSION_REJECTIONS=0|TRANSACTION_CALLS=1|ATTEMPTS=1|RETRIES=0|HEAD_CALC=3|NONLINEAR=13|CANDIDATE_READY=T\n"
+        },
+        "cold-existing-owner": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "cold-existing-owner",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.030213100370019674,
+          "stdout": " PRIORITY04_COLD_PASS cold-existing-owner\n",
+          "stderr": ""
+        },
+        "cold-existing-file": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "cold-existing-file",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.0303787998855114,
+          "stdout": " PRIORITY04_COLD_PASS cold-existing-file\n",
+          "stderr": ""
+        },
+        "cold-unsupported": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "cold-unsupported",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.0318876001983881,
+          "stdout": " PRIORITY04_COLD_PASS cold-unsupported\n",
+          "stderr": ""
+        },
+        "cold-material-api": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "cold-material-api",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.030987299978733063,
+          "stdout": " PRIORITY04_COLD_PASS cold-material-api\n",
+          "stderr": ""
+        },
+        "cold-wrong-parameter": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "cold-wrong-parameter",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.030978300143033266,
+          "stdout": " PRIORITY04_COLD_PASS cold-wrong-parameter\n",
+          "stderr": ""
+        },
+        "cold-wrong-template": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "cold-wrong-template",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.03100069984793663,
+          "stdout": " PRIORITY04_COLD_PASS cold-wrong-template\n",
+          "stderr": ""
+        },
+        "cold-wrong-forcing": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "cold-wrong-forcing",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.02950190007686615,
+          "stdout": " PRIORITY04_COLD_PASS cold-wrong-forcing\n",
+          "stderr": ""
+        },
+        "cold-corrupt": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "cold-corrupt",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\corrupt.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.050676700193434954,
+          "stdout": " PRIORITY04_COLD_PASS cold-corrupt\n",
+          "stderr": ""
+        },
+        "invalid-domain-size": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "cold-malformed",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\invalid-domain-size.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.0362784001044929,
+          "stdout": " PRIORITY04_COLD_PASS cold-malformed\n",
+          "stderr": ""
+        },
+        "nonfinite-memory": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "cold-malformed",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\nonfinite-memory.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.03312760032713413,
+          "stdout": " PRIORITY04_COLD_PASS cold-malformed\n",
+          "stderr": ""
+        },
+        "negative-water": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "cold-malformed",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\negative-water.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.03392740013077855,
+          "stdout": " PRIORITY04_COLD_PASS cold-malformed\n",
+          "stderr": ""
+        },
+        "invalid-revision": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "cold-malformed",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\invalid-revision.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.03184089995920658,
+          "stdout": " PRIORITY04_COLD_PASS cold-malformed\n",
+          "stderr": ""
+        },
+        "nonfinite-time": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "cold-malformed",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\nonfinite-time.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.03473269985988736,
+          "stdout": " PRIORITY04_COLD_PASS cold-malformed\n",
+          "stderr": ""
+        },
+        "unbound-time": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "cold-malformed",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\unbound-time.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.040999400429427624,
+          "stdout": " PRIORITY04_COLD_PASS cold-malformed\n",
+          "stderr": ""
+        },
+        "bad-version": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+            "cold-malformed",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\bad-version.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.03528159996494651,
+          "stdout": " PRIORITY04_COLD_PASS cold-malformed\n",
+          "stderr": ""
+        }
+      },
+      "legacy_roundtrip": {
+        "run": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\legacy.exe",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\fmr-owned-material\\O0-fmr-input.txt",
+            "roundtrip",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\cold-material-native\\O0-run-011\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016"
+          ],
+          "returncode": 0,
+          "seconds": 2.4659600001759827,
+          "stdout": " SOURCE_CHECK            1 T           1         450  0.17969771773747414       0.17998848295583492        1.0000009536743164        3.2239791597367321E-005  0.40001907348632809     \n SOURCE_CHECK            2 T           1           6  0.10772428866990605        0.0000000000000000        1.0000009536743164        3.1371915624806709E-005   1.4000190734863280     \n PRIORITY04_LEGACY_ROUNDTRIP_PASS\n",
+          "stderr": ""
+        },
+        "fixture_source_sha256": "fd235d05888f27ba7fc15952f630b2bb5d7ecda08ce1b082c4e1c89e39f16765",
+        "old_checkpoint_sha256": "6d934e36571342c7af7e97a5806cf583e248592ac3ef92cbaa55fbbf79dc2fe7",
+        "reexport_sha256": "6d934e36571342c7af7e97a5806cf583e248592ac3ef92cbaa55fbbf79dc2fe7"
+      },
+      "macro_off_exact": {
+        "current": {
+          "run": {
+            "argv": [
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\cold.exe",
+              "matrix-only",
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\matrix-off-current.bin"
+            ],
+            "returncode": 0,
+            "seconds": 0.033163500018417835,
+            "stdout": " PRIORITY04_MATRIX_OFF_PASS   -100.00117012739088       -100.00000135870485       0.22929420554126853       0.22929563007061499       -3.8665995250974743E-017\n",
+            "stderr": ""
+          },
+          "sha256": "4377d891de639ae951d4cfa9e0f26fe25640c1adf67dcbc315a5ac5c874f3c77"
+        },
+        "baseline": {
+          "run": {
+            "argv": [
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O0\\cold-016\\matrix-baseline.exe",
+              "matrix-only",
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O0-cold-016\\matrix-off-baseline.bin"
+            ],
+            "returncode": 0,
+            "seconds": 0.4043847997672856,
+            "stdout": " PRIORITY04_MATRIX_OFF_PASS   -100.00117012739088       -100.00000135870485       0.22929420554126853       0.22929563007061499       -3.8665995250974743E-017\n",
+            "stderr": ""
+          },
+          "sha256": "4377d891de639ae951d4cfa9e0f26fe25640c1adf67dcbc315a5ac5c874f3c77"
+        }
+      },
+      "files": {
+        "checkpoint.bin": {
+          "bytes": 404,
+          "sha256": "5b0fcecce2ec86e572a085692a6bf43d21ab58ef2b35b7caffd189c1b61ad151"
+        },
+        "direct.bin": {
+          "bytes": 404,
+          "sha256": "0f0faef040ea187f38f970d08b8ab7484c6985c2c6ee33fbe9f1f72d9c467454"
+        },
+        "restarted.bin": {
+          "bytes": 404,
+          "sha256": "0f0faef040ea187f38f970d08b8ab7484c6985c2c6ee33fbe9f1f72d9c467454"
+        }
+      },
+      "paired_water_rows": [
+        [
+          0.0,
+          0.001,
+          -1.53752807141444e-05,
+          8.239343297355983e-06,
+          1.6760656702647545e-05,
+          7.500000000000001e-05,
+          -0.00010713593741656726,
+          2.5e-05,
+          -3.528427550136825e-18,
+          -2.2469412398404276e-16,
+          0.0
+        ],
+        [
+          0.001,
+          0.002,
+          -2.5198600571693652e-05,
+          1.8056873144323138e-05,
+          6.9431268556889946e-06,
+          7.500000000000001e-05,
+          -0.0001071417274273699,
+          2.5e-05,
+          -1.2132655990981788e-17,
+          -1.2758010251544272e-17,
+          -1.6940658945086007e-21
+        ],
+        [
+          0.001,
+          0.002,
+          -2.5198600571693652e-05,
+          1.8056873144323138e-05,
+          6.9431268556889946e-06,
+          7.500000000000001e-05,
+          -0.0001071417274273699,
+          2.5e-05,
+          -1.2132655990981788e-17,
+          -1.2758010251544272e-17,
+          -1.6940658945086007e-21
+        ],
+        [
+          0.0,
+          0.001,
+          -9.0359598678591e-05,
+          -1.6760522446257475e-05,
+          1.6760522446255558e-05,
+          0.0,
+          -0.00010712012112470398,
+          0.0,
+          1.9186041644303484e-18,
+          -1.4257936194542187e-16,
+          0.0
+        ],
+        [
+          0.0,
+          0.001,
+          -1.53752807141444e-05,
+          8.239343297355983e-06,
+          1.6760656702647545e-05,
+          7.500000000000001e-05,
+          -0.00010713593741656726,
+          2.5e-05,
+          -3.528427550136825e-18,
+          -2.2469412398404276e-16,
+          0.0
+        ],
+        [
+          0.0,
+          0.001,
+          -1.53752807141444e-05,
+          8.239343297355983e-06,
+          1.6760656702647545e-05,
+          7.500000000000001e-05,
+          -0.00010713593741656726,
+          2.5e-05,
+          -3.528427550136825e-18,
+          -2.2469412398404276e-16,
+          0.0
+        ]
+      ],
+      "max_matrix_inventory_residual_cm": 2.2469412398404276e-16,
+      "max_macro_inventory_residual_cm": 1.6940658945086007e-21,
+      "maximum_model_route_seconds": 2.4659600001759827
+    },
+    {
+      "optimization": "O2",
+      "raw_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\result.json",
+      "raw_result_sha256": "9c18143abca4a8e95b8544e3d8b76d9ce6a239df370e369ace13862ee6a60b20",
+      "executable_sha256": "302eb5789ece426a8732c131ead2c848b9d59958f322e8f57dc895b20a3e7d31",
+      "probe_source_sha256": "3d891bc6fd2c60601ee1b24d28988681d4189fee4df739b5d0b22d7ed89b2f6c",
+      "compiled": [
+        {
+          "source": "src/adapter/mod_macropore_material_codec.f90",
+          "source_sha256": "72f62aae88cede0e152f44026b48bfd8dbbc18991257d8e9a7db094f7bddc302",
+          "compile": {
+            "argv": [
+              "C:\\msys64\\ucrt64\\bin\\gfortran.exe",
+              "-O2",
+              "-std=f2008",
+              "-ffree-line-length-none",
+              "-IC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005",
+              "-IC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-pooled-stock-host-001",
+              "-JC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005",
+              "-c",
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\mod_macropore_material_codec.f90",
+              "-o",
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\mod_macropore_material_codec.o"
+            ],
+            "returncode": 0,
+            "seconds": 1.003309200052172,
+            "stdout": "",
+            "stderr": ""
+          },
+          "object": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\mod_macropore_material_codec.o",
+          "object_sha256": "5822a027c09a001ad1478908e71f13ece7d8ac6fed66a428e08d7db166c0497c"
+        },
+        {
+          "source": "src/adapter/mod_fmr_macropore_material_restart_file.f90",
+          "source_sha256": "1e502f6d764f473276adb6aa8aa8ea3c69af6e7dce687a6a663ee014efc658be",
+          "compile": {
+            "argv": [
+              "C:\\msys64\\ucrt64\\bin\\gfortran.exe",
+              "-O2",
+              "-std=f2008",
+              "-ffree-line-length-none",
+              "-IC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005",
+              "-IC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\worker-science03-pooled-stock-host-001",
+              "-JC:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005",
+              "-c",
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\mod_fmr_macropore_material_restart_file.f90",
+              "-o",
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\mod_fmr_macropore_material_restart_file.o"
+            ],
+            "returncode": 0,
+            "seconds": 0.6615054998546839,
+            "stdout": "",
+            "stderr": ""
+          },
+          "object": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\mod_fmr_macropore_material_restart_file.o",
+          "object_sha256": "f7426684b8a784e5bfa9712d10cd28ea1c8b4134bb2175cc56d1e28a6e15e5ee"
+        }
+      ],
+      "runs": {
+        "cold-write": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "cold-write",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\direct.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.410780499689281,
+          "stdout": "MIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\n PRIORITY04_PAIRED_WATER    0.0000000000000000        1.0000000000000000E-003  -1.5375280714144401E-005   8.2393432973559833E-006   1.6760656702647545E-005   7.5000000000000007E-005  -1.0713593741656726E-004   2.5000000000000001E-005  -3.5284275501368253E-018  -2.2469412398404276E-016   0.0000000000000000     \n PRIORITY04_COLD_STEP    0.0000000000000000       -2.9055262969895912E-016   8.1257917061705598E-014           3\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\n PRIORITY04_PAIRED_WATER    1.0000000000000000E-003   2.0000000000000000E-003  -2.5198600571693652E-005   1.8056873144323138E-005   6.9431268556889946E-006   7.5000000000000007E-005  -1.0714172742736990E-004   2.5000000000000001E-005  -1.2132655990981788E-017  -1.2758010251544272E-017  -1.6940658945086007E-021\n PRIORITY04_COLD_STEP    1.0000000000000000E-003   4.1009947174264205E-017   2.3336367560577997E-014           3\n PRIORITY04_COLD_PASS cold-write\n",
+          "stderr": ""
+        },
+        "cold-read": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "cold-read",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\restarted.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.033834700006991625,
+          "stdout": "MIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\n PRIORITY04_PAIRED_WATER    1.0000000000000000E-003   2.0000000000000000E-003  -2.5198600571693652E-005   1.8056873144323138E-005   6.9431268556889946E-006   7.5000000000000007E-005  -1.0714172742736990E-004   2.5000000000000001E-005  -1.2132655990981788E-017  -1.2758010251544272E-017  -1.6940658945086007E-021\n PRIORITY04_COLD_STEP    1.0000000000000000E-003   4.1009947174264205E-017   2.3336367560577997E-014           3\n PRIORITY04_COLD_PASS cold-read\n",
+          "stderr": ""
+        },
+        "exchange": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "exchange",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.03238769993185997,
+          "stdout": "MIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\n PRIORITY04_CORE_OBS    0.0000000000000000      T T   3.4330177589581012E-014\n PRIORITY04_PAIRED_WATER    0.0000000000000000        1.0000000000000000E-003  -9.0359598678591002E-005  -1.6760522446257475E-005   1.6760522446255558E-005   0.0000000000000000       -1.0712012112470398E-004   0.0000000000000000        1.9186041644303484E-018  -1.4257936194542187E-016   0.0000000000000000     \n PRIORITY04_CORE_STATE   -100.10671725087806       -99.992200514670046       0.22916564550033389       0.22930513848807318        0.0000000000000000       0.19998323947755375     \nPPA_WU05A8_FMR_MACRO_TRIAL|MASS=-0.88985893306747776E-016|MACRO_BEFORE=0.20000000000000001|MACRO_AFTER=0.19998323947755375|HEAD_CALC=3|NONLINEAR=13\nPPA_WU05A8_FMR_MACRO_TRIAL=PASS\n",
+          "stderr": "PPA_WU05A8_FMR_DIAG|STATUS=0|COMPLETED=T|ADMISSION_REJECTIONS=0|TRANSACTION_CALLS=1|ATTEMPTS=1|RETRIES=0|HEAD_CALC=3|NONLINEAR=13|CANDIDATE_READY=T\n"
+        },
+        "rain": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "rain",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.032981500029563904,
+          "stdout": "MIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\n PRIORITY04_CORE_OBS    1.2500000000000001E-005 T T   8.1257917061705598E-014\n PRIORITY04_PAIRED_WATER    0.0000000000000000        1.0000000000000000E-003  -1.5375280714144401E-005   8.2393432973559833E-006   1.6760656702647545E-005   7.5000000000000007E-005  -1.0713593741656726E-004   2.5000000000000001E-005  -3.5284275501368253E-018  -2.2469412398404276E-016   0.0000000000000000     \n PRIORITY04_CORE_STATE   -100.03087370529371       -99.985952933783636       0.22925800878570332       0.22931275429332301        0.0000000000000000       0.20000823934329737     \nPPA_WU05A8_FMR_MACRO_TRIAL|MASS=-0.29055262969895912E-015|MACRO_BEFORE=0.20000000000000001|MACRO_AFTER=0.20000823934329737|HEAD_CALC=3|NONLINEAR=13\nPPA_WU05A8_FMR_MACRO_TRIAL=PASS\n",
+          "stderr": "PPA_WU05A8_FMR_DIAG|STATUS=0|COMPLETED=T|ADMISSION_REJECTIONS=0|TRANSACTION_CALLS=1|ATTEMPTS=1|RETRIES=0|HEAD_CALC=3|NONLINEAR=13|CANDIDATE_READY=T\n"
+        },
+        "reject-retry": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "reject-retry",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.028896800242364407,
+          "stdout": "MIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\n PRIORITY04_REJECT  F F           1\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.0000000000000000|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\n PRIORITY04_CORE_OBS    1.2500000000000001E-005 T T   8.1257917061705598E-014\n PRIORITY04_PAIRED_WATER    0.0000000000000000        1.0000000000000000E-003  -1.5375280714144401E-005   8.2393432973559833E-006   1.6760656702647545E-005   7.5000000000000007E-005  -1.0713593741656726E-004   2.5000000000000001E-005  -3.5284275501368253E-018  -2.2469412398404276E-016   0.0000000000000000     \n PRIORITY04_CORE_STATE   -100.03087370529371       -99.985952933783636       0.22925800878570332       0.22931275429332301        0.0000000000000000       0.20000823934329737     \nPPA_WU05A8_FMR_MACRO_TRIAL|MASS=-0.29055262969895912E-015|MACRO_BEFORE=0.20000000000000001|MACRO_AFTER=0.20000823934329737|HEAD_CALC=3|NONLINEAR=13\nPPA_WU05A8_FMR_MACRO_TRIAL=PASS\n",
+          "stderr": "PPA_WU05A8_FMR_DIAG|STATUS=0|COMPLETED=T|ADMISSION_REJECTIONS=0|TRANSACTION_CALLS=1|ATTEMPTS=1|RETRIES=0|HEAD_CALC=3|NONLINEAR=13|CANDIDATE_READY=T\n"
+        },
+        "cold-existing-owner": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "cold-existing-owner",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.02918139984831214,
+          "stdout": " PRIORITY04_COLD_PASS cold-existing-owner\n",
+          "stderr": ""
+        },
+        "cold-existing-file": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "cold-existing-file",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.032907200045883656,
+          "stdout": " PRIORITY04_COLD_PASS cold-existing-file\n",
+          "stderr": ""
+        },
+        "cold-unsupported": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "cold-unsupported",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.0290711997076869,
+          "stdout": " PRIORITY04_COLD_PASS cold-unsupported\n",
+          "stderr": ""
+        },
+        "cold-material-api": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "cold-material-api",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.03239150019362569,
+          "stdout": " PRIORITY04_COLD_PASS cold-material-api\n",
+          "stderr": ""
+        },
+        "cold-wrong-parameter": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "cold-wrong-parameter",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.03264279989525676,
+          "stdout": " PRIORITY04_COLD_PASS cold-wrong-parameter\n",
+          "stderr": ""
+        },
+        "cold-wrong-template": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "cold-wrong-template",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.030396500136703253,
+          "stdout": " PRIORITY04_COLD_PASS cold-wrong-template\n",
+          "stderr": ""
+        },
+        "cold-wrong-forcing": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "cold-wrong-forcing",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.03228610008955002,
+          "stdout": " PRIORITY04_COLD_PASS cold-wrong-forcing\n",
+          "stderr": ""
+        },
+        "cold-corrupt": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "cold-corrupt",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\corrupt.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.03360969992354512,
+          "stdout": " PRIORITY04_COLD_PASS cold-corrupt\n",
+          "stderr": ""
+        },
+        "invalid-domain-size": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "cold-malformed",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\invalid-domain-size.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.03314000042155385,
+          "stdout": " PRIORITY04_COLD_PASS cold-malformed\n",
+          "stderr": ""
+        },
+        "nonfinite-memory": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "cold-malformed",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\nonfinite-memory.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.030085000209510326,
+          "stdout": " PRIORITY04_COLD_PASS cold-malformed\n",
+          "stderr": ""
+        },
+        "negative-water": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "cold-malformed",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\negative-water.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.037860500160604715,
+          "stdout": " PRIORITY04_COLD_PASS cold-malformed\n",
+          "stderr": ""
+        },
+        "invalid-revision": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "cold-malformed",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\invalid-revision.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.03557540010660887,
+          "stdout": " PRIORITY04_COLD_PASS cold-malformed\n",
+          "stderr": ""
+        },
+        "nonfinite-time": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "cold-malformed",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\nonfinite-time.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.03352120006456971,
+          "stdout": " PRIORITY04_COLD_PASS cold-malformed\n",
+          "stderr": ""
+        },
+        "unbound-time": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "cold-malformed",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\unbound-time.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.033594599924981594,
+          "stdout": " PRIORITY04_COLD_PASS cold-malformed\n",
+          "stderr": ""
+        },
+        "bad-version": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+            "cold-malformed",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\bad-version.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\must-not-exist.bin"
+          ],
+          "returncode": 0,
+          "seconds": 0.031030999962240458,
+          "stdout": " PRIORITY04_COLD_PASS cold-malformed\n",
+          "stderr": ""
+        }
+      },
+      "legacy_roundtrip": {
+        "run": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\legacy.exe",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\fmr-owned-material\\O2-fmr-input.txt",
+            "roundtrip",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\cold-material-native\\O2-run-010\\checkpoint.bin",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005"
+          ],
+          "returncode": 0,
+          "seconds": 0.5791143998503685,
+          "stdout": " SOURCE_CHECK            1 T           1         450  0.17969771773747414       0.17998848295583492        1.0000009536743164        3.2239791597367321E-005  0.40001907348632809     \n SOURCE_CHECK            2 T           1           6  0.10772428866990605        0.0000000000000000        1.0000009536743164        3.1371915624806709E-005   1.4000190734863280     \n PRIORITY04_LEGACY_ROUNDTRIP_PASS\n",
+          "stderr": ""
+        },
+        "fixture_source_sha256": "fd235d05888f27ba7fc15952f630b2bb5d7ecda08ce1b082c4e1c89e39f16765",
+        "old_checkpoint_sha256": "6d934e36571342c7af7e97a5806cf583e248592ac3ef92cbaa55fbbf79dc2fe7",
+        "reexport_sha256": "6d934e36571342c7af7e97a5806cf583e248592ac3ef92cbaa55fbbf79dc2fe7"
+      },
+      "macro_off_exact": {
+        "current": {
+          "run": {
+            "argv": [
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\cold.exe",
+              "matrix-only",
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\matrix-off-current.bin"
+            ],
+            "returncode": 0,
+            "seconds": 0.029604800045490265,
+            "stdout": " PRIORITY04_MATRIX_OFF_PASS   -100.00117012739088       -100.00000135870485       0.22929420554126853       0.22929563007061499       -3.8665995250974743E-017\n",
+            "stderr": ""
+          },
+          "sha256": "4377d891de639ae951d4cfa9e0f26fe25640c1adf67dcbc315a5ac5c874f3c77"
+        },
+        "baseline": {
+          "run": {
+            "argv": [
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-O2\\cold-005\\matrix-baseline.exe",
+              "matrix-only",
+              "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\priority04-core-evidence\\O2-cold-005\\matrix-off-baseline.bin"
+            ],
+            "returncode": 0,
+            "seconds": 0.14456060016527772,
+            "stdout": " PRIORITY04_MATRIX_OFF_PASS   -100.00117012739088       -100.00000135870485       0.22929420554126853       0.22929563007061499       -3.8665995250974743E-017\n",
+            "stderr": ""
+          },
+          "sha256": "4377d891de639ae951d4cfa9e0f26fe25640c1adf67dcbc315a5ac5c874f3c77"
+        }
+      },
+      "files": {
+        "checkpoint.bin": {
+          "bytes": 404,
+          "sha256": "5b0fcecce2ec86e572a085692a6bf43d21ab58ef2b35b7caffd189c1b61ad151"
+        },
+        "direct.bin": {
+          "bytes": 404,
+          "sha256": "0f0faef040ea187f38f970d08b8ab7484c6985c2c6ee33fbe9f1f72d9c467454"
+        },
+        "restarted.bin": {
+          "bytes": 404,
+          "sha256": "0f0faef040ea187f38f970d08b8ab7484c6985c2c6ee33fbe9f1f72d9c467454"
+        }
+      },
+      "paired_water_rows": [
+        [
+          0.0,
+          0.001,
+          -1.53752807141444e-05,
+          8.239343297355983e-06,
+          1.6760656702647545e-05,
+          7.500000000000001e-05,
+          -0.00010713593741656726,
+          2.5e-05,
+          -3.528427550136825e-18,
+          -2.2469412398404276e-16,
+          0.0
+        ],
+        [
+          0.001,
+          0.002,
+          -2.5198600571693652e-05,
+          1.8056873144323138e-05,
+          6.9431268556889946e-06,
+          7.500000000000001e-05,
+          -0.0001071417274273699,
+          2.5e-05,
+          -1.2132655990981788e-17,
+          -1.2758010251544272e-17,
+          -1.6940658945086007e-21
+        ],
+        [
+          0.001,
+          0.002,
+          -2.5198600571693652e-05,
+          1.8056873144323138e-05,
+          6.9431268556889946e-06,
+          7.500000000000001e-05,
+          -0.0001071417274273699,
+          2.5e-05,
+          -1.2132655990981788e-17,
+          -1.2758010251544272e-17,
+          -1.6940658945086007e-21
+        ],
+        [
+          0.0,
+          0.001,
+          -9.0359598678591e-05,
+          -1.6760522446257475e-05,
+          1.6760522446255558e-05,
+          0.0,
+          -0.00010712012112470398,
+          0.0,
+          1.9186041644303484e-18,
+          -1.4257936194542187e-16,
+          0.0
+        ],
+        [
+          0.0,
+          0.001,
+          -1.53752807141444e-05,
+          8.239343297355983e-06,
+          1.6760656702647545e-05,
+          7.500000000000001e-05,
+          -0.00010713593741656726,
+          2.5e-05,
+          -3.528427550136825e-18,
+          -2.2469412398404276e-16,
+          0.0
+        ],
+        [
+          0.0,
+          0.001,
+          -1.53752807141444e-05,
+          8.239343297355983e-06,
+          1.6760656702647545e-05,
+          7.500000000000001e-05,
+          -0.00010713593741656726,
+          2.5e-05,
+          -3.528427550136825e-18,
+          -2.2469412398404276e-16,
+          0.0
+        ]
+      ],
+      "max_matrix_inventory_residual_cm": 2.2469412398404276e-16,
+      "max_macro_inventory_residual_cm": 1.6940658945086007e-21,
+      "maximum_model_route_seconds": 0.5791143998503685
+    }
+  ],
+  "exact_O0_O2_native_bytes": true,
+  "cold_qualified_scope": "One declared standard-domain two-cell real-MvG/HeadCalc column; accepted rain step, same-lineage separate-process restore and one simultaneous continuation; complete represented physical state/memory and lineage/revision/time bytes.",
+  "rain_correction": {
+    "previous_description_cm_day": 0.1,
+    "previous_actual_matrix_cm_day": 0.1,
+    "previous_actual_macro_cm_day": 0.025,
+    "previous_actual_total_cm_day": 0.125,
+    "current_total_cm_day": 0.1,
+    "current_matrix_cm_day": 0.075,
+    "current_macro_cm_day": 0.025,
+    "reason": "Fixed-flux provider consumes already partitioned matrix flux per column area. Its flux is independent of the explicit macro gross-rain request. Old evidence remains valid only for actual two-input forcing.",
+    "production_physics_changed": false
+  },
+  "negative_harness_findings": [
+    "Accepted-water trace is opt-in; enabling the existing flag is required for independent audit.",
+    "Bare macro-off evolving full/half states intentionally fail the original exact-identity temporal gate; no temporal tolerance was loosened. Valid off comparison uses existing measured-predecessor model certificate, original1e-6 history budget and existing12retry/64substep reference envelope. Macro cases retain4retry/16substep settings."
+  ],
+  "original_periods_launched": 0,
+  "canonical_admitted": false,
+  "MACRO_CORE_READY": false,
+  "full_macro_goal_achieved": false,
+  "next_action": "Select exact wet/dry and relevant macro-outflow inputs from retained existing cases before execution; qualify one-domain core and focused canonical extraction without specialist history/budget dependencies. Andelst follows representative core gates."
+}

@@ -10,13 +10,59 @@ module mod_fmr_macropore_material_restart_file
   use mod_fmr_macropore_configuration,only:fmr_macropore_physical_config_t
   use mod_fmr_committed_restart,only:fmr_committed_restart_bundle_t,fmr_export_committed_restart, &
     fmr_restore_committed_restart,FMR_RESTART_OK
-  use mod_macropore_material_codec,only:encode_macropore_material_words,decode_macropore_material_words
+  use mod_macropore_material_codec,only:encode_macropore_material_words,decode_macropore_material_words, &
+    encode_macropore_standard_words,decode_macropore_standard_words
   implicit none
   private
   integer,parameter,public::MACRO_FILE_OK=0,MACRO_FILE_INVALID=1,MACRO_FILE_IO=2,MACRO_FILE_CHECKSUM=3
   integer(int64),parameter::MAGIC=int(z'53354D4D30303031',int64),VERSION=1,MAX_BYTES=34603008
   public::write_fmr_macropore_material_restart,read_fmr_macropore_material_restart
+  public::write_fmr_macropore_standard_restart,read_fmr_macropore_standard_restart
 contains
+  subroutine write_fmr_macropore_material_restart(path,column,template,parameter_id,config,owner,status)
+    character(*),intent(in)::path
+    type(fmr_logical_column_t),intent(in)::column
+    type(fmr_template_t),intent(in)::template
+    integer(int64),intent(in)::parameter_id
+    type(fmr_macropore_physical_config_t),intent(in)::config
+    type(kernel_committed_state_t),intent(in)::owner
+    integer,intent(out)::status
+    call write_restart(path,column,template,parameter_id,config,owner,status,.false.)
+  end subroutine
+
+  subroutine write_fmr_macropore_standard_restart(path,column,template,parameter_id,config,owner,status)
+    character(*),intent(in)::path
+    type(fmr_logical_column_t),intent(in)::column
+    type(fmr_template_t),intent(in)::template
+    integer(int64),intent(in)::parameter_id
+    type(fmr_macropore_physical_config_t),intent(in)::config
+    type(kernel_committed_state_t),intent(in)::owner
+    integer,intent(out)::status
+    call write_restart(path,column,template,parameter_id,config,owner,status,.true.)
+  end subroutine
+
+  subroutine read_fmr_macropore_material_restart(path,column,template,parameter_id,config,owner,status)
+    character(*),intent(in)::path
+    type(fmr_logical_column_t),intent(in)::column
+    type(fmr_template_t),intent(in)::template
+    integer(int64),intent(in)::parameter_id
+    type(fmr_macropore_physical_config_t),intent(in)::config
+    type(kernel_committed_state_t),intent(inout)::owner
+    integer,intent(out)::status
+    call read_restart(path,column,template,parameter_id,config,owner,status,.false.)
+  end subroutine
+
+  subroutine read_fmr_macropore_standard_restart(path,column,template,parameter_id,config,owner,status)
+    character(*),intent(in)::path
+    type(fmr_logical_column_t),intent(in)::column
+    type(fmr_template_t),intent(in)::template
+    integer(int64),intent(in)::parameter_id
+    type(fmr_macropore_physical_config_t),intent(in)::config
+    type(kernel_committed_state_t),intent(inout)::owner
+    integer,intent(out)::status
+    call read_restart(path,column,template,parameter_id,config,owner,status,.true.)
+  end subroutine
+
   function template_words(t) result(w)
     type(fmr_template_t),intent(in)::t
     integer(int64)::w(9)
@@ -32,10 +78,11 @@ contains
       t%compatible_backend_id==FMR_BACKEND_SERIALIZED_REFERENCE
   end function
 
-  logical function physical_supported(q,c,time) result(ok)
+  logical function physical_supported(q,c,time,standard) result(ok)
     type(fmr_b110_physical_state_t),intent(in)::q
     type(fmr_macropore_physical_config_t),intent(in)::c
     real(real64),intent(in)::time
+    logical,intent(in)::standard
     integer::n
     ok=.false.;n=q%active_nodes
     if(n<1.or.n>20000.or..not.ieee_is_finite(time))return
@@ -49,15 +96,22 @@ contains
     ! Never export a partial state under the appearance of a full restart.
     if(allocated(q%snow).or.allocated(q%soil_temperature).or.allocated(q%salt).or.allocated(q%rutter).or. &
       allocated(q%hysteresis).or.allocated(q%reactive_solute).or.allocated(q%micro_drought_factor_carry))return
-    if(.not.allocated(q%macropore).or..not.allocated(c%owned_material))return
+    if(.not.allocated(q%macropore))return
+    if(standard)then
+      if(allocated(c%owned_material).or.allocated(q%macropore%material_history))return
+    else
+      if(.not.allocated(c%owned_material))return
+    endif
     if(.not.c%valid_for_nodes(n))return
     if(.not.c%matches_material_state(q%macropore))return
-    if(.not.allocated(q%macropore%material_history))return
-    if(q%macropore%material_history%accepted_day/=time)return
+    if(.not.standard)then
+      if(.not.allocated(q%macropore%material_history))return
+      if(q%macropore%material_history%accepted_day/=time)return
+    endif
     ok=.true.
   end function
 
-  subroutine write_fmr_macropore_material_restart(path,column,template,parameter_id,config,owner,status)
+  subroutine write_restart(path,column,template,parameter_id,config,owner,status,standard)
     character(*),intent(in)::path
     type(fmr_logical_column_t),intent(in)::column
     type(fmr_template_t),intent(in)::template
@@ -65,6 +119,7 @@ contains
     type(fmr_macropore_physical_config_t),intent(in)::config
     type(kernel_committed_state_t),intent(in)::owner
     integer,intent(out)::status
+    logical,intent(in)::standard
     type(fmr_committed_restart_bundle_t)::b
     integer(int64),allocatable::words(:),material(:)
     integer(int8),allocatable::bytes(:)
@@ -80,14 +135,18 @@ contains
       if(.not.r%time_bound)return
       select type(q=>r%physical_state)
       type is(fmr_b110_physical_state_t)
-        if(.not.physical_supported(q,config,r%committed_time))return
-        call encode_macropore_material_words(q%macropore,material,ok)
+        if(.not.physical_supported(q,config,r%committed_time,standard))return
+        if(standard)then
+          call encode_macropore_standard_words(q%macropore,material,ok)
+        else
+          call encode_macropore_material_words(q%macropore,material,ok)
+        endif
         if(.not.ok)return
         n=q%active_nodes;count=26_int64+2_int64*n+size(material,kind=int64)
         if(8*count+4>MAX_BYTES)return
         allocate(words(count),stat=io)
         if(io/=0)return
-        words(:15)=[MAGIC,VERSION,int(b%schema_version,int64),parameter_id,int(r%schema_version,int64), &
+        words(:15)=[MAGIC,merge(2_int64,VERSION,standard),int(b%schema_version,int64),parameter_id,int(r%schema_version,int64), &
           int(r%kernel_schema_version,int64),r%column_id,r%parameter_ref,r%forcing_handle,r%lineage_id,r%revision, &
           transfer(r%committed_time,0_int64),1_int64,int(n,int64),size(material,kind=int64)]
         words(16:24)=template_words(template)
@@ -110,7 +169,7 @@ contains
     if(io==0.and.close_io==0)status=MACRO_FILE_OK
   end subroutine
 
-  subroutine read_fmr_macropore_material_restart(path,column,template,parameter_id,config,owner,status)
+  subroutine read_restart(path,column,template,parameter_id,config,owner,status,standard)
     character(*),intent(in)::path
     type(fmr_logical_column_t),intent(in)::column
     type(fmr_template_t),intent(in)::template
@@ -118,6 +177,7 @@ contains
     type(fmr_macropore_physical_config_t),intent(in)::config
     type(kernel_committed_state_t),intent(inout)::owner
     integer,intent(out)::status
+    logical,intent(in)::standard
     type(fmr_committed_restart_bundle_t)::b
     type(kernel_committed_state_t)::trial(1)
     type(fmr_b110_physical_state_t)::q
@@ -155,7 +215,7 @@ contains
     if(crc32(bytes(:length-4))/=expected)return
     status=MACRO_FILE_INVALID
     count=(length-4)/8;words=transfer(bytes(:length-4),[0_int64],int(count))
-    if(words(1)/=MAGIC.or.words(2)/=VERSION.or.words(4)/=parameter_id)return
+    if(words(1)/=MAGIC.or.words(2)/=merge(2_int64,VERSION,standard).or.words(4)/=parameter_id)return
     if(any(words(16:24)/=template_words(template)).or.words(13)/=1)return
     if(words(14)<1.or.words(14)>20000.or.words(15)<1.or.words(15)>4194304)return
     n=int(words(14));nm=words(15)
@@ -169,9 +229,13 @@ contains
     q%pressure_head=transfer(words(27:26+n),[0d0],n)
     q%water_content=transfer(words(27+n:26+2*n),[0d0],n)
     allocate(q%macropore)
-    call decode_macropore_material_words(words(27+2*n:),q%macropore,ok)
+    if(standard)then
+      call decode_macropore_standard_words(words(27+2*n:),q%macropore,ok)
+    else
+      call decode_macropore_material_words(words(27+2*n:),q%macropore,ok)
+    endif
     if(.not.ok)return
-    if(.not.physical_supported(q,config,transfer(words(12),0d0)))return
+    if(.not.physical_supported(q,config,transfer(words(12),0d0),standard))return
     b%schema_version=int(words(3));b%parameter_set_identity=words(4);allocate(b%records(1))
     associate(r=>b%records(1))
       r%schema_version=int(words(5));r%kernel_schema_version=int(words(6));r%column_id=words(7)
