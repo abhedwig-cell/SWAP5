@@ -23,7 +23,7 @@ def main():
  source=owner.native_source(project);(a.build/(owner.MODULE+'.f90')).write_text(source,encoding='ascii')
  original=(a.provider/'build/swap-selected/MOD_MvG_functions.f90').read_bytes();corrected=owner.derivative_source(original);(a.build/'MOD_MvG_functions.f90').write_bytes(corrected)
  template=(R/'tests/nomacro_drainage/coefficient55_original_sampler.f90').read_text()
- template=template.replace('use ieee_arithmetic,only:ieee_is_finite','use ieee_arithmetic,only:ieee_is_finite\nuse iso_fortran_env,only:is_iostat_end\nuse '+owner.MODULE+',only:coefficient_capture_inputs,coefficient_checkpoint\nuse variables,only:t1900')
+ template=template.replace('use ieee_arithmetic,only:ieee_is_finite','use ieee_arithmetic,only:ieee_is_finite\nuse '+owner.MODULE+',only:coefficient_capture_inputs,coefficient_checkpoint\nuse variables,only:t1900')
  template=template.replace('paramvg,watcon,moiscap,hconduc,dhconduc','paramvg,watcon,moiscap,hconduc,dhconduc,con_slope,cofgen')
  template=template.replace('integer::lay,node,j','integer::lay,node,j,unit,ios\ncharacter(32)::mode\ncharacter::trailing\nreal(8)::delta,left_k,right_k,expected_derivative')
  begin=template.index('do lay=1,numlay')
