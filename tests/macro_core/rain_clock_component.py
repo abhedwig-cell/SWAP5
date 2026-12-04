@@ -39,7 +39,13 @@ def main():
  f=build/'rain_clock_component.f90';f.write_text(source);r=dict(scope='Immutable original rain component only; no hydraulic step/model period. Absolute baseline or origin-aware frame against raw lexical amounts.',phase=a.phase,compiler_sha256=sha(FC),cache_sha256=sha(a.cache),compile=[],complete=False)
  def persist():(out/'result.json').write_text(json.dumps(r,indent=2)+'\n')
  objects=[]
- for x in d['objects'][:-1]:assert sha(x['object'])==x['object_sha256'];objects.append(x['object'])
+ if a.phase=='after':
+  weather=next(x for x in d['objects']if x['source']=='src/adapter/mod_swap_daily_weather_file_adapter.f90')
+  assert sha(weather['object'])==weather['object_sha256']and sha(ROOT/weather['source'])==weather['source_sha256'];objects.append(weather['object']);r['verified_weather_object']=weather
+  label='src/adapter/mod_swap_detailed_rain_file_adapter.f90';snap=build/'mod_swap_detailed_rain_file_adapter.f90';snap.write_bytes((ROOT/label).read_bytes());parser_obj=build/'rain.o'
+  c=command([FC,*flags,'-c',snap,'-o',parser_obj],build,20);r['compile'].append(dict(source=str(snap),source_sha256=sha(snap),command=c));persist();assert c['returncode']==0,c;objects.append(parser_obj)
+ else:
+  for x in d['objects'][:-1]:assert sha(x['object'])==x['object_sha256'];objects.append(x['object'])
  obj=build/'main.o';c=command([FC,*flags,'-c',f,'-o',obj],build,20);r['compile'].append(dict(source=str(f),source_sha256=sha(f),command=c));persist();assert c['returncode']==0,c
  exe=build/'clock.exe';rsp=build/'link.rsp';rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"'for x in[*flags,*objects,obj,'-o',exe]));r['link']=command([FC,'@'+str(rsp)],build,20);persist();assert r['link']['returncode']==0,r['link']
  r['run']=command([exe,a.original_case/'andelst_rain.998',a.original_case/'andelst_rain.999'],out,20);persist();assert r['run']['returncode']==0,r['run']
