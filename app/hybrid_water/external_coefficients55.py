@@ -280,3 +280,5 @@ def validate_bundle(bundle,reference,project,identity):
  if expected is None:return
  for name,source in [(MODULE,native_source(project)),(ROOT_MODULE,root_source(project)),('MOD_MvG_functions',constitutive_source((reference/'build/swap-selected/MOD_MvG_functions.f90').read_bytes(),project))]:
   if (bundle/(name+'.f90')).read_text(encoding='cp1252')!=source:raise ValueError('Foreign actual external coefficient55 provider: '+name)
+
+# NEVER MERGE external coefficient source ownership negative
