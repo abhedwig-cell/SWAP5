@@ -11,6 +11,8 @@ module mod_ppa_wu05a6_unsat_absorption_rate
     ! Archived source/GEM cutoff remains default. Explicit water-model variant
     ! uses the manual Darcy gradient without a second retention-entry switch.
     logical :: entry_head_gate = .true.
+    ! Explicit wet-wall quadrature; archived source top-cell exclusion is default.
+    logical :: wet_wall_darcy = .false.
     ! Explicit corrected-source variant. Zero preserves the archived gate.
     real(real64) :: entry_transition_width_cm = 0.0_real64
     real(real64) :: shape_factor = 1.0_real64
@@ -46,6 +48,9 @@ contains
 
     ok=ieee_is_finite(self%entry_transition_width_cm)
     if(.not.ok)return
+    if(self%wet_wall_darcy.and.self%entry_head_gate)then
+      ok=.false.;return
+    endif
     if(.not.self%entry_head_gate.and.self%entry_transition_width_cm/=0d0)then
       ok=.false.;return
     endif
@@ -93,15 +98,34 @@ contains
     derivative=-gate+raw*gate_slope
   end subroutine evaluate_entry_darcy_head_difference
 
+  pure subroutine darcy_wet_wall_view(request,id,ic,hmp,contact)
+    type(unsat_absorption_request_t),intent(in)::request
+    integer,intent(in)::id,ic
+    real(real64),intent(out)::hmp,contact
+    real(real64)::wet_depth,bottom
+    hmp=max(0d0,request%groundwater_level_domain(id)-request%elevation(ic))
+    contact=1d0
+    if(.not.request%wet_wall_darcy)return
+    contact=request%sorptivity%wet_fraction(id,ic)
+    if(contact<=0d0)then
+      hmp=0d0;return
+    endif
+    wet_depth=contact*request%sorptivity%dz(ic)
+    bottom=request%elevation(ic)-.5d0*request%sorptivity%dz(ic)
+    ! Exact mean hydrostatic head over the stored-water segment. For full
+    ! cells this is the original centre head; no additional area partition.
+    hmp=max(0d0,request%groundwater_level_domain(id)-bottom-.5d0*wet_depth)
+  end subroutine
+
   pure subroutine evaluate_unsat_darcy_dqdh(request,id,ic,capacity,qout,dqdh,ok)
     type(unsat_absorption_request_t),intent(in)::request
     integer,intent(in)::id,ic
     real(real64),intent(in)::capacity,qout
     real(real64),intent(out)::dqdh
     logical,intent(out)::ok
-    real(real64)::hmp,delh,ddelh,deficit,fraction,factor,slope
+    real(real64)::hmp,delh,ddelh,deficit,fraction,factor,slope,contact
     dqdh=0d0;ok=.true.
-    hmp=max(0d0,request%groundwater_level_domain(id)-request%elevation(ic))
+    call darcy_wet_wall_view(request,id,ic,hmp,contact)
     call evaluate_entry_darcy_head_difference(request%pressure_head(ic),request%entry_head(ic),hmp, &
       request%entry_transition_width_cm,delh,ddelh,request%entry_head_gate)
     if(abs(delh)<=1d-14)return
@@ -133,6 +157,7 @@ contains
     type(sorptivity_rate_result_t) :: sorp_result
     integer :: id, ic, ic_top, ic_bottom, nd, n
     real(real64) :: hmp, delh, ignored_derivative, recres, raw_darcy, sat_fraction, sorp_fac, darcy_scaled, selected
+    real(real64)::contact
     logical :: excluded_by_perched
 
     result = unsat_absorption_result_t()
@@ -174,14 +199,14 @@ contains
         if (excluded_by_perched) cycle
 
         darcy_scaled = 0.0_real64
-        if (ic > request%sorptivity%top_water_node(id)) then
-          hmp = max(0.0_real64,request%groundwater_level_domain(id)-request%elevation(ic))
+        if (ic > request%sorptivity%top_water_node(id).or.request%wet_wall_darcy) then
+          call darcy_wet_wall_view(request,id,ic,hmp,contact)
           call evaluate_entry_darcy_head_difference(request%pressure_head(ic),request%entry_head(ic),hmp, &
                request%entry_transition_width_cm,delh,ignored_derivative,request%entry_head_gate)
 
           recres = request%shape_factor*8.0_real64*request%sorptivity%domain_fraction(id,ic) * &
                request%sorptivity%dz(ic)*request%conductivity(ic) / request%sorptivity%diameter(ic)**2
-          raw_darcy = recres*delh*request%sorptivity%step_duration
+          raw_darcy = contact*recres*delh*request%sorptivity%step_duration
 
           sat_fraction = max(0.0_real64,request%sorptivity%theta_s(ic)-request%sorptivity%theta(ic)) / &
                (request%sorptivity%theta_s(ic)-request%sorptivity%theta_r(ic))

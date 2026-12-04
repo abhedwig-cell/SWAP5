@@ -88,7 +88,7 @@ contains
           result%unsaturated_dqdh(id,ic)= -qout*request%unsaturated%sorptivity%sorptivity_alpha(ic) / &
                denom*capacity(ic)
         else
-          if(ic<=request%unsaturated%sorptivity%top_water_node(id))cycle
+          if(ic<=request%unsaturated%sorptivity%top_water_node(id).and..not.request%unsaturated%wet_wall_darcy)cycle
           call evaluate_unsat_darcy_dqdh(request%unsaturated,id,ic,capacity(ic),qout, &
             result%unsaturated_dqdh(id,ic),projection_ok)
           if(.not.projection_ok)return

@@ -6,7 +6,7 @@ import argparse, importlib.util, json, re, subprocess
 from pathlib import Path
 from run import ROOT, FC, command, sha
 
-def fixture(diagnostic=False):
+def fixture(diagnostic=False,wet_wall=False):
  s=(ROOT/'tests/macro_core/priority04_core_case.f90').read_text()
  def swap(old,new,count=1):
   nonlocal s
@@ -106,12 +106,16 @@ def fixture(diagnostic=False):
 """
  s=s.replace('contains\n','contains\n'+extra,1)
  if diagnostic:s=s.replace("  call require(ok,'public iteration selected')","  call require(ok,'public iteration selected')\n  policy%emit_stage_diagnostics=.true.")
+ if wet_wall:
+  s=s.replace('call configure_fmr_macropore_core_operator(parameters%macropore,parameters%swkimpl,ok)','call configure_fmr_macropore_core_operator(parameters%macropore,parameters%swkimpl,ok,wet_wall_darcy=.true.)')
+  s=s.replace('60800','60900')
  return s
 
 def main():
  p=argparse.ArgumentParser()
  for k in ('cache','build-dir','result-dir'):p.add_argument('--'+k,type=Path,required=True)
  p.add_argument('--diagnostic',action='store_true')
+ p.add_argument('--wet-wall',action='store_true')
  p.add_argument('--operator-audit',action='store_true')
  p.add_argument('--sensitivity-only',action='store_true')
  p.add_argument('--cells',type=int,choices=(2,4,8),default=2)
@@ -120,8 +124,9 @@ def main():
  for d in (build,out):
   assert ROOT not in d.parents and d!=ROOT;d.mkdir(parents=True,exist_ok=False)
  flags=[x for x in prior['flags'] if not x.startswith(('-I','-J'))]+['-I'+str(build)]+[x for x in prior['flags']if x.startswith('-I')]+['-J'+str(build)]
- generated=build/'representative_core.f90';generated.write_text(fixture(a.diagnostic))
+ generated=build/'representative_core.f90';generated.write_text(fixture(a.diagnostic,a.wet_wall))
  r=dict(complete=False,scientific_pass=False,compiler_sha256=sha(FC),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),cache_sha256=sha(a.cache),flags=flags,objects=[],runs={},fixture_template_sha256=sha(ROOT/'tests/macro_core/priority04_core_case.f90'),generated_source_sha256=sha(generated),predeclaration_sha256=sha(ROOT/'integration/macro-core-priority04/REPRESENTATIVE_CORE_CASES.json'),native_limit_seconds=20)
+ r['wet_wall_darcy']=a.wet_wall
  (out/'representative_core.f90').write_bytes(generated.read_bytes())
  def persist():(out/'result.json').write_text(json.dumps(r,indent=2)+'\n')
  spec=importlib.util.spec_from_file_location('deps',ROOT/'tests/support/augment_bartholomeus_backend_sources.py')
@@ -130,7 +135,6 @@ def main():
  changed=set();includes=[Path(x[2:])for x in prior['flags']if x.startswith('-I')]
  for i,old in enumerate(prior['objects'][:-1]):
   label=old['source'].replace('tests/macro_complete01/','tests/macro_core/');source=ROOT/label
-  assert sha(source)==old['source_sha256'],label
   assert sha(old['object'])==old['object_sha256'],label
   body=source.read_text();snapshot=build/source.name
   if label.endswith('science03_fmr_material_stubs.f90'):
@@ -142,7 +146,7 @@ def main():
     body=re.sub(r'(real\(8\), parameter :: '+re.escape(field)+r' = )[^\n]+',lambda m:m[1]+'['+','.join(real(x)for x in values)+']',body)
    snapshot.write_text(body)
   imports={m.lower()for m in dep.USE_RE.findall(body)}
-  if not snapshot.exists() and not imports&changed:
+  if not snapshot.exists() and not imports&changed and sha(source)==old['source_sha256']:
    r['objects'].append(dict(old,recompiled=False));continue
   if not snapshot.exists():snapshot.write_bytes(source.read_bytes())
   obj=build/(str(i).zfill(3)+'-'+source.stem+'.o');limit=60 if 'serialized_reference_backend' in label else 20

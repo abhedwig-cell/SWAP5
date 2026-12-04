@@ -6,12 +6,14 @@ module mod_fmr_macropore_core_profile
   implicit none
   private
   character(*),parameter,public::FMR_MACRO_CORE_OPERATOR_NAME='manual-darcy-surface-connection-v1'
+  character(*),parameter,public::FMR_MACRO_WET_WALL_OPERATOR_NAME='manual-darcy-wet-wall-v2'
   public::configure_fmr_macropore_core_operator,configure_fmr_macropore_core_iteration
 contains
-  subroutine configure_fmr_macropore_core_operator(config,swkimpl,ok)
+  subroutine configure_fmr_macropore_core_operator(config,swkimpl,ok,wet_wall_darcy)
     type(fmr_macropore_physical_config_t),intent(inout)::config
     integer,intent(in)::swkimpl
     logical,intent(out)::ok
+    logical,intent(in),optional::wet_wall_darcy
     ok=.false.
     if(swkimpl/=0)return
     if(.not.allocated(config%matrix_area_fraction))return
@@ -23,6 +25,7 @@ contains
     config%rate_template%matrix_origin_conductivity=.true.
     config%rate_template%unsaturated%entry_head_gate=.false.
     config%rate_template%perched_surface_connection=.true.
+    if(present(wet_wall_darcy))config%rate_template%unsaturated%wet_wall_darcy=wet_wall_darcy
     ok=.true.
   end subroutine
   subroutine configure_fmr_macropore_core_iteration(policy,ok)

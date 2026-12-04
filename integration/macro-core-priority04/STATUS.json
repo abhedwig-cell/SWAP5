@@ -2,7 +2,7 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "ORIGINAL_INITIAL_WATER_PREFIX_TO_DAY67_AND_OWN_DAILY_NATIVE_QUALIFIED_PUBLIC_CORE_PROFILE_AND_FULL_APPLICATION_OPEN",
+  "status": "PUBLIC_V1_PROCESS_CASES_QUALIFIED_GRID_SENSITIVITY_FAILED_WET_WALL_RESTORE_OPEN",
   "scope": "Actual same509401physical model and origin-aware original rain/crop/weather/drainage application from original initial state. Complete first67water days plus postday67DTMAX, authentic daily source/calendar transitions and exact own native65/66/67cold. Not a full480dayperiod, full heat, harvest/output history, independent application or canonical admission claim.",
   "invariants_affected": [
     1,
@@ -99,7 +99,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Promote the scientifically qualified operator selection from test-only wiring to an explicit shared public configuration seam; predeclare limited representative mechanism applications and requalify only their affected surfaces. Keep full historical480day, harvest/output continuity, independent application and canonical admission open.",
+  "next_action": "Qualify explicit wet-wall Darcy quadrature and same local tangent against frozen integral, fixed process/time/grid cases; retain v1 evidence unchanged.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -1190,5 +1190,12 @@
         "day67_002_native_sha256": "68fe60ba3a6ce04144c617c2e29e671aba60d17541dd48cd9d55e9f5ba10c0d1"
       }
     ]
+  },
+  "representative_public_core": {
+    "receipt": "integration/macro-complete01/PRIORITY04_PUBLIC_REPRESENTATIVE_RECEIPT.json",
+    "archive_sha256": "17e9e02334148afc700936ebe37815d2544dcaaea092ee1cb5cb6479cf2960ed",
+    "grid_criterion_pass": false,
+    "max_grid_stock_difference_cm": 0.01852515069528829,
+    "core_ready": false
   }
 }
