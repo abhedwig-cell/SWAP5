@@ -15,6 +15,7 @@ def fixture(diagnostic=False):
  swap('  implicit none','  use mod_fmr_macropore_core_profile\n  implicit none')
  swap('  call initialize_forcing(forcing)',"  call prepare_fmr_b110_default_mvg(parameters,ok)\n  call require(ok,'constitutive provider prepared for origin conductivity')\n  call initialize_forcing(forcing)")
  swap('  real(real64) :: macro_before, macro_after','  real(real64) :: macro_before, macro_after, cumulative_exchange=0d0, vertical_transport=0d0')
+ s=s.replace("  if(trim(case_name)=='refine')then","  if(trim(case_name)=='refine'.or.trim(case_name)=='operator-audit')then",1)
  swap('dz=2d0/numnod','dz=10d0/numnod')
  swap('static_volume=0.25_real64*dz','static_volume=0.05_real64*dz')
  swap("  parameters%macropore_active=.true.","  if(trim(case_name)=='profile-contract')then\n    call profile_contract()\n    stop\n  endif\n  call configure_fmr_macropore_core_operator(parameters%macropore,parameters%swkimpl,ok)\n  call require(ok,'public physical operator selected')\n  parameters%macropore_active=.true.")
@@ -48,6 +49,7 @@ def fixture(diagnostic=False):
  s=s[:start]+wet+s[end:]
  # Preserve old fixture/material identities separately.
  s=s.replace('50800','60800')
+ swap("  call backend%initialize(top)","  if(trim(case_name)=='operator-audit')then\n    call operator_audit()\n    stop\n  endif\n  call backend%initialize(top)",2)
  extra='''  subroutine profile_contract()
     use mod_fmr_macropore_configuration,only:fmr_macropore_physical_config_t
     type(fmr_macropore_physical_config_t)::q
@@ -69,6 +71,39 @@ def fixture(diagnostic=False):
     write(*,*)'PUBLIC_PROFILE_NEGATIVE_CONTROLS_PASS'
   end subroutine
 '''
+ extra+="""  subroutine operator_audit()
+    use mod_soil_water_solver_contract,only:soil_water_physical_state_t
+    use mod_macropore_standard_rate_adapter,only:prepare_standard_macropore_rate_request,matrix_saturated_zone_view_t
+    use mod_ppa_wu05a6_rate_bundle,only:macropore_rate_bundle_request_t,macropore_rate_bundle_result_t,evaluate_macropore_rate_bundle
+    type(soil_water_physical_state_t)::matrix
+    type(matrix_saturated_zone_view_t)::view
+    type(macropore_rate_bundle_request_t)::request,base
+    type(macropore_rate_bundle_result_t)::rates
+    integer::i
+    real(real64)::bottom,wetheight,meanhead,coefficient,integral,sfactor,reference
+    matrix%active_nodes=numnod;matrix%pressure_head=physical%pressure_head;matrix%water_content=physical%water_content
+    matrix%ponding_depth=physical%ponding_depth;matrix%groundwater_level=physical%groundwater_level
+    base=parameters%macropore%rate_template
+    base%unsaturated%conductivity=cond
+    call prepare_standard_macropore_rate_request(base,physical%macropore,geometry,storage_view,matrix,z,dz,dt,request,view,ok)
+    call require(ok,'frozen physical operator request')
+    call evaluate_macropore_rate_bundle(request,rates)
+    call require(rates%valid,'frozen operator rates valid')
+    integral=0d0
+    do i=1,numnod
+      bottom=z(i)-.5d0*dz(i)
+      wetheight=dz(i)*storage_view%wet_fraction(1,i)
+      meanhead=max(0d0,storage_view%water_level_cm(1)-bottom-.5d0*wetheight)
+      sfactor=.5d0+.5d0*(1d0-((.427494d0-water(i))/(.427494d0-.02d0))**.5d0)
+      coefficient=8d0*cond(i)/16d0*sfactor
+      reference=coefficient*wetheight*(meanhead-heads(i))
+      integral=integral+reference
+      write(*,*)'FROZEN_CONTACT_CELL ',i,z(i),storage_view%wet_fraction(1,i),storage_view%water_level_cm(1), &
+        rates%unsaturated%darcy_amount_cm(1,i)/dt,reference,cond(i),sfactor
+    enddo
+    write(*,*)'FROZEN_CONTACT_TOTAL ',numnod,sum(rates%unsaturated%darcy_amount_cm)/dt,integral
+  end subroutine
+"""
  s=s.replace('contains\n','contains\n'+extra,1)
  if diagnostic:s=s.replace("  call require(ok,'public iteration selected')","  call require(ok,'public iteration selected')\n  policy%emit_stage_diagnostics=.true.")
  return s
@@ -77,6 +112,7 @@ def main():
  p=argparse.ArgumentParser()
  for k in ('cache','build-dir','result-dir'):p.add_argument('--'+k,type=Path,required=True)
  p.add_argument('--diagnostic',action='store_true')
+ p.add_argument('--operator-audit',action='store_true')
  p.add_argument('--sensitivity-only',action='store_true')
  p.add_argument('--cells',type=int,choices=(2,4,8),default=2)
  a=p.parse_args();prior=json.loads(a.cache.read_text());assert prior['complete'] and prior['compiler_sha256']==sha(FC)
@@ -132,6 +168,9 @@ def main():
   except subprocess.TimeoutExpired as e:
    r['censor']=dict(route=key,limit_seconds=20,stdout=str(e.stdout),stderr=str(e.stderr));persist();raise
   r['runs'][key]=c;persist();assert c['returncode']==0,(key,c)
+ if a.operator_audit:
+  execute('operator-audit','operator-audit',4,a.cells)
+  r.update(complete=True,scientific_pass=False,scope='Frozen-state source operator versus independent wet-wall quadrature; no physical correction admitted');persist();return
  if a.cells!=2:
   execute('grid-'+str(a.cells),'refine',4,a.cells,out/'grid-final.bin')
   r.update(complete=True,scientific_pass=False,scope='Single predeclared grid member; compound comparison remains external',files={'grid-final.bin':dict(sha256=sha(out/'grid-final.bin'))});persist();return
