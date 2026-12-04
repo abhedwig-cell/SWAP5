@@ -1,0 +1,335 @@
+{
+  "scope": "Original initial112cell5domain dry prefix then actual rain onset, ordinary DRAMET3/DIVDRA composition and general groundwater publication; no full day/period.",
+  "outcome": "SELECTED_INTERFACE_AND_PREFIX_QUALIFIED_FULL_APPLICATION_OPEN",
+  "end_days": 0.8684999999964493,
+  "own_accepted_cold_and_O0_O2_native_exact": true,
+  "normal_drainage_fixture": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\original-worker-reference\\distribution\\SWAP_4.3.1\\cases\\3.macroporeflow\\swap.dra",
+    "input_sha256": "4c23dec437ee72338db01b04d82829d57b2cf994f9395bba1691aebaa32cface",
+    "packet_sha256": "dbf7a75f8936a878d448f23eda80bd8f297ea510a2fee7703bbed0932e24be9a",
+    "packet_bytes": 240,
+    "switch_fields": [
+      "DRAMET",
+      "SWDIVD",
+      "SWDIVDINF",
+      "SWDISLAY",
+      "NRLEVS",
+      "SWINTFL",
+      "SWALLO1",
+      "SWDTYP1"
+    ],
+    "switches": [
+      3,
+      1,
+      0,
+      0,
+      1,
+      0,
+      3,
+      1
+    ],
+    "value_fields": [
+      "drainage_resistance_day",
+      "infiltration_resistance_day",
+      "spacing_cm",
+      "drain_bottom_cm"
+    ],
+    "values": [
+      500.0,
+      220.0,
+      1000.0,
+      -85.0
+    ],
+    "anisotropy": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "channel_table": [
+      [
+        [
+          1998,
+          1,
+          1
+        ],
+        -75.0
+      ],
+      [
+        [
+          1999,
+          12,
+          31
+        ],
+        -75.0
+      ]
+    ],
+    "role": "Exact selected original file parameter mapping; source drainage.f90 multiplies L1 by100. Unsupported switch families are refused, not coerced."
+  },
+  "normal_drainage_activity": "Owner executes every physical origin; source initial scalar0and actual prefix scalar0. Hydrostatic module queries additionally qualify0,.002,.01cm/day and scalar-conserving partition. Active-drainage field trajectory is not claimed.",
+  "general_correction": "Publish existing source option-1 groundwater projection after every macro solve, independent of drainage; interpret source999as absent matrix saturated zone.",
+  "maximum_zero_pressure_surface_residual_cm": 7.66053886991358e-15,
+  "maximum_independent_rain_inventory_residual_cm": 9.825281491453609e-16,
+  "maximum_native_seconds": 4.25473040016368,
+  "standard_routes_per_variant": 19,
+  "standard_native_word_changes": {
+    "O0": {
+      "rain-checkpoint.bin": [
+        25
+      ],
+      "rain-direct.bin": [
+        25
+      ],
+      "rain-cold.bin": [
+        25
+      ],
+      "drainage-checkpoint.bin": [
+        25
+      ],
+      "drainage-direct.bin": [
+        25
+      ],
+      "drainage-cold.bin": [
+        25
+      ],
+      "wetdry-checkpoint.bin": [
+        25
+      ],
+      "wetdry-direct.bin": [
+        25
+      ],
+      "wetdry-cold.bin": [
+        25
+      ]
+    },
+    "O2": {
+      "rain-checkpoint.bin": [
+        25
+      ],
+      "rain-direct.bin": [
+        25
+      ],
+      "rain-cold.bin": [
+        25
+      ],
+      "drainage-checkpoint.bin": [
+        25
+      ],
+      "drainage-direct.bin": [
+        25
+      ],
+      "drainage-cold.bin": [
+        25
+      ],
+      "wetdry-checkpoint.bin": [
+        25
+      ],
+      "wetdry-direct.bin": [
+        25
+      ],
+      "wetdry-cold.bin": [
+        25
+      ]
+    }
+  },
+  "macro_off_native_exact": true,
+  "zero_drain_switch_physical_memory_words_exact": true,
+  "time_refinement": {
+    "O0": {
+      "time": {
+        "matrix_inventory": {
+          "values": [
+            0.34392807230926975,
+            0.34392807484591364,
+            0.34392807664109676
+          ],
+          "differences": [
+            2.536643894934798e-09,
+            1.7951831132734242e-09
+          ],
+          "decreases": true,
+          "observed_order": 0.4987899916916355
+        },
+        "macro_stock": {
+          "values": [
+            0.20000823934329737,
+            0.200008239183845,
+            0.20000823908540533
+          ],
+          "differences": [
+            1.5945236797598739e-10,
+            9.843967307965329e-11
+          ],
+          "decreases": true,
+          "observed_order": 0.6958137510564019
+        }
+      }
+    },
+    "O2": {
+      "time": {
+        "matrix_inventory": {
+          "values": [
+            0.34392807230926975,
+            0.34392807484591364,
+            0.34392807664109676
+          ],
+          "differences": [
+            2.536643894934798e-09,
+            1.7951831132734242e-09
+          ],
+          "decreases": true,
+          "observed_order": 0.4987899916916355
+        },
+        "macro_stock": {
+          "values": [
+            0.20000823934329737,
+            0.200008239183845,
+            0.20000823908540533
+          ],
+          "differences": [
+            1.5945236797598739e-10,
+            9.843967307965329e-11
+          ],
+          "decreases": true,
+          "observed_order": 0.6958137510564019
+        }
+      }
+    }
+  },
+  "grid_2_4_8_inventories_exact_to_previous": true,
+  "negative_roles": "Heat-only outer/execution admission gates; preliminary first query used pond scalar0instead of sourceGWL-80.9 (initial exact mapping separately passed); stale no-drain GWL repro O0/O2; old999full-saturation module repro; observer checked stdout before correcting to stdout+stderr.",
+  "supersession": "Earlier no-drain Andelst balance/native bytes remain evidence of their encoded frozen-GWL operator, but are superseded for profile-consistent macro trajectory interpretation. No historical qualification is inherited.",
+  "next_batch": "Original fixed crop/daily weather and canopy-capacity/source intersection; bounded first day boundary and own native restart before full historical period and independent application.",
+  "records": {
+    "rain-transition-O0-034": {
+      "complete": true,
+      "sha256": "913fc5274cf8fa6cc47b015a27be83c082439dcc3a9a02783413846bf48e0da2"
+    },
+    "rain-transition-O2-034": {
+      "complete": true,
+      "sha256": "28c20479b75e2e9cd7de68a3c7f73c07dabb94dc4658fa5ccf3e2bf4e5c3974d"
+    },
+    "original-drainage-O2-035": {
+      "complete": false,
+      "sha256": "84c650f2161e7d328b88c547eefc5cac81c49eee3c9bd594cabdcbf6e569dd18"
+    },
+    "drainage-admission-O2-036": {
+      "complete": false,
+      "sha256": "c29320eac01ab23941b6df093b2d9abd9e10448d76d89341a673d316dbe4bd4e"
+    },
+    "original-drainage-O0-037": {
+      "complete": false,
+      "sha256": "9dd999fb9cd87dba670bf321db4ae32bfcdca94dec1382e2498b96367996481c"
+    },
+    "original-drainage-O2-037": {
+      "complete": false,
+      "sha256": "3c15c9dcff5a3d8c610d282f3720a6df158b024ba9b522c6fa50cef6bde4f302"
+    },
+    "drainage-admission-O0-038": {
+      "complete": false,
+      "sha256": "a1e1c1410e3eae25be82d26e1993fe9ad7353df6e261d473941b4d890779905d"
+    },
+    "original-drainage-O0-039": {
+      "complete": true,
+      "sha256": "d88165dee0f8c7b726bdc981efc9477ef7a67f9f4fd03a10dd0712a1bc727ce5"
+    },
+    "original-drainage-O2-039": {
+      "complete": true,
+      "sha256": "8d22f6ca345fcbdf31c2de133b5d6d538a53220aceedeb2ec636437f8e5ab9b6"
+    },
+    "drainage-gwl-O0-040": {
+      "complete": true,
+      "sha256": "7a0681c9ef096e5a91c097ccf172da7297765aeee20bc3bd33124e9c1a98c5c7"
+    },
+    "drainage-gwl-O2-040": {
+      "complete": true,
+      "sha256": "5385021de26ba6ba6897203cfeb626c42682b50cf60fcbca2923c919fa879271"
+    },
+    "no-drain-gwl-O0-041": {
+      "complete": false,
+      "sha256": "cb0dc0116ced55d21a9bfe7b9b38ebcbddfe6a27b1c5623cfe6661cb4711c1b4"
+    },
+    "no-drain-gwl-O2-041": {
+      "complete": false,
+      "sha256": "d072ca48f67ba693bee9c3b84b363f98ee91381d4d69e6861a8f95a4aa0f04bb"
+    },
+    "macro-gwl-O0-042": {
+      "complete": true,
+      "sha256": "fe468b58c7d32475284e5780532025345effc4117f43073b590b305b24fd5318"
+    },
+    "macro-gwl-O2-042": {
+      "complete": true,
+      "sha256": "c470a9bf6d02c15d96748671b11c4eaca4b07bf6bc8cb01e4df595939f11c61e"
+    },
+    "gwl-standard-O0-043": {
+      "complete": true,
+      "sha256": "976cbadda78498f68d12bb9dedb9fe8211c4e48c603b53199fc79766927d4fd9"
+    },
+    "gwl-standard-O2-043": {
+      "complete": true,
+      "sha256": "e3205600c3b221c3c41b69a65bd0e1bfa577bb243903c18156b073640964408a"
+    },
+    "drainage-gwl-final-O0-044": {
+      "complete": true,
+      "sha256": "bb04eecb94e587b2124fff3b0b8577e0ef349bfd508a4ca7571d2af97024a964"
+    },
+    "drainage-gwl-final-O2-044": {
+      "complete": true,
+      "sha256": "74115b59f767524f287af346ccdedd9554c2edf0d7a5291db4865d40e1fa334b"
+    },
+    "gwl-refine-O0-045": {
+      "complete": true,
+      "sha256": "d6aadbed2094fa525fc05a3cb0d933f9160ce1961653478b44fa5d18c1a4167a"
+    },
+    "gwl-refine-O2-045": {
+      "complete": true,
+      "sha256": "259d912fe8debf39c1949f7e617fc3b6859bf4fd738e5068e8f0b8fc6eff0451"
+    },
+    "gwl-standard-final-O0-046": {
+      "complete": true,
+      "sha256": "acbf2f137b26fd697bca3239c6a4fb5f740b2debb46a69aececd82eabb252460"
+    },
+    "gwl-standard-final-O2-046": {
+      "complete": true,
+      "sha256": "f56afbb8bc2b2a13fb36296469d867e849e2cc06ada3542d29b13644a3a94561"
+    },
+    "gwl-old-adapter-048": {
+      "complete": true,
+      "sha256": "05a9c6c7337dfb6246beb537bb1c2abe613eca5cc0803058f01eb8a071fd76c7"
+    },
+    "gwl-grid-O0-4-049": {
+      "complete": true,
+      "sha256": "6fdda986a831d6765062b4ea9aff69b876d867e1f2188f02956c2b6febb81efc"
+    },
+    "gwl-grid-O0-8-049": {
+      "complete": true,
+      "sha256": "7a567bd976c08947a86a4e233db0931b2adba5dcd35de8f65239dfc61c141aae"
+    },
+    "gwl-grid-O2-4-049": {
+      "complete": true,
+      "sha256": "767b59be267f60d8bd1ecfe2a1c20497966ea4d78771c588336b009aa0026cf8"
+    },
+    "gwl-grid-O2-8-049": {
+      "complete": true,
+      "sha256": "1705a31c092f5a9faefaffdd2cf0a66a1caa33a2ba81ca38a037778144ff19dd"
+    }
+  },
+  "archive": {
+    "path": "PRIORITY04_DRAINAGE_GWL_EVIDENCE.zip",
+    "bytes": 2905579,
+    "sha256": "fb7b4c99490af2f8943ca6407a58e283ab6c657ec9fa2134694dcf1658eb0658",
+    "identities": 553,
+    "unique_bodies": 257,
+    "all_members_fully_read_and_verified": true
+  },
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}

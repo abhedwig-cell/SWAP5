@@ -1,0 +1,48 @@
+{
+  "scope": "Actual rain onset from own accepted dry-window state, post-solve mass refusal, exact full-owner rollback and direct smaller retry; no full day/period.",
+  "diagnostic_rejection": "Larger0.002day solve retains nonlinear criteria; only post-solve mass threshold1e-30and retry0force refusal. Assert actual HeadCalc, mass rejection and zero solver rejection. Ordinary allocated mass/retry policy is restored before accepting0.001day.",
+  "O0_O2_native_bytes_exact": true,
+  "all_owned_fields_native_before_after_exact": true,
+  "direct_smaller_retry_exact": true,
+  "own_accepted_cold_exact": true,
+  "end_days": 0.8674999999964493,
+  "maximum_native_seconds": 2.7514518997631967,
+  "final_native": {
+    "bytes": 25540,
+    "sha256": "1bb8a1af992863f65c7dfedb823b38fda8a67a183d42c87b0648ea70299ee640"
+  },
+  "supporting_receipt": "PRIORITY04_DRAINAGE_GWL_RECEIPT.json",
+  "records": {
+    "rain-mass-reject-O0-050": {
+      "sha256": "224164187887f2c0bd146e6f80ad2d6d81078888b9b7af02f5d8077655ec9ae7",
+      "complete": true
+    },
+    "rain-mass-small-O0-051": {
+      "sha256": "6d3ebeae4ecb751cf53946e459d261d85aa5361b66cab60eac6d0474973bc10b",
+      "complete": true
+    },
+    "rain-mass-reject-O2-050": {
+      "sha256": "e8752906015a9ee5be78d8ffffe1485258dacbfdc48650a6beac11c4075c7e23",
+      "complete": true
+    },
+    "rain-mass-small-O2-051": {
+      "sha256": "d37885f5dc7788bf72c6b3d288effffbc9d8167555d5cdd42ba28be3e9c1e778",
+      "complete": true
+    }
+  },
+  "archive": {
+    "path": "PRIORITY04_RAIN_ROLLBACK_EVIDENCE.zip",
+    "bytes": 709518,
+    "sha256": "12a0be4d03953736c17245350af54bbcec17e2420e18b61e97d5ea5616d99656",
+    "identities": 66,
+    "unique_bodies": 26,
+    "all_members_fully_read_and_verified": true
+  },
+  "next_batch": "Original fixed crop/daily weather event, source intersections and canopy capacity before first day boundary.",
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}
