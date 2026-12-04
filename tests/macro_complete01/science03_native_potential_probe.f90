@@ -77,6 +77,24 @@ program science03_pooled_window_point_probe
   physical%points(1)%birth_reference=-999
   call prepare_pooled_potential_source_owner(state,config,physical,owner,prepared_owner,cap)
   call require(prepared_owner%available,'owned preparation')
+  write(*,'(a,i10)')'POTENTIAL_PREP ',owner%work_used()
+  if(trim(mode)=='guards')then
+    badstate=state;badstate%material_history%lineage_id=badstate%material_history%lineage_id+1
+    call evaluate_owned_pooled_potential(owner,badstate,config,physical,1,2.e-15_real128,potential)
+    call require(.not.potential%available.and.potential%stage=='candidate-owner','candidate guard')
+    badphysical=physical;badphysical%conductivity_cm_per_day(1)=2
+    call evaluate_owned_pooled_potential(owner,state,config,badphysical,1,2.e-15_real128,potential)
+    call require(.not.potential%available.and.potential%stage=='physical-owner','physical guard')
+    badconfig=config;badconfig%source_rule_identity=badconfig%source_rule_identity+1
+    call evaluate_owned_pooled_potential(owner,state,badconfig,physical,1,2.e-15_real128,potential)
+    call require(.not.potential%available.and.potential%stage=='physical-owner','config guard')
+    call evaluate_owned_pooled_potential(owner,state,config,physical,2,2.e-15_real128,potential)
+    call require(.not.potential%available.and.potential%stage=='curve-family','unsupported node guard')
+    call evaluate_owned_pooled_potential(owner,state,config,physical,1,-1._real128,potential)
+    call require(.not.potential%available,'tolerance guard')
+    write(*,'(a,i10)')'POTENTIAL_GUARDS ',owner%work_used()
+    goto 800
+  endif
   call evaluate_owned_pooled_potential(owner,state,config,physical,1,2.e-15_real128,potential)
   write(*,'(a,7i10,l3,1x,a)')'POTENTIAL ',potential%status,potential%work_used,owner%work_used(),potential%regions,potential%panels, &
     potential%panel_attempts,potential%curve_work,potential%available,trim(potential%stage)
@@ -86,6 +104,12 @@ program science03_pooled_window_point_probe
   else
     call require(all(potential%value_cm_per_day==0).and.all(potential%error_cm_per_day==0),'no partial potential')
   endif
+  if(trim(mode)=='budget')then
+    call require(.not.potential%available.and.potential%status==2.and..not.owner%ready(),'genuine late refusal')
+    call evaluate_owned_pooled_potential(owner,state,config,physical,1,2.e-15_real128,potential)
+    call require(.not.potential%available.and.potential%status==2.and..not.owner%ready(),'exhausted owner cannot reset')
+  endif
+800 continue
   call require(owner%work_used()<=cap+1,'same budget')
   call require(state%same_values(before),'unchanged physical state')
   call encode_macropore_material_words(state,after,ok)

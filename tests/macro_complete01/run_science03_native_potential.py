@@ -36,11 +36,17 @@ def run(opt):
     owner=json.loads((ROOT/'pooled-reference-publication'/f'{opt}-result.json').read_text());capsule=Path(owner['input'])
     assert sha(capsule)==owner['input_sha256'];r.update(input=str(capsule),input_sha256=sha(capsule))
     from qualify_science03_pooled_point_source import rows
-    for label,cap in (('direct',20000),):
-        out=dest/label;out.mkdir();trial=command([exe,capsule,'0',str(cap),'1','256','direct'],out);r['runs'][label]=trial;persist()
-        assert trial['returncode']==0 and trial['seconds']<20,trial
+    def trial(label,cap,mode,input=None):
+        out=dest/label;out.mkdir();t=command([exe,input or capsule,'0',str(cap),'1','256',mode],out);r['runs'][label]=t;persist()
+        assert t['returncode']==0 and t['seconds']<20,t
         assert (out/'own-component.bin').read_bytes()==capsule.read_bytes()
-        print(opt,label,rows(trial['stdout'],'POTENTIAL'),rows(trial['stdout'],'POTENTIAL_VALUES'),flush=True)
+        print(opt,label,rows(t['stdout'],'POTENTIAL'),rows(t['stdout'],'POTENTIAL_VALUES'),flush=True)
+        return t
+    full=trial('direct',20000,'direct');trial('guards',20000,'guards')
+    assert rows(full['stdout'],'POTENTIAL')[0][-2]=='T'
+    total=int(rows(full['stdout'],'POTENTIAL')[0][3]);r['total_work']=total
+    trial('late',total-1,'budget');fresh=trial('fresh',20000,'direct',dest/'late/own-component.bin')
+    assert full['stdout']==fresh['stdout']
     r.update(production_dispatch_changed=False,current198_runtime_integration=False,original_periods_launched=0,full_macro_goal_achieved=False)
     for p in (dest/'result.json',RAW/f'{opt}-result.json'):p.write_text(json.dumps(r,indent=2)+'\n')
 if __name__=='__main__':run(sys.argv[1])
