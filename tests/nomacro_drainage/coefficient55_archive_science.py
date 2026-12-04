@@ -13,6 +13,8 @@ from optional_selector33_archives import Archive
 from frost_boundary_git_archive import GitArchiveSource
 from coefficient55_checkpoint_science import observe
 from original_output_files import compare
+from coefficient55_observe_original import observe as original_observe
+from coefficient55_native_observe import observe as component_observe
 H=lambda raw:hashlib.sha256(raw).hexdigest()
 PINS={1: {'stem': 'COEFFICIENT55_ORIGINAL_INITIALIZATION_DERIVED_INPUTS_AND_FRONTEND_GAP_RAW_V1', 'manifest_sha256': '6494d8216d273e80294af0d5a321ad5929e438d1ebe5e9474d41c38d189989cd', 'archive_sha256': '0557c94024ac865193691d84b2377b6f3b715623297a428ccae4e3e7e7e6e996'}, 2: {'stem': 'COEFFICIENT55_REAL_COMPILED_INPUT_WITNESSES_EXACT_DERIVATIVE_AND_FIRST_FAILURES_RAW_V2', 'manifest_sha256': 'dc4445fad6c74f723d827d459687ca2204a9d6de70dc29b2e3230af95dc35fad', 'archive_sha256': 'dfc55fa808b2f543a8a382dc95b03d4311ec5eee2595c8b7ef333a0fbf8dded2'}, 3: {'stem': 'COEFFICIENT55_FIRST_REAL_FULL35_MODELS_INDEPENDENT_WATER_NATIVE_COLD_AND_FAILURES_RAW_V3', 'manifest_sha256': '8f2db6c6bcb517c4406d0a2cb9774145db41349f24fd6075520026c4136c69ae', 'archive_sha256': '7358a2402784fbd990ada1c359683cd950fc454e586e7037416558ecaa373462'}, 4: {'stem': 'COEFFICIENT55_WIDER_DEFAULT_CONTEXTS_SOURCE_CONTROLS_ORIGINAL_OXYGEN_REFUSALS_AND_STRICT_PREFIX_FAILURES_RAW_V4', 'manifest_sha256': 'f7d07fb68e70855a7a8b997078a90ad9c17ef178af55c78f8c5bd6e11477ffc8', 'archive_sha256': '8d13feef9b25bb776690c129c73db63398219f044aac1aef2ac5be063401d5ab'}, 5: {'stem': 'COEFFICIENT55_FOUR_O2_FULL35_DEFAULT_SUCCESSES_AND_FAILED_STRICTER_TARGET_REPAIR_RAW_V5', 'manifest_sha256': '0eefdcadd67a59613841511cb5d3fca2924f68feda8e56674f6900137bd89f4b', 'archive_sha256': 'ac71c531de584210954f6ab0cb2b653cd8cc7080ea7b17b56dcdda620367bf2d'}, 6: {'stem': 'COEFFICIENT55_NUMERICAL_O0_RETRY_FULL35_SUCCESS_CONSTANT_CLOCK_REFUSAL_AND_OBSERVER_FAILURE_RAW_V6', 'manifest_sha256': '72387f1fb35b24e558ec84efe65e1e20f0817d1b15854bc47a51b6d650756f0d', 'archive_sha256': '389ace5871a257cea5b1fa8e603e6343041d50bdd7e81ce345287cf616339270'}, 7: {'stem': 'COEFFICIENT55_FINAL_WINDOWS_REPAIRS_NATIVE_PUBLIC_AND_INDEPENDENT_LAWS_RAW_V7', 'manifest_sha256': '68ccdf1be930e20bad4b0f5113111c2f92ef6460274995561b188659d3164eb2', 'archive_sha256': '81398502689374b91911230801677d3cded83c41ce0da650cff98f7e739f1116'}}
 
@@ -75,6 +77,20 @@ def main():
    for name in archive.names:archive.get(name)
    archives[number]=archive;q['archives'][number]=dict(**pin,members=len(archive.names),all_member_SHA_checked=True,complete_ZIP_CRC_checked=True);save()
   base='coefficient55-original-init-v1/O0-derived_external_coefficients'
+  original=a.work/'original-initializations';original.mkdir();prefix='coefficient55-original-init-v1';initial=json.loads(archives[1].get(prefix+'/RESULT.json'));(original/'RESULT.json').write_bytes(archives[1].get(prefix+'/RESULT.json'))
+  for item in initial['contexts']:
+   folder=item['driver_optimization']+'-'+item['role'];directory=original/folder;directory.mkdir()
+   for name in [*item['input_inventory'],'original.stdout']:
+    dest=directory/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(archives[1].get(prefix+'/'+folder+'/'+name))
+  frontend=a.work/'current-original-input-reader';frontend.mkdir();q['original_initialization_and_affine_laws']=original_observe(original,frontend);save()
+  components=[]
+  for opt in ['O0','O2']:
+   prefix='coefficient55-native-component-'+opt+'-v4';directory=a.work/prefix;directory.mkdir();raw=archives[2].get(prefix+'/RESULT.json');report=json.loads(raw);(directory/'RESULT.json').write_bytes(raw)
+   names={item[key] for item in report['compiler_and_link_commands']+report['contexts'] for key in ['stdout','stderr']}|{'positive-write/component-native.bin'}
+   for name in names:
+    dest=directory/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(archives[2].get(prefix+'/'+name))
+   components.append(directory)
+  q['original_compiled_input_and_exact_derivative']=component_observe(components);save()
   for opt,build in [('O0','work/c55f0v2/bundle'),('O2','work/c55f2v1/bundle')]:
    q['positive_contexts'].append(positive(archives,3,'coefficient55-full35-'+opt+'-v1',3,build,1,base,a.work/('base-'+opt)));save()
   defaults=['groundwater-implicit-numerical-mean2','closed-analytical-implicit-mean6','closed-constant-implicit-mean4','groundwater-explicit-numerical-mean5']

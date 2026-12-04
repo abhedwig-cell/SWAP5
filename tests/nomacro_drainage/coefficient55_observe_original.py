@@ -46,16 +46,14 @@ def observe(root,inputs_root):
    clean=inputs_root/context['driver_optimization'];clean.mkdir()
    for name,digest in context['input_inventory'].items():
     dest=clean/name;dest.parent.mkdir(parents=True,exist_ok=True);data=(work/name).read_bytes();assert H(data)==digest;dest.write_bytes(data)
-   try:inspect(clean,original_output=True)
-   except ValueError as exc:failure=str(exc)
-   else:raise AssertionError('Expected current external coefficient frontend refusal')
-   assert 'SWSOPHY' in failure
-   item.update(affine_water_capacity_conductivity_checks=laws,original_saturated_constant_checks=near_saturated,original_derivative_dispatch_mismatches=mismatch,maximum_original_derivative_discrepancy=worst,current_frontend_refusal=failure)
+   descriptor=inspect(clean,original_output=True)
+   assert descriptor['selectors']['SWSOPHY']==-1
+   item.update(affine_water_capacity_conductivity_checks=laws,original_saturated_constant_checks=near_saturated,original_derivative_dispatch_mismatches=mismatch,maximum_original_derivative_discrepancy=worst,current_frontend_recognizes_explicit_external_coefficient_inputs=True,historical_pre_activation_frontend_refusal_preserved_in_original_archive=True)
   else:assert init[0][4]=='F'
   verified.append(item)
  for role in ['retained_scalar_control','derived_external_coefficients']:
   assert (root/('O0-'+role)/'original.stdout').read_bytes()==(root/('O2-'+role)/'original.stdout').read_bytes()
- return dict(status='ORIGINAL_READER_ACCEPTS_DERIVED_COEFFICIENT_INPUT_CURRENT_FRONTEND_REFUSES_AND_ORIGINAL_DERIVATIVE_GAP_CONFIRMED',actual_producer=report['actual_source'],actual_provider=report['provider_prepared_sha256'],provider_role=report['provider_role'],contexts=verified,accepted_original_initializations=4,model_days=0,compiler_executions_by_observer=0,authentic_historical_external_table_claimed=False,whole_scientific_equivalence='NOT_QUALIFIED',canonical_admission=False)
+ return dict(status='ORIGINAL_READER_ACCEPTS_DERIVED_INPUT_ORIGINAL_DERIVATIVE_GAP_AND_CURRENT_TYPED_FRONTEND_RECOGNITION_CONFIRMED',actual_producer=report['actual_source'],actual_provider=report['provider_prepared_sha256'],provider_role=report['provider_role'],contexts=verified,accepted_original_initializations=4,model_days=0,compiler_executions_by_observer=0,authentic_historical_external_table_claimed=False,whole_scientific_equivalence='NOT_QUALIFIED',canonical_admission=False)
 
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--inputs-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();q=observe(a.root,a.inputs_root);a.output.write_text(json.dumps(q,indent=2)+'\n',encoding='utf8');print(q['status'],flush=True)
