@@ -1,0 +1,385 @@
+{
+  "outcome": "ACTUAL_ORIGINAL_FIRST_CROP_TRAJECTORY_REFUSAL_ISOLATED_WITH_EXACT_ROLLBACK_O0_O2",
+  "requested_end_days": 66.002,
+  "actual_end_days": 2.043999999999995,
+  "statistics": [
+    {
+      "optimization": "O0",
+      "trajectory_seconds": 12.561486400198191,
+      "isolated_seconds": 1.5367307998239994,
+      "observer_seconds": 1.587121999822557,
+      "actual_refusal_origin_sha256": "958ae7aecae26fef40c998d107a3010b22e50060cda83f8417f814b5eafe2484",
+      "accepted_outer_intervals": 22,
+      "clock_days": 2.043999999999995,
+      "independent_native_period_residual_cm": -2.4601466697138363e-12,
+      "maximum_observed_prefix_residual_cm": 2.6530097563259858e-12,
+      "same_dt_entry_sides": [
+        {
+          "state": [
+            0.00010937499999963407,
+            -10.000000443107075,
+            -10.0,
+            0.44392771361181577,
+            0.444,
+            1.4044529171269386,
+            0.020492366190884743,
+            0.0
+          ],
+          "domains": [
+            [
+              1.0,
+              -74.50883500140671,
+              -61.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              2.0,
+              -74.6178800987982,
+              -61.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              -72.73765073138183,
+              -61.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              4.0,
+              -57.955718414599815,
+              -61.0,
+              0.0010810810810810844,
+              0.017712803162347364,
+              0.020492366190884743,
+              1.0,
+              0.020492366190884743,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              5.0,
+              -40.01730350344365,
+              -61.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "state": [
+            0.00010937499999963407,
+            -9.999999164075458,
+            -10.0,
+            0.44392771371122286,
+            0.444,
+            1.4044529171269386,
+            0.017712788726199604,
+            0.0
+          ],
+          "domains": [
+            [
+              1.0,
+              -74.50883500140671,
+              -61.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              2.0,
+              -74.6178800987982,
+              -61.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              -72.73765073138183,
+              -61.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              4.0,
+              -57.955718414599815,
+              -61.0,
+              0.0010810810810810844,
+              0.017712788726199604,
+              0.0,
+              1.0,
+              0.017712788726199604,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              5.0,
+              -40.01730350344365,
+              -61.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      ],
+      "hydraulic_context": {
+        "initial_head_cm": -19.900000000000006,
+        "refusal_head_cm": -10.019677568418894,
+        "initial_theta": 0.44113064870619434,
+        "refusal_theta": 0.4439261543721319,
+        "initial_conductivity_cm_day": 1.4044529171269386,
+        "refusal_conductivity_cm_day": 2.506315026856362,
+        "matrix_area_fraction": 0.9694594594594594
+      }
+    },
+    {
+      "optimization": "O2",
+      "trajectory_seconds": 6.467350999824703,
+      "isolated_seconds": 0.6020456999540329,
+      "observer_seconds": 0.7389296996407211,
+      "actual_refusal_origin_sha256": "958ae7aecae26fef40c998d107a3010b22e50060cda83f8417f814b5eafe2484",
+      "accepted_outer_intervals": 22,
+      "clock_days": 2.043999999999995,
+      "independent_native_period_residual_cm": -2.4601466697138363e-12,
+      "maximum_observed_prefix_residual_cm": 2.6530097563259858e-12,
+      "same_dt_entry_sides": [
+        {
+          "state": [
+            0.00010937499999963407,
+            -10.000000443107075,
+            -10.0,
+            0.44392771361181577,
+            0.444,
+            1.4044529171269386,
+            0.020492366190884743,
+            0.0
+          ],
+          "domains": [
+            [
+              1.0,
+              -74.50883500140671,
+              -61.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              2.0,
+              -74.6178800987982,
+              -61.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              -72.73765073138183,
+              -61.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              4.0,
+              -57.955718414599815,
+              -61.0,
+              0.0010810810810810844,
+              0.017712803162347364,
+              0.020492366190884743,
+              1.0,
+              0.020492366190884743,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              5.0,
+              -40.01730350344365,
+              -61.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "state": [
+            0.00010937499999963407,
+            -9.999999164075458,
+            -10.0,
+            0.44392771371122286,
+            0.444,
+            1.4044529171269386,
+            0.017712788726199604,
+            0.0
+          ],
+          "domains": [
+            [
+              1.0,
+              -74.50883500140671,
+              -61.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              2.0,
+              -74.6178800987982,
+              -61.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              -72.73765073138183,
+              -61.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              4.0,
+              -57.955718414599815,
+              -61.0,
+              0.0010810810810810844,
+              0.017712788726199604,
+              0.0,
+              1.0,
+              0.017712788726199604,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              5.0,
+              -40.01730350344365,
+              -61.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      ],
+      "hydraulic_context": {
+        "initial_head_cm": -19.900000000000006,
+        "refusal_head_cm": -10.019677568418894,
+        "initial_theta": 0.44113064870619434,
+        "refusal_theta": 0.4439261543721319,
+        "initial_conductivity_cm_day": 1.4044529171269386,
+        "refusal_conductivity_cm_day": 2.506315026856362,
+        "matrix_area_fraction": 0.9694594594594594
+      }
+    }
+  ],
+  "refusal": "Both variants:8solver,0temporal,0massrefusals;12HeadCalc calls. Node48approaches entry-10cm. No wall20scensor. No day65/66/full-period success.",
+  "entry_finding": "Actual domain4Darcy switches from.020492366190884743to0cm/day across source entry gate; selected total falls to sorption.017712788726199604. Same dt/macrowater/head, no stocklimiting, zero dynamic volume. These are nearby live states, not a complete residual root-existence theorem.",
+  "hydraulic_finding": "Configured macro K equals actual initial1.4044529171269386; same actual MvG provider at accepted refusal origin gives2.506315026856362. Original HeadCalc resets conductivity at each new solve and freezes withinSWKIMPL0iterations. Current macro template remains initialized only once: general stale hydraulic interface defect.",
+  "scientific_disposition": "Do not classify explicit original GEM entry conditional as an accidental typo or silently enable smoothing. Manual printed100equations6.32/6.33visually checked and wetDarcy language retained. First restore hydraulic context under existing declared K units and SWKIMPL0origin-freeze policy, then reassess entry-law defect separately.",
+  "archive": {
+    "path": "PRIORITY04_FIRST_TRAJECTORY_REFUSAL_EVIDENCE.zip",
+    "bytes": 1402583,
+    "sha256": "b3181ea8391de17f16c7cca40b6d3cf22d2185698e8c46741e068ff0b2e71ff1",
+    "identities": 1194,
+    "unique_bodies": 223,
+    "all_members_fully_read_and_verified": true
+  },
+  "next_batch": "Minimal explicit matrix-origin conductivity binding in existing macro runtime; qualify same physical refusal context and actual updated K, complete mass/rollback/native under distinct parameter identity. Keep source entry gate and budgets unchanged.",
+  "production_physics_changed": false,
+  "MACRO_CORE_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}
