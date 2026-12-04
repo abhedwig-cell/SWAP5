@@ -397,7 +397,10 @@ def validate_bundle(bundle, reference, project):
     lower_boundary=selected_boundary(project)
     lower=lower_boundary is not None
     expected_lower=lower_metadata(project,h.sha,h.APP,h.ROOT)
-    if identity.get('lower_boundary_receipt')!=expected_lower:raise ValueError('Foreign original lower-boundary receipt')
+    if identity.get('lower_boundary_receipt')!=expected_lower:
+        from coefficient55_groundwater_reader_bridge import unchanged_metadata as unchanged_coefficient_lower_reader
+        if not unchanged_coefficient_lower_reader(identity.get('lower_boundary_receipt'),expected_lower,project,'composition_sha256'):
+            raise ValueError('Foreign original lower-boundary receipt')
     from implicit_groundwater_state import native_metadata as groundwater_native_metadata,enabled as implicit_groundwater,state_source as implicit_state_source
     if identity.get('groundwater_native_state')!=groundwater_native_metadata(project,h.sha,h.APP):
         from coefficient55_groundwater_reader_bridge import unchanged_metadata as unchanged_coefficient_groundwater_reader
