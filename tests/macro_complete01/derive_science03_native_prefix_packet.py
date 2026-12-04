@@ -14,14 +14,14 @@ from run_science03_pooled_geometry_integral import quad
 RAW=PREVIOUS.parent/'native-prefix-packet'
 
 def run(opt='O0',cap=20000):
-    RAW.mkdir(exist_ok=True);cap=int(cap)
+    RAW.mkdir(exist_ok=True);raw=RAW/opt;raw.mkdir(exist_ok=True);cap=int(cap)
     build_path=PREVIOUS.parent/'reversal-prefix-native'/f'{opt}-result.json';build=json.loads(build_path.read_text())
     for field in ('input','executable'):assert sha(build[field])==build[field+'_sha256']
     def prefix(s,input_bytes):
         assert hashlib.sha256(input_bytes).hexdigest()==build['input_sha256']
         i=1
-        while (RAW/f'native-{opt}-{i:03d}').exists():i+=1
-        dest=RAW/f'native-{opt}-{i:03d}';dest.mkdir()
+        while (raw/f'native-{opt}-{i:03d}').exists():i+=1
+        dest=raw/f'native-{opt}-{i:03d}';dest.mkdir()
         trial=command([build['executable'],build['input'],build['negative'],'direct',str(cap-s.o.work)],dest)
         assert trial['returncode']==0 and trial['seconds']<20,trial
         assert (dest/'own-component.bin').read_bytes()==input_bytes
@@ -36,6 +36,6 @@ def run(opt='O0',cap=20000):
         assert query==3 and panels==4 and error<mp.mpf('2e-15')
         return dict(status='FRESH_NATIVE_PREFIX_PASS',query='3',value=str(value),allowance=str(error),work=paid,
             native=True,input_sha256=build['input_sha256'],record=str(dest/'result.json'),record_sha256=sha(dest/'result.json'))
-    driver.RAW=RAW;driver.evaluate_prefix_reversal=prefix
+    driver.RAW=raw;driver.evaluate_prefix_reversal=prefix
     driver.run(cap)
 if __name__=='__main__':run(*sys.argv[1:])
