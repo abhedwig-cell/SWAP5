@@ -123,10 +123,12 @@ contains
       ! Initial old support is birth0: the original constant first group,
       ! proved reversal and this positive growth derivative keep it wet.
       if(A%c>A%r)then
-        old=A/C;entry=reference_disc(3._real128)
+        old=A/C;entry=reference_disc(0._real128)
+        local%new(id)%Lq=reference_disc(1._real128)
         if(.not.old%valid.or.reference_disc_upper(old)>=1)return
       else if(A%c< -A%r)then
-        old=zero;entry=3._real128-A/B
+        old=zero;entry=-A/B
+        local%new(id)%Lq=1._real128-entry
       else
         return
       endif
@@ -138,9 +140,8 @@ contains
       if(.not.pay(result,work_limit,10))return
       S0=sm*reference_disc_power((ts-theta_initial)/(ts-tr),alpha)
       local%old_prefactor=local%old_prefactor+wall(id)*old*S0
-      local%new(id)%Lq=4._real128-entry
-      CE=C+(entry-3._real128)*D;thetaE=theta0+(entry-3._real128)*theta_slope
-      Gamma2=1._real128-(local%capacity0+local%capacity_slope*(entry-3._real128))/local%height
+      CE=C+entry*D;thetaE=theta0+entry*theta_slope
+      Gamma2=1._real128-(local%capacity0+local%capacity_slope*entry)/local%height
       aa=theta_slope/(ts-thetaE);cc=-D/CE;gg=-local%capacity_slope/local%height/Gamma2
       if(.not.all([aa%valid,cc%valid,gg%valid,Gamma2%valid,local%new(id)%Lq%valid]))return
       if(min(aa%c-aa%r,cc%c-cc%r,gg%c-gg%r,Gamma2%c-Gamma2%r,local%new(id)%Lq%c-local%new(id)%Lq%r)<=0)return
@@ -369,8 +370,13 @@ contains
         term%r=term%r+delta*curve%new(id)%tail_rate
         answer=answer+term
       else
-        call primitive(curve%new(id),curve%new(id)%Lq-delta,before,result,work_limit,ok)
-        if(.not.ok)return
+        if(curve%new(id)%Lq%r==0.and.delta==curve%new(id)%Lq%c)then
+          ! Certified exact group-start entry, not equal rounded births.
+          before=reference_disc(0._real128)
+        else
+          call primitive(curve%new(id),curve%new(id)%Lq-delta,before,result,work_limit,ok)
+          if(.not.ok)return
+        endif
         answer=answer+curve%new(id)%now-before
       endif
     enddo
