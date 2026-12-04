@@ -2,8 +2,8 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "ORIGINAL_WATER_TO_DAY231_QUALIFIED_CERTIFIED_NATIVE_AND_HARVEST_SETTLEMENT_OPEN",
-  "scope": "Actual same509401physical model and origin-aware original rain/crop/weather/drainage application from original initial state. Complete first67water days plus postday67DTMAX, authentic daily source/calendar transitions and exact own native65/66/67cold. Not a full480dayperiod, full heat, harvest/output history, independent application or canonical admission claim.",
+  "status": "CERTIFIED_NATIVE_AND_ENDPOINT_QUALIFIED_ORIGINAL_INCLUSIVE_PERIOD_IN_PROGRESS",
+  "scope": "Selected509601continuous saturated Darcy and wet-wall model. Original legacy water prefix231.002qualified; certified native4/endpoint controls qualified; actual inclusive481day certified trajectory underway. No full period, output-history, thermal, independent integral application or canonical admission claim.",
   "invariants_affected": [
     1,
     2,
@@ -1264,7 +1264,7 @@
     "cause": "Original SATFLOW1e-8head-difference zero-band; node73domain1operator and30iteration proof187O0/O2exact.",
     "continuous_candidate_physical_id": 509601,
     "component188_pass_O0_O2": true,
-    "actual_initial189_pending": true
+    "actual_initial189_pending": false
   },
   "continuous_equilibrium_candidate": {
     "receipt": "integration/macro-complete01/PRIORITY04_CONTINUOUS_EQUILIBRIUM_RECEIPT.json",
@@ -1311,6 +1311,13 @@
     ],
     "physical_id": 509601,
     "certified_kernel_identity": false,
+    "full_period_pass": false
+  },
+  "certified_native_endpoint": {
+    "receipt": "integration/macro-complete01/PRIORITY04_CERTIFIED_NATIVE_ENDPOINT_RECEIPT.json",
+    "archive_sha256": "6003386ae2d3724f94f13a9988cd82c3b9c50fbb3c3bef4fbccc1ffecef7d552",
+    "read_only_controls_per_variant": 10,
+    "own_postevent_cold_exact": true,
     "full_period_pass": false
   }
 }

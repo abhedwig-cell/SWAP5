@@ -1,20 +1,22 @@
 # Original application forcing integration
 
-Current authority: STATUS.json and central named receipts. Selected509501
-wet-wall-v2 freshly qualifies original0to67.002and own65/66/67cold, O0/O2exact.
-Preharvest continuation stops on the original-initial1e-9global guard on day94,
-residual1.0041333875498992e-9cm. Local error accumulation is proved; no
-sum/stock ledger repair or tolerance relaxation is admitted.
+Current authority: STATUS.json and central named receipts. Optional509601
+continuous saturated Darcy plus wet-wall operator passes original water-only
+0to231.002with legacy native3, including original65/66/67own cold and O0/O2.
+The original509501day94cumulative failure and184strict initial negative remain
+retained; no tolerance relaxation or inventory compensation was introduced.
 
-Explicit numerical1e-12core-rate refinement reduces actual day94closure from
-2.983e-11to-4.626e-14cm, but fresh initial state fails because original SATFLOW
-zero-band causes a7.22e-10cm/day jump at abs(head difference)=1e-8cm. O0/O2
-iteration/operator observations agree. See PERIOD_RESIDUAL_CONTRACT.md and
-SATURATED_EQUILIBRIUM_CONTRACT.md. New optional509601continuous saturated
-Darcy derivative component188passes; actual fresh original initial qualifier189
-is pending. No new original-period or release PASS follows yet.
+Certified native4retains actual original parameter identity. Positive canopy
+endpoint203and own cold204pass; all ten read-only mismatch/identity controls206
+pass O0/O2. Fresh actual original certified initial210passes. Fixed trajectory211
+reaches first harvest232in O2, event accepted with zero canopy export, then
+fixture binding crashes copying absent bare-soil root geometry. Minimal fixture
+repair212leaves production/inputs unchanged. Continuation213starts from the
+exact accepted day231origin and replays that route; no rejected owner imported.
+It passes232including bare-soil followup; subsequent fixed continuation pending.
 
-Full480days, harvest/output history, thermal scope, independent integral
+Original TEND is inclusive: full period is481days, not480. Full period,
+cumulative output restart history, thermal scope, independent integral
 application and canonical admission remain open. Preserve separate509401/v1,
 509501/v2references and all strict/failure roles. Avoid day-specific patches.
 

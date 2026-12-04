@@ -5,9 +5,9 @@
   "current_src_tree": "5c488f2b7c16e9823b3b9701168227647d72da43",
   "all_canonical_production_source_bytes_unchanged": true,
   "feature_source_delta": {
-    "src/adapter/mod_fmr_macropore_restart_container.f90": "f16761de1dbb29f9c76b0b3b96dc1a93e3d946bfeede070ab31dd3b0b50d035b",
+    "src/adapter/mod_fmr_macropore_restart_container.f90": "f2698de32c366e053d79e271551f50575ea22516c15873f508863280b877c20a",
     "src/adapter/mod_fmr_macropore_standard_restart_file.f90": "a98fb421784155a3c7bd445dfd8e7681117bb276d0511ac742884ec77628de71",
-    "src/adapter/mod_fmr_macropore_surface_restart_file.f90": "47e07e323a443a55306d77d5d87ef91250d9cc8c1a1955256d87afdc26d193fe",
+    "src/adapter/mod_fmr_macropore_surface_restart_file.f90": "64fa5097bfa8f670a5c53ea9a27e28a48d2b66f8a99720837d3d2c066a93d111",
     "src/adapter/mod_macropore_standard_codec.f90": "9995627e616b02d29a0b1f1f6779001d7525244363d375bc01dc522a81aca799",
     "src/adapter/mod_macropore_surface_codec.f90": "acf9052fcef40308100faa9ffc2b3bdb41485f33938eab6fbedd4c5b5cee3532",
     "src/adapter/mod_reference_richards_legacy_binding.f90": "d64370623817ae428282c338c6480e531006fe361d91e386448f9f771583fbfb",
@@ -22,9 +22,9 @@
     "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": "826bb93624cdc2dbb473754d5b110a9e8872a3807944a4c279e7341fccc47710",
     "src/runtime/mod_fmr_macropore_core_profile.f90": "f6f7bdfe6fa6e66b22de3ad3715782a582b982d736289e8c15dcdfe740cce586",
     "src/runtime/mod_fmr_process_hydraulic_view_binding.f90": "9b634dfca2fe2887aed7d93e63469a4b045b4e6f5bc54e99be255e251c76c450",
-    "src/runtime/mod_fmr_production_application_bootstrap.f90": "b35f60a448a20da50c0d82d86e2d36c2dabbd69db5096ecc27a0b55a6c93f8bf",
-    "src/runtime/mod_fmr_serialized_multiswap_runtime.f90": "5a0cf66ef52b31ca04a40faa672624d81716a596a6c3d86d26c664cbdb99fd98",
-    "src/runtime/mod_fmr_serialized_reference_backend.f90": "46fad1ee1550bc233fcdfd0aaf26bd086015ffef07cb4f2479c832983817b628",
+    "src/runtime/mod_fmr_production_application_bootstrap.f90": "4148af734637c94f22ff2e84e090811f2a8bcef699a26a2c9af5e5de5e55e688",
+    "src/runtime/mod_fmr_serialized_multiswap_runtime.f90": "fb6982ecec22096d3275ec4ca1ac1a59eadadac5cef64ed2eb6a9adb5e6349e5",
+    "src/runtime/mod_fmr_serialized_reference_backend.f90": "9e7658a8c379c6ecba75b9e0afad47e31fc88e977b934b4d1ffb2f81d8462a6e",
     "src/runtime/mod_fmr_standard_macro_initial_owner.f90": "c6fd4c1e1649f66bc5840b256f3093e6250649265e8f29dcdd6eebab48afa16b",
     "src/runtime/mod_macropore_single_column_runtime.f90": "1326e45944fefe9242300bbbc7a5fbfccb1760fd752d58cfba37bf96d9057a3b",
     "src/runtime/mod_macropore_standard_rate_adapter.f90": "64dc2df04d5813eafc4b04a0f285895d494fc7f24ecdfb28f215c1ad5ab12efa",
@@ -33,9 +33,8 @@
   },
   "scope": "Existing qualified source inheritance only; new macro feature and input edits remain separate, not admitted. No broad merge/rebase/model campaign. Current canonical nonmacro CDE57 admission/evidence is distinct from this macro work.",
   "latest_canonical_observation": {
-    "commit": "1d2a926f014a3bcc7abc9c1b3eceb5ddc16cbea4",
+    "commit": "e80305ddd399f7c8ecc95be3001bc9384505f1bc",
     "src_tree": "5c488f2b7c16e9823b3b9701168227647d72da43",
-    "previous_commit": "e3ec4954002fdb4e2e33f6315ccd156981a76cdf",
     "source_tree_unchanged": true,
     "canonical_admission_claim": false
   }
