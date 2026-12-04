@@ -2,8 +2,8 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "ORIGIN_AWARE_RAIN_FRAME_AND_FEASIBLE_BOUNDARY_NATIVE_QUALIFIED_FRESH_ORIGINAL_PREFIX_PENDING",
-  "scope": "Explicit numerical rainfall coordinate origin and feasible outer-window planning. Same509401physical model. Actual original own day19boundary context, not a new original-initial long prefix or day65/66qualification.",
+  "status": "ORIGIN_AWARE_FIXED_SCHEDULER_ORIGINAL_INITIAL_THREE_DAY_PREFIX_AND_OWN_COLD_QUALIFIED_FULL_APPLICATION_OPEN",
+  "scope": "Same509401physical model and original rain/crop/weather/drainage inputs, new explicit origin-aware rainfall frame and rounded-endpoint-aware feasible scheduler. Actual original-initial0to3.002and own day1/2/3cold; no relabelled previous prefix, day65/66/full period admission remains open.",
   "invariants_affected": [
     1,
     2,
@@ -99,7 +99,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Fresh original-initial509401prefix under explicit origin-aware rainfall frame, own daily/cold states, all original numerical budgets and20sperroute. Then resume this one fixed original trajectory toward65/66and stop at first actual refusal/censor/balance failure.",
+  "next_action": "Continue one fixed original trajectory from this own day3checkpoint through days65/66using origin-aware frame. Every native route20s, originalDTMAX/DTMINand budgets unchanged; stop first refusal/censor or original-initial cumulative1e-9inventory failure.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -1100,6 +1100,29 @@
         "own_hot_cold_native_sha256": "fef5dda87da295c49c88d40afb16a58bf944575639ad652c56b97f55b82ec53b",
         "default_181unit_source_object_surface_unchanged": true,
         "maximum_native_seconds": 0.5243902001529932
+      }
+    ]
+  },
+  "origin_aware_original_initial_prefix": {
+    "receipt": "integration/macro-complete01/PRIORITY04_LOCAL_CLOCK_PREFIX_RECEIPT.json",
+    "archive_sha256": "2e3b6c856f964ceb4d2c793705d06761aec69d148b35080620c4e7340eac2c4a",
+    "scope": "Same509401physical model and original rain/crop/weather/drainage inputs, new explicit origin-aware rainfall frame and rounded-endpoint-aware feasible scheduler. Actual original-initial0to3.002and own day1/2/3cold; no relabelled previous prefix, day65/66/full period admission remains open.",
+    "statistics": [
+      {
+        "optimization": "O0",
+        "original_initial_to_day3_002_inventory_residual_cm": 8.425971032011148e-11,
+        "day1_own_cold_sha256": "40c7b259bdbc1de9c7b1fbd2c5d085f2502d0c823d287272a537dad06f3ca2c3",
+        "day2_own_cold_sha256": "89a73b53c0fb152ff22982e6ef899ea014469cdcccd3c60f2d4afc145c0770e0",
+        "day3_own_cold_sha256": "0fefa9fa36116748362023db1d5b4ccfe2e326800d533cb6f09555f4c675a084",
+        "maximum_native_seconds": 3.8028879002667964
+      },
+      {
+        "optimization": "O2",
+        "original_initial_to_day3_002_inventory_residual_cm": 8.425971032011148e-11,
+        "day1_own_cold_sha256": "40c7b259bdbc1de9c7b1fbd2c5d085f2502d0c823d287272a537dad06f3ca2c3",
+        "day2_own_cold_sha256": "89a73b53c0fb152ff22982e6ef899ea014469cdcccd3c60f2d4afc145c0770e0",
+        "day3_own_cold_sha256": "0fefa9fa36116748362023db1d5b4ccfe2e326800d533cb6f09555f4c675a084",
+        "maximum_native_seconds": 2.0646420000120997
       }
     ]
   }

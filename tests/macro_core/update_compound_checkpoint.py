@@ -156,6 +156,12 @@ def main():
           archive_sha256=rc['archive']['sha256'],scope=rc['scope'],statistics=rc['statistics'])
         d['status']='ORIGIN_AWARE_RAIN_FRAME_AND_FEASIBLE_BOUNDARY_NATIVE_QUALIFIED_FRESH_ORIGINAL_PREFIX_PENDING'
         d['scope']=rc['scope'];d['next_action']=rc['next_batch']
+    local_prefix=LEGACY/'PRIORITY04_LOCAL_CLOCK_PREFIX_RECEIPT.json'
+    if local_prefix.exists():
+        lp=read(local_prefix);d['origin_aware_original_initial_prefix']=dict(receipt='integration/macro-complete01/'+local_prefix.name,
+          archive_sha256=lp['archive']['sha256'],scope=lp['scope'],statistics=lp['statistics'])
+        d['status']='ORIGIN_AWARE_FIXED_SCHEDULER_ORIGINAL_INITIAL_THREE_DAY_PREFIX_AND_OWN_COLD_QUALIFIED_FULL_APPLICATION_OPEN'
+        d['scope']=lp['scope'];d['next_action']=lp['next_batch']
     write(p,d)
     p=integration/'CANONICAL_INPUT_SOURCE_RECONCILIATION.json';d=read(p)
     d['feature_source_delta']={x:hashlib.sha256((ROOT/x).read_bytes()).hexdigest() for x in paths};write(p,d)
@@ -198,5 +204,6 @@ def main():
     if surface_current.exists():d['PRIORITY04_SURFACE_CONNECTION_CURRENT_POND']=dict(receipt=surface_current.name,archive=sx['archive']['path'],outcome=sx['outcome'],next_batch=sx['next_batch'])
     if prefix_clock.exists():d['PRIORITY04_ORIGINAL_PREFIX_CLOCK']=dict(receipt=prefix_clock.name,archive=pc['archive']['path'],outcome=pc['outcome'],next_batch=pc['next_batch'])
     if rain_clock.exists():d['PRIORITY04_ORIGIN_AWARE_RAIN_CLOCK']=dict(receipt=rain_clock.name,archive=rc['archive']['path'],outcome=rc['outcome'],next_batch=rc['next_batch'])
+    if local_prefix.exists():d['PRIORITY04_ORIGIN_AWARE_ORIGINAL_PREFIX']=dict(receipt=local_prefix.name,archive=lp['archive']['path'],outcome=lp['outcome'],next_batch=lp['next_batch'])
     write(p,d)
 if __name__=='__main__':main()

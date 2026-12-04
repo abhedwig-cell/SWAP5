@@ -70,3 +70,12 @@ against finish first. If it already reaches finish, keep that legal proposed
 step. Only an actually stranded future tail triggers the feasible partition.
 Add the1to1.002endpoint case beside the actual19clock-tail and genuine
 subminimum controls. Fresh original-initial and own cold must be rerun.
+
+Fixed152..156postimage requalification: actual original initial prefix
+0to3.002and own native cold continuations ondays1/2/3passO0/O2exactly.
+Independent whole original-initial water residual8.426e-11cm, largest
+physical route3.803s. Preliminary150/151cold wrapper failure remains in
+the separate raw archive; no incomplete endpoint becomes a pass.
+Central receipt PRIORITY04_LOCAL_CLOCK_PREFIX_RECEIPT.json. Next157
+continues this same declared numerical/physical profile toward65/66,
+retaining all per-route and whole-period budget guards.
