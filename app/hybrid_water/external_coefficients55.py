@@ -45,12 +45,12 @@ def selection(directory,selectors=None,original_output=True):
  directory=Path(directory);text=(directory/'swap.swp').read_text(encoding='cp1252');s=switches(text) if selectors is None else selectors
  if s.get('SWSOPHY')!=-1:return None
  if original_output is False:raise ValueError('External coefficient composition requires original output')
- domain=dict(SWMACRO={0},SWTILL={0},SWSOLU={0},SWHYST={0},SWSNOW={0},SWFROST={0},SWHEA={0,1},SWCALT={1,2},SWKIMPL={0,1},SWKMEAN=set(range(1,7)),SWDRA={1},SWBBCFILE={1},SWMETDETAIL={0},SWRAIN={0},SWETR={0,1},SWDIVIDE={0},SWDISCRVERT={0},SWCFBS={0})
+ domain=dict(SWMACRO={0},SWTILL={0},SWSOLU={0},SWHYST={0},SWSNOW={0},SWFROST={0},SWHEA={0,1},SWCALT={1,2},SWKIMPL={0,1},SWKMEAN=set(range(1,7)),SWDRA={1},SWBBCFILE={1},SWMETDETAIL={0},SWRAIN={0,1,2},SWETR={0,1},SWDIVIDE={0,1},SWDISCRVERT={0},SWCFBS={0})
  for key,allowed in domain.items():
   if s.get(key,0 if key=='SWTILL' else None) not in allowed:raise ValueError('Unqualified external coefficient composition: '+key)
  if s.get('SWBR',0)!=0 or s.get('SWCROPSNM',0)!=0:raise ValueError('Unqualified external coefficient aquifer/nutrient composition')
  name=one(text,'BBCFIL',r"'[^']+'").strip("'");boundary=switches((directory/(name if name.lower().endswith('.bbc') else name+'.bbc')).read_text(encoding='cp1252'))
- if boundary.get('SWBOTB')!=6:raise ValueError('External coefficient first batch requires original bottom6')
+ if boundary.get('SWBOTB') not in (1,6):raise ValueError('External coefficient first batch requires original bottom1/6')
  matches=re.findall(r'(?mi)^\s*TABNAMES\s*=\s*([^!\r\n]+)',text)
  if len(matches)!=1:raise ValueError('Missing/ambiguous external coefficient filenames')
  check_paths('TABNAMES = '+matches[0],'TABNAMES')
@@ -58,7 +58,7 @@ def selection(directory,selectors=None,original_output=True):
  if not tokens or residue.strip(' ,\t'):raise ValueError('Invalid external coefficient filename array')
  tables=[read_table(directory/name) for name in tokens]
  if len({len(v['rows']) for v in tables})!=1:raise ValueError('Original external coefficient layers require the same row count')
- return dict(selectors=s,bottom=6,names=tokens,tables=tables,n_entries=len(tables[0]['rows']),layers=len(tables),policy=POLICY)
+ return dict(selectors=s,bottom=boundary['SWBOTB'],names=tokens,tables=tables,n_entries=len(tables[0]['rows']),layers=len(tables),policy=POLICY)
 
 def binding(project):
  return H(json.dumps(dict(inputs=list(project.input_inventory),policy=POLICY,nodes=project.nodes),sort_keys=True,separators=(',',':')).encode())

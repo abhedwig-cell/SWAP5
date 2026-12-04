@@ -27,3 +27,30 @@ SWTILL1 with SWBOTB9 is excluded by user scope. No model period for that
 combination is selected. Fixed RC3 readiness stays unchanged. Whole functional
 completion remains PARTIAL_DENOMINATOR_UNKNOWN; scientific equivalence remains
 NOT_QUALIFIED. The frozen54 source guard must not execute against changed55.
+
+## First actual original reader evidence
+
+At producer `e852f3a5dbd64091723a8c70f1f91ce53c067ad8`, the retained
+Grassgrowth scalar input and five derived external tables initialize successfully
+with both O0/O2 drivers against the accepted original mixed SDK. This is not a
+claim that every SDK object was rebuilt with either driver optimization. Each
+initialization samples5005 original constitutive points without a dynamic task.
+The independent reader verifies4998 affine WC/capacity/K observations and two
+original constant-K saturation observations per external initialization. It
+detects2087 original derivative discrepancies per driver and the real frontend
+SWSOPHY refusal. Exact inputs, original outputs, methods, executables and BUILD
+identities are in data `0ad68ada1cc47b0a083e999d8452d0f04ff8fcdd`.
+
+The first observer's reserved-output-directory collision is preserved separately;
+its corrected invocation reads only the original declared input inventory.
+No original output or model period was changed or replayed for that correction.
+
+The undispatched implementation now includes a strict six-array parser, exact
+original derivative dispatch correction and compiled static-input witness
+generator. Its provisional composition includes the retained daily rain2,
+factor partition1 and prescribed-groundwater1 context, plus bottom6. These are
+candidate domains, not qualified runtime capability. Before runtime dispatch,
+compose existing saved root-stress carry and existing groundwater state owners,
+prove unchanged existing source emissions, and qualify actual cold and rejected
+trials. The native input witness never assigns coefficients or scalar soil
+parameters from a checkpoint.
