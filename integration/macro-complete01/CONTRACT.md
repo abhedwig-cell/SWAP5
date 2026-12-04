@@ -315,3 +315,16 @@ all41coefficients and33windows agree within their original enclosures. No
 physical clock, law or budget changes. Uniform old physical flux, full two-cell
 source/amount/both rows/inventory, native and coupled/application admission
 remain open; this is not complete flux or runtime qualification.
+
+
+`SCIENCE03_NEWBORN_MAX_QUALIFICATION.json` conditionally qualifies the entire
+selected node1 K100 POTENTIAL source in both domains, including newborn max
+transitions and the old continuously wet wall. All partition/reference/source
+work is paid once:16988visits, combined source allowance3.6525e-17cm/day,
+genuine16987cap refusal and exact fresh recovery. A conservative original
+history/episode witness resolves old-wall Darcy dominance without evaluating
+or publishing precise T(q). This does not mint current-reference state or
+admit amounts, stocks, balances, native/coupled commit or applications. Domain2
+reference production remains active where its physical Darcy source wins.
+The next composition must price and certify accurate same-owner current
+reference publication; no upper bound or imported oracle may substitute.
