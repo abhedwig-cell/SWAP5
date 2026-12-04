@@ -87,9 +87,10 @@ end program
   for name,raw in inputs.items():dest=work/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
   if payload is not None:(work/'candidate.bin').write_bytes(payload)
   v,item=run([exe,mode],work,role)
+  item.update(expected_refusal=expected,actual_outcome_matches=False,input_binding=owner.binding(project));q['contexts'].append(item);save()
   if expected is None:assert v.returncode==0 and b'COEFFICIENT55_STATIC_INPUT_WITNESS_COMPONENT_PASS' in v.stdout
   else:assert v.returncode!=0 and expected.encode() in v.stdout+v.stderr
-  item.update(expected_refusal=expected,actual_outcome_matches=True,input_binding=owner.binding(project));q['contexts'].append(item);save();return work
+  item['actual_outcome_matches']=True;save();return work
  first=context('positive-write',mode='write');good=(first/'component-native.bin').read_bytes();assert len(good)==owner.FOOTER.size
  context('positive-own-read',good)
  mutations=[('wrong-tag',0,b'X','Foreign external coefficient native input binding'),('wrong-domain',8,struct.pack('<i',54),'Foreign external coefficient native input binding'),('wrong-domain-mirror',48,struct.pack('<i',54),'Foreign external coefficient native input binding'),('wrong-binding',88,b'0' if good[88:89]!=b'0' else b'1','Foreign external coefficient native input binding'),('wrong-binding-mirror',152,b'X','Foreign external coefficient native input binding'),('wrong-clock',216,struct.pack('<d',-1.),'Foreign external coefficient native clock'),('nonfinite-clock',216,struct.pack('<d',math.nan),'Foreign external coefficient native clock'),('wrong-clock-mirror',224,struct.pack('<d',-1.),'Foreign external coefficient native clock'),('wrong-size',232,struct.pack('<i',0),'Foreign external coefficient native input binding')]

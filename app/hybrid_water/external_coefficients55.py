@@ -109,8 +109,10 @@ def native_source(project):
   name='parameters_'+str(lay);declarations.append('real(8),parameter::'+name+'(12)=['+','.join(map(literal,parameters))+']')
   checks.append(f'''do node=1,numnod
  if(layer(node)=={lay})then
-  if(any(transfer(cofgen(1:12,node),[0_int64],12)/=transfer({name},[0_int64],12))) &
+  if(any(transfer(cofgen(1:12,node),[0_int64],12)/=transfer({name},[0_int64],12)))then
+   write(*,'(a,2(1x,i0),24(1x,es25.17e3))')'COEFFICIENT55_PARAMETER_MISMATCH',{lay},node,cofgen(1:12,node),{name}
    error stop 'Changed external coefficient scalar parameters'
+  end if
  end if
 end do''')
   for field,name in enumerate(FIELDS):
