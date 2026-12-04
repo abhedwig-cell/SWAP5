@@ -25,8 +25,11 @@ def require_project(project):
         return value
     if scalar(text,'RSROEXP')!=1.0 or scalar(text,'RSRO')<1e-3:
         raise ValueError('Cauchy polishing requires original linear pond runoff and resistance>=1e-3day')
-    name=one(text,'BBCFIL',r"'[^']+'").strip("'")
-    bbc=(directory/(name if name.lower().endswith('.bbc') else name+'.bbc')).read_text(encoding='cp1252')
+    if selected['selectors']['SWBBCFILE']==0:
+        bbc=text
+    else:
+        name=one(text,'BBCFIL',r"'[^']+'").strip("'")
+        bbc=(directory/(name if name.lower().endswith('.bbc') else name+'.bbc')).read_text(encoding='cp1252')
     if scalar(bbc,'RIMLAY')<=0:raise ValueError('Cauchy polishing requires defined positive original resistance')
     return selected
 

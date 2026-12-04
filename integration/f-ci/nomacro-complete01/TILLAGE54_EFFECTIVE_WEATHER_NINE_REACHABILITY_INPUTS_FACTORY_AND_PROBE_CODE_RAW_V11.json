@@ -1,0 +1,472 @@
+{
+  "archive": "TILLAGE54_EFFECTIVE_WEATHER_NINE_REACHABILITY_INPUTS_FACTORY_AND_PROBE_CODE_RAW_V11.zip",
+  "bytes": 3402241,
+  "sha256": "dd56b899278d0fee11c04abf385dddcfbb32f2114a84062c015ceb392cae7343",
+  "parts": [
+    {
+      "file": "TILLAGE54_EFFECTIVE_WEATHER_NINE_REACHABILITY_INPUTS_FACTORY_AND_PROBE_CODE_RAW_V11.zip",
+      "bytes": 3402241,
+      "sha256": "dd56b899278d0fee11c04abf385dddcfbb32f2114a84062c015ceb392cae7343"
+    }
+  ],
+  "members": {
+    "evidence/tillage54-effective-weather-original-inputs-v1.py": {
+      "bytes": 2622,
+      "sha256": "5c283aa33eab630441603f2e8eba750e1b88391dbe05ad36251f54094ea511c4"
+    },
+    "evidence/tillage54-effective-weather-original-v1.py": {
+      "bytes": 4262,
+      "sha256": "432861fecfde8ea32370fe6dc9bd240390c49c87ff2a432e810ce05fa0999e3e"
+    },
+    "work/t54efi1/SOURCE.json": {
+      "bytes": 24335,
+      "sha256": "3a57ebf71157561874c61b0f9507c6bae11e11c44e24bfdd4b7e26292f8eeff1"
+    },
+    "work/t54efi1/active-basic-detail-string/260.met": {
+      "bytes": 118952,
+      "sha256": "0475ed569201c4348750ed436cb656792e9388e18731fa179c37e0b1b77d5ddf"
+    },
+    "work/t54efi1/active-basic-detail-string/283-hourly.met": {
+      "bytes": 1721092,
+      "sha256": "e3660f2c4272c67c4b3653ec9821302181732018dcbbec91154e591264f3c253"
+    },
+    "work/t54efi1/active-basic-detail-string/control_plot.inp": {
+      "bytes": 1705,
+      "sha256": "f863e4ba420dee267e1d034e54d69e6d3419eb54263e067d2acee4acebbd8812"
+    },
+    "work/t54efi1/active-basic-detail-string/grass.crp": {
+      "bytes": 17216,
+      "sha256": "f1e4bc470d86d72fd32be2c6d3972ae1ce676ae5ec98cca37bae9e760670669d"
+    },
+    "work/t54efi1/active-basic-detail-string/observed/HRVDM.csv": {
+      "bytes": 624,
+      "sha256": "834a7aa8ebdb773e70d3bac588743edc50e980a5013a46fa1de1aec902859a88"
+    },
+    "work/t54efi1/active-basic-detail-string/observed/WDM.csv": {
+      "bytes": 610,
+      "sha256": "fe1e42be70e61a771e7dd60e75967a34af7d910fe22bd361f9dbb4f3495197a3"
+    },
+    "work/t54efi1/active-basic-detail-string/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "work/t54efi1/active-basic-detail-string/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "work/t54efi1/active-basic-detail-string/swap.bbc": {
+      "bytes": 4132,
+      "sha256": "56da85c9695fbc24479fe531ef6e4829865b00d2d8f5df03de2048ecf1983f01"
+    },
+    "work/t54efi1/active-basic-detail-string/swap.dra": {
+      "bytes": 3395,
+      "sha256": "5db643c195526db9be81120a1d053c06dc7a982cd68f621b1fdf77677018ad9f"
+    },
+    "work/t54efi1/active-basic-detail-string/swap.swp": {
+      "bytes": 22736,
+      "sha256": "969d8706cbadd3a608a1301556f8fddc09529db3b7b3a6d075b82bbaba07809d"
+    },
+    "work/t54efi1/active-etref-rain-string/260.met": {
+      "bytes": 118952,
+      "sha256": "0475ed569201c4348750ed436cb656792e9388e18731fa179c37e0b1b77d5ddf"
+    },
+    "work/t54efi1/active-etref-rain-string/283-hourly.met": {
+      "bytes": 1721092,
+      "sha256": "e3660f2c4272c67c4b3653ec9821302181732018dcbbec91154e591264f3c253"
+    },
+    "work/t54efi1/active-etref-rain-string/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "work/t54efi1/active-etref-rain-string/control_plot.inp": {
+      "bytes": 1705,
+      "sha256": "f863e4ba420dee267e1d034e54d69e6d3419eb54263e067d2acee4acebbd8812"
+    },
+    "work/t54efi1/active-etref-rain-string/grass.crp": {
+      "bytes": 17302,
+      "sha256": "4d283956a5f1bd5db78946f8d8773eba44ce5797fb7b44f2133dc86fb493b035"
+    },
+    "work/t54efi1/active-etref-rain-string/hupsel.rain": {
+      "bytes": 69494,
+      "sha256": "66ea9149d9dabb81754c80375239a7c5237462f2b474a1028db7d9f0333c5316"
+    },
+    "work/t54efi1/active-etref-rain-string/observed/HRVDM.csv": {
+      "bytes": 624,
+      "sha256": "834a7aa8ebdb773e70d3bac588743edc50e980a5013a46fa1de1aec902859a88"
+    },
+    "work/t54efi1/active-etref-rain-string/observed/WDM.csv": {
+      "bytes": 610,
+      "sha256": "fe1e42be70e61a771e7dd60e75967a34af7d910fe22bd361f9dbb4f3495197a3"
+    },
+    "work/t54efi1/active-etref-rain-string/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "work/t54efi1/active-etref-rain-string/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "work/t54efi1/active-etref-rain-string/swap.bbc": {
+      "bytes": 4132,
+      "sha256": "56da85c9695fbc24479fe531ef6e4829865b00d2d8f5df03de2048ecf1983f01"
+    },
+    "work/t54efi1/active-etref-rain-string/swap.dra": {
+      "bytes": 3395,
+      "sha256": "5db643c195526db9be81120a1d053c06dc7a982cd68f621b1fdf77677018ad9f"
+    },
+    "work/t54efi1/active-etref-rain-string/swap.swp": {
+      "bytes": 22632,
+      "sha256": "2bbade3dc43c9b7ef63ab401ac1465c5c989c653b5b64cf72863cc3d69b6ac53"
+    },
+    "work/t54efi1/etref-duplicate-detail/260.met": {
+      "bytes": 118952,
+      "sha256": "0475ed569201c4348750ed436cb656792e9388e18731fa179c37e0b1b77d5ddf"
+    },
+    "work/t54efi1/etref-duplicate-detail/283-hourly.met": {
+      "bytes": 1721092,
+      "sha256": "e3660f2c4272c67c4b3653ec9821302181732018dcbbec91154e591264f3c253"
+    },
+    "work/t54efi1/etref-duplicate-detail/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "work/t54efi1/etref-duplicate-detail/control_plot.inp": {
+      "bytes": 1705,
+      "sha256": "f863e4ba420dee267e1d034e54d69e6d3419eb54263e067d2acee4acebbd8812"
+    },
+    "work/t54efi1/etref-duplicate-detail/grass.crp": {
+      "bytes": 17302,
+      "sha256": "4d283956a5f1bd5db78946f8d8773eba44ce5797fb7b44f2133dc86fb493b035"
+    },
+    "work/t54efi1/etref-duplicate-detail/hupsel.rain": {
+      "bytes": 69494,
+      "sha256": "66ea9149d9dabb81754c80375239a7c5237462f2b474a1028db7d9f0333c5316"
+    },
+    "work/t54efi1/etref-duplicate-detail/observed/HRVDM.csv": {
+      "bytes": 624,
+      "sha256": "834a7aa8ebdb773e70d3bac588743edc50e980a5013a46fa1de1aec902859a88"
+    },
+    "work/t54efi1/etref-duplicate-detail/observed/WDM.csv": {
+      "bytes": 610,
+      "sha256": "fe1e42be70e61a771e7dd60e75967a34af7d910fe22bd361f9dbb4f3495197a3"
+    },
+    "work/t54efi1/etref-duplicate-detail/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "work/t54efi1/etref-duplicate-detail/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "work/t54efi1/etref-duplicate-detail/swap.bbc": {
+      "bytes": 4132,
+      "sha256": "56da85c9695fbc24479fe531ef6e4829865b00d2d8f5df03de2048ecf1983f01"
+    },
+    "work/t54efi1/etref-duplicate-detail/swap.dra": {
+      "bytes": 3395,
+      "sha256": "5db643c195526db9be81120a1d053c06dc7a982cd68f621b1fdf77677018ad9f"
+    },
+    "work/t54efi1/etref-duplicate-detail/swap.swp": {
+      "bytes": 22675,
+      "sha256": "14e418f1062bb9e80cbd85acde4823b7df135e868d4ee5837a9d9178a65f7353"
+    },
+    "work/t54efi1/etref-inactive-hourly/260.met": {
+      "bytes": 118952,
+      "sha256": "0475ed569201c4348750ed436cb656792e9388e18731fa179c37e0b1b77d5ddf"
+    },
+    "work/t54efi1/etref-inactive-hourly/283-hourly.met": {
+      "bytes": 1721092,
+      "sha256": "e3660f2c4272c67c4b3653ec9821302181732018dcbbec91154e591264f3c253"
+    },
+    "work/t54efi1/etref-inactive-hourly/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "work/t54efi1/etref-inactive-hourly/control_plot.inp": {
+      "bytes": 1705,
+      "sha256": "f863e4ba420dee267e1d034e54d69e6d3419eb54263e067d2acee4acebbd8812"
+    },
+    "work/t54efi1/etref-inactive-hourly/grass.crp": {
+      "bytes": 17302,
+      "sha256": "4d283956a5f1bd5db78946f8d8773eba44ce5797fb7b44f2133dc86fb493b035"
+    },
+    "work/t54efi1/etref-inactive-hourly/hupsel.rain": {
+      "bytes": 69494,
+      "sha256": "66ea9149d9dabb81754c80375239a7c5237462f2b474a1028db7d9f0333c5316"
+    },
+    "work/t54efi1/etref-inactive-hourly/observed/HRVDM.csv": {
+      "bytes": 624,
+      "sha256": "834a7aa8ebdb773e70d3bac588743edc50e980a5013a46fa1de1aec902859a88"
+    },
+    "work/t54efi1/etref-inactive-hourly/observed/WDM.csv": {
+      "bytes": 610,
+      "sha256": "fe1e42be70e61a771e7dd60e75967a34af7d910fe22bd361f9dbb4f3495197a3"
+    },
+    "work/t54efi1/etref-inactive-hourly/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "work/t54efi1/etref-inactive-hourly/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "work/t54efi1/etref-inactive-hourly/swap.bbc": {
+      "bytes": 4132,
+      "sha256": "56da85c9695fbc24479fe531ef6e4829865b00d2d8f5df03de2048ecf1983f01"
+    },
+    "work/t54efi1/etref-inactive-hourly/swap.dra": {
+      "bytes": 3395,
+      "sha256": "5db643c195526db9be81120a1d053c06dc7a982cd68f621b1fdf77677018ad9f"
+    },
+    "work/t54efi1/etref-inactive-hourly/swap.swp": {
+      "bytes": 22617,
+      "sha256": "bbeafa5df22c772585deabf3119e70d6b68b1f0ffb2bb6bf10f1eeeb78f487d2"
+    },
+    "work/t54efi1/etref-inactive-string/260.met": {
+      "bytes": 118952,
+      "sha256": "0475ed569201c4348750ed436cb656792e9388e18731fa179c37e0b1b77d5ddf"
+    },
+    "work/t54efi1/etref-inactive-string/283-hourly.met": {
+      "bytes": 1721092,
+      "sha256": "e3660f2c4272c67c4b3653ec9821302181732018dcbbec91154e591264f3c253"
+    },
+    "work/t54efi1/etref-inactive-string/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "work/t54efi1/etref-inactive-string/control_plot.inp": {
+      "bytes": 1705,
+      "sha256": "f863e4ba420dee267e1d034e54d69e6d3419eb54263e067d2acee4acebbd8812"
+    },
+    "work/t54efi1/etref-inactive-string/grass.crp": {
+      "bytes": 17302,
+      "sha256": "4d283956a5f1bd5db78946f8d8773eba44ce5797fb7b44f2133dc86fb493b035"
+    },
+    "work/t54efi1/etref-inactive-string/hupsel.rain": {
+      "bytes": 69494,
+      "sha256": "66ea9149d9dabb81754c80375239a7c5237462f2b474a1028db7d9f0333c5316"
+    },
+    "work/t54efi1/etref-inactive-string/observed/HRVDM.csv": {
+      "bytes": 624,
+      "sha256": "834a7aa8ebdb773e70d3bac588743edc50e980a5013a46fa1de1aec902859a88"
+    },
+    "work/t54efi1/etref-inactive-string/observed/WDM.csv": {
+      "bytes": 610,
+      "sha256": "fe1e42be70e61a771e7dd60e75967a34af7d910fe22bd361f9dbb4f3495197a3"
+    },
+    "work/t54efi1/etref-inactive-string/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "work/t54efi1/etref-inactive-string/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "work/t54efi1/etref-inactive-string/swap.bbc": {
+      "bytes": 4132,
+      "sha256": "56da85c9695fbc24479fe531ef6e4829865b00d2d8f5df03de2048ecf1983f01"
+    },
+    "work/t54efi1/etref-inactive-string/swap.dra": {
+      "bytes": 3395,
+      "sha256": "5db643c195526db9be81120a1d053c06dc7a982cd68f621b1fdf77677018ad9f"
+    },
+    "work/t54efi1/etref-inactive-string/swap.swp": {
+      "bytes": 22625,
+      "sha256": "281be1d21806581eaf1d44e409e7494e81052aafed93570f2639495b04ede1ec"
+    },
+    "work/t54efi1/etref-missing-detail/260.met": {
+      "bytes": 118952,
+      "sha256": "0475ed569201c4348750ed436cb656792e9388e18731fa179c37e0b1b77d5ddf"
+    },
+    "work/t54efi1/etref-missing-detail/283-hourly.met": {
+      "bytes": 1721092,
+      "sha256": "e3660f2c4272c67c4b3653ec9821302181732018dcbbec91154e591264f3c253"
+    },
+    "work/t54efi1/etref-missing-detail/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "work/t54efi1/etref-missing-detail/control_plot.inp": {
+      "bytes": 1705,
+      "sha256": "f863e4ba420dee267e1d034e54d69e6d3419eb54263e067d2acee4acebbd8812"
+    },
+    "work/t54efi1/etref-missing-detail/grass.crp": {
+      "bytes": 17302,
+      "sha256": "4d283956a5f1bd5db78946f8d8773eba44ce5797fb7b44f2133dc86fb493b035"
+    },
+    "work/t54efi1/etref-missing-detail/hupsel.rain": {
+      "bytes": 69494,
+      "sha256": "66ea9149d9dabb81754c80375239a7c5237462f2b474a1028db7d9f0333c5316"
+    },
+    "work/t54efi1/etref-missing-detail/observed/HRVDM.csv": {
+      "bytes": 624,
+      "sha256": "834a7aa8ebdb773e70d3bac588743edc50e980a5013a46fa1de1aec902859a88"
+    },
+    "work/t54efi1/etref-missing-detail/observed/WDM.csv": {
+      "bytes": 610,
+      "sha256": "fe1e42be70e61a771e7dd60e75967a34af7d910fe22bd361f9dbb4f3495197a3"
+    },
+    "work/t54efi1/etref-missing-detail/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "work/t54efi1/etref-missing-detail/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "work/t54efi1/etref-missing-detail/swap.bbc": {
+      "bytes": 4132,
+      "sha256": "56da85c9695fbc24479fe531ef6e4829865b00d2d8f5df03de2048ecf1983f01"
+    },
+    "work/t54efi1/etref-missing-detail/swap.dra": {
+      "bytes": 3395,
+      "sha256": "5db643c195526db9be81120a1d053c06dc7a982cd68f621b1fdf77677018ad9f"
+    },
+    "work/t54efi1/etref-missing-detail/swap.swp": {
+      "bytes": 22599,
+      "sha256": "91852d8d5a50a5a7967ee28fc33b1a2bb242a9826970d3482a2712a90e2236b1"
+    },
+    "work/t54efi1/hourly-inactive-rain3/260.met": {
+      "bytes": 118952,
+      "sha256": "0475ed569201c4348750ed436cb656792e9388e18731fa179c37e0b1b77d5ddf"
+    },
+    "work/t54efi1/hourly-inactive-rain3/283-hourly.met": {
+      "bytes": 1721092,
+      "sha256": "e3660f2c4272c67c4b3653ec9821302181732018dcbbec91154e591264f3c253"
+    },
+    "work/t54efi1/hourly-inactive-rain3/control_plot.inp": {
+      "bytes": 1705,
+      "sha256": "f863e4ba420dee267e1d034e54d69e6d3419eb54263e067d2acee4acebbd8812"
+    },
+    "work/t54efi1/hourly-inactive-rain3/grass.crp": {
+      "bytes": 17216,
+      "sha256": "f1e4bc470d86d72fd32be2c6d3972ae1ce676ae5ec98cca37bae9e760670669d"
+    },
+    "work/t54efi1/hourly-inactive-rain3/observed/HRVDM.csv": {
+      "bytes": 624,
+      "sha256": "834a7aa8ebdb773e70d3bac588743edc50e980a5013a46fa1de1aec902859a88"
+    },
+    "work/t54efi1/hourly-inactive-rain3/observed/WDM.csv": {
+      "bytes": 610,
+      "sha256": "fe1e42be70e61a771e7dd60e75967a34af7d910fe22bd361f9dbb4f3495197a3"
+    },
+    "work/t54efi1/hourly-inactive-rain3/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "work/t54efi1/hourly-inactive-rain3/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "work/t54efi1/hourly-inactive-rain3/swap.bbc": {
+      "bytes": 4132,
+      "sha256": "56da85c9695fbc24479fe531ef6e4829865b00d2d8f5df03de2048ecf1983f01"
+    },
+    "work/t54efi1/hourly-inactive-rain3/swap.dra": {
+      "bytes": 3395,
+      "sha256": "5db643c195526db9be81120a1d053c06dc7a982cd68f621b1fdf77677018ad9f"
+    },
+    "work/t54efi1/hourly-inactive-rain3/swap.swp": {
+      "bytes": 22735,
+      "sha256": "74701636db5a9207ae120ef6d3f7d462f21dc93d300a07bb8e85a95184c827bf"
+    },
+    "work/t54efi1/hourly-inactive-string/260.met": {
+      "bytes": 118952,
+      "sha256": "0475ed569201c4348750ed436cb656792e9388e18731fa179c37e0b1b77d5ddf"
+    },
+    "work/t54efi1/hourly-inactive-string/283-hourly.met": {
+      "bytes": 1721092,
+      "sha256": "e3660f2c4272c67c4b3653ec9821302181732018dcbbec91154e591264f3c253"
+    },
+    "work/t54efi1/hourly-inactive-string/control_plot.inp": {
+      "bytes": 1705,
+      "sha256": "f863e4ba420dee267e1d034e54d69e6d3419eb54263e067d2acee4acebbd8812"
+    },
+    "work/t54efi1/hourly-inactive-string/grass.crp": {
+      "bytes": 17216,
+      "sha256": "f1e4bc470d86d72fd32be2c6d3972ae1ce676ae5ec98cca37bae9e760670669d"
+    },
+    "work/t54efi1/hourly-inactive-string/observed/HRVDM.csv": {
+      "bytes": 624,
+      "sha256": "834a7aa8ebdb773e70d3bac588743edc50e980a5013a46fa1de1aec902859a88"
+    },
+    "work/t54efi1/hourly-inactive-string/observed/WDM.csv": {
+      "bytes": 610,
+      "sha256": "fe1e42be70e61a771e7dd60e75967a34af7d910fe22bd361f9dbb4f3495197a3"
+    },
+    "work/t54efi1/hourly-inactive-string/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "work/t54efi1/hourly-inactive-string/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "work/t54efi1/hourly-inactive-string/swap.bbc": {
+      "bytes": 4132,
+      "sha256": "56da85c9695fbc24479fe531ef6e4829865b00d2d8f5df03de2048ecf1983f01"
+    },
+    "work/t54efi1/hourly-inactive-string/swap.dra": {
+      "bytes": 3395,
+      "sha256": "5db643c195526db9be81120a1d053c06dc7a982cd68f621b1fdf77677018ad9f"
+    },
+    "work/t54efi1/hourly-inactive-string/swap.swp": {
+      "bytes": 22743,
+      "sha256": "33bb090bd4a2885103a8fc0b5c87385b4c4d056e0174b76a5bfc0e9badcaf743"
+    },
+    "work/t54efi1/hourly-missing-rain/260.met": {
+      "bytes": 118952,
+      "sha256": "0475ed569201c4348750ed436cb656792e9388e18731fa179c37e0b1b77d5ddf"
+    },
+    "work/t54efi1/hourly-missing-rain/283-hourly.met": {
+      "bytes": 1721092,
+      "sha256": "e3660f2c4272c67c4b3653ec9821302181732018dcbbec91154e591264f3c253"
+    },
+    "work/t54efi1/hourly-missing-rain/control_plot.inp": {
+      "bytes": 1705,
+      "sha256": "f863e4ba420dee267e1d034e54d69e6d3419eb54263e067d2acee4acebbd8812"
+    },
+    "work/t54efi1/hourly-missing-rain/grass.crp": {
+      "bytes": 17216,
+      "sha256": "f1e4bc470d86d72fd32be2c6d3972ae1ce676ae5ec98cca37bae9e760670669d"
+    },
+    "work/t54efi1/hourly-missing-rain/observed/HRVDM.csv": {
+      "bytes": 624,
+      "sha256": "834a7aa8ebdb773e70d3bac588743edc50e980a5013a46fa1de1aec902859a88"
+    },
+    "work/t54efi1/hourly-missing-rain/observed/WDM.csv": {
+      "bytes": 610,
+      "sha256": "fe1e42be70e61a771e7dd60e75967a34af7d910fe22bd361f9dbb4f3495197a3"
+    },
+    "work/t54efi1/hourly-missing-rain/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "work/t54efi1/hourly-missing-rain/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "work/t54efi1/hourly-missing-rain/swap.bbc": {
+      "bytes": 4132,
+      "sha256": "56da85c9695fbc24479fe531ef6e4829865b00d2d8f5df03de2048ecf1983f01"
+    },
+    "work/t54efi1/hourly-missing-rain/swap.dra": {
+      "bytes": 3395,
+      "sha256": "5db643c195526db9be81120a1d053c06dc7a982cd68f621b1fdf77677018ad9f"
+    },
+    "work/t54efi1/hourly-missing-rain/swap.swp": {
+      "bytes": 22722,
+      "sha256": "2031172370c0ea2c83e85cd419a505ca485a993763d5b7b3de99e60be9c817a4"
+    }
+  },
+  "summary": {
+    "status": "NINE_ORIGINAL_EFFECTIVE_WEATHER_REACHABILITY_INPUTS_AND_ACTUAL_CODE_PERSISTED_BEFORE_PROBES_NOT_QUALIFIED",
+    "source_repository_head": "6aaaca5121a4d6208abdf0f0e554665d22615459",
+    "original_driver_producer": "ff73aab35aaba5b43a6caad8d627e259248af1c9",
+    "expected_acceptance_or_failure_not_prejudged": true,
+    "original_dynamic_model_days": 0,
+    "compiler_executions": 0,
+    "excluded_tillage9_model_periods": 0
+  },
+  "role": "NEW_MISSING_IGNORED_ACTIVE_AND_DUPLICATED_WEATHER_SELECTOR_REACHABILITY_INPUTS_AND_SOURCE_CODE_NOT_ORIGINAL_READER_OR_DYNAMIC_QUALIFICATION"
+}

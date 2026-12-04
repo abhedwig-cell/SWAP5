@@ -18,6 +18,8 @@ def reference_for(project):
     return saturated if project.tillage_reference==SATURATED_POLICY else physical
 
 def magic_for(project):
+    from tillage_weather54 import enabled as composed_enabled,MAGIC as COMPOSED_MAGIC
+    if composed_enabled(project):return COMPOSED_MAGIC
     from tillage_weather53 import enabled as hourly_enabled,MAGIC as HOURLY_MAGIC
     if hourly_enabled(project):return HOURLY_MAGIC
     return b'S5TLP048' if project.tillage_reference==SATURATED_POLICY else MAGIC
@@ -66,9 +68,12 @@ def describe(directory,selectors=None,original_output=True):
     if boundary.get('SWBOTB')==9:
         raise ValueError('SWTILL=1 with SWBOTB=9 is excluded by explicit user scope')
     elif boundary.get('SWBOTB') not in range(1,9):raise ValueError('Active tillage requires an admitted original bottom boundary1..8')
-    if s['SWMETDETAIL']==1:
-        from tillage_weather53 import selection as hourly_selection
-        assert hourly_selection(directory,s) is not None
+    if s['SWMETDETAIL']==1 or s['SWRAIN']==3:
+        from tillage_weather54 import selection as composed_selection
+        composed=composed_selection(directory,s)
+        if composed is None and s['SWMETDETAIL']==1:
+            from tillage_weather53 import selection as hourly_selection
+            assert hourly_selection(directory,s) is not None
     model=int(one(text,'i_n_model',r'[+-]?\d+')) if re.search(r'(?mi)^\s*i_n_model\s*=',text) else 2
     redist=int(one(text,'iRedist',r'[+-]?\d+')) if re.search(r'(?mi)^\s*iRedist\s*=',text) else 2
     if model not in (1,2,3) or redist not in (1,2):raise ValueError('Unqualified tillage model/redistribution')

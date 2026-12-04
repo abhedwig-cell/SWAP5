@@ -43,8 +43,8 @@ def selection(project):
         if key=='SWBR' and tillage_enabled(project) and not re.search(r'(?mi)^\s*SWBR\s*=',text):continue
         if key=='SWMETDETAIL':
             from ria12_detailed_weather import enabled as detailed_weather_enabled
-            from tillage_weather53 import enabled as tillage_hourly_enabled
-            if detailed_weather_enabled(project) or tillage_hourly_enabled(project):continue
+            from tillage_weather_dispatch54 import owner as tillage_weather_owner
+            if detailed_weather_enabled(project) or tillage_weather_owner(project) is not None:continue
         if key=='SWBR' and not project.solute and not project.age:
             from ria12_active_state import selected as active_ria_selected
             active_ria=active_ria_selected(project)

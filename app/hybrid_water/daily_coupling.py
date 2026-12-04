@@ -158,10 +158,13 @@ def validate_bundle(bundle, reference, project):
         raise ValueError('Detailed-weather RIA actual root state source differs')
     from active_tillage43 import metadata as tillage_metadata,MODULE as TILLAGE_MODULE,source as tillage_source,reference_for as tillage_reference_for
     expected_tillage=tillage_metadata(project)
-    from tillage_weather53 import metadata as tillage_weather_metadata,MODULE as TILLAGE_WEATHER_MODULE,source as tillage_weather_source
-    expected_tillage_weather=tillage_weather_metadata(project)
-    if identity.get('tillage_weather53')!=expected_tillage_weather:raise ValueError('Hourly tillage root policy differs from build')
-    if expected_tillage_weather is not None and (bundle/(TILLAGE_WEATHER_MODULE+'.f90')).read_text(encoding='cp1252')!=tillage_weather_source(project):raise ValueError('Foreign actual hourly tillage root source')
+    from tillage_weather_dispatch54 import metadata as tillage_weather_metadata,owner as tillage_weather_owner
+    for weather_version in (53,54):
+        expected_tillage_weather=tillage_weather_metadata(project,weather_version)
+        if identity.get('tillage_weather'+str(weather_version))!=expected_tillage_weather:raise ValueError('Tillage weather root policy differs from build')
+        if expected_tillage_weather is not None:
+            actual_owner=tillage_weather_owner(project)
+            if (bundle/(actual_owner.MODULE+'.f90')).read_text(encoding='cp1252')!=actual_owner.source(project):raise ValueError('Foreign actual tillage weather root source')
     from active_tillage48_water_polish import metadata as tillage_water_polish_metadata
     if identity.get('active_tillage48_water_polish')!=tillage_water_polish_metadata(project):raise ValueError('Active tillage numerical polishing policy differs from build')
     from active_tillage48_pond_polish import metadata as tillage_pond_polish_metadata
@@ -636,10 +639,11 @@ class CoupledDailyColumn:
             if tillage_enabled(project):
                 validate_tillage((self.output/'verified-initial-origin/macro.bin').read_bytes(),
                                  self._origin_receipt,project)
-                from tillage_weather53 import enabled as hourly_tillage_enabled,validate_candidate as validate_hourly_root
-                if hourly_tillage_enabled(project):
-                    validate_hourly_root((self.output/'verified-initial-origin/macro.bin').read_bytes(),
-                                         self._origin_receipt,project)
+                from tillage_weather_dispatch54 import owner as tillage_weather_owner
+                actual_weather_owner=tillage_weather_owner(project)
+                if actual_weather_owner is not None:
+                    actual_weather_owner.validate_candidate((self.output/'verified-initial-origin/macro.bin').read_bytes(),
+                                                            self._origin_receipt,project)
             if not adopt_native:
                 c = self._origin_receipt['coupling']
                 if c['id'] != coupling_id or type(c['revision']) is not int or c['revision'] < 1:
