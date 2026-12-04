@@ -149,15 +149,23 @@ contains
       if(.not.temp%valid)then
         result%status=POOLED_REFERENCE_PRECISION;return
       endif
-      if(temp%c<=temp%r)then
+      if(temp%c>temp%r)then
+        root=reference_disc_power(temp,.5_real128)
+        if(.not.root%valid)then
+          result%status=POOLED_REFERENCE_PRECISION;return
+        endif
+        nc=nc+1;charts(nc)=chart_t(d,1,reference_disc(0._real128),root)
+        temp=reference_disc(delta,1024*epsilon(1._real128)*query_day)
+      else if(temp%c<(-temp%r))then
+        ! This domain was still dry at the production-window begin. Its
+        ! births all occur AFTER that time: retain their actual birth/S0
+        ! and integrate only the positive q-r**2 chart from entry to q.
+        temp=query_day-entry
+      else
+        ! Overlapping uncertain boundaries do not establish an identity.
         result%status=POOLED_REFERENCE_UNSUPPORTED;return
       endif
       root=reference_disc_power(temp,.5_real128)
-      if(.not.root%valid)then
-        result%status=POOLED_REFERENCE_PRECISION;return
-      endif
-      nc=nc+1;charts(nc)=chart_t(d,1,reference_disc(0._real128),root)
-      root=reference_disc_power(reference_disc(delta,1024*epsilon(1._real128)*query_day),.5_real128)
       if(.not.root%valid)then
         result%status=POOLED_REFERENCE_PRECISION;return
       endif
