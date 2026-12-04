@@ -39,6 +39,7 @@ def numeric(a,prefix,build,expected_source,source_LF):
   b=a.get(build+'/'+name);assert H(b)==pin['sha256'] and a.get(prefix+'/'+name)==b
   if name!='driver.f90':assert H(b.replace(b'\r\n',b'\n'))==source_LF[name]
  for name,pin in {**q['objects'],**q['actual_module_files']}.items():assert H(a.get(build+'/'+name))==pin
+ exe=build+('/mean7.exe' if expected_source=='42fecc950489afacf5e2e5f5ca46e501bc6852c4' else '/mean7');assert H(a.get(exe))==q['executable_sha256']
  for number,cmd in enumerate(q['commands'],1):
   assert cmd['returncode']==0
   for tail in ['stdout','stderr']:assert H(a.get(prefix+'/'+str(number)+'.'+tail))==cmd[tail+'_sha256']
