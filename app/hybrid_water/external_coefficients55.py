@@ -188,6 +188,7 @@ end module
 
 def validate_candidate(raw,receipt,project):
  if not enabled(project):return
+ if len(raw)<108+FOOTER.size+48 or raw[:8]!=MAGIC:raise ValueError('Foreign external coefficient native codec')
  root=raw[-108:]
  first,second=struct.unpack_from('<8i',root,0),struct.unpack_from('<8i',root,32)
  clock,wet,dry,wet_copy,dry_copy,size=struct.unpack_from('<5di',root,64)

@@ -647,6 +647,8 @@ class CoupledDailyColumn:
                 if actual_weather_owner is not None:
                     actual_weather_owner.validate_candidate((self.output/'verified-initial-origin/macro.bin').read_bytes(),
                                                             self._origin_receipt,project)
+            from external_coefficients55 import enabled as coefficient_enabled,validate_candidate as validate_coefficient_candidate
+            if coefficient_enabled(project):validate_coefficient_candidate((self.output/'verified-initial-origin/macro.bin').read_bytes(),self._origin_receipt,project)
             if not adopt_native:
                 c = self._origin_receipt['coupling']
                 if c['id'] != coupling_id or type(c['revision']) is not int or c['revision'] < 1:
