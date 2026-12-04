@@ -25,3 +25,9 @@ Separate OS cold import at.001continues to the same final native byte image.
 O0/O2exact,20seconds per complete hot/cold native route. Original30Newton,
 4backtracks,4retries,16transactions,DTMIN1e-5and allocated6.25e-11cm remain.
 Stop on first refusal/censor, no parameter selection to force success.
+
+Fixture233inherits bottom mode7from the component template, which is free
+drainage even though forcing bottom_flux is zero. Its closed water/cold result
+therefore does not qualify the predeclared isolated rapid-drain application.
+Retain it with that role. Correct only the fixture binding to existing prescribed
+flux mode2with its already zero bottom_flux; no physical source equation changes.

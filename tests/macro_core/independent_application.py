@@ -24,6 +24,8 @@ def main():
    body=body.replace('[-0.5d0, -1.5d0]','[-2.5d0, -7.5d0]').replace('[1.0d0, 1.0d0]','[5.0d0, 5.0d0]').replace('[0.5d0,1.0d0,1.0d0]','[2.5d0,5.0d0,5.0d0]')
   if label==probe:
    body=fixture(wet_wall=True)
+   assert body.count('p%bottom_mode=7')==1
+   body=body.replace('p%bottom_mode=7','p%bottom_mode=2',1)
    body=body.replace('wet_wall_darcy=.true.)','wet_wall_darcy=.true.,continuous_saturated_head_difference=.true.)')
    assert body.count('  implicit none')==1
    body=body.replace('  implicit none','  use mod_fmr_production_application_bootstrap\n  use mod_fmr_serialized_multiswap_runtime,only:fmr_serialized_column_result_t\n  implicit none',1)
