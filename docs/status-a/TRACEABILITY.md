@@ -1,5 +1,22 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Calendar58 actual source/science checkpoint (2026-12-04)
+
+Predecessor: process57 canonical e3ec4954002fdb4e2e33f6315ccd156981a76cdf,
+PR1850; true admission data244933cbd6c15ba454f34bb7332114f684400ae6.
+Original58 runtime producers25d7/fee14/42ccc remain literal. Actual base24 raw
+Git science ran at7ce2e2dba8; supplemental/source37 science at40df08b704.
+Unchanged method files are explicitly bound across those actual revisions.
+Scientific data7ff38807416edb6798100cafc94054820b186804 record233 primary days,
+51 cold windows, separate daily/every-prefix water/CDE and own AGE policy.
+
+Original source/reader failures, absent growth at35, WindowsO2 observer240s
+timeout, disabled-output reader assumption and early one-constructor correction
+remain recoverable. Recovery reuses40 accepted O2 days and17 recorded native
+controls and executes only missing work, without source/build/native rebinding.
+Current PUBLIC/PUBLICATION and normal merge proof are separate admission.
+SWTILL1/SWBOTB9 has zero selections; global historical denominator unknown.
+
 ## Actual CDE56 canonical admission; process57 selected (2026-12-04)
 
 PR1849 is canonically admitted at `33000391f7a654756ba63d07b06fd9730536bb08`.
