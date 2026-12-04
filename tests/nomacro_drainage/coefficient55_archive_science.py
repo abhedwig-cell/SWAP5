@@ -39,10 +39,11 @@ def materialize(archive,prefix,target):
   if wanted:
    dest=target/rel;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(archive.get(name))
 
-def positive(archives,version,profile,build_version,build,input_version,input_prefix,target):
+def positive(archives,version,profile,build_version,build,input_version,input_prefix,target,*,executable_suffix='.exe'):
  a=archives[version];q=json.loads(a.get(profile+'/RESULT.json'));assert q['status'].startswith('NEW35_DAY_EXTERNAL_COEFFICIENT55_STRICT_BUDGETS_THREE_EXACT_NATIVE_AND_USER_OUTPUT_COLD_WINDOWS_PASS')
  b=archives[build_version];raw=b.get(build+'/BUILD.json');meta=json.loads(raw);assert H(raw)==q['actual_BUILD_sha256']
- for role,name in [('donor','day_donor.exe'),('kernel','day_kernel.exe')]:assert H(b.get(build+'/'+name))==meta['executable_sha256'][role]
+ assert executable_suffix in ('.exe','')
+ for role,name in [('donor','day_donor'+executable_suffix),('kernel','day_kernel'+executable_suffix)]:assert H(b.get(build+'/'+name))==meta['executable_sha256'][role]
  for name,digest in meta['identity']['donor_generated'].items():assert H(b.get(build+'/'+name))==digest
  target.mkdir();compiled=target/'build';compiled.mkdir();(compiled/'BUILD.json').write_bytes(raw);inputs=target/'inputs';inputs.mkdir()
  for name,digest in meta['inputs'].items():
