@@ -11,6 +11,7 @@ def main():
     for key in ('cache','initial','request','build-dir','result-dir'):p.add_argument('--'+key,type=Path,required=True)
     p.add_argument('--opt',choices=['O0','O2'],required=True)
     p.add_argument('--diagnose',action='store_true')
+    p.add_argument('--diagnose-near-equilibrium',action='store_true',help='IO-only node73saturated exchange threshold attribution in original first-step refusal')
     p.add_argument('--diagnose-admission',action='store_true',help='IO-only snapshots of actual admission predicates')
     p.add_argument('--original-criteria',action='store_true',help='Separate original input-policy comparison; strict failure remains retained')
     p.add_argument('--root-context',type=Path,help='Exact source-backed root packet; use existing committed/substep root owner')
@@ -228,6 +229,24 @@ def main():
 ''',1)
             source=build/Path(label).name;source.write_text(body)
             result['surface_diagnostic']='IO-only current raw derivative/provider request and stock flags; no extra rate evaluation or state writes.'
+        if a.diagnose_near_equilibrium and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':
+            marker='    ok=rates%valid\n    if(.not.ok)return';assert body.count(marker)==1
+            body=body.replace(marker,marker+"""
+    if(n==112.and.self%step_duration<1.5d-4)then
+      block
+        integer::id_diag
+        do id_diag=1,self%accepted_macro%num_domains
+          write(*,*)'ANDELST_EQUILIBRIUM_OPERATOR ',self%step_duration,pressure_head(73),id_diag, &
+            request%matrix_sat%macro_reference_level(id_diag)-request%matrix_sat%z(73)-request%matrix_sat%matrix_head(73), &
+            request%interflow_sat%macro_reference_level(id_diag)-request%interflow_sat%z(73)-request%interflow_sat%matrix_head(73), &
+            rates%qout_sat_rate(id_diag,73),rates%qin_matrix_sat_rate(id_diag,73),rates%qin_interflow_rate(id_diag,73), &
+            rates%qout_unsat_rate(id_diag,73),rates%limiter%inflow_fraction(id_diag),rates%limiter%outflow_fraction(id_diag)
+        enddo
+      end block
+    endif
+""",1)
+            source=build/Path(label).name;source.write_text(body)
+            result['near_equilibrium_diagnostic']='IO-only existing node73saturated branch, head differences and limited exchange. No extra evaluations/state updates.'
         if a.diagnose_entry and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':
             assert a.continuation_origin
             marker='    ok=rates%valid\n    if(.not.ok)return'
