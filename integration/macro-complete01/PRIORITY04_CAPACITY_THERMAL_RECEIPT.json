@@ -1,0 +1,145 @@
+{
+  "outcome": "CAPACITY_DECREASE_ALREADY_CONSERVATIVE_AND_SELECTED_THERMAL_WATER_COMPONENT_INDEPENDENCE_QUALIFIED",
+  "production_source_change": false,
+  "capacity_scope": "Original112cell soil/first request with explicitly perturbed initial canopy.0013cm and new capacity.00065cm;25routes eachO0/O2. Not historical forcing or a harvest trajectory. Directory names retain the original negative hypothesis, which the actual successful results falsify.",
+  "capacity_statistics": [
+    {
+      "optimization": "O0",
+      "routes": 25,
+      "maximum_native_seconds": 5.78098229970783,
+      "initial_canopy_cm": 0.0013000000000000002,
+      "new_capacity_cm": 0.00065,
+      "first_end_canopy_cm": 0.0006499228156628192,
+      "first_interception_export_cm": 0.0006500771843371809,
+      "second_interception_export_cm": 7.718433718083117e-08,
+      "final_canopy_cm": 0.0006498456313256384,
+      "rollback_direct_retry_cold_exact": true
+    },
+    {
+      "optimization": "O2",
+      "routes": 25,
+      "maximum_native_seconds": 0.999038300011307,
+      "initial_canopy_cm": 0.0013000000000000002,
+      "new_capacity_cm": 0.00065,
+      "first_end_canopy_cm": 0.0006499228156628192,
+      "first_interception_export_cm": 0.0006500771843371809,
+      "second_interception_export_cm": 7.718433718083117e-08,
+      "final_canopy_cm": 0.0006498456313256384,
+      "rollback_direct_retry_cold_exact": true
+    }
+  ],
+  "O0_O2_native_files_exact": true,
+  "capacity_contract": "Original SICCAPLOSS is interception export in integral task4. Existing atomic macro route preclamps owned canopy and books loss exactly once in output/mass ledger; no production correction justified.",
+  "thermal_component": {
+    "sha256": "d415d53cf727604b68dbd510ad5c6fd0546e0a93e88217b4771942af59c2fa45",
+    "nodes": 112,
+    "temperatures_C": [
+      0,
+      10,
+      30
+    ],
+    "quantities": [
+      "theta",
+      "moisture_capacity",
+      "hydraulic_conductivity",
+      "root_extraction"
+    ],
+    "all_nodes_all_temperatures_bit_exact": true,
+    "role": "Component evaluation at identical initial prepared heads and selected source options, not a heat PDE solution or complete trajectory equivalence."
+  },
+  "thermal_native_seconds": 2.128029600251466,
+  "thermal_scope": "One original compiler/options component probe, noO0/O2thermal-PDEorfullperiodclaim. Same112heads at0/10/30C: watcon/moiscap/hconduc and selectedFeddes extraction bitexact. Static branch assessment is explicitly bounded in contract.",
+  "source_zip": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\original-worker-reference\\distribution\\SWAP_4.3.1\\tools\\SWAP\\source\\SWAP.ZIP",
+    "sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151"
+  },
+  "source_selection": [
+    {
+      "file": "integral.f90",
+      "zip_member": "SWAP/integral.f90",
+      "zip_sha256": "bd37ebe5014f14ab2ff961a336cfa284266102d510617feef1c00f6616c64174",
+      "selected_sha256": "bd37ebe5014f14ab2ff961a336cfa284266102d510617feef1c00f6616c64174",
+      "exact": true,
+      "disabled_DEC_blocks_removed": 0
+    },
+    {
+      "file": "temperature.f90",
+      "zip_member": "SWAP/temperature.f90",
+      "zip_sha256": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338",
+      "selected_sha256": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338",
+      "exact": true,
+      "disabled_DEC_blocks_removed": 0
+    },
+    {
+      "file": "MOD_MvG_functions.f90",
+      "zip_member": "SWAP/MOD_MvG_functions.f90",
+      "zip_sha256": "a27252d216da65ce20ed3a173ade5404a0f31241ac87349edadb3b3ff9d63390",
+      "selected_sha256": "a27252d216da65ce20ed3a173ade5404a0f31241ac87349edadb3b3ff9d63390",
+      "exact": true,
+      "disabled_DEC_blocks_removed": 0
+    },
+    {
+      "file": "rootextraction.f90",
+      "zip_member": "SWAP/rootextraction.f90",
+      "zip_sha256": "8b7b2846618a8f82f3ed676c2c489d2d34be8c44b0a0d952f7f22ff09af78cd5",
+      "selected_sha256": "8b7b2846618a8f82f3ed676c2c489d2d34be8c44b0a0d952f7f22ff09af78cd5",
+      "exact": true,
+      "disabled_DEC_blocks_removed": 0
+    },
+    {
+      "file": "readswap.f90",
+      "zip_member": "SWAP/readswap.f90",
+      "zip_sha256": "3ab42ae4ad9a76d96b01d90b173cf821a9add8514620a965bf31eaf874405cf2",
+      "selected_sha256": "3ab42ae4ad9a76d96b01d90b173cf821a9add8514620a965bf31eaf874405cf2",
+      "exact": true,
+      "disabled_DEC_blocks_removed": 0
+    },
+    {
+      "file": "macropore.f90",
+      "zip_member": "SWAP/macropore.f90",
+      "zip_sha256": "1cb5a2ce30610c05a4da5655bff217d6f52052d57d99efe8af7928f1d2187d0b",
+      "selected_sha256": "1cb5a2ce30610c05a4da5655bff217d6f52052d57d99efe8af7928f1d2187d0b",
+      "exact": true,
+      "disabled_DEC_blocks_removed": 0
+    },
+    {
+      "file": "MOD_meteo.f90",
+      "zip_member": "SWAP/MOD_meteo.f90",
+      "zip_sha256": "5a095c16ec82fa544f7dd20ba568ba3a2b72906bff7dd3505af16e6722d86822",
+      "selected_sha256": "5a095c16ec82fa544f7dd20ba568ba3a2b72906bff7dd3505af16e6722d86822",
+      "exact": true,
+      "disabled_DEC_blocks_removed": 0
+    },
+    {
+      "file": "MOD_cropdevelopment.f90",
+      "zip_member": "SWAP/MOD_cropdevelopment.f90",
+      "zip_sha256": "c2df137291357553541d4d7026b8859242c32565affe173c66a685d565190ccf",
+      "selected_sha256": "ff8245ac3d66a5c0df4d9b1e784f64ece6a075f7001f7c89901ddb7ded398927",
+      "exact": false,
+      "disabled_DEC_blocks_removed": 3
+    },
+    {
+      "file": "swap.f90",
+      "zip_member": "SWAP/swap.f90",
+      "zip_sha256": "39d1cbd93dbd0f99505e92ef94ac0d23bddb496529c280397d2d7c2b7eb9b58a",
+      "selected_sha256": "3cb72036e2628148cb9b0844852b3190256b326c1f16d9dfa1258e3de4598ec4",
+      "exact": false,
+      "disabled_DEC_blocks_removed": 7
+    }
+  ],
+  "source_selection_contract": "Seven selected source files exact ZIP bytes; two differ only explicitly disabled DEC branches for Linux standalone, multiswap/with_animo undefined. Exact byte filter reproduced; original and selected bodies and diffs retained.",
+  "archive": {
+    "path": "PRIORITY04_CAPACITY_THERMAL_EVIDENCE.zip",
+    "bytes": 869574,
+    "sha256": "35b2d9dd0dc6a4f4ecae67a96b927f41b018440adc77896aaa0ee08837555342",
+    "identities": 455,
+    "unique_bodies": 233,
+    "all_members_fully_read_and_verified": true
+  },
+  "next_batch": "One prescribed crop/calendar application adapter with source-backed harvest/rotation ordering, then original full water period/day65/66and independent application; retain passive heat output/native as separately open application scope.",
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}
