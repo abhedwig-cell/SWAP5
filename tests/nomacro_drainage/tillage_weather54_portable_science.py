@@ -30,9 +30,10 @@ def indexed_source(store):
    assert (item['mode'],item['indexed_git_blob'],item['bytes'],item['sha256'])==(mode,oid,len(data),H(data))
  return dict(actual_source=SOURCE,indexed_blobs=len(expected),exact_original_Git_blob_IDs_verified=True,network_or_git_archive_executions=0)
 
-def audit(data):
+def audit(data,optimizations=('O0','O2'),progress=None):
+ assert tuple(optimizations) in [('O0',),('O2',),('O0','O2')]
  proof=GitArchiveSource(R,data);records=[];negatives=[];captures=[];members=0
- for opt in ['O0','O2']:
+ for opt in optimizations:
   with ExitStack() as stack:
    store=Archive(proof,'TILLAGE54_UBUNTU_'+opt+'_ORIGINAL_ARTIFACT_V1',stack)
    assert store.record['actual_workflow_source']==SOURCE and store.record['original_run_id']==47227177999
@@ -69,12 +70,14 @@ def audit(data):
      base=ROOT+family+'-observations/'+case;current=dict(c)
      records.append(dict(family=family,case=case,expected_days=days,**audit_context(current,resolve,base+'-public',[base+'-early-public',base+'-early-adopt'],SOURCE,SOURCE,opt,'Ubuntu',expected_days=days,origin_day=1 if days==3 else 14)))
      passed+=1
+     if progress:progress.write_bytes(json.dumps(dict(status='RUNNING_ARCHIVED_UBUNTU_OBSERVER_NOT_TERMINAL_QUALIFICATION',data=data,selected_optimizations=list(optimizations),contexts=records,negative_roles=negatives,actual_observer_method_sha256=H(Path(__file__).read_bytes())),indent=2).encode()+b'\n')
+     print('ARCHIVED_UBUNTU_CONTEXT_CHECKED',opt,family,case,flush=True)
     assert passed==positive and failed==(8 if family=='wider' else 0)
    for name in store.names:store.get(name)
    members+=len(store.names)
  full=[c for c in records if c['expected_days']==35];short=[c for c in records if c['expected_days']==3]
- assert len(full)==66 and len(short)==4 and len(negatives)==16
- return dict(status='SIXTY_SIX_FULL_FOUR_SHORT_UBUNTU54_ARCHIVED_PHYSICAL_ROOT_NATIVE_PUBLIC_CONTEXTS_AND_SIXTEEN_DOMAIN_FAILURES_INDEPENDENT_PASS_NOT_ADMITTED',data=data,contexts=records,negative_roles=negatives,actual_source_captures=captures,actual_archive_members_read=members,full_primary_days=sum(v['root']['primary_days'] for v in full),short_primary_days=sum(v['root']['primary_days'] for v in short),compiler_executions=0,model_executions=0,unchanged_qualified_full_periods_reexecuted=0,excluded_tillage9_model_periods=0,canonical_admission=False)
+ assert len(full)==33*len(optimizations) and len(short)==2*len(optimizations) and len(negatives)==8*len(optimizations)
+ return dict(status=('SIXTY_SIX_FULL_FOUR_SHORT_UBUNTU54_ARCHIVED_PHYSICAL_ROOT_NATIVE_PUBLIC_CONTEXTS_AND_SIXTEEN_DOMAIN_FAILURES_INDEPENDENT_PASS_NOT_ADMITTED' if len(optimizations)==2 else 'ONE_OPTIMIZATION_33_FULL_TWO_SHORT_UBUNTU54_INDEPENDENT_ARCHIVED_PASS_EIGHT_DOMAIN_FAILURES_PRESERVED_NOT_ADMITTED'),selected_optimizations=list(optimizations),data=data,contexts=records,negative_roles=negatives,actual_source_captures=captures,actual_archive_members_read=members,full_primary_days=sum(v['root']['primary_days'] for v in full),short_primary_days=sum(v['root']['primary_days'] for v in short),compiler_executions=0,model_executions=0,unchanged_qualified_full_periods_reexecuted=0,excluded_tillage9_model_periods=0,canonical_admission=False)
 
 if __name__=='__main__':
- q=audit(sys.argv[1]);Path(sys.argv[2]).write_bytes(json.dumps(q,indent=2).encode()+b'\n');print(q['status'],len(q['contexts']))
+ q=audit(sys.argv[1],tuple(sys.argv[3].split(',')) if len(sys.argv)>3 else ('O0','O2'),Path(sys.argv[2]+'.progress.json'));Path(sys.argv[2]).write_bytes(json.dumps(q,indent=2).encode()+b'\n');print(q['status'],len(q['contexts']))
