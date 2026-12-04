@@ -25,7 +25,7 @@ def create(process,chemical,output):
   for filename,digest in source['inventory'].items():
    raw=(root/filename).read_bytes();assert H(raw)==digest;dest=target/filename;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
   path=target/'swap.swp';text=path.read_text(encoding='cp1252');start='1980-03-29' if monthly else '1980-03-01'
-  declared=dict(changes,TSTART=start,INLIST_CSV="'WATBAL,GWL'",NUM_DECIMALS='12')
+  declared=dict(changes,TSTART=start,NUM_DECIMALS='12')
   for key,value in declared.items():text=assign(text,key,value)
   # This is explicitly a controlled management/date change, not reconstructed field history.
   text,count=re.subn(r"(?m)^([ \t]*)1980-01-01([ \t]+1980-12-31[ \t]+'grass'[ \t]+2[ \t]*)$",lambda m:m[1]+start+m[2],text);assert count==1
