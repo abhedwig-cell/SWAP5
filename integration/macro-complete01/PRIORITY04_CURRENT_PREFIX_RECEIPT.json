@@ -1,0 +1,61 @@
+{
+  "outcome": "CURRENT_PROFILE_ORIGINAL_INITIAL_PREFIX_OWN_DAY1_DAY2_NATIVE_AND_WHOLE_INVENTORY_PASS_LATER_ENTRY_REFUSAL_O0_O2",
+  "scope": "Actual current509201K(h)profile from original source initial state to2.002and actual accepted continuation to2.044before failure. Prior old509101prefix was not relabeled. Water-only selected profile; heat/fullcalendarharvest/output/independent application remain open.",
+  "statistics": [
+    {
+      "optimization": "O0",
+      "source_initial_inventory_cm": 154.7122696654261,
+      "current_prefix_end_days": 2.002,
+      "independent_whole_period_residual_cm": 1.1450661252521144e-10,
+      "actual_later_refusal_days": 2.043999999999995,
+      "independent_initial_to_refusal_residual_cm": 1.1347581554965736e-10,
+      "end_native_sha256": "01b6367ed91017ffbe3b3fb12a3cfb23a3805f3b3f7e7d8f701d43548c6b112b",
+      "refusal_origin_sha256": "21afeb731c2da31cbeac95adc8b905964013d116dc279a681b4c19578cf2b28c",
+      "native_seconds": {
+        "mapping": 1.492208500392735,
+        "forcing-window-day": 4.240306000225246,
+        "own-day1-cold": 0.19763569999486208,
+        "next-day": 12.14444090006873,
+        "cold2": 0.6899950001388788,
+        "later-refusal": 17.43857129989192,
+        "isolated-refusal-observer": 2.5567726995795965
+      }
+    },
+    {
+      "optimization": "O2",
+      "source_initial_inventory_cm": 154.7122696654261,
+      "current_prefix_end_days": 2.002,
+      "independent_whole_period_residual_cm": 1.1450661252521144e-10,
+      "actual_later_refusal_days": 2.043999999999995,
+      "independent_initial_to_refusal_residual_cm": 1.1347581554965736e-10,
+      "end_native_sha256": "01b6367ed91017ffbe3b3fb12a3cfb23a3805f3b3f7e7d8f701d43548c6b112b",
+      "refusal_origin_sha256": "21afeb731c2da31cbeac95adc8b905964013d116dc279a681b4c19578cf2b28c",
+      "native_seconds": {
+        "mapping": 0.4342823000624776,
+        "forcing-window-day": 1.8056165999732912,
+        "own-day1-cold": 0.19098850013688207,
+        "next-day": 5.347585199866444,
+        "cold2": 0.4556806995533407,
+        "later-refusal": 7.634684199932963,
+        "isolated-refusal-observer": 1.1310924999415874
+      }
+    }
+  ],
+  "own_cold_day1_day2_and_O0_O2_native_exact": true,
+  "later_refusal": "Both variants reproduce a genuine ordinary-policy refusal at2.044after22acceptedouter intervals;12solverrefusals/18HeadCalc,0temporal/0mass. Isolated actual own-native replay/IOobserver preserve the full native origin exactly. Correct current K does not remove every original GEM entry-gate failure.",
+  "interpretation": "The stale-Kinterface correction remains independently justified. The controlled old-state success was not promoted to original-initial trajectory robustness. Actual current-prefix evidence now establishes entry-gate stagnation under corrected K; distinguish source-implemented gate from manual water-Darcy law before a separately declared physical variant.",
+  "archive": {
+    "path": "PRIORITY04_CURRENT_PREFIX_EVIDENCE.zip",
+    "bytes": 1614698,
+    "sha256": "02af1d62192e32b4c8afa6fc94f186bcee572854858fd15d4f3e8ce474578be7",
+    "identities": 1207,
+    "unique_bodies": 313,
+    "all_members_fully_read_and_verified": true
+  },
+  "next_batch": "Define and independently qualify a parameter-free manual Darcy-gradient variant at actual stored-water contact, retaining original GEM variant as control. Separate physical reformulation from numerical Jacobian/acceptance. Test actual current refusal origin before any new prefix; no arbitrary smoothing or day-specific patch.",
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}
