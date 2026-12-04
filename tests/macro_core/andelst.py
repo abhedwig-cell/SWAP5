@@ -17,6 +17,8 @@ def main():
     p.add_argument('--surface-context',type=Path,help='Exact original demand packet; compound Rutter/Boesten/macro owner')
     p.add_argument('--original-case',type=Path)
     p.add_argument('--verify-surface-runtime',choices=['rain','canopy'],help='Documented process verification perturbation; never original historical input')
+    p.add_argument('--qualify-first-window',action='store_true',help='Only the first authentic rain/ET source window, with unchanged16substep/4retry budgets')
+    p.add_argument('--allocate-interval-mass',action='store_true',help='Allocate the existing1e-9 outer-interval budget across its maximum16transactions; no larger budget')
     a=p.parse_args();build=a.build_dir.resolve();out=a.result_dir.resolve()
     if a.diagnose:os.environ['SWAP5_DIAG_MACRO_TEMPORAL']='1'
     for x in (build,out):assert x!=ROOT and ROOT not in x.parents
@@ -47,6 +49,9 @@ def main():
     result=dict(scope='Original initial112cell5domain hydraulic request; not integral weather/crop/Andelst equivalence',criteria='original-input' if a.original_criteria else 'strict-core-fixture1e-12',diagnostic_instrumentation=a.diagnose,optimization=a.opt,compiler_sha256=sha(FC),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),initial_receipt_sha256=sha(a.initial),request_receipt_sha256=sha(a.request),packet_sha256=sha(packet),request_sha256=sha(rhs),cache_sha256=sha(a.cache),objects=[],runs={},complete=False)
     result['admission_diagnostic_instrumentation']=a.diagnose_admission
     result['surface_verification_perturbation']=a.verify_surface_runtime
+    result['first_original_forcing_window']=a.qualify_first_window
+    result['interval_mass_budget_allocated']=a.allocate_interval_mass
+    if a.allocate_interval_mass:assert a.qualify_first_window
     if a.verify_surface_runtime:result['scope']='112cell original soil/grid with documented surface verification perturbation; not original Andelst forcing or trajectory'
     def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     changed=set()
@@ -121,6 +126,10 @@ def main():
     c=command([FC,'@'+str(rsp)],build);result['link']=c;persist();assert c['returncode']==0,c
     result.update(build_complete=True,flags=flags,executable=str(exe),executable_sha256=sha(exe),changed_public_modules=sorted(changed));persist()
     modes=('mapping','original-direct','original-cold','original-small','original-retry','original-split-write','original-split-read') if a.original_criteria else ('mapping','direct','cold')
+    if a.qualify_first_window:
+        assert a.surface_context and a.original_criteria and not a.verify_surface_runtime
+        modes=('mapping','forcing-window','forcing-window-cold')
+        result['scope']='First original detailed rain/ET forcing window only; original initial112cell5domain state; no full day/period qualification'
     if a.root_context:
         assert sha(a.root_context)==request['root_context']['sha256']
         result['root_context_sha256']=sha(a.root_context)
@@ -131,14 +140,26 @@ def main():
         result['application_input_hashes']={str(a.original_case/name):sha(a.original_case/name) for name in ('swap.swp','andelst_rain.998','andelst_rain.999')}
     for mode in modes:
         capsule=out/('split-checkpoint.bin' if 'split-' in mode else ('initial-native.bin' if mode in ('direct','cold','original-direct','original-cold') else mode+'-initial.bin'))
+        if a.qualify_first_window:capsule=out/'initial-native.bin'
         extra=[a.root_context] if a.root_context else []
         if a.surface_context:extra+=[a.surface_context,a.original_case/'andelst_rain.998',a.original_case/'andelst_rain.999']
         if a.verify_surface_runtime:extra+=[a.verify_surface_runtime]
+        if a.qualify_first_window:
+            assert sha(a.original_case/'swap.swp')=='c87ef0f8561f90277a2ae22f74fd12e050e4cafb26cb3b475768a737c76c059b'
+            text=(a.original_case/'swap.swp').read_text()
+            maximum=float(re.search(r'^\s*DTMAX\s*=\s*([^\s!]+)',text,re.M|re.I)[1])
+            extra+=['',format(maximum,'.17g')]
+            if a.allocate_interval_mass:extra+=['allocate']
+            result['original_maximum_outer_step_days']=maximum
         try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),capsule,*extra],out,20)
         except subprocess.TimeoutExpired as e:
             c=dict(returncode=None,censored=True,limit_seconds=20,stdout=str(e.stdout),stderr=str(e.stderr))
         result['runs'][mode]=c;persist();print(a.opt,mode,c['returncode'],c.get('stdout','')[-2200:],c.get('stderr','')[-2200:],flush=True)
         if c['returncode']!=0:return
+    if a.qualify_first_window:
+        assert (out/'forcing-window-final.bin').read_bytes()==(out/'forcing-window-cold-final.bin').read_bytes()
+        result.update(complete=True,files={x.name:dict(bytes=x.stat().st_size,sha256=sha(x)) for x in out.glob('*.bin')});persist()
+        (build/'build.json').write_text(json.dumps(result,indent=2)+'\n');return
     prefix='original-' if a.original_criteria else ''
     assert (out/(prefix+'direct-final.bin')).read_bytes()==(out/(prefix+'cold-final.bin')).read_bytes()
     if a.original_criteria:

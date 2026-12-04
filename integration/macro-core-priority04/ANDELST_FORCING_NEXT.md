@@ -2,6 +2,15 @@
 
 Status: source reconciliation and next implementation selection; no period PASS.
 
+Current recovery: actual water-only Rutter/Boesten/substep-root/macro composition
+and version3native are qualified for the selected initial context. Atomic canopy
+inventory, rain/nonzero-canopy verification and original dry byte preservation
+are qualified (SURFACE_ATOMIC_CONTRACT.md). The first dry source window now runs
+with DTMAX and an explicitly derived residual/depth-budget allocation; this is
+not yet a complete original-input application (INTERVAL_MASS_BUDGET_CONTRACT.md).
+Next map ordinary drainage and fixed crop, reconcile production budget policy,
+and qualify transition to the actual next rain window using the accepted owner.
+
 The original input is a static crop application (CROPTYPE1), not WOFOST:
 wintcer1 from1998-01-01 to1998-08-20 and wintcer2 from1999-01-01 to1999-04-26.
 Reuse the current fixed-phenology and table interfaces. Do not pull a complete

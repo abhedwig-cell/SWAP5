@@ -92,6 +92,9 @@ program andelst_initial_case
   character(1024)::packet,request_path,output,capsule,root_packet,demand_packet,rain_first,rain_second
   character(32)::mode
   character(32)::surface_verification
+  character(64)::maximum_step_text
+  character(32)::interval_mass_policy
+  real(real64)::maximum_outer_step,window_end
   call get_command_argument(1,packet);call get_command_argument(2,request_path)
   call get_command_argument(3,mode);call get_command_argument(4,output);call get_command_argument(5,capsule)
   call get_command_argument(10,surface_verification)
@@ -133,7 +136,7 @@ program andelst_initial_case
   p%max_iterations=30;p%max_backtracking=4;p%min_step_duration=o_scalars(5)
   p%compartment_balance_tolerance=1d-12;p%total_balance_tolerance=1d-12
   p%head_abs_tolerance=1d-12;p%head_rel_tolerance=1d-12;p%ponding_tolerance=1d-12
-  if(index(trim(mode),'original-')==1)then
+  if(index(trim(mode),'original-')==1.or.index(trim(mode),'forcing-window')==1)then
     ! Separate source-policy comparison, never a PASS of the strict1e-12 case.
     p%compartment_balance_tolerance=o_scalars(6);p%total_balance_tolerance=o_scalars(7)
     p%head_abs_tolerance=o_scalars(8);p%head_rel_tolerance=o_scalars(9);p%ponding_tolerance=o_scalars(10)
@@ -301,6 +304,12 @@ program andelst_initial_case
   config%transaction%temporal_tolerance=1d0;config%transaction%mass_tolerance=1d-9
   config%transaction%retry_scale=.5d0;config%transaction%max_retries=4
   config%max_committed_substeps=16;config%progress_tolerance=0d0
+  call get_command_argument(12,interval_mass_policy)
+  if(trim(interval_mass_policy)=='allocate')then
+    ! An outer interval accepts at most this many transaction receipts. Their
+    ! absolute errors must sum within the unchanged outer1e-9cm budget.
+    config%transaction%mass_tolerance=1d-9/real(config%max_committed_substeps,real64)
+  endif
   policy%enabled=.true.;policy%inner_richards_exchange_enabled=.true.;policy%max_correctors=80
   policy%exchange_relative_tolerance=1d-10;policy%exchange_floor=1d-12;policy%damping_previous_weight=.5d0
   policy%solver_mass_tolerance_cm=1d-9;policy%internal_exchange_tolerance_cm=1d-9
@@ -309,6 +318,14 @@ program andelst_initial_case
   if(compound)write(*,*)'ANDELST_COMPOUND_SELECTION ',p%macropore_active,p%boesten_evaporation_active, &
     p%soil_temperature_active,template%optional_state_layout_id,config%transaction%temporal_mode
   tstart=0d0;stage_count=1
+  if(index(trim(mode),'forcing-window')==1)then
+    call get_command_argument(11,maximum_step_text)
+    read(maximum_step_text,*,iostat=status)maximum_outer_step
+    call require(status==0,'original DTMAX parsed')
+    call require(maximum_outer_step==.002d0,'pinned original DTMAX')
+    window_end=rain_until-r(1);dt=min(r(2),maximum_outer_step)
+    stage_count=ceiling(window_end/maximum_outer_step)+1
+  endif
   if(index(trim(mode),'split-')>0)dt=.5d0*r(2)
   if(index(trim(mode),'split-read')>0)tstart=dt
   if(index(trim(mode),'split-write')>0)stage_count=2
@@ -338,6 +355,13 @@ program andelst_initial_case
     call require(ok,'independent retry policy reset')
   endif
   do stage=1,stage_count
+  if(trim(interval_mass_policy)=='allocate')then
+    ! Current local residuals are depths divided by dt. Bound their absolute
+    ! sum by the allocated transaction depth budget, rather than asking only
+    ! the post-solve mass gate to recover an insufficiently solved candidate.
+    p%compartment_balance_tolerance=min(o_scalars(6),config%transaction%mass_tolerance/(real(n,real64)*dt))
+    p%total_balance_tolerance=min(o_scalars(7),config%transaction%mass_tolerance/dt)
+  endif
   call owner%snapshot(stage_snapshot,available);call require(available,'stage origin snapshot')
   call fmr_capture_checkpoint(owner,checkpoint,ok);call require(ok,'stage checkpoint')
   call backend%run_trial(column,template,p,owner,f,config,tstart,tstart+dt,checkpoint,result,candidate,diagnostics, &
@@ -375,6 +399,8 @@ program andelst_initial_case
   endif
   call require(obs%solver_equation_residual_available.and. &
     obs%solver_equation_residual<=p%compartment_balance_tolerance,'full local residual at selected policy')
+  if(index(trim(mode),'forcing-window')==1)write(*,*)'ANDELST_WINDOW_STAGE_MASS ',stage,tstart,dt, &
+    result%mass%complete,result%mass%residual,result%mass%storage_change,result%mass%total_in,result%mass%total_out
   call require(result%mass%complete.and.abs(result%mass%residual)<=1d-9,'complete global mass')
   call require(obs%accepted_water_flux_trace_available,'actual accepted flux trace')
   elapsed=tstart
@@ -388,7 +414,8 @@ program andelst_initial_case
         h*(sum(a%macropore_vertical_face_rate(:,n+1))+sum(a%macropore_external_outflow_rate))
       write(*,*)'ANDELST_INITIAL_BALANCE ',i,mr,wr,md,wd,e
       call require(abs(mr)<=1d-10.and.abs(wr)<=1d-10,'independent matrix and macro balances')
-      if(len_trim(surface_verification)==0)call require(all(a%root_sink==root),'original unscaled root sink')
+      if(len_trim(surface_verification)==0.and.index(trim(mode),'forcing-window')/=1) &
+        call require(all(a%root_sink==root),'original unscaled root sink')
       if(len_trim(surface_verification)>0)then
         write(*,*)'ANDELST_SURFACE_LEDGER_AVAILABLE ',a%rutter_reservoir_available
         call require(a%rutter_reservoir_available,'actual atomic canopy ledger required')
@@ -449,6 +476,10 @@ program andelst_initial_case
     call require(status==0,'native accepted-state checkpoint within original forcing window')
   endif
   tstart=tstart+dt
+  if(index(trim(mode),'forcing-window')==1)then
+    if(tstart==window_end)exit
+    dt=min(maximum_outer_step,window_end-tstart)
+  endif
   enddo
   call write_native(trim(output),owner,status)
   call require(status==0,'final native state')
