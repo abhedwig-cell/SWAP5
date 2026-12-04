@@ -1,0 +1,117 @@
+"""Predeclared manufactured applications through the public, single production core.
+Generated fixture changes geometry/forcing and assertions only, never production physics.
+All original per-leaf inventory and full returned-head residual guards are retained.
+"""
+import argparse, json, subprocess
+from pathlib import Path
+from run import ROOT, FC, command, sha
+
+def fixture():
+ s=(ROOT/'tests/macro_core/priority04_core_case.f90').read_text()
+ def swap(old,new,count=1):
+  nonlocal s
+  assert s.count(old)==count,(old,s.count(old),count)
+  s=s.replace(old,new)
+ swap('  implicit none','  use mod_fmr_macropore_core_profile\n  implicit none')
+ swap('  real(real64) :: macro_before, macro_after','  real(real64) :: macro_before, macro_after, cumulative_exchange=0d0, vertical_transport=0d0')
+ swap('dz=2d0/numnod','dz=10d0/numnod')
+ swap('static_volume=0.25_real64*dz','static_volume=0.05_real64*dz')
+ swap("  parameters%macropore_active=.true.","  if(trim(case_name)=='profile-contract')then\n    call profile_contract()\n    stop\n  endif\n  call configure_fmr_macropore_core_operator(parameters%macropore,parameters%swkimpl,ok)\n  call require(ok,'public physical operator selected')\n  parameters%macropore_active=.true.")
+ swap("if(index(trim(case_name),'wetdry')>0)physical%macropore%water_domain_cp(1,numnod)=.2499999d0","if(index(trim(case_name),'wetdry')>0)then\n    physical%macropore%water_domain_cp(1,numnod)=.25d0\n    physical%macropore%water_domain_cp(1,1)=.20d0\n  endif")
+ swap('    parameters%max_iterations=64','    parameters%max_iterations=30')
+ swap('p%max_iterations=64','p%max_iterations=30')
+ swap('p%max_backtracking=24','p%max_backtracking=4')
+ swap('p%min_step_duration=1.0e-12_real64','p%min_step_duration=1.0e-5_real64')
+ swap('config%transaction%mass_tolerance=1.0e-9_real64','config%transaction%mass_tolerance=1.0e-9_real64/16')
+ swap('  call backend%initialize(top)',"  call configure_fmr_macropore_core_iteration(policy,ok)\n  call require(ok,'public iteration selected')\n  call backend%initialize(top)",2)
+ swap('rapid_drain_level_cm=-1d0','rapid_drain_level_cm=-5d0')
+ swap(".or.index(trim(case_name),'wetdry')>0",'')
+ swap('f%top_flux=-.1_real64','f%top_flux=-100.0_real64')
+ swap('net_rain_rate_cm_per_day=.1_real64','net_rain_rate_cm_per_day=100.0_real64')
+ swap("    call require(abs(te)>0d0,'actual nonzero matrix macro exchange')","    cumulative_exchange=cumulative_exchange+abs(te)\n    vertical_transport=vertical_transport+sum(abs(o%accepted_water_flux_substeps(1)%macropore_vertical_face_rate(:,2:numnod)))")
+ swap("      call step(owner,j*dt)","      call step(owner,j*dt,(j+1)*dt)",2) # refinement and old wetdry, latter replaced below
+ swap('  subroutine step(owner,t)','  subroutine step(owner,t,end_time)')
+ swap('    real(real64),intent(in)::t\n','    real(real64),intent(in)::t\n    real(real64),intent(in),optional::end_time\n    real(real64)::finish\n    finish=t+dt\n    if(present(end_time))finish=end_time\n')
+ swap('config,t,t+dt,checkpoint','config,t,finish,checkpoint')
+ swap('call audit_water(obs,t,t+dt)','call audit_water(obs,t,finish)')
+ swap("      associate(a=>o%accepted_water_flux_substeps(i))\n        if(at_end)then","      call require(maxval(q%pressure_head)<0d0,'declared unsaturated matrix application')\n      associate(a=>o%accepted_water_flux_substeps(i))\n        if(at_end)then")
+ swap("  print '(a)', 'PPA_WU05A8_FMR_MACRO_TRIAL=PASS'","  call require(cumulative_exchange>1d-12,'active integrated matrix macro exchange')\n  if(trim(case_name)=='rain')call require(vertical_transport>0d0,'preferential transport below first cell')\n  print '(a)', 'PPA_WU05A8_FMR_MACRO_TRIAL=PASS'")
+ swap("call require(physical%macropore%water_domain_cp(1,1)==0d0,'initial top cell dry')","call require(physical%macropore%water_domain_cp(1,1)>0d0,'initial top cell wet')")
+ # Only wetdry initial interval is shortened; other existing cases remain unchanged.
+ start=s.index('  subroutine wetdry_case()');end=s.index('  subroutine matrix_only()',start)
+ wet=s[start:end].replace('call step(owner,0d0)','call step(owner,0d0,.00025d0)').replace('forcing%top_flux=0d0;forcing%macropore_top_input%net_rain_rate_cm_per_day=0d0','forcing%top_flux=0d0').replace('do j=1,2','do j=1,2000').replace('call step(owner,j*dt,(j+1)*dt)','call step(owner,.00025d0+(j-1)*dt,.00025d0+j*dt)')
+ s=s[:start]+wet+s[end:]
+ # Preserve old fixture/material identities separately.
+ s=s.replace('50800','60800')
+ extra='''  subroutine profile_contract()
+    use mod_fmr_macropore_configuration,only:fmr_macropore_physical_config_t
+    type(fmr_macropore_physical_config_t)::q
+    type(macropore_runtime_policy_t)::p
+    q=parameters%macropore
+    call configure_fmr_macropore_core_operator(q,1,ok)
+    call require(.not.ok,'unsupported implicit conductivity refused')
+    call require(.not.q%rate_template%matrix_origin_conductivity.and.q%rate_template%unsaturated%entry_head_gate.and. &
+      .not.q%rate_template%perched_surface_connection,'unsupported physical selection leaves flags intact')
+    q%rate_template%unsaturated%entry_transition_width_cm=1d0
+    call configure_fmr_macropore_core_operator(q,0,ok)
+    call require(.not.ok.and..not.q%rate_template%matrix_origin_conductivity.and. &
+      q%rate_template%unsaturated%entry_head_gate.and..not.q%rate_template%perched_surface_connection, &
+      'smoothing refused without partial mutation')
+    p%source_reduction_retry_enabled=.true.;p%enabled=.false.;p%inner_richards_exchange_enabled=.false.
+    call configure_fmr_macropore_core_iteration(p,ok)
+    call require(.not.ok.and..not.p%enabled.and..not.p%inner_richards_exchange_enabled.and. &
+      .not.p%perched_jacobian_enabled.and.p%source_reduction_retry_enabled,'source reduction refused without mutation')
+    write(*,*)'PUBLIC_PROFILE_NEGATIVE_CONTROLS_PASS'
+  end subroutine
+'''
+ s=s.replace('contains\n','contains\n'+extra,1)
+ return s
+
+def main():
+ p=argparse.ArgumentParser()
+ for k in ('cache','build-dir','result-dir'):p.add_argument('--'+k,type=Path,required=True)
+ a=p.parse_args();prior=json.loads(a.cache.read_text());assert prior['complete'] and prior['compiler_sha256']==sha(FC)
+ build=a.build_dir.resolve();out=a.result_dir.resolve()
+ for d in (build,out):
+  assert ROOT not in d.parents and d!=ROOT;d.mkdir(parents=True,exist_ok=False)
+ flags=[x for x in prior['flags'] if not x.startswith(('-I','-J'))]+['-I'+str(build)]+[x for x in prior['flags']if x.startswith('-I')]+['-J'+str(build)]
+ generated=build/'representative_core.f90';generated.write_text(fixture())
+ r=dict(complete=False,scientific_pass=False,compiler_sha256=sha(FC),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),cache_sha256=sha(a.cache),flags=flags,objects=[],runs={},fixture_template_sha256=sha(ROOT/'tests/macro_core/priority04_core_case.f90'),generated_source_sha256=sha(generated),predeclaration_sha256=sha(ROOT/'integration/macro-core-priority04/REPRESENTATIVE_CORE_CASES.json'),native_limit_seconds=20)
+ (out/'representative_core.f90').write_bytes(generated.read_bytes())
+ def persist():(out/'result.json').write_text(json.dumps(r,indent=2)+'\n')
+ for old in prior['objects'][:-1]:
+  label=old['source'].replace('tests/macro_complete01/','tests/macro_core/')
+  assert sha(ROOT/label)==old['source_sha256'],label
+  assert sha(old['object'])==old['object_sha256'],label
+  r['objects'].append(dict(old,recompiled=False))
+ for source in (ROOT/'src/runtime/mod_fmr_macropore_core_profile.f90',generated):
+  obj=build/(source.stem+'.o');c=command([FC,*flags,'-c',source,'-o',obj],build,20)
+  r['objects'].append(dict(source=str(source),source_sha256=sha(source),compile=c));persist();assert c['returncode']==0,c
+  r['objects'][-1].update(object=str(obj),object_sha256=sha(obj))
+ exe=build/'representative.exe';rsp=build/'link.rsp'
+ rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"'for x in [*flags,*[x['object']for x in r['objects']],'-o',exe]))
+ r['link']=command([FC,'@'+str(rsp)],build,20);persist();assert r['link']['returncode']==0
+ r.update(executable=str(exe),executable_sha256=sha(exe));(build/'build.json').write_text(json.dumps(r,indent=2)+'\n')
+ def execute(key,*args):
+  try:c=command([exe,*args],out,20)
+  except subprocess.TimeoutExpired as e:
+   r['censor']=dict(route=key,limit_seconds=20,stdout=str(e.stdout),stderr=str(e.stderr));persist();raise
+  r['runs'][key]=c;persist();assert c['returncode']==0,(key,c)
+ for case in ('profile-contract','exchange','rain','reject-retry','drainage'):execute(case,case)
+ def rows(key):return[x.strip()for x in r['runs'][key]['stdout'].splitlines()if x.strip().startswith(('PRIORITY04_CORE_STATE','PRIORITY04_PAIRED_WATER','PPA_WU05A8_FMR_MACRO_TRIAL|'))]
+ assert rows('rain')==rows('reject-retry'),'direct smaller retry differs'
+ for label,modes in [('rain',('cold-write','cold-read')),('drainage',('cold-write-drainage','cold-read-drainage')),('wetdry',('wetdry-write','wetdry-read'))]:
+  checkpoint=out/(label+'-checkpoint.bin');hot=out/(label+'-hot.bin');cold=out/(label+'-cold.bin')
+  execute(modes[0],modes[0],checkpoint,hot);execute(modes[1],modes[1],checkpoint,cold)
+  assert hot.read_bytes()==cold.read_bytes(),label
+ stocks={}
+ for steps,nodes in ((1,2),(2,2),(4,2),(4,4),(4,8)):
+  key=f'refine-{steps}-{nodes}';execute(key,'refine',steps,nodes,out/(key+'.bin'))
+  line=next(x for x in r['runs'][key]['stdout'].splitlines()if 'PRIORITY04_REFINED_STATE' in x)
+  vals=line.split();stocks[key]=[float(vals[3]),float(vals[4])]
+ r['integrated_endpoint_stocks']=stocks
+ reference=stocks['refine-4-2'];differences={k:max(abs(x-y)for x,y in zip(v,reference))for k,v in stocks.items()}
+ r['integrated_stock_differences_cm']=differences;persist();assert max(differences.values())<=.001,differences
+ r.update(complete=True,scientific_pass=True,maximum_route_seconds=max(x['seconds']for x in r['runs'].values()),files={p.name:dict(bytes=p.stat().st_size,sha256=sha(p))for p in out.glob('*.bin')},canonical_admitted=False,full_macro_goal_achieved=False);persist()
+ print('REPRESENTATIVE_CORE_PASS',len(r['runs']),r['maximum_route_seconds'],differences,flush=True)
+if __name__=='__main__':main()

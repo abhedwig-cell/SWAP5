@@ -121,7 +121,9 @@
       "separate inventories for every accepted leaf",
       "record all endpoint integrated stocks and their differences",
       "temporal and grid integrated-stock differences bounded by.001cm(one percent of.1cmpulse); no universal order/field-convergence claim"
-    ]
+    ],
+    "time_grid_nodes": 2,
+    "grid_time_steps": 4
   },
   "controls": [
     "public selector refuses unsupported input without partial mutation",
