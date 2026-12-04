@@ -26,6 +26,14 @@ program andelst_initial_case
   use mod_macropore_surface_codec,only:encode_macropore_surface_fields,MACRO_SURFACE_WORDS
   use mod_restricted_surface_evaporation,only:boesten_evaporation_state_t
   use mod_rutter_source_window_processor,only:initialize_rutter_canopy_state
+  use mod_fmr_drainage_response_binding,only:FMR_DRAIN_VARIANT_DRAMET3,FMR_DRAIN_BIND_OK, &
+    evaluate_fmr_drainage_response_bottom_lumped,fmr_drainage_response_diagnostics_t
+  use mod_drainage_dramet3_response,only:initialize_dramet3_channel_control,DRAMET3_OK
+  use mod_drainage_spatial_distribution,only:distribute_single_level_signed_divdra, &
+    drainage_node_transfer_t,drainage_distribution_diagnostics_t,DRAIN_DIST_OK
+  use mod_fmr_process_hydraulic_view_binding,only:fmr_build_committed_process_hydraulic_view
+  use mod_process_hydraulic_view,only:process_hydraulic_view_t
+  use mod_swap_daily_weather_file_adapter,only:swap_weather_calendar_day
   use mod_interception_source_window_runtime,only:initialize_interception_window
   use mod_swap_detailed_rain_file_adapter,only:swap_detailed_rain_series_t,read_swap_detailed_rain_files,SWAP_RAIN_FILE_OK
   use mod_reference_et_demand_process,only:daily_atmospheric_demand_parameters_t,traditional_pm_weather_t, &
@@ -95,9 +103,22 @@ program andelst_initial_case
   character(64)::maximum_step_text
   character(32)::interval_mass_policy
   real(real64)::maximum_outer_step,window_end
+  logical::rain_transition,transition_started
+  character(1024)::drainage_packet
+  logical::drainage_owned
+  character(32)::groundwater_invariant
+  character(32)::rain_retry_control
+  real(real64)::saved_mass_tolerance
+  integer::saved_retries
+  integer(int64)::drainage_header(10),drainage_dates(3,2)
+  real(real64)::drainage_values(4),drainage_anisotropy(8),drainage_heads(2),drainage_times(2)
   call get_command_argument(1,packet);call get_command_argument(2,request_path)
   call get_command_argument(3,mode);call get_command_argument(4,output);call get_command_argument(5,capsule)
   call get_command_argument(10,surface_verification)
+  rain_transition=index(trim(mode),'forcing-window-transition')==1;transition_started=.false.
+  call get_command_argument(13,drainage_packet);drainage_owned=len_trim(drainage_packet)>0
+  call get_command_argument(14,groundwater_invariant)
+  call get_command_argument(15,rain_retry_control)
   call get_command_argument(6,root_packet);root_feedback=len_trim(root_packet)>0
   call get_command_argument(7,demand_packet);compound=len_trim(demand_packet)>0
   if(compound)then
@@ -119,6 +140,7 @@ program andelst_initial_case
   call require(all(source==0d0).and.all(sink==0d0),'no unmapped source or sink')
   dt=r(2)
   p%parameter_set_id=509001_int64;p%active_nodes=n
+  if(drainage_owned)p%parameter_set_id=509101_int64
   p%z=o_z;p%dz=o_dz;p%node_distance=o_distance(:n);p%cofgen=o_coefficients(:24,:)
   p%bottom_mode=3;p%swkimpl=0;p%swkmean=1;p%swsophy=0
   p%root_extraction_active=.true.;p%macropore_active=.true.
@@ -186,6 +208,7 @@ program andelst_initial_case
   physical%macropore%absorption_time=o_absorption_time
   call canonicalize_macropore_standard_storage(physical%macropore,1,o_z,o_dz,storage,ok)
   call require(ok,'initial native storage canonical')
+  if(drainage_owned)call configure_original_drainage()
   if(index(trim(mode),'cold')==0.and.index(trim(mode),'split-read')==0.and.trim(mode)/='native-invalid')then
     if(trim(mode)=='native-unsupported')then
       allocate(physical%micro_drought_factor_carry);physical%micro_drought_factor_carry=.5d0
@@ -208,6 +231,10 @@ program andelst_initial_case
   column%backend_id=FMR_BACKEND_SERIALIZED_REFERENCE
   f%top_flux=r(3);f%top_head=r(4);f%bottom_flux=r(5);f%bottom_head=r(6)
   f%root_extraction_sink=root;f%drainage_flux_by_level=drain;f%subsurface_irrigation_source=ssdi
+  if(drainage_owned)then
+    deallocate(f%drainage_flux_by_level);allocate(f%drainage_response_controls(1))
+    if(index(trim(mode),'cold')==0.and.trim(mode)/='native-invalid')call qualify_original_drainage_mapping()
+  endif
   if(root_feedback)then
     open(newunit=u,file=trim(root_packet),access='stream',form='unformatted',status='old',action='read')
     read(u)root_header,root_scalars
@@ -296,7 +323,7 @@ program andelst_initial_case
     ! A fresh process imports the exact initial FMR owner, with no legacy caches.
     call read_native(trim(capsule),owner,status)
     call require(status==0,'cold original initial state')
-  else if(index(trim(mode),'split-write')==0)then
+  else if(index(trim(mode),'split-write')==0.and..not.rain_transition)then
     call write_native(trim(capsule),owner,status)
     call require(status==0,'write original initial native state')
   endif
@@ -325,6 +352,13 @@ program andelst_initial_case
     call require(maximum_outer_step==.002d0,'pinned original DTMAX')
     window_end=rain_until-r(1);dt=min(r(2),maximum_outer_step)
     stage_count=ceiling(window_end/maximum_outer_step)+1
+    if(rain_transition)then
+      stage_count=stage_count+1
+      if(index(trim(mode),'cold')>0)then
+        tstart=window_end;transition_started=.true.;stage_count=1
+        call prepare_actual_rain_onset(tstart)
+      endif
+    endif
   endif
   if(index(trim(mode),'split-')>0)dt=.5d0*r(2)
   if(index(trim(mode),'split-read')>0)tstart=dt
@@ -362,6 +396,27 @@ program andelst_initial_case
     p%compartment_balance_tolerance=min(o_scalars(6),config%transaction%mass_tolerance/(real(n,real64)*dt))
     p%total_balance_tolerance=min(o_scalars(7),config%transaction%mass_tolerance/dt)
   endif
+  if(transition_started.and.trim(rain_retry_control)=='reject')then
+    ! A diagnostic negative control only: leave the derived nonlinear
+    ! criteria unchanged and force refusal at the post-solve mass gate.
+    ! The ordinary retry below retains its original allocated budget.
+    call write_native(trim(output)//'-rollback-before.bin',owner,status)
+    call require(status==0,'native owner before actual post-solve refusal')
+    call fmr_capture_checkpoint(owner,checkpoint,ok);call require(ok,'post-solve refusal origin')
+    saved_mass_tolerance=config%transaction%mass_tolerance;saved_retries=config%transaction%max_retries
+    config%transaction%mass_tolerance=1d-30;config%transaction%max_retries=0
+    call backend%run_trial(column,template,p,owner,f,config,tstart,tstart+2d0*dt,checkpoint,result,candidate,diagnostics, &
+      trace_accepted_water_flux_substeps=.true.)
+    call require(.not.result%completed.and..not.candidate%ready(),'post-solve mass refusal has no published candidate')
+    call require(diagnostics%mass_rejections>0.and.diagnostics%headcalc_calls>0.and.diagnostics%solver_rejections==0, &
+      'actual converged hydraulic attempt refused by mass gate')
+    call write_native(trim(output)//'-rollback-after.bin',owner,status)
+    call require(status==0,'native owner after actual post-solve refusal')
+    write(*,*)'ANDELST_POST_SOLVE_REFUSAL ',diagnostics%headcalc_calls,diagnostics%mass_rejections
+    config%transaction%mass_tolerance=saved_mass_tolerance;config%transaction%max_retries=saved_retries
+    call backend%initialize(top);call backend%configure_macropore_policy(policy,ok)
+    call require(ok,'independent smaller retry backend')
+  endif
   call owner%snapshot(stage_snapshot,available);call require(available,'stage origin snapshot')
   call fmr_capture_checkpoint(owner,checkpoint,ok);call require(ok,'stage checkpoint')
   call backend%run_trial(column,template,p,owner,f,config,tstart,tstart+dt,checkpoint,result,candidate,diagnostics, &
@@ -374,6 +429,7 @@ program andelst_initial_case
   call owner%snapshot(snapshot,available);call require(available,'precommit owner')
   select type(s=>snapshot)
   class is(fmr_b110_physical_state_t)
+    if(drainage_owned.or.trim(groundwater_invariant)=='groundwater')call require_groundwater_profile(s)
     select type(b=>stage_snapshot)
     class is(fmr_b110_physical_state_t)
       call require(all(s%pressure_head==b%pressure_head).and.all(s%water_content==b%water_content),'trial preserves matrix owner')
@@ -403,6 +459,11 @@ program andelst_initial_case
     result%mass%complete,result%mass%residual,result%mass%storage_change,result%mass%total_in,result%mass%total_out
   call require(result%mass%complete.and.abs(result%mass%residual)<=1d-9,'complete global mass')
   call require(obs%accepted_water_flux_trace_available,'actual accepted flux trace')
+  if(drainage_owned)then
+    call require(obs%drainage_response_active.and.obs%drainage_response_evaluations>0,'actual native drainage owner executes')
+    call require(obs%drainage_response_mass_accounted_in_trial,'native drainage transfer enters one mass ledger')
+    write(*,*)'ANDELST_DRAINAGE_TRIAL ',obs%drainage_response_evaluations,obs%drainage_response_signed_exchange_native
+  endif
   elapsed=tstart
   do i=1,size(obs%accepted_water_flux_substeps)
     associate(a=>obs%accepted_water_flux_substeps(i))
@@ -416,7 +477,7 @@ program andelst_initial_case
       call require(abs(mr)<=1d-10.and.abs(wr)<=1d-10,'independent matrix and macro balances')
       if(len_trim(surface_verification)==0.and.index(trim(mode),'forcing-window')/=1) &
         call require(all(a%root_sink==root),'original unscaled root sink')
-      if(len_trim(surface_verification)>0)then
+      if(len_trim(surface_verification)>0.or.transition_started)then
         write(*,*)'ANDELST_SURFACE_LEDGER_AVAILABLE ',a%rutter_reservoir_available
         call require(a%rutter_reservoir_available,'actual atomic canopy ledger required')
         call require(abs(a%rutter_reservoir_residual_cm)<=1d-12,'independent atomic canopy residual')
@@ -440,6 +501,7 @@ program andelst_initial_case
   call owner%snapshot(snapshot,available);call require(available,'committed stage snapshot')
   select type(s=>snapshot)
   class is(fmr_b110_physical_state_t)
+    if(drainage_owned.or.trim(groundwater_invariant)=='groundwater')call require_groundwater_profile(s)
     associate(a=>obs%accepted_water_flux_substeps(size(obs%accepted_water_flux_substeps)))
       call require(all(s%water_content==a%water_end),'trace ends at committed matrix state')
       call require(all(s%macropore%water_domain_cp==a%macropore_water_end),'trace ends at committed macro state')
@@ -451,10 +513,11 @@ program andelst_initial_case
     select type(s=>snapshot)
     type is(fmr_b110_boesten_macropore_state_t)
       call require(s%rutter%accepted_until()==tstart+dt,'committed canopy source clock exact')
-      if(len_trim(surface_verification)==0)then
+      if(len_trim(surface_verification)==0.and..not.transition_started)then
         call require(gross_rain==0d0.and.obs%rutter_net_rain_rate_cm_per_day==0d0,'selected first dry canopy forcing')
         call require(s%rutter%canopy_storage()==demand_values(13).and.demand_values(13)==0d0,'independent zero canopy inventory')
       else
+        if(transition_started)call require(gross_rain>0d0.and.s%rutter%canopy_storage()>0d0,'actual next rain enters canopy')
         if(trim(surface_verification)=='rain')call require(s%rutter%canopy_storage()>0d0,'rain enters canopy stock')
         if(trim(surface_verification)=='canopy')call require(s%rutter%canopy_storage()<demand_values(13),'nonzero canopy stock evaporates')
       endif
@@ -477,7 +540,16 @@ program andelst_initial_case
   endif
   tstart=tstart+dt
   if(index(trim(mode),'forcing-window')==1)then
-    if(tstart==window_end)exit
+    if(tstart==window_end)then
+      if(rain_transition.and..not.transition_started)then
+        call write_native(trim(capsule),owner,status)
+        call require(status==0,'own accepted dry-window checkpoint')
+        transition_started=.true.
+        call prepare_actual_rain_onset(tstart)
+      else
+        exit
+      endif
+    endif
     dt=min(maximum_outer_step,window_end-tstart)
   endif
   enddo
@@ -485,6 +557,88 @@ program andelst_initial_case
   call require(status==0,'final native state')
   write(*,*)'ANDELST_INITIAL_PASS ',result%mass%residual
 contains
+  subroutine require_groundwater_profile(q)
+    class(fmr_b110_physical_state_t),intent(in)::q
+    integer::j,lower
+    real(real64)::head_at_stored_level
+    lower=0
+    do j=n-1,1,-1
+      if(q%pressure_head(j)<0d0.and.q%pressure_head(j+1)>=0d0)then
+        lower=j;exit
+      endif
+    enddo
+    call require(lower>0,'selected original context has an interior water table')
+    head_at_stored_level=q%pressure_head(lower)+(q%groundwater_level-o_z(lower))* &
+      (q%pressure_head(lower+1)-q%pressure_head(lower))/(o_z(lower+1)-o_z(lower))
+    write(*,*)'ANDELST_GROUNDWATER_PROFILE ',q%groundwater_level,head_at_stored_level
+    call require(abs(head_at_stored_level)<=1d-12,'stored groundwater lies on accepted zero-pressure surface')
+  end subroutine
+  subroutine configure_original_drainage()
+    integer::j
+    open(newunit=u,file=trim(drainage_packet),access='stream',form='unformatted',status='old',action='read')
+    read(u)drainage_header,drainage_values,drainage_anisotropy,drainage_dates,drainage_heads;close(u)
+    call require(all(drainage_header==[3_int64,1_int64,0_int64,0_int64,1_int64,0_int64,3_int64,1_int64,2_int64,1_int64]), &
+      'original DRAMET3 SWDIVD1 selected switches')
+    p%drainage_response_active=.true.;allocate(p%drainage_response_levels(1),p%drainage_trial_distribution)
+    p%drainage_response_levels(1)%variant=FMR_DRAIN_VARIANT_DRAMET3
+    associate(q=>p%drainage_response_levels(1)%dramet3)
+      q%drainage_resistance_day=drainage_values(1);q%infiltration_resistance_day=drainage_values(2)
+      q%drain_bottom_cm=drainage_values(4);q%allocation_mode=int(drainage_header(7));q%drain_type=int(drainage_header(8))
+    end associate
+    do j=1,2
+      drainage_times(j)=real(swap_weather_calendar_day(int(drainage_dates(1,j)),int(drainage_dates(2,j)), &
+        int(drainage_dates(3,j)))-swap_weather_calendar_day(1899,12,31),real64)
+    enddo
+    call require(drainage_times(1)==r(1),'original drainage table epoch')
+    call initialize_dramet3_channel_control(p%drainage_response_levels(1)%dramet3_channel,0d0,r(1), &
+      drainage_times,drainage_heads,status)
+    call require(status==DRAMET3_OK,'original source channel table owner')
+    associate(q=>p%drainage_trial_distribution)
+      q%active_nodes=n;q%dz=o_dz;q%zbotcp=o_z-.5d0*o_dz;q%saturated_conductivity=p%cofgen(3,:)
+      q%drain_spacing=drainage_values(3);allocate(q%horizontal_anisotropy_factor(n))
+      do j=1,n
+        q%horizontal_anisotropy_factor(j)=drainage_anisotropy(int(o_layer(j)))
+      enddo
+    end associate
+  end subroutine
+  subroutine qualify_original_drainage_mapping()
+    type(process_hydraulic_view_t)::view
+    type(fmr_drainage_response_diagnostics_t)::d
+    type(drainage_node_transfer_t)::partition
+    type(drainage_distribution_diagnostics_t)::pd
+    real(real64)::query(4),scalar,material_k(n),material_c(n),material_dk(n),nodes(1,n)
+    integer::j
+    call fmr_build_committed_process_hydraulic_view(owner,view,ok);call require(ok,'drainage committed hydraulic view')
+    call evaluate_fmr_drainage_response_bottom_lumped(p%drainage_response_levels,f%drainage_response_controls,view,nodes,d,substep_t1=r(2))
+    call require(d%status==FMR_DRAIN_BIND_OK.and.all(nodes==drain),'exact original initial ordinary drainage')
+    query=[o_scalars(2),-75d0,-74d0,-70d0]
+    do j=1,size(query)
+      view%groundwater_level=query(j);view%pressure_head=query(j)-o_z
+      call hyd%evaluate(view%pressure_head,view%water_content,material_k,material_c,material_dk)
+      call evaluate_fmr_drainage_response_bottom_lumped(p%drainage_response_levels,f%drainage_response_controls,view,nodes,d,substep_t1=r(2))
+      call require(d%status==FMR_DRAIN_BIND_OK,'source drainage component query')
+      scalar=max(0d0,query(j)-max(drainage_heads(1),drainage_values(4)))/drainage_values(1)
+      call require(sum(nodes)==scalar,'source DRAMET3 equation and allowed branch')
+      call distribute_single_level_signed_divdra(p%drainage_trial_distribution,view,scalar,partition,pd)
+      call require(pd%status==DRAIN_DIST_OK,'source DIVDRA nodal partition')
+      call require(abs(sum(partition%soil_to_drain_rate)-scalar)<=1d-14,'drainage scalar booked exactly once by partition')
+      write(*,*)'ANDELST_DRAINAGE_COMPONENT ',query(j),scalar,sum(partition%soil_to_drain_rate)
+    enddo
+  end subroutine
+  subroutine prepare_actual_rain_onset(start)
+    real(real64),intent(in)::start
+    call rain%segment(r(1)+start,r(1)+1d0,rain_until,gross_rain,status)
+    call require(status==SWAP_RAIN_FILE_OK.and.gross_rain>0d0,'actual original next source rain')
+    call initialize_interception_window(509012_int64,start,rain_until-r(1),gross_rain*(rain_until-r(1)-start), &
+      f%rutter%source_window,status)
+    call require(status==0,'actual next rain source window')
+    f%boesten_evaporation%precipitation_rate_cm_per_day=gross_rain
+    window_end=start+min(maximum_outer_step,rain_until-r(1)-start)
+    if(len_trim(rain_retry_control)>0)window_end=start+min(.5d0*maximum_outer_step,rain_until-r(1)-start)
+    call require(window_end<1d0,'rain onset remains before daily crop/weather event')
+    dt=window_end-start
+    write(*,*)'ANDELST_ACTUAL_RAIN_ONSET ',start,window_end,rain_until-r(1),gross_rain
+  end subroutine
   subroutine write_native(path,state,code)
     character(*),intent(in)::path
     type(kernel_committed_state_t),intent(in)::state

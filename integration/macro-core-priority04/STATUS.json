@@ -2,7 +2,7 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "ATOMIC_SURFACE_AND_FIRST_DRY_WINDOW_QUALIFIED_FULL_APPLICATION_OPEN",
+  "status": "RAIN_DRAINAGE_AND_PROFILE_GROUNDWATER_INTERFACE_QUALIFIED_FULL_APPLICATION_OPEN",
   "scope": "Standard macro processes in existing Richards/FMR kernel; original112cell5domain first hydraulic request qualified; no full weather/crop trajectory or experimental material-history operator.",
   "invariants_affected": [
     1,
@@ -32,6 +32,7 @@
     "src/legacy/b1_10_port/headcalc.f90",
     "src/runtime/mod_fmr_process_hydraulic_view_binding.f90",
     "src/runtime/mod_fmr_serialized_reference_backend.f90",
+    "src/runtime/mod_macropore_standard_rate_adapter.f90",
     "src/solver/mod_soil_water_solver_contract.f90"
   ],
   "scientific_evidence": {
@@ -64,8 +65,8 @@
     "actual_nonlinear_rejection_direct_retry": true,
     "separate_OS_process_cold_exact": true,
     "original_canonical_dynamic_macro_off_exact": true,
-    "coherent_closure_sources": 180,
-    "portable_feature_gate_count": 18,
+    "coherent_closure_sources": 181,
+    "portable_feature_gate_count": 19,
     "selected_time_grid_refinement_decreases": true,
     "grid_binding_guard_preserved": true
   },
@@ -86,7 +87,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Map ordinary drainage and original fixed crop, reconcile production numerical budget ownership, and qualify actual rain source-window transition with own accepted cold continuation before day/period.",
+  "next_action": "Original fixed crop/daily weather and canopy-capacity/source intersection; bounded first day boundary and own native restart before full historical period and independent application.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -179,7 +180,8 @@
     "all7routes_O0_O2": true,
     "strict1e12_context": "REJECTED_RETAINED_NOT_QUALIFIED",
     "original_input_criteria": "SELECTED_INTERFACE_QUALIFIED",
-    "integral_application": false
+    "integral_application": false,
+    "groundwater_disposition": "Earlier no-drain Andelst balance/native bytes remain evidence of their encoded frozen-GWL operator, but are superseded for profile-consistent macro trajectory interpretation. No historical qualification is inherited."
   },
   "original_andelst_root": {
     "production_ref": "8529f08031",
@@ -188,7 +190,8 @@
     "original_initial_vector_exact": true,
     "existing_committed_substep_root_owner_executed": true,
     "all7routes_O0_O2_native_exact": true,
-    "full_crop_weather_trajectory": false
+    "full_crop_weather_trajectory": false,
+    "groundwater_disposition": "Earlier no-drain Andelst balance/native bytes remain evidence of their encoded frozen-GWL operator, but are superseded for profile-consistent macro trajectory interpretation. No historical qualification is inherited."
   },
   "observed_canonical": "e3ec4954002fdb4e2e33f6315ccd156981a76cdf",
   "canonical_source_reconciliation": "CANONICAL_INPUT_SOURCE_RECONCILIATION.json",
@@ -206,7 +209,8 @@
     "qualified": "O0/O2each25routes; all compound native bytes exact; genuine rejection/rollback/direct retry and own accepted cold restart exact.",
     "standard_preservation": "O0/O2each18routes; all prior version2 standard and macro-off native bytes unchanged.",
     "maximum_native_seconds": 0.867953899782151,
-    "limitation": "Initial dry window: gross/net rain and canopy stock zero; active source clock and nonzero bound demand/capacity survive exact restart. Nonzero canopy mass not qualified here."
+    "limitation": "Initial dry window: gross/net rain and canopy stock zero; active source clock and nonzero bound demand/capacity survive exact restart. Nonzero canopy mass not qualified here.",
+    "groundwater_disposition": "Earlier no-drain Andelst balance/native bytes remain evidence of their encoded frozen-GWL operator, but are superseded for profile-consistent macro trajectory interpretation. No historical qualification is inherited."
   },
   "surface_atomic_runtime": {
     "receipt": "integration/macro-complete01/PRIORITY04_SURFACE_RUNTIME_RECEIPT.json",
@@ -220,7 +224,8 @@
     "maximum_native_seconds": 1.134512500371784,
     "independent_total_residual_cm": 6.339858089922504e-14,
     "original_dry_and_standard_native_preserved": true,
-    "historical_application": false
+    "historical_application": false,
+    "groundwater_disposition": "Earlier no-drain Andelst balance/native bytes remain evidence of their encoded frozen-GWL operator, but are superseded for profile-consistent macro trajectory interpretation. No historical qualification is inherited."
   },
   "first_dry_window": {
     "receipt": "integration/macro-complete01/PRIORITY04_WINDOW_BUDGET_RECEIPT.json",
@@ -247,6 +252,25 @@
       }
     ],
     "limitation": "First authentic dry rain/ET source window with original initial soil/macro/root and Cauchy inputs; initial explicit zero ordinary-drain sink retained. Not integral Andelst/day/period or normal-drainage qualification.",
-    "numerical_policy_scope": "Explicit application-driver numerical policy in selected caller; no new production solver algorithm or parameter/state layout. General production policy integration still to reconcile."
+    "numerical_policy_scope": "Explicit application-driver numerical policy in selected caller; no new production solver algorithm or parameter/state layout. General production policy integration still to reconcile.",
+    "groundwater_disposition": "Earlier no-drain Andelst balance/native bytes remain evidence of their encoded frozen-GWL operator, but are superseded for profile-consistent macro trajectory interpretation. No historical qualification is inherited."
+  },
+  "drainage_groundwater": {
+    "receipt": "integration/macro-complete01/PRIORITY04_DRAINAGE_GWL_RECEIPT.json",
+    "archive_sha256": "fb7b4c99490af2f8943ca6407a58e283ab6c657ec9fa2134694dcf1658eb0658",
+    "end_days": 0.8684999999964493,
+    "own_accepted_cold_and_O0_O2_native_exact": true,
+    "maximum_profile_residual_cm": 7.66053886991358e-15,
+    "maximum_inventory_residual_cm": 9.825281491453609e-16,
+    "maximum_native_seconds": 4.25473040016368,
+    "normal_drainage_activity": "Owner executes every physical origin; source initial scalar0and actual prefix scalar0. Hydrostatic module queries additionally qualify0,.002,.01cm/day and scalar-conserving partition. Active-drainage field trajectory is not claimed."
+  },
+  "post_solve_rain_rollback": {
+    "receipt": "integration/macro-complete01/PRIORITY04_RAIN_ROLLBACK_RECEIPT.json",
+    "archive_sha256": "12a0be4d03953736c17245350af54bbcec17e2420e18b61e97d5ea5616d99656",
+    "complete_native_owner_unchanged": true,
+    "direct_smaller_and_cold_exact": true,
+    "diagnostic_refusal": "Larger0.002day solve retains nonlinear criteria; only post-solve mass threshold1e-30and retry0force refusal. Assert actual HeadCalc, mass rejection and zero solver rejection. Ordinary allocated mass/retry policy is restored before accepting0.001day.",
+    "maximum_native_seconds": 2.7514518997631967
   }
 }

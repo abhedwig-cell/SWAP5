@@ -27,11 +27,12 @@ def main():
     if args.reuse_build:
         previous=json.loads(args.reuse_build.read_text());assert previous['complete'];assert previous['compiler_sha256']==sha(fc)
         assert '-'+args.opt in previous['flags']
+        flags=previous['flags']
         cache={x['source'].replace('tests/macro_complete01/','tests/macro_core/'):x for x in previous['objects']};assert set(cache)==set(sources)
         for p in sources:
             x=cache[p];assert sha(ROOT/p)==x['source_sha256'],p;assert sha(x['object'])==x['object_sha256'];result['objects'].append(x)
         exe=Path(previous['executable']);assert sha(exe)==previous['executable_sha256']
-        result['reused_coherent_build']=dict(path=str(args.reuse_build),sha256=sha(args.reuse_build),scope='Entire compiler/source/object-coherent180unit postimage, not mixed public ABI or fabricated rebuild')
+        result['reused_coherent_build']=dict(path=str(args.reuse_build),sha256=sha(args.reuse_build),scope=f'Entire compiler/source/object-coherent{len(sources)}unit postimage, not mixed public ABI or fabricated rebuild')
     else:
         for i,p in enumerate(sources):
             target=build/(str(i).zfill(3)+'-'+Path(p).stem+'.o');timeout=60 if 'serialized_reference_backend' in p else 20
@@ -40,10 +41,11 @@ def main():
             row.update(object=str(target),object_sha256=sha(target))
         exe=build/'core.exe';rsp=build/'link.rsp';rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in [*flags,*[x['object'] for x in result['objects']],'-o',exe]))
         c=command([fc,'@'+str(rsp)],build);result['link']=c;persist();assert c['returncode']==0,c
-    result.update(executable=str(exe),executable_sha256=sha(exe));persist()
+    result.update(flags=flags,executable=str(exe),executable_sha256=sha(exe));persist()
     def execute(case,*values):
         c=command([exe,case,*values],out);result['runs'][case]=c;persist();assert c['returncode']==0,c
     for case in ('exchange','rain','reject-retry','drainage'):execute(case)
+    execute('matrix-gwl-absent')
     def rows(case):return [x.strip() for x in result['runs'][case]['stdout'].splitlines() if x.strip().startswith(('PRIORITY04_CORE_STATE','PRIORITY04_PAIRED_WATER','PPA_WU05A8_FMR_MACRO_TRIAL|'))]
     assert rows('rain')==rows('reject-retry')
     for label,modes in [('rain',('cold-write','cold-read')),('drainage',('cold-write-drainage','cold-read-drainage')),('wetdry',('wetdry-write','wetdry-read'))]:

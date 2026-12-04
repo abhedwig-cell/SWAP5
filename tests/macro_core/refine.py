@@ -8,8 +8,13 @@ def main():
     build=a.build_dir.resolve();out=a.result_dir.resolve()
     for x in (build,out):assert x!=ROOT and ROOT not in x.parents
     build.mkdir(parents=True,exist_ok=False);out.mkdir(parents=True,exist_ok=False)
-    prior=json.loads(a.cache.read_text());assert prior['complete'];assert prior['compiler_sha256']==sha(FC);assert '-'+a.opt in prior['flags']
+    prior=json.loads(a.cache.read_text());assert prior['complete'];assert prior['compiler_sha256']==sha(FC)
+    inferred_flags='flags' not in prior
+    if inferred_flags:
+        actual=prior['objects'][0]['compile']['argv'];prior['flags']=actual[1:actual.index('-c')]
+    assert '-'+a.opt in prior['flags']
     result=dict(optimization=a.opt,cache_sha256=sha(a.cache),objects=[],runs={},complete=False)
+    if inferred_flags:result['cache_flags_authority']='Existing objects[0].compile.argv; raw input receipt unchanged'
     def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     for x in prior['objects'][:-1]:
         label=x['source'].replace('tests/macro_complete01/','tests/macro_core/');assert sha(ROOT/label)==x['source_sha256'],label;assert sha(x['object'])==x['object_sha256'];result['objects'].append(x)

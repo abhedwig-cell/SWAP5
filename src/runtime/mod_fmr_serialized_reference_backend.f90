@@ -1188,6 +1188,14 @@ contains
     ok=.true.
   end function
 
+  logical function macro_water_drainage_valid(p) result(ok)
+    type(fmr_b110_physical_parameters_t),intent(in)::p
+    ! Reuse the ordinary single-level DRAMET3/DIVDRA contract. Heat is not
+    ! required by this hydraulic response or its immutable source table.
+    ok=p%macropore_active.and.p%boesten_evaporation_active.and..not.p%soil_temperature_active.and. &
+      joint_drainage_trace_valid(p)
+  end function
+
   subroutine fmr_b110_capture_parameter_identity(self,identity,available)
     class(fmr_b110_physical_parameters_t), intent(in) :: self
     type(kernel_parameter_identity_t), intent(out) :: identity
@@ -3006,7 +3014,8 @@ contains
           parameters%black_evaporation_active .or. &
           (parameters%boesten_evaporation_active .neqv. composed_rutter_boesten_macro) .or. &
           (parameters%drainage_response_active.and. &
-           .not.(composed_rutter_boesten_macro.and.macro_numeric_heat_valid(parameters))) .or. &
+           .not.(composed_rutter_boesten_macro.and.(macro_numeric_heat_valid(parameters).or. &
+             (self%model%accepted_water_flux_trace_enabled.and.macro_water_drainage_valid(parameters))))) .or. &
           parameters%elasticity_active .or. &
           parameters%direct_retention_active .or. allocated(parameters%bartholomeus) .or. &
           (parameters%bottom_mode /= 2 .and. parameters%bottom_mode /= 7 .and. &
@@ -3737,7 +3746,8 @@ contains
                (self%rutter_active.and.macro_numeric_heat_valid(parameters))) .and. &
              .not. parameters%black_evaporation_active .and. &
              (.not.parameters%drainage_response_active.or. &
-               (self%rutter_active.and.macro_numeric_heat_valid(parameters).and.self%accepted_water_flux_trace_enabled)) .and. &
+               (self%rutter_active.and.self%accepted_water_flux_trace_enabled.and. &
+                (macro_numeric_heat_valid(parameters).or.macro_water_drainage_valid(parameters)))) .and. &
              .not. self%fixed_weir_surface_water_active .and. &
              parameters%macropore%valid_for_nodes(parameters%active_nodes)
       else
@@ -6349,7 +6359,7 @@ contains
         return
       end select
     end if
-    if(allocated(self%drainage_trial_distribution))then
+    if(allocated(self%drainage_trial_distribution).or.self%macropore_active)then
       call evaluate_b111_profile_groundwater_projection(self%soil_parameters%z,self%soil_parameters%node_distance, &
         solve_result%candidate_state%pressure_head,solve_result%candidate_state%ponding_depth,profile_projection)
       if(.not.profile_projection%valid)return

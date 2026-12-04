@@ -36,6 +36,23 @@ def main():
           O0_O2_native_bytes_exact=True,initial_cold_exact=True,statistics=w['statistics'],
           limitation=w['scope'],numerical_policy_scope=w['implementation_scope'])
         d['next_action']=w['next_batch']
+    drainage=LEGACY/'PRIORITY04_DRAINAGE_GWL_RECEIPT.json'
+    rollback=LEGACY/'PRIORITY04_RAIN_ROLLBACK_RECEIPT.json'
+    if drainage.exists():
+        g=read(drainage);d['status']='RAIN_DRAINAGE_AND_PROFILE_GROUNDWATER_INTERFACE_QUALIFIED_FULL_APPLICATION_OPEN'
+        d['drainage_groundwater']=dict(receipt='integration/macro-complete01/'+drainage.name,archive_sha256=g['archive']['sha256'],
+          end_days=g['end_days'],own_accepted_cold_and_O0_O2_native_exact=True,
+          maximum_profile_residual_cm=g['maximum_zero_pressure_surface_residual_cm'],
+          maximum_inventory_residual_cm=g['maximum_independent_rain_inventory_residual_cm'],
+          maximum_native_seconds=g['maximum_native_seconds'],normal_drainage_activity=g['normal_drainage_activity'])
+        d['qualification']['coherent_closure_sources']=181;d['qualification']['portable_feature_gate_count']=19
+        for key in ('original_andelst_initial','original_andelst_root','original_andelst_compound','surface_atomic_runtime','first_dry_window'):
+            if key in d:d[key]['groundwater_disposition']=g['supersession']
+        d['next_action']=g['next_batch']
+    if rollback.exists():
+        r=read(rollback);d['post_solve_rain_rollback']=dict(receipt='integration/macro-complete01/'+rollback.name,
+          archive_sha256=r['archive']['sha256'],complete_native_owner_unchanged=True,direct_smaller_and_cold_exact=True,
+          diagnostic_refusal=r['diagnostic_rejection'],maximum_native_seconds=r['maximum_native_seconds'])
     write(p,d)
     p=integration/'CANONICAL_INPUT_SOURCE_RECONCILIATION.json';d=read(p)
     d['feature_source_delta']={x:hashlib.sha256((ROOT/x).read_bytes()).hexdigest() for x in paths};write(p,d)
@@ -44,5 +61,11 @@ def main():
       qualified='O0/O2rain, nonzero canopy and original dry interface; true rejection/rollback/retry/cold; standard native bytes preserved.',next_batch=s['next_batch'])
     if window.exists():d['PRIORITY04_FIRST_DRY_WINDOW']=dict(receipt=window.name,archive=w['archive']['path'],
       qualified=w['outcome'],negative_receipt='PRIORITY04_FIRST_WINDOW_RECEIPT.json',next_batch=w['next_batch'])
+    if drainage.exists():
+        d['PRIORITY04_DRAINAGE_GROUNDWATER']=dict(receipt=drainage.name,archive=g['archive']['path'],
+          qualification=g['outcome'],supersession=g['supersession'],next_batch=g['next_batch'])
+        if 'PRIORITY04_FIRST_DRY_WINDOW' in d:d['PRIORITY04_FIRST_DRY_WINDOW']['groundwater_disposition']=g['supersession']
+    if rollback.exists():d['PRIORITY04_POST_SOLVE_RAIN_ROLLBACK']=dict(receipt=rollback.name,archive=r['archive']['path'],
+      diagnostic_refusal=r['diagnostic_rejection'],all_owned_native_fields_exact=True,direct_smaller_retry_exact=True)
     write(p,d)
 if __name__=='__main__':main()

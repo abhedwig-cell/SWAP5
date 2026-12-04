@@ -11,6 +11,17 @@ not yet a complete original-input application (INTERVAL_MASS_BUDGET_CONTRACT.md)
 Next map ordinary drainage and fixed crop, reconcile production budget policy,
 and qualify transition to the actual next rain window using the accepted owner.
 
+Latest batch: actual rain onset, own accepted cold continuation, original
+DRAMET3/DIVDRA and a general GWL publication repair are qualified; see
+DRAINAGE_GROUNDWATER_CONTRACT.md and PRIORITY04_DRAINAGE_GWL_RECEIPT.json on the
+evidence branch. Source999now means absent matrix saturated zone. Earlier
+no-drain dynamic receipts remain balance/native evidence for their exact old
+operator, but cannot supply profile-consistent trajectory qualification.
+Post-solve mass-refusal rollback and direct smaller rain retry are also exact.
+Next integrate fixed crop/daily weather and canopy capacity/source intersections
+before the first day boundary. Production interval-budget policy placement,
+historical period, independent application and admission remain open.
+
 The original input is a static crop application (CROPTYPE1), not WOFOST:
 wintcer1 from1998-01-01 to1998-08-20 and wintcer2 from1999-01-01 to1999-04-26.
 Reuse the current fixed-phenology and table interfaces. Do not pull a complete

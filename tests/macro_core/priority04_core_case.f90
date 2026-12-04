@@ -91,6 +91,10 @@ program test_ppa_wu05a8_fmr_macropore_trial
   physical%water_content=water
   physical%ponding_depth=0.0_real64
   physical%groundwater_level=-1000.0_real64
+  if(trim(case_name)=='matrix-gwl-absent')then
+    call absent_groundwater_contract()
+    stop
+  endif
   call physical%macropore%initialize(1,numnod,ok)
   call require(ok,'macropore continuation initialized')
   physical%macropore%dynamic_volume_cp=0.0_real64
@@ -257,6 +261,20 @@ program test_ppa_wu05a8_fmr_macropore_trial
   print '(a)', 'PPA_WU05A8_FMR_MACRO_TRIAL=PASS'
 
 contains
+  subroutine absent_groundwater_contract()
+    use mod_soil_water_solver_contract,only:soil_water_physical_state_t
+    use mod_macropore_standard_rate_adapter,only:matrix_saturated_zone_view_t,derive_matrix_saturated_zone_view
+    type(soil_water_physical_state_t)::q
+    type(matrix_saturated_zone_view_t)::below,absent
+    q%active_nodes=numnod;q%pressure_head=heads;q%water_content=water;q%groundwater_level=-1000d0
+    call derive_matrix_saturated_zone_view(q,z,dz,below)
+    q%groundwater_level=999d0
+    call derive_matrix_saturated_zone_view(q,z,dz,absent)
+    write(*,*)'PRIORITY04_ABSENT_GWL ',below%valid,below%active,absent%valid,absent%active
+    call require(below%valid.and..not.below%active,'below-profile matrix is unsaturated')
+    call require(absent%valid.and..not.absent%active,'CALCGWL absence cannot mean full saturation')
+    call require(below%top_node==absent%top_node.and.below%bottom_node==absent%bottom_node,'typed absence topology')
+  end subroutine
   subroutine refinement_case()
     type(kernel_committed_state_t)::owner
     class(transaction_state_t),allocatable::v

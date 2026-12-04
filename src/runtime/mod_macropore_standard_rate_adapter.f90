@@ -55,6 +55,12 @@ contains
     view%active=.false.
 
     lower=z(n)-0.5_real64*dz(n)
+    ! CALCGWL publishes999when the matrix water table is below the profile.
+    ! That diagnostic denotes absence, never a fully saturated surface level.
+    if(gwl>998.0_real64)then
+      view%valid=.true.
+      return
+    endif
     if(gwl<=lower+1.0e-10_real64)then
       view%valid=.true.
       return

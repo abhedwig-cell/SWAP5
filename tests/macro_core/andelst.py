@@ -19,6 +19,10 @@ def main():
     p.add_argument('--verify-surface-runtime',choices=['rain','canopy'],help='Documented process verification perturbation; never original historical input')
     p.add_argument('--qualify-first-window',action='store_true',help='Only the first authentic rain/ET source window, with unchanged16substep/4retry budgets')
     p.add_argument('--allocate-interval-mass',action='store_true',help='Allocate the existing1e-9 outer-interval budget across its maximum16transactions; no larger budget')
+    p.add_argument('--qualify-rain-transition',action='store_true',help='Actual next rain-window onset, one DTMAX before any day event; compare own accepted cold continuation')
+    p.add_argument('--original-drainage',action='store_true',help='Map actual DRAMET3/SWDIVD1 source input to existing response and trial-local partition owners')
+    p.add_argument('--require-groundwater-consistency',action='store_true',help='Independent stored-water-table versus accepted head-profile invariant')
+    p.add_argument('--rain-retry-control',choices=['small','reject'],help='One actual rain onset: direct half-DTMAX or deliberate post-solve mass refusal then same smaller retry')
     a=p.parse_args();build=a.build_dir.resolve();out=a.result_dir.resolve()
     if a.diagnose:os.environ['SWAP5_DIAG_MACRO_TEMPORAL']='1'
     for x in (build,out):assert x!=ROOT and ROOT not in x.parents
@@ -51,8 +55,18 @@ def main():
     result['surface_verification_perturbation']=a.verify_surface_runtime
     result['first_original_forcing_window']=a.qualify_first_window
     result['interval_mass_budget_allocated']=a.allocate_interval_mass
+    result['actual_rain_transition']=a.qualify_rain_transition
+    result['groundwater_profile_invariant']=a.require_groundwater_consistency
+    result['rain_retry_control']=a.rain_retry_control
+    if a.rain_retry_control:assert a.qualify_rain_transition and a.require_groundwater_consistency
+    if a.qualify_rain_transition:assert a.qualify_first_window and a.allocate_interval_mass
     if a.allocate_interval_mass:assert a.qualify_first_window
     if a.verify_surface_runtime:result['scope']='112cell original soil/grid with documented surface verification perturbation; not original Andelst forcing or trajectory'
+    if a.original_drainage:
+        from drain_mapping import prepare_original_drainage
+        assert a.qualify_first_window and a.allocate_interval_mass and a.original_case
+        drainage_packet=out/'drainage-context.bin'
+        result['original_drainage']=prepare_original_drainage(a.original_case,drainage_packet)
     def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     changed=set()
     rows=list(prior['objects'])
@@ -130,6 +144,9 @@ def main():
         assert a.surface_context and a.original_criteria and not a.verify_surface_runtime
         modes=('mapping','forcing-window','forcing-window-cold')
         result['scope']='First original detailed rain/ET forcing window only; original initial112cell5domain state; no full day/period qualification'
+        if a.qualify_rain_transition:
+            modes=('mapping','forcing-window-transition','forcing-window-transition-cold')
+            result['scope']='First original dry source window then actual rain onset for one DTMAX, before day event; own accepted cold continuation; ordinary drain still initial explicit zero'
     if a.root_context:
         assert sha(a.root_context)==request['root_context']['sha256']
         result['root_context_sha256']=sha(a.root_context)
@@ -141,6 +158,7 @@ def main():
     for mode in modes:
         capsule=out/('split-checkpoint.bin' if 'split-' in mode else ('initial-native.bin' if mode in ('direct','cold','original-direct','original-cold') else mode+'-initial.bin'))
         if a.qualify_first_window:capsule=out/'initial-native.bin'
+        if a.qualify_rain_transition:capsule=out/'dry-window-checkpoint.bin'
         extra=[a.root_context] if a.root_context else []
         if a.surface_context:extra+=[a.surface_context,a.original_case/'andelst_rain.998',a.original_case/'andelst_rain.999']
         if a.verify_surface_runtime:extra+=[a.verify_surface_runtime]
@@ -150,6 +168,10 @@ def main():
             maximum=float(re.search(r'^\s*DTMAX\s*=\s*([^\s!]+)',text,re.M|re.I)[1])
             extra+=['',format(maximum,'.17g')]
             if a.allocate_interval_mass:extra+=['allocate']
+            if a.original_drainage:extra+=[drainage_packet]
+            elif a.require_groundwater_consistency:extra+=['']
+            if a.require_groundwater_consistency:extra+=['groundwater']
+            if a.rain_retry_control:extra+=[a.rain_retry_control]
             result['original_maximum_outer_step_days']=maximum
         try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),capsule,*extra],out,20)
         except subprocess.TimeoutExpired as e:
@@ -157,7 +179,11 @@ def main():
         result['runs'][mode]=c;persist();print(a.opt,mode,c['returncode'],c.get('stdout','')[-2200:],c.get('stderr','')[-2200:],flush=True)
         if c['returncode']!=0:return
     if a.qualify_first_window:
-        assert (out/'forcing-window-final.bin').read_bytes()==(out/'forcing-window-cold-final.bin').read_bytes()
+        direct='forcing-window-transition' if a.qualify_rain_transition else 'forcing-window'
+        assert (out/(direct+'-final.bin')).read_bytes()==(out/(direct+'-cold-final.bin')).read_bytes()
+        if a.rain_retry_control=='reject':
+            for mode in modes[1:]:
+                assert (out/(mode+'-final.bin-rollback-before.bin')).read_bytes()==(out/(mode+'-final.bin-rollback-after.bin')).read_bytes()
         result.update(complete=True,files={x.name:dict(bytes=x.stat().st_size,sha256=sha(x)) for x in out.glob('*.bin')});persist()
         (build/'build.json').write_text(json.dumps(result,indent=2)+'\n');return
     prefix='original-' if a.original_criteria else ''
