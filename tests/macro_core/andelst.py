@@ -45,6 +45,7 @@ def main():
     p.add_argument('--core-residual-budget',action='store_true',help='Explicit numerical1e-12rate ceiling, same native depth roundoff floor and all budgets')
     p.add_argument('--perched-jacobian',action='store_true',help='Explicit existing numerical tangent for fully saturated perched cells; unchanged rates and budgets')
     p.add_argument('--source-window-proposal',action='store_true',help='Explicit geometric initial proposal through existing Cauchy selector at actual source onset; same transaction budget')
+    p.add_argument('--matrix-phase',choices=('phase-initial','phase-native','phase-transfer'),help='Explicit509701corrected physical model; transfer is a fresh owner, never own restart')
     p.add_argument('--diagnose-perched-fd',action='store_true',help='One explicit16-rate-evaluation actual-origin FD check of existing perched derivative, no state/solver policy change')
     p.add_argument('--macro-hydraulic-profile',choices=[x+'-'+y for x in ('matrix-origin','manual-gradient','surface-connected')for y in ('initial','transfer','native')]+['wet-wall-initial','wet-wall-native','continuous-head-initial','continuous-head-native'],help='Explicit509201K(h)or509301manual-gradient initial prefix, source-state transfer or own native continuation')
     p.add_argument('--qualify-matrix-retry',action='store_true',help='Actual one-iteration negative-control refusal, retained-backend retry and fresh direct smaller comparison')
@@ -101,6 +102,7 @@ def main():
     result['core_residual_budget']=a.core_residual_budget
     result['canopy_endpoint_control']=a.qualify_canopy_endpoint
     result['harvest_endpoints']=a.harvest_endpoints
+    result['matrix_phase_model']=a.matrix_phase
     assert not(a.qualify_canopy_endpoint and a.harvest_endpoints)
     if a.rain_retry_control:assert a.qualify_rain_transition and a.require_groundwater_consistency
     if a.qualify_rain_transition:assert a.qualify_first_window and a.allocate_interval_mass
@@ -133,6 +135,9 @@ def main():
         else:assert a.trajectory_end is not None and a.continuation_origin
         result['macro_hydraulic_profile']=dict(name=a.macro_hydraulic_profile,parameter_id=509601 if a.macro_hydraulic_profile.startswith('continuous-head')else 509501 if a.macro_hydraulic_profile.startswith('wet-wall')else 509401 if a.macro_hydraulic_profile.startswith('surface-connected')else(509301 if a.macro_hydraulic_profile.startswith('manual-gradient')else 509201),
           source_state_transfer=a.macro_hydraulic_profile.endswith('-transfer'),entry_law_unchanged=a.macro_hydraulic_profile.startswith('matrix-origin'))
+        if a.matrix_phase:
+            assert a.macro_hydraulic_profile.startswith('continuous-head')and a.harvest_endpoints
+            result['macro_hydraulic_profile'].update(parameter_id=509701,physical_operator='manual-darcy-local-matrix-phase-v4',source_state_transfer=a.matrix_phase=='phase-transfer')
     if a.bootstrap_reference:
         assert a.qualify_day_boundary
         ref=json.loads((a.bootstrap_reference/'result.json').read_text());assert ref['complete'] and ref['optimization']==a.opt
@@ -571,6 +576,7 @@ def main():
             if a.qualify_canopy_endpoint or a.harvest_endpoints:
                 assert a.core_residual_budget and a.origin_aware_rain_clock
                 extra+=['canopy-endpoint-control'if a.qualify_canopy_endpoint else'harvest-endpoints']
+            if a.matrix_phase:extra+=['',a.matrix_phase]
             result['original_maximum_outer_step_days']=maximum
         try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),capsule,*extra],out,20)
         except subprocess.TimeoutExpired as e:

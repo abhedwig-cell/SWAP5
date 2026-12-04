@@ -124,6 +124,7 @@ program andelst_initial_case
   character(64)::trajectory_end_text
   character(64)::trajectory_start_text
   character(32)::macro_hydraulic_profile,perched_numerical_option,rain_clock_option,residual_budget_option,canopy_boundary_option,certified_native_control
+  character(32)::matrix_phase_option
   integer(int64)::cauchy_header(5)
   integer(int64),allocatable::cauchy_dates(:,:)
   real(real64),allocatable::cauchy_heads(:),cauchy_times(:)
@@ -149,6 +150,9 @@ program andelst_initial_case
   call get_command_argument(25,trajectory_end_text)
   call get_command_argument(26,trajectory_start_text)
   call get_command_argument(32,certified_native_control)
+  call get_command_argument(33,matrix_phase_option)
+  call require(len_trim(matrix_phase_option)==0.or.trim(matrix_phase_option)=='phase-initial'.or. &
+    trim(matrix_phase_option)=='phase-native'.or.trim(matrix_phase_option)=='phase-transfer','explicit matrix phase model selection')
   call get_command_argument(31,canopy_boundary_option)
   call require(len_trim(canopy_boundary_option)==0.or.trim(canopy_boundary_option)=='canopy-endpoint-control'.or. &
     trim(canopy_boundary_option)=='harvest-endpoints','explicit canopy endpoint option')
@@ -508,6 +512,7 @@ program andelst_initial_case
     endif
     write(*,*)'ANDELST_HYDRAULIC_PROFILE ',trim(macro_hydraulic_profile),p%parameter_set_id
   endif
+  if(len_trim(matrix_phase_option)>0)call bind_matrix_phase_context()
   config%transaction%temporal_mode=TX_TEMPORAL_EXTERNAL_FULL_HALF
   config%transaction%temporal_tolerance=1d0;config%transaction%mass_tolerance=1d-9
   config%transaction%retry_scale=.5d0;config%transaction%max_retries=4
@@ -965,6 +970,7 @@ contains
     character(*),intent(in)::path
     type(kernel_committed_state_t),intent(inout)::state
     integer,intent(out)::code
+    if(trim(matrix_phase_option)=='phase-native')call bind_matrix_phase_parameters()
     if(compound)then
       if(len_trim(canopy_boundary_option)>0)then
         call read_fmr_certified_macropore_surface_restart(path,column,template,p%parameter_set_id,p%macropore,state,code,p)
@@ -973,6 +979,42 @@ contains
       endif
     else
       call read_fmr_macropore_standard_restart(path,column,template,p%parameter_set_id,p%macropore,state,code)
+    endif
+  end subroutine
+  subroutine bind_matrix_phase_parameters()
+    call require(compound.and.len_trim(canopy_boundary_option)>0,'local phase uses declared certified compound profile')
+    call configure_fmr_macropore_core_operator(p%macropore,p%swkimpl,ok, &
+      wet_wall_darcy=.true.,continuous_saturated_head_difference=.true.,consistent_matrix_phase=.true.)
+    call require(ok,'public local matrix phase physical selection')
+    p%parameter_set_id=509701_int64
+  end subroutine
+  subroutine bind_matrix_phase_context()
+    type(kernel_committed_state_t)::transferred
+    real(real64)::clock
+    integer::st
+    if(trim(matrix_phase_option)=='phase-transfer')then
+      call require(index(trim(mode),'cold')>0.and.p%parameter_set_id==509601_int64,'declared old model transfer origin')
+      call write_native(trim(output)//'-source-model.bin',owner,st);call require(st==0,'old certified transfer source retained')
+      call owner%current_time(clock,ok);call require(ok,'actual transferred physical clock')
+      call owner%snapshot(snapshot,available);call require(available,'actual transferred owned fields')
+      select type(q=>snapshot)
+      type is(fmr_b110_boesten_macropore_state_t)
+        physical=q%fmr_b110_boesten_evaporation_state_t%fmr_b110_physical_state_t
+        boesten_pair=q%boesten_evaporation
+      class default
+        error stop 'matrix phase transfer source type'
+      end select
+      deallocate(snapshot)
+      call bind_matrix_phase_parameters()
+      call fmr_new_b110_boesten_macropore_committed_state(transferred,owner%current_lineage_id(), &
+        physical,boesten_pair,clock,ok,p)
+      call require(ok.and.transferred%current_revision()==0,'fresh declared changed-model owner, not old certificate relabel')
+      owner=transferred
+      call write_native(trim(output)//'-transferred-model.bin',owner,st);call require(st==0,'new certified transfer owner')
+      write(*,*)'ANDELST_MATRIX_PHASE_TRANSFER ',clock,509601_int64,509701_int64
+    else
+      call require(trim(matrix_phase_option)=='phase-initial'.or.trim(matrix_phase_option)=='phase-native','known local phase origin')
+      call bind_matrix_phase_parameters()
     endif
   end subroutine
   subroutine surface_same(a,b,time)
