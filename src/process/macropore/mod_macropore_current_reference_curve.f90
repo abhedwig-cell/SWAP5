@@ -69,25 +69,33 @@ contains
     endif
   end function
 
-  subroutine prepare_current_reference_curve(state,config,node,curve,result,work_limit,geometry_only)
+  subroutine prepare_current_reference_curve(state,config,node,curve,result,work_limit,geometry_only,primitive_tolerance)
     type(macropore_continuation_state_t),intent(in)::state
     type(macropore_history_reference_config_t),intent(in)::config
     integer,intent(in)::node,work_limit
     type(current_reference_curve_t),intent(out)::curve
     type(current_reference_curve_report_t),intent(out)::result
     logical,intent(in),optional::geometry_only
+    real(real128),intent(in),optional::primitive_tolerance
     type(current_reference_curve_t)::local
     type(reversal_history_t)::history
     type(reversal_kernel_report_t)::bound
     type(reference_disc_t)::ts,tr,sm,diam,M,theta0,theta_slope,theta_initial,wall(2),S0,old
     type(reference_disc_t)::A,B,C,D,Ag,Bg,Cg,Dg,kappa,entry,CE,thetaE,Gamma2,aa,cc,gg,SE,FE
     type(reference_disc_t)::zero,capacity1
-    real(real128)::alpha,rho,z,norm,tail,power,Lmax,amplitude
+    real(real128)::alpha,rho,z,norm,tail,power,Lmax,amplitude,goal
     integer::id,i,n
     logical::ok,guard_only
     guard_only=.false.;if(present(geometry_only))guard_only=geometry_only
     curve=current_reference_curve_t();result=current_reference_curve_report_t()
     if(work_limit<0.or.work_limit>20000)return
+    goal=2.e-20_real128
+    if(present(primitive_tolerance))then
+      if(.not.pay(result,work_limit,1))return
+      if(.not.ieee_is_finite(primitive_tolerance))return
+      if(primitive_tolerance<=0.or.primitive_tolerance>2.e-17_real128)return
+      goal=primitive_tolerance
+    endif
     if(.not.pay(result,work_limit,1))return
     result%status=3
     if(node/=1)return
@@ -168,7 +176,7 @@ contains
       do n=0,max_order
         if(.not.pay(result,work_limit,1))return
         tail=Lmax*amplitude*power/((1-z)*(real(n,real128)+2.5_real128))
-        if(tail<=2.e-20_real128)exit
+        if(tail<=goal)exit
         power=power*z
       enddo
       if(n>max_order)then

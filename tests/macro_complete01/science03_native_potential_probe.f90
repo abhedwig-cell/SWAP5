@@ -75,7 +75,7 @@ program science03_pooled_window_point_probe
   ! Deliberately foreign clock arrays: the owner must reconstruct its own.
   physical%common_reference=[1d100,1d100];allocate(physical%points(1))
   physical%points(1)%birth_reference=-999
-  call prepare_pooled_curve_source_owner(state,config,physical,owner,prepared_owner,cap)
+  call prepare_pooled_potential_source_owner(state,config,physical,owner,prepared_owner,cap)
   call require(prepared_owner%available,'owned preparation')
   call evaluate_owned_pooled_potential(owner,state,config,physical,1,2.e-15_real128,potential)
   write(*,'(a,7i10,l3,1x,a)')'POTENTIAL ',potential%status,potential%work_used,owner%work_used(),potential%regions,potential%panels, &

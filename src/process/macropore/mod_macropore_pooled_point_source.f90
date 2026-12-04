@@ -21,6 +21,7 @@ module mod_macropore_pooled_point_source
     logical::valid=.false.,window_enabled=.false.,birth_window_enabled=.false.,root_cache_enabled=.false.
     logical::curve_enabled=.false.
     type(current_reference_curve_t)::curve
+    real(real128)::curve_tolerance=2.e-20_real128
     integer::used=0,limit=0
     type(macropore_continuation_state_t)::candidate
     type(macropore_history_reference_config_t)::config
@@ -67,6 +68,7 @@ module mod_macropore_pooled_point_source
   public::prepare_pooled_point_source_owner,prepare_pooled_window_point_source_owner,evaluate_owned_pooled_point
   public::prepare_pooled_birth_point_source_owner,prepare_pooled_cached_root_source_owner
   public::prepare_pooled_curve_source_owner
+  public::prepare_pooled_potential_source_owner
   type,public::pooled_potential_region_t
     integer::domain=0,depth=0,kind=0
     real(real128)::left=0,right=0,root_left=0,root_right=0,root_radius=0
@@ -181,7 +183,16 @@ contains
     integer,intent(in)::work_limit
     call prepare_owner_impl(candidate,config,physical,owner,report,work_limit,.true.,.true.,.true.)
   end subroutine
-  subroutine prepare_owner_impl(candidate,config,physical,owner,report,work_limit,window_enabled,birth_window_enabled,curve_enabled)
+  subroutine prepare_pooled_potential_source_owner(candidate,config,physical,owner,report,work_limit)
+    type(macropore_continuation_state_t),intent(in)::candidate
+    type(macropore_history_reference_config_t),intent(in)::config
+    type(macropore_material_exchange_request_t),intent(in)::physical
+    type(pooled_point_source_owner_t),intent(out)::owner
+    type(pooled_point_source_report_t),intent(out)::report
+    integer,intent(in)::work_limit
+    call prepare_owner_impl(candidate,config,physical,owner,report,work_limit,.true.,.true.,.true.,2.e-17_real128)
+  end subroutine
+  subroutine prepare_owner_impl(candidate,config,physical,owner,report,work_limit,window_enabled,birth_window_enabled,curve_enabled,curve_tolerance)
     type(macropore_continuation_state_t),intent(in)::candidate
     type(macropore_history_reference_config_t),intent(in)::config
     type(macropore_material_exchange_request_t),intent(in)::physical
@@ -191,6 +202,7 @@ contains
     logical,intent(in)::window_enabled
     logical,intent(in),optional::birth_window_enabled
     logical,intent(in),optional::curve_enabled
+    real(real128),intent(in),optional::curve_tolerance
     type(pooled_reference_report_t)::prep
     type(pooled_reference_enclosure_report_t)::curve_clock
     integer::i,n,fee
@@ -198,6 +210,7 @@ contains
     owner=pooled_point_source_owner_t();report=pooled_point_source_report_t();owner%limit=work_limit;owner%window_enabled=window_enabled
     if(present(birth_window_enabled))owner%birth_window_enabled=birth_window_enabled
     if(present(curve_enabled))owner%curve_enabled=curve_enabled
+    if(present(curve_tolerance))owner%curve_tolerance=curve_tolerance
     if(work_limit<1.or.work_limit>20000.or..not.candidate%ready())return
     if(.not.allocated(candidate%material_history))return
     if(candidate%material_history%schema/=3)return
@@ -273,7 +286,12 @@ contains
       if(.not.room(owner))then
         result%status=2;return
       endif
-      call prepare_current_reference_curve(owner%candidate,owner%config,node,owner%curve,part,max(0,owner%limit-owner%used),.true.)
+      if(owner%curve_tolerance==2.e-20_real128)then
+        call prepare_current_reference_curve(owner%candidate,owner%config,node,owner%curve,part,max(0,owner%limit-owner%used),.true.)
+      else
+        call prepare_current_reference_curve(owner%candidate,owner%config,node,owner%curve,part,max(0,owner%limit-owner%used), &
+          .true.,owner%curve_tolerance)
+      endif
       owner%used=owner%used+part%work_used
       if(part%available)then
         if(.not.room(owner))then
