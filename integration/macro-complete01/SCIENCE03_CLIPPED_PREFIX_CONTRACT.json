@@ -1,0 +1,69 @@
+{
+  "status": "ORIGINAL_NODE2_CLIPPED_PREFIX_CONTRACT_IDENTIFIED_NOT_QUALIFIED",
+  "source_sha256": "1d260237de99c0afb032280c0d634d7621efb18841908095f51b99853c73cec6",
+  "input_sha256": "15303af57cc704f899b58a796184f9be6281a47497e2a16215dbd13e0e346674",
+  "input_preserved_in": "SCIENCE03_REVERSAL_NATIVE_EVIDENCE.zip (original-input.bin logical role)",
+  "node": 2,
+  "query": 3,
+  "original_capacity_stock_reversal_checks": 16,
+  "support": [
+    {
+      "domain": 1,
+      "affine_front_coefficients": [
+        "1261007895663739/18014398509481984",
+        "-1/288230376151711744",
+        "1080863910568919/18014398509481984",
+        "-2882303761517117/144115188075855872"
+      ],
+      "front_begin": "1261007895663739/1080863910568919",
+      "front_peak": "20176126330619823/11529215046068470",
+      "old_width": "1",
+      "mode": "ENTIRELY_OLD_CONTINUOUS_BIRTH0",
+      "full_contact_fraction": null,
+      "birth_interval_exact": null,
+      "closed_root_squared_interval": null
+    },
+    {
+      "domain": 2,
+      "affine_front_coefficients": [
+        "1080863910568919/36028797018963968",
+        "0",
+        "1080863910568919/18014398509481984",
+        "-11529215046068469/288230376151711744"
+      ],
+      "front_begin": "1/2",
+      "front_peak": "8646911284551352/5764607523034235",
+      "old_width": "1/2",
+      "mode": "OLD_PLUS_CLIPPED_CLOSED_NEWBORN",
+      "full_contact_fraction": "8646911284551352/11529215046068469",
+      "birth_interval_exact": [
+        "1",
+        "20176126330619821/11529215046068469"
+      ],
+      "closed_root_squared_interval": [
+        "2882303761517117/11529215046068469",
+        "1"
+      ]
+    }
+  ],
+  "gamma_at_peak_exact": "270936553582609039/288230376151711744",
+  "beta_exact": "17293822569102703/288230376151711744",
+  "maximum_real_kernel_ratio_exact": "17293822569102703/270936553582609039",
+  "maximum_real_kernel_ratio": "0.0638297872340425472232238943305867202134933879898248443073460290157766545242",
+  "degree12_normalized_kernel_tail_bound_at_R1": "0.000000000000000427590713231474056917818807257088865210634026350599707273343189219401103902",
+  "work": 49,
+  "seconds": 0.006221499759703875,
+  "native_obstacle": "Existing factory explicitly limits node1, the prefix assumes an unclipped peak, and the arithmetic kernel has selected-family z<.04 guard. Original node2 needs a clipped material chart and has z about.06383; this is not evidence of a physical discontinuity.",
+  "minimal_contract": "Keep the one arithmetic kernel and original exact-word reversal/birth semantics. Admit original node2 only after bounding its selected higher real z with unchanged analytic tail and reference gate. Domain1 contributes only old uniform birth0. Domain2 old width1/2 plus closed newborn R from sqrt(1-full_fraction) to1. Prove clipped inverse-front chart, price every endpoint/parameter/panel/kernel and retain support-boundary uncertainty. Split only if its complex capacity/constitutive guard requires it. No scalar theta/clock reset or imported free prefix.",
+  "qualification_open": [
+    "native node2 prefix O0/O2",
+    "independent actual original node2 history oracle",
+    "native source/word invariance and genuine refusal/retry",
+    "all-node current-reference publication under its full budget"
+  ],
+  "native_node2_prefix_implemented": false,
+  "native_reference_published": false,
+  "production_changed": false,
+  "original_periods_launched": 0,
+  "full_macro_goal_achieved": false
+}
