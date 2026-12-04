@@ -80,7 +80,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Map evolving original meteorological/crop/transpiration and normal drainage owner inputs before historical day/period route.",
+  "next_action": "Implement bounded immutable SWRAIN3 input mapping against source-only original oracle, then compose original static crop/ET/Rutter/Boesten/normal drainage; see ANDELST_FORCING_NEXT.md.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",

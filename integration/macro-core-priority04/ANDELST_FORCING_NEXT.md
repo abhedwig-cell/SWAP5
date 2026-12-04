@@ -1,0 +1,52 @@
+# Original application forcing integration
+
+Status: source reconciliation and next implementation selection; no period PASS.
+
+The original input is a static crop application (CROPTYPE1), not WOFOST:
+wintcer1 from1998-01-01 to1998-08-20 and wintcer2 from1999-01-01 to1999-04-26.
+Reuse the current fixed-phenology and table interfaces. Do not pull a complete
+WOFOST runtime into the standard macro core to execute this application.
+
+Actual original switches: SWETR1 (provided reference ET), SWRAIN3 (detailed rain),
+SWINTER3 (Rutter), SWREDU2 (Boesten, COFREDBO.79), SWDRA1. The source-backed
+first root context is Feddes drought1,30rooted cells, no oxygen, compensation,
+salinity or frost. The original source re-evaluates root uptake and bottom before
+the soil-water trial and ordinary drainage inside the retry loop (swap.f90,
+original selected lines400-424). Neither root nor ordinary drainage can be held
+at their initial values for a historical period.
+
+Relevant existing owners:
+
+- `mod_swap_daily_weather_file_adapter`: exact source bytes and daily ET/weather;
+  explicitly a uniform daily rain profile, not a SWRAIN3 implementation.
+- `mod_reference_et_demand_process`, `mod_crop_fixed_phenology` and crop-table
+  interfaces: existing atmospheric demand and prescribed crop development.
+- `mod_fmr_root_uptake_process_binding`: initial vector mapped bit exactly;
+  existing substep owner now qualified with the plain standard macro column.
+- Existing Rutter, Boesten and `mod_fmr_drainage_response_binding` owners:
+  prepare their actual original inputs and compare initial rates before a day run.
+- Standard native file codec: currently qualifies only its explicit standard
+  owned stores. Extra canopy/evaporation/crop state requires an explicit typed
+  continuation extension; never omit those stores or coerce a compound owner
+  into the current base-only envelope.
+
+The first input gap to implement is detailed rain. Original MOD_meteo.f90
+LoadRainData lines1096-1122 associates each positive/zero Amount with the interval
+ending at that record's date+Time. For an interior record its rate is
+`Amount*.1/(current_time-previous_time)` (mm to cm). A first record exactly at
+the simulation start is skipped; closure is an explicit zero-rate record at
+`tend+2`. This is not an instantaneous pulse or a day-average rate. Read and
+preserve the actual source record chronology, including cross-midnight intervals.
+
+Before a historical hydraulic route, qualify a bounded immutable detailed-rain
+input adapter against an IO-only original initialization oracle: event endpoints,
+rates and selected dry/rain/cross-midnight integrals in O0/O2. No model period is
+needed for that input comparison. Then wire actual daily crop/ET and canopy/
+Boesten/drainage through the current FMR ownership boundaries in one coherent
+composition batch, retaining all standard mass, full/half, rollback and restart
+guards. Do not switch on a heat process merely to satisfy an old composition
+guard. Requalify changed shared-water interfaces, not every unrelated module.
+
+All readiness/admission/historical-equivalence flags remain false. The original
+day65 success and day66 discontinuity evidence remain separate historical
+stressors and have not been relabelled as a new FMR trajectory.
