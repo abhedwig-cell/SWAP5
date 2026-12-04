@@ -40,3 +40,10 @@ Qualification selection, before execution:
 
 Reuse existing calendar-reader code as an unchanged dependency. Do not select or
 modify hydraulic, canopy, root or drainage laws in this input-only qualification.
+
+The first O0 comparison had exact endpoints but failed exact rates: native real
+reading differs from TTUTIL's decimal-place accumulation by about one ulp for
+values such as0.301. Retain the failed comparison. Reproduce the bounded RDDECD
+place-value accumulation from TTUTIL.ZIP rdlex.for for these input numbers;
+this is an input-compatibility rule, not a change to the rainfall equation.
+Validate lexical form and the original exponent limit99 before arithmetic.

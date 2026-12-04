@@ -11,6 +11,17 @@ program detailed_rain_case
   integer(int64)::count
   logical::ok
   call get_command_argument(1,mode);call get_command_argument(2,first);call get_command_argument(3,second)
+  if(trim(mode)=='first-after'.or.trim(mode)=='interior-start')then
+    call read_swap_detailed_rain_files([first],35795d0,35797d0,series,status)
+    call require(status==SWAP_RAIN_FILE_OK,'valid source start fixture')
+    call series%segment(35795d0,35796d0,until,rate,status)
+    expected=.2d0
+    if(trim(mode)=='interior-start')expected=.4d0
+    call require(status==SWAP_RAIN_FILE_OK.and.until==35795.5d0.and.rate==expected,'first effective interval follows source rule')
+    call series%integral(35795d0,35795.5d0,amount,status)
+    call require(status==SWAP_RAIN_FILE_OK.and.amount==.5d0*expected,'first effective amount preserved')
+    print *,'DETAILED_RAIN_START_RULE_PASS';stop
+  endif
   if(trim(mode)=='invalid')then
     call read_swap_detailed_rain_files([first],35795d0,35797d0,series,status)
     call require(status/=SWAP_RAIN_FILE_OK.and..not.series%ready(),'invalid source refused without owner')

@@ -35,10 +35,12 @@ contains
     integer,intent(out)::status
     type(swap_detailed_rain_series_t)::candidate
     real(real64),allocatable::ends(:),rates(:)
-    real(real64)::fraction,amount,extra,clock,previous,rate,closure
+    real(real64)::fraction,amount,clock,previous,rate,closure
     character(4096)::line
-    character(64)::station,first_station
-    integer::nf,j,u,ios,close_status,nbytes,first,last,newline,d,m,y,ordinal,extra_status,nrecords,n
+    character(4096)::station,fraction_word,amount_word,extra_word
+    character(64)::first_station
+    logical::decoded
+    integer::nf,j,u,ios,close_status,nbytes,first,last,newline,d,m,y,ordinal,extra_status,nrecords,n,station_end
     series=swap_detailed_rain_series_t();status=SWAP_RAIN_FILE_INVALID
     if(.not.all(ieee_is_finite([start_t1900,end_t1900])))return
     if(start_t1900>end_t1900.or.abs(start_t1900)>4000000d0.or.abs(end_t1900)>4000000d0)return
@@ -73,12 +75,26 @@ contains
         if(len_trim(line)==0)cycle
         if(line(1:1)=='*'.or.index(line,'Station')==1)cycle
         if(index(line,'/')/=0.or.index(line,',')/=0.or.index(line,'*')/=0.or.index(line,achar(0))/=0)return
-        read(line,*,iostat=ios)station,d,m,y,fraction,amount
+        ! Only the station may be quoted; do not silently coerce numeric text
+        ! strings into the original TTUTIL real input type.
+        if(line(1:1)==achar(39).or.line(1:1)=='"')then
+          station_end=index(line(2:),line(1:1))+1
+          if(station_end<=1)return
+        else
+          station_end=scan(trim(line),' '//achar(9))
+          if(station_end==0)return
+        endif
+        if(index(line(station_end+1:),achar(39))/=0.or.index(line(station_end+1:),'"')/=0)return
+        read(line,*,iostat=ios)station,d,m,y,fraction_word,amount_word
         if(ios/=0)return
-        read(line,*,iostat=extra_status)station,d,m,y,fraction,amount,extra
+        read(line,*,iostat=extra_status)station,d,m,y,fraction_word,amount_word,extra_word
         if(extra_status/=iostat_end)return
+        call original_decimal_word(trim(fraction_word),fraction,decoded)
+        if(.not.decoded)return
+        call original_decimal_word(trim(amount_word),amount,decoded)
+        if(.not.decoded)return
         ordinal=swap_weather_calendar_day(y,m,d)
-        if(ordinal==0.or.y>3000.or.len_trim(station)==0)return
+        if(ordinal==0.or.y>3000.or.len_trim(station)==0.or.len_trim(station)>64)return
         if(.not.all(ieee_is_finite([fraction,amount])))return
         if(fraction<0d0.or.fraction>1d0.or.amount<0d0.or.amount>10000d0)return
         clock=real(ordinal-swap_weather_calendar_day(1899,12,31),real64)+fraction
@@ -112,6 +128,85 @@ contains
     candidate%endpoints=ends(:n);candidate%rates=rates(:n)
     candidate%valid=.true.
     series=candidate;status=SWAP_RAIN_FILE_OK
+  end subroutine
+
+  ! TTUTIL.ZIP rdlex.for RDDECD accumulates decimal place values from left to
+  ! right. Native list-directed real parsing rounds differently for e.g. .301.
+  ! Preserve that original input interpretation without linking TTUTIL globals.
+  ! Bounded lexical validation precedes arithmetic, including exponent limits.
+  subroutine original_decimal_word(word,value,ok)
+    character(*),intent(in)::word
+    real(real64),intent(out)::value
+    logical,intent(out)::ok
+    real(real64),parameter::place(-15:15)=[1d-15,1d-14,1d-13,1d-12,1d-11,1d-10,1d-9,1d-8, &
+      1d-7,1d-6,1d-5,1d-4,1d-3,1d-2,1d-1,0d0,1d0,1d1,1d2,1d3,1d4,1d5,1d6,1d7,1d8,1d9, &
+      1d10,1d11,1d12,1d13,1d14]
+    integer::n,i,start,dot,exp_at,dist,digit,sign,expo,expo_sign,digits,exp_start
+    real(real64)::multiplier
+    value=0d0;ok=.false.;n=len_trim(word)
+    if(n<1.or.n>128)return
+    start=1;sign=1
+    if(word(1:1)=='-')then
+      sign=-1;start=2
+    else if(word(1:1)=='+')then
+      start=2
+    endif
+    if(start>n)return
+    dot=0;exp_at=0;digits=0
+    do i=start,n
+      if(index('EeDd',word(i:i))>0)then
+        exp_at=i;exit
+      endif
+      if(word(i:i)=='.')then
+        if(dot/=0)return
+        dot=i
+      else
+        digit=iachar(word(i:i))-iachar('0')
+        if(digit<0.or.digit>9)return
+        digits=digits+1
+      endif
+    enddo
+    if(digits==0)return
+    expo=0;expo_sign=1
+    if(exp_at>0)then
+      exp_start=exp_at+1
+      if(exp_start>n)return
+      if(word(exp_start:exp_start)=='-')then
+        expo_sign=-1;exp_start=exp_start+1
+      else if(word(exp_start:exp_start)=='+')then
+        exp_start=exp_start+1
+      endif
+      if(exp_start>n)return
+      do i=exp_start,n
+        digit=iachar(word(i:i))-iachar('0')
+        if(digit<0.or.digit>9)return
+        expo=expo*10+digit
+        if(expo>99)return
+      enddo
+    endif
+    if(dot==0)then
+      if(exp_at>0)then
+        dot=exp_at
+      else
+        dot=n+1
+      endif
+    endif
+    do i=start,merge(exp_at-1,n,exp_at>0)
+      if(word(i:i)=='.')cycle
+      digit=iachar(word(i:i))-iachar('0');if(digit==0)cycle
+      dist=dot-i
+      if(dist>=-15.and.dist<=15)then
+        multiplier=place(dist)
+      else if(dist>15)then
+        multiplier=10d0**(dist-1)
+      else
+        multiplier=10d0**dist
+      endif
+      value=value+multiplier*real(digit,real64)
+    enddo
+    if(sign<0)value=-value
+    if(exp_at>0)value=value*10d0**(expo_sign*expo)
+    ok=ieee_is_finite(value)
   end subroutine
 
   pure logical function rain_ready(self)result(ok)

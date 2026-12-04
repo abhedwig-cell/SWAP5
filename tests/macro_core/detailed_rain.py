@@ -41,6 +41,9 @@ def main():
       'extra-field':"'X' 1 1 1998 .5 1 99\n",
       'missing-field':"'X' 1 1 1998 .5\n",
       'nan':"'X' 1 1 1998 .5 NaN\n",
+      'excess-exponent':"'X' 1 1 1998 .5 1e9999\n",
+      'truncated-word':"'X' 1 1 1998 .5 "+('0'*129)+'garbage\n',
+      'quoted-real':"'X' 1 1 1998 .5 '1.0'\n",
       'station-change':"'X' 1 1 1998 .5 1\n'Y' 2 1 1998 .5 1\n",
       'beyond-closure':"'X' 10 1 1998 .5 1\n",
       'empty':'',
@@ -49,6 +52,10 @@ def main():
     for label,body in bad.items():
         path=out/(label+'.rain');path.write_text(body);run(label,'invalid',path)
     run('replacement','replace',valid,out/'negative.rain')
+    path=out/'first-after.rain';path.write_text("'X' 1 1 1998 .5E0 1D0\n")
+    run('first-after','first-after',path)
+    path=out/'interior-start.rain';path.write_text("'X' 31 12 1997 .5 0\n'X' 1 1 1998 0 1\n'X' 1 1 1998 .5 2\n")
+    run('interior-start','interior-start',path)
     run('missing-file','invalid',out/'missing.rain')
     assert not (out/'must-not-exist.bin').exists()
     result.update(complete=True,files={x.name:dict(bytes=x.stat().st_size,sha256=sha(x)) for x in out.iterdir() if x.is_file() and x.name!='result.json'},maximum_native_seconds=max(c['seconds'] for c in result['runs'].values()));persist()
