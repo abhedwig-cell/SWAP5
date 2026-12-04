@@ -1,0 +1,16 @@
+{
+  "workstream": "F-MACRO / SCIENCE03",
+  "source_base": "d917c9f9e2fde96f262e7da703d48429965839df",
+  "selected": "Complete independent factored beta(4,4) enclosure at same original calibrated endpoint and one actual material birth; one work-cap and one panel-cap refusal control",
+  "reason": "Exact endpoint factor controls now support the analytic continuation that the coordinate-only proof lost; test the complete integral before any native implementation",
+  "invariants": "Unchanged physical history and equations, exact input identity, unchanged error/work/time/panel/depth gates, no partial result on refusal",
+  "per_route_work_limit": 20000,
+  "per_route_seconds_limit": 20,
+  "panel_limit": 256,
+  "depth_limit": 64,
+  "reference_gate": 2e-15,
+  "native_invocations": 0,
+  "field_periods": 0,
+  "not_selected": "No solver campaign, native O0/O2 or original period; no production implementation changed",
+  "full_macro_goal_achieved": false
+}
