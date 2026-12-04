@@ -159,20 +159,20 @@ def main():
         if a.diagnose_temporal and label=='src/runtime/mod_fmr_serialized_reference_backend.f90':
             begin=body.index('  real(real64) function fmr_macropore_physical_temporal_error(');end=body.index('  end function fmr_macropore_physical_temporal_error',begin)
             part=body[begin:end]
-            old='        if (any(full%macropore%icp_bottom_domain /= half%macropore%icp_bottom_domain)) return';assert part.count(old)==1
-            part=part.replace(old,"        if (any(full%macropore%icp_bottom_domain /= half%macropore%icp_bottom_domain))then\n          write(*,*)'ANDELST_TEMPORAL_TOPOLOGY ',full%macropore%icp_bottom_domain,half%macropore%icp_bottom_domain\n          return\n        endif")
-            old='            value=huge(0d0);return';target='          if(full%rutter%accepted_until()/=half%rutter%accepted_until())then\n'+old
+            diagnostic_marker='        if (any(full%macropore%icp_bottom_domain /= half%macropore%icp_bottom_domain)) return';assert part.count(diagnostic_marker)==1
+            part=part.replace(diagnostic_marker,"        if (any(full%macropore%icp_bottom_domain /= half%macropore%icp_bottom_domain))then\n          write(*,*)'ANDELST_TEMPORAL_TOPOLOGY ',full%macropore%icp_bottom_domain,half%macropore%icp_bottom_domain\n          return\n        endif")
+            diagnostic_marker='            value=huge(0d0);return';target='          if(full%rutter%accepted_until()/=half%rutter%accepted_until())then\n'+diagnostic_marker
             assert part.count(target)==1
-            part=part.replace(target,"          if(full%rutter%accepted_until()/=half%rutter%accepted_until())then\n            write(*,*)'ANDELST_TEMPORAL_SOURCE ',full%rutter%accepted_until(),half%rutter%accepted_until()\n"+old)
-            old='        if (self%solute_state_layout_id == FMR_SOLUTE_STATE_LAYOUT_MOBILE_DISSOLVED_MACROPORE) then';assert part.count(old)==1
-            part=part.replace(old,"""        block
+            part=part.replace(target,"          if(full%rutter%accepted_until()/=half%rutter%accepted_until())then\n            write(*,*)'ANDELST_TEMPORAL_SOURCE ',full%rutter%accepted_until(),half%rutter%accepted_until()\n"+diagnostic_marker)
+            diagnostic_marker='        if (self%solute_state_layout_id == FMR_SOLUTE_STATE_LAYOUT_MOBILE_DISSOLVED_MACROPORE) then';assert part.count(diagnostic_marker)==1
+            part=part.replace(diagnostic_marker,"""        block
           integer::node
           node=maxloc(abs(full%pressure_head-half%pressure_head),dim=1)
           write(*,*)'ANDELST_TEMPORAL_COMPONENT ',value,node,full%pressure_head(node),half%pressure_head(node), &
             full%water_content(node),half%water_content(node),full%ponding_depth,half%ponding_depth, &
             full%groundwater_level,half%groundwater_level,maxval(abs(full%macropore%water_domain_cp-half%macropore%water_domain_cp))
         end block
-"""+old)
+"""+diagnostic_marker)
             body=body[:begin]+part+body[end:]
             result['temporal_diagnostic']='IO-only existing actual full/half macro temporal metric, no extra physical evaluation or option change.'
         if a.diagnose_perched_fd and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':

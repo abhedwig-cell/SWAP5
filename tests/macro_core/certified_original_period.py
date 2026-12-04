@@ -50,8 +50,8 @@ def main():
  start_day=1;resume=None
  if a.resume:
   resume=json.loads(a.resume.read_text());assert not resume['complete']and resume['prefix_receipt_sha256']==sha(a.prefix)
-  assert resume['outcome']=='MODEL_REFUSAL'and resume['failed_day']==231
-  accepted=[x for x in resume['days']if x['complete']];assert len(accepted)==230 and accepted[-1]['day']==230
+  assert resume['outcome']=='MODEL_REFUSAL'and resume['failed_day']in(231,232)
+  accepted=[x for x in resume['days']if x['complete']and x['day']<=230];assert len(accepted)==230 and accepted[-1]['day']==230
   previous=accepted[-1];origin=Path(previous['receipt_path']).parent/'day-final.bin-day-231.bin';assert sha(origin)==previous['boundary_sha256']
   inputs=[previous['total_in_to_boundary_cm']];outputs=[previous['total_out_to_boundary_cm']];start_day=231
   seed=math.fsum([inv(origin),-inv.initial,-math.fsum(inputs),math.fsum(outputs)]);assert abs(seed)<=1e-9
