@@ -23,6 +23,8 @@ def run(opt):
         'src/process/macropore/mod_macropore_pooled_reference_birth_window.f90',
         'src/process/macropore/mod_macropore_pooled_reference_time.f90','src/process/macropore/mod_macropore_material_exchange.f90','src/process/macropore/mod_macropore_material_point_bounds.f90',
         'src/process/macropore/mod_macropore_root_age_density.f90',
+        'src/process/macropore/mod_macropore_reversal_kernel.f90','src/process/macropore/mod_macropore_reversal_history.f90',
+        'src/process/macropore/mod_macropore_reversal_prefix.f90','src/process/macropore/mod_macropore_current_reference_curve.f90',
         'src/process/macropore/mod_macropore_pooled_point_source.f90','tests/macro_complete01/science03_reference_cache_probe.f90'):
         p=REPO/label;s=worker/p.name;s.write_bytes(p.read_bytes());obj=worker/(p.stem+'.o');cr=command([COMPILER,*flags,'-c',s,'-o',obj],worker)
         row=dict(source=str(s),source_sha256=sha(s),original_source=label,compile=cr);r['fresh_objects'].append(row);persist();assert cr['returncode']==0,cr
