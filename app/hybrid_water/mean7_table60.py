@@ -155,7 +155,7 @@ def describe(directory, selectors=None, original_output=True):
                   SWSOLU={0}, SWHYST={0}, SWSNOW={0}, SWFROST={0},
                   SWHEA={0}, SWCALT={1, 2}, SWCROP={0}, SWDRA={1},
                   SWBBCFILE={0}, SWBOTB={6}, SWMETDETAIL={0},
-                  SWDISCRVERT={0}, SWBR={0})
+                  SWDISCRVERT={0}, SWBR={0}, SWIRFIX={0})
     for key, values in domain.items():
         default = 0 if key in ('SWTILL', 'SWBR') else None
         if selected.get(key, default) not in values:

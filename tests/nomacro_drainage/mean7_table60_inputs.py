@@ -19,7 +19,7 @@ def control(text,key,value):
 def make(output):
  assert output.is_dir() and not list(output.iterdir())
  source=R/'reference/swap-4.3.1/projects/1.hupselbrook';original={p.relative_to(source).as_posix():p.read_bytes() for p in source.rglob('*') if p.is_file()}
- changes=dict(SWMACRO='0',SWSOLU='0',SWSOPHY='0',SWKIMPL='0',SWCROP='0',SWHEA='0',SWBR='0',SWTILL='0',SWHYST='0',SWSNOW='0',SWFROST='0',SWDRA='1',SWBBCFILE='0',SWBOTB='6',SWDISCRVERT='0',SWMETDETAIL='0',SWRAIN='0',SWETR='0',SWCSV='1',NUM_DECIMALS='12',SWMONTH='0',SWODAT='0',SWRES='0',PERIOD='1',NPRINTDAY='1',TSTART='1980-03-29',TEND='1980-04-04')
+ changes=dict(SWMACRO='0',SWSOLU='0',SWSOPHY='0',SWKIMPL='0',SWCROP='0',SWHEA='0',SWBR='0',SWTILL='0',SWHYST='0',SWSNOW='0',SWFROST='0',SWDRA='1',SWBBCFILE='0',SWBOTB='6',SWDISCRVERT='0',SWMETDETAIL='0',SWRAIN='0',SWETR='0',SWIRFIX='0',SWCSV='1',NUM_DECIMALS='12',SWMONTH='0',SWODAT='0',SWRES='0',PERIOD='1',NPRINTDAY='1',TSTART='1980-03-29',TEND='1980-04-04')
  text=original['swap.swp'].decode('cp1252')
  for key,value in changes.items():text=control(text,key,value)
  text=control(text,'FLPRINTDT','.FALSE.')
