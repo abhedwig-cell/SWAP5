@@ -816,7 +816,14 @@ contains
     call require(demand_diagnostics%result_produced,'original daily wet ET owner')
     f%substep_root%request%potential_transpiration=dry_demand%potential_transpiration_cm_per_day
     f%substep_root%request%rooted_nodes=daily_view%rooted_nodes
-    f%substep_root%request%cumulative_root_fraction=daily_view%cumulative_root_fraction
+    if(allocated(daily_view%cumulative_root_fraction))then
+      f%substep_root%request%cumulative_root_fraction=daily_view%cumulative_root_fraction
+    else
+      call require(daily_view%rooted_nodes==0.and.dry_demand%potential_transpiration_cm_per_day==0d0, &
+        'bare original calendar has no roots or transpiration')
+      if(allocated(f%substep_root%request%cumulative_root_fraction)) &
+        deallocate(f%substep_root%request%cumulative_root_fraction)
+    endif
     f%rutter%process%vegetation_cover_fraction=canopy%vegetation_cover_fraction
     f%rutter%process%canopy_storage_capacity_cm=daily_view%canopy_capacity_cm
     f%rutter%process%interception_evaporation_capacity_cm_per_day=wet_demand%interception_evaporation_capacity_cm_per_day
