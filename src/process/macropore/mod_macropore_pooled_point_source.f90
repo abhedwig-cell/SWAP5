@@ -6,6 +6,7 @@ module mod_macropore_pooled_point_source
   use mod_macropore_pooled_reference
   use mod_macropore_material_exchange
   use mod_macropore_material_point_bounds
+  use mod_macropore_root_age_density
   use mod_macropore_reference_disc
   implicit none
   private
@@ -18,6 +19,8 @@ module mod_macropore_pooled_point_source
     type(macropore_material_exchange_request_t)::physical
     type(pooled_reference_context_t),allocatable::contexts(:)
     type(pooled_reference_enclosure_report_t),allocatable::current(:)
+    type(pooled_birth_chart_t),allocatable::birth_charts(:,:)
+    logical,allocatable::birth_chart_ready(:,:)
   contains
     procedure::ready=>owner_ready
     procedure::work_used=>owner_work
@@ -36,6 +39,18 @@ module mod_macropore_pooled_point_source
     real(real128)::increment_error=0
     integer::birth_chart_work=0,generic_window_work=0
   end type
+  type,public::pooled_root_source_report_t
+    logical::available=.false.
+    integer::status=0,work_used=0,birth_chart_work=0,generic_window_work=0
+    character(32)::stage='input-contract'
+    type(pooled_birth_coordinate_t)::coordinate
+    real(real64)::reference_increment=0,coordinate_phi=0,coordinate_darcy=0,coordinate_rate=0
+    real(real128)::increment_error=0,phi_error=0,darcy_error=0,rate_error=0
+    type(root_age_density_input_t)::law
+    type(root_age_density_error_t)::law_errors
+    type(root_age_density_result_t)::weighted_point
+  end type
+  public::evaluate_owned_pooled_root
   public::prepare_pooled_point_source_owner,prepare_pooled_window_point_source_owner,evaluate_owned_pooled_point
   public::prepare_pooled_birth_point_source_owner
 contains
@@ -291,6 +306,149 @@ contains
     local%reference_now=owner%current(node)%reference;local%reference_birth=birth%reference
     local%now_error=real(owner%current(node)%error_allowance,real128);local%birth_error=sigma
     local%activation_day=clock%birth_day;local%activation_error=clock%birth_error
+    local%available=.true.;local%status=1;local%stage='complete';result=local
+900 continue
+    result%work_used=owner%used-before
+  end subroutine
+  subroutine evaluate_owned_pooled_root(owner,candidate,config,physical,node,domain,coordinate,coordinate_error,result)
+    type(pooled_point_source_owner_t),intent(inout)::owner
+    type(macropore_continuation_state_t),intent(in)::candidate
+    type(macropore_history_reference_config_t),intent(in)::config
+    type(macropore_material_exchange_request_t),intent(in)::physical
+    integer,intent(in)::node,domain
+    real(real128),intent(in)::coordinate,coordinate_error
+    type(pooled_root_source_report_t),intent(out)::result
+    type(pooled_root_source_report_t)::local
+    type(pooled_reference_report_t)::prepared
+    type(pooled_birth_coordinate_t)::mapped
+    type(pooled_reference_time_bound_t)::time_bound
+    type(pooled_reference_enclosure_report_t)::increment
+    type(reference_disc_t)::theta,range,gap,wall,head,Csum
+    real(real128)::sigma,qday,pv,dv,scale,error
+    real(real64)::ts64,tr64,theta64,total,h64
+    integer::before,fee,d
+    result=pooled_root_source_report_t();local=pooled_root_source_report_t();before=owner%used
+    if(.not.owner%valid)return
+    associate(h=>owner%candidate%material_history)
+      fee=3+h%num_nodes+size(h%frames)+size(h%patches)+size(h%closed_epochs)+h%num_nodes*h%num_domains
+    end associate
+    if(.not.charge(owner,fee))then
+      result%status=2;result%stage='owner-check-budget';goto 900
+    endif
+    if(.not.owner%candidate%same_values(candidate))then
+      result%stage='candidate-owner';goto 900
+    endif
+    if(.not.same_config(owner%config,config).or..not.same_physical(owner%physical,physical))then
+      result%stage='physical-owner';goto 900
+    endif
+    if(.not.owner%birth_window_enabled)then
+      result%status=3;result%stage='root-policy';goto 900
+    endif
+    if(node<1.or.node>candidate%num_nodes.or.domain<1.or.domain>candidate%num_domains)goto 900
+    if(.not.allocated(owner%birth_charts))then
+      allocate(owner%birth_charts(candidate%num_domains,candidate%num_nodes), &
+        owner%birth_chart_ready(candidate%num_domains,candidate%num_nodes));owner%birth_chart_ready=.false.
+    endif
+    if(.not.owner%birth_chart_ready(domain,node))then
+      if(.not.room(owner))then
+        result%status=2;result%stage='root-chart-prepare';goto 900
+      endif
+      call prepare_pooled_birth_chart(owner%contexts(node),domain,owner%birth_charts(domain,node),prepared,owner%limit-owner%used)
+      owner%used=owner%used+prepared%work_used
+      if(.not.prepared%available)then
+        result%status=prepared%status;result%stage='root-chart-prepare';goto 900
+      endif
+      owner%birth_chart_ready(domain,node)=.true.
+    endif
+    call map_pooled_birth_chart(owner%birth_charts(domain,node),coordinate,coordinate_error,mapped,max(0,owner%limit-owner%used))
+    owner%used=owner%used+mapped%work_used
+    if(.not.mapped%available)then
+      result%status=mapped%status;result%stage='root-coordinate';goto 900
+    endif
+    qday=real(candidate%material_history%accepted_day,real128)
+    if(coordinate==0.and.coordinate_error==0)then
+      ! Exact certified endpoint; no rounded absolute-time subtraction and no
+      ! source call at an artificial positive age.
+      increment=pooled_reference_enclosure_report_t();increment%available=.true.;increment%status=1;sigma=0
+    else
+      if(.not.room(owner))then
+        result%status=2;result%stage='root-time-bound';goto 900
+      endif
+      call bound_pooled_reference_query_time(owner%contexts(node),mapped%birth_day,mapped%birth_error,time_bound,owner%limit-owner%used)
+      owner%used=owner%used+time_bound%work_used
+      if(.not.time_bound%available)then
+        result%status=time_bound%status;result%stage='root-time-bound';goto 900
+      endif
+      if(.not.room(owner))then
+        result%status=2;result%stage='root-reference-window';goto 900
+      endif
+      call evaluate_pooled_reference_birth_window(owner%contexts(node),mapped%birth_day,qday,2d-15,increment,owner%limit-owner%used)
+      owner%used=owner%used+increment%work_used;local%birth_chart_work=increment%work_used
+      if(.not.increment%available.and.increment%status==POOLED_REFERENCE_UNSUPPORTED)then
+        if(.not.room(owner))then
+          result%status=2;result%stage='root-reference-window';goto 900
+        endif
+        call evaluate_pooled_reference_window(owner%contexts(node),mapped%birth_day,qday,2d-15,increment,owner%limit-owner%used)
+        owner%used=owner%used+increment%work_used;local%generic_window_work=increment%work_used
+      endif
+      if(.not.increment%available)then
+        result%status=increment%status;result%stage='root-reference-window';goto 900
+      endif
+      sigma=real(increment%error_allowance,real128)+time_bound%error_allowance
+      if(increment%reference<0)then
+        sigma=sigma+abs(real(increment%reference,real128));increment%reference=0
+      endif
+      if(sigma>real(2d-15,real128))then
+        result%status=4;result%stage='root-reference-error';goto 900
+      endif
+    endif
+    if(.not.charge(owner,candidate%num_domains))then
+      result%status=2;result%stage='root-geometry-budget';goto 900
+    endif
+    theta64=physical%theta(node);ts64=physical%theta_s(node);tr64=physical%theta_r(node)
+    theta=reference_disc(real(ts64,real128))-real(theta64,real128)
+    range=reference_disc(real(ts64,real128))-real(tr64,real128)
+    gap=theta+reference_disc(real(increment%reference,real128),sigma)
+    Csum=reference_disc(0._real128)
+    do d=1,candidate%num_domains
+      Csum=Csum+real(candidate%volume_domain_cp(d,node),real128)
+    enddo
+    wall=reference_disc(4._real128)*real(physical%nominal_wall_fraction(domain,node),real128)/ &
+      real(physical%diameter_cm(node),real128)*reference_disc_power(1._real128-Csum/real(physical%height_cm(node),real128),.5_real128)
+    head=reference_disc(real(physical%macro_head_bottom_cm(domain,node),real128))- &
+      reference_disc(mapped%height,mapped%height_error)-real(physical%matrix_head_cm(node),real128)
+    total=sum(candidate%volume_domain_cp(:,node));h64=real(mapped%height,real64)
+    local%law%wall=4*physical%nominal_wall_fraction(domain,node)/physical%diameter_cm(node)*sqrt(1-total/physical%height_cm(node))
+    local%law%smax=physical%sorptivity_max(node);local%law%alpha=physical%sorptivity_alpha(node)
+    local%law%theta_deficit=ts64-theta64;local%law%moisture_range=ts64-tr64;local%law%gap=ts64-theta64+increment%reference
+    local%law%parallel=physical%parallel_factor(node);local%law%shape=physical%shape_factor(node)
+    local%law%nominal=physical%nominal_wall_fraction(domain,node);local%law%conductivity=physical%conductivity_cm_per_day(node)
+    local%law%diameter=physical%diameter_cm(node);local%law%head_difference=physical%macro_head_bottom_cm(domain,node)-h64-physical%matrix_head_cm(node)
+    local%law%root_age=mapped%root_age;local%law%front_derivative=mapped%front_derivative
+    local%law_errors%wall=cover(local%law%wall,wall);local%law_errors%theta_deficit=cover(local%law%theta_deficit,theta)
+    local%law_errors%moisture_range=cover(local%law%moisture_range,range);local%law_errors%gap=cover(local%law%gap,gap)
+    local%law_errors%head_difference=cover(local%law%head_difference,head)
+    local%law_errors%root_age=mapped%root_error;local%law_errors%front_derivative=mapped%derivative_error
+    call evaluate_root_age_density(local%law,local%law_errors,local%weighted_point,max(0,owner%limit-owner%used))
+    owner%used=owner%used+local%weighted_point%work_used
+    if(.not.local%weighted_point%available)then
+      result%status=local%weighted_point%status;result%stage='root-point-law';goto 900
+    endif
+    scale=mapped%root_scale
+    pv=real(local%weighted_point%phi,real128)*scale;dv=real(local%weighted_point%darcy,real128)*scale
+    if(.not.all(ieee_is_finite([pv,dv])).or.max(abs(pv),abs(dv))>real(huge(1d0),real128))then
+      result%status=4;result%stage='root-coordinate-scale';goto 900
+    endif
+    local%coordinate_phi=real(pv,real64);local%coordinate_darcy=real(dv,real64)
+    local%phi_error=abs(pv-real(local%coordinate_phi,real128))+ &
+      local%weighted_point%phi_error*(abs(scale)+mapped%scale_error)+abs(real(local%weighted_point%phi,real128))*mapped%scale_error
+    local%darcy_error=abs(dv-real(local%coordinate_darcy,real128))+ &
+      local%weighted_point%darcy_error*(abs(scale)+mapped%scale_error)+abs(real(local%weighted_point%darcy,real128))*mapped%scale_error
+    error=8192*epsilon(1._real128)*max(abs(pv),abs(dv),local%phi_error,local%darcy_error)
+    local%phi_error=local%phi_error+error;local%darcy_error=local%darcy_error+error
+    local%coordinate_rate=max(local%coordinate_phi,local%coordinate_darcy)
+    local%rate_error=max(local%phi_error,local%darcy_error)*(1+4096*epsilon(1._real128))
+    local%coordinate=mapped;local%reference_increment=increment%reference;local%increment_error=sigma
     local%available=.true.;local%status=1;local%stage='complete';result=local
 900 continue
     result%work_used=owner%used-before

@@ -33,6 +33,19 @@ module mod_macropore_pooled_reference
   contains
     procedure::ready=>context_ready
   end type
+  type,public::pooled_birth_chart_t
+    private
+    logical::valid=.false.,entry_at_start=.false.,end_full=.false.,start_zero=.false.
+    real(real128)::coefficients(4)=0,coefficient_errors(4)=0
+    real(real128)::begin_day=0,end_day=0,height=0,entry_day=0,entry_error=0,root_max=0,root_error=0
+    real(real128)::end_fraction=0,end_error=0,start_fraction=0,start_error=0
+  end type
+  type,public::pooled_birth_coordinate_t
+    logical::available=.false.
+    integer::status=0,work_used=0
+    real(real128)::height=0,height_error=0,birth_day=0,birth_error=0,root_age=0,root_error=0
+    real(real128)::front_derivative=0,derivative_error=0,root_scale=0,scale_error=0
+  end type
   type,public::pooled_reference_enclosure_report_t
     logical::available=.false.,spatial_error_bound_available=.false.
     integer::status=0,work_used=0,panels=0,range_panels=0,maximum_depth=0
@@ -62,7 +75,20 @@ module mod_macropore_pooled_reference
   public::evaluate_pooled_reference_birth_window
   public::complete_pooled_reference_candidate
   public::evaluate_pooled_point_clock,bound_pooled_reference_query_time
+  public::prepare_pooled_birth_chart,map_pooled_birth_chart
   interface
+    module subroutine prepare_pooled_birth_chart(context,domain,chart,result,work_limit)
+      type(pooled_reference_context_t),intent(in)::context
+      integer,intent(in)::domain,work_limit
+      type(pooled_birth_chart_t),intent(out)::chart
+      type(pooled_reference_report_t),intent(out)::result
+    end subroutine
+    module subroutine map_pooled_birth_chart(chart,coordinate,coordinate_error,result,work_limit)
+      type(pooled_birth_chart_t),intent(in)::chart
+      real(real128),intent(in)::coordinate,coordinate_error
+      type(pooled_birth_coordinate_t),intent(out)::result
+      integer,intent(in)::work_limit
+    end subroutine
     module subroutine evaluate_pooled_reference_birth_window(context,window_begin,query_day,absolute_tolerance,result,work_limit,panel_limit)
       type(pooled_reference_context_t),intent(in)::context
       real(real128),intent(in)::window_begin,query_day
