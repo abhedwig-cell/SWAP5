@@ -2835,5 +2835,14 @@
     "whole_coupled_source_qualified": false,
     "native_implementation": false,
     "original_periods_launched": 0
+  },
+  "science03_prefix_reversal": {
+    "selection": "SCIENCE03_PREFIX_REVERSAL_SELECTION.json",
+    "canonical_recheck": "SCIENCE03_PREFIX_REVERSAL_CANONICAL_RECHECK.json",
+    "native_interface": "SCIENCE03_REVERSAL_KERNEL_INTERFACE.md",
+    "implementation_status": "PREFIX_AND_ONE_BUDGET_PREPARATION_IMPLEMENTED; NATIVE_ARITHMETIC_KERNEL_IMPLEMENTED; FINAL_PERSISTED_POSTIMAGE_CHECKS_PENDING",
+    "native_prefix_integrator_implemented": false,
+    "native_reference_published": false,
+    "full_macro_goal_achieved": false
   }
 }
