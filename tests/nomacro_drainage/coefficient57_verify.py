@@ -115,8 +115,8 @@ def science(proof,parent):
     source,path=name[len('actual-committed-methods/'):].split('/',1)
     assert source==QUALIFIED_METHOD_SOURCE and a.get(name)==git('cat-file','blob',source+':'+path)==git('cat-file','blob','HEAD:'+path),'Changed qualified57 science method: '+path
   original=reports['COEFFICIENT57_INDEPENDENT_ARCHIVE_SCIENCE_V1.json'];extended=reports['COEFFICIENT57_EXTENDED_INDEPENDENT_SCIENCE_V1.json'];age=reports['COEFFICIENT57_AGE_GROWTH_INDEPENDENT_GIT_SCIENCE_V1.json']
-  assert (original['primary_days'],original['exact_cold_windows'],len(original['contexts']))==(980,84,28)
-  assert (extended['primary_days'],extended['cold_windows'],len(extended['contexts']))==(960,24,8) and not extended['blocked_calls']
+  assert (original['primary_days'],original['exact_cold_windows'],len(original['contexts']))==(980,84,4) and sum(len(v['contexts']) for v in original['contexts'])==28
+  assert (extended['primary_days'],extended['cold_windows'],len(extended['contexts']))==(960,24,4) and sum(len(v['contexts']) for v in extended['contexts'])==8 and not extended['blocked_calls']
   assert (age['new_primary_days'],age['exact_cold_windows'],len(age['contexts']))==(170,4,2) and not age['full_Linux_AGE_growth_or_heat_energy_equivalence_claimed']
   assert len(reports['COEFFICIENT57_ACTUAL_ACTIVE_REGIMES_INDEPENDENT_V1.json']['contexts'])==8
   assert reports['COEFFICIENT57_EXTENDED_GIT_AND_COHERENT_BINDING_V1.json']['all_original_portable_files_read_back_from_Git']
