@@ -176,6 +176,8 @@ def apply_build(output, project, patched):
 
 
 def owner(project):
+    import external_coefficients55 as coefficient
+    if coefficient.enabled(project):return coefficient
     from tillage_weather_dispatch54 import owner as tillage_weather_owner
     actual_tillage_weather=tillage_weather_owner(project)
     if actual_tillage_weather is not None:return actual_tillage_weather

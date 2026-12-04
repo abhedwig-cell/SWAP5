@@ -22,6 +22,9 @@ def enabled(project):
     report=inspect(project.input_directory)
     s=report['selectors']
     if report['boundary']['SWBOTB']!=1:return False
+    if s['SWSOPHY']==-1:
+        from external_coefficients55 import enabled as coefficient_enabled
+        return coefficient_enabled(project)
     if s['SWKIMPL']==1:return True
     text=(Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252')
     active='\n'.join(line.split('!',1)[0] for line in text.splitlines() if not line.lstrip().startswith('*'))
@@ -107,7 +110,10 @@ def validate_candidate(raw,receipt,project):
         return snow_validate(raw,receipt,project,selected)
     if not enabled(project):return prior.validate_candidate(raw,receipt,project)
     n=project.nodes;header=struct.pack('<13i',*domain(project))
-    if raw[:8]!=magic(project) or raw.count(header+header)!=1:raise ValueError('Foreign implicit groundwater native domain')
+    expected_magic=magic(project)
+    from external_coefficients55 import enabled as coefficient_enabled,MAGIC as COEFFICIENT_MAGIC
+    if coefficient_enabled(project):expected_magic=COEFFICIENT_MAGIC
+    if raw[:8]!=expected_magic or raw.count(header+header)!=1:raise ValueError('Foreign implicit groundwater native domain')
     if len(raw)<36:raise ValueError('Incomplete groundwater native prefix')
     nodes,clock,step,canopy=struct.unpack_from('<i3d',raw,8)
     if (nodes!=n or not all(map(math.isfinite,(clock,step,canopy))) or not 0<step<=1 or canopy<0

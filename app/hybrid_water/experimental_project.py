@@ -80,6 +80,8 @@ def inspect(directory, *, original_output=None):
     text = (directory/'swap.swp').read_text(encoding='cp1252')
     check_paths(text, 'swap.swp')
     selected = switches(text)
+    from external_coefficients55 import selection as coefficient_selection
+    coefficient=coefficient_selection(directory,selected,original_output)
     from original_ria12 import selection as ria12_selection
     from original_ria12_boundary import selection as ria12_boundary_selection
     from original_ria12_thermal import selection as ria12_thermal_selection
@@ -110,6 +112,7 @@ def inspect(directory, *, original_output=None):
     mandatory.update(SWSOPHY={0, 1}, SWDRA={0, 1}, SWETR={0, 1},
                      SWDIVIDE={0,1}, SWRAIN={0,1,2,3}, SWCFBS={0,1}, SWREDU={0, 1, 2},
                      SWKMEAN=set(range(1,7)), SWINCO={1, 2, 3}, SWBBCFILE={0, 1})
+    if coefficient is not None:mandatory['SWSOPHY']={-1}
     from extended_drainage import describe as describe_extended_drainage
     extended=describe_extended_drainage(directory,selected,original_output)
     if extended is not None:mandatory['SWDRA']={2}
@@ -144,6 +147,7 @@ def inspect(directory, *, original_output=None):
                    SWKIMPL={0,1}, SWKMEAN=set(range(1,7)), SWREDU={0,1,2},
                    SWMETDETAIL={0,1}, SWDIVIDE={0,1}, SWRAIN={0,1,2,3}, SWCFBS={0,1}, SWVAPOR={0,1},
                    SWRUNON={0,1}, SWPONDMX={0,1}, SWIRGFIL={0,1}, SWFROST={0,1})
+    if coefficient is not None:allowed['SWSOPHY']={-1}
     from prescribed_head_flux_boundary import selection as paired_boundary_selection
     paired_boundary=paired_boundary_selection(directory,original_output)
     if paired_boundary is None:
@@ -425,15 +429,18 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
     from daily_host import ORIGINAL_SOIL_TABLE_POLICY, SOIL_TABLE_POLICIES
     soil=ORIGINAL_SOIL_TABLE_POLICY if soil_table_policy is None else soil_table_policy
     if soil not in SOIL_TABLE_POLICIES:raise ValueError('Unknown original soil-table interpolation policy')
-    if soil!=ORIGINAL_SOIL_TABLE_POLICY and report['selectors']['SWSOPHY']!=1:
+    from external_coefficients55 import POLICY as COEFFICIENT_POLICY
+    if report['selectors']['SWSOPHY']==-1 and soil!=COEFFICIENT_POLICY:raise ValueError('External coefficient input requires explicit corrected coefficient policy')
+    if soil==COEFFICIENT_POLICY and report['selectors']['SWSOPHY']!=-1:raise ValueError('External coefficient policy requires SWSOPHY=-1')
+    if soil not in (ORIGINAL_SOIL_TABLE_POLICY,COEFFICIENT_POLICY) and report['selectors']['SWSOPHY']!=1:
         raise ValueError('Soil-table policy requires active SWSOPHY1')
     if chemical!=LEGACY_SOLUTE_STEP_POLICY and not report['solute']:
         raise ValueError('Chemical substep policy requires active SWSOLU1')
     if age_irrigation_source:report={**report,'age_irrigation_source_policy':'original-fixed-current-irrigation-age-days-v1'}
     if age_direct_soil_source:report={**report,'age_direct_soil_source_policy':'original-fixed-direct-soil-age-transport-then-input-v1'}
-    from daily_host import ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH
+    from daily_host import ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH
     polish = ALWAYS_WATER_POLISH if water_polish_policy is None else water_polish_policy
-    if polish not in (ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH):
+    if polish not in (ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH):
         raise ValueError('Unknown experimental water polishing policy')
     if polish == RIA12_WATER_POLISH:
         from ria12_water_polish import selection as polish_selection
@@ -462,6 +469,12 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
     require_ria_weather(project)
     from active_tillage43 import require_project as require_tillage
     require_tillage(project)
+    from external_coefficients55 import enabled as coefficient_enabled
+    coefficient_enabled(project)
+    from coefficient55_water_polish import require_project as require_coefficient_polish
+    require_coefficient_polish(project)
+    from coefficient55_affine_polish import require_project as require_coefficient_affine
+    require_coefficient_affine(project)
     return project
 
 
@@ -472,6 +485,8 @@ def validate(project):
 
 
 def auxiliary_magic(project):
+    from external_coefficients55 import enabled as coefficient_enabled,MAGIC as COEFFICIENT_MAGIC
+    if coefficient_enabled(project):return COEFFICIENT_MAGIC
     from active_tillage43 import enabled as tillage_enabled,magic_for as tillage_magic
     if tillage_enabled(project):return tillage_magic(project)
     from root_mass_reference import enabled as root_reference_enabled,MAGIC as ROOT_REFERENCE_MAGIC

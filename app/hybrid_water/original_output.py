@@ -40,6 +40,9 @@ def selection(project):
     if project.solute and (nprint!=1 or monthly or dates or requested!=1 or perstep):
         raise ValueError('Original CDE output currently requires daily interval reset cadence')
     for key,value in dict(SWSNOW=0,SWBR=0,SWHYST=0,SWFROST=0,SWDRA=1,SWMETDETAIL=0).items():
+        if key=='SWBR' and not project.solute and not project.age:
+            from external_coefficients55 import enabled as coefficient_enabled
+            if coefficient_enabled(project):continue
         if key=='SWBR' and tillage_enabled(project) and not re.search(r'(?mi)^\s*SWBR\s*=',text):continue
         if key=='SWMETDETAIL':
             from ria12_detailed_weather import enabled as detailed_weather_enabled
@@ -129,6 +132,8 @@ def age_identity(original,project):
 
 
 def magic(project):
+    from external_coefficients55 import enabled as coefficient_enabled,MAGIC as COEFFICIENT_MAGIC
+    if coefficient_enabled(project):return COEFFICIENT_MAGIC
     from implicit_ria12_state import selected as ria12_implicit_selected,native_magic as ria12_implicit_magic
     ria12_implicit=ria12_implicit_selected(project)
     if ria12_implicit is not None:return ria12_implicit_magic(ria12_implicit)
