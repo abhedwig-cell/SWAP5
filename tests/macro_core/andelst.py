@@ -13,6 +13,8 @@ def main():
     p.add_argument('--diagnose',action='store_true')
     p.add_argument('--original-criteria',action='store_true',help='Separate original input-policy comparison; strict failure remains retained')
     p.add_argument('--root-context',type=Path,help='Exact source-backed root packet; use existing committed/substep root owner')
+    p.add_argument('--surface-context',type=Path,help='Exact original demand packet; compound Rutter/Boesten/macro owner')
+    p.add_argument('--original-case',type=Path)
     a=p.parse_args();build=a.build_dir.resolve();out=a.result_dir.resolve()
     if a.diagnose:os.environ['SWAP5_DIAG_MACRO_TEMPORAL']='1'
     for x in (build,out):assert x!=ROOT and ROOT not in x.parents
@@ -45,12 +47,13 @@ def main():
     changed=set()
     rows=list(prior['objects'])
     probe='tests/macro_core/andelst_initial_case.f90';stub='tests/macro_core/science03_fmr_material_stubs.f90'
-    ordered,_=dep.strict_closure(ROOT,['src/runtime/mod_fmr_root_uptake_process_binding.f90'],[stub])
-    old_sources={x['source'] for x in rows}
-    additions=[dict(source=x.relative_to(ROOT).as_posix()) for x in ordered if x.relative_to(ROOT).as_posix() not in old_sources and x.relative_to(ROOT).as_posix()!=probe]
-    # Keep the existing verified coherent180-unit pool; insert only new process
-    # binding dependencies immediately before its caller, in module order.
-    rows=rows[:-1]+additions+rows[-1:]
+    ordered,_=dep.strict_closure(ROOT,['src/runtime/mod_fmr_root_uptake_process_binding.f90',
+        'src/adapter/mod_fmr_macropore_surface_restart_file.f90','src/adapter/mod_swap_detailed_rain_file_adapter.f90'],[stub])
+    cache={x['source'].replace('tests/macro_complete01/','tests/macro_core/'):x for x in rows[:-1]}
+    labels=[x.relative_to(ROOT).as_posix() for x in ordered]
+    # Reorder the verified pool topologically, inserting new codec/input owners
+    # before their importers. Unchanged unused objects stay explicitly verified.
+    rows=[cache.get(label,dict(source=label)) for label in labels]+[x for label,x in cache.items() if label not in labels]+rows[-1:]
     for i,old in enumerate(rows):
         label=old['source'].replace('tests/macro_complete01/','tests/macro_core/')
         if label.endswith('priority04_core_case.f90'):label='tests/macro_core/andelst_initial_case.f90'
@@ -98,9 +101,16 @@ def main():
     if a.root_context:
         assert sha(a.root_context)==request['root_context']['sha256']
         result['root_context_sha256']=sha(a.root_context)
+    if a.surface_context:
+        assert a.root_context and a.original_case
+        assert sha(a.surface_context)==request['demand_context']['sha256']
+        result['surface_context_sha256']=sha(a.surface_context)
+        result['application_input_hashes']={str(a.original_case/name):sha(a.original_case/name) for name in ('swap.swp','andelst_rain.998','andelst_rain.999')}
     for mode in modes:
         capsule=out/('split-checkpoint.bin' if 'split-' in mode else ('initial-native.bin' if mode in ('direct','cold','original-direct','original-cold') else mode+'-initial.bin'))
-        try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),capsule,*([a.root_context] if a.root_context else [])],out,20)
+        extra=[a.root_context] if a.root_context else []
+        if a.surface_context:extra+=[a.surface_context,a.original_case/'andelst_rain.998',a.original_case/'andelst_rain.999']
+        try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),capsule,*extra],out,20)
         except subprocess.TimeoutExpired as e:
             c=dict(returncode=None,censored=True,limit_seconds=20,stdout=str(e.stdout),stderr=str(e.stderr))
         result['runs'][mode]=c;persist();print(a.opt,mode,c['returncode'],c.get('stdout','')[-2200:],c.get('stderr','')[-2200:],flush=True)

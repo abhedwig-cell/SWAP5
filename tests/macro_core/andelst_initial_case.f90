@@ -7,11 +7,11 @@ program andelst_initial_case
   use mod_kernel_transactions,only:kernel_committed_state_t,kernel_checkpoint_t,kernel_result_t, &
     kernel_candidate_state_t,kernel_diagnostics_t
   use mod_fmr_runtime_core,only:fmr_logical_column_t,fmr_template_t,FMR_BACKEND_SERIALIZED_REFERENCE, &
-    FMR_OPTIONAL_STATE_LAYOUT_MACROPORE,FMR_NUMERICAL_CONTINUATION_NONE
+    FMR_OPTIONAL_STATE_LAYOUT_MACROPORE,FMR_NUMERICAL_CONTINUATION_NONE,FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BOESTEN_MACROPORE
   use mod_fmr_checkpoint_orchestrator,only:fmr_capture_checkpoint
   use mod_fmr_serialized_reference_backend,only:fmr_b110_physical_parameters_t,fmr_b110_physical_forcing_t, &
     fmr_b110_physical_state_t,fmr_serialized_reference_backend_t,fmr_new_b110_committed_state, &
-    fmr_serialized_physical_observation_t
+    fmr_serialized_physical_observation_t,fmr_new_b110_boesten_macropore_committed_state,fmr_b110_boesten_macropore_state_t
   use mod_fmr_macropore_configuration,only:initialize_fmr_macropore_standard_config
   use mod_macropore_single_column_runtime,only:macropore_runtime_policy_t
   use mod_ppa_wu05a5_multi_domain_process,only:macropore_geometry_result_t,evaluate_macropore_geometry
@@ -22,6 +22,16 @@ program andelst_initial_case
   use mod_fmr_legacy_cauchy_bottom_boundary_provider,only:FMR_CAUCHY3_OK
   use mod_fixed_flux_top_boundary_provider,only:fixed_flux_top_boundary_provider_t
   use mod_fmr_macropore_standard_restart_file
+  use mod_fmr_macropore_surface_restart_file,only:write_fmr_macropore_surface_restart,read_fmr_macropore_surface_restart
+  use mod_macropore_surface_codec,only:encode_macropore_surface_fields,MACRO_SURFACE_WORDS
+  use mod_restricted_surface_evaporation,only:boesten_evaporation_state_t
+  use mod_rutter_source_window_processor,only:initialize_rutter_canopy_state
+  use mod_interception_source_window_runtime,only:initialize_interception_window
+  use mod_swap_detailed_rain_file_adapter,only:swap_detailed_rain_series_t,read_swap_detailed_rain_files,SWAP_RAIN_FILE_OK
+  use mod_reference_et_demand_process,only:daily_atmospheric_demand_parameters_t,traditional_pm_weather_t, &
+    reference_et_demand_canopy_view_t,reference_et_demand_parameters_t,reference_et_demand_forcing_t, &
+    reference_et_demand_result_t,traditional_pm_daily_result_t,reference_et_demand_diagnostics_t, &
+    evaluate_daily_atmospheric_demand,evaluate_reference_et_rutter_demand
   use mod_fmr_root_uptake_process_binding,only:fmr_root_uptake_crop_input_t,fmr_root_uptake_binding_diagnostics_t, &
     fmr_evaluate_committed_root_uptake,FMR_ROOT_UPTAKE_BINDING_OK
   use mod_root_water_uptake_process,only:root_water_uptake_parameters_t,root_water_uptake_flux_result_t, &
@@ -55,22 +65,43 @@ program andelst_initial_case
   type(root_water_uptake_diagnostics_t)::root_diagnostics
   type(fmr_root_uptake_crop_input_t)::crop_input
   type(fmr_root_uptake_binding_diagnostics_t)::root_binding
+  type(boesten_evaporation_state_t)::boesten_pair
+  type(swap_detailed_rain_series_t)::rain
+  type(daily_atmospheric_demand_parameters_t)::demand_parameters
+  type(traditional_pm_weather_t)::weather
+  type(reference_et_demand_canopy_view_t)::canopy
+  type(reference_et_demand_parameters_t)::wet_parameters
+  type(reference_et_demand_forcing_t)::demand_forcing
+  type(reference_et_demand_result_t)::dry_demand
+  type(traditional_pm_daily_result_t)::wet_demand
+  type(reference_et_demand_diagnostics_t)::demand_diagnostics
   class(transaction_state_t),allocatable::snapshot
   class(transaction_state_t),allocatable::stage_snapshot
+  class(transaction_state_t),allocatable::rejected_origin
   real(real64)::theta(n),k(n),cap(n),dk(n),smax(n),alpha(n),parallel(n),dt,mr,wr,h,e,md,wd,elapsed,tstart
   real(real64),allocatable::dynamic(:),subsidence(:)
   integer(int64)::request_header(8)
   integer(int64)::root_header(12)
   real(real64)::root_scalars(12)
+  integer(int64)::demand_header(8)
+  real(real64)::demand_values(21),rain_until,gross_rain
   real(real64),allocatable::root_fraction(:)
   real(real64)::r(18),root(n),drain(1,n),ssdi(n),source(n),sink(n),original_f(n)
   integer::u,i,l,status,stage,stage_count
-  logical::ok,available,did_commit,root_feedback
-  character(1024)::packet,request_path,output,capsule,root_packet
+  logical::ok,available,did_commit,root_feedback,compound
+  character(1024)::packet,request_path,output,capsule,root_packet,demand_packet,rain_first,rain_second
   character(32)::mode
   call get_command_argument(1,packet);call get_command_argument(2,request_path)
   call get_command_argument(3,mode);call get_command_argument(4,output);call get_command_argument(5,capsule)
   call get_command_argument(6,root_packet);root_feedback=len_trim(root_packet)>0
+  call get_command_argument(7,demand_packet);compound=len_trim(demand_packet)>0
+  if(compound)then
+    call require(root_feedback,'compound source requires actual root owner')
+    call get_command_argument(8,rain_first);call get_command_argument(9,rain_second)
+    open(newunit=u,file=trim(demand_packet),access='stream',form='unformatted',status='old',action='read')
+    read(u)demand_header,demand_values;close(u)
+    call require(all(demand_header==[0_int64,1_int64,0_int64,1_int64,1_int64,1_int64,3_int64,2_int64]),'original surface process selection')
+  endif
   open(newunit=u,file=trim(packet),access='stream',form='unformatted',status='old',action='read')
   include 'original_packet_reads.inc'
   close(u)
@@ -86,6 +117,14 @@ program andelst_initial_case
   p%z=o_z;p%dz=o_dz;p%node_distance=o_distance(:n);p%cofgen=o_coefficients(:24,:)
   p%bottom_mode=3;p%swkimpl=0;p%swkmean=1;p%swsophy=0
   p%root_extraction_active=.true.;p%macropore_active=.true.
+  if(compound)then
+    p%boesten_evaporation_active=.true.;allocate(p%boesten_evaporation)
+    p%boesten_evaporation%cofred=demand_values(18)
+    boesten_pair%spev=demand_values(19);boesten_pair%saev=demand_values(20)
+    allocate(physical%rutter)
+    call initialize_rutter_canopy_state(demand_values(13),physical%rutter,status)
+    call require(status==0,'source initial canopy owner')
+  endif
   ! Preselected numerical policy: original iteration/backtrack/dtmin budgets,
   ! strict local residual as in the qualified core, no flux reduction.
   p%max_iterations=30;p%max_backtracking=4;p%min_step_duration=o_scalars(5)
@@ -142,7 +181,11 @@ program andelst_initial_case
   call canonicalize_macropore_standard_storage(physical%macropore,1,o_z,o_dz,storage,ok)
   call require(ok,'initial native storage canonical')
   if(index(trim(mode),'cold')==0.and.index(trim(mode),'split-read')==0)then
-    call fmr_new_b110_committed_state(owner,509001_int64,physical,0d0,ok)
+    if(compound)then
+      call fmr_new_b110_boesten_macropore_committed_state(owner,509001_int64,physical,boesten_pair,0d0,ok)
+    else
+      call fmr_new_b110_committed_state(owner,509001_int64,physical,0d0,ok)
+    endif
     call require(ok,'initial FMR owner')
   endif
   template%template_id=509001_int64;template%physics_topology_id=509002_int64
@@ -150,6 +193,7 @@ program andelst_initial_case
   template%solver_interface_id=509005_int64;template%optional_state_layout_id=FMR_OPTIONAL_STATE_LAYOUT_MACROPORE
   template%numerical_continuation_layout_id=FMR_NUMERICAL_CONTINUATION_NONE
   template%compatible_backend_id=FMR_BACKEND_SERIALIZED_REFERENCE
+  if(compound)template%optional_state_layout_id=FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BOESTEN_MACROPORE
   column%column_id=509001_int64;column%template_id=template%template_id
   column%parameter_ref=1_int64;column%state_handle=1_int64;column%forcing_handle=1_int64
   column%backend_id=FMR_BACKEND_SERIALIZED_REFERENCE
@@ -180,6 +224,40 @@ program andelst_initial_case
     f%substep_root%request%cumulative_root_fraction=root_fraction
     f%root_extraction_sink=0d0
   endif
+  if(compound)then
+    demand_parameters%mode=1;demand_parameters%soil_factor_enabled=.true.
+    demand_parameters%soil_factor=demand_values(2);demand_parameters%pond_factor=demand_values(3)
+    canopy%crop_emerged=.true.;canopy%vegetation_cover_fraction=demand_values(4)
+    canopy%crop_factor=demand_values(5);canopy%co2_transpiration_factor=demand_values(6)
+    call evaluate_daily_atmospheric_demand(demand_parameters,weather,demand_values(1),canopy,dry_demand,status)
+    call require(status==0,'source daily demand owner')
+    wet_parameters%pond_evaporation_factor=demand_values(3);demand_forcing%reference_et_mm_per_day=demand_values(1)
+    call evaluate_reference_et_rutter_demand(wet_parameters,demand_forcing,canopy,wet_demand,demand_diagnostics)
+    call require(demand_diagnostics%result_produced,'source wet canopy demand owner')
+    call read_swap_detailed_rain_files([rain_first,rain_second],35795d0,36275d0,rain,status)
+    call require(status==SWAP_RAIN_FILE_OK,'source detailed rainfall owner')
+    call rain%segment(r(1),r(1)+1d0,rain_until,gross_rain,status)
+    call require(status==SWAP_RAIN_FILE_OK,'first detailed source window')
+    allocate(f%rutter,f%boesten_evaporation)
+    call initialize_interception_window(509011_int64,0d0,rain_until-r(1),gross_rain*(rain_until-r(1)), &
+      f%rutter%source_window,status)
+    call require(status==0,'exact original first rain event window')
+    f%rutter%matrix_source_area_partition=.true.
+    f%rutter%process%vegetation_cover_fraction=canopy%vegetation_cover_fraction
+    f%rutter%process%canopy_storage_capacity_cm=demand_values(12)
+    f%rutter%process%interception_evaporation_capacity_cm_per_day=wet_demand%interception_evaporation_capacity_cm_per_day
+    f%rutter%process%potential_transpiration_dry_cm_per_day=dry_demand%potential_transpiration_cm_per_day
+    f%rutter%process%potential_transpiration_wet_cm_per_day=wet_demand%potential_transpiration_wet_cm_per_day
+    f%rutter%potential_bare_soil_evaporation_cm_per_day=dry_demand%potential_soil_evaporation_cm_per_day
+    f%rutter%potential_pond_evaporation_cm_per_day=dry_demand%potential_pond_evaporation_cm_per_day
+    ! Exact original constant PONDMX/RSRO/RSROEXP, pinned swap.swp input.
+    f%rutter%ponding_max_cm=1d0;f%rutter%runoff_resistance_day=.001d0;f%rutter%runoff_exponent=1d0
+    f%boesten_evaporation%precipitation_rate_cm_per_day=gross_rain
+    f%boesten_evaporation%potential_bare_soil_evaporation_cm_per_day=dry_demand%potential_soil_evaporation_cm_per_day
+    f%boesten_evaporation%potential_pond_evaporation_cm_per_day=dry_demand%potential_pond_evaporation_cm_per_day
+    f%boesten_evaporation%ponding_max_cm=1d0;f%boesten_evaporation%runoff_resistance_day=.001d0
+    f%top_flux=0d0;f%root_potential_transpiration=dry_demand%potential_transpiration_cm_per_day
+  endif
   allocate(f%legacy_swbotb3_implicit_control)
   call f%legacy_swbotb3_implicit_control%initialize_table(0d0,r(1),[r(1),r(1)+1d0], &
     [-80.9d0,-80.5d0],r(8),.true.,status)
@@ -188,10 +266,10 @@ program andelst_initial_case
   if(trim(mode)=='mapping')stop
   if(index(trim(mode),'cold')>0.or.index(trim(mode),'split-read')>0)then
     ! A fresh process imports the exact initial FMR owner, with no legacy caches.
-    call read_fmr_macropore_standard_restart(trim(capsule),column,template,p%parameter_set_id,p%macropore,owner,status)
+    call read_native(trim(capsule),owner,status)
     call require(status==0,'cold original initial state')
   else if(index(trim(mode),'split-write')==0)then
-    call write_fmr_macropore_standard_restart(trim(capsule),column,template,p%parameter_set_id,p%macropore,owner,status)
+    call write_native(trim(capsule),owner,status)
     call require(status==0,'write original initial native state')
   endif
   config%transaction%temporal_mode=TX_TEMPORAL_EXTERNAL_FULL_HALF
@@ -209,6 +287,7 @@ program andelst_initial_case
   if(index(trim(mode),'split-write')>0)stage_count=2
   if(trim(mode)=='original-small'.or.trim(mode)=='original-retry')dt=.5d0*r(2)
   if(trim(mode)=='original-retry')then
+    call owner%snapshot(rejected_origin,available);call require(available,'exact rejection origin')
     call fmr_capture_checkpoint(owner,checkpoint,ok);call require(ok,'rejection checkpoint')
     p%max_iterations=1;config%transaction%max_retries=0
     call backend%run_trial(column,template,p,owner,f,config,0d0,r(2),checkpoint,result,candidate,diagnostics, &
@@ -216,13 +295,15 @@ program andelst_initial_case
     call require(.not.result%completed.and..not.candidate%ready().and.diagnostics%headcalc_calls>0,'actual larger nonlinear rejection')
     call owner%snapshot(snapshot,available);call require(available,'rejected owner snapshot')
     select type(s=>snapshot)
-    type is(fmr_b110_physical_state_t)
+    class is(fmr_b110_physical_state_t)
       call require(all(s%pressure_head==physical%pressure_head).and.all(s%water_content==physical%water_content), &
         'larger rejection restores matrix authority')
       call require(s%macropore%same_values(physical%macropore),'larger rejection restores macro authority')
     class default
       error stop 'unexpected rejection owner'
     end select
+    call surface_same(snapshot,rejected_origin,0d0)
+    deallocate(rejected_origin)
     deallocate(snapshot)
     write(*,*)'ANDELST_LARGER_REJECT_ROLLBACK_PASS ',diagnostics%headcalc_calls
     p%max_iterations=30;config%transaction%max_retries=4
@@ -241,9 +322,9 @@ program andelst_initial_case
     diagnostics%mass_rejections,diagnostics%max_abs_step_mass_residual,diagnostics%max_temporal_indicator
   call owner%snapshot(snapshot,available);call require(available,'precommit owner')
   select type(s=>snapshot)
-  type is(fmr_b110_physical_state_t)
+  class is(fmr_b110_physical_state_t)
     select type(b=>stage_snapshot)
-    type is(fmr_b110_physical_state_t)
+    class is(fmr_b110_physical_state_t)
       call require(all(s%pressure_head==b%pressure_head).and.all(s%water_content==b%water_content),'trial preserves matrix owner')
       call require(s%macropore%same_values(b%macropore),'trial preserves complete macro owner')
       if(result%completed)then
@@ -257,6 +338,7 @@ program andelst_initial_case
   class default
     error stop 'unexpected owner'
   end select
+  call surface_same(snapshot,stage_snapshot,tstart)
   deallocate(snapshot)
   deallocate(stage_snapshot)
   if(.not.result%completed)then
@@ -288,7 +370,7 @@ program andelst_initial_case
   call require(did_commit,'commit accepted state')
   call owner%snapshot(snapshot,available);call require(available,'committed stage snapshot')
   select type(s=>snapshot)
-  type is(fmr_b110_physical_state_t)
+  class is(fmr_b110_physical_state_t)
     associate(a=>obs%accepted_water_flux_substeps(size(obs%accepted_water_flux_substeps)))
       call require(all(s%water_content==a%water_end),'trace ends at committed matrix state')
       call require(all(s%macropore%water_domain_cp==a%macropore_water_end),'trace ends at committed macro state')
@@ -298,15 +380,56 @@ program andelst_initial_case
   end select
   deallocate(snapshot)
   if(index(trim(mode),'split-write')>0.and.stage==1)then
-    call write_fmr_macropore_standard_restart(trim(capsule),column,template,p%parameter_set_id,p%macropore,owner,status)
+    call write_native(trim(capsule),owner,status)
     call require(status==0,'native accepted-state checkpoint within original forcing window')
   endif
   tstart=tstart+dt
   enddo
-  call write_fmr_macropore_standard_restart(trim(output),column,template,p%parameter_set_id,p%macropore,owner,status)
+  call write_native(trim(output),owner,status)
   call require(status==0,'final native state')
   write(*,*)'ANDELST_INITIAL_PASS ',result%mass%residual
 contains
+  subroutine write_native(path,state,code)
+    character(*),intent(in)::path
+    type(kernel_committed_state_t),intent(in)::state
+    integer,intent(out)::code
+    if(compound)then
+      call write_fmr_macropore_surface_restart(path,column,template,p%parameter_set_id,p%macropore,state,code)
+    else
+      call write_fmr_macropore_standard_restart(path,column,template,p%parameter_set_id,p%macropore,state,code)
+    endif
+  end subroutine
+  subroutine read_native(path,state,code)
+    character(*),intent(in)::path
+    type(kernel_committed_state_t),intent(inout)::state
+    integer,intent(out)::code
+    if(compound)then
+      call read_fmr_macropore_surface_restart(path,column,template,p%parameter_set_id,p%macropore,state,code)
+    else
+      call read_fmr_macropore_standard_restart(path,column,template,p%parameter_set_id,p%macropore,state,code)
+    endif
+  end subroutine
+  subroutine surface_same(a,b,time)
+    class(transaction_state_t),intent(in)::a,b
+    real(real64),intent(in)::time
+    integer(int64)::wa(MACRO_SURFACE_WORDS),wb(MACRO_SURFACE_WORDS)
+    logical::valid
+    if(.not.compound)return
+    select type(a)
+    type is(fmr_b110_boesten_macropore_state_t)
+      select type(b)
+      type is(fmr_b110_boesten_macropore_state_t)
+        call encode_macropore_surface_fields(a%boesten_evaporation,a%rutter,time,wa,valid)
+        call require(valid,'actual full surface state encodes')
+        call encode_macropore_surface_fields(b%boesten_evaporation,b%rutter,time,wb,valid)
+        call require(valid.and.all(wa==wb),'trial preserves Boesten and complete canopy/source-window state')
+      class default
+        error stop 'unexpected surface origin type'
+      end select
+    class default
+      error stop 'unexpected surface state type'
+    end select
+  end subroutine
   subroutine require(condition,message)
     logical,intent(in)::condition
     character(*),intent(in)::message

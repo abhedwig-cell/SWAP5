@@ -5,8 +5,11 @@ module mod_fmr_macropore_restart_container
   use,intrinsic::ieee_arithmetic,only:ieee_is_finite
   use mod_kernel_transactions,only:kernel_committed_state_t
   use mod_fmr_runtime_core,only:fmr_logical_column_t,fmr_template_t,FMR_OPTIONAL_STATE_LAYOUT_MACROPORE, &
+    FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BOESTEN_MACROPORE, &
     FMR_NUMERICAL_CONTINUATION_NONE,FMR_SOLUTE_STATE_LAYOUT_NONE,FMR_BACKEND_SERIALIZED_REFERENCE
-  use mod_fmr_serialized_reference_backend,only:fmr_b110_physical_state_t
+  use mod_fmr_serialized_reference_backend,only:fmr_b110_physical_state_t,fmr_b110_boesten_macropore_state_t
+  use mod_restricted_surface_evaporation,only:boesten_evaporation_state_t
+  use mod_macropore_surface_codec,only:MACRO_SURFACE_WORDS,encode_macropore_surface_fields,decode_macropore_surface_fields
   use mod_fmr_macropore_configuration,only:fmr_macropore_physical_config_t
   use mod_fmr_committed_restart,only:fmr_committed_restart_bundle_t,fmr_export_committed_restart, &
     fmr_restore_committed_restart,FMR_RESTART_OK
@@ -44,18 +47,23 @@ contains
       t%optional_state_layout_id,t%solute_state_layout_id,t%numerical_continuation_layout_id,int(t%compatible_backend_id,int64)]
   end function
 
-  logical function template_supported(t) result(ok)
+  logical function template_supported(t,version) result(ok)
     type(fmr_template_t),intent(in)::t
-    ok=t%optional_state_layout_id==FMR_OPTIONAL_STATE_LAYOUT_MACROPORE.and. &
+    integer(int64),intent(in)::version
+    logical::layout
+    layout=t%optional_state_layout_id==FMR_OPTIONAL_STATE_LAYOUT_MACROPORE
+    if(version==3_int64)layout=t%optional_state_layout_id==FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BOESTEN_MACROPORE
+    ok=layout.and. &
       t%numerical_continuation_layout_id==FMR_NUMERICAL_CONTINUATION_NONE.and. &
       t%solute_state_layout_id==FMR_SOLUTE_STATE_LAYOUT_NONE.and. &
       t%compatible_backend_id==FMR_BACKEND_SERIALIZED_REFERENCE
   end function
 
-  logical function physical_supported(q,c,time) result(ok)
+  logical function physical_supported(q,c,time,with_surface) result(ok)
     type(fmr_b110_physical_state_t),intent(in)::q
     type(fmr_macropore_physical_config_t),intent(in)::c
     real(real64),intent(in)::time
+    logical,intent(in)::with_surface
     integer::n
     ok=.false.;n=q%active_nodes
     if(n<1.or.n>20000.or..not.ieee_is_finite(time))return
@@ -67,7 +75,8 @@ contains
     if(q%ponding_depth<0)return
     ! Every other physical store must be added explicitly to a future format.
     ! Never export a partial state under the appearance of a full restart.
-    if(allocated(q%snow).or.allocated(q%soil_temperature).or.allocated(q%salt).or.allocated(q%rutter).or. &
+    if(allocated(q%rutter).neqv.with_surface)return
+    if(allocated(q%snow).or.allocated(q%soil_temperature).or.allocated(q%salt).or. &
       allocated(q%hysteresis).or.allocated(q%reactive_solute).or.allocated(q%micro_drought_factor_carry))return
     if(.not.allocated(q%macropore))return
     if(.not.c%valid_for_nodes(n).or..not.q%macropore%ready())return
@@ -87,24 +96,38 @@ contains
     procedure(encode_macro_iface)::encode
     procedure(validate_macro_iface)::validate
     type(fmr_committed_restart_bundle_t)::b
+    type(fmr_b110_physical_state_t)::physical
     integer(int64),allocatable::words(:),material(:)
     integer(int8),allocatable::bytes(:)
     integer(int64)::count
+    integer(int64)::surface_words(MACRO_SURFACE_WORDS)
     integer(int32)::checksum
     integer::n,u,io,close_io
     logical::ok
     status=MACRO_FILE_INVALID
-    if(column%state_handle/=1.or..not.template_supported(template))return
+    if(column%state_handle/=1.or..not.template_supported(template,version))return
     call fmr_export_committed_restart([column],[template],[owner],parameter_id,b,ok,io)
     if(.not.ok.or.io/=FMR_RESTART_OK)return
     associate(r=>b%records(1))
       if(.not.r%time_bound)return
       select type(q=>r%physical_state)
       type is(fmr_b110_physical_state_t)
-        if(.not.physical_supported(q,config,r%committed_time))return
+        if(version==3_int64)return
+        physical=q
+      type is(fmr_b110_boesten_macropore_state_t)
+        if(version/=3_int64.or..not.allocated(q%rutter))return
+        physical=q%fmr_b110_physical_state_t
+        call encode_macropore_surface_fields(q%boesten_evaporation,q%rutter,r%committed_time,surface_words,ok)
+        if(.not.ok)return
+      class default
+        return
+      end select
+      associate(q=>physical)
+        if(.not.physical_supported(q,config,r%committed_time,version==3_int64))return
         if(.not.validate(q,config,r%committed_time))return
         call encode(q%macropore,material,ok)
         if(.not.ok)return
+        if(version==3_int64)material=[material,surface_words]
         n=q%active_nodes;count=26_int64+2_int64*n+size(material,kind=int64)
         if(8*count+4>MAX_BYTES)return
         allocate(words(count),stat=io)
@@ -117,9 +140,7 @@ contains
         words(27:26+n)=transfer(q%pressure_head,[0_int64],n)
         words(27+n:26+2*n)=transfer(q%water_content,[0_int64],n)
         words(27+2*n:)=material
-      class default
-        return
-      end select
+      end associate
     end associate
     bytes=transfer(words,[0_int8],8*size(words));checksum=crc32(bytes)
     ! Immutable checkpoint creation: semantic refusal never touches a path,
@@ -146,15 +167,16 @@ contains
     type(fmr_committed_restart_bundle_t)::b
     type(kernel_committed_state_t)::trial(1)
     type(fmr_b110_physical_state_t)::q
+    type(boesten_evaporation_state_t)::pair
     integer(int8),allocatable::bytes(:)
     integer(int64),allocatable::words(:)
     integer(int64)::length,count,nm
     integer(int32)::expected
     integer(int8)::extra
-    integer::n,u,io,close_io,end_io
+    integer::n,u,io,close_io,end_io,extra_words
     logical::ok
     status=MACRO_FILE_INVALID
-    if(owner%ready().or.column%state_handle/=1.or..not.template_supported(template))return
+    if(owner%ready().or.column%state_handle/=1.or..not.template_supported(template,version))return
     status=MACRO_FILE_IO
     inquire(file=path,size=length,iostat=io)
     if(io/=0)return
@@ -194,16 +216,34 @@ contains
     q%pressure_head=transfer(words(27:26+n),[0d0],n)
     q%water_content=transfer(words(27+n:26+2*n),[0d0],n)
     allocate(q%macropore)
-    call decode(words(27+2*n:),q%macropore,ok)
+    extra_words=0
+    if(version==3_int64)extra_words=MACRO_SURFACE_WORDS
+    if(nm<=extra_words)return
+    call decode(words(27+2*n:int(count)-extra_words),q%macropore,ok)
     if(.not.ok)return
-    if(.not.physical_supported(q,config,transfer(words(12),0d0)))return
+    if(version==3_int64)then
+      allocate(q%rutter)
+      call decode_macropore_surface_fields(words(int(count)-MACRO_SURFACE_WORDS+1:), &
+        transfer(words(12),0d0),pair,q%rutter,ok)
+      if(.not.ok)return
+    endif
+    if(.not.physical_supported(q,config,transfer(words(12),0d0),version==3_int64))return
     if(.not.validate(q,config,transfer(words(12),0d0)))return
     b%schema_version=int(words(3));b%parameter_set_identity=words(4);allocate(b%records(1))
     associate(r=>b%records(1))
       r%schema_version=int(words(5));r%kernel_schema_version=int(words(6));r%column_id=words(7)
       r%parameter_ref=words(8);r%forcing_handle=words(9);r%lineage_id=words(10);r%revision=words(11)
       r%committed_time=transfer(words(12),0d0);r%time_bound=.true.;r%template_identity=template
-      allocate(r%physical_state,source=q)
+      if(version==3_int64)then
+        allocate(fmr_b110_boesten_macropore_state_t::r%physical_state)
+        select type(s=>r%physical_state)
+        type is(fmr_b110_boesten_macropore_state_t)
+          s%fmr_b110_physical_state_t=q
+          s%boesten_evaporation=pair
+        end select
+      else
+        allocate(r%physical_state,source=q)
+      endif
     end associate
     call fmr_restore_committed_restart(b,parameter_id,[column],[template],trial,ok,io)
     if(.not.ok.or.io/=FMR_RESTART_OK)return

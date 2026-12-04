@@ -11,6 +11,7 @@ module mod_fmr_macropore_standard_restart_file
   implicit none
   private
   public::write_fmr_macropore_standard_restart,read_fmr_macropore_standard_restart
+  public::validate_standard
   public::MACRO_FILE_OK,MACRO_FILE_INVALID,MACRO_FILE_IO,MACRO_FILE_CHECKSUM
 contains
   subroutine write_fmr_macropore_standard_restart(path,column,template,parameter_id,config,owner,status)
