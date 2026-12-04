@@ -8,9 +8,17 @@ def enabled(project):return owner(project).enabled(project)
 def magic(project):
  m=owner(project);return m.magic_for(project) if m is constituent else m.MAGIC
 def metadata(project):return owner(project).metadata(project)
-def apply_build(output,reference,project,patched):return owner(project).apply_build(output,reference,project,patched)
+def apply_build(output,reference,project,patched):
+ m=owner(project);patched=m.apply_build(output,reference,project,patched)
+ if m is constituent:
+  from mean7_constituents61_chemical_state import apply_build as chemical_build
+  patched=chemical_build(output,project,patched)
+ return patched
 def validate_candidate(raw,receipt,project):return owner(project).validate_candidate(raw,receipt,project)
 def validate_bundle(bundle,reference,project,identity):
  m=owner(project);foreign='mean7_table60' if m is constituent else 'mean7_constituents61'
  if identity.get(foreign) is not None:raise ValueError('Multiple or foreign mean7 parameter owners')
- return m.validate_bundle(bundle,reference,project,identity)
+ m.validate_bundle(bundle,reference,project,identity)
+ if m is constituent:
+  from mean7_constituents61_chemical_state import validate_sources
+  validate_sources(bundle,project)

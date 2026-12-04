@@ -38,7 +38,10 @@ def binding(project):
 def metadata(project):
  q=selection(project)
  if q is None:return None
- return dict(policy=POLICY,native_codec=magic_for(project).decode(),input_tag=TAG.decode(),header=domain(project),input_sha256=q['table'].sha256,input_binding=binding(project),input_filename=q['filename'],source_sha256=H(Path(__file__).read_bytes()),descriptor_sha256=H(Path(__file__).with_name('mean7_constituents61.py').read_bytes()),dispatcher_sha256=H(Path(__file__).with_name('mean7_dispatch61.py').read_bytes()),decoder_sha256=H(Path(__file__).with_name('mean7_table60.py').read_bytes()),original_module_sha256=ORIGINAL,parameter_owner=q['parameter_owner'],dynamic_state_owner=q['dynamic_state_owner'],native_footer_bytes=FOOTER.size,immutable_matrix_in_persistent_frame=False)
+ result=dict(policy=POLICY,native_codec=magic_for(project).decode(),input_tag=TAG.decode(),header=domain(project),input_sha256=q['table'].sha256,input_binding=binding(project),input_filename=q['filename'],source_sha256=H(Path(__file__).read_bytes()),descriptor_sha256=H(Path(__file__).with_name('mean7_constituents61.py').read_bytes()),dispatcher_sha256=H(Path(__file__).with_name('mean7_dispatch61.py').read_bytes()),decoder_sha256=H(Path(__file__).with_name('mean7_table60.py').read_bytes()),original_module_sha256=ORIGINAL,parameter_owner=q['parameter_owner'],dynamic_state_owner=q['dynamic_state_owner'],native_footer_bytes=FOOTER.size,immutable_matrix_in_persistent_frame=False)
+ from mean7_constituents61_chemical_state import metadata as chemical_metadata
+ result['chemical_stock_witness']=chemical_metadata(project)
+ return result
 
 
 def module_source(original,project):
