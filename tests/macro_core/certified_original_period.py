@@ -11,15 +11,16 @@ def rows(text):
  return [list(map(float,l.split()[1:]))for l in text.splitlines()if l.strip().startswith('ANDELST_BOOTSTRAP_PERIOD ')]
 
 class Inventory:
- def __init__(self,receipt):
+ def __init__(self,receipt,parameter_id=509601):
+  self.parameter_id=parameter_id
   d=json.loads(receipt.read_text());p=receipt.parent/'initial-context.bin';assert sha(p)==d['payload_sha256'];b=p.read_bytes()
   self.a={x['name']:struct.unpack('<'+str(x['bytes']//8)+('q'if x['type']=='i8'else'd'),b[x['offset']:x['offset']+x['bytes']])for x in d['schema']}
   self.initial=math.fsum(t*z*m for t,z,m in zip(self.a['theta'],self.a['dz'],self.a['matrix_area']))+math.fsum(self.a['water'])
  def __call__(self,path):
   b=path.read_bytes();assert zlib.crc32(b[:-4])==struct.unpack('<I',b[-4:])[0]
   w=struct.unpack('<'+'q'*((len(b)-4)//8),b[:-4]);real=lambda i:struct.unpack('<d',struct.pack('<q',w[i]))[0]
-  n=w[13];start=26+2*n;nd=w[start+2];assert(w[1],n,nd,w[3])==(4,112,5,509601)
-  footer=len(w)-(4+2*n);assert w[footer:footer+4]==(1,509601,n,0)
+  n=w[13];start=26+2*n;nd=w[start+2];assert(w[1],n,nd,w[3])==(4,112,5,self.parameter_id)
+  footer=len(w)-(4+2*n);assert w[footer:footer+4]==(1,self.parameter_id,n,0)
   assert tuple(real(footer+4+i)for i in range(n))==self.a['z']
   assert tuple(real(footer+4+n+i)for i in range(n))==self.a['dz']
   water=start+7+nd+4*nd*n;surface=footer-18
