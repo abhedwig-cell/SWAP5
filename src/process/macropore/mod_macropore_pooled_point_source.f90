@@ -8,6 +8,8 @@ module mod_macropore_pooled_point_source
   use mod_macropore_material_point_bounds
   use mod_macropore_root_age_density
   use mod_macropore_reference_disc
+  use mod_macropore_current_reference_curve
+  use mod_macropore_reversal_prefix
   implicit none
   private
   type::window_observation_t
@@ -17,6 +19,8 @@ module mod_macropore_pooled_point_source
   type,public::pooled_point_source_owner_t
     private
     logical::valid=.false.,window_enabled=.false.,birth_window_enabled=.false.,root_cache_enabled=.false.
+    logical::curve_enabled=.false.
+    type(current_reference_curve_t)::curve
     integer::used=0,limit=0
     type(macropore_continuation_state_t)::candidate
     type(macropore_history_reference_config_t)::config
@@ -43,11 +47,13 @@ module mod_macropore_pooled_point_source
     logical::increment_available=.false.
     real(real64)::reference_increment=0
     real(real128)::increment_error=0
-    integer::birth_chart_work=0,generic_window_work=0
+    integer::birth_chart_work=0,generic_window_work=0,curve_work=0
   end type
   type,public::pooled_root_source_report_t
     logical::available=.false.,reference_cache_used=.false.
     integer::cache_work=0
+    integer::curve_work=0
+    real(real128)::wide_increment=0,wide_increment_error=0
     integer::status=0,work_used=0,birth_chart_work=0,generic_window_work=0
     character(32)::stage='input-contract'
     type(pooled_birth_coordinate_t)::coordinate
@@ -60,6 +66,7 @@ module mod_macropore_pooled_point_source
   public::evaluate_owned_pooled_root
   public::prepare_pooled_point_source_owner,prepare_pooled_window_point_source_owner,evaluate_owned_pooled_point
   public::prepare_pooled_birth_point_source_owner,prepare_pooled_cached_root_source_owner
+  public::prepare_pooled_curve_source_owner
 contains
   pure logical function owner_ready(self)
     class(pooled_point_source_owner_t),intent(in)::self
@@ -124,7 +131,16 @@ contains
     owner%root_cache_enabled=.true.
     report%work_used=owner%used;report%stage='prepared-cached'
   end subroutine
-  subroutine prepare_owner_impl(candidate,config,physical,owner,report,work_limit,window_enabled,birth_window_enabled)
+  subroutine prepare_pooled_curve_source_owner(candidate,config,physical,owner,report,work_limit)
+    type(macropore_continuation_state_t),intent(in)::candidate
+    type(macropore_history_reference_config_t),intent(in)::config
+    type(macropore_material_exchange_request_t),intent(in)::physical
+    type(pooled_point_source_owner_t),intent(out)::owner
+    type(pooled_point_source_report_t),intent(out)::report
+    integer,intent(in)::work_limit
+    call prepare_owner_impl(candidate,config,physical,owner,report,work_limit,.true.,.true.,.true.)
+  end subroutine
+  subroutine prepare_owner_impl(candidate,config,physical,owner,report,work_limit,window_enabled,birth_window_enabled,curve_enabled)
     type(macropore_continuation_state_t),intent(in)::candidate
     type(macropore_history_reference_config_t),intent(in)::config
     type(macropore_material_exchange_request_t),intent(in)::physical
@@ -133,11 +149,14 @@ contains
     integer,intent(in)::work_limit
     logical,intent(in)::window_enabled
     logical,intent(in),optional::birth_window_enabled
+    logical,intent(in),optional::curve_enabled
     type(pooled_reference_report_t)::prep
+    type(pooled_reference_enclosure_report_t)::curve_clock
     integer::i,n,fee
     real(real128)::distance,sigma
     owner=pooled_point_source_owner_t();report=pooled_point_source_report_t();owner%limit=work_limit;owner%window_enabled=window_enabled
     if(present(birth_window_enabled))owner%birth_window_enabled=birth_window_enabled
+    if(present(curve_enabled))owner%curve_enabled=curve_enabled
     if(work_limit<1.or.work_limit>20000.or..not.candidate%ready())return
     if(.not.allocated(candidate%material_history))return
     if(candidate%material_history%schema/=3)return
@@ -166,9 +185,14 @@ contains
       if(.not.room(owner))then
         report%status=2;report%stage='reference-now';exit
       endif
-      call evaluate_pooled_reference_factored(owner%contexts(i),real(candidate%material_history%accepted_day,real128), &
-        2d-15,owner%current(i),owner%limit-owner%used)
-      owner%used=owner%used+owner%current(i)%work_used
+      if(owner%curve_enabled)then
+        call prepare_curve_clock(owner,i,curve_clock)
+        owner%current(i)=curve_clock
+      else
+        call evaluate_pooled_reference_factored(owner%contexts(i),real(candidate%material_history%accepted_day,real128), &
+          2d-15,owner%current(i),owner%limit-owner%used)
+        owner%used=owner%used+owner%current(i)%work_used
+      endif
       if(.not.owner%current(i)%available)then
         report%status=owner%current(i)%status;report%stage='reference-now';exit
       endif
@@ -190,6 +214,69 @@ contains
     if(i<=n)return
     owner%valid=.true.;report%available=.true.;report%status=1;report%stage='prepared'
   end subroutine
+  subroutine prepare_curve_clock(owner,node,result)
+    type(pooled_point_source_owner_t),intent(inout)::owner
+    integer,intent(in)::node
+    type(pooled_reference_enclosure_report_t),intent(out)::result
+    type(reversal_prefix_report_t)::prefix
+    type(current_reference_curve_report_t)::part
+    type(pooled_reference_enclosure_report_t)::window
+    real(real128)::value,sigma,w,we
+    result=pooled_reference_enclosure_report_t()
+    call evaluate_reversal_prefix(owner%candidate,owner%config,node,prefix,max(0,owner%limit-owner%used),256)
+    owner%used=owner%used+prefix%work_used
+    if(.not.prefix%available)then
+      result%status=prefix%status;return
+    endif
+    if(node==1)then
+      if(.not.room(owner))then
+        result%status=2;return
+      endif
+      call prepare_current_reference_curve(owner%candidate,owner%config,node,owner%curve,part,max(0,owner%limit-owner%used))
+      owner%used=owner%used+part%work_used
+      if(part%available)then
+        if(.not.room(owner))then
+          result%status=2;return
+        endif
+        call evaluate_current_reference_delta(owner%curve,1._real128,part,max(0,owner%limit-owner%used))
+        owner%used=owner%used+part%work_used
+      endif
+      if(.not.part%available)then
+        result%status=part%status;return
+      endif
+      w=part%value;we=part%error_allowance
+    else
+      if(.not.room(owner))then
+        result%status=2;return
+      endif
+      call evaluate_pooled_reference_window(owner%contexts(node),3._real128,4._real128,2d-15,window,max(0,owner%limit-owner%used),256)
+      owner%used=owner%used+window%work_used
+      if(.not.window%available)then
+        result%status=window%status;return
+      endif
+      w=real(window%reference,real128);we=real(window%error_allowance,real128)
+    endif
+    if(.not.charge(owner,3))then
+      result%status=2;return
+    endif
+    value=prefix%value+w
+    sigma=prefix%error_allowance+we+128*epsilon(1._real128)*(abs(prefix%value)+abs(w))
+    call rounded_curve_reference(value,sigma,result)
+  end subroutine
+  subroutine rounded_curve_reference(value,error,result)
+    real(real128),intent(in)::value,error
+    type(pooled_reference_enclosure_report_t),intent(out)::result
+    real(real128)::sigma
+    result=pooled_reference_enclosure_report_t();result%status=4
+    if(.not.all(ieee_is_finite([value,error])).or.error<0.or.value<0.or.value>real(huge(1d0),real128))return
+    result%reference=real(value,real64)
+    sigma=error+abs(value-real(result%reference,real128))
+    sigma=sigma*(1+128*epsilon(1._real128))
+    if(sigma>real(2d-15,real128))return
+    result%error_allowance=nearest(real(sigma,real64),1._real64)
+    if(result%error_allowance>2d-15)return
+    result%available=.true.;result%spatial_error_bound_available=.true.;result%status=1
+  end subroutine
   subroutine evaluate_owned_pooled_point(owner,candidate,config,physical,node,domain,height,height_error,result)
     type(pooled_point_source_owner_t),intent(inout)::owner
     type(macropore_continuation_state_t),intent(in)::candidate
@@ -201,6 +288,7 @@ contains
     type(pooled_point_clock_report_t)::clock
     type(pooled_reference_time_bound_t)::time_bound
     type(pooled_reference_enclosure_report_t)::birth,increment
+    type(current_reference_curve_report_t)::curve_result
     type(pooled_point_source_report_t)::local
     type(reference_disc_t)::theta,range,gap,age,wall,head,Csum
     real(real128)::radius,shift,qday,sigma,delta,increment_sigma,birth_centre
@@ -248,7 +336,18 @@ contains
         if(.not.room(owner))then
           result%status=2;result%stage='reference-window';goto 900
         endif
-        if(owner%birth_window_enabled)then
+        if(owner%curve_enabled.and.node==1.and.clock%birth_day>=3)then
+          call evaluate_current_reference_delta(owner%curve,qday-clock%birth_day,curve_result, &
+            owner%limit-owner%used,clock%birth_error+128*epsilon(1._real128)*abs(qday-clock%birth_day))
+          owner%used=owner%used+curve_result%work_used;local%curve_work=curve_result%work_used
+          if(.not.curve_result%available)then
+            result%status=curve_result%status;result%stage='point-reference-curve';goto 900
+          endif
+          if(.not.charge(owner,2))then
+            result%status=2;result%stage='point-curve-conversion';goto 900
+          endif
+          call rounded_curve_reference(curve_result%value,curve_result%error_allowance,increment)
+        else if(owner%birth_window_enabled)then
           call evaluate_pooled_reference_birth_window(owner%contexts(node),clock%birth_day,qday,2d-15,increment,owner%limit-owner%used)
           local%birth_chart_work=increment%work_used
           owner%used=owner%used+increment%work_used
@@ -358,8 +457,9 @@ contains
     type(pooled_birth_coordinate_t)::mapped
     type(pooled_reference_time_bound_t)::time_bound
     type(pooled_reference_enclosure_report_t)::increment
+    type(current_reference_curve_report_t)::curve_result
     type(reference_disc_t)::theta,range,gap,wall,head,Csum
-    real(real128)::sigma,qday,pv,dv,scale,error
+    real(real128)::sigma,qday,pv,dv,scale,error,delta,delta_error,wide,wide_error
     real(real64)::ts64,tr64,theta64,total,h64
     integer::before,fee,d,cache_position,cache_status,cache_before
     logical::cache_hit,cache_stored
@@ -402,10 +502,37 @@ contains
       result%status=mapped%status;result%stage='root-coordinate';goto 900
     endif
     qday=real(candidate%material_history%accepted_day,real128);cache_hit=.false.;cache_position=1
+    wide=0;wide_error=0
     if(coordinate==0.and.coordinate_error==0)then
       ! Exact certified endpoint; no rounded absolute-time subtraction and no
       ! source call at an artificial positive age.
       increment=pooled_reference_enclosure_report_t();increment%available=.true.;increment%status=1;sigma=0
+    else if(owner%curve_enabled.and.node==1)then
+      ! Root age is retained independently of the rounded absolute birth.
+      ! The group-start identity is certified by an exact chart entry only.
+      if(.not.room(owner))then
+        result%status=2;result%stage='root-reference-curve';goto 900
+      endif
+      delta=mapped%root_age**2
+      delta_error=2*abs(mapped%root_age)*mapped%root_error+mapped%root_error**2+ &
+        128*epsilon(1._real128)*delta
+      if(coordinate==1.and.coordinate_error==0.and.mapped%birth_day==3.and.mapped%birth_error==0)then
+        delta=1;delta_error=0
+      endif
+      call evaluate_current_reference_delta(owner%curve,delta,curve_result,max(0,owner%limit-owner%used),delta_error)
+      owner%used=owner%used+curve_result%work_used;local%curve_work=curve_result%work_used
+      if(.not.curve_result%available)then
+        result%status=curve_result%status;result%stage='root-reference-curve';goto 900
+      endif
+      wide=curve_result%value;wide_error=curve_result%error_allowance
+      if(.not.charge(owner,2))then
+        result%status=2;result%stage='root-curve-conversion';goto 900
+      endif
+      call rounded_curve_reference(wide,wide_error,increment)
+      if(.not.increment%available)then
+        result%status=increment%status;result%stage='root-reference-error';goto 900
+      endif
+      sigma=real(increment%error_allowance,real128)
     else
       if(owner%root_cache_enabled)then
         cache_before=owner%used
@@ -456,6 +583,7 @@ contains
         endif
       endif
       local%reference_cache_used=cache_hit
+      wide=real(increment%reference,real128);wide_error=sigma
     endif
     if(.not.charge(owner,candidate%num_domains))then
       result%status=2;result%stage='root-geometry-budget';goto 900
@@ -463,7 +591,7 @@ contains
     theta64=physical%theta(node);ts64=physical%theta_s(node);tr64=physical%theta_r(node)
     theta=reference_disc(real(ts64,real128))-real(theta64,real128)
     range=reference_disc(real(ts64,real128))-real(tr64,real128)
-    gap=theta+reference_disc(real(increment%reference,real128),sigma)
+    gap=theta+reference_disc(wide,wide_error)
     Csum=reference_disc(0._real128)
     do d=1,candidate%num_domains
       Csum=Csum+real(candidate%volume_domain_cp(d,node),real128)
@@ -504,6 +632,7 @@ contains
     local%coordinate_rate=max(local%coordinate_phi,local%coordinate_darcy)
     local%rate_error=max(local%phi_error,local%darcy_error)*(1+4096*epsilon(1._real128))
     local%coordinate=mapped;local%reference_increment=increment%reference;local%increment_error=sigma
+    local%wide_increment=wide;local%wide_increment_error=wide_error
     local%available=.true.;local%status=1;local%stage='complete';result=local
 900 continue
     result%work_used=owner%used-before
