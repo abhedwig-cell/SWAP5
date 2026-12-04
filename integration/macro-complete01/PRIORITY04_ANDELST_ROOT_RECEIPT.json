@@ -1,0 +1,405 @@
+{
+  "scope": "Original initial Andelst hydraulic request with actual committed/substep Feddes owner; not full crop/weather trajectory",
+  "canonical_base": "33000391f7a654756ba63d07b06fd9730536bb08",
+  "production_change": "8529f08031: plain standard macro accepted-trace composition with existing hydraulic-origin Feddes owner; no physical law change",
+  "original_initial_packet_sha256": "01e1e9506eae590931107e8036f646cadf7ef316764708ff3f8b859cf71f4ef1",
+  "original_first_request_sha256": "d0913cba01e0ff08406fe1b9632ad7c740b2e857b73cfa69b6588ce2663e82d7",
+  "original_source_archive_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+  "source_policy": "Original local1e-6,total1e-5,head.01/.001,pond.0001; global mass1e-9; no source reduction;30iterations,4backtracks,4retries,16substeps",
+  "negative_controls": "Initial root mapping exact; first composition refused before solve by old canopy/heat guard. First O0 retry probe omitted required trace selection and refused before solve; corrected driver requires actual nonlinear rejection with HeadCalc call. Partial routes remain incomplete.",
+  "verified": {
+    "original_initial_mapping": true,
+    "O0_O2_native_exact": true,
+    "cold_initial_exact": true,
+    "genuine_larger_rejection_and_full_owner_rollback": true,
+    "direct_smaller_retry_exact": true,
+    "own_accepted_checkpoint_cold_restart_exact": true,
+    "all_7_routes_O0_O2": true,
+    "maximum_native_seconds": 1.1225731996819377,
+    "maximum_independent_matrix_balance_cm": 6.344240977204776e-14,
+    "maximum_independent_macro_balance_cm": 1.2762753636048896e-16,
+    "original_initial_root_vector_exact": true,
+    "existing_substep_root_owner_executed": true,
+    "unchanged_native_results_against_prescribed_root_reference": true
+  },
+  "files": {
+    "initial-native.bin": {
+      "bytes": 25396,
+      "sha256": "6083e07abae088560fd594ddceb3b1869b14a5e87f1cb6b8d02e5f70651c16d2"
+    },
+    "original-cold-final.bin": {
+      "bytes": 25396,
+      "sha256": "b645f5f16b43cd53110547563a247e7234c6dd0ab74cc227fee181d1757dea1b"
+    },
+    "original-direct-final.bin": {
+      "bytes": 25396,
+      "sha256": "b645f5f16b43cd53110547563a247e7234c6dd0ab74cc227fee181d1757dea1b"
+    },
+    "original-retry-final.bin": {
+      "bytes": 25396,
+      "sha256": "0ab855d69f3b537cf7c554390c7a41fea45bb91d9d567f01e1123c8c4f0ac700"
+    },
+    "original-retry-initial.bin": {
+      "bytes": 25396,
+      "sha256": "6083e07abae088560fd594ddceb3b1869b14a5e87f1cb6b8d02e5f70651c16d2"
+    },
+    "original-small-final.bin": {
+      "bytes": 25396,
+      "sha256": "0ab855d69f3b537cf7c554390c7a41fea45bb91d9d567f01e1123c8c4f0ac700"
+    },
+    "original-small-initial.bin": {
+      "bytes": 25396,
+      "sha256": "6083e07abae088560fd594ddceb3b1869b14a5e87f1cb6b8d02e5f70651c16d2"
+    },
+    "original-split-read-final.bin": {
+      "bytes": 25396,
+      "sha256": "a3771dc50eec0b8a4d316661c4527e263d5d8c2a91b42fef1de1b79e18cc006f"
+    },
+    "original-split-write-final.bin": {
+      "bytes": 25396,
+      "sha256": "a3771dc50eec0b8a4d316661c4527e263d5d8c2a91b42fef1de1b79e18cc006f"
+    },
+    "split-checkpoint.bin": {
+      "bytes": 25396,
+      "sha256": "0ab855d69f3b537cf7c554390c7a41fea45bb91d9d567f01e1123c8c4f0ac700"
+    }
+  },
+  "balances": [
+    {
+      "opt": "O0",
+      "mode": "original-direct",
+      "substep": 1,
+      "matrix_cm": -6.344240977204776e-14,
+      "macro_cm": -3.0611770713770414e-18
+    },
+    {
+      "opt": "O0",
+      "mode": "original-direct",
+      "substep": 2,
+      "matrix_cm": -2.2001348344498654e-15,
+      "macro_cm": 1.3737180338570243e-17
+    },
+    {
+      "opt": "O0",
+      "mode": "original-cold",
+      "substep": 1,
+      "matrix_cm": -6.344240977204776e-14,
+      "macro_cm": -3.0611770713770414e-18
+    },
+    {
+      "opt": "O0",
+      "mode": "original-cold",
+      "substep": 2,
+      "matrix_cm": -2.2001348344498654e-15,
+      "macro_cm": 1.3737180338570243e-17
+    },
+    {
+      "opt": "O0",
+      "mode": "original-small",
+      "substep": 1,
+      "matrix_cm": -3.1311402047866345e-14,
+      "macro_cm": -1.2762753636048896e-16
+    },
+    {
+      "opt": "O0",
+      "mode": "original-small",
+      "substep": 2,
+      "matrix_cm": -1.8862247153649973e-16,
+      "macro_cm": 4.767270833736653e-17
+    },
+    {
+      "opt": "O0",
+      "mode": "original-retry",
+      "substep": 1,
+      "matrix_cm": -3.1311402047866345e-14,
+      "macro_cm": -1.2762753636048896e-16
+    },
+    {
+      "opt": "O0",
+      "mode": "original-retry",
+      "substep": 2,
+      "matrix_cm": -1.8862247153649973e-16,
+      "macro_cm": 4.767270833736653e-17
+    },
+    {
+      "opt": "O0",
+      "mode": "original-split-write",
+      "substep": 1,
+      "matrix_cm": -3.1311402047866345e-14,
+      "macro_cm": -1.2762753636048896e-16
+    },
+    {
+      "opt": "O0",
+      "mode": "original-split-write",
+      "substep": 2,
+      "matrix_cm": -1.8862247153649973e-16,
+      "macro_cm": 4.767270833736653e-17
+    },
+    {
+      "opt": "O0",
+      "mode": "original-split-write",
+      "substep": 1,
+      "matrix_cm": -5.481314976060598e-16,
+      "macro_cm": -1.1885269854340803e-16
+    },
+    {
+      "opt": "O0",
+      "mode": "original-split-write",
+      "substep": 2,
+      "matrix_cm": -3.098527253884016e-17,
+      "macro_cm": -2.9989201497538504e-17
+    },
+    {
+      "opt": "O0",
+      "mode": "original-split-read",
+      "substep": 1,
+      "matrix_cm": -5.481314976060598e-16,
+      "macro_cm": -1.1885269854340803e-16
+    },
+    {
+      "opt": "O0",
+      "mode": "original-split-read",
+      "substep": 2,
+      "matrix_cm": -3.098527253884016e-17,
+      "macro_cm": -2.9989201497538504e-17
+    },
+    {
+      "opt": "O2",
+      "mode": "original-direct",
+      "substep": 1,
+      "matrix_cm": -6.344240977204776e-14,
+      "macro_cm": -3.0611770713770414e-18
+    },
+    {
+      "opt": "O2",
+      "mode": "original-direct",
+      "substep": 2,
+      "matrix_cm": -2.2001348344498654e-15,
+      "macro_cm": 1.3737180338570243e-17
+    },
+    {
+      "opt": "O2",
+      "mode": "original-cold",
+      "substep": 1,
+      "matrix_cm": -6.344240977204776e-14,
+      "macro_cm": -3.0611770713770414e-18
+    },
+    {
+      "opt": "O2",
+      "mode": "original-cold",
+      "substep": 2,
+      "matrix_cm": -2.2001348344498654e-15,
+      "macro_cm": 1.3737180338570243e-17
+    },
+    {
+      "opt": "O2",
+      "mode": "original-small",
+      "substep": 1,
+      "matrix_cm": -3.1311402047866345e-14,
+      "macro_cm": -1.2762753636048896e-16
+    },
+    {
+      "opt": "O2",
+      "mode": "original-small",
+      "substep": 2,
+      "matrix_cm": -1.8862247153649973e-16,
+      "macro_cm": 4.767270833736653e-17
+    },
+    {
+      "opt": "O2",
+      "mode": "original-retry",
+      "substep": 1,
+      "matrix_cm": -3.1311402047866345e-14,
+      "macro_cm": -1.2762753636048896e-16
+    },
+    {
+      "opt": "O2",
+      "mode": "original-retry",
+      "substep": 2,
+      "matrix_cm": -1.8862247153649973e-16,
+      "macro_cm": 4.767270833736653e-17
+    },
+    {
+      "opt": "O2",
+      "mode": "original-split-write",
+      "substep": 1,
+      "matrix_cm": -3.1311402047866345e-14,
+      "macro_cm": -1.2762753636048896e-16
+    },
+    {
+      "opt": "O2",
+      "mode": "original-split-write",
+      "substep": 2,
+      "matrix_cm": -1.8862247153649973e-16,
+      "macro_cm": 4.767270833736653e-17
+    },
+    {
+      "opt": "O2",
+      "mode": "original-split-write",
+      "substep": 1,
+      "matrix_cm": -5.481314976060598e-16,
+      "macro_cm": -1.1885269854340803e-16
+    },
+    {
+      "opt": "O2",
+      "mode": "original-split-write",
+      "substep": 2,
+      "matrix_cm": -3.098527253884016e-17,
+      "macro_cm": -2.9989201497538504e-17
+    },
+    {
+      "opt": "O2",
+      "mode": "original-split-read",
+      "substep": 1,
+      "matrix_cm": -5.481314976060598e-16,
+      "macro_cm": -1.1885269854340803e-16
+    },
+    {
+      "opt": "O2",
+      "mode": "original-split-read",
+      "substep": 2,
+      "matrix_cm": -3.098527253884016e-17,
+      "macro_cm": -2.9989201497538504e-17
+    }
+  ],
+  "final_atomic_local_residuals": [
+    {
+      "opt": "O0",
+      "mode": "original-direct",
+      "completed": true,
+      "local_rate": 4.26250743668842e-12
+    },
+    {
+      "opt": "O0",
+      "mode": "original-cold",
+      "completed": true,
+      "local_rate": 4.26250743668842e-12
+    },
+    {
+      "opt": "O0",
+      "mode": "original-small",
+      "completed": true,
+      "local_rate": 2.0092818599360535e-12
+    },
+    {
+      "opt": "O0",
+      "mode": "original-retry",
+      "completed": true,
+      "local_rate": 2.0092818599360535e-12
+    },
+    {
+      "opt": "O0",
+      "mode": "original-split-write",
+      "completed": true,
+      "local_rate": 2.0092818599360535e-12
+    },
+    {
+      "opt": "O0",
+      "mode": "original-split-write",
+      "completed": true,
+      "local_rate": 6.278016140328084e-14
+    },
+    {
+      "opt": "O0",
+      "mode": "original-split-read",
+      "completed": true,
+      "local_rate": 6.278016140328084e-14
+    },
+    {
+      "opt": "O2",
+      "mode": "original-direct",
+      "completed": true,
+      "local_rate": 4.26250743668842e-12
+    },
+    {
+      "opt": "O2",
+      "mode": "original-cold",
+      "completed": true,
+      "local_rate": 4.26250743668842e-12
+    },
+    {
+      "opt": "O2",
+      "mode": "original-small",
+      "completed": true,
+      "local_rate": 2.0092818599360535e-12
+    },
+    {
+      "opt": "O2",
+      "mode": "original-retry",
+      "completed": true,
+      "local_rate": 2.0092818599360535e-12
+    },
+    {
+      "opt": "O2",
+      "mode": "original-split-write",
+      "completed": true,
+      "local_rate": 2.0092818599360535e-12
+    },
+    {
+      "opt": "O2",
+      "mode": "original-split-write",
+      "completed": true,
+      "local_rate": 6.278016140328084e-14
+    },
+    {
+      "opt": "O2",
+      "mode": "original-split-read",
+      "completed": true,
+      "local_rate": 6.278016140328084e-14
+    }
+  ],
+  "limits": [
+    "All continuations remain inside the original first prepared forcing window; no later legacy frozen sinks are invented.",
+    "Strict1e-12 local convergence is not qualified for this112cell context.",
+    "Final atomic observation is not a maximum over all accepted substeps.",
+    "Existing max_temporal_indicator diagnostic prints HUGE even for accepted routes and is not quantitative temporal evidence; transaction acceptance still uses existing full/half gate.",
+    "Full weather/crop/root/drainage feedback trajectory, day65/66, full period, independent second application and admission remain open.",
+    "No empirical oxygen, salinity, compensation, canopy, heat or preferential rain composition is qualified by this new root selection."
+  ],
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "canonical_admitted": false,
+  "full_goal_achieved": false,
+  "next_batch": "Map evolving meteorological/crop/transpiration and normal drainage owner inputs before any historical day/period route.",
+  "records": {
+    "original-request-root-003": {
+      "complete": true,
+      "sha256": "a657c1556f7f9b4a4f187a741fd84a4a077b27dc62f9138407bd754b0415eb41"
+    },
+    "andelst-root-O0-007": {
+      "result": "pre-result failure; no accepted evidence"
+    },
+    "andelst-root-O0-008": {
+      "complete": false,
+      "sha256": "5ab837c48ab03eddd59426b6714a3ca82dd48f6d02714dc34113c13526972b08",
+      "build_complete": true
+    },
+    "andelst-root-O0-009": {
+      "complete": false,
+      "sha256": "9833fa3b1be7565e8fb25a793f41835f0d11b0dfb841bb40ad2a113b1d758f9a",
+      "build_complete": true
+    },
+    "andelst-root-O2-009": {
+      "complete": true,
+      "sha256": "76c1941d6059f3faf62c626ea90e05a609c2d8558861d5c7d90339582f9a72f6",
+      "build_complete": true
+    },
+    "andelst-root-O0-010": {
+      "complete": true,
+      "sha256": "32e34f82955dddb2539af2cc9caad67d4d8ad20e9de114203a9778d99b54443c",
+      "build_complete": true
+    }
+  },
+  "root_context_sha256": "e732a48aaae1b5a8ba7dd45b1829ca55a72be194face8fc364e642e1e104a098",
+  "parent_receipt": "PRIORITY04_ANDELST_RECEIPT.json",
+  "archive": {
+    "path": "PRIORITY04_ANDELST_ROOT_EVIDENCE.zip",
+    "bytes": 361572,
+    "sha256": "2c7d65cb1b887b0994d12baf29375df3a7d50c8ec11b3107b36da902e56c0a59",
+    "identities": 63,
+    "unique_bodies": 27,
+    "all_members_fully_read_and_verified": true
+  }
+}
