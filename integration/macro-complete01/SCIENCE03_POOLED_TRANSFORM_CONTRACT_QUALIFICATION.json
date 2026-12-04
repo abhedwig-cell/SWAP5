@@ -1,0 +1,619 @@
+{
+  "status": "COORDINATE_ONLY_ENCLOSURE_REFUSED_EXACT_ENDPOINT_AGE_FACTOR_CONTRACT_IDENTIFIED",
+  "source_base": "37e58cc374",
+  "coordinate_only_observations": [
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\pooled-transform-contract\\end-001.json",
+      "sha256": "e1f1a5d4d93c6f32bd6b62d9b93e84f002ef7e861f6c05e5c31ddfc6f511516d",
+      "result": {
+        "status": "REFUSED",
+        "reason": "panel limit",
+        "work": 15539,
+        "panels": 256,
+        "attempts": 508,
+        "seconds": 4.939663999713957,
+        "kind": "end",
+        "script_sha256": "e77ae33c70064c66de5e6fc536a646d965f5ad5fb48bcec6df9d09cecc2e6fee",
+        "native_record_sha256": "3196f6d468dab5866edf2b68b3b65072aed773e14b393e8ea64670eae8e3d0fc",
+        "gauss_points": 14,
+        "rho": "4.0",
+        "method": "Exact positive beta(4,4) substitution; composition-disc norm includes Jacobian; endpoint range uses exact transformed material width.",
+        "arithmetic": "Conditional high-precision analytic/ideal-Gauss guards, not formal interval/IEEE proof or native implementation.",
+        "native_cost_qualified": false,
+        "production_changed": false,
+        "original_periods_launched": 0,
+        "full_macro_goal_achieved": false
+      }
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\pooled-transform-contract\\end-002.json",
+      "sha256": "cbedef628c3aee3d89e0da682aca52ce8e1fa8cd08872d1a0fc5a1904680d8f2",
+      "result": {
+        "status": "REFUSED",
+        "reason": "panel limit",
+        "work": 15539,
+        "panels": 256,
+        "attempts": 508,
+        "seconds": 5.574026099871844,
+        "unaccepted_error_bound": "0.00000000016493270443907136191055261475360549373347265746779",
+        "range_panels": 6,
+        "largest_error_panels": [
+          {
+            "domain": "1",
+            "lo": "0.0",
+            "hi": "0.49999999999999991326382620115964708496309879343824",
+            "left": "0.998779296875",
+            "right": "0.9990234375",
+            "depth": "12",
+            "error": "0.000000000039756947464082310915960794907514798184935204178628",
+            "method": "positive_range"
+          },
+          {
+            "domain": "0",
+            "lo": "0.25000000000000021684043449710088228759225301640441",
+            "hi": "1.0",
+            "left": "0.9990234375",
+            "right": "0.99951171875",
+            "depth": "11",
+            "error": "0.000000000038822781258717993045176288088547401699348645533813",
+            "method": "positive_range"
+          },
+          {
+            "domain": "1",
+            "lo": "0.0",
+            "hi": "0.49999999999999991326382620115964708496309879343824",
+            "left": "0.9986572265625",
+            "right": "0.998779296875",
+            "depth": "13",
+            "error": "0.00000000003123583579803622034908840399555484486178886754417",
+            "method": "positive_range"
+          },
+          {
+            "domain": "1",
+            "lo": "0.0",
+            "hi": "0.49999999999999991326382620115964708496309879343824",
+            "left": "0.9990234375",
+            "right": "1.0",
+            "depth": "10",
+            "error": "0.000000000027609470532019323351760182411560683639559289634844",
+            "method": "positive_range"
+          },
+          {
+            "domain": "0",
+            "lo": "0.25000000000000021684043449710088228759225301640441",
+            "hi": "1.0",
+            "left": "0.9989013671875",
+            "right": "0.9990234375",
+            "depth": "13",
+            "error": "0.000000000024903897289361650997699039484392595445185565562719",
+            "method": "positive_range"
+          },
+          {
+            "domain": "0",
+            "lo": "0.25000000000000021684043449710088228759225301640441",
+            "hi": "1.0",
+            "left": "0.99951171875",
+            "right": "1.0",
+            "depth": "11",
+            "error": "0.0000000000025914245393109871929843164104142865640304498792754",
+            "method": "positive_range"
+          },
+          {
+            "domain": "0",
+            "lo": "0.0",
+            "hi": "0.25000000000000021684043449710088228759225301640441",
+            "left": "0.0",
+            "right": "1.0",
+            "depth": "0",
+            "error": "0.000000000000012280578940185517631581698437845413982726302796404",
+            "method": "analytic_gauss"
+          },
+          {
+            "domain": "0",
+            "lo": "0.25000000000000021684043449710088228759225301640441",
+            "hi": "1.0",
+            "left": "0.125",
+            "right": "0.25",
+            "depth": "3",
+            "error": "1.7106663318026190515980911759940603900752029911697e-17",
+            "method": "analytic_gauss"
+          }
+        ],
+        "kind": "end",
+        "script_sha256": "88bb05723f04bed3435a5499669cf5770bed53053ecf84b0e6e31b77422bf67f",
+        "native_record_sha256": "3196f6d468dab5866edf2b68b3b65072aed773e14b393e8ea64670eae8e3d0fc",
+        "gauss_points": 14,
+        "rho": "4.0",
+        "method": "Exact positive beta(4,4) substitution; composition-disc norm includes Jacobian; endpoint range uses exact transformed material width.",
+        "arithmetic": "Conditional high-precision analytic/ideal-Gauss guards, not formal interval/IEEE proof or native implementation.",
+        "native_cost_qualified": false,
+        "production_changed": false,
+        "original_periods_launched": 0,
+        "full_macro_goal_achieved": false
+      }
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\science03-geometry-history\\pooled-transform-contract\\birth-001.json",
+      "sha256": "5042f956bbab4c0cf8d09998d63a607270de0754a6df5649a31d46770bd08081",
+      "result": {
+        "status": "REFUSED",
+        "reason": "panel limit",
+        "work": 15202,
+        "panels": 256,
+        "attempts": 506,
+        "seconds": 4.3540631998330355,
+        "kind": "birth",
+        "script_sha256": "e77ae33c70064c66de5e6fc536a646d965f5ad5fb48bcec6df9d09cecc2e6fee",
+        "native_record_sha256": "3196f6d468dab5866edf2b68b3b65072aed773e14b393e8ea64670eae8e3d0fc",
+        "gauss_points": 14,
+        "rho": "4.0",
+        "method": "Exact positive beta(4,4) substitution; composition-disc norm includes Jacobian; endpoint range uses exact transformed material width.",
+        "arithmetic": "Conditional high-precision analytic/ideal-Gauss guards, not formal interval/IEEE proof or native implementation.",
+        "native_cost_qualified": false,
+        "production_changed": false,
+        "original_periods_launched": 0,
+        "full_macro_goal_achieved": false
+      }
+    }
+  ],
+  "exact_factor_controls": {
+    "status": "SELECTED_EXACT_RATIONAL_ENDPOINT_ROOT_FACTORS_AND_ANALYTIC_DISC_CONTROLS_PASS",
+    "cases": [
+      {
+        "query": "end",
+        "domain": 1,
+        "strip": [
+          "288230376151712/1152921504606847",
+          "1"
+        ],
+        "group": 2,
+        "age": "age1",
+        "side": "hi",
+        "multiplicity": 1,
+        "numerator": [
+          "8646911284551353/288230376151711744",
+          "-8646911284551353/288230376151711744",
+          "0"
+        ],
+        "quotient": [
+          "-8646911284551353/288230376151711744",
+          "0",
+          "0"
+        ],
+        "exact_rational_factor": true,
+        "unfactored_disc_supported": false,
+        "factored_disc_supported": true,
+        "maximum_identity_error": "4.394087577300756297478263914169779887720190187389250251016709685949865e-70",
+        "maximum_disc_difference": "0.01858682336319923404102257358609230409847018689423986214546042401802763"
+      },
+      {
+        "query": "end",
+        "domain": 1,
+        "strip": [
+          "288230376151712/1152921504606847",
+          "1"
+        ],
+        "group": 3,
+        "age": "age0",
+        "side": "hi",
+        "multiplicity": 1,
+        "numerator": [
+          "8646911284551353/288230376151711744",
+          "-8646911284551353/288230376151711744",
+          "0"
+        ],
+        "quotient": [
+          "-8646911284551353/288230376151711744",
+          "0",
+          "0"
+        ],
+        "exact_rational_factor": true,
+        "unfactored_disc_supported": false,
+        "factored_disc_supported": true,
+        "maximum_identity_error": "4.394087577300756297478263914169779887720190187389250251016709685949865e-70",
+        "maximum_disc_difference": "0.01858682336319923404102257358609230409847018689423986214546042401802763"
+      },
+      {
+        "query": "end",
+        "domain": 1,
+        "strip": [
+          "288230376151712/1152921504606847",
+          "1"
+        ],
+        "group": 3,
+        "age": "age1",
+        "side": "hi",
+        "multiplicity": 1,
+        "numerator": [
+          "-49846049841934332897632665467249/41538374868278621028243970633760768",
+          "6230756230241790531340172614487/10384593717069655257060992658440192",
+          "24923024920967170772271975009301/41538374868278621028243970633760768"
+        ],
+        "quotient": [
+          "49846049841934332897632665467249/41538374868278621028243970633760768",
+          "24923024920967170772271975009301/41538374868278621028243970633760768",
+          "0"
+        ],
+        "exact_rational_factor": true,
+        "unfactored_disc_supported": false,
+        "factored_disc_supported": true,
+        "maximum_identity_error": "8.828145437296389683310789237850999499494462360790387531010292390661112e-70",
+        "maximum_disc_difference": "0.02628573768166946025858737428084746574317287859407683499548200073540875"
+      },
+      {
+        "query": "end",
+        "domain": 1,
+        "strip": [
+          "288230376151712/1152921504606847",
+          "1"
+        ],
+        "group": 4,
+        "age": "age1",
+        "side": "hi",
+        "multiplicity": 1,
+        "numerator": [
+          "8646911284551353/288230376151711744",
+          "-8646911284551353/288230376151711744",
+          "0"
+        ],
+        "quotient": [
+          "-8646911284551353/288230376151711744",
+          "0",
+          "0"
+        ],
+        "exact_rational_factor": true,
+        "unfactored_disc_supported": false,
+        "factored_disc_supported": true,
+        "maximum_identity_error": "4.394087577300756297478263914169779887720190187389250251016709685949865e-70",
+        "maximum_disc_difference": "0.01858682336319923404102257358609230409847018689423986214546042401802763"
+      },
+      {
+        "query": "end",
+        "domain": 2,
+        "strip": [
+          "0",
+          "2882303761517117/5764607523034235"
+        ],
+        "group": 2,
+        "age": "age1",
+        "side": "hi",
+        "multiplicity": 1,
+        "numerator": [
+          "2882303761517117/288230376151711744",
+          "-5764607523034235/288230376151711744",
+          "0"
+        ],
+        "quotient": [
+          "-5764607523034235/288230376151711744",
+          "0",
+          "0"
+        ],
+        "exact_rational_factor": true,
+        "unfactored_disc_supported": false,
+        "factored_disc_supported": true,
+        "maximum_identity_error": "1.187387319673970058642234909038980998653210044050040184468415832072907e-70",
+        "maximum_disc_difference": "0.009597985491113035656921140853299590432695853872554976561647049193142416"
+      },
+      {
+        "query": "end",
+        "domain": 2,
+        "strip": [
+          "0",
+          "2882303761517117/5764607523034235"
+        ],
+        "group": 3,
+        "age": "age0",
+        "side": "hi",
+        "multiplicity": 1,
+        "numerator": [
+          "2882303761517117/288230376151711744",
+          "-5764607523034235/288230376151711744",
+          "0"
+        ],
+        "quotient": [
+          "-5764607523034235/288230376151711744",
+          "0",
+          "0"
+        ],
+        "exact_rational_factor": true,
+        "unfactored_disc_supported": false,
+        "factored_disc_supported": true,
+        "maximum_identity_error": "1.187387319673970058642234909038980998653210044050040184468415832072907e-70",
+        "maximum_disc_difference": "0.009597985491113035656921140853299590432695853872554976561647049193142416"
+      },
+      {
+        "query": "end",
+        "domain": 2,
+        "strip": [
+          "0",
+          "2882303761517117/5764607523034235"
+        ],
+        "group": 3,
+        "age": "age1",
+        "side": "hi",
+        "multiplicity": 1,
+        "numerator": [
+          "-33230699894622889559189697483873/41538374868278621028243970633760768",
+          "6230756230241793053355963941965/5192296858534827628530496329220096",
+          "33230699894622898206100982035225/41538374868278621028243970633760768"
+        ],
+        "quotient": [
+          "66461399789245790647594441036215/41538374868278621028243970633760768",
+          "33230699894622898206100982035225/41538374868278621028243970633760768",
+          "0"
+        ],
+        "exact_rational_factor": true,
+        "unfactored_disc_supported": false,
+        "factored_disc_supported": true,
+        "maximum_identity_error": "2.382318080168433540381880088657819115766557422952763188076395233553131e-70",
+        "maximum_disc_difference": "0.013573601252992246366212174914446839829030099650475419289142931947136"
+      },
+      {
+        "query": "end",
+        "domain": 2,
+        "strip": [
+          "0",
+          "2882303761517117/5764607523034235"
+        ],
+        "group": 4,
+        "age": "age1",
+        "side": "hi",
+        "multiplicity": 1,
+        "numerator": [
+          "2882303761517117/288230376151711744",
+          "-5764607523034235/288230376151711744",
+          "0"
+        ],
+        "quotient": [
+          "-5764607523034235/288230376151711744",
+          "0",
+          "0"
+        ],
+        "exact_rational_factor": true,
+        "unfactored_disc_supported": false,
+        "factored_disc_supported": true,
+        "maximum_identity_error": "1.187387319673970058642234909038980998653210044050040184468415832072907e-70",
+        "maximum_disc_difference": "0.009597985491113035656921140853299590432695853872554976561647049193142416"
+      },
+      {
+        "query": "birth",
+        "domain": 1,
+        "strip": [
+          "288230376151712/1152921504606847",
+          "1646235444289529212179670696979114791036613332199/2005414086679971741596228201135390678403299655874"
+        ],
+        "group": 4,
+        "age": "age1",
+        "side": "hi",
+        "multiplicity": 1,
+        "numerator": [
+          "1646235444289529212179670696979114791036613332199/62856262418327468988419526574525321540291488907264",
+          "-1002707043339985870798114100567695339201649827937/31428131209163734494209763287262660770145744453632",
+          "0"
+        ],
+        "quotient": [
+          "-1002707043339985870798114100567695339201649827937/31428131209163734494209763287262660770145744453632",
+          "0",
+          "0"
+        ],
+        "exact_rational_factor": true,
+        "unfactored_disc_supported": false,
+        "factored_disc_supported": true,
+        "maximum_identity_error": "3.78693965638644153752757582353114413440423060538019908868413953072352e-70",
+        "maximum_disc_difference": "0.0172455922217050878114374076789432631671355921623534668784494425610262"
+      },
+      {
+        "query": "birth",
+        "domain": 1,
+        "strip": [
+          "1646235444289529212179670696979114791036613332199/2005414086679971741596228201135390678403299655874",
+          "1"
+        ],
+        "group": 2,
+        "age": "age1",
+        "side": "hi",
+        "multiplicity": 1,
+        "numerator": [
+          "8646911284551353/288230376151711744",
+          "-8646911284551353/288230376151711744",
+          "0"
+        ],
+        "quotient": [
+          "-8646911284551353/288230376151711744",
+          "0",
+          "0"
+        ],
+        "exact_rational_factor": true,
+        "unfactored_disc_supported": false,
+        "factored_disc_supported": true,
+        "maximum_identity_error": "1.048149427771588408628965257504038647229692775226787586146764837917619e-70",
+        "maximum_disc_difference": "0.00908221548131841685227296834748014870676647735619346776851042775348322"
+      },
+      {
+        "query": "birth",
+        "domain": 1,
+        "strip": [
+          "1646235444289529212179670696979114791036613332199/2005414086679971741596228201135390678403299655874",
+          "1"
+        ],
+        "group": 3,
+        "age": "age0",
+        "side": "hi",
+        "multiplicity": 1,
+        "numerator": [
+          "8646911284551353/288230376151711744",
+          "-8646911284551353/288230376151711744",
+          "0"
+        ],
+        "quotient": [
+          "-8646911284551353/288230376151711744",
+          "0",
+          "0"
+        ],
+        "exact_rational_factor": true,
+        "unfactored_disc_supported": false,
+        "factored_disc_supported": true,
+        "maximum_identity_error": "1.048149427771588408628965257504038647229692775226787586146764837917619e-70",
+        "maximum_disc_difference": "0.00908221548131841685227296834748014870676647735619346776851042775348322"
+      },
+      {
+        "query": "birth",
+        "domain": 1,
+        "strip": [
+          "1646235444289529212179670696979114791036613332199/2005414086679971741596228201135390678403299655874",
+          "1"
+        ],
+        "group": 3,
+        "age": "age1",
+        "side": "hi",
+        "multiplicity": 1,
+        "numerator": [
+          "-49846049841934332897632665467249/41538374868278621028243970633760768",
+          "6230756230241790531340172614487/10384593717069655257060992658440192",
+          "24923024920967170772271975009301/41538374868278621028243970633760768"
+        ],
+        "quotient": [
+          "49846049841934332897632665467249/41538374868278621028243970633760768",
+          "24923024920967170772271975009301/41538374868278621028243970633760768",
+          "0"
+        ],
+        "exact_rational_factor": true,
+        "unfactored_disc_supported": false,
+        "factored_disc_supported": true,
+        "maximum_identity_error": "2.222008835089828591176112196131020596479461929613151937011245659508013e-70",
+        "maximum_disc_difference": "0.01284419231007539238108372994400167744117851234482129766004085722021517"
+      },
+      {
+        "query": "birth",
+        "domain": 2,
+        "strip": [
+          "0",
+          "3602879701896397/36028797018963968"
+        ],
+        "group": 4,
+        "age": "age1",
+        "side": "hi",
+        "multiplicity": 1,
+        "numerator": [
+          "149657767662684457785597955163181077284652616935/62856262418327468988419526574525321540291488907264",
+          "-41538374868278618434170585268355/1744611744467701979999772104305148",
+          "0"
+        ],
+        "quotient": [
+          "-41538374868278618434170585268355/1744611744467701979999772104305148",
+          "0",
+          "0"
+        ],
+        "exact_rational_factor": true,
+        "unfactored_disc_supported": false,
+        "factored_disc_supported": true,
+        "maximum_identity_error": "3.350679965098515300025176372992780523195637301328818647590000151523823e-71",
+        "maximum_disc_difference": "0.005109601215868435019738573952167671584987914056488232512897830737366515"
+      },
+      {
+        "query": "birth",
+        "domain": 2,
+        "strip": [
+          "3602879701896397/36028797018963968",
+          "2882303761517117/5764607523034235"
+        ],
+        "group": 2,
+        "age": "age1",
+        "side": "hi",
+        "multiplicity": 1,
+        "numerator": [
+          "2882303761517117/288230376151711744",
+          "-5764607523034235/288230376151711744",
+          "0"
+        ],
+        "quotient": [
+          "-5764607523034235/288230376151711744",
+          "0",
+          "0"
+        ],
+        "exact_rational_factor": true,
+        "unfactored_disc_supported": false,
+        "factored_disc_supported": true,
+        "maximum_identity_error": "9.247616668707596286823751312379391323832820835720425091303737492616035e-71",
+        "maximum_disc_difference": "0.008584549788758526314021531365957711017415236045527192119020069048127383"
+      },
+      {
+        "query": "birth",
+        "domain": 2,
+        "strip": [
+          "3602879701896397/36028797018963968",
+          "2882303761517117/5764607523034235"
+        ],
+        "group": 3,
+        "age": "age0",
+        "side": "hi",
+        "multiplicity": 1,
+        "numerator": [
+          "2882303761517117/288230376151711744",
+          "-5764607523034235/288230376151711744",
+          "0"
+        ],
+        "quotient": [
+          "-5764607523034235/288230376151711744",
+          "0",
+          "0"
+        ],
+        "exact_rational_factor": true,
+        "unfactored_disc_supported": false,
+        "factored_disc_supported": true,
+        "maximum_identity_error": "9.247616668707596286823751312379391323832820835720425091303737492616035e-71",
+        "maximum_disc_difference": "0.008584549788758526314021531365957711017415236045527192119020069048127383"
+      },
+      {
+        "query": "birth",
+        "domain": 2,
+        "strip": [
+          "3602879701896397/36028797018963968",
+          "2882303761517117/5764607523034235"
+        ],
+        "group": 3,
+        "age": "age1",
+        "side": "hi",
+        "multiplicity": 1,
+        "numerator": [
+          "-33230699894622889559189697483873/41538374868278621028243970633760768",
+          "6230756230241793053355963941965/5192296858534827628530496329220096",
+          "33230699894622898206100982035225/41538374868278621028243970633760768"
+        ],
+        "quotient": [
+          "66461399789245790647594441036215/41538374868278621028243970633760768",
+          "33230699894622898206100982035225/41538374868278621028243970633760768",
+          "0"
+        ],
+        "exact_rational_factor": true,
+        "unfactored_disc_supported": false,
+        "factored_disc_supported": true,
+        "maximum_identity_error": "1.866149072222922902392902149755449728430367694740554888119763896084101e-70",
+        "maximum_disc_difference": "0.01214038673812939607880050942134936245821763309992067793391269084757099"
+      }
+    ],
+    "work": 192,
+    "seconds": 0.05891969986259937,
+    "input_sha256": "15303af57cc704f899b58a796184f9be6281a47497e2a16215dbd13e0e346674",
+    "script_sha256": "34cd5137d3db720b999537e94c028b3efb2e81fa8706d49db1004cab6fb7baad",
+    "birth_query": "1661534994731144755381221920216187/436152936116925494999943026076287",
+    "scope": "Exact factors at the selected native binary64 inputs. Complex samples control the derived identity/enclosure; no complete spatial/native eligibility claim.",
+    "native_factor_implementation": false,
+    "complete_spatial_enclosure_qualified": false,
+    "production_changed": false,
+    "original_periods_launched": 0,
+    "full_macro_goal_achieved": false
+  },
+  "mpmath_version": "1.3.0",
+  "input_sha256": "15303af57cc704f899b58a796184f9be6281a47497e2a16215dbd13e0e346674",
+  "diagnosis": "A real-centred disc for the independently evaluated square-root age loses the exact transformed endpoint factor. All16same-input age cases refuse that unfactored disc but support the explicitly factored analytic continuation. Complete factored-integral/native proof remains pending.",
+  "admitted_scope": "Exact Fraction divisibility at selected native binary64 inputs and conditional complex-disc controls. Samples check algebra/enclosures, not the proof. Only simple upper endpoint factors are observed.",
+  "not_admitted": "Coordinate-only transformed quadrature does not meet the unchanged256panel gate. No full reference/flux/candidate acceptance, native speed/cost or root-existence conclusion follows.",
+  "native_factor_implementation": false,
+  "complete_factored_spatial_enclosure_qualified": false,
+  "production_changed": false,
+  "original_model_periods_launched": 0,
+  "original_day66_root": "UNKNOWN",
+  "scientific_route": "C",
+  "full_macro_goal_achieved": false
+}
