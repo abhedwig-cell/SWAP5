@@ -1,6 +1,6 @@
 {
   "work_unit": "EXTERNAL_COEFFICIENT56_CDE_EXISTING_STATE_COMPOSITION",
-  "status": "EXPLICIT_SORPTION_MASS_RESIDUAL_POLICY_IMPLEMENTED_NOT_YET_COMPILED_OR_QUALIFIED",
+  "status": "CORRECTED_O0_SHORT_NATIVE_FREUNDLICH_PASS_SELECTED_RELATED_O0_O2_COHORT_PENDING",
   "baseline": "5a81ad9260fffcb4a6636714314481a4a8f87633",
   "parent_admission_data": "0caeea2b4d4c7d43c556e696185a18a960905719",
   "branch": "codex/nomacro-external-coefficient-cde56",
@@ -9,7 +9,7 @@
   "tested": "Four real original initialization/native input component contexts:8 positive calls,120 exact derivatives,64 compiled refusals PASS. Conservative O0/O2 two new3day contexts balance/cold/native-law PASS. Original reactive O0 new3day ledger/cold PASS but independently read native CML/CMSY inventory fails1e-10; not scientifically qualified.",
   "qualified": false,
   "canonical_admission": false,
-  "next_action": "Compile new corrected O0 three-day reactive feedback with explicit sorption soil policy; independently read native CML/CMSY/affine water and require both total and L1 constitutive inventory error<=1e-10. Preserve candidate failures and actual source IDs. Then O2 and related temperature/implicit contexts, finite/rollback controls and new full35; no old water55 period replay.",
+  "next_action": "Run nine explicitly selected new short3 contexts: O0 analytical/numerical conservative/reactive, O2 those four plus corrected constant reactive. Keep already positive constant conservative O0/O2 and corrected constant reactive O0 as actual prior feedback; do not replay them or any qualified old water period. Read all native-law/analytical heat checks independently, then small numerical failure controls and selected new full35.",
   "recovery_point": "This branch contract checkpoint after101f01001f exact admission import",
   "relevant_paths": [
     "app/hybrid_water/external_coefficients55.py",
@@ -34,5 +34,21 @@
   "original_phase1_data": "488b73cdd0f9abd456813118429a31898135a32a",
   "original_phase1_archive_sha256": "24e5c0ee68af9d7025b47ed5f2a2b6881756b73c85565788e4106d5f74179f15",
   "original_phase1_members": 2809,
-  "explicit_sorption_policy": "original-external-affine-cde-nonlinear-stock-polish56-v1"
+  "explicit_sorption_policy": "original-external-affine-cde-nonlinear-stock-polish56-v1",
+  "corrected_O0_short_native_inventory_max_mg_cm2": 7.815970093361102e-14,
+  "corrected_O0_short_integrated_absolute_constitutive_error_mg_cm2": 1.0112743975554395e-13,
+  "test_selection": {
+    "candidate": "94875abbbc1f0c8d765be72a8e250a53dec403bf",
+    "groups": {
+      "cde56_short_compositions": {
+        "changed_dependency": "Original external coefficient/CDE56 state and native namespace, corrected nonlinear CDE stock stopping and new analytical/numerical-heat plus explicit-water-retry compositions",
+        "scientific_claim": "Bounded short3 genuine convergence, independent water/solute and native concentration/Freundlich/analytical heat laws, complete native/user-output own continuation for the nine not-yet-tested compositions; no broad PDE or family closure",
+        "owner": "tests/nomacro_drainage/coefficient56_feedback.py and coefficient56_checkpoint_science.py",
+        "authority": "integration/f-ci/nomacro-complete01/COEFFICIENT56_DOMAIN_CONTRACT_V1.json#qualification_plan",
+        "expected_seconds": 450,
+        "existing_evidence": "Four original component contexts120 derivatives64 compiled refusals PASS. Two conservative constant O0/O2 short3/native-law passes and corrected reactive constant O0 short3/native-law PASS retained at actual earlier producers; they are not rerun. Original reactive stock failure remains separate. These do not cover the new thermal/explicit CDE compositions or corrected O2.",
+        "prior_execution": "NONE"
+      }
+    }
+  }
 }
