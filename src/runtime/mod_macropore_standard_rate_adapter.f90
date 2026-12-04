@@ -89,17 +89,21 @@ contains
     end do
   end subroutine derive_matrix_saturated_zone_view
 
-  subroutine derive_matrix_perched_zone_view(matrix,theta_s,z,dz,matrix_view,critical_under_saturated_volume_cm,view)
+  subroutine derive_matrix_perched_zone_view(matrix,theta_s,z,dz,matrix_view,critical_under_saturated_volume_cm,view,surface_connection)
     type(soil_water_physical_state_t),intent(in)::matrix
     real(real64),intent(in)::theta_s(:),z(:),dz(:),critical_under_saturated_volume_cm
     type(matrix_saturated_zone_view_t),intent(in)::matrix_view
     type(matrix_perched_zone_view_t),intent(out)::view
+    logical,intent(in),optional::surface_connection
+    logical::connect_surface
 
     integer::n,ic,scan_start,bottom_seed,node,npegwl
     real(real64)::bottom_level,water_level
     logical::flsat,found
 
     view=matrix_perched_zone_view_t()
+    connect_surface=.false.
+    if(present(surface_connection))connect_surface=surface_connection
     n=matrix%active_nodes
     if(n<=1 .or. critical_under_saturated_volume_cm<0.0_real64)return
     if(size(theta_s)/=n .or. size(z)/=n .or. size(dz)/=n .or. any(dz<=0.0_real64))return
@@ -267,7 +271,8 @@ contains
         j=j-1
       end do
 
-      if(j==0 .or. total_under_saturated>critical_volume-1.0e-8_real64)then
+      if((j==0.and.(.not.connect_surface.or..not.found_saturated)).or. &
+         total_under_saturated>critical_volume-1.0e-8_real64)then
         still_saturated=.false.
         level=ordinary_water_level(node_index)
         level_node=node_for_level(node_index,level)
@@ -324,7 +329,7 @@ contains
     perched_view%valid=.true.
     if(template%perched_detection_enabled)then
       call derive_matrix_perched_zone_view(matrix,template%unsaturated%sorptivity%theta_s,z,dz,matrix_view, &
-           template%critical_under_saturated_volume_cm,perched_view)
+           template%critical_under_saturated_volume_cm,perched_view,template%perched_surface_connection)
       if(.not.perched_view%valid)return
     end if
     request%unsaturated%sorptivity%perched_active=perched_view%active

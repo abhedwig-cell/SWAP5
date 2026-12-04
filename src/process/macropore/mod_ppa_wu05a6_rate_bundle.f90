@@ -23,6 +23,8 @@ module mod_ppa_wu05a6_rate_bundle
     type(standard_inflow_limit_request_t) :: limiter
     integer :: top_node = 1
     logical :: perched_detection_enabled = .false.
+    ! Explicit physical restoration of the original surface-cell scan priority.
+    logical :: perched_surface_connection = .false.
     real(real64) :: critical_under_saturated_volume_cm = 0.0_real64
   end type macropore_rate_bundle_request_t
 

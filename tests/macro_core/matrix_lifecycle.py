@@ -5,7 +5,7 @@ from run import command,sha
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--retry',type=Path,required=True);p.add_argument('--result-dir',type=Path,required=True);a=p.parse_args()
- d=json.loads(a.retry.read_text());assert d['complete'] and d['macro_hydraulic_profile']['parameter_id']in(509201,509301)
+ d=json.loads(a.retry.read_text());assert d['complete'] and d['macro_hydraulic_profile']['parameter_id']in(509201,509301,509401)
  assert sha(d['executable'])==d['executable_sha256']
  out=a.result_dir.resolve();out.mkdir(parents=True,exist_ok=False)
  start=d['isolated_continuation_origin']['clock_days'];end=(start+.002)+.002

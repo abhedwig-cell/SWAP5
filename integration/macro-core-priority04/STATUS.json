@@ -2,7 +2,7 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "PARTIAL_PERCHED_TANGENT_CONTEXT_AND_LIFECYCLE_QUALIFIED_NEXT_SURFACE_REFUSAL_OPEN",
+  "status": "ORIGINAL_SURFACE_BOUNDARY_DEFECT_COMPONENT_CONFIRMED_CORE_RESTORATION_QUALIFICATION_PENDING",
   "scope": "Actual original water inputs from owned day1to2plusoneDTMAX. Same production bootstrap/kernel, no new production physics or numerical policy. Original SWHEA1 heat/full period/crop rotation remain outside scope.",
   "invariants_affected": [
     1,
@@ -98,7 +98,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Diagnose the actual surface-node1refusal at2.652with unchanged physical model, source/budget policy and20sroute cap. Preserve the active-branch derivative contract; no day-specific solver patch.",
+  "next_action": "Implement one-condition physical restoration under explicit509401immutable input identity. Qualify actual509301origin transfer, same-state rates, negative/rollback/directretry and own cold under O0/O2and20sroute cap; no full-prefix relabelling.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -885,6 +885,67 @@
         "context_native_sha256": "58a9dae55ec020377378aed60d0eba8e6c6d71421181482fde5a624f10e64916",
         "own_hot_cold_native_sha256": "24be6f591cc8b595ec3807a16091d62425d880b5bfbfbdf3c5daa164a17b23cd",
         "natural_refusal_origin_sha256": "82984f8d3478e1f3034c31a4b82e60e7cad4327b0b107c15274eeffd21b43c56"
+      }
+    ]
+  },
+  "surface_connection_contract": {
+    "receipt": "integration/macro-complete01/PRIORITY04_SURFACE_CONNECTION_CONTRACT_RECEIPT.json",
+    "archive_sha256": "982eb25c8bd5aadaedf467dd73df70cc1434e2241ac8ef012e0ef7055b3f053b",
+    "scope": "Actual same-state refusal and original source component controls only; no corrected core implementation or trajectory admission.",
+    "statistics": [
+      {
+        "optimization": "O0",
+        "original_component_rows": 21,
+        "nearby_source_top_nodes": [
+          22.0,
+          22.0,
+          22.0,
+          22.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "corrected_top_nodes": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "actual_gap_deficit_cm": 0.00011186342516772418,
+        "critical_volume_cm": 0.1,
+        "negative_controls_exact": 14,
+        "point_rows_sha256": "6bf9b7bfb68f7eae77b5411b492adb54500d390bc66082110be62684c2dbecba",
+        "natural_refusal_owner_exact": true
+      },
+      {
+        "optimization": "O2",
+        "original_component_rows": 21,
+        "nearby_source_top_nodes": [
+          22.0,
+          22.0,
+          22.0,
+          22.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "corrected_top_nodes": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "actual_gap_deficit_cm": 0.00011186342516772418,
+        "critical_volume_cm": 0.1,
+        "negative_controls_exact": 14,
+        "point_rows_sha256": "6bf9b7bfb68f7eae77b5411b492adb54500d390bc66082110be62684c2dbecba",
+        "natural_refusal_owner_exact": true
       }
     ]
   }
