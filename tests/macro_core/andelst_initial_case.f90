@@ -406,15 +406,17 @@ program andelst_initial_case
     call require(status/=0,'native refuses existing file or unsupported store')
     write(*,*)'ANDELST_NATIVE_WRITE_REFUSAL_PASS ',status;stop
   endif
-  if(trim(macro_hydraulic_profile)=='matrix-origin-initial'.or.trim(macro_hydraulic_profile)=='manual-gradient-initial'.or.trim(macro_hydraulic_profile)=='surface-connected-initial')then
+  if(trim(macro_hydraulic_profile)=='matrix-origin-initial'.or.trim(macro_hydraulic_profile)=='manual-gradient-initial'.or.(trim(macro_hydraulic_profile)=='surface-connected-initial'.or.trim(macro_hydraulic_profile)=='wet-wall-initial'))then
     p%macropore%rate_template%matrix_origin_conductivity=.true.;p%parameter_set_id=509201_int64
-    if(index(trim(macro_hydraulic_profile),'manual-gradient')==1.or.index(trim(macro_hydraulic_profile),'surface-connected')==1)then
+    if(index(trim(macro_hydraulic_profile),'manual-gradient')==1.or.(index(trim(macro_hydraulic_profile),'surface-connected')==1.or.index(trim(macro_hydraulic_profile),'wet-wall')==1))then
       p%macropore%rate_template%unsaturated%entry_head_gate=.false.;p%parameter_set_id=509301_int64
     endif
-    if(index(trim(macro_hydraulic_profile),'surface-connected')==1)then
-      call configure_fmr_macropore_core_operator(p%macropore,p%swkimpl,ok)
+    if((index(trim(macro_hydraulic_profile),'surface-connected')==1.or.index(trim(macro_hydraulic_profile),'wet-wall')==1))then
+      call configure_fmr_macropore_core_operator(p%macropore,p%swkimpl,ok, &
+        wet_wall_darcy=index(trim(macro_hydraulic_profile),'wet-wall')==1)
       call require(ok,'public corrected macro operator selected before material binding')
       p%parameter_set_id=509401_int64
+      if(index(trim(macro_hydraulic_profile),'wet-wall')==1)p%parameter_set_id=509501_int64
     endif
   endif
   if(index(trim(mode),'cold')>0.or.index(trim(mode),'split-read')>0)then
@@ -425,9 +427,11 @@ program andelst_initial_case
     else if(trim(macro_hydraulic_profile)=='surface-connected-transfer')then
       p%macropore%rate_template%matrix_origin_conductivity=.true.;p%parameter_set_id=509301_int64
       p%macropore%rate_template%unsaturated%entry_head_gate=.false.
-    else if(trim(macro_hydraulic_profile)=='surface-connected-native')then
+    else if((trim(macro_hydraulic_profile)=='surface-connected-native'.or.trim(macro_hydraulic_profile)=='wet-wall-native'))then
       p%macropore%rate_template%matrix_origin_conductivity=.true.;p%parameter_set_id=509401_int64
-      call configure_fmr_macropore_core_operator(p%macropore,p%swkimpl,ok)
+      if(index(trim(macro_hydraulic_profile),'wet-wall')==1)p%parameter_set_id=509501_int64
+      call configure_fmr_macropore_core_operator(p%macropore,p%swkimpl,ok, &
+        wet_wall_darcy=index(trim(macro_hydraulic_profile),'wet-wall')==1)
       call require(ok,'public corrected operator for own native declaration')
     else if(trim(macro_hydraulic_profile)=='manual-gradient-native')then
       p%macropore%rate_template%matrix_origin_conductivity=.true.;p%parameter_set_id=509301_int64
@@ -442,22 +446,24 @@ program andelst_initial_case
   endif
   if(len_trim(macro_hydraulic_profile)>0)then
     call require(index(trim(mode),'cold')>0.or.trim(macro_hydraulic_profile)=='matrix-origin-initial'.or. &
-      trim(macro_hydraulic_profile)=='manual-gradient-initial'.or.trim(macro_hydraulic_profile)=='surface-connected-initial', &
+      trim(macro_hydraulic_profile)=='manual-gradient-initial'.or.(trim(macro_hydraulic_profile)=='surface-connected-initial'.or.trim(macro_hydraulic_profile)=='wet-wall-initial'), &
       'explicit matrix-origin profile uses declared initial/native context')
     call require(trim(macro_hydraulic_profile)=='matrix-origin-transfer'.or. &
       trim(macro_hydraulic_profile)=='matrix-origin-native'.or.trim(macro_hydraulic_profile)=='matrix-origin-initial'.or. &
       trim(macro_hydraulic_profile)=='manual-gradient-transfer'.or.trim(macro_hydraulic_profile)=='manual-gradient-native'.or. &
-      trim(macro_hydraulic_profile)=='surface-connected-transfer'.or.trim(macro_hydraulic_profile)=='surface-connected-native'.or. &
-      trim(macro_hydraulic_profile)=='manual-gradient-initial'.or.trim(macro_hydraulic_profile)=='surface-connected-initial', &
+      trim(macro_hydraulic_profile)=='surface-connected-transfer'.or.(trim(macro_hydraulic_profile)=='surface-connected-native'.or.trim(macro_hydraulic_profile)=='wet-wall-native').or. &
+      trim(macro_hydraulic_profile)=='manual-gradient-initial'.or.(trim(macro_hydraulic_profile)=='surface-connected-initial'.or.trim(macro_hydraulic_profile)=='wet-wall-initial'), &
       'known matrix-origin hydraulic profile')
     p%macropore%rate_template%matrix_origin_conductivity=.true.;p%parameter_set_id=509201_int64
-    if(index(trim(macro_hydraulic_profile),'manual-gradient')==1.or.index(trim(macro_hydraulic_profile),'surface-connected')==1)then
+    if(index(trim(macro_hydraulic_profile),'manual-gradient')==1.or.(index(trim(macro_hydraulic_profile),'surface-connected')==1.or.index(trim(macro_hydraulic_profile),'wet-wall')==1))then
       p%macropore%rate_template%unsaturated%entry_head_gate=.false.;p%parameter_set_id=509301_int64
     endif
-    if(index(trim(macro_hydraulic_profile),'surface-connected')==1)then
-      call configure_fmr_macropore_core_operator(p%macropore,p%swkimpl,ok)
+    if((index(trim(macro_hydraulic_profile),'surface-connected')==1.or.index(trim(macro_hydraulic_profile),'wet-wall')==1))then
+      call configure_fmr_macropore_core_operator(p%macropore,p%swkimpl,ok, &
+        wet_wall_darcy=index(trim(macro_hydraulic_profile),'wet-wall')==1)
       call require(ok,'public corrected macro operator selected before material binding')
       p%parameter_set_id=509401_int64
+      if(index(trim(macro_hydraulic_profile),'wet-wall')==1)p%parameter_set_id=509501_int64
     endif
     write(*,*)'ANDELST_HYDRAULIC_PROFILE ',trim(macro_hydraulic_profile),p%parameter_set_id
   endif
@@ -502,7 +508,7 @@ program andelst_initial_case
     endif
     if(day_boundary)then
       stage_count=ceiling(1.002d0/maximum_outer_step)+4
-      if(trim(macro_hydraulic_profile)=='matrix-origin-initial'.or.trim(macro_hydraulic_profile)=='manual-gradient-initial'.or.trim(macro_hydraulic_profile)=='surface-connected-initial') &
+      if(trim(macro_hydraulic_profile)=='matrix-origin-initial'.or.trim(macro_hydraulic_profile)=='manual-gradient-initial'.or.(trim(macro_hydraulic_profile)=='surface-connected-initial'.or.trim(macro_hydraulic_profile)=='wet-wall-initial')) &
         call prepare_daily_window(0d0)
       if(index(trim(mode),'cold')>0)then
         tstart=1d0;transition_started=.true.;stage_count=1

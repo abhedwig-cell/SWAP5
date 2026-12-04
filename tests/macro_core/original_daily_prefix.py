@@ -7,20 +7,20 @@ def main():
  p=argparse.ArgumentParser()
  for k in('prefix','initial','day2','day3','result-dir'):p.add_argument('--'+k,type=Path,required=True)
  p.add_argument('--last-day',type=int,required=True);a=p.parse_args();d=json.loads(a.prefix.read_text());d2=json.loads(a.day2.read_text());d3=json.loads(a.day3.read_text())
- assert all(x['complete']for x in(d,d2,d3))and d['macro_hydraulic_profile']['name']=='surface-connected-initial'and d['perched_jacobian_enabled'];assert a.last_day==66
+ assert all(x['complete']for x in(d,d2,d3))and d['macro_hydraulic_profile']['name']in('surface-connected-initial','wet-wall-initial')and d['perched_jacobian_enabled'];assert a.last_day==66
  out=a.result_dir.resolve();out.mkdir(parents=True,exist_ok=False)
  init=json.loads(a.initial.read_text());b=(a.initial.parent/'initial-context.bin').read_bytes();assert sha(a.initial.parent/'initial-context.bin')==init['payload_sha256'];f={x['name']:x for x in init['schema']}
  arrays={k:struct.unpack('<112d',b[f[k]['offset']:f[k]['offset']+f[k]['bytes']])for k in('dz','matrix_area','theta')};iw=f['water']
  storage0=math.fsum(t*z*m for t,z,m in zip(arrays['theta'],arrays['dz'],arrays['matrix_area']))+math.fsum(struct.unpack('<'+str(iw['bytes']//8)+'d',b[iw['offset']:iw['offset']+iw['bytes']]))
  def inventory(path):
   b=path.read_bytes();assert zlib.crc32(b[:-4])==struct.unpack('<I',b[-4:])[0];w=struct.unpack('<'+str((len(b)-4)//8)+'q',b[:-4]);real=lambda i:struct.unpack('<d',struct.pack('<q',w[i]))[0]
-  n=w[13];start=26+2*n;nd=w[start+2];assert(n,nd,w[3])==(112,5,509401);water=start+7+nd+4*nd*n
+  n=w[13];start=26+2*n;nd=w[start+2];assert(n,nd,w[3])==(112,5,d['macro_hydraulic_profile']['parameter_id']);water=start+7+nd+4*nd*n
   return math.fsum(arrays['dz'][i]*arrays['matrix_area'][i]*real(26+n+i)for i in range(n))+math.fsum(real(i)for i in range(water,water+nd*n))+real(24)+real(len(w)-18+3)
  def rows(text):return[list(map(float,l.split()[1:]))for l in text.splitlines()if l.strip().startswith('ANDELST_BOOTSTRAP_PERIOD ')]
  r1=next(x for run in d['runs'].values()for x in rows(run['stdout'])if x[0]==1);r2=next(x for run in d2['runs'].values()for x in rows(run['stdout'])if x[0]==2);r3=next(x for x in rows(d3['run']['stdout'])if x[0]==3)
  total_in=r1[3]+r2[3]+r3[3];total_out=r1[4]+r2[4]+r3[4]
  names=[n for n in d3['files']if n.endswith('-day-3.bin')];assert len(names)==1;origin=a.day3.parent/names[0];assert sha(origin)==d3['files'][names[0]]['sha256'];seed=inventory(origin)-storage0-total_in+total_out;assert abs(seed)<1e-9
- result=dict(scope='One declared509401original forcing trajectory, fixed parameters/policy, actual own native daily continuation. Hard20sper native route, stop on first refusal/censor or original-initial cumulative1e-9water-budget failure. No solver parameter campaign.',origin_aware_rain_clock=d.get('origin_aware_rain_clock',False),optimization=d['optimization'],parameter_id=509401,prefix_receipt_sha256=sha(a.prefix),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),start_day=3,last_selected_day=66,selected_endpoint_days=67.002,initial_inventory_cm=storage0,seed_original_initial_to_day3_residual_cm=seed,days=[],complete=False)
+ result=dict(scope='One declared509401original forcing trajectory, fixed parameters/policy, actual own native daily continuation. Hard20sper native route, stop on first refusal/censor or original-initial cumulative1e-9water-budget failure. No solver parameter campaign.',origin_aware_rain_clock=d.get('origin_aware_rain_clock',False),optimization=d['optimization'],parameter_id=d['macro_hydraulic_profile']['parameter_id'],prefix_receipt_sha256=sha(a.prefix),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),start_day=3,last_selected_day=66,selected_endpoint_days=67.002,initial_inventory_cm=storage0,seed_original_initial_to_day3_residual_cm=seed,days=[],complete=False)
  def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
  persist()
  for day in range(3,a.last_day+1):

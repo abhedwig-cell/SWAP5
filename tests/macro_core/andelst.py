@@ -37,7 +37,7 @@ def main():
     p.add_argument('--perched-fd-columns',type=int,nargs='+',default=[24,25,26,27],help='Preselected actual positive-pressure columns for the FD diagnostic')
     p.add_argument('--perched-jacobian',action='store_true',help='Explicit existing numerical tangent for fully saturated perched cells; unchanged rates and budgets')
     p.add_argument('--diagnose-perched-fd',action='store_true',help='One explicit16-rate-evaluation actual-origin FD check of existing perched derivative, no state/solver policy change')
-    p.add_argument('--macro-hydraulic-profile',choices=[x+'-'+y for x in ('matrix-origin','manual-gradient','surface-connected')for y in ('initial','transfer','native')],help='Explicit509201K(h)or509301manual-gradient initial prefix, source-state transfer or own native continuation')
+    p.add_argument('--macro-hydraulic-profile',choices=[x+'-'+y for x in ('matrix-origin','manual-gradient','surface-connected')for y in ('initial','transfer','native')]+['wet-wall-initial','wet-wall-native'],help='Explicit509201K(h)or509301manual-gradient initial prefix, source-state transfer or own native continuation')
     p.add_argument('--qualify-matrix-retry',action='store_true',help='Actual one-iteration negative-control refusal, retained-backend retry and fresh direct smaller comparison')
     p.add_argument('--original-drainage',action='store_true',help='Map actual DRAMET3/SWDIVD1 source input to existing response and trial-local partition owners')
     p.add_argument('--require-groundwater-consistency',action='store_true',help='Independent stored-water-table versus accepted head-profile invariant')
@@ -109,7 +109,7 @@ def main():
             result['original_prescribed_calendar']=prepare_original_crop_calendar(a.original_case,out/'calendar-context.bin')
             result['original_second_crop']=prepare_original_fixed_crop(a.original_case,out/'second-crop-context.bin','wintcer2.crp')
         else:assert a.trajectory_end is not None and a.continuation_origin
-        result['macro_hydraulic_profile']=dict(name=a.macro_hydraulic_profile,parameter_id=509401 if a.macro_hydraulic_profile.startswith('surface-connected')else(509301 if a.macro_hydraulic_profile.startswith('manual-gradient')else 509201),
+        result['macro_hydraulic_profile']=dict(name=a.macro_hydraulic_profile,parameter_id=509501 if a.macro_hydraulic_profile.startswith('wet-wall')else 509401 if a.macro_hydraulic_profile.startswith('surface-connected')else(509301 if a.macro_hydraulic_profile.startswith('manual-gradient')else 509201),
           source_state_transfer=a.macro_hydraulic_profile.endswith('-transfer'),entry_law_unchanged=a.macro_hydraulic_profile.startswith('matrix-origin'))
     if a.bootstrap_reference:
         assert a.qualify_day_boundary
@@ -146,7 +146,7 @@ def main():
         if label.endswith('priority04_core_case.f90'):label='tests/macro_core/andelst_initial_case.f90'
         source=ROOT/label;body=source.read_text()
         if a.diagnose_perched_fd and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':
-            assert a.continuation_origin and a.macro_hydraulic_profile and a.macro_hydraulic_profile.startswith(('manual-gradient','surface-connected'))
+            assert a.continuation_origin and a.macro_hydraulic_profile and a.macro_hydraulic_profile.startswith(('manual-gradient','surface-connected','wet-wall'))
             origin=a.continuation_origin.read_bytes();head24=struct.unpack_from('<d',origin,(26+23)*8)[0]
             marker='    if(.not.derivative%valid)return';assert body.count(marker)==1
             fd_probe='''
