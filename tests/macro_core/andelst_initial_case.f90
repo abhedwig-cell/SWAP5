@@ -1,0 +1,214 @@
+! Source-backed first Andelst hydraulic request. Preparation packet is read-only.
+! This is not a weather/crop trajectory or a legacy checkpoint import.
+program andelst_initial_case
+  use,intrinsic::iso_fortran_env,only:int64,real64
+  use mod_transaction_reference,only:transaction_state_t,TX_TEMPORAL_EXTERNAL_FULL_HALF
+  use mod_canonical_contracts,only:canonical_numerical_config_t
+  use mod_kernel_transactions,only:kernel_committed_state_t,kernel_checkpoint_t,kernel_result_t, &
+    kernel_candidate_state_t,kernel_diagnostics_t
+  use mod_fmr_runtime_core,only:fmr_logical_column_t,fmr_template_t,FMR_BACKEND_SERIALIZED_REFERENCE, &
+    FMR_OPTIONAL_STATE_LAYOUT_MACROPORE,FMR_NUMERICAL_CONTINUATION_NONE
+  use mod_fmr_checkpoint_orchestrator,only:fmr_capture_checkpoint
+  use mod_fmr_serialized_reference_backend,only:fmr_b110_physical_parameters_t,fmr_b110_physical_forcing_t, &
+    fmr_b110_physical_state_t,fmr_serialized_reference_backend_t,fmr_new_b110_committed_state, &
+    fmr_serialized_physical_observation_t
+  use mod_fmr_macropore_configuration,only:initialize_fmr_macropore_standard_config
+  use mod_macropore_single_column_runtime,only:macropore_runtime_policy_t
+  use mod_ppa_wu05a5_multi_domain_process,only:macropore_geometry_result_t,evaluate_macropore_geometry
+  use mod_macropore_standard_storage,only:macropore_standard_storage_view_t,canonicalize_macropore_standard_storage
+  use mod_macropore_dynamic_shrinkage,only:dynamic_shrinkage_config_t,prepare_initial_dynamic_crack_profile
+  use mod_b110_default_mvg_provider,only:b110_default_mvg_parameters_t,b110_default_mvg_provider_t, &
+    initialize_b110_default_mvg_parameters,bind_b110_default_mvg_provider
+  use mod_fmr_legacy_cauchy_bottom_boundary_provider,only:FMR_CAUCHY3_OK
+  use mod_fixed_flux_top_boundary_provider,only:fixed_flux_top_boundary_provider_t
+  use mod_fmr_macropore_standard_restart_file
+  implicit none
+  ! Generated declarations and read statements follow the hashed source schema.
+  include 'original_packet_declarations.inc'
+  integer,parameter::n=112,nd=5
+  type(fmr_serialized_reference_backend_t)::backend
+  type(fixed_flux_top_boundary_provider_t),target::top
+  type(fmr_b110_physical_parameters_t),target::p
+  type(fmr_b110_physical_forcing_t)::f
+  type(fmr_b110_physical_state_t)::physical
+  type(fmr_logical_column_t)::column
+  type(fmr_template_t)::template
+  type(canonical_numerical_config_t)::config
+  type(kernel_committed_state_t)::owner
+  type(kernel_checkpoint_t)::checkpoint
+  type(kernel_result_t)::result
+  type(kernel_candidate_state_t)::candidate
+  type(kernel_diagnostics_t)::diagnostics
+  type(macropore_runtime_policy_t)::policy
+  type(macropore_geometry_result_t)::geometry
+  type(macropore_standard_storage_view_t)::storage
+  type(dynamic_shrinkage_config_t)::shrink
+  type(b110_default_mvg_parameters_t),target::hp
+  type(b110_default_mvg_provider_t)::hyd
+  type(fmr_serialized_physical_observation_t)::obs
+  class(transaction_state_t),allocatable::snapshot
+  real(real64)::theta(n),k(n),cap(n),dk(n),smax(n),alpha(n),parallel(n),dt,mr,wr,h,e,md,wd,elapsed
+  real(real64),allocatable::dynamic(:),subsidence(:)
+  integer(int64)::request_header(8)
+  real(real64)::r(18),root(n),drain(1,n),ssdi(n),source(n),sink(n),original_f(n)
+  integer::u,i,l,status
+  logical::ok,available,did_commit
+  character(1024)::packet,request_path,output,capsule
+  character(32)::mode
+  call get_command_argument(1,packet);call get_command_argument(2,request_path)
+  call get_command_argument(3,mode);call get_command_argument(4,output);call get_command_argument(5,capsule)
+  open(newunit=u,file=trim(packet),access='stream',form='unformatted',status='old',action='read')
+  include 'original_packet_reads.inc'
+  close(u)
+  call require(all(o_header==[112_int64,5_int64,8_int64,42_int64,1_int64,1_int64,1_int64,1_int64,1_int64,1_int64,30_int64,4_int64,1_int64]),'original case header')
+  open(newunit=u,file=trim(request_path),access='stream',form='unformatted',status='old',action='read')
+  read(u)request_header,r,root,drain,ssdi,source,sink,original_f
+  close(u)
+  call require(all(request_header==[112_int64,1_int64,3_int64,1_int64,0_int64,0_int64,0_int64,1_int64]),'original request header')
+  call require(r(1)==o_scalars(1).and.r(2)==o_scalars(4),'request belongs to original initial clock')
+  call require(all(source==0d0).and.all(sink==0d0),'no unmapped source or sink')
+  dt=r(2)
+  p%parameter_set_id=509001_int64;p%active_nodes=n
+  p%z=o_z;p%dz=o_dz;p%node_distance=o_distance(:n);p%cofgen=o_coefficients(:24,:)
+  p%bottom_mode=3;p%swkimpl=0;p%swkmean=1;p%swsophy=0
+  p%root_extraction_active=.true.;p%macropore_active=.true.
+  ! Preselected numerical policy: original iteration/backtrack/dtmin budgets,
+  ! strict local residual as in the qualified core, no flux reduction.
+  p%max_iterations=30;p%max_backtracking=4;p%min_step_duration=o_scalars(5)
+  p%compartment_balance_tolerance=1d-12;p%total_balance_tolerance=1d-12
+  p%head_abs_tolerance=1d-12;p%head_rel_tolerance=1d-12;p%ponding_tolerance=1d-12
+  call initialize_b110_default_mvg_parameters(hp,p%cofgen)
+  call bind_b110_default_mvg_provider(hyd,hp,dt)
+  call hyd%evaluate(o_heads,theta,k,cap,dk)
+  write(*,*)'ANDELST_INITIAL_MVG ',maxval(abs(theta-o_theta))
+  call require(maxval(abs(theta-o_theta))<=1d-14,'original and typed MvG initial retention')
+  shrink%enabled=.true.;shrink%surface_crack_area_depth_supplied=.true.
+  shrink%surface_crack_area_depth_cm=-5d0
+  shrink%theta_s=p%cofgen(2,:)
+  allocate(shrink%theta_crack(n),shrink%geometry_factor(n),shrink%kim(n))
+  do i=1,n
+    l=int(o_layer(i));call require(o_shrink_kind(l)==1,'source Kim shrink law')
+    shrink%theta_crack(i)=o_theta_crack(l);shrink%geometry_factor(i)=o_geometry_factor(l)
+    shrink%kim(i)%alpha_k=o_shrink_a(l);shrink%kim(i)%beta_k=o_shrink_b(l)
+    shrink%kim(i)%gamma_k=o_shrink_c(l);shrink%kim(i)%transition_moisture_ratio=o_shrink_d(l)
+    smax(i)=o_sorption_max(l);alpha(i)=o_sorption_alpha(l);parallel(i)=o_sorption_parallel(l)
+  enddo
+  allocate(p%macropore)
+  call initialize_fmr_macropore_standard_config(p%macropore,1,o_static_volume,o_fraction,int(o_potential_bottom), &
+    o_z,o_dz,o_diameter,p%cofgen(2,:),p%cofgen(1,:),o_wall_correction,smax,alpha,k,p%cofgen(9,:), &
+    parallel,p%cofgen(3,:),o_cdarcy,1d0,o_scalars(12),1,ok,rapid_enabled=.true.,rapid_drain_type=1, &
+    rapid_drain_level_cm=o_scalars(19),rapid_area_exponent=o_scalars(18),rapid_kd_reference=o_scalars(16), &
+    rapid_resistance_reference_day=o_scalars(17),perched_enabled=.true., &
+    critical_under_saturated_volume_cm=o_scalars(13),matrix_area_fraction=o_matrix_area,shrinkage=shrink)
+  call require(ok,'source-backed standard macro configuration')
+  call prepare_initial_dynamic_crack_profile(p%macropore%shrinkage,o_theta,o_dz,o_matrix_area,1, &
+    count(o_heads<0d0),dynamic,subsidence,ok)
+  call require(ok,'source-backed initial shrink geometry')
+  write(*,*)'ANDELST_INITIAL_SHRINK ',maxval(abs(dynamic-o_dynamic_volume)),maxval(abs(subsidence-o_subsidence))
+  call require(maxval(abs(dynamic-o_dynamic_volume))<=1d-13,'original initial dynamic capacity')
+  call require(maxval(abs(subsidence-o_subsidence))<=1d-13,'original initial subsidence')
+  physical%active_nodes=n;physical%pressure_head=o_heads;physical%water_content=o_theta
+  physical%ponding_depth=o_scalars(3);physical%groundwater_level=o_scalars(2)
+  allocate(physical%macropore);call physical%macropore%initialize(nd,n,ok)
+  call require(ok,'standard macro state allocation')
+  physical%macropore%dynamic_volume_cp=o_dynamic_volume
+  call evaluate_macropore_geometry(p%macropore%geometry,o_dynamic_volume,geometry)
+  call require(geometry%valid,'source-backed initial domain geometry')
+  call require(all(geometry%bottom_domain==int(o_actual_bottom)),'original actual domain bottoms')
+  call require(maxval(abs(geometry%volume_domain_cp-o_volume))<=1d-14,'original domain capacity')
+  physical%macropore%icp_bottom_domain=int(o_actual_bottom)
+  physical%macropore%volume_domain_cp=o_volume;physical%macropore%water_domain_cp=o_water
+  physical%macropore%sorptivity=o_sorptivity;physical%macropore%theta_sorption_ref=o_theta_reference
+  physical%macropore%absorption_time=o_absorption_time
+  call canonicalize_macropore_standard_storage(physical%macropore,1,o_z,o_dz,storage,ok)
+  call require(ok,'initial native storage canonical')
+  if(trim(mode)/='cold')then
+    call fmr_new_b110_committed_state(owner,509001_int64,physical,0d0,ok)
+    call require(ok,'initial FMR owner')
+  endif
+  template%template_id=509001_int64;template%physics_topology_id=509002_int64
+  template%vertical_layout_id=509003_int64;template%state_layout_id=509004_int64
+  template%solver_interface_id=509005_int64;template%optional_state_layout_id=FMR_OPTIONAL_STATE_LAYOUT_MACROPORE
+  template%numerical_continuation_layout_id=FMR_NUMERICAL_CONTINUATION_NONE
+  template%compatible_backend_id=FMR_BACKEND_SERIALIZED_REFERENCE
+  column%column_id=509001_int64;column%template_id=template%template_id
+  column%parameter_ref=1_int64;column%state_handle=1_int64;column%forcing_handle=1_int64
+  column%backend_id=FMR_BACKEND_SERIALIZED_REFERENCE
+  f%top_flux=r(3);f%top_head=r(4);f%bottom_flux=r(5);f%bottom_head=r(6)
+  f%root_extraction_sink=root;f%drainage_flux_by_level=drain;f%subsurface_irrigation_source=ssdi
+  allocate(f%legacy_swbotb3_implicit_control)
+  call f%legacy_swbotb3_implicit_control%initialize_table(0d0,r(1),[r(1),r(1)+1d0], &
+    [-80.9d0,-80.5d0],r(8),.true.,status)
+  call require(status==FMR_CAUCHY3_OK,'original Cauchy resistance and first two table dates')
+  write(*,*)'ANDELST_INITIAL_MAPPING_PASS ',n,nd,sum(o_dz*o_matrix_area*o_theta),sum(o_water),r(3),sum(root)
+  if(trim(mode)=='mapping')stop
+  if(trim(mode)=='cold')then
+    ! A fresh process imports the exact initial FMR owner, with no legacy caches.
+    call read_fmr_macropore_standard_restart(trim(capsule),column,template,p%parameter_set_id,p%macropore,owner,status)
+    call require(status==0,'cold original initial state')
+  else
+    call write_fmr_macropore_standard_restart(trim(capsule),column,template,p%parameter_set_id,p%macropore,owner,status)
+    call require(status==0,'write original initial native state')
+  endif
+  call fmr_capture_checkpoint(owner,checkpoint,ok);call require(ok,'initial checkpoint')
+  config%transaction%temporal_mode=TX_TEMPORAL_EXTERNAL_FULL_HALF
+  config%transaction%temporal_tolerance=1d0;config%transaction%mass_tolerance=1d-9
+  config%transaction%retry_scale=.5d0;config%transaction%max_retries=4
+  config%max_committed_substeps=16;config%progress_tolerance=0d0
+  policy%enabled=.true.;policy%inner_richards_exchange_enabled=.true.;policy%max_correctors=80
+  policy%exchange_relative_tolerance=1d-10;policy%exchange_floor=1d-12;policy%damping_previous_weight=.5d0
+  policy%solver_mass_tolerance_cm=1d-9;policy%internal_exchange_tolerance_cm=1d-9
+  call backend%initialize(top);call backend%configure_macropore_policy(policy,ok)
+  call require(ok,'qualified core policy')
+  call backend%run_trial(column,template,p,owner,f,config,0d0,dt,checkpoint,result,candidate,diagnostics, &
+    trace_accepted_water_flux_substeps=.true.)
+  obs=backend%observation()
+  write(*,*)'ANDELST_INITIAL_TRIAL ',result%completed,result%status,diagnostics%headcalc_calls, &
+    diagnostics%nonlinear_iterations,diagnostics%retries,obs%solver_equation_residual_available,obs%solver_equation_residual
+  call owner%snapshot(snapshot,available);call require(available,'precommit owner')
+  select type(s=>snapshot)
+  type is(fmr_b110_physical_state_t)
+    call require(all(s%pressure_head==o_heads).and.all(s%water_content==o_theta),'trial preserves matrix owner')
+    call require(s%macropore%same_values(physical%macropore),'trial preserves complete macro owner')
+  class default
+    error stop 'unexpected owner'
+  end select
+  deallocate(snapshot)
+  if(.not.result%completed)then
+    call require(.not.candidate%ready(),'rejected trial has no candidate')
+    write(*,*)'ANDELST_INITIAL_REJECT_OWNER_PRESERVED'
+    stop 2
+  endif
+  call require(obs%solver_equation_residual_available.and.obs%solver_equation_residual<=1d-12,'full local residual')
+  call require(result%mass%complete.and.abs(result%mass%residual)<=1d-9,'complete global mass')
+  call require(obs%accepted_water_flux_trace_available,'actual accepted flux trace')
+  elapsed=0d0
+  do i=1,size(obs%accepted_water_flux_substeps)
+    associate(a=>obs%accepted_water_flux_substeps(i))
+      call require(a%t0==elapsed,'accepted chronology');elapsed=a%t1;h=a%t1-a%t0
+      md=sum(o_dz*a%matrix_area_fraction*(a%water_end-a%water_start))
+      wd=sum(a%macropore_water_end-a%macropore_water_start);e=h*sum(a%macropore_matrix_exchange_domain)
+      mr=md+h*a%top_flux-h*a%bottom_flux-e-h*sum(a%subsurface_source-a%root_sink-a%drainage_sink)
+      wr=wd-h*sum(a%macropore_vertical_face_rate(:,1))+e+ &
+        h*(sum(a%macropore_vertical_face_rate(:,n+1))+sum(a%macropore_external_outflow_rate))
+      write(*,*)'ANDELST_INITIAL_BALANCE ',i,mr,wr,md,wd,e
+      call require(abs(mr)<=1d-10.and.abs(wr)<=1d-10,'independent matrix and macro balances')
+      call require(all(a%root_sink==root),'original unscaled root sink')
+    end associate
+  enddo
+  call require(elapsed==dt,'accepted trace covers first original request')
+  call backend%commit_trial_candidate(owner,candidate,diagnostics,did_commit,status)
+  call require(did_commit,'commit accepted state')
+  call write_fmr_macropore_standard_restart(trim(output),column,template,p%parameter_set_id,p%macropore,owner,status)
+  call require(status==0,'final native state')
+  write(*,*)'ANDELST_INITIAL_PASS ',result%mass%residual
+contains
+  subroutine require(condition,message)
+    logical,intent(in)::condition
+    character(*),intent(in)::message
+    if(.not.condition)then
+      write(*,*)'ANDELST_INITIAL_FAIL ',message
+      error stop 1
+    endif
+  end subroutine
+end program

@@ -1,10 +1,10 @@
 """Original reference task1 IO exporter. Stops before any dynamic model call."""
-import argparse,hashlib,importlib.util,json,shutil,struct,zipfile,sys
+import argparse,hashlib,importlib.util,json,shutil,struct,zipfile,sys,re
 from pathlib import Path
 from run import FC,command,sha
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--reference',type=Path,required=True);p.add_argument('--authority',type=Path,required=True);p.add_argument('--selector',type=Path,required=True);p.add_argument('--build-dir',type=Path,required=True);p.add_argument('--result-dir',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--reference',type=Path,required=True);p.add_argument('--authority',type=Path,required=True);p.add_argument('--selector',type=Path,required=True);p.add_argument('--build-dir',type=Path,required=True);p.add_argument('--result-dir',type=Path,required=True);p.add_argument('--reuse-preparation',type=Path);a=p.parse_args()
     root=a.reference.resolve();build=a.build_dir.resolve();out=a.result_dir.resolve();build.mkdir(parents=True,exist_ok=False);out.mkdir(parents=True,exist_ok=False)
     meta=json.loads(a.authority.read_text());identity=meta['identity'];assert sha(FC)==identity['compiler_sha256']
     archive=root/'distribution/SWAP_4.3.1/tools/SWAP/source/SWAP.ZIP';assert sha(archive)=='1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151'
@@ -22,12 +22,18 @@ def main():
     # The donor authority already pins57 untouched original objects. Five
     # generated-owner differences are freshly compiled from verified original
     # bodies; the original main is replaced only by the IO/stop main below.
+    cache=json.loads(a.reuse_preparation.read_text()) if a.reuse_preparation else {};old_objects={Path(x['path']).name:x for x in cache.get('objects',[])}
     replace={'headcalc.o','macropore.o','swap.o','swapoutput.o','swap_csv_output.o'};linked=[]
     flags=[*identity['donor_flags'],'-I'+str(objects),'-I'+str(tt),'-J'+str(build)]
     for path in sorted(objects.glob('*.o')):
         if path.name=='swap_main.o':continue
         if path.name in replace:
-            src=selected/(path.stem+'.f90');target=build/path.name;c=command([FC,*flags,'-c',src,'-o',target],build);result['compile'].append(c);persist();assert c['returncode']==0,c
+            src=selected/(path.stem+'.f90');target=build/path.name;previous=old_objects.get(path.name)
+            if previous and previous.get('fresh_original_source')==str(src) and previous['source_sha256']==sha(src) and sha(previous['path'])==previous['sha256']:
+                assert cache['compiler_sha256']==sha(FC) and cache['authority_sha256']==sha(a.authority)
+                for module in Path(previous['path']).parent.glob('*.mod'):assert sha(module)==identity['donor_modules'][module.name]
+                linked.append(Path(previous['path']));result['objects'].append(dict(previous,reused_preparation_sha256=sha(a.reuse_preparation)));continue
+            c=command([FC,*flags,'-c',src,'-o',target],build);result['compile'].append(c);persist();assert c['returncode']==0,c
             for module in build.glob('*.mod'):assert sha(module)==identity['donor_modules'][module.name]
             linked.append(target);result['objects'].append(dict(path=str(target),sha256=sha(target),fresh_original_source=str(src),source_sha256=sha(src)))
         else:
@@ -57,7 +63,7 @@ subroutine dump_initialization()
 end subroutine
 """
     marker='!  Dynamic call to swap';assert source.count(marker)==1;source=source.replace(marker,"   call dump_initialization()\n   stop 0\n\n"+marker,1)
-    marker='end program swap_main';assert source.count(marker)==1;source=source.replace(marker,'contains\n'+routine+marker)
+    m=re.search(r'(?mi)^[ \t]*contains[ \t]*$',source);assert m;source=source[:m.end()]+'\n'+routine+source[m.end():]
     src=build/'swap_main.f90';src.write_text(source,encoding='cp1252');obj=build/'initial_main.o';c=command([FC,*flags,'-c',src,'-o',obj],build);result['compile'].append(c);persist();assert c['returncode']==0,c
     exe=build/'initialize.exe';rsp=build/'link.rsp';rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in [*linked,obj,tt/'libttutil.a','-o',exe]));c=command([FC,'@'+str(rsp)],build);result['link']=c;persist();assert c['returncode']==0,c
     run=build/'case';shutil.copytree(case,run);c=command([exe,'./swap.swp'],run);result['initialization_only']=c;persist();assert c['returncode']==0 and 'ORIGINAL_TASK1_ONLY_NO_DYNAMIC_STEP' in c['stdout'],c
