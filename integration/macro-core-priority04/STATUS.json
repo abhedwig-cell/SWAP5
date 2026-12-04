@@ -2,7 +2,7 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "IMPLEMENTED_PERSISTING_LOCALLY_PROCESS_INTERFACE_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+  "status": "IMPLEMENTED_PERSISTED_PORTABLE_O0_O2_CORE_AND_SELECTED_REFINEMENT_QUALIFIED_APPLICATION_ADMISSION_PENDING",
   "scope": "One-domain standard macro processes through existing Richards/FMR kernel; optional standard native file IO; no experimental material-history operator.",
   "invariants_affected": [
     1,
@@ -34,7 +34,14 @@
     "receipt": "integration/macro-complete01/PRIORITY04_CANONICAL_RECEIPT.json",
     "raw_archive": "integration/macro-complete01/PRIORITY04_CANONICAL_EVIDENCE.zip",
     "archive_sha256": "6c202267f34e3ace368ff46b0bcab52cf6ade95084d2f44993fd2c7e8a495cbd",
-    "portable_patch_sha256": "ce5488ed7afc50ee60e8ba0d948029c3cc61c2c89bf758f06555ffcfaae008eb"
+    "portable_patch_sha256": "ce5488ed7afc50ee60e8ba0d948029c3cc61c2c89bf758f06555ffcfaae008eb",
+    "feature_receipt": {
+      "ref": "codex/macro-complete01",
+      "path": "integration/macro-complete01/PRIORITY04_FEATURE_REFINEMENT_RECEIPT.json",
+      "sha256": "31d99f761e94b25f2a91b8423ea58f7e838551b77c84121acf4dbed390eb8ae2",
+      "archive": "PRIORITY04_FEATURE_REFINEMENT_EVIDENCE.zip",
+      "archive_sha256": "b35d1e80fe0df11bb2362e6d3954d081d30abab244211825d941786ef7c93c42"
+    }
   },
   "qualification": {
     "O0": true,
@@ -51,7 +58,10 @@
     "actual_nonlinear_rejection_direct_retry": true,
     "separate_OS_process_cold_exact": true,
     "original_canonical_dynamic_macro_off_exact": true,
-    "coherent_closure_sources": 180
+    "coherent_closure_sources": 180,
+    "portable_feature_gate_count": 18,
+    "selected_time_grid_refinement_decreases": true,
+    "grid_binding_guard_preserved": true
   },
   "test_selection": {
     "reason": "Changed macro acceptance/result/native IO; selected real physical process/interface/cold/off routes. Original coherent canonical shared-type build supplies off control. No broad campaign selected.",
@@ -70,9 +80,9 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Validate portable runner against this exact tree, then bounded time/grid refinement and a declared practical application. Revisit original Andelstday66 structurally after core envelope; preserve original day65 and histories. Select owning/admission CI only after candidate scope is stable.",
+  "next_action": "Declare and map a genuine practical application from retained original inputs onto the standard canonical FMR ownership/configuration without importing checkpoints as invented history. Inspect existing day65/day66 authority and current standard support; select one physical integrated route under20s, diagnose actual general blockers, then complete full/cold/independent applications and owning canonical admission gates.",
   "numerical_refinement_selection": {
-    "status": "PRESELECTED_BEFORE_EXECUTION",
+    "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
     "time_steps": [
       1,
@@ -87,6 +97,60 @@
     "grid_time_steps": 4,
     "criteria": "Every actual substep retains same-state1e-12 local residual, original mass/retry gates, paired matrix/macro inventories and exact gross partition. Compare adjacent refinement differences in total matrix inventory and macro stock; report pressure/memory separately. Nondecreasing differences are a negative outcome to diagnose, not a reason to fit forcing or loosen gates.",
     "route_limit_seconds": 20,
-    "notes": "Use explicit typed runtime grid; underlying HeadCalc already selects parameter_set.active_nodes and grid accessors. No legacy module-array resize or solver implementation change. Three time levels and three grids share the2cell/4step point, giving5selected routes per optimization."
+    "notes": "Use explicit typed runtime grid; underlying HeadCalc already selects parameter_set.active_nodes and grid accessors. No legacy module-array resize or solver implementation change. Three time levels and three grids share the2cell/4step point, giving5selected routes per optimization.",
+    "observed_orders": {
+      "time": {
+        "matrix": {
+          "values": [
+            0.34392807230926975,
+            0.34392807484591364,
+            0.34392807664109676
+          ],
+          "adjacent_differences_cm": [
+            2.536643894934798e-09,
+            1.7951831132734242e-09
+          ],
+          "observed_order": 0.4987899916916355
+        },
+        "macro": {
+          "values": [
+            0.20000823934329737,
+            0.200008239183845,
+            0.20000823908540533
+          ],
+          "adjacent_differences_cm": [
+            1.5945236797598739e-10,
+            9.843967307965329e-11
+          ],
+          "observed_order": 0.6958137510564019
+        }
+      },
+      "grid": {
+        "matrix": {
+          "values": [
+            0.34392807664109676,
+            0.3439280636218748,
+            0.34392806081387145
+          ],
+          "adjacent_differences_cm": [
+            1.30192219782721e-08,
+            2.8080033298572005e-09
+          ],
+          "observed_order": 2.2130266848279927
+        },
+        "macro": {
+          "values": [
+            0.20000823908540533,
+            0.2000082391099702,
+            0.20000823912158622
+          ],
+          "adjacent_differences_cm": [
+            2.456487790958306e-11,
+            1.1616013706472472e-11
+          ],
+          "observed_order": 1.080482007962919
+        }
+      }
+    }
   }
 }
