@@ -1,5 +1,29 @@
 # SWAP5 Status-A current status
 
+## Actual process57 admission; bounded calendar58 qualified (2026-12-04)
+
+PR1850 is actually admitted at `e3ec4954002fdb4e2e33f6315ccd156981a76cdf`;
+its genuine receipt is retained at `244933cbd6c15ba454f34bb7332114f684400ae6`.
+Calendar58 now has bounded selected Windows/Linux O0/O2 science:24 initial
+contexts plus the real subdaily-growth continuation and enabled-month output
+supplement total233 primary days and51 exact complete-native cold windows.
+Independent raw Git readers verify444 native control refusals, two additional
+coherent public constituent refusals,200 public endpoints and24634 native-law
+node observations. Exact37 predecessor generated/provider/input/policy
+closures avoid replaying their old full physical periods.
+
+Daily/every-prefix water maxima are3.437789e-12/1.41604725005e-11 cm;
+CDE maxima are4.0438407e-14/5.5641862e-14 mg/cm2. Original1e-10 limits,
+AGE scaled policy, original failure/censor roles and original source/build/
+checkpoint identities remain. The233/51 checkpoint is in
+`COEFFICIENT58_QUALIFICATION_RECEIPT_V1.json`, data
+`7ff38807416edb6798100cafc94054820b186804`. Actual current source C/S/M gates,
+PR and normal canonical admission still remain. Fixed RC3 readiness stays
+bounded; functional completeness is PARTIAL_DENOMINATOR_UNKNOWN and whole
+scientific equivalence NOT_QUALIFIED. SWTILL1/SWBOTB9 is excluded, not backlog.
+No universal all-stress or heat-energy/PDE equivalence is claimed. Earlier
+sections below are retained historical checkpoints.
+
 ## Actual CDE56 canonical admission; process57 selected (2026-12-04)
 
 PR1849 is canonically admitted at `33000391f7a654756ba63d07b06fd9730536bb08`.
@@ -553,11 +577,11 @@ historical evidence under their named model and qualification boundaries.
 
 The private Andelst V9 research executable admitted through PR1617 completes 481 days (1998-01-01 through 1999-04-26 inclusive) from the unchanged original inputs and initialization in 11218.890 s. All 241,566 source intervals complete. The maximum absolute daily water residual is 4.731912e-12 cm. Strict same-executable own day 365 to 367 reproduces all 1,005 progress rows and the complete native checkpoint byte for byte. The original sharp historical model remains open, and production-default and whole-science gates remain separate. See [joint contact research](../science/ANDELST_JOINT_CONTACT_RESEARCH.md) and `integration/dataqual15/TRANSITION65_RECOVERY_20261106.json`.
 
-Private Andelst V8 completed 256 original-input days, then was deliberately censored after 6228.331 s while source 256.869â€“256.871 advanced internally at near-machine clock increments. The exact own event checkpoint reproduces all 445 prior source rows. Private V9 makes the upper wet support vanish continuously when the first node reaches zero above an unsaturated neighbor. Read-only replays reach day 257 and day 301 with unchanged guards. Historical sharp Andelst481, default production admission and whole science remain open. See [joint contact research](../science/ANDELST_JOINT_CONTACT_RESEARCH.md) and `integration/dataqual15/TRANSITION65_RECOVERY_20261106.json`.
+Private Andelst V8 completed 256 original-input days, then was deliberately censored after 6228.331 s while source 256.869Ã¢â‚¬â€œ256.871 advanced internally at near-machine clock increments. The exact own event checkpoint reproduces all 445 prior source rows. Private V9 makes the upper wet support vanish continuously when the first node reaches zero above an unsaturated neighbor. Read-only replays reach day 257 and day 301 with unchanged guards. Historical sharp Andelst481, default production admission and whole science remain open. See [joint contact research](../science/ANDELST_JOINT_CONTACT_RESEARCH.md) and `integration/dataqual15/TRANSITION65_RECOVERY_20261106.json`.
 
 Private Andelst V8 uses physical undersaturation volume for drainage connectivity, publishes macro exchange through the converged inner rate owner, and projects drainage from the current candidate surface. All 349 real read-only source intervals from the V7 rollback to day 301 complete with all original guards; O0/O2 source controls and day-one preservation pass. The V8 fresh run was censored; the successor is described above. Historical sharp Andelst481, production-default admission and whole science remain open. See [joint contact research](../science/ANDELST_JOINT_CONTACT_RESEARCH.md) and `integration/dataqual15/TRANSITION65_RECOVERY_20261106.json`.
 
-Private Andelst V7 solves the measured last-negative-node connectivity transition in the coupled residual, pivots the exact zero-head constraint between limiting nodes, preserves the accepted projection, and refreshes the unchanged total-balance check from the actual candidate. Both pond-donor owners retain bounded positive analytic amounts; a positively ponded connected profile uses its actual free surface. Final Windows O0/O2 pass the actual256.873 source plus two neighbors with byte-exact progress/cost; the read-only67-source replay reaches257. Day-one O0/O2 physical state and all4CSV match. The private Andelst V7 research source is admitted at PR1614 (`1940cebc0`). The fresh original-input run passes the V6 refusal at 256.873 and naturally refuses at 300.317 to 300.319 after 300 complete days in 6787.053 s. Maximum absolute daily water residual is 9.41629e-12 cm. Strict own 3â€“4 and 256â€“257 reproduce all 504 and 514 progress rows respectively, plus the complete final checkpoints. The year continuation did not start. Full481, historical equivalence, production-default and whole-science claims remain open. This remains bounded corrected research; no default activation, historical481 or whole-science claim. See [joint contact research](../science/ANDELST_JOINT_CONTACT_RESEARCH.md) and `integration/dataqual15/TRANSITION65_RECOVERY_20261106.json`.
+Private Andelst V7 solves the measured last-negative-node connectivity transition in the coupled residual, pivots the exact zero-head constraint between limiting nodes, preserves the accepted projection, and refreshes the unchanged total-balance check from the actual candidate. Both pond-donor owners retain bounded positive analytic amounts; a positively ponded connected profile uses its actual free surface. Final Windows O0/O2 pass the actual256.873 source plus two neighbors with byte-exact progress/cost; the read-only67-source replay reaches257. Day-one O0/O2 physical state and all4CSV match. The private Andelst V7 research source is admitted at PR1614 (`1940cebc0`). The fresh original-input run passes the V6 refusal at 256.873 and naturally refuses at 300.317 to 300.319 after 300 complete days in 6787.053 s. Maximum absolute daily water residual is 9.41629e-12 cm. Strict own 3Ã¢â‚¬â€œ4 and 256Ã¢â‚¬â€œ257 reproduce all 504 and 514 progress rows respectively, plus the complete final checkpoints. The year continuation did not start. Full481, historical equivalence, production-default and whole-science claims remain open. This remains bounded corrected research; no default activation, historical481 or whole-science claim. See [joint contact research](../science/ANDELST_JOINT_CONTACT_RESEARCH.md) and `integration/dataqual15/TRANSITION65_RECOVERY_20261106.json`.
 
 The Andelst source endpoint, bounded outflow quotient and exact committed rain-phase successors are production-admitted through PR1601 (`d32ebe55c`), PR1602 (`111ed331a`) and PR1605 (`79cceedb8`). Private lower-contact V5 is admitted at PR1606 (`912f1dabb`) for its bounded contracts/native source scope. Its original-input481 request naturally fails after256 days in6297.016s at256.742-to256.743; maximum daily water residual is3.39493e-12cm. Strict own3-to4 and245-to246 are byte-exact, including complete final streams; year restart never starts. A distinct zero-head saturated-transfer jump brackets five actual residuals. Private V6 solves that action in the same conservative bordered system and restores the full saved surface tuple after rejected trials. All contact contracts and the actual failed source plus two following sources pass O0/O2 with byte-exact progress/cost. V6 strict own3-to4 passes in168.399s with all504 progress rows and the complete day4 stream byte-exact. Bounded V6 private contact/rollback research is admitted at PR1610 (`3aa9b8ee3`). Its fresh original-initialization request crosses the previous256.742 refusal, then naturally refuses a distinct256.873-to256.875 source after6141.923s with256 completed days. The new actual one-sided audit isolates a nonlocal drainage jump as the final negative head reaches zero. Own256-to257/year365-to367 never start; full481 and production-default admission remain open. Historical Andelst481 remains open; counts stay2/3 original projects and0/3 whole science. See [joint contact research](../science/ANDELST_JOINT_CONTACT_RESEARCH.md), [source phases/events](../science/SOURCE_EVENT_ENDPOINTS.md), and `integration/dataqual15/TRANSITION65_RECOVERY_20261106.json`.
 
@@ -797,9 +821,9 @@ DATAQUAL07 canonically integrated by PR1467 (actual merge
 macropore stock policy: outgoing fluxes respect available water and redistributed
 input respects remaining capacity. The reproduced1.33 trace rejection is repaired
 without relaxed balance/trace/temporal tolerances. Final-source53 scenario rows/60
-native processes yield6 extra water-qualified configurations,77â†’83; all6 also pass
+native processes yield6 extra water-qualified configurations,77Ã¢â€ â€™83; all6 also pass
 paired legacy policy at the same60s budget, so this count gain is expanded execution,
-not code-only attribution. Deduplicated DATAQUAL05â€“07 days83.050â†’93.6185;151 distinct
+not code-only attribution. Deduplicated DATAQUAL05Ã¢â‚¬â€œ07 days83.050Ã¢â€ â€™93.6185;151 distinct
 configurations started, all variants of one original project. Two O0/O2 and split
 restarts are exact; both2day predecessor routes remain exact. Original integral
 reaches2.748 but still fails the next window with exact rollback. No full431 parity,
@@ -813,7 +837,7 @@ Selected hosted canonical feedback and documentation pass; no full numerical F-C
 Original MPVOLUME variable surface conductivity now uses residual candidate area;
 production fixed-cap streams/payload remain exact.76 primary executions yield49
 extra successful configurations, taking the DATAQUAL05+06 distinct water-qualified
-count28â†’77 and distinct started85â†’151. Six initially uncapped THETCRMP0 cases also
+count28Ã¢â€ â€™77 and distinct started85Ã¢â€ â€™151. Six initially uncapped THETCRMP0 cases also
 complete the wet target, including positive pond transfer and exact selected O0/O2/restart. All32 new root/LAI/drainage compositions
 complete1.054days; stronger rain cases remain censored/failed. Current full/split
 and O0/O2 endpoints, eight native controls and affected FCI93 oracles pass.
@@ -1793,7 +1817,7 @@ The current Status-A denominator includes the following capability families with
 | Groundwater Coupling v1 | The admitted groundwater chain includes the bounded internal coupling contract and the current external gateway boundary. Coupling publication follows the accepted-state contract. |
 | External groundwater gateway | Gateway v1 is the admitted structural external-coupling seam. Its existence does not itself admit a broad concrete MODFLOW backend or arbitrary external-backend semantics. |
 | F-PE11 performance closure | F-PE11 preserves the already admitted call-local surface-evaporation allocation/scaling semantics. Its current-head closure was a `NO_OP`: no production/reference mutation was required. It is not a blanket whole-model, MultiSWAP or portable speed guarantee. |
-| Permanent testbank / qualification | The current Status-A release-readiness authority inherits same-tree permanent baseline, smoke, kernel, transactional, independent-oracle, mixed-smoke and numerical suites plus capability-specific moving-current evidence. Earlier [`F-TB11_CURRENT_CANONICAL_PERMANENT_PRESERVATION.md`](../testbank/F-TB11_CURRENT_CANONICAL_PERMANENT_PRESERVATION.md) remains an important permanent-testbank architecture/snapshot, but it is explicitly bound to older canonical `379afd11â€¦` and is not itself the preservation authority for `992a5c657â€¦`. |
+| Permanent testbank / qualification | The current Status-A release-readiness authority inherits same-tree permanent baseline, smoke, kernel, transactional, independent-oracle, mixed-smoke and numerical suites plus capability-specific moving-current evidence. Earlier [`F-TB11_CURRENT_CANONICAL_PERMANENT_PRESERVATION.md`](../testbank/F-TB11_CURRENT_CANONICAL_PERMANENT_PRESERVATION.md) remains an important permanent-testbank architecture/snapshot, but it is explicitly bound to older canonical `379afd11Ã¢â‚¬Â¦` and is not itself the preservation authority for `992a5c657Ã¢â‚¬Â¦`. |
 
 ## Current preservation authority
 
@@ -1807,7 +1831,7 @@ For the pinned scientific production tree, the release-readiness record inherits
 - `tests/run-mixed-smoke.sh`
 - `tests/run-numerical.sh`
 
-Restricted Snow also has an exact-head preservation workflow on `50346642â€¦`. F-PE11 uses dependency-aware current-head preservation: its close authority records no relevant production/reference dependency change and therefore no duplicate admission or benchmark rerun was required.
+Restricted Snow also has an exact-head preservation workflow on `50346642Ã¢â‚¬Â¦`. F-PE11 uses dependency-aware current-head preservation: its close authority records no relevant production/reference dependency change and therefore no duplicate admission or benchmark rerun was required.
 
 This distinction matters because a permanent-testbank document can be architecturally authoritative for its recorded snapshot while not automatically covering a later canonical head.
 

@@ -1,9 +1,9 @@
 {
   "work_unit": "SWAP5-NOMACRO-COMPLETE01",
   "baseline": "b6dc588ef283fc141cb2d6b942c29912ba6bde96",
-  "canonical": "5a81ad9260fffcb4a6636714314481a4a8f87633",
-  "branch": "codex/nomacro-external-coefficient-cde56",
-  "last_commit": "bc4de84e791efeb2811efc5e49a5a63d40c16b5c",
+  "canonical": "e3ec4954002fdb4e2e33f6315ccd156981a76cdf",
+  "branch": "codex/nomacro-external-coefficient-calendar58",
+  "last_commit": "40df08b7040720af1e6ecf46d312413ea0ecbf54",
   "status": "PARTIAL",
   "functional_completeness": "PARTIAL",
   "scientific_equivalence": "NOT_QUALIFIED",
@@ -388,7 +388,7 @@
   "qualified_ubuntu_carrier": "8110b4e8bdb6ff1fc9d05e0414c0fecf7b93869e",
   "canonical_pulse_baseline": "fd162a1ea22c41e798a431f39957aaff9c173e46",
   "prior_qualified_source": "b97a04d2c9509e4aa49a29a9a582df2ac4dd33d2",
-  "last_commit_role": "PRECEDING_PERSISTED_CHECKPOINT_NOT_SCIENTIFIC_PRODUCER",
+  "last_commit_role": "Actually checked scientific method checkpoint, not a claim of self-referential current HEAD",
   "qualified_chemical_runtime": "0de849d96cb4e81af2f08a07cac6a48fd5a73ff8",
   "qualified_chemical_ubuntu_carrier": "6e749382691e7a8446eadb6dec0681f292277934",
   "chemical_sealed_proof": "6514334fb843f820da9e981bfb45d36bad36bf01",
@@ -40647,15 +40647,42 @@
     "admission_receipt": "COEFFICIENT57_MERGE_RECEIPT_V1.json"
   },
   "external_calendar58_current_work": {
-    "status": "EXPERIMENTAL_DISPATCH_AND_EXACT_CDE_SOURCE_COMPOSITION_IMPLEMENTED_UNQUALIFIED",
-    "actual_parent": "e3ec4954002fdb4e2e33f6315ccd156981a76cdf",
-    "parent_admission_data": "244933cbd6c15ba454f34bb7332114f684400ae6",
-    "prospective_selection": "COEFFICIENT58_PROSPECTIVE_CALENDAR_SELECTION_V3.md",
-    "physical_timestep_dependency": "Original NPRINTDAY affects dtEventPrint; new joint time/native evidence required",
-    "compiler_executions": 0,
-    "model_executions": 0,
+    "status": "BOUNDED_CURRENT_CALENDAR58_SCIENCE_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+    "actual_previous_canonical": "e3ec4954002fdb4e2e33f6315ccd156981a76cdf",
+    "actual_previous_admission_data": "244933cbd6c15ba454f34bb7332114f684400ae6",
+    "actual_qualified_data": "7ff38807416edb6798100cafc94054820b186804",
+    "actual_qualified_method_checkpoint": "40df08b7040720af1e6ecf46d312413ea0ecbf54",
+    "receipt_sha256": "04605eff42c558d748158a003814652edfad541fcfc74f91a9f7f937bce1739c",
+    "selected_dual_host_O0_O2_contexts": 24,
+    "actual_primary_days": 233,
+    "actual_exact_full_native_cold_windows": 51,
+    "compiled_native_control_refusals": 444,
+    "additional_coherent_public_native_refusals": 2,
+    "public_endpoints": 200,
+    "source_only_prior_contexts_preserved": 37,
+    "maximum_daily_water_cm": "3.437789E-12",
+    "maximum_every_prefix_water_cm": "1.41604725005E-11",
+    "maximum_daily_CDE_mg_cm2": "4.0438407E-14",
+    "maximum_every_prefix_CDE_mg_cm2": "5.5641862E-14",
+    "actual_subdaily_growth_observed": true,
+    "original_disabled_monthly_output_not_enabled_output_proof": true,
+    "enabled_monthly_CDE_four_day_output_supplement": true,
+    "old_primary_periods_reexecuted": 0,
+    "original_failures_and_timeouts_retained": true,
     "canonical_admission": false,
-    "excluded_tillage9_model_periods": 0,
-    "native_source_interface_feedback": "PENDING_SOURCE_ONLY_AND_ORIGINAL_INPUT_VALIDATION"
+    "full_heat_energy_PDE_equivalence_claimed": false,
+    "all_stress_claimed": false,
+    "tillage1_bottom9": "EXCLUDED_USER_SCOPE_NOT_BACKLOG_ZERO_MODEL_SELECTIONS",
+    "remaining_current_batch_limits": [
+      "clock+monthly combination outside first58 batch",
+      "SWKMEAN7 separate original external-matrix input; original readswap explicitly forbids implicit7"
+    ],
+    "whole_historical_family_closed": "UNKNOWN"
+  },
+  "process57_actual_admission": {
+    "status": "ACTUAL_CANONICAL_ADMITTED",
+    "canonical": "e3ec4954002fdb4e2e33f6315ccd156981a76cdf",
+    "PR": 1850,
+    "admission_data": "244933cbd6c15ba454f34bb7332114f684400ae6"
   }
 }
