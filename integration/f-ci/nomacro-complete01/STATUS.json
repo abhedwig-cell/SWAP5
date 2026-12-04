@@ -40611,7 +40611,7 @@
     "exact_native_user_output_cold_windows": 84,
     "current55_source_owner_sealed": false
   },
-  "last_reconciled_head": "5a81ad9260fffcb4a6636714314481a4a8f87633",
+  "last_reconciled_head": "e3ec4954002fdb4e2e33f6315ccd156981a76cdf",
   "bounded_external_coefficient_CDE56": {
     "status": "SCIENTIFICALLY_QUALIFIED_ACTUAL_GIT_DUAL_HOST_CURRENT_SOURCE_ADMISSION_PENDING",
     "actual_parent": "5a81ad9260fffcb4a6636714314481a4a8f87633",
@@ -40628,7 +40628,7 @@
     "excluded_tillage9_model_periods": 0
   },
   "bounded_external_coefficient_process57": {
-    "status": "BOUNDED_SELECTED_DUAL_HOST_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+    "status": "ADMITTED_BOUNDED_SELECTED_DUAL_HOST",
     "actual_parent": "33000391f7a654756ba63d07b06fd9730536bb08",
     "qualification_data": "48bf6d200952440b48acaa0209ee6242fd00eb28",
     "receipt_sha256": "67476b85f097d5185b024094b41a477cb6ba6d047d5dab03bf908198d883d0b6",
@@ -40639,6 +40639,21 @@
     "original_failed_policies_retained": true,
     "implicit_AGE_qualified": false,
     "whole_heat_energy_PDE_equivalence": false,
+    "canonical_admission": true,
+    "excluded_tillage9_model_periods": 0,
+    "actual_merge": "e3ec4954002fdb4e2e33f6315ccd156981a76cdf",
+    "actual_PR": 1850,
+    "admission_data": "244933cbd6c15ba454f34bb7332114f684400ae6",
+    "admission_receipt": "COEFFICIENT57_MERGE_RECEIPT_V1.json"
+  },
+  "external_calendar58_current_work": {
+    "status": "DESCRIPTOR_AND_PROSPECTIVE_SELECTION_ONLY_NOT_ACTIVATED_OR_QUALIFIED",
+    "actual_parent": "e3ec4954002fdb4e2e33f6315ccd156981a76cdf",
+    "parent_admission_data": "244933cbd6c15ba454f34bb7332114f684400ae6",
+    "prospective_selection": "COEFFICIENT58_PROSPECTIVE_CALENDAR_SELECTION_V2.md",
+    "physical_timestep_dependency": "Original NPRINTDAY affects dtEventPrint; new joint time/native evidence required",
+    "compiler_executions": 0,
+    "model_executions": 0,
     "canonical_admission": false,
     "excluded_tillage9_model_periods": 0
   }
