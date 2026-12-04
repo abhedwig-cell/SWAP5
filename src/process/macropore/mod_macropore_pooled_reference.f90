@@ -59,9 +59,18 @@ module mod_macropore_pooled_reference
   public::evaluate_pooled_reference_enclosed
   public::evaluate_pooled_reference_factored
   public::evaluate_pooled_reference_window
+  public::evaluate_pooled_reference_birth_window
   public::complete_pooled_reference_candidate
   public::evaluate_pooled_point_clock,bound_pooled_reference_query_time
   interface
+    module subroutine evaluate_pooled_reference_birth_window(context,window_begin,query_day,absolute_tolerance,result,work_limit,panel_limit)
+      type(pooled_reference_context_t),intent(in)::context
+      real(real128),intent(in)::window_begin,query_day
+      real(real64),intent(in)::absolute_tolerance
+      type(pooled_reference_enclosure_report_t),intent(out)::result
+      integer,intent(in)::work_limit
+      integer,intent(in),optional::panel_limit
+    end subroutine
     module subroutine evaluate_pooled_reference_window(context,window_begin,query_day,absolute_tolerance,result,work_limit,panel_limit,factor_uses)
       type(pooled_reference_context_t),intent(in)::context
       real(real128),intent(in)::window_begin,query_day

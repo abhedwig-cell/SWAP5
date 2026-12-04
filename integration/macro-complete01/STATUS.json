@@ -2426,5 +2426,35 @@
     "whole_coupled_source_qualified": false,
     "production_changed": false,
     "original_periods_launched": 0
+  },
+  "science03_pooled_native_birth_window": {
+    "archive": "SCIENCE03_POOLED_NATIVE_BIRTH_WINDOW_EVIDENCE.zip",
+    "sha256": "db9016018a14c6a98a196d3a2e640e0cc08f9c48dfab95bee48bf7fd37ede3b1",
+    "bytes": 18158672,
+    "logical_files": 1076,
+    "new_blobs": 70,
+    "external_files": 912,
+    "verification": "All actual new/external members read and SHA256-checked; all owner archives SHA256-checked.",
+    "full_macro_goal_achieved": false,
+    "qualification": "SCIENCE03_POOLED_NATIVE_BIRTH_WINDOW_QUALIFICATION.json",
+    "selected_source_work": [
+      229,
+      261
+    ],
+    "selected_total_work": [
+      372,
+      404
+    ],
+    "selected_panels": [
+      7,
+      8
+    ],
+    "maximum_depth": 2,
+    "late_limit": 371,
+    "late_refusal_work": 372,
+    "generic_route_exact": true,
+    "automatic_dispatch": false,
+    "current198_runtime_integration": false,
+    "original_periods_launched": 0
   }
 }
