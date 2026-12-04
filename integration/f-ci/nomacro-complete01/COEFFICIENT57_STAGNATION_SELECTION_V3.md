@@ -25,7 +25,7 @@ Before v4 execution: compile the exact production loop with the two Windows
 and actual Linux scalar fixtures on O0/O2, preserving original failures and
 genuine negative/nonfinite/exhaustion controls. Select only the two affected
 reactive groundwater compositions, fresh O0/O2 Windows/Linux120days and cold
-63→67,102→106,110→114, native law at111 and public corrected-step replay.
+63→67,102→106,110→118, native law at115 and public114→118 corrected-step replay.
 New numerical code selects these affected trials, not a new HEAD alone.
 Do not repeat unrelated water or AGE campaigns. Bind all unchanged-provider
 inheritance to the37 exact source/object/input/policy comparisons and explicit

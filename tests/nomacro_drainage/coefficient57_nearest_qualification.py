@@ -38,12 +38,12 @@ def main():
    if not retained:
     build.parent.mkdir();run([sys.executable,'-B',R/'tests/nomacro_drainage/coefficient57_feedback.py','--inputs',inputs,'--reference-work',a.reference_work,'--build',build.parent,'--output',profile,'--optimization',a.optimization,'--days','120',*options],'c'+str(index)+'-primary')
    raw=(profile/'RESULT.json').read_bytes();full=json.loads(raw);assert full['status']=='BOUNDED_EXTERNAL_PROCESS57_MODEL_BALANCE_EXACT_OWN_COLD_USER_OUTPUT_PASS_NOT_ADMITTED' and full['days']==120 and full['optimization']==a.optimization
-   assert [(v['start'],v['end']) for v in full['own_cold']]==[(63,67),(102,106),(110,114)]
+   assert [(v['start'],v['end']) for v in full['own_cold']]==[(63,67),(102,106),(110,118)]
    row.update(actual_original_model_producer=full['actual_source'],actual_BUILD_sha256=H((build/'BUILD.json').read_bytes()),actual_profile_result_sha256=H(raw),independent_native_laws=observe(profile,build,inputs),activity=activity(profile));assert row['actual_BUILD_sha256']==full['actual_BUILD_sha256'];save()
-   for script,label,extra in [('coefficient57_integrated_native_controls.py','native',['--day','111']),('coefficient56_native_stock_probe.py','constitutive',['--day','111','--expect-refusal']),('coefficient57_extended_public_transactions.py','public',[])]:
+   for script,label,extra in [('coefficient57_integrated_native_controls.py','native',['--day','115']),('coefficient56_native_stock_probe.py','constitutive',['--day','115','--expect-refusal']),('coefficient57_extended_public_transactions.py','public',[])]:
     output=a.output/('c'+str(index)+'-'+label);run([sys.executable,'-B',R/'tests/nomacro_drainage'/script,'--inputs',inputs,'--reference-work',a.reference_work,'--build',build,'--profile',profile,'--output',output,*options,*extra],'c'+str(index)+'-'+label)
     row[label]=json.loads((output/'RESULT.json').read_bytes());save()
-   assert row['public']['support_C_compiler_executions']==2 and row['public']['physical_Fortran_compiler_executions']==0 and row['public']['actual_public_window']==[110,114]
+   assert row['public']['support_C_compiler_executions']==2 and row['public']['physical_Fortran_compiler_executions']==0 and row['public']['actual_public_window']==[114,118]
    row['status']='ACTUAL120_GROWTH_SHARED_NATIVE_AND_PUBLIC_CORRECTED_INVERSE_PASS';save();print('NEAREST57_CONTEXT_PASS',a.optimization,name,flush=True)
   q.update(status='TWO_NEAREST57_REACTIVE_GROUNDWATER120_GROWTH_COLD_NATIVE_CONSTITUENT_AND_PUBLIC_CONTROLS_PASS_NOT_ADMITTED',primary_days=240,exact_cold_windows=6,compiled_input_refusals=34,compiled_state_refusals=2,genuine_compiled_controls=8,valid_other_native_dynamic_states=2,early_public_structural_refusals=32,public_endpoints=24,public_one_day_physical_trials=12,public_accepted_days=8,support_C_compiler_executions=4,physical_Fortran_compiler_executions_in_public=0)
  except Exception as error:q.update(status='FAILED_NEAREST57_HOST_QUALIFICATION_NOT_QUALIFIED',error=repr(error),traceback=traceback.format_exc());raise

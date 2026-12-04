@@ -26,9 +26,9 @@ def main():
   with (a.output/'build.stdout').open('xb') as out,(a.output/'build.stderr').open('xb') as err:run=subprocess.run(list(map(str,cmd)),cwd=R,stdout=out,stderr=err,timeout=300)
   q['commands'].append(dict(command=list(map(str,cmd)),returncode=run.returncode,seconds=time.perf_counter()-started));save();run.check_returncode()
   bundle=Path(q['bundle']);meta,_=m.validate_bundle(bundle,a.reference_work,project);q['actual_BUILD_sha256']=H((bundle/'BUILD.json').read_bytes());save()
-  windows=[(63,67),(102,106),(110,114)] if a.days==120 else [(2,4),(7,9),(30,34)] if a.days==35 else [(1,a.days)]
+  windows=[(63,67),(102,106),(110,118)] if a.days==120 else [(2,4),(7,9),(30,34)] if a.days==35 else [(1,a.days)]
   cuts={1,a.days}|{day for window in windows for day in window}
-  q['trajectory'],data=m.trajectory(bundle,a.reference_work,project,a.output/'trajectory',a.days,cuts|({7,9,34,35,111} if a.days==120 else set()),900 if a.days==120 else 300);save()
+  q['trajectory'],data=m.trajectory(bundle,a.reference_work,project,a.output/'trajectory',a.days,cuts|({7,9,34,35,111,115} if a.days==120 else set()),900 if a.days==120 else 300);save()
   prefix=Decimal(0);daily=Decimal(0);worst=Decimal(0)
   with localcontext() as context:
    context.prec=80
