@@ -39,7 +39,10 @@ def checkpoint(raw,meta,parameters,day):
   f=F.unpack(native[-F.size:]);assert f[0]==b'S5KAV060' and list(f[1:7])==list(f[7:13])==parameters['header']
   assert f[13]==f[14]==parameters['sha256'].encode()
   expected=meta['identity']['mean7_table60'];assert f[15]==f[16]==expected['input_binding'].encode()
-  identity=meta['identity'];binding=H(json.dumps(dict(inputs=sorted(meta['inputs'].items()),soil=identity['soil_table_policy'],time=identity['time_step_policy'],water=identity['water_polish_policy'],nodes=meta['project']['nodes'],policy='original-explicit-mean7-little-endian-record32-input60-v1'),sort_keys=True,separators=(',',':')).encode());assert binding==expected['input_binding']
+  identity=meta['identity'];assert identity['soil_table_policy'] is None
+  # BUILD uses null for unchanged original TSPACK; the project policy has an
+  # explicit name in its native-input binding. Do not equate null to any policy.
+  binding=H(json.dumps(dict(inputs=sorted(meta['inputs'].items()),soil='original-tspack-v1',time=identity['time_step_policy'],water=identity['water_polish_policy'],nodes=meta['project']['nodes'],policy='original-explicit-mean7-little-endian-record32-input60-v1'),sort_keys=True,separators=(',',':')).encode());assert binding==expected['input_binding']
   assert expected['input_sha256']==parameters['sha256'] and expected['header']==parameters['header']
   assert math.isfinite(f[17]) and f[17]==f[18] and f[19]==332
   # Receipt and serialized original clock must identify the same accepted day.
