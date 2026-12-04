@@ -33,6 +33,7 @@ def main():
     p.add_argument('--diagnose-entry',action='store_true',help='IO-only actual node48entry-branch operator contributions in the isolated refusal')
     p.add_argument('--origin-aware-rain-clock',action='store_true',help='Explicit origin-aware original lexical rainfall frame and independent Rutter source IDs')
     p.add_argument('--diagnose-mass',action='store_true',help='IO-only existing full/half transaction inventories, external flux totals and completeness masks')
+    p.add_argument('--diagnose-temporal',action='store_true',help='IO-only actual macro full/half error components and source/topology guards')
     p.add_argument('--diagnose-surface',action='store_true',help='IO-only current surface residual/Jacobian and macro operator states in the actual refusal')
     p.add_argument('--diagnose-work',action='store_true',help='IO-only existing kernel work counters and accepted trace intervals; no extra physical evaluations')
     p.add_argument('--perched-fd-iterations',action='store_true',help='Observe every full-DTMAX tangent, within the same hard20s route; no state writes')
@@ -155,6 +156,25 @@ def main():
         label=old['source'].replace('tests/macro_complete01/','tests/macro_core/')
         if label.endswith('priority04_core_case.f90'):label='tests/macro_core/andelst_initial_case.f90'
         source=ROOT/label;body=source.read_text()
+        if a.diagnose_temporal and label=='src/runtime/mod_fmr_serialized_reference_backend.f90':
+            begin=body.index('  real(real64) function fmr_macropore_physical_temporal_error(');end=body.index('  end function fmr_macropore_physical_temporal_error',begin)
+            part=body[begin:end]
+            old='        if (any(full%macropore%icp_bottom_domain /= half%macropore%icp_bottom_domain)) return';assert part.count(old)==1
+            part=part.replace(old,"        if (any(full%macropore%icp_bottom_domain /= half%macropore%icp_bottom_domain))then\n          write(*,*)'ANDELST_TEMPORAL_TOPOLOGY ',full%macropore%icp_bottom_domain,half%macropore%icp_bottom_domain\n          return\n        endif")
+            old='            value=huge(0d0);return';target='          if(full%rutter%accepted_until()/=half%rutter%accepted_until())then\n'+old
+            assert part.count(target)==1
+            part=part.replace(target,"          if(full%rutter%accepted_until()/=half%rutter%accepted_until())then\n            write(*,*)'ANDELST_TEMPORAL_SOURCE ',full%rutter%accepted_until(),half%rutter%accepted_until()\n"+old)
+            old='        if (self%solute_state_layout_id == FMR_SOLUTE_STATE_LAYOUT_MOBILE_DISSOLVED_MACROPORE) then';assert part.count(old)==1
+            part=part.replace(old,"""        block
+          integer::node
+          node=maxloc(abs(full%pressure_head-half%pressure_head),dim=1)
+          write(*,*)'ANDELST_TEMPORAL_COMPONENT ',value,node,full%pressure_head(node),half%pressure_head(node), &
+            full%water_content(node),half%water_content(node),full%ponding_depth,half%ponding_depth, &
+            full%groundwater_level,half%groundwater_level,maxval(abs(full%macropore%water_domain_cp-half%macropore%water_domain_cp))
+        end block
+"""+old)
+            body=body[:begin]+part+body[end:]
+            result['temporal_diagnostic']='IO-only existing actual full/half macro temporal metric, no extra physical evaluation or option change.'
         if a.diagnose_perched_fd and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':
             assert a.continuation_origin and a.macro_hydraulic_profile and a.macro_hydraulic_profile.startswith(('manual-gradient','surface-connected','wet-wall'))
             origin=a.continuation_origin.read_bytes();head24=struct.unpack_from('<d',origin,(26+23)*8)[0]
@@ -288,6 +308,7 @@ def main():
         full_outcome%mass_accounting_complete,half1_outcome%mass_accounting_complete,half2_outcome%mass_accounting_complete
       write(*,*)'ANDELST_TRANSACTION_FLUX ',full_outcome%mass_in,full_outcome%mass_out, &
         half1_outcome%mass_in,half1_outcome%mass_out,half2_outcome%mass_in,half2_outcome%mass_out
+      write(*,*)'ANDELST_TRANSACTION_TEMPORAL ',attempt_dt,terr,policy%temporal_tolerance
 ''',1)
             source=build/Path(label).name;source.write_text(body)
             result['mass_diagnostic']='IO-only existing full/half inventories and external flux amounts, masks and unchanged tolerance.'
