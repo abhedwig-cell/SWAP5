@@ -1027,6 +1027,8 @@ end module plant_interface""")
     patched=coefficient_affine_build(output,donor_build,project,patched)
     from coefficient56_sorption_polish import apply_build as coefficient_sorption_build
     patched=coefficient_sorption_build(output,project,patched)
+    from coefficient56_chemical_state import apply_build as coefficient_native_state_build
+    patched=coefficient_native_state_build(output,project,patched)
     if source_only:
         # Actual production emitters, stopped before the first compiler call.
         # This is evidence eligibility, never a compiled/model PASS or BUILD.
@@ -1181,6 +1183,9 @@ end module plant_interface""")
     from coefficient56_sorption_polish import metadata as coefficient_sorption_metadata
     coefficient_sorption=coefficient_sorption_metadata(project)
     if coefficient_sorption is not None:build_identity['coefficient56_sorption_polish']=coefficient_sorption
+    from coefficient56_chemical_state import metadata as coefficient_native_state_metadata
+    coefficient_native_state=coefficient_native_state_metadata(project)
+    if coefficient_native_state is not None:build_identity['coefficient56_native_constitutive_witness']=coefficient_native_state
     implicit_policy=implicit_metadata(project)
     if implicit_policy is not None:build_identity['implicit_conductivity']=implicit_policy
     from implicit_groundwater_trial import metadata as implicit_trial_metadata

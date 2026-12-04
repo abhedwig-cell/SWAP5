@@ -26,7 +26,9 @@ def main():
   with (a.output/'build.stdout').open('xb') as out,(a.output/'build.stderr').open('xb') as err:run=subprocess.run(list(map(str,cmd)),cwd=R,stdout=out,stderr=err,timeout=300)
   q['commands'].append(dict(command=list(map(str,cmd)),returncode=run.returncode,seconds=time.perf_counter()-started));save();run.check_returncode()
   bundle=Path(q['bundle']);meta,_=m.validate_bundle(bundle,a.reference_work,project);q['actual_BUILD_sha256']=H((bundle/'BUILD.json').read_bytes());save()
-  cuts={1,a.days};q['trajectory'],data=m.trajectory(bundle,a.reference_work,project,a.output/'trajectory',a.days,cuts,300);save()
+  windows=[(2,4),(7,9),(30,34)] if a.days==35 else [(1,a.days)]
+  cuts={1,a.days}|{day for window in windows for day in window}
+  q['trajectory'],data=m.trajectory(bundle,a.reference_work,project,a.output/'trajectory',a.days,cuts,300);save()
   prefix=Decimal(0);daily=Decimal(0);worst=Decimal(0)
   with localcontext() as context:
    context.prec=80
@@ -45,7 +47,9 @@ def main():
     chemical_flows=[x+y for x,y in zip(chemical_flows,ledger[2:8])]
     residual=last-rows[0]['solute_start_mg_cm2']-sum(chemical_flows[:3])+sum(chemical_flows[3:]);chemical_prefix=max(chemical_prefix,abs(residual));assert abs(residual)<=Decimal('1e-10')
   q['independent_chemical_budgets']=dict(primary_days=a.days,daily_max_mg_cm2=str(chemical_daily),every_prefix_max_mg_cm2=str(chemical_prefix),scope='Independent Decimal stock/flux ledger; native concentration/sorption inventory law remains a separate required observer')
-  q['own_cold']=own(bundle,a.reference_work,project,a.output/'trajectory',data,1,a.days,a.output/'own-cold-1');save()
+  q['own_cold']=[]
+  for start,end in windows:
+   q['own_cold'].append(own(bundle,a.reference_work,project,a.output/'trajectory',data,start,end,a.output/('own-cold-'+str(start))));save()
   q['convergence']=require_convergence(a.output);q['status']='BOUNDED_EXTERNAL_COEFFICIENT56_MODEL_BALANCE_EXACT_OWN_COLD_USER_OUTPUT_PASS_NOT_ADMITTED'
  except Exception as error:q.update(status='FAILED_BOUNDED_EXTERNAL_COEFFICIENT56_MODEL_FEEDBACK_NOT_QUALIFIED',error=repr(error),traceback=traceback.format_exc());raise
  finally:save()

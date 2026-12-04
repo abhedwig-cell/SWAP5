@@ -80,6 +80,8 @@ def validate_sources(bundle,project):
     from coefficient56_chemical import enabled
     if not enabled(project):return
     text=(Path(bundle)/'solute.f90').read_text(encoding='cp1252')
+    from coefficient56_chemical_state import parent as native_parent
+    text=native_parent(text)
     if require_project(project) is not None:parent(text)
     elif H(text.encode('cp1252'))!=PARENT_LF_SHA256:
         raise ValueError('Foreign original coefficient56 B0 dense CDE source')

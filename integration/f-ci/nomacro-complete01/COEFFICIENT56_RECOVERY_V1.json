@@ -1,6 +1,6 @@
 {
   "work_unit": "EXTERNAL_COEFFICIENT56_CDE_EXISTING_STATE_COMPOSITION",
-  "status": "TWELVE_SHORT_CONTEXTS_AND_REAL_PROCESS_CONTROLS_PASS_NATIVE_CML_CMSY_CONSISTENCY_GAP_PROVEN_WITNESS_REQUIRED",
+  "status": "NATIVE_READ_ONLY_CONSTITUTIVE_WITNESS_IMPLEMENTED_SOURCE_INVERSES_PASS_FIRST_FULL35_SELECTED_NOT_YET_RUN",
   "baseline": "5a81ad9260fffcb4a6636714314481a4a8f87633",
   "parent_admission_data": "0caeea2b4d4c7d43c556e696185a18a960905719",
   "branch": "codex/nomacro-external-coefficient-cde56",
@@ -9,7 +9,7 @@
   "tested": "Four real original initialization/native input component contexts:8 positive calls,120 exact derivatives,64 compiled refusals PASS. Conservative O0/O2 two new3day contexts balance/cold/native-law PASS. Original reactive O0 new3day ledger/cold PASS but independently read native CML/CMSY inventory fails1e-10; not scientifically qualified.",
   "qualified": false,
   "canonical_admission": false,
-  "next_action": "Preserve phase2 corrected short cohorts, real original/corrected/failed process controls and pre-guard native readiness gap. Then add read-only actual original CDE task56/native consistency witness before readiness/publication; qualify genuine and malformed native starts and new full35 without replaying unchanged water55 periods.",
+  "next_action": "First new full35 O0 reactive constant composition with read-only native witness, then genuine/inconsistent/genuine startup before wider new full35 cohort; unchanged water55 periods not selected.",
   "recovery_point": "This branch contract checkpoint after101f01001f exact admission import",
   "relevant_paths": [
     "app/hybrid_water/external_coefficients55.py",
@@ -38,15 +38,15 @@
   "corrected_O0_short_native_inventory_max_mg_cm2": 7.815970093361102e-14,
   "corrected_O0_short_integrated_absolute_constitutive_error_mg_cm2": 1.0112743975554395e-13,
   "test_selection": {
-    "candidate": "94875abbbc1f0c8d765be72a8e250a53dec403bf",
+    "candidate": "THIS_PERSISTED_SOURCE_POSTIMAGE",
     "groups": {
-      "cde56_short_compositions": {
-        "changed_dependency": "Original external coefficient/CDE56 state and native namespace, corrected nonlinear CDE stock stopping and new analytical/numerical-heat plus explicit-water-retry compositions",
-        "scientific_claim": "Bounded short3 genuine convergence, independent water/solute and native concentration/Freundlich/analytical heat laws, complete native/user-output own continuation for the nine not-yet-tested compositions; no broad PDE or family closure",
-        "owner": "tests/nomacro_drainage/coefficient56_feedback.py and coefficient56_checkpoint_science.py",
-        "authority": "integration/f-ci/nomacro-complete01/COEFFICIENT56_DOMAIN_CONTRACT_V1.json#qualification_plan",
-        "expected_seconds": 450,
-        "existing_evidence": "Four original component contexts120 derivatives64 compiled refusals PASS. Two conservative constant O0/O2 short3/native-law passes and corrected reactive constant O0 short3/native-law PASS retained at actual earlier producers; they are not rerun. Original reactive stock failure remains separate. These do not cover the new thermal/explicit CDE compositions or corrected O2.",
+      "cde56_native_guard_first_full35": {
+        "changed_dependency": "Read-only original CDE task56 constituent witness at native restore/publication; full35 first new CDE56 phase after original short science",
+        "scientific_claim": "Native concentration/stock consistency before readiness and publication; new35day water/solute prefixes and three exact complete native/user-output cold windows, independent native laws",
+        "owner": "coefficient56_feedback.py,coefficient56_native_stock_probe.py,coefficient56_checkpoint_science.py",
+        "authority": "COEFFICIENT56_NATIVE_STOCK_WITNESS_DECISION_V1.json",
+        "expected_seconds": 150,
+        "existing_evidence": "Twelve positive short3 contexts36days and actual pre-guard malformed native accepted; no full35 CDE56 contexts previously executed",
         "prior_execution": "NONE"
       }
     }
@@ -54,5 +54,19 @@
   "positive_short_contexts": 12,
   "positive_short_days": 36,
   "qualified_full35_contexts": 0,
-  "native_stock_readiness_gap_record": "COEFFICIENT56_COMPILED_NATIVE_STOCK_GAP_V1.json"
+  "native_stock_readiness_gap_record": "COEFFICIENT56_COMPILED_NATIVE_STOCK_GAP_V1.json",
+  "original_phase2_data": "a0be0820ad02223b110844b14f8adcd353155698",
+  "original_phase2_archive_sha256": "4938f02330161f0142bf02da8cedd89861196c3529dd2b25acb6b894728afe41",
+  "original_phase2_members": 1422,
+  "native_witness_source_inverse": {
+    "status": "WHOLE_ORIGINAL_AND_CORRECTED_CDE_NATIVE_WITNESS_SOURCE_INVERSES_PASS_NOT_COMPILED",
+    "original": "1a769b34177db432e968909be7ef052b6516fcbf9e16fcc2e7ac39bce18696d4",
+    "corrected": "d57c893e56b03d1683fcc18931d12f4817e1f85a4242609c3e98b150c03e2fc4",
+    "guarded_original": "2c8b21c5c84eda7e4c45d6dd717ce2e1ef87adb50500e4902fc8951acfb4a480",
+    "guarded_corrected": "ba66f336db8442e4b7e73dbb21ff2dc727a7cbdcc150a1b908d7209af112d0ae",
+    "phase2_data": "a0be0820ad02223b110844b14f8adcd353155698",
+    "phase2_members": 1422,
+    "phase2_sha256": "4938f02330161f0142bf02da8cedd89861196c3529dd2b25acb6b894728afe41",
+    "models_executed": 0
+  }
 }
