@@ -17,6 +17,7 @@ module mod_fmr_serialized_multiswap_runtime
        fmr_b110_physical_forcing_t, fmr_serialized_reference_backend_t, &
        fmr_serialized_physical_observation_t
   use mod_fmr_base_salt_temporal_policy, only: fmr_base_salt_temporal_policy_t
+  use mod_macropore_single_column_runtime, only: macropore_runtime_policy_t
   use mod_fmr_bottom_thermal_carrier, only: fmr_bottom_thermal_candidate_t, fmr_bottom_thermal_sample_t, &
        FMR_BOTTOM_THERMAL_DONOR_EXTERNAL
   use mod_fmr_bottom_external_thermal_binding, only: fmr_bottom_external_thermal_binding_bundle_t, &
@@ -177,7 +178,7 @@ contains
                                                     runtime_diagnostics, receipt_column_ids, commit_receipts, execution_plan, &
                                                     materialize_worker_assignments, materialize_summary_diagnostics, &
                                                     materialize_diagnostic_metadata, materialize_column_diagnostics, &
-                                                    trusted_prepared_parameters, base_salt_temporal_policy)
+                                                    trusted_prepared_parameters, base_salt_temporal_policy,macropore_policy)
     type(fmr_logical_column_t), intent(in) :: columns(:)
     type(fmr_template_t), intent(in) :: templates(:)
     type(fmr_b110_physical_parameters_t), intent(in) :: parameter_registry(:)
@@ -202,6 +203,7 @@ contains
     logical, intent(in), optional :: trusted_prepared_parameters
 
     type(fmr_base_salt_temporal_policy_t), intent(in), optional :: base_salt_temporal_policy
+    type(macropore_runtime_policy_t),intent(in),optional::macropore_policy
 
     type(fmr_serialized_reference_backend_t), target :: backend
     type(kernel_executor_t) :: transaction_control
@@ -309,6 +311,16 @@ contains
     end if
 
     call backend%initialize(top_boundary)
+    if(present(macropore_policy))then
+      if(macropore_policy%enabled)then
+        call backend%configure_macropore_policy(macropore_policy,salt_policy_ok)
+        if(.not.salt_policy_ok)then
+          dispatch_status=FMR_SERIAL_DISPATCH_REGISTRY_REJECTED
+          call mark_all_rejected(diagnostics,'INVALID_MACROPORE_NUMERICAL_POLICY')
+          return
+        endif
+      endif
+    endif
     if (present(base_salt_temporal_policy)) then
       if (base_salt_temporal_policy%enabled) then
         call backend%configure_base_salt_temporal_policy(base_salt_temporal_policy,salt_policy_ok)
@@ -790,7 +802,8 @@ contains
     if (energy_requested) call backend%set_bottom_thermal_carrier_enabled(.true.)
     call backend%run_trial(column, template, parameters, committed_state, effective_forcing, &
          numerical_config, t0, t1, checkpoint, kernel_result, candidate, kernel_diag, &
-         trusted_prepared_parameters=trusted_prepared_parameters)
+         trusted_prepared_parameters=trusted_prepared_parameters, &
+         trace_accepted_water_flux_substeps=parameters%macropore_active)
     if (energy_requested) then
       thermal_candidate = backend%bottom_thermal_snapshot()
       ! The snapshot is now local to this transaction call. Clear backend

@@ -46,3 +46,13 @@ profile/policy refusals, actual accepted mass/state, genuine refusal/owner
 preservation, unchanged macro-off dispatch and own native continuation when
 implemented. Reuse coherent source/object closures. No unrelated solver,
 thermal, solute or complete F-CI campaign is selected by this contract alone.
+
+Build-cost update: the required strict bootstrap dependency closure has277units,
+including the already qualified water closure. O0's11selected native routes
+complete in at most1.374seconds. Two O2 bootstrap-module compilations were
+censored at20seconds before any native route; retain those failed build records.
+The large bootstrap module now gets the same bounded60second **compiler** limit
+as the existing large reference backend. Every selected **native model route**
+still has its unchanged20second limit. This changes neither physical equations,
+nonlinear/transaction budgets nor model acceptance. Reuse verified completed
+object units; a partial build is never a completed-build or model PASS.

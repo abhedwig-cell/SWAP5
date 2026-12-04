@@ -21,6 +21,7 @@ def main():
     p.add_argument('--allocate-interval-mass',action='store_true',help='Allocate the existing1e-9 outer-interval budget across its maximum16transactions; no larger budget')
     p.add_argument('--qualify-rain-transition',action='store_true',help='Actual next rain-window onset, one DTMAX before any day event; compare own accepted cold continuation')
     p.add_argument('--qualify-day-boundary',action='store_true',help='First original daily fixed-crop/weather boundary, full aquifer table, own cold continuation')
+    p.add_argument('--bootstrap-reference',type=Path,help='Qualify existing production bootstrap against the already accepted first-day kernel/native result directory')
     p.add_argument('--original-drainage',action='store_true',help='Map actual DRAMET3/SWDIVD1 source input to existing response and trial-local partition owners')
     p.add_argument('--require-groundwater-consistency',action='store_true',help='Independent stored-water-table versus accepted head-profile invariant')
     p.add_argument('--rain-retry-control',choices=['small','reject'],help='One actual rain onset: direct half-DTMAX or deliberate post-solve mass refusal then same smaller retry')
@@ -75,14 +76,22 @@ def main():
         result['original_fixed_crop']=prepare_original_fixed_crop(a.original_case,out/'crop-context.bin')
         result['original_cauchy']=prepare_original_cauchy(a.original_case,out/'cauchy-context.bin')
         result['application_input_hashes_daily']={str(a.original_case/name):sha(a.original_case/name) for name in ('andelst_meteo.998','andelst_meteo.999')}
+    if a.bootstrap_reference:
+        assert a.qualify_day_boundary
+        ref=json.loads((a.bootstrap_reference/'result.json').read_text());assert ref['complete'] and ref['optimization']==a.opt
+        for name in ('day-boundary-checkpoint.bin','forcing-window-day-final.bin'):
+            assert sha(a.bootstrap_reference/name)==ref['files'][name]['sha256']
+        result['bootstrap_reference']=dict(path=str(a.bootstrap_reference),receipt_sha256=sha(a.bootstrap_reference/'result.json'),files={name:sha(a.bootstrap_reference/name) for name in ('day-boundary-checkpoint.bin','forcing-window-day-final.bin')})
     def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     changed=set()
     rows=list(prior['objects'])
     probe='tests/macro_core/andelst_initial_case.f90';stub='tests/macro_core/science03_fmr_material_stubs.f90'
-    ordered,_=dep.strict_closure(ROOT,['src/runtime/mod_fmr_root_uptake_process_binding.f90',
+    roots=['src/runtime/mod_fmr_root_uptake_process_binding.f90',
         'src/adapter/mod_fmr_macropore_surface_restart_file.f90','src/adapter/mod_swap_detailed_rain_file_adapter.f90',
         'src/process/mod_reference_et_demand_process.f90',
-        'tests/macro_core/original_fixed_crop_forcing.f90'],[stub])
+        'tests/macro_core/original_fixed_crop_forcing.f90']
+    if a.bootstrap_reference:roots.append('src/runtime/mod_fmr_production_application_bootstrap.f90')
+    ordered,_=dep.strict_closure(ROOT,roots,[stub])
     cache={x['source'].replace('tests/macro_complete01/','tests/macro_core/'):x for x in rows[:-1]}
     labels=[x.relative_to(ROOT).as_posix() for x in ordered]
     # Reorder the verified pool topologically, inserting new codec/input owners
@@ -92,6 +101,12 @@ def main():
         label=old['source'].replace('tests/macro_complete01/','tests/macro_core/')
         if label.endswith('priority04_core_case.f90'):label='tests/macro_core/andelst_initial_case.f90'
         source=ROOT/label;body=source.read_text()
+        if a.bootstrap_reference and label==probe:
+            for marker in ('OPTIONAL_BOOTSTRAP_IMPORTS','OPTIONAL_BOOTSTRAP_CALL','OPTIONAL_BOOTSTRAP_PROBE'):assert body.count(marker)==1
+            body=body.replace('  ! OPTIONAL_BOOTSTRAP_IMPORTS','  use mod_fmr_production_application_bootstrap\n  use mod_fmr_serialized_multiswap_runtime,only:fmr_serialized_column_result_t')
+            body=body.replace('  ! OPTIONAL_BOOTSTRAP_CALL',"  if(trim(application_route)=='bootstrap')then\n    call require(day_boundary.and.index(trim(mode),'cold')==0,'selected production bootstrap scope')\n    call qualify_production_bootstrap()\n    stop\n  endif")
+            body=body.replace('  ! OPTIONAL_BOOTSTRAP_PROBE',(ROOT/'tests/macro_core/andelst_bootstrap_probe.inc').read_text())
+            source=build/Path(label).name;source.write_text(body)
         if 'object' in old:assert sha(old['object'])==old['object_sha256']
         if a.diagnose_admission and label.endswith('/mod_fmr_serialized_reference_backend.f90'):
             lines=body.splitlines();generated=[];inside=False;pending=False
@@ -135,7 +150,7 @@ def main():
             snapshot=build/Path(label).name
             if source!=snapshot:snapshot.write_bytes(source.read_bytes())
             obj=build/(str(i).zfill(3)+'-'+source.stem+'.o')
-            c=command([FC,*flags,'-c',snapshot,'-o',obj],build,60 if 'serialized_reference_backend' in label else 20)
+            c=command([FC,*flags,'-c',snapshot,'-o',obj],build,60 if any(x in label for x in ('serialized_reference_backend','production_application_bootstrap')) else 20)
             row=dict(source=label,source_sha256=sha(snapshot),compiled_snapshot=str(snapshot),compile=c,recompiled=True)
             result['objects'].append(row);persist();assert c['returncode']==0,c
             row.update(object=str(obj),object_sha256=sha(obj),modules={})
@@ -159,6 +174,9 @@ def main():
         if a.qualify_day_boundary:
             modes=('mapping','forcing-window-day','forcing-window-day-cold')
             result['scope']='Original water-only first day plus one DTMAX after fixed-crop/weather boundary; own accepted boundary cold continuation; no full thermal/period equivalence'
+        if a.bootstrap_reference:
+            modes=('mapping','forcing-window-day')
+            result['scope']='Existing production bootstrap full first original water-only day and fixed-crop boundary versus exact already-qualified kernel/native outputs; no production native import claim'
     if a.root_context:
         assert sha(a.root_context)==request['root_context']['sha256']
         result['root_context_sha256']=sha(a.root_context)
@@ -186,6 +204,7 @@ def main():
             if a.require_groundwater_consistency:extra+=['groundwater']
             if a.rain_retry_control:extra+=[a.rain_retry_control]
             if a.qualify_day_boundary:extra+=['',out/'crop-context.bin',a.original_case/'andelst_meteo',out/'cauchy-context.bin']
+            if a.bootstrap_reference:extra+=['bootstrap']
             result['original_maximum_outer_step_days']=maximum
         try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),capsule,*extra],out,20)
         except subprocess.TimeoutExpired as e:
@@ -195,7 +214,10 @@ def main():
     if a.qualify_first_window:
         direct='forcing-window-transition' if a.qualify_rain_transition else 'forcing-window'
         if a.qualify_day_boundary:direct='forcing-window-day'
-        assert (out/(direct+'-final.bin')).read_bytes()==(out/(direct+'-cold-final.bin')).read_bytes()
+        if a.bootstrap_reference:
+            for name in ('day-boundary-checkpoint.bin','forcing-window-day-final.bin'):
+                assert (out/name).read_bytes()==(a.bootstrap_reference/name).read_bytes()
+        else:assert (out/(direct+'-final.bin')).read_bytes()==(out/(direct+'-cold-final.bin')).read_bytes()
         if a.rain_retry_control=='reject':
             for mode in modes[1:]:
                 assert (out/(mode+'-final.bin-rollback-before.bin')).read_bytes()==(out/(mode+'-final.bin-rollback-after.bin')).read_bytes()

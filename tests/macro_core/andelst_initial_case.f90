@@ -46,6 +46,7 @@ program andelst_initial_case
     root_water_uptake_diagnostics_t
   use original_fixed_crop_forcing
   use mod_crop_fixed_forcing_view,only:fixed_crop_forcing_view_t
+  ! OPTIONAL_BOOTSTRAP_IMPORTS
   implicit none
   ! Generated declarations and read statements follow the hashed source schema.
   include 'original_packet_declarations.inc'
@@ -107,6 +108,7 @@ program andelst_initial_case
   real(real64)::maximum_outer_step,window_end
   logical::rain_transition,transition_started
   logical::day_boundary
+  character(32)::application_route
   type(original_fixed_crop_forcing_t)::daily_crop
   type(fixed_crop_forcing_view_t)::daily_view
   character(1024)::crop_packet,weather_prefix,cauchy_packet
@@ -127,6 +129,7 @@ program andelst_initial_case
   call get_command_argument(10,surface_verification)
   rain_transition=index(trim(mode),'forcing-window-transition')==1;transition_started=.false.
   day_boundary=index(trim(mode),'forcing-window-day')==1
+  call get_command_argument(19,application_route)
   call get_command_argument(16,crop_packet);call get_command_argument(17,weather_prefix);call get_command_argument(18,cauchy_packet)
   call get_command_argument(13,drainage_packet);drainage_owned=len_trim(drainage_packet)>0
   call get_command_argument(14,groundwater_invariant)
@@ -425,6 +428,7 @@ program andelst_initial_case
     call backend%initialize(top);call backend%configure_macropore_policy(policy,ok)
     call require(ok,'independent retry policy reset')
   endif
+  ! OPTIONAL_BOOTSTRAP_CALL
   do stage=1,stage_count
   if(trim(interval_mass_policy)=='allocate')then
     ! Current local residuals are depths divided by dt. Bound their absolute
@@ -603,6 +607,7 @@ program andelst_initial_case
   call require(status==0,'final native state')
   write(*,*)'ANDELST_INITIAL_PASS ',result%mass%residual
 contains
+  ! OPTIONAL_BOOTSTRAP_PROBE
   subroutine refresh_daily_forcing(time)
     real(real64),intent(in)::time
     call resolve_original_fixed_crop_day(daily_crop,time,o_z-.5d0*o_dz,daily_view,daily_etref,status)

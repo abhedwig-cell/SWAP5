@@ -59,6 +59,13 @@ def main():
         d['scope']=b['scope'];d['next_action']=b['next_batch']
         d['first_daily_crop_boundary']=dict(receipt='integration/macro-complete01/'+day.name,archive_sha256=b['archive']['sha256'],
           end_days=b['end_days'],statistics=b['statistics'],native=b['native'],limitations=b['limitations'])
+    bootstrap=LEGACY/'PRIORITY04_BOOTSTRAP_RECEIPT.json'
+    if bootstrap.exists():
+        app=read(bootstrap);d['status']='STANDARD_MACRO_PRODUCTION_BOOTSTRAP_AND_FIRST_ORIGINAL_WATER_ONLY_DAY_QUALIFIED_NATIVE_IMPORT_OPEN'
+        d['next_action']=app['next_batch']
+        d['production_bootstrap']=dict(receipt='integration/macro-complete01/'+bootstrap.name,archive_sha256=app['archive']['sha256'],
+          scope=app['scope'],profile=app['profile'],numerical_policy=app['numerical_policy'],
+          original_first_day=app['original_first_day'],macro_off=app['macro_off'],remaining=app['remaining'])
     write(p,d)
     p=integration/'CANONICAL_INPUT_SOURCE_RECONCILIATION.json';d=read(p)
     d['feature_source_delta']={x:hashlib.sha256((ROOT/x).read_bytes()).hexdigest() for x in paths};write(p,d)
@@ -75,5 +82,7 @@ def main():
       diagnostic_refusal=r['diagnostic_rejection'],all_owned_native_fields_exact=True,direct_smaller_retry_exact=True)
     if day.exists():d['PRIORITY04_FIRST_DAILY_CROP_BOUNDARY']=dict(receipt=day.name,archive=b['archive']['path'],
       outcome=b['outcome'],native=b['native'],next_batch=b['next_batch'])
+    if bootstrap.exists():d['PRIORITY04_PRODUCTION_BOOTSTRAP']=dict(receipt=bootstrap.name,archive=app['archive']['path'],
+      outcome=app['outcome'],next_batch=app['next_batch'])
     write(p,d)
 if __name__=='__main__':main()

@@ -11,7 +11,18 @@ not yet a complete original-input application (INTERVAL_MASS_BUDGET_CONTRACT.md)
 Next map ordinary drainage and fixed crop, reconcile production budget policy,
 and qualify transition to the actual next rain window using the accepted owner.
 
-Latest completed batch: the original water-only first day, fixed crop/daily
+Latest completed batch: the existing production bootstrap now accepts an
+explicit standard macro profile and passes its existing numerical policy to
+the existing serial worker. O0/O2each11core controls plus actual original first
+day and fixed-crop boundary pass. Both native endpoints match the already
+audited kernel exactly. The interval mass allocation is now an explicit
+application policy using local immutable-input copies. See
+BOOTSTRAP_PROFILE_CONTRACT.md and PRIORITY04_BOOTSTRAP_RECEIPT.json.
+Next qualify native import into this production bootstrap, preserving accepted
+revision, process memory and exact boundary phase. The old file-weather/WOFOST
+profile is not repurposed as a fixed-crop runtime.
+
+Previous completed batch: the original water-only first day, fixed crop/daily
 weather transition and own native restart exactly at day1 are qualified in
 O0/O2. See FIXED_CROP_DAY_BOUNDARY_CONTRACT.md and the central
 PRIORITY04_DAY_BOUNDARY_RECEIPT.json. Full original aquifer history is mapped;

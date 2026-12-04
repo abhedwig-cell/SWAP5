@@ -2,7 +2,7 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "FIRST_ORIGINAL_WATER_ONLY_DAY_AND_FIXED_CROP_BOUNDARY_QUALIFIED_FULL_APPLICATION_OPEN",
+  "status": "STANDARD_MACRO_PRODUCTION_BOOTSTRAP_AND_FIRST_ORIGINAL_WATER_ONLY_DAY_QUALIFIED_NATIVE_IMPORT_OPEN",
   "scope": "Original112cells5domains, actual daily weather/reference ET, detailed rainfall clipped at day1, fixed crop, Rutter/Boesten, root uptake, ordinary drainage and full implicit Cauchy table. Original first day plus0.002day; not full original thermal/application/period equivalence.",
   "invariants_affected": [
     1,
@@ -32,6 +32,8 @@
     "src/crop/mod_crop_fixed_forcing_view.f90",
     "src/legacy/b1_10_port/headcalc.f90",
     "src/runtime/mod_fmr_process_hydraulic_view_binding.f90",
+    "src/runtime/mod_fmr_production_application_bootstrap.f90",
+    "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
     "src/runtime/mod_fmr_serialized_reference_backend.f90",
     "src/runtime/mod_macropore_standard_rate_adapter.f90",
     "src/solver/mod_soil_water_solver_contract.f90"
@@ -88,7 +90,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Integrate selected fixed-crop daily owner and derived interval budget through existing application bootstrap; qualify subsequent actual rain/day regimes with owned native checkpoints and20sperroute, then original full period and independent application. No specialized-history campaign.",
+  "next_action": "Define and minimally implement typed existing-bootstrap import from an already identity-checked own native owner, then qualify actual day-boundary cold continuation against the qualified direct bootstrap. No broad campaign.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -319,6 +321,43 @@
       "Ordinary drainage owner executes but selected first day scalar remains zero.",
       "No capacity-shrink/harvest event in this growing-capacity first boundary.",
       "Production budget-policy placement, application bootstrap, original day65/66/full period, independent application and admission remain open."
+    ]
+  },
+  "production_bootstrap": {
+    "receipt": "integration/macro-complete01/PRIORITY04_BOOTSTRAP_RECEIPT.json",
+    "archive_sha256": "20b342d95374fe14583d67695ba1df49905b5c0ad017475c6244da0172e2dcd2",
+    "scope": "Existing production bootstrap -> existing serial MultiSWAP dispatcher -> existing configured macro worker -> existing transaction/Full Richards kernel. Fixed crop remains explicit forcing; no second SWAP runtime.",
+    "profile": "Explicit single standard macro tile; base/Boesten/Rutter-Boesten macro, no numerical-history continuation, source reduction, salt, heat, frost, snow, oxygen/compensation/research history. Prescribed flux/free drainage/implicit Cauchy. Unsupported combinations still subject to unchanged backend admission.",
+    "numerical_policy": "Explicit existing macro policy passed to actual serial worker. Optional outer mass allocation uses local parameter/config copies each interval: outer1e-9/16, local/total rate ceilings derived from actual duration. No persistent input mutation, flux reduction, larger iteration/retry/temporal budget or changed equation.",
+    "original_first_day": [
+      {
+        "optimization": "O0",
+        "outer_intervals": 503,
+        "signed_sum_mass_cm": 1.570969777739883e-12,
+        "max_abs_mass_cm": 5.487904510166619e-13,
+        "native_seconds": {
+          "mapping": 1.5152278002351522,
+          "forcing-window-day": 5.8601881000213325
+        },
+        "source_closure_units": 282
+      },
+      {
+        "optimization": "O2",
+        "outer_intervals": 503,
+        "signed_sum_mass_cm": 1.570969777739883e-12,
+        "max_abs_mass_cm": 5.487904510166619e-13,
+        "native_seconds": {
+          "mapping": 0.4358140002004802,
+          "forcing-window-day": 2.4997409996576607
+        },
+        "source_closure_units": 282
+      }
+    ],
+    "macro_off": "O0/O2stationary predecessor: exact actual macro-off physical/revision/clock fields versus unchanged kernel; inactive stores absent. Earlier arbitrary transient control066fails; explicit068compares same input to kernel, both have five temporal refusals, zero solver/mass refusals and exact original physical state/revision/clock. It is not labelled a successful transient trajectory.",
+    "remaining": [
+      "Production native bootstrap import/restore preserving exact accepted revision, process memory and initial phase.",
+      "Production fixed crop/calendar/input-manifest binding and rotation/capacity loss.",
+      "Original SWHEA1 heat, day65/66/full period, cumulative output history, independent application and admission."
     ]
   }
 }
