@@ -10,6 +10,10 @@ SOURCES={'arrays.f90':'3e57ad503aee98f86384b41c5fe31facddfb9e11f61e4ce039f270864
  'variables.f90':'327a064ca74f6c4bebc327a38de367824c7fe535baa1a8611879f9a6a479c856',
  'MOD_Kavg_Szym.f90':'8fbde60630f9af3c49daaf0c07d1ff3c763c730e107e515d3c00ae5f70980a91',
  'functions.f90':'b32dee127747e619cb92965d0473173ec7fd93c56128a0dbd5ebf5942c300527'}
+SOURCE_LF={'arrays.f90':'e750e8d1650341b1fbd8516c973d26214d3b8c2c0ae8a9e8ab0cf78b8943d199',
+ 'variables.f90':'7981e9931f897156658ace79095fa6e9b352d64297bb3fd938b1dceb61252b2b',
+ 'MOD_Kavg_Szym.f90':'9c0dc1115bab0645337d7e60cd9de59eb5f28f7bb19faa8a0c0acf2261cfedc5',
+ 'functions.f90':'c33ee3145daf0f0276448433090128104890d2bf5f71d79146d98639e524a661'}
 
 
 def fixture(log81):
@@ -54,11 +58,15 @@ def queries(table):
 
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--provider',type=Path,required=True);p.add_argument('--build',type=Path,required=True);p.add_argument('--evidence',type=Path,required=True);p.add_argument('--optimization',choices=['O0','O2'],required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--provider',type=Path,required=True);p.add_argument('--build',type=Path,required=True);p.add_argument('--evidence',type=Path,required=True);p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--portable-provider-proof',type=Path);a=p.parse_args()
  assert a.build.is_dir() and not list(a.build.iterdir()) and a.evidence.is_dir() and not list(a.evidence.iterdir())
  git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
  head=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain=v1','--untracked-files=all','--ignored')
- prepared=(a.provider/'PREPARED.json').read_bytes();assert H(prepared)==PROVIDER_SHA;prep=json.loads(prepared)
+ prepared=(a.provider/'PREPARED.json').read_bytes();prep=json.loads(prepared)
+ if a.portable_provider_proof is None:assert H(prepared)==PROVIDER_SHA
+ else:
+  proof=json.loads(a.portable_provider_proof.read_bytes());assert sys.platform.startswith('linux') and proof['actual_source']==head and proof['actual_PREPARED_sha256']==H(prepared)
+  assert proof['status']=='FRESH_LINUX_PROVIDER_EXACT_ORIGINAL_MEAN7_NUMERIC_SOURCE_LF_BINDING_NO_OLD_OBJECT_REUSE' and prep['source_archives']['SWAP.ZIP']=='1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151'
  meta=dict(status='RUNNING_SMALL_ORIGINAL_MEAN7_NUMERIC_A',actual_source=head,optimization=a.optimization,actual_provider_sha256=H(prepared),source_files={},commands=[],tables=[],primary_model_periods=0,full_application_or_restart_qualified=False,original_error_formatting_qualified=False,source_or_HEAD_projected=False,canonical_admission=False)
  report=a.evidence/'RESULT.json'
  def save():report.write_text(json.dumps(meta,indent=2)+'\n',encoding='utf8')
@@ -75,7 +83,10 @@ def main():
  try:
   originals={}
   for name,pin in SOURCES.items():
-   raw=(a.provider/'build/swap-selected'/name).read_bytes();assert H(raw)==pin==prep['provider_files']['build/swap-selected/'+name];originals[name]=raw
+   raw=(a.provider/'build/swap-selected'/name).read_bytes();assert H(raw)==prep['provider_files']['build/swap-selected/'+name]
+   if a.portable_provider_proof is None:assert H(raw)==pin
+   else:assert H(raw.replace(b'\r\n',b'\n'))==SOURCE_LF[name] and proof['actual_numeric_sources'][name]['raw_sha256']==H(raw)
+   originals[name]=raw
   module=re.search(br'(?ims)^module MOD_grid\r?\n.*?^end module MOD_grid\r?\n',originals['variables.f90']);assert module
   procedure=re.search(br'(?ims)^[ \t]*function hcomean\(.*?^[ \t]*end function hcomean\r?\n',originals['functions.f90']);assert procedure
   selected={'arrays.f90':originals['arrays.f90'],'grid.f90':module.group(),'MOD_Kavg_Szym.f90':originals['MOD_Kavg_Szym.f90'],'hcomean.f90':procedure.group(),'driver.f90':(R/'tests/nomacro_drainage/mean7_table60_driver.f90').read_bytes()}
