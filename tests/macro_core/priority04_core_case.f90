@@ -1,6 +1,5 @@
 program test_ppa_wu05a8_fmr_macropore_trial
   use, intrinsic :: iso_fortran_env, only: int64, real64, error_unit
-  use MOD_grid, only: numnod, z, dz, disnod
   use mod_transaction_reference, only: transaction_state_t, TX_TEMPORAL_EXTERNAL_FULL_HALF, TX_MASS_MISSING_NONE,TX_TEMPORAL_MODEL_CERTIFICATE
   use mod_canonical_contracts, only: canonical_numerical_config_t, CANONICAL_STATUS_COMPLETED
   use mod_kernel_transactions, only: kernel_committed_state_t, kernel_checkpoint_t, kernel_result_t, &
@@ -23,7 +22,10 @@ program test_ppa_wu05a8_fmr_macropore_trial
   implicit none
 
   integer(int64),parameter :: column_id=508001_int64
-  real(real64),parameter :: dt=1.0e-3_real64
+  real(real64) :: dt=1.0e-3_real64
+  integer::numnod=2,refinement_steps=1,grid_index,parse_status
+  real(real64),allocatable::z(:),dz(:),disnod(:)
+  character(32)::numeric_argument
 
   type(fmr_serialized_reference_backend_t) :: backend
   type(fixed_flux_top_boundary_provider_t),target :: top
@@ -48,7 +50,7 @@ program test_ppa_wu05a8_fmr_macropore_trial
   real(real64),allocatable :: theta_s(:),theta_r(:),wall_correction(:),sorp_max(:),sorp_alpha(:)
   real(real64),allocatable :: conductivity(:),entry_head(:),sorp_fac_parallel(:),ksat_horizontal(:),cdarcy(:,:)
   integer,allocatable :: potential_bottom(:)
-  real(real64) :: heads(numnod),water(numnod),cond(numnod),cap(numnod),dkdh(numnod)
+  real(real64),allocatable :: heads(:),water(:),cond(:),cap(:),dkdh(:)
   real(real64) :: macro_before, macro_after
   type(fmr_serialized_physical_observation_t)::obs
   character(32)::case_name
@@ -56,12 +58,27 @@ program test_ppa_wu05a8_fmr_macropore_trial
   integer :: commit_status
 
   call get_command_argument(1,case_name)
+  if(trim(case_name)=='refine')then
+    call get_command_argument(2,numeric_argument);read(numeric_argument,*,iostat=parse_status)refinement_steps
+    call require(parse_status==0,'valid refinement step count')
+    call get_command_argument(3,numeric_argument);read(numeric_argument,*,iostat=parse_status)numnod
+    call require(parse_status==0,'valid explicit runtime grid')
+    call require(refinement_steps>=1.and.refinement_steps<=4,'selected refinement time envelope')
+    call require(numnod==2.or.numnod==4.or.numnod==8,'selected refinement grid envelope')
+    dt=1d-3/refinement_steps
+  endif
+  allocate(z(numnod),dz(numnod),disnod(numnod+1),heads(numnod),water(numnod),cond(numnod),cap(numnod),dkdh(numnod))
+  dz=2d0/numnod;disnod=dz(1);disnod(1)=.5d0*dz(1)
+  do grid_index=1,numnod
+    z(grid_index)=-(grid_index-.5d0)*dz(grid_index)
+  enddo
   call initialize_parameters(parameters)
   call initialize_macropore_config(parameters,ok)
   call require(ok,'physical macropore config initialized')
   parameters%macropore_active=.true.
   if(index(trim(case_name),'drainage')>0)parameters%parameter_set_id=508004_int64
   if(index(trim(case_name),'wetdry')>0)parameters%parameter_set_id=508003_int64
+  if(numnod/=2)parameters%parameter_set_id=508001_int64+100*numnod
 
   call initialize_b110_default_mvg_parameters(hp,parameters%cofgen)
   call bind_b110_default_mvg_provider(hyd,hp,dt)
@@ -102,6 +119,7 @@ program test_ppa_wu05a8_fmr_macropore_trial
   template%template_id=508001_int64
   template%physics_topology_id=508002_int64
   template%vertical_layout_id=508003_int64
+  if(numnod/=2)template%vertical_layout_id=508003_int64+numnod
   template%state_layout_id=508004_int64
   template%solver_interface_id=508005_int64
   template%optional_state_layout_id=FMR_OPTIONAL_STATE_LAYOUT_MACROPORE
@@ -135,6 +153,11 @@ program test_ppa_wu05a8_fmr_macropore_trial
   call backend%initialize(top)
   call backend%configure_macropore_policy(policy,ok)
   call require(ok,'macropore policy configured independently')
+
+  if(trim(case_name)=='refine')then
+    call refinement_case()
+    stop
+  endif
 
   if(index(trim(case_name),'wetdry')>0)then
     call wetdry_case()
@@ -234,6 +257,28 @@ program test_ppa_wu05a8_fmr_macropore_trial
   print '(a)', 'PPA_WU05A8_FMR_MACRO_TRIAL=PASS'
 
 contains
+  subroutine refinement_case()
+    type(kernel_committed_state_t)::owner
+    class(transaction_state_t),allocatable::v
+    character(1024)::output
+    integer::j,status
+    owner=committed
+    do j=0,refinement_steps-1
+      call step(owner,j*dt)
+    enddo
+    call owner%snapshot(v,available);call require(available,'refined accepted owner')
+    select type(q=>v)
+    type is(fmr_b110_physical_state_t)
+      write(*,*)'PRIORITY04_REFINED_STATE ',refinement_steps,numnod, &
+        sum(dz*parameters%macropore%matrix_area_fraction*q%water_content),sum(q%macropore%water_domain_cp), &
+        q%pressure_head,q%water_content
+    end select
+    call get_command_argument(4,output)
+    call write_fmr_macropore_standard_restart(trim(output),column,template,parameters%parameter_set_id, &
+      parameters%macropore,owner,status)
+    call require(status==MACRO_FILE_OK,'refined complete native owner')
+  end subroutine
+
   subroutine wetdry_case()
     type(kernel_committed_state_t)::owner
     class(transaction_state_t),allocatable::v
@@ -541,7 +586,7 @@ contains
     allocate(static_volume(numnod),domain_fraction(1,numnod),diameter(numnod),theta_s(numnod),theta_r(numnod), &
          wall_correction(numnod),sorp_max(numnod),sorp_alpha(numnod),conductivity(numnod),entry_head(numnod), &
          sorp_fac_parallel(numnod),ksat_horizontal(numnod),cdarcy(1,numnod),potential_bottom(1))
-    static_volume=0.25_real64
+    static_volume=0.25_real64*dz
     domain_fraction=1.0_real64
     diameter=4.0_real64
     theta_s=0.427494_real64
@@ -574,7 +619,7 @@ contains
     f%drainage_flux_by_level=0.0_real64
     f%subsurface_irrigation_source=0.0_real64
     f%root_extraction_sink=0.0_real64
-    if(trim(case_name)=='rain'.or.trim(case_name)=='reject-retry'.or.index(trim(case_name),'wetdry')>0.or. &
+    if(trim(case_name)=='rain'.or.trim(case_name)=='refine'.or.trim(case_name)=='reject-retry'.or.index(trim(case_name),'wetdry')>0.or. &
        (index(trim(case_name),'cold-')==1.and.index(trim(case_name),'drainage')==0))then
       ! Fixed-flux provider expects the already partitioned matrix flux per
       ! column area. The separate macro request takes its surface-area share.

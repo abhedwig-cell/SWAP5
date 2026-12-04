@@ -70,5 +70,23 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Validate portable runner against this exact tree, then bounded time/grid refinement and a declared practical application. Revisit original Andelstday66 structurally after core envelope; preserve original day65 and histories. Select owning/admission CI only after candidate scope is stable."
+  "next_action": "Validate portable runner against this exact tree, then bounded time/grid refinement and a declared practical application. Revisit original Andelstday66 structurally after core envelope; preserve original day65 and histories. Select owning/admission CI only after candidate scope is stable.",
+  "numerical_refinement_selection": {
+    "status": "PRESELECTED_BEFORE_EXECUTION",
+    "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
+    "time_steps": [
+      1,
+      2,
+      4
+    ],
+    "grid_cells": [
+      2,
+      4,
+      8
+    ],
+    "grid_time_steps": 4,
+    "criteria": "Every actual substep retains same-state1e-12 local residual, original mass/retry gates, paired matrix/macro inventories and exact gross partition. Compare adjacent refinement differences in total matrix inventory and macro stock; report pressure/memory separately. Nondecreasing differences are a negative outcome to diagnose, not a reason to fit forcing or loosen gates.",
+    "route_limit_seconds": 20,
+    "notes": "Use explicit typed runtime grid; underlying HeadCalc already selects parameter_set.active_nodes and grid accessors. No legacy module-array resize or solver implementation change. Three time levels and three grids share the2cell/4step point, giving5selected routes per optimization."
+  }
 }
