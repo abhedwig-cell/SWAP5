@@ -54,6 +54,16 @@ def fixture(diagnostic=False,wet_wall=False):
     use mod_fmr_macropore_configuration,only:fmr_macropore_physical_config_t
     type(fmr_macropore_physical_config_t)::q
     type(macropore_runtime_policy_t)::p
+    real(real64)::compartment,total
+    compartment=1d-8;total=1d-7
+    call configure_fmr_macropore_core_residual_budget(compartment,total,ok)
+    call require(ok.and.compartment==1d-12.and.total==1d-12,'public residual ceiling selected')
+    compartment=1d-14;total=1d-15
+    call configure_fmr_macropore_core_residual_budget(compartment,total,ok)
+    call require(ok.and.compartment==1d-14.and.total==1d-15,'stricter caller residuals retained')
+    compartment=1d-8;total=0d0
+    call configure_fmr_macropore_core_residual_budget(compartment,total,ok)
+    call require(.not.ok.and.compartment==1d-8.and.total==0d0,'invalid residual selection without mutation')
     q=parameters%macropore
     call configure_fmr_macropore_core_operator(q,1,ok)
     call require(.not.ok,'unsupported implicit conductivity refused')
