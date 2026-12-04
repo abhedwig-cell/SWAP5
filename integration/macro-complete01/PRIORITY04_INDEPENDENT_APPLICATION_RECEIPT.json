@@ -1,0 +1,41 @@
+{
+  "scope": "Independent documented10cm/2cell/1domain application through existing production bootstrap.100cm/day*.001day pulse plus2dry days, prescribed zero matrix-bottom flux, active rapid macro drainage. Not independent field data or legacy equality.",
+  "archive": "PRIORITY04_INDEPENDENT_APPLICATION_EVIDENCE.zip",
+  "archive_sha256": "11948335e140f75d3a3fb8a2e6570ea2462ed17c540c1f42b0cfc6ae54a28b19",
+  "statistics": [
+    {
+      "optimization": "O0",
+      "hot_seconds": 3.0251592001877725,
+      "cold_seconds": 1.7066482999362051,
+      "initial_inventory_cm": 2.6283085014032315,
+      "final_inventory_cm": 2.727303072018192,
+      "pulse_input_cm": 0.1,
+      "rapid_macro_drain_cm": 0.0010054293850374212,
+      "full_period_inventory_residual_cm": -2.164501217150061e-15,
+      "final_macro_water_cm": 3.5359479471606826e-10,
+      "final_upper_macro_water_cm": 0.0
+    },
+    {
+      "optimization": "O2",
+      "hot_seconds": 1.0109983002766967,
+      "cold_seconds": 0.6013766997493804,
+      "initial_inventory_cm": 2.6283085014032315,
+      "final_inventory_cm": 2.727303072018192,
+      "pulse_input_cm": 0.1,
+      "rapid_macro_drain_cm": 0.0010054293850374212,
+      "full_period_inventory_residual_cm": -2.164501217150061e-15,
+      "final_macro_water_cm": 3.5359479471606826e-10,
+      "final_upper_macro_water_cm": 0.0
+    }
+  ],
+  "own_disk_cold_at_days": 0.001,
+  "native_O0_O2_and_hot_cold_exact": true,
+  "actual_wet_checkpoint_upper_macro_water_cm": 0.1605193309718136,
+  "negative_control233": "Inherited free-drainage mode7closed water/cold, excluded from intended rapid-drain isolation; fixture235binds predeclared prescribed zero flux mode2.",
+  "default19route_native_preservation_O0_O2_exact": true,
+  "new_original_candidate_own65_66_67_cold_exact": true,
+  "original_full_period230_running": true,
+  "MACRO_CORE_READY": false,
+  "canonical_admitted": false,
+  "full_macro_goal_achieved": false
+}
