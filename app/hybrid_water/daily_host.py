@@ -32,7 +32,8 @@ PCHIP_SOIL_TABLE_POLICY = 'original-pchip-v1'
 from corrected_tspack import POLICY as CORRECTED_TSPACK_SOIL_TABLE_POLICY
 from external_coefficients55 import POLICY as EXTERNAL_COEFFICIENT_POLICY
 from coefficient56_sorption_polish import POLICY as COEFFICIENT56_SORPTION_POLICY
-SOIL_TABLE_POLICIES = (ORIGINAL_SOIL_TABLE_POLICY,PCHIP_SOIL_TABLE_POLICY,CORRECTED_TSPACK_SOIL_TABLE_POLICY,EXTERNAL_COEFFICIENT_POLICY,COEFFICIENT56_SORPTION_POLICY)
+from coefficient57_stagnation_polish import POLICY as COEFFICIENT57_STAGNATION_POLICY
+SOIL_TABLE_POLICIES = (ORIGINAL_SOIL_TABLE_POLICY,PCHIP_SOIL_TABLE_POLICY,CORRECTED_TSPACK_SOIL_TABLE_POLICY,EXTERNAL_COEFFICIENT_POLICY,COEFFICIENT56_SORPTION_POLICY,COEFFICIENT57_STAGNATION_POLICY)
 ALWAYS_WATER_POLISH = 'strict-water-always-polish-v1'
 INTERIOR_WATER_POLISH = 'strict-water-half-interior-polish-v1'
 from ria12_water_polish import POLICY as RIA12_WATER_POLISH
@@ -1029,6 +1030,8 @@ end module plant_interface""")
     patched=coefficient_sorption_build(output,project,patched)
     from coefficient56_chemical_state import apply_build as coefficient_native_state_build
     patched=coefficient_native_state_build(output,project,patched)
+    from coefficient57_stagnation_polish import apply_build as coefficient_stagnation_build
+    patched=coefficient_stagnation_build(output,project,patched)
     if source_only:
         # Actual production emitters, stopped before the first compiler call.
         # This is evidence eligibility, never a compiled/model PASS or BUILD.
@@ -1183,6 +1186,9 @@ end module plant_interface""")
     from coefficient56_sorption_polish import metadata as coefficient_sorption_metadata
     coefficient_sorption=coefficient_sorption_metadata(project)
     if coefficient_sorption is not None:build_identity['coefficient56_sorption_polish']=coefficient_sorption
+    from coefficient57_stagnation_polish import metadata as coefficient_stagnation_metadata
+    coefficient_stagnation=coefficient_stagnation_metadata(project)
+    if coefficient_stagnation is not None:build_identity['coefficient57_stagnation_polish']=coefficient_stagnation
     from coefficient56_chemical_state import metadata as coefficient_native_state_metadata
     coefficient_native_state=coefficient_native_state_metadata(project)
     if coefficient_native_state is not None:build_identity['coefficient56_native_constitutive_witness']=coefficient_native_state
