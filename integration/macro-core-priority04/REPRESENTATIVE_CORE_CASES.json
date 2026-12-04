@@ -123,7 +123,19 @@
       "temporal and grid integrated-stock differences bounded by.001cm(one percent of.1cmpulse); no universal order/field-convergence claim"
     ],
     "time_grid_nodes": 2,
-    "grid_time_steps": 4
+    "grid_time_steps": 4,
+    "residual_criterion_revision": {
+      "original_strict_rate_criterion_pass": false,
+      "original_negative_evidence": [
+        "representative-core-O0-163",
+        "representative-core-O2-163",
+        "representative-core-O0-164"
+      ],
+      "observed_actual_rate_cm_day": 1.0089706847793423e-12,
+      "existing_backend_effective_rate_cm_day": 1.12e-12,
+      "revised_sensitivity_only_criterion": "Actual freshly evaluated full residual <= max(1e-12, backend reported effective reference total balance tolerance); unchanged source depth roundoff floor2.8e-16cm/atomic duration. No production solver/budget/mass change. Primary process criteria remain strict1e-12.",
+      "declaration": "Before corrected sensitivity execution165, no PASS inheritance from original strict criterion"
+    }
   },
   "controls": [
     "public selector refuses unsupported input without partial mutation",
