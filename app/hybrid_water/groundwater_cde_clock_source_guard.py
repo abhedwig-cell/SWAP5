@@ -14,9 +14,15 @@ def validate(bundle,identity):
     output=identity['original_output']
     codecs=('S5GCC001','S5GCH001','S5GCH003')
     if output.get('external_calendar58') is True:
-        process=identity.get('external_coefficient55',{}).get('process58',{})
-        if process.get('input_domain')!=5804 or process.get('kind')!='groundwater_cde' or process.get('native_codec')!='S5GCC058':raise ValueError('Foreign actual external groundwater calendar58 source domain')
-        codecs=codecs+('S5GCC058',)
+        coefficient=identity.get('external_coefficient55',{})
+        if 'process59' in coefficient:
+            process=coefficient['process59']
+            if process.get('calendar59') is not True or process.get('input_domain')!=5904 or process.get('kind')!='groundwater_cde' or process.get('native_codec')!='S5GCC059' or process.get('month')!=1 or process.get('clock') is not True:raise ValueError('Foreign actual external groundwater calendar59 source domain')
+            codecs=codecs+('S5GCC059',)
+        else:
+            process=coefficient.get('process58',{})
+            if process.get('input_domain')!=5804 or process.get('kind')!='groundwater_cde' or process.get('native_codec')!='S5GCC058':raise ValueError('Foreign actual external groundwater calendar58 source domain')
+            codecs=codecs+('S5GCC058',)
     if (output.get('groundwater_cde_clock') is not True or output.get('cde_clock_output') is not True or
             output.get('native_codec') not in codecs):
         raise ValueError('Foreign groundwater CDE clock source domain')
