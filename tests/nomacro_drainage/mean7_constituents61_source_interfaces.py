@@ -8,12 +8,12 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 def main():
  p=argparse.ArgumentParser()
  for key in ['reference','inputs','output','report']:p.add_argument('--'+key,type=Path,required=True)
- p.add_argument('--expect-current-refusal',action='store_true');a=p.parse_args();g=lambda *v:subprocess.check_output(['git',*v],cwd=R)
+ p.add_argument('--expect-current-refusal',action='store_true');p.add_argument('--parent-mean2',action='store_true');a=p.parse_args();g=lambda *v:subprocess.check_output(['git',*v],cwd=R)
  head=g('rev-parse','HEAD').decode().strip();assert not g('status','--porcelain=v1','--untracked-files=all','--ignored') and a.output.is_dir() and not list(a.output.iterdir()) and not a.report.exists()
- from experimental_project import load
+ from experimental_project import load,switches
  import daily_host
  raw=(a.inputs/'INPUTS.json').read_bytes();manifest=json.loads(raw);assert len(manifest['cases'])==6
- q=dict(status='RUNNING_MEAN7_CONSTITUENT61_SOURCE_ONLY_PREFLIGHT',actual_source=head,actual_input_manifest_sha256=H(raw),expect_current_refusal=a.expect_current_refusal,contexts=[],blocked_calls=[],compiler_executions=0,model_executions=0,canonical_admission=False)
+ q=dict(status='RUNNING_MEAN7_CONSTITUENT61_SOURCE_ONLY_PREFLIGHT',actual_source=head,actual_input_manifest_sha256=H(raw),expect_current_refusal=a.expect_current_refusal,source_only_mean2_parent=a.parent_mean2,contexts=[],blocked_calls=[],compiler_executions=0,model_executions=0,canonical_admission=False)
  save=lambda:a.report.write_text(json.dumps(q,indent=2)+'\n',encoding='utf8');old=subprocess.Popen
  def guarded(cmd,*args,**kwargs):
   if not isinstance(cmd,(list,tuple)) or Path(str(cmd[0])).stem.lower()!='git':q['blocked_calls'].append(str(cmd));raise AssertionError('Compiler/model forbidden in constituent61 source preflight')
@@ -25,6 +25,7 @@ def main():
    try:
     inputs=a.inputs/row['name']
     for name,pin in row['input_inventory'].items():assert H((inputs/name).read_bytes())==pin
+    item['actual_SWKMEAN']=switches((inputs/'swap.swp').read_text(encoding='cp1252'))['SWKMEAN'];assert item['actual_SWKMEAN']==(2 if a.parent_mean2 else 7)
     project=load(inputs,original_output=True);assert project.solute==(row['kind']!='age') and project.age==(row['kind']=='age')
     e=daily_host.build(a.reference,target,budget_retry=True,runtime_checkpoint=True,kernel_opt='O0',donor_opt='O0',project=project,source_only=True)
     assert e['actual_head']==head and e['compiler_executions']==e['model_executions']==0
