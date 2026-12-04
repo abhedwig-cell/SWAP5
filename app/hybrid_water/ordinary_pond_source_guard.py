@@ -49,7 +49,7 @@ def validate(bundle, project, identity):
         from cde_interval_output import active_selection as interval_selection
         from cde_clock_output import active_selection as clock_selection
         interval=interval_selection(project)
-        if interval is not None and clock_selection(project) is None:
+        if interval is not None and clock_selection(project) is None and report['boundary']['SWBOTB']!=1:
             if identity['original_output'].get('cde_interval_output') is not True:
                 raise ValueError('Foreign actual ordinary CDE interval source form')
             form='water'

@@ -11,9 +11,14 @@ H=lambda raw:hashlib.sha256(raw).hexdigest()
 def main():
  p=argparse.ArgumentParser()
  for name in ['inputs','reference-work','build','output']:p.add_argument('--'+name,type=Path,required=True)
+ p.add_argument('--existing-bundle',type=Path);p.add_argument('--original-build-profile',type=Path)
  p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--days',type=int,choices=[8],default=8);p.add_argument('--water-polish-policy');p.add_argument('--soil-table-policy',default=POLICY);a=p.parse_args()
  head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip();assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all','--ignored'],cwd=R)
- assert a.build.is_dir() and not list(a.build.iterdir());a.output.mkdir();project=m.e.load(a.inputs,original_output=True,soil_table_policy=a.soil_table_policy,water_polish_policy=a.water_polish_policy)
+ assert a.build.is_dir()
+ if a.existing_bundle is None:assert not list(a.build.iterdir())
+ else:
+  assert a.original_build_profile is not None and not (a.original_build_profile/'trajectory').exists(),'A completed/partial physical prefix requires explicit continuation, not a fresh rerun'
+ a.output.mkdir();project=m.e.load(a.inputs,original_output=True,soil_table_policy=a.soil_table_policy,water_polish_policy=a.water_polish_policy)
  q=dict(status='RUNNING_BOUNDED_EXTERNAL_CALENDAR58_MODEL_FEEDBACK_NOT_ADMITTED',actual_source=head,optimization=a.optimization,days=a.days,input_inventory=dict(project.input_inventory),bundle=str(a.build/'bundle'),synthetic_external_coefficients_not_historical_field_case=True,physical_parameter_and_weather_files_byte_identical_to_accepted_parent=True,controlled_management_and_calendar_dates_declared=True,old_qualified_full_periods_reexecuted=0,commands=[],contexts=[],canonical_admission=False)
  save=lambda:(a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n',encoding='utf8')
  q['explicit_water_polish_policy']=project.water_polish_policy
@@ -22,9 +27,15 @@ def main():
  try:
   cmd=[sys.executable,'-B',R/'tools/solute/run_water.py','--model',project.model,'--experimental-project',a.inputs,'--original-output','--experimental-soil-table-policy',a.soil_table_policy,'--reference-work',a.reference_work,'--build-only','--donor-opt',a.optimization,'--kernel-opt',a.optimization,'--output',q['bundle']]
   if a.water_polish_policy:cmd+=['--experimental-water-polish-policy',a.water_polish_policy]
-  started=time.perf_counter()
-  with (a.output/'build.stdout').open('xb') as out,(a.output/'build.stderr').open('xb') as err:run=subprocess.run(list(map(str,cmd)),cwd=R,stdout=out,stderr=err,timeout=300)
-  q['commands'].append(dict(command=list(map(str,cmd)),returncode=run.returncode,seconds=time.perf_counter()-started));save();run.check_returncode()
+  if a.existing_bundle is None:
+   started=time.perf_counter()
+   with (a.output/'build.stdout').open('xb') as out,(a.output/'build.stderr').open('xb') as err:run=subprocess.run(list(map(str,cmd)),cwd=R,stdout=out,stderr=err,timeout=300)
+   q['commands'].append(dict(command=list(map(str,cmd)),returncode=run.returncode,seconds=time.perf_counter()-started));save();run.check_returncode()
+  else:
+   prior=json.loads((a.original_build_profile/'RESULT.json').read_bytes())
+   assert prior['status']=='FAILED_BOUNDED_EXTERNAL_CALENDAR58_MODEL_FEEDBACK_NOT_QUALIFIED' and prior['bundle']==str(a.existing_bundle) and prior['input_inventory']==dict(project.input_inventory) and len(prior['commands'])==1 and prior['commands'][0]['returncode']==0
+   q.update(actual_source=prior['actual_source'],actual_observer_source=head,bundle=str(a.existing_bundle),actual_original_failed_profile_sha256=H((a.original_build_profile/'RESULT.json').read_bytes()),actual_old_BUILD_sha256=H((a.existing_bundle/'BUILD.json').read_bytes()),compiler_executions_in_this_recovery=0,previous_model_days_executed=0,old_BUILD_or_source_rebound=False)
+   save()
   bundle=Path(q['bundle']);meta,_=m.validate_bundle(bundle,a.reference_work,project);q['actual_BUILD_sha256']=H((bundle/'BUILD.json').read_bytes());save()
   windows=[(2,4),(5,8)]
   cuts={1,a.days}|{day for window in windows for day in window}
