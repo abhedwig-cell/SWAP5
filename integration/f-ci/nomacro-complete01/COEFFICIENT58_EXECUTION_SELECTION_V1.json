@@ -1,0 +1,26 @@
+{
+  "status": "PROSPECTIVE_FIRST_RUNTIME_INTERFACE_SELECTION_NOT_QUALIFIED",
+  "source_only_report": "COEFFICIENT58_ACTUAL_SOURCE_ONLY_INTERFACES_V3.json",
+  "source_only_actual_producer": "095dedd965",
+  "source_only_all_six_interfaces_pass": true,
+  "immutable_inputs_manifest_sha256": "9c6ba614f1988f21b6d8c10de0e32327c8910c43fc2d97b982809e89a76b23a9",
+  "initial_target": "closed-age-regular3 Windows O0",
+  "days": 8,
+  "cold_windows": [
+    [
+      2,
+      4
+    ],
+    [
+      5,
+      8
+    ]
+  ],
+  "selection_reason": "First new regular calendar counter interface, followed by short representative joint clock/month/date cases only after actual first-bundle source/native checks",
+  "daily_and_every_prefix_water_guard_cm": "1e-10",
+  "additional_explicit_closed_Newton_target_cm": "1e-12",
+  "native_and_user_output_exact_cold_required": true,
+  "compiler_executions_before_this_selection": 0,
+  "model_executions_before_this_selection": 0,
+  "excluded_tillage9_model_periods": 0
+}
