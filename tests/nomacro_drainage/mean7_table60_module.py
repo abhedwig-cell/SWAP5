@@ -64,7 +64,13 @@ def main():
  def save():report.write_text(json.dumps(meta,indent=2)+'\n',encoding='utf8')
  save()
  def run(cmd,**kwargs):
-  started=time.perf_counter();v=subprocess.run(cmd,capture_output=True,timeout=60,**kwargs);item=dict(command=list(map(str,cmd)),returncode=v.returncode,seconds=time.perf_counter()-started,stdout_sha256=H(v.stdout),stderr_sha256=H(v.stderr));meta['commands'].append(item)
+  started=time.perf_counter()
+  try:v=subprocess.run(cmd,capture_output=True,timeout=60,**kwargs)
+  except subprocess.TimeoutExpired as error:
+   out=error.stdout or b'';err=error.stderr or b'';number=len(meta['commands'])+1
+   meta['commands'].append(dict(command=list(map(str,cmd)),returncode=None,seconds=time.perf_counter()-started,wall_censored=True,stdout_sha256=H(out),stderr_sha256=H(err)))
+   (a.evidence/(str(number)+'.stdout')).write_bytes(out);(a.evidence/(str(number)+'.stderr')).write_bytes(err);save();raise
+  item=dict(command=list(map(str,cmd)),returncode=v.returncode,seconds=time.perf_counter()-started,stdout_sha256=H(v.stdout),stderr_sha256=H(v.stderr));meta['commands'].append(item)
   number=len(meta['commands']);(a.evidence/(str(number)+'.stdout')).write_bytes(v.stdout);(a.evidence/(str(number)+'.stderr')).write_bytes(v.stderr);save();v.check_returncode();return v
  try:
   originals={}
@@ -96,6 +102,7 @@ def main():
    meta['tables'].append(dict(log81=log81,input_sha256=H(raw),input_bytes=len(raw),queries=len(q),exact_all_matrix_nodes=nodes,maximum_error_over_preregistered_conditioned_binary64_limit=str(maximum),actual_native_stdout_sha256=H(value.stdout)));save()
   assert git('rev-parse','HEAD').decode().strip()==head and not git('status','--porcelain=v1','--untracked-files=all','--ignored')
   meta['status']='SMALL_ACTUAL_ORIGINAL_MEAN7_NUMERIC_A_PASS_NOT_DISPATCHED_OR_ADMITTED';save();print(meta['status'],a.optimization,flush=True)
+ except subprocess.TimeoutExpired as error:meta.update(status='CENSORED_SMALL_ORIGINAL_MEAN7_A_NO_NUMERIC_PASS_OR_MODEL_RESULT',error=repr(error));save();raise
  except Exception as error:meta.update(status='FAILED_SMALL_ORIGINAL_MEAN7_A_NOT_A_MODEL_RESULT',error=repr(error));save();raise
 
 
