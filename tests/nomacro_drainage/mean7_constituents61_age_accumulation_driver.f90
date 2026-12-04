@@ -1,5 +1,6 @@
 program mean7_age61_accumulation_observer
 use iso_fortran_env,only:real64,real128
+use ieee_arithmetic,only:ieee_value,ieee_quiet_nan
 use mod_solute_compartment_state,only:solute_compartment_state_t
 use mod_b111_age_tracer_substep
 implicit none
@@ -54,5 +55,18 @@ do mode=1,3
   end if
  end do
 end do
+carry=0d0
+call advance_b111_age_tracer_substep(state,f,candidate,receipt,carry(:n-1),after_carry)
+if(receipt%status/=B111_AGE_SUBSTEP_INVALID.or.any(candidate%age_amount/=state%age_amount)) &
+ error stop 'Invalid optional carry shape changed accepted AGE state'
+carry(1)=ieee_value(0d0,ieee_quiet_nan)
+call advance_b111_age_tracer_substep(state,f,candidate,receipt,carry,after_carry)
+if(receipt%status/=B111_AGE_SUBSTEP_INVALID.or.any(candidate%age_amount/=state%age_amount)) &
+ error stop 'Nonfinite optional carry changed accepted AGE state'
+carry=1d-30;f%qdra_cm_day(1,1)=1d12
+call advance_b111_age_tracer_substep(state,f,candidate,receipt,carry,after_carry)
+if(receipt%status/=B111_AGE_SUBSTEP_NEGATIVE.or.any(candidate%age_amount/=state%age_amount).or. &
+ any(after_carry/=carry))error stop 'Refused AGE trial changed state or optional carry'
+write(*,'(a)')'THREE_REAL_OPTIONAL_CARRY_REFUSALS_WITHOUT_ACCEPTED_STATE_ADVANCE_PASS'
 write(*,'(a)')'REAL_AGE_ACCUMULATION_OBSERVER_COMPLETED_NO_DYNAMIC_SWAP_MODEL_PERIOD'
 end program
