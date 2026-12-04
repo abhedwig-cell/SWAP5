@@ -2487,5 +2487,26 @@
     "native_state_layout_changed": false,
     "production_dispatch_changed": false,
     "original_periods_launched": 0
+  },
+  "science03_root_age_density": {
+    "archive": "SCIENCE03_ROOT_AGE_DENSITY_EVIDENCE.zip",
+    "sha256": "3c35362eecad0cc0e275f74fd62fa08e423ce70247bee105c597b31916532cf2",
+    "bytes": 331251,
+    "logical_files": 979,
+    "new_blobs": 47,
+    "external_files": 878,
+    "verification": "All actual new/external members read and SHA256-checked; all owner archives SHA256-checked.",
+    "full_macro_goal_achieved": false,
+    "qualification": "SCIENCE03_ROOT_AGE_DENSITY_QUALIFICATION.json",
+    "point_visit_cost": 1,
+    "finite_endpoint_without_age_floor": true,
+    "zero_age_Darcy_exact_zero": true,
+    "tiny_positive_root": "1e-200",
+    "whole_coupled_source_qualified": false,
+    "complete_flux_quadrature_qualified": false,
+    "current198_runtime_integration": false,
+    "native_state_layout_changed": false,
+    "production_dispatch_changed": false,
+    "original_periods_launched": 0
   }
 }
