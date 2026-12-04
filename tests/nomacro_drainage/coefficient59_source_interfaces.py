@@ -12,9 +12,10 @@ def main():
  head=g('rev-parse','HEAD').decode().strip();assert not g('status','--porcelain=v1','--untracked-files=all','--ignored')
  assert a.output.is_dir() and not list(a.output.iterdir()) and not a.report.exists()
  from experimental_project import load
- from coefficient58_policies import policies
+ from coefficient59_policies import policies
  from coefficient58_cde_source import validate_sources as cde_source
  from coefficient58_water_clock import validate_sources as water_source
+ from coefficient59_cde_water_clock import validate_sources as cde_water_source
  import daily_host
  raw=(a.inputs/'SOURCE.json').read_bytes();rows=json.loads(raw)['rows'];assert len(rows)==8
  q=dict(status='RUNNING_ACTUAL59_SOURCE_ONLY_INTERFACES',actual_source=head,actual_method_indexed_sha256=H(g('cat-file','blob',head+':'+Path(__file__).relative_to(R).as_posix())),actual_method_working_sha256=H(Path(__file__).read_bytes()),actual_input_manifest_sha256=H(raw),optimization=a.optimization,contexts=[],blocked_calls=[],compiler_executions=0,model_executions=0,canonical_admission=False)
@@ -35,7 +36,7 @@ def main():
     assert emission['compiler_executions']==emission['model_executions']==0 and emission['actual_head']==head
     item['emission']=emission
     for name,digest in emission['generated'].items():assert H((target/name).read_bytes())==digest
-    cde_source(target,project);water_source(target,a.reference,project)
+    cde_source(target,project);water_source(target,a.reference,project);cde_water_source(target,a.reference,project)
     item.update(status='ACTUAL59_SOURCE_ONLY_COMPLETE_INTERFACE_PASS_NOT_RUNTIME_QUALIFIED',exact_parent_CDE_stock_and_clock_source_checks=True)
    except Exception as error:item.update(status='FAILED59_SOURCE_INTERFACE_NOT_A_MODEL_RESULT',error=repr(error),traceback=traceback.format_exc())
    item['seconds']=time.perf_counter()-started;save();print(row['name'],item['status'],item.get('error',''),flush=True)
