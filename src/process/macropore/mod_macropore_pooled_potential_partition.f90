@@ -306,6 +306,7 @@ contains
       enddo
       ! Two additional node-certificate writes bind both already paid clocks
       ! to the complete source packet. They do not publish physical state.
+      result%stage='potential-final-write'
       if(.not.pay(nphi+5))then
         valid=.false.;return
       endif
