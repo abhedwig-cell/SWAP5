@@ -81,7 +81,23 @@ module mod_macropore_pooled_point_source
     type(pooled_potential_region_t),allocatable::regions(:)
   end type
   public::partition_owned_pooled_potential
+  type,public::pooled_potential_report_t
+    logical::available=.false.
+    integer::status=0,work_used=0,regions=0,panels=0,panel_attempts=0,curve_work=0
+    character(32)::stage='input-contract'
+    real(real128)::value_cm_per_day(2)=0,error_cm_per_day(2)=0
+  end type
+  public::evaluate_owned_pooled_potential
   interface
+    module subroutine evaluate_owned_pooled_potential(owner,candidate,config,physical,node,flux_tolerance,result)
+      type(pooled_point_source_owner_t),intent(inout)::owner
+      type(macropore_continuation_state_t),intent(in)::candidate
+      type(macropore_history_reference_config_t),intent(in)::config
+      type(macropore_material_exchange_request_t),intent(in)::physical
+      integer,intent(in)::node
+      real(real128),intent(in)::flux_tolerance
+      type(pooled_potential_report_t),intent(out)::result
+    end subroutine
     module subroutine partition_owned_pooled_potential(owner,candidate,config,physical,node,excess_tolerance,result)
       type(pooled_point_source_owner_t),intent(inout)::owner
       type(macropore_continuation_state_t),intent(in)::candidate

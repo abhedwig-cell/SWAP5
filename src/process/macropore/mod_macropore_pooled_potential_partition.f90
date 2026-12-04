@@ -1,7 +1,57 @@
 submodule(mod_macropore_pooled_point_source) mod_macropore_pooled_potential_partition
   implicit none
+  type::phi_panel_t
+    integer::chart=0,depth=0
+    real(real128)::left=0,right=0,value(2)=0,error(2)=0
+  end type
+  real(real128),parameter::gx(14)=[ &
+    -.986283808696812338841597266704052801676091407239_real128, &
+    -.928434883663573517336391139377874264477039210410_real128, &
+    -.827201315069764993189794742650394961039701101475_real128, &
+    -.687292904811685470148019803019334137538401212747_real128, &
+    -.515248636358154091965290718551188662308885282569_real128, &
+    -.319112368927889760435671824168475466834261203534_real128, &
+    -.108054948707343662066244650219834747611951605474_real128, &
+     .108054948707343662066244650219834747611951605474_real128, &
+     .319112368927889760435671824168475466834261203534_real128, &
+     .515248636358154091965290718551188662308885282569_real128, &
+     .687292904811685470148019803019334137538401212747_real128, &
+     .827201315069764993189794742650394961039701101475_real128, &
+     .928434883663573517336391139377874264477039210410_real128, &
+     .986283808696812338841597266704052801676091407239_real128]
+  real(real128),parameter::gw(14)=[ &
+    .0351194603317518630318328761381917806197056092771_real128, &
+    .0801580871597602098056332770628543095836977853946_real128, &
+    .121518570687903184689414809072476625956669345690_real128, &
+    .157203167158193534569601938623842156605668037337_real128, &
+    .185538397477937813741716590125157036248922602937_real128, &
+    .205198463721295603965924065661218055710339061309_real128, &
+    .215263853463157790195876443316260035274997558054_real128, &
+    .215263853463157790195876443316260035274997558054_real128, &
+    .205198463721295603965924065661218055710339061309_real128, &
+    .185538397477937813741716590125157036248922602937_real128, &
+    .157203167158193534569601938623842156605668037337_real128, &
+    .121518570687903184689414809072476625956669345690_real128, &
+    .0801580871597602098056332770628543095836977853946_real128, &
+    .0351194603317518630318328761381917806197056092771_real128]
 contains
   module procedure partition_owned_pooled_potential
+    call potential_worker(owner,candidate,config,physical,node,excess_tolerance,result)
+  end procedure
+  module procedure evaluate_owned_pooled_potential
+    type(pooled_potential_partition_report_t)::partition
+    call potential_worker(owner,candidate,config,physical,node,min(1.e-17_real128,flux_tolerance/8),partition,flux_tolerance,result)
+  end procedure
+  subroutine potential_worker(owner,candidate,config,physical,node,excess_tolerance,result,flux_tolerance,flux)
+    type(pooled_point_source_owner_t),intent(inout)::owner
+    type(macropore_continuation_state_t),intent(in)::candidate
+    type(macropore_history_reference_config_t),intent(in)::config
+    type(macropore_material_exchange_request_t),intent(in)::physical
+    integer,intent(in)::node
+    real(real128),intent(in)::excess_tolerance
+    type(pooled_potential_partition_report_t),intent(out)::result
+    real(real128),intent(in),optional::flux_tolerance
+    type(pooled_potential_report_t),intent(out),optional::flux
     type(reference_disc_t)::geom_a(2),geom_b(2),geom_c(2),geom_d(2),Rmax(2),wall(2),bulk(2),head(2)
     type(reference_disc_t)::deficit,range,sm,height,cs,moisture,w0,w1,z0,t
     type(pooled_potential_region_t)::regions(256),pending(256),first,second,old
@@ -10,8 +60,13 @@ contains
     logical::ok
     real(real128)::alpha,mid,total,best,error_by_domain(2)
     integer::before,fee,domain,n,np,i,index,status,attempts
+    integer::nc,nphi,phi_attempts,active_domains(2,2)
+    type(reference_disc_t)::chart_lo(2),chart_hi(2),cut(2),integrals(2)
+    type(phi_panel_t)::phi_panels(256)
+
     result=pooled_potential_partition_report_t();before=owner%used
-    status=0;attempts=0;n=0;np=0
+    status=0;attempts=0;n=0;np=0;nc=0;nphi=0;phi_attempts=0
+    if(present(flux))flux=pooled_potential_report_t()
     if(.not.owner%valid)return
     associate(h=>owner%candidate%material_history)
       fee=3+h%num_nodes+size(h%frames)+size(h%patches)+size(h%closed_epochs)+h%num_nodes*h%num_domains
@@ -126,18 +181,251 @@ contains
     enddo
     ! Price consolidation, final per-region bound scan and result copy
     ! separately. No partial array is exported before these visits fit.
-    if(.not.pay(np+2*(n+np)+1))goto 900
+    fee=np+2*(n+np)+1
+    if(present(flux))fee=np+n+np
+    if(.not.pay(fee))goto 900
     regions(n+1:n+np)=pending(:np);n=n+np
     error_by_domain=0
     do i=1,n
       if(regions(i)%kind==0)error_by_domain(regions(i)%domain)=error_by_domain(regions(i)%domain)+regions(i)%excess_bound
     enddo
     error_by_domain=error_by_domain*(1+8192*epsilon(1._real128))
+    if(sum(error_by_domain)>excess_tolerance)then
+      status=4;result%stage='partition-final-error';goto 900
+    endif
+    if(present(flux))then
+      call integrate_potential(ok)
+      if(.not.ok)goto 900
+      status=1;result%stage='potential-complete'
+      goto 900
+    endif
     allocate(result%regions(n));result%regions=regions(:n)
     result%unresolved_bound=error_by_domain;result%available=.true.;status=1;result%stage='partition-complete'
 900 continue
     result%status=status;result%work_used=owner%used-before;result%attempts=attempts
+    if(present(flux))then
+      flux%status=status;flux%stage=result%stage;flux%work_used=owner%used-before
+      flux%regions=n;flux%panels=nphi;flux%panel_attempts=phi_attempts;flux%curve_work=result%curve_work
+    endif
   contains
+    subroutine integrate_potential(valid)
+      logical,intent(out)::valid
+      type(reference_disc_t)::old_height,old_phi,lower_darcy,z,kappa,span
+      type(phi_panel_t)::p,p1,p2
+      real(real128)::cut_u(2),maximum,midpoint,all_error,values(2),errors(2)
+      integer::d,j,k,which
+      valid=.false.;result%stage='potential-support'
+      if(.not.pay(4))return
+      cut_u=0
+      do j=1,n
+        if(.not.pay(1))return
+        if(regions(j)%kind/=2)cut_u(regions(j)%domain)=max(cut_u(regions(j)%domain),regions(j)%right)
+      enddo
+      do j=1,n
+        if(.not.pay(1))return
+        ! This first full implementation admits a contiguous initial Phi
+        ! cluster per domain only. Other patterns need their own mapping.
+        if(regions(j)%kind==2.and.regions(j)%left<cut_u(regions(j)%domain))then
+          status=3;return
+        endif
+      enddo
+      do d=1,2
+        if(.not.pay(6))return
+        cut(d)=Rmax(d)*cut_u(d)
+        old_height=reference_disc(0._real128)
+        if(geom_a(d)%c>geom_a(d)%r)old_height=height*geom_a(d)/geom_c(d)
+        old_phi=wall(d)*sm*reference_disc_power((deficit+reference_disc( &
+          real(owner%current(node)%reference,real128),real(owner%current(node)%error_allowance,real128)))/range,alpha)/4._real128
+        lower_darcy=bulk(d)*(head(d)-old_height)
+        if(old_height%c>0)then
+          if(.not.old_phi%valid.or..not.lower_darcy%valid.or.lower_darcy%c-lower_darcy%r<=reference_disc_upper(old_phi))then
+            status=3;result%stage='old-support-max';return
+          endif
+        endif
+        ! Source-bound birth0 support comes from the already paid curve
+        ! family certificate. Entire z=0..z(cut) is now certified Darcy.
+        z=height*(geom_a(d)+geom_b(d)*(1._real128-cut(d)*cut(d)))/ &
+          (geom_c(d)+geom_d(d)*(1._real128-cut(d)*cut(d)))
+        if(.not.z%valid.or.z%c-z%r<reference_disc_upper(old_height))then
+          status=3;return
+        endif
+        integrals(d)=bulk(d)*(head(d)*z-z*z/2._real128)
+        if(.not.integrals(d)%valid.or.integrals(d)%c<integrals(d)%r)then
+          status=4;return
+        endif
+      enddo
+      if(.not.pay(3))return
+      active_domains=0
+      if(cut(1)%c<=cut(2)%c)then
+        chart_lo(1)=reference_disc(0._real128);chart_hi(1)=cut(1)
+        chart_lo(2)=cut(1);chart_hi(2)=cut(2);active_domains(2,2)=1
+      else
+        chart_lo(1)=reference_disc(0._real128);chart_hi(1)=cut(2)
+        chart_lo(2)=cut(2);chart_hi(2)=cut(1);active_domains(1,2)=1
+      endif
+      active_domains(:,1)=1;nc=2
+      do k=1,nc
+        if(chart_hi(k)%c<=chart_lo(k)%c)then
+          status=3;result%stage='phi-chart-family';return
+        endif
+        call make_phi_panel(k,0._real128,1._real128,0,p,valid)
+        if(.not.valid)return
+        if(.not.pay(1))then
+          valid=.false.;return
+        endif
+        nphi=nphi+1;phi_panels(nphi)=p
+      enddo
+      do
+        maximum=-1;which=0;all_error=sum(error_by_domain)+sum(integrals%r)
+        do j=1,nphi
+          if(.not.pay(1))then
+            valid=.false.;return
+          endif
+          all_error=all_error+sum(phi_panels(j)%error)
+          if(sum(phi_panels(j)%error)>maximum)then
+            maximum=sum(phi_panels(j)%error);which=j
+          endif
+        enddo
+        if(all_error<=flux_tolerance)exit
+        if(n+nphi>=256.or.which==0)then
+          status=3;result%stage='phi-panel-limit';valid=.false.;return
+        endif
+        p=phi_panels(which)
+        if(p%depth>=64)then
+          status=3;result%stage='phi-depth-limit';valid=.false.;return
+        endif
+        midpoint=(p%left+p%right)/2
+        call make_phi_panel(p%chart,p%left,midpoint,p%depth+1,p1,valid)
+        if(.not.valid)return
+        call make_phi_panel(p%chart,midpoint,p%right,p%depth+1,p2,valid)
+        if(.not.valid)return
+        if(.not.pay(2))then
+          valid=.false.;return
+        endif
+        phi_panels(which)=p1;nphi=nphi+1;phi_panels(nphi)=p2
+      enddo
+      if(.not.pay(nphi+3))then
+        valid=.false.;return
+      endif
+      values=integrals%c;errors=integrals%r+error_by_domain
+      do j=1,nphi
+        values=values+phi_panels(j)%value;errors=errors+phi_panels(j)%error
+      enddo
+      errors=errors+1.e-28_real128*(abs(values)+errors)
+      if(.not.all(ieee_is_finite([values,errors])).or.sum(errors)>flux_tolerance)then
+        status=4;result%stage='potential-final-error';valid=.false.;return
+      endif
+      flux%value_cm_per_day=values;flux%error_cm_per_day=errors;flux%available=.true.;valid=.true.
+    end subroutine
+    subroutine make_phi_panel(ci,a,b,depth,p,valid)
+      integer,intent(in)::ci,depth
+      real(real128),intent(in)::a,b
+      type(phi_panel_t),intent(out)::p
+      logical,intent(out)::valid
+      type(reference_disc_t)::V,R,delta,span,window,gap,capacity,Fd,value,part,born,head_diff
+      type(current_reference_curve_report_t)::bound
+      type(root_age_density_input_t)::law
+      type(root_age_density_error_t)::law_error
+      type(root_age_density_result_t)::density
+      real(real128)::mid,radius,width,derivative,moduli(2),upper(2),xx,weight,outer(2)
+      integer::d,j
+      valid=.false.;p=phi_panel_t();p%chart=ci;p%depth=depth;p%left=a;p%right=b
+      result%stage='phi-panel';phi_attempts=phi_attempts+1
+      if(.not.pay(3))return
+      width=b-a;mid=(a+b)/2;radius=width*4.25_real128/4
+      span=chart_hi(ci)-chart_lo(ci);V=reference_disc(mid,radius)
+      R=chart_lo(ci)+span*V;delta=R*R
+      ! A priced positive range is always the fallback, not an available
+      ! unbounded quadrature estimate after a branch/work/precision failure.
+      do d=1,2
+        upper(d)=0
+        if(active_domains(d,ci)==0)cycle
+        Fd=height*(geom_b(d)*geom_c(d)-geom_a(d)*geom_d(d))/ &
+          ((geom_c(d)+geom_d(d))*(geom_c(d)+geom_d(d)))
+        value=wall(d)*sm*reference_disc_power((deficit+reference_disc( &
+          real(owner%current(node)%reference,real128),real(owner%current(node)%error_allowance,real128)))/range,alpha)*Fd*span
+        if(.not.value%valid)then
+          status=4;return
+        endif
+        upper(d)=reference_disc_upper(value)
+      enddo
+      p%value=upper*width/2;p%error=p%value
+      if(.not.room(owner))then
+        status=2;return
+      endif
+      call bound_current_reference_rate(owner%curve,delta%c,delta%r,bound,owner%limit-owner%used)
+      owner%used=owner%used+bound%work_used
+      if(.not.bound%available)then
+        if(bound%status==3)then
+          valid=.true.;return
+        endif
+        status=bound%status;return
+      endif
+      if(.not.pay(2))return
+      derivative=2*reference_disc_upper(R)*reference_disc_upper(span)* &
+        (bound%value+bound%error_allowance)*(1+1.e-28_real128)
+      R=chart_lo(ci)+span*mid
+      call window_at(R,window,valid);if(.not.valid)return
+      gap=deficit+reference_disc(window%c,window%r+radius*derivative)
+      if(.not.gap%valid.or.gap%c<=gap%r)then
+        valid=.true.;return
+      endif
+      R=chart_lo(ci)+span*V;born=1._real128-R*R;moduli=0
+      do d=1,2
+        if(active_domains(d,ci)==0)cycle
+        if(.not.pay(2))then
+          valid=.false.;return
+        endif
+        capacity=geom_c(d)+geom_d(d)*born
+        Fd=height*(geom_b(d)*geom_c(d)-geom_a(d)*geom_d(d))/(capacity*capacity)
+        value=wall(d)*sm*reference_disc_power(gap/range,alpha)*Fd*span
+        if(.not.value%valid)then
+          valid=.true.;return
+        endif
+        moduli(d)=reference_disc_upper(value)*(1+1.e-28_real128)
+      enddo
+      outer=4*width*moduli*4._real128**(-28)/.75_real128
+      p%value=0;p%error=outer
+      do j=1,14
+        if(.not.pay(1))then
+          valid=.false.;return
+        endif
+        xx=mid+width*gx(j)/2;weight=width*gw(j)/2
+        R=chart_lo(ci)+span*xx;born=1._real128-R*R
+        call window_at(R,window,valid);if(.not.valid)return
+        gap=deficit+window
+        do d=1,2
+          if(active_domains(d,ci)==0)cycle
+          if(.not.pay(3))then
+            valid=.false.;return
+          endif
+          capacity=geom_c(d)+geom_d(d)*born
+          Fd=height*(geom_b(d)*geom_c(d)-geom_a(d)*geom_d(d))/(capacity*capacity)
+          head_diff=head(d)-height*(geom_a(d)+geom_b(d)*born)/capacity
+          law=root_age_density_input_t();law_error=root_age_density_error_t()
+          law%wall=real(wall(d)%c,real64);law%smax=physical%sorptivity_max(node);law%alpha=physical%sorptivity_alpha(node)
+          law%theta_deficit=real(deficit%c,real64);law%moisture_range=real(range%c,real64);law%gap=real(gap%c,real64)
+          law%parallel=physical%parallel_factor(node);law%shape=physical%shape_factor(node)
+          law%nominal=physical%nominal_wall_fraction(d,node);law%conductivity=physical%conductivity_cm_per_day(node)
+          law%diameter=physical%diameter_cm(node);law%head_difference=real(head_diff%c,real64)
+          law%root_age=R%c;law%front_derivative=Fd%c
+          law_error%wall=cover(law%wall,wall(d));law_error%theta_deficit=cover(law%theta_deficit,deficit)
+          law_error%moisture_range=cover(law%moisture_range,range);law_error%gap=cover(law%gap,gap)
+          law_error%head_difference=cover(law%head_difference,head_diff);law_error%root_age=R%r
+          law_error%front_derivative=Fd%r
+          call evaluate_root_age_density(law,law_error,density,max(0,owner%limit-owner%used))
+          owner%used=owner%used+density%work_used
+          if(.not.density%available)then
+            status=density%status;valid=.false.;return
+          endif
+          part=reference_disc(real(density%phi,real128),density%phi_error)*span*weight
+          p%value(d)=p%value(d)+part%c;p%error(d)=p%error(d)+part%r
+        enddo
+      enddo
+      p%error=p%error+1.e-28_real128*width*(moduli+abs(p%value)+p%error)
+      valid=all(ieee_is_finite([p%value,p%error]))
+      if(.not.valid)status=4
+    end subroutine
     logical function pay(amount)
       integer,intent(in)::amount
       pay=charge(owner,amount)
@@ -249,5 +537,5 @@ contains
       valid=ieee_is_finite(r%excess_bound)
       if(.not.valid)status=4
     end subroutine
-  end procedure
+  end subroutine
 end submodule
