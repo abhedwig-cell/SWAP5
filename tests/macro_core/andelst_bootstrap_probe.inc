@@ -122,7 +122,7 @@
         endif
         transition_started=.true.;call prepare_daily_window(tstart)
       endif
-      dt=min(maximum_outer_step,window_end-tstart)
+      dt=plan_original_window_step(window_end-tstart,maximum_outer_step,p%min_step_duration)
     enddo
     call require(tstart==selected_end,'production bootstrap completes selected original day and daily event')
     call write_native(trim(output),accepted,st);call require(st==0,'production bootstrap final native water state')

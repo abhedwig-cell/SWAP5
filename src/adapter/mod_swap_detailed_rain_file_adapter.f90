@@ -15,7 +15,7 @@ module mod_swap_detailed_rain_file_adapter
   type,public::swap_detailed_rain_series_t
     private
     logical::valid=.false.
-    real(real64)::start_clock=0d0,end_clock=0d0
+    real(real64)::start_clock=0d0,end_clock=0d0,clock_origin_t1900=0d0
     real(real64),allocatable::endpoints(:),rates(:)
     type(rain_source_t),allocatable::sources(:)
   contains
@@ -28,14 +28,16 @@ module mod_swap_detailed_rain_file_adapter
   end type
   public::read_swap_detailed_rain_files
 contains
-  subroutine read_swap_detailed_rain_files(paths,start_t1900,end_t1900,series,status)
+  subroutine read_swap_detailed_rain_files(paths,start_t1900,end_t1900,series,status,clock_origin_t1900)
     character(*),intent(in)::paths(:)
     real(real64),intent(in)::start_t1900,end_t1900
     type(swap_detailed_rain_series_t),intent(out)::series
     integer,intent(out)::status
+    real(real64),intent(in),optional::clock_origin_t1900
     type(swap_detailed_rain_series_t)::candidate
     real(real64),allocatable::ends(:),rates(:)
-    real(real64)::fraction,amount,clock,previous,rate,closure
+    real(real64)::fraction,amount,clock,previous,rate,closure,local_start,local_end,origin_fraction
+    integer::origin_day
     character(4096)::line
     character(4096)::station,fraction_word,amount_word,extra_word
     character(64)::first_station
@@ -44,7 +46,16 @@ contains
     series=swap_detailed_rain_series_t();status=SWAP_RAIN_FILE_INVALID
     if(.not.all(ieee_is_finite([start_t1900,end_t1900])))return
     if(start_t1900>end_t1900.or.abs(start_t1900)>4000000d0.or.abs(end_t1900)>4000000d0)return
-    closure=end_t1900+2d0
+    local_start=start_t1900;local_end=end_t1900;origin_day=0;origin_fraction=0d0
+    if(present(clock_origin_t1900))then
+      if(.not.ieee_is_finite(clock_origin_t1900))return
+      if(abs(clock_origin_t1900)>4000000d0)return
+      origin_day=floor(clock_origin_t1900);origin_fraction=clock_origin_t1900-real(origin_day,real64)
+      local_start=(start_t1900-real(origin_day,real64))-origin_fraction
+      local_end=(end_t1900-real(origin_day,real64))-origin_fraction
+      candidate%clock_origin_t1900=clock_origin_t1900
+    endif
+    closure=local_end+2d0
     nf=size(paths);if(nf<1.or.nf>MAX_FILES)return
     allocate(candidate%sources(nf),ends(MAX_RECORDS+1),rates(MAX_RECORDS+1))
     previous=0d0;nrecords=0;n=0;first_station=''
@@ -101,7 +112,11 @@ contains
         if(ordinal==0.or.y>3000.or.len_trim(station)==0.or.len_trim(station)>64)return
         if(.not.all(ieee_is_finite([fraction,amount])))return
         if(fraction<0d0.or.fraction>1d0.or.amount<0d0.or.amount>10000d0)return
+        ! Form calendar difference before adding the fraction. No large-epoch
+        ! cancellation in the opt-in frame; the absent-origin path is exact legacy.
         clock=real(ordinal-swap_weather_calendar_day(1899,12,31),real64)+fraction
+        if(present(clock_origin_t1900))clock= &
+          real(ordinal-swap_weather_calendar_day(1899,12,31)-origin_day,real64)+fraction-origin_fraction
         if(nrecords>0)then
           if(station/=first_station.or.clock-previous<MIN_RECORD_SEPARATION)return
         else
@@ -109,10 +124,10 @@ contains
         endif
         nrecords=nrecords+1
         if(nrecords>MAX_RECORDS)return
-        if(clock>=start_t1900)then
+        if(clock>=local_start)then
           if(nrecords==1)then
-            if(clock-start_t1900>MIN_RECORD_SEPARATION)then
-              rate=amount*.1d0/(clock-start_t1900)
+            if(clock-local_start>MIN_RECORD_SEPARATION)then
+              rate=amount*.1d0/(clock-local_start)
               n=n+1;ends(n)=clock;rates(n)=rate
             endif
           else
@@ -128,7 +143,7 @@ contains
       if(closure<=ends(n))return
     endif
     n=n+1;ends(n)=closure;rates(n)=0d0
-    candidate%start_clock=start_t1900;candidate%end_clock=end_t1900
+    candidate%start_clock=local_start;candidate%end_clock=local_end
     candidate%endpoints=ends(:n);candidate%rates=rates(:n)
     candidate%valid=.true.
     series=candidate;status=SWAP_RAIN_FILE_OK
@@ -244,6 +259,7 @@ contains
     ok=.false.
     if(.not.self%ready().or..not.other%ready())return
     if(self%start_clock/=other%start_clock.or.self%end_clock/=other%end_clock)return
+    if(self%clock_origin_t1900/=other%clock_origin_t1900)return
     if(size(self%sources)/=size(other%sources))return
     do i=1,size(self%sources)
       if(self%sources(i)%bytes/=other%sources(i)%bytes)return

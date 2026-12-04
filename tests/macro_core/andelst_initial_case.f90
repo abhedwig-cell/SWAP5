@@ -105,7 +105,8 @@ program andelst_initial_case
   character(32)::surface_verification
   character(64)::maximum_step_text
   character(32)::interval_mass_policy
-  real(real64)::maximum_outer_step,window_end
+  real(real64)::maximum_outer_step,window_end,rain_epoch,rain_clock_origin
+  integer(int64)::rain_window_id_base
   logical::rain_transition,transition_started
   logical::day_boundary
   logical::next_original_day
@@ -120,7 +121,7 @@ program andelst_initial_case
   character(1024)::prescribed_calendar_packet,second_crop_packet
   character(64)::trajectory_end_text
   character(64)::trajectory_start_text
-  character(32)::macro_hydraulic_profile,perched_numerical_option
+  character(32)::macro_hydraulic_profile,perched_numerical_option,rain_clock_option
   integer(int64)::cauchy_header(5)
   integer(int64),allocatable::cauchy_dates(:,:)
   real(real64),allocatable::cauchy_heads(:),cauchy_times(:)
@@ -147,6 +148,9 @@ program andelst_initial_case
   call get_command_argument(26,trajectory_start_text)
   call get_command_argument(27,macro_hydraulic_profile)
   call get_command_argument(28,perched_numerical_option)
+  call get_command_argument(29,rain_clock_option)
+  call require(len_trim(rain_clock_option)==0.or.trim(rain_clock_option)=='origin-aware-rain-clock', &
+    'explicit numerical rainfall clock frame')
   if(len_trim(trajectory_end_text)>0)then
     read(trajectory_end_text,*,iostat=status)selected_end
     call require(status==0.and.selected_end>2d0.and.selected_end<232d0,'preharvest original trajectory endpoint')
@@ -306,13 +310,18 @@ program andelst_initial_case
     wet_parameters%pond_evaporation_factor=demand_values(3);demand_forcing%reference_et_mm_per_day=demand_values(1)
     call evaluate_reference_et_rutter_demand(wet_parameters,demand_forcing,canopy,wet_demand,demand_diagnostics)
     call require(demand_diagnostics%result_produced,'source wet canopy demand owner')
-    call read_swap_detailed_rain_files([rain_first,rain_second],35795d0,36275d0,rain,status)
+    rain_clock_origin=0d0;rain_epoch=r(1);rain_window_id_base=510000_int64
+    if(trim(rain_clock_option)=='origin-aware-rain-clock')then
+      rain_clock_origin=r(1);rain_epoch=0d0;rain_window_id_base=1000000000_int64
+    endif
+    call read_swap_detailed_rain_files([rain_first,rain_second],35795d0,36275d0,rain,status, &
+      clock_origin_t1900=rain_clock_origin)
     call require(status==SWAP_RAIN_FILE_OK,'source detailed rainfall owner')
-    call rain%segment(r(1),r(1)+1d0,rain_until,gross_rain,status)
+    call rain%segment(rain_epoch,rain_epoch+1d0,rain_until,gross_rain,status)
     call require(status==SWAP_RAIN_FILE_OK,'first detailed source window')
     if(trim(surface_verification)=='rain')gross_rain=.1d0
     allocate(f%rutter,f%boesten_evaporation)
-    call initialize_interception_window(509011_int64,0d0,rain_until-r(1),gross_rain*(rain_until-r(1)), &
+    call initialize_interception_window(509011_int64,0d0,rain_until-rain_epoch,gross_rain*(rain_until-rain_epoch), &
       f%rutter%source_window,status)
     call require(status==0,'exact original first rain event window')
     f%rutter%matrix_source_area_partition=.true.
@@ -363,7 +372,19 @@ program andelst_initial_case
     endif
   endif
   write(*,*)'ANDELST_INITIAL_MAPPING_PASS ',n,nd,sum(o_dz*o_matrix_area*o_theta),sum(o_water),r(3),sum(root)
-  if(trim(mode)=='mapping')stop
+  if(trim(mode)=='mapping')then
+    block
+      real(real64)::remaining,part
+      remaining=.002d0+4.085620730620576d-13
+      part=plan_original_window_step(remaining,.002d0,p%min_step_duration)
+      call require(part>=p%min_step_duration.and.part<=.002d0.and.2d0*part==remaining, &
+        'original window tail partitions into feasible complete intervals')
+      call require(plan_original_window_step(.5d0*p%min_step_duration,.002d0,p%min_step_duration)== &
+        .5d0*p%min_step_duration,'genuinely subminimum window remains a refusal request')
+      write(*,*)'ANDELST_FEASIBLE_WINDOW_PLAN ',remaining,part,p%min_step_duration
+    end block
+    stop
+  endif
   if(trim(mode)=='native-invalid')then
     call read_native(trim(capsule),owner,status)
     call require(status/=0.and..not.owner%ready(),'native semantic/checksum refusal preserves empty owner')
@@ -458,7 +479,7 @@ program andelst_initial_case
     read(maximum_step_text,*,iostat=status)maximum_outer_step
     call require(status==0,'original DTMAX parsed')
     call require(maximum_outer_step==.002d0,'pinned original DTMAX')
-    window_end=rain_until-r(1);dt=min(r(2),maximum_outer_step)
+    window_end=rain_until-rain_epoch;dt=min(r(2),maximum_outer_step)
     stage_count=ceiling(window_end/maximum_outer_step)+1
     if(rain_transition)then
       stage_count=stage_count+1
@@ -482,10 +503,10 @@ program andelst_initial_case
           call rain%events(source_event_ends,source_event_rates,available)
           call require(available,'existing immutable rainfall event table')
           stage_count=ceiling((selected_end-tstart)/maximum_outer_step)+ &
-            count(source_event_ends>r(1)+tstart.and.source_event_ends<r(1)+selected_end)+ceiling(selected_end-tstart)+4
+            count(source_event_ends>rain_epoch+tstart.and.source_event_ends<rain_epoch+selected_end)+ceiling(selected_end-tstart)+4
         endif
         call prepare_daily_window(tstart)
-        dt=min(maximum_outer_step,window_end-tstart)
+        dt=plan_original_window_step(window_end-tstart,maximum_outer_step,p%min_step_duration)
       endif
     endif
   endif
@@ -690,7 +711,7 @@ program andelst_initial_case
         exit
       endif
     endif
-    dt=min(maximum_outer_step,window_end-tstart)
+    dt=plan_original_window_step(window_end-tstart,maximum_outer_step,p%min_step_duration)
   endif
   enddo
   if(day_boundary)call require(tstart==1.002d0,'selected full first day and one post-boundary DTMAX reached')
@@ -698,6 +719,13 @@ program andelst_initial_case
   call require(status==0,'final native state')
   write(*,*)'ANDELST_INITIAL_PASS ',result%mass%residual
 contains
+  pure real(real64) function plan_original_window_step(remaining,maximum,minimum) result(part)
+    real(real64),intent(in)::remaining,maximum,minimum
+    part=min(maximum,remaining)
+    if(remaining>maximum.and.remaining-maximum<minimum)then
+      if(.5d0*remaining>=minimum.and..5d0*remaining<=maximum)part=.5d0*remaining
+    endif
+  end function plan_original_window_step
   ! OPTIONAL_BOOTSTRAP_PROBE
   subroutine refresh_daily_forcing(time)
     real(real64),intent(in)::time
@@ -732,27 +760,27 @@ contains
     integer::event
     integer(int64)::window_id
     call refresh_daily_forcing(start)
-    call rain%segment(r(1)+start,r(1)+real(floor(start)+1,real64),rain_until,gross_rain,status)
-    call require(status==SWAP_RAIN_FILE_OK.and.rain_until>r(1)+start,'daily/rain source intersection')
+    call rain%segment(rain_epoch+start,rain_epoch+real(floor(start)+1,real64),rain_until,gross_rain,status)
+    call require(status==SWAP_RAIN_FILE_OK.and.rain_until>rain_epoch+start,'daily/rain source intersection')
     begin=start;window_id=509011_int64+int(ceiling(start),int64)+int(floor(start),int64)
     if(next_original_day.or.len_trim(macro_hydraulic_profile)>0)then
       event=1
       do while(event<=size(source_event_ends))
-        if(source_event_ends(event)>r(1)+start)exit
+        if(source_event_ends(event)>rain_epoch+start)exit
         event=event+1
       enddo
       call require(event<=size(source_event_ends),'source interval identified from immutable original record')
       call require(source_event_rates(event)==gross_rain,'source interval rate remains original')
       begin=real(floor(start),real64)
-      if(event>1)begin=max(begin,source_event_ends(event-1)-r(1))
-      window_id=510000_int64+1000_int64*int(event,int64)+int(floor(start),int64)
+      if(event>1)begin=max(begin,source_event_ends(event-1)-rain_epoch)
+      window_id=rain_window_id_base+1000_int64*int(event,int64)+int(floor(start),int64)
     endif
-    call initialize_interception_window(window_id,begin,rain_until-r(1), &
-      gross_rain*(rain_until-r(1)-begin),f%rutter%source_window,status)
+    call initialize_interception_window(window_id,begin,rain_until-rain_epoch, &
+      gross_rain*(rain_until-rain_epoch-begin),f%rutter%source_window,status)
     call require(status==0,'day-clipped original source window')
     f%boesten_evaporation%precipitation_rate_cm_per_day=gross_rain
-    window_end=min(selected_end,rain_until-r(1))
-    write(*,*)'ANDELST_DAILY_SOURCE_WINDOW ',start,window_end,rain_until-r(1),gross_rain
+    window_end=min(selected_end,rain_until-rain_epoch)
+    write(*,*)'ANDELST_DAILY_SOURCE_WINDOW ',start,window_end,rain_until-rain_epoch,gross_rain
   end subroutine
   subroutine require_groundwater_profile(q)
     class(fmr_b110_physical_state_t),intent(in)::q
@@ -824,17 +852,17 @@ contains
   end subroutine
   subroutine prepare_actual_rain_onset(start)
     real(real64),intent(in)::start
-    call rain%segment(r(1)+start,r(1)+1d0,rain_until,gross_rain,status)
+    call rain%segment(rain_epoch+start,rain_epoch+1d0,rain_until,gross_rain,status)
     call require(status==SWAP_RAIN_FILE_OK.and.gross_rain>0d0,'actual original next source rain')
-    call initialize_interception_window(509012_int64,start,rain_until-r(1),gross_rain*(rain_until-r(1)-start), &
+    call initialize_interception_window(509012_int64,start,rain_until-rain_epoch,gross_rain*(rain_until-rain_epoch-start), &
       f%rutter%source_window,status)
     call require(status==0,'actual next rain source window')
     f%boesten_evaporation%precipitation_rate_cm_per_day=gross_rain
-    window_end=start+min(maximum_outer_step,rain_until-r(1)-start)
-    if(len_trim(rain_retry_control)>0)window_end=start+min(.5d0*maximum_outer_step,rain_until-r(1)-start)
+    window_end=start+min(maximum_outer_step,rain_until-rain_epoch-start)
+    if(len_trim(rain_retry_control)>0)window_end=start+min(.5d0*maximum_outer_step,rain_until-rain_epoch-start)
     call require(window_end<1d0,'rain onset remains before daily crop/weather event')
     dt=window_end-start
-    write(*,*)'ANDELST_ACTUAL_RAIN_ONSET ',start,window_end,rain_until-r(1),gross_rain
+    write(*,*)'ANDELST_ACTUAL_RAIN_ONSET ',start,window_end,rain_until-rain_epoch,gross_rain
   end subroutine
   subroutine write_native(path,state,code)
     character(*),intent(in)::path

@@ -29,6 +29,7 @@ def main():
     p.add_argument('--trajectory-end',type=float,help='One selected preharvest original trajectory endpoint from own day2state; hard20s native cap retained')
     p.add_argument('--continuation-origin',type=Path,help='Actual accepted native refusal origin for one isolated continuation, never a manufactured state')
     p.add_argument('--diagnose-entry',action='store_true',help='IO-only actual node48entry-branch operator contributions in the isolated refusal')
+    p.add_argument('--origin-aware-rain-clock',action='store_true',help='Explicit origin-aware original lexical rainfall frame and independent Rutter source IDs')
     p.add_argument('--diagnose-mass',action='store_true',help='IO-only existing full/half transaction inventories, external flux totals and completeness masks')
     p.add_argument('--diagnose-surface',action='store_true',help='IO-only current surface residual/Jacobian and macro operator states in the actual refusal')
     p.add_argument('--diagnose-work',action='store_true',help='IO-only existing kernel work counters and accepted trace intervals; no extra physical evaluations')
@@ -76,6 +77,7 @@ def main():
     result['actual_rain_transition']=a.qualify_rain_transition
     result['groundwater_profile_invariant']=a.require_groundwater_consistency
     result['rain_retry_control']=a.rain_retry_control
+    result['origin_aware_rain_clock']=a.origin_aware_rain_clock
     result['perched_jacobian_enabled']=a.perched_jacobian
     if a.rain_retry_control:assert a.qualify_rain_transition and a.require_groundwater_consistency
     if a.qualify_rain_transition:assert a.qualify_first_window and a.allocate_interval_mass
@@ -457,6 +459,9 @@ def main():
             if a.perched_jacobian:
                 assert a.macro_hydraulic_profile and a.qualify_day_boundary
                 extra+=['perched-jacobian']
+            if a.origin_aware_rain_clock:
+                assert a.macro_hydraulic_profile and a.perched_jacobian
+                extra+=['origin-aware-rain-clock']
             result['original_maximum_outer_step_days']=maximum
         try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),capsule,*extra],out,20)
         except subprocess.TimeoutExpired as e:
