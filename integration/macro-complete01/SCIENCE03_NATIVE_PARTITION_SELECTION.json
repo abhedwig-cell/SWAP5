@@ -1,0 +1,22 @@
+{
+  "baseline": "a490364da869d320487621b2805a971118155cad",
+  "initial_implementation": "7264a27935",
+  "geometry_name_fix": "8534bdce83",
+  "active_only_refinement": "5891746dda",
+  "diagnostic_checkpoint": "c5c4248405",
+  "paid_occupancy_checkpoint": "f526d2de3e",
+  "input_sha256": "15303af57cc704f899b58a796184f9be6281a47497e2a16215dbd13e0e346674",
+  "scope": "Actual same-state native source owner; original selected node1 both domains, K100, native interval max partition only.",
+  "limits": {
+    "seconds_per_route": 20,
+    "visits_per_complete_route": 20000,
+    "active_regions": 256,
+    "maximum_depth": 64,
+    "reference_allowance": 2e-15,
+    "inventory_allowance": 2e-14,
+    "selected_dimensional_unresolved_excess": 1e-17
+  },
+  "native_state_words_changed": false,
+  "original_periods_launched": 0,
+  "full_macro_goal_achieved": false
+}
