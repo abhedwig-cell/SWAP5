@@ -1,4 +1,4 @@
-Proposed explicit same-prefix positive reference increment. For any b<=q in
+Selected explicit same-prefix positive reference increment passes O0/O2. For any b<=q in
 one absorption epoch, T(q)-T(b) equals the integral of actual positive material
 production restricted to[b,q]. Retired production accumulated before b cancels;
 its chronological metadata is retained to determine the true birth and S0.
@@ -28,3 +28,24 @@ window is not a transferable source receipt and does not change any physical
 counter, stock, history, default dispatch or native layout. Native qualification,
 point-source composition and complete positive flux/coupled/application gates
 remain pending. Whole goal false, original day66 UNKNOWN and Route C persist.
+
+Fresh native selected increments pass in5279and5407total work, including129
+preparation+8clock+6time-bound work. The window sources themselves cost5136and
+5264, using158/162panels, depth7and zero unresolved range panels. The common
+full-prefix wrapper retains exact prior source6670,total6799and allowance
+1.02288198167714326e-16. The previous complete same-owner point-source result,
+late point-law refusal, cold and fresh recovery remain exact after composition
+with the shared implementation. The node/module state ABI is unchanged.
+
+A window over original time seam2..4passes at5501total work, retaining birth/S0
+from now-excluded source groups and production from later wet/rebirth intervals.
+Zero duration returns exact zero after one source visit; reversed time refuses.
+Actual1000work and8panel controls refuse at1001and8with zero values/allowances;
+fresh paid retries and own component cold are exact. A first probe read decimal
+height into real128; it is retained as a differently represented coordinate
+control, not an original-coordinate qualification. The final probe reads the
+original binary64 height, prints its exact real128 conversion and uses it.
+
+This reduces repeated-reference cost but does not yet qualify a complete flux
+rule. Next compose direct increments into the immutable source owner, preserving
+the common-clock correlation in its gap and all reference/word/error guards.
