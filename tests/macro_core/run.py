@@ -2,10 +2,11 @@
 import argparse,hashlib,importlib.util,json,os,re,shutil,subprocess,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
+FC=Path(os.environ.get('FC') or shutil.which('gfortran') or 'C:/msys64/ucrt64/bin/gfortran.exe')
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def command(args,cwd,timeout=20):
     start=time.monotonic();env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1')
-    compiler=Path(args[0]);env['PATH']=str(compiler.parent)+os.pathsep+env.get('PATH','')
+    env['PATH']=str(FC.parent)+os.pathsep+env.get('PATH','')
     p=subprocess.run([str(x) for x in args],cwd=cwd,capture_output=True,text=True,timeout=timeout,env=env)
     return dict(argv=[str(x) for x in args],returncode=p.returncode,seconds=time.monotonic()-start,stdout=p.stdout,stderr=p.stderr)
 def main():
@@ -14,7 +15,7 @@ def main():
     for p in (build,out):
         if p==ROOT or ROOT in p.parents:raise ValueError('Use allocated build and evidence paths outside checkout')
     build.mkdir(parents=True,exist_ok=False);out.mkdir(parents=True,exist_ok=False)
-    fc=Path(os.environ.get('FC') or shutil.which('gfortran') or 'C:/msys64/ucrt64/bin/gfortran.exe');assert fc.is_file()
+    fc=FC;assert fc.is_file()
     spec=importlib.util.spec_from_file_location('deps',ROOT/'tests/support/augment_bartholomeus_backend_sources.py');dep=importlib.util.module_from_spec(spec);spec.loader.exec_module(dep)
     dep.USE_RE=re.compile(dep.USE_RE.pattern.replace(r'use\s*',r'use\b\s*'),dep.USE_RE.flags)
     probe='tests/macro_core/priority04_core_case.f90';stub='tests/macro_core/science03_fmr_material_stubs.f90'

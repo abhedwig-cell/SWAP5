@@ -374,7 +374,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
                   state%kmean(i)=hcomean(swkmean,state%k(i-1),state%k(i),grid_dz(i-1),grid_dz(i), i, state%h(i-1), state%h(i))
                end if
             end do
-            state%kmean(numnod+1) = state%k(numnod)                  
+            state%kmean(numnod+1) = state%k(numnod)        
          end if
          !call calcgwl () replaced to call soilwater(3)
 !        ready
@@ -785,7 +785,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
             else if (.NOT. fsi_ws%unsaturated_flags(2)) then
                fsi_ws%unsaturated_flags(2) = .TRUE.
             else
-               fsi_ws%unsaturated_flags(3) = .TRUE.                 
+               fsi_ws%unsaturated_flags(3) = .TRUE.       
             end if
          else
             fsi_ws%unsaturated_flags(1:3) = .FALSE.
@@ -824,7 +824,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
             ctx%diagnostics%constitutive_candidate_terminal_evaluations = &
                  ctx%diagnostics%constitutive_candidate_terminal_evaluations + 1
          end if
-     
+ 
 !        special case for macropores
          if (swmacro == 1) then
             FlDecMpRat = .FALSE.
@@ -1019,7 +1019,7 @@ subroutine check_candidate_convergence()
                flnonconv     = .TRUE.
             end if
          end if
-    
+
       end do
 
 !     test for waterbalance of ponding layer
@@ -1055,7 +1055,7 @@ subroutine check_candidate_convergence()
          end if
          if (fldecMPmbf) flnonconv = .TRUE.
       end if
-      
+  
 
 end subroutine check_candidate_convergence
 
@@ -1544,31 +1544,31 @@ subroutine vector_F(iTask)
          end if
          fsi_ws%residual(NN)=fsi_ws%residual(NN)-state%qbot
       else if (swbotb == 3 .AND. swbotb3Impl == 1) then
-         
+     
          ! Cauchy-relation, implemented as head boundary
          if (SwBotb3ResVert == 0) then
             state%qbot = - (state%h(NN)+grid_z(NN)-deepgw) / (grid_disnod(NN+1)/state%kmean(NN+1)+rimlay)
          else if (SwBotb3ResVert == 1) then
             state%qbot = - (state%h(NN)+grid_z(NN)-deepgw) / rimlay
          end if
-         
+     
          ! extra groundwater flux might be added
          if (sw4 == 1) state%qbot = state%qbot + afgen(qbotab,mabbc*2,t1900+dt)
-         fsi_ws%residual(NN) = fsi_ws%residual(NN) - state%qbot     
-      
+         fsi_ws%residual(NN) = fsi_ws%residual(NN) - state%qbot 
+  
       else if (swbotb == 5 .OR. (swbotb == 1 .AND. state%fllowgwl)) then
-         
+     
          ! pressure head at lower boundary specified
          fsi_ws%residual(NN) = fsi_ws%residual(NN) + state%kmean(NN+1) * fsi_ws%head_gradient(NN+1)
 
       else if (swbotb == 9) then
-         
+     
          ! pressure head at lower boundary specified
          fsi_ws%residual(NN) = fsi_ws%residual(NN) + state%kmean(NN+1) * fsi_ws%head_gradient(NN+1)
          !!!fsi_ws%residual(NN) = fsi_ws%residual(NN) - state%qbot
-      
+  
       else if (swbotb == 7 .OR. swbotb == -2) then 
-         
+     
          ! free drainage option
          if (provider_constitutive_active) then
             state%kmean(numnod+1) = fsi_ws%provider_k(numnod)
@@ -1578,7 +1578,7 @@ subroutine vector_F(iTask)
          if (scale_matrix_area) state%kmean(numnod+1) = matrix_fraction(numnod) * state%kmean(numnod+1)
          state%qbot = -1.0d0 * state%kmean(numnod+1)
          fsi_ws%residual(NN) = fsi_ws%residual(NN) - state%qbot
-      
+  
       else if (swbotb == 8) then
 
          ! lysimeter option; flboth was selected once from solve-entry state
@@ -1591,10 +1591,10 @@ subroutine vector_F(iTask)
          end if
 
       else
-         
+     
           ! flux bottom boundary
          fsi_ws%residual(NN) = fsi_ws%residual(NN) - state%qbot
-      
+  
       end if
 
    end if
@@ -1654,7 +1654,7 @@ subroutine jacobian_F()
          fsi_ws%dfdh_main(NN) = fsi_ws%dfdh_main(NN) + 1.0d0 / rimlay
       end if
    else if (swbotb == 5 .OR. (swbotb == 1 .AND. state%fllowgwl) .OR. swbotb == 9) then
-      fsi_ws%dfdh_main(NN) = fsi_ws%dfdh_main(NN) + state%kmean(NN+1)/grid_disnod(NN+1)         
+      fsi_ws%dfdh_main(NN) = fsi_ws%dfdh_main(NN) + state%kmean(NN+1)/grid_disnod(NN+1)     
    else if (swbotb == 7 .OR. swbotb == -2) then ! implicitly: state%kmean(NN+1)
       if (SwKimpl == 1) fsi_ws%dfdh_main(NN) = fsi_ws%dfdh_main(NN) + fsi_ws%dconductivity_dhead(NN) * 0.5d0
       if(consistent_provider_conductivity.and.SwKimpl==0)then
