@@ -1020,7 +1020,7 @@ end module plant_interface""")
     from external_coefficients55 import apply_build as coefficient_build
     patched=coefficient_build(output,donor_build,project,patched)
     from coefficient55_water_polish import apply_build as coefficient_polish_build
-    patched=coefficient_polish_build(output,project,patched)
+    patched=coefficient_polish_build(output,donor_build,project,patched)
     if source_only:
         # Actual production emitters, stopped before the first compiler call.
         # This is evidence eligibility, never a compiled/model PASS or BUILD.

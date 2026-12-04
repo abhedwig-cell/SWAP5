@@ -223,9 +223,9 @@ def validate_bundle(bundle, reference, project):
     from implicit_saturation_derivative import metadata as implicit_saturation_metadata,source as implicit_saturation_source
     from external_coefficients55 import validate_bundle as validate_coefficients,enabled as coefficients_enabled,constitutive_source as coefficient_source
     validate_coefficients(bundle,reference,project,identity)
-    from coefficient55_water_polish import metadata as coefficient_polish_metadata,head_parent as coefficient_head_parent
+    from coefficient55_water_polish import metadata as coefficient_polish_metadata,validate_sources as validate_coefficient_polish_sources
     if identity.get('coefficient55_water_polish')!=coefficient_polish_metadata(project):raise ValueError('Foreign external coefficient Newton target policy')
-    if coefficient_polish_metadata(project) is not None:coefficient_head_parent((bundle/'headcalc.f90').read_text(encoding='cp1252'),project)
+    validate_coefficient_polish_sources(bundle,reference,project)
     implicit_saturation=implicit_saturation_metadata(project)
     if identity.get('implicit_saturation_derivative')!=implicit_saturation:
         raise ValueError('Foreign original implicit saturated conductivity derivative policy')

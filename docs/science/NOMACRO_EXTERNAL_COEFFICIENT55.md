@@ -98,3 +98,35 @@ It checks actual LF/CRLF source bytes and all other metadata/provider fields.
 It does not authorize an old build for the new numerical policy. Passed full
 periods are not repeated to update Python registration or source bookkeeping.
 O0/O2 full35 repair qualification remains pending at this checkpoint.
+
+
+## Failed stricter-target trial and explicit rollback/retry candidate
+
+At actual producer7749922819, both short3 O0 probes pass. The constant
+explicit full35 attempt reaches the300s wall cap with32 accepted journal
+rows; the numerical explicit full35 computes35 days and exact cold windows
+but reports original unconverged Richards continuation. Both remain failures;
+water balance alone does not qualify them. No O2 full35 repair is selected
+for that failed policy. The four unrelated wider default O2 new35 contexts
+all pass140 primary days and12 exact cold windows using genuine old binaries.
+
+Candidate `coefficient-strict-water-1e-12-rollback-retry55-v2` retains the
+same1e-12 Newton target and1e-10 day/every-prefix acceptance. It composes
+exactly the existing `implicit_finite_newton.source` safeguards, exhausted
+Newton rollback, and original-factor retry below DTMIN. Only the emitted
+conductivity selector of that already explicit numerical retry policy changes
+from1 to0 in the two declared closed coefficient contexts. All exhausted
+trials roll back; there is no original warning-and-continue route. Original
+RootExtraction rates are restored after state rollback. Nonfinite candidates
+are rejected, and an8-clock-ULP floor refuses unresolvable retries. This is
+an explicit numerical execution change, not a physical equation change or
+automatic fallback. The full HeadCalc must equal the deterministic composition
+from the independently retained admitted parent. Full timecontrol must equal
+the original source plus this exact emitted retry. The two providers are
+checked separately from the mutable generated-source hash inventory.
+
+Integrated controls distinguish Python structural checks from actual compiled
+TTUTIL input-bit checks. A same-size finite forgery in both array copies can
+pass a structural duplicate check; the compiled initializer must still reject
+it against actual original initialized inputs before any dynamic model day.
+No claim that Python structural checks alone establish those input bits is made.
