@@ -28,6 +28,7 @@ def main():
  template=template.replace('integer::lay,node,j','integer::lay,node,j,unit,ios\ncharacter(32)::mode\ncharacter::trailing\nreal(8)::delta,left_k,right_k,expected_derivative')
  begin=template.index('do lay=1,numlay')
  template=template[:begin]+'''call get_command_argument(1,mode)
+call coefficient_capture_inputs()
 if(mode=='changed-input')con_slope(1,1)=con_slope(1,1)+1d0
 if(mode=='changed-scalar')cofgen(1,1)=cofgen(1,1)+1d0
 if(mode=='changed-dimension')n_entries=n_entries-1
@@ -91,10 +92,13 @@ end program
   if expected is None:assert v.returncode==0 and b'COEFFICIENT55_STATIC_INPUT_WITNESS_COMPONENT_PASS' in v.stdout
   else:assert v.returncode!=0 and expected.encode() in v.stdout+v.stderr
   item['actual_outcome_matches']=True;save();return work
- first=context('positive-write',mode='write');good=(first/'component-native.bin').read_bytes();assert len(good)==owner.FOOTER.size
+ first=context('positive-write',mode='write');good=(first/'component-native.bin').read_bytes();words=6*selected['n_entries']*selected['layers']+12*project.nodes;assert len(good)==16*words+owner.FOOTER.size
  context('positive-own-read',good)
  mutations=[('wrong-tag',0,b'X','Foreign external coefficient native input binding'),('wrong-domain',8,struct.pack('<i',54),'Foreign external coefficient native input binding'),('wrong-domain-mirror',48,struct.pack('<i',54),'Foreign external coefficient native input binding'),('wrong-binding',88,b'0' if good[88:89]!=b'0' else b'1','Foreign external coefficient native input binding'),('wrong-binding-mirror',152,b'X','Foreign external coefficient native input binding'),('wrong-clock',216,struct.pack('<d',-1.),'Foreign external coefficient native clock'),('nonfinite-clock',216,struct.pack('<d',math.nan),'Foreign external coefficient native clock'),('wrong-clock-mirror',224,struct.pack('<d',-1.),'Foreign external coefficient native clock'),('wrong-size',232,struct.pack('<i',0),'Foreign external coefficient native input binding')]
- for role,offset,replacement,error in mutations:context(role,good[:offset]+replacement+good[offset+len(replacement):],expected=error)
+ for role,offset,replacement,error in mutations:
+  offset+=16*words;context(role,good[:offset]+replacement+good[offset+len(replacement):],expected=error)
+ altered=bytearray(good);altered[0]^=1;context('changed-array-witness',bytes(altered),expected='Foreign original external coefficient array witness')
+ altered[8*words]^=1;context('changed-both-array-witnesses',bytes(altered),expected='Foreign original external coefficient array witness')
  context('truncated',good[:-1],expected='Incomplete external coefficient input witness');context('trailing',good+b'x',expected='Trailing coefficient component bytes')
  for mode,error in [('changed-input','Changed original external coefficient input'),('changed-scalar','Changed external coefficient scalar parameters'),('changed-dimension','Foreign original external coefficient dimensions')]:context(mode,good,mode,expected=error)
  q.update(status='REAL_COMPILED_COEFFICIENT_DERIVATIVE_AND_STATIC_INPUT_WITNESS_COMPONENT_PASS_NOT_FULL_RUNTIME_ADMISSION',positive_components=2,genuine_compiled_refusals=len(q['contexts'])-2,derivative_observations_per_positive=15);save()

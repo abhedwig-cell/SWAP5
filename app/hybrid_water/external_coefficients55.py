@@ -103,22 +103,8 @@ def derivative_source(raw):
 def literal(value):return format(value,'.17e').replace('e','d')
 
 def native_source(project):
- q=selection(project.input_directory);dims=domain(project);digest=binding(project);declarations=[];checks=[]
- for lay,table in enumerate(q['tables'],1):
-  s=table['scalars'];n=s['npar'];parameters=[s['ores'],s['osat'],s['ksatfit'],s['alfa'],s['lexp'],n,1-1/n,s['alfa'],s['h_enpr'],-999.,0.,0.]
-  name='parameters_'+str(lay);declarations.append('real(8),parameter::'+name+'(12)=['+','.join(map(literal,parameters))+']')
-  checks.append(f'''do node=1,numnod
- if(layer(node)=={lay})then
-  if(any(transfer(cofgen(1:12,node),[0_int64],12)/=transfer({name},[0_int64],12)))then
-   write(*,'(a,2(1x,i0),24(1x,es25.17e3))')'COEFFICIENT55_PARAMETER_MISMATCH',{lay},node,cofgen(1:12,node),{name}
-   error stop 'Changed external coefficient scalar parameters'
-  end if
- end if
-end do''')
-  for field,name in enumerate(FIELDS):
-   identifier=name+'_'+str(lay);values=[literal(row[field]) for row in table['rows']]
-   declarations.append('real(8),parameter::'+identifier+'('+str(q['n_entries'])+')=[ &\n'+', &\n'.join(' '+','.join(values[i:i+8]) for i in range(0,len(values),8))+']')
-   checks.append(f"if(any(transfer({name}(:,{lay}),[0_int64],n_entries)/=transfer({identifier},[0_int64],n_entries))) &\n error stop 'Changed original external coefficient input: {name}'")
+ q=selection(project.input_directory);dims=domain(project);digest=binding(project)
+ assignments='\n'.join(f'values({i}*table_words+1:{i+1}*table_words)=reshape({name},[table_words])' for i,name in enumerate(FIELDS))
  return f'''module {MODULE}
 use iso_fortran_env,only:int64
 use ieee_arithmetic,only:ieee_is_finite
@@ -130,10 +116,12 @@ private
 public::coefficient_capture_inputs,coefficient_checkpoint
 integer,parameter::expected(10)=[{','.join(map(str,dims))}]
 character(64),parameter::input_binding='{digest}'
-{chr(10).join(declarations)}
+integer(int64),allocatable,save::input_bits(:)
 contains
 subroutine coefficient_capture_inputs()
-integer::node
+integer::table_words,words
+real(8),allocatable::values(:)
+integer(int64),allocatable::bits(:)
 if(swmacro/=0.or.swsolu/=0.or.swtill/=0.or.swsophy/=0.or..not.fl_use_tables) &
  error stop 'Foreign external coefficient runtime domain'
 if(numnod/={project.nodes}.or.numlay/={q['layers']}.or.n_entries/={q['n_entries']}) &
@@ -142,7 +130,23 @@ if(.not.allocated(wc_intercept).or..not.allocated(wc_slope).or. &
  .not.allocated(cap_intercept).or..not.allocated(cap_slope).or. &
  .not.allocated(con_intercept).or..not.allocated(con_slope)) &
  error stop 'Uninitialized original external coefficient arrays'
-{chr(10).join(checks)}
+table_words=n_entries*numlay;words=6*table_words+12*numnod
+allocate(values(words),bits(words))
+{assignments}
+values(6*table_words+1:words)=reshape(cofgen(1:12,1:numnod),[12*numnod])
+if(.not.all(ieee_is_finite(values)))error stop 'Nonfinite original external coefficient inputs'
+bits=transfer(values,bits,words)
+if(allocated(input_bits))then
+ if(size(input_bits)/=words)error stop 'Changed original external coefficient input shape'
+ if(any(input_bits(1:6*table_words)/=bits(1:6*table_words))) &
+  error stop 'Changed original external coefficient input'
+ if(any(input_bits(6*table_words+1:)/=bits(6*table_words+1:))) &
+  error stop 'Changed external coefficient scalar parameters'
+else
+ ! Capture the actual TTUTIL-initialized binary values before ANY restore.
+ ! Decimal round-trip through another parser is deliberately not substituted.
+ call move_alloc(bits,input_bits)
+end if
 end subroutine
 subroutine coefficient_checkpoint(unit,restoring,clock)
 integer,intent(in)::unit
@@ -152,8 +156,15 @@ character(8)::tag
 character(64)::binding,mirror_binding
 integer::header(10),mirror(10),bytes,ios
 real(8)::stored_clock,mirror_clock
+integer(int64),allocatable::bits(:),mirror_bits(:)
+if(.not.allocated(input_bits))error stop 'External coefficient inputs not captured before native read'
 call coefficient_capture_inputs()
 if(restoring)then
+ allocate(bits(size(input_bits)),mirror_bits(size(input_bits)))
+ read(unit,iostat=ios)bits,mirror_bits
+ if(ios/=0)error stop 'Incomplete external coefficient array witness'
+ if(any(bits/=input_bits).or.any(mirror_bits/=input_bits)) &
+  error stop 'Foreign original external coefficient array witness'
  read(unit,iostat=ios)tag,header,mirror,binding,mirror_binding,stored_clock,mirror_clock,bytes
  if(ios/=0)error stop 'Incomplete external coefficient input witness'
 else
@@ -166,7 +177,10 @@ if(tag/='{TAG.decode()}'.or.any(header/=expected).or.any(mirror/=expected).or. &
  error stop 'Foreign external coefficient native input binding'
 if(.not.ieee_is_finite(stored_clock).or..not.ieee_is_finite(mirror_clock).or. &
  stored_clock/=clock.or.mirror_clock/=clock)error stop 'Foreign external coefficient native clock'
-if(.not.restoring)write(unit)tag,header,mirror,binding,mirror_binding,stored_clock,mirror_clock,bytes
+if(.not.restoring)then
+ write(unit)input_bits,input_bits
+ write(unit)tag,header,mirror,binding,mirror_binding,stored_clock,mirror_clock,bytes
+end if
 end subroutine
 end module
 '''
@@ -177,3 +191,8 @@ def validate_candidate(raw,receipt,project):
  if tag!=TAG or list(rest[:10])!=domain(project) or rest[:10]!=rest[10:20] or rest[20]!=binding(project).encode() or rest[21]!=rest[20] or rest[-1]!=FOOTER.size:raise ValueError('Foreign external coefficient native input binding')
  clock=project.start_clock+receipt['day']
  if rest[22]!=clock or rest[23]!=clock:raise ValueError('Foreign external coefficient native clock')
+ q=selection(project.input_directory);words=6*q['n_entries']*q['layers']+12*project.nodes
+ if len(raw)<48+FOOTER.size+16*words:raise ValueError('Incomplete external coefficient native arrays')
+ arrays=raw[-FOOTER.size-16*words:-FOOTER.size]
+ if arrays[:8*words]!=arrays[8*words:]:raise ValueError('Inconsistent external coefficient native array witness')
+ if not all(map(math.isfinite,struct.unpack('<'+str(words)+'d',arrays[:8*words]))):raise ValueError('Nonfinite external coefficient native arrays')
