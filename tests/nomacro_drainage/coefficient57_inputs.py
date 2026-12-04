@@ -24,7 +24,7 @@ def create(base,chemical,output):
    if kind=='age':
     initial=0 if index%2==0 else 100
     parameters=dict(SWBR='0',DDIF='0.0',LDIS='10.0 10.0 10.0 10.0 10.0')
-    text+='\n* Controlled software AGE profile; no historical field calibration\nAGEMLTB =\n 0.0 '+str(initial)+'\n -300.0 '+str(initial)+'\n* End of table\n'
+    text+='\n* Controlled software AGE profile; no historical field calibration\nAGEMLTB =\n 0.0 '+str(float(initial))+'\n -300.0 '+str(float(initial))+'\n* End of table\n'
    else:
     donor=next(v for v in chem['rows'] if v['name']=='closed-constant-implicit-mean4-'+kind)
     parameters=dict(donor['transferred_original_chemical_scalars']);parameters.update(donor['controlled_reactive_scalars'])
