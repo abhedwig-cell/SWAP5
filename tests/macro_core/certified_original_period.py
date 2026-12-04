@@ -29,20 +29,40 @@ class Inventory:
 def main():
  p=argparse.ArgumentParser()
  for k in ('prefix','initial','result-dir'):p.add_argument('--'+k,type=Path,required=True)
+ p.add_argument('--resume',type=Path,help='Exact completed prefix of stopped fixed trajectory; never use rejected owner')
+ p.add_argument('--build',type=Path,help='Coherent build with a diagnosed fixture-binding repair, unchanged production/inputs')
  a=p.parse_args();d=json.loads(a.prefix.read_text());assert d['complete']and d['harvest_endpoints']and not d['canopy_endpoint_control']
  assert d['macro_hydraulic_profile']['parameter_id']==509601 and d['core_residual_budget']and d['perched_jacobian_enabled']
  assert sha(d['executable'])==d['executable_sha256']
  for x in d['objects']:assert sha(x['object'])==x['object_sha256']
+ executable=d['executable'];build=None
+ if a.build:
+  assert a.resume
+  build=json.loads(a.build.read_text());assert build['build_complete']and build['optimization']==d['optimization']and build['compiler_sha256']==d['compiler_sha256']
+  production=lambda source:{x['source']:x['source_sha256']for x in source['objects']if x['source'].startswith('src/')}
+  assert production(build)==production(d),'No production change may inherit this prefix'
+  for x in build['objects']:assert sha(x['object'])==x['object_sha256']
+  executable=build['executable'];assert sha(executable)==build['executable_sha256']
  out=a.result_dir.resolve();out.mkdir(parents=True,exist_ok=False);inv=Inventory(a.initial)
  origin=a.prefix.parent/'day-boundary-checkpoint.bin';assert sha(origin)==d['files'][origin.name]['sha256']
  first=next(x for x in rows(d['runs']['forcing-window-day']['stdout'])if x[0]==1)
  inputs=[first[3]];outputs=[first[4]];seed=math.fsum([inv(origin),-inv.initial,-first[3],first[4]]);assert abs(seed)<=1e-9
+ start_day=1;resume=None
+ if a.resume:
+  resume=json.loads(a.resume.read_text());assert not resume['complete']and resume['prefix_receipt_sha256']==sha(a.prefix)
+  assert resume['outcome']=='MODEL_REFUSAL'and resume['failed_day']==231
+  accepted=[x for x in resume['days']if x['complete']];assert len(accepted)==230 and accepted[-1]['day']==230
+  previous=accepted[-1];origin=Path(previous['receipt_path']).parent/'day-final.bin-day-231.bin';assert sha(origin)==previous['boundary_sha256']
+  inputs=[previous['total_in_to_boundary_cm']];outputs=[previous['total_out_to_boundary_cm']];start_day=231
+  seed=math.fsum([inv(origin),-inv.initial,-math.fsum(inputs),math.fsum(outputs)]);assert abs(seed)<=1e-9
  result=dict(scope='Single fixed original inclusive481day water/calendar application. Daily own certified native chaining, not one uninterrupted process. Native4plus linked cumulative receipt; no standalone output-history claim.',optimization=d['optimization'],parameter_id=509601,prefix_receipt_sha256=sha(a.prefix),initial_receipt_sha256=sha(a.initial),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),initial_inventory_cm=inv.initial,seed_residual_cm=seed,native_route_limit_seconds=20,days=[],complete=False,canonical_admitted=False,full_macro_goal_achieved=False)
  def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
+ if resume:result.update(resume_receipt_sha256=sha(a.resume),start_day=start_day,build_receipt_sha256=sha(a.build),resume_scope='Unchanged production/forcing prefix; repair only absent bare-soil root-array binding. Original failure retained, restart at accepted231origin.')
  persist()
- for day in range(1,481):
+ for day in range(start_day,481):
   assert struct.unpack_from('<d',origin.read_bytes(),88)[0]==day
   child=out/f'day-{day:03d}';child.mkdir();argv=list(d['runs']['forcing-window-day']['argv']);assert len(argv)==32 and argv[31]=='harvest-endpoints'
+  argv[0]=executable
   argv[3]='forcing-window-day-cold-next'if day==1 else'forcing-window-day-cold-next2'
   argv[4]=str(child/'day-final.bin');argv[5]=str(origin);argv[21]='next-day';argv[22]=str(child/'unused-day2.bin')
   end=min(day+1+.002,481);argv[25]=format(end,'.17g');argv[26]=''if day==1 else str(day);argv[27]='continuous-head-native'

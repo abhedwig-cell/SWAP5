@@ -41,5 +41,5 @@ where dependencies are unchanged, plus actual own certified cold controls.
 Predeclare positive nonzero canopy management control with exact stock export,
 negative capacity and duplicate refusal, whole native delta confined to canopy
 and revision, exact own cold and O0/O2. Preserve199/200negatives. Then original
-full480day fixed trajectory with source crop harvest, same20seconds/native route,
+full481day inclusive fixed trajectory with source crop harvest, same20seconds/native route,
 DTMIN/DTMAX/Newton/backtracking/retry/transaction/mass guards unchanged.
