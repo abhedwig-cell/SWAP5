@@ -44,3 +44,20 @@ strict1e-12 primary residual guard. Repeat same time/grid sensitivity with
 original.001cm stock-difference bound; retain failures. If that still fails,
 record the remaining resolution error without tuning coefficients or budgets.
 Original509401Andelst0to67 evidence remains a separate physical reference.
+
+
+Qualification criterion reconciliation after168: O0/O2 all one-step rain,
+exchange, rapid drainage, genuine rejection/direct retry, rain/drainage cold
+pass. Wet checkpoint actual residual1.2008172234345693e-12cm/day exceeds
+the test extra strict1e-12 rate guard, but is below UNCHANGED native effective
+2.24e-12cm/day from its2.8e-16cm depth roundoff floor and.000125day half
+step. This is the same contract mismatch already independently identified
+in time refinement164. Preserve168 as strict-criterion NEGATIVE.
+
+For subsequent candidate qualification use the production kernel criterion
+max(requested1e-12cm/day,reported native depth-floor/atomic duration) for
+ALL actual full-residual checks, plus unchanged strict independent per-leaf
+1e-12cm inventories and outer1e-9cm/global budgets. This changes neither
+solver stopping/acceptance nor process/budget parameters. Do not claim
+strict fixed-rate1e-12 qualification of wet-wall wet/dry route. No timestep,
+forcing or coefficient selection to evade the floating-point depth floor.

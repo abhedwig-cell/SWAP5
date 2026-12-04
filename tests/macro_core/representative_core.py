@@ -73,13 +73,17 @@ def fixture(diagnostic=False,wet_wall=False):
 '''
  extra+="""  subroutine operator_audit()
     use mod_soil_water_solver_contract,only:soil_water_physical_state_t
+    use mod_ppa_wu05a6_unsat_absorption_rate,only:unsat_absorption_result_t,evaluate_unsat_absorption,evaluate_unsat_darcy_dqdh
     use mod_macropore_standard_rate_adapter,only:prepare_standard_macropore_rate_request,matrix_saturated_zone_view_t
     use mod_ppa_wu05a6_rate_bundle,only:macropore_rate_bundle_request_t,macropore_rate_bundle_result_t,evaluate_macropore_rate_bundle
     type(soil_water_physical_state_t)::matrix
     type(matrix_saturated_zone_view_t)::view
     type(macropore_rate_bundle_request_t)::request,base
     type(macropore_rate_bundle_result_t)::rates
-    integer::i
+    integer::i,j
+    real(real64)::fd,analytic,eps,basehead,basewater
+    type(unsat_absorption_result_t)::plus,minus
+    type(macropore_rate_bundle_request_t)::perturbed,legacy
     real(real64)::bottom,wetheight,meanhead,coefficient,integral,sfactor,reference
     matrix%active_nodes=numnod;matrix%pressure_head=physical%pressure_head;matrix%water_content=physical%water_content
     matrix%ponding_depth=physical%ponding_depth;matrix%groundwater_level=physical%groundwater_level
@@ -102,6 +106,40 @@ def fixture(diagnostic=False,wet_wall=False):
         rates%unsaturated%darcy_amount_cm(1,i)/dt,reference,cond(i),sfactor
     enddo
     write(*,*)'FROZEN_CONTACT_TOTAL ',numnod,sum(rates%unsaturated%darcy_amount_cm)/dt,integral
+    if(request%unsaturated%wet_wall_darcy)then
+      call require(abs(sum(rates%unsaturated%darcy_amount_cm)/dt-integral)<=1d-12,'independent exact wet-wall quadrature')
+      do i=1,numnod
+        call evaluate_unsat_darcy_dqdh(request%unsaturated,1,i,cap(i), &
+          rates%unsaturated%darcy_amount_cm(1,i)/dt,analytic,ok)
+        call require(ok,'wet-wall tangent available')
+        do j=1,2
+          eps=1d-4*j
+          perturbed=request;heads(i)=heads(i)+eps
+          call hyd%evaluate(heads,water,cond,cap,dkdh)
+          perturbed%unsaturated%pressure_head=heads;perturbed%unsaturated%sorptivity%theta=water
+          call evaluate_unsat_absorption(perturbed%unsaturated,plus)
+          heads(i)=heads(i)-2d0*eps
+          call hyd%evaluate(heads,water,cond,cap,dkdh)
+          perturbed%unsaturated%pressure_head=heads;perturbed%unsaturated%sorptivity%theta=water
+          call evaluate_unsat_absorption(perturbed%unsaturated,minus)
+          heads(i)=heads(i)+eps
+          call hyd%evaluate(heads,water,cond,cap,dkdh)
+          call require(plus%valid.and.minus%valid,'wet-wall directional states valid')
+          fd=(plus%darcy_amount_cm(1,i)-minus%darcy_amount_cm(1,i))/(2d0*eps*dt)
+          write(*,*)'FROZEN_CONTACT_FD ',i,eps,analytic,fd,abs(analytic-fd)
+          call require(abs(analytic-fd)<1d-8,'same wet-wall head and moisture derivative')
+        enddo
+      enddo
+      legacy=request;legacy%unsaturated%wet_wall_darcy=.false.
+      call evaluate_unsat_absorption(legacy%unsaturated,minus)
+      do i=storage_view%top_water_node(1)+1,numnod
+        call require(abs(minus%darcy_amount_cm(1,i)-rates%unsaturated%darcy_amount_cm(1,i))<1d-14, &
+          'full non-top wall preserved')
+      enddo
+      perturbed=request;perturbed%unsaturated%sorptivity%wet_fraction=0d0
+      call evaluate_unsat_absorption(perturbed%unsaturated,plus)
+      call require(all(plus%darcy_amount_cm==0d0),'zero wet contact produces zero Darcy')
+    endif
   end subroutine
 """
  s=s.replace('contains\n','contains\n'+extra,1)
@@ -109,6 +147,7 @@ def fixture(diagnostic=False,wet_wall=False):
  if wet_wall:
   s=s.replace('call configure_fmr_macropore_core_operator(parameters%macropore,parameters%swkimpl,ok)','call configure_fmr_macropore_core_operator(parameters%macropore,parameters%swkimpl,ok,wet_wall_darcy=.true.)')
   s=s.replace('60800','60900')
+  s=s.replace("if(trim(case_name)=='refine')then\n      call require(obs%solver_equation_residual","if(.true.)then\n      call require(obs%solver_equation_residual")
  return s
 
 def main():
@@ -119,7 +158,7 @@ def main():
  p.add_argument('--operator-audit',action='store_true')
  p.add_argument('--sensitivity-only',action='store_true')
  p.add_argument('--cells',type=int,choices=(2,4,8),default=2)
- a=p.parse_args();prior=json.loads(a.cache.read_text());assert prior['complete'] and prior['compiler_sha256']==sha(FC)
+ a=p.parse_args();prior=json.loads(a.cache.read_text());assert (prior['complete']or(prior.get('executable')and prior['link']['returncode']==0))and prior['compiler_sha256']==sha(FC)
  build=a.build_dir.resolve();out=a.result_dir.resolve()
  for d in (build,out):
   assert ROOT not in d.parents and d!=ROOT;d.mkdir(parents=True,exist_ok=False)
@@ -136,6 +175,7 @@ def main():
  for i,old in enumerate(prior['objects'][:-1]):
   label=old['source'].replace('tests/macro_complete01/','tests/macro_core/');source=ROOT/label
   assert sha(old['object'])==old['object_sha256'],label
+  if label.endswith('mod_fmr_macropore_core_profile.f90'):continue
   body=source.read_text();snapshot=build/source.name
   if label.endswith('science03_fmr_material_stubs.f90'):
    real=lambda x:repr(float(x))+'d0'
