@@ -1,5 +1,25 @@
 # SWAP5 Status-A current status
 
+## Actual process57 admission; bounded calendar58 qualified (2026-12-04)
+
+PR1850 is actually admitted at e3ec4954002fdb4e2e33f6315ccd156981a76cdf;
+true admission data are244933cbd6c15ba454f34bb7332114f684400ae6. Calendar58
+selected Windows/Linux O0/O2 science totals233 primary days and51 exact full
+native cold windows, including real subdaily growth and enabled month output.
+Independent raw Git science verifies444 native control refusals, two additional
+coherent public constituent refusals,200 public endpoints and24634 native-law
+node observations. Exact37 predecessor generated/provider/input/policy closures
+preserve old whole physical periods without replay.
+
+Daily/every-prefix water maxima:3.437789e-12/1.41604725005e-11 cm; CDE:
+4.0438407e-14/5.5641862e-14 mg/cm2. Original limits and failure/censor roles
+remain. Receipt: COEFFICIENT58_QUALIFICATION_RECEIPT_V1.json; scientific data:
+7ff38807416edb6798100cafc94054820b186804. Actual source C/S/M, PR and normal
+canonical admission remain pending. Fixed RC3 readiness stays bounded;
+functional completeness PARTIAL_DENOMINATOR_UNKNOWN; whole scientific
+NOT_QUALIFIED. SWTILL1/SWBOTB9 excluded, not backlog. No all-stress or PDE
+claim. Earlier sections below remain literal historical checkpoints.
+
 ## Actual CDE56 canonical admission; process57 selected (2026-12-04)
 
 PR1849 is canonically admitted at `33000391f7a654756ba63d07b06fd9730536bb08`.
@@ -2228,3 +2248,8 @@ Qualification receipt: integration/f-ci/nomacro-complete01/COEFFICIENT57_QUALIFI
 Process57 bounded checkpoint: external SWSOPHY=-1 closed-bottom explicit AGE and groundwater AGE/CDE are qualified only for the exact archived input/policy contexts. Current selection contains20 unchanged35-day contexts and8 reactive v4 120-day contexts, plus2 Windows AGE35-to120 continuations:1830 primary days and88 exact cold windows. Daily/every-prefix water maxima are1.9964353e-12/9.75709571e-12cm; CDE maxima1.133417281e-13/2.397847152e-13mg/cm2. Native AGE moment and CDE constituent laws are separately checked. New v4 nearest-CML fallback retains original256 iterations and stock/physical limits; failed original111/116/115 trajectories and missing114 observer failures remain archived with their real identities. Source-only inheritance covers23 prior providers and14 original process57 providers; no old full campaign is replayed for source renaming. Actual grass WOFOST growth, uptake and soil temperature change are observed; no universal stress, internal donor-substep rollback or heat-energy/PDE equivalence claim.
 
 Qualification receipt: integration/f-ci/nomacro-complete01/COEFFICIENT57_QUALIFICATION_RECEIPT_V1.json, data48bf6d200952440b48acaa0209ee6242fd00eb28. Current source owner57 replaces four owner56 routes; immutable56 C/S/M and original HTTP custody are read without executing the frozen56 owner on changed source. Canonical admission is pending actual current C/S/M gates. Implicit AGE remains excluded pending its pond-state contract; SWTILL1/SWBOTB9 is explicitly out of scope and selects zero model periods. Hupsel1096 daily guard remains qualified separately from its2.6692277665e-10cm prefix finding. Global functional coverage remains PARTIAL_DENOMINATOR_UNKNOWN, scientific equivalence NOT_QUALIFIED and fixed RC3 QUALIFIED_TECHNICAL_ONLY_FIXED_RC3.
+
+
+Process57 canonical admission completed: PR1850, actual merge e3ec4954002fdb4e2e33f6315ccd156981a76cdf. Receipt COEFFICIENT57_MERGE_RECEIPT_V1.json is retained in data244933cbd6c15ba454f34bb7332114f684400ae6, SHA2568eb6c37a1d5031a4cf7d85905c6c8aedb988f7058891db10fac04c11553544fe. Actual C/S/M PUBLIC and ordinary Python PUBLICATION gates pass; 15 PR workflows/30 original job logs and4 canonical workflows/5 original job logs pass, with genuine signed C/S/M source/tree custody. Earlier pending records remain point-in-time observations. The bounded1830-day/88-cold selection is admitted; global functional denominator and whole scientific equivalence remain unknown/not qualified, and fixed RC3 scope is unchanged.
+
+Calendar58 begins from that genuine canonical parent. Its descriptor is present but not dispatched or scientifically qualified. Prospective selectionV2 distinguishes monthly/regular output bookkeeping from NPRINTDAY-dependent physical timestep subdivision; FLPRINTDT remains explicitly date gated. New native/event/public interface tests are required before admission. No58 compiler or model executions have occurred. SWTILL1/SWBOTB9 remains excluded.

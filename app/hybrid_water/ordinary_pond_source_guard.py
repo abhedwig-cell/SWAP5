@@ -49,7 +49,7 @@ def validate(bundle, project, identity):
         from cde_interval_output import active_selection as interval_selection
         from cde_clock_output import active_selection as clock_selection
         interval=interval_selection(project)
-        if interval is not None and clock_selection(project) is None:
+        if interval is not None and clock_selection(project) is None and report['boundary']['SWBOTB']!=1:
             if identity['original_output'].get('cde_interval_output') is not True:
                 raise ValueError('Foreign actual ordinary CDE interval source form')
             form='water'
@@ -61,6 +61,8 @@ def validate(bundle, project, identity):
                           active_ria is not None and not active_ria['heat']):
         form='water'
     source = (Path(bundle)/'headcalc.f90').read_bytes().replace(b'\r\n', b'\n')
+    from coefficient58_water_clock import head_parent as calendar_clock_parent
+    source=calendar_clock_parent(source.decode('cp1252'),project).encode('cp1252')
     from coefficient55_water_polish import head_parent as coefficient_head_parent
     source=coefficient_head_parent(source.decode('cp1252'),project).encode('cp1252')
     from coefficient55_affine_polish import head_parent as coefficient_affine_head_parent

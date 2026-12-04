@@ -12,8 +12,13 @@ ADDITIONS=(
 
 def validate(bundle,identity):
     output=identity['original_output']
+    codecs=('S5GCC001','S5GCH001','S5GCH003')
+    if output.get('external_calendar58') is True:
+        process=identity.get('external_coefficient55',{}).get('process58',{})
+        if process.get('input_domain')!=5804 or process.get('kind')!='groundwater_cde' or process.get('native_codec')!='S5GCC058':raise ValueError('Foreign actual external groundwater calendar58 source domain')
+        codecs=codecs+('S5GCC058',)
     if (output.get('groundwater_cde_clock') is not True or output.get('cde_clock_output') is not True or
-            output.get('native_codec') not in ('S5GCC001','S5GCH001','S5GCH003')):
+            output.get('native_codec') not in codecs):
         raise ValueError('Foreign groundwater CDE clock source domain')
     actual=(Path(bundle)/'original_cde_output_state.f90').read_bytes().replace(b'\r\n',b'\n')
     expected=Path(__file__).with_name('cde_interval_output_state.f90').read_bytes().replace(b'\r\n',b'\n')
