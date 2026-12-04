@@ -45,12 +45,12 @@ def run(opt):
     for label,coordinate,domain,mode,cap in (('phi',u,2,'phi',20000),('darcy',u,2,'darcy',20000),
         ('tip','0',2,'phi',20000),('tip-domain1','0',1,'phi',20000),('entry-domain1','1',1,'phi',20000),
         ('entry-domain2','1',2,'phi',20000),('tiny','1e-200',2,'phi',20000),('outside','1.1',2,'phi',20000),
-        ('coordinate',u,2,'coordinate',20000),('guards',u,2,'guards',20000),('budget',u,2,'phi',9000)):
+        ('coordinate',u,2,'coordinate',20000),('guards',u,2,'guards',20000),('budget',u,2,'phi',9000),('late',u,2,'phi',9061)):
         out=dest/label;out.mkdir();trial=command([exe,capsule,coordinate,str(cap),'1',str(domain),mode],out);r['runs'][label]=trial;persist()
         assert trial['returncode']==0 and trial['seconds']<20,trial
         assert (out/'own-component.bin').read_bytes()==capsule.read_bytes()
         print(opt,label,trial['stdout'],flush=True)
-    for label in ('phi','budget'):
+    for label in ('phi','budget','late'):
         out=dest/label/'cold';out.mkdir();trial=command([exe,dest/label/'own-component.bin',u,'20000','1','2','phi'],out)
         r['runs'][label+'-cold']=trial;persist();assert trial['returncode']==0 and trial['stdout']==r['runs']['phi']['stdout'],trial
     r.update(production_dispatch_changed=False,current198_runtime_integration=False,original_periods_launched=0,full_macro_goal_achieved=False)
