@@ -1,0 +1,70 @@
+{
+  "outcome": "EXPLICIT_STANDARD_MACRO_PRODUCTION_BOOTSTRAP_AND_FIRST_ORIGINAL_WATER_ONLY_DAY_PASS_O0_O2",
+  "source_parent": "028cfdd19209ed7a8a16ee5f372454f27460d4be",
+  "source_postimages": {
+    "src/runtime/mod_fmr_production_application_bootstrap.f90": "798fb77fc762fd0043873863a94c9be1823df40ce0a7816379345a1a51b5eba8",
+    "src/runtime/mod_fmr_serialized_multiswap_runtime.f90": "5a0cf66ef52b31ca04a40faa672624d81716a596a6c3d86d26c664cbdb99fd98",
+    "tests/macro_core/bootstrap.py": "00a38dd840c63faf844b1a934e4755bac8bb0ac03bc78e2e34a9c53f26b966ac",
+    "tests/macro_core/bootstrap_probe.inc": "0935de2d3ef6aabc716ee146e23de65bcb9ce9321c5d9ae3872584553b4aa4d1",
+    "tests/macro_core/andelst.py": "9e1216dafb0257c3a2985e6d5d9c0771a1335266f9a74014ab03336936a2a45b",
+    "tests/macro_core/andelst_initial_case.f90": "a7395605df5720c8b81e0a09e91b13809e95cc9c114605e7f31fa21f5ec55481",
+    "tests/macro_core/andelst_bootstrap_probe.inc": "b68528466c574d6f19cbbf79862e50e7d55f94ca7d7e8dd4b90edc65add2604f",
+    "tests/macro_core/package_bootstrap.py": "e26111d86e548687c7e161fb42bb00cc715787cadae0a6ca61c68b555c629430",
+    "integration/macro-core-priority04/BOOTSTRAP_PROFILE_CONTRACT.md": "c3abcada898420de4957f4eb297b36ca206ad1a68c4a139c29414566383f1bfd"
+  },
+  "scope": "Existing production bootstrap -> existing serial MultiSWAP dispatcher -> existing configured macro worker -> existing transaction/Full Richards kernel. Fixed crop remains explicit forcing; no second SWAP runtime.",
+  "profile": "Explicit single standard macro tile; base/Boesten/Rutter-Boesten macro, no numerical-history continuation, source reduction, salt, heat, frost, snow, oxygen/compensation/research history. Prescribed flux/free drainage/implicit Cauchy. Unsupported combinations still subject to unchanged backend admission.",
+  "numerical_policy": "Explicit existing macro policy passed to actual serial worker. Optional outer mass allocation uses local parameter/config copies each interval: outer1e-9/16, local/total rate ceilings derived from actual duration. No persistent input mutation, flux reduction, larger iteration/retry/temporal budget or changed equation.",
+  "core_controls": "O0/O2each11routes: exchange, preferential rain, type2 outflow, allocated mass, genuine nonlinear refusal with whole native owner unchanged and fresh ordinary smaller retry, six profile/policy refusals. All12native control files exact between variants and actual bootstrap/kernel.",
+  "macro_off": "O0/O2stationary predecessor: exact actual macro-off physical/revision/clock fields versus unchanged kernel; inactive stores absent. Earlier arbitrary transient control066fails; explicit068compares same input to kernel, both have five temporal refusals, zero solver/mass refusals and exact original physical state/revision/clock. It is not labelled a successful transient trajectory.",
+  "original_first_day": [
+    {
+      "optimization": "O0",
+      "outer_intervals": 503,
+      "signed_sum_mass_cm": 1.570969777739883e-12,
+      "max_abs_mass_cm": 5.487904510166619e-13,
+      "native_seconds": {
+        "mapping": 1.5152278002351522,
+        "forcing-window-day": 5.8601881000213325
+      },
+      "source_closure_units": 282
+    },
+    {
+      "optimization": "O2",
+      "outer_intervals": 503,
+      "signed_sum_mass_cm": 1.570969777739883e-12,
+      "max_abs_mass_cm": 5.487904510166619e-13,
+      "native_seconds": {
+        "mapping": 0.4358140002004802,
+        "forcing-window-day": 2.4997409996576607
+      },
+      "source_closure_units": 282
+    }
+  ],
+  "reference_receipt": "PRIORITY04_DAY_BOUNDARY_RECEIPT.json",
+  "reference_archive_sha256": "15c57a6ba03f581c55a2a9dbe37baa10bd84636c312750aa1af90c5bb2e7acf2",
+  "original_day_native": "Exact native at1.0and1.002against already independently audited kernel outputs; all503mass receipts and accepted zero-pressure GWL checks retained. No prior original day or cold route rerun to relabel evidence.",
+  "maximum_native_seconds": 5.8601881000213325,
+  "native_limit_seconds": 20,
+  "compiler_cost": "O2bootstrap module censored twice at20s (061uncaught tool timeout;062explicit saved censor). One separately bounded60scompiler route succeeds at56.69350129971281s. Model routes keep20s. Partial object units individually source/compiler/hash checked; incomplete builds never promoted to model PASS.",
+  "archive": {
+    "path": "PRIORITY04_BOOTSTRAP_EVIDENCE.zip",
+    "bytes": 2190313,
+    "sha256": "20b342d95374fe14583d67695ba1df49905b5c0ad017475c6244da0172e2dcd2",
+    "identities": 3203,
+    "unique_bodies": 501,
+    "all_members_fully_read_and_verified": true
+  },
+  "remaining": [
+    "Production native bootstrap import/restore preserving exact accepted revision, process memory and initial phase.",
+    "Production fixed crop/calendar/input-manifest binding and rotation/capacity loss.",
+    "Original SWHEA1 heat, day65/66/full period, cumulative output history, independent application and admission."
+  ],
+  "next_batch": "Define and minimally implement typed existing-bootstrap import from an already identity-checked own native owner, then qualify actual day-boundary cold continuation against the qualified direct bootstrap. No broad campaign.",
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}
