@@ -1,0 +1,39 @@
+module mod_fmr_macropore_core_profile
+  use,intrinsic::iso_fortran_env,only:real64
+  use,intrinsic::ieee_arithmetic,only:ieee_is_finite
+  use mod_fmr_macropore_configuration,only:fmr_macropore_physical_config_t
+  use mod_macropore_single_column_runtime,only:macropore_runtime_policy_t
+  implicit none
+  private
+  character(*),parameter,public::FMR_MACRO_CORE_OPERATOR_NAME='manual-darcy-surface-connection-v1'
+  public::configure_fmr_macropore_core_operator,configure_fmr_macropore_core_iteration
+contains
+  subroutine configure_fmr_macropore_core_operator(config,swkimpl,ok)
+    type(fmr_macropore_physical_config_t),intent(inout)::config
+    integer,intent(in)::swkimpl
+    logical,intent(out)::ok
+    ok=.false.
+    if(swkimpl/=0)return
+    if(.not.allocated(config%matrix_area_fraction))return
+    if(.not.config%valid_for_nodes(size(config%matrix_area_fraction)))return
+    if(.not.ieee_is_finite(config%rate_template%unsaturated%entry_transition_width_cm))return
+    if(config%rate_template%unsaturated%entry_transition_width_cm/=0.0_real64)return
+    ! Selection precedes material binding. Preserve every coefficient and process
+    ! choice; these are the three independently qualified physical corrections.
+    config%rate_template%matrix_origin_conductivity=.true.
+    config%rate_template%unsaturated%entry_head_gate=.false.
+    config%rate_template%perched_surface_connection=.true.
+    ok=.true.
+  end subroutine
+  subroutine configure_fmr_macropore_core_iteration(policy,ok)
+    type(macropore_runtime_policy_t),intent(inout)::policy
+    logical,intent(out)::ok
+    ok=.false.
+    if(policy%source_reduction_retry_enabled)return
+    policy%enabled=.true.
+    policy%inner_richards_exchange_enabled=.true.
+    policy%perched_jacobian_enabled=.true.
+    policy%emit_stage_diagnostics=.false.
+    ok=.true.
+  end subroutine
+end module mod_fmr_macropore_core_profile

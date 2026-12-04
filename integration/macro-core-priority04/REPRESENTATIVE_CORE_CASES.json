@@ -1,0 +1,132 @@
+{
+  "status": "PREDECLARED_BEFORE_NEW_MECHANISM_EXECUTION",
+  "operator": "manual-darcy-surface-connection-v1",
+  "scope": "Manufactured unsaturated10cmsoil column process/interface applications, no historical field equality. Original authentic Andelst integral reference is separate.",
+  "soil": {
+    "depth_cm": 10,
+    "porosity_macro": 0.05,
+    "theta_r": 0.02,
+    "theta_s": 0.427494,
+    "Ksat_cm_day": 31.225016,
+    "alpha_per_cm": 0.021659,
+    "mvg_l": 0.98087,
+    "mvg_n": 1.734737,
+    "initial_head_cm": -100,
+    "macro_polygon_diameter_cm": 4,
+    "sorptivity_max": 0.001,
+    "sorptivity_alpha": 0.5,
+    "perched_detection": false,
+    "saturated_matrix_exchange": false
+  },
+  "budgets": {
+    "max_dt_days": 0.002,
+    "nominal_dt_days": 0.001,
+    "min_dt_days": 1e-05,
+    "Newton": 30,
+    "backtracks": 4,
+    "retries": 4,
+    "committed_transactions": 16,
+    "outer_mass_cm": 1e-09,
+    "transaction_mass_cm": 6.25e-11,
+    "full_local_residual_cm_day": 1e-12,
+    "native_wall_seconds": 20
+  },
+  "cases": [
+    {
+      "id": "preferential-infiltration",
+      "nodes": 2,
+      "initial_macro_water_cm": 0.2,
+      "rain_cm_day": 100,
+      "pulse_days": 0.001,
+      "criteria": [
+        "positive accepted macro top input",
+        "positive vertical macro transport below top cell",
+        "rain divided exactly once between matrix and macro",
+        "separate matrix/macro inventories at every accepted trace leaf"
+      ]
+    },
+    {
+      "id": "matrix-macro-exchange",
+      "nodes": 2,
+      "initial_macro_water_cm": 0.2,
+      "rain_cm_day": 0,
+      "duration_days": 0.001,
+      "criteria": [
+        "nonzero macro-to-matrix exchange",
+        "same exchange with opposite signs in independent inventories",
+        "actual returned-head coupled residual within fixed criterion"
+      ]
+    },
+    {
+      "id": "wet-dry-recession",
+      "nodes": 2,
+      "initial_macro_water_cm": 0.45,
+      "rain_cm_day": 0,
+      "first_wet_checkpoint_days": 0.00025,
+      "dry_followup_days": 2,
+      "dry_dt_days": 0.001,
+      "criteria": [
+        "top macro cell initially wet and still wet at accepted checkpoint",
+        "top contact deactivates by final dry endpoint",
+        "nonnegative all domain/node water",
+        "quiescent zero exchange allowed after complete depletion",
+        "own accepted wet checkpoint hot/cold end native bitexact"
+      ]
+    },
+    {
+      "id": "macro-drainage",
+      "nodes": 2,
+      "initial_macro_water_cm": 0.45,
+      "rain_cm_day": 0,
+      "duration_days": 0.001,
+      "rapid": {
+        "type": 2,
+        "level_cm": -5,
+        "kd_reference": 0.001,
+        "resistance_days": 20,
+        "area_exponent": 3
+      },
+      "criteria": [
+        "positive rapid macro outflow above1e-12cm",
+        "record outflow once in macro and external water inventories",
+        "own hot/cold end native bitexact"
+      ]
+    },
+    {
+      "id": "original-andelst-integral",
+      "source_receipt": "PRIORITY04_ORIGINAL_DAY67_RECEIPT.json",
+      "qualified_days": [
+        0,
+        67.002
+      ],
+      "remaining_full_period_days": 480,
+      "field_equivalence_claim": false
+    }
+  ],
+  "sensitivity": {
+    "case": "preferential-infiltration",
+    "fixed_duration_days": 0.001,
+    "time_steps": [
+      1,
+      2,
+      4
+    ],
+    "grid_nodes": [
+      2,
+      4,
+      8
+    ],
+    "criteria": [
+      "unchanged exact input depth and total column geometry",
+      "separate inventories for every accepted leaf",
+      "record all endpoint integrated stocks and their differences",
+      "temporal and grid integrated-stock differences bounded by.001cm(one percent of.1cmpulse); no universal order/field-convergence claim"
+    ]
+  },
+  "controls": [
+    "public selector refuses unsupported input without partial mutation",
+    "native exact own cold",
+    "actual nonlinear rejection/rollback/direct smaller retry",
+    "macro-off source/native preservation from existing unchanged181unit/19route surface"
+  ]
+}
