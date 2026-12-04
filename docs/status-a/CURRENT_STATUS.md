@@ -1,5 +1,28 @@
 # SWAP5 Status-A current status
 
+## Work54 persisted composition and original component checks (2026-12-04)
+
+Implementation and literal retry RAW are persisted at checkpoint
+`b78a974908605e39f4a65a77e3e48957b5d55c8f`; canonical remains53 at
+`58b274617dfe98d53be86a6dfa539da6c3275f85`. The terminal Windows batch
+contains66 full contexts(2310 primary days) and4 short contexts(12 days).
+Raw retry custody is `9f82f30a7591d0bc85993e7c1ba0c83333ef32a3`, with
+24 full successes and8 original CalcGwl domain failures kept separately.
+The current reviewed source inverse and original archive reader pass:
+86 original ReadSWAP/Till initializations,3010 density-law checks and14
+separate input refusals. Original full crop/coupled equivalence is not claimed.
+
+Ubuntu run47227177999 uses actual producer
+`a0b53b256bc12b2fda2842eed0854bc9375fd4b7`: O2 is terminal success;
+O0's qualification step passed and its artifact upload is still pending.
+Whole independent archive observation, current54 PUBLIC/PUBLICATION and
+canonical admission remain pending. The first aggregate observer's short-record
+shape failure is preserved; its correction changes no stored native bytes.
+SWTILL1 with SWBOTB9 stays excluded by user scope, with zero new periods.
+Fixed RC3 readiness remains unchanged; functional completeness remains
+PARTIAL_DENOMINATOR_UNKNOWN and whole scientific equivalence NOT_QUALIFIED.
+Earlier checkpoint notes below retain their historical roles.
+
 ## Canonical hourly tillage53 and next original-valid compositions54 (2026-12-03)
 
 PR1846 is admitted at `58b274617dfe98d53be86a6dfa539da6c3275f85`. The actual C/S/M trees match.
