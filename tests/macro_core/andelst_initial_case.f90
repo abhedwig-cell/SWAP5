@@ -123,7 +123,7 @@ program andelst_initial_case
   character(1024)::prescribed_calendar_packet,second_crop_packet
   character(64)::trajectory_end_text
   character(64)::trajectory_start_text
-  character(32)::macro_hydraulic_profile,perched_numerical_option,rain_clock_option,residual_budget_option,canopy_boundary_option
+  character(32)::macro_hydraulic_profile,perched_numerical_option,rain_clock_option,residual_budget_option,canopy_boundary_option,certified_native_control
   integer(int64)::cauchy_header(5)
   integer(int64),allocatable::cauchy_dates(:,:)
   real(real64),allocatable::cauchy_heads(:),cauchy_times(:)
@@ -148,6 +148,7 @@ program andelst_initial_case
   call get_command_argument(23,prescribed_calendar_packet);call get_command_argument(24,second_crop_packet)
   call get_command_argument(25,trajectory_end_text)
   call get_command_argument(26,trajectory_start_text)
+  call get_command_argument(32,certified_native_control)
   call get_command_argument(31,canopy_boundary_option)
   call require(len_trim(canopy_boundary_option)==0.or.trim(canopy_boundary_option)=='canopy-endpoint-control'.or. &
     trim(canopy_boundary_option)=='harvest-endpoints','explicit canopy endpoint option')
@@ -449,6 +450,30 @@ program andelst_initial_case
     else if(trim(macro_hydraulic_profile)=='manual-gradient-native')then
       p%macropore%rate_template%matrix_origin_conductivity=.true.;p%parameter_set_id=509301_int64
       p%macropore%rate_template%unsaturated%entry_head_gate=.false.
+    endif
+    ! Read-only native negative controls stop before any runtime or water step.
+    if(len_trim(certified_native_control)>0)then
+      call require(len_trim(canopy_boundary_option)>0,'certificate controls require explicit native4')
+      select case(trim(certified_native_control))
+      case('wrong-z');p%z(1)=p%z(1)+.01d0
+      case('wrong-dz');p%dz(1)=p%dz(1)*1.01d0
+      case('wrong-heat');p%soil_temperature_active=.true.
+      case('wrong-id');p%parameter_set_id=p%parameter_set_id+1
+      case('invalid-capsule','existing-owner')
+      case default
+        error stop 'unknown certified native control'
+      end select
+      call read_native(trim(capsule),owner,status)
+      if(trim(certified_native_control)=='existing-owner')then
+        call require(status==0.and.owner%ready(),'certified existing owner initialized once')
+        call write_native(trim(output)//'-before.bin',owner,status);call require(status==0,'native owner before refused reimport')
+        call read_native(trim(capsule),owner,status);call require(status/=0,'certified live owner refuses overwrite')
+        call write_native(trim(output)//'-after.bin',owner,status);call require(status==0,'native owner after refused reimport')
+      else
+        call require(status/=0.and..not.owner%ready(),'invalid certified native publishes no owner')
+      endif
+      write(*,*)'ANDELST_CERTIFIED_NATIVE_REFUSAL_PASS ',trim(certified_native_control)
+      stop
     endif
     ! A fresh process imports the exact initial FMR owner, with no legacy caches.
     call read_native(trim(capsule),owner,status)

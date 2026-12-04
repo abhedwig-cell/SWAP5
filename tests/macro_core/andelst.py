@@ -10,6 +10,7 @@ def main():
     p=argparse.ArgumentParser()
     for key in ('cache','initial','request','build-dir','result-dir'):p.add_argument('--'+key,type=Path,required=True)
     p.add_argument('--opt',choices=['O0','O2'],required=True)
+    p.add_argument('--build-only',action='store_true',help='Source/object/module-coherent compiler gate only, no scientific model run')
     p.add_argument('--diagnose',action='store_true')
     p.add_argument('--diagnose-near-equilibrium',action='store_true',help='IO-only node73saturated exchange threshold attribution in original first-step refusal')
     p.add_argument('--diagnose-admission',action='store_true',help='IO-only snapshots of actual admission predicates')
@@ -420,6 +421,9 @@ def main():
     rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in [*flags,*[x['object'] for x in result['objects']],'-o',exe]))
     c=command([FC,'@'+str(rsp)],build);result['link']=c;persist();assert c['returncode']==0,c
     result.update(build_complete=True,flags=flags,executable=str(exe),executable_sha256=sha(exe),changed_public_modules=sorted(changed));persist()
+    if a.build_only:
+        result.update(build_complete=True,complete=False,scope='Compiler/source/object/module-coherent build only; no native scientific qualification.')
+        persist();(build/'build.json').write_text(json.dumps(result,indent=2)+'\n');return
     modes=('mapping','original-direct','original-cold','original-small','original-retry','original-split-write','original-split-read') if a.original_criteria else ('mapping','direct','cold')
     if a.qualify_first_window:
         assert a.surface_context and a.original_criteria and not a.verify_surface_runtime
