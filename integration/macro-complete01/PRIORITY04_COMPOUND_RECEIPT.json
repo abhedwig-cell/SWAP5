@@ -1,0 +1,134 @@
+{
+  "scope": "Actual112cell5domain initial dry forcing window with standard macro, Rutter, Boesten and substep Feddes; no integral historical trajectory",
+  "compound_routes_per_variant": 25,
+  "standard_preservation_routes_per_variant": 18,
+  "O0_O2_compound_native_bytes_exact": true,
+  "existing_version2_native_bytes_exact": {
+    "drainage-checkpoint.bin": {
+      "bytes": 404,
+      "sha256": "824a46fec8ab99591766cdf61465263c3227fe202bafe2980c34ac3bb5aabdcf"
+    },
+    "drainage-cold.bin": {
+      "bytes": 404,
+      "sha256": "1e9993db9ec38fe679be28d85cede71bbe5b1da9296d17fc2fb9298de1cd7c46"
+    },
+    "drainage-direct.bin": {
+      "bytes": 404,
+      "sha256": "1e9993db9ec38fe679be28d85cede71bbe5b1da9296d17fc2fb9298de1cd7c46"
+    },
+    "matrix-off.bin": {
+      "bytes": 108,
+      "sha256": "4377d891de639ae951d4cfa9e0f26fe25640c1adf67dcbc315a5ac5c874f3c77"
+    },
+    "rain-checkpoint.bin": {
+      "bytes": 404,
+      "sha256": "5b0fcecce2ec86e572a085692a6bf43d21ab58ef2b35b7caffd189c1b61ad151"
+    },
+    "rain-cold.bin": {
+      "bytes": 404,
+      "sha256": "0f0faef040ea187f38f970d08b8ab7484c6985c2c6ee33fbe9f1f72d9c467454"
+    },
+    "rain-direct.bin": {
+      "bytes": 404,
+      "sha256": "0f0faef040ea187f38f970d08b8ab7484c6985c2c6ee33fbe9f1f72d9c467454"
+    },
+    "wetdry-checkpoint.bin": {
+      "bytes": 404,
+      "sha256": "d21c562190444a5e696b4e086286a4711b6c6788ed4c9213a67d5b9e6dd59e7e"
+    },
+    "wetdry-cold.bin": {
+      "bytes": 404,
+      "sha256": "3cfffbfe277ba2ce4844b5c6dcf39e12172a650c4af85cd1a8cfa94cbaad513d"
+    },
+    "wetdry-direct.bin": {
+      "bytes": 404,
+      "sha256": "3cfffbfe277ba2ce4844b5c6dcf39e12172a650c4af85cd1a8cfa94cbaad513d"
+    }
+  },
+  "native_version": 3,
+  "layout": 404004,
+  "surface_words": 18,
+  "genuine_nonlinear_rejection_rollback_direct_smaller_retry_exact": true,
+  "separate_process_own_accepted_cold_restart_exact": true,
+  "fresh_atomic_local_residual_cm_day": 4.26250743668842e-12,
+  "maximum_independent_matrix_balance_cm": 6.344241019556424e-14,
+  "canopy_inventory_scope": "Initial dry window: gross/net rain and canopy stock zero; active source clock and nonzero bound demand/capacity survive exact restart. Nonzero canopy mass not qualified here.",
+  "boesten_scope": "Actual SPEV/SAEV advance from zero to5.936429742716263e-6; clock/source-window parameters preserved; full/half wet-history temporal contract still to audit.",
+  "bounds": "Original iteration/backtrack/retry/mass budgets; no source/flux reduction;20s per native route.",
+  "maximum_native_seconds": 0.867953899782151,
+  "refusal_controls": "Identity/template/forcing/version, CRC, shape, sNaN, negative memory, flags, source history/clock, overcapacity, existing owner/file and unsupported store.",
+  "negative_findings": "Missing exact hydraulic-view subtype, pre-HeadCalc water-only surface composition guards, initial missing compile dependency, IO-only admission traces and pre-result path typo retained; not qualified trajectories.",
+  "records": {
+    "andelst-compound-O0-011": {
+      "complete": false,
+      "sha256": "3982b776a00284a7e040ce513c058cf646b30bbd50ed1bbcebfb71273628592e"
+    },
+    "andelst-compound-O0-012": {
+      "complete": false,
+      "sha256": "48b2c05bdf0de39950d58612e283548f44942f13811a0bd53c2c82ab9a7ca926"
+    },
+    "andelst-compound-O0-013": {
+      "complete": false,
+      "sha256": "57c3772dfc1df536471d019be5cab05db7d231219292bf30aec24d70c14128b4"
+    },
+    "andelst-compound-O0-014": {
+      "complete": false,
+      "sha256": "9966907598515b2cf9a682d2506496933c6a57d7455ed0b0cb2d71bfaef36435"
+    },
+    "andelst-compound-O0-018": {
+      "complete": false,
+      "role": "operational preparation stopped before result publication"
+    },
+    "andelst-compound-O0-019": {
+      "complete": true,
+      "sha256": "6f8f4ebb47ae5b4760831325248d6bd3cb04af62373fdf56c0d0ce05d43dc440"
+    },
+    "andelst-compound-O0-020": {
+      "complete": true,
+      "sha256": "1f3f73c7d1aa2807fd8948ec8648d382f885d53d8eb2d0a818bdb77a4703d222"
+    },
+    "andelst-admission-O0-015": {
+      "complete": false,
+      "sha256": "664b2555555e74de3528441fc956dbe659c9ef0497fc5a169868b928f606ce10"
+    },
+    "andelst-admission-O0-016": {
+      "complete": false,
+      "sha256": "02504ac611fb44c5e152137699e9bac2aa1d8f85d6283294bbc4e45d8e9db531"
+    },
+    "andelst-admission-O0-017": {
+      "complete": false,
+      "sha256": "0fffd392ce7df1d31c00d8814c05bb30750789d7f598a12c149bf0f8ec0c158b"
+    },
+    "andelst-compound-O2-019": {
+      "complete": true,
+      "sha256": "b1bb4d0ccbf51cdff824c58ae42da4973d8e76e87537331f17e5d62994eef27e"
+    },
+    "andelst-compound-O2-020": {
+      "complete": true,
+      "sha256": "4198d91810d03ec3432c16e61cd86d078b1402354bc23ea9dbf4d942e7461354"
+    },
+    "standard-preserve-O0-021": {
+      "complete": true,
+      "sha256": "a908c72b1e0cf3ed43657baeee81fd864a4ecbf727c1ad9954f536936d57ab86"
+    },
+    "standard-preserve-O2-021": {
+      "complete": true,
+      "sha256": "c003c0e3da8e8553b0df6d147b375cb7b26fb8acc170d74bb93ca835111b7168"
+    }
+  },
+  "archive": {
+    "path": "PRIORITY04_COMPOUND_EVIDENCE.zip",
+    "bytes": 1467893,
+    "sha256": "c79073d44c69116b71e71b59b877b16c06f401ba55114cb1ae66afd7adbbdb64",
+    "identities": 512,
+    "unique_bodies": 238,
+    "all_members_fully_read_and_verified": true
+  },
+  "next_batch": "Audit compound history temporal/mass contract, then map original static crop and ordinary drainage before integral forcing/day trajectory.",
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}
