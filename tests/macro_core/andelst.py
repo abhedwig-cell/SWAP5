@@ -29,6 +29,7 @@ def main():
     p.add_argument('--trajectory-end',type=float,help='One selected preharvest original trajectory endpoint from own day2state; hard20s native cap retained')
     p.add_argument('--continuation-origin',type=Path,help='Actual accepted native refusal origin for one isolated continuation, never a manufactured state')
     p.add_argument('--diagnose-entry',action='store_true',help='IO-only actual node48entry-branch operator contributions in the isolated refusal')
+    p.add_argument('--diagnose-surface',action='store_true',help='IO-only current surface residual/Jacobian and macro operator states in the actual refusal')
     p.add_argument('--diagnose-work',action='store_true',help='IO-only existing kernel work counters and accepted trace intervals; no extra physical evaluations')
     p.add_argument('--perched-fd-iterations',action='store_true',help='Observe every full-DTMAX tangent, within the same hard20s route; no state writes')
     p.add_argument('--perched-fd-columns',type=int,nargs='+',default=[24,25,26,27],help='Preselected actual positive-pressure columns for the FD diagnostic')
@@ -196,6 +197,20 @@ def main():
             body=body.replace(marker,marker+fd_probe,1);source=build/Path(label).name;source.write_text(body)
             result['perched_FD_diagnostic']=dict(origin_sha256=sha(a.continuation_origin),origin_head24=head24,columns=a.perched_fd_columns,epsilons=[.001,.0001],extra_rate_evaluations_per_observation=4*len(a.perched_fd_columns),
               scope='Actual columns on their constitutive tangent dtheta=C*dh (exact constant theta for positive heads), complete macro exchange vector. Existing proposed perched tangent versus currently disabled tangent, no numerical option activation.')
+        if a.diagnose_surface and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':
+            marker='    if(.not.derivative%valid)return';assert body.count(marker)==1
+            body=body.replace(marker,marker+'''
+    if(size(pressure_head)==112)then
+      write(*,*)'ANDELST_SURFACE_MACRO ',self%step_duration,pressure_head(1:3), &
+        request%interflow_sat%matrix_top_saturated_node,request%interflow_sat%matrix_bottom_saturated_node, &
+        request%interflow_sat%matrix_level,self%candidate_pond_lateral_cm, &
+        sum(rates%qexc_to_matrix_rate(:,1)),derivative%total_dqdh_node(1), &
+        sum(request%limiter%potential_top_vertical_cm),sum(request%limiter%potential_top_lateral_cm)
+      write(*,*)'ANDELST_SURFACE_LIMITS ',rates%limiter%inflow_fraction,rates%limiter%outflow_fraction
+    endif
+''',1)
+            source=build/Path(label).name;source.write_text(body)
+            result['surface_diagnostic']='IO-only current raw derivative/provider request and stock flags; no extra rate evaluation or state writes.'
         if a.diagnose_entry and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':
             assert a.continuation_origin
             marker='    ok=rates%valid\n    if(.not.ok)return'
@@ -307,6 +322,18 @@ def main():
       end block
 """+marker)
             source=build/'headcalc.f90';source.write_text(body)
+        if a.diagnose_surface and label.endswith('/headcalc.f90'):
+            marker='      call jacobian_F()';assert body.count(marker)==1
+            body=body.replace(marker,marker+'''
+      if(NN==112.and.(solver_numbit<=5.or.solver_numbit==MaxIt1))then
+        write(*,*)'ANDELST_SURFACE_J ',dt,solver_numbit,state%h(1:3),state%pond,state%pondm1, &
+          state%hsurf,state%qtop,state%ftoph,fsi_ws%residual(1),fsi_ws%dfdh_main(1), &
+          fsi_ws%dfdh_lower(1),provider_dynamic_top_result%regime, &
+          provider_dynamic_top_result%surface_head_dpressure_head_top, &
+          provider_dynamic_top_result%macropore_pond_requested_lateral_cm
+      endif
+''',1)
+            source=build/'headcalc.f90';source.write_text(body)
         if label.endswith('science03_fmr_material_stubs.f90'):
             body=body.replace('integer, parameter :: numnod = 2','integer, parameter :: numnod = 112').replace('integer, parameter :: macp = 4','integer, parameter :: macp = 112')
             for name,key in [('z','z'),('dz','dz'),('disnod','distance')]:
@@ -333,8 +360,22 @@ def main():
                 if before is None or sha(before)!=sha(after):changed.add(name)
                 if a.diagnose_drainage and label=='src/runtime/mod_fmr_serialized_multiswap_runtime.f90':assert before is not None and sha(before)==sha(after)
                 if a.diagnose_work and label=='src/runtime/mod_fmr_serialized_multiswap_runtime.f90':assert before is not None and sha(before)==sha(after)
-                if a.diagnose_entry and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':assert before is not None and sha(before)==sha(after)
-                if a.diagnose_perched_fd and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':assert before is not None and sha(before)==sha(after)
+                if a.diagnose_surface and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':
+            marker='    if(.not.derivative%valid)return';assert body.count(marker)==1
+            body=body.replace(marker,marker+'''
+    if(size(pressure_head)==112)then
+      write(*,*)'ANDELST_SURFACE_MACRO ',self%step_duration,pressure_head(1:3), &
+        request%interflow_sat%matrix_top_saturated_node,request%interflow_sat%matrix_bottom_saturated_node, &
+        request%interflow_sat%matrix_level,self%candidate_pond_lateral_cm, &
+        sum(rates%qexc_to_matrix_rate(:,1)),derivative%total_dqdh_node(1), &
+        sum(request%limiter%potential_top_vertical_cm),sum(request%limiter%potential_top_lateral_cm)
+      write(*,*)'ANDELST_SURFACE_LIMITS ',rates%limiter%inflow_fraction,rates%limiter%outflow_fraction
+    endif
+''',1)
+            source=build/Path(label).name;source.write_text(body)
+            result['surface_diagnostic']='IO-only current raw derivative/provider request and stock flags; no extra rate evaluation or state writes.'
+        if a.diagnose_entry and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':assert before is not None and sha(before)==sha(after)
+                if (a.diagnose_perched_fd or a.diagnose_surface)and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':assert before is not None and sha(before)==sha(after)
         else:result['objects'].append(dict(old,recompiled=False))
     exe=build/'andelst.exe';rsp=build/'link.rsp'
     rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in [*flags,*[x['object'] for x in result['objects']],'-o',exe]))
