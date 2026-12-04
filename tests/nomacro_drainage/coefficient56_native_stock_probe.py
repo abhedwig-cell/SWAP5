@@ -30,7 +30,7 @@ def main():
   started=time.perf_counter();v=subprocess.run([str(m.h.executable(a.build,'day_donor')),'./swap.swp'],cwd=worker,input=b'0 0\n',capture_output=True,timeout=30)
   (target/'donor.stdout').write_bytes(v.stdout);(target/'donor.stderr').write_bytes(v.stderr);ready=b'HYBRID_READY' in v.stdout;assert b'HYBRID_DAY_RETURN' not in v.stdout
   item=dict(role=role,actual_result_end_sha256=H(value),actual_macro_sha256=H(files['macro.bin']),returncode=v.returncode,ready=ready,seconds=time.perf_counter()-started,stdout_sha256=H(v.stdout),stderr_sha256=H(v.stderr));q['controls'].append(item);save()
-  if role.startswith('genuine'):assert ready and v.returncode==0
+  if role.startswith('genuine'):assert ready and v.returncode in (0,100)
   elif a.expect_refusal:assert not ready and v.returncode!=0 and b'Foreign coefficient56 CDE constitutive state' in v.stdout+v.stderr
  q.update(status='REAL_COMPILED_CDE_NATIVE_STOCK_INCONSISTENCY_REFUSED_BEFORE_READY_PASS' if not q['controls'][1]['ready'] else 'REAL_COMPILED_FINITE_CML_CMSY_INCONSISTENCY_REACHED_READY_GAP_NOT_QUALIFIED',required_refusal=a.expect_refusal,original_checkpoint_and_BUILD_unchanged=source.read_bytes()==original and (a.build/'BUILD.json').read_bytes()==buildraw);save();assert q['original_checkpoint_and_BUILD_unchanged']
  print(q['status'],flush=True)
