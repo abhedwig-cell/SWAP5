@@ -27,6 +27,8 @@ def main():
     files['producer/'+sha(include)+'/'+include.name]=include
  for name in ('src/runtime/mod_fmr_macropore_core_profile.f90','src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90','src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90','tests/macro_core/andelst.py','tests/macro_core/andelst_initial_case.f90','integration/macro-core-priority04/PERIOD_RESIDUAL_CONTRACT.md','integration/macro-core-priority04/SATURATED_EQUILIBRIUM_CONTRACT.md'):
   files['source/'+name]=ROOT/name
+ for name in ('tests/macro_core/independent_application.py','tests/macro_core/independent_application.inc','integration/macro-core-priority04/INDEPENDENT_APPLICATION_CONTRACT.md'):
+  files['source/'+name]=ROOT/name
  for name in ('src/runtime/mod_macropore_single_column_runtime.f90','integration/macro-core-priority04/SOURCE_WINDOW_PROPOSAL_CONTRACT.md','tests/macro_core/source_window_lifecycle.py','tests/macro_core/original_refusal_diagnostic.py'):
   files['source/'+name]=ROOT/name
  for name in ('src/adapter/mod_fmr_macropore_restart_container.f90','src/adapter/mod_fmr_macropore_surface_restart_file.f90','src/runtime/mod_fmr_production_application_bootstrap.f90','src/runtime/mod_fmr_serialized_multiswap_runtime.f90','src/runtime/mod_fmr_serialized_reference_backend.f90','tests/macro_core/andelst_bootstrap_probe.inc','tests/macro_core/original_fixed_crop_forcing.f90','tests/macro_core/certified_native_controls.py','tests/macro_core/certified_original_period.py','tests/macro_core/inclusive_period_component.py','integration/macro-core-priority04/HARVEST_ENDPOINT_CONTRACT.md','integration/macro-core-priority04/CERTIFIED_NATIVE_CONTRACT.md'):
