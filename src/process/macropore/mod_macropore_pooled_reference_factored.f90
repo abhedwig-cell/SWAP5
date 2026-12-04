@@ -34,12 +34,25 @@ submodule(mod_macropore_pooled_reference) pooled_reference_factored
     0.0351194603317518630318328761381917806197056092771_real128]
 contains
   module procedure evaluate_pooled_reference_factored
+    call evaluate_window_impl(context,context%begin_day,query_day,absolute_tolerance,result,work_limit,panel_limit,factor_uses)
+  end procedure
+  module procedure evaluate_pooled_reference_window
+    call evaluate_window_impl(context,window_begin,query_day,absolute_tolerance,result,work_limit,panel_limit,factor_uses)
+  end procedure
+  subroutine evaluate_window_impl(context,window_begin,query_day,absolute_tolerance,result,work_limit,panel_limit,factor_uses)
+    type(pooled_reference_context_t),intent(in)::context
+    real(real128),intent(in)::window_begin,query_day
+    real(real64),intent(in)::absolute_tolerance
+    type(pooled_reference_enclosure_report_t),intent(out)::result
+    integer,intent(in)::work_limit
+    integer,intent(in),optional::panel_limit
+    integer,intent(out),optional::factor_uses
     type boundary_t
       type(reference_disc_t)::x
       logical,allocatable::alias(:,:)
     end type
     type template_t
-      integer,allocatable::first(:),last(:),birth(:),factor(:,:)
+      integer,allocatable::first(:),last(:),birth(:),factor(:,:),production_first(:)
       type(boundary_t)::lo,hi
       logical::uniform=.false.
     end type
@@ -63,6 +76,8 @@ contains
     if(max_panels<1.or.max_panels>256)return
     if(.not.ieee_is_finite(query_day).or..not.ieee_is_finite(absolute_tolerance))return
     if(query_day<context%begin_day.or.query_day>context%end_day.or.absolute_tolerance<=0)return
+    if(.not.ieee_is_finite(window_begin))return
+    if(window_begin<context%begin_day.or.window_begin>query_day)return
     if(.not.allocated(context%front_supported))then
       result%status=POOLED_REFERENCE_UNSUPPORTED;return
     endif
@@ -70,7 +85,7 @@ contains
       (128._real128+128*context%domains)*epsilon(1._real128)*context%height)then
       result%status=POOLED_REFERENCE_PRECISION;return
     endif
-    if(context%smax==0.or.all(context%wall==0).or.query_day==context%begin_day)then
+    if(context%smax==0.or.all(context%wall==0).or.query_day==context%begin_day.or.query_day==window_begin)then
       if(.not.pay())return
       result%available=.true.;result%spatial_error_bound_available=.true.;result%status=POOLED_REFERENCE_AVAILABLE
       return
@@ -97,7 +112,7 @@ contains
       do j=1,2
         knots(j)%x=reference_disc(real(j-1,real128))
         if(allocated(knots(j)%alias))deallocate(knots(j)%alias)
-        allocate(knots(j)%alias(context%groups,3));knots(j)%alias=.false.
+        allocate(knots(j)%alias(context%groups,4));knots(j)%alias=.false.
       enddo
       nknots=2
       do g=1,context%groups
@@ -107,6 +122,10 @@ contains
           call add_boundary(d,g,k,ok)
           if(.not.ok)return
         enddo
+        if(context%day0(g)<window_begin.and.window_begin<min(query_day,context%day1(g)))then
+          call add_boundary(d,g,4,ok)
+          if(.not.ok)return
+        endif
       enddo
       do j=2,nknots
         moving=knots(j);k=j-1
@@ -180,12 +199,16 @@ contains
       integer,intent(in)::domain
       range_upper=context%groups*context%smax*4*context%wall(domain)/context%diameter*context%height/ &
         context%matrix_volume*sqrt(max(0._real128,query_day-context%begin_day))*(1+4096*epsilon(1._real128))
+      if(window_begin>context%begin_day)range_upper= &
+        count(context%day0<query_day.and.context%day1>window_begin)*context%smax*4*context%wall(domain)/ &
+        context%diameter*context%height/context%matrix_volume*sqrt(query_day-window_begin)*(1+4096*epsilon(1._real128))
     end function
     real(real128) function tag_day(group,side)
       integer,intent(in)::group,side
       tag_day=query_day
       if(side==1)tag_day=context%day0(group)
       if(side==2)tag_day=context%day1(group)
+      if(side==4)tag_day=window_begin
     end function
     subroutine add_boundary(domain,group,side,available)
       integer,intent(in)::domain,group,side
@@ -245,7 +268,7 @@ contains
       endif
       nknots=nknots+1;knots(nknots)%x=front
       if(allocated(knots(nknots)%alias))deallocate(knots(nknots)%alias)
-      allocate(knots(nknots)%alias(context%groups,3));knots(nknots)%alias=.false.
+      allocate(knots(nknots)%alias(context%groups,4));knots(nknots)%alias=.false.
       knots(nknots)%alias(group,side)=.true.;available=.true.
     end subroutine
     function at_time(domain,group,kind,X,last) result(t)
@@ -253,7 +276,9 @@ contains
       type(reference_disc_t),intent(in)::X
       logical,intent(in)::last
       type(reference_disc_t)::t,u
-      if(kind==1)then
+      if(kind==3)then
+        t=reference_disc(window_begin)
+      else if(kind==1)then
         t=reference_disc(context%day0(group))
         if(last)t=reference_disc(min(query_day,context%day1(group)))
       else
@@ -266,8 +291,9 @@ contains
       logical,intent(in)::last
       type(reference_disc_t),intent(out)::N(2),Dn(2)
       real(real128)::span
-      if(kind==1)then
+      if(kind==1.or.kind==3)then
         N(1)=reference_disc(context%day0(group));if(last)N(1)=reference_disc(min(query_day,context%day1(group)))
+        if(kind==3)N(1)=reference_disc(window_begin)
         N(2)=reference_disc(0._real128);Dn(1)=reference_disc(1._real128);Dn(2)=reference_disc(0._real128)
       else
         span=context%day1(group)-context%day0(group)
@@ -284,12 +310,13 @@ contains
       logical,intent(out)::available
       integer::s
       available=.true.;time=context%day0(group)
-      if(kind==1)then
+      if(kind==1.or.kind==3)then
         if(last)time=min(query_day,context%day1(group))
+        if(kind==3)time=window_begin
         return
       endif
       available=.false.
-      do s=1,3
+      do s=1,4
         if(.not.boundary%alias(group,s))cycle
         if(available)then
           if(time/=tag_day(group,s))then
@@ -310,7 +337,7 @@ contains
       real(real128)::f,last_end,td,bd
       logical::ta,ba
       available=.false.;t%lo=lo;t%hi=hi
-      allocate(t%first(context%groups),t%last(context%groups),t%birth(context%groups),t%factor(2,context%groups))
+      allocate(t%first(context%groups),t%last(context%groups),t%birth(context%groups),t%factor(2,context%groups),t%production_first(context%groups))
       t%first=0;t%last=0;t%birth=0;t%factor=0;birth=0;last_end=-1;X=(lo%x+hi%x)/2._real128
       do g=1,context%groups
         if(context%day0(g)>=query_day)exit
@@ -335,14 +362,40 @@ contains
           result%status=POOLED_REFERENCE_PRECISION;return
         endif
       endif
-      t%uniform=all(t%first/=2).and.all(t%last/=2)
+      t%production_first=t%first
+      if(window_begin>context%begin_day)then
+        do g=1,context%groups
+          if(t%first(g)==0)cycle
+          if(.not.pay())return
+          if(context%day1(g)<=window_begin)then
+            t%production_first(g)=0;cycle
+          endif
+          s=at_time(domain,g,t%first(g),X,.false.);e=at_time(domain,g,t%last(g),X,.true.)
+          if(e%c+e%r<=window_begin)then
+            t%production_first(g)=0;cycle
+          endif
+          if(e%c-e%r<=window_begin)then
+            result%status=POOLED_REFERENCE_PRECISION;return
+          endif
+          if(s%c+s%r<window_begin)then
+            t%production_first(g)=3
+          else if(s%c-s%r<window_begin)then
+            result%status=POOLED_REFERENCE_PRECISION;return
+          endif
+        enddo
+      endif
+      t%uniform=.true.
       do g=1,context%groups
-        if(t%first(g)==0)cycle
+        if(t%production_first(g)==0)cycle
+        if(t%production_first(g)==2.or.t%last(g)==2.or.t%first(t%birth(g))==2)t%uniform=.false.
+      enddo
+      do g=1,context%groups
+        if(t%production_first(g)==0)cycle
         birth=t%birth(g)
         call time_coefficients(domain,birth,t%first(birth),.false.,Nb,Db)
         do a=1,2
-          if(a==1.and.birth==g)cycle
-          kind=t%first(g);if(a==2)kind=t%last(g)
+          if(a==1.and.birth==g.and.t%production_first(g)==t%first(g))cycle
+          kind=t%production_first(g);if(a==2)kind=t%last(g)
           call time_coefficients(domain,g,kind,a==2,N,Dn)
           do k=1,2
             if(.not.pay())return
@@ -399,16 +452,21 @@ contains
       endif
       M=(templates(tindex)%hi%x-templates(tindex)%lo%x)*Fd
     end function
+    logical function same_birth_start(tindex,g)
+      integer,intent(in)::tindex,g
+      same_birth_start=templates(tindex)%birth(g)==g.and. &
+        templates(tindex)%production_first(g)==templates(tindex)%first(g)
+    end function
     function root_age(domain,tindex,g,a,U,X) result(root)
       integer,intent(in)::domain,tindex,g,a
       type(reference_disc_t),intent(in)::U,X
       type(reference_disc_t)::root,N(2),Dn(2),Nb(2),Db(2),p1,p2,quotient(2),denominator(2,2),endpoint
       integer::bg,kind,side
       bg=templates(tindex)%birth(g)
-      if(a==1.and.bg==g)then
+      if(a==1.and.same_birth_start(tindex,g))then
         root=reference_disc(0._real128);return
       endif
-      kind=templates(tindex)%first(g);if(a==2)kind=templates(tindex)%last(g)
+      kind=templates(tindex)%production_first(g);if(a==2)kind=templates(tindex)%last(g)
       side=templates(tindex)%factor(a,g)
       if(side==0)then
         root=reference_disc_power(at_time(domain,g,kind,X,a==2)- &
@@ -434,7 +492,7 @@ contains
       integer::g,bg
       available=.false.;bound=0;X=mapped(tindex,U);sum_bound=reference_disc(0._real128)
       do g=1,context%groups
-        if(templates(tindex)%first(g)==0)cycle
+        if(templates(tindex)%production_first(g)==0)cycle
         if(.not.pay())return
         bg=templates(tindex)%birth(g)
         b=at_time(domain,bg,templates(tindex)%first(bg),X,.false.)
@@ -469,22 +527,23 @@ contains
       type(reference_disc_t)::b,s,e,theta,S0,age0,age1
       type(pooled_geometry_increment_t)::increment
       real(real128)::span,slope,V0,V1,pad0,pad1,root_error,base,duration,minvoid,volume_error,geometry_error
-      integer::g,bg
-      value=0;error=0;available=.false.
+      integer::g,bg,cached_birth
+      value=0;error=0;available=.false.;cached_birth=0
       do g=1,context%groups
-        if(templates(tindex)%first(g)==0)cycle
+        if(templates(tindex)%production_first(g)==0)cycle
         bg=templates(tindex)%birth(g)
-        if(bg==g)then
+        if(bg/=cached_birth)then
           if(.not.pay())return
+          cached_birth=bg
           b=at_time(domain,bg,templates(tindex)%first(bg),X,.false.)
           theta=context%theta0(bg)+(b-context%day0(bg))/(context%day1(bg)-context%day0(bg))* &
             (context%theta1(bg)-context%theta0(bg))
           S0=reference_disc_power((context%theta_s-theta)/(context%theta_s-context%theta_r),context%alpha)*context%smax
           if(.not.S0%valid)return
         endif
-        s=at_time(domain,g,templates(tindex)%first(g),X,.false.)
+        s=at_time(domain,g,templates(tindex)%production_first(g),X,.false.)
         e=at_time(domain,g,templates(tindex)%last(g),X,.true.)
-        age0=reference_disc(0._real128);if(bg/=g)age0=s-b
+        age0=reference_disc(0._real128);if(.not.same_birth_start(tindex,g))age0=s-b
         age1=e-b
         if(.not.age0%valid.or..not.age1%valid)return
         if(age0%c<0.or.age1%c<=age0%c)return
@@ -574,5 +633,5 @@ contains
       endif
       available=.true.
     end subroutine
-  end procedure
+  end subroutine
 end submodule
