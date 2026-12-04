@@ -2684,5 +2684,26 @@
     "complete_flux_quadrature_qualified": false,
     "whole_coupled_source_qualified": false,
     "original_periods_launched": 0
+  },
+  "science03_cached_profile": {
+    "archive": "SCIENCE03_CACHED_PROFILE_EVIDENCE.zip",
+    "sha256": "3ab8053287d1143aa7172ab7938f9ad70238efc46252163500a7d06efa9ec422",
+    "bytes": 6811310,
+    "logical_files": 1001,
+    "new_blobs": 39,
+    "external_files": 932,
+    "verification": "All actual new/external members read and SHA256-checked; all owner archives SHA256-checked.",
+    "full_macro_goal_achieved": false,
+    "qualification": "SCIENCE03_CACHED_PROFILE_QUALIFICATION.json",
+    "selected_cell_all_material_queries_available": true,
+    "selected_node": 1,
+    "selected_domains": 2,
+    "material_queries": 43,
+    "total_work": 16953,
+    "cap": 20000,
+    "cache_hits": 14,
+    "complete_flux_quadrature_qualified": false,
+    "whole_coupled_source_qualified": false,
+    "original_periods_launched": 0
   }
 }
