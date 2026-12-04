@@ -1,0 +1,193 @@
+{
+  "scope": "Public509401/v1 selector preservation and declared manufactured process/interface cases; strict sensitivity negative and declared grid failure preserved. Not a full release qualification.",
+  "archive": {
+    "path": "PRIORITY04_PUBLIC_REPRESENTATIVE_EVIDENCE.zip",
+    "bytes": 2460648,
+    "sha256": "17e9e02334148afc700936ebe37815d2544dcaaea092ee1cb5cb6479cf2960ed",
+    "files": 120,
+    "verified_all_bodies": true
+  },
+  "public_selector_actual_day65_own_native_exact": true,
+  "primary_process_routes": {
+    "O0": {
+      "profile-contract": {
+        "returncode": 0,
+        "seconds": 0.7896850001998246
+      },
+      "exchange": {
+        "returncode": 0,
+        "seconds": 0.03303020028397441
+      },
+      "rain": {
+        "returncode": 0,
+        "seconds": 0.030561800114810467
+      },
+      "reject-retry": {
+        "returncode": 0,
+        "seconds": 0.03042570035904646
+      },
+      "drainage": {
+        "returncode": 0,
+        "seconds": 0.03131619980558753
+      },
+      "cold-write": {
+        "returncode": 0,
+        "seconds": 0.04162100004032254
+      },
+      "cold-read": {
+        "returncode": 0,
+        "seconds": 0.03927929978817701
+      },
+      "cold-write-drainage": {
+        "returncode": 0,
+        "seconds": 0.03835759963840246
+      },
+      "cold-read-drainage": {
+        "returncode": 0,
+        "seconds": 0.03439059993252158
+      },
+      "wetdry-write": {
+        "returncode": 0,
+        "seconds": 1.6381239998154342
+      },
+      "wetdry-read": {
+        "returncode": 0,
+        "seconds": 1.6794557999819517
+      }
+    },
+    "O2": {
+      "profile-contract": {
+        "returncode": 0,
+        "seconds": 0.11357520008459687
+      },
+      "exchange": {
+        "returncode": 0,
+        "seconds": 0.027644699905067682
+      },
+      "rain": {
+        "returncode": 0,
+        "seconds": 0.028962799813598394
+      },
+      "reject-retry": {
+        "returncode": 0,
+        "seconds": 0.03327680006623268
+      },
+      "drainage": {
+        "returncode": 0,
+        "seconds": 0.030109800398349762
+      },
+      "cold-write": {
+        "returncode": 0,
+        "seconds": 0.03413320006802678
+      },
+      "cold-read": {
+        "returncode": 0,
+        "seconds": 0.037972900085151196
+      },
+      "cold-write-drainage": {
+        "returncode": 0,
+        "seconds": 0.03499080007895827
+      },
+      "cold-read-drainage": {
+        "returncode": 0,
+        "seconds": 0.03309610020369291
+      },
+      "wetdry-write": {
+        "returncode": 0,
+        "seconds": 0.7872270997613668
+      },
+      "wetdry-read": {
+        "returncode": 0,
+        "seconds": 0.7328428002074361
+      }
+    }
+  },
+  "cold_native_exact": [
+    {
+      "variant": "O0",
+      "case": "rain",
+      "sha256": "d8dab5e5e5ee5dc3bb44cdc4c9dcfcaefe656fcda0f72cfa7d736d704da2902d"
+    },
+    {
+      "variant": "O0",
+      "case": "drainage",
+      "sha256": "f32505b6792f2b16be6de3d67b64a46cd44e388eafc20bb97e2c39b2198272e8"
+    },
+    {
+      "variant": "O0",
+      "case": "wetdry",
+      "sha256": "79a1d5e788ddc3966962fb5f795f2e8ac2b3be84a47431f0d4329d80fcaef0dd"
+    },
+    {
+      "variant": "O2",
+      "case": "rain",
+      "sha256": "d8dab5e5e5ee5dc3bb44cdc4c9dcfcaefe656fcda0f72cfa7d736d704da2902d"
+    },
+    {
+      "variant": "O2",
+      "case": "drainage",
+      "sha256": "f32505b6792f2b16be6de3d67b64a46cd44e388eafc20bb97e2c39b2198272e8"
+    },
+    {
+      "variant": "O2",
+      "case": "wetdry",
+      "sha256": "79a1d5e788ddc3966962fb5f795f2e8ac2b3be84a47431f0d4329d80fcaef0dd"
+    }
+  ],
+  "O0_O2_primary_native_exact": true,
+  "time_sensitivity": "Fixed2cell step1/2/4 stocks differ<=3.754514823484101e-7cm under unchanged backend depth-roundoff contract. Original strict rate1e-12 failure retained as NEGATIVE, not reclassified.",
+  "grid_sensitivity": {
+    "O0": {
+      "stocks_cm": {
+        "2": [
+          2.2732570803374137,
+          0.20491562752604334
+        ],
+        "4": [
+          2.285684545947579,
+          0.19247648217994986
+        ],
+        "8": [
+          2.291770381245498,
+          0.18639047683075505
+        ]
+      },
+      "max_stock_difference_cm": 0.01852515069528829,
+      "criterion_cm": 0.001,
+      "pass_": false
+    },
+    "O2": {
+      "stocks_cm": {
+        "2": [
+          2.2732570803374137,
+          0.20491562752604334
+        ],
+        "4": [
+          2.285684545947579,
+          0.19247648217994986
+        ],
+        "8": [
+          2.291770381245498,
+          0.18639047683075505
+        ]
+      },
+      "max_stock_difference_cm": 0.01852515069528829,
+      "criterion_cm": 0.001,
+      "pass_": false
+    }
+  },
+  "frozen_contact": "O0/O2 exact frozen operator: Darcy0/11.943975766069594/17.806985768027115cm/day versus independent wet-wall18.970869537932437 for2/4/8cells; original top-cell omission with unreachable wet-wall multiplier.",
+  "source_contract": "integration/macro-core-priority04/WET_WALL_DARCY_CONTRACT.md",
+  "negative_roles": {
+    "160": "legacy2cm binding refuses10cm before solve",
+    "161": "same binding refusal despite prepared constitutive owner",
+    "162": "stage-enabled confirms no inner solve",
+    "163": "all primary process/cold pass; sensitivity strict rate guard fails",
+    "164": "reported1.0089706847793423e-12 within unchanged backend1.12e-12roundoff floor",
+    "166": "physical grid criterion FAILS; no readiness claim"
+  },
+  "MACRO_CORE_READY": false,
+  "canonical_admitted": false,
+  "full_macro_goal_achieved": false,
+  "next_batch": "Implement explicit optional wet-wall contact quadrature and same local tangent, then qualify same fixed cases without changing coefficients/budgets."
+}
