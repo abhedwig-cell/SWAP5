@@ -1,0 +1,51 @@
+{
+  "outcome": "SEPARATE_MANUAL_DARCY_VARIANT_COMPONENT_ACTUAL_CONTEXT_ROLLBACK_OWN_NATIVE_PASS_O0_O2",
+  "scope": "Separately declared509301water model at actual current509201own refusal origin. Explicit model transition, not original-source/GEM equivalence or a509301prefix from time0.",
+  "statistics": [
+    {
+      "optimization": "O0",
+      "point_local_FD_maximum_error": 4.812539255993897e-12,
+      "actual_step_inventory_residual_cm": 4.9668168883298947e-14,
+      "own_two_step_inventory_residual_cm": 1.029779560235422e-13,
+      "actual_step_native_sha256": "4e8008fc6115e45c847c4387bfc0bc29239846ca4bf01ac06ed488b9661c791d",
+      "own_hot_cold_native_sha256": "be2383c0887afc68343bdc64ff31952c55f25e4d274c3f55f437c3e91df47e76",
+      "native_seconds": {
+        "context": 1.1567691001109779,
+        "forcing-window-day-cold-next2": 1.1012079999782145,
+        "hot": 1.4554651002399623,
+        "cold": 0.7706573000177741
+      }
+    },
+    {
+      "optimization": "O2",
+      "point_local_FD_maximum_error": 4.812539255993897e-12,
+      "actual_step_inventory_residual_cm": 4.9668168883298947e-14,
+      "own_two_step_inventory_residual_cm": 1.029779560235422e-13,
+      "actual_step_native_sha256": "4e8008fc6115e45c847c4387bfc0bc29239846ca4bf01ac06ed488b9661c791d",
+      "own_hot_cold_native_sha256": "be2383c0887afc68343bdc64ff31952c55f25e4d274c3f55f437c3e91df47e76",
+      "native_seconds": {
+        "context": 0.7523495997302234,
+        "forcing-window-day-cold-next2": 0.80309549998492,
+        "hot": 0.7784841996617615,
+        "cold": 0.4834547000937164
+      }
+    }
+  ],
+  "physics": "Original source entry gate retained by default. Explicit entry_head_gatefalse uses existing Darcy positive gradient without arbitrary smoothing; max sorption/Darcy, empirical mobility, geometry/contact mask, common stock limiter and water ledgers retained.",
+  "derivative": "Local manual Darcy tangent includes SorpFac(theta) derivative under held originKand fixed projector; two-epsilonFDpasses at7manufactured fixed-contact states. No global complete-stock-projector Jacobian claim.",
+  "controls": "O0/O2each19existing standard/nonmacro routes and all previous native bytes unchanged. Same actual field step converges; fullnative model transition differs only parameterword3andCRC. Genuine1iterationnegative-control refusal restores exact owner; ordinary smaller used-backend retry equals fresh direct. Two hotsteps and own current509301cold secondstep exact.",
+  "archive": {
+    "path": "PRIORITY04_MANUAL_DARCY_EVIDENCE.zip",
+    "bytes": 1426260,
+    "sha256": "7d661fa6dd5891308c92d1735f9fa60d2724ce805e3f34bb98524606daed79dd",
+    "identities": 1289,
+    "unique_bodies": 322,
+    "all_members_fully_read_and_verified": true
+  },
+  "next_batch": "One509301prefix from actual original initial state, original forcing/budgets and own daily native, O0/O2eachroute20s. Retain the first actual refusal/censor; no reuse of prior509201prefix as this physical model.",
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}
