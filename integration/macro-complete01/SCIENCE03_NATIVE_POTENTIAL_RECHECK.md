@@ -1,0 +1,15 @@
+# Actual fresh-source budget and host boundary
+
+The selected complete native node1potential/current-clock packet remains qualified. A new actual same-owner test then requests a genuinely fresh evaluation on the identical typed candidate/config/physical views, retaining the same20000counter. The first call completes at19988; the next17visit owner guard cannot fit the remaining12and refuses at the20001sentinel. Its reported additional work13is the sentinel difference, not13completed nonlinear source operations. No fresh potential/clock packet is exposed and all original native words remain unchanged. O0/O2output is exact; every selected executable route is below20seconds. This is a source-gate control, not a physical coupled step rollback/restart.
+
+Actual owning source inspection confirms the next integration boundary. `execute_one_material_step` in the existing pooled material provider performs a fresh final same-state rate call before paired matrix/macro/compartment/inventory guards and candidate publication. The single-column owned-material runtime currently admits one domain. Its existing affine-height growing source and FMR configuration explicitly refuse schema3. Direct substitution of the new component packet would bypass an existing scientific admission boundary and would not solve the observed fresh-source budget failure.
+
+The original prescribed component builds reversed/growing frames and calibrated theta endpoints explicitly. It supplies no independent accepted field-step forcing/balance certificate. An arbitrary fitting dt/inflow must not be used to manufacture a physical source-amount qualification. All-node physical sources, actual amount provenance, paired water rows/inventory and the original coupled/native/application gates remain mandatory.
+
+The next numerical action is a source-derived reduction of actual max/reference work. For a fixed physical candidate write z=F(t), t=q-R², g=theta_deficit+T(q)-T(t), Phi=w*Smax*(g/range)^alpha and D=2*R*bulk*(head-F(t)). Then
+
+`(D-Phi)' = 2*bulk*(head-F) + 4*R²*bulk*F_t - 2*R*alpha*Phi*T'(t)/g`.
+
+All terms have source/geometry interval bounds; g is strictly positive in this family. A covering proof of strictly positive derivative, with opposite endpoint signs, would prove one physical max crossing. Validated scalar interval contraction can then replace the150region-attempt scan. If uniqueness cannot be proved, retain the present conservative split method with all attempted work charged. A sampled slope, guessed root, fresh cap or weakened final gate is insufficient. Real derivative bounds can reuse the already prepared global positive-production bound; native real reference observations remain exact-key, same-source scratch. This changes numerical work only, not the physical law. Implementation and qualification of that reduction remain open.
+
+SCIENCE03_NATIVE_POTENTIAL_RECHECK_QUALIFICATION.json preserves actual source/input/compiler/object/link identities, the O0/O2test and exact owning host/source boundary files. The full scientific objective remains active: Route C / NOT_QUALIFIED; day66 UNKNOWN; no physical step or original model period committed.
