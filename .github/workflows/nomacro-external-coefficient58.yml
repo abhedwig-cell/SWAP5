@@ -1,4 +1,4 @@
-name: Original nonmacro external-table AGE and groundwater CDE57 qualification
+name: Original nonmacro external-table calendar58 qualification
 on:
   push:
     branches: [codex/nomacro-calendar58-portable]
@@ -25,7 +25,7 @@ jobs:
             /*
             !/integration/**/*.zip
             !/integration/**/*.zip.part*
-      - name: Fresh original provider and seven affected process compositions
+      - name: Fresh original provider and six bounded calendar compositions
         run: python -B tests/nomacro_drainage/coefficient58_portable.py --optimization ${{ matrix.optimization }} --output "$RUNNER_TEMP/coefficient58"
       - uses: actions/upload-artifact@v4
         if: always()
