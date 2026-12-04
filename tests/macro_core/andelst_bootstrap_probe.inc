@@ -5,6 +5,7 @@
     type(kernel_committed_state_t)::accepted
     character(32)::native_control
     integer::j,st
+    real(real64)::inventory_origin,inventory_previous,inventory_current,total_input,total_output,period_residual
     call get_command_argument(20,native_control)
     input%standard_macropore=.true.;input%allocate_macro_interval_mass=.true.
     input%macropore_policy=policy;input%numerical=config
@@ -57,14 +58,32 @@
       call require(accepted%current_revision()==owner%current_revision(),'native accepted revision preserved')
       call write_native(trim(output)//'-restored-initial.bin',accepted,st);call require(st==0,'whole production native import exact before continuation')
     endif
+    total_input=0d0;total_output=0d0
+    call app%copy_committed_for_crop(1,accepted,st);call require(st==0,'initial production inventory owner')
+    inventory_origin=bootstrap_inventory(accepted);inventory_previous=inventory_origin
     do j=1,stage_count
       call app%run_standalone_with_forcing(tstart,tstart+dt,[f],outputs,st)
-      if(st/=FMR_APP_BOOT_OK)write(*,*)'ANDELST_BOOTSTRAP_FAILURE ',j,tstart,dt,st
+      if(st/=FMR_APP_BOOT_OK)then
+        write(*,*)'ANDELST_BOOTSTRAP_FAILURE ',j,tstart,dt,st
+        call app%copy_committed_for_crop(1,accepted,st);call require(st==0,'actual refusal origin retained')
+        call write_native(trim(output)//'-refusal-origin.bin',accepted,st);call require(st==0,'preserve actual accepted refusal origin')
+        error stop 'original production macro interval refused'
+      endif
       call require(st==FMR_APP_BOOT_OK.and.size(outputs)==1,'original production macro interval completes')
       call require(outputs(1)%completed.and.outputs(1)%committed.and.outputs(1)%mass%complete,'complete accepted bootstrap water receipt')
       call require(abs(outputs(1)%mass%residual)<=1d-9,'unchanged outer interval budget in production bootstrap')
       write(*,*)'ANDELST_BOOTSTRAP_MASS ',j,tstart,dt,outputs(1)%mass%residual,outputs(1)%solver_headcalc_calls
       call app%copy_committed_for_crop(1,accepted,st);call require(st==0,'accepted production owner is externally immutable copy')
+      inventory_current=bootstrap_inventory(accepted)
+      call require(abs(inventory_current-inventory_previous-outputs(1)%mass%storage_change)<=1d-10,'independent owned storage increment')
+      total_input=total_input+outputs(1)%mass%total_in;total_output=total_output+outputs(1)%mass%total_out
+      period_residual=inventory_current-inventory_origin-total_input+total_output
+      write(*,*)'ANDELST_BOOTSTRAP_PERIOD ',tstart+dt,inventory_origin,inventory_current,total_input,total_output,period_residual
+      if(next_original_day.and.abs(period_residual)>1d-9)then
+        call write_native(trim(output)//'-period-budget-refusal.bin',accepted,st)
+        error stop 'independent selected period budget exceeded'
+      endif
+      inventory_previous=inventory_current
       call accepted%snapshot(snapshot,available);call require(available,'accepted production physical snapshot')
       select type(q=>snapshot)
       class is(fmr_b110_physical_state_t)
@@ -74,17 +93,35 @@
       end select
       deallocate(snapshot)
       tstart=tstart+dt
+      if(next_original_day.and.tstart==1.002d0)then
+        call write_native(trim(output)//'-source-identity-control.bin',accepted,st);call require(st==0,'first next-day step identity control')
+      endif
       if(tstart==window_end)then
-        if(tstart>=1.002d0)exit
-        if(tstart==1d0)then
+        if(tstart>=selected_end)exit
+        if(next_original_day.and.tstart==2d0)then
+          call write_native(trim(next_checkpoint),accepted,st);call require(st==0,'own next original daily native checkpoint')
+        else if(.not.next_original_day.and.tstart==1d0)then
           call write_native(trim(capsule),accepted,st);call require(st==0,'production bootstrap exact daily native boundary')
         endif
         transition_started=.true.;call prepare_daily_window(tstart)
       endif
       dt=min(maximum_outer_step,window_end-tstart)
     enddo
-    call require(tstart==1.002d0,'production bootstrap completes selected original first day and daily event')
+    call require(tstart==selected_end,'production bootstrap completes selected original day and daily event')
     call write_native(trim(output),accepted,st);call require(st==0,'production bootstrap final native water state')
     call app%close(st);call require(st==0,'production bootstrap releases owned runtime objects')
     write(*,*)'ANDELST_BOOTSTRAP_FIRST_DAY_PASS ',tstart
   end subroutine
+  real(real64) function bootstrap_inventory(owner)result(volume)
+    type(kernel_committed_state_t),intent(in)::owner
+    class(transaction_state_t),allocatable::v
+    logical::found
+    call owner%snapshot(v,found);call require(found,'independent owned inventory snapshot')
+    select type(q=>v)
+    class is(fmr_b110_physical_state_t)
+      volume=sum(p%dz*p%macropore%matrix_area_fraction*q%water_content)+sum(q%macropore%water_domain_cp)+q%ponding_depth
+      if(allocated(q%rutter))volume=volume+q%rutter%canopy_storage()
+    class default
+      error stop 'unexpected independent inventory owner'
+    end select
+  end function

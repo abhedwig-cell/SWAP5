@@ -73,6 +73,13 @@ def main():
         d['production_bootstrap_native']=dict(receipt='integration/macro-complete01/'+native.name,archive_sha256=own['archive']['sha256'],
           origin=own['origin'],end=own['end'],statistics=own['statistics'],limitations=own['limitations'])
         if 'production_bootstrap' in d:d['production_bootstrap']['remaining']=own['limitations']
+    following=LEGACY/'PRIORITY04_NEXT_DAY_RECEIPT.json'
+    if following.exists():
+        wet=read(following);d['status']='NEXT_ORIGINAL_WATER_DAY_NATIVE_AND_ACTIVE_ORDINARY_DRAINAGE_QUALIFIED_FULL_APPLICATION_OPEN'
+        d['scope']=wet['scope'];d['next_action']=wet['next_batch']
+        d['next_original_water_day']=dict(receipt='integration/macro-complete01/'+following.name,archive_sha256=wet['archive']['sha256'],
+          statistics=wet['statistics'],native_inventories=wet['native_inventories'])
+        d['qualification']['scope']='Original two-cell standard-core verification; original-input application criteria are separately recorded in named receipts, not a1e-12application claim.'
     write(p,d)
     p=integration/'CANONICAL_INPUT_SOURCE_RECONCILIATION.json';d=read(p)
     d['feature_source_delta']={x:hashlib.sha256((ROOT/x).read_bytes()).hexdigest() for x in paths};write(p,d)
@@ -93,5 +100,7 @@ def main():
       outcome=app['outcome'],next_batch=app['next_batch'])
     if native.exists():d['PRIORITY04_PRODUCTION_BOOTSTRAP_NATIVE']=dict(receipt=native.name,archive=own['archive']['path'],
       outcome=own['outcome'],origin=own['origin'],end=own['end'],next_batch=own['next_batch'])
+    if following.exists():d['PRIORITY04_NEXT_ORIGINAL_WATER_DAY']=dict(receipt=following.name,archive=wet['archive']['path'],
+      outcome=wet['outcome'],next_batch=wet['next_batch'])
     write(p,d)
 if __name__=='__main__':main()

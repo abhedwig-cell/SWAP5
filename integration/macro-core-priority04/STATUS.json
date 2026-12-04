@@ -2,8 +2,8 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "STANDARD_MACRO_PRODUCTION_BOOTSTRAP_AND_OWN_DAILY_NATIVE_CONTINUATION_QUALIFIED_FULL_APPLICATION_OPEN",
-  "scope": "Original112cells5domains, actual daily weather/reference ET, detailed rainfall clipped at day1, fixed crop, Rutter/Boesten, root uptake, ordinary drainage and full implicit Cauchy table. Original first day plus0.002day; not full original thermal/application/period equivalence.",
+  "status": "NEXT_ORIGINAL_WATER_DAY_NATIVE_AND_ACTIVE_ORDINARY_DRAINAGE_QUALIFIED_FULL_APPLICATION_OPEN",
+  "scope": "Actual original water inputs from owned day1to2plusoneDTMAX. Same production bootstrap/kernel, no new production physics or numerical policy. Original SWHEA1 heat/full period/crop rotation remain outside scope.",
   "invariants_affected": [
     1,
     2,
@@ -72,7 +72,8 @@
     "coherent_closure_sources": 181,
     "portable_feature_gate_count": 19,
     "selected_time_grid_refinement_decreases": true,
-    "grid_binding_guard_preserved": true
+    "grid_binding_guard_preserved": true,
+    "scope": "Original two-cell standard-core verification; original-input application criteria are separately recorded in named receipts, not a1e-12application claim."
   },
   "test_selection": {
     "reason": "Changed macro acceptance/result/native IO; selected real physical process/interface/cold/off routes. Original coherent canonical shared-type build supplies off control. No broad campaign selected.",
@@ -91,7 +92,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Qualify the next authentic original water-only day from the accepted own boundary. Generalize only immutable fixed-crop/day/rain source intersections, including unique window identity, preserve production native and all budgets,20sperroute. No broad solver campaign.",
+  "next_action": "Replace the selected first-two-day fixture boundary with one source-backed prescribed crop/calendar application adapter; assess original thermal feedback and conservative canopy capacity decreases before full historical period/day65/66and independent application. No per-day solver repairs or unrelated campaign.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -400,6 +401,136 @@
       "Boesten-only typed import branch has no dedicated new file/profile qualification.",
       "External immutable input-manifest binding, crop rotation/capacity loss, original heat and full period are not qualified here.",
       "Current18route native checks do not establish original day65/66, independent application, cumulative output history or canonical admission."
+    ]
+  },
+  "next_original_water_day": {
+    "receipt": "integration/macro-complete01/PRIORITY04_NEXT_DAY_RECEIPT.json",
+    "archive_sha256": "c518232a12866c993640bb6df91dbb6fe74178faf643f1ae1422d00ca665d47f",
+    "statistics": [
+      {
+        "optimization": "O0",
+        "outer_intervals": 513,
+        "start_days": 1,
+        "end_days": 2.002,
+        "maximum_prefix_residual_cm": 1.1568117297411362e-10,
+        "independent_native_period_residual_cm": 1.130831539519761e-10,
+        "signed_sum_interval_residual_cm": 1.1311270217836775e-10,
+        "maximum_interval_residual_cm": 7.30581090416238e-12,
+        "actual_ordinary_drainage": {
+          "accepted_substeps": 14,
+          "amount_cm": 2.7576361425658063e-06,
+          "ledger_cm": 2.7576361425658063e-06,
+          "equation_residual_cm_day": 1.0206452349947881e-10,
+          "local_criterion_cm_day": 2.790178571428879e-10,
+          "native_endpoint_unchanged": true
+        },
+        "source_identity_control": {
+          "only_word_index": 3179,
+          "old_id": 509013,
+          "new_id": 512001,
+          "all_physical_and_other_memory_words_exact": true
+        },
+        "native_seconds": {
+          "forcing-window-day-cold-next": 8.70680519985035,
+          "forcing-window-day-cold-next2": 2.3965202001854777
+        }
+      },
+      {
+        "optimization": "O2",
+        "outer_intervals": 513,
+        "start_days": 1,
+        "end_days": 2.002,
+        "maximum_prefix_residual_cm": 1.1568117297411362e-10,
+        "independent_native_period_residual_cm": 1.130831539519761e-10,
+        "signed_sum_interval_residual_cm": 1.1311270217836775e-10,
+        "maximum_interval_residual_cm": 7.30581090416238e-12,
+        "actual_ordinary_drainage": {
+          "accepted_substeps": 14,
+          "amount_cm": 2.7576361425658063e-06,
+          "ledger_cm": 2.7576361425658063e-06,
+          "equation_residual_cm_day": 1.0206452349947881e-10,
+          "local_criterion_cm_day": 2.790178571428879e-10,
+          "native_endpoint_unchanged": true
+        },
+        "source_identity_control": {
+          "only_word_index": 3179,
+          "old_id": 509013,
+          "new_id": 512001,
+          "all_physical_and_other_memory_words_exact": true
+        },
+        "native_seconds": {
+          "forcing-window-day-cold-next": 3.841596500016749,
+          "forcing-window-day-cold-next2": 1.2403199998661876
+        }
+      }
+    ],
+    "native_inventories": [
+      {
+        "optimization": "O0",
+        "begin": {
+          "clock": 1.0,
+          "revision": 502,
+          "matrix_cm": 153.0545124563071,
+          "macro_cm": 1.6075706425893816,
+          "pond_cm": 0.0,
+          "canopy_cm": 0.0011742245156082303,
+          "total_cm": 154.6632573234121,
+          "sha256": "131c7838024c249d1937dc17ed0a1734f905f0e6df0c8c38df633d93c07c49a3"
+        },
+        "day2": {
+          "clock": 2.0,
+          "revision": 1014,
+          "matrix_cm": 153.88478368736648,
+          "macro_cm": 1.7715592713867159,
+          "pond_cm": 0.24879098680135348,
+          "canopy_cm": 0.0025926018136131464,
+          "total_cm": 155.90772654736816,
+          "sha256": "a6c2420ef51b672efd6f8e7c3c88de1204f99aaa8eeee9da1a2f3a50ad3e7cea"
+        },
+        "end": {
+          "clock": 2.002,
+          "revision": 1015,
+          "matrix_cm": 153.88595091704804,
+          "macro_cm": 1.7732311559557832,
+          "pond_cm": 0.2459444085857642,
+          "canopy_cm": 0.0025923046120624425,
+          "total_cm": 155.90771878620163,
+          "sha256": "06b3d8c54e9bc5376d83fc2e8e4dc1c797084e98353bae4a6f0874c5727d889b"
+        }
+      },
+      {
+        "optimization": "O2",
+        "begin": {
+          "clock": 1.0,
+          "revision": 502,
+          "matrix_cm": 153.0545124563071,
+          "macro_cm": 1.6075706425893816,
+          "pond_cm": 0.0,
+          "canopy_cm": 0.0011742245156082303,
+          "total_cm": 154.6632573234121,
+          "sha256": "131c7838024c249d1937dc17ed0a1734f905f0e6df0c8c38df633d93c07c49a3"
+        },
+        "day2": {
+          "clock": 2.0,
+          "revision": 1014,
+          "matrix_cm": 153.88478368736648,
+          "macro_cm": 1.7715592713867159,
+          "pond_cm": 0.24879098680135348,
+          "canopy_cm": 0.0025926018136131464,
+          "total_cm": 155.90772654736816,
+          "sha256": "a6c2420ef51b672efd6f8e7c3c88de1204f99aaa8eeee9da1a2f3a50ad3e7cea"
+        },
+        "end": {
+          "clock": 2.002,
+          "revision": 1015,
+          "matrix_cm": 153.88595091704804,
+          "macro_cm": 1.7732311559557832,
+          "pond_cm": 0.2459444085857642,
+          "canopy_cm": 0.0025923046120624425,
+          "total_cm": 155.90771878620163,
+          "sha256": "06b3d8c54e9bc5376d83fc2e8e4dc1c797084e98353bae4a6f0874c5727d889b"
+        }
+      }
     ]
   }
 }

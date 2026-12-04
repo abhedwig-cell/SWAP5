@@ -23,6 +23,9 @@ def main():
     p.add_argument('--qualify-day-boundary',action='store_true',help='First original daily fixed-crop/weather boundary, full aquifer table, own cold continuation')
     p.add_argument('--bootstrap-reference',type=Path,help='Qualify existing production bootstrap against the already accepted first-day kernel/native result directory')
     p.add_argument('--bootstrap-cold-only',action='store_true',help='Import the accepted production day boundary; one continuation and typed-owner publication refusals')
+    p.add_argument('--qualify-next-day',action='store_true',help='Next authentic original water-only day from own day1boundary, deterministic rain IDs, own day2cold continuation')
+    p.add_argument('--next-day-cold-reference',type=Path,help='Only one actual continuation from the accepted own day2checkpoint; no primary day replay')
+    p.add_argument('--diagnose-drainage',action='store_true',help='IO-only observation of actual accepted drainage trace and the existing signed exchange ledger')
     p.add_argument('--original-drainage',action='store_true',help='Map actual DRAMET3/SWDIVD1 source input to existing response and trial-local partition owners')
     p.add_argument('--require-groundwater-consistency',action='store_true',help='Independent stored-water-table versus accepted head-profile invariant')
     p.add_argument('--rain-retry-control',choices=['small','reject'],help='One actual rain onset: direct half-DTMAX or deliberate post-solve mass refusal then same smaller retry')
@@ -84,6 +87,13 @@ def main():
             assert sha(a.bootstrap_reference/name)==ref['files'][name]['sha256']
         result['bootstrap_reference']=dict(path=str(a.bootstrap_reference),receipt_sha256=sha(a.bootstrap_reference/'result.json'),files={name:sha(a.bootstrap_reference/name) for name in ('day-boundary-checkpoint.bin','forcing-window-day-final.bin')})
     if a.bootstrap_cold_only:assert a.bootstrap_reference
+    if a.qualify_next_day:assert a.bootstrap_reference and not a.bootstrap_cold_only
+    if a.next_day_cold_reference:
+        assert a.qualify_next_day
+        next_ref=json.loads((a.next_day_cold_reference/'result.json').read_text());assert next_ref['complete'] and next_ref['optimization']==a.opt
+        assert sha(a.next_day_cold_reference/'next-day-checkpoint.bin')==next_ref['files']['next-day-checkpoint.bin']['sha256']
+        result['next_day_cold_reference']=dict(path=str(a.next_day_cold_reference),receipt_sha256=sha(a.next_day_cold_reference/'result.json'))
+    if a.diagnose_drainage:assert a.next_day_cold_reference
     def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     changed=set()
     rows=list(prior['objects'])
@@ -103,6 +113,32 @@ def main():
         label=old['source'].replace('tests/macro_complete01/','tests/macro_core/')
         if label.endswith('priority04_core_case.f90'):label='tests/macro_core/andelst_initial_case.f90'
         source=ROOT/label;body=source.read_text()
+        if a.diagnose_drainage and label=='src/runtime/mod_fmr_serialized_multiswap_runtime.f90':
+            marker='      observation = backend%observation()';assert body.count(marker)==1
+            body=body.replace(marker,marker+'''
+      block
+        integer::dr_i
+        real(real64)::dr_sum,dr_amount,dr_h,dr_partition
+        dr_sum=0d0
+        write(*,*)'ANDELST_DRAINAGE_OBSERVER ',observation%drainage_response_active, &
+          observation%drainage_response_mass_accounted_in_trial,observation%accepted_water_flux_trace_available, &
+          observation%drainage_response_window_exchange_available,observation%drainage_response_evaluations
+        if(observation%accepted_water_flux_trace_available)then
+          do dr_i=1,size(observation%accepted_water_flux_substeps)
+            associate(a=>observation%accepted_water_flux_substeps(dr_i))
+              dr_h=a%t1-a%t0;dr_amount=dr_h*sum(a%drainage_sink)
+              dr_sum=dr_sum+dr_amount
+              dr_partition=sum(a%drainage_sink_by_level)-sum(a%drainage_sink)
+              write(*,*)'ANDELST_ACTIVE_DRAIN_TRACE ',a%t0,a%t1,sum(a%drainage_sink),dr_amount,dr_partition
+            end associate
+          enddo
+        endif
+        write(*,*)'ANDELST_DRAIN_LEDGER ',dr_sum,observation%drainage_response_window_signed_exchange_native, &
+          observation%solver_equation_residual_available,observation%solver_equation_residual,parameters%compartment_balance_tolerance
+      end block
+''',1)
+            source=build/Path(label).name;source.write_text(body)
+            result['drainage_diagnostic_instrumentation']='IO-only accepted observation; public module bytes must remain exact; native endpoint must match uninstrumented accepted own continuation.'
         if a.bootstrap_reference and label==probe:
             for marker in ('OPTIONAL_BOOTSTRAP_IMPORTS','OPTIONAL_BOOTSTRAP_CALL','OPTIONAL_BOOTSTRAP_PROBE'):assert body.count(marker)==1
             body=body.replace('  ! OPTIONAL_BOOTSTRAP_IMPORTS','  use mod_fmr_production_application_bootstrap\n  use mod_fmr_serialized_multiswap_runtime,only:fmr_serialized_column_result_t')
@@ -160,6 +196,7 @@ def main():
                 before=next((x/(name+'.mod') for x in includes if (x/(name+'.mod')).exists()),None);after=build/(name+'.mod')
                 row['modules'][name]=dict(before=sha(before) if before else None,after=sha(after),exact=before is not None and sha(before)==sha(after))
                 if before is None or sha(before)!=sha(after):changed.add(name)
+                if a.diagnose_drainage and label=='src/runtime/mod_fmr_serialized_multiswap_runtime.f90':assert before is not None and sha(before)==sha(after)
         else:result['objects'].append(dict(old,recompiled=False))
     exe=build/'andelst.exe';rsp=build/'link.rsp'
     rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in [*flags,*[x['object'] for x in result['objects']],'-o',exe]))
@@ -183,6 +220,13 @@ def main():
             modes=('forcing-window-day-cold',)
             result['scope']='Own accepted native day-boundary import into existing production bootstrap, preserved revision/process memory and one actual next-day DTMAX; typed-owner mismatches refuse before application publication'
             (out/'day-boundary-checkpoint.bin').write_bytes((a.bootstrap_reference/'day-boundary-checkpoint.bin').read_bytes())
+        if a.qualify_next_day:
+            modes=('forcing-window-day-cold-next','forcing-window-day-cold-next2')
+            result['scope']='Next original water-only day1to2plusoneDTMAX, actual multiple rain windows and day2fixed crop/ET; own native day2continuation; independent owned canopy/pond/matrix/macro period inventory'
+            (out/'day-boundary-checkpoint.bin').write_bytes((a.bootstrap_reference/'day-boundary-checkpoint.bin').read_bytes())
+            if a.next_day_cold_reference:
+                modes=('forcing-window-day-cold-next2',)
+                (out/'next-day-checkpoint.bin').write_bytes((a.next_day_cold_reference/'next-day-checkpoint.bin').read_bytes())
     if a.root_context:
         assert sha(a.root_context)==request['root_context']['sha256']
         result['root_context_sha256']=sha(a.root_context)
@@ -196,6 +240,7 @@ def main():
         if a.qualify_first_window:capsule=out/'initial-native.bin'
         if a.qualify_rain_transition:capsule=out/'dry-window-checkpoint.bin'
         if a.qualify_day_boundary:capsule=out/'day-boundary-checkpoint.bin'
+        if a.qualify_next_day and mode.endswith('next2'):capsule=out/'next-day-checkpoint.bin'
         extra=[a.root_context] if a.root_context else []
         if a.surface_context:extra+=[a.surface_context,a.original_case/'andelst_rain.998',a.original_case/'andelst_rain.999']
         if a.verify_surface_runtime:extra+=[a.verify_surface_runtime]
@@ -211,6 +256,7 @@ def main():
             if a.rain_retry_control:extra+=[a.rain_retry_control]
             if a.qualify_day_boundary:extra+=['',out/'crop-context.bin',a.original_case/'andelst_meteo',out/'cauchy-context.bin']
             if a.bootstrap_reference:extra+=['bootstrap']
+            if a.qualify_next_day:extra+=['','next-day',out/'next-day-checkpoint.bin']
             result['original_maximum_outer_step_days']=maximum
         try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),capsule,*extra],out,20)
         except subprocess.TimeoutExpired as e:
@@ -221,7 +267,27 @@ def main():
         direct='forcing-window-transition' if a.qualify_rain_transition else 'forcing-window'
         if a.qualify_day_boundary:direct='forcing-window-day'
         if a.bootstrap_reference:
-            if a.bootstrap_cold_only:
+            if a.qualify_next_day:
+                if a.next_day_cold_reference:
+                    assert (out/'forcing-window-day-cold-next2-final.bin').read_bytes()==(a.next_day_cold_reference/'forcing-window-day-cold-next-final.bin').read_bytes()
+                else:assert (out/'forcing-window-day-cold-next-final.bin').read_bytes()==(out/'forcing-window-day-cold-next2-final.bin').read_bytes()
+                assert (out/'next-day-checkpoint.bin').read_bytes()==(out/'forcing-window-day-cold-next2-final.bin-restored-initial.bin').read_bytes()
+                if not a.next_day_cold_reference:
+                    control=Path(str(out/'forcing-window-day-cold-next-final.bin')+'-source-identity-control.bin').read_bytes()
+                    baseline=(a.bootstrap_reference/'forcing-window-day-final.bin').read_bytes()
+                    assert len(control)==len(baseline)
+                    count=(len(control)-4)//8;left=struct.unpack('<'+str(count)+'q',control[:-4]);right=struct.unpack('<'+str(count)+'q',baseline[:-4])
+                    difference=[i for i,(l,r) in enumerate(zip(left,right)) if l!=r]
+                    assert difference==[count-18+5],difference
+                    result['source_window_identity_control']=dict(only_word_index=difference[0],old_id=right[difference[0]],new_id=left[difference[0]],all_physical_and_other_memory_words_exact=True)
+                if a.diagnose_drainage:
+                    stdout=result['runs']['forcing-window-day-cold-next2']['stdout']
+                    lines=[l.split() for l in stdout.splitlines()]
+                    status=next(l for l in lines if l and l[0]=='ANDELST_DRAINAGE_OBSERVER');assert status[1:5]==['T']*4 and int(status[5])>0
+                    parts=[l for l in lines if l and l[0]=='ANDELST_ACTIVE_DRAIN_TRACE'];assert parts and all(float(l[4])>0 and abs(float(l[5]))<=1e-14 for l in parts)
+                    ledger=next(l for l in lines if l and l[0]=='ANDELST_DRAIN_LEDGER');assert abs(float(ledger[1])-float(ledger[2]))<=1e-14 and ledger[3]=='T' and float(ledger[4])<=float(ledger[5])
+                    result['active_ordinary_drainage']=dict(accepted_substeps=len(parts),amount_cm=float(ledger[1]),ledger_cm=float(ledger[2]),equation_residual_cm_day=float(ledger[4]),local_criterion_cm_day=float(ledger[5]),native_endpoint_unchanged=True)
+            elif a.bootstrap_cold_only:
                 assert (out/(direct+'-cold-final.bin')).read_bytes()==(a.bootstrap_reference/(direct+'-final.bin')).read_bytes()
                 assert (out/(direct+'-cold-final.bin-restored-initial.bin')).read_bytes()==(out/'day-boundary-checkpoint.bin').read_bytes()
                 for control in ('wrong-lineage','wrong-clock','wrong-matrix','wrong-matrix-nan','wrong-boesten','wrong-source-history'):

@@ -108,6 +108,11 @@ program andelst_initial_case
   real(real64)::maximum_outer_step,window_end
   logical::rain_transition,transition_started
   logical::day_boundary
+  logical::next_original_day
+  real(real64)::selected_end=1.002d0
+  real(real64),allocatable::source_event_ends(:),source_event_rates(:)
+  character(32)::original_next_scope
+  character(1024)::next_checkpoint
   character(32)::application_route
   type(original_fixed_crop_forcing_t)::daily_crop
   type(fixed_crop_forcing_view_t)::daily_view
@@ -130,6 +135,9 @@ program andelst_initial_case
   rain_transition=index(trim(mode),'forcing-window-transition')==1;transition_started=.false.
   day_boundary=index(trim(mode),'forcing-window-day')==1
   call get_command_argument(19,application_route)
+  call get_command_argument(21,original_next_scope);call get_command_argument(22,next_checkpoint)
+  next_original_day=trim(original_next_scope)=='next-day'
+  if(next_original_day)selected_end=2.002d0
   call get_command_argument(16,crop_packet);call get_command_argument(17,weather_prefix);call get_command_argument(18,cauchy_packet)
   call get_command_argument(13,drainage_packet);drainage_owned=len_trim(drainage_packet)>0
   call get_command_argument(14,groundwater_invariant)
@@ -329,6 +337,7 @@ program andelst_initial_case
     call require(status==FMR_CAUCHY3_OK,'complete original aquifer table')
     call read_original_fixed_crop_forcing(trim(crop_packet),trim(weather_prefix),r(1),daily_crop,status)
     call require(status==0,'original fixed crop fixture')
+    if(next_original_day)daily_crop%maximum_completed_days=2
     call refresh_daily_forcing(0d0)
   endif
   write(*,*)'ANDELST_INITIAL_MAPPING_PASS ',n,nd,sum(o_dz*o_matrix_area*o_theta),sum(o_water),r(3),sum(root)
@@ -395,6 +404,13 @@ program andelst_initial_case
       stage_count=ceiling(1.002d0/maximum_outer_step)+4
       if(index(trim(mode),'cold')>0)then
         tstart=1d0;transition_started=.true.;stage_count=1
+        if(next_original_day)then
+          if(index(trim(mode),'next2')>0)tstart=2d0
+          call rain%events(source_event_ends,source_event_rates,available)
+          call require(available,'existing immutable rainfall event table')
+          stage_count=ceiling((selected_end-tstart)/maximum_outer_step)+ &
+            count(source_event_ends>r(1)+tstart.and.source_event_ends<r(1)+selected_end)+4
+        endif
         call prepare_daily_window(tstart)
         dt=min(maximum_outer_step,window_end-tstart)
       endif
@@ -637,14 +653,30 @@ contains
   end subroutine
   subroutine prepare_daily_window(start)
     real(real64),intent(in)::start
+    real(real64)::begin
+    integer::event
+    integer(int64)::window_id
     call refresh_daily_forcing(start)
     call rain%segment(r(1)+start,r(1)+real(floor(start)+1,real64),rain_until,gross_rain,status)
     call require(status==SWAP_RAIN_FILE_OK.and.rain_until>r(1)+start,'daily/rain source intersection')
-    call initialize_interception_window(509011_int64+int(ceiling(start),int64)+int(floor(start),int64), &
-      start,rain_until-r(1),gross_rain*(rain_until-r(1)-start),f%rutter%source_window,status)
+    begin=start;window_id=509011_int64+int(ceiling(start),int64)+int(floor(start),int64)
+    if(next_original_day)then
+      event=1
+      do while(event<=size(source_event_ends))
+        if(source_event_ends(event)>r(1)+start)exit
+        event=event+1
+      enddo
+      call require(event<=size(source_event_ends),'source interval identified from immutable original record')
+      call require(source_event_rates(event)==gross_rain,'source interval rate remains original')
+      begin=real(floor(start),real64)
+      if(event>1)begin=max(begin,source_event_ends(event-1)-r(1))
+      window_id=510000_int64+1000_int64*int(event,int64)+int(floor(start),int64)
+    endif
+    call initialize_interception_window(window_id,begin,rain_until-r(1), &
+      gross_rain*(rain_until-r(1)-begin),f%rutter%source_window,status)
     call require(status==0,'day-clipped original source window')
     f%boesten_evaporation%precipitation_rate_cm_per_day=gross_rain
-    window_end=min(1.002d0,rain_until-r(1))
+    window_end=min(selected_end,rain_until-r(1))
     write(*,*)'ANDELST_DAILY_SOURCE_WINDOW ',start,window_end,rain_until-r(1),gross_rain
   end subroutine
   subroutine require_groundwater_profile(q)

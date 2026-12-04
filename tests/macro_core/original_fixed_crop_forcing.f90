@@ -15,6 +15,7 @@ module original_fixed_crop_forcing
     type(root_water_uptake_parameters_t)::roots
     real(real64)::initial_canopy_storage_cm=0d0
     integer::epoch_day=0
+    integer::maximum_completed_days=1
     character(:),allocatable::weather_prefix
   end type
   public::read_original_fixed_crop_forcing,resolve_original_fixed_crop_day
@@ -85,10 +86,11 @@ contains
     integer::target,j,s
     view=fixed_crop_forcing_view_t();status=1;etref=0d0
     if(.not.ieee_is_finite(time))return
-    if(time<0d0.or.time>=2d0)return
+    if(forcing%maximum_completed_days<0.or.forcing%maximum_completed_days>2)return
+    if(time<0d0.or.time>=real(forcing%maximum_completed_days+1,real64))return
     target=floor(time)
-    ! Explicit first-crop/first-day fixture scope; no silent rotation/harvest.
-    if(target<0.or.target>1.or.target<forcing%crop%completed_days)return
+    ! Explicit selected first-crop fixture scope; no silent rotation/harvest.
+    if(target<0.or.target>forcing%maximum_completed_days.or.target<forcing%crop%completed_days)return
     current=forcing%crop
     do j=current%completed_days,target-1
       call read_day(forcing,j,record,temperature,previous_et,s);if(s/=0)return

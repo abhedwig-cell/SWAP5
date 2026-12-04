@@ -11,7 +11,21 @@ not yet a complete original-input application (INTERVAL_MASS_BUDGET_CONTRACT.md)
 Next map ordinary drainage and fixed crop, reconcile production budget policy,
 and qualify transition to the actual next rain window using the accepted owner.
 
-Latest completed batch: own native day1initialization now works inside the
+Latest completed batch: original water day1to2plusoneDTMAX passes O0/O2 in the
+same production bootstrap, with own day2native continuation and exact endpoints.
+All513outer prefixes close within1e-9cm; an independent CRC/native reader
+includes matrix, macro, pond and nonzero canopy and gives period residual
+1.131e-10cm. One short day2cold observation confirms active ordinary drainage:
+14accepted children transfer2.7576361425658063e-6cm, exactly the existing signed
+ledger, with unchanged native/public module bytes. No production physics or
+numerical policy changed. Rain record/day IDs avoid within-day collisions and
+the first-step control changes only the explicit ID word plus CRC.
+See PRIORITY04_NEXT_DAY_RECEIPT.json. Next replace the selected two-day fixture
+boundary with one source-backed prescribed calendar adapter; assess original
+thermal feedback and conservative canopy capacity decreases before full period,
+day65/66and the independent application. Avoid a chain of day-specific changes.
+
+Previous completed batch: own native day1initialization now works inside the
 existing production bootstrap. Revision502and all matrix/macro/Boesten/Rutter
 words are preserved exactly before1.0to1.002; the final native revision503is
 exact against the accepted direct route, O0/O2. Six declaration mismatches
