@@ -37,6 +37,9 @@ def run(opt):
     cold=dest/'cold';cold.mkdir();result['cold']=command([exe,dest/'own-component.bin',result['negative']],cold);persist()
     assert result['cold']['returncode']==0 and result['cold']['stdout']==result['trial']['stdout'] and result['cold']['seconds']<20,result['cold']
     assert (cold/'own-component.bin').read_bytes()==(dest/'own-component.bin').read_bytes()
+    projection=dest/'projection';projection.mkdir()
+    result['projection']=command([exe,dest/'own-component.bin',result['negative'],'projection'],projection);persist()
+    assert result['projection']['returncode']==0 and result['projection']['seconds']<20,result['projection']
     result.update(native_reference_published=True,physical_step_committed=False,full_macro_goal_achieved=False,original_model_periods_launched=0)
     for p in (dest/'result.json',RAW/f'{opt}-result.json'):p.write_text(json.dumps(result,indent=2)+'\n')
     print(opt,result['trial']['stdout'])

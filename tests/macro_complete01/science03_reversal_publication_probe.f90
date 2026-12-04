@@ -13,7 +13,7 @@ program science03_reversal_publication_probe
   integer::unit,bytes,total,cost,j,offset
   logical::ok
   real(real64)::theta(2),wrong_theta(2)
-  character(2048)::capsule,path
+  character(2048)::capsule,path,mode
   call get_command_argument(1,capsule);call get_command_argument(2,path)
   call load(capsule,words,state)
   config%physics_identity=state%material_history%physics_identity
@@ -24,6 +24,30 @@ program science03_reversal_publication_probe
   config%height_cm=[1d0,1d0];config%diameter_cm=[10d0,10d0]
   allocate(config%nominal_wall_fraction(2,2));config%nominal_wall_fraction=.5d0
   theta=[state%material_history%frames(7)%theta_end,state%material_history%frames(8)%theta_end]
+  call get_command_argument(3,mode)
+  if(trim(mode)=='projection')then
+    call require(all(state%material_history%common_reference>.1d0),'own published projection input')
+    total=0;candidate=state
+    candidate%material_history%common_reference(1)=nearest(candidate%material_history%common_reference(1),1d0)
+    direct=candidate
+    call complete_reversal_reference_candidate(candidate,config,4d0,theta,r,20000-total);total=total+r%work_used
+    call require(r%valid.and.candidate%same_values(direct),'one-ULP upward reference retained within allowance')
+    call require(r%maximum_reference_error<=2d-15,'projected clock has complete error allowance')
+    do j=1,2
+      write(*,'(a,i3,2es27.17)')'PROJECTED_CLOCK ',j,r%clocks(j)%reference,r%clocks(j)%error_allowance
+    enddo
+    candidate=state;candidate%material_history%common_reference(1)=candidate%material_history%common_reference(1)+1d-10
+    negative=candidate
+    call complete_reversal_reference_candidate(candidate,config,4d0,theta,refused,20000-total);total=total+refused%work_used
+    call require(.not.refused%valid.and.refused%status==4.and.candidate%same_values(negative),'far reference refuses without mutation')
+    call require(.not.allocated(refused%clocks),'no partial far-projection packet')
+    candidate=state
+    call complete_reversal_reference_candidate(candidate,config,4d0,theta,retry,20000-total);total=total+retry%work_used
+    call require(retry%valid.and.candidate%same_values(state),'fresh direct recovery after projection refusal')
+    call require(total<=20000,'one combined projection-control ledger')
+    write(*,'(a,i9)')'PUBLICATION_PROJECTION_CONTROLS_PASS ',total
+    stop
+  endif
   total=0;candidate=state
   call complete_reversal_reference_candidate(candidate,config,4d0,theta,r,20000-total);total=total+r%work_used;cost=r%work_used
   call require(r%valid.and.r%reference_published.and.r%reconstructed_nodes==2,'actual native two-node publication')
