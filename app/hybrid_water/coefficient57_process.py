@@ -40,11 +40,11 @@ def descriptor(selectors, boundary, text):
 
 
 def selection(project):
-    if not project.input_directory or project.macro:
+    if not project.input_directory or getattr(project, 'macro', False):
         return None
     from external_coefficients55 import selection as coefficient_selection
     from pathlib import Path
-    q = coefficient_selection(project.input_directory, original_output=project.original_output)
+    q = coefficient_selection(project.input_directory, original_output=getattr(project, 'original_output', True))
     if q is None:
         return None
     return descriptor(q['selectors'], {'SWBOTB': q['bottom']},
