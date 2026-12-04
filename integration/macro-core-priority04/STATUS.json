@@ -2,7 +2,7 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "GLOBAL_PERIOD_BUDGET_NEGATIVE_AND_SATURATED_ZERO_BAND_PROVEN_CONTINUOUS_COMPONENT_QUALIFIED",
+  "status": "CONTINUOUS_DARCY_ORIGINAL_DAY67_OWN_NATIVE_AND_ROLLBACK_QUALIFIED_FULL_PERIOD_OPEN",
   "scope": "Actual same509401physical model and origin-aware original rain/crop/weather/drainage application from original initial state. Complete first67water days plus postday67DTMAX, authentic daily source/calendar transitions and exact own native65/66/67cold. Not a full480dayperiod, full heat, harvest/output history, independent application or canonical admission claim.",
   "invariants_affected": [
     1,
@@ -36,6 +36,7 @@
     "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90",
     "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90",
     "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
+    "src/runtime/mod_fmr_macropore_core_profile.f90",
     "src/runtime/mod_fmr_process_hydraulic_view_binding.f90",
     "src/runtime/mod_fmr_production_application_bootstrap.f90",
     "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
@@ -99,7 +100,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Finish original-initial509601continuous-law qualifier with explicit fixed core residual budget; requalify rollback/native then fresh fixed trajectory only if supported. No guard relaxation or parameter campaign.",
+  "next_action": "Finish fixed original trajectory to preharvest with original-initial guard. Bound harvest/output settlement through existing zero-duration kernel endpoint event; no second runtime.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -1264,5 +1265,28 @@
     "continuous_candidate_physical_id": 509601,
     "component188_pass_O0_O2": true,
     "actual_initial189_pending": true
+  },
+  "continuous_equilibrium_candidate": {
+    "receipt": "integration/macro-complete01/PRIORITY04_CONTINUOUS_EQUILIBRIUM_RECEIPT.json",
+    "physical_id": 509601,
+    "statistics": [
+      {
+        "optimization": "O0",
+        "original_endpoint_days": 67.002,
+        "global_end_inventory_residual_cm": 7.005063196174888e-12,
+        "max_global_observed_inventory_residual_cm": 8.120866067280741e-12,
+        "max_daily_native_seconds": 7.530947400256991,
+        "rollback_smaller_retry_and_cold": true
+      },
+      {
+        "optimization": "O2",
+        "original_endpoint_days": 67.002,
+        "global_end_inventory_residual_cm": 7.005063196174888e-12,
+        "max_global_observed_inventory_residual_cm": 8.120866067280741e-12,
+        "max_daily_native_seconds": 3.090227299835533,
+        "rollback_smaller_retry_and_cold": true
+      }
+    ],
+    "full_period_pass": false
   }
 }

@@ -459,6 +459,7 @@ def main():
         assert sha(a.surface_context)==request['demand_context']['sha256']
         result['surface_context_sha256']=sha(a.surface_context)
         result['application_input_hashes']={str(a.original_case/name):sha(a.original_case/name) for name in ('swap.swp','andelst_rain.998','andelst_rain.999')}
+    if a.qualify_canopy_endpoint:result['scope']='Explicit positive canopy-management endpoint at day1 on source-backed original soil/forcing context; process verification, not original historical trajectory.'
     for mode in modes:
         capsule=out/('split-checkpoint.bin' if 'split-' in mode else ('initial-native.bin' if mode in ('direct','cold','original-direct','original-cold') else mode+'-initial.bin'))
         if a.qualify_first_window:capsule=out/'initial-native.bin'
