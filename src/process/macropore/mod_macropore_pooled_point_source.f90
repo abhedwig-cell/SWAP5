@@ -1,0 +1,319 @@
+module mod_macropore_pooled_point_source
+  use,intrinsic::iso_fortran_env,only:int64,real64,real128
+  use,intrinsic::ieee_arithmetic,only:ieee_is_finite
+  use mod_macropore_continuation_state
+  use mod_macropore_history_reference,only:macropore_history_reference_config_t
+  use mod_macropore_pooled_reference
+  use mod_macropore_material_exchange
+  use mod_macropore_material_point_bounds
+  use mod_macropore_reference_disc
+  implicit none
+  private
+  type,public::pooled_point_source_owner_t
+    private
+    logical::valid=.false.
+    integer::used=0,limit=0
+    type(macropore_continuation_state_t)::candidate
+    type(macropore_history_reference_config_t)::config
+    type(macropore_material_exchange_request_t)::physical
+    type(pooled_reference_context_t),allocatable::contexts(:)
+    type(pooled_reference_enclosure_report_t),allocatable::current(:)
+  contains
+    procedure::ready=>owner_ready
+    procedure::work_used=>owner_work
+  end type
+  type,public::pooled_point_source_report_t
+    logical::available=.false.
+    integer::status=0,work_used=0
+    character(32)::stage='input-contract'
+    real(real64)::reference_now=0,reference_birth=0
+    real(real128)::now_error=0,birth_error=0,activation_day=0,activation_error=0
+    type(macropore_material_point_law_t)::law
+    type(material_point_error_t)::law_errors
+    type(material_point_bound_t)::point
+  end type
+  public::prepare_pooled_point_source_owner,evaluate_owned_pooled_point
+contains
+  pure logical function owner_ready(self)
+    class(pooled_point_source_owner_t),intent(in)::self
+    owner_ready=self%valid
+  end function
+  pure integer function owner_work(self)
+    class(pooled_point_source_owner_t),intent(in)::self
+    owner_work=self%used
+  end function
+  subroutine prepare_pooled_point_source_owner(candidate,config,physical,owner,report,work_limit)
+    type(macropore_continuation_state_t),intent(in)::candidate
+    type(macropore_history_reference_config_t),intent(in)::config
+    type(macropore_material_exchange_request_t),intent(in)::physical
+    type(pooled_point_source_owner_t),intent(out)::owner
+    type(pooled_point_source_report_t),intent(out)::report
+    integer,intent(in)::work_limit
+    type(pooled_reference_report_t)::prep
+    integer::i,n,fee
+    real(real128)::distance,sigma
+    owner=pooled_point_source_owner_t();report=pooled_point_source_report_t();owner%limit=work_limit
+    if(work_limit<1.or.work_limit>20000.or..not.candidate%ready())return
+    if(.not.allocated(candidate%material_history))return
+    if(candidate%material_history%schema/=3)return
+    if(allocated(config%source_nodes).or.allocated(config%source_weights))return
+    if(.not.physical_matches(candidate,config,physical))return
+    n=candidate%num_nodes
+    associate(h=>candidate%material_history)
+      fee=3+n+size(h%frames)+size(h%patches)+size(h%closed_epochs)+n*candidate%num_domains
+    end associate
+    if(.not.charge(owner,fee))then
+      report%status=2;report%work_used=owner%used;report%stage='snapshot-budget';return
+    endif
+    owner%candidate=candidate;owner%config=config;owner%physical=physical
+    if(allocated(owner%physical%points))deallocate(owner%physical%points)
+    if(allocated(owner%physical%common_reference))deallocate(owner%physical%common_reference)
+    allocate(owner%contexts(n),owner%current(n))
+    do i=1,n
+      if(.not.room(owner))then
+        report%status=2;report%stage='reference-prepare';exit
+      endif
+      call prepare_pooled_reference(candidate,config,i,owner%contexts(i),prep,owner%limit-owner%used,.true.)
+      owner%used=owner%used+prep%work_used
+      if(.not.prep%available)then
+        report%status=prep%status;report%stage='reference-prepare';exit
+      endif
+      if(.not.room(owner))then
+        report%status=2;report%stage='reference-now';exit
+      endif
+      call evaluate_pooled_reference_factored(owner%contexts(i),real(candidate%material_history%accepted_day,real128), &
+        2d-15,owner%current(i),owner%limit-owner%used)
+      owner%used=owner%used+owner%current(i)%work_used
+      if(.not.owner%current(i)%available)then
+        report%status=owner%current(i)%status;report%stage='reference-now';exit
+      endif
+      distance=max(0._real128,real(candidate%material_history%common_reference(i),real128)- &
+        real(owner%current(i)%reference,real128))
+      sigma=real(owner%current(i)%error_allowance,real128)+distance
+      if(sigma>real(2d-15,real128))then
+        report%status=4;report%stage='reference-monotonicity';exit
+      endif
+      if(distance>0)then
+        owner%current(i)%reference=candidate%material_history%common_reference(i)
+        owner%current(i)%error_allowance=nearest(real(sigma,real64),1._real64)
+        if(owner%current(i)%error_allowance>2d-15)then
+          report%status=4;report%stage='reference-monotonicity';exit
+        endif
+      endif
+    enddo
+    report%work_used=owner%used
+    if(i<=n)return
+    owner%valid=.true.;report%available=.true.;report%status=1;report%stage='prepared'
+  end subroutine
+  subroutine evaluate_owned_pooled_point(owner,candidate,config,physical,node,domain,height,height_error,result)
+    type(pooled_point_source_owner_t),intent(inout)::owner
+    type(macropore_continuation_state_t),intent(in)::candidate
+    type(macropore_history_reference_config_t),intent(in)::config
+    type(macropore_material_exchange_request_t),intent(in)::physical
+    integer,intent(in)::node,domain
+    real(real128),intent(in)::height,height_error
+    type(pooled_point_source_report_t),intent(out)::result
+    type(pooled_point_clock_report_t)::clock
+    type(pooled_reference_time_bound_t)::time_bound
+    type(pooled_reference_enclosure_report_t)::birth
+    type(pooled_point_source_report_t)::local
+    type(reference_disc_t)::theta,range,gap,age,wall,head,Csum
+    real(real128)::radius,shift,qday,sigma,delta
+    real(real64)::total,begin64,theta64,ts64,tr64,h64
+    integer::before,fee,d
+    result=pooled_point_source_report_t();local=pooled_point_source_report_t();before=owner%used
+    if(.not.owner%valid)return
+    associate(h=>owner%candidate%material_history)
+      fee=3+h%num_nodes+size(h%frames)+size(h%patches)+size(h%closed_epochs)+h%num_nodes*h%num_domains
+    end associate
+    if(.not.charge(owner,fee))then
+      result%status=2;result%stage='owner-check-budget';goto 900
+    endif
+    if(.not.owner%candidate%same_values(candidate))then
+      result%stage='candidate-owner';goto 900
+    endif
+    if(.not.same_config(owner%config,config).or..not.same_physical(owner%physical,physical))then
+      result%stage='physical-owner';goto 900
+    endif
+    if(node<1.or.node>candidate%num_nodes.or.domain<1.or.domain>candidate%num_domains)goto 900
+    qday=real(candidate%material_history%accepted_day,real128)
+    if(.not.room(owner))then
+      result%status=2;result%stage='point-clock';goto 900
+    endif
+    call evaluate_pooled_point_clock(owner%contexts(node),domain,height,qday,clock,owner%limit-owner%used,height_error)
+    owner%used=owner%used+clock%work_used
+    if(.not.clock%available.or..not.clock%active)then
+      result%status=clock%status;result%stage='point-clock';goto 900
+    endif
+    if(.not.room(owner))then
+      result%status=2;result%stage='birth-time-bound';goto 900
+    endif
+    call bound_pooled_reference_query_time(owner%contexts(node),clock%birth_day,clock%birth_error,time_bound,owner%limit-owner%used)
+    owner%used=owner%used+time_bound%work_used
+    if(.not.time_bound%available)then
+      result%status=time_bound%status;result%stage='birth-time-bound';goto 900
+    endif
+    if(.not.room(owner))then
+      result%status=2;result%stage='reference-birth';goto 900
+    endif
+    call evaluate_pooled_reference_factored(owner%contexts(node),clock%birth_day,2d-15,birth,owner%limit-owner%used)
+    owner%used=owner%used+birth%work_used
+    if(.not.birth%available)then
+      result%status=birth%status;result%stage='reference-birth';goto 900
+    endif
+    sigma=real(birth%error_allowance,real128)+time_bound%error_allowance
+    delta=max(0._real128,real(birth%reference,real128)-real(owner%current(node)%reference,real128))
+    sigma=sigma+delta
+    if(delta>0)birth%reference=owner%current(node)%reference
+    if(sigma>real(2d-15,real128))then
+      result%status=4;result%stage='birth-reference-error';goto 900
+    endif
+    if(.not.charge(owner,candidate%num_domains))then
+      result%status=2;result%stage='point-geometry-budget';goto 900
+    endif
+    theta64=physical%theta(node);ts64=physical%theta_s(node);tr64=physical%theta_r(node)
+    theta=reference_disc(real(ts64,real128))-real(theta64,real128)
+    range=reference_disc(real(ts64,real128))-real(tr64,real128)
+    gap=theta+reference_disc(real(owner%current(node)%reference,real128),real(owner%current(node)%error_allowance,real128))- &
+      reference_disc(real(birth%reference,real128),sigma)
+    age=reference_disc(qday)-reference_disc(clock%birth_day,clock%birth_error)
+    Csum=reference_disc(0._real128)
+    do d=1,candidate%num_domains
+      Csum=Csum+real(candidate%volume_domain_cp(d,node),real128)
+    enddo
+    wall=reference_disc(4._real128)*real(physical%nominal_wall_fraction(domain,node),real128)/ &
+      real(physical%diameter_cm(node),real128)*reference_disc_power(1._real128-Csum/real(physical%height_cm(node),real128),.5_real128)
+    head=reference_disc(real(physical%macro_head_bottom_cm(domain,node),real128))- &
+      reference_disc(height,height_error)-real(physical%matrix_head_cm(node),real128)
+    total=sum(candidate%volume_domain_cp(:,node));h64=real(height,real64);begin64=real(clock%birth_day,real64)
+    local%law%wall=4*physical%nominal_wall_fraction(domain,node)/physical%diameter_cm(node)*sqrt(1-total/physical%height_cm(node))
+    local%law%smax=physical%sorptivity_max(node);local%law%alpha=physical%sorptivity_alpha(node)
+    local%law%theta_deficit=ts64-theta64;local%law%moisture_range=ts64-tr64
+    local%law%age=physical%candidate_day-begin64
+    local%law%gap=ts64-theta64+owner%current(node)%reference-birth%reference
+    local%law%parallel=physical%parallel_factor(node);local%law%shape=physical%shape_factor(node)
+    local%law%nominal=physical%nominal_wall_fraction(domain,node);local%law%conductivity=physical%conductivity_cm_per_day(node)
+    local%law%diameter=physical%diameter_cm(node)
+    local%law%head_difference=physical%macro_head_bottom_cm(domain,node)-h64-physical%matrix_head_cm(node)
+    local%law_errors%wall=cover(local%law%wall,wall);local%law_errors%theta_deficit=cover(local%law%theta_deficit,theta)
+    local%law_errors%moisture_range=cover(local%law%moisture_range,range);local%law_errors%age=cover(local%law%age,age)
+    local%law_errors%gap=cover(local%law%gap,gap);local%law_errors%head_difference=cover(local%law%head_difference,head)
+    call evaluate_bounded_material_point(local%law,local%law_errors,local%point,max(0,owner%limit-owner%used))
+    owner%used=owner%used+local%point%work_used
+    if(.not.local%point%available)then
+      result%status=local%point%status;result%stage='point-law';goto 900
+    endif
+    local%reference_now=owner%current(node)%reference;local%reference_birth=birth%reference
+    local%now_error=real(owner%current(node)%error_allowance,real128);local%birth_error=sigma
+    local%activation_day=clock%birth_day;local%activation_error=clock%birth_error
+    local%available=.true.;local%status=1;local%stage='complete';result=local
+900 continue
+    result%work_used=owner%used-before
+  end subroutine
+  real(real128) function cover(centre,disc) result(radius)
+    real(real64),intent(in)::centre
+    type(reference_disc_t),intent(in)::disc
+    radius=huge(1._real128)
+    if(disc%valid)radius=(abs(real(centre,real128)-disc%c)+disc%r)+ &
+      4096*epsilon(1._real128)*max(abs(real(centre,real128)),reference_disc_upper(disc))
+  end function
+  logical function charge(owner,fee)
+    type(pooled_point_source_owner_t),intent(inout)::owner
+    integer,intent(in)::fee
+    owner%used=min(owner%limit+1,owner%used+fee);charge=owner%used<=owner%limit
+  end function
+  logical function room(owner)
+    type(pooled_point_source_owner_t),intent(inout)::owner
+    room=owner%used<owner%limit
+    if(.not.room)owner%used=owner%limit+1
+  end function
+  logical function physical_matches(candidate,config,q) result(ok)
+    type(macropore_continuation_state_t),intent(in)::candidate
+    type(macropore_history_reference_config_t),intent(in)::config
+    type(macropore_material_exchange_request_t),intent(in)::q
+    integer::n,nd,i,nf
+    real(real64)::wet
+    ok=.false.;n=candidate%num_nodes;nd=candidate%num_domains
+    if(q%num_nodes/=n.or.q%num_domains/=nd)return
+    if(.not.physical_arrays(q,n,nd))return
+    if(.not.config_arrays(config,n,nd))return
+    associate(h=>candidate%material_history)
+      if(q%physics_identity/=h%physics_identity.or.q%source_rule_identity/=h%source_rule_identity)return
+      if(q%candidate_day/=h%accepted_day.or.any(q%current_epoch/=h%activation_epoch).or.any(q%current_epoch<=0))return
+      if(any(q%capacity_cm/=candidate%volume_domain_cp).or.any(q%water_cm/=candidate%water_domain_cp))return
+      if(config%physics_identity/=h%physics_identity.or.config%source_rule_identity/=h%source_rule_identity)return
+      if(any(q%height_cm/=config%height_cm).or.any(q%diameter_cm/=config%diameter_cm).or. &
+        any(q%theta_s/=config%theta_s).or.any(q%theta_r/=config%theta_r).or.any(q%sorptivity_max/=config%sorptivity_max).or. &
+        any(q%sorptivity_alpha/=config%sorptivity_alpha).or.any(q%nominal_wall_fraction/=config%nominal_wall_fraction))return
+      nf=size(h%frames)
+      do i=1,n
+        if(q%theta(i)/=h%frames(nf-n+i)%theta_end)return
+      enddo
+    end associate
+    if(any(q%theta<q%theta_r).or.any(q%theta>=q%theta_s).or.any(q%conductivity_cm_per_day<0).or. &
+      any(q%shape_factor<0).or.any(q%parallel_factor<0).or.any(q%parallel_factor>1))return
+    do i=1,n
+      if(q%height_cm(i)<=0.or.q%diameter_cm(i)<=0)return
+      if(sum(q%capacity_cm(:,i))>=q%height_cm(i))return
+      if(any(abs(q%water_cm(:,i)-q%capacity_cm(:,i)*min(q%height_cm(i),max(0d0,q%macro_head_bottom_cm(:,i)))/ &
+        q%height_cm(i))>2d-14))return
+    enddo
+    ok=.true.
+  end function
+  logical function config_arrays(c,n,nd) result(ok)
+    type(macropore_history_reference_config_t),intent(in)::c
+    integer,intent(in)::n,nd
+    ok=.false.
+    if(.not.allocated(c%theta_s).or..not.allocated(c%theta_r).or..not.allocated(c%sorptivity_max).or. &
+      .not.allocated(c%sorptivity_alpha).or..not.allocated(c%height_cm).or..not.allocated(c%diameter_cm).or. &
+      .not.allocated(c%nominal_wall_fraction))return
+    if(size(c%theta_s)/=n.or.size(c%theta_r)/=n.or.size(c%sorptivity_max)/=n.or.size(c%sorptivity_alpha)/=n.or. &
+      size(c%height_cm)/=n.or.size(c%diameter_cm)/=n.or.any(shape(c%nominal_wall_fraction)/=[nd,n]))return
+    ok=.true.
+  end function
+  logical function physical_arrays(q,n,nd) result(ok)
+    type(macropore_material_exchange_request_t),intent(in)::q
+    integer,intent(in)::n,nd
+    ok=.false.
+    if(.not.allocated(q%height_cm).or..not.allocated(q%diameter_cm).or..not.allocated(q%theta).or. &
+      .not.allocated(q%theta_s).or..not.allocated(q%theta_r).or..not.allocated(q%sorptivity_max).or. &
+      .not.allocated(q%sorptivity_alpha).or..not.allocated(q%parallel_factor).or..not.allocated(q%matrix_head_cm).or. &
+      .not.allocated(q%conductivity_cm_per_day).or..not.allocated(q%shape_factor).or..not.allocated(q%current_epoch).or. &
+      .not.allocated(q%nominal_wall_fraction).or..not.allocated(q%capacity_cm).or..not.allocated(q%water_cm).or. &
+      .not.allocated(q%macro_head_bottom_cm))return
+    if(size(q%height_cm)/=n.or.size(q%diameter_cm)/=n.or.size(q%theta)/=n.or.size(q%theta_s)/=n.or. &
+      size(q%theta_r)/=n.or.size(q%sorptivity_max)/=n.or.size(q%sorptivity_alpha)/=n.or.size(q%parallel_factor)/=n.or. &
+      size(q%matrix_head_cm)/=n.or.size(q%conductivity_cm_per_day)/=n.or.size(q%shape_factor)/=n.or.size(q%current_epoch)/=n)return
+    if(any(shape(q%nominal_wall_fraction)/=[nd,n]).or.any(shape(q%capacity_cm)/=[nd,n]).or. &
+      any(shape(q%water_cm)/=[nd,n]).or.any(shape(q%macro_head_bottom_cm)/=[nd,n]))return
+    if(.not.all(ieee_is_finite([q%candidate_day,q%height_cm,q%diameter_cm,q%theta,q%theta_s,q%theta_r, &
+      q%sorptivity_max,q%sorptivity_alpha,q%parallel_factor,q%matrix_head_cm,q%conductivity_cm_per_day,q%shape_factor])))return
+    if(.not.all(ieee_is_finite(q%nominal_wall_fraction)).or..not.all(ieee_is_finite(q%capacity_cm)).or. &
+      .not.all(ieee_is_finite(q%water_cm)).or..not.all(ieee_is_finite(q%macro_head_bottom_cm)))return
+    ok=.true.
+  end function
+  logical function same_config(a,b) result(ok)
+    type(macropore_history_reference_config_t),intent(in)::a,b
+    ok=.false.
+    if(.not.config_arrays(b,size(a%theta_s),size(a%nominal_wall_fraction,1)))return
+    if(allocated(b%source_nodes).or.allocated(b%source_weights))return
+    ok=a%physics_identity==b%physics_identity.and.a%source_rule_identity==b%source_rule_identity.and. &
+      all(a%theta_s==b%theta_s).and.all(a%theta_r==b%theta_r).and.all(a%sorptivity_max==b%sorptivity_max).and. &
+      all(a%sorptivity_alpha==b%sorptivity_alpha).and.all(a%height_cm==b%height_cm).and.all(a%diameter_cm==b%diameter_cm).and. &
+      all(a%nominal_wall_fraction==b%nominal_wall_fraction)
+  end function
+  logical function same_physical(a,b) result(ok)
+    type(macropore_material_exchange_request_t),intent(in)::a,b
+    ok=.false.
+    if(a%num_nodes/=b%num_nodes.or.a%num_domains/=b%num_domains)return
+    if(.not.physical_arrays(b,a%num_nodes,a%num_domains))return
+    ok=a%physics_identity==b%physics_identity.and.a%source_rule_identity==b%source_rule_identity.and. &
+      a%candidate_day==b%candidate_day.and.all(a%current_epoch==b%current_epoch).and.all(a%height_cm==b%height_cm).and. &
+      all(a%diameter_cm==b%diameter_cm).and.all(a%theta==b%theta).and.all(a%theta_s==b%theta_s).and.all(a%theta_r==b%theta_r).and. &
+      all(a%sorptivity_max==b%sorptivity_max).and.all(a%sorptivity_alpha==b%sorptivity_alpha).and. &
+      all(a%parallel_factor==b%parallel_factor).and.all(a%matrix_head_cm==b%matrix_head_cm).and. &
+      all(a%conductivity_cm_per_day==b%conductivity_cm_per_day).and.all(a%shape_factor==b%shape_factor).and. &
+      all(a%nominal_wall_fraction==b%nominal_wall_fraction).and.all(a%capacity_cm==b%capacity_cm).and. &
+      all(a%water_cm==b%water_cm).and.all(a%macro_head_bottom_cm==b%macro_head_bottom_cm)
+  end function
+end module

@@ -61,12 +61,13 @@ module mod_macropore_pooled_reference
   public::complete_pooled_reference_candidate
   public::evaluate_pooled_point_clock,bound_pooled_reference_query_time
   interface
-    module subroutine evaluate_pooled_point_clock(context,domain,height,query_day,result,work_limit)
+    module subroutine evaluate_pooled_point_clock(context,domain,height,query_day,result,work_limit,height_error)
       type(pooled_reference_context_t),intent(in)::context
       integer,intent(in)::domain
       real(real128),intent(in)::height,query_day
       type(pooled_point_clock_report_t),intent(out)::result
       integer,intent(in)::work_limit
+      real(real128),intent(in),optional::height_error
     end subroutine
     module subroutine bound_pooled_reference_query_time(context,query_day,time_radius,result,work_limit)
       type(pooled_reference_context_t),intent(in)::context

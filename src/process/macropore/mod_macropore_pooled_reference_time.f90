@@ -5,7 +5,7 @@ contains
   module procedure evaluate_pooled_point_clock
     type(reference_disc_t)::X,Fd,A,B,C,D,g0,g1,change,start,stop,birth
     type(pooled_contact_report_t)::part
-    real(real128)::raw(4),guard,span,end_day
+    real(real128)::raw(4),guard,span,end_day,height_radius
     integer::g,events
     logical::connected,active
     result=pooled_point_clock_report_t();connected=.false.;active=.false.;events=0;birth=reference_disc(0._real128)
@@ -13,10 +13,15 @@ contains
     if(domain<1.or.domain>context%domains)return
     if(.not.all(ieee_is_finite([height,query_day])))return
     if(height<0.or.height>=context%height.or.query_day<context%begin_day.or.query_day>context%end_day)return
+    height_radius=0;if(present(height_error))height_radius=height_error
+    if(.not.ieee_is_finite(height_radius).or.height_radius<0)return
+    if(height-height_radius<0.or.height+height_radius>=context%height)then
+      result%status=POOLED_REFERENCE_PRECISION;return
+    endif
     if(query_day==context%begin_day)then
       result%status=POOLED_REFERENCE_UNSUPPORTED;return
     endif
-    X=reference_disc(height)/context%height
+    X=reference_disc(height,height_radius)/context%height
     do g=1,context%groups
       if(context%day0(g)>=query_day)exit
       if(.not.pay())return
