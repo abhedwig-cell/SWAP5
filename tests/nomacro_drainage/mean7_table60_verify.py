@@ -124,8 +124,18 @@ def science(proof,parent):
  return dict(qualification_receipt=q,independent_reports_checked=len(reports),prior_actual_canonical=PARENT,old_frozen_owner_executed=False,compiler_executions=0,model_executions=0)
 
 
+def inherited_parent(proof):
+ admission='03df250413643210457358e1d8358a1f6c4d32eb'
+ raw=(proof/'COEFFICIENT59_MERGE_RECEIPT_V1.json').read_bytes()
+ assert SHA(raw)=='ee9a7b59a7e0f0f6acaa42ac6b7a6bec04dad7dc1c0959b8097a9118c5401240' and raw==git('cat-file','blob',admission+':'+PREFIX+'COEFFICIENT59_MERGE_RECEIPT_V1.json'),'Changed actual inherited59 admission receipt'
+ current=tree(proof.revision)
+ for path,item in tree(admission).items():
+  if path.startswith(PREFIX) and path not in [PREFIX+'STATUS.json',PREFIX+'GAP_MATRIX.json']:assert current[path]==item,'Changed inherited59 final admission custody: '+path
+ return parent_admission(git('rev-parse','HEAD').decode().strip())
+
+
 def verify():
- current=source();proof=data_source();raw=validate_raw(proof);parent=parent_admission(git('rev-parse','HEAD').decode().strip());checked=science(proof,parent)
+ current=source();proof=data_source();raw=validate_raw(proof);parent=inherited_parent(proof);checked=science(proof,parent)
  return dict(status='BOUNDED_ORIGINAL_MEAN7_CURRENT_SOURCE_DUAL_HOST_INPUT_NATIVE_WATER_COLD_PUBLIC_AND_TRUE59_ADMISSION_PASS',actual_current_source=current,independent_raw=raw,inherited_actual_canonical=parent,independent_science_and_original_custody=checked,actual_primary_days=32,actual_cold_windows=8,compiled_native_control_refusals=216,compiled_genuine_controls=16,public_native_endpoints=64,early_public_refusals=216,numeric_A_queries=80400,numeric_A_exact_parameter_bits=79320,source_only_prior_contexts_preserved=8,excluded_tillage9_model_periods=0,old_SOURCE_BUILD_or_reader_identities_rebound=False,mass_or_nonlinear_limits_relaxed=False,default_and_fixed_RC3_changed=False,named_release_readiness='QUALIFIED_TECHNICAL_ONLY_FIXED_RC3',functional_completion='PARTIAL_DENOMINATOR_UNKNOWN',whole_scientific_equivalence='NOT_QUALIFIED',canonical_admission='REQUIRES_ACTUAL_CURRENT_MERGE_RECEIPT',compiler_executions=0,model_executions=0)
 
 
