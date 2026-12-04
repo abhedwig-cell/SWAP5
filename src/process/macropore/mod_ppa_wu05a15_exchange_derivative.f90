@@ -66,6 +66,7 @@ contains
     do id=1,nd
       ic_bottom=min(request%unsaturated%sorptivity%bottom_domain(id), &
            request%unsaturated%sorptivity%matrix_top_saturated_node-1)
+      if(request%consistent_matrix_phase)ic_bottom=request%unsaturated%sorptivity%bottom_domain(id)
       if(request%unsaturated%sorptivity%swmbf==2 .and. id==1)then
         ic_top=request%unsaturated%sorptivity%top_node
       else
@@ -74,7 +75,9 @@ contains
       if(ic_bottom<ic_top)cycle
 
       do ic=ic_top,ic_bottom
-        if(request%unsaturated%sorptivity%perched_active)then
+        if(request%consistent_matrix_phase)then
+          if(request%unsaturated%pressure_head(ic)>=0d0)cycle
+        else if(request%unsaturated%sorptivity%perched_active)then
           if(ic>=request%unsaturated%sorptivity%perched_top_node .and. &
              ic<=request%unsaturated%sorptivity%perched_bottom_node)cycle
         end if
@@ -146,6 +149,24 @@ contains
         ic_top=request%interflow_sat%matrix_top_saturated_node
         ic_bottom=min(request%interflow_sat%bottom_domain(id),request%interflow_sat%matrix_bottom_saturated_node)
         do ic=ic_top,ic_bottom
+          if(request%consistent_matrix_phase.and.request%interflow_sat%matrix_head(ic)>=0d0)then
+            hmp=max(0d0,request%interflow_sat%macro_reference_level(id)-request%interflow_sat%z(ic))
+            if(hmp<1d-8)hmp=0d0
+            delh=hmp-request%interflow_sat%matrix_head(ic)
+            if(hmp>0d0.and.delh>=0d0)then
+              ! Disjoint perched infiltration has the same local Darcy slope.
+              ! Its outflow stock factor is differentiated by the shared
+              ! projection below, exactly once with the other local terms.
+              partial_fraction=1d0
+              if(ic==request%interflow_sat%top_macro_saturated_node(id)) &
+                partial_fraction=request%interflow_sat%macro_saturated_fraction(id)
+              perched_dqdh(id,ic)=-rates%limiter%outflow_fraction(id)*request%interflow_sat%flow_reduction * &
+                request%interflow_sat%cdarcy(id,ic)*partial_fraction
+              result%total_dqdh_node(ic)=result%total_dqdh_node(ic)+perched_dqdh(id,ic)
+              result%perched_derivative_included=.true.
+              cycle
+            endif
+          endif
           partial_top=ic==ic_top.and.request%interflow_sat%matrix_partial_top_active
           if(partial_top)then
             ! Differentiate only a qualified, uncapped active partial-top branch.

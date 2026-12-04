@@ -25,6 +25,8 @@ module mod_ppa_wu05a6_rate_bundle
     logical :: perched_detection_enabled = .false.
     ! Explicit physical restoration of the original surface-cell scan priority.
     logical :: perched_surface_connection = .false.
+    ! Explicit local phase selection and restored bidirectional perched exchange.
+    logical :: consistent_matrix_phase = .false.
     real(real64) :: critical_under_saturated_volume_cm = 0.0_real64
   end type macropore_rate_bundle_request_t
 
@@ -52,7 +54,8 @@ contains
     type(macropore_rate_bundle_result_t),intent(out)::result
 
     type(standard_inflow_limit_request_t) :: limiter_request
-    integer :: nd,n,id
+    type(unsat_absorption_request_t)::unsaturated_request
+    integer :: nd,n,id,ic
     real(real64) :: dt
 
     result=macropore_rate_bundle_result_t()
@@ -73,10 +76,26 @@ contains
        abs(request%matrix_sat%step_duration-dt)>1.0e-14_real64 .or. &
        abs(request%rapid%step_duration-dt)>1.0e-14_real64)return
 
-    call evaluate_unsat_absorption(request%unsaturated,result%unsaturated)
+    unsaturated_request=request%unsaturated
+    if(request%consistent_matrix_phase)then
+      unsaturated_request%sorptivity%perched_active=.false.
+      unsaturated_request%sorptivity%matrix_top_saturated_node=n+1
+    endif
+    call evaluate_unsat_absorption(unsaturated_request,result%unsaturated)
     if(.not.result%unsaturated%valid)return
+    if(request%consistent_matrix_phase)then
+      do ic=1,n
+        if(request%unsaturated%pressure_head(ic)<0d0)cycle
+        result%unsaturated%sorptivity_amount_cm(:,ic)=0d0
+        result%unsaturated%darcy_amount_cm(:,ic)=0d0
+        result%unsaturated%selected_amount_cm(:,ic)=0d0
+        result%unsaturated%selected_rate_cm_per_day(:,ic)=0d0
+        result%unsaturated%selected_by_sorptivity(:,ic)=.false.
+        result%unsaturated%end_event(:,ic)=.true.
+      enddo
+    endif
 
-    call evaluate_saturated_sources(request%interflow_sat,request%matrix_sat,result%saturated)
+    call evaluate_saturated_sources(request%interflow_sat,request%matrix_sat,result%saturated,request%consistent_matrix_phase)
     if(.not.result%saturated%valid)return
 
     call evaluate_rapid_drain(request%rapid,result%rapid)

@@ -484,6 +484,7 @@ contains
         result%status=MACRO_RUNTIME_FAILED
         return
       end if
+      if(rate_template%consistent_matrix_phase)history_local%matrix_top_saturated_node=accepted_macro%num_nodes+1
       call apply_sorptivity_history_update(history_local,accepted_macro,raw_rates%unsaturated, &
            result%macropore_candidate,ok)
       if(.not.ok)then
@@ -639,6 +640,7 @@ contains
       result%status=MACRO_RUNTIME_FAILED
       return
     end if
+    if(rate_template%consistent_matrix_phase)history_local%matrix_top_saturated_node=accepted_macro%num_nodes+1
     call apply_sorptivity_history_update(history_local,accepted_macro,raw_rates%unsaturated, &
          result%macropore_candidate,ok)
     if(.not.ok)then
