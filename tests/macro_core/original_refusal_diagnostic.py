@@ -22,6 +22,7 @@ def main():
   argv+=['','phase-transfer']
  r=dict(scope='Single original actual first refusal interval from exact accepted native owner; IO-only diagnostics, unchanged physics/budgets, hard20s native cap. Refusal is not qualification.',optimization=build['optimization'],failed_receipt_sha256=sha(a.failed),build_receipt_sha256=sha(a.build),origin_sha256=sha(origin),start=start,end=end,complete=False)
  r['source_window_step_proposal']=build.get('source_window_step_proposal',False)
+ r['parameter_id']=509701 if a.matrix_phase_transfer else struct.unpack_from('<q',raw,24)[0]
  if a.frozen_perched_bottom:r['scope']='Eight frozen constitutive-consistent probes across actual perched bottom geometry; finite gap reproduction only, no hydraulic timestep or physical correction qualification.'
  if a.matrix_phase_transfer:r['scope']='Explicit typed physical transfer from original509601owner to fresh certified509701at same clock, then one original refused interval; not own restart or original-initial period.'
  try:r['run']=command(argv,out,20);r['outcome']='COMPLETED'if r['run']['returncode']==0 else'MODEL_REFUSAL'
@@ -30,6 +31,8 @@ def main():
   for stream,content in [('stdout',e.stdout),('stderr',e.stderr)]:
    (out/(stream+'.bin')).write_bytes(content if isinstance(content,bytes)else(content or '').encode())
  r['complete']=r['outcome']=='COMPLETED';r['files']={f.name:dict(bytes=f.stat().st_size,sha256=sha(f))for f in out.glob('*.bin')}
+ r['audits_complete']=False
+ (out/'result.json').write_text(json.dumps(r,indent=2)+'\n')
  assert origin.read_bytes()==raw
  if a.matrix_phase_transfer:
   assert(out/'diagnostic.bin-source-model.bin').read_bytes()==raw
@@ -48,5 +51,6 @@ def main():
   assert(out/'diagnostic.bin-before.bin').read_bytes()==(out/'diagnostic.bin-after.bin').read_bytes()==raw
   assert'PERCHED_BOTTOM_GAP_REPRODUCED'in r['run']['stdout']and'ANDELST_BOOTSTRAP_MASS'not in r['run']['stdout']
   r['physical_correction_qualified']=False
+ r['audits_complete']=True
  (out/'result.json').write_text(json.dumps(r,indent=2)+'\n');print(build['optimization'],r['outcome'],r['run'].get('seconds'))
 if __name__=='__main__':main()
