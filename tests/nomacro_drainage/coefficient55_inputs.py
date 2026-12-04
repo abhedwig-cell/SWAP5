@@ -37,10 +37,18 @@ def create(output):
    for key,value in temperature.items():
     assert not re.search(r'(?mi)^\s*'+key+r'\s*=',text);text+='\n'+key+' = '+value+'\n'
   (work/'swap.swp').write_bytes(text.encode('cp1252'))
+  crop_changes={}
+  if (selectors['SWHEA'],selectors['SWCALT'])!=(1,2):
+   # Original physical oxygen2 requires numerical heat. These explicitly
+   # controlled alternative-thermal inputs select original oxygen0 instead;
+   # this is a declared physical option, never an automatic runtime fallback.
+   for crop in work.glob('*.crp'):
+    raw=crop.read_bytes();body,count=re.subn(r'(?mi)^(\s*SWOXYGEN\s*=\s*)2\b',r'\g<1>0',raw.decode('cp1252'));assert count==1
+    crop.write_bytes(body.encode('cp1252'));crop_changes[crop.name]=dict(selector='SWOXYGEN',before=2,after=0,original_sha256=H(raw),controlled_sha256=H(crop.read_bytes()),reason='Explicit original oxygen0 software composition; oxygen2 without numerical heat remains an original refusal, not a migrated feature')
   if bottom==6:(work/'swap.bbc').write_bytes(b'* Controlled original closed-boundary composition; not a new field dataset.\nSWBOTB = 6\n')
   inventory={p.relative_to(work).as_posix():H(p.read_bytes()) for p in work.rglob('*') if p.is_file()}
-  assert all(inventory[k]==digest for k,digest in context['input_inventory'].items() if k not in ['swap.swp','swap.bbc'])
-  result['rows'].append(dict(name=name,selectors=selectors,bottom=bottom,inventory=inventory,coefficient_arrays_and_scalar_files_unchanged=True,original_weather_and_crop_bytes_unchanged=True))
+  assert all(inventory[k]==digest for k,digest in context['input_inventory'].items() if k not in ['swap.swp','swap.bbc'] and k not in crop_changes)
+  result['rows'].append(dict(name=name,selectors=selectors,bottom=bottom,inventory=inventory,coefficient_arrays_and_scalar_files_unchanged=True,original_weather_bytes_unchanged=True,crop_changes=crop_changes,original_crop_bytes_unchanged=not crop_changes))
  (output/'SOURCE.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8');return result
 
 if __name__=='__main__':
