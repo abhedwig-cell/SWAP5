@@ -2,7 +2,7 @@
 
 Each native route has a hard20s wall-clock limit; no period/campaign runner.
 """
-import argparse,importlib.util,json,math,re,struct,shutil,subprocess,os
+import argparse,importlib.util,json,re,struct,subprocess,os
 from pathlib import Path
 from run import ROOT,FC,command,sha
 
@@ -10,7 +10,6 @@ def main():
     p=argparse.ArgumentParser()
     for key in ('cache','initial','request','build-dir','result-dir'):p.add_argument('--'+key,type=Path,required=True)
     p.add_argument('--opt',choices=['O0','O2'],required=True)
-    p.add_argument('--reuse-build',type=Path)
     p.add_argument('--diagnose',action='store_true')
     p.add_argument('--original-criteria',action='store_true',help='Separate original input-policy comparison; strict failure remains retained')
     a=p.parse_args();build=a.build_dir.resolve();out=a.result_dir.resolve()
@@ -83,14 +82,19 @@ def main():
     rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in [*flags,*[x['object'] for x in result['objects']],'-o',exe]))
     c=command([FC,'@'+str(rsp)],build);result['link']=c;persist();assert c['returncode']==0,c
     result.update(build_complete=True,flags=flags,executable=str(exe),executable_sha256=sha(exe),changed_public_modules=sorted(changed));persist()
-    for mode in (('mapping','original-direct','original-cold') if a.original_criteria else ('mapping','direct','cold')):
-        try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),out/'initial-native.bin'],out,20)
+    modes=('mapping','original-direct','original-cold','original-small','original-retry','original-split-write','original-split-read') if a.original_criteria else ('mapping','direct','cold')
+    for mode in modes:
+        capsule=out/('split-checkpoint.bin' if 'split-' in mode else ('initial-native.bin' if mode in ('direct','cold','original-direct','original-cold') else mode+'-initial.bin'))
+        try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),capsule],out,20)
         except subprocess.TimeoutExpired as e:
             c=dict(returncode=None,censored=True,limit_seconds=20,stdout=str(e.stdout),stderr=str(e.stderr))
         result['runs'][mode]=c;persist();print(a.opt,mode,c['returncode'],c.get('stdout','')[-2200:],c.get('stderr','')[-2200:],flush=True)
         if c['returncode']!=0:return
     prefix='original-' if a.original_criteria else ''
     assert (out/(prefix+'direct-final.bin')).read_bytes()==(out/(prefix+'cold-final.bin')).read_bytes()
+    if a.original_criteria:
+        assert (out/'original-small-final.bin').read_bytes()==(out/'original-retry-final.bin').read_bytes()
+        assert (out/'original-split-write-final.bin').read_bytes()==(out/'original-split-read-final.bin').read_bytes()
     result.update(complete=True,files={x.name:dict(bytes=x.stat().st_size,sha256=sha(x)) for x in out.glob('*.bin')});persist()
     (build/'build.json').write_text(json.dumps(result,indent=2)+'\n')
 if __name__=='__main__':main()

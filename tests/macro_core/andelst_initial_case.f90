@@ -47,11 +47,12 @@ program andelst_initial_case
   type(b110_default_mvg_provider_t)::hyd
   type(fmr_serialized_physical_observation_t)::obs
   class(transaction_state_t),allocatable::snapshot
-  real(real64)::theta(n),k(n),cap(n),dk(n),smax(n),alpha(n),parallel(n),dt,mr,wr,h,e,md,wd,elapsed
+  class(transaction_state_t),allocatable::stage_snapshot
+  real(real64)::theta(n),k(n),cap(n),dk(n),smax(n),alpha(n),parallel(n),dt,mr,wr,h,e,md,wd,elapsed,tstart
   real(real64),allocatable::dynamic(:),subsidence(:)
   integer(int64)::request_header(8)
   real(real64)::r(18),root(n),drain(1,n),ssdi(n),source(n),sink(n),original_f(n)
-  integer::u,i,l,status
+  integer::u,i,l,status,stage,stage_count
   logical::ok,available,did_commit
   character(1024)::packet,request_path,output,capsule
   character(32)::mode
@@ -127,7 +128,7 @@ program andelst_initial_case
   physical%macropore%absorption_time=o_absorption_time
   call canonicalize_macropore_standard_storage(physical%macropore,1,o_z,o_dz,storage,ok)
   call require(ok,'initial native storage canonical')
-  if(index(trim(mode),'cold')==0)then
+  if(index(trim(mode),'cold')==0.and.index(trim(mode),'split-read')==0)then
     call fmr_new_b110_committed_state(owner,509001_int64,physical,0d0,ok)
     call require(ok,'initial FMR owner')
   endif
@@ -147,15 +148,14 @@ program andelst_initial_case
   call require(status==FMR_CAUCHY3_OK,'original Cauchy resistance and first two table dates')
   write(*,*)'ANDELST_INITIAL_MAPPING_PASS ',n,nd,sum(o_dz*o_matrix_area*o_theta),sum(o_water),r(3),sum(root)
   if(trim(mode)=='mapping')stop
-  if(index(trim(mode),'cold')>0)then
+  if(index(trim(mode),'cold')>0.or.index(trim(mode),'split-read')>0)then
     ! A fresh process imports the exact initial FMR owner, with no legacy caches.
     call read_fmr_macropore_standard_restart(trim(capsule),column,template,p%parameter_set_id,p%macropore,owner,status)
     call require(status==0,'cold original initial state')
-  else
+  else if(index(trim(mode),'split-write')==0)then
     call write_fmr_macropore_standard_restart(trim(capsule),column,template,p%parameter_set_id,p%macropore,owner,status)
     call require(status==0,'write original initial native state')
   endif
-  call fmr_capture_checkpoint(owner,checkpoint,ok);call require(ok,'initial checkpoint')
   config%transaction%temporal_mode=TX_TEMPORAL_EXTERNAL_FULL_HALF
   config%transaction%temporal_tolerance=1d0;config%transaction%mass_tolerance=1d-9
   config%transaction%retry_scale=.5d0;config%transaction%max_retries=4
@@ -165,7 +165,35 @@ program andelst_initial_case
   policy%solver_mass_tolerance_cm=1d-9;policy%internal_exchange_tolerance_cm=1d-9
   call backend%initialize(top);call backend%configure_macropore_policy(policy,ok)
   call require(ok,'qualified core policy')
-  call backend%run_trial(column,template,p,owner,f,config,0d0,dt,checkpoint,result,candidate,diagnostics, &
+  tstart=0d0;stage_count=1
+  if(index(trim(mode),'split-')>0)dt=.5d0*r(2)
+  if(index(trim(mode),'split-read')>0)tstart=dt
+  if(index(trim(mode),'split-write')>0)stage_count=2
+  if(trim(mode)=='original-small'.or.trim(mode)=='original-retry')dt=.5d0*r(2)
+  if(trim(mode)=='original-retry')then
+    call fmr_capture_checkpoint(owner,checkpoint,ok);call require(ok,'rejection checkpoint')
+    p%max_iterations=1;config%transaction%max_retries=0
+    call backend%run_trial(column,template,p,owner,f,config,0d0,r(2),checkpoint,result,candidate,diagnostics)
+    call require(.not.result%completed.and..not.candidate%ready().and.diagnostics%headcalc_calls>0,'actual larger nonlinear rejection')
+    call owner%snapshot(snapshot,available);call require(available,'rejected owner snapshot')
+    select type(s=>snapshot)
+    type is(fmr_b110_physical_state_t)
+      call require(all(s%pressure_head==physical%pressure_head).and.all(s%water_content==physical%water_content), &
+        'larger rejection restores matrix authority')
+      call require(s%macropore%same_values(physical%macropore),'larger rejection restores macro authority')
+    class default
+      error stop 'unexpected rejection owner'
+    end select
+    deallocate(snapshot)
+    write(*,*)'ANDELST_LARGER_REJECT_ROLLBACK_PASS ',diagnostics%headcalc_calls
+    p%max_iterations=30;config%transaction%max_retries=4
+    call backend%initialize(top);call backend%configure_macropore_policy(policy,ok)
+    call require(ok,'independent retry policy reset')
+  endif
+  do stage=1,stage_count
+  call owner%snapshot(stage_snapshot,available);call require(available,'stage origin snapshot')
+  call fmr_capture_checkpoint(owner,checkpoint,ok);call require(ok,'stage checkpoint')
+  call backend%run_trial(column,template,p,owner,f,config,tstart,tstart+dt,checkpoint,result,candidate,diagnostics, &
     trace_accepted_water_flux_substeps=.true.)
   obs=backend%observation()
   write(*,*)'ANDELST_INITIAL_TRIAL ',result%completed,result%status,diagnostics%headcalc_calls, &
@@ -175,12 +203,23 @@ program andelst_initial_case
   call owner%snapshot(snapshot,available);call require(available,'precommit owner')
   select type(s=>snapshot)
   type is(fmr_b110_physical_state_t)
-    call require(all(s%pressure_head==o_heads).and.all(s%water_content==o_theta),'trial preserves matrix owner')
-    call require(s%macropore%same_values(physical%macropore),'trial preserves complete macro owner')
+    select type(b=>stage_snapshot)
+    type is(fmr_b110_physical_state_t)
+      call require(all(s%pressure_head==b%pressure_head).and.all(s%water_content==b%water_content),'trial preserves matrix owner')
+      call require(s%macropore%same_values(b%macropore),'trial preserves complete macro owner')
+      if(result%completed)then
+        call require(obs%accepted_water_flux_trace_available,'stage accepted trace available')
+        associate(a=>obs%accepted_water_flux_substeps(1))
+          call require(all(b%water_content==a%water_start),'trace starts at authoritative matrix state')
+          call require(all(b%macropore%water_domain_cp==a%macropore_water_start),'trace starts at authoritative macro state')
+        end associate
+      endif
+    end select
   class default
     error stop 'unexpected owner'
   end select
   deallocate(snapshot)
+  deallocate(stage_snapshot)
   if(.not.result%completed)then
     call require(.not.candidate%ready(),'rejected trial has no candidate')
     write(*,*)'ANDELST_INITIAL_REJECT_OWNER_PRESERVED'
@@ -190,7 +229,7 @@ program andelst_initial_case
     obs%solver_equation_residual<=p%compartment_balance_tolerance,'full local residual at selected policy')
   call require(result%mass%complete.and.abs(result%mass%residual)<=1d-9,'complete global mass')
   call require(obs%accepted_water_flux_trace_available,'actual accepted flux trace')
-  elapsed=0d0
+  elapsed=tstart
   do i=1,size(obs%accepted_water_flux_substeps)
     associate(a=>obs%accepted_water_flux_substeps(i))
       call require(a%t0==elapsed,'accepted chronology');elapsed=a%t1;h=a%t1-a%t0
@@ -204,9 +243,26 @@ program andelst_initial_case
       call require(all(a%root_sink==root),'original unscaled root sink')
     end associate
   enddo
-  call require(elapsed==dt,'accepted trace covers first original request')
+  call require(elapsed==tstart+dt,'accepted trace covers selected original request interval')
   call backend%commit_trial_candidate(owner,candidate,diagnostics,did_commit,status)
   call require(did_commit,'commit accepted state')
+  call owner%snapshot(snapshot,available);call require(available,'committed stage snapshot')
+  select type(s=>snapshot)
+  type is(fmr_b110_physical_state_t)
+    associate(a=>obs%accepted_water_flux_substeps(size(obs%accepted_water_flux_substeps)))
+      call require(all(s%water_content==a%water_end),'trace ends at committed matrix state')
+      call require(all(s%macropore%water_domain_cp==a%macropore_water_end),'trace ends at committed macro state')
+    end associate
+  class default
+    error stop 'unexpected committed owner'
+  end select
+  deallocate(snapshot)
+  if(index(trim(mode),'split-write')>0.and.stage==1)then
+    call write_fmr_macropore_standard_restart(trim(capsule),column,template,p%parameter_set_id,p%macropore,owner,status)
+    call require(status==0,'native accepted-state checkpoint within original forcing window')
+  endif
+  tstart=tstart+dt
+  enddo
   call write_fmr_macropore_standard_restart(trim(output),column,template,p%parameter_set_id,p%macropore,owner,status)
   call require(status==0,'final native state')
   write(*,*)'ANDELST_INITIAL_PASS ',result%mass%residual
