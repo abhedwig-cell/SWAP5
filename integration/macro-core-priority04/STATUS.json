@@ -2,7 +2,7 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "CONTINUOUS_DARCY_ORIGINAL_DAY67_OWN_NATIVE_AND_ROLLBACK_QUALIFIED_FULL_PERIOD_OPEN",
+  "status": "ORIGINAL_WATER_TO_DAY231_QUALIFIED_CERTIFIED_NATIVE_AND_HARVEST_SETTLEMENT_OPEN",
   "scope": "Actual same509401physical model and origin-aware original rain/crop/weather/drainage application from original initial state. Complete first67water days plus postday67DTMAX, authentic daily source/calendar transitions and exact own native65/66/67cold. Not a full480dayperiod, full heat, harvest/output history, independent application or canonical admission claim.",
   "invariants_affected": [
     1,
@@ -100,7 +100,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Finish fixed original trajectory to preharvest with original-initial guard. Bound harvest/output settlement through existing zero-duration kernel endpoint event; no second runtime.",
+  "next_action": "Qualify explicit certified native4identity with no kernel guard bypass; positive canopy endpoint, own cold and negative grid/certificate controls, then fresh certified original full-period trajectory.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -1287,6 +1287,30 @@
         "rollback_smaller_retry_and_cold": true
       }
     ],
+    "full_period_pass": false
+  },
+  "continuous_preharvest": {
+    "receipt": "integration/macro-complete01/PRIORITY04_CONTINUOUS_PREHARVEST_RECEIPT.json",
+    "statistics": [
+      {
+        "optimization": "O0",
+        "original_endpoint_days": 231.002,
+        "daily_routes": 164,
+        "max_daily_native_seconds": 5.891197599936277,
+        "max_global_observed_residual_cm": 2.0661111710396085e-11,
+        "final_global_inventory_residual_cm": 2.0618062812616245e-11
+      },
+      {
+        "optimization": "O2",
+        "original_endpoint_days": 231.002,
+        "daily_routes": 164,
+        "max_daily_native_seconds": 3.2883887998759747,
+        "max_global_observed_residual_cm": 2.0661111710396085e-11,
+        "final_global_inventory_residual_cm": 2.0618062812616245e-11
+      }
+    ],
+    "physical_id": 509601,
+    "certified_kernel_identity": false,
     "full_period_pass": false
   }
 }
