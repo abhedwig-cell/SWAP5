@@ -163,7 +163,7 @@ program andelst_initial_case
   if(len_trim(trajectory_end_text)>0)then
     read(trajectory_end_text,*,iostat=status)selected_end
     call require(status==0.and.selected_end>2d0.and. &
-      (selected_end<232d0.or.(trim(canopy_boundary_option)=='harvest-endpoints'.and.selected_end<=480d0)), &
+      (selected_end<232d0.or.(trim(canopy_boundary_option)=='harvest-endpoints'.and.selected_end<=481d0)), &
       'declared original trajectory and harvest scope')
   endif
   call get_command_argument(16,crop_packet);call get_command_argument(17,weather_prefix);call get_command_argument(18,cauchy_packet)
@@ -325,7 +325,8 @@ program andelst_initial_case
     if(trim(rain_clock_option)=='origin-aware-rain-clock')then
       rain_clock_origin=r(1);rain_epoch=0d0;rain_window_id_base=1000000000_int64
     endif
-    call read_swap_detailed_rain_files([rain_first,rain_second],35795d0,36275d0,rain,status, &
+    call read_swap_detailed_rain_files([rain_first,rain_second],35795d0, &
+      merge(36276d0,36275d0,trim(canopy_boundary_option)=='harvest-endpoints'),rain,status, &
       clock_origin_t1900=rain_clock_origin)
     call require(status==SWAP_RAIN_FILE_OK,'source detailed rainfall owner')
     call rain%segment(rain_epoch,rain_epoch+1d0,rain_until,gross_rain,status)
@@ -804,6 +805,7 @@ contains
     real(real64),intent(in)::time
     call resolve_original_fixed_crop_day(daily_crop,time,o_z-.5d0*o_dz,daily_view,daily_etref,status)
     call require(status==0.and.daily_view%valid,'fixed crop daily forcing view')
+    f%substep_root%parameters=daily_crop%roots
     canopy%crop_emerged=daily_view%canopy%crop_emerged;canopy%vegetation_cover_fraction=daily_view%canopy%vegetation_cover_fraction
     canopy%crop_factor=daily_view%canopy%crop_factor;canopy%co2_transpiration_factor=1d0
     call evaluate_daily_atmospheric_demand(demand_parameters,weather,daily_etref,canopy,dry_demand,status)
