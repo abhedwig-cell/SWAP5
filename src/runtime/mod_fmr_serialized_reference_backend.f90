@@ -4370,7 +4370,15 @@ contains
         end if
         if (self%frost_active.or.self%snow_active) return
         if (self%rutter_active.or.self%macropore_active)then
-          if(.not.(self%rutter_active.and.self%soil_temperature_active.and.self%accepted_water_flux_trace_enabled.and. &
+          ! A plain standard macro column can use the existing hydraulic-origin
+          ! Feddes owner without acquiring canopy or thermal process state.
+          ! Keep the older combined route and every unsupported-store guard.
+          if(.not.(self%macropore_active.and..not.self%rutter_active.and..not.self%soil_temperature_active.and. &
+             self%accepted_water_flux_trace_enabled.and..not.self%black_evaporation_active.and. &
+             .not.self%boesten_evaporation_active.and..not.self%weather_surface_active.and. &
+             self%solute_state_layout_id==FMR_SOLUTE_STATE_LAYOUT_NONE.and. &
+             .not.forcing%substep_root%parameters%empirical_oxygen_enabled).and. &
+             .not.(self%rutter_active.and.self%soil_temperature_active.and.self%accepted_water_flux_trace_enabled.and. &
              ((self%macropore_active.and.self%boesten_evaporation_active).or. &
               (self%black_evaporation_active.and..not.self%macropore_active))))return
           if(forcing%substep_root%parameters%empirical_oxygen_enabled.and. &

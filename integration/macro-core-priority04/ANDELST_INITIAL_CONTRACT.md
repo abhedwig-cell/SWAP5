@@ -37,3 +37,22 @@ from an exact initial native FMR envelope in O0/O2, maximum20s per native route.
 Require independent mass, original unscaled roots and bit-exact final envelopes.
 Retain all prior rejections. MACRO_CORE_READY and historical/equivalence claims
 remain open regardless of this one hydraulic request's outcome.
+
+## Root ownership follow-up
+
+The source-backed first crop request has30rooted cells, Feddes drought option1,
+no empirical oxygen, salinity, compensation or frost, and potential transpiration
+0.0021831027288781875cm/day. Its per-node initial sink is reproduced bit exactly
+by the existing committed-state root process. A first actual composition attempt
+was refused before any solve because the substep-root composition guard required
+Rutter plus heat for every macro route. Preserve this negative result.
+
+Extend only the plain standard-macro, accepted-water-trace composition to the
+existing substep root owner, with no canopy, heat, evaporation-history, weather
+surface or salt state and no empirical oxygen. Existing root/frost/compensation,
+top-input and all unsupported-process guards remain. Root forcing is held over
+the original first prepared window; actual sinks are recomputed from each atomic
+step's immutable hydraulic origin. Root uptake enters once as a column-area sink.
+No second crop/runtime is added. Reuse unchanged component evidence and test the
+same mapping, paired mass, real rejection/retry and accepted cold restart in O0/O2.
+No evolving crop/weather/historical-period claim follows from this short window.

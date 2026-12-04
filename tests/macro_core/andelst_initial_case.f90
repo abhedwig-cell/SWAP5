@@ -22,6 +22,10 @@ program andelst_initial_case
   use mod_fmr_legacy_cauchy_bottom_boundary_provider,only:FMR_CAUCHY3_OK
   use mod_fixed_flux_top_boundary_provider,only:fixed_flux_top_boundary_provider_t
   use mod_fmr_macropore_standard_restart_file
+  use mod_fmr_root_uptake_process_binding,only:fmr_root_uptake_crop_input_t,fmr_root_uptake_binding_diagnostics_t, &
+    fmr_evaluate_committed_root_uptake,FMR_ROOT_UPTAKE_BINDING_OK
+  use mod_root_water_uptake_process,only:root_water_uptake_parameters_t,root_water_uptake_flux_result_t, &
+    root_water_uptake_diagnostics_t
   implicit none
   ! Generated declarations and read statements follow the hashed source schema.
   include 'original_packet_declarations.inc'
@@ -46,18 +50,27 @@ program andelst_initial_case
   type(b110_default_mvg_parameters_t),target::hp
   type(b110_default_mvg_provider_t)::hyd
   type(fmr_serialized_physical_observation_t)::obs
+  type(root_water_uptake_parameters_t)::root_parameters
+  type(root_water_uptake_flux_result_t)::root_flux
+  type(root_water_uptake_diagnostics_t)::root_diagnostics
+  type(fmr_root_uptake_crop_input_t)::crop_input
+  type(fmr_root_uptake_binding_diagnostics_t)::root_binding
   class(transaction_state_t),allocatable::snapshot
   class(transaction_state_t),allocatable::stage_snapshot
   real(real64)::theta(n),k(n),cap(n),dk(n),smax(n),alpha(n),parallel(n),dt,mr,wr,h,e,md,wd,elapsed,tstart
   real(real64),allocatable::dynamic(:),subsidence(:)
   integer(int64)::request_header(8)
+  integer(int64)::root_header(12)
+  real(real64)::root_scalars(12)
+  real(real64),allocatable::root_fraction(:)
   real(real64)::r(18),root(n),drain(1,n),ssdi(n),source(n),sink(n),original_f(n)
   integer::u,i,l,status,stage,stage_count
-  logical::ok,available,did_commit
-  character(1024)::packet,request_path,output,capsule
+  logical::ok,available,did_commit,root_feedback
+  character(1024)::packet,request_path,output,capsule,root_packet
   character(32)::mode
   call get_command_argument(1,packet);call get_command_argument(2,request_path)
   call get_command_argument(3,mode);call get_command_argument(4,output);call get_command_argument(5,capsule)
+  call get_command_argument(6,root_packet);root_feedback=len_trim(root_packet)>0
   open(newunit=u,file=trim(packet),access='stream',form='unformatted',status='old',action='read')
   include 'original_packet_reads.inc'
   close(u)
@@ -142,6 +155,31 @@ program andelst_initial_case
   column%backend_id=FMR_BACKEND_SERIALIZED_REFERENCE
   f%top_flux=r(3);f%top_head=r(4);f%bottom_flux=r(5);f%bottom_head=r(6)
   f%root_extraction_sink=root;f%drainage_flux_by_level=drain;f%subsurface_irrigation_source=ssdi
+  if(root_feedback)then
+    open(newunit=u,file=trim(root_packet),access='stream',form='unformatted',status='old',action='read')
+    read(u)root_header,root_scalars
+    call require(all(root_header==[112_int64,30_int64,12_int64,1_int64,0_int64,0_int64,0_int64,0_int64,1_int64,0_int64,1_int64,1_int64]), &
+      'original first crop root process selection')
+    allocate(root_fraction(int(root_header(2))+1));read(u)root_fraction;close(u)
+    root_parameters%active_nodes=n;root_parameters%hlim3l=root_scalars(3)
+    root_parameters%hlim3h=root_scalars(4);root_parameters%hlim4=root_scalars(5)
+    root_parameters%adcrl=root_scalars(6);root_parameters%adcrh=root_scalars(7)
+    root_parameters%empirical_oxygen_enabled=.false.
+    crop_input%crop_emerged=.true.;crop_input%potential_transpiration=root_scalars(1)
+    crop_input%rooted_nodes=int(root_header(2));crop_input%cumulative_root_fraction=root_fraction
+    ! Map from the actual committed owner, not a copied hypothetical head array.
+    if(index(trim(mode),'cold')==0.and.index(trim(mode),'split-read')==0)then
+      call fmr_evaluate_committed_root_uptake(owner,root_parameters,crop_input,root_flux,root_diagnostics,root_binding)
+      call require(root_binding%status==FMR_ROOT_UPTAKE_BINDING_OK,'original root process maps through committed state')
+      call require(all(root_flux%root_extraction_sink==root),'original initial per-node root extraction exact')
+      write(*,*)'ANDELST_ORIGINAL_ROOT_MAPPING_PASS ',crop_input%rooted_nodes,root_flux%actual_uptake_total
+    endif
+    allocate(f%substep_root);f%substep_root%parameters=root_parameters
+    f%substep_root%request%potential_transpiration=crop_input%potential_transpiration
+    f%substep_root%request%rooted_nodes=crop_input%rooted_nodes
+    f%substep_root%request%cumulative_root_fraction=root_fraction
+    f%root_extraction_sink=0d0
+  endif
   allocate(f%legacy_swbotb3_implicit_control)
   call f%legacy_swbotb3_implicit_control%initialize_table(0d0,r(1),[r(1),r(1)+1d0], &
     [-80.9d0,-80.5d0],r(8),.true.,status)
@@ -241,6 +279,7 @@ program andelst_initial_case
       write(*,*)'ANDELST_INITIAL_BALANCE ',i,mr,wr,md,wd,e
       call require(abs(mr)<=1d-10.and.abs(wr)<=1d-10,'independent matrix and macro balances')
       call require(all(a%root_sink==root),'original unscaled root sink')
+      if(root_feedback)call require(a%substep_root_available,'root owner actually reevaluated at accepted substep')
     end associate
   enddo
   call require(elapsed==tstart+dt,'accepted trace covers selected original request interval')

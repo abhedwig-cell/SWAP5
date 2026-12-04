@@ -12,6 +12,7 @@ def main():
     p.add_argument('--opt',choices=['O0','O2'],required=True)
     p.add_argument('--diagnose',action='store_true')
     p.add_argument('--original-criteria',action='store_true',help='Separate original input-policy comparison; strict failure remains retained')
+    p.add_argument('--root-context',type=Path,help='Exact source-backed root packet; use existing committed/substep root owner')
     a=p.parse_args();build=a.build_dir.resolve();out=a.result_dir.resolve()
     if a.diagnose:os.environ['SWAP5_DIAG_MACRO_TEMPORAL']='1'
     for x in (build,out):assert x!=ROOT and ROOT not in x.parents
@@ -40,10 +41,19 @@ def main():
     result=dict(scope='Original initial112cell5domain hydraulic request; not integral weather/crop/Andelst equivalence',criteria='original-input' if a.original_criteria else 'strict-core-fixture1e-12',diagnostic_instrumentation=a.diagnose,optimization=a.opt,compiler_sha256=sha(FC),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),initial_receipt_sha256=sha(a.initial),request_receipt_sha256=sha(a.request),packet_sha256=sha(packet),request_sha256=sha(rhs),cache_sha256=sha(a.cache),objects=[],runs={},complete=False)
     def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     changed=set()
-    for i,old in enumerate(prior['objects']):
+    rows=list(prior['objects'])
+    probe='tests/macro_core/andelst_initial_case.f90';stub='tests/macro_core/science03_fmr_material_stubs.f90'
+    ordered,_=dep.strict_closure(ROOT,['src/runtime/mod_fmr_root_uptake_process_binding.f90'],[stub])
+    old_sources={x['source'] for x in rows}
+    additions=[dict(source=x.relative_to(ROOT).as_posix()) for x in ordered if x.relative_to(ROOT).as_posix() not in old_sources and x.relative_to(ROOT).as_posix()!=probe]
+    # Keep the existing verified coherent180-unit pool; insert only new process
+    # binding dependencies immediately before its caller, in module order.
+    rows=rows[:-1]+additions+rows[-1:]
+    for i,old in enumerate(rows):
         label=old['source'].replace('tests/macro_complete01/','tests/macro_core/')
         if label.endswith('priority04_core_case.f90'):label='tests/macro_core/andelst_initial_case.f90'
-        source=ROOT/label;body=source.read_text();assert sha(old['object'])==old['object_sha256']
+        source=ROOT/label;body=source.read_text()
+        if 'object' in old:assert sha(old['object'])==old['object_sha256']
         if a.diagnose and label.endswith('/headcalc.f90'):
             marker='!     save sump voor next iteration'
             assert body.count(marker)==1
@@ -65,7 +75,7 @@ def main():
                 body=re.sub(r'(real\(8\), parameter :: '+name+r'\([^\n]*?\) = )[^\n]+',lambda m:m[1]+'['+','.join(format(v,'.17e').replace('e','d') for v in data[key])+']',body)
             source=build/Path(label).name;source.write_text(body)
         modules=[x.lower() for x in dep.MODULE_RE.findall(body)];imports={x.lower() for x in dep.USE_RE.findall(body)}
-        if sha(source)!=old['source_sha256'] or imports&changed:
+        if sha(source)!=old.get('source_sha256') or imports&changed:
             snapshot=build/Path(label).name
             if source!=snapshot:snapshot.write_bytes(source.read_bytes())
             obj=build/(str(i).zfill(3)+'-'+source.stem+'.o')
@@ -74,18 +84,21 @@ def main():
             result['objects'].append(row);persist();assert c['returncode']==0,c
             row.update(object=str(obj),object_sha256=sha(obj),modules={})
             for name in modules:
-                before=next(x/(name+'.mod') for x in includes if (x/(name+'.mod')).exists());after=build/(name+'.mod')
-                row['modules'][name]=dict(before=sha(before),after=sha(after),exact=sha(before)==sha(after))
-                if sha(before)!=sha(after):changed.add(name)
+                before=next((x/(name+'.mod') for x in includes if (x/(name+'.mod')).exists()),None);after=build/(name+'.mod')
+                row['modules'][name]=dict(before=sha(before) if before else None,after=sha(after),exact=before is not None and sha(before)==sha(after))
+                if before is None or sha(before)!=sha(after):changed.add(name)
         else:result['objects'].append(dict(old,recompiled=False))
     exe=build/'andelst.exe';rsp=build/'link.rsp'
     rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in [*flags,*[x['object'] for x in result['objects']],'-o',exe]))
     c=command([FC,'@'+str(rsp)],build);result['link']=c;persist();assert c['returncode']==0,c
     result.update(build_complete=True,flags=flags,executable=str(exe),executable_sha256=sha(exe),changed_public_modules=sorted(changed));persist()
     modes=('mapping','original-direct','original-cold','original-small','original-retry','original-split-write','original-split-read') if a.original_criteria else ('mapping','direct','cold')
+    if a.root_context:
+        assert sha(a.root_context)==request['root_context']['sha256']
+        result['root_context_sha256']=sha(a.root_context)
     for mode in modes:
         capsule=out/('split-checkpoint.bin' if 'split-' in mode else ('initial-native.bin' if mode in ('direct','cold','original-direct','original-cold') else mode+'-initial.bin'))
-        try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),capsule],out,20)
+        try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),capsule,*([a.root_context] if a.root_context else [])],out,20)
         except subprocess.TimeoutExpired as e:
             c=dict(returncode=None,censored=True,limit_seconds=20,stdout=str(e.stdout),stderr=str(e.stderr))
         result['runs'][mode]=c;persist();print(a.opt,mode,c['returncode'],c.get('stdout','')[-2200:],c.get('stderr','')[-2200:],flush=True)

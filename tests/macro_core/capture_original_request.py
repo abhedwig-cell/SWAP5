@@ -29,8 +29,29 @@ def main():
  write(u)[t1900,dt,qtop,hsurf,qbot,hbot,deepgw,rimlay,nraidt,nird,melt,runon,epd,reva,pond,pondm1,shape_3,hdrain]
  write(u)qrot(1:n),qdra(1:nrlevs,1:n),qssdi(1:n),source,sink,F
  close(u)
+ call dump_original_root_context(n)
  write(*,*)'ORIGINAL_FIRST_REQUEST_NO_NEWTON_OR_COMMIT ',t1900,dt,n,nrlevs
  stop 0
+end subroutine
+
+subroutine dump_original_root_context(n)
+ use,intrinsic::iso_fortran_env,only:int64
+ use MOD_grid,only:botcom
+ use MOD_swap_base,only:swfrost
+ use MOD_meteo,only:ptra
+ use plant_interface,only:sw_drought,sw_oxygen,noddrz,hlim3l,hlim3h,hlim4,rd,fl_cropemergence
+ use MOD_cropdevelopment,only:adcrh,adcrl,hlim1,hlim2u,hlim2l,sw_oxygentype,sw_salinity, &
+   sw_compensate,sw_stressor,alphacrit,dcritrtz,cumdens_top
+ implicit none
+ integer,intent(in)::n
+ integer::u
+ open(newunit=u,file='root-context.bin',access='stream',form='unformatted',status='new',action='write')
+ write(u)[int(n,int64),int(noddrz,int64),int(botcom(1),int64),int(sw_drought,int64),int(sw_oxygen,int64), &
+   int(sw_oxygentype,int64),int(sw_salinity,int64),int(sw_compensate,int64),int(sw_stressor,int64), &
+   int(swfrost,int64),merge(1_int64,0_int64,fl_cropemergence),1_int64]
+ write(u)[ptra,rd,hlim3l,hlim3h,hlim4,adcrl,adcrh,hlim1,hlim2u,hlim2l,alphacrit,dcritrtz]
+ write(u)cumdens_top(1:noddrz+1)
+ close(u)
 end subroutine
 """
  helper=build/'request_export.f90';helper.write_text(header);headbody=(original/'headcalc.f90').read_text(encoding='cp1252');assert headbody.count('   call vector_F(1, hgrad)')==1;headbody=headbody.replace('   call vector_F(1, hgrad)','   call vector_F(1, hgrad)\n   call dump_original_request(numnod,source(1:numnod),sink(1:numnod),F(1:numnod))',1);head=build/'headcalc.f90';head.write_text(headbody,encoding='cp1252')
@@ -44,7 +65,14 @@ end subroutine
  exe=build/'capture.exe';rsp=build/'link.rsp';rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in [*linked,*new,tt/'libttutil.a','-o',exe]));c=command([FC,'@'+str(rsp)],build);result['link']=c;persist();assert c['returncode']==0,c
  case=build/'case';shutil.copytree(original.parents[1]/'distribution/SWAP_4.3.1/cases/3.macroporeflow',case);c=command([exe,'./swap.swp'],case);result['request_preparation']=c;persist();assert c['returncode']==0 and 'ORIGINAL_FIRST_REQUEST_NO_NEWTON_OR_COMMIT' in c['stdout'],c
  assert sha(case/'initial-context.bin')==d['payload_sha256']
- for name in ('initial-context.bin','first-request.bin'):shutil.copyfile(case/name,out/name)
+ for name in ('initial-context.bin','first-request.bin','root-context.bin'):shutil.copyfile(case/name,out/name)
  b=(out/'first-request.bin').read_bytes();h=struct.unpack_from('<8q',b);v=struct.unpack_from('<18d',b,64);assert len(b)==64+144+8*h[0]*(h[1]+5)
- result.update(complete=True,header=list(h),scalars=list(v),payload_sha256=sha(out/'first-request.bin'),initial_state_exact=True,executable_sha256=sha(exe));persist();print(json.dumps(dict(header=h,scalars=v,sha256=result['payload_sha256'])),flush=True)
+ root=(out/'root-context.bin').read_bytes();rh=struct.unpack_from('<12q',root);rv=struct.unpack_from('<12d',root,96)
+ assert len(root)==192+8*(rh[1]+1)
+ result.update(complete=True,header=list(h),scalars=list(v),payload_sha256=sha(out/'first-request.bin'),initial_state_exact=True,executable_sha256=sha(exe),
+   root_context=dict(sha256=sha(out/'root-context.bin'),header=list(rh),scalars=list(rv),
+     header_fields=['nodes','rooted_nodes','upper_layer_bottom','drought_method','oxygen_method','oxygen_type','salinity','compensation','stressor','frost','crop_emerged','format'],
+     scalar_fields=['potential_transpiration','root_depth','hlim3l','hlim3h','hlim4','adcrl','adcrh','hlim1','hlim2u','hlim2l','alphacrit','dcritrtz'],
+     cumulative_root_fraction_offset=192,cumulative_root_fraction_count=rh[1]+1))
+ persist();print(json.dumps(dict(header=h,scalars=v,sha256=result['payload_sha256'],root=result['root_context'])),flush=True)
 if __name__=='__main__':main()
