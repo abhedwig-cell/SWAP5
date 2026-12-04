@@ -97,6 +97,17 @@ def main():
         d['first_original_trajectory_refusal']=dict(receipt='integration/macro-complete01/'+refusal.name,
           archive_sha256=z['archive']['sha256'],actual_end_days=z['actual_end_days'],refusal=z['refusal'],hydraulic_finding=z['hydraulic_finding'])
         d['next_action']=z['next_batch']
+    matrix=LEGACY/'PRIORITY04_MATRIX_ORIGIN_RECEIPT.json'
+    lifecycle=LEGACY/'PRIORITY04_MATRIX_LIFECYCLE_RECEIPT.json'
+    if matrix.exists():
+        m=read(matrix);d['matrix_origin_conductivity']=dict(receipt='integration/macro-complete01/'+matrix.name,
+          archive_sha256=m['archive']['sha256'],scope=m['scope'],statistics=m['statistics'])
+        d['status']='MATRIX_ORIGIN_K_BINDING_SAME_PHYSICAL_CONTEXT_CONVERGES_STANDARD_PRESERVED_FULL_APPLICATION_OPEN'
+        d['next_action']=m['next_batch']
+    if lifecycle.exists():
+        lc=read(lifecycle);d['matrix_origin_lifecycle']=dict(receipt='integration/macro-complete01/'+lifecycle.name,
+          archive_sha256=lc['archive']['sha256'],scope=lc['scope'],statistics=lc['statistics'])
+        d['next_action']=lc['next_batch']
     write(p,d)
     p=integration/'CANONICAL_INPUT_SOURCE_RECONCILIATION.json';d=read(p)
     d['feature_source_delta']={x:hashlib.sha256((ROOT/x).read_bytes()).hexdigest() for x in paths};write(p,d)
@@ -125,5 +136,9 @@ def main():
       outcome=q['outcome'],scope=q['scope'],open=q['open'],next_batch=q['next_batch'])
     if refusal.exists():d['PRIORITY04_FIRST_ORIGINAL_TRAJECTORY_REFUSAL']=dict(receipt=refusal.name,archive=z['archive']['path'],
       outcome=z['outcome'],actual_end_days=z['actual_end_days'],next_batch=z['next_batch'])
+    if matrix.exists():d['PRIORITY04_MATRIX_ORIGIN_CONDUCTIVITY']=dict(receipt=matrix.name,archive=m['archive']['path'],
+      outcome=m['outcome'],scope=m['scope'],next_batch=m['next_batch'])
+    if lifecycle.exists():d['PRIORITY04_MATRIX_ORIGIN_LIFECYCLE']=dict(receipt=lifecycle.name,archive=lc['archive']['path'],
+      outcome=lc['outcome'],scope=lc['scope'],next_batch=lc['next_batch'])
     write(p,d)
 if __name__=='__main__':main()

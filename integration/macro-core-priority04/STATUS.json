@@ -2,7 +2,7 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "PRESCRIBED_CALENDAR_INTEGRATED_FIRST_ORIGINAL_TRAJECTORY_REFUSAL_AT_DAY2_044",
+  "status": "MATRIX_ORIGIN_K_BINDING_SAME_PHYSICAL_CONTEXT_CONVERGES_STANDARD_PRESERVED_FULL_APPLICATION_OPEN",
   "scope": "Actual original water inputs from owned day1to2plusoneDTMAX. Same production bootstrap/kernel, no new production physics or numerical policy. Original SWHEA1 heat/full period/crop rotation remain outside scope.",
   "invariants_affected": [
     1,
@@ -32,11 +32,13 @@
     "src/crop/mod_crop_fixed_forcing_view.f90",
     "src/crop/mod_crop_prescribed_fixed_calendar.f90",
     "src/legacy/b1_10_port/headcalc.f90",
+    "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90",
     "src/runtime/mod_fmr_process_hydraulic_view_binding.f90",
     "src/runtime/mod_fmr_production_application_bootstrap.f90",
     "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
     "src/runtime/mod_fmr_serialized_reference_backend.f90",
     "src/runtime/mod_fmr_standard_macro_initial_owner.f90",
+    "src/runtime/mod_macropore_single_column_runtime.f90",
     "src/runtime/mod_macropore_standard_rate_adapter.f90",
     "src/solver/mod_soil_water_solver_contract.f90"
   ],
@@ -93,7 +95,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Minimal explicit matrix-origin conductivity binding in existing macro runtime; qualify same physical refusal context and actual updated K, complete mass/rollback/native under distinct parameter identity. Keep source entry gate and budgets unchanged.",
+  "next_action": "Start one current509201profile prefix from the original initial state with literal original inputs, authentic rain/calendar IDs and O0/O2within20sperroute. Retain the first actual refusal/censor. Fullperiod/day65/66, independent application and calendar harvest/output/thermal scope remain open.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -595,5 +597,69 @@
     "actual_end_days": 2.043999999999995,
     "refusal": "Both variants:8solver,0temporal,0massrefusals;12HeadCalc calls. Node48approaches entry-10cm. No wall20scensor. No day65/66/full-period success.",
     "hydraulic_finding": "Configured macro K equals actual initial1.4044529171269386; same actual MvG provider at accepted refusal origin gives2.506315026856362. Original HeadCalc resets conductivity at each new solve and freezes withinSWKIMPL0iterations. Current macro template remains initialized only once: general stale hydraulic interface defect."
+  },
+  "matrix_origin_conductivity": {
+    "receipt": "integration/macro-complete01/PRIORITY04_MATRIX_ORIGIN_RECEIPT.json",
+    "archive_sha256": "17bcc9d627040f3e638747ed734a99ff6fde05b4698b1d6c9d80d7a6bbfbbbc4",
+    "scope": "Controlled configuration transfer of actual old physical refusal origin to new509201matrixK(h)profile. Not a current-profile prefix from initial time or full-period/own-cold qualification.",
+    "statistics": [
+      {
+        "optimization": "O0",
+        "native_seconds": 2.473346000071615,
+        "start_days": 2.043999999999995,
+        "end_days": 2.04599999999999,
+        "independent_inventory_residual_cm": -2.450173852870663e-13,
+        "start_inventory_cm": 155.9061788124662,
+        "end_inventory_cm": 155.9060383378834,
+        "total_input_cm": 0.00029260977758935086,
+        "total_output_cm": 0.0004330843601654042,
+        "native_sha256": "e928b5322a90558497b2ec44cff1e9b027ec3459734f63323cb1d539ad899e86"
+      },
+      {
+        "optimization": "O2",
+        "native_seconds": 0.7469759001396596,
+        "start_days": 2.043999999999995,
+        "end_days": 2.04599999999999,
+        "independent_inventory_residual_cm": -2.450173852870663e-13,
+        "start_inventory_cm": 155.9061788124662,
+        "end_inventory_cm": 155.9060383378834,
+        "total_input_cm": 0.00029260977758935086,
+        "total_output_cm": 0.0004330843601654042,
+        "native_sha256": "e928b5322a90558497b2ec44cff1e9b027ec3459734f63323cb1d539ad899e86"
+      }
+    ]
+  },
+  "matrix_origin_lifecycle": {
+    "receipt": "integration/macro-complete01/PRIORITY04_MATRIX_LIFECYCLE_RECEIPT.json",
+    "archive_sha256": "441ab7fd13687ee694855c6ce853754c6c2acc33d5658dc1d3a277f2b7d4517c",
+    "scope": "Same actual old physical origin, explicit509201K(h)configuration transition; active negative-control refusal plus ordinary smaller retry, two current-profile DTMAXsteps and own cold secondstep. Not a current-profile trajectory from original initial state.",
+    "statistics": [
+      {
+        "optimization": "O0",
+        "retry_inventory_residual_cm": 5.040428523780255e-13,
+        "hot_prefix_inventory_residual_cm": -5.79177547935239e-13,
+        "first_exact_DTMAX_endpoint_days": 2.045999999999995,
+        "final_days": 2.0479999999999947,
+        "native_sha256": "77a25ec9fc5f31282544adaf5d15289a2debb1295d0ee03c93e5ca4773d97188",
+        "native_seconds": {
+          "forcing-window-day-cold-next2": 1.867306100204587,
+          "hot": 1.6599058997817338,
+          "cold": 0.6764589003287256
+        }
+      },
+      {
+        "optimization": "O2",
+        "retry_inventory_residual_cm": 5.040428523780255e-13,
+        "hot_prefix_inventory_residual_cm": -5.79177547935239e-13,
+        "first_exact_DTMAX_endpoint_days": 2.045999999999995,
+        "final_days": 2.0479999999999947,
+        "native_sha256": "77a25ec9fc5f31282544adaf5d15289a2debb1295d0ee03c93e5ca4773d97188",
+        "native_seconds": {
+          "forcing-window-day-cold-next2": 0.517193800304085,
+          "hot": 0.7291782000102103,
+          "cold": 0.6465366999618709
+        }
+      }
+    ]
   }
 }

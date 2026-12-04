@@ -101,6 +101,10 @@
       end select
       deallocate(snapshot)
       tstart=tstart+dt
+      if(j==1.and.len_trim(macro_hydraulic_profile)>0)then
+        call write_native(trim(output)//'-first-accepted.bin',accepted,st)
+        call require(st==0,'own matrix-origin first accepted native checkpoint')
+      endif
       if(next_original_day.and.tstart==1.002d0)then
         call write_native(trim(output)//'-source-identity-control.bin',accepted,st);call require(st==0,'first next-day step identity control')
       endif
@@ -124,6 +128,57 @@
     call write_native(trim(output),accepted,st);call require(st==0,'production bootstrap final native water state')
     call app%close(st);call require(st==0,'production bootstrap releases owned runtime objects')
     write(*,*)'ANDELST_BOOTSTRAP_FIRST_DAY_PASS ',tstart
+  end subroutine
+  subroutine qualify_matrix_reject_retry()
+    type(fmr_serialized_reference_backend_t)::fresh_backend
+    type(kernel_committed_state_t)::retry_owner,direct_owner
+    type(kernel_candidate_state_t)::direct_candidate
+    type(kernel_diagnostics_t)::direct_diagnostics
+    type(kernel_result_t)::direct_result
+    type(kernel_checkpoint_t)::direct_checkpoint
+    integer::st
+    real(real64)::retry_dt,origin_inventory
+    call require(p%macropore%rate_template%matrix_origin_conductivity,'actual K binding selected for rejection')
+    retry_owner=owner;direct_owner=owner;origin_inventory=bootstrap_inventory(owner)
+    call write_native(trim(output)//'-before.bin',owner,st);call require(st==0,'whole current identity before refusal')
+    call fmr_capture_checkpoint(owner,checkpoint,ok);call require(ok,'actual native origin checkpoint')
+    p%compartment_balance_tolerance=min(o_scalars(6),config%transaction%mass_tolerance/(real(n,real64)*dt))
+    p%total_balance_tolerance=min(o_scalars(7),config%transaction%mass_tolerance/dt)
+    ! Explicit negative control: one actual Newton iteration, no retry. It is
+    ! not a claim of natural refusal under the ordinary30iteration envelope.
+    p%max_iterations=1;config%transaction%max_retries=0
+    call backend%run_trial(column,template,p,owner,f,config,tstart,tstart+dt,checkpoint,result,candidate,diagnostics, &
+      trace_accepted_water_flux_substeps=.true.)
+    call require(.not.result%completed.and..not.candidate%ready().and.diagnostics%solver_rejections>0.and. &
+      diagnostics%headcalc_calls>0,'genuine active matrix-origin negative-control refusal')
+    write(*,*)'ANDELST_MATRIX_REFUSAL ',diagnostics%headcalc_calls,diagnostics%solver_rejections
+    call write_native(trim(output)//'-after.bin',owner,st);call require(st==0,'whole current identity after refusal')
+    p%max_iterations=30;config%transaction%max_retries=4;retry_dt=.5d0*dt
+    p%compartment_balance_tolerance=min(o_scalars(6),config%transaction%mass_tolerance/(real(n,real64)*retry_dt))
+    p%total_balance_tolerance=min(o_scalars(7),config%transaction%mass_tolerance/retry_dt)
+    ! Deliberately keep the used backend instance for this retry. Compare with
+    ! a separate fresh backend, rather than clearing possible trial scratch.
+    call backend%run_trial(column,template,p,retry_owner,f,config,tstart,tstart+retry_dt,checkpoint,result,candidate,diagnostics, &
+      trace_accepted_water_flux_substeps=.true.)
+    call require(result%completed.and.result%mass%complete,'ordinary smaller retry completes')
+    call backend%commit_trial_candidate(retry_owner,candidate,diagnostics,did_commit,st)
+    call require(did_commit,'ordinary smaller retry commits')
+    call require(abs(bootstrap_inventory(retry_owner)-origin_inventory-result%mass%total_in+result%mass%total_out)<=1d-9, &
+      'retry independently closes complete inventory')
+    write(*,*)'ANDELST_MATRIX_RETRY_MASS ',result%mass%total_in,result%mass%total_out,result%mass%residual
+    call write_native(trim(output)//'-retry.bin',retry_owner,st);call require(st==0,'native retry result')
+    call fresh_backend%initialize(top);call fresh_backend%configure_macropore_policy(policy,ok)
+    call require(ok,'fresh backend same policy')
+    call fmr_capture_checkpoint(direct_owner,direct_checkpoint,ok);call require(ok,'fresh direct checkpoint')
+    call fresh_backend%run_trial(column,template,p,direct_owner,f,config,tstart,tstart+retry_dt,direct_checkpoint, &
+      direct_result,direct_candidate,direct_diagnostics,trace_accepted_water_flux_substeps=.true.)
+    call require(direct_result%completed.and.direct_result%mass%complete,'direct smaller route completes')
+    call fresh_backend%commit_trial_candidate(direct_owner,direct_candidate,direct_diagnostics,did_commit,st)
+    call require(did_commit,'direct smaller route commits')
+    call require(abs(bootstrap_inventory(direct_owner)-origin_inventory-direct_result%mass%total_in+ &
+      direct_result%mass%total_out)<=1d-9,'direct independently closes complete inventory')
+    call write_native(trim(output)//'-direct-small.bin',direct_owner,st);call require(st==0,'native direct result')
+    write(*,*)'ANDELST_MATRIX_REJECT_RETRY_PASS ',tstart,retry_dt
   end subroutine
   real(real64) function bootstrap_inventory(owner)result(volume)
     type(kernel_committed_state_t),intent(in)::owner

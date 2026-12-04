@@ -120,6 +120,7 @@ program andelst_initial_case
   character(1024)::prescribed_calendar_packet,second_crop_packet
   character(64)::trajectory_end_text
   character(64)::trajectory_start_text
+  character(32)::macro_hydraulic_profile
   integer(int64)::cauchy_header(5)
   integer(int64),allocatable::cauchy_dates(:,:)
   real(real64),allocatable::cauchy_heads(:),cauchy_times(:)
@@ -144,6 +145,7 @@ program andelst_initial_case
   call get_command_argument(23,prescribed_calendar_packet);call get_command_argument(24,second_crop_packet)
   call get_command_argument(25,trajectory_end_text)
   call get_command_argument(26,trajectory_start_text)
+  call get_command_argument(27,macro_hydraulic_profile)
   if(len_trim(trajectory_end_text)>0)then
     read(trajectory_end_text,*,iostat=status)selected_end
     call require(status==0.and.selected_end>2d0.and.selected_end<232d0,'preharvest original trajectory endpoint')
@@ -376,12 +378,22 @@ program andelst_initial_case
     write(*,*)'ANDELST_NATIVE_WRITE_REFUSAL_PASS ',status;stop
   endif
   if(index(trim(mode),'cold')>0.or.index(trim(mode),'split-read')>0)then
+    if(trim(macro_hydraulic_profile)=='matrix-origin-native')then
+      p%macropore%rate_template%matrix_origin_conductivity=.true.;p%parameter_set_id=509201_int64
+    endif
     ! A fresh process imports the exact initial FMR owner, with no legacy caches.
     call read_native(trim(capsule),owner,status)
     call require(status==0,'cold original initial state')
   else if(index(trim(mode),'split-write')==0.and..not.rain_transition.and..not.day_boundary)then
     call write_native(trim(capsule),owner,status)
     call require(status==0,'write original initial native state')
+  endif
+  if(len_trim(macro_hydraulic_profile)>0)then
+    call require(index(trim(mode),'cold')>0,'explicit matrix-origin profile uses declared native context')
+    call require(trim(macro_hydraulic_profile)=='matrix-origin-transfer'.or. &
+      trim(macro_hydraulic_profile)=='matrix-origin-native','known matrix-origin hydraulic profile')
+    p%macropore%rate_template%matrix_origin_conductivity=.true.;p%parameter_set_id=509201_int64
+    write(*,*)'ANDELST_HYDRAULIC_PROFILE ',trim(macro_hydraulic_profile),p%parameter_set_id
   endif
   config%transaction%temporal_mode=TX_TEMPORAL_EXTERNAL_FULL_HALF
   config%transaction%temporal_tolerance=1d0;config%transaction%mass_tolerance=1d-9

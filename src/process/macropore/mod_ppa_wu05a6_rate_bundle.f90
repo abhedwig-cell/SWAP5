@@ -13,6 +13,9 @@ module mod_ppa_wu05a6_rate_bundle
   private
 
   type, public :: macropore_rate_bundle_request_t
+    ! Explicit K(h) material binding. False retains declared constant-K
+    ! verification profiles. Runtime binds K at each atomic matrix origin.
+    logical :: matrix_origin_conductivity = .false.
     type(unsat_absorption_request_t) :: unsaturated
     type(saturated_exchange_request_t) :: interflow_sat
     type(saturated_exchange_request_t) :: matrix_sat
