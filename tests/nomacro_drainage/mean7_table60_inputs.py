@@ -1,6 +1,7 @@
 """Labelled explicit bare-water fixtures; no historical matrix is invented."""
 from pathlib import Path
-import argparse,hashlib,json,re,struct,subprocess,sys
+import argparse,csv,hashlib,io,json,re,struct,subprocess,sys
+from datetime import date,timedelta
 R=Path(__file__).resolve().parents[2];sys.path[:0]=[str(R/'app/hybrid_water'),str(R/'tests/nomacro_drainage')]
 from mean7_table60 import grid,describe
 H=lambda b:hashlib.sha256(b).hexdigest()
@@ -19,7 +20,11 @@ def control(text,key,value):
 def make(output):
  assert output.is_dir() and not list(output.iterdir())
  source=R/'reference/swap-4.3.1/projects/1.hupselbrook';original={p.relative_to(source).as_posix():p.read_bytes() for p in source.rglob('*') if p.is_file()}
- changes=dict(SWMACRO='0',SWSOLU='0',SWSOPHY='0',SWKIMPL='0',SWCROP='0',SWHEA='0',SWBR='0',SWTILL='0',SWHYST='0',SWSNOW='0',SWFROST='0',SWDRA='1',SWBBCFILE='0',SWBOTB='6',SWDISCRVERT='0',SWMETDETAIL='0',SWRAIN='0',SWETR='0',SWIRFIX='0',SWCSV='1',NUM_DECIMALS='12',SWMONTH='0',SWODAT='0',SWRES='0',PERIOD='1',NPRINTDAY='1',TSTART='1980-03-29',TEND='1980-04-04')
+ changes=dict(SWMACRO='0',SWSOLU='0',SWSOPHY='0',SWKIMPL='0',SWCROP='0',SWHEA='0',SWBR='0',SWTILL='0',SWHYST='0',SWSNOW='0',SWFROST='0',SWDRA='1',SWBBCFILE='0',SWBOTB='6',SWDISCRVERT='0',SWMETDETAIL='0',SWRAIN='0',SWETR='0',SWIRFIX='0',SWCSV='1',NUM_DECIMALS='12',SWMONTH='0',SWODAT='0',SWRES='0',PERIOD='1',NPRINTDAY='1',TSTART='2002-03-29',TEND='2002-04-04')
+ weather=original['283.met'];active='\n'.join(line for line in weather.decode('cp1252').splitlines() if line.strip() and not line.lstrip().startswith('*'))
+ meteo=list(csv.DictReader(io.StringIO(active)));by_date={date(int(r['YYYY']),int(r['MM']),int(r['DD'])):r for r in meteo};assert len(by_date)==len(meteo)
+ start=date.fromisoformat(changes['TSTART']);end=date.fromisoformat(changes['TEND']);dates=[start+timedelta(days=i) for i in range((end-start).days+1)]
+ assert all(d in by_date for d in dates),'Selected mean7 window lacks actual original weather rows'
  text=original['swap.swp'].decode('cp1252')
  for key,value in changes.items():text=control(text,key,value)
  text=control(text,'FLPRINTDT','.FALSE.')
@@ -41,7 +46,7 @@ def make(output):
   actual={p.relative_to(case).as_posix():H(p.read_bytes()) for p in case.rglob('*') if p.is_file()}
   assert all(actual[p]==H(b) for p,b in original.items() if p!='swap.swp')
   cases.append(dict(name=name,mean=mean,log81=log81,nodes=nodes,heads=n,input_inventory=actual,original_swp_sha256=H(original['swap.swp']),new_swp_sha256=actual['swap.swp'],table=filename,table_sha256=H(table),role='SOURCE_ONLY_UNEXECUTED_MEAN2_BASELINE' if mean==2 else 'LABELLED_SYNTHETIC_EXPLICIT_BARE_WATER_MEAN7_FIXTURE'))
- return dict(status='LABELLED_MEAN7_SOFTWARE_INPUT_FIXTURES_WRITTEN_NO_MODEL_OR_COMPILER',changes=changes,FLPRINTDT='.FALSE.',parent_project=str(source),original_inventory={p:H(b) for p,b in original.items()},cases=cases,primary_model_periods=0,historical_field_calibration=False)
+ return dict(status='LABELLED_MEAN7_SOFTWARE_INPUT_FIXTURES_WRITTEN_NO_MODEL_OR_COMPILER',changes=changes,FLPRINTDT='.FALSE.',parent_project=str(source),original_inventory={p:H(b) for p,b in original.items()},actual_original_weather=dict(filename='283.met',sha256=H(weather),first_date=str(min(by_date)),last_date=str(max(by_date)),selected_actual_rows={str(d):by_date[d] for d in dates}),cases=cases,primary_model_periods=0,historical_field_calibration=False)
 
 
 def main():
