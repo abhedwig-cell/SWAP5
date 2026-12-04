@@ -9,7 +9,7 @@
   "blocked_large_campaign": "Free space below50GiB; no large-job bypass",
   "excluded_tillage9_model_periods": 0,
   "goal_remains_active": true,
-  "source_emission": "V2 PASS at stable85ce24635d:8 new emits plus8 whole retained CDE56 providers exact. V1 identity-stability failure retained.",
+  "source_emission": "V2 PASS at stable85ce24635d:8 new emits plus9 whole retained CDE56 providers exact. Original phase1 receipt accidentally says8 prior providers; original retained, explicit correction records actual9. V1 identity-stability failure retained.",
   "actual_phase1_data": "6350ed702f2dd5828b6f4322364eb33c3e3db857",
   "actual_phase1_archive_sha256": "7ff2f99716de26619d8ae80ff7cc526976723146e9ab7f72c6d6e68654c70c5f",
   "short_primary_days": 9,
@@ -20,5 +20,8 @@
   "original_failures_preserved": true,
   "metadata_change": "Fresh process57 BUILDs now include explicit discriminator backend SHA; earlier short BUILDs remain immutable original producers, no identity rebind",
   "qualified": false,
-  "canonical_admission": false
+  "canonical_admission": false,
+  "storage_closed54_proof_ref": "refs/heads/codex/storage-retained/closed54-duplicate-proof-20261204",
+  "storage_closed54_proof_commit": "264356d2e56094b403b2caa19c834568cfa07bf4",
+  "storage_closed54_custody": "c57dup54v1;52,634 files moved only after actual accepted-Git byte equality; complete post-move hash check pending; no deletion yet"
 }
