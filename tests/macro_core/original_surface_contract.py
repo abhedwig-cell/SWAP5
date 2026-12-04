@@ -21,7 +21,7 @@ def main():
  integer::u,v,i,j
  real(8)::base_head(112),base_theta(112),base_pond,levels(7),deficit,row(12)
  character(1024)::input_path,output_path
- call get_command_argument(2,input_path);call get_command_argument(3,output_path)
+ input_path='physical-point.bin';output_path='point-rows.bin'
  open(newunit=u,file=trim(input_path),access='stream',form='unformatted',status='old')
  read(u)base_head,base_theta,base_pond;close(u)
  if(numnod/=112)error stop 'wrong original source grid'
@@ -61,10 +61,11 @@ end subroutine"""
  case=Path(d['initialization_only']['argv'][0]).parent/'case';run=build/'case';assert(case/'swap.swp').exists()
  # Original reference input identities only, no historical output copy.
  original_case=original.parent.parent.parent/'distribution/SWAP_4.3.1/cases/3.macroporeflow';shutil.copytree(original_case,run)
- native=a.origin.read_bytes();payload=native[26*8:(26+224)*8]+native[24*8:25*8];packet=out/'physical-point.bin';packet.write_bytes(payload)
- r['run']=command([exe,'./swap.swp',packet,out/'point-rows.bin'],run,20);persist();assert r['run']['returncode']==0,r['run']
+ native=a.origin.read_bytes();payload=native[26*8:(26+224)*8]+native[24*8:25*8];packet=out/'physical-point.bin';packet.write_bytes(payload);(run/'physical-point.bin').write_bytes(payload)
+ r['run']=command([exe,'./swap.swp'],run,20);persist();assert r['run']['returncode']==0,r['run']
+ assert 'ORIGINAL_CALCGWL_COMPONENT_NO_DYNAMIC_STEP'in r['run']['stdout'];(out/'point-rows.bin').write_bytes((run/'point-rows.bin').read_bytes())
  rows=list(struct.iter_unpack('<12d',(out/'point-rows.bin').read_bytes()));assert len(rows)==21
- actual=rows[:7];assert all(x[3]<x[4]for x in actual);assert set(x[5]for x in actual)=={1.,22.};assert all(x[8]==1for x in actual)
+ actual=rows[:7];assert all(x[3]<x[4]for x in actual);assert set(x[5]for x in actual)=={1.,22.};assert all(x[8]==1 for x in actual)
  for x in rows[7:]:assert x[5:8]==x[8:11]
  r.update(complete=True,rows=[list(x)for x in rows],point_rows_sha256=sha(out/'point-rows.bin'),model_periods_launched=0,dynamic_steps_launched=0);persist();print(a.opt,'ORIGINAL_SURFACE_BOUNDARY_COMPONENT_CONTRACT',r['point_rows_sha256'])
 if __name__=='__main__':main()
