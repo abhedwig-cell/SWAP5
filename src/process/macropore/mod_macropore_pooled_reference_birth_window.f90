@@ -1,5 +1,6 @@
 submodule(mod_macropore_pooled_reference) pooled_reference_birth_window
   use mod_macropore_reference_disc
+  use mod_macropore_reference_hyperbolic
   implicit none
   real(real128),parameter::gx(14)=[ &
     -0.986283808696812338841597266704052801676091407239_real128, &
@@ -48,7 +49,7 @@ contains
     type(chart_t),allocatable::charts(:)
     type(panel_t)::panels(256),lc,rc
     type(reference_disc_t),allocatable::coef(:,:),kappa(:)
-    type(reference_disc_t)::width,entry,temp,root,Sold,u0,u1
+    type(reference_disc_t)::width,entry,temp,root,Sold,u0,u1,delta_disc,delta_root
     type(pooled_contact_report_t)::path_report
     real(real128)::t0,span,delta,slope,raw(4),raw_error,w0,w1,c0,c1,wp,cp
     real(real128)::total,error,old,old_error,value,bound,mid,v,physical_upper
@@ -77,6 +78,11 @@ contains
       result%status=POOLED_REFERENCE_PRECISION;return
     endif
     slope=(context%volume1(g)-context%volume0(g))/span
+    delta_disc=reference_disc(delta,1024*epsilon(1._real128)*query_day)
+    delta_root=reference_disc_power(delta_disc,.5_real128)
+    if(.not.delta_root%valid)then
+      result%status=POOLED_REFERENCE_PRECISION;return
+    endif
     allocate(coef(4,context%domains),kappa(context%domains),charts(2*context%domains))
     nc=0;np=0;old=0;old_error=0
     do d=1,context%domains
@@ -154,6 +160,10 @@ contains
         if(.not.root%valid)then
           result%status=POOLED_REFERENCE_PRECISION;return
         endif
+        root=reference_hyperbolic_asinh(root/delta_root)
+        if(.not.root%valid)then
+          result%status=POOLED_REFERENCE_PRECISION;return
+        endif
         nc=nc+1;charts(nc)=chart_t(d,1,reference_disc(0._real128),root)
         temp=reference_disc(delta,1024*epsilon(1._real128)*query_day)
       else if(temp%c<(-temp%r))then
@@ -222,26 +232,28 @@ contains
         result%work_used=limit+1;result%status=POOLED_REFERENCE_WORK_LIMIT
       endif
     end function
-    subroutine fields(ci,U,born,a0,a1,S,J,ok)
+    subroutine fields(ci,U,born,a0,a1,S,J,du,ok)
       integer,intent(in)::ci
       type(reference_disc_t),intent(in)::U
-      type(reference_disc_t),intent(out)::born,a0,a1,S,J
+      type(reference_disc_t),intent(out)::born,a0,a1,S,J,du
       logical,intent(out)::ok
-      type(reference_disc_t)::R,capacity,theta,density
+      type(reference_disc_t)::R,capacity,theta,density,sh,ch,jac
       integer::domain
       domain=charts(ci)%domain
       R=charts(ci)%lo+(charts(ci)%hi-charts(ci)%lo)*U
       if(charts(ci)%kind==1)then
-        born=window_begin-R*R;a0=R;a1=reference_disc_power(R*R+delta,.5_real128)
+        sh=reference_hyperbolic_sinh(R);ch=reference_hyperbolic_cosh(R)
+        born=window_begin-delta_disc*sh*sh;a0=delta_root*sh;a1=delta_root*ch
+        du=delta_root*reference_hyperbolic_exp(-R);jac=2._real128*delta_disc*sh*ch
       else
-        born=query_day-R*R;a0=reference_disc(0._real128);a1=R
+        born=query_day-R*R;a0=reference_disc(0._real128);a1=R;du=R;jac=2._real128*R
       endif
       capacity=coef(3,domain)+(born-t0)/span*coef(4,domain)
       density=kappa(domain)/(span*capacity*capacity)
       theta=context%theta0(g)+(born-t0)/span*(context%theta1(g)-context%theta0(g))
       S=reference_disc_power((context%theta_s-theta)/(context%theta_s-context%theta_r),context%alpha)*context%smax
-      J=2._real128*R*density*(charts(ci)%hi-charts(ci)%lo)
-      ok=born%valid.and.a0%valid.and.a1%valid.and.S%valid.and.J%valid
+      J=jac*density*(charts(ci)%hi-charts(ci)%lo)
+      ok=born%valid.and.a0%valid.and.a1%valid.and.S%valid.and.J%valid.and.du%valid
     end subroutine
     subroutine geometry(born,a0,a1,V0,V1,uncertainty,ok)
       type(reference_disc_t),intent(in)::born,a0,a1
@@ -264,11 +276,12 @@ contains
       real(real128)::V0,V1,uncertainty
       ok=.false.;norm=0
       if(.not.pay())return
-      call fields(ci,U,born,a0,a1,S,J,ok)
+      call fields(ci,U,born,a0,a1,S,J,du,ok)
       if(.not.ok)return
       call geometry(born,a0,a1,V0,V1,uncertainty,ok)
       if(.not.ok)return
-      du=a1-a0;ok=du%valid;if(.not.ok)return
+      ! Same exact root pair: cosh(v)-sinh(v)=exp(-v).
+      ok=du%valid;if(.not.ok)return
       norm=reference_disc_upper(S)*reference_disc_upper(J)* &
         (4*context%wall(charts(ci)%domain)/context%diameter*context%height/context%matrix_volume)* &
         reference_disc_upper(du)*sqrt(1-min(V0,V1)/context%height+uncertainty/context%height)* &
@@ -311,11 +324,11 @@ contains
       type(reference_disc_t),intent(in)::U
       real(real128),intent(out)::value,error
       logical,intent(out)::ok
-      type(reference_disc_t)::born,a0,a1,S,J
+      type(reference_disc_t)::born,a0,a1,S,J,du
       real(real128)::v,e
       value=0;error=0;ok=.false.
       if(.not.pay())return
-      call fields(ci,U,born,a0,a1,S,J,ok)
+      call fields(ci,U,born,a0,a1,S,J,du,ok)
       if(.not.ok)return
       call increment(charts(ci)%domain,born,a0,a1,S,v,e,ok)
       if(.not.ok)return
@@ -327,7 +340,7 @@ contains
       real(real128),intent(in)::a,b
       type(panel_t),intent(out)::p
       logical,intent(out)::ok
-      type(reference_disc_t)::U
+      type(reference_disc_t)::U,range_jac,sh,ch
       real(real128)::width,mid,upper,norm,spatial,sampled,inner,value,error,Cmin
       integer::k,domain
       logical::supported
@@ -335,8 +348,16 @@ contains
       if(.not.pay())return
       domain=charts(ci)%domain;width=b-a;mid=(a+b)/2
       Cmin=min(real(context%front_capacity(domain,1,g),real128),real(context%front_capacity(domain,2,g),real128))
-      upper=2*reference_disc_upper(charts(ci)%hi)*reference_disc_upper(kappa(domain))/(span*Cmin*Cmin)* &
-        reference_disc_upper(charts(ci)%hi-charts(ci)%lo)*context%smax* &
+      if(charts(ci)%kind==1)then
+        sh=reference_hyperbolic_sinh(charts(ci)%hi);ch=reference_hyperbolic_cosh(charts(ci)%hi)
+        range_jac=2._real128*delta_disc*sh*ch*(charts(ci)%hi-charts(ci)%lo)
+      else
+        range_jac=2._real128*charts(ci)%hi*(charts(ci)%hi-charts(ci)%lo)
+      endif
+      if(.not.range_jac%valid)then
+        result%status=POOLED_REFERENCE_PRECISION;return
+      endif
+      upper=reference_disc_upper(range_jac)*reference_disc_upper(kappa(domain))/(span*Cmin*Cmin)*context%smax* &
         (4*context%wall(domain)/context%diameter*context%height/context%matrix_volume)*sqrt(delta)* &
         (1+8192*epsilon(1._real128))
       p%value=upper*width/2;p%error=p%value

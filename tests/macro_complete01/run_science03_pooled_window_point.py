@@ -19,6 +19,7 @@ def run(opt):
         'src/process/macropore/mod_macropore_reference_disc.f90','src/process/macropore/mod_macropore_pooled_reference.f90',
         'src/process/macropore/mod_macropore_pooled_birth_chart.f90',
         'src/process/macropore/mod_macropore_reference_endpoint_root.f90','src/process/macropore/mod_macropore_pooled_reference_factored.f90',
+        'src/process/macropore/mod_macropore_reference_hyperbolic.f90',
         'src/process/macropore/mod_macropore_pooled_reference_birth_window.f90',
         'src/process/macropore/mod_macropore_pooled_reference_time.f90','src/process/macropore/mod_macropore_material_exchange.f90','src/process/macropore/mod_macropore_material_point_bounds.f90',
         'src/process/macropore/mod_macropore_root_age_density.f90',
