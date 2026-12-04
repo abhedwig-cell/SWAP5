@@ -221,6 +221,9 @@ module mod_soil_water_solver_contract
      ! residual in cm. This is not the canonical transaction mass ledger.
      logical :: integrated_mass_balance_residual_available = .false.
      real(real64) :: integrated_mass_balance_residual_cm = 0.0_real64
+     ! Optional actual native compartment residuals at the returned state.
+     ! Absence must not be interpreted as a zero compartment residual.
+     real(real64), allocatable :: integrated_compartment_residual_cm(:)
      ! Optional solver-native equation-balance rate residual in cm/day. The
      ! Reference HeadCalc route exposes this directly; other solvers may leave
      ! it unavailable when no equivalent native rate diagnostic exists.

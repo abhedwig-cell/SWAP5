@@ -1,0 +1,74 @@
+{
+  "workstream": "F-MR/F-SI optional standard macropore core",
+  "work_unit": "MACRO-CORE-PRIORITY04",
+  "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
+  "status": "IMPLEMENTED_PERSISTING_LOCALLY_PROCESS_INTERFACE_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+  "scope": "One-domain standard macro processes through existing Richards/FMR kernel; optional standard native file IO; no experimental material-history operator.",
+  "invariants_affected": [
+    1,
+    2,
+    3,
+    7,
+    13,
+    22,
+    23,
+    25
+  ],
+  "interfaces_changed": [
+    "Existing soil_water_solve_result_t gains explicit optional local integrated residual vector; fresh coherent caller closure required.",
+    "Add standard codec and bounded native FMR envelope/standard adapter; no second solver or model runtime.",
+    "Macro acceptance refreshes full residual at actual returned heads; missing or failed fields never become zero observations."
+  ],
+  "production_delta": [
+    "src/adapter/mod_reference_richards_legacy_binding.f90",
+    "src/legacy/b1_10_port/headcalc.f90",
+    "src/runtime/mod_fmr_serialized_reference_backend.f90",
+    "src/solver/mod_soil_water_solver_contract.f90",
+    "src/adapter/mod_macropore_standard_codec.f90",
+    "src/adapter/mod_fmr_macropore_restart_container.f90",
+    "src/adapter/mod_fmr_macropore_standard_restart_file.f90"
+  ],
+  "scientific_evidence": {
+    "repository": "abhedwig-cell/SWAP5",
+    "ref": "8a310453f1",
+    "receipt": "integration/macro-complete01/PRIORITY04_CANONICAL_RECEIPT.json",
+    "raw_archive": "integration/macro-complete01/PRIORITY04_CANONICAL_EVIDENCE.zip",
+    "archive_sha256": "6c202267f34e3ace368ff46b0bcab52cf6ade95084d2f44993fd2c7e8a495cbd",
+    "portable_patch_sha256": "ce5488ed7afc50ee60e8ba0d948029c3cc61c2c89bf758f06555ffcfaae008eb"
+  },
+  "qualification": {
+    "O0": true,
+    "O2": true,
+    "real_MvG_HeadCalc": true,
+    "selected_cases": [
+      "documented0.1cm/day rain split0.075matrix/0.025macro",
+      "zero-input matrix/macro exchange",
+      "rain/cessation upper-cell wet/dry transition",
+      "physical type2 rapid macro outflow"
+    ],
+    "local_residual_criterion_cm_day": 1e-12,
+    "separate_matrix_macro_inventories": true,
+    "actual_nonlinear_rejection_direct_retry": true,
+    "separate_OS_process_cold_exact": true,
+    "original_canonical_dynamic_macro_off_exact": true,
+    "coherent_closure_sources": 180
+  },
+  "test_selection": {
+    "reason": "Changed macro acceptance/result/native IO; selected real physical process/interface/cold/off routes. Original coherent canonical shared-type build supplies off control. No broad campaign selected.",
+    "not_selected": [
+      "unrelated root/heat/solute composition requalification",
+      "experimental material-history/source budget work",
+      "full F-CI before declared stable numerical/application candidate"
+    ]
+  },
+  "limitations": [
+    "Two-cell process/interface cases are documented verification forcings; no field equivalence or full historical application claim.",
+    "Time/grid sensitivity and practical application envelope remain open.",
+    "Canonical branch is unchanged; no admission/merge has occurred."
+  ],
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "next_action": "Validate portable runner against this exact tree, then bounded time/grid refinement and a declared practical application. Revisit original Andelstday66 structurally after core envelope; preserve original day65 and histories. Select owning/admission CI only after candidate scope is stable."
+}
