@@ -1,0 +1,66 @@
+{
+  "outcome": "SOURCE_PRESCRIBED_FIXED_CALENDAR_AND_OWN_SHORT_PRODUCTION_NATIVE_CONTINUATION_PASS_O0_O2",
+  "scope": "Source65/66physical crop component recurrence and prescribed first harvest/bare/secondcropLCC calendar; actual cold native continuation2to2.002. Not hydrological day65/66or crop-transition/full-period qualification.",
+  "architecture": "Read-only composition of existing calendar, fixed phenology, canopy and root modules. No second runtime/solver/commit authority. Arbitrary two-day fixture cap removed; original application delegates physical day forcing to production plan.",
+  "component": "O0/O2 originalDVS/LAI/CF/capacity/RD/rootCDF at completed days65/66 under existing8epsinputrounding bounds; inclusive harvest/bareday, secondcropreset/LCC116 and malformed-date guards. Original unharvested componentday232 retained, not used as actual postharvestforcing.",
+  "native": "Existing production bootstrap imports actual own day2state; original request/budgets unchanged. O0/O2 endpoint native exactly equals earlier accepted trajectory. Short continuation only, no primary period replay.",
+  "compiler_censors": [
+    {
+      "path": "prescribed-continuation-O2-078",
+      "limit_seconds": 20,
+      "complete": false,
+      "native_runs": 0
+    },
+    {
+      "path": "prescribed-continuation-O2-079",
+      "limit_seconds": 20,
+      "complete": false,
+      "native_runs": 0
+    }
+  ],
+  "compiler_only_policy": "Large backend/bootstrap/testcaller max60s; otherunits20s. Two earlier20scallercensors retained. No change to native20sroute cap.",
+  "successful_O2_caller_compile_seconds": 27.654799100011587,
+  "native_seconds": {
+    "fixed-calendar-source-076": {},
+    "prescribed-calendar-O0-077": {
+      "calendar": 0.38256350019946694
+    },
+    "prescribed-calendar-O2-077": {
+      "calendar": 0.18872640002518892
+    },
+    "prescribed-continuation-O0-078": {
+      "forcing-window-day-cold-next2": 3.889713999815285
+    },
+    "prescribed-continuation-O2-078": {},
+    "prescribed-continuation-O2-079": {},
+    "prescribed-continuation-O2-080": {
+      "forcing-window-day-cold-next2": 1.6999538000673056
+    },
+    "fixed-plan-mapping-O0-081": {
+      "initial": 0.3345909998752177,
+      "day": 0.06943939998745918,
+      "calendar": 0.27043050015345216
+    },
+    "fixed-plan-mapping-O2-081": {
+      "initial": 0.22570910025388002,
+      "day": 0.07301810011267662,
+      "calendar": 0.45150909991934896
+    }
+  },
+  "maximum_native_seconds": 3.889713999815285,
+  "archive": {
+    "path": "PRIORITY04_PRESCRIBED_CALENDAR_EVIDENCE.zip",
+    "bytes": 1123311,
+    "sha256": "06da47a2729fd9c844358ae9b910e2ba26424134f2d0b294e887065846ddfcbe",
+    "identities": 1160,
+    "unique_bodies": 325,
+    "all_members_fully_read_and_verified": true
+  },
+  "open": "Source exact day-end harvest canopy/output settlement and full calendar application/native/output/thermal manifest remain open. Plan supplies forcing and event flags, not daily stock settlement.",
+  "next_batch": "One bounded original water trajectory beyond current day2checkpoint using the prescribed plan; retain actual first refusal/censor and diagnose it. No calendar-day-specific solver patches or broad parameter campaign.",
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}
