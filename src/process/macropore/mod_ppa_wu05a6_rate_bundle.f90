@@ -61,6 +61,10 @@ contains
     result=macropore_rate_bundle_result_t()
 
     if(.not.request%unsaturated%valid())return
+    if(request%consistent_matrix_phase)then
+      if(request%unsaturated%entry_head_gate.or..not.request%unsaturated%wet_wall_darcy.or. &
+         .not.request%matrix_sat%continuous_head_difference.or..not.request%interflow_sat%continuous_head_difference)return
+    endif
     if(.not.request%interflow_sat%valid() .or. .not.request%matrix_sat%valid())return
     if(.not.request%rapid%valid())return
     if(.not.request%limiter%valid())return
