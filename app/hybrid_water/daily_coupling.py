@@ -400,7 +400,9 @@ def validate_bundle(bundle, reference, project):
     if identity.get('lower_boundary_receipt')!=expected_lower:raise ValueError('Foreign original lower-boundary receipt')
     from implicit_groundwater_state import native_metadata as groundwater_native_metadata,enabled as implicit_groundwater,state_source as implicit_state_source
     if identity.get('groundwater_native_state')!=groundwater_native_metadata(project,h.sha,h.APP):
-        raise ValueError('Foreign prescribed groundwater native carry policy')
+        from coefficient55_groundwater_reader_bridge import unchanged_metadata as unchanged_coefficient_groundwater_reader
+        if not unchanged_coefficient_groundwater_reader(identity.get('groundwater_native_state'),groundwater_native_metadata(project,h.sha,h.APP),project):
+            raise ValueError('Foreign prescribed groundwater native carry policy')
     if (implicit_groundwater(project) and not (identity.get('original_output') or {}).get('groundwater_snow_water_output') and
             (bundle/'implicit_groundwater_native_state.f90').read_text(encoding='cp1252')!=implicit_state_source(project)):
         raise ValueError('Foreign actual implicit groundwater native provider')
