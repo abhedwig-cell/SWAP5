@@ -1,19 +1,23 @@
 # Original application forcing integration
 
-Current authority: STATUS.json and the central
-PRIORITY04_ORIGINAL_DAY67_RECEIPT.json. The selected509401water model
-with explicit origin-aware original rain now completes original initial0to
-67.002in O0/O2, including full days65/66and exact own cold at65/66/67.
-All daily checkpoint/end native bytes agree between variants. Maximum
-original-initial inventory residual6.1601e-10cm; final5.0022e-10cm,
-inside the unchanged1e-9guard. Maximum native daily route4.547sO0,
-2.665sO2, each below20s. Earlier entry/partial-top/surface-index and
-calendar-tail negatives remain preserved with their own exact source identity.
+Current authority: STATUS.json and central named receipts. Selected509501
+wet-wall-v2 freshly qualifies original0to67.002and own65/66/67cold, O0/O2exact.
+Preharvest continuation stops on the original-initial1e-9global guard on day94,
+residual1.0041333875498992e-9cm. Local error accumulation is proved; no
+sum/stock ledger repair or tolerance relaxation is admitted.
 
-Next: explicit shared public configuration selection of this qualified
-operator, limited predeclared representative mechanism applications, then
-full-period/output/harvest and canonical admission gates. Full historical480day
-application, numerical heat, independent application and admission stay open.
+Explicit numerical1e-12core-rate refinement reduces actual day94closure from
+2.983e-11to-4.626e-14cm, but fresh initial state fails because original SATFLOW
+zero-band causes a7.22e-10cm/day jump at abs(head difference)=1e-8cm. O0/O2
+iteration/operator observations agree. See PERIOD_RESIDUAL_CONTRACT.md and
+SATURATED_EQUILIBRIUM_CONTRACT.md. New optional509601continuous saturated
+Darcy derivative component188passes; actual fresh original initial qualifier189
+is pending. No new original-period or release PASS follows yet.
+
+Full480days, harvest/output history, thermal scope, independent integral
+application and canonical admission remain open. Preserve separate509401/v1,
+509501/v2references and all strict/failure roles. Avoid day-specific patches.
+
 The following earlier recovery notes are historical and do not override the
 current status/receipt or imply that the latest result stops atday2.
 

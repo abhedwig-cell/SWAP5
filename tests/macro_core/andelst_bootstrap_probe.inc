@@ -144,6 +144,10 @@
     call fmr_capture_checkpoint(owner,checkpoint,ok);call require(ok,'actual native origin checkpoint')
     p%compartment_balance_tolerance=min(o_scalars(6),config%transaction%mass_tolerance/(real(n,real64)*dt))
     p%total_balance_tolerance=min(o_scalars(7),config%transaction%mass_tolerance/dt)
+    if(trim(residual_budget_option)=='core-residual-budget')then
+      call configure_fmr_macropore_core_residual_budget(p%compartment_balance_tolerance,p%total_balance_tolerance,ok)
+      call require(ok,'retry retains declared core residual budget')
+    endif
     ! Explicit negative control: one actual Newton iteration, no retry. It is
     ! not a claim of natural refusal under the ordinary30iteration envelope.
     p%max_iterations=1;config%transaction%max_retries=0
@@ -156,6 +160,10 @@
     p%max_iterations=30;config%transaction%max_retries=4;retry_dt=.5d0*dt
     p%compartment_balance_tolerance=min(o_scalars(6),config%transaction%mass_tolerance/(real(n,real64)*retry_dt))
     p%total_balance_tolerance=min(o_scalars(7),config%transaction%mass_tolerance/retry_dt)
+    if(trim(residual_budget_option)=='core-residual-budget')then
+      call configure_fmr_macropore_core_residual_budget(p%compartment_balance_tolerance,p%total_balance_tolerance,ok)
+      call require(ok,'retry retains declared core residual budget')
+    endif
     ! Deliberately keep the used backend instance for this retry. Compare with
     ! a separate fresh backend, rather than clearing possible trial scratch.
     call backend%run_trial(column,template,p,retry_owner,f,config,tstart,tstart+retry_dt,checkpoint,result,candidate,diagnostics, &
