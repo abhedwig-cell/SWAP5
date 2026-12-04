@@ -26,10 +26,10 @@ def source_interfaces(a,path,source):
 def initial(a):
  result={}
  for v,marker in [(1,b'no input date within simulation period'),(2,b'incomplete meteofile')]:
-  prefix='original-zero-day-failed-pilot-v'+str(v);raw=a.get(prefix+'/RESULT.json');q=json.loads(raw);out=a.get(prefix+'/trajectory/original/donor.stdout')
+  prefix='original-zero-day-failed-pilot-v'+str(v);raw=a.get(prefix+'/RESULT.json');q=json.loads(raw);out=a.get(prefix+'/trajectory/original/donor.stdout');error=a.get(prefix+'/trajectory/original/swap.err')
   assert q['status']=='FAILED_BOUNDED_MEAN7_FEEDBACK_NOT_QUALIFIED' and len(q['commands'])==1 and q['commands'][0]['returncode']==0
-  assert marker in out and b'HYBRID_READY' not in out and b'HYBRID_DAY_RETURN' not in out
-  result[str(v)]=dict(original_report_sha256=H(raw),original_stdout_sha256=H(out),role='ORIGINAL_NATIVE_INPUT_REFUSAL_BEFORE_READY',physical_model_days=0,not_reclassified_as_runtime_or_science_pass=True)
+  assert marker in error and b'HYBRID_READY' not in out and b'HYBRID_DAY_RETURN' not in out
+  result[str(v)]=dict(original_report_sha256=H(raw),original_stdout_sha256=H(out),original_swap_error_sha256=H(error),role='ORIGINAL_NATIVE_INPUT_REFUSAL_BEFORE_READY',physical_model_days=0,not_reclassified_as_runtime_or_science_pass=True)
  result['frontend']=frontend(a,'original-mean7-table60-input-refusals-v3','dd1c4971557ceefe3cc04337802a04e49e23632b')
  result['source_interfaces']=source_interfaces(a,'original-records/SWKMEAN60_SOURCE_ONLY_INTERFACES_V4.json','dd1c4971557ceefe3cc04337802a04e49e23632b')
  return result
