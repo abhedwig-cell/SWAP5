@@ -4,6 +4,12 @@ TAG=b'S5CFX056'
 DOMAIN=56
 
 
+def enabled(project):
+    if not getattr(project,'solute',False):return False
+    from external_coefficients55 import enabled as coefficient_enabled
+    return coefficient_enabled(project)
+
+
 def require_selection(selectors,boundary,text):
     required=dict(SWMACRO=0,SWTILL=0,SWSOPHY=-1,SWSOLU=1,SWHYST=0,
                   SWSNOW=0,SWFROST=0,SWDRA=1,SWBR=0,SWMETDETAIL=0,
