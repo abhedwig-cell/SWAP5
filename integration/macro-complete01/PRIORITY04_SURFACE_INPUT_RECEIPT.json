@@ -1,0 +1,169 @@
+{
+  "scope": "Original first prepared ET/Rutter/Boesten forcing and CRLF input mapping, not coupled historical period",
+  "canonical_base": "33000391f7a654756ba63d07b06fd9730536bb08",
+  "original_demand_context": {
+    "sha256": "74d2c968f9cbc955b472917e9205d5bb2d3d633d7f6f530ac23aeb24db7fa720",
+    "header": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      3,
+      2
+    ],
+    "values": [
+      0.36800000000000005,
+      1.2,
+      1.25,
+      0.04943620309959662,
+      1.2,
+      1.0,
+      0.04197689727112182,
+      0.04372593465741856,
+      0.0021831027288781875,
+      0.0010915513644390938,
+      0.0010915513644390938,
+      0.0026000000000000003,
+      0.0,
+      0.13,
+      0.0,
+      1.0,
+      0.39,
+      0.79,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "header_fields": [
+      "met_detail",
+      "ET_reference",
+      "divide",
+      "soil_factor_enabled",
+      "crop_factor_mode",
+      "emerged",
+      "interception",
+      "evaporation_reduction"
+    ],
+    "value_fields": [
+      "ETref_mm_day",
+      "soil_factor",
+      "pond_factor",
+      "cover",
+      "crop_factor",
+      "CO2_factor",
+      "potential_soil_evap_cm_day",
+      "potential_pond_evap_cm_day",
+      "transpiration_dry_cm_day",
+      "transpiration_wet_cm_day",
+      "interception_evap_capacity_cm_day",
+      "canopy_capacity_cm",
+      "canopy_storage_cm",
+      "LAI",
+      "DVS",
+      "KDIR",
+      "KDIF",
+      "Boesten_coefficient",
+      "SPEV",
+      "SAEV",
+      "LDWET"
+    ]
+  },
+  "original_surface_result": {
+    "sha256": "1ea84c8257ecfbfe770c0fa0e225efbba392b4231625ea76e1c4f89fe6aafa39",
+    "value_fields": [
+      "SPEV",
+      "SAEV",
+      "LDWET",
+      "empirical_evaporation",
+      "interception_rate",
+      "net_rain",
+      "potential_transpiration",
+      "wet_fraction",
+      "canopy_in",
+      "canopy_out",
+      "canopy_storage",
+      "canopy_event_dt"
+    ]
+  },
+  "previous_macro_root_rain_request_packets_exact": true,
+  "comparison": "Per field8epsilon*max(1e-6,abs(original)); input/operation rounding only. Coupled mass/residual/budgets unchanged.",
+  "maximum_actual_surface_rate_or_memory_difference": 6.938893903907228e-18,
+  "native_weather_ETref_difference_from_TTUTIL_mm_day": -5.551115123125783e-17,
+  "O0_O2_output_bytes_exact": true,
+  "existing_components_unchanged": [
+    "mod_reference_et_demand_process",
+    "mod_rutter_interception_process",
+    "mod_restricted_surface_evaporation"
+  ],
+  "weather_change": "Only terminal CR stripped from parsing copy; exact source bytes retained. Original canonical LF outputs bit exact; its actual original CRLF refusal retained in O0/O2.",
+  "public_weather_module_bytes": {
+    "O0": {
+      "canonical": "fea71ab3413047fcf19f5674bd72ca2adf1d3f15f28a9190aab04b113ab10589",
+      "modified": "fea71ab3413047fcf19f5674bd72ca2adf1d3f15f28a9190aab04b113ab10589",
+      "exact": true
+    },
+    "O2": {
+      "canonical": "fea71ab3413047fcf19f5674bd72ca2adf1d3f15f28a9190aab04b113ab10589",
+      "modified": "fea71ab3413047fcf19f5674bd72ca2adf1d3f15f28a9190aab04b113ab10589",
+      "exact": true
+    }
+  },
+  "all20_rain_routes_O0_O2_after_CRLF_fix": true,
+  "maximum_native_seconds": 0.32322970032691956,
+  "records": {
+    "original-request-demand-006": {
+      "complete": true,
+      "sha256": "abf40ba1e2b00c54d446ae338cffe2067142a070598e7817f8bfb0d594ea7c3c"
+    },
+    "original-request-surface-007": {
+      "complete": true,
+      "sha256": "138bd0f65c60a1edb7a3463bbd6524aa6df20fcd6f15245d29002126a67d37d8"
+    },
+    "demand-input-O0-001": {
+      "complete": false,
+      "sha256": "c1f63b389a2eb34f41286441d672beab8ada415fd613082ba9f45fa2e91249fb"
+    },
+    "demand-input-O0-002": {
+      "complete": false,
+      "sha256": "8af3be2f11c4c6a94541f3fd45acb274164cd82bfefbe6a2bfdd20255e51dec9"
+    },
+    "demand-input-O0-003": {
+      "complete": false,
+      "sha256": "5cb13f673d7ae571799be589b5e4e7c1d1b46eebe5228343f34ed4bff9b2efcd"
+    },
+    "demand-input-O0-004": {
+      "complete": true,
+      "sha256": "5558c40b8753be0e95334eb811c2f83ad6edfd92ff4a9f3381077746acdf55ae"
+    },
+    "demand-input-O2-004": {
+      "complete": true,
+      "sha256": "5e866a11323f417a24c3cb28c673ef6c777a2b19cbee271c7a2e4a0cccb475f1"
+    },
+    "rain-input-O0-004": {
+      "complete": true,
+      "sha256": "82c3b0121eb1cb16bec79b39ec4b71a44296d6b2bc3e50cc7a805ef289b44b66"
+    },
+    "rain-input-O2-004": {
+      "complete": true,
+      "sha256": "8082bc69ccdcbab05afc7cfaba64d00016574ca18901a353e5d372f3e4f122bd"
+    }
+  },
+  "negative_controls": "Original caller day type compile failure; actual original CRLF refusal; false module-byte mismatch caused solely by renamed reference source basename. All retained as incomplete or negative, not PASS.",
+  "next_batch": "Compose actual canopy/Boesten/root with macro through existing FMR owner and full compound restart, then map original static crop and normal drainage before day/period route.",
+  "archive": {
+    "path": "PRIORITY04_SURFACE_INPUT_EVIDENCE.zip",
+    "bytes": 167892,
+    "sha256": "2ea96319b43a6f7f9010efa825f8ab35fc583742231b593462da25bf8691cde5",
+    "identities": 133,
+    "unique_bodies": 55,
+    "all_members_fully_read_and_verified": true
+  },
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}

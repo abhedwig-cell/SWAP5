@@ -1,0 +1,77 @@
+{
+  "scope": "Original SWRAIN3 input mapping, not a hydraulic period or historical equivalence",
+  "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
+  "original_ttutil_zip_sha256": "ee40b4bc20b158163318a4a77a1294e0d9430f5cb73641fcf4a2f3c773d01193",
+  "original_rain_packet_sha256": "d179b803033c863c843692e8f070974d520a0e98dd26b86495f8ba415da53474",
+  "original_events": 2630,
+  "start_t1900": 35795.0,
+  "end_t1900": 36275.0,
+  "original_source_and_input_proof": "Original task1/source60module/object authority inherited from PRIORITY04_ANDELST_RECEIPT; rain preparation hook is IO-only and public mod_meteo bytes asserted exact. No Newton step accepted.",
+  "implemented": "Immutable exact-source file adapter; original endpoint-associated amount/rate rule; original bounded decimal-place input interpretation; detached arrays, binary event sampling and explicit coverage/refusal.",
+  "verified": {
+    "all_prepared_event_endpoint_and_rate_bytes_original_exact": true,
+    "O0_O2_prepared_packet_exact": true,
+    "original_source_bytes_exact": true,
+    "all_20_selected_routes_O0_O2": true,
+    "maximum_native_seconds": 0.17822879971936345,
+    "dry_rain_cross_midnight_and_year_boundary_integrals": true,
+    "explicit_coverage_and_no_partial_integral": true,
+    "bounded_invalid_input_refusal": true,
+    "failed_input_replacement_has_no_ready_owner": true
+  },
+  "negative_controls": "Private original rainflx access first preparation compile refused. First native real parser had exact times but original rate mismatch from TTUTIL decimal accumulation; retained as failed. Neither result is a PASS.",
+  "records": {
+    "original-request-rain-004": {
+      "complete": false,
+      "sha256": "3280a118fdc59f2e293f063a13e736b92c793cf6faa8ec925f06e7aa79b5fbf7"
+    },
+    "original-request-rain-005": {
+      "complete": true,
+      "sha256": "f0ce35bd8c95fdbe107f9a4a50f7f5b4566b1667d598b89031213549618ee166"
+    },
+    "rain-input-O0-001": {
+      "complete": false,
+      "sha256": "5345930962352f9d57b354eca8d028e7ba23c2008c1c37cd0fea5c88ee8f7ea0"
+    },
+    "rain-input-O0-002": {
+      "complete": true,
+      "sha256": "64acce471d109d54586628a1e4b7f856bac0bbc64c7652f1ec17da9660de4459"
+    },
+    "rain-input-O2-002": {
+      "complete": true,
+      "sha256": "ce3553d6ec7a4fac6f190f3ba2c3fbfa929d9dbc9bbf81a15932c1dafd769c63"
+    },
+    "rain-input-O0-003": {
+      "complete": true,
+      "sha256": "87a17232bf165c1471042a14df9662613d947276b7202291dfa4da483620e4a6"
+    },
+    "rain-input-O2-003": {
+      "complete": true,
+      "sha256": "85be81d7b922ae31937de55a0a10b1e1d4e4f2070322fa4e5e7840f6324cdd6f"
+    }
+  },
+  "input_hashes": {
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\original-worker-reference\\distribution\\SWAP_4.3.1\\cases\\3.macroporeflow\\andelst_rain.998": "a65461b5291bb146033302cc86a13713885585c1a262ed1a4bcb3eab165b7f62",
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\original-worker-reference\\distribution\\SWAP_4.3.1\\cases\\3.macroporeflow\\andelst_rain.999": "3cc22751f89d46eef91c82607fdba432a2cd32505a9651dc58727ea2f8fd7060"
+  },
+  "selected_integrals": " DETAILED_RAIN_INTEGRAL    35795.000000000000        35795.500000000000        0.0000000000000000     \n DETAILED_RAIN_INTEGRAL    35796.000000000000        35797.000000000000        1.2073999999998890     \n DETAILED_RAIN_INTEGRAL    35797.000000000000        35798.000000000000        1.6856000000000002     \n DETAILED_RAIN_INTEGRAL    35795.900000000001        35796.010000000002        2.1999999999622911E-002\n DETAILED_RAIN_INTEGRAL    36159.989999999998        36160.010000000002        0.0000000000000000     \n DETAILED_RAIN_INTEGRAL    35795.000000000000        36275.000000000000        139.65080000000054     \n DETAILED_RAIN_ORIGINAL_PASS         2630\n",
+  "limits": [
+    "No FMR/Richards hydraulic period launched by this input test.",
+    "Per-file1MiB,16files,200000records total; record separation1e-8day; full source records may not extend beyond explicit end+2 closure.",
+    "Existing daily weather/ET/crop, Rutter, Boesten, drainage and compound native restart must still be integrated/qualified."
+  ],
+  "archive": {
+    "path": "PRIORITY04_RAIN_INPUT_EVIDENCE.zip",
+    "bytes": 124105,
+    "sha256": "75f59223dcda9dda83c5ba72e54021cd3c3aa7e9f54ac7f5855877c9a3a9abe8",
+    "identities": 106,
+    "unique_bodies": 42,
+    "all_members_fully_read_and_verified": true
+  },
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}
