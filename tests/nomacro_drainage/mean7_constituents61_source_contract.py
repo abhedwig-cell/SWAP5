@@ -17,7 +17,9 @@ def main():
  a=p.parse_args();g=lambda *v:subprocess.check_output(['git',*v],cwd=R);head=g('rev-parse','HEAD').decode().strip();assert not g('status','--porcelain=v1','--untracked-files=all','--ignored')
  current=json.loads(a.new_record.read_bytes());parent=json.loads(a.parent_record.read_bytes());prior=json.loads(a.prior_record.read_bytes());assert len(current['contexts'])==len(parent['contexts'])==6 and len(prior['contexts'])==3
  assert current['status']=='SIX_CONSTITUENT61_SOURCE_INTERFACES_PASS_NOT_RUNTIME_QUALIFIED' and parent['source_only_mean2_parent']
- for v in [current,parent,prior]:assert v['compiler_executions']==v['model_executions']==0 and not v['blocked_calls'] and not g('diff','--name-only',v['actual_source'],'HEAD','--','app','src','tools','reference') if v is not parent else v['compiler_executions']==v['model_executions']==0 and not v['blocked_calls']
+ for v in [current,parent,prior]:
+  assert v['compiler_executions']==v['model_executions']==0 and not v['blocked_calls']
+  if v is not parent:assert not g('diff','--name-only',v['actual_source'],'HEAD','--','app','src','tools','reference')
  for name in ['mean7_table60.py','mean7_table60_native.py']:
   path='app/hybrid_water/'+name;assert g('cat-file','blob','HEAD:'+path)==g('cat-file','blob',PARENT+':'+path)
  original=(a.reference/'build/swap-selected/MOD_Kavg_Szym.f90').read_bytes();assert H(original)=='8fbde60630f9af3c49daaf0c07d1ff3c763c730e107e515d3c00ae5f70980a91';original_text=original.decode('cp1252').replace('\r\n','\n');contexts=[]
@@ -28,7 +30,7 @@ def main():
    b=(root/name).read_bytes();assert H(b)==pin
    if name not in ['MOD_Kavg_Szym.f90','macropore.f90']:assert b==(baseline/name).read_bytes() and pin==before['generated'][name]
   source=(root/'MOD_Kavg_Szym.f90').read_text(encoding='cp1252');assert source==module_source(original,project)
-  begin=source.index('\nsubroutine mean7_capture_inputs()');end=source.index('\nend module MOD_Kavg_Szym',begin);inverse=source[:begin]+source[end:]
+  begin=source.index('\nsubroutine mean7_capture_inputs()');end=source.index('\nend module MOD_Kavg_Szym',begin);inverse=source[:begin]+source[end+1:]
   decl='\npublic :: mean7_capture_inputs,mean7_checkpoint,mean7_input_witness\ninteger(kind=8),allocatable,save :: mean7_input_bits(:)\n';assert inverse.count(decl)==1;inverse=inverse.replace(decl,'',1)
   assert inverse==original_text
   macro=inverse_macro((root/'macropore.f90').read_text(encoding='cp1252'),project);assert macro==(baseline/'macropore.f90').read_text(encoding='cp1252');kind='age' if project.age else 'cde';assert H(macro.encode('cp1252'))==BASE_MACRO[kind]
