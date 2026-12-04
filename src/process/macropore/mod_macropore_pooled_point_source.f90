@@ -20,6 +20,7 @@ module mod_macropore_pooled_point_source
     private
     logical::valid=.false.,window_enabled=.false.,birth_window_enabled=.false.,root_cache_enabled=.false.
     logical::curve_enabled=.false.
+    logical::validated_crossings=.false.
     type(current_reference_curve_t)::curve
     real(real128)::curve_tolerance=2.e-20_real128
     integer::used=0,limit=0
@@ -78,6 +79,9 @@ module mod_macropore_pooled_point_source
     logical::available=.false.
     integer::status=0,work_used=0,attempts=0
     integer::curve_calls=0,curve_work=0,cache_probes=0,cache_hits=0,active_scans=0
+    logical::validated_crossings=.false.
+    integer::derivative_intervals=0,contractions(2)=0
+    real(real128)::derivative_lower(2)=0,root_bracket(2,2)=0
     character(32)::stage='input-contract'
     real(real128)::unresolved_bound(2)=0
     type(pooled_potential_region_t),allocatable::regions(:)
@@ -89,6 +93,9 @@ module mod_macropore_pooled_point_source
     character(32)::stage='input-contract'
     real(real128)::value_cm_per_day(2)=0,error_cm_per_day(2)=0
     real(real64)::current_reference(2)=0,current_reference_error(2)=0
+    logical::validated_crossings=.false.
+    integer::derivative_intervals=0,contractions(2)=0
+    real(real128)::derivative_lower(2)=0,root_bracket(2,2)=0
   end type
   public::evaluate_owned_pooled_potential
   interface
@@ -184,14 +191,16 @@ contains
     integer,intent(in)::work_limit
     call prepare_owner_impl(candidate,config,physical,owner,report,work_limit,.true.,.true.,.true.)
   end subroutine
-  subroutine prepare_pooled_potential_source_owner(candidate,config,physical,owner,report,work_limit)
+  subroutine prepare_pooled_potential_source_owner(candidate,config,physical,owner,report,work_limit,validated_crossings)
     type(macropore_continuation_state_t),intent(in)::candidate
     type(macropore_history_reference_config_t),intent(in)::config
     type(macropore_material_exchange_request_t),intent(in)::physical
     type(pooled_point_source_owner_t),intent(out)::owner
     type(pooled_point_source_report_t),intent(out)::report
     integer,intent(in)::work_limit
+    logical,intent(in),optional::validated_crossings
     call prepare_owner_impl(candidate,config,physical,owner,report,work_limit,.true.,.true.,.true.,2.e-17_real128)
+    if(present(validated_crossings))owner%validated_crossings=validated_crossings
   end subroutine
   subroutine prepare_owner_impl(candidate,config,physical,owner,report,work_limit,window_enabled,birth_window_enabled,curve_enabled,curve_tolerance)
     type(macropore_continuation_state_t),intent(in)::candidate

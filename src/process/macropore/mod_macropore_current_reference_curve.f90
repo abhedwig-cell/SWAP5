@@ -27,6 +27,7 @@ module mod_macropore_current_reference_curve
     real(real128)::value=0,error_allowance=0
   end type
   public::prepare_current_reference_curve,evaluate_current_reference_delta,bound_current_reference_rate
+  public::bound_current_reference_real_rate
   real(real128),parameter::gx(14)=[ &
     -.986283808696812338841597266704052801676091407239_real128, &
     -.928434883663573517336391139377874264477039210410_real128, &
@@ -426,6 +427,19 @@ contains
     result%value=answer%c;result%error_allowance=error;result%available=.true.;result%status=1
   end subroutine
 
+  subroutine bound_current_reference_real_rate(curve,result,work_limit)
+    type(current_reference_curve_t),intent(in)::curve
+    type(current_reference_curve_report_t),intent(out)::result
+    integer,intent(in)::work_limit
+    result=current_reference_curve_report_t()
+    if(work_limit<0.or.work_limit>20000)return
+    if(.not.pay(result,work_limit,1))return
+    result%status=3
+    if(.not.curve%valid)return
+    ! Prepared untruncated real production majorant, including both actual
+    ! newborn domains, Cauchy tails and old birth0support on t=3..4.
+    result%value=curve%rate_bound;result%available=.true.;result%status=1
+  end subroutine
   subroutine bound_current_reference_rate(curve,delta_centre,delta_radius,result,work_limit)
     type(current_reference_curve_t),intent(in)::curve
     real(real128),intent(in)::delta_centre,delta_radius

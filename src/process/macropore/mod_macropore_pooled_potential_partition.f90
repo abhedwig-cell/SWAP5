@@ -57,8 +57,8 @@ contains
     type(pooled_potential_region_t)::regions(256),pending(256),first,second,old
     type(reference_disc_t)::cached_root(512),cached_window(512)
     integer(int64)::used_slots(8)
-    logical::ok
-    real(real128)::alpha,mid,total,best,error_by_domain(2)
+    logical::ok,proved
+    real(real128)::alpha,mid,total,best,error_by_domain(2),real_rate_bound
     integer::before,fee,domain,n,np,i,index,status,attempts
     integer::nc,nphi,phi_attempts,active_domains(2,2)
     type(reference_disc_t)::chart_lo(2),chart_hi(2),cut(2),integrals(2)
@@ -143,6 +143,13 @@ contains
       if(.not.t%valid.or.t%c<t%r.or..not.wall(domain)%valid.or..not.bulk(domain)%valid)then
         status=3;goto 900
       endif
+    enddo
+    if(present(flux).and.owner%validated_crossings)then
+      call validated_partition(ok,proved)
+      if(.not.ok)goto 900
+      if(proved)goto 800
+    endif
+    do domain=1,2
       call make_region(domain,0._real128,1._real128,0,first,ok)
       if(.not.ok)goto 900
       if(.not.store_region(first))goto 900
@@ -179,6 +186,7 @@ contains
       if(.not.store_region(first))goto 900
       if(.not.store_region(second))goto 900
     enddo
+800 continue
     ! Price consolidation, final per-region bound scan and result copy
     ! separately. No partial array is exported before these visits fit.
     fee=np+2*(n+np)+1
@@ -206,8 +214,142 @@ contains
     if(present(flux))then
       flux%status=status;flux%stage=result%stage;flux%work_used=owner%used-before
       flux%regions=n;flux%panels=nphi;flux%panel_attempts=phi_attempts;flux%curve_work=result%curve_work
+      flux%validated_crossings=result%validated_crossings;flux%derivative_intervals=result%derivative_intervals
+      flux%contractions=result%contractions;flux%derivative_lower=result%derivative_lower;flux%root_bracket=result%root_bracket
     endif
   contains
+    subroutine derivative_interval(d,a,b,lower,upper,valid)
+      integer,intent(in)::d
+      real(real128),intent(in)::a,b
+      real(real128),intent(out)::lower,upper
+      logical,intent(out)::valid
+      type(reference_disc_t)::ra,rb,pa,pb,da,db,ca,cb,wa,wb,za,zb,kappa,fda,fdb,dp
+      real(real128)::rlo,rhi,gl,phi_prime,pad
+      valid=.false.
+      call endpoint(d,a,ra,pa,da,ca,valid,wa);if(.not.valid)return
+      call endpoint(d,b,rb,pb,db,cb,valid,wb);if(.not.valid)return
+      if(.not.pay(6))then
+        valid=.false.;return
+      endif
+      result%derivative_intervals=result%derivative_intervals+1
+      kappa=height*(geom_b(d)*geom_c(d)-geom_a(d)*geom_d(d))
+      fda=kappa/(ca*ca);fdb=kappa/(cb*cb)
+      za=height*(geom_a(d)+geom_b(d)*(1._real128-ra*ra))/ca
+      zb=height*(geom_a(d)+geom_b(d)*(1._real128-rb*rb))/cb
+      rlo=max(0._real128,ra%c-ra%r);rhi=rb%c+rb%r
+      gl=deficit%c-deficit%r+wa%c-wa%r
+      if(.not.all([fda%valid,fdb%valid,za%valid,zb%valid]).or.gl<=0)then
+        status=4;valid=.false.;return
+      endif
+      ! F_t decreases with R because D<0 and capacity increases with R.
+      ! Phi and the true reference increment are monotone. These endpoint
+      ! ranges therefore enclose the derivative over the whole interval.
+      dp=2._real128*bulk(d)*(head(d)-za)+4*rlo*rlo*bulk(d)*fdb
+      phi_prime=2*rhi*alpha*reference_disc_upper(pb)*real_rate_bound/gl
+      pad=1.e-28_real128*(reference_disc_upper(dp)+phi_prime)
+      lower=dp%c-dp%r-phi_prime-pad
+      dp=2._real128*bulk(d)*(head(d)-zb)+4*rhi*rhi*bulk(d)*fda
+      upper=reference_disc_upper(dp)+pad
+      valid=dp%valid.and.all(ieee_is_finite([lower,upper])).and.upper>=lower
+      if(.not.valid)status=4
+    end subroutine
+    subroutine validated_partition(valid,proven)
+      logical,intent(out)::valid,proven
+      type(current_reference_curve_report_t)::bound
+      type(pooled_potential_region_t)::certificate(6),bracket
+      type(reference_disc_t)::rr,pa,da,ca,fm,derivative,newton,ra,pb,db,cb
+      real(real128)::stack_a(64),stack_b(64),a,b,m,lo,hi,mind,maxd,newlo,newhi,global_min,oldwidth,pad
+      integer::d,top,count,j,steps
+      valid=.false.;proven=.false.;count=0
+      if(.not.pay(1))return
+      call bound_current_reference_real_rate(owner%curve,bound,max(0,owner%limit-owner%used))
+      owner%used=owner%used+bound%work_used
+      if(.not.bound%available)then
+        status=bound%status;return
+      endif
+      real_rate_bound=bound%value+bound%error_allowance
+      do d=1,2
+        if(.not.pay(1))return
+        top=1;stack_a(1)=0;stack_b(1)=1;global_min=huge(1._real128);steps=0
+        do while(top>0)
+          if(.not.pay(1))return
+          a=stack_a(top);b=stack_b(top);top=top-1
+          call derivative_interval(d,a,b,lo,hi,valid);if(.not.valid)return
+          steps=steps+1
+          if(lo>0)then
+            global_min=min(global_min,lo)
+          else
+            ! Bounded proof preflight. Unknown uniqueness retains the old
+            ! conservative split algorithm with this actual work charged.
+            if(steps>=63.or.top>=62.or.b-a<2._real128**(-32))then
+              valid=.true.;return
+            endif
+            if(.not.pay(2))then
+              valid=.false.;return
+            endif
+            m=(a+b)/2;top=top+1;stack_a(top)=a;stack_b(top)=m
+            top=top+1;stack_a(top)=m;stack_b(top)=b
+          endif
+        enddo
+        result%derivative_lower(d)=global_min
+        call endpoint(d,0._real128,rr,pa,da,ca,valid);if(.not.valid)return
+        call endpoint(d,1._real128,ra,pb,db,cb,valid);if(.not.valid)return
+        if(da%c+da%r>=pa%c-pa%r.or.db%c-db%r<=pb%c+pb%r)then
+          valid=.true.;return
+        endif
+        a=0;b=1
+        do j=1,64
+          call make_region(d,a,b,j,bracket,valid);if(.not.valid)return
+          if(bracket%excess_bound<=excess_tolerance/2)exit
+          call derivative_interval(d,a,b,mind,maxd,valid);if(.not.valid)return
+          mind=max(mind,global_min)
+          if(.not.pay(3))then
+            valid=.false.;return
+          endif
+          derivative=Rmax(d)*reference_disc((mind+maxd)/2,(maxd-mind)/2)
+          m=(a+b)/2
+          call endpoint(d,m,rr,pa,da,ca,valid);if(.not.valid)return
+          fm=da-pa;newton=reference_disc(m)-fm/derivative
+          if(.not.newton%valid)then
+            status=4;valid=.false.;return
+          endif
+          oldwidth=b-a;pad=1.e-28_real128*max(1._real128,abs(newton%c),newton%r)
+          newlo=max(a,newton%c-newton%r-pad);newhi=min(b,newton%c+newton%r+pad)
+          if(newhi<newlo)then
+            status=4;valid=.false.;return
+          endif
+          if(newhi-newlo<.9_real128*oldwidth)then
+            a=newlo;b=newhi
+          else if(fm%c-fm%r>0)then
+            b=m
+          else if(fm%c+fm%r<0)then
+            a=m
+          else
+            status=4;result%stage='crossing-precision';valid=.false.;return
+          endif
+          result%contractions(d)=result%contractions(d)+1
+        enddo
+        if(j>64)then
+          status=3;result%stage='crossing-depth';valid=.false.;return
+        endif
+        result%root_bracket(:,d)=[a,b]
+        call make_region(d,0._real128,a,0,certificate(count+1),valid);if(.not.valid)return
+        call make_region(d,b,1._real128,0,certificate(count+3),valid);if(.not.valid)return
+        ! Strict monotonicity plus the enclosing root interval certifies
+        ! whole outer regions even when a rounded endpoint overlaps zero.
+        certificate(count+1)%kind=1;certificate(count+3)%kind=2;bracket%kind=0
+        if(.not.pay(1))then
+          valid=.false.;return
+        endif
+        certificate(count+2)=bracket;count=count+3
+      enddo
+      do j=1,count
+        if(.not.store_region(certificate(j)))then
+          valid=.false.;return
+        endif
+      enddo
+      result%validated_crossings=.true.;proven=.true.;valid=.true.
+    end subroutine
     subroutine integrate_potential(valid)
       logical,intent(out)::valid
       type(reference_disc_t)::old_height,old_phi,lower_darcy,z,kappa,span
@@ -492,11 +634,12 @@ contains
       if(.not.pay(1))return
       used_slots(word)=ibset(used_slots(word),bit);cached_root(slot)=root;cached_window(slot)=value;valid=.true.
     end subroutine
-    subroutine endpoint(d,u,root,phi,darcy,capacity,valid)
+    subroutine endpoint(d,u,root,phi,darcy,capacity,valid,window_value)
       integer,intent(in)::d
       real(real128),intent(in)::u
       type(reference_disc_t),intent(out)::root,phi,darcy,capacity
       logical,intent(out)::valid
+      type(reference_disc_t),intent(out),optional::window_value
       type(reference_disc_t)::window,born,z
       valid=.false.
       if(.not.pay(3))return
@@ -504,6 +647,7 @@ contains
       if(u==0)root=reference_disc(0._real128)
       if(u==1.and.Rmax(d)%c==1.and.Rmax(d)%r==0)root=reference_disc(1._real128)
       call window_at(root,window,valid);if(.not.valid)return
+      if(present(window_value))window_value=window
       born=1._real128-root*root
       capacity=geom_c(d)+geom_d(d)*born
       z=height*(geom_a(d)+geom_b(d)*born)/capacity
