@@ -40,7 +40,8 @@ from active_tillage48_water_polish import POLICY as TILLAGE48_WATER_POLISH
 from active_tillage48_pond_polish import POLICY as TILLAGE48_POND_POLISH
 from active_tillage48_cauchy_polish import POLICY as TILLAGE48_CAUCHY_POLISH
 from coefficient55_water_polish import POLICY as COEFFICIENT55_WATER_POLISH
-WATER_POLISH_POLICIES = (ALWAYS_WATER_POLISH, INTERIOR_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH)
+from coefficient55_affine_polish import POLICY as COEFFICIENT55_AFFINE_POLISH
+WATER_POLISH_POLICIES = (ALWAYS_WATER_POLISH, INTERIOR_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH)
 NO_MACRO_FP_FLAGS = ('-ffp-contract=off', '-march=x86-64', '-mtune=generic')
 
 
@@ -1021,6 +1022,8 @@ end module plant_interface""")
     patched=coefficient_build(output,donor_build,project,patched)
     from coefficient55_water_polish import apply_build as coefficient_polish_build
     patched=coefficient_polish_build(output,donor_build,project,patched)
+    from coefficient55_affine_polish import apply_build as coefficient_affine_build
+    patched=coefficient_affine_build(output,donor_build,project,patched)
     if source_only:
         # Actual production emitters, stopped before the first compiler call.
         # This is evidence eligibility, never a compiled/model PASS or BUILD.
@@ -1169,6 +1172,9 @@ end module plant_interface""")
     from coefficient55_water_polish import metadata as coefficient_polish_metadata
     coefficient_polish=coefficient_polish_metadata(project)
     if coefficient_polish is not None:build_identity['coefficient55_water_polish']=coefficient_polish
+    from coefficient55_affine_polish import metadata as coefficient_affine_metadata
+    coefficient_affine=coefficient_affine_metadata(project)
+    if coefficient_affine is not None:build_identity['coefficient55_affine_polish']=coefficient_affine
     implicit_policy=implicit_metadata(project)
     if implicit_policy is not None:build_identity['implicit_conductivity']=implicit_policy
     from implicit_groundwater_trial import metadata as implicit_trial_metadata

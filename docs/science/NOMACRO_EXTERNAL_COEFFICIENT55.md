@@ -130,3 +130,38 @@ TTUTIL input-bit checks. A same-size finite forgery in both array copies can
 pass a structural duplicate check; the compiled initializer must still reject
 it against actual original initialized inputs before any dynamic model day.
 No claim that Python structural checks alone establish those input bits is made.
+
+
+## Retained V2 success and constant-temperature affine target candidate
+
+At actual producer `cb6156017e8be286336b3c7b90dfd9f836ff3654`, the
+closed numerical explicit mean3 V2 route passes35 primary days, three exact
+cold windows and the unchanged convergence gate. Worst daily and cumulative
+water errors are `1.05409105e-12` and `4.85203665e-12 cm`. Its genuine binary,
+BUILD and policy remain available; that passed full period is not replayed.
+The constant-temperature mean1 V2 attempt stops at the8-ULP retry clock floor
+after33 accepted days and remains a failure. No O2 repair is claimed yet.
+
+The explicitly selected constant-temperature V3 candidate retains the V2
+finite/rollback/retry providers and original acceptance guards. Its additional
+Newton target is `1e-12*(1+elapsed_day) cm`, rather than the V2 constant
+accumulated target. A constant target can consume its full allowance in earlier
+steps, leaving later arbitrarily short retries unable to repair that accepted
+roundoff. The affine target provides1e-12 initial allowance plus1e-12/day
+slope. On a completed one-day receipt its target is2e-12; over the selected35
+days the sum bound7e-11 stays below1e-10. This is a declared numerical error
+allocation, not a change to the independently checked1e-10 day/prefix acceptance,
+physical equations, stocks or fluxes. Acceptance, convergence and exact cold
+windows remain mandatory. No broader arbitrary-length guarantee is inferred.
+The V3 whole HeadCalc must equal the same independently retained original body
+plus the exact finite/rollback/retry composition and this sole target change.
+
+The first integrated native observer incorrectly expected a valid alternative
+wet-root carry to be intrinsically invalid in the compiled state reader.
+That reader correctly accepts in-range dynamic state; the public receipt
+validator must reject its disagreement with the unchanged accepted receipt.
+This observation is preserved as an observer failure. Corrected controls separate
+17 compiled malformed/input-context refusals, two genuine compiled controls,
+one valid alternative dynamic-state initialization, and16 public structural
+receipt refusals. Completed original controls may be read with actual input,
+native, transcript and original public-forgery custody instead of repeated.

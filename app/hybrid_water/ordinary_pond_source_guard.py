@@ -62,6 +62,8 @@ def validate(bundle, project, identity):
     source = (Path(bundle)/'headcalc.f90').read_bytes().replace(b'\r\n', b'\n')
     from coefficient55_water_polish import head_parent as coefficient_head_parent
     source=coefficient_head_parent(source.decode('cp1252'),project).encode('cp1252')
+    from coefficient55_affine_polish import head_parent as coefficient_affine_head_parent
+    source=coefficient_affine_head_parent(source.decode('cp1252'),project).encode('cp1252')
     if b'ria12_mean_chain' in source:
         from ria12_active_mean_limits import selected as mean_limits_selected,inverse_headcalc
         if mean_limits_selected(project) is None:

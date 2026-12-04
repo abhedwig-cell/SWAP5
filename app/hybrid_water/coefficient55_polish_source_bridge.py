@@ -29,7 +29,9 @@ def compatible_source_file(name,actual_sha,project):
  This neither edits BUILD nor authorizes the new policy using an old build.
  """
  from external_coefficients55 import enabled
- if not enabled(project) or project.water_polish_policy!='strict-water-always-polish-v1':return False
+ if not enabled(project):return False
+ from coefficient55_water_polish import POLICY as RETRY_POLICY
+ if project.water_polish_policy not in ('strict-water-always-polish-v1',RETRY_POLICY):return False
  if name=='daily_host.py':
   changes=[
    ('WATER_POLISH_POLICIES = (ALWAYS_WATER_POLISH, INTERIOR_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH)\n',
@@ -47,8 +49,27 @@ def compatible_source_file(name,actual_sha,project):
    ('    coefficient_enabled(project)\n    return project\n',
     '    coefficient_enabled(project)\n    from coefficient55_water_polish import require_project as require_coefficient_polish\n    require_coefficient_polish(project)\n    return project\n')]
  else:return False
+ original_source=DEFAULT_SOURCE
+ if project.water_polish_policy==RETRY_POLICY:
+  original_source='cb6156017e8be286336b3c7b90dfd9f836ff3654'
+  changes=[]
+ if name=='daily_host.py':
+  changes += [
+   ('from coefficient55_water_polish import POLICY as COEFFICIENT55_WATER_POLISH\n',
+    'from coefficient55_water_polish import POLICY as COEFFICIENT55_WATER_POLISH\nfrom coefficient55_affine_polish import POLICY as COEFFICIENT55_AFFINE_POLISH\n'),
+   ('TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH)\n','TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH)\n'),
+   ('    patched=coefficient_polish_build(output,donor_build,project,patched)\n',
+    '    patched=coefficient_polish_build(output,donor_build,project,patched)\n    from coefficient55_affine_polish import apply_build as coefficient_affine_build\n    patched=coefficient_affine_build(output,donor_build,project,patched)\n'),
+   ("    if coefficient_polish is not None:build_identity['coefficient55_water_polish']=coefficient_polish\n",
+    "    if coefficient_polish is not None:build_identity['coefficient55_water_polish']=coefficient_polish\n    from coefficient55_affine_polish import metadata as coefficient_affine_metadata\n    coefficient_affine=coefficient_affine_metadata(project)\n    if coefficient_affine is not None:build_identity['coefficient55_affine_polish']=coefficient_affine\n")]
+ else:
+  changes += [
+   ('TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH\n','TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH\n'),
+   ('TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH):\n','TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH):\n'),
+   ('    require_coefficient_polish(project)\n    return project\n',
+    '    require_coefficient_polish(project)\n    from coefficient55_affine_polish import require_project as require_coefficient_affine\n    require_coefficient_affine(project)\n    return project\n')]
  path='app/hybrid_water/'+name
- original=subprocess.check_output(['git','show',DEFAULT_SOURCE+':'+path],cwd=R)
+ original=subprocess.check_output(['git','show',original_source+':'+path],cwd=R)
  retained={hashlib.sha256(original).hexdigest(),hashlib.sha256(original.replace(b'\n',b'\r\n')).hexdigest()}
  if actual_sha not in retained:return False
  reconstructed=original

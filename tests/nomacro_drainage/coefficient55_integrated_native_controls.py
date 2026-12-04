@@ -15,7 +15,7 @@ H=lambda raw:hashlib.sha256(raw).hexdigest()
 def main():
  p=argparse.ArgumentParser()
  for name in ['inputs','build','reference-work','profile','output']:p.add_argument('--'+name,type=Path,required=True)
- p.add_argument('--day',type=int,required=True);p.add_argument('--water-polish-policy');a=p.parse_args()
+ p.add_argument('--day',type=int,required=True);p.add_argument('--water-polish-policy');p.add_argument('--resume-from',type=Path);a=p.parse_args()
  head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip()
  project=m.e.load(a.inputs,original_output=True,soil_table_policy=POLICY,water_polish_policy=a.water_polish_policy)
  meta,inputs=m.validate_bundle(a.build,a.reference_work,project);buildraw=(a.build/'BUILD.json').read_bytes()
@@ -52,15 +52,32 @@ def main():
  variations.append(('truncated',raw[:-1],True));variations.append(('trailing',raw+b'x',True))
  a.output.mkdir();q=dict(status='RUNNING_REAL_COEFFICIENT55_NATIVE_INPUT_AND_PUBLIC_STRUCTURAL_CONTROLS',actual_observer=head,method_sha256=H(Path(__file__).read_bytes()),actual_BUILD_sha256=H(buildraw),actual_profile_sha256=H((a.profile/'RESULT.json').read_bytes()),actual_original_checkpoint_sha256=H(source_raw),input_inventory=dict(project.input_inventory),day=a.day,water_polish_policy=project.water_polish_policy,controls=[],physical_model_days=0,compiler_executions=0,original_BUILD_or_native_bytes_rebound=False)
  save=lambda:(a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n',encoding='utf8');save()
+ prior_controls={}
+ if a.resume_from:
+  previous_raw=(a.resume_from/'RESULT.json').read_bytes();previous=json.loads(previous_raw)
+  assert previous['actual_BUILD_sha256']==q['actual_BUILD_sha256'] and previous['actual_original_checkpoint_sha256']==q['actual_original_checkpoint_sha256'] and previous['day']==a.day
+  prior_controls={v['role']:v for v in previous['controls']}
  try:
   for role,value,python_refuses in [('genuine-before',raw,False),*variations,('genuine-after',raw,False)]:
+   if role in prior_controls:
+    old=prior_controls[role];target=a.resume_from/role
+    assert old['native_sha256']==H(value)==H((target/'origin/macro.bin').read_bytes())
+    stdout=(target/'donor.stdout').read_bytes();stderr=(target/'donor.stderr').read_bytes()
+    assert (b'HYBRID_READY' in stdout)==old['ready'] and b'HYBRID_DAY_RETURN' not in stdout
+    assert (old['python_structural_refusal'] is not None)==python_refuses
+    # prepare_column rewrites only the SWP restart/start controls; the native
+    # origin and all original parameter/forcing bytes stay independently bound.
+    for name,digest in project.input_inventory:
+     if name.lower()!='swap.swp':assert H((target/'original'/name).read_bytes())==digest
+    if python_refuses:assert H((target/'forged.zip').read_bytes())==old['forged_zip_sha256'] and old['public_constructor_refusal'] and old['public_model_process_attempts']==[]
+    q['controls'].append(dict(old,reused_original_control=str(target),previous_failed_cohort_report_sha256=H(previous_raw),actual_original_stdout_sha256=H(stdout),actual_original_stderr_sha256=H(stderr),native_initialization_reexecuted=False));save();print('COEFFICIENT55_RETAINED_CONTROL_READ',role,flush=True);continue
    target=a.output/role;target.mkdir();origin=target/'origin';verified=m.h.verify_checkpoint(source,a.day,meta['binding'],origin);(origin/'macro.bin').write_bytes(value)
    worker=target/'original';m.h.prepare_column(inputs,worker,m.h.ColumnStart('original',a.day,origin,verified),True,True,project)
    start=time.perf_counter();v=subprocess.run([str(m.h.executable(a.build,'day_donor')),'./swap.swp'],cwd=worker,input=b'0 0\n',capture_output=True,timeout=20)
    (target/'donor.stdout').write_bytes(v.stdout);(target/'donor.stderr').write_bytes(v.stderr);ready=b'HYBRID_READY' in v.stdout
    assert b'HYBRID_DAY_RETURN' not in v.stdout
-   genuine=role.startswith('genuine');assert ready==genuine,(role,v.stdout[-800:],v.stderr[-800:])
-   if not genuine:assert v.returncode!=0
+   genuine=role.startswith('genuine');valid_other_state=role=='root-same-size-valid-other-wet-carry';assert ready==(genuine or valid_other_state),(role,v.stdout[-800:],v.stderr[-800:])
+   if not genuine and not valid_other_state:assert v.returncode!=0
    try:validate_candidate(value,receipt,project)
    except ValueError as error:refusal=str(error)
    else:refusal=None
@@ -84,7 +101,7 @@ def main():
     assert not attempts;item['public_model_process_attempts']=attempts
    q['controls'].append(item);save();print('COEFFICIENT55_NATIVE_CONTROL',role,flush=True)
   assert source.read_bytes()==source_raw and (a.build/'BUILD.json').read_bytes()==buildraw
-  q.update(status='REAL_COMPILED_COEFFICIENT55_INPUT_WITNESSES_AND_STRUCTURAL_PUBLIC_EARLY_REFUSALS_PASS',compiled_refusals=len(variations),genuine_compiled_controls=2,public_early_structural_refusals=sum(v[2] for v in variations),consistent_finite_input_array_forgeries_require_original_compiled_TTUTIL_witness=True)
+  q.update(status='REAL_COMPILED_COEFFICIENT55_INPUT_WITNESSES_AND_STRUCTURAL_PUBLIC_EARLY_REFUSALS_PASS',compiled_refusals=len(variations)-1,genuine_compiled_controls=2,valid_alternative_native_dynamic_state_acceptances=1,public_early_structural_refusals=sum(v[2] for v in variations),consistent_finite_input_array_forgeries_require_original_compiled_TTUTIL_witness=True)
  except Exception as error:q.update(status='FAILED_REAL_COEFFICIENT55_CONTROLS_NOT_QUALIFIED',error=repr(error),traceback=traceback.format_exc());raise
  finally:save()
  print(q['status'],flush=True)
