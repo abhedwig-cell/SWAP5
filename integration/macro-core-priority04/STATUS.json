@@ -92,7 +92,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Replace the selected first-two-day fixture boundary with one source-backed prescribed crop/calendar application adapter; assess original thermal feedback and conservative canopy capacity decreases before full historical period/day65/66and independent application. No per-day solver repairs or unrelated campaign.",
+  "next_action": "One prescribed crop/calendar application adapter with source-backed harvest/rotation ordering, then original full water period/day65/66and independent application; retain passive heat output/native as separately open application scope.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -532,5 +532,54 @@
         }
       }
     ]
+  },
+  "capacity_thermal_assessment": {
+    "receipt": "integration/macro-complete01/PRIORITY04_CAPACITY_THERMAL_RECEIPT.json",
+    "archive_sha256": "35b2d9dd0dc6a4f4ecae67a96b927f41b018440adc77896aaa0ee08837555342",
+    "capacity": [
+      {
+        "optimization": "O0",
+        "routes": 25,
+        "maximum_native_seconds": 5.78098229970783,
+        "initial_canopy_cm": 0.0013000000000000002,
+        "new_capacity_cm": 0.00065,
+        "first_end_canopy_cm": 0.0006499228156628192,
+        "first_interception_export_cm": 0.0006500771843371809,
+        "second_interception_export_cm": 7.718433718083117e-08,
+        "final_canopy_cm": 0.0006498456313256384,
+        "rollback_direct_retry_cold_exact": true
+      },
+      {
+        "optimization": "O2",
+        "routes": 25,
+        "maximum_native_seconds": 0.999038300011307,
+        "initial_canopy_cm": 0.0013000000000000002,
+        "new_capacity_cm": 0.00065,
+        "first_end_canopy_cm": 0.0006499228156628192,
+        "first_interception_export_cm": 0.0006500771843371809,
+        "second_interception_export_cm": 7.718433718083117e-08,
+        "final_canopy_cm": 0.0006498456313256384,
+        "rollback_direct_retry_cold_exact": true
+      }
+    ],
+    "thermal": {
+      "sha256": "d415d53cf727604b68dbd510ad5c6fd0546e0a93e88217b4771942af59c2fa45",
+      "nodes": 112,
+      "temperatures_C": [
+        0,
+        10,
+        30
+      ],
+      "quantities": [
+        "theta",
+        "moisture_capacity",
+        "hydraulic_conductivity",
+        "root_extraction"
+      ],
+      "all_nodes_all_temperatures_bit_exact": true,
+      "role": "Component evaluation at identical initial prepared heads and selected source options, not a heat PDE solution or complete trajectory equivalence."
+    },
+    "production_source_change": false,
+    "limitations": "One original compiler/options component probe, noO0/O2thermal-PDEorfullperiodclaim. Same112heads at0/10/30C: watcon/moiscap/hconduc and selectedFeddes extraction bitexact. Static branch assessment is explicitly bounded in contract."
   }
 }

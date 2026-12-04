@@ -4,7 +4,7 @@ from pathlib import Path
 from run import FC,command,sha
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--initialization',type=Path,required=True);p.add_argument('--build-dir',type=Path,required=True);p.add_argument('--result-dir',type=Path,required=True);p.add_argument('--fixed-crop-proposal',action='store_true');a=p.parse_args();d=json.loads(a.initialization.read_text());assert d['complete'];assert sha(FC)==d['compiler_sha256']
+ p=argparse.ArgumentParser();p.add_argument('--initialization',type=Path,required=True);p.add_argument('--build-dir',type=Path,required=True);p.add_argument('--result-dir',type=Path,required=True);p.add_argument('--fixed-crop-proposal',action='store_true');p.add_argument('--thermal-water-probe',action='store_true');a=p.parse_args();d=json.loads(a.initialization.read_text());assert d['complete'];assert sha(FC)==d['compiler_sha256']
  build=a.build_dir.resolve();out=a.result_dir.resolve();build.mkdir(parents=True,exist_ok=False);out.mkdir(parents=True,exist_ok=False)
  args=d['compile'][-1]['argv'];original=Path(next(x['fresh_original_source'] for x in d['objects'] if 'fresh_original_source' in x)).parent;objects=original.parent/'swap-obj';tt=original.parent/'ttutil-obj';flags=args[1:args.index('-c')];flags=[f for f in flags if not f.startswith('-J')]+['-J'+str(build)]
  result=dict(scope='Original first prepared soil-water residual request, not an accepted model step or FMR state. IO-only hooks stop before first Newton direction.',initialization_authority_sha256=sha(a.initialization),compile=[],dynamic_newton_solves=0,accepted_steps=0,complete=False)
@@ -111,6 +111,46 @@ subroutine dump_original_fixed_crop_proposal()
 end subroutine
 '''
  result['fixed_crop_proposal_role']='One original cropdevelopment(3) component proposal from prepared initial fixed-crop state and first weather; no soil Newton, accepted hydrological step or accepted model day.'
+ if a.thermal_water_probe:
+  assert not a.fixed_crop_proposal,'Keep independent component roles separate'
+  result['scope']='Original first prepared soil-water request plus opt-in isolated temperature dependency component probe; no soil Newton, heat integration or accepted model day.'
+  header=header.replace(' call dump_original_surface_result()\n',' call dump_original_surface_result()\n call dump_thermal_water_dependency(n)\n',1)
+  header+='''
+subroutine dump_thermal_water_dependency(n)
+ use,intrinsic::iso_fortran_env,only:int64
+ use MOD_MvG,only:watcon,moiscap,hconduc,iHWCKmodel,swsophy
+ use MOD_SoilTemperature,only:tsoil
+ use MOD_rootextraction,only:RootExtraction
+ use MOD_grid,only:layer
+ use MOD_swap_base,only:swfrost,swcalt
+ use plant_interface,only:sw_oxygen,sw_drought
+ use Variables,only:h,qrot
+ implicit none
+ integer,intent(in)::n
+ integer::i,j,u
+ real(8)::saved_t(size(tsoil)),saved_q(size(qrot)),values(n,4,3),theta
+ real(8),parameter::temperatures(3)=[0.0d0,10.0d0,30.0d0]
+ saved_t=tsoil;saved_q=qrot
+ if(swfrost/=0.or.sw_oxygen/=0.or.sw_drought/=1.or.swcalt/=2)stop 81
+ if(any(iHWCKmodel(layer(1:n))/=1).or.swsophy/=0)stop 82
+ do j=1,3
+  tsoil=temperatures(j)
+  call RootExtraction(2)
+  do i=1,n
+   theta=watcon(i,h(i))
+   values(i,:,j)=[theta,moiscap(i,h(i)),hconduc(i,h(i),theta,1.0d0),qrot(i)]
+  end do
+ end do
+ tsoil=saved_t;qrot=saved_q
+ if(any(transfer(values(:,:,1),[0_int64],n*4)/=transfer(values(:,:,2),[0_int64],n*4)))stop 83
+ if(any(transfer(values(:,:,1),[0_int64],n*4)/=transfer(values(:,:,3),[0_int64],n*4)))stop 84
+ open(newunit=u,file='thermal-water-probe.bin',access='stream',form='unformatted',status='new',action='write')
+ write(u)[int(n,int64),int(swfrost,int64),int(sw_oxygen,int64),int(sw_drought,int64),int(swcalt,int64),int(swsophy,int64)]
+ write(u)int(iHWCKmodel(layer(1:n)),int64),temperatures,values
+ close(u)
+ write(*,*)'ORIGINAL_THERMAL_WATER_COMPONENT_EXACT ',n
+end subroutine
+'''
  helper=build/'request_export.f90';helper.write_text(header);headbody=(original/'headcalc.f90').read_text(encoding='cp1252');assert headbody.count('   call vector_F(1, hgrad)')==1;headbody=headbody.replace('   call vector_F(1, hgrad)','   call vector_F(1, hgrad)\n   call dump_original_request(numnod,source(1:numnod),sink(1:numnod),F(1:numnod))',1);head=build/'headcalc.f90';head.write_text(headbody,encoding='cp1252')
  meteo=build/'MOD_meteo.f90';body=(original/'MOD_meteo.f90').read_text(encoding='cp1252')
  marker='      ! store daily rainfall';assert body.count(marker)==1
@@ -140,7 +180,14 @@ end subroutine
  exe=build/'capture.exe';rsp=build/'link.rsp';rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in [*linked,*new,tt/'libttutil.a','-o',exe]));c=command([FC,'@'+str(rsp)],build);result['link']=c;persist();assert c['returncode']==0,c
  case=build/'case';shutil.copytree(original.parents[1]/'distribution/SWAP_4.3.1/cases/3.macroporeflow',case);c=command([exe,'./swap.swp'],case);result['request_preparation']=c;persist();assert c['returncode']==0 and 'ORIGINAL_FIRST_REQUEST_NO_NEWTON_OR_COMMIT' in c['stdout'],c
  assert sha(case/'initial-context.bin')==d['payload_sha256']
- for name in ('initial-context.bin','first-request.bin','root-context.bin','rain-context.bin','demand-context.bin','surface-result.bin')+ (('fixed-crop-proposal.bin',) if a.fixed_crop_proposal else ()):shutil.copyfile(case/name,out/name)
+ for name in ('initial-context.bin','first-request.bin','root-context.bin','rain-context.bin','demand-context.bin','surface-result.bin')+ (('fixed-crop-proposal.bin',) if a.fixed_crop_proposal else ())+ (('thermal-water-probe.bin',) if a.thermal_water_probe else ()):shutil.copyfile(case/name,out/name)
+ if a.thermal_water_probe:
+  data=(out/'thermal-water-probe.bin').read_bytes();ph=struct.unpack_from('<6q',data);n=ph[0];assert ph[1:]==(0,0,1,2,0)
+  assert len(data)==48+8*n+24+3*4*n*8
+  offset=48+8*n+24;block=4*n*8;assert data[offset:offset+block]==data[offset+block:offset+2*block]==data[offset+2*block:]
+  result['thermal_water_probe']=dict(sha256=sha(out/'thermal-water-probe.bin'),nodes=n,temperatures_C=[0,10,30],
+   quantities=['theta','moisture_capacity','hydraulic_conductivity','root_extraction'],all_nodes_all_temperatures_bit_exact=True,
+   role='Component evaluation at identical initial prepared heads and selected source options, not a heat PDE solution or complete trajectory equivalence.')
  if a.fixed_crop_proposal:
   proposal=(out/'fixed-crop-proposal.bin').read_bytes();ph=struct.unpack_from('<3q',proposal);pv=struct.unpack_from('<9d',proposal,24)
   assert len(proposal)==96+8*(ph[0]+1)

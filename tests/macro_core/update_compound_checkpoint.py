@@ -80,6 +80,12 @@ def main():
         d['next_original_water_day']=dict(receipt='integration/macro-complete01/'+following.name,archive_sha256=wet['archive']['sha256'],
           statistics=wet['statistics'],native_inventories=wet['native_inventories'])
         d['qualification']['scope']='Original two-cell standard-core verification; original-input application criteria are separately recorded in named receipts, not a1e-12application claim.'
+    capacity=LEGACY/'PRIORITY04_CAPACITY_THERMAL_RECEIPT.json'
+    if capacity.exists():
+        c=read(capacity);d['capacity_thermal_assessment']=dict(receipt='integration/macro-complete01/'+capacity.name,
+          archive_sha256=c['archive']['sha256'],capacity=c['capacity_statistics'],thermal=c['thermal_component'],
+          production_source_change=False,limitations=c['thermal_scope'])
+        d['next_action']=c['next_batch']
     write(p,d)
     p=integration/'CANONICAL_INPUT_SOURCE_RECONCILIATION.json';d=read(p)
     d['feature_source_delta']={x:hashlib.sha256((ROOT/x).read_bytes()).hexdigest() for x in paths};write(p,d)
@@ -102,5 +108,7 @@ def main():
       outcome=own['outcome'],origin=own['origin'],end=own['end'],next_batch=own['next_batch'])
     if following.exists():d['PRIORITY04_NEXT_ORIGINAL_WATER_DAY']=dict(receipt=following.name,archive=wet['archive']['path'],
       outcome=wet['outcome'],next_batch=wet['next_batch'])
+    if capacity.exists():d['PRIORITY04_CAPACITY_THERMAL']=dict(receipt=capacity.name,archive=c['archive']['path'],
+      outcome=c['outcome'],production_source_change=False,next_batch=c['next_batch'])
     write(p,d)
 if __name__=='__main__':main()

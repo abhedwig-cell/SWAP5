@@ -172,7 +172,7 @@ program andelst_initial_case
     p%boesten_evaporation%cofred=demand_values(18)
     boesten_pair%spev=demand_values(19);boesten_pair%saev=demand_values(20)
     allocate(physical%rutter)
-    if(trim(surface_verification)=='canopy')demand_values(13)=.5d0*demand_values(12)
+    if(trim(surface_verification)=='canopy'.or.trim(surface_verification)=='capacity')demand_values(13)=.5d0*demand_values(12)
     call initialize_rutter_canopy_state(demand_values(13),physical%rutter,status)
     call require(status==0,'source initial canopy owner')
   endif
@@ -305,6 +305,7 @@ program andelst_initial_case
     f%rutter%matrix_source_area_partition=.true.
     f%rutter%process%vegetation_cover_fraction=canopy%vegetation_cover_fraction
     f%rutter%process%canopy_storage_capacity_cm=demand_values(12)
+    if(trim(surface_verification)=='capacity')f%rutter%process%canopy_storage_capacity_cm=.25d0*demand_values(12)
     f%rutter%process%interception_evaporation_capacity_cm_per_day=wet_demand%interception_evaporation_capacity_cm_per_day
     f%rutter%process%potential_transpiration_dry_cm_per_day=dry_demand%potential_transpiration_cm_per_day
     f%rutter%process%potential_transpiration_wet_cm_per_day=wet_demand%potential_transpiration_wet_cm_per_day
@@ -577,6 +578,8 @@ program andelst_initial_case
         if(transition_started)call require(gross_rain>0d0.and.s%rutter%canopy_storage()>0d0,'actual next rain enters canopy')
         if(trim(surface_verification)=='rain')call require(s%rutter%canopy_storage()>0d0,'rain enters canopy stock')
         if(trim(surface_verification)=='canopy')call require(s%rutter%canopy_storage()<demand_values(13),'nonzero canopy stock evaporates')
+        if(trim(surface_verification)=='capacity')call require(s%rutter%canopy_storage()<=.25d0*demand_values(12), &
+          'decreased canopy capacity limits the actual accepted stock')
       endif
       call require(obs%boesten_evaporation_evaluated,'actual Boesten process executed')
       if(trim(surface_verification)/='rain'.and..not.day_boundary)then

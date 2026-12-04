@@ -16,7 +16,7 @@ def main():
     p.add_argument('--root-context',type=Path,help='Exact source-backed root packet; use existing committed/substep root owner')
     p.add_argument('--surface-context',type=Path,help='Exact original demand packet; compound Rutter/Boesten/macro owner')
     p.add_argument('--original-case',type=Path)
-    p.add_argument('--verify-surface-runtime',choices=['rain','canopy'],help='Documented process verification perturbation; never original historical input')
+    p.add_argument('--verify-surface-runtime',choices=['rain','canopy','capacity'],help='Documented process verification perturbation; never original historical input')
     p.add_argument('--qualify-first-window',action='store_true',help='Only the first authentic rain/ET source window, with unchanged16substep/4retry budgets')
     p.add_argument('--allocate-interval-mass',action='store_true',help='Allocate the existing1e-9 outer-interval budget across its maximum16transactions; no larger budget')
     p.add_argument('--qualify-rain-transition',action='store_true',help='Actual next rain-window onset, one DTMAX before any day event; compare own accepted cold continuation')
