@@ -1,6 +1,43 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
-## Actual calendar58 admission; selected clock/month59 science qualified (2026-12-04)
+## Actual calendar59 admission; bounded original mean7 table60 qualified (2026-12-04)
+
+Calendar59 is actually admitted by PR1852 at e80305ddd399f7c8ecc95be3001bc9384505f1bc.
+Immutable admission data are03df250413643210457358e1d8358a1f6c4d32eb, receipt SHA256
+ee9a7b59a7e0f0f6acaa42ac6b7a6bec04dad7dc1c0959b8097a9118c5401240.
+Six genuine local C/S/M gates,17 PR workflows, six canonical workflows and39
+original HTTP job logs retain their actual source identities.
+
+Mean7 table60 science is retained at8d658d54cd53fea180fc0630eacafbe1939935d6,
+receipt SHA256 f92f35cbd27b9431d511335c502b4283f3083613610a573182349d80d459a7aa.
+The bounded new parameter owner is the original static MOD_Kavg_Szym table;
+existing water owns dynamic state. Original interpolation and reader procedures
+remain unchanged. Two labelled bare-water software fixtures use34 nodes/two
+layers, ordinary7 and specialized81 heads, original2002 weather and explicit
+SWKIMPL0. No historical calibration is invented. Original implicit mean7 remains
+forbidden. Other physical mean7 compositions require their own interface evidence.
+
+Windows/Ubuntu O0/O2 provide32 primary days, eight exact complete-native and
+original-output cold windows,216 compiled native refusals,16 genuine controls,
+216 early public refusals and64 public endpoints. Separate public trials total32
+one-day executions. Fresh original numeric A provides80400 queries and79320
+exact parameter-node binary64 checks. Daily and every-prefix water maxima are
+both8.336080e-11 cm, below the unchanged absolute1e-10 cm owning limit.
+The332-byte S5KAV060 footer/S5WMT060 codec binds immutable input and time;
+it does not serialize the full matrix as new dynamic state. All loaded original
+parameter bits were observed through the genuine model object. Eight genuine59
+source-only interfaces preserve complete generated source/provider/input/policy
+contracts. Original input refusals, the normal Exit100 probe observer failure,
+and independent-reader metadata failures retain their original roles and bytes.
+
+Current60 canonical admission is pending. Global judgments remain
+QUALIFIED_TECHNICAL_ONLY_FIXED_RC3 / PARTIAL_DENOMINATOR_UNKNOWN / NOT_QUALIFIED.
+Hupsel1096 daily9.99765498e-11 cm and stronger-prefix failure2.6692277665e-10 cm
+remain separate. Fixed RC3 and SaltFarm contracts are unchanged. SWTILL1 with
+SWBOTB9 is excluded, with zero model or negative selections. No universal inner
+substep rollback or full heat-energy/PDE equivalence is claimed.
+
+## Historical checkpoint: calendar58 admission and selected59 science (2026-12-04)
 
 Calendar58 is actually admitted by PR1851 at 1d2a926f014a3bcc7abc9c1b3eceb5ddc16cbea4;
 immutable admission data are 6092c776459974fedf93c51fb6582bdd2db36ec8. The genuine

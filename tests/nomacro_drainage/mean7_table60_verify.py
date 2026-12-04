@@ -1,4 +1,4 @@
-"""Current59 source owner; immutable actual four-host science and true58 admission."""
+"""Current60 source owner; immutable actual mean7 four-host science and true59 admission."""
 import hashlib,json,re,subprocess,sys
 from contextlib import ExitStack
 from pathlib import Path
@@ -38,7 +38,7 @@ def inherited_tree():
 
 def source():
  head=git('rev-parse','HEAD');assert not git('status','--porcelain=v1','--untracked-files=all')
- assert SEALED!='0'*40 and re.fullmatch('[0-9a-f]{40}',SEALED),'Actual source59 anchor not sealed'
+ assert SEALED!='0'*40 and re.fullmatch('[0-9a-f]{40}',SEALED),'Actual source60 anchor not sealed'
  current,frozen=tree('HEAD'),tree(SEALED);assert current.keys()==frozen.keys();inherited_tree()
  with ExitStack() as stack:
   a=Archive(data_source(),SCIENCE_ARCHIVE,stack);physical=inheritance(a)
