@@ -31,9 +31,11 @@ def table(raw):
  return dict(header=[1,nodes,layers,count,log81,7],sha256=H(raw),native_parameter_bits=native,words=len(native)//8)
 
 
-def checkpoint(raw,meta,parameters,day):
+def checkpoint(raw,meta,parameters,day,public_source_sha=None):
  with zipfile.ZipFile(io.BytesIO(raw)) as z:
-  m=json.loads(z.read('checkpoint.json'));assert m['binding']==meta['binding'] and m['receipt']['day']==day
+  m=json.loads(z.read('checkpoint.json'));expected_binding=meta['binding']
+  if public_source_sha is not None:expected_binding={**expected_binding,'external_daily':dict(version=1,source_sha256=public_source_sha,coupling_id='mean7-table60',forcing='original-project')}
+  assert m['binding']==expected_binding and m['receipt']['day']==day
   for name,pin in m['files'].items():assert H(z.read(name))==pin
   native=z.read('macro.bin');assert native[:8]==b'S5WMT060' and len(native)>F.size
   f=F.unpack(native[-F.size:]);assert f[0]==b'S5KAV060' and list(f[1:7])==list(f[7:13])==parameters['header']
@@ -96,7 +98,13 @@ def positive(a,profile,build,initial,input_prefix,target,*,suffix,witness,native
  pr=a.get(public+'/RESULT.json');p=json.loads(pr);assert p['status']=='PUBLIC_MEAN7_DISCARD_EXACT_REPLAY_ACCEPT_DISK_RECOVERY_AND_COMPLETE_NATIVE_IDENTITY_PASS' and p['actual_BUILD_sha256']==H(br) and p['actual_original_profile_result_sha256']==H(raw)
  assert p['physical_Fortran_compiler_executions']==0 and p['support_C_compiler_executions']==len(p['support_C_compiler_commands'])==2
  for cmd in p['support_C_compiler_commands']:assert Path(cmd['command'][0]).stem.lower() in ('cc','gcc','clang') and cmd['returncode']==0
- accepted=a.get(public+'/recovered/'+p['actual_public_checkpoint'].replace('\\','/').rsplit('/',1)[1]);end=checkpoint(accepted,meta,parameters,4)
+ if suffix=='.exe':coupling_source=a.get('actual-indexed-methods/'+p['actual_observer']+'/app/hybrid_water/daily_coupling.py')
+ else:
+  with zipfile.ZipFile(io.BytesIO(a.get('source/actual-producer-source.zip'))) as z:coupling_source=z.read('app/hybrid_water/daily_coupling.py')
+ accepted=a.get(public+'/recovered/'+p['actual_public_checkpoint'].replace('\\','/').rsplit('/',1)[1])
+ with zipfile.ZipFile(io.BytesIO(accepted)) as z:source_sha=json.loads(z.read('checkpoint.json'))['binding']['external_daily']['source_sha256']
+ assert source_sha in {H(coupling_source),H(coupling_source.replace(b'\r\n',b'\n')),H(coupling_source.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n'))}
+ end=checkpoint(accepted,meta,parameters,4,public_source_sha=source_sha)
  assert end['native']==checkpoints[4]['native'] and end['end']==checkpoints[4]['end']
  assert (p['public_endpoints'],p['one_day_physical_trials'],p['accepted_public_days'])==(8,4,2)
  diagnostics={}
