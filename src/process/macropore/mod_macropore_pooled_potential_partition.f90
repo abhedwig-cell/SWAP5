@@ -304,7 +304,9 @@ contains
         endif
         phi_panels(which)=p1;nphi=nphi+1;phi_panels(nphi)=p2
       enddo
-      if(.not.pay(nphi+3))then
+      ! Two additional node-certificate writes bind both already paid clocks
+      ! to the complete source packet. They do not publish physical state.
+      if(.not.pay(nphi+5))then
         valid=.false.;return
       endif
       values=integrals%c;errors=integrals%r+error_by_domain
@@ -315,7 +317,9 @@ contains
       if(.not.all(ieee_is_finite([values,errors])).or.sum(errors)>flux_tolerance)then
         status=4;result%stage='potential-final-error';valid=.false.;return
       endif
-      flux%value_cm_per_day=values;flux%error_cm_per_day=errors;flux%available=.true.;valid=.true.
+      flux%value_cm_per_day=values;flux%error_cm_per_day=errors
+      flux%current_reference=owner%current%reference;flux%current_reference_error=owner%current%error_allowance
+      flux%available=.true.;valid=.true.
     end subroutine
     subroutine make_phi_panel(ci,a,b,depth,p,valid)
       integer,intent(in)::ci,depth

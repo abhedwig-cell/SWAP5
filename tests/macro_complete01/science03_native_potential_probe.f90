@@ -100,9 +100,11 @@ program science03_pooled_window_point_probe
     potential%panel_attempts,potential%curve_work,potential%available,trim(potential%stage)
   if(potential%available)then
     write(*,'(a,4es46.36e4)')'POTENTIAL_VALUES ',potential%value_cm_per_day,potential%error_cm_per_day
+    write(*,'(a,4es27.17e4)')'POTENTIAL_CLOCKS ',potential%current_reference,potential%current_reference_error
     call require(sum(potential%error_cm_per_day)<=2.e-15_real128,'dimensional potential error target')
   else
     call require(all(potential%value_cm_per_day==0).and.all(potential%error_cm_per_day==0),'no partial potential')
+    call require(all(potential%current_reference==0).and.all(potential%current_reference_error==0),'no partial clocks')
   endif
   if(trim(mode)=='budget')then
     call require(.not.potential%available.and.potential%status==2.and..not.owner%ready(),'genuine late refusal')

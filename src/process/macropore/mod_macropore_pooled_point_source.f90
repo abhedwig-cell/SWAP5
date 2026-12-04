@@ -88,6 +88,7 @@ module mod_macropore_pooled_point_source
     integer::status=0,work_used=0,regions=0,panels=0,panel_attempts=0,curve_work=0
     character(32)::stage='input-contract'
     real(real128)::value_cm_per_day(2)=0,error_cm_per_day(2)=0
+    real(real64)::current_reference(2)=0,current_reference_error(2)=0
   end type
   public::evaluate_owned_pooled_potential
   interface
