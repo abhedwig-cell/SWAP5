@@ -1,0 +1,6 @@
+# The decoded original CI log has an exact UTF-8 byte receipt.
+ci/*.log -text
+# Capsule/manifest identities are recorded literally across Windows checkouts.
+RAW_EVIDENCE.json -text
+RAW_EVIDENCE.zip -text
+RAW_EVIDENCE.zip.part* -text

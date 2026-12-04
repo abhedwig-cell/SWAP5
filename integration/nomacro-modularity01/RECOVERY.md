@@ -42,3 +42,31 @@ retain it as an observer failure. Extend crop observation to the supported
 1096-day rotation with the EXACT existing bundles to cover WOFOST modes too;
 select cold windows149-153,530-535,900-905. This tests newly identified mode
 coverage rather than repeating module qualification. No production changes.
+
+Final checkpoint: required reports A-G and their source/cost/guard/codec/risk
+inventories are complete. Tillage35 and Hupsel1096 executed on O0/O2; six
+original trajectory profiles retained (including365-day coverage feedback).
+Every profile has real corrupted-native and injected-mass refusal controls.
+The independent original drainage component has six cases on O0/O2.
+Source-preservation and cross-optimization checks passed; no app/src/reference/
+tools/solute change. Seven selector controls pass. None of these research
+results is canonical admission or positive scientific release certification.
+
+Important retained negative: Hupsel1096 cumulative water prefix2.6692277665e-10cm
+exceeds1e-10 although every daily original guard passes. Full heat PDE/energy
+equivalence and every internal donor rollback path remain unqualified here.
+All initial observer, AFGEN-link and Git long-path retrieval failures are
+retained in NEGATIVE_RESULTS_AND_LIMITS.json and original raw component logs.
+
+Raw archive: RAW_EVIDENCE.json binds1,734 files,16,953,643bytes ZIP,
+SHA2565b1eb8f4bc4c6b5ed46b9e7f7158d3f7d3981ff3c25bb9390f39487bab826428.
+One permanent local capsule is under
+C:/Users/Veldh012/SWAP5-local/audits/SWAP5-NOMACRO-MODULARITY01-20261204-01a23116.
+The same immutable capsule is retained on this isolated Git branch for remote
+reproducibility; do not make further full working copies without a dependency.
+
+To resume: use the same chat lifecycle, fetch branch codex/nomacro-modularity01,
+register one owned sparse worktree, read README/VERIFICATION/RAW_EVIDENCE first.
+Recover the capsule by its exact Git blob or central archive and verify SHA and
+every member. Actual references remain canonical33000391f7a6 and recorded
+method/build commits; never rebind their identities to a newer checkout.
