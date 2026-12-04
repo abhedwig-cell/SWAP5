@@ -10,9 +10,13 @@ module mod_macropore_pooled_point_source
   use mod_macropore_reference_disc
   implicit none
   private
+  type::window_observation_t
+    real(real128)::query_day,query_radius,error
+    real(real64)::value
+  end type
   type,public::pooled_point_source_owner_t
     private
-    logical::valid=.false.,window_enabled=.false.,birth_window_enabled=.false.
+    logical::valid=.false.,window_enabled=.false.,birth_window_enabled=.false.,root_cache_enabled=.false.
     integer::used=0,limit=0
     type(macropore_continuation_state_t)::candidate
     type(macropore_history_reference_config_t)::config
@@ -21,6 +25,8 @@ module mod_macropore_pooled_point_source
     type(pooled_reference_enclosure_report_t),allocatable::current(:)
     type(pooled_birth_chart_t),allocatable::birth_charts(:,:)
     logical,allocatable::birth_chart_ready(:,:)
+    type(window_observation_t),allocatable::window_observations(:,:)
+    integer,allocatable::window_observation_count(:)
   contains
     procedure::ready=>owner_ready
     procedure::work_used=>owner_work
@@ -40,7 +46,8 @@ module mod_macropore_pooled_point_source
     integer::birth_chart_work=0,generic_window_work=0
   end type
   type,public::pooled_root_source_report_t
-    logical::available=.false.
+    logical::available=.false.,reference_cache_used=.false.
+    integer::cache_work=0
     integer::status=0,work_used=0,birth_chart_work=0,generic_window_work=0
     character(32)::stage='input-contract'
     type(pooled_birth_coordinate_t)::coordinate
@@ -52,7 +59,7 @@ module mod_macropore_pooled_point_source
   end type
   public::evaluate_owned_pooled_root
   public::prepare_pooled_point_source_owner,prepare_pooled_window_point_source_owner,evaluate_owned_pooled_point
-  public::prepare_pooled_birth_point_source_owner
+  public::prepare_pooled_birth_point_source_owner,prepare_pooled_cached_root_source_owner
 contains
   pure logical function owner_ready(self)
     class(pooled_point_source_owner_t),intent(in)::self
@@ -88,6 +95,34 @@ contains
     type(pooled_point_source_report_t),intent(out)::report
     integer,intent(in)::work_limit
     call prepare_owner_impl(candidate,config,physical,owner,report,work_limit,.true.,.true.)
+  end subroutine
+  subroutine prepare_pooled_cached_root_source_owner(candidate,config,physical,owner,report,work_limit)
+    type(macropore_continuation_state_t),intent(in)::candidate
+    type(macropore_history_reference_config_t),intent(in)::config
+    type(macropore_material_exchange_request_t),intent(in)::physical
+    type(pooled_point_source_owner_t),intent(out)::owner
+    type(pooled_point_source_report_t),intent(out)::report
+    integer,intent(in)::work_limit
+    integer::allocation_status,i
+    call prepare_owner_impl(candidate,config,physical,owner,report,work_limit,.true.,.true.)
+    if(.not.report%available)return
+    if(.not.charge(owner,1))then
+      report%available=.false.;report%status=2;report%stage='cache-init-budget';report%work_used=owner%used;return
+    endif
+    allocate(owner%window_observations(256,candidate%num_nodes),owner%window_observation_count(candidate%num_nodes),stat=allocation_status)
+    if(allocation_status/=0)then
+      owner%valid=.false.;report%available=.false.;report%status=4;report%stage='cache-allocation'
+      report%work_used=owner%used;return
+    endif
+    do i=1,candidate%num_nodes
+      if(.not.charge(owner,1))then
+        owner%valid=.false.;report%available=.false.;report%status=2;report%stage='cache-init-budget'
+        report%work_used=owner%used;return
+      endif
+      owner%window_observation_count(i)=0
+    enddo
+    owner%root_cache_enabled=.true.
+    report%work_used=owner%used;report%stage='prepared-cached'
   end subroutine
   subroutine prepare_owner_impl(candidate,config,physical,owner,report,work_limit,window_enabled,birth_window_enabled)
     type(macropore_continuation_state_t),intent(in)::candidate
@@ -326,7 +361,8 @@ contains
     type(reference_disc_t)::theta,range,gap,wall,head,Csum
     real(real128)::sigma,qday,pv,dv,scale,error
     real(real64)::ts64,tr64,theta64,total,h64
-    integer::before,fee,d
+    integer::before,fee,d,cache_position,cache_status,cache_before
+    logical::cache_hit,cache_stored
     result=pooled_root_source_report_t();local=pooled_root_source_report_t();before=owner%used
     if(.not.owner%valid)return
     associate(h=>owner%candidate%material_history)
@@ -365,42 +401,61 @@ contains
     if(.not.mapped%available)then
       result%status=mapped%status;result%stage='root-coordinate';goto 900
     endif
-    qday=real(candidate%material_history%accepted_day,real128)
+    qday=real(candidate%material_history%accepted_day,real128);cache_hit=.false.;cache_position=1
     if(coordinate==0.and.coordinate_error==0)then
       ! Exact certified endpoint; no rounded absolute-time subtraction and no
       ! source call at an artificial positive age.
       increment=pooled_reference_enclosure_report_t();increment%available=.true.;increment%status=1;sigma=0
     else
-      if(.not.room(owner))then
-        result%status=2;result%stage='root-time-bound';goto 900
+      if(owner%root_cache_enabled)then
+        cache_before=owner%used
+        call lookup_root_observation(owner,node,mapped,increment,sigma,cache_hit,cache_position,cache_status)
+        local%cache_work=local%cache_work+owner%used-cache_before
+        if(cache_status/=0)then
+          result%status=cache_status;result%stage='root-cache-lookup';goto 900
+        endif
       endif
-      call bound_pooled_reference_query_time(owner%contexts(node),mapped%birth_day,mapped%birth_error,time_bound,owner%limit-owner%used)
-      owner%used=owner%used+time_bound%work_used
-      if(.not.time_bound%available)then
-        result%status=time_bound%status;result%stage='root-time-bound';goto 900
-      endif
-      if(.not.room(owner))then
-        result%status=2;result%stage='root-reference-window';goto 900
-      endif
-      call evaluate_pooled_reference_birth_window(owner%contexts(node),mapped%birth_day,qday,2d-15,increment,owner%limit-owner%used)
-      owner%used=owner%used+increment%work_used;local%birth_chart_work=increment%work_used
-      if(.not.increment%available.and.increment%status==POOLED_REFERENCE_UNSUPPORTED)then
+      if(.not.cache_hit)then
+        if(.not.room(owner))then
+          result%status=2;result%stage='root-time-bound';goto 900
+        endif
+        call bound_pooled_reference_query_time(owner%contexts(node),mapped%birth_day,mapped%birth_error,time_bound,owner%limit-owner%used)
+        owner%used=owner%used+time_bound%work_used
+        if(.not.time_bound%available)then
+          result%status=time_bound%status;result%stage='root-time-bound';goto 900
+        endif
         if(.not.room(owner))then
           result%status=2;result%stage='root-reference-window';goto 900
         endif
-        call evaluate_pooled_reference_window(owner%contexts(node),mapped%birth_day,qday,2d-15,increment,owner%limit-owner%used)
-        owner%used=owner%used+increment%work_used;local%generic_window_work=increment%work_used
+        call evaluate_pooled_reference_birth_window(owner%contexts(node),mapped%birth_day,qday,2d-15,increment,owner%limit-owner%used)
+        owner%used=owner%used+increment%work_used;local%birth_chart_work=increment%work_used
+        if(.not.increment%available.and.increment%status==POOLED_REFERENCE_UNSUPPORTED)then
+          if(.not.room(owner))then
+            result%status=2;result%stage='root-reference-window';goto 900
+          endif
+          call evaluate_pooled_reference_window(owner%contexts(node),mapped%birth_day,qday,2d-15,increment,owner%limit-owner%used)
+          owner%used=owner%used+increment%work_used;local%generic_window_work=increment%work_used
+        endif
+        if(.not.increment%available)then
+          result%status=increment%status;result%stage='root-reference-window';goto 900
+        endif
+        sigma=real(increment%error_allowance,real128)+time_bound%error_allowance
+        if(increment%reference<0)then
+          sigma=sigma+abs(real(increment%reference,real128));increment%reference=0
+        endif
+        if(sigma>real(2d-15,real128))then
+          result%status=4;result%stage='root-reference-error';goto 900
+        endif
+        if(owner%root_cache_enabled)then
+          cache_before=owner%used
+          call store_root_observation(owner,node,mapped,increment%reference,sigma,cache_position,cache_stored)
+          local%cache_work=local%cache_work+owner%used-cache_before
+          if(.not.cache_stored)then
+            result%status=2;result%stage='root-cache-store';goto 900
+          endif
+        endif
       endif
-      if(.not.increment%available)then
-        result%status=increment%status;result%stage='root-reference-window';goto 900
-      endif
-      sigma=real(increment%error_allowance,real128)+time_bound%error_allowance
-      if(increment%reference<0)then
-        sigma=sigma+abs(real(increment%reference,real128));increment%reference=0
-      endif
-      if(sigma>real(2d-15,real128))then
-        result%status=4;result%stage='root-reference-error';goto 900
-      endif
+      local%reference_cache_used=cache_hit
     endif
     if(.not.charge(owner,candidate%num_domains))then
       result%status=2;result%stage='root-geometry-budget';goto 900
@@ -452,6 +507,92 @@ contains
     local%available=.true.;local%status=1;local%stage='complete';result=local
 900 continue
     result%work_used=owner%used-before
+  end subroutine
+  subroutine lookup_root_observation(owner,node,mapped,increment,sigma,hit,position,status)
+    type(pooled_point_source_owner_t),intent(inout)::owner
+    integer,intent(in)::node
+    type(pooled_birth_coordinate_t),intent(in)::mapped
+    type(pooled_reference_enclosure_report_t),intent(out)::increment
+    real(real128),intent(out)::sigma
+    logical,intent(out)::hit
+    integer,intent(out)::position,status
+    type(pooled_reference_time_bound_t)::bound
+    type(window_observation_t)::sample,chosen
+    real(real128)::distance,best_distance,radius
+    real(real64)::rounded_error
+    integer::lo,hi,mid,n,j,best
+    increment=pooled_reference_enclosure_report_t();sigma=0;hit=.false.;status=0;position=1
+    n=owner%window_observation_count(node);lo=1;hi=n
+    do while(lo<=hi)
+      if(.not.charge(owner,1))then
+        status=2;return
+      endif
+      mid=lo+(hi-lo)/2
+      if(owner%window_observations(mid,node)%query_day<mapped%birth_day)then
+        lo=mid+1
+      else
+        hi=mid-1
+      endif
+    enddo
+    position=lo;best=0;best_distance=huge(1._real128)
+    do j=max(1,lo-1),min(n,lo)
+      if(.not.charge(owner,1))then
+        status=2;return
+      endif
+      sample=owner%window_observations(j,node)
+      distance=abs(sample%query_day-mapped%birth_day)
+      if(distance<best_distance)then
+        best=j;best_distance=distance;chosen=sample
+      endif
+    enddo
+    if(best==0)return
+    ! Overlap only selects a potentially useful observation. It never grants
+    ! equality of physical births, clocks or pure-function arguments.
+    if(best_distance>mapped%birth_error+chosen%query_radius)return
+    radius=best_distance+mapped%birth_error
+    if(radius>0)radius=radius+8192*epsilon(1._real128)* &
+      max(abs(mapped%birth_day),abs(chosen%query_day),radius)
+    if(.not.room(owner))then
+      status=2;return
+    endif
+    call bound_pooled_reference_query_time(owner%contexts(node),chosen%query_day, &
+      radius,bound,owner%limit-owner%used)
+    owner%used=owner%used+bound%work_used
+    if(.not.bound%available)then
+      if(bound%status==POOLED_REFERENCE_WORK_LIMIT)status=2
+      return
+    endif
+    sigma=chosen%error+bound%error_allowance
+    sigma=sigma+8192*epsilon(1._real128)*sigma
+    if(.not.ieee_is_finite(sigma).or.sigma>real(2d-15,real128))return
+    rounded_error=real(sigma,real64)
+    if(real(rounded_error,real128)<sigma)rounded_error=nearest(rounded_error,1._real64)
+    if(rounded_error>2d-15)return
+    sigma=real(rounded_error,real128)
+    increment%error_allowance=rounded_error
+    increment%reference=chosen%value
+    increment%available=.true.;increment%spatial_error_bound_available=.true.;increment%status=POOLED_REFERENCE_AVAILABLE
+    hit=.true.
+  end subroutine
+  subroutine store_root_observation(owner,node,mapped,value,error,position,ok)
+    type(pooled_point_source_owner_t),intent(inout)::owner
+    integer,intent(in)::node,position
+    type(pooled_birth_coordinate_t),intent(in)::mapped
+    real(real64),intent(in)::value
+    real(real128),intent(in)::error
+    logical,intent(out)::ok
+    integer::n,j
+    ok=.false.;n=owner%window_observation_count(node)
+    if(n==size(owner%window_observations,1))then
+      ok=.true.;return
+    endif
+    if(.not.charge(owner,1))return
+    do j=n,position,-1
+      if(.not.charge(owner,1))return
+      owner%window_observations(j+1,node)=owner%window_observations(j,node)
+    enddo
+    owner%window_observations(position,node)=window_observation_t(mapped%birth_day,mapped%birth_error,error,value)
+    owner%window_observation_count(node)=n+1;ok=.true.
   end subroutine
   real(real128) function cover(centre,disc) result(radius)
     real(real64),intent(in)::centre
