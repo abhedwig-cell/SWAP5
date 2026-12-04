@@ -165,3 +165,31 @@ This observation is preserved as an observer failure. Corrected controls separat
 one valid alternative dynamic-state initialization, and16 public structural
 receipt refusals. Completed original controls may be read with actual input,
 native, transcript and original public-forgery custody instead of repeated.
+
+
+## Actual dual-host qualification and current source ownership
+
+The actual Ubuntu producer is `adaef41405e3346837a8746f67fba91028fec4ce`,
+run47262953951. Both jobs succeed. Independent readers verify the official
+artifact ZIP digests, all member CRCs/SHA, complete indexed source snapshots,
+original prepared SDK/toolchain files, seven full35 native/cold/water-law
+contexts per optimization, compiled input witnesses and public transactions.
+Together with Windows this is28 full contexts,980 primary days and84 cold
+windows. Exact derivative observations total120; standalone genuine input
+refusals64. The original whole SWAP driver exits100 normally, whereas the
+standalone component exits0. The first O0 independent observer's incorrect
+zero-exit assumption is retained separately; the corrected reader requires
+exit100 plus the normal-completion marker. No model period was repeated.
+
+Exact official artifacts and original HTTP logs are retained in data36981de85e;
+scientific receipts and exact methods in734c18f11e; the flat qualification
+receipt and11-archive inventory in57f3e661ac. The original default-prefix,
+strict-target, clock-floor and observer failures keep their original roles.
+The current55 owner checks actual current source/index/working bytes, the
+reviewed original-equation inverse, unchanged qualified objects and exact
+observer bodies. It reads genuine canonical54 C/S0/S1/M gates and65 original
+HTTP logs without executing a frozen old owner or projecting HEAD. Its source
+anchor, actual current gates, four committed negative controls and canonical
+admission are pending at this checkpoint. This is bounded technical/scientific
+qualification of declared software compositions, not historical field
+calibration or whole historical scientific equivalence.

@@ -1,5 +1,32 @@
 # SWAP5 Status-A current status
 
+## Dual-host coefficient55 scientific qualification; current admission pending (2026-12-04)
+
+The selected original-derived external-coefficient batch now passes28 full35
+contexts on Windows/Ubuntu O0/O2:980 primary days,84 exact complete native and
+user-output cold windows,289 integrated malformed/input refusals,34 genuine
+compiled controls,17 valid alternative dynamic-state initializations and272
+public structural receipt refusals. Public transactions supply136 endpoints;
+their one-day trials and short feedback remain separate from primary days.
+Original component evidence adds four unmodified initializations,120 exact
+derivative observations and64 genuine compiled input refusals. Independent
+native water-volume laws cover31640 nodes; actual native theta13560 and the
+original analytical temperature law4520. Numerical heat has no new PDE
+equivalence claim. The actual Ubuntu run47262953951 succeeds in both jobs;
+original artifacts, official digests, source/provider bytes and HTTP logs are
+preserved without source, BUILD, native or log normalization.
+
+Qualification is retained at `57f3e661ac4f074dcf5973d07ae341ef6e1f2278`.
+The current55 source owner is implemented but unsealed and its actual
+PUBLIC/PUBLICATION and four committed negative controls remain required.
+Canonical remains54 `1fe792db48772b4598e13a98a4fd9d12f5446a96`;55 is not
+canonically admitted. Earlier model and observer failures retain their original
+roles. Historical external field tables remain unavailable; these are explicitly
+labelled user-authorized software fixtures. Fixed RC3 readiness stays unchanged,
+functional completeness PARTIAL_DENOMINATOR_UNKNOWN and whole scientific
+equivalence NOT_QUALIFIED. SWTILL1 with SWBOTB9 stays excluded with zero new
+periods. Earlier headings below are historical checkpoints.
+
 ## Fourteen Windows coefficient55 contexts and portable checkpoint (2026-12-04)
 
 Seven selected original-derived software compositions now pass Windows O0/O2
