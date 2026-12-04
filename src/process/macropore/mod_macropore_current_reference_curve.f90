@@ -11,7 +11,7 @@ module mod_macropore_current_reference_curve
   integer,parameter::max_order=40
   type::domain_t
     integer::order=0
-    type(reference_disc_t)::Lq,K,p(0:max_order),now
+    type(reference_disc_t)::Lq,K,p(0:max_order),now,a,c,g
     real(real128)::tail_rate=0
   end type
   type,public::current_reference_curve_t
@@ -19,14 +19,14 @@ module mod_macropore_current_reference_curve
     logical::valid=.false.
     type(domain_t)::new(2)
     type(reference_disc_t)::old_prefactor,height,capacity0,capacity_slope
-    real(real128)::q=4,span=1,rate_bound=0
+    real(real128)::q=4,span=1,rate_bound=0,alpha=0
   end type
   type,public::current_reference_curve_report_t
     logical::available=.false.
     integer::status=0,work_used=0,orders(2)=0
     real(real128)::value=0,error_allowance=0
   end type
-  public::prepare_current_reference_curve,evaluate_current_reference_delta
+  public::prepare_current_reference_curve,evaluate_current_reference_delta,bound_current_reference_rate
   real(real128),parameter::gx(14)=[ &
     -.986283808696812338841597266704052801676091407239_real128, &
     -.928434883663573517336391139377874264477039210410_real128, &
@@ -102,6 +102,7 @@ contains
     diam=reference_disc(real(config%diameter_cm(node),real128))
     ts=reference_disc(real(config%theta_s(node),real128));tr=reference_disc(real(config%theta_r(node),real128))
     sm=reference_disc(real(config%sorptivity_max(node),real128));alpha=real(config%sorptivity_alpha(node),real128)
+    local%alpha=alpha
     theta0=reference_disc(real(state%material_history%frames(7)%theta_begin,real128))
     theta_slope=reference_disc(real(state%material_history%frames(7)%theta_end,real128))-theta0
     theta_initial=reference_disc(real(state%material_history%frames(1)%theta_begin,real128))
@@ -145,6 +146,8 @@ contains
       aa=theta_slope/(ts-thetaE);cc=-D/CE;gg=-local%capacity_slope/local%height/Gamma2
       if(.not.all([aa%valid,cc%valid,gg%valid,Gamma2%valid,local%new(id)%Lq%valid]))return
       if(min(aa%c-aa%r,cc%c-cc%r,gg%c-gg%r,Gamma2%c-Gamma2%r,local%new(id)%Lq%c-local%new(id)%Lq%r)<=0)return
+      if(.not.pay(result,work_limit,3))return
+      local%new(id)%a=aa;local%new(id)%c=cc;local%new(id)%g=gg
       SE=sm*reference_disc_power((ts-thetaE)/(ts-tr),alpha)
       FE=kappa/CE/CE
       local%new(id)%K=wall(id)*reference_disc_power(Gamma2,.5_real128)*SE*FE
@@ -407,5 +410,43 @@ contains
       result%status=4;return
     endif
     result%value=answer%c;result%error_allowance=error;result%available=.true.;result%status=1
+  end subroutine
+
+  subroutine bound_current_reference_rate(curve,delta_centre,delta_radius,result,work_limit)
+    type(current_reference_curve_t),intent(in)::curve
+    real(real128),intent(in)::delta_centre,delta_radius
+    type(current_reference_curve_report_t),intent(out)::result
+    integer,intent(in)::work_limit
+    type(reference_disc_t)::delta,L,t,gamma
+    real(real128)::upper,aa,cc,gg,bound
+    integer::id
+    result=current_reference_curve_report_t()
+    if(work_limit<0.or.work_limit>20000)return
+    if(.not.pay(result,work_limit,1))return
+    result%status=3
+    if(.not.curve%valid.or..not.all(ieee_is_finite([delta_centre,delta_radius])))return
+    if(delta_radius<0)return
+    delta=reference_disc(delta_centre,delta_radius);bound=0
+    do id=1,2
+      if(.not.pay(result,work_limit,6))return
+      L=curve%new(id)%Lq-delta
+      if(.not.L%valid.or.L%c<=L%r)return
+      upper=reference_disc_upper(L)
+      aa=reference_disc_upper(curve%new(id)%a);cc=reference_disc_upper(curve%new(id)%c);gg=reference_disc_upper(curve%new(id)%g)
+      if(max(aa,cc,gg)*upper>=1)return
+      ! Bound the original untruncated Abel production integral directly.
+      ! Its normalized birth integrand has |1-aL(1-u²)|^alpha and
+      ! |1-cL(1-u²)|^-2, u in[0,1]. No finite-series error is omitted.
+      bound=bound+reference_disc_upper(curve%new(id)%K)*sqrt(upper)*sqrt(1+gg*upper)* &
+        (1+aa*upper)**curve%alpha/(1-cc*upper)**2
+    enddo
+    if(.not.pay(result,work_limit,5))return
+    t=curve%q-delta
+    if(.not.t%valid.or.t%c<=t%r)return
+    gamma=reference_disc_power(1._real128-(curve%capacity0+curve%capacity_slope*(t-3._real128))/curve%height,.5_real128)
+    if(.not.gamma%valid)return
+    bound=(bound+reference_disc_upper(curve%old_prefactor)*reference_disc_upper(gamma)/(2*sqrt(t%c-t%r)))*(1+1.e-28_real128)
+    if(.not.ieee_is_finite(bound))return
+    result%value=bound;result%available=.true.;result%status=1
   end subroutine
 end module

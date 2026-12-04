@@ -55,6 +55,11 @@ program science03_current_curve_probe
   write(*,'(a,2es48.37e4)')'CURVE_UNCERTAIN ',retry%value,retry%error_allowance
   call evaluate_current_reference_delta(curve,.1_real128,refused,20000-total,1.e-3_real128);total=total+refused%work_used
   call require(.not.refused%available.and.refused%status==4.and.refused%value==0,'excess query uncertainty refuses')
+  call bound_current_reference_rate(curve,.1_real128,.05_real128,retry,20000-total);total=total+retry%work_used
+  call require(retry%available.and.retry%value>0,'untruncated complex rate envelope')
+  write(*,'(a,i8,es48.37e4)')'CURVE_RATE_BOUND ',retry%work_used,retry%value
+  call bound_current_reference_rate(curve,.24_real128,.02_real128,refused,20000-total);total=total+refused%work_used
+  call require(.not.refused%available.and.refused%value==0,'entry-crossing contour refuses')
   wrong=config;wrong%source_rule_identity=wrong%source_rule_identity+1
   call prepare_current_reference_curve(state,wrong,1,bad,refused,20000-total);total=total+refused%work_used
   call require(.not.refused%available,'foreign source config refuses')
