@@ -45,11 +45,35 @@ module mod_macropore_pooled_reference
     real(real64)::maximum_reference_error=0
     type(pooled_reference_enclosure_report_t),allocatable::clocks(:)
   end type
+  type,public::pooled_point_clock_report_t
+    logical::available=.false.,active=.false.
+    integer::status=0,work_used=0,events=0
+    real(real128)::birth_day=0,birth_error=0
+  end type
+  type,public::pooled_reference_time_bound_t
+    logical::available=.false.
+    integer::status=0,work_used=0
+    real(real128)::slope_bound=0,error_allowance=0
+  end type
   public::prepare_pooled_reference,evaluate_pooled_reference_point,evaluate_pooled_reference_rule
   public::evaluate_pooled_reference_enclosed
   public::evaluate_pooled_reference_factored
   public::complete_pooled_reference_candidate
+  public::evaluate_pooled_point_clock,bound_pooled_reference_query_time
   interface
+    module subroutine evaluate_pooled_point_clock(context,domain,height,query_day,result,work_limit)
+      type(pooled_reference_context_t),intent(in)::context
+      integer,intent(in)::domain
+      real(real128),intent(in)::height,query_day
+      type(pooled_point_clock_report_t),intent(out)::result
+      integer,intent(in)::work_limit
+    end subroutine
+    module subroutine bound_pooled_reference_query_time(context,query_day,time_radius,result,work_limit)
+      type(pooled_reference_context_t),intent(in)::context
+      real(real128),intent(in)::query_day,time_radius
+      type(pooled_reference_time_bound_t),intent(out)::result
+      integer,intent(in)::work_limit
+    end subroutine
     module subroutine evaluate_pooled_reference_factored(context,query_day,absolute_tolerance,result,work_limit,panel_limit,factor_uses)
       type(pooled_reference_context_t),intent(in)::context
       real(real128),intent(in)::query_day
