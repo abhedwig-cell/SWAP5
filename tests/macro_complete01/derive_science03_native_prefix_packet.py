@@ -15,6 +15,7 @@ RAW=PREVIOUS.parent/'native-prefix-packet'
 
 def run(opt='O0',cap=20000):
     RAW.mkdir(exist_ok=True);raw=RAW/opt;raw.mkdir(exist_ok=True);cap=int(cap)
+    snapshot=raw/('source-'+sha(__file__)+'.py');snapshot.write_bytes(Path(__file__).read_bytes())
     build_path=PREVIOUS.parent/'reversal-prefix-native'/f'{opt}-result.json';build=json.loads(build_path.read_text())
     for field in ('input','executable'):assert sha(build[field])==build[field+'_sha256']
     def prefix(s,input_bytes):
@@ -29,7 +30,7 @@ def run(opt='O0',cap=20000):
         status,paid,panels=map(int,t[1:4]);query,value,error=map(quad,t[4:7])
         record=dict(trial=trial,native_build_record=str(build_path),native_build_sha256=sha(build_path),native_build=build,
             input_sha256=build['input_sha256'],status=status,work=paid,query=str(query),value=str(value),allowance=str(error),panels=panels,
-            source_sha256=sha(__file__),original_words_unchanged=True,reference_published=False)
+            source=str(snapshot),source_sha256=sha(__file__),original_words_unchanged=True,reference_published=False)
         (dest/'result.json').write_text(json.dumps(record,indent=2)+'\n')
         for _ in range(paid):s.o.pay()
         if status!=1:raise driver.Unsupported('native prefix refusal')
