@@ -169,8 +169,10 @@ def main():
               epsilon_fd=1d-3/real(10**(scale_fd-1),real64)
               hp=pressure_head;hm=pressure_head;hp(column_fd)=hp(column_fd)+epsilon_fd;hm(column_fd)=hm(column_fd)-epsilon_fd
               wp=water_content;wm=water_content
-              wp(column_fd)=wp(column_fd)+capacity(column_fd)*epsilon_fd
-              wm(column_fd)=wm(column_fd)-capacity(column_fd)*epsilon_fd
+              if(pressure_head(column_fd)<0d0)then
+                wp(column_fd)=wp(column_fd)+capacity(column_fd)*epsilon_fd
+                wm(column_fd)=wm(column_fd)-capacity(column_fd)*epsilon_fd
+              endif
               call evaluate_current_rates(self,hp,wp,fd_request,fd_plus,fd_view,fd_matrix,fd_ok)
               if(.not.fd_ok)error stop 'positive perched FD rate unavailable'
               call evaluate_current_rates(self,hm,wm,fd_request,fd_minus,fd_view,fd_matrix,fd_ok)
