@@ -40,8 +40,20 @@ def make(parent,output):
 
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--parent-inputs',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip();assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all','--ignored'],cwd=R)
- q=make(a.parent_inputs,a.output);q['actual_factory_source']=head;(a.output/'INPUTS.json').write_text(json.dumps(q,indent=2)+'\n',encoding='utf8');print(q['status'],flush=True)
+ p=argparse.ArgumentParser();p.add_argument('--parent-inputs',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--source-only-mean2-parents',action='store_true');a=p.parse_args();head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip();assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all','--ignored'],cwd=R)
+ if a.source_only_mean2_parents:
+  assert a.output.is_dir() and not list(a.output.iterdir());raw=(a.parent_inputs/'INPUTS.json').read_bytes();parent=json.loads(raw);assert parent['status']=='SIX_LABELLED_MEAN7_CONSTITUENT_INPUTS_WRITTEN_NO_COMPILER_OR_MODEL' and len(parent['cases'])==6
+  cases=[]
+  for row in parent['cases']:
+   target=a.output/row['name'];target.mkdir()
+   for name,pin in row['input_inventory'].items():
+    b=(a.parent_inputs/row['name']/name).read_bytes();assert H(b)==pin
+    if name=='swap.swp':b=control(b.decode('cp1252'),'SWKMEAN','2').encode('cp1252')
+    (target/name).write_bytes(b)
+   item=dict(row);item.update(input_inventory={name:H((target/name).read_bytes()) for name in row['input_inventory']},role='SOURCE_ONLY_UNEXECUTED_MEAN2_CONSTITUENT_PARENT_NOT_A_MEAN7_MODEL_RESULT');cases.append(item)
+  q=dict(status='SIX_SOURCE_ONLY_MEAN2_CONSTITUENT_PARENTS_WRITTEN_NO_COMPILER_OR_MODEL',actual_parent_factory=parent['actual_factory_source'],actual_parent_manifest_sha256=H(raw),cases=cases,primary_model_periods=0,compiler_executions=0,historical_field_calibration=False,excluded_tillage9_model_selections=0)
+ else:q=make(a.parent_inputs,a.output)
+ q['actual_factory_source']=head;(a.output/'INPUTS.json').write_text(json.dumps(q,indent=2)+'\n',encoding='utf8');print(q['status'],flush=True)
 
 
 if __name__=='__main__':main()
