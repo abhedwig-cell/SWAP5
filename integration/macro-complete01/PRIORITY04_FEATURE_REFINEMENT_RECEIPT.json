@@ -1,0 +1,298 @@
+{
+  "status": "SPARSE_MINIMAL_CANONICAL_FEATURE_PORTABLE_CORE_AND_SELECTED_REFINEMENT_QUALIFIED_O0_O2",
+  "canonical": "33000391f7a654756ba63d07b06fd9730536bb08",
+  "feature_branch": "codex/macro-core-priority04",
+  "feature_head_before_receipt": "3b81043dde573193db3bd37a25fcc685906c4327",
+  "feature_checkout": "C:\\Users\\Veldh012\\swap5-macro-core-priority04",
+  "feature_resource": "22fa608af785a2ea-0808520e",
+  "legacy_dependency": "Current macro-complete01 checkout retained explicitly as original/research/source/evidence baseline; no source or unique scientific evidence released.",
+  "results": {
+    "O0": {
+      "feature_head_tested": "3b81043dde573193db3bd37a25fcc685906c4327",
+      "feature_gate": "4654b0b2089841d2f87089cef329e7d8843390fdbbdfbb665bb6b54667d72c2c",
+      "process_route_count": 18,
+      "maximum_process_route_seconds": 0.040721400175243616,
+      "temporal": [
+        {
+          "nodes": 2,
+          "matrix": 0.34392807230926975,
+          "macro": 0.20000823934329737,
+          "sha256": "5b0fcecce2ec86e572a085692a6bf43d21ab58ef2b35b7caffd189c1b61ad151"
+        },
+        {
+          "nodes": 2,
+          "matrix": 0.34392807484591364,
+          "macro": 0.200008239183845,
+          "sha256": "acf35e64e63b83e56e09de5c5bb8c6b7ba352a19f0c7c24884660293cb768861"
+        },
+        {
+          "nodes": 2,
+          "matrix": 0.34392807664109676,
+          "macro": 0.20000823908540533,
+          "sha256": "6f2e8bc6c37733fa2c5f2d5303d1d91da32834b595c45456c2ac7ffbda4dac5c"
+        }
+      ],
+      "grid": [
+        {
+          "nodes": 2,
+          "matrix": 0.34392807664109676,
+          "macro": 0.20000823908540533,
+          "sha256": "6f2e8bc6c37733fa2c5f2d5303d1d91da32834b595c45456c2ac7ffbda4dac5c"
+        },
+        {
+          "nodes": 4,
+          "matrix": 0.3439280636218748,
+          "macro": 0.2000082391099702,
+          "sha256": "f27a8e57217d740996d3966098f27073d501b80ef04b5ef110829eeafd1cc989"
+        },
+        {
+          "nodes": 8,
+          "matrix": 0.34392806081387145,
+          "macro": 0.20000823912158622,
+          "sha256": "eb7b2c0920aece5f272710d739e9f0d8314f6769d87423709391b2a3fb67c9ee"
+        }
+      ],
+      "metrics": {
+        "time": {
+          "matrix": {
+            "values": [
+              0.34392807230926975,
+              0.34392807484591364,
+              0.34392807664109676
+            ],
+            "adjacent_differences_cm": [
+              2.536643894934798e-09,
+              1.7951831132734242e-09
+            ],
+            "observed_order": 0.4987899916916355
+          },
+          "macro": {
+            "values": [
+              0.20000823934329737,
+              0.200008239183845,
+              0.20000823908540533
+            ],
+            "adjacent_differences_cm": [
+              1.5945236797598739e-10,
+              9.843967307965329e-11
+            ],
+            "observed_order": 0.6958137510564019
+          }
+        },
+        "grid": {
+          "matrix": {
+            "values": [
+              0.34392807664109676,
+              0.3439280636218748,
+              0.34392806081387145
+            ],
+            "adjacent_differences_cm": [
+              1.30192219782721e-08,
+              2.8080033298572005e-09
+            ],
+            "observed_order": 2.2130266848279927
+          },
+          "macro": {
+            "values": [
+              0.20000823908540533,
+              0.2000082391099702,
+              0.20000823912158622
+            ],
+            "adjacent_differences_cm": [
+              2.456487790958306e-11,
+              1.1616013706472472e-11
+            ],
+            "observed_order": 1.080482007962919
+          }
+        }
+      },
+      "matching_grid_builds": [
+        {
+          "nodes": 4,
+          "recompiled": 5,
+          "closure": 180,
+          "changed_public_modules": [
+            "mod_drain",
+            "mod_frost",
+            "mod_grid",
+            "mod_irrigation",
+            "mod_swap_mp",
+            "variables"
+          ],
+          "native_sha256": "f27a8e57217d740996d3966098f27073d501b80ef04b5ef110829eeafd1cc989",
+          "seconds": 1.8630510000512004
+        },
+        {
+          "nodes": 8,
+          "recompiled": 5,
+          "closure": 180,
+          "changed_public_modules": [
+            "mod_arrays",
+            "mod_drain",
+            "mod_frost",
+            "mod_grid",
+            "mod_irrigation",
+            "mod_swap_mp",
+            "variables"
+          ],
+          "native_sha256": "eb7b2c0920aece5f272710d739e9f0d8314f6769d87423709391b2a3fb67c9ee",
+          "seconds": 1.8425078000873327
+        }
+      ]
+    },
+    "O2": {
+      "feature_head_tested": "3b81043dde573193db3bd37a25fcc685906c4327",
+      "feature_gate": "0eaa2c2c5c6bf4d49be0477e07cc6c44c7f4047dd065291c2633f311cc15cb4e",
+      "process_route_count": 18,
+      "maximum_process_route_seconds": 0.03784890007227659,
+      "temporal": [
+        {
+          "nodes": 2,
+          "matrix": 0.34392807230926975,
+          "macro": 0.20000823934329737,
+          "sha256": "5b0fcecce2ec86e572a085692a6bf43d21ab58ef2b35b7caffd189c1b61ad151"
+        },
+        {
+          "nodes": 2,
+          "matrix": 0.34392807484591364,
+          "macro": 0.200008239183845,
+          "sha256": "acf35e64e63b83e56e09de5c5bb8c6b7ba352a19f0c7c24884660293cb768861"
+        },
+        {
+          "nodes": 2,
+          "matrix": 0.34392807664109676,
+          "macro": 0.20000823908540533,
+          "sha256": "6f2e8bc6c37733fa2c5f2d5303d1d91da32834b595c45456c2ac7ffbda4dac5c"
+        }
+      ],
+      "grid": [
+        {
+          "nodes": 2,
+          "matrix": 0.34392807664109676,
+          "macro": 0.20000823908540533,
+          "sha256": "6f2e8bc6c37733fa2c5f2d5303d1d91da32834b595c45456c2ac7ffbda4dac5c"
+        },
+        {
+          "nodes": 4,
+          "matrix": 0.3439280636218748,
+          "macro": 0.2000082391099702,
+          "sha256": "f27a8e57217d740996d3966098f27073d501b80ef04b5ef110829eeafd1cc989"
+        },
+        {
+          "nodes": 8,
+          "matrix": 0.34392806081387145,
+          "macro": 0.20000823912158622,
+          "sha256": "eb7b2c0920aece5f272710d739e9f0d8314f6769d87423709391b2a3fb67c9ee"
+        }
+      ],
+      "metrics": {
+        "time": {
+          "matrix": {
+            "values": [
+              0.34392807230926975,
+              0.34392807484591364,
+              0.34392807664109676
+            ],
+            "adjacent_differences_cm": [
+              2.536643894934798e-09,
+              1.7951831132734242e-09
+            ],
+            "observed_order": 0.4987899916916355
+          },
+          "macro": {
+            "values": [
+              0.20000823934329737,
+              0.200008239183845,
+              0.20000823908540533
+            ],
+            "adjacent_differences_cm": [
+              1.5945236797598739e-10,
+              9.843967307965329e-11
+            ],
+            "observed_order": 0.6958137510564019
+          }
+        },
+        "grid": {
+          "matrix": {
+            "values": [
+              0.34392807664109676,
+              0.3439280636218748,
+              0.34392806081387145
+            ],
+            "adjacent_differences_cm": [
+              1.30192219782721e-08,
+              2.8080033298572005e-09
+            ],
+            "observed_order": 2.2130266848279927
+          },
+          "macro": {
+            "values": [
+              0.20000823908540533,
+              0.2000082391099702,
+              0.20000823912158622
+            ],
+            "adjacent_differences_cm": [
+              2.456487790958306e-11,
+              1.1616013706472472e-11
+            ],
+            "observed_order": 1.080482007962919
+          }
+        }
+      },
+      "matching_grid_builds": [
+        {
+          "nodes": 4,
+          "recompiled": 5,
+          "closure": 180,
+          "changed_public_modules": [
+            "mod_drain",
+            "mod_frost",
+            "mod_grid",
+            "mod_irrigation",
+            "mod_swap_mp",
+            "variables"
+          ],
+          "native_sha256": "f27a8e57217d740996d3966098f27073d501b80ef04b5ef110829eeafd1cc989",
+          "seconds": 0.41000059992074966
+        },
+        {
+          "nodes": 8,
+          "recompiled": 5,
+          "closure": 180,
+          "changed_public_modules": [
+            "mod_arrays",
+            "mod_drain",
+            "mod_frost",
+            "mod_grid",
+            "mod_irrigation",
+            "mod_swap_mp",
+            "variables"
+          ],
+          "native_sha256": "eb7b2c0920aece5f272710d739e9f0d8314f6769d87423709391b2a3fb67c9ee",
+          "seconds": 0.4365163999609649
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "path": "PRIORITY04_FEATURE_REFINEMENT_EVIDENCE.zip",
+    "sha256": "b35d1e80fe0df11bb2362e6d3954d081d30abab244211825d941786ef7c93c42",
+    "bytes": 397116,
+    "manifest_records": 71,
+    "distinct_bodies": 35,
+    "all_members_fully_read_back": true
+  },
+  "initial_grid_negative": {
+    "status": "RETAINED_ACTUAL_REFUSAL_NOT_PHYSICAL_NONCONVERGENCE_PASS",
+    "cause": "Existing mod_b110_serialized_context_binding explicitly requires parameter nodes/z/dz/disnod equal compiled legacy grid. Dynamic4cell request with2cell test binding refused. Matching4/8cell binding passes without production/guard/tolerance change.",
+    "raw_complete_flag_caveat": "Original refinement001 complete=true denotes the prepared executable build, set before routes; it does not prove selected route completion. Raw bytes retained unchanged. Current time driver separates build_complete from route complete, and grid.py records complete only after real matching-grid success."
+  },
+  "interpretation": "Adjacent global matrix-inventory and macro-stock differences decrease on all selected temporal/grid pairs; O0/O2 native state bytes are exact. Observed temporal orders~0.499(matrix)/0.696(macro), spatial~2.213/1.080. These bounded startup observations do not prove first-order temporal accuracy, asymptotic continuum accuracy or a general practical timestep recommendation.",
+  "production_physics_changed_by_refinement": false,
+  "budgets_weakened": false,
+  "original_periods_launched": 0,
+  "canonical_admitted": false,
+  "MACRO_CORE_READY": false,
+  "full_macro_goal_achieved": false,
+  "next_action": "Declare and map a genuine practical application from retained original inputs onto the standard canonical FMR ownership/configuration without importing checkpoints as invented history. Inspect existing day65/day66 authority and current standard support; select one physical integrated route under20s, diagnose actual general blockers, then complete full/cold/independent applications and owning canonical admission gates."
+}
