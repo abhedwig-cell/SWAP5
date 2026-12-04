@@ -980,6 +980,7 @@ module mod_fmr_serialized_reference_backend
     integer :: max_retries
     logical :: hbot5, anchored_ceiling
     real(real64) :: previous_cursor, progress_tolerance
+    real(real64) :: initial_step=0.0_real64
   contains
     procedure :: select => select_bottom_target
   end type fmr_bottom_target_selection_t
@@ -3187,6 +3188,17 @@ contains
       self%model%top_sensible_boundary_carrier_valid = top_sensible_ok
     end if
     anchored_ceiling=self%model%macropore_policy%anchored_cauchy_step_ceiling
+    if(self%model%macropore_policy%source_window_step_proposal)then
+      if(.not.composed_rutter_boesten_macro.or..not.allocated(forcing%legacy_swbotb3_implicit_control))then
+        call reject_backend_trial(result,candidate,diagnostics)
+        return
+      endif
+      if(.not.allocated(forcing%rutter))then
+        call reject_backend_trial(result,candidate,diagnostics)
+        return
+      endif
+      anchored_ceiling=anchored_ceiling.or.t0==forcing%rutter%source_window%start_time()
+    endif
     if(anchored_ceiling)then
       if(.not.(composed_rutter_boesten_macro.and.macro_numeric_heat_valid(parameters).and. &
          self%model%accepted_water_flux_trace_enabled.and.allocated(forcing%legacy_swbotb3_implicit_control)))then
@@ -3398,6 +3410,11 @@ contains
       selection%hbot5 = allocated(forcing%legacy_swbotb5_control)
       selection%anchored_ceiling = anchored_ceiling
       selection%previous_cursor = t0
+      selection%initial_step=0.0_real64
+      if(self%model%macropore_policy%source_window_step_proposal)then
+        if(t0==forcing%rutter%source_window%start_time()) &
+          selection%initial_step=sqrt(parameters%min_step_duration)*sqrt(t1-t0)
+      endif
       selection%progress_tolerance = config%progress_tolerance
       call fmr_trial_from_checkpoint(self%kernel, parameters, committed, trial_forcing, trial_config, t0, t1, checkpoint, &
            result, candidate, diagnostics, selection=selection)
@@ -3464,6 +3481,10 @@ contains
 
     self%model%cauchy3_proposal = fmr_cauchy3_proposal_t()
     if (.not. allocated(self%model%legacy_swbotb3_implicit_control)) return
+    if(self%initial_step>0.0_real64.and.cursor==self%previous_cursor)then
+      target_t1=min(requested_t1,cursor+self%initial_step)
+      self%initial_step=0.0_real64
+    endif
     call self%model%legacy_swbotb3_implicit_control%resolve_proposal(cursor, target_t1, &
          self%model%cauchy3_proposal, provider_status)
     valid = provider_status == FMR_CAUCHY3_OK .and. self%model%cauchy3_proposal%available

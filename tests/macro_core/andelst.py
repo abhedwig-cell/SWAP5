@@ -42,6 +42,7 @@ def main():
     p.add_argument('--harvest-endpoints',action='store_true',help='Prescribed original harvest settlement before output/native, through inclusive original481day boundary')
     p.add_argument('--core-residual-budget',action='store_true',help='Explicit numerical1e-12rate ceiling, same native depth roundoff floor and all budgets')
     p.add_argument('--perched-jacobian',action='store_true',help='Explicit existing numerical tangent for fully saturated perched cells; unchanged rates and budgets')
+    p.add_argument('--source-window-proposal',action='store_true',help='Explicit geometric initial proposal through existing Cauchy selector at actual source onset; same transaction budget')
     p.add_argument('--diagnose-perched-fd',action='store_true',help='One explicit16-rate-evaluation actual-origin FD check of existing perched derivative, no state/solver policy change')
     p.add_argument('--macro-hydraulic-profile',choices=[x+'-'+y for x in ('matrix-origin','manual-gradient','surface-connected')for y in ('initial','transfer','native')]+['wet-wall-initial','wet-wall-native','continuous-head-initial','continuous-head-native'],help='Explicit509201K(h)or509301manual-gradient initial prefix, source-state transfer or own native continuation')
     p.add_argument('--qualify-matrix-retry',action='store_true',help='Actual one-iteration negative-control refusal, retained-backend retry and fresh direct smaller comparison')
@@ -156,6 +157,11 @@ def main():
         label=old['source'].replace('tests/macro_complete01/','tests/macro_core/')
         if label.endswith('priority04_core_case.f90'):label='tests/macro_core/andelst_initial_case.f90'
         source=ROOT/label;body=source.read_text()
+        if a.source_window_proposal and label=='tests/macro_core/andelst_initial_case.f90':
+            marker='  policy%enabled=.true.;policy%inner_richards_exchange_enabled=.true.;policy%max_correctors=80'
+            assert body.count(marker)==1
+            body=body.replace(marker,'  policy%source_window_step_proposal=.true.\n'+marker,1)
+            result['source_window_step_proposal']=True
         if a.diagnose_temporal and label=='src/runtime/mod_fmr_serialized_reference_backend.f90':
             begin=body.index('  real(real64) function fmr_macropore_physical_temporal_error(');end=body.index('  end function fmr_macropore_physical_temporal_error',begin)
             part=body[begin:end]
@@ -174,6 +180,7 @@ def main():
         end block
 """+diagnostic_marker)
             body=body[:begin]+part+body[end:]
+            source=build/Path(label).name;source.write_text(body)
             result['temporal_diagnostic']='IO-only existing actual full/half macro temporal metric, no extra physical evaluation or option change.'
         if a.diagnose_perched_fd and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':
             assert a.continuation_origin and a.macro_hydraulic_profile and a.macro_hydraulic_profile.startswith(('manual-gradient','surface-connected','wet-wall'))

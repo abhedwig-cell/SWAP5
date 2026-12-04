@@ -40,6 +40,8 @@ module mod_macropore_single_column_runtime
     logical :: emit_stage_diagnostics=.true.
     logical :: perched_jacobian_enabled=.false.
     logical :: anchored_cauchy_step_ceiling=.false.
+    ! Opt-in first proposal at an immutable Rutter source-window start.
+    logical :: source_window_step_proposal=.false.
     logical :: enabled=.false.
     logical :: inner_richards_exchange_enabled=.false.
     logical :: source_reduction_retry_enabled=.false.
