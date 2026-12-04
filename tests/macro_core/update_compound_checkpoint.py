@@ -18,9 +18,21 @@ def main():
     d['original_andelst_compound']=record;d['next_action']=receipt['next_batch']
     paths=subprocess.check_output(['git','diff','--name-only',d['baseline'],'--','src'],cwd=ROOT,text=True).splitlines()
     d['production_delta']=paths
-    d['interfaces_changed'].append('Native version3 preserves existing Rutter/Boesten/macro owner; exact hydraulic-view subtype and water-only composition admitted without heat. Versions1/2 preserved.')
+    change='Native version3 preserves existing Rutter/Boesten/macro owner; exact hydraulic-view subtype and water-only composition admitted without heat. Versions1/2 preserved.'
+    if change not in d['interfaces_changed']:d['interfaces_changed'].append(change)
+    surface=LEGACY/'PRIORITY04_SURFACE_RUNTIME_RECEIPT.json'
+    if surface.exists():
+        s=read(surface);d['status']='ATOMIC_SURFACE_MACRO_INTERFACE_QUALIFIED_ORIGINAL_CROP_DRAINAGE_AND_PERIOD_OPEN'
+        d['surface_atomic_runtime']=dict(receipt='integration/macro-complete01/'+surface.name,archive_sha256=s['archive']['sha256'],
+          O0_O2_cases=s['cases'],routes_per_case_per_variant=25,maximum_native_seconds=s['maximum_native_seconds'],
+          independent_total_residual_cm=s['maximum_independent_total_residual_cm'],
+          original_dry_and_standard_native_preserved=True,historical_application=False)
+        d['next_action']=s['next_batch']
     write(p,d)
     p=integration/'CANONICAL_INPUT_SOURCE_RECONCILIATION.json';d=read(p)
     d['feature_source_delta']={x:hashlib.sha256((ROOT/x).read_bytes()).hexdigest() for x in paths};write(p,d)
-    p=LEGACY/'STATUS.json';d=read(p);d['PRIORITY04_ANDELST_COMPOUND']=record;write(p,d)
+    p=LEGACY/'STATUS.json';d=read(p);d['PRIORITY04_ANDELST_COMPOUND']=record
+    if surface.exists():d['PRIORITY04_SURFACE_ATOMIC_RUNTIME']=dict(receipt=surface.name,archive=s['archive']['path'],
+      qualified='O0/O2rain, nonzero canopy and original dry interface; true rejection/rollback/retry/cold; standard native bytes preserved.',next_batch=s['next_batch'])
+    write(p,d)
 if __name__=='__main__':main()

@@ -2,7 +2,7 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "ORIGINAL_INITIAL_COMPOUND_RUNTIME_AND_NATIVE_QUALIFIED_INTEGRAL_TRAJECTORY_OPEN",
+  "status": "ATOMIC_SURFACE_MACRO_INTERFACE_QUALIFIED_ORIGINAL_CROP_DRAINAGE_AND_PERIOD_OPEN",
   "scope": "Standard macro processes in existing Richards/FMR kernel; original112cell5domain first hydraulic request qualified; no full weather/crop trajectory or experimental material-history operator.",
   "invariants_affected": [
     1,
@@ -86,7 +86,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Audit compound history temporal/mass contract, then map original static crop and ordinary drainage before integral forcing/day trajectory.",
+  "next_action": "Original static crop and normal drainage input mapping; then bounded full forcing window and canopy transition before historical day/period.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -207,5 +207,19 @@
     "standard_preservation": "O0/O2each18routes; all prior version2 standard and macro-off native bytes unchanged.",
     "maximum_native_seconds": 0.867953899782151,
     "limitation": "Initial dry window: gross/net rain and canopy stock zero; active source clock and nonzero bound demand/capacity survive exact restart. Nonzero canopy mass not qualified here."
+  },
+  "surface_atomic_runtime": {
+    "receipt": "integration/macro-complete01/PRIORITY04_SURFACE_RUNTIME_RECEIPT.json",
+    "archive_sha256": "aced70fe024a96c1c76ef2ff09f416adb870018474adbe4998ea22bfcedf71b2",
+    "O0_O2_cases": [
+      "rain0.1cm/day, original initial canopy0",
+      "dry forcing, initial canopy0.0013cm",
+      "original dry zero-canopy context"
+    ],
+    "routes_per_case_per_variant": 25,
+    "maximum_native_seconds": 1.134512500371784,
+    "independent_total_residual_cm": 6.339858089922504e-14,
+    "original_dry_and_standard_native_preserved": true,
+    "historical_application": false
   }
 }

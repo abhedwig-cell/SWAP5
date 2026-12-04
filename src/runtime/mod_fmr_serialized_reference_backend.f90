@@ -5130,7 +5130,7 @@ contains
       class default
         return
       end select
-      if(self%black_evaporation_active)then
+      if(rutter_atomic_owned(self))then
         select type(q=>state)
         class is(fmr_b110_physical_state_t)
           rutter_local_base=q%rutter
@@ -6023,7 +6023,8 @@ contains
              self%rutter_forcing%ponding_max_cm,self%rutter_forcing%runoff_resistance_day,self%rutter_forcing%runoff_exponent)
       end if
       if(self%black_evaporation_active)rutter_top_provider%implicit_conductivity=.true.
-      if(self%macropore_active.and.self%soil_temperature_active)then
+      if(self%macropore_active.and.(self%soil_temperature_active.or. &
+         (self%boesten_evaporation_active.and.self%accepted_water_flux_trace_enabled)))then
         ! This existing provider evaluates candidate-head conductivity. Supply
         ! its already implemented total-flux derivative when the pond/head
         ! regime becomes active; a missing Jacobian is not a valid fallback.
@@ -6483,7 +6484,7 @@ contains
       physical%groundwater_level = solve_result%candidate_state%groundwater_level
       if (self%rutter_active) then
         if (.not. rutter_trial_prepared .or. .not. allocated(physical%rutter)) return
-        if(self%black_evaporation_active)then
+        if(rutter_atomic_owned(self))then
           physical%rutter=rutter_local_candidate
         else
           physical%rutter = self%rutter_forcing%candidate_state
@@ -6529,7 +6530,7 @@ contains
     call account_external_fluxes(self, step_duration, surface_external_exchange_cm, solve_result%bottom_flux, &
          snow_event_applied_this_call, macropore_accepted_top_cm, macropore_rapid_outflow_cm, &
          outcome%mass_in, outcome%mass_out)
-    if(self%rutter_active.and.self%black_evaporation_active)then
+    if(rutter_atomic_owned(self))then
       ! Replace the signed net soil/pond surface receipt by the actual outer
       ! canopy/surface ledger. Canopy is an incumbent stock in this layout.
       if(.not.rutter_trial_prepared)return
@@ -6537,6 +6538,10 @@ contains
       if(.not.self%workspace%converged_surface_result%runoff_resolved)return
       outcome%mass_in=outcome%mass_in-max(0.0_real64,surface_external_exchange_cm)+rutter_local_input+ &
            self%rutter_forcing%runon_rate_cm_per_day*step_duration
+      ! Gross canopy input already contains the direct preferential share.
+      ! Remove its previous external entry before replacing the surface ledger.
+      if(self%macropore_active.and.self%boesten_evaporation_active) &
+        outcome%mass_in=outcome%mass_in-macropore_accepted_top_cm
       outcome%mass_out=outcome%mass_out-max(0.0_real64,-surface_external_exchange_cm)+ &
            (rutter_process_result%reservoir_outflow_cm_per_day+ &
             self%workspace%converged_surface_result%bare_soil_evaporation+ &
@@ -6632,7 +6637,7 @@ contains
           self%trace_arena(self%trace_tail)%payload%thermal=thermal_receipt
       end if
     end if
-    if(self%rutter_active.and.self%black_evaporation_active)then
+    if(rutter_atomic_owned(self))then
       if(.not.self%accepted_water_flux_trace_enabled.or.self%accepted_water_flux_trace_failed)return
       if(self%trace_tail<1.or..not.allocated(self%trace_arena))return
       if(.not.allocated(self%trace_arena(self%trace_tail)%payload))return
@@ -7412,7 +7417,7 @@ contains
              error stop 'F-MR06 active macropore storage state incomplete'
         value = value + sum(physical%macropore%water_domain_cp)
       end if
-      if(self%rutter_active.and.self%black_evaporation_active)then
+      if(rutter_atomic_owned(self))then
         if(.not.allocated(physical%rutter))error stop 'Black/Rutter physical canopy storage missing'
         if(.not.ieee_is_finite(physical%rutter%canopy_storage()))error stop 'Black/Rutter nonfinite canopy storage'
         value=value+physical%rutter%canopy_storage()
@@ -7467,7 +7472,7 @@ contains
       if (complete .and. .not. self%macropore_active) complete = .not. allocated(physical%macropore)
       if(complete)complete=allocated(physical%reactive_solute).eqv.self%reactive_solute_active
       if(complete.and.self%reactive_solute_active)complete=physical%reactive_solute%ready()
-      if(complete.and.self%rutter_active.and.self%black_evaporation_active)then
+      if(complete.and.rutter_atomic_owned(self))then
         complete=allocated(physical%rutter)
         if(complete)complete=ieee_is_finite(physical%rutter%canopy_storage())
         if(complete)complete=physical%rutter%canopy_storage()>=0.0_real64
@@ -8497,6 +8502,16 @@ contains
     end select
   end function fmr_rutter_temporal_error
 
+  ! The first water-only Boesten/macro composition owns canopy at every
+  ! physical sibling, just as the incumbent Black composition does. Preserve
+  ! the older thermal route; no process law or numerical budget changes here.
+  logical function rutter_atomic_owned(self) result(owned)
+    class(fmr_serialized_reference_model_t),intent(in)::self
+    owned=self%rutter_active.and.(self%black_evaporation_active.or. &
+      (self%boesten_evaporation_active.and.self%macropore_active.and. &
+       .not.self%soil_temperature_active.and.self%accepted_water_flux_trace_enabled))
+  end function
+
   real(real64) function fmr_macropore_physical_temporal_error(self, full_state, half_state) result(value)
     class(fmr_serialized_reference_model_t), intent(in) :: self
     class(transaction_state_t), intent(in) :: full_state, half_state
@@ -8537,6 +8552,32 @@ contains
         value = max(value, maxval(abs(full%macropore%water_domain_cp-half%macropore%water_domain_cp)))
         value = max(value, maxval(abs(full%macropore%volume_domain_cp-half%macropore%volume_domain_cp)))
         value = max(value, maxval(abs(full%macropore%dynamic_volume_cp-half%macropore%dynamic_volume_cp)))
+        if(rutter_atomic_owned(self).and.self%boesten_evaporation_active)then
+          if(.not.allocated(full%rutter).or..not.allocated(half%rutter))then
+            value=huge(0d0);return
+          endif
+          if(full%rutter%accepted_until()/=half%rutter%accepted_until())then
+            value=huge(0d0);return
+          endif
+          select type(f=>full)
+          type is(fmr_b110_boesten_macropore_state_t)
+            select type(h=>half)
+            type is(fmr_b110_boesten_macropore_state_t)
+              if(.not.all(ieee_is_finite([f%boesten_evaporation%spev,f%boesten_evaporation%saev, &
+                h%boesten_evaporation%spev,h%boesten_evaporation%saev, &
+                f%rutter%canopy_storage(),h%rutter%canopy_storage()])))then
+                value=huge(0d0);return
+              endif
+              value=max(value,abs(f%boesten_evaporation%spev-h%boesten_evaporation%spev), &
+                abs(f%boesten_evaporation%saev-h%boesten_evaporation%saev), &
+                abs(f%rutter%canopy_storage()-h%rutter%canopy_storage()))
+            class default
+              value=huge(0d0);return
+            end select
+          class default
+            value=huge(0d0);return
+          end select
+        endif
         if (self%solute_state_layout_id == FMR_SOLUTE_STATE_LAYOUT_MOBILE_DISSOLVED_MACROPORE) then
           if (.not. allocated(full%salt) .or. .not. allocated(half%salt)) then
             value = huge(0.0_real64)

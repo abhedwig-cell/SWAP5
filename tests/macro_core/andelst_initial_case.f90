@@ -91,8 +91,10 @@ program andelst_initial_case
   logical::ok,available,did_commit,root_feedback,compound
   character(1024)::packet,request_path,output,capsule,root_packet,demand_packet,rain_first,rain_second
   character(32)::mode
+  character(32)::surface_verification
   call get_command_argument(1,packet);call get_command_argument(2,request_path)
   call get_command_argument(3,mode);call get_command_argument(4,output);call get_command_argument(5,capsule)
+  call get_command_argument(10,surface_verification)
   call get_command_argument(6,root_packet);root_feedback=len_trim(root_packet)>0
   call get_command_argument(7,demand_packet);compound=len_trim(demand_packet)>0
   if(compound)then
@@ -122,6 +124,7 @@ program andelst_initial_case
     p%boesten_evaporation%cofred=demand_values(18)
     boesten_pair%spev=demand_values(19);boesten_pair%saev=demand_values(20)
     allocate(physical%rutter)
+    if(trim(surface_verification)=='canopy')demand_values(13)=.5d0*demand_values(12)
     call initialize_rutter_canopy_state(demand_values(13),physical%rutter,status)
     call require(status==0,'source initial canopy owner')
   endif
@@ -241,6 +244,7 @@ program andelst_initial_case
     call require(status==SWAP_RAIN_FILE_OK,'source detailed rainfall owner')
     call rain%segment(r(1),r(1)+1d0,rain_until,gross_rain,status)
     call require(status==SWAP_RAIN_FILE_OK,'first detailed source window')
+    if(trim(surface_verification)=='rain')gross_rain=.1d0
     allocate(f%rutter,f%boesten_evaporation)
     call initialize_interception_window(509011_int64,0d0,rain_until-r(1),gross_rain*(rain_until-r(1)), &
       f%rutter%source_window,status)
@@ -384,7 +388,22 @@ program andelst_initial_case
         h*(sum(a%macropore_vertical_face_rate(:,n+1))+sum(a%macropore_external_outflow_rate))
       write(*,*)'ANDELST_INITIAL_BALANCE ',i,mr,wr,md,wd,e
       call require(abs(mr)<=1d-10.and.abs(wr)<=1d-10,'independent matrix and macro balances')
-      call require(all(a%root_sink==root),'original unscaled root sink')
+      if(len_trim(surface_verification)==0)call require(all(a%root_sink==root),'original unscaled root sink')
+      if(len_trim(surface_verification)>0)then
+        write(*,*)'ANDELST_SURFACE_LEDGER_AVAILABLE ',a%rutter_reservoir_available
+        call require(a%rutter_reservoir_available,'actual atomic canopy ledger required')
+        call require(abs(a%rutter_reservoir_residual_cm)<=1d-12,'independent atomic canopy residual')
+        h=a%t1-a%t0
+        e=md+wd+a%pond_end_cm-a%pond_start_cm+a%rutter_canopy_end_cm-a%rutter_canopy_start_cm- &
+          h*(a%rutter_gross_rain_rate_cm_day+a%rutter_gross_irrigation_rate_cm_day+a%bottom_flux+ &
+          sum(a%subsurface_source-a%root_sink-a%drainage_sink)-a%converged_bare_soil_evaporation_cm_day- &
+          a%converged_pond_evaporation_cm_day-sum(a%macropore_vertical_face_rate(:,n+1))- &
+          sum(a%macropore_external_outflow_rate))+a%rutter_evaporation_cm+a%converged_runoff_depth_cm
+        write(*,*)'ANDELST_SURFACE_TOTAL_INVENTORY ',e
+        call require(abs(e)<=1d-10,'independent total canopy pond matrix macro inventory')
+        write(*,*)'ANDELST_SURFACE_LEDGER ',a%t0,a%t1,a%rutter_canopy_start_cm,a%rutter_canopy_end_cm, &
+          a%rutter_gross_rain_rate_cm_day,a%rutter_evaporation_cm,a%rutter_reservoir_residual_cm
+      endif
       if(root_feedback)call require(a%substep_root_available,'root owner actually reevaluated at accepted substep')
     end associate
   enddo
@@ -405,10 +424,19 @@ program andelst_initial_case
     select type(s=>snapshot)
     type is(fmr_b110_boesten_macropore_state_t)
       call require(s%rutter%accepted_until()==tstart+dt,'committed canopy source clock exact')
-      call require(gross_rain==0d0.and.obs%rutter_net_rain_rate_cm_per_day==0d0,'selected first dry canopy forcing')
-      call require(s%rutter%canopy_storage()==demand_values(13).and.demand_values(13)==0d0,'independent zero canopy inventory')
+      if(len_trim(surface_verification)==0)then
+        call require(gross_rain==0d0.and.obs%rutter_net_rain_rate_cm_per_day==0d0,'selected first dry canopy forcing')
+        call require(s%rutter%canopy_storage()==demand_values(13).and.demand_values(13)==0d0,'independent zero canopy inventory')
+      else
+        if(trim(surface_verification)=='rain')call require(s%rutter%canopy_storage()>0d0,'rain enters canopy stock')
+        if(trim(surface_verification)=='canopy')call require(s%rutter%canopy_storage()<demand_values(13),'nonzero canopy stock evaporates')
+      endif
       call require(obs%boesten_evaporation_evaluated,'actual Boesten process executed')
-      call require(s%boesten_evaporation%spev>boesten_pair%spev,'committed Boesten memory actually advances')
+      if(trim(surface_verification)/='rain')then
+        call require(s%boesten_evaporation%spev>boesten_pair%spev,'committed Boesten memory actually advances')
+      else
+        call require(s%boesten_evaporation%spev==0d0.and.s%boesten_evaporation%saev==0d0,'rain resets Boesten dry memory')
+      endif
       write(*,*)'ANDELST_COMPOUND_OWNED_STATE ',s%boesten_evaporation%spev,s%boesten_evaporation%saev, &
         s%rutter%canopy_storage(),s%rutter%accepted_until()
     class default

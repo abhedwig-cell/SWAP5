@@ -16,6 +16,7 @@ def main():
     p.add_argument('--root-context',type=Path,help='Exact source-backed root packet; use existing committed/substep root owner')
     p.add_argument('--surface-context',type=Path,help='Exact original demand packet; compound Rutter/Boesten/macro owner')
     p.add_argument('--original-case',type=Path)
+    p.add_argument('--verify-surface-runtime',choices=['rain','canopy'],help='Documented process verification perturbation; never original historical input')
     a=p.parse_args();build=a.build_dir.resolve();out=a.result_dir.resolve()
     if a.diagnose:os.environ['SWAP5_DIAG_MACRO_TEMPORAL']='1'
     for x in (build,out):assert x!=ROOT and ROOT not in x.parents
@@ -45,6 +46,8 @@ def main():
     dep.USE_RE=re.compile(dep.USE_RE.pattern.replace(r'use\s*',r'use\b\s*'),dep.USE_RE.flags)
     result=dict(scope='Original initial112cell5domain hydraulic request; not integral weather/crop/Andelst equivalence',criteria='original-input' if a.original_criteria else 'strict-core-fixture1e-12',diagnostic_instrumentation=a.diagnose,optimization=a.opt,compiler_sha256=sha(FC),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),initial_receipt_sha256=sha(a.initial),request_receipt_sha256=sha(a.request),packet_sha256=sha(packet),request_sha256=sha(rhs),cache_sha256=sha(a.cache),objects=[],runs={},complete=False)
     result['admission_diagnostic_instrumentation']=a.diagnose_admission
+    result['surface_verification_perturbation']=a.verify_surface_runtime
+    if a.verify_surface_runtime:result['scope']='112cell original soil/grid with documented surface verification perturbation; not original Andelst forcing or trajectory'
     def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     changed=set()
     rows=list(prior['objects'])
@@ -130,6 +133,7 @@ def main():
         capsule=out/('split-checkpoint.bin' if 'split-' in mode else ('initial-native.bin' if mode in ('direct','cold','original-direct','original-cold') else mode+'-initial.bin'))
         extra=[a.root_context] if a.root_context else []
         if a.surface_context:extra+=[a.surface_context,a.original_case/'andelst_rain.998',a.original_case/'andelst_rain.999']
+        if a.verify_surface_runtime:extra+=[a.verify_surface_runtime]
         try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),capsule,*extra],out,20)
         except subprocess.TimeoutExpired as e:
             c=dict(returncode=None,censored=True,limit_seconds=20,stdout=str(e.stdout),stderr=str(e.stderr))
