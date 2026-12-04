@@ -11,7 +11,21 @@ not yet a complete original-input application (INTERVAL_MASS_BUDGET_CONTRACT.md)
 Next map ordinary drainage and fixed crop, reconcile production budget policy,
 and qualify transition to the actual next rain window using the accepted owner.
 
-Latest completed batch: the existing production bootstrap now accepts an
+Latest completed batch: own native day1initialization now works inside the
+existing production bootstrap. Revision502and all matrix/macro/Boesten/Rutter
+words are preserved exactly before1.0to1.002; the final native revision503is
+exact against the accepted direct route, O0/O2. Six declaration mismatches
+(including a signalling NaN under O0traps) publish no ready application and
+preserve the complete supplied owner. The current three-argument pure-macro
+initialization and optional typed-owner seam also match the actual kernel.
+See PRIORITY04_BOOTSTRAP_NATIVE_RECEIPT.json; compiler-source newline identities
+and the failed packaging observer precheck remain explicit and unmodified.
+Next qualify the next authentic original water-only day from the own accepted
+boundary, generalizing only immutable fixed crop/day/rain source intersections
+and unique source-window identity. General crop/rotation/capacity loss, heat,
+full period, output history, independent application and admission remain open.
+
+Previous completed batch: the existing production bootstrap now accepts an
 explicit standard macro profile and passes its existing numerical policy to
 the existing serial worker. O0/O2each11core controls plus actual original first
 day and fixed-crop boundary pass. Both native endpoints match the already

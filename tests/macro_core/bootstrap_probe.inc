@@ -63,12 +63,16 @@
     case('heat');input%tiles(1)%parameters%soil_temperature_active=.true.
     case('allocated');input%allocate_macro_interval_mass=.true.
     case('reject');input%tiles(1)%parameters%max_iterations=1;input%numerical%transaction%max_retries=0
-    case('positive')
+    case('positive','typed-native')
     case default
       error stop 'unknown bootstrap control'
     end select
-    call app%initialize(input,st)
-    if(trim(action)/='positive'.and.trim(action)/='allocated'.and.trim(action)/='reject')then
+    if(trim(action)=='typed-native')then
+      call app%initialize(input,st,[committed])
+    else
+      call app%initialize(input,st)
+    endif
+    if(trim(action)/='positive'.and.trim(action)/='allocated'.and.trim(action)/='reject'.and.trim(action)/='typed-native')then
       call require(st/=FMR_APP_BOOT_OK.and..not.app%ready(),'unsupported bootstrap profile publishes no application')
       write(*,*)'BOOTSTRAP_PROFILE_REFUSAL_PASS ',trim(action),st
       return

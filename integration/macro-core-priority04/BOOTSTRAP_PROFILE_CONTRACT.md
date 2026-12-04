@@ -1,6 +1,10 @@
 # Selected standard macro application composition
 
-Status: implementation contract; no bootstrap qualification or admission yet.
+Status: locally qualified O0/O2 for the explicit bootstrap profile, original
+water-only first day and own day-boundary typed native import/continuation.
+Receipts: PRIORITY04_BOOTSTRAP_RECEIPT.json and
+PRIORITY04_BOOTSTRAP_NATIVE_RECEIPT.json on the scientific evidence branch.
+No complete period, independent application or canonical admission is claimed.
 Parent qualification:4669684842, first original water-only day and exact daily
 boundary native continuation. Canonical observed e3ec495400 remains unchanged.
 

@@ -66,6 +66,13 @@ def main():
         d['production_bootstrap']=dict(receipt='integration/macro-complete01/'+bootstrap.name,archive_sha256=app['archive']['sha256'],
           scope=app['scope'],profile=app['profile'],numerical_policy=app['numerical_policy'],
           original_first_day=app['original_first_day'],macro_off=app['macro_off'],remaining=app['remaining'])
+    native=LEGACY/'PRIORITY04_BOOTSTRAP_NATIVE_RECEIPT.json'
+    if native.exists():
+        own=read(native);d['status']='STANDARD_MACRO_PRODUCTION_BOOTSTRAP_AND_OWN_DAILY_NATIVE_CONTINUATION_QUALIFIED_FULL_APPLICATION_OPEN'
+        d['next_action']=own['next_batch']
+        d['production_bootstrap_native']=dict(receipt='integration/macro-complete01/'+native.name,archive_sha256=own['archive']['sha256'],
+          origin=own['origin'],end=own['end'],statistics=own['statistics'],limitations=own['limitations'])
+        if 'production_bootstrap' in d:d['production_bootstrap']['remaining']=own['limitations']
     write(p,d)
     p=integration/'CANONICAL_INPUT_SOURCE_RECONCILIATION.json';d=read(p)
     d['feature_source_delta']={x:hashlib.sha256((ROOT/x).read_bytes()).hexdigest() for x in paths};write(p,d)
@@ -84,5 +91,7 @@ def main():
       outcome=b['outcome'],native=b['native'],next_batch=b['next_batch'])
     if bootstrap.exists():d['PRIORITY04_PRODUCTION_BOOTSTRAP']=dict(receipt=bootstrap.name,archive=app['archive']['path'],
       outcome=app['outcome'],next_batch=app['next_batch'])
+    if native.exists():d['PRIORITY04_PRODUCTION_BOOTSTRAP_NATIVE']=dict(receipt=native.name,archive=own['archive']['path'],
+      outcome=own['outcome'],origin=own['origin'],end=own['end'],next_batch=own['next_batch'])
     write(p,d)
 if __name__=='__main__':main()

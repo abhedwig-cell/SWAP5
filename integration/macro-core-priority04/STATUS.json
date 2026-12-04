@@ -2,7 +2,7 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "STANDARD_MACRO_PRODUCTION_BOOTSTRAP_AND_FIRST_ORIGINAL_WATER_ONLY_DAY_QUALIFIED_NATIVE_IMPORT_OPEN",
+  "status": "STANDARD_MACRO_PRODUCTION_BOOTSTRAP_AND_OWN_DAILY_NATIVE_CONTINUATION_QUALIFIED_FULL_APPLICATION_OPEN",
   "scope": "Original112cells5domains, actual daily weather/reference ET, detailed rainfall clipped at day1, fixed crop, Rutter/Boesten, root uptake, ordinary drainage and full implicit Cauchy table. Original first day plus0.002day; not full original thermal/application/period equivalence.",
   "invariants_affected": [
     1,
@@ -35,6 +35,7 @@
     "src/runtime/mod_fmr_production_application_bootstrap.f90",
     "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
     "src/runtime/mod_fmr_serialized_reference_backend.f90",
+    "src/runtime/mod_fmr_standard_macro_initial_owner.f90",
     "src/runtime/mod_macropore_standard_rate_adapter.f90",
     "src/solver/mod_soil_water_solver_contract.f90"
   ],
@@ -90,7 +91,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Define and minimally implement typed existing-bootstrap import from an already identity-checked own native owner, then qualify actual day-boundary cold continuation against the qualified direct bootstrap. No broad campaign.",
+  "next_action": "Qualify the next authentic original water-only day from the accepted own boundary. Generalize only immutable fixed-crop/day/rain source intersections, including unique window identity, preserve production native and all budgets,20sperroute. No broad solver campaign.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -355,9 +356,50 @@
     ],
     "macro_off": "O0/O2stationary predecessor: exact actual macro-off physical/revision/clock fields versus unchanged kernel; inactive stores absent. Earlier arbitrary transient control066fails; explicit068compares same input to kernel, both have five temporal refusals, zero solver/mass refusals and exact original physical state/revision/clock. It is not labelled a successful transient trajectory.",
     "remaining": [
-      "Production native bootstrap import/restore preserving exact accepted revision, process memory and initial phase.",
-      "Production fixed crop/calendar/input-manifest binding and rotation/capacity loss.",
-      "Original SWHEA1 heat, day65/66/full period, cumulative output history, independent application and admission."
+      "Boesten-only typed import branch has no dedicated new file/profile qualification.",
+      "External immutable input-manifest binding, crop rotation/capacity loss, original heat and full period are not qualified here.",
+      "Current18route native checks do not establish original day65/66, independent application, cumulative output history or canonical admission."
+    ]
+  },
+  "production_bootstrap_native": {
+    "receipt": "integration/macro-complete01/PRIORITY04_BOOTSTRAP_NATIVE_RECEIPT.json",
+    "archive_sha256": "ce89fddf4085f0e918e56678a931f4b52e34016b223cb459f9f4c558d6ad7362",
+    "origin": {
+      "version": 3,
+      "parameter_id": 509101,
+      "lineage": 509001,
+      "revision": 502,
+      "clock": 1.0,
+      "sha256": "131c7838024c249d1937dc17ed0a1734f905f0e6df0c8c38df633d93c07c49a3"
+    },
+    "end": {
+      "version": 3,
+      "parameter_id": 509101,
+      "lineage": 509001,
+      "revision": 503,
+      "clock": 1.002,
+      "sha256": "7134adb3513ce57c8d6cd7477f3d651cfdf628176c6da6c02f52a83627aec1a5"
+    },
+    "statistics": [
+      {
+        "optimization": "O0",
+        "own_native_routes": 7,
+        "pure_macro_signature_routes": 2,
+        "maximum_native_seconds": 1.3721177000552416,
+        "cold_interval_mass_residual_cm": -3.147189540225748e-14
+      },
+      {
+        "optimization": "O2",
+        "own_native_routes": 7,
+        "pure_macro_signature_routes": 2,
+        "maximum_native_seconds": 0.45207729982212186,
+        "cold_interval_mass_residual_cm": -3.147189540225748e-14
+      }
+    ],
+    "limitations": [
+      "Boesten-only typed import branch has no dedicated new file/profile qualification.",
+      "External immutable input-manifest binding, crop rotation/capacity loss, original heat and full period are not qualified here.",
+      "Current18route native checks do not establish original day65/66, independent application, cumulative output history or canonical admission."
     ]
   }
 }

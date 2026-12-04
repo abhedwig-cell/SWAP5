@@ -22,6 +22,7 @@ def main():
     p.add_argument('--qualify-rain-transition',action='store_true',help='Actual next rain-window onset, one DTMAX before any day event; compare own accepted cold continuation')
     p.add_argument('--qualify-day-boundary',action='store_true',help='First original daily fixed-crop/weather boundary, full aquifer table, own cold continuation')
     p.add_argument('--bootstrap-reference',type=Path,help='Qualify existing production bootstrap against the already accepted first-day kernel/native result directory')
+    p.add_argument('--bootstrap-cold-only',action='store_true',help='Import the accepted production day boundary; one continuation and typed-owner publication refusals')
     p.add_argument('--original-drainage',action='store_true',help='Map actual DRAMET3/SWDIVD1 source input to existing response and trial-local partition owners')
     p.add_argument('--require-groundwater-consistency',action='store_true',help='Independent stored-water-table versus accepted head-profile invariant')
     p.add_argument('--rain-retry-control',choices=['small','reject'],help='One actual rain onset: direct half-DTMAX or deliberate post-solve mass refusal then same smaller retry')
@@ -82,6 +83,7 @@ def main():
         for name in ('day-boundary-checkpoint.bin','forcing-window-day-final.bin'):
             assert sha(a.bootstrap_reference/name)==ref['files'][name]['sha256']
         result['bootstrap_reference']=dict(path=str(a.bootstrap_reference),receipt_sha256=sha(a.bootstrap_reference/'result.json'),files={name:sha(a.bootstrap_reference/name) for name in ('day-boundary-checkpoint.bin','forcing-window-day-final.bin')})
+    if a.bootstrap_cold_only:assert a.bootstrap_reference
     def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     changed=set()
     rows=list(prior['objects'])
@@ -104,7 +106,7 @@ def main():
         if a.bootstrap_reference and label==probe:
             for marker in ('OPTIONAL_BOOTSTRAP_IMPORTS','OPTIONAL_BOOTSTRAP_CALL','OPTIONAL_BOOTSTRAP_PROBE'):assert body.count(marker)==1
             body=body.replace('  ! OPTIONAL_BOOTSTRAP_IMPORTS','  use mod_fmr_production_application_bootstrap\n  use mod_fmr_serialized_multiswap_runtime,only:fmr_serialized_column_result_t')
-            body=body.replace('  ! OPTIONAL_BOOTSTRAP_CALL',"  if(trim(application_route)=='bootstrap')then\n    call require(day_boundary.and.index(trim(mode),'cold')==0,'selected production bootstrap scope')\n    call qualify_production_bootstrap()\n    stop\n  endif")
+            body=body.replace('  ! OPTIONAL_BOOTSTRAP_CALL',"  if(trim(application_route)=='bootstrap')then\n    call require(day_boundary,'selected production bootstrap scope')\n    call qualify_production_bootstrap()\n    stop\n  endif")
             body=body.replace('  ! OPTIONAL_BOOTSTRAP_PROBE',(ROOT/'tests/macro_core/andelst_bootstrap_probe.inc').read_text())
             source=build/Path(label).name;source.write_text(body)
         if 'object' in old:assert sha(old['object'])==old['object_sha256']
@@ -177,6 +179,10 @@ def main():
         if a.bootstrap_reference:
             modes=('mapping','forcing-window-day')
             result['scope']='Existing production bootstrap full first original water-only day and fixed-crop boundary versus exact already-qualified kernel/native outputs; no production native import claim'
+        if a.bootstrap_cold_only:
+            modes=('forcing-window-day-cold',)
+            result['scope']='Own accepted native day-boundary import into existing production bootstrap, preserved revision/process memory and one actual next-day DTMAX; typed-owner mismatches refuse before application publication'
+            (out/'day-boundary-checkpoint.bin').write_bytes((a.bootstrap_reference/'day-boundary-checkpoint.bin').read_bytes())
     if a.root_context:
         assert sha(a.root_context)==request['root_context']['sha256']
         result['root_context_sha256']=sha(a.root_context)
@@ -215,8 +221,18 @@ def main():
         direct='forcing-window-transition' if a.qualify_rain_transition else 'forcing-window'
         if a.qualify_day_boundary:direct='forcing-window-day'
         if a.bootstrap_reference:
-            for name in ('day-boundary-checkpoint.bin','forcing-window-day-final.bin'):
-                assert (out/name).read_bytes()==(a.bootstrap_reference/name).read_bytes()
+            if a.bootstrap_cold_only:
+                assert (out/(direct+'-cold-final.bin')).read_bytes()==(a.bootstrap_reference/(direct+'-final.bin')).read_bytes()
+                assert (out/(direct+'-cold-final.bin-restored-initial.bin')).read_bytes()==(out/'day-boundary-checkpoint.bin').read_bytes()
+                for control in ('wrong-lineage','wrong-clock','wrong-matrix','wrong-matrix-nan','wrong-boesten','wrong-source-history'):
+                    output=out/('native-'+control+'.bin')
+                    c=command([exe,packet,rhs,direct+'-cold',output,capsule,*extra,control],out,20)
+                    result['runs']['native-'+control]=c;persist();assert c['returncode']==0 and 'ANDELST_BOOTSTRAP_NATIVE_REFUSAL_PASS' in c['stdout'],c
+                    assert not output.exists()
+                    assert Path(str(output)+'-refused-owner.bin').read_bytes()==(out/'day-boundary-checkpoint.bin').read_bytes()
+            else:
+                for name in ('day-boundary-checkpoint.bin','forcing-window-day-final.bin'):
+                    assert (out/name).read_bytes()==(a.bootstrap_reference/name).read_bytes()
         else:assert (out/(direct+'-final.bin')).read_bytes()==(out/(direct+'-cold-final.bin')).read_bytes()
         if a.rain_retry_control=='reject':
             for mode in modes[1:]:

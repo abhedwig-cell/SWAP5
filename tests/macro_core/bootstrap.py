@@ -6,7 +6,7 @@ from run import ROOT,FC,command,sha
 def main():
     p=argparse.ArgumentParser()
     for k in ('cache','build-dir','result-dir'):p.add_argument('--'+k,type=Path,required=True)
-    p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--incumbent-only',action='store_true');p.add_argument('--incumbent-transient-only',action='store_true');a=p.parse_args()
+    p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--incumbent-only',action='store_true');p.add_argument('--incumbent-transient-only',action='store_true');p.add_argument('--native-profile-smoke-only',action='store_true');a=p.parse_args()
     build=a.build_dir.resolve();out=a.result_dir.resolve()
     for d in (build,out):assert d!=ROOT and ROOT not in d.parents;d.mkdir(parents=True,exist_ok=False)
     prior=json.loads(a.cache.read_text());assert prior['objects'] and prior['compiler_sha256']==sha(FC)
@@ -54,12 +54,13 @@ def main():
     cases=[(x,'positive') for x in ('exchange','rain','drainage')]+[('rain',x) for x in ('allocated','reject','missing-selector','missing-policy','source-reduction','wrong-layout','unsupported-store','heat')]
     if a.incumbent_only:cases=[('exchange','incumbent')]
     if a.incumbent_transient_only:cases=[('exchange','incumbent-transient')]
+    if a.native_profile_smoke_only:cases=[('rain','positive'),('rain','typed-native')]
     for case,action in cases:
         label=case+'-'+action;prefix=out/label
         try:c=command([exe,case,prefix,action],out,20)
         except subprocess.TimeoutExpired as e:c=dict(returncode=None,censored=True,limit_seconds=20,stdout=str(e.stdout),stderr=str(e.stderr))
         result['runs'][label]=c;persist();assert c['returncode']==0,c
-        if action in ('positive','allocated','reject'):assert prefix.with_name(label+'-bootstrap.bin').read_bytes()==prefix.with_name(label+'-kernel.bin').read_bytes()
+        if action in ('positive','allocated','reject','typed-native'):assert prefix.with_name(label+'-bootstrap.bin').read_bytes()==prefix.with_name(label+'-kernel.bin').read_bytes()
         if action=='reject':assert prefix.with_name(label+'-before.bin').read_bytes()==prefix.with_name(label+'-after.bin').read_bytes()
         if action.startswith('incumbent'):assert prefix.with_name(label+'-bootstrap-physical.bin').read_bytes()==prefix.with_name(label+'-kernel-physical.bin').read_bytes()
     result.update(complete=True,files={x.name:dict(bytes=x.stat().st_size,sha256=sha(x)) for x in out.glob('*.bin')},maximum_native_seconds=max(x['seconds'] for x in result['runs'].values()));persist()

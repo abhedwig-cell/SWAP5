@@ -60,6 +60,7 @@ module mod_fmr_production_application_bootstrap
   use mod_fmr_base_salt_temporal_policy, only: fmr_base_salt_temporal_policy_t
   use mod_macropore_single_column_runtime,only:macropore_runtime_policy_t
   use mod_macropore_standard_codec,only:encode_macropore_standard_words
+  use mod_fmr_standard_macro_initial_owner,only:standard_macro_initial_owner_matches
   use mod_restricted_surface_evaporation, only: black_evaporation_state_t, boesten_evaporation_state_t
   use mod_fmr_serialized_multiswap_runtime, only: fmr_serialized_column_result_t, &
        fmr_serialized_batch_diagnostics_t, fmr_run_serialized_physical_multiswap, FMR_SERIAL_DISPATCH_OK
@@ -471,10 +472,11 @@ contains
     status=FMR_APP_BOOT_OK
   end subroutine
 
-  subroutine production_application_initialize(self, config, status)
+  subroutine production_application_initialize(self, config, status,initial_owners)
     class(fmr_production_application_bootstrap_t), intent(inout) :: self
     type(fmr_production_application_config_t), intent(in) :: config
     integer, intent(out) :: status
+    type(kernel_committed_state_t),intent(in),optional::initial_owners(:)
 
     integer :: i, local_status, n
     class(transaction_state_t), allocatable :: initial_physical
@@ -494,6 +496,9 @@ contains
     if (.not. allocated(config%tiles)) return
     n = size(config%tiles)
     if (n <= 0) return
+    if(present(initial_owners))then
+      if(.not.config%standard_macropore.or.size(initial_owners)/=n)return
+    endif
     if (.not. ieee_is_finite(config%initial_time)) return
     if (config%groundwater_parallel_workers /= 1 .and. config%groundwater_parallel_workers /= 2 .and. &
         config%groundwater_parallel_workers /= 4) return
@@ -532,6 +537,15 @@ contains
         status = FMR_APP_BOOT_PROFILE_NOT_ADMITTED
         return
       end if
+      if(present(initial_owners))then
+        initial_boesten_state%spev=config%tiles(i)%initial_boesten_spev
+        initial_boesten_state%saev=config%tiles(i)%initial_boesten_saev
+        if(.not.standard_macro_initial_owner_matches(initial_owners(i),config%tiles(i)%tile_id,config%initial_time, &
+          config%tiles(i)%template%optional_state_layout_id,config%tiles(i)%initial_state,initial_boesten_state))then
+          status=FMR_APP_BOOT_STATE_INIT_FAILED
+          return
+        endif
+      endif
       if (allocated(config%tiles(i)%parameters%micro_de_willigen)) then
         if (config%numerical%transaction%temporal_mode /= TX_TEMPORAL_MODEL_CERTIFICATE .or. &
             config%tiles(i)%template%numerical_continuation_layout_id /= &
@@ -804,6 +818,10 @@ contains
       self%base_forcing(i) = config%tiles(i)%base_forcing
       if (groundwater_profile) call self%materializers(i)%initialize(self%base_forcing(i))
 
+      if(present(initial_owners))then
+        ! Import the whole opaque authority, including its actual revision.
+        self%committed(i)=initial_owners(i);ok=.true.
+      else
       select case (self%templates(i)%numerical_continuation_layout_id)
       case (FMR_NUMERICAL_CONTINUATION_NONE)
         if(self%templates(i)%optional_state_layout_id==FMR_OPTIONAL_STATE_LAYOUT_BOESTEN_MACROPORE.or. &
@@ -845,6 +863,7 @@ contains
       case default
         ok = .false.
       end select
+      endif
       if (.not. ok) then
         status = FMR_APP_BOOT_STATE_INIT_FAILED
         call discard_owner_storage(self)

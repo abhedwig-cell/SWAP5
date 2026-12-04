@@ -3,7 +3,9 @@
     type(fmr_production_application_config_t)::input
     type(fmr_serialized_column_result_t),allocatable::outputs(:)
     type(kernel_committed_state_t)::accepted
+    character(32)::native_control
     integer::j,st
+    call get_command_argument(20,native_control)
     input%standard_macropore=.true.;input%allocate_macro_interval_mass=.true.
     input%macropore_policy=policy;input%numerical=config
     input%numerical%transaction%mass_tolerance=1d-9
@@ -13,7 +15,48 @@
     input%tiles(1)%initial_state=physical
     input%tiles(1)%initial_boesten_spev=boesten_pair%spev;input%tiles(1)%initial_boesten_saev=boesten_pair%saev
     input%tiles(1)%initial_rutter_canopy_storage_cm=demand_values(13)
-    call app%initialize(input,st);call require(st==FMR_APP_BOOT_OK.and.app%ready(),'original production macro bootstrap initialized')
+    if(index(trim(mode),'cold')>0)then
+      input%initial_time=tstart
+      call owner%snapshot(snapshot,available);call require(available,'own accepted native physical import')
+      select type(q=>snapshot)
+      type is(fmr_b110_boesten_macropore_state_t)
+        input%tiles(1)%initial_state=q%fmr_b110_boesten_evaporation_state_t%fmr_b110_physical_state_t
+        input%tiles(1)%initial_boesten_spev=q%boesten_evaporation%spev
+        input%tiles(1)%initial_boesten_saev=q%boesten_evaporation%saev
+        input%tiles(1)%initial_rutter_canopy_storage_cm=q%rutter%canopy_storage()
+      class default
+        error stop 'unexpected own native compound carrier'
+      end select
+      deallocate(snapshot)
+      select case(trim(native_control))
+      case('wrong-lineage');input%tiles(1)%tile_id=input%tiles(1)%tile_id+1
+      case('wrong-clock');input%initial_time=tstart+.001d0
+      case('wrong-matrix');input%tiles(1)%initial_state%pressure_head(1)=input%tiles(1)%initial_state%pressure_head(1)+1d0
+      case('wrong-matrix-nan');input%tiles(1)%initial_state%pressure_head(1)=transfer(int(z'7FF0000000000001',int64),0d0)
+      case('wrong-boesten');input%tiles(1)%initial_boesten_spev=input%tiles(1)%initial_boesten_spev+.001d0
+      case('wrong-source-history')
+        call initialize_rutter_canopy_state(input%tiles(1)%initial_rutter_canopy_storage_cm,input%tiles(1)%initial_state%rutter,st)
+        call require(st==0,'control retains stock but loses declared canopy history')
+      case('')
+      case default
+        error stop 'unknown native bootstrap control'
+      end select
+      call app%initialize(input,st,[owner])
+      if(len_trim(native_control)>0)then
+        call require(st/=FMR_APP_BOOT_OK.and..not.app%ready(),'mismatched native declaration publishes no application')
+        call write_native(trim(output)//'-refused-owner.bin',owner,st);call require(st==0,'native mismatch retains complete supplied owner')
+        write(*,*)'ANDELST_BOOTSTRAP_NATIVE_REFUSAL_PASS ',trim(native_control)
+        return
+      endif
+    else
+      call app%initialize(input,st)
+    endif
+    call require(st==FMR_APP_BOOT_OK.and.app%ready(),'original production macro bootstrap initialized')
+    if(index(trim(mode),'cold')>0)then
+      call app%copy_committed_for_crop(1,accepted,st);call require(st==0,'production imported opaque owner copy')
+      call require(accepted%current_revision()==owner%current_revision(),'native accepted revision preserved')
+      call write_native(trim(output)//'-restored-initial.bin',accepted,st);call require(st==0,'whole production native import exact before continuation')
+    endif
     do j=1,stage_count
       call app%run_standalone_with_forcing(tstart,tstart+dt,[f],outputs,st)
       if(st/=FMR_APP_BOOT_OK)write(*,*)'ANDELST_BOOTSTRAP_FAILURE ',j,tstart,dt,st
