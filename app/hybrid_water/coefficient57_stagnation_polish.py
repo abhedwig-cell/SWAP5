@@ -5,7 +5,7 @@ bound stay unchanged. No state is added. Policy56 and its source stay intact.
 """
 from pathlib import Path
 import hashlib
-POLICY='original-external-affine-cde-nearest-stock-polish57-v2'
+POLICY='original-external-affine-cde-nearest-stock-polish57-v3'
 H=lambda b:hashlib.sha256(b).hexdigest()
 
 
@@ -28,16 +28,20 @@ def changes():
     stop='                        if(abs(theta(i)*cml(i)+bdenskfcref(i)*(cml(i)/cref)**frexp-cmsy(i))*dz(i) &\n'
     block='''                        if(cml(i)==old)then
                            block
-                              real(8)::candidate57,best57,error57,trial_error57
-                              integer::direction57
+                              real(8)::candidate57,best57,error57,trial_error57,lower57,upper57
+                              integer::direction57,offset57
                               best57=cml(i)
                               error57=abs(theta(i)*best57+bdenskfcref(i)*(best57/cref)**frexp-cmsy(i))*dz(i)
                               if(error57>1d-12/dble(numnod))then
-                                 do direction57=1,2
+                                 lower57=cml(i);upper57=cml(i)
+                                 do offset57=1,4
+                                  lower57=ieee_next_after(lower57,0d0)
+                                  upper57=ieee_next_after(upper57,huge(upper57))
+                                  do direction57=1,2
                                     if(direction57==1)then
-                                       candidate57=ieee_next_after(cml(i),0d0)
+                                       candidate57=lower57
                                     else
-                                       candidate57=ieee_next_after(cml(i),huge(cml(i)))
+                                       candidate57=upper57
                                     end if
                                     if(ieee_is_finite(candidate57).and.candidate57>=0d0)then
                                        trial_error57=abs(theta(i)*candidate57+bdenskfcref(i)*(candidate57/cref)**frexp-cmsy(i))*dz(i)
@@ -45,6 +49,8 @@ def changes():
                                           best57=candidate57;error57=trial_error57
                                        end if
                                     end if
+                                  end do
+                                  if(error57<=1d-12/dble(numnod))exit
                                  end do
                                  if(error57<=1d-12/dble(numnod))then
                                     write(*,'(a,1x,i0,4(1x,es26.18e3))')'COEFFICIENT57_NEAREST_STOCK',i,cml(i),best57,error57,1d-12/dble(numnod)
@@ -85,7 +91,7 @@ def metadata(project):
     selected=require_project(project)
     if selected is None:return None
     from coefficient56_sorption_polish import PARENT_LF_SHA256,MASS_TARGET,ITERATION_LIMIT
-    return dict(policy=POLICY,**selected,backend_sha256=H(Path(__file__).read_bytes()),original_complete_parent_LF_sha256=PARENT_LF_SHA256,nonlinear_column_mass_target_mg_cm2=MASS_TARGET,numerical_cell_target='1e-12/numnod after multiplication by actual dz',iteration_limit=ITERATION_LIMIT,acceptance_limit_mg_cm2=1e-10,stagnation_condition='original fixed-point CML exactly unchanged and original residual above target',candidate_rule='evaluate immediate lower/upper finite nonnegative representable concentration; select only if unchanged residual target is met',conserved_CMSY_modified=False,physical_equations_changed=False,new_physical_store=False,nonfinite_negative_or_exhausted_trial_refused=True)
+    return dict(policy=POLICY,**selected,backend_sha256=H(Path(__file__).read_bytes()),original_complete_parent_LF_sha256=PARENT_LF_SHA256,nonlinear_column_mass_target_mg_cm2=MASS_TARGET,numerical_cell_target='1e-12/numnod after multiplication by actual dz',iteration_limit=ITERATION_LIMIT,acceptance_limit_mg_cm2=1e-10,stagnation_condition='original fixed-point CML exactly unchanged and original residual above target',candidate_rule='evaluate up to four finite nonnegative neighbours in each direction in increasing distance; stop at first distance meeting unchanged residual target',nearest_neighbours_per_direction=4,conserved_CMSY_modified=False,physical_equations_changed=False,new_physical_store=False,nonfinite_negative_or_exhausted_trial_refused=True)
 
 
 def apply_build(output,project,patched):
