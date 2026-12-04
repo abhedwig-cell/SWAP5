@@ -26,6 +26,7 @@ module mod_macropore_standard_rate_adapter
     logical :: partial_top_active=.false.
     real(real64) :: water_level_cm=0.0_real64
     real(real64) :: bottom_level_cm=0.0_real64
+    real(real64),allocatable :: water_level_gradient(:)
   end type matrix_perched_zone_view_t
 
   public :: derive_matrix_saturated_zone_view
@@ -107,6 +108,8 @@ contains
     if(.not.allocated(matrix%pressure_head) .or. .not.allocated(matrix%water_content))return
     if(size(matrix%pressure_head)/=n .or. size(matrix%water_content)/=n)return
 
+    allocate(view%water_level_gradient(n));view%water_level_gradient=0.0_real64
+
     ! Exact 4.3.1 CALCGWL/MACROSTATE carrier semantics, represented as a
     ! recomputable hydraulic view. A whole-profile saturated state has no
     ! separate perched groundwater table.
@@ -159,6 +162,7 @@ contains
       if(matrix%pressure_head(1)>0.0_real64)then
         if(matrix%ponding_depth<1.0e-8_real64)then
           water_level=min(z(1)+matrix%pressure_head(1),matrix%ponding_depth)
+          if(z(1)+matrix%pressure_head(1)<matrix%ponding_depth)view%water_level_gradient(1)=1.0_real64
         else
           water_level=matrix%ponding_depth
         end if
@@ -209,12 +213,19 @@ contains
       real(real64)::distance,bottom
       level=0.0_real64
       bottom=z(node_index)-0.5_real64*dz(node_index)
+      view%water_level_gradient=0.0_real64
       if(node_index<n .and. matrix%pressure_head(node_index+1)>=0.0_real64)then
         distance=node_spacing(node_index)
         if(distance<=0.0_real64)return
         level=z(node_index+1)+matrix%pressure_head(node_index+1) / &
              (matrix%pressure_head(node_index+1)-matrix%pressure_head(node_index))*distance
+        view%water_level_gradient(node_index)=matrix%pressure_head(node_index+1)*distance / &
+             (matrix%pressure_head(node_index+1)-matrix%pressure_head(node_index))**2
+        view%water_level_gradient(node_index+1)=-matrix%pressure_head(node_index)*distance / &
+             (matrix%pressure_head(node_index+1)-matrix%pressure_head(node_index))**2
       else
+        if(bottom-matrix%pressure_head(node_index)>bottom.and.bottom-matrix%pressure_head(node_index)<z(node_index)) &
+          view%water_level_gradient(node_index)=-1.0_real64
         level=bottom-matrix%pressure_head(node_index)
         level=min(z(node_index),max(bottom,level))
       end if
@@ -330,11 +341,13 @@ contains
       request%interflow_sat%matrix_bottom_saturated_node=perched_view%bottom_node
       request%interflow_sat%matrix_partial_top_active=perched_view%partial_top_active
       request%interflow_sat%matrix_level=perched_view%water_level_cm
+      request%interflow_sat%matrix_level_gradient=perched_view%water_level_gradient
     else
       request%interflow_sat%matrix_top_saturated_node=1
       request%interflow_sat%matrix_bottom_saturated_node=0
       request%interflow_sat%matrix_partial_top_active=.false.
       request%interflow_sat%matrix_level=0.0_real64
+      if(allocated(request%interflow_sat%matrix_level_gradient))deallocate(request%interflow_sat%matrix_level_gradient)
     end if
     request%interflow_sat%matrix_head=matrix%pressure_head
     request%interflow_sat%bottom_domain=geometry%bottom_domain

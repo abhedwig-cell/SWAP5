@@ -30,9 +30,10 @@ contains
 
     logical,intent(in),optional::include_perched
     logical::perched_enabled
-    integer::nd,n,id,ic,ic_top,ic_bottom
-    real(real64)::qout,denom,hmp,delh,qexc,ddelh,inflow_total,local_inflow,limiter_factor
-    real(real64),allocatable::perched_dqdh(:,:)
+    integer::nd,n,id,ic,ic_top,ic_bottom,rank_count
+    real(real64)::qout,denom,hmp,delh,qexc,ddelh,inflow_total,local_inflow,limiter_factor,partial_fraction,partial_level_coefficient
+    real(real64),allocatable::perched_dqdh(:,:),rank_left(:,:),rank_right(:,:)
+    logical::partial_top
     logical::projection_ok
 
     result=macropore_exchange_derivative_result_t()
@@ -59,6 +60,7 @@ contains
     result%main_saturated_dqdh=0.0_real64
     result%total_dqdh_node=0.0_real64
     allocate(perched_dqdh(nd,n));perched_dqdh=0.0_real64
+    partial_level_coefficient=0.0_real64
 
     ! Exact B1.11 ABSORPTION(2), standard swabs=1 route.
     do id=1,nd
@@ -121,8 +123,8 @@ contains
     result%perched_derivative_included=.false.
     ! Explicit numerical opt-in for local head dependence of
     ! matrix-to-macropore seepage in a perched saturated zone.
-    ! The partially saturated top cell has a moving water-table fraction and
-    ! is deliberately excluded until its additional derivative is qualified.
+    ! The partial top includes the active water-level chain only for
+    ! uncapped domains with an available recomputed level gradient.
     if(perched_enabled.and.request%unsaturated%sorptivity%perched_active)then
       if(.not.request%interflow_sat%valid().or..not.allocated(rates%qin_interflow_rate))return
       if(any(shape(rates%qin_interflow_rate)/=[nd,n]))return
@@ -131,7 +133,18 @@ contains
         ic_top=request%interflow_sat%matrix_top_saturated_node
         ic_bottom=min(request%interflow_sat%bottom_domain(id),request%interflow_sat%matrix_bottom_saturated_node)
         do ic=ic_top,ic_bottom
-          if(ic==ic_top.and.request%interflow_sat%matrix_partial_top_active)cycle
+          partial_top=ic==ic_top.and.request%interflow_sat%matrix_partial_top_active
+          if(partial_top)then
+            ! Differentiate only a qualified, uncapped active partial-top branch.
+            if(.not.allocated(request%interflow_sat%matrix_level_gradient))cycle
+            if(size(request%interflow_sat%matrix_level_gradient)/=n)return
+            if(any(.not.ieee_is_finite(request%interflow_sat%matrix_level_gradient)))return
+            if(.not.allocated(rates%limiter%inflow_fraction).or..not.allocated(rates%limiter%outflow_fraction))return
+            if(rates%limiter%inflow_fraction(id)/=1d0.or.rates%limiter%outflow_fraction(id)/=1d0)cycle
+            partial_fraction=(request%interflow_sat%matrix_level-request%interflow_sat%z(ic)+ &
+              .5d0*request%interflow_sat%dz(ic))/request%interflow_sat%dz(ic)
+            if(.not.ieee_is_finite(partial_fraction).or.partial_fraction<=0d0)cycle
+          endif
           hmp=request%interflow_sat%macro_reference_level(id)-request%interflow_sat%z(ic)
           if(hmp<1.0e-8_real64)hmp=0.0_real64
           delh=hmp-request%interflow_sat%matrix_head(ic)
@@ -173,6 +186,8 @@ contains
           end if
           perched_dqdh(id,ic)=limiter_factor*rates%qin_interflow_rate(id,ic)/delh
           result%total_dqdh_node(ic)=result%total_dqdh_node(ic)+perched_dqdh(id,ic)
+          if(partial_top)partial_level_coefficient=partial_level_coefficient+ &
+            rates%qin_interflow_rate(id,ic)/(partial_fraction*request%interflow_sat%dz(ic))
           result%perched_derivative_included=.true.
         end do
       end do
@@ -182,6 +197,22 @@ contains
       call project_conservative_storage_diagonal(request,rates,perched_dqdh,result,projection_ok)
       if(.not.projection_ok)return
     end if
+    if(partial_level_coefficient/=0d0)then
+      ! Dq=diag(local+restore)-left*right^T. The new rank includes its
+      ! diagonal already; do not add it to local or diagonal_restore again.
+      rank_count=0
+      if(allocated(result%storage_left))rank_count=size(result%storage_left,2)
+      allocate(rank_left(n,rank_count+1),rank_right(n,rank_count+1));rank_left=0d0;rank_right=0d0
+      if(rank_count>0)then
+        rank_left(:,1:rank_count)=result%storage_left;rank_right(:,1:rank_count)=result%storage_right
+      endif
+      rank_left(request%interflow_sat%matrix_top_saturated_node,rank_count+1)=partial_level_coefficient
+      rank_right(:,rank_count+1)=request%interflow_sat%matrix_level_gradient
+      call move_alloc(rank_left,result%storage_left);call move_alloc(rank_right,result%storage_right)
+      if(.not.allocated(result%storage_diagonal_restore))then
+        allocate(result%storage_diagonal_restore(n));result%storage_diagonal_restore=0d0
+      endif
+    endif
     result%valid=.true.
   end subroutine evaluate_macropore_exchange_derivative
 

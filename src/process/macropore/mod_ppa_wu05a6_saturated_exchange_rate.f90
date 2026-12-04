@@ -14,6 +14,8 @@ module mod_ppa_wu05a6_saturated_exchange_rate
     integer :: matrix_bottom_saturated_node = 0
     logical :: matrix_partial_top_active = .true.
     integer :: swsep = 0
+    ! Recomputed active-branch derivative; never used by the physical rate.
+    real(real64), allocatable :: matrix_level_gradient(:)
     real(real64) :: matrix_level = 0.0_real64
     real(real64) :: step_duration = 0.0_real64
     real(real64) :: flow_reduction = 1.0_real64

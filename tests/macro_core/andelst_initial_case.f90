@@ -120,7 +120,7 @@ program andelst_initial_case
   character(1024)::prescribed_calendar_packet,second_crop_packet
   character(64)::trajectory_end_text
   character(64)::trajectory_start_text
-  character(32)::macro_hydraulic_profile
+  character(32)::macro_hydraulic_profile,perched_numerical_option
   integer(int64)::cauchy_header(5)
   integer(int64),allocatable::cauchy_dates(:,:)
   real(real64),allocatable::cauchy_heads(:),cauchy_times(:)
@@ -146,6 +146,7 @@ program andelst_initial_case
   call get_command_argument(25,trajectory_end_text)
   call get_command_argument(26,trajectory_start_text)
   call get_command_argument(27,macro_hydraulic_profile)
+  call get_command_argument(28,perched_numerical_option)
   if(len_trim(trajectory_end_text)>0)then
     read(trajectory_end_text,*,iostat=status)selected_end
     call require(status==0.and.selected_end>2d0.and.selected_end<232d0,'preharvest original trajectory endpoint')
@@ -431,6 +432,9 @@ program andelst_initial_case
   policy%enabled=.true.;policy%inner_richards_exchange_enabled=.true.;policy%max_correctors=80
   policy%exchange_relative_tolerance=1d-10;policy%exchange_floor=1d-12;policy%damping_previous_weight=.5d0
   policy%solver_mass_tolerance_cm=1d-9;policy%internal_exchange_tolerance_cm=1d-9
+  call require(len_trim(perched_numerical_option)==0.or.trim(perched_numerical_option)=='perched-jacobian', &
+    'explicit existing perched numerical option')
+  policy%perched_jacobian_enabled=trim(perched_numerical_option)=='perched-jacobian'
   call backend%initialize(top);call backend%configure_macropore_policy(policy,ok)
   call require(ok,'qualified core policy')
   if(compound)write(*,*)'ANDELST_COMPOUND_SELECTION ',p%macropore_active,p%boesten_evaporation_active, &

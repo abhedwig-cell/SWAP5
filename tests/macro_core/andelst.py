@@ -29,6 +29,11 @@ def main():
     p.add_argument('--trajectory-end',type=float,help='One selected preharvest original trajectory endpoint from own day2state; hard20s native cap retained')
     p.add_argument('--continuation-origin',type=Path,help='Actual accepted native refusal origin for one isolated continuation, never a manufactured state')
     p.add_argument('--diagnose-entry',action='store_true',help='IO-only actual node48entry-branch operator contributions in the isolated refusal')
+    p.add_argument('--diagnose-work',action='store_true',help='IO-only existing kernel work counters and accepted trace intervals; no extra physical evaluations')
+    p.add_argument('--perched-fd-iterations',action='store_true',help='Observe every full-DTMAX tangent, within the same hard20s route; no state writes')
+    p.add_argument('--perched-fd-columns',type=int,nargs='+',default=[24,25,26,27],help='Preselected actual positive-pressure columns for the FD diagnostic')
+    p.add_argument('--perched-jacobian',action='store_true',help='Explicit existing numerical tangent for fully saturated perched cells; unchanged rates and budgets')
+    p.add_argument('--diagnose-perched-fd',action='store_true',help='One explicit16-rate-evaluation actual-origin FD check of existing perched derivative, no state/solver policy change')
     p.add_argument('--macro-hydraulic-profile',choices=[x+'-'+y for x in ('matrix-origin','manual-gradient')for y in ('initial','transfer','native')],help='Explicit509201K(h)or509301manual-gradient initial prefix, source-state transfer or own native continuation')
     p.add_argument('--qualify-matrix-retry',action='store_true',help='Actual one-iteration negative-control refusal, retained-backend retry and fresh direct smaller comparison')
     p.add_argument('--original-drainage',action='store_true',help='Map actual DRAMET3/SWDIVD1 source input to existing response and trial-local partition owners')
@@ -69,6 +74,7 @@ def main():
     result['actual_rain_transition']=a.qualify_rain_transition
     result['groundwater_profile_invariant']=a.require_groundwater_consistency
     result['rain_retry_control']=a.rain_retry_control
+    result['perched_jacobian_enabled']=a.perched_jacobian
     if a.rain_retry_control:assert a.qualify_rain_transition and a.require_groundwater_consistency
     if a.qualify_rain_transition:assert a.qualify_first_window and a.allocate_interval_mass
     if a.allocate_interval_mass:assert a.qualify_first_window
@@ -133,6 +139,61 @@ def main():
         label=old['source'].replace('tests/macro_complete01/','tests/macro_core/')
         if label.endswith('priority04_core_case.f90'):label='tests/macro_core/andelst_initial_case.f90'
         source=ROOT/label;body=source.read_text()
+        if a.diagnose_perched_fd and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':
+            assert a.continuation_origin and a.macro_hydraulic_profile=='manual-gradient-native'
+            origin=a.continuation_origin.read_bytes();head24=struct.unpack_from('<d',origin,(26+23)*8)[0]
+            marker='    if(.not.derivative%valid)return';assert body.count(marker)==1
+            fd_probe='''
+    if(size(pressure_head)==112.and.self%step_duration>1.99d-3)then
+      if(pressure_head(24)==ORIGIN_HEAD24)then
+        block
+          type(macropore_exchange_derivative_result_t)::test_derivative
+          type(macropore_rate_bundle_request_t)::fd_request
+          type(macropore_rate_bundle_result_t)::fd_plus,fd_minus
+          type(matrix_saturated_zone_view_t)::fd_view
+          type(soil_water_physical_state_t)::fd_matrix
+          real(real64)::hp(112),hm(112),wp(112),wm(112),fd(112),predicted(112),epsilon_fd,maximum_error
+          integer::column_fd,scale_fd,fd_index
+          integer,parameter::fd_columns(FD_COLUMN_COUNT)=[FD_COLUMN_LIST]
+          logical::fd_ok
+          call evaluate_macropore_exchange_derivative(request,rates,capacity,test_derivative,.true.)
+          if(.not.test_derivative%valid)error stop 'perched FD candidate derivative unavailable'
+          write(*,*)'ANDELST_PERCHED_FD_HEADS ',pressure_head(24:27)
+          write(*,*)'ANDELST_PERCHED_FD_FLAGS ',request%interflow_sat%matrix_top_saturated_node, &
+            request%interflow_sat%matrix_bottom_saturated_node,request%interflow_sat%matrix_partial_top_active, &
+            rates%limiter%inflow_fraction,rates%limiter%outflow_fraction
+          do fd_index=1,size(fd_columns)
+            column_fd=fd_columns(fd_index)
+            if(abs(pressure_head(column_fd))<=1d-2)error stop 'FD requires a fixed constitutive branch away from zero'
+            do scale_fd=1,2
+              epsilon_fd=1d-3/real(10**(scale_fd-1),real64)
+              hp=pressure_head;hm=pressure_head;hp(column_fd)=hp(column_fd)+epsilon_fd;hm(column_fd)=hm(column_fd)-epsilon_fd
+              wp=water_content;wm=water_content
+              wp(column_fd)=wp(column_fd)+capacity(column_fd)*epsilon_fd
+              wm(column_fd)=wm(column_fd)-capacity(column_fd)*epsilon_fd
+              call evaluate_current_rates(self,hp,wp,fd_request,fd_plus,fd_view,fd_matrix,fd_ok)
+              if(.not.fd_ok)error stop 'positive perched FD rate unavailable'
+              call evaluate_current_rates(self,hm,wm,fd_request,fd_minus,fd_view,fd_matrix,fd_ok)
+              if(.not.fd_ok)error stop 'negative perched FD rate unavailable'
+              fd=sum(fd_plus%qexc_to_matrix_rate-fd_minus%qexc_to_matrix_rate,dim=1)/(2d0*epsilon_fd)
+              predicted=0d0;predicted(column_fd)=test_derivative%total_dqdh_node(column_fd)
+              if(allocated(test_derivative%storage_left))then
+                predicted(column_fd)=predicted(column_fd)+test_derivative%storage_diagonal_restore(column_fd)
+                predicted=predicted-matmul(test_derivative%storage_left,test_derivative%storage_right(column_fd,:))
+              endif
+              maximum_error=maxval(abs(fd-predicted))
+              write(*,*)'ANDELST_PERCHED_FD ',column_fd,epsilon_fd,fd(column_fd),predicted(column_fd), &
+                maximum_error,maxval(abs(fd)),derivative%total_dqdh_node(column_fd)
+            enddo
+          enddo
+        end block
+      endif
+    endif
+'''.replace('ORIGIN_HEAD24',format(head24,'.17e').replace('e','d')).replace('FD_COLUMN_COUNT',str(len(a.perched_fd_columns))).replace('FD_COLUMN_LIST',','.join(map(str,a.perched_fd_columns)))
+            if a.perched_fd_iterations:fd_probe=fd_probe.replace('if(pressure_head(24)=='+format(head24,'.17e').replace('e','d')+')then','if(.true.)then')
+            body=body.replace(marker,marker+fd_probe,1);source=build/Path(label).name;source.write_text(body)
+            result['perched_FD_diagnostic']=dict(origin_sha256=sha(a.continuation_origin),origin_head24=head24,columns=a.perched_fd_columns,epsilons=[.001,.0001],extra_rate_evaluations_per_observation=4*len(a.perched_fd_columns),
+              scope='Actual columns on their constitutive tangent dtheta=C*dh (exact constant theta for positive heads), complete macro exchange vector. Existing proposed perched tangent versus currently disabled tangent, no numerical option activation.')
         if a.diagnose_entry and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':
             assert a.continuation_origin
             marker='    ok=rates%valid\n    if(.not.ok)return'
@@ -160,6 +221,25 @@ def main():
 ''',1)
             source=build/Path(label).name;source.write_text(body)
             result['entry_diagnostic_instrumentation']='IO-only live node48potential/limit/geometry contributions; unchanged source law and public module bytes required.'
+        if a.diagnose_work and label=='src/runtime/mod_fmr_serialized_multiswap_runtime.f90':
+            marker='      observation = backend%observation()';assert body.count(marker)==1
+            body=body.replace(marker,marker+'''
+      block
+        integer::work_i
+        write(*,*)'ANDELST_WORK_TRANSACTION ',kernel_diag%attempts,kernel_diag%retries,kernel_diag%accepted_substeps, &
+          kernel_diag%solver_rejections,kernel_diag%temporal_rejections,kernel_diag%mass_rejections, &
+          kernel_diag%headcalc_calls,kernel_diag%nonlinear_iterations,kernel_diag%backtracking_attempts
+        if(observation%accepted_water_flux_trace_available)then
+          do work_i=1,size(observation%accepted_water_flux_substeps)
+            associate(a=>observation%accepted_water_flux_substeps(work_i))
+              write(*,*)'ANDELST_WORK_ACCEPTED ',work_i,a%t0,a%t1,sum(a%macropore_matrix_exchange)
+            end associate
+          enddo
+        endif
+      end block
+''',1)
+            source=build/Path(label).name;source.write_text(body)
+            result['work_diagnostic_instrumentation']='IO-only existing kernel counters and accepted trace, no additional model evaluation; public module and native endpoint must stay exact.'
         if a.diagnose_drainage and label=='src/runtime/mod_fmr_serialized_multiswap_runtime.f90':
             marker='      observation = backend%observation()';assert body.count(marker)==1
             body=body.replace(marker,marker+'''
@@ -250,7 +330,9 @@ def main():
                 row['modules'][name]=dict(before=sha(before) if before else None,after=sha(after),exact=before is not None and sha(before)==sha(after))
                 if before is None or sha(before)!=sha(after):changed.add(name)
                 if a.diagnose_drainage and label=='src/runtime/mod_fmr_serialized_multiswap_runtime.f90':assert before is not None and sha(before)==sha(after)
+                if a.diagnose_work and label=='src/runtime/mod_fmr_serialized_multiswap_runtime.f90':assert before is not None and sha(before)==sha(after)
                 if a.diagnose_entry and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':assert before is not None and sha(before)==sha(after)
+                if a.diagnose_perched_fd and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':assert before is not None and sha(before)==sha(after)
         else:result['objects'].append(dict(old,recompiled=False))
     exe=build/'andelst.exe';rsp=build/'link.rsp'
     rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in [*flags,*[x['object'] for x in result['objects']],'-o',exe]))
@@ -321,6 +403,9 @@ def main():
             if a.continuation_origin:extra+=[format(origin_time,'.17g')]
             if a.macro_hydraulic_profile and a.macro_hydraulic_profile.endswith('-initial'):extra+=['','','',out/'calendar-context.bin',out/'second-crop-context.bin','','',a.macro_hydraulic_profile]
             elif a.macro_hydraulic_profile:extra+=[a.macro_hydraulic_profile]
+            if a.perched_jacobian:
+                assert a.macro_hydraulic_profile and a.qualify_day_boundary
+                extra+=['perched-jacobian']
             result['original_maximum_outer_step_days']=maximum
         try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),capsule,*extra],out,20)
         except subprocess.TimeoutExpired as e:

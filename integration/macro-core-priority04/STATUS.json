@@ -2,7 +2,7 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "SEPARATE_MANUAL_DARCY_VARIANT_CONTEXT_AND_LIFECYCLE_QUALIFIED_ORIGINAL_INITIAL_PREFIX_OPEN",
+  "status": "MANUAL_INITIAL_PREFIX_AND_PERCHED_DIAGNOSIS_PRESERVED_PARTIAL_TOP_IMPLEMENTED_QUALIFICATION_PENDING",
   "scope": "Actual original water inputs from owned day1to2plusoneDTMAX. Same production bootstrap/kernel, no new production physics or numerical policy. Original SWHEA1 heat/full period/crop rotation remain outside scope.",
   "invariants_affected": [
     1,
@@ -34,6 +34,7 @@
     "src/legacy/b1_10_port/headcalc.f90",
     "src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90",
     "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90",
+    "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90",
     "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
     "src/runtime/mod_fmr_process_hydraulic_view_binding.f90",
     "src/runtime/mod_fmr_production_application_bootstrap.f90",
@@ -97,7 +98,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "One509301prefix from actual original initial state, original forcing/budgets and own daily native, O0/O2eachroute20s. Retain the first actual refusal/censor; no reuse of prior509201prefix as this physical model.",
+  "next_action": "Qualify separately designed analytic partial-top water-level chain with the unchanged physical flux and existing low-rank provider channel. Then original own continuation under20s; no raised budgets.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -742,6 +743,79 @@
           "hot": 0.7784841996617615,
           "cold": 0.4834547000937164
         }
+      }
+    ]
+  },
+  "manual_prefix_perched_diagnosis": {
+    "receipt": "integration/macro-complete01/PRIORITY04_PERCHED_DIAGNOSIS_RECEIPT.json",
+    "archive_sha256": "bc7821f9b749640d6e02b6fcc728cbc487825e3a9c50d85953ff5b642db84e31",
+    "scope": "Actual509301prefix from original initial state to2.002, own daily/cold states. One planned day2to3.002without tangent censored20sbothvariants; with existing full-cell tangent naturally refuses2.206. Not a complete day3or historical period qualification.",
+    "statistics": [
+      {
+        "optimization": "O0",
+        "original_initial_inventory_cm": 154.7122696654261,
+        "whole_initial_to_day2_002_residual_cm": 1.1423245682706806e-10,
+        "selected_interval_enabled_inventory_residual_cm": -4.297468414113381e-14,
+        "whole_initial_to_refusal_residual_cm": 1.0450784682092262e-10,
+        "refusal_time_days": 2.2059999999999773,
+        "full_cell_FD_maximum_error": 3.8721803541363897e-13,
+        "omitted_partial_top_FD_maximum_error": 0.17894923201124124,
+        "baseline_work": [
+          20,
+          13,
+          7,
+          13,
+          0,
+          0,
+          34,
+          754,
+          1455
+        ],
+        "enabled_work": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          3,
+          9,
+          9
+        ],
+        "refusal_origin_sha256": "60174c1004cac707c3b908795df14d65a631499e3a16081cd7d2ef0f55ac3a52"
+      },
+      {
+        "optimization": "O2",
+        "original_initial_inventory_cm": 154.7122696654261,
+        "whole_initial_to_day2_002_residual_cm": 1.1423245682706806e-10,
+        "selected_interval_enabled_inventory_residual_cm": -4.297468414113381e-14,
+        "whole_initial_to_refusal_residual_cm": 1.0450784682092262e-10,
+        "refusal_time_days": 2.2059999999999773,
+        "full_cell_FD_maximum_error": 3.8721803541363897e-13,
+        "omitted_partial_top_FD_maximum_error": 0.17894923201124124,
+        "baseline_work": [
+          20,
+          13,
+          7,
+          13,
+          0,
+          0,
+          34,
+          754,
+          1455
+        ],
+        "enabled_work": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          3,
+          9,
+          9
+        ],
+        "refusal_origin_sha256": "60174c1004cac707c3b908795df14d65a631499e3a16081cd7d2ef0f55ac3a52"
       }
     ]
   }
