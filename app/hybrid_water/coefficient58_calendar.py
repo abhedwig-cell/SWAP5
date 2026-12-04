@@ -1,4 +1,4 @@
-"""Bounded external-table calendar descriptor; dispatch not activated or qualified."""
+"""Explicit bounded external-table calendar dispatch; not runtime-qualified."""
 import re
 
 def descriptor(selectors,boundary,text):

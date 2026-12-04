@@ -229,6 +229,9 @@ def validate_bundle(bundle, reference, project):
     from coefficient55_affine_polish import metadata as coefficient_affine_metadata,validate_sources as validate_coefficient_affine_sources
     if identity.get('coefficient55_affine_polish')!=coefficient_affine_metadata(project):raise ValueError('Foreign affine coefficient55 Newton policy')
     validate_coefficient_affine_sources(bundle,reference,project)
+    from coefficient58_water_clock import metadata as calendar_water_metadata,validate_sources as validate_calendar_water
+    if identity.get('coefficient58_water_clock')!=calendar_water_metadata(project):raise ValueError('Foreign complete calendar58 water/clock policy')
+    validate_calendar_water(bundle,reference,project)
     from coefficient58_cde_source import metadata as calendar_cde_metadata,validate_sources as validate_calendar_cde
     calendar_cde=calendar_cde_metadata(project)
     if identity.get('coefficient58_calendar_cde')!=calendar_cde:raise ValueError('Foreign complete calendar58 CDE composition')

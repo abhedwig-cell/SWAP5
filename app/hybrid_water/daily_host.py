@@ -44,7 +44,8 @@ from active_tillage48_pond_polish import POLICY as TILLAGE48_POND_POLISH
 from active_tillage48_cauchy_polish import POLICY as TILLAGE48_CAUCHY_POLISH
 from coefficient55_water_polish import POLICY as COEFFICIENT55_WATER_POLISH
 from coefficient55_affine_polish import POLICY as COEFFICIENT55_AFFINE_POLISH
-WATER_POLISH_POLICIES = (ALWAYS_WATER_POLISH, INTERIOR_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH)
+from coefficient58_water_clock import POLICY as COEFFICIENT58_WATER_CLOCK
+WATER_POLISH_POLICIES = (ALWAYS_WATER_POLISH, INTERIOR_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH,COEFFICIENT58_WATER_CLOCK)
 NO_MACRO_FP_FLAGS = ('-ffp-contract=off', '-march=x86-64', '-mtune=generic')
 
 
@@ -1027,6 +1028,8 @@ end module plant_interface""")
     patched=coefficient_polish_build(output,donor_build,project,patched)
     from coefficient55_affine_polish import apply_build as coefficient_affine_build
     patched=coefficient_affine_build(output,donor_build,project,patched)
+    from coefficient58_water_clock import apply_build as calendar_water_build
+    patched=calendar_water_build(output,donor_build,project,patched)
     from coefficient58_cde_source import selected as calendar_cde_selected,apply_build as calendar_cde_build
     if calendar_cde_selected(project) is not None:
         patched=calendar_cde_build(output,project,patched)
@@ -1200,6 +1203,9 @@ end module plant_interface""")
     from coefficient58_cde_source import metadata as calendar_cde_metadata
     calendar_cde=calendar_cde_metadata(project)
     if calendar_cde is not None:build_identity['coefficient58_calendar_cde']=calendar_cde
+    from coefficient58_water_clock import metadata as calendar_water_metadata
+    calendar_water=calendar_water_metadata(project)
+    if calendar_water is not None:build_identity['coefficient58_water_clock']=calendar_water
     implicit_policy=implicit_metadata(project)
     if implicit_policy is not None:build_identity['implicit_conductivity']=implicit_policy
     from implicit_groundwater_trial import metadata as implicit_trial_metadata

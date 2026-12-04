@@ -23,7 +23,8 @@ def baseline():
  archive=Path(__file__).resolve().parents[2]/'reference/swap-4.3.1/source-archives/SWAP.ZIP'
  with zipfile.ZipFile(archive) as z:raw=z.read('SWAP/solute.f90').replace(b'\r\n',b'\n')
  if H(raw)!=interval.ORIGINAL_SHA:raise ValueError('Changed actual original calendar58 CDE source')
- return interval.source(raw.decode('cp1252'))
+ from coefficient58_original_cde_parent import source as accepted_parent
+ return interval.source(accepted_parent(raw))
 
 def edits(options):
  from coefficient56_sorption_polish import changes as stock
