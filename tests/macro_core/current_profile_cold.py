@@ -6,7 +6,7 @@ from run import command,sha
 def main():
  p=argparse.ArgumentParser()
  for k in('trajectory','checkpoint','result-dir'):p.add_argument('--'+k,type=Path,required=True)
- a=p.parse_args();d=json.loads(a.trajectory.read_text());assert d['complete'];argv=list(d['run']['argv']);assert len(argv)in(28,29,30)
+ a=p.parse_args();d=json.loads(a.trajectory.read_text());assert d['complete'];argv=list(d['run']['argv']);assert len(argv)in(28,29,30,31)
  b=a.checkpoint.read_bytes();start=struct.unpack_from('<d',b,88)[0];end=float(argv[25]);assert 0<end-start<=.002000000000001
  assert struct.unpack_from('<q',b,24)[0]==d['parameter_id'];out=a.result_dir.resolve();out.mkdir(parents=True,exist_ok=False)
  hot=Path(argv[4]);assert sha(hot)==d['files'][hot.name]['sha256'];argv[4]=str(out/'cold.bin');argv[5]=str(a.checkpoint);argv[26]=format(start,'.17g')

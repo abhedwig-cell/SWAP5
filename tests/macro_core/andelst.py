@@ -35,6 +35,7 @@ def main():
     p.add_argument('--diagnose-work',action='store_true',help='IO-only existing kernel work counters and accepted trace intervals; no extra physical evaluations')
     p.add_argument('--perched-fd-iterations',action='store_true',help='Observe every full-DTMAX tangent, within the same hard20s route; no state writes')
     p.add_argument('--perched-fd-columns',type=int,nargs='+',default=[24,25,26,27],help='Preselected actual positive-pressure columns for the FD diagnostic')
+    p.add_argument('--core-residual-budget',action='store_true',help='Explicit numerical1e-12rate ceiling, same native depth roundoff floor and all budgets')
     p.add_argument('--perched-jacobian',action='store_true',help='Explicit existing numerical tangent for fully saturated perched cells; unchanged rates and budgets')
     p.add_argument('--diagnose-perched-fd',action='store_true',help='One explicit16-rate-evaluation actual-origin FD check of existing perched derivative, no state/solver policy change')
     p.add_argument('--macro-hydraulic-profile',choices=[x+'-'+y for x in ('matrix-origin','manual-gradient','surface-connected')for y in ('initial','transfer','native')]+['wet-wall-initial','wet-wall-native'],help='Explicit509201K(h)or509301manual-gradient initial prefix, source-state transfer or own native continuation')
@@ -80,6 +81,7 @@ def main():
     result['origin_aware_rain_clock']=a.origin_aware_rain_clock
     result['public_core_profile_selection']='Explicit physical operator selector for surface-connected profiles and separate iteration selector when the existing perched flag is chosen; numerical budgets retained.'
     result['perched_jacobian_enabled']=a.perched_jacobian
+    result['core_residual_budget']=a.core_residual_budget
     if a.rain_retry_control:assert a.qualify_rain_transition and a.require_groundwater_consistency
     if a.qualify_rain_transition:assert a.qualify_first_window and a.allocate_interval_mass
     if a.allocate_interval_mass:assert a.qualify_first_window
@@ -122,7 +124,8 @@ def main():
     if a.next_day_cold_reference:
         assert a.qualify_next_day
         next_ref=json.loads((a.next_day_cold_reference/'result.json').read_text());assert next_ref['complete'] and next_ref['optimization']==a.opt
-        assert sha(a.next_day_cold_reference/'next-day-checkpoint.bin')==next_ref['files']['next-day-checkpoint.bin']['sha256']
+        next_reference_name='next-day-checkpoint.bin'if(a.next_day_cold_reference/'next-day-checkpoint.bin').exists()else'day2.bin'
+        assert sha(a.next_day_cold_reference/next_reference_name)==next_ref['files'][next_reference_name]['sha256']
         result['next_day_cold_reference']=dict(path=str(a.next_day_cold_reference),receipt_sha256=sha(a.next_day_cold_reference/'result.json'))
     if a.diagnose_drainage:assert a.next_day_cold_reference
     def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
@@ -417,7 +420,7 @@ def main():
             (out/'day-boundary-checkpoint.bin').write_bytes((a.bootstrap_reference/'day-boundary-checkpoint.bin').read_bytes())
             if a.next_day_cold_reference:
                 modes=('forcing-window-day-cold-next2',)
-                (out/'next-day-checkpoint.bin').write_bytes((a.next_day_cold_reference/'next-day-checkpoint.bin').read_bytes())
+                (out/'next-day-checkpoint.bin').write_bytes((a.next_day_cold_reference/next_reference_name).read_bytes())
             if a.continuation_origin:
                 assert a.trajectory_end is not None and a.next_day_cold_reference
                 native=a.continuation_origin.read_bytes();assert zlib.crc32(native[:-4])==struct.unpack('<I',native[-4:])[0]
@@ -464,6 +467,9 @@ def main():
             if a.origin_aware_rain_clock:
                 assert a.macro_hydraulic_profile and a.perched_jacobian
                 extra+=['origin-aware-rain-clock']
+            if a.core_residual_budget:
+                assert a.origin_aware_rain_clock and a.perched_jacobian
+                extra+=['core-residual-budget']
             result['original_maximum_outer_step_days']=maximum
         try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),capsule,*extra],out,20)
         except subprocess.TimeoutExpired as e:

@@ -8,6 +8,7 @@ module mod_fmr_macropore_core_profile
   character(*),parameter,public::FMR_MACRO_CORE_OPERATOR_NAME='manual-darcy-surface-connection-v1'
   character(*),parameter,public::FMR_MACRO_WET_WALL_OPERATOR_NAME='manual-darcy-wet-wall-v2'
   public::configure_fmr_macropore_core_operator,configure_fmr_macropore_core_iteration
+  public::configure_fmr_macropore_core_residual_budget
 contains
   subroutine configure_fmr_macropore_core_operator(config,swkimpl,ok,wet_wall_darcy)
     type(fmr_macropore_physical_config_t),intent(inout)::config
@@ -26,6 +27,19 @@ contains
     config%rate_template%unsaturated%entry_head_gate=.false.
     config%rate_template%perched_surface_connection=.true.
     if(present(wet_wall_darcy))config%rate_template%unsaturated%wet_wall_darcy=wet_wall_darcy
+    ok=.true.
+  end subroutine
+  pure subroutine configure_fmr_macropore_core_residual_budget(compartment,total,ok)
+    real(real64),intent(inout)::compartment,total
+    logical,intent(out)::ok
+    ok=.false.
+    if(.not.all(ieee_is_finite([compartment,total])))return
+    if(min(compartment,total)<=0d0)return
+    ! Explicit numerical refinement, separate from physical operator selection.
+    ! Backend retains its existing atomic depth roundoff floor. No depth or
+    ! iteration budget is increased and stricter caller values are preserved.
+    compartment=min(compartment,1d-12)
+    total=min(total,1d-12)
     ok=.true.
   end subroutine
   subroutine configure_fmr_macropore_core_iteration(policy,ok)

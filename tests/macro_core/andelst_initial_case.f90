@@ -13,7 +13,7 @@ program andelst_initial_case
     fmr_b110_physical_state_t,fmr_serialized_reference_backend_t,fmr_new_b110_committed_state, &
     fmr_serialized_physical_observation_t,fmr_new_b110_boesten_macropore_committed_state,fmr_b110_boesten_macropore_state_t
   use mod_fmr_macropore_configuration,only:initialize_fmr_macropore_standard_config
-  use mod_fmr_macropore_core_profile,only:configure_fmr_macropore_core_operator,configure_fmr_macropore_core_iteration
+  use mod_fmr_macropore_core_profile,only:configure_fmr_macropore_core_operator,configure_fmr_macropore_core_iteration,configure_fmr_macropore_core_residual_budget
   use mod_macropore_single_column_runtime,only:macropore_runtime_policy_t
   use mod_ppa_wu05a5_multi_domain_process,only:macropore_geometry_result_t,evaluate_macropore_geometry
   use mod_macropore_standard_storage,only:macropore_standard_storage_view_t,canonicalize_macropore_standard_storage
@@ -122,7 +122,7 @@ program andelst_initial_case
   character(1024)::prescribed_calendar_packet,second_crop_packet
   character(64)::trajectory_end_text
   character(64)::trajectory_start_text
-  character(32)::macro_hydraulic_profile,perched_numerical_option,rain_clock_option
+  character(32)::macro_hydraulic_profile,perched_numerical_option,rain_clock_option,residual_budget_option
   integer(int64)::cauchy_header(5)
   integer(int64),allocatable::cauchy_dates(:,:)
   real(real64),allocatable::cauchy_heads(:),cauchy_times(:)
@@ -147,6 +147,9 @@ program andelst_initial_case
   call get_command_argument(23,prescribed_calendar_packet);call get_command_argument(24,second_crop_packet)
   call get_command_argument(25,trajectory_end_text)
   call get_command_argument(26,trajectory_start_text)
+  call get_command_argument(30,residual_budget_option)
+  call require(len_trim(residual_budget_option)==0.or.trim(residual_budget_option)=='core-residual-budget', &
+    'explicit numerical residual budget option')
   call get_command_argument(27,macro_hydraulic_profile)
   call get_command_argument(28,perched_numerical_option)
   call get_command_argument(29,rain_clock_option)
@@ -487,6 +490,10 @@ program andelst_initial_case
     call configure_fmr_macropore_core_iteration(policy,ok)
     call require(ok,'public conservative coupled iteration selected')
   endif
+  if(trim(residual_budget_option)=='core-residual-budget')then
+    call configure_fmr_macropore_core_residual_budget(p%compartment_balance_tolerance,p%total_balance_tolerance,ok)
+    call require(ok,'public core residual budget selected without relaxed depth budget')
+  endif
   call backend%initialize(top);call backend%configure_macropore_policy(policy,ok)
   call require(ok,'qualified core policy')
   if(compound)write(*,*)'ANDELST_COMPOUND_SELECTION ',p%macropore_active,p%boesten_evaporation_active, &
@@ -553,7 +560,11 @@ program andelst_initial_case
     deallocate(snapshot)
     write(*,*)'ANDELST_LARGER_REJECT_ROLLBACK_PASS ',diagnostics%headcalc_calls
     p%max_iterations=30;config%transaction%max_retries=4
-    call backend%initialize(top);call backend%configure_macropore_policy(policy,ok)
+    if(trim(residual_budget_option)=='core-residual-budget')then
+    call configure_fmr_macropore_core_residual_budget(p%compartment_balance_tolerance,p%total_balance_tolerance,ok)
+    call require(ok,'public core residual budget selected without relaxed depth budget')
+  endif
+  call backend%initialize(top);call backend%configure_macropore_policy(policy,ok)
     call require(ok,'independent retry policy reset')
   endif
   ! OPTIONAL_BOOTSTRAP_CALL
@@ -583,7 +594,11 @@ program andelst_initial_case
     call require(status==0,'native owner after actual post-solve refusal')
     write(*,*)'ANDELST_POST_SOLVE_REFUSAL ',diagnostics%headcalc_calls,diagnostics%mass_rejections
     config%transaction%mass_tolerance=saved_mass_tolerance;config%transaction%max_retries=saved_retries
-    call backend%initialize(top);call backend%configure_macropore_policy(policy,ok)
+    if(trim(residual_budget_option)=='core-residual-budget')then
+    call configure_fmr_macropore_core_residual_budget(p%compartment_balance_tolerance,p%total_balance_tolerance,ok)
+    call require(ok,'public core residual budget selected without relaxed depth budget')
+  endif
+  call backend%initialize(top);call backend%configure_macropore_policy(policy,ok)
     call require(ok,'independent smaller retry backend')
   endif
   call owner%snapshot(stage_snapshot,available);call require(available,'stage origin snapshot')
