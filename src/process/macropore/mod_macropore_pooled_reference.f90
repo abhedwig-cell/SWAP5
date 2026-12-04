@@ -25,6 +25,11 @@ module mod_macropore_pooled_reference
     real(real128)::theta_s=0,theta_r=0,smax=0,alpha=0
     real(real128),allocatable::day0(:),day1(:),theta0(:),theta1(:),volume0(:),volume1(:),wall(:)
     type(pooled_contact_path_t),allocatable::paths(:,:)
+    ! Optional, paid numerical provenance for the explicit factored route.
+    ! Exact local endpoint ratios are usable only when the whole column has
+    ! zero water above and full capacities below this cell. Never serialized.
+    real(real64),allocatable::front_water(:,:,:),front_capacity(:,:,:)
+    logical,allocatable::front_supported(:,:,:)
   contains
     procedure::ready=>context_ready
   end type
@@ -42,8 +47,18 @@ module mod_macropore_pooled_reference
   end type
   public::prepare_pooled_reference,evaluate_pooled_reference_point,evaluate_pooled_reference_rule
   public::evaluate_pooled_reference_enclosed
+  public::evaluate_pooled_reference_factored
   public::complete_pooled_reference_candidate
   interface
+    module subroutine evaluate_pooled_reference_factored(context,query_day,absolute_tolerance,result,work_limit,panel_limit,factor_uses)
+      type(pooled_reference_context_t),intent(in)::context
+      real(real128),intent(in)::query_day
+      real(real64),intent(in)::absolute_tolerance
+      type(pooled_reference_enclosure_report_t),intent(out)::result
+      integer,intent(in)::work_limit
+      integer,intent(in),optional::panel_limit
+      integer,intent(out),optional::factor_uses
+    end subroutine
     module subroutine evaluate_pooled_reference_enclosed(context,query_day,absolute_tolerance,result,work_limit,panel_limit)
       type(pooled_reference_context_t),intent(in)::context
       real(real128),intent(in)::query_day
@@ -66,19 +81,22 @@ contains
     context_ready=self%valid
   end function
 
-  subroutine prepare_pooled_reference(state,config,node,context,report,work_limit)
+  subroutine prepare_pooled_reference(state,config,node,context,report,work_limit,capture_front_provenance)
     type(macropore_continuation_state_t),intent(in)::state
     type(macropore_history_reference_config_t),intent(in)::config
     integer,intent(in)::node
     type(pooled_reference_context_t),intent(out)::context
     type(pooled_reference_report_t),intent(out)::report
     integer,intent(in),optional::work_limit
+    logical,intent(in),optional::capture_front_provenance
     type(pooled_reference_context_t)::local
     type(pooled_contact_report_t)::part
     real(real64),allocatable::c0(:,:),c1(:,:),w0(:,:),w1(:,:)
     integer::limit,n,nd,nf,g,i,j,k,d,ng,first
+    logical::capture
     report=pooled_reference_report_t();context=pooled_reference_context_t();limit=20000
     if(present(work_limit))limit=work_limit
+    capture=.false.;if(present(capture_front_provenance))capture=capture_front_provenance
     if(limit<1.or.limit>20000.or..not.state%ready())return
     if(.not.allocated(state%material_history))return
     n=state%num_nodes;nd=state%num_domains
@@ -123,6 +141,10 @@ contains
       local%alpha=real(config%sorptivity_alpha(node),real128);local%wall=real(config%nominal_wall_fraction(:,node),real128)
       allocate(local%day0(ng),local%day1(ng),local%theta0(ng),local%theta1(ng),local%volume0(ng),local%volume1(ng), &
         local%paths(nd,ng),c0(nd,n),c1(nd,n),w0(nd,n),w1(nd,n))
+      if(capture)then
+        allocate(local%front_water(nd,2,ng),local%front_capacity(nd,2,ng),local%front_supported(nd,2,ng))
+        local%front_supported=.true.
+      endif
       k=0
       do g=first,nf,n
         k=k+1
@@ -135,6 +157,27 @@ contains
           j=g+i-1;c0(:,i)=h%frames(j)%capacity_begin_cm;c1(:,i)=h%frames(j)%capacity_end_cm
           w0(:,i)=h%frames(j)%water_begin_cm;w1(:,i)=h%frames(j)%water_end_cm
         enddo
+        if(capture)then
+          local%front_water(:,1,k)=w0(:,node);local%front_water(:,2,k)=w1(:,node)
+          local%front_capacity(:,1,k)=c0(:,node);local%front_capacity(:,2,k)=c1(:,node)
+          do d=1,nd
+            do i=1,n
+              ! Both original endpoints are inspected; every column-node,
+              ! domain, endpoint visit stays in this proposal's source cap.
+              report%work_used=report%work_used+2
+              if(report%work_used>limit)then
+                report%work_used=limit+1;report%status=POOLED_REFERENCE_WORK_LIMIT;return
+              endif
+              if(i<node)then
+                local%front_supported(d,1,k)=local%front_supported(d,1,k).and.w0(d,i)==0
+                local%front_supported(d,2,k)=local%front_supported(d,2,k).and.w1(d,i)==0
+              else if(i>node)then
+                local%front_supported(d,1,k)=local%front_supported(d,1,k).and.w0(d,i)==c0(d,i)
+                local%front_supported(d,2,k)=local%front_supported(d,2,k).and.w1(d,i)==c1(d,i)
+              endif
+            enddo
+          enddo
+        endif
         associate(f=>h%frames(g+node-1))
           local%day0(k)=real(f%begin_day,real128);local%day1(k)=real(f%end_day,real128)
           local%theta0(k)=real(f%theta_begin,real128);local%theta1(k)=real(f%theta_end,real128)
