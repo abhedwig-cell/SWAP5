@@ -1,0 +1,14 @@
+{
+  "task": "01a1d419-6607-7c12-b0dc-f8ae427e8330",
+  "O0": {
+    "resource": "5c664f0733d6db12-700ac285",
+    "path": "C:/Users/Veldh012/SWAP5-work/01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8/science03-current-curve-O0"
+  },
+  "O2": {
+    "resource": "57987378a83caaee-93a84d78",
+    "path": "C:/Users/Veldh012/SWAP5-work/01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8/science03-current-curve-O2"
+  },
+  "allocation_source_ref": "45ef41398f",
+  "current_dependency": "Actual typed native curve objects/modules, test session DLLs and source-feedback comparator for the next native potential-owner integration. Existing macro-complete01 O0/O2 resources remain live for the verified198source/object baseline and original source inputs. One existing working checkout; no extra checkout or model period. Release each phase build when this exact dependency ends.",
+  "recipe": "run_science03_current_curve_native.py <O0|O2> <registered-path>; build_science03_current_curve_bridge.py <O0|O2>. Exact source postimages, flags, source/object/compiler/link/native input and DLL identities in SCIENCE03_CURRENT_CURVE_NATIVE_QUALIFICATION.json and preserved raw."
+}

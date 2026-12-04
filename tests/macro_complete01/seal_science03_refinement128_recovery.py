@@ -10,6 +10,7 @@ FOLDERS=('refinement128-cache','refinement128-recovery','refinement128-reference
 PRIORS=('SCIENCE03_REFINEMENT128_EVIDENCE.zip','SCIENCE03_TWO_SIDED_LOCATION_EVIDENCE.zip','SCIENCE03_BOUNDED_LOCATOR_EVIDENCE.zip')
 WORKERS=('worker-science03-refinement128*',)
 RUNNERS=('*science03_refinement128*',)
+WORKER_ROOTS={}
 
 def load(p):return json.loads(Path(p).read_text())
 def run():
@@ -72,9 +73,10 @@ def run():
         # Failed compiler/linker attempts remain negative evidence. Actual generated
         # source, partial modules and completed objects are retained without inferring success.
         for opt in ('O0','O2'):
-            parent=Path(RES[opt]['path'])
-            for pattern in WORKERS:
-                for worker in parent.glob(pattern):tree(worker,'workers/'+opt+'/'+worker.name)
+            parents=WORKER_ROOTS.get(opt,[Path(RES[opt]['path'])])
+            for parent in map(Path,parents):
+                for pattern in WORKERS:
+                    for worker in parent.glob(pattern):tree(worker,'workers/'+opt+'/'+worker.name)
         result=load(RAW/'audit.json')
         q=RECORD/(NAME+'_QUALIFICATION.json');q.write_text(json.dumps(result,indent=2)+'\n');add('qualification.json',q)
         for pattern in RUNNERS:
