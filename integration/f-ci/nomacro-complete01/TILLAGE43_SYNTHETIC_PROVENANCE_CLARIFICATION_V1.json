@@ -1,9 +1,0 @@
-{
-  "status": "DRAFT_PROVENANCE_REASON_CLARIFIED_NO_INPUT_BYTES_OR_QUALIFICATION_CHANGED",
-  "retained_original_fixture_commit": "8280af5a93853fa7ec6b614d486e4f31eb777606",
-  "correction": "The first event is chosen on the initial day as a test design choice. Original Consolidate_Bdens immediately returns when iTill==1, so avoiding uninitialized pre-event consolidation was not a valid justification.",
-  "original_source_sha256": "731a873e0aa5ac25626a6d392c1668e66e57ee3fdc1d94b3eab127b8e343a486",
-  "original_guard": "if (iTill == 1) return",
-  "input_bytes_changed": false,
-  "model_or_compiler_executions": 0
-}
