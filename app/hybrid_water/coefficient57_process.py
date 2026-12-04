@@ -52,3 +52,5 @@ def selection(project):
         return None
     return descriptor(q['selectors'], {'SWBOTB': q['bottom']},
                       (Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252'))
+
+# NEVER MERGE external coefficient source ownership negative
