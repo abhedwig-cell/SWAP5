@@ -1,5 +1,28 @@
 # SWAP5 Status-A current status
 
+## Canonical weather/boundary tillage54 and coefficient reader work55 (2026-12-04)
+
+PR1847 is admitted at `1fe792db48772b4598e13a98a4fd9d12f5446a96`.
+Actual C, both genuine PR synthetic commits and M have the same complete tree.
+Actual C/M PUBLIC and ordinary PUBLICATION pass. All15 selected PR workflows
+and all4 canonical workflows pass; both original PR event sets are preserved
+as60 original HTTP logs, with5 canonical logs. Duplicate events do not multiply
+science counts. Independent Windows/Ubuntu O0/O2 evidence covers132 full and8
+short contexts,4644 positive days,1064 exact cold windows,7344 native refusals,
+544 genuine controls and560 public endpoints. Original86 ReadSWAP/Till
+acceptances and3010 density checks remain component evidence, not full original
+crop/coupled equivalence. All original CalcGwl partial failures and observer
+corrections retain their negative or metadata roles.
+
+Final receipt and original custody are in
+`ed9647872e1efa2f67ada072e4f47c8bc880c004`. Work55 investigates original
+external coefficient inputs and native composition using explicitly labelled
+software fixtures. Historical external tables remain unavailable. The frozen54
+owner must not run against changed55 source. SWTILL1 with SWBOTB9 stays excluded;
+no new periods are selected. Fixed RC3 readiness is unchanged; global functional
+completion remains PARTIAL_DENOMINATOR_UNKNOWN and scientific equivalence
+NOT_QUALIFIED. Earlier notes below are historical snapshots.
+
 ## Work54 persisted composition and original component checks (2026-12-04)
 
 Implementation and literal retry RAW are persisted at checkpoint
