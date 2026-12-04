@@ -332,6 +332,14 @@ contains
           end if
        end if
 
+       ! Optional macro coupling needs the actual local equations, including
+       ! free drainage. A total residual may hide opposite local defects.
+       ! Keep nonmacro result payloads unchanged; no worker internals escape.
+       if(request%physical%macropore_active.and..not.ws%state_binding%fldecdt.and. &
+            .not.ws%legacy_worker%control%request_dt_reduction)then
+          result%integrated_compartment_residual_cm=request%step_duration*ws%richards%residual(1:n)
+       endif
+
        ! B1.10 SWBOTB=5 and active SWBOTB=8 prescribe head at the lower boundary face, so qbot is
        ! an output rather than an input boundary condition. HeadCalc already
        ! leaves the exact unrounded compartment residual vector in worker scratch.

@@ -6341,6 +6341,17 @@ contains
     self%last_observation%bottom_flux = solve_result%bottom_flux
     self%last_observation%solver_diagnostics = solve_result%diagnostics
     self%last_observation%solver_equation_residual_available = .false.
+    if(self%macropore_active.and.macropore_result%inner_richards_exchange_used.and..not.material_arrival_used.and. &
+         solve_result%status==SW_SOLVE_CONVERGED)then
+      if(allocated(solve_result%integrated_compartment_residual_cm))then
+        if(size(solve_result%integrated_compartment_residual_cm)==solve_result%candidate_state%active_nodes.and. &
+             all(ieee_is_finite(solve_result%integrated_compartment_residual_cm)).and.t1>t0)then
+          self%last_observation%solver_equation_residual= &
+               maxval(abs(solve_result%integrated_compartment_residual_cm))/(t1-t0)
+          self%last_observation%solver_equation_residual_available=.true.
+        endif
+      endif
+    endif
     call populate_snow_observation(self)
     outcome%nonlinear_iterations = solve_result%diagnostics%nonlinear_iterations
     outcome%internal_retries = solve_result%diagnostics%internal_retries

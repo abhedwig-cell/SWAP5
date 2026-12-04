@@ -137,6 +137,8 @@ program test_ppa_wu05a8_fmr_macropore_trial
        '|NONLINEAR=',diagnostics%nonlinear_iterations,'|CANDIDATE_READY=',candidate%ready()
   flush(error_unit)
   call require(result%status==CANONICAL_STATUS_COMPLETED .and. result%completed,'FMR macropore trial completed')
+  call require(obs%solver_equation_residual_available,'actual full local coupled residual available')
+  call require(obs%solver_equation_residual<=1.e-12_real64,'actual full local coupled residual criterion')
   call require(result%mass%complete,'FMR macropore mass complete')
   call require(result%mass%missing_contribution_mask==TX_MASS_MISSING_NONE,'FMR macropore mass missing mask')
   call require(abs(result%mass%residual)<=1.0e-9_real64,'FMR macropore mass residual')
