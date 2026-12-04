@@ -11,6 +11,7 @@ def main():
     for key in ('cache','initial','request','build-dir','result-dir'):p.add_argument('--'+key,type=Path,required=True)
     p.add_argument('--opt',choices=['O0','O2'],required=True)
     p.add_argument('--build-only',action='store_true',help='Source/object/module-coherent compiler gate only, no scientific model run')
+    p.add_argument('--partial-cache',action='store_true',help='Reuse individually verified objects preceding a retained compiler failure; never infer completed build or model PASS')
     p.add_argument('--diagnose',action='store_true')
     p.add_argument('--diagnose-near-equilibrium',action='store_true',help='IO-only node73saturated exchange threshold attribution in original first-step refusal')
     p.add_argument('--diagnose-admission',action='store_true',help='IO-only snapshots of actual admission predicates')
@@ -57,7 +58,15 @@ def main():
     prior=json.loads(a.cache.read_text());initial=json.loads(a.initial.read_text());request=json.loads(a.request.read_text())
     # A recorded coherent build may precede a rejected native route. Build
     # reuse does not promote that route to PASS; every source/object is checked.
-    assert prior.get('build_complete',prior['complete']) and initial['complete'] and request['complete']
+    if a.partial_cache:
+        assert not prior.get('build_complete',False) and not prior['complete']
+        assert prior['objects'][-1]['compile']['returncode']!=0
+        assert all('object'in x for x in prior['objects'][:-1])
+        if 'flags'not in prior:
+            compiler_args=prior['objects'][-1]['compile']['argv']
+            prior['flags']=compiler_args[1:compiler_args.index('-c')]
+    else:assert prior.get('build_complete',prior['complete'])
+    assert initial['complete'] and request['complete']
     assert prior['compiler_sha256']==sha(FC) and '-'+a.opt in prior['flags']
     packet=a.initial.parent/'initial-context.bin';rhs=a.request.parent/'first-request.bin'
     assert sha(packet)==initial['payload_sha256']
@@ -79,6 +88,7 @@ def main():
     dep.USE_RE=re.compile(dep.USE_RE.pattern.replace(r'use\s*',r'use\b\s*'),dep.USE_RE.flags)
     result=dict(scope='Original initial112cell5domain hydraulic request; not integral weather/crop/Andelst equivalence',criteria='original-input' if a.original_criteria else 'strict-core-fixture1e-12',diagnostic_instrumentation=a.diagnose,optimization=a.opt,compiler_sha256=sha(FC),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),initial_receipt_sha256=sha(a.initial),request_receipt_sha256=sha(a.request),packet_sha256=sha(packet),request_sha256=sha(rhs),cache_sha256=sha(a.cache),objects=[],runs={},complete=False)
     result['admission_diagnostic_instrumentation']=a.diagnose_admission
+    result['partial_compiler_cache_only']=a.partial_cache
     result['surface_verification_perturbation']=a.verify_surface_runtime
     result['first_original_forcing_window']=a.qualify_first_window
     result['interval_mass_budget_allocated']=a.allocate_interval_mass
