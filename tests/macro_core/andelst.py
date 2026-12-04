@@ -188,7 +188,13 @@ def main():
             snapshot=build/Path(label).name
             if source!=snapshot:snapshot.write_bytes(source.read_bytes())
             obj=build/(str(i).zfill(3)+'-'+source.stem+'.o')
-            c=command([FC,*flags,'-c',snapshot,'-o',obj],build,60 if any(x in label for x in ('serialized_reference_backend','production_application_bootstrap')) else 20)
+            # Compiler-only bound for the large backend/bootstrap/caller units.
+            # Every model route below retains its independent hard20s bound.
+            limit=60 if any(x in label for x in ('serialized_reference_backend','production_application_bootstrap','andelst_initial_case')) else 20
+            try:c=command([FC,*flags,'-c',snapshot,'-o',obj],build,limit)
+            except subprocess.TimeoutExpired as e:
+                result['compile_censor']=dict(source=label,compiled_snapshot=str(snapshot),source_sha256=sha(snapshot),argv=[str(x) for x in e.cmd],limit_seconds=limit,stdout=str(e.stdout),stderr=str(e.stderr))
+                persist();return
             row=dict(source=label,source_sha256=sha(snapshot),compiled_snapshot=str(snapshot),compile=c,recompiled=True)
             result['objects'].append(row);persist();assert c['returncode']==0,c
             row.update(object=str(obj),object_sha256=sha(obj),modules={})

@@ -4,7 +4,7 @@ from pathlib import Path
 from run import FC,command,sha
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--initialization',type=Path,required=True);p.add_argument('--build-dir',type=Path,required=True);p.add_argument('--result-dir',type=Path,required=True);p.add_argument('--fixed-crop-proposal',action='store_true');p.add_argument('--thermal-water-probe',action='store_true');a=p.parse_args();d=json.loads(a.initialization.read_text());assert d['complete'];assert sha(FC)==d['compiler_sha256']
+ p=argparse.ArgumentParser();p.add_argument('--initialization',type=Path,required=True);p.add_argument('--build-dir',type=Path,required=True);p.add_argument('--result-dir',type=Path,required=True);p.add_argument('--fixed-crop-proposal',action='store_true');p.add_argument('--fixed-crop-history',action='store_true');p.add_argument('--thermal-water-probe',action='store_true');a=p.parse_args();assert not a.fixed_crop_history or a.fixed_crop_proposal;d=json.loads(a.initialization.read_text());assert d['complete'];assert sha(FC)==d['compiler_sha256']
  build=a.build_dir.resolve();out=a.result_dir.resolve();build.mkdir(parents=True,exist_ok=False);out.mkdir(parents=True,exist_ok=False)
  args=d['compile'][-1]['argv'];original=Path(next(x['fresh_original_source'] for x in d['objects'] if 'fresh_original_source' in x)).parent;objects=original.parent/'swap-obj';tt=original.parent/'ttutil-obj';flags=args[1:args.index('-c')];flags=[f for f in flags if not f.startswith('-J')]+['-J'+str(build)]
  result=dict(scope='Original first prepared soil-water residual request, not an accepted model step or FMR state. IO-only hooks stop before first Newton direction.',initialization_authority_sha256=sha(a.initialization),compile=[],dynamic_newton_solves=0,accepted_steps=0,complete=False)
@@ -101,15 +101,29 @@ subroutine dump_original_fixed_crop_proposal()
  use atmosphere_interface,only:tav
  use plant_interface,only:dvs,lai,cf,siccap,rd,noddrz,tsum
  implicit none
- integer::u
+ integer::u,j,v
  call cropdevelopment(3)
  open(newunit=u,file='fixed-crop-proposal.bin',access='stream',form='unformatted',status='new',action='write')
  write(u)[int(noddrz,int64),int(idev,int64),int(lcc,int64)]
  write(u)[dvs,lai,cf,siccap,rd,rdm,tbase,tav,tsum]
  write(u)cumdens_top(1:noddrz+1)
  close(u)
+ ! IDEV1 physical day recurrence only. First prepared air temperature remains
+ ! held; no weather/soil trajectory or diagnostic TSUM equivalence is claimed.
+ open(newunit=v,file='fixed-crop-history.bin',access='stream',form='unformatted',status='new',action='write')
+ do j=2,232
+  call cropdevelopment(3)
+  if(j==65.or.j==66.or.j==232)then
+   write(v)[int(j,int64),int(noddrz,int64)]
+   write(v)[dvs,lai,cf,siccap,rd],cumdens_top(1:noddrz+1)
+  endif
+ enddo
+ close(v)
 end subroutine
 '''
+ if not a.fixed_crop_history:
+  begin=header.index(' ! IDEV1 physical day recurrence only.');end=header.index(' close(v)\n',begin)+len(' close(v)\n');header=header[:begin]+header[end:]
+ else:result['scope']='Original first prepared soil-water request plus isolated IDEV1 physical recurrence at held first weather through completed days65/66/232; no accepted soil/day or weather-period claim.'
  result['fixed_crop_proposal_role']='One original cropdevelopment(3) component proposal from prepared initial fixed-crop state and first weather; no soil Newton, accepted hydrological step or accepted model day.'
  if a.thermal_water_probe:
   assert not a.fixed_crop_proposal,'Keep independent component roles separate'
@@ -180,7 +194,7 @@ end subroutine
  exe=build/'capture.exe';rsp=build/'link.rsp';rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in [*linked,*new,tt/'libttutil.a','-o',exe]));c=command([FC,'@'+str(rsp)],build);result['link']=c;persist();assert c['returncode']==0,c
  case=build/'case';shutil.copytree(original.parents[1]/'distribution/SWAP_4.3.1/cases/3.macroporeflow',case);c=command([exe,'./swap.swp'],case);result['request_preparation']=c;persist();assert c['returncode']==0 and 'ORIGINAL_FIRST_REQUEST_NO_NEWTON_OR_COMMIT' in c['stdout'],c
  assert sha(case/'initial-context.bin')==d['payload_sha256']
- for name in ('initial-context.bin','first-request.bin','root-context.bin','rain-context.bin','demand-context.bin','surface-result.bin')+ (('fixed-crop-proposal.bin',) if a.fixed_crop_proposal else ())+ (('thermal-water-probe.bin',) if a.thermal_water_probe else ()):shutil.copyfile(case/name,out/name)
+ for name in ('initial-context.bin','first-request.bin','root-context.bin','rain-context.bin','demand-context.bin','surface-result.bin')+ (('fixed-crop-proposal.bin',) if a.fixed_crop_proposal else ())+ (('fixed-crop-history.bin',) if a.fixed_crop_history else ())+ (('thermal-water-probe.bin',) if a.thermal_water_probe else ()):shutil.copyfile(case/name,out/name)
  if a.thermal_water_probe:
   data=(out/'thermal-water-probe.bin').read_bytes();ph=struct.unpack_from('<6q',data);n=ph[0];assert ph[1:]==(0,0,1,2,0)
   assert len(data)==48+8*n+24+3*4*n*8
@@ -189,6 +203,8 @@ end subroutine
    quantities=['theta','moisture_capacity','hydraulic_conductivity','root_extraction'],all_nodes_all_temperatures_bit_exact=True,
    role='Component evaluation at identical initial prepared heads and selected source options, not a heat PDE solution or complete trajectory equivalence.')
  if a.fixed_crop_proposal:
+  if a.fixed_crop_history:result['fixed_crop_history']=dict(sha256=sha(out/'fixed-crop-history.bin'),completed_days=[65,66,232],
+    role='Isolated source IDEV1 physical recurrence from the original prepared state at held first weather. No accepted soil/day or thermal-sum/weather-period claim.')
   proposal=(out/'fixed-crop-proposal.bin').read_bytes();ph=struct.unpack_from('<3q',proposal);pv=struct.unpack_from('<9d',proposal,24)
   assert len(proposal)==96+8*(ph[0]+1)
   result['fixed_crop_proposal']=dict(sha256=sha(out/'fixed-crop-proposal.bin'),header=list(ph),values=list(pv),

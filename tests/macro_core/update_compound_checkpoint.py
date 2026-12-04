@@ -86,6 +86,11 @@ def main():
           archive_sha256=c['archive']['sha256'],capacity=c['capacity_statistics'],thermal=c['thermal_component'],
           production_source_change=False,limitations=c['thermal_scope'])
         d['next_action']=c['next_batch']
+    prescribed=LEGACY/'PRIORITY04_PRESCRIBED_CALENDAR_RECEIPT.json'
+    if prescribed.exists():
+        q=read(prescribed);d['prescribed_fixed_calendar']=dict(receipt='integration/macro-complete01/'+prescribed.name,
+          archive_sha256=q['archive']['sha256'],scope=q['scope'],open=q['open'])
+        d['next_action']=q['next_batch']
     write(p,d)
     p=integration/'CANONICAL_INPUT_SOURCE_RECONCILIATION.json';d=read(p)
     d['feature_source_delta']={x:hashlib.sha256((ROOT/x).read_bytes()).hexdigest() for x in paths};write(p,d)
@@ -110,5 +115,7 @@ def main():
       outcome=wet['outcome'],next_batch=wet['next_batch'])
     if capacity.exists():d['PRIORITY04_CAPACITY_THERMAL']=dict(receipt=capacity.name,archive=c['archive']['path'],
       outcome=c['outcome'],production_source_change=False,next_batch=c['next_batch'])
+    if prescribed.exists():d['PRIORITY04_PRESCRIBED_CALENDAR']=dict(receipt=prescribed.name,archive=q['archive']['path'],
+      outcome=q['outcome'],scope=q['scope'],open=q['open'],next_batch=q['next_batch'])
     write(p,d)
 if __name__=='__main__':main()

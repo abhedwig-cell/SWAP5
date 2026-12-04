@@ -65,9 +65,9 @@ program fixed_crop_mapping_case
     call resolve_original_fixed_crop_day(calendar,1d0,z-.5d0*dz,view,etref,status)
     call require(status==0.and.calendar%crop%completed_days==1,'same-clock retry does not double-advance crop')
     call resolve_original_fixed_crop_day(calendar,2d0,z-.5d0*dz,cold_view,cold_etref,status)
-    call require(status/=0.and.calendar%crop%completed_days==1.and..not.cold_view%valid,'unsupported next day fails without publishing state')
+    call require(status==0.and.calendar%crop%completed_days==2.and.cold_view%valid,'prescribed plan resolves next source day')
     call resolve_original_fixed_crop_day(calendar,0d0,z-.5d0*dz,cold_view,cold_etref,status)
-    call require(status/=0.and.calendar%crop%completed_days==1.and..not.cold_view%valid,'rewind fails without changing crop')
+    call require(status/=0.and.calendar%crop%completed_days==2.and..not.cold_view%valid,'fixture cursor rejects rewind')
   endif
   if(trim(mode)=='day'.or.trim(mode)=='calendar')then
     call near(view%development_stage,oracle(1),'original proposed DVS')
