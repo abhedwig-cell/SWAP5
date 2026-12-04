@@ -51,7 +51,7 @@ class NativeCurveSession:
         row=dict(operation='bound' if name.endswith('bound') else 'query',status=status.value,work=work.value,
             native_centre=str(quad(echo.value.decode('ascii') or '0')),value=str(quad(value.value.decode('ascii') or '0')),allowance=str(quad(error.value.decode('ascii') or '0')),
             native_second=str(second))
-        self._record(row,limit);assert mp.mpf(row['native_centre'])==first
+        self._record(row,limit);assert quad(row['native_centre'])==first
         return row
 
     def query(self,delta,limit,delta_error=0):
