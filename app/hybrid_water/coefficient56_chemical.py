@@ -30,3 +30,5 @@ def require_selection(selectors,boundary,text):
                 physical_state_owner='existing-original-dense-daily-CDE',
                 static_coefficient_inputs_compared_never_restored=True,
                 new_physical_store=False,physical_equations_changed=False)
+
+# NEVER MERGE external coefficient source ownership negative
