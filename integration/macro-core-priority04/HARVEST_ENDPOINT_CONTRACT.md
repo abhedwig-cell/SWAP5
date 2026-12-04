@@ -41,6 +41,20 @@ whole native delta limited to canopy/revision/CRC, O0/O2exact,20sper route.
 Then qualify actual original first harvest232with the same component and
 continue the fixed original application. Preserve old nonmacro behavior.
 
+Inclusive original end date: untouched timecontrol terminates at TEND+1.
+1998-01-01 through 1999-04-26 therefore requires481modeldays, including
+the second harvest at481. Earlier480day references are incomplete prefixes.
+Predeclare one fixed certified-original-period route chain from original0,
+daily native boundaries1through481,20seconds per native process, same budgets.
+Stop at first refusal, censor or cumulative1e-9inventory failure. No parameter
+selection or continuation through a rejected context. Add each actual harvest
+export exactly once. Native4retains physical identity, not output history;
+the SHA-linked cumulative receipt must accompany application restart history.
+Independent native inventory uses the explicit identity footer length and
+the original matrix area/dz; no footer word may be counted as canopy stock.
+Both crop files use identical drought/oxygen parameters. Daily binding still
+copies the current calendar crop parameters with the original112active nodes.
+
 
 Initial199positive test correctly refuses because standalone dispatch used a
 local temporary backend and discarded its last accepted endpoint witness.

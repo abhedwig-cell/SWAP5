@@ -1,0 +1,73 @@
+"""One fixed inclusive original application, actual certified daily native owners.
+
+No tuning/retry of failed routes. Each native process has the same hard20s cap.
+The linked cumulative receipt is necessary: native4alone has no output history.
+"""
+import argparse,json,math,struct,subprocess,zlib
+from pathlib import Path
+from run import ROOT,command,sha
+
+def rows(text):
+ return [list(map(float,l.split()[1:]))for l in text.splitlines()if l.strip().startswith('ANDELST_BOOTSTRAP_PERIOD ')]
+
+class Inventory:
+ def __init__(self,receipt):
+  d=json.loads(receipt.read_text());p=receipt.parent/'initial-context.bin';assert sha(p)==d['payload_sha256'];b=p.read_bytes()
+  self.a={x['name']:struct.unpack('<'+str(x['bytes']//8)+('q'if x['type']=='i8'else'd'),b[x['offset']:x['offset']+x['bytes']])for x in d['schema']}
+  self.initial=math.fsum(t*z*m for t,z,m in zip(self.a['theta'],self.a['dz'],self.a['matrix_area']))+math.fsum(self.a['water'])
+ def __call__(self,path):
+  b=path.read_bytes();assert zlib.crc32(b[:-4])==struct.unpack('<I',b[-4:])[0]
+  w=struct.unpack('<'+'q'*((len(b)-4)//8),b[:-4]);real=lambda i:struct.unpack('<d',struct.pack('<q',w[i]))[0]
+  n=w[13];start=26+2*n;nd=w[start+2];assert(w[1],n,nd,w[3])==(4,112,5,509601)
+  footer=len(w)-(4+2*n);assert w[footer:footer+4]==(1,509601,n,0)
+  assert tuple(real(footer+4+i)for i in range(n))==self.a['z']
+  assert tuple(real(footer+4+n+i)for i in range(n))==self.a['dz']
+  water=start+7+nd+4*nd*n;surface=footer-18
+  assert surface==start+7+nd+5*nd*n+n
+  return math.fsum([*(self.a['dz'][i]*self.a['matrix_area'][i]*real(26+n+i)for i in range(n)),*(real(i)for i in range(water,water+nd*n)),real(24),real(surface+3)])
+
+def main():
+ p=argparse.ArgumentParser()
+ for k in ('prefix','initial','result-dir'):p.add_argument('--'+k,type=Path,required=True)
+ a=p.parse_args();d=json.loads(a.prefix.read_text());assert d['complete']and d['harvest_endpoints']and not d['canopy_endpoint_control']
+ assert d['macro_hydraulic_profile']['parameter_id']==509601 and d['core_residual_budget']and d['perched_jacobian_enabled']
+ assert sha(d['executable'])==d['executable_sha256']
+ for x in d['objects']:assert sha(x['object'])==x['object_sha256']
+ out=a.result_dir.resolve();out.mkdir(parents=True,exist_ok=False);inv=Inventory(a.initial)
+ origin=a.prefix.parent/'day-boundary-checkpoint.bin';assert sha(origin)==d['files'][origin.name]['sha256']
+ first=next(x for x in rows(d['runs']['forcing-window-day']['stdout'])if x[0]==1)
+ inputs=[first[3]];outputs=[first[4]];seed=math.fsum([inv(origin),-inv.initial,-first[3],first[4]]);assert abs(seed)<=1e-9
+ result=dict(scope='Single fixed original inclusive481day water/calendar application. Daily own certified native chaining, not one uninterrupted process. Native4plus linked cumulative receipt; no standalone output-history claim.',optimization=d['optimization'],parameter_id=509601,prefix_receipt_sha256=sha(a.prefix),initial_receipt_sha256=sha(a.initial),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),initial_inventory_cm=inv.initial,seed_residual_cm=seed,native_route_limit_seconds=20,days=[],complete=False,canonical_admitted=False,full_macro_goal_achieved=False)
+ def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
+ persist()
+ for day in range(1,481):
+  assert struct.unpack_from('<d',origin.read_bytes(),88)[0]==day
+  child=out/f'day-{day:03d}';child.mkdir();argv=list(d['runs']['forcing-window-day']['argv']);assert len(argv)==32 and argv[31]=='harvest-endpoints'
+  argv[3]='forcing-window-day-cold-next'if day==1 else'forcing-window-day-cold-next2'
+  argv[4]=str(child/'day-final.bin');argv[5]=str(origin);argv[21]='next-day';argv[22]=str(child/'unused-day2.bin')
+  end=min(day+1+.002,481);argv[25]=format(end,'.17g');argv[26]=''if day==1 else str(day);argv[27]='continuous-head-native'
+  record=dict(day=day,origin_sha256=sha(origin),complete=False);result['days'].append(record)
+  try:
+   c=command(argv,child,20);record['run']=c;record['outcome']='COMPLETED'if c['returncode']==0 else'MODEL_REFUSAL'
+  except subprocess.TimeoutExpired as e:
+   record.update(run=dict(argv=argv,returncode=None,censored=True,limit_seconds=20),outcome='CENSORED_WALL_20')
+   for stream,content in [('stdout',e.stdout),('stderr',e.stderr)]:
+    data=content if isinstance(content,bytes)else(content or '').encode();(child/(stream+'.bin')).write_bytes(data)
+  record['files']={f.name:dict(bytes=f.stat().st_size,sha256=sha(f))for f in child.glob('*.bin')}
+  def save_child():
+   path=child/'result.json';path.write_text(json.dumps(record,indent=2)+'\n');record['receipt_path']=str(path);record['receipt_sha256']=sha(path);persist()
+  if record['outcome']!='COMPLETED':result.update(outcome=record['outcome'],failed_day=day);save_child();print(d['optimization'],day,record['outcome'],flush=True);break
+  rr=rows(c['stdout']);boundary=next(x for x in rr if x[0]==day+1);last=rr[-1];assert last[0]==end
+  next_origin=child/('day-final.bin'if day==480 else f'day-final.bin-day-{day+1}.bin');endpoint=child/'day-final.bin'
+  total_in=math.fsum(inputs);total_out=math.fsum(outputs)
+  residual=lambda stock,ri,ro:math.fsum([stock,-inv.initial,-total_in,-ri,total_out,ro])
+  rb=residual(inv(next_origin),boundary[3],boundary[4]);re=residual(inv(endpoint),last[3],last[4]);maximum=max(abs(residual(x[2],x[3],x[4]))for x in rr)
+  events=[list(map(float,l.split()[1:]))for l in c['stdout'].splitlines()if l.strip().startswith('ANDELST_CANOPY_ENDPOINT_MASS ')]
+  assert [x[0]for x in events]==([day+1]if day+1 in(232,481)else[])
+  assert all(abs(x[2])<=1e-9/16 and x[4]==x[3]+1 for x in events)
+  record.update(boundary_sha256=sha(next_origin),endpoint_sha256=sha(endpoint),original_initial_boundary_inventory_residual_cm=rb,original_initial_endpoint_inventory_residual_cm=re,maximum_original_initial_observed_interval_residual_cm=maximum,endpoint_events=events,total_in_to_boundary_cm=math.fsum([*inputs,boundary[3]]),total_out_to_boundary_cm=math.fsum([*outputs,boundary[4]]))
+  if max(abs(rb),abs(re),maximum)>1e-9:result.update(outcome='ORIGINAL_INITIAL_PERIOD_BUDGET_REFUSAL',failed_day=day);record['outcome']=result['outcome'];save_child();print(d['optimization'],day,result['outcome'],re,flush=True);break
+  record['complete']=True;inputs.append(boundary[3]);outputs.append(boundary[4]);origin=next_origin;save_child()
+  if day%10==0 or day+1 in(65,66,67,232,365,481):print(d['optimization'],'day',day+1,'completed',round(c['seconds'],3),'seconds','whole-residual',re,flush=True)
+ else:result.update(complete=True,outcome='COMPLETED',final_endpoint_days=481);persist();print(d['optimization'],'ORIGINAL_INCLUSIVE_PERIOD_COMPLETE',481,flush=True)
+if __name__=='__main__':main()
