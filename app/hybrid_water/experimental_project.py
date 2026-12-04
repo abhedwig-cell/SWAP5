@@ -485,8 +485,8 @@ def validate(project):
 
 
 def auxiliary_magic(project):
-    from external_coefficients55 import enabled as coefficient_enabled,MAGIC as COEFFICIENT_MAGIC
-    if coefficient_enabled(project):return COEFFICIENT_MAGIC
+    from external_coefficients55 import enabled as coefficient_enabled,magic_for as coefficient_magic
+    if coefficient_enabled(project):return coefficient_magic(project)
     from active_tillage43 import enabled as tillage_enabled,magic_for as tillage_magic
     if tillage_enabled(project):return tillage_magic(project)
     from root_mass_reference import enabled as root_reference_enabled,MAGIC as ROOT_REFERENCE_MAGIC
