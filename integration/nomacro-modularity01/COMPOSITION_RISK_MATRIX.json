@@ -1,0 +1,587 @@
+{
+  "pin": "33000391f7a654756ba63d07b06fd9730536bb08",
+  "modules": [
+    "hydraulics",
+    "crop",
+    "evaporation",
+    "heat",
+    "snow",
+    "frost",
+    "drainage",
+    "bottom",
+    "pond",
+    "tillage",
+    "transport",
+    "time",
+    "restart"
+  ],
+  "pairs": [
+    {
+      "module_a": "hydraulics",
+      "module_b": "crop",
+      "classification": "WEDERZIJDS_GEKOPPELD",
+      "reason": "Actual flux/stress/forcing feedback in source calls and shared water pools",
+      "required_test": "joint active-physics, mass, event and cold"
+    },
+    {
+      "module_a": "hydraulics",
+      "module_b": "evaporation",
+      "classification": "WEDERZIJDS_GEKOPPELD",
+      "reason": "Actual flux/stress/forcing feedback in source calls and shared water pools",
+      "required_test": "joint active-physics, mass, event and cold"
+    },
+    {
+      "module_a": "hydraulics",
+      "module_b": "heat",
+      "classification": "EENZIJDIG_GEKOPPELD",
+      "reason": "Direct supplier path; feedback through third module requires higher-order qualification",
+      "required_test": "direct interface plus relevant water/heat/root triple"
+    },
+    {
+      "module_a": "hydraulics",
+      "module_b": "snow",
+      "classification": "WEDERZIJDS_GEKOPPELD",
+      "reason": "Actual flux/stress/forcing feedback in source calls and shared water pools",
+      "required_test": "joint active-physics, mass, event and cold"
+    },
+    {
+      "module_a": "hydraulics",
+      "module_b": "frost",
+      "classification": "EENZIJDIG_GEKOPPELD",
+      "reason": "Direct supplier path; feedback through third module requires higher-order qualification",
+      "required_test": "direct interface plus relevant water/heat/root triple"
+    },
+    {
+      "module_a": "hydraulics",
+      "module_b": "drainage",
+      "classification": "WEDERZIJDS_GEKOPPELD",
+      "reason": "Actual flux/stress/forcing feedback in source calls and shared water pools",
+      "required_test": "joint active-physics, mass, event and cold"
+    },
+    {
+      "module_a": "hydraulics",
+      "module_b": "bottom",
+      "classification": "WEDERZIJDS_GEKOPPELD",
+      "reason": "Actual flux/stress/forcing feedback in source calls and shared water pools",
+      "required_test": "joint active-physics, mass, event and cold"
+    },
+    {
+      "module_a": "hydraulics",
+      "module_b": "pond",
+      "classification": "GEDEELDE_TOESTAND",
+      "reason": "Historical global owner or conservative transfer touches same physical reservoir/parameters",
+      "required_test": "joint state/cache/transfer, rejection and cold"
+    },
+    {
+      "module_a": "hydraulics",
+      "module_b": "tillage",
+      "classification": "GEDEELDE_TOESTAND",
+      "reason": "Historical global owner or conservative transfer touches same physical reservoir/parameters",
+      "required_test": "joint state/cache/transfer, rejection and cold"
+    },
+    {
+      "module_a": "hydraulics",
+      "module_b": "transport",
+      "classification": "WEDERZIJDS_GEKOPPELD",
+      "reason": "Water drives transport; active solute stress can affect root uptake and water",
+      "required_test": "joint water/chemical mass, constituent-law, stress and cold"
+    },
+    {
+      "module_a": "hydraulics",
+      "module_b": "time",
+      "classification": "EENZIJDIG_GEKOPPELD",
+      "reason": "Scheduling/events/dt selected by donor; physical feedback to adaptive dt may close loop",
+      "required_test": "event timing, reject/no double count and clock exactness"
+    },
+    {
+      "module_a": "hydraulics",
+      "module_b": "restart",
+      "classification": "GEDEELDE_TOESTAND",
+      "reason": "Serialization touches persistent process state; no automatic independence",
+      "required_test": "exact native parts, schema/immutable input, malformed and cold"
+    },
+    {
+      "module_a": "crop",
+      "module_b": "evaporation",
+      "classification": "WEDERZIJDS_GEKOPPELD",
+      "reason": "Actual flux/stress/forcing feedback in source calls and shared water pools",
+      "required_test": "joint active-physics, mass, event and cold"
+    },
+    {
+      "module_a": "crop",
+      "module_b": "heat",
+      "classification": "EENZIJDIG_GEKOPPELD",
+      "reason": "Direct supplier path; feedback through third module requires higher-order qualification",
+      "required_test": "direct interface plus relevant water/heat/root triple"
+    },
+    {
+      "module_a": "crop",
+      "module_b": "snow",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "crop",
+      "module_b": "frost",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "crop",
+      "module_b": "drainage",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "crop",
+      "module_b": "bottom",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "crop",
+      "module_b": "pond",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "crop",
+      "module_b": "tillage",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "crop",
+      "module_b": "transport",
+      "classification": "WEDERZIJDS_GEKOPPELD",
+      "reason": "Actual flux/stress/forcing feedback in source calls and shared water pools",
+      "required_test": "joint active-physics, mass, event and cold"
+    },
+    {
+      "module_a": "crop",
+      "module_b": "time",
+      "classification": "EENZIJDIG_GEKOPPELD",
+      "reason": "Scheduling/events/dt selected by donor; physical feedback to adaptive dt may close loop",
+      "required_test": "event timing, reject/no double count and clock exactness"
+    },
+    {
+      "module_a": "crop",
+      "module_b": "restart",
+      "classification": "GEDEELDE_TOESTAND",
+      "reason": "Serialization touches persistent process state; no automatic independence",
+      "required_test": "exact native parts, schema/immutable input, malformed and cold"
+    },
+    {
+      "module_a": "evaporation",
+      "module_b": "heat",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "evaporation",
+      "module_b": "snow",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "evaporation",
+      "module_b": "frost",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "evaporation",
+      "module_b": "drainage",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "evaporation",
+      "module_b": "bottom",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "evaporation",
+      "module_b": "pond",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "evaporation",
+      "module_b": "tillage",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "evaporation",
+      "module_b": "transport",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "evaporation",
+      "module_b": "time",
+      "classification": "EENZIJDIG_GEKOPPELD",
+      "reason": "Scheduling/events/dt selected by donor; physical feedback to adaptive dt may close loop",
+      "required_test": "event timing, reject/no double count and clock exactness"
+    },
+    {
+      "module_a": "evaporation",
+      "module_b": "restart",
+      "classification": "GEDEELDE_TOESTAND",
+      "reason": "Serialization touches persistent process state; no automatic independence",
+      "required_test": "exact native parts, schema/immutable input, malformed and cold"
+    },
+    {
+      "module_a": "heat",
+      "module_b": "snow",
+      "classification": "WEDERZIJDS_GEKOPPELD",
+      "reason": "Actual flux/stress/forcing feedback in source calls and shared water pools",
+      "required_test": "joint active-physics, mass, event and cold"
+    },
+    {
+      "module_a": "heat",
+      "module_b": "frost",
+      "classification": "EENZIJDIG_GEKOPPELD",
+      "reason": "Direct supplier path; feedback through third module requires higher-order qualification",
+      "required_test": "direct interface plus relevant water/heat/root triple"
+    },
+    {
+      "module_a": "heat",
+      "module_b": "drainage",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "heat",
+      "module_b": "bottom",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "heat",
+      "module_b": "pond",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "heat",
+      "module_b": "tillage",
+      "classification": "EENZIJDIG_GEKOPPELD",
+      "reason": "Direct supplier path; feedback through third module requires higher-order qualification",
+      "required_test": "direct interface plus relevant water/heat/root triple"
+    },
+    {
+      "module_a": "heat",
+      "module_b": "transport",
+      "classification": "EENZIJDIG_GEKOPPELD",
+      "reason": "Direct supplier path; feedback through third module requires higher-order qualification",
+      "required_test": "direct interface plus relevant water/heat/root triple"
+    },
+    {
+      "module_a": "heat",
+      "module_b": "time",
+      "classification": "EENZIJDIG_GEKOPPELD",
+      "reason": "Scheduling/events/dt selected by donor; physical feedback to adaptive dt may close loop",
+      "required_test": "event timing, reject/no double count and clock exactness"
+    },
+    {
+      "module_a": "heat",
+      "module_b": "restart",
+      "classification": "GEDEELDE_TOESTAND",
+      "reason": "Serialization touches persistent process state; no automatic independence",
+      "required_test": "exact native parts, schema/immutable input, malformed and cold"
+    },
+    {
+      "module_a": "snow",
+      "module_b": "frost",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "snow",
+      "module_b": "drainage",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "snow",
+      "module_b": "bottom",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "snow",
+      "module_b": "pond",
+      "classification": "GEDEELDE_TOESTAND",
+      "reason": "Historical global owner or conservative transfer touches same physical reservoir/parameters",
+      "required_test": "joint state/cache/transfer, rejection and cold"
+    },
+    {
+      "module_a": "snow",
+      "module_b": "tillage",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "snow",
+      "module_b": "transport",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "snow",
+      "module_b": "time",
+      "classification": "EENZIJDIG_GEKOPPELD",
+      "reason": "Scheduling/events/dt selected by donor; physical feedback to adaptive dt may close loop",
+      "required_test": "event timing, reject/no double count and clock exactness"
+    },
+    {
+      "module_a": "snow",
+      "module_b": "restart",
+      "classification": "GEDEELDE_TOESTAND",
+      "reason": "Serialization touches persistent process state; no automatic independence",
+      "required_test": "exact native parts, schema/immutable input, malformed and cold"
+    },
+    {
+      "module_a": "frost",
+      "module_b": "drainage",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "frost",
+      "module_b": "bottom",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "frost",
+      "module_b": "pond",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "frost",
+      "module_b": "tillage",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "frost",
+      "module_b": "transport",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "frost",
+      "module_b": "time",
+      "classification": "EENZIJDIG_GEKOPPELD",
+      "reason": "Scheduling/events/dt selected by donor; physical feedback to adaptive dt may close loop",
+      "required_test": "event timing, reject/no double count and clock exactness"
+    },
+    {
+      "module_a": "frost",
+      "module_b": "restart",
+      "classification": "GEDEELDE_TOESTAND",
+      "reason": "Serialization touches persistent process state; no automatic independence",
+      "required_test": "exact native parts, schema/immutable input, malformed and cold"
+    },
+    {
+      "module_a": "drainage",
+      "module_b": "bottom",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "drainage",
+      "module_b": "pond",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "drainage",
+      "module_b": "tillage",
+      "classification": "EENZIJDIG_GEKOPPELD",
+      "reason": "Direct supplier path; feedback through third module requires higher-order qualification",
+      "required_test": "direct interface plus relevant water/heat/root triple"
+    },
+    {
+      "module_a": "drainage",
+      "module_b": "transport",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "drainage",
+      "module_b": "time",
+      "classification": "EENZIJDIG_GEKOPPELD",
+      "reason": "Scheduling/events/dt selected by donor; physical feedback to adaptive dt may close loop",
+      "required_test": "event timing, reject/no double count and clock exactness"
+    },
+    {
+      "module_a": "drainage",
+      "module_b": "restart",
+      "classification": "GEDEELDE_TOESTAND",
+      "reason": "Serialization touches persistent process state; no automatic independence",
+      "required_test": "exact native parts, schema/immutable input, malformed and cold"
+    },
+    {
+      "module_a": "bottom",
+      "module_b": "pond",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "bottom",
+      "module_b": "tillage",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "bottom",
+      "module_b": "transport",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "bottom",
+      "module_b": "time",
+      "classification": "EENZIJDIG_GEKOPPELD",
+      "reason": "Scheduling/events/dt selected by donor; physical feedback to adaptive dt may close loop",
+      "required_test": "event timing, reject/no double count and clock exactness"
+    },
+    {
+      "module_a": "bottom",
+      "module_b": "restart",
+      "classification": "GEDEELDE_TOESTAND",
+      "reason": "Serialization touches persistent process state; no automatic independence",
+      "required_test": "exact native parts, schema/immutable input, malformed and cold"
+    },
+    {
+      "module_a": "pond",
+      "module_b": "tillage",
+      "classification": "GEDEELDE_TOESTAND",
+      "reason": "Historical global owner or conservative transfer touches same physical reservoir/parameters",
+      "required_test": "joint state/cache/transfer, rejection and cold"
+    },
+    {
+      "module_a": "pond",
+      "module_b": "transport",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "pond",
+      "module_b": "time",
+      "classification": "EENZIJDIG_GEKOPPELD",
+      "reason": "Scheduling/events/dt selected by donor; physical feedback to adaptive dt may close loop",
+      "required_test": "event timing, reject/no double count and clock exactness"
+    },
+    {
+      "module_a": "pond",
+      "module_b": "restart",
+      "classification": "GEDEELDE_TOESTAND",
+      "reason": "Serialization touches persistent process state; no automatic independence",
+      "required_test": "exact native parts, schema/immutable input, malformed and cold"
+    },
+    {
+      "module_a": "tillage",
+      "module_b": "transport",
+      "classification": "NIET_GEKWALIFICEERD",
+      "reason": "No direct independence or complete interface qualification established in this audit; indirect water/time paths can couple",
+      "required_test": "source/owner review before independent classification or evidence reuse"
+    },
+    {
+      "module_a": "tillage",
+      "module_b": "time",
+      "classification": "EENZIJDIG_GEKOPPELD",
+      "reason": "Scheduling/events/dt selected by donor; physical feedback to adaptive dt may close loop",
+      "required_test": "event timing, reject/no double count and clock exactness"
+    },
+    {
+      "module_a": "tillage",
+      "module_b": "restart",
+      "classification": "GEDEELDE_TOESTAND",
+      "reason": "Serialization touches persistent process state; no automatic independence",
+      "required_test": "exact native parts, schema/immutable input, malformed and cold"
+    },
+    {
+      "module_a": "transport",
+      "module_b": "time",
+      "classification": "EENZIJDIG_GEKOPPELD",
+      "reason": "Scheduling/events/dt selected by donor; physical feedback to adaptive dt may close loop",
+      "required_test": "event timing, reject/no double count and clock exactness"
+    },
+    {
+      "module_a": "transport",
+      "module_b": "restart",
+      "classification": "GEDEELDE_TOESTAND",
+      "reason": "Serialization touches persistent process state; no automatic independence",
+      "required_test": "exact native parts, schema/immutable input, malformed and cold"
+    },
+    {
+      "module_a": "time",
+      "module_b": "restart",
+      "classification": "GEDEELDE_TOESTAND",
+      "reason": "Serialization touches persistent process state; no automatic independence",
+      "required_test": "exact native parts, schema/immutable input, malformed and cold"
+    }
+  ],
+  "context_constraints": [
+    {
+      "selectors": "SWTILL1 + SWBOTB9",
+      "classification": "BUITEN_GEBRUIKERSSCOPE",
+      "runs": 0
+    },
+    {
+      "selectors": "microscopic root + frost/compensation",
+      "classification": "HISTORISCH_VERBODEN"
+    },
+    {
+      "selectors": "active tillage outside its bounded history/solute domain",
+      "classification": "NIET_GEKWALIFICEERD"
+    }
+  ],
+  "independence_not_inferred_from_absence_of_direct_edge": true,
+  "triple_tests": [
+    "tillage-hydraulics-drainage-pond",
+    "crop-heat-hydraulics"
+  ],
+  "note": "Conservative risk matrix, not a feature-denominator or automatic admission table."
+}

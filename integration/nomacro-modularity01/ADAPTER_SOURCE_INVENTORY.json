@@ -1,0 +1,936 @@
+{
+  "pin": "33000391f7a654756ba63d07b06fd9730536bb08",
+  "files": [
+    {
+      "path": "app/hybrid_water/active_tillage43.py",
+      "sha256": "0aae25839bcb94cdf72b95035e3115377f32a804690d02da66b5d29e92b167a2",
+      "lines": 378
+    },
+    {
+      "path": "app/hybrid_water/active_tillage48_cauchy_polish.py",
+      "sha256": "2ce36971d6996cfbda77319eec85bbb1f43f54cb24cc9bf072cd6ff23208b25e",
+      "lines": 77
+    },
+    {
+      "path": "app/hybrid_water/active_tillage48_pond_polish.py",
+      "sha256": "94b51612266e426f1ea4bfa6ef7f844714c253f104e62fc294b05feff6a76468",
+      "lines": 69
+    },
+    {
+      "path": "app/hybrid_water/active_tillage48_water_polish.py",
+      "sha256": "f7dedf56d52ade37067642b14afd617fc8f4d50bb02cc3119986109ffd081f01",
+      "lines": 44
+    },
+    {
+      "path": "app/hybrid_water/active_tillage49_depths.py",
+      "sha256": "cfb1f14a76aa28703ab8d6b008dc71add6d9eedb3481356445d5e68f8c69832e",
+      "lines": 31
+    },
+    {
+      "path": "app/hybrid_water/age_direct_soil_source.py",
+      "sha256": "501a08567f3269089aa386315595c02e3bdbf0958e8269088743fbf631972c95",
+      "lines": 124
+    },
+    {
+      "path": "app/hybrid_water/age_fixed_irrigation.py",
+      "sha256": "739df2e617eac56fe25134ff63de67fe93c15712feaa58d94fc3c088a458e465",
+      "lines": 28
+    },
+    {
+      "path": "app/hybrid_water/age_groundwater_output.py",
+      "sha256": "f04eaa34791afdf4d30ef90d75d53baf8a6fdcd3e1b1173d5d23bf3c8a8a0b3f",
+      "lines": 203
+    },
+    {
+      "path": "app/hybrid_water/age_irrigation_source.py",
+      "sha256": "21f4d7bebbf3f2cd1a84aedf3993079693ccf3395790b61cca0b6c507c7015e7",
+      "lines": 147
+    },
+    {
+      "path": "app/hybrid_water/age_output_calendar.py",
+      "sha256": "54eb9f686c40f71582e293163d3654f397d17ee7daaad2ed5a4602ec67b16a10",
+      "lines": 292
+    },
+    {
+      "path": "app/hybrid_water/age_output_clock.py",
+      "sha256": "dddb98fa57bbf1eb205388fb70cb8d687ac024bba19aceae189d78e4bc397acd",
+      "lines": 197
+    },
+    {
+      "path": "app/hybrid_water/age_output_schedule.py",
+      "sha256": "d1773a5b0ef4c9532aa615f431cb99b39640e9a7c39b5d3c0b3c6ae2bf21f04c",
+      "lines": 97
+    },
+    {
+      "path": "app/hybrid_water/age_perstep_output.py",
+      "sha256": "bfebe7a2a442c9fabb1117f6b5b5159f2f8ee60fc7154f58a5d22eb5727b9003",
+      "lines": 164
+    },
+    {
+      "path": "app/hybrid_water/analytical_cde_calendar.py",
+      "sha256": "e26e9ce6197e37c3882da655763b6c3ed1b274876c72f37cfa018d566f4b3ed4",
+      "lines": 161
+    },
+    {
+      "path": "app/hybrid_water/analytical_snow_undrained.py",
+      "sha256": "c1a53fcc8605935d1c8cb2749cc04fd34824d0452ae6971aaf32afc3f0eb8e36",
+      "lines": 31
+    },
+    {
+      "path": "app/hybrid_water/aquifer_committed_water_reference.py",
+      "sha256": "458d92ad4d6197bdd98a01eb20605e020aa63d47961695a49ac3f8c4f747957e",
+      "lines": 25
+    },
+    {
+      "path": "app/hybrid_water/aquifer_native_receipt.py",
+      "sha256": "ee362fc294b453f574b32773105e56a137e46ca65c03dfafe025108601bcbe41",
+      "lines": 38
+    },
+    {
+      "path": "app/hybrid_water/aquifer_stock_precision_reference.py",
+      "sha256": "52c96f27059c5288c247b6048f61aee91806fd7be92ed4bcef24c04b952fc6f9",
+      "lines": 35
+    },
+    {
+      "path": "app/hybrid_water/cde_clock_output.py",
+      "sha256": "468542b35a5c343be258c07b39004a3e48b906f671d131bfc17feb3eb516afae",
+      "lines": 308
+    },
+    {
+      "path": "app/hybrid_water/cde_interval_output.py",
+      "sha256": "ace6239da4b629308e712c876175ad9b07381a907adca36bef5a359d7f1517d8",
+      "lines": 258
+    },
+    {
+      "path": "app/hybrid_water/cde_interval_source.py",
+      "sha256": "023258ed9756897968e8cb89c2d5f74aee9cf5af0d7564ead4c4251ab7a036e7",
+      "lines": 77
+    },
+    {
+      "path": "app/hybrid_water/cde_native_receipt.py",
+      "sha256": "5e3699814e23aac9f6e4267188fea1145cf3c693e20f23632f9ab39ec93cfc05",
+      "lines": 75
+    },
+    {
+      "path": "app/hybrid_water/closed_default_calendar.py",
+      "sha256": "05888bdfd4ac73c0b50fa80e9418a5a4369d2607a9097dee40caa87933f92252",
+      "lines": 103
+    },
+    {
+      "path": "app/hybrid_water/closed_zero_boundary.py",
+      "sha256": "73f74295eafcb77985a85eeb367aeb955f37e23efa97294c6dbcad2e54805900",
+      "lines": 40
+    },
+    {
+      "path": "app/hybrid_water/coefficient55_affine_polish.py",
+      "sha256": "82f9f710956a3fd6d829ea7f4ad3ef8ad89696ca71346f69b17389fc8283cb37",
+      "lines": 50
+    },
+    {
+      "path": "app/hybrid_water/coefficient55_groundwater_reader_bridge.py",
+      "sha256": "b18197811f6f90496cfebfd4716bc3beabed8459ae61ac917072d058035a5edd",
+      "lines": 20
+    },
+    {
+      "path": "app/hybrid_water/coefficient55_polish_source_bridge.py",
+      "sha256": "c20214af543452965c94828d46dc54ae018aa455d8ed3b27cca84f9af4b7b7b1",
+      "lines": 79
+    },
+    {
+      "path": "app/hybrid_water/coefficient55_water_polish.py",
+      "sha256": "e15399ae7910db63a120c8dab4ee4bdf8dfcd01af702f7eb8af31176cafd729d",
+      "lines": 81
+    },
+    {
+      "path": "app/hybrid_water/coefficient56_chemical.py",
+      "sha256": "8f7dd84f53288c23ddcc2037b405369a6105a22a20bbc1e76238b9e3a51d5f05",
+      "lines": 32
+    },
+    {
+      "path": "app/hybrid_water/coefficient56_chemical_state.py",
+      "sha256": "bb9e1b1b399ffd375f9ea6a0ccc1afba121689f8d0324470dcddbb6c48ee75a2",
+      "lines": 87
+    },
+    {
+      "path": "app/hybrid_water/coefficient56_sorption_polish.py",
+      "sha256": "5a575c730aa8d90b8d9237576e95720e93c90a94a91751d754df8ee05059e186",
+      "lines": 87
+    },
+    {
+      "path": "app/hybrid_water/conserved_aquifer_solute.py",
+      "sha256": "4cc059426f9ab4f6267e69809327d36d87076893058d8390df56d9309bfcd867",
+      "lines": 56
+    },
+    {
+      "path": "app/hybrid_water/conserved_original_age.py",
+      "sha256": "de43f8b3b9aa489ae0f23345b81dd00a1b04052a7e0d8faa9ba8d0bec15d8c4c",
+      "lines": 65
+    },
+    {
+      "path": "app/hybrid_water/conserved_scheduled_subsurface_solute.py",
+      "sha256": "f2a03fbb739bfdb992241b7f4347535883c20f7888673acda2e196fce948893c",
+      "lines": 19
+    },
+    {
+      "path": "app/hybrid_water/conserved_subsurface_solute.py",
+      "sha256": "3d16481f4b840213f280214990b93125edce31ebb31022ded0ce86360429c281",
+      "lines": 36
+    },
+    {
+      "path": "app/hybrid_water/corrected_tspack.py",
+      "sha256": "96f83ca251a6c89a356e8dd9532598e507a8acf3b38c51ebccd663c339861c48",
+      "lines": 25
+    },
+    {
+      "path": "app/hybrid_water/daily_coupling.py",
+      "sha256": "4d801da8ce6cdd5c8447b6225575146488d46a2c2888f2ad0d5314c5b197b74d",
+      "lines": 960
+    },
+    {
+      "path": "app/hybrid_water/daily_host.py",
+      "sha256": "f7ff464b3092927128f409988328bdcd93b9bdccf0401ee0572006ab5e6169db",
+      "lines": 1932
+    },
+    {
+      "path": "app/hybrid_water/direct_day_kernel.py",
+      "sha256": "6ca6f5aa2613e09cfa33cfe0712747ef660d2c54331ebf9221436695e2b90dd7",
+      "lines": 193
+    },
+    {
+      "path": "app/hybrid_water/direct_soil_age.py",
+      "sha256": "6335a0418f6837dc608ab32590de5385cf4732432b2dbb7f3a84a9ef0662f2f9",
+      "lines": 29
+    },
+    {
+      "path": "app/hybrid_water/donor_sources.py",
+      "sha256": "12b0ffc2011e89e4d0492f750ddf963a0ccc64b73b0792b09400036287ff56a4",
+      "lines": 414
+    },
+    {
+      "path": "app/hybrid_water/experimental_project.py",
+      "sha256": "732dc2a7df54480cdf7eabf4ebbf32d8309e763d1d1dbb14bc442d553764412f",
+      "lines": 541
+    },
+    {
+      "path": "app/hybrid_water/extended_drainage.py",
+      "sha256": "87b0a9c7a95f59f14a01f50ba13a0ecd71db754d08ee89297fb80e2bfb3fcd21",
+      "lines": 382
+    },
+    {
+      "path": "app/hybrid_water/extended_implicit_pond.py",
+      "sha256": "2676b43256ab6bab6371de0f70586c6ff624074cdf29e2926c0998f4df9ae5f9",
+      "lines": 53
+    },
+    {
+      "path": "app/hybrid_water/extended_implicit_pond_switch.py",
+      "sha256": "e0d95cf3189e57c968b4e190b6526eb34d37e0c01fb7b76a37176f0c5509a125",
+      "lines": 19
+    },
+    {
+      "path": "app/hybrid_water/extended_implicit_saturation.py",
+      "sha256": "904a4efbe07fd723875e034ab027b83e5a1d988afd3c667db2b81d9e3c53c140",
+      "lines": 23
+    },
+    {
+      "path": "app/hybrid_water/extended_interception.py",
+      "sha256": "ed48e5d0df976f281be967f530e2f0b545b26a1831caf362f46b1f95cb31dddd",
+      "lines": 9
+    },
+    {
+      "path": "app/hybrid_water/extended_output_receipt.py",
+      "sha256": "0d2f59016c468f4d8654d346cd9ccace66192f3e287222ebe3c7fc0493aa15f7",
+      "lines": 198
+    },
+    {
+      "path": "app/hybrid_water/extended_pond.py",
+      "sha256": "7c34223bc5f136a15357bc9ca9ae6a235c70af5fd5e1be1d7d9ea9130674bef8",
+      "lines": 73
+    },
+    {
+      "path": "app/hybrid_water/extended_trial_receipt.py",
+      "sha256": "8fd29c96edf8468f819c8c23c3512edb136ab678615b78dc1cdb76441167add1",
+      "lines": 39
+    },
+    {
+      "path": "app/hybrid_water/external_coefficients55.py",
+      "sha256": "75ef069c2bca35feb8c3b15dccb0ee808933fe684e853f5d6f0a86c5a53b90c3",
+      "lines": 302
+    },
+    {
+      "path": "app/hybrid_water/fixed_irrigation_file.py",
+      "sha256": "e2742eddf3ca39177e177aa49cb4bc0929d618cb75b0800935de18fafc813d79",
+      "lines": 29
+    },
+    {
+      "path": "app/hybrid_water/frost_analytical_boundary_search.py",
+      "sha256": "159bf10afecec5c1e77d7547a3fab3230f6d2e767f0a0aa5ee7766c005f6dd27",
+      "lines": 49
+    },
+    {
+      "path": "app/hybrid_water/frost_analytical_composition.py",
+      "sha256": "2214136abb304ace7ebd395b03703762b8d340b359efe10a574e5b5c44bf3a7d",
+      "lines": 135
+    },
+    {
+      "path": "app/hybrid_water/frost_boundary_composition.py",
+      "sha256": "fb18e307fa14911cbed948491472750190799e950aee1bf70831586621a2b1ed",
+      "lines": 83
+    },
+    {
+      "path": "app/hybrid_water/frost_boundary_state_calendar.py",
+      "sha256": "716e01e380db39598ed6ea37371a3f13973a496b8e91b520377138e24936b454",
+      "lines": 86
+    },
+    {
+      "path": "app/hybrid_water/frost_boundary_terminal_trial.py",
+      "sha256": "75188acf90e28666ffecc64dcd4394a31933752acfdd8223c7b3b449901c47b2",
+      "lines": 90
+    },
+    {
+      "path": "app/hybrid_water/frost_calendar_output.py",
+      "sha256": "351f6023c17d4b1739ef24ee99fc51565b6073892cbf9f3df38d9f0ee7cf1811",
+      "lines": 165
+    },
+    {
+      "path": "app/hybrid_water/frost_calendar_state.py",
+      "sha256": "b1892f6a97768cc4f6371eefa4c28e6fcee2afa81f62b514d76d503df39a30f3",
+      "lines": 47
+    },
+    {
+      "path": "app/hybrid_water/frost_calendar_terminal_water.py",
+      "sha256": "e40812f5b75525a25c7b89efed72c04b0e9bb5743b56c052c59b78220e5c9909",
+      "lines": 37
+    },
+    {
+      "path": "app/hybrid_water/frost_divdra_overlap.py",
+      "sha256": "c1ed4a4cdd1a2b07523e9b11f882090d78199dcace829122f2c3a9137f6c72be",
+      "lines": 22
+    },
+    {
+      "path": "app/hybrid_water/frost_drainage_composition.py",
+      "sha256": "85d41dc639f2ae7e564edd823eb55d481c1f3f1dbd220aa4624704f16ffa6d87",
+      "lines": 100
+    },
+    {
+      "path": "app/hybrid_water/frost_hysteresis_composition.py",
+      "sha256": "4b2a04c5361c16c19b21b177d13a86e2d805a886bc159d10d379705595514953",
+      "lines": 53
+    },
+    {
+      "path": "app/hybrid_water/frost_implicit_plate_calendar.py",
+      "sha256": "6bac5e212a145e81ae60c5c0ee3497277bd34d2b3c6a1b30cc3855e562201a92",
+      "lines": 44
+    },
+    {
+      "path": "app/hybrid_water/frost_reference.py",
+      "sha256": "e15bc4ac09d45e0c7543a15e3c9f0a367e0b6e2a7b47b4c1791d9ac70e4cb010",
+      "lines": 44
+    },
+    {
+      "path": "app/hybrid_water/frost_undrained_state.py",
+      "sha256": "d990856595e8cf4d1b941f43dd9ff862f75b3b1fd0d7b4db14bec8b8a84d3950",
+      "lines": 145
+    },
+    {
+      "path": "app/hybrid_water/frost_undrained_terminal_water.py",
+      "sha256": "5328bea8498c4b717bc2f48f940653475f74a5ec2032e9ad9fd6229f954055eb",
+      "lines": 20
+    },
+    {
+      "path": "app/hybrid_water/groundwater_boundary_receipt.py",
+      "sha256": "909fd4e74750bcddd6734af6f3b5021da37e33a657eac55ca60d6be37c200b22",
+      "lines": 89
+    },
+    {
+      "path": "app/hybrid_water/groundwater_cde_clock.py",
+      "sha256": "7128c29341d0b5a793edf7757e34d51fd2a9676ccdc0722d4eb14fe8d6ba3045",
+      "lines": 36
+    },
+    {
+      "path": "app/hybrid_water/groundwater_cde_clock_source_guard.py",
+      "sha256": "e8d05b67f12e9b8a6f553b171c3e11b912309192d5b8ac3a267028d7146af249",
+      "lines": 29
+    },
+    {
+      "path": "app/hybrid_water/groundwater_cde_interval.py",
+      "sha256": "a32f49b13cc45eb59fc1cf69b330a31d10de65924e8ac62097659c229f021260",
+      "lines": 32
+    },
+    {
+      "path": "app/hybrid_water/groundwater_history_native.py",
+      "sha256": "dedc4ad1ab571984c3bed929879ccbdf8769a4676c43773584fa7cb97b72ad1c",
+      "lines": 93
+    },
+    {
+      "path": "app/hybrid_water/groundwater_native.py",
+      "sha256": "f41ee690585ccc78a82ad778dbb2b6e33fd74fe1d446c51bdce5fecb82edbb41",
+      "lines": 76
+    },
+    {
+      "path": "app/hybrid_water/groundwater_snow_cde.py",
+      "sha256": "ba1ffa01a5ebba3918ba024747c2f028f731fd8cbb33b0516f01e69c6ddb091e",
+      "lines": 58
+    },
+    {
+      "path": "app/hybrid_water/groundwater_snow_cde_source_guard.py",
+      "sha256": "477ff182a04ceace924b8df0c4ac05d4cc9a79c1c85d13b5b992066999bd01fb",
+      "lines": 30
+    },
+    {
+      "path": "app/hybrid_water/groundwater_snow_clock.py",
+      "sha256": "7923d3fab92054914dec1238fdd6907d2bd17b45f86e5e90a0e497b2591b414f",
+      "lines": 42
+    },
+    {
+      "path": "app/hybrid_water/groundwater_snow_retry.py",
+      "sha256": "8a98d46c4c70ac71f878d734c64b667d88182c46a3954911871d1e528fbd8d80",
+      "lines": 120
+    },
+    {
+      "path": "app/hybrid_water/groundwater_water_output.py",
+      "sha256": "c6b8901f12870d5ba4d210169d86fa15cf1f509193edf5e37769c84251268548",
+      "lines": 167
+    },
+    {
+      "path": "app/hybrid_water/heat_receipts.py",
+      "sha256": "135e1776f458b8280c6c6e07411c4a81f2e7986f972a034f729e1f1a8cf9238d",
+      "lines": 116
+    },
+    {
+      "path": "app/hybrid_water/history_top_state.py",
+      "sha256": "ce306a3c4e5421569f3b10063e9d9285acddf68aa47da27adfeabe9926cb89c1",
+      "lines": 73
+    },
+    {
+      "path": "app/hybrid_water/hydraulic_vapor.py",
+      "sha256": "7700b459bcb13c542568762a56b69520c629264751a3692eaba33f31617fb596",
+      "lines": 174
+    },
+    {
+      "path": "app/hybrid_water/implicit_analytical_saturation.py",
+      "sha256": "ce6e75f6b76a0dc3ab10c38cab5150c83d8e8e68c3f595a09444dcc1603f5cbd",
+      "lines": 65
+    },
+    {
+      "path": "app/hybrid_water/implicit_closed_desaturation.py",
+      "sha256": "4b26c1483b2b8e5381517f0ab6364f2a963d7e99c517827746549e8ba452f6ed",
+      "lines": 82
+    },
+    {
+      "path": "app/hybrid_water/implicit_conductivity.py",
+      "sha256": "876b4bf521b6b338f8c351fb16ca812c8634393e6e51d2881d659eb937850e74",
+      "lines": 100
+    },
+    {
+      "path": "app/hybrid_water/implicit_conductivity_admission.py",
+      "sha256": "5d47023db6d5508ba4d221e6e3dbd5ddeeeb8008e6d63a0cf2292d61c72a4112",
+      "lines": 10
+    },
+    {
+      "path": "app/hybrid_water/implicit_conductivity_jacobian.py",
+      "sha256": "7453a9b6604e12f0de5e5ebe25185b0ea2dfa46f3460cd42b5fb8467bd9f615d",
+      "lines": 44
+    },
+    {
+      "path": "app/hybrid_water/implicit_conductivity_retry.py",
+      "sha256": "4bb279c749471af3e0ba7301a59ace5ad23063d12641aee8c2e6611891aebdd6",
+      "lines": 53
+    },
+    {
+      "path": "app/hybrid_water/implicit_finite_newton.py",
+      "sha256": "13307cc1a1369bc3cf9d7ca1a0563b8b68f66651afb28a41418cb74b5f0a9aae",
+      "lines": 38
+    },
+    {
+      "path": "app/hybrid_water/implicit_frost_composition.py",
+      "sha256": "4826afd1bf7a3eb3b9f7c6a253aa01bb71426b2e1cdb06df257e9d6f2ba7bb16",
+      "lines": 94
+    },
+    {
+      "path": "app/hybrid_water/implicit_frost_root_state.py",
+      "sha256": "b1d718b8cd860486abf6e691879c23d8ed214523400c0a7692e8d1dba611970a",
+      "lines": 146
+    },
+    {
+      "path": "app/hybrid_water/implicit_frost_source_guard.py",
+      "sha256": "1fd7f08913831eee15eb50f1ca1fecc9b7a5885cd9b93c90e6bd7beaeae7355a",
+      "lines": 102
+    },
+    {
+      "path": "app/hybrid_water/implicit_frost_surface_conductivity.py",
+      "sha256": "13beb3cc51b2f4d1eb79678b8e55341b183913d707b3df0bfae5ca2b5fa61b30",
+      "lines": 40
+    },
+    {
+      "path": "app/hybrid_water/implicit_groundwater_state.py",
+      "sha256": "576e0f362a39a790f64b9fc03b780be4e1647169096b2d4c22981a84ce12257e",
+      "lines": 156
+    },
+    {
+      "path": "app/hybrid_water/implicit_groundwater_trial.py",
+      "sha256": "a70339f0d6e94147c649887dfce3f96d3543fc10846f71f0e9782ce5e6bf21c9",
+      "lines": 68
+    },
+    {
+      "path": "app/hybrid_water/implicit_hydraulic_state.py",
+      "sha256": "c8bc9ee82792e35625ceda841feba8f53dbaae6821a5419aead9d9dcbae162d0",
+      "lines": 182
+    },
+    {
+      "path": "app/hybrid_water/implicit_interception_partition.py",
+      "sha256": "db663eeeb0975f4a88684e4b0a0fe93f6864fa1214960a7ecd574ab2e20b0e47",
+      "lines": 29
+    },
+    {
+      "path": "app/hybrid_water/implicit_model5_derivative.py",
+      "sha256": "f8b0e94fa520506df76acbb918a59a566eca7da0a181a149060dc7b14134f742",
+      "lines": 45
+    },
+    {
+      "path": "app/hybrid_water/implicit_pond_availability.py",
+      "sha256": "223c590f4006b6c39bd904930ba18ca9e08e3dbc4dbb5c76ae4395d05d4408cd",
+      "lines": 72
+    },
+    {
+      "path": "app/hybrid_water/implicit_pond_event.py",
+      "sha256": "1ac9fcc82508b5e792a5b79fccd03b459ed134fd56df41bc1af1dc28899fe622",
+      "lines": 55
+    },
+    {
+      "path": "app/hybrid_water/implicit_ria12_noheat_state.py",
+      "sha256": "a8ad5d3cb21a44666699a0b0a86b77908c3b55e18d16a5741abdd9b367d6dd32",
+      "lines": 139
+    },
+    {
+      "path": "app/hybrid_water/implicit_ria12_state.py",
+      "sha256": "061f7779f621b35ef1d4013aa620cdb6dd04cb1b5eeec271530195a3d6cbcb5f",
+      "lines": 139
+    },
+    {
+      "path": "app/hybrid_water/implicit_root_finalization.py",
+      "sha256": "15fa0188812fbd0f3d466d0740aa599a20e9653b25b7d7a52201d019506d9b2a",
+      "lines": 37
+    },
+    {
+      "path": "app/hybrid_water/implicit_saturation_derivative.py",
+      "sha256": "788ee154188c1fdbc0813260966e8be501b913d02567a9d0bb06eaabddde41a4",
+      "lines": 34
+    },
+    {
+      "path": "app/hybrid_water/implicit_snow_cde_root_carry.py",
+      "sha256": "e2606b30ebced5f4903068bb560dc0fe8fa4e1e868dc9348f2e8d30828004ac9",
+      "lines": 91
+    },
+    {
+      "path": "app/hybrid_water/implicit_snow_composition.py",
+      "sha256": "507ba5002cf6fca748e2bb9db5cc01171def264d5cd021f651aeedb8f7789141",
+      "lines": 18
+    },
+    {
+      "path": "app/hybrid_water/implicit_snow_interval.py",
+      "sha256": "f51d1f4449e2de193e86d163af4159ac00dc8c169edc124d5f858fec5a73a33f",
+      "lines": 75
+    },
+    {
+      "path": "app/hybrid_water/implicit_snow_root_carry.py",
+      "sha256": "d2cca37625694e14ff0fb5bc35f129e08201502e00e1a587a7ed4904d36d5990",
+      "lines": 85
+    },
+    {
+      "path": "app/hybrid_water/implicit_snow_source_guard.py",
+      "sha256": "c10b50ca24c7884708725ac42dbdab92197646496446761bc41059fd8e250095",
+      "lines": 145
+    },
+    {
+      "path": "app/hybrid_water/implicit_tabular_conductivity.py",
+      "sha256": "706cbcbb0c301591fc92a5719b7b4df52e40e6f3fdd2f038dce6c7cbd68864e2",
+      "lines": 75
+    },
+    {
+      "path": "app/hybrid_water/initial_profile_age.py",
+      "sha256": "a0074cf1f149c3f6fe7b9e5913e984a89010bf7485f7793dd0583af979187433",
+      "lines": 26
+    },
+    {
+      "path": "app/hybrid_water/initial_profile_calendar.py",
+      "sha256": "c7175e4e0e5ea8a623521c17f74423a397cd992430d607513430d02b3da5b6e4",
+      "lines": 68
+    },
+    {
+      "path": "app/hybrid_water/initial_profile_frost.py",
+      "sha256": "694335fcaa507719f5edc05642c9830f8ab31b6ea3d861b6415c13b4e08e5de3",
+      "lines": 31
+    },
+    {
+      "path": "app/hybrid_water/initial_profile_groundwater.py",
+      "sha256": "457582e4a69d5b3481c44d0a7d9027711c019e8b0ca1b7581956f9b94edb1c6d",
+      "lines": 31
+    },
+    {
+      "path": "app/hybrid_water/irrigation_forcing.py",
+      "sha256": "31ab585b73da0467601d568c21ead5525060e258455f90177b33749aca87c429",
+      "lines": 142
+    },
+    {
+      "path": "app/hybrid_water/irrigation_pulse_time.py",
+      "sha256": "1b7f7d6855b5ead34b33b8936bd79820dcc708cac856244749a28cc5d8709df3",
+      "lines": 35
+    },
+    {
+      "path": "app/hybrid_water/local_wetting_time.py",
+      "sha256": "e1adb5ceec83366b5235eb1219b388671c1b33566ea6899840a929367b25bcf1",
+      "lines": 65
+    },
+    {
+      "path": "app/hybrid_water/lower_boundary_receipt.py",
+      "sha256": "316dedcd6e8d91fc73aa1a8059cf06f778a69785b4cef8acb365b34fd1414c95",
+      "lines": 78
+    },
+    {
+      "path": "app/hybrid_water/micro_lookup_state.py",
+      "sha256": "52adefcfc80c0a3f27c463900566e9457ac8dba54ec8bfe6c4ae8640bdeb5f04",
+      "lines": 154
+    },
+    {
+      "path": "app/hybrid_water/model7_capacity.py",
+      "sha256": "fcb8514b80d7e8b85e0b4051e85a843918f5a4333a5f8667ccc22b11f9363080",
+      "lines": 84
+    },
+    {
+      "path": "app/hybrid_water/model7_terminal_water.py",
+      "sha256": "0ccd5a6851e65c6bcf9debabc16d1ea580dab7c8118c57836bf3e01e0a946e07",
+      "lines": 162
+    },
+    {
+      "path": "app/hybrid_water/ordinary_implicit_pond_switch.py",
+      "sha256": "3d4b3fb315e486c19695170210f28d8ca8181abb85b8326e22ce3254e51c5cd9",
+      "lines": 78
+    },
+    {
+      "path": "app/hybrid_water/ordinary_implicit_pond_tangent.py",
+      "sha256": "83f5702335dab874bd5be173cf92f32949fd3aa96c437e9196908c8e09af31b7",
+      "lines": 86
+    },
+    {
+      "path": "app/hybrid_water/ordinary_output_reset.py",
+      "sha256": "7d2d3cae66dba9827e216ca88d4c0c7329666c0df7b5bd4e6df4bd07a93144ca",
+      "lines": 186
+    },
+    {
+      "path": "app/hybrid_water/ordinary_pond_source_guard.py",
+      "sha256": "4cf1e12b40a6ab23a2f4a045af7890364b077eeed61705bd9647fe1646e753c2",
+      "lines": 155
+    },
+    {
+      "path": "app/hybrid_water/original_macro_policy.py",
+      "sha256": "14d05cf9083b00004ac9ae9690bf0e03c337fd2dec6aa843bc57247c2b3d7529",
+      "lines": 102
+    },
+    {
+      "path": "app/hybrid_water/original_output.py",
+      "sha256": "da0e828b2b8db15706a190b57e3fc3946428e967ab395fd2b64bd4f27195c20a",
+      "lines": 303
+    },
+    {
+      "path": "app/hybrid_water/original_output_aquifer.py",
+      "sha256": "2660018f28e4e5fefd3d6e8d6006531eeedeb75ad0bc68e6c42667dc36d9c3ff",
+      "lines": 187
+    },
+    {
+      "path": "app/hybrid_water/original_output_hysteresis.py",
+      "sha256": "f441eaf421ebff434ac59afa541893acfb72fec20eac052504680f3aabaec2b5",
+      "lines": 176
+    },
+    {
+      "path": "app/hybrid_water/original_output_thermal.py",
+      "sha256": "e4b067610dc24a39f44c3176ac64c808d037426a21d63d82ee09231b6a0a40f6",
+      "lines": 231
+    },
+    {
+      "path": "app/hybrid_water/original_pond_budget.py",
+      "sha256": "d26be410f79a2ce0d4c5f1968d79e08aeaf52f408896cf658e25da35b7365f34",
+      "lines": 14
+    },
+    {
+      "path": "app/hybrid_water/original_ria12.py",
+      "sha256": "2009698a503ae69ce2a34a89a9a8a6bf5d911e85773ace3d2e7e8ab37b1a8811",
+      "lines": 97
+    },
+    {
+      "path": "app/hybrid_water/original_ria12_boundary.py",
+      "sha256": "e1595ff0998f1ef65b92f860cbf9246ec2ebd42ca53ac8e560a5c0817fa96fcd",
+      "lines": 99
+    },
+    {
+      "path": "app/hybrid_water/original_ria12_corrected.py",
+      "sha256": "35ad7cb6b81e1270b89e89ab6e0d2a58091e24f4ef03de583e6a8b6314cfc438",
+      "lines": 121
+    },
+    {
+      "path": "app/hybrid_water/original_ria12_thermal.py",
+      "sha256": "52c0580a6f06b4286bfdba2ef69eafd84611ab279cd086cc4bb839120e1ff8b4",
+      "lines": 135
+    },
+    {
+      "path": "app/hybrid_water/original_tillage_checkpoint.py",
+      "sha256": "445095b0a2a4aa974ca41ef728520067d6877fb047097c3d97a90cf83b30ed89",
+      "lines": 139
+    },
+    {
+      "path": "app/hybrid_water/original_tillage_coupled_checkpoint.py",
+      "sha256": "41aa5295453a371eb7a019c3125607d9f8807569a0390d0eaebe4aa0da0739f3",
+      "lines": 265
+    },
+    {
+      "path": "app/hybrid_water/original_tillage_hydraulic_reference.py",
+      "sha256": "7d4c03d6a9d489ebaed68364f74043181aeea82dadfa891f0acf9eb64cffda34",
+      "lines": 71
+    },
+    {
+      "path": "app/hybrid_water/original_tillage_initial_checkpoint.py",
+      "sha256": "e82c97718164d89ce0220d77034b4fce9c67ef59068f80d24571078834a6697b",
+      "lines": 108
+    },
+    {
+      "path": "app/hybrid_water/original_tillage_matching_reference.py",
+      "sha256": "761c3ecc08dd4e4217d454e5d68ae447b8e7879673ef1702eb544eacfbab883f",
+      "lines": 30
+    },
+    {
+      "path": "app/hybrid_water/original_tillage_saturated_reference48.py",
+      "sha256": "4662e426f34bd8c8bdda9766cd498c15ea4d965b62f2c266a6736f74d69c2693",
+      "lines": 58
+    },
+    {
+      "path": "app/hybrid_water/original_tillage_texture_reference.py",
+      "sha256": "d11c4767f0122f2ffad78568ee36b967e8d2be4674def60a18108f9179a98aa5",
+      "lines": 87
+    },
+    {
+      "path": "app/hybrid_water/original_tillage_water_reference.py",
+      "sha256": "b8bd308c0e8d245ebf73e170ffafba3a688eccce85171bdb30c6302620588085",
+      "lines": 77
+    },
+    {
+      "path": "app/hybrid_water/original_tillage_workspace_checkpoint.py",
+      "sha256": "88ae5a1259af9300dab5b16d862ed4e84b22218811d298f8c102ed1cd6e33248",
+      "lines": 102
+    },
+    {
+      "path": "app/hybrid_water/oxygen_lookup_state.py",
+      "sha256": "c1e8241acae6069bbd4a941e448a203e70db3019c1e7c64d02ccee605b68dbba",
+      "lines": 88
+    },
+    {
+      "path": "app/hybrid_water/perstep_output_domain.py",
+      "sha256": "beb7bdf88a36ec32d66464ddc36da042a2ee7bbf623a1623ca46a92789ea0bda",
+      "lines": 183
+    },
+    {
+      "path": "app/hybrid_water/prescribed_head_flux_boundary.py",
+      "sha256": "d96221664fede5515c1b6d037e35d57c0ae6984c5b41ac06bec972845413dec5",
+      "lines": 168
+    },
+    {
+      "path": "app/hybrid_water/prescribed_history_boundary.py",
+      "sha256": "be28ce9b137bd9152d34db43b0062f207510e532eef1e389f4d5e39fa9a2c850",
+      "lines": 50
+    },
+    {
+      "path": "app/hybrid_water/prescribed_snow_boundary.py",
+      "sha256": "9b09b4993bff9d4956ed41d64e0742d1e9136e131000877308a66d3a2636eee0",
+      "lines": 49
+    },
+    {
+      "path": "app/hybrid_water/ria12_active_mean_limits.py",
+      "sha256": "0e58d1de5f515843b5d8234faaf639b4cc617a5f59c9f5c0a74695ff3542e98b",
+      "lines": 140
+    },
+    {
+      "path": "app/hybrid_water/ria12_active_state.py",
+      "sha256": "d95a2dd4317ecd9417c6f24a6707c5a66fd7d90329f8116b14c214e61ecef818",
+      "lines": 198
+    },
+    {
+      "path": "app/hybrid_water/ria12_aquifer_bracket_trial.py",
+      "sha256": "9401c971f8304f8d166e9c0f700589ae050c5b8e8daa6ee3943408ecdb9b74c1",
+      "lines": 115
+    },
+    {
+      "path": "app/hybrid_water/ria12_aquifer_stock_precision.py",
+      "sha256": "d7fd8fca8045028f9606d1671c42962ce6c8457ae512b1b862e37376ce22b599",
+      "lines": 109
+    },
+    {
+      "path": "app/hybrid_water/ria12_aquifer_stock_precision_v2.py",
+      "sha256": "0f28b355f44e16e3e96a482c7fa9b0cf32ee4b4ae90948cd7459b5dae351dd84",
+      "lines": 49
+    },
+    {
+      "path": "app/hybrid_water/ria12_aquifer_terminal_water.py",
+      "sha256": "3a67f8c9c4322d0f6ad7fbb57262f1cfe03693315bd2329de80ad3dbc38e44df",
+      "lines": 66
+    },
+    {
+      "path": "app/hybrid_water/ria12_detailed_weather.py",
+      "sha256": "fa88675a9066b75f54a44f975b186f0e26177c17d99a944d5500a1c24109c477",
+      "lines": 185
+    },
+    {
+      "path": "app/hybrid_water/ria12_event_closure.py",
+      "sha256": "4da84c90b5144f9b2b47ff53657e05865de49b7554fe89a3637a4cb26ae520c8",
+      "lines": 37
+    },
+    {
+      "path": "app/hybrid_water/ria12_water_polish.py",
+      "sha256": "b36e5a9b404018017341c1fced016add3739ceef214970b8d69420d4fb2407a9",
+      "lines": 63
+    },
+    {
+      "path": "app/hybrid_water/root_mass_reference.py",
+      "sha256": "22b434b6f49d89170889c97633b71a46b70d0641e382ed15dc7c7267b9c571b2",
+      "lines": 53
+    },
+    {
+      "path": "app/hybrid_water/scheduled_pond_state.py",
+      "sha256": "038044f7803ac3293e8b5a1b18d3dce8074468161f67316a38110345565c7e7e",
+      "lines": 17
+    },
+    {
+      "path": "app/hybrid_water/scheduled_subsurface_irrigation.py",
+      "sha256": "ddbbd7619665d35c1766aed24808cb74abe4f3c7d7c98a3c0564ca2cfb6f5bb7",
+      "lines": 34
+    },
+    {
+      "path": "app/hybrid_water/secondary_pond_source_guard.py",
+      "sha256": "d95430c17956ba5519b5e9f43bd18825bdf9c90f97227e5d34d3c88c5c72ee7a",
+      "lines": 15
+    },
+    {
+      "path": "app/hybrid_water/snow_undrained.py",
+      "sha256": "981ef532b9f9412a32a5994612a4d3a8a0036e31850dcb475ee6df96eba7caa8",
+      "lines": 96
+    },
+    {
+      "path": "app/hybrid_water/snow_undrained_build.py",
+      "sha256": "dd6aa3e9d108a9dc64b682d7daedc611e03a138fcdc114d7bafc147922de5c85",
+      "lines": 170
+    },
+    {
+      "path": "app/hybrid_water/snow_undrained_cde_positive.py",
+      "sha256": "6a57f9b34210788da47a2e1e4b242b724ec66d22a292a445c9efb4f2513151bc",
+      "lines": 13
+    },
+    {
+      "path": "app/hybrid_water/snow_undrained_source_guard.py",
+      "sha256": "bc86221c18bfc938c7f1ca252e1daad56e9c4c9b72faed45ab161c4ab697989b",
+      "lines": 270
+    },
+    {
+      "path": "app/hybrid_water/snow_undrained_state.py",
+      "sha256": "9e021cdc70e71a20eef21e1d04fecbd62f34069b324ef353b0cdc65a59857b1a",
+      "lines": 116
+    },
+    {
+      "path": "app/hybrid_water/snow_vapor_composition.py",
+      "sha256": "405521511accfc2af6132ec5068e346c66c4745b15aa4096e6a83423236960c8",
+      "lines": 86
+    },
+    {
+      "path": "app/hybrid_water/snow_water_groundwater.py",
+      "sha256": "51e66654c35eb820f1f7217b5cdd32728ebcba6f456668035b4e5adc6f1106f5",
+      "lines": 68
+    },
+    {
+      "path": "app/hybrid_water/snow_water_groundwater_build.py",
+      "sha256": "5e119ab7f9634cdc28b25e32d32670bef93e003a78a35e9eef0c6e452662d676",
+      "lines": 121
+    },
+    {
+      "path": "app/hybrid_water/snow_water_groundwater_source_guard.py",
+      "sha256": "bffdb578a383292fa46a3c7ab52fb17ecf0689e0feec30746ea6b74c1d74f25e",
+      "lines": 126
+    },
+    {
+      "path": "app/hybrid_water/snow_water_groundwater_state.py",
+      "sha256": "a8292876cf9bcb46a46342269f4b12a651738828078085b6312e7f748bf24613",
+      "lines": 80
+    },
+    {
+      "path": "app/hybrid_water/solute_step_policy.py",
+      "sha256": "3515eb5047391266afa4f5bbdffed23e97badfcf6982e3ba2066175bdbf69d9e",
+      "lines": 62
+    },
+    {
+      "path": "app/hybrid_water/surface_schedule.py",
+      "sha256": "ca273bfeb87a58cb72acd8d068f5ab74073123457a2e8b5b8cd0a14d907ede11",
+      "lines": 17
+    },
+    {
+      "path": "app/hybrid_water/thermal_carriers.py",
+      "sha256": "be3b10677406d17f300c0c4d4a39aed67982f91ec654dddb486c2c7d7e9c0e8c",
+      "lines": 102
+    },
+    {
+      "path": "app/hybrid_water/thermal_output_calendar.py",
+      "sha256": "44e4dc752f628f63df635bcceb49998b96e822de82575d37835250690c7b33a5",
+      "lines": 134
+    },
+    {
+      "path": "app/hybrid_water/thermal_output_clock.py",
+      "sha256": "bc791465c9b900e59082d2baf20f8d4d8b7afce28bf596804a500cf45c7fd5a3",
+      "lines": 231
+    },
+    {
+      "path": "app/hybrid_water/thermal_output_reset.py",
+      "sha256": "210d1422fe4d3f02f4d02d0d5003994f8d2e04ee971a0f3a5e897750ea0423d8",
+      "lines": 171
+    },
+    {
+      "path": "app/hybrid_water/thermal_output_step.py",
+      "sha256": "da0ae26f8c969d70b3116f9f76fb272fb0ef28434b8529d4bfee3d0ba06987c6",
+      "lines": 162
+    },
+    {
+      "path": "app/hybrid_water/tillage_weather53.py",
+      "sha256": "40e98d29aa0237f01db0d5b8e1e387270304c9b82e382b1073e641706223f40f",
+      "lines": 109
+    },
+    {
+      "path": "app/hybrid_water/tillage_weather54.py",
+      "sha256": "ec3274efaaa69a1576f04bef93ad94b53b1e5da1ae136f39c64ce41e4053ec63",
+      "lines": 121
+    },
+    {
+      "path": "app/hybrid_water/tillage_weather_dispatch54.py",
+      "sha256": "555cf1610dc0d92b3c94ac9d78bfdd95863d2b9d8da1c6f31b4aaa8731e22990",
+      "lines": 15
+    },
+    {
+      "path": "app/hybrid_water/time_event_closure.py",
+      "sha256": "58e665f9aaca7bd947500da480ef678bb19d9d9dfa40e88ceadedcf2aea201b7",
+      "lines": 30
+    },
+    {
+      "path": "app/hybrid_water/user_prepare.py",
+      "sha256": "920139702a9d689aaeab523b2812b830c6e4a22a6027f78763d3acc15d5c7256",
+      "lines": 146
+    },
+    {
+      "path": "app/hybrid_water/vapor_boundary_composition.py",
+      "sha256": "f9f688628b064a941cd74061a60173556c80b09d6665f10e5b5a8e1ced58799c",
+      "lines": 130
+    },
+    {
+      "path": "app/hybrid_water/weather_root_state.py",
+      "sha256": "a97499fdefe27752e77103ce94f46fb2a8068be716079313ee06d3a9d1cee7e2",
+      "lines": 147
+    },
+    {
+      "path": "app/hybrid_water/weather_terminal_receipt.py",
+      "sha256": "69f536c1e0422eb0e1eca257742f20fc47cf45f689e3a49907d5679ba63571e7",
+      "lines": 98
+    }
+  ],
+  "total_lines": 21532
+}

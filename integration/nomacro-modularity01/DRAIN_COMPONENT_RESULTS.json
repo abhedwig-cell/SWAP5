@@ -1,0 +1,78 @@
+{
+  "source_sha256": "48e4792acd0a129a6939008bd51e82f9fed4668fcf8d28d03da0bc6efe6944cc",
+  "literal_subroutine_sha256": "57ab5eb2e0ff66b00d8beab62ef1d27c8d049cc4da1c041d7e909a4573f0a352",
+  "source_body_rewritten": false,
+  "original_afgen_used": true,
+  "original_global_interface_replaced_by_explicit_fixture": true,
+  "full_trajectory_substep_fluxes_independently_recomputed": false,
+  "profiles": [
+    {
+      "optimization": "O0",
+      "compile_seconds": 0.43713909992948174,
+      "execution_seconds": 0.10485790017992258,
+      "command": [
+        "gfortran",
+        "-O0",
+        "-ffp-contract=off",
+        "-ffree-line-length-none",
+        "fixture.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\modularity-execution\\provider\\build\\ttutil-obj\\libttutil.a",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\modularity-execution\\drain-component-v2\\drain-O0.exe"
+      ],
+      "max_error_cm_day": 0.0,
+      "original_values": [
+        0.03333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        -0.0075,
+        0.0
+      ],
+      "independent_values": [
+        0.03333333333333333,
+        0,
+        0,
+        0,
+        -0.0075,
+        0
+      ],
+      "wrong_resistance_negative_detected": true,
+      "executable_sha256": "40e026b4c564b79a7ea39244bad1f99348b68650d8af1f09746ed16bb7774302"
+    },
+    {
+      "optimization": "O2",
+      "compile_seconds": 0.4427632000297308,
+      "execution_seconds": 0.1376299001276493,
+      "command": [
+        "gfortran",
+        "-O2",
+        "-ffp-contract=off",
+        "-ffree-line-length-none",
+        "fixture.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\modularity-execution\\provider\\build\\ttutil-obj\\libttutil.a",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a23116-4ee5-7922-9f1c-e6a43d5c7b4d-87c00548\\modularity-execution\\drain-component-v2\\drain-O2.exe"
+      ],
+      "max_error_cm_day": 0.0,
+      "original_values": [
+        0.03333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        -0.0075,
+        0.0
+      ],
+      "independent_values": [
+        0.03333333333333333,
+        0,
+        0,
+        0,
+        -0.0075,
+        0
+      ],
+      "wrong_resistance_negative_detected": true,
+      "executable_sha256": "d0f430583b15d1fd9d971fe36e63f410112bd6d3a1a212b3a32562430623183e"
+    }
+  ]
+}

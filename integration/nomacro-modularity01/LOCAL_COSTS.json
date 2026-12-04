@@ -1,0 +1,68 @@
+{
+  "provider_compile_seconds": 80.3725730003789,
+  "profiles": [
+    {
+      "profile": "tillage-O0",
+      "build_seconds": 18.938505299855024,
+      "build_reused": false,
+      "source_check_seconds": 2.3918677996844053,
+      "model_seconds": 6.36469200020656,
+      "cold_seconds": 2.5175171000882983,
+      "cold_windows": 3,
+      "primary_days": 35
+    },
+    {
+      "profile": "tillage-O2",
+      "build_seconds": 30.29276329977438,
+      "build_reused": false,
+      "source_check_seconds": 1.8235420999117196,
+      "model_seconds": 6.116563399787992,
+      "cold_seconds": 2.9054105994291604,
+      "cold_windows": 3,
+      "primary_days": 35
+    },
+    {
+      "profile": "crop-O0",
+      "build_seconds": 13.339057699777186,
+      "build_reused": false,
+      "source_check_seconds": 0.19804060040041804,
+      "model_seconds": 2.214887599926442,
+      "cold_seconds": 0.7912432998418808,
+      "cold_windows": 2,
+      "primary_days": 365
+    },
+    {
+      "profile": "crop-O2",
+      "build_seconds": 24.9339180001989,
+      "build_reused": false,
+      "source_check_seconds": 0.2207146999426186,
+      "model_seconds": 1.818539900239557,
+      "cold_seconds": 0.7154318001121283,
+      "cold_windows": 2,
+      "primary_days": 365
+    },
+    {
+      "profile": "crop-full-O0",
+      "build_seconds": 0,
+      "build_reused": true,
+      "source_check_seconds": 0.19569810014218092,
+      "model_seconds": 5.524020500015467,
+      "cold_seconds": 1.1544932001270354,
+      "cold_windows": 3,
+      "primary_days": 1096
+    },
+    {
+      "profile": "crop-full-O2",
+      "build_seconds": 0,
+      "build_reused": true,
+      "source_check_seconds": 0.1871068999171257,
+      "model_seconds": 5.380887300241739,
+      "cold_seconds": 1.2289368007332087,
+      "cold_windows": 3,
+      "primary_days": 1096
+    }
+  ],
+  "implementation_labour": "NOT_RECORDED",
+  "negative_controls_seconds": "Not separately instrumented; not asserted zero",
+  "canonical_admission_seconds": "Not performed for this isolated research branch"
+}

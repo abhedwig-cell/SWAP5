@@ -1,0 +1,881 @@
+{
+  "pin": "33000391f7a654756ba63d07b06fd9730536bb08",
+  "first_parent_records": [
+    {
+      "pr": 1849,
+      "merge": "33000391f7a654756ba63d07b06fd9730536bb08",
+      "time": "2026-12-04T09:58:40+01:00",
+      "subject": "Merge pull request #1849 from abhedwig-cell/codex/nomacro-external-coefficient-cde56",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/coefficient56_chemical.py",
+        "app/hybrid_water/coefficient56_chemical_state.py",
+        "app/hybrid_water/coefficient56_sorption_polish.py",
+        "app/hybrid_water/daily_coupling.py",
+        "app/hybrid_water/daily_host.py",
+        "app/hybrid_water/experimental_project.py",
+        "app/hybrid_water/external_coefficients55.py",
+        "app/hybrid_water/ordinary_pond_source_guard.py",
+        "app/hybrid_water/original_output.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/coefficient56_archive_science.py",
+        "tests/nomacro_drainage/coefficient56_checkpoint_science.py",
+        "tests/nomacro_drainage/coefficient56_cohort.py",
+        "tests/nomacro_drainage/coefficient56_feedback.py",
+        "tests/nomacro_drainage/coefficient56_inputs.py",
+        "tests/nomacro_drainage/coefficient56_integrated_native_controls.py",
+        "tests/nomacro_drainage/coefficient56_native_component.py",
+        "tests/nomacro_drainage/coefficient56_native_observe.py",
+        "tests/nomacro_drainage/coefficient56_native_stock_probe.py",
+        "tests/nomacro_drainage/coefficient56_parent_admission.py",
+        "tests/nomacro_drainage/coefficient56_portable.py",
+        "tests/nomacro_drainage/coefficient56_portable_science.py",
+        "tests/nomacro_drainage/coefficient56_public_transactions.py",
+        "tests/nomacro_drainage/coefficient56_qualification_from_git.py",
+        "tests/nomacro_drainage/coefficient56_sorption_component.py",
+        "tests/nomacro_drainage/coefficient56_sorption_driver.f90",
+        "tests/nomacro_drainage/coefficient56_source_inheritance.py",
+        "tests/nomacro_drainage/coefficient56_source_snapshot.py",
+        "tests/nomacro_drainage/coefficient56_verify.py",
+        "tests/nomacro_drainage/coefficient56_windows_qualification.py",
+        "tests/nomacro_drainage/coefficient56_windows_science.py",
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py"
+      ],
+      "total_changed_paths": 110
+    },
+    {
+      "pr": 1848,
+      "merge": "5a81ad9260fffcb4a6636714314481a4a8f87633",
+      "time": "2026-12-04T06:36:32+01:00",
+      "subject": "Merge qualified original external coefficient55 reader, exact derivative and restart",
+      "pr_identity_source": "Git history reconciled with admitted records and fetched issue metadata",
+      "production_paths": [
+        "app/hybrid_water/coefficient55_affine_polish.py",
+        "app/hybrid_water/coefficient55_groundwater_reader_bridge.py",
+        "app/hybrid_water/coefficient55_polish_source_bridge.py",
+        "app/hybrid_water/coefficient55_water_polish.py",
+        "app/hybrid_water/daily_coupling.py",
+        "app/hybrid_water/daily_host.py",
+        "app/hybrid_water/experimental_project.py",
+        "app/hybrid_water/external_coefficients55.py",
+        "app/hybrid_water/implicit_conductivity.py",
+        "app/hybrid_water/implicit_groundwater_state.py",
+        "app/hybrid_water/ordinary_pond_source_guard.py",
+        "app/hybrid_water/original_output.py",
+        "app/hybrid_water/ria12_detailed_weather.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/coefficient55_archive_science.py",
+        "tests/nomacro_drainage/coefficient55_checkpoint_science.py",
+        "tests/nomacro_drainage/coefficient55_cohort.py",
+        "tests/nomacro_drainage/coefficient55_existing_full.py",
+        "tests/nomacro_drainage/coefficient55_feedback.py",
+        "tests/nomacro_drainage/coefficient55_inputs.py",
+        "tests/nomacro_drainage/coefficient55_integrated_native_controls.py",
+        "tests/nomacro_drainage/coefficient55_model_science.py",
+        "tests/nomacro_drainage/coefficient55_native_component.py",
+        "tests/nomacro_drainage/coefficient55_native_observe.py",
+        "tests/nomacro_drainage/coefficient55_observe_original.py",
+        "tests/nomacro_drainage/coefficient55_original_reader.py",
+        "tests/nomacro_drainage/coefficient55_original_sampler.f90",
+        "tests/nomacro_drainage/coefficient55_parent_admission.py",
+        "tests/nomacro_drainage/coefficient55_portable.py",
+        "tests/nomacro_drainage/coefficient55_portable_science.py",
+        "tests/nomacro_drainage/coefficient55_public_transactions.py",
+        "tests/nomacro_drainage/coefficient55_resume_built.py",
+        "tests/nomacro_drainage/coefficient55_source_inheritance.py",
+        "tests/nomacro_drainage/coefficient55_source_snapshot.py",
+        "tests/nomacro_drainage/coefficient55_verify.py",
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py"
+      ],
+      "total_changed_paths": 104
+    },
+    {
+      "pr": 1847,
+      "merge": "1fe792db48772b4598e13a98a4fd9d12f5446a96",
+      "time": "2026-12-04T02:36:29+01:00",
+      "subject": "Merge original nonmacro tillage weather and boundary compositions54",
+      "pr_identity_source": "Git history reconciled with admitted records and fetched issue metadata",
+      "production_paths": [
+        "app/hybrid_water/active_tillage43.py",
+        "app/hybrid_water/active_tillage48_cauchy_polish.py",
+        "app/hybrid_water/daily_coupling.py",
+        "app/hybrid_water/daily_host.py",
+        "app/hybrid_water/experimental_project.py",
+        "app/hybrid_water/original_output.py",
+        "app/hybrid_water/ria12_detailed_weather.py",
+        "app/hybrid_water/tillage_weather54.py",
+        "app/hybrid_water/tillage_weather_dispatch54.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py",
+        "tests/nomacro_drainage/tillage_weather54_all_original_science.py",
+        "tests/nomacro_drainage/tillage_weather54_archive_science.py",
+        "tests/nomacro_drainage/tillage_weather54_ci_custody.py",
+        "tests/nomacro_drainage/tillage_weather54_cohort.py",
+        "tests/nomacro_drainage/tillage_weather54_compiled_refusals.py",
+        "tests/nomacro_drainage/tillage_weather54_context_mutants.py",
+        "tests/nomacro_drainage/tillage_weather54_host_science.py",
+        "tests/nomacro_drainage/tillage_weather54_interior_cohort.py",
+        "tests/nomacro_drainage/tillage_weather54_materialize.py",
+        "tests/nomacro_drainage/tillage_weather54_original_archive_science.py",
+        "tests/nomacro_drainage/tillage_weather54_original_discovery.py",
+        "tests/nomacro_drainage/tillage_weather54_original_validity.py",
+        "tests/nomacro_drainage/tillage_weather54_parent_admission.py",
+        "tests/nomacro_drainage/tillage_weather54_portable.py",
+        "tests/nomacro_drainage/tillage_weather54_portable_science.py",
+        "tests/nomacro_drainage/tillage_weather54_public_refusals.py",
+        "tests/nomacro_drainage/tillage_weather54_restore_inputs.py",
+        "tests/nomacro_drainage/tillage_weather54_root_science.py",
+        "tests/nomacro_drainage/tillage_weather54_source_inheritance.py",
+        "tests/nomacro_drainage/tillage_weather54_source_snapshot.py",
+        "tests/nomacro_drainage/tillage_weather54_transactions.py",
+        "tests/nomacro_drainage/tillage_weather54_verify.py",
+        "tests/nomacro_drainage/tillage_weather54_wider_cohort.py",
+        "tests/nomacro_drainage/tillage_weather54_wider_inputs.py",
+        "tests/nomacro_drainage/tillage_weather54_wider_original.py",
+        "tests/nomacro_drainage/tillage_weather54_wider_windows_science.py",
+        "tests/nomacro_drainage/tillage_weather54_windows_science.py"
+      ],
+      "total_changed_paths": 265
+    },
+    {
+      "pr": 1846,
+      "merge": "58b274617dfe98d53be86a6dfa539da6c3275f85",
+      "time": "2026-12-03T21:14:33+01:00",
+      "subject": "Compose original hourly weather and saved root stress with active nonmacro tillage (#1846)",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/active_tillage43.py",
+        "app/hybrid_water/daily_coupling.py",
+        "app/hybrid_water/daily_host.py",
+        "app/hybrid_water/experimental_project.py",
+        "app/hybrid_water/original_output.py",
+        "app/hybrid_water/ria12_detailed_weather.py",
+        "app/hybrid_water/tillage_weather53.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py",
+        "tests/nomacro_drainage/tillage_weather53_archive_science.py",
+        "tests/nomacro_drainage/tillage_weather53_ci_custody.py",
+        "tests/nomacro_drainage/tillage_weather53_cohort.py",
+        "tests/nomacro_drainage/tillage_weather53_compiled_refusals.py",
+        "tests/nomacro_drainage/tillage_weather53_constructor_bridge.py",
+        "tests/nomacro_drainage/tillage_weather53_host_science.py",
+        "tests/nomacro_drainage/tillage_weather53_materialize.py",
+        "tests/nomacro_drainage/tillage_weather53_original_science.py",
+        "tests/nomacro_drainage/tillage_weather53_parent_admission.py",
+        "tests/nomacro_drainage/tillage_weather53_portable.py",
+        "tests/nomacro_drainage/tillage_weather53_portable_science.py",
+        "tests/nomacro_drainage/tillage_weather53_public_refusals.py",
+        "tests/nomacro_drainage/tillage_weather53_reader_custody.py",
+        "tests/nomacro_drainage/tillage_weather53_readers.py",
+        "tests/nomacro_drainage/tillage_weather53_root_science.py",
+        "tests/nomacro_drainage/tillage_weather53_source_inheritance.py",
+        "tests/nomacro_drainage/tillage_weather53_source_snapshot.py",
+        "tests/nomacro_drainage/tillage_weather53_transactions.py",
+        "tests/nomacro_drainage/tillage_weather53_verify.py",
+        "tests/nomacro_drainage/tillage_weather53_windows_science.py"
+      ],
+      "total_changed_paths": 85
+    },
+    {
+      "pr": 1845,
+      "merge": "322cc1716fb2b17c1814bede659124979accc9eb",
+      "time": "2026-12-03T18:37:52+01:00",
+      "subject": "Merge pull request #1845 from abhedwig-cell/codex/nomacro-tillage-user-scope52",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/active_tillage43.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py",
+        "tests/nomacro_drainage/user_scope52_inputs.py",
+        "tests/nomacro_drainage/user_scope52_parent_admission.py",
+        "tests/nomacro_drainage/user_scope52_verify.py"
+      ],
+      "total_changed_paths": 20
+    },
+    {
+      "pr": 1844,
+      "merge": "f1274848b797eeccede0df9cac6a3a404be8d080",
+      "time": "2026-12-03T16:02:37+01:00",
+      "subject": "Merge pull request #1844 from abhedwig-cell/codex/nomacro-tillage-temperature51",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/active_tillage43.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/active_tillage51_ci_custody.py",
+        "tests/nomacro_drainage/active_tillage51_cohort.py",
+        "tests/nomacro_drainage/active_tillage51_cohort_archive_science.py",
+        "tests/nomacro_drainage/active_tillage51_materialize.py",
+        "tests/nomacro_drainage/active_tillage51_original_science.py",
+        "tests/nomacro_drainage/active_tillage51_parent_admission.py",
+        "tests/nomacro_drainage/active_tillage51_portable.py",
+        "tests/nomacro_drainage/active_tillage51_portable_archive_science.py",
+        "tests/nomacro_drainage/active_tillage51_reader_custody.py",
+        "tests/nomacro_drainage/active_tillage51_reader_portability.py",
+        "tests/nomacro_drainage/active_tillage51_runtime.py",
+        "tests/nomacro_drainage/active_tillage51_source_inheritance.py",
+        "tests/nomacro_drainage/active_tillage51_source_snapshot.py",
+        "tests/nomacro_drainage/active_tillage51_temperature_science.py",
+        "tests/nomacro_drainage/active_tillage51_verify.py",
+        "tests/nomacro_drainage/active_tillage51_windows_archive_science.py",
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py"
+      ],
+      "total_changed_paths": 51
+    },
+    {
+      "pr": 1843,
+      "merge": "7292fd16383dbcee11486167006eb3e21c723d92",
+      "time": "2026-12-03T13:17:44+01:00",
+      "subject": "Merge pull request #1843 from abhedwig-cell/codex/nomacro-tillage-boundary50",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/active_tillage43.py",
+        "app/hybrid_water/prescribed_head_flux_boundary.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/boundary_unit50_base_archive_science.py",
+        "tests/nomacro_drainage/boundary_unit50_base_cohort.py",
+        "tests/nomacro_drainage/boundary_unit50_ci_custody.py",
+        "tests/nomacro_drainage/boundary_unit50_discovery_science.py",
+        "tests/nomacro_drainage/boundary_unit50_inline_archive_science.py",
+        "tests/nomacro_drainage/boundary_unit50_inline_cohort.py",
+        "tests/nomacro_drainage/boundary_unit50_materialize.py",
+        "tests/nomacro_drainage/boundary_unit50_parent_admission.py",
+        "tests/nomacro_drainage/boundary_unit50_portable.py",
+        "tests/nomacro_drainage/boundary_unit50_portable_archive_science.py",
+        "tests/nomacro_drainage/boundary_unit50_public.py",
+        "tests/nomacro_drainage/boundary_unit50_runtime.py",
+        "tests/nomacro_drainage/boundary_unit50_source_inheritance.py",
+        "tests/nomacro_drainage/boundary_unit50_source_snapshot.py",
+        "tests/nomacro_drainage/boundary_unit50_verify.py",
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py"
+      ],
+      "total_changed_paths": 52
+    },
+    {
+      "pr": 1842,
+      "merge": "a9bd0da1098b3c5641934bd768ae6ebbca499db9",
+      "time": "2026-12-03T10:16:08+01:00",
+      "subject": "Merge pull request #1842 from abhedwig-cell/codex/nomacro-tillage-depth49",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/active_tillage43.py",
+        "app/hybrid_water/active_tillage49_depths.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/active_tillage49_ci_custody.py",
+        "tests/nomacro_drainage/active_tillage49_compiled_refusals.py",
+        "tests/nomacro_drainage/active_tillage49_focused_cohort.py",
+        "tests/nomacro_drainage/active_tillage49_host_science.py",
+        "tests/nomacro_drainage/active_tillage49_materialize.py",
+        "tests/nomacro_drainage/active_tillage49_original_depth_science.py",
+        "tests/nomacro_drainage/active_tillage49_parent_admission.py",
+        "tests/nomacro_drainage/active_tillage49_portable.py",
+        "tests/nomacro_drainage/active_tillage49_portable_archive_science.py",
+        "tests/nomacro_drainage/active_tillage49_runtime.py",
+        "tests/nomacro_drainage/active_tillage49_source_inheritance.py",
+        "tests/nomacro_drainage/active_tillage49_source_snapshot.py",
+        "tests/nomacro_drainage/active_tillage49_transactions.py",
+        "tests/nomacro_drainage/active_tillage49_verify.py",
+        "tests/nomacro_drainage/active_tillage49_windows_archive_science.py",
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py"
+      ],
+      "total_changed_paths": 67
+    },
+    {
+      "pr": 1841,
+      "merge": "2bac2eb673ce830d43f5fe51b58d28ad52b0274e",
+      "time": "2026-12-03T05:40:07+01:00",
+      "subject": "Merge pull request #1841 from abhedwig-cell/codex/nomacro-tillage-boundary48",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/active_tillage43.py",
+        "app/hybrid_water/active_tillage48_cauchy_polish.py",
+        "app/hybrid_water/active_tillage48_pond_polish.py",
+        "app/hybrid_water/active_tillage48_water_polish.py",
+        "app/hybrid_water/daily_coupling.py",
+        "app/hybrid_water/daily_host.py",
+        "app/hybrid_water/experimental_project.py",
+        "app/hybrid_water/original_output.py",
+        "app/hybrid_water/original_tillage_saturated_reference48.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/active_tillage48_base_public.py",
+        "tests/nomacro_drainage/active_tillage48_ci_custody.py",
+        "tests/nomacro_drainage/active_tillage48_coherent_cohort.py",
+        "tests/nomacro_drainage/active_tillage48_cohort.py",
+        "tests/nomacro_drainage/active_tillage48_compiled_refusals.py",
+        "tests/nomacro_drainage/active_tillage48_current_reader.py",
+        "tests/nomacro_drainage/active_tillage48_host_archives.py",
+        "tests/nomacro_drainage/active_tillage48_host_science.py",
+        "tests/nomacro_drainage/active_tillage48_inputs.py",
+        "tests/nomacro_drainage/active_tillage48_materialize.py",
+        "tests/nomacro_drainage/active_tillage48_parent_admission.py",
+        "tests/nomacro_drainage/active_tillage48_portable.py",
+        "tests/nomacro_drainage/active_tillage48_portable_control_science.py",
+        "tests/nomacro_drainage/active_tillage48_portable_controls.py",
+        "tests/nomacro_drainage/active_tillage48_previous_source_science.py",
+        "tests/nomacro_drainage/active_tillage48_public_refusals.py",
+        "tests/nomacro_drainage/active_tillage48_reference_science.py",
+        "tests/nomacro_drainage/active_tillage48_remaining_windows.py",
+        "tests/nomacro_drainage/active_tillage48_resume_boundary_cohort.py",
+        "tests/nomacro_drainage/active_tillage48_runtime.py",
+        "tests/nomacro_drainage/active_tillage48_transactions.py",
+        "tests/nomacro_drainage/active_tillage48_verify.py",
+        "tests/nomacro_drainage/active_tillage48_windows_control_science.py",
+        "tests/nomacro_drainage/active_tillage48_windows_controls.py",
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py",
+        "tests/nomacro_drainage/original_tillage_saturated48_probe.py"
+      ],
+      "total_changed_paths": 232
+    },
+    {
+      "pr": 1840,
+      "merge": "a49169998b7460cfd72d248b5a450129bad7178f",
+      "time": "2026-12-02T21:54:45+01:00",
+      "subject": "Merge pull request #1840 from abhedwig-cell/codex/nomacro-tillage-calendar-depth47",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/active_tillage43.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/active_tillage47_batch.py",
+        "tests/nomacro_drainage/active_tillage47_ci_custody.py",
+        "tests/nomacro_drainage/active_tillage47_control_science.py",
+        "tests/nomacro_drainage/active_tillage47_current_reader.py",
+        "tests/nomacro_drainage/active_tillage47_host_archives.py",
+        "tests/nomacro_drainage/active_tillage47_host_science.py",
+        "tests/nomacro_drainage/active_tillage47_inputs.py",
+        "tests/nomacro_drainage/active_tillage47_parent_admission.py",
+        "tests/nomacro_drainage/active_tillage47_portable_controls.py",
+        "tests/nomacro_drainage/active_tillage47_portable_deep_reader.py",
+        "tests/nomacro_drainage/active_tillage47_portable_provider.py",
+        "tests/nomacro_drainage/active_tillage47_public_refusals.py",
+        "tests/nomacro_drainage/active_tillage47_runtime.py",
+        "tests/nomacro_drainage/active_tillage47_transactions.py",
+        "tests/nomacro_drainage/active_tillage47_verify.py",
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py"
+      ],
+      "total_changed_paths": 50
+    },
+    {
+      "pr": 1839,
+      "merge": "90e18e06c81900bc385bf6d4f5201005d5749cfa",
+      "time": "2026-12-02T20:32:46+01:00",
+      "subject": "Merge pull request #1839 from abhedwig-cell/codex/nomacro-tillage-uniform46",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/active_tillage43.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/active_tillage46_batch.py",
+        "tests/nomacro_drainage/active_tillage46_control_science.py",
+        "tests/nomacro_drainage/active_tillage46_host_archives.py",
+        "tests/nomacro_drainage/active_tillage46_host_science.py",
+        "tests/nomacro_drainage/active_tillage46_inputs.py",
+        "tests/nomacro_drainage/active_tillage46_parent_admission.py",
+        "tests/nomacro_drainage/active_tillage46_portable_controls.py",
+        "tests/nomacro_drainage/active_tillage46_portable_deep_reader.py",
+        "tests/nomacro_drainage/active_tillage46_portable_provider.py",
+        "tests/nomacro_drainage/active_tillage46_public_refusals.py",
+        "tests/nomacro_drainage/active_tillage46_runtime.py",
+        "tests/nomacro_drainage/active_tillage46_transactions.py",
+        "tests/nomacro_drainage/active_tillage46_verify.py",
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py"
+      ],
+      "total_changed_paths": 42
+    },
+    {
+      "pr": 1838,
+      "merge": "4847907ec058c851b08d77a8e500fb205a3a13d3",
+      "time": "2026-12-02T17:37:46+01:00",
+      "subject": "Merge pull request #1838 from abhedwig-cell/codex/nomacro-tillage-horizons45",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/active_tillage43.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/active_tillage45_batch.py",
+        "tests/nomacro_drainage/active_tillage45_control_science.py",
+        "tests/nomacro_drainage/active_tillage45_host_archives.py",
+        "tests/nomacro_drainage/active_tillage45_host_science.py",
+        "tests/nomacro_drainage/active_tillage45_inputs.py",
+        "tests/nomacro_drainage/active_tillage45_parent_admission.py",
+        "tests/nomacro_drainage/active_tillage45_portable_controls.py",
+        "tests/nomacro_drainage/active_tillage45_portable_deep_reader.py",
+        "tests/nomacro_drainage/active_tillage45_portable_provider.py",
+        "tests/nomacro_drainage/active_tillage45_public_refusals.py",
+        "tests/nomacro_drainage/active_tillage45_runtime.py",
+        "tests/nomacro_drainage/active_tillage45_transactions.py",
+        "tests/nomacro_drainage/active_tillage45_verify.py",
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py"
+      ],
+      "total_changed_paths": 40
+    },
+    {
+      "pr": 1837,
+      "merge": "c56816e33e831470cf1ece797b49ca45b60bd067",
+      "time": "2026-12-02T15:56:32+01:00",
+      "subject": "Merge pull request #1837 from abhedwig-cell/codex/nomacro-tillage-multitype44",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/active_tillage43.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/active_tillage44_batch.py",
+        "tests/nomacro_drainage/active_tillage44_control_science.py",
+        "tests/nomacro_drainage/active_tillage44_host_archives.py",
+        "tests/nomacro_drainage/active_tillage44_host_science.py",
+        "tests/nomacro_drainage/active_tillage44_inputs.py",
+        "tests/nomacro_drainage/active_tillage44_parent_admission.py",
+        "tests/nomacro_drainage/active_tillage44_portable_controls.py",
+        "tests/nomacro_drainage/active_tillage44_portable_deep_reader.py",
+        "tests/nomacro_drainage/active_tillage44_portable_provider.py",
+        "tests/nomacro_drainage/active_tillage44_public_refusals.py",
+        "tests/nomacro_drainage/active_tillage44_runtime.py",
+        "tests/nomacro_drainage/active_tillage44_transactions.py",
+        "tests/nomacro_drainage/active_tillage44_verify.py",
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py"
+      ],
+      "total_changed_paths": 40
+    },
+    {
+      "pr": 1836,
+      "merge": "acc76e66f62f85d0dce97d4d58d8734420762c78",
+      "time": "2026-12-02T14:25:41+01:00",
+      "subject": "Merge pull request #1836 from abhedwig-cell/codex/nomacro-tillage-active43",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/active_tillage43.py",
+        "app/hybrid_water/daily_coupling.py",
+        "app/hybrid_water/daily_host.py",
+        "app/hybrid_water/experimental_project.py",
+        "app/hybrid_water/original_output.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/active_tillage43_batch.py",
+        "tests/nomacro_drainage/active_tillage43_control_science.py",
+        "tests/nomacro_drainage/active_tillage43_host_archives.py",
+        "tests/nomacro_drainage/active_tillage43_host_science.py",
+        "tests/nomacro_drainage/active_tillage43_inputs.py",
+        "tests/nomacro_drainage/active_tillage43_parent_admission.py",
+        "tests/nomacro_drainage/active_tillage43_portable_controls.py",
+        "tests/nomacro_drainage/active_tillage43_portable_deep_reader.py",
+        "tests/nomacro_drainage/active_tillage43_portable_preflight.py",
+        "tests/nomacro_drainage/active_tillage43_portable_provider.py",
+        "tests/nomacro_drainage/active_tillage43_preflight_science.py",
+        "tests/nomacro_drainage/active_tillage43_public_refusals.py",
+        "tests/nomacro_drainage/active_tillage43_runtime.py",
+        "tests/nomacro_drainage/active_tillage43_source_bridges.py",
+        "tests/nomacro_drainage/active_tillage43_transactions.py",
+        "tests/nomacro_drainage/active_tillage43_verify.py",
+        "tests/nomacro_drainage/active_tillage43_windows_controls.py",
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py"
+      ],
+      "total_changed_paths": 82
+    },
+    {
+      "pr": 1835,
+      "merge": "917126076a371ab8f4a0cf1ad89fa5c910dd0656",
+      "time": "2026-12-02T11:20:20+01:00",
+      "subject": "Merge pull request #1835 from abhedwig-cell/codex/nomacro-ria12-detailed-weather42",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/daily_coupling.py",
+        "app/hybrid_water/daily_host.py",
+        "app/hybrid_water/experimental_project.py",
+        "app/hybrid_water/original_output.py",
+        "app/hybrid_water/ria12_active_state.py",
+        "app/hybrid_water/ria12_detailed_weather.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py",
+        "tests/nomacro_drainage/ria12_detailed_weather42_archive_science.py",
+        "tests/nomacro_drainage/ria12_detailed_weather42_batch.py",
+        "tests/nomacro_drainage/ria12_detailed_weather42_inputs.py",
+        "tests/nomacro_drainage/ria12_detailed_weather42_layout.py",
+        "tests/nomacro_drainage/ria12_detailed_weather42_native_controls.py",
+        "tests/nomacro_drainage/ria12_detailed_weather42_parent_admission.py",
+        "tests/nomacro_drainage/ria12_detailed_weather42_root_component.py",
+        "tests/nomacro_drainage/ria12_detailed_weather42_runtime.py",
+        "tests/nomacro_drainage/ria12_detailed_weather42_science.py",
+        "tests/nomacro_drainage/ria12_detailed_weather42_transactions.py",
+        "tests/nomacro_drainage/ria12_detailed_weather42_verify.py"
+      ],
+      "total_changed_paths": 62
+    },
+    {
+      "pr": 1834,
+      "merge": "be576dd85e48e7d61366231c1bc5743c7238d0d7",
+      "time": "2026-12-02T07:20:26+01:00",
+      "subject": "Merge pull request #1834 from abhedwig-cell/codex/nomacro-aquifer-stock-precision40",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/aquifer_committed_water_reference.py",
+        "app/hybrid_water/aquifer_stock_precision_reference.py",
+        "app/hybrid_water/daily_coupling.py",
+        "app/hybrid_water/daily_host.py",
+        "app/hybrid_water/experimental_project.py",
+        "app/hybrid_water/ria12_aquifer_bracket_trial.py",
+        "app/hybrid_water/ria12_aquifer_stock_precision.py",
+        "app/hybrid_water/ria12_aquifer_stock_precision_v2.py",
+        "app/hybrid_water/ria12_aquifer_terminal_water.py",
+        "app/hybrid_water/ria12_water_polish.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/aquifer_exchange29_ledger.py",
+        "tests/nomacro_drainage/aquifer_stock_precision40_parent_admission.py",
+        "tests/nomacro_drainage/aquifer_stock_precision40_ubuntu_box_audit.py",
+        "tests/nomacro_drainage/aquifer_stock_precision40_ubuntu_host_audit.py",
+        "tests/nomacro_drainage/aquifer_stock_precision40_verify.py",
+        "tests/nomacro_drainage/aquifer_stock_precision40_windows_box_audit.py",
+        "tests/nomacro_drainage/aquifer_stock_precision40_windows_host_audit.py",
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py"
+      ],
+      "total_changed_paths": 141
+    },
+    {
+      "pr": 1833,
+      "merge": "e59b1d01296579f7c5eb539d0a2e94d4510afb3a",
+      "time": "2026-12-02T04:32:53+01:00",
+      "subject": "Merge pull request #1833 from abhedwig-cell/codex/nomacro-tillage-composition38",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/original_tillage_texture_reference.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py",
+        "tests/nomacro_drainage/original_tillage_composition38_archive_audit.py",
+        "tests/nomacro_drainage/original_tillage_composition38_native_audit.py",
+        "tests/nomacro_drainage/original_tillage_composition38_portable_archive_audit.py",
+        "tests/nomacro_drainage/original_tillage_composition38_process_probe.py",
+        "tests/nomacro_drainage/original_tillage_composition38_source_capsule.py",
+        "tests/nomacro_drainage/original_tillage_composition38_state_probe.py",
+        "tests/nomacro_drainage/original_tillage_composition38_texture_probe.py",
+        "tests/nomacro_drainage/original_tillage_composition38_texture_witness.py",
+        "tests/nomacro_drainage/original_tillage_composition38_weighted_witness.py",
+        "tests/nomacro_drainage/tillage_composition38_parent_admission.py",
+        "tests/nomacro_drainage/tillage_composition38_verify.py"
+      ],
+      "total_changed_paths": 42
+    },
+    {
+      "pr": 1832,
+      "merge": "aee2cc20a384c619fdf030c6d40dad8300ac9b64",
+      "time": "2026-12-02T03:16:35+01:00",
+      "subject": "Merge pull request #1832 from abhedwig-cell/codex/nomacro-tillage-hydraulic37",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/original_tillage_hydraulic_reference.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py",
+        "tests/nomacro_drainage/original_tillage_hydraulic37_archive_audit.py",
+        "tests/nomacro_drainage/original_tillage_hydraulic37_discovery.py",
+        "tests/nomacro_drainage/original_tillage_hydraulic37_native_audit.py",
+        "tests/nomacro_drainage/original_tillage_hydraulic37_portable_archive_audit.py",
+        "tests/nomacro_drainage/original_tillage_hydraulic37_probe.py",
+        "tests/nomacro_drainage/original_tillage_hydraulic37_source_capsule.py",
+        "tests/nomacro_drainage/original_tillage_hydraulic37_state_probe.py",
+        "tests/nomacro_drainage/tillage_hydraulic37_parent_admission.py",
+        "tests/nomacro_drainage/tillage_hydraulic37_verify.py"
+      ],
+      "total_changed_paths": 39
+    },
+    {
+      "pr": 1831,
+      "merge": "5b0ad34f91e5c708393b1efc9b1074302a179368",
+      "time": "2026-12-02T02:21:12+01:00",
+      "subject": "Merge pull request #1831 from abhedwig-cell/codex/nomacro-tillage-coupled-process36",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/original_tillage_coupled_checkpoint.py",
+        "app/hybrid_water/original_tillage_water_reference.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py",
+        "tests/nomacro_drainage/original_tillage_coupled36_archive_audit.py",
+        "tests/nomacro_drainage/original_tillage_coupled36_discovery.py",
+        "tests/nomacro_drainage/original_tillage_coupled36_portable_archive_audit.py",
+        "tests/nomacro_drainage/original_tillage_coupled36_source_capsule.py",
+        "tests/nomacro_drainage/original_tillage_coupled36_state_probe.py",
+        "tests/nomacro_drainage/original_tillage_water_archive_audit.py",
+        "tests/nomacro_drainage/tillage_coupled36_parent_admission.py",
+        "tests/nomacro_drainage/tillage_coupled36_verify.py"
+      ],
+      "total_changed_paths": 44
+    },
+    {
+      "pr": 1830,
+      "merge": "849ed71815766193839f91cfb3fc3fcda0cf46d2",
+      "time": "2026-12-02T00:41:32+01:00",
+      "subject": "Merge pull request #1830 from abhedwig-cell/codex/nomacro-tillage-matching-reference35",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/original_tillage_matching_reference.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py",
+        "tests/nomacro_drainage/original_tillage_matching_reference_archive_audit.py",
+        "tests/nomacro_drainage/original_tillage_matching_reference_portable_archive_audit.py",
+        "tests/nomacro_drainage/original_tillage_matching_reference_probe.py",
+        "tests/nomacro_drainage/tillage_matching35_parent_admission.py",
+        "tests/nomacro_drainage/tillage_matching35_verify.py"
+      ],
+      "total_changed_paths": 32
+    },
+    {
+      "pr": 1829,
+      "merge": "b9200802b93ff8d9bbbdf5d078c28052a11e6dff",
+      "time": "2026-12-01T23:49:48+01:00",
+      "subject": "Merge complete original tillage workspace native component",
+      "pr_identity_source": "Git history reconciled with admitted records and fetched issue metadata",
+      "production_paths": [
+        "app/hybrid_water/original_tillage_initial_checkpoint.py",
+        "app/hybrid_water/original_tillage_workspace_checkpoint.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py",
+        "tests/nomacro_drainage/original_tillage_workspace_portable_archive_audit.py",
+        "tests/nomacro_drainage/original_tillage_workspace_state_archive_audit.py",
+        "tests/nomacro_drainage/original_tillage_workspace_state_probe.py",
+        "tests/nomacro_drainage/tillage_workspace34_parent_admission.py",
+        "tests/nomacro_drainage/tillage_workspace34_verify.py"
+      ],
+      "total_changed_paths": 30
+    },
+    {
+      "pr": 1828,
+      "merge": "ec3242c2f5b2036c6ccd20a122b6b268ccda7838",
+      "time": "2026-12-01T22:58:10+01:00",
+      "subject": "Merge original optional SWDIVIDE support and qualified source custody",
+      "pr_identity_source": "Git history reconciled with admitted records and fetched issue metadata",
+      "production_paths": [
+        "app/hybrid_water/daily_host.py",
+        "app/hybrid_water/experimental_project.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py",
+        "tests/nomacro_drainage/optional_selector33_archives.py",
+        "tests/nomacro_drainage/optional_selector33_current_source.py",
+        "tests/nomacro_drainage/optional_selector33_parent_admission.py",
+        "tests/nomacro_drainage/optional_selector33_verify.py",
+        "tests/nomacro_drainage/original_optional_selector33_archive_audit.py",
+        "tests/nomacro_drainage/original_optional_selector33_portable_archive_audit.py",
+        "tests/nomacro_drainage/original_optional_selector33_probe.py",
+        "tests/nomacro_drainage/original_optional_selector33_restore_inputs.py",
+        "tests/nomacro_drainage/original_optional_selector33_runtime.py",
+        "tests/nomacro_drainage/original_optional_selector33_source.py"
+      ],
+      "total_changed_paths": 50
+    },
+    {
+      "pr": 1827,
+      "merge": "63a6b5741dbd9ddb551025f4aceedfa32794f131",
+      "time": "2026-12-01T16:38:35+01:00",
+      "subject": "Merge qualified explicit original root concentration correction and native integration",
+      "pr_identity_source": "Git history reconciled with admitted records and fetched issue metadata",
+      "production_paths": [
+        "app/hybrid_water/daily_coupling.py",
+        "app/hybrid_water/daily_host.py",
+        "app/hybrid_water/experimental_project.py",
+        "app/hybrid_water/root_mass_reference.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py",
+        "tests/nomacro_drainage/root_mass_reference28_archive_science.py",
+        "tests/nomacro_drainage/root_mass_reference28_inherited.py",
+        "tests/nomacro_drainage/root_mass_reference28_inputs.py",
+        "tests/nomacro_drainage/root_mass_reference28_local.py",
+        "tests/nomacro_drainage/root_mass_reference28_preserve.py",
+        "tests/nomacro_drainage/root_mass_reference28_science.py",
+        "tests/nomacro_drainage/root_mass_reference28_source.py",
+        "tests/nomacro_drainage/root_mass_reference28_source_inverse.py",
+        "tests/nomacro_drainage/root_mass_reference28_verify.py",
+        "tests/nomacro_drainage/root_mass_reference28_windows_science.py"
+      ],
+      "total_changed_paths": 81
+    },
+    {
+      "pr": 1826,
+      "merge": "03ed8c1158115a7d949c5b9ab1abb551bd438af3",
+      "time": "2026-12-01T13:32:57+01:00",
+      "subject": "Merge pull request #1826 from abhedwig-cell/codex/nomacro-ria-aquifer-composition27",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/daily_host.py",
+        "app/hybrid_water/original_output_aquifer.py",
+        "app/hybrid_water/ria12_active_aquifer_native.f90",
+        "app/hybrid_water/ria12_active_state.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py",
+        "tests/nomacro_drainage/ria12_active_native_layout.py",
+        "tests/nomacro_drainage/ria12_aquifer_composition_accepted_programs.py",
+        "tests/nomacro_drainage/ria12_aquifer_composition_archive_science.py",
+        "tests/nomacro_drainage/ria12_aquifer_composition_batch.py",
+        "tests/nomacro_drainage/ria12_aquifer_composition_custody.py",
+        "tests/nomacro_drainage/ria12_aquifer_composition_inherited.py",
+        "tests/nomacro_drainage/ria12_aquifer_composition_inputs.py",
+        "tests/nomacro_drainage/ria12_aquifer_composition_native.py",
+        "tests/nomacro_drainage/ria12_aquifer_composition_preflight.py",
+        "tests/nomacro_drainage/ria12_aquifer_composition_preflight_science.py",
+        "tests/nomacro_drainage/ria12_aquifer_composition_restore_inputs.py",
+        "tests/nomacro_drainage/ria12_aquifer_composition_restore_runtime.py",
+        "tests/nomacro_drainage/ria12_aquifer_composition_science.py",
+        "tests/nomacro_drainage/ria12_aquifer_composition_source_inverse.py",
+        "tests/nomacro_drainage/ria12_aquifer_composition_transaction_science.py",
+        "tests/nomacro_drainage/ria12_aquifer_composition_transactions.py",
+        "tests/nomacro_drainage/ria12_aquifer_composition_verify.py",
+        "tests/nomacro_drainage/ria12_temperature_routes_native_controls.py"
+      ],
+      "total_changed_paths": 86
+    },
+    {
+      "pr": 1824,
+      "merge": "306589fea3353cde0fe61d04d018d3bf93cef759",
+      "time": "2026-12-01T10:26:19+01:00",
+      "subject": "Admit original inactive aquifer cards for active-RIA water",
+      "pr_identity_source": "Git history reconciled with admitted records and fetched issue metadata",
+      "production_paths": [
+        "app/hybrid_water/original_output.py",
+        "app/hybrid_water/original_output_thermal.py",
+        "app/hybrid_water/ria12_active_state.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py",
+        "tests/nomacro_drainage/ria12_inactive_aquifer_accepted_prefixes.py",
+        "tests/nomacro_drainage/ria12_inactive_aquifer_archive_science.py",
+        "tests/nomacro_drainage/ria12_inactive_aquifer_custody.py",
+        "tests/nomacro_drainage/ria12_inactive_aquifer_inherited.py",
+        "tests/nomacro_drainage/ria12_inactive_aquifer_inputs.py",
+        "tests/nomacro_drainage/ria12_inactive_aquifer_native_batch.py",
+        "tests/nomacro_drainage/ria12_inactive_aquifer_portable_provider.py",
+        "tests/nomacro_drainage/ria12_inactive_aquifer_preflight.py",
+        "tests/nomacro_drainage/ria12_inactive_aquifer_science.py",
+        "tests/nomacro_drainage/ria12_inactive_aquifer_source_inverse.py",
+        "tests/nomacro_drainage/ria12_inactive_aquifer_verify.py"
+      ],
+      "total_changed_paths": 45
+    },
+    {
+      "pr": 1823,
+      "merge": "b574e1b677ceead5a80ccafb0bf28c3d9b571a4c",
+      "time": "2026-12-01T08:33:31+01:00",
+      "subject": "Merge pull request #1823 from abhedwig-cell/codex/nomacro-temperature-composition25-current",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/daily_host.py",
+        "app/hybrid_water/donor_sources.py",
+        "app/hybrid_water/experimental_project.py",
+        "app/hybrid_water/original_output_thermal.py",
+        "app/hybrid_water/ria12_active_native.f90",
+        "app/hybrid_water/ria12_active_state.py",
+        "app/hybrid_water/ria12_event_closure.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py",
+        "tests/nomacro_drainage/ria12_temperature_routes_accepted_platform.py",
+        "tests/nomacro_drainage/ria12_temperature_routes_batch.py",
+        "tests/nomacro_drainage/ria12_temperature_routes_component.py",
+        "tests/nomacro_drainage/ria12_temperature_routes_component_science.py",
+        "tests/nomacro_drainage/ria12_temperature_routes_context_archive_science.py",
+        "tests/nomacro_drainage/ria12_temperature_routes_context_science.py",
+        "tests/nomacro_drainage/ria12_temperature_routes_custody.py",
+        "tests/nomacro_drainage/ria12_temperature_routes_feedback.py",
+        "tests/nomacro_drainage/ria12_temperature_routes_inherited.py",
+        "tests/nomacro_drainage/ria12_temperature_routes_inputs.py",
+        "tests/nomacro_drainage/ria12_temperature_routes_native_controls.py",
+        "tests/nomacro_drainage/ria12_temperature_routes_parent_feedback.py",
+        "tests/nomacro_drainage/ria12_temperature_routes_portable_bootstrap.py",
+        "tests/nomacro_drainage/ria12_temperature_routes_portable_science.py",
+        "tests/nomacro_drainage/ria12_temperature_routes_preservation.py",
+        "tests/nomacro_drainage/ria12_temperature_routes_probe.f90",
+        "tests/nomacro_drainage/ria12_temperature_routes_verify.py",
+        "tests/nomacro_drainage/ria12_temperature_routes_windows_science.py"
+      ],
+      "total_changed_paths": 87
+    },
+    {
+      "pr": 1822,
+      "merge": "0805908fc55c5c74951053a4803a6e6134311523",
+      "time": "2026-12-01T05:47:48+01:00",
+      "subject": "Merge pull request #1822 from abhedwig-cell/codex/nomacro-hydraulic-remainder24",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/daily_host.py",
+        "app/hybrid_water/ordinary_pond_source_guard.py",
+        "app/hybrid_water/ria12_active_mean_limits.py",
+        "app/hybrid_water/ria12_active_state.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py",
+        "tests/nomacro_drainage/ria12_active_mean_limits_accepted_sources.py",
+        "tests/nomacro_drainage/ria12_active_mean_limits_batch.py",
+        "tests/nomacro_drainage/ria12_active_mean_limits_component.py",
+        "tests/nomacro_drainage/ria12_active_mean_limits_component_science.py",
+        "tests/nomacro_drainage/ria12_active_mean_limits_context_science.py",
+        "tests/nomacro_drainage/ria12_active_mean_limits_inherited.py",
+        "tests/nomacro_drainage/ria12_active_mean_limits_inputs.py",
+        "tests/nomacro_drainage/ria12_active_mean_limits_portable_bootstrap.py",
+        "tests/nomacro_drainage/ria12_active_mean_limits_portable_science.py",
+        "tests/nomacro_drainage/ria12_active_mean_limits_preservation.py",
+        "tests/nomacro_drainage/ria12_active_mean_limits_probe.f90",
+        "tests/nomacro_drainage/ria12_active_mean_limits_source_inverse.py",
+        "tests/nomacro_drainage/ria12_active_mean_limits_verify.py",
+        "tests/nomacro_drainage/ria12_active_mean_limits_windows_science.py",
+        "tests/nomacro_drainage/ria12_active_mean_limits_working_files.py"
+      ],
+      "total_changed_paths": 95
+    },
+    {
+      "pr": 1821,
+      "merge": "49ce65ebbba6791eb1a9790295ea7ae28d507e4a",
+      "time": "2026-12-01T01:52:07+01:00",
+      "subject": "Merge pull request #1821 from abhedwig-cell/codex/nomacro-ria12-active-constitutive23",
+      "pr_identity_source": "Git subject",
+      "production_paths": [
+        "app/hybrid_water/daily_coupling.py",
+        "app/hybrid_water/daily_host.py",
+        "app/hybrid_water/implicit_ria12_noheat_state.py",
+        "app/hybrid_water/implicit_ria12_state.py",
+        "app/hybrid_water/ordinary_pond_source_guard.py",
+        "app/hybrid_water/original_output.py",
+        "app/hybrid_water/original_ria12_corrected.py",
+        "app/hybrid_water/original_ria12_thermal.py",
+        "app/hybrid_water/ria12_active_native.f90",
+        "app/hybrid_water/ria12_active_state.py",
+        "app/hybrid_water/ria12_event_closure.py"
+      ],
+      "test_paths": [
+        "tests/nomacro_drainage/initial_profile_age_groundwater_verify.py",
+        "tests/nomacro_drainage/ria12_active_batch.py",
+        "tests/nomacro_drainage/ria12_active_component.py",
+        "tests/nomacro_drainage/ria12_active_component_probe.F90",
+        "tests/nomacro_drainage/ria12_active_context_archive_science.py",
+        "tests/nomacro_drainage/ria12_active_inherited.py",
+        "tests/nomacro_drainage/ria12_active_input_reference.f90",
+        "tests/nomacro_drainage/ria12_active_inputs.py",
+        "tests/nomacro_drainage/ria12_active_native_controls.py",
+        "tests/nomacro_drainage/ria12_active_native_layout.py",
+        "tests/nomacro_drainage/ria12_active_portable_archive_science.py",
+        "tests/nomacro_drainage/ria12_active_portable_reader.py",
+        "tests/nomacro_drainage/ria12_active_reference_build.py",
+        "tests/nomacro_drainage/ria12_active_science.py",
+        "tests/nomacro_drainage/ria12_active_source_inverse.py",
+        "tests/nomacro_drainage/ria12_active_verify.py",
+        "tests/nomacro_drainage/ria12_active_windows_archive_science.py"
+      ],
+      "total_changed_paths": 112
+    }
+  ],
+  "missing_PR_numbers": [
+    1825
+  ],
+  "note": "Non-merge PRs such as the separate audit are not invented as canonical merges."
+}

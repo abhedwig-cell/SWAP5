@@ -75,8 +75,8 @@ def records(raw):
   out.append(raw[at+4:at+4+n]);at+=n+8
  assert at==len(raw);return out
 def crop(opt):
- folder=root/f'crop-{opt}';temps=[]
- for day in (149,153,180,185,365):
+ folder=root/f'crop-full-{opt}';temps=[]
+ for day in (149,153,530,535,900,905,1096):
   with zipfile.ZipFile(folder/'full'/f'accepted-column-1-day-{day}.zip') as z:r=records(z.read('result.end'))
   # Pinned original read_ini calls: END/FILTER/N/H/POND/SNOW/REDU/LDWET/HYST/HEA/TSOIL.
   integer=lambda i:struct.unpack('<i',r[i])[0]

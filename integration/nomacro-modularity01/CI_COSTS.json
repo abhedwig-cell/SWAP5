@@ -1,0 +1,98 @@
+{
+  "canonical": "33000391f7a654756ba63d07b06fd9730536bb08",
+  "run": 47302246145,
+  "job": 144937637456,
+  "url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/47302246145/job/144937637456",
+  "raw_log_sha256": "39279398df89009be18325c78d38788c4f59740f5c2870217dfabe7fd049e05b",
+  "job_wall_seconds_from_log": 129.492993,
+  "focused_drivers": [
+    {
+      "case": "assimilation",
+      "optimization": 0,
+      "route": "focused",
+      "total_seconds": 0.7044018219999657,
+      "compiler_requests": 3
+    },
+    {
+      "case": "assimilation",
+      "optimization": 2,
+      "route": "focused",
+      "total_seconds": 0.20866460199999892,
+      "compiler_requests": 3
+    },
+    {
+      "case": "boesten",
+      "optimization": 0,
+      "route": "focused",
+      "total_seconds": 0.17415885799999842,
+      "compiler_requests": 3
+    },
+    {
+      "case": "boesten",
+      "optimization": 2,
+      "route": "focused",
+      "total_seconds": 0.20735265099995104,
+      "compiler_requests": 3
+    },
+    {
+      "case": "drainage",
+      "optimization": 0,
+      "route": "focused",
+      "total_seconds": 0.16759830299997702,
+      "compiler_requests": 3
+    },
+    {
+      "case": "drainage",
+      "optimization": 2,
+      "route": "focused",
+      "total_seconds": 0.19078305799996542,
+      "compiler_requests": 3
+    },
+    {
+      "case": "low_air_policy",
+      "optimization": 0,
+      "route": "focused",
+      "total_seconds": 0.4111083920000169,
+      "compiler_requests": 9
+    },
+    {
+      "case": "low_air_policy",
+      "optimization": 2,
+      "route": "focused",
+      "total_seconds": 0.8742593560000387,
+      "compiler_requests": 9
+    },
+    {
+      "case": "root_contract",
+      "optimization": 0,
+      "route": "focused",
+      "total_seconds": 0.3316170670000247,
+      "compiler_requests": 5
+    },
+    {
+      "case": "root_contract",
+      "optimization": 2,
+      "route": "focused",
+      "total_seconds": 0.6229610199999911,
+      "compiler_requests": 5
+    },
+    {
+      "case": "root_oxygen",
+      "optimization": 0,
+      "route": "focused",
+      "total_seconds": 0.15324691400002166,
+      "compiler_requests": 2
+    },
+    {
+      "case": "root_oxygen",
+      "optimization": 2,
+      "route": "focused",
+      "total_seconds": 0.19137849700001652,
+      "compiler_requests": 2
+    }
+  ],
+  "focused_driver_total_seconds": 4.237530539999966,
+  "compiler_requests": 50,
+  "native_artifact_upload_missing_warning_observed": true,
+  "not_physics_campaign_time": true
+}

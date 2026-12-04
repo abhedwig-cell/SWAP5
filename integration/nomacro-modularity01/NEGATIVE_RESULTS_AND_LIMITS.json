@@ -1,0 +1,34 @@
+{
+  "observer_failure": {
+    "original_assertion": "active and LAI>0 and WRT>0 within first365 Hupsel days",
+    "outcome": "AssertionError",
+    "cause": "Original first-year maize simple-crop mode has WRT=0 but active DVS/LAI/root depth and uptake",
+    "resolution": "Retained365 outputs and extended exact existing bundles to full1096 rotation; actual WRT>0 in later WOFOST mode"
+  },
+  "component_first_link_failure": {
+    "outcome": "afgen_ undefined",
+    "cause": "AFGEN belongs to original SWAP functions.f90, not TTUTIL library",
+    "resolution": "Literal original function added to isolated fixture; original physical routine unchanged",
+    "raw": "drain-component/O0-compile.stdout"
+  },
+  "archive_cost_failure": {
+    "outcome": "git show failed Filename too long for coefficient56 archive part",
+    "resolution": "Explicit git cat-file blob revision:path avoids working-path disambiguation; no ACL/config/source workaround",
+    "first_two_archives_reexecuted_for_custody": true
+  },
+  "water_prefix": {
+    "daily_limit_cm": "1e-10",
+    "crop1096_daily_max_cm": "9.99765498e-11",
+    "crop1096_prefix_max_cm": "2.6692277665e-10",
+    "every_prefix_under_1e_minus10_proven": false,
+    "limit_relaxed": false
+  },
+  "limits": [
+    "No complete historical valid-configuration denominator reconstructed here",
+    "No full heat energy/PDE-equivalence qualification",
+    "No independent per-substep full-model drainage-flux reconstruction; six original component cases and full-ledger signs/aggregate are checked",
+    "Host rejection/owner isolation is tested; not every internal donor rollback path",
+    "No new production or native schema change qualified",
+    "No SW TILL1/BOT9 runs selected"
+  ]
+}

@@ -1,0 +1,793 @@
+[
+  {
+    "path": "integration/f-ci/nomacro-complete01/HYDRAULIC24_MERGE_RECEIPT_V1.json",
+    "source_commit": "33000391f7a654756ba63d07b06fd9730536bb08",
+    "sha256": "7a9b1e1e54f3235296c08fc380e4d3323321a4f0707a6900ebc205d29e203f45",
+    "actual_record": {
+      "status": "ACTUAL_CANONICAL1740_BOUNDED_ORIGINAL_ACTIVE_RIA_EXACT_ZERO_MEAN_LIMITS_ADMISSION_VERIFIED",
+      "PR": 1822,
+      "actual_packaging_observer": "0805908fc55c5c74951053a4803a6e6134311523",
+      "actual_merge": "0805908fc55c5c74951053a4803a6e6134311523",
+      "previous_canonical": "49ce65ebbba6791eb1a9790295ea7ae28d507e4a",
+      "ordered_parents": [
+        "49ce65ebbba6791eb1a9790295ea7ae28d507e4a",
+        "97e889e888f84b895c00fff4ab8098ee9298fb0d"
+      ],
+      "qualified_candidate": "97e889e888f84b895c00fff4ab8098ee9298fb0d",
+      "synthetic_merge": "4cb09207a493069e5b3b78b7375f05a1aa48b2dc",
+      "whole_tree": "a6add9d654ac921b9269e6a3691fae45eed0693f",
+      "actual_public_observations": {
+        "HYDRAULIC24_CANDIDATE2_PUBLIC_V1": {
+          "actual_head": "97e889e888f84b895c00fff4ab8098ee9298fb0d",
+          "seconds": 267.3565885000862,
+          "streams": {
+            "stdout.txt": {
+              "bytes": 2946470,
+              "sha256": "10cfaa3ccb9e373fce4e77c7f9ddde2d7bb483fa669838c15d64d04142b2d41e"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        "HYDRAULIC24_CANDIDATE2_PUBLICATION_V1": {
+          "actual_head": "97e889e888f84b895c00fff4ab8098ee9298fb0d",
+          "seconds": 109.83265420002863,
+          "streams": {
+            "stdout.txt": {
+              "bytes": 124,
+              "sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        "HYDRAULIC24_ACTUAL_MERGE1_PUBLIC_V1": {
+          "actual_head": "0805908fc55c5c74951053a4803a6e6134311523",
+          "seconds": 238.09260830003768,
+          "streams": {
+            "stdout.txt": {
+              "bytes": 2946470,
+              "sha256": "2d410966c39127315956c8ee6410f6cf1f2796ae59d13798896f054771868436"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        "HYDRAULIC24_ACTUAL_MERGE1_PUBLICATION_V1": {
+          "actual_head": "0805908fc55c5c74951053a4803a6e6134311523",
+          "seconds": 49.13673990033567,
+          "streams": {
+            "stdout.txt": {
+              "bytes": 124,
+              "sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        }
+      },
+      "successful_PR_workflows": 24,
+      "successful_PR_checks": 39,
+      "skipped_PR_checks": 17,
+      "canonical_push_workflows_success": 4,
+      "original_terminal_PR_logs": 39,
+      "original_terminal_canonical_logs": 5,
+      "actual_committed_pushed_negatives": 4,
+      "actual_negative_baseline": "6797b9fd6764b4911e415efe9fda4f0aa22a2418",
+      "actual_negative_guard_whole_body_equal_except_literal_source_anchor": true,
+      "final_candidate_positive_reexecuted": true,
+      "coadmission": {
+        "contexts": 1740,
+        "short35_contexts": 1630,
+        "year367_contexts": 2,
+        "new_short_calendar_contexts": 12,
+        "new_frost_calendar_state_contexts": 28,
+        "new_frost_boundary_contexts": 24,
+        "new_frost_boundary_state_calendar_contexts": 44,
+        "reopened_parent_plate_contexts": 8,
+        "native_calendar_samples": 7122,
+        "exact_cold_windows": 5160,
+        "compiled_initialization_postimages": 375,
+        "current_unselected_dense_compiled_postimages": 4,
+        "current_bottom5_generated_compiled_postimages": 16,
+        "current_bottom5_object_comparisons": 432,
+        "previous_canonical": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+        "new_frost_implicit_plate_contexts": 32,
+        "new_frost_implicit_plate_current_postimages": 16,
+        "new_frost_implicit_plate_object_comparisons": 468,
+        "new_frost_implicit_hys2_contexts": 48,
+        "requalified_implicit5_contexts": 16,
+        "new_frost_implicit_hys2_current_postimages": 32,
+        "new_frost_implicit_hys2_object_comparisons": 916,
+        "new_frost_undrained_contexts": 64,
+        "new_frost_undrained_year12_contexts": 16,
+        "new_frost_undrained_unchanged_drained_postimages": 32,
+        "new_frost_undrained_whole_object_comparisons": 932,
+        "new_frost_analytical_contexts": 48,
+        "new_frost_analytical_year12_contexts": 16,
+        "new_frost_analytical_model1_postimages": 32,
+        "new_frost_analytical_whole_object_comparisons": 848,
+        "new_frost_analytical_boundary_contexts": 64,
+        "new_frost_analytical_boundary_year12_contexts": 16,
+        "new_frost_analytical_boundary_unaffected_postimages": 32,
+        "new_frost_analytical_boundary_whole_object_comparisons": 808,
+        "new_implicit_analytical_hydraulic_state_contexts": 56,
+        "new_implicit_analytical_hydraulic_state_primary_days": 1960,
+        "new_implicit_analytical_hydraulic_state_compiled_refusals": 320,
+        "new_implicit_analytical_hydraulic_state_external_transactions": 56,
+        "new_implicit_analytical_hydraulic_state_unaffected_objects": 648,
+        "new_implicit_analytical_hydraulic_state_original_parent_postimages": 16,
+        "new_closed_gardner_state_contexts": 68,
+        "new_closed_gardner_state_primary_days": 2380,
+        "new_closed_gardner_state_compiled_refusals": 1140,
+        "new_closed_gardner_state_external_transactions": 68,
+        "new_closed_implicit_state_contexts": 56,
+        "new_closed_implicit_state_primary_days": 1960,
+        "new_closed_implicit_state_compiled_refusals": 1608,
+        "new_closed_implicit_state_external_transactions": 56,
+        "new_closed_default_calendar_contexts": 20,
+        "new_closed_default_calendar_primary_days": 700,
+        "new_closed_default_calendar_compiled_refusals": 584,
+        "new_closed_default_calendar_external_transactions": 20,
+        "new_closed_initialization_contexts": 20,
+        "new_closed_initialization_primary_days": 700,
+        "new_closed_initialization_compiled_refusals": 584,
+        "new_closed_initialization_external_transactions": 20,
+        "new_closed_joint_history_contexts": 24,
+        "new_closed_joint_history_primary_days": 840,
+        "new_closed_joint_history_compiled_refusals": 744,
+        "new_closed_joint_history_external_transactions": 24,
+        "new_corrected_original_TSPACK_contexts": 8,
+        "new_corrected_original_TSPACK_primary_days": 8768,
+        "new_corrected_original_TSPACK_cold_windows": 32,
+        "new_implicit_tabular_contexts": 8,
+        "new_implicit_tabular_primary_days": 8768,
+        "new_implicit_tabular_exact_cold_windows": 32,
+        "new_implicit_RIA12_contexts": 16,
+        "new_implicit_RIA12_primary_days": 560,
+        "new_implicit_RIA12_exact_cold_windows": 48,
+        "new_implicit_RIA12_native_positives": 16,
+        "new_implicit_RIA12_compiled_native_refusals": 320,
+        "new_implicit_RIA12_transactions": 16,
+        "new_implicit_RIA12_NoHeat_contexts": 64,
+        "new_implicit_RIA12_NoHeat_primary_days": 2240,
+        "new_implicit_RIA12_NoHeat_exact_cold_windows": 192,
+        "new_implicit_RIA12_NoHeat_native_positives": 64,
+        "new_implicit_RIA12_NoHeat_compiled_native_refusals": 1280,
+        "new_implicit_RIA12_NoHeat_transactions": 64,
+        "new_implicit_RIA12_means_contexts": 240,
+        "new_implicit_RIA12_means_primary_days": 8400,
+        "new_implicit_RIA12_means_exact_cold_windows": 720,
+        "new_implicit_RIA12_means_native_positives": 240,
+        "new_implicit_RIA12_means_compiled_native_refusals": 4800,
+        "new_implicit_RIA12_means_transactions": 240,
+        "new_implicit_RIA12_means_native_samples": 2640,
+        "new_active_RIA12_contexts": 240,
+        "new_active_RIA12_primary_days": 8400,
+        "new_active_RIA12_exact_cold_windows": 720,
+        "new_active_RIA12_native_positives": 240,
+        "new_active_RIA12_compiled_native_refusals": 7008,
+        "new_active_RIA12_transactions": 240,
+        "new_active_RIA12_native_samples": 2640,
+        "new_active_ria_mean_representative_contexts": 96,
+        "requalified_existing_active_ria_mean6_contexts": 120
+      },
+      "physically_executed_current_contexts": 216,
+      "affected_existing_requalified_contexts": 120,
+      "actually_new_contexts": 96,
+      "physically_executed_primary_days": 7560,
+      "physically_executed_exact_cold_windows": 648,
+      "new_scope_primary_days": 3360,
+      "new_scope_exact_cold_windows": 288,
+      "new_scope_native_own_positives": 96,
+      "new_scope_compiled_native_refusals": 2832,
+      "new_scope_public_transactions": 96,
+      "unchanged_original_mean2_contexts_inherited_without_model_replay": 120,
+      "scope": "Thirty affected original mean6 cases and24 new representative mean1/3/4/5 cases per Windows/Ubuntu O0/O2; original35 dates, original NoHeat and numerical heat/Snow water/CDE processes and active RIA flags; exact cold/native/transaction checks.",
+      "reference_correction": "NOMACRO-RIA12-EXACT-ZERO-MEAN-LIMITS-01",
+      "positive_original_component_rows_per_platform_optimization": 48,
+      "original_controlled_zero_operator_refusals_per_platform_optimization": 5,
+      "corrected_finite_zero_mean_and_composite_head_derivatives_per_platform_optimization": 5,
+      "undefined_nonzero_bare_geometric_tangent_still_refused": true,
+      "positive_K_expressions_and_multiplication_order_unchanged": true,
+      "actual_K_or_pressure_state_or_inputs_normalized": false,
+      "family_specific_water_CDE_limits_unchanged": true,
+      "thermal_global_water_limit_not_invented": true,
+      "all_legacy_diagnostic_failure_and_PASS_roles_preserved": true,
+      "automatic_fallback": false,
+      "old_BUILD_or_scientific_identities_rebound": false,
+      "canonical_admission": true,
+      "functional_completeness": "PARTIAL",
+      "scientific_equivalence": "NOT_QUALIFIED",
+      "global_family_counts": "UNKNOWN",
+      "global_gap_counts": "UNKNOWN",
+      "fixed_RC3_changed": false,
+      "macro_work_touched": false,
+      "admission_archive": {
+        "file": "HYDRAULIC24_ADMISSION_RAW_V1.zip",
+        "bytes": 8606453,
+        "sha256": "f8912637589c0f040074d48ac3674307d77f6a4f4e3ea0d5767d17ca32601ad2"
+      },
+      "next_functional_batch": "Reconcile original analytical temperature and temperature-dependent RIA composition against actual reader/dispatch/native/cache dependencies. Missing original coefficient/mean7/tillage inputs remain explicit data gaps; do not fabricate historical fixtures.",
+      "candidate_coadmission_previous_canonical_is_inherited_historical_metadata": true,
+      "historical_previous_canonical_field": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+      "actual_previous_canonical_verified_from_original_API_and_ordered_merge_parents": "49ce65ebbba6791eb1a9790295ea7ae28d507e4a",
+      "first_seal_attempt_metadata_assertion_failed_after_archive_validation_no_model_failure": true,
+      "sealed_archive_reused_without_byte_or_manifest_changes": true
+    }
+  },
+  {
+    "path": "integration/f-ci/nomacro-complete01/TILLAGE54_MERGE_RECEIPT_V1.json",
+    "source_commit": "33000391f7a654756ba63d07b06fd9730536bb08",
+    "sha256": "45e0084d353dc5c776ae816e4cd382d4731488ee147f44a79c5f20b2fdbd20dc",
+    "actual_record": {
+      "status": "ACTUAL_CANONICAL_WEATHER_BOUNDARY_TILLAGE54_ADMISSION_VERIFIED_FROM_GENUINE_C_S0_S1_M_EXECUTIONS",
+      "canonical_admission": true,
+      "actual_PR": 1847,
+      "previous_canonical": "58b274617dfe98d53be86a6dfa539da6c3275f85",
+      "qualified_candidate": "384b2bf7d163a40ec521401046a897450bf23c1c",
+      "synthetic_merge": "c0fb470663f037685c234b005e096f84d36facc9",
+      "additional_original_event_synthetic_merge": "aec865993e910ba09395b169d167c5e149aaa003",
+      "ordered_parents": [
+        "58b274617dfe98d53be86a6dfa539da6c3275f85",
+        "384b2bf7d163a40ec521401046a897450bf23c1c"
+      ],
+      "actual_merge": "1fe792db48772b4598e13a98a4fd9d12f5446a96",
+      "whole_tree": "0dafd02ed3bddb19d2c1a34c15a4a90464edd56b",
+      "actual_source_anchor": "30d8dd6e57d67fbbd2b5565b814890e1b6bfc167",
+      "actual_scientific_methods_source": "acb0b9c3525b47e00e1c4d78e9c7d6aee0541ca1",
+      "qualified_raw_data": "71721baf523c98bb149e8e880db4e38c019fb6a0",
+      "qualified_raw_records": {
+        "TILLAGE54_COMPLETE_DUAL_HOST_ARCHIVED_QUALIFICATION_RECEIPT_AND_METHOD_CUSTODY_RAW_V21": {
+          "sha256": "ffd041144b62035447903353dbf1e036366db412e689fe206c81edb6ab26a39d",
+          "bytes": 142294,
+          "manifest_sha256": "73a31eccc844af33ec652d52952e685063a26e01ae5dbaf1868613eda0cd47a6",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_EFFECTIVE_WEATHER_NINE_REACHABILITY_INPUTS_FACTORY_AND_PROBE_CODE_RAW_V11": {
+          "sha256": "dd56b899278d0fee11c04abf385dddcfbb32f2114a84062c015ceb392cae7343",
+          "bytes": 3402241,
+          "manifest_sha256": "8c2b68195f06768f3dc45579fbc1e8b8e8ddb602cbfd432a11a29f0f0a61dded",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_FIRST_WIDER34_CURRENT_CAMPAIGNS_PASSES_PREBUILD_POLICY_REFUSALS_AND_ORIGINAL_CALCGWL_FAILURES_RAW_V14": {
+          "sha256": "5e2f8cf994eaf6184a59c42adaaa0233362b0b1000f04afd37ca3b3230e9e720",
+          "bytes": 1491319615,
+          "manifest_sha256": "1ab9509b611d8fc7e7c18cfab736136728f23351e78de08870bced3b4c1d6108",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_FOUR_CURRENT_INLINE_INTERIOR_NATIVE_PUBLIC_CONTEXTS_AND_ORIGINAL_WITNESSES_RAW_V17": {
+          "sha256": "deb763745a0ea4b2a3c2dd12c813739b92ca8da781e8f2336effd676097a45d0",
+          "bytes": 149849532,
+          "manifest_sha256": "da57c36c928d6a753bbc5279627615860670fb091522787492525f984d0c1654",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_FOUR_CURRENT_OPTIONAL_WEATHER_DEFAULT_SHORT_NATIVE_PUBLIC_CONTEXTS_RAW_V15": {
+          "sha256": "7951000b236e2db2c56a7ccc3b17e98eaad44e1b7f8776cca63e42a486436c42",
+          "bytes": 113622667,
+          "manifest_sha256": "591fac2a255cb1bee3b1984ef8c1f8ed194960b27c78381647a56c3cdaeb1896",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_FOUR_INTERIOR_CURRENT_CONTEXTS_AND_ORIGINAL_OPTIONAL_WEATHER_DEFAULTS_RAW_V12": {
+          "sha256": "a9eb2505c0d2cf450307d55666e453ee62a3649edb23c6de75422992d2d1ee17",
+          "bytes": 162198903,
+          "manifest_sha256": "00b01c9c9efbfc63ebb2f4b85db3bce35a493b22c7ccbc3daad887ee81a18ad2",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_FOUR_ORIGINAL_INTERIOR_ACCEPTANCES_IMPORT_FAILURE_AND_CURRENT_CONTROLLER_CODE_RAW_V10": {
+          "sha256": "e8641ee2357de189abbe40dc701545aae7407ccce13283f9cd31768227ee6da9",
+          "bytes": 1838430,
+          "manifest_sha256": "4f26b98cf5f179891c38d3362494e9c4c38c87f25b4bd2c26c70b0fa3a115776",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_INDEPENDENT_ORIGINAL_COMPONENT_LAWS_AND_CLOSED_COPY_AUDIT_RAW_V2": {
+          "sha256": "1e01a69f03a5c7748f8263a690bd236ec4e6659b924e6cf76dad03afe245e1c0",
+          "bytes": 14508,
+          "manifest_sha256": "59dc42c9c85d3ab2552fdef2a77c72db71681726965c21d0a19c002f60c9dd23",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_INDEPENDENT_WINDOWS_ARCHIVED_READERS_AND_PACKER_CLEANUP_RAW_V5": {
+          "sha256": "9419466064b79071008a8b15838ebe90d0d3ab45e5a46d5b43ecd51ea67a3840",
+          "bytes": 41001,
+          "manifest_sha256": "52c817efda0ef4bb2f5d7fb0c295e7424c05c9b0dc56096a0577bf7e0554b4fd",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_INTERIOR_INLINE_BOUNDARY_UNITS_AND_LITERAL_FACTORY_ORIGINAL_CURRENT_CONTROLLER_CODE_RAW_V16": {
+          "sha256": "1088d0050d21b356a9f858506f7a391db55f7fe6c728ec77ffa814ca61e21475",
+          "bytes": 789730,
+          "manifest_sha256": "360a429ca4b6567cdb2f69fdca80e8579cec03b783e82f849a5649c21b391a53",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_INTERIOR_RETAINED49_DEPTH3_INPUTS_AND_EXACT_FACTORY_CODE_RAW_V9": {
+          "sha256": "faa49c210002b468b8c9a2a56dd2a61fe54948e6a854b72a04950574f5ec5365",
+          "bytes": 788965,
+          "manifest_sha256": "a38e03358704413251f5d2d19635a8c0d7789c488ef657dd95485d39548323ee",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_ORIGINAL_PULSED_RAIN_INPUTS_AND_FRONTEND_GAP_RAW_V1": {
+          "sha256": "86fdb990f6367d886510b27d1d0cf3cb9af40022853c42ca222827d3c51685ac",
+          "bytes": 3944337,
+          "manifest_sha256": "ff56014d241d55a93948298efa8962d8f2da3001ec2d43ca5e9434b22034a97b",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_REAL_INLINE_CAUCHY_INPUT_CONTRACT_DEFECT_PENDING_REPAIR_AND_TEXT_HASH_LABELS_RAW_V8": {
+          "sha256": "a129eb9419e97c7917d2a29e5b77450d4463abb286bccf6e6ef095c460997bf0",
+          "bytes": 1734,
+          "manifest_sha256": "443d12f845e94023069a15a25cadaaace8887d4bde25324a75e820ac6f7e5731",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_REAL_REPAIRED_INPUT_CONTRACTS_INTERIOR_ARCHIVE_OBSERVER_AND_OPTIONAL_DEFAULT_SHORT_CONTROLLER_RAW_V13": {
+          "sha256": "862dd0438eb608d2c5443f51842580500158aba65e8da26e0e3f5bf4f9c4f746",
+          "bytes": 22372,
+          "manifest_sha256": "3475a759bd6598538cf3c62b0534d055c0a29e6f6ac9714e91033bda8c3fe19d",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_REPAIRED_WIDER_RETRY24_PASSES_AND_EIGHT_ORIGINAL_CALCGWL_FAILURES_RAW_V18": {
+          "sha256": "417805926b0a5dffbf02252d33f77dfc7a1cc3f70eeda200ee69de4120a80504",
+          "bytes": 1348319483,
+          "manifest_sha256": "4bf4770cd3e25076626b64ae3aca7ab538dfc9d464ab100ede8c3e96fe5e46e2",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_UBUNTU_O0_ORIGINAL_ARTIFACT_V1": {
+          "sha256": "29561e7dcfb417c7973fa4c02c060a6148ee23037765eac114a59649a9ac642a",
+          "bytes": 1706035952,
+          "manifest_sha256": "a9c979321fe8cc51a1ce1089ac1fa7ef7dee24c32589ba5bc8616f4991e88108",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_UBUNTU_O2_ORIGINAL_ARTIFACT_V1": {
+          "sha256": "f4e842d648569c5d87df64e9b0f2cdc46e69c352a5df653ea1b3bdcc5e52f82b",
+          "bytes": 1707140509,
+          "manifest_sha256": "c3bb0ab57b2eddd46f353e4888d1fbff7baa00f651f810e94d3216974e6b9512",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_UBUNTU_TERMINAL_ORIGINAL_HTTP_AND_READER_CUSTODY_RAW_V20": {
+          "sha256": "450ae7e1da575e3c1105eb4b2bcbb3cea41966773ef489d60036d39c01efa763",
+          "bytes": 321323,
+          "manifest_sha256": "4579cf0c95bc9c5b3d3787cc3c596628fdcc71c795817a3e4b2b49d0cae29fd9",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_WIDER34_INPUTS_68_ORIGINAL_COMPONENT_WITNESSES_RAW_V6": {
+          "sha256": "a9d56d595cf47f7c0bf5bc02f43f85e138104d7b54f37d503f0e4c33ec871aeb",
+          "bytes": 65364344,
+          "manifest_sha256": "11055c0ab74b9379b492ba0d8038374718981ac12d9b722d7a95e5e9e18c0695",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_WIDER_ORIGINAL_ARCHIVED_LAWS_FIRST_FAILURE_DIAGNOSES_AND_PENDING_REPAIRS_RAW_V7": {
+          "sha256": "00942be15e5b4cc8a71127ffaa13c0f15be3c625120b5b16eb70603220614c1d",
+          "bytes": 291292,
+          "manifest_sha256": "283d3bb4a72e362042769407eb0a303f03e362b12914822dda66b05341fa823c",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_WINDOWS_ANALYTICAL_NUMERICAL_PULSED_ROOT_NATIVE_PUBLIC_RAW_V4": {
+          "sha256": "504427b6bacaa08a3ea46b52d220677a2f456716a19e2836e223929df4363530",
+          "bytes": 148814622,
+          "manifest_sha256": "845b68c702bbadb6979314241cfd44066f067e692e31a0ebcd5f63680f307eb5",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_WINDOWS_ARCHIVED_PHYSICAL_ORIGINAL_COMPONENT_READERS_FIRST_OBSERVER_FAILURES_AND_LABEL_CUSTODY_RAW_V19": {
+          "sha256": "16029ed6dfbeab247a9e2cdc7e02bb8af8f39ef4371c26971150890d86df19fe",
+          "bytes": 279979,
+          "manifest_sha256": "83053a19d67ac3942ad1dafe77fd3bbb797476e7c3372ad9444410e7350d330b",
+          "original_members_and_roles_unchanged": true
+        },
+        "TILLAGE54_WINDOWS_CONSTANT_PULSED_ROOT_NATIVE_PUBLIC_RAW_V3": {
+          "sha256": "b91c0857a6835fbde7083f73214104a581c5586096250349d378056207717e33",
+          "bytes": 74392407,
+          "manifest_sha256": "c1a6bdd299749494cce62f342b8368dc733cc89ed8deec01f3e429a26cc0b804",
+          "original_members_and_roles_unchanged": true
+        }
+      },
+      "actual_qualification_receipt_sha256": "2d04dffec29b0e56aa0f3049135aafb9f0cdc23220a165329ef3a45c16b85829",
+      "actual_qualification_receipt": {
+        "status": "ACTUAL_DUAL_HOST_FULL_WEATHER54_ARCHIVED_SCIENCE_AND_ORIGINAL_CI_CUSTODY_QUALIFIED_NOT_CANONICALLY_ADMITTED",
+        "qualification_data_parent": "afd69ff128f1850541139f79bb2a1dd261c0e97f",
+        "actual_method_checkpoint": "acb0b9c3525b47e00e1c4d78e9c7d6aee0541ca1",
+        "full_contexts": 132,
+        "short_contexts": 8,
+        "primary_days": 4644,
+        "cold_windows": 1064,
+        "compiled_refusals": 7344,
+        "genuine_compiled": 544,
+        "public_endpoints": 560,
+        "early_refusals": 4200,
+        "original_component_acceptances": 86,
+        "original_density_law_checks": 3010,
+        "original_weather_input_refusals": 14,
+        "windows_prebuild_wrong_policy_refusals": 32,
+        "windows_original_CalcGwl_partial_failures": 16,
+        "ubuntu_original_CalcGwl_partial_failures": 16,
+        "accepted_days_before_each_original_CalcGwl_failure": 4,
+        "partial_failures_recast_as_positive": false,
+        "reports": [
+          {
+            "role": "windows_initial_six",
+            "archive": "TILLAGE54_INDEPENDENT_WINDOWS_ARCHIVED_READERS_AND_PACKER_CLEANUP_RAW_V5",
+            "member": "evidence/TILLAGE54_SIX_WINDOWS_INDEPENDENT_ARCHIVED_SCIENCE_V1.json",
+            "sha256": "1b727f7a50bdb135c0f2513c112a72909e26a8a206abaf8f97ec3ec5bf390cae",
+            "actual_data": "4976440bf6431927ce028b632fdb44e0a360ea1e",
+            "data_field_path": [
+              "science",
+              "data"
+            ]
+          },
+          {
+            "role": "windows_remaining",
+            "archive": "TILLAGE54_WINDOWS_ARCHIVED_PHYSICAL_ORIGINAL_COMPONENT_READERS_FIRST_OBSERVER_FAILURES_AND_LABEL_CUSTODY_RAW_V19",
+            "member": "evidence/TILLAGE54_SIXTY_WIDER_INTERIOR_AND_FOUR_SHORT_INDEPENDENT_GIT_SCIENCE_V1.json",
+            "sha256": "84c7b9baad721cd4c0077667d8b2b3c2ad0cd56bc8b38d13c2cbf8171c59e4c8",
+            "actual_data": "9f82f30a7591d0bc85993e7c1ba0c83333ef32a3",
+            "data_field_path": [
+              "data"
+            ]
+          },
+          {
+            "role": "ubuntu_O2",
+            "archive": "TILLAGE54_UBUNTU_TERMINAL_ORIGINAL_HTTP_AND_READER_CUSTODY_RAW_V20",
+            "member": "evidence/TILLAGE54_UBUNTU_O2_INDEPENDENT_ARCHIVED_SCIENCE_V1.json",
+            "sha256": "00cbba719fe5ab4252e46c4e58c4ed4c53aeec9878e126b0bd3a47e1dc90f3cf",
+            "actual_data": "5b1b3a0a56ead70832d2a0df7c8d5f6ea904024c",
+            "data_field_path": [
+              "data"
+            ]
+          },
+          {
+            "role": "ubuntu_O0",
+            "archive": "TILLAGE54_COMPLETE_DUAL_HOST_ARCHIVED_QUALIFICATION_RECEIPT_AND_METHOD_CUSTODY_RAW_V21",
+            "member": "evidence/TILLAGE54_UBUNTU_O0_INDEPENDENT_ARCHIVED_SCIENCE_V1.json",
+            "sha256": "66b14f57ebcf73445f4598ac2b5fa05b7aa9fa489733a605710d307a660640dc",
+            "actual_data": "afd69ff128f1850541139f79bb2a1dd261c0e97f",
+            "data_field_path": [
+              "data"
+            ]
+          },
+          {
+            "role": "original_components",
+            "archive": "TILLAGE54_WINDOWS_ARCHIVED_PHYSICAL_ORIGINAL_COMPONENT_READERS_FIRST_OBSERVER_FAILURES_AND_LABEL_CUSTODY_RAW_V19",
+            "member": "evidence/TILLAGE54_ALL_ORIGINAL_COMPONENT_COMMITTED_READER_SCIENCE_V1.json",
+            "sha256": "dfc508eac0655f9c477f36c388d626dfe8221cd8a027a95d357ad74e868fe871",
+            "actual_data": "9f82f30a7591d0bc85993e7c1ba0c83333ef32a3",
+            "data_field_path": [
+              "data"
+            ]
+          },
+          {
+            "role": "original_CI",
+            "archive": "TILLAGE54_COMPLETE_DUAL_HOST_ARCHIVED_QUALIFICATION_RECEIPT_AND_METHOD_CUSTODY_RAW_V21",
+            "member": "evidence/TILLAGE54_BOTH_UBUNTU_CURRENT_COMMITTED_CI_CUSTODY_V1.json",
+            "sha256": "32dd52527aa73a6a068e454686e642ebd4928697c9db77ee08db39a88afa6e3e",
+            "actual_data": "afd69ff128f1850541139f79bb2a1dd261c0e97f",
+            "data_field_path": [
+              "data"
+            ]
+          }
+        ],
+        "method_repository_location_bridges": [
+          {
+            "archive": "TILLAGE54_WINDOWS_ARCHIVED_PHYSICAL_ORIGINAL_COMPONENT_READERS_FIRST_OBSERVER_FAILURES_AND_LABEL_CUSTODY_RAW_V19",
+            "member": "evidence/tillage54-wider-windows-archive-science-v1.py",
+            "actual_archived_method_sha256": "edc2a3c90ff7888ad0d61a00c7331dd6fc5d597d2f5ebf3dbcd5f52d7b312781",
+            "current_method": "tests/nomacro_drainage/tillage_weather54_wider_windows_science.py",
+            "exact_replacements": [
+              [
+                "R=Path('C:/Users/Veldh012/swap5-nomacro-scheduled-chemical01')",
+                "R=Path(__file__).resolve().parents[2]"
+              ],
+              [
+                "current['mode']='analytical'",
+                "current['mode']='constant' if c['temperature']['constant'] else 'analytical'"
+              ]
+            ]
+          },
+          {
+            "archive": "TILLAGE54_WINDOWS_ARCHIVED_PHYSICAL_ORIGINAL_COMPONENT_READERS_FIRST_OBSERVER_FAILURES_AND_LABEL_CUSTODY_RAW_V19",
+            "member": "evidence/tillage54-all-original-component-archive-science-v1.py",
+            "actual_archived_method_sha256": "ab6844918aa5a88c370007f0fd4b4781fc21b7da2b6275e29921c4e8b4b6c353",
+            "current_method": "tests/nomacro_drainage/tillage_weather54_all_original_science.py",
+            "exact_replacements": [
+              [
+                "R=Path('C:/Users/Veldh012/swap5-nomacro-scheduled-chemical01')",
+                "R=Path(__file__).resolve().parents[2]"
+              ]
+            ]
+          },
+          {
+            "archive": "TILLAGE54_UBUNTU_TERMINAL_ORIGINAL_HTTP_AND_READER_CUSTODY_RAW_V20",
+            "member": "evidence/tillage54-portable-archive-science-v2.py",
+            "actual_archived_method_sha256": "0bcaab7727f55616140fabcf0a89b3b78d5a235a4f7446f9055d2ae97e528288",
+            "current_method": "tests/nomacro_drainage/tillage_weather54_portable_science.py",
+            "exact_replacements": [
+              [
+                "R=Path('C:/Users/Veldh012/swap5-nomacro-scheduled-chemical01')",
+                "R=Path(__file__).resolve().parents[2]"
+              ]
+            ]
+          },
+          {
+            "archive": "TILLAGE54_UBUNTU_TERMINAL_ORIGINAL_HTTP_AND_READER_CUSTODY_RAW_V20",
+            "member": "evidence/tillage54-ci-custody-v1.py",
+            "actual_archived_method_sha256": "c7c6c9bdcd3baa3928ce478624c09487ffc6644566a5d55a8ba168303d5f6b27",
+            "current_method": "tests/nomacro_drainage/tillage_weather54_ci_custody.py",
+            "exact_replacements": [
+              [
+                "R=Path('C:/Users/Veldh012/swap5-nomacro-scheduled-chemical01')",
+                "R=Path(__file__).resolve().parents[2]"
+              ]
+            ]
+          }
+        ],
+        "diagnostic_mode_addendum": {
+          "archive": "TILLAGE54_WINDOWS_ARCHIVED_PHYSICAL_ORIGINAL_COMPONENT_READERS_FIRST_OBSERVER_FAILURES_AND_LABEL_CUSTODY_RAW_V19",
+          "member": "evidence/TILLAGE54_FOUR_SHORT_OBSERVER_TEMPERATURE_LABEL_ADDENDUM_V1.json",
+          "sha256": "a10ccc8c76fc13516646fc6a797fd091f94f42adc7a8fa004364095c125abd6a"
+        },
+        "actual_binary_producers": [
+          "5aa9062e2ac96a0ed1a08277650152aca3012bd9",
+          "6aaaca5121a4d6208abdf0f0e554665d22615459",
+          "a0b53b256bc12b2fda2842eed0854bc9375fd4b7",
+          "bc062f45a3ffa8b6e8de66e8348fea46b13e4c23",
+          "fd4789969f5e488889f690e6271241eb0e677553"
+        ],
+        "original_component_binary_producer": "ff73aab35aaba5b43a6caad8d627e259248af1c9",
+        "actual_ubuntu_workflow_source": "a0b53b256bc12b2fda2842eed0854bc9375fd4b7",
+        "actual_ubuntu_run": 47227177999,
+        "original_SOURCE_BUILD_or_native_rebound": false,
+        "full_original_crop_or_coupled_equivalence_claimed": false,
+        "whole_historical_scientific_equivalence": "NOT_QUALIFIED",
+        "whole_functional_completion": "PARTIAL_DENOMINATOR_UNKNOWN",
+        "named_release_readiness": "QUALIFIED_TECHNICAL_ONLY_FIXED_RC3",
+        "source_guard_not_yet_sealed": true,
+        "canonical_admission": false,
+        "excluded_tillage9_model_periods": 0,
+        "unchanged_qualified_full_periods_reexecuted": 0
+      },
+      "current_source_controls_data": "2873f0f291ed11c258a1fd591396dfbd3561e2c5",
+      "current_source_controls_archive_sha256": "9467e487a492def4690748ded906a07087d24f730f32fabfc0cf5360eace38a7",
+      "premerge_CI_data": "fbfd61093ea7fb196d0d0568d2820c4671d858c8",
+      "premerge_CI_archive_sha256": "cafd2e0e6cf0f226ab6d108639f22fc229acffa0ce3f97fdeae5dfe110e72c0c",
+      "actual_commands": {
+        "CURRENT_SOURCE02_PUBLIC": {
+          "record": "TILLAGE54_CURRENT_SOURCE02_PUBLIC_V1.json",
+          "record_sha256": "24830175292e6abbb1249eb6caee1cbfe8120a1ee98bc2dd8e4c772445661031",
+          "stdout_sha256": "b90d12c48b1c062c56eba4c42f6e6e9a041b85e18223fa66b0e03ad0981b266b",
+          "seconds": 76.05223979987204,
+          "actual_HEAD": "384b2bf7d163a40ec521401046a897450bf23c1c",
+          "raw_custody": "TILLAGE54_CURRENT_SOURCE_ADMISSION_CONTROLS_RAW_V1"
+        },
+        "CURRENT_SOURCE02_PUBLICATION": {
+          "record": "TILLAGE54_CURRENT_SOURCE02_PUBLICATION_V1.json",
+          "record_sha256": "1c582281444643d793ae25626ab2caa96b5e8977b2e966cdbe5b4f3199a29503",
+          "stdout_sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7",
+          "seconds": 76.120505400002,
+          "actual_HEAD": "384b2bf7d163a40ec521401046a897450bf23c1c",
+          "raw_custody": "TILLAGE54_CURRENT_SOURCE_ADMISSION_CONTROLS_RAW_V1"
+        },
+        "ACTUAL_MERGE1_PUBLIC": {
+          "record": "TILLAGE54_ACTUAL_MERGE1_PUBLIC_V1.json",
+          "record_sha256": "1f323945e9ee652f0ff2b991eb1960848e9d48f9408c6f8aaf7f4a5492fb9f00",
+          "stdout_sha256": "a35a5ae1b69fca728c87973506c0116a0e05e7bed2c996967e5c682ae0014673",
+          "seconds": 306.5927952998318,
+          "actual_HEAD": "1fe792db48772b4598e13a98a4fd9d12f5446a96",
+          "raw_custody": "TILLAGE54_ADMISSION_RAW_V1"
+        },
+        "ACTUAL_MERGE1_PUBLICATION": {
+          "record": "TILLAGE54_ACTUAL_MERGE1_PUBLICATION_V1.json",
+          "record_sha256": "610469de08958521cf4e54b757013a8240387d7e576d02ad6fefedbce63749fc",
+          "stdout_sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7",
+          "seconds": 306.6729490002617,
+          "actual_HEAD": "1fe792db48772b4598e13a98a4fd9d12f5446a96",
+          "raw_custody": "TILLAGE54_ADMISSION_RAW_V1"
+        }
+      },
+      "successful_PR_workflows": 15,
+      "successful_PR_checks": 30,
+      "skipped_PR_checks": 17,
+      "all_original_PR_event_workflows": 30,
+      "all_original_PR_event_successful_jobs": 60,
+      "all_original_PR_event_skipped_jobs": 34,
+      "all_original_PR_event_checkout_counts": {
+        "c0fb470663f037685c234b005e096f84d36facc9": 29,
+        "384b2bf7d163a40ec521401046a897450bf23c1c": 2,
+        "aec865993e910ba09395b169d167c5e149aaa003": 29
+      },
+      "successful_canonical_push_workflows": 4,
+      "successful_canonical_push_jobs": 5,
+      "skipped_canonical_push_jobs": 16,
+      "terminal_PR_original_HTTP_logs": 60,
+      "terminal_canonical_original_HTTP_logs": 5,
+      "qualification_counts_not_multiplied_by_duplicate_PR_events": true,
+      "excluded_combination": "SWTILL=1 with SWBOTB=9",
+      "classification": "EXCLUDED_BY_USER_SCOPE_NOT_A_REMAINING_MIGRATION_GAP",
+      "excluded_combination_model_periods_selected": 0,
+      "original_SOURCE_BUILD_or_reader_identities_rebound": false,
+      "qualified_full_model_periods_reexecuted": false,
+      "physical_equations_changed": false,
+      "new_physical_store": false,
+      "acceptance_limits_changed": false,
+      "frozen_owner_executed_on_different_source": false,
+      "source_or_HEAD_projected": false,
+      "named_release_readiness": "QUALIFIED_TECHNICAL_ONLY_FIXED_RC3",
+      "functional_completeness": "PARTIAL_DENOMINATOR_UNKNOWN",
+      "scientific_equivalence": "NOT_QUALIFIED",
+      "historical_family_and_gap_counts": "UNKNOWN",
+      "goal_remains_active": true,
+      "next_independent_batch": "Reconcile source-valid remaining crop, chemistry, coefficient-table and boundary compositions against original source and current gap matrix; excluded tillage9 remains out of scope."
+    }
+  },
+  {
+    "path": "integration/f-ci/nomacro-complete01/COEFFICIENT55_MERGE_RECEIPT_V1.json",
+    "source_commit": "33000391f7a654756ba63d07b06fd9730536bb08",
+    "sha256": "9eace53002ecf0e79ad57f7563c70c0a8fb478b46d011b6c1eb31d42b741dde4",
+    "actual_record": {
+      "status": "ACTUAL_CANONICAL_EXTERNAL_COEFFICIENT55_ADMISSION_VERIFIED_FROM_GENUINE_C_S_M_EXECUTIONS",
+      "actual_PR": 1848,
+      "actual_merge": "5a81ad9260fffcb4a6636714314481a4a8f87633",
+      "qualified_candidate": "56da8e6afb7a6e8bb5e918606585b798d8d30d1e",
+      "synthetic_merge": "e1e7ce7b212cca3ddc3db2d8de7bfef40ff60d89",
+      "previous_canonical": "1fe792db48772b4598e13a98a4fd9d12f5446a96",
+      "ordered_parents": [
+        "1fe792db48772b4598e13a98a4fd9d12f5446a96",
+        "56da8e6afb7a6e8bb5e918606585b798d8d30d1e"
+      ],
+      "whole_tree": "6c5a4f9939ce77f0844066bb86cef130dae011f3",
+      "source_anchor": "12208f3c36c37f219ae1db50c24535ff6ff3635b",
+      "scientific_qualification_data": "57f3e661ac4f074dcf5973d07ae341ef6e1f2278",
+      "scientific_qualification_receipt_sha256": "5a93315dae40e33c1b8b0b60184abbe9a797a87fb0a3b97036aa48bf59862bb0",
+      "qualified_raw_records": {
+        "COEFFICIENT55_ACTUAL_GIT_COMPLETE_WINDOWS_SCIENCE_SOURCE_INVERSE_AND_PUBLIC_CONTROLS_RAW_V8": {
+          "sha256": "0b0819fa8c82e94e5adf0cefa1156c431289714da0971f2e0e87951189552e0a",
+          "bytes": 10073500,
+          "manifest_sha256": "d2e6c22ba97636b2722607ba4943aaa9bb3c0da1cd3e64c1bbb85cce338368c5",
+          "original_members_and_roles_unchanged": true
+        },
+        "COEFFICIENT55_DUAL_HOST_ARCHIVED_SCIENCE_AND_METHOD_CUSTODY_RAW_V10": {
+          "sha256": "59b7b3dc936924d7c619ccc2b7d9476663f1507d3f8ff34793a758f26ccae6ca",
+          "bytes": 151806,
+          "manifest_sha256": "a6aea7659daefb76025c411bd0e1d3d9decb9676ab6671930cbb1941ede675e1",
+          "original_members_and_roles_unchanged": true
+        },
+        "COEFFICIENT55_FINAL_WINDOWS_REPAIRS_NATIVE_PUBLIC_AND_INDEPENDENT_LAWS_RAW_V7": {
+          "sha256": "81398502689374b91911230801677d3cded83c41ce0da650cff98f7e739f1116",
+          "bytes": 91774965,
+          "manifest_sha256": "68ccdf1be930e20bad4b0f5113111c2f92ef6460274995561b188659d3164eb2",
+          "original_members_and_roles_unchanged": true
+        },
+        "COEFFICIENT55_FIRST_REAL_FULL35_MODELS_INDEPENDENT_WATER_NATIVE_COLD_AND_FAILURES_RAW_V3": {
+          "sha256": "7358a2402784fbd990ada1c359683cd950fc454e586e7037416558ecaa373462",
+          "bytes": 18839991,
+          "manifest_sha256": "8f2db6c6bcb517c4406d0a2cb9774145db41349f24fd6075520026c4136c69ae",
+          "original_members_and_roles_unchanged": true
+        },
+        "COEFFICIENT55_FOUR_O2_FULL35_DEFAULT_SUCCESSES_AND_FAILED_STRICTER_TARGET_REPAIR_RAW_V5": {
+          "sha256": "ac71c531de584210954f6ab0cb2b653cd8cc7080ea7b17b56dcdda620367bf2d",
+          "bytes": 30846985,
+          "manifest_sha256": "0eefdcadd67a59613841511cb5d3fca2924f68feda8e56674f6900137bd89f4b",
+          "original_members_and_roles_unchanged": true
+        },
+        "COEFFICIENT55_NUMERICAL_O0_RETRY_FULL35_SUCCESS_CONSTANT_CLOCK_REFUSAL_AND_OBSERVER_FAILURE_RAW_V6": {
+          "sha256": "389ace5871a257cea5b1fa8e603e6343041d50bdd7e81ce345287cf616339270",
+          "bytes": 33833964,
+          "manifest_sha256": "72387f1fb35b24e558ec84efe65e1e20f0817d1b15854bc47a51b6d650756f0d",
+          "original_members_and_roles_unchanged": true
+        },
+        "COEFFICIENT55_ORIGINAL_INITIALIZATION_DERIVED_INPUTS_AND_FRONTEND_GAP_RAW_V1": {
+          "sha256": "0557c94024ac865193691d84b2377b6f3b715623297a428ccae4e3e7e7e6e996",
+          "bytes": 5483514,
+          "manifest_sha256": "6494d8216d273e80294af0d5a321ad5929e438d1ebe5e9474d41c38d189989cd",
+          "original_members_and_roles_unchanged": true
+        },
+        "COEFFICIENT55_REAL_COMPILED_INPUT_WITNESSES_EXACT_DERIVATIVE_AND_FIRST_FAILURES_RAW_V2": {
+          "sha256": "dfc55fa808b2f543a8a382dc95b03d4311ec5eee2595c8b7ef333a0fbf8dded2",
+          "bytes": 49827195,
+          "manifest_sha256": "dc4445fad6c74f723d827d459687ca2204a9d6de70dc29b2e3230af95dc35fad",
+          "original_members_and_roles_unchanged": true
+        },
+        "COEFFICIENT55_UBUNTU_O0_ORIGINAL_ARTIFACT_V1": {
+          "sha256": "32800a871e7086b6a8e5b9750e775b7c94ddc3744b83ea66092e98cfff3e9e69",
+          "bytes": 322110280,
+          "manifest_sha256": "cc96363e56e85c94cd9272dbcd7412714657761c92ec1e869366cf43fe87cd06",
+          "original_members_and_roles_unchanged": true
+        },
+        "COEFFICIENT55_UBUNTU_O2_ORIGINAL_ARTIFACT_V1": {
+          "sha256": "1069644b904abd98e30f185e263e4f09a6d4bb6cfacae59081077c7fe5e0ec42",
+          "bytes": 322172675,
+          "manifest_sha256": "296204b67b10233a5ec9c7b8d63dd9e6b9e3d0271b215c3aec576bc315ca4d4f",
+          "original_members_and_roles_unchanged": true
+        },
+        "COEFFICIENT55_WIDER_DEFAULT_CONTEXTS_SOURCE_CONTROLS_ORIGINAL_OXYGEN_REFUSALS_AND_STRICT_PREFIX_FAILURES_RAW_V4": {
+          "sha256": "8d13feef9b25bb776690c129c73db63398219f044aac1aef2ac5be063401d5ab",
+          "bytes": 63375164,
+          "manifest_sha256": "f7d07fb68e70855a7a8b997078a90ad9c17ef178af55c78f8c5bd6e11477ffc8",
+          "original_members_and_roles_unchanged": true
+        }
+      },
+      "current_source_controls_data": "c51cc0f3950f255a9489a996d331d543b3a7fd19",
+      "current_source_controls_archive_sha256": "bb494388585ff1b48597b580b062b956b2fd822deeb36ec1d5757d6c81be54ae",
+      "current_control_custody_clarification_data": "b4ad4ddac9af613686104c15dc0cd9739c24e64d",
+      "premerge_CI_data": "58da03424df42e26de43ea30dad5d3061f5c4196",
+      "premerge_CI_archive_sha256": "9539cc7f464faf605bc25a91c432e2e01aa0e90b846c37db9e74ad310283da75",
+      "actual_commands": {
+        "CURRENT_SOURCE01_PUBLIC": {
+          "record": "COEFFICIENT55_CURRENT_SOURCE01_PUBLIC_V1.json",
+          "record_sha256": "89a812a76064aadd3afb8e0af2b19462bcab79ec27a4f608cd01d0e36a819b44",
+          "stdout_sha256": "a2182fe85f1ac4178c4dfbe6d91ec64ba610c6368a3366e93f9fe41487c646c1",
+          "seconds": 105.44709149980918,
+          "actual_HEAD": "56da8e6afb7a6e8bb5e918606585b798d8d30d1e",
+          "raw_custody": "COEFFICIENT55_CURRENT_SOURCE_ADMISSION_CONTROLS_RAW_V12"
+        },
+        "CURRENT_SOURCE01_PUBLICATION": {
+          "record": "COEFFICIENT55_CURRENT_SOURCE01_PUBLICATION_V1.json",
+          "record_sha256": "ac7d5ae3175b5f3610ed340734b4baddd034e5258076fca091a81505787724f3",
+          "stdout_sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7",
+          "seconds": 105.85563250025734,
+          "actual_HEAD": "56da8e6afb7a6e8bb5e918606585b798d8d30d1e",
+          "raw_custody": "COEFFICIENT55_CURRENT_SOURCE_ADMISSION_CONTROLS_RAW_V12"
+        },
+        "ACTUAL_MERGE1_PUBLIC": {
+          "record": "COEFFICIENT55_ACTUAL_MERGE1_PUBLIC_V1.json",
+          "record_sha256": "ac2238b06c6bf24a6b41feb69d4e3ce4aabebdb2be15f41ac940d12519e48e6e",
+          "stdout_sha256": "730e11703171f8a4ccb3ab209e63100db69556f3f6121d8372543449f8c6d1cf",
+          "seconds": 289.01400699978694,
+          "actual_HEAD": "5a81ad9260fffcb4a6636714314481a4a8f87633",
+          "raw_custody": "COEFFICIENT55_ADMISSION_RAW_V1"
+        },
+        "ACTUAL_MERGE1_PUBLICATION": {
+          "record": "COEFFICIENT55_ACTUAL_MERGE1_PUBLICATION_V1.json",
+          "record_sha256": "a697c132cba94db32abf9339604a1e00d6878f824760c4f3ba08c93f9bf40ce7",
+          "stdout_sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7",
+          "seconds": 289.04579879995435,
+          "actual_HEAD": "5a81ad9260fffcb4a6636714314481a4a8f87633",
+          "raw_custody": "COEFFICIENT55_ADMISSION_RAW_V1"
+        }
+      },
+      "successful_PR_workflows": 17,
+      "successful_PR_checks": 32,
+      "skipped_PR_checks": 17,
+      "terminal_PR_original_HTTP_logs": 32,
+      "successful_canonical_push_workflows": 6,
+      "successful_canonical_push_jobs": 7,
+      "skipped_canonical_push_jobs": 16,
+      "terminal_canonical_original_HTTP_logs": 7,
+      "actual_host_contexts": 28,
+      "actual_primary_days": 980,
+      "actual_cold_windows": 84,
+      "compiled_malformed_or_input_refusals": 289,
+      "genuine_compiled_controls": 34,
+      "valid_alternative_native_dynamic_state_initializations": 17,
+      "public_structural_early_refusals": 272,
+      "actual_public_endpoints": 136,
+      "actual_original_initializations": 4,
+      "exact_component_derivative_observations": 120,
+      "standalone_compiled_input_refusals": 64,
+      "independent_water_law_nodes": 31640,
+      "actual_native_theta_nodes": 13560,
+      "original_analytical_temperature_nodes": 4520,
+      "short_feedback_public_trials_and_supplementary_CI_periods_separate": true,
+      "historical_external_field_tables_available": false,
+      "software_fixtures_user_authorized_not_field_calibrated": true,
+      "numerical_heat_scope": "INHERITED_ORIGINAL_PROCESS_AND_EXACT_NATIVE_COLD_IDENTITY_NO_NEW_PDE_EQUIVALENCE",
+      "original_SOURCE_BUILD_or_reader_identities_rebound": false,
+      "source_or_HEAD_projected": false,
+      "frozen_old_owner_executed_on_different_source": false,
+      "physical_equations_changed": false,
+      "new_physical_store": false,
+      "acceptance_limits_changed": false,
+      "excluded_combination": "SWTILL=1 with SWBOTB=9",
+      "excluded_combination_classification": "EXCLUDED_BY_USER_SCOPE_NOT_A_REMAINING_MIGRATION_GAP",
+      "excluded_tillage9_model_periods": 0,
+      "named_release_readiness": "QUALIFIED_TECHNICAL_ONLY_FIXED_RC3",
+      "functional_completeness": "PARTIAL_DENOMINATOR_UNKNOWN",
+      "scientific_equivalence": "NOT_QUALIFIED",
+      "canonical_admission": true,
+      "goal_remains_active": true,
+      "next_independent_batch": "Source-valid original external-coefficient/CDE state composition, starting bounded closed daily contexts; preserve default water55 generated and native bytes and all original producer identities. Never select excluded tillage9."
+    }
+  }
+]
