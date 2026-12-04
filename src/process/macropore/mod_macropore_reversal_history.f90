@@ -17,7 +17,7 @@ module mod_macropore_reversal_history
     type(reference_disc_t)::theta_peak,theta_slope,theta_s,theta_range,smax
     real(real128)::alpha=0
   end type
-  public::prepare_reversal_history,evaluate_reversal_cohort
+  public::prepare_reversal_history,evaluate_reversal_cohort,validate_reversal_source_family
 contains
   subroutine prepare_reversal_history(state,config,node,history,result,work_limit)
     type(macropore_continuation_state_t),intent(in)::state
@@ -25,6 +25,23 @@ contains
     integer,intent(in)::node,work_limit
     type(reversal_history_t),intent(out)::history
     type(reversal_kernel_report_t),intent(out)::result
+    call prepare_history_impl(state,config,node,history,result,work_limit,.true.)
+  end subroutine
+  subroutine validate_reversal_source_family(state,config,node,result,work_limit)
+    type(macropore_continuation_state_t),intent(in)::state
+    type(macropore_history_reference_config_t),intent(in)::config
+    integer,intent(in)::node,work_limit
+    type(reversal_kernel_report_t),intent(out)::result
+    type(reversal_history_t)::unused
+    call prepare_history_impl(state,config,node,unused,result,work_limit,.false.)
+  end subroutine
+  subroutine prepare_history_impl(state,config,node,history,result,work_limit,build_kernel)
+    type(macropore_continuation_state_t),intent(in)::state
+    type(macropore_history_reference_config_t),intent(in)::config
+    integer,intent(in)::node,work_limit
+    type(reversal_history_t),intent(out)::history
+    type(reversal_kernel_report_t),intent(out)::result
+    logical,intent(in)::build_kernel
     type(reversal_history_t)::local
     type(pooled_reference_context_t)::context
     type(pooled_reference_report_t)::prepared
@@ -83,6 +100,12 @@ contains
       local%smax=reference_disc(real(config%sorptivity_max(node),real128))
       local%alpha=real(config%sorptivity_alpha(node),real128)
     end associate
+    if(.not.build_kernel)then
+      result%status=reversal_geometry_status(gamma%c,beta%c,1._real128,gamma%r,beta%r)
+      result%available=result%status==1
+      ! A source-family validation never creates an evaluable cohort kernel.
+      return
+    endif
     call prepare_reversal_kernel(gamma%c,beta%c,1._real128,local%kernel,part,work_limit-result%work_used,gamma%r,beta%r)
     result%work_used=result%work_used+part%work_used;result%status=part%status
     if(.not.part%available)return

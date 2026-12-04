@@ -327,7 +327,7 @@ contains
       type(root_age_density_input_t)::law
       type(root_age_density_error_t)::law_error
       type(root_age_density_result_t)::density
-      real(real128)::mid,radius,width,derivative,moduli(2),upper(2),xx,weight,outer(2)
+      real(real128)::mid,radius,width,derivative,moduli(2),upper(2),xx,weight,outer(2),clock_upper
       integer::d,j
       valid=.false.;p=phi_panel_t();p%chart=ci;p%depth=depth;p%left=a;p%right=b
       result%stage='phi-panel';phi_attempts=phi_attempts+1
@@ -364,9 +364,12 @@ contains
       if(.not.pay(2))return
       derivative=2*reference_disc_upper(R)*reference_disc_upper(span)* &
         (bound%value+bound%error_allowance)*(1+1.e-28_real128)
-      R=chart_lo(ci)+span*mid
-      call window_at(R,window,valid);if(.not.valid)return
-      gap=deficit+reference_disc(window%c,window%r+radius*derivative)
+      ! Positive production and birth>=0 certify0<=window<=trueT4.
+      ! The already paid all-history clock therefore supplies the real
+      ! anchor interval without an extra current-curve centre query.
+      clock_upper=real(owner%current(node)%reference,real128)+real(owner%current(node)%error_allowance,real128)
+      clock_upper=clock_upper*(1+128*epsilon(1._real128))
+      gap=deficit+reference_disc(clock_upper/2,clock_upper/2+radius*derivative)
       if(.not.gap%valid.or.gap%c<=gap%r)then
         valid=.true.;return
       endif

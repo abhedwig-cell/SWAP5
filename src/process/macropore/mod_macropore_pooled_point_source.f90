@@ -273,7 +273,7 @@ contains
       if(.not.room(owner))then
         result%status=2;return
       endif
-      call prepare_current_reference_curve(owner%candidate,owner%config,node,owner%curve,part,max(0,owner%limit-owner%used))
+      call prepare_current_reference_curve(owner%candidate,owner%config,node,owner%curve,part,max(0,owner%limit-owner%used),.true.)
       owner%used=owner%used+part%work_used
       if(part%available)then
         if(.not.room(owner))then

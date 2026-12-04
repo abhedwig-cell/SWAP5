@@ -17,7 +17,23 @@ module mod_macropore_reversal_kernel
     real(real128)::value=0,error_allowance=0
   end type
   public::prepare_reversal_kernel,evaluate_reversal_kernel
+  public::reversal_geometry_status
 contains
+  pure integer function reversal_geometry_status(gamma2,beta,root_max,ge,be) result(status)
+    real(real128),intent(in)::gamma2,beta,root_max,ge,be
+    status=0
+    if(.not.all(ieee_is_finite([gamma2,beta,root_max,ge,be])))return
+    if(min(ge,be)<0.or.gamma2<=ge.or.beta<be)return
+    if(gamma2-ge<2._real128**(-1000).or.gamma2+ge>2._real128**1000)return
+    if(beta<=0.or.beta+be>2._real128**1000.or.root_max<=0.or.root_max>2._real128**500)return
+    ! The same explicit geometric tail applies throughout z<1. The
+    ! selected clipped original node2 requires z about.06383; return the
+    ! actual larger tail, never relax the caller's reference error gate.
+    if((beta+be)/(gamma2-ge)*root_max*root_max>=.07_real128)then
+      status=3;return
+    endif
+    status=1
+  end function
   subroutine prepare_reversal_kernel(gamma2,beta,root_max,kernel,result,work_limit,gamma2_error,beta_error)
     real(real128),intent(in)::gamma2,beta,root_max
     type(reversal_kernel_t),intent(out)::kernel
@@ -33,16 +49,8 @@ contains
     ge=0;be=0
     if(present(gamma2_error))ge=gamma2_error
     if(present(beta_error))be=beta_error
-    if(.not.all(ieee_is_finite([gamma2,beta,root_max,ge,be])))return
-    if(min(ge,be)<0.or.gamma2<=ge.or.beta<be)return
-    if(gamma2-ge<2._real128**(-1000).or.gamma2+ge>2._real128**1000)return
-    if(beta<=0.or.beta+be>2._real128**1000.or.root_max<=0.or.root_max>2._real128**500)return
-    ! The same explicit geometric tail applies throughout z<1. The
-    ! selected clipped original node2 requires z about.06383; return the
-    ! actual larger tail, never relax the caller's reference error gate.
-    if((beta+be)/(gamma2-ge)*root_max*root_max>=.07_real128)then
-      result%status=3;return
-    endif
+    result%status=reversal_geometry_status(gamma2,beta,root_max,ge,be)
+    if(result%status/=1)return
     local%gamma2=gamma2;local%beta=beta;local%root_max=root_max;local%gamma2_error=ge;local%beta_error=be
     binom=reference_disc(1._real128);power=binom
     ratio=reference_disc(beta,be)/reference_disc(gamma2,ge)

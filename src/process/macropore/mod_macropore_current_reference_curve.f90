@@ -69,12 +69,13 @@ contains
     endif
   end function
 
-  subroutine prepare_current_reference_curve(state,config,node,curve,result,work_limit)
+  subroutine prepare_current_reference_curve(state,config,node,curve,result,work_limit,geometry_only)
     type(macropore_continuation_state_t),intent(in)::state
     type(macropore_history_reference_config_t),intent(in)::config
     integer,intent(in)::node,work_limit
     type(current_reference_curve_t),intent(out)::curve
     type(current_reference_curve_report_t),intent(out)::result
+    logical,intent(in),optional::geometry_only
     type(current_reference_curve_t)::local
     type(reversal_history_t)::history
     type(reversal_kernel_report_t)::bound
@@ -83,14 +84,19 @@ contains
     type(reference_disc_t)::zero,capacity1
     real(real128)::alpha,rho,z,norm,tail,power,Lmax,amplitude
     integer::id,i,n
-    logical::ok
+    logical::ok,guard_only
+    guard_only=.false.;if(present(geometry_only))guard_only=geometry_only
     curve=current_reference_curve_t();result=current_reference_curve_report_t()
     if(work_limit<0.or.work_limit>20000)return
     if(.not.pay(result,work_limit,1))return
     result%status=3
     if(node/=1)return
     if(allocated(config%source_nodes).or.allocated(config%source_weights))return
-    call prepare_reversal_history(state,config,node,history,bound,work_limit-result%work_used)
+    if(guard_only)then
+      call validate_reversal_source_family(state,config,node,bound,work_limit-result%work_used)
+    else
+      call prepare_reversal_history(state,config,node,history,bound,work_limit-result%work_used)
+    endif
     result%work_used=result%work_used+bound%work_used
     if(.not.bound%available)then
       result%status=bound%status;return
