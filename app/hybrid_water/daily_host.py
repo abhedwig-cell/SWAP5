@@ -31,7 +31,8 @@ ORIGINAL_SOIL_TABLE_POLICY = 'original-tspack-v1'
 PCHIP_SOIL_TABLE_POLICY = 'original-pchip-v1'
 from corrected_tspack import POLICY as CORRECTED_TSPACK_SOIL_TABLE_POLICY
 from external_coefficients55 import POLICY as EXTERNAL_COEFFICIENT_POLICY
-SOIL_TABLE_POLICIES = (ORIGINAL_SOIL_TABLE_POLICY,PCHIP_SOIL_TABLE_POLICY,CORRECTED_TSPACK_SOIL_TABLE_POLICY,EXTERNAL_COEFFICIENT_POLICY)
+from coefficient56_sorption_polish import POLICY as COEFFICIENT56_SORPTION_POLICY
+SOIL_TABLE_POLICIES = (ORIGINAL_SOIL_TABLE_POLICY,PCHIP_SOIL_TABLE_POLICY,CORRECTED_TSPACK_SOIL_TABLE_POLICY,EXTERNAL_COEFFICIENT_POLICY,COEFFICIENT56_SORPTION_POLICY)
 ALWAYS_WATER_POLISH = 'strict-water-always-polish-v1'
 INTERIOR_WATER_POLISH = 'strict-water-half-interior-polish-v1'
 from ria12_water_polish import POLICY as RIA12_WATER_POLISH
@@ -1024,6 +1025,8 @@ end module plant_interface""")
     patched=coefficient_polish_build(output,donor_build,project,patched)
     from coefficient55_affine_polish import apply_build as coefficient_affine_build
     patched=coefficient_affine_build(output,donor_build,project,patched)
+    from coefficient56_sorption_polish import apply_build as coefficient_sorption_build
+    patched=coefficient_sorption_build(output,project,patched)
     if source_only:
         # Actual production emitters, stopped before the first compiler call.
         # This is evidence eligibility, never a compiled/model PASS or BUILD.
@@ -1175,6 +1178,9 @@ end module plant_interface""")
     from coefficient55_affine_polish import metadata as coefficient_affine_metadata
     coefficient_affine=coefficient_affine_metadata(project)
     if coefficient_affine is not None:build_identity['coefficient55_affine_polish']=coefficient_affine
+    from coefficient56_sorption_polish import metadata as coefficient_sorption_metadata
+    coefficient_sorption=coefficient_sorption_metadata(project)
+    if coefficient_sorption is not None:build_identity['coefficient56_sorption_polish']=coefficient_sorption
     implicit_policy=implicit_metadata(project)
     if implicit_policy is not None:build_identity['implicit_conductivity']=implicit_policy
     from implicit_groundwater_trial import metadata as implicit_trial_metadata

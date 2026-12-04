@@ -1,6 +1,6 @@
 {
   "work_unit": "EXTERNAL_COEFFICIENT56_CDE_EXISTING_STATE_COMPOSITION",
-  "status": "CONSERVATIVE_SHORT_NATIVE_LAWS_PASS_ORIGINAL_REACTIVE_CONSTITUTIVE_STOCK_FAILURE_PRESERVED_CORRECTION_DESIGNED_NOT_IMPLEMENTED",
+  "status": "EXPLICIT_SORPTION_MASS_RESIDUAL_POLICY_IMPLEMENTED_NOT_YET_COMPILED_OR_QUALIFIED",
   "baseline": "5a81ad9260fffcb4a6636714314481a4a8f87633",
   "parent_admission_data": "0caeea2b4d4c7d43c556e696185a18a960905719",
   "branch": "codex/nomacro-external-coefficient-cde56",
@@ -9,7 +9,7 @@
   "tested": "Four real original initialization/native input component contexts:8 positive calls,120 exact derivatives,64 compiled refusals PASS. Conservative O0/O2 two new3day contexts balance/cold/native-law PASS. Original reactive O0 new3day ledger/cold PASS but independently read native CML/CMSY inventory fails1e-10; not scientifically qualified.",
   "qualified": false,
   "canonical_admission": false,
-  "next_action": "Preserve phase1 raw and actual binaries/sources/inputs/failures centrally, then implement the explicitly designed mass-residual sorption numerical policy. Test actual corrected short feedback with independent native-law observer before full qualification. Never replay qualified unchanged water55 periods or excluded tillage9.",
+  "next_action": "Compile new corrected O0 three-day reactive feedback with explicit sorption soil policy; independently read native CML/CMSY/affine water and require both total and L1 constitutive inventory error<=1e-10. Preserve candidate failures and actual source IDs. Then O2 and related temperature/implicit contexts, finite/rollback controls and new full35; no old water55 period replay.",
   "recovery_point": "This branch contract checkpoint after101f01001f exact admission import",
   "relevant_paths": [
     "app/hybrid_water/external_coefficients55.py",
@@ -30,5 +30,9 @@
   "dependency_surface": "Original external coefficient reader, original CDE state/output, parameter witnesses, root carry and native namespace",
   "blockers": [],
   "excluded_tillage9_model_periods_selected": 0,
-  "goal_remains_active": true
+  "goal_remains_active": true,
+  "original_phase1_data": "488b73cdd0f9abd456813118429a31898135a32a",
+  "original_phase1_archive_sha256": "24e5c0ee68af9d7025b47ed5f2a2b6881756b73c85565788e4106d5f74179f15",
+  "original_phase1_members": 2809,
+  "explicit_sorption_policy": "original-external-affine-cde-nonlinear-stock-polish56-v1"
 }

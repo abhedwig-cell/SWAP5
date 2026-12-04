@@ -66,7 +66,7 @@ def selection(directory,selectors=None,original_output=True):
  return dict(selectors=s,bottom=boundary['SWBOTB'],names=tokens,tables=tables,n_entries=len(tables[0]['rows']),layers=len(tables),policy=POLICY)
 
 def binding(project):
- details=dict(inputs=list(project.input_inventory),policy=POLICY,nodes=project.nodes)
+ details=dict(inputs=list(project.input_inventory),policy=getattr(project,'soil_table_policy',POLICY),nodes=project.nodes)
  numerical=getattr(project,'water_polish_policy','strict-water-always-polish-v1')
  if numerical!='strict-water-always-polish-v1':details['water_polish_policy']=numerical
  return H(json.dumps(details,sort_keys=True,separators=(',',':')).encode())
@@ -230,7 +230,9 @@ def enabled(project):
  if not project.input_directory or project.macro:return False
  q=selection(project.input_directory,original_output=project.original_output)
  if q is None:return False
- if project.soil_table_policy!=POLICY:raise ValueError('External coefficient input requires explicit corrected coefficient policy')
+ from coefficient56_sorption_polish import POLICY as SORPTION_POLICY,require_project as require_sorption
+ if project.soil_table_policy not in (POLICY,SORPTION_POLICY):raise ValueError('External coefficient input requires explicit corrected coefficient policy')
+ if project.soil_table_policy==SORPTION_POLICY:require_sorption(project)
  if project.time_step_policy!='original-adaptive-day-seed-v1':raise ValueError('External coefficient composition requires original adaptive time policy')
  return True
 
@@ -251,7 +253,7 @@ def root_source(project):
 def metadata(project):
  if not enabled(project):return None
  q=selection(project.input_directory)
- return dict(policy=POLICY,native_codec=magic_for(project).decode(),input_binding=binding(project),input_domain=domain(project),root_domain=root_domain(project),backend_sha256=H(Path(__file__).read_bytes()),native_provider_sha256=H(native_source(project).encode('cp1252')),root_provider_sha256=H(root_source(project).encode('cp1252')),original_derivative_preimage_sha256=ORIGINAL_MVG_SHA256,actual_input_bit_words=6*q['n_entries']*q['layers']+12*project.nodes,static_inputs_compared_never_restored=True,original_root_stress_carry=True,new_physical_store=False)
+ return dict(policy=project.soil_table_policy,native_codec=magic_for(project).decode(),input_binding=binding(project),input_domain=domain(project),root_domain=root_domain(project),backend_sha256=H(Path(__file__).read_bytes()),native_provider_sha256=H(native_source(project).encode('cp1252')),root_provider_sha256=H(root_source(project).encode('cp1252')),original_derivative_preimage_sha256=ORIGINAL_MVG_SHA256,actual_input_bit_words=6*q['n_entries']*q['layers']+12*project.nodes,static_inputs_compared_never_restored=True,original_root_stress_carry=True,new_physical_store=False)
 
 def implicit_selection(selectors,boundary):
  if selectors['SWKIMPL']==0:return None
