@@ -360,21 +360,7 @@ def main():
                 if before is None or sha(before)!=sha(after):changed.add(name)
                 if a.diagnose_drainage and label=='src/runtime/mod_fmr_serialized_multiswap_runtime.f90':assert before is not None and sha(before)==sha(after)
                 if a.diagnose_work and label=='src/runtime/mod_fmr_serialized_multiswap_runtime.f90':assert before is not None and sha(before)==sha(after)
-                if a.diagnose_surface and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':
-            marker='    if(.not.derivative%valid)return';assert body.count(marker)==1
-            body=body.replace(marker,marker+'''
-    if(size(pressure_head)==112)then
-      write(*,*)'ANDELST_SURFACE_MACRO ',self%step_duration,pressure_head(1:3), &
-        request%interflow_sat%matrix_top_saturated_node,request%interflow_sat%matrix_bottom_saturated_node, &
-        request%interflow_sat%matrix_level,self%candidate_pond_lateral_cm, &
-        sum(rates%qexc_to_matrix_rate(:,1)),derivative%total_dqdh_node(1), &
-        sum(request%limiter%potential_top_vertical_cm),sum(request%limiter%potential_top_lateral_cm)
-      write(*,*)'ANDELST_SURFACE_LIMITS ',rates%limiter%inflow_fraction,rates%limiter%outflow_fraction
-    endif
-''',1)
-            source=build/Path(label).name;source.write_text(body)
-            result['surface_diagnostic']='IO-only current raw derivative/provider request and stock flags; no extra rate evaluation or state writes.'
-        if a.diagnose_entry and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':assert before is not None and sha(before)==sha(after)
+                if a.diagnose_entry and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':assert before is not None and sha(before)==sha(after)
                 if (a.diagnose_perched_fd or a.diagnose_surface)and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':assert before is not None and sha(before)==sha(after)
         else:result['objects'].append(dict(old,recompiled=False))
     exe=build/'andelst.exe';rsp=build/'link.rsp'
