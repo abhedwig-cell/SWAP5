@@ -11,7 +11,17 @@ not yet a complete original-input application (INTERVAL_MASS_BUDGET_CONTRACT.md)
 Next map ordinary drainage and fixed crop, reconcile production budget policy,
 and qualify transition to the actual next rain window using the accepted owner.
 
-Latest batch: actual rain onset, own accepted cold continuation, original
+Latest completed batch: the original water-only first day, fixed crop/daily
+weather transition and own native restart exactly at day1 are qualified in
+O0/O2. See FIXED_CROP_DAY_BOUNDARY_CONTRACT.md and the central
+PRIORITY04_DAY_BOUNDARY_RECEIPT.json. Full original aquifer history is mapped;
+the two-point initial fixture is not reused beyond day1. Next integrate the
+fixed-crop daily owner and derived interval budget through the existing
+application bootstrap, then qualify subsequent representative rain/day regimes
+from owned native checkpoints. Heat, full period, independent application,
+cumulative output and admission remain open.
+
+Previous batch: actual rain onset, own accepted cold continuation, original
 DRAMET3/DIVDRA and a general GWL publication repair are qualified; see
 DRAINAGE_GROUNDWATER_CONTRACT.md and PRIORITY04_DRAINAGE_GWL_RECEIPT.json on the
 evidence branch. Source999now means absent matrix saturated zone. Earlier

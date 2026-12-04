@@ -44,6 +44,8 @@ program andelst_initial_case
     fmr_evaluate_committed_root_uptake,FMR_ROOT_UPTAKE_BINDING_OK
   use mod_root_water_uptake_process,only:root_water_uptake_parameters_t,root_water_uptake_flux_result_t, &
     root_water_uptake_diagnostics_t
+  use original_fixed_crop_forcing
+  use mod_crop_fixed_forcing_view,only:fixed_crop_forcing_view_t
   implicit none
   ! Generated declarations and read statements follow the hashed source schema.
   include 'original_packet_declarations.inc'
@@ -104,6 +106,14 @@ program andelst_initial_case
   character(32)::interval_mass_policy
   real(real64)::maximum_outer_step,window_end
   logical::rain_transition,transition_started
+  logical::day_boundary
+  type(original_fixed_crop_forcing_t)::daily_crop
+  type(fixed_crop_forcing_view_t)::daily_view
+  character(1024)::crop_packet,weather_prefix,cauchy_packet
+  integer(int64)::cauchy_header(5)
+  integer(int64),allocatable::cauchy_dates(:,:)
+  real(real64),allocatable::cauchy_heads(:),cauchy_times(:)
+  real(real64)::cauchy_values(2),daily_etref
   character(1024)::drainage_packet
   logical::drainage_owned
   character(32)::groundwater_invariant
@@ -116,6 +126,8 @@ program andelst_initial_case
   call get_command_argument(3,mode);call get_command_argument(4,output);call get_command_argument(5,capsule)
   call get_command_argument(10,surface_verification)
   rain_transition=index(trim(mode),'forcing-window-transition')==1;transition_started=.false.
+  day_boundary=index(trim(mode),'forcing-window-day')==1
+  call get_command_argument(16,crop_packet);call get_command_argument(17,weather_prefix);call get_command_argument(18,cauchy_packet)
   call get_command_argument(13,drainage_packet);drainage_owned=len_trim(drainage_packet)>0
   call get_command_argument(14,groundwater_invariant)
   call get_command_argument(15,rain_retry_control)
@@ -299,6 +311,23 @@ program andelst_initial_case
   call f%legacy_swbotb3_implicit_control%initialize_table(0d0,r(1),[r(1),r(1)+1d0], &
     [-80.9d0,-80.5d0],r(8),.true.,status)
   call require(status==FMR_CAUCHY3_OK,'original Cauchy resistance and first two table dates')
+  if(day_boundary)then
+    open(newunit=u,file=trim(cauchy_packet),access='stream',form='unformatted',status='old',action='read')
+    read(u)cauchy_header,cauchy_values
+    call require(all(cauchy_header(2:)==[1_int64,3_int64,0_int64,1_int64]).and.cauchy_header(1)>2.and.cauchy_header(1)<10000,'full source Cauchy table schema')
+    allocate(cauchy_dates(3,cauchy_header(1)),cauchy_heads(cauchy_header(1)),cauchy_times(cauchy_header(1)))
+    read(u)cauchy_dates,cauchy_heads;close(u)
+    do i=1,size(cauchy_heads)
+      cauchy_times(i)=real(swap_weather_calendar_day(int(cauchy_dates(1,i)),int(cauchy_dates(2,i)),int(cauchy_dates(3,i)))- &
+        swap_weather_calendar_day(1899,12,31),real64)
+    enddo
+    call require(cauchy_times(1)==r(1).and.cauchy_values(1)==r(8),'source Cauchy epoch and resistance')
+    call f%legacy_swbotb3_implicit_control%initialize_table(0d0,r(1),cauchy_times,cauchy_heads,cauchy_values(1),.true.,status)
+    call require(status==FMR_CAUCHY3_OK,'complete original aquifer table')
+    call read_original_fixed_crop_forcing(trim(crop_packet),trim(weather_prefix),r(1),daily_crop,status)
+    call require(status==0,'original fixed crop fixture')
+    call refresh_daily_forcing(0d0)
+  endif
   write(*,*)'ANDELST_INITIAL_MAPPING_PASS ',n,nd,sum(o_dz*o_matrix_area*o_theta),sum(o_water),r(3),sum(root)
   if(trim(mode)=='mapping')stop
   if(trim(mode)=='native-invalid')then
@@ -323,7 +352,7 @@ program andelst_initial_case
     ! A fresh process imports the exact initial FMR owner, with no legacy caches.
     call read_native(trim(capsule),owner,status)
     call require(status==0,'cold original initial state')
-  else if(index(trim(mode),'split-write')==0.and..not.rain_transition)then
+  else if(index(trim(mode),'split-write')==0.and..not.rain_transition.and..not.day_boundary)then
     call write_native(trim(capsule),owner,status)
     call require(status==0,'write original initial native state')
   endif
@@ -357,6 +386,14 @@ program andelst_initial_case
       if(index(trim(mode),'cold')>0)then
         tstart=window_end;transition_started=.true.;stage_count=1
         call prepare_actual_rain_onset(tstart)
+      endif
+    endif
+    if(day_boundary)then
+      stage_count=ceiling(1.002d0/maximum_outer_step)+4
+      if(index(trim(mode),'cold')>0)then
+        tstart=1d0;transition_started=.true.;stage_count=1
+        call prepare_daily_window(tstart)
+        dt=min(maximum_outer_step,window_end-tstart)
       endif
     endif
   endif
@@ -522,9 +559,9 @@ program andelst_initial_case
         if(trim(surface_verification)=='canopy')call require(s%rutter%canopy_storage()<demand_values(13),'nonzero canopy stock evaporates')
       endif
       call require(obs%boesten_evaporation_evaluated,'actual Boesten process executed')
-      if(trim(surface_verification)/='rain')then
+      if(trim(surface_verification)/='rain'.and..not.day_boundary)then
         call require(s%boesten_evaporation%spev>boesten_pair%spev,'committed Boesten memory actually advances')
-      else
+      else if(.not.day_boundary)then
         call require(s%boesten_evaporation%spev==0d0.and.s%boesten_evaporation%saev==0d0,'rain resets Boesten dry memory')
       endif
       write(*,*)'ANDELST_COMPOUND_OWNED_STATE ',s%boesten_evaporation%spev,s%boesten_evaporation%saev, &
@@ -541,7 +578,15 @@ program andelst_initial_case
   tstart=tstart+dt
   if(index(trim(mode),'forcing-window')==1)then
     if(tstart==window_end)then
-      if(rain_transition.and..not.transition_started)then
+      if(day_boundary)then
+        if(tstart>=1.002d0)exit
+        if(tstart==1d0)then
+          call write_native(trim(capsule),owner,status)
+          call require(status==0,'own native exact day boundary before next daily forcing')
+        endif
+        transition_started=.true.
+        call prepare_daily_window(tstart)
+      else if(rain_transition.and..not.transition_started)then
         call write_native(trim(capsule),owner,status)
         call require(status==0,'own accepted dry-window checkpoint')
         transition_started=.true.
@@ -553,10 +598,50 @@ program andelst_initial_case
     dt=min(maximum_outer_step,window_end-tstart)
   endif
   enddo
+  if(day_boundary)call require(tstart==1.002d0,'selected full first day and one post-boundary DTMAX reached')
   call write_native(trim(output),owner,status)
   call require(status==0,'final native state')
   write(*,*)'ANDELST_INITIAL_PASS ',result%mass%residual
 contains
+  subroutine refresh_daily_forcing(time)
+    real(real64),intent(in)::time
+    call resolve_original_fixed_crop_day(daily_crop,time,o_z-.5d0*o_dz,daily_view,daily_etref,status)
+    call require(status==0.and.daily_view%valid,'fixed crop daily forcing view')
+    canopy%crop_emerged=.true.;canopy%vegetation_cover_fraction=daily_view%canopy%vegetation_cover_fraction
+    canopy%crop_factor=daily_view%canopy%crop_factor;canopy%co2_transpiration_factor=1d0
+    call evaluate_daily_atmospheric_demand(demand_parameters,weather,daily_etref,canopy,dry_demand,status)
+    call require(status==0,'original daily ET owner')
+    demand_forcing%reference_et_mm_per_day=daily_etref
+    call evaluate_reference_et_rutter_demand(wet_parameters,demand_forcing,canopy,wet_demand,demand_diagnostics)
+    call require(demand_diagnostics%result_produced,'original daily wet ET owner')
+    f%substep_root%request%potential_transpiration=dry_demand%potential_transpiration_cm_per_day
+    f%substep_root%request%rooted_nodes=daily_view%rooted_nodes
+    f%substep_root%request%cumulative_root_fraction=daily_view%cumulative_root_fraction
+    f%rutter%process%vegetation_cover_fraction=canopy%vegetation_cover_fraction
+    f%rutter%process%canopy_storage_capacity_cm=daily_view%canopy_capacity_cm
+    f%rutter%process%interception_evaporation_capacity_cm_per_day=wet_demand%interception_evaporation_capacity_cm_per_day
+    f%rutter%process%potential_transpiration_dry_cm_per_day=dry_demand%potential_transpiration_cm_per_day
+    f%rutter%process%potential_transpiration_wet_cm_per_day=wet_demand%potential_transpiration_wet_cm_per_day
+    f%rutter%potential_bare_soil_evaporation_cm_per_day=dry_demand%potential_soil_evaporation_cm_per_day
+    f%rutter%potential_pond_evaporation_cm_per_day=dry_demand%potential_pond_evaporation_cm_per_day
+    f%boesten_evaporation%potential_bare_soil_evaporation_cm_per_day=dry_demand%potential_soil_evaporation_cm_per_day
+    f%boesten_evaporation%potential_pond_evaporation_cm_per_day=dry_demand%potential_pond_evaporation_cm_per_day
+    f%root_potential_transpiration=dry_demand%potential_transpiration_cm_per_day
+    write(*,*)'ANDELST_DAILY_CROP ',floor(time),daily_view%development_stage,daily_view%leaf_area_index,daily_etref, &
+      daily_view%canopy_capacity_cm,daily_view%rooted_nodes
+  end subroutine
+  subroutine prepare_daily_window(start)
+    real(real64),intent(in)::start
+    call refresh_daily_forcing(start)
+    call rain%segment(r(1)+start,r(1)+real(floor(start)+1,real64),rain_until,gross_rain,status)
+    call require(status==SWAP_RAIN_FILE_OK.and.rain_until>r(1)+start,'daily/rain source intersection')
+    call initialize_interception_window(509011_int64+int(ceiling(start),int64)+int(floor(start),int64), &
+      start,rain_until-r(1),gross_rain*(rain_until-r(1)-start),f%rutter%source_window,status)
+    call require(status==0,'day-clipped original source window')
+    f%boesten_evaporation%precipitation_rate_cm_per_day=gross_rain
+    window_end=min(1.002d0,rain_until-r(1))
+    write(*,*)'ANDELST_DAILY_SOURCE_WINDOW ',start,window_end,rain_until-r(1),gross_rain
+  end subroutine
   subroutine require_groundwater_profile(q)
     class(fmr_b110_physical_state_t),intent(in)::q
     integer::j,lower

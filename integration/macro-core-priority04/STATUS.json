@@ -2,8 +2,8 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "RAIN_DRAINAGE_AND_PROFILE_GROUNDWATER_INTERFACE_QUALIFIED_FULL_APPLICATION_OPEN",
-  "scope": "Standard macro processes in existing Richards/FMR kernel; original112cell5domain first hydraulic request qualified; no full weather/crop trajectory or experimental material-history operator.",
+  "status": "FIRST_ORIGINAL_WATER_ONLY_DAY_AND_FIXED_CROP_BOUNDARY_QUALIFIED_FULL_APPLICATION_OPEN",
+  "scope": "Original112cells5domains, actual daily weather/reference ET, detailed rainfall clipped at day1, fixed crop, Rutter/Boesten, root uptake, ordinary drainage and full implicit Cauchy table. Original first day plus0.002day; not full original thermal/application/period equivalence.",
   "invariants_affected": [
     1,
     2,
@@ -29,6 +29,7 @@
     "src/adapter/mod_reference_richards_legacy_binding.f90",
     "src/adapter/mod_swap_daily_weather_file_adapter.f90",
     "src/adapter/mod_swap_detailed_rain_file_adapter.f90",
+    "src/crop/mod_crop_fixed_forcing_view.f90",
     "src/legacy/b1_10_port/headcalc.f90",
     "src/runtime/mod_fmr_process_hydraulic_view_binding.f90",
     "src/runtime/mod_fmr_serialized_reference_backend.f90",
@@ -87,7 +88,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Original fixed crop/daily weather and canopy-capacity/source intersection; bounded first day boundary and own native restart before full historical period and independent application.",
+  "next_action": "Integrate selected fixed-crop daily owner and derived interval budget through existing application bootstrap; qualify subsequent actual rain/day regimes with owned native checkpoints and20sperroute, then original full period and independent application. No specialized-history campaign.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -272,5 +273,52 @@
     "direct_smaller_and_cold_exact": true,
     "diagnostic_refusal": "Larger0.002day solve retains nonlinear criteria; only post-solve mass threshold1e-30and retry0force refusal. Assert actual HeadCalc, mass rejection and zero solver rejection. Ordinary allocated mass/retry policy is restored before accepting0.001day.",
     "maximum_native_seconds": 2.7514518997631967
+  },
+  "first_daily_crop_boundary": {
+    "receipt": "integration/macro-complete01/PRIORITY04_DAY_BOUNDARY_RECEIPT.json",
+    "archive_sha256": "15c57a6ba03f581c55a2a9dbe37baa10bd84636c312750aa1af90c5bb2e7acf2",
+    "end_days": 1.002,
+    "statistics": [
+      {
+        "optimization": "O0",
+        "outer_intervals": 503,
+        "signed_sum_mass_residual_cm": 1.570969777739883e-12,
+        "maximum_mass_residual_cm": 5.487904510166619e-13,
+        "maximum_independent_surface_total_cm": 3.2547819352342876e-13,
+        "maximum_profile_zero_pressure_cm": 7.66053886991358e-15,
+        "native_seconds": {
+          "mapping": 1.2412911001592875,
+          "forcing-window-day": 8.287557000294328,
+          "forcing-window-day-cold": 0.40725940000265837
+        }
+      },
+      {
+        "optimization": "O2",
+        "outer_intervals": 503,
+        "signed_sum_mass_residual_cm": 1.570969777739883e-12,
+        "maximum_mass_residual_cm": 5.487904510166619e-13,
+        "maximum_independent_surface_total_cm": 3.2547819352342876e-13,
+        "maximum_profile_zero_pressure_cm": 7.66053886991358e-15,
+        "native_seconds": {
+          "mapping": 0.5665636998601258,
+          "forcing-window-day": 3.8832002002745867,
+          "forcing-window-day-cold": 0.34221919998526573
+        }
+      }
+    ],
+    "native": {
+      "boundary_clock": 1.0,
+      "phase": "Prior rain/canopy window complete; next daily crop/weather forcing not yet applied. Derive IDEV1/SWRDC0day forcing from accepted clock and identical pinned calendar/weather. Existing version3owns all water process memories.",
+      "boundary_sha256": "131c7838024c249d1937dc17ed0a1734f905f0e6df0c8c38df633d93c07c49a3",
+      "end_sha256": "7134adb3513ce57c8d6cd7477f3d651cfdf628176c6da6c02f52a83627aec1a5",
+      "O0_O2_and_own_cold_exact": true,
+      "scope_limit": "Selected immutable original crop/weather inputs are verified by runner receipts; general production crop checkpoint, input-manifest binding, rotations/harvest and stateful adaptive crop not qualified by this fixture."
+    },
+    "limitations": [
+      "Original SWHEA1 heat remains outside this water-only qualification.",
+      "Ordinary drainage owner executes but selected first day scalar remains zero.",
+      "No capacity-shrink/harvest event in this growing-capacity first boundary.",
+      "Production budget-policy placement, application bootstrap, original day65/66/full period, independent application and admission remain open."
+    ]
   }
 }

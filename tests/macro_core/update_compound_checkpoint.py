@@ -53,6 +53,12 @@ def main():
         r=read(rollback);d['post_solve_rain_rollback']=dict(receipt='integration/macro-complete01/'+rollback.name,
           archive_sha256=r['archive']['sha256'],complete_native_owner_unchanged=True,direct_smaller_and_cold_exact=True,
           diagnostic_refusal=r['diagnostic_rejection'],maximum_native_seconds=r['maximum_native_seconds'])
+    day=LEGACY/'PRIORITY04_DAY_BOUNDARY_RECEIPT.json'
+    if day.exists():
+        b=read(day);d['status']='FIRST_ORIGINAL_WATER_ONLY_DAY_AND_FIXED_CROP_BOUNDARY_QUALIFIED_FULL_APPLICATION_OPEN'
+        d['scope']=b['scope'];d['next_action']=b['next_batch']
+        d['first_daily_crop_boundary']=dict(receipt='integration/macro-complete01/'+day.name,archive_sha256=b['archive']['sha256'],
+          end_days=b['end_days'],statistics=b['statistics'],native=b['native'],limitations=b['limitations'])
     write(p,d)
     p=integration/'CANONICAL_INPUT_SOURCE_RECONCILIATION.json';d=read(p)
     d['feature_source_delta']={x:hashlib.sha256((ROOT/x).read_bytes()).hexdigest() for x in paths};write(p,d)
@@ -67,5 +73,7 @@ def main():
         if 'PRIORITY04_FIRST_DRY_WINDOW' in d:d['PRIORITY04_FIRST_DRY_WINDOW']['groundwater_disposition']=g['supersession']
     if rollback.exists():d['PRIORITY04_POST_SOLVE_RAIN_ROLLBACK']=dict(receipt=rollback.name,archive=r['archive']['path'],
       diagnostic_refusal=r['diagnostic_rejection'],all_owned_native_fields_exact=True,direct_smaller_retry_exact=True)
+    if day.exists():d['PRIORITY04_FIRST_DAILY_CROP_BOUNDARY']=dict(receipt=day.name,archive=b['archive']['path'],
+      outcome=b['outcome'],native=b['native'],next_batch=b['next_batch'])
     write(p,d)
 if __name__=='__main__':main()

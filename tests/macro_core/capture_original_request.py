@@ -4,7 +4,7 @@ from pathlib import Path
 from run import FC,command,sha
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--initialization',type=Path,required=True);p.add_argument('--build-dir',type=Path,required=True);p.add_argument('--result-dir',type=Path,required=True);a=p.parse_args();d=json.loads(a.initialization.read_text());assert d['complete'];assert sha(FC)==d['compiler_sha256']
+ p=argparse.ArgumentParser();p.add_argument('--initialization',type=Path,required=True);p.add_argument('--build-dir',type=Path,required=True);p.add_argument('--result-dir',type=Path,required=True);p.add_argument('--fixed-crop-proposal',action='store_true');a=p.parse_args();d=json.loads(a.initialization.read_text());assert d['complete'];assert sha(FC)==d['compiler_sha256']
  build=a.build_dir.resolve();out=a.result_dir.resolve();build.mkdir(parents=True,exist_ok=False);out.mkdir(parents=True,exist_ok=False)
  args=d['compile'][-1]['argv'];original=Path(next(x['fresh_original_source'] for x in d['objects'] if 'fresh_original_source' in x)).parent;objects=original.parent/'swap-obj';tt=original.parent/'ttutil-obj';flags=args[1:args.index('-c')];flags=[f for f in flags if not f.startswith('-J')]+['-J'+str(build)]
  result=dict(scope='Original first prepared soil-water residual request, not an accepted model step or FMR state. IO-only hooks stop before first Newton direction.',initialization_authority_sha256=sha(a.initialization),compile=[],dynamic_newton_solves=0,accepted_steps=0,complete=False)
@@ -88,6 +88,29 @@ subroutine dump_original_surface_result()
  close(u)
 end subroutine
 """
+ # One independent fixed-crop proposal after all original first-request
+ # observations. No soil solve or accepted model day is advanced.
+ if a.fixed_crop_proposal:
+  result['scope']='Original first prepared soil-water request plus opt-in original fixed-crop day proposal from the first prepared weather; no soil Newton or accepted model day.'
+  header=header.replace(' call dump_original_surface_result()\n',' call dump_original_surface_result()\n call dump_original_fixed_crop_proposal()\n',1)
+ header+='''
+subroutine dump_original_fixed_crop_proposal()
+ use,intrinsic::iso_fortran_env,only:int64
+ use MOD_cropdevelopment,only:cropdevelopment,cumdens_top,rdm
+ use MOD_fixed,only:idev,lcc,tbase
+ use atmosphere_interface,only:tav
+ use plant_interface,only:dvs,lai,cf,siccap,rd,noddrz,tsum
+ implicit none
+ integer::u
+ call cropdevelopment(3)
+ open(newunit=u,file='fixed-crop-proposal.bin',access='stream',form='unformatted',status='new',action='write')
+ write(u)[int(noddrz,int64),int(idev,int64),int(lcc,int64)]
+ write(u)[dvs,lai,cf,siccap,rd,rdm,tbase,tav,tsum]
+ write(u)cumdens_top(1:noddrz+1)
+ close(u)
+end subroutine
+'''
+ result['fixed_crop_proposal_role']='One original cropdevelopment(3) component proposal from prepared initial fixed-crop state and first weather; no soil Newton, accepted hydrological step or accepted model day.'
  helper=build/'request_export.f90';helper.write_text(header);headbody=(original/'headcalc.f90').read_text(encoding='cp1252');assert headbody.count('   call vector_F(1, hgrad)')==1;headbody=headbody.replace('   call vector_F(1, hgrad)','   call vector_F(1, hgrad)\n   call dump_original_request(numnod,source(1:numnod),sink(1:numnod),F(1:numnod))',1);head=build/'headcalc.f90';head.write_text(headbody,encoding='cp1252')
  meteo=build/'MOD_meteo.f90';body=(original/'MOD_meteo.f90').read_text(encoding='cp1252')
  marker='      ! store daily rainfall';assert body.count(marker)==1
@@ -117,7 +140,13 @@ end subroutine
  exe=build/'capture.exe';rsp=build/'link.rsp';rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in [*linked,*new,tt/'libttutil.a','-o',exe]));c=command([FC,'@'+str(rsp)],build);result['link']=c;persist();assert c['returncode']==0,c
  case=build/'case';shutil.copytree(original.parents[1]/'distribution/SWAP_4.3.1/cases/3.macroporeflow',case);c=command([exe,'./swap.swp'],case);result['request_preparation']=c;persist();assert c['returncode']==0 and 'ORIGINAL_FIRST_REQUEST_NO_NEWTON_OR_COMMIT' in c['stdout'],c
  assert sha(case/'initial-context.bin')==d['payload_sha256']
- for name in ('initial-context.bin','first-request.bin','root-context.bin','rain-context.bin','demand-context.bin','surface-result.bin'):shutil.copyfile(case/name,out/name)
+ for name in ('initial-context.bin','first-request.bin','root-context.bin','rain-context.bin','demand-context.bin','surface-result.bin')+ (('fixed-crop-proposal.bin',) if a.fixed_crop_proposal else ()):shutil.copyfile(case/name,out/name)
+ if a.fixed_crop_proposal:
+  proposal=(out/'fixed-crop-proposal.bin').read_bytes();ph=struct.unpack_from('<3q',proposal);pv=struct.unpack_from('<9d',proposal,24)
+  assert len(proposal)==96+8*(ph[0]+1)
+  result['fixed_crop_proposal']=dict(sha256=sha(out/'fixed-crop-proposal.bin'),header=list(ph),values=list(pv),
+    header_fields=['rooted_nodes','IDEV','LCC'],value_fields=['DVS','LAI','crop_factor','canopy_capacity_cm','root_depth_cm','maximum_root_depth_cm','temperature_base_diagnostic','first_weather_mean_temperature','temperature_sum_diagnostic'],
+    source_temperature_base_role='IDEV1does not read TBASE from input or consume thermal sums for development; actual executable diagnostic retained, not a normative mode1physical input.')
  b=(out/'first-request.bin').read_bytes();h=struct.unpack_from('<8q',b);v=struct.unpack_from('<18d',b,64);assert len(b)==64+144+8*h[0]*(h[1]+5)
  root=(out/'root-context.bin').read_bytes();rh=struct.unpack_from('<12q',root);rv=struct.unpack_from('<12d',root,96)
  assert len(root)==192+8*(rh[1]+1)
