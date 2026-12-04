@@ -1,5 +1,31 @@
 # SWAP5 Status-A current architecture
 
+## External coefficient55 implementation and first bounded Windows results (2026-12-04)
+
+External SWSOPHY=-1 input now has an explicit experimental reference policy,
+the original six-array reader, exact affine-conductivity derivative dispatch,
+bit-exact initialized-input witnesses and original saved root-stress carry.
+The original TTUTIL parser's last-bit differences are preserved; another decimal
+parser is not substituted. No new physical store or budget tolerance is added.
+
+Actual original component evidence contains4 initializations,32 genuine compiled
+input refusals and60 exact affine-derivative observations. Two selected Windows
+O0/O2 full35 contexts pass70 primary days,6 exact complete native/user-output
+cold windows and2260 independent water-law node checks. Short3day feedback and
+all compilation, initial input-witness, codec and Python-reader failures remain
+separate. Correcting the Python codec reader did not rewrite/rebind BUILD/native
+bytes or repeat the completed primary days. Original SWHEA1/CALT2 numerical heat
+is retained; no new heat-PDE equivalence is claimed.
+
+Proof and exact recovery bytes are in
+`08309211c579f6a8fa160eea1b0ef1ceae36c964`. Six related mean/implicit/closed/thermal
+input compositions are prepared; their execution and Ubuntu qualification are
+pending. Current55 source guards, public controls and canonical admission are
+pending. This is not a new qualified named release. Fixed RC3 readiness stays
+unchanged, whole functional completeness PARTIAL_DENOMINATOR_UNKNOWN and whole
+scientific equivalence NOT_QUALIFIED. SWTILL1 with SWBOTB9 remains excluded, with
+zero selected new periods. Earlier notes below are historical snapshots.
+
 ## Canonical weather/boundary tillage54 and coefficient reader work55 (2026-12-04)
 
 PR1847 is admitted at `1fe792db48772b4598e13a98a4fd9d12f5446a96`.
