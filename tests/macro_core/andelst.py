@@ -34,6 +34,7 @@ def main():
     p.add_argument('--origin-aware-rain-clock',action='store_true',help='Explicit origin-aware original lexical rainfall frame and independent Rutter source IDs')
     p.add_argument('--diagnose-mass',action='store_true',help='IO-only existing full/half transaction inventories, external flux totals and completeness masks')
     p.add_argument('--diagnose-temporal',action='store_true',help='IO-only actual macro full/half error components and source/topology guards')
+    p.add_argument('--diagnose-operator-node',type=int,help='Read-only actual macro rate/limiter/constitutive attribution at one previously observed worst cell')
     p.add_argument('--diagnose-surface',action='store_true',help='IO-only current surface residual/Jacobian and macro operator states in the actual refusal')
     p.add_argument('--diagnose-work',action='store_true',help='IO-only existing kernel work counters and accepted trace intervals; no extra physical evaluations')
     p.add_argument('--perched-fd-iterations',action='store_true',help='Observe every full-DTMAX tangent, within the same hard20s route; no state writes')
@@ -157,6 +158,33 @@ def main():
         label=old['source'].replace('tests/macro_complete01/','tests/macro_core/')
         if label.endswith('priority04_core_case.f90'):label='tests/macro_core/andelst_initial_case.f90'
         source=ROOT/label;body=source.read_text()
+        if a.diagnose_operator_node is not None and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':
+            assert 1<=a.diagnose_operator_node<=112
+            marker='    if(.not.derivative%valid)return';assert body.count(marker)==1
+            diagnostic='''
+    if(n==112)then
+      block
+        integer::id_diag,node_diag
+        node_diag=OPERATOR_NODE
+        write(*,*)'ANDELST_NODE_OPERATOR ',self%step_duration,node_diag,pressure_head(node_diag), &
+          water_content(node_diag),capacity(node_diag),sum(rates%qexc_to_matrix_rate(:,node_diag)), &
+          derivative%total_dqdh_node(node_diag),request%interflow_sat%matrix_top_saturated_node, &
+          request%interflow_sat%matrix_bottom_saturated_node,request%interflow_sat%matrix_level
+        do id_diag=1,self%accepted_macro%num_domains
+          write(*,*)'ANDELST_NODE_DOMAIN ',id_diag, &
+            rates%qout_unsat_rate(id_diag,node_diag),rates%qout_sat_rate(id_diag,node_diag), &
+            rates%qin_matrix_sat_rate(id_diag,node_diag),rates%qin_interflow_rate(id_diag,node_diag), &
+            rates%limiter%inflow_fraction(id_diag),rates%limiter%outflow_fraction(id_diag), &
+            request%unsaturated%groundwater_level_domain(id_diag), &
+            self%accepted_macro%water_domain_cp(id_diag,node_diag), &
+            rates%unsaturated%sorptivity_amount_cm(id_diag,node_diag)/self%step_duration, &
+            rates%unsaturated%darcy_amount_cm(id_diag,node_diag)/self%step_duration
+        enddo
+      end block
+    endif
+'''.replace('OPERATOR_NODE',str(a.diagnose_operator_node))
+            body=body.replace(marker,marker+diagnostic,1);source=build/Path(label).name;source.write_text(body)
+            result['operator_node_diagnostic']=dict(node=a.diagnose_operator_node,scope='Existing rates, limiter, constitutive values and tangent only; no extra model evaluation.')
         if a.source_window_proposal and label=='tests/macro_core/andelst_initial_case.f90':
             marker='  policy%enabled=.true.;policy%inner_richards_exchange_enabled=.true.;policy%max_correctors=80'
             assert body.count(marker)==1
