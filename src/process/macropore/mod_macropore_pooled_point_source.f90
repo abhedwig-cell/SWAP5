@@ -67,6 +67,30 @@ module mod_macropore_pooled_point_source
   public::prepare_pooled_point_source_owner,prepare_pooled_window_point_source_owner,evaluate_owned_pooled_point
   public::prepare_pooled_birth_point_source_owner,prepare_pooled_cached_root_source_owner
   public::prepare_pooled_curve_source_owner
+  type,public::pooled_potential_region_t
+    integer::domain=0,depth=0,kind=0
+    real(real128)::left=0,right=0,root_left=0,root_right=0,root_radius=0
+    real(real128)::phi_lower=0,phi_upper=0,darcy_lower=0,darcy_upper=0,excess_bound=0
+  end type
+  type,public::pooled_potential_partition_report_t
+    logical::available=.false.
+    integer::status=0,work_used=0,attempts=0
+    character(32)::stage='input-contract'
+    real(real128)::unresolved_bound(2)=0
+    type(pooled_potential_region_t),allocatable::regions(:)
+  end type
+  public::partition_owned_pooled_potential
+  interface
+    module subroutine partition_owned_pooled_potential(owner,candidate,config,physical,node,excess_tolerance,result)
+      type(pooled_point_source_owner_t),intent(inout)::owner
+      type(macropore_continuation_state_t),intent(in)::candidate
+      type(macropore_history_reference_config_t),intent(in)::config
+      type(macropore_material_exchange_request_t),intent(in)::physical
+      integer,intent(in)::node
+      real(real128),intent(in)::excess_tolerance
+      type(pooled_potential_partition_report_t),intent(out)::result
+    end subroutine
+  end interface
 contains
   pure logical function owner_ready(self)
     class(pooled_point_source_owner_t),intent(in)::self
