@@ -13,6 +13,8 @@ module mod_ppa_wu05a6_saturated_exchange_rate
     integer :: matrix_top_saturated_node = 1
     integer :: matrix_bottom_saturated_node = 0
     logical :: matrix_partial_top_active = .true.
+    ! Explicit manual-law selection; default preserves archived numerical band.
+    logical :: continuous_head_difference = .false.
     integer :: swsep = 0
     ! Recomputed active-branch derivative; never used by the physical rate.
     real(real64), allocatable :: matrix_level_gradient(:)
@@ -110,7 +112,7 @@ contains
         delh=hmp-hma
 
         if(hmp<1.0e-8_real64 .and. delh>0.0_real64)delh=0.0_real64
-        if(abs(delh)<1.0e-8_real64)delh=0.0_real64
+        if(.not.request%continuous_head_difference.and.abs(delh)<1.0e-8_real64)delh=0.0_real64
         if(hma<0.0_real64)delh=0.0_real64
 
         signed_amount=0.0_real64

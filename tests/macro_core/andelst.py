@@ -39,7 +39,7 @@ def main():
     p.add_argument('--core-residual-budget',action='store_true',help='Explicit numerical1e-12rate ceiling, same native depth roundoff floor and all budgets')
     p.add_argument('--perched-jacobian',action='store_true',help='Explicit existing numerical tangent for fully saturated perched cells; unchanged rates and budgets')
     p.add_argument('--diagnose-perched-fd',action='store_true',help='One explicit16-rate-evaluation actual-origin FD check of existing perched derivative, no state/solver policy change')
-    p.add_argument('--macro-hydraulic-profile',choices=[x+'-'+y for x in ('matrix-origin','manual-gradient','surface-connected')for y in ('initial','transfer','native')]+['wet-wall-initial','wet-wall-native'],help='Explicit509201K(h)or509301manual-gradient initial prefix, source-state transfer or own native continuation')
+    p.add_argument('--macro-hydraulic-profile',choices=[x+'-'+y for x in ('matrix-origin','manual-gradient','surface-connected')for y in ('initial','transfer','native')]+['wet-wall-initial','wet-wall-native','continuous-head-initial','continuous-head-native'],help='Explicit509201K(h)or509301manual-gradient initial prefix, source-state transfer or own native continuation')
     p.add_argument('--qualify-matrix-retry',action='store_true',help='Actual one-iteration negative-control refusal, retained-backend retry and fresh direct smaller comparison')
     p.add_argument('--original-drainage',action='store_true',help='Map actual DRAMET3/SWDIVD1 source input to existing response and trial-local partition owners')
     p.add_argument('--require-groundwater-consistency',action='store_true',help='Independent stored-water-table versus accepted head-profile invariant')
@@ -112,7 +112,7 @@ def main():
             result['original_prescribed_calendar']=prepare_original_crop_calendar(a.original_case,out/'calendar-context.bin')
             result['original_second_crop']=prepare_original_fixed_crop(a.original_case,out/'second-crop-context.bin','wintcer2.crp')
         else:assert a.trajectory_end is not None and a.continuation_origin
-        result['macro_hydraulic_profile']=dict(name=a.macro_hydraulic_profile,parameter_id=509501 if a.macro_hydraulic_profile.startswith('wet-wall')else 509401 if a.macro_hydraulic_profile.startswith('surface-connected')else(509301 if a.macro_hydraulic_profile.startswith('manual-gradient')else 509201),
+        result['macro_hydraulic_profile']=dict(name=a.macro_hydraulic_profile,parameter_id=509601 if a.macro_hydraulic_profile.startswith('continuous-head')else 509501 if a.macro_hydraulic_profile.startswith('wet-wall')else 509401 if a.macro_hydraulic_profile.startswith('surface-connected')else(509301 if a.macro_hydraulic_profile.startswith('manual-gradient')else 509201),
           source_state_transfer=a.macro_hydraulic_profile.endswith('-transfer'),entry_law_unchanged=a.macro_hydraulic_profile.startswith('matrix-origin'))
     if a.bootstrap_reference:
         assert a.qualify_day_boundary

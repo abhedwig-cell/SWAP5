@@ -8,7 +8,7 @@ def main():
  for k in('prefix','initial','day2','day3','result-dir'):p.add_argument('--'+k,type=Path,required=True)
  p.add_argument('--resume',type=Path)
  p.add_argument('--last-day',type=int,choices=(66,230),required=True);a=p.parse_args();d=json.loads(a.prefix.read_text());d2=json.loads(a.day2.read_text());d3=json.loads(a.day3.read_text())
- assert all(x['complete']for x in(d,d2,d3))and d['macro_hydraulic_profile']['name']in('surface-connected-initial','wet-wall-initial')and d['perched_jacobian_enabled'];assert a.last_day in(66,230)
+ assert all(x['complete']for x in(d,d2,d3))and d['macro_hydraulic_profile']['name']in('surface-connected-initial','wet-wall-initial','continuous-head-initial')and d['perched_jacobian_enabled'];assert a.last_day in(66,230)
  out=a.result_dir.resolve();out.mkdir(parents=True,exist_ok=False)
  init=json.loads(a.initial.read_text());b=(a.initial.parent/'initial-context.bin').read_bytes();assert sha(a.initial.parent/'initial-context.bin')==init['payload_sha256'];f={x['name']:x for x in init['schema']}
  arrays={k:struct.unpack('<112d',b[f[k]['offset']:f[k]['offset']+f[k]['bytes']])for k in('dz','matrix_area','theta')};iw=f['water']

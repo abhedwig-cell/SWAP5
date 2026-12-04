@@ -49,7 +49,7 @@ def fixture(diagnostic=False,wet_wall=False):
  s=s[:start]+wet+s[end:]
  # Preserve old fixture/material identities separately.
  s=s.replace('50800','60800')
- swap("  call backend%initialize(top)","  if(trim(case_name)=='operator-audit')then\n    call operator_audit()\n    stop\n  endif\n  call backend%initialize(top)",2)
+ swap("  call backend%initialize(top)","  if(trim(case_name)=='saturated-contract')then\n    call saturated_contract()\n    stop\n  endif\n  if(trim(case_name)=='operator-audit')then\n    call operator_audit()\n    stop\n  endif\n  call backend%initialize(top)",2)
  extra='''  subroutine profile_contract()
     use mod_fmr_macropore_configuration,only:fmr_macropore_physical_config_t
     type(fmr_macropore_physical_config_t)::q
@@ -152,6 +152,58 @@ def fixture(diagnostic=False,wet_wall=False):
     endif
   end subroutine
 """
+ extra+="""  subroutine saturated_contract()
+    use mod_ppa_wu05a6_rate_bundle,only:macropore_rate_bundle_request_t,macropore_rate_bundle_result_t,evaluate_macropore_rate_bundle
+    use mod_ppa_wu05a15_exchange_derivative,only:macropore_exchange_derivative_result_t,evaluate_macropore_exchange_derivative
+    type(macropore_rate_bundle_request_t)::request,old
+    type(macropore_rate_bundle_result_t)::rates,source
+    type(macropore_exchange_derivative_result_t)::derivative
+    real(real64),parameter::offsets(9)=[-2d-8,-1.01d-8,-.99d-8,-.5d-8,0d0,.5d-8,.99d-8,1.01d-8,2d-8]
+    real(real64)::head,reference,delta,coefficient
+    integer::i
+    request=parameters%macropore%rate_template
+    request%unsaturated%sorptivity%step_duration=1d0
+    request%unsaturated%sorptivity%matrix_top_saturated_node=1
+    request%rapid%step_duration=1d0
+    request%limiter%accepted_storage_cm=.2d0
+    request%limiter%maximum_storage_cm=.5d0
+    request%limiter%minimum_storage_cm=0d0
+    request%limiter%potential_top_vertical_cm=0d0
+    request%limiter%potential_top_lateral_cm=0d0
+    request%matrix_sat%step_duration=1d0
+    request%matrix_sat%matrix_top_saturated_node=1
+    request%matrix_sat%matrix_bottom_saturated_node=numnod
+    request%matrix_sat%matrix_partial_top_active=.false.
+    request%matrix_sat%bottom_domain=numnod
+    request%matrix_sat%top_macro_saturated_node=1
+    request%matrix_sat%macro_saturated_fraction=1d0
+    request%matrix_sat%macro_reference_level=-80.9d0
+    request%matrix_sat%z=-122.5d0
+    ! Source-backed node73 resistance; no fitting to a solver trajectory.
+    coefficient=.072164128619535d0
+    request%matrix_sat%cdarcy=coefficient
+    request%matrix_sat%continuous_head_difference=.true.
+    request%interflow_sat=request%matrix_sat
+    request%interflow_sat%matrix_bottom_saturated_node=0
+    head=request%matrix_sat%macro_reference_level(1)-request%matrix_sat%z(1)
+    do i=1,size(offsets)
+      request%matrix_sat%matrix_head=head-offsets(i)
+      old=request;old%matrix_sat%continuous_head_difference=.false.
+      call evaluate_macropore_rate_bundle(request,rates)
+      call evaluate_macropore_rate_bundle(old,source)
+      call require(rates%valid.and.source%valid,'saturated signed branch rates')
+      delta=head-request%matrix_sat%matrix_head(1);reference=coefficient*delta
+      call require(maxval(abs(rates%qexc_to_matrix_rate-reference))<1d-23,'independent signed Darcy reference')
+      call evaluate_macropore_exchange_derivative(request,rates,[(0d0,grid_index=1,numnod)],derivative)
+      call require(derivative%valid,'continuous saturated tangent valid')
+      call require(maxval(abs(derivative%total_dqdh_node+coefficient))<1d-12,'same continuous Darcy slope including zero')
+      if(abs(delta)<1d-8)call require(all(source%qexc_to_matrix_rate==0d0),'archived head band negative control')
+      write(*,*)'SATURATED_EQUILIBRIUM_CONTRACT ',offsets(i),delta,reference,rates%qexc_to_matrix_rate, &
+        source%qexc_to_matrix_rate,derivative%total_dqdh_node
+    enddo
+    write(*,*)'SATURATED_EQUILIBRIUM_CONTRACT_PASS'
+  end subroutine
+"""
  s=s.replace('contains\n','contains\n'+extra,1)
  if diagnostic:s=s.replace("  call require(ok,'public iteration selected')","  call require(ok,'public iteration selected')\n  policy%emit_stage_diagnostics=.true.")
  if wet_wall:
@@ -164,6 +216,7 @@ def main():
  p=argparse.ArgumentParser()
  for k in ('cache','build-dir','result-dir'):p.add_argument('--'+k,type=Path,required=True)
  p.add_argument('--diagnostic',action='store_true')
+ p.add_argument('--saturated-contract',action='store_true')
  p.add_argument('--wet-wall',action='store_true')
  p.add_argument('--operator-audit',action='store_true')
  p.add_argument('--sensitivity-only',action='store_true')
@@ -222,6 +275,10 @@ def main():
   except subprocess.TimeoutExpired as e:
    r['censor']=dict(route=key,limit_seconds=20,stdout=str(e.stdout),stderr=str(e.stderr));persist();raise
   r['runs'][key]=c;persist();assert c['returncode']==0,(key,c)
+ if a.saturated_contract:
+  execute('saturated-contract','saturated-contract')
+  execute('profile-contract','profile-contract')
+  r.update(complete=True,scientific_pass=False,scope='Continuous saturated signed-law and local tangent component only; original application not yet qualified');persist();return
  if a.operator_audit:
   execute('operator-audit','operator-audit',4,a.cells)
   r.update(complete=True,scientific_pass=False,scope='Frozen-state source operator versus independent wet-wall quadrature; no physical correction admitted');persist();return

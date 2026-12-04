@@ -109,12 +109,25 @@ contains
         if(hmp<1.0e-8_real64)hmp=0.0_real64
         delh=hmp-request%matrix_sat%matrix_head(ic)
         if(hmp<1.0e-8_real64 .and. delh>0.0_real64)delh=0.0_real64
-        if(abs(delh)<1.0e-8_real64)delh=0.0_real64
+        if(.not.request%matrix_sat%continuous_head_difference.and.abs(delh)<1.0e-8_real64)delh=0.0_real64
         if(request%matrix_sat%matrix_head(ic)<0.0_real64)delh=0.0_real64
 
-        if(abs(delh)>HEAD_DIFFERENCE_THRESHOLD)then
+        if(abs(delh)>HEAD_DIFFERENCE_THRESHOLD.or. &
+          (request%matrix_sat%continuous_head_difference.and.delh/=0d0))then
           qexc=rates%qout_sat_rate(id,ic)-rates%qin_matrix_sat_rate(id,ic)
           result%main_saturated_dqdh(id,ic)= -qexc/delh
+        else if(request%matrix_sat%continuous_head_difference.and.delh==0d0.and.hmp>0d0.and. &
+          request%matrix_sat%matrix_head(ic)>=0d0)then
+          if(rates%limiter%inflow_fraction(id)==1d0.and.rates%limiter%outflow_fraction(id)==1d0)then
+            ! One admissible zero-difference branch: matrix to macro. For
+            ! full wet contact both one-sided Darcy slopes are identical.
+            partial_fraction=1d0
+            if(ic==request%matrix_sat%matrix_top_saturated_node.and.request%matrix_sat%matrix_partial_top_active) &
+              partial_fraction=(request%matrix_sat%matrix_level-request%matrix_sat%z(ic)+ &
+                .5d0*request%matrix_sat%dz(ic))/request%matrix_sat%dz(ic)
+            result%main_saturated_dqdh(id,ic)=-request%matrix_sat%flow_reduction * &
+              request%matrix_sat%cdarcy(id,ic)*partial_fraction
+          endif
         end if
       end do
     end do
@@ -148,8 +161,12 @@ contains
           hmp=request%interflow_sat%macro_reference_level(id)-request%interflow_sat%z(ic)
           if(hmp<1.0e-8_real64)hmp=0.0_real64
           delh=hmp-request%interflow_sat%matrix_head(ic)
-          if(request%interflow_sat%matrix_head(ic)<0.0_real64.or. &
-             delh>=-HEAD_DIFFERENCE_THRESHOLD)cycle
+          if(request%interflow_sat%matrix_head(ic)<0.0_real64)cycle
+          if(request%interflow_sat%continuous_head_difference)then
+            if(delh>=0d0)cycle
+          else
+            if(delh>=-HEAD_DIFFERENCE_THRESHOLD)cycle
+          endif
           if(rates%qin_interflow_rate(id,ic)<=0.0_real64)cycle
           limiter_factor=1.0_real64
           if(allocated(rates%limiter%inflow_fraction))then

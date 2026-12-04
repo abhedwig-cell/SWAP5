@@ -5,7 +5,7 @@ from run import command,sha
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--prefix',type=Path,required=True);p.add_argument('--result-dir',type=Path,required=True);a=p.parse_args()
- d=json.loads(a.prefix.read_text());assert d['complete'] and d['macro_hydraulic_profile']['name']in('matrix-origin-initial','manual-gradient-initial','surface-connected-initial','wet-wall-initial')
+ d=json.loads(a.prefix.read_text());assert d['complete'] and d['macro_hydraulic_profile']['name']in('matrix-origin-initial','manual-gradient-initial','surface-connected-initial','wet-wall-initial','continuous-head-initial')
  assert sha(d['executable'])==d['executable_sha256']
  for row in d['objects']:assert sha(row['object'])==row['object_sha256']
  out=a.result_dir.resolve();out.mkdir(parents=True,exist_ok=False)

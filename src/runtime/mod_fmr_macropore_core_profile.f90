@@ -7,14 +7,15 @@ module mod_fmr_macropore_core_profile
   private
   character(*),parameter,public::FMR_MACRO_CORE_OPERATOR_NAME='manual-darcy-surface-connection-v1'
   character(*),parameter,public::FMR_MACRO_WET_WALL_OPERATOR_NAME='manual-darcy-wet-wall-v2'
+  character(*),parameter,public::FMR_MACRO_CONTINUOUS_OPERATOR_NAME='manual-darcy-continuous-v3'
   public::configure_fmr_macropore_core_operator,configure_fmr_macropore_core_iteration
   public::configure_fmr_macropore_core_residual_budget
 contains
-  subroutine configure_fmr_macropore_core_operator(config,swkimpl,ok,wet_wall_darcy)
+  subroutine configure_fmr_macropore_core_operator(config,swkimpl,ok,wet_wall_darcy,continuous_saturated_head_difference)
     type(fmr_macropore_physical_config_t),intent(inout)::config
     integer,intent(in)::swkimpl
     logical,intent(out)::ok
-    logical,intent(in),optional::wet_wall_darcy
+    logical,intent(in),optional::wet_wall_darcy,continuous_saturated_head_difference
     ok=.false.
     if(swkimpl/=0)return
     if(.not.allocated(config%matrix_area_fraction))return
@@ -27,6 +28,10 @@ contains
     config%rate_template%unsaturated%entry_head_gate=.false.
     config%rate_template%perched_surface_connection=.true.
     if(present(wet_wall_darcy))config%rate_template%unsaturated%wet_wall_darcy=wet_wall_darcy
+    if(present(continuous_saturated_head_difference))then
+      config%rate_template%matrix_sat%continuous_head_difference=continuous_saturated_head_difference
+      config%rate_template%interflow_sat%continuous_head_difference=continuous_saturated_head_difference
+    endif
     ok=.true.
   end subroutine
   pure subroutine configure_fmr_macropore_core_residual_budget(compartment,total,ok)

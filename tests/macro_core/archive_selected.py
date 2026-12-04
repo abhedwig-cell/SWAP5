@@ -1,0 +1,30 @@
+"""Byte-preserve a bounded selected raw batch; no scientific PASS inference."""
+import argparse,hashlib,json,zipfile
+from pathlib import Path
+from run import ROOT,sha
+from preserve_representative import RAW,CENTRAL
+
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--name',required=True);p.add_argument('--patterns',nargs='+',required=True);a=p.parse_args()
+ assert a.name.startswith('PRIORITY04_')and '/'not in a.name and '\\'not in a.name
+ files={}
+ for pattern in a.patterns:
+  found=list(RAW.glob(pattern));assert found,pattern
+  for directory in found:
+   for path in directory.rglob('*'):
+    if path.is_file():files['raw/'+path.relative_to(RAW).as_posix()]=path
+ for name in ('src/runtime/mod_fmr_macropore_core_profile.f90','src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90','src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90','tests/macro_core/andelst.py','tests/macro_core/andelst_initial_case.f90','integration/macro-core-priority04/PERIOD_RESIDUAL_CONTRACT.md','integration/macro-core-priority04/SATURATED_EQUILIBRIUM_CONTRACT.md'):
+  files['source/'+name]=ROOT/name
+ target=CENTRAL/(a.name+'_EVIDENCE.zip');manifest=[];bodies=set()
+ with zipfile.ZipFile(target,'x',zipfile.ZIP_DEFLATED,compresslevel=6)as z:
+  for name,path in sorted(files.items()):
+   b=path.read_bytes();h=hashlib.sha256(b).hexdigest();member='bodies/'+h
+   if h not in bodies:z.writestr(member,b);bodies.add(h)
+   manifest.append(dict(path=name,bytes=len(b),sha256=h,member=member))
+  z.writestr('manifest.json',json.dumps(dict(files=manifest),indent=2)+'\n')
+ with zipfile.ZipFile(target)as z:
+  for row in manifest:
+   b=z.read(row['member']);assert len(b)==row['bytes']and hashlib.sha256(b).hexdigest()==row['sha256']
+ receipt=dict(archive=target.name,bytes=target.stat().st_size,sha256=sha(target),files=len(files),all_bodies_verified=True,scope='Storage proof only; original scientific positive/negative/censor roles in the raw receipts retained, no automatic qualification.')
+ (CENTRAL/(a.name+'_STORAGE_RECEIPT.json')).write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt))
+if __name__=='__main__':main()
