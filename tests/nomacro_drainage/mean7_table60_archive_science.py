@@ -6,20 +6,21 @@ from pathlib import Path
 from decimal import Decimal,localcontext
 from datetime import date
 import hashlib,io,json,math,struct,zipfile
+import bisect
 from coefficient55_archive_science import materialize,rows
 from original_output_files import compare
 H=lambda b:hashlib.sha256(b).hexdigest()
 F=struct.Struct('<8s12i64s64s64s64sddi')
 
 
-def table(raw):
+def table(raw,expected_nodes=34):
  records=[];at=0
  while at<len(raw):
   n=struct.unpack_from('<i',raw,at)[0];assert n>=0 and at+n+8<=len(raw)
   assert struct.unpack_from('<i',raw,at+4+n)[0]==n
   records.append(raw[at+4:at+4+n]);at+=n+8
  assert at==len(raw) and len(records)==5 and len(records[0])==20
- profile,layers,nodes,count,log81=struct.unpack('<5i',records[0]);assert profile==1 and 1<=layers<=25 and nodes==34 and log81 in (0,1)
+ profile,layers,nodes,count,log81=struct.unpack('<5i',records[0]);assert profile==1 and 1<=layers<=25 and nodes==expected_nodes and log81 in (0,1)
  assert len(records[1])==4*nodes and len(records[2])==8*nodes and len(records[3])==8*count and len(records[4])==8*(nodes+1)*count*count
  layer=struct.unpack('<'+str(nodes)+'i',records[1]);dz=struct.unpack('<'+str(nodes)+'d',records[2]);axis=struct.unpack('<'+str(count)+'d',records[3]);values=struct.unpack('<'+str((nodes+1)*count*count)+'d',records[4])
  assert all(1<=v<=layers for v in layer) and all(math.isfinite(v) and v>0 for v in dz)
@@ -28,7 +29,38 @@ def table(raw):
  # Original sequential file is bottom-fastest, then top, then boundary.
  # Genuine witness is Fortran array order: boundary-fastest, then top, bottom.
  native=records[3]+b''.join(records[4][8*(b*count*count+i*count+j):8*(b*count*count+i*count+j+1)] for j in range(count) for i in range(count) for b in range(nodes+1))
- return dict(header=[1,nodes,layers,count,log81,7],sha256=H(raw),native_parameter_bits=native,words=len(native)//8)
+ return dict(header=[1,nodes,layers,count,log81,7],sha256=H(raw),native_parameter_bits=native,words=len(native)//8,axis=axis,values=values)
+
+
+def numeric(a,prefix,build,expected_source,source_LF):
+ raw=a.get(prefix+'/RESULT.json');q=json.loads(raw);assert q['status']=='SMALL_ACTUAL_ORIGINAL_MEAN7_NUMERIC_A_PASS_NOT_DISPATCHED_OR_ADMITTED' and q['actual_source']==expected_source
+ assert q['primary_model_periods']==0 and q['full_application_or_restart_qualified'] is False
+ for name,pin in q['source_files'].items():
+  b=a.get(build+'/'+name);assert H(b)==pin['sha256'] and a.get(prefix+'/'+name)==b
+  if name!='driver.f90':assert H(b.replace(b'\r\n',b'\n'))==source_LF[name]
+ for name,pin in {**q['objects'],**q['actual_module_files']}.items():assert H(a.get(build+'/'+name))==pin
+ for number,cmd in enumerate(q['commands'],1):
+  assert cmd['returncode']==0
+  for tail in ['stdout','stderr']:assert H(a.get(prefix+'/'+str(number)+'.'+tail))==cmd[tail+'_sha256']
+ observations=[]
+ for index,name in enumerate(['ordinary','log81'],8):
+  t=table(a.get(prefix+'/'+name+'/Kavg_Szymkiewicz_0001_0002.unf'),expected_nodes=2);axis=t['axis'];n=len(axis);points=a.get(prefix+'/'+name+'/queries.txt').decode().splitlines();output=a.get(prefix+'/'+str(index)+'.stdout').decode().splitlines();assert len(points)==len(output)
+  nodes=0;worst=Decimal(0)
+  with localcontext() as context:
+   context.prec=80;D=Decimal.from_float
+   for requested,actual in zip(points,output):
+    b,x,y=requested.split();b=int(b);x=float(x);y=float(y);tokens=actual.split();assert len(tokens)==4 and int(tokens[0])==b
+    words=[struct.pack('<Q',int(v,16)) for v in tokens[1:]];assert words[0]==struct.pack('<d',x) and words[1]==struct.pack('<d',y);value=struct.unpack('<d',words[2])[0];assert math.isfinite(value)
+    ordered=[-v for v in axis] if name=='log81' else axis
+    xx,yy=(-x,-y) if name=='log81' else (x,y);i=max(0,min(n-2,bisect.bisect_right(ordered,xx)-1));j=max(0,min(n-2,bisect.bisect_right(ordered,yy)-1))
+    u=(D(x)-D(axis[i]))/(D(axis[i+1])-D(axis[i]));v=(D(y)-D(axis[j]))/(D(axis[j+1])-D(axis[j]));at=lambda i,j:t['values'][b*n*n+i*n+j]
+    corners=[at(i,j),at(i+1,j),at(i+1,j+1),at(i,j+1)];expected=(1-u)*(1-v)*D(corners[0])+u*(1-v)*D(corners[1])+u*v*D(corners[2])+(1-u)*v*D(corners[3])
+    scale=max(Decimal(1),abs(expected),*(abs(D(c)) for c in corners))*(1+abs(u))*(1+abs(v));limit=Decimal(128)*Decimal(2)**-52*scale;error=abs(D(value)-expected);assert error<=limit;worst=max(worst,error/limit)
+    if x in axis and y in axis:assert words[2]==struct.pack('<d',at(axis.index(x),axis.index(y)));nodes+=1
+  recorded=q['tables'][index-8];assert len(points)==recorded['queries'] and nodes==recorded['exact_all_matrix_nodes'] and t['sha256']==recorded['input_sha256']
+  observations.append(dict(table=name,actual_queries=len(points),exact_parameter_node_bits=nodes,maximum_error_over_unchanged_conditioned_binary64_limit=str(worst)))
+ assert sum(v['actual_queries'] for v in observations)==20100 and sum(v['exact_parameter_node_bits'] for v in observations)==19830
+ return dict(status='INDEPENDENT_ORIGINAL_MEAN7_NUMERIC_RAW_A_20100_QUERIES_AND19830_EXACT_TABLE_NODES_PASS',actual_source=expected_source,actual_report_sha256=H(raw),optimization=q['optimization'],tables=observations,original_error_formatting_qualified=False,compiler_executions=0,model_executions=0,canonical_admission=False)
 
 
 def checkpoint(raw,meta,parameters,day,public_source_sha=None):
