@@ -30,7 +30,14 @@ module mod_macropore_material_exchange
     integer::status=0,work_used=0,sorptivity_winners=0,darcy_winners=0
     real(real64),allocatable::rate_cm_per_day(:,:),sorptivity_potential_cm_per_day(:,:),darcy_potential_cm_per_day(:,:)
   end type
+  ! Arithmetic leaf of the existing positive material law. Owners charge one
+  ! actual point visit before calling; this is not a source/identity receipt.
+  type,public::macropore_material_point_law_t
+    real(real64)::wall=0,smax=0,alpha=0,theta_deficit=0,moisture_range=0,age=0,gap=0
+    real(real64)::parallel=0,shape=0,nominal=0,conductivity=0,diameter=0,head_difference=0
+  end type
   public::evaluate_material_exchange,prepare_owned_material_exchange
+  public::evaluate_material_point_law
 contains
   subroutine prepare_owned_material_exchange(candidate,template,patch_indices,heights_cm,weights_cm,request,ok, &
       work_used,work_limit)
@@ -86,7 +93,9 @@ contains
     type(macropore_material_exchange_result_t),intent(out)::result
     integer,intent(in),optional::work_limit
     real(real64),allocatable::rate(:,:),phi_sum(:,:),darcy_sum(:,:),weight_sum(:,:),wet_height(:,:),wall(:,:)
-    real(real64)::total,wet,moisture,denom,age,gap,phi,darcy,bulk_darcy,amount
+    real(real64)::total,wet,denom,age,gap,phi,darcy,amount
+    type(macropore_material_point_law_t)::point_law
+    logical::point_ok
     integer::nd,n,limit,i,id,ic,phi_wins,darcy_wins
     result=macropore_material_exchange_result_t();nd=request%num_domains;n=request%num_nodes
     limit=20000;if(present(work_limit))limit=work_limit
@@ -160,14 +169,14 @@ contains
         age=request%candidate_day-p%activation_day
         denom=request%theta_s(ic)-request%theta_r(ic)
         gap=request%theta_s(ic)-request%theta(ic)+request%common_reference(ic)-p%birth_reference
-        phi=wall(id,ic)*request%sorptivity_max(ic)*(gap/denom)**request%sorptivity_alpha(ic)/(2*sqrt(age))
-        moisture=request%parallel_factor(ic)+(1-request%parallel_factor(ic))* &
-          (1-((request%theta_s(ic)-request%theta(ic))/denom)**request%sorptivity_alpha(ic))
-        ! Original Darcy wall population has no extra sqrt(1-C/H) factor.
-        ! Keep nominal wall population separate from actual capacity ratios.
-        bulk_darcy=8*request%shape_factor(ic)*request%nominal_wall_fraction(id,ic)* &
-          request%conductivity_cm_per_day(ic)/request%diameter_cm(ic)**2*moisture
-        darcy=bulk_darcy*(request%macro_head_bottom_cm(id,ic)-p%height_from_bottom_cm-request%matrix_head_cm(ic))
+        point_law%wall=wall(id,ic);point_law%smax=request%sorptivity_max(ic);point_law%alpha=request%sorptivity_alpha(ic)
+        point_law%theta_deficit=request%theta_s(ic)-request%theta(ic);point_law%moisture_range=denom
+        point_law%age=age;point_law%gap=gap;point_law%parallel=request%parallel_factor(ic)
+        point_law%shape=request%shape_factor(ic);point_law%nominal=request%nominal_wall_fraction(id,ic)
+        point_law%conductivity=request%conductivity_cm_per_day(ic);point_law%diameter=request%diameter_cm(ic)
+        point_law%head_difference=request%macro_head_bottom_cm(id,ic)-p%height_from_bottom_cm-request%matrix_head_cm(ic)
+        call evaluate_material_point_law(point_law,phi,darcy,point_ok)
+        if(.not.point_ok)return
         amount=p%weight_cm*max(phi,darcy)
         if(.not.all(ieee_is_finite([phi,darcy,amount])))return
         rate(id,ic)=rate(id,ic)+amount
@@ -189,4 +198,22 @@ contains
     result%sorptivity_winners=phi_wins;result%darcy_winners=darcy_wins
     result%valid=.true.;result%status=1
   end subroutine evaluate_material_exchange
+  pure subroutine evaluate_material_point_law(q,phi,darcy,ok)
+    type(macropore_material_point_law_t),intent(in)::q
+    real(real64),intent(out)::phi,darcy
+    logical,intent(out)::ok
+    real(real64)::moisture,bulk_darcy
+    phi=0;darcy=0;ok=.false.
+    if(.not.all(ieee_is_finite([q%wall,q%smax,q%alpha,q%theta_deficit,q%moisture_range,q%age,q%gap, &
+        q%parallel,q%shape,q%nominal,q%conductivity,q%diameter,q%head_difference])))return
+    if(min(q%wall,q%smax,q%theta_deficit,q%gap,q%shape,q%nominal,q%conductivity)<0)return
+    if(min(q%alpha,q%moisture_range,q%age,q%diameter)<=0)return
+    if(q%theta_deficit>q%moisture_range.or.q%parallel<0.or.q%parallel>1.or.q%nominal>1)return
+    phi=q%wall*q%smax*(q%gap/q%moisture_range)**q%alpha/(2*sqrt(q%age))
+    moisture=q%parallel+(1-q%parallel)*(1-(q%theta_deficit/q%moisture_range)**q%alpha)
+    ! Original Darcy wall population has no extra sqrt(1-C/H) factor.
+    bulk_darcy=8*q%shape*q%nominal*q%conductivity/q%diameter**2*moisture
+    darcy=bulk_darcy*q%head_difference
+    ok=all(ieee_is_finite([phi,darcy]))
+  end subroutine evaluate_material_point_law
 end module mod_macropore_material_exchange

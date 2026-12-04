@@ -1,0 +1,10 @@
+{
+  "workstream": "F-MACRO / SCIENCE03",
+  "source_base": "f60040894795a02e71efde19565890995d9a8c1d",
+  "selected": "Extract the existing constitutive point arithmetic without changing its order; compile original consumer against old module and link new core, compare exact prepared-rule outputs O0/O2",
+  "reason": "A bounded same-owner source must use the actual existing material point law rather than a copied constitutive implementation",
+  "invariants": "Existing public request/result types and procedures unchanged, same point budgets, pointwise max, weights, physical rules and positive/negative controls; no default dispatch change",
+  "per_route_seconds_limit": 20,
+  "not_selected": "Full198rebuild for a public arithmetic leaf with unchanged existing type layouts; no field period or whole flux qualification",
+  "full_macro_goal_achieved": false
+}
