@@ -15,6 +15,7 @@ def main():
         p.add_argument('--'+key,type=Path,required=True)
     p.add_argument('--chemical-base',type=Path)
     p.add_argument('--preserve-build',type=Path,action='append',default=[])
+    p.add_argument('--selected-policies',action='store_true')
     a=p.parse_args()
     git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
     head=git('rev-parse','HEAD').decode().strip()
@@ -42,10 +43,16 @@ def main():
                     policies={key:identity[key] for key in ('time_step_policy','solute_step_policy','soil_table_policy','water_polish_policy')}
                 else:
                     policies=dict(soil_table_policy='original-external-affine-cde-nonlinear-stock-polish56-v1' if inputs.name.endswith('reactive-cde') else POLICY)
+                    if a.selected_policies:
+                        from coefficient57_policies import policies as selected_policies
+                        soil,water=selected_policies(inputs);policies=dict(soil_table_policy=soil,water_polish_policy=water)
                 project=load(inputs,original_output=True,**policies)
                 emitted=a.output/('s'+str(index));emitted.mkdir()
                 actual=host.build(a.reference,emitted,budget_retry=True,runtime_checkpoint=True,kernel_opt=opt,donor_opt=opt,project=project,source_only=True)
                 assert actual['compiler_executions']==actual['model_executions']==0
+                from coefficient55_water_polish import validate_sources as validate_closed
+                from coefficient55_affine_polish import validate_sources as validate_affine
+                validate_closed(emitted,a.reference,project);validate_affine(emitted,a.reference,project)
                 if prior:
                     assert actual['generated']==identity['donor_generated']
                     for filename,digest in actual['generated'].items():assert (emitted/filename).read_bytes()==(prior/filename).read_bytes() and H((emitted/filename).read_bytes())==digest
