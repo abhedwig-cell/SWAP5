@@ -10,10 +10,14 @@ import external_coefficients55 as owner
 H=lambda raw:hashlib.sha256(raw).hexdigest()
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--provider',type=Path,required=True);p.add_argument('--inputs',type=Path,required=True);p.add_argument('--build',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--optimization',choices=['O0','O2'],required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--provider',type=Path,required=True);p.add_argument('--inputs',type=Path,required=True);p.add_argument('--build',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--fresh-source-provider',action='store_true');a=p.parse_args()
  g=lambda *v:subprocess.check_output(['git',*v],cwd=R)
  head=g('rev-parse','HEAD').decode().strip();assert not g('status','--porcelain=v1','--untracked-files=all','--ignored')
- prepraw=(a.provider/'PREPARED.json').read_bytes();assert H(prepraw)=='a2f529bc5d69c9e15bdda4c7aeb643a48685b50e10c2c1fce9eb639faf8a2da5';prep=json.loads(prepraw)
+ prepraw=(a.provider/'PREPARED.json').read_bytes();prep=json.loads(prepraw)
+ if a.fresh_source_provider:
+  import user_prepare
+  assert user_prepare.validate(a.provider)==prep and prep['original_model_executions']==0 and prep['active_macro_executions']==0
+ else:assert H(prepraw)=='a2f529bc5d69c9e15bdda4c7aeb643a48685b50e10c2c1fce9eb639faf8a2da5'
  for name,digest in prep['provider_files'].items():assert H((a.provider/name).read_bytes())==digest
  compiler=Path(shutil.which('gfortran'));assert H(compiler.read_bytes())==prep['toolchain']['gfortran']['sha256']
  assert a.build.is_dir() and not list(a.build.iterdir());a.output.mkdir()

@@ -1,5 +1,31 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Fourteen Windows coefficient55 contexts and portable checkpoint (2026-12-04)
+
+Seven selected original-derived software compositions now pass Windows O0/O2
+full35:490 positive primary days and42 exact complete native/user-output cold
+windows. Default explicit cumulative-prefix failures, the first stronger-target
+failures and the constant V2 clock-floor refusal remain separate negative or
+censored evidence. Numerical closed mean3 uses explicit finite rollback/retry
+V2; constant closed mean1 uses explicit affine error-allocation V3. Neither
+changes the1e-10 day/every-prefix acceptance or physical equations. All four
+repaired full35 periods pass independent native pressure-to-water volume laws.
+Three integrated native cohorts supply51 malformed/input refusals, six genuine
+controls, three valid alternative dynamic-state initializations and48 public
+structural receipt refusals. One public context passes discard/replay/accept,
+disk recovery and exact complete native identity. No passed full period or
+original BUILD/source identity was replayed or rebound for bookkeeping.
+
+Fresh Linux O0/O2 qualification is implemented but not yet executed at this
+checkpoint. Current55 source ownership, full preserved independent archive
+qualification, public controls and actual canonical admission remain required.
+Canonical remains54 `1fe792db48772b4598e13a98a4fd9d12f5446a96`.
+Fixed RC3 readiness is unchanged; functional completeness remains
+PARTIAL_DENOMINATOR_UNKNOWN and scientific equivalence NOT_QUALIFIED.
+Original external field tables remain unavailable; these are explicitly labelled
+software fixtures. SWTILL1 with SWBOTB9 stays excluded. Recovery is
+`integration/f-ci/nomacro-complete01/COEFFICIENT55_RECOVERY_V1.json`.
+
 ## Wider coefficient55 failures and explicit repair checkpoint (2026-12-04)
 
 Canonical remains54 at `1fe792db48772b4598e13a98a4fd9d12f5446a96`.
