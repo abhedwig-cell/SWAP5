@@ -9,9 +9,9 @@ program science03_reversal_prefix_probe
   type(macropore_history_reference_config_t)::config,wrong
   type(reversal_prefix_report_t)::r,refused,retry
   integer(int64),allocatable::words(:),after(:),negwords(:)
-  integer::unit,bytes,total
+  integer::unit,bytes,total,cap
   logical::ok
-  character(2048)::capsule,path
+  character(2048)::capsule,path,mode,arg
   call get_command_argument(1,capsule);call get_command_argument(2,path)
   call load(capsule,words,state);before=state
   config%physics_identity=state%material_history%physics_identity
@@ -21,6 +21,18 @@ program science03_reversal_prefix_probe
   config%sorptivity_alpha=spread(.7873493975544719d0,1,2)
   config%height_cm=[1d0,1d0];config%diameter_cm=[10d0,10d0]
   allocate(config%nominal_wall_fraction(2,2));config%nominal_wall_fraction=.5d0
+  call get_command_argument(3,mode)
+  if(trim(mode)=='direct')then
+    cap=20000;call get_command_argument(4,arg);if(len_trim(arg)>0)read(arg,*)cap
+    call evaluate_reversal_prefix(state,config,1,r,cap,256)
+    write(*,'(a,3i8,3es48.37e4,2es27.17)')'PREFIX_NATIVE ',r%status,r%work_used,r%panels, &
+      r%query_day,r%value,r%error_allowance,r%reference,r%reference_error
+    call require(state%same_values(before),'direct source immutable')
+    call encode_macropore_material_words(state,after,ok)
+    call require(ok.and.all(after==words),'direct native words exact')
+    open(newunit=unit,file='own-component.bin',access='stream',form='unformatted',status='new');write(unit)after;close(unit)
+    stop
+  endif
   total=0
   call evaluate_reversal_prefix(state,config,1,r,20000-total,256);total=total+r%work_used
   call require(r%available.and.r%query_day==3,'actual native prefix query3')
