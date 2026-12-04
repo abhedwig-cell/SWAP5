@@ -229,16 +229,24 @@ def validate_bundle(bundle, reference, project):
     from coefficient55_affine_polish import metadata as coefficient_affine_metadata,validate_sources as validate_coefficient_affine_sources
     if identity.get('coefficient55_affine_polish')!=coefficient_affine_metadata(project):raise ValueError('Foreign affine coefficient55 Newton policy')
     validate_coefficient_affine_sources(bundle,reference,project)
+    from coefficient58_water_clock import metadata as calendar_water_metadata,validate_sources as validate_calendar_water
+    if identity.get('coefficient58_water_clock')!=calendar_water_metadata(project):raise ValueError('Foreign complete calendar58 water/clock policy')
+    validate_calendar_water(bundle,reference,project)
+    from coefficient58_cde_source import metadata as calendar_cde_metadata,validate_sources as validate_calendar_cde
+    calendar_cde=calendar_cde_metadata(project)
+    if identity.get('coefficient58_calendar_cde')!=calendar_cde:raise ValueError('Foreign complete calendar58 CDE composition')
+    if calendar_cde is not None:validate_calendar_cde(bundle,project)
     from coefficient56_sorption_polish import metadata as coefficient_sorption_metadata,validate_sources as validate_sorption_sources
     if identity.get('coefficient56_sorption_polish')!=coefficient_sorption_metadata(project):raise ValueError('Foreign coefficient56 sorption numerical policy')
     from coefficient57_stagnation_polish import metadata as coefficient_stagnation_metadata,validate_sources as validate_stagnation_sources
     coefficient_stagnation=coefficient_stagnation_metadata(project)
     if identity.get('coefficient57_stagnation_polish')!=coefficient_stagnation:raise ValueError('Foreign coefficient57 neighbour stock numerical policy')
-    if coefficient_stagnation is None:validate_sorption_sources(bundle,project)
-    else:validate_stagnation_sources(bundle,project)
+    if calendar_cde is None:
+        if coefficient_stagnation is None:validate_sorption_sources(bundle,project)
+        else:validate_stagnation_sources(bundle,project)
     from coefficient56_chemical_state import metadata as coefficient_native_state_metadata,validate_sources as validate_native_state_sources
     if identity.get('coefficient56_native_constitutive_witness')!=coefficient_native_state_metadata(project):raise ValueError('Foreign coefficient56 native constitutive witness')
-    if coefficient_stagnation is None:validate_native_state_sources(bundle,project)
+    if calendar_cde is None and coefficient_stagnation is None:validate_native_state_sources(bundle,project)
     implicit_saturation=implicit_saturation_metadata(project)
     if identity.get('implicit_saturation_derivative')!=implicit_saturation:
         raise ValueError('Foreign original implicit saturated conductivity derivative policy')

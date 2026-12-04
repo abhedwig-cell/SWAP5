@@ -6,6 +6,9 @@ distinguish their native shapes from admitted water55 and closed CDE56.
 
 
 def descriptor(selectors, boundary, text):
+    from coefficient58_calendar import descriptor as calendar_descriptor
+    calendar=calendar_descriptor(selectors,boundary,text)
+    if calendar is not None:return calendar
     kind = selectors.get('SWSOLU')
     bottom = boundary.get('SWBOTB')
     if kind != 2 and not (kind == 1 and bottom == 1):

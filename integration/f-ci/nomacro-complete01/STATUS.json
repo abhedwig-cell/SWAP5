@@ -1,9 +1,9 @@
 {
   "work_unit": "SWAP5-NOMACRO-COMPLETE01",
   "baseline": "b6dc588ef283fc141cb2d6b942c29912ba6bde96",
-  "canonical": "5a81ad9260fffcb4a6636714314481a4a8f87633",
-  "branch": "codex/nomacro-external-coefficient-cde56",
-  "last_commit": "bc4de84e791efeb2811efc5e49a5a63d40c16b5c",
+  "canonical": "e3ec4954002fdb4e2e33f6315ccd156981a76cdf",
+  "branch": "codex/nomacro-external-coefficient-calendar58",
+  "last_commit": "40df08b7040720af1e6ecf46d312413ea0ecbf54",
   "status": "PARTIAL",
   "functional_completeness": "PARTIAL",
   "scientific_equivalence": "NOT_QUALIFIED",
@@ -388,7 +388,7 @@
   "qualified_ubuntu_carrier": "8110b4e8bdb6ff1fc9d05e0414c0fecf7b93869e",
   "canonical_pulse_baseline": "fd162a1ea22c41e798a431f39957aaff9c173e46",
   "prior_qualified_source": "b97a04d2c9509e4aa49a29a9a582df2ac4dd33d2",
-  "last_commit_role": "PRECEDING_PERSISTED_CHECKPOINT_NOT_SCIENTIFIC_PRODUCER",
+  "last_commit_role": "Actually checked scientific method checkpoint, not a claim of self-referential current HEAD",
   "qualified_chemical_runtime": "0de849d96cb4e81af2f08a07cac6a48fd5a73ff8",
   "qualified_chemical_ubuntu_carrier": "6e749382691e7a8446eadb6dec0681f292277934",
   "chemical_sealed_proof": "6514334fb843f820da9e981bfb45d36bad36bf01",
@@ -40611,7 +40611,7 @@
     "exact_native_user_output_cold_windows": 84,
     "current55_source_owner_sealed": false
   },
-  "last_reconciled_head": "5a81ad9260fffcb4a6636714314481a4a8f87633",
+  "last_reconciled_head": "e3ec4954002fdb4e2e33f6315ccd156981a76cdf",
   "bounded_external_coefficient_CDE56": {
     "status": "SCIENTIFICALLY_QUALIFIED_ACTUAL_GIT_DUAL_HOST_CURRENT_SOURCE_ADMISSION_PENDING",
     "actual_parent": "5a81ad9260fffcb4a6636714314481a4a8f87633",
@@ -40628,7 +40628,7 @@
     "excluded_tillage9_model_periods": 0
   },
   "bounded_external_coefficient_process57": {
-    "status": "BOUNDED_SELECTED_DUAL_HOST_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+    "status": "ADMITTED_BOUNDED_SELECTED_DUAL_HOST",
     "actual_parent": "33000391f7a654756ba63d07b06fd9730536bb08",
     "qualification_data": "48bf6d200952440b48acaa0209ee6242fd00eb28",
     "receipt_sha256": "67476b85f097d5185b024094b41a477cb6ba6d047d5dab03bf908198d883d0b6",
@@ -40639,7 +40639,50 @@
     "original_failed_policies_retained": true,
     "implicit_AGE_qualified": false,
     "whole_heat_energy_PDE_equivalence": false,
+    "canonical_admission": true,
+    "excluded_tillage9_model_periods": 0,
+    "actual_merge": "e3ec4954002fdb4e2e33f6315ccd156981a76cdf",
+    "actual_PR": 1850,
+    "admission_data": "244933cbd6c15ba454f34bb7332114f684400ae6",
+    "admission_receipt": "COEFFICIENT57_MERGE_RECEIPT_V1.json"
+  },
+  "external_calendar58_current_work": {
+    "status": "BOUNDED_CURRENT_CALENDAR58_SCIENCE_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+    "actual_previous_canonical": "e3ec4954002fdb4e2e33f6315ccd156981a76cdf",
+    "actual_previous_admission_data": "244933cbd6c15ba454f34bb7332114f684400ae6",
+    "actual_qualified_data": "7ff38807416edb6798100cafc94054820b186804",
+    "actual_qualified_method_checkpoint": "40df08b7040720af1e6ecf46d312413ea0ecbf54",
+    "receipt_sha256": "04605eff42c558d748158a003814652edfad541fcfc74f91a9f7f937bce1739c",
+    "selected_dual_host_O0_O2_contexts": 24,
+    "actual_primary_days": 233,
+    "actual_exact_full_native_cold_windows": 51,
+    "compiled_native_control_refusals": 444,
+    "additional_coherent_public_native_refusals": 2,
+    "public_endpoints": 200,
+    "source_only_prior_contexts_preserved": 37,
+    "maximum_daily_water_cm": "3.437789E-12",
+    "maximum_every_prefix_water_cm": "1.41604725005E-11",
+    "maximum_daily_CDE_mg_cm2": "4.0438407E-14",
+    "maximum_every_prefix_CDE_mg_cm2": "5.5641862E-14",
+    "actual_subdaily_growth_observed": true,
+    "original_disabled_monthly_output_not_enabled_output_proof": true,
+    "enabled_monthly_CDE_four_day_output_supplement": true,
+    "old_primary_periods_reexecuted": 0,
+    "original_failures_and_timeouts_retained": true,
     "canonical_admission": false,
-    "excluded_tillage9_model_periods": 0
+    "full_heat_energy_PDE_equivalence_claimed": false,
+    "all_stress_claimed": false,
+    "tillage1_bottom9": "EXCLUDED_USER_SCOPE_NOT_BACKLOG_ZERO_MODEL_SELECTIONS",
+    "remaining_current_batch_limits": [
+      "clock+monthly combination outside first58 batch",
+      "SWKMEAN7 separate original external-matrix input; original readswap explicitly forbids implicit7"
+    ],
+    "whole_historical_family_closed": "UNKNOWN"
+  },
+  "process57_actual_admission": {
+    "status": "ACTUAL_CANONICAL_ADMITTED",
+    "canonical": "e3ec4954002fdb4e2e33f6315ccd156981a76cdf",
+    "PR": 1850,
+    "admission_data": "244933cbd6c15ba454f34bb7332114f684400ae6"
   }
 }

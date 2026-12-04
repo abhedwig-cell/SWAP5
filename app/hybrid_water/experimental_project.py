@@ -432,17 +432,18 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
     from external_coefficients55 import POLICY as COEFFICIENT_POLICY
     from coefficient56_sorption_polish import POLICY as SORPTION_POLICY
     from coefficient57_stagnation_polish import POLICY as STAGNATION_POLICY
-    if report['selectors']['SWSOPHY']==-1 and soil not in (COEFFICIENT_POLICY,SORPTION_POLICY,STAGNATION_POLICY):raise ValueError('External coefficient input requires explicit corrected coefficient policy')
-    if soil in (COEFFICIENT_POLICY,SORPTION_POLICY,STAGNATION_POLICY) and report['selectors']['SWSOPHY']!=-1:raise ValueError('External coefficient policy requires SWSOPHY=-1')
-    if soil not in (ORIGINAL_SOIL_TABLE_POLICY,COEFFICIENT_POLICY,SORPTION_POLICY,STAGNATION_POLICY) and report['selectors']['SWSOPHY']!=1:
+    from coefficient58_cde_source import POLICY as CALENDAR_POLICY
+    if report['selectors']['SWSOPHY']==-1 and soil not in (COEFFICIENT_POLICY,SORPTION_POLICY,STAGNATION_POLICY,CALENDAR_POLICY):raise ValueError('External coefficient input requires explicit corrected coefficient policy')
+    if soil in (COEFFICIENT_POLICY,SORPTION_POLICY,STAGNATION_POLICY,CALENDAR_POLICY) and report['selectors']['SWSOPHY']!=-1:raise ValueError('External coefficient policy requires SWSOPHY=-1')
+    if soil not in (ORIGINAL_SOIL_TABLE_POLICY,COEFFICIENT_POLICY,SORPTION_POLICY,STAGNATION_POLICY,CALENDAR_POLICY) and report['selectors']['SWSOPHY']!=1:
         raise ValueError('Soil-table policy requires active SWSOPHY1')
     if chemical!=LEGACY_SOLUTE_STEP_POLICY and not report['solute']:
         raise ValueError('Chemical substep policy requires active SWSOLU1')
     if age_irrigation_source:report={**report,'age_irrigation_source_policy':'original-fixed-current-irrigation-age-days-v1'}
     if age_direct_soil_source:report={**report,'age_direct_soil_source_policy':'original-fixed-direct-soil-age-transport-then-input-v1'}
-    from daily_host import ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH
+    from daily_host import ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH,COEFFICIENT58_WATER_CLOCK
     polish = ALWAYS_WATER_POLISH if water_polish_policy is None else water_polish_policy
-    if polish not in (ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH):
+    if polish not in (ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH,COEFFICIENT58_WATER_CLOCK):
         raise ValueError('Unknown experimental water polishing policy')
     if polish == RIA12_WATER_POLISH:
         from ria12_water_polish import selection as polish_selection
