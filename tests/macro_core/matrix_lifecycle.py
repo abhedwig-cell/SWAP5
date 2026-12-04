@@ -9,9 +9,10 @@ def main():
  assert sha(d['executable'])==d['executable_sha256']
  out=a.result_dir.resolve();out.mkdir(parents=True,exist_ok=False)
  start=d['isolated_continuation_origin']['clock_days'];end=(start+.002)+.002
- argv=list(next(iter(d['runs'].values()))['argv']);assert len(argv)==28 and argv[19]=='matrix-retry'
+ argv=list(next(iter(d['runs'].values()))['argv']);assert len(argv)in(28,29)and argv[19]=='matrix-retry'
+ if len(argv)==29:assert argv[28]=='perched-jacobian'
  argv[4]=str(out/'hot.bin');argv[19]='bootstrap';argv[25]=format(end,'.17g')
- result=dict(scope='Same transferred original physical origin; two ordinaryDTMAXouter intervals in existing production bootstrap and own declared-current-profile native restart for the second interval. Not an original-initial full prefix.',parameter_id=d['macro_hydraulic_profile']['parameter_id'],optimization=d['optimization'],retry_receipt_sha256=sha(a.retry),start_days=start,end_days=end,endpoint_construction='Two exact successive DTMAX additions, not one rounded4e-3addition followed by an invalid sub-dtminULPtail.',runs={},complete=False)
+ result=dict(scope='Same transferred original physical origin; two ordinaryDTMAXouter intervals in existing production bootstrap and own declared-current-profile native restart for the second interval. Not an original-initial full prefix.',parameter_id=d['macro_hydraulic_profile']['parameter_id'],perched_jacobian_enabled=d.get('perched_jacobian_enabled',False),optimization=d['optimization'],retry_receipt_sha256=sha(a.retry),start_days=start,end_days=end,endpoint_construction='Two exact successive DTMAX additions, not one rounded4e-3addition followed by an invalid sub-dtminULPtail.',runs={},complete=False)
  def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
  c=command(argv,out,20);result['runs']['hot']=c;persist();assert c['returncode']==0,(c['returncode'],c['stdout'][-1000:],c['stderr'][-1000:])
  first=out/'hot.bin-first-accepted.bin';first_bytes=first.read_bytes();clock=struct.unpack_from('<d',first_bytes,88)[0]
