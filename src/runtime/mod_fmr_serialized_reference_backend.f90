@@ -7851,7 +7851,8 @@ contains
     if (self%bottom_mode /= 7 .and. self%bottom_mode /= -2 .and. self%bottom_mode /= 5 .and. &
         self%bottom_mode /= 2 .and. self%bottom_mode /= 8 .and. &
         .not.(self%bottom_mode==1.and.self%prescribed_groundwater_active).and. &
-        .not.(self%bottom_mode==3.and.self%rutter_active.and.self%macropore_active)) then
+        .not.(self%bottom_mode==3.and.self%macropore_active.and. &
+          (self%rutter_active.or.allocated(self%legacy_swbotb3_implicit_control)))) then
       value = huge(0.0_real64)
       return
     end if

@@ -77,6 +77,11 @@ program andelst_initial_case
   p%max_iterations=30;p%max_backtracking=4;p%min_step_duration=o_scalars(5)
   p%compartment_balance_tolerance=1d-12;p%total_balance_tolerance=1d-12
   p%head_abs_tolerance=1d-12;p%head_rel_tolerance=1d-12;p%ponding_tolerance=1d-12
+  if(index(trim(mode),'original-')==1)then
+    ! Separate source-policy comparison, never a PASS of the strict1e-12 case.
+    p%compartment_balance_tolerance=o_scalars(6);p%total_balance_tolerance=o_scalars(7)
+    p%head_abs_tolerance=o_scalars(8);p%head_rel_tolerance=o_scalars(9);p%ponding_tolerance=o_scalars(10)
+  endif
   call initialize_b110_default_mvg_parameters(hp,p%cofgen)
   call bind_b110_default_mvg_provider(hyd,hp,dt)
   call hyd%evaluate(o_heads,theta,k,cap,dk)
@@ -122,7 +127,7 @@ program andelst_initial_case
   physical%macropore%absorption_time=o_absorption_time
   call canonicalize_macropore_standard_storage(physical%macropore,1,o_z,o_dz,storage,ok)
   call require(ok,'initial native storage canonical')
-  if(trim(mode)/='cold')then
+  if(index(trim(mode),'cold')==0)then
     call fmr_new_b110_committed_state(owner,509001_int64,physical,0d0,ok)
     call require(ok,'initial FMR owner')
   endif
@@ -142,7 +147,7 @@ program andelst_initial_case
   call require(status==FMR_CAUCHY3_OK,'original Cauchy resistance and first two table dates')
   write(*,*)'ANDELST_INITIAL_MAPPING_PASS ',n,nd,sum(o_dz*o_matrix_area*o_theta),sum(o_water),r(3),sum(root)
   if(trim(mode)=='mapping')stop
-  if(trim(mode)=='cold')then
+  if(index(trim(mode),'cold')>0)then
     ! A fresh process imports the exact initial FMR owner, with no legacy caches.
     call read_fmr_macropore_standard_restart(trim(capsule),column,template,p%parameter_set_id,p%macropore,owner,status)
     call require(status==0,'cold original initial state')
@@ -165,6 +170,8 @@ program andelst_initial_case
   obs=backend%observation()
   write(*,*)'ANDELST_INITIAL_TRIAL ',result%completed,result%status,diagnostics%headcalc_calls, &
     diagnostics%nonlinear_iterations,diagnostics%retries,obs%solver_equation_residual_available,obs%solver_equation_residual
+  write(*,*)'ANDELST_INITIAL_REJECTIONS ',diagnostics%solver_rejections,diagnostics%temporal_rejections, &
+    diagnostics%mass_rejections,diagnostics%max_abs_step_mass_residual,diagnostics%max_temporal_indicator
   call owner%snapshot(snapshot,available);call require(available,'precommit owner')
   select type(s=>snapshot)
   type is(fmr_b110_physical_state_t)
@@ -179,7 +186,8 @@ program andelst_initial_case
     write(*,*)'ANDELST_INITIAL_REJECT_OWNER_PRESERVED'
     stop 2
   endif
-  call require(obs%solver_equation_residual_available.and.obs%solver_equation_residual<=1d-12,'full local residual')
+  call require(obs%solver_equation_residual_available.and. &
+    obs%solver_equation_residual<=p%compartment_balance_tolerance,'full local residual at selected policy')
   call require(result%mass%complete.and.abs(result%mass%residual)<=1d-9,'complete global mass')
   call require(obs%accepted_water_flux_trace_available,'actual accepted flux trace')
   elapsed=0d0

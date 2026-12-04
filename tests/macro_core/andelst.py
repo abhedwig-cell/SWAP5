@@ -2,7 +2,7 @@
 
 Each native route has a hard20s wall-clock limit; no period/campaign runner.
 """
-import argparse,importlib.util,json,math,re,struct,shutil,subprocess
+import argparse,importlib.util,json,math,re,struct,shutil,subprocess,os
 from pathlib import Path
 from run import ROOT,FC,command,sha
 
@@ -11,7 +11,10 @@ def main():
     for key in ('cache','initial','request','build-dir','result-dir'):p.add_argument('--'+key,type=Path,required=True)
     p.add_argument('--opt',choices=['O0','O2'],required=True)
     p.add_argument('--reuse-build',type=Path)
+    p.add_argument('--diagnose',action='store_true')
+    p.add_argument('--original-criteria',action='store_true',help='Separate original input-policy comparison; strict failure remains retained')
     a=p.parse_args();build=a.build_dir.resolve();out=a.result_dir.resolve()
+    if a.diagnose:os.environ['SWAP5_DIAG_MACRO_TEMPORAL']='1'
     for x in (build,out):assert x!=ROOT and ROOT not in x.parents
     build.mkdir(parents=True,exist_ok=False);out.mkdir(parents=True,exist_ok=False)
     prior=json.loads(a.cache.read_text());initial=json.loads(a.initial.read_text());request=json.loads(a.request.read_text())
@@ -35,13 +38,28 @@ def main():
     spec=importlib.util.spec_from_file_location('deps',ROOT/'tests/support/augment_bartholomeus_backend_sources.py')
     dep=importlib.util.module_from_spec(spec);spec.loader.exec_module(dep)
     dep.USE_RE=re.compile(dep.USE_RE.pattern.replace(r'use\s*',r'use\b\s*'),dep.USE_RE.flags)
-    result=dict(scope='Original initial112cell5domain hydraulic request; not integral weather/crop/Andelst equivalence',optimization=a.opt,compiler_sha256=sha(FC),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),initial_receipt_sha256=sha(a.initial),request_receipt_sha256=sha(a.request),packet_sha256=sha(packet),request_sha256=sha(rhs),cache_sha256=sha(a.cache),objects=[],runs={},complete=False)
+    result=dict(scope='Original initial112cell5domain hydraulic request; not integral weather/crop/Andelst equivalence',criteria='original-input' if a.original_criteria else 'strict-core-fixture1e-12',diagnostic_instrumentation=a.diagnose,optimization=a.opt,compiler_sha256=sha(FC),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),initial_receipt_sha256=sha(a.initial),request_receipt_sha256=sha(a.request),packet_sha256=sha(packet),request_sha256=sha(rhs),cache_sha256=sha(a.cache),objects=[],runs={},complete=False)
     def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     changed=set()
     for i,old in enumerate(prior['objects']):
         label=old['source'].replace('tests/macro_complete01/','tests/macro_core/')
         if label.endswith('priority04_core_case.f90'):label='tests/macro_core/andelst_initial_case.f90'
         source=ROOT/label;body=source.read_text();assert sha(old['object'])==old['object_sha256']
+        if a.diagnose and label.endswith('/headcalc.f90'):
+            marker='!     save sump voor next iteration'
+            assert body.count(marker)==1
+            body=body.replace(marker,"""
+      block
+        integer::iw
+        iw=maxloc(abs(fsi_ws%residual(1:NN)),dim=1)
+        if(solver_numbit<=5.or.solver_numbit==MaxIt1)then
+          write(*,*)'ANDELST_NEWTON ',dt,solver_numbit,iw,Fmax,sum1, &
+            state%h(iw),state%h(iw)-fsi_ws%old_head(iw),fsi_ws%source(iw),fsi_ws%sink(iw), &
+            root_sink_term(iw),fsi_ws%provider_water_content_increment(iw)*matrix_fraction(iw)*grid_dz(iw)/dt
+        endif
+      end block
+"""+marker)
+            source=build/'headcalc.f90';source.write_text(body)
         if label.endswith('science03_fmr_material_stubs.f90'):
             body=body.replace('integer, parameter :: numnod = 2','integer, parameter :: numnod = 112').replace('integer, parameter :: macp = 4','integer, parameter :: macp = 112')
             for name,key in [('z','z'),('dz','dz'),('disnod','distance')]:
@@ -65,13 +83,14 @@ def main():
     rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in [*flags,*[x['object'] for x in result['objects']],'-o',exe]))
     c=command([FC,'@'+str(rsp)],build);result['link']=c;persist();assert c['returncode']==0,c
     result.update(build_complete=True,flags=flags,executable=str(exe),executable_sha256=sha(exe),changed_public_modules=sorted(changed));persist()
-    for mode in ('mapping','direct','cold'):
+    for mode in (('mapping','original-direct','original-cold') if a.original_criteria else ('mapping','direct','cold')):
         try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),out/'initial-native.bin'],out,20)
         except subprocess.TimeoutExpired as e:
             c=dict(returncode=None,censored=True,limit_seconds=20,stdout=str(e.stdout),stderr=str(e.stderr))
         result['runs'][mode]=c;persist();print(a.opt,mode,c['returncode'],c.get('stdout','')[-2200:],c.get('stderr','')[-2200:],flush=True)
         if c['returncode']!=0:return
-    assert (out/'direct-final.bin').read_bytes()==(out/'cold-final.bin').read_bytes()
+    prefix='original-' if a.original_criteria else ''
+    assert (out/(prefix+'direct-final.bin')).read_bytes()==(out/(prefix+'cold-final.bin')).read_bytes()
     result.update(complete=True,files={x.name:dict(bytes=x.stat().st_size,sha256=sha(x)) for x in out.glob('*.bin')});persist()
     (build/'build.json').write_text(json.dumps(result,indent=2)+'\n')
 if __name__=='__main__':main()
