@@ -108,6 +108,12 @@ def main():
         lc=read(lifecycle);d['matrix_origin_lifecycle']=dict(receipt='integration/macro-complete01/'+lifecycle.name,
           archive_sha256=lc['archive']['sha256'],scope=lc['scope'],statistics=lc['statistics'])
         d['next_action']=lc['next_batch']
+    current=LEGACY/'PRIORITY04_CURRENT_PREFIX_RECEIPT.json'
+    if current.exists():
+        cp=read(current);d['current_matrix_origin_prefix']=dict(receipt='integration/macro-complete01/'+current.name,
+          archive_sha256=cp['archive']['sha256'],scope=cp['scope'],statistics=cp['statistics'],later_refusal=cp['later_refusal'])
+        d['status']='CURRENT_K_PROFILE_ORIGINAL_INITIAL_PREFIX_AND_OWN_RESTARTS_QUALIFIED_ENTRY_LAW_FAILURE_REMAINS'
+        d['next_action']=cp['next_batch']
     write(p,d)
     p=integration/'CANONICAL_INPUT_SOURCE_RECONCILIATION.json';d=read(p)
     d['feature_source_delta']={x:hashlib.sha256((ROOT/x).read_bytes()).hexdigest() for x in paths};write(p,d)
@@ -140,5 +146,7 @@ def main():
       outcome=m['outcome'],scope=m['scope'],next_batch=m['next_batch'])
     if lifecycle.exists():d['PRIORITY04_MATRIX_ORIGIN_LIFECYCLE']=dict(receipt=lifecycle.name,archive=lc['archive']['path'],
       outcome=lc['outcome'],scope=lc['scope'],next_batch=lc['next_batch'])
+    if current.exists():d['PRIORITY04_CURRENT_MATRIX_ORIGIN_PREFIX']=dict(receipt=current.name,archive=cp['archive']['path'],
+      outcome=cp['outcome'],scope=cp['scope'],next_batch=cp['next_batch'])
     write(p,d)
 if __name__=='__main__':main()

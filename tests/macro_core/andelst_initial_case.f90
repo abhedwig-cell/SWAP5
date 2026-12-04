@@ -356,6 +356,10 @@ program andelst_initial_case
     endif
     call require(status==0,'original fixed crop fixture')
     call refresh_daily_forcing(0d0)
+    if(len_trim(macro_hydraulic_profile)>0)then
+      call rain%events(source_event_ends,source_event_rates,available)
+      call require(available,'immutable original events for current hydraulic profile')
+    endif
   endif
   write(*,*)'ANDELST_INITIAL_MAPPING_PASS ',n,nd,sum(o_dz*o_matrix_area*o_theta),sum(o_water),r(3),sum(root)
   if(trim(mode)=='mapping')stop
@@ -377,6 +381,9 @@ program andelst_initial_case
     call require(status/=0,'native refuses existing file or unsupported store')
     write(*,*)'ANDELST_NATIVE_WRITE_REFUSAL_PASS ',status;stop
   endif
+  if(trim(macro_hydraulic_profile)=='matrix-origin-initial')then
+    p%macropore%rate_template%matrix_origin_conductivity=.true.;p%parameter_set_id=509201_int64
+  endif
   if(index(trim(mode),'cold')>0.or.index(trim(mode),'split-read')>0)then
     if(trim(macro_hydraulic_profile)=='matrix-origin-native')then
       p%macropore%rate_template%matrix_origin_conductivity=.true.;p%parameter_set_id=509201_int64
@@ -389,9 +396,11 @@ program andelst_initial_case
     call require(status==0,'write original initial native state')
   endif
   if(len_trim(macro_hydraulic_profile)>0)then
-    call require(index(trim(mode),'cold')>0,'explicit matrix-origin profile uses declared native context')
+    call require(index(trim(mode),'cold')>0.or.trim(macro_hydraulic_profile)=='matrix-origin-initial', &
+      'explicit matrix-origin profile uses declared initial/native context')
     call require(trim(macro_hydraulic_profile)=='matrix-origin-transfer'.or. &
-      trim(macro_hydraulic_profile)=='matrix-origin-native','known matrix-origin hydraulic profile')
+      trim(macro_hydraulic_profile)=='matrix-origin-native'.or.trim(macro_hydraulic_profile)=='matrix-origin-initial', &
+      'known matrix-origin hydraulic profile')
     p%macropore%rate_template%matrix_origin_conductivity=.true.;p%parameter_set_id=509201_int64
     write(*,*)'ANDELST_HYDRAULIC_PROFILE ',trim(macro_hydraulic_profile),p%parameter_set_id
   endif
@@ -429,6 +438,7 @@ program andelst_initial_case
     endif
     if(day_boundary)then
       stage_count=ceiling(1.002d0/maximum_outer_step)+4
+      if(trim(macro_hydraulic_profile)=='matrix-origin-initial')call prepare_daily_window(0d0)
       if(index(trim(mode),'cold')>0)then
         tstart=1d0;transition_started=.true.;stage_count=1
         if(next_original_day)then
@@ -693,7 +703,7 @@ contains
     call rain%segment(r(1)+start,r(1)+real(floor(start)+1,real64),rain_until,gross_rain,status)
     call require(status==SWAP_RAIN_FILE_OK.and.rain_until>r(1)+start,'daily/rain source intersection')
     begin=start;window_id=509011_int64+int(ceiling(start),int64)+int(floor(start),int64)
-    if(next_original_day)then
+    if(next_original_day.or.len_trim(macro_hydraulic_profile)>0)then
       event=1
       do while(event<=size(source_event_ends))
         if(source_event_ends(event)>r(1)+start)exit

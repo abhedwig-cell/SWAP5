@@ -29,7 +29,7 @@ def main():
     p.add_argument('--trajectory-end',type=float,help='One selected preharvest original trajectory endpoint from own day2state; hard20s native cap retained')
     p.add_argument('--continuation-origin',type=Path,help='Actual accepted native refusal origin for one isolated continuation, never a manufactured state')
     p.add_argument('--diagnose-entry',action='store_true',help='IO-only actual node48entry-branch operator contributions in the isolated refusal')
-    p.add_argument('--macro-hydraulic-profile',choices=['matrix-origin-transfer','matrix-origin-native'],help='Explicit source-state transfer to new509201K(h)profile or own native continuation; never same historical trajectory claim')
+    p.add_argument('--macro-hydraulic-profile',choices=['matrix-origin-initial','matrix-origin-transfer','matrix-origin-native'],help='Explicit new509201K(h)initial prefix, source-state transfer or own native continuation')
     p.add_argument('--qualify-matrix-retry',action='store_true',help='Actual one-iteration negative-control refusal, retained-backend retry and fresh direct smaller comparison')
     p.add_argument('--original-drainage',action='store_true',help='Map actual DRAMET3/SWDIVD1 source input to existing response and trial-local partition owners')
     p.add_argument('--require-groundwater-consistency',action='store_true',help='Independent stored-water-table versus accepted head-profile invariant')
@@ -92,7 +92,12 @@ def main():
         result['original_second_crop']=prepare_original_fixed_crop(a.original_case,out/'second-crop-context.bin','wintcer2.crp')
         result['selected_trajectory_end_days']=a.trajectory_end
     if a.macro_hydraulic_profile:
-        assert a.trajectory_end is not None and a.continuation_origin
+        if a.macro_hydraulic_profile=='matrix-origin-initial':
+            assert a.qualify_day_boundary and a.bootstrap_reference and not a.qualify_next_day and not a.continuation_origin
+            from crop_mapping import prepare_original_crop_calendar
+            result['original_prescribed_calendar']=prepare_original_crop_calendar(a.original_case,out/'calendar-context.bin')
+            result['original_second_crop']=prepare_original_fixed_crop(a.original_case,out/'second-crop-context.bin','wintcer2.crp')
+        else:assert a.trajectory_end is not None and a.continuation_origin
         result['macro_hydraulic_profile']=dict(name=a.macro_hydraulic_profile,parameter_id=509201,
           source_state_transfer=a.macro_hydraulic_profile=='matrix-origin-transfer',entry_law_unchanged=True)
     if a.bootstrap_reference:
@@ -314,7 +319,8 @@ def main():
             if a.qualify_next_day:extra+=['','next-day',out/'next-day-checkpoint.bin']
             if a.trajectory_end is not None:extra+=[out/'calendar-context.bin',out/'second-crop-context.bin',format(a.trajectory_end,'.17g')]
             if a.continuation_origin:extra+=[format(origin_time,'.17g')]
-            if a.macro_hydraulic_profile:extra+=[a.macro_hydraulic_profile]
+            if a.macro_hydraulic_profile=='matrix-origin-initial':extra+=['','','',out/'calendar-context.bin',out/'second-crop-context.bin','','',a.macro_hydraulic_profile]
+            elif a.macro_hydraulic_profile:extra+=[a.macro_hydraulic_profile]
             result['original_maximum_outer_step_days']=maximum
         try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),capsule,*extra],out,20)
         except subprocess.TimeoutExpired as e:
@@ -335,6 +341,11 @@ def main():
         direct='forcing-window-transition' if a.qualify_rain_transition else 'forcing-window'
         if a.qualify_day_boundary:direct='forcing-window-day'
         if a.bootstrap_reference:
+            if a.macro_hydraulic_profile=='matrix-origin-initial':
+                assert struct.unpack_from('<d',(out/'day-boundary-checkpoint.bin').read_bytes(),88)[0]==1
+                assert struct.unpack_from('<d',(out/'forcing-window-day-final.bin').read_bytes(),88)[0]==1.002
+                result.update(complete=True,files={x.name:dict(bytes=x.stat().st_size,sha256=sha(x))for x in out.glob('*.bin')});persist()
+                (build/'build.json').write_text(json.dumps(result,indent=2)+'\n');return
             if a.qualify_next_day:
                 if a.trajectory_end is not None:
                     native=(out/'forcing-window-day-cold-next2-final.bin').read_bytes()

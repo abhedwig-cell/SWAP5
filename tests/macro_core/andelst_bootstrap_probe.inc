@@ -87,7 +87,7 @@
       total_input=total_input+outputs(1)%mass%total_in;total_output=total_output+outputs(1)%mass%total_out
       period_residual=inventory_current-inventory_origin-total_input+total_output
       write(*,*)'ANDELST_BOOTSTRAP_PERIOD ',tstart+dt,inventory_origin,inventory_current,total_input,total_output,period_residual
-      if(next_original_day.and.abs(period_residual)>1d-9)then
+      if((next_original_day.or.len_trim(macro_hydraulic_profile)>0).and.abs(period_residual)>1d-9)then
         call write_native(trim(output)//'-period-budget-refusal.bin',accepted,st)
         error stop 'independent selected period budget exceeded'
       endif
