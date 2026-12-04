@@ -111,6 +111,7 @@
           call write_native(trim(output)//'-canopy-negative.bin',accepted,st);call require(st==0,'negative capacity native')
         endif
         call app%run_canopy_capacity_event(1,0d0,tstart+dt,event_result,st)
+        write(*,*)'ANDELST_CANOPY_ENDPOINT_STATUS ',st,event_result%status,event_result%completed,event_result%mass%complete
         call require(st==FMR_APP_BOOT_OK.and.event_result%completed.and.event_result%mass%complete,'certified canopy endpoint')
         call require(event_result%mass%total_in==0d0,'no invented capacity event input')
         endpoint_export=event_result%mass%total_out

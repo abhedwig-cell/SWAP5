@@ -2377,6 +2377,7 @@ contains
     type(fmr_b110_physical_parameters_t),allocatable,target::interval_parameters(:)
     type(fmr_b110_physical_parameters_t),pointer::selected_parameters(:)
     real(real64)::transaction_depth,duration
+    type(fmr_serialized_reference_backend_t),pointer::retained_backend
     integer :: dispatch_status, i
 
     if (allocated(results)) deallocate(results)
@@ -2443,6 +2444,8 @@ contains
       end if
     end do
 
+    nullify(retained_backend)
+    if(self%macropore_policy%enabled)retained_backend=>self%backend
     selected_parameters=>self%parameters;interval_numerical=self%numerical
     if(self%allocate_macro_interval_mass)then
       status=FMR_APP_BOOT_INVALID_CONFIG
@@ -2471,14 +2474,16 @@ contains
            aggregate, dispatch_status, execution_plan=self%execution_plan, materialize_worker_assignments=.false., &
            materialize_summary_diagnostics=.false., materialize_diagnostic_metadata=.false., &
            materialize_column_diagnostics=.false., trusted_prepared_parameters=.true., &
-           base_salt_temporal_policy=self%base_salt_temporal_policy,macropore_policy=self%macropore_policy)
+           base_salt_temporal_policy=self%base_salt_temporal_policy,macropore_policy=self%macropore_policy, &
+           retained_backend=retained_backend)
     else
       call fmr_run_serialized_physical_multiswap(self%columns, self%templates, selected_parameters, effective_forcing, &
            self%committed, interval_numerical, self%top_boundary, t0, t1, size(self%columns), results, diagnostics, &
            aggregate, dispatch_status, materialize_worker_assignments=.false., &
            materialize_summary_diagnostics=.false., materialize_diagnostic_metadata=.false., &
            materialize_column_diagnostics=.false., trusted_prepared_parameters=.true., &
-           base_salt_temporal_policy=self%base_salt_temporal_policy,macropore_policy=self%macropore_policy)
+           base_salt_temporal_policy=self%base_salt_temporal_policy,macropore_policy=self%macropore_policy, &
+           retained_backend=retained_backend)
     end if
 
     status = FMR_APP_BOOT_RUNTIME_FAILED

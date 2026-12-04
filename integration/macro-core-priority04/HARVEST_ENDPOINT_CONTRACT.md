@@ -40,3 +40,15 @@ duplicate endpoint without mutation. Exact own postevent cold continuation,
 whole native delta limited to canopy/revision/CRC, O0/O2exact,20sper route.
 Then qualify actual original first harvest232with the same component and
 continue the fixed original application. Preserve old nonmacro behavior.
+
+
+Initial199positive test correctly refuses because standalone dispatch used a
+local temporary backend and discarded its last accepted endpoint witness.
+The application-owned backend had never executed that water step. Preserve
+that negative; do not weaken/bypass the witness. Minimal lifetime binding:
+optional retained backend on the SAME serialized dispatcher, only one column.
+Macro application supplies its existing backend; all default/nonmacro calls
+keep the local backend. Initialization and water execution remain identical;
+the actual minted endpoint witness survives until the event. No caller-supplied
+revision token, new physical state or second kernel. Per-call pointer aliases
+are explicitly assigned, never implicitly SAVEd.

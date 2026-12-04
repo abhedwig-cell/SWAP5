@@ -178,7 +178,7 @@ contains
                                                     runtime_diagnostics, receipt_column_ids, commit_receipts, execution_plan, &
                                                     materialize_worker_assignments, materialize_summary_diagnostics, &
                                                     materialize_diagnostic_metadata, materialize_column_diagnostics, &
-                                                    trusted_prepared_parameters, base_salt_temporal_policy,macropore_policy)
+                                                    trusted_prepared_parameters, base_salt_temporal_policy,macropore_policy,retained_backend)
     type(fmr_logical_column_t), intent(in) :: columns(:)
     type(fmr_template_t), intent(in) :: templates(:)
     type(fmr_b110_physical_parameters_t), intent(in) :: parameter_registry(:)
@@ -205,7 +205,9 @@ contains
     type(fmr_base_salt_temporal_policy_t), intent(in), optional :: base_salt_temporal_policy
     type(macropore_runtime_policy_t),intent(in),optional::macropore_policy
 
-    type(fmr_serialized_reference_backend_t), target :: backend
+    type(fmr_serialized_reference_backend_t),pointer,intent(in),optional::retained_backend
+    type(fmr_serialized_reference_backend_t),target::local_backend
+    type(fmr_serialized_reference_backend_t),pointer::backend
     type(kernel_executor_t) :: transaction_control
     type(fmr_serialized_batch_diagnostics_t) :: local_runtime
     type(fmr_column_diagnostics_t) :: scratch_diagnostic
@@ -215,6 +217,10 @@ contains
     logical :: do_worker_assignments, do_summary_diagnostics, do_diagnostic_metadata, do_column_diagnostics
     logical :: track_physical_concurrency, trust_prepared
 
+    backend=>local_backend
+    if(present(retained_backend))then
+      if(associated(retained_backend))backend=>retained_backend
+    endif
     do_worker_assignments = .true.
     if (present(materialize_worker_assignments)) do_worker_assignments = materialize_worker_assignments
     do_summary_diagnostics = .true.
@@ -237,6 +243,13 @@ contains
     call initialize_runtime_diagnostics(size(columns), t0, t1, local_runtime)
     active_physical_calls = 0
     dispatch_status = FMR_SERIAL_DISPATCH_OK
+    if(present(retained_backend))then
+      if(associated(retained_backend).and.size(columns)/=1)then
+        dispatch_status=FMR_SERIAL_DISPATCH_INVALID_REQUEST
+        call mark_all_rejected(diagnostics,'RETAINED_BACKEND_REQUIRES_SINGLE_COLUMN')
+        return
+      endif
+    endif
     ! Receipt requests are optional feature-scoped runtime metadata. Validate
     ! the complete sparse request before backend initialization or any physical
     ! trial so every expected request error is transactionally precommit.
