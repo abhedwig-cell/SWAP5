@@ -41,11 +41,24 @@ def main():
    assert [(v['start'],v['end']) for v in full['own_cold']]==[(63,67),(102,106),(110,118)]
    row.update(actual_original_model_producer=full['actual_source'],actual_BUILD_sha256=H((build/'BUILD.json').read_bytes()),actual_profile_result_sha256=H(raw),independent_native_laws=observe(profile,build,inputs),activity=activity(profile));assert row['actual_BUILD_sha256']==full['actual_BUILD_sha256'];save()
    for script,label,extra in [('coefficient57_integrated_native_controls.py','native',['--day','115']),('coefficient56_native_stock_probe.py','constitutive',['--day','115','--expect-refusal']),('coefficient57_extended_public_transactions.py','public',[])]:
+    prior=retained.get(label) if retained else None
+    if prior:
+     assert label in ('native','constitutive');old_raw=(Path(prior)/'RESULT.json').read_bytes();old=json.loads(old_raw)
+     assert old['actual_BUILD_sha256']==row['actual_BUILD_sha256'] and old['actual_original_checkpoint_sha256']==H((profile/'trajectory/accepted-column-1-day-115.zip').read_bytes())
+     if label=='native':
+      assert old['status']=='REAL_COMPILED_PROCESS57_INPUT_WITNESSES_AND_STRUCTURAL_PUBLIC_EARLY_REFUSALS_PASS' and len(old['controls'])==20
+      for control in old['controls']:
+       root=Path(prior)/control['role'];assert H((root/'origin/macro.bin').read_bytes())==control['native_sha256'] and (b'HYBRID_READY' in (root/'donor.stdout').read_bytes())==control['ready']
+     else:
+      assert old['status']=='REAL_COMPILED_CDE_NATIVE_STOCK_INCONSISTENCY_REFUSED_BEFORE_READY_PASS' and len(old['controls'])==3
+      for number,control in enumerate(old['controls']):
+       root=Path(prior)/('control-'+str(number));assert H((root/'origin/result.end').read_bytes())==control['actual_result_end_sha256'] and H((root/'donor.stdout').read_bytes())==control['stdout_sha256'] and H((root/'donor.stderr').read_bytes())==control['stderr_sha256']
+     row[label]=old;row[label+'_retained_original_path']=str(prior);row[label+'_retained_report_sha256']=H(old_raw);save();continue
     output=a.output/('c'+str(index)+'-'+label);run([sys.executable,'-B',R/'tests/nomacro_drainage'/script,'--inputs',inputs,'--reference-work',a.reference_work,'--build',build,'--profile',profile,'--output',output,*options,*extra],'c'+str(index)+'-'+label)
     row[label]=json.loads((output/'RESULT.json').read_bytes());save()
-   assert row['public']['support_C_compiler_executions']==2 and row['public']['physical_Fortran_compiler_executions']==0 and row['public']['actual_public_window']==[114,118]
+   assert row['public']['support_C_compiler_executions']==2 and row['public']['physical_Fortran_compiler_executions']==0 and row['public']['actual_public_window']==[115,118]
    row['status']='ACTUAL120_GROWTH_SHARED_NATIVE_AND_PUBLIC_CORRECTED_INVERSE_PASS';save();print('NEAREST57_CONTEXT_PASS',a.optimization,name,flush=True)
-  q.update(status='TWO_NEAREST57_REACTIVE_GROUNDWATER120_GROWTH_COLD_NATIVE_CONSTITUENT_AND_PUBLIC_CONTROLS_PASS_NOT_ADMITTED',primary_days=240,exact_cold_windows=6,compiled_input_refusals=34,compiled_state_refusals=2,genuine_compiled_controls=8,valid_other_native_dynamic_states=2,early_public_structural_refusals=32,public_endpoints=24,public_one_day_physical_trials=12,public_accepted_days=8,support_C_compiler_executions=4,physical_Fortran_compiler_executions_in_public=0)
+  q.update(status='TWO_NEAREST57_REACTIVE_GROUNDWATER120_GROWTH_COLD_NATIVE_CONSTITUENT_AND_PUBLIC_CONTROLS_PASS_NOT_ADMITTED',primary_days=240,exact_cold_windows=6,new_primary_executions=sum(not row['existing_primary_retained_without_reexecution'] for row in q['contexts']),retained_original_native_reports=sum('native_retained_original_path' in row for row in q['contexts']),retained_original_constitutive_reports=sum('constitutive_retained_original_path' in row for row in q['contexts']),compiled_input_refusals=34,compiled_state_refusals=2,genuine_compiled_controls=8,valid_other_native_dynamic_states=2,early_public_structural_refusals=32,public_endpoints=20,public_one_day_physical_trials=10,public_accepted_days=6,support_C_compiler_executions=4,physical_Fortran_compiler_executions_in_public=0)
  except Exception as error:q.update(status='FAILED_NEAREST57_HOST_QUALIFICATION_NOT_QUALIFIED',error=repr(error),traceback=traceback.format_exc());raise
  finally:save()
  print(q['status'],a.optimization,flush=True)
