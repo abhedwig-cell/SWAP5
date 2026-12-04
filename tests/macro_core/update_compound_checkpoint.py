@@ -138,6 +138,12 @@ def main():
           archive_sha256=sc['archive']['sha256'],scope=sc['scope'],statistics=sc['statistics'])
         d['status']='ORIGINAL_SURFACE_BOUNDARY_DEFECT_COMPONENT_CONFIRMED_CORE_RESTORATION_QUALIFICATION_PENDING'
         d['next_action']=sc['next_batch']
+    surface_current=LEGACY/'PRIORITY04_SURFACE_CONNECTION_RECEIPT.json'
+    if surface_current.exists():
+        sx=read(surface_current);d['surface_connection_current_pond']=dict(receipt='integration/macro-complete01/'+surface_current.name,
+          archive_sha256=sx['archive']['sha256'],scope=sx['scope'],statistics=sx['statistics'])
+        d['status']='CORRECTED_SURFACE_SAME_STATE_AND_OWN_ORIGINAL_INITIAL_THREE_DAY_PREFIX_QUALIFIED_FULL_APPLICATION_OPEN'
+        d['scope']=sx['scope'];d['next_action']=sx['next_batch']
     write(p,d)
     p=integration/'CANONICAL_INPUT_SOURCE_RECONCILIATION.json';d=read(p)
     d['feature_source_delta']={x:hashlib.sha256((ROOT/x).read_bytes()).hexdigest() for x in paths};write(p,d)
@@ -177,5 +183,6 @@ def main():
     if perched.exists():d['PRIORITY04_MANUAL_PREFIX_PERCHED_DIAGNOSIS']=dict(receipt=perched.name,archive=pd['archive']['path'],outcome=pd['outcome'],next_batch=pd['next_batch'])
     if partial.exists():d['PRIORITY04_PARTIAL_PERCHED_TANGENT']=dict(receipt=partial.name,archive=pt['archive']['path'],outcome=pt['outcome'],next_batch=pt['next_batch'])
     if connection.exists():d['PRIORITY04_SURFACE_CONNECTION_CONTRACT']=dict(receipt=connection.name,archive=sc['archive']['path'],outcome=sc['outcome'],next_batch=sc['next_batch'])
+    if surface_current.exists():d['PRIORITY04_SURFACE_CONNECTION_CURRENT_POND']=dict(receipt=surface_current.name,archive=sx['archive']['path'],outcome=sx['outcome'],next_batch=sx['next_batch'])
     write(p,d)
 if __name__=='__main__':main()

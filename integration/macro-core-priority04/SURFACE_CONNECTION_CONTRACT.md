@@ -62,3 +62,22 @@ available; otherwise use the existing surface-head derivative. The perched
 surface level consumes this chain in its existing low-rank Jacobian.
 Final committed macro rates and in-solve rates must use the same returned
 heads ANDcandidate pond. Never compensate the mass residual in a ledger.
+
+Qualified current postimage:131/132O0/O2each3solves/9Newtoniterations,
+full and accepted-half residuals1.705e-14/-1.104e-15cm. Current-pond
+full macro column FD error3.745e-14; observer native endpoint exactly
+matches the uninstrumented run.133/134true1iterationnegative-control
+rollback, used-backend retry/fresh direct and own hot/cold native pass.
+136/137coherent181unit default closure and19routes per variant preserve
+all old native bytes. A new509401prefix from actual original time0through
+3.002and own native cold atdays1/2/3passes O0/O2with identical endpoints;
+independent whole-prefix water residual8.385e-11cm. No relabelling of
+509301history. Central receipt PRIORITY04_SURFACE_CONNECTION_RECEIPT.json
+and exact raw/source bodies in PRIORITY04_SURFACE_CONNECTION_EVIDENCE.zip.
+
+Next bounded original application: from this own day3checkpoint toward
+days65/66, fixed configuration, one actual water/calendar day per20sroute,
+stop on first natural refusal/censor and preserve its actual origin. This is
+one original forcing trajectory, not solver-parameter selection. Global/core
+readiness, full period, independent applications and canonical admission stay
+false/pending until their own actual gates are satisfied.
