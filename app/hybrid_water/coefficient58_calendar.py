@@ -16,7 +16,9 @@ def descriptor(selectors,boundary,text):
  perstep=token in ('.TRUE.','TRUE','.T.','T');clock=perstep or npd>1
  if month==0 and dates==0 and npd==1 and period==1 and not perstep:return None
  if month not in (0,1) or dates not in (0,1) or not 1<=npd<=1440 or not 0<=period<=366:raise ValueError('Unqualified external calendar58 selectors')
- if clock and month:raise ValueError('External calendar58 clock/month composition is outside this first batch')
+ if clock and month:
+  from coefficient59_calendar import descriptor as successor
+  return successor(selectors,boundary,text)
  if perstep and not dates:raise ValueError('First per-step calendar58 selection requires explicit original output dates')
  required=dict(SWMACRO=0,SWTILL=0,SWHYST=0,SWSNOW=0,SWFROST=0,SWDRA=1,SWBR=0,SWMETDETAIL=0,SWCFBS=0,SWHEA=1,SWCALT=2)
  for key,value in required.items():

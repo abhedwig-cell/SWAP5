@@ -278,7 +278,11 @@ def metadata(project):
  process=process_selection(project)
  if process is not None:
   from coefficient57_process import __file__ as process_file
-  if process['input_domain']>=5800:
+  if process.get('calendar59') is True:
+   from coefficient59_calendar import __file__ as calendar_file
+   from coefficient58_calendar import __file__ as calendar_dispatcher
+   result['process59']=dict(process,dispatcher_sha256=H(Path(process_file).read_bytes()),calendar_dispatcher_sha256=H(Path(calendar_dispatcher).read_bytes()),backend_sha256=H(Path(calendar_file).read_bytes()))
+  elif process['input_domain']>=5800:
    from coefficient58_calendar import __file__ as calendar_file
    result['process58']=dict(process,dispatcher_sha256=H(Path(process_file).read_bytes()),backend_sha256=H(Path(calendar_file).read_bytes()))
   else:result['process57']=dict(process,backend_sha256=H(Path(process_file).read_bytes()))

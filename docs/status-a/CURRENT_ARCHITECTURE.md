@@ -1,5 +1,39 @@
 # SWAP5 Status-A current architecture
 
+## Actual calendar58 admission; selected clock/month59 science qualified (2026-12-04)
+
+Calendar58 is actually admitted by PR1851 at 1d2a926f014a3bcc7abc9c1b3eceb5ddc16cbea4;
+immutable admission data are 6092c776459974fedf93c51fb6582bdd2db36ec8. The genuine
+C/S/M source gates, six canonical and17 PR workflows and39 original HTTP job
+logs are retained with their actual identities.
+
+Selected clock/month59 science is retained at 0500afd9c9ce9795ef608cc7fb0cba83d1c01d3c, receipt SHA256
+fd88463a208a720077cd8569e9355d2edc7b9be67daf590c0187fa4c87569004.
+Windows/Ubuntu O0/O2 provide128 primary days and32 exact full-native and
+user-output cold windows,592 compiled native refusals, two additional coherent
+public native refusals,128 genuine controls and256 public endpoints. The four
+host raw readers executed at912370d5b0e6972c56ece69668cb603e7569c7cb; the extra
+and immutable-parent reader executed atd06a03581aa80bd4b877cc170628c87511ebcc04.
+The original Windows producer remainsd1dfb15cbd1ed1bf528de20a56dfea8219390a49;
+the actual Ubuntu producer remains41cba9a98b6aa8ae51bade502908260b8936553c.
+
+Water and CDE daily/every-prefix absolute1e-10 limits are unchanged; AGE keeps
+its own scaled moment law. All32 enabled month events and exact timestamp
+sequences are read from actual original CSV bytes. Initialization biomass is
+not new active-growth evidence. Shared growth/root/heat/constitutive laws are
+source-bound inherited evidence; no new long growth, all-stress, universal
+inner rollback or heat-energy/PDE equivalence is claimed. Original two source
+composition refusals before any compiler/model call retain their roles.
+
+Actual current59 C/S/M admission is still pending. Global judgments remain
+QUALIFIED_TECHNICAL_ONLY_FIXED_RC3 / PARTIAL_DENOMINATOR_UNKNOWN / NOT_QUALIFIED.
+The Hupsel1096 daily9.99765498e-11 cm result and stronger-prefix failure
+2.6692277665e-10 cm remain distinct; fixed RC3 and SaltFarm guards are unchanged.
+SWTILL1 with SWBOTB9 is excluded, with zero model/negative selections. Mean7
+matrix input is a separate next work unit, using labelled software fixtures
+where historical inputs are absent; original implicit7 remains forbidden.
+
+
 ## Calendar58 bounded ownership (2026-12-04)
 
 External calendars compose existing original water/root/heat, AGE and CDE
