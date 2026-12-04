@@ -1,7 +1,7 @@
 # Explicit shared core operator and iteration selection
 
 Status: designed after the independently preserved original67day result;
-implementation and affected qualification pending. No new physical law.
+implemented and qualified in the separate named receipts. No new physical law.
 
 The same physical flags used by selected509401Andelst must be selectable
 through a public runtime-configuration module, without private test wiring or
@@ -37,3 +37,11 @@ it establishes process/interface behaviour, never historical field equality.
 The original112cell5domain Andelst0to67.002supplies the authentic integral
 water stress and perched/pond/day-boundary scope. Full480day/crop harvest/
 output-history and canonical admission remain separately open.
+
+
+Wet-wall-v2 is selected by explicit wet_wall_darcy=true. The default v1 remains
+byte-preserved by coherent181unit O0/O2 rebuilds and19routes each. Optional
+v2 adds the wet-wall quadrature flag after the same validation gates. Its
+manufactured physical IDs609xxx and authentic509501must be bound before
+initialization/native import; v1 material owners are never re-labelled.
+See WET_WALL_DARCY_CONTRACT.md and PRIORITY04_WET_WALL_RECEIPT.json.

@@ -2,7 +2,7 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "PUBLIC_V1_PROCESS_CASES_QUALIFIED_GRID_SENSITIVITY_FAILED_WET_WALL_RESTORE_OPEN",
+  "status": "WET_WALL_MODULE_INTERFACE_AND_DECLARED_TIME_GRID_QUALIFIED_ORIGINAL_TRAJECTORY_OPEN",
   "scope": "Actual same509401physical model and origin-aware original rain/crop/weather/drainage application from original initial state. Complete first67water days plus postday67DTMAX, authentic daily source/calendar transitions and exact own native65/66/67cold. Not a full480dayperiod, full heat, harvest/output history, independent application or canonical admission claim.",
   "invariants_affected": [
     1,
@@ -99,7 +99,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Qualify explicit wet-wall Darcy quadrature and same local tangent against frozen integral, fixed process/time/grid cases; retain v1 evidence unchanged.",
+  "next_action": "Fresh original-input509501Andelst prefix and original-initial cumulative inventories; own daily native controls. Preserve separate509401/v1 reference. Canonical and full480day/independent applications remain open.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -1197,5 +1197,54 @@
     "grid_criterion_pass": false,
     "max_grid_stock_difference_cm": 0.01852515069528829,
     "core_ready": false
+  },
+  "wet_wall_candidate": {
+    "receipt": "integration/macro-complete01/PRIORITY04_WET_WALL_RECEIPT.json",
+    "archive_sha256": "2e20b2b498a7a6d6ec2b762130e7d54342b1e59f429b2665123dad7300c19365",
+    "statistics": {
+      "O0": {
+        "process_routes": 14,
+        "maximum_process_native_seconds": 1.8023294997401536,
+        "temporal_max_stock_difference_cm": 0.0002453074948980394,
+        "grid_stocks_cm": {
+          "2": [
+            2.292202475376464,
+            0.1859611730595421
+          ],
+          "4": [
+            2.2922550270229642,
+            0.18590594977454528
+          ],
+          "8": [
+            2.292359630160152,
+            0.18580122857859713
+          ]
+        },
+        "grid_max_stock_difference_cm": 0.0001599444809449735
+      },
+      "O2": {
+        "process_routes": 14,
+        "maximum_process_native_seconds": 0.7616296000778675,
+        "temporal_max_stock_difference_cm": 0.0002453074948980394,
+        "grid_stocks_cm": {
+          "2": [
+            2.292202475376464,
+            0.1859611730595421
+          ],
+          "4": [
+            2.2922550270229642,
+            0.18590594977454528
+          ],
+          "8": [
+            2.292359630160152,
+            0.18580122857859713
+          ]
+        },
+        "grid_max_stock_difference_cm": 0.0001599444809449735
+      }
+    },
+    "physical_application_id": 509501,
+    "module_interface_qualified": true,
+    "MACRO_CORE_READY": false
   }
 }
