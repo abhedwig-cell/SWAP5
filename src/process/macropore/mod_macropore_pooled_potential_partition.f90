@@ -4,13 +4,13 @@ contains
   module procedure partition_owned_pooled_potential
     type(reference_disc_t)::geom_a(2),geom_b(2),geom_c(2),geom_d(2),Rmax(2),wall(2),bulk(2),head(2)
     type(reference_disc_t)::deficit,range,sm,height,alpha_disc,cs,moisture,w0,w1,c0,c1,z0,z1,t
-    type(pooled_potential_region_t)::regions(256),first,second,old
+    type(pooled_potential_region_t)::regions(256),pending(256),first,second,old
     type(reference_disc_t)::cached_root(512),cached_window(512)
     logical::occupied(512),ok
     real(real128)::alpha,mid,total,best,error_by_domain(2)
-    integer::before,fee,domain,n,i,index,status,attempts
+    integer::before,fee,domain,n,np,i,index,status,attempts
     result=pooled_potential_partition_report_t();before=owner%used
-    status=0;attempts=0;occupied=.false.;n=0
+    status=0;attempts=0;occupied=.false.;n=0;np=0
     if(.not.owner%valid)return
     associate(h=>owner%candidate%material_history)
       fee=3+h%num_nodes+size(h%frames)+size(h%patches)+size(h%closed_epochs)+h%num_nodes*h%num_domains
@@ -83,27 +83,28 @@ contains
       if(.not.t%valid.or.t%c<t%r.or..not.wall(domain)%valid.or..not.bulk(domain)%valid)then
         status=3;goto 900
       endif
-      n=n+1
-      call make_region(domain,0._real128,1._real128,0,regions(n),ok)
+      call make_region(domain,0._real128,1._real128,0,first,ok)
       if(.not.ok)goto 900
+      if(.not.store_region(first))goto 900
     enddo
     result%stage='max-partition'
     do
       total=0;best=-1;index=0
-      do i=1,n
+      ! Only unresolved intervals can require refinement. Certified regions
+      ! are retained once and never repeatedly scanned as active work.
+      do i=1,np
         if(.not.pay(1))goto 900
-        if(regions(i)%kind/=0)cycle
-        total=total+regions(i)%excess_bound
-        if(regions(i)%excess_bound>best)then
-          best=regions(i)%excess_bound;index=i
+        total=total+pending(i)%excess_bound
+        if(pending(i)%excess_bound>best)then
+          best=pending(i)%excess_bound;index=i
         endif
       enddo
       total=total*(1+8192*epsilon(1._real128))
       if(total<=excess_tolerance)exit
-      if(n>=256.or.index==0)then
+      if(n+np>=256.or.index==0)then
         status=3;result%stage='partition-panels';goto 900
       endif
-      old=regions(index)
+      old=pending(index)
       if(old%depth>=64)then
         status=3;result%stage='partition-depth';goto 900
       endif
@@ -112,10 +113,15 @@ contains
       if(.not.ok)goto 900
       call make_region(old%domain,mid,old%right,old%depth+1,second,ok)
       if(.not.ok)goto 900
-      if(.not.pay(2))goto 900
-      regions(index)=first;n=n+1;regions(n)=second
+      if(.not.pay(1))goto 900
+      pending(index)=pending(np);np=np-1
+      if(.not.store_region(first))goto 900
+      if(.not.store_region(second))goto 900
     enddo
-    if(.not.pay(n+1))goto 900
+    ! Price consolidation, final per-region bound scan and result copy
+    ! separately. No partial array is exported before these visits fit.
+    if(.not.pay(np+2*(n+np)+1))goto 900
+    regions(n+1:n+np)=pending(:np);n=n+np
     error_by_domain=0
     do i=1,n
       if(regions(i)%kind==0)error_by_domain(regions(i)%domain)=error_by_domain(regions(i)%domain)+regions(i)%excess_bound
@@ -130,6 +136,16 @@ contains
       integer,intent(in)::amount
       pay=charge(owner,amount)
       if(.not.pay)status=2
+    end function
+    logical function store_region(r) result(stored)
+      type(pooled_potential_region_t),intent(in)::r
+      stored=pay(1)
+      if(.not.stored)return
+      if(r%kind==0)then
+        np=np+1;pending(np)=r
+      else
+        n=n+1;regions(n)=r
+      endif
     end function
     subroutine window_at(root,value,valid)
       type(reference_disc_t),intent(in)::root
