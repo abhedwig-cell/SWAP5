@@ -29,6 +29,7 @@ def main():
     p.add_argument('--trajectory-end',type=float,help='One selected preharvest original trajectory endpoint from own day2state; hard20s native cap retained')
     p.add_argument('--continuation-origin',type=Path,help='Actual accepted native refusal origin for one isolated continuation, never a manufactured state')
     p.add_argument('--diagnose-entry',action='store_true',help='IO-only actual node48entry-branch operator contributions in the isolated refusal')
+    p.add_argument('--diagnose-mass',action='store_true',help='IO-only existing full/half transaction inventories, external flux totals and completeness masks')
     p.add_argument('--diagnose-surface',action='store_true',help='IO-only current surface residual/Jacobian and macro operator states in the actual refusal')
     p.add_argument('--diagnose-work',action='store_true',help='IO-only existing kernel work counters and accepted trace intervals; no extra physical evaluations')
     p.add_argument('--perched-fd-iterations',action='store_true',help='Observe every full-DTMAX tangent, within the same hard20s route; no state writes')
@@ -238,6 +239,17 @@ def main():
 ''',1)
             source=build/Path(label).name;source.write_text(body)
             result['entry_diagnostic_instrumentation']='IO-only live node48potential/limit/geometry contributions; unchanged source law and public module bytes required.'
+        if a.diagnose_mass and label=='src/transaction/mod_transaction_reference.f90':
+            marker='      temporal_ok = terr <= policy%temporal_tolerance';assert body.count(marker)==1
+            body=body.replace(marker,marker+'''
+      write(*,*)'ANDELST_TRANSACTION_MASS ',attempt_dt,storage0,storage_full,storage_half, &
+        full_mass_residual,half_mass_residual,policy%mass_tolerance,full_missing_mask,accepted_missing_mask, &
+        full_outcome%mass_accounting_complete,half1_outcome%mass_accounting_complete,half2_outcome%mass_accounting_complete
+      write(*,*)'ANDELST_TRANSACTION_FLUX ',full_outcome%mass_in,full_outcome%mass_out, &
+        half1_outcome%mass_in,half1_outcome%mass_out,half2_outcome%mass_in,half2_outcome%mass_out
+''',1)
+            source=build/Path(label).name;source.write_text(body)
+            result['mass_diagnostic']='IO-only existing full/half inventories and external flux amounts, masks and unchanged tolerance.'
         if a.diagnose_work and label=='src/runtime/mod_fmr_serialized_multiswap_runtime.f90':
             marker='      observation = backend%observation()';assert body.count(marker)==1
             body=body.replace(marker,marker+'''
@@ -360,6 +372,7 @@ def main():
                 if before is None or sha(before)!=sha(after):changed.add(name)
                 if a.diagnose_drainage and label=='src/runtime/mod_fmr_serialized_multiswap_runtime.f90':assert before is not None and sha(before)==sha(after)
                 if a.diagnose_work and label=='src/runtime/mod_fmr_serialized_multiswap_runtime.f90':assert before is not None and sha(before)==sha(after)
+                if a.diagnose_mass and label=='src/transaction/mod_transaction_reference.f90':assert before is not None and sha(before)==sha(after)
                 if a.diagnose_entry and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':assert before is not None and sha(before)==sha(after)
                 if (a.diagnose_perched_fd or a.diagnose_surface)and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':assert before is not None and sha(before)==sha(after)
         else:result['objects'].append(dict(old,recompiled=False))
