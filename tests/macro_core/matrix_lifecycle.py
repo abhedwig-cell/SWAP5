@@ -5,13 +5,14 @@ from run import command,sha
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--retry',type=Path,required=True);p.add_argument('--result-dir',type=Path,required=True);a=p.parse_args()
- d=json.loads(a.retry.read_text());assert d['complete'] and d['macro_hydraulic_profile']['parameter_id']in(509201,509301,509401)
+ d=json.loads(a.retry.read_text());assert d['complete'] and d['macro_hydraulic_profile']['parameter_id']in(509201,509301,509401,509501,509601)
  assert sha(d['executable'])==d['executable_sha256']
  out=a.result_dir.resolve();out.mkdir(parents=True,exist_ok=False)
  start=d['isolated_continuation_origin']['clock_days'];end=(start+.002)+.002
- argv=list(next(iter(d['runs'].values()))['argv']);assert len(argv)in(28,29,30)and argv[19]=='matrix-retry'
+ argv=list(next(iter(d['runs'].values()))['argv']);assert len(argv)in(28,29,30,31)and argv[19]=='matrix-retry'
  if len(argv)>=29:assert argv[28]=='perched-jacobian'
- if len(argv)==30:assert argv[29]=='origin-aware-rain-clock'
+ if len(argv)>=30:assert argv[29]=='origin-aware-rain-clock'
+ if len(argv)==31:assert argv[30]=='core-residual-budget'
  argv[4]=str(out/'hot.bin');argv[19]='bootstrap';argv[25]=format(end,'.17g')
  result=dict(scope='Same transferred original physical origin; two ordinaryDTMAXouter intervals in existing production bootstrap and own declared-current-profile native restart for the second interval. Not an original-initial full prefix.',parameter_id=d['macro_hydraulic_profile']['parameter_id'],origin_aware_rain_clock=d.get('origin_aware_rain_clock',False),perched_jacobian_enabled=d.get('perched_jacobian_enabled',False),optimization=d['optimization'],retry_receipt_sha256=sha(a.retry),start_days=start,end_days=end,endpoint_construction='Two exact successive DTMAX additions, not one rounded4e-3addition followed by an invalid sub-dtminULPtail.',runs={},complete=False)
  def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
