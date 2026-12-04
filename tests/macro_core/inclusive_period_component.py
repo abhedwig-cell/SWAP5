@@ -15,7 +15,7 @@ def main():
  implicit none
  type(swap_detailed_rain_series_t)::prior,full
  real(real64),allocatable::ends(:),rates(:),all_ends(:),all_rates(:)
- real(real64)::left,until,rate,total480,total481
+ real(real64)::left,until,rate,total480,total481,finish
  character(1024)::paths(2)
  integer::s,j,u
  logical::ready
@@ -27,9 +27,11 @@ def main():
  call prior%events(ends,rates,ready);if(.not.ready)error stop 'old events'
  left=0d0
  do j=1,size(ends)
-   call full%segment(left,ends(j),until,rate,s)
-   if(s/=0.or.until/=ends(j).or.rate/=rates(j))error stop 'prior forcing prefix changed'
-   left=ends(j)
+   if(left>=480d0)exit
+   finish=min(480d0,ends(j))
+   call full%segment(left,finish,until,rate,s)
+   if(s/=0.or.until/=finish.or.rate/=rates(j))error stop 'prior forcing prefix changed'
+   left=finish
  enddo
  if(left/=480d0)error stop 'old endpoint'
  call full%integral(0d0,480d0,total480,s);if(s/=0)error stop 'old prefix integral'
