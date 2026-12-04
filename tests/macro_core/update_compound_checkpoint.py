@@ -144,6 +144,12 @@ def main():
           archive_sha256=sx['archive']['sha256'],scope=sx['scope'],statistics=sx['statistics'])
         d['status']='CORRECTED_SURFACE_SAME_STATE_AND_OWN_ORIGINAL_INITIAL_THREE_DAY_PREFIX_QUALIFIED_FULL_APPLICATION_OPEN'
         d['scope']=sx['scope'];d['next_action']=sx['next_batch']
+    prefix_clock=LEGACY/'PRIORITY04_ORIGINAL_PREFIX_CLOCK_RECEIPT.json'
+    if prefix_clock.exists():
+        pc=read(prefix_clock);d['original_prefix_clock_refusal']=dict(receipt='integration/macro-complete01/'+prefix_clock.name,
+          archive_sha256=pc['archive']['sha256'],scope=pc['scope'],statistics=pc['statistics'])
+        d['status']='OWN_ORIGINAL_PREFIX_TO_DAY19_002_QUALIFIED_CLOCK_FRAME_AND_FEASIBLE_STEP_REPAIR_PENDING'
+        d['scope']=pc['scope'];d['next_action']=pc['next_batch']
     write(p,d)
     p=integration/'CANONICAL_INPUT_SOURCE_RECONCILIATION.json';d=read(p)
     d['feature_source_delta']={x:hashlib.sha256((ROOT/x).read_bytes()).hexdigest() for x in paths};write(p,d)
@@ -184,5 +190,6 @@ def main():
     if partial.exists():d['PRIORITY04_PARTIAL_PERCHED_TANGENT']=dict(receipt=partial.name,archive=pt['archive']['path'],outcome=pt['outcome'],next_batch=pt['next_batch'])
     if connection.exists():d['PRIORITY04_SURFACE_CONNECTION_CONTRACT']=dict(receipt=connection.name,archive=sc['archive']['path'],outcome=sc['outcome'],next_batch=sc['next_batch'])
     if surface_current.exists():d['PRIORITY04_SURFACE_CONNECTION_CURRENT_POND']=dict(receipt=surface_current.name,archive=sx['archive']['path'],outcome=sx['outcome'],next_batch=sx['next_batch'])
+    if prefix_clock.exists():d['PRIORITY04_ORIGINAL_PREFIX_CLOCK']=dict(receipt=prefix_clock.name,archive=pc['archive']['path'],outcome=pc['outcome'],next_batch=pc['next_batch'])
     write(p,d)
 if __name__=='__main__':main()

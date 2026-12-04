@@ -1,0 +1,41 @@
+# Original rain clock and minimum feasible outer intervals
+
+Status: actual own prefix through19.002preserved; repair pending.
+The fixed509401trajectory completed days3through18in both variants
+(maximum route5.886s), all own daily endpoints bitexact O0/O2.
+The maximum original-initial cumulative observed water residual is
+1.741e-10cm. Day19accepts its firstDTMAXthen correctly refuses a
+4.085620730620576e-13day remainder to the original rain record.
+
+Source input is20January1998, fraction0.00200. Absolute calendar
+construction adds this fraction to35795+19, then the caller subtracts35795.
+The projected event is19.002000000000407rather than the local
+19+.002representation. This is a clock representation/scheduling defect,
+not evidence of failed hydraulic convergence. No request below the unchanged
+originalDTMINmay be admitted or skipped to hide it.
+
+Proposed input contract: optional explicit origin-aware rain reading.
+Construct the local event from integer calendar-day difference plus the
+originalTTUTIL-decoded fraction before adding a large epoch. Compute rates
+from the same local interval durations so each original lexical rain amount
+remains conserved. Existing absolute reader behaviour stays the default and
+must match a fully captured baseline bit-for-bit. Immutable source bytes,
+station/date validation and monotonicity checks remain authoritative.
+The application records this numerical input-frame choice explicitly; its
+new Rutter window IDs distinguish the translation protocol. Cold windows
+under that choice must match their own hot states. Do not silently import
+an old partially consumed source descriptor under new bounds/rates.
+
+Outer step planning also avoids stranding a sub-DTMINtail. If remaining
+length exceedsDTMAXbut its remainder would be belowDTMIN, split that
+remaining length into two feasible equal outer intervals, only when each
+is within[DTMIN,DTMAX]. Actual unresolved windows belowDTMINretain
+their ordinary refusal. Never changeDTMAX,DTMIN,4retries,16transactions,
+30iterations,4backtracks, allocated mass tolerance or20sroute cap.
+
+Required controls: full absolute table/default identity against144baseline;
+origin-aware source day19+.002event; independent Decimal integration of
+original lexical amounts over0..480days; matching O0/O2 tables; actual
+node19clock context and own boundary hot/cold; then a fresh original-initial
+prefix under the new numerical input frame. Keep the prior complete own
+physical/model profile509401distinct from its numerical source translation.
