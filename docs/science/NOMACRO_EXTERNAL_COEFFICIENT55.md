@@ -54,3 +54,47 @@ compose existing saved root-stress carry and existing groundwater state owners,
 prove unchanged existing source emissions, and qualify actual cold and rejected
 trials. The native input witness never assigns coefficients or scalar soil
 parameters from a checkpoint.
+
+## Explicit closed-water numerical repair (candidate, not admitted)
+
+The two closed explicit Windows O0 mean1/mean3 default-policy trajectories
+compute35 days but fail the original cumulative `1e-10 cm` criterion, first
+on day32. Their worst prefixes are respectively `4.8408433194e-10` and
+`4.87163944605e-10 cm`, although individual days remain below `1e-10 cm`.
+They remain failed evidence in data `28cb994212332b86fb9fa422a1126952a8a0bd11`;
+they do not count as positive qualified periods. Four other wider O0 full35
+contexts pass, and all six wider O2 short3 feedback contexts pass. The latter
+are not full35 qualification. Three original oxygen2/non-numerical-heat input
+refusals remain separate; explicitly selected software fixtures use oxygen0.
+
+The candidate numerical policy `coefficient-strict-water-1e-12-polish55-v1`
+is explicitly requested and restricted to external coefficient55, bottom6,
+explicit conductivity. It adds `abs(budget_total+budget_step)>1d-12` to the
+original Newton nonconvergence criteria. It retains the complete original
+`1d-10*(t1900-budget_start+dt)` guard and all original physical convergence,
+rollback and time-step logic. This is a stricter numerical iteration target,
+not an adjusted receipt, budget tolerance, water store, or automatic fallback.
+Acceptance still requires every day and every cumulative prefix at `1e-10 cm`,
+independent water laws, convergence, and exact native/user-output cold restart.
+The default policy remains unchanged. The new policy enters the immutable
+input/native binding, so a default binary cannot be presented as a polished one.
+
+Before and after the single additional guard, the complete explicit HeadCalc
+body is checked against LF SHA256
+`e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f`.
+This body was independently read from the actual admitted canonical54 archive
+`AGE_CALENDAR_WINDOWS_O0_RAW.zip`, SHA256
+`e0d8bca3ff3e1c098d9dbbc71c055640fb4b4629f98d86210d4a93dd771a4593`,
+member `age-calendar-datearray-p3-plain-O0/build/headcalc.f90`, raw member SHA256
+`fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b`.
+This proves body inheritance, not chemical or broad physical equivalence.
+The candidate's mutable generated-source hash inventory is not its authority.
+
+Existing default55 builds retain their original producer and BUILD bytes.
+A read-only bridge accepts them only when the complete current host/input
+adapter equals producer73006c6 plus exactly the opt-in registration, dispatch,
+and metadata additions; the backend bridge similarly pins producer385bf58c.
+It checks actual LF/CRLF source bytes and all other metadata/provider fields.
+It does not authorize an old build for the new numerical policy. Passed full
+periods are not repeated to update Python registration or source bookkeeping.
+O0/O2 full35 repair qualification remains pending at this checkpoint.

@@ -1,5 +1,22 @@
 # SWAP5 Status-A current architecture
 
+## Wider coefficient55 failures and explicit repair checkpoint (2026-12-04)
+
+Canonical remains54 at `1fe792db48772b4598e13a98a4fd9d12f5446a96`.
+Data `28cb994212332b86fb9fa422a1126952a8a0bd11` preserves six wider
+Windows contexts: four O0 full35 successes, two O0 full35 strict-prefix
+failures first on day32, and six O2 short3 feedback successes. The failed
+periods and short feedback are not positive full35 qualification. The original
+oxygen2/non-numerical-heat refusals are retained. The candidate explicitly
+selected closed-explicit Newton target1e-12 retains all original equations,
+convergence and day/every-prefix1e-10 acceptance. Full repair qualification,
+wider O2 full35, current55 controls, Ubuntu and admission remain pending.
+Existing default builds keep their actual producer/BUILD bytes; exact complete
+Python-source bridges permit reuse without replaying passed full periods.
+Fixed RC3 readiness stays unchanged; global functional completeness remains
+PARTIAL_DENOMINATOR_UNKNOWN and scientific equivalence NOT_QUALIFIED.
+SWTILL1 with SWBOTB9 stays excluded, with zero new selected periods.
+
 ## External coefficient55 implementation and first bounded Windows results (2026-12-04)
 
 External SWSOPHY=-1 input now has an explicit experimental reference policy,

@@ -11,14 +11,16 @@ H=lambda raw:hashlib.sha256(raw).hexdigest()
 def main():
  p=argparse.ArgumentParser()
  for name in ['inputs','reference-work','build','output']:p.add_argument('--'+name,type=Path,required=True)
- p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--days',type=int,choices=[3,8,35],default=3);a=p.parse_args()
+ p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--days',type=int,choices=[3,8,35],default=3);p.add_argument('--water-polish-policy');a=p.parse_args()
  head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip();assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all','--ignored'],cwd=R)
- assert a.build.is_dir() and not list(a.build.iterdir());a.output.mkdir();project=m.e.load(a.inputs,original_output=True,soil_table_policy=POLICY)
+ assert a.build.is_dir() and not list(a.build.iterdir());a.output.mkdir();project=m.e.load(a.inputs,original_output=True,soil_table_policy=POLICY,water_polish_policy=a.water_polish_policy)
  q=dict(status='RUNNING_BOUNDED_EXTERNAL_COEFFICIENT55_MODEL_FEEDBACK_NOT_ADMITTED',actual_source=head,optimization=a.optimization,days=a.days,input_inventory=dict(project.input_inventory),bundle=str(a.build/'bundle'),synthetic_external_coefficients_not_historical_field_case=True,original_scalar_case_and_weather_retained=True,old_qualified_full_periods_reexecuted=0,commands=[],contexts=[],canonical_admission=False)
  save=lambda:(a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n',encoding='utf8')
+ q['explicit_water_polish_policy']=project.water_polish_policy
  save()
  try:
   cmd=[sys.executable,'-B',R/'tools/solute/run_water.py','--model',project.model,'--experimental-project',a.inputs,'--original-output','--experimental-soil-table-policy',POLICY,'--reference-work',a.reference_work,'--build-only','--donor-opt',a.optimization,'--kernel-opt',a.optimization,'--output',q['bundle']]
+  if a.water_polish_policy:cmd+=['--experimental-water-polish-policy',a.water_polish_policy]
   started=time.perf_counter()
   with (a.output/'build.stdout').open('xb') as out,(a.output/'build.stderr').open('xb') as err:run=subprocess.run(list(map(str,cmd)),cwd=R,stdout=out,stderr=err,timeout=300)
   q['commands'].append(dict(command=list(map(str,cmd)),returncode=run.returncode,seconds=time.perf_counter()-started));save();run.check_returncode()

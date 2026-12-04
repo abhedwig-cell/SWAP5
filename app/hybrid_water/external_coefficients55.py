@@ -62,7 +62,10 @@ def selection(directory,selectors=None,original_output=True):
  return dict(selectors=s,bottom=boundary['SWBOTB'],names=tokens,tables=tables,n_entries=len(tables[0]['rows']),layers=len(tables),policy=POLICY)
 
 def binding(project):
- return H(json.dumps(dict(inputs=list(project.input_inventory),policy=POLICY,nodes=project.nodes),sort_keys=True,separators=(',',':')).encode())
+ details=dict(inputs=list(project.input_inventory),policy=POLICY,nodes=project.nodes)
+ numerical=getattr(project,'water_polish_policy','strict-water-always-polish-v1')
+ if numerical!='strict-water-always-polish-v1':details['water_polish_policy']=numerical
+ return H(json.dumps(details,sort_keys=True,separators=(',',':')).encode())
 
 def domain(project):
  q=selection(project.input_directory);s=q['selectors']
@@ -271,7 +274,9 @@ def apply_build(output,donor_build,project,patched):
 
 def validate_bundle(bundle,reference,project,identity):
  expected=metadata(project)
- if identity.get('external_coefficient55')!=expected:raise ValueError('Foreign external coefficient55 policy/provider')
+ if identity.get('external_coefficient55')!=expected:
+  from coefficient55_polish_source_bridge import unchanged_metadata
+  if not unchanged_metadata(identity.get('external_coefficient55'),expected,project):raise ValueError('Foreign external coefficient55 policy/provider')
  if expected is None:return
  for name,source in [(MODULE,native_source(project)),(ROOT_MODULE,root_source(project)),('MOD_MvG_functions',constitutive_source((reference/'build/swap-selected/MOD_MvG_functions.f90').read_bytes(),project))]:
   if (bundle/(name+'.f90')).read_text(encoding='cp1252')!=source:raise ValueError('Foreign actual external coefficient55 provider: '+name)

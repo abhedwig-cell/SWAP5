@@ -223,6 +223,9 @@ def validate_bundle(bundle, reference, project):
     from implicit_saturation_derivative import metadata as implicit_saturation_metadata,source as implicit_saturation_source
     from external_coefficients55 import validate_bundle as validate_coefficients,enabled as coefficients_enabled,constitutive_source as coefficient_source
     validate_coefficients(bundle,reference,project,identity)
+    from coefficient55_water_polish import metadata as coefficient_polish_metadata,head_parent as coefficient_head_parent
+    if identity.get('coefficient55_water_polish')!=coefficient_polish_metadata(project):raise ValueError('Foreign external coefficient Newton target policy')
+    if coefficient_polish_metadata(project) is not None:coefficient_head_parent((bundle/'headcalc.f90').read_text(encoding='cp1252'),project)
     implicit_saturation=implicit_saturation_metadata(project)
     if identity.get('implicit_saturation_derivative')!=implicit_saturation:
         raise ValueError('Foreign original implicit saturated conductivity derivative policy')
@@ -517,6 +520,8 @@ def validate_bundle(bundle, reference, project):
         if key == 'budget_source' and (lower or not meta['binding']['budget_retry']):
             continue
         if identity[key] != h.sha(h.APP / name):
+            from coefficient55_polish_source_bridge import compatible_source_file
+            if key=='host' and compatible_source_file(name,identity[key],project):continue
             raise ValueError('Bundle source differs: ' + name)
     for name, digest in identity['kernel_sources']:
         if h.sha(h.ROOT / name) != digest:
@@ -544,7 +549,8 @@ def validate_bundle(bundle, reference, project):
             raise ValueError('Foreign irrigation extension source/object')
     case = h.project_case(reference, project)
     if project.input_directory and identity.get('experimental_input_adapter') != h.sha(h.APP/'experimental_project.py'):
-        raise ValueError('Experimental input adapter differs')
+        from coefficient55_polish_source_bridge import compatible_source_file
+        if not compatible_source_file('experimental_project.py',identity.get('experimental_input_adapter'),project):raise ValueError('Experimental input adapter differs')
     for name, digest in meta['inputs'].items():
         if h.sha(case / name) != digest:
             raise ValueError('Original input differs: ' + name)
