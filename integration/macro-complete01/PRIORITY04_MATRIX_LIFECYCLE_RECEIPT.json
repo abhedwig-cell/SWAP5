@@ -1,0 +1,50 @@
+{
+  "outcome": "MATRIX_ORIGIN_ACTIVE_REFUSAL_ROLLBACK_DIRECT_SMALL_RETRY_AND_OWN_NATIVE_PASS_O0_O2",
+  "statistics": [
+    {
+      "optimization": "O0",
+      "retry_inventory_residual_cm": 5.040428523780255e-13,
+      "hot_prefix_inventory_residual_cm": -5.79177547935239e-13,
+      "first_exact_DTMAX_endpoint_days": 2.045999999999995,
+      "final_days": 2.0479999999999947,
+      "native_sha256": "77a25ec9fc5f31282544adaf5d15289a2debb1295d0ee03c93e5ca4773d97188",
+      "native_seconds": {
+        "forcing-window-day-cold-next2": 1.867306100204587,
+        "hot": 1.6599058997817338,
+        "cold": 0.6764589003287256
+      }
+    },
+    {
+      "optimization": "O2",
+      "retry_inventory_residual_cm": 5.040428523780255e-13,
+      "hot_prefix_inventory_residual_cm": -5.79177547935239e-13,
+      "first_exact_DTMAX_endpoint_days": 2.045999999999995,
+      "final_days": 2.0479999999999947,
+      "native_sha256": "77a25ec9fc5f31282544adaf5d15289a2debb1295d0ee03c93e5ca4773d97188",
+      "native_seconds": {
+        "forcing-window-day-cold-next2": 0.517193800304085,
+        "hot": 0.7291782000102103,
+        "cold": 0.6465366999618709
+      }
+    }
+  ],
+  "scope": "Same actual old physical origin, explicit509201K(h)configuration transition; active negative-control refusal plus ordinary smaller retry, two current-profile DTMAXsteps and own cold secondstep. Not a current-profile trajectory from original initial state.",
+  "negative_control": "Actual one-iteration/no-retry Newton refusal with active K binding,1HeadCalc/1solverrejection eachvariant. Fullnativebefore/after exact. Restore original30iterations/4retries; same used backend smaller retry exact to independent fresh-backend direct smaller trial. This is not a natural refusal claim under the ordinary policy.",
+  "native": "Existing production bootstrap hot and own current509201cold continuation exact including revision, clocks and all physical/process history. Both endpointfiles exact acrossO0/O2.",
+  "roundoff_controls": "Initial093test defined end as start+.004, leaving oneULPafter two actualDTMAXsteps and correctly refusing an attempted4.44e-16daytail. Retained as driver negative, not model nonconvergence.094defines exactly two successive DTMAXadditions, changes no production clock/dtmin/acceptance guard.",
+  "earlier_endpoint_scope": "087first-step CLI scalar was unquoted in PowerShell and ended about5e-15dayearlier than intended. Rawidentity/inputs retained.094first accepted checkpoint uses the actual original start+.002binary endpoint, without PowerShell scalar conversion; the exact-original-endpoint positive comparison is established here.",
+  "archive": {
+    "path": "PRIORITY04_MATRIX_LIFECYCLE_EVIDENCE.zip",
+    "bytes": 1111577,
+    "sha256": "441ab7fd13687ee694855c6ce853754c6c2acc33d5658dc1d3a277f2b7d4517c",
+    "identities": 611,
+    "unique_bodies": 303,
+    "all_members_fully_read_and_verified": true
+  },
+  "next_batch": "Start one current509201profile prefix from the original initial state with literal original inputs, authentic rain/calendar IDs and O0/O2within20sperroute. Retain the first actual refusal/censor. Fullperiod/day65/66, independent application and calendar harvest/output/thermal scope remain open.",
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}

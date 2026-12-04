@@ -1,0 +1,87 @@
+{
+  "outcome": "MATRIX_ORIGIN_CONDUCTIVITY_BINDING_SAME_PHYSICAL_STEP_CONVERGENCE_AND_STANDARD_PRESERVATION_PASS_O0_O2",
+  "scope": "Controlled configuration transfer of actual old physical refusal origin to new509201matrixK(h)profile. Not a current-profile prefix from initial time or full-period/own-cold qualification.",
+  "implementation": "Explicit matrix_origin_conductivity flag in existing rate bundle; existing runtime demands K once at each atomic accepted origin and updates only local template. SWKIMPL0only. DefaultconstantKprofile retained; sourceentrygate/rate/storage/history/Jacobian/budgets unchanged.",
+  "statistics": [
+    {
+      "optimization": "O0",
+      "native_seconds": 2.473346000071615,
+      "start_days": 2.043999999999995,
+      "end_days": 2.04599999999999,
+      "independent_inventory_residual_cm": -2.450173852870663e-13,
+      "start_inventory_cm": 155.9061788124662,
+      "end_inventory_cm": 155.9060383378834,
+      "total_input_cm": 0.00029260977758935086,
+      "total_output_cm": 0.0004330843601654042,
+      "native_sha256": "e928b5322a90558497b2ec44cff1e9b027ec3459734f63323cb1d539ad899e86"
+    },
+    {
+      "optimization": "O2",
+      "native_seconds": 0.7469759001396596,
+      "start_days": 2.043999999999995,
+      "end_days": 2.04599999999999,
+      "independent_inventory_residual_cm": -2.450173852870663e-13,
+      "start_inventory_cm": 155.9061788124662,
+      "end_inventory_cm": 155.9060383378834,
+      "total_input_cm": 0.00029260977758935086,
+      "total_output_cm": 0.0004330843601654042,
+      "native_sha256": "e928b5322a90558497b2ec44cff1e9b027ec3459734f63323cb1d539ad899e86"
+    }
+  ],
+  "live_context": [
+    {
+      "optimization": "O0",
+      "native_execution_seconds": 2.473346000071615,
+      "parameter_transition_only_word": 3,
+      "old_parameter": 509101,
+      "new_parameter": 509201,
+      "final_sha256": "e928b5322a90558497b2ec44cff1e9b027ec3459734f63323cb1d539ad899e86",
+      "initial_actual_K_cm_day": 2.506315026856362,
+      "observed_atomic_origin_K_values_cm_day": [
+        2.506315026856362,
+        2.5077143485796793,
+        2.5093759089737477,
+        2.51
+      ],
+      "observer_rows": 746,
+      "standard_routes_unchanged": 19,
+      "original_incomplete_receipt_sha256": "a34203e1d605e55434a7fea16ed66e16f5d5ebd4668290e7b97cc4b49b2bf2d8",
+      "observer_receipt_sha256": "8538b25c9034cdeb5fc808fb60498f4dcb6704956d6c534d4ce4614f0a8ea167"
+    },
+    {
+      "optimization": "O2",
+      "native_execution_seconds": 0.7469759001396596,
+      "parameter_transition_only_word": 3,
+      "old_parameter": 509101,
+      "new_parameter": 509201,
+      "final_sha256": "e928b5322a90558497b2ec44cff1e9b027ec3459734f63323cb1d539ad899e86",
+      "initial_actual_K_cm_day": 2.506315026856362,
+      "observed_atomic_origin_K_values_cm_day": [
+        2.506315026856362,
+        2.5077143485796793,
+        2.5093759089737477,
+        2.51
+      ],
+      "observer_rows": 746,
+      "standard_routes_unchanged": 19,
+      "original_incomplete_receipt_sha256": "32854e86ccc2a9337195235b79fe64ade6f99ce39e14154a93b4d2020372281f",
+      "observer_receipt_sha256": "5cbe66d500e281494a79f4023211426da1b18866c8b6c6ece445b5fb6bd84e98"
+    }
+  ],
+  "standard_preservation": "O0/O2each19routes,181unit complete coherent build. All previous standard/macro-off native artifacts byte-exact.",
+  "precheck": "Original087raw receipts remain completefalse because an obsolete postcheck compared different declared parameter IDs. Actual native runs returned0. Separate091postcheck verifies old509101to509201changes onlyword3andCRC;088observer fully completes and endpoint bytes equal087. No altered raw receipts or replay solely to repair that observer.",
+  "archive": {
+    "path": "PRIORITY04_MATRIX_ORIGIN_EVIDENCE.zip",
+    "bytes": 1424648,
+    "sha256": "17bcc9d627040f3e638747ed734a99ff6fde05b4698b1d6c9d80d7a6bbfbbbc4",
+    "identities": 1252,
+    "unique_bodies": 317,
+    "all_members_fully_read_and_verified": true
+  },
+  "next_batch": "Qualify genuine refusal/rollback/direct smaller retry and short own current509201native restart, then one short own trajectory. Original initial-prefix/fullperiod/day65/66and independent application remain open.",
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}
