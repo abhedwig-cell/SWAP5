@@ -6,11 +6,12 @@ contains
     type(reference_disc_t)::deficit,range,sm,height,cs,moisture,w0,w1,z0,t
     type(pooled_potential_region_t)::regions(256),pending(256),first,second,old
     type(reference_disc_t)::cached_root(512),cached_window(512)
-    logical::occupied(512),ok
+    integer(int64)::used_slots(8)
+    logical::ok
     real(real128)::alpha,mid,total,best,error_by_domain(2)
     integer::before,fee,domain,n,np,i,index,status,attempts
     result=pooled_potential_partition_report_t();before=owner%used
-    status=0;attempts=0;occupied=.false.;n=0;np=0
+    status=0;attempts=0;n=0;np=0
     if(.not.owner%valid)return
     associate(h=>owner%candidate%material_history)
       fee=3+h%num_nodes+size(h%frames)+size(h%patches)+size(h%closed_epochs)+h%num_nodes*h%num_domains
@@ -27,6 +28,10 @@ contains
       status=3;result%stage='curve-family';goto 900
     endif
     if(.not.ieee_is_finite(excess_tolerance).or.excess_tolerance<=0)goto 900
+    ! Eight paid occupancy words avoid512unpriced flag initializations.
+    ! Root/window entries are read only after their occupancy bit is set.
+    if(.not.pay(8))goto 900
+    used_slots=0_int64
     result%stage='current-geometry'
     ! Actual source endpoint visits: separate stock and capacity vectors.
     ! Prefix/curve preparation has already bound the original4unit groups.
@@ -155,7 +160,7 @@ contains
       type(current_reference_curve_report_t)::r
       type(reference_disc_t)::delta
       integer(int64)::bits(2),key
-      integer::slot,j
+      integer::slot,j,word,bit
       valid=.false.;value=reference_disc_t()
       if(.not.pay(1))return
       bits=transfer(root%c,bits);key=ieor(bits(1),bits(2))
@@ -164,7 +169,8 @@ contains
       do j=1,512
         if(.not.pay(1))return
         result%cache_probes=result%cache_probes+1
-        if(.not.occupied(slot))exit
+        word=1+(slot-1)/64;bit=mod(slot-1,64)
+        if(.not.btest(used_slots(word),bit))exit
         if(cached_root(slot)%c==root%c.and.cached_root(slot)%r==root%r)then
           result%cache_hits=result%cache_hits+1
           value=cached_window(slot);valid=.true.;return
@@ -188,7 +194,7 @@ contains
       endif
       value=reference_disc(r%value,r%error_allowance)
       if(.not.pay(1))return
-      occupied(slot)=.true.;cached_root(slot)=root;cached_window(slot)=value;valid=.true.
+      used_slots(word)=ibset(used_slots(word),bit);cached_root(slot)=root;cached_window(slot)=value;valid=.true.
     end subroutine
     subroutine endpoint(d,u,root,phi,darcy,capacity,valid)
       integer,intent(in)::d
