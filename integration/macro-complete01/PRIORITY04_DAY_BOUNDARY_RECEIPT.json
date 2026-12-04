@@ -1,0 +1,310 @@
+{
+  "outcome": "FIRST_ORIGINAL_WATER_ONLY_DAY_AND_DAILY_FIXED_CROP_TRANSITION_PASS_O0_O2_COLD_EXACT",
+  "feature_parent": "a8ce7201346c1158f6e4d649e5ffa7b92cf8e076",
+  "scope": "Original112cells5domains, actual daily weather/reference ET, detailed rainfall clipped at day1, fixed crop, Rutter/Boesten, root uptake, ordinary drainage and full implicit Cauchy table. Original first day plus0.002day; not full original thermal/application/period equivalence.",
+  "end_days": 1.002,
+  "source_postimages": {
+    "src/crop/mod_crop_fixed_forcing_view.f90": "8a88c7e51be2dcce4d4ec95c4bdeeb1a64aef4ea4c6a335a3bee79eea29d4014",
+    "tests/macro_core/andelst.py": "46c58cec79f65df6e6be375db3bd7f67304b5fe72854dbe1e9ca44699cc552e3",
+    "tests/macro_core/andelst_initial_case.f90": "85dcff7a104e6e05a8e338cc72d31761295217d0acf3090f6795a35ed21fe1f0",
+    "tests/macro_core/capture_original_request.py": "2346c2a209c498e9507d389fd4128f7e838733b52164f2d6168d93800e939b34",
+    "tests/macro_core/crop_mapping.py": "f3561a06fa2b5d292d5ef5b689fa94525aea96be4387b2c8df2a9c14fed744a1",
+    "tests/macro_core/fixed_crop_mapping.py": "f41c3256cbdb745599fb806029f758fc4188a75c229f1b6dc8b27454aa197142",
+    "tests/macro_core/fixed_crop_mapping_case.f90": "713c7be5718dd9f29f3a817bc335cf4f26097ac91d1ee819f5e530d93fb36a10",
+    "tests/macro_core/original_fixed_crop_forcing.f90": "d2aeccbfe31cb97328e4c60ca438c1c9ddf0a7697a0a2b925f6fe69efc965b0b",
+    "tests/macro_core/package_day_boundary.py": "1f23f0bbf2f1cf47e8ceea785c5ac3f0e1be1a56989f8156dc12a6b390e665c7"
+  },
+  "original_fixed_crop_oracle": {
+    "sha256": "c0f8b0f8604c087bb369211233081cc5b4bb70f09a6437372f798e72a43bc064",
+    "header": [
+      30,
+      1,
+      232
+    ],
+    "values": [
+      0.008620689655172414,
+      0.13080642559917421,
+      1.2,
+      0.0026161285119834844,
+      30.0,
+      320.0,
+      0.0,
+      10.85,
+      10.85
+    ],
+    "header_fields": [
+      "rooted_nodes",
+      "IDEV",
+      "LCC"
+    ],
+    "value_fields": [
+      "DVS",
+      "LAI",
+      "crop_factor",
+      "canopy_capacity_cm",
+      "root_depth_cm",
+      "maximum_root_depth_cm",
+      "temperature_base_diagnostic",
+      "first_weather_mean_temperature",
+      "temperature_sum_diagnostic"
+    ],
+    "source_temperature_base_role": "IDEV1does not read TBASE from input or consume thermal sums for development; actual executable diagnostic retained, not a normative mode1physical input."
+  },
+  "original_fixed_crop_input": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\original-worker-reference\\distribution\\SWAP_4.3.1\\cases\\3.macroporeflow\\wintcer1.crp",
+    "input_sha256": "214a3c59a1ec83e2be9bb3889a18ce773cc7730dbd8b23558d0520a764e3fcd7",
+    "packet_sha256": "ac4a622d7451384e055abb5983102ead4a18a02318a6e65e1cf87c904b6c7042",
+    "packet_bytes": 760,
+    "header_fields": [
+      "IDEV",
+      "LCC",
+      "SWRD",
+      "SWRDC",
+      "SWDROUGHT",
+      "SWOXYGEN",
+      "SWSALINITY",
+      "SWCOMPENSATE",
+      "SWINTER",
+      "SWGERM",
+      "SWHARV",
+      "SWCF",
+      "CFTB_count",
+      "LAITB_count",
+      "RDTB_count",
+      "RDCTB_count"
+    ],
+    "header": [
+      1,
+      232,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      1,
+      14,
+      12,
+      4,
+      4
+    ],
+    "value_fields": [
+      "RDS",
+      "KDIR",
+      "KDIF",
+      "SICCAPLAI",
+      "SICACT",
+      "HLIM3H",
+      "HLIM3L",
+      "HLIM4",
+      "ADCRH",
+      "ADCRL",
+      "unused_IDEV1_temperature_base"
+    ],
+    "values": [
+      320.0,
+      1.0,
+      0.39,
+      0.02,
+      0.0,
+      -500.0,
+      -900.0,
+      -16000.0,
+      0.5,
+      0.1,
+      0.0
+    ],
+    "tables": {
+      "CFTB": [
+        0.0,
+        1.2,
+        0.7845,
+        1.2,
+        0.8621,
+        1.2,
+        0.9483,
+        1.2,
+        1.0431,
+        1.2,
+        1.1207,
+        1.2,
+        1.2069,
+        1.2,
+        1.3103,
+        1.2,
+        1.3879,
+        1.2,
+        1.4741,
+        1.0,
+        1.569,
+        0.9,
+        1.6466,
+        0.8,
+        1.7328,
+        0.6,
+        2.0,
+        0.6
+      ],
+      "LAITB": [
+        0.0,
+        0.13,
+        0.5345,
+        0.18,
+        0.7672,
+        0.85,
+        0.9224,
+        1.66,
+        1.0345,
+        2.6,
+        1.1293,
+        3.68,
+        1.1983,
+        4.43,
+        1.25,
+        4.21,
+        1.431,
+        3.84,
+        1.4741,
+        3.75,
+        1.6466,
+        1.16,
+        2.0,
+        1.16
+      ],
+      "RDTB": [
+        0.0,
+        30.0,
+        0.5345,
+        30.0,
+        1.1983,
+        100.0,
+        2.0,
+        100.0
+      ],
+      "RDCTB": [
+        0.0,
+        1.0,
+        0.333,
+        1.0,
+        0.5,
+        0.2,
+        1.0,
+        0.0
+      ]
+    },
+    "role": "Selected original file-to-typed fixture, not general production file admission; native decimal conversion compared to original TTUTIL component values under explicit input-rounding bounds."
+  },
+  "original_cauchy_input": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-complete01-O2\\original-worker-reference\\distribution\\SWAP_4.3.1\\cases\\3.macroporeflow\\swap.bbc",
+    "input_sha256": "ed83fe31870676cef7a57a27ce2372abc53cc0755b0f4ea6b0b6248e152480ff",
+    "packet_sha256": "e52bc860734e6f16a206457bd19f364bdf90e702f5e236b2c47966f8d52c90e3",
+    "events": 365,
+    "resistance_day": 10.0,
+    "first_rows": [
+      [
+        [
+          1998,
+          1,
+          1
+        ],
+        -80.9
+      ],
+      [
+        [
+          1998,
+          1,
+          2
+        ],
+        -80.5
+      ],
+      [
+        [
+          1998,
+          1,
+          3
+        ],
+        -70.2
+      ]
+    ],
+    "last_row": [
+      [
+        1998,
+        12,
+        31
+      ],
+      -68.6
+    ],
+    "role": "Complete original implicit Cauchy head table; source epoch resolved by existing calendar and boundary owners."
+  },
+  "statistics": [
+    {
+      "optimization": "O0",
+      "outer_intervals": 503,
+      "signed_sum_mass_residual_cm": 1.570969777739883e-12,
+      "maximum_mass_residual_cm": 5.487904510166619e-13,
+      "maximum_independent_surface_total_cm": 3.2547819352342876e-13,
+      "maximum_profile_zero_pressure_cm": 7.66053886991358e-15,
+      "native_seconds": {
+        "mapping": 1.2412911001592875,
+        "forcing-window-day": 8.287557000294328,
+        "forcing-window-day-cold": 0.40725940000265837
+      }
+    },
+    {
+      "optimization": "O2",
+      "outer_intervals": 503,
+      "signed_sum_mass_residual_cm": 1.570969777739883e-12,
+      "maximum_mass_residual_cm": 5.487904510166619e-13,
+      "maximum_independent_surface_total_cm": 3.2547819352342876e-13,
+      "maximum_profile_zero_pressure_cm": 7.66053886991358e-15,
+      "native_seconds": {
+        "mapping": 0.5665636998601258,
+        "forcing-window-day": 3.8832002002745867,
+        "forcing-window-day-cold": 0.34221919998526573
+      }
+    }
+  ],
+  "maximum_native_seconds": 8.287557000294328,
+  "native": {
+    "boundary_clock": 1.0,
+    "phase": "Prior rain/canopy window complete; next daily crop/weather forcing not yet applied. Derive IDEV1/SWRDC0day forcing from accepted clock and identical pinned calendar/weather. Existing version3owns all water process memories.",
+    "boundary_sha256": "131c7838024c249d1937dc17ed0a1734f905f0e6df0c8c38df633d93c07c49a3",
+    "end_sha256": "7134adb3513ce57c8d6cd7477f3d651cfdf628176c6da6c02f52a83627aec1a5",
+    "O0_O2_and_own_cold_exact": true,
+    "scope_limit": "Selected immutable original crop/weather inputs are verified by runner receipts; general production crop checkpoint, input-manifest binding, rotations/harvest and stateful adaptive crop not qualified by this fixture."
+  },
+  "controls": [
+    "Initial and one source component day forecast: DVS/LAI/CF/capacity/root depth and exact root CDF; explicit8epsilon source-decimal rounding bound only.",
+    "Calendar: same-day rain/retry causes no biological advance; one boundary advances exactly once; fresh reconstruction exact; unsupported next day and rewind refuse without publishing crop state.",
+    "Original capture default retains original request exactly and no forecast file; opt-in forecast explicitly records component-only scope. Older052scope text clarified by056.",
+    "All accepted intervals enforce fresh full residual, unchanged outer1e-9mass, derived16transaction allocation, independent matrix/macro/combined canopy inventories and zero-pressure GWL invariant. No flux or iteration budget reduction/relaxation."
+  ],
+  "retained_negative_preparations": [
+    "054wrong weather basename before any model route",
+    "057missing helper in selected component build closure; no model route"
+  ],
+  "limitations": [
+    "Original SWHEA1 heat remains outside this water-only qualification.",
+    "Ordinary drainage owner executes but selected first day scalar remains zero.",
+    "No capacity-shrink/harvest event in this growing-capacity first boundary.",
+    "Production budget-policy placement, application bootstrap, original day65/66/full period, independent application and admission remain open."
+  ],
+  "next_batch": "Integrate selected fixed-crop daily owner and derived interval budget through existing application bootstrap; qualify subsequent actual rain/day regimes with owned native checkpoints and20sperroute, then original full period and independent application. No specialized-history campaign.",
+  "archive": {
+    "path": "PRIORITY04_DAY_BOUNDARY_EVIDENCE.zip",
+    "bytes": 840095,
+    "sha256": "15c57a6ba03f581c55a2a9dbe37baa10bd84636c312750aa1af90c5bb2e7acf2",
+    "identities": 180,
+    "unique_bodies": 62,
+    "all_members_fully_read_and_verified": true
+  },
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}

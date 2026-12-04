@@ -3220,5 +3220,19 @@
     "diagnostic_refusal": "Larger0.002day solve retains nonlinear criteria; only post-solve mass threshold1e-30and retry0force refusal. Assert actual HeadCalc, mass rejection and zero solver rejection. Ordinary allocated mass/retry policy is restored before accepting0.001day.",
     "all_owned_native_fields_exact": true,
     "direct_smaller_retry_exact": true
+  },
+  "PRIORITY04_FIRST_DAILY_CROP_BOUNDARY": {
+    "receipt": "PRIORITY04_DAY_BOUNDARY_RECEIPT.json",
+    "archive": "PRIORITY04_DAY_BOUNDARY_EVIDENCE.zip",
+    "outcome": "FIRST_ORIGINAL_WATER_ONLY_DAY_AND_DAILY_FIXED_CROP_TRANSITION_PASS_O0_O2_COLD_EXACT",
+    "native": {
+      "boundary_clock": 1.0,
+      "phase": "Prior rain/canopy window complete; next daily crop/weather forcing not yet applied. Derive IDEV1/SWRDC0day forcing from accepted clock and identical pinned calendar/weather. Existing version3owns all water process memories.",
+      "boundary_sha256": "131c7838024c249d1937dc17ed0a1734f905f0e6df0c8c38df633d93c07c49a3",
+      "end_sha256": "7134adb3513ce57c8d6cd7477f3d651cfdf628176c6da6c02f52a83627aec1a5",
+      "O0_O2_and_own_cold_exact": true,
+      "scope_limit": "Selected immutable original crop/weather inputs are verified by runner receipts; general production crop checkpoint, input-manifest binding, rotations/harvest and stateful adaptive crop not qualified by this fixture."
+    },
+    "next_batch": "Integrate selected fixed-crop daily owner and derived interval budget through existing application bootstrap; qualify subsequent actual rain/day regimes with owned native checkpoints and20sperroute, then original full period and independent application. No specialized-history campaign."
   }
 }
