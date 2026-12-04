@@ -44,14 +44,16 @@
     {
       "id": "CORE3",
       "name": "Wet/dry transition",
-      "input": "existing original declared one-domain FMR mixed/arrival source cases; exact retained input hashes selected before execution",
-      "criteria": "activation/deactivation and receding water, nonnegative storage, history/rollback/restart"
+      "input": "Same standard one-domain2cell real-MvG column, no rapid drain. Initial macro stock0.2499999cm only in bottom cell, just below its0.25cm capacity. One dt1e-3day documented0.1cm/day rain step followed by two zero-input steps. No material history, prescribed contact trajectory or source fitting.",
+      "criteria": "Actual initially dry top cell becomes wet through accepted rainfall/vertical routing, then dries through real exchange when rain ceases; nonnegative stocks, full coupled1e-12 residual and separate balances; separate-process cold restart at wet endpoint must reproduce two-step dry continuation exactly. If this preselected forcing does not cross, retain negative result and diagnose without parameter search."
     },
     {
       "id": "CORE4",
       "name": "Drainage/outflow",
-      "input": "same real column free-drainage boundary; next select retained authentic application forcing before extension",
-      "criteria": "actual outflow booked once, shared storage coupling, independent water balance"
+      "input": "Same real-MvG two-cell one-standard-domain column; zero external top input; initial canonical macro stock0.45cm (bottom0.25/top0.20). Adapt retained A10 rapid-drain type2 to this grid: drain level-1cm, area exponent3, kd_reference0.001, resistance_reference20days, dt1e-3day.",
+      "criteria": "Actual positive macro rapid outflow; full fresh coupled1e-12 local residual; original mass/iteration/retry budgets; separate matrix/macro inventories; accepted endpoint/flux trace continuity and exact once-only outflow. Synthetic process context, no historical/application equivalence claim.",
+      "source_reference": "tests/fpm/test_ppa_wu05a10_fmr_rapid_drain_trial.f90",
+      "source_reference_sha256": "53f3e7b698d2c4d276141f6b25d32e234882a1a7a8df0ad3cb03b54fda1b97ed"
     },
     {
       "id": "CORE5",

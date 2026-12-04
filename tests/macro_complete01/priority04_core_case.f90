@@ -60,6 +60,8 @@ program test_ppa_wu05a8_fmr_macropore_trial
   call initialize_macropore_config(parameters,ok)
   call require(ok,'physical macropore config initialized')
   parameters%macropore_active=.true.
+  if(index(trim(case_name),'drainage')>0)parameters%parameter_set_id=508004_int64
+  if(index(trim(case_name),'wetdry')>0)parameters%parameter_set_id=508003_int64
 
   call initialize_b110_default_mvg_parameters(hp,parameters%cofgen)
   call bind_b110_default_mvg_provider(hyd,hp,dt)
@@ -81,6 +83,11 @@ program test_ppa_wu05a8_fmr_macropore_trial
   physical%macropore%volume_domain_cp=geometry%volume_domain_cp
   physical%macropore%water_domain_cp=0.0_real64
   physical%macropore%water_domain_cp(1,numnod)=0.20_real64
+  if(index(trim(case_name),'wetdry')>0)physical%macropore%water_domain_cp(1,numnod)=.2499999d0
+  if(index(trim(case_name),'drainage')>0)then
+    physical%macropore%water_domain_cp(1,numnod)=.25d0
+    physical%macropore%water_domain_cp(1,1)=.20d0
+  endif
   call canonicalize_macropore_standard_storage(physical%macropore,1,z,dz,storage_view,ok)
   call require(ok,'initial macropore standard storage canonical')
   macro_before=sum(physical%macropore%water_domain_cp)
@@ -128,6 +135,11 @@ program test_ppa_wu05a8_fmr_macropore_trial
   call backend%initialize(top)
   call backend%configure_macropore_policy(policy,ok)
   call require(ok,'macropore policy configured independently')
+
+  if(index(trim(case_name),'wetdry')>0)then
+    call wetdry_case()
+    stop
+  endif
 
   if(trim(case_name)=='matrix-only')then
     call matrix_only()
@@ -222,6 +234,50 @@ program test_ppa_wu05a8_fmr_macropore_trial
   print '(a)', 'PPA_WU05A8_FMR_MACRO_TRIAL=PASS'
 
 contains
+  subroutine wetdry_case()
+    type(kernel_committed_state_t)::owner
+    class(transaction_state_t),allocatable::v
+    character(1024)::capsule,output
+    integer::status,j
+    call get_command_argument(2,capsule);call get_command_argument(3,output)
+    if(trim(case_name)=='wetdry-write')then
+      call require(physical%macropore%water_domain_cp(1,1)==0d0,'initial top cell dry')
+      owner=committed
+      call step(owner,0d0)
+      call write_fmr_macropore_standard_restart(trim(capsule),column,template,parameters%parameter_set_id, &
+        parameters%macropore,owner,status)
+      call require(status==MACRO_FILE_OK,'wet endpoint checkpoint')
+    else if(trim(case_name)=='wetdry-read')then
+      call read_fmr_macropore_standard_restart(trim(capsule),column,template,parameters%parameter_set_id, &
+        parameters%macropore,owner,status)
+      call require(status==MACRO_FILE_OK,'cold wet endpoint restored')
+    else
+      error stop 'unknown wetdry mode'
+    endif
+    call owner%snapshot(v,available);call require(available,'wet endpoint owner')
+    select type(q=>v)
+    type is(fmr_b110_physical_state_t)
+      write(*,*)'PRIORITY04_WET_ENDPOINT ',q%macropore%water_domain_cp
+      call require(q%macropore%water_domain_cp(1,1)>0d0,'actual accepted top cell activates')
+    end select
+    deallocate(v)
+    forcing%top_flux=0d0;forcing%macropore_top_input%net_rain_rate_cm_per_day=0d0
+    do j=1,2
+      call step(owner,j*dt)
+    enddo
+    call owner%snapshot(v,available);call require(available,'dry endpoint owner')
+    select type(q=>v)
+    type is(fmr_b110_physical_state_t)
+      write(*,*)'PRIORITY04_DRY_ENDPOINT ',q%macropore%water_domain_cp
+      call require(q%macropore%water_domain_cp(1,1)==0d0,'actual accepted top cell deactivates')
+      call require(all(q%macropore%water_domain_cp>=0d0),'transition stocks nonnegative')
+    end select
+    call write_fmr_macropore_standard_restart(trim(output),column,template,parameters%parameter_set_id, &
+      parameters%macropore,owner,status)
+    call require(status==MACRO_FILE_OK,'transition final full state written')
+    write(*,*)'PRIORITY04_WETDRY_PASS ',trim(case_name)
+  end subroutine
+
   subroutine matrix_only()
     type(kernel_committed_state_t)::owner,history_owner
     type(fmr_b110_physical_state_t)::predecessor
@@ -351,10 +407,16 @@ contains
     enddo
     call require(elapsed==t1,'accepted trace covers requested interval')
     call require(abs(te)>0d0,'actual nonzero matrix macro exchange')
+    if(index(trim(case_name),'drainage')>0)then
+      call require(two>1d-12,'actual nonzero physical macro outflow')
+      call require(o%macropore_rapid_drain_active,'selected rapid drain process active')
+    endif
     write(*,*)'PRIORITY04_PAIRED_WATER ',t0,t1,tm,tw,te,tt,tb,twt,two,tm-tt-tb-te,tw-twt+two+te
     if(allocated(forcing%macropore_top_input))then
-      call require(abs(tt+twt-.1d0*(t1-t0))<=1d-14,'documented rain partitions once')
-      call require(twt>0d0,'actual preferential infiltration')
+      call require(abs(tt+twt-forcing%macropore_top_input%net_rain_rate_cm_per_day*(t1-t0))<=1d-14, &
+        'documented rain partitions once')
+      if(forcing%macropore_top_input%net_rain_rate_cm_per_day>0d0) &
+        call require(twt>0d0,'actual preferential infiltration')
     else
       call require(tt==0d0.and.twt==0d0,'zero-input exchange case')
     endif
@@ -368,14 +430,14 @@ contains
     call get_command_argument(2,capsule);call get_command_argument(3,output)
     pid=parameters%parameter_set_id
     select case(trim(case_name))
-    case('cold-write')
+    case('cold-write','cold-write-drainage')
       call step(committed,0d0)
       call write_fmr_macropore_standard_restart(trim(capsule),column,template,pid,parameters%macropore,committed,status)
       call require(status==MACRO_FILE_OK,'standard accepted checkpoint written')
       call step(committed,dt)
       call write_fmr_macropore_standard_restart(trim(output),column,template,pid,parameters%macropore,committed,status)
       call require(status==MACRO_FILE_OK,'standard direct continuation written')
-    case('cold-read')
+    case('cold-read','cold-read-drainage')
       call read_fmr_macropore_standard_restart(trim(capsule),column,template,pid,parameters%macropore,fresh,status)
       call require(status==MACRO_FILE_OK,'standard fresh process owner restored')
       call require(fresh%current_revision()==1,'restored revision')
@@ -500,7 +562,9 @@ contains
     allocate(p%macropore)
     call initialize_fmr_macropore_standard_config(p%macropore,1,static_volume,domain_fraction,potential_bottom, &
          z,dz,diameter,theta_s,theta_r,wall_correction,sorp_max,sorp_alpha,conductivity,entry_head, &
-         sorp_fac_parallel,ksat_horizontal,cdarcy,1.0_real64,1.0_real64,0,initialized)
+         sorp_fac_parallel,ksat_horizontal,cdarcy,1.0_real64,1.0_real64,0,initialized, &
+         rapid_enabled=index(trim(case_name),'drainage')>0,rapid_drain_type=2,rapid_drain_level_cm=-1d0, &
+         rapid_area_exponent=3d0,rapid_kd_reference=.001d0,rapid_resistance_reference_day=20d0)
   end subroutine initialize_macropore_config
 
   subroutine initialize_forcing(f)
@@ -513,7 +577,8 @@ contains
     f%drainage_flux_by_level=0.0_real64
     f%subsurface_irrigation_source=0.0_real64
     f%root_extraction_sink=0.0_real64
-    if(trim(case_name)=='rain'.or.trim(case_name)=='reject-retry'.or.index(trim(case_name),'cold-')==1)then
+    if(trim(case_name)=='rain'.or.trim(case_name)=='reject-retry'.or.index(trim(case_name),'wetdry')>0.or. &
+       (index(trim(case_name),'cold-')==1.and.index(trim(case_name),'drainage')==0))then
       ! Fixed-flux provider expects the already partitioned matrix flux per
       ! column area. The separate macro request takes its surface-area share.
       f%top_flux=-.1_real64*parameters%macropore%matrix_area_fraction(1)
