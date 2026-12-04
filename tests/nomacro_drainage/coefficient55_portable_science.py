@@ -22,9 +22,11 @@ def native(archive,prefix,project,checkpoint):
   raw=archive.get(prefix+'/'+role+'/origin/macro.bin');out=archive.get(prefix+'/'+role+'/donor.stdout');err=archive.get(prefix+'/'+role+'/donor.stderr')
   assert H(raw)==item['native_sha256'] and (b'HYBRID_READY' in out)==item['ready'] and b'HYBRID_DAY_RETURN' not in out
   if role.startswith('genuine'):
-   assert item['ready'] and item['returncode']==0 and raw==files['macro.bin'];counts['genuine']+=1
-  elif role=='root-same-size-valid-other-wet-carry':assert item['ready'] and item['returncode']==0;counts['valid_alternative_dynamic_state']+=1
-  else:assert not item['ready'] and item['returncode']!=0;counts['refused']+=1
+   # This is the real original SWAP driver, whose declared normal exit is100
+   # (daily_host.close), rather than the standalone component driver's zero.
+   assert item['ready'] and item['returncode']==100 and b'Swap normal completion!' in out and raw==files['macro.bin'];counts['genuine']+=1
+  elif role=='root-same-size-valid-other-wet-carry':assert item['ready'] and item['returncode']==100 and b'Swap normal completion!' in out;counts['valid_alternative_dynamic_state']+=1
+  else:assert not item['ready'] and item['returncode'] not in (0,100);counts['refused']+=1
   try:validate_candidate(raw,receipt,project)
   except ValueError as error:refusal=str(error)
   else:refusal=None
