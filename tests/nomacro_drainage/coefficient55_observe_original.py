@@ -4,7 +4,8 @@ import argparse,hashlib,json,math,sys
 R=Path(__file__).resolve().parents[2]
 H=lambda raw:hashlib.sha256(raw).hexdigest()
 
-def observe(root):
+def observe(root,inputs_root):
+ assert inputs_root.is_dir() and not list(inputs_root.iterdir())
  report=json.loads((root/'RESULT.json').read_bytes());assert len(report['contexts'])==4 and report['model_days']==report['original_dynamic_model_calls']==0
  sys.path.insert(0,str(R/'app/hybrid_water'))
  from experimental_project import inspect
@@ -42,7 +43,10 @@ def observe(root):
     if head<=-1:assert min(abs(v[3]+v[4]*x-c) for v in candidates)<=1e-12
     error=min(abs(-v[6]-dk) for v in good);worst=max(worst,error);mismatch+=error>1e-10; laws+=1
    assert mismatch>0 and laws>4000
-   try:inspect(work,original_output=True)
+   clean=inputs_root/context['driver_optimization'];clean.mkdir()
+   for name,digest in context['input_inventory'].items():
+    dest=clean/name;dest.parent.mkdir(parents=True,exist_ok=True);data=(work/name).read_bytes();assert H(data)==digest;dest.write_bytes(data)
+   try:inspect(clean,original_output=True)
    except ValueError as exc:failure=str(exc)
    else:raise AssertionError('Expected current external coefficient frontend refusal')
    assert 'SWSOPHY' in failure
@@ -54,4 +58,4 @@ def observe(root):
  return dict(status='ORIGINAL_READER_ACCEPTS_DERIVED_COEFFICIENT_INPUT_CURRENT_FRONTEND_REFUSES_AND_ORIGINAL_DERIVATIVE_GAP_CONFIRMED',actual_producer=report['actual_source'],actual_provider=report['provider_prepared_sha256'],provider_role=report['provider_role'],contexts=verified,accepted_original_initializations=4,model_days=0,compiler_executions_by_observer=0,authentic_historical_external_table_claimed=False,whole_scientific_equivalence='NOT_QUALIFIED',canonical_admission=False)
 
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();q=observe(a.root);a.output.write_text(json.dumps(q,indent=2)+'\n',encoding='utf8');print(q['status'],flush=True)
+ p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--inputs-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();q=observe(a.root,a.inputs_root);a.output.write_text(json.dumps(q,indent=2)+'\n',encoding='utf8');print(q['status'],flush=True)
