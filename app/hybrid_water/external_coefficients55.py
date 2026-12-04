@@ -245,6 +245,9 @@ def constitutive_source(original,project):
 
 def render_macro(text,project):
  first=text.index('    subroutine hybrid_macro_checkpoint(');last=text.index('    end subroutine hybrid_macro_checkpoint',first);body=text[first:last]
+ magics=re.findall(r"'(S5[A-Z0-9]{6})'",body)
+ assert len(magics)==2 and len(set(magics))==1
+ body=body.replace("'"+magics[0]+"'","'"+MAGIC.decode()+"'")
  anchor='      use MOD_grid, only: numnod';assert body.count(anchor)==1
  body=body.replace(anchor,'      use '+MODULE+',only:coefficient_capture_inputs,coefficient_checkpoint\n      use '+ROOT_MODULE+',only:weather_root_checkpoint\n'+anchor,1)
  anchor='      if (restoring) then';assert body.count(anchor)==1;body=body.replace(anchor,'      call coefficient_capture_inputs()\n'+anchor,1)
