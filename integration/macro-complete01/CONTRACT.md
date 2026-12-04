@@ -328,3 +328,16 @@ admit amounts, stocks, balances, native/coupled commit or applications. Domain2
 reference production remains active where its physical Darcy source wins.
 The next composition must price and certify accurate same-owner current
 reference publication; no upper bound or imported oracle may substitute.
+
+
+`SCIENCE03_PREFIX_REVERSAL_QUALIFICATION.json` conditionally prepares the
+selected node1 current reference and complete K100 potential source together
+in18010visits. Original stock/capacity reversal is proved exactly; actual birth
+S0 is retained. The fresh prefix costs1016, the current window remains paid
+once, and the real64 reference.2780397235726058 has ceiled allowance1.5598e-16.
+Late18009refusal and exact fresh recovery pass. The actual native arithmetic
+closed-cohort kernel separately passes O0/O2, including parameter uncertainty,
+zero/tiny-positive duration and real budget controls. It does not prove source
+history, integrate the prefix or authorize physical water/state. Native prefix
+binding, all-node atomic publication, source amounts, both rows/inventory and
+coupled/application gates remain open. No schema or runtime dispatch change.

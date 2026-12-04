@@ -2837,12 +2837,33 @@
     "original_periods_launched": 0
   },
   "science03_prefix_reversal": {
+    "archive": "SCIENCE03_PREFIX_REVERSAL_EVIDENCE.zip",
+    "sha256": "2e13361a5163d3b0eef014345789a015ba86b5c34c87c06e94408a09aee6560e",
+    "bytes": 820268,
+    "logical_files": 156,
+    "new_blobs": 74,
+    "external_files": 32,
+    "verification": "All actual new/external members read and SHA256-checked; all owner archives SHA256-checked.",
+    "full_macro_goal_achieved": false,
     "selection": "SCIENCE03_PREFIX_REVERSAL_SELECTION.json",
+    "qualification": "SCIENCE03_PREFIX_REVERSAL_QUALIFICATION.json",
     "canonical_recheck": "SCIENCE03_PREFIX_REVERSAL_CANONICAL_RECHECK.json",
     "native_interface": "SCIENCE03_REVERSAL_KERNEL_INTERFACE.md",
-    "implementation_status": "PREFIX_AND_ONE_BUDGET_PREPARATION_IMPLEMENTED; NATIVE_ARITHMETIC_KERNEL_IMPLEMENTED; FINAL_PERSISTED_POSTIMAGE_CHECKS_PENDING",
+    "implementation_status": "PREFIX_AND_ONE_BUDGET_PREPARATION_QUALIFIED; NATIVE_ARITHMETIC_KERNEL_QUALIFIED_O0_O2; NATIVE_PREFIX/PUBLICATION_OPEN",
+    "persisted_postimage": "32f27c450922c40b2a8f522f5d50d0d18ff81be3",
+    "prefix_work": 1016,
+    "complete_selected_preparation_work": 18010,
+    "late_limit": 18009,
+    "late_refusal_work": 18010,
+    "current_reference": 0.2780397235726058,
+    "current_reference_allowance": 1.5597087045779062e-16,
+    "native_kernel_preparation_work": 464,
+    "native_kernel_whole_unit_work": 1499,
+    "native_reversal_kernel_implemented": true,
     "native_prefix_integrator_implemented": false,
     "native_reference_published": false,
-    "full_macro_goal_achieved": false
+    "whole_coupled_source_qualified": false,
+    "original_periods_launched": 0,
+    "next_action": "Implement the state/config-bound native prefix integrator using the qualified kernel and actual original word provenance; qualify O0/O2 and all nodes needed before atomic reference publication."
   }
 }
