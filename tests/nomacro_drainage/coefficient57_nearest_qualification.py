@@ -23,7 +23,7 @@ def main():
  for key in ('inputs','reference-work','build','output'):p.add_argument('--'+key,type=Path,required=True)
  p.add_argument('--optimization',choices=('O0','O2'),required=True);p.add_argument('--existing-map',type=Path);a=p.parse_args()
  head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip();assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all','--ignored'],cwd=R)
- assert not subprocess.check_output(['git','diff','95b6111c29654508ec1aad489fd49a91f0997ad8','HEAD','--','app','src','tools','reference'],cwd=R)
+ assert not subprocess.check_output(['git','diff','818c835049bc774c1a17dd8f08a7c85204007853','HEAD','--','app','src','tools','reference'],cwd=R)
  existing=json.loads(a.existing_map.read_bytes()) if a.existing_map else {};assert set(existing)<=set(CASES)
  a.output.mkdir();q=dict(status='RUNNING_NEAREST57_TWO_AFFECTED120_CONTEXTS',actual_observer=head,actual_host=platform.system(),optimization=a.optimization,policy=POLICY,contexts=[],commands=[],unrelated_water_or_AGE_periods_reexecuted=0,old_BUILD_or_source_or_native_rebound=False,canonical_admission=False)
  save=lambda:(a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n',encoding='utf8');save()

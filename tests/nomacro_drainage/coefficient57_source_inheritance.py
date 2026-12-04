@@ -2,7 +2,8 @@
 from pathlib import Path
 import ast,hashlib,subprocess
 PARENT='33000391f7a654756ba63d07b06fd9730536bb08'
-REVIEWED='95b6111c29654508ec1aad489fd49a91f0997ad8'
+REVIEWED='818c835049bc774c1a17dd8f08a7c85204007853'
+PREVIOUS_NUMERICAL='95b6111c29654508ec1aad489fd49a91f0997ad8'
 H=lambda b:hashlib.sha256(b).hexdigest()
 EXPECTED={
  'app/hybrid_water/age_groundwater_output.py':dict(new_functions=[],removed_functions=[],changed_functions=['active_selection','magic']),
@@ -38,7 +39,17 @@ def audit(proof,repository=None):
     assert sum(row['role']=='actual-CDE56-build' for row in proof['contexts'])==9
     original=proof['actual_current_source']
     assert git('show','HEAD:tests/nomacro_drainage/coefficient57_prior_source_preservation.py')==git('show',original+':tests/nomacro_drainage/coefficient57_prior_source_preservation.py')
-    for name in EXPECTED:assert git('show',original+':'+name)==git('show',reviewed+':'+name)
+    for name in EXPECTED:
+        prior=git('show',original+':'+name);current=git('show',reviewed+':'+name)
+        if name!='app/hybrid_water/coefficient57_stagnation_polish.py':assert prior==current
+        else:
+            assert prior==git('show',PREVIOUS_NUMERICAL+':'+name)
+            transformed=prior.replace(b'nearest-stock-polish57-v3',b'nearest-stock-polish57-v4').replace(b'if(cml(i)==old)then',b'if(cml(i)==old.or.coefficient56_iterations==256)then').replace(b'original fixed-point CML exactly unchanged and original residual above target',b'original CML unchanged or final allowed fixed-point iteration256, and original residual above target')
+            assert transformed==current,'Unreviewed change beyond the opt-in v4 two-cycle fallback'
+            # The23 predecessor plans explicitly select55/56 policies. The new
+            # module's unchanged require_project returns None for every one;
+            # neither new policy name was selected in those exact emissions.
+            assert b"if getattr(project,'soil_table_policy',None)!=POLICY:return None" in current
     for row in proof['contexts']:
         assert row['all_generated_source_and_unreplaced_provider_bytes_exact'] and row['actual_current_emission']['actual_head']==original
         assert row['actual_current_emission']['compiler_executions']==row['actual_current_emission']['model_executions']==0
