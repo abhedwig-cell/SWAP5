@@ -1,5 +1,46 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Work54 persisted composition and original component checks (2026-12-04)
+
+Implementation and literal retry RAW are persisted at checkpoint
+`b78a974908605e39f4a65a77e3e48957b5d55c8f`; canonical remains53 at
+`58b274617dfe98d53be86a6dfa539da6c3275f85`. The terminal Windows batch
+contains66 full contexts(2310 primary days) and4 short contexts(12 days).
+Raw retry custody is `9f82f30a7591d0bc85993e7c1ba0c83333ef32a3`, with
+24 full successes and8 original CalcGwl domain failures kept separately.
+The current reviewed source inverse and original archive reader pass:
+86 original ReadSWAP/Till initializations,3010 density-law checks and14
+separate input refusals. Original full crop/coupled equivalence is not claimed.
+
+Ubuntu run47227177999 uses actual producer
+`a0b53b256bc12b2fda2842eed0854bc9375fd4b7`: O2 is terminal success;
+O0's qualification step passed and its artifact upload is still pending.
+Whole independent archive observation, current54 PUBLIC/PUBLICATION and
+canonical admission remain pending. The first aggregate observer's short-record
+shape failure is preserved; its correction changes no stored native bytes.
+SWTILL1 with SWBOTB9 stays excluded by user scope, with zero new periods.
+Fixed RC3 readiness remains unchanged; functional completeness remains
+PARTIAL_DENOMINATOR_UNKNOWN and whole scientific equivalence NOT_QUALIFIED.
+Earlier checkpoint notes below retain their historical roles.
+
+## Canonical hourly tillage53 and next original-valid compositions54 (2026-12-03)
+
+PR1846 is admitted at `58b274617dfe98d53be86a6dfa539da6c3275f85`. The actual C/S/M trees match.
+Both actual C and M PUBLIC/ordinary PUBLICATION commands pass; all15 PR workflows
+(30 successful jobs,17 skipped) and all4 canonical workflows(5 successful jobs,
+16 skipped) pass with35 original HTTP logs and genuine signed S/M objects.
+The bounded12 contexts cover420 primary days,96 exact cold windows,552 compiled
+refusals,48 genuine startups,48 public endpoints and264 early public refusals.
+The accepted receipt/archive is in `60ad1eb7458f60e0975a840336ebd91a984b0db0`. Original producers,
+reader identities, failures and censors retain their recorded roles. The full
+nonmacro migration remains active: functional completeness is
+PARTIAL_DENOMINATOR_UNKNOWN, scientific equivalence NOT_QUALIFIED and named
+fixed RC3 readiness unchanged. Work54 starts with original-valid pulsed-rain
+and wider boundary/weather compositions; its implementation and qualification
+are pending. SWTILL1 with SWBOTB9 stays excluded by user scope. The frozen53
+source owner must not be executed against changed54 source. Earlier notes below
+retain their historical checkpoint roles.
+
 ## Selected hourly tillage53 dual-host results (2026-12-03)
 
 Twelve selected Windows/Ubuntu O0/O2 constant, analytical and numerical contexts
