@@ -18,6 +18,10 @@ def make(parent,output):
    assert all(H(b)==row['input_inventory'][p] for p,b in original.items())
    text=original['swap.swp'].decode('cp1252');selected=switches(text);assert selected['SWKMEAN']==7 and selected['SWSOLU']==0 and selected['SWTILL']==selected['SWKIMPL']==0
    text=control(text,'SWSOLU','2' if kind=='age' else '1');changes=dict(SWSOLU=2 if kind=='age' else 1)
+   if kind=='age':
+    assert not re.search(r'(?mi)^[ \t]*AGEMLTB[ \t]*=',text)
+    text+='\n* Labelled software zero initial AGE; not historical field calibration\nAGEMLTB =\n -10.0 0.0\n -95.0 0.0\n* End of table\n'
+    changes['labelled_AGEMLTB_days']=[[-10.,0.],[-95.,0.]]
    if kind!='age':
     pattern=r'(?ims)^([ \t]*CMLTB[ \t]*=[^\n]*\n)(.*?)(?=^[ \t]*\* End of table)'
     found=re.search(pattern,text);assert found and len(found[2].split())==4
