@@ -1,6 +1,6 @@
 # Perched exchange tangent, numerical contract
 
-Status: designed after actual O0/O2 observations110–116; qualification pending.
+Status: designed after actual O0/O2 observations110–116; implemented and locally qualified in the original context; canonical admission and full application remain open.
 
 The existing explicit perched_jacobian_enabled policy remains default false.
 Its full-cell diagonal matches the complete macro flux column at two finite
@@ -35,3 +35,20 @@ source/GEM and manual physical laws remain intact. Qualify actual columns
 including the negative neighbouring pressure (recomputing theta consistently),
 returned-head residual, inventory, rejection/rollback/direct retry and own
 cold continuation. Existing component and default/native controls remain required.
+
+Qualification: O0/O2actual2.206to2.208 converges with3HeadCalc/10Newton
+iterations; the former policy exhausted16accepted transactions and106calls.
+Four full-DTMAX tangent observations,24FDrows per variant, columns25/26/27:
+maximum errors7.689e-8at1e-3and7.683e-10at1e-4. Negative-head water
+perturbations follow the constitutive tangent; positive-head theta stays fixed.
+Full macro columns include the off-diagonal25to26water-level contribution.
+Instrumented/uninstrumented native endpoints are bitexact. Existing1iteration
+negative control restores the entire owner; retained-backend retry equals fresh
+direct. Two hotsteps equal own cold continuation.181unit default coherent
+closure and19existing routes per O0/O2preserve all prior native bytes.
+
+One unchanged original day2to3.002request now reaches2.652then naturally
+refuses at surface node1. Independent original initial-to-that-origin inventory
+residual9.344e-11cm; the entire outer refusal restores its origin exactly.
+The full day did not complete. Evidence:
+PRIORITY04_PARTIAL_PERCHED_RECEIPT.json in the central macro evidence worktree.

@@ -2,7 +2,7 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "MANUAL_INITIAL_PREFIX_AND_PERCHED_DIAGNOSIS_PRESERVED_PARTIAL_TOP_IMPLEMENTED_QUALIFICATION_PENDING",
+  "status": "PARTIAL_PERCHED_TANGENT_CONTEXT_AND_LIFECYCLE_QUALIFIED_NEXT_SURFACE_REFUSAL_OPEN",
   "scope": "Actual original water inputs from owned day1to2plusoneDTMAX. Same production bootstrap/kernel, no new production physics or numerical policy. Original SWHEA1 heat/full period/crop rotation remain outside scope.",
   "invariants_affected": [
     1,
@@ -98,7 +98,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Qualify separately designed analytic partial-top water-level chain with the unchanged physical flux and existing low-rank provider channel. Then original own continuation under20s; no raised budgets.",
+  "next_action": "Diagnose the actual surface-node1refusal at2.652with unchanged physical model, source/budget policy and20sroute cap. Preserve the active-branch derivative contract; no day-specific solver patch.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -816,6 +816,75 @@
           9
         ],
         "refusal_origin_sha256": "60174c1004cac707c3b908795df14d65a631499e3a16081cd7d2ef0f55ac3a52"
+      }
+    ]
+  },
+  "partial_perched_tangent": {
+    "receipt": "integration/macro-complete01/PRIORITY04_PARTIAL_PERCHED_RECEIPT.json",
+    "archive_sha256": "c3f07ddd5edb4aac4dee8229e28165e7927b66536898618b3659159151e11e89",
+    "scope": "Same actual509301own origin2.206, same physical rates and budget; existing numerical policy opt-in only. Actual own day2trajectory now reaches2.652and refuses at surface node1. Full day3, full period, day65/66, independent application and canonical admission remain open.",
+    "statistics": [
+      {
+        "optimization": "O0",
+        "partial_top_FD_columns": [
+          25,
+          26,
+          27
+        ],
+        "full_step_observations": 4,
+        "FD_rows": 24,
+        "coarse_maximum_error": 7.688904543612374e-08,
+        "fine_maximum_error": 7.682309233203455e-10,
+        "original_step_work": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          3,
+          10,
+          10
+        ],
+        "actual_step_inventory_residual_cm": 1.445274021988352e-14,
+        "own_two_step_inventory_residual_cm": -2.1697053875779915e-15,
+        "whole_initial_to_refusal_inventory_residual_cm": 9.343320561683299e-11,
+        "first_subsequent_refusal_days": 2.6519999999994166,
+        "natural_refusal_owner_and_restore_exact": true,
+        "context_native_sha256": "58a9dae55ec020377378aed60d0eba8e6c6d71421181482fde5a624f10e64916",
+        "own_hot_cold_native_sha256": "24be6f591cc8b595ec3807a16091d62425d880b5bfbfbdf3c5daa164a17b23cd",
+        "natural_refusal_origin_sha256": "82984f8d3478e1f3034c31a4b82e60e7cad4327b0b107c15274eeffd21b43c56"
+      },
+      {
+        "optimization": "O2",
+        "partial_top_FD_columns": [
+          25,
+          26,
+          27
+        ],
+        "full_step_observations": 4,
+        "FD_rows": 24,
+        "coarse_maximum_error": 7.688904543612374e-08,
+        "fine_maximum_error": 7.682309233203455e-10,
+        "original_step_work": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          3,
+          10,
+          10
+        ],
+        "actual_step_inventory_residual_cm": 1.445274021988352e-14,
+        "own_two_step_inventory_residual_cm": -2.1697053875779915e-15,
+        "whole_initial_to_refusal_inventory_residual_cm": 9.343320561683299e-11,
+        "first_subsequent_refusal_days": 2.6519999999994166,
+        "natural_refusal_owner_and_restore_exact": true,
+        "context_native_sha256": "58a9dae55ec020377378aed60d0eba8e6c6d71421181482fde5a624f10e64916",
+        "own_hot_cold_native_sha256": "24be6f591cc8b595ec3807a16091d62425d880b5bfbfbdf3c5daa164a17b23cd",
+        "natural_refusal_origin_sha256": "82984f8d3478e1f3034c31a4b82e60e7cad4327b0b107c15274eeffd21b43c56"
       }
     ]
   }

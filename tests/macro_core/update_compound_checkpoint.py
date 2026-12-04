@@ -126,6 +126,12 @@ def main():
           archive_sha256=pd['archive']['sha256'],scope=pd['scope'],statistics=pd['statistics'])
         d['status']='MANUAL_INITIAL_PREFIX_AND_PERCHED_DIAGNOSIS_PRESERVED_PARTIAL_TOP_IMPLEMENTED_QUALIFICATION_PENDING'
         d['next_action']=pd['next_batch']
+    partial=LEGACY/'PRIORITY04_PARTIAL_PERCHED_RECEIPT.json'
+    if partial.exists():
+        pt=read(partial);d['partial_perched_tangent']=dict(receipt='integration/macro-complete01/'+partial.name,
+          archive_sha256=pt['archive']['sha256'],scope=pt['scope'],statistics=pt['statistics'])
+        d['status']='PARTIAL_PERCHED_TANGENT_CONTEXT_AND_LIFECYCLE_QUALIFIED_NEXT_SURFACE_REFUSAL_OPEN'
+        d['next_action']=pt['next_batch']
     write(p,d)
     p=integration/'CANONICAL_INPUT_SOURCE_RECONCILIATION.json';d=read(p)
     d['feature_source_delta']={x:hashlib.sha256((ROOT/x).read_bytes()).hexdigest() for x in paths};write(p,d)
@@ -163,5 +169,6 @@ def main():
     if manual.exists():d['PRIORITY04_MANUAL_DARCY_VARIANT']=dict(receipt=manual.name,archive=md['archive']['path'],
       outcome=md['outcome'],scope=md['scope'],next_batch=md['next_batch'])
     if perched.exists():d['PRIORITY04_MANUAL_PREFIX_PERCHED_DIAGNOSIS']=dict(receipt=perched.name,archive=pd['archive']['path'],outcome=pd['outcome'],next_batch=pd['next_batch'])
+    if partial.exists():d['PRIORITY04_PARTIAL_PERCHED_TANGENT']=dict(receipt=partial.name,archive=pt['archive']['path'],outcome=pt['outcome'],next_batch=pt['next_batch'])
     write(p,d)
 if __name__=='__main__':main()
