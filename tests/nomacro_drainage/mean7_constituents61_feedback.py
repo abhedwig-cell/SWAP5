@@ -70,8 +70,10 @@ def main():
   if project.solute:
    assert rows[0]['solute_start_mg_cm2']>0 and any(row['solute_ledger_mg_cm2'][5]>0 for row in rows),'Constituent fixture has no active stock/drainage transfer'
    decay=[row['solute_ledger_mg_cm2'][6] for row in rows]
-   if selected['reaction']=='reactive':assert all(v>0 for v in decay),'Reactive case lacks actual positive decomposition'
-   else:assert all(v==0 for v in decay)
+   # The actual original noheat branch sets ftemp=0, including SWDC1.
+   # Retain this as inactive decomposition, never positive-decay qualification.
+   assert all(v==0 for v in decay),'Original noheat decomposition contract changed'
+   q['decomposition_activity']='INACTIVE_ORIGINAL_NOHEAT_FTEMP_ZERO_NOT_ACTIVE_DECAY_EVIDENCE'
    q['actual_positive_CDE_stock_and_drainage_transfer_observed']=True;q['actual_decomposition_mg_cm2']=[str(v) for v in decay]
   else:assert rows[-1]['age_end_cm_day']>rows[0]['age_start_cm_day']
   q['actual_native_checkpoints']=[]
