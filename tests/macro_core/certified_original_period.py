@@ -57,6 +57,7 @@ def main():
   seed=math.fsum([inv(origin),-inv.initial,-math.fsum(inputs),math.fsum(outputs)]);assert abs(seed)<=1e-9
  result=dict(scope='Single fixed original inclusive481day water/calendar application. Daily own certified native chaining, not one uninterrupted process. Native4plus linked cumulative receipt; no standalone output-history claim.',optimization=d['optimization'],parameter_id=509601,prefix_receipt_sha256=sha(a.prefix),initial_receipt_sha256=sha(a.initial),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),initial_inventory_cm=inv.initial,seed_residual_cm=seed,native_route_limit_seconds=20,days=[],complete=False,canonical_admitted=False,full_macro_goal_achieved=False)
  def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
+ result['source_window_step_proposal']=d.get('source_window_step_proposal',False)
  if resume:result.update(resume_receipt_sha256=sha(a.resume),start_day=start_day,build_receipt_sha256=sha(a.build),resume_scope='Unchanged production/forcing prefix; repair only absent bare-soil root-array binding. Original failure retained, restart at accepted231origin.')
  persist()
  for day in range(start_day,481):
