@@ -376,10 +376,12 @@ program andelst_initial_case
     block
       real(real64)::remaining,part
       remaining=.002d0+4.085620730620576d-13
-      part=plan_original_window_step(remaining,.002d0,p%min_step_duration)
-      call require(part>=p%min_step_duration.and.part<=.002d0.and.2d0*part==remaining, &
+      part=plan_original_window_step(19d0,19d0+remaining,.002d0,p%min_step_duration)
+      call require(part>=p%min_step_duration.and.part<=.002d0.and.2d0*part==(19d0+remaining)-19d0, &
         'original window tail partitions into feasible complete intervals')
-      call require(plan_original_window_step(.5d0*p%min_step_duration,.002d0,p%min_step_duration)== &
+      call require(plan_original_window_step(1d0,1.002d0,.002d0,p%min_step_duration)==.002d0, &
+        'rounded DTMAX endpoint is already reached without unnecessary subdivision')
+      call require(plan_original_window_step(0d0,.5d0*p%min_step_duration,.002d0,p%min_step_duration)== &
         .5d0*p%min_step_duration,'genuinely subminimum window remains a refusal request')
       write(*,*)'ANDELST_FEASIBLE_WINDOW_PLAN ',remaining,part,p%min_step_duration
     end block
@@ -506,7 +508,7 @@ program andelst_initial_case
             count(source_event_ends>rain_epoch+tstart.and.source_event_ends<rain_epoch+selected_end)+ceiling(selected_end-tstart)+4
         endif
         call prepare_daily_window(tstart)
-        dt=plan_original_window_step(window_end-tstart,maximum_outer_step,p%min_step_duration)
+        dt=plan_original_window_step(tstart,window_end,maximum_outer_step,p%min_step_duration)
       endif
     endif
   endif
@@ -711,7 +713,7 @@ program andelst_initial_case
         exit
       endif
     endif
-    dt=plan_original_window_step(window_end-tstart,maximum_outer_step,p%min_step_duration)
+    dt=plan_original_window_step(tstart,window_end,maximum_outer_step,p%min_step_duration)
   endif
   enddo
   if(day_boundary)call require(tstart==1.002d0,'selected full first day and one post-boundary DTMAX reached')
@@ -719,9 +721,12 @@ program andelst_initial_case
   call require(status==0,'final native state')
   write(*,*)'ANDELST_INITIAL_PASS ',result%mass%residual
 contains
-  pure real(real64) function plan_original_window_step(remaining,maximum,minimum) result(part)
-    real(real64),intent(in)::remaining,maximum,minimum
+  pure real(real64) function plan_original_window_step(start,finish,maximum,minimum) result(part)
+    real(real64),intent(in)::start,finish,maximum,minimum
+    real(real64)::remaining
+    remaining=finish-start
     part=min(maximum,remaining)
+    if(start+part==finish)return
     if(remaining>maximum.and.remaining-maximum<minimum)then
       if(.5d0*remaining>=minimum.and..5d0*remaining<=maximum)part=.5d0*remaining
     endif

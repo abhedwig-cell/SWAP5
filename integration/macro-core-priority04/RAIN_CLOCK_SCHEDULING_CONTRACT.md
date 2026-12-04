@@ -59,3 +59,14 @@ absolute reading remains default; no old midwindow descriptor is rewritten.
 Central receipt PRIORITY04_RAIN_CLOCK_RECEIPT.json and exact full raw/source
 archive PRIORITY04_RAIN_CLOCK_EVIDENCE.zip. The next original-initial prefix
 must be new under this declared numerical frame; prior143is not relabelled.
+
+First fresh local-frame prefix150reached1.002, but151cold test exposed
+an over-partition in the preliminary planner: remaining=1.002-1is
+slightly greater than the binaryDTMAX, although1+DTMAXalready equals
+1.002. Splitting it required two outer steps in the existing one-step cold
+route. Keep this failed observer/wrapper result; no physical/mass gate was
+bypassed. Correct planning tests the actual rounded start+proposedDT
+against finish first. If it already reaches finish, keep that legal proposed
+step. Only an actually stranded future tail triggers the feasible partition.
+Add the1to1.002endpoint case beside the actual19clock-tail and genuine
+subminimum controls. Fresh original-initial and own cold must be rerun.
