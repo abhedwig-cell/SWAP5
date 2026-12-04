@@ -24,8 +24,8 @@ def main():
  changed=bytearray(end);struct.pack_into('<d',changed,start,old*1.01)
  a.output.mkdir();q=dict(status='RUNNING_GENUINE_AND_SINGLE_FINITE_CML_NATIVE_STOCK_CONSISTENCY_PROBE',actual_observer=head,actual_original_model_producer=prior['actual_source'],actual_BUILD_sha256=H(buildraw),actual_original_checkpoint_sha256=H(original),single_CML_original=old,single_CML_changed=old*1.01,CMSY_macro_bytes_unchanged=True,original_input_inventory=dict(project.input_inventory),controls=[],model_days=0,compiler_executions=0,canonical_admission=False)
  save=lambda:(a.output/'RESULT.json').write_bytes(json.dumps(q,indent=2).encode()+b'\n');save()
- for role,value in [('genuine-before',end),('finite-CML-only-inconsistent-with-conserved-CMSY',bytes(changed)),('genuine-after',end)]:
-  target=a.output/role;target.mkdir();origin=target/'origin';verified=m.h.verify_checkpoint(source,a.day,meta['binding'],origin);(origin/'result.end').write_bytes(value)
+ for index,(role,value) in enumerate([('genuine-before',end),('finite-CML-only-inconsistent-with-conserved-CMSY',bytes(changed)),('genuine-after',end)]):
+  target=a.output/('control-'+str(index));target.mkdir();origin=target/'origin';verified=m.h.verify_checkpoint(source,a.day,meta['binding'],origin);(origin/'result.end').write_bytes(value)
   worker=target/'original';m.h.prepare_column(inputs,worker,m.h.ColumnStart('original',a.day,origin,verified),True,True,project)
   started=time.perf_counter();v=subprocess.run([str(m.h.executable(a.build,'day_donor')),'./swap.swp'],cwd=worker,input=b'0 0\n',capture_output=True,timeout=30)
   (target/'donor.stdout').write_bytes(v.stdout);(target/'donor.stderr').write_bytes(v.stderr);ready=b'HYBRID_READY' in v.stdout;assert b'HYBRID_DAY_RETURN' not in v.stdout
