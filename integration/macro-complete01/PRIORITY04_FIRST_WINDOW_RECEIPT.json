@@ -1,0 +1,77 @@
+{
+  "scope": "Bounded first forcing-window driver diagnosis; no qualified full forcing window/day/period",
+  "outcome": "NOT_QUALIFIED_AGGREGATE_MASS_GATE",
+  "original_DTMAX_days": 0.002,
+  "selected_window_end_days": 0.8664999999964493,
+  "final_controls": [
+    {
+      "optimization": "O0",
+      "stage": 13,
+      "t0_days": 0.022141421356237312,
+      "dt_days": 0.002,
+      "aggregate_mass_residual_cm": 1.696385061231414e-09,
+      "seconds": 0.3236238998360932
+    },
+    {
+      "optimization": "O2",
+      "stage": 13,
+      "t0_days": 0.022141421356237312,
+      "dt_days": 0.002,
+      "aggregate_mass_residual_cm": 1.696385061231414e-09,
+      "seconds": 0.21423499984666705
+    }
+  ],
+  "earlier_roles": {
+    "028": "Converged coarse outer request but omitted original DTMAX and selected strict fixture policy by mode-name error. Not original-input temporal qualification.",
+    "029": "DTMAX restored; strict fixture policy still selected, rejected. Not failure of original-input criteria.",
+    "030_031": "Original criteria and DTMAX both restored. Twelve outer intervals pass; stage13 at0.022141421356237312day accepted constituent transactions but aggregate residual1.696385061231414e-9cm exceeds unchanged1e-9global interval guard. Candidate is not committed by caller."
+  },
+  "scientific_interpretation": "An accepted constituent transaction budget is not automatically an aggregate outer-interval budget. Diagnose accumulation and budget ownership before a general correction; do not loosen mass, retry, iteration or source criteria.",
+  "next_batch": "Reconcile per-transaction and aggregate interval mass budgets at the FMR/canonical ownership boundary; retain original static crop and normal drainage mapping as remaining application prerequisites.",
+  "records": {
+    "first-window-O0-028": {
+      "raw_complete": true,
+      "original_time_policy_qualified": false,
+      "result_sha256": "fbff6ced0478543bdaa72b1b0482d9dfc41f94c94f8a1dbc4e2db8fb753278e5"
+    },
+    "first-window-O2-028": {
+      "raw_complete": true,
+      "original_time_policy_qualified": false,
+      "result_sha256": "ab93943b519a884155c66ed305265cd9f026fdc4de1f0b6d496e24601f402b5c"
+    },
+    "first-window-O2-029": {
+      "raw_complete": false,
+      "original_time_policy_qualified": false,
+      "result_sha256": "9efea7f773e763357d873e1b7f3deb814aa6343047ce96cbde94abc4a3605c9b"
+    },
+    "first-window-O2-030": {
+      "raw_complete": false,
+      "original_time_policy_qualified": false,
+      "result_sha256": "518772f6ce649ee90d643563e57156148dcfb6cc32745fff55462ad4d4f85685"
+    },
+    "first-window-O0-031": {
+      "raw_complete": false,
+      "original_time_policy_qualified": false,
+      "result_sha256": "9ca6cee55591845330e51722aa40cfa00f3669a7f89e727fceb8544b4c3e2e20"
+    },
+    "first-window-O2-031": {
+      "raw_complete": false,
+      "original_time_policy_qualified": false,
+      "result_sha256": "d560b2b635731121cabd721fcb3c6ab503bdae526fd8e458352b705661e2763c"
+    }
+  },
+  "archive": {
+    "path": "PRIORITY04_FIRST_WINDOW_EVIDENCE.zip",
+    "bytes": 377863,
+    "sha256": "98f51dadf241ef67b699679a9800f8a145a8cd8e84f234805fb3f3c911d1f380",
+    "identities": 53,
+    "unique_bodies": 28,
+    "all_members_fully_read_and_verified": true
+  },
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}

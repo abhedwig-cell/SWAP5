@@ -1,0 +1,63 @@
+{
+  "scope": "First authentic dry rain/ET source window with original initial soil/macro/root and Cauchy inputs; initial explicit zero ordinary-drain sink retained. Not integral Andelst/day/period or normal-drainage qualification.",
+  "outcome": "SELECTED_DRY_WINDOW_QUALIFIED_WITH_EXPLICIT_DERIVED_NUMERICAL_POLICY",
+  "end_days": 0.8664999999964493,
+  "original_DTMAX_days": 0.002,
+  "initial_outer_step_days": 0.0001414213562373095,
+  "budget_contract": "Outer depth budget1e-9cm; at most16transactions: allocate6.25e-11cm each. At each outer interval dt set local rate residual<=min(original,allocated/(112*dt)), total rate residual<=min(original,allocated/dt). All constraints tighten; original30iterations/4backtracks/4retries/16substeps/dtmin/head/pond gates remain.",
+  "implementation_scope": "Explicit application-driver numerical policy in selected caller; no new production solver algorithm or parameter/state layout. General production policy integration still to reconcile.",
+  "independent_matrix_macro_each_accepted_child": true,
+  "initial_canopy_and_rain_zero": true,
+  "O0_O2_native_bytes_exact": true,
+  "initial_cold_full_window_exact": true,
+  "final_native": {
+    "bytes": 25540,
+    "sha256": "9da8a77610988cc947bcec1f2afa34502f4858bef7a2b8851812a3fd753b6675"
+  },
+  "statistics": [
+    {
+      "optimization": "O0",
+      "outer_intervals": 435,
+      "maximum_outer_mass_residual_cm": 7.983442398373612e-14,
+      "signed_sum_outer_mass_residual_cm": 1.405605978290446e-13,
+      "maximum_native_seconds": 2.746490600053221
+    },
+    {
+      "optimization": "O2",
+      "outer_intervals": 435,
+      "maximum_outer_mass_residual_cm": 7.983442398373612e-14,
+      "signed_sum_outer_mass_residual_cm": 1.405605978290446e-13,
+      "maximum_native_seconds": 1.4774934998713434
+    }
+  ],
+  "negative_roles": "032shows stricter post-solve transaction mass gate alone cannot compensate for original looser rate residuals.028/029/030/031retain separate time-policy and aggregate-mass findings in PRIORITY04_FIRST_WINDOW_RECEIPT.json.",
+  "records": {
+    "first-window-O2-032": {
+      "complete": false,
+      "sha256": "750031dff8c8019bc57bcb9327504ec68a052262794a70b9940623a73567c554"
+    },
+    "first-window-O0-033": {
+      "complete": true,
+      "sha256": "3b84635ad23a294bdba833e4043e368c102bf26f4eda01f5d025343d4f443268"
+    },
+    "first-window-O2-033": {
+      "complete": true,
+      "sha256": "f20d065b015eb0b965e69482081aebc289b8f7f8b340c8af994bfee42649782f"
+    }
+  },
+  "archive": {
+    "path": "PRIORITY04_WINDOW_BUDGET_EVIDENCE.zip",
+    "bytes": 624768,
+    "sha256": "7e462c1d251f8cb32cc7b1a1f76432ee5c6e6b4df3f8547aeda6bed41b64403a",
+    "identities": 44,
+    "unique_bodies": 23,
+    "all_members_fully_read_and_verified": true
+  },
+  "next_batch": "Map ordinary drainage and original fixed crop, reconcile production numerical budget ownership, and qualify actual rain source-window transition with own accepted cold continuation before day/period.",
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}

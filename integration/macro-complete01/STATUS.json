@@ -3197,5 +3197,12 @@
     "archive": "PRIORITY04_SURFACE_RUNTIME_EVIDENCE.zip",
     "qualified": "O0/O2rain, nonzero canopy and original dry interface; true rejection/rollback/retry/cold; standard native bytes preserved.",
     "next_batch": "Original static crop and normal drainage input mapping; then bounded full forcing window and canopy transition before historical day/period."
+  },
+  "PRIORITY04_FIRST_DRY_WINDOW": {
+    "receipt": "PRIORITY04_WINDOW_BUDGET_RECEIPT.json",
+    "archive": "PRIORITY04_WINDOW_BUDGET_EVIDENCE.zip",
+    "qualified": "SELECTED_DRY_WINDOW_QUALIFIED_WITH_EXPLICIT_DERIVED_NUMERICAL_POLICY",
+    "negative_receipt": "PRIORITY04_FIRST_WINDOW_RECEIPT.json",
+    "next_batch": "Map ordinary drainage and original fixed crop, reconcile production numerical budget ownership, and qualify actual rain source-window transition with own accepted cold continuation before day/period."
   }
 }
