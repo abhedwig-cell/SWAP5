@@ -41,3 +41,24 @@ parameterword3andCRCchanged. Subsequent cold states must carry509401.
 No old509301prefix becomes a509401original-initial prefix. Qualify the
 same actual refusal origin, negative/rollback/directretry, own cold, and
 then one changed selected trajectory under the same20sroute cap.
+
+Same-state completion required by the actual129/130qualification: all15
+HeadCalc solves converge, but each of5transactions correctly rejects mass.
+AtDTMAX full/half residuals are1.506185e-6and7.417672e-7cm, all missing
+masks zero, versus unchanged6.25e-11allocated budget. Error scales asdt^2.
+The inner operator constructs its perched view with accepted_ponding_depth,
+whereas the final macro candidate reconstructs it with the returned candidate
+pond. The corrected surface-connected zone exposes that input mismatch.
+
+Complete the same-state contract through an optional worker-local candidate
+pond/depth derivative callback on the existing macro provider. HeadCalc
+publishes the actual dynamic-top result before the second macro-rate
+evaluation. Only the explicit corrected profile consumes it; historical
+profiles retain their declared frozen-pond semantics. Configure resets this
+trial scratch at every atomic origin. No accepted/native state is added.
+For the original fixed-K head boundary q=-K*((pond-h1)/distance+1),
+dpond/dh1=1-(distance/K)*dq/dh1when an explicit top-flux derivative is
+available; otherwise use the existing surface-head derivative. The perched
+surface level consumes this chain in its existing low-rank Jacobian.
+Final committed macro rates and in-solve rates must use the same returned
+heads ANDcandidate pond. Never compensate the mass residual in a ledger.

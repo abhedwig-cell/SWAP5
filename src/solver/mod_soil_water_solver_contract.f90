@@ -147,6 +147,7 @@ module mod_soil_water_solver_contract
      procedure(macropore_rate_evaluate_ifc), deferred :: evaluate_rate
      procedure(macropore_derivative_evaluate_ifc), deferred :: evaluate_derivative
      procedure :: set_candidate_pond_lateral => default_set_candidate_pond_lateral
+     procedure :: set_candidate_pond_state => default_set_candidate_pond_state
      procedure :: candidate_pond_lateral => default_candidate_pond_lateral
      procedure :: permits_source_freezing => default_macropore_source_freezing
   end type macropore_exchange_provider_t
@@ -357,6 +358,12 @@ module mod_soil_water_solver_contract
   end interface
 
 contains
+
+  ! Optional worker-local current hydraulic view. Default providers carry no pond.
+  subroutine default_set_candidate_pond_state(self, depth_cm, ddepth_dhead_top)
+    class(macropore_exchange_provider_t), intent(inout) :: self
+    real(real64), intent(in) :: depth_cm,ddepth_dhead_top
+  end subroutine default_set_candidate_pond_state
 
   subroutine default_set_candidate_pond_lateral(self, amount_cm)
     class(macropore_exchange_provider_t), intent(inout) :: self

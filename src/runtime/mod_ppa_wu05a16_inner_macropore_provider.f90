@@ -34,6 +34,7 @@ module mod_ppa_wu05a16_inner_macropore_provider
     real(real64), allocatable :: z(:),dz(:)
     real(real64) :: step_duration=0.0_real64
     real(real64) :: accepted_ponding_depth=0.0_real64
+    real(real64) :: candidate_ponding_depth=0.0_real64,candidate_pond_head_derivative=0.0_real64
     real(real64) :: accepted_groundwater_level=0.0_real64
     real(real64) :: candidate_pond_lateral_cm=0.0_real64
     integer :: bottom_boundary_mode=1
@@ -48,10 +49,22 @@ module mod_ppa_wu05a16_inner_macropore_provider
     procedure, public :: evaluate_trial_geometry => evaluate_inner_trial_geometry
     procedure, public :: permits_source_freezing => inner_permits_source_freezing
     procedure, public :: set_candidate_pond_lateral => inner_set_candidate_pond_lateral
+    procedure, public :: set_candidate_pond_state => inner_set_candidate_pond_state
     procedure, public :: candidate_pond_lateral => inner_candidate_pond_lateral
   end type ppa_wu05a16_inner_macropore_provider_t
 
 contains
+
+  subroutine inner_set_candidate_pond_state(self,depth_cm,ddepth_dhead_top)
+    class(ppa_wu05a16_inner_macropore_provider_t),intent(inout)::self
+    real(real64),intent(in)::depth_cm,ddepth_dhead_top
+    if(.not.self%rate_template%perched_surface_connection)return
+    if(.not.ieee_is_finite(depth_cm).or..not.ieee_is_finite(ddepth_dhead_top).or.depth_cm<0d0)then
+      self%configured=.false.;return
+    endif
+    self%candidate_ponding_depth=depth_cm
+    self%candidate_pond_head_derivative=ddepth_dhead_top
+  end subroutine inner_set_candidate_pond_state
 
   subroutine inner_set_candidate_pond_lateral(self,amount_cm)
     class(ppa_wu05a16_inner_macropore_provider_t),intent(inout)::self
@@ -165,6 +178,7 @@ contains
     self%dz=dz
     self%step_duration=step_duration
     self%accepted_ponding_depth=accepted_ponding_depth
+    self%candidate_ponding_depth=accepted_ponding_depth;self%candidate_pond_head_derivative=0d0
     self%accepted_groundwater_level=accepted_groundwater_level
     self%candidate_pond_lateral_cm=0.0_real64
     self%bottom_boundary_mode=1
@@ -419,6 +433,7 @@ contains
     matrix%pressure_head=pressure_head
     matrix%water_content=water_content
     matrix%ponding_depth=self%accepted_ponding_depth
+    if(self%rate_template%perched_surface_connection)matrix%ponding_depth=self%candidate_ponding_depth
     matrix%groundwater_level=self%accepted_groundwater_level
 
     call self%evaluate_trial_geometry(water_content,geometry_current,ok,pressure_head)
@@ -442,6 +457,12 @@ contains
     call prepare_standard_macropore_rate_request(self%rate_template,self%accepted_macro,geometry_current,view_current, &
          matrix,self%z,self%dz,self%step_duration,request,matrix_view,ok)
     if(.not.ok)return
+    if(self%rate_template%perched_surface_connection.and.self%candidate_ponding_depth>=1d-8)then
+      if(request%unsaturated%sorptivity%perched_active.and.request%interflow_sat%matrix_top_saturated_node==1)then
+        if(allocated(request%interflow_sat%matrix_level_gradient)) &
+          request%interflow_sat%matrix_level_gradient(1)=self%candidate_pond_head_derivative
+      endif
+    endif
     if(self%top_input%supplied)then
       call prepare_fmr_macropore_top_input(self%top_input,self%geometry_config,geometry_current,self%step_duration, &
            top_vertical,top_lateral,ok)

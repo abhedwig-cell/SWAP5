@@ -1305,7 +1305,7 @@ end subroutine publish_legacy_state
 subroutine boundtop_state_bridge(task)
    integer, intent(in) :: task
    type(reference_richards_state_binding_t) :: saved
-   real(8) :: provider_runoff_flux
+   real(8) :: provider_runoff_flux,candidate_pond_derivative
    provider_runoff_resolved = .false.
    if (provider_dynamic_top_active) then
       if (evaluated_boundary_conditions%matrix_source_area_partition .or. &
@@ -1323,6 +1323,16 @@ subroutine boundtop_state_bridge(task)
       if (provider_dynamic_top_result%status /= SW_TOP_BOUNDARY_AVAILABLE) &
            error stop 'HeadCalc: dynamic top-boundary provider unavailable'
       if (associated(evaluation_context%macropore)) then
+         candidate_pond_derivative=0d0
+         if(provider_dynamic_top_result%regime==SW_TOP_BOUNDARY_REGIME_HEAD)then
+            candidate_pond_derivative=provider_dynamic_top_result%surface_head_dpressure_head_top
+            if(SwKimpl==0.and.provider_dynamic_top_result%top_flux_derivative_available.and. &
+               provider_dynamic_top_result%surface_face_conductivity>0d0) &
+              candidate_pond_derivative=1d0-provider_dynamic_top_result%top_flux_dpressure_head_top* &
+                grid_disnod(1)/provider_dynamic_top_result%surface_face_conductivity
+         endif
+         call evaluation_context%macropore%set_candidate_pond_state( &
+              provider_dynamic_top_result%candidate_ponding_depth,candidate_pond_derivative)
          call evaluation_context%macropore%set_candidate_pond_lateral( &
               provider_dynamic_top_result%macropore_pond_requested_lateral_cm)
          call evaluation_context%macropore%evaluate_rate(state%h(1:numnod),state%theta(1:numnod), &
