@@ -1,0 +1,7 @@
+{
+  "role": "Failed packaging observer precheck, not failed physics or qualified archive",
+  "reason": "Exact checkout/source SHA comparison correctly detected that bootstrap.py wrote a CRLF compiler snapshot for the new LF-only helper. Native071uses exact source bytes. Preserve both producer identities; verify newline-only bridge without rewriting source/BUILD/native/log bytes or repeating model routes.",
+  "packager_sha256": "958120b8e0fa017924e83c003512dc1329eb48e9a4466227b6c5b05ad473e327",
+  "precheck_archive_sha256": "46147e9f96a15f34c41a3ce35289161b0937859c8c5aab7b40d97b63be2378b8",
+  "precheck_archive_bytes": 1246550
+}

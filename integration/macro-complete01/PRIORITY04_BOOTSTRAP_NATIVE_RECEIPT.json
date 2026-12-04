@@ -1,0 +1,104 @@
+{
+  "outcome": "OWN_NATIVE_DAY_BOUNDARY_IMPORT_AND_PRODUCTION_BOOTSTRAP_CONTINUATION_PASS_O0_O2",
+  "source_parent": "4193193feb114c83d1b42105ff1b3d18a409f94d",
+  "source_postimages": {
+    "src/runtime/mod_fmr_production_application_bootstrap.f90": "b35f60a448a20da50c0d82d86e2d36c2dabbd69db5096ecc27a0b55a6c93f8bf",
+    "src/runtime/mod_fmr_standard_macro_initial_owner.f90": "c6fd4c1e1649f66bc5840b256f3093e6250649265e8f29dcdd6eebab48afa16b",
+    "tests/macro_core/andelst.py": "7637c68cb536bbf7a26c35c21c71160260098a76c94aec45e6b25d307e9a075e",
+    "tests/macro_core/andelst_bootstrap_probe.inc": "1c6ef97de85cfb9760e313adf1ed43b80b8de84a46baa277379014e6af9bff67",
+    "tests/macro_core/bootstrap.py": "ee3937f00f8d6f4ef86b62a522153ca83c50aa20ea08bed88fb9c95fd053596c",
+    "tests/macro_core/bootstrap_probe.inc": "0d3d6a556d913f6b82bb2881267c64a95af418b6d1de58c781a5a93d8adac8d1",
+    "tests/macro_core/package_bootstrap_native.py": "4d828e6b87465eff017107bff64792a982a9a658adbfbcf7a2cc1877bce3f942"
+  },
+  "source_identity_bridges": [
+    {
+      "optimization": "O0",
+      "source": "src/runtime/mod_fmr_standard_macro_initial_owner.f90",
+      "compiler_snapshot_sha256": "174d8f04189e0a11a24d2fbfc7894d5967e7adb5813b63aa2fe018cc88e4a695",
+      "checkout_sha256": "c6fd4c1e1649f66bc5840b256f3093e6250649265e8f29dcdd6eebab48afa16b",
+      "difference": "CRLFversusLFonly; exact actual producer/source/BUILD/native/log bytes preserved. No model replay or source identity rebinding."
+    },
+    {
+      "optimization": "O2",
+      "source": "src/runtime/mod_fmr_standard_macro_initial_owner.f90",
+      "compiler_snapshot_sha256": "174d8f04189e0a11a24d2fbfc7894d5967e7adb5813b63aa2fe018cc88e4a695",
+      "checkout_sha256": "c6fd4c1e1649f66bc5840b256f3093e6250649265e8f29dcdd6eebab48afa16b",
+      "difference": "CRLFversusLFonly; exact actual producer/source/BUILD/native/log bytes preserved. No model replay or source identity rebinding."
+    }
+  ],
+  "packaging_precheck": {
+    "role": "Failed packaging observer precheck, not failed physics or qualified archive",
+    "reason": "Exact checkout/source SHA comparison correctly detected that bootstrap.py wrote a CRLF compiler snapshot for the new LF-only helper. Native071uses exact source bytes. Preserve both producer identities; verify newline-only bridge without rewriting source/BUILD/native/log bytes or repeating model routes.",
+    "packager_sha256": "958120b8e0fa017924e83c003512dc1329eb48e9a4466227b6c5b05ad473e327",
+    "precheck_archive_sha256": "46147e9f96a15f34c41a3ce35289161b0937859c8c5aab7b40d97b63be2378b8",
+    "precheck_archive_bytes": 1246550
+  },
+  "scope": "Existing native file adapter validates external identity and integrity. Optional typed-owner bootstrap initialization compares exact declared physical/process words before application publication, then copies the opaque authority including revision. No file/calendar/new-state owner in kernel.",
+  "origin": {
+    "version": 3,
+    "parameter_id": 509101,
+    "lineage": 509001,
+    "revision": 502,
+    "clock": 1.0,
+    "sha256": "131c7838024c249d1937dc17ed0a1734f905f0e6df0c8c38df633d93c07c49a3"
+  },
+  "end": {
+    "version": 3,
+    "parameter_id": 509101,
+    "lineage": 509001,
+    "revision": 503,
+    "clock": 1.002,
+    "sha256": "7134adb3513ce57c8d6cd7477f3d651cfdf628176c6da6c02f52a83627aec1a5"
+  },
+  "whole_import_and_cold_end_O0_O2_byte_exact": true,
+  "controls": [
+    "Wrong lineage",
+    "Wrong clock",
+    "Wrong matrix head",
+    "Signalling-NaN matrix declaration under actual O0FP traps",
+    "Wrong Boesten memory",
+    "Lost canopy source history with identical stock"
+  ],
+  "refusal_contract": "All six controls publish no ready application, execute no accepted continuation and preserve whole supplied native owner bytes. Existing source/CRC/native-layout refusal authority remains separate and unchanged.",
+  "pure_macro_smoke": "Current-signature three-argument initialization and optional typed initial-owner initialization both pass actual preferential rain and match the unchanged kernel native bytes O0/O2. This smoke uses an initial pure-macro owner, not a new complete native-file cold-period claim.",
+  "numerical_policy": "Same declared physical equations, interval mass allocation, DTMAX0.002, nonlinear/transaction budgets and20spernative route. Actual cold interval mass residual retained in raw stdout. No original first-day replay for this initialization seam.",
+  "statistics": [
+    {
+      "optimization": "O0",
+      "own_native_routes": 7,
+      "pure_macro_signature_routes": 2,
+      "maximum_native_seconds": 1.3721177000552416,
+      "cold_interval_mass_residual_cm": -3.147189540225748e-14
+    },
+    {
+      "optimization": "O2",
+      "own_native_routes": 7,
+      "pure_macro_signature_routes": 2,
+      "maximum_native_seconds": 0.45207729982212186,
+      "cold_interval_mass_residual_cm": -3.147189540225748e-14
+    }
+  ],
+  "maximum_native_seconds": 1.3721177000552416,
+  "reference_receipt": "PRIORITY04_BOOTSTRAP_RECEIPT.json",
+  "reference_archive_sha256": "20b342d95374fe14583d67695ba1df49905b5c0ad017475c6244da0172e2dcd2",
+  "archive": {
+    "path": "PRIORITY04_BOOTSTRAP_NATIVE_EVIDENCE_V2.zip",
+    "bytes": 1250857,
+    "sha256": "ce89fddf4085f0e918e56678a931f4b52e34016b223cb459f9f4c558d6ad7362",
+    "identities": 657,
+    "unique_bodies": 309,
+    "all_members_fully_read_and_verified": true
+  },
+  "limitations": [
+    "Boesten-only typed import branch has no dedicated new file/profile qualification.",
+    "External immutable input-manifest binding, crop rotation/capacity loss, original heat and full period are not qualified here.",
+    "Current18route native checks do not establish original day65/66, independent application, cumulative output history or canonical admission."
+  ],
+  "next_batch": "Qualify the next authentic original water-only day from the accepted own boundary. Generalize only immutable fixed-crop/day/rain source intersections, including unique window identity, preserve production native and all budgets,20sperroute. No broad solver campaign.",
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}
