@@ -1,0 +1,62 @@
+{
+  "dependencies": [
+    {
+      "role": "selected_source_input",
+      "sha256": "15303af57cc704f899b58a796184f9be6281a47497e2a16215dbd13e0e346674",
+      "bytes": 1880,
+      "archive": "SCIENCE03_POOLED_REFERENCE_EVIDENCE.zip",
+      "archive_sha256": "85ada94e47907a2a0733b2855d2102abea86b0544db2f24bda4108d2e5874c62",
+      "member": "blobs/15303af57cc704f899b58a796184f9be6281a47497e2a16215dbd13e0e346674"
+    },
+    {
+      "role": "original_source_record",
+      "sha256": "3196f6d468dab5866edf2b68b3b65072aed773e14b393e8ea64670eae8e3d0fc",
+      "bytes": 753704,
+      "archive": "SCIENCE03_POOLED_NATIVE_ENCLOSURE_EVIDENCE.zip",
+      "archive_sha256": "9723694e2313e428cea5a5b76c7eb75ccf0eeae4e8cc4d06b2e20fc9e8ef3fc4",
+      "member": "blobs/3196f6d468dab5866edf2b68b3b65072aed773e14b393e8ea64670eae8e3d0fc"
+    },
+    {
+      "role": "native_profile_result",
+      "sha256": "64b546df872e388294ca14f4ee8cad382426580263cbc44f71e15e4f875307b2",
+      "bytes": 795138,
+      "archive": "SCIENCE03_CACHED_PROFILE_EVIDENCE.zip",
+      "archive_sha256": "3ab8053287d1143aa7172ab7938f9ad70238efc46252163500a7d06efa9ec422",
+      "member": "blobs/64b546df872e388294ca14f4ee8cad382426580263cbc44f71e15e4f875307b2"
+    },
+    {
+      "role": "original_hyperbolic_derivation",
+      "sha256": "41daadeafb2cd0a1067d0e2a683b450dbd26ebd3fa0fe4687ac2f0e11dcd2d36",
+      "bytes": 10699,
+      "archive": "SCIENCE03_POOLED_HYPERBOLIC_EVIDENCE.zip",
+      "archive_sha256": "78b09aaa765974d37e6571e5dc2ea35711ad6a2f580f3060694252b8cbeb112e",
+      "member": "blobs/41daadeafb2cd0a1067d0e2a683b450dbd26ebd3fa0fe4687ac2f0e11dcd2d36"
+    },
+    {
+      "role": "disc_arithmetic_and_enclosure",
+      "sha256": "78a8147cfe4b71d28f633a75c7802fe990ab1dd65d1ea4de6d7f55c164b3f736",
+      "bytes": 8804,
+      "archive": "SCIENCE03_POOLED_OUTER_CONTRACT_EVIDENCE.zip",
+      "archive_sha256": "5c1eb8aa7a8b44fd2e3366a26ad51826f6f15ba175b5c2e3be046d9394e19512",
+      "member": "blobs/78a8147cfe4b71d28f633a75c7802fe990ab1dd65d1ea4de6d7f55c164b3f736"
+    },
+    {
+      "role": "native_word_parser",
+      "sha256": "4e3bff3a97395404d04d13ef0b2a9fa965aa9f507591240e89559b62f8e90dd4",
+      "bytes": 7812,
+      "archive": "SCIENCE03_POOLED_STOCK_NATIVE_EVIDENCE.zip",
+      "archive_sha256": "faacd2fd46473ffba3d0483503523fe70b28919294e2a81872b615c026695895",
+      "member": "blobs/4e3bff3a97395404d04d13ef0b2a9fa965aa9f507591240e89559b62f8e90dd4"
+    },
+    {
+      "role": "chronological_oracle_parser",
+      "sha256": "31a82dbd5cc5f43794128f63c443f5d7e529495b7366e0b3008414a50a542043",
+      "bytes": 7379,
+      "archive": "SCIENCE03_POOLED_REFERENCE_EVIDENCE.zip",
+      "archive_sha256": "85ada94e47907a2a0733b2855d2102abea86b0544db2f24bda4108d2e5874c62",
+      "member": "blobs/31a82dbd5cc5f43794128f63c443f5d7e529495b7366e0b3008414a50a542043"
+    }
+  ],
+  "verification": "All declared original dependency bytes actually read from accepted owner archives and checked against current physical inputs/source; no new model execution.",
+  "full_macro_goal_achieved": false
+}

@@ -2705,5 +2705,35 @@
     "complete_flux_quadrature_qualified": false,
     "whole_coupled_source_qualified": false,
     "original_periods_launched": 0
+  },
+  "science03_outer_profile": {
+    "archive": "SCIENCE03_OUTER_PROFILE_EVIDENCE.zip",
+    "sha256": "473c29251387ec30ac471bf74448acb3b6a5fcb6ed575ebf53169498896e5b2c",
+    "bytes": 189988,
+    "logical_files": 20,
+    "new_blobs": 16,
+    "external_files": 0,
+    "verification": "All actual new/external members read and SHA256-checked; all owner archives SHA256-checked.",
+    "full_macro_goal_achieved": false,
+    "qualification": "SCIENCE03_OUTER_PROFILE_QUALIFICATION.json",
+    "dependencies": "SCIENCE03_OUTER_PROFILE_DEPENDENCIES.json",
+    "next_contract": "SCIENCE03_SMOOTH_OUTER_CONTRACT.md",
+    "independent_gauss14_native_agreement_below": 2e-17,
+    "independent_gauss28_phi_order_difference": [
+      5.24e-09,
+      5.8e-09
+    ],
+    "independent_gauss28_K100_order_difference": [
+      1.47e-05,
+      0.000131
+    ],
+    "max_partition_intervals": 76,
+    "certified_branch_regions": 73,
+    "unresolved_regions": 3,
+    "max_selection_excess_bound_cm_per_day": 8.18818466535e-18,
+    "max_partition_work": 12869,
+    "complete_flux_quadrature_qualified": false,
+    "whole_coupled_source_qualified": false,
+    "original_periods_launched": 0
   }
 }
