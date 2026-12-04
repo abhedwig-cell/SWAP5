@@ -1,5 +1,19 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Actual CDE56 canonical admission; process57 selected (2026-12-04)
+
+PR1849 is canonically admitted at `33000391f7a654756ba63d07b06fd9730536bb08`.
+The genuine C/S/M gates,15 successful PR workflows and four successful canonical
+workflows are preserved in `COEFFICIENT56_MERGE_RECEIPT_V1.json`; final admission
+raw data are retained at `62f36ea991db3cce6feb8dd965b3c9936a6f4c77`.
+The24 full35 contexts and72 exact cold windows are bounded CDE56 evidence.
+The next coherent process57 batch composes external tables with existing AGE
+and prescribed-groundwater CDE owners. Its contract/recovery is recorded;
+implementation, qualification and canonical admission remain pending.
+SWTILL1 with SWBOTB9 is excluded. Fixed RC3 readiness stays bounded; functional
+completeness remains PARTIAL_DENOMINATOR_UNKNOWN and whole scientific
+equivalence NOT_QUALIFIED. Earlier sections are historical checkpoints.
+
 ## Bounded CDE56 science qualified; current source admission pending (2026-12-04)
 
 The original external-coefficient/CDE composition passes24 full35 contexts on

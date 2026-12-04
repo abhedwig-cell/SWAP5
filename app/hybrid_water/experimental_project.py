@@ -275,7 +275,7 @@ def inspect(directory, *, original_output=None):
         age_groundwater=(original_output is not False and selected['SWSOLU']==2
                          and selected['SWSNOW']==0 and selected['SWHEA']==1
                          and selected['SWCALT']==2)
-        if ((selected['SWSOLU']!=1 and not age_groundwater) or selected['SWSOPHY']!=0
+        if ((selected['SWSOLU']!=1 and not age_groundwater) or selected['SWSOPHY']!=0 and coefficient is None
                 or selected['SWFROST']!=0 or selected['SWBR']!=0
                 or selected['SWMETDETAIL']!=0):
             raise ValueError('Prescribed groundwater CDE trial receipt requires analytical daily no-frost/no-aquifer process history')
