@@ -4,6 +4,7 @@
     type(fmr_serialized_column_result_t),allocatable::outputs(:)
     type(kernel_committed_state_t)::accepted
     character(32)::native_control
+    character(32)::day_text
     integer::j,st
     real(real64)::inventory_origin,inventory_previous,inventory_current,total_input,total_output,period_residual
     call get_command_argument(20,native_control)
@@ -65,6 +66,13 @@
       call app%run_standalone_with_forcing(tstart,tstart+dt,[f],outputs,st)
       if(st/=FMR_APP_BOOT_OK)then
         write(*,*)'ANDELST_BOOTSTRAP_FAILURE ',j,tstart,dt,st
+        if(allocated(outputs))then
+          if(size(outputs)>0)then
+            write(*,*)'ANDELST_BOOTSTRAP_REFUSAL ',trim(outputs(1)%admission_status), &
+              outputs(1)%kernel_status,outputs(1)%solver_status,outputs(1)%solver_rejections, &
+              outputs(1)%temporal_rejections,outputs(1)%mass_rejections,outputs(1)%solver_headcalc_calls
+          endif
+        endif
         call app%copy_committed_for_crop(1,accepted,st);call require(st==0,'actual refusal origin retained')
         call write_native(trim(output)//'-refusal-origin.bin',accepted,st);call require(st==0,'preserve actual accepted refusal origin')
         error stop 'original production macro interval refused'
@@ -98,6 +106,11 @@
       endif
       if(tstart==window_end)then
         if(tstart>=selected_end)exit
+        if(len_trim(trajectory_end_text)>0.and.tstart==real(floor(tstart),real64))then
+          write(day_text,'(i0)')floor(tstart)
+          call write_native(trim(output)//'-day-'//trim(day_text)//'.bin',accepted,st)
+          call require(st==0,'preserve actual accepted daily prefix within bounded original trajectory')
+        endif
         if(next_original_day.and.tstart==2d0)then
           call write_native(trim(next_checkpoint),accepted,st);call require(st==0,'own next original daily native checkpoint')
         else if(.not.next_original_day.and.tstart==1d0)then

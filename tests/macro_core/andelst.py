@@ -26,6 +26,9 @@ def main():
     p.add_argument('--qualify-next-day',action='store_true',help='Next authentic original water-only day from own day1boundary, deterministic rain IDs, own day2cold continuation')
     p.add_argument('--next-day-cold-reference',type=Path,help='Only one actual continuation from the accepted own day2checkpoint; no primary day replay')
     p.add_argument('--diagnose-drainage',action='store_true',help='IO-only observation of actual accepted drainage trace and the existing signed exchange ledger')
+    p.add_argument('--trajectory-end',type=float,help='One selected preharvest original trajectory endpoint from own day2state; hard20s native cap retained')
+    p.add_argument('--continuation-origin',type=Path,help='Actual accepted native refusal origin for one isolated continuation, never a manufactured state')
+    p.add_argument('--diagnose-entry',action='store_true',help='IO-only actual node48entry-branch operator contributions in the isolated refusal')
     p.add_argument('--original-drainage',action='store_true',help='Map actual DRAMET3/SWDIVD1 source input to existing response and trial-local partition owners')
     p.add_argument('--require-groundwater-consistency',action='store_true',help='Independent stored-water-table versus accepted head-profile invariant')
     p.add_argument('--rain-retry-control',choices=['small','reject'],help='One actual rain onset: direct half-DTMAX or deliberate post-solve mass refusal then same smaller retry')
@@ -80,6 +83,12 @@ def main():
         result['original_fixed_crop']=prepare_original_fixed_crop(a.original_case,out/'crop-context.bin')
         result['original_cauchy']=prepare_original_cauchy(a.original_case,out/'cauchy-context.bin')
         result['application_input_hashes_daily']={str(a.original_case/name):sha(a.original_case/name) for name in ('andelst_meteo.998','andelst_meteo.999')}
+    if a.trajectory_end is not None:
+        assert a.qualify_next_day and a.next_day_cold_reference and 2<a.trajectory_end<232
+        from crop_mapping import prepare_original_crop_calendar
+        result['original_prescribed_calendar']=prepare_original_crop_calendar(a.original_case,out/'calendar-context.bin')
+        result['original_second_crop']=prepare_original_fixed_crop(a.original_case,out/'second-crop-context.bin','wintcer2.crp')
+        result['selected_trajectory_end_days']=a.trajectory_end
     if a.bootstrap_reference:
         assert a.qualify_day_boundary
         ref=json.loads((a.bootstrap_reference/'result.json').read_text());assert ref['complete'] and ref['optimization']==a.opt
@@ -113,6 +122,33 @@ def main():
         label=old['source'].replace('tests/macro_complete01/','tests/macro_core/')
         if label.endswith('priority04_core_case.f90'):label='tests/macro_core/andelst_initial_case.f90'
         source=ROOT/label;body=source.read_text()
+        if a.diagnose_entry and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':
+            assert a.continuation_origin
+            marker='    ok=rates%valid\n    if(.not.ok)return'
+            assert body.count(marker)==1
+            body=body.replace(marker,marker+'''
+    if(n==112)then
+      if(abs(pressure_head(48)-request%unsaturated%entry_head(48))<.01d0)then
+        block
+          integer::entry_domain
+          write(*,*)'ANDELST_ENTRY_STATE ',self%step_duration,pressure_head(48),request%unsaturated%entry_head(48), &
+            water_content(48),request%unsaturated%sorptivity%theta_s(48),request%unsaturated%conductivity(48), &
+            sum(rates%qexc_to_matrix_rate(:,48)),geometry_current%dynamic_volume_cp(48)
+          do entry_domain=1,self%accepted_macro%num_domains
+            write(*,*)'ANDELST_ENTRY_DOMAIN ',entry_domain,request%unsaturated%groundwater_level_domain(entry_domain), &
+              request%unsaturated%elevation(48),self%accepted_macro%water_domain_cp(entry_domain,48), &
+              rates%unsaturated%sorptivity_amount_cm(entry_domain,48)/self%step_duration, &
+              rates%unsaturated%darcy_amount_cm(entry_domain,48)/self%step_duration, &
+              rates%limiter%outflow_fraction(entry_domain),rates%qout_unsat_rate(entry_domain,48), &
+              rates%qout_sat_rate(entry_domain,48),rates%qin_matrix_sat_rate(entry_domain,48), &
+              rates%qin_interflow_rate(entry_domain,48)
+          enddo
+        end block
+      endif
+    endif
+''',1)
+            source=build/Path(label).name;source.write_text(body)
+            result['entry_diagnostic_instrumentation']='IO-only live node48potential/limit/geometry contributions; unchanged source law and public module bytes required.'
         if a.diagnose_drainage and label=='src/runtime/mod_fmr_serialized_multiswap_runtime.f90':
             marker='      observation = backend%observation()';assert body.count(marker)==1
             body=body.replace(marker,marker+'''
@@ -203,6 +239,7 @@ def main():
                 row['modules'][name]=dict(before=sha(before) if before else None,after=sha(after),exact=before is not None and sha(before)==sha(after))
                 if before is None or sha(before)!=sha(after):changed.add(name)
                 if a.diagnose_drainage and label=='src/runtime/mod_fmr_serialized_multiswap_runtime.f90':assert before is not None and sha(before)==sha(after)
+                if a.diagnose_entry and label=='src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90':assert before is not None and sha(before)==sha(after)
         else:result['objects'].append(dict(old,recompiled=False))
     exe=build/'andelst.exe';rsp=build/'link.rsp'
     rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in [*flags,*[x['object'] for x in result['objects']],'-o',exe]))
@@ -233,6 +270,12 @@ def main():
             if a.next_day_cold_reference:
                 modes=('forcing-window-day-cold-next2',)
                 (out/'next-day-checkpoint.bin').write_bytes((a.next_day_cold_reference/'next-day-checkpoint.bin').read_bytes())
+            if a.continuation_origin:
+                assert a.trajectory_end is not None and a.next_day_cold_reference
+                native=a.continuation_origin.read_bytes();assert zlib.crc32(native[:-4])==struct.unpack('<I',native[-4:])[0]
+                origin_time=struct.unpack_from('<d',native,11*8)[0];assert 2<=origin_time<a.trajectory_end
+                (out/'next-day-checkpoint.bin').write_bytes(native)
+                result['isolated_continuation_origin']=dict(path=str(a.continuation_origin),sha256=sha(a.continuation_origin),clock_days=origin_time)
     if a.root_context:
         assert sha(a.root_context)==request['root_context']['sha256']
         result['root_context_sha256']=sha(a.root_context)
@@ -263,10 +306,15 @@ def main():
             if a.qualify_day_boundary:extra+=['',out/'crop-context.bin',a.original_case/'andelst_meteo',out/'cauchy-context.bin']
             if a.bootstrap_reference:extra+=['bootstrap']
             if a.qualify_next_day:extra+=['','next-day',out/'next-day-checkpoint.bin']
+            if a.trajectory_end is not None:extra+=[out/'calendar-context.bin',out/'second-crop-context.bin',format(a.trajectory_end,'.17g')]
+            if a.continuation_origin:extra+=[format(origin_time,'.17g')]
             result['original_maximum_outer_step_days']=maximum
         try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),capsule,*extra],out,20)
         except subprocess.TimeoutExpired as e:
             c=dict(returncode=None,censored=True,limit_seconds=20,stdout=str(e.stdout),stderr=str(e.stderr))
+            for label,content in [('stdout',e.stdout),('stderr',e.stderr)]:
+                path=out/(mode+'-censored-'+label+'.bin');path.write_bytes(content if isinstance(content,bytes) else (content or '').encode())
+                c[label+'_exact_bytes_sha256']=sha(path)
         result['runs'][mode]=c;persist();print(a.opt,mode,c['returncode'],c.get('stdout','')[-2200:],c.get('stderr','')[-2200:],flush=True)
         if c['returncode']!=0:return
     if a.qualify_first_window:
@@ -274,6 +322,12 @@ def main():
         if a.qualify_day_boundary:direct='forcing-window-day'
         if a.bootstrap_reference:
             if a.qualify_next_day:
+                if a.trajectory_end is not None:
+                    native=(out/'forcing-window-day-cold-next2-final.bin').read_bytes()
+                    assert struct.unpack_from('<d',native,11*8)[0]==a.trajectory_end
+                    assert (out/'forcing-window-day-cold-next2-final.bin-restored-initial.bin').read_bytes()==(out/'next-day-checkpoint.bin').read_bytes()
+                    result.update(complete=True,files={x.name:dict(bytes=x.stat().st_size,sha256=sha(x)) for x in out.glob('*.bin')});persist()
+                    (build/'build.json').write_text(json.dumps(result,indent=2)+'\n');return
                 if a.next_day_cold_reference:
                     assert (out/'forcing-window-day-cold-next2-final.bin').read_bytes()==(a.next_day_cold_reference/'forcing-window-day-cold-next-final.bin').read_bytes()
                 else:assert (out/'forcing-window-day-cold-next-final.bin').read_bytes()==(out/'forcing-window-day-cold-next2-final.bin').read_bytes()

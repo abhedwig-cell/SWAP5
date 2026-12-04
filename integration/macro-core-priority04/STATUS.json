@@ -2,7 +2,7 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "NEXT_ORIGINAL_WATER_DAY_NATIVE_AND_ACTIVE_ORDINARY_DRAINAGE_QUALIFIED_FULL_APPLICATION_OPEN",
+  "status": "PRESCRIBED_CALENDAR_INTEGRATED_FIRST_ORIGINAL_TRAJECTORY_REFUSAL_AT_DAY2_044",
   "scope": "Actual original water inputs from owned day1to2plusoneDTMAX. Same production bootstrap/kernel, no new production physics or numerical policy. Original SWHEA1 heat/full period/crop rotation remain outside scope.",
   "invariants_affected": [
     1,
@@ -30,6 +30,7 @@
     "src/adapter/mod_swap_daily_weather_file_adapter.f90",
     "src/adapter/mod_swap_detailed_rain_file_adapter.f90",
     "src/crop/mod_crop_fixed_forcing_view.f90",
+    "src/crop/mod_crop_prescribed_fixed_calendar.f90",
     "src/legacy/b1_10_port/headcalc.f90",
     "src/runtime/mod_fmr_process_hydraulic_view_binding.f90",
     "src/runtime/mod_fmr_production_application_bootstrap.f90",
@@ -92,7 +93,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "One bounded original water trajectory beyond current day2checkpoint using the prescribed plan; retain actual first refusal/censor and diagnose it. No calendar-day-specific solver patches or broad parameter campaign.",
+  "next_action": "Minimal explicit matrix-origin conductivity binding in existing macro runtime; qualify same physical refusal context and actual updated K, complete mass/rollback/native under distinct parameter identity. Keep source entry gate and budgets unchanged.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -587,5 +588,12 @@
     "archive_sha256": "06da47a2729fd9c844358ae9b910e2ba26424134f2d0b294e887065846ddfcbe",
     "scope": "Source65/66physical crop component recurrence and prescribed first harvest/bare/secondcropLCC calendar; actual cold native continuation2to2.002. Not hydrological day65/66or crop-transition/full-period qualification.",
     "open": "Source exact day-end harvest canopy/output settlement and full calendar application/native/output/thermal manifest remain open. Plan supplies forcing and event flags, not daily stock settlement."
+  },
+  "first_original_trajectory_refusal": {
+    "receipt": "integration/macro-complete01/PRIORITY04_FIRST_TRAJECTORY_REFUSAL_RECEIPT.json",
+    "archive_sha256": "b3181ea8391de17f16c7cca40b6d3cf22d2185698e8c46741e068ff0b2e71ff1",
+    "actual_end_days": 2.043999999999995,
+    "refusal": "Both variants:8solver,0temporal,0massrefusals;12HeadCalc calls. Node48approaches entry-10cm. No wall20scensor. No day65/66/full-period success.",
+    "hydraulic_finding": "Configured macro K equals actual initial1.4044529171269386; same actual MvG provider at accepted refusal origin gives2.506315026856362. Original HeadCalc resets conductivity at each new solve and freezes withinSWKIMPL0iterations. Current macro template remains initialized only once: general stale hydraulic interface defect."
   }
 }

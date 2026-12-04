@@ -1,5 +1,5 @@
 """Selected original static-crop input fixture; immutable source identities."""
-import re,struct
+import datetime,re,struct
 from run import sha
 def prepare_original_fixed_crop(case,destination,name='wintcer1.crp'):
     path=case/name;raw=path.read_bytes();assert 0<len(raw)<1048576
@@ -20,6 +20,7 @@ def prepare_original_fixed_crop(case,destination,name='wintcer1.crp'):
     switches=[int(scalar(k)) for k in names]
     assert switches[0]==1 and switches[2:]==[1,0,1,0,0,0,3,0,0,1]
     assert scalar('SCHEDULE')==0
+    assert scalar('SWSOW')==0 and scalar('SWPREP')==0
     swp=(case/'swap.swp').read_text();rds=float(re.search(r'^\s*RDS\s*=\s*([^\s!]+)',swp,re.M|re.I)[1])
     tables=[fields[k] for k in ('CFTB','LAITB','RDTB','RDCTB')]
     assert all(len(t)>0 and len(t)%2==0 and len(t)<=2000 for t in tables)
@@ -35,6 +36,15 @@ def prepare_original_fixed_crop(case,destination,name='wintcer1.crp'):
       value_fields=['RDS','KDIR','KDIF','SICCAPLAI','SICACT','HLIM3H','HLIM3L','HLIM4','ADCRH','ADCRL','unused_IDEV1_temperature_base'],
       values=values,tables={k:v for k,v in zip(('CFTB','LAITB','RDTB','RDCTB'),tables)},
       role='Selected original file-to-typed fixture, not general production file admission; native decimal conversion compared to original TTUTIL component values under explicit input-rounding bounds.')
+
+def prepare_original_crop_calendar(case,destination):
+    path=case/'swap.swp';text=path.read_text()
+    rows=re.findall(r"^\s*(\d{4}-\d{2}-\d{2})\s+(\d{4}-\d{2}-\d{2})\s+'([^']+)'\s+(\d+)\s*$",text,re.M)
+    assert [r[2:] for r in rows]==[('wintcer1','1'),('wintcer2','1')]
+    dates=[datetime.date.fromisoformat(d).toordinal() for row in rows for d in row[:2]]
+    destination.write_bytes(struct.pack('<4q',*dates))
+    return dict(path=str(path),input_sha256=sha(path),packet_sha256=sha(destination),rows=rows,ordinal_days=dates,
+      role='Exact selected original prescribed schedule to existing typed calendar, not a general production file reader.')
 
 def prepare_original_cauchy(case,destination):
     path=case/'swap.bbc';body=path.read_bytes();assert 0<len(body)<1048576

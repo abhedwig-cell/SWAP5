@@ -117,6 +117,9 @@ program andelst_initial_case
   type(original_fixed_crop_forcing_t)::daily_crop
   type(fixed_crop_forcing_view_t)::daily_view
   character(1024)::crop_packet,weather_prefix,cauchy_packet
+  character(1024)::prescribed_calendar_packet,second_crop_packet
+  character(64)::trajectory_end_text
+  character(64)::trajectory_start_text
   integer(int64)::cauchy_header(5)
   integer(int64),allocatable::cauchy_dates(:,:)
   real(real64),allocatable::cauchy_heads(:),cauchy_times(:)
@@ -138,6 +141,13 @@ program andelst_initial_case
   call get_command_argument(21,original_next_scope);call get_command_argument(22,next_checkpoint)
   next_original_day=trim(original_next_scope)=='next-day'
   if(next_original_day)selected_end=2.002d0
+  call get_command_argument(23,prescribed_calendar_packet);call get_command_argument(24,second_crop_packet)
+  call get_command_argument(25,trajectory_end_text)
+  call get_command_argument(26,trajectory_start_text)
+  if(len_trim(trajectory_end_text)>0)then
+    read(trajectory_end_text,*,iostat=status)selected_end
+    call require(status==0.and.selected_end>2d0.and.selected_end<232d0,'preharvest original trajectory endpoint')
+  endif
   call get_command_argument(16,crop_packet);call get_command_argument(17,weather_prefix);call get_command_argument(18,cauchy_packet)
   call get_command_argument(13,drainage_packet);drainage_owned=len_trim(drainage_packet)>0
   call get_command_argument(14,groundwater_invariant)
@@ -336,7 +346,12 @@ program andelst_initial_case
     call require(cauchy_times(1)==r(1).and.cauchy_values(1)==r(8),'source Cauchy epoch and resistance')
     call f%legacy_swbotb3_implicit_control%initialize_table(0d0,r(1),cauchy_times,cauchy_heads,cauchy_values(1),.true.,status)
     call require(status==FMR_CAUCHY3_OK,'complete original aquifer table')
-    call read_original_fixed_crop_forcing(trim(crop_packet),trim(weather_prefix),r(1),daily_crop,status)
+    if(len_trim(prescribed_calendar_packet)>0)then
+      call read_original_fixed_crop_forcing(trim(crop_packet),trim(weather_prefix),r(1),daily_crop,status, &
+        trim(prescribed_calendar_packet),trim(second_crop_packet))
+    else
+      call read_original_fixed_crop_forcing(trim(crop_packet),trim(weather_prefix),r(1),daily_crop,status)
+    endif
     call require(status==0,'original fixed crop fixture')
     call refresh_daily_forcing(0d0)
   endif
@@ -406,10 +421,14 @@ program andelst_initial_case
         tstart=1d0;transition_started=.true.;stage_count=1
         if(next_original_day)then
           if(index(trim(mode),'next2')>0)tstart=2d0
+          if(len_trim(trajectory_start_text)>0)then
+            read(trajectory_start_text,*,iostat=status)tstart
+            call require(status==0.and.tstart>=2d0.and.tstart<selected_end,'selected own native continuation clock')
+          endif
           call rain%events(source_event_ends,source_event_rates,available)
           call require(available,'existing immutable rainfall event table')
           stage_count=ceiling((selected_end-tstart)/maximum_outer_step)+ &
-            count(source_event_ends>r(1)+tstart.and.source_event_ends<r(1)+selected_end)+4
+            count(source_event_ends>r(1)+tstart.and.source_event_ends<r(1)+selected_end)+ceiling(selected_end-tstart)+4
         endif
         call prepare_daily_window(tstart)
         dt=min(maximum_outer_step,window_end-tstart)
