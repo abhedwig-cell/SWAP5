@@ -42,3 +42,5 @@ def selection(project):
  if q is None:return None
  from pathlib import Path
  return descriptor(q['selectors'],dict(SWBOTB=q['bottom']),(Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252'))
+
+# NEVER MERGE external coefficient source ownership negative
