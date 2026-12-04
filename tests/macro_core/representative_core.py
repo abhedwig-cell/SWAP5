@@ -180,7 +180,7 @@ def fixture(diagnostic=False,wet_wall=False):
     request%matrix_sat%macro_reference_level=-80.9d0
     request%matrix_sat%z=-122.5d0
     ! Source-backed node73 resistance; no fitting to a solver trajectory.
-    coefficient=.072164128619535d0
+    coefficient=0.0721646090534981d0
     request%matrix_sat%cdarcy=coefficient
     request%matrix_sat%continuous_head_difference=.true.
     request%interflow_sat=request%matrix_sat
