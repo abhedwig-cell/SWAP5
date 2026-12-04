@@ -6,7 +6,7 @@
   "calendar59_qualification_data": "0500afd9c9ce9795ef608cc7fb0cba83d1c01d3c",
   "calendar59_premerge_data": "44d1badda1e459a3d5f84dc3ccfb398e8c1d09ba",
   "calendar59_local_C_S_M_gates": "ALL_SIX_PASS_ORIGINAL_IDENTITIES",
-  "calendar59_canonical_CI_admission": "PENDING_EXISTING_RUNS_NO_INHERITED_PASS",
+  "calendar59_canonical_CI_admission": "ACTUAL_ALL_SIX_SUCCESS_WITH_SEVEN_ORIGINAL_JOB_LOGS",
   "scope": "source-only planning; explicit water-only labelled input table fixtures; no model selected yet",
   "affected_invariants": [
     2,
@@ -22,12 +22,15 @@
   ],
   "physical_dynamic_state_owner": "existing water owner",
   "new_parameter_owner": "original static MOD_Kavg_Szym table",
-  "implementation_status": "NOT_IMPLEMENTED",
-  "test_status": "NOT_EXECUTED",
+  "implementation_status": "BOUNDED_IMMUTABLE_INPUT_DECODER_AND_REAL_ORIGINAL_NUMERIC_DRIVER_NO_PROJECT_DISPATCH",
+  "test_status": "A_SELECTED_NOT_YET_EXECUTED",
   "qualification_status": "NOT_QUALIFIED",
   "canonical_admission": false,
-  "next_safe_step": "Implement a bounded source-bound table adapter and real small original production driver; commit exact source and numeric selection before A/B execution, and wait for actual59 immutable admission before model C",
+  "next_safe_step": "Execute selected small real original numeric A independently at O0/O2; preserve actual compiler/source/object/module/fixture evidence. B/C and project/native dispatch remain unimplemented and unqualified.",
   "excluded_tillage9_model_selections": 0,
   "original_implicit_mean7_forbidden": true,
-  "goal_remains_active": true
+  "goal_remains_active": true,
+  "calendar59_admission_data": "03df250413643210457358e1d8358a1f6c4d32eb",
+  "calendar59_admission_receipt_sha256": "ee9a7b59a7e0f0f6acaa42ac6b7a6bec04dad7dc1c0959b8097a9118c5401240",
+  "source_and_data_attachment": "dbc78747ebd47a3875de32d86fbbbd3da690d216"
 }

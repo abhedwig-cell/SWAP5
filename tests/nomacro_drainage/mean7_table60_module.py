@@ -87,7 +87,14 @@ def main():
   # object/module reuse or copied interpolation formula supplies the result.
   flags=['-'+a.optimization,'-ffp-contract=off','-march=x86-64','-mtune=generic','-fcheck=all','-ffree-line-length-none']
   exe=a.build/('mean7.exe' if os.name=='nt' else 'mean7')
-  run([compiler,*flags,'arrays.f90','grid.f90','MOD_Kavg_Szym.f90','hcomean.f90','driver.f90','-o',str(exe)],cwd=a.build)
+  meta['objects']={};objects=[]
+  for name in selected:
+   obj=Path(name).with_suffix('.o').name
+   run([compiler,*flags,'-c',name,'-o',obj],cwd=a.build)
+   meta['objects'][obj]=H((a.build/obj).read_bytes());objects.append(obj)
+  run([compiler,*flags,*objects,'-o',str(exe)],cwd=a.build)
+  meta['actual_module_files']={p.name:H(p.read_bytes()) for p in a.build.glob('*.mod')}
+  meta['compile_link_seconds']=sum(q['seconds'] for q in meta['commands'][1:])
   meta['executable_sha256']=H(exe.read_bytes())
   for log81 in (0,1):
    case=a.evidence/('log81' if log81 else 'ordinary');case.mkdir();raw,table=fixture(log81);(case/'Kavg_Szymkiewicz_0001_0002.unf').write_bytes(raw)
