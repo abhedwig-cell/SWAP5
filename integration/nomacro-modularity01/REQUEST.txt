@@ -1,0 +1,415 @@
+# SWAP5-NOMACRO-MODULARITY01
+## Architectuur, compositionaliteit en risicogestuurde kwalificatie
+
+### 1. Opdracht
+
+Werk autonoom aan:
+
+Repository: `abhedwig-cell/SWAP5`
+
+Canonical: `integration/f-ci-canonical`
+
+Historische migratie:
+- Issue #1386
+- Issue #1458
+
+Onafhankelijke wetenschappelijke audit:
+- Issue #1825
+
+**Hoofddoel: bepaal of de huidige SWAP5-architectuur werkelijk modulair genoeg is om afzonderlijk gekwalificeerde fysische procesmodules betrouwbaar te combineren, zonder voor iedere historisch mogelijke configuratie nieuwe productiecode en uitgebreide modelcampagnes nodig te hebben.**
+
+Voer een daadwerkelijke architectuurbeoordeling uit, inclusief gerichte broncodeanalyse, uitvoerbare experimenten en waar verantwoord beperkte structurele verbeteringen.
+
+Dit is geen nieuwe algemene migratiecampagne, geen volledige herstructurering en geen wetenschappelijke vrijstelling.
+
+De lopende non-macro migratie moet ongestoord kunnen doorgaan.
+
+### 2. Uitgangspunt
+
+De oorspronkelijke SWAP5-architectuur is gebaseerd op:
+
+- Eén gemeenschappelijke rekenkern.
+- Gescheiden parameters, forcing, toestand en resultaten.
+- Onafhankelijke fysische procesmodules.
+- Expliciete interfaces.
+- Transactionele tijdstappen.
+- Eén eigenaar per dynamische toestand.
+- Generieke tijd en herstart.
+- Gescheiden fysische opties en numerieke solverinstellingen.
+- Hergebruik van fysische modules door verschillende toepassingen.
+
+Deze principes zijn vastgelegd in:
+
+`docs/architecture/invariants.md`
+
+De recente non-macro migratie heeft echter veel afzonderlijke configuratie- en native-statevarianten opgeleverd.
+
+Vooral combinaties rond grondbewerking, hydraulica, drainage, weer, warmte en stoftransport vereisten herhaaldelijk specifieke frontend-, reader- of restartaanpassingen.
+
+Onderzoek of dat voortkomt uit:
+
+1. Werkelijke fysische interacties.
+2. Onvolledige moduleinterfaces.
+3. Verborgen gedeelde toestand.
+4. Ontbrekende state-ownershipcontracten.
+5. Onnodig combinatiespecifieke admission-guards.
+6. Incrementeel opgebouwde kwalificatie-infrastructuur.
+7. Historische procesbeperkingen die terecht behouden zijn.
+
+Veronderstel niet vooraf dat iedere configuratiespecifieke codewijziging overbodig is.
+
+### 3. Reconcileer eerst de actuele repository
+
+Lees:
+
+- `AGENTS.md`
+- `docs/architecture/invariants.md`
+- `docs/development/workstreams.md`
+- `docs/verification/principles.md`
+- `docs/status-a/CURRENT_STATUS.md`
+- `docs/status-a/CURRENT_ARCHITECTURE.md`
+- `docs/status-a/TRACEABILITY.md`
+- `integration/f-ci/nomacro-complete01/GAP_MATRIX.json`
+- De relevante actuele recovery- en kwalificatierecords.
+
+Controleer de recente migratie rond PR #1821 tot en met #1849 en eventuele opvolgers.
+
+Pin de actuele canonical HEAD.
+
+Bepaal welke andere Codex-sessies momenteel dezelfde interfaces aanpassen.
+
+Maak een aparte branch voor deze opdracht. Wijzig geen gedeelde productiecode terwijl een andere werkstroom dezelfde dependency surface ontwikkelt.
+
+### 4. Inventariseer de werkelijke modulegrenzen
+
+Onderzoek de actuele uitvoering van:
+
+- Bodemhydraulica en Richards.
+- Gewasontwikkeling en wortelopname.
+- Verdamping en interceptie.
+- Bodemwarmte.
+- Sneeuw en vorst.
+- Drainage.
+- Onderrandvoorwaarden.
+- Oppervlaktewater en ponding.
+- Grondbewerking en reconsolidatie.
+- Stoftransport en AGE.
+- Tijdstapregeling.
+- State, rollback en restart.
+- Inputadapters en procesconfiguratie.
+
+Leg per proces vast:
+
+**Modulecontract**
+
+- Welke parameters ontvangt de module?
+- Welke dynamische toestand leest zij?
+- Welke toestand mag zij wijzigen?
+- Welke fluxen en resultaten produceert zij?
+- Welke toestand is persistent?
+- Welke gegevens zijn uitsluitend tijdelijke workspace?
+- Welke afgeleide grootheden moeten worden vernieuwd?
+- Welke andere modules zijn noodzakelijk?
+- Welke interfaces dragen de koppeling?
+- Welke acceptatiecriteria gelden?
+
+Maak expliciet onderscheid tussen een echte procesafhankelijkheid en een toevallige afhankelijkheid van historische globale variabelen, readerstructuren of adaptercode.
+
+### 5. Onderzoek verborgen koppelingen
+
+Zoek systematisch naar:
+
+- Directe toegang tot interne HeadCalc-arrays.
+- Dubbele opslag van dezelfde fysieke toestand.
+- Gedeelde mutable global state.
+- Afgeleide hydraulische caches die verouderen.
+- Procesmodules die rechtstreeks elkaars private gegevens aanpassen.
+- Runtimebeslissingen die afhankelijk zijn van specifieke configuratiecombinaties.
+- Speciale restartcode die uitsluitend voor één combinatie bestaat.
+- Duplicatie van dezelfde behouds- of acceptatiecontrole.
+- Procesafhankelijke aannames over dagelijkse tijdstappen.
+- Onnodige afhankelijkheid van invoerbestandsvormen.
+
+Maak een dependency graph op basis van daadwerkelijke code en state ownership.
+
+Geen architectuurdiagram dat uitsluitend het gewenste ontwerp weergeeft.
+
+### 6. Eerste praktijkproef: grondbewerking, hydraulica en drainage
+
+Gebruik de inmiddels canoniek toegelaten grondbewerkingsfunctionaliteit.
+
+Onderzoek of drie gekwalificeerde modules:
+
+1. Grondbewerking/reconsolidatie.
+2. Bodemhydraulica.
+3. Drainage.
+
+zonder nieuwe combinatiespecifieke fysische productiecode kunnen samenwerken.
+
+Controleer:
+
+- Correcte dichtheidsverandering.
+- Bijwerking van hydraulische parameters.
+- Actualisering van afgeleide caches.
+- Behoud van water.
+- Correcte drainageflux.
+- Volledige transactionele state.
+- Rollback bij afwijzing.
+- Exacte relevante restart.
+
+Selecteer bestaande ondersteunde configuraties. Gebruik `SWTILL=1` met `SWBOTB=9` niet: die combinatie is expliciet uitgesloten van de huidige gebruikersscope.
+
+Wanneer compositie faalt, bepaal de precieze afhankelijkheid die ontbreekt.
+
+Repareer deze bij voorkeur via een algemeen module- of statecontract, niet via een nieuwe hardcoded configuratieroute.
+
+Behoud de oorspronkelijke fysische vergelijkingen en bestaande gekwalificeerde numerieke beleidskeuzes.
+
+### 7. Tweede praktijkproef: gewas, warmte en water
+
+Onderzoek een andere groep modules:
+
+1. Gewasontwikkeling en wortelopname.
+2. Bodemwarmte.
+3. Bodemhydraulica.
+
+Controleer of processen via dezelfde generieke time/state/result-interfaces kunnen samenwerken.
+
+Onderzoek vooral:
+
+- Wateropname en hydraulische terugkoppeling.
+- Temperatuurtoestand.
+- Historische procesgeheugens.
+- Forcing op verschillende tijdschalen.
+- Herstart.
+- Fysische en numerieke acceptatie.
+
+Gebruik een reeds ondersteunde, wetenschappelijk interpreteerbare configuratie.
+
+Voeg geen nieuwe gewasfysica toe uitsluitend voor deze architectuurproef.
+
+### 8. Maak onderscheid tussen modulekwalificatie en integratiekwalificatie
+
+Ontwikkel een risicogestuurde kwalificatiestrategie met drie niveaus.
+
+**Niveau A: modulekwalificatie**
+
+Controleer de afzonderlijke fysische vergelijkingen, grensgevallen, toestand, numerieke afgeleiden en relevante behoudswetten.
+
+**Niveau B: interfacekwalificatie**
+
+Controleer de overdracht tussen modules, state ownership, cache-invalidatie, rollback, event timing en massabehoud.
+
+**Niveau C: integrale modelkwalificatie**
+
+Gebruik een beperkte selectie representatieve historische toepassingen om het volledige systeem te controleren.
+
+Een nieuwe combinatie van ongewijzigde modules hoeft niet automatisch alle oorspronkelijke modulekwalificaties opnieuw uit te voeren.
+
+Maar nieuwe of gewijzigde interacties moeten altijd worden beoordeeld.
+
+Leg vast wanneer bestaand bewijs veilig geërfd kan worden.
+
+### 9. Beperk combinatorische explosie
+
+Maak een expliciete interactiematrix van de relevante procesmodules.
+
+Classificeer iedere interactie:
+
+- **Onafhankelijk:** geen gedeelde dynamische toestand of fluxafhankelijkheid.
+- **Eenzijdig gekoppeld:** één module levert informatie aan een andere zonder terugkoppeling.
+- **Wederzijds gekoppeld:** processen beïnvloeden dezelfde toestand of elkaars fluxen.
+- **Gedeelde toestand:** meerdere processen raken dezelfde state owner.
+- **Historisch verboden:** de oorspronkelijke implementatie ondersteunt de combinatie niet.
+- **Niet gekwalificeerd:** geldige combinatie, maar bewijs ontbreekt.
+- **Buiten gebruikersscope:** expliciet uitgesloten.
+
+Gebruik deze classificatie om nieuwe testen te selecteren.
+
+Voor onafhankelijke modules volstaan hun bestaande bewijzen plus een passende beperkte integratiecontrole.
+
+Voor eenzijdige koppelingen zijn gerichte interface- en toestandstests nodig.
+
+Voor wederzijds gekoppelde processen zijn gezamenlijke fysische en numerieke tests verplicht.
+
+Onderzoek drie- en meerweginteracties wanneer meerdere processen dezelfde toestand, flux of acceptatie beïnvloeden.
+
+Gebruik pairwise testing waar passend, maar niet als universele vervanging voor fysische integratiekwalificatie.
+
+### 10. Onderzoek de huidige admission-guards
+
+Inventariseer de configuratieafhankelijke toelatingsregels.
+
+Bepaal welke guards:
+
+- Een oorspronkelijke fysische beperking vertegenwoordigen.
+- Een werkelijk ongeldige combinatie weigeren.
+- Een nog ontbrekende moduleinterface afschermen.
+- Een niet-gekwalificeerde numerieke interactie beschermen.
+- Een inmiddels opgeheven implementatiebeperking weerspiegelen.
+- Een expliciete gebruikersscope bewaken.
+
+Verwijder guards niet uitsluitend omdat de betreffende modules afzonderlijk zijn gekwalificeerd.
+
+Een guard mag pas verdwijnen wanneer het gezamenlijke modulecontract correct is en de relevante interactie kwalificeert.
+
+Lever wel een concrete lijst van guards die door een generieke interfacecorrectie overbodig kunnen worden.
+
+### 11. Herbeoordeel native-statearchitectuur
+
+Onderzoek of de vele specifieke native-codecs noodzakelijk zijn.
+
+Maak onderscheid tussen:
+
+- Verschillende fysieke toestandstypen.
+- Verschillende procesmodi.
+- Verschillende historische invoerrepresentaties.
+- Verschillende softwareversies.
+- Uitsluitend configuratiespecifieke verpakking.
+
+Bepaal of de native state bestaat uit composities van zelfstandig versioneerbare procesdelen.
+
+Onderzoek of bestaande codecs kunnen worden hergebruikt zonder oude checkpoints ongeldig te maken.
+
+Geen grootschalige native-schemaherschrijving.
+
+Voer hooguit één kleine, bewezen nuttige consolidatie uit als die onafhankelijk kan worden gekwalificeerd.
+
+### 12. Meet de kwalificatiekosten
+
+Gebruik bestaande CI-, PR- en uitvoeringslogs.
+
+Bepaal voor een representatieve selectie van recente migratieblokken:
+
+- Tijd voor implementatie, voor zover registreerbaar.
+- Tijd voor compilatie.
+- Tijd voor modeluitvoering.
+- Tijd voor herstarttests.
+- Tijd voor broncode- en evidencecontroles.
+- Tijd voor canonical admission.
+- Herhaling van eerder gekwalificeerde werkzaamheden.
+
+Maak onderscheid tussen gemeten tijd en schattingen.
+
+Onderzoek hoeveel kwalificatie-inspanning kan worden bespaard door:
+
+1. Hergebruik van modulebewijs.
+2. Hergebruik van ongewijzigde interfacekwalificatie.
+3. Gerichte dependency-surface-tests.
+4. Minder combinatiespecifieke source/admission-logica.
+5. Representatieve integrale regressie.
+
+Versoepel geen water-, stof-, convergentie- of rollbackcriteria om testkosten te verlagen.
+
+### 13. Voer beperkte structurele verbeteringen uit
+
+Als de praktijkproeven concrete architectuurproblemen aantonen, implementeer dan één of meer kleine correcties die aantoonbaar voor meerdere procescombinaties bruikbaar zijn.
+
+Denk aan:
+
+- Een generiek mechanisme voor invalidatie van afgeleide hydraulische caches.
+- Een expliciet proces-statecontract.
+- Een gedeelde interface voor flux- en bergingsoverdracht.
+- Een generiek restartcomponent.
+- Een uniforme registratie van procesafhankelijkheden.
+- Betere dependency-gestuurde selectie van kwalificatietests.
+
+Kies op basis van de werkelijk gevonden problemen.
+
+Geen nieuwe algemene frameworklaag zonder concrete noodzaak.
+
+Geen volledige herstructurering van de Richards-kern.
+
+Alle wijzigingen moeten de bestaande RC3 en huidige canonical-functionaliteit behouden.
+
+### 14. Verhouding tot lopende migratie
+
+De lopende non-macro migratie blijft verantwoordelijk voor het toevoegen van werkelijk ontbrekende historische functionaliteit.
+
+Deze opdracht richt zich op architectuur en compositionaliteit.
+
+De twee werkstromen mogen geen dubbele implementaties uitvoeren.
+
+Wanneer een generieke interfacecorrectie noodzakelijk blijkt, stem de eigendom en integratievolgorde af via de bestaande Git-contracten.
+
+Reconcileer de actuele canonical HEAD voordat een gedeelde wijziging wordt geïntegreerd.
+
+De onafhankelijke wetenschappelijke audit, issue #1825, blijft afzonderlijk en mag niet worden gebruikt als eigen certificering van architectuurwijzigingen.
+
+### 15. Gewenste resultaten
+
+Lever minimaal:
+
+**A. ACTUAL_MODULE_MAP**
+
+Een broncodegestuurde kaart van de bestaande procesmodules, interfaces, state owners en afhankelijkheden.
+
+**B. COMPOSITION_RISK_MATRIX**
+
+Een overzicht van onafhankelijke, eenzijdig gekoppelde en wederzijds gekoppelde processen, inclusief gedeelde toestand en noodzakelijke interactietests.
+
+**C. ADMISSION_GUARD_REVIEW**
+
+Een inventaris van guards die fysisch noodzakelijk zijn, werkelijk nog ontbrekende functionaliteit afschermen of mogelijk overbodig zijn.
+
+**D. QUALIFICATION_REUSE_POLICY**
+
+Een praktisch en toetsbaar beleid voor het hergebruiken van bestaand module- en interfacebewijs.
+
+**E. TWO_EXECUTABLE_COMPOSITION_PROOFS**
+
+Twee daadwerkelijk uitgevoerde proeven op bestaande SWAP5-processen, inclusief negatieve controles, waterbehoud en restart.
+
+**F. ARCHITECTURE_IMPROVEMENTS**
+
+Alleen de bewezen noodzakelijke kleine implementatieverbeteringen, met actuele Git- en kwalificatiebewijzen.
+
+**G. RELEASE_IMPLICATIONS**
+
+Een beoordeling welke historische combinaties niet langer afzonderlijk hoeven te worden doorgerekend en welke fysische interacties juist extra kwalificatie vereisen.
+
+### 16. Eindcriteria
+
+De opdracht is geslaagd wanneer:
+
+1. De actuele SWAP5-modulegrenzen aantoonbaar zijn gereconstrueerd.
+2. Verborgen afhankelijkheden zijn geïdentificeerd en geclassificeerd.
+3. Twee onafhankelijke compositieproeven zijn uitgevoerd.
+4. De noodzakelijke interfacecontracten expliciet zijn.
+5. Bestaand bewijs veilig kan worden hergebruikt volgens controleerbare regels.
+6. Er een concrete, risicogestuurde testselectiestrategie beschikbaar is.
+7. Eventuele kleine generieke architectuurcorrecties zijn gekwalificeerd.
+8. Duidelijk is welke resterende historische combinaties nog afzonderlijke implementatie of integratiekwalificatie vereisen.
+9. De bestaande release- en migratiefuncties behouden blijven.
+
+Een positief architectuuradvies is geen automatische wetenschappelijke releasegoedkeuring.
+
+### 17. Uitvoeringswijze
+
+Werk in grote, samenhangende blokken.
+
+Gebruik:
+
+`RECONCILE → MAP → ANALYSE → TEST COMPOSITION → IDENTIFY COUPLING → IMPROVE → QUALIFY → REPORT`
+
+Stop niet na de inventarisatie.
+
+Voer de twee praktijkproeven daadwerkelijk uit.
+
+Implementeer bewezen nuttige generieke correcties waar dit binnen de bestaande contracten verantwoord is.
+
+Bewaar herstelbare Git-checkpoints.
+
+Voorkom overmatige documentatie en onnodige herhaling van bestaande kwalificaties.
+
+Respecteer de lopende non-macro ontwikkeling en de expliciete uitsluiting van actieve grondbewerking met onderrandtype 9.
+
+### 18. Centrale beslisvraag
+
+**Kan een nieuwe, fysisch geldige combinatie van reeds gekwalificeerde SWAP5-procesmodules worden uitgevoerd zonder nieuwe combinatiespecifieke productiecode, en kan de betrouwbaarheid worden aangetoond met bestaande modulecontracten en beperkte gerichte interactietests?**
+
+Als het antwoord nee is, bepaal dan precies waarom.
+
+Als het antwoord ja is, leg dan vast hoe deze werkwijze de resterende non-macro migratie versnelt en de algemene SWAP5-architectuur verbetert.
+
+Begin nu met de actuele canonical en voer de eerste broncodegestuurde modulariteitsanalyse en de eerste werkelijke compositieproef uit.
