@@ -28,6 +28,12 @@ def main():
  variants=[('original-relative-stop',original,None),('corrected-stock-stop',corrected,None),('exhaustion-negative',limit,'Mean7 constituent61 CDE stock inverse exhausted'),('negative-concentration-control',negative,'Mean7 constituent61 nonfinite/negative CDE inverse')]
  inputs={p.relative_to(a.inputs).as_posix():p.read_bytes() for p in a.inputs.rglob('*') if p.is_file()}
  text=inputs['swap.swp'].decode('cp1252')
+ original_input_inventory={k:H(v) for k,v in inputs.items()}
+ # This zero-day component links the original SDK, which does not know the
+ # later S_CONC output extension. Only its unused output list is normalized.
+ text,count=re.subn(r"(?mi)^([ \t]*INLIST_CSV[ \t]*=[ \t]*)'[^']*'",r"\1'WATBAL'",text)
+ assert count==1
+ inputs['swap.swp']=text.encode('cp1252')
  def scalar(key):
   found=re.findall(r'(?mi)^\s*'+key+r'\s*=\s*([^!\r\n]+)',text);assert len(found)==1;values=found[0].split();assert len(values)==1;return float(values[0])
  assert scalar('SWSP')==1 and scalar('FREXP')==0.9
@@ -37,6 +43,7 @@ def main():
  found=re.findall(r'(?mi)^\s*KF\s*=\s*([^!\r\n]+)',text);assert len(found)==1
  kf=list(map(float,found[0].split()));assert len(kf)==2 and all(v>0 for v in kf)
  q=dict(status='RUNNING_REAL_ORIGINAL_MEAN7_CDE_SORPTION_PROCESS_CONTRACT_NOT_ADMITTED',actual_controller_source=head,optimization=a.optimization,original_provider_sha256=H(raw),original_complete_solute_LF_sha256=H(original.encode('cp1252')),corrected_complete_solute_LF_sha256=H(corrected.encode('cp1252')),actual_driver_sha256=H((R/'tests/nomacro_drainage/mean7_constituents61_sorption_driver.f90').read_bytes()),provider_role='MIXED_ORIGINAL_SDK_WITH_ACTUALLY_RECOMPILED_CDE_MODULE_AND_DRIVER_NOT_ALL_O0_OR_O2',input_inventory={k:H(v) for k,v in inputs.items()},commands=[],contexts=[],model_days=0,full_native_model_restart_claimed=False,canonical_admission=False)
+ q.update(original_input_inventory=original_input_inventory,component_output_only_adjustment="INLIST_CSV='WATBAL' for original SDK zero-day initialization; all physical parameters and tables unchanged",full_original_output_qualified=False)
  save=lambda:(a.output/'RESULT.json').write_bytes(json.dumps(q,indent=2).encode()+b'\n');save()
  def run(cmd,cwd,label):
   start=time.perf_counter();v=subprocess.run(list(map(str,cmd)),cwd=cwd,capture_output=True,timeout=120)
