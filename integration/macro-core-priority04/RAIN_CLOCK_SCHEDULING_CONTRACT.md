@@ -39,3 +39,23 @@ original lexical amounts over0..480days; matching O0/O2 tables; actual
 node19clock context and own boundary hot/cold; then a fresh original-initial
 prefix under the new numerical input frame. Keep the prior complete own
 physical/model profile509401distinct from its numerical source translation.
+
+Qualification145..149O0/O2: full default absolute event/rate table
+bitexact to144; local table bitexact between variants. Independent Decimal
+lexical0..480dayrain integral residual5.401e-13cm. Actual old own day19
+closed source-window checkpoint continues to19.004using the explicit new
+frame, unchanged entire owner on import,3outer durations all within bounds.
+Independent inventory residual3.018e-14cm. Real1iterationnegative-control
+refusal, exact rollback/direct smaller retry and own hot/cold native pass.
+Both fractional-tail components pass while a genuinely subminimum remaining
+request is left unchanged for ordinary refusal. The prior default181unit/
+19route dependency surfaces are entirely source/object unchanged.
+
+Explicit namespace for new-frame Rutter IDs starts1000000000plus
+1000*event_index+calendar_day, disjoint from the previous source-frame
+namespace for the bounded source record count. The immutable series stores
+its declared coordinate origin and includes it in same_input. Existing
+absolute reading remains default; no old midwindow descriptor is rewritten.
+Central receipt PRIORITY04_RAIN_CLOCK_RECEIPT.json and exact full raw/source
+archive PRIORITY04_RAIN_CLOCK_EVIDENCE.zip. The next original-initial prefix
+must be new under this declared numerical frame; prior143is not relabelled.

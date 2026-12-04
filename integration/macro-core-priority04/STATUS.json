@@ -2,8 +2,8 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "OWN_ORIGINAL_PREFIX_TO_DAY19_002_QUALIFIED_CLOCK_FRAME_AND_FEASIBLE_STEP_REPAIR_PENDING",
-  "scope": "One fixed declared509401original application, completed original-initial prefix to19.002. Attempt toward65/66stopped at first actual clock refusal. No day65/66, full480dayperiod or canonical admission claim.",
+  "status": "ORIGIN_AWARE_RAIN_FRAME_AND_FEASIBLE_BOUNDARY_NATIVE_QUALIFIED_FRESH_ORIGINAL_PREFIX_PENDING",
+  "scope": "Explicit numerical rainfall coordinate origin and feasible outer-window planning. Same509401physical model. Actual original own day19boundary context, not a new original-initial long prefix or day65/66qualification.",
   "invariants_affected": [
     1,
     2,
@@ -99,7 +99,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Implement and component-check explicit origin-aware rain frame plus feasible outer tail partition. Preserve full absolute/default table, lexical rain amounts, native semantics and all original numerical budgets. Requalify own source-clock boundaries before a fresh original-initial prefix.",
+  "next_action": "Fresh original-initial509401prefix under explicit origin-aware rainfall frame, own daily/cold states, all original numerical budgets and20sperroute. Then resume this one fixed original trajectory toward65/66and stop at first actual refusal/censor/balance failure.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -1053,6 +1053,53 @@
         "actual_refusal_origin_sha256": "6f8573ac0e42df0d10b76b988ad5d9976c11632904a4159a9df75ca0e0a67a6d",
         "last_completed_boundary_sha256": "791dce7b9f71ec68449fc9dd073e5b7a34ba8d0f1f35745c0fbdff81fb7f5f30",
         "absolute_rain_table_sha256": "b920d9143d8436595f2913715c3d4ecf39ddbf11332d125e44cbb8824ab5f0de"
+      }
+    ]
+  },
+  "origin_aware_rain_clock": {
+    "receipt": "integration/macro-complete01/PRIORITY04_RAIN_CLOCK_RECEIPT.json",
+    "archive_sha256": "8f9a36629240751e631c83057bbb466b03df2f1c0a16cdfded6b1861852703cb",
+    "scope": "Explicit numerical rainfall coordinate origin and feasible outer-window planning. Same509401physical model. Actual original own day19boundary context, not a new original-initial long prefix or day65/66qualification.",
+    "statistics": [
+      {
+        "optimization": "O0",
+        "absolute_table_sha256": "b920d9143d8436595f2913715c3d4ecf39ddbf11332d125e44cbb8824ab5f0de",
+        "local_table_sha256": "89b8cf95f20d588df124cb03844942455ae5f6cf5f087131fbfab8906aafab13",
+        "independent_lexical_amount_integral_residual_cm": 5.400124791776761e-13,
+        "old_projected_event_days": 19.002000000000407,
+        "new_local_event_days": 19.002,
+        "actual_context_end_days": 19.004,
+        "actual_outer_step_durations_days": [
+          0.0019999999999988916,
+          0.0010000000000012221,
+          0.0010000000000012221
+        ],
+        "actual_context_inventory_residual_cm": -3.017258751875085e-14,
+        "own_hot_cold_inventory_residual_cm": -3.777468789156746e-14,
+        "context_native_sha256": "8b78807cdafb4c3386e330ffdbce7e3fa0091d88d96d16bc1018c72e1d12712e",
+        "own_hot_cold_native_sha256": "fef5dda87da295c49c88d40afb16a58bf944575639ad652c56b97f55b82ec53b",
+        "default_181unit_source_object_surface_unchanged": true,
+        "maximum_native_seconds": 1.35179159976542
+      },
+      {
+        "optimization": "O2",
+        "absolute_table_sha256": "b920d9143d8436595f2913715c3d4ecf39ddbf11332d125e44cbb8824ab5f0de",
+        "local_table_sha256": "89b8cf95f20d588df124cb03844942455ae5f6cf5f087131fbfab8906aafab13",
+        "independent_lexical_amount_integral_residual_cm": 5.400124791776761e-13,
+        "old_projected_event_days": 19.002000000000407,
+        "new_local_event_days": 19.002,
+        "actual_context_end_days": 19.004,
+        "actual_outer_step_durations_days": [
+          0.0019999999999988916,
+          0.0010000000000012221,
+          0.0010000000000012221
+        ],
+        "actual_context_inventory_residual_cm": -3.017258751875085e-14,
+        "own_hot_cold_inventory_residual_cm": -3.777468789156746e-14,
+        "context_native_sha256": "8b78807cdafb4c3386e330ffdbce7e3fa0091d88d96d16bc1018c72e1d12712e",
+        "own_hot_cold_native_sha256": "fef5dda87da295c49c88d40afb16a58bf944575639ad652c56b97f55b82ec53b",
+        "default_181unit_source_object_surface_unchanged": true,
+        "maximum_native_seconds": 0.5243902001529932
       }
     ]
   }
