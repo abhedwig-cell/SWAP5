@@ -48,7 +48,7 @@ Explicit AGE retained; implicit AGE pond-dryout ownership refusal retained.
 |---|---|---|
 | A | External hydraulic laws plus original AGE/CDE constituent laws | Read actual original initializer/derivative controls; independent native node laws on all retained contexts. Water alone is insufficient. |
 | B | Table→water/heat/root→AGE or groundwater-CDE, shared state and acceptance | Seven joint contexts per host/optimization, native input witnesses, coherent state refusals, complete exact cold, public discard/replay/recovery. Higher-order coupling selected rather than pairwise-only labels. |
-| C | Closed/GW AGE and GW conservative/reactive CDE, explicit/implicit, numerical heat | Existing28 full35 contexts/980 primary days/84 cold windows, original failures/interruption preserved. Reread raw archives independently. No whole-period repeat. |
+| C | Closed/GW AGE and GW conservative/reactive CDE, explicit/implicit, numerical heat and WOFOST grass | Existing28 full35 contexts/980 primary days/84 cold windows, original failures/interruption preserved. Reread raw archives independently. No whole-period repeat. |
 | C gap | Active growth or strong thermal/root-stress with external-table transport | Winter biomass remains constant despite real uptake. New combination cannot inherit Hupsel active-growth C. Select only a targeted seasonal case after archive results and exact dependency review. |
 
 Prior14 water55 and9 CDE56 providers retain complete generated source and
@@ -78,3 +78,10 @@ SWTILL1/SWBOTB9 is user-excluded, with zero tests and zero backlog entries.
 Functional coverage: PARTIAL_DENOMINATOR_UNKNOWN. Scientific: NOT_QUALIFIED.
 Fixed RC3: QUALIFIED_TECHNICAL_ONLY_FIXED_RC3. Process57 canonical admission
 remains open; neither the audit nor the selection tool is admission authority.
+
+Crop-dispatch correction: the first observer checkpoint text called these
+fixtures simple-crop based on SWCFBS0. That was incorrect. The actual immutable
+rotation is CROPTYPE2, grass SWWOFOST3. SWCFBS0 selects absence of the soil-factor
+feedback, not simple versus WOFOST. Original winter output still establishes
+constant700kg/ha biomass, real uptake and changing temperatures; no active-growth
+claim is added. ReconciliationV1 is retained; V2 records actual crop dispatch.
