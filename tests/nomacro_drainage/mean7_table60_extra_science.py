@@ -7,7 +7,9 @@ def frontend(a,prefix,source):
  raw=a.get(prefix+'/RESULT.json');q=json.loads(raw);assert q['actual_source']==source and q['compiler_executions']==q['model_executions']==q['excluded_tillage9_model_selections']==0 and not q['blocked_calls']
  assert len(q['refusals'])==48 and len(q['valid_alternatives'])==4 and len(q['positive_inputs'])==2
  for item in q['refusals']:
-  assert item['error'] and item['actual_table_sha256']
+  assert item['error']
+  if item['name'].endswith('-missing-file'):assert item['actual_table_sha256'] is None and not any(n.startswith(prefix+'/'+item['name']+'/Kavg_') for n in a.names)
+  else:assert item['actual_table_sha256']
   for name,pin in item['actual_input_inventory'].items():assert H(a.get(prefix+'/'+item['name']+'/'+name))==pin
  for item in q['valid_alternatives']:
   assert item['new_input_binding']!=item['parent_input_binding'] and item['actual_original_input_tolerance_unchanged']
