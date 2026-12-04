@@ -2,7 +2,7 @@
 
 Each native route has a hard20s wall-clock limit; no period/campaign runner.
 """
-import argparse,importlib.util,json,re,struct,subprocess,os
+import argparse,importlib.util,json,re,struct,subprocess,os,zlib
 from pathlib import Path
 from run import ROOT,FC,command,sha
 
@@ -11,6 +11,7 @@ def main():
     for key in ('cache','initial','request','build-dir','result-dir'):p.add_argument('--'+key,type=Path,required=True)
     p.add_argument('--opt',choices=['O0','O2'],required=True)
     p.add_argument('--diagnose',action='store_true')
+    p.add_argument('--diagnose-admission',action='store_true',help='IO-only snapshots of actual admission predicates')
     p.add_argument('--original-criteria',action='store_true',help='Separate original input-policy comparison; strict failure remains retained')
     p.add_argument('--root-context',type=Path,help='Exact source-backed root packet; use existing committed/substep root owner')
     p.add_argument('--surface-context',type=Path,help='Exact original demand packet; compound Rutter/Boesten/macro owner')
@@ -43,12 +44,14 @@ def main():
     dep=importlib.util.module_from_spec(spec);spec.loader.exec_module(dep)
     dep.USE_RE=re.compile(dep.USE_RE.pattern.replace(r'use\s*',r'use\b\s*'),dep.USE_RE.flags)
     result=dict(scope='Original initial112cell5domain hydraulic request; not integral weather/crop/Andelst equivalence',criteria='original-input' if a.original_criteria else 'strict-core-fixture1e-12',diagnostic_instrumentation=a.diagnose,optimization=a.opt,compiler_sha256=sha(FC),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),initial_receipt_sha256=sha(a.initial),request_receipt_sha256=sha(a.request),packet_sha256=sha(packet),request_sha256=sha(rhs),cache_sha256=sha(a.cache),objects=[],runs={},complete=False)
+    result['admission_diagnostic_instrumentation']=a.diagnose_admission
     def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     changed=set()
     rows=list(prior['objects'])
     probe='tests/macro_core/andelst_initial_case.f90';stub='tests/macro_core/science03_fmr_material_stubs.f90'
     ordered,_=dep.strict_closure(ROOT,['src/runtime/mod_fmr_root_uptake_process_binding.f90',
-        'src/adapter/mod_fmr_macropore_surface_restart_file.f90','src/adapter/mod_swap_detailed_rain_file_adapter.f90'],[stub])
+        'src/adapter/mod_fmr_macropore_surface_restart_file.f90','src/adapter/mod_swap_detailed_rain_file_adapter.f90',
+        'src/process/mod_reference_et_demand_process.f90'],[stub])
     cache={x['source'].replace('tests/macro_complete01/','tests/macro_core/'):x for x in rows[:-1]}
     labels=[x.relative_to(ROOT).as_posix() for x in ordered]
     # Reorder the verified pool topologically, inserting new codec/input owners
@@ -59,6 +62,23 @@ def main():
         if label.endswith('priority04_core_case.f90'):label='tests/macro_core/andelst_initial_case.f90'
         source=ROOT/label;body=source.read_text()
         if 'object' in old:assert sha(old['object'])==old['object_sha256']
+        if a.diagnose_admission and label.endswith('/mod_fmr_serialized_reference_backend.f90'):
+            lines=body.splitlines();generated=[];inside=False;pending=False
+            for lineno,line in enumerate(lines,1):
+                if 'logical function fmr_serialized_execution_admitted(' in line:inside=True
+                if 'result%status = KERNEL_STATUS_NOT_ADMITTED' in line:
+                    generated.append("    write(*,*)'ANDELST_ADMISSION_RETURN ',"+str(lineno))
+                if line.strip().lower().startswith('call reject_backend_trial('):
+                    generated.append("    write(*,*)'ANDELST_ADMISSION_CALL ',"+str(lineno))
+                generated.append(line)
+                if inside:
+                    s=line.strip().lower()
+                    if s.startswith(('ok =','ok=')):pending=True
+                    if pending and not s.endswith('&'):
+                        generated.append("    write(*,*)'ANDELST_ADMISSION_PREDICATE ',"+str(lineno)+',ok')
+                        pending=False
+                if 'end function fmr_serialized_execution_admitted' in line:inside=False
+            body='\n'.join(generated)+'\n';source=build/Path(label).name;source.write_text(body)
         if a.diagnose and label.endswith('/headcalc.f90'):
             marker='!     save sump voor next iteration'
             assert body.count(marker)==1
@@ -120,6 +140,37 @@ def main():
     if a.original_criteria:
         assert (out/'original-small-final.bin').read_bytes()==(out/'original-retry-final.bin').read_bytes()
         assert (out/'original-split-write-final.bin').read_bytes()==(out/'original-split-read-final.bin').read_bytes()
+    if a.surface_context:
+        original=(out/'split-checkpoint.bin').read_bytes()
+        count=(len(original)-4)//8;words=list(struct.unpack('<'+str(count)+'q',original[:-4]));tail=count-18
+        def floating(value):return struct.unpack('<q',struct.pack('<d',value))[0]
+        changes={
+          'wrong-parameter':(3,words[3]+1),'wrong-template':(15,words[15]+1),
+          'wrong-forcing':(8,words[8]+1),'wrong-version':(1,2),
+          'negative-boesten':(tail,floating(-1.0)),'nan-boesten':(tail,0x7ff0000000000001),
+          'bad-bound-flag':(tail+10,2),'bad-irrigation-flag':(tail+17,2),
+          'source-clock':(tail+9,floating(1.0)),
+          'bad-source-schema':(tail+4,3),'lost-source-history':(tail+2,0),
+          'canopy-over-capacity':(tail+3,floating(1.0)),
+          'nan-matrix':(26,0x7ff0000000000001),
+        }
+        payloads={}
+        for label,(index,value) in changes.items():
+            w=list(words);w[index]=value;body=struct.pack('<'+str(count)+'q',*w)
+            payloads[label]=body+struct.pack('<I',zlib.crc32(body))
+        body=original[:-12];payloads['truncated-shape']=body+struct.pack('<I',zlib.crc32(body))
+        corrupt=bytearray(original);corrupt[30]^=1;payloads['checksum']=bytes(corrupt)
+        for label,body in payloads.items():
+            path=out/('invalid-'+label+'.bin');path.write_bytes(body)
+            c=command([exe,packet,rhs,'native-invalid',out/'must-not-exist.bin',path,*extra],out,20)
+            result['runs']['native-'+label]=c;persist();assert c['returncode']==0 and 'ANDELST_NATIVE_REFUSAL_PASS' in c['stdout'],c
+            assert path.read_bytes()==body
+        for mode in ('native-existing','native-existing-file','native-unsupported'):
+            path=out/'split-checkpoint.bin' if mode!='native-unsupported' else out/'unsupported-must-not-exist.bin'
+            c=command([exe,packet,rhs,mode,out/'must-not-exist.bin',path,*extra],out,20)
+            result['runs'][mode]=c;persist();assert c['returncode']==0,c
+        assert (out/'split-checkpoint.bin').read_bytes()==original
+        assert not (out/'unsupported-must-not-exist.bin').exists() and not (out/'must-not-exist.bin').exists()
     result.update(complete=True,files={x.name:dict(bytes=x.stat().st_size,sha256=sha(x)) for x in out.glob('*.bin')});persist()
     (build/'build.json').write_text(json.dumps(result,indent=2)+'\n')
 if __name__=='__main__':main()

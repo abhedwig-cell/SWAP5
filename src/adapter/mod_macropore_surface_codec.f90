@@ -36,6 +36,11 @@ contains
       r%parameters%surface_irrigation_cm_per_day]
     if(any(.not.ieee_is_finite(v)))return
     if(r%canopy_storage_cm<0d0)return
+    if(r%schema==2)then
+      if(.not.r%parameters%bound)return
+      if(v(8)<0d0.or.v(8)>1d0.or.minval(v(9:13))<0d0)return
+      if(r%canopy_storage_cm>r%parameters%canopy_storage_capacity_cm)return
+    endif
     words(1:2)=transfer(v(1:2),[0_int64],2)
     words(3)=int(r%schema,int64);words(4)=transfer(v(3),0_int64)
     words(5:6)=[int(r%source_progress%schema,int64),r%source_progress%id]

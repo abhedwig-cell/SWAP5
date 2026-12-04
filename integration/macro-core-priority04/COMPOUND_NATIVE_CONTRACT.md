@@ -37,3 +37,20 @@ Because the shared container changes, preserve existing version2 standard-core
 native bytes and refusal cases in O0/O2. Reuse unchanged component evidence and
 the verified coherent object pool with public-module byte propagation; do not
 run unrelated model campaigns. Canonical and all release/science flags stay open.
+
+First executable mapping found that the committed hydraulic-view adapter listed
+the plain Boesten carrier but not its existing macro subtype. Add that exact
+known subtype to the detached-snapshot view adapter, reusing its physical parent.
+Do not broaden the view to arbitrary unknown derived types. This changes neither
+the root process nor state ownership; the original negative mapping is retained.
+
+The next composition attempt preserved the initial native compound owner but
+was refused before HeadCalc. Read-only gate tracing located the Rutter matrix
+area-partition check: it required the numeric-heat composition even without a
+heat process. Permit the existing water-only layout to use that same partition;
+actual heat still requires its existing validation. Source inspection also found
+that the substep-root guard required canopy plus heat for every macro surface
+memory route. Admit the same standard macro
+hydraulic-origin root owner with its explicit Rutter/Boesten pair without heat,
+retaining trace, no-oxygen/no-salt/no-frost/no-compensation and unsupported-store
+guards. The older qualified heat composition remains unchanged.

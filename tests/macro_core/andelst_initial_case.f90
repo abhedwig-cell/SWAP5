@@ -180,7 +180,10 @@ program andelst_initial_case
   physical%macropore%absorption_time=o_absorption_time
   call canonicalize_macropore_standard_storage(physical%macropore,1,o_z,o_dz,storage,ok)
   call require(ok,'initial native storage canonical')
-  if(index(trim(mode),'cold')==0.and.index(trim(mode),'split-read')==0)then
+  if(index(trim(mode),'cold')==0.and.index(trim(mode),'split-read')==0.and.trim(mode)/='native-invalid')then
+    if(trim(mode)=='native-unsupported')then
+      allocate(physical%micro_drought_factor_carry);physical%micro_drought_factor_carry=.5d0
+    endif
     if(compound)then
       call fmr_new_b110_boesten_macropore_committed_state(owner,509001_int64,physical,boesten_pair,0d0,ok)
     else
@@ -212,7 +215,7 @@ program andelst_initial_case
     crop_input%crop_emerged=.true.;crop_input%potential_transpiration=root_scalars(1)
     crop_input%rooted_nodes=int(root_header(2));crop_input%cumulative_root_fraction=root_fraction
     ! Map from the actual committed owner, not a copied hypothetical head array.
-    if(index(trim(mode),'cold')==0.and.index(trim(mode),'split-read')==0)then
+    if(index(trim(mode),'cold')==0.and.index(trim(mode),'split-read')==0.and.trim(mode)/='native-invalid')then
       call fmr_evaluate_committed_root_uptake(owner,root_parameters,crop_input,root_flux,root_diagnostics,root_binding)
       call require(root_binding%status==FMR_ROOT_UPTAKE_BINDING_OK,'original root process maps through committed state')
       call require(all(root_flux%root_extraction_sink==root),'original initial per-node root extraction exact')
@@ -264,6 +267,24 @@ program andelst_initial_case
   call require(status==FMR_CAUCHY3_OK,'original Cauchy resistance and first two table dates')
   write(*,*)'ANDELST_INITIAL_MAPPING_PASS ',n,nd,sum(o_dz*o_matrix_area*o_theta),sum(o_water),r(3),sum(root)
   if(trim(mode)=='mapping')stop
+  if(trim(mode)=='native-invalid')then
+    call read_native(trim(capsule),owner,status)
+    call require(status/=0.and..not.owner%ready(),'native semantic/checksum refusal preserves empty owner')
+    write(*,*)'ANDELST_NATIVE_REFUSAL_PASS ',status;stop
+  endif
+  if(trim(mode)=='native-existing')then
+    call owner%snapshot(rejected_origin,available);call require(available,'existing owner origin')
+    call read_native(trim(capsule),owner,status)
+    call require(status/=0.and.owner%ready(),'native refuses existing owner')
+    call owner%snapshot(snapshot,available);call require(available,'existing owner after refusal')
+    call surface_same(snapshot,rejected_origin,0d0)
+    write(*,*)'ANDELST_NATIVE_EXISTING_OWNER_PASS';stop
+  endif
+  if(trim(mode)=='native-existing-file'.or.trim(mode)=='native-unsupported')then
+    call write_native(trim(capsule),owner,status)
+    call require(status/=0,'native refuses existing file or unsupported store')
+    write(*,*)'ANDELST_NATIVE_WRITE_REFUSAL_PASS ',status;stop
+  endif
   if(index(trim(mode),'cold')>0.or.index(trim(mode),'split-read')>0)then
     ! A fresh process imports the exact initial FMR owner, with no legacy caches.
     call read_native(trim(capsule),owner,status)
@@ -281,6 +302,8 @@ program andelst_initial_case
   policy%solver_mass_tolerance_cm=1d-9;policy%internal_exchange_tolerance_cm=1d-9
   call backend%initialize(top);call backend%configure_macropore_policy(policy,ok)
   call require(ok,'qualified core policy')
+  if(compound)write(*,*)'ANDELST_COMPOUND_SELECTION ',p%macropore_active,p%boesten_evaporation_active, &
+    p%soil_temperature_active,template%optional_state_layout_id,config%transaction%temporal_mode
   tstart=0d0;stage_count=1
   if(index(trim(mode),'split-')>0)dt=.5d0*r(2)
   if(index(trim(mode),'split-read')>0)tstart=dt
@@ -378,6 +401,20 @@ program andelst_initial_case
   class default
     error stop 'unexpected committed owner'
   end select
+  if(compound)then
+    select type(s=>snapshot)
+    type is(fmr_b110_boesten_macropore_state_t)
+      call require(s%rutter%accepted_until()==tstart+dt,'committed canopy source clock exact')
+      call require(gross_rain==0d0.and.obs%rutter_net_rain_rate_cm_per_day==0d0,'selected first dry canopy forcing')
+      call require(s%rutter%canopy_storage()==demand_values(13).and.demand_values(13)==0d0,'independent zero canopy inventory')
+      call require(obs%boesten_evaporation_evaluated,'actual Boesten process executed')
+      call require(s%boesten_evaporation%spev>boesten_pair%spev,'committed Boesten memory actually advances')
+      write(*,*)'ANDELST_COMPOUND_OWNED_STATE ',s%boesten_evaporation%spev,s%boesten_evaporation%saev, &
+        s%rutter%canopy_storage(),s%rutter%accepted_until()
+    class default
+      error stop 'compound carrier type lost'
+    end select
+  endif
   deallocate(snapshot)
   if(index(trim(mode),'split-write')>0.and.stage==1)then
     call write_native(trim(capsule),owner,status)

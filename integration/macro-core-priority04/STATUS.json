@@ -2,7 +2,7 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "IMPLEMENTED_PERSISTED_ORIGINAL_INITIAL_CORE_ROOT_RAIN_AND_SURFACE_MAPPING_QUALIFIED_COMPOUND_RUNTIME_OPEN",
+  "status": "ORIGINAL_INITIAL_COMPOUND_RUNTIME_AND_NATIVE_QUALIFIED_INTEGRAL_TRAJECTORY_OPEN",
   "scope": "Standard macro processes in existing Richards/FMR kernel; original112cell5domain first hydraulic request qualified; no full weather/crop trajectory or experimental material-history operator.",
   "invariants_affected": [
     1,
@@ -17,16 +17,20 @@
   "interfaces_changed": [
     "Existing soil_water_solve_result_t gains explicit optional local integrated residual vector; fresh coherent caller closure required.",
     "Add standard codec and bounded native FMR envelope/standard adapter; no second solver or model runtime.",
-    "Macro acceptance refreshes full residual at actual returned heads; missing or failed fields never become zero observations."
+    "Macro acceptance refreshes full residual at actual returned heads; missing or failed fields never become zero observations.",
+    "Native version3 preserves existing Rutter/Boesten/macro owner; exact hydraulic-view subtype and water-only composition admitted without heat. Versions1/2 preserved."
   ],
   "production_delta": [
     "src/adapter/mod_fmr_macropore_restart_container.f90",
     "src/adapter/mod_fmr_macropore_standard_restart_file.f90",
+    "src/adapter/mod_fmr_macropore_surface_restart_file.f90",
     "src/adapter/mod_macropore_standard_codec.f90",
+    "src/adapter/mod_macropore_surface_codec.f90",
     "src/adapter/mod_reference_richards_legacy_binding.f90",
     "src/adapter/mod_swap_daily_weather_file_adapter.f90",
     "src/adapter/mod_swap_detailed_rain_file_adapter.f90",
     "src/legacy/b1_10_port/headcalc.f90",
+    "src/runtime/mod_fmr_process_hydraulic_view_binding.f90",
     "src/runtime/mod_fmr_serialized_reference_backend.f90",
     "src/solver/mod_soil_water_solver_contract.f90"
   ],
@@ -82,7 +86,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Compose source-backed Rutter/Boesten/substep root with standard macro in actual FMR without artificial heat; extend full compound native IO before integral day; then static crop and ordinary drainage owners.",
+  "next_action": "Audit compound history temporal/mass contract, then map original static crop and ordinary drainage before integral forcing/day trajectory.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -195,5 +199,13 @@
     "rain_routes_per_variant": 20,
     "source_and_actual_weather_surface_mapping": "First original ET/Rutter/Boesten point within8eps; maximum6.94e-18cm/day or memory; no integral period qualification.",
     "original_CRLF_reader_defect": "Terminal CR removed from parsing copy only; raw source identity exact; original canonical LF outputs and public module bytes exact O0/O2."
+  },
+  "original_andelst_compound": {
+    "receipt": "integration/macro-complete01/PRIORITY04_COMPOUND_RECEIPT.json",
+    "archive_sha256": "c79073d44c69116b71e71b59b877b16c06f401ba55114cb1ae66afd7adbbdb64",
+    "qualified": "O0/O2each25routes; all compound native bytes exact; genuine rejection/rollback/direct retry and own accepted cold restart exact.",
+    "standard_preservation": "O0/O2each18routes; all prior version2 standard and macro-off native bytes unchanged.",
+    "maximum_native_seconds": 0.867953899782151,
+    "limitation": "Initial dry window: gross/net rain and canopy stock zero; active source clock and nonzero bound demand/capacity survive exact restart. Nonzero canopy mass not qualified here."
   }
 }
