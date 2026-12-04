@@ -19,7 +19,7 @@ PARENT='5a81ad9260fffcb4a6636714314481a4a8f87633'
 QUALIFIED_DATA='402115c6b0db73acf8c6f9f514cb12dbee397036'
 QUALIFIED_METHOD_SOURCE='9233e19c2fd5c23132071fd8b06f74fcb9fe654f'
 RECEIPT_SHA256='e3c4f7744a2096ebaf3ee37fdc15d96ce950846250424dc8cdd1cdc5cdb436a1'
-SEALED='0e4d7626bbb60c3120220b838edc20d9601a32f6'
+SEALED='804ae7317a93975378255f40669f664fa68c7bde'
 SHA=lambda raw:hashlib.sha256(raw).hexdigest()
 git=lambda *args:subprocess.check_output(['git',*args],cwd=R)
 def data_source():return GitArchiveSource(R,git('rev-parse','HEAD').decode().strip())
