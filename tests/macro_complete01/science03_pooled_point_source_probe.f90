@@ -6,6 +6,7 @@ program science03_pooled_point_source_probe
   use mod_macropore_pooled_reference
   use mod_macropore_material_exchange
   use mod_macropore_pooled_point_source
+  use mod_macropore_material_point_bounds
   implicit none
   type(macropore_continuation_state_t)::state,before,badstate
   type(macropore_history_reference_config_t)::config
@@ -16,11 +17,15 @@ program science03_pooled_point_source_probe
   type(pooled_point_source_report_t)::prepared_owner,point,retry,failed
   type(macropore_material_exchange_request_t)::physical,badphysical
   type(macropore_history_reference_config_t)::badconfig
+  type(macropore_material_point_law_t)::switch_law
+  type(material_point_error_t)::switch_errors
+  type(material_point_bound_t)::switch_bound,invalid_bound
   type(pooled_point_clock_report_t)::clock
   type(pooled_reference_time_bound_t)::time_bound
   integer(int64),allocatable::words(:),after(:)
   integer::unit,bytes,cap,node,paid,panels,uses,stage,status,id,j,k
   real(real64)::gwl,remainder
+  real(real128)::coordinate_error
   character(2048)::mode
   logical::ok,capture,valid
   real(real128)::query,values(3),errors(3)
@@ -81,7 +86,8 @@ program science03_pooled_point_source_probe
     call evaluate_owned_pooled_point(owner,state,badconfig,physical,1,2,real(.1d0,real128),0._real128,failed)
     call require(.not.failed%available.and.failed%stage=='physical-owner','foreign configuration refused')
   endif
-  call evaluate_owned_pooled_point(owner,state,config,physical,1,2,real(.1d0,real128),0._real128,point)
+  coordinate_error=0;if(trim(mode)=='coordinate')coordinate_error=5.e-17_real128
+  call evaluate_owned_pooled_point(owner,state,config,physical,1,2,real(.1d0,real128),coordinate_error,point)
   write(*,'(a,3i10,2l3,1x,a)')'POINT_OWNER_RESULT ',point%status,point%work_used,owner%work_used(),point%available,owner%ready(),trim(point%stage)
   if(point%available)then
     write(*,'(a,3es27.17,3es46.36e4,i6)')'POINT_POTENTIAL ',point%point%phi,point%point%darcy,point%point%rate, &
@@ -93,8 +99,26 @@ program science03_pooled_point_source_probe
       point%law%conductivity,point%law%diameter,point%law%head_difference
     write(*,'(a,6es46.36e4)')'POINT_ERRORS ',point%law_errors%wall,point%law_errors%theta_deficit,point%law_errors%moisture_range, &
       point%law_errors%age,point%law_errors%gap,point%law_errors%head_difference
-    if(cap==20000)then
-      call evaluate_owned_pooled_point(owner,state,config,physical,1,2,real(.1d0,real128),0._real128,failed)
+    if(trim(mode)=='switch')then
+      ! Separate arithmetic control; it is not a changed hydraulic source
+      ! view accepted by the owner. Its three point visits are counted below.
+      switch_law=point%law;switch_errors=point%law_errors
+      switch_law%conductivity=switch_law%conductivity*point%point%phi/point%point%darcy
+      call evaluate_bounded_material_point(switch_law,switch_errors,switch_bound,20000-owner%work_used())
+      call require(switch_bound%available.and.switch_bound%winner==0,'uncertain max switch')
+      call evaluate_bounded_material_point(switch_law,switch_errors,invalid_bound,0)
+      call require(.not.invalid_bound%available.and.invalid_bound%work_used==1.and.invalid_bound%status==2.and. &
+        invalid_bound%rate==0,'arithmetic zero-budget refusal')
+      switch_errors%age=-1
+      call evaluate_bounded_material_point(switch_law,switch_errors,invalid_bound,20000-owner%work_used()-2)
+      call require(.not.invalid_bound%available.and.invalid_bound%work_used==1.and.invalid_bound%rate==0,'negative uncertainty refused')
+      call require(owner%work_used()+3<=20000,'source plus independent arithmetic control visits')
+      write(*,'(a,es27.17,3es27.17,3es46.36e4,2i10)')'POINT_SWITCH ',switch_law%conductivity, &
+        switch_bound%phi,switch_bound%darcy,switch_bound%rate,switch_bound%phi_error,switch_bound%darcy_error, &
+        switch_bound%rate_error,switch_bound%winner,owner%work_used()+3
+    endif
+    if(cap==20000.and.trim(mode)/='switch')then
+      call evaluate_owned_pooled_point(owner,state,config,physical,1,2,real(.2d0,real128),0._real128,failed)
       call require(.not.failed%available.and.failed%status==2.and.owner%work_used()==20001,'owner cannot reset source counter')
       call require(failed%point%rate==0.and.failed%reference_now==0,'no partial source output')
       write(*,'(a,i10,1x,a)')'POINT_SECOND_REFUSED ',owner%work_used(),trim(failed%stage)

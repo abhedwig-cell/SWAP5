@@ -29,11 +29,17 @@ def run(opt):
     r.update(executable=str(exe),executable_sha256=sha(exe),link_response=str(rsp),link_response_sha256=sha(rsp))
     owner=json.loads((ROOT/'pooled-reference-publication'/f'{opt}-result.json').read_text());capsule=Path(owner['input'])
     assert sha(capsule)==owner['input_sha256'];r.update(input=str(capsule),input_sha256=sha(capsule))
-    for mode in ('phi','darcy','guards'):
+    for mode in ('phi','darcy','guards','coordinate','switch'):
         out=dest/mode;out.mkdir();trial=command([exe,capsule,'0','20000','1','256',mode],out);r['runs'][mode]=trial;persist()
         assert trial['returncode']==0 and trial['seconds']<20,trial
         assert (out/'own-component.bin').read_bytes()==capsule.read_bytes()
         print(opt,mode,trial['stdout'],flush=True)
+    cold=dest/'cold';cold.mkdir();r['cold']=command([exe,dest/'phi/own-component.bin','0','20000','1','256','phi'],cold);persist()
+    assert r['cold']['returncode']==0 and r['cold']['stdout']==r['runs']['phi']['stdout'] and (cold/'own-component.bin').read_bytes()==capsule.read_bytes(),r['cold']
+    late=dest/'late';late.mkdir();r['late']=command([exe,capsule,'0','18985','1','256','phi'],late);persist()
+    assert r['late']['returncode']==0 and (late/'own-component.bin').read_bytes()==capsule.read_bytes(),r['late']
+    retry=late/'retry';retry.mkdir();r['retry']=command([exe,late/'own-component.bin','0','20000','1','256','phi'],retry);persist()
+    assert r['retry']['returncode']==0 and r['retry']['stdout']==r['runs']['phi']['stdout'] and (retry/'own-component.bin').read_bytes()==capsule.read_bytes(),r['retry']
     r.update(production_dispatch_changed=False,current198_runtime_integration=False,original_periods_launched=0,full_macro_goal_achieved=False)
     for p in (dest/'result.json',RAW/f'{opt}-result.json'):p.write_text(json.dumps(r,indent=2)+'\n')
 if __name__=='__main__':run(sys.argv[1])

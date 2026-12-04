@@ -36,7 +36,7 @@ module mod_macropore_pooled_point_source
 contains
   pure logical function owner_ready(self)
     class(pooled_point_source_owner_t),intent(in)::self
-    owner_ready=self%valid
+    owner_ready=self%valid.and.self%used<=self%limit
   end function
   pure integer function owner_work(self)
     class(pooled_point_source_owner_t),intent(in)::self
@@ -119,7 +119,7 @@ contains
     type(pooled_point_source_report_t)::local
     type(reference_disc_t)::theta,range,gap,age,wall,head,Csum
     real(real128)::radius,shift,qday,sigma,delta
-    real(real64)::total,begin64,theta64,ts64,tr64,h64
+    real(real64)::total,theta64,ts64,tr64,h64
     integer::before,fee,d
     result=pooled_point_source_report_t();local=pooled_point_source_report_t();before=owner%used
     if(.not.owner%valid)return
@@ -185,11 +185,13 @@ contains
       real(physical%diameter_cm(node),real128)*reference_disc_power(1._real128-Csum/real(physical%height_cm(node),real128),.5_real128)
     head=reference_disc(real(physical%macro_head_bottom_cm(domain,node),real128))- &
       reference_disc(height,height_error)-real(physical%matrix_head_cm(node),real128)
-    total=sum(candidate%volume_domain_cp(:,node));h64=real(height,real64);begin64=real(clock%birth_day,real64)
+    total=sum(candidate%volume_domain_cp(:,node));h64=real(height,real64)
     local%law%wall=4*physical%nominal_wall_fraction(domain,node)/physical%diameter_cm(node)*sqrt(1-total/physical%height_cm(node))
     local%law%smax=physical%sorptivity_max(node);local%law%alpha=physical%sorptivity_alpha(node)
     local%law%theta_deficit=ts64-theta64;local%law%moisture_range=ts64-tr64
-    local%law%age=physical%candidate_day-begin64
+    ! Preserve the positive age before converting to the incumbent leaf's
+    ! scalar kind; rounding the absolute birth day first can erase a newborn.
+    local%law%age=real(age%c,real64)
     local%law%gap=ts64-theta64+owner%current(node)%reference-birth%reference
     local%law%parallel=physical%parallel_factor(node);local%law%shape=physical%shape_factor(node)
     local%law%nominal=physical%nominal_wall_fraction(domain,node);local%law%conductivity=physical%conductivity_cm_per_day(node)
