@@ -172,4 +172,4 @@ def describe(directory, selectors=None, original_output=True):
                 native_magic='S5WMT060', input_tag='S5KAV060',
                 parameter_owner='original-static-MOD_Kavg_Szym',
                 dynamic_state_owner='existing-water-owner',
-                immutable_table_sha256=table.sha256, project_dispatch_opened=False)
+                immutable_table_sha256=table.sha256, experimental_dispatch_requires_native_binding=True)
