@@ -2737,10 +2737,29 @@
     "original_periods_launched": 0
   },
   "science03_current_group_series": {
+    "archive": "SCIENCE03_CURRENT_GROUP_SERIES_EVIDENCE.zip",
+    "sha256": "19c162eab4308c644099f2f582b180df2592351f951b96d32081cd995018f51a",
+    "bytes": 266843,
+    "logical_files": 40,
+    "new_blobs": 22,
+    "external_files": 10,
+    "verification": "All actual new/external members read and SHA256-checked; all owner archives SHA256-checked.",
+    "full_macro_goal_achieved": false,
     "contract": "SCIENCE03_CURRENT_GROUP_SERIES_CONTRACT.md",
-    "implemented": false,
-    "next_action": "One independent N40 analytic-tail discrimination on the same original current group; no physical/native integration or global cap reset.",
+    "qualification": "SCIENCE03_CURRENT_GROUP_SERIES_QUALIFICATION.json",
+    "implemented": true,
+    "native_implementation": false,
+    "coefficient_order": 40,
+    "coefficient_preparation_work": 5592,
+    "selected_windows": 33,
+    "selected_plus_fresh_oracle_work": 16486,
+    "standalone_tiny_limit_control_work": 7465,
+    "literal_tiny_delta": "1e-400",
+    "literal_tiny_reference": "2.58859811025677e-401",
+    "literal_tiny_allowance": "8.45e-419",
     "complete_flux_quadrature_qualified": false,
-    "full_macro_goal_achieved": false
+    "whole_coupled_source_qualified": false,
+    "original_periods_launched": 0,
+    "next_action": "Bound the complex smooth-branch spatial integrand using the qualified current-group reference; then qualify native typed ownership and complete-source work, without treating imported source values as free."
   }
 }

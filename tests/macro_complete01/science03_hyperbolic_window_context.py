@@ -13,8 +13,9 @@ from derive_science03_pooled_outer_enclosure import Enclosure,Disc,Unsupported
 def m(x):return mp.mpf(x.numerator)/x.denominator if isinstance(x,F) else mp.mpf(x)
 
 class HyperbolicWindow:
-    def __init__(self,input_bytes,text):
-        data=parse(input_bytes);o=Enclosure(text)
+    def __init__(self,input_bytes,text,limit=20000):
+        assert 1<=limit<=20000
+        data=parse(input_bytes);o=Enclosure(text,limit)
         raw=[]
         for i in range(0,len(data['frames']),2):
             group=data['frames'][i:i+2];t0,t1=map(F.from_float,group[0]['time'][:2]);domains=[]
