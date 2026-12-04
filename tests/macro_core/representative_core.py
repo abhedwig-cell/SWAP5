@@ -2,11 +2,11 @@
 Generated fixture changes geometry/forcing and assertions only, never production physics.
 All original per-leaf inventory and full returned-head residual guards are retained.
 """
-import argparse, json, subprocess
+import argparse, importlib.util, json, re, subprocess
 from pathlib import Path
 from run import ROOT, FC, command, sha
 
-def fixture():
+def fixture(diagnostic=False):
  s=(ROOT/'tests/macro_core/priority04_core_case.f90').read_text()
  def swap(old,new,count=1):
   nonlocal s
@@ -66,25 +66,54 @@ def fixture():
   end subroutine
 '''
  s=s.replace('contains\n','contains\n'+extra,1)
+ if diagnostic:s=s.replace("  call require(ok,'public iteration selected')","  call require(ok,'public iteration selected')\n  policy%emit_stage_diagnostics=.true.")
  return s
 
 def main():
  p=argparse.ArgumentParser()
  for k in ('cache','build-dir','result-dir'):p.add_argument('--'+k,type=Path,required=True)
+ p.add_argument('--diagnostic',action='store_true')
+ p.add_argument('--cells',type=int,choices=(2,4,8),default=2)
  a=p.parse_args();prior=json.loads(a.cache.read_text());assert prior['complete'] and prior['compiler_sha256']==sha(FC)
  build=a.build_dir.resolve();out=a.result_dir.resolve()
  for d in (build,out):
   assert ROOT not in d.parents and d!=ROOT;d.mkdir(parents=True,exist_ok=False)
  flags=[x for x in prior['flags'] if not x.startswith(('-I','-J'))]+['-I'+str(build)]+[x for x in prior['flags']if x.startswith('-I')]+['-J'+str(build)]
- generated=build/'representative_core.f90';generated.write_text(fixture())
+ generated=build/'representative_core.f90';generated.write_text(fixture(a.diagnostic))
  r=dict(complete=False,scientific_pass=False,compiler_sha256=sha(FC),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),cache_sha256=sha(a.cache),flags=flags,objects=[],runs={},fixture_template_sha256=sha(ROOT/'tests/macro_core/priority04_core_case.f90'),generated_source_sha256=sha(generated),predeclaration_sha256=sha(ROOT/'integration/macro-core-priority04/REPRESENTATIVE_CORE_CASES.json'),native_limit_seconds=20)
  (out/'representative_core.f90').write_bytes(generated.read_bytes())
  def persist():(out/'result.json').write_text(json.dumps(r,indent=2)+'\n')
- for old in prior['objects'][:-1]:
-  label=old['source'].replace('tests/macro_complete01/','tests/macro_core/')
-  assert sha(ROOT/label)==old['source_sha256'],label
+ spec=importlib.util.spec_from_file_location('deps',ROOT/'tests/support/augment_bartholomeus_backend_sources.py')
+ dep=importlib.util.module_from_spec(spec);spec.loader.exec_module(dep)
+ dep.USE_RE=re.compile(dep.USE_RE.pattern.replace(r'use\s*',r'use\b\s*'),dep.USE_RE.flags)
+ changed=set();includes=[Path(x[2:])for x in prior['flags']if x.startswith('-I')]
+ for i,old in enumerate(prior['objects'][:-1]):
+  label=old['source'].replace('tests/macro_complete01/','tests/macro_core/');source=ROOT/label
+  assert sha(source)==old['source_sha256'],label
   assert sha(old['object'])==old['object_sha256'],label
-  r['objects'].append(dict(old,recompiled=False))
+  body=source.read_text();snapshot=build/source.name
+  if label.endswith('science03_fmr_material_stubs.f90'):
+   real=lambda x:repr(float(x))+'d0'
+   h=10/a.cells
+   body=body.replace('integer, parameter :: numnod = 2',f'integer, parameter :: numnod = {a.cells}')
+   body=body.replace('integer, parameter :: macp = 4',f'integer, parameter :: macp = {max(4,a.cells)}')
+   for field,values in [('z(numnod)',[-(j+.5)*h for j in range(a.cells)]),('dz(numnod)',[h]*a.cells),('disnod(numnod+1)',[.5*h]+[h]*a.cells)]:
+    body=re.sub(r'(real\(8\), parameter :: '+re.escape(field)+r' = )[^\n]+',lambda m:m[1]+'['+','.join(real(x)for x in values)+']',body)
+   snapshot.write_text(body)
+  imports={m.lower()for m in dep.USE_RE.findall(body)}
+  if not snapshot.exists() and not imports&changed:
+   r['objects'].append(dict(old,recompiled=False));continue
+  if not snapshot.exists():snapshot.write_bytes(source.read_bytes())
+  obj=build/(str(i).zfill(3)+'-'+source.stem+'.o');limit=60 if 'serialized_reference_backend' in label else 20
+  c=command([FC,*flags,'-c',snapshot,'-o',obj],build,limit)
+  row=dict(source=label,source_sha256=sha(snapshot),compiled_snapshot=str(snapshot),compile=c,recompiled=True)
+  r['objects'].append(row);persist();assert c['returncode']==0,c
+  row.update(object=str(obj),object_sha256=sha(obj),modules={})
+  for name in (m.lower()for m in dep.MODULE_RE.findall(body)):
+   before=next(x/(name+'.mod')for x in includes if(x/(name+'.mod')).exists());after=build/(name+'.mod')
+   row['modules'][name]=dict(before=sha(before),after=sha(after))
+   if sha(before)!=sha(after):changed.add(name)
+ r['changed_public_modules']=sorted(changed)
  for source in (ROOT/'src/runtime/mod_fmr_macropore_core_profile.f90',generated):
   obj=build/(source.stem+'.o');c=command([FC,*flags,'-c',source,'-o',obj],build,20)
   r['objects'].append(dict(source=str(source),source_sha256=sha(source),compile=c));persist();assert c['returncode']==0,c
@@ -98,6 +127,9 @@ def main():
   except subprocess.TimeoutExpired as e:
    r['censor']=dict(route=key,limit_seconds=20,stdout=str(e.stdout),stderr=str(e.stderr));persist();raise
   r['runs'][key]=c;persist();assert c['returncode']==0,(key,c)
+ if a.cells!=2:
+  execute('grid-'+str(a.cells),'refine',4,a.cells,out/'grid-final.bin')
+  r.update(complete=True,scientific_pass=False,scope='Single predeclared grid member; compound comparison remains external',files={'grid-final.bin':dict(sha256=sha(out/'grid-final.bin'))});persist();return
  for case in ('profile-contract','exchange','rain','reject-retry','drainage'):execute(case,case)
  def rows(key):return[x.strip()for x in r['runs'][key]['stdout'].splitlines()if x.strip().startswith(('PRIORITY04_CORE_STATE','PRIORITY04_PAIRED_WATER','PPA_WU05A8_FMR_MACRO_TRIAL|'))]
  assert rows('rain')==rows('reject-retry'),'direct smaller retry differs'
@@ -106,7 +138,7 @@ def main():
   execute(modes[0],modes[0],checkpoint,hot);execute(modes[1],modes[1],checkpoint,cold)
   assert hot.read_bytes()==cold.read_bytes(),label
  stocks={}
- for steps,nodes in ((1,2),(2,2),(4,2),(4,4),(4,8)):
+ for steps,nodes in ((1,2),(2,2),(4,2)):
   key=f'refine-{steps}-{nodes}';execute(key,'refine',steps,nodes,out/(key+'.bin'))
   line=next(x for x in r['runs'][key]['stdout'].splitlines()if 'PRIORITY04_REFINED_STATE' in x)
   vals=line.split();stocks[key]=[float(vals[3]),float(vals[4])]
