@@ -248,9 +248,11 @@ def enabled(project):
  if q is None:return False
  from coefficient56_sorption_polish import POLICY as SORPTION_POLICY,require_project as require_sorption
  from coefficient57_stagnation_polish import POLICY as STAGNATION_POLICY,require_project as require_stagnation
- if project.soil_table_policy not in (POLICY,SORPTION_POLICY,STAGNATION_POLICY):raise ValueError('External coefficient input requires explicit corrected coefficient policy')
+ from coefficient58_cde_source import POLICY as CALENDAR_POLICY,selected as calendar_selected
+ if project.soil_table_policy not in (POLICY,SORPTION_POLICY,STAGNATION_POLICY,CALENDAR_POLICY):raise ValueError('External coefficient input requires explicit corrected coefficient policy')
  if project.soil_table_policy==SORPTION_POLICY:require_sorption(project)
  if project.soil_table_policy==STAGNATION_POLICY:require_stagnation(project)
+ if project.soil_table_policy==CALENDAR_POLICY:calendar_selected(project)
  if project.time_step_policy!='original-adaptive-day-seed-v1':raise ValueError('External coefficient composition requires original adaptive time policy')
  return True
 
@@ -276,7 +278,10 @@ def metadata(project):
  process=process_selection(project)
  if process is not None:
   from coefficient57_process import __file__ as process_file
-  result['process57']=dict(process,backend_sha256=H(Path(process_file).read_bytes()))
+  if process['input_domain']>=5800:
+   from coefficient58_calendar import __file__ as calendar_file
+   result['process58']=dict(process,dispatcher_sha256=H(Path(process_file).read_bytes()),backend_sha256=H(Path(calendar_file).read_bytes()))
+  else:result['process57']=dict(process,backend_sha256=H(Path(process_file).read_bytes()))
  return result
 
 

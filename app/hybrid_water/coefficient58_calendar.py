@@ -33,3 +33,12 @@ def descriptor(selectors,boundary,text):
  if fmt not in (0,1,2,3) or precision is not None and not 5<=precision<=12:raise ValueError('Unqualified external calendar58 output representation')
  identity=('G' if bottom==1 else 'C')+('A' if kind==2 else 'C')+('C' if clock else 'I')
  return dict(kind='age' if kind==2 else 'groundwater_cde' if bottom==1 else 'closed_cde',input_domain=(5802 if clock else 5801) if kind==2 else (5804 if clock else 5803),native_codec='S5'+identity+'058',input_tag='S5CFXA58' if kind==2 else 'S5CFXC58',physical_state_owner='existing-original-AGE' if kind==2 else 'existing-original-CDE',calendar_state_owner='existing-original-AGE-calendar' if kind==2 else 'existing-original-CDE-clock' if clock else 'existing-original-CDE-interval',clock=clock,perstep=perstep,month=month,dates=dates,nprintday=npd,requested_period=period,new_physical_store=False,physical_equations_changed=False)
+
+
+def selection(project):
+ if not getattr(project,'original_output',False) or project.macro or not project.input_directory:return None
+ from external_coefficients55 import selection as inputs
+ q=inputs(project.input_directory,original_output=project.original_output)
+ if q is None:return None
+ from pathlib import Path
+ return descriptor(q['selectors'],dict(SWBOTB=q['bottom']),(Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252'))

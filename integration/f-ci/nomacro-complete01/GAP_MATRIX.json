@@ -6091,15 +6091,16 @@
     "admission_receipt": "COEFFICIENT57_MERGE_RECEIPT_V1.json"
   },
   "external_calendar58_current_work": {
-    "status": "DESCRIPTOR_AND_PROSPECTIVE_SELECTION_ONLY_NOT_ACTIVATED_OR_QUALIFIED",
+    "status": "EXPERIMENTAL_DISPATCH_AND_EXACT_CDE_SOURCE_COMPOSITION_IMPLEMENTED_UNQUALIFIED",
     "actual_parent": "e3ec4954002fdb4e2e33f6315ccd156981a76cdf",
     "parent_admission_data": "244933cbd6c15ba454f34bb7332114f684400ae6",
-    "prospective_selection": "COEFFICIENT58_PROSPECTIVE_CALENDAR_SELECTION_V2.md",
+    "prospective_selection": "COEFFICIENT58_PROSPECTIVE_CALENDAR_SELECTION_V3.md",
     "physical_timestep_dependency": "Original NPRINTDAY affects dtEventPrint; new joint time/native evidence required",
     "compiler_executions": 0,
     "model_executions": 0,
     "canonical_admission": false,
-    "excluded_tillage9_model_periods": 0
+    "excluded_tillage9_model_periods": 0,
+    "native_source_interface_feedback": "PENDING_SOURCE_ONLY_AND_ORIGINAL_INPUT_VALIDATION"
   },
   "last_reconciled_head": "e3ec4954002fdb4e2e33f6315ccd156981a76cdf"
 }
