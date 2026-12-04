@@ -33,8 +33,16 @@ module mod_macropore_pooled_reference
     integer::status=0,work_used=0,panels=0,range_panels=0,maximum_depth=0
     real(real64)::reference=0,error_allowance=0
   end type
+  type,public::pooled_reference_publication_report_t
+    logical::valid=.false.,reference_published=.false.
+    character(32)::failure_stage='input-contract'
+    integer::status=0,work_used=0,source_work=0,reconstructed_nodes=0
+    real(real64)::maximum_reference_error=0
+    type(pooled_reference_enclosure_report_t),allocatable::clocks(:)
+  end type
   public::prepare_pooled_reference,evaluate_pooled_reference_point,evaluate_pooled_reference_rule
   public::evaluate_pooled_reference_enclosed
+  public::complete_pooled_reference_candidate
   interface
     module subroutine evaluate_pooled_reference_enclosed(context,query_day,absolute_tolerance,result,work_limit,panel_limit)
       type(pooled_reference_context_t),intent(in)::context
@@ -43,6 +51,13 @@ module mod_macropore_pooled_reference
       type(pooled_reference_enclosure_report_t),intent(out)::result
       integer,intent(in)::work_limit
       integer,intent(in),optional::panel_limit
+    end subroutine
+    module subroutine complete_pooled_reference_candidate(candidate,config,expected_day,expected_theta,result,work_limit)
+      type(macropore_continuation_state_t),intent(inout)::candidate
+      type(macropore_history_reference_config_t),intent(in)::config
+      real(real64),intent(in)::expected_day,expected_theta(:)
+      type(pooled_reference_publication_report_t),intent(out)::result
+      integer,intent(in)::work_limit
     end subroutine
   end interface
 contains
