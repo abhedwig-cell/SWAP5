@@ -82,6 +82,8 @@ def inspect(directory, *, original_output=None):
     selected = switches(text)
     from external_coefficients55 import selection as coefficient_selection
     coefficient=coefficient_selection(directory,selected,original_output)
+    from mean7_table60 import describe as describe_mean7
+    mean7=describe_mean7(directory,selected,original_output)
     from original_ria12 import selection as ria12_selection
     from original_ria12_boundary import selection as ria12_boundary_selection
     from original_ria12_thermal import selection as ria12_thermal_selection
@@ -113,6 +115,7 @@ def inspect(directory, *, original_output=None):
                      SWDIVIDE={0,1}, SWRAIN={0,1,2,3}, SWCFBS={0,1}, SWREDU={0, 1, 2},
                      SWKMEAN=set(range(1,7)), SWINCO={1, 2, 3}, SWBBCFILE={0, 1})
     if coefficient is not None:mandatory['SWSOPHY']={-1}
+    if mean7 is not None:mandatory['SWKMEAN']={7}
     from extended_drainage import describe as describe_extended_drainage
     extended=describe_extended_drainage(directory,selected,original_output)
     if extended is not None:mandatory['SWDRA']={2}
@@ -148,6 +151,7 @@ def inspect(directory, *, original_output=None):
                    SWMETDETAIL={0,1}, SWDIVIDE={0,1}, SWRAIN={0,1,2,3}, SWCFBS={0,1}, SWVAPOR={0,1},
                    SWRUNON={0,1}, SWPONDMX={0,1}, SWIRGFIL={0,1}, SWFROST={0,1})
     if coefficient is not None:allowed['SWSOPHY']={-1}
+    if mean7 is not None:allowed['SWKMEAN']={7}
     from prescribed_head_flux_boundary import selection as paired_boundary_selection
     paired_boundary=paired_boundary_selection(directory,original_output)
     if paired_boundary is None:
@@ -362,6 +366,8 @@ def inspect(directory, *, original_output=None):
         raise ValueError('Unsupported original grid size')
     report=dict(inputs=inputs, start_date=start, end_date=end, nodes=nodes,
                 solute=selected['SWSOLU']==1, selectors=selected, boundary=boundary)
+    if mean7 is not None:
+        report['mean7_table60']=dict(policy=mean7['policy'],filename=mean7['filename'],table_sha256=mean7['table'].sha256,heads=mean7['table'].numh,index_policy=mean7['table'].log81)
     if extended is not None:report['extended_drainage']=extended
     if tillage is not None:report['active_tillage43']=tillage
     if selected['SWSOLU']==2:report['age']=True
@@ -474,6 +480,8 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
     require_tillage(project)
     from external_coefficients55 import enabled as coefficient_enabled
     coefficient_enabled(project)
+    from mean7_table60_native import enabled as mean7_enabled
+    mean7_enabled(project)
     from coefficient55_water_polish import require_project as require_coefficient_polish
     require_coefficient_polish(project)
     from coefficient55_affine_polish import require_project as require_coefficient_affine
