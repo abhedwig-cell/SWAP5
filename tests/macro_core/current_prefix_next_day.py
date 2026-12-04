@@ -5,14 +5,14 @@ from run import command,sha
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--prefix',type=Path,required=True);p.add_argument('--result-dir',type=Path,required=True);a=p.parse_args()
- d=json.loads(a.prefix.read_text());assert d['complete'] and d['macro_hydraulic_profile']['name']=='matrix-origin-initial'
+ d=json.loads(a.prefix.read_text());assert d['complete'] and d['macro_hydraulic_profile']['name']in('matrix-origin-initial','manual-gradient-initial')
  assert sha(d['executable'])==d['executable_sha256']
  for row in d['objects']:assert sha(row['object'])==row['object_sha256']
  out=a.result_dir.resolve();out.mkdir(parents=True,exist_ok=False)
  argv=list(d['runs']['forcing-window-day']['argv']);assert len(argv)==28
  argv[3]='forcing-window-day-cold-next';argv[4]=str(out/'next-day.bin');argv[5]=str(a.prefix.parent/'day-boundary-checkpoint.bin')
- argv[21]='next-day';argv[22]=str(out/'day2.bin');argv[27]='matrix-origin-native'
- result=dict(scope='Actual current509201profile from owned original-initial day1checkpoint to2.002, authentic rain/calendar/ET and own day2cold continuation. No transferred old-profile prefix.',optimization=d['optimization'],prefix_receipt_sha256=sha(a.prefix),runs={},complete=False)
+ argv[21]='next-day';argv[22]=str(out/'day2.bin');argv[27]=d['macro_hydraulic_profile']['name'].rsplit('-',1)[0]+'-native'
+ result=dict(scope='Actual declared-current-profile from owned original-initial day1checkpoint to2.002, authentic rain/calendar/ET and own day2cold continuation. No transferred old-profile prefix.',parameter_id=d['macro_hydraulic_profile']['parameter_id'],optimization=d['optimization'],prefix_receipt_sha256=sha(a.prefix),runs={},complete=False)
  def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
  def execute(label,args):
   try:c=command(args,out,20)

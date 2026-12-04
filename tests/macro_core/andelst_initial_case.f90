@@ -381,12 +381,20 @@ program andelst_initial_case
     call require(status/=0,'native refuses existing file or unsupported store')
     write(*,*)'ANDELST_NATIVE_WRITE_REFUSAL_PASS ',status;stop
   endif
-  if(trim(macro_hydraulic_profile)=='matrix-origin-initial')then
+  if(trim(macro_hydraulic_profile)=='matrix-origin-initial'.or.trim(macro_hydraulic_profile)=='manual-gradient-initial')then
     p%macropore%rate_template%matrix_origin_conductivity=.true.;p%parameter_set_id=509201_int64
+    if(index(trim(macro_hydraulic_profile),'manual-gradient')==1)then
+      p%macropore%rate_template%unsaturated%entry_head_gate=.false.;p%parameter_set_id=509301_int64
+    endif
   endif
   if(index(trim(mode),'cold')>0.or.index(trim(mode),'split-read')>0)then
     if(trim(macro_hydraulic_profile)=='matrix-origin-native')then
       p%macropore%rate_template%matrix_origin_conductivity=.true.;p%parameter_set_id=509201_int64
+    else if(trim(macro_hydraulic_profile)=='manual-gradient-transfer')then
+      p%macropore%rate_template%matrix_origin_conductivity=.true.;p%parameter_set_id=509201_int64
+    else if(trim(macro_hydraulic_profile)=='manual-gradient-native')then
+      p%macropore%rate_template%matrix_origin_conductivity=.true.;p%parameter_set_id=509301_int64
+      p%macropore%rate_template%unsaturated%entry_head_gate=.false.
     endif
     ! A fresh process imports the exact initial FMR owner, with no legacy caches.
     call read_native(trim(capsule),owner,status)
@@ -396,12 +404,18 @@ program andelst_initial_case
     call require(status==0,'write original initial native state')
   endif
   if(len_trim(macro_hydraulic_profile)>0)then
-    call require(index(trim(mode),'cold')>0.or.trim(macro_hydraulic_profile)=='matrix-origin-initial', &
+    call require(index(trim(mode),'cold')>0.or.trim(macro_hydraulic_profile)=='matrix-origin-initial'.or. &
+      trim(macro_hydraulic_profile)=='manual-gradient-initial', &
       'explicit matrix-origin profile uses declared initial/native context')
     call require(trim(macro_hydraulic_profile)=='matrix-origin-transfer'.or. &
-      trim(macro_hydraulic_profile)=='matrix-origin-native'.or.trim(macro_hydraulic_profile)=='matrix-origin-initial', &
+      trim(macro_hydraulic_profile)=='matrix-origin-native'.or.trim(macro_hydraulic_profile)=='matrix-origin-initial'.or. &
+      trim(macro_hydraulic_profile)=='manual-gradient-transfer'.or.trim(macro_hydraulic_profile)=='manual-gradient-native'.or. &
+      trim(macro_hydraulic_profile)=='manual-gradient-initial', &
       'known matrix-origin hydraulic profile')
     p%macropore%rate_template%matrix_origin_conductivity=.true.;p%parameter_set_id=509201_int64
+    if(index(trim(macro_hydraulic_profile),'manual-gradient')==1)then
+      p%macropore%rate_template%unsaturated%entry_head_gate=.false.;p%parameter_set_id=509301_int64
+    endif
     write(*,*)'ANDELST_HYDRAULIC_PROFILE ',trim(macro_hydraulic_profile),p%parameter_set_id
   endif
   config%transaction%temporal_mode=TX_TEMPORAL_EXTERNAL_FULL_HALF
@@ -438,7 +452,8 @@ program andelst_initial_case
     endif
     if(day_boundary)then
       stage_count=ceiling(1.002d0/maximum_outer_step)+4
-      if(trim(macro_hydraulic_profile)=='matrix-origin-initial')call prepare_daily_window(0d0)
+      if(trim(macro_hydraulic_profile)=='matrix-origin-initial'.or.trim(macro_hydraulic_profile)=='manual-gradient-initial') &
+        call prepare_daily_window(0d0)
       if(index(trim(mode),'cold')>0)then
         tstart=1d0;transition_started=.true.;stage_count=1
         if(next_original_day)then

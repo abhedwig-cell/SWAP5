@@ -114,6 +114,12 @@ def main():
           archive_sha256=cp['archive']['sha256'],scope=cp['scope'],statistics=cp['statistics'],later_refusal=cp['later_refusal'])
         d['status']='CURRENT_K_PROFILE_ORIGINAL_INITIAL_PREFIX_AND_OWN_RESTARTS_QUALIFIED_ENTRY_LAW_FAILURE_REMAINS'
         d['next_action']=cp['next_batch']
+    manual=LEGACY/'PRIORITY04_MANUAL_DARCY_RECEIPT.json'
+    if manual.exists():
+        md=read(manual);d['manual_darcy_variant']=dict(receipt='integration/macro-complete01/'+manual.name,
+          archive_sha256=md['archive']['sha256'],scope=md['scope'],statistics=md['statistics'])
+        d['status']='SEPARATE_MANUAL_DARCY_VARIANT_CONTEXT_AND_LIFECYCLE_QUALIFIED_ORIGINAL_INITIAL_PREFIX_OPEN'
+        d['next_action']=md['next_batch']
     write(p,d)
     p=integration/'CANONICAL_INPUT_SOURCE_RECONCILIATION.json';d=read(p)
     d['feature_source_delta']={x:hashlib.sha256((ROOT/x).read_bytes()).hexdigest() for x in paths};write(p,d)
@@ -148,5 +154,7 @@ def main():
       outcome=lc['outcome'],scope=lc['scope'],next_batch=lc['next_batch'])
     if current.exists():d['PRIORITY04_CURRENT_MATRIX_ORIGIN_PREFIX']=dict(receipt=current.name,archive=cp['archive']['path'],
       outcome=cp['outcome'],scope=cp['scope'],next_batch=cp['next_batch'])
+    if manual.exists():d['PRIORITY04_MANUAL_DARCY_VARIANT']=dict(receipt=manual.name,archive=md['archive']['path'],
+      outcome=md['outcome'],scope=md['scope'],next_batch=md['next_batch'])
     write(p,d)
 if __name__=='__main__':main()

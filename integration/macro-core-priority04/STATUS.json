@@ -2,7 +2,7 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "CURRENT_K_PROFILE_ORIGINAL_INITIAL_PREFIX_AND_OWN_RESTARTS_QUALIFIED_ENTRY_LAW_FAILURE_REMAINS",
+  "status": "SEPARATE_MANUAL_DARCY_VARIANT_CONTEXT_AND_LIFECYCLE_QUALIFIED_ORIGINAL_INITIAL_PREFIX_OPEN",
   "scope": "Actual original water inputs from owned day1to2plusoneDTMAX. Same production bootstrap/kernel, no new production physics or numerical policy. Original SWHEA1 heat/full period/crop rotation remain outside scope.",
   "invariants_affected": [
     1,
@@ -32,7 +32,9 @@
     "src/crop/mod_crop_fixed_forcing_view.f90",
     "src/crop/mod_crop_prescribed_fixed_calendar.f90",
     "src/legacy/b1_10_port/headcalc.f90",
+    "src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90",
     "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90",
+    "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
     "src/runtime/mod_fmr_process_hydraulic_view_binding.f90",
     "src/runtime/mod_fmr_production_application_bootstrap.f90",
     "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
@@ -95,7 +97,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Define and independently qualify a parameter-free manual Darcy-gradient variant at actual stored-water contact, retaining original GEM variant as control. Separate physical reformulation from numerical Jacobian/acceptance. Test actual current refusal origin before any new prefix; no arbitrary smoothing or day-specific patch.",
+  "next_action": "One509301prefix from actual original initial state, original forcing/budgets and own daily native, O0/O2eachroute20s. Retain the first actual refusal/censor; no reuse of prior509201prefix as this physical model.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -707,5 +709,40 @@
       }
     ],
     "later_refusal": "Both variants reproduce a genuine ordinary-policy refusal at2.044after22acceptedouter intervals;12solverrefusals/18HeadCalc,0temporal/0mass. Isolated actual own-native replay/IOobserver preserve the full native origin exactly. Correct current K does not remove every original GEM entry-gate failure."
+  },
+  "manual_darcy_variant": {
+    "receipt": "integration/macro-complete01/PRIORITY04_MANUAL_DARCY_RECEIPT.json",
+    "archive_sha256": "7d661fa6dd5891308c92d1735f9fa60d2724ce805e3f34bb98524606daed79dd",
+    "scope": "Separately declared509301water model at actual current509201own refusal origin. Explicit model transition, not original-source/GEM equivalence or a509301prefix from time0.",
+    "statistics": [
+      {
+        "optimization": "O0",
+        "point_local_FD_maximum_error": 4.812539255993897e-12,
+        "actual_step_inventory_residual_cm": 4.9668168883298947e-14,
+        "own_two_step_inventory_residual_cm": 1.029779560235422e-13,
+        "actual_step_native_sha256": "4e8008fc6115e45c847c4387bfc0bc29239846ca4bf01ac06ed488b9661c791d",
+        "own_hot_cold_native_sha256": "be2383c0887afc68343bdc64ff31952c55f25e4d274c3f55f437c3e91df47e76",
+        "native_seconds": {
+          "context": 1.1567691001109779,
+          "forcing-window-day-cold-next2": 1.1012079999782145,
+          "hot": 1.4554651002399623,
+          "cold": 0.7706573000177741
+        }
+      },
+      {
+        "optimization": "O2",
+        "point_local_FD_maximum_error": 4.812539255993897e-12,
+        "actual_step_inventory_residual_cm": 4.9668168883298947e-14,
+        "own_two_step_inventory_residual_cm": 1.029779560235422e-13,
+        "actual_step_native_sha256": "4e8008fc6115e45c847c4387bfc0bc29239846ca4bf01ac06ed488b9661c791d",
+        "own_hot_cold_native_sha256": "be2383c0887afc68343bdc64ff31952c55f25e4d274c3f55f437c3e91df47e76",
+        "native_seconds": {
+          "context": 0.7523495997302234,
+          "forcing-window-day-cold-next2": 0.80309549998492,
+          "hot": 0.7784841996617615,
+          "cold": 0.4834547000937164
+        }
+      }
+    ]
   }
 }

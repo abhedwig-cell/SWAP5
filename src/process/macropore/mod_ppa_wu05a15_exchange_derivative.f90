@@ -2,7 +2,7 @@ module mod_ppa_wu05a15_exchange_derivative
   use, intrinsic :: iso_fortran_env, only: real64
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   use mod_ppa_wu05a6_rate_bundle, only: macropore_rate_bundle_request_t, macropore_rate_bundle_result_t
-  use mod_ppa_wu05a6_unsat_absorption_rate,only:evaluate_entry_darcy_head_difference
+  use mod_ppa_wu05a6_unsat_absorption_rate,only:evaluate_unsat_darcy_dqdh
   implicit none
   private
 
@@ -87,12 +87,9 @@ contains
                denom*capacity(ic)
         else
           if(ic<=request%unsaturated%sorptivity%top_water_node(id))cycle
-          hmp=max(0.0_real64,request%unsaturated%groundwater_level_domain(id)- &
-               request%unsaturated%elevation(ic))
-          call evaluate_entry_darcy_head_difference(request%unsaturated%pressure_head(ic), &
-               request%unsaturated%entry_head(ic),hmp,request%unsaturated%entry_transition_width_cm,delh,ddelh)
-          if(abs(delh)>HEAD_DIFFERENCE_THRESHOLD) &
-               result%unsaturated_dqdh(id,ic)=qout*ddelh/delh
+          call evaluate_unsat_darcy_dqdh(request%unsaturated,id,ic,capacity(ic),qout, &
+            result%unsaturated_dqdh(id,ic),projection_ok)
+          if(.not.projection_ok)return
         end if
       end do
     end do
