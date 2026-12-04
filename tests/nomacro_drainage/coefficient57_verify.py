@@ -82,8 +82,9 @@ def validate_raw(proof):
  current,qualified=tree(proof.revision),tree(QUALIFIED_DATA);checked=0
  for stem,pin in inventory['archives'].items():
   manifest=(proof/(stem+'.json')).read_bytes();record=json.loads(manifest)
-  assert SHA(manifest)==pin['manifest_sha256'] and record['sha256']==pin['archive_sha256'] and record['parts']==pin['parts']
-  for path in [PREFIX+stem+'.json']+[PREFIX+v['file'] for v in record['parts']]:
+  parts=record.get('parts') or [dict(file=record['archive'],bytes=record['bytes'],sha256=record['sha256'])]
+  assert SHA(manifest)==pin['manifest_sha256'] and record['sha256']==pin['archive_sha256'] and parts==pin['parts']
+  for path in [PREFIX+stem+'.json']+[PREFIX+v['file'] for v in parts]:
    assert current[path]==qualified[path],'Changed actually qualified raw57 Git object: '+path;checked+=1
  return dict(actual_qualified_data=QUALIFIED_DATA,actual_archives=20,actual_manifest_and_part_Git_objects_checked=checked,original_SHA256_and_roles_retained=True)
 
