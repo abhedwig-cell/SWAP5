@@ -70,7 +70,11 @@ contains
         last=nbytes
         if(newline/=0)last=first+newline-2
         if(last-first+1>=len(line))return
-        line=candidate%sources(j)%bytes(first:last);first=last+2
+        line=candidate%sources(j)%bytes(first:last)
+        if(last>=first)then
+          if(line(last-first+1:last-first+1)==achar(13))line(last-first+1:last-first+1)=' '
+        endif
+        first=last+2
         line=adjustl(line)
         if(len_trim(line)==0)cycle
         if(line(1:1)=='*'.or.index(line,'Station')==1)cycle

@@ -1,0 +1,19 @@
+{
+  "previous_canonical": "33000391f7a654756ba63d07b06fd9730536bb08",
+  "observed_canonical": "e3ec4954002fdb4e2e33f6315ccd156981a76cdf",
+  "original_src_tree": "5c488f2b7c16e9823b3b9701168227647d72da43",
+  "current_src_tree": "5c488f2b7c16e9823b3b9701168227647d72da43",
+  "all_canonical_production_source_bytes_unchanged": true,
+  "feature_source_delta": {
+    "src/adapter/mod_fmr_macropore_restart_container.f90": "54b1abd5db7962a9e91f1656fddf4ec386feba6eb7e2501f3aa8ed8c9f1802ae",
+    "src/adapter/mod_fmr_macropore_standard_restart_file.f90": "28bf4e901a29218e2c792f54e1516700ff9568b41a156bccb7d36f8d0358d95e",
+    "src/adapter/mod_macropore_standard_codec.f90": "9995627e616b02d29a0b1f1f6779001d7525244363d375bc01dc522a81aca799",
+    "src/adapter/mod_reference_richards_legacy_binding.f90": "d64370623817ae428282c338c6480e531006fe361d91e386448f9f771583fbfb",
+    "src/adapter/mod_swap_daily_weather_file_adapter.f90": "bcaac879011fecc93797e4c07d5c15684522b8d1748e5402f91d44d02feb021e",
+    "src/adapter/mod_swap_detailed_rain_file_adapter.f90": "1461beb4cbc7ca799900feaa00f580caa27412e3614d5b70018a7b724087cea8",
+    "src/legacy/b1_10_port/headcalc.f90": "33dd87d8c753757a89acc9063f7702e69d8d3aa962922ccd4418c5f5b0dcc897",
+    "src/runtime/mod_fmr_serialized_reference_backend.f90": "3c552c8dbba085436d58afc7d9f81aedc4af290be5a46dbc29f2380bb6073aa2",
+    "src/solver/mod_soil_water_solver_contract.f90": "f496bcfb697c88e51d58de7651a78eb9795ff21d03a74e96147f6801cb969c2b"
+  },
+  "scope": "Existing qualified source inheritance only; new macro feature and input edits remain separate, not admitted. No broad merge/rebase/model campaign. Current canonical nonmacro CDE57 admission/evidence is distinct from this macro work."
+}

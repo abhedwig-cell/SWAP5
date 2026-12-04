@@ -30,6 +30,7 @@ def main():
  write(u)qrot(1:n),qdra(1:nrlevs,1:n),qssdi(1:n),source,sink,F
  close(u)
  call dump_original_root_context(n)
+ call dump_original_surface_result()
  write(*,*)'ORIGINAL_FIRST_REQUEST_NO_NEWTON_OR_COMMIT ',t1900,dt,n,nrlevs
  stop 0
 end subroutine
@@ -64,11 +65,46 @@ subroutine dump_original_rain_context(n,begin,finish,ends,rates)
  write(u)int(n,int64),begin,finish,ends,rates
  close(u)
 end subroutine
+
+subroutine dump_original_demand_context(header,values)
+ use,intrinsic::iso_fortran_env,only:int64
+ implicit none
+ integer,intent(in)::header(8)
+ real(8),intent(in)::values(21)
+ integer::u
+ open(newunit=u,file='demand-context.bin',access='stream',form='unformatted',status='replace',action='write')
+ write(u)int(header,int64),values
+ close(u)
+end subroutine
+
+subroutine dump_original_surface_result()
+ use Variables,only:spev,saev,ldwet
+ use MOD_meteo,only:empreva,aintcdt,nraidt,ptra,wfrac
+ use plant_interface,only:crsflx_in,crsflx_out,sicact,dt_interc_event
+ implicit none
+ integer::u
+ open(newunit=u,file='surface-result.bin',access='stream',form='unformatted',status='new',action='write')
+ write(u)[spev,saev,ldwet,empreva,aintcdt,nraidt,ptra,wfrac,crsflx_in,crsflx_out,sicact,dt_interc_event]
+ close(u)
+end subroutine
 """
  helper=build/'request_export.f90';helper.write_text(header);headbody=(original/'headcalc.f90').read_text(encoding='cp1252');assert headbody.count('   call vector_F(1, hgrad)')==1;headbody=headbody.replace('   call vector_F(1, hgrad)','   call vector_F(1, hgrad)\n   call dump_original_request(numnod,source(1:numnod),sink(1:numnod),F(1:numnod))',1);head=build/'headcalc.f90';head.write_text(headbody,encoding='cp1252')
  meteo=build/'MOD_meteo.f90';body=(original/'MOD_meteo.f90').read_text(encoding='cp1252')
  marker='      ! store daily rainfall';assert body.count(marker)==1
  body=body.replace(marker,'      call dump_original_rain_context(rain_rec,tstart,tend,raintim(1:rain_rec),rainflx(1:rain_rec))\n'+marker,1)
+ old='use plant_interface, only: fl_cropemergence, fco2tra, swcf, cf, vcover, dt_interc_event, crsflx_in, crsflx_out'
+ assert body.count(old)==1
+ body=body.replace(old,old+', siccap, sicact, lai, dvs, kdir, kdif, sw_inter',1)
+ old='use variables,       only: swcfbs, cfbs';assert body.count(old)==1
+ body=body.replace(old,old+', swredu, cofred, spev, saev, ldwet',1)
+ marker='   end subroutine ETpot';assert body.count(marker)==1
+ pos=body.index(marker);ret=body.rfind('      return',0,pos)
+ hook='''      call dump_original_demand_context([swmetdetail,swetr,swdivide,swcfbs,swcf, &
+        merge(1,0,fl_cropemergence),sw_inter,swredu], &
+        [etr,cfbs,cfevappond,vcover,cf,fco2tra,peva,epond,ptra_dry,ptra_wet,eintc, &
+         siccap,sicact,lai,dvs,kdir,kdif,cofred,spev,saev,ldwet])
+'''
+ body=body[:ret]+hook+body[ret:]
  meteo.write_text(body,encoding='cp1252')
  new=[]
  for src in (main,head,meteo,helper):
@@ -81,17 +117,23 @@ end subroutine
  exe=build/'capture.exe';rsp=build/'link.rsp';rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in [*linked,*new,tt/'libttutil.a','-o',exe]));c=command([FC,'@'+str(rsp)],build);result['link']=c;persist();assert c['returncode']==0,c
  case=build/'case';shutil.copytree(original.parents[1]/'distribution/SWAP_4.3.1/cases/3.macroporeflow',case);c=command([exe,'./swap.swp'],case);result['request_preparation']=c;persist();assert c['returncode']==0 and 'ORIGINAL_FIRST_REQUEST_NO_NEWTON_OR_COMMIT' in c['stdout'],c
  assert sha(case/'initial-context.bin')==d['payload_sha256']
- for name in ('initial-context.bin','first-request.bin','root-context.bin','rain-context.bin'):shutil.copyfile(case/name,out/name)
+ for name in ('initial-context.bin','first-request.bin','root-context.bin','rain-context.bin','demand-context.bin','surface-result.bin'):shutil.copyfile(case/name,out/name)
  b=(out/'first-request.bin').read_bytes();h=struct.unpack_from('<8q',b);v=struct.unpack_from('<18d',b,64);assert len(b)==64+144+8*h[0]*(h[1]+5)
  root=(out/'root-context.bin').read_bytes();rh=struct.unpack_from('<12q',root);rv=struct.unpack_from('<12d',root,96)
  assert len(root)==192+8*(rh[1]+1)
  rain=(out/'rain-context.bin').read_bytes();rn,rs,re=struct.unpack_from('<qdd',rain)
  assert len(rain)==24+16*rn
+ demand=(out/'demand-context.bin').read_bytes();dh=struct.unpack_from('<8q',demand);dv=struct.unpack_from('<21d',demand,64)
+ assert len(demand)==232
  result.update(complete=True,header=list(h),scalars=list(v),payload_sha256=sha(out/'first-request.bin'),initial_state_exact=True,executable_sha256=sha(exe),
    root_context=dict(sha256=sha(out/'root-context.bin'),header=list(rh),scalars=list(rv),
      header_fields=['nodes','rooted_nodes','upper_layer_bottom','drought_method','oxygen_method','oxygen_type','salinity','compensation','stressor','frost','crop_emerged','format'],
      scalar_fields=['potential_transpiration','root_depth','hlim3l','hlim3h','hlim4','adcrl','adcrh','hlim1','hlim2u','hlim2l','alphacrit','dcritrtz'],
      cumulative_root_fraction_offset=192,cumulative_root_fraction_count=rh[1]+1),
-   rain_context=dict(sha256=sha(out/'rain-context.bin'),events=rn,start=rs,end=re,endpoint_offset=24,rate_offset=24+8*rn))
+   rain_context=dict(sha256=sha(out/'rain-context.bin'),events=rn,start=rs,end=re,endpoint_offset=24,rate_offset=24+8*rn),
+   demand_context=dict(sha256=sha(out/'demand-context.bin'),header=list(dh),values=list(dv),
+     header_fields=['met_detail','ET_reference','divide','soil_factor_enabled','crop_factor_mode','emerged','interception','evaporation_reduction'],
+     value_fields=['ETref_mm_day','soil_factor','pond_factor','cover','crop_factor','CO2_factor','potential_soil_evap_cm_day','potential_pond_evap_cm_day','transpiration_dry_cm_day','transpiration_wet_cm_day','interception_evap_capacity_cm_day','canopy_capacity_cm','canopy_storage_cm','LAI','DVS','KDIR','KDIF','Boesten_coefficient','SPEV','SAEV','LDWET']),
+   surface_result=dict(sha256=sha(out/'surface-result.bin'),value_fields=['SPEV','SAEV','LDWET','empirical_evaporation','interception_rate','net_rain','potential_transpiration','wet_fraction','canopy_in','canopy_out','canopy_storage','canopy_event_dt']))
  persist();print(json.dumps(dict(header=h,scalars=v,sha256=result['payload_sha256'],root=result['root_context'])),flush=True)
 if __name__=='__main__':main()

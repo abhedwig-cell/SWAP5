@@ -362,6 +362,11 @@ contains
       if(newline/=0) last=first+newline-2
       if(last-first+1>=len(line)) return
       line=candidate%source_bytes(first:last)
+      ! Windows CRLF is one line ending. Strip only its terminal CR from the
+      ! parsing copy; exact source identity above retains every original byte.
+      if(last>=first)then
+        if(line(last-first+1:last-first+1)==achar(13))line(last-first+1:last-first+1)=' '
+      endif
       first=last+2
       ! Reject truncation, null/repetition/slash list-directed shortcuts and
       ! extra fields rather than accepting partially initialized records.

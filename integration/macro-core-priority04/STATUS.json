@@ -2,7 +2,7 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "IMPLEMENTED_PERSISTED_CORE_REFINEMENT_AND_ORIGINAL_ANDELST_INITIAL_INTERFACE_QUALIFIED_APPLICATION_OPEN",
+  "status": "IMPLEMENTED_PERSISTED_ORIGINAL_INITIAL_CORE_ROOT_RAIN_AND_SURFACE_MAPPING_QUALIFIED_COMPOUND_RUNTIME_OPEN",
   "scope": "Standard macro processes in existing Richards/FMR kernel; original112cell5domain first hydraulic request qualified; no full weather/crop trajectory or experimental material-history operator.",
   "invariants_affected": [
     1,
@@ -20,13 +20,15 @@
     "Macro acceptance refreshes full residual at actual returned heads; missing or failed fields never become zero observations."
   ],
   "production_delta": [
+    "src/adapter/mod_fmr_macropore_restart_container.f90",
+    "src/adapter/mod_fmr_macropore_standard_restart_file.f90",
+    "src/adapter/mod_macropore_standard_codec.f90",
     "src/adapter/mod_reference_richards_legacy_binding.f90",
+    "src/adapter/mod_swap_daily_weather_file_adapter.f90",
+    "src/adapter/mod_swap_detailed_rain_file_adapter.f90",
     "src/legacy/b1_10_port/headcalc.f90",
     "src/runtime/mod_fmr_serialized_reference_backend.f90",
-    "src/solver/mod_soil_water_solver_contract.f90",
-    "src/adapter/mod_macropore_standard_codec.f90",
-    "src/adapter/mod_fmr_macropore_restart_container.f90",
-    "src/adapter/mod_fmr_macropore_standard_restart_file.f90"
+    "src/solver/mod_soil_water_solver_contract.f90"
   ],
   "scientific_evidence": {
     "repository": "abhedwig-cell/SWAP5",
@@ -80,7 +82,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Implement bounded immutable SWRAIN3 input mapping against source-only original oracle, then compose original static crop/ET/Rutter/Boesten/normal drainage; see ANDELST_FORCING_NEXT.md.",
+  "next_action": "Compose source-backed Rutter/Boesten/substep root with standard macro in actual FMR without artificial heat; extend full compound native IO before integral day; then static crop and ordinary drainage owners.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -183,5 +185,15 @@
     "existing_committed_substep_root_owner_executed": true,
     "all7routes_O0_O2_native_exact": true,
     "full_crop_weather_trajectory": false
+  },
+  "observed_canonical": "e3ec4954002fdb4e2e33f6315ccd156981a76cdf",
+  "canonical_source_reconciliation": "CANONICAL_INPUT_SOURCE_RECONCILIATION.json",
+  "original_andelst_input_mapping": {
+    "rain_receipt": "integration/macro-complete01/PRIORITY04_RAIN_INPUT_RECEIPT.json",
+    "surface_receipt": "integration/macro-complete01/PRIORITY04_SURFACE_INPUT_RECEIPT.json",
+    "rain_events_original_O0_O2_bit_exact": 2630,
+    "rain_routes_per_variant": 20,
+    "source_and_actual_weather_surface_mapping": "First original ET/Rutter/Boesten point within8eps; maximum6.94e-18cm/day or memory; no integral period qualification.",
+    "original_CRLF_reader_defect": "Terminal CR removed from parsing copy only; raw source identity exact; original canonical LF outputs and public module bytes exact O0/O2."
   }
 }

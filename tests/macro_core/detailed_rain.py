@@ -32,7 +32,7 @@ def main():
     assert (out/'prepared-rain.bin.source1').read_bytes()==first.read_bytes()
     assert (out/'prepared-rain.bin.source2').read_bytes()==second.read_bytes()
     run('reversed','reversed',first,second,packet,out/'must-not-exist.bin')
-    valid=out/'valid.rain';valid.write_text("Station Day Month Year Time Amount\n'X' 1 1 1998 0 0\n'X' 1 1 1998 .5 1\n'X' 2 1 1998 0 0\n")
+    valid=out/'valid.rain';valid.write_text("Station Day Month Year Time Amount\n\n'X' 1 1 1998 0 0\n'X' 1 1 1998 .5 1\n\n'X' 2 1 1998 0 0\n")
     bad={
       'duplicate':"'X' 1 1 1998 .5 1\n'X' 1 1 1998 .5 1\n",
       'unordered':"'X' 2 1 1998 .5 1\n'X' 1 1 1998 .5 1\n",
