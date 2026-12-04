@@ -3,11 +3,12 @@
 module mod_fmr_macropore_restart_container
   use,intrinsic::iso_fortran_env,only:int8,int32,int64,real64,iostat_end
   use,intrinsic::ieee_arithmetic,only:ieee_is_finite
-  use mod_kernel_transactions,only:kernel_committed_state_t
+  use mod_kernel_transactions,only:kernel_committed_state_t,kernel_parameter_identity_t, &
+    kernel_reconstruct_committed_state_trusted,KERNEL_TRUSTED_RECONSTRUCTION_OK
   use mod_fmr_runtime_core,only:fmr_logical_column_t,fmr_template_t,FMR_OPTIONAL_STATE_LAYOUT_MACROPORE, &
     FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BOESTEN_MACROPORE, &
     FMR_NUMERICAL_CONTINUATION_NONE,FMR_SOLUTE_STATE_LAYOUT_NONE,FMR_BACKEND_SERIALIZED_REFERENCE
-  use mod_fmr_serialized_reference_backend,only:fmr_b110_physical_state_t,fmr_b110_boesten_macropore_state_t
+  use mod_fmr_serialized_reference_backend,only:fmr_b110_physical_state_t,fmr_b110_boesten_macropore_state_t,fmr_b110_physical_parameters_t
   use mod_restricted_surface_evaporation,only:boesten_evaporation_state_t
   use mod_macropore_surface_codec,only:MACRO_SURFACE_WORDS,encode_macropore_surface_fields,decode_macropore_surface_fields
   use mod_fmr_macropore_configuration,only:fmr_macropore_physical_config_t
@@ -52,7 +53,7 @@ contains
     integer(int64),intent(in)::version
     logical::layout
     layout=t%optional_state_layout_id==FMR_OPTIONAL_STATE_LAYOUT_MACROPORE
-    if(version==3_int64)layout=t%optional_state_layout_id==FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BOESTEN_MACROPORE
+    if(version>=3_int64)layout=t%optional_state_layout_id==FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BOESTEN_MACROPORE
     ok=layout.and. &
       t%numerical_continuation_layout_id==FMR_NUMERICAL_CONTINUATION_NONE.and. &
       t%solute_state_layout_id==FMR_SOLUTE_STATE_LAYOUT_NONE.and. &
@@ -97,7 +98,9 @@ contains
     procedure(validate_macro_iface)::validate
     type(fmr_committed_restart_bundle_t)::b
     type(fmr_b110_physical_state_t)::physical
-    integer(int64),allocatable::words(:),material(:)
+    integer(int64),allocatable::words(:),material(:),identity_words(:)
+    type(kernel_parameter_identity_t)::identity
+    logical::identity_available
     integer(int8),allocatable::bytes(:)
     integer(int64)::count
     integer(int64)::surface_words(MACRO_SURFACE_WORDS)
@@ -106,16 +109,27 @@ contains
     logical::ok
     status=MACRO_FILE_INVALID
     if(column%state_handle/=1.or..not.template_supported(template,version))return
+    call owner%certified_parameter_identity(identity,identity_available)
+    if(version==4_int64)then
+      if(.not.identity_available)return
+      if(identity%parameter_set_id/=parameter_id.or.identity%heat_enabled)return
+      if(.not.identity%matches(identity))return
+      identity_words=[1_int64,identity%parameter_set_id,int(identity%active_nodes,int64),0_int64, &
+        transfer(identity%z,[0_int64],identity%active_nodes),transfer(identity%dz,[0_int64],identity%active_nodes)]
+    else
+      ! Legacy envelopes have no certificate slot: never silently erase one.
+      if(identity_available)return
+    endif
     call fmr_export_committed_restart([column],[template],[owner],parameter_id,b,ok,io)
     if(.not.ok.or.io/=FMR_RESTART_OK)return
     associate(r=>b%records(1))
       if(.not.r%time_bound)return
       select type(q=>r%physical_state)
       type is(fmr_b110_physical_state_t)
-        if(version==3_int64)return
+        if(version>=3_int64)return
         physical=q
       type is(fmr_b110_boesten_macropore_state_t)
-        if(version/=3_int64.or..not.allocated(q%rutter))return
+        if(version<3_int64.or..not.allocated(q%rutter))return
         physical=q%fmr_b110_physical_state_t
         call encode_macropore_surface_fields(q%boesten_evaporation,q%rutter,r%committed_time,surface_words,ok)
         if(.not.ok)return
@@ -123,11 +137,15 @@ contains
         return
       end select
       associate(q=>physical)
-        if(.not.physical_supported(q,config,r%committed_time,version==3_int64))return
+        if(.not.physical_supported(q,config,r%committed_time,version>=3_int64))return
         if(.not.validate(q,config,r%committed_time))return
         call encode(q%macropore,material,ok)
         if(.not.ok)return
-        if(version==3_int64)material=[material,surface_words]
+        if(version>=3_int64)material=[material,surface_words]
+        if(version==4_int64)then
+          if(identity%active_nodes/=q%active_nodes)return
+          material=[material,identity_words]
+        endif
         n=q%active_nodes;count=26_int64+2_int64*n+size(material,kind=int64)
         if(8*count+4>MAX_BYTES)return
         allocate(words(count),stat=io)
@@ -153,7 +171,7 @@ contains
     if(io==0.and.close_io==0)status=MACRO_FILE_OK
   end subroutine
 
-  subroutine read_fmr_macropore_container(path,column,template,parameter_id,config,owner,status,version,decode,validate)
+  subroutine read_fmr_macropore_container(path,column,template,parameter_id,config,owner,status,version,decode,validate,parameters)
     character(*),intent(in)::path
     type(fmr_logical_column_t),intent(in)::column
     type(fmr_template_t),intent(in)::template
@@ -164,7 +182,11 @@ contains
     integer(int64),intent(in)::version
     procedure(decode_macro_iface)::decode
     procedure(validate_macro_iface)::validate
+    type(fmr_b110_physical_parameters_t),intent(in),optional::parameters
     type(fmr_committed_restart_bundle_t)::b
+    type(kernel_parameter_identity_t)::identity
+    type(kernel_committed_state_t)::certified_owner
+    integer::identity_count,identity_start,surface_start,identity_index
     type(kernel_committed_state_t)::trial(1)
     type(fmr_b110_physical_state_t)::q
     type(boesten_evaporation_state_t)::pair
@@ -217,24 +239,41 @@ contains
     q%water_content=transfer(words(27+n:26+2*n),[0d0],n)
     allocate(q%macropore)
     extra_words=0
-    if(version==3_int64)extra_words=MACRO_SURFACE_WORDS
+    if(version>=3_int64)extra_words=MACRO_SURFACE_WORDS
+    identity_count=0
+    if(version==4_int64)then
+      if(.not.present(parameters))return
+      identity_count=4+2*n;extra_words=extra_words+identity_count
+      identity_start=int(count)-identity_count+1
+      if(identity_start<27+2*n)return
+      if(any(words(identity_start:identity_start+3)/=[1_int64,parameter_id,int(n,int64),0_int64]))return
+      do identity_index=identity_start+4,int(count)
+        if(.not.finite_word(words(identity_index)))return
+      enddo
+      identity%parameter_set_id=words(identity_start+1);identity%active_nodes=n;identity%heat_enabled=.false.
+      identity%z=transfer(words(identity_start+4:identity_start+3+n),[0d0],n)
+      identity%dz=transfer(words(identity_start+4+n:),[0d0],n)
+      identity%valid=.true.
+      if(.not.identity%matches(identity))return
+    endif
     if(nm<=extra_words)return
     call decode(words(27+2*n:int(count)-extra_words),q%macropore,ok)
     if(.not.ok)return
-    if(version==3_int64)then
+    if(version>=3_int64)then
       allocate(q%rutter)
-      call decode_macropore_surface_fields(words(int(count)-MACRO_SURFACE_WORDS+1:), &
+      surface_start=int(count)-identity_count-MACRO_SURFACE_WORDS+1
+      call decode_macropore_surface_fields(words(surface_start:surface_start+MACRO_SURFACE_WORDS-1), &
         transfer(words(12),0d0),pair,q%rutter,ok)
       if(.not.ok)return
     endif
-    if(.not.physical_supported(q,config,transfer(words(12),0d0),version==3_int64))return
+    if(.not.physical_supported(q,config,transfer(words(12),0d0),version>=3_int64))return
     if(.not.validate(q,config,transfer(words(12),0d0)))return
     b%schema_version=int(words(3));b%parameter_set_identity=words(4);allocate(b%records(1))
     associate(r=>b%records(1))
       r%schema_version=int(words(5));r%kernel_schema_version=int(words(6));r%column_id=words(7)
       r%parameter_ref=words(8);r%forcing_handle=words(9);r%lineage_id=words(10);r%revision=words(11)
       r%committed_time=transfer(words(12),0d0);r%time_bound=.true.;r%template_identity=template
-      if(version==3_int64)then
+      if(version>=3_int64)then
         allocate(fmr_b110_boesten_macropore_state_t::r%physical_state)
         select type(s=>r%physical_state)
         type is(fmr_b110_boesten_macropore_state_t)
@@ -247,7 +286,20 @@ contains
     end associate
     call fmr_restore_committed_restart(b,parameter_id,[column],[template],trial,ok,io)
     if(.not.ok.or.io/=FMR_RESTART_OK)return
-    owner=trial(1);status=MACRO_FILE_OK
+    if(version==4_int64)then
+      ! The original identity comes from the same verified bytes, never from
+      ! the caller's current parameters. Existing trusted reconstruction
+      ! compares both and publishes only the complete certified owner.
+      associate(record=>b%records(1))
+        call kernel_reconstruct_committed_state_trusted(certified_owner,record%lineage_id,record%revision, &
+          record%physical_state,record%committed_time,record%time_bound,ok,io,parameters,identity)
+      end associate
+      if(.not.ok.or.io/=KERNEL_TRUSTED_RECONSTRUCTION_OK)return
+      owner=certified_owner
+    else
+      owner=trial(1)
+    endif
+    status=MACRO_FILE_OK
   end subroutine
 
   pure logical function finite_word(word) result(finite)

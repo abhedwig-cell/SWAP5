@@ -2058,13 +2058,14 @@ contains
     call committed%initialize(lineage_id, carrier, ok, initial_time, parameters)
   end subroutine fmr_new_b110_boesten_evaporation_committed_state
 
-  subroutine fmr_new_b110_boesten_macropore_committed_state(committed, lineage_id, state, boesten_state, initial_time, ok)
+  subroutine fmr_new_b110_boesten_macropore_committed_state(committed, lineage_id, state, boesten_state, initial_time, ok, parameters)
     type(kernel_committed_state_t), intent(out) :: committed
     integer(int64), intent(in) :: lineage_id
     type(fmr_b110_physical_state_t), intent(in) :: state
     type(boesten_evaporation_state_t), intent(in) :: boesten_state
     real(real64), intent(in) :: initial_time
     logical, intent(out) :: ok
+    type(fmr_b110_physical_parameters_t),intent(in),optional::parameters
     class(transaction_state_t), allocatable :: carrier
 
     ok = .false.
@@ -2078,7 +2079,7 @@ contains
       call copy_b110_physical_state(state, typed_carrier)
       typed_carrier%boesten_evaporation = boesten_state
     end select
-    call committed%initialize(lineage_id, carrier, ok, initial_time)
+    call committed%initialize(lineage_id, carrier, ok, initial_time,parameters)
   end subroutine fmr_new_b110_boesten_macropore_committed_state
 
   logical function state_matches_numerical_continuation_layout(state, temporal_history_enabled, &

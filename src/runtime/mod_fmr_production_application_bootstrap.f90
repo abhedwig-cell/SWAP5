@@ -2,6 +2,7 @@ module mod_fmr_production_application_bootstrap
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   use, intrinsic :: iso_fortran_env, only: int64, real64
   use mod_fmr_micro_mvg_table_binding, only: fmr_micro_horizon_map_valid
+  use mod_kernel_transactions,only:kernel_parameter_identity_t
   use mod_fmr_serialized_reference_backend, only: fmr_frost_response_drainage_configuration_valid, &
        fmr_frost_divdra_configuration_valid, fmr_frost_divdra_forcing_valid, fmr_frost_divdra_pair_valid
   use mod_root_uptake_compensation, only: ROOT_COMP_OFF, ROOT_COMP_JARVIS, ROOT_COMP_WALSUM
@@ -212,6 +213,7 @@ module mod_fmr_production_application_bootstrap
 
   type, public :: fmr_production_application_config_t
     logical::standard_macropore=.false.,allocate_macro_interval_mass=.false.
+    logical::certified_standard_macropore=.false.
     type(macropore_runtime_policy_t)::macropore_policy
     logical :: explicit_pmdirect_interception=.false.
     ! One annual atmospheric forcing and one response for both assimilation
@@ -479,6 +481,8 @@ contains
     integer, intent(out) :: status
     type(kernel_committed_state_t),intent(in),optional::initial_owners(:)
 
+    type(kernel_parameter_identity_t)::imported_identity,expected_identity
+    logical::identity_available
     integer :: i, local_status, n
     class(transaction_state_t), allocatable :: initial_physical
     logical :: ok, hydraulic_prepared, groundwater_profile, standalone_profile, prescribed_qbot_profile, ordinary_head_profile
@@ -503,6 +507,7 @@ contains
     if (.not. ieee_is_finite(config%initial_time)) return
     if (config%groundwater_parallel_workers /= 1 .and. config%groundwater_parallel_workers /= 2 .and. &
         config%groundwater_parallel_workers /= 4) return
+    if(config%certified_standard_macropore.and..not.config%standard_macropore)return
     if(config%standard_macropore)then
       status=FMR_APP_BOOT_PROFILE_NOT_ADMITTED
       if(n/=1.or.config%groundwater_parallel_workers/=1.or.config%explicit_pmdirect_interception.or. &
@@ -822,6 +827,12 @@ contains
       if(present(initial_owners))then
         ! Import the whole opaque authority, including its actual revision.
         self%committed(i)=initial_owners(i);ok=.true.
+        if(config%certified_standard_macropore)then
+          call self%committed(i)%certified_parameter_identity(imported_identity,ok)
+          call self%parameters(i)%capture_identity(expected_identity,identity_available)
+          ok=ok.and.identity_available
+          if(ok)ok=imported_identity%matches(expected_identity)
+        endif
       else
       select case (self%templates(i)%numerical_continuation_layout_id)
       case (FMR_NUMERICAL_CONTINUATION_NONE)
@@ -829,8 +840,13 @@ contains
           self%templates(i)%optional_state_layout_id==FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BOESTEN_MACROPORE)then
           initial_boesten_state%spev=config%tiles(i)%initial_boesten_spev
           initial_boesten_state%saev=config%tiles(i)%initial_boesten_saev
+          if(config%certified_standard_macropore)then
+            call fmr_new_b110_boesten_macropore_committed_state(self%committed(i),config%tiles(i)%tile_id, &
+              config%tiles(i)%initial_state,initial_boesten_state,config%initial_time,ok,parameters=self%parameters(i))
+          else
           call fmr_new_b110_boesten_macropore_committed_state(self%committed(i),config%tiles(i)%tile_id, &
             config%tiles(i)%initial_state,initial_boesten_state,config%initial_time,ok)
+          endif
         else if (self%templates(i)%optional_state_layout_id == FMR_OPTIONAL_STATE_LAYOUT_BLACK_EVAPORATION) then
           initial_black_state%ldwet = config%tiles(i)%initial_black_ldwet
           call fmr_new_b110_black_evaporation_committed_state(self%committed(i), config%tiles(i)%tile_id, &

@@ -23,7 +23,8 @@ program andelst_initial_case
   use mod_fmr_legacy_cauchy_bottom_boundary_provider,only:FMR_CAUCHY3_OK
   use mod_fixed_flux_top_boundary_provider,only:fixed_flux_top_boundary_provider_t
   use mod_fmr_macropore_standard_restart_file
-  use mod_fmr_macropore_surface_restart_file,only:write_fmr_macropore_surface_restart,read_fmr_macropore_surface_restart
+  use mod_fmr_macropore_surface_restart_file,only:write_fmr_macropore_surface_restart,read_fmr_macropore_surface_restart, &
+    write_fmr_certified_macropore_surface_restart,read_fmr_certified_macropore_surface_restart
   use mod_macropore_surface_codec,only:encode_macropore_surface_fields,MACRO_SURFACE_WORDS
   use mod_restricted_surface_evaporation,only:boesten_evaporation_state_t
   use mod_rutter_source_window_processor,only:initialize_rutter_canopy_state
@@ -916,7 +917,11 @@ contains
     type(kernel_committed_state_t),intent(in)::state
     integer,intent(out)::code
     if(compound)then
-      call write_fmr_macropore_surface_restart(path,column,template,p%parameter_set_id,p%macropore,state,code)
+      if(len_trim(canopy_boundary_option)>0)then
+        call write_fmr_certified_macropore_surface_restart(path,column,template,p%parameter_set_id,p%macropore,state,code)
+      else
+        call write_fmr_macropore_surface_restart(path,column,template,p%parameter_set_id,p%macropore,state,code)
+      endif
     else
       call write_fmr_macropore_standard_restart(path,column,template,p%parameter_set_id,p%macropore,state,code)
     endif
@@ -926,7 +931,11 @@ contains
     type(kernel_committed_state_t),intent(inout)::state
     integer,intent(out)::code
     if(compound)then
-      call read_fmr_macropore_surface_restart(path,column,template,p%parameter_set_id,p%macropore,state,code)
+      if(len_trim(canopy_boundary_option)>0)then
+        call read_fmr_certified_macropore_surface_restart(path,column,template,p%parameter_set_id,p%macropore,state,code,p)
+      else
+        call read_fmr_macropore_surface_restart(path,column,template,p%parameter_set_id,p%macropore,state,code)
+      endif
     else
       call read_fmr_macropore_standard_restart(path,column,template,p%parameter_set_id,p%macropore,state,code)
     endif

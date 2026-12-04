@@ -13,6 +13,7 @@
     real(real64)::inventory_origin,inventory_previous,inventory_current,total_input,total_output,period_residual
     call get_command_argument(20,native_control)
     input%standard_macropore=.true.;input%allocate_macro_interval_mass=.true.
+    input%certified_standard_macropore=len_trim(canopy_boundary_option)>0
     input%macropore_policy=policy;input%numerical=config
     input%numerical%transaction%mass_tolerance=1d-9
     allocate(input%tiles(1));input%tiles(1)%tile_id=column%column_id
