@@ -2,8 +2,8 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "IMPLEMENTED_PERSISTED_PORTABLE_O0_O2_CORE_AND_SELECTED_REFINEMENT_QUALIFIED_APPLICATION_ADMISSION_PENDING",
-  "scope": "One-domain standard macro processes through existing Richards/FMR kernel; optional standard native file IO; no experimental material-history operator.",
+  "status": "IMPLEMENTED_PERSISTED_CORE_REFINEMENT_AND_ORIGINAL_ANDELST_INITIAL_INTERFACE_QUALIFIED_APPLICATION_OPEN",
+  "scope": "Standard macro processes in existing Richards/FMR kernel; original112cell5domain first hydraulic request qualified; no full weather/crop trajectory or experimental material-history operator.",
   "invariants_affected": [
     1,
     2,
@@ -80,7 +80,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Declare and map a genuine practical application from retained original inputs onto the standard canonical FMR ownership/configuration without importing checkpoints as invented history. Inspect existing day65/day66 authority and current standard support; select one physical integrated route under20s, diagnose actual general blockers, then complete full/cold/independent applications and owning canonical admission gates.",
+  "next_action": "Map evolving original meteorological/crop/transpiration and normal drainage owner inputs before historical day/period route.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -165,5 +165,23 @@
       "A task1parameter export is not a physically advanced model or accepted FMRstep.",
       "No original65/66/fullperiod/native-scientific-equivalence claim follows from mapping."
     ]
+  },
+  "original_andelst_initial": {
+    "feature_ref": "0de1f4131e",
+    "scientific_receipt": "integration/macro-complete01/PRIORITY04_ANDELST_RECEIPT.json",
+    "archive_sha256": "49c8c1fd84e76f21c7bf797c8bbb4b8e29fcc9fb79c9867b72e393c61ce895e7",
+    "all7routes_O0_O2": true,
+    "strict1e12_context": "REJECTED_RETAINED_NOT_QUALIFIED",
+    "original_input_criteria": "SELECTED_INTERFACE_QUALIFIED",
+    "integral_application": false
+  },
+  "original_andelst_root": {
+    "production_ref": "8529f08031",
+    "receipt": "integration/macro-complete01/PRIORITY04_ANDELST_ROOT_RECEIPT.json",
+    "archive_sha256": "2c7d65cb1b887b0994d12baf29375df3a7d50c8ec11b3107b36da902e56c0a59",
+    "original_initial_vector_exact": true,
+    "existing_committed_substep_root_owner_executed": true,
+    "all7routes_O0_O2_native_exact": true,
+    "full_crop_weather_trajectory": false
   }
 }

@@ -18,7 +18,9 @@ def main():
     for x in (build,out):assert x!=ROOT and ROOT not in x.parents
     build.mkdir(parents=True,exist_ok=False);out.mkdir(parents=True,exist_ok=False)
     prior=json.loads(a.cache.read_text());initial=json.loads(a.initial.read_text());request=json.loads(a.request.read_text())
-    assert prior['complete'] and initial['complete'] and request['complete']
+    # A recorded coherent build may precede a rejected native route. Build
+    # reuse does not promote that route to PASS; every source/object is checked.
+    assert prior.get('build_complete',prior['complete']) and initial['complete'] and request['complete']
     assert prior['compiler_sha256']==sha(FC) and '-'+a.opt in prior['flags']
     packet=a.initial.parent/'initial-context.bin';rhs=a.request.parent/'first-request.bin'
     assert sha(packet)==initial['payload_sha256']

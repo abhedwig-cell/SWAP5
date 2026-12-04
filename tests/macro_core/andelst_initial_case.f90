@@ -211,7 +211,8 @@ program andelst_initial_case
   if(trim(mode)=='original-retry')then
     call fmr_capture_checkpoint(owner,checkpoint,ok);call require(ok,'rejection checkpoint')
     p%max_iterations=1;config%transaction%max_retries=0
-    call backend%run_trial(column,template,p,owner,f,config,0d0,r(2),checkpoint,result,candidate,diagnostics)
+    call backend%run_trial(column,template,p,owner,f,config,0d0,r(2),checkpoint,result,candidate,diagnostics, &
+      trace_accepted_water_flux_substeps=.true.)
     call require(.not.result%completed.and..not.candidate%ready().and.diagnostics%headcalc_calls>0,'actual larger nonlinear rejection')
     call owner%snapshot(snapshot,available);call require(available,'rejected owner snapshot')
     select type(s=>snapshot)

@@ -5,12 +5,22 @@ from run import sha
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--work',type=Path,required=True)
-    p.add_argument('--destination',type=Path,required=True);a=p.parse_args()
+    p.add_argument('--destination',type=Path,required=True)
+    p.add_argument('--root-followup',action='store_true');a=p.parse_args()
     raw=a.work/'priority04-core-evidence';dest=a.destination
     selections=['original-initialization-001','original-initialization-002','original-initialization-003',
       'original-request-001','original-request-002','andelst-O0-001','andelst-O2-001','andelst-diag-O0-002',
       'andelst-original-O0-003','andelst-original-diag-O2-004','andelst-cauchy-O0-005',
       'andelst-cauchy-O2-005','andelst-interface-O0-006','andelst-interface-O2-006']
+    final={'O0':'andelst-interface-O0-006','O2':'andelst-interface-O2-006'}
+    build_labels={'O0':'andelst-interface-006','O2':'andelst-interface-006'}
+    stem='PRIORITY04_ANDELST'
+    if a.root_followup:
+        selections=['original-request-root-003','andelst-root-O0-007','andelst-root-O0-008',
+          'andelst-root-O0-009','andelst-root-O2-009','andelst-root-O0-010']
+        final={'O0':'andelst-root-O0-010','O2':'andelst-root-O2-009'}
+        build_labels={'O0':'andelst-root-010','O2':'andelst-root-009'}
+        stem='PRIORITY04_ANDELST_ROOT'
     bodies={};identities={};records={}
     def retain(path,role):
         path=Path(path);body=path.read_bytes();digest=hashlib.sha256(body).hexdigest()
@@ -29,10 +39,10 @@ def main():
         for c in d.get('compile',[]):
             if '-c' in c['argv']:retain(c['argv'][c['argv'].index('-c')+1],'original IO-only preparation source')
     for opt in ('O0','O2'):
-        build=a.work/('priority04-canonical-'+opt)/'andelst-interface-006'
+        build=a.work/('priority04-canonical-'+opt)/build_labels[opt]
         for name in ('original_packet_declarations.inc','original_packet_reads.inc'):retain(build/name,'exact generated packet reader')
-    x=json.loads((raw/'andelst-interface-O0-006/result.json').read_text())
-    y=json.loads((raw/'andelst-interface-O2-006/result.json').read_text())
+    x=json.loads((raw/final['O0']/'result.json').read_text())
+    y=json.loads((raw/final['O2']/'result.json').read_text())
     assert x['complete'] and y['complete'] and x['files']==y['files']
     for d in (x,y):
         assert len(d['runs'])==7 and all(c['returncode']==0 and c['seconds']<20 for c in d['runs'].values())
@@ -65,7 +75,19 @@ def main():
       MACRO_CORE_READY=False,MACRO_EXTENDED_READY=False,MACRO_HISTORICAL_COMPLETE=False,
       MACRO_SCIENTIFIC_EQUIVALENCE='NOT_QUALIFIED',canonical_admitted=False,full_goal_achieved=False,
       next_batch='Map original crop-driven transpiration/root distribution and empirical oxygen to existing committed-state root uptake owner; map meteorological and normal drainage owners before any day/period route.',records=records)
-    archive=dest/'PRIORITY04_ANDELST_EVIDENCE.zip';assert not archive.exists()
+    if a.root_followup:
+        baseline=json.loads((raw/'andelst-interface-O0-006/result.json').read_text())
+        assert x['files']==baseline['files']
+        assert x['root_context_sha256']==y['root_context_sha256']
+        receipt.update(scope='Original initial Andelst hydraulic request with actual committed/substep Feddes owner; not full crop/weather trajectory',
+          production_change='8529f08031: plain standard macro accepted-trace composition with existing hydraulic-origin Feddes owner; no physical law change',
+          root_context_sha256=x['root_context_sha256'],
+          negative_controls='Initial root mapping exact; first composition refused before solve by old canopy/heat guard. First O0 retry probe omitted required trace selection and refused before solve; corrected driver requires actual nonlinear rejection with HeadCalc call. Partial routes remain incomplete.',
+          parent_receipt='PRIORITY04_ANDELST_RECEIPT.json',
+          next_batch='Map evolving meteorological/crop/transpiration and normal drainage owner inputs before any historical day/period route.')
+        receipt['verified'].update(original_initial_root_vector_exact=True,existing_substep_root_owner_executed=True,unchanged_native_results_against_prescribed_root_reference=True)
+        receipt['limits'].append('No empirical oxygen, salinity, compensation, canopy, heat or preferential rain composition is qualified by this new root selection.')
+    archive=dest/(stem+'_EVIDENCE.zip');assert not archive.exists()
     manifest=dict(identities=identities,members={k:dict(bytes=len(v),sha256=hashlib.sha256(v).hexdigest()) for k,v in bodies.items()})
     with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
         for k,v in sorted(bodies.items()):z.writestr(k,v)
@@ -74,6 +96,6 @@ def main():
         for k,v in manifest['members'].items():
             body=z.read(k);assert len(body)==v['bytes'] and hashlib.sha256(body).hexdigest()==v['sha256']
     receipt['archive']=dict(path=archive.name,bytes=archive.stat().st_size,sha256=sha(archive),identities=len(identities),unique_bodies=len(bodies),all_members_fully_read_and_verified=True)
-    (dest/'PRIORITY04_ANDELST_RECEIPT.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    (dest/(stem+'_RECEIPT.json')).write_text(json.dumps(receipt,indent=2)+'\n')
     print(json.dumps(receipt['verified']));print(json.dumps(receipt['archive']))
 if __name__=='__main__':main()
