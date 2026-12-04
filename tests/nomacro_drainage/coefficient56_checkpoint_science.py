@@ -1,5 +1,6 @@
 """Independent native pressure/CML/CMSY and original affine/Freundlich laws."""
 from pathlib import Path
+from datetime import date
 import argparse,hashlib,json,math,re,struct,zipfile
 from coefficient55_checkpoint_science import native_records
 H=lambda b:hashlib.sha256(b).hexdigest()
@@ -22,6 +23,8 @@ def observe(profile,build,inputs):
   sub,lay,size,count=v.split();count=int(count)
   layers.extend([int(lay)]*count);widths.extend([float(size)/count]*count)
  assert len(layers)==len(widths)==n
+ depths=[];depth=0.
+ for dz in widths:depths.append(-depth-.5*dz);depth+=dz
  at=next(i for i,line in enumerate(lines) if line.split()[:2]==['ORES','OSAT']);header=lines[at].split();densities=[]
  for line in lines[at+1:]:
   v=line.split('!',1)[0].strip()
@@ -39,7 +42,7 @@ def observe(profile,build,inputs):
  for root in sorted(profile.glob('own-cold-*')):
   if root.is_dir() and not root.name.endswith('-origin'):paths.extend(sorted(root.glob('accepted-column-1-day-*.zip')))
  assert len(paths)>=3
- out=[];max_water=max_mass=max_local_mass=max_node=0.
+ out=[];max_water=max_mass=max_local_mass=max_node=max_temperature=0.;thermal_nodes=0
  for path in paths:
   with zipfile.ZipFile(path) as z:
    receipt=json.loads(z.read('checkpoint.json'));raw=z.read('macro.bin');end=z.read('result.end')
@@ -50,7 +53,12 @@ def observe(profile,build,inputs):
   assert integer(5)==0 and integer(6)==2 and len(records[7])==len(records[8])==8 and integer(9)==0
   hea=int(scalar('SWHEA'));assert integer(10)==hea
   ci=12 if hea else 11
-  if hea:assert len(records[11])==8*n
+  if hea:
+   assert len(records[11])==8*n;temperatures=struct.unpack('<'+str(n)+'d',records[11]);assert all(map(math.isfinite,temperatures))
+   if int(scalar('SWCALT'))==1:
+    amplitude,mean,reference,damping=[scalar(v) for v in ['TAMPLI','TMEAN','TIMREF','DDAMP']];daynr=date.fromisoformat(meta['project']['start_date']).timetuple().tm_yday-1+row['day']
+    expected_temperature=[mean+amplitude*math.sin(math.pi/2+2*math.pi/365*(daynr-reference)+z/damping)*math.exp(z/damping) for z in depths]
+    max_temperature=max(max_temperature,max(abs(a-b) for a,b in zip(temperatures,expected_temperature)));thermal_nodes+=n
   assert integer(ci)==1 and len(records[ci+1])==8*n and integer(ci+2)==1
   cml=struct.unpack('<'+str(n)+'d',records[ci+1]);assert all(math.isfinite(v) and v>=0 for v in cml)
   assert raw[:8]==b'S5CF0056' and struct.unpack_from('<i',raw,8)[0]==n
@@ -74,7 +82,7 @@ def observe(profile,build,inputs):
   mass_error=abs(mass-stock);local_error=math.fsum(abs(a-b)*dz for a,b,dz in zip(expected,cmsy,widths));node_error=max(abs(a-b) for a,b in zip(expected,cmsy))
   max_water=max(max_water,water_error);max_mass=max(max_mass,mass_error);max_local_mass=max(max_local_mass,local_error);max_node=max(max_node,node_error)
   out.append(dict(path=str(path),archive_sha256=H(path.read_bytes()),day=row['day'],actual_native_nodes=n,native_CML_sha256=H(records[ci+1]),native_CMSY_sha256=H(raw[48:48+8*n]),original_TTUTIL_input_bits_sha256=H(block[:8*words]),water_volume_error_cm=water_error,chemical_inventory_error_mg_cm2=mass_error,integrated_absolute_constitutive_error_mg_cm2=local_error,maximum_node_CMSY_error_mg_cm3=node_error))
- result=dict(status='INDEPENDENT_ORIGINAL_NATIVE_COEFFICIENT_WATER_AND_CDE_FREUNDLICH_INVENTORY_PASS' if max_water<=1e-10 and max_mass<=1e-10 and max_local_mass<=1e-10 else 'INDEPENDENT_NATIVE_WATER_OR_CDE_CONSTITUTIVE_INVENTORY_REFUSAL_NOT_QUALIFIED',actual_BUILD_sha256=q['actual_BUILD_sha256'],primary_days=q['days'],actual_native_concentration_and_conserved_stock_nodes=len(out)*n,maximum_water_volume_error_cm=max_water,maximum_chemical_inventory_error_mg_cm2=max_mass,maximum_integrated_absolute_constitutive_error_mg_cm2=max_local_mass,maximum_node_CMSY_error_mg_cm3=max_node,sorption=sorption,checkpoints=out,acceptance_limit_water_cm=1e-10,acceptance_limit_mass_mg_cm2=1e-10,model_executions=0,compiler_executions=0,canonical_admission=False)
+ result=dict(status='INDEPENDENT_ORIGINAL_NATIVE_COEFFICIENT_WATER_AND_CDE_FREUNDLICH_INVENTORY_PASS' if max_water<=1e-10 and max_mass<=1e-10 and max_local_mass<=1e-10 and max_temperature<=1e-12 else 'INDEPENDENT_NATIVE_WATER_OR_CDE_CONSTITUTIVE_INVENTORY_REFUSAL_NOT_QUALIFIED',actual_BUILD_sha256=q['actual_BUILD_sha256'],primary_days=q['days'],actual_native_concentration_and_conserved_stock_nodes=len(out)*n,maximum_water_volume_error_cm=max_water,maximum_chemical_inventory_error_mg_cm2=max_mass,maximum_integrated_absolute_constitutive_error_mg_cm2=max_local_mass,maximum_node_CMSY_error_mg_cm3=max_node,original_analytical_temperature_law_nodes=thermal_nodes,maximum_analytical_temperature_error=max_temperature,numerical_heat_PDE_equivalence_claimed=False,sorption=sorption,checkpoints=out,acceptance_limit_water_cm=1e-10,acceptance_limit_mass_mg_cm2=1e-10,model_executions=0,compiler_executions=0,canonical_admission=False)
  return result
 
 
