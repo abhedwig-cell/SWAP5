@@ -1,0 +1,37 @@
+{
+  "outcome": "FIXED_ORIGIN_AWARE_ORIGINAL_INITIAL_THREE_DAY_PREFIX_AND_OWN_DAILY_COLD_PASS_O0_O2",
+  "scope": "Same509401physical model and original rain/crop/weather/drainage inputs, new explicit origin-aware rainfall frame and rounded-endpoint-aware feasible scheduler. Actual original-initial0to3.002and own day1/2/3cold; no relabelled previous prefix, day65/66/full period admission remains open.",
+  "statistics": [
+    {
+      "optimization": "O0",
+      "original_initial_to_day3_002_inventory_residual_cm": 8.425971032011148e-11,
+      "day1_own_cold_sha256": "40c7b259bdbc1de9c7b1fbd2c5d085f2502d0c823d287272a537dad06f3ca2c3",
+      "day2_own_cold_sha256": "89a73b53c0fb152ff22982e6ef899ea014469cdcccd3c60f2d4afc145c0770e0",
+      "day3_own_cold_sha256": "0fefa9fa36116748362023db1d5b4ccfe2e326800d533cb6f09555f4c675a084",
+      "maximum_native_seconds": 3.8028879002667964
+    },
+    {
+      "optimization": "O2",
+      "original_initial_to_day3_002_inventory_residual_cm": 8.425971032011148e-11,
+      "day1_own_cold_sha256": "40c7b259bdbc1de9c7b1fbd2c5d085f2502d0c823d287272a537dad06f3ca2c3",
+      "day2_own_cold_sha256": "89a73b53c0fb152ff22982e6ef899ea014469cdcccd3c60f2d4afc145c0770e0",
+      "day3_own_cold_sha256": "0fefa9fa36116748362023db1d5b4ccfe2e326800d533cb6f09555f4c675a084",
+      "maximum_native_seconds": 2.0646420000120997
+    }
+  ],
+  "preliminary_failure": "150hot prefix used preliminary remaining-only partition.151cold route accepted one half-step then correctly failed its endpoint-completion assertion. Raw preserved, not a physical or mass guard pass.152tests actual rounded start+proposedDTbefore partition, includes1to1.002and genuine subminimum controls.153/154/156own cold states exactly match hot states.",
+  "archive": {
+    "path": "PRIORITY04_LOCAL_CLOCK_PREFIX_EVIDENCE.zip",
+    "bytes": 1472509,
+    "sha256": "2e3b6c856f964ceb4d2c793705d06761aec69d148b35080620c4e7340eac2c4a",
+    "identities": 956,
+    "unique_bodies": 254,
+    "all_members_fully_read_and_verified": true
+  },
+  "next_batch": "Continue one fixed original trajectory from this own day3checkpoint through days65/66using origin-aware frame. Every native route20s, originalDTMAX/DTMINand budgets unchanged; stop first refusal/censor or original-initial cumulative1e-9inventory failure.",
+  "MACRO_CORE_READY": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "canonical_admitted": false,
+  "full_goal_achieved": false
+}
