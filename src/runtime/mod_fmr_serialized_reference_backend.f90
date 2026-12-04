@@ -3197,9 +3197,14 @@ contains
         call reject_backend_trial(result,candidate,diagnostics)
         return
       endif
+      if(parameters%soil_temperature_active.or..not.self%model%accepted_water_flux_trace_enabled.or. &
+         .not.forcing%rutter%matrix_source_area_partition)then
+        call reject_backend_trial(result,candidate,diagnostics)
+        return
+      endif
       anchored_ceiling=anchored_ceiling.or.t0==forcing%rutter%source_window%start_time()
     endif
-    if(anchored_ceiling)then
+    if(self%model%macropore_policy%anchored_cauchy_step_ceiling)then
       if(.not.(composed_rutter_boesten_macro.and.macro_numeric_heat_valid(parameters).and. &
          self%model%accepted_water_flux_trace_enabled.and.allocated(forcing%legacy_swbotb3_implicit_control)))then
         call reject_backend_trial(result,candidate,diagnostics)
