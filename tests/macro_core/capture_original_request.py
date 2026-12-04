@@ -53,26 +53,45 @@ subroutine dump_original_root_context(n)
  write(u)cumdens_top(1:noddrz+1)
  close(u)
 end subroutine
+
+subroutine dump_original_rain_context(n,begin,finish,ends,rates)
+ use,intrinsic::iso_fortran_env,only:int64
+ implicit none
+ integer,intent(in)::n
+ real(8),intent(in)::begin,finish,ends(n),rates(n)
+ integer::u
+ open(newunit=u,file='rain-context.bin',access='stream',form='unformatted',status='new',action='write')
+ write(u)int(n,int64),begin,finish,ends,rates
+ close(u)
+end subroutine
 """
  helper=build/'request_export.f90';helper.write_text(header);headbody=(original/'headcalc.f90').read_text(encoding='cp1252');assert headbody.count('   call vector_F(1, hgrad)')==1;headbody=headbody.replace('   call vector_F(1, hgrad)','   call vector_F(1, hgrad)\n   call dump_original_request(numnod,source(1:numnod),sink(1:numnod),F(1:numnod))',1);head=build/'headcalc.f90';head.write_text(headbody,encoding='cp1252')
+ meteo=build/'MOD_meteo.f90';body=(original/'MOD_meteo.f90').read_text(encoding='cp1252')
+ marker='      ! store daily rainfall';assert body.count(marker)==1
+ body=body.replace(marker,'      call dump_original_rain_context(rain_rec,tstart,tend,raintim(1:rain_rec),rainflx(1:rain_rec))\n'+marker,1)
+ meteo.write_text(body,encoding='cp1252')
  new=[]
- for src in (main,head,helper):
+ for src in (main,head,meteo,helper):
   obj=build/(src.stem+'.o');c=command([FC,*flags,'-c',src,'-o',obj],build);result['compile'].append(c);persist();assert c['returncode']==0,c;new.append(obj)
  linked=[]
  for x in d['objects']:
   assert sha(x['path'])==x['sha256'];p=Path(x['path'])
-  if p.name!='headcalc.o':linked.append(p)
+  if p.name.lower() not in ('headcalc.o','mod_meteo.o'):linked.append(p)
+ assert sha(build/'mod_meteo.mod')==sha(objects/'mod_meteo.mod'),'IO-only rainfall hook must preserve public module bytes'
  exe=build/'capture.exe';rsp=build/'link.rsp';rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"' for x in [*linked,*new,tt/'libttutil.a','-o',exe]));c=command([FC,'@'+str(rsp)],build);result['link']=c;persist();assert c['returncode']==0,c
  case=build/'case';shutil.copytree(original.parents[1]/'distribution/SWAP_4.3.1/cases/3.macroporeflow',case);c=command([exe,'./swap.swp'],case);result['request_preparation']=c;persist();assert c['returncode']==0 and 'ORIGINAL_FIRST_REQUEST_NO_NEWTON_OR_COMMIT' in c['stdout'],c
  assert sha(case/'initial-context.bin')==d['payload_sha256']
- for name in ('initial-context.bin','first-request.bin','root-context.bin'):shutil.copyfile(case/name,out/name)
+ for name in ('initial-context.bin','first-request.bin','root-context.bin','rain-context.bin'):shutil.copyfile(case/name,out/name)
  b=(out/'first-request.bin').read_bytes();h=struct.unpack_from('<8q',b);v=struct.unpack_from('<18d',b,64);assert len(b)==64+144+8*h[0]*(h[1]+5)
  root=(out/'root-context.bin').read_bytes();rh=struct.unpack_from('<12q',root);rv=struct.unpack_from('<12d',root,96)
  assert len(root)==192+8*(rh[1]+1)
+ rain=(out/'rain-context.bin').read_bytes();rn,rs,re=struct.unpack_from('<qdd',rain)
+ assert len(rain)==24+16*rn
  result.update(complete=True,header=list(h),scalars=list(v),payload_sha256=sha(out/'first-request.bin'),initial_state_exact=True,executable_sha256=sha(exe),
    root_context=dict(sha256=sha(out/'root-context.bin'),header=list(rh),scalars=list(rv),
      header_fields=['nodes','rooted_nodes','upper_layer_bottom','drought_method','oxygen_method','oxygen_type','salinity','compensation','stressor','frost','crop_emerged','format'],
      scalar_fields=['potential_transpiration','root_depth','hlim3l','hlim3h','hlim4','adcrl','adcrh','hlim1','hlim2u','hlim2l','alphacrit','dcritrtz'],
-     cumulative_root_fraction_offset=192,cumulative_root_fraction_count=rh[1]+1))
+     cumulative_root_fraction_offset=192,cumulative_root_fraction_count=rh[1]+1),
+   rain_context=dict(sha256=sha(out/'rain-context.bin'),events=rn,start=rs,end=re,endpoint_offset=24,rate_offset=24+8*rn))
  persist();print(json.dumps(dict(header=h,scalars=v,sha256=result['payload_sha256'],root=result['root_context'])),flush=True)
 if __name__=='__main__':main()
