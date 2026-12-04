@@ -6,6 +6,10 @@
     character(32)::native_control
     character(32)::day_text
     integer::j,st
+    type(kernel_result_t)::event_result
+    real(real64)::endpoint_export,before_event_inventory,canopy_stock
+    integer(int64)::before_event_revision
+    logical::endpoint_due
     real(real64)::inventory_origin,inventory_previous,inventory_current,total_input,total_output,period_residual
     call get_command_argument(20,native_control)
     input%standard_macropore=.true.;input%allocate_macro_interval_mass=.true.
@@ -84,7 +88,49 @@
       call app%copy_committed_for_crop(1,accepted,st);call require(st==0,'accepted production owner is externally immutable copy')
       inventory_current=bootstrap_inventory(accepted)
       call require(abs(inventory_current-inventory_previous-outputs(1)%mass%storage_change)<=1d-10,'independent owned storage increment')
-      total_input=total_input+outputs(1)%mass%total_in;total_output=total_output+outputs(1)%mass%total_out
+      endpoint_export=0d0;endpoint_due=.false.
+      if(trim(canopy_boundary_option)=='canopy-endpoint-control')endpoint_due=tstart+dt==1d0
+      if(trim(canopy_boundary_option)=='harvest-endpoints')then
+        call original_fixed_crop_harvest_boundary(daily_crop,tstart+dt,o_z-.5d0*o_dz,endpoint_due,st)
+        call require(st==0,'source prescribed harvest chronology')
+      endif
+      if(endpoint_due)then
+        before_event_inventory=inventory_current;before_event_revision=accepted%current_revision()
+        if(trim(canopy_boundary_option)=='canopy-endpoint-control')then
+          call accepted%snapshot(snapshot,available);call require(available,'positive canopy endpoint origin')
+          select type(q=>snapshot)
+          class is(fmr_b110_physical_state_t)
+            canopy_stock=q%rutter%canopy_storage()
+            call require(canopy_stock>0d0,'controlled actual nonzero canopy')
+          end select
+          deallocate(snapshot)
+          call write_native(trim(output)//'-canopy-before.bin',accepted,st);call require(st==0,'capacity origin native')
+          call app%run_canopy_capacity_event(1,-1d0,tstart+dt,event_result,st)
+          call require(st/=FMR_APP_BOOT_OK.and..not.event_result%completed,'negative capacity refused')
+          call app%copy_committed_for_crop(1,accepted,st);call require(st==0,'owner after negative capacity')
+          call write_native(trim(output)//'-canopy-negative.bin',accepted,st);call require(st==0,'negative capacity native')
+        endif
+        call app%run_canopy_capacity_event(1,0d0,tstart+dt,event_result,st)
+        call require(st==FMR_APP_BOOT_OK.and.event_result%completed.and.event_result%mass%complete,'certified canopy endpoint')
+        call require(event_result%mass%total_in==0d0,'no invented capacity event input')
+        endpoint_export=event_result%mass%total_out
+        call app%copy_committed_for_crop(1,accepted,st);call require(st==0,'committed capacity owner')
+        inventory_current=bootstrap_inventory(accepted)
+        call require(accepted%current_revision()==before_event_revision+1,'endpoint advances revision once')
+        call require(abs(inventory_current-before_event_inventory+endpoint_export)<=1d-12,'independent endpoint stock export')
+        write(*,*)'ANDELST_CANOPY_ENDPOINT_MASS ',tstart+dt,endpoint_export,event_result%mass%residual,before_event_revision, &
+          accepted%current_revision()
+        if(trim(canopy_boundary_option)=='canopy-endpoint-control')then
+          call require(endpoint_export==canopy_stock,'entire original accepted canopy exported once')
+          call write_native(trim(output)//'-canopy-after.bin',accepted,st);call require(st==0,'capacity endpoint native')
+          call app%run_canopy_capacity_event(1,0d0,tstart+dt,event_result,st)
+          call require(st/=FMR_APP_BOOT_OK.and..not.event_result%completed,'duplicate capacity endpoint refused')
+          call app%copy_committed_for_crop(1,accepted,st);call require(st==0,'owner after duplicate')
+          call write_native(trim(output)//'-canopy-duplicate.bin',accepted,st);call require(st==0,'duplicate endpoint native')
+        endif
+      endif
+      total_input=total_input+outputs(1)%mass%total_in
+      total_output=total_output+outputs(1)%mass%total_out+endpoint_export
       period_residual=inventory_current-inventory_origin-total_input+total_output
       write(*,*)'ANDELST_BOOTSTRAP_PERIOD ',tstart+dt,inventory_origin,inventory_current,total_input,total_output,period_residual
       if((next_original_day.or.len_trim(macro_hydraulic_profile)>0).and.abs(period_residual)>1d-9)then

@@ -11,6 +11,7 @@ module original_fixed_crop_forcing
   use mod_crop_rotation_calendar,only:crop_calendar_t,initialize_crop_calendar,CROP_CAL_OK
   implicit none
   private
+  public::original_fixed_crop_harvest_boundary
   type,public::original_fixed_crop_forcing_t
     type(fixed_crop_forcing_parameters_t)::parameters
     type(fixed_crop_state_t)::crop
@@ -102,6 +103,19 @@ contains
     call record%values(native_day,tmin,tmax,rain,etref,ok)
     if(.not.ok)then;status=1;return;endif
     mean_temperature=.5d0*(tmin+tmax);status=0
+  end subroutine
+  subroutine original_fixed_crop_harvest_boundary(forcing,time,zbotcp,due,status)
+    type(original_fixed_crop_forcing_t),intent(in)::forcing
+    real(real64),intent(in)::time,zbotcp(:)
+    logical,intent(out)::due
+    integer,intent(out)::status
+    type(prescribed_fixed_day_view_t)::prior
+    due=.false.;status=1
+    if(.not.ieee_is_finite(time))return
+    if(time<1d0.or.time/=anint(time))then;status=0;return;endif
+    call forcing%plan%evaluate_day(real(forcing%epoch_day,real64)+time-1d0,zbotcp,prior,status)
+    if(status/=0.or..not.prior%valid)return
+    due=prior%last_day;status=0
   end subroutine
   subroutine resolve_original_fixed_crop_day(forcing,time,zbotcp,view,etref,status)
     type(original_fixed_crop_forcing_t),intent(inout)::forcing

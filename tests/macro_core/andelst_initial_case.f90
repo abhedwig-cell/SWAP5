@@ -122,7 +122,7 @@ program andelst_initial_case
   character(1024)::prescribed_calendar_packet,second_crop_packet
   character(64)::trajectory_end_text
   character(64)::trajectory_start_text
-  character(32)::macro_hydraulic_profile,perched_numerical_option,rain_clock_option,residual_budget_option
+  character(32)::macro_hydraulic_profile,perched_numerical_option,rain_clock_option,residual_budget_option,canopy_boundary_option
   integer(int64)::cauchy_header(5)
   integer(int64),allocatable::cauchy_dates(:,:)
   real(real64),allocatable::cauchy_heads(:),cauchy_times(:)
@@ -147,6 +147,9 @@ program andelst_initial_case
   call get_command_argument(23,prescribed_calendar_packet);call get_command_argument(24,second_crop_packet)
   call get_command_argument(25,trajectory_end_text)
   call get_command_argument(26,trajectory_start_text)
+  call get_command_argument(31,canopy_boundary_option)
+  call require(len_trim(canopy_boundary_option)==0.or.trim(canopy_boundary_option)=='canopy-endpoint-control'.or. &
+    trim(canopy_boundary_option)=='harvest-endpoints','explicit canopy endpoint option')
   call get_command_argument(30,residual_budget_option)
   call require(len_trim(residual_budget_option)==0.or.trim(residual_budget_option)=='core-residual-budget', &
     'explicit numerical residual budget option')
@@ -157,7 +160,9 @@ program andelst_initial_case
     'explicit numerical rainfall clock frame')
   if(len_trim(trajectory_end_text)>0)then
     read(trajectory_end_text,*,iostat=status)selected_end
-    call require(status==0.and.selected_end>2d0.and.selected_end<232d0,'preharvest original trajectory endpoint')
+    call require(status==0.and.selected_end>2d0.and. &
+      (selected_end<232d0.or.(trim(canopy_boundary_option)=='harvest-endpoints'.and.selected_end<=480d0)), &
+      'declared original trajectory and harvest scope')
   endif
   call get_command_argument(16,crop_packet);call get_command_argument(17,weather_prefix);call get_command_argument(18,cauchy_packet)
   call get_command_argument(13,drainage_packet);drainage_owned=len_trim(drainage_packet)>0

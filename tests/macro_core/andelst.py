@@ -36,6 +36,8 @@ def main():
     p.add_argument('--diagnose-work',action='store_true',help='IO-only existing kernel work counters and accepted trace intervals; no extra physical evaluations')
     p.add_argument('--perched-fd-iterations',action='store_true',help='Observe every full-DTMAX tangent, within the same hard20s route; no state writes')
     p.add_argument('--perched-fd-columns',type=int,nargs='+',default=[24,25,26,27],help='Preselected actual positive-pressure columns for the FD diagnostic')
+    p.add_argument('--qualify-canopy-endpoint',action='store_true',help='Explicit management verification at day1, never original forcing')
+    p.add_argument('--harvest-endpoints',action='store_true',help='Prescribed original harvest settlement before output/native, to original480day boundary')
     p.add_argument('--core-residual-budget',action='store_true',help='Explicit numerical1e-12rate ceiling, same native depth roundoff floor and all budgets')
     p.add_argument('--perched-jacobian',action='store_true',help='Explicit existing numerical tangent for fully saturated perched cells; unchanged rates and budgets')
     p.add_argument('--diagnose-perched-fd',action='store_true',help='One explicit16-rate-evaluation actual-origin FD check of existing perched derivative, no state/solver policy change')
@@ -83,6 +85,9 @@ def main():
     result['public_core_profile_selection']='Explicit physical operator selector for surface-connected profiles and separate iteration selector when the existing perched flag is chosen; numerical budgets retained.'
     result['perched_jacobian_enabled']=a.perched_jacobian
     result['core_residual_budget']=a.core_residual_budget
+    result['canopy_endpoint_control']=a.qualify_canopy_endpoint
+    result['harvest_endpoints']=a.harvest_endpoints
+    assert not(a.qualify_canopy_endpoint and a.harvest_endpoints)
     if a.rain_retry_control:assert a.qualify_rain_transition and a.require_groundwater_consistency
     if a.qualify_rain_transition:assert a.qualify_first_window and a.allocate_interval_mass
     if a.allocate_interval_mass:assert a.qualify_first_window
@@ -100,7 +105,7 @@ def main():
         result['original_cauchy']=prepare_original_cauchy(a.original_case,out/'cauchy-context.bin')
         result['application_input_hashes_daily']={str(a.original_case/name):sha(a.original_case/name) for name in ('andelst_meteo.998','andelst_meteo.999')}
     if a.trajectory_end is not None:
-        assert a.qualify_next_day and a.next_day_cold_reference and 2<a.trajectory_end<232
+        assert a.qualify_next_day and a.next_day_cold_reference and 2<a.trajectory_end and(a.trajectory_end<232 or(a.harvest_endpoints and a.trajectory_end<=480))
         from crop_mapping import prepare_original_crop_calendar
         result['original_prescribed_calendar']=prepare_original_crop_calendar(a.original_case,out/'calendar-context.bin')
         result['original_second_crop']=prepare_original_fixed_crop(a.original_case,out/'second-crop-context.bin','wintcer2.crp')
@@ -489,6 +494,9 @@ def main():
             if a.core_residual_budget:
                 assert a.origin_aware_rain_clock and a.perched_jacobian
                 extra+=['core-residual-budget']
+            if a.qualify_canopy_endpoint or a.harvest_endpoints:
+                assert a.core_residual_budget and a.origin_aware_rain_clock
+                extra+=['canopy-endpoint-control'if a.qualify_canopy_endpoint else'harvest-endpoints']
             result['original_maximum_outer_step_days']=maximum
         try:c=command([exe,packet,rhs,mode,out/(mode+'-final.bin'),capsule,*extra],out,20)
         except subprocess.TimeoutExpired as e:
