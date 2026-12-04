@@ -1,0 +1,87 @@
+{
+  "status": "NEXT_MECHANICAL_EVENTS_CROSSED_EXACT_FULL_NATIVE_COLD_PASS",
+  "source_commit": "c61493f2ec6aae6b815f28e0ff61800291dd6b5b",
+  "reason": "Original three cold windows did not cross a subsequent mechanical event; add day5 and day15 event crossings without rerunning warm trajectories or compiling.",
+  "profiles": [
+    {
+      "optimization": "O0",
+      "start": 4,
+      "end": 6,
+      "mechanical_event_day": 5,
+      "source_checkpoint_unchanged": true,
+      "all_scientific_receipt_fields_exact": true,
+      "complete_native_exact": {
+        "result.end": "408a0def98edbca8d7336df8a6e532fdd84ef0470cb8e2aa6d8739c7d4eff8bd",
+        "macro.bin": "2521994d812812fb4aaa1669d57f5ac52f49c2a3b6673c8f7e0e84b710a56396"
+      },
+      "water": {
+        "days": 2,
+        "Decimal80_daily_max_cm": "3.65747E-13",
+        "prefix_max_cm": "4.6409277E-13",
+        "prefix_final_cm": "-4.6409277E-13"
+      },
+      "seconds": 0.9729784000664949,
+      "new_compiler_executions": 0
+    },
+    {
+      "optimization": "O0",
+      "start": 14,
+      "end": 16,
+      "mechanical_event_day": 15,
+      "source_checkpoint_unchanged": true,
+      "all_scientific_receipt_fields_exact": true,
+      "complete_native_exact": {
+        "result.end": "f1d8851644467f9a3aadfa8a01147e3ddf6fa44499d38d6f2182ae82ab3b84d0",
+        "macro.bin": "b56033b3ac6140b044be273f61aae00c6c4b89c617288dc02fa100318edab033"
+      },
+      "water": {
+        "days": 2,
+        "Decimal80_daily_max_cm": "1.859312E-13",
+        "prefix_max_cm": "1.859312E-13",
+        "prefix_final_cm": "1.626292E-13"
+      },
+      "seconds": 0.6221814998425543,
+      "new_compiler_executions": 0
+    },
+    {
+      "optimization": "O2",
+      "start": 4,
+      "end": 6,
+      "mechanical_event_day": 5,
+      "source_checkpoint_unchanged": true,
+      "all_scientific_receipt_fields_exact": true,
+      "complete_native_exact": {
+        "result.end": "408a0def98edbca8d7336df8a6e532fdd84ef0470cb8e2aa6d8739c7d4eff8bd",
+        "macro.bin": "2521994d812812fb4aaa1669d57f5ac52f49c2a3b6673c8f7e0e84b710a56396"
+      },
+      "water": {
+        "days": 2,
+        "Decimal80_daily_max_cm": "3.65747E-13",
+        "prefix_max_cm": "4.6409277E-13",
+        "prefix_final_cm": "-4.6409277E-13"
+      },
+      "seconds": 0.67620940040797,
+      "new_compiler_executions": 0
+    },
+    {
+      "optimization": "O2",
+      "start": 14,
+      "end": 16,
+      "mechanical_event_day": 15,
+      "source_checkpoint_unchanged": true,
+      "all_scientific_receipt_fields_exact": true,
+      "complete_native_exact": {
+        "result.end": "f1d8851644467f9a3aadfa8a01147e3ddf6fa44499d38d6f2182ae82ab3b84d0",
+        "macro.bin": "b56033b3ac6140b044be273f61aae00c6c4b89c617288dc02fa100318edab033"
+      },
+      "water": {
+        "days": 2,
+        "Decimal80_daily_max_cm": "1.859312E-13",
+        "prefix_max_cm": "1.859312E-13",
+        "prefix_final_cm": "1.626292E-13"
+      },
+      "seconds": 0.6880720998160541,
+      "new_compiler_executions": 0
+    }
+  ]
+}

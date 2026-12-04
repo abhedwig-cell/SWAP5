@@ -39,6 +39,11 @@ Bundle source/evidencechecks zijn afzonderlijk gemeten in LOCAL_COSTS.json:
 de tillagecheck kost circa2.39s in O0; modeluitvoering is daar niet inbegrepen.
 Negatieve controles zijn uitgevoerd maar niet afzonderlijk getimed.
 
+De gerichte eindaanvulling met vier volgende-mechanische-event cold windows
+kostte samen2.95944s, met0 nieuwe compilaties en0 herhaalde warme modelperioden.
+Dit is een concreet voorbeeld van selectie op een nog ongedekte interactie,
+in plaats van de volledige35-daagse proeven opnieuw te draaien.
+
 ## Onafhankelijk gelezen recente migratiekosten
 
 COST_EVIDENCE.json bevat exacte memberhashes, oorspronkelijke resultaatobjecten

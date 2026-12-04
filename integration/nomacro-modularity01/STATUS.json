@@ -1,0 +1,44 @@
+{
+  "task": "SWAP5-NOMACRO-MODULARITY01",
+  "status": "COMPLETE_WITH_EXPLICIT_SCIENTIFIC_LIMITATIONS",
+  "date": "2026-12-04",
+  "canonical_pin": "33000391f7a654756ba63d07b06fd9730536bb08",
+  "final_refetch_same_pin": true,
+  "branch": "codex/nomacro-modularity01",
+  "production_changes": [],
+  "required_deliverables": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "architecture_verdict": "BOUNDED_COMPOSITION_PROVEN_NOT_UNIVERSAL_MODULARITY",
+  "migration_verdict": "CONTINUE_WITH_DEPENDENCY_BASED_INTERFACE_QUALIFICATION",
+  "scientific_release_verdict": "NO_POSITIVE_CERTIFICATION",
+  "executed_profiles": 6,
+  "additional_next_event_cold_windows": 4,
+  "independent_native_tillage_node_checks": 7910,
+  "observed_thermal_nodes": 476,
+  "negative_controls_preserved": true,
+  "cumulative_water_limit_not_claimed": true,
+  "whole_historical_denominator": "UNKNOWN_NOT_CLOSED_BY_THIS_ARCHITECTURE_TASK",
+  "excluded_tillage_bottom9_model_runs": 0,
+  "canonical_admission": false,
+  "raw_evidence": [
+    {
+      "manifest": "RAW_EVIDENCE.json",
+      "bytes": 16953643,
+      "sha256": "5b1eb8f4bc4c6b5ed46b9e7f7158d3f7d3981ff3c25bb9390f39487bab826428"
+    },
+    {
+      "manifest": "EVENT_RESTART_RAW.json",
+      "bytes": 478981,
+      "sha256": "db6bf4c5efe925549d57d09220b3cf80f3d2d79df2d97e84a02d31fc16099109"
+    }
+  ],
+  "central_archive": "C:/Users/Veldh012/SWAP5-local/audits/SWAP5-NOMACRO-MODULARITY01-20261204-01a23116",
+  "cleanup": "Disposable copies may be released only after remote commit and permanent export are verified"
+}

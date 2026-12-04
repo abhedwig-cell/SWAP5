@@ -1,11 +1,12 @@
 # SWAP5-NOMACRO-MODULARITY01
 
-Status: final verification in progress, 2026-12-04. Canonical source pinned at
+Status: COMPLETE, 2026-12-04. Canonical source pinned at
 33000391f7a654756ba63d07b06fd9730536bb08 (PR1849). This branch changes only
 its own research/test surfaces. No production modification or admission is authorized
 by a passing research experiment.
 
-Read user assignment retained in REQUEST.txt. Required outputs A-G are pending.
+Read user assignment retained in REQUEST.txt. Required outputs A-G are complete.
+The original preregistration and subsequent recovery checkpoints remain below.
 
 Live nonmacro external-coefficient57 and macro SCIENCE03 work own the shared
 app/native/physics surfaces. Those are read-only here. User scope excludes
@@ -76,3 +77,12 @@ tillage cold windows restored post-event state but crossed no NEXT mechanical
 event. Add only4→6 and14→16 on each exact existing bundle to cross day5/day15.
 No warm trajectory or compiler repetition selected. Preserve this independent
 event-restart addendum separately, without rewriting the existing raw capsule.
+
+Event addendum complete: four actual cold windows crossed day5/day15 on O0/O2,
+all physical receipts and complete native endpoints exact,2.95944s combined
+model/controller time,0 new compiler calls. EVENT_RESTART_RAW.json binds109
+additional original files in a478,981-byte separate ZIP.
+Final canonical refetch is still33000391f7a654756ba63d07b06fd9730536bb08.
+All1,843 original capsule/addendum members were reopened and SHA256-checked.
+The separate central report export remains available after disposable working
+copies are cleaned. Remote branch is for review, not merged into canonical.

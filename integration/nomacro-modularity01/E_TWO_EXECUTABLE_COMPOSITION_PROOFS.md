@@ -18,7 +18,7 @@ tillage-strict-water-1e-12-pond-jacobian48-v2, original-output.
 | Controle | O0 | O2 |
 |---|---:|---:|
 | Werkelijke aaneengesloten dagen |35|35|
-| Exacte cold windows |1→4,10→13,30→35|zelfde|
+| Exacte cold windows |1→4,10→13,30→35 plus4→6,14→16|zelfde|
 | Drainage-uitstroom, cm |0.8650655114131651|zelfde|
 | Dagelijkse onafhankelijke Decimal80-waterfout max, cm |5.89331e-13|zelfde|
 | Cumulatieve waterfout max, cm |4.55733e-13|zelfde|
@@ -50,6 +50,15 @@ worker-local revision apart gevalideerd. De optionele uitgebreide tillage-state
 verschijnt alleen op publicatiedagen; die wordt niet als verdwenen fysica
 geïnterpreteerd. Op elk koude eindpunt zijn result.end én volledige macro.bin
 bytegelijk. Alle35 warme endpoints blijven als raw bewijs beschikbaar.
+
+Selectiereview vond dat de eerste drie cold windows nog geen **volgend**
+mechanisch event doorkruisten. Daarom zijn aanvullend4→6 en14→16 uitgevoerd
+op ieder exact bestaand O0/O2-bundle: day5 en day15 liggen binnen die windows.
+Alle fysieke receipts en volledige native eindpunten zijn exact. Er zijn geen
+warme dagen of compilaties herhaald. De oorspronkelijke selectie en deze
+gerichte aanvulling staan apart in EVENT_RESTART_RESULTS.json; de aanvullende
+raw bytes hebben een eigen EVENT_RESTART_RAW.json/ZIP, zonder oude evidence
+te herschrijven.
 
 ## Proef2: crop/root, numerieke warmte, water
 
