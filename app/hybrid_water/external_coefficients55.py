@@ -186,6 +186,12 @@ end module
 '''
 
 def validate_candidate(raw,receipt,project):
+ if not enabled(project):return
+ root=raw[-108:]
+ first,second=struct.unpack_from('<8i',root,0),struct.unpack_from('<8i',root,32)
+ clock,wet,dry,wet_copy,dry_copy,size=struct.unpack_from('<5di',root,64)
+ if list(first)!=root_domain(project) or first!=second or size!=108 or not all(map(math.isfinite,(clock,wet,dry))) or clock!=project.start_clock+receipt['day'] or not 0<=wet<=1 or not 0<=dry<=1 or (wet,dry)!=(wet_copy,dry_copy) or [wet,dry]!=receipt.get('weather_root_memory'):raise ValueError('Foreign external coefficient saved root-stress carry')
+ raw=raw[:-108]
  if len(raw)<FOOTER.size+48 or raw[:8]!=MAGIC:raise ValueError('Foreign external coefficient native codec')
  values=FOOTER.unpack(raw[-FOOTER.size:]);tag,*rest=values
  if tag!=TAG or list(rest[:10])!=domain(project) or rest[:10]!=rest[10:20] or rest[20]!=binding(project).encode() or rest[21]!=rest[20] or rest[-1]!=FOOTER.size:raise ValueError('Foreign external coefficient native input binding')
@@ -196,3 +202,71 @@ def validate_candidate(raw,receipt,project):
  arrays=raw[-FOOTER.size-16*words:-FOOTER.size]
  if arrays[:8*words]!=arrays[8*words:]:raise ValueError('Inconsistent external coefficient native array witness')
  if not all(map(math.isfinite,struct.unpack('<'+str(words)+'d',arrays[:8*words]))):raise ValueError('Nonfinite external coefficient native arrays')
+
+def enabled(project):
+ if not project.input_directory or project.macro:return False
+ q=selection(project.input_directory,original_output=project.original_output)
+ if q is None:return False
+ if project.soil_table_policy!=POLICY:raise ValueError('External coefficient input requires explicit corrected coefficient policy')
+ if project.time_step_policy!='original-adaptive-day-seed-v1':raise ValueError('External coefficient composition requires original adaptive time policy')
+ return True
+
+def root_domain(project):
+ q=selection(project.input_directory);s=q['selectors']
+ return [55,project.nodes,q['layers'],q['n_entries'],s['SWKIMPL'],s['SWKMEAN'],s['SWHEA'],s['SWCALT']]
+
+ROOT_MODULE='hybrid_external_coefficient_root55'
+
+def root_source(project):
+ # Reuse the actual unchanged original saved-factor emitter. Only the module
+ # namespace and two literal domain headers change; no uptake law is replaced.
+ import weather_root_state as root
+ text=root.source(project);old='['+','.join(map(str,root.domain(project)))+']';new='['+','.join(map(str,root_domain(project)))+']'
+ assert text.count(old)==2 and text.count(root.MODULE)==1
+ return text.replace(old,new).replace(root.MODULE,ROOT_MODULE)
+
+def metadata(project):
+ if not enabled(project):return None
+ q=selection(project.input_directory)
+ return dict(policy=POLICY,native_codec=MAGIC.decode(),input_binding=binding(project),input_domain=domain(project),root_domain=root_domain(project),backend_sha256=H(Path(__file__).read_bytes()),native_provider_sha256=H(native_source(project).encode('cp1252')),root_provider_sha256=H(root_source(project).encode('cp1252')),original_derivative_preimage_sha256=ORIGINAL_MVG_SHA256,actual_input_bit_words=6*q['n_entries']*q['layers']+12*project.nodes,static_inputs_compared_never_restored=True,original_root_stress_carry=True,new_physical_store=False)
+
+def implicit_selection(selectors,boundary):
+ if selectors['SWKIMPL']==0:return None
+ return dict(policy='original-headcalc-implicit-external-coefficients55-v1',SWKIMPL=1,SWKMEAN=selectors['SWKMEAN'],implicit_external_coefficients=True,hydraulic_family='original-external-affine',physical_state_owner='existing-selected-owner',newton_failure_policy='original-implicit-nonconverged-trial-retry-v1',dtmin_retry_policy='below-input-minimum-only-after-actual-nonconvergence',clock_ulp_floor=8,boundary_jacobian_policy='original-implicit-exact-boundary-jacobian-v1',pond_event_policy='original-implicit-pond-depletion-event-v1',root_finalization_policy='original-implicit-complete-dry-end-final-root-evaluation-v2',pond_availability_policy='original-implicit-pond-evaporation-availability-v1',interception_partition_policy='original-implicit-exact-interception-partition-v1',saturation_derivative_policy='original-implicit-saturated-conductivity-derivative-v1',finite_newton_policy='original-implicit-finite-newton-rate-rollback-v1',physical_equations_changed=False,tolerance_changed=False)
+
+def constitutive_source(original,project):
+ text=derivative_source(original).decode('cp1252').replace('\r\n','\n')
+ if selection(project.input_directory)['selectors']['SWKIMPL']:
+  from implicit_saturation_derivative import source
+  text=source(text)
+ return text
+
+def render_macro(text,project):
+ first=text.index('    subroutine hybrid_macro_checkpoint(');last=text.index('    end subroutine hybrid_macro_checkpoint',first);body=text[first:last]
+ anchor='      use MOD_grid, only: numnod';assert body.count(anchor)==1
+ body=body.replace(anchor,'      use '+MODULE+',only:coefficient_capture_inputs,coefficient_checkpoint\n      use '+ROOT_MODULE+',only:weather_root_checkpoint\n'+anchor,1)
+ anchor='      if (restoring) then';assert body.count(anchor)==1;body=body.replace(anchor,'      call coefficient_capture_inputs()\n'+anchor,1)
+ for token,anchor in [('.true.','        read(unit,iostat=ios) trailing'),('.false.','      end if\n      close(unit)')]:
+  assert body.count(anchor)==1
+  body=body.replace(anchor,'        call coefficient_checkpoint(unit,'+token+',clock)\n        call weather_root_checkpoint(unit,'+token+')\n'+anchor,1)
+ return text[:first]+body+text[last:]
+
+def apply_build(output,donor_build,project,patched):
+ if not enabled(project):return patched
+ original=(donor_build/'swap-selected/MOD_MvG_functions.f90').read_bytes();path=output/'MOD_MvG_functions.f90'
+ if path.exists():
+  from implicit_saturation_derivative import source
+  assert selection(project.input_directory)['selectors']['SWKIMPL']==1 and path.read_text(encoding='cp1252')==source(original.decode('cp1252').replace('\r\n','\n'))
+ path.write_text(constitutive_source(original,project),encoding='cp1252')
+ (output/(MODULE+'.f90')).write_text(native_source(project),encoding='cp1252');(output/(ROOT_MODULE+'.f90')).write_text(root_source(project),encoding='cp1252')
+ path=output/'macropore.f90';path.write_text(render_macro(path.read_text(encoding='cp1252'),project),encoding='cp1252')
+ path=output/'swap.f90';text=path.read_text(encoding='cp1252');anchor='use hybrid_day_window, only:';assert text.count(anchor)==1;text=text.replace(anchor,'use '+ROOT_MODULE+',only:weather_root_apply\n'+anchor,1);anchor='         call hybrid_apply_wofost(fl_cropemergence)';assert text.count(anchor)==1;path.write_text(text.replace(anchor,anchor+'\n         call weather_root_apply()',1),encoding='cp1252')
+ path=output/'swap_main.f90';text=path.read_text(encoding='cp1252');anchor='use MOD_grid, only: numnod';assert text.count(anchor)==1;text=text.replace(anchor,'use '+ROOT_MODULE+',only:weather_root_apply,weather_root_witness\n'+anchor,1);anchor='   call hybrid_original_output_initial_emit()';assert text.count(anchor)==1;text=text.replace(anchor,'   call weather_root_apply()\n'+anchor,1);lines=text.splitlines(keepends=True);assert sum("'HYBRID_HYDRAULIC'" in v for v in lines)==2;path.write_text(''.join(v+('   call weather_root_witness()\n' if "'HYBRID_HYDRAULIC'" in v else '') for v in lines),encoding='cp1252')
+ return ['MOD_MvG_functions',MODULE,ROOT_MODULE,*(name for name in patched if name!='MOD_MvG_functions')]
+
+def validate_bundle(bundle,reference,project,identity):
+ expected=metadata(project)
+ if identity.get('external_coefficient55')!=expected:raise ValueError('Foreign external coefficient55 policy/provider')
+ if expected is None:return
+ for name,source in [(MODULE,native_source(project)),(ROOT_MODULE,root_source(project)),('MOD_MvG_functions',constitutive_source((reference/'build/swap-selected/MOD_MvG_functions.f90').read_bytes(),project))]:
+  if (bundle/(name+'.f90')).read_text(encoding='cp1252')!=source:raise ValueError('Foreign actual external coefficient55 provider: '+name)

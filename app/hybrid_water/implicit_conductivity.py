@@ -10,6 +10,9 @@ POLICY = 'original-headcalc-implicit-mualem-exact-boundary-strict-retry-v1'
 def selection(text, selectors, boundary, *, original_output=None):
     if selectors['SWKIMPL'] == 0:
         return None
+    if selectors['SWSOPHY']==-1:
+        from external_coefficients55 import implicit_selection
+        return implicit_selection(selectors,boundary)
     from implicit_ria12_state import describe as ria12_description
     ria12=ria12_description(text,selectors,boundary,original_output)
     if ria12 is not None:return ria12

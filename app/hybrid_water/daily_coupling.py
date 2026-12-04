@@ -221,6 +221,8 @@ def validate_bundle(bundle, reference, project):
     from ria12_active_state import validate as validate_active_ria
     validate_active_ria(bundle,reference,project)
     from implicit_saturation_derivative import metadata as implicit_saturation_metadata,source as implicit_saturation_source
+    from external_coefficients55 import validate_bundle as validate_coefficients,enabled as coefficients_enabled,constitutive_source as coefficient_source
+    validate_coefficients(bundle,reference,project,identity)
     implicit_saturation=implicit_saturation_metadata(project)
     if identity.get('implicit_saturation_derivative')!=implicit_saturation:
         raise ValueError('Foreign original implicit saturated conductivity derivative policy')
@@ -237,6 +239,7 @@ def validate_bundle(bundle, reference, project):
             if (bundle/'MOD_RIA.f90').read_bytes()!=expected_ria:
                 raise ValueError('Foreign actual implicit RIA12 constitutive module')
         expected_saturation=implicit_saturation_source(original)
+        if coefficients_enabled(project):expected_saturation=coefficient_source((reference/'build/swap-selected/MOD_MvG_functions.f90').read_bytes(),project)
         from extended_implicit_saturation import enabled as continuous_saturation_enabled,source as continuous_saturation_source
         if continuous_saturation_enabled(project):expected_saturation=continuous_saturation_source(expected_saturation)
         from implicit_analytical_saturation import enabled as analytical_saturation_enabled,source as analytical_saturation_source
@@ -442,7 +445,7 @@ def validate_bundle(bundle, reference, project):
         tables=False
         if project.input_directory:
             from experimental_project import inspect
-            tables=inspect(project.input_directory)['selectors']['SWSOPHY']==1
+            tables=inspect(project.input_directory)['selectors']['SWSOPHY'] in (-1,1)
         expected=project.soil_table_policy if tables else None
         if identity.get('soil_table_policy') != expected:
             raise ValueError('Bundle soil-table interpolation policy differs')
