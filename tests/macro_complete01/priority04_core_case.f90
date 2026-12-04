@@ -126,6 +126,29 @@ program test_ppa_wu05a8_fmr_macropore_trial
   call backend%configure_macropore_policy(policy,ok)
   call require(ok,'macropore policy configured independently')
 
+  if(trim(case_name)=='reject-retry')then
+    parameters%max_iterations=1
+    config%transaction%max_retries=0
+    call backend%run_trial(column,template,parameters,committed,forcing,config,0.0_real64,.1_real64,checkpoint, &
+         result,candidate,diagnostics)
+    write(*,*)'PRIORITY04_REJECT ',result%completed,candidate%ready(),diagnostics%headcalc_calls
+    call require(.not.result%completed.and..not.candidate%ready().and.diagnostics%headcalc_calls>0,'actual nonlinear rejection')
+    call committed%snapshot(snapshot,available);call require(available,'rejected owner snapshot')
+    select type(s=>snapshot)
+    type is(fmr_b110_physical_state_t)
+      call require(all(s%pressure_head==physical%pressure_head).and.all(s%water_content==physical%water_content), &
+           'rejection preserves matrix authority')
+      call require(s%macropore%same_values(physical%macropore),'rejection preserves complete macro authority')
+    class default
+      error stop 'unexpected rejection owner type'
+    end select
+    deallocate(snapshot)
+    parameters%max_iterations=64
+    config%transaction%max_retries=4
+    call backend%initialize(top)
+    call backend%configure_macropore_policy(policy,ok);call require(ok,'retry policy configured')
+  endif
+
   call backend%run_trial(column,template,parameters,committed,forcing,config,0.0_real64,dt,checkpoint, &
        result,candidate,diagnostics)
   obs=backend%observation()
@@ -262,7 +285,7 @@ contains
     f%drainage_flux_by_level=0.0_real64
     f%subsurface_irrigation_source=0.0_real64
     f%root_extraction_sink=0.0_real64
-    if(trim(case_name)=='rain')then
+    if(trim(case_name)=='rain'.or.trim(case_name)=='reject-retry')then
       f%top_flux=-.1_real64
       allocate(f%macropore_top_input)
       f%macropore_top_input%supplied=.true.
