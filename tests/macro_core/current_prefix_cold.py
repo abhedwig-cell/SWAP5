@@ -5,11 +5,12 @@ from run import command,sha
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--prefix',type=Path,required=True);p.add_argument('--result-dir',type=Path,required=True);a=p.parse_args()
- d=json.loads(a.prefix.read_text());assert d['complete'] and d['macro_hydraulic_profile']['name']in('matrix-origin-initial','manual-gradient-initial')
+ d=json.loads(a.prefix.read_text());assert d['complete'] and d['macro_hydraulic_profile']['name']in('matrix-origin-initial','manual-gradient-initial','surface-connected-initial')
  assert sha(d['executable'])==d['executable_sha256']
  origin=a.prefix.parent/'day-boundary-checkpoint.bin';b=origin.read_bytes();assert zlib.crc32(b[:-4])==struct.unpack('<I',b[-4:])[0]
  assert struct.unpack_from('<q',b,24)[0]==d['macro_hydraulic_profile']['parameter_id'] and struct.unpack_from('<d',b,88)[0]==1
- argv=list(d['runs']['forcing-window-day']['argv']);assert len(argv)==28 and argv[27]==d['macro_hydraulic_profile']['name']
+ argv=list(d['runs']['forcing-window-day']['argv']);assert len(argv)in(28,29) and argv[27]==d['macro_hydraulic_profile']['name']
+ if len(argv)==29:assert argv[28]=='perched-jacobian'
  out=a.result_dir.resolve();out.mkdir(parents=True,exist_ok=False)
  argv[3]='forcing-window-day-cold';argv[4]=str(out/'cold.bin');argv[5]=str(origin);argv[27]=d['macro_hydraulic_profile']['name'].rsplit('-',1)[0]+'-native'
  result=dict(scope='Actual own declared-current-profile day1native cold continuation versus original-initial hot trajectory1to1.002.',parameter_id=d['macro_hydraulic_profile']['parameter_id'],optimization=d['optimization'],prefix_receipt_sha256=sha(a.prefix),origin_sha256=sha(origin),complete=False)
