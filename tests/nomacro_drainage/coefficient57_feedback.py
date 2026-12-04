@@ -11,7 +11,7 @@ H=lambda raw:hashlib.sha256(raw).hexdigest()
 def main():
  p=argparse.ArgumentParser()
  for name in ['inputs','reference-work','build','output']:p.add_argument('--'+name,type=Path,required=True)
- p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--days',type=int,choices=[3,8,35],default=3);p.add_argument('--water-polish-policy');p.add_argument('--soil-table-policy',default=POLICY);a=p.parse_args()
+ p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--days',type=int,choices=[3,8,35,120],default=3);p.add_argument('--water-polish-policy');p.add_argument('--soil-table-policy',default=POLICY);a=p.parse_args()
  head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip();assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all','--ignored'],cwd=R)
  assert a.build.is_dir() and not list(a.build.iterdir());a.output.mkdir();project=m.e.load(a.inputs,original_output=True,soil_table_policy=a.soil_table_policy,water_polish_policy=a.water_polish_policy)
  q=dict(status='RUNNING_BOUNDED_EXTERNAL_PROCESS57_MODEL_FEEDBACK_NOT_ADMITTED',actual_source=head,optimization=a.optimization,days=a.days,input_inventory=dict(project.input_inventory),bundle=str(a.build/'bundle'),synthetic_external_coefficients_not_historical_field_case=True,original_scalar_case_and_weather_retained=True,old_qualified_full_periods_reexecuted=0,commands=[],contexts=[],canonical_admission=False)
@@ -26,9 +26,9 @@ def main():
   with (a.output/'build.stdout').open('xb') as out,(a.output/'build.stderr').open('xb') as err:run=subprocess.run(list(map(str,cmd)),cwd=R,stdout=out,stderr=err,timeout=300)
   q['commands'].append(dict(command=list(map(str,cmd)),returncode=run.returncode,seconds=time.perf_counter()-started));save();run.check_returncode()
   bundle=Path(q['bundle']);meta,_=m.validate_bundle(bundle,a.reference_work,project);q['actual_BUILD_sha256']=H((bundle/'BUILD.json').read_bytes());save()
-  windows=[(2,4),(7,9),(30,34)] if a.days==35 else [(1,a.days)]
+  windows=[(63,67),(102,106),(110,114)] if a.days==120 else [(2,4),(7,9),(30,34)] if a.days==35 else [(1,a.days)]
   cuts={1,a.days}|{day for window in windows for day in window}
-  q['trajectory'],data=m.trajectory(bundle,a.reference_work,project,a.output/'trajectory',a.days,cuts,300);save()
+  q['trajectory'],data=m.trajectory(bundle,a.reference_work,project,a.output/'trajectory',a.days,cuts|({7,9,34,35,111} if a.days==120 else set()),900 if a.days==120 else 300);save()
   prefix=Decimal(0);daily=Decimal(0);worst=Decimal(0)
   with localcontext() as context:
    context.prec=80

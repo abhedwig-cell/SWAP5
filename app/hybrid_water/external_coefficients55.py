@@ -247,8 +247,10 @@ def enabled(project):
  q=selection(project.input_directory,original_output=project.original_output)
  if q is None:return False
  from coefficient56_sorption_polish import POLICY as SORPTION_POLICY,require_project as require_sorption
- if project.soil_table_policy not in (POLICY,SORPTION_POLICY):raise ValueError('External coefficient input requires explicit corrected coefficient policy')
+ from coefficient57_stagnation_polish import POLICY as STAGNATION_POLICY,require_project as require_stagnation
+ if project.soil_table_policy not in (POLICY,SORPTION_POLICY,STAGNATION_POLICY):raise ValueError('External coefficient input requires explicit corrected coefficient policy')
  if project.soil_table_policy==SORPTION_POLICY:require_sorption(project)
+ if project.soil_table_policy==STAGNATION_POLICY:require_stagnation(project)
  if project.time_step_policy!='original-adaptive-day-seed-v1':raise ValueError('External coefficient composition requires original adaptive time policy')
  return True
 
