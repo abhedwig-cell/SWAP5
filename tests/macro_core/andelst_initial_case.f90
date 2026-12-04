@@ -13,6 +13,7 @@ program andelst_initial_case
     fmr_b110_physical_state_t,fmr_serialized_reference_backend_t,fmr_new_b110_committed_state, &
     fmr_serialized_physical_observation_t,fmr_new_b110_boesten_macropore_committed_state,fmr_b110_boesten_macropore_state_t
   use mod_fmr_macropore_configuration,only:initialize_fmr_macropore_standard_config
+  use mod_fmr_macropore_core_profile,only:configure_fmr_macropore_core_operator,configure_fmr_macropore_core_iteration
   use mod_macropore_single_column_runtime,only:macropore_runtime_policy_t
   use mod_ppa_wu05a5_multi_domain_process,only:macropore_geometry_result_t,evaluate_macropore_geometry
   use mod_macropore_standard_storage,only:macropore_standard_storage_view_t,canonicalize_macropore_standard_storage
@@ -411,7 +412,9 @@ program andelst_initial_case
       p%macropore%rate_template%unsaturated%entry_head_gate=.false.;p%parameter_set_id=509301_int64
     endif
     if(index(trim(macro_hydraulic_profile),'surface-connected')==1)then
-      p%macropore%rate_template%perched_surface_connection=.true.;p%parameter_set_id=509401_int64
+      call configure_fmr_macropore_core_operator(p%macropore,p%swkimpl,ok)
+      call require(ok,'public corrected macro operator selected before material binding')
+      p%parameter_set_id=509401_int64
     endif
   endif
   if(index(trim(mode),'cold')>0.or.index(trim(mode),'split-read')>0)then
@@ -424,7 +427,8 @@ program andelst_initial_case
       p%macropore%rate_template%unsaturated%entry_head_gate=.false.
     else if(trim(macro_hydraulic_profile)=='surface-connected-native')then
       p%macropore%rate_template%matrix_origin_conductivity=.true.;p%parameter_set_id=509401_int64
-      p%macropore%rate_template%unsaturated%entry_head_gate=.false.;p%macropore%rate_template%perched_surface_connection=.true.
+      call configure_fmr_macropore_core_operator(p%macropore,p%swkimpl,ok)
+      call require(ok,'public corrected operator for own native declaration')
     else if(trim(macro_hydraulic_profile)=='manual-gradient-native')then
       p%macropore%rate_template%matrix_origin_conductivity=.true.;p%parameter_set_id=509301_int64
       p%macropore%rate_template%unsaturated%entry_head_gate=.false.
@@ -451,7 +455,9 @@ program andelst_initial_case
       p%macropore%rate_template%unsaturated%entry_head_gate=.false.;p%parameter_set_id=509301_int64
     endif
     if(index(trim(macro_hydraulic_profile),'surface-connected')==1)then
-      p%macropore%rate_template%perched_surface_connection=.true.;p%parameter_set_id=509401_int64
+      call configure_fmr_macropore_core_operator(p%macropore,p%swkimpl,ok)
+      call require(ok,'public corrected macro operator selected before material binding')
+      p%parameter_set_id=509401_int64
     endif
     write(*,*)'ANDELST_HYDRAULIC_PROFILE ',trim(macro_hydraulic_profile),p%parameter_set_id
   endif
@@ -471,6 +477,10 @@ program andelst_initial_case
   call require(len_trim(perched_numerical_option)==0.or.trim(perched_numerical_option)=='perched-jacobian', &
     'explicit existing perched numerical option')
   policy%perched_jacobian_enabled=trim(perched_numerical_option)=='perched-jacobian'
+  if(policy%perched_jacobian_enabled)then
+    call configure_fmr_macropore_core_iteration(policy,ok)
+    call require(ok,'public conservative coupled iteration selected')
+  endif
   call backend%initialize(top);call backend%configure_macropore_policy(policy,ok)
   call require(ok,'qualified core policy')
   if(compound)write(*,*)'ANDELST_COMPOUND_SELECTION ',p%macropore_active,p%boesten_evaporation_active, &

@@ -78,6 +78,7 @@ def main():
     result['groundwater_profile_invariant']=a.require_groundwater_consistency
     result['rain_retry_control']=a.rain_retry_control
     result['origin_aware_rain_clock']=a.origin_aware_rain_clock
+    result['public_core_profile_selection']='Explicit physical operator selector for surface-connected profiles and separate iteration selector when the existing perched flag is chosen; numerical budgets retained.'
     result['perched_jacobian_enabled']=a.perched_jacobian
     if a.rain_retry_control:assert a.qualify_rain_transition and a.require_groundwater_consistency
     if a.qualify_rain_transition:assert a.qualify_first_window and a.allocate_interval_mass
@@ -132,6 +133,7 @@ def main():
         'src/adapter/mod_fmr_macropore_surface_restart_file.f90','src/adapter/mod_swap_detailed_rain_file_adapter.f90',
         'src/process/mod_reference_et_demand_process.f90',
         'tests/macro_core/original_fixed_crop_forcing.f90']
+    roots.append('src/runtime/mod_fmr_macropore_core_profile.f90')
     if a.bootstrap_reference:roots.append('src/runtime/mod_fmr_production_application_bootstrap.f90')
     ordered,_=dep.strict_closure(ROOT,roots,[stub])
     cache={x['source'].replace('tests/macro_complete01/','tests/macro_core/'):x for x in rows[:-1]}
