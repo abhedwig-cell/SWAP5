@@ -1,6 +1,6 @@
 # SWAP5-NOMACRO-MODULARITY01
 
-Status: research in progress, 2026-12-04. Canonical source pinned at
+Status: final verification in progress, 2026-12-04. Canonical source pinned at
 33000391f7a654756ba63d07b06fd9730536bb08 (PR1849). This branch changes only
 its own research/test surfaces. No production modification or admission is authorized
 by a passing research experiment.
@@ -70,3 +70,9 @@ register one owned sparse worktree, read README/VERIFICATION/RAW_EVIDENCE first.
 Recover the capsule by its exact Git blob or central archive and verify SHA and
 every member. Actual references remain canonical33000391f7a6 and recorded
 method/build commits; never rebind their identities to a newer checkout.
+
+Final selection review identified a specific restart coverage gap: original
+tillage cold windows restored post-event state but crossed no NEXT mechanical
+event. Add only4→6 and14→16 on each exact existing bundle to cross day5/day15.
+No warm trajectory or compiler repetition selected. Preserve this independent
+event-restart addendum separately, without rewriting the existing raw capsule.
