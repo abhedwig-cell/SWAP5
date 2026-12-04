@@ -162,6 +162,12 @@ def main():
           archive_sha256=lp['archive']['sha256'],scope=lp['scope'],statistics=lp['statistics'])
         d['status']='ORIGIN_AWARE_FIXED_SCHEDULER_ORIGINAL_INITIAL_THREE_DAY_PREFIX_AND_OWN_COLD_QUALIFIED_FULL_APPLICATION_OPEN'
         d['scope']=lp['scope'];d['next_action']=lp['next_batch']
+    day67=LEGACY/'PRIORITY04_ORIGINAL_DAY67_RECEIPT.json'
+    if day67.exists():
+        q67=read(day67);d['original_prefix_day67']=dict(receipt='integration/macro-complete01/'+day67.name,
+          archive_sha256=q67['archive']['sha256'],scope=q67['scope'],statistics=q67['statistics'])
+        d['status']='ORIGINAL_INITIAL_WATER_PREFIX_TO_DAY67_AND_OWN_DAILY_NATIVE_QUALIFIED_PUBLIC_CORE_PROFILE_AND_FULL_APPLICATION_OPEN'
+        d['scope']=q67['scope'];d['next_action']=q67['next_batch']
     write(p,d)
     p=integration/'CANONICAL_INPUT_SOURCE_RECONCILIATION.json';d=read(p)
     d['feature_source_delta']={x:hashlib.sha256((ROOT/x).read_bytes()).hexdigest() for x in paths};write(p,d)
@@ -205,5 +211,6 @@ def main():
     if prefix_clock.exists():d['PRIORITY04_ORIGINAL_PREFIX_CLOCK']=dict(receipt=prefix_clock.name,archive=pc['archive']['path'],outcome=pc['outcome'],next_batch=pc['next_batch'])
     if rain_clock.exists():d['PRIORITY04_ORIGIN_AWARE_RAIN_CLOCK']=dict(receipt=rain_clock.name,archive=rc['archive']['path'],outcome=rc['outcome'],next_batch=rc['next_batch'])
     if local_prefix.exists():d['PRIORITY04_ORIGIN_AWARE_ORIGINAL_PREFIX']=dict(receipt=local_prefix.name,archive=lp['archive']['path'],outcome=lp['outcome'],next_batch=lp['next_batch'])
+    if day67.exists():d['PRIORITY04_ORIGINAL_PREFIX_DAY67']=dict(receipt=day67.name,archive=q67['archive']['path'],outcome=q67['outcome'],next_batch=q67['next_batch'])
     write(p,d)
 if __name__=='__main__':main()

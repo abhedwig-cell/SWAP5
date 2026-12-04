@@ -2,8 +2,8 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "ORIGIN_AWARE_FIXED_SCHEDULER_ORIGINAL_INITIAL_THREE_DAY_PREFIX_AND_OWN_COLD_QUALIFIED_FULL_APPLICATION_OPEN",
-  "scope": "Same509401physical model and original rain/crop/weather/drainage inputs, new explicit origin-aware rainfall frame and rounded-endpoint-aware feasible scheduler. Actual original-initial0to3.002and own day1/2/3cold; no relabelled previous prefix, day65/66/full period admission remains open.",
+  "status": "ORIGINAL_INITIAL_WATER_PREFIX_TO_DAY67_AND_OWN_DAILY_NATIVE_QUALIFIED_PUBLIC_CORE_PROFILE_AND_FULL_APPLICATION_OPEN",
+  "scope": "Actual same509401physical model and origin-aware original rain/crop/weather/drainage application from original initial state. Complete first67water days plus postday67DTMAX, authentic daily source/calendar transitions and exact own native65/66/67cold. Not a full480dayperiod, full heat, harvest/output history, independent application or canonical admission claim.",
   "invariants_affected": [
     1,
     2,
@@ -99,7 +99,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Continue one fixed original trajectory from this own day3checkpoint through days65/66using origin-aware frame. Every native route20s, originalDTMAX/DTMINand budgets unchanged; stop first refusal/censor or original-initial cumulative1e-9inventory failure.",
+  "next_action": "Promote the scientifically qualified operator selection from test-only wiring to an explicit shared public configuration seam; predeclare limited representative mechanism applications and requalify only their affected surfaces. Keep full historical480day, harvest/output continuity, independent application and canonical admission open.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -1123,6 +1123,71 @@
         "day2_own_cold_sha256": "89a73b53c0fb152ff22982e6ef899ea014469cdcccd3c60f2d4afc145c0770e0",
         "day3_own_cold_sha256": "0fefa9fa36116748362023db1d5b4ccfe2e326800d533cb6f09555f4c675a084",
         "maximum_native_seconds": 2.0646420000120997
+      }
+    ]
+  },
+  "original_prefix_day67": {
+    "receipt": "integration/macro-complete01/PRIORITY04_ORIGINAL_DAY67_RECEIPT.json",
+    "archive_sha256": "a3c6c735251be85e30a49530665486cba24aedf72791f1acae257817d9a7bc92",
+    "scope": "Actual same509401physical model and origin-aware original rain/crop/weather/drainage application from original initial state. Complete first67water days plus postday67DTMAX, authentic daily source/calendar transitions and exact own native65/66/67cold. Not a full480dayperiod, full heat, harvest/output history, independent application or canonical admission claim.",
+    "statistics": [
+      {
+        "optimization": "O0",
+        "original_initial_inventory_cm": 154.7122696654261,
+        "actual_endpoint_days": 67.002,
+        "completed_original_whole_days": 67,
+        "continued_daily_routes": 64,
+        "continued_outer_intervals": 32254,
+        "maximum_original_initial_inventory_residual_cm": 6.160000495802898e-10,
+        "final_original_initial_inventory_residual_cm": 5.002152025923579e-10,
+        "maximum_native_daily_seconds": 4.546877000015229,
+        "day65_66_67_own_cold": [
+          {
+            "day": 65,
+            "endpoint_sha256": "7f4a20270c1bc6f5a664d410183cc1f8073801d058e93f46f958efc42c5e4823",
+            "seconds": 0.18609909992665052
+          },
+          {
+            "day": 66,
+            "endpoint_sha256": "296f9182194c245af24b11c3cf3c46e0525eed88487d6cb159ed036770f2e5b2",
+            "seconds": 0.27755750017240644
+          },
+          {
+            "day": 67,
+            "endpoint_sha256": "68fe60ba3a6ce04144c617c2e29e671aba60d17541dd48cd9d55e9f5ba10c0d1",
+            "seconds": 0.17483559995889664
+          }
+        ],
+        "day67_002_native_sha256": "68fe60ba3a6ce04144c617c2e29e671aba60d17541dd48cd9d55e9f5ba10c0d1"
+      },
+      {
+        "optimization": "O2",
+        "original_initial_inventory_cm": 154.7122696654261,
+        "actual_endpoint_days": 67.002,
+        "completed_original_whole_days": 67,
+        "continued_daily_routes": 64,
+        "continued_outer_intervals": 32254,
+        "maximum_original_initial_inventory_residual_cm": 6.160000495802898e-10,
+        "final_original_initial_inventory_residual_cm": 5.002152025923579e-10,
+        "maximum_native_daily_seconds": 2.664129599928856,
+        "day65_66_67_own_cold": [
+          {
+            "day": 65,
+            "endpoint_sha256": "7f4a20270c1bc6f5a664d410183cc1f8073801d058e93f46f958efc42c5e4823",
+            "seconds": 0.1738935001194477
+          },
+          {
+            "day": 66,
+            "endpoint_sha256": "296f9182194c245af24b11c3cf3c46e0525eed88487d6cb159ed036770f2e5b2",
+            "seconds": 0.2596668000333011
+          },
+          {
+            "day": 67,
+            "endpoint_sha256": "68fe60ba3a6ce04144c617c2e29e671aba60d17541dd48cd9d55e9f5ba10c0d1",
+            "seconds": 0.16424140008166432
+          }
+        ],
+        "day67_002_native_sha256": "68fe60ba3a6ce04144c617c2e29e671aba60d17541dd48cd9d55e9f5ba10c0d1"
       }
     ]
   }

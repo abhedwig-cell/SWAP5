@@ -1,5 +1,23 @@
 # Original application forcing integration
 
+Current authority: STATUS.json and the central
+PRIORITY04_ORIGINAL_DAY67_RECEIPT.json. The selected509401water model
+with explicit origin-aware original rain now completes original initial0to
+67.002in O0/O2, including full days65/66and exact own cold at65/66/67.
+All daily checkpoint/end native bytes agree between variants. Maximum
+original-initial inventory residual6.1601e-10cm; final5.0022e-10cm,
+inside the unchanged1e-9guard. Maximum native daily route4.547sO0,
+2.665sO2, each below20s. Earlier entry/partial-top/surface-index and
+calendar-tail negatives remain preserved with their own exact source identity.
+
+Next: explicit shared public configuration selection of this qualified
+operator, limited predeclared representative mechanism applications, then
+full-period/output/harvest and canonical admission gates. Full historical480day
+application, numerical heat, independent application and admission stay open.
+The following earlier recovery notes are historical and do not override the
+current status/receipt or imply that the latest result stops atday2.
+
+
 Status: source reconciliation and next implementation selection; no period PASS.
 
 Current recovery: actual water-only Rutter/Boesten/substep-root/macro composition
