@@ -1,9 +1,14 @@
 """Read actual CI ZIP members and compiler/source-bound native proof, no model."""
-import argparse,hashlib,json,re,subprocess,zipfile
+import argparse,functools,hashlib,json,re,subprocess,zipfile
 from pathlib import Path
 from run import ROOT,sha
 
 def digest(b):return hashlib.sha256(b).hexdigest()
+@functools.lru_cache(maxsize=None)
+def source_blob(source,path):
+ # Immutable Git object identity is shared across host/optimization receipts.
+ # Every receipt still checks its own actual compiled hash against these bytes.
+ return subprocess.check_output(['git','show',source+':'+path],cwd=ROOT)
 def main():
  p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--manifest',type=Path,help='Exact actual run/source/artifact identities; omitted retains the historical v4 selection');a=p.parse_args()
  out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
@@ -16,7 +21,7 @@ def main():
   assert set(selection['hosts'])=={'ubuntu','windows'}
   hosts=[(host,row['artifact_id'],row['sha256'])for host,row in selection['hosts'].items()]
   result.update(source_head=source,run_id=selection['run_id'],selection_manifest_sha256=sha(a.manifest),physical_operator=selection['physical_operator'])
- stub=subprocess.check_output(['git','show',source+':tests/macro_core/science03_fmr_material_stubs.f90'],cwd=ROOT).decode().replace('\r\n','\n')
+ stub=source_blob(source,'tests/macro_core/science03_fmr_material_stubs.f90').decode().replace('\r\n','\n')
  for host,artifact,expected in hosts:
   archive=a.raw/(selection['hosts'][host]['raw_directory']if selection else'portable-ci-'+host+'-278')/'artifact.zip';assert sha(archive)==expected
   report=dict(artifact_id=artifact,archive_sha256=expected,receipts={},recovered_generated_input_bytes=[])
@@ -80,7 +85,7 @@ def main():
      prefix=opt+'/canonical-bootstrap/';body=z.read(prefix+'result.json');d=json.loads(body)
      assert d['complete']and d['caller_no_inline']and d['source_head']==source and digest(body)==main['routes'][opt+'-canonical-bootstrap']['receipt_sha256']
      assert d['run']['returncode']==0 and d['run']['seconds']<=20 and '-fopenmp'in d['flags']
-     recipe=subprocess.check_output(['git','show',source+':tests/fapp/run_ppa_wu01_production_application_bootstrap.sh'],cwd=ROOT).decode();common=re.search(r'^COMMON=\((.*?)\)',recipe,re.M|re.S).group(1).split()
+     recipe=source_blob(source,'tests/fapp/run_ppa_wu01_production_application_bootstrap.sh').decode();common=re.search(r'^COMMON=\((.*?)\)',recipe,re.M|re.S).group(1).split()
      assert [x for x in d['flags']if not x.startswith(('-I','-J'))]==common+['-'+opt]
      for row in d['objects']:
       assert row['compile']['returncode']==0
@@ -88,7 +93,7 @@ def main():
       assert ('-fno-inline'in row['compile']['argv'])==probe
       cap=60 if probe or any(x in row['source']for x in ('mod_fmr_production_application_bootstrap','mod_fmr_serialized_reference_backend'))else 20
       assert row['compile']['seconds']<=cap
-      original=subprocess.check_output(['git','show',source+':'+row['source']],cwd=ROOT)
+      original=source_blob(source,row['source'])
       assert row['source_sha256']in{digest(original),digest(original.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n'))}
       if probe or row['source']=='tests/fsi/fsi04_real_headcalc_stubs.f90':assert digest(z.read(prefix+row['source_sha256']+'-'+Path(row['source']).name))==row['source_sha256']
      bootstrap_results.append(d)
