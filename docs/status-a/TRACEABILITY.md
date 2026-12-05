@@ -1,36 +1,38 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
-## Actual constituent61 admission; grouped original thermal62 in progress (2026-12-05)
+## Bounded thermal62 science qualified; current admission pending (2026-12-05)
 
-PR1854 admits bounded nonmacro mean7 CDE/AGE at
-b49a8b625dc8ab253fcec9369ceaba0695f602cd. Actual C/S/M gates and35 original
-HTTP job logs are retained at75bab1079ac192956046d0dbc83c577f60726cec;
-receipt SHA256 e77258591c8147bd74c58784c9056f1aa47116cc17b98617805c67fb5d95370b.
+Original mean7 water, conservative CDE, Freundlich/active-decay CDE and AGE now
+have64 four-day Windows/Ubuntu O0/O2 contexts and64 exact complete-native plus
+original-output cold windows. Ordinary7/log81 tables and analytical/numerical heat
+are jointly selected. GAMPAR0.05/K is an explicitly synthetic software sensitivity,
+not historical calibration. The actual original decay remains active;2400 literal
+original-block A cases are distinct from full-model execution.
 
-The next joint batch covers analytical/numerical original temperature with mean7
-ordinary7/log81 in water, conservative CDE, Freundlich/active-decay CDE and AGE.
-Windows O0/O2 provides32 four-day contexts,32 exact full-native and original-output
-cold windows and96 zero-day native state observations. Two initial contexts were
-retained without replay. Gamma0.05 is a labelled software sensitivity fixture,
-not historical calibration. Original conditional decay is independently checked
-in600 literal-block cases per optimization, without full model days.
+The original numerical TSOIL owner gets only read-only finite checks after restore
+and before day acceptance. Independent Git reads verify6528 native nodes,32 owning
+numeric refusals,32 analytical cache recomputations and nine public interfaces
+with72 endpoints/36 separate one-day trials. The one coherent public NaN control
+is refused before READY with accepted day/revision/pending and origin files intact.
+No universal internal donor-substep rollback or full heat-energy/PDE claim follows.
 
-Raw cohort and the original private negative roles are retained at
-e54f9cb12229fefa70fc6ddbdde6ed632c90873f. Original analytical temperature is a
-derived clock/forcing cache; numerical temperature is an actual persisted state.
-The numeric private initialization allowed NaN TSOIL before READY. No model day
-or public transaction was accepted by that control. A small read-only finite-state
-guard after restore and before day acceptance is selected; its new native/public
-B and unchanged valid-cohort source inheritance are still pending. No new state,
-physical equation, native schema or acceptance-tolerance change is selected.
+Exact current source/provider/input/flags and Windows componentwise guard-ABI
+closures preserve the old valid Windows cohort without relabelling SOURCE/BUILD.
+Original private gaps, observer failures and partial successful continuations remain
+at their original identities. Actual Ubuntu run47479760481 succeeded for O0/O2;
+original HTTP artifacts, digests, CRCs, member hashes and logs are retained.
 
-Thermal62 remains unqualified and not canonically admitted. Full heat-energy/PDE
-equivalence and universal internal donor rollback are not claimed. Global judgments
-remain QUALIFIED_TECHNICAL_ONLY_FIXED_RC3 / PARTIAL_DENOMINATOR_UNKNOWN /
-NOT_QUALIFIED. Hupsel1096 daily9.99765498e-11 cm and stronger-prefix failure
-2.6692277665e-10 cm remain distinct; fixed RC3/SaltFarm remain unchanged.
-SWTILL1 with SWBOTB9 is excluded with zero selections. Migration continues.
-
+The independent science checkpoint is39fda23fa5f8bc88df3a231f16514990d825d0ab;
+qualification receipt SHA256
+7c11aef7290f7d25e2ce4b5f2b04a7f2c5ae2d5da21ab286f2e21a9a9ae0082a.
+Actual canonical96dcd865d8767d9a3e07eb6888fe790c7b537c91 is reconciled, including
+the separate immutable admitted macro receipt and unchanged nonmacro compiler inputs.
+Prior61 admission remains b49a8b625dc8ab253fcec9369ceaba0695f602cd / PR1854.
+Current thermal62 source/public/publication controls and actual PR C/S/M are still
+required before canonical admission. Global status remains
+QUALIFIED_TECHNICAL_ONLY_FIXED_RC3 / PARTIAL_DENOMINATOR_UNKNOWN / NOT_QUALIFIED.
+Hupsel1096 daily9.99765498e-11cm and stronger-prefix failure2.6692277665e-10cm
+remain separate. SWTILL1/SWBOTB9 has zero selections and is excluded, not backlog.
 
 ## Actual mean7 table60 admission; bounded CDE and AGE61 qualified (2026-12-05)
 

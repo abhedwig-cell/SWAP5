@@ -1,0 +1,127 @@
+"""Current thermal62 source owner; bounded four-host science and true predecessor custody."""
+import hashlib,json,re,subprocess,sys
+from contextlib import ExitStack
+from decimal import Decimal
+from pathlib import Path
+R=Path(__file__).resolve().parents[2]
+sys.path[:0]=[str(R/'tests/nomacro_drainage'),str(R/'tests/nomacro_scheduled_subsurface'),str(R/'app/hybrid_water')]
+from frost_boundary_git_archive import GitArchiveSource
+from optional_selector33_archives import Archive
+from mean7_thermal62_parent_admission import parent_admission
+from mean7_thermal62_source_inheritance import PROGRAM_FILES,production
+from closed_default_calendar_source_custody import tree,actual_eol_inventory
+from explicit_bottom9_analytical_inherited_custody import tracked_working_files
+from ci_checkout_scope07_inherited_custody import original_git_payload
+from implicit_ria12_source_text import attributes as source_attributes,indexed_text
+from ria12_active_mean_limits_working_files import observe as working_metadata
+PREFIX='integration/f-ci/nomacro-complete01/';SELF='tests/nomacro_drainage/mean7_thermal62_verify.py'
+PARENT='96dcd865d8767d9a3e07eb6888fe790c7b537c91'
+NOMACRO_PARENT='b49a8b625dc8ab253fcec9369ceaba0695f602cd'
+QUALIFIED_DATA='39fda23fa5f8bc88df3a231f16514990d825d0ab'
+METHOD_SOURCE='9c66689e7e43e70b86b7dbf36eb6a93955b33e31'
+RECEIPT_SHA256='7c11aef7290f7d25e2ce4b5f2b04a7f2c5ae2d5da21ab286f2e21a9a9ae0082a'
+SCIENCE_ARCHIVE='SWKMEAN62_QUALIFIED_INDEPENDENT_SCIENCE_SOURCE_INHERITANCE_AND_ORIGINAL_OBSERVER_FAILURE_CUSTODY_RAW_V5'
+SCIENCE_SHA256='f5285362c0a1c0adc0a67629d5f1ead958186ef1bcfa607f45f944d46ed17663'
+SEALED='0000000000000000000000000000000000000000'
+H=lambda b:hashlib.sha256(b).hexdigest();git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
+FCI='.github/workflows/fci-canonical.yml'
+HOOK='          if [[ -f tests/nomacro_drainage/mean7_thermal62_verify.py ]]; then\n            mkdir -p "$RUNNER_TEMP/modular-feedback"\n            python3 -B tests/nomacro_drainage/mean7_thermal62_verify.py > "$RUNNER_TEMP/modular-feedback/mean7-thermal62-admission.json"\n          el'
+ARTIFACT='            ${{ runner.temp }}/modular-feedback/mean7-thermal62-admission.json\n'
+
+
+def inherited_tree():
+ before,now=tree(PARENT),tree('HEAD');assert before.keys()<=now.keys()
+ allowed=PROGRAM_FILES|{'tests/nomacro_drainage/initial_profile_age_groundwater_verify.py',FCI,PREFIX+'STATUS.json',PREFIX+'GAP_MATRIX.json','docs/status-a/CURRENT_STATUS.md','docs/status-a/CURRENT_ARCHITECTURE.md','docs/status-a/TRACEABILITY.md'}
+ for path in before:
+  if path not in allowed:assert now[path]==before[path],'Changed inherited admitted dependency: '+path
+ assert git('rev-parse','HEAD:src')==git('rev-parse',PARENT+':src'),'Changed admitted canonical physical source tree'
+ actual,old=git('cat-file','blob','HEAD:'+FCI),git('cat-file','blob',PARENT+':'+FCI)
+ assert actual.count(HOOK.encode())==actual.count(ARTIFACT.encode())==1 and actual.replace(HOOK.encode(),b'          ',1).replace(ARTIFACT.encode(),b'',1)==old,'Changed canonical workflow beyond exact current-owner dispatch/artifact'
+
+
+def source():
+ head=git('rev-parse','HEAD');assert not git('status','--porcelain=v1','--untracked-files=all')
+ assert SEALED!='0'*40 and re.fullmatch('[0-9a-f]{40}',SEALED),'Actual source62 anchor not sealed'
+ assert not git('for-each-ref','--format=%(refname)','refs/replace')
+ current,frozen=tree('HEAD'),tree(SEALED);assert current.keys()==frozen.keys();inherited_tree();physical=production()
+ tracked=tracked_working_files();pending=[];observed=0;present,metadata=working_metadata(R,tracked)
+ for path,(mode,kind,digest) in current.items():
+  assert mode!='120000' and kind=='blob' and tracked[path][1:]==(mode,digest)
+  if path!=SELF:assert current[path]==frozen[path],'Changed actual frozen dependency: '+path
+  if not present[path]:continue
+  raw=(R/path).read_bytes()
+  if hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()!=digest:pending.append((path,digest,H(raw)))
+  observed+=1
+ pattern=br"(?m)^SEALED='[0-9a-f]{40}'$"
+ after,n=re.subn(pattern,b"SEALED='ACTUAL_ANCHOR'",git('cat-file','blob','HEAD:'+SELF));before,m=re.subn(pattern,b"SEALED='ACTUAL_ANCHOR'",git('cat-file','blob',SEALED+':'+SELF));assert n==m==1 and after==before,'Changed current source-owner body'
+ attrs,attribute_commands=source_attributes(R,[p for p,_,_ in pending]);unusual=[]
+ for path,digest,original in pending:
+  raw=(R/path).read_bytes();assert H(raw)==original
+  if not indexed_text(raw,path,digest,attrs[path]):unusual.append((path,digest,original))
+ eols,commands=actual_eol_inventory([p for p,_,_ in unusual])
+ for path,digest,original in unusual:
+  raw=(R/path).read_bytes();assert H(raw)==original;original_git_payload(raw,path,digest,eols)
+ route='tests/nomacro_drainage/initial_profile_age_groundwater_verify.py';actual,prior=git('cat-file','blob','HEAD:'+route),git('cat-file','blob',PARENT+':'+route)
+ new=b' import mean7_thermal62_verify as closed_owner\n';old=b' import mean7_constituents61_verify as closed_owner\n';assert actual.count(new)==4 and actual.replace(new,old)==prior
+ status=json.loads((R/(PREFIX+'STATUS.json')).read_bytes());assert (status['functional_completeness'],status['scientific_equivalence'],status['release_readiness'])==('PARTIAL','NOT_QUALIFIED','RC3_QUALIFIED_FIXED_NAMED_PROFILES_ONLY')
+ assert git('rev-parse','HEAD')==head and tracked_working_files()==tracked
+ return dict(actual_head=head.decode().strip(),source_anchor=SEALED,materialized_files_checked=observed,actual_working_metadata=metadata,actual_eol_batch_commands=commands,actual_git_attribute_commands=attribute_commands,physical_source_inverse=physical,source_or_HEAD_projected=False)
+
+
+def validate_raw(proof):
+ raw=(proof/'SWKMEAN62_QUALIFICATION_RECEIPT_V1.json').read_bytes();assert H(raw)==RECEIPT_SHA256 and raw==git('cat-file','blob',QUALIFIED_DATA+':'+PREFIX+'SWKMEAN62_QUALIFICATION_RECEIPT_V1.json')
+ q=json.loads(raw);current,qualified=tree(proof.revision),tree(QUALIFIED_DATA);assert len(q['qualified_raw_records'])==8;checked=0
+ for stem,pin in q['qualified_raw_records'].items():
+  body=(proof/(stem+'.json')).read_bytes();v=json.loads(body);assert H(body)==pin['manifest_sha256'] and v['sha256']==pin['sha256'] and v['parts']==pin['parts']
+  for path in [PREFIX+stem+'.json']+[PREFIX+p['file'] for p in v['parts']]:assert current[path]==qualified[path],'Changed actually qualified thermal raw Git object: '+path;checked+=1
+ for path in [PREFIX+SCIENCE_ARCHIVE+'.json',PREFIX+SCIENCE_ARCHIVE+'.zip']:assert current[path]==qualified[path],'Changed actual independent science custody: '+path
+ return dict(actual_qualified_data=QUALIFIED_DATA,actual_archives=9,actual_manifest_and_part_Git_objects_checked=checked+2,original_SHA256_and_failure_roles_retained=True)
+
+
+def science(proof):
+ raw=(proof/'SWKMEAN62_QUALIFICATION_RECEIPT_V1.json').read_bytes();q=json.loads(raw);assert H(raw)==RECEIPT_SHA256
+ assert q['status']=='SELECTED_ORIGINAL_MEAN7_THERMAL_WATER_CDE_AGE_FOUR_HOSTS_INDEPENDENT_SCIENCE_QUALIFIED_CANONICAL_ADMISSION_PENDING'
+ assert q['actual_science_checkpoint_source']==METHOD_SOURCE and q['actual_parent_canonical']==PARENT and q['actual_nomacro_parent']==NOMACRO_PARENT
+ assert tuple(q[k] for k in ('current_contexts','current_primary_days','exact_full_native_and_original_user_output_cold_windows','native_pointwise_nodes','current_numeric_nonfinite_native_refusals','current_analytic_derived_cache_controls','current_guard_genuine_native_controls','new_Ubuntu_literal_original_decay_component_A_cases','Windows_literal_original_decay_component_A_cases','new_Ubuntu_original_lookup_numeric_A_queries','new_Ubuntu_original_lookup_A_exact_parameter_bits','public_contexts','public_endpoints','public_one_day_physical_trials_separate','coherent_public_native_temperature_refusals'))==(64,256,64,6528,32,32,128,1200,1200,40200,39660,9,72,36,1)
+ for k in ('maximum_daily_water_cm','maximum_every_prefix_water_cm','maximum_daily_CDE_mg_cm2','maximum_every_prefix_CDE_mg_cm2'):assert Decimal(q[k])<=Decimal('1e-10')
+ assert not q['canonical_admission'] and not q['historical_field_calibration'] and not q['full_heat_energy_PDE_equivalence_claimed'] and not q['universal_inner_donor_substep_rollback_claimed']
+ assert q['positive_original_thermal_decay_verified'] and q['original_all_failure_roles_retained'] and not q['old_SOURCE_BUILD_checkpoint_or_failure_roles_rewritten'] and q['excluded_tillage9_model_or_negative_selections']==0
+ reports={}
+ with ExitStack() as st:
+  a=Archive(proof,SCIENCE_ARCHIVE,st);assert a.record['sha256']==SCIENCE_SHA256 and a.get('original-records/SWKMEAN62_QUALIFICATION_RECEIPT_V1.json')==raw
+  for n in a.names:a.get(n)
+  for n,pin in q['independent_reports_sha256'].items():
+   body=a.get('original-records/'+n);assert H(body)==pin;reports[n]=json.loads(body)
+  cohorts=[reports[n] for n in ('SWKMEAN62_ALL32_WINDOWS_INDEPENDENT_GIT_LEDGER_NATIVE_COLD_V1.json','SWKMEAN62_UBUNTU_O0_INDEPENDENT_GIT_LEDGER_NATIVE_COLD_PUBLIC_V1.json','SWKMEAN62_UBUNTU_O2_INDEPENDENT_GIT_LEDGER_NATIVE_COLD_PUBLIC_V1.json')];assert sum(len(v['contexts']) for v in cohorts)==64
+  assert {(v['host'],v['optimization']) for c in cohorts for v in c['contexts']}=={('Windows','O0'),('Windows','O2'),('Ubuntu','O0'),('Ubuntu','O2')}
+  for n in ('SWKMEAN62_ALL32_UBUNTU_INDEPENDENT_GIT_NATIVE_NODE_LAWS_TEMPERATURE_CONTROLS_AND_DECAY_A_V1.json','SWKMEAN62_ALL32_WINDOWS_INDEPENDENT_GIT_GUARD_ABI_AND_NATIVE_CONTROLS_V1.json','SWKMEAN62_ALL32_INDEPENDENT_GIT_THERMAL_NATIVE_POINTWISE_LAWS_V2.json'):assert 'PASS' in reports[n]['status'] and len(reports[n]['contexts'])==32
+  numeric=reports['SWKMEAN62_INDEPENDENT_CURRENT_CANONICAL_SOURCE_AND_UBUNTU_NUMERIC_A_V2.json'];assert numeric['numeric_queries']==40200 and numeric['numeric_exact_parameter_bits']==39660 and len(numeric['source_contexts'])==16
+  assert reports['SWKMEAN62_WINDOWS_INDEPENDENT_GIT_CURRENT_PUBLIC_PARTIAL_CONTINUATION_AND_COHERENT_TEMPERATURE_REFUSAL_V1.json']['original_failure_role_retained']
+  for path,pin in q['actual_method_Git_sha256'].items():assert H(git('cat-file','blob','HEAD:'+path))==pin,'Changed actually qualified method: '+path
+ return dict(qualification_receipt=q,independent_reports_checked=len(reports),compiler_executions=0,model_executions=0)
+
+
+def inherited_macro():
+ path='integration/macro-core-priority04/CANONICAL_ADMISSION_RECEIPT.json';raw=git('cat-file','blob',PARENT+':'+path);assert git('cat-file','blob','HEAD:'+path)==raw
+ q=json.loads(raw);assert q['canonical_admitted'] and q['actual_PR']==1855 and q['actual_M']=='ce599e02cd1c88d6cffe803ea03696fabb2fb623'
+ assert git('rev-parse','HEAD:src').decode().strip()==q['qualified_production_source_tree']
+ for ref in (q['actual_C'],q['actual_S'],q['actual_M']):assert git('rev-parse',ref+'^{tree}').decode().strip()==q['qualified_C_S_M_whole_tree']
+ assert git('show','-s','--format=%P',q['actual_M']).decode().split()==q['ordered_merge_parents']
+ return dict(actual_canonical=PARENT,actual_admitted_macro_merge=q['actual_M'],immutable_receipt_sha256=H(raw),production_source_tree_unchanged=True,original_macro_owner_not_executed_on_new_source=True,macro_current_whole_source_or_extended_scientific_claim=False)
+
+
+def verify():
+ current=source();proof=GitArchiveSource(R,current['actual_head']);raw=validate_raw(proof);parent=parent_admission(current['actual_head']);macro=inherited_macro();checked=science(proof)
+ return dict(status='BOUNDED_ORIGINAL_MEAN7_THERMAL62_CURRENT_SOURCE_FOUR_HOST_NATIVE_LAWS_COLD_PUBLIC_AND_TRUE61_CANONICAL_ADMISSION_PASS',actual_current_source=current,independent_raw=raw,inherited_actual_nonmacro_canonical=parent,inherited_actual_macro_canonical=macro,independent_science_and_original_custody=checked,actual_primary_days=256,actual_cold_windows=64,current_numeric_nonfinite_native_refusals=32,analytic_derived_cache_controls=32,public_native_endpoints=72,public_one_day_trials_separate=36,native_pointwise_nodes=6528,numeric_A_queries_new_Ubuntu=40200,numeric_A_exact_parameter_bits_new_Ubuntu=39660,excluded_tillage9_model_periods=0,old_SOURCE_BUILD_or_reader_identities_rebound=False,mass_or_nonlinear_limits_relaxed=False,default_and_fixed_RC3_changed=False,named_release_readiness='QUALIFIED_TECHNICAL_ONLY_FIXED_RC3',functional_completion='PARTIAL_DENOMINATOR_UNKNOWN',whole_scientific_equivalence='NOT_QUALIFIED',canonical_admission='REQUIRES_ACTUAL_CURRENT_MERGE_RECEIPT',compiler_executions=0,model_executions=0)
+
+
+def guard_previous_source():verify();return True
+
+def publication_dependencies_unchanged():
+ guard_previous_source();assert not git('diff','--name-only',PARENT,'HEAD','--','tests/publication','docs/publication','docs/publications','docs/verification','docs/performance/evidence','tools/vq','tests/fsi/fsi04_real_headcalc_stubs.f90');return True
+
+def strip_current_evidence(text):
+ from active_tillage48_verify import strip_current_evidence as previous_strip
+ return previous_strip(text)
+
+if __name__=='__main__':print(json.dumps(verify(),indent=2,default=str))
