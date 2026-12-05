@@ -2,8 +2,8 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "CERTIFIED_ORIGINAL_DAY282_TEMPORAL_REFUSAL_SOURCE_WINDOW_CANDIDATE_FULL_PERIOD_RUNNING",
-  "scope": "509601corrected physical operator. Certified native4original water/calendar prefix282.426O0/O2exact, harvest232qualified; natural temporal refusal retained. Geometric first proposal selected-context rollback/direct retry/cold passes; fresh original481day230route running. No full-period, thermal, independent integral application or canonical admission claim.",
+  "status": "LOCAL_MATRIX_PHASE_SELECTED_PASS_ORIGINAL_GROUNDWATER_TOPOLOGY_REFUSAL",
+  "scope": "Explicit local-matrix-phase-v4physical option, original selected transfer/rollback/native qualification and independent integrated application; original full period remains refused.",
   "invariants_affected": [
     1,
     2,
@@ -35,6 +35,7 @@
     "src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90",
     "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90",
     "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90",
+    "src/process/macropore/mod_ppa_wu05a6_saturated_sources.f90",
     "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
     "src/runtime/mod_fmr_macropore_core_profile.f90",
     "src/runtime/mod_fmr_process_hydraulic_view_binding.f90",
@@ -100,7 +101,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Qualify explicit certified native4identity with no kernel guard bypass; positive canopy endpoint, own cold and negative grid/certificate controls, then fresh certified original full-period trajectory.",
+  "next_action": "Quantify actual main/perched groundwater drainage response at the original disappearing gap, preserve temporal/mass/budget guards; continue bounded independent core/portable admission qualification without another full period replay.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -1331,7 +1332,7 @@
     "receipt": "integration/macro-complete01/PRIORITY04_SOURCE_WINDOW_PROPOSAL_RECEIPT.json",
     "selected_original_request_pass": true,
     "rollback_retry_cold_O0_O2_exact": true,
-    "fresh_original_period230_running": true,
+    "fresh_original_period230_running": false,
     "full_period_pass": false,
     "own65_66_67_cold_exact": true,
     "default181unit19routes_native_exact": true
@@ -1342,5 +1343,66 @@
     "scope": "Documented rain/drainage/dry10cm2cell1domain production application; not field dataset.",
     "O0_O2_own_native_exact": true,
     "full_period_residual_cm": -2.164501217150061e-15
+  },
+  "original_day300": {
+    "accepted_to_days": 300.36600000000004,
+    "global_inventory_residual_cm": 2.231570483957057e-11,
+    "full_period_pass": false,
+    "receipt": "integration/macro-complete01/PRIORITY04_SOURCE_WINDOW_ORIGINAL_DAY300_RECEIPT.json"
+  },
+  "local_matrix_phase": {
+    "receipt": "integration/macro-complete01/PRIORITY04_LOCAL_MATRIX_PHASE_RECEIPT.json",
+    "archive_sha256": "328f6c5b513b56183d4c3170aab71e1ab0e0c137b8cc51dd2675f731de5683cb",
+    "statistics": [
+      {
+        "optimization": "O0",
+        "original_refused_interval_pass": true,
+        "transfer_inventory_residual_cm": -4.2396641752873165e-15,
+        "rollback_smaller_retry_own_cold_exact": true,
+        "lifecycle_inventory_residual_cm": {
+          "hot": 8.701372955499664e-15,
+          "cold": 1.2934098236883074e-14
+        },
+        "short_accepted_to_days": 300.46000000000004,
+        "short_complete": false,
+        "independent_application": {
+          "initial_stock_cm": 2.6283085014032315,
+          "final_stock_cm": 2.727303072018192,
+          "input_cm": 0.1,
+          "rapid_outflow_cm": 0.0010054293850374212,
+          "inventory_residual_cm": -2.164501217150061e-15,
+          "final_macro_cm": 3.5359479471606826e-10,
+          "upper_macro_cm": 0.0,
+          "maximum_native_seconds": 3.62191030010581
+        },
+        "default181unit19routes_all11native_files_exact": true,
+        "groundwater_topology_jump_cm": 12.61181368479128
+      },
+      {
+        "optimization": "O2",
+        "original_refused_interval_pass": true,
+        "transfer_inventory_residual_cm": -4.2396641752873165e-15,
+        "rollback_smaller_retry_own_cold_exact": true,
+        "lifecycle_inventory_residual_cm": {
+          "hot": 8.701372955499664e-15,
+          "cold": 1.2934098236883074e-14
+        },
+        "short_accepted_to_days": 300.46000000000004,
+        "short_complete": false,
+        "independent_application": {
+          "initial_stock_cm": 2.6283085014032315,
+          "final_stock_cm": 2.727303072018192,
+          "input_cm": 0.1,
+          "rapid_outflow_cm": 0.0010054293850374212,
+          "inventory_residual_cm": -2.164501217150061e-15,
+          "final_macro_cm": 3.5359479471606826e-10,
+          "upper_macro_cm": 0.0,
+          "maximum_native_seconds": 0.6728713996708393
+        },
+        "default181unit19routes_all11native_files_exact": true,
+        "groundwater_topology_jump_cm": 12.61181368479128
+      }
+    ],
+    "full_period_pass": false
   }
 }

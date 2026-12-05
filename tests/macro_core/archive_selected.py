@@ -36,6 +36,8 @@ def main():
  for name in ('src/adapter/mod_fmr_macropore_restart_container.f90','src/adapter/mod_fmr_macropore_surface_restart_file.f90','src/runtime/mod_fmr_production_application_bootstrap.f90','src/runtime/mod_fmr_serialized_multiswap_runtime.f90','src/runtime/mod_fmr_serialized_reference_backend.f90','tests/macro_core/andelst_bootstrap_probe.inc','tests/macro_core/original_fixed_crop_forcing.f90','tests/macro_core/certified_native_controls.py','tests/macro_core/certified_original_period.py','tests/macro_core/inclusive_period_component.py','integration/macro-core-priority04/HARVEST_ENDPOINT_CONTRACT.md','integration/macro-core-priority04/CERTIFIED_NATIVE_CONTRACT.md'):
   files['source/'+name]=ROOT/name
  target=CENTRAL/(a.name+'_EVIDENCE.zip');manifest=[];bodies=set()
+ for name in ('tests/macro_core/matrix_phase_short.py','tests/macro_core/groundwater_topology_contract.py','tests/macro_core/package_matrix_phase.py','src/solver/mod_b111_profile_groundwater_projection.f90','integration/macro-core-priority04/GROUNDWATER_TOPOLOGY_CONTRACT.md'):
+  files['source/'+name]=ROOT/name
  with zipfile.ZipFile(target,'x',zipfile.ZIP_DEFLATED,compresslevel=6)as z:
   for name,path in sorted(files.items()):
    b=path.read_bytes();h=hashlib.sha256(b).hexdigest();member='bodies/'+h

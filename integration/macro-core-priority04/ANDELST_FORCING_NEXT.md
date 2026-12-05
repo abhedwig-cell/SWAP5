@@ -1,5 +1,39 @@
 # Original application forcing integration
 
+## Current recovery after local matrix phase qualification
+
+STATUS.json and PRIORITY04_LOCAL_MATRIX_PHASE_RECEIPT.json are current. The
+fresh original509601trajectory230stops at300.366, with global stock residual
+2.231570483957057e-11cm, O0/O2exact and all native routes below20seconds.
+It passes the first harvest232and own65/66/67cold. It is not a full481day run.
+
+Explicit509701local-matrix-phase-v4repairs the proved negative-head whole-cell
+mask gap and missing positive perched infiltration. Frozen component251,
+actual original refused interval253, rejection/rollback/direct retry and own
+cold254pass in O0/O2. Transfer is an explicitly new certified material owner;
+its complete physical/history fields equal the old owner, not a forged restart.
+Own short255stops at300.460on a groundwater temporal discrepancy. Literal
+CALCGWL has a12.6118cm diagnostic jump when a tiny unsaturated gap disappears;
+265confirms this independently. Growth-control261does not solve it and was
+withdrawn. Do not retry the whole period or relax the groundwater check.
+
+The identical independent production rain/rapid-drain/dry application264passes
+with this new physical selection and its own material identity: paired period
+residual-2.1645e-15cm, exact hot/cold and O0/O2native. Standard181unit19route
+gate263preserves every one of11native files exactly against232. This does not
+qualify original ordinary drainage through a main/perched topology change.
+
+Next quantify that actual drainage response and define any justified event
+integration contract. Continue bounded portable/core qualification separately.
+Canonicala7487e29266has unchanged src tree; its Calendar59admission and mean7table60
+science confer no macro admission. Full original period, thermal equivalence,
+canonical macro admission and overall goal remain open. No readiness claim.
+
+## Historical recovery notes
+
+The sections below retain their original scope and are superseded by the current
+receipt above where their progress statements differ.
+
 Current authority: STATUS.json and central named receipts. Optional509601
 continuous saturated Darcy plus wet-wall operator passes original water-only
 0to231.002with legacy native3, including original65/66/67own cold and O0/O2.
