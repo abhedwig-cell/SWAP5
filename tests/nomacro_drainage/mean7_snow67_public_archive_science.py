@@ -50,7 +50,9 @@ def main():
    relative=NORMAL(q['actual_public_checkpoint']).split('/'+opt+'-'+kind+'-public/',1)[1];endpoint=pub.get(root+'/'+relative);warm=win.get(profile+'/trajectory/accepted-column-1-day-4.zip')
    with zipfile.ZipFile(io.BytesIO(endpoint)) as z,zipfile.ZipFile(io.BytesIO(warm)) as other:
     for name in ('macro.bin','result.end'):assert z.read(name)==other.read(name)
-    actual=json.loads(z.read('checkpoint.json'));old=json.loads(other.read('checkpoint.json'));assert actual['binding']==old['binding'];assert actual['receipt']['coupling']['revision']==2
+    actual=json.loads(z.read('checkpoint.json'));old=json.loads(other.read('checkpoint.json'));external=actual['binding']['external_daily'];assert {k:v for k,v in actual['binding'].items() if k!='external_daily'}==old['binding'] and actual['receipt']['coupling']['revision']==2
+    assert {k:v for k,v in external.items() if k!='source_sha256'}==dict(version=1,coupling_id='mean7-snow67',forcing='original-project')
+    source=subprocess.check_output(['git','cat-file','blob',q['actual_observer']+':app/hybrid_water/daily_coupling.py'],cwd=R);assert external['source_sha256'] in {H(source),H(source.replace(b'\n',b'\r\n'))}
     assert all(actual['receipt'][key]==value for key,value in old['receipt'].items() if key not in ('revision','coupling'))
    transactions.append(dict(host='Windows-'+opt,kind=kind,actual_model_producer=q['actual_model_producer'],actual_public_observer=q['actual_observer'],actual_BUILD_sha256=q['actual_BUILD_sha256'],original_public_result_sha256=H(qraw),exact_complete_native_endpoint=True,public_endpoints=8,one_day_interface_trials=4,accepted_public_days=2))
   for opt,kind in [('O0','water'),('O2','cde')]:
