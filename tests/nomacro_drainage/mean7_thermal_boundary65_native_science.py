@@ -73,7 +73,7 @@ def observe(inputs,build,profile,witness):
             expected=b''.join(struct.pack('<'+str(len(arrays[name]))+'d',*arrays[name]) for name in ('h','theta','k','kmean','dimoca'))+struct.pack('<2d',*arrays['tail'][:2])
             assert carry==expected
             hydraulic=dict(original_hydraulic_carry_bits_exact=True,bytes=len(carry),native_domain=header)
-        from mean7_thermal62_native_law_science import native_law
+        from mean7_thermal_boundary65_temperature_law import native_law
         temperature=(root/'native-theta-dz-temperature-witness.bin').read_bytes()
         pin=item['additional_read_only_witnesses']['native-theta-dz-temperature-witness.bin'];assert H(temperature)==pin['sha256'] and len(temperature)==pin['bytes']
         constitutive=native_law(temperature,native,endraw,files,row)
