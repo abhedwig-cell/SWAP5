@@ -38,8 +38,8 @@ def main():
         original=raw.decode('cp1252').replace('\r\n','\n');grid='use MOD_grid, only: numnod';variables='use Variables, only: t1900, flrunend, h, gwl, qbot'
         assert original.count(grid)==original.count(variables)==1
         ready=[line for line in original.splitlines(keepends=True) if "'HYBRID_READY'" in line];assert len(ready)==1
-        block="   block\n      integer::witness_unit\n      open(newunit=witness_unit,file='native-crop-root-temperature-witness.bin',access='stream',form='unformatted',status='new',action='write')\n      write(witness_unit)numnod,theta(1:numnod),dz(1:numnod),tsoil(1:numnod)\n      write(witness_unit)noddrz,croptype(1),icrop,rd,lai,dvs,wrt\n      write(witness_unit)wroot_node(1:numnod),wroot_node_top(1:numnod),cumdens_top(1:numnod+1),lrv_node(1:numnod)\n      close(witness_unit)\n   end block\n"
-        thermal_variables=variables+',theta\nuse MOD_SoilTemperature,only:tsoil\nuse plant_interface,only:rd,lai,dvs,wrt,noddrz,croptype,icrop\nuse MOD_cropdevelopment,only:wroot_node,wroot_node_top,cumdens_top,lrv_node'
+        block="   block\n      integer::witness_unit\n      open(newunit=witness_unit,file='native-crop-root-temperature-witness.bin',access='stream',form='unformatted',status='new',action='write')\n      write(witness_unit)numnod,theta(1:numnod),dz(1:numnod),tsoil(1:numnod)\n      write(witness_unit)noddrz,croptype(1),icrop,rd,lai,dvs,wrt\n      write(witness_unit)wroot_node(1:numnod),wroot_node_top(1:numnod),cumdens_top(1:numnod+1),lrv_node(1:numnod)\n      write(witness_unit)s_act%wrt,s_act%lai\n      close(witness_unit)\n   end block\n"
+        thermal_variables=variables+',theta\nuse MOD_SoilTemperature,only:tsoil\nuse plant_interface,only:rd,lai,dvs,wrt,noddrz,croptype,icrop\nuse MOD_cropdevelopment,only:wroot_node,wroot_node_top,cumdens_top,lrv_node\nuse MOD_wofost,only:s_act'
         changed=original.replace(grid,grid+',dz',1).replace(variables,thermal_variables,1).replace(ready[0],block+ready[0],1)
         assert changed.replace(grid+',dz',grid,1).replace(thermal_variables,variables,1).replace(block+ready[0],ready[0],1)==original
         (a.output/'original-swap_main.f90').write_bytes(raw);source=a.work/'readonly-theta-main.f90';source.write_bytes(changed.encode('cp1252'));(a.output/source.name).write_bytes(source.read_bytes())
@@ -63,7 +63,7 @@ def main():
             worker=root/'original';m.h.prepare_column(inputs,worker,m.h.ColumnStart('original',day,origin,receipt),True,True,project)
             run([exe,'./swap.swp'],'native-day-'+str(day),cwd=worker,input=b'0 0\n')
             body=(worker/'native-crop-root-temperature-witness.bin').read_bytes();n=struct.unpack_from('<i',body)[0]
-            assert n==project.nodes and len(body)==4+24*n+12+32+8*(4*n+1)
+            assert n==project.nodes and len(body)==4+24*n+12+32+8*(4*n+1)+16
             import math
             values=struct.unpack_from('<'+str(3*n)+'d',body,4)
             assert all(math.isfinite(v) for v in values) and all(v>0 for v in values[n:2*n])
