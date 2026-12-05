@@ -160,7 +160,9 @@ def describe(directory, selectors=None, original_output=True):
     crop63=crop_selection(directory,selected,original_output)
     if crop63 is not None:domain['SWCROP']={1}
     from mean7_boundary64 import selection as boundary64_selection
-    boundary64=boundary64_selection(directory,selected,original_output)
+    from mean7_thermal_boundary65 import selection as thermal65_selection
+    thermal65=thermal65_selection(directory,selected,original_output)
+    boundary64=thermal65 if thermal65 is not None else boundary64_selection(directory,selected,original_output)
     if boundary64 is not None:domain.update(SWBOTB={boundary64['bottom']},SWDRA={boundary64['drainage']})
     for key, values in domain.items():
         default = 0 if key in ('SWTILL', 'SWBR') else None
