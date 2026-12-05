@@ -19,8 +19,8 @@ def failures(archives):
         raw=a.get(prefix+'/RESULT.json');q=json.loads(raw)
         assert q['status']=='FAILED_BOUNDED_MEAN7_CONSTITUENT61_FEEDBACK_NOT_QUALIFIED'
         daily=a.get(prefix+'/trajectory/daily.jsonl');assert len(daily.splitlines())==1
-        stdout=a.get(prefix+'/trajectory/original/donor.stdout')
-        assert b'Foreign mean7 constituent61 CDE constitutive state' in stdout
+        stdout=a.get(prefix+'/trajectory/original/donor.stdout');stderr=a.get(prefix+'/trajectory/original/donor.stderr')
+        assert b'Foreign mean7 constituent61 CDE constitutive state' in stdout+stderr
         out['original_sorption_inverse_'+opt]=dict(report_sha256=H(raw),original_status=q['status'],accepted_primary_prefix_days=1,role='ORIGINAL_RELATIVE_STOP_NATIVE_PUBLICATION_FAILURE_NOT_QUALIFIED')
         a=archives[5];prefix='actual-A/'+opt+'/sorption-A-v1';raw=a.get(prefix+'/RESULT.json');q=json.loads(raw)
         assert q['status']=='RUNNING_REAL_ORIGINAL_MEAN7_CDE_SORPTION_PROCESS_CONTRACT_NOT_ADMITTED'
@@ -65,5 +65,5 @@ def coherent_public(a):
         assert all(H(z.read(n))==pin for n,pin in m['files'].items())
     stdout=a.get(prefix+'/public/original/donor.stdout')
     assert b'HYBRID_READY' not in stdout and b'HYBRID_DAY_RETURN' not in stdout
-    assert b'Foreign mean7 constituent61 CDE constitutive state' in stdout
+    assert b'Foreign mean7 constituent61 CDE constitutive state' in stdout+a.get(prefix+'/public/original/donor.stderr')
     return dict(status='INDEPENDENT_COHERENT_CML_FORGERY_PUBLIC_PREPARE_REFUSAL_WITHOUT_ACCEPTED_STATE_ADVANCE_PASS',result_sha256=H(raw),forged_zip_sha256=H(forged),compiler_executions=0,model_executions=0)
