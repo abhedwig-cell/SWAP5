@@ -26,9 +26,11 @@ def active_selection(project):
     from external_coefficients55 import enabled as coefficient_enabled
     coefficient=coefficient_enabled(project)
     from mean7_boundary64 import project_selection as boundary64_selection
-    boundary64=boundary64_selection(project)
+    from mean7_thermal_boundary65 import project_selection as thermal65_selection
+    thermal65=thermal65_selection(project)
+    boundary64=None if thermal65 is not None else boundary64_selection(project)
     noheat64=boundary64 is not None and boundary64['bottom']==1
-    expected=dict(SWMACRO=0,SWSOLU=2,SWSNOW=0,SWHEA=0 if noheat64 else 1,SWCALT=s['SWCALT'] if noheat64 else 2,SWFROST=0,SWBR=0,SWMETDETAIL=0,SWSOPHY=-1 if coefficient else 0)
+    expected=dict(SWMACRO=0,SWSOLU=2,SWSNOW=0,SWHEA=0 if noheat64 else 1,SWCALT=s['SWCALT'] if noheat64 or thermal65 is not None else 2,SWFROST=0,SWBR=0,SWMETDETAIL=0,SWSOPHY=-1 if coefficient else 0)
     if any(s[k]!=v for k,v in expected.items()) or s['SWDRA'] not in (0,1):raise ValueError('Unsupported original AGE groundwater process history')
     text=(Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252')
     def one(key,default=None,quoted=False):
@@ -57,7 +59,9 @@ def magic(project):
     from external_coefficients55 import enabled as coefficient_enabled,magic_for
     if coefficient_enabled(project):return magic_for(project)
     from mean7_boundary64 import native_magic as boundary64_magic
-    composed=boundary64_magic(project)
+    from mean7_thermal_boundary65 import native_magic as thermal65_magic
+    composed=thermal65_magic(project)
+    if composed is None:composed=boundary64_magic(project)
     if composed is not None:return composed
     selected=active_selection(project)
     parent=prior.magic(project) if selected is None else MAGICS[bool(selected['swhyst'])]
@@ -75,10 +79,12 @@ def domain(project):
 
 def state_source(project=None):
     from mean7_boundary64 import project_selection as boundary64_selection
-    selected=boundary64_selection(project) if project is not None else None
+    from mean7_thermal_boundary65 import project_selection as thermal65_selection
+    thermal65=thermal65_selection(project) if project is not None else None
+    selected=boundary64_selection(project) if project is not None and thermal65 is None else None
     # Original swap_base initializes swcalt=0 and reads SWCALT only with SWHEA1.
     # Preserve that real inactive runtime value; input selector bytes remain bound.
-    thermal_guard='(swhea/=1.or.swcalt/=2)' if selected is None else '(swhea/=0.or.swcalt/=0)'
+    thermal_guard=('(swhea/=1.or.swcalt/='+str(thermal65['swcalt'])+')') if thermal65 is not None else ('(swhea/=1.or.swcalt/=2)' if selected is None else '(swhea/=0.or.swcalt/=0)')
     text=Path(native.__file__).with_name('groundwater_history_native_state.f90').read_text(encoding='cp1252')
     for old,new in [('hybrid_groundwater_history_native_state','hybrid_age_groundwater_native_state'),('groundwater_history_native_checkpoint','age_groundwater_native_checkpoint'),('swsolu/=1','swsolu/=2'),('(swhyst==0.and.swsnow==0)',thermal_guard),('swsnow<0.or.swsnow>1','swsnow/=0'),('expected=[2,n,','expected=[3,n,')]:
         assert old in text,old

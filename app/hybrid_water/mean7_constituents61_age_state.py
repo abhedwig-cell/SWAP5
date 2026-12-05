@@ -140,7 +140,9 @@ def parent(text):
 def metadata(project):
  if not enabled(project):return None
  from mean7_boundary64 import project_selection as boundary64_selection
- selected=boundary64_selection(project)
+ from mean7_thermal_boundary65 import project_selection as thermal65_selection
+ thermal65=thermal65_selection(project)
+ selected=thermal65 if thermal65 is not None else boundary64_selection(project)
  actual_parent=GROUNDWATER_PARENT if selected is not None and selected['bottom']==1 else PARENT
  return dict(policy='original-explicit-mean7-AGE-compensated-additions61-v1',backend_sha256=H(Path(__file__).read_bytes()),provider_transform_sha256=H(Path(provider.__file__).read_bytes()),whole_original_provider_LF_sha256=provider.PARENT,whole_original_AGE_parent_LF_sha256=actual_parent,physical_state_owner='existing Agemsy',numerical_cache_fields=project.nodes+24,native_cache_tag=TAG.decode(),native_cache_bytes=40+16*(project.nodes+24),physical_equations_changed=False,acceptance_limits_changed=False)
 
