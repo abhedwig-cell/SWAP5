@@ -14,6 +14,7 @@ def observations(text):
  return [list(map(float,x.split()[1:]))for x in text.splitlines()if x.strip().startswith('ANDELST_BOOTSTRAP_PERIOD ')]
 def budget(stock,initial,inputs,outputs):
  value=math.fsum([stock,-initial,-inputs,outputs]);assert math.isfinite(value)and abs(value)<=1e-9;return value
+def check_days(days):assert [x['day']for x in days]==list(range(1,481))
 
 class Archives:
  def __init__(self,spec):
@@ -49,10 +50,11 @@ class NativeInventory:
   footer=len(q)-4-2*n;assert q[footer:footer+4]==(1,509801,n,0)
   assert r[footer+4:footer+4+n]==self.data['z']and r[footer+4+n:footer+4+2*n]==self.data['dz']
   water=start+7+nd+4*nd*n;surface=footer-18;assert surface==start+7+nd+5*nd*n+n
+  assert all(math.isfinite(x)for x in r[26:26+2*n])
   stock=math.fsum([*(r[26+n+i]*self.data['dz'][i]*self.data['matrix_area'][i]for i in range(n)),*r[water:water+nd*n],r[24],r[surface+3]])
   assert math.isfinite(stock)and math.isfinite(r[11]);return stock,r[11],q[10]
 
-def verify(spec):
+def verify(spec,controls=False):
  assert spec['source_tree']=='9e246577a1246a7d97f18cefd06d4b7f48cea169'
  assert git('rev-parse','HEAD:src').decode().strip()==spec['source_tree']
  a=Archives(spec);initial=json.loads(a.body('original-initialization-003/result.json'));inv=NativeInventory(initial,a.body('original-initialization-003/initial-context.bin'))
@@ -71,7 +73,7 @@ def verify(spec):
   head='hydraulic-wall-own-prefix-'+opt+'-294';tail='hydraulic-wall-original-period-'+opt+'-300';h=a.receipt(head);t=a.receipt(tail)
   assert h['complete']and t['complete']and t['full_inclusive_period_pass']and t['final_endpoint_days']==481
   assert h['prefix_receipt_sha256']==a.receipt_sha(prefix)==t['prefix_receipt_sha256']and t['continued_prefix_receipt_sha256']==a.receipt_sha(head)
-  days=h['days']+t['days'];assert [x['day']for x in days]==list(range(1,481))
+  days=h['days']+t['days'];check_days(days)
   day_bodies={}
   for record in days:
    day=record['day'];label=(head if day<67 else tail)+f'/day-{day:03d}';d=a.receipt(label)
@@ -98,11 +100,33 @@ def verify(spec):
   assert inv.read(a.body(final+'/prepare.bin'))[1]==actual_target==d['hot_start_days']
   variants.append(dict(optimization=opt,initial_inventory_cm=inv.initial,final_inventory_cm=stock,total_input_cm=total_in,total_output_cm=total_out,maximum_independent_inventory_residual_cm=maximum,maximum_daily_native_seconds=max_seconds,final_hot_native_seconds=d['run']['seconds'],actual_final_lookback_clock_days=actual_target,harvest_events=events));all_native.append(images)
  assert all_native[0]==all_native[1]
- return dict(scope='Independent read of immutable Git bytes: original-initial inclusive481day selected v5water/calendar application, complete exact daily native chaining and final exact original-clock hot/cold. No model replay, whole historical equivalence or automatic canonical admission.',source_tree=spec['source_tree'],evidence_commit=spec['evidence_commit'],archives=a.checked,variants=variants,all_480_daily_native_sets_O0_O2_exact=True,complete=True,model_calls=0,compiler_calls=0,canonical_admitted=False,full_macro_goal_achieved=False)
+ result=dict(scope='Independent read of immutable Git bytes: original-initial inclusive481day selected v5water/calendar application, complete exact daily native chaining and final exact original-clock hot/cold. No model replay, whole historical equivalence or automatic canonical admission.',source_tree=spec['source_tree'],evidence_commit=spec['evidence_commit'],archives=a.checked,variants=variants,all_480_daily_native_sets_O0_O2_exact=True,complete=True,model_calls=0,compiler_calls=0,canonical_admitted=False,full_macro_goal_achieved=False)
+ if controls:
+  baseline=a.body('hydraulic-wall-own-initial-O0-289/day-boundary-checkpoint.bin');stock=inv.read(baseline)[0];refusals=[]
+  def refused(label,fn):
+   try:fn()
+   except(AssertionError,KeyError,ValueError):refusals.append(label)
+   else:raise AssertionError('Validator accepted '+label)
+  def altered(index,value,kind='d'):
+   b=bytearray(baseline);struct.pack_into('<'+kind,b,index*8,value);struct.pack_into('<I',b,len(b)-4,zlib.crc32(b[:-4]));return bytes(b)
+  theta=struct.unpack_from('<d',baseline,(26+112)*8)[0]
+  refused('CRC_correct_unbooked_matrix_water',lambda:budget(inv.read(altered(26+112,theta+1e-4))[0],stock,0,0))
+  wrong=bytearray(altered(3,509802,'q'));footer=(len(wrong)-4)//8-4-224;struct.pack_into('<q',wrong,(footer+1)*8,509802);struct.pack_into('<I',wrong,len(wrong)-4,zlib.crc32(wrong[:-4]))
+  refused('CRC_correct_foreign_parameter_identity',lambda:inv.read(bytes(wrong)))
+  refused('CRC_correct_nonfinite_matrix_head',lambda:inv.read(altered(26,float('nan'))))
+  bad=bytearray(baseline);bad[250]^=1;refused('corrupted_native_CRC',lambda:inv.read(bytes(bad)))
+  refused('missing_native_seconds_is_not_zero',lambda:check_call({'returncode':0}))
+  refused('successful_but_over_twenty_seconds',lambda:check_call({'returncode':0,'seconds':20.0001}))
+  refused('nonfinite_native_seconds',lambda:check_call({'returncode':0,'seconds':float('nan')}))
+  refused('missing_final_day_is_not_full481',lambda:check_days([{'day':i}for i in range(1,480)]))
+  refused('foreign_source_tree',lambda:verify(dict(spec,source_tree='0'*40)))
+  result['data_validator_refusals']=refusals
+  result['negative_control_role']='Data-validator controls only; zero Fortran trials. Actual model rejection/rollback evidence remains separately preserved.'
+ return result
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--spec',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--spec',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--controls',action='store_true');a=p.parse_args()
  out=a.output.resolve();assert ROOT not in out.parents;out.mkdir(parents=True,exist_ok=False)
- result=verify(json.loads(a.spec.read_text()));(out/'result.json').write_text(json.dumps(result,indent=2)+'\n');print('IMMUTABLE_GIT_MACRO_FULL_SCIENCE_BYTES_VERIFIED',result['variants'])
+ result=verify(json.loads(a.spec.read_text()),a.controls);(out/'result.json').write_text(json.dumps(result,indent=2)+'\n');print('IMMUTABLE_GIT_MACRO_FULL_SCIENCE_BYTES_VERIFIED',result['variants'],result.get('data_validator_refusals',[]))
 
 if __name__=='__main__':main()
