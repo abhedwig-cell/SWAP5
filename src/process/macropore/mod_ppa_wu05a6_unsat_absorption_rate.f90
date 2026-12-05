@@ -8,6 +8,11 @@ module mod_ppa_wu05a6_unsat_absorption_rate
 
   type, public :: unsat_absorption_request_t
     type(sorptivity_rate_request_t) :: sorptivity
+    ! Archived source/GEM cutoff remains default. Explicit water-model variant
+    ! uses the manual Darcy gradient without a second retention-entry switch.
+    logical :: entry_head_gate = .true.
+    ! Explicit wet-wall quadrature; archived source top-cell exclusion is default.
+    logical :: wet_wall_darcy = .false.
     ! Explicit corrected-source variant. Zero preserves the archived gate.
     real(real64) :: entry_transition_width_cm = 0.0_real64
     real(real64) :: shape_factor = 1.0_real64
@@ -33,7 +38,7 @@ module mod_ppa_wu05a6_unsat_absorption_rate
     real(real64), allocatable :: seed_theta_ref(:,:)
   end type unsat_absorption_result_t
 
-  public :: evaluate_unsat_absorption, evaluate_entry_darcy_head_difference
+  public :: evaluate_unsat_absorption, evaluate_entry_darcy_head_difference,evaluate_unsat_darcy_dqdh
 
 contains
 
@@ -43,6 +48,12 @@ contains
 
     ok=ieee_is_finite(self%entry_transition_width_cm)
     if(.not.ok)return
+    if(self%wet_wall_darcy.and.self%entry_head_gate)then
+      ok=.false.;return
+    endif
+    if(.not.self%entry_head_gate.and.self%entry_transition_width_cm/=0d0)then
+      ok=.false.;return
+    endif
     ok=self%entry_transition_width_cm>=0.0_real64.and.self%entry_transition_width_cm<=1.e-3_real64
     if(.not.ok)return
     ok = self%sorptivity%valid()
@@ -62,17 +73,21 @@ contains
          all(self%sorp_fac_parallel <= 1.0_real64)
   end function unsat_request_valid
 
-  pure subroutine evaluate_entry_darcy_head_difference(head,entry,hmp,width,delh,derivative)
+  pure subroutine evaluate_entry_darcy_head_difference(head,entry,hmp,width,delh,derivative,entry_gate)
     real(real64),intent(in)::head,entry,hmp,width
     real(real64),intent(out)::delh,derivative
+    logical,optional,intent(in)::entry_gate
     real(real64)::threshold,x,gate,gate_slope,raw
+    logical::apply_gate
     delh=0.0_real64;derivative=0.0_real64
+    apply_gate=.true.;if(present(entry_gate))apply_gate=entry_gate
     threshold=entry-1.e-8_real64
-    if(head>=threshold.or.hmp<=1.e-8_real64)return
+    if(hmp<=1.e-8_real64)return
+    if(apply_gate.and.head>=threshold)return
     raw=max(0.0_real64,hmp-head)
     if(raw<=0.0_real64)return
     gate=1.0_real64;gate_slope=0.0_real64
-    if(width>0.0_real64)then
+    if(apply_gate.and.width>0.0_real64)then
       if(head>threshold-width)then
         x=(threshold-head)/width
         gate=x*x*(3.0_real64-2.0_real64*x)
@@ -83,6 +98,57 @@ contains
     derivative=-gate+raw*gate_slope
   end subroutine evaluate_entry_darcy_head_difference
 
+  pure subroutine darcy_wet_wall_view(request,id,ic,hmp,contact)
+    type(unsat_absorption_request_t),intent(in)::request
+    integer,intent(in)::id,ic
+    real(real64),intent(out)::hmp,contact
+    real(real64)::wet_depth,bottom
+    hmp=max(0d0,request%groundwater_level_domain(id)-request%elevation(ic))
+    contact=1d0
+    if(.not.request%wet_wall_darcy)return
+    contact=request%sorptivity%wet_fraction(id,ic)
+    if(contact<=0d0)then
+      hmp=0d0;return
+    endif
+    wet_depth=contact*request%sorptivity%dz(ic)
+    bottom=request%elevation(ic)-.5d0*request%sorptivity%dz(ic)
+    ! Exact mean hydrostatic head over the stored-water segment. For full
+    ! cells this is the original centre head; no additional area partition.
+    hmp=max(0d0,request%groundwater_level_domain(id)-bottom-.5d0*wet_depth)
+  end subroutine
+
+  pure subroutine evaluate_unsat_darcy_dqdh(request,id,ic,capacity,qout,dqdh,ok)
+    type(unsat_absorption_request_t),intent(in)::request
+    integer,intent(in)::id,ic
+    real(real64),intent(in)::capacity,qout
+    real(real64),intent(out)::dqdh
+    logical,intent(out)::ok
+    real(real64)::hmp,delh,ddelh,deficit,fraction,factor,slope,contact
+    dqdh=0d0;ok=.true.
+    call darcy_wet_wall_view(request,id,ic,hmp,contact)
+    call evaluate_entry_darcy_head_difference(request%pressure_head(ic),request%entry_head(ic),hmp, &
+      request%entry_transition_width_cm,delh,ddelh,request%entry_head_gate)
+    if(abs(delh)<=1d-14)return
+    dqdh=qout*ddelh/delh
+    if(request%entry_head_gate)return ! Preserve the identified source tangent.
+    ! Local manual-variant tangent: K and the storage projector are held fixed.
+    ! Include the same empirical mobility's theta dependence, not just DeltaH.
+    deficit=max(0d0,request%sorptivity%theta_s(ic)-request%sorptivity%theta(ic))
+    if(deficit<=0d0)return
+    fraction=deficit/(request%sorptivity%theta_s(ic)-request%sorptivity%theta_r(ic))
+    if(fraction>1d0)then;ok=.false.;return;endif
+    fraction=fraction**request%sorptivity%sorptivity_alpha(ic)
+    factor=request%sorp_fac_parallel(ic)+(1d0-request%sorp_fac_parallel(ic))*(1d0-fraction)
+    if(factor<=0d0)then;ok=.false.;return;endif
+    if(deficit<1d0)then
+      if(capacity>huge(1d0)*deficit)then;ok=.false.;return;endif
+    endif
+    slope=(1d0-request%sorp_fac_parallel(ic))*request%sorptivity%sorptivity_alpha(ic)*fraction
+    slope=slope*(capacity/deficit)
+    dqdh=dqdh+qout*(slope/factor)
+    ok=ieee_is_finite(dqdh)
+  end subroutine
+
   subroutine evaluate_unsat_absorption(request, result)
     type(unsat_absorption_request_t), intent(in) :: request
     type(unsat_absorption_result_t), intent(out) :: result
@@ -91,6 +157,7 @@ contains
     type(sorptivity_rate_result_t) :: sorp_result
     integer :: id, ic, ic_top, ic_bottom, nd, n
     real(real64) :: hmp, delh, ignored_derivative, recres, raw_darcy, sat_fraction, sorp_fac, darcy_scaled, selected
+    real(real64)::contact
     logical :: excluded_by_perched
 
     result = unsat_absorption_result_t()
@@ -132,14 +199,14 @@ contains
         if (excluded_by_perched) cycle
 
         darcy_scaled = 0.0_real64
-        if (ic > request%sorptivity%top_water_node(id)) then
-          hmp = max(0.0_real64,request%groundwater_level_domain(id)-request%elevation(ic))
+        if (ic > request%sorptivity%top_water_node(id).or.request%wet_wall_darcy) then
+          call darcy_wet_wall_view(request,id,ic,hmp,contact)
           call evaluate_entry_darcy_head_difference(request%pressure_head(ic),request%entry_head(ic),hmp, &
-               request%entry_transition_width_cm,delh,ignored_derivative)
+               request%entry_transition_width_cm,delh,ignored_derivative,request%entry_head_gate)
 
           recres = request%shape_factor*8.0_real64*request%sorptivity%domain_fraction(id,ic) * &
                request%sorptivity%dz(ic)*request%conductivity(ic) / request%sorptivity%diameter(ic)**2
-          raw_darcy = recres*delh*request%sorptivity%step_duration
+          raw_darcy = contact*recres*delh*request%sorptivity%step_duration
 
           sat_fraction = max(0.0_real64,request%sorptivity%theta_s(ic)-request%sorptivity%theta(ic)) / &
                (request%sorptivity%theta_s(ic)-request%sorptivity%theta_r(ic))

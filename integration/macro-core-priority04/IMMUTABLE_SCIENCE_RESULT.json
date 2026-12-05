@@ -1,0 +1,102 @@
+{
+  "scope": "Independent read of immutable Git bytes: original-initial inclusive481day selected v5water/calendar application, complete exact daily native chaining and final exact original-clock hot/cold. No model replay, whole historical equivalence or automatic canonical admission.",
+  "source_tree": "9e246577a1246a7d97f18cefd06d4b7f48cea169",
+  "evidence_commit": "4358898220ef6753088e1e295bb422d5df518844",
+  "archives": [
+    {
+      "archive": "PRIORITY04_HYDRAULIC_WALL_ORIGINAL_O0_EVIDENCE.zip",
+      "sha256": "6e04b189753e8873d3965ab5ea4ccf776ec540945a874e7600f45adbc5cc8735",
+      "all_unique_bodies_verified": 1319
+    },
+    {
+      "archive": "PRIORITY04_HYDRAULIC_WALL_ORIGINAL_O2_EVIDENCE.zip",
+      "sha256": "cb438369c468826efc357afcdf3fc9cedebc45c28c8ddd43c17895222bf34be0",
+      "all_unique_bodies_verified": 1313
+    },
+    {
+      "archive": "PRIORITY04_HYDRAULIC_WALL_OWN67_PORTABLE_EVIDENCE.zip",
+      "sha256": "82cbb27067743ed8e573455cfc56bf651427d90637de70962dae4c84957a710e",
+      "all_unique_bodies_verified": 334
+    },
+    {
+      "archive": "PRIORITY04_HYDRAULIC_WALL_RUNTIME_EVIDENCE.zip",
+      "sha256": "760c899bb32ee768e0a62042e3ee0923c539f3d511caa2f750fe856112faa7a5",
+      "all_unique_bodies_verified": 548
+    }
+  ],
+  "variants": [
+    {
+      "optimization": "O0",
+      "initial_inventory_cm": 154.7122696654261,
+      "final_inventory_cm": 154.26267148346665,
+      "total_input_cm": 175.7717711042575,
+      "total_output_cm": 176.2213692862529,
+      "maximum_independent_inventory_residual_cm": 3.595346242946107e-11,
+      "maximum_daily_native_seconds": 10.006698499899358,
+      "final_hot_native_seconds": 14.424654699862003,
+      "actual_final_lookback_clock_days": 479.99800000000477,
+      "harvest_events": [
+        [
+          232.0,
+          0.0,
+          0.0,
+          116584.0,
+          116585.0
+        ],
+        [
+          481.0,
+          0.0,
+          0.0,
+          241596.0,
+          241597.0
+        ]
+      ]
+    },
+    {
+      "optimization": "O2",
+      "initial_inventory_cm": 154.7122696654261,
+      "final_inventory_cm": 154.26267148346665,
+      "total_input_cm": 175.7717711042575,
+      "total_output_cm": 176.2213692862529,
+      "maximum_independent_inventory_residual_cm": 3.595346242946107e-11,
+      "maximum_daily_native_seconds": 4.653561200015247,
+      "final_hot_native_seconds": 6.57475099992007,
+      "actual_final_lookback_clock_days": 479.99800000000477,
+      "harvest_events": [
+        [
+          232.0,
+          0.0,
+          0.0,
+          116584.0,
+          116585.0
+        ],
+        [
+          481.0,
+          0.0,
+          0.0,
+          241596.0,
+          241597.0
+        ]
+      ]
+    }
+  ],
+  "actual_compiled_production_units_matched_current_source": 284,
+  "all_480_daily_native_sets_O0_O2_exact": true,
+  "complete": true,
+  "model_calls": 0,
+  "compiler_calls": 0,
+  "canonical_admitted": false,
+  "full_macro_goal_achieved": false,
+  "data_validator_refusals": [
+    "CRC_correct_unbooked_matrix_water",
+    "CRC_correct_foreign_parameter_identity",
+    "CRC_correct_nonfinite_matrix_head",
+    "corrupted_native_CRC",
+    "missing_native_seconds_is_not_zero",
+    "successful_but_over_twenty_seconds",
+    "nonfinite_native_seconds",
+    "missing_final_day_is_not_full481",
+    "foreign_source_tree"
+  ],
+  "negative_control_role": "Data-validator controls only; zero Fortran trials. Actual model rejection/rollback evidence remains separately preserved."
+}

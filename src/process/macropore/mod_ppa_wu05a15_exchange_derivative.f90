@@ -2,7 +2,7 @@ module mod_ppa_wu05a15_exchange_derivative
   use, intrinsic :: iso_fortran_env, only: real64
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   use mod_ppa_wu05a6_rate_bundle, only: macropore_rate_bundle_request_t, macropore_rate_bundle_result_t
-  use mod_ppa_wu05a6_unsat_absorption_rate,only:evaluate_entry_darcy_head_difference
+  use mod_ppa_wu05a6_unsat_absorption_rate,only:evaluate_unsat_darcy_dqdh
   implicit none
   private
 
@@ -30,9 +30,10 @@ contains
 
     logical,intent(in),optional::include_perched
     logical::perched_enabled
-    integer::nd,n,id,ic,ic_top,ic_bottom
-    real(real64)::qout,denom,hmp,delh,qexc,ddelh,inflow_total,local_inflow,limiter_factor
-    real(real64),allocatable::perched_dqdh(:,:)
+    integer::nd,n,id,ic,ic_top,ic_bottom,rank_count
+    real(real64)::qout,denom,hmp,delh,qexc,ddelh,inflow_total,local_inflow,limiter_factor,partial_fraction,partial_level_coefficient
+    real(real64),allocatable::perched_dqdh(:,:),rank_left(:,:),rank_right(:,:)
+    logical::partial_top
     logical::projection_ok
 
     result=macropore_exchange_derivative_result_t()
@@ -59,11 +60,41 @@ contains
     result%main_saturated_dqdh=0.0_real64
     result%total_dqdh_node=0.0_real64
     allocate(perched_dqdh(nd,n));perched_dqdh=0.0_real64
+    partial_level_coefficient=0.0_real64
+
+    if(request%hydraulic_potential_wall)then
+      ! Existing fraction projection is exact on its fixed-geometry interior
+      ! branches for either limiter policy. Cross-domain redistribution needs
+      ! its own coupled tangent; do not report an incomplete one as available.
+      if(rates%limiter%redistributed_total_cm/=0d0)return
+      if(.not.rates%hydraulic_wall_tangent%valid)return
+      if(.not.allocated(rates%hydraulic_wall_tangent%upper_head).or. &
+        .not.allocated(rates%hydraulic_wall_tangent%upper_theta).or. &
+        .not.allocated(rates%hydraulic_wall_tangent%lower_head).or. &
+        .not.allocated(rates%hydraulic_wall_tangent%incoming_head))return
+      if(any(shape(rates%hydraulic_wall_tangent%upper_head)/=[nd,n]).or. &
+        any(shape(rates%hydraulic_wall_tangent%upper_theta)/=[nd,n]).or. &
+        any(shape(rates%hydraulic_wall_tangent%lower_head)/=[nd,n]).or. &
+        any(shape(rates%hydraulic_wall_tangent%incoming_head)/=[nd,n]))return
+      do id=1,nd
+        result%unsaturated_dqdh(id,:)=rates%limiter%outflow_fraction(id)* &
+          (rates%hydraulic_wall_tangent%upper_head(id,:)+rates%hydraulic_wall_tangent%upper_theta(id,:)*capacity)
+        result%main_saturated_dqdh(id,:)=rates%limiter%outflow_fraction(id)* &
+          rates%hydraulic_wall_tangent%lower_head(id,:)-rates%limiter%inflow_fraction(id)* &
+          rates%hydraulic_wall_tangent%incoming_head(id,:)
+      enddo
+      result%total_dqdh_node=sum(result%unsaturated_dqdh+result%main_saturated_dqdh,dim=1)
+      call project_conservative_storage_diagonal(request,rates,perched_dqdh,result,projection_ok)
+      if(.not.projection_ok)return
+      result%valid=all(ieee_is_finite(result%total_dqdh_node))
+      return
+    endif
 
     ! Exact B1.11 ABSORPTION(2), standard swabs=1 route.
     do id=1,nd
       ic_bottom=min(request%unsaturated%sorptivity%bottom_domain(id), &
            request%unsaturated%sorptivity%matrix_top_saturated_node-1)
+      if(request%consistent_matrix_phase)ic_bottom=request%unsaturated%sorptivity%bottom_domain(id)
       if(request%unsaturated%sorptivity%swmbf==2 .and. id==1)then
         ic_top=request%unsaturated%sorptivity%top_node
       else
@@ -72,7 +103,9 @@ contains
       if(ic_bottom<ic_top)cycle
 
       do ic=ic_top,ic_bottom
-        if(request%unsaturated%sorptivity%perched_active)then
+        if(request%consistent_matrix_phase)then
+          if(request%unsaturated%pressure_head(ic)>=0d0)cycle
+        else if(request%unsaturated%sorptivity%perched_active)then
           if(ic>=request%unsaturated%sorptivity%perched_top_node .and. &
              ic<=request%unsaturated%sorptivity%perched_bottom_node)cycle
         end if
@@ -86,13 +119,10 @@ contains
           result%unsaturated_dqdh(id,ic)= -qout*request%unsaturated%sorptivity%sorptivity_alpha(ic) / &
                denom*capacity(ic)
         else
-          if(ic<=request%unsaturated%sorptivity%top_water_node(id))cycle
-          hmp=max(0.0_real64,request%unsaturated%groundwater_level_domain(id)- &
-               request%unsaturated%elevation(ic))
-          call evaluate_entry_darcy_head_difference(request%unsaturated%pressure_head(ic), &
-               request%unsaturated%entry_head(ic),hmp,request%unsaturated%entry_transition_width_cm,delh,ddelh)
-          if(abs(delh)>HEAD_DIFFERENCE_THRESHOLD) &
-               result%unsaturated_dqdh(id,ic)=qout*ddelh/delh
+          if(ic<=request%unsaturated%sorptivity%top_water_node(id).and..not.request%unsaturated%wet_wall_darcy)cycle
+          call evaluate_unsat_darcy_dqdh(request%unsaturated,id,ic,capacity(ic),qout, &
+            result%unsaturated_dqdh(id,ic),projection_ok)
+          if(.not.projection_ok)return
         end if
       end do
     end do
@@ -110,12 +140,25 @@ contains
         if(hmp<1.0e-8_real64)hmp=0.0_real64
         delh=hmp-request%matrix_sat%matrix_head(ic)
         if(hmp<1.0e-8_real64 .and. delh>0.0_real64)delh=0.0_real64
-        if(abs(delh)<1.0e-8_real64)delh=0.0_real64
+        if(.not.request%matrix_sat%continuous_head_difference.and.abs(delh)<1.0e-8_real64)delh=0.0_real64
         if(request%matrix_sat%matrix_head(ic)<0.0_real64)delh=0.0_real64
 
-        if(abs(delh)>HEAD_DIFFERENCE_THRESHOLD)then
+        if(abs(delh)>HEAD_DIFFERENCE_THRESHOLD.or. &
+          (request%matrix_sat%continuous_head_difference.and.delh/=0d0))then
           qexc=rates%qout_sat_rate(id,ic)-rates%qin_matrix_sat_rate(id,ic)
           result%main_saturated_dqdh(id,ic)= -qexc/delh
+        else if(request%matrix_sat%continuous_head_difference.and.delh==0d0.and.hmp>0d0.and. &
+          request%matrix_sat%matrix_head(ic)>=0d0)then
+          if(rates%limiter%inflow_fraction(id)==1d0.and.rates%limiter%outflow_fraction(id)==1d0)then
+            ! One admissible zero-difference branch: matrix to macro. For
+            ! full wet contact both one-sided Darcy slopes are identical.
+            partial_fraction=1d0
+            if(ic==request%matrix_sat%matrix_top_saturated_node.and.request%matrix_sat%matrix_partial_top_active) &
+              partial_fraction=(request%matrix_sat%matrix_level-request%matrix_sat%z(ic)+ &
+                .5d0*request%matrix_sat%dz(ic))/request%matrix_sat%dz(ic)
+            result%main_saturated_dqdh(id,ic)=-request%matrix_sat%flow_reduction * &
+              request%matrix_sat%cdarcy(id,ic)*partial_fraction
+          endif
         end if
       end do
     end do
@@ -124,8 +167,8 @@ contains
     result%perched_derivative_included=.false.
     ! Explicit numerical opt-in for local head dependence of
     ! matrix-to-macropore seepage in a perched saturated zone.
-    ! The partially saturated top cell has a moving water-table fraction and
-    ! is deliberately excluded until its additional derivative is qualified.
+    ! The partial top includes the active water-level chain only for
+    ! uncapped domains with an available recomputed level gradient.
     if(perched_enabled.and.request%unsaturated%sorptivity%perched_active)then
       if(.not.request%interflow_sat%valid().or..not.allocated(rates%qin_interflow_rate))return
       if(any(shape(rates%qin_interflow_rate)/=[nd,n]))return
@@ -134,12 +177,45 @@ contains
         ic_top=request%interflow_sat%matrix_top_saturated_node
         ic_bottom=min(request%interflow_sat%bottom_domain(id),request%interflow_sat%matrix_bottom_saturated_node)
         do ic=ic_top,ic_bottom
-          if(ic==ic_top.and.request%interflow_sat%matrix_partial_top_active)cycle
+          if(request%consistent_matrix_phase.and.request%interflow_sat%matrix_head(ic)>=0d0)then
+            hmp=max(0d0,request%interflow_sat%macro_reference_level(id)-request%interflow_sat%z(ic))
+            if(hmp<1d-8)hmp=0d0
+            delh=hmp-request%interflow_sat%matrix_head(ic)
+            if(hmp>0d0.and.delh>=0d0)then
+              ! Disjoint perched infiltration has the same local Darcy slope.
+              ! Its outflow stock factor is differentiated by the shared
+              ! projection below, exactly once with the other local terms.
+              partial_fraction=1d0
+              if(ic==request%interflow_sat%top_macro_saturated_node(id)) &
+                partial_fraction=request%interflow_sat%macro_saturated_fraction(id)
+              perched_dqdh(id,ic)=-rates%limiter%outflow_fraction(id)*request%interflow_sat%flow_reduction * &
+                request%interflow_sat%cdarcy(id,ic)*partial_fraction
+              result%total_dqdh_node(ic)=result%total_dqdh_node(ic)+perched_dqdh(id,ic)
+              result%perched_derivative_included=.true.
+              cycle
+            endif
+          endif
+          partial_top=ic==ic_top.and.request%interflow_sat%matrix_partial_top_active
+          if(partial_top)then
+            ! Differentiate only a qualified, uncapped active partial-top branch.
+            if(.not.allocated(request%interflow_sat%matrix_level_gradient))cycle
+            if(size(request%interflow_sat%matrix_level_gradient)/=n)return
+            if(any(.not.ieee_is_finite(request%interflow_sat%matrix_level_gradient)))return
+            if(.not.allocated(rates%limiter%inflow_fraction).or..not.allocated(rates%limiter%outflow_fraction))return
+            if(rates%limiter%inflow_fraction(id)/=1d0.or.rates%limiter%outflow_fraction(id)/=1d0)cycle
+            partial_fraction=(request%interflow_sat%matrix_level-request%interflow_sat%z(ic)+ &
+              .5d0*request%interflow_sat%dz(ic))/request%interflow_sat%dz(ic)
+            if(.not.ieee_is_finite(partial_fraction).or.partial_fraction<=0d0)cycle
+          endif
           hmp=request%interflow_sat%macro_reference_level(id)-request%interflow_sat%z(ic)
           if(hmp<1.0e-8_real64)hmp=0.0_real64
           delh=hmp-request%interflow_sat%matrix_head(ic)
-          if(request%interflow_sat%matrix_head(ic)<0.0_real64.or. &
-             delh>=-HEAD_DIFFERENCE_THRESHOLD)cycle
+          if(request%interflow_sat%matrix_head(ic)<0.0_real64)cycle
+          if(request%interflow_sat%continuous_head_difference)then
+            if(delh>=0d0)cycle
+          else
+            if(delh>=-HEAD_DIFFERENCE_THRESHOLD)cycle
+          endif
           if(rates%qin_interflow_rate(id,ic)<=0.0_real64)cycle
           limiter_factor=1.0_real64
           if(allocated(rates%limiter%inflow_fraction))then
@@ -176,6 +252,8 @@ contains
           end if
           perched_dqdh(id,ic)=limiter_factor*rates%qin_interflow_rate(id,ic)/delh
           result%total_dqdh_node(ic)=result%total_dqdh_node(ic)+perched_dqdh(id,ic)
+          if(partial_top)partial_level_coefficient=partial_level_coefficient+ &
+            rates%qin_interflow_rate(id,ic)/(partial_fraction*request%interflow_sat%dz(ic))
           result%perched_derivative_included=.true.
         end do
       end do
@@ -185,6 +263,22 @@ contains
       call project_conservative_storage_diagonal(request,rates,perched_dqdh,result,projection_ok)
       if(.not.projection_ok)return
     end if
+    if(partial_level_coefficient/=0d0)then
+      ! Dq=diag(local+restore)-left*right^T. The new rank includes its
+      ! diagonal already; do not add it to local or diagonal_restore again.
+      rank_count=0
+      if(allocated(result%storage_left))rank_count=size(result%storage_left,2)
+      allocate(rank_left(n,rank_count+1),rank_right(n,rank_count+1));rank_left=0d0;rank_right=0d0
+      if(rank_count>0)then
+        rank_left(:,1:rank_count)=result%storage_left;rank_right(:,1:rank_count)=result%storage_right
+      endif
+      rank_left(request%interflow_sat%matrix_top_saturated_node,rank_count+1)=partial_level_coefficient
+      rank_right(:,rank_count+1)=request%interflow_sat%matrix_level_gradient
+      call move_alloc(rank_left,result%storage_left);call move_alloc(rank_right,result%storage_right)
+      if(.not.allocated(result%storage_diagonal_restore))then
+        allocate(result%storage_diagonal_restore(n));result%storage_diagonal_restore=0d0
+      endif
+    endif
     result%valid=.true.
   end subroutine evaluate_macropore_exchange_derivative
 
@@ -218,6 +312,11 @@ contains
     result%storage_left=0d0;result%storage_right=0d0;result%storage_diagonal_restore=0d0
     dt=request%matrix_sat%step_duration
     do id=1,nd
+      if(request%hydraulic_potential_wall)then
+        ! A clipped zero fraction has a constant inactive-side derivative;
+        ! choose that admissible one-sided tangent at the clipping boundary.
+        if(rates%limiter%inflow_fraction(id)==0d0.or.rates%limiter%outflow_fraction(id)==0d0)cycle
+      endif
       if(rates%limiter%inflow_fraction(id)<1d0)then
         total=request%limiter%potential_top_vertical_cm(id)+request%limiter%potential_top_lateral_cm(id)+ &
           dt*sum(rates%saturated%qin_interflow_rate(id,:)+rates%saturated%qin_matrix_sat_rate(id,:))

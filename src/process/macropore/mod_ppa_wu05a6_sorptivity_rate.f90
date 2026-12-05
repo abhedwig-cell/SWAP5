@@ -1,5 +1,6 @@
 module mod_ppa_wu05a6_sorptivity_rate
   use, intrinsic :: iso_fortran_env, only: real64
+  use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   implicit none
   private
 
@@ -45,7 +46,7 @@ module mod_ppa_wu05a6_sorptivity_rate
     logical, allocatable :: end_event(:,:)
   end type sorptivity_rate_result_t
 
-  public :: evaluate_sorptivity_rate
+  public :: evaluate_sorptivity_rate,evaluate_sorptivity_theta_tangent
 
 contains
 
@@ -161,5 +162,30 @@ contains
 
     result%valid = .true.
   end subroutine evaluate_sorptivity_rate
+
+  subroutine evaluate_sorptivity_theta_tangent(request,rates,dq_dtheta,ok)
+    type(sorptivity_rate_request_t),intent(in)::request
+    type(sorptivity_rate_result_t),intent(in)::rates
+    real(real64),allocatable,intent(out)::dq_dtheta(:,:)
+    logical,intent(out)::ok
+    integer::id,ic
+    real(real64)::denominator,cap_amount
+    ok=.false.
+    if(.not.request%valid().or..not.rates%valid)return
+    if(.not.allocated(rates%amount_cm).or..not.allocated(rates%seed_theta_ref))return
+    if(any(shape(rates%amount_cm)/=[request%num_domains,request%num_nodes]))return
+    if(any(shape(rates%seed_theta_ref)/=shape(rates%amount_cm)))return
+    allocate(dq_dtheta(request%num_domains,request%num_nodes));dq_dtheta=0d0
+    do ic=1,request%num_nodes
+      cap_amount=request%flow_reduction*(Q_SORP_MAX*request%step_duration*request%dz(ic))
+      do id=1,request%num_domains
+        if(rates%amount_cm(id,ic)<=0d0.or.rates%amount_cm(id,ic)>=cap_amount)cycle
+        denominator=rates%seed_theta_ref(id,ic)-request%theta(ic)
+        if(denominator<=0d0)return
+        dq_dtheta(id,ic)=-rates%rate_cm_per_day(id,ic)*request%sorptivity_alpha(ic)/denominator
+      enddo
+    enddo
+    ok=all(ieee_is_finite(dq_dtheta))
+  end subroutine
 
 end module mod_ppa_wu05a6_sorptivity_rate
