@@ -1460,10 +1460,47 @@
     "default_19_routes_pass": true,
     "default_11_native_files_byte_preserved": true,
     "representative_14_routes_pass": true,
-    "independent_application": "RUNNING",
+    "independent_application": "PASS",
     "v5_portable": "NOT_RUN",
     "own65_66": "NOT_RUN",
     "full481": "NOT_RUN",
-    "canonical_admitted": false
+    "canonical_admitted": false,
+    "receipt": "integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_RUNTIME_RECEIPT.json",
+    "local_statistics": [
+      {
+        "optimization": "O0",
+        "component_cases": 75,
+        "exact_hydrostatic_equilibria": 15,
+        "maximum_component_quadrature_error": 1.3010426069826053e-18,
+        "maximum_component_FD_error": 1.0171493855515301e-11,
+        "previously_refused_interval_inventory_residual_cm": -1.1633922991638457e-14,
+        "lifecycle_inventory_residual_cm": {
+          "hot": -2.494689567769659e-14,
+          "cold": -1.3312945581003821e-14
+        },
+        "first_original_day_native_seconds": 5.239137900061905,
+        "own_first_day_cold_exact": true,
+        "default_native_byte_preserved": true,
+        "representative_routes": 14,
+        "independent_hot_cold_pass": true
+      },
+      {
+        "optimization": "O2",
+        "component_cases": 75,
+        "exact_hydrostatic_equilibria": 15,
+        "maximum_component_quadrature_error": 1.3010426069826053e-18,
+        "maximum_component_FD_error": 1.0171493855515301e-11,
+        "previously_refused_interval_inventory_residual_cm": -1.1633922991638457e-14,
+        "lifecycle_inventory_residual_cm": {
+          "hot": -2.494689567769659e-14,
+          "cold": -1.3312945581003821e-14
+        },
+        "first_original_day_native_seconds": 2.18473679991439,
+        "own_first_day_cold_exact": true,
+        "default_native_byte_preserved": true,
+        "representative_routes": 14,
+        "independent_hot_cold_pass": true
+      }
+    ]
   }
 }
