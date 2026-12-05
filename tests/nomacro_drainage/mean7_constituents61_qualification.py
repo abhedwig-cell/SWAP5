@@ -51,12 +51,13 @@ def main():
     probe=a.build/(name+'-probe');probe.mkdir()
     selected=[('native_probe','witness',['--work',probe]),('native_controls','native',[]),('public_transactions','public',['--day','2'])]
     if project.solute:selected.append(('native_stock_probe','stock',['--day','2','--soil-table-policy','original-tspack-v1','--expect-refusal']))
+    if project.age:selected.append(('age_cache_controls','cache',[]))
     for script,label,extra in selected:
      out=a.output/(name+'-'+label)
      run([sys.executable,'-B',R/'tests/nomacro_drainage'/('mean7_constituents61_'+script+'.py'),'--inputs',inputs,'--reference-work',a.reference_work,'--build',bundle,'--profile',profile,'--output',out,*extra],name+'-'+label,600)
      value=(out/'RESULT.json').read_bytes();record=json.loads(value)
      assert record['actual_BUILD_sha256']==H(br)
-     expected={'witness':'ACTUAL_PRODUCTION_MEAN7_OBJECT_ALL_LOADED_PARAMETER_BITS_AND_READONLY_MAIN_INVERSE_PASS_ZERO_MODEL_DAYS','native':'TWENTY_NINE_COMPILED_CONSTITUENT61_FOOTER_KIND_REFUSALS_PUBLIC_EARLY_REFUSALS_AND_TWO_GENUINE_INITIALIZATIONS_PASS','public':'PUBLIC_MEAN7_DISCARD_EXACT_REPLAY_ACCEPT_DISK_RECOVERY_AND_COMPLETE_NATIVE_IDENTITY_PASS','stock':'REAL_COMPILED_CDE_NATIVE_STOCK_INCONSISTENCY_REFUSED_BEFORE_READY_PASS'}
+     expected={'witness':'ACTUAL_PRODUCTION_MEAN7_OBJECT_ALL_LOADED_PARAMETER_BITS_AND_READONLY_MAIN_INVERSE_PASS_ZERO_MODEL_DAYS','native':'TWENTY_NINE_COMPILED_CONSTITUENT61_FOOTER_KIND_REFUSALS_PUBLIC_EARLY_REFUSALS_AND_TWO_GENUINE_INITIALIZATIONS_PASS','public':'PUBLIC_MEAN7_DISCARD_EXACT_REPLAY_ACCEPT_DISK_RECOVERY_AND_COMPLETE_NATIVE_IDENTITY_PASS','stock':'REAL_COMPILED_CDE_NATIVE_STOCK_INCONSISTENCY_REFUSED_BEFORE_READY_PASS','cache':'TWENTY_FIVE_COMPILED_AGE61_NUMERIC_CACHE_REFUSALS_PUBLIC_EARLY_REFUSALS_AND_TWO_GENUINE_INITIALIZATIONS_PASS'}
      assert record['status']==expected[label];item[label]=dict(path=str(out),result_sha256=H(value));save()
    assert (bundle/'BUILD.json').read_bytes()==br
    print('ACTUAL_CONSTITUENT61_CONTEXT_PASS',a.phase,name,a.optimization,flush=True)

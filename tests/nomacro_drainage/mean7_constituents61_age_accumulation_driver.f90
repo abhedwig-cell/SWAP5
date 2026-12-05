@@ -63,7 +63,7 @@ carry(1)=ieee_value(0d0,ieee_quiet_nan)
 call advance_b111_age_tracer_substep(state,f,candidate,receipt,carry,after_carry)
 if(receipt%status/=B111_AGE_SUBSTEP_INVALID.or.any(candidate%age_amount/=state%age_amount)) &
  error stop 'Nonfinite optional carry changed accepted AGE state'
-carry=1d-30;f%qdra_cm_day(1,1)=1d12
+carry=1d-30;f%qdra_cm_day(1,1)=1d6
 call advance_b111_age_tracer_substep(state,f,candidate,receipt,carry,after_carry)
 if(receipt%status/=B111_AGE_SUBSTEP_NEGATIVE.or.any(candidate%age_amount/=state%age_amount).or. &
  any(after_carry/=carry))error stop 'Refused AGE trial changed state or optional carry'
