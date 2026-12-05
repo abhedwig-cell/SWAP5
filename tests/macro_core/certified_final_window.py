@@ -1,5 +1,5 @@
 """Final actual two-day hot window versus the completed final-day cold route."""
-import argparse,json,struct,subprocess
+import argparse,json,math,struct,subprocess
 from pathlib import Path
 from run import command,sha
 from certified_original_period import Inventory,rows
@@ -7,6 +7,7 @@ from certified_original_period import Inventory,rows
 def main():
  p=argparse.ArgumentParser()
  p.add_argument('--short-lookback',action='store_true',help='Prepare actual479.998owner, then live .002day lookback across480plus final day; each process still20seconds')
+ p.add_argument('--prepared-prefix',type=Path,help='Reuse genuinely completed preparation after an observer-only failure; never repeat its model route')
  for key in ('prefix','period','initial','result-dir'):p.add_argument('--'+key,type=Path,required=True)
  a=p.parse_args();prefix=json.loads(a.prefix.read_text());period=json.loads(a.period.read_text())
  assert prefix['complete']and period['complete']and period['full_inclusive_period_pass']and period['final_endpoint_days']==481
@@ -26,7 +27,13 @@ def main():
  if a.short_lookback:
   result['scope']='Same original479origin; explicitly prepare479.998owner, then live lookback across480plus final481harvest versus actual cold final day. Each process20seconds, unchanged physics/budgets; not a completed two-day O0claim.'
   before=origin;prepare=list(argv);prepare[4]=str(out/'prepare.bin');prepare[25]=format(480-.002,'.17g')
-  try:c=command(prepare,out,20)
+  try:
+   if a.prepared_prefix:
+    prior=json.loads(a.prepared_prefix.read_text());c=prior['prepare_run'];assert c['returncode']==0 and prior['period_receipt_sha256']==sha(a.period)and prior['prefix_receipt_sha256']==sha(a.prefix)
+    assert all(x==y for i,(x,y)in enumerate(zip(c['argv'],prepare))if i not in(4,22))
+    saved=Path(c['argv'][4]);assert sha(c['argv'][0])==prefix['executable_sha256']
+    (out/'prepare.bin').write_bytes(saved.read_bytes());result.update(prepared_prefix_receipt_sha256=sha(a.prepared_prefix),prepared_native_sha256=sha(saved),preparation_model_replayed=False)
+   else:c=command(prepare,out,20)
   except subprocess.TimeoutExpired as e:
    result.update(outcome='PREPARE_CENSORED_WALL_20',prepare_run=dict(argv=prepare,returncode=None,censored=True,limit_seconds=20))
    for stream,data in [('stdout',e.stdout),('stderr',e.stderr)]:
