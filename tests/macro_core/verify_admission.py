@@ -15,7 +15,7 @@ ARCHIVE='PRIORITY04_HYDRAULIC_WALL_PORTABLE_OWNER_EVIDENCE.zip'
 ARCHIVE_SHA='0c61dd8ed0d5a5a55d760daefba07bca7d0ff9c8ebc4c965f29d3c04e281cc51'
 HOOK='''          if [[ -f tests/macro_core/verify_admission.py ]]; then
             # Separate bounded optional-core authority; closed nonmacro proof is not rebound.
-            python3 -B tests/macro_core/verify_admission.py --output "$RUNNER_TEMP/macro-core-admission"
+            python3 -B tests/macro_core/verify_admission.py --output "$RUNNER_TEMP/modular-feedback/macro-core-admission"
           el'''
 OLD='          if [[ -f tests/hupsel51/verify_successor.py ]]; then'
 METADATA={PREFIX+n for n in ('STATUS.json','CANONICAL_ADMISSION_RECEIPT.json','PR1855_CI_CUSTODY.json','ADMISSION_RECOVERY.md')}
