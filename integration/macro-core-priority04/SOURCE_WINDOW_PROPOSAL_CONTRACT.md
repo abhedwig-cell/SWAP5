@@ -25,3 +25,20 @@ inventory, actual refusal rollback and own cold. Retain the old failure.
 If successful, declare one fresh original481day candidate with this numerical
 option from original0. Native restart reconstructs activation from immutable
 source-window begin and current clock, not a missing numerical memory field.
+
+## Bounded follow-up after the actual day300.460 refusal
+
+The original scope above describes the qualified earlier candidate. Diagnostics
+257/259 on the own509701owner show no solver or mass failure. A small negative
+head at cell34 vanishes, and literal CALCGWL then selects the next, much higher
+zero crossing. The derived groundwater metric changes about12.6cm while local
+heads differ by millimetres. Keep that actual temporal refusal and its1cm guard.
+
+Predeclare one targeted numerical extension of the SAME explicit option: retain
+the existing2*actual-accepted-width growth ceiling for every requested interval,
+including those inside a source window. Only the geometric first proposal still
+requires exact source-window onset. No memory crosses requests; the first target
+of other requests remains unchanged. Never enlarge a provider-proposed target.
+Keep16transactions,4retries,DTMIN/DTMAX and all physical/temporal/mass guards.
+First test the exact accepted300.460owner O0/O2; a refusal is diagnostic evidence,
+not grounds for a wider campaign or a relaxed groundwater metric.

@@ -220,6 +220,10 @@ def main():
           write(*,*)'ANDELST_TEMPORAL_COMPONENT ',value,node,full%pressure_head(node),half%pressure_head(node), &
             full%water_content(node),half%water_content(node),full%ponding_depth,half%ponding_depth, &
             full%groundwater_level,half%groundwater_level,maxval(abs(full%macropore%water_domain_cp-half%macropore%water_domain_cp))
+          if(size(full%pressure_head)==112)then
+            write(*,*)'ANDELST_TEMPORAL_GWL_FULL ',full%pressure_head(18:36)
+            write(*,*)'ANDELST_TEMPORAL_GWL_HALF ',half%pressure_head(18:36)
+          endif
         end block
 """+diagnostic_marker)
             body=body[:begin]+part+body[end:]

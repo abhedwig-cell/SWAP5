@@ -9,11 +9,13 @@ def main():
  p.add_argument('--frozen-perched-bottom',action='store_true',help='Eight read-only frozen operator probes; no hydraulic step or admission claim')
  p.add_argument('--matrix-phase-transfer',action='store_true',help='Explicit old509601state transfer to fresh certified509701physical model; not own restart')
  p.add_argument('--initial',type=Path,help='Exact original inventory packet receipt for changed-model trial audit')
+ p.add_argument('--failed-run',help='Named failed route in a multi-route receipt')
  a=p.parse_args();d=json.loads(a.failed.read_text());build=json.loads(a.build.read_text());assert d['outcome']=='MODEL_REFUSAL'and build['build_complete']
- origin=a.failed.parent/'day-final.bin-refusal-origin.bin';raw=origin.read_bytes();start=struct.unpack_from('<d',raw,88)[0]
- line=next(l for l in d['run']['stdout'].splitlines()if l.strip().startswith('ANDELST_BOOTSTRAP_FAILURE '));v=line.split();assert float(v[2])==start
+ failed_run=d['runs'][a.failed_run]if a.failed_run else d['run']
+ origin=a.failed.parent/(Path(failed_run['argv'][4]).name+'-refusal-origin.bin');raw=origin.read_bytes();start=struct.unpack_from('<d',raw,88)[0]
+ line=next(l for l in failed_run['stdout'].splitlines()if l.strip().startswith('ANDELST_BOOTSTRAP_FAILURE '));v=line.split();assert float(v[2])==start
  end=start+float(v[3]);out=a.result_dir.resolve();out.mkdir(parents=True,exist_ok=False)
- argv=list(d['run']['argv']);assert len(argv)==32 and argv[31]=='harvest-endpoints'
+ argv=list(failed_run['argv']);assert len(argv)in(32,34)and argv[31]=='harvest-endpoints'
  assert sha(build['executable'])==build['executable_sha256']
  argv[0]=build['executable'];argv[3]='forcing-window-day-cold-next2';argv[4]=str(out/'diagnostic.bin');argv[5]=str(origin);argv[25]=format(end,'.17g');argv[26]=format(start,'.17g')
  if a.frozen_perched_bottom:argv[19]='perched-bottom-contract'

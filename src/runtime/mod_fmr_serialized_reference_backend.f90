@@ -3202,7 +3202,7 @@ contains
         call reject_backend_trial(result,candidate,diagnostics)
         return
       endif
-      anchored_ceiling=anchored_ceiling.or.t0==forcing%rutter%source_window%start_time()
+      anchored_ceiling=.true.
     endif
     if(self%model%macropore_policy%anchored_cauchy_step_ceiling)then
       if(.not.(composed_rutter_boesten_macro.and.macro_numeric_heat_valid(parameters).and. &
@@ -3495,7 +3495,7 @@ contains
     valid = provider_status == FMR_CAUCHY3_OK .and. self%model%cauchy3_proposal%available
     if (valid .and. self%anchored_ceiling .and. cursor > self%previous_cursor) then
       accepted_width = cursor-self%previous_cursor
-      target_t1 = min(requested_t1,cursor+2.0_real64*accepted_width)
+      target_t1 = min(target_t1,cursor+2.0_real64*accepted_width)
       endpoint_margin = max(self%progress_tolerance,128.0_real64*epsilon(1.0_real64)* &
            max(1.0_real64,abs(cursor),abs(requested_t1)))
       if (requested_t1-target_t1 <= endpoint_margin) target_t1 = requested_t1
