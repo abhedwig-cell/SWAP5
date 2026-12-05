@@ -436,5 +436,18 @@
   "canonical_admission67": false,
   "global_functional_completion": "PARTIAL_DENOMINATOR_UNKNOWN",
   "global_scientific_equivalence": "NOT_QUALIFIED",
-  "fixed_RC3_changed": false
+  "fixed_RC3_changed": false,
+  "snow67_source_implementation_contract": {
+    "status": "PREREGISTERED_SOURCE_ONLY_NOT_RUNTIME_QUALIFIED",
+    "scope": "Explicit mean7; original Snow1/Frost0; analytical hydraulics; numerical heat2; prescribed groundwater1/drainage1; crop0; water or CDE; original output. No AGE/crop/boundary expansion in this source seam.",
+    "parameter_owner": "Unchanged original immutable MOD_Kavg_Szym",
+    "state_owner": "Complete existing Snow thermal/hydraulic/native and CDE owners; no new physical inventory",
+    "native_delta": "Existing mean7 immutable-input footer appended after complete original Snow checkpoint; actual mean7 codec, never byte projection to old codec; existing root-tail reader uses validated footer boundary",
+    "parent_water_lf_sha256": "99e1d0b84d20161fa83662d586eec873ef4b4b7712d6ae8f2a195974b8f659ec",
+    "parent_cde_lf_sha256": "38a7460e326417924944de0593ee1ffa7d7bff79ff51a54e7a4c819358e79a3a",
+    "A": "Two existing source-only cases, complete-parent inversion and original parameter module inversion; zero compiler/model child processes",
+    "B": "NOT_SELECTED; active accumulation/melt and cache/restart composition requires explicit later selection",
+    "C": "NOT_SELECTED; no primary period selected",
+    "excluded": "SWTILL1+SWBOTB9; Frost coupling; new ice inventory; field calibration; heat PDE qualification"
+  }
 }
