@@ -9,6 +9,7 @@ OLD_DISPATCH={
  'fdb2a8e561a139e8ede9de1a39b80aa71d4a85a10880c23382f69a0f7825a0b4',
 }
 OLD_READONLY='8b8d82db7022d93abb9a9e70d2749ee4febbeaa7dbadfd48daf52a33429b0d59'
+OLD_CORRECTED='3683f41101a87076f0baee9e84113032005c3b3398dea32efeeb6735626e8998'
 
 
 def compatible_metadata(original,expected):
@@ -24,8 +25,9 @@ def compatible_metadata(original,expected):
  a=old.get('chemical_stock_witness');b=new.get('chemical_stock_witness')
  if a!=b:
   if not isinstance(a,dict) or not isinstance(b,dict):return False
-  if a.get('backend_sha256')!=OLD_READONLY or b.get('explicit_original_sorption_inverse_policy') is not None:return False
-  if a.get('explicit_original_sorption_inverse_policy') is not None:return False
+  if a.get('backend_sha256') not in {OLD_READONLY,OLD_CORRECTED,b.get('backend_sha256')}:return False
+  if a.get('backend_sha256')==OLD_READONLY:
+   if b.get('explicit_original_sorption_inverse_policy') is not None or a.get('explicit_original_sorption_inverse_policy') is not None:return False
   a.pop('backend_sha256',None);b.pop('backend_sha256',None)
   a.setdefault('explicit_original_sorption_inverse_policy',None)
  return old==new
