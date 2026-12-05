@@ -25,7 +25,7 @@ RECEIPT_SHA256='791ccebcdc96171e7ed17fab0871bd439b38d4ddef08a06906eb9bb526b848a0
 ORIGINAL_RECEIPT_SHA256='791ccebcdc96171e7ed17fab0871bd439b38d4ddef08a06906eb9bb526b848a0'
 SCIENCE_ARCHIVE='SWKMEAN64_QUALIFIED_FOUR_HOST_INDEPENDENT_NATIVE_BOUNDARY_COLD_PUBLIC_SOURCE_AND_ORIGINAL_OBSERVER_ROLES_RAW_V8'
 SCIENCE_SHA256='67bf064bf59d903c7ad8a349a92359bb149a2652a4067de4d15b7b77659dd3bc'
-SEALED='c3cb65e48d10aff2054383ac8517e338c4112950'
+SEALED='ff5bb85294de61d023a294a4ad5072e5f520e9c2'
 H=lambda b:hashlib.sha256(b).hexdigest();git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
 FCI='.github/workflows/fci-canonical.yml'
 FROSS_CACHE='.github/workflows/fci107-rossfast-transform-cache-admission.yml'
