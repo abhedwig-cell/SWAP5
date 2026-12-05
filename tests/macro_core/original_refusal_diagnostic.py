@@ -20,6 +20,7 @@ def main():
  argv=list(failed_run['argv']);assert len(argv)in(32,34)and argv[31]=='harvest-endpoints'
  assert sha(build['executable'])==build['executable_sha256']
  argv[0]=build['executable'];argv[3]='forcing-window-day-cold-next2';argv[4]=str(out/'diagnostic.bin');argv[5]=str(origin);argv[25]=format(end,'.17g');argv[26]=format(start,'.17g')
+ argv[21]='next-day';argv[22]=str(out/'unused-day2.bin')
  if struct.unpack_from('<q',raw,24)[0]==509701:
   assert len(argv)==34
   argv[27]='continuous-head-native';argv[33]='phase-native'
