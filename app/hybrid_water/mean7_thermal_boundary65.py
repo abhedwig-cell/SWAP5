@@ -44,3 +44,5 @@ def metadata(project):
  q=project_selection(project)
  if q is None:return None
  return dict(**q,source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),existing_macro_parent=macro_parent(project),immutable_input_owner='existing complete mean7 matrix and project input binding')
+
+# NEVER MERGE thermal65 source ownership negative
