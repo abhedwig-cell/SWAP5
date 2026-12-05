@@ -41109,5 +41109,20 @@
     "compiler_executions": 0,
     "model_executions": 0,
     "canonical_admission": false
-  }
+  },
+  "mean7_thermal_boundary65": {
+    "status": "BOUNDED_FOUR_HOST_SCIENCE_QUALIFIED_CURRENT_ADMISSION_PENDING",
+    "actual_parent_canonical": "a34f630e19a2d3b076417846e8cddfebac1ef9fe",
+    "qualified_science_data": "5ff97f55023462a52ac38af6ef79b71f6360d2d6",
+    "receipt_sha256": "e3a0b1e3be47a22f0d25723247d7168858d343c8acde296e5a1b963b6232f6f6",
+    "contexts": 320,
+    "unique_primary_days": 1280,
+    "exact_cold_windows": 320,
+    "public_contexts": 10,
+    "public_endpoints": 80,
+    "whole_heat_PDE_qualified": false,
+    "historical_field_calibration": false,
+    "canonical_admission": false
+  },
+  "next_thermal65_action": "Fresh actual source/publication guards, four genuine same-body negatives and actual C/S/M+original CI admission; then continue remaining historical nonmacro migration."
 }
