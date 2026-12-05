@@ -56,7 +56,7 @@
   "A": {
     "selected": true,
     "level": "Source closure plus bounded original-function parameter probes, not a full Frost application",
-    "question": "Measure the actual original hconduc response to RFCP=1 and RFCP=0 on an original restored mean7 parameter context, then measure original hcomean7 with the corresponding actual nodal values and unchanged head/matrix inputs. Retain the original conductivity floor; do not assume RFCP=0 means exactly zero K.",
+    "question": "Measure actual original hconduc RFCP=1/0/0.5 and hcomean7 on the exact original zero-day initialized mean7 contexts below. This is a separate instrumented parameter probe, not an active-Frost application, checkpoint rebinding or a new primary period.",
     "expected_compile_link_seconds_per_optimization": 15,
     "expected_query_seconds": 2,
     "optimizations": [
@@ -65,7 +65,322 @@
     ],
     "new_primary_days": 0,
     "full_20100_lookup_query_reexecution_selected": false,
-    "execution_identity": "Bind each actual observer HEAD, original SOURCE/BUILD/native/object hashes and query input/output bytes at execution; no old source identity rewritten"
+    "execution_identity": "Bind each actual observer HEAD, original SOURCE/BUILD/native/object hashes and query input/output bytes at execution; no old source identity rewritten",
+    "actual_contexts": {
+      "O0": {
+        "name": "water-log81-groundwater1-analytical-simple",
+        "actual_original_model_producer": "0665a71946f0a61c350699899e22b96ba103f3db",
+        "actual_archive": {
+          "platform": "Windows",
+          "optimization": "O0",
+          "data": "b45ded4a4b58947e291284d1fc83ac9d06808366",
+          "stem": "SWKMEAN66_WINDOWS_O0_COMPLETE_CURRENT_C3_PRIMARY_COLD_NATIVE_AND_ORIGINAL_SOURCE_ROLES_RAW_V8",
+          "sha256": "9376dcaaed5678308c2d4ccfa114b4e13039a5db73d813422355c6772b563801",
+          "actual_new_C3_model_source": "0665a71946f0a61c350699899e22b96ba103f3db",
+          "actual_data_codebase": "8071f0c7de22ba94b3364ffb9305237fe38a5334"
+        },
+        "actual_archive_manifest_sha256": "06e7bd5673a73fc2272b205a70a1ba0887828c781ce16b0430e3de13c6523431",
+        "original_member_pins": {
+          "original_profile": {
+            "file": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\m66CO0v3\\c060p\\RESULT.json",
+            "archive_member": "actual-current-C3-campaign/c060p/RESULT.json",
+            "sha256": "700fa1111dba3bbddbce2d0bba155197cb58472f1496215650bde6903df8e88a",
+            "bytes": 8748
+          },
+          "original_native_observer": {
+            "file": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\m66CO0v3\\c060n\\RESULT.json",
+            "archive_member": "actual-current-C3-campaign/c060n/RESULT.json",
+            "sha256": "85cf608b212a185a838961bfc5567ed2715305d98940067c10299e4e51be89a0",
+            "bytes": 30614
+          },
+          "original_BUILD": {
+            "file": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m66-C120-O0-v3\\c060\\bundle\\BUILD.json",
+            "archive_member": "actual-current-C3-builds-and-readonly-objects/c060/bundle/BUILD.json",
+            "sha256": "99f5fc3ecc97da2a65487754a0143d4f57d3f0c549434700e92fe1ca3e95fc74",
+            "bytes": 45649
+          }
+        },
+        "actual_build": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m66-C120-O0-v3\\c060\\bundle",
+        "actual_profile": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\m66CO0v3\\c060p",
+        "actual_native_witness": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\m66CO0v3\\c060n",
+        "actual_inputs": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean7-crop-boundary66-inputs-v1\\water-log81-groundwater1-analytical-simple",
+        "original_input_inventory": {
+          "283.met": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6",
+          "Kavg_Szymkiewicz_0001_0034.unf": "a67afb04d10c3a1a528dc56a5b45649ca81b85192bdf602b04e42c54db50c736",
+          "control_plot.inp": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+          "grass.crp": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882",
+          "maize.crp": "713ad08f6728eb9b8bfd4b1e5bcea26b46145a6978ebe1fa29f2689baa744a68",
+          "mean7-crop-reference.json": "274f5fa6b034cb084b4027aa6dbc6d081db39aa2a6a98a5b134351c76447268a",
+          "plot_swap.cmd": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "potato.crp": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707",
+          "run_swap.cmd": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+          "swap.swp": "9e66d0d0cfab2fc5574efc132de4c9344b08cdf7fd3e9c0bfbb7998dcd09f300"
+        },
+        "actual_original_local_module_files": {
+          "hybrid_age_output_state.mod": {
+            "bytes": 2766,
+            "sha256": "9248b2f701d58f25103874f0edf237de1d556a78aeb3f705920716f4467a8042"
+          },
+          "hybrid_day_window.mod": {
+            "bytes": 280,
+            "sha256": "844f183a8f4505010a8deb37b49ee8e7d2fcb9cbe63eb4c5624daab211c9b1aa"
+          },
+          "mod_accepted_trajectory_directional_publication.mod": {
+            "bytes": 4417,
+            "sha256": "54184df44f860cbba7c53c94035f4df3d4ec150403dcdf1c6b8444934489a92f"
+          },
+          "mod_accepted_trajectory_directional_sensitivity.mod": {
+            "bytes": 4709,
+            "sha256": "cadc559986ceecd90866c3f9e9635224699063d96052f409a4e272c0922d7f93"
+          },
+          "mod_canonical_contracts.mod": {
+            "bytes": 12974,
+            "sha256": "9e38688b54853b5c7a1b4ed4f8a4a90f27edbe8719edafe8c5fb95d74e095482"
+          },
+          "mod_canonical_interval_runtime.mod": {
+            "bytes": 12951,
+            "sha256": "48b870166a41bd2323be5ecd7dce5632faebfe590ee7b3e52ee9d29d30bac263"
+          },
+          "mod_cropdevelopment.mod": {
+            "bytes": 4009,
+            "sha256": "a41356a36a4447d608aafcf20c4d45c497cbb83b5139d1f07cb26fa0ec772717"
+          },
+          "mod_fmr_soil_water_application_host.mod": {
+            "bytes": 1313,
+            "sha256": "0f29a4e295f13b5cac97fe7900e8dd0829e1ab4d7adcd25b4f43b1cbf721101c"
+          },
+          "mod_groundwater_coupling_contract.mod": {
+            "bytes": 4100,
+            "sha256": "dd3624fda727a7dd40cb1458256662d7c107636179f6d8e3e0b32ce019c0e6b0"
+          },
+          "mod_groundwater_interface_mass_ledger.mod": {
+            "bytes": 6592,
+            "sha256": "a8f874e48ac1c86f42d29003b7ac0c2a4e5c067fd69999582370eeecfc9bb6c8"
+          },
+          "mod_groundwater_swap_forcing_adapter.mod": {
+            "bytes": 24540,
+            "sha256": "3ac8dbbdaa9632a473fef14721974b5de64dbb39d1df3c8ced8f02bc3a49189f"
+          },
+          "mod_groundwater_swap_transaction_participant.mod": {
+            "bytes": 27203,
+            "sha256": "d792c0b8ae3e103cc9bd1a73370a91b1c92ef0555e836c7f3395e1bfb5b3fc78"
+          },
+          "mod_integral.mod": {
+            "bytes": 4235,
+            "sha256": "edde717d3fb4939b0215f9e5552a57754effec4551016e32bdf2e105653ce4d9"
+          },
+          "mod_irrigation.mod": {
+            "bytes": 4286,
+            "sha256": "618b437ce47a9911ba93e91d8c30f32cd14683088d2669449f63c694a0409765"
+          },
+          "mod_kavg_szym.mod": {
+            "bytes": 512,
+            "sha256": "e36fa097376fc5d16c7d6e414f7f78ee9bd101df7665ef0668095a884f5e1535"
+          },
+          "mod_kernel_transactions.mod": {
+            "bytes": 23972,
+            "sha256": "1721cee5a08145e6945c26002cc2e126a41449672c8d767da799a79cb0f903d3"
+          },
+          "mod_macropore.mod": {
+            "bytes": 4157,
+            "sha256": "458782f1f2ac8affcbfdd7e1f2c32bf765bdc2c4431d3a530a40fc77c560e92b"
+          },
+          "mod_original_output_receipt.mod": {
+            "bytes": 2331,
+            "sha256": "5ec8ae83688d32ed90ce6b06b41ec605d5c08cbd530191bd870131e221bfec92"
+          },
+          "mod_soil_water_accepted_step_direction_contract.mod": {
+            "bytes": 2006,
+            "sha256": "db54ebc9c6d2f1e5db4c907169f53bb1ae0bb5ca8c55e0863ba22d629068f58f"
+          },
+          "mod_top.mod": {
+            "bytes": 433,
+            "sha256": "1eb23fb10c946b5bedbedc0fde0dd2d2a743e8e80e89782138c2486aa241208d"
+          },
+          "mod_transaction_reference.mod": {
+            "bytes": 6815,
+            "sha256": "b46e6f85c656b446bab5ab0359533fc06c39198baaa5a21303714461fcd61bef"
+          },
+          "mod_wofost.mod": {
+            "bytes": 4134,
+            "sha256": "9cd3f46ded050cc8678a2f51b40f6b69aadb31ba25fd64f0166430e304fab08a"
+          },
+          "probe_kernel_donor.mod": {
+            "bytes": 36537,
+            "sha256": "1ef66137dc1539d56845abf27a661c11ec953fd9888bd84a1f89a74a655ee922"
+          },
+          "swap_csv_output.mod": {
+            "bytes": 2955,
+            "sha256": "9cf061d7f26367fe26da8438746e423134b9c0fbeaf813fa68b1047fb9b16388"
+          },
+          "swap_exchange.mod": {
+            "bytes": 1470,
+            "sha256": "1f666015d2741e0835066e4d51345d88165a713dd7f8fe068c3a7a5057ddf876"
+          }
+        }
+      },
+      "O2": {
+        "name": "water-log81-groundwater1-analytical-simple",
+        "actual_original_model_producer": "0665a71946f0a61c350699899e22b96ba103f3db",
+        "actual_archive": {
+          "platform": "Windows",
+          "optimization": "O2",
+          "data": "7ffad1544c826d4d2ac75f6d415ed29ab020f013",
+          "stem": "SWKMEAN66_WINDOWS_O2_COMPLETE_CURRENT_C3_PRIMARY_COLD_NATIVE_AND_ORIGINAL_SOURCE_ROLES_RAW_V8",
+          "sha256": "852525a67ce6f6dbc90f18a3c6159365875edd4ca11eccb5717bc6cd8ccad636",
+          "actual_new_C3_model_source": "0665a71946f0a61c350699899e22b96ba103f3db",
+          "actual_data_codebase": "b45ded4a4b58947e291284d1fc83ac9d06808366"
+        },
+        "actual_archive_manifest_sha256": "02b82c60d95625bf106fb69b15d6765a5f99cdaba3a46c619052900383bb5d11",
+        "original_member_pins": {
+          "original_profile": {
+            "file": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\m66CO2v3\\c060p\\RESULT.json",
+            "archive_member": "actual-current-C3-campaign/c060p/RESULT.json",
+            "sha256": "5c5c3631ccf84c8523838d1f19c930f9e889e0adf1ad7aa9bfdee5bbc703a2a9",
+            "bytes": 8749
+          },
+          "original_native_observer": {
+            "file": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\m66CO2v3\\c060n\\RESULT.json",
+            "archive_member": "actual-current-C3-campaign/c060n/RESULT.json",
+            "sha256": "f5ed4b6a92bef0aca6db6b1625a19fc51fa5d20ca10793e973d2e011c473af28",
+            "bytes": 30616
+          },
+          "original_BUILD": {
+            "file": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m66-C120-O2-v3\\c060\\bundle\\BUILD.json",
+            "archive_member": "actual-current-C3-builds-and-readonly-objects/c060/bundle/BUILD.json",
+            "sha256": "0ff99aa626a64cbf870093eefe4efe41894e69aa8f7dce40a879622dfd258e82",
+            "bytes": 45649
+          }
+        },
+        "actual_build": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m66-C120-O2-v3\\c060\\bundle",
+        "actual_profile": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\m66CO2v3\\c060p",
+        "actual_native_witness": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\m66CO2v3\\c060n",
+        "actual_inputs": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean7-crop-boundary66-inputs-v1\\water-log81-groundwater1-analytical-simple",
+        "original_input_inventory": {
+          "283.met": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6",
+          "Kavg_Szymkiewicz_0001_0034.unf": "a67afb04d10c3a1a528dc56a5b45649ca81b85192bdf602b04e42c54db50c736",
+          "control_plot.inp": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+          "grass.crp": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882",
+          "maize.crp": "713ad08f6728eb9b8bfd4b1e5bcea26b46145a6978ebe1fa29f2689baa744a68",
+          "mean7-crop-reference.json": "274f5fa6b034cb084b4027aa6dbc6d081db39aa2a6a98a5b134351c76447268a",
+          "plot_swap.cmd": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "potato.crp": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707",
+          "run_swap.cmd": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+          "swap.swp": "9e66d0d0cfab2fc5574efc132de4c9344b08cdf7fd3e9c0bfbb7998dcd09f300"
+        },
+        "actual_original_local_module_files": {
+          "hybrid_age_output_state.mod": {
+            "bytes": 2766,
+            "sha256": "9248b2f701d58f25103874f0edf237de1d556a78aeb3f705920716f4467a8042"
+          },
+          "hybrid_day_window.mod": {
+            "bytes": 280,
+            "sha256": "844f183a8f4505010a8deb37b49ee8e7d2fcb9cbe63eb4c5624daab211c9b1aa"
+          },
+          "mod_accepted_trajectory_directional_publication.mod": {
+            "bytes": 4417,
+            "sha256": "54184df44f860cbba7c53c94035f4df3d4ec150403dcdf1c6b8444934489a92f"
+          },
+          "mod_accepted_trajectory_directional_sensitivity.mod": {
+            "bytes": 4709,
+            "sha256": "cadc559986ceecd90866c3f9e9635224699063d96052f409a4e272c0922d7f93"
+          },
+          "mod_canonical_contracts.mod": {
+            "bytes": 12974,
+            "sha256": "9e38688b54853b5c7a1b4ed4f8a4a90f27edbe8719edafe8c5fb95d74e095482"
+          },
+          "mod_canonical_interval_runtime.mod": {
+            "bytes": 12951,
+            "sha256": "48b870166a41bd2323be5ecd7dce5632faebfe590ee7b3e52ee9d29d30bac263"
+          },
+          "mod_cropdevelopment.mod": {
+            "bytes": 4009,
+            "sha256": "a41356a36a4447d608aafcf20c4d45c497cbb83b5139d1f07cb26fa0ec772717"
+          },
+          "mod_fmr_soil_water_application_host.mod": {
+            "bytes": 1313,
+            "sha256": "0f29a4e295f13b5cac97fe7900e8dd0829e1ab4d7adcd25b4f43b1cbf721101c"
+          },
+          "mod_groundwater_coupling_contract.mod": {
+            "bytes": 4100,
+            "sha256": "dd3624fda727a7dd40cb1458256662d7c107636179f6d8e3e0b32ce019c0e6b0"
+          },
+          "mod_groundwater_interface_mass_ledger.mod": {
+            "bytes": 6592,
+            "sha256": "a8f874e48ac1c86f42d29003b7ac0c2a4e5c067fd69999582370eeecfc9bb6c8"
+          },
+          "mod_groundwater_swap_forcing_adapter.mod": {
+            "bytes": 24540,
+            "sha256": "3ac8dbbdaa9632a473fef14721974b5de64dbb39d1df3c8ced8f02bc3a49189f"
+          },
+          "mod_groundwater_swap_transaction_participant.mod": {
+            "bytes": 27203,
+            "sha256": "d792c0b8ae3e103cc9bd1a73370a91b1c92ef0555e836c7f3395e1bfb5b3fc78"
+          },
+          "mod_integral.mod": {
+            "bytes": 4235,
+            "sha256": "edde717d3fb4939b0215f9e5552a57754effec4551016e32bdf2e105653ce4d9"
+          },
+          "mod_irrigation.mod": {
+            "bytes": 4286,
+            "sha256": "618b437ce47a9911ba93e91d8c30f32cd14683088d2669449f63c694a0409765"
+          },
+          "mod_kavg_szym.mod": {
+            "bytes": 512,
+            "sha256": "e36fa097376fc5d16c7d6e414f7f78ee9bd101df7665ef0668095a884f5e1535"
+          },
+          "mod_kernel_transactions.mod": {
+            "bytes": 23972,
+            "sha256": "1721cee5a08145e6945c26002cc2e126a41449672c8d767da799a79cb0f903d3"
+          },
+          "mod_macropore.mod": {
+            "bytes": 4157,
+            "sha256": "458782f1f2ac8affcbfdd7e1f2c32bf765bdc2c4431d3a530a40fc77c560e92b"
+          },
+          "mod_original_output_receipt.mod": {
+            "bytes": 2331,
+            "sha256": "5ec8ae83688d32ed90ce6b06b41ec605d5c08cbd530191bd870131e221bfec92"
+          },
+          "mod_soil_water_accepted_step_direction_contract.mod": {
+            "bytes": 2006,
+            "sha256": "db54ebc9c6d2f1e5db4c907169f53bb1ae0bb5ca8c55e0863ba22d629068f58f"
+          },
+          "mod_top.mod": {
+            "bytes": 433,
+            "sha256": "1eb23fb10c946b5bedbedc0fde0dd2d2a743e8e80e89782138c2486aa241208d"
+          },
+          "mod_transaction_reference.mod": {
+            "bytes": 6815,
+            "sha256": "b46e6f85c656b446bab5ab0359533fc06c39198baaa5a21303714461fcd61bef"
+          },
+          "mod_wofost.mod": {
+            "bytes": 4134,
+            "sha256": "9cd3f46ded050cc8678a2f51b40f6b69aadb31ba25fd64f0166430e304fab08a"
+          },
+          "probe_kernel_donor.mod": {
+            "bytes": 36537,
+            "sha256": "1ef66137dc1539d56845abf27a661c11ec953fd9888bd84a1f89a74a655ee922"
+          },
+          "swap_csv_output.mod": {
+            "bytes": 2955,
+            "sha256": "9cf061d7f26367fe26da8438746e423134b9c0fbeaf813fa68b1047fb9b16388"
+          },
+          "swap_exchange.mod": {
+            "bytes": 1470,
+            "sha256": "1f666015d2741e0835066e4d51345d88165a713dd7f8fe068c3a7a5057ddf876"
+          }
+        }
+      }
+    },
+    "native_initializations_selected": 2,
+    "queries_per_optimization": {
+      "actual_nodal_hconduc": 6,
+      "actual_hcomean7": 3,
+      "original_arithmetic_control": 3
+    },
+    "floating_parameter_oracle": "Original minimum-conductivity floor is read from the actual original module and retained exactly. Bitwise equality tests unchanged mean7 calls; scalar midpoint roundoff uses the existing128epsilon module scale only, not a model-balance acceptance limit."
   },
   "B": {
     "selected": false,
