@@ -223,7 +223,7 @@ def validate_bundle(bundle, reference, project):
     from implicit_saturation_derivative import metadata as implicit_saturation_metadata,source as implicit_saturation_source
     from external_coefficients55 import validate_bundle as validate_coefficients,enabled as coefficients_enabled,constitutive_source as coefficient_source
     validate_coefficients(bundle,reference,project,identity)
-    from mean7_table60_native import validate_bundle as validate_mean7_bundle
+    from mean7_dispatch61 import validate_bundle as validate_mean7_bundle
     validate_mean7_bundle(bundle,reference,project,identity)
     from coefficient55_water_polish import metadata as coefficient_polish_metadata,validate_sources as validate_coefficient_polish_sources
     if identity.get('coefficient55_water_polish')!=coefficient_polish_metadata(project):raise ValueError('Foreign external coefficient Newton target policy')
@@ -406,7 +406,12 @@ def validate_bundle(bundle, reference, project):
     if expected_age:
         age_source=age_correction()
         for name in (*age_source.PROVIDERS,*age_source.OUTPUT_PROVIDERS):
-            if (bundle/(name+'.f90')).read_bytes().replace(b'\r\n',b'\n')!=(h.ROOT/'src/process'/(name+'.f90')).read_bytes().replace(b'\r\n',b'\n'):
+            expected_provider=(h.ROOT/'src/process'/(name+'.f90')).read_bytes().replace(b'\r\n',b'\n')
+            from mean7_constituents61_age_state import enabled as age61_numeric_enabled
+            if name=='mod_b111_age_tracer_substep' and age61_numeric_enabled(project):
+                from mean7_constituents61_age_numeric import source as age61_numeric_source
+                expected_provider=age61_numeric_source(expected_provider).encode('utf8')
+            if (bundle/(name+'.f90')).read_bytes().replace(b'\r\n',b'\n')!=expected_provider:
                 raise ValueError('Foreign actual original age provider')
     from extended_drainage import metadata as extended_metadata,state_source_bytes as extended_source_bytes,MODULE as extended_module
     if identity.get('extended_drainage')!=extended_metadata(project):raise ValueError('Foreign extended drain state policy; rebuild without rebinding')
@@ -546,6 +551,8 @@ def validate_bundle(bundle, reference, project):
         if key == 'budget_source' and (lower or not meta['binding']['budget_retry']):
             continue
         if identity[key] != h.sha(h.APP / name):
+            from mean7_constituents61_host_bridge import compatible_source_file as mean7_compatible_source
+            if key=='host' and mean7_compatible_source(name,identity[key],project):continue
             from coefficient55_polish_source_bridge import compatible_source_file
             if key=='host' and compatible_source_file(name,identity[key],project):continue
             raise ValueError('Bundle source differs: ' + name)
@@ -686,7 +693,7 @@ class CoupledDailyColumn:
                                                             self._origin_receipt,project)
             from external_coefficients55 import enabled as coefficient_enabled,validate_candidate as validate_coefficient_candidate
             if coefficient_enabled(project):validate_coefficient_candidate((self.output/'verified-initial-origin/macro.bin').read_bytes(),self._origin_receipt,project)
-            from mean7_table60_native import enabled as mean7_enabled,validate_candidate as validate_mean7
+            from mean7_dispatch61 import enabled as mean7_enabled,validate_candidate as validate_mean7
             if mean7_enabled(project):validate_mean7((self.output/'verified-initial-origin/macro.bin').read_bytes(),self._origin_receipt,project)
             if not adopt_native:
                 c = self._origin_receipt['coupling']
@@ -906,7 +913,7 @@ class CoupledDailyColumn:
             from active_tillage43 import enabled as tillage_enabled,validate_candidate as validate_tillage
             if tillage_enabled(self.project):
                 with zipfile.ZipFile(candidate) as z:validate_tillage(z.read('macro.bin'),raw,self.project)
-            from mean7_table60_native import enabled as mean7_enabled,validate_candidate as validate_mean7
+            from mean7_dispatch61 import enabled as mean7_enabled,validate_candidate as validate_mean7
             if mean7_enabled(self.project):
                 with zipfile.ZipFile(candidate) as z:validate_mean7(z.read('macro.bin'),raw,self.project)
             if checked != raw:
@@ -945,7 +952,7 @@ class CoupledDailyColumn:
             validate_analytical_frost((ready/'macro.bin').read_bytes(),self.project)
         from extended_drainage import enabled as extended_enabled,validate_candidate as validate_extended
         if extended_enabled(self.project):validate_extended((ready/'macro.bin').read_bytes(),raw,self.project)
-        from mean7_table60_native import enabled as mean7_enabled,validate_candidate as validate_mean7
+        from mean7_dispatch61 import enabled as mean7_enabled,validate_candidate as validate_mean7
         if mean7_enabled(self.project):validate_mean7((ready/'macro.bin').read_bytes(),raw,self.project)
 
         from ria12_detailed_weather import owner as weather_owner_for

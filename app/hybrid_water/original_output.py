@@ -132,8 +132,8 @@ def age_identity(original,project):
 
 
 def magic(project):
-    from mean7_table60_native import enabled as mean7_enabled,MAGIC as mean7_magic
-    if mean7_enabled(project):return mean7_magic
+    from mean7_dispatch61 import enabled as mean7_enabled,magic as mean7_magic
+    if mean7_enabled(project):return mean7_magic(project)
     from external_coefficients55 import enabled as coefficient_enabled,magic_for as coefficient_magic
     if coefficient_enabled(project):return coefficient_magic(project)
     from implicit_ria12_state import selected as ria12_implicit_selected,native_magic as ria12_implicit_magic
