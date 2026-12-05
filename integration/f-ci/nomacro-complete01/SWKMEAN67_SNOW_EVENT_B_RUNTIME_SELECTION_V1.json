@@ -1,0 +1,44 @@
+{
+  "status": "PREREGISTERED_B67_NEW_SNOW_MEAN7_GROUNDWATER_CACHE_EVENT_NATIVE_INTERFACES_NOT_QUALIFIED",
+  "actual_reviewed_production_source": "c8eb1dc5129cc595117dc00be0e2ace51e54c294",
+  "actual_preselection_source": "99acf773ec1bbdf86e219c43a3aa5f1005929cb7",
+  "input_manifest_sha256": "4c5d7c67bce41812c5bfcbbeabdd6c9d90210b21215ba7ef0afc5b251af0b794",
+  "source_A": {
+    "selected": true,
+    "level": "Complete exact Snow native parent inversion plus source-only actual public profile for the two exact event inputs; zero compiler/model children",
+    "existing_parameter_A": "No changed equation, original module, immutable head axis or numerical lookup policy. Original A only inherited within unchanged analytic parameter domain; no new query execution.",
+    "original_inversion_report_sha256": "29691bb79434fbeca9c7a0c8c5a96e23bdd75a9bf512ec9ccc5374f49b711718"
+  },
+  "B": {
+    "selected": true,
+    "scope": "Two crop0 Snow1/Frost0 mean7 water/conservative-CDE groundwater1/drainage1 numerical-heat contexts on Windows O0/O2",
+    "contexts": [
+      "water-ordinary-groundwater1-numerical-snow-event",
+      "conservative-cde-ordinary-groundwater1-numerical-snow-event"
+    ],
+    "optimizations": [
+      "O0",
+      "O2"
+    ],
+    "new_primary_days": 16,
+    "own_cold_windows": 4,
+    "cold_from_day": 2,
+    "cold_to_day": 4,
+    "unqualified_old_period_replays": 0,
+    "expected_seconds_per_context": 120,
+    "maximum_seconds_per_context": 600,
+    "actual_changed_interface": "Existing complete Snow checkpoint + mean7 footer; native codec and root-tail boundary; previous accepted HEACON/HEACAP/TETOP/TEBOT across accumulation/melt and groundwater/CDE feedback",
+    "required": "Measured positive Snow accumulation then melt after cold boundary; exact full-native and original-output own cold; all water/CDE daily and prefix residuals <=1e-10; unchanged state/flux units; independent native Snow/cache witness; compiled/public malformed native controls after good native produced",
+    "failed_primary_policy": "Keep all original BUILD/SOURCE/results; if post-primary observer fails, recover observer against existing primary without replay"
+  },
+  "C": {
+    "selected": false,
+    "reason": "Select representative portable integral qualification after actual changed B interfaces established; no broad old66 campaign replay"
+  },
+  "new_equation": false,
+  "new_physical_inventory": false,
+  "whole_heat_PDE_qualified": false,
+  "whole_scientific_status": "NOT_QUALIFIED",
+  "canonical_admission": false,
+  "excluded_SWTILL1_SWBOTB9_model_or_negative_selections": 0
+}
