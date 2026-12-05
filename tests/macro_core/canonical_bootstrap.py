@@ -29,7 +29,7 @@ def main():
    old=prior['objects'][i];assert old['source']==source.relative_to(ROOT).as_posix()and old['source_sha256']==sha(source)and sha(old['compiled_snapshot'])==sha(source)
    if 'object'in old:
     assert sha(old['object'])==old['object_sha256']and old['compile']['returncode']==0
-    r['objects'].append(dict(old,recompiled=False));persist();continue
+    r['objects'].append(dict(old,recompiled=False));continue
   snapshot=build/source.name;snapshot.write_bytes(source.read_bytes());obj=build/(str(i).zfill(3)+'-'+source.stem+'.o')
   limit=60 if any(x in source.name for x in ('mod_fmr_serialized_reference_backend','mod_fmr_production_application_bootstrap','test_ppa_wu01_production_application_bootstrap'))else 20
   try:c=command([FC,*flags,'-c',snapshot,'-o',obj],build,limit)
