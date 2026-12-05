@@ -65,6 +65,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+            !/integration/**/*.tar*
+            !/research/**/*.tar*
           fetch-depth: 0
       - name: Compiler identity
         run: gfortran --version

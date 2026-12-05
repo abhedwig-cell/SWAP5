@@ -153,7 +153,7 @@ def describe(directory, selectors=None, original_output=True):
         raise ValueError('Mean7 first domain requires explicit original output')
     domain = dict(SWMACRO={0}, SWKIMPL={0}, SWTILL={0}, SWSOPHY={0},
                   SWSOLU={0}, SWHYST={0}, SWSNOW={0}, SWFROST={0},
-                  SWHEA={0}, SWCALT={1, 2}, SWCROP={0}, SWDRA={1},
+                  SWHEA={0, 1}, SWCALT={1, 2}, SWCROP={0}, SWDRA={1},
                   SWBBCFILE={0}, SWBOTB={6}, SWMETDETAIL={0},
                   SWDISCRVERT={0}, SWBR={0}, SWIRFIX={0})
     for key, values in domain.items():
