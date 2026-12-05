@@ -64,7 +64,7 @@ def main():
   A=json.loads(source_report.read_bytes());assert A['emitted']==2 and A['refused']==0 and A['compiler_executions']==A['model_executions']==0
   q['contexts']=[]
   for item in manifest['cases']:
-   kind=item['kind'];build=builds/kind;build.mkdir();profile=a.output/(kind+'-profile');witness=a.output/(kind+'-native');work=builds/(kind+'-native');work.mkdir();science=a.output/(kind+'-independent.json')
+   kind='water' if item['kind']=='water' else 'cde';build=builds/kind;build.mkdir();profile=a.output/(kind+'-profile');witness=a.output/(kind+'-native');work=builds/(kind+'-native');work.mkdir();science=a.output/(kind+'-independent.json')
    run([sys.executable,'-B',R/'tests/nomacro_drainage/mean7_snow67_feedback.py','--inputs',inputs/item['name'],'--reference-work',provider,'--build',build,'--output',profile,'--optimization',a.optimization,'--source-A-report',source_report],kind+'-new-primary-and-own-cold',600)
    bundle=build/'bundle'
    run([sys.executable,'-B',R/'tests/nomacro_drainage/mean7_snow67_native_probe.py','--inputs',inputs/item['name'],'--reference-work',provider,'--build',bundle,'--profile',profile,'--work',work,'--output',witness],kind+'-readonly-native',180)
