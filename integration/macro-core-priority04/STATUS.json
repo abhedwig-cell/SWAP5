@@ -2,8 +2,8 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "HYDRAULIC_WALL_V5_OWN67_AND_PORTABLE_PASS",
-  "scope": "Actual509801original day0to67.002 and exact own65/66/67cold, O0/O2; separately actual dual-host bounded v5 core/independent applications. No full481, literal thermal equivalence or canonical admission claim.",
+  "status": "HYDRAULIC_WALL_V5_FULL_SELECTED_APPLICATION_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+  "scope": "Bounded v5water/calendar macropore core: authentic own-original-initial inclusive481days, independently reread every saved boundary inventory, all480daily native sets exact O0/O2, selected own cold windows and both harvest events. Daily native chaining with linked original cumulative history, not a single uninterrupted481dayprocess. No literal thermal PDE/output, broader historical combination, field calibration or canonical admission claim.",
   "invariants_affected": [
     1,
     2,
@@ -110,7 +110,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Continue one fixed original application from exact own67boundary and linked original cumulative history, O0/O2. Preserve20seconds per daily route, stop on first failure; no source/physics/budget change.",
+  "next_action": "Portable affected canonical owner gates, then source-bound scientific evidence validation and explicit bounded optional-macro admission. Preserve immutable nonmacro authority and do not inherit changed-source claims.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -1466,7 +1466,7 @@
     "independent_application": "PASS",
     "v5_portable": "PASS",
     "own65_66": "PASS",
-    "full481": "O2_PASS_O0_RUNNING",
+    "full481": "O0_O2_PASS",
     "canonical_admitted": false,
     "receipt": "integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_RUNTIME_RECEIPT.json",
     "local_statistics": [
@@ -1542,7 +1542,80 @@
       "O0_O2_native_exact": true
     },
     "full_O2_receipt": "integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_ORIGINAL_O2_RECEIPT.json",
-    "full_O2_maximum_original_initial_residual_cm": 3.602801390556465e-11
+    "full_O2_maximum_original_initial_residual_cm": 3.602801390556465e-11,
+    "full_receipt": "integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_FULL_RECEIPT.json",
+    "full_statistics": [
+      {
+        "optimization": "O0",
+        "initial_inventory_cm": 154.7122696654261,
+        "maximum_original_initial_inventory_residual_cm": 3.602801390556465e-11,
+        "maximum_daily_native_seconds": 10.006698499899358,
+        "total_input_cm": 175.7717711042575,
+        "total_output_cm": 176.22136928625298,
+        "final_inventory_cm": 154.26267148346665,
+        "harvest_events": [
+          [
+            232.0,
+            0.0,
+            0.0,
+            116584.0,
+            116585.0
+          ],
+          [
+            481.0,
+            0.0,
+            0.0,
+            241596.0,
+            241597.0
+          ]
+        ],
+        "final_hot_boundary_window_native_seconds": 14.424654699862003,
+        "final_hot_cold_inventory_residual_cm": 6.042943923034727e-13,
+        "own_cold_boundaries": [
+          1,
+          65,
+          66,
+          67,
+          232,
+          480
+        ]
+      },
+      {
+        "optimization": "O2",
+        "initial_inventory_cm": 154.7122696654261,
+        "maximum_original_initial_inventory_residual_cm": 3.602801390556465e-11,
+        "maximum_daily_native_seconds": 4.653561200015247,
+        "total_input_cm": 175.7717711042575,
+        "total_output_cm": 176.22136928625298,
+        "final_inventory_cm": 154.26267148346665,
+        "harvest_events": [
+          [
+            232.0,
+            0.0,
+            0.0,
+            116584.0,
+            116585.0
+          ],
+          [
+            481.0,
+            0.0,
+            0.0,
+            241596.0,
+            241597.0
+          ]
+        ],
+        "final_hot_boundary_window_native_seconds": 6.57475099992007,
+        "final_hot_cold_inventory_residual_cm": 6.042943923034727e-13,
+        "own_cold_boundaries": [
+          1,
+          65,
+          66,
+          67,
+          232,
+          480
+        ]
+      }
+    ]
   },
   "remote_checkpoint_scope": {
     "physical_source_and_all_application_executables": "Already remotely bound at03f60d7e15; zero production changes since. Selected raw/interface/own67/portable archives remotely preserved on macro-complete01 atbb62d04acd.",
@@ -1564,5 +1637,11 @@
         }
       }
     }
-  ]
+  ],
+  "canonical_owner_preservation": {
+    "receipt": "integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_CANONICAL_OWNER_RECEIPT.json",
+    "local_O0_O2": true,
+    "portable": "NOT_RUN",
+    "admission": false
+  }
 }
