@@ -50,3 +50,5 @@ def metadata(project):
  return dict(**q,build_identity_owner='mean7_snow67',source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
   existing_macro_parent=macro_parent(project),immutable_input_owner='existing complete mean7 matrix and project input binding',
   snow_cache_owner='original heacon/heacap/tetop/tebot checkpoint; previous accepted thermal coefficients retained')
+
+# NEVER MERGE Snow67 source ownership negative
