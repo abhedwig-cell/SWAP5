@@ -1,5 +1,33 @@
 # SWAP5 Status-A current architecture
 
+## Canonically admitted thermal/boundary65; crop/boundary66 source work (2026-12-05)
+
+PR1861 admitted bounded thermal/boundary65 at genuine merge
+`7a993d8b47bf85c3d9f865a53fed079d68c660ea`. Accepted admission data
+`9712d2e5f5e33dad2ecb86084c79c41266a81de3` preserves receipt
+`SWKMEAN65_MERGE_RECEIPT_V1.json` (SHA256 aa544b245d9b1ec07a636ec67887b6a056543e4bdef54133e1e6121353f09de7).
+Actual C/S/M each passed PUBLIC and ordinary PUBLICATION;17 PR and5 canonical
+workflows preserve38 original successful job logs. C/S/M have identical trees.
+The original320-context scientific receipt and all SOURCE/BUILD/native,
+observer failure and negative-control roles remain unchanged. Older admission
+pending sections below are historical checkpoints, not current admission status.
+
+The next source-located gap is composition of existing crop63 with the typed
+thermal65 lower boundaries. Contract
+`integration/f-ci/nomacro-complete01/SWKMEAN66_CROP_LOWER_BOUNDARY_COMPOSITION_CONTRACT_V1.json`
+and its prospective A-only selection bound the work. Current crop63 accepts only
+drained bottom6; thermal65 accepts crop-free inputs. Candidate source interfaces
+combine original/corrected crop references, both applicable heat routes and the
+five65 drainage/bottom pairs. No new runtime or scientific qualification is
+claimed. Original crop activity/harvest and future boundary knots must occur in
+the same primary/cold window; a naive overlay of March65 and May63 inputs would
+be invalid evidence. Component/source inheritance cannot qualify a new coupling.
+
+SWTILL1 with SWBOTB9 remains excluded with zero model or negative selections.
+Whole heat/energy PDE, whole WOFOST/oxygen and universal inner rollback remain
+unqualified. Global functional completion remains PARTIAL_DENOMINATOR_UNKNOWN;
+whole scientific equivalence remains NOT_QUALIFIED and fixed RC3 scope is unchanged.
+
 ## Bounded thermal/boundary65 four-host science; admission pending (2026-12-05)
 
 The strict nonmacro original mean7 composition now has80 labelled inputs per
