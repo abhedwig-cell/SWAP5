@@ -1,0 +1,36 @@
+name: Original nonmacro mean7 thermal water CDE AGE62 qualification
+on:
+  push:
+    branches: [codex/nomacro-mean7-thermal62-portable]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        optimization: [O0, O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - name: Fresh original providers and selected thermal A B C interfaces
+        run: python -B tests/nomacro_drainage/mean7_thermal62_portable.py --optimization ${{ matrix.optimization }} --output "$RUNNER_TEMP/mean7-thermal62"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-mean7-thermal62-${{ matrix.optimization }}
+          path: ${{ runner.temp }}/mean7-thermal62
+          retention-days: 30

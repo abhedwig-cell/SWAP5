@@ -1,5 +1,39 @@
 # SWAP5 Status-A current architecture
 
+## Bounded thermal62 science qualified; current admission pending (2026-12-05)
+
+Original mean7 water, conservative CDE, Freundlich/active-decay CDE and AGE now
+have64 four-day Windows/Ubuntu O0/O2 contexts and64 exact complete-native plus
+original-output cold windows. Ordinary7/log81 tables and analytical/numerical heat
+are jointly selected. GAMPAR0.05/K is an explicitly synthetic software sensitivity,
+not historical calibration. The actual original decay remains active;2400 literal
+original-block A cases are distinct from full-model execution.
+
+The original numerical TSOIL owner gets only read-only finite checks after restore
+and before day acceptance. Independent Git reads verify6528 native nodes,32 owning
+numeric refusals,32 analytical cache recomputations and nine public interfaces
+with72 endpoints/36 separate one-day trials. The one coherent public NaN control
+is refused before READY with accepted day/revision/pending and origin files intact.
+No universal internal donor-substep rollback or full heat-energy/PDE claim follows.
+
+Exact current source/provider/input/flags and Windows componentwise guard-ABI
+closures preserve the old valid Windows cohort without relabelling SOURCE/BUILD.
+Original private gaps, observer failures and partial successful continuations remain
+at their original identities. Actual Ubuntu run47479760481 succeeded for O0/O2;
+original HTTP artifacts, digests, CRCs, member hashes and logs are retained.
+
+The independent science checkpoint is39fda23fa5f8bc88df3a231f16514990d825d0ab;
+qualification receipt SHA256
+7c11aef7290f7d25e2ce4b5f2b04a7f2c5ae2d5da21ab286f2e21a9a9ae0082a.
+Actual canonical96dcd865d8767d9a3e07eb6888fe790c7b537c91 is reconciled, including
+the separate immutable admitted macro receipt and unchanged nonmacro compiler inputs.
+Prior61 admission remains b49a8b625dc8ab253fcec9369ceaba0695f602cd / PR1854.
+Current thermal62 source/public/publication controls and actual PR C/S/M are still
+required before canonical admission. Global status remains
+QUALIFIED_TECHNICAL_ONLY_FIXED_RC3 / PARTIAL_DENOMINATOR_UNKNOWN / NOT_QUALIFIED.
+Hupsel1096 daily9.99765498e-11cm and stronger-prefix failure2.6692277665e-10cm
+remain separate. SWTILL1/SWBOTB9 has zero selections and is excluded, not backlog.
+
 ## Actual mean7 table60 admission; bounded CDE and AGE61 qualified (2026-12-05)
 
 Mean7 table60 is canonically admitted by PR1853 at

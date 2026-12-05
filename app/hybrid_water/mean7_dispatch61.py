@@ -15,7 +15,8 @@ def apply_build(output,reference,project,patched):
   patched=chemical_build(output,project,patched)
   from mean7_constituents61_age_state import apply_build as age_build
   patched=age_build(output,project,patched)
- return patched
+ from mean7_thermal62_native_guard import apply_build as thermal_build
+ return thermal_build(output,project,patched)
 def validate_candidate(raw,receipt,project):return owner(project).validate_candidate(raw,receipt,project)
 def validate_bundle(bundle,reference,project,identity):
  m=owner(project);foreign='mean7_table60' if m is constituent else 'mean7_constituents61'
@@ -26,3 +27,5 @@ def validate_bundle(bundle,reference,project,identity):
   validate_sources(bundle,project)
   from mean7_constituents61_age_state import validate_sources as validate_age_sources
   validate_age_sources(bundle,project)
+ from mean7_thermal62_native_guard import validate_sources as validate_thermal_sources
+ validate_thermal_sources(bundle,project)
