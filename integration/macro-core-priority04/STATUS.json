@@ -32,10 +32,13 @@
     "src/crop/mod_crop_fixed_forcing_view.f90",
     "src/crop/mod_crop_prescribed_fixed_calendar.f90",
     "src/legacy/b1_10_port/headcalc.f90",
+    "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90",
+    "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90",
     "src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90",
     "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90",
     "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90",
     "src/process/macropore/mod_ppa_wu05a6_saturated_sources.f90",
+    "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
     "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
     "src/runtime/mod_fmr_macropore_core_profile.f90",
     "src/runtime/mod_fmr_process_hydraulic_view_binding.f90",
@@ -1463,7 +1466,7 @@
     "independent_application": "PASS",
     "v5_portable": "PASS",
     "own65_66": "PASS",
-    "full481": "SELECTED_NOT_RUN",
+    "full481": "RUNNING_FIXED_ORIGINAL_APPLICATION",
     "canonical_admitted": false,
     "receipt": "integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_RUNTIME_RECEIPT.json",
     "local_statistics": [
@@ -1528,7 +1531,16 @@
         "all_daily_native_files_O0_O2_exact": true
       }
     ],
-    "own67_portable_receipt": "integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_OWN67_PORTABLE_RECEIPT.json"
+    "own67_portable_receipt": "integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_OWN67_PORTABLE_RECEIPT.json",
+    "selected_grid_sensitivity": {
+      "scope": "Existing REPRESENTATIVE_CORE_CASES.json fixed10cmcolumn, same .1cmpulse, four time pieces,2/4/8cells; only v5postimage qualification. No broader parameter sweep.",
+      "raw": "hydraulic-wall-grid4/grid8-O0/O2-301",
+      "criterion_integrated_stocks_cm": 0.001,
+      "state": "PASS",
+      "comparison": "hydraulic-wall-grid-comparison-302/result.json",
+      "maximum_integrated_stock_difference_cm": 0.0002627307598508377,
+      "O0_O2_native_exact": true
+    }
   },
   "remote_checkpoint_scope": {
     "physical_source_and_all_application_executables": "Already remotely bound at03f60d7e15; zero production changes since. Selected raw/interface/own67/portable archives remotely preserved on macro-complete01 atbb62d04acd.",
