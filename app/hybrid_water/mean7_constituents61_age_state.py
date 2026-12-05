@@ -5,6 +5,22 @@ import mean7_constituents61_age_numeric as provider
 H=lambda b:hashlib.sha256(b).hexdigest()
 PARENT='6445d0ad8ce2d52dd840abbf18c585d1f71a2e812f65a52c45be6993734dfbb1'
 TAG=b'S5ARC061'
+GROUNDWATER_PARENT='ee86799f0079a0ae2fccd954f26c586f5c9cddd81a14ee9d8dfa188de4f0a142'
+
+
+def parent_sha(text):
+ actual=H(text.encode('cp1252'))
+ if actual==PARENT:return actual
+ if actual!=GROUNDWATER_PARENT:raise ValueError('Foreign complete AGE61 numerical adapter parent')
+ # Preserve the existing groundwater calendar's stronger private reset witness.
+ # Only these two exact additions distinguish its entire solute parent.
+ before='   use hybrid_age_output_state,only:output_assert_age_clock\n'
+ after='   use hybrid_age_output_state,only:output_assert_age_clock,pending_header\n'
+ added="      if(transfer(age_saved_cumulative_reset,0)/=pending_header(13).or. &\n         transfer(age_saved_interval_reset,0)/=pending_header(14)) &\n         error stop 'Inconsistent original AGE private reset flags and calendar'\n\n"
+ assert text.count(after)==text.count(added)==1
+ inverse=text.replace(after,before,1).replace(added,'',1)
+ if H(inverse.encode('cp1252'))!=PARENT:raise ValueError('Changed AGE groundwater parent beyond exact stronger private-calendar witnesses')
+ return actual
 
 
 def enabled(project):
@@ -104,7 +120,7 @@ def changes():
 
 def source(text):
  text=text.replace('\r\n','\n')
- if H(text.encode('cp1252'))!=PARENT:raise ValueError('Foreign complete AGE61 numerical adapter parent')
+ parent_sha(text)
  for before,after in changes():
   if text.count(before)!=1 or after in text:raise ValueError('Foreign AGE61 numerical adapter preimage '+before[:80])
   text=text.replace(before,after,1)
@@ -116,13 +132,17 @@ def parent(text):
  for before,after in reversed(changes()):
   if text.count(after)!=1:raise ValueError('Foreign complete AGE61 numerical adapter')
   text=text.replace(after,before,1)
- if H(text.encode('cp1252'))!=PARENT or source(text)!=actual:raise ValueError('Changed AGE61 beyond numerical cache contract')
+ parent_sha(text)
+ if source(text)!=actual:raise ValueError('Changed AGE61 beyond numerical cache contract')
  return text
 
 
 def metadata(project):
  if not enabled(project):return None
- return dict(policy='original-explicit-mean7-AGE-compensated-additions61-v1',backend_sha256=H(Path(__file__).read_bytes()),provider_transform_sha256=H(Path(provider.__file__).read_bytes()),whole_original_provider_LF_sha256=provider.PARENT,whole_original_AGE_parent_LF_sha256=PARENT,physical_state_owner='existing Agemsy',numerical_cache_fields=project.nodes+24,native_cache_tag=TAG.decode(),native_cache_bytes=40+16*(project.nodes+24),physical_equations_changed=False,acceptance_limits_changed=False)
+ from mean7_boundary64 import project_selection as boundary64_selection
+ selected=boundary64_selection(project)
+ actual_parent=GROUNDWATER_PARENT if selected is not None and selected['bottom']==1 else PARENT
+ return dict(policy='original-explicit-mean7-AGE-compensated-additions61-v1',backend_sha256=H(Path(__file__).read_bytes()),provider_transform_sha256=H(Path(provider.__file__).read_bytes()),whole_original_provider_LF_sha256=provider.PARENT,whole_original_AGE_parent_LF_sha256=actual_parent,physical_state_owner='existing Agemsy',numerical_cache_fields=project.nodes+24,native_cache_tag=TAG.decode(),native_cache_bytes=40+16*(project.nodes+24),physical_equations_changed=False,acceptance_limits_changed=False)
 
 
 def apply_build(output,project,patched):
