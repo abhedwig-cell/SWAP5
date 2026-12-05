@@ -406,7 +406,12 @@ def validate_bundle(bundle, reference, project):
     if expected_age:
         age_source=age_correction()
         for name in (*age_source.PROVIDERS,*age_source.OUTPUT_PROVIDERS):
-            if (bundle/(name+'.f90')).read_bytes().replace(b'\r\n',b'\n')!=(h.ROOT/'src/process'/(name+'.f90')).read_bytes().replace(b'\r\n',b'\n'):
+            expected_provider=(h.ROOT/'src/process'/(name+'.f90')).read_bytes().replace(b'\r\n',b'\n')
+            from mean7_constituents61_age_state import enabled as age61_numeric_enabled
+            if name=='mod_b111_age_tracer_substep' and age61_numeric_enabled(project):
+                from mean7_constituents61_age_numeric import source as age61_numeric_source
+                expected_provider=age61_numeric_source(expected_provider).encode('utf8')
+            if (bundle/(name+'.f90')).read_bytes().replace(b'\r\n',b'\n')!=expected_provider:
                 raise ValueError('Foreign actual original age provider')
     from extended_drainage import metadata as extended_metadata,state_source_bytes as extended_source_bytes,MODULE as extended_module
     if identity.get('extended_drainage')!=extended_metadata(project):raise ValueError('Foreign extended drain state policy; rebuild without rebinding')
