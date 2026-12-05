@@ -32,3 +32,5 @@ def metadata(project):
  q=project_selection(project)
  if q is None:return None
  return dict(**q,source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),existing_macro_parent=macro_parent(project),immutable_input_owner='existing full mean7 input SHA256 binding, including actual complete swap.swp and original matrix bytes')
+
+# NEVER MERGE boundary64 source ownership negative
