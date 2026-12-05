@@ -31361,7 +31361,7 @@
     "actual_corrected_nonselected_postimages": 8,
     "actual_final_input_guard_nonselected_postimages": 2,
     "actual_current_ordinary_zero_boundary_public_contexts": 4,
-    "actual_complete_archive_audits": "12 PASS: precorrection/corrected/final Ãƒâ€”Windows/Ubuntu Ãƒâ€”O0/O2",
+    "actual_complete_archive_audits": "12 PASS: precorrection/corrected/final \u00c3\u0192\u00e2\u20ac\u201dWindows/Ubuntu \u00c3\u0192\u00e2\u20ac\u201dO0/O2",
     "final_terminal_ci": {
       "run": 44640817201,
       "source": "9f472848850af09ecfd8221bb59e66357f7b7f7c",
@@ -40947,7 +40947,7 @@
     "canonical_admission": true
   },
   "original_mean7_thermal62_current_work": {
-    "status": "BOUNDED_FOUR_HOST_SCIENCE_QUALIFIED_CURRENT_SOURCE_GATES_AND_CANONICAL_ADMISSION_PENDING",
+    "status": "ACTUAL_CANONICAL_BOUNDED_THERMAL62_ADMITTED",
     "actual_qualified_data": "39fda23fa5f8bc88df3a231f16514990d825d0ab",
     "actual_qualification_receipt_sha256": "7c11aef7290f7d25e2ce4b5f2b04a7f2c5ae2d5da21ab286f2e21a9a9ae0082a",
     "actual_parent_canonical": "96dcd865d8767d9a3e07eb6888fe790c7b537c91",
@@ -40988,6 +40988,18 @@
       "new_finite_guard_qualified": false,
       "whole_heat_energy_PDE_equivalence_claimed": false,
       "canonical_admission": false
-    }
+    },
+    "actual_merge": "b55c81c0e1f9a23c02f519f166abfbf492c02b8f",
+    "actual_PR": 1858,
+    "actual_admission_data": "44a2e914324fe3fdf5cc211ba38664fcde7accda",
+    "actual_merge_receipt_sha256": "6082c54a5e1cd1eaf3c9b35c1605f7be081106325e871b9f5c1f3a10440d921c"
+  },
+  "original_mean7_crop63_current_work": {
+    "status": "PROSPECTIVE_COUPLED_CROP_ROOT_HEAT_MEAN7_SOURCE_PHASE_NOT_QUALIFIED",
+    "actual_parent_canonical": "b55c81c0e1f9a23c02f519f166abfbf492c02b8f",
+    "test_selection": "SWKMEAN63_PROSPECTIVE_SOURCE_AND_INTERFACE_TEST_SELECTION_V1.json",
+    "compiler_executions": 0,
+    "model_executions": 0,
+    "canonical_admission": false
   }
 }

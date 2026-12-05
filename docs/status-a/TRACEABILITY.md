@@ -1,5 +1,21 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Actual thermal62 admission; crop63 source preflight (2026-12-05)
+
+Thermal62 is boundedly admitted at b55c81c0e1f9a23c02f519f166abfbf492c02b8f
+through PR1858, with actual C/S/M PUBLIC and ordinary PUBLICATION, all15 PR
+workflows/29 original success logs and all4 canonical workflows/5 original logs.
+The original first-merge F-SI35 refusal remains retained. Admission data44a2e914324f
+and receipt6082c54a5e1c preserve the exact scope; global closure remains PARTIAL /
+UNKNOWN and whole science NOT_QUALIFIED. No SWTILL1/SWBOTB9 selection exists.
+
+Crop63 first selects source interfaces and active simple/WOFOST prototypes with
+root uptake, temperature, stress and cold continuation across a future crop event.
+The actual Root28 admission63a6b5741dbd has a separate corrected reference scope;
+its mass/volume module claim does not silently qualify the new mean7 coupling.
+Explicit labelled software fixtures are not field calibration. No new crop model
+period or broad campaign has run; prospective selection remains unqualified.
+
 ## Bounded thermal62 science qualified; current admission pending (2026-12-05)
 
 Original mean7 water, conservative CDE, Freundlich/active-decay CDE and AGE now
