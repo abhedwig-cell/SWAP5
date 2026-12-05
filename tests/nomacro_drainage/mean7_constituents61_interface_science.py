@@ -101,3 +101,57 @@ def public(a,prefix,build,profile,meta,parameters,inputs,coupling_source):
     assert endpoint['native']==reference['native'] and endpoint['end']==reference['end']
     return dict(result_sha256=H(raw),public_endpoints=8,one_day_trials_separate=4,accepted_public_days=2,
                 coupling_source_sha256=sha,exact_native_public_endpoint=True,compiler_executions_this_read=0,model_executions_this_read=0)
+
+
+def first_adoption(a,base,old_build,build,parameters,inputs,coupling_source):
+    """The actual old primary, read-only guard, and new public origin stay distinct."""
+    profile=base+'/conservative-ordinary-v1';bridge=base+'/conservative-stock-bridge-v1'
+    raw=a.get(bridge+'/RESULT.json');q=json.loads(raw)
+    old_meta=json.loads(a.get(old_build+'/BUILD.json'));meta=json.loads(a.get(build+'/BUILD.json'))
+    assert q['status']=='EXPLICIT_OLD_ORIGIN_NEW_READONLY_GUARD_NATIVE_REFUSAL_AND_DAY2_TO4_EXACT_PASS_NOT_ADMITTED'
+    assert q['actual_original_model_source']=='0bc5da3a9218468fd4c43afba7de691e0b7966be'
+    assert q['actual_original_BUILD_sha256']==H(a.get(old_build+'/BUILD.json'))
+    assert q['actual_new_BUILD_sha256']==H(a.get(build+'/BUILD.json'))
+    assert q['original_source_BUILD_or_manifest_rebound'] is False and q['old_prefix_days_reexecuted']==q['compiler_executions']==0
+    assert old_meta['inputs']==meta['inputs'] and old_meta['project']==meta['project']
+    for item in q['compatibility']['generated_sources']:
+        left=a.get(old_build+'/'+item['path']);right=a.get(build+'/'+item['path'])
+        assert H(left)==item['old_sha256']==old_meta['identity']['donor_generated'][item['path']]
+        assert H(right)==item['new_sha256']==meta['identity']['donor_generated'][item['path']]
+        if item['path']!='solute.f90':assert left==right
+        else:assert item['exact_original_inverse'] and b'Foreign mean7 constituent61 CDE constitutive state' in right
+    assert a.get(old_build+'/MOD_Kavg_Szym.o')==a.get(build+'/MOD_Kavg_Szym.o')
+    old_day2=a.get(profile+'/trajectory/accepted-column-1-day-2.zip')
+    with zipfile.ZipFile(io.BytesIO(old_day2)) as z:native=z.read('macro.bin');end=z.read('result.end')
+    for index,item in enumerate(q['controls']):
+        prefix=bridge+'/control-'+str(index);out=a.get(prefix+'/donor.stdout');err=a.get(prefix+'/donor.stderr')
+        assert H(out)==item['stdout_sha256'] and H(err)==item['stderr_sha256']
+        assert item['unchanged_macro_sha256']==H(native)
+        genuine=index!=1
+        assert (b'HYBRID_READY' in out)==item['ready']==genuine and b'HYBRID_DAY_RETURN' not in out
+        if genuine:assert item['returncode']==100 and item['result_end_sha256']==H(end)
+        else:assert item['returncode'] not in (0,100) and b'Foreign mean7 constituent61 CDE constitutive state' in out+err
+    guarded=a.get(bridge+'/trajectory/accepted-column-1-day-4.zip')
+    n=refusals(a,base+'/conservative-native-guard-controls-v1',build,guarded)
+    w=witness(a,base+'/conservative-native-witness-v1',old_build,parameters)
+    pub=base+'/conservative-complete-public-B-v1';pr=a.get(pub+'/RESULT.json');p=json.loads(pr)
+    assert p['status']=='FIRST_CONSERVATIVE_REAL_GUARD_DAY2_ORIGIN_AND_TWO_DAY_PUBLIC_DISCARD_REPLAY_ACCEPT_DISK_RECOVERY_EXACT_PASS_NOT_ADMITTED'
+    assert p['actual_BUILD_sha256']==H(a.get(build+'/BUILD.json')) and p['actual_reference_model_producer']==q['actual_original_model_source']
+    assert p['new_primary_days']==0 and p['new_native_adoption_days']==1 and p['public_one_day_trials']==4
+    assert p['public_endpoints']==8 and p['accepted_public_days']==2 and p['old_BUILD_SOURCE_or_manifest_rebound'] is False
+    assert H(a.get(profile+'/RESULT.json'))==p['original_primary_profile_sha256']
+    origin=a.get(pub+'/actual-guard-day2/accepted-column-1-day-2.zip')
+    assert H(origin)==p['actual_new_guard_day2_sha256']
+    new=checkpoint(origin,meta,parameters,inputs,2);old=checkpoint(old_day2,old_meta,parameters,inputs,2)
+    assert new['native']==old['native'] and new['end']==old['end']
+    accepted=a.get(pub+'/recovered/accepted-column-1-day-4.zip')
+    with zipfile.ZipFile(io.BytesIO(accepted)) as z:sha=json.loads(z.read('checkpoint.json'))['binding']['external_daily']['source_sha256']
+    assert sha in {H(coupling_source),H(coupling_source.replace(b'\r\n',b'\n')),H(coupling_source.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n'))}
+    actual=checkpoint(accepted,meta,parameters,inputs,4,public_source_sha=sha)
+    original=checkpoint(a.get(profile+'/trajectory/accepted-column-1-day-4.zip'),old_meta,parameters,inputs,4)
+    assert actual['native']==original['native'] and actual['end']==original['end']
+    return dict(status='INDEPENDENT_FIRST_OLD_PRIMARY_NEW_GUARD_NATIVE_REFUSAL_AND_PUBLIC_ADOPTION_PASS',
+                original_primary_BUILD_sha256=H(a.get(old_build+'/BUILD.json')),guard_BUILD_sha256=H(a.get(build+'/BUILD.json')),
+                bridge_result_sha256=H(raw),public_result_sha256=H(pr),native=n,witness=w,
+                compiled_constitutive_refusals=1,genuine_constitutive_controls=2,public_endpoints=8,public_one_day_trials=4,
+                old_SOURCE_BUILD_or_manifest_rebound=False,compiler_executions_this_read=0,model_executions_this_read=0)
