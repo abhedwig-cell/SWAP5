@@ -51,3 +51,16 @@ actual rejection/rollback/direct smaller retry and own509701cold. Then one
 short original trajectory through this context and, if it passes, one fresh
 original481day candidate. Same O0/O2,20seconds per native route,30Newton,
 4backtracks/4retries/16transactions and all existing mass/temporal guards.
+
+## Own-original-initial qualification after the transferred-context refusal
+
+The300.460refusal is a valid own continuation of a typed transferred old-model
+state; do not erase it. It is not the trajectory of509701from original day0.
+The corrected phase selection can alter the preceding history. Establish the
+required new-model own65/66context with one fixed original-initial prefix to
+67.002, O0/O2and linked every-prefix original-initial inventory. No old-model
+checkpoint, state transfer or inherited509601day65PASS may seed this prefix.
+Stop on the first failure and retain20s per native route and all existing
+budgets. Qualify selected own65/66/67cold boundaries only if actually reached.
+This prefix is a separate necessary application gate, not permission to rerun
+a481day campaign or to promote the transferred short failure to PASS.
