@@ -52,7 +52,7 @@ def main():
     paths += [root / "tests/fsi/fsi04_real_headcalc_stubs.f90"]
     for path in paths:
         for name in re.findall(r"^\s*module\s+(\w+)\s*$", path.read_text(), re.M | re.I):
-            modules[name.lower()] = str(path.relative_to(root))
+            modules[name.lower()] = path.relative_to(root).as_posix()
     ordered, seen, visiting = [], set(), set()
     def visit(source):
         if source in seen:
