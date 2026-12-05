@@ -1,5 +1,27 @@
 # SWAP5 Status-A current status
 
+## Bounded crop63 four-host science; admission pending (2026-12-05)
+
+The selected crop/root/heat mean7 composition now has56 Windows/Ubuntu O0/O2
+contexts,224 primary days and56 exact full-native plus original-output cold
+windows across harvest. Actual WOFOST root biomass grows in28 contexts; simple
+phenology/root extension is active in28. Dry drought and wet WOFOST oxygen
+feedback are measured. Maximum daily and every-prefix water error is
+7.734528e-11cm; daily CDE error is4.6519406e-13mg/cm2. Four genuine native controls,
+eight coherent nonfinite WRT/LAI refusals and six early source refusals pass.
+
+Receipt427926b2dd2d binds independent reads of original retained raw datafcfa08777fff.
+Original e717/4ef/954 producer identities, the stress-inactive counterexample,
+zero-dry-export observer failures and their no-primary-replay completions remain
+separate. Two original wet prototypes retain their original BUILD; current
+read-only-guard cold proofs establish their bounded adoption. Fourteen public
+contexts provide112 native endpoints and56 separate one-day trials. No whole
+heat-energy/PDE, WOFOST/oxygen physiology or chemically active plant-uptake claim
+is added. Hupsel1096 daily9.99765498e-11cm and stronger-prefix failure
+2.6692277665e-10cm remain unchanged. Global completion is PARTIAL / UNKNOWN;
+whole science NOT_QUALIFIED. Crop63 canonical admission still requires actual
+current gates, genuine merge identities and complete original CI custody.
+
 ## Active crop63 interfaces and original stress counterexample (2026-12-05)
 
 Thermal62 remains boundedly admitted at b55c81c0e1f9a23c02f519f166abfbf492c02b8f.
