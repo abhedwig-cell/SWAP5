@@ -31,6 +31,7 @@ def main():
  p=argparse.ArgumentParser()
  for k in ('prefix','initial','result-dir'):p.add_argument('--'+k,type=Path,required=True)
  p.add_argument('--resume',type=Path,help='Exact completed prefix of stopped fixed trajectory; never use rejected owner')
+ p.add_argument('--continue-prefix',type=Path,help='Continue the exact completed own67prefix from its accepted67boundary; retain linked original cumulative history')
  p.add_argument('--build',type=Path,help='Coherent build with a diagnosed fixture-binding repair, unchanged production/inputs')
  p.add_argument('--stop-day',type=int,choices=(67,481),default=481,help='Predeclared own65/66prefix or full inclusive original period')
  a=p.parse_args();d=json.loads(a.prefix.read_text());assert d['complete']and d['harvest_endpoints']and not d['canopy_endpoint_control']
@@ -50,6 +51,18 @@ def main():
  first=next(x for x in rows(d['runs']['forcing-window-day']['stdout'])if x[0]==1)
  inputs=[first[3]];outputs=[first[4]];seed=math.fsum([inv(origin),-inv.initial,-first[3],first[4]]);assert abs(seed)<=1e-9
  start_day=1;resume=None
+ if a.continue_prefix:
+  assert not a.resume and not a.build and a.stop_day==481
+  parent=json.loads(a.continue_prefix.read_text())
+  assert parent['complete']and parent['selected_stop_day']==67 and parent['final_endpoint_days']==67.002
+  assert parent['prefix_receipt_sha256']==sha(a.prefix)and parent['initial_receipt_sha256']==sha(a.initial)
+  assert parent['parameter_id']==parameter_id and parent['optimization']==d['optimization']
+  assert len(parent['days'])==66 and all(x['complete']for x in parent['days'])
+  previous=parent['days'][-1];assert previous['day']==66
+  child=Path(previous['receipt_path']);assert sha(child)==previous['receipt_sha256']
+  origin=child.parent/'day-final.bin-day-67.bin';assert sha(origin)==previous['boundary_sha256']
+  inputs=[previous['total_in_to_boundary_cm']];outputs=[previous['total_out_to_boundary_cm']];start_day=67
+  seed=math.fsum([inv(origin),-inv.initial,-math.fsum(inputs),math.fsum(outputs)]);assert abs(seed)<=1e-9
  if a.resume:
   assert parameter_id==509601 and a.stop_day==481,'Legacy bare-soil binding repair has its original narrow scope'
   resume=json.loads(a.resume.read_text());assert not resume['complete']and resume['prefix_receipt_sha256']==sha(a.prefix)
@@ -61,6 +74,7 @@ def main():
  result=dict(scope='Single fixed original water/calendar application from its own original initial owner. Daily own certified native chaining, not one uninterrupted process. Native4plus linked cumulative receipt; no standalone output-history claim.',optimization=d['optimization'],parameter_id=parameter_id,prefix_receipt_sha256=sha(a.prefix),initial_receipt_sha256=sha(a.initial),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),initial_inventory_cm=inv.initial,seed_residual_cm=seed,native_route_limit_seconds=20,days=[],complete=False,canonical_admitted=False,full_macro_goal_achieved=False,selected_stop_day=a.stop_day,full_inclusive_period_pass=False)
  def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
  result['source_window_step_proposal']=d.get('source_window_step_proposal',False)
+ if a.continue_prefix:result.update(continued_prefix_receipt_sha256=sha(a.continue_prefix),start_day=start_day,continuation_scope='Exact unchanged executable, parameter/input identity and linked original-initial cumulative history. Continue accepted67boundary; previous67.002lookahead is not counted twice.')
  if resume:result.update(resume_receipt_sha256=sha(a.resume),start_day=start_day,build_receipt_sha256=sha(a.build),resume_scope='Unchanged production/forcing prefix; repair only absent bare-soil root-array binding. Original failure retained, restart at accepted231origin.')
  persist()
  for day in range(start_day,a.stop_day):

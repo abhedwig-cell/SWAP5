@@ -30,3 +30,13 @@ remain selectable unchanged. This explicitly controls fused operations and
 target baseline rather than allowing runner-dependent compiler defaults to
 define an O0/O2byte-equality claim. Requalify the bounded postimage and retain
 the original negative; do not infer success from choosing these flags.
+
+## Explicit v5 successor
+
+The v4 dual-host PASS remains tied to its exact source and physical identity.
+The successor selects hydraulic-potential-wall-v5 explicitly in representative
+and independent applications, with separate61100-series material IDs. The
+default gate still selects the unchanged default operator. Re-run only these
+affected module/interface/application gates; no original field-period claim
+is inherited. Actual run47462593769 binds candidate03f60d7e15; read its actual
+artifacts and terminal conclusions before recording a v5 portable result.

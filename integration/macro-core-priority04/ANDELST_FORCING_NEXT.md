@@ -1,6 +1,26 @@
 # Original application forcing integration
 
-## Latest authority: actual own-original-initial gate and portable proof
+## V5 hydraulic wall successor
+
+PRIORITY04_HYDRAULIC_WALL_RUNTIME_RECEIPT.json preserves batch284..293. The
+common same-height potential operator removes the candidate v4 partial-wall
+forward gap. Independent component quadrature/equilibrium, full actual rate/
+stock tangent in the selected original context, previously refused interval,
+rollback/direct retry/own cold, fresh original day0to1.002, default preservation,
+representatives and independent rain/drain application pass locally O0/O2.
+This does not turn the older v4 portable proof into v5 qualification. The new
+own0to67.002prefix and dual-host v5 proof are separate gates in progress.
+
+After both own prefixes and selected65/66/67cold checks pass, continue only
+from their exact accepted67boundary with linked original cumulative history,
+unchanged executable and original input identity. The67.002lookahead is not
+counted twice. No old-model checkpoint or transferred state seeds this run.
+Every daily route retains20seconds and stops on its first refusal/censor.
+Full inclusive481days, not480, remain required for the selected application.
+The older GWL topology/ordinary-drainage discontinuity remains known evidence;
+no interpolation smoothing or temporal-norm relaxation is selected.
+
+## Historical v4 authority: own-original-initial refusal and portable proof
 
 PRIORITY04_PORTABLE_CORE_AND_OWN_INITIAL_RECEIPT.json supersedes the progress
 statements below. Common-arithmetic portable core run47453693494at7d87e9a8dd

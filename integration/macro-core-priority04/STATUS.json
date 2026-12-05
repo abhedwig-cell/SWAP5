@@ -2,8 +2,8 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "HYDRAULIC_WALL_V5_SELECTED_INTERFACE_AND_FIRST_DAY_PASS",
-  "scope": "Explicit v5 hydraulic-potential wall: component, actual frozen tangent/zero-head limit, previously refused interval, rollback/retry/own-cold and fresh original first day pass locally. Default preservation and representative O0/O2 pass. Independent application pending; full original trajectory and v5 portable qualification not yet established.",
+  "status": "HYDRAULIC_WALL_V5_OWN67_AND_PORTABLE_PASS",
+  "scope": "Actual509801original day0to67.002 and exact own65/66/67cold, O0/O2; separately actual dual-host bounded v5 core/independent applications. No full481, literal thermal equivalence or canonical admission claim.",
   "invariants_affected": [
     1,
     2,
@@ -107,7 +107,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Finish independent v5 application; then one fixed fresh original-initial prefix to67.002days, O0/O2, 20seconds per daily route, stop on first failure. No transfer from older model trajectories.",
+  "next_action": "Continue one fixed original application from exact own67boundary and linked original cumulative history, O0/O2. Preserve20seconds per daily route, stop on first failure; no source/physics/budget change.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -1461,8 +1461,8 @@
     "default_11_native_files_byte_preserved": true,
     "representative_14_routes_pass": true,
     "independent_application": "PASS",
-    "v5_portable": "NOT_RUN",
-    "own65_66": "NOT_RUN",
+    "v5_portable": "PASS",
+    "own65_66": "PASS",
     "full481": "NOT_RUN",
     "canonical_admitted": false,
     "receipt": "integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_RUNTIME_RECEIPT.json",
@@ -1501,6 +1501,33 @@
         "representative_routes": 14,
         "independent_hot_cold_pass": true
       }
-    ]
+    ],
+    "own67_statistics": [
+      {
+        "optimization": "O0",
+        "own_original_initial_endpoint_days": 67.002,
+        "maximum_daily_native_seconds": 7.25138369994238,
+        "maximum_original_initial_observed_interval_residual_cm": 7.574306389339022e-12,
+        "exact_own_cold_boundaries": [
+          65,
+          66,
+          67
+        ],
+        "all_daily_native_files_O0_O2_exact": true
+      },
+      {
+        "optimization": "O2",
+        "own_original_initial_endpoint_days": 67.002,
+        "maximum_daily_native_seconds": 3.5898099998012185,
+        "maximum_original_initial_observed_interval_residual_cm": 7.574306389339022e-12,
+        "exact_own_cold_boundaries": [
+          65,
+          66,
+          67
+        ],
+        "all_daily_native_files_O0_O2_exact": true
+      }
+    ],
+    "own67_portable_receipt": "integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_OWN67_PORTABLE_RECEIPT.json"
   }
 }
