@@ -7,8 +7,8 @@ from frost_boundary_git_archive import GitArchiveSource
 from optional_selector33_archives import Archive
 from mean7_table60_inputs import control
 D='645f86b1779ade6f4b159bbfe47dd9a868f7ccd2';M='c7e5719066ca7464698085d5a21199be94c4bd61'
-STEM='SWKMEAN61_ORIGINAL_INPUTS_SOURCE_REFUSALS_NATIVE_INVERSES_AND_FRONTEND_RAW_V1'
-PREFIX='original-constituent61-inputs-v1/'
+STEM='SWKMEAN61_REAL_SORPTION_A_CORRECTED_CDE_NATIVE_PUBLIC_AND_ORIGINAL_AGE_INPUT_FAILURE_RAW_V5'
+PREFIX='actual-inputs-v2/'
 H=lambda b:hashlib.sha256(b).hexdigest()
 CASES=[('groundwater1',1,1),('flux2',2,1),('pressure5',5,1),('plate8',8,1),('undrained6',6,0)]
 
@@ -23,8 +23,9 @@ def main():
  assert not a.output.exists() and a.baseline_root.is_dir() and not list(a.baseline_root.iterdir());a.output.mkdir()
  q=dict(status='RUNNING_LABELLED_BOUNDARY64_INPUT_FACTORY',actual_factory_source=head,actual_parent_canonical=M,actual_parent_admission=D,actual_original_accepted_input_archive=STEM,parent_archive_data=D,historical_field_calibration=False,actual_original_mean7_tables_weather_soil_and_crop_inputs_unchanged=True,source_only_mean2_baselines_are_not_runtime_evidence=True,cases=[],compiler_executions=0,model_executions=0,excluded_SWTILL1_SWBOTB9_model_or_negative_selections=0,canonical_admission=False)
  with ExitStack() as stack:
-  old=Archive(GitArchiveSource(R,D),STEM,stack);assert old.record['sha256']=='2ae38ba8dffb08fc745a27ece1358228f4e5698af3030cf912f17ed001793d09'
-  manifest=old.get(PREFIX+'INPUTS.json');q['actual_parent_input_manifest_sha256']=H(manifest);parents={r['name']:r for r in json.loads(manifest)['cases']}
+  old=Archive(GitArchiveSource(R,D),STEM,stack);assert old.record['sha256']=='9567f973053660dbdfa40df2fd7fbd2b60c09ad7413edf63d097210337575fd9'
+  manifest=old.get(PREFIX+'INPUTS.json');assert H(manifest)=='88110ba1f09f02c68fe056b1091e9e983baf1c7e0f6bf404ac40a28270bd9e6a';q['actual_parent_input_manifest_sha256']=H(manifest);parents={r['name']:r for r in json.loads(manifest)['cases']}
+  q['accepted_parent_role']='Every corrected v2 member independently matched to actual positive Ubuntu61 input artifact; old mixed-archive initial v1 AGE decks lacked AGEMLTB and remain original failed-input evidence.'
   for axis in ['ordinary','log81']:
    for kind in ['water','conservative-cde','reactive-cde','age']:
     parent_name=('conservative-cde' if kind=='water' else kind)+'-'+axis;parent=parents[parent_name]
