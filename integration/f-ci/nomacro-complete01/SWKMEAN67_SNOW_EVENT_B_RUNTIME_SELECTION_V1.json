@@ -46,6 +46,19 @@
       "independent_reader": "mean7_snow67_native_science.py",
       "original_equations_copied": false,
       "source_main_whole_inverse_required": true
+    },
+    "malformed_native_selection": {
+      "contexts": [
+        "Windows-O0-water",
+        "Windows-O2-cde"
+      ],
+      "reason": "Actual two changed native parent codecs, footer/root-tail boundary and opposite optimization endpoints; original Snow scalar finite/positive guards unchanged.",
+      "footer_forgeries_per_context": 29,
+      "positive_zero_day_starts_per_context": 2,
+      "public_early_refusals_per_context": 29,
+      "model_days": 0,
+      "compiler_executions": 0,
+      "extra_cache_nan_zero_tests": "Separate original compiled restore controls; no claim that Python footer-only parser independently validates the pre-existing Snow physics fields"
     }
   },
   "C": {
