@@ -25,8 +25,10 @@ def main():
  def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
  inv=Inventory(a.initial,509801)
  if a.short_lookback:
-  result['scope']='Same original479origin; explicitly prepare479.998owner, then live lookback across480plus final481harvest versus actual cold final day. Each process20seconds, unchanged physics/budgets; not a completed two-day O0claim.'
-  before=origin;prepare=list(argv);prepare[4]=str(out/'prepare.bin');prepare[25]=format(480-.002,'.17g')
+  target=max(x[0]for x in rows(pair[0]['run']['stdout'])if x[0]<480)
+  assert 0<480-target<=.00200000002
+  result['scope']='Same original479origin; prepare its actual observed last accepted pre480clock, then live lookback across480plus final481harvest versus actual cold final day. Each process20seconds, unchanged physics/budgets; never substitute a rounded nominal preboundary clock.'
+  before=origin;prepare=list(argv);prepare[4]=str(out/'prepare.bin');prepare[25]=format(target,'.17g')
   try:
    if a.prepared_prefix:
     prior=json.loads(a.prepared_prefix.read_text());c=prior['prepare_run'];assert c['returncode']==0 and prior['period_receipt_sha256']==sha(a.period)and prior['prefix_receipt_sha256']==sha(a.prefix)
@@ -40,10 +42,10 @@ def main():
     (out/('prepare-'+stream+'.bin')).write_bytes(data if isinstance(data,bytes)else(data or'').encode())
    persist();return
   result['prepare_run']=c;persist();assert c['returncode']==0,c
-  origin=out/'prepare.bin';assert struct.unpack_from('<d',origin.read_bytes(),88)[0]==480-.002
+  origin=out/'prepare.bin';assert struct.unpack_from('<d',origin.read_bytes(),88)[0]==target
   rr=rows(c['stdout']);residual=math.fsum([inv(origin),-inv(before),-rr[-1][3],rr[-1][4]]);assert abs(residual)<=1e-9
-  result.update(preparation_inventory_residual_cm=residual,hot_start_days=480-.002)
-  argv[5]=str(origin);argv[26]=format(480-.002,'.17g')
+  result.update(preparation_inventory_residual_cm=residual,hot_start_days=target)
+  argv[5]=str(origin);argv[26]=format(target,'.17g')
  try:c=command(argv,out,20)
  except subprocess.TimeoutExpired as e:
   result.update(outcome='CENSORED_WALL_20',run=dict(argv=argv,returncode=None,censored=True,limit_seconds=20))
