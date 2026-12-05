@@ -27,8 +27,13 @@ def production(repository=None):
             result[path]=dict(sha256=H(raw),new_module=True,functions=sorted(functions(raw)));continue
         old=g('cat-file','blob',PARENT+':'+path);before=old.decode();after=raw.decode()
         changes=[];restored=after
-        for tag,i,j,k,l in reversed(difflib.SequenceMatcher(None,before,after,autojunk=False).get_opcodes()):
+        old_lines,new_lines=before.splitlines(keepends=True),after.splitlines(keepends=True)
+        old_offsets=[0];new_offsets=[0]
+        for line in old_lines:old_offsets.append(old_offsets[-1]+len(line))
+        for line in new_lines:new_offsets.append(new_offsets[-1]+len(line))
+        for tag,i,j,k,l in reversed(difflib.SequenceMatcher(None,old_lines,new_lines,autojunk=False).get_opcodes()):
             if tag=='equal':continue
+            i,j,k,l=old_offsets[i],old_offsets[j],new_offsets[k],new_offsets[l]
             assert restored[k:l]==after[k:l]
             restored=restored[:k]+before[i:j]+restored[l:]
             changes.append(dict(parent_fragment=before[i:j],new_fragment=after[k:l],parent_offsets=[i,j],new_offsets=[k,l]))
