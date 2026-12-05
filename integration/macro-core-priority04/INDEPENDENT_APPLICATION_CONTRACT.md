@@ -31,3 +31,10 @@ drainage even though forcing bottom_flux is zero. Its closed water/cold result
 therefore does not qualify the predeclared isolated rapid-drain application.
 Retain it with that role. Correct only the fixture binding to existing prescribed
 flux mode2with its already zero bottom_flux; no physical source equation changes.
+
+Requalify the identical declared application with the explicit local matrix
+phase-v4 selection after the node33 correction. Give this physical selection
+its own61000-series application material identity. Keep all original inputs,
+budgets, hot/cold endpoints and independent inventory checks. This application
+does not contain the original Andelst CALCGWL/drainage composition; a pass cannot
+qualify the outstanding original day300 groundwater-topology transition.

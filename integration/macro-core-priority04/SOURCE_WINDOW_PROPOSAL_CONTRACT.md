@@ -42,3 +42,9 @@ of other requests remains unchanged. Never enlarge a provider-proposed target.
 Keep16transactions,4retries,DTMIN/DTMAX and all physical/temporal/mass guards.
 First test the exact accepted300.460owner O0/O2; a refusal is diagnostic evidence,
 not grounds for a wider campaign or a relaxed groundwater metric.
+
+Result261: both O0/O2 still refuse. The growth ceiling reaches three accepted
+private children, then the full/half groundwater diagnostic remains separated
+by about12.6cm even at the last retry. This is not a successful stabilization.
+The production extension is withdrawn; original policy and budgets restored.
+Do not repeat a full period or weaken the groundwater guard on this evidence.
