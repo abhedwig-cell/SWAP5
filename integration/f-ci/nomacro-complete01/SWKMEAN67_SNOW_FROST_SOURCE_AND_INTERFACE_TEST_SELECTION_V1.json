@@ -380,7 +380,32 @@
       "actual_hcomean7": 3,
       "original_arithmetic_control": 3
     },
-    "floating_parameter_oracle": "Original minimum-conductivity floor is read from the actual original module and retained exactly. Bitwise equality tests unchanged mean7 calls; scalar midpoint roundoff uses the existing128epsilon module scale only, not a model-balance acceptance limit."
+    "floating_parameter_oracle": "Original minimum-conductivity floor is read from the actual original module and retained exactly. Bitwise equality tests unchanged mean7 calls; scalar midpoint roundoff uses the existing128epsilon module scale only, not a model-balance acceptance limit.",
+    "Snow_source_interface_stage": {
+      "selected": true,
+      "contexts": 2,
+      "context_roles": [
+        "water original Snow groundwater numerical parent",
+        "conservative CDE original Snow groundwater numerical parent"
+      ],
+      "actual_selector_deltas": {
+        "SWSNOW": [
+          0,
+          1
+        ]
+      },
+      "separate_existing_Snow_control_selector": {
+        "SWKMEAN": [
+          7,
+          2
+        ]
+      },
+      "no_new_weather_or_active_period_selected": true,
+      "execution": "Unchanged existing source-only interface emitter, compiler/model child processes forbidden; preserve both mean7 refusals and actual mean2 generated native parents",
+      "question": "Establish whole existing Snow source/state parent including prior HEACON/HEACAP/TETOP/TEBOT before modifying any mean7 guard",
+      "compiler_executions_selected": 0,
+      "model_executions_selected": 0
+    }
   },
   "B": {
     "selected": false,
