@@ -100,7 +100,13 @@ def validate_source(bundle,project,identity,reference):
     equal(native.STATE+'.f90',hydraulic);equal(native.ROOT_STATE+'.f90',root)
     if not actual('macropore.f90').startswith(hydraulic+'\n'+root+'\n'):
         raise ValueError('Actual water Snow native providers absent from compiled module unit')
-    body=actual('macropore.f90').split('    subroutine hybrid_macro_checkpoint(',1)[1].split('    end subroutine hybrid_macro_checkpoint',1)[0]
+    checkpoint_source=actual('macropore.f90')
+    if selected.get('mean7_snow67'):
+        # Validate the complete fixed Snow parent before the original guard.
+        from mean7_table60_native import inverse_macro
+        checkpoint_source=inverse_macro(checkpoint_source,project)
+        selected={k:v for k,v in selected.items() if k!='mean7_snow67'}
+    body=checkpoint_source.split('    subroutine hybrid_macro_checkpoint(',1)[1].split('    end subroutine hybrid_macro_checkpoint',1)[0]
     for token in ('use hybrid_implicit_pond_event_state,only:assert_no_implicit_pond_event','call assert_no_implicit_pond_event()',
         'use hybrid_snow_water_groundwater_native_state,only:snow_water_groundwater_native_checkpoint',
         'use hybrid_snow_water_groundwater_root_state,only:snow_water_groundwater_root_checkpoint'):
