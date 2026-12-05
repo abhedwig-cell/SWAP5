@@ -1,0 +1,100 @@
+{
+  "status": "PREREGISTERED67_ORIGINAL_MEAN7_SNOW_FROST_DEPENDENCY_RECONCILIATION_SOURCE_AND_SMALL_NATIVE_A_ONLY",
+  "actual_parent_canonical": "eb778d199e00657812c506381ec7f8a569863f6f",
+  "actual_parent_admission_data": "076d4bab0e510d51cc36af163ec26a361456d5b6",
+  "parent_receipt": "SWKMEAN66_MERGE_RECEIPT_V1.json",
+  "parent_receipt_sha256": "2ee957f3aadaa9ff05ce5a871bbc7349ac7655a0b2bda16cdef76f9ffc2ab6b6",
+  "actual_source_before_this_contract": "076d4bab0e510d51cc36af163ec26a361456d5b6",
+  "original_archive_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+  "original_source_members": {
+    "SWAP/readswap.f90": {
+      "bytes": 61300,
+      "sha256": "3ab42ae4ad9a76d96b01d90b173cf821a9add8514620a965bf31eaf874405cf2"
+    },
+    "SWAP/functions.f90": {
+      "bytes": 10557,
+      "sha256": "b32dee127747e619cb92965d0473173ec7fd93c56128a0dbd5ebf5942c300527"
+    },
+    "SWAP/MOD_Kavg_Szym.f90": {
+      "bytes": 5818,
+      "sha256": "8fbde60630f9af3c49daaf0c07d1ff3c763c730e107e515d3c00ae5f70980a91"
+    },
+    "SWAP/MOD_MvG_functions.f90": {
+      "bytes": 38408,
+      "sha256": "a27252d216da65ce20ed3a173ade5404a0f31241ac87349edadb3b3ff9d63390"
+    },
+    "SWAP/frozencond.f90": {
+      "bytes": 7810,
+      "sha256": "edd16b08ff238ee41d264d1c4870726f1232fb1143c1340f2dc21f94a3b909cf"
+    },
+    "SWAP/soilwater.f90": {
+      "bytes": 8194,
+      "sha256": "027cfefc3ba7a010a256db1e43bd6e9c9facc4bf6edb4984578ddf1ef48acac8"
+    },
+    "SWAP/headcalc.f90": {
+      "bytes": 26096,
+      "sha256": "db667598dd0a9dbc2cd651d63f0074d3051db748fa45ee460da9c61904c113f5"
+    }
+  },
+  "actual_production_delta": {
+    "new_equation": false,
+    "production_source_changed": false,
+    "new_state_or_ice_inventory": false,
+    "new_flux_or_unit_convention": false,
+    "parameter_dependency_question": "Original Frost RFCP reduces nodal conductivity including the original residual floor; original mean7 selects an immutable head/head/boundary matrix and does not use passed nodal conductivities. Distinguish a reference-contract interaction from a missing wrapper.",
+    "state_owners": [
+      "Original MOD_frost/FrozenCond/FrozenBounds",
+      "Original MOD_MvG hconduc and COFGEN",
+      "Original immutable MOD_Kavg_Szym matrix",
+      "Existing original snow and thermal/native owners"
+    ],
+    "unresolved_interfaces": [
+      "Whether source-reachable explicit mean7/Frost has an intended consistent face-conductivity reduction contract",
+      "Which original mean7/snow state or parameter interfaces are genuinely missing in the current public route"
+    ]
+  },
+  "A": {
+    "selected": true,
+    "level": "Source closure plus bounded original-function parameter probes, not a full Frost application",
+    "question": "Measure the actual original hconduc response to RFCP=1 and RFCP=0 on an original restored mean7 parameter context, then measure original hcomean7 with the corresponding actual nodal values and unchanged head/matrix inputs. Retain the original conductivity floor; do not assume RFCP=0 means exactly zero K.",
+    "expected_compile_link_seconds_per_optimization": 15,
+    "expected_query_seconds": 2,
+    "optimizations": [
+      "O0",
+      "O2"
+    ],
+    "new_primary_days": 0,
+    "full_20100_lookup_query_reexecution_selected": false,
+    "execution_identity": "Bind each actual observer HEAD, original SOURCE/BUILD/native/object hashes and query input/output bytes at execution; no old source identity rewritten"
+  },
+  "B": {
+    "selected": false,
+    "reason": "Select new state/cache/event/native/public coupling tests only after source/native A establishes a valid original process contract and a concrete missing current interface. No inherited B claim for active Frost or snow."
+  },
+  "C": {
+    "selected": false,
+    "reason": "No full or representative model period selected until the actual implemented delta and B interfaces are known."
+  },
+  "existing_A_reuse": {
+    "prospective_only": true,
+    "actual_qualified_science": "7e108df2f6e241126fefa564acb3928bc8c49b8e",
+    "actual_parent_source": "eb778d199e00657812c506381ec7f8a569863f6f",
+    "claim_limits": "Existing warm ordinary/log81 lookup, complete matrix, native root/thermal/constituent and current66 C/S/M observations stay bound to their actual original inputs/sources; no active snow/Frost qualification inherited merely from module reuse."
+  },
+  "reference_policy": {
+    "no_arbitrary_reduction_formula": true,
+    "original_counterexamples_preserved": true,
+    "no_new_ice_storage_or_phase_change_model": true,
+    "no_silent_original_defect_exclusion": true,
+    "full_heat_energy_PDE_claim": false,
+    "whole_WOFOST_or_oxygen_claim": false,
+    "universal_inner_substep_rollback_claim": false
+  },
+  "excluded_SWTILL1_SWBOTB9_model_or_negative_selections": 0,
+  "compiler_executions_so_far": 0,
+  "model_executions_so_far": 0,
+  "canonical_admission67": false,
+  "global_functional_completion": "PARTIAL_DENOMINATOR_UNKNOWN",
+  "global_scientific_equivalence": "NOT_QUALIFIED",
+  "fixed_RC3_changed": false
+}
