@@ -13,6 +13,9 @@ def selection(directory,selectors=None,original_output=True):
  from experimental_project import switches
  directory=Path(directory);s=switches((directory/'swap.swp').read_text(encoding='cp1252')) if selectors is None else selectors
  if s.get('SWKMEAN')!=7 or s.get('SWHEA')!=1 or (s.get('SWDRA'),s.get('SWBOTB')) not in PAIRS:return None
+ if s.get('SWCROP')==1:
+  from mean7_crop_boundary66 import selection as crop_boundary_selection
+  return crop_boundary_selection(directory,s,original_output)
  domain=dict(SWMACRO={0},SWTILL={0},SWKIMPL={0},SWSOPHY={0},SWSOLU={0,1,2},SWHYST={0},SWSNOW={0},SWFROST={0},SWHEA={1},SWCALT={1,2},SWCROP={0},SWMETDETAIL={0},SWBBCFILE={0},SWDISCRVERT={0},SWBR={0},SWIRFIX={0})
  if original_output is False or any(s.get(k,0 if k in ('SWTILL','SWBR') else None) not in v for k,v in domain.items()):raise ValueError('Outside bounded mean7 thermal/lower-boundary65 composition')
  return dict(policy=POLICY,bottom=s['SWBOTB'],drainage=s['SWDRA'],kind='age' if s['SWSOLU']==2 else 'cde' if s['SWSOLU']==1 else 'water',swhea=1,swcalt=s['SWCALT'],parameter_owner='original-static-MOD_Kavg_Szym',dynamic_state_owner='existing-original-thermal-groundwater-and-constituent-owners',new_physical_inventory=False,native_components_redesigned=False,source_only_not_runtime_qualified=True)
@@ -43,4 +46,7 @@ def native_magic(project):
 def metadata(project):
  q=project_selection(project)
  if q is None:return None
+ if q['policy']=='original-explicit-mean7-crop-lower-boundary-composition66-v1':
+  from mean7_crop_boundary66 import metadata as crop_boundary_metadata
+  return crop_boundary_metadata(project)
  return dict(**q,source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),existing_macro_parent=macro_parent(project),immutable_input_owner='existing complete mean7 matrix and project input binding')

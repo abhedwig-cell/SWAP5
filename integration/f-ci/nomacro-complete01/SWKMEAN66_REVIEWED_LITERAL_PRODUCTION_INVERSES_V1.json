@@ -1,0 +1,65 @@
+{
+  "status": "REVIEWED_LITERAL_PRODUCTION_DELTA_SOURCE_ONLY_NOT_RUNTIME_QUALIFIED",
+  "actual_parent_canonical": "7a993d8b47bf85c3d9f865a53fed079d68c660ea",
+  "existing_modules": {
+    "app/hybrid_water/mean7_crop63.py": {
+      "current_indexed_sha256": "ea135a300be417b6512f89f42a261f638f65455fd610ffb2bb686927de3785c4",
+      "actual_current_working_sha256": "32985369fc3de0eda7ec6f4da85e884a9b4f133671739caa60e2bca2f3a9383c",
+      "parent_indexed_sha256": "b1483fc2afcc58e5e9de39c4f533fee0f432b0a1faaf5f89b3500259bbbf3603",
+      "literal_splices": [
+        {
+          "original": "",
+          "replacement": " from mean7_crop_boundary66 import boundary_domain as crop_boundary_domain\n composed=crop_boundary_domain(selected,original_output)\n if composed is not None:domain.update(SWDRA={composed['drainage']},SWBOTB={composed['bottom']})\n",
+          "original_line": 15,
+          "current_line": 15
+        }
+      ],
+      "whole_parent_inverse_exact": true
+    },
+    "app/hybrid_water/mean7_thermal_boundary65.py": {
+      "current_indexed_sha256": "dc17555df8511fef763328f2fac9758d8302efe38ee508c87e3ec774d7fcf0e2",
+      "actual_current_working_sha256": "210f9e042ddfa9c8f320406f72b613de7902029325af36a43665326e93fce201",
+      "parent_indexed_sha256": "1136788e293f5f78cf55f0a4bc40f1c382546b97cf1814a00b4496b3029bc532",
+      "literal_splices": [
+        {
+          "original": "",
+          "replacement": " if s.get('SWCROP')==1:\n  from mean7_crop_boundary66 import selection as crop_boundary_selection\n  return crop_boundary_selection(directory,s,original_output)\n",
+          "original_line": 16,
+          "current_line": 16
+        },
+        {
+          "original": "",
+          "replacement": " if q['policy']=='original-explicit-mean7-crop-lower-boundary-composition66-v1':\n  from mean7_crop_boundary66 import metadata as crop_boundary_metadata\n  return crop_boundary_metadata(project)\n",
+          "original_line": 46,
+          "current_line": 49
+        }
+      ],
+      "whole_parent_inverse_exact": true
+    },
+    "app/hybrid_water/daily_host.py": {
+      "current_indexed_sha256": "1eef03d3e584b45d3b0add87089616cae9d83846c9b3f48fa879adb5e09d0ba9",
+      "actual_current_working_sha256": "56b797f64a73436aa2c1647953b0b87fb45ff94cddc63130a553efbe79dfbaf0",
+      "parent_indexed_sha256": "ddc9390b2396e1034e0882823e72ba09c3143a943853e4b5024963a24d4f7bc7",
+      "literal_splices": [
+        {
+          "original": "    if thermal65 is not None:build_identity['mean7_thermal_boundary65']=thermal65\n",
+          "replacement": "    if thermal65 is not None:build_identity[thermal65.get('build_identity_owner','mean7_thermal_boundary65')]=thermal65\n",
+          "original_line": 1200,
+          "current_line": 1200
+        }
+      ],
+      "whole_parent_inverse_exact": true
+    }
+  },
+  "new_modules": {
+    "app/hybrid_water/mean7_crop_boundary66.py": {
+      "indexed_sha256": "40af284ff80b4594ba98a40ec600f2d14a18d805ac6d7ed43662e1c6450bfe1d",
+      "actual_working_sha256": "6b0aa5513500003a18087727985c47ce476b87a4783fa34a133fcdf782ed460d",
+      "role": "Strict original parameter and crop-reference selection, delegated existing typed-state ownership; no physical equations"
+    }
+  },
+  "SRC_tools_reference_unchanged": true,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "canonical_admission": false
+}
