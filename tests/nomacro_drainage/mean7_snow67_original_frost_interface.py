@@ -52,11 +52,11 @@ BLOCK="""   block
 def main():
  p=argparse.ArgumentParser()
  for k in ('provider','build','profile','native-witness','inputs','work','output'):p.add_argument('--'+k,type=Path,required=True)
- p.add_argument('--optimization',choices=('O0','O2'),required=True);a=p.parse_args()
+ p.add_argument('--optimization',choices=('O0','O2'),required=True);p.add_argument('--reuse-compiled-observation',type=Path);a=p.parse_args()
  g=lambda *v:subprocess.check_output(['git',*v],cwd=R)
  head=g('rev-parse','HEAD').decode().strip();assert not g('status','--porcelain=v1','--untracked-files=all','--ignored')
  assert not g('diff','--name-only',PARENT,'HEAD','--','app','src','tools','reference')
- assert a.work.is_dir() and not list(a.work.iterdir()) and not a.output.exists();a.output.mkdir()
+ assert a.work.is_dir() and (a.reuse_compiled_observation is not None or not list(a.work.iterdir())) and not a.output.exists();a.output.mkdir()
  prior_raw=(a.profile/'RESULT.json').read_bytes();prior=json.loads(prior_raw);build_raw=(a.build/'BUILD.json').read_bytes();build=json.loads(build_raw)
  old_raw=(a.native_witness/'RESULT.json').read_bytes();old=json.loads(old_raw)
  assert prior['actual_source']=='0665a71946f0a61c350699899e22b96ba103f3db' and prior['optimization']==a.optimization
@@ -91,11 +91,23 @@ def main():
   (a.output/'original-swap_main.f90').write_bytes(original);(a.output/source.name).write_bytes(source.read_bytes())
   q['actual_main_source_inverse']=dict(original_raw_sha256=H(original),original_LF_sha256=H(text.encode('cp1252')),probe_sha256=H(source.read_bytes()),whole_original_main_recovered_by_removing_only_explicit_parameter_probe=True)
   obj=a.work/'readonly-main.o';exe=a.work/('original67-interface.exe' if os.name=='nt' else 'original67-interface')
-  flags=identity['donor_flags'];run([compiler,*flags,'-I',a.build,'-I',a.provider/'build/swap-obj','-I',a.provider/'build/ttutil-obj','-c',source,'-o',obj],'compile-separate-probe-main',cwd=a.work)
-  run([compiler,'-o',exe,*objects,obj,library],'link-separate-original-object-probe',cwd=a.work)
+  flags=identity['donor_flags']
+  if a.reuse_compiled_observation is None:
+   run([compiler,*flags,'-I',a.build,'-I',a.provider/'build/swap-obj','-I',a.provider/'build/ttutil-obj','-c',source,'-o',obj],'compile-separate-probe-main',cwd=a.work)
+   run([compiler,'-o',exe,*objects,obj,library],'link-separate-original-object-probe',cwd=a.work)
+   q['actual_probe_compilation_source']=head
+  else:
+   original_failure_raw=(a.reuse_compiled_observation/'RESULT.json').read_bytes();failure=json.loads(original_failure_raw)
+   assert failure['status']=='FAILED_ORIGINAL67_FUNCTION_PARAMETER_OBSERVER_NOT_A_MODEL_RESULT' and failure['error']=="TypeError('scandir: path should be string, bytes, os.PathLike or None, not dict')"
+   assert [(x['role'],x['returncode']) for x in failure['commands']]==[('compile-separate-probe-main',0),('link-separate-original-object-probe',0)]
+   assert failure['actual_original_BUILD_sha256']==H(build_raw) and failure['actual_main_source_inverse']==q['actual_main_source_inverse'] and failure['actual_linked_original_objects']==q['actual_linked_original_objects']
+   assert H(obj.read_bytes())==failure['probe_object_sha256'] and H(exe.read_bytes())==failure['probe_executable_sha256']
+   for command in failure['commands']:
+    for tail in ('stdout','stderr'):assert H((a.reuse_compiled_observation/(command['role']+'.'+tail)).read_bytes())==command[tail+'_sha256']
+   q.update(actual_probe_compilation_source=failure['actual_probe_compilation_source'] if 'actual_probe_compilation_source' in failure else failure['actual_observer_source'],original_failed_observer_status_preserved=failure['status'],original_failed_observer_sha256=H(original_failure_raw),original_failed_observer_path=str(a.reuse_compiled_observation/'RESULT.json'),original_compiler_commands_reused=2,original_failure_had_no_native_initialization=True)
   q['probe_object_sha256']=H(obj.read_bytes());q['probe_executable_sha256']=H(exe.read_bytes())
   for x in (obj,exe):(a.output/x.name).write_bytes(x.read_bytes())
-  project=m.e.load(a.inputs,original_output=True);worker=a.work/'original-worker';m.h.prepare_column(inputs,worker,m.h.ColumnStart('original',0,None,None),True,True,project)
+  project=m.e.load(a.inputs,original_output=True);worker=a.work/'original-worker';m.h.prepare_column(a.inputs,worker,m.h.ColumnStart('original',0,None,None),True,True,project)
   run([exe,'./swap.swp'],'original-zero-day-initialization-and-parameter-probe',cwd=worker,input=b'0 0\n')
   witness=(worker/'mean7-frost-interface67.bin').read_bytes();(a.output/'mean7-frost-interface67.bin').write_bytes(witness)
   assert len(witness)==28+8*len(FIELDS) and witness[:8]==b'S5M7FR67' and struct.unpack_from('<4i',witness,8)==(34,0,1,2) and struct.unpack_from('<i',witness,len(witness)-4)[0]==0
@@ -107,7 +119,7 @@ def main():
   assert values['mean1_warm']>values['mean1_half']>values['mean1_floor'] and values['mean1_floor']==floor
   for name,pin in q['actual_linked_original_objects'].items():assert H(Path(pin['path']).read_bytes())==pin['sha256']
   assert (a.build/'BUILD.json').read_bytes()==build_raw and (a.build/'swap_main.f90').read_bytes()==original and g('rev-parse','HEAD').decode().strip()==head and not g('status','--porcelain=v1','--untracked-files=all','--ignored')
-  q.update(status='ACTUAL_ORIGINAL67_FROST_NODAL_FLOOR_RESPONSE_AND_MEAN7_ARGUMENT_INDEPENDENCE_OBSERVED_NOT_ACTIVE_FROST_QUALIFIED',actual_native_witness_sha256=H(witness),actual_values=values,actual_native_initializations=1,actual_Fortran_compiler_commands=2,mean7_coefficients_bitexact_across_actual_nodal_reductions=True,original_floor_retained=True,no_physical_flux_or_active_frost_domain_claim=True,reference_interface_contract_remains_open=True)
+  q.update(status='ACTUAL_ORIGINAL67_FROST_NODAL_FLOOR_RESPONSE_AND_MEAN7_ARGUMENT_INDEPENDENCE_OBSERVED_NOT_ACTIVE_FROST_QUALIFIED',actual_native_witness_sha256=H(witness),actual_values=values,actual_native_initializations=1,Fortran_compiler_commands_in_complete_probe_lineage=2,compiler_commands_executed_this_observation=sum(x['role'] in ('compile-separate-probe-main','link-separate-original-object-probe') for x in q['commands']),mean7_coefficients_bitexact_across_actual_nodal_reductions=True,original_floor_retained=True,no_physical_flux_or_active_frost_domain_claim=True,reference_interface_contract_remains_open=True)
  except Exception as error:q.update(status='FAILED_ORIGINAL67_FUNCTION_PARAMETER_OBSERVER_NOT_A_MODEL_RESULT',error=repr(error),traceback=traceback.format_exc());raise
  finally:save()
  print(q['status'],a.optimization,flush=True)
