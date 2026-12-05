@@ -74,5 +74,14 @@ class Closed:
     if name.startswith(prefix+'/'):
      body=self.a.get(name);path=destination/name[len(prefix)+1:];path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(body);count+=1
    assert count;mapping[label]=dict(actual_original_root=original,actual_original_archive_prefix=prefix,actual_materialization=str(destination),files=count)
+  # ZIP byte restoration does not restore executable file permissions.
+  # Restore only owner-execute on the two hash-bound original ELF programs.
+  if self.record['platform']=='Ubuntu':
+   meta=json.loads((target/'bundle/BUILD.json').read_bytes());permissions=[]
+   for name,role in [('day_kernel','kernel'),('day_donor','donor')]:
+    path=target/'bundle'/name;body=path.read_bytes();assert H(body)==meta['executable_sha256'][role] and body[:6]==b'\x7fELF\x02\x01'
+    before=path.stat().st_mode&0o777;path.chmod(before|0o100);assert path.read_bytes()==body and path.stat().st_mode&0o100
+    permissions.append(dict(program=name,sha256=H(body),original_restored_mode=oct(before),restored_mode=oct(path.stat().st_mode&0o777),only_owner_execute_bit_added=True,program_bytes_unchanged=True))
+   mapping['ELF_execution_permission_restoration']=permissions
   (target/'ORIGINAL_CASE_RESTORE_V1.json').write_bytes(json.dumps(dict(actual_retained_archive=self.record,original_roots_and_physical_materializations=mapping,original_source_BUILD_and_reports_not_edited=True),indent=2).encode()+b'\n')
   return target/'profile',target/'bundle'

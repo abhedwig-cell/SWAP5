@@ -64,7 +64,15 @@ def main():
       if locator not in cache:cache[locator]=Archive(GitArchiveSource(R,locator[0]),locator[1],stack)
       body=cache[locator].get(entry['member']);assert len(body)==entry['bytes']
      assert H(body)==pin;target=inputs/item['name']/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(body)
-  source_work=a.output/'source-A';source_work.mkdir();source_report=a.output/'SOURCE_A.json';run([sys.executable,'-B',R/'tests/nomacro_drainage/mean7_crop_boundary66_source_interfaces.py','--manifest',inputs/'INPUTS.json','--input-root',inputs,'--reference',provider,'--output',source_work,'--report',source_report,'--optimization',a.optimization],'actual-platform-source-A120-before-primary',900)
+  original_A=json.loads((R/'integration/f-ci/nomacro-complete01/SWKMEAN66_LINUX_ELF_RESTORE_AND_SOURCE_A_NO_REPLAY_RECOVERY_V1.json').read_bytes());prior_A=original_A['optimizations'][a.optimization];source_report=a.output/'SOURCE_A.json'
+  unchanged_provider=q['actual_PREPARED_sha256']==prior_A['actual_PREPARED_sha256'];unchanged_source=not subprocess.check_output(['git','diff','--name-only',prior_A['actual_original_source_A'],head,'--','app','src','tools','reference'],cwd=R)
+  if unchanged_provider and unchanged_source:
+   with ExitStack() as stack:
+    old_A=Archive(GitArchiveSource(R,original_A['actual_retained_data']),prior_A['stem'],stack);assert old_A.record['sha256']==prior_A['archive_sha256'];body=old_A.get('SOURCE_A.json');assert H(body)==prior_A['actual_source_A_sha256'];old_report=json.loads(body);assert old_report['actual_source']==prior_A['actual_original_source_A'] and old_report['emitted']==120 and old_report['refused']==0 and not old_report['blocked_calls'];source_report.write_bytes(body)
+   q['inherited_original_source_A']=dict(actual_original_source=old_report['actual_source'],original_report_sha256=H(body),actual_retained_data=original_A['actual_retained_data'],source_emission_executions=0,compiler_executions=0,model_executions=0,original_report_not_rebound=True,provider_and_production_source_unchanged=True);save()
+  else:
+   source_work=a.output/'source-A';source_work.mkdir();source_report=a.output/'SOURCE_A.json';run([sys.executable,'-B',R/'tests/nomacro_drainage/mean7_crop_boundary66_source_interfaces.py','--manifest',inputs/'INPUTS.json','--input-root',inputs,'--reference',provider,'--output',source_work,'--report',source_report,'--optimization',a.optimization],'actual-platform-source-A120-before-primary',900)
+   q['fresh_source_A_reason']='Actual compiler/provider or production source changed; source-only preflight selected only for that dependency.';save()
   builds=a.output/'builds';builds.mkdir();save()
   run([sys.executable,'-B',R/'tests/nomacro_drainage/mean7_crop_boundary66_campaign_v3.py','--inputs',inputs,'--reference-work',provider,'--build-root',builds,'--output',a.output/'campaign','--optimization',a.optimization,'--source-A-report',source_report],'one-hundred-twenty-selected-crop-boundary-constituent-cold-native-contexts',10000)
   campaign=json.loads((a.output/'campaign/CAMPAIGN.json').read_bytes());assert campaign['new_primary_days']==380 and campaign['inherited_primary_days']==100 and campaign['new_own_cold_windows']==96 and campaign['inherited_own_cold_windows']==24 and campaign['observer_failed_original_primary_recovered_without_replay']==1
