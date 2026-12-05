@@ -590,7 +590,8 @@ def main():
                 path=out/(mode+'-censored-'+label+'.bin');path.write_bytes(content if isinstance(content,bytes) else (content or '').encode())
                 c[label+'_exact_bytes_sha256']=sha(path)
         result['runs'][mode]=c;persist();print(a.opt,mode,c['returncode'],c.get('stdout','')[-2200:],c.get('stderr','')[-2200:],flush=True)
-        if c['returncode']!=0:return
+        if c['returncode']!=0:
+            result.update(outcome='CENSORED_WALL_20'if c.get('censored')else'MODEL_REFUSAL',failed_route=mode,files={x.name:dict(bytes=x.stat().st_size,sha256=sha(x))for x in out.glob('*.bin')});persist();return
     if a.qualify_matrix_retry:
         assert a.macro_hydraulic_profile and a.continuation_origin
         prefix=out/'forcing-window-day-cold-next2-final.bin'
