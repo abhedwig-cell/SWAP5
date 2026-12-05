@@ -1,0 +1,30 @@
+{
+  "scope": "Local stateless common hydraulic-potential wall component only; no runtime, memory, native, limiter, original application or new-operator portable qualification.",
+  "source_head": "e76d7a1403f9fd1476023bf4d19479e0ce3fe7ef",
+  "statistics": [
+    {
+      "optimization": "O0",
+      "cases": 75,
+      "exact_hydrostatic_equilibria": 15,
+      "maximum_quadrature_error": 1.3010426069826053e-18,
+      "maximum_FD_error": 1.0171493855515301e-11,
+      "native_seconds": 0.14840020006522536
+    },
+    {
+      "optimization": "O2",
+      "cases": 75,
+      "exact_hydrostatic_equilibria": 15,
+      "maximum_quadrature_error": 1.3010426069826053e-18,
+      "maximum_FD_error": 1.0171493855515301e-11,
+      "native_seconds": 0.12602260010316968
+    }
+  ],
+  "O0_O2_values_exact": true,
+  "production_wired": false,
+  "reserved_original_parameter_id": 509801,
+  "archive": "PRIORITY04_HYDRAULIC_WALL_COMPONENT_EVIDENCE.zip",
+  "archive_sha256": "5cf097a6384564101188a8f5ba322e499935899949fb46ee9d9d28ae5542b4b6",
+  "MACRO_CORE_READY": false,
+  "canonical_admitted": false,
+  "full_macro_goal_achieved": false
+}

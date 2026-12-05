@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "PORTABLE_BOUNDED_CORE_PASS_LOCAL_PHASE_OWN_INITIAL_FORWARD_GAP",
+  "stage": "HYDRAULIC_WALL_V5_SELECTED_INTERFACE_AND_FIRST_DAY_PASS",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -66,7 +66,7 @@
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Use manual same-height hydraulic-head definitions to declare a common conservative wall exchange across partial saturation; prove equilibrium, zero-head/contact limits and tangent before changing production or repeating original prefix.",
+  "next_action": "Wire explicitly selected common hydraulic-potential wall rates, existing sorption history/contact and analytic local/shared-stock tangent; qualify original first-day refusal and rollback/native before any new original prefix.",
   "recovery_point": "integration/macro-complete01/STATUS.json; PRIORITY04_SELECTION.json; PRIORITY04_PROGRESS.md; PRIORITY04_CORE_INTERFACE.md; PRIORITY04_CORE_RECEIPT.json",
   "baseline_discriminator": {
     "optimization": "O0",
@@ -3603,5 +3603,60 @@
     "ci_run_id": 47453693494,
     "dual_host_actual_artifacts_verified": true,
     "scope": "Existing v4representatives/independent application only, no original-initial qualification."
+  },
+  "hydraulic_wall_component": {
+    "receipt": "integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_COMPONENT_RECEIPT.json",
+    "contract": "integration/macro-core-priority04/HYDRAULIC_WALL_CONTRACT.md",
+    "archive_sha256": "5cf097a6384564101188a8f5ba322e499935899949fb46ee9d9d28ae5542b4b6",
+    "production_wired": false,
+    "qualified_scope": "Local stateless common hydraulic-potential wall component only; no runtime, memory, native, limiter, original application or new-operator portable qualification."
+  },
+  "hydraulic_wall_runtime": {
+    "scope": "Explicit v5 component/interface/selected production applications and authentic original first day only. Transferred old refusal is a separate interface role; original day0 trajectory is not transfer-seeded. No full481, dual-host v5, or canonical admission claim.",
+    "physical_operator": "hydraulic-potential-wall-v5",
+    "original_parameter_id": 509801,
+    "statistics": [
+      {
+        "optimization": "O0",
+        "component_cases": 75,
+        "exact_hydrostatic_equilibria": 15,
+        "maximum_component_quadrature_error": 1.3010426069826053e-18,
+        "maximum_component_FD_error": 1.0171493855515301e-11,
+        "previously_refused_interval_inventory_residual_cm": -1.1633922991638457e-14,
+        "lifecycle_inventory_residual_cm": {
+          "hot": -2.494689567769659e-14,
+          "cold": -1.3312945581003821e-14
+        },
+        "first_original_day_native_seconds": 5.239137900061905,
+        "own_first_day_cold_exact": true,
+        "default_native_byte_preserved": true,
+        "representative_routes": 14,
+        "independent_hot_cold_pass": true
+      },
+      {
+        "optimization": "O2",
+        "component_cases": 75,
+        "exact_hydrostatic_equilibria": 15,
+        "maximum_component_quadrature_error": 1.3010426069826053e-18,
+        "maximum_component_FD_error": 1.0171493855515301e-11,
+        "previously_refused_interval_inventory_residual_cm": -1.1633922991638457e-14,
+        "lifecycle_inventory_residual_cm": {
+          "hot": -2.494689567769659e-14,
+          "cold": -1.3312945581003821e-14
+        },
+        "first_original_day_native_seconds": 2.18473679991439,
+        "own_first_day_cold_exact": true,
+        "default_native_byte_preserved": true,
+        "representative_routes": 14,
+        "independent_hot_cold_pass": true
+      }
+    ],
+    "archive": "PRIORITY04_HYDRAULIC_WALL_RUNTIME_EVIDENCE.zip",
+    "archive_sha256": "760c899bb32ee768e0a62042e3ee0923c539f3d511caa2f750fe856112faa7a5",
+    "actual_frozen_full_rate_stock_tangent_maximum_error": 1.443588e-10,
+    "active_cross_domain_redistribution": "Derivative availability refused; no qualification of that missing coupling.",
+    "MACRO_CORE_READY": false,
+    "canonical_admitted": false,
+    "full_macro_goal_achieved": false
   }
 }
