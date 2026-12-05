@@ -23,8 +23,8 @@ def actual_wofost_slots(end,build,identity,wrt,lai):
  def shape(i):
   if i<0 or i+13>=len(records) or [len(v) for v in records[i:i+10]]!=[8]*9+[4]:return False
   count=struct.unpack('<i',records[i+9])[0]
-  return 0<count<=10000 and all(len(v)==8*count for v in records[i+10:i+13]) and len(records[i+13])==4
- candidates=[i for i in range(len(records)-13) if shape(i) and shape(i-13) and records[i]==struct.pack('<d',wrt) and records[i+8]==struct.pack('<d',lai)]
+  return 0<count<=10000 and all(len(v)==8*count for v in records[i+10:i+13])
+ candidates=[i for i in range(len(records)-13) if shape(i) and shape(i-13) and len(records[i+13])==4 and records[i]==struct.pack('<d',wrt) and records[i+8]==struct.pack('<d',lai)]
  assert len(candidates)==1,('No unique source-ordered actual WOFOST block',candidates)
  base=candidates[0];slots={name:sum(8+len(v) for v in records[:base+delta])+4 for name,delta in [('WRT',0),('LAI',8)]}
  assert end[slots['WRT']:slots['WRT']+8]==struct.pack('<d',wrt) and end[slots['LAI']:slots['LAI']+8]==struct.pack('<d',lai)
