@@ -98,3 +98,28 @@ def age(a,prefix,build):
                 report_sha256=H(raw),default_observations_bit_exact=8,compensated_observations=4,
                 original_default_outside_owning_policy_observed=True,maximum_final_compensated_stock_minus_production=corrected[-1][4],
                 physical_model_days=0,compiler_executions_this_read=0,model_executions_this_read=0)
+
+
+def windows_age(a,original,prototype,recovered,build):
+    raw=a.get(recovered+'/RESULT.json');q=json.loads(raw);failed=a.get(prototype+'/RESULT.json');old=json.loads(failed)
+    assert q['status']=='REAL_OPTIONAL_COMPENSATED_AGE_PROVIDER_ORIGINAL_DEFAULT_EXACT_AND_REFUSALS_PASS_NOT_PRODUCTION_QUALIFICATION'
+    assert H(failed)==q['actual_original_failed_report_sha256'] and old['status']=='FAILED_REAL_AGE_ACCUMULATION_OBSERVER_NOT_QUALIFIED'
+    assert q['model_days']==q['repeated_original_million_step_observations']==0
+    assert q['compiled_failure_controls']==3 and q['genuine_controls']==1
+    original_rows=age_observations(a.get(original+'/execute-real-provider.stdout'))
+    actual=a.get(prototype+'/execute-real-provider.stdout');current_rows=age_observations(actual)
+    assert H(actual)==q['actual_original_observation_sha256']
+    assert len(original_rows)==8 and len(current_rows)==12 and original_rows==current_rows[:8]
+    assert any(abs(v[4])>v[5] for v in original_rows)
+    assert all(v[0]==3 and abs(v[4])<=v[5] for v in current_rows[8:])
+    assert q['actual_generated_provider_sha256']==H(a.get(build+'/mod_b111_age_tracer_substep.f90').replace(b'\r\n',b'\n'))
+    controls=a.get(recovered+'/execute.stdout')
+    for cmd in q['commands']:
+        assert cmd['returncode']==0
+        for tail in ('stdout','stderr'):assert H(a.get(recovered+'/'+cmd['role']+'.'+tail))==cmd[tail+'_sha256']
+    for marker in ('REAL_CARRY_SHAPE_REFUSAL_PASS','REAL_NONFINITE_CARRY_REFUSAL_PASS','REAL_NEGATIVE_TRIAL_STATE_AND_CARRY_UNCHANGED_PASS','REAL_GENUINE_CARRY_CONTROL_PASS_NO_DYNAMIC_MODEL_PERIOD'):
+        assert marker.encode() in controls
+    return dict(status='INDEPENDENT_WINDOWS_ORIGINAL_DEFAULT_EXACT_COMPENSATED_AGE_AND_SEPARATE_CARRY_CONTROLS_PASS',
+                original_failed_report_sha256=H(failed),separate_correct_control_report_sha256=H(raw),
+                original_failure_role='ORIGINAL_DRIVER_NEGATIVE_FORCE_OUTSIDE_DOMAIN_NOT_SILENTLY_RECLASSIFIED',
+                original_default_observations_bit_exact=8,compensated_observations=4,model_executions_this_read=0,compiler_executions_this_read=0)
