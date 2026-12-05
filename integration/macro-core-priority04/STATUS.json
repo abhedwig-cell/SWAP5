@@ -101,7 +101,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Use manual same-height hydraulic-head definitions to declare a common conservative wall exchange across partial saturation; prove equilibrium, zero-head/contact limits and tangent before changing production or repeating original prefix.",
+  "next_action": "Wire explicitly selected common hydraulic-potential wall rates, existing sorption history/contact and analytic local/shared-stock tangent; qualify original first-day refusal and rollback/native before any new original prefix.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -1433,5 +1433,12 @@
     "ci_run_id": 47453693494,
     "dual_host_actual_artifacts_verified": true,
     "scope": "Existing v4representatives/independent application only, no original-initial qualification."
+  },
+  "hydraulic_wall_component": {
+    "receipt": "integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_COMPONENT_RECEIPT.json",
+    "contract": "integration/macro-core-priority04/HYDRAULIC_WALL_CONTRACT.md",
+    "archive_sha256": "5cf097a6384564101188a8f5ba322e499935899949fb46ee9d9d28ae5542b4b6",
+    "production_wired": false,
+    "qualified_scope": "Local stateless common hydraulic-potential wall component only; no runtime, memory, native, limiter, original application or new-operator portable qualification."
   }
 }
