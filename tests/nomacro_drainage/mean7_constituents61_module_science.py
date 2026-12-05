@@ -123,3 +123,17 @@ def windows_age(a,original,prototype,recovered,build):
                 original_failed_report_sha256=H(failed),separate_correct_control_report_sha256=H(raw),
                 original_failure_role='ORIGINAL_DRIVER_NEGATIVE_FORCE_OUTSIDE_DOMAIN_NOT_SILENTLY_RECLASSIFIED',
                 original_default_observations_bit_exact=8,compensated_observations=4,model_executions_this_read=0,compiler_executions_this_read=0)
+
+
+def frontend(a,prefix,source):
+    raw=a.get(prefix+'/RESULT.json');q=json.loads(raw)
+    assert q['status']=='ONE_HUNDRED_FIFTY_CONSTITUENT61_FRONTEND_REFUSALS_TWELVE_VALID_BINDINGS_AND_SIX_POSITIVES_PASS_NOT_ADMITTED'
+    assert q['actual_source']==source and q['compiler_executions']==q['model_executions']==q['excluded_tillage9_model_selections']==0
+    assert not q['blocked_calls'] and (len(q['refusals']),len(q['valid_alternatives']),len(q['positive_inputs']))==(150,12,6)
+    for item in q['refusals']:
+        assert item['error']
+        for name,pin in item['actual_input_inventory'].items():assert H(a.get(prefix+'/'+item['name']+'/'+name))==pin
+    for item in q['valid_alternatives']:
+        assert item['new_input_binding']!=item['parent_input_binding'] and item['actual_original_input_tolerance_unchanged']
+    return dict(status='INDEPENDENT_150_ORIGINAL_FRONTEND_REFUSALS_12_VALID_ALTERNATIVES_AND6_POSITIVES_PASS',
+                result_sha256=H(raw),refusals=150,valid_alternatives=12,positive_controls=6,compiler_executions=0,model_executions=0)
