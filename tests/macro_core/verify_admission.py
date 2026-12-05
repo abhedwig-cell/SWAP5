@@ -5,7 +5,7 @@ from run import ROOT
 from verify_macro_science_archive import verify as science
 
 PARENT='b49a8b625dc8ab253fcec9369ceaba0695f602cd'
-SEALED='0000000000000000000000000000000000000000'
+SEALED='838f339f399b7383e17a36e5deca3e09b84db0f3'
 SOURCE_TREE='9e246577a1246a7d97f18cefd06d4b7f48cea169'
 DATA='13506ab15ea57e93a3ca6bb0583559878d71122c'
 SELF='tests/macro_core/verify_admission.py'
