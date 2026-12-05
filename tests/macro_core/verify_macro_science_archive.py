@@ -58,10 +58,17 @@ def verify(spec,controls=False):
  assert spec['source_tree']=='9e246577a1246a7d97f18cefd06d4b7f48cea169'
  assert git('rev-parse','HEAD:src').decode().strip()==spec['source_tree']
  a=Archives(spec);initial=json.loads(a.body('original-initialization-003/result.json'));inv=NativeInventory(initial,a.body('original-initialization-003/initial-context.bin'))
- variants=[];all_native=[]
+ variants=[];all_native=[];source_images={};source_units=set()
  for opt in ('O0','O2'):
   prefix='hydraulic-wall-own-initial-'+opt+'-289';p=a.receipt(prefix)
   assert p['complete']and p['macro_hydraulic_profile']['parameter_id']==509801 and not p['macro_hydraulic_profile']['source_state_transfer']
+  for row in p['objects']:
+   if row['source'].startswith('src/'):
+    name=row['source']
+    if name not in source_images:
+     body=git('show','HEAD:'+name);source_images[name]={sha(body),sha(body.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n'))}
+    assert row['source_sha256']in source_images[name],name
+    source_units.add(name)
   for key in ('core_residual_budget','interval_mass_budget_allocated','harvest_endpoints','perched_jacobian_enabled','source_window_step_proposal','origin_aware_rain_clock'):assert p[key]is True
   assert p['original_maximum_outer_step_days']==.002 and not p['surface_verification_perturbation']and not p['canopy_endpoint_control']
   for c in p['runs'].values():check_call(c)
@@ -100,7 +107,7 @@ def verify(spec,controls=False):
   assert inv.read(a.body(final+'/prepare.bin'))[1]==actual_target==d['hot_start_days']
   variants.append(dict(optimization=opt,initial_inventory_cm=inv.initial,final_inventory_cm=stock,total_input_cm=total_in,total_output_cm=total_out,maximum_independent_inventory_residual_cm=maximum,maximum_daily_native_seconds=max_seconds,final_hot_native_seconds=d['run']['seconds'],actual_final_lookback_clock_days=actual_target,harvest_events=events));all_native.append(images)
  assert all_native[0]==all_native[1]
- result=dict(scope='Independent read of immutable Git bytes: original-initial inclusive481day selected v5water/calendar application, complete exact daily native chaining and final exact original-clock hot/cold. No model replay, whole historical equivalence or automatic canonical admission.',source_tree=spec['source_tree'],evidence_commit=spec['evidence_commit'],archives=a.checked,variants=variants,all_480_daily_native_sets_O0_O2_exact=True,complete=True,model_calls=0,compiler_calls=0,canonical_admitted=False,full_macro_goal_achieved=False)
+ result=dict(scope='Independent read of immutable Git bytes: original-initial inclusive481day selected v5water/calendar application, complete exact daily native chaining and final exact original-clock hot/cold. No model replay, whole historical equivalence or automatic canonical admission.',source_tree=spec['source_tree'],evidence_commit=spec['evidence_commit'],archives=a.checked,variants=variants,actual_compiled_production_units_matched_current_source=len(source_units),all_480_daily_native_sets_O0_O2_exact=True,complete=True,model_calls=0,compiler_calls=0,canonical_admitted=False,full_macro_goal_achieved=False)
  if controls:
   baseline=a.body('hydraulic-wall-own-initial-O0-289/day-boundary-checkpoint.bin');stock=inv.read(baseline)[0];refusals=[]
   def refused(label,fn):
