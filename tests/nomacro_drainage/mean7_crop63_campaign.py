@@ -10,6 +10,7 @@ def main():
  for key in ('inputs','reference-work','build-root','output'):p.add_argument('--'+key,type=Path,required=True)
  p.add_argument('--optimization',choices=('O0','O2'),required=True)
  p.add_argument('--reuse-prototypes',type=Path)
+ p.add_argument('--resume-campaign',type=Path)
  p.add_argument('--case',action='append')
  a=p.parse_args();assert a.build_root.is_dir() and not list(a.build_root.iterdir()) and not a.output.exists();a.output.mkdir()
  head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip()
@@ -19,6 +20,11 @@ def main():
  raw=(a.inputs/'INPUTS.json').read_bytes();manifest=json.loads(raw);assert len(manifest['cases'])==14
  cases=[v for v in manifest['cases'] if not a.case or v['name'] in a.case]
  assert cases and (not a.case or len(cases)==len(a.case))
+ resumed=None
+ if a.resume_campaign:
+  resumed=json.loads((a.resume_campaign/'CAMPAIGN.json').read_bytes())
+  assert resumed['actual_input_manifest_sha256']==H(raw) and resumed['optimization']==a.optimization
+  assert not subprocess.check_output(['git','diff','--name-only',resumed['actual_source'],head,'--','app','src','tools','reference'],cwd=R)
  q=dict(status='RUNNING_SELECTED_CROP63_JOINT_CORNERS',actual_source=head,optimization=a.optimization,
         actual_input_manifest_sha256=H(raw),contexts=[],commands=[],new_primary_days=0,inherited_primary_days=0,
         new_own_cold_windows=0,public_one_day_trials_separate=0,old_qualified_periods_reexecuted=0,
@@ -39,6 +45,12 @@ def main():
   for item in cases:
    name=item['name'];inputs=a.inputs/name
    assert all(H((inputs/n).read_bytes())==pin for n,pin in item['input_inventory'].items())
+   completed=[c for c in resumed['contexts'] if c['name']==name] if resumed else []
+   if completed:
+    assert len(completed)==1
+    original=completed[0]
+    q['contexts'].append(dict(original,role='EXACT_COMPLETED_PRIOR_CROP63_CONTEXT_RETAINED_WITH_ORIGINAL_SOURCE',original_role=original['role']))
+    q['inherited_primary_days']+=4;save();continue
    reuse={'water-simple-log81-numerical-wet':('simple','mean63-simple-lognum-wet-O0-prototype-v1','mean63-current-guard-simple-own-cold-v1'),
           'water-wofost-ordinary-numerical-wet':('wof','mean63-wof-ordinary-num-wet-O0-prototype-v1','mean63-current-guard-own-cold-v1')}
    if a.reuse_prototypes and a.optimization=='O0' and name in reuse:
@@ -55,9 +67,16 @@ def main():
           original_primary_source=prior['actual_source'],original_profile=str(a.reuse_prototypes/profile),
           original_BUILD_sha256=prior['actual_BUILD_sha256'],current_guard_cold_result_sha256=H((a.reuse_prototypes/guard/'RESULT.json').read_bytes())))
     q['inherited_primary_days']+=4;save();continue
-   build=a.build_root/name;build.mkdir();profile=a.output/(name+'-primary')
-   run('mean7_thermal62_feedback.py',['--inputs',inputs,'--reference-work',a.reference_work,'--build',build,'--output',profile,'--optimization',a.optimization],name+'-primary-and-own-cold',600)
-   q['new_primary_days']+=4;q['new_own_cold_windows']+=1;save()
+   adopt=a.resume_campaign/(name+'-primary') if resumed else None
+   if adopt and adopt.is_dir():
+    original=json.loads((adopt/'RESULT.json').read_bytes());build=Path(original['bundle']).parent
+    extra=['--adopt-primary',adopt]
+   else:build=a.build_root/name;build.mkdir();extra=[]
+   profile=a.output/(name+'-primary')
+   run('mean7_crop63_feedback.py',['--inputs',inputs,'--reference-work',a.reference_work,'--build',build,'--output',profile,'--optimization',a.optimization,*extra],name+'-primary-and-own-cold',600)
+   if extra:q['inherited_primary_days']+=4
+   else:q['new_primary_days']+=4
+   q['new_own_cold_windows']+=1;save()
    work=a.build_root/(name+'-read-only');work.mkdir();probe=a.output/(name+'-native')
    run('mean7_crop63_native_probe.py',['--inputs',inputs,'--reference-work',a.reference_work,'--build',build/'bundle','--profile',profile,'--work',work,'--output',probe],name+'-zero-day-native',180)
    run('mean7_crop63_native_science.py',['--inputs',inputs,'--build',build/'bundle','--profile',profile,'--probe',probe,'--output',a.output/(name+'-independent-science.json')],name+'-independent-science',90)
