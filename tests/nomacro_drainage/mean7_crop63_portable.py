@@ -12,6 +12,8 @@ import user_prepare
 H=lambda b:hashlib.sha256(b).hexdigest()
 DATA='ddd99e760228a509ee29abe1379d6508225555e3'
 STEM='SWKMEAN63_ORIGINAL_INPUTS_SOURCE_REFUSALS_AND_FIRST_ACTIVE_CROP_ROOT_NATIVE_PUBLIC_PROTOTYPES_RAW_V1'
+DELTA='5e8e478e615690641415e056889f77bde56a2c3a'
+DELTA_STEM='SWKMEAN63_ORIGINAL_STRESS_INACTIVE_COUNTEREXAMPLE_AND_LABELLED_DRY_INPUT_DELTA_RAW_V3'
 
 
 def main():
@@ -51,7 +53,15 @@ def main():
     for name,pin in item['input_inventory'].items():
      body=archive.get('actual-inputs/'+item['name']+'/'+name);assert H(body)==pin
      target=inputs/item['name']/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(body)
-  assert len(manifest['cases'])==14;q['original_input_data']=DATA;q['original_input_manifest_sha256']=H(raw);save()
+  with ExitStack() as stack:
+   delta=Archive(GitArchiveSource(R,DELTA),DELTA_STEM,stack)
+   raw=delta.get('revised-inputs/INPUTS.json');manifest=json.loads(raw)
+   for item in manifest['cases']:
+    if item['name'].endswith('-dry'):
+     (inputs/item['name']/'swap.swp').write_bytes(delta.get('revised-inputs/'+item['name']+'/swap.swp'))
+    assert all(H((inputs/item['name']/name).read_bytes())==pin for name,pin in item['input_inventory'].items())
+   (inputs/'INPUTS.json').write_bytes(raw)
+  assert len(manifest['cases'])==14;q['original_input_data']=DATA;q['explicit_dry_input_delta_data']=DELTA;q['actual_revised_input_manifest_sha256']=H(raw);save()
   builds=a.output/'builds';builds.mkdir()
   run([sys.executable,'-B',R/'tests/nomacro_drainage/mean7_crop63_campaign.py','--inputs',inputs,'--reference-work',provider,'--build-root',builds,'--output',a.output/'campaign','--optimization',a.optimization],'fourteen-new-joint-crop-root-heat-constituent-contexts',4800)
   q.update(status='FOURTEEN_FRESH_UBUNTU_CROP63_CONTEXTS_NATIVE_POINT_LAWS_STRESS_COLD_AND_PUBLIC_PASS_NOT_ADMITTED',new_primary_days=56,own_cold_windows=14,selected_public_one_day_trials_separate=12,whole_heat_energy_PDE_equivalence='NOT_QUALIFIED',whole_oxygen_physics='NOT_QUALIFIED')

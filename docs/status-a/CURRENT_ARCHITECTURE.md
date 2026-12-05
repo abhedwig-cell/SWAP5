@@ -1,5 +1,26 @@
 # SWAP5 Status-A current architecture
 
+## Active crop63 interfaces and original stress counterexample (2026-12-05)
+
+Thermal62 remains boundedly admitted at b55c81c0e1f9a23c02f519f166abfbf492c02b8f.
+Crop63 has two active Windows O0 prototypes with exact full-native and original
+output cold continuation across harvest, measured growth and uptake, independent
+root-concentration dimensions and wet WOFOST oxygen feedback. Current coherent
+nonfinite WOFOST WRT/LAI refusals and two exact current-guard cold windows pass;
+the original nonfinite acceptance remains retained. This read-only guard changes
+no crop equation or native layout.
+
+The first dry corner closed water and cold state but had zero drought reduction;
+its stress assertion failed and is retained. The next explicit software fixture
+selects GWLI=-7000cm within the original range, changing only seven swap.swp
+files. Weather, soil, crop thresholds and compensation stay original. Actual
+measured stress is still required. Evidence data5e8e478e6156 retains the original
+counterexample and revised manifest5e464d13a563; data8d223c33b521 retains the guard
+and original gap; dataDDD99E760228 retains original prototypes. The joint
+Windows/Ubuntu O0/O2 C selection is not a qualification or canonical admission.
+Global closure remains PARTIAL_DENOMINATOR_UNKNOWN / NOT_QUALIFIED; no
+SWTILL1/SWBOTB9 selection exists. Recovery is the versioned crop63 test selection.
+
 ## Actual thermal62 admission; crop63 source preflight (2026-12-05)
 
 Thermal62 is boundedly admitted at b55c81c0e1f9a23c02f519f166abfbf492c02b8f
