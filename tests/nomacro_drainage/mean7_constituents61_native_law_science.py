@@ -1,6 +1,6 @@
 """Independent native pointwise laws from original-object theta/dz witnesses."""
 from decimal import Decimal,localcontext
-import json,math,struct
+import json,math,struct,io,zipfile
 from mean7_constituents61_archive_science import H,scalar,geometry
 from mean7_constituents61_module_science import input_values
 from coefficient55_checkpoint_science import native_records
@@ -56,3 +56,51 @@ def law(witness,native,end,inputs,row):
                     integrated_absolute_AGE_law_error_cm_day_additional_metric=str(sum(errors)),
                     integrated_AGE_metric_is_owning_acceptance=False,unchanged_owning_node_scaled_limit_cm_day=limit,
                     nodes=n,actual_native_theta_dz_sha256=H(witness))
+
+
+def observe(a,prior,prefix,probe_build,profile,input_prefix,compiled_prefix,*,provider=None):
+    raw=a.get(prefix+'/RESULT.json');q=json.loads(raw);br=prior.get(probe_build+'/BUILD.json');meta=json.loads(br)
+    assert q['status']=='REAL_ORIGINAL_RESTORED_NATIVE_THETA_DZ_READ_ONLY_WITNESS_PASS_ZERO_MODEL_DAYS'
+    assert q['actual_BUILD_sha256']==H(br) and q['physical_model_days']==0
+    assert q['Fortran_compiler_commands']==2 and q['native_initializations']==3
+    original=prior.get(probe_build+'/swap_main.f90');assert a.get(prefix+'/original-swap_main.f90')==original
+    assert H(original)==q['source_inverse']['original_raw_sha256']==meta['identity']['donor_generated']['swap_main.f90']
+    changed=a.get(prefix+'/readonly-theta-main.f90');assert H(changed)==q['source_inverse']['probe_sha256']
+    text=changed.decode('cp1252').replace('\r\n','\n')
+    grid='use MOD_grid, only: numnod';variables='use Variables, only: t1900, flrunend, h, gwl, qbot'
+    block="   block\n      integer::witness_unit\n      open(newunit=witness_unit,file='native-theta-dz-witness.bin',access='stream',form='unformatted',status='new',action='write')\n      write(witness_unit)numnod,theta(1:numnod),dz(1:numnod)\n      close(witness_unit)\n   end block\n"
+    assert text.count(block)==text.count(grid+',dz')==text.count(variables+',theta')==1
+    inverse=text.replace(block,'',1).replace(grid+',dz',grid,1).replace(variables+',theta',variables,1)
+    assert inverse==original.decode('cp1252').replace('\r\n','\n')
+    assert H(a.get(compiled_prefix+'/readonly-main.o'))==q['probe_object_sha256']
+    exe='readonly-theta.exe' if q['commands'][0]['command'][0].lower().endswith('.exe') else 'readonly-theta'
+    assert H(a.get(compiled_prefix+'/'+exe))==q['probe_executable_sha256']
+    identity=meta['identity'];provider_count=0;actual_count=0
+    for name,pin in q['actual_linked_objects'].items():
+        if name in identity['donor_objects']:
+            assert pin['sha256']==identity['donor_objects'][name];provider_count+=1
+            if provider is not None:assert H(prior.get(provider+'/'+name))==pin['sha256']
+        else:assert H(prior.get(probe_build+'/'+name))==pin['sha256'];actual_count+=1
+    assert provider_count==len(identity['donor_objects']) and actual_count>0
+    for cmd in q['commands']:
+        assert cmd['returncode']==(100 if cmd['role'].startswith('native-day-') else 0)
+        for tail in ('stdout','stderr'):assert H(a.get(prefix+'/'+cmd['role']+'.'+tail))==cmd[tail+'_sha256']
+    inputs={n:prior.get(input_prefix+'/'+n) for n in meta['inputs']};results=[]
+    for item in q['observations']:
+        day=item['day'];assert day in (1,2,4)
+        origin=prior.get(profile+'/trajectory/accepted-column-1-day-'+str(day)+'.zip')
+        assert H(origin)==item['original_checkpoint_sha256']
+        witness=a.get(prefix+'/day-'+str(day)+'/original/native-theta-dz-witness.bin')
+        assert H(witness)==item['native_theta_dz_sha256'] and len(witness)==item['native_theta_dz_bytes']
+        with zipfile.ZipFile(io.BytesIO(origin)) as z:
+            m=json.loads(z.read('checkpoint.json'));native=z.read('macro.bin');end=z.read('result.end')
+        assert a.get(prefix+'/day-'+str(day)+'/origin/macro.bin')==native
+        assert a.get(prefix+'/day-'+str(day)+'/origin/result.end')==end
+        results.append(dict(day=day,**law(witness,native,end,inputs,m['receipt'])))
+    assert [v['day'] for v in results]==[1,2,4]
+    return dict(status='INDEPENDENT_LITERAL_ORIGINAL_OBJECT_NATIVE_THETA_AND_CONSTITUTIVE_LAWS_PASS',
+                result_sha256=H(raw),actual_probe_source=q['actual_observer'],actual_model_producer=q['actual_model_producer'],
+                actual_BUILD_sha256=H(br),observations=results,exact_whole_readonly_main_inverse=True,
+                provider_objects_source_bound_to_original_BUILD=provider_count,actual_model_objects_independently_hashed=actual_count,
+                original_provider_object_bytes_independently_read=provider is not None,
+                compiler_executions_this_read=0,model_executions_this_read=0)
