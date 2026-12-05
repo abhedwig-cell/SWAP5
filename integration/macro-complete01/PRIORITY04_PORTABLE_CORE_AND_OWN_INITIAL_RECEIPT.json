@@ -1,0 +1,196 @@
+{
+  "scope": "Bounded dual-host common-arithmetic core/applications qualified; actual new-model original initialization refuses on first day. These are separate roles and no full application/release admission.",
+  "physical_operator": "manual-darcy-local-matrix-phase-v4",
+  "parameter_id": 509701,
+  "portable_ci": {
+    "source_head": "7d87e9a8ddb6c0be22203ce93163e0bf19882b06",
+    "run_id": 47453693494,
+    "scope": "Actual dual-host bounded optional core common-arithmetic artifacts; no original Andelst/thermal/canonical admission inheritance.",
+    "hosts": {
+      "ubuntu": {
+        "artifact_id": 15903437155,
+        "archive_sha256": "0a0dfe069205ee02bc0828e9a75cafd17e07bd7db6f552589b5bf0746e28cb6b",
+        "receipts": {
+          "O0-default": {
+            "sha256": "89a80226dfa6916fab4df0b64ac5fbf252cd6dbe77741e9233b44734f6c5b520",
+            "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+            "actual_native_calls": 19,
+            "maximum_native_seconds": 0.08939942300000325,
+            "all_recorded_native_bodies_verified": true
+          },
+          "O0-representative": {
+            "sha256": "072b819bf13cbd022e2a669f657249896e7437b2f793b39ebc2c1dd011570144",
+            "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+            "actual_native_calls": 14,
+            "maximum_native_seconds": 1.3361797499999994,
+            "all_recorded_native_bodies_verified": true
+          },
+          "O0-independent": {
+            "sha256": "14b73507573d4cf747e74d55f7fa6d1d7551d35ebaa09c78c76466b30980044c",
+            "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+            "actual_native_calls": 2,
+            "maximum_native_seconds": 1.1297428560000071,
+            "all_recorded_native_bodies_verified": true
+          },
+          "O2-default": {
+            "sha256": "595d17f2946ab229090d4138ab1652c79564355c338c460a4b07154a927b5966",
+            "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+            "actual_native_calls": 19,
+            "maximum_native_seconds": 0.005392548999992641,
+            "all_recorded_native_bodies_verified": true
+          },
+          "O2-representative": {
+            "sha256": "870f5ffeb078a57096b94285ebc046f734b52d06b7f3f7f2929255a8d80f3754",
+            "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+            "actual_native_calls": 14,
+            "maximum_native_seconds": 0.5736303790000079,
+            "all_recorded_native_bodies_verified": true
+          },
+          "O2-independent": {
+            "sha256": "bc4b46ced98dbd8a23f5642b8e92dcaa43925d974c75155ce18ba24ba99522b3",
+            "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+            "actual_native_calls": 2,
+            "maximum_native_seconds": 0.4154807689999984,
+            "all_recorded_native_bodies_verified": true
+          }
+        },
+        "recovered_generated_input_bytes": [
+          {
+            "route": "O0-representative",
+            "path": "11e97036cd7fd86162d40508f5f0772246a94787dce9db8d532951c076b9d0a5.f90",
+            "sha256": "11e97036cd7fd86162d40508f5f0772246a94787dce9db8d532951c076b9d0a5",
+            "role": "Storage recovery of exact compiler-input bytes, hash-matched to actual original CI compile receipt; no model replay or new qualification result."
+          },
+          {
+            "route": "O0-independent",
+            "path": "da56e29631b873373468eca3908e6ab393ef978459629e69f88379af7b2a8c87.f90",
+            "sha256": "da56e29631b873373468eca3908e6ab393ef978459629e69f88379af7b2a8c87",
+            "role": "Storage recovery of exact compiler-input bytes, hash-matched to actual original CI compile receipt; no model replay or new qualification result."
+          },
+          {
+            "route": "O2-representative",
+            "path": "11e97036cd7fd86162d40508f5f0772246a94787dce9db8d532951c076b9d0a5.f90",
+            "sha256": "11e97036cd7fd86162d40508f5f0772246a94787dce9db8d532951c076b9d0a5",
+            "role": "Storage recovery of exact compiler-input bytes, hash-matched to actual original CI compile receipt; no model replay or new qualification result."
+          },
+          {
+            "route": "O2-independent",
+            "path": "da56e29631b873373468eca3908e6ab393ef978459629e69f88379af7b2a8c87.f90",
+            "sha256": "da56e29631b873373468eca3908e6ab393ef978459629e69f88379af7b2a8c87",
+            "role": "Storage recovery of exact compiler-input bytes, hash-matched to actual original CI compile receipt; no model replay or new qualification result."
+          }
+        ],
+        "own_cold_and_O0_O2_native_exact": true
+      },
+      "windows": {
+        "artifact_id": 15902968191,
+        "archive_sha256": "abbaee1860098a6adf9844b5035852adc90e76e36f296e6558a9a75ce98de1d2",
+        "receipts": {
+          "O0-default": {
+            "sha256": "0326508864bc44d917cd11dff4ed986d20ba1b304e2a15ec99c034f278e5e06d",
+            "compiler_sha256": "529504042a6630c71ba022c55258f6ee99af068800eb5bfb69979b247e43a5b4",
+            "actual_native_calls": 19,
+            "maximum_native_seconds": 0.05396909999990385,
+            "all_recorded_native_bodies_verified": true
+          },
+          "O0-representative": {
+            "sha256": "579f9d8bf6cd9e3ac2f8e247d0670f1107a11643b1f8c39592bc47128fef989d",
+            "compiler_sha256": "529504042a6630c71ba022c55258f6ee99af068800eb5bfb69979b247e43a5b4",
+            "actual_native_calls": 14,
+            "maximum_native_seconds": 1.5978970999999547,
+            "all_recorded_native_bodies_verified": true
+          },
+          "O0-independent": {
+            "sha256": "d44a5cfdadfbc12a5c016315778db855bae466f34288d91e69b5a033f904ac44",
+            "compiler_sha256": "529504042a6630c71ba022c55258f6ee99af068800eb5bfb69979b247e43a5b4",
+            "actual_native_calls": 2,
+            "maximum_native_seconds": 1.358530399999836,
+            "all_recorded_native_bodies_verified": true
+          },
+          "O2-default": {
+            "sha256": "ff7f797d611fba2a29d0a148f1536eddea814b5ac9fc0e8a778885ce904edc6c",
+            "compiler_sha256": "529504042a6630c71ba022c55258f6ee99af068800eb5bfb69979b247e43a5b4",
+            "actual_native_calls": 19,
+            "maximum_native_seconds": 0.017985300000191273,
+            "all_recorded_native_bodies_verified": true
+          },
+          "O2-representative": {
+            "sha256": "b7cbb6a596f81eab51f2f170a0c48dfb043f8c6f862ab4d55e30a9d54d40c586",
+            "compiler_sha256": "529504042a6630c71ba022c55258f6ee99af068800eb5bfb69979b247e43a5b4",
+            "actual_native_calls": 14,
+            "maximum_native_seconds": 0.8086624000000029,
+            "all_recorded_native_bodies_verified": true
+          },
+          "O2-independent": {
+            "sha256": "273363f2e85c84d42e72ab1396e8b533f838fa205e2e9481cd844dc555fffbbc",
+            "compiler_sha256": "529504042a6630c71ba022c55258f6ee99af068800eb5bfb69979b247e43a5b4",
+            "actual_native_calls": 2,
+            "maximum_native_seconds": 0.6056644000000233,
+            "all_recorded_native_bodies_verified": true
+          }
+        },
+        "recovered_generated_input_bytes": [
+          {
+            "route": "O0-representative",
+            "path": "9892c739dd76be11af2c5519c855d9dfa16d4cf72b30aa2739754eb2500f07f6.f90",
+            "sha256": "9892c739dd76be11af2c5519c855d9dfa16d4cf72b30aa2739754eb2500f07f6",
+            "role": "Storage recovery of exact compiler-input bytes, hash-matched to actual original CI compile receipt; no model replay or new qualification result."
+          },
+          {
+            "route": "O0-independent",
+            "path": "49eb44169580587c333d0a2db03bd81730270107eef36bbe59beb28bcde72f5f.f90",
+            "sha256": "49eb44169580587c333d0a2db03bd81730270107eef36bbe59beb28bcde72f5f",
+            "role": "Storage recovery of exact compiler-input bytes, hash-matched to actual original CI compile receipt; no model replay or new qualification result."
+          },
+          {
+            "route": "O2-representative",
+            "path": "9892c739dd76be11af2c5519c855d9dfa16d4cf72b30aa2739754eb2500f07f6.f90",
+            "sha256": "9892c739dd76be11af2c5519c855d9dfa16d4cf72b30aa2739754eb2500f07f6",
+            "role": "Storage recovery of exact compiler-input bytes, hash-matched to actual original CI compile receipt; no model replay or new qualification result."
+          },
+          {
+            "route": "O2-independent",
+            "path": "49eb44169580587c333d0a2db03bd81730270107eef36bbe59beb28bcde72f5f.f90",
+            "sha256": "49eb44169580587c333d0a2db03bd81730270107eef36bbe59beb28bcde72f5f",
+            "role": "Storage recovery of exact compiler-input bytes, hash-matched to actual original CI compile receipt; no model replay or new qualification result."
+          }
+        ],
+        "own_cold_and_O0_O2_native_exact": true
+      }
+    },
+    "complete": true,
+    "canonical_admitted": false,
+    "full_macro_goal_achieved": false
+  },
+  "local_statistics": [
+    {
+      "optimization": "O0",
+      "fresh_original_accepted_to_days": 0.20214142135623747,
+      "original_first_day_complete": false,
+      "own65_66_reached": false,
+      "forward_zero_head_gap_cm_day": 0.016222516377450442,
+      "independent_contact_head_representation_gap_cm_day": 0.016222515932260397,
+      "source_owner_sha256": "a2b638629871fcbb1751b9c2b4705618f609dd634d3f3818dddc8feadcf86395",
+      "actual_refusal_native_seconds": 0.6420352999120951
+    },
+    {
+      "optimization": "O2",
+      "fresh_original_accepted_to_days": 0.20214142135623747,
+      "original_first_day_complete": false,
+      "own65_66_reached": false,
+      "forward_zero_head_gap_cm_day": 0.016222516377450442,
+      "independent_contact_head_representation_gap_cm_day": 0.016222515932260397,
+      "source_owner_sha256": "a2b638629871fcbb1751b9c2b4705618f609dd634d3f3818dddc8feadcf86395",
+      "actual_refusal_native_seconds": 0.37430400028824806
+    }
+  ],
+  "first_ci_negative_retained": true,
+  "fixture275_277_roles": "275old selected_end>2fixture refusal (its original generic MODEL_REFUSAL label is not a hydraulic claim);277missing explicit next-day scope before bootstrap initialization. Both retained, zero HeadCalc.279uses exact own clock and reproduces real hydraulic refusal.",
+  "physical_diagnosis": "Candidate v2/v4 composition uses mean hydrostatic macro pressure over wetted wall only on the unsaturated side, while saturated side uses clipped cell-centre pressure. Same coefficients but nonvanishing partial-contact gap at h=0. This is a candidate composition inconsistency, not proof of an original source-law defect or a missing Jacobian term.",
+  "source_head": "8968d527cf23efd3a61741e996a42e05b91cffa1",
+  "archive": "PRIORITY04_PORTABLE_CORE_AND_OWN_INITIAL_EVIDENCE.zip",
+  "archive_sha256": "0fb829a0c4acfbb022a4a64c2c1525ec5b2f77dc94947da6731b2302292c9f4c",
+  "MACRO_CORE_READY": false,
+  "canonical_admitted": false,
+  "full_macro_goal_achieved": false
+}
