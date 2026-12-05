@@ -1,5 +1,37 @@
 # SWAP5 Status-A current status
 
+## Actual constituent61 admission; grouped original thermal62 in progress (2026-12-05)
+
+PR1854 admits bounded nonmacro mean7 CDE/AGE at
+b49a8b625dc8ab253fcec9369ceaba0695f602cd. Actual C/S/M gates and35 original
+HTTP job logs are retained at75bab1079ac192956046d0dbc83c577f60726cec;
+receipt SHA256 e77258591c8147bd74c58784c9056f1aa47116cc17b98617805c67fb5d95370b.
+
+The next joint batch covers analytical/numerical original temperature with mean7
+ordinary7/log81 in water, conservative CDE, Freundlich/active-decay CDE and AGE.
+Windows O0/O2 provides32 four-day contexts,32 exact full-native and original-output
+cold windows and96 zero-day native state observations. Two initial contexts were
+retained without replay. Gamma0.05 is a labelled software sensitivity fixture,
+not historical calibration. Original conditional decay is independently checked
+in600 literal-block cases per optimization, without full model days.
+
+Raw cohort and the original private negative roles are retained at
+e54f9cb12229fefa70fc6ddbdde6ed632c90873f. Original analytical temperature is a
+derived clock/forcing cache; numerical temperature is an actual persisted state.
+The numeric private initialization allowed NaN TSOIL before READY. No model day
+or public transaction was accepted by that control. A small read-only finite-state
+guard after restore and before day acceptance is selected; its new native/public
+B and unchanged valid-cohort source inheritance are still pending. No new state,
+physical equation, native schema or acceptance-tolerance change is selected.
+
+Thermal62 remains unqualified and not canonically admitted. Full heat-energy/PDE
+equivalence and universal internal donor rollback are not claimed. Global judgments
+remain QUALIFIED_TECHNICAL_ONLY_FIXED_RC3 / PARTIAL_DENOMINATOR_UNKNOWN /
+NOT_QUALIFIED. Hupsel1096 daily9.99765498e-11 cm and stronger-prefix failure
+2.6692277665e-10 cm remain distinct; fixed RC3/SaltFarm remain unchanged.
+SWTILL1 with SWBOTB9 is excluded with zero selections. Migration continues.
+
+
 ## Actual mean7 table60 admission; bounded CDE and AGE61 qualified (2026-12-05)
 
 Mean7 table60 is canonically admitted by PR1853 at
