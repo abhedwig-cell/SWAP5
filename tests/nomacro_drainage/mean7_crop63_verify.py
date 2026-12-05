@@ -24,7 +24,7 @@ RECEIPT_SHA256='2e61f2ffb1cb573291891059a4322ca63b06aed9267c531e3b6ee2bd4ec40c45
 ORIGINAL_RECEIPT_SHA256='427926b2dd2da8a9d19f150277a0fb40747689aaaf00c5511f78a9358fdcb6ff'
 SCIENCE_ARCHIVE='SWKMEAN63_QUALIFIED_FOUR_HOST_INDEPENDENT_NATIVE_GROWTH_STRESS_COLD_PUBLIC_SOURCE_AND_ORIGINAL_OBSERVER_ROLES_RAW_V6'
 SCIENCE_SHA256='3fe0e6b952e30d130e0b424531682606db5bf261d5d2419a4ac1ec2ce2cb9e6f'
-SEALED='a6911dcee361951ccb6d3fcbb778b074908d4406'
+SEALED='0000000000000000000000000000000000000000'
 H=lambda b:hashlib.sha256(b).hexdigest();git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
 FCI='.github/workflows/fci-canonical.yml'
 FROSS_CACHE='.github/workflows/fci107-rossfast-transform-cache-admission.yml'
@@ -169,7 +169,7 @@ def selection_source():
  return dict(actual_selection_candidate=selected,actual_record=SELECTION_RECORD,only_persisted_selection_record_changed=True,scientific_admission_granted_by_selection=False)
 
 def verify():
- current=source();proof=GitArchiveSource(R,current['actual_head']);raw=validate_raw(proof);parent=parent_admission(proof.revision);macro=inherited_macro();checked=science(proof);selected=selection_source()
+ current=source();proof=GitArchiveSource(R,current['actual_head']);raw=validate_raw(proof);parent=parent_admission(R);macro=inherited_macro();checked=science(proof);selected=selection_source()
  return dict(status='BOUNDED_EXPLICIT_MEAN7_CROP63_CURRENT_SOURCE_FOUR_HOST_NATIVE_GROWTH_STRESS_COLD_PUBLIC_AND_TRUE62_CANONICAL_ADMISSION_PASS',actual_current_source=current,independent_raw=raw,inherited_actual_nonmacro_canonical=parent,inherited_actual_macro_canonical=macro,actual_owner_test_selection=selected,independent_science_and_original_custody=checked,actual_primary_days=224,actual_cold_windows=56,public_native_endpoints=112,public_one_day_trials_separate=56,native_pointwise_nodes=5712,coherent_nonfinite_native_refusals=8,excluded_tillage9_model_periods=0,old_SOURCE_BUILD_or_reader_identities_rebound=False,mass_or_nonlinear_limits_relaxed=False,default_and_fixed_RC3_changed=False,named_release_readiness='QUALIFIED_TECHNICAL_ONLY_FIXED_RC3',functional_completion='PARTIAL_DENOMINATOR_UNKNOWN',whole_scientific_equivalence='NOT_QUALIFIED',canonical_admission='REQUIRES_ACTUAL_CURRENT_MERGE_RECEIPT',compiler_executions=0,model_executions=0)
 
 
