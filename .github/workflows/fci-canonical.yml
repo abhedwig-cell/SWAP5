@@ -121,7 +121,10 @@ jobs:
                git diff --quiet "$sixteen_source" HEAD -- src app reference tools tests; }; then
             ahl_exact=true
           fi
-          if [[ -f tests/nomacro_drainage/mean7_thermal_boundary65_verify.py ]]; then
+          if [[ -f tests/nomacro_drainage/mean7_crop_boundary66_verify.py ]]; then
+            mkdir -p "$RUNNER_TEMP/modular-feedback"
+            python3 -B tests/nomacro_drainage/mean7_crop_boundary66_verify.py > "$RUNNER_TEMP/modular-feedback/mean7-crop-boundary66-admission.json"
+          elif [[ -f tests/nomacro_drainage/mean7_thermal_boundary65_verify.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
             python3 -B tests/nomacro_drainage/mean7_thermal_boundary65_verify.py > "$RUNNER_TEMP/modular-feedback/mean7-thermal-boundary65-admission.json"
           elif [[ -f tests/nomacro_drainage/mean7_boundary64_verify.py ]]; then
@@ -215,6 +218,7 @@ jobs:
         with:
           name: current-native-admission-${{ github.sha }}
           path: |
+            ${{ runner.temp }}/modular-feedback/mean7-crop-boundary66-admission.json
             ${{ runner.temp }}/modular-feedback/mean7-thermal-boundary65-admission.json
             ${{ runner.temp }}/modular-feedback/mean7-boundary64-admission.json
             ${{ runner.temp }}/modular-feedback/mean7-crop63-admission.json
