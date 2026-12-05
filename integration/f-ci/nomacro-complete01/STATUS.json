@@ -40995,11 +40995,28 @@
     "actual_merge_receipt_sha256": "6082c54a5e1cd1eaf3c9b35c1605f7be081106325e871b9f5c1f3a10440d921c"
   },
   "original_mean7_crop63_current_work": {
-    "status": "PROSPECTIVE_COUPLED_CROP_ROOT_HEAT_MEAN7_SOURCE_PHASE_NOT_QUALIFIED",
+    "status": "ACTIVE_CROP_ROOT_HEAT_INTERFACE_B_PASS_ORIGINAL_DRY_STRESS_COUNTEREXAMPLE_RETAINED_REVISED_C_SELECTED_NOT_QUALIFIED",
+    "branch": "codex/nomacro-mean7-crop63",
     "actual_parent_canonical": "b55c81c0e1f9a23c02f519f166abfbf492c02b8f",
-    "test_selection": "SWKMEAN63_PROSPECTIVE_SOURCE_AND_INTERFACE_TEST_SELECTION_V1.json",
-    "compiler_executions": 0,
-    "model_executions": 0,
-    "canonical_admission": false
+    "original_prototype_source": "e717c8621a0416bcd9dbd01837ede46ec8990a6d",
+    "original_prototype_data": "ddd99e760228a509ee29abe1379d6508225555e3",
+    "current_guard_data": "8d223c33b5213e4d4fc51529760d82f9468d594a",
+    "original_stress_counterexample_and_revised_input_data": "5e8e478e615690641415e056889f77bde56a2c3a",
+    "actual_revised_input_manifest_sha256": "5e464d13a56359519223ed9fccb78bae0fe5832d6c884b09b7840aa76674a29b",
+    "source_readiness": "Fourteen source emissions with current guard PASS; source alone does not qualify runtime",
+    "execution_so_far": {
+      "new_primary_days": 12,
+      "primary_days_with_original_stress_activity_failure": 4,
+      "own_cold_days": 6,
+      "additional_current_guard_cold_days": 4,
+      "public_one_day_trials": 8,
+      "old_qualified_primary_periods_reexecuted": 0
+    },
+    "native_gap": "Original coherent NaN WRT/LAI reached READY; current consumer refuses both before READY, valid original-native cold2to4 exact for simple and WOFOST",
+    "next": "Measured dry stress on revised original-range initial condition; selected representative Windows/Ubuntu O0/O2 joint cohorts",
+    "excluded_SWTILL1_SWBOTB9_selections": 0,
+    "canonical_admission": false,
+    "functional_completion": "PARTIAL_DENOMINATOR_UNKNOWN",
+    "whole_scientific_equivalence": "NOT_QUALIFIED"
   }
 }
