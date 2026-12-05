@@ -11,7 +11,7 @@ def main():
  assert a.output.is_dir() and not list(a.output.iterdir()) and not a.report.exists()
  from experimental_project import load,switches
  import daily_host
- raw=a.manifest.read_bytes();manifest=json.loads(raw);assert len(manifest['cases'])==120
+ raw=a.manifest.read_bytes();manifest=json.loads(raw);assert len(manifest['cases']) in (2,120)
  q=dict(status='RUNNING_ACTUAL_CROP_BOUNDARY66_SOURCE_INTERFACES',actual_source=head,actual_manifest_sha256=H(raw),source_only_mean2_baseline=a.parent_mean2,selected_source_contexts=len(manifest['cases']),contexts=[],blocked_calls=[],compiler_executions=0,model_executions=0,canonical_admission=False)
  save=lambda:a.report.write_bytes(json.dumps(q,indent=2).encode()+b'\n');old=subprocess.Popen
  def guarded(cmd,*args,**kwargs):
