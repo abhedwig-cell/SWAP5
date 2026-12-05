@@ -14,10 +14,21 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 def main():
  p=argparse.ArgumentParser()
  for key in ('inputs','reference-work','build','profile','probe','output'):p.add_argument('--'+key,type=Path,required=True)
+ p.add_argument('--origin-build',type=Path)
  a=p.parse_args();assert not a.output.exists();a.output.mkdir()
  project=m.e.load(a.inputs,original_output=True);meta,case=m.validate_bundle(a.build,a.reference_work,project)
  br=(a.build/'BUILD.json').read_bytes();prior=json.loads((a.profile/'RESULT.json').read_bytes())
- assert prior['actual_BUILD_sha256']==H(br)
+ origin_build=a.origin_build or a.build
+ origin_raw=(origin_build/'BUILD.json').read_bytes();origin_meta=json.loads(origin_raw)
+ assert prior['actual_BUILD_sha256']==H(origin_raw)
+ if a.origin_build:
+  from mean7_crop63_native_guard import parent
+  assert meta['inputs']==origin_meta['inputs']
+  before=(origin_build/'swap.f90').read_text(encoding='cp1252')
+  after=(a.build/'swap.f90').read_text(encoding='cp1252')
+  assert parent(after)==before
+  for name,pin in origin_meta['identity']['donor_generated'].items():
+   if name!='swap.f90':assert meta['identity']['donor_generated'][name]==pin,name
  exe=a.build/('day_donor.exe' if sys.platform=='win32' else 'day_donor')
  assert H(exe.read_bytes())==meta['executable_sha256']['donor']
  witness=(a.probe/'day-2/original/native-crop-root-temperature-witness.bin').read_bytes()
@@ -25,6 +36,7 @@ def main():
  checkpoint=a.profile/'trajectory/accepted-column-1-day-2.zip';original=checkpoint.read_bytes()
  q=dict(status='RUNNING_ACTUAL_CROP63_COHERENT_NATIVE_CONTROLS',actual_observer=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),
         actual_model_producer=prior['actual_source'],actual_BUILD_sha256=H(br),actual_consumer_executable_sha256=H(exe.read_bytes()),
+        original_primary_BUILD_sha256=H(origin_raw),explicit_old_native_readonly_guard_adoption=bool(a.origin_build),
         physical_model_days=0,compiler_executions=0,controls=[],canonical_admission=False)
  save=lambda:(a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n')
  save()
@@ -40,7 +52,7 @@ def main():
    attack=root/'actual-consumer-envelope.zip'
    with zipfile.ZipFile(attack,'x',zipfile.ZIP_DEFLATED) as z:
     for name,raw in files.items():z.writestr(name,raw)
-   origin=root/'origin';receipt=m.h.verify_checkpoint(attack,2,meta['binding'],origin)
+   origin=root/'origin';receipt=m.h.verify_checkpoint(attack,2,origin_meta['binding'],origin)
    worker=root/'original';m.h.prepare_column(case,worker,m.h.ColumnStart('original',2,origin,receipt),True,True,project)
    proc=subprocess.run([exe,'./swap.swp'],cwd=worker,input=b'0 0\n',capture_output=True,timeout=60)
    (root/'consumer.stdout').write_bytes(proc.stdout);(root/'consumer.stderr').write_bytes(proc.stderr)
