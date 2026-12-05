@@ -22,19 +22,23 @@ METHOD_SOURCE='9c66689e7e43e70b86b7dbf36eb6a93955b33e31'
 RECEIPT_SHA256='7c11aef7290f7d25e2ce4b5f2b04a7f2c5ae2d5da21ab286f2e21a9a9ae0082a'
 SCIENCE_ARCHIVE='SWKMEAN62_QUALIFIED_INDEPENDENT_SCIENCE_SOURCE_INHERITANCE_AND_ORIGINAL_OBSERVER_FAILURE_CUSTODY_RAW_V5'
 SCIENCE_SHA256='f5285362c0a1c0adc0a67629d5f1ead958186ef1bcfa607f45f944d46ed17663'
-SEALED='c7d1dbb1678b2357bc9aeb9a1b75e650d665bcc1'
+SEALED='0000000000000000000000000000000000000000'
 H=lambda b:hashlib.sha256(b).hexdigest();git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
 FCI='.github/workflows/fci-canonical.yml'
+FROSS='.github/workflows/fci96-fross12-postimage-preservation.yml'
+FROSS_CHECKOUT_ADDITION='          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/integration/**/*.zip\n            !/integration/**/*.zip.part*\n            !/integration/**/*.tar*\n            !/research/**/*.tar*\n'
 HOOK='          if [[ -f tests/nomacro_drainage/mean7_thermal62_verify.py ]]; then\n            mkdir -p "$RUNNER_TEMP/modular-feedback"\n            python3 -B tests/nomacro_drainage/mean7_thermal62_verify.py > "$RUNNER_TEMP/modular-feedback/mean7-thermal62-admission.json"\n          el'
 ARTIFACT='            ${{ runner.temp }}/modular-feedback/mean7-thermal62-admission.json\n'
 
 
 def inherited_tree():
  before,now=tree(PARENT),tree('HEAD');assert before.keys()<=now.keys()
- allowed=PROGRAM_FILES|{'tests/nomacro_drainage/initial_profile_age_groundwater_verify.py',FCI,PREFIX+'STATUS.json',PREFIX+'GAP_MATRIX.json','docs/status-a/CURRENT_STATUS.md','docs/status-a/CURRENT_ARCHITECTURE.md','docs/status-a/TRACEABILITY.md'}
+ allowed=PROGRAM_FILES|{'tests/nomacro_drainage/initial_profile_age_groundwater_verify.py',FCI,FROSS,PREFIX+'STATUS.json',PREFIX+'GAP_MATRIX.json','docs/status-a/CURRENT_STATUS.md','docs/status-a/CURRENT_ARCHITECTURE.md','docs/status-a/TRACEABILITY.md'}
  for path in before:
   if path not in allowed:assert now[path]==before[path],'Changed inherited admitted dependency: '+path
  assert git('rev-parse','HEAD:src')==git('rev-parse',PARENT+':src'),'Changed admitted canonical physical source tree'
+ actual_fross=git('cat-file','blob','HEAD:'+FROSS);old_fross=git('cat-file','blob',PARENT+':'+FROSS)
+ assert actual_fross.count(FROSS_CHECKOUT_ADDITION.encode())==1 and actual_fross.replace(FROSS_CHECKOUT_ADDITION.encode(),b'',1)==old_fross,'Changed FROSS workflow beyond exact partial sparse checkout capacity correction'
  actual,old=git('cat-file','blob','HEAD:'+FCI),git('cat-file','blob',PARENT+':'+FCI)
  assert actual.count(HOOK.encode())==actual.count(ARTIFACT.encode())==1 and actual.replace(HOOK.encode(),b'          ',1).replace(ARTIFACT.encode(),b'',1)==old,'Changed canonical workflow beyond exact current-owner dispatch/artifact'
 
