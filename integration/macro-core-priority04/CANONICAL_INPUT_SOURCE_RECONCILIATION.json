@@ -66,5 +66,24 @@
     "qualified_production_and_macro_test_trees_unchanged": true,
     "canonical_documents_preserved": true,
     "admission_claim": false
+  },
+  "latest_canonical_reconciliation": {
+    "canonical": "b49a8b625dc8ab253fcec9369ceaba0695f602cd",
+    "feature_parent": "1ffabbf14dd7940273c0e17cf62034d03f752a6d",
+    "merge_commit": "ecba1ae64f2003c6d4243bef9bf08cf88a92e295",
+    "production_src_tree": "9e246577a1246a7d97f18cefd06d4b7f48cea169",
+    "canonical_relevant_delta": [],
+    "exact_unchanged_dependencies": [
+      "src",
+      "tests/macro_core",
+      "tests/support",
+      "tests/modularity",
+      "tests/fapp",
+      "tests/fmig431",
+      "tests/fsi"
+    ],
+    "canonical_status_documents_preserved": true,
+    "canonical_admitted": false,
+    "no_new_model_or_compiler_calls": true
   }
 }
