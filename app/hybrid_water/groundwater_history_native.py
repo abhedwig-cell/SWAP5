@@ -25,6 +25,9 @@ def enabled(project):return selection(project) is not None or prior.enabled(proj
 def magic(project):
     s=selection(project)
     if s is None:return prior.magic(project)
+    from mean7_snow67 import native_magic
+    snow_mean7=native_magic(project)
+    if snow_mean7 is not None:return snow_mean7
     from groundwater_cde_interval import magic as interval_magic
     interval=interval_magic(project)
     if interval is not None:return interval
