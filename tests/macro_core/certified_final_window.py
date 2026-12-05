@@ -6,6 +6,7 @@ from certified_original_period import Inventory,rows
 
 def main():
  p=argparse.ArgumentParser()
+ p.add_argument('--short-lookback',action='store_true',help='Prepare actual479.998owner, then live .002day lookback across480plus final day; each process still20seconds')
  for key in ('prefix','period','initial','result-dir'):p.add_argument('--'+key,type=Path,required=True)
  a=p.parse_args();prefix=json.loads(a.prefix.read_text());period=json.loads(a.period.read_text())
  assert prefix['complete']and period['complete']and period['full_inclusive_period_pass']and period['final_endpoint_days']==481
@@ -21,6 +22,21 @@ def main():
  argv[4]=str(out/'hot.bin');argv[22]=str(out/'unused.bin');argv[25]='481'
  result=dict(scope='Same original479origin: actual live application through480and final481harvest versus previously executed actual480native cold final-day route. Two-day hot route retains20seconds, unchanged physics/budgets.',optimization=prefix['optimization'],parameter_id=509801,period_receipt_sha256=sha(a.period),prefix_receipt_sha256=sha(a.prefix),complete=False,canonical_admitted=False,full_macro_goal_achieved=False)
  def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
+ inv=Inventory(a.initial,509801)
+ if a.short_lookback:
+  result['scope']='Same original479origin; explicitly prepare479.998owner, then live lookback across480plus final481harvest versus actual cold final day. Each process20seconds, unchanged physics/budgets; not a completed two-day O0claim.'
+  before=origin;prepare=list(argv);prepare[4]=str(out/'prepare.bin');prepare[25]=format(480-.002,'.17g')
+  try:c=command(prepare,out,20)
+  except subprocess.TimeoutExpired as e:
+   result.update(outcome='PREPARE_CENSORED_WALL_20',prepare_run=dict(argv=prepare,returncode=None,censored=True,limit_seconds=20))
+   for stream,data in [('stdout',e.stdout),('stderr',e.stderr)]:
+    (out/('prepare-'+stream+'.bin')).write_bytes(data if isinstance(data,bytes)else(data or'').encode())
+   persist();return
+  result['prepare_run']=c;persist();assert c['returncode']==0,c
+  origin=out/'prepare.bin';assert struct.unpack_from('<d',origin.read_bytes(),88)[0]==480-.002
+  rr=rows(c['stdout']);residual=math.fsum([inv(origin),-inv(before),-rr[-1][3],rr[-1][4]]);assert abs(residual)<=1e-9
+  result.update(preparation_inventory_residual_cm=residual,hot_start_days=480-.002)
+  argv[5]=str(origin);argv[26]=format(480-.002,'.17g')
  try:c=command(argv,out,20)
  except subprocess.TimeoutExpired as e:
   result.update(outcome='CENSORED_WALL_20',run=dict(argv=argv,returncode=None,censored=True,limit_seconds=20))
@@ -31,11 +47,11 @@ def main():
  assert(out/'hot.bin-restored-initial.bin').read_bytes()==origin.read_bytes()
  assert(out/'hot.bin-day-480.bin').read_bytes()==checkpoint.read_bytes()
  assert(out/'hot.bin').read_bytes()==reference.read_bytes()
- inv=Inventory(a.initial,509801);rr=rows(c['stdout']);assert rr[-1][0]==481
+ rr=rows(c['stdout']);assert rr[-1][0]==481
  residual=inv(out/'hot.bin')-inv(origin)-rr[-1][3]+rr[-1][4];assert abs(residual)<=1e-9
  events=[list(map(float,x.split()[1:]))for x in c['stdout'].splitlines()if x.strip().startswith('ANDELST_CANOPY_ENDPOINT_MASS ')]
  assert [x[0]for x in events]==[481]and all(abs(x[2])<=1e-9/16 and x[4]==x[3]+1 for x in events)
  result.update(complete=True,final_hot_cold_native_exact=True,own480boundary_exact=True,independent_window_inventory_residual_cm=residual,endpoint_events=events,files={f.name:dict(bytes=f.stat().st_size,sha256=sha(f))for f in out.glob('*.bin')});persist()
- print(prefix['optimization'],'CERTIFIED_FINAL_TWO_DAY_HOT_VS_COLD_EXACT',c['seconds'],residual)
+ print(prefix['optimization'],'CERTIFIED_FINAL_BOUNDARY_HOT_VS_COLD_EXACT',c['seconds'],residual)
 
 if __name__=='__main__':main()
