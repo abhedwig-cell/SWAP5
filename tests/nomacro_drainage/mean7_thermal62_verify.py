@@ -22,7 +22,7 @@ METHOD_SOURCE='9c66689e7e43e70b86b7dbf36eb6a93955b33e31'
 RECEIPT_SHA256='7c11aef7290f7d25e2ce4b5f2b04a7f2c5ae2d5da21ab286f2e21a9a9ae0082a'
 SCIENCE_ARCHIVE='SWKMEAN62_QUALIFIED_INDEPENDENT_SCIENCE_SOURCE_INHERITANCE_AND_ORIGINAL_OBSERVER_FAILURE_CUSTODY_RAW_V5'
 SCIENCE_SHA256='f5285362c0a1c0adc0a67629d5f1ead958186ef1bcfa607f45f944d46ed17663'
-SEALED='c31a5d6c87ac87b42d2c5c5b5a83812e2538101f'
+SEALED='0000000000000000000000000000000000000000'
 H=lambda b:hashlib.sha256(b).hexdigest();git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
 FCI='.github/workflows/fci-canonical.yml'
 HOOK='          if [[ -f tests/nomacro_drainage/mean7_thermal62_verify.py ]]; then\n            mkdir -p "$RUNNER_TEMP/modular-feedback"\n            python3 -B tests/nomacro_drainage/mean7_thermal62_verify.py > "$RUNNER_TEMP/modular-feedback/mean7-thermal62-admission.json"\n          el'
@@ -101,6 +101,18 @@ def science(proof):
  return dict(qualification_receipt=q,independent_reports_checked=len(reports),compiler_executions=0,model_executions=0)
 
 
+def inherited_parent(proof):
+ admission='75bab1079ac192956046d0dbc83c577f60726cec';raw=(proof/'SWKMEAN61_MERGE_RECEIPT_V1.json').read_bytes()
+ assert H(raw)=='e77258591c8147bd74c58784c9056f1aa47116cc17b98617805c67fb5d95370b'
+ assert raw==git('cat-file','blob',admission+':'+PREFIX+'SWKMEAN61_MERGE_RECEIPT_V1.json'),'Changed actually inherited61 admission receipt'
+ q=json.loads(raw);current,accepted=tree(proof.revision),tree(admission)
+ stems=set(q['qualified_raw_records'])|{'SWKMEAN61_ADMISSION_RAW_V1','SWKMEAN61_ACTUAL_CANDIDATE_AND_FOUR_GENUINE_NEGATIVE_CONTROLS_RAW_V11','SWKMEAN61_PR1854_PREMERGE_CI_CUSTODY_RAW_V1'}
+ for stem in stems:
+  path=PREFIX+stem+'.json';meta=json.loads(git('cat-file','blob',admission+':'+path))
+  for p in [path]+[PREFIX+v['file'] for v in meta['parts']]:assert current[p]==accepted[p],'Changed inherited61 final admission custody: '+p
+ return parent_admission(proof.revision)
+
+
 def inherited_macro():
  path='integration/macro-core-priority04/CANONICAL_ADMISSION_RECEIPT.json';raw=git('cat-file','blob',PARENT+':'+path);assert git('cat-file','blob','HEAD:'+path)==raw
  q=json.loads(raw);assert q['canonical_admitted'] and q['actual_PR']==1855 and q['actual_M']=='ce599e02cd1c88d6cffe803ea03696fabb2fb623'
@@ -111,7 +123,7 @@ def inherited_macro():
 
 
 def verify():
- current=source();proof=GitArchiveSource(R,current['actual_head']);raw=validate_raw(proof);parent=parent_admission(current['actual_head']);macro=inherited_macro();checked=science(proof)
+ current=source();proof=GitArchiveSource(R,current['actual_head']);raw=validate_raw(proof);parent=inherited_parent(proof);macro=inherited_macro();checked=science(proof)
  return dict(status='BOUNDED_ORIGINAL_MEAN7_THERMAL62_CURRENT_SOURCE_FOUR_HOST_NATIVE_LAWS_COLD_PUBLIC_AND_TRUE61_CANONICAL_ADMISSION_PASS',actual_current_source=current,independent_raw=raw,inherited_actual_nonmacro_canonical=parent,inherited_actual_macro_canonical=macro,independent_science_and_original_custody=checked,actual_primary_days=256,actual_cold_windows=64,current_numeric_nonfinite_native_refusals=32,analytic_derived_cache_controls=32,public_native_endpoints=72,public_one_day_trials_separate=36,native_pointwise_nodes=6528,numeric_A_queries_new_Ubuntu=40200,numeric_A_exact_parameter_bits_new_Ubuntu=39660,excluded_tillage9_model_periods=0,old_SOURCE_BUILD_or_reader_identities_rebound=False,mass_or_nonlinear_limits_relaxed=False,default_and_fixed_RC3_changed=False,named_release_readiness='QUALIFIED_TECHNICAL_ONLY_FIXED_RC3',functional_completion='PARTIAL_DENOMINATOR_UNKNOWN',whole_scientific_equivalence='NOT_QUALIFIED',canonical_admission='REQUIRES_ACTUAL_CURRENT_MERGE_RECEIPT',compiler_executions=0,model_executions=0)
 
 
