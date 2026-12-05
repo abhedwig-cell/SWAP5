@@ -38,12 +38,19 @@ def project_selection(project):
 def expected_crop_source(reference,project):
  q=project_selection(project)
  if q is None:return None
- import importlib.util
+ import importlib.util,io,zipfile
  root=Path(__file__).resolve().parents[2]
  raw=(Path(reference)/'build/swap-selected/MOD_cropdevelopment.f90').read_bytes()
  manifest=json.loads((root/'reference/swap-4.3.1/patches/NOMACRO-ROOT-MASS-CONCENTRATION-01/manifest.json').read_bytes())
- if H(raw)!=manifest['original_module_sha256']:raise ValueError('Foreign original crop source for explicit reference63')
- text=raw.decode('cp1252').replace('\r\n','\n');old='            siccaploss = siccaploss + sicact'
+ archive=(Path(reference)/'distribution/SWAP_4.3.1/tools/SWAP/source/SWAP.ZIP').read_bytes()
+ if H(archive)!=manifest['original_archive_sha256']:raise ValueError('Foreign original crop source archive')
+ with zipfile.ZipFile(io.BytesIO(archive)) as z:original=z.read('SWAP/MOD_cropdevelopment.f90')
+ if H(original)!=manifest['original_module_sha256']:raise ValueError('Foreign original crop source for explicit reference63')
+ original_text=original.decode('cp1252').replace('\r\n','\n')
+ prepared,count=re.subn(r'(?ms)^!DEC\$ IF DEFINED \(multiswap\)\n.*?^!DEC\$ END IF\n','',original_text)
+ text=raw.decode('cp1252').replace('\r\n','\n')
+ if count!=3 or text!=prepared:raise ValueError('Foreign prepared crop source beyond exact inactive multiswap-block removal')
+ old='            siccaploss = siccaploss + sicact'
  if text.count(old)!=1:raise ValueError('Foreign original crop management seam')
  text=text.replace(old,old+'\n            sicact = 0d0\n            siccap = 0d0',1)
  if q['crop_type']==2:
