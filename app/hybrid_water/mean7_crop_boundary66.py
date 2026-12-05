@@ -29,3 +29,5 @@ def metadata(project):
  if q is None:return None
  from mean7_thermal_boundary65 import macro_parent
  return dict(**q,source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),existing_dispatch_source_sha256=hashlib.sha256(Path(__file__).with_name('mean7_thermal_boundary65.py').read_bytes()).hexdigest(),existing_macro_parent=macro_parent(project),build_identity_owner='mean7_crop_boundary66',immutable_input_owner='existing complete mean7 matrix, explicit crop reference and project input binding')
+
+# NEVER MERGE crop-boundary66 source ownership negative
