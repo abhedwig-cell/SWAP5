@@ -22,7 +22,7 @@ METHOD_SOURCE='9c66689e7e43e70b86b7dbf36eb6a93955b33e31'
 RECEIPT_SHA256='7c11aef7290f7d25e2ce4b5f2b04a7f2c5ae2d5da21ab286f2e21a9a9ae0082a'
 SCIENCE_ARCHIVE='SWKMEAN62_QUALIFIED_INDEPENDENT_SCIENCE_SOURCE_INHERITANCE_AND_ORIGINAL_OBSERVER_FAILURE_CUSTODY_RAW_V5'
 SCIENCE_SHA256='f5285362c0a1c0adc0a67629d5f1ead958186ef1bcfa607f45f944d46ed17663'
-SEALED='c98fcfa6c59d06b56cc2955a1292582f7b61cd2d'
+SEALED='d571878b8b64605cdf32a1e238dcd8096e0b4ade'
 H=lambda b:hashlib.sha256(b).hexdigest();git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
 FCI='.github/workflows/fci-canonical.yml'
 FROSS='.github/workflows/fci96-fross12-postimage-preservation.yml'
