@@ -63,7 +63,7 @@ def coherent_public(a):
         m=json.loads(z.read('checkpoint.json'));assert z.read('macro.bin')==o.read('macro.bin')
         assert z.read('result.end')!=o.read('result.end')
         assert all(H(z.read(n))==pin for n,pin in m['files'].items())
-    stdout=a.get(prefix+'/public/original/donor.stdout')
+    stdout=a.get(prefix+'/public/trial-1/original/donor.stdout')
     assert b'HYBRID_READY' not in stdout and b'HYBRID_DAY_RETURN' not in stdout
-    assert b'Foreign mean7 constituent61 CDE constitutive state' in stdout+a.get(prefix+'/public/original/donor.stderr')
+    assert b'Foreign mean7 constituent61 CDE constitutive state' in stdout+a.get(prefix+'/public/trial-1/original/donor.stderr')
     return dict(status='INDEPENDENT_COHERENT_CML_FORGERY_PUBLIC_PREPARE_REFUSAL_WITHOUT_ACCEPTED_STATE_ADVANCE_PASS',result_sha256=H(raw),forged_zip_sha256=H(forged),compiler_executions=0,model_executions=0)
