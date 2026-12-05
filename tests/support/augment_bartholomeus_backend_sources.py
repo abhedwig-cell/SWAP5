@@ -52,7 +52,7 @@ def main():
     paths += [root / "tests/fsi/fsi04_real_headcalc_stubs.f90"]
     for path in paths:
         for name in re.findall(r"^\s*module\s+(\w+)\s*$", path.read_text(), re.M | re.I):
-            modules[name.lower()] = str(path.relative_to(root))
+            modules[name.lower()] = path.relative_to(root).as_posix()
     ordered, seen, visiting = [], set(), set()
     def visit(source):
         if source in seen:
@@ -79,6 +79,7 @@ def main():
         if complete or pathlib.Path(source).name in {
             "mod_fmr_serialized_reference_backend.f90",
             "mod_fmr_production_application_bootstrap.f90",
+            "mod_ppa_wu05a6_rate_bundle.f90",
         }:
             visit(source)
         elif source not in seen:

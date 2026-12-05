@@ -22,19 +22,39 @@ METHOD_SOURCE='9c66689e7e43e70b86b7dbf36eb6a93955b33e31'
 RECEIPT_SHA256='7c11aef7290f7d25e2ce4b5f2b04a7f2c5ae2d5da21ab286f2e21a9a9ae0082a'
 SCIENCE_ARCHIVE='SWKMEAN62_QUALIFIED_INDEPENDENT_SCIENCE_SOURCE_INHERITANCE_AND_ORIGINAL_OBSERVER_FAILURE_CUSTODY_RAW_V5'
 SCIENCE_SHA256='f5285362c0a1c0adc0a67629d5f1ead958186ef1bcfa607f45f944d46ed17663'
-SEALED='c7d1dbb1678b2357bc9aeb9a1b75e650d665bcc1'
+SEALED='aacadc0cf212507f094957d1bdf98e64346e1677'
 H=lambda b:hashlib.sha256(b).hexdigest();git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
 FCI='.github/workflows/fci-canonical.yml'
+FROSS='.github/workflows/fci96-fross12-postimage-preservation.yml'
+FROSS_CACHE='.github/workflows/fci107-rossfast-transform-cache-admission.yml'
+FROSS_CACHE_MOVING_BLOCK='          moving_preservation=()\n          if [[ "$(git rev-parse HEAD^1:src/solver/mod_soil_water_solver_contract.f90)" == "$(git rev-parse HEAD:src/solver/mod_soil_water_solver_contract.f90)" ]]; then\n            moving_preservation=(env PPA_WU05B_MOVING_CANONICAL_PRESERVATION=1)\n          fi\n'
+SELECTION_RECORD='integration/f-ci/nomacro-complete01/SWKMEAN62_PR1857_CHECKOUT_CAPACITY_CORRECTION_TEST_SELECTION_V1.json'
+SUPPORT='tests/support/augment_bartholomeus_backend_sources.py'
+SUPPORT_DEPENDENCY_ADDITION='            "mod_ppa_wu05a6_rate_bundle.f90",\n'
+FROSS_CHECKOUT_ADDITION='          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/integration/**/*.zip\n            !/integration/**/*.zip.part*\n            !/integration/**/*.tar*\n            !/research/**/*.tar*\n'
 HOOK='          if [[ -f tests/nomacro_drainage/mean7_thermal62_verify.py ]]; then\n            mkdir -p "$RUNNER_TEMP/modular-feedback"\n            python3 -B tests/nomacro_drainage/mean7_thermal62_verify.py > "$RUNNER_TEMP/modular-feedback/mean7-thermal62-admission.json"\n          el'
 ARTIFACT='            ${{ runner.temp }}/modular-feedback/mean7-thermal62-admission.json\n'
 
 
 def inherited_tree():
  before,now=tree(PARENT),tree('HEAD');assert before.keys()<=now.keys()
- allowed=PROGRAM_FILES|{'tests/nomacro_drainage/initial_profile_age_groundwater_verify.py',FCI,PREFIX+'STATUS.json',PREFIX+'GAP_MATRIX.json','docs/status-a/CURRENT_STATUS.md','docs/status-a/CURRENT_ARCHITECTURE.md','docs/status-a/TRACEABILITY.md'}
+ allowed=PROGRAM_FILES|{'tests/nomacro_drainage/initial_profile_age_groundwater_verify.py',FCI,FROSS,FROSS_CACHE,SUPPORT,PREFIX+'STATUS.json',PREFIX+'GAP_MATRIX.json','docs/status-a/CURRENT_STATUS.md','docs/status-a/CURRENT_ARCHITECTURE.md','docs/status-a/TRACEABILITY.md'}
  for path in before:
   if path not in allowed:assert now[path]==before[path],'Changed inherited admitted dependency: '+path
  assert git('rev-parse','HEAD:src')==git('rev-parse',PARENT+':src'),'Changed admitted canonical physical source tree'
+ actual_support=git('cat-file','blob','HEAD:'+SUPPORT);old_support=git('cat-file','blob',PARENT+':'+SUPPORT)
+ normalized_support=actual_support.replace(SUPPORT_DEPENDENCY_ADDITION.encode(),b'',1)
+ assert normalized_support.count(b'modules[name.lower()] = path.relative_to(root).as_posix()')==1
+ normalized_support=normalized_support.replace(b'modules[name.lower()] = path.relative_to(root).as_posix()',b'modules[name.lower()] = str(path.relative_to(root))',1)
+ assert actual_support.count(SUPPORT_DEPENDENCY_ADDITION.encode())==1 and normalized_support==old_support,'Changed regression dependency builder beyond exact rate-bundle closure root and canonical relative path spelling'
+ actual_fross=git('cat-file','blob','HEAD:'+FROSS);old_fross=git('cat-file','blob',PARENT+':'+FROSS)
+ assert actual_fross.count(FROSS_CHECKOUT_ADDITION.encode())==1 and actual_fross.replace(FROSS_CHECKOUT_ADDITION.encode(),b'',1)==old_fross,'Changed FROSS workflow beyond exact partial sparse checkout capacity correction'
+ actual_cache=git('cat-file','blob','HEAD:'+FROSS_CACHE);old_cache=git('cat-file','blob',PARENT+':'+FROSS_CACHE)
+ assert actual_cache.count(FROSS_CHECKOUT_ADDITION.encode())==1 and actual_cache.count(repr(SELECTION_RECORD).encode())==1
+ normalized_cache=actual_cache.replace(FROSS_CHECKOUT_ADDITION.encode(),b'',1).replace(repr(SELECTION_RECORD).encode(),b"'integration/f-ci/F-CI107_STATUS.json'",1)
+ assert normalized_cache.count(FROSS_CACHE_MOVING_BLOCK.encode())==1 and normalized_cache.count(b'"${moving_preservation[@]}" ')==1
+ normalized_cache=normalized_cache.replace(FROSS_CACHE_MOVING_BLOCK.encode(),b'',1).replace(b'"${moving_preservation[@]}" ',b'',1)
+ assert normalized_cache==old_cache,'Changed FCI107 beyond exact checkout, fresh selection and existing doubly checked moving-parent owner routing'
  actual,old=git('cat-file','blob','HEAD:'+FCI),git('cat-file','blob',PARENT+':'+FCI)
  assert actual.count(HOOK.encode())==actual.count(ARTIFACT.encode())==1 and actual.replace(HOOK.encode(),b'          ',1).replace(ARTIFACT.encode(),b'',1)==old,'Changed canonical workflow beyond exact current-owner dispatch/artifact'
 
@@ -47,7 +67,7 @@ def source():
  tracked=tracked_working_files();pending=[];observed=0;present,metadata=working_metadata(R,tracked)
  for path,(mode,kind,digest) in current.items():
   assert mode!='120000' and kind=='blob' and tracked[path][1:]==(mode,digest)
-  if path!=SELF:assert current[path]==frozen[path],'Changed actual frozen dependency: '+path
+  if path not in (SELF,SELECTION_RECORD):assert current[path]==frozen[path],'Changed actual frozen dependency: '+path
   if not present[path]:continue
   raw=(R/path).read_bytes()
   if hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()!=digest:pending.append((path,digest,H(raw)))
@@ -61,6 +81,10 @@ def source():
  eols,commands=actual_eol_inventory([p for p,_,_ in unusual])
  for path,digest,original in unusual:
   raw=(R/path).read_bytes();assert H(raw)==original;original_git_payload(raw,path,digest,eols)
+ selection_raw=git('cat-file','blob','HEAD:'+SELECTION_RECORD);selection_frozen=git('cat-file','blob',SEALED+':'+SELECTION_RECORD)
+ selection_pattern=br'(?m)^    "candidate": "[0-9a-f]{40}",$'
+ left,n=re.subn(selection_pattern,b'    "candidate": "ACTUAL_SELECTION_ANCHOR",',selection_raw);right,m=re.subn(selection_pattern,b'    "candidate": "ACTUAL_SELECTION_ANCHOR",',selection_frozen)
+ assert n==m==1 and left==right,'Changed fresh selection decision beyond its exact actual source anchor'
  route='tests/nomacro_drainage/initial_profile_age_groundwater_verify.py';actual,prior=git('cat-file','blob','HEAD:'+route),git('cat-file','blob',PARENT+':'+route)
  new=b' import mean7_thermal62_verify as closed_owner\n';old=b' import mean7_constituents61_verify as closed_owner\n';assert actual.count(new)==4 and actual.replace(new,old)==prior
  status=json.loads((R/(PREFIX+'STATUS.json')).read_bytes());assert (status['functional_completeness'],status['scientific_equivalence'],status['release_readiness'])==('PARTIAL','NOT_QUALIFIED','RC3_QUALIFIED_FIXED_NAMED_PROFILES_ONLY')
@@ -122,9 +146,16 @@ def inherited_macro():
  return dict(actual_canonical=PARENT,actual_admitted_macro_merge=q['actual_M'],immutable_receipt_sha256=H(raw),production_source_tree_unchanged=True,original_macro_owner_not_executed_on_new_source=True,macro_current_whole_source_or_extended_scientific_claim=False)
 
 
+def selection_source():
+ selected=json.loads(git('cat-file','blob','HEAD:'+SELECTION_RECORD))['test_selection']['candidate'];assert selected!='0'*40
+ assert git('diff','--name-only',selected,'HEAD').decode().splitlines()==[SELECTION_RECORD],'Selection source differs beyond its own exact persisted record'
+ assert not git('diff','--name-only',selected,'HEAD','--','src','app','tools','tests','.github','reference')
+ return dict(actual_selection_candidate=selected,actual_record=SELECTION_RECORD,only_persisted_selection_record_changed=True,scientific_admission_granted_by_selection=False)
+
+
 def verify():
- current=source();proof=GitArchiveSource(R,current['actual_head']);raw=validate_raw(proof);parent=inherited_parent(proof);macro=inherited_macro();checked=science(proof)
- return dict(status='BOUNDED_ORIGINAL_MEAN7_THERMAL62_CURRENT_SOURCE_FOUR_HOST_NATIVE_LAWS_COLD_PUBLIC_AND_TRUE61_CANONICAL_ADMISSION_PASS',actual_current_source=current,independent_raw=raw,inherited_actual_nonmacro_canonical=parent,inherited_actual_macro_canonical=macro,independent_science_and_original_custody=checked,actual_primary_days=256,actual_cold_windows=64,current_numeric_nonfinite_native_refusals=32,analytic_derived_cache_controls=32,public_native_endpoints=72,public_one_day_trials_separate=36,native_pointwise_nodes=6528,numeric_A_queries_new_Ubuntu=40200,numeric_A_exact_parameter_bits_new_Ubuntu=39660,excluded_tillage9_model_periods=0,old_SOURCE_BUILD_or_reader_identities_rebound=False,mass_or_nonlinear_limits_relaxed=False,default_and_fixed_RC3_changed=False,named_release_readiness='QUALIFIED_TECHNICAL_ONLY_FIXED_RC3',functional_completion='PARTIAL_DENOMINATOR_UNKNOWN',whole_scientific_equivalence='NOT_QUALIFIED',canonical_admission='REQUIRES_ACTUAL_CURRENT_MERGE_RECEIPT',compiler_executions=0,model_executions=0)
+ current=source();proof=GitArchiveSource(R,current['actual_head']);raw=validate_raw(proof);parent=inherited_parent(proof);macro=inherited_macro();checked=science(proof);selected=selection_source()
+ return dict(status='BOUNDED_ORIGINAL_MEAN7_THERMAL62_CURRENT_SOURCE_FOUR_HOST_NATIVE_LAWS_COLD_PUBLIC_AND_TRUE61_CANONICAL_ADMISSION_PASS',actual_current_source=current,independent_raw=raw,inherited_actual_nonmacro_canonical=parent,inherited_actual_macro_canonical=macro,actual_owner_test_selection=selected,independent_science_and_original_custody=checked,actual_primary_days=256,actual_cold_windows=64,current_numeric_nonfinite_native_refusals=32,analytic_derived_cache_controls=32,public_native_endpoints=72,public_one_day_trials_separate=36,native_pointwise_nodes=6528,numeric_A_queries_new_Ubuntu=40200,numeric_A_exact_parameter_bits_new_Ubuntu=39660,excluded_tillage9_model_periods=0,old_SOURCE_BUILD_or_reader_identities_rebound=False,mass_or_nonlinear_limits_relaxed=False,default_and_fixed_RC3_changed=False,named_release_readiness='QUALIFIED_TECHNICAL_ONLY_FIXED_RC3',functional_completion='PARTIAL_DENOMINATOR_UNKNOWN',whole_scientific_equivalence='NOT_QUALIFIED',canonical_admission='REQUIRES_ACTUAL_CURRENT_MERGE_RECEIPT',compiler_executions=0,model_executions=0)
 
 
 def guard_previous_source():verify();return True
