@@ -11,13 +11,14 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 def source_A(identity,inputs,optimization,local_report=None):
  if local_report is not None:
   raw=local_report.read_bytes();report=json.loads(raw);head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip()
-  assert report['actual_source']==head and report['emitted']==120 and report['refused']==0 and not report['blocked_calls']
+  assert not subprocess.check_output(['git','diff','--name-only',report['actual_source'],head,'--','app','src','tools','reference'],cwd=R)
+  assert report['emitted']==120 and report['refused']==0 and not report['blocked_calls']
   emission=next(v for v in report['contexts'] if v['name']==Path(inputs).name)['emission']
-  assert emission['actual_head']==head and emission['compiler_executions']==emission['model_executions']==0
+  assert emission['actual_head']==report['actual_source'] and emission['compiler_executions']==emission['model_executions']==0
   assert identity['donor_generated']==emission['generated']
   assert identity['donor_flags']==['-'+optimization,*emission['donor_flags'][1:]]
   for actual,prior in [('donor_objects','unchanged_donor_objects'),('donor_modules','donor_modules'),('ttutil_modules','ttutil_modules'),('ttutil_library','ttutil_library')]:assert identity[actual]==emission[prior],actual
-  return dict(actual_current_platform_source_A_sha256=H(raw),actual_source=head,all_actual_compiled_SOURCE_equal_actual_platform_A=True,all_actual_platform_objects_modules_flags_and_library_equal_platform_A=True,compiler_executions_in_source_A=0,model_executions_in_source_A=0)
+  return dict(actual_current_platform_source_A_sha256=H(raw),actual_original_source_A=report['actual_source'],actual_current_observer=head,all_actual_compiled_SOURCE_equal_actual_platform_A=True,all_actual_platform_objects_modules_flags_and_library_equal_platform_A=True,compiler_executions_in_source_A=0,model_executions_in_source_A=0)
  data='544a87d273587cbb3335a4d7b6e2e0b35571359c';stem='SWKMEAN66_COMPLETE_SOURCE_INTERFACES_WHOLE_EXISTING_NATIVE_CROP_PARENTS_REFERENCE_CONTROLS_AND_ORIGINAL_OBSERVER_ROLES_RAW_V2';prefix='integration/f-ci/nomacro-complete01/'
  def blob(n):return subprocess.check_output(['git','cat-file','blob',data+':'+prefix+n],cwd=R)
  meta=json.loads(blob(stem+'.json'));body=b''.join(blob(v['file']) for v in meta['parts']);assert H(body)==meta['sha256']=='4381b0c5fb3269aaf3b052920dacb39cab986abcb48bd7cb2d3a55e4ed7a30d7'

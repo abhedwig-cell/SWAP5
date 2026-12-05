@@ -1,0 +1,14 @@
+{
+  "status": "PERSISTED_RETAINED_BYTE_SCIENCE_READER_NOT_YET_EXECUTED",
+  "retained65_reader_sha256": "fa4b8b9ebc7f3dd0eb5df9cd83e123b4414f45888330426d5504d09818a5a0db",
+  "executed66_local_science_reader_sha256": "fb30171c253abfe2571de3b746646e634b770ede082b803106856325441ba739",
+  "draft_sha256": "57ee96570a3c183694c1b2d45a843e64c26721cbb8209f1b3b2c3c53542dfb16",
+  "literal_archive_path_adaptations": {
+    "H(Path(item['path']).read_bytes())": "H(a.get(a.absolute(item['path'])))",
+    "assert Path(item['path'])==build/name": "assert a.absolute(item['path'])==build_prefix+'/'+name",
+    "H(Path(q['commands'][0]['command'][-1]).read_bytes())": "H(a.get(a.absolute(q['commands'][0]['command'][-1])))",
+    "H(Path(q['commands'][1]['command'][2]).read_bytes())": "H(a.get(a.absolute(q['commands'][1]['command'][2])))"
+  },
+  "mathematical_acceptance_limits_changed": false,
+  "compiled_or_model_runs": 0
+}
