@@ -79,6 +79,7 @@ def main():
         if complete or pathlib.Path(source).name in {
             "mod_fmr_serialized_reference_backend.f90",
             "mod_fmr_production_application_bootstrap.f90",
+            "mod_ppa_wu05a6_rate_bundle.f90",
         }:
             visit(source)
         elif source not in seen:
