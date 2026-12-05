@@ -1810,7 +1810,7 @@ class DailyHost:
         from extended_drainage import enabled as extended_enabled,state_witness as extended_witness,validate_candidate as validate_extended
         from mean7_dispatch61 import enabled as mean7_enabled,validate_candidate as validate_mean7
         if committed and checkpoint and mean7_enabled(self.project):
-            validate_mean7((current.directory/'macro.bin').read_bytes(),budget,self.project)
+            validate_mean7((current.directory/'macro.bin').read_bytes(),{**budget,**solute_budget},self.project)
         if extended_enabled(self.project):
             budget['extended_drainage_state']=extended_witness(response.get('HYBRID_EXTENDED_DRAIN_STATE',[]),self.project,day)
             from extended_drainage import flux_witness as extended_flux_witness

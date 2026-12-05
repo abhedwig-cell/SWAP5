@@ -551,6 +551,8 @@ def validate_bundle(bundle, reference, project):
         if key == 'budget_source' and (lower or not meta['binding']['budget_retry']):
             continue
         if identity[key] != h.sha(h.APP / name):
+            from mean7_constituents61_host_bridge import compatible_source_file as mean7_compatible_source
+            if key=='host' and mean7_compatible_source(name,identity[key],project):continue
             from coefficient55_polish_source_bridge import compatible_source_file
             if key=='host' and compatible_source_file(name,identity[key],project):continue
             raise ValueError('Bundle source differs: ' + name)

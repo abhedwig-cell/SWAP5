@@ -15,12 +15,17 @@ def main():
  p=argparse.ArgumentParser()
  for name in ['inputs','reference-work','build','output']:p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--existing-bundle',type=Path);p.add_argument('--original-build-profile',type=Path)
+ p.add_argument('--retry-unpublished-first-day',action='store_true')
  p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--days',type=int,choices=[4],default=4);p.add_argument('--water-polish-policy');p.add_argument('--soil-table-policy',default=POLICY);a=p.parse_args()
  head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip();assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all','--ignored'],cwd=R)
  assert a.build.is_dir()
  if a.existing_bundle is None:assert not list(a.build.iterdir())
  else:
-  assert a.original_build_profile is not None and not (a.original_build_profile/'trajectory').exists(),'A completed/partial physical prefix requires explicit continuation, not a fresh rerun'
+  assert a.original_build_profile is not None
+  if a.retry_unpublished_first_day:
+   oldroot=a.original_build_profile/'trajectory'
+   assert oldroot.is_dir() and (oldroot/'daily.jsonl').read_bytes()==b'' and not list(oldroot.glob('accepted-column-*.zip'))
+  else:assert not (a.original_build_profile/'trajectory').exists(),'A completed/partial physical prefix requires explicit continuation, not a fresh rerun'
  a.output.mkdir();project=m.e.load(a.inputs,original_output=True,soil_table_policy=a.soil_table_policy,water_polish_policy=a.water_polish_policy)
  q=dict(status='RUNNING_RUNNING_BOUNDED_MEAN7_CONSTITUENT61_FEEDBACK_NOT_ADMITTED',actual_source=head,optimization=a.optimization,days=a.days,input_inventory=dict(project.input_inventory),bundle=str(a.build/'bundle'),labelled_mean7_and_constituent_software_fixture_not_historical_field_case=True,original_mean7_table_weather_and_non_SWP_inputs_retained=True,explicit_positive_CML_and_reactive_parameter_changes_declared=True,old_qualified_full_periods_reexecuted=0,commands=[],contexts=[],canonical_admission=False)
  save=lambda:(a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n',encoding='utf8')
@@ -38,8 +43,16 @@ def main():
    q['commands'].append(dict(command=list(map(str,cmd)),returncode=run.returncode,seconds=time.perf_counter()-started));save();run.check_returncode()
   else:
    prior=json.loads((a.original_build_profile/'RESULT.json').read_bytes())
-   assert prior['status']=='FAILED_BOUNDED_MEAN7_CONSTITUENT61_FEEDBACK_NOT_QUALIFIED' and prior['bundle']==str(a.existing_bundle) and prior['input_inventory']==dict(project.input_inventory) and len(prior['commands'])==1 and prior['commands'][0]['returncode']==0
-   q.update(actual_source=prior['actual_source'],actual_observer_source=head,bundle=str(a.existing_bundle),actual_original_failed_profile_sha256=H((a.original_build_profile/'RESULT.json').read_bytes()),actual_old_BUILD_sha256=H((a.existing_bundle/'BUILD.json').read_bytes()),compiler_executions_in_this_recovery=0,previous_model_days_executed=0,old_BUILD_or_source_rebound=False)
+   assert prior['status']=='FAILED_BOUNDED_MEAN7_CONSTITUENT61_FEEDBACK_NOT_QUALIFIED' and prior['bundle']==str(a.existing_bundle) and prior['input_inventory']==dict(project.input_inventory)
+   previous=0
+   if a.retry_unpublished_first_day:
+    assert project.age and prior['error']=="ValueError('Missing actual AGE61 cache receipt')" and prior['actual_BUILD_sha256']==H((a.existing_bundle/'BUILD.json').read_bytes())
+    oldstdout=(a.original_build_profile/'trajectory/original/donor.stdout').read_bytes()
+    assert oldstdout.count(b'HYBRID_DAY_RETURN')==1
+    previous=1;q['actual_unpublished_first_day_stdout_sha256']=H(oldstdout)
+    q['first_day_retry_selection']='Changed host/native-cache receipt interface before any durable primary acceptance; original failed private day retained, no qualified period replay'
+   else:assert len(prior['commands'])==1 and prior['commands'][0]['returncode']==0
+   q.update(actual_source=prior['actual_source'],actual_observer_source=head,bundle=str(a.existing_bundle),actual_original_failed_profile_sha256=H((a.original_build_profile/'RESULT.json').read_bytes()),actual_old_BUILD_sha256=H((a.existing_bundle/'BUILD.json').read_bytes()),compiler_executions_in_this_recovery=0,previous_model_days_executed=previous,old_BUILD_or_source_rebound=False)
    save()
   bundle=Path(q['bundle']);meta,_=m.validate_bundle(bundle,a.reference_work,project);q['actual_BUILD_sha256']=H((bundle/'BUILD.json').read_bytes());save()
   windows=[(2,4)]
