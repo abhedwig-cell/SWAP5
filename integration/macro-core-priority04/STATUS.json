@@ -2,8 +2,8 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "LOCAL_MATRIX_PHASE_SELECTED_PASS_ORIGINAL_GROUNDWATER_TOPOLOGY_REFUSAL",
-  "scope": "Explicit local-matrix-phase-v4physical option, original selected transfer/rollback/native qualification and independent integrated application; original full period remains refused.",
+  "status": "PORTABLE_BOUNDED_CORE_PASS_LOCAL_PHASE_OWN_INITIAL_FORWARD_GAP",
+  "scope": "Bounded dual-host common-arithmetic core/applications qualified; actual new-model original initialization refuses on first day. These are separate roles and no full application/release admission.",
   "invariants_affected": [
     1,
     2,
@@ -101,7 +101,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Quantify actual main/perched groundwater drainage response at the original disappearing gap, preserve temporal/mass/budget guards; continue bounded independent core/portable admission qualification without another full period replay.",
+  "next_action": "Use manual same-height hydraulic-head definitions to declare a common conservative wall exchange across partial saturation; prove equilibrium, zero-head/contact limits and tangent before changing production or repeating original prefix.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -1403,6 +1403,35 @@
         "groundwater_topology_jump_cm": 12.61181368479128
       }
     ],
-    "full_period_pass": false
+    "full_period_pass": false,
+    "fresh_original_initial": [
+      {
+        "optimization": "O0",
+        "fresh_original_accepted_to_days": 0.20214142135623747,
+        "original_first_day_complete": false,
+        "own65_66_reached": false,
+        "forward_zero_head_gap_cm_day": 0.016222516377450442,
+        "independent_contact_head_representation_gap_cm_day": 0.016222515932260397,
+        "source_owner_sha256": "a2b638629871fcbb1751b9c2b4705618f609dd634d3f3818dddc8feadcf86395",
+        "actual_refusal_native_seconds": 0.6420352999120951
+      },
+      {
+        "optimization": "O2",
+        "fresh_original_accepted_to_days": 0.20214142135623747,
+        "original_first_day_complete": false,
+        "own65_66_reached": false,
+        "forward_zero_head_gap_cm_day": 0.016222516377450442,
+        "independent_contact_head_representation_gap_cm_day": 0.016222515932260397,
+        "source_owner_sha256": "a2b638629871fcbb1751b9c2b4705618f609dd634d3f3818dddc8feadcf86395",
+        "actual_refusal_native_seconds": 0.37430400028824806
+      }
+    ]
+  },
+  "portable_bounded_core": {
+    "receipt": "integration/macro-complete01/PRIORITY04_PORTABLE_CORE_AND_OWN_INITIAL_RECEIPT.json",
+    "ci_source_head": "7d87e9a8ddb6c0be22203ce93163e0bf19882b06",
+    "ci_run_id": 47453693494,
+    "dual_host_actual_artifacts_verified": true,
+    "scope": "Existing v4representatives/independent application only, no original-initial qualification."
   }
 }

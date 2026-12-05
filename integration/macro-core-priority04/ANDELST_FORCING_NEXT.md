@@ -1,5 +1,25 @@
 # Original application forcing integration
 
+## Latest authority: actual own-original-initial gate and portable proof
+
+PRIORITY04_PORTABLE_CORE_AND_OWN_INITIAL_RECEIPT.json supersedes the progress
+statements below. Common-arithmetic portable core run47453693494at7d87e9a8dd
+actually passes Windows/Ubuntu O0/O2; all artifact bodies and exact own/native
+comparisons are read and verified. Earlier403bd6aCInegatives remain retained.
+
+The509701own-original-initial attempt273does NOT reach day1. It refuses at
+.20214142135623747days in both variants, not at the later transferred-context
+clock300.460. Actual diagnostic279reproduces node57zero-head stagnation. Frozen
+282proves a.0162225164cm/day gap caused by the candidate using different head
+representations on either side of local saturation in a partially wet cell.
+The full-wet-wall node33proof251did not cover this geometry. Do not repair a
+Jacobian for a discontinuous forward operator, inherit older65/66results for
+this model, or repeat a full period. No readiness/canonical admission claim.
+
+Next derive one common same-height hydraulic-head/contact operator from the
+manual equations, independently check equilibrium and all partial-contact limits,
+then qualify its tangent and selected original context before runtime promotion.
+
 ## Current recovery after local matrix phase qualification
 
 STATUS.json and PRIORITY04_LOCAL_MATRIX_PHASE_RECEIPT.json are current. The

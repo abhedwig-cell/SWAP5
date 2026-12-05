@@ -36,6 +36,8 @@ def main():
  for name in ('src/adapter/mod_fmr_macropore_restart_container.f90','src/adapter/mod_fmr_macropore_surface_restart_file.f90','src/runtime/mod_fmr_production_application_bootstrap.f90','src/runtime/mod_fmr_serialized_multiswap_runtime.f90','src/runtime/mod_fmr_serialized_reference_backend.f90','tests/macro_core/andelst_bootstrap_probe.inc','tests/macro_core/original_fixed_crop_forcing.f90','tests/macro_core/certified_native_controls.py','tests/macro_core/certified_original_period.py','tests/macro_core/inclusive_period_component.py','integration/macro-core-priority04/HARVEST_ENDPOINT_CONTRACT.md','integration/macro-core-priority04/CERTIFIED_NATIVE_CONTRACT.md'):
   files['source/'+name]=ROOT/name
  target=CENTRAL/(a.name+'_EVIDENCE.zip');manifest=[];bodies=set()
+ for name in ('tests/macro_core/portable_core.py','tests/macro_core/verify_portable_ci.py','tests/macro_core/package_portable_core.py','tests/macro_core/run.py','tests/macro_core/representative_core.py','tests/macro_core/groundwater_drainage_contract.inc','integration/macro-core-priority04/PORTABLE_CORE_CONTRACT.md','.github/workflows/optional-macro-core-portable.yml'):
+  files['source/'+name]=ROOT/name
  for name in ('tests/macro_core/matrix_phase_short.py','tests/macro_core/groundwater_topology_contract.py','tests/macro_core/package_matrix_phase.py','src/solver/mod_b111_profile_groundwater_projection.f90','integration/macro-core-priority04/GROUNDWATER_TOPOLOGY_CONTRACT.md'):
   files['source/'+name]=ROOT/name
  with zipfile.ZipFile(target,'x',zipfile.ZIP_DEFLATED,compresslevel=6)as z:

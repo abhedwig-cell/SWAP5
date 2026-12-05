@@ -41,3 +41,10 @@ groundwater-drainage response. Its local-phase qualification is therefore useful
 but does not settle this original multi-table case. The259/261refusals remain
 live acceptance-envelope limits, never inherited as PASS from the independent
 application. Canonical admission and all readiness judgments remain separate.
+
+Actual public response268confirms a nonvanishing DRAMET3jump. At h34=±1e-8cm,
+the actual scalar drainage changes from.082999999972618893to.10822362734220145
+cm/day: jump.025223627369582557cm/day. Actual signed DIVDRA preserves each
+scalar once; its largest nodal rate difference is.002278630221566148cm/day.
+Owner bytes before/after are exact. This affects the process response, not only
+the output coordinate. No drainage law, GWL metric or budget was changed.
