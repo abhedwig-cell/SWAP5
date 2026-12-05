@@ -1191,6 +1191,9 @@ end module plant_interface""")
     from mean7_dispatch61 import metadata as mean7_metadata
     mean7=mean7_metadata(project)
     if mean7 is not None:build_identity['mean7_constituents61' if project.solute or project.age else 'mean7_table60']=mean7
+    from mean7_crop63 import project_selection as crop63_selection
+    crop63=crop63_selection(project)
+    if crop63 is not None:build_identity['mean7_crop63']=crop63
     coefficient=coefficient_metadata(project)
     if coefficient is not None:build_identity['external_coefficient55']=coefficient
     from coefficient55_water_polish import metadata as coefficient_polish_metadata

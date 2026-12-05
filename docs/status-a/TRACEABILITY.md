@@ -1,5 +1,64 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Bounded crop63 four-host science; admission pending (2026-12-05)
+
+The selected crop/root/heat mean7 composition now has56 Windows/Ubuntu O0/O2
+contexts,224 primary days and56 exact full-native plus original-output cold
+windows across harvest. Actual WOFOST root biomass grows in28 contexts; simple
+phenology/root extension is active in28. Dry drought and wet WOFOST oxygen
+feedback are measured. Maximum daily and every-prefix water error is
+7.734528e-11cm; daily CDE error is4.6519406e-13mg/cm2. Four genuine native controls,
+eight coherent nonfinite WRT/LAI refusals and six early source refusals pass.
+
+Receipt427926b2dd2d binds independent reads of original retained raw datafcfa08777fff.
+Original e717/4ef/954 producer identities, the stress-inactive counterexample,
+zero-dry-export observer failures and their no-primary-replay completions remain
+separate. Two original wet prototypes retain their original BUILD; current
+read-only-guard cold proofs establish their bounded adoption. Fourteen public
+contexts provide112 native endpoints and56 separate one-day trials. No whole
+heat-energy/PDE, WOFOST/oxygen physiology or chemically active plant-uptake claim
+is added. Hupsel1096 daily9.99765498e-11cm and stronger-prefix failure
+2.6692277665e-10cm remain unchanged. Global completion is PARTIAL / UNKNOWN;
+whole science NOT_QUALIFIED. Crop63 canonical admission still requires actual
+current gates, genuine merge identities and complete original CI custody.
+
+## Active crop63 interfaces and original stress counterexample (2026-12-05)
+
+Thermal62 remains boundedly admitted at b55c81c0e1f9a23c02f519f166abfbf492c02b8f.
+Crop63 has two active Windows O0 prototypes with exact full-native and original
+output cold continuation across harvest, measured growth and uptake, independent
+root-concentration dimensions and wet WOFOST oxygen feedback. Current coherent
+nonfinite WOFOST WRT/LAI refusals and two exact current-guard cold windows pass;
+the original nonfinite acceptance remains retained. This read-only guard changes
+no crop equation or native layout.
+
+The first dry corner closed water and cold state but had zero drought reduction;
+its stress assertion failed and is retained. The next explicit software fixture
+selects GWLI=-7000cm within the original range, changing only seven swap.swp
+files. Weather, soil, crop thresholds and compensation stay original. Actual
+measured stress is still required. Evidence data5e8e478e6156 retains the original
+counterexample and revised manifest5e464d13a563; data8d223c33b521 retains the guard
+and original gap; dataDDD99E760228 retains original prototypes. The joint
+Windows/Ubuntu O0/O2 C selection is not a qualification or canonical admission.
+Global closure remains PARTIAL_DENOMINATOR_UNKNOWN / NOT_QUALIFIED; no
+SWTILL1/SWBOTB9 selection exists. Recovery is the versioned crop63 test selection.
+
+## Actual thermal62 admission; crop63 source preflight (2026-12-05)
+
+Thermal62 is boundedly admitted at b55c81c0e1f9a23c02f519f166abfbf492c02b8f
+through PR1858, with actual C/S/M PUBLIC and ordinary PUBLICATION, all15 PR
+workflows/29 original success logs and all4 canonical workflows/5 original logs.
+The original first-merge F-SI35 refusal remains retained. Admission data44a2e914324f
+and receipt6082c54a5e1c preserve the exact scope; global closure remains PARTIAL /
+UNKNOWN and whole science NOT_QUALIFIED. No SWTILL1/SWBOTB9 selection exists.
+
+Crop63 first selects source interfaces and active simple/WOFOST prototypes with
+root uptake, temperature, stress and cold continuation across a future crop event.
+The actual Root28 admission63a6b5741dbd has a separate corrected reference scope;
+its mass/volume module claim does not silently qualify the new mean7 coupling.
+Explicit labelled software fixtures are not field calibration. No new crop model
+period or broad campaign has run; prospective selection remains unqualified.
+
 ## Bounded thermal62 science qualified; current admission pending (2026-12-05)
 
 Original mean7 water, conservative CDE, Freundlich/active-decay CDE and AGE now
