@@ -16,12 +16,13 @@ FIELDS=('head1','head2','dz1','dz2','theta1','theta2','warm_K1','warm_K2','floor
 BLOCK="""   block
       use iso_fortran_env,only:int64
       use MOD_grid,only:dz
-      use MOD_MvG,only:watcon,hconduc,hconode_vsmall
+      use MOD_MvG,only:watcon,hconduc,hconode_vsmall,fl_use_tables
       use MOD_swap_base,only:swfrost
       real(8),external::hcomean
       real(8)::w67(2),k67(2,3),v67(19)
       integer::old_frost67,j67,u67
       if(numnod/=34)error stop 'Unexpected original67 parameter grid'
+      if(fl_use_tables)error stop 'Original67 constitutive parameter probe requires the actual analytic node-law branch'
       old_frost67=swfrost
       if(old_frost67/=0)error stop 'Original67 control must retain its warm input identity'
       swfrost=1
@@ -70,7 +71,7 @@ def main():
  prep_raw=(a.provider/'PREPARED.json').read_bytes();assert H(prep_raw)=='a2f529bc5d69c9e15bdda4c7aeb643a48685b50e10c2c1fce9eb639faf8a2da5'
  identity=build['identity'];compiler=shutil.which('gfortran');assert compiler and H(Path(compiler).read_bytes())==identity['compiler_sha256']
  assert '-'+a.optimization in identity['donor_flags']
- q=dict(status='RUNNING_ORIGINAL67_MEAN7_FROST_FUNCTION_PARAMETER_PROBE_NOT_ACTIVE_FROST_MODEL',actual_observer_source=head,actual_executed_controller_sha256=H(Path(__file__).read_bytes()),actual_original_model_producer=prior['actual_source'],actual_original_BUILD_sha256=H(build_raw),actual_original_profile_sha256=H(prior_raw),actual_original_native_observer_sha256=H(old_raw),optimization=a.optimization,actual_original_qualified_archive_adoption=pin,parameter_context_is_original_zero_day_initialization_not_active_Frost_or_checkpoint_restore=True,original_input_inventory=prior['input_inventory'],original_input_SWFROST_unchanged=0,probe_only_temporarily_sets_global_SWFROST_1_and_restores=True,original_uninstrumented_SOURCE_or_BUILD_rebound=False,active_frost_application_or_restart_qualified=False,reference_correction_or_reduction_formula_invented=False,physical_model_days=0,commands=[])
+ q=dict(status='RUNNING_ORIGINAL67_MEAN7_FROST_FUNCTION_PARAMETER_PROBE_NOT_ACTIVE_FROST_MODEL',actual_observer_source=head,actual_executed_controller_sha256=H(Path(__file__).read_bytes()),actual_original_model_producer=prior['actual_source'],actual_original_BUILD_sha256=H(build_raw),actual_original_profile_sha256=H(prior_raw),actual_original_native_observer_sha256=H(old_raw),optimization=a.optimization,actual_original_qualified_archive_adoption=pin,parameter_context_is_original_zero_day_initialization_not_active_Frost_or_checkpoint_restore=True,actual_analytic_constitutive_branch_asserted_before_probe=True,original_input_inventory=prior['input_inventory'],original_input_SWFROST_unchanged=0,probe_only_temporarily_sets_global_SWFROST_1_and_restores=True,original_uninstrumented_SOURCE_or_BUILD_rebound=False,active_frost_application_or_restart_qualified=False,reference_correction_or_reduction_formula_invented=False,physical_model_days=0,commands=[])
  save=lambda:(a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n',encoding='utf8')
  save()
  def run(cmd,role,**kw):
