@@ -117,3 +117,15 @@ Post-Status-A additions are recorded in [Post-Status-A current canonical state](
 Future design documents may describe some of these areas in more detail. Such design intent must not be cited as evidence that the functionality is present or admitted now. When future work is admitted, update the current Status-A successor authority and traceability map rather than retroactively rewriting historical documents.
 
 See [SWAP5 Status-A current status](CURRENT_STATUS.md) for the admitted current boundary.
+
+## Active original mean7 Snow interface work after canonical66
+
+Work67 is an active source/state/forcing composition investigation, not a general
+restructuring or blanket requalification. Its original-function Frost observation
+requires a separate reference contract; no reduction formula, ice inventory,
+whole heat/PDE claim or automatic original-defect exclusion is introduced.
+Independent Snow work continues using existing complete state owners, with new
+B/C periods selected only after the actual interface delta is established.
+SWTILL1 with SWBOTB9 is explicitly excluded by the user and is not migration
+backlog; it selects zero model and negative periods.
+

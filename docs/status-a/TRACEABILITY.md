@@ -2610,3 +2610,26 @@ Qualification receipt: integration/f-ci/nomacro-complete01/COEFFICIENT57_QUALIFI
 Process57 canonical admission completed: PR1850, actual merge e3ec4954002fdb4e2e33f6315ccd156981a76cdf. Receipt COEFFICIENT57_MERGE_RECEIPT_V1.json is retained in data244933cbd6c15ba454f34bb7332114f684400ae6, SHA2568eb6c37a1d5031a4cf7d85905c6c8aedb988f7058891db10fac04c11553544fe. Actual C/S/M PUBLIC and ordinary Python PUBLICATION gates pass; 15 PR workflows/30 original job logs and4 canonical workflows/5 original job logs pass, with genuine signed C/S/M source/tree custody. Earlier pending records remain point-in-time observations. The bounded1830-day/88-cold selection is admitted; global functional denominator and whole scientific equivalence remain unknown/not qualified, and fixed RC3 scope is unchanged.
 
 Calendar58 begins from that genuine canonical parent. Its descriptor is present but not dispatched or scientifically qualified. Prospective selectionV2 distinguishes monthly/regular output bookkeeping from NPRINTDAY-dependent physical timestep subdivision; FLPRINTDT remains explicitly date gated. New native/event/public interface tests are required before admission. No58 compiler or model executions have occurred. SWTILL1/SWBOTB9 remains excluded.
+
+## Current mean7 crop/boundary66 admission and prospective67 evidence
+
+Actual canonical source `eb778d199e00657812c506381ec7f8a569863f6f` is admitted
+by PR1862. `SWKMEAN66_MERGE_RECEIPT_V1.json` has SHA256
+`2ee957f3aadaa9ff05ce5a871bbc7349ac7655a0b2bda16cdef76f9ffc2ab6b6` in data
+`076d4bab0e510d51cc36af163ec26a361456d5b6`. The original qualified science
+remains at `7e108df2f6e241126fefa564acb3928bc8c49b8e`, with its original
+pending-admission role preserved. The final receipt reads genuine signed C/S/M,
+all six local gates,38 original successful HTTP job logs,137 accepted raw parts
+(6003759264 bytes) and separate original failures. No old producer or reader is
+renamed to the new HEAD.
+
+Prospective67 data `92fc7391c16910fc063bc4736a53882b38d95884` preserves
+`SWKMEAN67_ORIGINAL_FROST_MEAN7_PARAMETER_INTERFACE_A_OBSERVATION_V1.json`
+(SHA2569438641b2f34cd0509308df5070f29d1d0efce02c7c7b2b73ab7dd6a572738c8).
+Its warm original model source remains0665a719; probe compilation sources85c644c7
+andb79986af and the original failed O0 observer retain separate roles. Four
+compile/link commands and two zero-day initializations establish only the stated
+function-parameter observation, with zero primary days. No active-Frost or Snow
+application admission follows from it. All paths above are under
+`integration/f-ci/nomacro-complete01/`.
+

@@ -1546,3 +1546,17 @@ Qualification receipt: integration/f-ci/nomacro-complete01/COEFFICIENT57_QUALIFI
 Process57 canonical admission completed: PR1850, actual merge e3ec4954002fdb4e2e33f6315ccd156981a76cdf. Receipt COEFFICIENT57_MERGE_RECEIPT_V1.json is retained in data244933cbd6c15ba454f34bb7332114f684400ae6, SHA2568eb6c37a1d5031a4cf7d85905c6c8aedb988f7058891db10fac04c11553544fe. Actual C/S/M PUBLIC and ordinary Python PUBLICATION gates pass; 15 PR workflows/30 original job logs and4 canonical workflows/5 original job logs pass, with genuine signed C/S/M source/tree custody. Earlier pending records remain point-in-time observations. The bounded1830-day/88-cold selection is admitted; global functional denominator and whole scientific equivalence remain unknown/not qualified, and fixed RC3 scope is unchanged.
 
 Calendar58 begins from that genuine canonical parent. Its descriptor is present but not dispatched or scientifically qualified. Prospective selectionV2 distinguishes monthly/regular output bookkeeping from NPRINTDAY-dependent physical timestep subdivision; FLPRINTDT remains explicitly date gated. New native/event/public interface tests are required before admission. No58 compiler or model executions have occurred. SWTILL1/SWBOTB9 remains excluded.
+
+## Current original mean7 state ownership
+
+Canonical66 (`eb778d199e00657812c506381ec7f8a569863f6f`, PR1862) composes
+immutable original MOD_Kavg_Szym parameters with the existing crop/root, thermal,
+groundwater and constituent owners. It adds no physical inventory and changes
+no production SRC, tools or original reference tree. Current67 work must reuse
+the complete existing Snow thermal/native owner, including its previous accepted
+thermal coefficients; a selector change alone cannot establish that interface.
+Original Frost is a temperature-dependent hydraulic reduction and boundary
+mechanism here, not a newly added ice store or complete phase-change energy PDE.
+Its mean7 reference-interface question is kept separate from independent Snow
+functional work. No general native-schema rewrite is selected.
+
