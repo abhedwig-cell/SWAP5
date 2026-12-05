@@ -4,6 +4,7 @@ on:
     branches: [codex/nomacro-mean7-crop63-portable]
 permissions:
   contents: read
+  actions: read
 jobs:
   qualify:
     runs-on: ubuntu-26.04
@@ -29,11 +30,18 @@ jobs:
             !/integration/**/*.zip.part*
             !/integration/**/*.tar*
             !/research/**/*.tar*
-      - name: Fresh original providers and selected crop root heat A B C interfaces
-        run: python -B tests/nomacro_drainage/mean7_crop63_portable.py --optimization ${{ matrix.optimization }} --output "$RUNNER_TEMP/mean7-crop63"
+      - name: Restore exact retained original prefix, including failure roles
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47503882645
+          name: original-mean7-crop63-${{ matrix.optimization }}
+          path: ${{ runner.temp }}/mean7-crop63
+      - name: Validate original bytes and toolchain then complete selected crop interfaces
+        run: python -B tests/nomacro_drainage/mean7_crop63_portable.py --optimization ${{ matrix.optimization }} --resume-output "$RUNNER_TEMP/mean7-crop63" --output "$RUNNER_TEMP/mean7-crop63-resumed"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: original-mean7-crop63-${{ matrix.optimization }}
-          path: ${{ runner.temp }}/mean7-crop63
+          path: ${{ runner.temp }}/mean7-crop63-resumed
           retention-days: 30

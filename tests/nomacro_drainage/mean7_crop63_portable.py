@@ -1,7 +1,7 @@
-"""Fresh Ubuntu providers and explicitly selected joint crop63 composition."""
+"""Provider-bound Ubuntu crop63; explicit exact original-prefix reuse when selected."""
 from pathlib import Path
 from contextlib import ExitStack
-import argparse,hashlib,json,os,subprocess,sys,time,traceback
+import argparse,hashlib,json,os,struct,subprocess,sys,time,traceback
 R=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(R/'app/hybrid_water'),str(R/'tests/nomacro_drainage')]
 from optional_selector33_archives import Archive
@@ -14,10 +14,11 @@ DATA='ddd99e760228a509ee29abe1379d6508225555e3'
 STEM='SWKMEAN63_ORIGINAL_INPUTS_SOURCE_REFUSALS_AND_FIRST_ACTIVE_CROP_ROOT_NATIVE_PUBLIC_PROTOTYPES_RAW_V1'
 DELTA='5e8e478e615690641415e056889f77bde56a2c3a'
 DELTA_STEM='SWKMEAN63_ORIGINAL_STRESS_INACTIVE_COUNTEREXAMPLE_AND_LABELLED_DRY_INPUT_DELTA_RAW_V3'
+RESUME_DATA='f8b06e42a30a82b5d0f98a4b23319d7dd85897df'
 
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--optimization',choices=('O0','O2'),required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--optimization',choices=('O0','O2'),required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--resume-output',type=Path);a=p.parse_args()
  assert sys.platform.startswith('linux') and not a.output.exists();a.output.mkdir()
  head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip()
  assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all','--ignored'],cwd=R)
@@ -36,15 +37,44 @@ def main():
   workflow='.github/workflows/nomacro-mean7-crop63.yml';assert workflow in os.environ['GITHUB_WORKFLOW_REF']
   (a.output/'actual-workflow.yml').write_bytes((R/workflow).read_bytes());(a.output/'actual-source.txt').write_text(head+'\n')
   source=a.output/'source';source.mkdir();capture(R,head,source/'actual-producer-source.zip',source/'actual-producer-source-inventory.json',scopes=('app','src','tools','tests'))
-  provider=a.output/'original-provider';prepared=user_prepare.prepare(provider);assert prepared['original_model_executions']==0;user_prepare.validate(provider)
+  original=None
+  if a.resume_output:
+   custody=json.loads((GitArchiveSource(R,RESUME_DATA)/('SWKMEAN63_UBUNTU_'+a.optimization+'_ORIGINAL_HTTP_CUSTODY_V1.json')).read_bytes())
+   assert custody['actual_source']=='4ef62f267b2b37be99aa9403f7cb84342202d55e' and custody['run_id']==47503882645
+   for name,pin in custody['members'].items():
+    target=a.resume_output/name
+    assert target.resolve().is_relative_to(a.resume_output.resolve()) and not target.is_symlink() and target.is_file()
+    assert target.stat().st_size==pin['bytes'] and H(target.read_bytes())==pin['sha256']
+    # Artifact transport keeps bytes but does not keep executable permission.
+    # Restore execution only for actual retained ELF executable/shared images.
+    with target.open('rb') as f:header=f.read(18)
+    if header[:4]==b'\x7fELF' and len(header)==18 and struct.unpack_from('<H',header,16)[0] in (2,3):target.chmod(target.stat().st_mode|0o100)
+   original=json.loads((a.resume_output/'PORTABLE.json').read_bytes())
+   assert original['actual_source']==custody['actual_source'] and original['optimization']==a.optimization
+   assert not subprocess.check_output(['git','diff','--name-only',original['actual_source'],head,'--','app','src','tools','reference'],cwd=R)
+   provider=a.resume_output/'original-provider'
+   assert str(provider) in original['commands'][-1]['command']
+   q['explicit_original_prefix']=dict(data=RESUME_DATA,run=47503882645,original_source=original['actual_source'],artifact_id=custody['original_artifact_id'],original_HTTP_zip_sha256=custody['sha256'],all_original_member_hashes_exact=True,original_BUILD_native_source_roles_unchanged=True)
+  else:
+   provider=a.output/'original-provider';prepared=user_prepare.prepare(provider);assert prepared['original_model_executions']==0
+  user_prepare.validate(provider)
   raw=(provider/'PREPARED.json').read_bytes();prep=json.loads(raw);q['actual_PREPARED_sha256']=H(raw)
   sources={}
   for name,pin in SOURCE_LF.items():
    raw=(provider/'build/swap-selected'/name).read_bytes();assert H(raw.replace(b'\r\n',b'\n'))==pin
    assert H(raw)==prep['provider_files']['build/swap-selected/'+name];sources[name]=dict(raw_sha256=H(raw),LF_sha256=pin)
-  proof=a.output/'fresh-numeric-provider-proof.json';proof.write_text(json.dumps(dict(status='FRESH_LINUX_PROVIDER_EXACT_ORIGINAL_MEAN7_NUMERIC_SOURCE_LF_BINDING_NO_OLD_OBJECT_REUSE',actual_source=head,actual_PREPARED_sha256=q['actual_PREPARED_sha256'],actual_numeric_sources=sources),indent=2)+'\n')
-  work=a.output/'numeric-A-build';work.mkdir();evidence=a.output/'numeric-A';evidence.mkdir()
-  run([sys.executable,'-B',R/'tests/nomacro_drainage/mean7_table60_module.py','--provider',provider,'--build',work,'--evidence',evidence,'--optimization',a.optimization,'--portable-provider-proof',proof],'fresh-actual-lookup-object-A',180)
+  if original:
+   assert q['actual_PREPARED_sha256']==original['actual_PREPARED_sha256']
+   from mean7_crop63_numeric_prefix_science import observe as numeric_prefix
+   class OriginalRead:
+    def get(self,name):return (a.resume_output/name).read_bytes()
+   inherited=numeric_prefix(OriginalRead(),original['actual_source'],a.optimization)
+   q['exact_original_numeric_A_independent_read']=inherited
+   (a.output/'original-numeric-A-independent-read.json').write_text(json.dumps(inherited,indent=2)+'\n')
+  else:
+   proof=a.output/'fresh-numeric-provider-proof.json';proof.write_text(json.dumps(dict(status='FRESH_LINUX_PROVIDER_EXACT_ORIGINAL_MEAN7_NUMERIC_SOURCE_LF_BINDING_NO_OLD_OBJECT_REUSE',actual_source=head,actual_PREPARED_sha256=q['actual_PREPARED_sha256'],actual_numeric_sources=sources),indent=2)+'\n')
+   work=a.output/'numeric-A-build';work.mkdir();evidence=a.output/'numeric-A';evidence.mkdir()
+   run([sys.executable,'-B',R/'tests/nomacro_drainage/mean7_table60_module.py','--provider',provider,'--build',work,'--evidence',evidence,'--optimization',a.optimization,'--portable-provider-proof',proof],'fresh-actual-lookup-object-A',180)
   inputs=a.output/'inputs';inputs.mkdir()
   with ExitStack() as stack:
    archive=Archive(GitArchiveSource(R,DATA),STEM,stack);raw=archive.get('actual-inputs/INPUTS.json');manifest=json.loads(raw)
@@ -63,8 +93,10 @@ def main():
    (inputs/'INPUTS.json').write_bytes(raw)
   assert len(manifest['cases'])==14;q['original_input_data']=DATA;q['explicit_dry_input_delta_data']=DELTA;q['actual_revised_input_manifest_sha256']=H(raw);save()
   builds=a.output/'builds';builds.mkdir()
-  run([sys.executable,'-B',R/'tests/nomacro_drainage/mean7_crop63_campaign.py','--inputs',inputs,'--reference-work',provider,'--build-root',builds,'--output',a.output/'campaign','--optimization',a.optimization],'fourteen-new-joint-crop-root-heat-constituent-contexts',4800)
-  q.update(status='FOURTEEN_FRESH_UBUNTU_CROP63_CONTEXTS_NATIVE_POINT_LAWS_STRESS_COLD_AND_PUBLIC_PASS_NOT_ADMITTED',new_primary_days=56,own_cold_windows=14,selected_public_one_day_trials_separate=12,whole_heat_energy_PDE_equivalence='NOT_QUALIFIED',whole_oxygen_physics='NOT_QUALIFIED')
+  extra=['--resume-campaign',a.resume_output/'campaign'] if original else []
+  run([sys.executable,'-B',R/'tests/nomacro_drainage/mean7_crop63_campaign.py','--inputs',inputs,'--reference-work',provider,'--build-root',builds,'--output',a.output/'campaign','--optimization',a.optimization,*extra],'fourteen-joint-crop-root-heat-constituent-contexts',4800)
+  campaign=json.loads((a.output/'campaign/CAMPAIGN.json').read_bytes())
+  q.update(status='FOURTEEN_UBUNTU_CROP63_CONTEXTS_EXPLICIT_ORIGINAL_PREFIX_REUSE_NATIVE_POINT_LAWS_STRESS_COLD_PUBLIC_PASS_NOT_ADMITTED',new_primary_days=campaign['new_primary_days'],inherited_primary_days=campaign['inherited_primary_days'],new_own_cold_windows=campaign['new_own_cold_windows'],new_public_one_day_trials_separate=campaign['public_one_day_trials_separate'],whole_heat_energy_PDE_equivalence='NOT_QUALIFIED',whole_oxygen_physics='NOT_QUALIFIED')
  except Exception as error:q.update(status='FAILED_OR_CENSORED_PORTABLE_CROP63_ACTUAL_ROLES_RETAINED_NOT_QUALIFIED',error=repr(error),traceback=traceback.format_exc());raise
  finally:save()
  print(q['status'],a.optimization,flush=True)

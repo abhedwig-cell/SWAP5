@@ -29,6 +29,12 @@ def main():
         actual_input_manifest_sha256=H(raw),contexts=[],commands=[],new_primary_days=0,inherited_primary_days=0,
         new_own_cold_windows=0,public_one_day_trials_separate=0,old_qualified_periods_reexecuted=0,
         historical_field_calibration=False,canonical_admission=False)
+ q['selected_case_names']=[v['name'] for v in cases]
+ if resumed:
+  q['contexts']=list(resumed['contexts'])
+  q['inherited_primary_days']=4*len(q['contexts'])
+  q['original_resume_campaign']=str(a.resume_campaign)
+  q['original_resume_campaign_sha256']=H((a.resume_campaign/'CAMPAIGN.json').read_bytes())
  save=lambda:(a.output/'CAMPAIGN.json').write_text(json.dumps(q,indent=2)+'\n')
  save()
  def run(script,args,role,cap):
@@ -48,9 +54,7 @@ def main():
    completed=[c for c in resumed['contexts'] if c['name']==name] if resumed else []
    if completed:
     assert len(completed)==1
-    original=completed[0]
-    q['contexts'].append(dict(original,role='EXACT_COMPLETED_PRIOR_CROP63_CONTEXT_RETAINED_WITH_ORIGINAL_SOURCE',original_role=original['role']))
-    q['inherited_primary_days']+=4;save();continue
+    save();continue
    reuse={'water-simple-log81-numerical-wet':('simple','mean63-simple-lognum-wet-O0-prototype-v1','mean63-current-guard-simple-own-cold-v1'),
           'water-wofost-ordinary-numerical-wet':('wof','mean63-wof-ordinary-num-wet-O0-prototype-v1','mean63-current-guard-own-cold-v1')}
    if a.reuse_prototypes and a.optimization=='O0' and name in reuse:
@@ -87,7 +91,9 @@ def main():
    if name=='water-wofost-ordinary-numerical-wet':
     run('mean7_crop63_native_controls.py',['--inputs',inputs,'--reference-work',a.reference_work,'--build',build/'bundle','--profile',profile,'--probe',probe,'--output',a.output/(name+'-coherent-native-controls')],name+'-coherent-native-controls',120)
     assert json.loads((a.output/(name+'-coherent-native-controls')/'RESULT.json').read_bytes())['status']=='ACTUAL_CROP63_NONFINITE_CROP_NATIVE_REFUSALS_PASS_ZERO_MODEL_DAYS'
-   q['contexts'].append(dict(name=name,role='NEW_CURRENT_SOURCE_PRIMARY_NATIVE_INDEPENDENT_POINT_LAWS_AND_COLD',profile=str(profile),actual_source=head));save()
+   actual=json.loads((profile/'RESULT.json').read_bytes())
+   q['contexts'].append(dict(name=name,role='ORIGINAL_PRIMARY_RETAINED_NEW_MISSING_COLD_AND_SCIENCE_COMPLETED' if extra else 'NEW_CURRENT_SOURCE_PRIMARY_NATIVE_INDEPENDENT_POINT_LAWS_AND_COLD',
+          profile=str(profile),actual_source=actual['actual_source'],actual_observer=head,actual_BUILD_sha256=actual['actual_BUILD_sha256']));save()
    print('CROP63_CONTEXT_PASS',a.optimization,name,flush=True)
   q['status']='SELECTED_CROP63_JOINT_CORNERS_NATIVE_POINT_LAWS_STRESS_COLD_AND_PUBLIC_PASS_NOT_ADMITTED'
  except Exception as error:q.update(status='FAILED_OR_CENSORED_SELECTED_CROP63_COHORT_ACTUAL_ROLES_RETAINED',error=repr(error),traceback=traceback.format_exc());raise
