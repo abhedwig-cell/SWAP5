@@ -17,6 +17,11 @@ def main():
  for label,path in list(files.items()):
   if path.name!='result.json':continue
   d=json.loads(path.read_text())
+  for record in d.get('records',[]):
+   for name,expected in record.get('inputs',{}).items():
+    source=ROOT/name
+    assert source.is_file()and sha(source)==expected,name
+    files['producer/'+expected+'/'+source.name]=source
   for row in d.get('objects',[]):
    name=row.get('compiled_snapshot')
    if not name:continue
@@ -42,7 +47,7 @@ def main():
   files['source/'+name]=ROOT/name
  for name in ('tests/macro_core/matrix_phase_short.py','tests/macro_core/groundwater_topology_contract.py','tests/macro_core/package_matrix_phase.py','src/solver/mod_b111_profile_groundwater_projection.f90','integration/macro-core-priority04/GROUNDWATER_TOPOLOGY_CONTRACT.md'):
   files['source/'+name]=ROOT/name
- for name in ('tests/macro_core/certified_final_window.py','tests/macro_core/hydraulic_grid_check.py'):
+ for name in ('tests/macro_core/certified_final_window.py','tests/macro_core/hydraulic_grid_check.py','tests/macro_core/package_hydraulic_full.py','tests/macro_core/canonical_feedback.py','tests/macro_core/canonical_bootstrap.py'):
   files['source/'+name]=ROOT/name
  with zipfile.ZipFile(target,'x',zipfile.ZIP_DEFLATED,compresslevel=6)as z:
   for name,path in sorted(files.items()):
