@@ -22,11 +22,12 @@ METHOD_SOURCE='9c66689e7e43e70b86b7dbf36eb6a93955b33e31'
 RECEIPT_SHA256='7c11aef7290f7d25e2ce4b5f2b04a7f2c5ae2d5da21ab286f2e21a9a9ae0082a'
 SCIENCE_ARCHIVE='SWKMEAN62_QUALIFIED_INDEPENDENT_SCIENCE_SOURCE_INHERITANCE_AND_ORIGINAL_OBSERVER_FAILURE_CUSTODY_RAW_V5'
 SCIENCE_SHA256='f5285362c0a1c0adc0a67629d5f1ead958186ef1bcfa607f45f944d46ed17663'
-SEALED='97dad5151e156f68565f359d75ecbedf2c1aeb45'
+SEALED='0000000000000000000000000000000000000000'
 H=lambda b:hashlib.sha256(b).hexdigest();git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
 FCI='.github/workflows/fci-canonical.yml'
 FROSS='.github/workflows/fci96-fross12-postimage-preservation.yml'
 FROSS_CACHE='.github/workflows/fci107-rossfast-transform-cache-admission.yml'
+FROSS_CACHE_MOVING_BLOCK='          moving_preservation=()\n          if [[ "$(git rev-parse HEAD^1:src/solver/mod_soil_water_solver_contract.f90)" == "$(git rev-parse HEAD:src/solver/mod_soil_water_solver_contract.f90)" ]]; then\n            moving_preservation=(env PPA_WU05B_MOVING_CANONICAL_PRESERVATION=1)\n          fi\n'
 SELECTION_RECORD='integration/f-ci/nomacro-complete01/SWKMEAN62_PR1857_CHECKOUT_CAPACITY_CORRECTION_TEST_SELECTION_V1.json'
 SUPPORT='tests/support/augment_bartholomeus_backend_sources.py'
 SUPPORT_DEPENDENCY_ADDITION='            "mod_ppa_wu05a6_rate_bundle.f90",\n'
@@ -50,7 +51,10 @@ def inherited_tree():
  assert actual_fross.count(FROSS_CHECKOUT_ADDITION.encode())==1 and actual_fross.replace(FROSS_CHECKOUT_ADDITION.encode(),b'',1)==old_fross,'Changed FROSS workflow beyond exact partial sparse checkout capacity correction'
  actual_cache=git('cat-file','blob','HEAD:'+FROSS_CACHE);old_cache=git('cat-file','blob',PARENT+':'+FROSS_CACHE)
  assert actual_cache.count(FROSS_CHECKOUT_ADDITION.encode())==1 and actual_cache.count(repr(SELECTION_RECORD).encode())==1
- assert actual_cache.replace(FROSS_CHECKOUT_ADDITION.encode(),b'',1).replace(repr(SELECTION_RECORD).encode(),b"'integration/f-ci/F-CI107_STATUS.json'",1)==old_cache,'Changed FCI107 beyond exact sparse checkout and existing fresh work-unit selection default'
+ normalized_cache=actual_cache.replace(FROSS_CHECKOUT_ADDITION.encode(),b'',1).replace(repr(SELECTION_RECORD).encode(),b"'integration/f-ci/F-CI107_STATUS.json'",1)
+ assert normalized_cache.count(FROSS_CACHE_MOVING_BLOCK.encode())==1 and normalized_cache.count(b'"${moving_preservation[@]}" ')==1
+ normalized_cache=normalized_cache.replace(FROSS_CACHE_MOVING_BLOCK.encode(),b'',1).replace(b'"${moving_preservation[@]}" ',b'',1)
+ assert normalized_cache==old_cache,'Changed FCI107 beyond exact checkout, fresh selection and existing doubly checked moving-parent owner routing'
  actual,old=git('cat-file','blob','HEAD:'+FCI),git('cat-file','blob',PARENT+':'+FCI)
  assert actual.count(HOOK.encode())==actual.count(ARTIFACT.encode())==1 and actual.replace(HOOK.encode(),b'          ',1).replace(ARTIFACT.encode(),b'',1)==old,'Changed canonical workflow beyond exact current-owner dispatch/artifact'
 
