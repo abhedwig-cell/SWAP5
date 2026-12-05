@@ -2,7 +2,7 @@
 import argparse,hashlib,importlib.util,json,os,re,shutil,subprocess,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-FC=Path(os.environ.get('FC') or shutil.which('gfortran') or 'C:/msys64/ucrt64/bin/gfortran.exe')
+FC=Path(shutil.which(os.environ.get('FC') or 'gfortran') or os.environ.get('FC') or 'C:/msys64/ucrt64/bin/gfortran.exe')
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def command(args,cwd,timeout=20):
     start=time.monotonic();env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1')
