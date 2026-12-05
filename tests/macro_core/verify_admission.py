@@ -18,6 +18,7 @@ HOOK='''          if [[ -f tests/macro_core/verify_admission.py ]]; then
             python3 -B tests/macro_core/verify_admission.py --output "$RUNNER_TEMP/modular-feedback/macro-core-admission"
           el'''
 OLD='          if [[ -f tests/hupsel51/verify_successor.py ]]; then'
+ARTIFACT='            ${{ runner.temp }}/modular-feedback/macro-core-admission/**\n'
 METADATA={PREFIX+n for n in ('STATUS.json','CANONICAL_ADMISSION_RECEIPT.json','PR1855_CI_CUSTODY.json','ADMISSION_RECOVERY.md')}
 H=lambda b:hashlib.sha256(b).hexdigest()
 def git(*a):return subprocess.check_output(['git',*a],cwd=ROOT)
@@ -41,7 +42,7 @@ def source():
  assert git('rev-parse','HEAD:src').decode().strip()==SOURCE_TREE
  pattern=br"(?m)^SEALED='[0-9a-f]{40}'$"
  a,n=re.subn(pattern,b"SEALED='ACTUAL_ANCHOR'",blob('HEAD',SELF));b,m=re.subn(pattern,b"SEALED='ACTUAL_ANCHOR'",blob(SEALED,SELF));assert n==m==1 and a==b,'Changed owner body'
- actual=blob('HEAD',FCI).decode();old=blob(PARENT,FCI).decode();assert actual.count(HOOK)==1 and actual.replace(HOOK,'          ',1)==old,'Changed historical F-CI body'
+ actual=blob('HEAD',FCI).decode();old=blob(PARENT,FCI).decode();assert actual.count(HOOK)==1 and actual.count(ARTIFACT)==1 and actual.replace(HOOK,'          ',1).replace(ARTIFACT,'',1)==old,'Changed historical F-CI body'
  # These are actual producer dependency objects, not a mutable PASS summary.
  portable=json.loads(blob(SEALED,PREFIX+'PORTABLE_OWNER_RESULT.json'))
  pins=portable['current_relevant_dependency_identity'];assert pins['all_exact']
