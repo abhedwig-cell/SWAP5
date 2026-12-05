@@ -1,5 +1,29 @@
 # SWAP5 Status-A current architecture
 
+## Bounded boundary64 four-host science; current admission pending (2026-12-05)
+
+The original noheat, nonmacro mean7 composition now covers40 selected boundary,
+drainage, table and water/CDE/AGE inputs on Windows/Ubuntu O0/O2:160 contexts,
+640 unique primary days and160 exact full-native and original-output cold
+windows. Six original Windows-O0 prototypes retain their own producers and are
+inherited without replay. Daily/every-prefix water maxima are7.771513e-12 and
+9.581263e-12cm; CDE maxima are8.573807e-14mg/cm2. Native constituent laws,
+all loaded matrix bits, future boundary knots and active suction-plate export
+are independently observed. Public discard/replay/accept/disk recovery passes
+six contexts;174 coherent footer refusals and10 hydraulic carry refusals are
+retained with genuine controls.
+
+Receipt `SWKMEAN64_SCIENTIFIC_QUALIFICATION_V1.json` (SHA256791ccebcdc96) and
+qualified data `a10a94df1b9ebb76112bc4f5bfe9e9b2b282cbb5` preserve original
+SOURCE/BUILD/native, failed input/observer and inactive-selector roles. Noheat
+keeps the original runtime SWCALT=0 and ftemp=0; active chemical decomposition
+is not qualified by these fixtures. No physical equation, store or accepted
+legacy native component layout is redesigned. Actual source/publication,
+negative and C/S/M admission remains required. Crop63 is already canonically
+admitted in PR1859/M63 c7e5719066ca; older pending sections below are historical
+checkpoint records. SWTILL1/SWBOTB9 is excluded. Global functional denominator
+remains unknown, whole science NOT_QUALIFIED and fixed RC3 scope unchanged.
+
 ## Bounded crop63 four-host science; admission pending (2026-12-05)
 
 The selected crop/root/heat mean7 composition now has56 Windows/Ubuntu O0/O2

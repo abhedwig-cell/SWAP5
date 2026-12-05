@@ -1,0 +1,40 @@
+name: Original nonmacro mean7 boundary64 water CDE AGE qualification
+on:
+  push:
+    branches: [codex/nomacro-mean7-boundary64-portable]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        optimization: [O0, O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+            !/integration/**/*.tar*
+            !/research/**/*.tar*
+      - name: Bind actual provider and execute selected boundary interfaces
+        run: python -B tests/nomacro_drainage/mean7_boundary64_portable.py --optimization ${{ matrix.optimization }} --output "$RUNNER_TEMP/mean7-boundary64"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-mean7-boundary64-${{ matrix.optimization }}
+          path: ${{ runner.temp }}/mean7-boundary64
+          retention-days: 30

@@ -133,6 +133,9 @@ end subroutine
 
 def render_macro(text,project):
  kind=selection(project)['kind'];MAGIC=magic_for(project);base=BASE_MACRO[kind];old_codec=OLD_CODECS[kind]
+ from mean7_boundary64 import macro_parent
+ parent=macro_parent(project)
+ if parent is not None:base,old_codec=parent['sha256'],parent['codec']
  if text.count("'"+MAGIC.decode()+"'")==2:
   text=text.replace("'"+MAGIC.decode()+"'","'"+old_codec+"'")
  assert H(text.encode('cp1252'))==base
@@ -149,6 +152,9 @@ def render_macro(text,project):
 
 def inverse_macro(text,project):
  kind=selection(project)['kind'];MAGIC=magic_for(project);base=BASE_MACRO[kind];old_codec=OLD_CODECS[kind]
+ from mean7_boundary64 import macro_parent
+ parent=macro_parent(project)
+ if parent is not None:base,old_codec=parent['sha256'],parent['codec']
  use='      use MOD_Kavg_Szym,only:mean7_capture_inputs,mean7_checkpoint\n'
  capture='\n      call mean7_capture_inputs()'
  for token in [use,capture,'        call mean7_checkpoint(unit,.true.,clock)\n','        call mean7_checkpoint(unit,.false.,clock)\n']:
