@@ -49,6 +49,8 @@ def main():
   files['source/'+name]=ROOT/name
  for name in ('tests/macro_core/certified_final_window.py','tests/macro_core/hydraulic_grid_check.py','tests/macro_core/package_hydraulic_full.py','tests/macro_core/canonical_feedback.py','tests/macro_core/canonical_bootstrap.py'):
   files['source/'+name]=ROOT/name
+ for name in ('tests/macro_core/verify_macro_science_archive.py','integration/macro-core-priority04/ADMISSION_INPUTS.json','integration/macro-core-priority04/RELEASE_SCOPE.md'):
+  files['source/'+name]=ROOT/name
  missing=[str(path)for path in files.values()if not path.is_file()]
  assert not missing,missing
  with zipfile.ZipFile(target,'x',zipfile.ZIP_DEFLATED,compresslevel=6)as z:

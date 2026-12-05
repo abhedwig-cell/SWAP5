@@ -1,6 +1,12 @@
 # One hydraulic potential on the common contact wall
 
-Status: new component contract, not production selection or application PASS.
+Status: implemented and qualified for the selected component, interface and
+water/calendar applications. The own original-initial inclusive481day O0/O2
+application and selected exact native windows pass. Full receipt:
+PRIORITY04_HYDRAULIC_WALL_FULL_RECEIPT.json at4358898220ef6753088e1e295bb422d5df518844.
+Bounded portable owner run47470933361passes both hosts; actual artifacts are
+independently read in portable-owner-ci-validation-323. Canonical admission
+remains separate. See RELEASE_SCOPE.md for the precise candidate boundary.
 Keep v1/v2/v3/v4and every original positive/negative result separately named.
 Frozen282shows a candidate composition error: using a wetted-wall mean macro
 pressure against the matrix centre pressure only in the negative-head branch
