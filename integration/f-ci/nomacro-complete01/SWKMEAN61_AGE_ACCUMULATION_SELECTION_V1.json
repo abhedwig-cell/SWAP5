@@ -1,0 +1,23 @@
+{
+  "status": "SELECTED_OBSERVER_ONLY_AFTER_REAL_FIRST_DAY_AGE_MOMENT_REFUSAL",
+  "actual_failed_producer": "ff03453173b120550bf713ff30056b465ac640fa",
+  "real_measured_residual_cm_day": -1.3548177892064306e-09,
+  "unchanged_owning_limit_cm_day": 1.366269041323408e-10,
+  "physical_cause": "UNKNOWN_NOT_YET_PROVEN",
+  "selection": "Real unchanged production AGE substep driver with34 labelled synthetic cells and zero transport; compare adapter amount-density roundtrip to direct provider amount, binary64 versus independent real128 production accumulation at16k/65k/262k/1M microsteps",
+  "physical_provider_sources": [
+    "src/process/mod_solute_compartment_state.f90",
+    "src/process/mod_b111_age_tracer_substep.f90"
+  ],
+  "old_full_periods_reexecuted": 0,
+  "new_physical_equations_or_stores": false,
+  "new_tolerance": false,
+  "optimization": [
+    "O0",
+    "O2"
+  ],
+  "expected_seconds_per_variant": 30,
+  "scope": "Numerical accumulation observer only, no full-case equivalence or native qualification",
+  "next_decision": "Use actual measured cause to select the smallest adapter correction; do not infer a ledger or physical fix from a failed full profile alone",
+  "canonical_admission": false
+}
