@@ -34,3 +34,39 @@ def selection(directory,selectors=None,original_output=True):
 def project_selection(project):
  if not project.input_directory:return None
  return selection(project.input_directory,original_output=project.original_output)
+
+def expected_crop_source(reference,project):
+ q=project_selection(project)
+ if q is None:return None
+ import importlib.util
+ root=Path(__file__).resolve().parents[2]
+ raw=(Path(reference)/'build/swap-selected/MOD_cropdevelopment.f90').read_bytes()
+ manifest=json.loads((root/'reference/swap-4.3.1/patches/NOMACRO-ROOT-MASS-CONCENTRATION-01/manifest.json').read_bytes())
+ if H(raw)!=manifest['original_module_sha256']:raise ValueError('Foreign original crop source for explicit reference63')
+ text=raw.decode('cp1252').replace('\r\n','\n');old='            siccaploss = siccaploss + sicact'
+ if text.count(old)!=1:raise ValueError('Foreign original crop management seam')
+ text=text.replace(old,old+'\n            sicact = 0d0\n            siccap = 0d0',1)
+ if q['crop_type']==2:
+  path=root/'reference/swap-4.3.1/patches/NOMACRO-ROOT-MASS-CONCENTRATION-01/source.py'
+  spec=importlib.util.spec_from_file_location('mean7_crop63_exact_root_units',path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+  text=module.source(text)
+ return text
+
+def apply_build(output,reference,project,patched):
+ expected=expected_crop_source(reference,project)
+ if expected is None:return patched
+ path=Path(output)/'MOD_cropdevelopment.f90'
+ if 'MOD_cropdevelopment' not in patched or not path.is_file():raise ValueError('Crop63 requires existing managed crop state owner')
+ # Only the two accepted dimensional corrections differ from the existing
+ # managed source, and only for the explicit WOFOST reference input.
+ q=project_selection(project);actual=path.read_text(encoding='cp1252')
+ if q['crop_type']==2:
+  restored=expected.replace('wroot_node(1) / dz(1) - wroot_node_top(2)','wroot_node(1) / dz(1) - wroot_node_top(2) / dz(2)',1).replace('wroot_node_top(1:noddrz) * 1.0d-4 / 1.0d-2','wroot_node_top(1:noddrz) * 1.0d-4 / (1.0d-2 * dz(1:noddrz))',1)
+  if actual!=restored:raise ValueError('Foreign managed crop source beyond explicit root units reference')
+ elif actual!=expected:raise ValueError('Changed original simple-crop managed source')
+ path.write_text(expected,encoding='cp1252');return patched
+
+def validate_bundle(bundle,reference,project,identity):
+ q=project_selection(project)
+ if identity.get('mean7_crop63')!=q:raise ValueError('Foreign crop63 physical reference/input identity')
+ if q is not None and (Path(bundle)/'MOD_cropdevelopment.f90').read_text(encoding='cp1252')!=expected_crop_source(reference,project):raise ValueError('Changed actual crop63 physical reference source')

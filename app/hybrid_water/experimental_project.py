@@ -292,6 +292,9 @@ def inspect(directory, *, original_output=None):
     crop_signatures = [switches(p.read_text(encoding='cp1252')) for root in roots for p in root.glob('*.crp')]
     root_controls={'SWINTER':{0,1,2,3},'SWOXYGEN':{0,1,2},'SWDROUGHT':{1,2,3},
                    'SWSALINITY':{0,1},'SWCOMPENSATE':{0,1,2},'SWWRTNONOX':{0,1},'SWCF':{1,2}}
+    from mean7_crop63 import selection as crop63_selection
+    if crop63_selection(directory,selected,original_output) is not None:
+        root_controls.update(SWGERM={0,2},SWTSUM={0,1})
     if tillage is not None and (selected['SWMETDETAIL']==1 or selected['SWRAIN']==3):
         # The typed hourly-tillage owner carries the original saved dry-root
         # factor. Other compositions retain their existing crop structure.

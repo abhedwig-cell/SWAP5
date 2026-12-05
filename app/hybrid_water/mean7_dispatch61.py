@@ -9,6 +9,8 @@ def magic(project):
  m=owner(project);return m.magic_for(project) if m is constituent else m.MAGIC
 def metadata(project):return owner(project).metadata(project)
 def apply_build(output,reference,project,patched):
+ from mean7_crop63 import apply_build as crop_build
+ patched=crop_build(output,reference,project,patched)
  m=owner(project);patched=m.apply_build(output,reference,project,patched)
  if m is constituent:
   from mean7_constituents61_chemical_state import apply_build as chemical_build
@@ -29,3 +31,5 @@ def validate_bundle(bundle,reference,project,identity):
   validate_age_sources(bundle,project)
  from mean7_thermal62_native_guard import validate_sources as validate_thermal_sources
  validate_thermal_sources(bundle,project)
+ from mean7_crop63 import validate_bundle as validate_crop
+ validate_crop(bundle,reference,project,identity)

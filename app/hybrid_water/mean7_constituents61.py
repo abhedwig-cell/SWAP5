@@ -10,6 +10,9 @@ def describe(directory,selectors=None,original_output=True):
  if s.get('SWKMEAN')!=7 or s.get('SWSOLU') not in (1,2):return None
  if original_output is False:raise ValueError('Mean7 constituent61 requires original output')
  domain=dict(SWMACRO={0},SWKIMPL={0},SWTILL={0},SWSOPHY={0},SWHYST={0},SWSNOW={0},SWFROST={0},SWHEA={0, 1},SWCALT={1,2},SWCROP={0},SWDRA={1},SWBBCFILE={0},SWBOTB={6},SWMETDETAIL={0},SWDISCRVERT={0},SWBR={0},SWIRFIX={0})
+ from mean7_crop63 import selection as crop_selection
+ crop63=crop_selection(directory,selected,original_output)
+ if crop63 is not None:domain['SWCROP']={1}
  for key,values in domain.items():
   if s.get(key,0 if key in ('SWTILL','SWBR') else None) not in values:raise ValueError('Outside first mean7 constituent61 composition: '+key)
  flags=(s.get('SWSP'),s.get('SWDC'))
