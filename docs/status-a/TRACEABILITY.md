@@ -1,5 +1,46 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Actual mean7 table60 admission; bounded CDE and AGE61 qualified (2026-12-05)
+
+Mean7 table60 is canonically admitted by PR1853 at
+a7487e29266cdd93a50072e6e973a428eb6c5f59. Its actual C/S/M gates and35 original
+HTTP logs are retained at634bcc90edcf2105726a8acd9729fe878a8fee44; receipt SHA256
+d91f75bfd60f5e1a4a777f2f0d2881eec2e66208f3808f693f9855738edf7a59.
+
+Bounded constituent61 science is retained at6f48e0d645d3f958e959aa8a98370b614b503ee6;
+receipt SHA256 fe034cdeedfdd98ed0f6cfa7306a7da8b97113193ff9b9ce71a94aef76e1eb40.
+Six labelled software fixtures combine original explicit static mean7 ordinary7
+or log81 tables with conservative CDE, original Freundlich sorption CDE, or AGE.
+They use34 nodes/two layers, original2002 weather and four days from2002-03-29,
+with no crop/heat/hysteresis/snow/frost/tillage/macropores, active drainage and
+SWBOTB6. No historical calibration is invented. Implicit mean7 stays forbidden.
+
+Windows/Ubuntu O0/O2 provide96 primary days,24 exact full-native and original
+user-output cold windows,896 compiled footer/cache refusals,64 genuine controls,
+48 CDE constitutive zero-day controls and192 public endpoints. The96 public
+one-day trials remain separate. Original numeric A reads80400 queries and79320
+exact parameter-node binary64 values; unchanged Windows numeric A is inherited
+with exact original procedure and current source/object/input bindings. The72
+additional read-only native initializations observe2448 pointwise law nodes,
+with zero new model days. Literal old/current BUILD identities stay preserved.
+
+Daily/every-prefix water maxima are8.336080e-11 cm; daily CDE maximum is
+2.332748e-13 mg/cm2 and its every-prefix maximum2.344086e-13 mg/cm2. Existing
+absolute1e-10 water/CDE limits stay unchanged. AGE retains its own scaled moment
+law and reports its additional cumulative metric separately. CDE retains the
+original fixed-point equation with stock-based stopping. AGE numerical roundoff
+carries persist on existing Agemsy, without a second physical inventory.
+Original noheat ftemp is zero: these fixtures do not qualify active decay.
+Original failures, coherent native refusals and reader corrections are retained.
+
+Current61 canonical admission is pending. The global judgments remain
+QUALIFIED_TECHNICAL_ONLY_FIXED_RC3 / PARTIAL_DENOMINATOR_UNKNOWN / NOT_QUALIFIED.
+Hupsel1096 daily9.99765498e-11 cm and stronger-prefix failure2.6692277665e-10 cm
+remain separate. Fixed RC3/SaltFarm stay unchanged. SWTILL1 with SWBOTB9 is
+excluded with zero model or negative selections. No universal internal donor
+rollback or complete heat-energy/PDE equivalence is claimed. Next work follows
+genuine61 admission and preservation; this checkpoint does not finish migration.
+
 ## Actual calendar59 admission; bounded original mean7 table60 qualified (2026-12-04)
 
 Calendar59 is actually admitted by PR1852 at e80305ddd399f7c8ecc95be3001bc9384505f1bc.
