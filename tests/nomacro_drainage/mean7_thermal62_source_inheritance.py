@@ -1,7 +1,8 @@
 """Exact bounded thermal62 production delta against actual canonical61."""
 from pathlib import Path
 import hashlib,subprocess
-PARENT='b49a8b625dc8ab253fcec9369ceaba0695f602cd'
+PARENT='96dcd865d8767d9a3e07eb6888fe790c7b537c91'
+NOMACRO_PARENT='b49a8b625dc8ab253fcec9369ceaba0695f602cd'
 REVIEWED='d60ae2521ac5b2298e3ecaaa7541b1954bb7a69b'
 PREFIX='app/hybrid_water/'
 PROGRAM_FILES={PREFIX+n for n in ('mean7_table60.py','mean7_constituents61.py','mean7_dispatch61.py','mean7_thermal62_native_guard.py')}
@@ -29,7 +30,7 @@ def production(repository=None):
   rows[path]=dict(sha256=H(raw),parent_sha256=H(old),exact_literal_replacements=changes,whole_parent_inverse_exact=True)
  assert not g('diff','--name-only',PARENT,'HEAD','--','src','tools','reference')
  assert g('rev-parse','HEAD').decode().strip()==head
- return dict(status='CURRENT62_EXACT_REVIEWED_TWO_DESCRIPTORS_AND_READ_ONLY_NATIVE_THERMAL_GUARD_WHOLE_CANONICAL61_SOURCE_INVERSES_PASS',actual_candidate=head,actual_parent=PARENT,actual_reviewed_production_source=REVIEWED,production_files=rows,whole_src_tools_reference_unchanged=True,physical_equations_changed=False,new_physical_stores=False,heat_energy_PDE_equivalence_claimed=False,old_SOURCE_BUILD_checkpoint_or_reader_identity_rebound=False,acceptance_limits_relaxed=False,excluded_tillage9_model_or_negative_selections=0,compiler_executions=0,model_executions=0,canonical_admission=False)
+ return dict(status='CURRENT62_EXACT_REVIEWED_TWO_DESCRIPTORS_AND_READ_ONLY_NATIVE_THERMAL_GUARD_WHOLE_CANONICAL_PARENT_SOURCE_INVERSES_PASS',actual_candidate=head,actual_parent=PARENT,actual_nomacro_parent=NOMACRO_PARENT,actual_reviewed_production_source=REVIEWED,production_files=rows,whole_src_tools_reference_unchanged=True,physical_equations_changed=False,new_physical_stores=False,heat_energy_PDE_equivalence_claimed=False,old_SOURCE_BUILD_checkpoint_or_reader_identity_rebound=False,acceptance_limits_relaxed=False,excluded_tillage9_model_or_negative_selections=0,compiler_executions=0,model_executions=0,canonical_admission=False)
 
 def verify_record(record,repository=None):
  actual=production(repository)
