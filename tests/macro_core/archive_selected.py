@@ -42,6 +42,8 @@ def main():
   files['source/'+name]=ROOT/name
  for name in ('tests/macro_core/matrix_phase_short.py','tests/macro_core/groundwater_topology_contract.py','tests/macro_core/package_matrix_phase.py','src/solver/mod_b111_profile_groundwater_projection.f90','integration/macro-core-priority04/GROUNDWATER_TOPOLOGY_CONTRACT.md'):
   files['source/'+name]=ROOT/name
+ for name in ('tests/macro_core/certified_final_window.py','tests/macro_core/hydraulic_grid_check.py'):
+  files['source/'+name]=ROOT/name
  with zipfile.ZipFile(target,'x',zipfile.ZIP_DEFLATED,compresslevel=6)as z:
   for name,path in sorted(files.items()):
    b=path.read_bytes();h=hashlib.sha256(b).hexdigest();member='bodies/'+h

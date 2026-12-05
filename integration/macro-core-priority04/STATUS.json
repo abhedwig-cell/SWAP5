@@ -1466,7 +1466,7 @@
     "independent_application": "PASS",
     "v5_portable": "PASS",
     "own65_66": "PASS",
-    "full481": "RUNNING_FIXED_ORIGINAL_APPLICATION",
+    "full481": "O2_PASS_O0_RUNNING",
     "canonical_admitted": false,
     "receipt": "integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_RUNTIME_RECEIPT.json",
     "local_statistics": [
@@ -1540,7 +1540,9 @@
       "comparison": "hydraulic-wall-grid-comparison-302/result.json",
       "maximum_integrated_stock_difference_cm": 0.0002627307598508377,
       "O0_O2_native_exact": true
-    }
+    },
+    "full_O2_receipt": "integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_ORIGINAL_O2_RECEIPT.json",
+    "full_O2_maximum_original_initial_residual_cm": 3.602801390556465e-11
   },
   "remote_checkpoint_scope": {
     "physical_source_and_all_application_executables": "Already remotely bound at03f60d7e15; zero production changes since. Selected raw/interface/own67/portable archives remotely preserved on macro-complete01 atbb62d04acd.",
