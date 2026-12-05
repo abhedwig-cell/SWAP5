@@ -19,7 +19,7 @@ across the day2-to4 cold boundary; it is not field calibration.
 Original compiled/public footer refusals total116 each, with28 compiled cache/root
 refusals. Two Windows public contexts preserve16 endpoints and eight separate
 one-day interface trials, including discard, exact replay, accept and disk recovery.
-The [bounded qualification receipt](../../integration/f-ci/nomacro-complete01/SWKMEAN67_SCIENTIFIC_QUALIFICATION_V1.json)
+The [bounded qualification receipt](https://github.com/abhedwig-cell/SWAP5/blob/4d490938b48be73eefd9c1a3ecff678a5e4fdbfe/integration/f-ci/nomacro-complete01/SWKMEAN67_SCIENTIFIC_QUALIFICATION_V1.json)
 binds the actual source/build/input/native/reader roles and preserved original
 observer failures. Snow67 canonical C/S/M admission remains pending.
 
