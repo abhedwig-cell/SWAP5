@@ -1,0 +1,74 @@
+name: Bounded optional macropore core
+on:
+  push:
+    branches: [codex/macro-core-priority04]
+    paths:
+      - 'src/**'
+      - 'tests/macro_core/**'
+      - '.github/workflows/optional-macro-core-portable.yml'
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: optional-macro-core-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  bounded-core:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-26.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            tests/macro_core
+            tests/support
+            integration/macro-core-priority04
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: fortran-lang/setup-fortran@v1
+        if: runner.os == 'Windows'
+        with:
+          compiler: gcc
+          version: '15'
+      - name: Pin actual source and compiler
+        shell: pwsh
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          if ($env:EXPECTED_SHA -and (git rev-parse HEAD) -ne $env:EXPECTED_SHA) { throw 'Foreign source' }
+          git rev-parse HEAD
+          gfortran --version
+      - name: Fixed O0/O2 module, interface and independent application gates
+        shell: pwsh
+        run: python -B tests/macro_core/portable_core.py --output "$env:RUNNER_TEMP/optional-macro-core-proof"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: optional-macro-core-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/optional-macro-core-proof/result.json
+            ${{ runner.temp }}/optional-macro-core-proof/O*/*.stdout
+            ${{ runner.temp }}/optional-macro-core-proof/O*/*.stderr
+            ${{ runner.temp }}/optional-macro-core-proof/O*/default/*.json
+            ${{ runner.temp }}/optional-macro-core-proof/O*/default/*.bin
+            ${{ runner.temp }}/optional-macro-core-proof/O*/representative/*.json
+            ${{ runner.temp }}/optional-macro-core-proof/O*/representative/*.bin
+            ${{ runner.temp }}/optional-macro-core-proof/O*/representative/*.f90
+            ${{ runner.temp }}/optional-macro-core-proof/O*/independent/*.json
+            ${{ runner.temp }}/optional-macro-core-proof/O*/independent/*.bin
+            ${{ runner.temp }}/optional-macro-core-proof/O*/independent/*.f90
+          retention-days: 14
