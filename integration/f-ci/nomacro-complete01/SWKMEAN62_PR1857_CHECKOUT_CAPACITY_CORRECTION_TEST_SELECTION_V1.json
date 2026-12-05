@@ -14,7 +14,7 @@
   "excluded_tillage9_model_or_negative_selections": 0,
   "canonical_admission": false,
   "test_selection": {
-    "candidate": "0ab1862b757619862e3f3351721775a2b37fb059",
+    "candidate": "0000000000000000000000000000000000000000",
     "groups": {
       "rossfast_owner": {
         "changed_dependency": "Actual FROSS/FCI107 checkout capacity failures and current canonical regression dependency ordering. All production SRC, RossFast equations, tables, parameters, runtime test inputs and numerical acceptance bodies remain exact to canonical96dcd865d8767d9a3e07eb6888fe790c7b537c91. The unchanged named owner is explicitly selected to verify the corrected build/checkout interfaces. FCI107 now uses the existing moving-descendant owner mode only after checking exact equality of the current solver contract with the actual first parent, as already enforced in FCI96.",
@@ -27,5 +27,22 @@
         "diagnosis": "C2 FCI107 job145570703198 failed during unfiltered checkout due No space left on device before selection/compiler/owner. C2 FROSS job145570703404 then exposed preexisting missing prerequisite ordering. Partial sparse checkout preserves all source and JSON; dependency builder keeps the same physical source set and original flags, tests, providers and numerical assertions. Owning test bodies and guards remain unchanged. C4 job145577858528 passed fresh selection, then the old fixed BOFEK contract pin rejected the current unchanged canonical contract. The existing named owner already supports a moving-parent mode and rechecks the same equality internally; the workflow now selects that mode only when its explicit parent equality holds. No owner body or guard is removed."
       }
     }
+  },
+  "current_followup_selection": {
+    "status": "PREREGISTERED_TARGETED_FSI35_SOURCE_PRESERVATION_NOT_QUALIFIED",
+    "first_actual_thermal_merge": "35737a1e7cd168cc6921c2025c7b713441448005",
+    "original_first_canonical_failure_job": 145589444499,
+    "original_canonical_failure_role": "Preexisting SRC96 differs in exactly three files from the older frozen FSI35 closure; no thermal work-unit SRC change",
+    "contract": "CANONICAL_LEGACY_FSI35_MACRO_GATED_SOURCE_SUCCESSOR_V2.json",
+    "A": "Exact preexisting three-file source inverses and complete original 29-file closure; whole SRC96 pin",
+    "B": "Original immutable FSI35 task2/surface/standalone-worker oracles O0/O2; six component executions, original flags, criteria and exact outputs",
+    "C": "Actual fresh owner PUBLIC/PUBLICATION and four committed negatives, then genuine followup PR C/S/M with FSI35 reader/record selected before merge",
+    "unchanged_thermal_campaign": "NOT_SELECTED_IMPACT_EXACT_PRODUCTION_AND_SCIENCE_CUSTODY_UNCHANGED",
+    "prior_rossfast_selection_role": "Historical C5 preserved; no new RossFast execution selected by this FSI35 correction",
+    "expected_local_seconds": 180,
+    "compiler_executions": 0,
+    "native_component_executions": 0,
+    "SWAP_model_periods": 0,
+    "canonical_admission": false
   }
 }
