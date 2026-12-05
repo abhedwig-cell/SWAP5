@@ -35,8 +35,8 @@ contains
     top=q%cell_elevation+.5d0*q%cell_thickness
     matrix_level=q%matrix_head+q%cell_elevation
     delta=q%macro_level-matrix_level
-    wet_length=min(q%cell_thickness,max(0d0,q%macro_level-bottom))
-    wet_top=bottom+wet_length
+    wet_top=min(top,max(bottom,q%macro_level))
+    wet_length=min(q%cell_thickness,max(0d0,wet_top-bottom))
     fw=wet_length/q%cell_thickness
     fu=min(fw,max(0d0,(wet_top-max(bottom,matrix_level))/q%cell_thickness))
     dfu=0d0
