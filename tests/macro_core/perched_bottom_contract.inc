@@ -104,3 +104,53 @@
     call write_native(trim(output)//'-after.bin',owner,st);call require(st==0,'frozen contract preserves authority')
     write(*,*)'PERCHED_BOTTOM_GAP_REPRODUCED'
   end subroutine
+  subroutine qualify_local_phase_limit_contract()
+    use mod_ppa_wu05a16_inner_macropore_provider,only:ppa_wu05a16_inner_macropore_provider_t
+    type(ppa_wu05a16_inner_macropore_provider_t)::provider
+    real(real64)::head(n),water(n),conductivity(n),cap0(n),dk(n),flux(n),eps,values(2),contact,meanhead,bottom,coefficient
+    integer::power,side,k,id,st
+    call write_native(trim(output)//'-before.bin',owner,st);call require(st==0,'actual first-day frozen origin')
+    call owner%snapshot(snapshot,available);call require(available,'actual first-day snapshot')
+    select type(q=>snapshot)
+    class is(fmr_b110_physical_state_t)
+      call hyd%evaluate(q%pressure_head,water,conductivity,cap0,dk)
+      call evaluate_macropore_geometry(p%macropore%geometry,q%macropore%dynamic_volume_cp,geometry)
+      call require(geometry%valid,'actual first-day frozen geometry')
+      call provider%configure(q%macropore,geometry,p%macropore%rate_template,o_z,o_dz,.002d0, &
+        q%ponding_depth,q%groundwater_level,ok,geometry_config=p%macropore%geometry, &
+        shrinkage=p%macropore%shrinkage,accepted_matrix_theta=q%water_content, &
+        matrix_area_fraction=p%macropore%matrix_area_fraction,bottom_boundary_mode=p%bottom_mode)
+      call require(ok,'actual first-day frozen provider')
+      provider%rate_template%unsaturated%conductivity=conductivity
+      write(*,*)'LOCAL_PHASE_LIMIT_ORIGIN ',q%pressure_head(55:59),q%groundwater_level
+      do id=1,nd
+        contact=provider%accepted_view%wet_fraction(id,57)
+        bottom=o_z(57)-.5d0*o_dz(57)
+        meanhead=max(0d0,provider%accepted_view%water_level_cm(id)-bottom-.5d0*contact*o_dz(57))
+        coefficient=p%macropore%rate_template%unsaturated%shape_factor*8d0* &
+          p%macropore%rate_template%unsaturated%sorptivity%domain_fraction(id,57)*o_dz(57)* &
+          conductivity(57)/p%macropore%rate_template%unsaturated%sorptivity%diameter(57)**2
+        write(*,*)'LOCAL_PHASE_LIMIT_CONTACT ',id,contact,provider%accepted_view%water_level_cm(id), &
+          meanhead,max(0d0,provider%accepted_view%water_level_cm(id)-o_z(57)),coefficient, &
+          p%macropore%rate_template%matrix_sat%cdarcy(id,57)
+      enddo
+      do power=2,8,2
+        eps=10d0**(-power)
+        do side=-1,1,2
+          k=(side+3)/2
+          head=q%pressure_head;head(57)=side*eps
+          call hyd%evaluate(head,water,conductivity,cap0,dk)
+          call provider%evaluate_rate(head,water,flux,ok)
+          call require(ok,'actual local phase frozen rate')
+          values(k)=flux(57)
+          write(*,*)'LOCAL_PHASE_LIMIT ',eps,side,head(57),water(57),flux(57)
+        enddo
+        write(*,*)'LOCAL_PHASE_LIMIT_JUMP ',eps,values(1)-values(2)
+      enddo
+    class default
+      error stop 'actual first-day frozen owner type'
+    end select
+    deallocate(snapshot)
+    call write_native(trim(output)//'-after.bin',owner,st);call require(st==0,'local phase probe leaves owner unchanged')
+    write(*,*)'LOCAL_PHASE_LIMIT_CONTRACT_OBSERVED'
+  end subroutine
