@@ -41082,5 +41082,32 @@
     "inactive_noheat_decomposition_not_claimed_active": true,
     "canonical_admission": false,
     "next": "Execute genuine current source/publication/negative C/S/M admission and retain original CI evidence; do not repeat the primary cohort."
+  },
+  "mean7_boundary64_actual_admission": {
+    "status": "ACTUAL_CANONICAL_ADMISSION_VERIFIED_FROM_GENUINE_C_S_M_AND_ORIGINAL_CI",
+    "actual_PR": 1860,
+    "actual_candidate": "6537e3026aee4c541d87f76b583445b7a5b99519",
+    "actual_synthetic": "c82d09b61678471c3165cf1958edeac7e19d85a0",
+    "actual_merge": "a34f630e19a2d3b076417846e8cddfebac1ef9fe",
+    "admission_data": "50b7c8d40ca630f3459c745df9fdaaa047964c68",
+    "receipt": "SWKMEAN64_MERGE_RECEIPT_V1.json",
+    "receipt_sha256": "b9c34aa6f3bb8857f1b8a4b687f4ee3851d79cc37cac43f4ba53c687a834a33c",
+    "contexts": 160,
+    "unique_primary_days": 640,
+    "exact_native_and_output_cold_windows": 160,
+    "original_PR_HTTP_logs": 32,
+    "original_canonical_HTTP_logs": 6,
+    "canonical_admission": true,
+    "old_scientific_receipt_canonical_admission_false_role_unchanged": true
+  },
+  "original_mean7_thermal_boundary65_current_work": {
+    "status": "PREREGISTERED_SOURCE_FIRST_ONLY",
+    "actual_parent_canonical": "a34f630e19a2d3b076417846e8cddfebac1ef9fe",
+    "actual_parent_admission": "50b7c8d40ca630f3459c745df9fdaaa047964c68",
+    "selection": "SWKMEAN65_PROSPECTIVE_THERMAL_BOUNDARY_SOURCE_INTERFACE_SELECTION_V1.json",
+    "source_cases": 80,
+    "compiler_executions": 0,
+    "model_executions": 0,
+    "canonical_admission": false
   }
 }
