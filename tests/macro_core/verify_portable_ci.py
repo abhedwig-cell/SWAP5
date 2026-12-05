@@ -59,6 +59,43 @@ def main():
       report['recovered_generated_input_bytes'].append(dict(route=opt+'-'+family,path=saved.name,sha256=digest(actual),role='Storage recovery of exact compiler-input bytes, hash-matched to actual original CI compile receipt; no model replay or new qualification result.'))
    for family in ('default','representative','independent'):
     left=json.loads(z.read('O0/'+family+'/result.json'));right=json.loads(z.read('O2/'+family+'/result.json'));assert left['files']==right['files']
+   if selection and selection.get('canonical_owners'):
+    assert main['affected_canonical_owner_gates_complete']
+    root_results=[];bootstrap_results=[]
+    for opt in ('O0','O2'):
+     prefix=opt+'/canonical-root/';body=z.read(prefix+'result.json');d=json.loads(body)
+     assert d['complete']and d['source_head']==source and digest(body)==main['routes'][opt+'-canonical-root']['receipt_sha256']
+     assert {x['case']for x in d['records']}=={'root_contract','root_oxygen'}
+     science=[]
+     for i,event in enumerate(d['events']):
+      assert event['returncode']==0 and event['wall_seconds']<=event['limit_seconds']
+      if len(event['command'])==1:
+       actual=z.read(prefix+f'{i:05d}-science.stdout');assert digest(actual)==event['stdout_sha256']and event['limit_seconds']==20;science.append(digest(actual))
+     assert science==[x['stdout_sha256']for x in d['records']]
+     for record in d['records']:
+      assert record['execution_seconds']<=20
+      for name,expected_source in record['inputs'].items():assert digest(z.read(prefix+expected_source+'-'+Path(name).name))==expected_source
+     root_results.append(d)
+     report['receipts'][opt+'-canonical-root']=dict(sha256=digest(body),actual_native_calls=2,maximum_native_seconds=max(x['execution_seconds']for x in d['records']),all_science_output_and_input_bodies_verified=True)
+     prefix=opt+'/canonical-bootstrap/';body=z.read(prefix+'result.json');d=json.loads(body)
+     assert d['complete']and d['caller_no_inline']and d['source_head']==source and digest(body)==main['routes'][opt+'-canonical-bootstrap']['receipt_sha256']
+     assert d['run']['returncode']==0 and d['run']['seconds']<=20 and '-fopenmp'in d['flags']
+     recipe=subprocess.check_output(['git','show',source+':tests/fapp/run_ppa_wu01_production_application_bootstrap.sh'],cwd=ROOT).decode();common=re.search(r'^COMMON=\((.*?)\)',recipe,re.M|re.S).group(1).split()
+     assert [x for x in d['flags']if not x.startswith(('-I','-J'))]==common+['-'+opt]
+     for row in d['objects']:
+      assert row['compile']['returncode']==0
+      probe=row['source']=='tests/fapp/test_ppa_wu01_production_application_bootstrap.f90'
+      assert ('-fno-inline'in row['compile']['argv'])==probe
+      cap=60 if probe or any(x in row['source']for x in ('mod_fmr_production_application_bootstrap','mod_fmr_serialized_reference_backend'))else 20
+      assert row['compile']['seconds']<=cap
+      original=subprocess.check_output(['git','show',source+':'+row['source']],cwd=ROOT)
+      assert row['source_sha256']in{digest(original),digest(original.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n'))}
+      if probe or row['source']=='tests/fsi/fsi04_real_headcalc_stubs.f90':assert digest(z.read(prefix+row['source_sha256']+'-'+Path(row['source']).name))==row['source_sha256']
+     bootstrap_results.append(d)
+     report['receipts'][opt+'-canonical-bootstrap']=dict(sha256=digest(body),actual_native_calls=1,maximum_native_seconds=d['run']['seconds'],actual_unchanged_fourcell_owner_source_verified=True,kernel_flags_original_OpenMP=True,caller_inlining_suppressed_only=True)
+    assert {x['case']:x['stdout_sha256']for x in root_results[0]['records']}=={x['case']:x['stdout_sha256']for x in root_results[1]['records']}
+    assert bootstrap_results[0]['stable_lines']==bootstrap_results[1]['stable_lines']
+    report['affected_canonical_owner_gates_verified']=True
    report['own_cold_and_O0_O2_native_exact']=True
   result['hosts'][host]=report
  result['complete']=True;(out/'result.json').write_text(json.dumps(result,indent=2)+'\n');print('ACTUAL_DUAL_HOST_BOUNDED_CORE_ARTIFACTS_VERIFIED')
