@@ -1,0 +1,66 @@
+{
+  "status": "PREREGISTERED_TARGETED_B_AFTER_EIGHTY_ACTUAL_SOURCE_EMISSIONS_AND_WHOLE_PARENT_INVERSES",
+  "actual_reviewed_production_source": "0a538295fada95b2bd353e94615e6a105b44e1c1",
+  "input_manifest_sha256": "b7256df1fec47e815656256fb76d5b9485ded3a25710c3fbac1b7628554b6792",
+  "before_B_reports": {
+    "SWKMEAN65_COMPOSED_MEAN7_SOURCE_INTERFACES_V1.json": "2a031f3af123b721209a8d751df7c85bcf6fd965b774ae0b3cdb11407dd3c1d2",
+    "SWKMEAN65_COMPOSED_SOURCE_PARENT_INVERSES_V1.json": "d614dbf33768bfd92926ba458a934f5dc7da22ef5ae06db273df43268622ef6f",
+    "SWKMEAN65_COMPOSED_PUBLIC_CONSTRUCTOR_SOURCE_RESULTS_V1.json": "38f4df6b6ed59e4c09bc688e96eba9ac9c46a31909b26f7ab5e000c2c57bba1b"
+  },
+  "contexts": [
+    {
+      "name": "water-ordinary-groundwater1-numerical",
+      "interface": "existing explicit numerical-heat 13-int groundwater water carry and mean7 footer"
+    },
+    {
+      "name": "water-log81-groundwater1-analytical",
+      "interface": "analytical groundwater water plain native parent"
+    },
+    {
+      "name": "reactive-cde-ordinary-groundwater1-analytical",
+      "interface": "active decomposition, CDE hydraulic carry and analytical saved temperature"
+    },
+    {
+      "name": "reactive-cde-log81-groundwater1-numerical",
+      "interface": "active decomposition, CDE hydraulic carry and numerical saved temperature"
+    },
+    {
+      "name": "age-ordinary-groundwater1-analytical",
+      "interface": "new strict analytical AGE groundwater composition, 13-int domain and existing numerical cache"
+    },
+    {
+      "name": "age-log81-groundwater1-numerical",
+      "interface": "original heated AGE groundwater parent and mean7 footer"
+    },
+    {
+      "name": "water-ordinary-undrained6-numerical",
+      "interface": "original output undrained exception and numerical temperature"
+    },
+    {
+      "name": "reactive-cde-ordinary-undrained6-analytical",
+      "interface": "undrained CDE active decomposition without required lateral export"
+    },
+    {
+      "name": "age-log81-undrained6-numerical",
+      "interface": "undrained AGE thermal native/cache/restart"
+    },
+    {
+      "name": "reactive-cde-log81-plate8-analytical",
+      "interface": "active suction-plate bottom export, signed CDE flux and decomposition"
+    }
+  ],
+  "host": "Windows",
+  "optimization": "O0",
+  "primary_days_per_context": 4,
+  "cold_window": "exact native and original output day2->4",
+  "native_readonly_days": [
+    1,
+    2,
+    4
+  ],
+  "C": "NOT_SELECTED_UNTIL_TARGETED_B_NATIVE_PUBLIC_AND_COHERENT_REFUSAL_RESULTS",
+  "A": "Original unchanged mean7 numeric matrix and original CDE thermal equations inherited only by exact source/object/input/domain evidence, no original qualified component replay",
+  "excluded_SWTILL1_SWBOTB9_selections": 0,
+  "whole_heat_PDE_claim": false,
+  "canonical_admission": false
+}

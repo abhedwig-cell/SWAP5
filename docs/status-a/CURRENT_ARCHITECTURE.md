@@ -1,5 +1,34 @@
 # SWAP5 Status-A current architecture
 
+## Bounded thermal/boundary65 four-host science; admission pending (2026-12-05)
+
+The strict nonmacro original mean7 composition now has80 labelled inputs per
+Windows/Ubuntu O0/O2 host:320 contexts,1280 unique primary days and320 exact
+full-native/original-output cold windows. Ten original Windows-O0 B contexts
+retain their own producers without replay. Both original heat routes, active
+CDE decomposition, AGE, groundwater, prescribed flux/pressure, suction plate
+and undrained bottom6 are composed from existing owners. No physical equation,
+physical store or existing native component layout is redesigned.
+
+The independently read maxima are7.771513e-12cm daily water and9.581263e-12cm
+at every water prefix; CDE daily/every-prefix maxima remain below1e-10mg/cm2.
+All32640 restored node temperatures match actual saved original TSOIL bits.
+Public discard/replay/accept/disk recovery passes10 contexts. Coherent footer,
+hydraulic and numeric-temperature refusals, analytic derived-cache controls,
+original observer/controller failures and the explicit missing-build custody
+supplement retain their original roles. GAMPAR0.05 is a labelled inherited
+software sensitivity, not a field calibration.
+
+Receipt `SWKMEAN65_SCIENTIFIC_QUALIFICATION_V1.json` (SHA256e3a0b1e3be47)
+and science data5ff97f550234 preserve actual source/object/input identities.
+Current source/publication negatives and genuine C/S/M admission are still
+required. Boundary64 is already canonically admitted in PR1860/M64 a34f630e19a2;
+older pending sections below are historical checkpoint records. SWTILL1/SWBOTB9
+is excluded, with zero selected model or negative cases. Whole heat/energy PDE,
+universal inner rollback and whole WOFOST/oxygen qualification are not claimed.
+Global functional denominator remains unknown; whole science NOT_QUALIFIED and
+fixed named RC3 scope unchanged.
+
 ## Bounded boundary64 four-host science; current admission pending (2026-12-05)
 
 The original noheat, nonmacro mean7 composition now covers40 selected boundary,

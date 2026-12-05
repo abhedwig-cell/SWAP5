@@ -279,7 +279,9 @@ def inspect(directory, *, original_output=None):
             raise ValueError('Bounded frost qualification requires prescribed surface temperature and free bottom7 or drained bottom6')
     if selected['SWSOLU'] and boundary['SWBOTB']==1:
         from mean7_boundary64 import selection as boundary64_selection
-        boundary64=boundary64_selection(directory,selected,original_output)
+        from mean7_thermal_boundary65 import selection as thermal65_selection
+        thermal65=thermal65_selection(directory,selected,original_output)
+        boundary64=thermal65 if thermal65 is not None else boundary64_selection(directory,selected,original_output)
         age_groundwater=(original_output is not False and selected['SWSOLU']==2
                          and selected['SWSNOW']==0 and ((selected['SWHEA']==1
                          and selected['SWCALT']==2) or boundary64 is not None))

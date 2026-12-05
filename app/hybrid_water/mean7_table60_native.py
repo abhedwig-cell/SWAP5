@@ -123,13 +123,22 @@ end subroutine
  return result
 
 
-def render_macro(text):
+def macro_parent(project=None):
+ if project is not None:
+  from mean7_thermal_boundary65 import macro_parent as thermal65_parent
+  selected=thermal65_parent(project)
+  if selected is not None:return selected['sha256'],selected['codec']
+ return BASE_MACRO,'S5IOW001'
+
+
+def render_macro(text,project=None):
+ base,old_codec=macro_parent(project)
  if text.count("'"+MAGIC.decode()+"'")==2:
-  text=text.replace("'"+MAGIC.decode()+"'","'S5IOW001'")
- assert H(text.encode('cp1252'))==BASE_MACRO
+  text=text.replace("'"+MAGIC.decode()+"'","'"+old_codec+"'")
+ assert H(text.encode('cp1252'))==base
  first=text.index('    subroutine hybrid_macro_checkpoint(');last=text.index('    end subroutine hybrid_macro_checkpoint',first);body=text[first:last]
- assert body.count("'S5IOW001'")==2
- body=body.replace("'S5IOW001'","'"+MAGIC.decode()+"'")
+ assert body.count("'"+old_codec+"'")==2
+ body=body.replace("'"+old_codec+"'","'"+MAGIC.decode()+"'")
  use='      use MOD_grid, only: numnod';capture="      if (swmacro/=0) error stop 'Nonmacro checkpoint requires absent macropores'"
  assert body.count(use)==body.count(capture)==1
  body=body.replace(use,'      use MOD_Kavg_Szym,only:mean7_capture_inputs,mean7_checkpoint\n'+use,1).replace(capture,capture+'\n      call mean7_capture_inputs()',1)
@@ -138,15 +147,16 @@ def render_macro(text):
  return text[:first]+body+text[last:]
 
 
-def inverse_macro(text):
+def inverse_macro(text,project=None):
+ base,old_codec=macro_parent(project)
  use='      use MOD_Kavg_Szym,only:mean7_capture_inputs,mean7_checkpoint\n'
  capture='\n      call mean7_capture_inputs()'
  for token in [use,capture,'        call mean7_checkpoint(unit,.true.,clock)\n','        call mean7_checkpoint(unit,.false.,clock)\n']:
   if text.count(token)!=1:raise ValueError('Foreign complete original mean7 checkpoint wrapper')
   text=text.replace(token,'',1)
  if text.count("'"+MAGIC.decode()+"'")!=2:raise ValueError('Foreign mean7 original output codec')
- text=text.replace("'"+MAGIC.decode()+"'","'S5IOW001'")
- if H(text.encode('cp1252'))!=BASE_MACRO:raise ValueError('Changed original bare-water native checkpoint parent')
+ text=text.replace("'"+MAGIC.decode()+"'","'"+old_codec+"'")
+ if H(text.encode('cp1252'))!=base:raise ValueError('Changed original bare-water native checkpoint parent')
  return text
 
 
@@ -154,7 +164,7 @@ def apply_build(output,reference,project,patched):
  if not enabled(project):return patched
  path=output/'MOD_Kavg_Szym.f90';assert not path.exists()
  path.write_text(module_source((reference/'build/swap-selected/MOD_Kavg_Szym.f90').read_bytes(),project),encoding='cp1252')
- path=output/'macropore.f90';path.write_text(render_macro(path.read_text(encoding='cp1252')),encoding='cp1252')
+ path=output/'macropore.f90';path.write_text(render_macro(path.read_text(encoding='cp1252'),project),encoding='cp1252')
  return ['MOD_Kavg_Szym',*patched]
 
 
@@ -179,4 +189,4 @@ def validate_bundle(bundle,reference,project,identity):
  actual=(bundle/'MOD_Kavg_Szym.f90').read_text(encoding='cp1252')
  if actual!=module_source((reference/'build/swap-selected/MOD_Kavg_Szym.f90').read_bytes(),project):
   raise ValueError('Foreign actual original mean7 native parameter owner')
- inverse_macro((bundle/'macropore.f90').read_text(encoding='cp1252'))
+ inverse_macro((bundle/'macropore.f90').read_text(encoding='cp1252'),project)

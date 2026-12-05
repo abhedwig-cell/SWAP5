@@ -58,6 +58,9 @@ def magic(project):
         from snow_water_groundwater import codec
         return codec(selected)
     if not enabled(project):return prior.native_magic(project)
+    from mean7_thermal_boundary65 import native_magic as thermal65_magic
+    composed=thermal65_magic(project)
+    if composed is not None:return composed
     return b'S5IGW001' if numerical_selector(project) else b'S5EGW001'
 
 
