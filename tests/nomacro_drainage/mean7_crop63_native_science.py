@@ -6,7 +6,8 @@ reads before its interface is refreshed on the next crop call.
 """
 from pathlib import Path
 from decimal import Decimal, localcontext
-import argparse, csv, hashlib, io, json, math, struct, traceback, zipfile
+import argparse, csv, hashlib, io, json, math, struct, sys, traceback, zipfile
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'app/hybrid_water'))
 from mean7_thermal62_archive_science import checkpoint, table
 from mean7_thermal62_native_law_science import native_law
 
@@ -101,7 +102,8 @@ def observe(profile, build, inputs, probe):
             entry['upcoming_harvest_event_crossed'] = True
         observations.append(entry)
     assert [v['day'] for v in observations] == [1,2,4]
-    assert observations[0]['thermal'] != observations[1]['thermal']
+    assert any(observations[0]['thermal'][key] != observations[1]['thermal'][key]
+               for key in ('temperature_min_C','temperature_max_C'))
     output = (profile/'trajectory/original/result_output.csv').read_bytes()
     lines = [v for v in output.decode('cp1252').splitlines() if v and not v.startswith('*')]
     data = list(csv.DictReader(lines)); assert len(data) == 5
