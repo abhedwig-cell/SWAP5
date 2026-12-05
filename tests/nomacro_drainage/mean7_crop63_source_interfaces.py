@@ -35,6 +35,8 @@ def main():
    q['status']='FOURTEEN_ACTUAL_CURRENT_CROP_MEAN7_DOMAIN_REFUSALS_RETAINED_ZERO_COMPILER_ZERO_MODEL'
   else:
    assert all(v['status']=='SOURCE_INTERFACE_EMITTED_NOT_RUNTIME_QUALIFIED' for v in q['contexts']);q['status']='FOURTEEN_CURRENT_CROP_SOURCE_INTERFACES_EMITTED_RUNTIME_UNQUALIFIED'
+ except Exception as error:
+  q.update(status='FAILED_ACTUAL_CROP_SOURCE_PREFLIGHT_NOT_QUALIFIED',error=repr(error),traceback=traceback.format_exc());raise
  finally:subprocess.Popen=old;save()
  print(q['status'],flush=True)
 if __name__=='__main__':main()
