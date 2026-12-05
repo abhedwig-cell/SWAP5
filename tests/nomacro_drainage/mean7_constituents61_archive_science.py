@@ -91,7 +91,12 @@ def checkpoint(raw, meta, parameters, inputs, day, public_source_sha=None):
         assert left == native[cache_at+40+8*fields:cache_at+size]
         carry = struct.unpack('<' + str(fields) + 'd', left)
         # Exact layout of the bound original hybrid_age_checkpoint writer.
-        levels = int(scalar(inputs['swap.dra'], 'NRLEVS')); assert 1 <= levels <= 5
+        # Original read_drainage reads NRLEVS only for DRAMET=3.
+        # The genuine MOD_drain default is one for DRAMET=1/2; an unused
+        # Part3 input spelling must never determine the serialized shape.
+        method = int(scalar(inputs['swap.dra'], 'DRAMET')); assert method in (1,2,3)
+        levels = int(scalar(inputs['swap.dra'], 'NRLEVS')) if method == 3 else 1
+        assert 1 <= levels <= 5
         offset = cache_at - (8*(3*n+41+levels)+20)
         physical = struct.unpack_from('<' + str(3*n+41+levels) + 'd', native, offset)
         assert all(map(math.isfinite, physical))
@@ -127,6 +132,7 @@ def positive(a, profile, build, initial, input_prefix, target, *, suffix):
     assert {name:H(value) for name,value in inputs.items()} == meta['inputs']
     parameters = table(inputs['Kavg_Szymkiewicz_0001_0034.unf'])
     target.mkdir(); full = target/'profile'; materialize(a,profile,full)
+    (full/'trajectory/original/donor.stdout').write_bytes(a.get(profile+'/trajectory/original/donor.stdout'))
     daily = rows((full/'trajectory/daily.jsonl').read_bytes()); assert len(daily) == 4
     maximum = prefix_max = total = Decimal(0)
     mass_max = mass_prefix = Decimal(0); mass_flow = [Decimal(0)]*6
