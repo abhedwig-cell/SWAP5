@@ -26,7 +26,7 @@ on:
 jobs:
   qualify:
     env:
-      SWAP5_TEST_SELECTION_RECORD: ${{ inputs.selection_record || 'integration/f-ci/nomacro-complete01/SWKMEAN62_PR1857_CHECKOUT_CAPACITY_CORRECTION_TEST_SELECTION_V1.json' }}
+      SWAP5_TEST_SELECTION_RECORD: ${{ inputs.selection_record || 'integration/f-ci/nomacro-complete01/SWKMEAN63_CURRENT_OWNER_PR_TEST_SELECTION_V1.json' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
