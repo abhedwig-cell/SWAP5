@@ -10,7 +10,7 @@ def main():
  def persist():(out/'result.json').write_text(json.dumps(r,indent=2)+'\n')
  for opt in ('O0','O2'):
   base=out/opt;base.mkdir()
-  stages=[('default','run.py',['--opt',opt,'--common-arithmetic']),('representative','representative_core.py',['--wet-wall','--matrix-phase','--hydraulic-wall','--cache',base/'default/result.json']),('independent','independent_application.py',['--matrix-phase','--hydraulic-wall','--cache',base/'default/result.json'])]
+  stages=[('default','run.py',['--opt',opt,'--common-arithmetic']),('representative','representative_core.py',['--wet-wall','--matrix-phase','--hydraulic-wall','--cache',base/'default/result.json']),('independent','independent_application.py',['--matrix-phase','--hydraulic-wall','--cache',base/'default/result.json']),('canonical-root','canonical_feedback.py',['--opt',opt]),('canonical-bootstrap','canonical_bootstrap.py',['--opt',opt,'--caller-no-inline'])]
   for name,script,extra in stages:
    args=[sys.executable,'-B',ROOT/'tests/macro_core'/script,*extra,'--build-dir',base/(name+'-build'),'--result-dir',base/name]
    # Each producer owns explicit20s native and20/60s compiler caps. No model
@@ -20,10 +20,14 @@ def main():
    r['routes'][opt+'-'+name]=dict(argv=[str(x)for x in args],returncode=completed.returncode);persist()
    assert completed.returncode==0,(opt,name,completed.stderr[-3000:])
    d=json.loads((base/name/'result.json').read_text());assert d['complete']
-   if name!='default':assert d['consistent_matrix_phase']and d['hydraulic_potential_wall']
+   if name in('representative','independent'):assert d['consistent_matrix_phase']and d['hydraulic_potential_wall']
    r['routes'][opt+'-'+name]['receipt_sha256']=sha(base/name/'result.json');persist()
  for name in ('default','representative','independent'):
   x=json.loads((out/'O0'/name/'result.json').read_text());y=json.loads((out/'O2'/name/'result.json').read_text())
   assert x['files']==y['files'],name
+ x=json.loads((out/'O0/canonical-root/result.json').read_text());y=json.loads((out/'O2/canonical-root/result.json').read_text())
+ assert {r['case']:r['stdout_sha256']for r in x['records']}=={r['case']:r['stdout_sha256']for r in y['records']}
+ x=json.loads((out/'O0/canonical-bootstrap/result.json').read_text());y=json.loads((out/'O2/canonical-bootstrap/result.json').read_text());assert x['stable_lines']==y['stable_lines']
+ r['affected_canonical_owner_gates_complete']=True
  r.update(complete=True,own_cold_and_O0_O2_native_exact=True);persist();print('PORTABLE_OPTIONAL_MACRO_CORE_BOUNDED_PASS')
 if __name__=='__main__':main()

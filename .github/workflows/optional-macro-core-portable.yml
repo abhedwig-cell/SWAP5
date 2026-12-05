@@ -5,6 +5,15 @@ on:
     paths:
       - 'src/**'
       - 'tests/macro_core/**'
+      - '!tests/macro_core/package_*.py'
+      - '!tests/macro_core/archive_selected.py'
+      - '!tests/macro_core/verify_*.py'
+      - 'tests/modularity/**'
+      - 'tests/fsi/fsi04_real_headcalc_stubs.f90'
+      - 'tests/fmig431/test_swap431_root_oxygen_emp.f90'
+      - 'tests/fapp/test_ppa_wu01_production_application_bootstrap.f90'
+      - 'tests/fapp/run_ppa_wu01_production_application_bootstrap.sh'
+      - 'tests/support/augment_bartholomeus_backend_sources.py'
       - '.github/workflows/optional-macro-core-portable.yml'
   workflow_dispatch:
     inputs:
@@ -35,6 +44,10 @@ jobs:
             src
             tests/macro_core
             tests/support
+            tests/modularity
+            tests/fsi
+            tests/fmig431
+            tests/fapp
             integration/macro-core-priority04
       - uses: actions/setup-python@v5
         with:
@@ -71,4 +84,6 @@ jobs:
             ${{ runner.temp }}/optional-macro-core-proof/O*/independent/*.json
             ${{ runner.temp }}/optional-macro-core-proof/O*/independent/*.bin
             ${{ runner.temp }}/optional-macro-core-proof/O*/independent/*.f90
+            ${{ runner.temp }}/optional-macro-core-proof/O*/canonical-root/*
+            ${{ runner.temp }}/optional-macro-core-proof/O*/canonical-bootstrap/*
           retention-days: 14

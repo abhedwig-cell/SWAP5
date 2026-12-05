@@ -33,6 +33,7 @@ def main():
     assert sha(old['object'])==old['object_sha256']and old['compile']['returncode']==0
     r['objects'].append(dict(old,recompiled=False));continue
   snapshot=build/source.name;snapshot.write_bytes(source.read_bytes());obj=build/(str(i).zfill(3)+'-'+source.stem+'.o')
+  if source.relative_to(ROOT).as_posix()in(stub,probe):(out/(sha(snapshot)+'-'+source.name)).write_bytes(snapshot.read_bytes())
   compile_flags=[*flags,*(['-fno-inline','-ftime-report']if a.caller_no_inline and source.relative_to(ROOT).as_posix()==probe else[])]
   limit=60 if any(x in source.name for x in ('mod_fmr_serialized_reference_backend','mod_fmr_production_application_bootstrap','test_ppa_wu01_production_application_bootstrap'))else 20
   try:c=command([FC,*compile_flags,'-c',snapshot,'-o',obj],build,limit)

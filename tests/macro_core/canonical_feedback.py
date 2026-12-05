@@ -33,6 +33,10 @@ def main():
   r['events']=s.events;(out/'result.json').write_text(json.dumps(r,indent=2)+'\n')
   for f in s.out.glob('*-science.*'):
    if f.is_file():(out/f.name).write_bytes(f.read_bytes())
+  for record in r['records']:
+   for name,expected in record['inputs'].items():
+    source=ROOT/name;assert sha(source)==expected
+    (out/(expected+'-'+source.name)).write_bytes(source.read_bytes())
  try:
   for case in ('root_contract','root_oxygen'):
    r['records'].append(s.execute(case,int(a.opt[1:])));persist()
