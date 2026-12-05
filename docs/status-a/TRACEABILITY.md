@@ -1,5 +1,29 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Bounded crop/boundary66 four-host science; admission pending (2026-12-05)
+
+Independent actual Git-archive reads passed all480 contexts,1920 unique primary
+days and480 complete-native/original-output cold windows on Windows/Ubuntu O0/O2.
+They verify48960 original temperature/node observations,36720 constituent node
+laws,1440 complete matrix-bit witnesses,88 typed groundwater carry contexts,
+160 WOFOST dimensional root contexts and192 future boundary-knot contexts.
+
+Ten public cases preserve80 endpoints and40 separate one-day transaction trials.
+The original174 footer refusals,10 private crop-field refusals,25 hydraulic
+refusals,6 numerical temperature refusals and4 analytical cache controls were
+independently read from their actual archived byte envelopes. Original source,
+build, input, failure, inactive-stress and closed-plate roles remain distinct.
+All original numerical queries and unchanged source A were inherited.
+
+The closed-plate receipt-sign counterexample and Linux ELF reconstruction
+permission refusal remain preserved. Completed primary periods were inherited;
+only previously missing cold/native observations were completed. No physics or
+water/CDE conservation limit changed. Canonical C/S/M admission remains pending.
+Whole heat PDE, WOFOST/oxygen and universal inner rollback remain unqualified.
+SWTILL1/SWBOTB9 has zero model or negative selections. Global fixed RC3 scope,
+PARTIAL_DENOMINATOR_UNKNOWN and whole scientific NOT_QUALIFIED remain unchanged.
+
+
 ## Crop/boundary66 partial campaign and replay-free continuation (2026-12-05)
 
 The original ten targeted cases and four partial C2 campaigns preserve428 unique

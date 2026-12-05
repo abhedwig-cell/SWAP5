@@ -449,3 +449,10 @@ integration/f-ci/nomacro-complete01/SWKMEAN66_INDEPENDENT_SIX_ADDED_PUBLIC_NATIV
 integration/f-ci/nomacro-complete01/mean7-crop-boundary66-actual-immutable65-parent-admission-v1.py -text -eol
 integration/f-ci/nomacro-complete01/mean7-crop-boundary66-inherited-thermal-component-A-v1.py -text -eol
 integration/f-ci/nomacro-complete01/mean7-crop-boundary66-unchanged-numeric-component-v1.py -text -eol
+
+# Preserve exact executed crop-boundary66 scientific and parent-custody method bytes.
+tests/nomacro_drainage/mean7_crop_boundary66_archive_science_v2.py -text -eol
+tests/nomacro_drainage/mean7_crop_boundary66_public_raw_science_v1.py -text -eol
+tests/nomacro_drainage/mean7_crop_boundary66_future_boundary_knots_v1.py -text -eol
+tests/nomacro_drainage/mean7_crop_boundary66_parent_admission.py -text -eol
+tests/nomacro_drainage/mean7_crop_boundary66_archive_science_v3.py -text -eol
