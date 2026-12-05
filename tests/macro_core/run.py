@@ -10,7 +10,7 @@ def command(args,cwd,timeout=20):
     p=subprocess.run([str(x) for x in args],cwd=cwd,capture_output=True,text=True,timeout=timeout,env=env)
     return dict(argv=[str(x) for x in args],returncode=p.returncode,seconds=time.monotonic()-start,stdout=p.stdout,stderr=p.stderr)
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--opt',choices=['O0','O2'],required=True);parser.add_argument('--build-dir',type=Path,required=True);parser.add_argument('--result-dir',type=Path,required=True);parser.add_argument('--reuse-build',type=Path);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--opt',choices=['O0','O2'],required=True);parser.add_argument('--build-dir',type=Path,required=True);parser.add_argument('--result-dir',type=Path,required=True);parser.add_argument('--reuse-build',type=Path);parser.add_argument('--common-arithmetic',action='store_true');args=parser.parse_args()
     build=args.build_dir.resolve();out=args.result_dir.resolve()
     for p in (build,out):
         if p==ROOT or ROOT in p.parents:raise ValueError('Use allocated build and evidence paths outside checkout')
@@ -23,11 +23,13 @@ def main():
     result=dict(optimization=args.opt,compiler_sha256=sha(fc),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),sources={p:sha(ROOT/p) for p in sources},dependency_analyzer_sha256=sha(ROOT/'tests/support/augment_bartholomeus_backend_sources.py'),objects=[],runs={},complete=False)
     def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     flags=['-'+args.opt,'-std=f2008','-ffree-line-length-none','-I'+str(build),'-J'+str(build)]
+    if args.common_arithmetic:flags+=['-ffp-contract=off','-march=x86-64','-mtune=generic']
     if args.opt=='O0':flags+=['-fcheck=all','-ffpe-trap=invalid,zero,overflow','-g']
     if args.reuse_build:
         previous=json.loads(args.reuse_build.read_text());assert previous['complete'];assert previous['compiler_sha256']==sha(fc)
         assert '-'+args.opt in previous['flags']
         flags=previous['flags']
+        if args.common_arithmetic:assert all(x in flags for x in ('-ffp-contract=off','-march=x86-64','-mtune=generic'))
         cache={x['source'].replace('tests/macro_complete01/','tests/macro_core/'):x for x in previous['objects']};assert set(cache)==set(sources)
         for p in sources:
             x=cache[p];assert sha(ROOT/p)==x['source_sha256'],p;assert sha(x['object'])==x['object_sha256'];result['objects'].append(x)

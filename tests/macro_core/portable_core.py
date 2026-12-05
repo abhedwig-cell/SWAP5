@@ -10,7 +10,7 @@ def main():
  def persist():(out/'result.json').write_text(json.dumps(r,indent=2)+'\n')
  for opt in ('O0','O2'):
   base=out/opt;base.mkdir()
-  stages=[('default','run.py',['--opt',opt]),('representative','representative_core.py',['--wet-wall','--matrix-phase','--cache',base/'default/result.json']),('independent','independent_application.py',['--matrix-phase','--cache',base/'default/result.json'])]
+  stages=[('default','run.py',['--opt',opt,'--common-arithmetic']),('representative','representative_core.py',['--wet-wall','--matrix-phase','--cache',base/'default/result.json']),('independent','independent_application.py',['--matrix-phase','--cache',base/'default/result.json'])]
   for name,script,extra in stages:
    args=[sys.executable,'-B',ROOT/'tests/macro_core'/script,*extra,'--build-dir',base/(name+'-build'),'--result-dir',base/name]
    # Each producer owns explicit20s native and20/60s compiler caps. No model

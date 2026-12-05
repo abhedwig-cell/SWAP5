@@ -15,3 +15,18 @@ numerical candidate or broad process combination is selected. This gate can
 qualify a bounded optional core postimage on Windows and Ubuntu, but cannot
 erase original day300refusals, qualify literal heat output or admit canonical.
 Readiness flags stay false until the owning remaining acceptance work is done.
+
+First403bd6aCInegative: Windows stops before compiler identity recording because
+FC=gfortranwas treated as a literal file path; resolve it through PATH. Ubuntu
+completes all six local gates and all own hot/cold checks, but the additional
+O0/O2cross-comparison fails for rain/wetdryby1to42binary64ULPs; independent and
+standard native comparisons are exact. Preserve the actual artifact and logs;
+this is not dual-host PASS. No physical/mass/temporal tolerance is changed.
+
+Use the already established source-bound common arithmetic build policy for
+the new portable gate: -ffp-contract=off -march=x86-64 -mtune=generic in BOTH
+O0/O2, inherited by all three producer closures. Original local default builds
+remain selectable unchanged. This explicitly controls fused operations and
+target baseline rather than allowing runner-dependent compiler defaults to
+define an O0/O2byte-equality claim. Requalify the bounded postimage and retain
+the original negative; do not infer success from choosing these flags.
