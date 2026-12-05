@@ -166,7 +166,7 @@ program andelst_initial_case
     'explicit numerical rainfall clock frame')
   if(len_trim(trajectory_end_text)>0)then
     read(trajectory_end_text,*,iostat=status)selected_end
-    call require(status==0.and.selected_end>2d0.and. &
+    call require(status==0.and.selected_end>0d0.and. &
       (selected_end<232d0.or.(trim(canopy_boundary_option)=='harvest-endpoints'.and.selected_end<=481d0)), &
       'declared original trajectory and harvest scope')
   endif
@@ -566,7 +566,13 @@ program andelst_initial_case
           if(index(trim(mode),'next2')>0)tstart=2d0
           if(len_trim(trajectory_start_text)>0)then
             read(trajectory_start_text,*,iostat=status)tstart
-            call require(status==0.and.tstart>=2d0.and.tstart<selected_end,'selected own native continuation clock')
+            call require(status==0.and.tstart>=0d0.and.tstart<selected_end,'selected own native continuation clock')
+            block
+              real(real64)::native_clock
+              logical::clock_bound
+              call owner%current_time(native_clock,clock_bound)
+              call require(clock_bound.and.native_clock==tstart,'selected origin clock matches actual owned native')
+            end block
           endif
           call rain%events(source_event_ends,source_event_rates,available)
           call require(available,'existing immutable rainfall event table')

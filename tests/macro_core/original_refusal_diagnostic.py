@@ -41,6 +41,8 @@ def main():
   r['run']=dict(argv=argv,returncode=None,censored=True);r['outcome']='CENSORED_WALL_20'
   for stream,content in [('stdout',e.stdout),('stderr',e.stderr)]:
    (out/(stream+'.bin')).write_bytes(content if isinstance(content,bytes)else(content or '').encode())
+ if r['outcome']=='MODEL_REFUSAL'and'ANDELST_INITIAL_FAIL'in r['run'].get('stdout',''):
+  r['outcome']='FIXTURE_SCOPE_REFUSAL'
  r['complete']=r['outcome']=='COMPLETED';r['files']={f.name:dict(bytes=f.stat().st_size,sha256=sha(f))for f in out.glob('*.bin')}
  r['audits_complete']=False
  (out/'result.json').write_text(json.dumps(r,indent=2)+'\n')
