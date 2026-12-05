@@ -2,6 +2,7 @@ module mod_fmr_production_application_bootstrap
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   use, intrinsic :: iso_fortran_env, only: int64, real64
   use mod_fmr_micro_mvg_table_binding, only: fmr_micro_horizon_map_valid
+  use mod_kernel_transactions,only:kernel_parameter_identity_t
   use mod_fmr_serialized_reference_backend, only: fmr_frost_response_drainage_configuration_valid, &
        fmr_frost_divdra_configuration_valid, fmr_frost_divdra_forcing_valid, fmr_frost_divdra_pair_valid
   use mod_root_uptake_compensation, only: ROOT_COMP_OFF, ROOT_COMP_JARVIS, ROOT_COMP_WALSUM
@@ -49,14 +50,18 @@ module mod_fmr_production_application_bootstrap
        FMR_SOLUTE_STATE_LAYOUT_NONE, FMR_SOLUTE_STATE_LAYOUT_MOBILE_DISSOLVED, &
        FMR_OPTIONAL_STATE_LAYOUT_BASE, FMR_OPTIONAL_STATE_LAYOUT_BLACK_EVAPORATION, &
        FMR_OPTIONAL_STATE_LAYOUT_RESTRICTED_SOIL_TEMPERATURE, &
-       FMR_OPTIONAL_STATE_LAYOUT_RUTTER, &
+       FMR_OPTIONAL_STATE_LAYOUT_RUTTER, FMR_OPTIONAL_STATE_LAYOUT_MACROPORE, &
+       FMR_OPTIONAL_STATE_LAYOUT_BOESTEN_MACROPORE,FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BOESTEN_MACROPORE, &
        FMR_OPTIONAL_STATE_LAYOUT_BOESTEN_EVAPORATION, FMR_NUMERICAL_CONTINUATION_NONE, FMR_NUMERICAL_CONTINUATION_RICHARDS_TEMPORAL_HISTORY
   use mod_fmr_serialized_reference_backend, only: fmr_b110_physical_parameters_t, fmr_b110_physical_forcing_t, &
        fmr_b110_physical_state_t, fmr_serialized_reference_backend_t, fmr_new_b110_committed_state, &
        fmr_new_b110_temporal_indicator_committed_state, fmr_new_b110_black_evaporation_committed_state, &
-       fmr_new_b110_boesten_evaporation_committed_state, prepare_fmr_b110_default_mvg, &
+       fmr_new_b110_boesten_evaporation_committed_state,fmr_new_b110_boesten_macropore_committed_state,prepare_fmr_b110_default_mvg, &
        fmr_c_drain_salt_matches_trial, fmr_soil_salt_boundary_matches_trial, fmr_mobile_dispersion_matches_hydraulic_owner
   use mod_fmr_base_salt_temporal_policy, only: fmr_base_salt_temporal_policy_t
+  use mod_macropore_single_column_runtime,only:macropore_runtime_policy_t
+  use mod_macropore_standard_codec,only:encode_macropore_standard_words
+  use mod_fmr_standard_macro_initial_owner,only:standard_macro_initial_owner_matches
   use mod_restricted_surface_evaporation, only: black_evaporation_state_t, boesten_evaporation_state_t
   use mod_fmr_serialized_multiswap_runtime, only: fmr_serialized_column_result_t, &
        fmr_serialized_batch_diagnostics_t, fmr_run_serialized_physical_multiswap, FMR_SERIAL_DISPATCH_OK
@@ -207,6 +212,9 @@ module mod_fmr_production_application_bootstrap
   ! End INT12-C explicit application types.
 
   type, public :: fmr_production_application_config_t
+    logical::standard_macropore=.false.,allocate_macro_interval_mass=.false.
+    logical::certified_standard_macropore=.false.
+    type(macropore_runtime_policy_t)::macropore_policy
     logical :: explicit_pmdirect_interception=.false.
     ! One annual atmospheric forcing and one response for both assimilation
     ! and transpiration. No second canopy CO2 table is selected by this profile.
@@ -287,6 +295,8 @@ module mod_fmr_production_application_bootstrap
   type, public :: fmr_production_application_bootstrap_t
     private
     logical :: initialized = .false.
+    logical::allocate_macro_interval_mass=.false.
+    type(macropore_runtime_policy_t)::macropore_policy
     logical :: explicit_pmdirect_interception=.false.
     logical :: ordinary_head_application = .false.
     logical :: ordinary_cauchy_application = .false.
@@ -343,6 +353,7 @@ module mod_fmr_production_application_bootstrap
     procedure, public :: capture_weather_crop_continuation => production_application_capture_weather_crop_continuation
     procedure, public :: restore_weather_crop_continuation => production_application_restore_weather_crop_continuation
     procedure, public :: copy_committed_for_crop => production_application_copy_committed_for_crop
+    procedure, public :: run_canopy_capacity_event => production_application_canopy_capacity_event
     procedure, public :: materialize_groundwater_context => production_application_materialize_groundwater_context
     procedure, public :: release_groundwater_context => production_application_release_groundwater_context
     procedure, public :: copy_committed_revisions => production_application_copy_committed_revisions
@@ -464,11 +475,14 @@ contains
     status=FMR_APP_BOOT_OK
   end subroutine
 
-  subroutine production_application_initialize(self, config, status)
+  subroutine production_application_initialize(self, config, status,initial_owners)
     class(fmr_production_application_bootstrap_t), intent(inout) :: self
     type(fmr_production_application_config_t), intent(in) :: config
     integer, intent(out) :: status
+    type(kernel_committed_state_t),intent(in),optional::initial_owners(:)
 
+    type(kernel_parameter_identity_t)::imported_identity,expected_identity
+    logical::identity_available
     integer :: i, local_status, n
     class(transaction_state_t), allocatable :: initial_physical
     logical :: ok, hydraulic_prepared, groundwater_profile, standalone_profile, prescribed_qbot_profile, ordinary_head_profile
@@ -487,9 +501,23 @@ contains
     if (.not. allocated(config%tiles)) return
     n = size(config%tiles)
     if (n <= 0) return
+    if(present(initial_owners))then
+      if(.not.config%standard_macropore.or.size(initial_owners)/=n)return
+    endif
     if (.not. ieee_is_finite(config%initial_time)) return
     if (config%groundwater_parallel_workers /= 1 .and. config%groundwater_parallel_workers /= 2 .and. &
         config%groundwater_parallel_workers /= 4) return
+    if(config%certified_standard_macropore.and..not.config%standard_macropore)return
+    if(config%standard_macropore)then
+      status=FMR_APP_BOOT_PROFILE_NOT_ADMITTED
+      if(n/=1.or.config%groundwater_parallel_workers/=1.or.config%explicit_pmdirect_interception.or. &
+        config%file_weather_daystart.or.config%file_weather_rooted.or.config%file_weather_epoch_day/=0)return
+      if(.not.config%macropore_policy%valid().or..not.config%macropore_policy%enabled.or. &
+        .not.config%macropore_policy%inner_richards_exchange_enabled.or.config%macropore_policy%source_reduction_retry_enabled)return
+      if(config%numerical%transaction%temporal_mode/=TX_TEMPORAL_EXTERNAL_FULL_HALF)return
+    else
+      if(config%allocate_macro_interval_mass.or.config%macropore_policy%enabled)return
+    endif
 
     ! INT12-C explicit initialization gate; false preserves incumbent routing.
     if (config%explicit_pmdirect_interception) then
@@ -511,10 +539,19 @@ contains
     prescribed_qbot_profile = .true.
     direct_retention_requested = .false.
     do i = 1, n
-      if (.not. tile_config_valid(config%tiles(i), n, i, config%file_weather_daystart,config%file_weather_rooted,config%explicit_pmdirect_interception)) then
+      if (.not. tile_config_valid(config%tiles(i), n, i, config%file_weather_daystart,config%file_weather_rooted,config%explicit_pmdirect_interception,config%standard_macropore)) then
         status = FMR_APP_BOOT_PROFILE_NOT_ADMITTED
         return
       end if
+      if(present(initial_owners))then
+        initial_boesten_state%spev=config%tiles(i)%initial_boesten_spev
+        initial_boesten_state%saev=config%tiles(i)%initial_boesten_saev
+        if(.not.standard_macro_initial_owner_matches(initial_owners(i),config%tiles(i)%tile_id,config%initial_time, &
+          config%tiles(i)%template%optional_state_layout_id,config%tiles(i)%initial_state,initial_boesten_state))then
+          status=FMR_APP_BOOT_STATE_INIT_FAILED
+          return
+        endif
+      endif
       if (allocated(config%tiles(i)%parameters%micro_de_willigen)) then
         if (config%numerical%transaction%temporal_mode /= TX_TEMPORAL_MODEL_CERTIFICATE .or. &
             config%tiles(i)%template%numerical_continuation_layout_id /= &
@@ -735,6 +772,8 @@ contains
     self%ordinary_cauchy_application = ordinary_cauchy_profile .or. ordinary_explicit_cauchy_profile
     self%ordinary_lysimeter_application = ordinary_lysimeter_profile
     self%numerical = config%numerical
+    self%allocate_macro_interval_mass=config%allocate_macro_interval_mass
+    self%macropore_policy=config%macropore_policy
     self%base_salt_temporal_policy = config%base_salt_temporal_policy
 
     call self%backend%initialize(self%top_boundary)
@@ -785,9 +824,30 @@ contains
       self%base_forcing(i) = config%tiles(i)%base_forcing
       if (groundwater_profile) call self%materializers(i)%initialize(self%base_forcing(i))
 
+      if(present(initial_owners))then
+        ! Import the whole opaque authority, including its actual revision.
+        self%committed(i)=initial_owners(i);ok=.true.
+        if(config%certified_standard_macropore)then
+          call self%committed(i)%certified_parameter_identity(imported_identity,ok)
+          call self%parameters(i)%capture_identity(expected_identity,identity_available)
+          ok=ok.and.identity_available
+          if(ok)ok=imported_identity%matches(expected_identity)
+        endif
+      else
       select case (self%templates(i)%numerical_continuation_layout_id)
       case (FMR_NUMERICAL_CONTINUATION_NONE)
-        if (self%templates(i)%optional_state_layout_id == FMR_OPTIONAL_STATE_LAYOUT_BLACK_EVAPORATION) then
+        if(self%templates(i)%optional_state_layout_id==FMR_OPTIONAL_STATE_LAYOUT_BOESTEN_MACROPORE.or. &
+          self%templates(i)%optional_state_layout_id==FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BOESTEN_MACROPORE)then
+          initial_boesten_state%spev=config%tiles(i)%initial_boesten_spev
+          initial_boesten_state%saev=config%tiles(i)%initial_boesten_saev
+          if(config%certified_standard_macropore)then
+            call fmr_new_b110_boesten_macropore_committed_state(self%committed(i),config%tiles(i)%tile_id, &
+              config%tiles(i)%initial_state,initial_boesten_state,config%initial_time,ok,parameters=self%parameters(i))
+          else
+          call fmr_new_b110_boesten_macropore_committed_state(self%committed(i),config%tiles(i)%tile_id, &
+            config%tiles(i)%initial_state,initial_boesten_state,config%initial_time,ok)
+          endif
+        else if (self%templates(i)%optional_state_layout_id == FMR_OPTIONAL_STATE_LAYOUT_BLACK_EVAPORATION) then
           initial_black_state%ldwet = config%tiles(i)%initial_black_ldwet
           call fmr_new_b110_black_evaporation_committed_state(self%committed(i), config%tiles(i)%tile_id, &
                config%tiles(i)%initial_state, initial_black_state, config%initial_time, ok)
@@ -820,6 +880,7 @@ contains
       case default
         ok = .false.
       end select
+      endif
       if (.not. ok) then
         status = FMR_APP_BOOT_STATE_INIT_FAILED
         call discard_owner_storage(self)
@@ -933,6 +994,38 @@ contains
     if (.not. self%ready()) return
     count = self%groundwater_parallel_workers
   end function production_application_groundwater_worker_count
+
+  subroutine production_application_canopy_capacity_event(self,tile,capacity_cm,time,result,status)
+    class(fmr_production_application_bootstrap_t),intent(inout)::self
+    integer,intent(in)::tile
+    real(real64),intent(in)::capacity_cm,time
+    type(kernel_result_t),intent(out)::result
+    integer,intent(out)::status
+    type(kernel_candidate_state_t)::candidate
+    type(kernel_diagnostics_t)::diagnostics
+    type(canonical_numerical_config_t)::event_config
+    logical::did_commit
+    integer::commit_status
+    result=kernel_result_t();status=FMR_APP_BOOT_NOT_READY
+    if(.not.self%ready())return
+    status=FMR_APP_BOOT_PROFILE_NOT_ADMITTED
+    if(size(self%committed)/=1.or.tile/=1.or.associated(self%active_context))return
+    if(.not.self%parameters(tile)%macropore_active.or..not.self%parameters(tile)%boesten_evaporation_active)return
+    if(self%parameters(tile)%soil_temperature_active)return
+    event_config=self%numerical
+    if(self%allocate_macro_interval_mass)event_config%transaction%mass_tolerance= &
+      event_config%transaction%mass_tolerance/real(event_config%max_committed_substeps,real64)
+    status=FMR_APP_BOOT_CROP_TRANSACTION_FAILED
+    call self%backend%run_canopy_capacity_event(self%columns(tile),self%templates(tile),self%parameters(tile), &
+      self%committed(tile),capacity_cm,time,event_config,result,candidate,diagnostics)
+    if(.not.result%completed.or..not.result%mass%complete.or..not.candidate%ready())return
+    call self%backend%commit_trial_candidate(self%committed(tile),candidate,diagnostics,did_commit,commit_status)
+    if(.not.did_commit)then
+      call self%backend%discard_trial_candidate(candidate,diagnostics)
+      return
+    endif
+    status=FMR_APP_BOOT_OK
+  end subroutine
 
   subroutine production_application_copy_committed_for_crop(self, tile, snapshot, status)
     class(fmr_production_application_bootstrap_t), intent(in) :: self
@@ -2296,6 +2389,11 @@ contains
 
     type(fmr_column_diagnostics_t), allocatable :: diagnostics(:)
     type(fmr_aggregate_diagnostics_t) :: aggregate
+    type(canonical_numerical_config_t)::interval_numerical
+    type(fmr_b110_physical_parameters_t),allocatable,target::interval_parameters(:)
+    type(fmr_b110_physical_parameters_t),pointer::selected_parameters(:)
+    real(real64)::transaction_depth,duration
+    type(fmr_serialized_reference_backend_t),pointer::retained_backend
     integer :: dispatch_status, i
 
     if (allocated(results)) deallocate(results)
@@ -2362,20 +2460,46 @@ contains
       end if
     end do
 
+    nullify(retained_backend)
+    if(self%macropore_policy%enabled)retained_backend=>self%backend
+    selected_parameters=>self%parameters;interval_numerical=self%numerical
+    if(self%allocate_macro_interval_mass)then
+      status=FMR_APP_BOOT_INVALID_CONFIG
+      if(.not.all(ieee_is_finite([t0,t1,self%numerical%transaction%mass_tolerance])))return
+      duration=t1-t0
+      if(.not.ieee_is_finite(duration))return
+      if(duration<=0d0.or.self%numerical%transaction%mass_tolerance<=0d0.or.self%numerical%max_committed_substeps<1)return
+      transaction_depth=self%numerical%transaction%mass_tolerance/real(self%numerical%max_committed_substeps,real64)
+      if(transaction_depth<=0d0)return
+      interval_numerical%transaction%mass_tolerance=transaction_depth
+      interval_parameters=self%parameters
+      do i=1,size(interval_parameters)
+        associate(q=>interval_parameters(i))
+          if(.not.all(ieee_is_finite([q%compartment_balance_tolerance,q%total_balance_tolerance])))return
+          if(min(q%compartment_balance_tolerance,q%total_balance_tolerance)<=0d0.or.q%active_nodes<1)return
+          q%compartment_balance_tolerance=macro_rate_ceiling(transaction_depth/real(q%active_nodes,real64),duration,q%compartment_balance_tolerance)
+          q%total_balance_tolerance=macro_rate_ceiling(transaction_depth,duration,q%total_balance_tolerance)
+          if(min(q%compartment_balance_tolerance,q%total_balance_tolerance)<=0d0)return
+        end associate
+      enddo
+      selected_parameters=>interval_parameters
+    endif
     if (self%execution_plan%ready()) then
-      call fmr_run_serialized_physical_multiswap(self%columns, self%templates, self%parameters, effective_forcing, &
-           self%committed, self%numerical, self%top_boundary, t0, t1, size(self%columns), results, diagnostics, &
+      call fmr_run_serialized_physical_multiswap(self%columns, self%templates, selected_parameters, effective_forcing, &
+           self%committed, interval_numerical, self%top_boundary, t0, t1, size(self%columns), results, diagnostics, &
            aggregate, dispatch_status, execution_plan=self%execution_plan, materialize_worker_assignments=.false., &
            materialize_summary_diagnostics=.false., materialize_diagnostic_metadata=.false., &
            materialize_column_diagnostics=.false., trusted_prepared_parameters=.true., &
-           base_salt_temporal_policy=self%base_salt_temporal_policy)
+           base_salt_temporal_policy=self%base_salt_temporal_policy,macropore_policy=self%macropore_policy, &
+           retained_backend=retained_backend)
     else
-      call fmr_run_serialized_physical_multiswap(self%columns, self%templates, self%parameters, effective_forcing, &
-           self%committed, self%numerical, self%top_boundary, t0, t1, size(self%columns), results, diagnostics, &
+      call fmr_run_serialized_physical_multiswap(self%columns, self%templates, selected_parameters, effective_forcing, &
+           self%committed, interval_numerical, self%top_boundary, t0, t1, size(self%columns), results, diagnostics, &
            aggregate, dispatch_status, materialize_worker_assignments=.false., &
            materialize_summary_diagnostics=.false., materialize_diagnostic_metadata=.false., &
            materialize_column_diagnostics=.false., trusted_prepared_parameters=.true., &
-           base_salt_temporal_policy=self%base_salt_temporal_policy)
+           base_salt_temporal_policy=self%base_salt_temporal_policy,macropore_policy=self%macropore_policy, &
+           retained_backend=retained_backend)
     end if
 
     status = FMR_APP_BOOT_RUNTIME_FAILED
@@ -2699,12 +2823,91 @@ contains
     valid=.true.
   end function
 
-  logical function tile_config_valid(tile, ntiles, slot, file_weather,rooted_weather,explicit_interception) result(valid)
+  pure real(real64) function macro_rate_ceiling(depth,duration,ceiling)result(rate)
+    real(real64),intent(in)::depth,duration,ceiling
+    ! Positive finite inputs. If division would overflow, the finite input
+    ! ceiling is already the stricter bound. No numerical criterion is relaxed.
+    rate=ceiling
+    if(duration<1d0)then
+      if(depth>huge(1d0)*duration)return
+    endif
+    rate=min(ceiling,depth/duration)
+  end function
+
+  logical function standard_macro_tile_valid(tile)result(valid)
+    type(fmr_production_application_tile_config_t),intent(in)::tile
+    integer(int64),allocatable::words(:)
+    logical::ok
+    integer::n
+    valid=.false.;n=tile%parameters%active_nodes
+    if(n<1.or.tile%tile_id<=0.or.tile%parameters%parameter_set_id<=0)return
+    if(tile%template%template_id<=0.or.tile%template%compatible_backend_id/=FMR_BACKEND_SERIALIZED_REFERENCE)return
+    if(tile%template%numerical_continuation_layout_id/=FMR_NUMERICAL_CONTINUATION_NONE.or. &
+      tile%template%solute_state_layout_id/=FMR_SOLUTE_STATE_LAYOUT_NONE)return
+    if(.not.tile%parameters%macropore_active.or..not.allocated(tile%parameters%macropore))return
+    if(.not.tile%parameters%macropore%valid_for_nodes(n))return
+    if(tile%parameters%soil_temperature_active.or.tile%parameters%snow_active.or.tile%parameters%frost_active.or. &
+      tile%parameters%black_evaporation_active.or.tile%parameters%root_salinity_active.or.tile%parameters%root_frost%active.or. &
+      tile%parameters%hysteresis_active.or.tile%parameters%elasticity_active.or.tile%parameters%direct_retention_active.or. &
+      tile%parameters%tabulated_hydraulics_active.or.tile%parameters%ksatexm_extension_active.or. &
+      tile%parameters%reactive_solute_active.or.tile%parameters%root_compensation%method/=ROOT_COMP_OFF)return
+    if(allocated(tile%parameters%bartholomeus).or.allocated(tile%parameters%micro_de_willigen).or. &
+      allocated(tile%parameters%mobile_dispersion).or.allocated(tile%parameters%hydraulic_model_kind))return
+    if(tile%parameters%bottom_mode/=2.and.tile%parameters%bottom_mode/=7.and.tile%parameters%bottom_mode/=3)return
+    if(tile%parameters%swkimpl/=0.or.tile%parameters%swsophy/=0.or.tile%parameters%swbotb3_explicit_active)return
+    if(tile%ordinary_prescribed_head.or.tile%ordinary_explicit_cauchy.or.tile%ordinary_lysimeter_plate)return
+    if(tile%ledger_id/=0.or.tile%groundwater_datum%available.or.allocated(tile%initial_right_derivative))return
+    if(tile%ordinary_implicit_cauchy.neqv.(tile%parameters%bottom_mode==3))return
+    if(tile%ordinary_implicit_cauchy)then
+      if(.not.allocated(tile%base_forcing%legacy_swbotb3_implicit_control))return
+      if(.not.tile%base_forcing%legacy_swbotb3_implicit_control%ready())return
+    else
+      if(allocated(tile%base_forcing%legacy_swbotb3_implicit_control))return
+    endif
+    if(allocated(tile%base_forcing%legacy_swbotb5_control).or.allocated(tile%base_forcing%legacy_swbotb4_qgwl_control))return
+    if(.not.allocated(tile%parameters%z).or..not.allocated(tile%parameters%dz).or. &
+      .not.allocated(tile%parameters%node_distance).or..not.allocated(tile%parameters%cofgen))return
+    if(size(tile%parameters%z)/=n.or.size(tile%parameters%dz)/=n.or.size(tile%parameters%node_distance)/=n.or. &
+      size(tile%parameters%cofgen,2)/=n)return
+    if(tile%initial_state%active_nodes/=n.or..not.allocated(tile%initial_state%pressure_head).or. &
+      .not.allocated(tile%initial_state%water_content).or..not.allocated(tile%initial_state%macropore))return
+    if(size(tile%initial_state%pressure_head)/=n.or.size(tile%initial_state%water_content)/=n)return
+    if(allocated(tile%initial_state%soil_temperature).or.allocated(tile%initial_state%snow).or.allocated(tile%initial_state%salt).or. &
+      allocated(tile%initial_state%hysteresis).or.allocated(tile%initial_state%reactive_solute).or. &
+      allocated(tile%initial_state%micro_drought_factor_carry))return
+    call encode_macropore_standard_words(tile%initial_state%macropore,words,ok);if(.not.ok)return
+    if(tile%initial_state%macropore%num_nodes/=n)return
+    if(.not.all(ieee_is_finite([tile%initial_boesten_spev,tile%initial_boesten_saev,tile%initial_rutter_canopy_storage_cm])))return
+    if(min(tile%initial_boesten_spev,tile%initial_boesten_saev,tile%initial_rutter_canopy_storage_cm)<0d0)return
+    select case(tile%template%optional_state_layout_id)
+    case(FMR_OPTIONAL_STATE_LAYOUT_MACROPORE)
+      if(tile%parameters%boesten_evaporation_active.or.allocated(tile%parameters%boesten_evaporation).or. &
+        allocated(tile%initial_state%rutter).or.allocated(tile%base_forcing%rutter))return
+      if(tile%initial_boesten_spev/=0d0.or.tile%initial_boesten_saev/=0d0.or.tile%initial_rutter_canopy_storage_cm/=0d0)return
+    case(FMR_OPTIONAL_STATE_LAYOUT_BOESTEN_MACROPORE,FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BOESTEN_MACROPORE)
+      if(.not.tile%parameters%boesten_evaporation_active.or..not.allocated(tile%parameters%boesten_evaporation))return
+      if(tile%template%optional_state_layout_id==FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BOESTEN_MACROPORE)then
+        if(.not.allocated(tile%initial_state%rutter).or..not.allocated(tile%base_forcing%rutter))return
+        if(tile%initial_state%rutter%canopy_storage()/=tile%initial_rutter_canopy_storage_cm)return
+      else
+        if(allocated(tile%initial_state%rutter).or.allocated(tile%base_forcing%rutter).or.tile%initial_rutter_canopy_storage_cm/=0d0)return
+      endif
+    case default
+      return
+    end select
+    valid=.true.
+  end function
+
+  logical function tile_config_valid(tile, ntiles, slot, file_weather,rooted_weather,explicit_interception,macro_profile) result(valid)
     type(fmr_production_application_tile_config_t), intent(in) :: tile
     integer, intent(in) :: ntiles, slot
-    logical, intent(in) :: file_weather,rooted_weather,explicit_interception
+    logical, intent(in) :: file_weather,rooted_weather,explicit_interception,macro_profile
 
     valid = .false.
+    if(macro_profile)then
+      valid=ntiles==1.and.slot==1.and.standard_macro_tile_valid(tile)
+      return
+    endif
     if (tile%tile_id <= 0_int64) return
     if (slot <= 0 .or. slot > ntiles) return
     if (tile%template%template_id <= 0_int64) return
@@ -3051,6 +3254,7 @@ contains
       self%direct_retention_owner_active = .false.
     end if
     self%explicit_pmdirect_interception=.false.
+    self%allocate_macro_interval_mass=.false.;self%macropore_policy=macropore_runtime_policy_t()
     self%initialized = .false.
     self%ordinary_head_application = .false.
     self%ordinary_cauchy_application = .false.

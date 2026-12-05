@@ -17,6 +17,7 @@ module mod_fmr_serialized_multiswap_runtime
        fmr_b110_physical_forcing_t, fmr_serialized_reference_backend_t, &
        fmr_serialized_physical_observation_t
   use mod_fmr_base_salt_temporal_policy, only: fmr_base_salt_temporal_policy_t
+  use mod_macropore_single_column_runtime, only: macropore_runtime_policy_t
   use mod_fmr_bottom_thermal_carrier, only: fmr_bottom_thermal_candidate_t, fmr_bottom_thermal_sample_t, &
        FMR_BOTTOM_THERMAL_DONOR_EXTERNAL
   use mod_fmr_bottom_external_thermal_binding, only: fmr_bottom_external_thermal_binding_bundle_t, &
@@ -177,7 +178,7 @@ contains
                                                     runtime_diagnostics, receipt_column_ids, commit_receipts, execution_plan, &
                                                     materialize_worker_assignments, materialize_summary_diagnostics, &
                                                     materialize_diagnostic_metadata, materialize_column_diagnostics, &
-                                                    trusted_prepared_parameters, base_salt_temporal_policy)
+                                                    trusted_prepared_parameters, base_salt_temporal_policy,macropore_policy,retained_backend)
     type(fmr_logical_column_t), intent(in) :: columns(:)
     type(fmr_template_t), intent(in) :: templates(:)
     type(fmr_b110_physical_parameters_t), intent(in) :: parameter_registry(:)
@@ -202,8 +203,11 @@ contains
     logical, intent(in), optional :: trusted_prepared_parameters
 
     type(fmr_base_salt_temporal_policy_t), intent(in), optional :: base_salt_temporal_policy
+    type(macropore_runtime_policy_t),intent(in),optional::macropore_policy
 
-    type(fmr_serialized_reference_backend_t), target :: backend
+    type(fmr_serialized_reference_backend_t),pointer,intent(in),optional::retained_backend
+    type(fmr_serialized_reference_backend_t),target::local_backend
+    type(fmr_serialized_reference_backend_t),pointer::backend
     type(kernel_executor_t) :: transaction_control
     type(fmr_serialized_batch_diagnostics_t) :: local_runtime
     type(fmr_column_diagnostics_t) :: scratch_diagnostic
@@ -213,6 +217,10 @@ contains
     logical :: do_worker_assignments, do_summary_diagnostics, do_diagnostic_metadata, do_column_diagnostics
     logical :: track_physical_concurrency, trust_prepared
 
+    backend=>local_backend
+    if(present(retained_backend))then
+      if(associated(retained_backend))backend=>retained_backend
+    endif
     do_worker_assignments = .true.
     if (present(materialize_worker_assignments)) do_worker_assignments = materialize_worker_assignments
     do_summary_diagnostics = .true.
@@ -235,6 +243,13 @@ contains
     call initialize_runtime_diagnostics(size(columns), t0, t1, local_runtime)
     active_physical_calls = 0
     dispatch_status = FMR_SERIAL_DISPATCH_OK
+    if(present(retained_backend))then
+      if(associated(retained_backend).and.size(columns)/=1)then
+        dispatch_status=FMR_SERIAL_DISPATCH_INVALID_REQUEST
+        call mark_all_rejected(diagnostics,'RETAINED_BACKEND_REQUIRES_SINGLE_COLUMN')
+        return
+      endif
+    endif
     ! Receipt requests are optional feature-scoped runtime metadata. Validate
     ! the complete sparse request before backend initialization or any physical
     ! trial so every expected request error is transactionally precommit.
@@ -309,6 +324,16 @@ contains
     end if
 
     call backend%initialize(top_boundary)
+    if(present(macropore_policy))then
+      if(macropore_policy%enabled)then
+        call backend%configure_macropore_policy(macropore_policy,salt_policy_ok)
+        if(.not.salt_policy_ok)then
+          dispatch_status=FMR_SERIAL_DISPATCH_REGISTRY_REJECTED
+          call mark_all_rejected(diagnostics,'INVALID_MACROPORE_NUMERICAL_POLICY')
+          return
+        endif
+      endif
+    endif
     if (present(base_salt_temporal_policy)) then
       if (base_salt_temporal_policy%enabled) then
         call backend%configure_base_salt_temporal_policy(base_salt_temporal_policy,salt_policy_ok)
@@ -790,7 +815,8 @@ contains
     if (energy_requested) call backend%set_bottom_thermal_carrier_enabled(.true.)
     call backend%run_trial(column, template, parameters, committed_state, effective_forcing, &
          numerical_config, t0, t1, checkpoint, kernel_result, candidate, kernel_diag, &
-         trusted_prepared_parameters=trusted_prepared_parameters)
+         trusted_prepared_parameters=trusted_prepared_parameters, &
+         trace_accepted_water_flux_substeps=parameters%macropore_active)
     if (energy_requested) then
       thermal_candidate = backend%bottom_thermal_snapshot()
       ! The snapshot is now local to this transaction call. Clear backend

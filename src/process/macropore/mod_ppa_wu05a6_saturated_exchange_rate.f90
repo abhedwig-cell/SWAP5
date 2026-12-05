@@ -13,7 +13,11 @@ module mod_ppa_wu05a6_saturated_exchange_rate
     integer :: matrix_top_saturated_node = 1
     integer :: matrix_bottom_saturated_node = 0
     logical :: matrix_partial_top_active = .true.
+    ! Explicit manual-law selection; default preserves archived numerical band.
+    logical :: continuous_head_difference = .false.
     integer :: swsep = 0
+    ! Recomputed active-branch derivative; never used by the physical rate.
+    real(real64), allocatable :: matrix_level_gradient(:)
     real(real64) :: matrix_level = 0.0_real64
     real(real64) :: step_duration = 0.0_real64
     real(real64) :: flow_reduction = 1.0_real64
@@ -41,7 +45,7 @@ module mod_ppa_wu05a6_saturated_exchange_rate
     real(real64), allocatable :: qexc_to_matrix_rate_cm_per_day(:,:)
   end type saturated_exchange_result_t
 
-  public :: evaluate_saturated_exchange
+  public :: evaluate_saturated_exchange,saturated_dry_wall_conductance
 
 contains
 
@@ -108,7 +112,7 @@ contains
         delh=hmp-hma
 
         if(hmp<1.0e-8_real64 .and. delh>0.0_real64)delh=0.0_real64
-        if(abs(delh)<1.0e-8_real64)delh=0.0_real64
+        if(.not.request%continuous_head_difference.and.abs(delh)<1.0e-8_real64)delh=0.0_real64
         if(hma<0.0_real64)delh=0.0_real64
 
         signed_amount=0.0_real64
@@ -129,15 +133,7 @@ contains
           if(hmp>0.0_real64)then
             recres=request%cdarcy(id,ic)*matrix_fraction
           else
-            if(request%swsep==1)then
-              res_hor=request%diameter(ic)**2/(8.0_real64*request%dz(ic)*request%ksat_horizontal(ic))
-              res_vrt=request%dz(ic)/request%ksat_horizontal(ic)
-              res_rad=request%diameter(ic)*LOG_RATIO_SEEP_FACE/(PI_R*request%ksat_horizontal(ic))
-              recres=request%domain_fraction(id,ic)/(res_hor+res_vrt+res_rad)*matrix_fraction
-            else
-              recres=request%shape_factor*GEOM_FAC_SEEP/request%diameter(ic)**2 * &
-                   request%ksat_horizontal(ic)*request%dz(ic)*matrix_fraction
-            end if
+            recres=saturated_dry_wall_conductance(request,id,ic)*matrix_fraction
           end if
           signed_amount=-request%flow_reduction*recres*delh*request%step_duration
         end if
@@ -156,5 +152,23 @@ contains
 
     result%valid=.true.
   end subroutine evaluate_saturated_exchange
+
+  pure real(real64)function saturated_dry_wall_conductance(request,id,ic)result(coefficient)
+    ! Caller supplies the same validated request as evaluate_saturated_exchange.
+    type(saturated_exchange_request_t),intent(in)::request
+    integer,intent(in)::id,ic
+    real(real64)::res_hor,res_vrt,res_rad
+    coefficient=0d0
+    if(request%ksat_horizontal(ic)==0d0)return
+    if(request%swsep==1)then
+      res_hor=request%diameter(ic)**2/(8.0_real64*request%dz(ic)*request%ksat_horizontal(ic))
+      res_vrt=request%dz(ic)/request%ksat_horizontal(ic)
+      res_rad=request%diameter(ic)*LOG_RATIO_SEEP_FACE/(PI_R*request%ksat_horizontal(ic))
+      coefficient=request%domain_fraction(id,ic)/(res_hor+res_vrt+res_rad)
+    else
+      coefficient=request%shape_factor*GEOM_FAC_SEEP/request%diameter(ic)**2 * &
+        request%ksat_horizontal(ic)*request%dz(ic)
+    endif
+  end function
 
 end module mod_ppa_wu05a6_saturated_exchange_rate

@@ -1,8 +1,9 @@
 module mod_macropore_single_column_runtime
   use, intrinsic :: iso_fortran_env, only: real64
+  use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   use mod_soil_water_solver_contract, only: soil_water_solver_t, soil_water_solver_workspace_base_t, &
        soil_water_solve_request_t, soil_water_solve_result_t, soil_water_physical_state_t, &
-       source_sink_provider_t, SW_SOLVE_CONVERGED, SW_SOLVE_RETRY_ADVISED
+       source_sink_provider_t, SW_SOLVE_CONVERGED, SW_SOLVE_RETRY_ADVISED,CONSTITUTIVE_DEMAND_CONDUCTIVITY
   use mod_macropore_continuation_state, only: macropore_continuation_state_t, &
        copy_macropore_continuation_state
   use mod_macropore_exchange_overlay_provider, only: macropore_exchange_overlay_provider_t
@@ -23,6 +24,7 @@ module mod_macropore_single_column_runtime
        vertical_flux_reconstruction_result_t, reconstruct_vertical_flux
   use mod_ppa_wu05a16_inner_macropore_provider, only: ppa_wu05a16_inner_macropore_provider_t
   use mod_macropore_dynamic_shrinkage, only: dynamic_shrinkage_config_t
+  use mod_macropore_hydraulic_wall_exchange,only:hydraulic_unsaturated_wall_fraction
   use mod_ppa_wu05_perch19_reduction_controller, only: macropore_reduction_continuation_t, &
        reduction_after_retry, reduction_after_accept
   implicit none
@@ -39,6 +41,8 @@ module mod_macropore_single_column_runtime
     logical :: emit_stage_diagnostics=.true.
     logical :: perched_jacobian_enabled=.false.
     logical :: anchored_cauchy_step_ceiling=.false.
+    ! Opt-in first proposal at an immutable Rutter source-window start.
+    logical :: source_window_step_proposal=.false.
     logical :: enabled=.false.
     logical :: inner_richards_exchange_enabled=.false.
     logical :: source_reduction_retry_enabled=.false.
@@ -137,6 +141,7 @@ contains
     real(real64),allocatable::requested_top_vertical(:),requested_top_lateral(:),covered_domain_cm(:)
     real(real64),allocatable::candidate_top_vertical(:),candidate_top_lateral(:)
     real(real64),allocatable::geometry_return(:,:)
+    real(real64),allocatable::origin_theta(:),origin_conductivity(:),origin_capacity(:),origin_dkdh(:)
     type(fmr_macropore_top_input_forcing_t)::top_input_local
     type(covering_layer_input_request_t)::covering_request
     real(real64)::numerator,denominator,dt,candidate_pond_lateral_cm
@@ -243,6 +248,24 @@ contains
 
     nd=accepted_macro%num_domains
     n=accepted_macro%num_nodes
+    if(rate_template_step%matrix_origin_conductivity)then
+      ! SWKIMPL0 freezes K within this solve, not for the whole application.
+      ! This local template is rebuilt at each full/half/retry atomic origin;
+      ! immutable material input, accepted state and sibling trials are untouched.
+      if(base_request%numerical%conductivity_implicit_mode/=0.or. &
+         .not.associated(base_request%evaluation%constitutive))then
+        result%status=MACRO_RUNTIME_FAILED
+        return
+      endif
+      allocate(origin_theta(n),origin_conductivity(n),origin_capacity(n),origin_dkdh(n))
+      call base_request%evaluation%constitutive%evaluate_demand(base_request%base_state%pressure_head, &
+        CONSTITUTIVE_DEMAND_CONDUCTIVITY,origin_theta,origin_conductivity,origin_capacity,origin_dkdh)
+      if(any(.not.ieee_is_finite(origin_conductivity)).or.any(origin_conductivity<0d0))then
+        result%status=MACRO_RUNTIME_FAILED
+        return
+      endif
+      rate_template_step%unsaturated%conductivity=origin_conductivity
+    endif
 
     if(policy%inner_richards_exchange_enabled)then
       if(policy%emit_stage_diagnostics)write(*,'(a)') 'PPA_WU05A18_RUNTIME_STAGE=INNER_ENTER'
@@ -462,6 +485,15 @@ contains
         result%status=MACRO_RUNTIME_FAILED
         return
       end if
+      if(rate_template%consistent_matrix_phase)history_local%matrix_top_saturated_node=accepted_macro%num_nodes+1
+      if(rate_template%hydraulic_potential_wall)then
+        call prepare_hydraulic_history_contact(history_local,candidate_view,corrector%candidate_state, &
+          base_request%parameters%z,base_request%parameters%dz,ok)
+        if(.not.ok)then
+          result%status=MACRO_RUNTIME_FAILED
+          return
+        endif
+      endif
       call apply_sorptivity_history_update(history_local,accepted_macro,raw_rates%unsaturated, &
            result%macropore_candidate,ok)
       if(.not.ok)then
@@ -617,6 +649,15 @@ contains
       result%status=MACRO_RUNTIME_FAILED
       return
     end if
+    if(rate_template%consistent_matrix_phase)history_local%matrix_top_saturated_node=accepted_macro%num_nodes+1
+    if(rate_template%hydraulic_potential_wall)then
+      call prepare_hydraulic_history_contact(history_local,candidate_view,corrector%candidate_state, &
+        base_request%parameters%z,base_request%parameters%dz,ok)
+      if(.not.ok)then
+        result%status=MACRO_RUNTIME_FAILED
+        return
+      endif
+    endif
     call apply_sorptivity_history_update(history_local,accepted_macro,raw_rates%unsaturated, &
          result%macropore_candidate,ok)
     if(.not.ok)then
@@ -666,6 +707,27 @@ contains
     result%status=MACRO_RUNTIME_CONVERGED
     if(.not.same_type_as(self,self))result%status=MACRO_RUNTIME_FAILED
   end subroutine runtime_execute
+
+  subroutine prepare_hydraulic_history_contact(history,macro,matrix,z,dz,ok)
+    type(sorptivity_history_update_request_t),intent(inout)::history
+    type(macropore_standard_storage_view_t),intent(in)::macro
+    type(soil_water_physical_state_t),intent(in)::matrix
+    real(real64),intent(in)::z(:),dz(:)
+    logical,intent(out)::ok
+    integer::id,ic,n
+    ok=.false.;n=history%num_nodes
+    if(.not.history%valid().or..not.macro%valid)return
+    if(size(z)/=n.or.size(dz)/=n.or..not.allocated(matrix%pressure_head).or..not.allocated(macro%water_level_cm))return
+    if(size(matrix%pressure_head)/=n.or.size(macro%water_level_cm)/=history%num_domains)return
+    history%matrix_top_saturated_node=n+1
+    do id=1,history%num_domains
+      do ic=history%top_node,history%bottom_domain(id)
+        history%wet_fraction(id,ic)=hydraulic_unsaturated_wall_fraction(matrix%pressure_head(ic),z(ic),dz(ic), &
+          macro%water_level_cm(id))
+      enddo
+    enddo
+    ok=history%valid()
+  end subroutine
 
 
 

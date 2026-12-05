@@ -980,6 +980,7 @@ module mod_fmr_serialized_reference_backend
     integer :: max_retries
     logical :: hbot5, anchored_ceiling
     real(real64) :: previous_cursor, progress_tolerance
+    real(real64) :: initial_step=0.0_real64
   contains
     procedure :: select => select_bottom_target
   end type fmr_bottom_target_selection_t
@@ -1186,6 +1187,14 @@ contains
     if(any(p%drainage_trial_distribution%zbotcp/=p%z-.5_real64*p%dz))return
     if(any(p%drainage_trial_distribution%saturated_conductivity/=p%cofgen(3,:)))return
     ok=.true.
+  end function
+
+  logical function macro_water_drainage_valid(p) result(ok)
+    type(fmr_b110_physical_parameters_t),intent(in)::p
+    ! Reuse the ordinary single-level DRAMET3/DIVDRA contract. Heat is not
+    ! required by this hydraulic response or its immutable source table.
+    ok=p%macropore_active.and.p%boesten_evaporation_active.and..not.p%soil_temperature_active.and. &
+      joint_drainage_trace_valid(p)
   end function
 
   subroutine fmr_b110_capture_parameter_identity(self,identity,available)
@@ -2050,13 +2059,14 @@ contains
     call committed%initialize(lineage_id, carrier, ok, initial_time, parameters)
   end subroutine fmr_new_b110_boesten_evaporation_committed_state
 
-  subroutine fmr_new_b110_boesten_macropore_committed_state(committed, lineage_id, state, boesten_state, initial_time, ok)
+  subroutine fmr_new_b110_boesten_macropore_committed_state(committed, lineage_id, state, boesten_state, initial_time, ok, parameters)
     type(kernel_committed_state_t), intent(out) :: committed
     integer(int64), intent(in) :: lineage_id
     type(fmr_b110_physical_state_t), intent(in) :: state
     type(boesten_evaporation_state_t), intent(in) :: boesten_state
     real(real64), intent(in) :: initial_time
     logical, intent(out) :: ok
+    type(fmr_b110_physical_parameters_t),intent(in),optional::parameters
     class(transaction_state_t), allocatable :: carrier
 
     ok = .false.
@@ -2070,7 +2080,7 @@ contains
       call copy_b110_physical_state(state, typed_carrier)
       typed_carrier%boesten_evaporation = boesten_state
     end select
-    call committed%initialize(lineage_id, carrier, ok, initial_time)
+    call committed%initialize(lineage_id, carrier, ok, initial_time,parameters)
   end subroutine fmr_new_b110_boesten_macropore_committed_state
 
   logical function state_matches_numerical_continuation_layout(state, temporal_history_enabled, &
@@ -2594,7 +2604,8 @@ contains
        committed%current_revision()/=self%endpoint_origin_revision)return
     if(column%column_id/=self%endpoint_origin_lineage.or.column%backend_id/=FMR_BACKEND_SERIALIZED_REFERENCE.or. &
        column%template_id/=template%template_id.or.template%compatible_backend_id/=FMR_BACKEND_SERIALIZED_REFERENCE)return
-    if(template%optional_state_layout_id/=FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BLACK.or. &
+    if((template%optional_state_layout_id/=FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BLACK.and. &
+        template%optional_state_layout_id/=FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BOESTEN_MACROPORE).or. &
        template%solute_state_layout_id/=FMR_SOLUTE_STATE_LAYOUT_NONE.or. &
        template%numerical_continuation_layout_id/=FMR_NUMERICAL_CONTINUATION_NONE)return
     command%capacity_cm=capacity_cm;command%time=time
@@ -2609,12 +2620,19 @@ contains
     type(rutter_source_restart_t)::source_record
     integer::source_status
     ok=.false.
-    if(.not.self%state_profile_admitted.or..not.self%rutter_active.or..not.self%black_evaporation_active)return
+    if(.not.self%state_profile_admitted.or..not.self%rutter_active)return
     if(.not.self%soil_water_selection%uses_reference())return
     select type(parameters)
     type is(fmr_b110_physical_parameters_t)
-      if(.not.parameters%black_evaporation_active.or.parameters%macropore_active.or.parameters%snow_active.or. &
-         parameters%frost_active.or.parameters%boesten_evaporation_active)return
+      if(parameters%snow_active.or.parameters%frost_active)return
+      if(parameters%macropore_active)then
+        if(.not.parameters%boesten_evaporation_active.or.parameters%black_evaporation_active.or. &
+           parameters%soil_temperature_active)return
+        if(.not.self%macropore_active.or..not.self%boesten_evaporation_active)return
+      else
+        if(.not.parameters%black_evaporation_active.or.parameters%boesten_evaporation_active)return
+        if(.not.self%black_evaporation_active)return
+      endif
     class default
       return
     end select
@@ -3006,7 +3024,8 @@ contains
           parameters%black_evaporation_active .or. &
           (parameters%boesten_evaporation_active .neqv. composed_rutter_boesten_macro) .or. &
           (parameters%drainage_response_active.and. &
-           .not.(composed_rutter_boesten_macro.and.macro_numeric_heat_valid(parameters))) .or. &
+           .not.(composed_rutter_boesten_macro.and.(macro_numeric_heat_valid(parameters).or. &
+             (self%model%accepted_water_flux_trace_enabled.and.macro_water_drainage_valid(parameters))))) .or. &
           parameters%elasticity_active .or. &
           parameters%direct_retention_active .or. allocated(parameters%bartholomeus) .or. &
           (parameters%bottom_mode /= 2 .and. parameters%bottom_mode /= 7 .and. &
@@ -3169,7 +3188,23 @@ contains
       self%model%top_sensible_boundary_carrier_valid = top_sensible_ok
     end if
     anchored_ceiling=self%model%macropore_policy%anchored_cauchy_step_ceiling
-    if(anchored_ceiling)then
+    if(self%model%macropore_policy%source_window_step_proposal)then
+      if(.not.composed_rutter_boesten_macro.or..not.allocated(forcing%legacy_swbotb3_implicit_control))then
+        call reject_backend_trial(result,candidate,diagnostics)
+        return
+      endif
+      if(.not.allocated(forcing%rutter))then
+        call reject_backend_trial(result,candidate,diagnostics)
+        return
+      endif
+      if(parameters%soil_temperature_active.or..not.self%model%accepted_water_flux_trace_enabled.or. &
+         .not.forcing%rutter%matrix_source_area_partition)then
+        call reject_backend_trial(result,candidate,diagnostics)
+        return
+      endif
+      anchored_ceiling=anchored_ceiling.or.t0==forcing%rutter%source_window%start_time()
+    endif
+    if(self%model%macropore_policy%anchored_cauchy_step_ceiling)then
       if(.not.(composed_rutter_boesten_macro.and.macro_numeric_heat_valid(parameters).and. &
          self%model%accepted_water_flux_trace_enabled.and.allocated(forcing%legacy_swbotb3_implicit_control)))then
         call reject_backend_trial(result,candidate,diagnostics)
@@ -3220,7 +3255,8 @@ contains
         return
       end if
       if(forcing%rutter%matrix_source_area_partition)then
-        if(.not.(composed_rutter_boesten_macro.and.macro_numeric_heat_valid(parameters).and. &
+        if(.not.(composed_rutter_boesten_macro.and. &
+          (.not.parameters%soil_temperature_active.or.macro_numeric_heat_valid(parameters)).and. &
           self%model%accepted_water_flux_trace_enabled))then
           call reject_backend_trial(result,candidate,diagnostics)
           return
@@ -3379,6 +3415,11 @@ contains
       selection%hbot5 = allocated(forcing%legacy_swbotb5_control)
       selection%anchored_ceiling = anchored_ceiling
       selection%previous_cursor = t0
+      selection%initial_step=0.0_real64
+      if(self%model%macropore_policy%source_window_step_proposal)then
+        if(t0==forcing%rutter%source_window%start_time()) &
+          selection%initial_step=sqrt(parameters%min_step_duration)*sqrt(t1-t0)
+      endif
       selection%progress_tolerance = config%progress_tolerance
       call fmr_trial_from_checkpoint(self%kernel, parameters, committed, trial_forcing, trial_config, t0, t1, checkpoint, &
            result, candidate, diagnostics, selection=selection)
@@ -3445,6 +3486,10 @@ contains
 
     self%model%cauchy3_proposal = fmr_cauchy3_proposal_t()
     if (.not. allocated(self%model%legacy_swbotb3_implicit_control)) return
+    if(self%initial_step>0.0_real64.and.cursor==self%previous_cursor)then
+      target_t1=min(requested_t1,cursor+self%initial_step)
+      self%initial_step=0.0_real64
+    endif
     call self%model%legacy_swbotb3_implicit_control%resolve_proposal(cursor, target_t1, &
          self%model%cauchy3_proposal, provider_status)
     valid = provider_status == FMR_CAUCHY3_OK .and. self%model%cauchy3_proposal%available
@@ -3736,7 +3781,8 @@ contains
                (self%rutter_active.and.macro_numeric_heat_valid(parameters))) .and. &
              .not. parameters%black_evaporation_active .and. &
              (.not.parameters%drainage_response_active.or. &
-               (self%rutter_active.and.macro_numeric_heat_valid(parameters).and.self%accepted_water_flux_trace_enabled)) .and. &
+               (self%rutter_active.and.self%accepted_water_flux_trace_enabled.and. &
+                (macro_numeric_heat_valid(parameters).or.macro_water_drainage_valid(parameters)))) .and. &
              .not. self%fixed_weir_surface_water_active .and. &
              parameters%macropore%valid_for_nodes(parameters%active_nodes)
       else
@@ -4370,7 +4416,15 @@ contains
         end if
         if (self%frost_active.or.self%snow_active) return
         if (self%rutter_active.or.self%macropore_active)then
-          if(.not.(self%rutter_active.and.self%soil_temperature_active.and.self%accepted_water_flux_trace_enabled.and. &
+          ! Standard macro roots use the same hydraulic-origin Feddes owner,
+          ! with either no surface memory or the explicit Rutter/Boesten pair.
+          ! Neither water composition requires an artificial heat process.
+          if(.not.(self%macropore_active.and..not.self%soil_temperature_active.and. &
+             self%accepted_water_flux_trace_enabled.and..not.self%black_evaporation_active.and. &
+             (self%rutter_active.eqv.self%boesten_evaporation_active).and..not.self%weather_surface_active.and. &
+             self%solute_state_layout_id==FMR_SOLUTE_STATE_LAYOUT_NONE.and. &
+             .not.forcing%substep_root%parameters%empirical_oxygen_enabled).and. &
+             .not.(self%rutter_active.and.self%soil_temperature_active.and.self%accepted_water_flux_trace_enabled.and. &
              ((self%macropore_active.and.self%boesten_evaporation_active).or. &
               (self%black_evaporation_active.and..not.self%macropore_active))))return
           if(forcing%substep_root%parameters%empirical_oxygen_enabled.and. &
@@ -5121,7 +5175,7 @@ contains
       class default
         return
       end select
-      if(self%black_evaporation_active)then
+      if(rutter_atomic_owned(self))then
         select type(q=>state)
         class is(fmr_b110_physical_state_t)
           rutter_local_base=q%rutter
@@ -6014,7 +6068,8 @@ contains
              self%rutter_forcing%ponding_max_cm,self%rutter_forcing%runoff_resistance_day,self%rutter_forcing%runoff_exponent)
       end if
       if(self%black_evaporation_active)rutter_top_provider%implicit_conductivity=.true.
-      if(self%macropore_active.and.self%soil_temperature_active)then
+      if(self%macropore_active.and.(self%soil_temperature_active.or. &
+         (self%boesten_evaporation_active.and.self%accepted_water_flux_trace_enabled)))then
         ! This existing provider evaluates candidate-head conductivity. Supply
         ! its already implemented total-flux derivative when the pond/head
         ! regime becomes active; a missing Jacobian is not a valid fallback.
@@ -6262,6 +6317,17 @@ contains
     self%last_observation%bottom_flux = solve_result%bottom_flux
     self%last_observation%solver_diagnostics = solve_result%diagnostics
     self%last_observation%solver_equation_residual_available = .false.
+    if(self%macropore_active.and.macropore_result%inner_richards_exchange_used.and. &
+         solve_result%status==SW_SOLVE_CONVERGED)then
+      if(allocated(solve_result%integrated_compartment_residual_cm))then
+        if(size(solve_result%integrated_compartment_residual_cm)==solve_result%candidate_state%active_nodes.and. &
+             all(ieee_is_finite(solve_result%integrated_compartment_residual_cm)).and.t1>t0)then
+          self%last_observation%solver_equation_residual= &
+               maxval(abs(solve_result%integrated_compartment_residual_cm))/(t1-t0)
+          self%last_observation%solver_equation_residual_available=.true.
+        endif
+      endif
+    endif
     call populate_snow_observation(self)
     outcome%nonlinear_iterations = solve_result%diagnostics%nonlinear_iterations
     outcome%internal_retries = solve_result%diagnostics%internal_retries
@@ -6328,7 +6394,7 @@ contains
         return
       end select
     end if
-    if(allocated(self%drainage_trial_distribution))then
+    if(allocated(self%drainage_trial_distribution).or.self%macropore_active)then
       call evaluate_b111_profile_groundwater_projection(self%soil_parameters%z,self%soil_parameters%node_distance, &
         solve_result%candidate_state%pressure_head,solve_result%candidate_state%ponding_depth,profile_projection)
       if(.not.profile_projection%valid)return
@@ -6463,7 +6529,7 @@ contains
       physical%groundwater_level = solve_result%candidate_state%groundwater_level
       if (self%rutter_active) then
         if (.not. rutter_trial_prepared .or. .not. allocated(physical%rutter)) return
-        if(self%black_evaporation_active)then
+        if(rutter_atomic_owned(self))then
           physical%rutter=rutter_local_candidate
         else
           physical%rutter = self%rutter_forcing%candidate_state
@@ -6509,7 +6575,7 @@ contains
     call account_external_fluxes(self, step_duration, surface_external_exchange_cm, solve_result%bottom_flux, &
          snow_event_applied_this_call, macropore_accepted_top_cm, macropore_rapid_outflow_cm, &
          outcome%mass_in, outcome%mass_out)
-    if(self%rutter_active.and.self%black_evaporation_active)then
+    if(rutter_atomic_owned(self))then
       ! Replace the signed net soil/pond surface receipt by the actual outer
       ! canopy/surface ledger. Canopy is an incumbent stock in this layout.
       if(.not.rutter_trial_prepared)return
@@ -6517,6 +6583,10 @@ contains
       if(.not.self%workspace%converged_surface_result%runoff_resolved)return
       outcome%mass_in=outcome%mass_in-max(0.0_real64,surface_external_exchange_cm)+rutter_local_input+ &
            self%rutter_forcing%runon_rate_cm_per_day*step_duration
+      ! Gross canopy input already contains the direct preferential share.
+      ! Remove its previous external entry before replacing the surface ledger.
+      if(self%macropore_active.and.self%boesten_evaporation_active) &
+        outcome%mass_in=outcome%mass_in-macropore_accepted_top_cm
       outcome%mass_out=outcome%mass_out-max(0.0_real64,-surface_external_exchange_cm)+ &
            (rutter_process_result%reservoir_outflow_cm_per_day+ &
             self%workspace%converged_surface_result%bare_soil_evaporation+ &
@@ -6612,7 +6682,7 @@ contains
           self%trace_arena(self%trace_tail)%payload%thermal=thermal_receipt
       end if
     end if
-    if(self%rutter_active.and.self%black_evaporation_active)then
+    if(rutter_atomic_owned(self))then
       if(.not.self%accepted_water_flux_trace_enabled.or.self%accepted_water_flux_trace_failed)return
       if(self%trace_tail<1.or..not.allocated(self%trace_arena))return
       if(.not.allocated(self%trace_arena(self%trace_tail)%payload))return
@@ -7392,7 +7462,7 @@ contains
              error stop 'F-MR06 active macropore storage state incomplete'
         value = value + sum(physical%macropore%water_domain_cp)
       end if
-      if(self%rutter_active.and.self%black_evaporation_active)then
+      if(rutter_atomic_owned(self))then
         if(.not.allocated(physical%rutter))error stop 'Black/Rutter physical canopy storage missing'
         if(.not.ieee_is_finite(physical%rutter%canopy_storage()))error stop 'Black/Rutter nonfinite canopy storage'
         value=value+physical%rutter%canopy_storage()
@@ -7447,7 +7517,7 @@ contains
       if (complete .and. .not. self%macropore_active) complete = .not. allocated(physical%macropore)
       if(complete)complete=allocated(physical%reactive_solute).eqv.self%reactive_solute_active
       if(complete.and.self%reactive_solute_active)complete=physical%reactive_solute%ready()
-      if(complete.and.self%rutter_active.and.self%black_evaporation_active)then
+      if(complete.and.rutter_atomic_owned(self))then
         complete=allocated(physical%rutter)
         if(complete)complete=ieee_is_finite(physical%rutter%canopy_storage())
         if(complete)complete=physical%rutter%canopy_storage()>=0.0_real64
@@ -7840,7 +7910,8 @@ contains
     if (self%bottom_mode /= 7 .and. self%bottom_mode /= -2 .and. self%bottom_mode /= 5 .and. &
         self%bottom_mode /= 2 .and. self%bottom_mode /= 8 .and. &
         .not.(self%bottom_mode==1.and.self%prescribed_groundwater_active).and. &
-        .not.(self%bottom_mode==3.and.self%rutter_active.and.self%macropore_active)) then
+        .not.(self%bottom_mode==3.and.self%macropore_active.and. &
+          (self%rutter_active.or.allocated(self%legacy_swbotb3_implicit_control)))) then
       value = huge(0.0_real64)
       return
     end if
@@ -8476,6 +8547,16 @@ contains
     end select
   end function fmr_rutter_temporal_error
 
+  ! The first water-only Boesten/macro composition owns canopy at every
+  ! physical sibling, just as the incumbent Black composition does. Preserve
+  ! the older thermal route; no process law or numerical budget changes here.
+  logical function rutter_atomic_owned(self) result(owned)
+    class(fmr_serialized_reference_model_t),intent(in)::self
+    owned=self%rutter_active.and.(self%black_evaporation_active.or. &
+      (self%boesten_evaporation_active.and.self%macropore_active.and. &
+       .not.self%soil_temperature_active.and.self%accepted_water_flux_trace_enabled))
+  end function
+
   real(real64) function fmr_macropore_physical_temporal_error(self, full_state, half_state) result(value)
     class(fmr_serialized_reference_model_t), intent(in) :: self
     class(transaction_state_t), intent(in) :: full_state, half_state
@@ -8516,6 +8597,32 @@ contains
         value = max(value, maxval(abs(full%macropore%water_domain_cp-half%macropore%water_domain_cp)))
         value = max(value, maxval(abs(full%macropore%volume_domain_cp-half%macropore%volume_domain_cp)))
         value = max(value, maxval(abs(full%macropore%dynamic_volume_cp-half%macropore%dynamic_volume_cp)))
+        if(rutter_atomic_owned(self).and.self%boesten_evaporation_active)then
+          if(.not.allocated(full%rutter).or..not.allocated(half%rutter))then
+            value=huge(0d0);return
+          endif
+          if(full%rutter%accepted_until()/=half%rutter%accepted_until())then
+            value=huge(0d0);return
+          endif
+          select type(f=>full)
+          type is(fmr_b110_boesten_macropore_state_t)
+            select type(h=>half)
+            type is(fmr_b110_boesten_macropore_state_t)
+              if(.not.all(ieee_is_finite([f%boesten_evaporation%spev,f%boesten_evaporation%saev, &
+                h%boesten_evaporation%spev,h%boesten_evaporation%saev, &
+                f%rutter%canopy_storage(),h%rutter%canopy_storage()])))then
+                value=huge(0d0);return
+              endif
+              value=max(value,abs(f%boesten_evaporation%spev-h%boesten_evaporation%spev), &
+                abs(f%boesten_evaporation%saev-h%boesten_evaporation%saev), &
+                abs(f%rutter%canopy_storage()-h%rutter%canopy_storage()))
+            class default
+              value=huge(0d0);return
+            end select
+          class default
+            value=huge(0d0);return
+          end select
+        endif
         if (self%solute_state_layout_id == FMR_SOLUTE_STATE_LAYOUT_MOBILE_DISSOLVED_MACROPORE) then
           if (.not. allocated(full%salt) .or. .not. allocated(half%salt)) then
             value = huge(0.0_real64)
