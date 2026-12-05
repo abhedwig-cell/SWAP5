@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "HYDRAULIC_WALL_V5_FULL_O2_PASS_O0_RUNNING",
+  "stage": "HYDRAULIC_WALL_V5_FULL_SELECTED_APPLICATION_QUALIFIED_CANONICAL_ADMISSION_PENDING",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -11,7 +11,7 @@
   "MACRO_NUMERICAL_QUALIFICATION": "PARTIAL_SELECTED_COMPLETE_NATIVE_POTENTIAL_AND_CLOCK_PACKET; ALL_NODE_AMOUNT_INVENTORY_COUPLED_HOST_AND_APPLICATION_GATES_OPEN",
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
   "MACRO_RELEASE_READINESS": "NOT_READY",
-  "current_hypothesis": "Actual509801original day0to67.002 and exact own65/66/67cold, O0/O2; separately actual dual-host bounded v5 core/independent applications. No full481, literal thermal equivalence or canonical admission claim.",
+  "current_hypothesis": "Bounded v5water/calendar macropore core: authentic own-original-initial inclusive481days, independently reread every saved boundary inventory, all480daily native sets exact O0/O2, selected own cold windows and both harvest events. Daily native chaining with linked original cumulative history, not a single uninterrupted481dayprocess. No literal thermal PDE/output, broader historical combination, field calibration or canonical admission claim.",
   "first_code_change": "src/legacy/b1_10_port/headcalc.f90: reuse unchanged criteria; refresh macro rates/residual at provisional convergence. Existing typed legacy-fldtmin validation stays unchanged.",
   "interfaces_changed": [
     "Explicit experimental native retain_water_supported_macropore_geometry component; existing runtime default unchanged.",
@@ -66,7 +66,7 @@
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Continue one fixed original application from exact own67boundary and linked original cumulative history, O0/O2. Preserve20seconds per daily route, stop on first failure; no source/physics/budget change.",
+  "next_action": "Qualify affected canonical preservation/admission seams for this exact source; maintain closed predecessor authority and no automatic inheritance for changed source.",
   "recovery_point": "integration/macro-complete01/STATUS.json; PRIORITY04_SELECTION.json; PRIORITY04_PROGRESS.md; PRIORITY04_CORE_INTERFACE.md; PRIORITY04_CORE_RECEIPT.json",
   "baseline_discriminator": {
     "optimization": "O0",
@@ -3612,98 +3612,134 @@
     "qualified_scope": "Local stateless common hydraulic-potential wall component only; no runtime, memory, native, limiter, original application or new-operator portable qualification."
   },
   "hydraulic_wall_runtime": {
-    "scope": "Actual509801original-initial inclusive481day O2application, own67prefix linked without double counting, actual original forcing/calendar/ordinary drainage. Separate O0trajectory is still running; no dual-variant full-period claim.",
+    "scope": "Bounded v5water/calendar macropore core: authentic own-original-initial inclusive481days, independently reread every saved boundary inventory, all480daily native sets exact O0/O2, selected own cold windows and both harvest events. Daily native chaining with linked original cumulative history, not a single uninterrupted481dayprocess. No literal thermal PDE/output, broader historical combination, field calibration or canonical admission claim.",
     "parameter_id": 509801,
-    "optimization": "O2",
-    "full_inclusive_period_days": 481,
-    "full_O2_period_pass": true,
-    "full_O0_period_pass": false,
-    "maximum_daily_native_seconds": 4.653561200015247,
-    "maximum_original_initial_interval_residual_cm": 3.602801390556465e-11,
-    "final_two_day_hot_versus_own_cold": {
-      "complete": true,
-      "final_hot_cold_native_exact": true,
-      "own480boundary_exact": true,
-      "independent_window_inventory_residual_cm": 1.1330936189324348e-12,
-      "endpoint_events": [
-        [
-          481.0,
-          0.0,
-          0.0,
-          241596.0,
-          241597.0
+    "physical_operator": "hydraulic-potential-wall-v5",
+    "statistics": [
+      {
+        "optimization": "O0",
+        "initial_inventory_cm": 154.7122696654261,
+        "maximum_original_initial_inventory_residual_cm": 3.602801390556465e-11,
+        "maximum_daily_native_seconds": 10.006698499899358,
+        "total_input_cm": 175.7717711042575,
+        "total_output_cm": 176.22136928625298,
+        "final_inventory_cm": 154.26267148346665,
+        "harvest_events": [
+          [
+            232.0,
+            0.0,
+            0.0,
+            116584.0,
+            116585.0
+          ],
+          [
+            481.0,
+            0.0,
+            0.0,
+            241596.0,
+            241597.0
+          ]
+        ],
+        "final_hot_boundary_window_native_seconds": 14.424654699862003,
+        "final_hot_cold_inventory_residual_cm": 6.042943923034727e-13,
+        "own_cold_boundaries": [
+          1,
+          65,
+          66,
+          67,
+          232,
+          480
         ]
-      ],
-      "native_seconds": 3.789510500151664,
-      "raw": "hydraulic-wall-final-cold-O2-304/result.json"
-    },
-    "selected_grid_comparison": {
-      "scope": "Predeclared .001day .1cmpulse in the same10cmcolumn; four time pieces,2/4/8cells. Integrated-stock comparison only, no universal order or field-equivalence claim.",
-      "operator": "hydraulic-potential-wall-v5",
-      "criterion_cm": 0.001,
-      "variants": {
-        "O0": {
-          "integrated_matrix_macro_stocks_cm": {
-            "2": [
-              2.292096721697782,
-              0.18606697713947282
-            ],
-            "4": [
-              2.2922185577554504,
-              0.18594241931646618
-            ],
-            "8": [
-              2.292356612355712,
-              0.18580424637962198
-            ]
-          },
-          "differences_from_eight_cells_cm": {
-            "2": 0.0002627307598508377,
-            "4": 0.00013817293684420529,
-            "8": 0.0
-          },
-          "receipt_sha256": {
-            "2": "b30736fed98e52c6d69d1e341752003fdee76ca152dd5dd035a1170a182550ed",
-            "4": "1cfba10d298729ca1873bf1de6a673275631cb460c3c085b9c30a14ad5ac88ff",
-            "8": "62dcc2f20d49d02671fce2590dff528628f3fad46bf6ddc256ad79d9a9db4645"
-          }
-        },
-        "O2": {
-          "integrated_matrix_macro_stocks_cm": {
-            "2": [
-              2.292096721697782,
-              0.18606697713947282
-            ],
-            "4": [
-              2.2922185577554504,
-              0.18594241931646618
-            ],
-            "8": [
-              2.292356612355712,
-              0.18580424637962198
-            ]
-          },
-          "differences_from_eight_cells_cm": {
-            "2": 0.0002627307598508377,
-            "4": 0.00013817293684420529,
-            "8": 0.0
-          },
-          "receipt_sha256": {
-            "2": "b20fb9cfd2f76d6a7f60528f6d2edac0158f2d549aab7c406304dc878695422e",
-            "4": "4310d42731e265f9250eb9948143dd72026afdcc39c475952c892b49fbd6c4b4",
-            "8": "c6e9ed46a3c051030c512c6688a343183f1f469cabb899da8be9d454bd30a823"
-          }
-        }
       },
-      "complete": true,
-      "all_native_O0_O2_exact": true,
-      "canonical_admitted": false,
-      "full_macro_goal_achieved": false
-    },
-    "archive": "PRIORITY04_HYDRAULIC_WALL_ORIGINAL_O2_EVIDENCE.zip",
-    "archive_sha256": "cb438369c468826efc357afcdf3fc9cedebc45c28c8ddd43c17895222bf34be0",
-    "parent_own67_receipt": "PRIORITY04_HYDRAULIC_WALL_OWN67_PORTABLE_RECEIPT.json",
+      {
+        "optimization": "O2",
+        "initial_inventory_cm": 154.7122696654261,
+        "maximum_original_initial_inventory_residual_cm": 3.602801390556465e-11,
+        "maximum_daily_native_seconds": 4.653561200015247,
+        "total_input_cm": 175.7717711042575,
+        "total_output_cm": 176.22136928625298,
+        "final_inventory_cm": 154.26267148346665,
+        "harvest_events": [
+          [
+            232.0,
+            0.0,
+            0.0,
+            116584.0,
+            116585.0
+          ],
+          [
+            481.0,
+            0.0,
+            0.0,
+            241596.0,
+            241597.0
+          ]
+        ],
+        "final_hot_boundary_window_native_seconds": 6.57475099992007,
+        "final_hot_cold_inventory_residual_cm": 6.042943923034727e-13,
+        "own_cold_boundaries": [
+          1,
+          65,
+          66,
+          67,
+          232,
+          480
+        ]
+      }
+    ],
+    "archives": [
+      {
+        "archive": "PRIORITY04_HYDRAULIC_WALL_ORIGINAL_O0_EVIDENCE.zip",
+        "sha256": "6e04b189753e8873d3965ab5ea4ccf776ec540945a874e7600f45adbc5cc8735",
+        "bytes": 38887409
+      },
+      {
+        "archive": "PRIORITY04_HYDRAULIC_WALL_ORIGINAL_O2_EVIDENCE.zip",
+        "sha256": "cb438369c468826efc357afcdf3fc9cedebc45c28c8ddd43c17895222bf34be0",
+        "bytes": 38417750
+      }
+    ],
+    "own67_portable_receipt": "PRIORITY04_HYDRAULIC_WALL_OWN67_PORTABLE_RECEIPT.json",
+    "runtime_receipt": "PRIORITY04_HYDRAULIC_WALL_RUNTIME_RECEIPT.json",
+    "local_and_portable_core_qualified": true,
+    "full_selected_original_application_pass": true,
     "MACRO_CORE_READY": false,
+    "MACRO_EXTENDED_READY": false,
+    "MACRO_HISTORICAL_COMPLETE": false,
+    "MACRO_SCIENTIFIC_EQUIVALENCE": false,
+    "canonical_admitted": false,
+    "full_macro_goal_achieved": false
+  },
+  "canonical_owner_preservation": {
+    "scope": "Existing affected canonical root contracts and genuine fourcell/OpenMP production bootstrap owner driver locally pass O0/O2. Four generic feedback closures are unchanged and not replayed. Bounded preservation only; canonical admission and broader closed-source nonmacro inheritance remain separate.",
+    "canonical": "a7487e29266cdd93a50072e6e973a428eb6c5f59",
+    "source_tree": "9e246577a1246a7d97f18cefd06d4b7f48cea169",
+    "root_contracts": [
+      "root_contract",
+      "root_oxygen"
+    ],
+    "root_O0_O2_output_exact": true,
+    "bootstrap_O0_O2_stable_output_exact": true,
+    "bootstrap_native_seconds": {
+      "O0": 1.2972401999868453,
+      "O2": 0.6752694002352655
+    },
+    "compiler_censors_retained": [
+      {
+        "raw": "canonical-bootstrap-O2-308",
+        "limit_seconds": 20,
+        "native_calls": 0
+      },
+      {
+        "raw": "canonical-bootstrap-O2-309",
+        "limit_seconds": 60,
+        "native_calls": 0
+      }
+    ],
+    "compiler_recovery": "Only unchanged large caller receives -fno-inline and diagnostic -ftime-report. Physical kernel retains original O2/OpenMP flags; no source/oracle/model budget change.",
+    "recovered_caller_compile_seconds": 34.74324750015512,
+    "archive": "PRIORITY04_HYDRAULIC_WALL_CANONICAL_OWNER_EVIDENCE.zip",
+    "archive_sha256": "b2024fb77aa81635b4565cb4e459980eea281720efb52d012060a453adef5917",
     "canonical_admitted": false,
     "full_macro_goal_achieved": false
   }
