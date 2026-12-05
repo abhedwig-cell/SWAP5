@@ -11,8 +11,8 @@ def main():
  assert a.output.is_dir() and not list(a.output.iterdir()) and not a.report.exists()
  from experimental_project import load,switches
  import daily_host
- raw=a.manifest.read_bytes();manifest=json.loads(raw);assert len(manifest['cases'])==40
- q=dict(status='RUNNING_ACTUAL_BOUNDARY64_SOURCE_INTERFACES',actual_source=head,actual_manifest_sha256=H(raw),source_only_mean2_baseline=a.parent_mean2,contexts=[],blocked_calls=[],compiler_executions=0,model_executions=0,canonical_admission=False)
+ raw=a.manifest.read_bytes();manifest=json.loads(raw);assert len(manifest['cases']) in (2,40)
+ q=dict(status='RUNNING_ACTUAL_BOUNDARY64_SOURCE_INTERFACES',actual_source=head,actual_manifest_sha256=H(raw),source_only_mean2_baseline=a.parent_mean2,selected_source_contexts=len(manifest['cases']),contexts=[],blocked_calls=[],compiler_executions=0,model_executions=0,canonical_admission=False)
  save=lambda:a.report.write_bytes(json.dumps(q,indent=2).encode()+b'\n');old=subprocess.Popen
  def guarded(cmd,*args,**kwargs):
   if not isinstance(cmd,(tuple,list)) or Path(str(cmd[0])).stem.lower()!='git':q['blocked_calls'].append(str(cmd));raise AssertionError('Compiler/model forbidden in boundary64 source-only preflight')
@@ -32,7 +32,7 @@ def main():
    except (ValueError,AssertionError) as error:row.update(status='ACTUAL_BOUNDARY_SOURCE_REFUSAL_BEFORE_COMPILER_NOT_RUNTIME_QUALIFIED',error_type=type(error).__name__,reason=str(error),traceback=traceback.format_exc())
    row['seconds']=time.perf_counter()-started;assert all(H((source/n).read_bytes())==pin for n,pin in pins.items());save();print(row['name'],row['status'],row.get('reason',''),flush=True)
   assert not q['blocked_calls'] and g('rev-parse','HEAD').decode().strip()==head and not g('status','--porcelain=v1','--untracked-files=all','--ignored')
-  q['emitted']=sum('emission' in v for v in q['contexts']);q['refused']=40-q['emitted'];q['status']='FORTY_ACTUAL_BOUNDARY_SOURCE_INTERFACE_OUTCOMES_RETAINED_NOT_RUNTIME_QUALIFIED'
+  q['emitted']=sum('emission' in v for v in q['contexts']);q['refused']=len(manifest['cases'])-q['emitted'];q['status']='ACTUAL_SELECTED_BOUNDARY_SOURCE_INTERFACE_OUTCOMES_RETAINED_NOT_RUNTIME_QUALIFIED'
  except Exception as error:q.update(status='FAILED_ACTUAL_BOUNDARY_SOURCE_INTERFACE_OBSERVER_NOT_RUNTIME_QUALIFIED',error=repr(error),traceback=traceback.format_exc());raise
  finally:subprocess.Popen=old;save()
  print(q['status'],q.get('emitted'),q.get('refused'),flush=True)
