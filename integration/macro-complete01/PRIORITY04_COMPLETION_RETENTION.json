@@ -1,0 +1,53 @@
+{
+  "archive": "registered-evidence-retention.zip",
+  "bytes": 329439703,
+  "sha256": "0100cdeaf403c30c4fce344a5cc99fe48d231867fd13770a0c2c29c1dd3aeb28",
+  "original_files": 79458,
+  "unique_bodies": 13244,
+  "logical_bytes": 15644413007,
+  "excluded_reproducible_compiler_files": 105566,
+  "all_actual_archive_bodies_verified": true,
+  "models_executed": 0,
+  "scientific_qualification_claim": false,
+  "original_roles_preserved": true,
+  "elapsed_seconds": 847.045044099912,
+  "parts": [
+    {
+      "file": "PRIORITY04_COMPLETION_RETENTION.zip.part001",
+      "bytes": 52428800,
+      "sha256": "58fbf46aa514e437dc79d49f4be8a2ba805b1a0cd6f1a75065e1f12b075e5d69"
+    },
+    {
+      "file": "PRIORITY04_COMPLETION_RETENTION.zip.part002",
+      "bytes": 52428800,
+      "sha256": "943f21a4d5df3900d628860f50a4372d0d7a0b76c35700d0fe9c5a95b94ce5e5"
+    },
+    {
+      "file": "PRIORITY04_COMPLETION_RETENTION.zip.part003",
+      "bytes": 52428800,
+      "sha256": "2eb59717e2747654dc00b0b3b9e85418774432b6cb6f10d8a56cfe901834569b"
+    },
+    {
+      "file": "PRIORITY04_COMPLETION_RETENTION.zip.part004",
+      "bytes": 52428800,
+      "sha256": "c8b73a8ffbb3ee8354043e99bf29d88af5518c39e71b40afca9da348981f7364"
+    },
+    {
+      "file": "PRIORITY04_COMPLETION_RETENTION.zip.part005",
+      "bytes": 52428800,
+      "sha256": "6bde7a71787ccd3bd3a54baea3bbfea5c765a2f935af67df05f11dbfa1645531"
+    },
+    {
+      "file": "PRIORITY04_COMPLETION_RETENTION.zip.part006",
+      "bytes": 52428800,
+      "sha256": "e967539ba711792d29f476afd4585f0ceef74735709c0e3faeef2e56e58dbc3f"
+    },
+    {
+      "file": "PRIORITY04_COMPLETION_RETENTION.zip.part007",
+      "bytes": 14866903,
+      "sha256": "8165c29176ce02136b55007bcf54c21e05685e7162e96d0dc9aeb1fbbd1db1e3"
+    }
+  ],
+  "scope": "Storage-only immutable retention of original noncompiler source/input/results from exact owned registered resources before completion. Original scientific positive/negative/censor/experimental roles remain unchanged; no model periods rerun.",
+  "restore": "Concatenate parts in listed order, check complete SHA256, then read manifest.json and bodies/<sha256> from the ZIP. Restore into new explicitly registered roots using resource/relative keys; never blindly recreate original absolute paths. Compiled outputs omitted outside original-worker-reference are reproducible build products; original reference inputs are kept in full."
+}

@@ -1,0 +1,35 @@
+{
+  "actual_PR": 1856,
+  "actual_metadata_candidate": "404a474ce438b5bae156e3f3787cb807ca63a3bb",
+  "actual_metadata_merge": "96dcd865d8767d9a3e07eb6888fe790c7b537c91",
+  "actual_scientific_admission_merge": "ce599e02cd1c88d6cffe803ea03696fabb2fb623",
+  "source_tree": "9e246577a1246a7d97f18cefd06d4b7f48cea169",
+  "changed_paths": [
+    "integration/macro-core-priority04/ADMISSION_RECOVERY.md",
+    "integration/macro-core-priority04/CANONICAL_ADMISSION_RECEIPT.json",
+    "integration/macro-core-priority04/STATUS.json"
+  ],
+  "actual_current_source_owner_check": {
+    "actual_head": "96dcd865d8767d9a3e07eb6888fe790c7b537c91",
+    "actual_tree": "9064bef0d4f7891527e7c45155e4a6559fcf435f",
+    "source_anchor": "f44ba11a635b4b4f957772f695b574a930f5a05d",
+    "production_source_tree": "9e246577a1246a7d97f18cefd06d4b7f48cea169",
+    "canonical_parent": "b49a8b625dc8ab253fcec9369ceaba0695f602cd",
+    "exact_portable_dependencies": 16,
+    "predecessor_authority_preserved": true,
+    "closed_nonmacro_current_source_claim": false,
+    "source_or_HEAD_projected": false
+  },
+  "workflow_terminal_counts": {
+    "pull_request": {
+      "cancelled": 10
+    },
+    "push": {
+      "cancelled": 3
+    }
+  },
+  "late_cancellation_records": [],
+  "model_and_compiler_selections": 0,
+  "all_workflows_green_claim": false,
+  "scope": "Source-free admission metadata only. Actual source/physics/native scientific and selected C/S/M CI proof remains at original identities; no broad retest or inherited PASS for cancelled runs."
+}
