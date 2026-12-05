@@ -1,0 +1,61 @@
+{
+  "status": "ORIGINAL_UBUNTU_SNOW67_C_HTTP_ARTIFACTS_AND_WINDOWS_PUBLIC_TRANSACTIONS_RETAINED_INDEPENDENT_ARCHIVE_SCIENCE_PENDING",
+  "actual_retention_source": "f83af84d5db1c4d6eb2c5c8cdfb863415b3d65ba",
+  "actual_original_ubuntu_source": "20139cd3e2906f995355e55abccaefc60bf5d3e0",
+  "actual_original_ubuntu_run": 47581372016,
+  "original_artifacts": [
+    {
+      "stem": "SWKMEAN67_UBUNTU_O0_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3",
+      "sha256": "f2a79449bd9a76bad23a69d0980e847c68f8b4b5799379d35b237fc31b060dbc",
+      "bytes": 45652301,
+      "actual_original_source": "20139cd3e2906f995355e55abccaefc60bf5d3e0",
+      "original_artifact_id": 15958513247,
+      "original_run_id": 47581372016,
+      "optimization": "O0"
+    },
+    {
+      "stem": "SWKMEAN67_UBUNTU_O2_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3",
+      "sha256": "e81590649a50d21c882f99cc50192b0e6af4b782518285d9c53bd0b7f6a8d485",
+      "bytes": 45574638,
+      "actual_original_source": "20139cd3e2906f995355e55abccaefc60bf5d3e0",
+      "original_artifact_id": 15958083376,
+      "original_run_id": 47581372016,
+      "optimization": "O2"
+    }
+  ],
+  "Windows_public_contexts": [
+    {
+      "optimization": "O0",
+      "kind": "water",
+      "actual_model_producer": "8f1ec63513c1e5d2e47661883c67dfe2f7c4a171",
+      "actual_observer": "f83af84d5db1c4d6eb2c5c8cdfb863415b3d65ba",
+      "actual_BUILD_sha256": "6f58842d282aa252166e4f798839da83f537cfa8572181419f77158df38f6d7a",
+      "original_public_result_sha256": "6731d05b1a85668629daf17488171d15c47595ca1f52ff2bf5ce093afd35a107",
+      "new_one_day_interface_trials": 4,
+      "public_endpoints": 8,
+      "accepted_public_days": 2,
+      "physical_Fortran_compiler_executions": 0
+    },
+    {
+      "optimization": "O2",
+      "kind": "cde",
+      "actual_model_producer": "8f1ec63513c1e5d2e47661883c67dfe2f7c4a171",
+      "actual_observer": "f83af84d5db1c4d6eb2c5c8cdfb863415b3d65ba",
+      "actual_BUILD_sha256": "92d1eeb493dd952af4b159e27d76f1b2f4109a02238cf114f6c545b5f3d5de21",
+      "original_public_result_sha256": "21f4bbc37de384706273ebca3f723caa45bab5f23d71bd9b9f24a259a56109be",
+      "new_one_day_interface_trials": 4,
+      "public_endpoints": 8,
+      "accepted_public_days": 2,
+      "physical_Fortran_compiler_executions": 0
+    }
+  ],
+  "new_primary_days_ubuntu": 16,
+  "own_cold_windows_ubuntu": 4,
+  "new_public_interface_one_day_trials_Windows": 8,
+  "public_endpoints_Windows": 16,
+  "accepted_public_days_Windows": 4,
+  "original_source_compile_and_reader_identities_separate": true,
+  "new_primary_periods_during_custody": 0,
+  "canonical_admission": false,
+  "whole_scientific_status": "NOT_QUALIFIED"
+}
