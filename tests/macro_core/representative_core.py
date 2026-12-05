@@ -219,11 +219,13 @@ def main():
  p.add_argument('--saturated-contract',action='store_true')
  p.add_argument('--wet-wall',action='store_true')
  p.add_argument('--matrix-phase',action='store_true',help='Explicit local-matrix-phase-v4physical option with separate material identity')
+ p.add_argument('--hydraulic-wall',action='store_true',help='Explicit hydraulic-potential-wall-v5physical option with separate material identity')
  p.add_argument('--operator-audit',action='store_true')
  p.add_argument('--sensitivity-only',action='store_true')
  p.add_argument('--cells',type=int,choices=(2,4,8),default=2)
  a=p.parse_args();prior=json.loads(a.cache.read_text());assert (prior['complete']or(prior.get('executable')and prior['link']['returncode']==0))and prior['compiler_sha256']==sha(FC)
  if a.matrix_phase:assert a.wet_wall,'Matrix phase requires the corrected wet-wall selection'
+ if a.hydraulic_wall:assert a.matrix_phase and a.wet_wall
  build=a.build_dir.resolve();out=a.result_dir.resolve()
  for d in (build,out):
   assert ROOT not in d.parents and d!=ROOT;d.mkdir(parents=True,exist_ok=False)
@@ -233,9 +235,13 @@ def main():
   body=generated.read_text();marker='wet_wall_darcy=.true.)';assert body.count(marker)==1
   body=body.replace(marker,'wet_wall_darcy=.true.,continuous_saturated_head_difference=.true.,consistent_matrix_phase=.true.)')
   generated.write_text(body.replace('60900','61000'))
+ if a.hydraulic_wall:
+  body=generated.read_text();marker='consistent_matrix_phase=.true.)';assert body.count(marker)==1
+  generated.write_text(body.replace(marker,'consistent_matrix_phase=.true.,hydraulic_potential_wall=.true.)').replace('61000','61100'))
  r=dict(complete=False,scientific_pass=False,compiler_sha256=sha(FC),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),cache_sha256=sha(a.cache),flags=flags,objects=[],runs={},fixture_template_sha256=sha(ROOT/'tests/macro_core/priority04_core_case.f90'),generated_source_sha256=sha(generated),predeclaration_sha256=sha(ROOT/'integration/macro-core-priority04/REPRESENTATIVE_CORE_CASES.json'),native_limit_seconds=20)
  r['wet_wall_darcy']=a.wet_wall
  r['consistent_matrix_phase']=a.matrix_phase
+ r['hydraulic_potential_wall']=a.hydraulic_wall
  (out/'representative_core.f90').write_bytes(generated.read_bytes())
  def persist():(out/'result.json').write_text(json.dumps(r,indent=2)+'\n')
  spec=importlib.util.spec_from_file_location('deps',ROOT/'tests/support/augment_bartholomeus_backend_sources.py')

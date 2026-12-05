@@ -8,7 +8,9 @@ def main():
  p=argparse.ArgumentParser()
  for k in ('cache','build-dir','result-dir'):p.add_argument('--'+k,type=Path,required=True)
  p.add_argument('--matrix-phase',action='store_true',help='Explicit corrected local matrix phase v4, separate application material identity')
+ p.add_argument('--hydraulic-wall',action='store_true',help='Explicit hydraulic-potential wall v5, separate application material identity')
  a=p.parse_args();prior=json.loads(a.cache.read_text());assert prior['complete']and sha(FC)==prior['compiler_sha256']
+ if a.hydraulic_wall:assert a.matrix_phase
  build=a.build_dir.resolve();out=a.result_dir.resolve()
  for d in (build,out):assert ROOT not in d.parents and d!=ROOT;d.mkdir(parents=True,exist_ok=False)
  includes=[Path(x[2:])for x in prior['flags']if x.startswith('-I')]
@@ -19,6 +21,7 @@ def main():
  cache={x['source']:x for x in prior['objects']if 'object'in x};changed=set()
  r=dict(scope='Predeclared independent rain/drainage/dry application; same production bootstrap/kernel, no new model runtime or field-equality claim.',compiler_sha256=sha(FC),source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),flags=flags,objects=[],runs={},complete=False,predeclaration_sha256=sha(ROOT/'integration/macro-core-priority04/INDEPENDENT_APPLICATION_CONTRACT.md'))
  r['consistent_matrix_phase']=a.matrix_phase
+ r['hydraulic_potential_wall']=a.hydraulic_wall
  def persist():(out/'result.json').write_text(json.dumps(r,indent=2)+'\n')
  for i,source in enumerate(ordered):
   label=source.relative_to(ROOT).as_posix();body=source.read_text();old=cache.get(label,{})
@@ -33,6 +36,9 @@ def main():
     marker='continuous_saturated_head_difference=.true.)';assert body.count(marker)==1
     body=body.replace(marker,'continuous_saturated_head_difference=.true.,consistent_matrix_phase=.true.)')
     body=body.replace('60900','61000')
+   if a.hydraulic_wall:
+    marker='consistent_matrix_phase=.true.)';assert body.count(marker)==1
+    body=body.replace(marker,'consistent_matrix_phase=.true.,hydraulic_potential_wall=.true.)').replace('61000','61100')
    assert body.count('  implicit none')==1
    body=body.replace('  implicit none','  use mod_fmr_production_application_bootstrap\n  use mod_fmr_serialized_multiswap_runtime,only:fmr_serialized_column_result_t\n  implicit none',1)
    marker="  call require(ok,'macropore policy configured independently')";assert body.count(marker)==1
