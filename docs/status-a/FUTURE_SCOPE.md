@@ -1,5 +1,95 @@
 # SWAP5 deliberate future scope after Status-A
 
+## Bounded crop/boundary66 four-host science; admission pending (2026-12-05)
+
+Independent actual Git-archive reads passed all480 contexts,1920 unique primary
+days and480 complete-native/original-output cold windows on Windows/Ubuntu O0/O2.
+They verify48960 original temperature/node observations,36720 constituent node
+laws,1440 complete matrix-bit witnesses,88 typed groundwater carry contexts,
+160 WOFOST dimensional root contexts and192 future boundary-knot contexts.
+
+Ten public cases preserve80 endpoints and40 separate one-day transaction trials.
+The original174 footer refusals,10 private crop-field refusals,25 hydraulic
+refusals,6 numerical temperature refusals and4 analytical cache controls were
+independently read from their actual archived byte envelopes. Original source,
+build, input, failure, inactive-stress and closed-plate roles remain distinct.
+All original numerical queries and unchanged source A were inherited.
+
+The closed-plate receipt-sign counterexample and Linux ELF reconstruction
+permission refusal remain preserved. Completed primary periods were inherited;
+only previously missing cold/native observations were completed. No physics or
+water/CDE conservation limit changed. Canonical C/S/M admission remains pending.
+Whole heat PDE, WOFOST/oxygen and universal inner rollback remain unqualified.
+SWTILL1/SWBOTB9 has zero model or negative selections. Global fixed RC3 scope,
+PARTIAL_DENOMINATOR_UNKNOWN and whole scientific NOT_QUALIFIED remain unchanged.
+
+
+## Crop/boundary66 partial campaign and replay-free continuation (2026-12-05)
+
+The original ten targeted cases and four partial C2 campaigns preserve428 unique
+primary days with their actual producer/BUILD/input/native identities. A closed
+suction plate has native QBOT exactly zero on days1/2/4, while signed daily
+receipt roundoff is below the existing absolute water budget. That original
+observer refusal is retained; it does not qualify positive chemical export.
+Water and CDE conservation limits remain1e-10 in their existing units.
+
+A separate recovery inherited the original four-day trajectory and completed
+only its first missing cold window and zero-day native observations. There are
+104 completed cold windows. C3 prospectively inherits all these periods and
+selects1492 new primary days and376 first cold windows to finish the declared
+480-context finite rectangle. See
+`SWKMEAN66_C3_ORIGINAL_PARTIAL_C2_NO_REPLAY_SELECTION_V1.json` and the explicit
+closed-plate counterexample/recovery selection. Four-host science and canonical
+admission remain pending. Earlier66 sections below are historical checkpoints.
+
+
+## Crop/boundary66 targeted evidence; broad campaign selected (2026-12-05)
+
+Ten Windows-O0 contexts passed forty unique primary days, ten exact full-native
+and original-output cold windows, and independent original root/growth, thermal,
+hydraulic and matrix observers. Eighty public endpoints and forty separate
+one-day transaction trials passed. Original inactive-stress counterexamples,
+private-field locator failure and Windows path abort retain their distinct roles.
+
+`SWKMEAN66_BROAD_C_RUNTIME_SELECTION_V1.json` prospectively selects120 inputs
+per Windows/Ubuntu O0/O2 host:480 contexts and1920 unique primary days. Forty
+existing Windows-O0 days are inherited with original SOURCE/BUILD/input/native
+and reader hashes;1880 new days remain selected. Original numerical and thermal
+component evidence is inherited across its proven unchanged dependency surface.
+Ubuntu binds its own source-only emissions and actual compiler/provider closure
+before new primary periods. Four-host science and canonical admission are pending.
+SWTILL1/SWBOTB9 has zero selections. Whole heat PDE, WOFOST/oxygen and global
+scientific equivalence remain unqualified.
+
+
+## Canonically admitted thermal/boundary65; crop/boundary66 source work (2026-12-05)
+
+PR1861 admitted bounded thermal/boundary65 at genuine merge
+`7a993d8b47bf85c3d9f865a53fed079d68c660ea`. Accepted admission data
+`9712d2e5f5e33dad2ecb86084c79c41266a81de3` preserves receipt
+`SWKMEAN65_MERGE_RECEIPT_V1.json` (SHA256 aa544b245d9b1ec07a636ec67887b6a056543e4bdef54133e1e6121353f09de7).
+Actual C/S/M each passed PUBLIC and ordinary PUBLICATION;17 PR and5 canonical
+workflows preserve38 original successful job logs. C/S/M have identical trees.
+The original320-context scientific receipt and all SOURCE/BUILD/native,
+observer failure and negative-control roles remain unchanged. Older admission
+pending sections below are historical checkpoints, not current admission status.
+
+The next source-located gap is composition of existing crop63 with the typed
+thermal65 lower boundaries. Contract
+`integration/f-ci/nomacro-complete01/SWKMEAN66_CROP_LOWER_BOUNDARY_COMPOSITION_CONTRACT_V1.json`
+and its prospective A-only selection bound the work. Current crop63 accepts only
+drained bottom6; thermal65 accepts crop-free inputs. Candidate source interfaces
+combine original/corrected crop references, both applicable heat routes and the
+five65 drainage/bottom pairs. No new runtime or scientific qualification is
+claimed. Original crop activity/harvest and future boundary knots must occur in
+the same primary/cold window; a naive overlay of March65 and May63 inputs would
+be invalid evidence. Component/source inheritance cannot qualify a new coupling.
+
+SWTILL1 with SWBOTB9 remains excluded with zero model or negative selections.
+Whole heat/energy PDE, whole WOFOST/oxygen and universal inner rollback remain
+unqualified. Global functional completion remains PARTIAL_DENOMINATOR_UNKNOWN;
+whole scientific equivalence remains NOT_QUALIFIED and fixed RC3 scope is unchanged.
+
 Date: 2026-09-16
 
 This page records capabilities that are deliberately outside the current Status-A denominator. Their absence from Status-A is not, by itself, a defect or open blocker. A capability becomes a release blocker only when an applicable acceptance authority explicitly requires it for the active release boundary.

@@ -1197,7 +1197,7 @@ end module plant_interface""")
     from mean7_boundary64 import metadata as boundary64_metadata
     from mean7_thermal_boundary65 import metadata as thermal65_metadata
     thermal65=thermal65_metadata(project)
-    if thermal65 is not None:build_identity['mean7_thermal_boundary65']=thermal65
+    if thermal65 is not None:build_identity[thermal65.get('build_identity_owner','mean7_thermal_boundary65')]=thermal65
     boundary64=None if thermal65 is not None else boundary64_metadata(project)
     if boundary64 is not None:build_identity['mean7_boundary64']=boundary64
     coefficient=coefficient_metadata(project)

@@ -1,0 +1,27 @@
+{
+  "status": "ORIGINAL_GROUNDWATER_B2_STRESS_INACTIVE_COUNTEREXAMPLES_PRESERVED_NEXT_TARGETED_STRESS_ACTIVATION_REQUIRED",
+  "original_primary_producer": "5e07d85ce6582fe9a5b3fac3f06a5083f55192cc",
+  "original_independent_reader_V1_source": "53b07abc89a027d02d105caea16b963d8fad3824",
+  "original_failed_reader_bytes_sha256": "6fbe4fd2e638d81f29c25d77c6a5cdb07b120262759053b9dab8d4af3e492280",
+  "diagnostic": "SWKMEAN66_ORIGINAL_B2_ACTUAL_STRESS_HYDRAULIC_AND_CROP_ACTIVITY_DIAGNOSTIC_V1.json",
+  "diagnostic_sha256": "b8ab8a3e9b919a07d0d2bdf9613e525dc09a2d54de4bb7f6ba6c801568583f9f",
+  "actual_result": "Both cases show positive crop activity/root uptake but TREDDRY=TREDWET=0; observed groundwater is prescribed -95cm then -110cm. Initial GWLI=-7000 does not imply a dry root zone under SWBOTB1.",
+  "interpretation": "Original V1 observer copied the old drained-bottom6 fixture activation proxy outside its dependency/domain. Preserve its actual failure. These originals remain counterexamples to stress activation; do not promote them to positive drought/oxygen evidence.",
+  "unchanged_requirements": "All original stock, prefix, constituent, root dimensional, native bit, source/object, cold and original-output requirements remain unchanged. V2 separates measured inactive role from explicitly required positive stress gates.",
+  "next_positive_stress_cases": [
+    {
+      "name": "water-log81-undrained6-analytical-simple",
+      "require_stress": "drought"
+    },
+    {
+      "name": "reactive-cde-ordinary-undrained6-numerical-wofost",
+      "require_stress": "oxygen"
+    }
+  ],
+  "parameters_or_original_primary_days_changed": false,
+  "original_primary_days_reexecuted": 0,
+  "compiler_executions_this_classification": 0,
+  "model_executions_this_classification": 0,
+  "positive_stress_qualification": false,
+  "canonical_admission": false
+}
