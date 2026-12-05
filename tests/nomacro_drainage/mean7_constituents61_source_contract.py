@@ -6,6 +6,8 @@ R=Path(__file__).resolve().parents[2];sys.path[:0]=[str(R/'app/hybrid_water'),st
 from experimental_project import load
 from mean7_constituents61_native import inverse_macro,module_source,BASE_MACRO
 from mean7_constituents61_chemical_state import parent as chemical_parent,metadata as chemical_metadata
+from mean7_constituents61_age_state import parent as age_parent,metadata as age_metadata
+from mean7_constituents61_age_numeric import parent as age_provider_parent
 from optional_selector33_archives import Archive
 from frost_boundary_git_archive import GitArchiveSource
 H=lambda b:hashlib.sha256(b).hexdigest()
@@ -31,6 +33,10 @@ def main():
    b=(root/name).read_bytes();assert H(b)==pin
    if name=='solute.f90' and chemical_metadata(project) is not None:
     assert chemical_parent(b.decode('cp1252'))==(baseline/name).read_text(encoding='cp1252')
+   elif name=='solute.f90' and age_metadata(project) is not None:
+    assert age_parent(b.decode('cp1252'))==(baseline/name).read_text(encoding='cp1252')
+   elif name=='mod_b111_age_tracer_substep.f90' and age_metadata(project) is not None:
+    assert age_provider_parent(b.decode('cp1252'))==(baseline/name).read_text(encoding='cp1252')
    elif name not in ['MOD_Kavg_Szym.f90','macropore.f90']:assert b==(baseline/name).read_bytes() and pin==before['generated'][name]
   source=(root/'MOD_Kavg_Szym.f90').read_text(encoding='cp1252');assert source==module_source(original,project)
   begin=source.index('\nsubroutine mean7_capture_inputs()');end=source.index('\nend module MOD_Kavg_Szym',begin);inverse=source[:begin]+source[end+1:]
@@ -40,7 +46,7 @@ def main():
   assert set(before['unchanged_donor_objects'])-set(e['unchanged_donor_objects'])=={'MOD_Kavg_Szym.o'}
   assert e['unchanged_donor_objects']=={k:v for k,v in before['unchanged_donor_objects'].items() if k!='MOD_Kavg_Szym.o'}
   for key in ['donor_flags','donor_modules','ttutil_modules','ttutil_library']:assert e[key]==before[key]
-  contexts.append(dict(name=new['name'],actual_source_emission=current['actual_source'],actual_mean2_parent_emission=parent['actual_source'],actual_original_numeric_module_LF_sha256=H(original_text.encode('cp1252')),whole_original_numeric_module_inverse_exact=True,whole_original_constituent_native_parent_inverse_exact=True,actual_native_parent_LF_sha256=BASE_MACRO[kind],read_only_CDE_stock_witness=chemical_metadata(project),all_other_generated_sources_exact=True,all_actually_unpatched_provider_objects_modules_and_flags_exact=True,original_MOD_Kavg_object_explicitly_replaced_by_fresh_wrapped_original_module=True,original_provider_MOD_Kavg_object_sha256=before['unchanged_donor_objects']['MOD_Kavg_Szym.o'],source_only_report_does_not_claim_new_object_execution=True))
+  contexts.append(dict(name=new['name'],actual_source_emission=current['actual_source'],actual_mean2_parent_emission=parent['actual_source'],actual_original_numeric_module_LF_sha256=H(original_text.encode('cp1252')),whole_original_numeric_module_inverse_exact=True,whole_original_constituent_native_parent_inverse_exact=True,actual_native_parent_LF_sha256=BASE_MACRO[kind],read_only_CDE_stock_witness=chemical_metadata(project),bounded_AGE_numerical_cache=age_metadata(project),all_other_generated_sources_exact=True,all_actually_unpatched_provider_objects_modules_and_flags_exact=True,original_MOD_Kavg_object_explicitly_replaced_by_fresh_wrapped_original_module=True,original_provider_MOD_Kavg_object_sha256=before['unchanged_donor_objects']['MOD_Kavg_Szym.o'],source_only_report_does_not_claim_new_object_execution=True))
  inherited=[]
  with ExitStack() as stack:
   archive=Archive(GitArchiveSource(R,'634bcc90edcf2105726a8acd9729fe878a8fee44'),'SWKMEAN60_WINDOWS_FOUR_CONTEXT_NATIVE_PUBLIC_COLD_AND_ORIGINAL_PROBE_OBSERVER_RAW_V1',stack)
