@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "HYDRAULIC_WALL_V5_OWN67_AND_PORTABLE_PASS",
+  "stage": "HYDRAULIC_WALL_V5_FULL_O2_PASS_O0_RUNNING",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -3612,86 +3612,99 @@
     "qualified_scope": "Local stateless common hydraulic-potential wall component only; no runtime, memory, native, limiter, original application or new-operator portable qualification."
   },
   "hydraulic_wall_runtime": {
+    "scope": "Actual509801original-initial inclusive481day O2application, own67prefix linked without double counting, actual original forcing/calendar/ordinary drainage. Separate O0trajectory is still running; no dual-variant full-period claim.",
     "parameter_id": 509801,
-    "raw_batch": "284..293",
-    "actual_frozen_tangent_maximum_error": 1.443588e-10,
-    "original_first_day_pass": true,
-    "original_first_day_endpoint": 1.002,
-    "original_first_day_seconds": {
-      "O0": 5.239137900061905,
-      "O2": 2.18473679991439
+    "optimization": "O2",
+    "full_inclusive_period_days": 481,
+    "full_O2_period_pass": true,
+    "full_O0_period_pass": false,
+    "maximum_daily_native_seconds": 4.653561200015247,
+    "maximum_original_initial_interval_residual_cm": 3.602801390556465e-11,
+    "final_two_day_hot_versus_own_cold": {
+      "complete": true,
+      "final_hot_cold_native_exact": true,
+      "own480boundary_exact": true,
+      "independent_window_inventory_residual_cm": 1.1330936189324348e-12,
+      "endpoint_events": [
+        [
+          481.0,
+          0.0,
+          0.0,
+          241596.0,
+          241597.0
+        ]
+      ],
+      "native_seconds": 3.789510500151664,
+      "raw": "hydraulic-wall-final-cold-O2-304/result.json"
     },
-    "default_19_routes_pass": true,
-    "default_11_native_files_byte_preserved": true,
-    "representative_14_routes_pass": true,
-    "independent_application": "PASS",
-    "v5_portable": "PASS",
-    "own65_66": "PASS",
-    "full481": "NOT_RUN",
+    "selected_grid_comparison": {
+      "scope": "Predeclared .001day .1cmpulse in the same10cmcolumn; four time pieces,2/4/8cells. Integrated-stock comparison only, no universal order or field-equivalence claim.",
+      "operator": "hydraulic-potential-wall-v5",
+      "criterion_cm": 0.001,
+      "variants": {
+        "O0": {
+          "integrated_matrix_macro_stocks_cm": {
+            "2": [
+              2.292096721697782,
+              0.18606697713947282
+            ],
+            "4": [
+              2.2922185577554504,
+              0.18594241931646618
+            ],
+            "8": [
+              2.292356612355712,
+              0.18580424637962198
+            ]
+          },
+          "differences_from_eight_cells_cm": {
+            "2": 0.0002627307598508377,
+            "4": 0.00013817293684420529,
+            "8": 0.0
+          },
+          "receipt_sha256": {
+            "2": "b30736fed98e52c6d69d1e341752003fdee76ca152dd5dd035a1170a182550ed",
+            "4": "1cfba10d298729ca1873bf1de6a673275631cb460c3c085b9c30a14ad5ac88ff",
+            "8": "62dcc2f20d49d02671fce2590dff528628f3fad46bf6ddc256ad79d9a9db4645"
+          }
+        },
+        "O2": {
+          "integrated_matrix_macro_stocks_cm": {
+            "2": [
+              2.292096721697782,
+              0.18606697713947282
+            ],
+            "4": [
+              2.2922185577554504,
+              0.18594241931646618
+            ],
+            "8": [
+              2.292356612355712,
+              0.18580424637962198
+            ]
+          },
+          "differences_from_eight_cells_cm": {
+            "2": 0.0002627307598508377,
+            "4": 0.00013817293684420529,
+            "8": 0.0
+          },
+          "receipt_sha256": {
+            "2": "b20fb9cfd2f76d6a7f60528f6d2edac0158f2d549aab7c406304dc878695422e",
+            "4": "4310d42731e265f9250eb9948143dd72026afdcc39c475952c892b49fbd6c4b4",
+            "8": "c6e9ed46a3c051030c512c6688a343183f1f469cabb899da8be9d454bd30a823"
+          }
+        }
+      },
+      "complete": true,
+      "all_native_O0_O2_exact": true,
+      "canonical_admitted": false,
+      "full_macro_goal_achieved": false
+    },
+    "archive": "PRIORITY04_HYDRAULIC_WALL_ORIGINAL_O2_EVIDENCE.zip",
+    "archive_sha256": "cb438369c468826efc357afcdf3fc9cedebc45c28c8ddd43c17895222bf34be0",
+    "parent_own67_receipt": "PRIORITY04_HYDRAULIC_WALL_OWN67_PORTABLE_RECEIPT.json",
+    "MACRO_CORE_READY": false,
     "canonical_admitted": false,
-    "receipt": "integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_RUNTIME_RECEIPT.json",
-    "local_statistics": [
-      {
-        "optimization": "O0",
-        "component_cases": 75,
-        "exact_hydrostatic_equilibria": 15,
-        "maximum_component_quadrature_error": 1.3010426069826053e-18,
-        "maximum_component_FD_error": 1.0171493855515301e-11,
-        "previously_refused_interval_inventory_residual_cm": -1.1633922991638457e-14,
-        "lifecycle_inventory_residual_cm": {
-          "hot": -2.494689567769659e-14,
-          "cold": -1.3312945581003821e-14
-        },
-        "first_original_day_native_seconds": 5.239137900061905,
-        "own_first_day_cold_exact": true,
-        "default_native_byte_preserved": true,
-        "representative_routes": 14,
-        "independent_hot_cold_pass": true
-      },
-      {
-        "optimization": "O2",
-        "component_cases": 75,
-        "exact_hydrostatic_equilibria": 15,
-        "maximum_component_quadrature_error": 1.3010426069826053e-18,
-        "maximum_component_FD_error": 1.0171493855515301e-11,
-        "previously_refused_interval_inventory_residual_cm": -1.1633922991638457e-14,
-        "lifecycle_inventory_residual_cm": {
-          "hot": -2.494689567769659e-14,
-          "cold": -1.3312945581003821e-14
-        },
-        "first_original_day_native_seconds": 2.18473679991439,
-        "own_first_day_cold_exact": true,
-        "default_native_byte_preserved": true,
-        "representative_routes": 14,
-        "independent_hot_cold_pass": true
-      }
-    ],
-    "own67_statistics": [
-      {
-        "optimization": "O0",
-        "own_original_initial_endpoint_days": 67.002,
-        "maximum_daily_native_seconds": 7.25138369994238,
-        "maximum_original_initial_observed_interval_residual_cm": 7.574306389339022e-12,
-        "exact_own_cold_boundaries": [
-          65,
-          66,
-          67
-        ],
-        "all_daily_native_files_O0_O2_exact": true
-      },
-      {
-        "optimization": "O2",
-        "own_original_initial_endpoint_days": 67.002,
-        "maximum_daily_native_seconds": 3.5898099998012185,
-        "maximum_original_initial_observed_interval_residual_cm": 7.574306389339022e-12,
-        "exact_own_cold_boundaries": [
-          65,
-          66,
-          67
-        ],
-        "all_daily_native_files_O0_O2_exact": true
-      }
-    ],
-    "own67_portable_receipt": "integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_OWN67_PORTABLE_RECEIPT.json"
+    "full_macro_goal_achieved": false
   }
 }
