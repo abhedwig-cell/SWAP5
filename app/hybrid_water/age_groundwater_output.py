@@ -45,7 +45,7 @@ def active_selection(project):
     if monthly not in (0,1) or fmt not in (0,1,2,3) or not 1<=npd<=1440 or hys not in (0,1,2) or dates not in (0,1) or reset not in (0,1) or not 0<=requested<=366:raise ValueError('Invalid original AGE groundwater calendar')
     precision=one('NUM_DECIMALS',5) if fmt else None
     if precision is not None and not 5<=precision<=12:raise ValueError('Invalid original AGE groundwater precision')
-    return dict(age_groundwater_output=True,kind='age',swsnow=0,swhea=expected['SWHEA'],swcalt=expected['SWCALT'],swfrost=0,swdra=s['SWDRA'],swhyst=hys,et=s['SWCFBS'],swcsv=fmt,nprintday=npd,swmonth=monthly,swodat=dates,swres=reset,requested_period=requested,period=1 if step or npd>1 else requested,flprintdt=step,groups=one('INLIST_CSV',quoted=True) if fmt else None,num_decimals=precision)
+    return dict(age_groundwater_output=True,kind='age',swsnow=0,swhea=expected['SWHEA'],swcalt=0 if noheat64 else expected['SWCALT'],swfrost=0,swdra=s['SWDRA'],swhyst=hys,et=s['SWCFBS'],swcsv=fmt,nprintday=npd,swmonth=monthly,swodat=dates,swres=reset,requested_period=requested,period=1 if step or npd>1 else requested,flprintdt=step,groups=one('INLIST_CSV',quoted=True) if fmt else None,num_decimals=precision,**({'inactive_input_swcalt':s['SWCALT']} if noheat64 else {}))
 
 
 def selection(project):
@@ -76,7 +76,9 @@ def domain(project):
 def state_source(project=None):
     from mean7_boundary64 import project_selection as boundary64_selection
     selected=boundary64_selection(project) if project is not None else None
-    thermal_guard='(swhea/=1.or.swcalt/=2)' if selected is None else '(swhea/=0.or.swcalt/='+str(selected['swcalt'])+')'
+    # Original swap_base initializes swcalt=0 and reads SWCALT only with SWHEA1.
+    # Preserve that real inactive runtime value; input selector bytes remain bound.
+    thermal_guard='(swhea/=1.or.swcalt/=2)' if selected is None else '(swhea/=0.or.swcalt/=0)'
     text=Path(native.__file__).with_name('groundwater_history_native_state.f90').read_text(encoding='cp1252')
     for old,new in [('hybrid_groundwater_history_native_state','hybrid_age_groundwater_native_state'),('groundwater_history_native_checkpoint','age_groundwater_native_checkpoint'),('swsolu/=1','swsolu/=2'),('(swhyst==0.and.swsnow==0)',thermal_guard),('swsnow<0.or.swsnow>1','swsnow/=0'),('expected=[2,n,','expected=[3,n,')]:
         assert old in text,old
