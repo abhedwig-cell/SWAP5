@@ -28,8 +28,13 @@ qualification receipt SHA256
 Actual canonical96dcd865d8767d9a3e07eb6888fe790c7b537c91 is reconciled, including
 the separate immutable admitted macro receipt and unchanged nonmacro compiler inputs.
 Prior61 admission remains b49a8b625dc8ab253fcec9369ceaba0695f602cd / PR1854.
-Current thermal62 source/public/publication controls and actual PR C/S/M are still
-required before canonical admission. Global status remains
+PR1857 merged as35737a1e7cd168cc6921c2025c7b713441448005 after all16 PR workflows
+succeeded. Actual candidate, GitHub merge preview and canonical merge each passed
+PUBLIC and ordinary PUBLICATION. Canonical F-SI35 preservation then refused the
+three preexisting SRC96 successors at its older frozen source contract. Original
+refusal job145589444499 and raw HTTP log remain retained. Canonical admission is
+pending targeted source registration plus unchanged native O0/O2 oracles; the
+qualified thermal model campaign is not selected for replay. Global status remains
 QUALIFIED_TECHNICAL_ONLY_FIXED_RC3 / PARTIAL_DENOMINATOR_UNKNOWN / NOT_QUALIFIED.
 Hupsel1096 daily9.99765498e-11cm and stronger-prefix failure2.6692277665e-10cm
 remain separate. SWTILL1/SWBOTB9 has zero selections and is excluded, not backlog.

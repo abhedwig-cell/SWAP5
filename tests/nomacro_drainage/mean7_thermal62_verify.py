@@ -1,5 +1,5 @@
 """Current thermal62 source owner; bounded four-host science and true predecessor custody."""
-import hashlib,json,re,subprocess,sys
+import hashlib,json,re,runpy,subprocess,sys
 from contextlib import ExitStack
 from decimal import Decimal
 from pathlib import Path
@@ -22,11 +22,14 @@ METHOD_SOURCE='9c66689e7e43e70b86b7dbf36eb6a93955b33e31'
 RECEIPT_SHA256='7c11aef7290f7d25e2ce4b5f2b04a7f2c5ae2d5da21ab286f2e21a9a9ae0082a'
 SCIENCE_ARCHIVE='SWKMEAN62_QUALIFIED_INDEPENDENT_SCIENCE_SOURCE_INHERITANCE_AND_ORIGINAL_OBSERVER_FAILURE_CUSTODY_RAW_V5'
 SCIENCE_SHA256='f5285362c0a1c0adc0a67629d5f1ead958186ef1bcfa607f45f944d46ed17663'
-SEALED='aacadc0cf212507f094957d1bdf98e64346e1677'
+SEALED='2073e0c0c53d7f354910cdb57d970d862578e7c7'
 H=lambda b:hashlib.sha256(b).hexdigest();git=lambda *v:subprocess.check_output(['git',*v],cwd=R)
 FCI='.github/workflows/fci-canonical.yml'
 FROSS='.github/workflows/fci96-fross12-postimage-preservation.yml'
 FROSS_CACHE='.github/workflows/fci107-rossfast-transform-cache-admission.yml'
+FSI_READER='tests/fci/verify_fsi35_nomacro_source.py'
+FSI_WORKFLOW='.github/workflows/fci58p-fsi35-postimage-reconciliation.yml'
+FSI_PR_ADDITION="      - 'tests/fci/verify_fsi35_nomacro_source.py'\n      - 'tests/fci/verify_fsi35_macro_gated_successor.py'\n      - 'integration/f-ci/nomacro-complete01/CANONICAL_LEGACY_FSI35_MACRO_GATED_SOURCE_SUCCESSOR_V2.json'\n"
 FROSS_CACHE_MOVING_BLOCK='          moving_preservation=()\n          if [[ "$(git rev-parse HEAD^1:src/solver/mod_soil_water_solver_contract.f90)" == "$(git rev-parse HEAD:src/solver/mod_soil_water_solver_contract.f90)" ]]; then\n            moving_preservation=(env PPA_WU05B_MOVING_CANONICAL_PRESERVATION=1)\n          fi\n'
 SELECTION_RECORD='integration/f-ci/nomacro-complete01/SWKMEAN62_PR1857_CHECKOUT_CAPACITY_CORRECTION_TEST_SELECTION_V1.json'
 SUPPORT='tests/support/augment_bartholomeus_backend_sources.py'
@@ -38,7 +41,7 @@ ARTIFACT='            ${{ runner.temp }}/modular-feedback/mean7-thermal62-admiss
 
 def inherited_tree():
  before,now=tree(PARENT),tree('HEAD');assert before.keys()<=now.keys()
- allowed=PROGRAM_FILES|{'tests/nomacro_drainage/initial_profile_age_groundwater_verify.py',FCI,FROSS,FROSS_CACHE,SUPPORT,PREFIX+'STATUS.json',PREFIX+'GAP_MATRIX.json','docs/status-a/CURRENT_STATUS.md','docs/status-a/CURRENT_ARCHITECTURE.md','docs/status-a/TRACEABILITY.md'}
+ allowed=PROGRAM_FILES|{'tests/nomacro_drainage/initial_profile_age_groundwater_verify.py',FCI,FROSS,FROSS_CACHE,FSI_READER,FSI_WORKFLOW,SUPPORT,PREFIX+'STATUS.json',PREFIX+'GAP_MATRIX.json','docs/status-a/CURRENT_STATUS.md','docs/status-a/CURRENT_ARCHITECTURE.md','docs/status-a/TRACEABILITY.md'}
  for path in before:
   if path not in allowed:assert now[path]==before[path],'Changed inherited admitted dependency: '+path
  assert git('rev-parse','HEAD:src')==git('rev-parse',PARENT+':src'),'Changed admitted canonical physical source tree'
@@ -57,13 +60,18 @@ def inherited_tree():
  assert normalized_cache==old_cache,'Changed FCI107 beyond exact checkout, fresh selection and existing doubly checked moving-parent owner routing'
  actual,old=git('cat-file','blob','HEAD:'+FCI),git('cat-file','blob',PARENT+':'+FCI)
  assert actual.count(HOOK.encode())==actual.count(ARTIFACT.encode())==1 and actual.replace(HOOK.encode(),b'          ',1).replace(ARTIFACT.encode(),b'',1)==old,'Changed canonical workflow beyond exact current-owner dispatch/artifact'
+ reader,prior=git('cat-file','blob','HEAD:'+FSI_READER),git('cat-file','blob',PARENT+':'+FSI_READER)
+ assert H(reader)=='648a6d5a58c69d0dc01bc836ac7ec7d6a35a42c633cef7a715de1229a915dad5' and H(prior)=='b637bb09fbb20e6fdb3d4a3cd172fc08556f6f67a23e03864f82f927a58cdd20','Changed exact bounded FSI35 source reader'
+ workflow,prior=git('cat-file','blob','HEAD:'+FSI_WORKFLOW),git('cat-file','blob',PARENT+':'+FSI_WORKFLOW)
+ assert workflow.count(FSI_PR_ADDITION.encode())==1 and workflow.replace(FSI_PR_ADDITION.encode(),b'',1)==prior,'Changed FSI35 workflow beyond selecting its actual reader and source record before merge'
+ return runpy.run_path(str(R/FSI_READER))['verify_source']()
 
 
 def source():
  head=git('rev-parse','HEAD');assert not git('status','--porcelain=v1','--untracked-files=all')
  assert SEALED!='0'*40 and re.fullmatch('[0-9a-f]{40}',SEALED),'Actual source62 anchor not sealed'
  assert not git('for-each-ref','--format=%(refname)','refs/replace')
- current,frozen=tree('HEAD'),tree(SEALED);assert current.keys()==frozen.keys();inherited_tree();physical=production()
+ current,frozen=tree('HEAD'),tree(SEALED);assert current.keys()==frozen.keys();preservation=inherited_tree();physical=production()
  tracked=tracked_working_files();pending=[];observed=0;present,metadata=working_metadata(R,tracked)
  for path,(mode,kind,digest) in current.items():
   assert mode!='120000' and kind=='blob' and tracked[path][1:]==(mode,digest)
@@ -89,7 +97,7 @@ def source():
  new=b' import mean7_thermal62_verify as closed_owner\n';old=b' import mean7_constituents61_verify as closed_owner\n';assert actual.count(new)==4 and actual.replace(new,old)==prior
  status=json.loads((R/(PREFIX+'STATUS.json')).read_bytes());assert (status['functional_completeness'],status['scientific_equivalence'],status['release_readiness'])==('PARTIAL','NOT_QUALIFIED','RC3_QUALIFIED_FIXED_NAMED_PROFILES_ONLY')
  assert git('rev-parse','HEAD')==head and tracked_working_files()==tracked
- return dict(actual_head=head.decode().strip(),source_anchor=SEALED,materialized_files_checked=observed,actual_working_metadata=metadata,actual_eol_batch_commands=commands,actual_git_attribute_commands=attribute_commands,physical_source_inverse=physical,source_or_HEAD_projected=False)
+ return dict(actual_head=head.decode().strip(),source_anchor=SEALED,materialized_files_checked=observed,actual_working_metadata=metadata,actual_eol_batch_commands=commands,actual_git_attribute_commands=attribute_commands,physical_source_inverse=physical,fsi35_exact_preexisting_source_registration_pending_native_oracles=preservation,source_or_HEAD_projected=False)
 
 
 def validate_raw(proof):
