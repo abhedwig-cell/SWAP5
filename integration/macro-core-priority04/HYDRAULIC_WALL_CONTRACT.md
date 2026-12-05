@@ -60,3 +60,19 @@ application trials only after component and interface gates. No parameter ID
 or native certificate may be silently relabelled. Original-initial and own
 restart qualification remain necessary; the portable v4proof is not inherited
 as new-operator application PASS. All release and overall goal flags remain false.
+
+## First integration scope
+
+Use the existing unweighted full-wall Philip calculation and its exact active
+theta tangent, including the existing cap. No clock/cap/age formula or native
+field is changed. Weight the theoretical-reference update with the accepted
+endpoint unsaturated wall fraction. Select a different original model identity;
+do not call its changed history the same physical reference as v4.
+
+Keep the existing limiter policy, including its legacy thresholds. The analytic
+fraction projection also applies to fixed-geometry interior caps of that policy.
+Use the constant inactive-side generalized derivative at clipped zero fractions.
+Active cross-domain top-input redistribution has no qualified coupled tangent in
+this first integration: refuse derivative availability there, rather than silently
+omit that dependence. Component/native/inventory success cannot override this
+interface limit. Full actual rate/stock tangent FD must precede application claims.

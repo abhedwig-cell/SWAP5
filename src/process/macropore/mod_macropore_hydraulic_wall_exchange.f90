@@ -17,7 +17,7 @@ module mod_macropore_hydraulic_wall_exchange
     real(real64)::wet_fraction=0d0,unsaturated_wet_fraction=0d0,unsaturated_fraction_dhead=0d0
     real(real64)::saturated_wet_darcy_rate=0d0,unsaturated_wet_darcy_rate=0d0,unsaturated_sorptivity_rate=0d0
   end type
-  public::evaluate_hydraulic_wall_exchange
+  public::evaluate_hydraulic_wall_exchange,hydraulic_unsaturated_wall_fraction
 contains
   pure subroutine evaluate_hydraulic_wall_exchange(q,r)
     type(hydraulic_wall_request_t),intent(in)::q
@@ -73,4 +73,14 @@ contains
     r%valid=all(ieee_is_finite([r%to_matrix_rate,r%to_macro_rate,r%to_matrix_dhead,r%to_macro_dhead]))
     if(min(r%to_matrix_rate,r%to_macro_rate)<0d0)r%valid=.false.
   end subroutine
+  pure real(real64)function hydraulic_unsaturated_wall_fraction(h,z,dz,macro_level)result(fraction)
+    real(real64),intent(in)::h,z,dz,macro_level
+    real(real64)::bottom,top,wet_top,wet_fraction
+    fraction=-1d0
+    if(.not.all(ieee_is_finite([h,z,dz,macro_level])).or.dz<=0d0)return
+    bottom=z-.5d0*dz;top=z+.5d0*dz
+    wet_top=min(top,max(bottom,macro_level))
+    wet_fraction=min(1d0,max(0d0,(wet_top-bottom)/dz))
+    fraction=min(wet_fraction,max(0d0,(wet_top-max(bottom,h+z))/dz))
+  end function
 end module

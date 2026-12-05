@@ -45,7 +45,7 @@ def main():
     p.add_argument('--core-residual-budget',action='store_true',help='Explicit numerical1e-12rate ceiling, same native depth roundoff floor and all budgets')
     p.add_argument('--perched-jacobian',action='store_true',help='Explicit existing numerical tangent for fully saturated perched cells; unchanged rates and budgets')
     p.add_argument('--source-window-proposal',action='store_true',help='Explicit geometric initial proposal through existing Cauchy selector at actual source onset; same transaction budget')
-    p.add_argument('--matrix-phase',choices=('phase-initial','phase-native','phase-transfer'),help='Explicit509701corrected physical model; transfer is a fresh owner, never own restart')
+    p.add_argument('--matrix-phase',choices=('phase-initial','phase-native','phase-transfer','wall-initial','wall-native','wall-transfer'),help='Explicit509701local phase or509801hydraulic wall model; transfer is a fresh owner, never own restart')
     p.add_argument('--diagnose-perched-fd',action='store_true',help='One explicit16-rate-evaluation actual-origin FD check of existing perched derivative, no state/solver policy change')
     p.add_argument('--macro-hydraulic-profile',choices=[x+'-'+y for x in ('matrix-origin','manual-gradient','surface-connected')for y in ('initial','transfer','native')]+['wet-wall-initial','wet-wall-native','continuous-head-initial','continuous-head-native'],help='Explicit509201K(h)or509301manual-gradient initial prefix, source-state transfer or own native continuation')
     p.add_argument('--qualify-matrix-retry',action='store_true',help='Actual one-iteration negative-control refusal, retained-backend retry and fresh direct smaller comparison')
@@ -137,7 +137,10 @@ def main():
           source_state_transfer=a.macro_hydraulic_profile.endswith('-transfer'),entry_law_unchanged=a.macro_hydraulic_profile.startswith('matrix-origin'))
         if a.matrix_phase:
             assert a.macro_hydraulic_profile.startswith('continuous-head')and a.harvest_endpoints
-            result['macro_hydraulic_profile'].update(parameter_id=509701,physical_operator='manual-darcy-local-matrix-phase-v4',source_state_transfer=a.matrix_phase=='phase-transfer')
+            wall=a.matrix_phase.startswith('wall-')
+            result['macro_hydraulic_profile'].update(parameter_id=509801 if wall else 509701,
+              physical_operator='hydraulic-potential-wall-v5' if wall else 'manual-darcy-local-matrix-phase-v4',
+              source_state_transfer=a.matrix_phase.endswith('-transfer'))
     if a.bootstrap_reference:
         assert a.qualify_day_boundary
         ref=json.loads((a.bootstrap_reference/'result.json').read_text());assert ref['complete'] and ref['optimization']==a.opt

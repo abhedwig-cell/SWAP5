@@ -152,7 +152,9 @@ program andelst_initial_case
   call get_command_argument(32,certified_native_control)
   call get_command_argument(33,matrix_phase_option)
   call require(len_trim(matrix_phase_option)==0.or.trim(matrix_phase_option)=='phase-initial'.or. &
-    trim(matrix_phase_option)=='phase-native'.or.trim(matrix_phase_option)=='phase-transfer','explicit matrix phase model selection')
+    trim(matrix_phase_option)=='phase-native'.or.trim(matrix_phase_option)=='phase-transfer'.or. &
+    trim(matrix_phase_option)=='wall-initial'.or.trim(matrix_phase_option)=='wall-native'.or. &
+    trim(matrix_phase_option)=='wall-transfer','explicit matrix phase model selection')
   call get_command_argument(31,canopy_boundary_option)
   call require(len_trim(canopy_boundary_option)==0.or.trim(canopy_boundary_option)=='canopy-endpoint-control'.or. &
     trim(canopy_boundary_option)=='harvest-endpoints','explicit canopy endpoint option')
@@ -976,7 +978,8 @@ contains
     character(*),intent(in)::path
     type(kernel_committed_state_t),intent(inout)::state
     integer,intent(out)::code
-    if(trim(matrix_phase_option)=='phase-native')call bind_matrix_phase_parameters()
+    if(trim(matrix_phase_option)=='phase-native'.or.trim(matrix_phase_option)=='wall-native')call bind_matrix_phase_parameters()
+    if(trim(matrix_phase_option)=='wall-transfer')call bind_matrix_phase_parameters(legacy_matrix_phase=.true.)
     if(compound)then
       if(len_trim(canopy_boundary_option)>0)then
         call read_fmr_certified_macropore_surface_restart(path,column,template,p%parameter_set_id,p%macropore,state,code,p)
@@ -987,19 +990,33 @@ contains
       call read_fmr_macropore_standard_restart(path,column,template,p%parameter_set_id,p%macropore,state,code)
     endif
   end subroutine
-  subroutine bind_matrix_phase_parameters()
+  subroutine bind_matrix_phase_parameters(legacy_matrix_phase)
+    logical,intent(in),optional::legacy_matrix_phase
+    logical::wall
+    wall=index(trim(matrix_phase_option),'wall-')==1
+    if(present(legacy_matrix_phase))then
+      if(legacy_matrix_phase)wall=.false.
+    endif
     call require(compound.and.len_trim(canopy_boundary_option)>0,'local phase uses declared certified compound profile')
     call configure_fmr_macropore_core_operator(p%macropore,p%swkimpl,ok, &
-      wet_wall_darcy=.true.,continuous_saturated_head_difference=.true.,consistent_matrix_phase=.true.)
+      wet_wall_darcy=.true.,continuous_saturated_head_difference=.true.,consistent_matrix_phase=.true., &
+      hydraulic_potential_wall=wall)
     call require(ok,'public local matrix phase physical selection')
     p%parameter_set_id=509701_int64
+    if(wall)p%parameter_set_id=509801_int64
   end subroutine
   subroutine bind_matrix_phase_context()
     type(kernel_committed_state_t)::transferred
     real(real64)::clock
     integer::st
-    if(trim(matrix_phase_option)=='phase-transfer')then
-      call require(index(trim(mode),'cold')>0.and.p%parameter_set_id==509601_int64,'declared old model transfer origin')
+    integer(int64)::old_id
+    if(trim(matrix_phase_option)=='phase-transfer'.or.trim(matrix_phase_option)=='wall-transfer')then
+      old_id=509601_int64
+      if(trim(matrix_phase_option)=='wall-transfer')then
+        old_id=509701_int64
+        call bind_matrix_phase_parameters(legacy_matrix_phase=.true.)
+      endif
+      call require(index(trim(mode),'cold')>0.and.p%parameter_set_id==old_id,'declared old model transfer origin')
       call write_native(trim(output)//'-source-model.bin',owner,st);call require(st==0,'old certified transfer source retained')
       call owner%current_time(clock,ok);call require(ok,'actual transferred physical clock')
       call owner%snapshot(snapshot,available);call require(available,'actual transferred owned fields')
@@ -1017,9 +1034,10 @@ contains
       call require(ok.and.transferred%current_revision()==0,'fresh declared changed-model owner, not old certificate relabel')
       owner=transferred
       call write_native(trim(output)//'-transferred-model.bin',owner,st);call require(st==0,'new certified transfer owner')
-      write(*,*)'ANDELST_MATRIX_PHASE_TRANSFER ',clock,509601_int64,509701_int64
+      write(*,*)'ANDELST_MATRIX_PHASE_TRANSFER ',clock,old_id,p%parameter_set_id
     else
-      call require(trim(matrix_phase_option)=='phase-initial'.or.trim(matrix_phase_option)=='phase-native','known local phase origin')
+      call require(trim(matrix_phase_option)=='phase-initial'.or.trim(matrix_phase_option)=='phase-native'.or. &
+        trim(matrix_phase_option)=='wall-initial'.or.trim(matrix_phase_option)=='wall-native','known local phase origin')
       call bind_matrix_phase_parameters()
     endif
   end subroutine

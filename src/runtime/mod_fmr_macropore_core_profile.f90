@@ -9,21 +9,36 @@ module mod_fmr_macropore_core_profile
   character(*),parameter,public::FMR_MACRO_WET_WALL_OPERATOR_NAME='manual-darcy-wet-wall-v2'
   character(*),parameter,public::FMR_MACRO_CONTINUOUS_OPERATOR_NAME='manual-darcy-continuous-v3'
   character(*),parameter,public::FMR_MACRO_LOCAL_PHASE_OPERATOR_NAME='manual-darcy-local-matrix-phase-v4'
+  character(*),parameter,public::FMR_MACRO_HYDRAULIC_WALL_OPERATOR_NAME='hydraulic-potential-wall-v5'
   public::configure_fmr_macropore_core_operator,configure_fmr_macropore_core_iteration
   public::configure_fmr_macropore_core_residual_budget
 contains
   subroutine configure_fmr_macropore_core_operator(config,swkimpl,ok,wet_wall_darcy,continuous_saturated_head_difference, &
-    consistent_matrix_phase)
+    consistent_matrix_phase,hydraulic_potential_wall)
     type(fmr_macropore_physical_config_t),intent(inout)::config
     integer,intent(in)::swkimpl
     logical,intent(out)::ok
     logical,intent(in),optional::wet_wall_darcy,continuous_saturated_head_difference,consistent_matrix_phase
+    logical,intent(in),optional::hydraulic_potential_wall
     ok=.false.
     if(swkimpl/=0)return
     if(.not.allocated(config%matrix_area_fraction))return
     if(.not.config%valid_for_nodes(size(config%matrix_area_fraction)))return
     if(.not.ieee_is_finite(config%rate_template%unsaturated%entry_transition_width_cm))return
     if(config%rate_template%unsaturated%entry_transition_width_cm/=0.0_real64)return
+    if(present(hydraulic_potential_wall))then
+      if(hydraulic_potential_wall)then
+        if(present(consistent_matrix_phase))then
+          if(.not.consistent_matrix_phase)return
+        endif
+        if(present(wet_wall_darcy))then
+          if(.not.wet_wall_darcy)return
+        endif
+        if(present(continuous_saturated_head_difference))then
+          if(.not.continuous_saturated_head_difference)return
+        endif
+      endif
+    endif
     if(present(consistent_matrix_phase))then
       if(consistent_matrix_phase)then
         if(present(wet_wall_darcy))then
@@ -34,8 +49,8 @@ contains
         endif
       endif
     endif
-    ! Selection precedes material binding. Preserve every coefficient and process
-    ! choice; these are the three independently qualified physical corrections.
+    ! Selection precedes material binding. Named operators retain their own
+    ! qualification authority; selection alone does not establish admission.
     config%rate_template%matrix_origin_conductivity=.true.
     config%rate_template%unsaturated%entry_head_gate=.false.
     config%rate_template%perched_surface_connection=.true.
@@ -47,6 +62,15 @@ contains
     if(present(consistent_matrix_phase))then
       config%rate_template%consistent_matrix_phase=consistent_matrix_phase
       if(consistent_matrix_phase)then
+        config%rate_template%unsaturated%wet_wall_darcy=.true.
+        config%rate_template%matrix_sat%continuous_head_difference=.true.
+        config%rate_template%interflow_sat%continuous_head_difference=.true.
+      endif
+    endif
+    if(present(hydraulic_potential_wall))then
+      config%rate_template%hydraulic_potential_wall=hydraulic_potential_wall
+      if(hydraulic_potential_wall)then
+        config%rate_template%consistent_matrix_phase=.true.
         config%rate_template%unsaturated%wet_wall_darcy=.true.
         config%rate_template%matrix_sat%continuous_head_difference=.true.
         config%rate_template%interflow_sat%continuous_head_difference=.true.

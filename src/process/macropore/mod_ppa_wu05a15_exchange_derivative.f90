@@ -62,6 +62,34 @@ contains
     allocate(perched_dqdh(nd,n));perched_dqdh=0.0_real64
     partial_level_coefficient=0.0_real64
 
+    if(request%hydraulic_potential_wall)then
+      ! Existing fraction projection is exact on its fixed-geometry interior
+      ! branches for either limiter policy. Cross-domain redistribution needs
+      ! its own coupled tangent; do not report an incomplete one as available.
+      if(rates%limiter%redistributed_total_cm/=0d0)return
+      if(.not.rates%hydraulic_wall_tangent%valid)return
+      if(.not.allocated(rates%hydraulic_wall_tangent%upper_head).or. &
+        .not.allocated(rates%hydraulic_wall_tangent%upper_theta).or. &
+        .not.allocated(rates%hydraulic_wall_tangent%lower_head).or. &
+        .not.allocated(rates%hydraulic_wall_tangent%incoming_head))return
+      if(any(shape(rates%hydraulic_wall_tangent%upper_head)/=[nd,n]).or. &
+        any(shape(rates%hydraulic_wall_tangent%upper_theta)/=[nd,n]).or. &
+        any(shape(rates%hydraulic_wall_tangent%lower_head)/=[nd,n]).or. &
+        any(shape(rates%hydraulic_wall_tangent%incoming_head)/=[nd,n]))return
+      do id=1,nd
+        result%unsaturated_dqdh(id,:)=rates%limiter%outflow_fraction(id)* &
+          (rates%hydraulic_wall_tangent%upper_head(id,:)+rates%hydraulic_wall_tangent%upper_theta(id,:)*capacity)
+        result%main_saturated_dqdh(id,:)=rates%limiter%outflow_fraction(id)* &
+          rates%hydraulic_wall_tangent%lower_head(id,:)-rates%limiter%inflow_fraction(id)* &
+          rates%hydraulic_wall_tangent%incoming_head(id,:)
+      enddo
+      result%total_dqdh_node=sum(result%unsaturated_dqdh+result%main_saturated_dqdh,dim=1)
+      call project_conservative_storage_diagonal(request,rates,perched_dqdh,result,projection_ok)
+      if(.not.projection_ok)return
+      result%valid=all(ieee_is_finite(result%total_dqdh_node))
+      return
+    endif
+
     ! Exact B1.11 ABSORPTION(2), standard swabs=1 route.
     do id=1,nd
       ic_bottom=min(request%unsaturated%sorptivity%bottom_domain(id), &
@@ -284,6 +312,11 @@ contains
     result%storage_left=0d0;result%storage_right=0d0;result%storage_diagonal_restore=0d0
     dt=request%matrix_sat%step_duration
     do id=1,nd
+      if(request%hydraulic_potential_wall)then
+        ! A clipped zero fraction has a constant inactive-side derivative;
+        ! choose that admissible one-sided tangent at the clipping boundary.
+        if(rates%limiter%inflow_fraction(id)==0d0.or.rates%limiter%outflow_fraction(id)==0d0)cycle
+      endif
       if(rates%limiter%inflow_fraction(id)<1d0)then
         total=request%limiter%potential_top_vertical_cm(id)+request%limiter%potential_top_lateral_cm(id)+ &
           dt*sum(rates%saturated%qin_interflow_rate(id,:)+rates%saturated%qin_matrix_sat_rate(id,:))

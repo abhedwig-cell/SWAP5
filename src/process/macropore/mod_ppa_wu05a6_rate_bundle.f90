@@ -5,6 +5,7 @@ module mod_ppa_wu05a6_rate_bundle
        unsat_absorption_result_t, evaluate_unsat_absorption
   use mod_ppa_wu05a6_saturated_exchange_rate, only: saturated_exchange_request_t
   use mod_ppa_wu05a6_saturated_sources, only: saturated_sources_result_t, evaluate_saturated_sources
+  use mod_macropore_hydraulic_wall_rates,only:hydraulic_wall_tangent_t,evaluate_hydraulic_wall_rates
   use mod_ppa_wu05a6_rapid_drain_rate, only: rapid_drain_request_t, rapid_drain_result_t, &
        evaluate_rapid_drain
   use mod_ppa_wu05a6_top_inflow_limiter, only: standard_inflow_limit_request_t, &
@@ -27,6 +28,7 @@ module mod_ppa_wu05a6_rate_bundle
     logical :: perched_surface_connection = .false.
     ! Explicit local phase selection and restored bidirectional perched exchange.
     logical :: consistent_matrix_phase = .false.
+    logical :: hydraulic_potential_wall = .false.
     real(real64) :: critical_under_saturated_volume_cm = 0.0_real64
   end type macropore_rate_bundle_request_t
 
@@ -37,6 +39,7 @@ module mod_ppa_wu05a6_rate_bundle
     type(rapid_drain_result_t) :: rapid
     type(standard_inflow_limit_result_t) :: limiter
     type(macropore_top_partition_result_t) :: top_partition
+    type(hydraulic_wall_tangent_t)::hydraulic_wall_tangent
     real(real64), allocatable :: qout_unsat_rate(:,:)
     real(real64), allocatable :: qout_sat_rate(:,:)
     real(real64), allocatable :: qin_interflow_rate(:,:)
@@ -80,6 +83,13 @@ contains
        abs(request%matrix_sat%step_duration-dt)>1.0e-14_real64 .or. &
        abs(request%rapid%step_duration-dt)>1.0e-14_real64)return
 
+    if(request%hydraulic_potential_wall)then
+      if(.not.request%consistent_matrix_phase.or..not.request%matrix_origin_conductivity)return
+      call evaluate_hydraulic_wall_rates(request%unsaturated,request%matrix_sat,result%unsaturated, &
+        result%saturated,result%hydraulic_wall_tangent)
+      if(.not.result%unsaturated%valid.or..not.result%saturated%valid.or. &
+        .not.result%hydraulic_wall_tangent%valid)return
+    else
     unsaturated_request=request%unsaturated
     if(request%consistent_matrix_phase)then
       unsaturated_request%sorptivity%perched_active=.false.
@@ -101,6 +111,7 @@ contains
 
     call evaluate_saturated_sources(request%interflow_sat,request%matrix_sat,result%saturated,request%consistent_matrix_phase)
     if(.not.result%saturated%valid)return
+    endif
 
     call evaluate_rapid_drain(request%rapid,result%rapid)
     if(.not.result%rapid%valid)return

@@ -24,6 +24,7 @@ module mod_macropore_single_column_runtime
        vertical_flux_reconstruction_result_t, reconstruct_vertical_flux
   use mod_ppa_wu05a16_inner_macropore_provider, only: ppa_wu05a16_inner_macropore_provider_t
   use mod_macropore_dynamic_shrinkage, only: dynamic_shrinkage_config_t
+  use mod_macropore_hydraulic_wall_exchange,only:hydraulic_unsaturated_wall_fraction
   use mod_ppa_wu05_perch19_reduction_controller, only: macropore_reduction_continuation_t, &
        reduction_after_retry, reduction_after_accept
   implicit none
@@ -485,6 +486,14 @@ contains
         return
       end if
       if(rate_template%consistent_matrix_phase)history_local%matrix_top_saturated_node=accepted_macro%num_nodes+1
+      if(rate_template%hydraulic_potential_wall)then
+        call prepare_hydraulic_history_contact(history_local,candidate_view,corrector%candidate_state, &
+          base_request%parameters%z,base_request%parameters%dz,ok)
+        if(.not.ok)then
+          result%status=MACRO_RUNTIME_FAILED
+          return
+        endif
+      endif
       call apply_sorptivity_history_update(history_local,accepted_macro,raw_rates%unsaturated, &
            result%macropore_candidate,ok)
       if(.not.ok)then
@@ -641,6 +650,14 @@ contains
       return
     end if
     if(rate_template%consistent_matrix_phase)history_local%matrix_top_saturated_node=accepted_macro%num_nodes+1
+    if(rate_template%hydraulic_potential_wall)then
+      call prepare_hydraulic_history_contact(history_local,candidate_view,corrector%candidate_state, &
+        base_request%parameters%z,base_request%parameters%dz,ok)
+      if(.not.ok)then
+        result%status=MACRO_RUNTIME_FAILED
+        return
+      endif
+    endif
     call apply_sorptivity_history_update(history_local,accepted_macro,raw_rates%unsaturated, &
          result%macropore_candidate,ok)
     if(.not.ok)then
@@ -690,6 +707,27 @@ contains
     result%status=MACRO_RUNTIME_CONVERGED
     if(.not.same_type_as(self,self))result%status=MACRO_RUNTIME_FAILED
   end subroutine runtime_execute
+
+  subroutine prepare_hydraulic_history_contact(history,macro,matrix,z,dz,ok)
+    type(sorptivity_history_update_request_t),intent(inout)::history
+    type(macropore_standard_storage_view_t),intent(in)::macro
+    type(soil_water_physical_state_t),intent(in)::matrix
+    real(real64),intent(in)::z(:),dz(:)
+    logical,intent(out)::ok
+    integer::id,ic,n
+    ok=.false.;n=history%num_nodes
+    if(.not.history%valid().or..not.macro%valid)return
+    if(size(z)/=n.or.size(dz)/=n.or..not.allocated(matrix%pressure_head).or..not.allocated(macro%water_level_cm))return
+    if(size(matrix%pressure_head)/=n.or.size(macro%water_level_cm)/=history%num_domains)return
+    history%matrix_top_saturated_node=n+1
+    do id=1,history%num_domains
+      do ic=history%top_node,history%bottom_domain(id)
+        history%wet_fraction(id,ic)=hydraulic_unsaturated_wall_fraction(matrix%pressure_head(ic),z(ic),dz(ic), &
+          macro%water_level_cm(id))
+      enddo
+    enddo
+    ok=history%valid()
+  end subroutine
 
 
 
