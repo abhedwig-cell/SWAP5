@@ -9428,8 +9428,13 @@
     }
   },
   "actual_retention_source": "947786eafd45328f46c2787af9a30971c1f26d55",
-  "model_executions": 0,
-  "compiler_executions": 0,
   "preservation_not_canonical_admission": true,
-  "canonical_admission": false
+  "canonical_admission": false,
+  "retention_operation_model_executions": 0,
+  "retention_operation_compiler_executions": 0,
+  "archive_contains_runtime_evidence": true,
+  "archived_unique_primary_days": 40,
+  "archived_separate_public_one_day_trials": 0,
+  "archived_readonly_Fortran_compiler_commands": 20,
+  "retention_metadata_clarification": "The archive is runtime B evidence. Zero executions describes this storage operation only. Original SOURCE/BUILD/raw and failure roles are unchanged; no admission claim."
 }
