@@ -27,7 +27,7 @@ def main():
   assert seen==set(weather);files['283.met']=('\r\n'.join(lines[:header])+'\r\n'+out.getvalue()).encode('cp1252')
   name=item['name'].replace('-snow-source','-snow-event');target=a.output/name;target.mkdir()
   for n,b in files.items():(target/n).write_bytes(b)
-  q['cases'].append(dict(item,name=name,parent_case=item['name'],input_inventory={n:H(b) for n,b in files.items()},parent_input_inventory=item['input_inventory'],synthetic_weather_changes=changes,explicit_state_parameter_delta=dict(SNOWINCO=[22.,0.]),primary_days=4,cold_from_day=2,cold_to_day=4,expected_event='Positive accumulation by day2 followed by melt after cold boundary; measured rather than presumed'))
+  q['cases'].append(dict(item,name=name,parent_case=item['name'],input_inventory={n:H(b) for n,b in files.items()},parent_input_inventory=item['input_inventory'],synthetic_weather_changes=changes,explicit_state_parameter_delta=dict(SNOWINCO=[22.,0.]),primary_days=4,cold_from_day=2,cold_to_day=4,expected_event='Positive accumulation by day2 followed by melt after cold boundary; measured rather than presumed',new_weather_or_active_snow_period_selected=True))
  (a.output/'INPUTS.json').write_bytes(json.dumps(q,indent=2).encode()+b'\n');print(q['status'],len(q['cases']))
 
 
