@@ -186,7 +186,9 @@ def validate_candidate(raw,receipt,project):
 
 def validate_bundle(bundle,reference,project,identity):
  expected=metadata(project)
- if identity.get('mean7_constituents61')!=expected:raise ValueError('Foreign original mean7 constituent61 source/input policy')
+ if identity.get('mean7_constituents61')!=expected:
+  from mean7_constituents61_build_compat import compatible_metadata
+  if not compatible_metadata(identity.get('mean7_constituents61'),expected):raise ValueError('Foreign original mean7 constituent61 source/input policy')
  if expected is None:return
  actual=(bundle/'MOD_Kavg_Szym.f90').read_text(encoding='cp1252')
  if actual!=module_source((reference/'build/swap-selected/MOD_Kavg_Szym.f90').read_bytes(),project):

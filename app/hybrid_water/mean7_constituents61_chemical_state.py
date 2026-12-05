@@ -53,4 +53,8 @@ def apply_build(output,project,patched):
 
 
 def validate_sources(bundle,project):
- if metadata(project) is not None:parent((Path(bundle)/'solute.f90').read_text(encoding='cp1252'))
+ if metadata(project) is not None:
+  text=(Path(bundle)/'solute.f90').read_text(encoding='cp1252');original=parent(text)
+  from mean7_constituents61_sorption_polish import metadata as inverse_metadata,source as inverse_source
+  if inverse_metadata(project) is not None:original=inverse_source(original)
+  if source(original)!=text:raise ValueError('Foreign exact mean7 CDE stock/inverse policy source')
