@@ -194,3 +194,5 @@ def validate_bundle(bundle,reference,project,identity):
  if actual!=module_source((reference/'build/swap-selected/MOD_Kavg_Szym.f90').read_bytes(),project):
   raise ValueError('Foreign actual original mean7 constituent61 native parameter owner')
  inverse_macro((bundle/'macropore.f90').read_text(encoding='cp1252'),project)
+
+# NEVER MERGE external coefficient source ownership negative
