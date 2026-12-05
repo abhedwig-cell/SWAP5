@@ -1,7 +1,9 @@
 """Current61 source owner: bounded constituent science and genuine60 admission."""
-import hashlib,json,re,subprocess
+import hashlib,json,re,subprocess,sys
 from contextlib import ExitStack
 from pathlib import Path
+R=Path(__file__).resolve().parents[2]
+sys.path[:0]=[str(R/'tests/nomacro_drainage'),str(R/'tests/nomacro_scheduled_subsurface'),str(R/'app/hybrid_water')]
 from frost_boundary_git_archive import GitArchiveSource
 from optional_selector33_archives import Archive
 from mean7_constituents61_parent_admission import parent_admission
@@ -11,7 +13,6 @@ from explicit_bottom9_analytical_inherited_custody import tracked_working_files
 from ci_checkout_scope07_inherited_custody import original_git_payload
 from implicit_ria12_source_text import attributes as source_attributes,indexed_text
 from ria12_active_mean_limits_working_files import observe as working_metadata
-R=Path(__file__).resolve().parents[2]
 PREFIX='integration/f-ci/nomacro-complete01/';SELF='tests/nomacro_drainage/mean7_constituents61_verify.py'
 PARENT='a7487e29266cdd93a50072e6e973a428eb6c5f59'
 QUALIFIED_DATA='6f48e0d645d3f958e959aa8a98370b614b503ee6'
