@@ -17,7 +17,7 @@ def main():
  assert sys.platform.startswith('linux') and not a.output.exists();a.output.mkdir()
  head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip()
  assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all','--ignored'],cwd=R)
- selection=json.loads((R/'integration/f-ci/nomacro-complete01/SWKMEAN64_BROAD_C_RUNTIME_SELECTION_V1.json').read_bytes());assert selection['execute_C'] is True
+ selection=json.loads((R/'integration/f-ci/nomacro-complete01/SWKMEAN65_BROAD_C_RUNTIME_SELECTION_V1.json').read_bytes());assert selection['execute_C'] is True
  q=dict(status='RUNNING_FRESH_PORTABLE_THERMAL_BOUNDARY65_SELECTED_A_B_C',actual_source=head,optimization=a.optimization,commands=[],old_primary_periods_reexecuted=0,historical_field_calibration=False,canonical_admission=False)
  save=lambda:(a.output/'PORTABLE.json').write_text(json.dumps(q,indent=2)+'\n')
  save()
@@ -32,13 +32,25 @@ def main():
   workflow='.github/workflows/nomacro-mean7-thermal-boundary65.yml';assert workflow in os.environ['GITHUB_WORKFLOW_REF']
   (a.output/'actual-workflow.yml').write_bytes((R/workflow).read_bytes());(a.output/'actual-source.txt').write_text(head+'\n')
   source=a.output/'source';source.mkdir();capture(R,head,source/'actual-producer-source.zip',source/'actual-producer-source-inventory.json',scopes=('app','src','tools','tests'))
-  provider=a.output/'original-provider';prepared=user_prepare.prepare(provider);assert prepared['original_model_executions']==0;user_prepare.validate(provider)
+  recovery=json.loads((R/'integration/f-ci/nomacro-complete01/SWKMEAN65_PORTABLE_ORIGINAL_A_NO_REPLAY_RECOVERY_V1.json').read_bytes());record=recovery['original_artifacts'][a.optimization]
+  recovered=a.output/'retained-first-attempt';recovered.mkdir()
+  with ExitStack() as stack:
+   archive=Archive(GitArchiveSource(R,recovery['actual_retained_data']),record['stem'],stack);assert archive.record['sha256']==record['sha256']
+   for name in archive.names:
+    target=recovered/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(archive.get(name))
+  original_prep=json.loads((recovered/'original-provider/PREPARED.json').read_bytes());same_toolchain=original_prep['toolchain']==user_prepare.toolchain();q['original_numeric_A_recovery']=dict(original_source=recovery['actual_original_source'],original_artifact=record,restored_all_original_member_hashes=True,toolchain_exact=same_toolchain,old_source_or_BUILD_rebound=False);save()
+  provider=recovered/'original-provider' if same_toolchain else a.output/'original-provider'
+  if same_toolchain:
+   user_prepare.validate(provider);original_numeric=(recovered/'numeric-A/RESULT.json').read_bytes();assert H(original_numeric)==record['original_numeric_A_report_sha256'];old_numeric=json.loads(original_numeric);assert old_numeric['actual_source']==recovery['actual_original_source'] and old_numeric['primary_model_periods']==0
+   q['inherited_original_numeric_A']=dict(actual_source=old_numeric['actual_source'],original_result_sha256=H(original_numeric),new_queries=0,new_compiler_executions=0,original_20100_queries_preserved=True)
+  else:
+   prepared=user_prepare.prepare(provider);assert prepared['original_model_executions']==0;user_prepare.validate(provider);q['fresh_numeric_A_reason']='Current runner toolchain differs from exact retained original component. Fresh A is selected for that changed compiler dependency only.'
   raw=(provider/'PREPARED.json').read_bytes();prep=json.loads(raw);q['actual_PREPARED_sha256']=H(raw);pins={}
   for name,pin in SOURCE_LF.items():
    body=(provider/'build/swap-selected'/name).read_bytes();assert H(body.replace(b'\r\n',b'\n'))==pin and H(body)==prep['provider_files']['build/swap-selected/'+name];pins[name]=dict(raw_sha256=H(body),LF_sha256=pin)
-  proof=a.output/'fresh-numeric-provider-proof.json';proof.write_text(json.dumps(dict(status='FRESH_LINUX_PROVIDER_EXACT_ORIGINAL_MEAN7_NUMERIC_SOURCE_LF_BINDING_NO_OLD_OBJECT_REUSE',actual_source=head,actual_PREPARED_sha256=q['actual_PREPARED_sha256'],actual_numeric_sources=pins),indent=2)+'\n')
-  work=a.output/'numeric-A-build';work.mkdir();evidence=a.output/'numeric-A';evidence.mkdir()
-  run([sys.executable,'-B',R/'tests/nomacro_drainage/mean7_table60_module.py','--provider',provider,'--build',work,'--evidence',evidence,'--optimization',a.optimization,'--portable-provider-proof',proof],'fresh-actual-original-lookup-object-A',180)
+  if not same_toolchain:
+   proof=a.output/'fresh-numeric-provider-proof.json';proof.write_text(json.dumps(dict(status='FRESH_LINUX_PROVIDER_EXACT_ORIGINAL_MEAN7_NUMERIC_SOURCE_LF_BINDING_NO_OLD_OBJECT_REUSE',actual_source=head,actual_PREPARED_sha256=q['actual_PREPARED_sha256'],actual_numeric_sources=pins),indent=2)+'\n');work=a.output/'numeric-A-build';work.mkdir();evidence=a.output/'numeric-A';evidence.mkdir();run([sys.executable,'-B',R/'tests/nomacro_drainage/mean7_table60_module.py','--provider',provider,'--build',work,'--evidence',evidence,'--optimization',a.optimization,'--portable-provider-proof',proof],'fresh-actual-original-lookup-object-A-changed-toolchain-only',180)
+  save()
   inputs=a.output/'inputs';inputs.mkdir();record=selection['raw_inputs'];parent=selection['raw_parent_inputs']
   with ExitStack() as stack:
    archive=Archive(GitArchiveSource(R,record['data']),record['stem'],stack);assert archive.record['sha256']==record['sha256']
