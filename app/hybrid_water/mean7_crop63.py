@@ -1,0 +1,36 @@
+"""Explicit crop/reference input contract; source-only until owning qualification."""
+from pathlib import Path
+import hashlib,json,re
+CONTROL='mean7-crop-reference.json'
+SCHEMA='swap5-mean7-crop-reference-63-v1'
+REFERENCE={1:('maize.crp','SWGERM',2,'original-simple-crop-v1','2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33'),2:('grass.crp','SWTSUM',1,'corrected-root-mass-concentration-kg-m3-mean7-v1','d7caaba0c75ff39c3637469840210b22eeec13045974e6c7199c2d63a566a616')}
+H=lambda b:hashlib.sha256(b).hexdigest()
+def selection(directory,selectors=None,original_output=True):
+ directory=Path(directory);path=directory/CONTROL
+ if not path.exists():return None
+ if path.is_symlink() or not path.is_file() or path.stat().st_size>4096:raise ValueError('Foreign mean7 crop reference input')
+ from experimental_project import switches,crop_entries
+ text=(directory/'swap.swp').read_text(encoding='cp1252');selected=switches(text) if selectors is None else selectors
+ domain=dict(SWMACRO={0},SWTILL={0},SWKIMPL={0},SWKMEAN={7},SWCROP={1},SWHEA={1},SWCALT={1,2},SWDRA={1},SWBOTB={6},SWSOLU={0,1,2},SWHYST={0},SWSNOW={0},SWFROST={0},SWIRFIX={0})
+ if original_output is False or any(selected.get(k,0 if k=='SWTILL' else None) not in v for k,v in domain.items()):raise ValueError('Outside bounded mean7 crop63 composition')
+ raw=path.read_bytes()
+ try:q=json.loads(raw)
+ except (ValueError,UnicodeError) as error:raise ValueError('Invalid mean7 crop reference JSON') from error
+ keys={'schema','reference_policy','crop_file','crop_type','original_crop_sha256','timing_override','role'}
+ if not isinstance(q,dict) or set(q)!=keys or q['schema']!=SCHEMA or type(q['crop_type']) is not int or q['crop_type'] not in REFERENCE:raise ValueError('Foreign mean7 crop reference schema')
+ filename,selector,original,policy,pin=REFERENCE[q['crop_type']]
+ if (q['crop_file']!=filename or q['reference_policy']!=policy or q['original_crop_sha256']!=pin or q['role']!='LABELLED_SYNTHETIC_SOFTWARE_FIXTURE_NOT_FIELD_CALIBRATION' or q['timing_override']!=dict(selector=selector,original=original,value=0)):
+  raise ValueError('Foreign mean7 crop/reference/timing selection')
+ entries=crop_entries(text)
+ if entries!=[(Path(filename).stem,str(q['crop_type']))]:raise ValueError('Mean7 crop63 requires its single explicit crop occurrence')
+ if q['crop_type']==2 and selected['SWCALT']!=2:raise ValueError('Original physical oxygen2 crop requires numerical heat')
+ crop=directory/filename
+ if not crop.is_file() or crop.is_symlink():raise ValueError('Missing actual mean7 crop source input')
+ current=crop.read_bytes();body=current.decode('cp1252');pattern=r'(?m)^([ \t]*'+selector+r'[ \t]*=[ \t]*)0(?=[ \t]*(?:!|$))'
+ restored,count=re.subn(pattern,lambda m:m[1]+str(original),body)
+ if count!=1 or H(restored.encode('cp1252'))!=pin:raise ValueError('Changed original crop beyond explicit immediate-emergence fixture switch')
+ return dict(policy='explicit-crop-root-heat-mean7-63-v1',reference_policy=policy,crop_type=q['crop_type'],crop_file=filename,actual_crop_sha256=H(current),original_crop_sha256=pin,input_control=CONTROL,input_control_sha256=H(raw),timing_override=q['timing_override'],historical_field_calibration=False,new_physical_inventory=False,source_only_not_runtime_qualified=True)
+
+def project_selection(project):
+ if not project.input_directory:return None
+ return selection(project.input_directory,original_output=project.original_output)
