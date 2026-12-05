@@ -7,6 +7,7 @@ def main():
  p=argparse.ArgumentParser()
  for k in ('failed','build','result-dir'):p.add_argument('--'+k,type=Path,required=True)
  p.add_argument('--frozen-perched-bottom',action='store_true',help='Eight read-only frozen operator probes; no hydraulic step or admission claim')
+ p.add_argument('--frozen-groundwater-drainage',action='store_true',help='Read-only actual CALCGWL/DRAMET3/DIVDRA limit; no hydraulic timestep')
  p.add_argument('--matrix-phase-transfer',action='store_true',help='Explicit old509601state transfer to fresh certified509701physical model; not own restart')
  p.add_argument('--initial',type=Path,help='Exact original inventory packet receipt for changed-model trial audit')
  p.add_argument('--failed-run',help='Named failed route in a multi-route receipt')
@@ -19,6 +20,9 @@ def main():
  assert sha(build['executable'])==build['executable_sha256']
  argv[0]=build['executable'];argv[3]='forcing-window-day-cold-next2';argv[4]=str(out/'diagnostic.bin');argv[5]=str(origin);argv[25]=format(end,'.17g');argv[26]=format(start,'.17g')
  if a.frozen_perched_bottom:argv[19]='perched-bottom-contract'
+ if a.frozen_groundwater_drainage:
+  assert not a.frozen_perched_bottom and not a.matrix_phase_transfer
+  argv[19]='groundwater-drainage-contract'
  if a.matrix_phase_transfer:
   assert not a.frozen_perched_bottom and a.initial
   argv+=['','phase-transfer']
@@ -26,6 +30,7 @@ def main():
  r['source_window_step_proposal']=build.get('source_window_step_proposal',False)
  r['parameter_id']=509701 if a.matrix_phase_transfer else struct.unpack_from('<q',raw,24)[0]
  if a.frozen_perched_bottom:r['scope']='Eight frozen constitutive-consistent probes across actual perched bottom geometry; finite gap reproduction only, no hydraulic timestep or physical correction qualification.'
+ if a.frozen_groundwater_drainage:r['scope']='Read-only own accepted509701profile with one signed local head perturbation, existing public CALCGWL projection and actual original DRAMET3/DIVDRA response; no timestep, no changed physical law.'
  if a.matrix_phase_transfer:r['scope']='Explicit typed physical transfer from original509601owner to fresh certified509701at same clock, then one original refused interval; not own restart or original-initial period.'
  try:r['run']=command(argv,out,20);r['outcome']='COMPLETED'if r['run']['returncode']==0 else'MODEL_REFUSAL'
  except subprocess.TimeoutExpired as e:
@@ -52,6 +57,10 @@ def main():
  if a.frozen_perched_bottom and r['complete']:
   assert(out/'diagnostic.bin-before.bin').read_bytes()==(out/'diagnostic.bin-after.bin').read_bytes()==raw
   assert'PERCHED_BOTTOM_GAP_REPRODUCED'in r['run']['stdout']and'ANDELST_BOOTSTRAP_MASS'not in r['run']['stdout']
+  r['physical_correction_qualified']=False
+ if a.frozen_groundwater_drainage and r['complete']:
+  assert(out/'diagnostic.bin-before.bin').read_bytes()==(out/'diagnostic.bin-after.bin').read_bytes()==raw
+  assert'GROUNDWATER_DRAINAGE_TOPOLOGY_CONTRACT_CONFIRMED'in r['run']['stdout']and'ANDELST_BOOTSTRAP_MASS'not in r['run']['stdout']
   r['physical_correction_qualified']=False
  r['audits_complete']=True
  (out/'result.json').write_text(json.dumps(r,indent=2)+'\n');print(build['optimization'],r['outcome'],r['run'].get('seconds'))

@@ -418,7 +418,8 @@ def main():
             component_marker="  if(trim(application_route)=='matrix-retry')then"
             assert body.count(component_marker)==1
             body=body.replace(component_marker,"  if(trim(application_route)=='perched-bottom-contract')then\n    call qualify_perched_bottom_contract()\n    stop\n  endif\n"+component_marker,1)
-            body=body.replace('  ! OPTIONAL_BOOTSTRAP_PROBE',(ROOT/'tests/macro_core/andelst_bootstrap_probe.inc').read_text()+'\n'+(ROOT/'tests/macro_core/perched_bottom_contract.inc').read_text())
+            body=body.replace(component_marker,"  if(trim(application_route)=='groundwater-drainage-contract')then\n    call qualify_groundwater_drainage_contract()\n    stop\n  endif\n"+component_marker,1)
+            body=body.replace('  ! OPTIONAL_BOOTSTRAP_PROBE',(ROOT/'tests/macro_core/andelst_bootstrap_probe.inc').read_text()+'\n'+(ROOT/'tests/macro_core/perched_bottom_contract.inc').read_text()+'\n'+(ROOT/'tests/macro_core/groundwater_drainage_contract.inc').read_text())
             source=build/Path(label).name;source.write_text(body)
         if 'object' in old:assert sha(old['object'])==old['object_sha256']
         if a.diagnose_admission and label.endswith('/mod_fmr_serialized_reference_backend.f90'):
