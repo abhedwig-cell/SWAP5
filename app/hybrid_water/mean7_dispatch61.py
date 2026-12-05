@@ -32,7 +32,16 @@ def validate_bundle(bundle,reference,project,identity):
   from mean7_constituents61_age_state import validate_sources as validate_age_sources
   validate_age_sources(bundle,project)
  from mean7_thermal62_native_guard import validate_sources as validate_thermal_sources
- validate_thermal_sources(bundle,project)
+ from mean7_crop63 import project_selection
+ if project_selection(project) is not None:
+  # Invert the outer crop layer before validating its exact thermal parent.
+  # Reapplying the thermal day splice around an unremoved crop day splice
+  # would otherwise reverse their order and reject the genuine postimage.
+  from pathlib import Path
+  from mean7_crop63_native_guard import parent as crop_parent
+  from mean7_thermal62_native_guard import parent as thermal_parent
+  thermal_parent(crop_parent((Path(bundle)/'swap.f90').read_text(encoding='cp1252')))
+ else:validate_thermal_sources(bundle,project)
  from mean7_crop63 import validate_bundle as validate_crop
  validate_crop(bundle,reference,project,identity)
  from mean7_crop63_native_guard import validate_sources as validate_crop_guard
