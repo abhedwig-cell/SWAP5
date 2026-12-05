@@ -278,9 +278,11 @@ def inspect(directory, *, original_output=None):
         if (boundary['SWBOTB']!=expected_bottom or selected['SWTOPBHEA']!=2) and frost_boundary is None:
             raise ValueError('Bounded frost qualification requires prescribed surface temperature and free bottom7 or drained bottom6')
     if selected['SWSOLU'] and boundary['SWBOTB']==1:
+        from mean7_boundary64 import selection as boundary64_selection
+        boundary64=boundary64_selection(directory,selected,original_output)
         age_groundwater=(original_output is not False and selected['SWSOLU']==2
-                         and selected['SWSNOW']==0 and selected['SWHEA']==1
-                         and selected['SWCALT']==2)
+                         and selected['SWSNOW']==0 and ((selected['SWHEA']==1
+                         and selected['SWCALT']==2) or boundary64 is not None))
         if ((selected['SWSOLU']!=1 and not age_groundwater) or selected['SWSOPHY']!=0 and coefficient is None
                 or selected['SWFROST']!=0 or selected['SWBR']!=0
                 or selected['SWMETDETAIL']!=0):

@@ -1194,6 +1194,9 @@ end module plant_interface""")
     from mean7_crop63 import project_selection as crop63_selection
     crop63=crop63_selection(project)
     if crop63 is not None:build_identity['mean7_crop63']=crop63
+    from mean7_boundary64 import metadata as boundary64_metadata
+    boundary64=boundary64_metadata(project)
+    if boundary64 is not None:build_identity['mean7_boundary64']=boundary64
     coefficient=coefficient_metadata(project)
     if coefficient is not None:build_identity['external_coefficient55']=coefficient
     from coefficient55_water_polish import metadata as coefficient_polish_metadata

@@ -25,7 +25,10 @@ def active_selection(project):
     if project.time_step_policy!='original-adaptive-day-seed-v1':raise ValueError('AGE groundwater requires original day-seed policy')
     from external_coefficients55 import enabled as coefficient_enabled
     coefficient=coefficient_enabled(project)
-    expected=dict(SWMACRO=0,SWSOLU=2,SWSNOW=0,SWHEA=1,SWCALT=2,SWFROST=0,SWBR=0,SWMETDETAIL=0,SWSOPHY=-1 if coefficient else 0)
+    from mean7_boundary64 import project_selection as boundary64_selection
+    boundary64=boundary64_selection(project)
+    noheat64=boundary64 is not None and boundary64['bottom']==1
+    expected=dict(SWMACRO=0,SWSOLU=2,SWSNOW=0,SWHEA=0 if noheat64 else 1,SWCALT=s['SWCALT'] if noheat64 else 2,SWFROST=0,SWBR=0,SWMETDETAIL=0,SWSOPHY=-1 if coefficient else 0)
     if any(s[k]!=v for k,v in expected.items()) or s['SWDRA'] not in (0,1):raise ValueError('Unsupported original AGE groundwater process history')
     text=(Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252')
     def one(key,default=None,quoted=False):
@@ -42,7 +45,7 @@ def active_selection(project):
     if monthly not in (0,1) or fmt not in (0,1,2,3) or not 1<=npd<=1440 or hys not in (0,1,2) or dates not in (0,1) or reset not in (0,1) or not 0<=requested<=366:raise ValueError('Invalid original AGE groundwater calendar')
     precision=one('NUM_DECIMALS',5) if fmt else None
     if precision is not None and not 5<=precision<=12:raise ValueError('Invalid original AGE groundwater precision')
-    return dict(age_groundwater_output=True,kind='age',swsnow=0,swhea=1,swcalt=2,swfrost=0,swdra=s['SWDRA'],swhyst=hys,et=s['SWCFBS'],swcsv=fmt,nprintday=npd,swmonth=monthly,swodat=dates,swres=reset,requested_period=requested,period=1 if step or npd>1 else requested,flprintdt=step,groups=one('INLIST_CSV',quoted=True) if fmt else None,num_decimals=precision)
+    return dict(age_groundwater_output=True,kind='age',swsnow=0,swhea=expected['SWHEA'],swcalt=expected['SWCALT'],swfrost=0,swdra=s['SWDRA'],swhyst=hys,et=s['SWCFBS'],swcsv=fmt,nprintday=npd,swmonth=monthly,swodat=dates,swres=reset,requested_period=requested,period=1 if step or npd>1 else requested,flprintdt=step,groups=one('INLIST_CSV',quoted=True) if fmt else None,num_decimals=precision)
 
 
 def selection(project):
@@ -53,6 +56,9 @@ def selection(project):
 def magic(project):
     from external_coefficients55 import enabled as coefficient_enabled,magic_for
     if coefficient_enabled(project):return magic_for(project)
+    from mean7_boundary64 import native_magic as boundary64_magic
+    composed=boundary64_magic(project)
+    if composed is not None:return composed
     selected=active_selection(project)
     parent=prior.magic(project) if selected is None else MAGICS[bool(selected['swhyst'])]
     from implicit_snow_root_carry import magic as snow_root_magic
@@ -64,12 +70,15 @@ def magic(project):
 def domain(project):
     s=active_selection(project)
     if s is None:raise ValueError('No original AGE groundwater domain')
-    return [3,project.nodes,0,2,1,s['swhyst'],0,0,1,2,s['swdra'],s['et'],1]
+    return [3,project.nodes,0,2,1,s['swhyst'],0,0,s['swhea'],s['swcalt'],s['swdra'],s['et'],1]
 
 
-def state_source():
+def state_source(project=None):
+    from mean7_boundary64 import project_selection as boundary64_selection
+    selected=boundary64_selection(project) if project is not None else None
+    thermal_guard='(swhea/=1.or.swcalt/=2)' if selected is None else '(swhea/=0.or.swcalt/='+str(selected['swcalt'])+')'
     text=Path(native.__file__).with_name('groundwater_history_native_state.f90').read_text(encoding='cp1252')
-    for old,new in [('hybrid_groundwater_history_native_state','hybrid_age_groundwater_native_state'),('groundwater_history_native_checkpoint','age_groundwater_native_checkpoint'),('swsolu/=1','swsolu/=2'),('(swhyst==0.and.swsnow==0)','(swhea/=1.or.swcalt/=2)'),('swsnow<0.or.swsnow>1','swsnow/=0'),('expected=[2,n,','expected=[3,n,')]:
+    for old,new in [('hybrid_groundwater_history_native_state','hybrid_age_groundwater_native_state'),('groundwater_history_native_checkpoint','age_groundwater_native_checkpoint'),('swsolu/=1','swsolu/=2'),('(swhyst==0.and.swsnow==0)',thermal_guard),('swsnow<0.or.swsnow>1','swsnow/=0'),('expected=[2,n,','expected=[3,n,')]:
         assert old in text,old
         text=text.replace(old,new)
     return text
@@ -83,7 +92,7 @@ def metadata(project):
     return dict(policy=POLICY,native_codec=magic(project).decode(),**selected,source_sha256=sha(Path(__file__)),predecessor_owner_sha256=sha(Path(prior.__file__)),
         calendar_owner_sha256=sha(Path(regular.__file__)),clock_owner_sha256=sha(Path(clock.__file__)),original_output_epoch=project.start_clock,
         receipt_provider_sha256=sha(ROOT/'src/process'/f'{regular.PROVIDER}.f90'),reaction_provider_sha256=sha(ROOT/'src/process/mod_prescribed_groundwater_reaction.f90'),
-        state_template_sha256=sha(Path(native.__file__).with_name('groundwater_history_native_state.f90')),state_generated_sha256=hashlib.sha256(state_source().encode('cp1252')).hexdigest(),
+        state_template_sha256=sha(Path(native.__file__).with_name('groundwater_history_native_state.f90')),state_generated_sha256=hashlib.sha256(state_source(project).encode('cp1252')).hexdigest(),
         native_domain=domain(project),native_domain_bytes=104,hydraulic_doubles='5*actual_nodes+4',hysteresis_domain_bytes=40 if selected['swhyst'] else 0,
         original_integral_sha256=regular.INTEGRAL_SHA,original_timecontrol_sha256=clock.TIME_SHA,original_watstor_sha256=clock.WATSTOR_SHA,original_hysteresis_sha256=history.HYSTERESIS_SHA,
         age_providers=age.metadata(),physical_equations_changed=False,trial_water_guard_cm=1e-10,trial_receipt_policy='literal-original-integral-clone-actual-groundwater-reaction-and-storage-v1',
@@ -112,7 +121,7 @@ render_readswap=boundary.render_readswap
 
 def native_metadata(project,sha,app):
     if active_selection(project) is None:return native.metadata(project,sha,app)
-    return dict(policy=POLICY,source_sha256=sha(Path(__file__)),provider_sha256=hashlib.sha256(state_source().encode('cp1252')).hexdigest(),provider_filename=STATE+'.f90',magic=magic(project).decode(),domain_bytes=104,actual_domain=domain(project),hydraulic_doubles='5*actual_nodes+4',placement='after actual AGE physical/hysteresis state before complete calendar and private AGE tail')
+    return dict(policy=POLICY,source_sha256=sha(Path(__file__)),provider_sha256=hashlib.sha256(state_source(project).encode('cp1252')).hexdigest(),provider_filename=STATE+'.f90',magic=magic(project).decode(),domain_bytes=104,actual_domain=domain(project),hydraulic_doubles='5*actual_nodes+4',placement='after actual AGE physical/hysteresis state before complete calendar and private AGE tail')
 
 
 def native_apply_build(output,project,patched):return patched if active_selection(project) is not None else native.apply_build(output,project,patched)
@@ -174,7 +183,7 @@ def apply_build(output,donor_build,project,patched):
     if selected is None:return prior.apply_build(output,donor_build,project,patched)
     (output/(regular.PROVIDER+'.f90')).write_bytes((ROOT/'src/process'/(regular.PROVIDER+'.f90')).read_bytes())
     (output/'hybrid_age_output_state.f90').write_text(regular.state_source(project),encoding='cp1252')
-    (output/(STATE+'.f90')).write_text(state_source(),encoding='cp1252')
+    (output/(STATE+'.f90')).write_text(state_source(project),encoding='cp1252')
     if selected['swhyst']:(output/(DOMAIN+'.f90')).write_bytes(Path(history.__file__).with_name(DOMAIN+'.f90').read_bytes())
     original=(donor_build/'swap-selected/integral.f90').read_text(encoding='cp1252');watstor=(donor_build/'swap-selected/watstor.f90').read_text(encoding='cp1252')
     (output/'integral.f90').write_text(render_integral(original,watstor,selected),encoding='cp1252')

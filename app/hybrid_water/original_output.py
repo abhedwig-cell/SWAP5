@@ -57,6 +57,8 @@ def selection(project):
             from experimental_project import switches
             if closed_domain(text,switches(text),project.original_output):continue
         if key=='SWDRA' and one(key)==0:
+            from mean7_boundary64 import project_selection as boundary64_selection
+            if boundary64_selection(project) is not None:continue
             if tillage_enabled(project):continue
             from ria12_active_state import selected as active_ria_selected
             active_ria=active_ria_selected(project)

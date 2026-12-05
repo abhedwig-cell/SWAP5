@@ -14,6 +14,9 @@ def enabled(project):return selected_boundary(project)==1
 def magic(project):
     from external_coefficients55 import enabled as coefficient_enabled,magic_for
     if coefficient_enabled(project):return magic_for(project)
+    from mean7_boundary64 import native_magic as boundary64_magic
+    composed=boundary64_magic(project)
+    if composed is not None:return composed
     if not enabled(project):raise ValueError('No prescribed groundwater CDE native domain')
     from groundwater_cde_interval import magic as interval_magic
     interval=interval_magic(project)
