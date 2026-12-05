@@ -108,10 +108,9 @@ def windows_age(a,original,prototype,recovered,build):
     assert q['compiled_failure_controls']==3 and q['genuine_controls']==1
     original_rows=age_observations(a.get(original+'/execute-real-provider.stdout'))
     actual=a.get(prototype+'/execute-real-provider.stdout');current_rows=age_observations(actual)
-    # This original Windows recovery recorded read_text().encode(), hence
-    # its observation pin normalizes CRLF. Preserve the actual archive hash
-    # separately; only this explicit EOL transform may explain that pin.
-    assert q['actual_original_observation_sha256'] in {H(actual),H(actual.replace(b'\r\n',b'\n'))}
+    # The original recovery pin identifies the original observer's RESULT,
+    # not the later prototype's stdout. Both original byte streams remain.
+    assert H(a.get(original+'/RESULT.json'))==q['actual_original_observation_sha256']
     assert len(original_rows)==8 and len(current_rows)==12 and original_rows==current_rows[:8]
     assert any(abs(v[4])>v[5] for v in original_rows)
     assert all(v[0]==3 and abs(v[4])<=v[5] for v in current_rows[8:])
@@ -124,8 +123,7 @@ def windows_age(a,original,prototype,recovered,build):
         assert marker.encode() in controls
     return dict(status='INDEPENDENT_WINDOWS_ORIGINAL_DEFAULT_EXACT_COMPENSATED_AGE_AND_SEPARATE_CARRY_CONTROLS_PASS',
                 original_failed_report_sha256=H(failed),separate_correct_control_report_sha256=H(raw),
-                original_stdout_raw_sha256=H(actual),original_report_observation_pin=q['actual_original_observation_sha256'],
-                original_report_text_EOL_normalization_explicit=(H(actual)!=q['actual_original_observation_sha256']),
+                original_stdout_raw_sha256=H(actual),original_observer_report_sha256=q['actual_original_observation_sha256'],
                 original_failure_role='ORIGINAL_DRIVER_NEGATIVE_FORCE_OUTSIDE_DOMAIN_NOT_SILENTLY_RECLASSIFIED',
                 original_default_observations_bit_exact=8,compensated_observations=4,model_executions_this_read=0,compiler_executions_this_read=0)
 
