@@ -31,10 +31,10 @@ jobs:
             !/integration/**/*.tar*
             !/research/**/*.tar*
       - name: Bind actual provider and execute selected boundary interfaces
-        run: python -B tests/nomacro_drainage/mean7_crop_boundary66_portable.py --optimization ${{ matrix.optimization }} --output "$RUNNER_TEMP/mean7-crop-boundary66"
+        run: python -B tests/nomacro_drainage/mean7_crop_boundary66_portable_v3.py --optimization ${{ matrix.optimization }} --output "$RUNNER_TEMP/mean7-crop-boundary66-${{ github.sha }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: original-mean7-crop-boundary66-${{ matrix.optimization }}
-          path: ${{ runner.temp }}/mean7-crop-boundary66
+          path: ${{ runner.temp }}/mean7-crop-boundary66-${{ github.sha }}
           retention-days: 30

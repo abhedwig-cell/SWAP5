@@ -1,5 +1,24 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Crop/boundary66 partial campaign and replay-free continuation (2026-12-05)
+
+The original ten targeted cases and four partial C2 campaigns preserve428 unique
+primary days with their actual producer/BUILD/input/native identities. A closed
+suction plate has native QBOT exactly zero on days1/2/4, while signed daily
+receipt roundoff is below the existing absolute water budget. That original
+observer refusal is retained; it does not qualify positive chemical export.
+Water and CDE conservation limits remain1e-10 in their existing units.
+
+A separate recovery inherited the original four-day trajectory and completed
+only its first missing cold window and zero-day native observations. There are
+104 completed cold windows. C3 prospectively inherits all these periods and
+selects1492 new primary days and376 first cold windows to finish the declared
+480-context finite rectangle. See
+`SWKMEAN66_C3_ORIGINAL_PARTIAL_C2_NO_REPLAY_SELECTION_V1.json` and the explicit
+closed-plate counterexample/recovery selection. Four-host science and canonical
+admission remain pending. Earlier66 sections below are historical checkpoints.
+
+
 ## Crop/boundary66 targeted evidence; broad campaign selected (2026-12-05)
 
 Ten Windows-O0 contexts passed forty unique primary days, ten exact full-native
