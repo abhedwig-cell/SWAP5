@@ -36,3 +36,5 @@ def apply_build(output,project,patched):
 
 def validate_sources(bundle,project):
  if enabled(project):parent((Path(bundle)/'swap.f90').read_text(encoding='cp1252'))
+
+# NEVER MERGE external coefficient source ownership negative
