@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-MACRO-COMPLETE01",
   "canonical_baseline": "9af88c3de6198ddec40c2674dd1542a89fa9c0d7",
   "active_branch": "codex/macro-complete01",
-  "stage": "HYDRAULIC_WALL_V5_FULL_SELECTED_APPLICATION_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+  "stage": "QUALIFIED_BOUNDED_HYDRAULIC_WALL_V5_CANONICAL_ADMISSION_PENDING",
   "implemented": true,
   "persisted": true,
   "tested": true,
@@ -66,7 +66,7 @@
     "own_historical_baseline": "Immutable central Git10576fcd935cfaa7457351a42144f447c4351f8d and verified SELECT66 archive; old worktree/reject64 build copies released; old phase/audit input protections removed because new canonical original source/input provider replaces them.",
     "parallel_nomacro": "no files or generated resources shared with its worktree"
   },
-  "next_action": "Qualify affected canonical preservation/admission seams for this exact source; maintain closed predecessor authority and no automatic inheritance for changed source.",
+  "next_action": "Explicit source-bound canonical admission review; all scientific readiness and admission roles remain separately labelled.",
   "recovery_point": "integration/macro-complete01/STATUS.json; PRIORITY04_SELECTION.json; PRIORITY04_PROGRESS.md; PRIORITY04_CORE_INTERFACE.md; PRIORITY04_CORE_RECEIPT.json",
   "baseline_discriminator": {
     "optimization": "O0",
@@ -3740,6 +3740,359 @@
     "recovered_caller_compile_seconds": 34.74324750015512,
     "archive": "PRIORITY04_HYDRAULIC_WALL_CANONICAL_OWNER_EVIDENCE.zip",
     "archive_sha256": "b2024fb77aa81635b4565cb4e459980eea281720efb52d012060a453adef5917",
+    "canonical_admitted": false,
+    "full_macro_goal_achieved": false
+  },
+  "portable_current_owner": {
+    "scope": "Actual terminal Windows/Ubuntu O0/O2 bounded v5 core/independent applications and affected existing public owner contracts, complete actual artifacts and original generated inputs read. Independently verified immutable Git full original application bytes and source binding remain separate scientific roles; no automatic canonical admission.",
+    "portable": {
+      "source_head": "1d204395138542a8cb1a8b7c441dc249ceecac8f",
+      "run_id": 47470933361,
+      "scope": "Actual dual-host bounded optional core common-arithmetic artifacts; no original Andelst/thermal/canonical admission inheritance.",
+      "hosts": {
+        "ubuntu": {
+          "artifact_id": 15911582289,
+          "archive_sha256": "07afa6b7f4d5ad305f902e44dee3438842436ed0963d9cb7d6f89bb2133d0a16",
+          "receipts": {
+            "O0-default": {
+              "sha256": "592e3397a21ea2b8badf71c533adf23d6c617a9d51817326da092a4566631b40",
+              "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+              "actual_native_calls": 19,
+              "maximum_native_seconds": 0.1457523990000027,
+              "all_recorded_native_bodies_verified": true
+            },
+            "O0-representative": {
+              "sha256": "9a5f1484dbf291d1191c0db0666268b5bab17cc10ddec2c87b0807fce7d0ef40",
+              "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+              "actual_native_calls": 14,
+              "maximum_native_seconds": 1.3623575929999987,
+              "all_recorded_native_bodies_verified": true
+            },
+            "O0-independent": {
+              "sha256": "dc6b86461feca5f5a6785c12440d696dcc762ba2d82a9249486d1f1649c29730",
+              "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+              "actual_native_calls": 2,
+              "maximum_native_seconds": 1.109931319999987,
+              "all_recorded_native_bodies_verified": true
+            },
+            "O2-default": {
+              "sha256": "d91da7ffba82368a63daafd3dc41bf750e3cf1bfab10260ba74d62be6f149d12",
+              "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+              "actual_native_calls": 19,
+              "maximum_native_seconds": 0.023160603000007995,
+              "all_recorded_native_bodies_verified": true
+            },
+            "O2-representative": {
+              "sha256": "7f4724582dbf8eb1143cbcf4bdbdd16238c5864832ef7aad00fb8ba61d68c411",
+              "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+              "actual_native_calls": 14,
+              "maximum_native_seconds": 0.5666375589999859,
+              "all_recorded_native_bodies_verified": true
+            },
+            "O2-independent": {
+              "sha256": "9d99b9d902d82209a774b56bd8e5fa3d8e49e2487e81390162a132ddabb13849",
+              "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+              "actual_native_calls": 2,
+              "maximum_native_seconds": 0.4013540809999654,
+              "all_recorded_native_bodies_verified": true
+            },
+            "O0-canonical-root": {
+              "sha256": "674daa2113da526cbdb3d5af6a9731da6208391f718a786aff007a8f9a49d9c6",
+              "actual_native_calls": 2,
+              "maximum_native_seconds": 0.0011224310000272908,
+              "all_science_output_and_input_bodies_verified": true
+            },
+            "O0-canonical-bootstrap": {
+              "sha256": "f9b623f195f676f0ca052ad2958202ffbc2ef429fb17276eb64c04a0d7de3eae",
+              "actual_native_calls": 1,
+              "maximum_native_seconds": 0.017495458000013286,
+              "actual_unchanged_fourcell_owner_source_verified": true,
+              "kernel_flags_original_OpenMP": true,
+              "caller_inlining_suppressed_only": true
+            },
+            "O2-canonical-root": {
+              "sha256": "7aa68ea6889738f0cfe35a183561ec5db2cbf45da4c65631cf2762cc2289fd95",
+              "actual_native_calls": 2,
+              "maximum_native_seconds": 0.001028601999962575,
+              "all_science_output_and_input_bodies_verified": true
+            },
+            "O2-canonical-bootstrap": {
+              "sha256": "972fa6913ca6da935580062d8bfce8e7cbf6d6e5e7517aaa3d6b15f6f9899eed",
+              "actual_native_calls": 1,
+              "maximum_native_seconds": 0.008823291999988214,
+              "actual_unchanged_fourcell_owner_source_verified": true,
+              "kernel_flags_original_OpenMP": true,
+              "caller_inlining_suppressed_only": true
+            }
+          },
+          "recovered_generated_input_bytes": [
+            {
+              "route": "O0-representative",
+              "path": "11e97036cd7fd86162d40508f5f0772246a94787dce9db8d532951c076b9d0a5.f90",
+              "sha256": "11e97036cd7fd86162d40508f5f0772246a94787dce9db8d532951c076b9d0a5",
+              "role": "Storage recovery of exact compiler-input bytes, hash-matched to actual original CI compile receipt; no model replay or new qualification result."
+            },
+            {
+              "route": "O0-independent",
+              "path": "da56e29631b873373468eca3908e6ab393ef978459629e69f88379af7b2a8c87.f90",
+              "sha256": "da56e29631b873373468eca3908e6ab393ef978459629e69f88379af7b2a8c87",
+              "role": "Storage recovery of exact compiler-input bytes, hash-matched to actual original CI compile receipt; no model replay or new qualification result."
+            },
+            {
+              "route": "O2-representative",
+              "path": "11e97036cd7fd86162d40508f5f0772246a94787dce9db8d532951c076b9d0a5.f90",
+              "sha256": "11e97036cd7fd86162d40508f5f0772246a94787dce9db8d532951c076b9d0a5",
+              "role": "Storage recovery of exact compiler-input bytes, hash-matched to actual original CI compile receipt; no model replay or new qualification result."
+            },
+            {
+              "route": "O2-independent",
+              "path": "da56e29631b873373468eca3908e6ab393ef978459629e69f88379af7b2a8c87.f90",
+              "sha256": "da56e29631b873373468eca3908e6ab393ef978459629e69f88379af7b2a8c87",
+              "role": "Storage recovery of exact compiler-input bytes, hash-matched to actual original CI compile receipt; no model replay or new qualification result."
+            }
+          ],
+          "affected_canonical_owner_gates_verified": true,
+          "own_cold_and_O0_O2_native_exact": true
+        },
+        "windows": {
+          "artifact_id": 15912305904,
+          "archive_sha256": "0c4b6263496ab6f0066c24ff52a0b2c77c3dd8aae08030f6adc15e8f8e6b408b",
+          "receipts": {
+            "O0-default": {
+              "sha256": "09d296eb4f788db1f23f519eaa482e3f5392351f8abdcf8d88049055ce7d8d2c",
+              "compiler_sha256": "529504042a6630c71ba022c55258f6ee99af068800eb5bfb69979b247e43a5b4",
+              "actual_native_calls": 19,
+              "maximum_native_seconds": 0.06609199999991233,
+              "all_recorded_native_bodies_verified": true
+            },
+            "O0-representative": {
+              "sha256": "04ccc73bb23c8fe05cc6914e5d1e3316c7595a382fd0e797b167b839b04e68f6",
+              "compiler_sha256": "529504042a6630c71ba022c55258f6ee99af068800eb5bfb69979b247e43a5b4",
+              "actual_native_calls": 14,
+              "maximum_native_seconds": 1.8771511999999575,
+              "all_recorded_native_bodies_verified": true
+            },
+            "O0-independent": {
+              "sha256": "4cd5303a00a18a18893695aad0e59147a7b5e392c2253bbaa9b7229296493da6",
+              "compiler_sha256": "529504042a6630c71ba022c55258f6ee99af068800eb5bfb69979b247e43a5b4",
+              "actual_native_calls": 2,
+              "maximum_native_seconds": 1.529477199999974,
+              "all_recorded_native_bodies_verified": true
+            },
+            "O2-default": {
+              "sha256": "f573d7d370c459222a6fa159e1116e737d3ee727cea1bff9cc1c61829dd20a12",
+              "compiler_sha256": "529504042a6630c71ba022c55258f6ee99af068800eb5bfb69979b247e43a5b4",
+              "actual_native_calls": 19,
+              "maximum_native_seconds": 0.029584600000021055,
+              "all_recorded_native_bodies_verified": true
+            },
+            "O2-representative": {
+              "sha256": "d1bcb2c2653a03599ca36c3f0e65991a5ea63ea516a3ee0942b239a9bd12cb88",
+              "compiler_sha256": "529504042a6630c71ba022c55258f6ee99af068800eb5bfb69979b247e43a5b4",
+              "actual_native_calls": 14,
+              "maximum_native_seconds": 1.0246740000000045,
+              "all_recorded_native_bodies_verified": true
+            },
+            "O2-independent": {
+              "sha256": "4519feac98cb0f974cc31d766040345bc46dbdd9f3a86187b94d4aebe2484078",
+              "compiler_sha256": "529504042a6630c71ba022c55258f6ee99af068800eb5bfb69979b247e43a5b4",
+              "actual_native_calls": 2,
+              "maximum_native_seconds": 0.7974970999998732,
+              "all_recorded_native_bodies_verified": true
+            },
+            "O0-canonical-root": {
+              "sha256": "e142d223e273bac279370d761243bb2effa5fe808926adfa8fdaede1114adfdf",
+              "actual_native_calls": 2,
+              "maximum_native_seconds": 0.01900480000006155,
+              "all_science_output_and_input_bodies_verified": true
+            },
+            "O0-canonical-bootstrap": {
+              "sha256": "555396d9cc804a61064cace42b26bf5ff30041bfb023048e2aeab3d957f10e61",
+              "actual_native_calls": 1,
+              "maximum_native_seconds": 0.11206640000000334,
+              "actual_unchanged_fourcell_owner_source_verified": true,
+              "kernel_flags_original_OpenMP": true,
+              "caller_inlining_suppressed_only": true
+            },
+            "O2-canonical-root": {
+              "sha256": "4b072798667148a8d34f7076b0552160fc09a8133709f76bd00a4206e2d6294a",
+              "actual_native_calls": 2,
+              "maximum_native_seconds": 0.009768800000074407,
+              "all_science_output_and_input_bodies_verified": true
+            },
+            "O2-canonical-bootstrap": {
+              "sha256": "9681fad70c8a1f5ff2d265b9cbc43cbbf319677354a40425a44dd3c9c4c98b12",
+              "actual_native_calls": 1,
+              "maximum_native_seconds": 0.06040320000010979,
+              "actual_unchanged_fourcell_owner_source_verified": true,
+              "kernel_flags_original_OpenMP": true,
+              "caller_inlining_suppressed_only": true
+            }
+          },
+          "recovered_generated_input_bytes": [
+            {
+              "route": "O0-representative",
+              "path": "9892c739dd76be11af2c5519c855d9dfa16d4cf72b30aa2739754eb2500f07f6.f90",
+              "sha256": "9892c739dd76be11af2c5519c855d9dfa16d4cf72b30aa2739754eb2500f07f6",
+              "role": "Storage recovery of exact compiler-input bytes, hash-matched to actual original CI compile receipt; no model replay or new qualification result."
+            },
+            {
+              "route": "O0-independent",
+              "path": "49eb44169580587c333d0a2db03bd81730270107eef36bbe59beb28bcde72f5f.f90",
+              "sha256": "49eb44169580587c333d0a2db03bd81730270107eef36bbe59beb28bcde72f5f",
+              "role": "Storage recovery of exact compiler-input bytes, hash-matched to actual original CI compile receipt; no model replay or new qualification result."
+            },
+            {
+              "route": "O2-representative",
+              "path": "9892c739dd76be11af2c5519c855d9dfa16d4cf72b30aa2739754eb2500f07f6.f90",
+              "sha256": "9892c739dd76be11af2c5519c855d9dfa16d4cf72b30aa2739754eb2500f07f6",
+              "role": "Storage recovery of exact compiler-input bytes, hash-matched to actual original CI compile receipt; no model replay or new qualification result."
+            },
+            {
+              "route": "O2-independent",
+              "path": "49eb44169580587c333d0a2db03bd81730270107eef36bbe59beb28bcde72f5f.f90",
+              "sha256": "49eb44169580587c333d0a2db03bd81730270107eef36bbe59beb28bcde72f5f",
+              "role": "Storage recovery of exact compiler-input bytes, hash-matched to actual original CI compile receipt; no model replay or new qualification result."
+            }
+          ],
+          "affected_canonical_owner_gates_verified": true,
+          "own_cold_and_O0_O2_native_exact": true
+        }
+      },
+      "complete": true,
+      "canonical_admitted": false,
+      "full_macro_goal_achieved": false,
+      "selection_manifest_sha256": "8dee5089ac9d8ef356054282fa75edf2e4a4e7e420e626ec9af29f9765e6d089",
+      "physical_operator": "hydraulic-potential-wall-v5",
+      "current_relevant_dependency_identity": {
+        "ci_source": "1d204395138542a8cb1a8b7c441dc249ceecac8f",
+        "current_source_tree": "9e246577a1246a7d97f18cefd06d4b7f48cea169",
+        "all_exact": true,
+        "objects": {
+          "src": "9e246577a1246a7d97f18cefd06d4b7f48cea169",
+          "tests/support": "ab4a322fd3fe8e672ff106b437820ab4277e2698",
+          "tests/modularity": "d0e8403619bbe62f4eec7da079e03e2679735ebd",
+          "tests/fsi/fsi04_real_headcalc_stubs.f90": "23c00e4a188e88bc36ef95cbe4faaacdd6aad639",
+          "tests/fapp/test_ppa_wu01_production_application_bootstrap.f90": "2ce9ae4b0edd9c6dde72715055f2cd79e0d3dd88",
+          "tests/fapp/run_ppa_wu01_production_application_bootstrap.sh": "589b4a85d5bbe8a6f8d9f04ca6b9e28413d51f77",
+          "tests/fmig431/test_swap431_root_oxygen_emp.f90": "89e655592b206cb916e704fe624fccc85c9737da",
+          "tests/macro_core/run.py": "8564f47c3fef39845d2de6b4e599e9578f940963",
+          "tests/macro_core/portable_core.py": "600d0afa666dc3d3ce15549d45a021fcfc13c762",
+          "tests/macro_core/representative_core.py": "fd4cabcb520b1e983522a100e3d8e96a0e721a62",
+          "tests/macro_core/priority04_core_case.f90": "987201bbb7841a7109b6c1409cde5fed618f5416",
+          "tests/macro_core/science03_fmr_material_stubs.f90": "66604bef8c3d66514a1fd65bf353a5afc9f7d190",
+          "tests/macro_core/independent_application.py": "951a59396a6ff2f15de805dbecd0f9a8a4054a9f",
+          "tests/macro_core/independent_application.inc": "04d815575561d6dd712c9613af9696cb91972e64",
+          "tests/macro_core/canonical_feedback.py": "0b7b0d742149a8fbc41e261161f064e4d47f353c",
+          "tests/macro_core/canonical_bootstrap.py": "103410685167aa7d0593aea35e21360c137a0c19"
+        }
+      }
+    },
+    "immutable_science": {
+      "scope": "Independent read of immutable Git bytes: original-initial inclusive481day selected v5water/calendar application, complete exact daily native chaining and final exact original-clock hot/cold. No model replay, whole historical equivalence or automatic canonical admission.",
+      "source_tree": "9e246577a1246a7d97f18cefd06d4b7f48cea169",
+      "evidence_commit": "4358898220ef6753088e1e295bb422d5df518844",
+      "archives": [
+        {
+          "archive": "PRIORITY04_HYDRAULIC_WALL_ORIGINAL_O0_EVIDENCE.zip",
+          "sha256": "6e04b189753e8873d3965ab5ea4ccf776ec540945a874e7600f45adbc5cc8735",
+          "all_unique_bodies_verified": 1319
+        },
+        {
+          "archive": "PRIORITY04_HYDRAULIC_WALL_ORIGINAL_O2_EVIDENCE.zip",
+          "sha256": "cb438369c468826efc357afcdf3fc9cedebc45c28c8ddd43c17895222bf34be0",
+          "all_unique_bodies_verified": 1313
+        },
+        {
+          "archive": "PRIORITY04_HYDRAULIC_WALL_OWN67_PORTABLE_EVIDENCE.zip",
+          "sha256": "82cbb27067743ed8e573455cfc56bf651427d90637de70962dae4c84957a710e",
+          "all_unique_bodies_verified": 334
+        },
+        {
+          "archive": "PRIORITY04_HYDRAULIC_WALL_RUNTIME_EVIDENCE.zip",
+          "sha256": "760c899bb32ee768e0a62042e3ee0923c539f3d511caa2f750fe856112faa7a5",
+          "all_unique_bodies_verified": 548
+        }
+      ],
+      "variants": [
+        {
+          "optimization": "O0",
+          "initial_inventory_cm": 154.7122696654261,
+          "final_inventory_cm": 154.26267148346665,
+          "total_input_cm": 175.7717711042575,
+          "total_output_cm": 176.2213692862529,
+          "maximum_independent_inventory_residual_cm": 3.595346242946107e-11,
+          "maximum_daily_native_seconds": 10.006698499899358,
+          "final_hot_native_seconds": 14.424654699862003,
+          "actual_final_lookback_clock_days": 479.99800000000477,
+          "harvest_events": [
+            [
+              232.0,
+              0.0,
+              0.0,
+              116584.0,
+              116585.0
+            ],
+            [
+              481.0,
+              0.0,
+              0.0,
+              241596.0,
+              241597.0
+            ]
+          ]
+        },
+        {
+          "optimization": "O2",
+          "initial_inventory_cm": 154.7122696654261,
+          "final_inventory_cm": 154.26267148346665,
+          "total_input_cm": 175.7717711042575,
+          "total_output_cm": 176.2213692862529,
+          "maximum_independent_inventory_residual_cm": 3.595346242946107e-11,
+          "maximum_daily_native_seconds": 4.653561200015247,
+          "final_hot_native_seconds": 6.57475099992007,
+          "actual_final_lookback_clock_days": 479.99800000000477,
+          "harvest_events": [
+            [
+              232.0,
+              0.0,
+              0.0,
+              116584.0,
+              116585.0
+            ],
+            [
+              481.0,
+              0.0,
+              0.0,
+              241596.0,
+              241597.0
+            ]
+          ]
+        }
+      ],
+      "actual_compiled_production_units_matched_current_source": 284,
+      "all_480_daily_native_sets_O0_O2_exact": true,
+      "complete": true,
+      "model_calls": 0,
+      "compiler_calls": 0,
+      "canonical_admitted": false,
+      "full_macro_goal_achieved": false,
+      "data_validator_refusals": [
+        "CRC_correct_unbooked_matrix_water",
+        "CRC_correct_foreign_parameter_identity",
+        "CRC_correct_nonfinite_matrix_head",
+        "corrupted_native_CRC",
+        "missing_native_seconds_is_not_zero",
+        "successful_but_over_twenty_seconds",
+        "nonfinite_native_seconds",
+        "missing_final_day_is_not_full481",
+        "foreign_source_tree"
+      ],
+      "negative_control_role": "Data-validator controls only; zero Fortran trials. Actual model rejection/rollback evidence remains separately preserved."
+    },
+    "archive": "PRIORITY04_HYDRAULIC_WALL_PORTABLE_OWNER_EVIDENCE.zip",
+    "archive_sha256": "0c61dd8ed0d5a5a55d760daefba07bca7d0ff9c8ebc4c965f29d3c04e281cc51",
+    "additional_source_binding_result": "integration/macro-core-priority04/IMMUTABLE_SCIENCE_RESULT.json",
     "canonical_admitted": false,
     "full_macro_goal_achieved": false
   }
