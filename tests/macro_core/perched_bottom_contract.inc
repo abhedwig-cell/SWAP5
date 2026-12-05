@@ -108,7 +108,10 @@
     use mod_ppa_wu05a16_inner_macropore_provider,only:ppa_wu05a16_inner_macropore_provider_t
     type(ppa_wu05a16_inner_macropore_provider_t)::provider
     real(real64)::head(n),water(n),conductivity(n),cap0(n),dk(n),flux(n),eps,values(2),contact,meanhead,bottom,coefficient
-    integer::power,side,k,id,st
+    real(real64)::plus_flux(n),minus_flux(n),predicted(n),local_derivative(n),fd(n),branch_head
+    real(real64),allocatable::left(:,:),right(:,:),restore(:)
+    integer::power,side,k,id,st,column_fd,branch
+    logical::derivative_ok,active
     call write_native(trim(output)//'-before.bin',owner,st);call require(st==0,'actual first-day frozen origin')
     call owner%snapshot(snapshot,available);call require(available,'actual first-day snapshot')
     select type(q=>snapshot)
@@ -122,6 +125,7 @@
         matrix_area_fraction=p%macropore%matrix_area_fraction,bottom_boundary_mode=p%bottom_mode)
       call require(ok,'actual first-day frozen provider')
       provider%rate_template%unsaturated%conductivity=conductivity
+      provider%perched_jacobian_enabled=.true.
       write(*,*)'LOCAL_PHASE_LIMIT_ORIGIN ',q%pressure_head(55:59),q%groundwater_level
       do id=1,nd
         contact=provider%accepted_view%wet_fraction(id,57)
@@ -147,6 +151,32 @@
         enddo
         write(*,*)'LOCAL_PHASE_LIMIT_JUMP ',eps,values(1)-values(2)
       enddo
+      if(p%macropore%rate_template%hydraulic_potential_wall)then
+        call require(abs(values(1)-values(2))<1d-7,'common hydraulic wall closes actual zero-head gap')
+        do branch=1,2
+          branch_head=merge(-.01d0,.01d0,branch==1)
+          head=q%pressure_head;head(57)=branch_head
+          call hyd%evaluate(head,water,conductivity,cap0,dk)
+          call provider%evaluate_storage_coupling(head,water,cap0,local_derivative,active,left,right,restore,derivative_ok)
+          call require(derivative_ok,'common hydraulic wall full tangent available')
+          do column_fd=57,58
+            head(column_fd)=head(column_fd)+1d-6
+            call hyd%evaluate(head,water,conductivity,cap0,dk)
+            call provider%evaluate_rate(head,water,plus_flux,active)
+            call require(active,'common hydraulic wall plus frozen rate')
+            head(column_fd)=head(column_fd)-2d-6
+            call hyd%evaluate(head,water,conductivity,cap0,dk)
+            call provider%evaluate_rate(head,water,minus_flux,active)
+            call require(active,'common hydraulic wall minus frozen rate')
+            head(column_fd)=head(column_fd)+1d-6
+            fd=(plus_flux-minus_flux)/2d-6;predicted=0d0
+            predicted(column_fd)=local_derivative(column_fd)+restore(column_fd)
+            if(size(left,2)>0)predicted=predicted-matmul(left,right(column_fd,:))
+            write(*,*)'HYDRAULIC_WALL_FULL_FD ',branch_head,column_fd,maxval(abs(fd-predicted)),maxval(abs(fd))
+            call require(maxval(abs(fd-predicted))<=1d-7,'common hydraulic wall rate/stock tangent FD')
+          enddo
+        enddo
+      endif
     class default
       error stop 'actual first-day frozen owner type'
     end select

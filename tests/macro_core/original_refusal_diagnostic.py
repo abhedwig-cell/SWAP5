@@ -37,7 +37,7 @@ def main():
   assert not a.frozen_perched_bottom and a.initial
   argv+=['','phase-transfer']
  if a.hydraulic_wall_transfer:
-  assert not a.matrix_phase_transfer and not a.frozen_perched_bottom and not a.frozen_groundwater_drainage and not a.frozen_local_phase_limit and a.initial
+  assert not a.matrix_phase_transfer and not a.frozen_perched_bottom and not a.frozen_groundwater_drainage and a.initial
   assert len(argv)==34 and struct.unpack_from('<q',raw,24)[0]==509701
   argv[33]='wall-transfer'
  r=dict(scope='Single original actual first refusal interval from exact accepted native owner; IO-only diagnostics, unchanged physics/budgets, hard20s native cap. Refusal is not qualification.',optimization=build['optimization'],failed_receipt_sha256=sha(a.failed),build_receipt_sha256=sha(a.build),origin_sha256=sha(origin),start=start,end=end,complete=False)
@@ -68,7 +68,7 @@ def main():
   assert len(old)==len(new)and new[3]==target and new[10]==0
   assert all(x==y for i,(x,y)in enumerate(zip(old,new))if i not in(3,10,footer+1))
   r['transfer_physical_and_history_words_exact']=True
-  if r['complete']:
+  if r['complete']and not a.frozen_local_phase_limit:
    from certified_original_period import Inventory,rows
    inventory=Inventory(a.initial,target);rr=rows(r['run']['stdout'])[-1]
    residual=inventory(out/'diagnostic.bin')-inventory(out/'diagnostic.bin-transferred-model.bin')-rr[3]+rr[4]
@@ -82,7 +82,8 @@ def main():
   assert'GROUNDWATER_DRAINAGE_TOPOLOGY_CONTRACT_CONFIRMED'in r['run']['stdout']and'ANDELST_BOOTSTRAP_MASS'not in r['run']['stdout']
   r['physical_correction_qualified']=False
  if a.frozen_local_phase_limit and r['complete']:
-  assert(out/'diagnostic.bin-before.bin').read_bytes()==(out/'diagnostic.bin-after.bin').read_bytes()==raw
+  expected=(out/'diagnostic.bin-transferred-model.bin').read_bytes()if a.hydraulic_wall_transfer else raw
+  assert(out/'diagnostic.bin-before.bin').read_bytes()==(out/'diagnostic.bin-after.bin').read_bytes()==expected
   assert'LOCAL_PHASE_LIMIT_CONTRACT_OBSERVED'in r['run']['stdout']and'ANDELST_BOOTSTRAP_MASS'not in r['run']['stdout']
   r['physical_correction_qualified']=False
  r['audits_complete']=True
