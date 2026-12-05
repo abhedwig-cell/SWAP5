@@ -13,6 +13,8 @@ def apply_build(output,reference,project,patched):
  if m is constituent:
   from mean7_constituents61_chemical_state import apply_build as chemical_build
   patched=chemical_build(output,project,patched)
+  from mean7_constituents61_age_state import apply_build as age_build
+  patched=age_build(output,project,patched)
  return patched
 def validate_candidate(raw,receipt,project):return owner(project).validate_candidate(raw,receipt,project)
 def validate_bundle(bundle,reference,project,identity):
@@ -22,3 +24,5 @@ def validate_bundle(bundle,reference,project,identity):
  if m is constituent:
   from mean7_constituents61_chemical_state import validate_sources
   validate_sources(bundle,project)
+  from mean7_constituents61_age_state import validate_sources as validate_age_sources
+  validate_age_sources(bundle,project)
