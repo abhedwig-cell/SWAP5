@@ -2,8 +2,8 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "QUALIFIED_BOUNDED_HYDRAULIC_WALL_V5_CANONICAL_ADMISSION_PENDING",
-  "scope": "Bounded v5water/calendar macropore core: authentic own-original-initial inclusive481days, independently reread every saved boundary inventory, all480daily native sets exact O0/O2, selected own cold windows and both harvest events. Daily native chaining with linked original cumulative history, not a single uninterrupted481dayprocess. No literal thermal PDE/output, broader historical combination, field calibration or canonical admission claim.",
+  "status": "MACRO_CORE_READY_CANONICALLY_ADMITTED_BOUNDED_HYDRAULIC_WALL_V5",
+  "scope": "Canonically admitted bounded v5 water/calendar optional core. Authentic original-initial inclusive481days, independently reread every saved boundary inventory, all480daily native sets exact O0/O2, selected own cold windows, harvest events and an independent representative application. Existing Full Richards/runtime, same-state/mass/rollback/native/budget contracts preserved. No broad historical or thermal/solute equivalence claim.",
   "invariants_affected": [
     1,
     2,
@@ -106,11 +106,11 @@
     "Time/grid sensitivity and practical application envelope remain open.",
     "Canonical branch is unchanged; no admission/merge has occurred."
   ],
-  "MACRO_CORE_READY": false,
+  "MACRO_CORE_READY": true,
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Finish selected actual C/S/M bounded optional-core admission and retain original CI custody; unintended broad automatic runs remain NOT_SELECTED and actual source-identity refusals remain negative evidence.",
+  "next_action": "No necessary PRIORITY04 core implementation or qualification remains. Retain the explicit release envelope; B/C extensions and historical/scientific equivalence remain separately unqualified. Complete owned-resource retention/cleanup without deleting unique evidence.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -1672,8 +1672,9 @@
   "pull_request": {
     "number": 1855,
     "url": "https://github.com/abhedwig-cell/SWAP5/pull/1855",
-    "state": "DRAFT",
-    "canonical_admitted": false
+    "state": "MERGED",
+    "canonical_admitted": true,
+    "actual_merge": "ce599e02cd1c88d6cffe803ea03696fabb2fb623"
   },
   "bounded_admission_contract": "ADMISSION_CONTRACT.md",
   "local_bounded_owner": {
@@ -1682,5 +1683,8 @@
     "status": "PASS",
     "compiler_calls": 0,
     "model_calls": 0
-  }
+  },
+  "canonical_admission_receipt": "CANONICAL_ADMISSION_RECEIPT.json",
+  "actual_canonical_merge": "ce599e02cd1c88d6cffe803ea03696fabb2fb623",
+  "immutable_admission_data_commit": "f22d3ee39407f340a0878519e74e7b48f7ca780f"
 }
