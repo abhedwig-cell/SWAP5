@@ -6,7 +6,7 @@ R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R/'app/hybrid_water'
 def main():
  p=argparse.ArgumentParser()
  for key in ['manifest','input-root','reference','output','report']:p.add_argument('--'+key,type=Path,required=True)
- p.add_argument('--parent-mean2',action='store_true');a=p.parse_args();g=lambda *v:subprocess.check_output(['git',*v],cwd=R)
+ p.add_argument('--parent-mean2',action='store_true');p.add_argument('--optimization',choices=('O0','O2'),default='O0');a=p.parse_args();g=lambda *v:subprocess.check_output(['git',*v],cwd=R)
  head=g('rev-parse','HEAD').decode().strip();assert not g('status','--porcelain=v1','--untracked-files=all','--ignored')
  assert a.output.is_dir() and not list(a.output.iterdir()) and not a.report.exists()
  from experimental_project import load,switches
@@ -25,7 +25,7 @@ def main():
    try:
     assert switches((source/'swap.swp').read_text(encoding='cp1252'))['SWKMEAN']==(2 if a.parent_mean2 else 7)
     project=load(source,original_output=True,soil_table_policy='original-tspack-v1',water_polish_policy='strict-water-always-polish-v1')
-    emitted=daily_host.build(a.reference,target,budget_retry=True,runtime_checkpoint=True,kernel_opt='O0',donor_opt='O0',project=project,source_only=True)
+    emitted=daily_host.build(a.reference,target,budget_retry=True,runtime_checkpoint=True,kernel_opt=a.optimization,donor_opt=a.optimization,project=project,source_only=True)
     assert emitted['actual_head']==head and emitted['compiler_executions']==emitted['model_executions']==0
     assert all(H((target/n).read_bytes())==pin for n,pin in emitted['generated'].items())
     row.update(status='ACTUAL_BOUNDARY_SOURCE_EMITTED_NOT_RUNTIME_QUALIFIED',emission=emitted)

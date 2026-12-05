@@ -1,5 +1,24 @@
 # SWAP5 Status-A current architecture
 
+## Crop/boundary66 targeted evidence; broad campaign selected (2026-12-05)
+
+Ten Windows-O0 contexts passed forty unique primary days, ten exact full-native
+and original-output cold windows, and independent original root/growth, thermal,
+hydraulic and matrix observers. Eighty public endpoints and forty separate
+one-day transaction trials passed. Original inactive-stress counterexamples,
+private-field locator failure and Windows path abort retain their distinct roles.
+
+`SWKMEAN66_BROAD_C_RUNTIME_SELECTION_V1.json` prospectively selects120 inputs
+per Windows/Ubuntu O0/O2 host:480 contexts and1920 unique primary days. Forty
+existing Windows-O0 days are inherited with original SOURCE/BUILD/input/native
+and reader hashes;1880 new days remain selected. Original numerical and thermal
+component evidence is inherited across its proven unchanged dependency surface.
+Ubuntu binds its own source-only emissions and actual compiler/provider closure
+before new primary periods. Four-host science and canonical admission are pending.
+SWTILL1/SWBOTB9 has zero selections. Whole heat PDE, WOFOST/oxygen and global
+scientific equivalence remain unqualified.
+
+
 ## Canonically admitted thermal/boundary65; crop/boundary66 source work (2026-12-05)
 
 PR1861 admitted bounded thermal/boundary65 at genuine merge

@@ -8,21 +8,30 @@ from frost_boundary_convergence import require_convergence
 from mean7_dispatch61 import validate_candidate,metadata
 H=lambda b:hashlib.sha256(b).hexdigest()
 
-def source_A(identity,inputs):
+def source_A(identity,inputs,optimization,local_report=None):
+ if local_report is not None:
+  raw=local_report.read_bytes();report=json.loads(raw);head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip()
+  assert sys.platform.startswith('linux') and report['actual_source']==head and report['emitted']==120 and report['refused']==0 and not report['blocked_calls']
+  emission=next(v for v in report['contexts'] if v['name']==Path(inputs).name)['emission']
+  assert emission['actual_head']==head and emission['compiler_executions']==emission['model_executions']==0
+  assert identity['donor_generated']==emission['generated']
+  for actual,prior in [('donor_objects','unchanged_donor_objects'),('donor_modules','donor_modules'),('ttutil_modules','ttutil_modules'),('ttutil_library','ttutil_library'),('donor_flags','donor_flags')]:assert identity[actual]==emission[prior],actual
+  return dict(actual_current_platform_source_A_sha256=H(raw),actual_source=head,all_actual_compiled_SOURCE_equal_actual_platform_A=True,all_actual_platform_objects_modules_flags_and_library_equal_platform_A=True,compiler_executions_in_source_A=0,model_executions_in_source_A=0)
  data='544a87d273587cbb3335a4d7b6e2e0b35571359c';stem='SWKMEAN66_COMPLETE_SOURCE_INTERFACES_WHOLE_EXISTING_NATIVE_CROP_PARENTS_REFERENCE_CONTROLS_AND_ORIGINAL_OBSERVER_ROLES_RAW_V2';prefix='integration/f-ci/nomacro-complete01/'
  def blob(n):return subprocess.check_output(['git','cat-file','blob',data+':'+prefix+n],cwd=R)
  meta=json.loads(blob(stem+'.json'));body=b''.join(blob(v['file']) for v in meta['parts']);assert H(body)==meta['sha256']=='4381b0c5fb3269aaf3b052920dacb39cab986abcb48bd7cb2d3a55e4ed7a30d7'
  with zipfile.ZipFile(io.BytesIO(body)) as z:report=json.loads(z.read('original-records/SWKMEAN66_FULL_A120_COMPOSED_SOURCE_INTERFACES_V1.json'))
  item=next(v for v in report['contexts'] if v['name']==Path(inputs).name);emission=item['emission']
  assert identity['donor_generated']==emission['generated']
- for actual,prior in [('donor_objects','unchanged_donor_objects'),('donor_modules','donor_modules'),('ttutil_modules','ttutil_modules'),('ttutil_library','ttutil_library'),('donor_flags','donor_flags')]:assert identity[actual]==emission[prior],actual
- return dict(actual_source_A_data=data,actual_original_source_A_emission=emission['actual_head'],actual_source_A_archive_sha256=meta['sha256'],all_actual_compiled_SOURCE_equal_original_A=True,all_unchanged_donor_objects_modules_flags_and_library_equal_original_A=True)
+ assert sys.platform=='win32' and identity['donor_flags']==['-'+optimization,*emission['donor_flags'][1:]]
+ for actual,prior in [('donor_objects','unchanged_donor_objects'),('donor_modules','donor_modules'),('ttutil_modules','ttutil_modules'),('ttutil_library','ttutil_library')]:assert identity[actual]==emission[prior],actual
+ return dict(actual_source_A_data=data,actual_original_source_A_emission=emission['actual_head'],actual_source_A_archive_sha256=meta['sha256'],all_actual_compiled_SOURCE_equal_original_A=True,all_unchanged_donor_objects_modules_and_library_equal_original_A=True,actual_selected_optimization=optimization,only_selected_optimization_flag_differs=optimization!='O0')
 
 
 def main():
  p=argparse.ArgumentParser()
  for n in ('inputs','reference-work','build','output'):p.add_argument('--'+n,type=Path,required=True)
- p.add_argument('--optimization',choices=['O0','O2'],required=True);a=p.parse_args()
+ p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--source-A-report',type=Path);a=p.parse_args()
  head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip();assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all','--ignored'],cwd=R)
  assert a.build.is_dir() and not list(a.build.iterdir()) and not a.output.exists();a.output.mkdir()
  project=m.e.load(a.inputs,original_output=True);switch=m.e.switches((a.inputs/'swap.swp').read_text(encoding='cp1252'));assert switch['SWHEA']==1 and switch['SWKMEAN']==7 and switch['SWCALT'] in (1,2) and switch['SWCROP']==1
@@ -36,7 +45,7 @@ def main():
   with (a.output/'build.stdout').open('xb') as out,(a.output/'build.stderr').open('xb') as err:v=subprocess.run(cmd,cwd=R,stdout=out,stderr=err,timeout=300)
   q['commands'].append(dict(command=cmd,returncode=v.returncode,seconds=time.perf_counter()-started));save();v.check_returncode()
   bundle=Path(q['bundle']);meta,_=m.validate_bundle(bundle,a.reference_work,project);q['actual_BUILD_sha256']=H((bundle/'BUILD.json').read_bytes());save()
-  q['actual_source_A_compiled_closure']=source_A(meta['identity'],a.inputs);assert meta['identity'].get('mean7_crop_boundary66')==crop_boundary_metadata(project) and 'mean7_thermal_boundary65' not in meta['identity'];save()
+  q['actual_source_A_compiled_closure']=source_A(meta['identity'],a.inputs,a.optimization,a.source_A_report);assert meta['identity'].get('mean7_crop_boundary66')==crop_boundary_metadata(project) and 'mean7_thermal_boundary65' not in meta['identity'];save()
   q['trajectory'],data=m.trajectory(bundle,a.reference_work,project,a.output/'trajectory',4,{1,2,4},300);save()
   rows=[json.loads(line,parse_float=Decimal) for line in (a.output/'trajectory/daily.jsonl').read_text().splitlines()];assert len(rows)==4
   with localcontext() as context:
