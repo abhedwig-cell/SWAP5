@@ -447,7 +447,7 @@ def validate_bundle(bundle, reference, project):
         state_policy=identity['groundwater_native_state']
         if state_policy.get('provider_filename')=='age_groundwater_native_state.f90':
             from age_groundwater_output import state_source
-            if (bundle/state_policy['provider_filename']).read_text(encoding='cp1252')!=state_source():
+            if (bundle/state_policy['provider_filename']).read_text(encoding='cp1252')!=state_source(project):
                 raise ValueError('Foreign actual original AGE groundwater state provider')
         elif state_policy.get('provider_filename')=='implicit_groundwater_native_state.f90':
             if (bundle/'implicit_groundwater_native_state.f90').read_text(encoding='cp1252')!=implicit_state_source(project):

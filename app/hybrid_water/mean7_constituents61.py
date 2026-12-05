@@ -13,6 +13,9 @@ def describe(directory,selectors=None,original_output=True):
  from mean7_crop63 import selection as crop_selection
  crop63=crop_selection(directory,s,original_output)
  if crop63 is not None:domain['SWCROP']={1}
+ from mean7_boundary64 import selection as boundary64_selection
+ boundary64=boundary64_selection(directory,s,original_output)
+ if boundary64 is not None:domain.update(SWBOTB={boundary64['bottom']},SWDRA={boundary64['drainage']})
  for key,values in domain.items():
   if s.get(key,0 if key in ('SWTILL','SWBR') else None) not in values:raise ValueError('Outside first mean7 constituent61 composition: '+key)
  flags=(s.get('SWSP'),s.get('SWDC'))
