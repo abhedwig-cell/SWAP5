@@ -83,7 +83,9 @@ def inspect(directory, *, original_output=None):
     from external_coefficients55 import selection as coefficient_selection
     coefficient=coefficient_selection(directory,selected,original_output)
     from mean7_table60 import describe as describe_mean7
-    mean7=describe_mean7(directory,selected,original_output)
+    from mean7_constituents61 import describe as describe_mean61
+    mean61=describe_mean61(directory,selected,original_output)
+    mean7=mean61 if mean61 is not None else describe_mean7(directory,selected,original_output)
     from original_ria12 import selection as ria12_selection
     from original_ria12_boundary import selection as ria12_boundary_selection
     from original_ria12_thermal import selection as ria12_thermal_selection
@@ -367,7 +369,7 @@ def inspect(directory, *, original_output=None):
     report=dict(inputs=inputs, start_date=start, end_date=end, nodes=nodes,
                 solute=selected['SWSOLU']==1, selectors=selected, boundary=boundary)
     if mean7 is not None:
-        report['mean7_table60']=dict(policy=mean7['policy'],filename=mean7['filename'],table_sha256=mean7['table'].sha256,heads=mean7['table'].numh,index_policy=mean7['table'].log81)
+        report['mean7_constituents61' if mean61 is not None else 'mean7_table60']=dict(policy=mean7['policy'],filename=mean7['filename'],table_sha256=mean7['table'].sha256,heads=mean7['table'].numh,index_policy=mean7['table'].log81)
     if extended is not None:report['extended_drainage']=extended
     if tillage is not None:report['active_tillage43']=tillage
     if selected['SWSOLU']==2:report['age']=True
@@ -480,7 +482,7 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
     require_tillage(project)
     from external_coefficients55 import enabled as coefficient_enabled
     coefficient_enabled(project)
-    from mean7_table60_native import enabled as mean7_enabled
+    from mean7_dispatch61 import enabled as mean7_enabled
     mean7_enabled(project)
     from coefficient55_water_polish import require_project as require_coefficient_polish
     require_coefficient_polish(project)
