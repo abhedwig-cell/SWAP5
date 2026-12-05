@@ -34,7 +34,7 @@ def main():
  p.add_argument('--build',type=Path,help='Coherent build with a diagnosed fixture-binding repair, unchanged production/inputs')
  p.add_argument('--stop-day',type=int,choices=(67,481),default=481,help='Predeclared own65/66prefix or full inclusive original period')
  a=p.parse_args();d=json.loads(a.prefix.read_text());assert d['complete']and d['harvest_endpoints']and not d['canopy_endpoint_control']
- parameter_id=d['macro_hydraulic_profile']['parameter_id'];assert parameter_id in(509601,509701)and d['core_residual_budget']and d['perched_jacobian_enabled']
+ parameter_id=d['macro_hydraulic_profile']['parameter_id'];assert parameter_id in(509601,509701,509801)and d['core_residual_budget']and d['perched_jacobian_enabled']
  assert sha(d['executable'])==d['executable_sha256']
  for x in d['objects']:assert sha(x['object'])==x['object_sha256']
  executable=d['executable'];build=None
@@ -66,8 +66,9 @@ def main():
  for day in range(start_day,a.stop_day):
   assert struct.unpack_from('<d',origin.read_bytes(),88)[0]==day
   child=out/f'day-{day:03d}';child.mkdir();argv=list(d['runs']['forcing-window-day']['argv']);assert len(argv)in(32,34)and argv[31]=='harvest-endpoints'
-  if parameter_id==509701:
-   assert len(argv)==34 and argv[33]=='phase-initial';argv[33]='phase-native'
+  if parameter_id in(509701,509801):
+   mode='wall'if parameter_id==509801 else'phase'
+   assert len(argv)==34 and argv[33]==mode+'-initial';argv[33]=mode+'-native'
   argv[0]=executable
   argv[3]='forcing-window-day-cold-next'if day==1 else'forcing-window-day-cold-next2'
   argv[4]=str(child/'day-final.bin');argv[5]=str(origin);argv[21]='next-day';argv[22]=str(child/'unused-day2.bin')

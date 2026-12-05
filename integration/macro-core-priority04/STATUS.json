@@ -2,8 +2,8 @@
   "workstream": "F-MR/F-SI optional standard macropore core",
   "work_unit": "MACRO-CORE-PRIORITY04",
   "baseline": "33000391f7a654756ba63d07b06fd9730536bb08",
-  "status": "PORTABLE_BOUNDED_CORE_PASS_LOCAL_PHASE_OWN_INITIAL_FORWARD_GAP",
-  "scope": "Bounded dual-host common-arithmetic core/applications qualified; actual new-model original initialization refuses on first day. These are separate roles and no full application/release admission.",
+  "status": "HYDRAULIC_WALL_V5_SELECTED_INTERFACE_AND_FIRST_DAY_PASS",
+  "scope": "Explicit v5 hydraulic-potential wall: component, actual frozen tangent/zero-head limit, previously refused interval, rollback/retry/own-cold and fresh original first day pass locally. Default preservation and representative O0/O2 pass. Independent application pending; full original trajectory and v5 portable qualification not yet established.",
   "invariants_affected": [
     1,
     2,
@@ -85,12 +85,18 @@
     "scope": "Original two-cell standard-core verification; original-input application criteria are separately recorded in named receipts, not a1e-12application claim."
   },
   "test_selection": {
-    "reason": "Changed macro acceptance/result/native IO; selected real physical process/interface/cold/off routes. Original coherent canonical shared-type build supplies off control. No broad campaign selected.",
-    "not_selected": [
-      "unrelated root/heat/solute composition requalification",
-      "experimental material-history/source budget work",
-      "full F-CI before declared stable numerical/application candidate"
-    ]
+    "candidate": "59817c36e33fa1f584445a9140825bf369b75d07",
+    "groups": {
+      "original_own65_66_prefix": {
+        "changed_dependency": "Explicit v5 common hydraulic-potential wall and accepted unsaturated-contact history replace the proven v4 first-day forward jump.",
+        "scientific_claim": "Single authentic original-initial application prefix through own65/66; independent original-initial every-prefix mass and exact selected cold-native continuations.",
+        "owner": "F-MR/F-SI MACRO-CORE-PRIORITY04",
+        "authority": "integration/macro-core-priority04/HYDRAULIC_WALL_CONTRACT.md#first-integration-scope",
+        "expected_seconds": 700,
+        "existing_evidence": "V4 fresh original stops0.20214142135623747. V5 actual firstday1.002passes. Older transferred and v3 prefixes cannot qualify new v5 trajectory.",
+        "prior_execution": "NONE"
+      }
+    }
   },
   "limitations": [
     "Two-cell process/interface cases are documented verification forcings; no field equivalence or full historical application claim.",
@@ -101,7 +107,7 @@
   "MACRO_EXTENDED_READY": false,
   "MACRO_HISTORICAL_COMPLETE": false,
   "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "next_action": "Wire explicitly selected common hydraulic-potential wall rates, existing sorption history/contact and analytic local/shared-stock tangent; qualify original first-day refusal and rollback/native before any new original prefix.",
+  "next_action": "Finish independent v5 application; then one fixed fresh original-initial prefix to67.002days, O0/O2, 20seconds per daily route, stop on first failure. No transfer from older model trajectories.",
   "numerical_refinement_selection": {
     "status": "ACTUAL_MATCHING_BINDINGS_QUALIFIED_WITH_EXPLICIT_LOW_TEMPORAL_ORDER_LIMITATION",
     "case": "Same real-MvG standard rain column;2cm depth,25percent macro volume fraction, initial0.2cm bottom-pooled macro water, uniform h=-100cm, gross0.1cm/day rain, same0.001day horizon.",
@@ -1440,5 +1446,24 @@
     "archive_sha256": "5cf097a6384564101188a8f5ba322e499935899949fb46ee9d9d28ae5542b4b6",
     "production_wired": false,
     "qualified_scope": "Local stateless common hydraulic-potential wall component only; no runtime, memory, native, limiter, original application or new-operator portable qualification."
+  },
+  "hydraulic_wall_runtime": {
+    "parameter_id": 509801,
+    "raw_batch": "284..293",
+    "actual_frozen_tangent_maximum_error": 1.443588e-10,
+    "original_first_day_pass": true,
+    "original_first_day_endpoint": 1.002,
+    "original_first_day_seconds": {
+      "O0": 5.239137900061905,
+      "O2": 2.18473679991439
+    },
+    "default_19_routes_pass": true,
+    "default_11_native_files_byte_preserved": true,
+    "representative_14_routes_pass": true,
+    "independent_application": "RUNNING",
+    "v5_portable": "NOT_RUN",
+    "own65_66": "NOT_RUN",
+    "full481": "NOT_RUN",
+    "canonical_admitted": false
   }
 }
