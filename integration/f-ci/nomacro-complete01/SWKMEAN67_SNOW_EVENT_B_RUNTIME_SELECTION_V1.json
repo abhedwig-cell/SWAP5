@@ -29,7 +29,24 @@
     "maximum_seconds_per_context": 600,
     "actual_changed_interface": "Existing complete Snow checkpoint + mean7 footer; native codec and root-tail boundary; previous accepted HEACON/HEACAP/TETOP/TEBOT across accumulation/melt and groundwater/CDE feedback",
     "required": "Measured positive Snow accumulation then melt after cold boundary; exact full-native and original-output own cold; all water/CDE daily and prefix residuals <=1e-10; unchanged state/flux units; independent native Snow/cache witness; compiled/public malformed native controls after good native produced",
-    "failed_primary_policy": "Keep all original BUILD/SOURCE/results; if post-primary observer fails, recover observer against existing primary without replay"
+    "failed_primary_policy": "Keep all original BUILD/SOURCE/results; if post-primary observer fails, recover observer against existing primary without replay",
+    "readonly_native_probe": {
+      "selected": true,
+      "actual_original_owners": "Restored HEACON, HEACAP, TETOP, TEBOT, SSNOW, SLW, GSNOW, SNRAI, hydraulic/node/matrix/temperature state",
+      "new_primary_days": 0,
+      "compiler_link_commands_per_context": 2,
+      "native_initializations_per_context": 3,
+      "original_primary_days": [
+        1,
+        2,
+        4
+      ],
+      "expected_seconds_per_context": 15,
+      "probe_block_sha256": "edb17c5fc416ad1c11c3f471b534b4d29a53d37042d9c92b067cea9d4ca98d43",
+      "independent_reader": "mean7_snow67_native_science.py",
+      "original_equations_copied": false,
+      "source_main_whole_inverse_required": true
+    }
   },
   "C": {
     "selected": false,
