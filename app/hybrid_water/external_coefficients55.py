@@ -46,16 +46,19 @@ def selection(directory,selectors=None,original_output=True):
  if s.get('SWSOPHY')!=-1:return None
  if original_output is False:raise ValueError('External coefficient composition requires original output')
  domain=dict(SWMACRO={0},SWTILL={0},SWSOLU={0},SWHYST={0},SWSNOW={0},SWFROST={0},SWHEA={0,1},SWCALT={1,2},SWKIMPL={0,1},SWKMEAN=set(range(1,7)),SWDRA={1},SWBBCFILE={1},SWMETDETAIL={0},SWRAIN={0,1,2},SWETR={0,1},SWDIVIDE={0,1},SWDISCRVERT={0},SWCFBS={0})
- if s.get('SWSOLU')==1:domain['SWSOLU']={1}
+ if s.get('SWSOLU') in (1,2):domain['SWSOLU']={s['SWSOLU']}
  for key,allowed in domain.items():
   if s.get(key,0 if key=='SWTILL' else None) not in allowed:raise ValueError('Unqualified external coefficient composition: '+key)
  if s.get('SWBR',0)!=0 or s.get('SWCROPSNM',0)!=0:raise ValueError('Unqualified external coefficient aquifer/nutrient composition')
  name=one(text,'BBCFIL',r"'[^']+'").strip("'");boundary=switches((directory/(name if name.lower().endswith('.bbc') else name+'.bbc')).read_text(encoding='cp1252'))
  if boundary.get('SWBOTB') not in (1,6):raise ValueError('External coefficient first batch requires original bottom1/6')
- if s.get('SWSOLU')==1:
-  from coefficient56_chemical import require_selection
-  require_selection(s,boundary,text)
- if boundary['SWBOTB']==1 and (s['SWHEA'],s['SWCALT'])!=(1,2):raise ValueError('External coefficient groundwater requires existing analytical-temperature native owner')
+ if s.get('SWSOLU') in (1,2):
+  from coefficient57_process import descriptor
+  process=descriptor(s,boundary,text)
+  if process is None:
+   from coefficient56_chemical import require_selection
+   require_selection(s,boundary,text)
+ if boundary['SWBOTB']==1 and (s['SWHEA'],s['SWCALT'])!=(1,2):raise ValueError('External coefficient groundwater requires existing numerical-temperature native owner')
  matches=re.findall(r'(?mi)^\s*TABNAMES\s*=\s*([^!\r\n]+)',text)
  if len(matches)!=1:raise ValueError('Missing/ambiguous external coefficient filenames')
  check_paths('TABNAMES = '+matches[0],'TABNAMES')
@@ -71,12 +74,22 @@ def binding(project):
  if numerical!='strict-water-always-polish-v1':details['water_polish_policy']=numerical
  return H(json.dumps(details,sort_keys=True,separators=(',',':')).encode())
 
+def process_code(project):
+ from coefficient57_process import selection as process_selection
+ process=process_selection(project)
+ if process is not None:return process['input_domain']
+ return 56 if selection(project.input_directory)['selectors']['SWSOLU']==1 else 55
+
+
 def domain(project):
  q=selection(project.input_directory);s=q['selectors']
- return [56 if s['SWSOLU']==1 else 55,project.nodes,q['layers'],q['n_entries'],s['SWKIMPL'],s['SWKMEAN'],s['SWHEA'],s['SWCALT'],s['SWETR'],s['SWDIVIDE']]
+ return [process_code(project),project.nodes,q['layers'],q['n_entries'],s['SWKIMPL'],s['SWKMEAN'],s['SWHEA'],s['SWCALT'],s['SWETR'],s['SWDIVIDE']]
 
 
 def magic_for(project):
+ from coefficient57_process import selection as process_selection
+ process=process_selection(project)
+ if process is not None:return process['native_codec'].encode()
  if selection(project.input_directory)['selectors']['SWSOLU']==1:
   from coefficient56_chemical import MAGIC as chemical_magic
   return chemical_magic
@@ -84,6 +97,9 @@ def magic_for(project):
 
 
 def tag_for(project):
+ from coefficient57_process import selection as process_selection
+ process=process_selection(project)
+ if process is not None:return process['input_tag'].encode()
  if selection(project.input_directory)['selectors']['SWSOLU']==1:
   from coefficient56_chemical import TAG as chemical_tag
   return chemical_tag
@@ -231,14 +247,18 @@ def enabled(project):
  q=selection(project.input_directory,original_output=project.original_output)
  if q is None:return False
  from coefficient56_sorption_polish import POLICY as SORPTION_POLICY,require_project as require_sorption
- if project.soil_table_policy not in (POLICY,SORPTION_POLICY):raise ValueError('External coefficient input requires explicit corrected coefficient policy')
+ from coefficient57_stagnation_polish import POLICY as STAGNATION_POLICY,require_project as require_stagnation
+ from coefficient58_cde_source import POLICY as CALENDAR_POLICY,selected as calendar_selected
+ if project.soil_table_policy not in (POLICY,SORPTION_POLICY,STAGNATION_POLICY,CALENDAR_POLICY):raise ValueError('External coefficient input requires explicit corrected coefficient policy')
  if project.soil_table_policy==SORPTION_POLICY:require_sorption(project)
+ if project.soil_table_policy==STAGNATION_POLICY:require_stagnation(project)
+ if project.soil_table_policy==CALENDAR_POLICY:calendar_selected(project)
  if project.time_step_policy!='original-adaptive-day-seed-v1':raise ValueError('External coefficient composition requires original adaptive time policy')
  return True
 
 def root_domain(project):
  q=selection(project.input_directory);s=q['selectors']
- return [56 if s['SWSOLU']==1 else 55,project.nodes,q['layers'],q['n_entries'],s['SWKIMPL'],s['SWKMEAN'],s['SWHEA'],s['SWCALT']]
+ return [process_code(project),project.nodes,q['layers'],q['n_entries'],s['SWKIMPL'],s['SWKMEAN'],s['SWHEA'],s['SWCALT']]
 
 ROOT_MODULE='hybrid_external_coefficient_root55'
 
@@ -253,7 +273,21 @@ def root_source(project):
 def metadata(project):
  if not enabled(project):return None
  q=selection(project.input_directory)
- return dict(policy=project.soil_table_policy,native_codec=magic_for(project).decode(),input_binding=binding(project),input_domain=domain(project),root_domain=root_domain(project),backend_sha256=H(Path(__file__).read_bytes()),native_provider_sha256=H(native_source(project).encode('cp1252')),root_provider_sha256=H(root_source(project).encode('cp1252')),original_derivative_preimage_sha256=ORIGINAL_MVG_SHA256,actual_input_bit_words=6*q['n_entries']*q['layers']+12*project.nodes,static_inputs_compared_never_restored=True,original_root_stress_carry=True,new_physical_store=False)
+ result=dict(policy=project.soil_table_policy,native_codec=magic_for(project).decode(),input_binding=binding(project),input_domain=domain(project),root_domain=root_domain(project),backend_sha256=H(Path(__file__).read_bytes()),native_provider_sha256=H(native_source(project).encode('cp1252')),root_provider_sha256=H(root_source(project).encode('cp1252')),original_derivative_preimage_sha256=ORIGINAL_MVG_SHA256,actual_input_bit_words=6*q['n_entries']*q['layers']+12*project.nodes,static_inputs_compared_never_restored=True,original_root_stress_carry=True,new_physical_store=False)
+ from coefficient57_process import selection as process_selection
+ process=process_selection(project)
+ if process is not None:
+  from coefficient57_process import __file__ as process_file
+  if process.get('calendar59') is True:
+   from coefficient59_calendar import __file__ as calendar_file
+   from coefficient58_calendar import __file__ as calendar_dispatcher
+   result['process59']=dict(process,dispatcher_sha256=H(Path(process_file).read_bytes()),calendar_dispatcher_sha256=H(Path(calendar_dispatcher).read_bytes()),backend_sha256=H(Path(calendar_file).read_bytes()))
+  elif process['input_domain']>=5800:
+   from coefficient58_calendar import __file__ as calendar_file
+   result['process58']=dict(process,dispatcher_sha256=H(Path(process_file).read_bytes()),backend_sha256=H(Path(calendar_file).read_bytes()))
+  else:result['process57']=dict(process,backend_sha256=H(Path(process_file).read_bytes()))
+ return result
+
 
 def implicit_selection(selectors,boundary):
  if selectors['SWKIMPL']==0:return None

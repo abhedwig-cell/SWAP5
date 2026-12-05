@@ -19,6 +19,8 @@ MAGICS={'ordinary':b'S5CIC001','history':b'S5CIH001','snow':b'S5CIS001'}
 
 def active_selection(project):
     if not getattr(project,'original_output',False) or project.macro or not project.input_directory or not project.solute or project.age:return None
+    from coefficient58_calendar import selection as calendar_selection
+    external_calendar=calendar_selection(project)
     text=(Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252')
     def one(key,default=None,quoted=False):
         pattern=r"'[^']*'" if quoted else r'[+-]?\d+'
@@ -40,6 +42,7 @@ def active_selection(project):
     if project.time_step_policy!='original-adaptive-day-seed-v1':return None
     for key,value in dict(SWMACRO=0,SWSOLU=1,SWHEA=1,SWCALT=2,SWFROST=0,SWBR=0,SWMETDETAIL=0,SWSOPHY=0).items():
         if key=='SWSOPHY' and tabular and one(key)==1:continue
+        if key=='SWSOPHY' and external_calendar is not None and one(key)==-1:continue
         if one(key)!=value:return None
     from experimental_project import inspect
     bottom=inspect(project.input_directory,original_output=True)['boundary']['SWBOTB']
@@ -49,12 +52,12 @@ def active_selection(project):
     closed_implicit=closed_implicit_selection(project) is not None
     from closed_default_calendar import selection as closed_default_selection
     closed_default=closed_default_selection(project) is not None
-    if bottom not in (1,5,8) and not paired_bottom and not (closed_implicit or closed_default or tabular):
+    if bottom not in (1,5,8) and not paired_bottom and not (closed_implicit or closed_default or tabular or external_calendar is not None):
         from analytical_cde_calendar import bottom6_selected
         if bottom!=6 or not bottom6_selected(project):return None
     drainage=one('SWDRA')
     if drainage not in (0,1):return None
-    if bottom!=1 and drainage!=1 and not paired_bottom and not (closed_implicit or closed_default):
+    if bottom!=1 and drainage!=1 and not paired_bottom and not (closed_implicit or closed_default or external_calendar is not None):
         from analytical_cde_calendar import vapor_selected
         if not vapor_selected(project):return None
     reset=0 if monthly else one('SWRES');fmt=one('SWCSV',0);hys=one('SWHYST')
@@ -66,6 +69,7 @@ def active_selection(project):
         **({'implicit_tabular_calendar':True} if tabular else {}),
         **({'closed_implicit_calendar':True} if closed_implicit else {}),
         **({'closed_default_calendar':True} if closed_default else {}),
+        **({'external_calendar58':True,'external_closed_calendar58':bottom==6} if external_calendar is not None else {}),
         swhyst=hys,swcsv=fmt,nprintday=1,swmonth=monthly,swodat=dates,swres=reset,requested_period=requested,period=requested,flprintdt=False,
         groups=one('INLIST_CSV',quoted=True) if fmt else None,num_decimals=precision,
         **({'paired_head_flux_cde_calendar':True} if paired_bottom else {}),
@@ -82,6 +86,9 @@ def selection(project):
 
 def magic(project):
     selected=active_selection(project)
+    if selected is not None and selected.get('external_calendar58'):
+        from coefficient58_calendar import selection as calendar_selection
+        return calendar_selection(project)['native_codec'].encode()
     if selected is not None and selected.get('implicit_tabular_calendar'):return b'S5TIC001'
     if selected is not None:
         from analytical_cde_calendar import native_magic

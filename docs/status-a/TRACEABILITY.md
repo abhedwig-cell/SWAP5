@@ -1,5 +1,107 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Actual calendar59 admission; bounded original mean7 table60 qualified (2026-12-04)
+
+Calendar59 is actually admitted by PR1852 at e80305ddd399f7c8ecc95be3001bc9384505f1bc.
+Immutable admission data are03df250413643210457358e1d8358a1f6c4d32eb, receipt SHA256
+ee9a7b59a7e0f0f6acaa42ac6b7a6bec04dad7dc1c0959b8097a9118c5401240.
+Six genuine local C/S/M gates,17 PR workflows, six canonical workflows and39
+original HTTP job logs retain their actual source identities.
+
+Mean7 table60 science is retained at8d658d54cd53fea180fc0630eacafbe1939935d6,
+receipt SHA256 f92f35cbd27b9431d511335c502b4283f3083613610a573182349d80d459a7aa.
+The bounded new parameter owner is the original static MOD_Kavg_Szym table;
+existing water owns dynamic state. Original interpolation and reader procedures
+remain unchanged. Two labelled bare-water software fixtures use34 nodes/two
+layers, ordinary7 and specialized81 heads, original2002 weather and explicit
+SWKIMPL0. No historical calibration is invented. Original implicit mean7 remains
+forbidden. Other physical mean7 compositions require their own interface evidence.
+
+Windows/Ubuntu O0/O2 provide32 primary days, eight exact complete-native and
+original-output cold windows,216 compiled native refusals,16 genuine controls,
+216 early public refusals and64 public endpoints. Separate public trials total32
+one-day executions. Fresh original numeric A provides80400 queries and79320
+exact parameter-node binary64 checks. Daily and every-prefix water maxima are
+both8.336080e-11 cm, below the unchanged absolute1e-10 cm owning limit.
+The332-byte S5KAV060 footer/S5WMT060 codec binds immutable input and time;
+it does not serialize the full matrix as new dynamic state. All loaded original
+parameter bits were observed through the genuine model object. Eight genuine59
+source-only interfaces preserve complete generated source/provider/input/policy
+contracts. Original input refusals, the normal Exit100 probe observer failure,
+and independent-reader metadata failures retain their original roles and bytes.
+
+Current60 canonical admission is pending. Global judgments remain
+QUALIFIED_TECHNICAL_ONLY_FIXED_RC3 / PARTIAL_DENOMINATOR_UNKNOWN / NOT_QUALIFIED.
+Hupsel1096 daily9.99765498e-11 cm and stronger-prefix failure2.6692277665e-10 cm
+remain separate. Fixed RC3 and SaltFarm contracts are unchanged. SWTILL1 with
+SWBOTB9 is excluded, with zero model or negative selections. No universal inner
+substep rollback or full heat-energy/PDE equivalence is claimed.
+
+## Historical checkpoint: calendar58 admission and selected59 science (2026-12-04)
+
+Calendar58 is actually admitted by PR1851 at 1d2a926f014a3bcc7abc9c1b3eceb5ddc16cbea4;
+immutable admission data are 6092c776459974fedf93c51fb6582bdd2db36ec8. The genuine
+C/S/M source gates, six canonical and17 PR workflows and39 original HTTP job
+logs are retained with their actual identities.
+
+Selected clock/month59 science is retained at 0500afd9c9ce9795ef608cc7fb0cba83d1c01d3c, receipt SHA256
+fd88463a208a720077cd8569e9355d2edc7b9be67daf590c0187fa4c87569004.
+Windows/Ubuntu O0/O2 provide128 primary days and32 exact full-native and
+user-output cold windows,592 compiled native refusals, two additional coherent
+public native refusals,128 genuine controls and256 public endpoints. The four
+host raw readers executed at912370d5b0e6972c56ece69668cb603e7569c7cb; the extra
+and immutable-parent reader executed atd06a03581aa80bd4b877cc170628c87511ebcc04.
+The original Windows producer remainsd1dfb15cbd1ed1bf528de20a56dfea8219390a49;
+the actual Ubuntu producer remains41cba9a98b6aa8ae51bade502908260b8936553c.
+
+Water and CDE daily/every-prefix absolute1e-10 limits are unchanged; AGE keeps
+its own scaled moment law. All32 enabled month events and exact timestamp
+sequences are read from actual original CSV bytes. Initialization biomass is
+not new active-growth evidence. Shared growth/root/heat/constitutive laws are
+source-bound inherited evidence; no new long growth, all-stress, universal
+inner rollback or heat-energy/PDE equivalence is claimed. Original two source
+composition refusals before any compiler/model call retain their roles.
+
+Actual current59 C/S/M admission is still pending. Global judgments remain
+QUALIFIED_TECHNICAL_ONLY_FIXED_RC3 / PARTIAL_DENOMINATOR_UNKNOWN / NOT_QUALIFIED.
+The Hupsel1096 daily9.99765498e-11 cm result and stronger-prefix failure
+2.6692277665e-10 cm remain distinct; fixed RC3 and SaltFarm guards are unchanged.
+SWTILL1 with SWBOTB9 is excluded, with zero model/negative selections. Mean7
+matrix input is a separate next work unit, using labelled software fixtures
+where historical inputs are absent; original implicit7 remains forbidden.
+
+
+## Calendar58 actual source/science checkpoint (2026-12-04)
+
+Predecessor: process57 canonical e3ec4954002fdb4e2e33f6315ccd156981a76cdf,
+PR1850; true admission data244933cbd6c15ba454f34bb7332114f684400ae6.
+Original58 runtime producers25d7/fee14/42ccc remain literal. Actual base24 raw
+Git science ran at7ce2e2dba8; supplemental/source37 science at40df08b704.
+Unchanged method files are explicitly bound across those actual revisions.
+Scientific data7ff38807416edb6798100cafc94054820b186804 record233 primary days,
+51 cold windows, separate daily/every-prefix water/CDE and own AGE policy.
+
+Original source/reader failures, absent growth at35, WindowsO2 observer240s
+timeout, disabled-output reader assumption and early one-constructor correction
+remain recoverable. Recovery reuses40 accepted O2 days and17 recorded native
+controls and executes only missing work, without source/build/native rebinding.
+Current PUBLIC/PUBLICATION and normal merge proof are separate admission.
+SWTILL1/SWBOTB9 has zero selections; global historical denominator unknown.
+
+## Actual CDE56 canonical admission; process57 selected (2026-12-04)
+
+PR1849 is canonically admitted at `33000391f7a654756ba63d07b06fd9730536bb08`.
+The genuine C/S/M gates,15 successful PR workflows and four successful canonical
+workflows are preserved in `COEFFICIENT56_MERGE_RECEIPT_V1.json`; final admission
+raw data are retained at `62f36ea991db3cce6feb8dd965b3c9936a6f4c77`.
+The24 full35 contexts and72 exact cold windows are bounded CDE56 evidence.
+The next coherent process57 batch composes external tables with existing AGE
+and prescribed-groundwater CDE owners. Its contract/recovery is recorded;
+implementation, qualification and canonical admission remain pending.
+SWTILL1 with SWBOTB9 is excluded. Fixed RC3 readiness stays bounded; functional
+completeness remains PARTIAL_DENOMINATOR_UNKNOWN and whole scientific
+equivalence NOT_QUALIFIED. Earlier sections are historical checkpoints.
+
 ## Bounded CDE56 science qualified; current source admission pending (2026-12-04)
 
 The original external-coefficient/CDE composition passes24 full35 contexts on
@@ -2216,3 +2318,13 @@ Actual ordinary implicit pond admission: PR1768 canonical `c22d6ec1c5ede56b93d7f
 
 
 [Root concentration28 qualification](../science/NOMACRO_ROOT_CONCENTRATION28.md) traces the original units defect and mass/volume oracle to immutable research6390d5f467 and exact A-G raw8036d6d2; the explicit minimal patch is NOMACRO-ROOT-MASS-CONCENTRATION-01. ROOT_CONCENTRATION28_SOURCE_EDITS_V1 binds all four adapter inverses and three new patch/identity files. Four ROOT_CONCENTRATION28 raw archives preserve exact original Ubuntu artifacts46663338002, actual current Windows source/program/native proofs, official job/API custody and initial failed selection/reader roles. Independent root_mass_reference28 science/native/archive readers verify budgets, exact cold physical data, complete public native endpoints and original source/input identities without model replay. Real parent M27 admission at ab2e90ac owns canonical03ed8c and35original terminal success logs. New canonical admission is pending its actual registered owner, committed controls and merge/postimage; whole historical closure/science/RC3 scope remains unchanged.
+
+
+Process57 bounded checkpoint: external SWSOPHY=-1 closed-bottom explicit AGE and groundwater AGE/CDE are qualified only for the exact archived input/policy contexts. Current selection contains20 unchanged35-day contexts and8 reactive v4 120-day contexts, plus2 Windows AGE35-to120 continuations:1830 primary days and88 exact cold windows. Daily/every-prefix water maxima are1.9964353e-12/9.75709571e-12cm; CDE maxima1.133417281e-13/2.397847152e-13mg/cm2. Native AGE moment and CDE constituent laws are separately checked. New v4 nearest-CML fallback retains original256 iterations and stock/physical limits; failed original111/116/115 trajectories and missing114 observer failures remain archived with their real identities. Source-only inheritance covers23 prior providers and14 original process57 providers; no old full campaign is replayed for source renaming. Actual grass WOFOST growth, uptake and soil temperature change are observed; no universal stress, internal donor-substep rollback or heat-energy/PDE equivalence claim.
+
+Qualification receipt: integration/f-ci/nomacro-complete01/COEFFICIENT57_QUALIFICATION_RECEIPT_V1.json, data48bf6d200952440b48acaa0209ee6242fd00eb28. Current source owner57 replaces four owner56 routes; immutable56 C/S/M and original HTTP custody are read without executing the frozen56 owner on changed source. Canonical admission is pending actual current C/S/M gates. Implicit AGE remains excluded pending its pond-state contract; SWTILL1/SWBOTB9 is explicitly out of scope and selects zero model periods. Hupsel1096 daily guard remains qualified separately from its2.6692277665e-10cm prefix finding. Global functional coverage remains PARTIAL_DENOMINATOR_UNKNOWN, scientific equivalence NOT_QUALIFIED and fixed RC3 QUALIFIED_TECHNICAL_ONLY_FIXED_RC3.
+
+
+Process57 canonical admission completed: PR1850, actual merge e3ec4954002fdb4e2e33f6315ccd156981a76cdf. Receipt COEFFICIENT57_MERGE_RECEIPT_V1.json is retained in data244933cbd6c15ba454f34bb7332114f684400ae6, SHA2568eb6c37a1d5031a4cf7d85905c6c8aedb988f7058891db10fac04c11553544fe. Actual C/S/M PUBLIC and ordinary Python PUBLICATION gates pass; 15 PR workflows/30 original job logs and4 canonical workflows/5 original job logs pass, with genuine signed C/S/M source/tree custody. Earlier pending records remain point-in-time observations. The bounded1830-day/88-cold selection is admitted; global functional denominator and whole scientific equivalence remain unknown/not qualified, and fixed RC3 scope is unchanged.
+
+Calendar58 begins from that genuine canonical parent. Its descriptor is present but not dispatched or scientifically qualified. Prospective selectionV2 distinguishes monthly/regular output bookkeeping from NPRINTDAY-dependent physical timestep subdivision; FLPRINTDT remains explicitly date gated. New native/event/public interface tests are required before admission. No58 compiler or model executions have occurred. SWTILL1/SWBOTB9 remains excluded.

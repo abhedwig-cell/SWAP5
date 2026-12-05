@@ -223,18 +223,35 @@ def validate_bundle(bundle, reference, project):
     from implicit_saturation_derivative import metadata as implicit_saturation_metadata,source as implicit_saturation_source
     from external_coefficients55 import validate_bundle as validate_coefficients,enabled as coefficients_enabled,constitutive_source as coefficient_source
     validate_coefficients(bundle,reference,project,identity)
+    from mean7_table60_native import validate_bundle as validate_mean7_bundle
+    validate_mean7_bundle(bundle,reference,project,identity)
     from coefficient55_water_polish import metadata as coefficient_polish_metadata,validate_sources as validate_coefficient_polish_sources
     if identity.get('coefficient55_water_polish')!=coefficient_polish_metadata(project):raise ValueError('Foreign external coefficient Newton target policy')
     validate_coefficient_polish_sources(bundle,reference,project)
     from coefficient55_affine_polish import metadata as coefficient_affine_metadata,validate_sources as validate_coefficient_affine_sources
     if identity.get('coefficient55_affine_polish')!=coefficient_affine_metadata(project):raise ValueError('Foreign affine coefficient55 Newton policy')
     validate_coefficient_affine_sources(bundle,reference,project)
+    from coefficient58_water_clock import metadata as calendar_water_metadata,validate_sources as validate_calendar_water
+    from coefficient59_cde_water_clock import metadata as monthly_cde_water_metadata,validate_sources as validate_monthly_cde_water
+    if identity.get('coefficient59_cde_water_clock')!=monthly_cde_water_metadata(project):raise ValueError('Foreign complete calendar59 CDE water/clock policy')
+    validate_monthly_cde_water(bundle,reference,project)
+    if identity.get('coefficient58_water_clock')!=calendar_water_metadata(project):raise ValueError('Foreign complete calendar58 water/clock policy')
+    validate_calendar_water(bundle,reference,project)
+    from coefficient58_cde_source import metadata as calendar_cde_metadata,validate_sources as validate_calendar_cde
+    calendar_cde=calendar_cde_metadata(project)
+    if identity.get('coefficient58_calendar_cde')!=calendar_cde:raise ValueError('Foreign complete calendar58 CDE composition')
+    if calendar_cde is not None:validate_calendar_cde(bundle,project)
     from coefficient56_sorption_polish import metadata as coefficient_sorption_metadata,validate_sources as validate_sorption_sources
     if identity.get('coefficient56_sorption_polish')!=coefficient_sorption_metadata(project):raise ValueError('Foreign coefficient56 sorption numerical policy')
-    validate_sorption_sources(bundle,project)
+    from coefficient57_stagnation_polish import metadata as coefficient_stagnation_metadata,validate_sources as validate_stagnation_sources
+    coefficient_stagnation=coefficient_stagnation_metadata(project)
+    if identity.get('coefficient57_stagnation_polish')!=coefficient_stagnation:raise ValueError('Foreign coefficient57 neighbour stock numerical policy')
+    if calendar_cde is None:
+        if coefficient_stagnation is None:validate_sorption_sources(bundle,project)
+        else:validate_stagnation_sources(bundle,project)
     from coefficient56_chemical_state import metadata as coefficient_native_state_metadata,validate_sources as validate_native_state_sources
     if identity.get('coefficient56_native_constitutive_witness')!=coefficient_native_state_metadata(project):raise ValueError('Foreign coefficient56 native constitutive witness')
-    validate_native_state_sources(bundle,project)
+    if calendar_cde is None and coefficient_stagnation is None:validate_native_state_sources(bundle,project)
     implicit_saturation=implicit_saturation_metadata(project)
     if identity.get('implicit_saturation_derivative')!=implicit_saturation:
         raise ValueError('Foreign original implicit saturated conductivity derivative policy')
@@ -669,6 +686,8 @@ class CoupledDailyColumn:
                                                             self._origin_receipt,project)
             from external_coefficients55 import enabled as coefficient_enabled,validate_candidate as validate_coefficient_candidate
             if coefficient_enabled(project):validate_coefficient_candidate((self.output/'verified-initial-origin/macro.bin').read_bytes(),self._origin_receipt,project)
+            from mean7_table60_native import enabled as mean7_enabled,validate_candidate as validate_mean7
+            if mean7_enabled(project):validate_mean7((self.output/'verified-initial-origin/macro.bin').read_bytes(),self._origin_receipt,project)
             if not adopt_native:
                 c = self._origin_receipt['coupling']
                 if c['id'] != coupling_id or type(c['revision']) is not int or c['revision'] < 1:
@@ -887,6 +906,9 @@ class CoupledDailyColumn:
             from active_tillage43 import enabled as tillage_enabled,validate_candidate as validate_tillage
             if tillage_enabled(self.project):
                 with zipfile.ZipFile(candidate) as z:validate_tillage(z.read('macro.bin'),raw,self.project)
+            from mean7_table60_native import enabled as mean7_enabled,validate_candidate as validate_mean7
+            if mean7_enabled(self.project):
+                with zipfile.ZipFile(candidate) as z:validate_mean7(z.read('macro.bin'),raw,self.project)
             if checked != raw:
                 raise ValueError('Private candidate receipt differs')
             from implicit_groundwater_state import enabled as implicit_groundwater,validate_candidate as validate_implicit_groundwater
@@ -923,6 +945,8 @@ class CoupledDailyColumn:
             validate_analytical_frost((ready/'macro.bin').read_bytes(),self.project)
         from extended_drainage import enabled as extended_enabled,validate_candidate as validate_extended
         if extended_enabled(self.project):validate_extended((ready/'macro.bin').read_bytes(),raw,self.project)
+        from mean7_table60_native import enabled as mean7_enabled,validate_candidate as validate_mean7
+        if mean7_enabled(self.project):validate_mean7((ready/'macro.bin').read_bytes(),raw,self.project)
 
         from ria12_detailed_weather import owner as weather_owner_for
         weather_owner=weather_owner_for(self.project);weather_root_enabled=weather_owner.enabled;validate_weather_root=weather_owner.validate_candidate

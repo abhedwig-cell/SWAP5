@@ -23,7 +23,9 @@ def active_selection(project):
     report=inspect(project.input_directory,original_output=True);s=report['selectors']
     if report['boundary']['SWBOTB']!=1:return None
     if project.time_step_policy!='original-adaptive-day-seed-v1':raise ValueError('AGE groundwater requires original day-seed policy')
-    expected=dict(SWMACRO=0,SWSOLU=2,SWSNOW=0,SWHEA=1,SWCALT=2,SWFROST=0,SWBR=0,SWMETDETAIL=0,SWSOPHY=0)
+    from external_coefficients55 import enabled as coefficient_enabled
+    coefficient=coefficient_enabled(project)
+    expected=dict(SWMACRO=0,SWSOLU=2,SWSNOW=0,SWHEA=1,SWCALT=2,SWFROST=0,SWBR=0,SWMETDETAIL=0,SWSOPHY=-1 if coefficient else 0)
     if any(s[k]!=v for k,v in expected.items()) or s['SWDRA'] not in (0,1):raise ValueError('Unsupported original AGE groundwater process history')
     text=(Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252')
     def one(key,default=None,quoted=False):
@@ -49,6 +51,8 @@ def selection(project):
 
 
 def magic(project):
+    from external_coefficients55 import enabled as coefficient_enabled,magic_for
+    if coefficient_enabled(project):return magic_for(project)
     selected=active_selection(project)
     parent=prior.magic(project) if selected is None else MAGICS[bool(selected['swhyst'])]
     from implicit_snow_root_carry import magic as snow_root_magic

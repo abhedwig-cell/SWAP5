@@ -32,7 +32,9 @@ PCHIP_SOIL_TABLE_POLICY = 'original-pchip-v1'
 from corrected_tspack import POLICY as CORRECTED_TSPACK_SOIL_TABLE_POLICY
 from external_coefficients55 import POLICY as EXTERNAL_COEFFICIENT_POLICY
 from coefficient56_sorption_polish import POLICY as COEFFICIENT56_SORPTION_POLICY
-SOIL_TABLE_POLICIES = (ORIGINAL_SOIL_TABLE_POLICY,PCHIP_SOIL_TABLE_POLICY,CORRECTED_TSPACK_SOIL_TABLE_POLICY,EXTERNAL_COEFFICIENT_POLICY,COEFFICIENT56_SORPTION_POLICY)
+from coefficient57_stagnation_polish import POLICY as COEFFICIENT57_STAGNATION_POLICY
+from coefficient58_cde_source import POLICY as COEFFICIENT58_CALENDAR_POLICY
+SOIL_TABLE_POLICIES = (ORIGINAL_SOIL_TABLE_POLICY,PCHIP_SOIL_TABLE_POLICY,CORRECTED_TSPACK_SOIL_TABLE_POLICY,EXTERNAL_COEFFICIENT_POLICY,COEFFICIENT56_SORPTION_POLICY,COEFFICIENT57_STAGNATION_POLICY,COEFFICIENT58_CALENDAR_POLICY)
 ALWAYS_WATER_POLISH = 'strict-water-always-polish-v1'
 INTERIOR_WATER_POLISH = 'strict-water-half-interior-polish-v1'
 from ria12_water_polish import POLICY as RIA12_WATER_POLISH
@@ -42,7 +44,9 @@ from active_tillage48_pond_polish import POLICY as TILLAGE48_POND_POLISH
 from active_tillage48_cauchy_polish import POLICY as TILLAGE48_CAUCHY_POLISH
 from coefficient55_water_polish import POLICY as COEFFICIENT55_WATER_POLISH
 from coefficient55_affine_polish import POLICY as COEFFICIENT55_AFFINE_POLISH
-WATER_POLISH_POLICIES = (ALWAYS_WATER_POLISH, INTERIOR_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH)
+from coefficient58_water_clock import POLICY as COEFFICIENT58_WATER_CLOCK
+from coefficient59_cde_water_clock import POLICY as COEFFICIENT59_CDE_WATER_CLOCK
+WATER_POLISH_POLICIES = (ALWAYS_WATER_POLISH, INTERIOR_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH,COEFFICIENT58_WATER_CLOCK,COEFFICIENT59_CDE_WATER_CLOCK)
 NO_MACRO_FP_FLAGS = ('-ffp-contract=off', '-march=x86-64', '-mtune=generic')
 
 
@@ -1025,10 +1029,22 @@ end module plant_interface""")
     patched=coefficient_polish_build(output,donor_build,project,patched)
     from coefficient55_affine_polish import apply_build as coefficient_affine_build
     patched=coefficient_affine_build(output,donor_build,project,patched)
-    from coefficient56_sorption_polish import apply_build as coefficient_sorption_build
-    patched=coefficient_sorption_build(output,project,patched)
-    from coefficient56_chemical_state import apply_build as coefficient_native_state_build
-    patched=coefficient_native_state_build(output,project,patched)
+    from coefficient58_water_clock import apply_build as calendar_water_build
+    patched=calendar_water_build(output,donor_build,project,patched)
+    from coefficient59_cde_water_clock import apply_build as monthly_cde_water_build
+    patched=monthly_cde_water_build(output,donor_build,project,patched)
+    from coefficient58_cde_source import selected as calendar_cde_selected,apply_build as calendar_cde_build
+    if calendar_cde_selected(project) is not None:
+        patched=calendar_cde_build(output,project,patched)
+    else:
+        from coefficient56_sorption_polish import apply_build as coefficient_sorption_build
+        patched=coefficient_sorption_build(output,project,patched)
+        from coefficient56_chemical_state import apply_build as coefficient_native_state_build
+        patched=coefficient_native_state_build(output,project,patched)
+        from coefficient57_stagnation_polish import apply_build as coefficient_stagnation_build
+        patched=coefficient_stagnation_build(output,project,patched)
+    from mean7_table60_native import apply_build as mean7_build
+    patched=mean7_build(output,reference,project,patched)
     if source_only:
         # Actual production emitters, stopped before the first compiler call.
         # This is evidence eligibility, never a compiled/model PASS or BUILD.
@@ -1172,6 +1188,9 @@ end module plant_interface""")
         if tillage_weather is not None:build_identity['tillage_weather'+str(weather_version)]=tillage_weather
     from implicit_conductivity import metadata as implicit_metadata
     from external_coefficients55 import metadata as coefficient_metadata
+    from mean7_table60_native import metadata as mean7_metadata
+    mean7=mean7_metadata(project)
+    if mean7 is not None:build_identity['mean7_table60']=mean7
     coefficient=coefficient_metadata(project)
     if coefficient is not None:build_identity['external_coefficient55']=coefficient
     from coefficient55_water_polish import metadata as coefficient_polish_metadata
@@ -1183,9 +1202,21 @@ end module plant_interface""")
     from coefficient56_sorption_polish import metadata as coefficient_sorption_metadata
     coefficient_sorption=coefficient_sorption_metadata(project)
     if coefficient_sorption is not None:build_identity['coefficient56_sorption_polish']=coefficient_sorption
+    from coefficient57_stagnation_polish import metadata as coefficient_stagnation_metadata
+    coefficient_stagnation=coefficient_stagnation_metadata(project)
+    if coefficient_stagnation is not None:build_identity['coefficient57_stagnation_polish']=coefficient_stagnation
     from coefficient56_chemical_state import metadata as coefficient_native_state_metadata
     coefficient_native_state=coefficient_native_state_metadata(project)
     if coefficient_native_state is not None:build_identity['coefficient56_native_constitutive_witness']=coefficient_native_state
+    from coefficient58_cde_source import metadata as calendar_cde_metadata
+    calendar_cde=calendar_cde_metadata(project)
+    if calendar_cde is not None:build_identity['coefficient58_calendar_cde']=calendar_cde
+    from coefficient58_water_clock import metadata as calendar_water_metadata
+    calendar_water=calendar_water_metadata(project)
+    if calendar_water is not None:build_identity['coefficient58_water_clock']=calendar_water
+    from coefficient59_cde_water_clock import metadata as monthly_cde_water_metadata
+    monthly_cde_water=monthly_cde_water_metadata(project)
+    if monthly_cde_water is not None:build_identity['coefficient59_cde_water_clock']=monthly_cde_water
     implicit_policy=implicit_metadata(project)
     if implicit_policy is not None:build_identity['implicit_conductivity']=implicit_policy
     from implicit_groundwater_trial import metadata as implicit_trial_metadata
@@ -1777,6 +1808,9 @@ class DailyHost:
                 validate_weather_root=weather_owner.validate_candidate
                 validate_weather_root((current.directory/'macro.bin').read_bytes(),budget,self.project)
         from extended_drainage import enabled as extended_enabled,state_witness as extended_witness,validate_candidate as validate_extended
+        from mean7_table60_native import enabled as mean7_enabled,validate_candidate as validate_mean7
+        if committed and checkpoint and mean7_enabled(self.project):
+            validate_mean7((current.directory/'macro.bin').read_bytes(),budget,self.project)
         if extended_enabled(self.project):
             budget['extended_drainage_state']=extended_witness(response.get('HYBRID_EXTENDED_DRAIN_STATE',[]),self.project,day)
             from extended_drainage import flux_witness as extended_flux_witness

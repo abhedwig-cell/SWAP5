@@ -32,7 +32,7 @@ def validate(bundle, project, identity):
             raise ValueError('Foreign ordinary implicit original output source form')
         form = ('cde' if project.solute else 'water')+('-step' if step else '')
     from coefficient56_chemical import enabled as coefficient_cde_enabled
-    if project.solute and (identity['original_output'].get('native_codec') == 'S5IOC001' or coefficient_cde_enabled(project)):
+    if project.solute and (identity['original_output'].get('native_codec') == 'S5IOC001' or coefficient_cde_enabled(project) and report['boundary']['SWBOTB']==6):
         # The original dense daily CDE route adds private solute output state,
         # but its HeadCalc has the ordinary water trial body, not a subdaily
         # CDE output-clock trial. Bind that choice to actual original inputs.
@@ -49,7 +49,7 @@ def validate(bundle, project, identity):
         from cde_interval_output import active_selection as interval_selection
         from cde_clock_output import active_selection as clock_selection
         interval=interval_selection(project)
-        if interval is not None and clock_selection(project) is None:
+        if interval is not None and clock_selection(project) is None and report['boundary']['SWBOTB']!=1:
             if identity['original_output'].get('cde_interval_output') is not True:
                 raise ValueError('Foreign actual ordinary CDE interval source form')
             form='water'
@@ -61,6 +61,10 @@ def validate(bundle, project, identity):
                           active_ria is not None and not active_ria['heat']):
         form='water'
     source = (Path(bundle)/'headcalc.f90').read_bytes().replace(b'\r\n', b'\n')
+    from coefficient59_cde_water_clock import head_parent as monthly_cde_clock_parent
+    source=monthly_cde_clock_parent(source.decode('cp1252'),project).encode('cp1252')
+    from coefficient58_water_clock import head_parent as calendar_clock_parent
+    source=calendar_clock_parent(source.decode('cp1252'),project).encode('cp1252')
     from coefficient55_water_polish import head_parent as coefficient_head_parent
     source=coefficient_head_parent(source.decode('cp1252'),project).encode('cp1252')
     from coefficient55_affine_polish import head_parent as coefficient_affine_head_parent
