@@ -116,7 +116,12 @@ def observe(profile, build, inputs, probe):
         assert abs(potential-actual-dry-wet) <= 1e-10
         stress.append(dict(day=i+1,actual_root_uptake_cm=actual,potential_root_uptake_cm=potential,drought_reduction_cm=dry,oxygen_reduction_cm=wet))
     assert all(v['actual_root_uptake_cm'] > 0 for v in stress[1:])
-    if kind == 2: assert any(v['oxygen_reduction_cm'] > 0 for v in stress)
+    # Wet WOFOST selects oxygen feedback; the dry corners select drought.
+    # Observe the actual input, not a crop-mode inference about moisture.
+    from mean7_thermal62_archive_science import scalar
+    dry_initial = scalar(actual_inputs['swap.swp'],'GWLI') < -1000
+    if dry_initial: assert any(v['drought_reduction_cm'] > 0 for v in stress)
+    elif kind == 2: assert any(v['oxygen_reduction_cm'] > 0 for v in stress)
     cold = prior['own_cold'][0]
     assert cold['start'] == 2 and cold['end'] == 4 and cold['exact_complete_native'] and cold['origin_unchanged']
     warm = (profile/'trajectory/accepted-column-1-day-4.zip').read_bytes()
@@ -126,6 +131,7 @@ def observe(profile, build, inputs, probe):
     return dict(status='INDEPENDENT_ACTIVE_CROP_ROOT_NATIVE_DIMENSIONAL_THERMAL_UPTAKE_EVENT_AND_COLD_PASS',
                 actual_model_producer=prior['actual_source'], actual_BUILD_sha256=H(br), crop_type=kind,
                 observations=observations, actual_output_uptake_and_stress=stress,
+                selected_stress='drought' if dry_initial else 'oxygen' if kind==2 else 'measured_no_reduction_in_wet_simple_fixture',
                 complete_native_cold_event_endpoint_exact=True, compiler_executions=0, model_executions=0,
                 whole_oxygen_physics='NOT_QUALIFIED', heat_energy_PDE_equivalence='NOT_QUALIFIED',
                 historical_field_calibration=False, canonical_admission=False)
