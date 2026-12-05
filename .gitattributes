@@ -435,3 +435,6 @@ integration/f-ci/nomacro-complete01/TILLAGE_COUPLED36_ADMISSION_RAW_V1.json -tex
 reference/swap-4.3.1/patches/NOMACRO-TILLAGE-TEXTURE-01/reference-tillage.f90 -text
 integration/f-ci/nomacro-complete01/TILLAGE_HYDRAULIC37_MERGE_RECEIPT_V1.json -text
 integration/f-ci/nomacro-complete01/TILLAGE_HYDRAULIC37_ADMISSION_RAW_V1.json -text
+
+# Preserve the exact CRLF bytes of the independently executed thermal65 custody reader.
+tests/nomacro_drainage/mean7_thermal_boundary65_archive_science.py -text -eol
