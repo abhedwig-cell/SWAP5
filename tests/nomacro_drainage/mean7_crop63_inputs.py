@@ -10,7 +10,7 @@ STEM='SWKMEAN62_ORIGINAL_LABELLED_THERMAL_INPUTS_SOURCE_REFUSALS_AND_SOURCE_INTE
 PARENT='b55c81c0e1f9a23c02f519f166abfbf492c02b8f'
 ADMISSION='44a2e914324fe3fdf5cc211ba38664fcde7accda'
 CONTROL='mean7-crop-reference.json';H=lambda b:hashlib.sha256(b).hexdigest()
-BASES=[('simple-ordinary-analytical-dry','simple','ordinary','analytical',-1500.0),('simple-log81-numerical-wet','simple','log81','numerical',None),('wofost-ordinary-numerical-wet','wofost','ordinary','numerical',None),('wofost-log81-numerical-dry','wofost','log81','numerical',-1500.0)]
+BASES=[('simple-ordinary-analytical-dry','simple','ordinary','analytical',-7000.0),('simple-log81-numerical-wet','simple','log81','numerical',None),('wofost-ordinary-numerical-wet','wofost','ordinary','numerical',None),('wofost-log81-numerical-dry','wofost','log81','numerical',-7000.0)]
 CROPS={'simple':('reference/swap-4.3.1/projects/1.hupselbrook/maize.crp','maize.crp',1,'SWGERM',2,'original-simple-crop-v1','2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33'),'wofost':('reference/swap-4.3.1/projects/2.grassgrowth/grass.crp','grass.crp',2,'SWTSUM',1,'corrected-root-mass-concentration-kg-m3-mean7-v1','d7caaba0c75ff39c3637469840210b22eeec13045974e6c7199c2d63a566a616')}
 def scalar(text,key,value):
  pattern=r'(?m)^([ \t]*'+key+r'[ \t]*=[ \t]*)[^!\r\n]+'

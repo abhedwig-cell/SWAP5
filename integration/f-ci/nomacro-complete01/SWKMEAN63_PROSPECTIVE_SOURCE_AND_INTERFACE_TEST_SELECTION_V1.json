@@ -72,5 +72,20 @@
     "coherent_bad_WOFOST_native_states_originally_accepted": 2,
     "current_bad_WOFOST_native_states_refused": 2,
     "old_qualified_periods_reexecuted": 0
+  },
+  "dry_stress_fixture_revision": {
+    "original_input_manifest": "7d36a034407cdbc883140460a680784cf6bce174b2b2ddf9dae51540216e8fab",
+    "original_selected_GWLI_cm": -1500,
+    "original_observed_result": "First simple ordinary analytic dry primary and exact native/output cold PASS but zero drought-reduction; required activity assertion failed. Retain four new primary days as original stress-inactive counterexample, not as qualified stress.",
+    "new_selected_GWLI_cm": -7000,
+    "original_allowed_GWLI_range_cm": [
+      -10000,
+      100
+    ],
+    "original_crop_HLIM4_cm": -8000,
+    "unchanged": "Original soil, mean7 tables, weather, crop thresholds and compensation policy; wet fixtures byte-identical",
+    "qualification": "Only actual measured uptake/reduction qualifies; no assumption from GWLI label",
+    "new_stress_inactive_counterexample_primary_days": 4,
+    "new_dataset": "Separate mean7-crop63-inputs-v2; original v1 remains unchanged"
   }
 }
