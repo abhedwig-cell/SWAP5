@@ -1,0 +1,137 @@
+{
+  "status": "WINDOWS_B67_BOUNDED_SNOW_EVENT_CACHE_NATIVE_INTERFACE_OBSERVATIONS_PASS_PORTABLE_AND_ADMISSION_PENDING",
+  "actual_retention_source": "5fd10a0acefce204d5f5b7cf4ea73a1d57794385",
+  "contexts": [
+    {
+      "optimization": "O0",
+      "kind": "water",
+      "actual_model_producer": "8f1ec63513c1e5d2e47661883c67dfe2f7c4a171",
+      "actual_compile_source": "402fa8552857ae5d9d67708ff91080a823157d25",
+      "actual_BUILD_sha256": "6f58842d282aa252166e4f798839da83f537cfa8572181419f77158df38f6d7a",
+      "original_profile_sha256": "1d328187cf38906cf0c85771902d37fb87c79a5d33cc4a351de1f7952d8227ae",
+      "independent_science_sha256": "cf0145c8374514efd4fe01f5fa39ad71819a0ca7b397c15a3247936b54bac5dc",
+      "water": {
+        "primary_days": 4,
+        "daily_max_cm": "1.0472707212307893E-14",
+        "every_prefix_max_cm": "1.7759629627017893E-14"
+      },
+      "CDE": null,
+      "new_primary_days": 4,
+      "own_cold_windows": 1,
+      "actual_snow_end_cm": [
+        0.0,
+        0.4,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "optimization": "O0",
+      "kind": "cde",
+      "actual_model_producer": "8f1ec63513c1e5d2e47661883c67dfe2f7c4a171",
+      "actual_compile_source": "8f1ec63513c1e5d2e47661883c67dfe2f7c4a171",
+      "actual_BUILD_sha256": "0fac9b3fe41e1e8909e47687321c63783a5d1c2ae35da7d1fe46bb8f46692dfc",
+      "original_profile_sha256": "007b9b2b2d3b07a9c3540adde18a689afe17fa9c65d3118e0fd4d6520e8f3aed",
+      "independent_science_sha256": "cf3c1e7e76bcd2f86a100e5f28253dbfca8113f4cecb8a2b19d7edee6fdd2ae8",
+      "water": {
+        "primary_days": 4,
+        "daily_max_cm": "1.0472707212307893E-14",
+        "every_prefix_max_cm": "1.7759629627017893E-14"
+      },
+      "CDE": {
+        "daily_max_mg_cm2": "1.3873844828684E-16",
+        "every_prefix_max_mg_cm2": "2.729389780173421E-16"
+      },
+      "new_primary_days": 4,
+      "own_cold_windows": 1,
+      "actual_snow_end_cm": [
+        0.0,
+        0.4,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "optimization": "O2",
+      "kind": "water",
+      "actual_model_producer": "8f1ec63513c1e5d2e47661883c67dfe2f7c4a171",
+      "actual_compile_source": "8f1ec63513c1e5d2e47661883c67dfe2f7c4a171",
+      "actual_BUILD_sha256": "4c88e4460104f45101f8eb32eb074a945dca2194017b09173d4f45c0835a2a85",
+      "original_profile_sha256": "24afd3c6d9e4bc60a74fc4a219d4bd5912b9334e564a91bd9a68932f226c5c3d",
+      "independent_science_sha256": "7e9c291011e92c6c4dff4caa682e1d166b3b6b2485db81596dac854080822faa",
+      "water": {
+        "primary_days": 4,
+        "daily_max_cm": "1.0472707212307893E-14",
+        "every_prefix_max_cm": "1.7759629627017893E-14"
+      },
+      "CDE": null,
+      "new_primary_days": 4,
+      "own_cold_windows": 1,
+      "actual_snow_end_cm": [
+        0.0,
+        0.4,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "optimization": "O2",
+      "kind": "cde",
+      "actual_model_producer": "8f1ec63513c1e5d2e47661883c67dfe2f7c4a171",
+      "actual_compile_source": "8f1ec63513c1e5d2e47661883c67dfe2f7c4a171",
+      "actual_BUILD_sha256": "92d1eeb493dd952af4b159e27d76f1b2f4109a02238cf114f6c545b5f3d5de21",
+      "original_profile_sha256": "c37d64f83d0dd93dd4f2fb81018a938d4fde3923d80047cb9b58192305fd7828",
+      "independent_science_sha256": "ccc28a02df2a72e750d4b23683dd2c7ab52fc052050b58ca6de6244f87bb3591",
+      "water": {
+        "primary_days": 4,
+        "daily_max_cm": "1.0472707212307893E-14",
+        "every_prefix_max_cm": "1.7759629627017893E-14"
+      },
+      "CDE": {
+        "daily_max_mg_cm2": "1.3873844828684E-16",
+        "every_prefix_max_mg_cm2": "2.729389780173421E-16"
+      },
+      "new_primary_days": 4,
+      "own_cold_windows": 1,
+      "actual_snow_end_cm": [
+        0.0,
+        0.4,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "optimization": "O0",
+      "kind": "water",
+      "compiled_footer_refusals": 29,
+      "public_early_footer_refusals": 29,
+      "compiled_cache_or_root_refusals": 8
+    },
+    {
+      "optimization": "O2",
+      "kind": "cde",
+      "compiled_footer_refusals": 29,
+      "public_early_footer_refusals": 29,
+      "compiled_cache_or_root_refusals": 6
+    }
+  ],
+  "new_primary_days": 16,
+  "own_cold_windows": 4,
+  "readonly_native_initializations": 12,
+  "readonly_native_compile_link_commands": 8,
+  "compiled_footer_refusals": 58,
+  "public_early_footer_refusals": 58,
+  "compiled_cache_or_root_refusals": 14,
+  "old_qualified_periods_reexecuted": 0,
+  "original_failed_pre_model_guard_refusal_retained": true,
+  "original_successful_build_reused_without_recompilation": true,
+  "original_source_compile_reader_roles_separate": true,
+  "new_physical_inventory": false,
+  "new_equation": false,
+  "whole_heat_PDE_qualified": false,
+  "whole_scientific_status": "NOT_QUALIFIED",
+  "canonical_admission": false,
+  "excluded_SWTILL1_SWBOTB9_model_or_negative_selections": 0
+}

@@ -72,9 +72,16 @@ def validate_candidate(raw,receipt,project,selected):
         raise ValueError('Invalid water Snow groundwater hydraulic carry')
     if list(values[:n])!=receipt.get('pressure_head_cm') or values[-2]!=receipt.get('groundwater_cm') or values[-1]!=receipt.get('stock_end_cm',[None])[0]:
         raise ValueError('Actual water Snow groundwater hydraulic receipt differs')
+    payload_end=len(raw)
+    if selected.get('mean7_snow67'):
+        from mean7_snow67 import project_selection
+        from mean7_table60_native import validate_candidate as validate_mean7,FOOTER
+        if project_selection(project) is None:raise ValueError('Foreign mean7 Snow67 root owner')
+        validate_mean7(raw,receipt,project)
+        payload_end-=FOOTER.size
     root_header=(2,n,0,1,selected['swhyst'],1,selected['swkimpl'],0)
-    if struct.unpack_from('<8i',raw,len(raw)-96)!=root_header or struct.unpack_from('<8i',raw,len(raw)-64)!=root_header:
+    if struct.unpack_from('<8i',raw,payload_end-96)!=root_header or struct.unpack_from('<8i',raw,payload_end-64)!=root_header:
         raise ValueError('Foreign water Snow groundwater root domain')
-    rates=struct.unpack_from('<2d',raw,len(raw)-32)
-    if not all(map(math.isfinite,rates)) or rates!=struct.unpack_from('<2d',raw,len(raw)-16):
+    rates=struct.unpack_from('<2d',raw,payload_end-32)
+    if not all(map(math.isfinite,rates)) or rates!=struct.unpack_from('<2d',raw,payload_end-16):
         raise ValueError('Invalid water Snow groundwater root witness')

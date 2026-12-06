@@ -1,5 +1,42 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Current authority and bounded Snow67 science (2026-12-06)
+
+Canonical crop/boundary66 is admitted at
+`eb778d199e00657812c506381ec7f8a569863f6f` (PR1862), with actual C/S/M
+PUBLIC and ordinary PUBLICATION executions and38 original successful HTTP logs.
+Its admission data is `076d4bab0e510d51cc36af163ec26a361456d5b6`.
+The earlier dated sections below retain their original evidence roles.
+
+New Snow67 independently verifies eight Windows/Ubuntu O0/O2 contexts:
+32 unique primary days, eight exact complete-native/original-output cold windows,
+24 restored native observations,816 temperature-node observations and408 CDE
+node laws. The selected scope is explicit mean7, Snow1/Frost0, numerical heat2,
+analytical hydraulics, crop0, drainage1/prescribed groundwater1, water and
+conservative CDE. Labelled synthetic snow accumulation is followed by melt
+across the day2-to4 cold boundary; it is not field calibration.
+
+Original compiled/public footer refusals total116 each, with28 compiled cache/root
+refusals. Two Windows public contexts preserve16 endpoints and eight separate
+one-day interface trials, including discard, exact replay, accept and disk recovery.
+The [bounded qualification receipt](https://github.com/abhedwig-cell/SWAP5/blob/4d490938b48be73eefd9c1a3ecff678a5e4fdbfe/integration/f-ci/nomacro-complete01/SWKMEAN67_SCIENTIFIC_QUALIFICATION_V1.json)
+binds the actual source/build/input/native/reader roles and preserved original
+observer failures. Snow67 canonical C/S/M admission remains pending.
+
+Functional completion remains `PARTIAL_DENOMINATOR_UNKNOWN`; whole scientific
+status remains `NOT_QUALIFIED`; release scope remains the fixed named RC3 profiles.
+`SWTILL=1` with `SWBOTB=9` is excluded with zero model or negative selections.
+No whole heat PDE, WOFOST/oxygen or universal inner rollback qualification is claimed.
+
+Original Windows B bytes are retained in data
+`1ec22cb1a5f665b43d2213f70debd04b2f85b0c4`; actual Ubuntu run47581372016
+executed source `20139cd3e2906f995355e55abccaefc60bf5d3e0`. Exact original
+HTTP artifacts and Windows public transactions are retained in data
+`6a10ff45330125040dd5efb8df9566e79ddbd436`. Independent science and true66
+admission reads are retained in `4d490938b48be73eefd9c1a3ecff678a5e4fdbfe`.
+Original compile/model/reader actors remain distinct, including the recovered
+pre-model source-guard refusal and the two post-model archive-observer corrections.
+
 ## Bounded crop/boundary66 four-host science; admission pending (2026-12-05)
 
 Independent actual Git-archive reads passed all480 contexts,1920 unique primary
@@ -2610,3 +2647,26 @@ Qualification receipt: integration/f-ci/nomacro-complete01/COEFFICIENT57_QUALIFI
 Process57 canonical admission completed: PR1850, actual merge e3ec4954002fdb4e2e33f6315ccd156981a76cdf. Receipt COEFFICIENT57_MERGE_RECEIPT_V1.json is retained in data244933cbd6c15ba454f34bb7332114f684400ae6, SHA2568eb6c37a1d5031a4cf7d85905c6c8aedb988f7058891db10fac04c11553544fe. Actual C/S/M PUBLIC and ordinary Python PUBLICATION gates pass; 15 PR workflows/30 original job logs and4 canonical workflows/5 original job logs pass, with genuine signed C/S/M source/tree custody. Earlier pending records remain point-in-time observations. The bounded1830-day/88-cold selection is admitted; global functional denominator and whole scientific equivalence remain unknown/not qualified, and fixed RC3 scope is unchanged.
 
 Calendar58 begins from that genuine canonical parent. Its descriptor is present but not dispatched or scientifically qualified. Prospective selectionV2 distinguishes monthly/regular output bookkeeping from NPRINTDAY-dependent physical timestep subdivision; FLPRINTDT remains explicitly date gated. New native/event/public interface tests are required before admission. No58 compiler or model executions have occurred. SWTILL1/SWBOTB9 remains excluded.
+
+## Current mean7 crop/boundary66 admission and prospective67 evidence
+
+Actual canonical source `eb778d199e00657812c506381ec7f8a569863f6f` is admitted
+by PR1862. `SWKMEAN66_MERGE_RECEIPT_V1.json` has SHA256
+`2ee957f3aadaa9ff05ce5a871bbc7349ac7655a0b2bda16cdef76f9ffc2ab6b6` in data
+`076d4bab0e510d51cc36af163ec26a361456d5b6`. The original qualified science
+remains at `7e108df2f6e241126fefa564acb3928bc8c49b8e`, with its original
+pending-admission role preserved. The final receipt reads genuine signed C/S/M,
+all six local gates,38 original successful HTTP job logs,137 accepted raw parts
+(6003759264 bytes) and separate original failures. No old producer or reader is
+renamed to the new HEAD.
+
+Prospective67 data `92fc7391c16910fc063bc4736a53882b38d95884` preserves
+`SWKMEAN67_ORIGINAL_FROST_MEAN7_PARAMETER_INTERFACE_A_OBSERVATION_V1.json`
+(SHA2569438641b2f34cd0509308df5070f29d1d0efce02c7c7b2b73ab7dd6a572738c8).
+Its warm original model source remains0665a719; probe compilation sources85c644c7
+andb79986af and the original failed O0 observer retain separate roles. Four
+compile/link commands and two zero-day initializations establish only the stated
+function-parameter observation, with zero primary days. No active-Frost or Snow
+application admission follows from it. All paths above are under
+`integration/f-ci/nomacro-complete01/`.
+

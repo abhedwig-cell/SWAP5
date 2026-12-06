@@ -35,16 +35,24 @@ def selection(project):
     precision=one('NUM_DECIMALS',5) if fmt else None
     if not 1<=npd<=1440 or monthly not in (0,1) or fmt not in (0,1,2,3) or dates not in (0,1) or reset not in (0,1) or not 0<=requested<=366 or precision is not None and not 5<=precision<=12:
         raise ValueError('Invalid water Snow groundwater output domain')
-    return dict(groundwater_snow_water_output=True,thermal_output=True,thermal_calendar=True,
+    selected=dict(groundwater_snow_water_output=True,thermal_output=True,thermal_calendar=True,
         thermal_clock=step or npd>1,thermal_step=step,thermal_reset=step and bool(reset),kind='water',
         swsnow=1,swhea=1,swcalt=2,swfrost=0,swdra=s['SWDRA'],swhyst=s['SWHYST'],et=one('SWCFBS'),
         swkimpl=s['SWKIMPL'],swbotb=1,swcsv=fmt,nprintday=npd,swmonth=monthly,swodat=dates,swres=reset,
         requested_period=requested,period=1 if step or npd>1 else requested,flprintdt=step,
         groups=one('INLIST_CSV',quoted=True) if fmt else None,num_decimals=precision)
+    if s.get('SWKMEAN')==7:
+        from mean7_snow67 import project_selection
+        if project_selection(project) is None:raise ValueError('Missing mean7 Snow67 owner')
+        selected['mean7_snow67']=True
+    return selected
 
 
 def codec(selected):
     if not selected.get('groundwater_snow_water_output'):raise ValueError('Foreign water Snow groundwater output')
+    if selected.get('mean7_snow67'):
+        from mean7_table60_native import MAGIC
+        return MAGIC
     kind='R' if selected['flprintdt'] and selected['swres'] else 'P' if selected['flprintdt'] else 'C' if selected['nprintday']>1 else 'I'
     return ('S5WG'+kind+f"{selected['swkimpl']:03d}").encode()
 

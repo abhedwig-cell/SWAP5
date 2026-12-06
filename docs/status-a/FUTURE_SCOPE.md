@@ -1,5 +1,41 @@
 # SWAP5 deliberate future scope after Status-A
 
+## Current authority and bounded Snow67 science (2026-12-06)
+
+Canonical crop/boundary66 is admitted at
+`eb778d199e00657812c506381ec7f8a569863f6f` (PR1862), with actual C/S/M
+PUBLIC and ordinary PUBLICATION executions and38 original successful HTTP logs.
+Its admission data is `076d4bab0e510d51cc36af163ec26a361456d5b6`.
+The earlier dated sections below retain their original evidence roles.
+
+New Snow67 independently verifies eight Windows/Ubuntu O0/O2 contexts:
+32 unique primary days, eight exact complete-native/original-output cold windows,
+24 restored native observations,816 temperature-node observations and408 CDE
+node laws. The selected scope is explicit mean7, Snow1/Frost0, numerical heat2,
+analytical hydraulics, crop0, drainage1/prescribed groundwater1, water and
+conservative CDE. Labelled synthetic snow accumulation is followed by melt
+across the day2-to4 cold boundary; it is not field calibration.
+
+Original compiled/public footer refusals total116 each, with28 compiled cache/root
+refusals. Two Windows public contexts preserve16 endpoints and eight separate
+one-day interface trials, including discard, exact replay, accept and disk recovery.
+The [bounded qualification receipt](https://github.com/abhedwig-cell/SWAP5/blob/4d490938b48be73eefd9c1a3ecff678a5e4fdbfe/integration/f-ci/nomacro-complete01/SWKMEAN67_SCIENTIFIC_QUALIFICATION_V1.json)
+binds the actual source/build/input/native/reader roles and preserved original
+observer failures. Snow67 canonical C/S/M admission remains pending.
+
+Functional completion remains `PARTIAL_DENOMINATOR_UNKNOWN`; whole scientific
+status remains `NOT_QUALIFIED`; release scope remains the fixed named RC3 profiles.
+`SWTILL=1` with `SWBOTB=9` is excluded with zero model or negative selections.
+No whole heat PDE, WOFOST/oxygen or universal inner rollback qualification is claimed.
+
+Snow67 does not establish active mean7/Frost equivalence. Original RFCP reduces
+nodal conductivity, while original mean7 selects an immutable head/head/boundary
+matrix independently of supplied nodal conductivities. The preserved parameter
+observation is a reference-interface question, not a new freezing law or an ice
+inventory. Other Snow/mean7 crop, AGE and lower-boundary compositions require their
+own dependency-based closure; no whole-migration denominator is inferred from
+lexical reader/guard counts or the older family table.
+
 ## Bounded crop/boundary66 four-host science; admission pending (2026-12-05)
 
 Independent actual Git-archive reads passed all480 contexts,1920 unique primary
@@ -117,3 +153,15 @@ Post-Status-A additions are recorded in [Post-Status-A current canonical state](
 Future design documents may describe some of these areas in more detail. Such design intent must not be cited as evidence that the functionality is present or admitted now. When future work is admitted, update the current Status-A successor authority and traceability map rather than retroactively rewriting historical documents.
 
 See [SWAP5 Status-A current status](CURRENT_STATUS.md) for the admitted current boundary.
+
+## Active original mean7 Snow interface work after canonical66
+
+Work67 is an active source/state/forcing composition investigation, not a general
+restructuring or blanket requalification. Its original-function Frost observation
+requires a separate reference contract; no reduction formula, ice inventory,
+whole heat/PDE claim or automatic original-defect exclusion is introduced.
+Independent Snow work continues using existing complete state owners, with new
+B/C periods selected only after the actual interface delta is established.
+SWTILL1 with SWBOTB9 is explicitly excluded by the user and is not migration
+backlog; it selects zero model and negative periods.
+
