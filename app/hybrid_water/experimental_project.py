@@ -457,9 +457,13 @@ def load(directory, *, time_step_policy=None, solute_step_policy=None, soil_tabl
     if age_irrigation_source:report={**report,'age_irrigation_source_policy':'original-fixed-current-irrigation-age-days-v1'}
     if age_direct_soil_source:report={**report,'age_direct_soil_source_policy':'original-fixed-direct-soil-age-transport-then-input-v1'}
     from daily_host import ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH,COEFFICIENT58_WATER_CLOCK,COEFFICIENT59_CDE_WATER_CLOCK
+    from mean7_irrigation70_water_polish import POLICY as MEAN7_IRRIGATION70_WATER_POLISH
     polish = ALWAYS_WATER_POLISH if water_polish_policy is None else water_polish_policy
-    if polish not in (ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH,COEFFICIENT58_WATER_CLOCK,COEFFICIENT59_CDE_WATER_CLOCK):
+    if polish not in (ALWAYS_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH,COEFFICIENT58_WATER_CLOCK,COEFFICIENT59_CDE_WATER_CLOCK,MEAN7_IRRIGATION70_WATER_POLISH):
         raise ValueError('Unknown experimental water polishing policy')
+    if polish==MEAN7_IRRIGATION70_WATER_POLISH:
+        from mean7_irrigation70 import selection as irrigation70_selection
+        if irrigation70_selection(directory,original_output=original_output) is None:raise ValueError('Irrigation70 polishing requires its explicit original mean7 fixed-irrigation domain')
     if polish == RIA12_WATER_POLISH:
         from ria12_water_polish import selection as polish_selection
         polish_selection(directory, original_output)

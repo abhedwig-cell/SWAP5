@@ -1,0 +1,101 @@
+{
+  "status": "INDEPENDENT_ORIGINAL_SEVEN_DAY_PILOT_DAILY_PASS_CUMULATIVE_PREFIX_FAILURE_NOT_QUALIFIED",
+  "actual_original_model_source": "d875e52e03cdc170f6411acc92475c50486fc798",
+  "actual_BUILD_sha256": "7796011024e7a313575688ee45c13dbf46ce731c5a0326a9ef22c2aadfa0181c",
+  "original_profile_sha256": "4dc11787998eb576a08ffdb335459dd4dbd531cf9286d127db762bdd1482aca2",
+  "original_daily_jsonl_sha256": "dbeaf599c879390fc0093cb621527a2f13663102f2bacf90a9e9e57f0ae2a97e",
+  "original_primary_model_days": 7,
+  "original_primary_model_seconds": 398.57412840006873,
+  "original_cold_windows_executed": 0,
+  "original_early_report_status_preserved": "FAILED_SELECTED_FIXED_IRRIGATION70_PILOT_ORIGINAL_ROLES_RETAINED_NOT_QUALIFIED",
+  "daily_and_prefix_rows": [
+    {
+      "day": 1,
+      "daily_water_cm": "-8.2622318E-11",
+      "cumulative_prefix_water_cm": "-8.2622318E-11",
+      "daily_within_1e10": true,
+      "prefix_within_1e10": true,
+      "kernel_residual_cm": "8.262079909115982E-11",
+      "measured_irrigation_cm": "0.0"
+    },
+    {
+      "day": 2,
+      "daily_water_cm": "7.365317E-12",
+      "cumulative_prefix_water_cm": "-7.5257001E-11",
+      "daily_within_1e10": true,
+      "prefix_within_1e10": true,
+      "kernel_residual_cm": "-7.366551812992839E-12",
+      "measured_irrigation_cm": "2.3999999999999937"
+    },
+    {
+      "day": 3,
+      "daily_water_cm": "-3.7204863E-11",
+      "cumulative_prefix_water_cm": "-1.12461864E-10",
+      "daily_within_1e10": true,
+      "prefix_within_1e10": false,
+      "kernel_residual_cm": "3.720893038128281E-11",
+      "measured_irrigation_cm": "0.0"
+    },
+    {
+      "day": 4,
+      "daily_water_cm": "5.107730E-11",
+      "cumulative_prefix_water_cm": "-6.1384564E-11",
+      "daily_within_1e10": true,
+      "prefix_within_1e10": true,
+      "kernel_residual_cm": "-5.1084525498623634E-11",
+      "measured_irrigation_cm": "0.0"
+    },
+    {
+      "day": 5,
+      "daily_water_cm": "9.986716E-11",
+      "cumulative_prefix_water_cm": "3.8482596E-11",
+      "daily_within_1e10": true,
+      "prefix_within_1e10": true,
+      "kernel_residual_cm": "-9.986322879740328E-11",
+      "measured_irrigation_cm": "1.1999999999999968"
+    },
+    {
+      "day": 6,
+      "daily_water_cm": "9.982581E-11",
+      "cumulative_prefix_water_cm": "1.38308406E-10",
+      "daily_within_1e10": true,
+      "prefix_within_1e10": false,
+      "kernel_residual_cm": "-9.982577264810999E-11",
+      "measured_irrigation_cm": "0.0"
+    },
+    {
+      "day": 7,
+      "daily_water_cm": "9.9839236E-11",
+      "cumulative_prefix_water_cm": "2.38147642E-10",
+      "daily_within_1e10": true,
+      "prefix_within_1e10": false,
+      "kernel_residual_cm": "-9.984432725040904E-11",
+      "measured_irrigation_cm": "0.0"
+    }
+  ],
+  "whole_original_source_A_HeadCalc_LF_hashes": {
+    "actual-mean7-postimage-v1/c0/bundle/headcalc.f90": "e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f",
+    "actual-mean7-postimage-v1/c1/bundle/headcalc.f90": "e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f",
+    "actual-mean7-postimage-v1/c10/bundle/headcalc.f90": "e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f",
+    "actual-mean7-postimage-v1/c11/bundle/headcalc.f90": "e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f",
+    "actual-mean7-postimage-v1/c12/bundle/headcalc.f90": "e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f",
+    "actual-mean7-postimage-v1/c13/bundle/headcalc.f90": "e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f",
+    "actual-mean7-postimage-v1/c14/bundle/headcalc.f90": "e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f",
+    "actual-mean7-postimage-v1/c15/bundle/headcalc.f90": "e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f",
+    "actual-mean7-postimage-v1/c16/bundle/headcalc.f90": "e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f",
+    "actual-mean7-postimage-v1/c17/bundle/headcalc.f90": "e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f",
+    "actual-mean7-postimage-v1/c2/bundle/headcalc.f90": "e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f",
+    "actual-mean7-postimage-v1/c3/bundle/headcalc.f90": "e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f",
+    "actual-mean7-postimage-v1/c4/bundle/headcalc.f90": "e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f",
+    "actual-mean7-postimage-v1/c5/bundle/headcalc.f90": "e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f",
+    "actual-mean7-postimage-v1/c6/bundle/headcalc.f90": "e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f",
+    "actual-mean7-postimage-v1/c7/bundle/headcalc.f90": "e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f",
+    "actual-mean7-postimage-v1/c8/bundle/headcalc.f90": "e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f",
+    "actual-mean7-postimage-v1/c9/bundle/headcalc.f90": "e8693175f3c0497d83fa9a59868250d4c0b76ca4e8a88de8d825ae5c25f6255f"
+  },
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "scientific_qualification": false,
+  "canonical_admission": false,
+  "original_failure_rewritten": false
+}

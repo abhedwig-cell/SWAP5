@@ -7,7 +7,7 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 def main():
  p=argparse.ArgumentParser()
  for name in ('inputs','reference','output','report'):p.add_argument('--'+name,required=True,type=Path)
- p.add_argument('--parent-mean2',action='store_true');a=p.parse_args()
+ p.add_argument('--parent-mean2',action='store_true');p.add_argument('--water-polish-policy',default='strict-water-always-polish-v1');a=p.parse_args()
  g=lambda *v:subprocess.check_output(['git',*v],cwd=R)
  head=g('rev-parse','HEAD').decode().strip();assert not g('status','--porcelain=v1','--untracked-files=all','--ignored')
  assert a.output.is_dir() and not list(a.output.iterdir()) and not a.report.exists()
@@ -35,7 +35,7 @@ def main():
      dest=case/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
    row=dict(name=item['name'],kind=item['kind'],irtype=item['irtype'],external=item['external']);q['contexts'].append(row);started=time.perf_counter()
    try:
-    project=load(case,original_output=True,soil_table_policy='original-tspack-v1',water_polish_policy='strict-water-always-polish-v1')
+    project=load(case,original_output=True,soil_table_policy='original-tspack-v1',water_polish_policy=a.water_polish_policy)
     bundle=target/'bundle';bundle.mkdir()
     emitted=daily_host.build(a.reference,bundle,budget_retry=True,runtime_checkpoint=True,kernel_opt='O0',donor_opt='O0',project=project,source_only=True)
     assert emitted['actual_head']==head and emitted['compiler_executions']==emitted['model_executions']==0

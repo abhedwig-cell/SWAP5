@@ -13,8 +13,9 @@ def selection(project):
  if not project.input_directory or project.macro:return None
  q=describe(project.input_directory,original_output=project.original_output)
  if q is None:return None
+ from mean7_irrigation70_water_polish import compatible_policy
  if (project.solute or project.age or project.time_step_policy!='original-adaptive-day-seed-v1'
-     or project.soil_table_policy!='original-tspack-v1' or project.water_polish_policy!='strict-water-always-polish-v1'):
+     or project.soil_table_policy!='original-tspack-v1' or not compatible_policy(project)):
   raise ValueError('Foreign mean7 first native/numerical composition')
  return q
 

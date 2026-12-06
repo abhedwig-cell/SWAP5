@@ -510,6 +510,9 @@ def validate_bundle(bundle, reference, project):
         raise ValueError('Foreign corrected root mass reference; rebuild without rebinding')
     if not project.macro and identity.get('water_polish_policy') != project.water_polish_policy:
         raise ValueError('Bundle strict-water polishing policy differs; rebuild without rebinding checkpoints')
+    from mean7_irrigation70_water_polish import metadata as irrigation70_polish_metadata,validate_sources as validate_irrigation70_polish
+    if identity.get('mean7_irrigation70_water_polish')!=irrigation70_polish_metadata(project):raise ValueError('Foreign explicit irrigation70 water polishing policy source; rebuild without rebinding')
+    validate_irrigation70_polish(bundle,project)
     from ria12_aquifer_stock_precision_v2 import POLICY as STOCK_V2_POLICY, metadata as stock_v2_metadata
     if project.water_polish_policy == STOCK_V2_POLICY:
         if identity.get('ria12_aquifer_stock_precision_v2') != stock_v2_metadata(project):

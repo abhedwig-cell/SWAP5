@@ -46,7 +46,8 @@ from coefficient55_water_polish import POLICY as COEFFICIENT55_WATER_POLISH
 from coefficient55_affine_polish import POLICY as COEFFICIENT55_AFFINE_POLISH
 from coefficient58_water_clock import POLICY as COEFFICIENT58_WATER_CLOCK
 from coefficient59_cde_water_clock import POLICY as COEFFICIENT59_CDE_WATER_CLOCK
-WATER_POLISH_POLICIES = (ALWAYS_WATER_POLISH, INTERIOR_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH,COEFFICIENT58_WATER_CLOCK,COEFFICIENT59_CDE_WATER_CLOCK)
+from mean7_irrigation70_water_polish import POLICY as MEAN7_IRRIGATION70_WATER_POLISH
+WATER_POLISH_POLICIES = (ALWAYS_WATER_POLISH, INTERIOR_WATER_POLISH, RIA12_WATER_POLISH, RIA12_AQUIFER_STOCK_PRECISION_V2, TILLAGE48_WATER_POLISH, TILLAGE48_POND_POLISH, TILLAGE48_CAUCHY_POLISH,COEFFICIENT55_WATER_POLISH,COEFFICIENT55_AFFINE_POLISH,COEFFICIENT58_WATER_CLOCK,COEFFICIENT59_CDE_WATER_CLOCK,MEAN7_IRRIGATION70_WATER_POLISH)
 NO_MACRO_FP_FLAGS = ('-ffp-contract=off', '-march=x86-64', '-mtune=generic')
 
 
@@ -1003,6 +1004,9 @@ end module plant_interface""")
     patched=ria12_water_polish_build(output,donor_build,project,patched)
     from active_tillage48_water_polish import apply_build as tillage_water_polish_build
     patched=tillage_water_polish_build(output,project,patched)
+    from mean7_irrigation70_water_polish import apply_build as irrigation70_water_polish_build
+    if project.water_polish_policy==MEAN7_IRRIGATION70_WATER_POLISH and (not strict_water or not budget_retry):raise ValueError('Irrigation70 polishing requires complete original strict-water budget control')
+    patched=irrigation70_water_polish_build(output,project,patched)
     from active_tillage48_pond_polish import apply_build as tillage_pond_polish_build
     patched=tillage_pond_polish_build(output,project,patched)
     from active_tillage48_cauchy_polish import apply_build as tillage_Cauchy_polish_build
@@ -1190,6 +1194,9 @@ end module plant_interface""")
     from external_coefficients55 import metadata as coefficient_metadata
     from mean7_dispatch61 import metadata as mean7_metadata
     mean7=mean7_metadata(project)
+    from mean7_irrigation70_water_polish import metadata as irrigation70_polish_metadata
+    irrigation70_polish=irrigation70_polish_metadata(project)
+    if irrigation70_polish is not None:build_identity['mean7_irrigation70_water_polish']=irrigation70_polish
     if mean7 is not None:build_identity['mean7_constituents61' if project.solute or project.age else 'mean7_table60']=mean7
     from mean7_crop63 import project_selection as crop63_selection
     crop63=crop63_selection(project)
