@@ -40,19 +40,27 @@ def metadata(project):
  if not project.solute or not enabled(project):return None
  import coefficient56_chemical_state as previous
  from mean7_constituents61_sorption_polish import metadata as inverse_metadata
- return dict(policy='original-mean7-CDE61-read-only-native-constitutive-witness-v1',backend_sha256=H(Path(__file__).read_bytes()),original_checked_witness_sha256=H(Path(previous.__file__).read_bytes()),whole_original_CDE_parent_LF_sha256=PARENT,original_state_owner='existing theta,CML,CMSY,dz',original_parameter_owner='original solute_CDE task1 saved bdenskfcref,cref,frexp',integrated_absolute_constitutive_limit_mg_cm2='1e-10',restore_before_readiness=True,publication_before_write=True,new_equations_or_stores=False,existing_values_modified=False,explicit_original_sorption_inverse_policy=inverse_metadata(project))
+ from mean7_snow_boundary69 import project_selection as snow_boundary_selection,CDE_PARENT
+ exact_parent=CDE_PARENT if snow_boundary_selection(project) is not None else PARENT
+ return dict(policy='original-mean7-CDE61-read-only-native-constitutive-witness-v1',backend_sha256=H(Path(__file__).read_bytes()),original_checked_witness_sha256=H(Path(previous.__file__).read_bytes()),whole_original_CDE_parent_LF_sha256=exact_parent,original_state_owner='existing theta,CML,CMSY,dz',original_parameter_owner='original solute_CDE task1 saved bdenskfcref,cref,frexp',integrated_absolute_constitutive_limit_mg_cm2='1e-10',restore_before_readiness=True,publication_before_write=True,new_equations_or_stores=False,existing_values_modified=False,explicit_original_sorption_inverse_policy=inverse_metadata(project))
 
 
 def apply_build(output,project,patched):
  if metadata(project) is None:return patched
  if 'solute' not in patched:raise ValueError('Mean7 CDE native stock check requires the original solute owner')
  path=Path(output)/'solute.f90';text=path.read_text(encoding='cp1252')
+ from mean7_snow_boundary69 import project_selection as snow_boundary_selection,cde_source
+ if snow_boundary_selection(project) is not None:
+  path.write_text(cde_source(text),encoding='cp1252');return patched
  from mean7_constituents61_sorption_polish import metadata as inverse_metadata,source as inverse_source
  if inverse_metadata(project) is not None:text=inverse_source(text)
  path.write_text(source(text),encoding='cp1252');return patched
 
 
 def validate_sources(bundle,project):
+ from mean7_snow_boundary69 import project_selection as snow_boundary_selection,cde_parent
+ if project.solute and snow_boundary_selection(project) is not None:
+  cde_parent((Path(bundle)/'solute.f90').read_text(encoding='cp1252'));return
  if metadata(project) is not None:
   text=(Path(bundle)/'solute.f90').read_text(encoding='cp1252');original=parent(text)
   from mean7_constituents61_sorption_polish import metadata as inverse_metadata,source as inverse_source

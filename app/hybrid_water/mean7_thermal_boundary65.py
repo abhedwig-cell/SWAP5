@@ -12,6 +12,9 @@ PARENTS={
 def selection(directory,selectors=None,original_output=True):
  from experimental_project import switches
  directory=Path(directory);s=switches((directory/'swap.swp').read_text(encoding='cp1252')) if selectors is None else selectors
+ from mean7_snow_boundary69 import selection as snow_boundary_selection
+ snow_boundary=snow_boundary_selection(directory,s,original_output)
+ if snow_boundary is not None:return snow_boundary
  if s.get('SWKMEAN')!=7 or s.get('SWHEA')!=1 or (s.get('SWDRA'),s.get('SWBOTB')) not in PAIRS:return None
  from mean7_snow67 import selection as snow_selection
  snow=snow_selection(directory,s,original_output)
@@ -31,6 +34,9 @@ def project_selection(project):
 
 def macro_parent(project):
  q=project_selection(project)
+ if q is not None and q['policy']=='original-explicit-mean7-snow-crop-lower-boundary-composition69-v1':
+  from mean7_snow_boundary69 import macro_parent as snow_boundary_parent
+  return snow_boundary_parent(project)
  if q is None or q['bottom']!=1:return None
  if q['policy'] in ('original-explicit-mean7-snow-groundwater-composition67-v1','original-explicit-mean7-snow-crop-groundwater-composition68-v1'):
   from mean7_snow67 import macro_parent as snow_parent
@@ -52,6 +58,9 @@ def native_magic(project):
 def metadata(project):
  q=project_selection(project)
  if q is None:return None
+ if q['policy']=='original-explicit-mean7-snow-crop-lower-boundary-composition69-v1':
+  from mean7_snow_boundary69 import metadata as snow_boundary_metadata
+  return snow_boundary_metadata(project)
  if q['policy']=='original-explicit-mean7-snow-crop-groundwater-composition68-v1':
   from mean7_snow_crop68 import metadata as snow_crop_metadata
   return snow_crop_metadata(project)
