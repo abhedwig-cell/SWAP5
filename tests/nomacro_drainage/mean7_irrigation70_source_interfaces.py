@@ -35,7 +35,7 @@ def main():
      dest=case/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
    row=dict(name=item['name'],kind=item['kind'],irtype=item['irtype'],external=item['external']);q['contexts'].append(row);started=time.perf_counter()
    try:
-    project=load(case,original_output=True,time_step_policy='original-adaptive-irrigation-pulse-v1',soil_table_policy='original-tspack-v1',water_polish_policy='strict-water-always-polish-v1')
+    project=load(case,original_output=True,soil_table_policy='original-tspack-v1',water_polish_policy='strict-water-always-polish-v1')
     bundle=target/'bundle';bundle.mkdir()
     emitted=daily_host.build(a.reference,bundle,budget_retry=True,runtime_checkpoint=True,kernel_opt='O0',donor_opt='O0',project=project,source_only=True)
     assert emitted['actual_head']==head and emitted['compiler_executions']==emitted['model_executions']==0
