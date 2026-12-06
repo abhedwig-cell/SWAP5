@@ -1,0 +1,141 @@
+{
+  "status": "PREREGISTERED_REMAINING_WINDOWS_MEAN7_IRRIGATION70_FOURTEEN_CONTEXT_A_B_COHORT_NOT_QUALIFIED",
+  "source_postimage": "feab70433d4381cf9b205bdefb11822360784fac",
+  "source_A_report_sha256": "ddfe25eedf72e32f76e849062891aeca2abd8fe731a84b677f19af405d8fab9e",
+  "input_manifest_sha256": "28e12596084d39c078e2db24ca8607967ebb847d08745136b73cd0229ced1aac",
+  "selected_cases": [
+    "water-type0-file",
+    "water-type1-file",
+    "water-type2-file",
+    "cde-type0-file",
+    "cde-type1-file",
+    "cde-type2-file",
+    "age-type0-file",
+    "age-type1-file",
+    "age-type2-file"
+  ],
+  "optimizations": [
+    "O0",
+    "O2"
+  ],
+  "selected_primary_days": 59,
+  "actual_active_irrigation_days": [
+    2,
+    3
+  ],
+  "selected_exact_cold_window": [
+    1,
+    4
+  ],
+  "water_polish_policy": "mean7-fixed-irrigation-strict-water-1e-12-polish70-v1",
+  "primary_wall_cap_seconds": 1800,
+  "cold_wall_cap_seconds": 1800,
+  "A": {
+    "selected": true,
+    "source_A_report_sha256": "ddfe25eedf72e32f76e849062891aeca2abd8fe731a84b677f19af405d8fab9e",
+    "original_admitted_numeric_data": "c8bb584f234b3b9fa98cec550548a85080b98b34",
+    "claim": "Exact original matrix/header/compiler/flags and whole actual generated lookup after project-binding and explicit static AGE composition-guard inverse; actual original/new objects separately hashed",
+    "new_numeric_queries": 0,
+    "original_AGE_stricter_comparison_refusal_preserved": true
+  },
+  "B": {
+    "selected": true,
+    "reason": "All remaining real water/CDE/AGE and sprinkler/surface/subsurface couplings, including optimized contexts; no rerun of four passed O0 primaries",
+    "required": [
+      "Unchanged daily and every-prefix water1e-10 and conservative CDE1e-10; unchanged owning scaled AGE policy",
+      "Four-day cases: actual gifts2/3 and complete native/original output cold1to4",
+      "Original seven-day CDE2 O2: gifts2/5 and cold3to7 across second gift; public2/3 crosses first gift; no claim that both gifts occur in its public window",
+      "Fifteen or sixteen actual input refusals, five nonterminal genuine restores, 102 original-object node observations per context",
+      "Four actual one-day public trials, exact discard/replay/accept/disk recovery/native endpoint and coherent future-IRRATE refusal per context",
+      "No default policy, equation, native schema or physical acceptance-limit change"
+    ]
+  },
+  "C": {
+    "selected": false,
+    "reason": "Representative Ubuntu water/CDE/AGE O0/O2 follows actual remaining Windows findings; no whole four-host Cartesian claim"
+  },
+  "old_CDE_primary_reexecuted": false,
+  "existing_CDE_bounded_data": "d41c9dbe5ad852c7ffe890d0361b4eb5566e11d8",
+  "synthetic_software_fixture_not_field_calibration": true,
+  "excluded_tillage9_model_or_negative_selections": 0,
+  "all_original_actor_failure_censor_roles_preserved": true,
+  "canonical_admission": false,
+  "selected_pairs": [
+    {
+      "case": "water-type1-file",
+      "optimization": "O0"
+    },
+    {
+      "case": "cde-type0-file",
+      "optimization": "O0"
+    },
+    {
+      "case": "age-type0-file",
+      "optimization": "O0"
+    },
+    {
+      "case": "age-type1-file",
+      "optimization": "O0"
+    },
+    {
+      "case": "water-type2-file",
+      "optimization": "O0"
+    },
+    {
+      "case": "water-type0-file",
+      "optimization": "O2"
+    },
+    {
+      "case": "water-type1-file",
+      "optimization": "O2"
+    },
+    {
+      "case": "water-type2-file",
+      "optimization": "O2"
+    },
+    {
+      "case": "cde-type0-file",
+      "optimization": "O2"
+    },
+    {
+      "case": "cde-type1-file",
+      "optimization": "O2"
+    },
+    {
+      "case": "cde-type2-file",
+      "optimization": "O2"
+    },
+    {
+      "case": "age-type0-file",
+      "optimization": "O2"
+    },
+    {
+      "case": "age-type1-file",
+      "optimization": "O2"
+    },
+    {
+      "case": "age-type2-file",
+      "optimization": "O2"
+    }
+  ],
+  "retainer_sha256": "b652e16fbe72cd956d269f2b92d2a882170b7f16e8f62223d2bc9fdaf128176d",
+  "selected_cold_days": 43,
+  "selected_public_one_day_trials": 56,
+  "selected_public_accepted_days": 28,
+  "selected_native_input_refusals": 214,
+  "selected_genuine_native_restores": 70,
+  "selected_constituent_or_water_node_observations": 1428,
+  "source_A_contexts": 9,
+  "actual_full_prior_data": "327241b4ef5f65cc82cbc5a13843b8b986b7c4a7",
+  "already_passed_O0_contexts_not_reexecuted": [
+    "water-type0-file",
+    "cde-type1-file",
+    "cde-type2-file",
+    "age-type2-file"
+  ],
+  "all_original_SOURCE_BUILD_native_failure_censor_roles_preserved": true,
+  "per_context_original_profile_and_BUILD_hashes_bound_before_native_or_public_execution": true,
+  "per_context_complete_primary_build_and_selection_Git_CRC_every_member_readback_before_native_public": true,
+  "per_context_joint_evidence_Git_CRC_every_member_readback_before_release": true,
+  "model_failure_or_censor_stops_this_cohort_without_repeating_passed_profiles": true
+}

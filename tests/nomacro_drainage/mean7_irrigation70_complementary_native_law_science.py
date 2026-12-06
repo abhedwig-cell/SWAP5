@@ -19,7 +19,7 @@ def main():
   for tail in ('stdout','stderr'):assert H((a.witness/(c['role']+'.'+tail)).read_bytes())==c[tail+'_sha256']
  for item in w['actual_linked_objects'].values():assert H(Path(item['path']).read_bytes())==item['sha256']
  rows={r['day']:r for r in map(json.loads,(a.profile/'trajectory/daily.jsonl').read_text().splitlines())};reports=[]
- assert [v['day'] for v in w['observations']]==[1,2,3]
+ assert [v['day'] for v in w['observations']]==([1,2,3] if q['days']==4 else [2,5,6])
  for item in w['observations']:
   day=item['day'];source=a.profile/'trajectory'/f'accepted-column-1-day-{day}.zip';raw=source.read_bytes();assert H(raw)==item['original_checkpoint_sha256']
   with zipfile.ZipFile(source) as z:

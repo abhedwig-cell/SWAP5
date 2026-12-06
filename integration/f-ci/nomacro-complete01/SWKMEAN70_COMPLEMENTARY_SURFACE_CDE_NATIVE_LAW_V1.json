@@ -1,0 +1,46 @@
+{
+  "status": "INDEPENDENT_SAME_BUILD_ORIGINAL_OBJECT_THETA_AND_CONSTITUENT_NODE_LAWS_PASS_ZERO_MODEL_DAYS",
+  "actual_reader_source": "ce9ed867063829dd68a4c6179312c0d9d9d8a48d",
+  "actual_original_primary_source": "c302c5f570ac7884e0d750d156d5c4c6436c35f3",
+  "actual_BUILD_sha256": "cb17da98a551b5dbea50b19753c5b5c2029e7349b35d990597b2009ec16adba1",
+  "actual_witness_report_sha256": "f26235f53325c9ee2406e9fbeb4a2f014e11e54c1203098df741d57dd02bc175",
+  "observations": [
+    {
+      "day": 1,
+      "original_checkpoint_sha256": "b0c4d8f3931b1265225f295d5ede46ac09910604c8fa49a038926ee009c34b38",
+      "status": "INDEPENDENT_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_LAW_PASS",
+      "water_volume_error_cm": 0.0,
+      "integrated_absolute_constitutive_error_mg_cm2": "6.54645283258445577809875392325459285865918341269851891961462087023E-17",
+      "nodes": 34,
+      "actual_native_theta_dz_sha256": "87192034f5107e995c011b23cd05e2a7d18f9cdbd25803e42809f4c8692abe4a",
+      "CDE_sorption": false
+    },
+    {
+      "day": 2,
+      "original_checkpoint_sha256": "960c20f855dc0454bb3c16e63b67d54bca1399f319d4be7fb40d5098a9911210",
+      "status": "INDEPENDENT_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_LAW_PASS",
+      "water_volume_error_cm": 1.4210854715202004e-14,
+      "integrated_absolute_constitutive_error_mg_cm2": "1.1190332042813601302199115730516751225930943452477607752242050320979E-15",
+      "nodes": 34,
+      "actual_native_theta_dz_sha256": "67fb8442fa97fcfb569b34edcfbe859bb5b8ebd86c2fc6e2e2259fec51411163",
+      "CDE_sorption": false
+    },
+    {
+      "day": 3,
+      "original_checkpoint_sha256": "319ef95b83168235c0b83e8c7fa6e3168a04034ec1a01492c7f1df6dc0356849",
+      "status": "INDEPENDENT_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_LAW_PASS",
+      "water_volume_error_cm": 1.4210854715202004e-14,
+      "integrated_absolute_constitutive_error_mg_cm2": "1.8855193272225733813529068773883199991097859368763281170434942258360E-15",
+      "nodes": 34,
+      "actual_native_theta_dz_sha256": "bf0919c3603da97e29a7f95cc3e4458c68800caca3227408f03ce6ed653782b2",
+      "CDE_sorption": false
+    }
+  ],
+  "total_node_observations": 102,
+  "no_production_loader_or_native_validator_imported": true,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "original_roles_unchanged": true,
+  "whole_scientific_qualification": false,
+  "canonical_admission": false
+}

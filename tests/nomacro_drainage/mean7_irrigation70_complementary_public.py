@@ -30,15 +30,16 @@ def main():
   def prepare(c,role,day):
    trial,seconds=m.bounded(s['one_day_trial_wall_cap_seconds'],c.prepare);q['actual_interface_trials'].append(dict(role=role,day=day,seconds=seconds));save()
    actual={k:v for k,v in trial.budget.items() if k not in ('candidate_only','committed','revision','active_tillage_state','coupling')};assert actual=={k:rows[day][k] for k in actual}
-   assert abs(trial.budget['external_flux_cm'][3]+trial.budget['external_flux_cm'][5]-({2:2.4,3:1.2}[day]))<=1e-10
-   if project.solute:assert trial.budget['solute_ledger_mg_cm2'][3]>0
+   expected=dict(zip(s.get('active_gift_days',[2,3]),[2.4,1.2])).get(day,0.)
+   assert abs(trial.budget['external_flux_cm'][3]+trial.budget['external_flux_cm'][5]-expected)<=1e-10
+   if project.solute and expected>0:assert trial.budget['solute_ledger_mg_cm2'][3]>0
    return trial
   c=CoupledDailyColumn(a.build,a.reference_work,a.output/'public',project,'mean7-irrigation70',origin=origin,day=1,adopt_native=True)
   trial=prepare(c,'first-active-gift-discarded',2);budget=trial.budget;c.discard(trial);assert c.day==1 and c.revision==0 and origin.read_bytes()==original
   replay=prepare(c,'first-active-gift-replayed-accepted',2);assert replay.budget==budget;c.accept(replay);assert c.day==2 and c.revision==1
   recovered=CoupledDailyColumn(a.build,a.reference_work,a.output/'recovered',project,'mean7-irrigation70',origin=c.checkpoint,day=2)
-  trial=prepare(recovered,'second-active-gift-recovered-discarded',3);budget=trial.budget;recovered.discard(trial);assert recovered.day==2 and recovered.revision==1
-  replay=prepare(recovered,'second-active-gift-replayed-accepted',3);assert replay.budget==budget;recovered.accept(replay);assert recovered.day==3 and recovered.revision==2
+  trial=prepare(recovered,'recovered-day3-discarded',3);budget=trial.budget;recovered.discard(trial);assert recovered.day==2 and recovered.revision==1
+  replay=prepare(recovered,'day3-replayed-accepted',3);assert replay.budget==budget;recovered.accept(replay);assert recovered.day==3 and recovered.revision==2
   with zipfile.ZipFile(recovered.checkpoint) as x,zipfile.ZipFile(a.profile/'trajectory/accepted-column-1-day-3.zip') as y:
    for n in ('result.end','macro.bin'):assert x.read(n)==y.read(n)
   with zipfile.ZipFile(origin) as z:files={n:z.read(n) for n in z.namelist()}
@@ -55,7 +56,7 @@ def main():
   if column is not None:assert column.day==1 and column.revision==0
   assert not list(target.rglob('accepted-column-*.zip')) and origin.read_bytes()==original and (a.build/'BUILD.json').read_bytes()==br
   assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip()==head
-  q.update(status='SAME_BUILD_PUBLIC_TWO_ACTIVE_GIFTS_DISCARD_EXACT_REPLAY_ACCEPT_DISK_RECOVERY_NATIVE_ENDPOINT_AND_COHERENT_REFUSAL_PASS',public_endpoints=8,one_day_physical_trials=4,accepted_public_days=2,active_public_gift_days=[2,3],complete_native_endpoint_exact=True,coherent_refusal=dict(stage=stage,reason=reason,forged_zip_sha256=H(forged.read_bytes()),outer_integrity_and_mean7_footer_valid=True,actual_native_initializations=len(logs),model_days=0,committed_state_unchanged=True),old_primary_periods_reexecuted=0)
+  q.update(status='SAME_BUILD_PUBLIC_ACTIVE_GIFT_DISCARD_EXACT_REPLAY_ACCEPT_DISK_RECOVERY_NATIVE_ENDPOINT_AND_COHERENT_REFUSAL_PASS',public_endpoints=8,one_day_physical_trials=4,accepted_public_days=2,active_public_gift_days=[d for d in (2,3) if d in s.get('active_gift_days',[2,3])],complete_native_endpoint_exact=True,coherent_refusal=dict(stage=stage,reason=reason,forged_zip_sha256=H(forged.read_bytes()),outer_integrity_and_mean7_footer_valid=True,actual_native_initializations=len(logs),model_days=0,committed_state_unchanged=True),old_primary_periods_reexecuted=0)
  except Exception as error:q.update(status='FAILED_SAME_BUILD_PUBLIC_FIXED_IRRIGATION_NOT_QUALIFIED',error=repr(error),traceback=traceback.format_exc());raise
  finally:subprocess.run=original_run;q['support_C_compiler_executions']=len(q['support_C_compiler_commands']);save()
  print(q['status'],flush=True)
