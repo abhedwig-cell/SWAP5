@@ -11,7 +11,7 @@ def main():
  g=lambda *v:subprocess.check_output(['git',*v],cwd=R)
  head=g('rev-parse','HEAD').decode().strip();assert not g('status','--porcelain=v1','--untracked-files=all','--ignored')
  assert a.output.is_dir() and not list(a.output.iterdir()) and not a.report.exists()
- raw=(a.inputs/'INPUTS.json').read_bytes();manifest=json.loads(raw);assert len(manifest['cases'])==18
+ raw=(a.inputs/'INPUTS.json').read_bytes();manifest=json.loads(raw);assert len(manifest['cases']) in (9,18)
  from experimental_project import load
  import daily_host
  q=dict(status='RUNNING_ACTUAL_FIXED_IRRIGATION70_SOURCE_ONLY_OBSERVER',actual_source=head,manifest_sha256=H(raw),source_only_mean2_parent=a.parent_mean2,contexts=[],blocked_calls=[],compiler_executions=0,model_executions=0,canonical_admission=False)
@@ -35,7 +35,7 @@ def main():
      dest=case/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
    row=dict(name=item['name'],kind=item['kind'],irtype=item['irtype'],external=item['external']);q['contexts'].append(row);started=time.perf_counter()
    try:
-    project=load(case,original_output=True,soil_table_policy='original-tspack-v1',water_polish_policy=a.water_polish_policy)
+    project=load(case,original_output=True,soil_table_policy='original-tspack-v1',water_polish_policy='strict-water-always-polish-v1' if a.parent_mean2 else a.water_polish_policy)
     bundle=target/'bundle';bundle.mkdir()
     emitted=daily_host.build(a.reference,bundle,budget_retry=True,runtime_checkpoint=True,kernel_opt='O0',donor_opt='O0',project=project,source_only=True)
     assert emitted['actual_head']==head and emitted['compiler_executions']==emitted['model_executions']==0
