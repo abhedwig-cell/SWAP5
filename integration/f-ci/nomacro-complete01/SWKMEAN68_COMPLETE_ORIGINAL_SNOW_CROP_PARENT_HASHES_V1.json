@@ -1,0 +1,42 @@
+{
+  "status": "FOUR_ACTUAL_ORIGINAL_MEAN2_COMPLETE_SNOW_CROP_NATIVE_PARENTS_EMITTED_AND_HASHED_NO_RUNTIME_QUALIFICATION",
+  "actual_source": "3438e2e4205b7abdad52c0e80550a7b3a86bc5fe",
+  "input_manifest_sha256": "48831e247e6d7e2ee5693dc4b570c486d985b86e2c1681ce3353dd1f5efe92f7",
+  "contexts": [
+    {
+      "name": "water-ordinary-groundwater1-numerical-simple-snow-source",
+      "kind": "water",
+      "complete_existing_Snow_native_parent_sha256": "99e1d0b84d20161fa83662d586eec873ef4b4b7712d6ae8f2a195974b8f659ec",
+      "exact_same_complete_parent_as_qualified67": true,
+      "crop_source_sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5",
+      "native_parent_is_WOFOST_corrected_reference": false
+    },
+    {
+      "name": "water-ordinary-groundwater1-numerical-wofost-snow-source",
+      "kind": "water",
+      "complete_existing_Snow_native_parent_sha256": "99e1d0b84d20161fa83662d586eec873ef4b4b7712d6ae8f2a195974b8f659ec",
+      "exact_same_complete_parent_as_qualified67": true,
+      "crop_source_sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5",
+      "native_parent_is_WOFOST_corrected_reference": false
+    },
+    {
+      "name": "conservative-cde-ordinary-groundwater1-numerical-simple-snow-source",
+      "kind": "conservative-cde",
+      "complete_existing_Snow_native_parent_sha256": "38a7460e326417924944de0593ee1ffa7d7bff79ff51a54e7a4c819358e79a3a",
+      "exact_same_complete_parent_as_qualified67": true,
+      "crop_source_sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5",
+      "native_parent_is_WOFOST_corrected_reference": false
+    },
+    {
+      "name": "conservative-cde-ordinary-groundwater1-numerical-wofost-snow-source",
+      "kind": "conservative-cde",
+      "complete_existing_Snow_native_parent_sha256": "38a7460e326417924944de0593ee1ffa7d7bff79ff51a54e7a4c819358e79a3a",
+      "exact_same_complete_parent_as_qualified67": true,
+      "crop_source_sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5",
+      "native_parent_is_WOFOST_corrected_reference": false
+    }
+  ],
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "canonical_admission": false
+}

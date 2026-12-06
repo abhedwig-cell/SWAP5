@@ -18,7 +18,7 @@ def describe(directory,selectors=None,original_output=True):
  thermal65=thermal65_selection(directory,s,original_output)
  boundary64=thermal65 if thermal65 is not None else boundary64_selection(directory,s,original_output)
  if boundary64 is not None:domain.update(SWBOTB={boundary64['bottom']},SWDRA={boundary64['drainage']})
- if thermal65 is not None and thermal65['policy']=='original-explicit-mean7-snow-groundwater-composition67-v1':domain['SWSNOW']={1}
+ if thermal65 is not None and thermal65['policy'] in ('original-explicit-mean7-snow-groundwater-composition67-v1','original-explicit-mean7-snow-crop-groundwater-composition68-v1'):domain['SWSNOW']={1}
  for key,values in domain.items():
   if s.get(key,0 if key in ('SWTILL','SWBR') else None) not in values:raise ValueError('Outside first mean7 constituent61 composition: '+key)
  flags=(s.get('SWSP'),s.get('SWDC'))

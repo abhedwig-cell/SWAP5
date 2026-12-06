@@ -32,7 +32,7 @@ def project_selection(project):
 def macro_parent(project):
  q=project_selection(project)
  if q is None or q['bottom']!=1:return None
- if q['policy']=='original-explicit-mean7-snow-groundwater-composition67-v1':
+ if q['policy'] in ('original-explicit-mean7-snow-groundwater-composition67-v1','original-explicit-mean7-snow-crop-groundwater-composition68-v1'):
   from mean7_snow67 import macro_parent as snow_parent
   return snow_parent(project)
  if q['kind']=='water':return PARENTS['water-numerical'] if q['swcalt']==2 else None
@@ -52,7 +52,10 @@ def native_magic(project):
 def metadata(project):
  q=project_selection(project)
  if q is None:return None
- if q['policy']=='original-explicit-mean7-snow-groundwater-composition67-v1':
+ if q['policy']=='original-explicit-mean7-snow-crop-groundwater-composition68-v1':
+  from mean7_snow_crop68 import metadata as snow_crop_metadata
+  return snow_crop_metadata(project)
+ if q['policy'] in ('original-explicit-mean7-snow-groundwater-composition67-v1','original-explicit-mean7-snow-crop-groundwater-composition68-v1'):
   from mean7_snow67 import metadata as snow_metadata
   return snow_metadata(project)
  if q['policy']=='original-explicit-mean7-crop-lower-boundary-composition66-v1':
