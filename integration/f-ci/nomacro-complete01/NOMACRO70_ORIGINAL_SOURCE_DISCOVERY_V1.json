@@ -1,0 +1,644 @@
+{
+  "status": "ORIGINAL_SOURCE_AND_CURRENT_GUARDS_READ_ONLY_DISCOVERY_NOT_RUNTIME_QUALIFICATION",
+  "actual_HEAD": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
+  "original_SDK_path": "C:\\Users\\Veldh012\\swap5-coverage-evidence\\J_windows_provider\\distribution\\SWAP_4.3.1\\tools\\SWAP\\source\\SWAP.ZIP",
+  "original_SDK_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+  "original_PREPARED_sha256": "a2f529bc5d69c9e15bdda4c7aeb643a48685b50e10c2c1fce9eb639faf8a2da5",
+  "original_sources": {
+    "solute.f90": {
+      "original_archive_member": "SWAP/solute.f90",
+      "bytes": 51508,
+      "sha256": "2fc8592001cdcd2de95a252d8b9099416c94e4d2654c335908858a735f80e7a2",
+      "excerpts": [
+        {
+          "first_line": 1086,
+          "lines": [
+            "          message = 'simulation with Age Tracer option (swsolu = 2)'",
+            "          call swap_warning ('read_AgeTracer', message)",
+            "          if (swSnow == 1) then",
+            "            write(message,'(3a)') 'Combination of snow and Ageing is not allowed'",
+            "            call swap_error ('read_AgeTracer',message)",
+            "          end if",
+            "      close(unit_swp)"
+          ]
+        }
+      ]
+    },
+    "irrigation.f90": {
+      "original_archive_member": "SWAP/irrigation.f90",
+      "bytes": 33250,
+      "sha256": "65830c1e030be8030995547729d9298e6352778f132e5195af2962baa38a3bf1",
+      "excerpts": [
+        {
+          "first_line": 23,
+          "lines": [
+            "   real(8),                    save :: dcrit              ! Depth (L) of sensor for soil water pressure head or water content",
+            "   real(8), dimension(14),     save :: ditab              ! Array with amount of under- or over-irrigation (L) as function of crop development stage",
+            "   real(8), dimension(14),     save :: dwatab             ! Array with maximum amounts of water depleted as function of crop development stage",
+            "   real(8),                    save :: dt_irr_event       ! Length of SSDI irrigation event (T)",
+            "   real(8), dimension(14),     save :: fidtab             ! Array with prescribed fixed irrigation depth (L) as function of crop development stage",
+            "   real(8),                    save :: gird               ! Gross irrigation rate (L/T)",
+            "   real(8), dimension(14),     save :: hcritab            ! Array with minimum soil water pressure heads (L) as function of crop development stage"
+          ]
+        },
+        {
+          "first_line": 25,
+          "lines": [
+            "   real(8), dimension(14),     save :: dwatab             ! Array with maximum amounts of water depleted as function of crop development stage",
+            "   real(8),                    save :: dt_irr_event       ! Length of SSDI irrigation event (T)",
+            "   real(8), dimension(14),     save :: fidtab             ! Array with prescribed fixed irrigation depth (L) as function of crop development stage",
+            "   real(8),                    save :: gird               ! Gross irrigation rate (L/T)",
+            "   real(8), dimension(14),     save :: hcritab            ! Array with minimum soil water pressure heads (L) as function of crop development stage",
+            "   real(8), dimension(mairg),  save :: irconc             ! Array with irrigation concentrations (M/L3) in case of fixed irrigation",
+            "   real(8), dimension(mairg),  save :: irdate             ! Array with fixed irrigation dates"
+          ]
+        },
+        {
+          "first_line": 72,
+          "lines": [
+            "! ----------------------------------------------------------------------",
+            "! --  global variables",
+            "      use MOD_arrays,           only: maho      ",
+            "      use MOD_swap_base,        only: swsolu, unit_err, fl_initialize, swirfix",
+            "      use plant_interface,      only: unit_crp, crpfilnam, icrop, cropstart, cropend, fl_start_croprotation, fl_cropemergence, dvs, noddrz, hlim3l, hlim3h, hlim4, rd",
+            "      use atmosphere_interface, only: grai",
+            "      use MOD_grid,             only: zbotcp, numlay, botcom, ztopcp, dz, layer, numnod"
+          ]
+        },
+        {
+          "first_line": 408,
+          "lines": [
+            "",
+            "         ! determine irrigation rates and states",
+            "      ",
+            "         gird            = 0.0d0",
+            "         irrigevent      = 0",
+            "         cirr            = 0.0d0",
+            "         irr_depth       = 0.0d0"
+          ]
+        },
+        {
+          "first_line": 413,
+          "lines": [
+            "         cirr            = 0.0d0",
+            "         irr_depth       = 0.0d0",
+            "         qssdi(1:numnod) = 0.0d0",
+            "         dt_irr_event   = 1.0d0",
+            "         qssdisum        = 0.0d0",
+            "",
+            "         ! fixed irrigations events"
+          ]
+        },
+        {
+          "first_line": 417,
+          "lines": [
+            "         qssdisum        = 0.0d0",
+            "",
+            "         ! fixed irrigations events",
+            "         if (swirfix == 1) then",
+            "            if (abs(irdate(nirri) - t1900) < 1.d-3) then",
+            "               isua = irtype(nirri)",
+            "               if (isua < 2) then"
+          ]
+        },
+        {
+          "first_line": 421,
+          "lines": [
+            "            if (abs(irdate(nirri) - t1900) < 1.d-3) then",
+            "               isua = irtype(nirri)",
+            "               if (isua < 2) then",
+            "                  !gird = irdepth(nirri)",
+            "                  gird = irrate(nirri)",
+            "                  cirr = irconc(nirri)",
+            "               else"
+          ]
+        },
+        {
+          "first_line": 422,
+          "lines": [
+            "               isua = irtype(nirri)",
+            "               if (isua < 2) then",
+            "                  !gird = irdepth(nirri)",
+            "                  gird = irrate(nirri)",
+            "                  cirr = irconc(nirri)",
+            "               else",
+            "                  qssdi(nod_ssdi(1):nod_ssdi(2)) = irrate(nirri) "
+          ]
+        },
+        {
+          "first_line": 428,
+          "lines": [
+            "                  qssdi(nod_ssdi(1):nod_ssdi(2)) = irrate(nirri) ",
+            "                  qssdisum                       = qssdisum + sum(qssdi(nod_ssdi(1):nod_ssdi(2)))",
+            "               end if",
+            "               dt_irr_event = irdepth(nirri) / irrate(nirri)     ! end time (fraction of day) of irrigation event",
+            "               nirri = nirri + 1",
+            "               irrigevent = 1",
+            "            end if"
+          ]
+        },
+        {
+          "first_line": 598,
+          "lines": [
+            "                  if (irr_depth/irr_rate > 1.0d0) then",
+            "                     call swap_warning('irrigation', 'irr_depth/irr_rate > 1.0d0; irr_rate temporarily adapted')",
+            "                     if (isuas < 2) then",
+            "                        gird = irr_depth",
+            "                     else",
+            "                        qssdi(nod_ssdi(1):nod_ssdi(2)) = irr_depth",
+            "                        qssdisum                       = qssdisum + sum(qssdi(nod_ssdi(1):nod_ssdi(2)))"
+          ]
+        },
+        {
+          "first_line": 603,
+          "lines": [
+            "                        qssdi(nod_ssdi(1):nod_ssdi(2)) = irr_depth",
+            "                        qssdisum                       = qssdisum + sum(qssdi(nod_ssdi(1):nod_ssdi(2)))",
+            "                     end if",
+            "                     dt_irr_event = 1.0d0",
+            "                  else",
+            "                     if (isuas < 2) then",
+            "                        gird = irr_rate"
+          ]
+        },
+        {
+          "first_line": 606,
+          "lines": [
+            "                     dt_irr_event = 1.0d0",
+            "                  else",
+            "                     if (isuas < 2) then",
+            "                        gird = irr_rate",
+            "                     else",
+            "                        qssdi(nod_ssdi(1):nod_ssdi(2)) = irr_rate",
+            "                        qssdisum                       = qssdisum + sum(qssdi(nod_ssdi(1):nod_ssdi(2)))"
+          ]
+        },
+        {
+          "first_line": 611,
+          "lines": [
+            "                        qssdi(nod_ssdi(1):nod_ssdi(2)) = irr_rate",
+            "                        qssdisum                       = qssdisum + sum(qssdi(nod_ssdi(1):nod_ssdi(2)))",
+            "                     end if",
+            "                     dt_irr_event = irr_depth/irr_rate",
+            "                  end if",
+            "               else",
+            "                  ! irrigation supplied spread evenly over the whole day"
+          ]
+        },
+        {
+          "first_line": 616,
+          "lines": [
+            "               else",
+            "                  ! irrigation supplied spread evenly over the whole day",
+            "                  if (isuas < 2) then",
+            "                     gird = irr_depth",
+            "                  else",
+            "                     qssdi(nod_ssdi(1):nod_ssdi(2)) = irr_depth",
+            "                     qssdisum                       = qssdisum + sum(qssdi(nod_ssdi(1):nod_ssdi(2)))"
+          ]
+        },
+        {
+          "first_line": 621,
+          "lines": [
+            "                     qssdi(nod_ssdi(1):nod_ssdi(2)) = irr_depth",
+            "                     qssdisum                       = qssdisum + sum(qssdi(nod_ssdi(1):nod_ssdi(2)))",
+            "                  end if",
+            "                  dt_irr_event = 1.0d0",
+            "               end if",
+            "",
+            "            end if ! irrigevent == 2"
+          ]
+        },
+        {
+          "first_line": 632,
+          "lines": [
+            "",
+            "      case(4)",
+            "         ! possible: limited by external model",
+            "         gird = gird * f_irr_avail",
+            "         if (irr_rate > 0.0d0) dt_irr_event = dt_irr_event * f_irr_avail",
+            "",
+            "      case(9)"
+          ]
+        },
+        {
+          "first_line": 633,
+          "lines": [
+            "      case(4)",
+            "         ! possible: limited by external model",
+            "         gird = gird * f_irr_avail",
+            "         if (irr_rate > 0.0d0) dt_irr_event = dt_irr_event * f_irr_avail",
+            "",
+            "      case(9)",
+            "         ! special: reset scheduled irrigation at end of irrigation event"
+          ]
+        },
+        {
+          "first_line": 638,
+          "lines": [
+            "      case(9)",
+            "         ! special: reset scheduled irrigation at end of irrigation event",
+            "         irrigevent      = 0",
+            "         gird            = 0.0d0",
+            "         qssdi(1:numnod) = 0.0d0",
+            "         dt_irr_event    = 1.0d0",
+            "         qssdisum        = 0.0d0"
+          ]
+        },
+        {
+          "first_line": 640,
+          "lines": [
+            "         irrigevent      = 0",
+            "         gird            = 0.0d0",
+            "         qssdi(1:numnod) = 0.0d0",
+            "         dt_irr_event    = 1.0d0",
+            "         qssdisum        = 0.0d0",
+            "         ",
+            "      case default"
+          ]
+        },
+        {
+          "first_line": 730,
+          "lines": [
+            "         ",
+            "         if (swsolu > 0) call rdfdor ('irconc',0.d0,1000.d0,irconc,mairg,ifnd)",
+            "! -      at least one date must be within simulation period",
+            "         call checkdate(ifnd,irdate,tend,tstart,'irdate', 'readswap/swirfix=1      ')",
+            "",
+            "! ---    convert mm irrigation to cm; ",
+            "         irdepth = 0.1d0*irdepth"
+          ]
+        }
+      ]
+    },
+    "timecontrol.f90": {
+      "original_archive_member": "SWAP/timecontrol.f90",
+      "bytes": 18891,
+      "sha256": "6d2a62db0ff1e3ea00693f7b39bdb36e1811ba79011f15feef5a656ddf3181b8",
+      "excerpts": [
+        {
+          "first_line": 13,
+          "lines": [
+            "! ----------------------------------------------------------------------",
+            "",
+            "   use MOD_timer",
+            "   use MOD_swap_base,   only: project, swscre, swmacro, swsolve, fl_initialize, swirfix, swinco, swrain, swmetdetail, swrunon",
+            "   use MOD_meteo,       only: fl_update_meteo, meteo_rec, i_metdetail, rain_rec, raintim, dt_meteo",
+            "   use MOD_runon,       only: runon_rec, runontim",
+            "   use MOD_swap_mp,     only: fldecmprat"
+          ]
+        },
+        {
+          "first_line": 18,
+          "lines": [
+            "   use MOD_runon,       only: runon_rec, runontim",
+            "   use MOD_swap_mp,     only: fldecmprat",
+            "   use plant_interface, only: sw_inter, dt_interc_event",
+            "   use MOD_irrigation,  only: irrigation, flheadirg, flirrigate, nirri, dt_irr_event",
+            "   ",
+            "   use variables,       only: fldecdt, flrunend, fldaystart, fldtmin, flzerointr, flzerocumu, floutput, flheader,                            &",
+            "                              flbaloutput, nprintday, flprintdt, flprintshort, period, isteps, ioutdat,                                      &"
+          ]
+        },
+        {
+          "first_line": 86,
+          "lines": [
+            "         flprintshort = .TRUE.",
+            "         period = 1",
+            "      end if",
+            "      flIrrigate = swirfix == 1",
+            "",
+            "! --- initialize counters ----------------------------",
+            "      nirri = 1"
+          ]
+        },
+        {
+          "first_line": 311,
+          "lines": [
+            "      end if",
+            "",
+            "!     SSDI: end of subsurface irrigation event reached; reset",
+            "      if (tcum - int(tcum) + dtCrit > dt_irr_event) call irrigation(9)",
+            "",
+            "! --- update fldtmin",
+            "      if (dt > (1.0d0+dtCrit)*dtmin) fldtmin = .FALSE."
+          ]
+        },
+        {
+          "first_line": 408,
+          "lines": [
+            "",
+            "   case (9)",
+            "!     special: at end of day, the possible initial time step for next day may be too large: adapt if necessary",
+            "      if (dt_irr_event < 1.0d0) dt = min(dt, dt_irr_event)",
+            "      ",
+            "      return",
+            ""
+          ]
+        },
+        {
+          "first_line": 464,
+          "lines": [
+            "         end if",
+            "      end if",
+            "",
+            "      ! 2.7.5 SSDI: adapt dt as to not pass dt_irr_event",
+            "      if (dt_irr_event < 1.0d0) then",
+            "         dtEventSSDI = dble(int(tcum) + dt_irr_event) - tcum",
+            "         if (dtEventSSDI < dtCrit) dtEventSSDI = dtmax"
+          ]
+        },
+        {
+          "first_line": 465,
+          "lines": [
+            "      end if",
+            "",
+            "      ! 2.7.5 SSDI: adapt dt as to not pass dt_irr_event",
+            "      if (dt_irr_event < 1.0d0) then",
+            "         dtEventSSDI = dble(int(tcum) + dt_irr_event) - tcum",
+            "         if (dtEventSSDI < dtCrit) dtEventSSDI = dtmax",
+            "         get_dtEvent = min(get_dtEvent, dtEventSSDI)"
+          ]
+        },
+        {
+          "first_line": 466,
+          "lines": [
+            "",
+            "      ! 2.7.5 SSDI: adapt dt as to not pass dt_irr_event",
+            "      if (dt_irr_event < 1.0d0) then",
+            "         dtEventSSDI = dble(int(tcum) + dt_irr_event) - tcum",
+            "         if (dtEventSSDI < dtCrit) dtEventSSDI = dtmax",
+            "         get_dtEvent = min(get_dtEvent, dtEventSSDI)",
+            "      end if"
+          ]
+        }
+      ]
+    },
+    "readswap.f90": {
+      "original_archive_member": "SWAP/readswap.f90",
+      "bytes": 61300,
+      "sha256": "3ab42ae4ad9a76d96b01d90b173cf821a9add8514620a965bf31eaf874405cf2",
+      "excerpts": [
+        {
+          "first_line": 9,
+          "lines": [
+            "      use MOD_arrays",
+            "      use MOD_grid,                 only: zbotcp, numlay",
+            "      use MOD_swap_base,            only: iun_min2, iun_max2, swpfilnam, project, pathwork, unit_swp, unit_log, unit_err, fl_initialize, swinco, swcrop, swcropsnm,      &",
+            "                                          swhea, swsnow, swfrost, swdra, swmacro, swrunon, swirfix, swpondmx, swhyst, sw_multi_swap",
+            "      use plant_interface,          only: albedo, rsc, rsw",
+            "      use MOD_MvG,                  only: swsophy, ihwckmodel, paramvg, sw_use_elas, numtab, numtablay, ientrytab, ientrytablay, sptab, sptablay, h_enpr_global",
+            "      use MOD_MvG,                  only: fl_use_tables, wc_intercept, wc_slope, cap_intercept, cap_slope, con_intercept, con_slope, n_entries, fl_use_kh_power"
+          ]
+        },
+        {
+          "first_line": 27,
+          "lines": [
+            "                                          flmaxitertime, maxitertime, swcofqhc, cofqhc, hplate, tstart, iyear, imonth, tend, outdat, nprintday,flprintdt,         &",
+            "                                          outdatint, period, swres, swodat, swheader, swafo, swaun, critdevmasbal, swbal, swsba, swblc, htb, nhead, gwli, rsro,   &",
+            "                                          rsroexp, pondmxtab, pondmx, swcfbs, cfbs, rsoil, swredu, rsigni, cofred, tau, fhyst, flksatexm, ksatfit, ksatexm, dtmin,&",
+            "                                          dtmax, gwlconv, critdevponddt, critdevh1cp, critdevh2cp, maxit, maxbacktr, msteps, swkmean, swkimpl, gwltab, hbotab,    &",
+            "                                          qbotab, haqtab, swbotb, sw2, sinave, sinamp, sinmax, swbotb3impl, shape_3, hdrain, rimlay, swbotb3resvert, sw3, aqave,  &",
+            "                                          aqamp, aqtmax, aqper, sw4, swqhbot, cofqha, cofqhb, indeks",
+            "      use WC_K_models_04_11,        only: bimodal, novap"
+          ]
+        },
+        {
+          "first_line": 251,
+          "lines": [
+            "      end if",
+            "",
+            "! --- fixed irrigation events",
+            "      call rdsinr ('swirfix',0,1,swirfix)",
+            "      if (swirfix == 1) call read_irrigation_fixed",
+            "",
+            "! ================================================================="
+          ]
+        },
+        {
+          "first_line": 252,
+          "lines": [
+            "",
+            "! --- fixed irrigation events",
+            "      call rdsinr ('swirfix',0,1,swirfix)",
+            "      if (swirfix == 1) call read_irrigation_fixed",
+            "",
+            "! =================================================================",
+            "!     Section soil profile"
+          ]
+        },
+        {
+          "first_line": 776,
+          "lines": [
+            "!     Maximum number of iterations: no input",
+            "      msteps = 100000000",
+            "!     Switch for mean of hydraulic conductivity ",
+            "!        SwkMean=1,2:unweighted arithmic mean,weighted arithmic mean",
+            "!        SwkMean=3,4:unweighted geometric mean, weighted geometric mean",
+            "!        SwkMean=5,6:unweighted harmonic mean, weighted harmonic mean",
+            "      call rdsinr ('SWkmean',1,7,SWkmean)"
+          ]
+        },
+        {
+          "first_line": 777,
+          "lines": [
+            "      msteps = 100000000",
+            "!     Switch for mean of hydraulic conductivity ",
+            "!        SwkMean=1,2:unweighted arithmic mean,weighted arithmic mean",
+            "!        SwkMean=3,4:unweighted geometric mean, weighted geometric mean",
+            "!        SwkMean=5,6:unweighted harmonic mean, weighted harmonic mean",
+            "      call rdsinr ('SWkmean',1,7,SWkmean)",
+            "      if (swkmean == 7) call sub_Kavg_Szym(1, 0, 0.0d0, 0.0d0, dum)      "
+          ]
+        },
+        {
+          "first_line": 778,
+          "lines": [
+            "!     Switch for mean of hydraulic conductivity ",
+            "!        SwkMean=1,2:unweighted arithmic mean,weighted arithmic mean",
+            "!        SwkMean=3,4:unweighted geometric mean, weighted geometric mean",
+            "!        SwkMean=5,6:unweighted harmonic mean, weighted harmonic mean",
+            "      call rdsinr ('SWkmean',1,7,SWkmean)",
+            "      if (swkmean == 7) call sub_Kavg_Szym(1, 0, 0.0d0, 0.0d0, dum)      ",
+            "!     Switch for implicit solution with hydraulic conductivity: 0 = explicit, 1 = implicit"
+          ]
+        },
+        {
+          "first_line": 779,
+          "lines": [
+            "!        SwkMean=1,2:unweighted arithmic mean,weighted arithmic mean",
+            "!        SwkMean=3,4:unweighted geometric mean, weighted geometric mean",
+            "!        SwkMean=5,6:unweighted harmonic mean, weighted harmonic mean",
+            "      call rdsinr ('SWkmean',1,7,SWkmean)",
+            "      if (swkmean == 7) call sub_Kavg_Szym(1, 0, 0.0d0, 0.0d0, dum)      ",
+            "!     Switch for implicit solution with hydraulic conductivity: 0 = explicit, 1 = implicit",
+            "      call rdsinr ('SwkImpl',0,1,SwkImpl)"
+          ]
+        },
+        {
+          "first_line": 780,
+          "lines": [
+            "!        SwkMean=3,4:unweighted geometric mean, weighted geometric mean",
+            "!        SwkMean=5,6:unweighted harmonic mean, weighted harmonic mean",
+            "      call rdsinr ('SWkmean',1,7,SWkmean)",
+            "      if (swkmean == 7) call sub_Kavg_Szym(1, 0, 0.0d0, 0.0d0, dum)      ",
+            "!     Switch for implicit solution with hydraulic conductivity: 0 = explicit, 1 = implicit",
+            "      call rdsinr ('SwkImpl',0,1,SwkImpl)",
+            "      if (swkmean == 7 .AND. swkimpl == 1) call swap_error('readwsap', 'not allowed: swkmean = 7 .AND. swkimpl = 1')      "
+          ]
+        },
+        {
+          "first_line": 783,
+          "lines": [
+            "      if (swkmean == 7) call sub_Kavg_Szym(1, 0, 0.0d0, 0.0d0, dum)      ",
+            "!     Switch for implicit solution with hydraulic conductivity: 0 = explicit, 1 = implicit",
+            "      call rdsinr ('SwkImpl',0,1,SwkImpl)",
+            "      if (swkmean == 7 .AND. swkimpl == 1) call swap_error('readwsap', 'not allowed: swkmean = 7 .AND. swkimpl = 1')      ",
+            "!     Maximum cputime, introduced to be able to interrupt (near) endless iterations",
+            "      flMaxIterTime = .FALSE.",
+            "      if (rdinqr('flMaxIterTime')) then"
+          ]
+        }
+      ]
+    }
+  },
+  "current_methods": {
+    "app/hybrid_water/mean7_table60.py": {
+      "bytes": 9401,
+      "sha256": "efc59db9f28f5750601299283cb454b4510144ad2f467ba9b4889180fc3900c5",
+      "selector_lines": [
+        {
+          "line": 158,
+          "text": "                  SWDISCRVERT={0}, SWBR={0}, SWIRFIX={0})"
+        }
+      ]
+    },
+    "app/hybrid_water/mean7_constituents61.py": {
+      "bytes": 2832,
+      "sha256": "0dde56813e79ab07a96ba4d4e3f034b40652b8a6ad7368ae0eea3e61dd0e4360",
+      "selector_lines": [
+        {
+          "line": 12,
+          "text": " domain=dict(SWMACRO={0},SWKIMPL={0},SWTILL={0},SWSOPHY={0},SWHYST={0},SWSNOW={0},SWFROST={0},SWHEA={0, 1},SWCALT={1,2},SWCROP={0},SWDRA={1},SWBBCFILE={0},SWBOTB={6},SWMETDETAIL={0},SWDISCRVERT={0},SWBR={0},SWIRFIX={0})"
+        }
+      ]
+    },
+    "app/hybrid_water/mean7_crop63.py": {
+      "bytes": 7189,
+      "sha256": "df9f734dc38e2f145ebbfcce1f12c7ab26bf4064a5818c606cd84eb4fd04d294",
+      "selector_lines": [
+        {
+          "line": 14,
+          "text": " domain=dict(SWMACRO={0},SWTILL={0},SWKIMPL={0},SWKMEAN={7},SWCROP={1},SWHEA={1},SWCALT={1,2},SWDRA={1},SWBOTB={6},SWSOLU={0,1,2},SWHYST={0},SWSNOW={0},SWFROST={0},SWIRFIX={0})"
+        }
+      ]
+    },
+    "app/hybrid_water/mean7_boundary64.py": {
+      "bytes": 2573,
+      "sha256": "4b453c33b3c5c8f4397f66aa730323bcaf4353f4376395e1f4dd39b02043c12b",
+      "selector_lines": [
+        {
+          "line": 13,
+          "text": " domain=dict(SWMACRO={0},SWTILL={0},SWKIMPL={0},SWSOPHY={0},SWSOLU={0,1,2},SWHYST={0},SWSNOW={0},SWFROST={0},SWHEA={0},SWCALT={1,2},SWCROP={0},SWMETDETAIL={0},SWBBCFILE={0},SWDISCRVERT={0},SWBR={0},SWIRFIX={0})"
+        }
+      ]
+    },
+    "app/hybrid_water/mean7_thermal_boundary65.py": {
+      "bytes": 4402,
+      "sha256": "8408ce4ab110b5051018330a2477be355172af174a5cb8d008b0856446886c6d",
+      "selector_lines": [
+        {
+          "line": 25,
+          "text": " domain=dict(SWMACRO={0},SWTILL={0},SWKIMPL={0},SWSOPHY={0},SWSOLU={0,1,2},SWHYST={0},SWSNOW={0},SWFROST={0},SWHEA={1},SWCALT={1,2},SWCROP={0},SWMETDETAIL={0},SWBBCFILE={0},SWDISCRVERT={0},SWBR={0},SWIRFIX={0})"
+        }
+      ]
+    },
+    "app/hybrid_water/mean7_crop_boundary66.py": {
+      "bytes": 2535,
+      "sha256": "6b0aa5513500003a18087727985c47ce476b87a4783fa34a133fcdf782ed460d",
+      "selector_lines": [
+        {
+          "line": 9,
+          "text": " domain=dict(SWMACRO={0},SWTILL={0},SWKIMPL={0},SWSOPHY={0},SWSOLU={0,1,2},SWHYST={0},SWSNOW={0},SWFROST={0},SWHEA={1},SWCALT={1,2},SWCROP={1},SWMETDETAIL={0},SWBBCFILE={0},SWDISCRVERT={0},SWBR={0},SWIRFIX={0})"
+        }
+      ]
+    },
+    "app/hybrid_water/mean7_snow67.py": {
+      "bytes": 2901,
+      "sha256": "3e487779ec897282fa8b80d1cc1b901dabbafbfc52b4cb25e80ab08af0bfdb40",
+      "selector_lines": [
+        {
+          "line": 25,
+          "text": " domain=dict(SWMACRO={0},SWTILL={0},SWKIMPL={0},SWSOPHY={0},SWSOLU={0,1},SWHYST={0},SWSNOW={1},SWFROST={0},SWHEA={1},SWCALT={2},SWCROP={0},SWMETDETAIL={0},SWBBCFILE={0},SWDISCRVERT={0},SWBR={0},SWIRFIX={0},SWDRA={1},SWBOTB={1})"
+        }
+      ]
+    },
+    "app/hybrid_water/mean7_snow_crop68.py": {
+      "bytes": 3133,
+      "sha256": "dabf651a9083affdf2b54752687120ed5b5a104415c7f6b342bb8c210a0e4b3e",
+      "selector_lines": [
+        {
+          "line": 18,
+          "text": "                  SWBBCFILE={0}, SWDISCRVERT={0}, SWBR={0}, SWIRFIX={0},"
+        }
+      ]
+    },
+    "app/hybrid_water/mean7_snow_boundary69.py": {
+      "bytes": 4818,
+      "sha256": "8b8ddb449051563b912107d373862a1406c658a922f11fe071f72d580ce9bf07",
+      "selector_lines": [
+        {
+          "line": 23,
+          "text": "                  SWBBCFILE={0}, SWDISCRVERT={0}, SWBR={0}, SWIRFIX={0})"
+        }
+      ]
+    },
+    "app/hybrid_water/irrigation_pulse_time.py": {
+      "bytes": 1599,
+      "sha256": "7ccdb741a2bd75c3f0cdd84c60e75cf9f87d428738280412be559065d944fbe6",
+      "selector_lines": []
+    },
+    "app/hybrid_water/irrigation_forcing.py": {
+      "bytes": 8028,
+      "sha256": "68a4c7a8c0c69627d0c6f595f2944537d37992857c2cc8d68903710b3db35dc4",
+      "selector_lines": [
+        {
+          "line": 19,
+          "text": "    if report['selectors']['SWIRFIX']!=1:"
+        },
+        {
+          "line": 20,
+          "text": "        raise ValueError('External surface irrigation requires explicit original SWIRFIX1')"
+        }
+      ]
+    },
+    "app/hybrid_water/fixed_irrigation_file.py": {
+      "bytes": 1740,
+      "sha256": "13e223bb24ab212ba5e58aa7633b76535a4397c0c0904bc8d15b17a134ce000f",
+      "selector_lines": [
+        {
+          "line": 9,
+          "text": "    return selected['SWIRFIX']==1 and selected.get('SWIRGFIL')==1"
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "combination": "SWSNOW=1 and SWSOLU=2 (AGE)",
+      "classification": "ORIGINAL_PROCESS_EXCLUSION",
+      "reason": "Original read_AgeTracer explicitly calls swap_error for Snow+AGE; not a missing historical migration function."
+    },
+    {
+      "combination": "SWKMEAN=7 and SWIRFIX=1",
+      "classification": "CANDIDATE_FUNCTIONAL_GAP_REQUIRING_SOURCE_AND_INTERFACE_SELECTION",
+      "reason": "All current mean7 domain owners require SWIRFIX=0. Existing fixed irrigation and pulse-time owners must be reconciled before any implementation or runtime selection."
+    }
+  ],
+  "excluded_tillage9_model_or_negative_selections": 0,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "negative_model_selections": 0,
+  "new_parameters_invented": false,
+  "implementation_selected": false
+}
