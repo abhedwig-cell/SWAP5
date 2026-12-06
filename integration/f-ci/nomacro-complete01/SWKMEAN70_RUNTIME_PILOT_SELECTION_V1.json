@@ -1,0 +1,44 @@
+{
+  "status": "PREREGISTERED_NEW_JOINT_FIXED_IRRIGATION70_WINDOWS_O0_PILOT_NOT_QUALIFIED",
+  "source_postimage": "17c30456e1f9d4edd47e97215defd5352d45f5ff",
+  "source_A_data": "dd218f3b39545caf297b2b377b90b77621d294e9",
+  "source_A_report_sha256": "fa6522d9f07c443314fb1525f7824e9a45bbbf17451ee86646f99cf1d6e8b181",
+  "input_manifest_sha256": "0538d12334522df59a3716ad8f846c695acdaae41b2b4c76fa4f431a3e948f35",
+  "selected_cases": [
+    "cde-type2-file"
+  ],
+  "optimizations": [
+    "O0"
+  ],
+  "selected_primary_days": 7,
+  "selected_exact_cold_window": [
+    3,
+    7
+  ],
+  "actual_active_irrigation_days": [
+    2,
+    5
+  ],
+  "A": {
+    "inherited_runtime_module_claim": false,
+    "whole_generated_parent_inverses": "18 actual whole source comparisons passed; original lookup source and static matrix unchanged; numerical/object inheritance still separately required"
+  },
+  "B": {
+    "selected": true,
+    "reason": "New shared water and conservative CDE flux through an active fixed subsurface event, original unit conversion, conserved source correction, mean7 lookup and native/footer continuation. Cold starts before the second actual irrigation event.",
+    "required": [
+      "Unchanged absolute daily and every-prefix water/CDE limits1e-10",
+      "Measure2.4cm and1.2cm actual water input on days2/5 and positive CDE input",
+      "Exact complete native and user output cold3-to7 across day5",
+      "Separate later pointwise native stock/source/cache and public rejection observers"
+    ]
+  },
+  "C": {
+    "selected": false,
+    "reason": "Portable representative selection follows actual pilot/native interface findings; no duplicate dispatch or old qualified campaign replay"
+  },
+  "additional_runtime_contexts_selected": false,
+  "all_original_actor_failure_censor_roles_preserved": true,
+  "excluded_tillage9_model_or_negative_selections": 0,
+  "canonical_admission": false
+}
