@@ -1,0 +1,41 @@
+{
+  "status": "PREREGISTERED_SAME_BUILD_AGE70_NATIVE_INPUT_POINTLAW_AND_PUBLIC_EVENT_B_NOT_QUALIFIED",
+  "actual_profile_sha256": "477d2c605fee71371af332ee6fdd25ae19354b3085a0ee32f277eaa612485b26",
+  "actual_BUILD_sha256": "8af695c3dd0048ac3fb9e876e5bf9ebbca2363636ec622691d362c74b7d90cea",
+  "actual_model_producer": "f74533d848f282494fa6a41e93a0d1ef2d38e9f5",
+  "selected_case": "age-type2-file",
+  "water_polish_policy": "mean7-fixed-irrigation-strict-water-1e-12-polish70-v1",
+  "native_attack_day": 1,
+  "native_genuine_days": [
+    1,
+    2,
+    3
+  ],
+  "native_theta_days": [
+    1,
+    2,
+    3
+  ],
+  "native_negative_count": 16,
+  "original_event_dates": [
+    "2002-03-30",
+    "2002-03-31"
+  ],
+  "irtype": 2,
+  "original_parent_method_sha256": "f960864a88d77991892e6e8384e4656cef77d93d3df19a639b682d7dd94f8885",
+  "physical_Fortran_primary_rebuilds": 0,
+  "native_control_physical_model_days": 0,
+  "diagnostic_Fortran_commands": 2,
+  "diagnostic_native_initializations": 3,
+  "public_one_day_trials": 4,
+  "public_accepted_days": 2,
+  "public_actual_gift_days": [
+    2,
+    3
+  ],
+  "one_day_trial_wall_cap_seconds": 900,
+  "native_refusal_wall_cap_seconds": 30,
+  "original_SOURCE_BUILD_checkpoint_roles_unchanged": true,
+  "canonical_admission": false,
+  "excluded_tillage9_model_or_negative_selections": 0
+}

@@ -1,5 +1,27 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Canonical69 admitted; fixed-irrigation70 remains bounded (2026-12-06)
+
+Snow/lower-boundary69 is admitted at canonical
+`5b28544af10acfa9f23a49ccc7fb0140bef78821` (PR1865), with the exact
+[final admission receipt](https://github.com/abhedwig-cell/SWAP5/blob/c8bb584f234b3b9fa98cec550548a85080b98b34/integration/f-ci/nomacro-complete01/SWKMEAN69_MERGE_RECEIPT_V1.json).
+The older pending-admission sections below retain their historical roles.
+
+Fixed-irrigation70 implements a bounded ordinary mean7 composition, with an
+explicit extra Newton stopping target and read-only original-input native guards.
+Windows O0 conservative CDE subsurface/file has bounded source, ledger, native,
+point-law, public transaction and cold evidence. A new four-day AGE subsurface
+profile passes water/moment ledgers and exact full-native/original-output cold
+continuation across both active gifts; its additional native/public controls,
+other contexts, portable evidence and canonical70 admission remain pending.
+The original policy's prefix failure and original native parameter gap remain
+separate retained findings. No original SOURCE, BUILD or checkpoint is rebound.
+
+Global functional completion remains `PARTIAL_DENOMINATOR_UNKNOWN`; whole
+science `NOT_QUALIFIED`; release scope `QUALIFIED_TECHNICAL_ONLY_FIXED_RC3`.
+SWTILL1/SWBOTB9 is excluded, with zero model or negative selections. Hupsel1096,
+whole heat/PDE, WOFOST/oxygen and universal inner rollback limits are unchanged.
+
 ## Bounded Snow/crop68 four-host science; canonical admission pending (2026-12-06)
 
 Independent evidence covers16 Windows/Ubuntu O0/O2 contexts,64 new primary days,
