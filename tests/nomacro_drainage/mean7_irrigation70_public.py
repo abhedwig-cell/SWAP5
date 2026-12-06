@@ -14,9 +14,9 @@ g=lambda *v:subprocess.check_output(['git',*v],cwd=R)
 def main():
  p=argparse.ArgumentParser()
  for name in ('inputs','old-build','build','reference-work','profile','output','build-observer'):p.add_argument('--'+name,required=True,type=Path)
- p.add_argument('--phase',choices=('origin','transactions'),required=True);a=p.parse_args()
+ p.add_argument('--phase',choices=('origin','transactions'),required=True);p.add_argument('--selection',type=Path,default=R/'integration/f-ci/nomacro-complete01/SWKMEAN70_PUBLIC_FUTURE_EVENT_B_SELECTION_V2.json');a=p.parse_args()
  head=g('rev-parse','HEAD').decode().strip();assert not g('status','--porcelain=v1','--untracked-files=all','--ignored')
- selected_raw=(R/'integration/f-ci/nomacro-complete01/SWKMEAN70_PUBLIC_FUTURE_EVENT_B_SELECTION_V1.json').read_bytes();selected=json.loads(selected_raw)
+ selected_raw=a.selection.read_bytes();selected=json.loads(selected_raw)
  cold_raw=(a.build_observer.parent/'cold/RESULT.json').read_bytes();cold=json.loads(cold_raw);assert H(cold_raw)==selected['actual_new_readonly_cold_record_sha256'] and cold['exact_physical_and_complete_native']
  observer=json.loads(a.build_observer.read_bytes());assert not g('diff','--name-only',observer['actual_source'],head,'--','app','src','tools','reference')
  project=m.e.load(a.inputs,original_output=True,water_polish_policy=selected['water_polish_policy']);meta,case=m.validate_bundle(a.build,a.reference_work,project);old,current,proof=compatibility(a.old_build,a.build,project,observer)
@@ -52,12 +52,15 @@ def main():
    origin=a.output/'origin/trajectory/accepted-column-1-day-4.zip';original_origin=origin.read_bytes();rows={row['day']:row for row in data}
    def compare(trial,day):
     actual={k:v for k,v in trial.budget.items() if k not in ('candidate_only','committed','revision','active_tillage_state','coupling')};assert actual=={k:rows[day][k] for k in actual}
+   def prepare(column,role):
+    trial,seconds=m.bounded(selected['one_day_trial_wall_cap_seconds'],column.prepare)
+    q.setdefault('actual_interface_trial_costs',[]).append(dict(role=role,seconds=seconds,wall_cap_seconds=selected['one_day_trial_wall_cap_seconds']));save();return trial
    c=CoupledDailyColumn(a.build,a.reference_work,out/'public',project,'mean7-irrigation70',origin=origin,day=4,adopt_native=True)
-   trial=c.prepare();compare(trial,5);assert trial.budget['solute_ledger_mg_cm2'][3]>0;budget=trial.budget;c.discard(trial);assert c.day==4 and c.revision==0 and origin.read_bytes()==original_origin
-   replay=c.prepare();assert replay.budget==budget;c.accept(replay);assert c.day==5 and c.revision==1
+   trial=prepare(c,'active-day5-discarded');compare(trial,5);assert trial.budget['solute_ledger_mg_cm2'][3]>0;budget=trial.budget;c.discard(trial);assert c.day==4 and c.revision==0 and origin.read_bytes()==original_origin
+   replay=prepare(c,'active-day5-exact-replay-accepted');assert replay.budget==budget;c.accept(replay);assert c.day==5 and c.revision==1
    recovered=CoupledDailyColumn(a.build,a.reference_work,out/'recovered',project,'mean7-irrigation70',origin=c.checkpoint,day=5)
-   endpoint=recovered.prepare();compare(endpoint,6);budget=endpoint.budget;recovered.discard(endpoint);assert recovered.day==5 and recovered.revision==1
-   repeated=recovered.prepare();assert repeated.budget==budget;recovered.accept(repeated);assert recovered.day==6 and recovered.revision==2
+   endpoint=prepare(recovered,'recovered-day6-discarded');compare(endpoint,6);budget=endpoint.budget;recovered.discard(endpoint);assert recovered.day==5 and recovered.revision==1
+   repeated=prepare(recovered,'recovered-day6-exact-replay-accepted');assert repeated.budget==budget;recovered.accept(repeated);assert recovered.day==6 and recovered.revision==2
    with zipfile.ZipFile(recovered.checkpoint) as x,zipfile.ZipFile(a.profile/'trajectory/accepted-column-1-day-6.zip') as y:
     for name in ('result.end','macro.bin'):assert x.read(name)==y.read(name),name
    with zipfile.ZipFile(origin) as z:files={name:z.read(name) for name in z.namelist()}
@@ -70,7 +73,7 @@ def main():
     verified=m.h.verify_checkpoint(forged,4,meta['binding'],target/'outer-integrity-verified');validate_candidate(parts['macro.bin'],verified,project)
     column=None;stage='constructor'
     try:
-     column=CoupledDailyColumn(a.build,a.reference_work,target/'public',project,'mean7-irrigation70-forged',origin=forged,day=4,adopt_native=True);stage='prepare-native-initialization';column.prepare()
+     column=CoupledDailyColumn(a.build,a.reference_work,target/'public',project,'mean7-irrigation70-forged',origin=forged,day=4,adopt_native=True);stage='prepare-native-initialization';m.bounded(selected['native_refusal_wall_cap_seconds'],column.prepare)
     except (ValueError,RuntimeError,EOFError) as error:reason=str(error)
     else:raise AssertionError('Coherent forged native source reached a public proposal')
     logs=[path.read_bytes() for path in target.rglob('donor.stdout')];assert all(b'HYBRID_READY' not in b and b'HYBRID_DAY_RETURN' not in b for b in logs)
