@@ -54,7 +54,7 @@ def positions(raw,source):
 def main():
  p=argparse.ArgumentParser()
  for name in ('inputs','old-build','build','reference-work','profile','output','build-observer'):p.add_argument('--'+name,required=True,type=Path)
- p.add_argument('--phase',choices=('native','cold'),required=True);a=p.parse_args()
+ p.add_argument('--phase',choices=('native','recover-native','cold'),required=True);a=p.parse_args()
  head=g('rev-parse','HEAD').decode().strip();assert not g('status','--porcelain=v1','--untracked-files=all','--ignored')
  selection=json.loads((R/'integration/f-ci/nomacro-complete01/SWKMEAN70_READONLY_NATIVE_B_SELECTION_V1.json').read_bytes())
  assert a.inputs.name==selection['selected_case'] and selection['selected_new_primary_days']==0
@@ -95,8 +95,38 @@ def main():
     else:assert not ready and v.returncode!=0 and b'Foreign fixed irrigation70 native' in v.stdout+v.stderr,(role,v.stdout[-800:],v.stderr[-800:])
    assert source.read_bytes()==original
    q.update(status='SIXTEEN_REAL_COMPILED_FUTURE_INPUT_PARAMETER_REFUSALS_NINE_GENUINE_OLD_ORIGIN_INITIALIZATIONS_PASS_ZERO_MODEL_DAYS')
+  elif a.phase=='recover-native':
+   correction=json.loads((R/'integration/f-ci/nomacro-complete01/SWKMEAN70_NATIVE_ENDPOINT_OBSERVER_SELECTION_V2.json').read_bytes())
+   original_record=(a.output/'native/RESULT.json').read_bytes();native=json.loads(original_record)
+   assert H(original_record)==correction['original_observer_record_sha256'] and native['status']=='FAILED_EXPLICIT_READONLY_IRRIGATION_NATIVE_BRIDGE_NOT_QUALIFIED'
+   assert native['compatibility']==proof and len(native['controls'])==25
+   assert native['controls'][-1]['role']=='genuine-checkpoint-day-7' and native['controls'][-1]['ready'] is False and native['controls'][-1]['returncode']==0
+   genuine=negative=0
+   for row in native['controls']:
+    target=a.output/'native'/row['role'];stdout=(target/'donor.stdout').read_bytes();stderr=(target/'donor.stderr').read_bytes()
+    assert H(stdout)==row['stdout_sha256'] and H(stderr)==row['stderr_sha256'] and b'HYBRID_DAY_RETURN' not in stdout
+    if row is native['controls'][-1]:continue
+    if row['role'].startswith('genuine'):
+     assert row['ready'] and row['returncode']==100 and b'HYBRID_READY' in stdout and b'Swap normal completion!' in stdout;genuine+=1
+    else:
+     assert not row['ready'] and row['returncode']!=0 and b'Foreign fixed irrigation70 native' in stdout+stderr;negative+=1
+   assert genuine==8 and negative==16
+   source=a.profile/'trajectory/accepted-column-1-day-7.zip';original=source.read_bytes();origin=out/'original-terminal-origin';receipt=m.h.verify_checkpoint(source,7,old['binding'],origin)
+   worker=out/'original-terminal-program';m.h.prepare_column(case,worker,m.h.ColumnStart('original',7,origin,receipt),True,True,project)
+   v=subprocess.run([str(m.h.executable(a.old_build,'day_donor')),'./swap.swp'],cwd=worker,input=b'0 0\n',capture_output=True,timeout=30)
+   (out/'original-terminal.stdout').write_bytes(v.stdout);(out/'original-terminal.stderr').write_bytes(v.stderr)
+   terminal=a.output/'native/genuine-checkpoint-day-7'
+   assert v.returncode==0 and b'HYBRID_READY' not in v.stdout and b'HYBRID_DAY_RETURN' not in v.stdout
+   assert v.stdout==(terminal/'donor.stdout').read_bytes() and v.stderr==(terminal/'donor.stderr').read_bytes()
+   assert source.read_bytes()==original
+   q.update(status='INDEPENDENT_ORIGINAL_SIXTEEN_NATIVE_INPUT_REFUSALS_EIGHT_VALID_RESTORES_AND_UNCHANGED_TERMINAL_BASELINE_PASS_ZERO_MODEL_DAYS',original_observer_record_sha256=H(original_record),original_observer_failure_preserved=True,actual_verified_compiled_refusals=16,actual_verified_genuine_native_restores=8,original_and_new_terminal_pre_ready_outputs_identical=True,terminal_endpoint_counted_as_native_restore=False,new_terminal_baseline_executions=1,physical_model_days=0,original_qualified_controls_reexecuted=0)
   else:
-   native=json.loads((a.output/'native/RESULT.json').read_bytes());assert native['status']=='SIXTEEN_REAL_COMPILED_FUTURE_INPUT_PARAMETER_REFUSALS_NINE_GENUINE_OLD_ORIGIN_INITIALIZATIONS_PASS_ZERO_MODEL_DAYS'
+   recovery=a.output/'recover-native/RESULT.json'
+   if recovery.exists():
+    native=json.loads(recovery.read_bytes());assert native['status']=='INDEPENDENT_ORIGINAL_SIXTEEN_NATIVE_INPUT_REFUSALS_EIGHT_VALID_RESTORES_AND_UNCHANGED_TERMINAL_BASELINE_PASS_ZERO_MODEL_DAYS'
+    assert native['original_observer_record_sha256']==H((a.output/'native/RESULT.json').read_bytes())
+   else:
+    native=json.loads((a.output/'native/RESULT.json').read_bytes());assert native['status']=='SIXTEEN_REAL_COMPILED_FUTURE_INPUT_PARAMETER_REFUSALS_NINE_GENUINE_OLD_ORIGIN_INITIALIZATIONS_PASS_ZERO_MODEL_DAYS'
    source=a.profile/'trajectory/accepted-column-1-day-3.zip';original=source.read_bytes();origin=out/'origin';receipt=m.h.verify_checkpoint(source,3,old['binding'],origin);trajectory=out/'trajectory';trajectory.mkdir()
    result,seconds=m.bounded(selection['selected_cold_wall_cap_seconds'],lambda:m.h.run(m.h.executable(a.build,'day_donor'),m.h.executable(a.build,'day_kernel'),case,trajectory,7,checkpoint_day=3,origin=origin,origin_receipt=receipt,runtime=True,publish_day=7,checkpoint_binding=meta['binding'],model=project.model,project=project))
    q.update(continuation_result=result,continuation_seconds=seconds);save();assert result['first_refusal'] is None,result
