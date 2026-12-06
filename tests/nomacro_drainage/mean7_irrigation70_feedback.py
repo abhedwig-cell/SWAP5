@@ -88,7 +88,7 @@ def main():
   start,end=cold_window
   q['own_cold']=[own_with_cap(bundle,a.reference_work,project,a.output/'trajectory',data,start,end,a.output/('own-cold-'+str(start)),q['selected_cold_wall_cap_seconds'])];save()
   q['convergence']=require_convergence(a.output)
-  q.update(status='SELECTED_FIXED_IRRIGATION70_SEVEN_DAY_LEDGER_MEASURED_ACTIVE_EVENTS_FULL_NATIVE_COLD_AND_OUTPUT_PASS_INDEPENDENT_NATIVE_INTERFACE_SCIENCE_PENDING',universal_inner_rollback_claimed=False,canonical_admission=False)
+  q.update(status=('SELECTED_FIXED_IRRIGATION70_SEVEN_DAY_' if days==7 else 'SELECTED_FIXED_IRRIGATION70_FOUR_DAY_')+'LEDGER_MEASURED_ACTIVE_EVENTS_FULL_NATIVE_COLD_AND_OUTPUT_PASS_INDEPENDENT_NATIVE_INTERFACE_SCIENCE_PENDING',universal_inner_rollback_claimed=False,canonical_admission=False)
  except (subprocess.TimeoutExpired,TimeoutError) as error:q.update(status='CENSORED_SELECTED_FIXED_IRRIGATION70_PILOT_NOT_QUALIFIED',error=repr(error),traceback=traceback.format_exc());raise
  except Exception as error:q.update(status='FAILED_SELECTED_FIXED_IRRIGATION70_PILOT_ORIGINAL_ROLES_RETAINED_NOT_QUALIFIED',error=repr(error),traceback=traceback.format_exc());raise
  finally:save()
