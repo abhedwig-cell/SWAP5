@@ -91,3 +91,5 @@ def cde_parent(text):
     if hashlib.sha256(text.encode('cp1252')).hexdigest() != CDE_PARENT or cde_source(text) != actual:
         raise ValueError('Changed original Snow/boundary69 CDE source beyond read-only witness')
     return text
+
+# NEVER MERGE Snow/lower-boundary69 source ownership negative
