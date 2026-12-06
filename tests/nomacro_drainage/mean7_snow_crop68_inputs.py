@@ -54,7 +54,16 @@ def main():
                 assert count == 1
                 # This is the original managed Snow native-parent control. It does
                 # not claim the corrected WOFOST root-unit physical reference.
-                del files['mean7-crop-reference.json']
+                control = json.loads(files.pop('mean7-crop-reference.json'))
+                crop_file = control['crop_file']
+                crop_text = files[crop_file].decode('cp1252')
+                key = control['timing_override']['selector']
+                original_value = control['timing_override']['original']
+                crop_text, count = re.subn(r'(?mi)^([ \t]*' + key + r'[ \t]*=[ \t]*)0(?=[ \t]*(?:!|$))',
+                                          lambda m: m[1] + str(original_value), crop_text)
+                assert count == 1
+                files[crop_file] = crop_text.encode('cp1252')
+                assert H(files[crop_file]) == control['original_crop_sha256']
             files['swap.swp'] = text.encode('cp1252')
             target = a.output / ('mean' + str(mean)) / name
             target.mkdir(parents=True)
@@ -65,7 +74,7 @@ def main():
         report['cases'].append(dict(q, name=name, parent_case=q['name'],
                                    input_inventory=inventories[7], mean2_source_only_inventory=inventories[2],
                                    parent_input_inventory=q['input_inventory'], explicit_source_delta=dict(SWSNOW=[0, 1]),
-                                   mean2_native_parent_control_delta=dict(SWKMEAN=[7, 2], removed_control='mean7-crop-reference.json'),
+                                   mean2_native_parent_control_delta=dict(SWKMEAN=[7, 2], removed_control='mean7-crop-reference.json', restored_original_crop_sha256=q['original_crop_sha256'], restored_original_emergence_timing=True),
                                    mean2_native_parent_is_corrected_WOFOST_reference=False,
                                    new_weather_or_active_snow_period_selected=False))
     out = a.output / 'INPUTS.json'
