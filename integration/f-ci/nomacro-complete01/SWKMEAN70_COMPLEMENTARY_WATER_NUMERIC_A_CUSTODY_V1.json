@@ -1,0 +1,45 @@
+{
+  "status": "EXACT_ADMITTED69_NUMERIC_A_AND_ACTUAL_SPRINKLER_WATER70_LOOKUP_SOURCE_OBJECT_CUSTODY_PASS",
+  "actual_observer": "36cd57d32eaaa583f48418f6f982a1994a729eb4",
+  "actual_model_producer": "36cd57d32eaaa583f48418f6f982a1994a729eb4",
+  "actual_BUILD_sha256": "e8bb135fe380e29c2c2a2e9c2e0d9522ec6d0d2649efb1a2c5b011a40fdac0cc",
+  "original_admission_data": "c8bb584f234b3b9fa98cec550548a85080b98b34",
+  "original_qualified_numeric_report_sha256": "c833d37a2e38fc2bee59ed854b470fa5c7edc2778db473c41681a0687c1412f0",
+  "module_comparison": {
+    "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+    "donor_flags": [
+      "-O0",
+      "-cpp",
+      "-Dlinux",
+      "-finit-local-zero",
+      "-ffree-line-length-none",
+      "-fallow-argument-mismatch",
+      "-ffp-contract=off",
+      "-march=x86-64",
+      "-mtune=generic"
+    ],
+    "original_header": [
+      1,
+      34,
+      2,
+      7,
+      0,
+      7
+    ],
+    "original_input_matrix_sha256": "87f8f5aab7c36b5a12f9f3ccf8397a2daa661eb88cbe9a5692a4ffbd7c8e4328",
+    "original_source_sha256": "f585b363ee387fe4e2c14309d79ef8d4bed4b2980c0cee59cf1a25e4663a45d4",
+    "current_source_sha256": "9fe32f12b67ce44c6ed5d30ec5208af4b928ced3b211d1beba70d61221e7d3bf",
+    "actual_original_object_sha256": "0e552cb30d9deabbbc960e96808373b731f3f40703ddc65459b75f52060c4a2b",
+    "actual_current_object_sha256": "152db7bc1dc32ceee0ce6bd0e893e6f962e9f1938bf5803f73b08d54eac63f3a",
+    "whole_generated_module_equal_except_explicit_immutable_project_binding": true,
+    "object_byte_equivalence_claimed": false,
+    "object_difference_role": "Actual project-binding guards and original build provenance retained; no binary relabelling",
+    "old_input_binding": "f2b4ce76534efab9539d8bdf93965c8df5ab0c139ee9ad99558a708a0fe13e7c",
+    "current_input_binding": "327d5681050d85104171049aa389158828072831d24711c9d6577eeb5e97c77f"
+  },
+  "new_numeric_queries": 0,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "joint_native_and_runtime_B_separately_pending": true,
+  "canonical_admission": false
+}

@@ -1,0 +1,51 @@
+{
+  "status": "PREREGISTERED_COMPLEMENTARY_SURFACE_CDE_WINDOWS_O0_ACTIVE_IRRIGATION_PILOT_NOT_QUALIFIED",
+  "source_postimage": "feab70433d4381cf9b205bdefb11822360784fac",
+  "source_A_report_sha256": "ddfe25eedf72e32f76e849062891aeca2abd8fe731a84b677f19af405d8fab9e",
+  "input_manifest_sha256": "28e12596084d39c078e2db24ca8607967ebb847d08745136b73cd0229ced1aac",
+  "selected_cases": [
+    "cde-type1-file"
+  ],
+  "optimizations": [
+    "O0"
+  ],
+  "selected_primary_days": 4,
+  "actual_active_irrigation_days": [
+    2,
+    3
+  ],
+  "selected_exact_cold_window": [
+    1,
+    4
+  ],
+  "water_polish_policy": "mean7-fixed-irrigation-strict-water-1e-12-polish70-v1",
+  "primary_wall_cap_seconds": 1800,
+  "cold_wall_cap_seconds": 1800,
+  "A": {
+    "actual_complementary_context_count": 9,
+    "whole_original_source_inverses": true,
+    "legacy_report_status_string_mentions_eighteen_but_actual_context_array_has_nine": true,
+    "new_numeric_queries": 0,
+    "numerical_module_inheritance_pending": true
+  },
+  "B": {
+    "selected": true,
+    "required": [
+      "Unchanged absolute daily and every-prefix water/CDE limits1e-10",
+      "Measure2.4cm and1.2cm active surface irrigation and positive CDE sources on days2/3",
+      "Complete native and original output cold1-to4 across both real events",
+      "Native pointlaw and public observers separately pending"
+    ]
+  },
+  "C": {
+    "selected": false,
+    "reason": "Select portable contexts after actual AGE pilot findings"
+  },
+  "old_CDE_primary_reexecuted": false,
+  "existing_CDE_bounded_data": "d41c9dbe5ad852c7ffe890d0361b4eb5566e11d8",
+  "synthetic_software_fixture_not_field_calibration": true,
+  "excluded_tillage9_model_or_negative_selections": 0,
+  "all_original_actor_failure_censor_roles_preserved": true,
+  "canonical_admission": false,
+  "reason_for_new_primary": "First new shared mean7/surface irrigation/conservative CDE regime; preserves old subsurface primary without replay"
+}
