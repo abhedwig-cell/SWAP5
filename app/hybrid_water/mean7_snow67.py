@@ -16,6 +16,9 @@ def selection(directory,selectors=None,original_output=True):
  from experimental_project import switches
  s=switches((Path(directory)/'swap.swp').read_text(encoding='cp1252')) if selectors is None else selectors
  if s.get('SWKMEAN')!=7 or s.get('SWSNOW')!=1:return None
+ if s.get('SWCROP')==1:
+  from mean7_snow_crop68 import selection as snow_crop_selection
+  return snow_crop_selection(directory,s,original_output)
  domain=dict(SWMACRO={0},SWTILL={0},SWKIMPL={0},SWSOPHY={0},SWSOLU={0,1},SWHYST={0},SWSNOW={1},SWFROST={0},SWHEA={1},SWCALT={2},SWCROP={0},SWMETDETAIL={0},SWBBCFILE={0},SWDISCRVERT={0},SWBR={0},SWIRFIX={0},SWDRA={1},SWBOTB={1})
  if original_output is False or any(s.get(k,0 if k in ('SWTILL','SWBR') else None) not in v for k,v in domain.items()):
   raise ValueError('Outside bounded mean7 Snow67 composition')
