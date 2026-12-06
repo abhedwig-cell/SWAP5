@@ -35,7 +35,11 @@ def binding(project):
 def metadata(project):
  q=selection(project)
  if q is None:return None
- return dict(policy=POLICY,native_codec=MAGIC.decode(),input_tag=TAG.decode(),header=domain(project),input_sha256=q['table'].sha256,input_binding=binding(project),input_filename=q['filename'],source_sha256=H(Path(__file__).read_bytes()),decoder_sha256=H(Path(__file__).with_name('mean7_table60.py').read_bytes()),original_module_sha256=ORIGINAL,parameter_owner=q['parameter_owner'],dynamic_state_owner=q['dynamic_state_owner'],native_footer_bytes=FOOTER.size,immutable_matrix_in_persistent_frame=False)
+ result=dict(policy=POLICY,native_codec=MAGIC.decode(),input_tag=TAG.decode(),header=domain(project),input_sha256=q['table'].sha256,input_binding=binding(project),input_filename=q['filename'],source_sha256=H(Path(__file__).read_bytes()),decoder_sha256=H(Path(__file__).with_name('mean7_table60.py').read_bytes()),original_module_sha256=ORIGINAL,parameter_owner=q['parameter_owner'],dynamic_state_owner=q['dynamic_state_owner'],native_footer_bytes=FOOTER.size,immutable_matrix_in_persistent_frame=False)
+ from mean7_irrigation70 import metadata as irrigation_metadata
+ irrigation=irrigation_metadata(project)
+ if irrigation is not None:result['fixed_irrigation_composition70']=irrigation
+ return result
 
 
 def module_source(original,project):

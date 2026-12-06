@@ -43,6 +43,9 @@ def metadata(project):
  result['chemical_stock_witness']=chemical_metadata(project)
  from mean7_constituents61_age_state import metadata as age_metadata
  result['age_numeric_cache']=age_metadata(project)
+ from mean7_irrigation70 import metadata as irrigation_metadata
+ irrigation=irrigation_metadata(project)
+ if irrigation is not None:result['fixed_irrigation_composition70']=irrigation
  return result
 
 
