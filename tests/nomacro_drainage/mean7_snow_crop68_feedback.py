@@ -23,7 +23,11 @@ def main():
  assert project_selection(project) is not None
  selection=json.loads((R/'integration/f-ci/nomacro-complete01/SWKMEAN68_SNOW_CROP_B_C_RUNTIME_SELECTION_V1.json').read_bytes());assert selection['B']['selected'] and a.optimization in selection['B']['optimizations']
  manifest=(a.inputs.parent/'INPUTS.json').read_bytes();assert H(manifest)==selection['input_manifest_sha256'];item=next(v for v in json.loads(manifest)['cases'] if v['name']==a.inputs.name);assert dict(project.input_inventory)==item['input_inventory']
- sourceA=json.loads(a.source_A_report.read_bytes());context=next(v for v in sourceA['contexts'] if v['name']==item['parent_source_case']);assert 'emission' in context and sourceA['compiler_executions']==sourceA['model_executions']==0
+ source_A_raw=a.source_A_report.read_bytes();sourceA=json.loads(source_A_raw)
+ if sourceA['actual_manifest_sha256']==H(manifest):source_name=a.inputs.name
+ else:
+  assert H(source_A_raw)==selection['source_A_report_sha256'];source_name=item['parent_source_case']
+ context=next(v for v in sourceA['contexts'] if v['name']==source_name);assert 'emission' in context and sourceA['compiler_executions']==sourceA['model_executions']==0
  delta=subprocess.check_output(['git','diff','--name-only',sourceA['actual_source'],head,'--','app','src','tools','reference'],cwd=R,text=True).splitlines();assert set(delta)<={'app/hybrid_water/snow_water_groundwater_source_guard.py'}
  q=dict(status='RUNNING_SELECTED_SNOW_CROP68_EVENT_B_NOT_QUALIFIED',actual_source=head,optimization=a.optimization,days=4,input_inventory=dict(project.input_inventory),bundle=str(a.build/'bundle'),actual_switches={k:switch.get(k) for k in ('SWHEA','SWCALT','SWSOLU','SWSP','SWDC','SWKMEAN','SWBOTB','SWTILL')},mean7_input=metadata(project),software_fixture_not_historical_field_case=True,old_primary_periods_reexecuted=0,commands=[],canonical_admission=False)
  q.update(source_A_report_sha256=H(a.source_A_report.read_bytes()),selection_sha256=H((R/'integration/f-ci/nomacro-complete01/SWKMEAN68_SNOW_CROP_B_C_RUNTIME_SELECTION_V1.json').read_bytes()),new_primary_model_days=0,actual_compile_source=head,original_thermal65_controller_sha256=H(Path(__file__).with_name('mean7_thermal_boundary65_feedback.py').read_bytes()))
