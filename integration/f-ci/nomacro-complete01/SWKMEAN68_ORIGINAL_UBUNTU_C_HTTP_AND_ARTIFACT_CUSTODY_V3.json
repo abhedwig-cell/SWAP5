@@ -1,0 +1,74 @@
+{
+  "status": "ORIGINAL_UBUNTU_C_HTTP_ARTIFACTS_AND_JOBLOGS_RETAINED_SCIENTIFIC_ARCHIVE_READ_PENDING",
+  "actual_retention_source": "f2d290a453bad331a6dc9f6b4b343a5750c5acd7",
+  "actual_original_source": "8440aab3fe1a4cce26a9171c7a6fc5169110acb6",
+  "actual_run": 47594229895,
+  "original_artifacts": [
+    {
+      "stem": "SWKMEAN68_UBUNTU_O0_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3",
+      "sha256": "6277ed09880abfbcc70fa6bf15443710e5ad22ee9b23249f0f0df63fc64da5a7",
+      "bytes": 58100938,
+      "parts": [
+        {
+          "file": "SWKMEAN68_UBUNTU_O0_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3.zip.part001",
+          "bytes": 50331648,
+          "sha256": "87ec922866a1c8d521454744c8306c58855ca5705f3ba5acdf1a85f9b0d8b5f1"
+        },
+        {
+          "file": "SWKMEAN68_UBUNTU_O0_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3.zip.part002",
+          "bytes": 7769290,
+          "sha256": "b5437bbff237b51d4224e9ef452e380293ee73e28ef42aa8dd597d50abbe6395"
+        }
+      ],
+      "original_artifact_id": 15963822399,
+      "actual_original_source": "8440aab3fe1a4cce26a9171c7a6fc5169110acb6",
+      "original_collector_record_sha256": "0e36e1ffdc1dec8f558bc04ad35a54c60ed40e22b3f0e2d15b465bf62acafc86"
+    },
+    {
+      "stem": "SWKMEAN68_UBUNTU_O2_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3",
+      "sha256": "f048bb9a3377c73e02a81c5ad18f2d042ba21c46b8309c899bb7376833b1e157",
+      "bytes": 58229572,
+      "parts": [
+        {
+          "file": "SWKMEAN68_UBUNTU_O2_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3.zip.part001",
+          "bytes": 50331648,
+          "sha256": "93ff898d5b54964486118bdfb02a2337d6682b64d8c8ea05c59b97d13af1eab0"
+        },
+        {
+          "file": "SWKMEAN68_UBUNTU_O2_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3.zip.part002",
+          "bytes": 7897924,
+          "sha256": "898128f59e1090d90635c7ebc4f59261ee0521ffb636b09b446214660562fa1d"
+        }
+      ],
+      "original_artifact_id": 15963714544,
+      "actual_original_source": "8440aab3fe1a4cce26a9171c7a6fc5169110acb6",
+      "original_collector_record_sha256": "8664e5bce59a06527e630f94c7be67e4485b73c1f55345f6d7be1e603c787b98"
+    }
+  ],
+  "original_HTTP_logs": [
+    {
+      "job_id": 145907371912,
+      "actual_original_source": "8440aab3fe1a4cce26a9171c7a6fc5169110acb6",
+      "original_HTTP_log": "SWKMEAN68_JOB_145907371912_ORIGINAL_HTTP_V3.log",
+      "bytes": 623575,
+      "sha256": "f952eb3aab3a2ddf627ada18e1c31f61221cbf128630982eca68bfdc37237b5c",
+      "original_HTTP_bytes": true,
+      "normalized": false
+    },
+    {
+      "job_id": 145907372059,
+      "actual_original_source": "8440aab3fe1a4cce26a9171c7a6fc5169110acb6",
+      "original_HTTP_log": "SWKMEAN68_JOB_145907372059_ORIGINAL_HTTP_V3.log",
+      "bytes": 623639,
+      "sha256": "9f3bad4af2c3bb1e18b976497951272368de720c52e4d3826a92b497eab670c6",
+      "original_HTTP_bytes": true,
+      "normalized": false
+    }
+  ],
+  "new_primary_days": 32,
+  "new_own_cold_windows": 8,
+  "source_or_HEAD_projected": false,
+  "compiler_executions_this_retention": 0,
+  "model_executions_this_retention": 0,
+  "canonical_admission": false
+}

@@ -1,0 +1,13 @@
+{
+  "status": "ORIGINAL_SOURCE_ONLY_MEAN2_FIXTURE_REFUSAL_PRESERVED_NOT_PHYSICS_FAILURE",
+  "actual_original_factory_source": "d2e7acfbd3bf60da8047beaf1f193017061cc3db",
+  "original_input_manifest_sha256": "bc3212ae895ca24df3669cdca1e88ed7e70fcca6b2b1242e14e2a8d01d26314c",
+  "actual_mean2_refusals": 4,
+  "actual_mean7_refusals": 4,
+  "reason": "Mean2 removed mean7 crop control but retained explicitly altered emergence timing. Original crop signature guard correctly refused. Restore exact original crop bytes solely for native-parent source controls; do not broaden production admission.",
+  "mean2_controls_not_corrected_WOFOST_physical_reference": true,
+  "source_A_next": "Regenerate newV2 inputs from same accepted66 parent, then emit four mean2 original Snow source parents and preserve actual mean7 refusals.",
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "canonical_admission": false
+}
