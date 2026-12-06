@@ -16,6 +16,7 @@ def main():
  from mean7_constituents61_age_state import parent as age_parent
  from mean7_constituents61_age_numeric import parent as provider_parent
  from mean7_irrigation70_water_polish import POLICY as POLISH_POLICY,parent as head_parent
+ from mean7_irrigation70_native_guard import parent as irrigation_parent
  assert bool(a.parent)!=bool(a.parent_data)
  retained=None
  if a.parent_data:
@@ -38,6 +39,7 @@ def main():
   assert set(new)==set(old)|{'MOD_Kavg_Szym.f90'},(item['name'],set(new)^set(old))
   changed={n for n in old if old[n]!=new[n]}
   expected={'macropore.f90'}
+  expected.add('irrigation.f90')
   if a.water_polish_policy==POLISH_POLICY:expected.add('headcalc.f90')
   if project.solute:expected.add('solute.f90')
   if project.age:expected.update(('solute.f90','mod_b111_age_tracer_substep.f90'))
@@ -45,6 +47,7 @@ def main():
   for name in changed:
    text=new[name]
    if name=='macropore.f90':text=constituent.inverse_macro(text,project) if project.solute or project.age else water.inverse_macro(text,project)
+   elif name=='irrigation.f90':text=irrigation_parent(text,project)
    elif name=='headcalc.f90':text=head_parent(text)
    elif name=='solute.f90':text=age_parent(text) if project.age else cde_parent(text)
    else:text=provider_parent(text)

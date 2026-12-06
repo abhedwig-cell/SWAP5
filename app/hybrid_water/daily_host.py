@@ -1049,6 +1049,8 @@ end module plant_interface""")
         patched=coefficient_stagnation_build(output,project,patched)
     from mean7_dispatch61 import apply_build as mean7_build
     patched=mean7_build(output,reference,project,patched)
+    from mean7_irrigation70_native_guard import apply_build as irrigation70_native_guard_build
+    patched=irrigation70_native_guard_build(output,project,patched)
     if source_only:
         # Actual production emitters, stopped before the first compiler call.
         # This is evidence eligibility, never a compiled/model PASS or BUILD.
@@ -1194,6 +1196,9 @@ end module plant_interface""")
     from external_coefficients55 import metadata as coefficient_metadata
     from mean7_dispatch61 import metadata as mean7_metadata
     mean7=mean7_metadata(project)
+    from mean7_irrigation70_native_guard import metadata as irrigation70_native_guard_metadata
+    irrigation70_native_guard=irrigation70_native_guard_metadata(project)
+    if irrigation70_native_guard is not None:build_identity['mean7_irrigation70_native_guard']=irrigation70_native_guard
     from mean7_irrigation70_water_polish import metadata as irrigation70_polish_metadata
     irrigation70_polish=irrigation70_polish_metadata(project)
     if irrigation70_polish is not None:build_identity['mean7_irrigation70_water_polish']=irrigation70_polish

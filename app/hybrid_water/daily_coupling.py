@@ -513,6 +513,9 @@ def validate_bundle(bundle, reference, project):
     from mean7_irrigation70_water_polish import metadata as irrigation70_polish_metadata,validate_sources as validate_irrigation70_polish
     if identity.get('mean7_irrigation70_water_polish')!=irrigation70_polish_metadata(project):raise ValueError('Foreign explicit irrigation70 water polishing policy source; rebuild without rebinding')
     validate_irrigation70_polish(bundle,project)
+    from mean7_irrigation70_native_guard import metadata as irrigation70_native_guard_metadata,validate_sources as validate_irrigation70_native_guard
+    if identity.get('mean7_irrigation70_native_guard')!=irrigation70_native_guard_metadata(project):raise ValueError('Foreign fixed-irrigation70 native input guard source; rebuild without rebinding')
+    validate_irrigation70_native_guard(bundle,project)
     from ria12_aquifer_stock_precision_v2 import POLICY as STOCK_V2_POLICY, metadata as stock_v2_metadata
     if project.water_polish_policy == STOCK_V2_POLICY:
         if identity.get('ria12_aquifer_stock_precision_v2') != stock_v2_metadata(project):
