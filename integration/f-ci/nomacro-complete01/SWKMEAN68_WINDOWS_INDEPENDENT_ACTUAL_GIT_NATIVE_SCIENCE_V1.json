@@ -1,0 +1,1895 @@
+{
+  "status": "INDEPENDENT_ACTUAL_GIT_WINDOWS68_EIGHT_JOINT_SNOW_CROP_ROOT_CACHE_HYDRAULIC_TEMPERATURE_CDE_AND_COLD_CONTEXTS_PASS",
+  "actual_observer": "96e9196cee4b88836ef27089ae89576f3991f38c",
+  "actual_data": "62027cb4db5c79bf6b61bbd9dc48ac36887f4858",
+  "actual_reader_sha256": "501d8df849aa50c26380fe20d7ba088976ef4fd23ef8abf9fcec06954af6ff2d",
+  "actual_crop_reader_sha256": "c8f4db861df4218ea28c18705360ff0aa38308d2b50e92a3c22509508fc13b5f",
+  "contexts": [
+    {
+      "host": "Windows-O0",
+      "index": 0,
+      "name": "water-ordinary-groundwater1-numerical-simple-snow-crop-event",
+      "kind": "water",
+      "crop": "simple",
+      "crop_root_thermal_uptake_event_cold": {
+        "status": "INDEPENDENT_ACTIVE_CROP_ROOT_NATIVE_DIMENSIONAL_THERMAL_UPTAKE_EVENT_AND_COLD_PASS",
+        "actual_model_producer": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+        "actual_BUILD_sha256": "9e70030c409317804f88c058060bb7a93f35abb73e71dfae1150ebcf8eb7b0f5",
+        "crop_type": 1,
+        "observations": [
+          {
+            "day": 1,
+            "nodes_in_rootzone": 0,
+            "crop_type": 1,
+            "occurrence": 1,
+            "RD_cm": 0.0,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "40cdb32e985535dbe3e5b17c9e34e4dbe954ecc85fcef8efb0b771f24274e68b",
+            "witness_sha256": "5cb7c6dff9d95d11c2d7be6f6ef158c9e7901df91880752b6d549770b6eacd8b",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": -3.8188691180685312,
+              "temperature_max_C": 9.852189628763508,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "e46608fce127c52773fca02f522668cd45bfe9f8d28a263d7e2fd3548ab85b77",
+              "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+            }
+          },
+          {
+            "day": 2,
+            "nodes_in_rootzone": 11,
+            "crop_type": 1,
+            "occurrence": 1,
+            "RD_cm": 12.199406463480397,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "9c1621417ec4368593ebaddf0fe0f3dcc05eb113a814f6ff83e9b7b685e72e84",
+            "witness_sha256": "8deabd5cece6a9a93aef02eb496f31c077539c5f811c4ac3da8dcb6b30168015",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": -0.7997188501826411,
+              "temperature_max_C": 9.245633863809482,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "1e904bd6628844cd1d6f58b9a88c5e12b4c9277d95dd2f5e3092fce476daeff4",
+              "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+            },
+            "cold_day2_growth_role": "Actual pre-melt crop state retained; no warm-growth claim inferred from timing override"
+          },
+          {
+            "day": 3,
+            "nodes_in_rootzone": 11,
+            "crop_type": 1,
+            "occurrence": 1,
+            "RD_cm": 14.399406463480396,
+            "DVS": 0.02666666666666667,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "7f3ca5b72b488536be49e0f217685e8896ca7e29b56176728d71cd8590591d92",
+            "witness_sha256": "192659cff4b913c1ed631cd15c36cd2578226e98ac7360853c57ee2be13df11e",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": 7.828913514277563,
+              "temperature_max_C": 15.878662807177946,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "0a5ec0efc4ca682fa21929784e18ab54c75af464a995108db3ad68fb151ec8eb",
+              "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+            },
+            "simple_growth_witness": "Positive original DVS and RD; WOFOST biomass is correctly inactive"
+          },
+          {
+            "day": 4,
+            "nodes_in_rootzone": 0,
+            "crop_type": 1,
+            "occurrence": 2,
+            "RD_cm": 0.0,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "37fd3b215f8378a5def035cca407c25ca44c9e9c406ac5c6f579d28616ec96cd",
+            "witness_sha256": "1d348a611a6d278c1fa3309fdc631cebc5169d8ade3afeee4d23f8c450b6470c",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": 8.692644959583529,
+              "temperature_max_C": 19.869529926205956,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "e0f45258274a94a5d3b3ab6c4dfbbd748d2a6d801b6a5f9270f13299e8261a24",
+              "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+            },
+            "upcoming_harvest_event_crossed": true
+          }
+        ],
+        "actual_output_uptake_and_stress": [
+          {
+            "day": 1,
+            "actual_root_uptake_cm": 0.0,
+            "potential_root_uptake_cm": 0.0,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          },
+          {
+            "day": 2,
+            "actual_root_uptake_cm": 0.004400423901,
+            "potential_root_uptake_cm": 0.004401611409,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 1.187507780057e-06
+          },
+          {
+            "day": 3,
+            "actual_root_uptake_cm": 0.01538214091,
+            "potential_root_uptake_cm": 0.01538214091,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          },
+          {
+            "day": 4,
+            "actual_root_uptake_cm": 0.050333363776,
+            "potential_root_uptake_cm": 0.050333363776,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          }
+        ],
+        "selected_stress": "measured_no_reduction_in_wet_simple_fixture",
+        "complete_native_cold_event_endpoint_exact": true,
+        "compiler_executions": 0,
+        "model_executions": 0,
+        "whole_oxygen_physics": "NOT_QUALIFIED",
+        "heat_energy_PDE_equivalence": "NOT_QUALIFIED",
+        "historical_field_calibration": false,
+        "canonical_admission": false
+      },
+      "actual_model_producer": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+      "actual_compile_source": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+      "actual_native_observer": "843ae269d647de5b18ce5782d4960d58c8268ba6",
+      "actual_BUILD_sha256": "9e70030c409317804f88c058060bb7a93f35abb73e71dfae1150ebcf8eb7b0f5",
+      "new_primary_days": 4,
+      "own_cold_windows": 1,
+      "observations": [
+        {
+          "day": 1,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": -3.8188691180685312,
+            "temperature_max_C": 9.852189628763508,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "e46608fce127c52773fca02f522668cd45bfe9f8d28a263d7e2fd3548ab85b77",
+            "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+          }
+        },
+        {
+          "day": 2,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.4,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": -0.7997188501826411,
+            "temperature_max_C": 9.245633863809482,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "1e904bd6628844cd1d6f58b9a88c5e12b4c9277d95dd2f5e3092fce476daeff4",
+            "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+          }
+        },
+        {
+          "day": 3,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": 7.828913514277563,
+            "temperature_max_C": 15.878662807177946,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "0a5ec0efc4ca682fa21929784e18ab54c75af464a995108db3ad68fb151ec8eb",
+            "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+          }
+        },
+        {
+          "day": 4,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": 8.692644959583529,
+            "temperature_max_C": 19.869529926205956,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "e0f45258274a94a5d3b3ab6c4dfbbd748d2a6d801b6a5f9270f13299e8261a24",
+            "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+          }
+        }
+      ],
+      "daily_water_max_cm": "1.3653300055190485E-14",
+      "every_prefix_water_max_cm": "1.3653300055190485E-14",
+      "daily_CDE_max_mg_cm2": "0",
+      "every_prefix_CDE_max_mg_cm2": "0",
+      "original_input_BUILD_source_and_reader_roles_preserved": true
+    },
+    {
+      "host": "Windows-O0",
+      "index": 1,
+      "name": "water-ordinary-groundwater1-numerical-wofost-snow-crop-event",
+      "kind": "water",
+      "crop": "wofost",
+      "crop_root_thermal_uptake_event_cold": {
+        "status": "INDEPENDENT_ACTIVE_CROP_ROOT_NATIVE_DIMENSIONAL_THERMAL_UPTAKE_EVENT_AND_COLD_PASS",
+        "actual_model_producer": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+        "actual_BUILD_sha256": "817dc5cede191c1fdfb1d705c11a201406e9af7d14f3e16101d02ecbebb458e5",
+        "crop_type": 2,
+        "observations": [
+          {
+            "day": 1,
+            "nodes_in_rootzone": 0,
+            "crop_type": 2,
+            "occurrence": 1,
+            "RD_cm": 0.0,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "7cf3fd8ebfec2674470eabd593665f78dcf40e45524d7e93f51f7d3be1e7ed7d",
+            "witness_sha256": "0a2e0d1f25f5d15a3a09f9fcd2f300f2039a19e411906eeaf08d6db658fdc7bc",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": -3.8188691180685312,
+              "temperature_max_C": 9.852189628763508,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "e46608fce127c52773fca02f522668cd45bfe9f8d28a263d7e2fd3548ab85b77",
+              "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+            }
+          },
+          {
+            "day": 2,
+            "nodes_in_rootzone": 12,
+            "crop_type": 2,
+            "occurrence": 1,
+            "RD_cm": 20.0,
+            "DVS": 0.00546448087431694,
+            "restored_WOFOST_WRT_kg_ha": 175.0,
+            "restored_WOFOST_LAI": 0.7420000000000001,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "b40b94927053ff196b0c6620c6fd2ceadb021729f4d7756420c609b851958589",
+            "witness_sha256": "0a4abd4c877e9880f67c1b204f9c62242c3bc02cf7b7fff36d5b189bae257220",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": -0.9223281941826288,
+              "temperature_max_C": 9.245269589651084,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "31d51fd579f15d6f3ee34bfb995e333883791056ac114cd778b124a8927b9cc1",
+              "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+            },
+            "cold_day2_growth_role": "Actual pre-melt crop state retained; no warm-growth claim inferred from timing override"
+          },
+          {
+            "day": 3,
+            "nodes_in_rootzone": 12,
+            "crop_type": 2,
+            "occurrence": 1,
+            "RD_cm": 20.0,
+            "DVS": 0.01092896174863388,
+            "restored_WOFOST_WRT_kg_ha": 180.5020840206227,
+            "restored_WOFOST_LAI": 0.7537977157551577,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "bba73501c147265d58cd0cfb0585fb6eaf5ef7f0acf5efb44210f7afc4e6ecfb",
+            "witness_sha256": "340beb5d29a4b4e60795ee329f56fb4c4678d4fe25348d68f3e671e4283c5b48",
+            "thermal": {
+              "water_volume_error_cm": 0.0,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": 7.80808266353484,
+              "temperature_max_C": 15.87825833195688,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "b6fae9d7b29efc86d2245e45099361c6943100da9910c95f042ca28cda9ee1b7",
+              "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+            },
+            "root_mass_distribution_error_kg_ha": 0.0,
+            "root_concentration_error_kg_m3": 2.7755575615628914e-17,
+            "dimension_law": "(kg/ha/cm)*0.01 = kg/m3; no second node-width divisor",
+            "dimensional_point_law_pass": true
+          },
+          {
+            "day": 4,
+            "nodes_in_rootzone": 0,
+            "crop_type": 2,
+            "occurrence": 2,
+            "RD_cm": 0.0,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "e40899120b8db10c22731569b99ea49fa8c9305aa5056ef5d0938be55375e86f",
+            "witness_sha256": "4de00d2503fa3d2bb7c8abd98fb976d45d3e5982e58d6285e0276244b67ebfc3",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": 8.682494841833899,
+              "temperature_max_C": 19.86927975810863,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "281ffcb106d23e950f4f36aa1d97e096316cc2ca5e8405d4d340262e9a3a2292",
+              "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+            },
+            "upcoming_harvest_event_crossed": true
+          }
+        ],
+        "actual_output_uptake_and_stress": [
+          {
+            "day": 1,
+            "actual_root_uptake_cm": 0.0,
+            "potential_root_uptake_cm": 0.0,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          },
+          {
+            "day": 2,
+            "actual_root_uptake_cm": 0.027152216086,
+            "potential_root_uptake_cm": 0.027152216086,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          },
+          {
+            "day": 3,
+            "actual_root_uptake_cm": 0.061571816405,
+            "potential_root_uptake_cm": 0.097468413521,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.035896597116
+          },
+          {
+            "day": 4,
+            "actual_root_uptake_cm": 0.113218159282,
+            "potential_root_uptake_cm": 0.134913401245,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.021695241962
+          }
+        ],
+        "selected_stress": "oxygen",
+        "complete_native_cold_event_endpoint_exact": true,
+        "compiler_executions": 0,
+        "model_executions": 0,
+        "whole_oxygen_physics": "NOT_QUALIFIED",
+        "heat_energy_PDE_equivalence": "NOT_QUALIFIED",
+        "historical_field_calibration": false,
+        "canonical_admission": false
+      },
+      "actual_model_producer": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+      "actual_compile_source": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+      "actual_native_observer": "843ae269d647de5b18ce5782d4960d58c8268ba6",
+      "actual_BUILD_sha256": "817dc5cede191c1fdfb1d705c11a201406e9af7d14f3e16101d02ecbebb458e5",
+      "new_primary_days": 4,
+      "own_cold_windows": 1,
+      "observations": [
+        {
+          "day": 1,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": -3.8188691180685312,
+            "temperature_max_C": 9.852189628763508,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "e46608fce127c52773fca02f522668cd45bfe9f8d28a263d7e2fd3548ab85b77",
+            "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+          }
+        },
+        {
+          "day": 2,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.4,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": -0.9223281941826288,
+            "temperature_max_C": 9.245269589651084,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "31d51fd579f15d6f3ee34bfb995e333883791056ac114cd778b124a8927b9cc1",
+            "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+          }
+        },
+        {
+          "day": 3,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 0.0,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": 7.80808266353484,
+            "temperature_max_C": 15.87825833195688,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "b6fae9d7b29efc86d2245e45099361c6943100da9910c95f042ca28cda9ee1b7",
+            "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+          }
+        },
+        {
+          "day": 4,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": 8.682494841833899,
+            "temperature_max_C": 19.86927975810863,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "281ffcb106d23e950f4f36aa1d97e096316cc2ca5e8405d4d340262e9a3a2292",
+            "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+          }
+        }
+      ],
+      "daily_water_max_cm": "1.3653300055190485E-14",
+      "every_prefix_water_max_cm": "1.3653300055190485E-14",
+      "daily_CDE_max_mg_cm2": "0",
+      "every_prefix_CDE_max_mg_cm2": "0",
+      "original_input_BUILD_source_and_reader_roles_preserved": true
+    },
+    {
+      "host": "Windows-O0",
+      "index": 2,
+      "name": "conservative-cde-ordinary-groundwater1-numerical-simple-snow-crop-event",
+      "kind": "conservative-cde",
+      "crop": "simple",
+      "crop_root_thermal_uptake_event_cold": {
+        "status": "INDEPENDENT_ACTIVE_CROP_ROOT_NATIVE_DIMENSIONAL_THERMAL_UPTAKE_EVENT_AND_COLD_PASS",
+        "actual_model_producer": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+        "actual_BUILD_sha256": "fc5d87530163f2dcb69a1af0a896b0eced62d9de483a8f7fae3eb6d7c8267ec2",
+        "crop_type": 1,
+        "observations": [
+          {
+            "day": 1,
+            "nodes_in_rootzone": 0,
+            "crop_type": 1,
+            "occurrence": 1,
+            "RD_cm": 0.0,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "5ce36f8379dc650953720559491c65e304f21326150cce52ce3219055a69be64",
+            "witness_sha256": "5cb7c6dff9d95d11c2d7be6f6ef158c9e7901df91880752b6d549770b6eacd8b",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": -3.8188691180685312,
+              "temperature_max_C": 9.852189628763508,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "e46608fce127c52773fca02f522668cd45bfe9f8d28a263d7e2fd3548ab85b77",
+              "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+              "integrated_absolute_constitutive_error_mg_cm2": "4.02466704012285480660132195470837868194440362692688794394799134414E-17",
+              "CDE_sorption": false
+            }
+          },
+          {
+            "day": 2,
+            "nodes_in_rootzone": 11,
+            "crop_type": 1,
+            "occurrence": 1,
+            "RD_cm": 12.199406463480397,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "7db33553f45638aed0112d168028a33244b38128b59fd82feecebce45688fb4c",
+            "witness_sha256": "8deabd5cece6a9a93aef02eb496f31c077539c5f811c4ac3da8dcb6b30168015",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": -0.7997188501826411,
+              "temperature_max_C": 9.245633863809482,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "1e904bd6628844cd1d6f58b9a88c5e12b4c9277d95dd2f5e3092fce476daeff4",
+              "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+              "integrated_absolute_constitutive_error_mg_cm2": "4.34151742449827855771488278260392678039988312129698162181862253221E-17",
+              "CDE_sorption": false
+            },
+            "cold_day2_growth_role": "Actual pre-melt crop state retained; no warm-growth claim inferred from timing override"
+          },
+          {
+            "day": 3,
+            "nodes_in_rootzone": 11,
+            "crop_type": 1,
+            "occurrence": 1,
+            "RD_cm": 14.399406463480396,
+            "DVS": 0.02666666666666667,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "d3c78706d9735624c1c86a0150aa1b5197dfb47a6449e38ddc318f1c76ad24d2",
+            "witness_sha256": "83739e7051908c0fc952797dadf3c135845345d08334755c0747aacc4c9cf749",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": 7.828913514277578,
+              "temperature_max_C": 15.878662807177946,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "de9c46b17674c5aff6ff8692f09c00430660cf43258179ef1424712a68f3ca53",
+              "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+              "integrated_absolute_constitutive_error_mg_cm2": "4.88436020852222912093508341790730852423280959430275659531248133598E-17",
+              "CDE_sorption": false
+            },
+            "simple_growth_witness": "Positive original DVS and RD; WOFOST biomass is correctly inactive"
+          },
+          {
+            "day": 4,
+            "nodes_in_rootzone": 0,
+            "crop_type": 1,
+            "occurrence": 2,
+            "RD_cm": 0.0,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "4a245f1c4e84d3e43f8d55952e6e9dd76fceaa1adfd90f74e52ea006f1df815e",
+            "witness_sha256": "4f704b8be7dc694b507b710e3beab024b1e6d647a56fa6e816b150aa54e07165",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": 8.69264495958353,
+              "temperature_max_C": 19.869529926205953,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "94f18a6bb06735a606e942633f8d36dc0ce19e214eb400759965714f01eb243f",
+              "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+              "integrated_absolute_constitutive_error_mg_cm2": "5.30028744440822944383685347248746367336771607100210978785401194650E-17",
+              "CDE_sorption": false
+            },
+            "upcoming_harvest_event_crossed": true
+          }
+        ],
+        "actual_output_uptake_and_stress": [
+          {
+            "day": 1,
+            "actual_root_uptake_cm": 0.0,
+            "potential_root_uptake_cm": 0.0,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          },
+          {
+            "day": 2,
+            "actual_root_uptake_cm": 0.004400423901,
+            "potential_root_uptake_cm": 0.004401611409,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 1.187507780057e-06
+          },
+          {
+            "day": 3,
+            "actual_root_uptake_cm": 0.01538214091,
+            "potential_root_uptake_cm": 0.01538214091,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          },
+          {
+            "day": 4,
+            "actual_root_uptake_cm": 0.050333363776,
+            "potential_root_uptake_cm": 0.050333363776,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          }
+        ],
+        "selected_stress": "measured_no_reduction_in_wet_simple_fixture",
+        "complete_native_cold_event_endpoint_exact": true,
+        "compiler_executions": 0,
+        "model_executions": 0,
+        "whole_oxygen_physics": "NOT_QUALIFIED",
+        "heat_energy_PDE_equivalence": "NOT_QUALIFIED",
+        "historical_field_calibration": false,
+        "canonical_admission": false
+      },
+      "actual_model_producer": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+      "actual_compile_source": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+      "actual_native_observer": "843ae269d647de5b18ce5782d4960d58c8268ba6",
+      "actual_BUILD_sha256": "fc5d87530163f2dcb69a1af0a896b0eced62d9de483a8f7fae3eb6d7c8267ec2",
+      "new_primary_days": 4,
+      "own_cold_windows": 1,
+      "observations": [
+        {
+          "day": 1,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": -3.8188691180685312,
+            "temperature_max_C": 9.852189628763508,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "e46608fce127c52773fca02f522668cd45bfe9f8d28a263d7e2fd3548ab85b77",
+            "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+            "integrated_absolute_constitutive_error_mg_cm2": "4.02466704012285480660132195470837868194440362692688794394799134414E-17",
+            "CDE_sorption": false
+          }
+        },
+        {
+          "day": 2,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.4,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": -0.7997188501826411,
+            "temperature_max_C": 9.245633863809482,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "1e904bd6628844cd1d6f58b9a88c5e12b4c9277d95dd2f5e3092fce476daeff4",
+            "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+            "integrated_absolute_constitutive_error_mg_cm2": "4.34151742449827855771488278260392678039988312129698162181862253221E-17",
+            "CDE_sorption": false
+          }
+        },
+        {
+          "day": 3,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": 7.828913514277578,
+            "temperature_max_C": 15.878662807177946,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "de9c46b17674c5aff6ff8692f09c00430660cf43258179ef1424712a68f3ca53",
+            "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+            "integrated_absolute_constitutive_error_mg_cm2": "4.88436020852222912093508341790730852423280959430275659531248133598E-17",
+            "CDE_sorption": false
+          }
+        },
+        {
+          "day": 4,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": 8.69264495958353,
+            "temperature_max_C": 19.869529926205953,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "94f18a6bb06735a606e942633f8d36dc0ce19e214eb400759965714f01eb243f",
+            "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+            "integrated_absolute_constitutive_error_mg_cm2": "5.30028744440822944383685347248746367336771607100210978785401194650E-17",
+            "CDE_sorption": false
+          }
+        }
+      ],
+      "daily_water_max_cm": "1.3653300055190485E-14",
+      "every_prefix_water_max_cm": "1.3653300055190485E-14",
+      "daily_CDE_max_mg_cm2": "1.74091511905462807E-16",
+      "every_prefix_CDE_max_mg_cm2": "5.18251977496662807E-16",
+      "original_input_BUILD_source_and_reader_roles_preserved": true
+    },
+    {
+      "host": "Windows-O0",
+      "index": 3,
+      "name": "conservative-cde-ordinary-groundwater1-numerical-wofost-snow-crop-event",
+      "kind": "conservative-cde",
+      "crop": "wofost",
+      "crop_root_thermal_uptake_event_cold": {
+        "status": "INDEPENDENT_ACTIVE_CROP_ROOT_NATIVE_DIMENSIONAL_THERMAL_UPTAKE_EVENT_AND_COLD_PASS",
+        "actual_model_producer": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+        "actual_BUILD_sha256": "7e17030c366f0f13add69a341160adbcd814f4eed518fd921e3f01232ee1287a",
+        "crop_type": 2,
+        "observations": [
+          {
+            "day": 1,
+            "nodes_in_rootzone": 0,
+            "crop_type": 2,
+            "occurrence": 1,
+            "RD_cm": 0.0,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "f1ac61c7eb5d87952627c405e7f25e6b4fc7dc655ecc69832d13de39f947a31d",
+            "witness_sha256": "0a2e0d1f25f5d15a3a09f9fcd2f300f2039a19e411906eeaf08d6db658fdc7bc",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": -3.8188691180685312,
+              "temperature_max_C": 9.852189628763508,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "e46608fce127c52773fca02f522668cd45bfe9f8d28a263d7e2fd3548ab85b77",
+              "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+              "integrated_absolute_constitutive_error_mg_cm2": "4.02466704012285480660132195470837868194440362692688794394799134414E-17",
+              "CDE_sorption": false
+            }
+          },
+          {
+            "day": 2,
+            "nodes_in_rootzone": 12,
+            "crop_type": 2,
+            "occurrence": 1,
+            "RD_cm": 20.0,
+            "DVS": 0.00546448087431694,
+            "restored_WOFOST_WRT_kg_ha": 175.0,
+            "restored_WOFOST_LAI": 0.7420000000000001,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "ddfc9fe52ab3a295e35f90f69f66a0c42be10dfe48c78a3c7a9d417af8ed63cd",
+            "witness_sha256": "0a4abd4c877e9880f67c1b204f9c62242c3bc02cf7b7fff36d5b189bae257220",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": -0.9223281941826288,
+              "temperature_max_C": 9.245269589651084,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "31d51fd579f15d6f3ee34bfb995e333883791056ac114cd778b124a8927b9cc1",
+              "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+              "integrated_absolute_constitutive_error_mg_cm2": "4.73941798897489411733896347686089440989708937940055324348348486669E-17",
+              "CDE_sorption": false
+            },
+            "cold_day2_growth_role": "Actual pre-melt crop state retained; no warm-growth claim inferred from timing override"
+          },
+          {
+            "day": 3,
+            "nodes_in_rootzone": 12,
+            "crop_type": 2,
+            "occurrence": 1,
+            "RD_cm": 20.0,
+            "DVS": 0.01092896174863388,
+            "restored_WOFOST_WRT_kg_ha": 180.5020840206227,
+            "restored_WOFOST_LAI": 0.7537977157551577,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "1d6db306c455d68d3addbb9437ce4a32ffd14374bc27cd32f16d17444e5a9e0d",
+            "witness_sha256": "3d5d27b34401a6533223733f39321d159d113fc98ae3a2dc142692f832fb8560",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": 7.808082663534851,
+              "temperature_max_C": 15.87825833195688,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "efbb973b2eac126b425246a407cc9c1116d5d1be3a32e835a3045b172dcbfebb",
+              "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+              "integrated_absolute_constitutive_error_mg_cm2": "5.10344609092613795327353794717123517735486808475635654496968540710E-17",
+              "CDE_sorption": false
+            },
+            "root_mass_distribution_error_kg_ha": 0.0,
+            "root_concentration_error_kg_m3": 2.7755575615628914e-17,
+            "dimension_law": "(kg/ha/cm)*0.01 = kg/m3; no second node-width divisor",
+            "dimensional_point_law_pass": true
+          },
+          {
+            "day": 4,
+            "nodes_in_rootzone": 0,
+            "crop_type": 2,
+            "occurrence": 2,
+            "RD_cm": 0.0,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "306239dc23f6c6d156f6630376bdcd042294943fcb3f06a4e664bf08ba414458",
+            "witness_sha256": "9e9dc7a127e3861dff032a240f74e465006eeae8ee20a8150c3e64e54b9e1f4a",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": 8.682494841833902,
+              "temperature_max_C": 19.869279758108625,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "988917115457bdf8f9ea2c6ca467a6113b7f799f9e17e3e1419e70efb980198e",
+              "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+              "integrated_absolute_constitutive_error_mg_cm2": "6.07057335185470850642321267091504830261817032670685874776173029951E-17",
+              "CDE_sorption": false
+            },
+            "upcoming_harvest_event_crossed": true
+          }
+        ],
+        "actual_output_uptake_and_stress": [
+          {
+            "day": 1,
+            "actual_root_uptake_cm": 0.0,
+            "potential_root_uptake_cm": 0.0,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          },
+          {
+            "day": 2,
+            "actual_root_uptake_cm": 0.027152216086,
+            "potential_root_uptake_cm": 0.027152216086,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          },
+          {
+            "day": 3,
+            "actual_root_uptake_cm": 0.061571816405,
+            "potential_root_uptake_cm": 0.097468413521,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.035896597116
+          },
+          {
+            "day": 4,
+            "actual_root_uptake_cm": 0.113218159282,
+            "potential_root_uptake_cm": 0.134913401245,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.021695241962
+          }
+        ],
+        "selected_stress": "oxygen",
+        "complete_native_cold_event_endpoint_exact": true,
+        "compiler_executions": 0,
+        "model_executions": 0,
+        "whole_oxygen_physics": "NOT_QUALIFIED",
+        "heat_energy_PDE_equivalence": "NOT_QUALIFIED",
+        "historical_field_calibration": false,
+        "canonical_admission": false
+      },
+      "actual_model_producer": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+      "actual_compile_source": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+      "actual_native_observer": "843ae269d647de5b18ce5782d4960d58c8268ba6",
+      "actual_BUILD_sha256": "7e17030c366f0f13add69a341160adbcd814f4eed518fd921e3f01232ee1287a",
+      "new_primary_days": 4,
+      "own_cold_windows": 1,
+      "observations": [
+        {
+          "day": 1,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": -3.8188691180685312,
+            "temperature_max_C": 9.852189628763508,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "e46608fce127c52773fca02f522668cd45bfe9f8d28a263d7e2fd3548ab85b77",
+            "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+            "integrated_absolute_constitutive_error_mg_cm2": "4.02466704012285480660132195470837868194440362692688794394799134414E-17",
+            "CDE_sorption": false
+          }
+        },
+        {
+          "day": 2,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.4,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": -0.9223281941826288,
+            "temperature_max_C": 9.245269589651084,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "31d51fd579f15d6f3ee34bfb995e333883791056ac114cd778b124a8927b9cc1",
+            "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+            "integrated_absolute_constitutive_error_mg_cm2": "4.73941798897489411733896347686089440989708937940055324348348486669E-17",
+            "CDE_sorption": false
+          }
+        },
+        {
+          "day": 3,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": 7.808082663534851,
+            "temperature_max_C": 15.87825833195688,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "efbb973b2eac126b425246a407cc9c1116d5d1be3a32e835a3045b172dcbfebb",
+            "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+            "integrated_absolute_constitutive_error_mg_cm2": "5.10344609092613795327353794717123517735486808475635654496968540710E-17",
+            "CDE_sorption": false
+          }
+        },
+        {
+          "day": 4,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": 8.682494841833902,
+            "temperature_max_C": 19.869279758108625,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "988917115457bdf8f9ea2c6ca467a6113b7f799f9e17e3e1419e70efb980198e",
+            "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+            "integrated_absolute_constitutive_error_mg_cm2": "6.07057335185470850642321267091504830261817032670685874776173029951E-17",
+            "CDE_sorption": false
+          }
+        }
+      ],
+      "daily_water_max_cm": "1.7204E-14",
+      "every_prefix_water_max_cm": "2.2507697710654485E-14",
+      "daily_CDE_max_mg_cm2": "3.393E-16",
+      "every_prefix_CDE_max_mg_cm2": "3.77239465001862807E-16",
+      "original_input_BUILD_source_and_reader_roles_preserved": true
+    },
+    {
+      "host": "Windows-O2",
+      "index": 0,
+      "name": "water-ordinary-groundwater1-numerical-simple-snow-crop-event",
+      "kind": "water",
+      "crop": "simple",
+      "crop_root_thermal_uptake_event_cold": {
+        "status": "INDEPENDENT_ACTIVE_CROP_ROOT_NATIVE_DIMENSIONAL_THERMAL_UPTAKE_EVENT_AND_COLD_PASS",
+        "actual_model_producer": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+        "actual_BUILD_sha256": "6a05e19dbae5768a1965f40e461fd3202beffba80eb67da5a5e4c1558139512c",
+        "crop_type": 1,
+        "observations": [
+          {
+            "day": 1,
+            "nodes_in_rootzone": 0,
+            "crop_type": 1,
+            "occurrence": 1,
+            "RD_cm": 0.0,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "2e7f61b0276d35d0d198f5f4d7530f3f1f39d752cc2c05c778bcf63beb1556c8",
+            "witness_sha256": "5cb7c6dff9d95d11c2d7be6f6ef158c9e7901df91880752b6d549770b6eacd8b",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": -3.8188691180685312,
+              "temperature_max_C": 9.852189628763508,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "e46608fce127c52773fca02f522668cd45bfe9f8d28a263d7e2fd3548ab85b77",
+              "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+            }
+          },
+          {
+            "day": 2,
+            "nodes_in_rootzone": 11,
+            "crop_type": 1,
+            "occurrence": 1,
+            "RD_cm": 12.199406463480397,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "10e1406e25adb43f8c9918682da1aa559f5211dade37fdc9ffd1e88d5e919acd",
+            "witness_sha256": "8deabd5cece6a9a93aef02eb496f31c077539c5f811c4ac3da8dcb6b30168015",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": -0.7997188501826411,
+              "temperature_max_C": 9.245633863809482,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "1e904bd6628844cd1d6f58b9a88c5e12b4c9277d95dd2f5e3092fce476daeff4",
+              "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+            },
+            "cold_day2_growth_role": "Actual pre-melt crop state retained; no warm-growth claim inferred from timing override"
+          },
+          {
+            "day": 3,
+            "nodes_in_rootzone": 11,
+            "crop_type": 1,
+            "occurrence": 1,
+            "RD_cm": 14.399406463480396,
+            "DVS": 0.02666666666666667,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "d28c78de452d18a2f727b9f5660da538e734c12a0bf04f5db359bb188c920191",
+            "witness_sha256": "192659cff4b913c1ed631cd15c36cd2578226e98ac7360853c57ee2be13df11e",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": 7.828913514277563,
+              "temperature_max_C": 15.878662807177946,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "0a5ec0efc4ca682fa21929784e18ab54c75af464a995108db3ad68fb151ec8eb",
+              "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+            },
+            "simple_growth_witness": "Positive original DVS and RD; WOFOST biomass is correctly inactive"
+          },
+          {
+            "day": 4,
+            "nodes_in_rootzone": 0,
+            "crop_type": 1,
+            "occurrence": 2,
+            "RD_cm": 0.0,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "bc76af66f927e5a70af4c50f5bd9806c3cb6a43708977025df9d2fe0df4e4523",
+            "witness_sha256": "1d348a611a6d278c1fa3309fdc631cebc5169d8ade3afeee4d23f8c450b6470c",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": 8.692644959583529,
+              "temperature_max_C": 19.869529926205956,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "e0f45258274a94a5d3b3ab6c4dfbbd748d2a6d801b6a5f9270f13299e8261a24",
+              "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+            },
+            "upcoming_harvest_event_crossed": true
+          }
+        ],
+        "actual_output_uptake_and_stress": [
+          {
+            "day": 1,
+            "actual_root_uptake_cm": 0.0,
+            "potential_root_uptake_cm": 0.0,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          },
+          {
+            "day": 2,
+            "actual_root_uptake_cm": 0.004400423901,
+            "potential_root_uptake_cm": 0.004401611409,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 1.187507780057e-06
+          },
+          {
+            "day": 3,
+            "actual_root_uptake_cm": 0.01538214091,
+            "potential_root_uptake_cm": 0.01538214091,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          },
+          {
+            "day": 4,
+            "actual_root_uptake_cm": 0.050333363776,
+            "potential_root_uptake_cm": 0.050333363776,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          }
+        ],
+        "selected_stress": "measured_no_reduction_in_wet_simple_fixture",
+        "complete_native_cold_event_endpoint_exact": true,
+        "compiler_executions": 0,
+        "model_executions": 0,
+        "whole_oxygen_physics": "NOT_QUALIFIED",
+        "heat_energy_PDE_equivalence": "NOT_QUALIFIED",
+        "historical_field_calibration": false,
+        "canonical_admission": false
+      },
+      "actual_model_producer": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+      "actual_compile_source": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+      "actual_native_observer": "843ae269d647de5b18ce5782d4960d58c8268ba6",
+      "actual_BUILD_sha256": "6a05e19dbae5768a1965f40e461fd3202beffba80eb67da5a5e4c1558139512c",
+      "new_primary_days": 4,
+      "own_cold_windows": 1,
+      "observations": [
+        {
+          "day": 1,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": -3.8188691180685312,
+            "temperature_max_C": 9.852189628763508,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "e46608fce127c52773fca02f522668cd45bfe9f8d28a263d7e2fd3548ab85b77",
+            "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+          }
+        },
+        {
+          "day": 2,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.4,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": -0.7997188501826411,
+            "temperature_max_C": 9.245633863809482,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "1e904bd6628844cd1d6f58b9a88c5e12b4c9277d95dd2f5e3092fce476daeff4",
+            "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+          }
+        },
+        {
+          "day": 3,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": 7.828913514277563,
+            "temperature_max_C": 15.878662807177946,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "0a5ec0efc4ca682fa21929784e18ab54c75af464a995108db3ad68fb151ec8eb",
+            "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+          }
+        },
+        {
+          "day": 4,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": 8.692644959583529,
+            "temperature_max_C": 19.869529926205956,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "e0f45258274a94a5d3b3ab6c4dfbbd748d2a6d801b6a5f9270f13299e8261a24",
+            "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+          }
+        }
+      ],
+      "daily_water_max_cm": "1.3653300055190485E-14",
+      "every_prefix_water_max_cm": "1.3653300055190485E-14",
+      "daily_CDE_max_mg_cm2": "0",
+      "every_prefix_CDE_max_mg_cm2": "0",
+      "original_input_BUILD_source_and_reader_roles_preserved": true
+    },
+    {
+      "host": "Windows-O2",
+      "index": 1,
+      "name": "water-ordinary-groundwater1-numerical-wofost-snow-crop-event",
+      "kind": "water",
+      "crop": "wofost",
+      "crop_root_thermal_uptake_event_cold": {
+        "status": "INDEPENDENT_ACTIVE_CROP_ROOT_NATIVE_DIMENSIONAL_THERMAL_UPTAKE_EVENT_AND_COLD_PASS",
+        "actual_model_producer": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+        "actual_BUILD_sha256": "f260d8d09c85c1c004db709649f17aadc254020c739b6cd8276e6b4951e0ed01",
+        "crop_type": 2,
+        "observations": [
+          {
+            "day": 1,
+            "nodes_in_rootzone": 0,
+            "crop_type": 2,
+            "occurrence": 1,
+            "RD_cm": 0.0,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "3f27ca7b7cf2b6c437566e0777519be8a053da687a08e74cb6720956f77e27c9",
+            "witness_sha256": "0a2e0d1f25f5d15a3a09f9fcd2f300f2039a19e411906eeaf08d6db658fdc7bc",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": -3.8188691180685312,
+              "temperature_max_C": 9.852189628763508,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "e46608fce127c52773fca02f522668cd45bfe9f8d28a263d7e2fd3548ab85b77",
+              "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+            }
+          },
+          {
+            "day": 2,
+            "nodes_in_rootzone": 12,
+            "crop_type": 2,
+            "occurrence": 1,
+            "RD_cm": 20.0,
+            "DVS": 0.00546448087431694,
+            "restored_WOFOST_WRT_kg_ha": 175.0,
+            "restored_WOFOST_LAI": 0.7420000000000001,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "63f7d94fc947898cf63d6d09a7565294c2ca237a6b430b14209de25cf2919fb8",
+            "witness_sha256": "0a4abd4c877e9880f67c1b204f9c62242c3bc02cf7b7fff36d5b189bae257220",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": -0.9223281941826288,
+              "temperature_max_C": 9.245269589651084,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "31d51fd579f15d6f3ee34bfb995e333883791056ac114cd778b124a8927b9cc1",
+              "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+            },
+            "cold_day2_growth_role": "Actual pre-melt crop state retained; no warm-growth claim inferred from timing override"
+          },
+          {
+            "day": 3,
+            "nodes_in_rootzone": 12,
+            "crop_type": 2,
+            "occurrence": 1,
+            "RD_cm": 20.0,
+            "DVS": 0.01092896174863388,
+            "restored_WOFOST_WRT_kg_ha": 180.5020840206227,
+            "restored_WOFOST_LAI": 0.7537977157551577,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "cbf20368e6db2db01905a491921e94967951d3fbfba6d1304820ac3cbe0c06f4",
+            "witness_sha256": "340beb5d29a4b4e60795ee329f56fb4c4678d4fe25348d68f3e671e4283c5b48",
+            "thermal": {
+              "water_volume_error_cm": 0.0,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": 7.80808266353484,
+              "temperature_max_C": 15.87825833195688,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "b6fae9d7b29efc86d2245e45099361c6943100da9910c95f042ca28cda9ee1b7",
+              "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+            },
+            "root_mass_distribution_error_kg_ha": 0.0,
+            "root_concentration_error_kg_m3": 2.7755575615628914e-17,
+            "dimension_law": "(kg/ha/cm)*0.01 = kg/m3; no second node-width divisor",
+            "dimensional_point_law_pass": true
+          },
+          {
+            "day": 4,
+            "nodes_in_rootzone": 0,
+            "crop_type": 2,
+            "occurrence": 2,
+            "RD_cm": 0.0,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "aa28b6e81959b83a001af773618231a5044e0d80b3a6e65e36fb3a0cf33df61c",
+            "witness_sha256": "4de00d2503fa3d2bb7c8abd98fb976d45d3e5982e58d6285e0276244b67ebfc3",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": 8.682494841833899,
+              "temperature_max_C": 19.86927975810863,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "281ffcb106d23e950f4f36aa1d97e096316cc2ca5e8405d4d340262e9a3a2292",
+              "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+            },
+            "upcoming_harvest_event_crossed": true
+          }
+        ],
+        "actual_output_uptake_and_stress": [
+          {
+            "day": 1,
+            "actual_root_uptake_cm": 0.0,
+            "potential_root_uptake_cm": 0.0,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          },
+          {
+            "day": 2,
+            "actual_root_uptake_cm": 0.027152216086,
+            "potential_root_uptake_cm": 0.027152216086,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          },
+          {
+            "day": 3,
+            "actual_root_uptake_cm": 0.061571816405,
+            "potential_root_uptake_cm": 0.097468413521,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.035896597116
+          },
+          {
+            "day": 4,
+            "actual_root_uptake_cm": 0.113218159282,
+            "potential_root_uptake_cm": 0.134913401245,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.021695241962
+          }
+        ],
+        "selected_stress": "oxygen",
+        "complete_native_cold_event_endpoint_exact": true,
+        "compiler_executions": 0,
+        "model_executions": 0,
+        "whole_oxygen_physics": "NOT_QUALIFIED",
+        "heat_energy_PDE_equivalence": "NOT_QUALIFIED",
+        "historical_field_calibration": false,
+        "canonical_admission": false
+      },
+      "actual_model_producer": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+      "actual_compile_source": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+      "actual_native_observer": "843ae269d647de5b18ce5782d4960d58c8268ba6",
+      "actual_BUILD_sha256": "f260d8d09c85c1c004db709649f17aadc254020c739b6cd8276e6b4951e0ed01",
+      "new_primary_days": 4,
+      "own_cold_windows": 1,
+      "observations": [
+        {
+          "day": 1,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": -3.8188691180685312,
+            "temperature_max_C": 9.852189628763508,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "e46608fce127c52773fca02f522668cd45bfe9f8d28a263d7e2fd3548ab85b77",
+            "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+          }
+        },
+        {
+          "day": 2,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.4,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": -0.9223281941826288,
+            "temperature_max_C": 9.245269589651084,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "31d51fd579f15d6f3ee34bfb995e333883791056ac114cd778b124a8927b9cc1",
+            "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+          }
+        },
+        {
+          "day": 3,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 0.0,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": 7.80808266353484,
+            "temperature_max_C": 15.87825833195688,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "b6fae9d7b29efc86d2245e45099361c6943100da9910c95f042ca28cda9ee1b7",
+            "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+          }
+        },
+        {
+          "day": 4,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": 8.682494841833899,
+            "temperature_max_C": 19.86927975810863,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "281ffcb106d23e950f4f36aa1d97e096316cc2ca5e8405d4d340262e9a3a2292",
+            "status": "INDEPENDENT_NATIVE_WATER_AND_ORIGINAL_TEMPERATURE_LAW_PASS"
+          }
+        }
+      ],
+      "daily_water_max_cm": "1.3653300055190485E-14",
+      "every_prefix_water_max_cm": "1.3653300055190485E-14",
+      "daily_CDE_max_mg_cm2": "0",
+      "every_prefix_CDE_max_mg_cm2": "0",
+      "original_input_BUILD_source_and_reader_roles_preserved": true
+    },
+    {
+      "host": "Windows-O2",
+      "index": 2,
+      "name": "conservative-cde-ordinary-groundwater1-numerical-simple-snow-crop-event",
+      "kind": "conservative-cde",
+      "crop": "simple",
+      "crop_root_thermal_uptake_event_cold": {
+        "status": "INDEPENDENT_ACTIVE_CROP_ROOT_NATIVE_DIMENSIONAL_THERMAL_UPTAKE_EVENT_AND_COLD_PASS",
+        "actual_model_producer": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+        "actual_BUILD_sha256": "a60b27f0e58fdd52e86b62313a71599f6c18782c0173d6ecb65588d2759d964e",
+        "crop_type": 1,
+        "observations": [
+          {
+            "day": 1,
+            "nodes_in_rootzone": 0,
+            "crop_type": 1,
+            "occurrence": 1,
+            "RD_cm": 0.0,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "bc72d814a55317da1c39fe832377790ce975190d3777e0e6abb3ea296d48b8ca",
+            "witness_sha256": "5cb7c6dff9d95d11c2d7be6f6ef158c9e7901df91880752b6d549770b6eacd8b",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": -3.8188691180685312,
+              "temperature_max_C": 9.852189628763508,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "e46608fce127c52773fca02f522668cd45bfe9f8d28a263d7e2fd3548ab85b77",
+              "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+              "integrated_absolute_constitutive_error_mg_cm2": "4.02466704012285480660132195470837868194440362692688794394799134414E-17",
+              "CDE_sorption": false
+            }
+          },
+          {
+            "day": 2,
+            "nodes_in_rootzone": 11,
+            "crop_type": 1,
+            "occurrence": 1,
+            "RD_cm": 12.199406463480397,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "7bc255d12a8bf3a46979492c66a6e3c2a38e1a43d77f9ecaf6b9f79d6876aac9",
+            "witness_sha256": "8deabd5cece6a9a93aef02eb496f31c077539c5f811c4ac3da8dcb6b30168015",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": -0.7997188501826411,
+              "temperature_max_C": 9.245633863809482,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "1e904bd6628844cd1d6f58b9a88c5e12b4c9277d95dd2f5e3092fce476daeff4",
+              "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+              "integrated_absolute_constitutive_error_mg_cm2": "4.34151742449827855771488278260392678039988312129698162181862253221E-17",
+              "CDE_sorption": false
+            },
+            "cold_day2_growth_role": "Actual pre-melt crop state retained; no warm-growth claim inferred from timing override"
+          },
+          {
+            "day": 3,
+            "nodes_in_rootzone": 11,
+            "crop_type": 1,
+            "occurrence": 1,
+            "RD_cm": 14.399406463480396,
+            "DVS": 0.02666666666666667,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "b953a1d8342988cf1649f4af91b746f5862f9d70a2ee1f2b667e1022a8a1ae04",
+            "witness_sha256": "83739e7051908c0fc952797dadf3c135845345d08334755c0747aacc4c9cf749",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": 7.828913514277578,
+              "temperature_max_C": 15.878662807177946,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "de9c46b17674c5aff6ff8692f09c00430660cf43258179ef1424712a68f3ca53",
+              "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+              "integrated_absolute_constitutive_error_mg_cm2": "4.88436020852222912093508341790730852423280959430275659531248133598E-17",
+              "CDE_sorption": false
+            },
+            "simple_growth_witness": "Positive original DVS and RD; WOFOST biomass is correctly inactive"
+          },
+          {
+            "day": 4,
+            "nodes_in_rootzone": 0,
+            "crop_type": 1,
+            "occurrence": 2,
+            "RD_cm": 0.0,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "ace2298b8135fb3d454808464f591e2dc54670f67d89a97779a403ae195f3d36",
+            "witness_sha256": "4f704b8be7dc694b507b710e3beab024b1e6d647a56fa6e816b150aa54e07165",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": 8.69264495958353,
+              "temperature_max_C": 19.869529926205953,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "94f18a6bb06735a606e942633f8d36dc0ce19e214eb400759965714f01eb243f",
+              "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+              "integrated_absolute_constitutive_error_mg_cm2": "5.30028744440822944383685347248746367336771607100210978785401194650E-17",
+              "CDE_sorption": false
+            },
+            "upcoming_harvest_event_crossed": true
+          }
+        ],
+        "actual_output_uptake_and_stress": [
+          {
+            "day": 1,
+            "actual_root_uptake_cm": 0.0,
+            "potential_root_uptake_cm": 0.0,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          },
+          {
+            "day": 2,
+            "actual_root_uptake_cm": 0.004400423901,
+            "potential_root_uptake_cm": 0.004401611409,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 1.187507780057e-06
+          },
+          {
+            "day": 3,
+            "actual_root_uptake_cm": 0.01538214091,
+            "potential_root_uptake_cm": 0.01538214091,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          },
+          {
+            "day": 4,
+            "actual_root_uptake_cm": 0.050333363776,
+            "potential_root_uptake_cm": 0.050333363776,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          }
+        ],
+        "selected_stress": "measured_no_reduction_in_wet_simple_fixture",
+        "complete_native_cold_event_endpoint_exact": true,
+        "compiler_executions": 0,
+        "model_executions": 0,
+        "whole_oxygen_physics": "NOT_QUALIFIED",
+        "heat_energy_PDE_equivalence": "NOT_QUALIFIED",
+        "historical_field_calibration": false,
+        "canonical_admission": false
+      },
+      "actual_model_producer": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+      "actual_compile_source": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+      "actual_native_observer": "843ae269d647de5b18ce5782d4960d58c8268ba6",
+      "actual_BUILD_sha256": "a60b27f0e58fdd52e86b62313a71599f6c18782c0173d6ecb65588d2759d964e",
+      "new_primary_days": 4,
+      "own_cold_windows": 1,
+      "observations": [
+        {
+          "day": 1,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": -3.8188691180685312,
+            "temperature_max_C": 9.852189628763508,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "e46608fce127c52773fca02f522668cd45bfe9f8d28a263d7e2fd3548ab85b77",
+            "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+            "integrated_absolute_constitutive_error_mg_cm2": "4.02466704012285480660132195470837868194440362692688794394799134414E-17",
+            "CDE_sorption": false
+          }
+        },
+        {
+          "day": 2,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.4,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": -0.7997188501826411,
+            "temperature_max_C": 9.245633863809482,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "1e904bd6628844cd1d6f58b9a88c5e12b4c9277d95dd2f5e3092fce476daeff4",
+            "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+            "integrated_absolute_constitutive_error_mg_cm2": "4.34151742449827855771488278260392678039988312129698162181862253221E-17",
+            "CDE_sorption": false
+          }
+        },
+        {
+          "day": 3,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": 7.828913514277578,
+            "temperature_max_C": 15.878662807177946,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "de9c46b17674c5aff6ff8692f09c00430660cf43258179ef1424712a68f3ca53",
+            "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+            "integrated_absolute_constitutive_error_mg_cm2": "4.88436020852222912093508341790730852423280959430275659531248133598E-17",
+            "CDE_sorption": false
+          }
+        },
+        {
+          "day": 4,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": 8.69264495958353,
+            "temperature_max_C": 19.869529926205953,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "94f18a6bb06735a606e942633f8d36dc0ce19e214eb400759965714f01eb243f",
+            "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+            "integrated_absolute_constitutive_error_mg_cm2": "5.30028744440822944383685347248746367336771607100210978785401194650E-17",
+            "CDE_sorption": false
+          }
+        }
+      ],
+      "daily_water_max_cm": "1.3653300055190485E-14",
+      "every_prefix_water_max_cm": "1.3653300055190485E-14",
+      "daily_CDE_max_mg_cm2": "1.74091511905462807E-16",
+      "every_prefix_CDE_max_mg_cm2": "5.18251977496662807E-16",
+      "original_input_BUILD_source_and_reader_roles_preserved": true
+    },
+    {
+      "host": "Windows-O2",
+      "index": 3,
+      "name": "conservative-cde-ordinary-groundwater1-numerical-wofost-snow-crop-event",
+      "kind": "conservative-cde",
+      "crop": "wofost",
+      "crop_root_thermal_uptake_event_cold": {
+        "status": "INDEPENDENT_ACTIVE_CROP_ROOT_NATIVE_DIMENSIONAL_THERMAL_UPTAKE_EVENT_AND_COLD_PASS",
+        "actual_model_producer": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+        "actual_BUILD_sha256": "05cb01f38918c2c7fb132ed93eacbb866f13690c1a6ff3c3b5f6b93bd4e2b0ef",
+        "crop_type": 2,
+        "observations": [
+          {
+            "day": 1,
+            "nodes_in_rootzone": 0,
+            "crop_type": 2,
+            "occurrence": 1,
+            "RD_cm": 0.0,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "8465cd7fc37c22c1353ba520a4eaa30e8cbebbf5a6d68453ce6cf07e548835c4",
+            "witness_sha256": "0a2e0d1f25f5d15a3a09f9fcd2f300f2039a19e411906eeaf08d6db658fdc7bc",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": -3.8188691180685312,
+              "temperature_max_C": 9.852189628763508,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "e46608fce127c52773fca02f522668cd45bfe9f8d28a263d7e2fd3548ab85b77",
+              "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+              "integrated_absolute_constitutive_error_mg_cm2": "4.02466704012285480660132195470837868194440362692688794394799134414E-17",
+              "CDE_sorption": false
+            }
+          },
+          {
+            "day": 2,
+            "nodes_in_rootzone": 12,
+            "crop_type": 2,
+            "occurrence": 1,
+            "RD_cm": 20.0,
+            "DVS": 0.00546448087431694,
+            "restored_WOFOST_WRT_kg_ha": 175.0,
+            "restored_WOFOST_LAI": 0.7420000000000001,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "7bb4183790778d7f202617f069d33e525964f907f12e74b5a77555cd9eca63bc",
+            "witness_sha256": "0a4abd4c877e9880f67c1b204f9c62242c3bc02cf7b7fff36d5b189bae257220",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": -0.9223281941826288,
+              "temperature_max_C": 9.245269589651084,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "31d51fd579f15d6f3ee34bfb995e333883791056ac114cd778b124a8927b9cc1",
+              "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+              "integrated_absolute_constitutive_error_mg_cm2": "4.73941798897489411733896347686089440989708937940055324348348486669E-17",
+              "CDE_sorption": false
+            },
+            "cold_day2_growth_role": "Actual pre-melt crop state retained; no warm-growth claim inferred from timing override"
+          },
+          {
+            "day": 3,
+            "nodes_in_rootzone": 12,
+            "crop_type": 2,
+            "occurrence": 1,
+            "RD_cm": 20.0,
+            "DVS": 0.01092896174863388,
+            "restored_WOFOST_WRT_kg_ha": 180.5020840206227,
+            "restored_WOFOST_LAI": 0.7537977157551577,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "a784b72d52b70b29839aec9d7a982d05144acb3d4a19c047596e888202a6753d",
+            "witness_sha256": "3d5d27b34401a6533223733f39321d159d113fc98ae3a2dc142692f832fb8560",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": 7.808082663534851,
+              "temperature_max_C": 15.87825833195688,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "efbb973b2eac126b425246a407cc9c1116d5d1be3a32e835a3045b172dcbfebb",
+              "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+              "integrated_absolute_constitutive_error_mg_cm2": "5.10344609092613795327353794717123517735486808475635654496968540710E-17",
+              "CDE_sorption": false
+            },
+            "root_mass_distribution_error_kg_ha": 0.0,
+            "root_concentration_error_kg_m3": 2.7755575615628914e-17,
+            "dimension_law": "(kg/ha/cm)*0.01 = kg/m3; no second node-width divisor",
+            "dimensional_point_law_pass": true
+          },
+          {
+            "day": 4,
+            "nodes_in_rootzone": 0,
+            "crop_type": 2,
+            "occurrence": 2,
+            "RD_cm": 0.0,
+            "DVS": 0.0,
+            "restored_WOFOST_WRT_kg_ha": 0.0,
+            "restored_WOFOST_LAI": 0.0,
+            "READY_interface_WRT_kg_ha": 0.0,
+            "READY_interface_LAI": 0.0,
+            "original_checkpoint_sha256": "031796fa53c9b2f9f64cfdc096f68e207bb4c52e76fff2dcfb0c0ad58229ec11",
+            "witness_sha256": "9e9dc7a127e3861dff032a240f74e465006eeae8ee20a8150c3e64e54b9e1f4a",
+            "thermal": {
+              "water_volume_error_cm": 1.4210854715202004e-14,
+              "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+              "temperature_min_C": 8.682494841833902,
+              "temperature_max_C": 19.869279758108625,
+              "nodes": 34,
+              "actual_original_thermal_witness_sha256": "988917115457bdf8f9ea2c6ca467a6113b7f799f9e17e3e1419e70efb980198e",
+              "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+              "integrated_absolute_constitutive_error_mg_cm2": "6.07057335185470850642321267091504830261817032670685874776173029951E-17",
+              "CDE_sorption": false
+            },
+            "upcoming_harvest_event_crossed": true
+          }
+        ],
+        "actual_output_uptake_and_stress": [
+          {
+            "day": 1,
+            "actual_root_uptake_cm": 0.0,
+            "potential_root_uptake_cm": 0.0,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          },
+          {
+            "day": 2,
+            "actual_root_uptake_cm": 0.027152216086,
+            "potential_root_uptake_cm": 0.027152216086,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.0
+          },
+          {
+            "day": 3,
+            "actual_root_uptake_cm": 0.061571816405,
+            "potential_root_uptake_cm": 0.097468413521,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.035896597116
+          },
+          {
+            "day": 4,
+            "actual_root_uptake_cm": 0.113218159282,
+            "potential_root_uptake_cm": 0.134913401245,
+            "drought_reduction_cm": 0.0,
+            "oxygen_reduction_cm": 0.021695241962
+          }
+        ],
+        "selected_stress": "oxygen",
+        "complete_native_cold_event_endpoint_exact": true,
+        "compiler_executions": 0,
+        "model_executions": 0,
+        "whole_oxygen_physics": "NOT_QUALIFIED",
+        "heat_energy_PDE_equivalence": "NOT_QUALIFIED",
+        "historical_field_calibration": false,
+        "canonical_admission": false
+      },
+      "actual_model_producer": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+      "actual_compile_source": "872bedcc3d0e55d7cbe322a1df19c36a5ff7f727",
+      "actual_native_observer": "843ae269d647de5b18ce5782d4960d58c8268ba6",
+      "actual_BUILD_sha256": "05cb01f38918c2c7fb132ed93eacbb866f13690c1a6ff3c3b5f6b93bd4e2b0ef",
+      "new_primary_days": 4,
+      "own_cold_windows": 1,
+      "observations": [
+        {
+          "day": 1,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": -3.8188691180685312,
+            "temperature_max_C": 9.852189628763508,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "e46608fce127c52773fca02f522668cd45bfe9f8d28a263d7e2fd3548ab85b77",
+            "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+            "integrated_absolute_constitutive_error_mg_cm2": "4.02466704012285480660132195470837868194440362692688794394799134414E-17",
+            "CDE_sorption": false
+          }
+        },
+        {
+          "day": 2,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.4,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": -0.9223281941826288,
+            "temperature_max_C": 9.245269589651084,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "31d51fd579f15d6f3ee34bfb995e333883791056ac114cd778b124a8927b9cc1",
+            "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+            "integrated_absolute_constitutive_error_mg_cm2": "4.73941798897489411733896347686089440989708937940055324348348486669E-17",
+            "CDE_sorption": false
+          }
+        },
+        {
+          "day": 3,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": 7.808082663534851,
+            "temperature_max_C": 15.87825833195688,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "efbb973b2eac126b425246a407cc9c1116d5d1be3a32e835a3045b172dcbfebb",
+            "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+            "integrated_absolute_constitutive_error_mg_cm2": "5.10344609092613795327353794717123517735486808475635654496968540710E-17",
+            "CDE_sorption": false
+          }
+        },
+        {
+          "day": 4,
+          "thermal_cache_bits_exact": true,
+          "all_immutable_matrix_bits_exact": true,
+          "hydraulic_bits_exact": true,
+          "restored_snow_cm": 0.0,
+          "node_law": {
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "restored_temperature_bitexact_to_original_saved_TSOIL": true,
+            "temperature_min_C": 8.682494841833902,
+            "temperature_max_C": 19.869279758108625,
+            "nodes": 34,
+            "actual_original_thermal_witness_sha256": "988917115457bdf8f9ea2c6ca467a6113b7f799f9e17e3e1419e70efb980198e",
+            "status": "INDEPENDENT_THERMAL_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_NODE_LAW_PASS",
+            "integrated_absolute_constitutive_error_mg_cm2": "6.07057335185470850642321267091504830261817032670685874776173029951E-17",
+            "CDE_sorption": false
+          }
+        }
+      ],
+      "daily_water_max_cm": "1.7204E-14",
+      "every_prefix_water_max_cm": "2.2507697710654485E-14",
+      "daily_CDE_max_mg_cm2": "3.393E-16",
+      "every_prefix_CDE_max_mg_cm2": "3.77239465001862807E-16",
+      "original_input_BUILD_source_and_reader_roles_preserved": true
+    }
+  ],
+  "unique_primary_days": 32,
+  "exact_full_native_cold_windows": 8,
+  "restored_native_observations": 32,
+  "temperature_node_observations": 1088,
+  "CDE_pointwise_nodes": 544,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "old_qualified_periods_reexecuted": 0,
+  "canonical_admission": false,
+  "whole_scientific_status": "NOT_QUALIFIED"
+}
