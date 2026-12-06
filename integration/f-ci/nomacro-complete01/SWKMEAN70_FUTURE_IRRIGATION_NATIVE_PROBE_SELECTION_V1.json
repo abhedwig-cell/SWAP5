@@ -1,0 +1,19 @@
+{
+  "status": "PREREGISTERED_ONE_ORIGINAL_FINITE_FUTURE_IRRIGATION_TABLE_NATIVE_CONTROL_NOT_QUALIFIED",
+  "actual_HEAD": "7c54061f294f985c01efbffbab9c1e50ca09cbb9",
+  "actual_method_sha256": "8c2826d0a046010344a74d4374e2fa6dd7f75e43411db95cec1208c2673dad32",
+  "actual_source_build": "m70-fixed-irrigation-B-O0-v3/bundle",
+  "actual_closed_checkpoint_day": 4,
+  "actual_profile": "m70-cde-type2-file-O0-pilot-v3",
+  "selected_attacks": [
+    "Original future IRRATE second entry6.0 changed by one finite ULP; original full input binding and footer retained"
+  ],
+  "selected_genuine_controls": 2,
+  "selected_compiled_native_initializations": 3,
+  "selected_physical_model_days": 0,
+  "selected_compiler_executions": 0,
+  "reason": "New active fixed-irrigation forcing arrays are restored beside the mean7 immutable lookup/input footer. A coherent footer is insufficient if private future-forcing parameters can silently differ from the actual original input.",
+  "expected": "Refuse altered future input before HYBRID_READY; otherwise preserve a concrete native contract gap without claiming qualification.",
+  "source_or_HEAD_projection": false,
+  "canonical_admission": false
+}
