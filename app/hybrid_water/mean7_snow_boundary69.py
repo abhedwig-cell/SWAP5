@@ -6,6 +6,7 @@ from pathlib import Path
 import hashlib
 
 POLICY = 'original-explicit-mean7-snow-crop-lower-boundary-composition69-v1'
+CDE_PARENT = '18f938d726eea79c752a5f84e547af30a1e4d4febdc557f9f8011f203ba65acd'
 PARENTS = {
     ('water', False): dict(codec='S5UWI000', sha256='66f7cdbb6113922baf9979a7262a74a78acbac34d4704f88902c1836c086499b'),
     ('water', True): dict(codec='S5UWI000', sha256='aa9d21d22efb49e1ccb227ba465847dbc21f6fdc3a9681841e70f70ee9f4fd42'),
@@ -64,3 +65,29 @@ def metadata(project):
                 existing_macro_parent=macro_parent(project),
                 immutable_input_owner='existing complete mean7 matrix, explicit crop reference and actual input binding',
                 snow_cache_owner='original complete Snow HEACON HEACAP TETOP TEBOT and diagnostic root carry')
+
+
+def cde_source(text):
+    """Apply the same read-only witness to this exact original CDE source."""
+    from mean7_constituents61_chemical_state import changes
+    text = text.replace('\r\n', '\n')
+    if hashlib.sha256(text.encode('cp1252')).hexdigest() != CDE_PARENT:
+        raise ValueError('Foreign complete original Snow/boundary69 CDE parent')
+    for before, after in changes():
+        if text.count(before) != 1 or after in text:
+            raise ValueError('Foreign Snow/boundary69 read-only CDE preimage')
+        text = text.replace(before, after, 1)
+    return text
+
+
+def cde_parent(text):
+    from mean7_constituents61_chemical_state import changes
+    actual = text.replace('\r\n', '\n')
+    text = actual
+    for before, after in reversed(changes()):
+        if text.count(after) != 1:
+            raise ValueError('Foreign complete Snow/boundary69 CDE witness')
+        text = text.replace(after, before, 1)
+    if hashlib.sha256(text.encode('cp1252')).hexdigest() != CDE_PARENT or cde_source(text) != actual:
+        raise ValueError('Changed original Snow/boundary69 CDE source beyond read-only witness')
+    return text

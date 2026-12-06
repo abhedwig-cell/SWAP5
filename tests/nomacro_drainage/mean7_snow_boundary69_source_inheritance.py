@@ -28,7 +28,7 @@ def verify():
         assert restored.encode()==original,name
         rows.append(dict(file=path,actual_sha256=H(actual),parent_sha256=H(original),whole_inverse_equal=True))
     assert H(g('cat-file','blob',current+':'+q['new_selector']))==q['new_selector_sha256']
-    return dict(status='WHOLE_EIGHT_PRODUCTION_BRIDGES_AND_NEW_SELECTOR_EXACT_SOURCE_INVERSES_PASS_NOT_RUNTIME_QUALIFICATION',
+    return dict(status='WHOLE_NINE_PRODUCTION_BRIDGES_AND_NEW_SELECTOR_EXACT_SOURCE_INVERSES_PASS_NOT_RUNTIME_QUALIFICATION',
                 actual_source=current,actual_parent_canonical=parent,rows=rows,
                 all_SRC_tools_reference_unchanged=True,compiler_executions=0,model_executions=0)
 

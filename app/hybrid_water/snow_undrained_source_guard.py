@@ -90,6 +90,9 @@ def validate_source(bundle,project,identity,reference):
             from mean7_table60_native import inverse_macro as water_parent
             from mean7_constituents61_native import inverse_macro as cde_parent
             text=(cde_parent if project.solute else water_parent)(text,project)
+        if mean7_boundary and project.solute and name=='solute.f90':
+            from mean7_snow_boundary69 import cde_parent
+            text=cde_parent(text)
         return text
     def equal(name,expected):
         if actual(name)!=expected:raise ValueError('Foreign complete undrained Snow source: '+name)
