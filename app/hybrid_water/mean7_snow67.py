@@ -16,6 +16,9 @@ def selection(directory,selectors=None,original_output=True):
  from experimental_project import switches
  s=switches((Path(directory)/'swap.swp').read_text(encoding='cp1252')) if selectors is None else selectors
  if s.get('SWKMEAN')!=7 or s.get('SWSNOW')!=1:return None
+ from mean7_snow_boundary69 import selection as snow_boundary_selection
+ snow_boundary=snow_boundary_selection(directory,s,original_output)
+ if snow_boundary is not None:return snow_boundary
  if s.get('SWCROP')==1:
   from mean7_snow_crop68 import selection as snow_crop_selection
   return snow_crop_selection(directory,s,original_output)

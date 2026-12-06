@@ -1,0 +1,84 @@
+{
+  "status": "ORIGINAL_UBUNTU_C_HTTP_ARTIFACTS_AND_JOBLOGS_RETAINED_SCIENTIFIC_ARCHIVE_READ_PENDING",
+  "actual_retention_source": "c6e6fb12e07b878ff916bcfb859da222f3c4d326",
+  "actual_original_source": "9678b479d51e6a29ea1636414c777b532f100448",
+  "actual_run": 47603902298,
+  "original_artifacts": [
+    {
+      "stem": "SWKMEAN69_UBUNTU_O0_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3",
+      "sha256": "fd767e4051f3baacb5dff06d9b92d71fe36b463c6b45fbfed0547cdcfc7bd1da",
+      "bytes": 140544068,
+      "parts": [
+        {
+          "file": "SWKMEAN69_UBUNTU_O0_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3.zip.part001",
+          "bytes": 50331648,
+          "sha256": "58acec20f057d1d5b1f739a516b82987addc1dfddbc58081376bfa9092f31f84"
+        },
+        {
+          "file": "SWKMEAN69_UBUNTU_O0_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3.zip.part002",
+          "bytes": 50331648,
+          "sha256": "194f81bceb23d01d23913b035a240389cf52444d93a329d8c97d77bfb2abf9ef"
+        },
+        {
+          "file": "SWKMEAN69_UBUNTU_O0_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3.zip.part003",
+          "bytes": 39880772,
+          "sha256": "e6ddd3c18ec742fa6b44195e46d7926f98bd50323a6b16aa1b576e82089c75b0"
+        }
+      ],
+      "original_artifact_id": 15968309422,
+      "actual_original_source": "9678b479d51e6a29ea1636414c777b532f100448",
+      "original_collector_record_sha256": "8658a6281d4b80b9801965f894c53ce0fd6088274eb86bfa184d1db84e93953d"
+    },
+    {
+      "stem": "SWKMEAN69_UBUNTU_O2_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3",
+      "sha256": "92e1a76923975d09bcd5e8a7d5fd27f3d91e8758a7a9e259ec72a3473a13ff30",
+      "bytes": 140767403,
+      "parts": [
+        {
+          "file": "SWKMEAN69_UBUNTU_O2_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3.zip.part001",
+          "bytes": 50331648,
+          "sha256": "46eaf1521fdc96b972786595714ad8535e803c9e853dbc690fabef52d441f365"
+        },
+        {
+          "file": "SWKMEAN69_UBUNTU_O2_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3.zip.part002",
+          "bytes": 50331648,
+          "sha256": "b676d7f73d709ad48f6ffb211131279b250702a78da30de8115902f38da1bb64"
+        },
+        {
+          "file": "SWKMEAN69_UBUNTU_O2_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3.zip.part003",
+          "bytes": 40104107,
+          "sha256": "df72d511e3d87eae5a1003d242dd37cf6163e4d35f5377695b80dfe021dd68d0"
+        }
+      ],
+      "original_artifact_id": 15968159355,
+      "actual_original_source": "9678b479d51e6a29ea1636414c777b532f100448",
+      "original_collector_record_sha256": "0de883e77a12ca488e87e067f707112e09bf7370b1153545f9afc503a673e356"
+    }
+  ],
+  "original_HTTP_logs": [
+    {
+      "job_id": 145938067144,
+      "actual_original_source": "9678b479d51e6a29ea1636414c777b532f100448",
+      "original_HTTP_log": "SWKMEAN69_JOB_145938067144_ORIGINAL_HTTP_V3.log",
+      "bytes": 625770,
+      "sha256": "7c3329fde68dbcac2e90d75437176581e74f61b7f7a6ff42c3cd0f1fdcd6cfa3",
+      "original_HTTP_bytes": true,
+      "normalized": false
+    },
+    {
+      "job_id": 145938067413,
+      "actual_original_source": "9678b479d51e6a29ea1636414c777b532f100448",
+      "original_HTTP_log": "SWKMEAN69_JOB_145938067413_ORIGINAL_HTTP_V3.log",
+      "bytes": 625769,
+      "sha256": "f3295f97852da451fc8811711c1f4cc6d05c0526ba2d64f55f186b20f60d34df",
+      "original_HTTP_bytes": true,
+      "normalized": false
+    }
+  ],
+  "new_primary_days": 96,
+  "new_own_cold_windows": 24,
+  "source_or_HEAD_projected": false,
+  "compiler_executions_this_retention": 0,
+  "model_executions_this_retention": 0,
+  "canonical_admission": false
+}

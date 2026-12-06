@@ -14,7 +14,9 @@ def selection(directory,selectors=None,original_output=True):
  domain=dict(SWMACRO={0},SWTILL={0},SWKIMPL={0},SWKMEAN={7},SWCROP={1},SWHEA={1},SWCALT={1,2},SWDRA={1},SWBOTB={6},SWSOLU={0,1,2},SWHYST={0},SWSNOW={0},SWFROST={0},SWIRFIX={0})
  from mean7_crop_boundary66 import boundary_domain as crop_boundary_domain
  from mean7_snow_crop68 import boundary_domain as snow_crop_domain
- snow_crop=snow_crop_domain(selected,original_output)
+ from mean7_snow_boundary69 import boundary_domain as snow_boundary_domain
+ snow_boundary=snow_boundary_domain(selected,original_output)
+ snow_crop=snow_boundary if snow_boundary is not None else snow_crop_domain(selected,original_output)
  composed=snow_crop if snow_crop is not None else crop_boundary_domain(selected,original_output)
  if snow_crop is not None:domain['SWSNOW']={1}
  if composed is not None:domain.update(SWDRA={composed['drainage']},SWBOTB={composed['bottom']})
