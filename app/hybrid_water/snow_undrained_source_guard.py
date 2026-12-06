@@ -80,9 +80,17 @@ def validate_source(bundle,project,identity,reference):
     selected=selection(project);bundle=Path(bundle);folder=Path(__file__).parent
     if selected is None or identity['original_output'].get('native_codec')!=codec(selected).decode():
         raise ValueError('Foreign actual undrained Snow domain')
+    mean7_boundary=selected.get('mean7_snow_boundary69',False)
+    if mean7_boundary:
+        selected=dict(selected);selected.pop('mean7_snow_boundary69')
     def actual(name):
         if not (bundle/name).is_file():raise ValueError('Missing actual undrained Snow source: '+name)
-        return (bundle/name).read_text(encoding='cp1252')
+        text=(bundle/name).read_text(encoding='cp1252')
+        if mean7_boundary and name=='macropore.f90':
+            from mean7_table60_native import inverse_macro as water_parent
+            from mean7_constituents61_native import inverse_macro as cde_parent
+            text=(cde_parent if project.solute else water_parent)(text,project)
+        return text
     def equal(name,expected):
         if actual(name)!=expected:raise ValueError('Foreign complete undrained Snow source: '+name)
     from groundwater_snow_retry import inverse,head,time,HEAD_TEMPLATE,TIME_TEMPLATE

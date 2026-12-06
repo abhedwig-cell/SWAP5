@@ -57,7 +57,9 @@ def selection(project):
         layer_models=analytical_models(project)
         if layer_models and any(value!=1 for value in layer_models):
             analytical={'analytical_snow_models':list(layer_models)}
-    return dict(**analytical,**({'closed_implicit_calendar':True,'closed_implicit_models':closed_implicit['models']} if closed_implicit is not None else {}),**({'paired_snow_boundary':True} if report['boundary']['SWBOTB']==9 else {}),**({'cde_interval_output':True,'cde_clock_output':npd>1 or step} if project.solute else {}),ordinary_snow_undrained_output=True,thermal_output=True,thermal_calendar=True,
+    from mean7_snow_boundary69 import project_selection as snow_boundary_selection
+    mean7_snow=snow_boundary_selection(project)
+    return dict(**({'mean7_snow_boundary69':True} if mean7_snow is not None else {}),**analytical,**({'closed_implicit_calendar':True,'closed_implicit_models':closed_implicit['models']} if closed_implicit is not None else {}),**({'paired_snow_boundary':True} if report['boundary']['SWBOTB']==9 else {}),**({'cde_interval_output':True,'cde_clock_output':npd>1 or step} if project.solute else {}),ordinary_snow_undrained_output=True,thermal_output=True,thermal_calendar=True,
         thermal_clock=step or npd>1,thermal_step=step,thermal_reset=step and bool(reset),kind='cde' if project.solute else 'water',
         swsnow=1,swhea=1,swcalt=2,swfrost=0,swdra=s['SWDRA'],swhyst=s['SWHYST'],et=one('SWCFBS'),
         swkimpl=s['SWKIMPL'],swbotb=report['boundary']['SWBOTB'],swcsv=fmt,nprintday=npd,swmonth=monthly,swodat=dates,swres=reset,
@@ -67,6 +69,12 @@ def selection(project):
 
 def codec(selected):
     if not selected.get('ordinary_snow_undrained_output'):raise ValueError('Foreign ordinary Snow drainage-off output')
+    if selected.get('mean7_snow_boundary69'):
+        if selected['kind']=='water':
+            from mean7_table60_native import MAGIC
+            return MAGIC
+        from mean7_constituents61_native import CODECS
+        return CODECS['cde']
     kind='R' if selected['flprintdt'] and selected['swres'] else 'P' if selected['flprintdt'] else 'C' if selected['nprintday']>1 else 'I'
     domain='A' if selected.get('analytical_snow_models') else 'U'
     return ('S5'+domain+('C' if selected['kind']=='cde' else 'W')+kind+f"{selected['swkimpl']:03d}").encode()

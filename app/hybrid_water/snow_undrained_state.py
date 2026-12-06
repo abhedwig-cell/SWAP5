@@ -92,7 +92,17 @@ def macro(text,selected):
 def validate_native(raw,selected,nodes):
     if len(raw)<104 or raw[:8]!=codec(selected):raise ValueError('Foreign undrained Snow native payload')
     expected=[3,nodes,int(selected['kind']=='cde'),1,selected['swhyst'],selected['swbotb'],selected['swkimpl'],0]
-    header=struct.unpack('<16i',raw[-96:-32]);values=struct.unpack('<4d',raw[-32:])
+    payload_end=len(raw)
+    if selected.get('mean7_snow_boundary69'):
+        from mean7_table60_native import FOOTER
+        tag,*footer=FOOTER.unpack(raw[-FOOTER.size:])
+        wanted=b'S5KAV061' if selected['kind']=='cde' else b'S5KAV060'
+        if tag!=wanted or footer[0:2]!=[1,nodes] or footer[:6]!=footer[6:12] or footer[-1]!=FOOTER.size:
+            raise ValueError('Foreign mean7 undrained Snow footer shape')
+        if footer[12]!=footer[13] or footer[14]!=footer[15] or footer[16]!=footer[17] or not math.isfinite(footer[16]):
+            raise ValueError('Invalid mean7 undrained Snow footer witnesses')
+        payload_end-=FOOTER.size
+    header=struct.unpack_from('<16i',raw,payload_end-96);values=struct.unpack_from('<4d',raw,payload_end-32)
     if list(header[:8])!=expected or list(header[8:])!=expected:raise ValueError('Foreign undrained Snow root witness')
     if values[:2]!=values[2:] or not all(map(math.isfinite,values)):raise ValueError('Invalid undrained Snow root values')
     models=selected.get('analytical_snow_models')

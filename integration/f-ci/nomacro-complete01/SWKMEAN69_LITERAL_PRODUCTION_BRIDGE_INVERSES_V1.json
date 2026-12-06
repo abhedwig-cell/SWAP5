@@ -1,0 +1,68 @@
+{
+  "status": "LITERAL_BRIDGES_PERSISTED_FOR_SOURCE_ONLY_POSTIMAGE_NO_RUNTIME_QUALIFICATION",
+  "parent": "557eddb496e9b65b2a21b3debafa440a703fbfdc",
+  "edits": {
+    "mean7_crop63.py": [
+      {
+        "before": " snow_crop=snow_crop_domain(selected,original_output)",
+        "after": " from mean7_snow_boundary69 import boundary_domain as snow_boundary_domain\n snow_boundary=snow_boundary_domain(selected,original_output)\n snow_crop=snow_boundary if snow_boundary is not None else snow_crop_domain(selected,original_output)"
+      }
+    ],
+    "mean7_snow67.py": [
+      {
+        "before": " if s.get('SWCROP')==1:",
+        "after": " from mean7_snow_boundary69 import selection as snow_boundary_selection\n snow_boundary=snow_boundary_selection(directory,s,original_output)\n if snow_boundary is not None:return snow_boundary\n if s.get('SWCROP')==1:"
+      }
+    ],
+    "mean7_thermal_boundary65.py": [
+      {
+        "before": " if s.get('SWKMEAN')!=7 or s.get('SWHEA')!=1",
+        "after": " from mean7_snow_boundary69 import selection as snow_boundary_selection\n snow_boundary=snow_boundary_selection(directory,s,original_output)\n if snow_boundary is not None:return snow_boundary\n if s.get('SWKMEAN')!=7 or s.get('SWHEA')!=1"
+      },
+      {
+        "before": "def macro_parent(project):\n q=project_selection(project)\n if q is None or q['bottom']!=1:return None",
+        "after": "def macro_parent(project):\n q=project_selection(project)\n if q is not None and q['policy']=='original-explicit-mean7-snow-crop-lower-boundary-composition69-v1':\n  from mean7_snow_boundary69 import macro_parent as snow_boundary_parent\n  return snow_boundary_parent(project)\n if q is None or q['bottom']!=1:return None"
+      },
+      {
+        "before": "def metadata(project):\n q=project_selection(project)\n if q is None:return None",
+        "after": "def metadata(project):\n q=project_selection(project)\n if q is None:return None\n if q['policy']=='original-explicit-mean7-snow-crop-lower-boundary-composition69-v1':\n  from mean7_snow_boundary69 import metadata as snow_boundary_metadata\n  return snow_boundary_metadata(project)"
+      }
+    ],
+    "mean7_table60.py": [
+      {
+        "before": "'original-explicit-mean7-snow-crop-groundwater-composition68-v1'):",
+        "after": "'original-explicit-mean7-snow-crop-groundwater-composition68-v1','original-explicit-mean7-snow-crop-lower-boundary-composition69-v1'):"
+      }
+    ],
+    "mean7_constituents61.py": [
+      {
+        "before": "'original-explicit-mean7-snow-crop-groundwater-composition68-v1'):",
+        "after": "'original-explicit-mean7-snow-crop-groundwater-composition68-v1','original-explicit-mean7-snow-crop-lower-boundary-composition69-v1'):"
+      }
+    ],
+    "snow_undrained.py": [
+      {
+        "before": "    return dict(**analytical,",
+        "after": "    from mean7_snow_boundary69 import project_selection as snow_boundary_selection\n    mean7_snow=snow_boundary_selection(project)\n    return dict(**({'mean7_snow_boundary69':True} if mean7_snow is not None else {}),**analytical,"
+      },
+      {
+        "before": "    kind='R' if selected['flprintdt']",
+        "after": "    if selected.get('mean7_snow_boundary69'):\n        if selected['kind']=='water':\n            from mean7_table60_native import MAGIC\n            return MAGIC\n        from mean7_constituents61_native import CODECS\n        return CODECS['cde']\n    kind='R' if selected['flprintdt']"
+      }
+    ],
+    "snow_undrained_state.py": [
+      {
+        "before": "    expected=[3,nodes,int(selected['kind']=='cde'),1,selected['swhyst'],selected['swbotb'],selected['swkimpl'],0]\n    header=struct.unpack('<16i',raw[-96:-32]);values=struct.unpack('<4d',raw[-32:])",
+        "after": "    expected=[3,nodes,int(selected['kind']=='cde'),1,selected['swhyst'],selected['swbotb'],selected['swkimpl'],0]\n    payload_end=len(raw)\n    if selected.get('mean7_snow_boundary69'):\n        from mean7_table60_native import FOOTER\n        tag,*footer=FOOTER.unpack(raw[-FOOTER.size:])\n        wanted=b'S5KAV061' if selected['kind']=='cde' else b'S5KAV060'\n        if tag!=wanted or footer[0:2]!=[1,nodes] or footer[:6]!=footer[6:12] or footer[-1]!=FOOTER.size:\n            raise ValueError('Foreign mean7 undrained Snow footer shape')\n        if footer[12]!=footer[13] or footer[14]!=footer[15] or footer[16]!=footer[17] or not math.isfinite(footer[16]):\n            raise ValueError('Invalid mean7 undrained Snow footer witnesses')\n        payload_end-=FOOTER.size\n    header=struct.unpack_from('<16i',raw,payload_end-96);values=struct.unpack_from('<4d',raw,payload_end-32)"
+      }
+    ],
+    "snow_undrained_source_guard.py": [
+      {
+        "before": "    def actual(name):\n        if not (bundle/name).is_file():raise ValueError('Missing actual undrained Snow source: '+name)\n        return (bundle/name).read_text(encoding='cp1252')",
+        "after": "    mean7_boundary=selected.get('mean7_snow_boundary69',False)\n    if mean7_boundary:\n        selected=dict(selected);selected.pop('mean7_snow_boundary69')\n    def actual(name):\n        if not (bundle/name).is_file():raise ValueError('Missing actual undrained Snow source: '+name)\n        text=(bundle/name).read_text(encoding='cp1252')\n        if mean7_boundary and name=='macropore.f90':\n            from mean7_table60_native import inverse_macro as water_parent\n            from mean7_constituents61_native import inverse_macro as cde_parent\n            text=(cde_parent if project.solute else water_parent)(text,project)\n        return text"
+      }
+    ]
+  },
+  "new_selector": "app/hybrid_water/mean7_snow_boundary69.py",
+  "new_selector_sha256": "8fc5e695bc68f5553dff16baf6f97fd2c8e994029d18ab228794eacf727a8bed"
+}
