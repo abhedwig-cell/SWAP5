@@ -59,3 +59,5 @@ def metadata(project):
                 existing_macro_parent=macro_parent(project),
                 immutable_input_owner='existing complete mean7 matrix, explicit crop reference and project input binding',
                 snow_cache_owner='original heacon/heacap/tetop/tebot checkpoint; previous accepted thermal coefficients retained')
+
+# NEVER MERGE Snow/crop68 source ownership negative
