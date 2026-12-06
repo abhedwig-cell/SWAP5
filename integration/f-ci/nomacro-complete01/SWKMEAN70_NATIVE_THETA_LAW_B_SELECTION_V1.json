@@ -1,0 +1,23 @@
+{
+  "status": "PREREGISTERED_READONLY_ORIGINAL_OBJECT_THETA_AND_INDEPENDENT_NATIVE_CDE_LAW_NOT_QUALIFIED",
+  "selected_case": "cde-type2-file",
+  "water_polish_policy": "mean7-fixed-irrigation-strict-water-1e-12-polish70-v1",
+  "actual_original_primary_source": "7c54061f294f985c01efbffbab9c1e50ca09cbb9",
+  "actual_current_compiled_source": "a84c49fba9d08e6b5640b2b0833493bd59f2ffe4",
+  "actual_primary_data": "ca384848492b0c999de4bae828989391fc645bdb",
+  "actual_readonly_native_cold_data": "0851eca76952c53e7f63d2644434aba5e56d20bd",
+  "original_parent_method": "tests/nomacro_drainage/mean7_constituents61_native_theta_probe.py",
+  "original_parent_method_sha256": "695e05fd1f26916b4d84cbacf67a512eb9395107f63bb3670f5ec7a94e5cec0a",
+  "native_theta_days": [
+    2,
+    5,
+    6
+  ],
+  "selected_original_object_readonly_Fortran_commands": 2,
+  "selected_native_initializations": 3,
+  "new_physical_model_days": 0,
+  "source_contract": "Complete original main inverse; two added readonly imported arrays and one stream-write block before READY. Link all separately hashed actual original objects except the diagnostic main. Original model source/BUILD/native checkpoints remain unmodified.",
+  "independent_law": "Existing independent law() reads actual original-object theta/dz, original result.end CML and conserved native CMSY; checks original geometry, water volume and pointwise/integrated original CDE law at unchanged1e-10mg/cm2. No production descriptor/native validator is used by the law reader.",
+  "scope": "Windows O0, after first gift, after second gift and following day; does not qualify whole heat/PDE, other constituent laws or portable execution.",
+  "canonical_admission": false
+}
