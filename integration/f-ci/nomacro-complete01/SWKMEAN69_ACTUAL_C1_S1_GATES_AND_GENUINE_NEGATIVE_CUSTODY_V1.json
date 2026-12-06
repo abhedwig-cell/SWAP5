@@ -1,0 +1,117 @@
+{
+  "status": "ACTUAL_C1_S1_PUBLIC_ORDINARY_PUBLICATION_AND_FOUR_GENUINE_CURRENT_NEGATIVES_PASS_NOT_CANONICALLY_ADMITTED",
+  "actual_C": "83ac78fb3f9d176ffc25b11c0324fce5298f50d4",
+  "actual_S": "d0de6d8196d15965d553a4aaccaac093473ffe11",
+  "actual_parent_canonical": "557eddb496e9b65b2a21b3debafa440a703fbfdc",
+  "whole_C_S_tree": "c07d51ee2685a1ba807f504558a839fbad082c86",
+  "actual_retention_source": "d0de6d8196d15965d553a4aaccaac093473ffe11",
+  "data_codebase": "83ac78fb3f9d176ffc25b11c0324fce5298f50d4",
+  "actual_commands": [
+    {
+      "role": "C1_PUBLIC",
+      "record": "SWKMEAN69_ACTUAL_C1_PUBLIC_V1.json",
+      "record_sha256": "d24e4be476df7b0a901e907d12db1b4719e8298dbd74dcda49bd80d860cc74b3",
+      "stdout_sha256": "606ffb8c6e9df6d74d34217b01f514dedf250fbd8b86afeafc412f3b3cf58a58",
+      "seconds": 358.2930514998734,
+      "actual_HEAD": "83ac78fb3f9d176ffc25b11c0324fce5298f50d4"
+    },
+    {
+      "role": "C1_PUBLICATION",
+      "record": "SWKMEAN69_ACTUAL_C1_PUBLICATION_V1.json",
+      "record_sha256": "21fd887c15ca4018a160036d62266165da0d2ec68a2e8d69c7822b3f8de4f320",
+      "stdout_sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7",
+      "seconds": 40.22589459968731,
+      "actual_HEAD": "83ac78fb3f9d176ffc25b11c0324fce5298f50d4"
+    },
+    {
+      "role": "S1_PUBLIC",
+      "record": "SWKMEAN69_ACTUAL_S1_PUBLIC_V1.json",
+      "record_sha256": "86ab44e53cdaa0a259821ce664d3c67eec198b6b693a439cef902a668d971883",
+      "stdout_sha256": "f9ab37ae1f52131c9fead3ddf5e5b87453b65bf2d8ed5bf1176139c10704d273",
+      "seconds": 39.08661950007081,
+      "actual_HEAD": "d0de6d8196d15965d553a4aaccaac093473ffe11"
+    },
+    {
+      "role": "S1_PUBLICATION",
+      "record": "SWKMEAN69_ACTUAL_S1_PUBLICATION_V1.json",
+      "record_sha256": "c5f750429adc0aa5eb1d7804e7e57b61bfdaaae2582b3a6b38f6fe9f931d2287",
+      "stdout_sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7",
+      "seconds": 331.860714700073,
+      "actual_HEAD": "d0de6d8196d15965d553a4aaccaac093473ffe11"
+    }
+  ],
+  "independent_negative_controls": {
+    "status": "FOUR_GENUINE_CURRENT_COMMITTED_PUSHED_NEGATIVES_EXACT_DELTAS_SAME_OWNER_BODY_AND_EXPECTED_PUBLIC_REFUSALS_PASS",
+    "actual_candidate": "83ac78fb3f9d176ffc25b11c0324fce5298f50d4",
+    "controls": [
+      {
+        "role": "SOURCE",
+        "actual_head": "6eaf1507f28846cc7bf60f940bfd34a1a1b34c42",
+        "actual_anchor": "bc6e65e2872d6eab55753aee4dd935c41bc147b1",
+        "actual_candidate": "83ac78fb3f9d176ffc25b11c0324fce5298f50d4",
+        "path": "app/hybrid_water/mean7_snow_boundary69.py",
+        "actual_original_indexed_sha256": "0cd3b0bba5518173901d5e4ae0ddb67be2f1b44e5524c055feff0e85e20e8ca9",
+        "actual_mutant_indexed_sha256": "d99f66fef3c4da120f0f21b1ba79ae2558e2969f97bf449274769bedb1053c87",
+        "original_observed_working_sha256": "0cd3b0bba5518173901d5e4ae0ddb67be2f1b44e5524c055feff0e85e20e8ca9",
+        "mutant_observed_working_sha256": "d99f66fef3c4da120f0f21b1ba79ae2558e2969f97bf449274769bedb1053c87",
+        "actual_two_commit_two_path_delta": true,
+        "guard_whole_body_equal_except_literal_anchor": true,
+        "actual_public_refusal_at_expected_check": true,
+        "actual_HEAD_commit_SHA256": "85f7853f9f4680240bd346ce2d18e36acad6382c91323b862244b302edabec6e"
+      },
+      {
+        "role": "RAW",
+        "actual_head": "c76a84fc68c03da18f427367eb083d056d487e6d",
+        "actual_anchor": "4433bc55eb899b8c718382f6835dbb69e6636aee",
+        "actual_candidate": "83ac78fb3f9d176ffc25b11c0324fce5298f50d4",
+        "path": "integration/f-ci/nomacro-complete01/SWKMEAN69_QUALIFIED_FOUR_HOST_INDEPENDENT_SNOW_CROP_ROOT_EVENT_NATIVE_PUBLIC_NUMERIC_A_SOURCE_AND_PARENT_ROLES_RAW_V4.zip",
+        "actual_original_indexed_sha256": "74b04f74ffb5b19c05bbdf4fb462c022ea89204875ebf2ab85bda450a9fefa80",
+        "actual_mutant_indexed_sha256": "69742dbddd953e623c5238b37f1cf53e97701b63b7a866d7275995e181dca1e4",
+        "original_observed_working_sha256": "74b04f74ffb5b19c05bbdf4fb462c022ea89204875ebf2ab85bda450a9fefa80",
+        "mutant_observed_working_sha256": "69742dbddd953e623c5238b37f1cf53e97701b63b7a866d7275995e181dca1e4",
+        "actual_two_commit_two_path_delta": true,
+        "guard_whole_body_equal_except_literal_anchor": true,
+        "actual_public_refusal_at_expected_check": true,
+        "actual_HEAD_commit_SHA256": "d35caa0eff15f60197fdb5a41ceeb7f72b681c93182ab28642668dc8f34fd6ce"
+      },
+      {
+        "role": "INHERITED",
+        "actual_head": "8d766773cf0b237f1f969e14bb53e0079c9e339a",
+        "actual_anchor": "a65a2fec947cad975b785b80e9f058dbe9067342",
+        "actual_candidate": "83ac78fb3f9d176ffc25b11c0324fce5298f50d4",
+        "path": "integration/f-ci/nomacro-complete01/SWKMEAN68_MERGE_RECEIPT_V1.json",
+        "actual_original_indexed_sha256": "87b65f51736d84e964a0cf93c621866600288e43edd0455463f690c37bc1952c",
+        "actual_mutant_indexed_sha256": "02bbd15bc2ee518ce874930c7e758c3dbf192864c4074bf4f7a92e4f662e4fc6",
+        "original_observed_working_sha256": "87b65f51736d84e964a0cf93c621866600288e43edd0455463f690c37bc1952c",
+        "mutant_observed_working_sha256": "02bbd15bc2ee518ce874930c7e758c3dbf192864c4074bf4f7a92e4f662e4fc6",
+        "actual_two_commit_two_path_delta": true,
+        "guard_whole_body_equal_except_literal_anchor": true,
+        "actual_public_refusal_at_expected_check": true,
+        "actual_HEAD_commit_SHA256": "8a002d55d4788a2b0b16b5042832732f25daa146d45f5367533fbbc9d59f0ef8"
+      },
+      {
+        "role": "PUBLICATION",
+        "actual_head": "dde80448232d8ac85090d6236e5e4f8f01512593",
+        "actual_anchor": "16c15e39f785d8d59ea80242d7f1818c811e3b01",
+        "actual_candidate": "83ac78fb3f9d176ffc25b11c0324fce5298f50d4",
+        "path": "docs/publication/P2E09_REFERENCE_ONLY_THRESHOLD_FREEZE_PREREGISTRATION.json",
+        "actual_original_indexed_sha256": "ff379fa499de47e75975d10d75a5bddbde7391b3380c0c3e2c846f1a0ff19c7a",
+        "actual_mutant_indexed_sha256": "40721b6c53b5a899883cbd3b9eb8d06b15b8f866c2942160dc204d4083fa135f",
+        "original_observed_working_sha256": "ff379fa499de47e75975d10d75a5bddbde7391b3380c0c3e2c846f1a0ff19c7a",
+        "mutant_observed_working_sha256": "40721b6c53b5a899883cbd3b9eb8d06b15b8f866c2942160dc204d4083fa135f",
+        "actual_two_commit_two_path_delta": true,
+        "guard_whole_body_equal_except_literal_anchor": true,
+        "actual_public_refusal_at_expected_check": true,
+        "actual_HEAD_commit_SHA256": "3b7ccdcd04b42a1526dbd2f5b40f508f3efac15fd7f91b61cbcb226766ba6d4d"
+      }
+    ],
+    "actual_ordinary_publication_negative_replay_selected": true,
+    "scientific_models_or_compilers_executed": 0
+  },
+  "original_signed_S_exact_bytes_preserved": true,
+  "docs_source_and_strict_v1_passed": true,
+  "original_documentation_and_controller_failures_retained": true,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "canonical_admission": false
+}
