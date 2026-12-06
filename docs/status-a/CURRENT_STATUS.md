@@ -1,5 +1,28 @@
 # SWAP5 Status-A current status
 
+## Bounded Snow/crop68 four-host science; canonical admission pending (2026-12-06)
+
+Independent evidence covers16 Windows/Ubuntu O0/O2 contexts,64 new primary days,
+16 exact complete-native/original-output cold windows,64 restored native
+observations,2176 temperature nodes and1088 CDE pointwise laws. Original Snow
+thermal caches and active simple/WOFOST root state cross accumulation, melt,
+warm growth, a future groundwater knot and harvest. The explicit WOFOST reference
+retains its two accepted dimensional corrections; no new state schema was added.
+
+Actual compiled/public footer refusals total232 each, with56 cache/root refusals
+and eight WOFOST private-field refusals. Windows public transactions preserve32
+endpoints,16 separate one-day interface trials and eight accepted public days.
+Original lookup A queries are inherited through exact source/object/input/toolchain
+comparisons; no old primary period is repeated. Original actors and bytes remain
+in the [bounded qualification receipt](https://github.com/abhedwig-cell/SWAP5/blob/b72cda1c267baa293c859e63036512a5c0463db1/integration/f-ci/nomacro-complete01/SWKMEAN68_SCIENTIFIC_QUALIFICATION_V1.json).
+
+Snow67 remains admitted at `377c52d52a5fb779e775fb28b2ebc4f7cdb34623`.
+Snow/crop68 genuine current C/S/M admission is pending. Global functional completion
+remains `PARTIAL_DENOMINATOR_UNKNOWN`, whole science `NOT_QUALIFIED`, and release
+scope fixed RC3. SWTILL1/SWBOTB9 has zero model or negative selections. Whole heat
+PDE, WOFOST/oxygen and universal inner rollback remain unqualified. Older dated
+sections retain their original roles.
+
 ## Canonical Snow67 admission and source-only Snow/crop68 continuation (2026-12-06)
 
 Snow67 is canonically admitted at `377c52d52a5fb779e775fb28b2ebc4f7cdb34623`
