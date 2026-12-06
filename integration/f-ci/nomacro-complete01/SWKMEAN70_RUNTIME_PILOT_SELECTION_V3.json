@@ -1,0 +1,66 @@
+{
+  "status": "PREREGISTERED_CLI_ENTRY_REPAIRED_CHANGED_POLICY_PILOT_V3_NOT_QUALIFIED",
+  "source_postimage": "f7cb9e01a9fc5b94b9f81d1ae991cc067d703066",
+  "source_A_data": "dd218f3b39545caf297b2b377b90b77621d294e9",
+  "source_A_report_sha256": "21613235c3ff99f79a5677e3311bea3f0a2c4d7b206946f9e77a5da94a28b93d",
+  "input_manifest_sha256": "0538d12334522df59a3716ad8f846c695acdaae41b2b4c76fa4f431a3e948f35",
+  "selected_cases": [
+    "cde-type2-file"
+  ],
+  "optimizations": [
+    "O0"
+  ],
+  "selected_primary_days": 7,
+  "selected_exact_cold_window": [
+    3,
+    7
+  ],
+  "actual_active_irrigation_days": [
+    2,
+    5
+  ],
+  "A": {
+    "selected": true,
+    "actual_original_source_data": "dd218f3b39545caf297b2b377b90b77621d294e9",
+    "new_policy_full_source_inverses": "18 whole archived mean2 parent comparisons passed, including the sole extra HeadCalc Newton target",
+    "inherited_numeric_A_claim": false
+  },
+  "B": {
+    "selected": true,
+    "reason": "New shared water and conservative CDE flux through an active fixed subsurface event, original unit conversion, conserved source correction, mean7 lookup and native/footer continuation. Cold starts before the second actual irrigation event.",
+    "required": [
+      "Unchanged absolute daily and every-prefix water/CDE limits1e-10",
+      "Measure2.4cm and1.2cm actual water input on days2/5 and positive CDE input",
+      "Exact complete native and user output cold3-to7 across day5",
+      "Separate later pointwise native stock/source/cache and public rejection observers"
+    ]
+  },
+  "C": {
+    "selected": false,
+    "reason": "Portable representative selection follows actual pilot/native interface findings; no duplicate dispatch or old qualified campaign replay"
+  },
+  "additional_runtime_contexts_selected": false,
+  "all_original_actor_failure_censor_roles_preserved": true,
+  "excluded_tillage9_model_or_negative_selections": 0,
+  "canonical_admission": false,
+  "water_polish_policy": "mean7-fixed-irrigation-strict-water-1e-12-polish70-v1",
+  "primary_wall_cap_seconds": 1800,
+  "cold_wall_cap_seconds": 900,
+  "old_failed_pilot_data": "541a620d402bded39e3afa50c7475be3a86ad5df",
+  "old_failed_pilot_model_source": "d875e52e03cdc170f6411acc92475c50486fc798",
+  "changed_dependency": "Explicit extra original Newton stopping target1e-12; no equation, DTMIN/DTMAX, clock, input, stock, flux, native schema or acceptance-limit change.",
+  "reason_for_new_primary": "Original seven-day source/policy was not qualified: independent water prefix fails on days3/6/7. This is a new numerical-policy experiment, not repetition of an unchanged qualified period.",
+  "wall_budget_reason": "The actual original primary cost398.574s. Larger explicit observer caps allow the stricter stopping target and the cold window across the expensive second event; numerical/physical acceptance limits stay unchanged.",
+  "original_failure_and_daily_pass_preserved": true,
+  "inherit_source_A_through_exact_CLI_only_bridge": true,
+  "CLI_only_bridge": "One literal appended choices member in tools/solute/run_water.py. Current source reader independently inverts the entire file to source-A postimage; APP, SRC, reference and generated-source dependencies remain identical.",
+  "original_v2_CLI_refusal": {
+    "actual_source": "8ac05e7be23b21fc4467002ee646c5339a87660d",
+    "original_profile_sha256": "2ece0469bba2a7e7ddd1bfd4db0739b41415caba26546707bc3a79398d54c3f9",
+    "original_build_stderr_sha256": "641d0cc8f2b9d7613713a97ecbca0f68c7b59544ae719b7db636fda7465d8821",
+    "compiler_executions": 0,
+    "model_executions": 0,
+    "original_refusal_preserved": true
+  },
+  "old_qualified_period_replayed": false
+}

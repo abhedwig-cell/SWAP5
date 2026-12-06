@@ -37,7 +37,13 @@ def main():
  item=next(v for v in json.loads(manifest_raw)['cases'] if v['name']==a.inputs.name)
  source_raw=a.source_A_report.read_bytes();source=json.loads(source_raw);assert H(source_raw)==selection['source_A_report_sha256']
  assert len(source['contexts'])==18 and source['compiler_executions']==source['model_executions']==0
- assert not g('diff','--name-only',selection['source_postimage'],'HEAD','--','app','src','tools','reference')
+ delta=g('diff','--name-only',selection['source_postimage'],'HEAD','--','app','src','tools','reference').decode().splitlines()
+ if delta:
+  assert selection.get('inherit_source_A_through_exact_CLI_only_bridge') is True and delta==['tools/solute/run_water.py'],delta
+  before=g('cat-file','blob',selection['source_postimage']+':tools/solute/run_water.py')
+  after=g('cat-file','blob','HEAD:tools/solute/run_water.py')
+  old=b'host_module.COEFFICIENT59_CDE_WATER_CLOCK),';new=b'host_module.COEFFICIENT59_CDE_WATER_CLOCK,host_module.MEAN7_IRRIGATION70_WATER_POLISH),'
+  assert before.count(old)==after.count(new)==1 and after.replace(new,old,1)==before
  project=m.e.load(a.inputs,original_output=True,water_polish_policy=selection.get('water_polish_policy'));assert project_selection(project) is not None and dict(project.input_inventory)==item['input_inventory']
  a.output.mkdir();q=dict(status='RUNNING_SELECTED_FIXED_IRRIGATION70_SEVEN_DAY_JOINT_PILOT_NOT_QUALIFIED',actual_source=head,actual_compile_source=head,optimization=a.optimization,days=7,input_inventory=dict(project.input_inventory),bundle=str(a.build/'bundle'),mean7_input=metadata(project),selection_sha256=H(selection_raw),source_A_report_sha256=H(source_raw),commands=[],old_primary_periods_reexecuted=0,new_primary_model_days=0,canonical_admission=False)
  q.update(explicit_water_polish_policy=project.water_polish_policy,selected_primary_wall_cap_seconds=selection.get('primary_wall_cap_seconds',420),selected_cold_wall_cap_seconds=selection.get('cold_wall_cap_seconds',90))
