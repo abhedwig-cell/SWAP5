@@ -1,0 +1,73 @@
+{
+  "work_unit": "SWAP5-NOMACRO-RELEASE06",
+  "baseline": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
+  "checkpoint_commit": "bd70199cb1e8c294309e7d19f339e9d85d40c448",
+  "implemented": [
+    "General original project command without projectspecific code edits",
+    "Absent inactive water SWBR consumer guard",
+    "Self contained source package and user instructions",
+    "Clean source full period/native/output/transaction qualification driver"
+  ],
+  "persisted": true,
+  "tested": [
+    "Windows O2 clean original three applications full periods and own cold suffixes",
+    "Generic Grassgrowth1827 and Hupsel1096 full and meaningful native/output cold",
+    "Windows generated donor/kernel O0 all three full periods, complete native own cold and public rollback/recovery",
+    "Independent daily water/CDE ledgers, original convergence criteria source/log audit",
+    "Regression rejects explicit one, ambiguous or malformed SWBR"
+  ],
+  "qualified": false,
+  "canonical_admitted": false,
+  "release_judgements": {
+    "TECHNICAL_RELEASE_READY": "PENDING_FINAL_CANONICAL_ADMISSION_AND_CURRENT_PLATFORM_MATRIX",
+    "PRACTICAL_FUNCTIONAL_COMPLETE": "PENDING_FINAL_CANONICAL_ADMISSION_AND_CURRENT_PLATFORM_MATRIX",
+    "HISTORICAL_COMPATIBILITY_COMPLETE": "PARTIAL_DENOMINATOR_UNKNOWN",
+    "SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+  },
+  "running_ci": {
+    "run": 47785891088,
+    "actual_carrier": "bd70199cb1e8c294309e7d19f339e9d85d40c448",
+    "actual_package_source": "820f3192bf5712bc3cfd5863357d44f4910d2daf",
+    "platforms": [
+      "Windows O0",
+      "Windows O2",
+      "Ubuntu O0",
+      "Ubuntu O2"
+    ],
+    "status": "RUNNING"
+  },
+  "raw_data_ref": "refs/heads/codex/nomacro-release06-data01",
+  "raw_data_commit": "a6484671c8bdfc35c4c4cc16b99b291141bd2f2c",
+  "next_action": "Read running current matrix to terminal; verify original HTTP artifacts and all independent archives; reconcile actual canonical and coordinated shared admission dispatch before PR and final canonical admission",
+  "recovery_point": "Exact candidate source package under release06-package-v1; preserve original failed observer and pre-model CI setup attempts, no replay of completed local full periods",
+  "blockers": [],
+  "pending_dependencies": [
+    "Final current cross-platform matrix",
+    "Actual canonical admission and shared dispatch sequencing with integration05"
+  ],
+  "relevant_paths": [
+    "app/hybrid_water/original_output.py",
+    "tools/solute/run_original_project.py",
+    "tools/solute/qualify_practical_release06.py",
+    "docs/science/RELEASE06_PRACTICAL_USER_ROUTE.md"
+  ],
+  "authority_paths": [
+    "docs/architecture/invariants.md",
+    "docs/status-a/CURRENT_STATUS.md",
+    "integration/f-ci/nomacro-complete01/GAP_MATRIX.json"
+  ],
+  "evidence_paths": [
+    "integration/f-ci/nomacro-complete01/RELEASE06_*",
+    "refs/heads/codex/nomacro-release06-data01"
+  ],
+  "dependency_surface": [
+    "app",
+    "src",
+    "reference/swap-4.3.1",
+    "tools/solute/run_water.py",
+    "source/compiler/input/native identity"
+  ],
+  "source_or_failure_roles_rebound": false,
+  "active_macro_changes": false,
+  "excluded_tillage_bottom9_model_and_negative_selections": 0
+}
