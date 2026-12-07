@@ -10,6 +10,7 @@ build=json.loads(a.build.read_text());assert build['build_complete'];exe=Path(bu
 out=a.output;out.mkdir(parents=True,exist_ok=False)
 m=prepare_day(a.prepared/'case',json.loads((a.prepared/'declaration.json').read_text()),out/'input')
 env={**os.environ,'GIT_NO_LAZY_FETCH':'1','PYTHONDONTWRITEBYTECODE':'1','PATH':'C:/msys64/ucrt64/bin'+os.pathsep+os.environ.get('PATH','')}
+if os.environ.get('GITHUB_ACTIONS')=='true':env.pop('GIT_NO_LAZY_FETCH',None) # isolated CI may read exact promised input blobs
 commit='610fb009199e047cb0d2c0810f40f95e9605ca37' # exact retained input; no prefix replay
 record=json.loads(subprocess.check_output(['git','show',commit+':integration/macro-window09/FIRSTDAY10_RECORD.json'],env=env,cwd=ROOT))
 raw=subprocess.check_output(['git','show',commit+':integration/macro-window09/'+record['archive']],env=env,cwd=ROOT);assert H(raw)==record['sha256']
