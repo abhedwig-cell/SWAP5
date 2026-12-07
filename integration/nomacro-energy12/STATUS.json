@@ -1,7 +1,7 @@
 {
   "work_unit": "SWAP5-NOMACRO-ENERGY12",
   "baseline": "55c8d2d69b9ef5653bb7c123f429410b9b2bf350",
-  "status": "LOCAL_O0_O2_PRIMITIVE_AND_FULL_ORIGINAL_TOP4_ENERGY_PASS_PORTABLE_PENDING",
+  "status": "BOUNDED_FOUR_HOST_TOP4_CONSTRAINT_REACTION_SCIENCE_PASS_CURRENT_SOURCE_ADMISSION_PENDING",
   "implemented": true,
   "tested": true,
   "qualified": false,
@@ -15,7 +15,15 @@
     "A": "Small real three-module production contract, independent dense constraint/reaction oracle, atomic refusal/direct retry and old bounded primitive preservation; O0/O2 expected under15seconds each",
     "B": "Only new original top4/end-time bottom2 interaction, exact physical budget/native/cumulative transaction; expected under120seconds per local variant",
     "C": "One immutable Windows/Ubuntu O0/O2 run after local success, then genuine C/S/M source/raw and metadata scope",
-    "not_selected": "Unchanged historical periods, phase/vapor/latent/snow/mechanical and excluded tillage pair"
+    "not_selected": "Unchanged historical periods, phase/vapor/latent/snow/mechanical and excluded tillage pair",
+    "admission": {
+      "owner": "SWAP5-NOMACRO-ENERGY12",
+      "selected_gate": "Actual composed current source/raw owner C/true S/M, prior actual E11 metadata scope, original selected source HTTP",
+      "existing_evidence": "All4 actual source48b5 Windows/Ubuntu O0/O2 primitive/internal retry and original top4/full-energy/native/cumulative reports independently read. Exact original JSON and request packets, not cross-host transcendental regeneration, are physical input authority.",
+      "model_executions": 0,
+      "compiler_executions": 0,
+      "expected_seconds": 180
+    }
   },
   "next_action": "One immutable targeted Windows/Ubuntu O0/O2 original science run; independent HTTP/source/primitive/target/full-budget/native/ledger audit, central raw custody and genuine current admission. No unchanged periods selected.",
   "local": {
@@ -173,5 +181,11 @@
       "old_primitive_cases": 12,
       "atomic_refusals": 20
     }
-  }
+  },
+  "bounded_science_qualified": true,
+  "original_scientific_source": "48b5c60036d3062efcebdbc170ac6afd0457bcb4",
+  "original_scientific_run": 47914620298,
+  "raw_data_commit": "f8fbe82c8df0cee9f5de513f69e6e169a108428a",
+  "raw_archive_sha256": "d79b88efdbed3910a9bd204058560704381d965b5a2fbebe4af52c943912b963",
+  "raw_archive_members": 1786
 }
