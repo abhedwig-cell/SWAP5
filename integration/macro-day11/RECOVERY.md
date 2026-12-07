@@ -55,3 +55,12 @@ first and its exact inverse retains the energy callback and all prior bodies.
 Every already compiled macro dependency is verified against the actual new
 HEAD; no native dependency changed and no numerical prefix replay is justified.
 The original source/compile commits remain on the retained precanonical branch.
+
+Initial Ubuntu PR head d3fd3ec and synthetic37f6c7d build successfully but input
+reading fails before any native call: GIT_NO_LAZY_FETCH blocked the exact
+promised FIRSTDAY10 record/archive blobs in the isolated filtered CI clone.
+Only that isolated GITHUB_ACTIONS environment now allows those promised reads;
+the shared local Git store still forbids lazy/thin fetch. Original failed CI
+build/artifact/log roles remain failed, not model PASS. No physics or native
+dependency changes; the local native proof is carried forward by full source
+images, and only the affected isolated CI execution is repeated.
