@@ -8,6 +8,7 @@ program macro_public08
  use mod_kernel_transactions,only:kernel_committed_state_t
  use mod_fmr_runtime_core,only:fmr_logical_column_t,FMR_BACKEND_SERIALIZED_REFERENCE
  use mod_fmr_macropore_surface_restart_file
+ use solute_column_context,only:initialize_column_context
  implicit none
  type(fmr_production_application_config_t)::config,normal
  type(fmr_production_application_bootstrap_t)::app
@@ -30,6 +31,7 @@ program macro_public08
   print *,'PUBLIC_INPUT_REFUSAL_PASS';stop
  endif
  call require(s==0,'source public configuration')
+ call initialize_column_context(config%tiles(1)%parameters%dz)
  normal=config;dt=.001d0;t0=0d0;count=1
  column%column_id=material_id;column%template_id=config%tiles(1)%template%template_id
  column%parameter_ref=1_int64;column%state_handle=1_int64;column%forcing_handle=1_int64

@@ -28,7 +28,8 @@ def main():
  spec=importlib.util.spec_from_file_location('deps',ROOT/'tests/support/augment_bartholomeus_backend_sources.py')
  dep=importlib.util.module_from_spec(spec);spec.loader.exec_module(dep)
  dep.USE_RE=re.compile(dep.USE_RE.pattern.replace(r'use\s*',r'use\b\s*'),dep.USE_RE.flags)
- probe='app/hybrid_water/macro_public08.f90';sources,direct=dep.strict_closure(ROOT,[probe],[probe])
+ probe='app/hybrid_water/macro_public08.f90'
+ sources,direct=dep.strict_closure(ROOT,[probe],['app/solute_column/link_context.f90',probe])
  sources.insert(-1,ROOT/'src/legacy/b1_10_port/headcalc.f90')
  flags=['-'+a.opt,'-std=f2008','-ffree-line-length-none','-ffp-contract=off','-I'+str(build),'-J'+str(build)]
  if a.opt=='O0':flags+=['-g','-fcheck=all','-ffpe-trap=invalid,zero,overflow']
@@ -46,7 +47,8 @@ def main():
   if name in old and sha(source)==old[name]['source_sha256']:
    row=old[name];assert sha(row['object'])==row['object_sha256'];objects.append(Path(row['object']))
    r['compile'].append(dict(row,reused_verified=True));persist();continue
-  c=command([fc,*flags,'-c',source,'-o',obj]);row=dict(source=name,source_sha256=sha(source),object=str(obj),command=c)
+  limit=60 if source.stem in ('mod_fmr_serialized_reference_backend','mod_fmr_production_application_bootstrap')else 20
+  c=command([fc,*flags,'-c',source,'-o',obj],limit);row=dict(source=name,source_sha256=sha(source),object=str(obj),command=c)
   r['compile'].append(row);persist();assert c['returncode']==0,c
   row['object_sha256']=sha(obj);objects.append(obj)
  exe=build/'macro-public08.exe';rsp=build/'link.rsp'

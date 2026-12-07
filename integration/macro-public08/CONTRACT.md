@@ -31,3 +31,11 @@ No broad period, historical campaign, heat project or generic fitter is selected
 
 Admission requires preserved original records and current postimage source gates;
 implementation alone grants neither qualification nor canonical admission.
+
+Build closure uses the existing application link-only legacy context with a
+runtime-bound grid; disabled legacy physical entries abort. No test stub or
+fixture module provides production material. The two already identified large
+backend/bootstrap compilation units retain their existing compiler-only60s cap;
+ordinary compile/link and every native process stay20s. Retry after the tightened
+one-iteration negative control reconstructs the normal production runtime from
+the retained complete owner: it does not claim reuse of the same solver instance.
