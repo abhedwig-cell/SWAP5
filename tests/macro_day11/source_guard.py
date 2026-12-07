@@ -3,7 +3,7 @@ import argparse,hashlib,importlib.util,io,json,os,re,subprocess,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BASE='70dabb8fb108f7a4f7b29f65dc662e99a0245d24'
-SOURCE_SEAL='UNSEALED'
+SOURCE_SEAL='72ea2cb5ae00d4e464b937c31e8bb567d000e000'
 PREFIX='integration/macro-day11/'
 HOOK='''if [[ -f tests/macro_day11/source_guard.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
