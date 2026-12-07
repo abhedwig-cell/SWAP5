@@ -1,0 +1,37 @@
+{
+  "code_C": "25f5d011ce5155e1b1421374906b8a93a7fb1d64",
+  "code_S": "facc8bd322ab6d62240256583ee308b63dd4e5e0",
+  "code_M": "39a596ecf9906f6b3e40fd824ee373e127ffdf54",
+  "canonical_admitted": true,
+  "archive": "POSTIMAGE_CI_RAW.zip",
+  "sha256": "8b16c3800ebde692cdf6603ba8bf39b6472f7eb3bfb5e1866a807b1a0f667d22",
+  "bytes": 7076659,
+  "members": 12,
+  "original_artifacts": [
+    {
+      "id": 16068709164,
+      "sha256": "4e348217eed921e28cf34a2bd800e3e574bd4c02a1d0c12a2e143fde4dfbe308",
+      "bytes": 4976997
+    },
+    {
+      "id": 16069212031,
+      "sha256": "7c3fdb33416b2d7a97841bdf3a59ca1f95978a5d22834eff4c19ed9f17b70f80",
+      "bytes": 2036215
+    }
+  ],
+  "selected_runs": [
+    47840920820,
+    47840921125
+  ],
+  "all_selected_success": true,
+  "all_complete_Windows_Ubuntu_O0_O2_C_S_M_native_images_exact": true,
+  "all_582_predecessor_production_source_files_exact": true,
+  "maximum_independent_mass_residual_cm": 2.2496002456684483e-14,
+  "native_limit_seconds": 20,
+  "candidate_CI_archive": {
+    "commit": "c2972324a33ad5a44dd32e8badec789f74513091",
+    "path": "integration/macro-public08/CI_RAW.zip",
+    "sha256": "a5df0a0a2f675c1b3b6085888ba647e6da84b8ef4993cac76537e4415bfe6a94"
+  },
+  "next_action": "Four-file metadata reconciliation; source/owner/docs/physical dependencies literal, no numerical replay selected"
+}
