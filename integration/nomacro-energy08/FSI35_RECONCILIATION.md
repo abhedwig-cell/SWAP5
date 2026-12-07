@@ -1,0 +1,29 @@
+# Actual source registration; original native assertions retained
+
+Actual code merge2739b34b added only the separately qualified E08 SRC module.
+The F-CI58P postimage job failed before any native oracle: its V2 registration
+still required whole SRC9e246577. Actual predecessor70dabb8 already had source
+treeb2a2fc23, so this exact assertion was already false before Energy08. The
+29 actual FSI35 source dependencies are literal across predecessor and E08.
+The original failure is retained, never promoted to PASS.
+
+V3 registers actual current SRC1c5c48ce at genuine merge2739b34b and pins all
+29 actual FSI35 source blobs to the preceding admitted canonical. The old V2
+registration, SHA, three original source override witnesses and their literal
+inverse splices remain unchanged. The new owner retains every other V2 check;
+its whole-source assertion checks the actual new registered tree and actual
+HEAD. No old verifier receives an artificial HEAD or projected source tree.
+
+The old helper body remains literal after removing its one explicit dispatch
+insertion. Current Energy08 source admission verifies that inverse. The existing
+FSI35 source verifier, 28-unit native compilation closure, stub witness, original
+runner, source lineage, immutable native oracles, numerical assertions, flags
+and standalone transaction proof are untouched. V3 is a source-registration
+reconciliation, not a DATAQUAL12 waiver or a native PASS. Original native tests
+remain mandatory before this follow-up is admitted.
+
+Selection: check the full existing FSI35 source/recipe owner locally, then run
+the original F-CI58P native job on the real candidate. The existing E08 current
+source/evidence owner runs on genuine C/S/M. No new heat model period is needed:
+all E08 Fortran, adapter, original inputs, native codec and forcing bytes are
+unchanged. No B1 correction or physics/budget change occurs here.

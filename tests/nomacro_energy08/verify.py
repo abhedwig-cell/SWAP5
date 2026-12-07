@@ -14,6 +14,11 @@ HOOK='''if [[ -f tests/nomacro_energy08/verify.py ]]; then
           el'''
 ARTIFACT='            ${{ runner.temp }}/modular-feedback/nomacro-energy08.json\n'
 PUBLICATION='tests/nomacro_drainage/frost_publication_scope.py'
+FSI35='tests/fci/verify_fsi35_macro_gated_successor.py'
+FSI35_HOOK=''' if (ROOT/'tests/nomacro_energy08/fsi35_preservation.py').exists():
+  import runpy
+  return runpy.run_path(str(ROOT/'tests/nomacro_energy08/fsi35_preservation.py'))['verified_successor'](prior)
+'''
 PUBLICATION_HOOK='''    if (Path(__file__).resolve().parents[2]/'tests/nomacro_energy08/verify.py').exists():
         import importlib.util
         path=Path(__file__).resolve().parents[2]/'tests/nomacro_energy08/verify.py'
@@ -39,6 +44,9 @@ def preservation():
   elif name==PUBLICATION:
    body=blob('HEAD',name).decode();assert status=='M' and body.count(PUBLICATION_HOOK)==1
    assert body.replace(PUBLICATION_HOOK,'',1)==blob(BASE,name).decode()
+  elif name==FSI35:
+   body=blob('HEAD',name).decode();assert status=='M' and body.count(FSI35_HOOK)==1
+   assert body.replace(FSI35_HOOK,'',1)==blob(BASE,name).decode()
   else:assert status=='A' and (name in EXACT or name.startswith(PREFIXES)),row;added.append(name)
  return added
 
