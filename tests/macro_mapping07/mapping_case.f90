@@ -12,6 +12,7 @@ program mapping_case
  call get_command_argument(4,weather);call get_command_argument(5,rain(1));call get_command_argument(6,rain(2))
  call get_command_argument(7,output)
  call read_source_bound_v5_material(trim(material),m,s)
+  if(s/=0)print *,'MATERIAL_MAPPING_STATUS',s
  if(trim(mode)=='material-refusal')then
   call require(s/=0.and..not.m%ready,'malformed material must publish no ready result')
   call require(.not.allocated(m%theta),'no partially initialized published material')

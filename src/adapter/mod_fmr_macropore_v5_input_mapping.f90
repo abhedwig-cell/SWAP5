@@ -38,7 +38,7 @@ contains
   real(real64),allocatable::dynamic(:),subsidence(:),by_layer(:)
   integer::u,s,n,nl,nd,i,l,d,j
   logical::ok
-  result=mapped_v5_water_input_t();status=1
+  result=mapped_v5_water_input_t();status=10
   open(newunit=u,file=path,access='stream',form='unformatted',status='old',action='read',iostat=s)
   if(s/=0)return
   read(u,iostat=s)header
@@ -54,6 +54,7 @@ contains
   if(s/=0)then;close(u);return;endif
   read(u,iostat=s)extra
   close(u);if(s/=iostat_end)return
+  status=20
   if(any(.not.ieee_is_finite(c%values)).or.any(.not.ieee_is_finite(c%dz)))return
   if(any(.not.ieee_is_finite(soil)).or.any(.not.ieee_is_finite(raw_shrink)))return
   if(any(.not.ieee_is_finite(static)).or.any(.not.ieee_is_finite(fractions)).or.any(.not.ieee_is_finite(diameter)))return
@@ -64,6 +65,7 @@ contains
   if(any(raw_shrink(1,:)/=1d0).or.any(raw_shrink(2,:)/=2d0))return
   if(any(smax<0d0).or.any(alpha<=0d0).or.any(parallel<0d0))return
   if(c%values(2)>=0d0.or.c%values(3)<=0d0.or.c%values(3)>.002d0)return
+  status=30
   c%layer=int(layer);c%material_id=header(5);cof=0d0;top=0d0
   do i=1,n
    l=c%layer(i);c%z(i)=top-.5d0*c%dz(i);top=top-c%dz(i)
@@ -76,6 +78,7 @@ contains
   call initialize_b110_default_mvg_parameters(c%hydraulics,cof)
   call bind_b110_default_mvg_provider(hyd,c%hydraulics,c%values(3))
   call hyd%evaluate(c%head,c%theta,k,capacity,dk)
+  status=40
   shrink%enabled=.true.;shrink%surface_crack_area_depth_supplied=.true.
   shrink%surface_crack_area_depth_cm=c%values(4);shrink%theta_s=cof(2,:)
   allocate(shrink%theta_crack(n),shrink%geometry_factor(n),shrink%kim(n))
@@ -89,6 +92,7 @@ contains
   call derive_dynamic_minimum_subsidence(shrink,c%dz,ok);if(.not.ok)return
   call prepare_initial_dynamic_crack_profile(shrink,c%theta,c%dz,by_layer,1,count(c%head<0d0),dynamic,subsidence,ok)
   if(.not.ok)return
+  status=50
   call c%initial_macro%initialize(nd,n,ok);if(.not.ok)return
   c%initial_macro%dynamic_volume_cp=dynamic;c%subsidence=subsidence
   c%wall=sqrt(1d0-(static+dynamic)/c%dz)
@@ -101,9 +105,13 @@ contains
    rapid_area_exponent=c%values(8),rapid_resistance_reference_day=c%values(7),perched_enabled=.true., &
    critical_under_saturated_volume_cm=c%values(6),matrix_area_fraction=by_layer,shrinkage=shrink)
   if(.not.ok)return
+  status=60
   call prepare_fmr_macropore_rapid_reference(c%macro,c%z,c%theta,c%values(16),ok);if(.not.ok)return
+  status=70
   call configure_fmr_macropore_core_operator(c%macro,0,ok,hydraulic_potential_wall=.true.);if(.not.ok)return
+  status=80
   call evaluate_macropore_geometry(c%macro%geometry,dynamic,geometry);if(.not.geometry%valid)return
+  status=90
   c%initial_macro%volume_domain_cp=geometry%volume_domain_cp
   c%initial_macro%icp_bottom_domain=geometry%bottom_domain
   ! Original hydrostatic initialization stores only static water, then fills
