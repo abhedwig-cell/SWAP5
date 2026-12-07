@@ -39,11 +39,7 @@ contains
   do i=0,255
    entry=int(i,int32)
    do j=1,8
-    if(btest(entry,0))then
-     entry=ieor(shiftr(entry,1),int(z'EDB88320',int32))
-    else
-     entry=shiftr(entry,1)
-    endif
+    entry=ieor(shiftr(entry,1),iand(-iand(entry,1_int32),int(z'EDB88320',int32)))
    enddo
    table(i)=entry
   enddo
