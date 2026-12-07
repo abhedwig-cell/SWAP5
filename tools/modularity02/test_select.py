@@ -23,6 +23,7 @@ class Controls(unittest.TestCase):
     def test_shared_triples_preserved(self):
         q = select(['app/hybrid_water/active_tillage43.py'], ['water', 'tillage', 'drainage'])
         self.assertEqual(q['module_recheck'], ['tillage'])
+        self.assertEqual(select(['app/hybrid_water/active_tillage43.py'], OWNERS)['module_recheck'], ['tillage'])
         self.assertEqual(q['joint_state_tests'], [['drainage', 'tillage', 'water']])
 
     def test_unrelated_pairs_omitted(self):

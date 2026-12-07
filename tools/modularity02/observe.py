@@ -21,7 +21,7 @@ def payload(raw):
   out[name]=struct.unpack_from('<'+str(count)+kind,body,at);at+=count*(4 if kind=='i' else 8)
  return out,nc
 def tillage(opt):
- folder=root/f'tillage-{opt}';text=(root/'tillage/input/swap.swp').read_text(encoding='cp1252')
+ folder=root/('tillage-O0-v2' if opt=='O0' else 'tillage-O2');text=(root/'tillage/input/swap.swp').read_text(encoding='cp1252')
  base=table(text,'ORES');events=table(text,'DATE_TILLAGE');coeff=table(text,'ITYPE_TILLAGE');grid=table(text,'ISUBLAY')
  rho=[float(v['BDENS']) for v in base];initial=list(rho);rain=0.;current=None
  start=date.fromisoformat(re.search(r'(?mi)^\s*TSTART\s*=\s*(\S+)',text)[1])

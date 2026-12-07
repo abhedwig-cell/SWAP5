@@ -20,7 +20,7 @@ OWNERS = {
     'bottom': ['app/hybrid_water/*boundary*', 'app/hybrid_water/*aquifer*'],
     'tillage': ['app/hybrid_water/*tillage*'],
     'transport': ['src/process/*solute*', 'app/hybrid_water/*cde*',
-                  'app/hybrid_water/*age*', 'app/hybrid_water/*coefficient*'],
+                  'app/hybrid_water/age*', 'app/hybrid_water/original_age*', 'app/hybrid_water/*coefficient*'],
     'macro': ['src/process/macropore/*', 'src/runtime/*macropore*'],
     'transaction': ['src/transaction/*', 'src/kernel/mod_kernel_transactions.f90'],
     'restart': ['src/kernel/*persistence*', 'src/adapter/*restart*',
