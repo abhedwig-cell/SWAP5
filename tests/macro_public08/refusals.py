@@ -24,7 +24,7 @@ def main():
   call('truncated-'+name,'refuse-input');path.write_bytes(original)
  path=native_input/'controls.bin';original=path.read_bytes();changed=bytearray(original[:-4]);changed[8:16]=struct.pack('<q',m.material_id+1)
  path.write_bytes(changed+struct.pack('<I',zlib.crc32(changed)));call('foreign-control-id','refuse-input');path.write_bytes(original)
- corrupt=out/'corrupt-native.bin';b=bytearray((a.result.parent/'hot.bin-first.bin').read_bytes());b[-15]^=1;corrupt.write_bytes(b)
+ corrupt=out/'corrupt-native-input.bin';b=bytearray((a.result.parent/'hot.bin-first.bin').read_bytes());b[-15]^=1;corrupt.write_bytes(b)
  call('corrupt-native','cold',[corrupt],expected=1)
  assert H(corrupt)==hashlib.sha256(b).hexdigest()
  rejected=[]
