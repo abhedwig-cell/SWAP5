@@ -1,0 +1,240 @@
+{
+  "work_unit": "SWAP5-MACRO-WINDOW09",
+  "code_PR": 1876,
+  "metadata_PR": 1878,
+  "actual_code_M": "5a46c5d9e056cd467305304fe8ceb376f647e5ed",
+  "actual_metadata_C": "10fd7d2906040db16a969b25b43c083e0a653eec",
+  "actual_metadata_S": "27f10e3cefefc5189702de25028834b43e1a3d21",
+  "actual_metadata_M": "70dabb8fb108f7a4f7b29f65dc662e99a0245d24",
+  "metadata_trees": {
+    "10fd7d2906040db16a969b25b43c083e0a653eec": "5fad84e376339a868ba7d931db9fee2041818e1e",
+    "27f10e3cefefc5189702de25028834b43e1a3d21": "5fad84e376339a868ba7d931db9fee2041818e1e",
+    "70dabb8fb108f7a4f7b29f65dc662e99a0245d24": "5fad84e376339a868ba7d931db9fee2041818e1e"
+  },
+  "whole_metadata_C_S_M_trees_equal": true,
+  "exact_metadata_delta": [
+    "integration/macro-window09/CANONICAL_ADMISSION_RECEIPT.json",
+    "integration/macro-window09/CI_CUSTODY.json",
+    "integration/macro-window09/PORTABILITY_CLASSIFICATION.json",
+    "integration/macro-window09/RECOVERY.md",
+    "integration/macro-window09/STATUS.json"
+  ],
+  "metadata_source_owners": {
+    "C": {
+      "status": "WINDOW09_CURRENT_SOURCE_AND_ORIGINAL_EVIDENCE_PASS",
+      "actual_head": "10fd7d2906040db16a969b25b43c083e0a653eec",
+      "actual_tree": "5fad84e376339a868ba7d931db9fee2041818e1e",
+      "all_raw_members_verified": 281,
+      "compiler_executions": 0,
+      "native_executions": 0
+    },
+    "S": {
+      "status": "WINDOW09_CURRENT_SOURCE_AND_ORIGINAL_EVIDENCE_PASS",
+      "actual_head": "27f10e3cefefc5189702de25028834b43e1a3d21",
+      "actual_tree": "5fad84e376339a868ba7d931db9fee2041818e1e",
+      "all_raw_members_verified": 281,
+      "compiler_executions": 0,
+      "native_executions": 0
+    },
+    "M": {
+      "status": "WINDOW09_CURRENT_SOURCE_AND_ORIGINAL_EVIDENCE_PASS",
+      "actual_head": "70dabb8fb108f7a4f7b29f65dc662e99a0245d24",
+      "actual_tree": "5fad84e376339a868ba7d931db9fee2041818e1e",
+      "all_raw_members_verified": 281,
+      "compiler_executions": 0,
+      "native_executions": 0
+    }
+  },
+  "original_archives_verified_from_actual_Git": [
+    {
+      "commit": "70dabb8fb108f7a4f7b29f65dc662e99a0245d24",
+      "archive": "WINDOW_RAW.zip",
+      "sha256": "e8d0db546f04f9ebfacd0a8c7d2bef215f7a4181189ee15264a3d2c88a29b8ee",
+      "all_manifest_members_verified": 281
+    },
+    {
+      "commit": "c1aaadfaee050cd7b558fbfc2fd7a271c57c7bda",
+      "archive": "CI_RAW.zip",
+      "sha256": "3146eda85b5f24850ee91a9b0c167e7507c50d6a8ae698677ac7db4849a9e5d9",
+      "all_manifest_members_verified": 26
+    },
+    {
+      "commit": "a237173dd9b247cf08584c5ea55b074a91010a74",
+      "archive": "POSTIMAGE_CI_RAW.zip",
+      "sha256": "4ca82630ad92d82889f302e1a076c50aa91acfce3723ade68de3c2c16459ac16",
+      "all_manifest_members_verified": 17
+    },
+    {
+      "commit": "610fb009199e047cb0d2c0810f40f95e9605ca37",
+      "archive": "FIRSTDAY_RAW.zip",
+      "sha256": "ebaf5c0483389eb2fd31f48410896cbbebd68a9406154c672588f87647697052",
+      "all_manifest_members_verified": 21
+    }
+  ],
+  "metadata_CI_terminal_roles": [
+    {
+      "path": "CI-10fd7d2906040db16a969b25b43c083e0a653eec-pull_request.json",
+      "runs": 11,
+      "terminal_counts": {
+        "('completed', 'cancelled')": 11
+      },
+      "unobserved_work_counters": "UNKNOWN"
+    },
+    {
+      "path": "CI-218e102efe9758ee2d34e9e907be30c8ea45ac87-pull_request.json",
+      "runs": 32,
+      "terminal_counts": {
+        "('completed', 'cancelled')": 29,
+        "('completed', 'success')": 3
+      },
+      "unobserved_work_counters": "UNKNOWN"
+    },
+    {
+      "path": "CI-5a46c5d9e056cd467305304fe8ceb376f647e5ed-push.json",
+      "runs": 8,
+      "terminal_counts": {
+        "('completed', 'failure')": 1,
+        "('completed', 'cancelled')": 5,
+        "('completed', 'success')": 2
+      },
+      "unobserved_work_counters": "UNKNOWN"
+    },
+    {
+      "path": "CI-70dabb8fb108f7a4f7b29f65dc662e99a0245d24-push.json",
+      "runs": 3,
+      "terminal_counts": {
+        "('completed', 'cancelled')": 3
+      },
+      "unobserved_work_counters": "UNKNOWN"
+    },
+    {
+      "path": "CI-9d0387211d42c0088cf00e693f496ee8bec8dcdd-pull_request.json",
+      "runs": 32,
+      "terminal_counts": {
+        "('completed', 'cancelled')": 31,
+        "('completed', 'failure')": 1
+      },
+      "unobserved_work_counters": "UNKNOWN"
+    }
+  ],
+  "portability": {
+    "status": "BOUNDED_EXISTING_RETENTION_CRITERION_PASS_BITWISE_CROSS_HOST_FAIL_RETAINED",
+    "all_O0_O2_native_images_exact_within_each_host": true,
+    "cross_host_all_images_bitwise_exact": false,
+    "cross_host_wet_endpoints_exact": true,
+    "dry_theta_node": 42,
+    "word_index_zero_based": 179,
+    "absolute_difference": 1.1102230246251565e-16,
+    "representable_steps": 2,
+    "existing_pointwise_retention_bound": 1e-14,
+    "original_strict_observer": "FAILED_BITWISE_CROSS_HOST_COMPARISON_PRESERVED_NOT_PASS",
+    "interpretation": "Consistent with retention roundoff; compiler/libm cause not isolated. No physics or tolerance change.",
+    "MACRO_EXTENDED_READY": false,
+    "MACRO_HISTORICAL_COMPLETE": false,
+    "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+  },
+  "actual_code_admission_receipt": {
+    "work_unit": "SWAP5-MACRO-WINDOW09",
+    "code_PR": 1876,
+    "canonically_admitted": true,
+    "actual_C": "218e102efe9758ee2d34e9e907be30c8ea45ac87",
+    "actual_S": "37a696de428505821beaa6844741d27b693e3cb9",
+    "actual_M": "5a46c5d9e056cd467305304fe8ceb376f647e5ed",
+    "trees": {
+      "218e102efe9758ee2d34e9e907be30c8ea45ac87": "587cebc339dc489af9d3b68015b835a40fb43fc2",
+      "37a696de428505821beaa6844741d27b693e3cb9": "587cebc339dc489af9d3b68015b835a40fb43fc2",
+      "5a46c5d9e056cd467305304fe8ceb376f647e5ed": "587cebc339dc489af9d3b68015b835a40fb43fc2"
+    },
+    "whole_C_S_M_trees_equal": true,
+    "scope": "One authentic dry source boundary0.002->0.8665 and first genuine wet interval to0.8685, with exact local producer-clock correction; before daily crop/weather boundary",
+    "actual_source_owners": {
+      "218e102efe9758ee2d34e9e907be30c8ea45ac87": {
+        "status": "WINDOW09_CURRENT_SOURCE_AND_ORIGINAL_EVIDENCE_PASS",
+        "actual_head": "218e102efe9758ee2d34e9e907be30c8ea45ac87",
+        "actual_tree": "587cebc339dc489af9d3b68015b835a40fb43fc2",
+        "all_raw_members_verified": 281,
+        "producer_whole_inverse_exact": true,
+        "all_other_predecessor_bodies_literal": true,
+        "source_or_HEAD_projected": false,
+        "compiler_executions": 0,
+        "native_executions": 0
+      },
+      "37a696de428505821beaa6844741d27b693e3cb9": {
+        "status": "WINDOW09_CURRENT_SOURCE_AND_ORIGINAL_EVIDENCE_PASS",
+        "actual_head": "37a696de428505821beaa6844741d27b693e3cb9",
+        "actual_tree": "587cebc339dc489af9d3b68015b835a40fb43fc2",
+        "all_raw_members_verified": 281,
+        "producer_whole_inverse_exact": true,
+        "all_other_predecessor_bodies_literal": true,
+        "source_or_HEAD_projected": false,
+        "compiler_executions": 0,
+        "native_executions": 0
+      },
+      "5a46c5d9e056cd467305304fe8ceb376f647e5ed": {
+        "status": "WINDOW09_CURRENT_SOURCE_AND_ORIGINAL_EVIDENCE_PASS",
+        "actual_head": "5a46c5d9e056cd467305304fe8ceb376f647e5ed",
+        "actual_tree": "587cebc339dc489af9d3b68015b835a40fb43fc2",
+        "all_raw_members_verified": 281,
+        "producer_whole_inverse_exact": true,
+        "all_other_predecessor_bodies_literal": true,
+        "source_or_HEAD_projected": false,
+        "compiler_executions": 0,
+        "native_executions": 0
+      }
+    },
+    "CI_custody": "CI_CUSTODY.json",
+    "all_selected_PR_and_actual_M_CI_success": true,
+    "all_O0_O2_native_images_exact_within_each_host": true,
+    "Ubuntu_S_M_full_native_images_exact": true,
+    "cross_host_all_images_bitwise_exact": false,
+    "cross_host_wet_endpoints_exact": true,
+    "portability": "PORTABILITY_CLASSIFICATION.json",
+    "original_checkpoint_immutable_and_explicitly_refused": true,
+    "producer_native_changed_words_zero_based": [
+      3181
+    ],
+    "producer_other_words_exact": true,
+    "rollback_full_native_exact": true,
+    "retry_direct_full_native_exact": true,
+    "own_hot_cold_full_native_exact": true,
+    "retry_semantics": "Normal production runtime reconstructed from the entire retained compound owner; no same-solver-instance scratch reuse claim",
+    "independent_maximum_mass_residual_cm": 1.252747905411411e-13,
+    "maximum_completed_native_seconds": 4.352704443999997,
+    "native_limit_seconds": 20,
+    "physics_and_budget_owners_changed": false,
+    "predecessor_production_source_files_literal": 582,
+    "MACRO_EXTENDED_READY": false,
+    "MACRO_HISTORICAL_COMPLETE": false,
+    "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+    "metadata_selection": "Five metadata-only files; actual production/compiler/test/owner/docs/workflow/archive bodies literal. No numerical replay. Actual metadata C/S/M source owners and actual Git archive readback required."
+  },
+  "firstday10": {
+    "ref": "refs/heads/codex/data-macro-firstday10",
+    "commit": "610fb009199e047cb0d2c0810f40f95e9605ca37",
+    "record": {
+      "archive": "FIRSTDAY_RAW.zip",
+      "sha256": "ebaf5c0483389eb2fd31f48410896cbbebd68a9406154c672588f87647697052",
+      "bytes": 40361,
+      "members": 21,
+      "native_limit_seconds": 20,
+      "compiled_source": "5e2017ea01d4ce5f0379fa2fddfc1f8bd3398796",
+      "executable_custody": "5a46c5d9e056cd467305304fe8ceb376f647e5ed:integration/macro-window09/WINDOW_RAW.zip final-executables/O0.exe and O2.exe",
+      "maximum_full_day_mass_residual_cm": 9.153788838034416e-14,
+      "Windows_only": true,
+      "Ubuntu_firstday10": "NOT_EXECUTED",
+      "canonically_admitted": false
+    },
+    "scope": "Windows-only selected first-day continuation; no source changes or broader/Ubuntu promotion"
+  },
+  "next_general_contract": "Reuse existing source IDEV1 prescribed fixed calendar and original next daily weather; preserve detailed rain/control boundaries and complete native water/canopy history. Biological/IDEV2/joint TSUM claims require their actual state owner. Do not merely remove time<1 guard.",
+  "task_state": "ACTIVE_FOR_GENERAL_DAILY_COMPOSITION; bounded09 admitted, firstday10 Windows-only evidence retained",
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "final_audit_archive": {
+    "path": "FINAL_AUDIT.zip",
+    "sha256": "0ce439cc00e0fa68571bdefa841c440376bf7f1bf1296799bf002f4160784d19",
+    "bytes": 87124,
+    "members": 23
+  }
+}
