@@ -11,7 +11,7 @@ from explicit_bottom9_analytical_inherited_custody import tracked_working_files
 from ria12_active_mean_limits_working_files import observe as working_metadata
 
 PARENT='5b28544af10acfa9f23a49ccc7fb0140bef78821'
-SEALED='7b21c57e5e6063010654dddfb6c3a7027ddc5711'
+SEALED='511c78252005acc533af7f856318b46f73dc2fe0'
 SRC='9e246577a1246a7d97f18cefd06d4b7f48cea169'
 SELF='tests/macro_integration05/verify.py'
 PREFIX='integration/macro-integration05/'
