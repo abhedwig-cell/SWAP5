@@ -1,0 +1,75 @@
+name: Practical nonmacro release06 clean-source full periods
+on:
+  push:
+    branches: [codex/nomacro-release06]
+    paths:
+      - .github/workflows/nomacro-practical-release06.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: practical-release06-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-26.04]
+        optimization: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            app
+            src
+            tools/solute
+            tools/vq
+            tests/nomacro_drainage
+            tests/nomacro_scheduled_subsurface
+            reference/swap-4.3.1
+            docs/science
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: fortran-lang/setup-fortran@v1
+        if: runner.os == 'Windows'
+        with:
+          compiler: gcc
+          version: '15'
+      - name: Package exact candidate and verify clean source members
+        shell: python
+        run: |
+          import os,subprocess,sys,zipfile
+          from pathlib import Path
+          archive=Path(os.environ['RUNNER_TEMP'])/'release06-source.zip'
+          subprocess.run([sys.executable,'-B','tools/solute/package_release_candidate.py','--ref',os.environ['GITHUB_SHA'],'--candidate','SWAP5-NOMACRO-RELEASE06-REVIEW','--guide','docs/science/RELEASE06_PRACTICAL_USER_ROUTE.md','--include-patches','--output',str(archive)],check=True)
+          target=Path(os.environ['RUNNER_TEMP'])/'release06-source'
+          target.mkdir()
+          with zipfile.ZipFile(archive) as source:
+              assert all((target/name).resolve().is_relative_to(target.resolve()) for name in source.namelist())
+              source.extractall(target)
+          assert not (target/'.git').exists()
+          # Scientific observers are explicitly external to the distributed source package.
+          import shutil
+          shutil.copytree('tests',target/'tests')
+      - name: Full periods, own native cold restart, ledgers and rollback
+        shell: pwsh
+        run: python -B "$env:RUNNER_TEMP/release06-source/tools/solute/qualify_practical_release06.py" --optimization ${{ matrix.optimization }} --output "$env:RUNNER_TEMP/release06-proof"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release06-${{ matrix.os }}-${{ matrix.optimization }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/release06-proof
+            ${{ runner.temp }}/release06-source.zip
+            ${{ runner.temp }}/release06-source.json
+          retention-days: 30
