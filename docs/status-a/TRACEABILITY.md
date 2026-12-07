@@ -4,10 +4,10 @@
 
 | Claim | Current owning authority |
 | --- | --- |
-| Technical and practical nonmacro release; historical/scientific judgments separate | [RELEASE06_STATUS](../../integration/f-ci/nomacro-complete01/RELEASE06_STATUS.json) and source-package custody on data268c6215 |
-| Complete declared fixed-soil liquid/dry-gas sensible energy, exact prescribed-boundary interpretation and native continuation | [Energy12 admission](../../integration/nomacro-energy12/CANONICAL_ADMISSION_RECEIPT.json), original raw f8fbe82c |
-| Read-only explicit phase mass and enthalpy residual component; no phase equilibrium or legacy phase enabling | [Energy13 admission](../../integration/nomacro-energy13/CANONICAL_ADMISSION_RECEIPT.json), raw e3a5079d, actual metadata scope ff337c71 |
-| Managed actual original thermal adapter refusal, exact physical restore and same-process retry | [Energy14 contract](../../integration/nomacro-energy14/CONTRACT.md), [status](../../integration/nomacro-energy14/STATUS.json), [actual admission](../../integration/nomacro-energy14/CANONICAL_ADMISSION_RECEIPT.json), science bef16c44/run47937492454, raw4a0759e3 |
+| Technical and practical nonmacro release; historical/scientific judgments separate | [RELEASE06_STATUS](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/f-ci/nomacro-complete01/RELEASE06_STATUS.json) and source-package custody on data268c6215 |
+| Complete declared fixed-soil liquid/dry-gas sensible energy, exact prescribed-boundary interpretation and native continuation | [Energy12 admission](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy12/CANONICAL_ADMISSION_RECEIPT.json), original raw f8fbe82c |
+| Read-only explicit phase mass and enthalpy residual component; no phase equilibrium or legacy phase enabling | [Energy13 admission](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy13/CANONICAL_ADMISSION_RECEIPT.json), raw e3a5079d, actual metadata scope ff337c71 |
+| Managed actual original thermal adapter refusal, exact physical restore and same-process retry | [Energy14 contract](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy14/CONTRACT.md), [status](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy14/STATUS.json), [actual admission](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy14/CANONICAL_ADMISSION_RECEIPT.json), science bef16c44/run47937492454, raw4a0759e3 |
 
 Energy14 reuses actual original Windows/Ubuntu O0/O2 provider objects from the
 accepted Energy12 HTTPs with exact compiler identity. Local GNU16 objects are
