@@ -1,7 +1,7 @@
 {
   "work_unit": "SWAP5-NOMACRO-ENERGY11",
   "baseline": "89a1069f4df86b2d0503237491eb17c3a93d7ab7",
-  "status": "LOCAL_O0_O2_NODAL_BOTTOM_FULL_ENERGY_PASS_PORTABLE_PENDING",
+  "status": "BOUNDED_FOUR_HOST_BOTTOM_TEMPERATURE_SCIENCE_PASS_CURRENT_SOURCE_ADMISSION_PENDING",
   "implemented": true,
   "tested": true,
   "qualified": false,
@@ -14,7 +14,15 @@
     "A": "Small real material API and exact old-body preservation; O0/O2 compile/link expected under15seconds",
     "B": "Bounded TBOT end-time/cursor/nodal-contact and full local/column/prefix closure, expected under90seconds per optimization",
     "C": "Exact full native/every-frame cold and public discard/retry/cumulative acceptance; source identity before inherited evidence",
-    "not_selected": "Unchanged old long periods; top4, phase/vapor/latent, snow/mechanics, excluded tillage pair"
+    "not_selected": "Unchanged old long periods; top4, phase/vapor/latent, snow/mechanics, excluded tillage pair",
+    "admission": {
+      "owner": "SWAP5-NOMACRO-ENERGY11",
+      "existing_evidence": "Actual4 Windows/Ubuntu O0/O2 original HTTP independently read; all424 primary frames plus exact cold/native/public ledgers. Existing material law unchanged through exact source inverse; no old owner projected.",
+      "selected_gate": "Actual composed current source/raw owner C/true S/M, prior actual E10 metadata scope, original selected source HTTP",
+      "model_executions": 0,
+      "compiler_executions": 0,
+      "expected_seconds": 180
+    }
   },
   "next_action": "One immutable Windows/Ubuntu O0/O2 scientific run, independently read original exact HTTP artifacts, retain raw once, compose current owner/admission. No unchanged periods selected.",
   "local": {
@@ -138,5 +146,11 @@
       "material_modules": 5,
       "atomic_material_refusals": 10
     }
-  }
+  },
+  "bounded_science_qualified": true,
+  "original_scientific_source": "5b95b145708d51d58a7e4efc881eba62e7453e76",
+  "original_scientific_run": 47905479212,
+  "raw_data_commit": "eab5197a7fe2c3f8872dc8f3e797e1506abbdc4d",
+  "raw_archive_sha256": "d50b31dddeaaee0d72e670a546f15b44897f5e9c551986b6956273879276d5ed",
+  "raw_archive_members": 810
 }
