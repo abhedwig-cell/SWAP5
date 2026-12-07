@@ -1,0 +1,59 @@
+{
+  "work_unit": "SWAP5-MACRO-ROUTE06",
+  "baseline": "c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41",
+  "last_reconciled_head": "c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41",
+  "scope": "Coverage matrix and proposed public v5 entry contract only. No runtime/parser/physical/budget implementation.",
+  "implemented": true,
+  "public_v5_route_implemented": false,
+  "persisted": false,
+  "tested": false,
+  "qualified": false,
+  "canonically_admitted": false,
+  "affected_invariants": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    9,
+    13,
+    22,
+    23,
+    25,
+    26,
+    27,
+    29,
+    30
+  ],
+  "relevant_paths": [
+    "integration/macro-route06",
+    "docs/science/MACRO_V5_COVERAGE_AND_INPUT_CONTRACT.md",
+    "mkdocs.yml"
+  ],
+  "authority_paths": [
+    "integration/macro-integration05/CANONICAL_ADMISSION_RECEIPT.json",
+    "integration/f-ci/nomacro-complete01/RELEASE06_CANONICAL_ADMISSION_RECEIPT_V1.json",
+    "docs/verification/principles.md"
+  ],
+  "dependency_surface": [
+    "src",
+    "app",
+    "reference",
+    "tests/macro_core",
+    "tests/macro_integration05",
+    "tests/nomacro_release06",
+    "tools/solute"
+  ],
+  "test_selection": {
+    "kind": "DOCUMENT_AND_SOURCE_IDENTITY_ONLY",
+    "native_models": "NOT_SELECTED_IMPACT",
+    "compilers": "NOT_SELECTED_IMPACT",
+    "reason": "No physics, numerical, runtime, old source/evidence, public command or control-file change; existing actual admission scopes remain bound to their source identities",
+    "native_limit_seconds": 20,
+    "ordinary_compile_limit_seconds": 20,
+    "known_large_compile_limit_seconds": 60
+  },
+  "next_action": "Persist source catalog and proposed contract; validate original-field coverage, exact unchanged runtime and scope controls, then documentation/source gates and doc-only admission.",
+  "recovery_point": "Branch codex/macro-route06-contract from exact canonical c443; SOURCE_FACTS.json pins original ZIP/members and current gate bodies.",
+  "blockers": []
+}
