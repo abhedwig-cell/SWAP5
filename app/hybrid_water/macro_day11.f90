@@ -22,7 +22,7 @@ program macro_day11
  character(2048)::directory,input,output
  character(40)::mode,idword
  integer(int64)::material_id
- real(real64)::dt,t0,target,until,before,after,previous,total_in,total_out
+ real(real64)::dt,t0,target,until,before,after,previous,total_in,total_out,next_time
  integer::s,j
  logical::ok
  call get_command_argument(1,mode);call get_command_argument(2,directory)
@@ -83,9 +83,13 @@ program macro_day11
   endif
  endif
  do j=1,500
-  call app%run_standalone_with_forcing(t0,min(target,t0+dt),[forcing],results,s)
+  next_time=min(target,t0+dt)
+  ! Complete the declared endpoint under the incumbent64epsilon clock guard;
+  ! never request a spurious sub-DTMIN solve after two rounded half steps.
+  if(abs(target-next_time)<=64d0*epsilon(1d0)*max(1d0,abs(target)))next_time=target
+  call app%run_standalone_with_forcing(t0,next_time,[forcing],results,s)
   if(allocated(results))then
-   if(size(results)>0)print *,'DAY11_STEP',j,t0,min(target,t0+dt),s,results(1)%solver_headcalc_calls, &
+   if(size(results)>0)print *,'DAY11_STEP',j,t0,next_time,s,results(1)%solver_headcalc_calls, &
     results(1)%solver_rejections,results(1)%temporal_rejections,results(1)%mass_rejections,results(1)%mass%residual
   endif
   call require(s==0.and.allocated(results),'source window interval completed')
@@ -97,7 +101,7 @@ program macro_day11
   call require(abs(after-previous-results(1)%mass%storage_change)<=1d-10,'independent owned stock increment')
   total_in=total_in+results(1)%mass%total_in;total_out=total_out+results(1)%mass%total_out
   call require(abs(after-before-total_in+total_out)<=1d-9,'independent cumulative source-window water balance')
-  t0=min(target,t0+dt);previous=after
+  t0=next_time;previous=after
   if(j==1)call write_owner(trim(output)//'-first.bin',owner)
   if(t0==target)exit
  enddo
