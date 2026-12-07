@@ -88,6 +88,9 @@ contains
    if(.not.ok)return
   enddo
   allocate(by_layer(n));by_layer=1d0-static/c%dz
+  call map_surface_crack_depth_to_node(shrink%surface_crack_area_depth_cm,c%z,c%dz,1, &
+   shrink%surface_crack_area_node,ok);if(.not.ok)return
+  shrink%surface_crack_area_node_supplied=.true.
   ! Normalization calls the existing production owners, never the Task1 oracle.
   call derive_dynamic_minimum_subsidence(shrink,c%dz,ok);if(.not.ok)return
   call prepare_initial_dynamic_crack_profile(shrink,c%theta,c%dz,by_layer,1,count(c%head<0d0),dynamic,subsidence,ok)
