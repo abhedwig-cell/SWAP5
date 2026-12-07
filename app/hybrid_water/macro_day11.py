@@ -14,7 +14,7 @@ def prepare_day(directory,declaration,destination):
  if a!=m.receipt['origin_t1900']or name!='wintcer1'or kind!='1':raise ValueError('Outside first source IDEV1 period')
  crop=dict(m.source_bytes)['wintcer1.crp'].decode('cp1252')
  if not re.search(r'(?mi)^\s*IDEV\s*=\s*1\s*(?:!.*)?$',crop):raise ValueError('Only source IDEV1 physical calendar')
- raw=struct.pack('<3q2d',51101,m.material_id,1,a,b);raw+=struct.pack('<I',zlib.crc32(raw))
+ raw=struct.pack('<4q2d',51101,m.material_id,1,1,a,b);raw+=struct.pack('<I',zlib.crc32(raw))
  (Path(destination)/'calendar.bin').write_bytes(raw)
  return m
 
