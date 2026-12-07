@@ -1,1 +1,28 @@
-{"work_unit":"SWAP5-NOMACRO-ENERGY13","baseline":"7d8363ca1340fddb7942b82f28127fee7cc0f2db","status":"SOURCE_AUDIT_AND_PHASE_LEDGER_CONTRACT_PERSISTED_IMPLEMENTATION_PENDING","implemented":false,"tested":false,"qualified":false,"canonical_admitted":false,"old_production_and_reference_changed":false,"scope":"Explicit phase inventory/enthalpy/mass/energy residual component, without a new temperature solver or legacy phase application enablement","whole_historical_scientific_equivalence":"NOT_QUALIFIED","phase_equilibrium_or_global_energy_qualified":false,"excluded_tillage_bottom9_model_and_negative_selections":0,"test_selection":{"A":"Small real caloric/residual production driver; independent100-digit phase law and budgets; O0/O2 expected under30seconds each","B":"Exact original E12 liquid/dry-gas primitive states reused by immutable Git/ZIP identity, no repeated model periods","C":"Targeted portable component/source admission after local evidence; no original Snow/Frost/vapor model periods selected"},"next_action":"Implement mandatory explicit phase properties and read-only residual evaluation; preserve existing kernels and original B1 literally"}
+{
+  "work_unit": "SWAP5-NOMACRO-ENERGY13",
+  "baseline": "7d8363ca1340fddb7942b82f28127fee7cc0f2db",
+  "status": "LOCAL_COMPONENT_AND_EXACT_E12_REUSE_PASS_PORTABILITY_PENDING",
+  "implemented": true,
+  "tested": true,
+  "qualified": false,
+  "canonical_admitted": false,
+  "old_production_and_reference_changed": false,
+  "scope": "Explicit phase inventory/enthalpy/mass/energy residual component, without a new temperature solver or legacy phase application enablement",
+  "whole_historical_scientific_equivalence": "NOT_QUALIFIED",
+  "phase_equilibrium_or_global_energy_qualified": false,
+  "excluded_tillage_bottom9_model_and_negative_selections": 0,
+  "test_selection": {
+    "A": "Actual one-module production driver, independent100-digit budgets, local O0/O2 measured about98seconds each including process and file overhead; added refusal controls pending",
+    "B": "Exact original E12 liquid/dry-gas primitive states reused by immutable Git/ZIP identity, no repeated model periods",
+    "C": "Targeted portable component/source admission after local evidence; no original Snow/Frost/vapor model periods selected"
+  },
+  "next_action": "Additional mass/local-energy cancellation controls, targeted four-host component portability and original raw HTTP reading; whole phase coupling and equilibrium remain pending",
+  "local_positive_cases_per_optimization": 27,
+  "local_refusals_per_optimization": 26,
+  "original_E12_trajectories_reused_per_optimization": 48,
+  "repeated_thermal_or_historical_runs": 0,
+  "local_measured_wall_seconds_per_optimization": [
+    97.63737039998523,
+    97.57257799999206
+  ]
+}

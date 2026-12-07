@@ -131,6 +131,9 @@ def qualify(output,opt):
         c=copy.deepcopy(base);change(c);failures[name]=execute('refuse-'+name,c,status,attack,physical)
     refuse('missing-inventory',lambda c:c['inventory_known'][3].__setitem__(1,False))
     refuse('missing-donor',lambda c:c['boundary_t_known'][0].__setitem__(0,False))
+    def missing_source(c):
+        c['source_in'][0][1]=.001;c['source_t_known'][0][1]=False
+    refuse('missing-source-donor',missing_source)
     refuse('missing-heat',lambda c:c['heat_known'].__setitem__(2,False))
     refuse('missing-conduction',lambda c:c['conduction_known'].__setitem__(3,False))
     refuse('missing-solid',lambda c:c['solid_known'].__setitem__(2,False))
@@ -152,6 +155,11 @@ def qualify(output,opt):
         refuse(attack,lambda c:None,attack=attack)
     refuse('late-phase-imbalance',lambda c:c['m1'][0].__setitem__(2,c['m1'][0][2]+.01),4,physical=True)
     refuse('late-energy-imbalance',lambda c:c['heat'].__setitem__(2,.01),5,physical=True)
+    def local_cancel(c):c['heat'].__setitem__(0,.01);c['heat'].__setitem__(2,-.01)
+    refuse('local-energy-cancels-in-column',local_cancel,5,physical=True)
+    def unreported_phase(c):
+        c['m1'][0][2]-=.001;c['m1'][1][2]+=.001
+    refuse('unreported-transfer-water-column-closes',unreported_phase,4,physical=True)
     refuse('unrepresentable-inventory',lambda c:c['solid'].__setitem__(2,1.e30),3)
     result=dict(status='LOCAL_COMPONENT_PASS',scope='Explicit caloric trajectory mass and energy residual evaluator; no phase equilibrium or legacy phase enabling',
       build=identity,successes=successes,refusals=failures,all_request_bytes_unchanged=True,same_process_control_retry_exact=True,
