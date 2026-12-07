@@ -64,3 +64,13 @@ the shared local Git store still forbids lazy/thin fetch. Original failed CI
 build/artifact/log roles remain failed, not model PASS. No physics or native
 dependency changes; the local native proof is carried forward by full source
 images, and only the affected isolated CI execution is repeated.
+
+Canonical admission update: selected Ubuntu O0/O2 and actual code C/S/M gates
+passed. Read CANONICAL_ADMISSION_RECEIPT.json and CI_CUSTODY.json for exact
+heads, retained data refs/commits/hashes and independently read original ZIPs.
+All selected daily native images, including all origins/rollback endpoints, are
+exact across Windows/Ubuntu O0/O2 and Ubuntu S/M. This is only this named daily
+handoff, not a promotion of the original Windows-only full first-day proof or
+the older WINDOW09 dry-boundary cross-host bitwise limit. Both stay their roles.
+Final actual metadata C/S/M reconciliation is retained separately on
+refs/heads/codex/data-macro-day11-closeout without an infinite metadata loop.

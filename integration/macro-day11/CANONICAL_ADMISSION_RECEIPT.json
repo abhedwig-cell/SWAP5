@@ -1,0 +1,73 @@
+{
+  "work_unit": "SWAP5-MACRO-DAY11",
+  "code_PR": 1879,
+  "canonically_admitted": true,
+  "actual_C": "8694c7dabaeb2b90f7cc3fe5a891ce8b23a7697b",
+  "actual_S": "3d02053bd7929963cb70782a5e45ee540c35c9ff",
+  "actual_M": "21c75b919594c80631254c1c467544b6f142e97b",
+  "trees": {
+    "8694c7dabaeb2b90f7cc3fe5a891ce8b23a7697b": "16ca28b03d8e719a58e65e4c1d2a96c95a513289",
+    "3d02053bd7929963cb70782a5e45ee540c35c9ff": "16ca28b03d8e719a58e65e4c1d2a96c95a513289",
+    "21c75b919594c80631254c1c467544b6f142e97b": "16ca28b03d8e719a58e65e4c1d2a96c95a513289"
+  },
+  "whole_C_S_M_trees_equal": true,
+  "scope": "One original source IDEV1 physical daily handoff1->1.002 from the unchanged own first-day native input, dynamic original next-day crop/ET/rain, public entry, true refusal/rollback, smaller retry and own cold",
+  "actual_source_owners": {
+    "8694c7dabaeb2b90f7cc3fe5a891ce8b23a7697b": {
+      "status": "DAY11_CURRENT_SOURCE_AND_ORIGINAL_EVIDENCE_PASS",
+      "actual_head": "8694c7dabaeb2b90f7cc3fe5a891ce8b23a7697b",
+      "actual_tree": "16ca28b03d8e719a58e65e4c1d2a96c95a513289",
+      "all_raw_members_verified": 284,
+      "predecessor_production_files_literal": 585,
+      "source_or_HEAD_projected": false,
+      "compiler_executions": 0,
+      "native_executions": 0
+    },
+    "3d02053bd7929963cb70782a5e45ee540c35c9ff": {
+      "status": "DAY11_CURRENT_SOURCE_AND_ORIGINAL_EVIDENCE_PASS",
+      "actual_head": "3d02053bd7929963cb70782a5e45ee540c35c9ff",
+      "actual_tree": "16ca28b03d8e719a58e65e4c1d2a96c95a513289",
+      "all_raw_members_verified": 284,
+      "predecessor_production_files_literal": 585,
+      "source_or_HEAD_projected": false,
+      "compiler_executions": 0,
+      "native_executions": 0
+    },
+    "21c75b919594c80631254c1c467544b6f142e97b": {
+      "status": "DAY11_CURRENT_SOURCE_AND_ORIGINAL_EVIDENCE_PASS",
+      "actual_head": "21c75b919594c80631254c1c467544b6f142e97b",
+      "actual_tree": "16ca28b03d8e719a58e65e4c1d2a96c95a513289",
+      "all_raw_members_verified": 284,
+      "predecessor_production_files_literal": 585,
+      "source_or_HEAD_projected": false,
+      "compiler_executions": 0,
+      "native_executions": 0
+    }
+  },
+  "CI_custody": "CI_CUSTODY.json",
+  "all_selected_PR_and_actual_M_CI_success": true,
+  "all_complete_selected_daily_Windows_Ubuntu_O0_O2_C_S_M_native_images_exact": true,
+  "original_input_commit": "610fb009199e047cb0d2c0810f40f95e9605ca37",
+  "original_firstday_Windows_only": true,
+  "original_input_immutable": true,
+  "rollback_full_native_exact": true,
+  "retry_direct_full_native_exact": true,
+  "own_hot_cold_full_native_exact": true,
+  "retry_semantics": "Normal production runtime reconstructed from the entire retained compound owner; no same-solver-instance scratch reuse claim",
+  "original_daily_ET_mm": 0.1314,
+  "completed_crop_days": 1,
+  "DVS": 0.008620689655172414,
+  "existing_prescribed_IDEV1_calendar_reused": true,
+  "new_mutable_crop_owner": false,
+  "independent_maximum_mass_residual_cm": 2.4129420792169676e-14,
+  "maximum_completed_native_seconds": 2.2293677999987267,
+  "native_limit_seconds": 20,
+  "predecessor_production_source_files_literal": 585,
+  "physics_and_budget_owners_changed": false,
+  "native_schema_changed": false,
+  "original_failures_preserved": true,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "metadata_selection": "Four metadata-only files, actual production/compiler/test/owner/docs/workflows/archive bodies literal; no numerical replay. Actual metadata C/S/M owners and original Git/archive/member readback required."
+}
