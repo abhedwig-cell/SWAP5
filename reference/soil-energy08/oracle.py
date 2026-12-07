@@ -38,8 +38,9 @@ def solve(case,observed_temperature=None):
     if face[-1]<0 and not case[phase+'_boundary_available'][1]:raise ValueError('unknown bottom donor')
   c0=[vectors['solid'][i]+cw*vectors['water0'][i]+cg*(vectors['porosity'][i]-vectors['water0'][i]) for i in range(n)]
   c1=[vectors['solid'][i]+cw*vectors['water1'][i]+cg*(vectors['porosity'][i]-vectors['water1'][i]) for i in range(n)]
-  def residual(x):
+  def residual(x,ledger=False):
    r=[dz[i]*(c1[i]*x[i]-c0[i]*(vectors['temperature0'][i]-ref)) for i in range(n)]
+   storage=r.copy();phase_energy={}
    conduction=[vectors['heat_into'][0],*[k*(x[i]-x[i+1]) for i,k in enumerate(vectors['conductance'])],-vectors['heat_into'][1]]
    for side,node in [(0,0),(1,n-1)]:
     k=vectors['contact'][side]
@@ -58,13 +59,15 @@ def solve(case,observed_temperature=None):
      incoming=vectors[phase+'_in'][i];outgoing=vectors[phase+'_out'][i]
      added=cp*incoming*(vectors[phase+'_source_t'][i]-ref) if incoming else D(0)
      r[i]-=energy[i]-energy[i+1]+added-cp*outgoing*x[i]
+    phase_energy[phase]=energy
+   if ledger:return dict(residual=r,storage=storage,external=[u-v for u,v in zip(storage,r)],conductive=conduction,**phase_energy)
    return r
   if observed_temperature is not None:
    assert len(observed_temperature)==n
    physical=list(map(exact,observed_temperature));assert all(t>=0 for t in physical)
-   values=residual([v-ref for v in physical])
+   detail=residual([v-ref for v in physical],True);values=detail['residual']
    stock=sum((dz[i]*(c1[i]*(physical[i]-ref)-c0[i]*(vectors['temperature0'][i]-ref)) for i in range(n)),D(0))
-   return dict(cell_residual=[str(v) for v in values],column_residual=str(sum(values,D(0))),storage_change=str(stock),external_energy=str(stock-sum(values,D(0))),precision_digits=100)
+   return dict(cell_residual=[str(v) for v in values],column_residual=str(sum(values,D(0))),storage_change=str(stock),external_energy=str(stock-sum(values,D(0))),precision_digits=100,ledger={k:[str(v) for v in row] for k,row in detail.items()})
   # Three graph colours identify each local derivative independently by
   # residual evaluation; no production tridiagonal coefficients are imported.
   base=residual([D(0)]*n);probes=[residual([D(int(i%3==colour)) for i in range(n)]) for colour in range(3)]

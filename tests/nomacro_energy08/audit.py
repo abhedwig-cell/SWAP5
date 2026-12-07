@@ -22,6 +22,9 @@ def audit(path):
     assert c['water0']==pc['water1'],'Water state discontinuity'
     for k in ['dz','porosity','solid','water_cp','gas_cp','reference']:assert c[k]==pc[k],'Control volume changed'
    exact=ref.solve(c);actual=ref.solve(c,r['temperature'])
+   for key,values in actual['ledger'].items():
+    assert len(values)==len(r[key])
+    assert max(abs(ref.exact(v)-D(w)) for v,w in zip(r[key],values))<=D('1e-9'),'Reported physical ledger differs: '+key
    cell=max(map(lambda v:abs(D(v)),actual['cell_residual']));column=abs(D(actual['column_residual']))
    error=max(abs(ref.exact(v)-D(w)) for v,w in zip(r['temperature'],exact['temperature']))
    assert cell<=D('1e-9') and column<=D('1e-9') and error<=D('1e-10')
