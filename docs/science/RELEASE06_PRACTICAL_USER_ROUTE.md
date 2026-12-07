@@ -10,12 +10,21 @@ geregistreerde RC3-routes behouden hun eigen gedocumenteerde tijdstappolicies.
 
 ## Bestaand project uitvoeren
 
-Gebruik een projectdirectory met `swap.swp` en alle daarin genoemde invoer.
-Bereid de bronprovider voor volgens de bestaande RC3-handleiding. Voer vanuit
-de kandidaatcheckout uit:
+Gebruik Python 3.12+ met GNU `gfortran`, `gcc` en `ar` op PATH. Windows kan
+MSYS2 UCRT64 gebruiken; Ubuntu de systeemcompilers. De Python-route gebruikt
+alleen de standaardbibliotheek. Gebruik op Ubuntu zo nodig `python3`.
+Het bronpakket bevat de oorspronkelijke bronarchieven en voorbeeldinvoer.
+`RELEASE_MANIFEST.json` vermeldt de broncommit en SHA256 van ieder pakketbestand;
+controleer ook de ZIP-hash tegen het bijbehorende pakketrecord. Pak uit naar een
+nieuwe directory. Een Git-checkout of onderzoeksprovider is niet vereist.
+
+Bereid de bronprovider eenmaal voor; dit compileert oorspronkelijke bronnen en
+voert geen model uit. Gebruik vervolgens een projectdirectory met `swap.swp`
+en alle daarin genoemde invoer:
 
 ```text
-python -B tools/solute/run_original_project.py --project mijn-project --reference-work provider --build-only --kernel-opt O2 --output mijn-build
+python -B tools/solute/run_water.py --no-macro-release --prepare-sources --reference-work provider
+python -B tools/solute/run_original_project.py --project mijn-project --reference-work provider --build-only --kernel-opt O2 --donor-opt O2 --output mijn-build
 python -B tools/solute/run_original_project.py --project mijn-project --reference-work provider --build-bundle mijn-build --days 4 --checkpoint-at 2 --output mijn-uitvoer
 python -B tools/solute/run_original_project.py --project mijn-project --reference-work provider --build-bundle mijn-build --days 4 --restart mijn-uitvoer/accepted-column-1-day-2.zip --restart-day 2 --checkpoint-at 4 --output mijn-herstart
 ```
@@ -26,8 +35,28 @@ uitvoerinstellingen en selecteert de bestaande oorspronkelijke TSPACK-policy.
 Onondersteunde invoer wordt door de bestaande controles geweigerd. Actieve
 macroporiën en `SWTILL=1` met `SWBOTB=9` zijn uitgesloten.
 
+Zonder `--days` wordt de volledige oorspronkelijke periode uitgevoerd. De
+nieuwe generieke opdracht heeft een wandtijdlimiet van300seconden voor model en
+controller; compilatie valt daarbuiten. `--timeout-seconds` maakt die limiet
+expliciet. Dit verandert geen fysische tijdstap, tolerantie of solverpolicy.
+`--kernel-opt` en `--donor-opt` kiezen de optimalisatie van respectievelijk de
+kernel en gegenereerde donoreenheden; de onveranderlijke bronprovider blijft O2.
+
 SaltFarm vereist de bestaande voorbereiding vanuit de oorspronkelijke workbook;
 het losse distributiesjabloon bevat niet alle benodigde gewasinvoer.
+De voorbereiding hierboven maakt ook die oorspronkelijke invoer gereed.
+De geregistreerde route is:
+
+```text
+python -B tools/solute/run_water.py --no-macro-release --model HYBRID_SALTFARM_WATER --reference-work provider --build-only --kernel-opt O2 --donor-opt O2 --output saltfarm-build
+python -B tools/solute/run_water.py --no-macro-release --model HYBRID_SALTFARM_WATER --reference-work provider --build-bundle saltfarm-build --checkpoint-at 109 --timeout-seconds 300 --output saltfarm-volledig
+```
+
+Grassgrowth en Hupsel kunnen voor de generieke opdracht rechtstreeks de meegeleverde
+directories `reference/swap-4.3.1/projects/2.grassgrowth` en
+`reference/swap-4.3.1/projects/1.hupselbrook` gebruiken. De geregistreerde
+Grassgrowth/Hupsel/SaltFarm-routes behouden hun eerdere eigen policies en blijven
+via `run_water.py --no-macro-release` beschikbaar.
 
 ## Gecontroleerde voortgang
 

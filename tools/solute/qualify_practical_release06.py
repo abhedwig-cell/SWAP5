@@ -13,7 +13,6 @@ sys.path[:0]=[str(ROOT/'app/hybrid_water'),str(ROOT/'tests/nomacro_scheduled_sub
 import daily_host as host
 import experimental_project
 from daily_coupling import CoupledDailyColumn
-from original_output import selection
 from original_output_files import compare as compare_output
 from frost_boundary_convergence import require_convergence
 
@@ -44,6 +43,8 @@ def main():
  parser=argparse.ArgumentParser(description=__doc__)
  parser.add_argument('--output',type=Path,required=True)
  parser.add_argument('--optimization',choices=('O0','O2'),required=True)
+ parser.add_argument('--reference',type=Path,help='Reuse a validated original source provider; application builds remain fresh')
+ parser.add_argument('--projects',choices=('grass','hupsel','saltfarm'),nargs='+',default=['grass','hupsel','saltfarm'])
  args=parser.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
  manifest=ROOT/'RELEASE_MANIFEST.json'
  if manifest.exists():
@@ -51,7 +52,7 @@ def main():
   for name,digest in record['files'].items():
    path=(ROOT/name).resolve();assert path.is_relative_to(ROOT) and sha(path)==digest,name
  else:source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
- result=dict(status='RUNNING',source=source,platform=platform.platform(),optimization=args.optimization,original_provider_optimization='O2',events=[],applications=[],general_release_qualified=False)
+ result=dict(status='RUNNING',source=source,platform=platform.platform(),optimization=args.optimization,projects=args.projects,original_provider_optimization='O2',events=[],applications=[],general_release_qualified=False)
  def save():(out/'QUALIFICATION.json').write_text(json.dumps(result,indent=2)+'\n')
  def call(label,arguments,script='tools/solute/run_water.py',timeout=900):
   command=[sys.executable,'-B',str(ROOT/script),*map(str,arguments)];tick=time.perf_counter()
@@ -60,10 +61,15 @@ def main():
   result['events'].append(dict(label=label,command=command,returncode=process.returncode,seconds=time.perf_counter()-tick));save()
   assert process.returncode==0,(label,process.returncode)
   print(label,'PASS',flush=True)
- reference=out/'provider';save()
+ reference=args.reference.resolve() if args.reference else out/'provider';save()
  try:
-  call('prepare',['--no-macro-release','--prepare-sources','--reference-work',reference])
+  if args.reference:
+   import user_prepare
+   user_prepare.validate(reference)
+   (out/'PREPARED_REUSED.json').write_bytes((reference/'PREPARED.json').read_bytes())
+  else:call('prepare',['--no-macro-release','--prepare-sources','--reference-work',reference])
   for name,case,model,last in [('grass','2.grassgrowth','HYBRID_GRASSGROWTH_WATER',1827),('hupsel','1.hupselbrook','HYBRID_HUPSEL_WATER',1096),('saltfarm',None,'HYBRID_SALTFARM_WATER',1461)]:
+   if name not in args.projects:continue
    bundle=out/(name+'-build');full=out/(name+'-full');prefix=out/(name+'-prefix');cold=out/(name+'-cold')
    if case:
     inputs=ROOT/'reference/swap-4.3.1/projects'/case
@@ -82,7 +88,9 @@ def main():
    assert list(map(physical,short))==list(map(physical,rows[:2]))
    assert list(map(physical,suffix))==list(map(physical,rows[2:]))
    assert native(full/f'accepted-column-1-day-{last}.zip')==native(cold/f'accepted-column-1-day-{last}.zip')
-   selected=selection(project) if case else dict(flprintdt=False,nprintday=1)
+   # Read the actual routed output owner: the base original_output selector
+   # deliberately excludes the separately admitted monthly CDE owner.
+   selected=json.loads((bundle/'BUILD.json').read_text())['identity']['original_output'] if case else dict(flprintdt=False,nprintday=1)
    output=compare_output(full/'original',cold/'original',selected,2,last,project.start_date)
    assert output and sum(item['continuation_records'] for item in output.values())>0
    # Public discard/replay/recovery, including complete native day-two endpoint.

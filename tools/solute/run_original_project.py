@@ -19,7 +19,7 @@ def main(argv=None):
  p.add_argument('--checkpoint-at',type=int)
  p.add_argument('--restart',type=Path)
  p.add_argument('--restart-day',type=int)
- p.add_argument('--timeout-seconds',type=float)
+ p.add_argument('--timeout-seconds',type=float,default=300,help='Model/controller wall cap; default 300 seconds, compilation excluded')
  a=p.parse_args(argv)
  sys.path.insert(0,str(ROOT/'app/hybrid_water'))
  from experimental_project import switches
