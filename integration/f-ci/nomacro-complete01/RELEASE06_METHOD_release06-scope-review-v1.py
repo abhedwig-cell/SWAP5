@@ -1,0 +1,34 @@
+"""Read exact existing authorities; scope classification does not promote evidence."""
+from pathlib import Path
+import hashlib,json,subprocess
+E=Path(__file__).parent;R=Path('C:/Users/Veldh012/swap5-nomacro-scheduled-chemical01')
+def git(*args):return subprocess.check_output(['git',*args],cwd=R)
+head=git('rev-parse','HEAD').decode().strip();canonical='5b28544af10acfa9f23a49ccc7fb0140bef78821';P='integration/f-ci/nomacro-complete01/'
+blob=lambda path:git('cat-file','blob',canonical+':'+path)
+H=lambda body:hashlib.sha256(body).hexdigest()
+gap=json.loads(blob(P+'GAP_MATRIX.json'));rows=[]
+core={0,3,4,8,10,11,12,15,18,20,21}
+for index,old in enumerate(gap['families']):
+ row=dict(old);row['release06_category']='C' if index==22 else 'A' if index in core else 'B'
+ row['category_role']='Required common capability; only its exact accepted domains can be supported' if index in core else 'Specialist domain; retain existing bounded admission, no new Cartesian campaign'
+ if index==22:row['category_role']='Active macropores excluded from this nonmacro task'
+ row['admitted_family_label_is_general_release_qualification']=False;rows.append(row)
+scope=dict(work_unit='SWAP5-NOMACRO-RELEASE06',canonical=canonical,candidate_source=head,
+ status='EXACT_PRACTICAL_SCOPE_SELECTED_FINAL_CANONICAL_QUALIFICATION_PENDING',
+ required_user_routes=[dict(project=name,original_case=case,full_days=days,public_generic_command=generic,original_input_preparation=prep) for name,case,days,generic,prep in [('Grassgrowth','2.grassgrowth',1827,True,'Original distributed files unchanged'),('Hupsel','1.hupselbrook',1096,True,'Original distributed files unchanged'),('SaltFarm04dS','4.salinitystress-04dS',1461,False,'Existing original workbook preparation, including fontane.crp; registered route')]],
+ core_activity_evidence='RELEASE06_REPRESENTATIVE_PROCESS_ACTIVITY_V1.json',
+ generic_scope=dict(entry='tools/solute/run_original_project.py',input_domain_owner='app/hybrid_water/experimental_project.py:inspect/load/validate',output_domain_owner='app/hybrid_water/original_output.py:selection',source_bound_policy='original-tspack-v1',time_policy='original-adaptive-day-seed-v1',unsupported_inputs_refused=True,all_accepted_selector_combinations_qualified=False,documented_project_independence='Grassgrowth and Hupsel use unchanged original inputs and the same public generic command; no project-specific software modification'),
+ families=rows,
+ parked=['Unadmitted mean7 irrigation70 branch and its interrupted campaign','Alternative constitutive/mean/table combinations outside their exact admitted cohorts','External coefficients or reconsolidation data lacking a reliable original source','Unqualified hydraulic/thermal/crop/transport Cartesian products'],
+ excluded=['SWMACRO=1 and macro-only options','SWTILL=1 combined with SWBOTB=9; zero model and negative selections','Known invalid original selector/input combinations, as refused by the current original reader'],
+ scientific_limits=['Original failed oxygen criteria and underqualified Hupsel584 reference retained','Hupsel and SaltFarm stronger cumulative-prefix failures remain distinct from the daily hard mass criteria','Whole physical heat/energy PDE equivalence remains incomplete','Original WOFOST corrections retain their exact separate source/evidence authority','Universal inner rollback and every historical selector combination are not established'],
+ historical_followup=['Retain the original source-located GAP_MATRIX; these 26 broad family rows are not a complete denominator','Resume specialist work only for a requested application or a demonstrated shared interface defect','Do not invent historical parameters or relabel synthetic software fixtures as original calibration'],
+ release_judgements=dict(TECHNICAL_RELEASE_READY='PENDING_FINAL_CANONICAL_AND_PLATFORM_GATES',PRACTICAL_FUNCTIONAL_COMPLETE='PENDING_FINAL_CANONICAL_AND_PLATFORM_GATES',HISTORICAL_COMPATIBILITY_COMPLETE='NOT_ESTABLISHED_PARTIAL_DENOMINATOR_UNKNOWN',SCIENTIFIC_EQUIVALENCE='NOT_QUALIFIED'),original_GAP_MATRIX_sha256=H(blob(P+'GAP_MATRIX.json')))
+(E/'RELEASE06_SCOPE_CATALOG_V1.json').write_text(json.dumps(scope,indent=2)+'\n')
+delta=git('diff','--name-only',canonical,head,'--','app','src').decode().splitlines();assert delta==['app/hybrid_water/original_output.py'],delta
+old=blob(delta[0]).decode();current=git('cat-file','blob',head+':'+delta[0]).decode()
+addition="        # Original read_solute_cde reads SWBR only for SWSOLU=1. A water\n        # project need not declare this inactive chemical-reservoir selector.\n        # Keep explicit values and every active-constituent check unchanged.\n        if key=='SWBR' and not project.solute and not project.age and not re.search(r'(?mi)^\\s*SWBR\\s*=',text):continue\n"
+assert current.replace(addition,'',1)==old
+checks=[(1,'One computational kernel','New command delegates to existing run_water.py; no src change'),(2,'I/O outside kernel','Only original_output.py consumer-domain guard changes; parsing stays outside src'),(3,'Explicit data categories','No physical parameter/state/forcing schema change'),(4,'One dynamic state owner','No new dynamic store, private field or codec'),(5,'Worker scratch ownership','No new worker array or persistent scratch'),(7,'Transactions','Existing CoupledDailyColumn prepare/discard/accept/recovery retained; live proof separately recorded'),(9,'Time','No time/event algorithm change; original generic and registered policies explicitly distinguished'),(13,'Hard water and constituent conservation','No tolerance change; independent original daily ledgers checked'),(22,'HeadCalc interface','No new dependency on HeadCalc arrays; actual complete-repository legacy architecture is not requalified by this small adapter proof'),(23,'Physics and solver policy','No physical selector silently disabled; generated donor/kernel optimization and provider optimization declared separately'),(26,'Diagnostics','Original failures, runtime source identities and incomplete gates retained')]
+architecture=dict(status='SMALL_GENERAL_IO_ADAPTER_CHANGE_REVIEWED_NO_PHYSICAL_KERNEL_OR_STATE_SCHEMA_DELTA',canonical=canonical,candidate=head,app_src_delta=delta,exact_four_line_guard_only=True,invariants=[dict(number=n,name=name,finding=finding) for n,name,finding in checks],proofs=['RELEASE06_OUTPUT_SELECTOR_UNIT_V1.json','RELEASE06_OUTPUT_SELECTOR_PERSISTED_V1.json','RELEASE06_REGISTERED_SOURCE_PRESERVATION_V1.json','RELEASE06_GENERIC_HUPSEL_SOURCE_PRESERVATION_V1.json'],whole_legacy_architecture_rewritten=False,whole_repository_architecture_compliance_claimed=False,open_limits=['Original private donor globals remain migration compatibility debt','Universal inner-iteration rollback is not proved by outer public transaction tests','No every-selector or whole heat PDE equivalence claim'])
+(E/'RELEASE06_ARCHITECTURE_REVIEW_V1.json').write_text(json.dumps(architecture,indent=2)+'\n');print(head,len(rows),delta)
