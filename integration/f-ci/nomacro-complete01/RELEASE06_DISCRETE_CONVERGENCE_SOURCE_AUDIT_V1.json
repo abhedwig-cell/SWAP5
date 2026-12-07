@@ -1,0 +1,227 @@
+{
+  "status": "CONFIGURED_RICHARDS_DISCRETE_CRITERIA_SOURCE_AND_COMPLETE_FULL_PERIOD_DIAGNOSTICS_CONFIRMED",
+  "cases": [
+    {
+      "project": "grass",
+      "optimization": "O2",
+      "days": 1827,
+      "actual_BUILD_sha256": "4c839ef56ab6ec603a3c66a26e5baa3b630983c25b00367b0628bd092691eaa9",
+      "actual_headcalc": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-provider-O2-v1\\provider\\build\\swap-selected\\headcalc.f90",
+      "actual_headcalc_sha256": "db667598dd0a9dbc2cd651d63f0074d3051db748fa45ee460da9c61904c113f5",
+      "unchanged_original_discrete_criteria_sha256": "1cbaee177f221630ea1945d8fc3459f914a279d0f91c410940ad6616e5ce9baa",
+      "criteria": [
+        "Every active soil compartment residual",
+        "Absolute/relative head update",
+        "Applicable pond equation",
+        "Whole-column residual"
+      ],
+      "first_unconverged_minimum_step_warning_cannot_be_hidden_by_four_warning_cap": true,
+      "complete_daily_return_stream": true,
+      "actual_original_diagnostics": [
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-generic-grass-full-v2\\kernel.stdout",
+          "sha256": "e24611ef34a9ffb05e5c8a1371a4667fef2d9fec898f5f068871f67bc069e416"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-generic-grass-full-v2\\original\\donor.stdout",
+          "sha256": "9ca60e042a0aefd8a5c0ec3ab2c3895f0ff0508d4f7255e9602cf3caa83b60a2"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-generic-grass-full-v2\\original\\swap.log",
+          "sha256": "d88d24209c432330024f08157acaf969c4575d8fb1950e5384d4a2cd9e0396cf"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-generic-grass-full-v2\\original\\swap.wrn",
+          "sha256": "8d356facb864ff5e1d8f99a13a355d60d463d9ce6246e54f6eec7a9b7855fc53"
+        }
+      ],
+      "configured_original_Richards_criteria_and_no_unconverged_fallback": true
+    },
+    {
+      "project": "hupsel",
+      "optimization": "O2",
+      "days": 1096,
+      "actual_BUILD_sha256": "aff79173e680a88c0a2a63fb5785321a12520c730b2b4fbcd7bc486005171584",
+      "actual_headcalc": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-generic-hupsel-O2-v1\\bundle\\headcalc.f90",
+      "actual_headcalc_sha256": "fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b",
+      "unchanged_original_discrete_criteria_sha256": "1cbaee177f221630ea1945d8fc3459f914a279d0f91c410940ad6616e5ce9baa",
+      "criteria": [
+        "Every active soil compartment residual",
+        "Absolute/relative head update",
+        "Applicable pond equation",
+        "Whole-column residual"
+      ],
+      "first_unconverged_minimum_step_warning_cannot_be_hidden_by_four_warning_cap": true,
+      "complete_daily_return_stream": true,
+      "actual_original_diagnostics": [
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-generic-hupsel-full-v1\\kernel.stdout",
+          "sha256": "3235230fb76066d20e1dc7af9f9e1a6c401aabab332198e8fa8541dffe1b9af0"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-generic-hupsel-full-v1\\original\\donor.stdout",
+          "sha256": "61181634c7b078b5da0751ca522cc83f0685466c76bda58277b3bb41443ec363"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-generic-hupsel-full-v1\\original\\swap.log",
+          "sha256": "d1852b90ba977b6d2b7c6bd793129d8e7f15e1a03626a8dd3893fedaec73ec7b"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-generic-hupsel-full-v1\\original\\swap.wrn",
+          "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+        }
+      ],
+      "configured_original_Richards_criteria_and_no_unconverged_fallback": true
+    },
+    {
+      "project": "saltfarm",
+      "optimization": "O2",
+      "days": 1461,
+      "actual_BUILD_sha256": "2b997ed9510105426154a14ce972765400a1046b7985908d9b55444f85d0361d",
+      "actual_headcalc": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-saltfarm-O2-v1\\bundle\\headcalc.f90",
+      "actual_headcalc_sha256": "7428be6bbb5f71fbf6ad59e6e6ffe91c0edd56dc10c61b37b4556c482058c9da",
+      "unchanged_original_discrete_criteria_sha256": "1cbaee177f221630ea1945d8fc3459f914a279d0f91c410940ad6616e5ce9baa",
+      "criteria": [
+        "Every active soil compartment residual",
+        "Absolute/relative head update",
+        "Applicable pond equation",
+        "Whole-column residual"
+      ],
+      "first_unconverged_minimum_step_warning_cannot_be_hidden_by_four_warning_cap": true,
+      "complete_daily_return_stream": true,
+      "actual_original_diagnostics": [
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-saltfarm-full-v1\\kernel.stdout",
+          "sha256": "f9164cea5873c72fa4b7d853c681f7ca7aceaacbb3ff9bc7d382fb4a4481c15e"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-saltfarm-full-v1\\original\\donor.stdout",
+          "sha256": "580a09966b7ee99491b973db478067fa5d2a5ce1d7b0f8ad7c7682fc3e75aafa"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-saltfarm-full-v1\\original\\swap.log",
+          "sha256": "d3f06990122ebedf91c130cb2ce8aac93d9b69cf74d682685e895debc3526aaa"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-saltfarm-full-v1\\original\\swap.wrn",
+          "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+        }
+      ],
+      "configured_original_Richards_criteria_and_no_unconverged_fallback": true
+    },
+    {
+      "project": "grass",
+      "optimization": "O0",
+      "days": 1827,
+      "actual_BUILD_sha256": "08b6e895e23f17c9c7a9dcd61b43d6e7e90186c3b266236512ed15bccac38622",
+      "actual_headcalc": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1\\proof\\provider\\build\\swap-selected\\headcalc.f90",
+      "actual_headcalc_sha256": "db667598dd0a9dbc2cd651d63f0074d3051db748fa45ee460da9c61904c113f5",
+      "unchanged_original_discrete_criteria_sha256": "1cbaee177f221630ea1945d8fc3459f914a279d0f91c410940ad6616e5ce9baa",
+      "criteria": [
+        "Every active soil compartment residual",
+        "Absolute/relative head update",
+        "Applicable pond equation",
+        "Whole-column residual"
+      ],
+      "first_unconverged_minimum_step_warning_cannot_be_hidden_by_four_warning_cap": true,
+      "complete_daily_return_stream": true,
+      "actual_original_diagnostics": [
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1\\proof\\grass-full\\kernel.stdout",
+          "sha256": "e24611ef34a9ffb05e5c8a1371a4667fef2d9fec898f5f068871f67bc069e416"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1\\proof\\grass-full\\original\\donor.stdout",
+          "sha256": "9ca60e042a0aefd8a5c0ec3ab2c3895f0ff0508d4f7255e9602cf3caa83b60a2"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1\\proof\\grass-full\\original\\swap.log",
+          "sha256": "91f5e09a8e276dbceec853460eed779959734932e2602ad79144f9387e4a39c1"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1\\proof\\grass-full\\original\\swap.wrn",
+          "sha256": "8d356facb864ff5e1d8f99a13a355d60d463d9ce6246e54f6eec7a9b7855fc53"
+        }
+      ],
+      "configured_original_Richards_criteria_and_no_unconverged_fallback": true
+    },
+    {
+      "project": "hupsel",
+      "optimization": "O0",
+      "days": 1096,
+      "actual_BUILD_sha256": "eb039d6de51835211bc3bc44479d2565e85fd3d2c620eafad7c24cc9170d9f73",
+      "actual_headcalc": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1\\proof\\hupsel-build\\headcalc.f90",
+      "actual_headcalc_sha256": "fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b",
+      "unchanged_original_discrete_criteria_sha256": "1cbaee177f221630ea1945d8fc3459f914a279d0f91c410940ad6616e5ce9baa",
+      "criteria": [
+        "Every active soil compartment residual",
+        "Absolute/relative head update",
+        "Applicable pond equation",
+        "Whole-column residual"
+      ],
+      "first_unconverged_minimum_step_warning_cannot_be_hidden_by_four_warning_cap": true,
+      "complete_daily_return_stream": true,
+      "actual_original_diagnostics": [
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1\\proof\\hupsel-full\\kernel.stdout",
+          "sha256": "3235230fb76066d20e1dc7af9f9e1a6c401aabab332198e8fa8541dffe1b9af0"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1\\proof\\hupsel-full\\original\\donor.stdout",
+          "sha256": "61181634c7b078b5da0751ca522cc83f0685466c76bda58277b3bb41443ec363"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1\\proof\\hupsel-full\\original\\swap.log",
+          "sha256": "e797e6dcae573c4922a495684ca31f5cd086a60230e0d4aa2f94ef6ecd862605"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1\\proof\\hupsel-full\\original\\swap.wrn",
+          "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+        }
+      ],
+      "configured_original_Richards_criteria_and_no_unconverged_fallback": true
+    },
+    {
+      "project": "saltfarm",
+      "optimization": "O0",
+      "days": 1461,
+      "actual_BUILD_sha256": "4ae2e201f4d6ae0e83d4edbe5282efa648731fa515ad5d89ed82caba6b396e7a",
+      "actual_headcalc": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-saltfarm-Windows-O0-v2\\proof\\saltfarm-build\\headcalc.f90",
+      "actual_headcalc_sha256": "7428be6bbb5f71fbf6ad59e6e6ffe91c0edd56dc10c61b37b4556c482058c9da",
+      "unchanged_original_discrete_criteria_sha256": "1cbaee177f221630ea1945d8fc3459f914a279d0f91c410940ad6616e5ce9baa",
+      "criteria": [
+        "Every active soil compartment residual",
+        "Absolute/relative head update",
+        "Applicable pond equation",
+        "Whole-column residual"
+      ],
+      "first_unconverged_minimum_step_warning_cannot_be_hidden_by_four_warning_cap": true,
+      "complete_daily_return_stream": true,
+      "actual_original_diagnostics": [
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-saltfarm-Windows-O0-v2\\proof\\saltfarm-full\\kernel.stdout",
+          "sha256": "f9164cea5873c72fa4b7d853c681f7ca7aceaacbb3ff9bc7d382fb4a4481c15e"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-saltfarm-Windows-O0-v2\\proof\\saltfarm-full\\original\\donor.stdout",
+          "sha256": "580a09966b7ee99491b973db478067fa5d2a5ce1d7b0f8ad7c7682fc3e75aafa"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-saltfarm-Windows-O0-v2\\proof\\saltfarm-full\\original\\swap.log",
+          "sha256": "3f1d3725787ce859c21c7c3a6b56f0debf7185f41b8996b88bbe6aa92ab7d04f"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-saltfarm-Windows-O0-v2\\proof\\saltfarm-full\\original\\swap.wrn",
+          "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+        }
+      ],
+      "configured_original_Richards_criteria_and_no_unconverged_fallback": true
+    }
+  ],
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "independently_recomputed_every_node_residual": false,
+  "whole_heat_energy_PDE_equivalence": false,
+  "whole_scientific_equivalence": "NOT_QUALIFIED",
+  "general_release_qualified": false
+}

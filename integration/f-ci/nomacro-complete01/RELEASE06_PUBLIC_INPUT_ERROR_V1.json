@@ -1,0 +1,9 @@
+{
+  "status": "CLEAN_PACKAGE_PUBLIC_MISSING_PROJECT_REFUSED_BEFORE_OUTPUT_WITH_ACTIONABLE_ARGPARSE_ERROR",
+  "source": "820f3192bf5712bc3cfd5863357d44f4910d2daf",
+  "returncode": 2,
+  "diagnostic": "usage: run_original_project.py [-h] --project PROJECT\n                               --reference-work REFERENCE_WORK --output OUTPUT\n                               [--build-only] [--build-bundle BUILD_BUNDLE]\n                               [--kernel-opt {O0,O2}] [--donor-opt {O0,O2}]\n                               [--days DAYS] [--checkpoint-at CHECKPOINT_AT]\n                               [--restart RESTART] [--restart-day RESTART_DAY]\n                               [--timeout-seconds TIMEOUT_SECONDS]\nrun_original_project.py: error: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Veldh012\\\\SWAP5-work\\\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\\\release06-source-package-820f31-v1\\\\package\\\\absent-project\\\\swap.swp'\n",
+  "output_absent": true,
+  "compiler_executions": 0,
+  "model_executions": 0
+}

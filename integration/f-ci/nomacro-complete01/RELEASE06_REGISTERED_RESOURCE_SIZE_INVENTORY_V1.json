@@ -1,0 +1,1927 @@
+{
+  "status": "READ_ONLY_OWN_REGISTERED_RESOURCE_SIZE_INVENTORY_NOT_RELEASE_AUTHORIZATION",
+  "resources": [
+    {
+      "resource": "ordinary-weighted-history-diagnostic-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\ordinary-weighted-history-diagnostic-v1",
+      "kind": "debug",
+      "bytes": 40200103,
+      "files": 1830,
+      "reparse": [],
+      "source_ref": "3f35731d94b903aadf8552313d65d0d689e3a891",
+      "recipe": "Exact retained implicit source capsule and source-bound mean6/hys2/head5 native replay; read-only original Newton nodal/Jacobian isolation, no admission or tolerance change"
+    },
+    {
+      "resource": "frost-divdra-daily-water-controls-O0-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-divdra-daily-water-controls-O0-v1",
+      "kind": "temp",
+      "bytes": 22606754,
+      "files": 376,
+      "reparse": [],
+      "source_ref": "2c3aaec8a611ac344b04592b282886f480ceb664",
+      "recipe": "frost_cde_drainage_controls.py --profile water-short-O0-v2"
+    },
+    {
+      "resource": "frost-divdra-daily-cde-controls-O0-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-divdra-daily-cde-controls-O0-v1",
+      "kind": "temp",
+      "bytes": 34873840,
+      "files": 616,
+      "reparse": [],
+      "source_ref": "2c3aaec8a611ac344b04592b282886f480ceb664",
+      "recipe": "frost_cde_drainage_controls.py --profile cde-short-O0-v1"
+    },
+    {
+      "resource": "frost-divdra-daily-water-controls-O2-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-divdra-daily-water-controls-O2-v1",
+      "kind": "temp",
+      "bytes": 20874090,
+      "files": 376,
+      "reparse": [],
+      "source_ref": "2c3aaec8a611ac344b04592b282886f480ceb664",
+      "recipe": "frost_cde_drainage_controls.py --profile water-short-O2-v1"
+    },
+    {
+      "resource": "frost-divdra-daily-cde-controls-O2-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-divdra-daily-cde-controls-O2-v1",
+      "kind": "temp",
+      "bytes": 31960570,
+      "files": 616,
+      "reparse": [],
+      "source_ref": "2c3aaec8a611ac344b04592b282886f480ceb664",
+      "recipe": "frost_cde_drainage_controls.py --profile cde-short-O2-v1"
+    },
+    {
+      "resource": "frost-original-thermal-baselines-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-original-thermal-baselines-v1",
+      "kind": "temp",
+      "bytes": 174534215,
+      "files": 920,
+      "reparse": [],
+      "source_ref": "cbaecb338cced1467a3b77d60c319ee5164e9282",
+      "recipe": "Extract only accepted OUTPUT_THERMAL_WINDOWS_O0/O2 raw Frost free/drained profiles with per-member hashes; preserve central originals"
+    },
+    {
+      "resource": "frost-implicit-root-state-O0-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-implicit-root-state-O0-v1",
+      "kind": "build",
+      "bytes": 3622564,
+      "files": 25,
+      "reparse": [],
+      "source_ref": "c53af6647577cbcfa447e4b1c820d9ed7b6bdbf2",
+      "recipe": "Actual original two-rate native writer-reader, Frost6 domain extension, measured actual object closure; roundtrip and corrupt input refusals"
+    },
+    {
+      "resource": "frost-implicit-root-state-O2-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-implicit-root-state-O2-v1",
+      "kind": "build",
+      "bytes": 3620320,
+      "files": 25,
+      "reparse": [],
+      "source_ref": "c53af6647577cbcfa447e4b1c820d9ed7b6bdbf2",
+      "recipe": "Qualified literal two-rate native provider extended to Frost6; real40-object closure; two exact roundtrips14 refusals"
+    },
+    {
+      "resource": "original-signed-hydraulic-reader-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\original-signed-hydraulic-reader-v1",
+      "kind": "temp",
+      "bytes": 3498618,
+      "files": 26,
+      "reparse": [],
+      "source_ref": "88091c3c6a5cc7ee2ae36402ccd521f5f29e2106",
+      "recipe": "Reuse exact accepted native3 mixed7/8 CDE executable for original TTUTIL signed integer startup probes; zero model days and zero compilation"
+    },
+    {
+      "resource": "explicit-bottom9-snow-water-O0-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\explicit-bottom9-snow-water-O0-v1",
+      "kind": "build",
+      "bytes": 0,
+      "files": 0,
+      "reparse": [],
+      "source_ref": "1aea6c6519906a058c013ef8a8f3b94945271fc7",
+      "recipe": "Actual original Snow7/root native carry plus paired9 all-node soil net rain/melt receipt; strict1e-10; first35day water initial1 O0 pilot"
+    },
+    {
+      "resource": "snow58-batch-Windows-O0-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\snow58-batch-Windows-O0-v1",
+      "kind": "build",
+      "bytes": 0,
+      "files": 0,
+      "reparse": [],
+      "source_ref": "1438907b876f91605b0c41af24c73377bab7c7e3",
+      "recipe": "snow58_analytical_batch.py six selected original water CDE bottom5/8 full35 threecold/native18/root25/tx/currentoppositeinitialization; O0; reuse2completedperiods/currentpostimages andoriginal126shortbuilds; referencecomponent41bO0"
+    },
+    {
+      "resource": "active-python-scratch-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\active-python-scratch-v2",
+      "kind": "temp",
+      "bytes": 501,
+      "files": 1,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "frost-boundary03-original-reader-probes-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-boundary03-original-reader-probes-v1",
+      "kind": "temp",
+      "bytes": 1678604,
+      "files": 80,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "frost-boundary03-actual-original-three-day-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-boundary03-actual-original-three-day-v1",
+      "kind": "temp",
+      "bytes": 1688428,
+      "files": 112,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "frost-boundary03-actual-original-full35-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-boundary03-actual-original-full35-v2",
+      "kind": "temp",
+      "bytes": 4380428,
+      "files": 198,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "frost-boundary03-original-stack-only-O2-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-boundary03-original-stack-only-O2-v1",
+      "kind": "build",
+      "bytes": 2447404,
+      "files": 25,
+      "reparse": [],
+      "source_ref": "3250f0c59337334994b0e8edda624afe8f91b11f",
+      "recipe": "Relink exact PREPARED.json original J provider O2 objects and TTUTIL archive only, gfortran -Wl,--stack,268435456; no source changes or object compilation; discriminate existing boundary6 SIGSEGV from boundary5/8 selections"
+    },
+    {
+      "resource": "frost-boundary03-input-contract-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-boundary03-input-contract-v1",
+      "kind": "temp",
+      "bytes": 13868909,
+      "files": 663,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "frost-boundary-state-calendar04-reader-discovery-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-boundary-state-calendar04-reader-discovery-v1",
+      "kind": "temp",
+      "bytes": 2518620,
+      "files": 120,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "frost-boundary-state-calendar04-reader-discovery-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-boundary-state-calendar04-reader-discovery-v2",
+      "kind": "temp",
+      "bytes": 2518068,
+      "files": 120,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "frost-boundary-state-calendar04-dayclock-causal-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-boundary-state-calendar04-dayclock-causal-v1",
+      "kind": "debug",
+      "bytes": 88409092,
+      "files": 1826,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "frost-boundary-state-calendar04-current-local-water-postimage-v4",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-boundary-state-calendar04-current-local-water-postimage-v4",
+      "kind": "temp",
+      "bytes": 422898,
+      "files": 26,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "frost-implicit-plate05-original-failure-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-implicit-plate05-original-failure-v1",
+      "kind": "debug",
+      "bytes": 17037424,
+      "files": 740,
+      "reparse": [],
+      "source_ref": "6049f82bcf265ef17de2ff86a69b4ef4c33f768f",
+      "recipe": "Exact archived original implicit plate zero-day failure inputs compiled bundle and provider for bounded causal diagnosis; no model run or public admission"
+    },
+    {
+      "resource": "frost-implicit-plate05-headcalc-observation-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-implicit-plate05-headcalc-observation-v1",
+      "kind": "debug",
+      "bytes": 7642193,
+      "files": 63,
+      "reparse": [],
+      "source_ref": "6049f82bcf265ef17de2ff86a69b4ef4c33f768f",
+      "recipe": "Diagnostic only: original archived donor objects with observation-only HeadCalc compiled by actual local Rev4; replay original day protocol; no numerical qualification"
+    },
+    {
+      "resource": "frost-implicit-plate05-local-science-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-implicit-plate05-local-science-v1",
+      "kind": "debug",
+      "bytes": 1522402160,
+      "files": 9930,
+      "reparse": [],
+      "source_ref": "71568c90592aebb87bc88c069a1fff339bd6746b",
+      "recipe": "Actual public Windows Rev4 O0/O2 full35 water/CDE, original budgets/native exact cold/typed refusals/transactions; preserve raw before release"
+    },
+    {
+      "resource": "frost-implicit-plate05-pending-date-local-science-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-implicit-plate05-pending-date-local-science-v2",
+      "kind": "debug",
+      "bytes": 870873580,
+      "files": 5754,
+      "reparse": [],
+      "source_ref": "208431e96f3301b4d74a0bf28c7245c9c66c5fe1",
+      "recipe": "Actual public O0/O2 water regular full35 plus original12day year warm/exact cold after pending-date guard fix; raw retained before release"
+    },
+    {
+      "resource": "frost-implicit-hys2-year06-original-failure-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-implicit-hys2-year06-original-failure-v1",
+      "kind": "debug",
+      "bytes": 30518491,
+      "files": 828,
+      "reparse": [],
+      "source_ref": "dcae412aae8f65acb48b1e37431334c2c522c071",
+      "recipe": "Next-block causal diagnosis only: exact original archived bottom5 implicit hysteresis2 regular reset0 December26 year case, original executable/protocol/inputs, no current public guard bypass or numerical qualification"
+    },
+    {
+      "resource": "frost-undrained-state08-original35-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-undrained-state08-original35-v1",
+      "kind": "debug",
+      "bytes": 6687210,
+      "files": 312,
+      "reparse": [],
+      "source_ref": "39d00d6b1d15dbe1132a0b6a2eb361d2459e697d",
+      "recipe": "Genuine J original SWAP executable; four new undrained Frost decks; TEND 2002-02-04; no SWAP5 guard bypass"
+    },
+    {
+      "resource": "frost-undrained-state08-initialization-probe-O0-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-undrained-state08-initialization-probe-O0-v1",
+      "kind": "build",
+      "bytes": 4004319,
+      "files": 16,
+      "reparse": [],
+      "source_ref": "39d00d6b1d15dbe1132a0b6a2eb361d2459e697d",
+      "recipe": "Original J module objects plus explicit diagnostic initialization call driver; current O0 driver mixed compiler; no model days or admission claim"
+    },
+    {
+      "resource": "frost-analytical-composition09-reader-discovery-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-analytical-composition09-reader-discovery-v1",
+      "kind": "debug",
+      "bytes": 2775253,
+      "files": 117,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "frost-analytical-drainage10-original-discovery-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-analytical-drainage10-original-discovery-v1",
+      "kind": "debug",
+      "bytes": 4164905,
+      "files": 175,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "frost-analytical-drainage10-original-init-O0-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-analytical-drainage10-original-init-O0-v1",
+      "kind": "build",
+      "bytes": 2006645,
+      "files": 6,
+      "reparse": [],
+      "source_ref": "38196200968a7f640ab2b5b06861691f09f922d5",
+      "recipe": "GNU16.2Rev4 -O0 -g -fbacktrace; original SDK J complete110 closure excluding swap_main.o; same original init calls with actual drain1; zero model days"
+    },
+    {
+      "resource": "frost-analytical-drainage10-original-discovery-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-analytical-drainage10-original-discovery-v2",
+      "kind": "debug",
+      "bytes": 2942080,
+      "files": 115,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "frost-analytical-boundary10-original-free6-discovery-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\frost-analytical-boundary10-original-free6-discovery-v1",
+      "kind": "debug",
+      "bytes": 4851344,
+      "files": 186,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "ih11f-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\ih11f-v1",
+      "kind": "debug",
+      "bytes": 663365197,
+      "files": 3018,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "ih11f-fixed-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\ih11f-fixed-v1",
+      "kind": "debug",
+      "bytes": 128951255,
+      "files": 500,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "ih11-branch-qualified-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\ih11-branch-qualified-v1",
+      "kind": "debug",
+      "bytes": 1297226781,
+      "files": 5126,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "closure12-original-reader-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure12-original-reader-v1",
+      "kind": "debug",
+      "bytes": 2131331,
+      "files": 97,
+      "reparse": [],
+      "source_ref": "e28233d32c404c86fa58d7cbd71f7632dde1654c",
+      "recipe": "Zero-day unchanged original ReadSwap probe with accepted C40 immutable input bytes and explicitly declared original selectors; no model periods"
+    },
+    {
+      "resource": "closure13-feedback-O0-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure13-feedback-O0-v2",
+      "kind": "build",
+      "bytes": 11569005,
+      "files": 189,
+      "reparse": [],
+      "source_ref": "2215b9d93d3616160d5ac813bd0c7b879536171a",
+      "recipe": "Pending updated source: GNU16.2 mixed J SDK, real daily_host donor-opt O0 kernel-opt O0; closed13 original output composition"
+    },
+    {
+      "resource": "closure13-feedback-O2-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure13-feedback-O2-v2",
+      "kind": "build",
+      "bytes": 5246155,
+      "files": 99,
+      "reparse": [],
+      "source_ref": "2215b9d93d3616160d5ac813bd0c7b879536171a",
+      "recipe": "Pending updated source: GNU16.2 mixed J SDK, real daily_host donor-opt O2 kernel-opt O2; closed13 original output composition"
+    },
+    {
+      "resource": "closure20-implicit-ria12-full-water-snow0-O0-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure20-implicit-ria12-full-water-snow0-O0-v2",
+      "kind": "build",
+      "bytes": 0,
+      "files": 0,
+      "reparse": [],
+      "source_ref": "9ae37bed0a556631304a57948132a3160b8ca0e6",
+      "recipe": "tests/nomacro_drainage/implicit_ria12_runtime.py --days 35; exact accepted original RIA12 water-snow0 only SWKIMPL0 to1; actual mixed J GNU16.2 O0"
+    },
+    {
+      "resource": "closure20-original-prepared-semantic-source-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure20-original-prepared-semantic-source-v2",
+      "kind": "temp",
+      "bytes": 6395782,
+      "files": 126,
+      "reparse": [],
+      "source_ref": "9ae37bed0a556631304a57948132a3160b8ca0e6",
+      "recipe": "Actual accepted original mixed J GNU-prepared source syntax trees; raw/prepared SHA pairs preserved, compiler parse only, no linked executable or model"
+    },
+    {
+      "resource": "closure20-actual-unselected-source-emissions-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure20-actual-unselected-source-emissions-v1",
+      "kind": "temp",
+      "bytes": 22889410,
+      "files": 580,
+      "reparse": [],
+      "source_ref": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+      "recipe": "Real production source_only emissions for12 affected prior explicit RIA12 and implicit table contexts; actual accepted input and BUILD bytes from canonical M19 Git archives; no compiler or models"
+    },
+    {
+      "resource": "closure22-frontend-materializer-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure22-frontend-materializer-v1",
+      "kind": "temp",
+      "bytes": 8762901,
+      "files": 422,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "closure22-real-parent-source-preservation-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure22-real-parent-source-preservation-v1",
+      "kind": "temp",
+      "bytes": 254445623,
+      "files": 6668,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "closure22-thermal-portable-input-preflight-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure22-thermal-portable-input-preflight-v1",
+      "kind": "temp",
+      "bytes": 4164963,
+      "files": 201,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "closure22-event-full-source-preflight-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure22-event-full-source-preflight-v2",
+      "kind": "temp",
+      "bytes": 1147380,
+      "files": 31,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "closure22-implicit-ria12-event-O0-v3",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure22-implicit-ria12-event-O0-v3",
+      "kind": "build",
+      "bytes": 6411164,
+      "files": 113,
+      "reparse": [],
+      "source_ref": "793ef14415ffbb7d9ff9bed6a148702c0d14ec33",
+      "recipe": "implicit_ria12_means_event_batch.py O0; original cde-snow1-mean6; explicit event closure with exact complete terminal-source inverse; mixed original J SDK; full35 cold/native/public and independent original daily budgets"
+    },
+    {
+      "resource": "closure22-implicit-ria12-event-O2-v3",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure22-implicit-ria12-event-O2-v3",
+      "kind": "build",
+      "bytes": 5683445,
+      "files": 113,
+      "reparse": [],
+      "source_ref": "793ef14415ffbb7d9ff9bed6a148702c0d14ec33",
+      "recipe": "implicit_ria12_means_event_batch.py O2; original cde-snow1-mean6; explicit event closure with exact complete terminal-source inverse; mixed original J SDK; full35 cold/native/public and independent original daily budgets"
+    },
+    {
+      "resource": "closure22-event-qualified-raw-packager-v3",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure22-event-qualified-raw-packager-v3",
+      "kind": "temp",
+      "bytes": 16665809,
+      "files": 1,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "closure23-original-reader-O0-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure23-original-reader-O0-v1",
+      "kind": "build",
+      "bytes": 12735239,
+      "files": 431,
+      "reparse": [],
+      "source_ref": "b88674889e869a3ef2fc6d50047c3b008b892453",
+      "recipe": "python -B tests/nomacro_drainage/ria12_active_reference_build.py --optimization O0; link current committed original-reader driver against exact original_MOD_RIA.o/swap_base.o/swap_error.o retained in actual792184 component raw66da6a; original J variable/description/TTutil providers, zero model days, no active source substitution"
+    },
+    {
+      "resource": "closure23-original-reader-O2-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure23-original-reader-O2-v1",
+      "kind": "build",
+      "bytes": 12641618,
+      "files": 431,
+      "reparse": [],
+      "source_ref": "68df0a70dbea17b600da88d753da861e28b8f7d0",
+      "recipe": "Original reader driver unchanged since b886748 linked at actual current source against exact original component O2 objects proven in retained66da6a raw archive; genuine original MOD_RIA/TTutil, zero model days, no active source or HEAD projection"
+    },
+    {
+      "resource": "aquifer-exchange29-inputs-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\aquifer-exchange29-inputs-v1",
+      "kind": "temp",
+      "bytes": 1346463,
+      "files": 63,
+      "reparse": [],
+      "source_ref": "ecf92b4bb12ad3b5d2accaa51ef5ba5eb5db8b42",
+      "recipe": "python -B tests/nomacro_drainage/aquifer_exchange29_inputs.py; python -B tests/nomacro_drainage/implicit_ria12_runtime.py --days 35 --time-step-policy original-adaptive-day-seed-v1; original J Windows provider; O0/O2 donor and kernel"
+    },
+    {
+      "resource": "aquifer-exchange29-O0-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\aquifer-exchange29-O0-v1",
+      "kind": "build",
+      "bytes": 17540290,
+      "files": 289,
+      "reparse": [],
+      "source_ref": "ecf92b4bb12ad3b5d2accaa51ef5ba5eb5db8b42",
+      "recipe": "python -B tests/nomacro_drainage/aquifer_exchange29_inputs.py; python -B tests/nomacro_drainage/implicit_ria12_runtime.py --days 35 --time-step-policy original-adaptive-day-seed-v1; original J Windows provider; O0/O2 donor and kernel"
+    },
+    {
+      "resource": "aquifer-exchange29-O2-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\aquifer-exchange29-O2-v1",
+      "kind": "build",
+      "bytes": 15770461,
+      "files": 289,
+      "reparse": [],
+      "source_ref": "ecf92b4bb12ad3b5d2accaa51ef5ba5eb5db8b42",
+      "recipe": "python -B tests/nomacro_drainage/aquifer_exchange29_inputs.py; python -B tests/nomacro_drainage/implicit_ria12_runtime.py --days 35 --time-step-policy original-adaptive-day-seed-v1; original J Windows provider; O0/O2 donor and kernel"
+    },
+    {
+      "resource": "aquifer-exchange29-terminal-O0-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\aquifer-exchange29-terminal-O0-v2",
+      "kind": "build",
+      "bytes": 11740480,
+      "files": 204,
+      "reparse": [],
+      "source_ref": "cabc9f24e43ea030ee7127697bb055c6539cced9",
+      "recipe": "aquifer_exchange29_runtime.py --optimization O0 --days2/35 --water-polish-policy ria12-aquifer-complete-terminal-water-receipt-v1; corrected link; original inputs and J provider"
+    },
+    {
+      "resource": "aquifer-exchange29-terminal-O2-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\aquifer-exchange29-terminal-O2-v2",
+      "kind": "build",
+      "bytes": 10546648,
+      "files": 204,
+      "reparse": [],
+      "source_ref": "cabc9f24e43ea030ee7127697bb055c6539cced9",
+      "recipe": "aquifer_exchange29_runtime.py --optimization O2 --days35 --water-polish-policy ria12-aquifer-complete-terminal-water-receipt-v1; corrected link; original inputs and J provider"
+    },
+    {
+      "resource": "aquifer-exchange29-current-O0-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\aquifer-exchange29-current-O0-v1",
+      "kind": "build",
+      "bytes": 11740480,
+      "files": 204,
+      "reparse": [],
+      "source_ref": "36580f8d8bc4c6c5f42e19bc8186a51de52a8974",
+      "recipe": "aquifer_exchange29_runtime.py --days5 --optimization O0 --water-polish-policy ria12-aquifer-complete-terminal-water-receipt-v1; current source_only compiler guards; original input/J SDK; exact cold/native/public source binding"
+    },
+    {
+      "resource": "aquifer-exchange29-current-O2-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\aquifer-exchange29-current-O2-v1",
+      "kind": "build",
+      "bytes": 10546648,
+      "files": 204,
+      "reparse": [],
+      "source_ref": "36580f8d8bc4c6c5f42e19bc8186a51de52a8974",
+      "recipe": "aquifer_exchange29_runtime.py --days5 --optimization O2 --water-polish-policy ria12-aquifer-complete-terminal-water-receipt-v1; current source_only compiler guards; original input/J SDK; exact cold/native/public source binding"
+    },
+    {
+      "resource": "aquifer-exchange29-inherited-root-source-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\aquifer-exchange29-inherited-root-source-v1",
+      "kind": "temp",
+      "bytes": 5858272,
+      "files": 122,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "tillage-coupled36-O2-same-binary-censor-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage-coupled36-O2-same-binary-censor-v1",
+      "kind": "debug",
+      "bytes": 938804,
+      "files": 72,
+      "reparse": [],
+      "source_ref": "cd34d911fa387a199e35c6fd88feb1f0aa0f918d",
+      "recipe": "Bounded10second observation of exact existing O2 executable; original initialization plus technical checkpoint only, zero dynamic tasks; capture timeout partial output and CPU"
+    },
+    {
+      "resource": "gardner-snow41-original-causal-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\gardner-snow41-original-causal-v1",
+      "kind": "debug",
+      "bytes": 6544544,
+      "files": 227,
+      "reparse": [],
+      "source_ref": "525e3dff12a23f25fc348edaf9c10719911c956c",
+      "recipe": "Selected original17 mixed SDK executable and exact archived inputs only; bounded GDB observation of first invalid floating operation with explicit trap-control diagnostic, no physical-array/clock/native writes, at most three60second processes; no whole-model PASS"
+    },
+    {
+      "resource": "gardner-snow41-isolated-debugger-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\gardner-snow41-isolated-debugger-v1",
+      "kind": "temp",
+      "bytes": 435143932,
+      "files": 25481,
+      "reparse": [],
+      "source_ref": "525e3dff12a23f25fc348edaf9c10719911c956c",
+      "recipe": "Download missing GDB17.2 package closure to isolated registered resource, verify every package against SHA256 in existing MSYS2 ucrt64 catalog; extract only inside resource, no installed compiler/provider updates"
+    },
+    {
+      "resource": "gardner-finite-backtrack41-inputs-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\gardner-finite-backtrack41-inputs-v1",
+      "kind": "temp",
+      "bytes": 612213,
+      "files": 30,
+      "reparse": [],
+      "source_ref": "29fa49ad125629ea3c76dc757f62f33258f4edb6",
+      "recipe": "Reconstruct only three exact original17 input inventories from committed causal41 original-readonly raw604e12a5; preserve original controlled/reference roles, no management data generated"
+    },
+    {
+      "resource": "gardner-finite41-source-inverse-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\gardner-finite41-source-inverse-v1",
+      "kind": "temp",
+      "bytes": 1925301,
+      "files": 53,
+      "reparse": [],
+      "source_ref": "f9bf2035d744b7028962fddf751ac073685936aa",
+      "recipe": "Actual daily_host.build source_only baseline versus explicit Gardner finite policy on original water input; invert numerical/native additions and compare all original physical source, SDK and flags; zero compilers/models"
+    },
+    {
+      "resource": "gardner-finite41-source-inverse-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\gardner-finite41-source-inverse-v2",
+      "kind": "temp",
+      "bytes": 1940155,
+      "files": 54,
+      "reparse": [],
+      "source_ref": "70e61bd334a277efe0a2eae37bc8f0be2e6b3682",
+      "recipe": "Current original versus explicit Gardner finite policy actual source_only emissions and exact numerical/native source inverse, no compiler/model executions"
+    },
+    {
+      "resource": "gardner-finite41-day9-observe-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\gardner-finite41-day9-observe-v1",
+      "kind": "debug",
+      "bytes": 3463126,
+      "files": 27,
+      "reparse": [],
+      "source_ref": "0ee1b0aecfe94a27c6963e0b6515ab4d36242b0e",
+      "recipe": "Read-only original V2 compiled donor/native7 CPU observation of actual day9 time/Newton/budget counters, no state writes,200HeadCalc records or60second cap; no qualification or performance claim"
+    },
+    {
+      "resource": "gardner-finite41-day9-v3-budgets-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\gardner-finite41-day9-v3-budgets-v1",
+      "kind": "debug",
+      "bytes": 3452207,
+      "files": 27,
+      "reparse": [],
+      "source_ref": "e612876aaeff173a9753f6607c120511584c1752",
+      "recipe": "Read-only genuine V3 native7 replay; actual projected and Snow residual return registers and timestep variables; no state writes"
+    },
+    {
+      "resource": "gardner-finite41-day9-v4-budgets-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\gardner-finite41-day9-v4-budgets-v1",
+      "kind": "debug",
+      "bytes": 3468990,
+      "files": 27,
+      "reparse": [],
+      "source_ref": "041de17b2578024f3127ed29369c4da1b7f161a7",
+      "recipe": "Read-only bounded200 actual V4 HeadCalc entry-return budget states from native7; no model/state writes"
+    },
+    {
+      "resource": "gardner-finite41-day9-v4-boundary-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\gardner-finite41-day9-v4-boundary-v1",
+      "kind": "debug",
+      "bytes": 3456580,
+      "files": 27,
+      "reparse": [],
+      "source_ref": "041de17b2578024f3127ed29369c4da1b7f161a7",
+      "recipe": "Read-only first6 original HeadCalc entry-returns: exact original bottom9 prescribed q vs solve interface flux and boundary cell stock; no writes"
+    },
+    {
+      "resource": "ria12-weather42-source-inspect-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\ria12-weather42-source-inspect-v1",
+      "kind": "temp",
+      "bytes": 72852,
+      "files": 2,
+      "reparse": [],
+      "source_ref": "be576dd85e48e7d61366231c1bc5743c7238d0d7",
+      "recipe": "Read exact accepted H weather and original RIA hydraulic source inputs for composition; no invented forcing"
+    },
+    {
+      "resource": "ria12-weather42-inputs-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\ria12-weather42-inputs-v1",
+      "kind": "temp",
+      "bytes": 4976991,
+      "files": 61,
+      "reparse": [],
+      "source_ref": "02f6b79d462372ef2cbac05dd7b0abd775625de1",
+      "recipe": "Six exact accepted original H weather/RIA coefficient compositions, original35day date and daily output controls, declared RIA boolean flags"
+    },
+    {
+      "resource": "ria12-weather42-inputs-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\ria12-weather42-inputs-v2",
+      "kind": "temp",
+      "bytes": 4977411,
+      "files": 61,
+      "reparse": [],
+      "source_ref": "9c9984cf6ab90027a9f44235f7d80ccfe8f80f34",
+      "recipe": "Exact original H weather plus complete16 original RIA reader records including CASE; original35day date and daily output controls"
+    },
+    {
+      "resource": "ria12-weather42-hourly-first-steps-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\ria12-weather42-hourly-first-steps-v1",
+      "kind": "debug",
+      "bytes": 11991943,
+      "files": 24,
+      "reparse": [],
+      "source_ref": "9c9984cf6ab90027a9f44235f7d80ccfe8f80f34",
+      "recipe": "Read-only first100 HeadCalc entry-return budget states from actual initial hourly/RIA model; no state writes"
+    },
+    {
+      "resource": "ria12-weather42-original-reader-objects-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\ria12-weather42-original-reader-objects-v1",
+      "kind": "temp",
+      "bytes": 732918,
+      "files": 33,
+      "reparse": [],
+      "source_ref": "b9dbfd5779420f34aec41e69e564b50ab4c7ad04",
+      "recipe": "Exact retained original RIA23 O0/O2 object and module bytes; reusable zero-model reader dependency"
+    },
+    {
+      "resource": "ria12-weather42-original-reader-O0-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\ria12-weather42-original-reader-O0-v1",
+      "kind": "build",
+      "bytes": 823018,
+      "files": 27,
+      "reparse": [],
+      "source_ref": "b9dbfd5779420f34aec41e69e564b50ab4c7ad04",
+      "recipe": "Only unchanged original RIA reader driver compile and link to exact retained original component objects, no model periods"
+    },
+    {
+      "resource": "ria12-weather42-original-reader-O2-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\ria12-weather42-original-reader-O2-v1",
+      "kind": "build",
+      "bytes": 729397,
+      "files": 27,
+      "reparse": [],
+      "source_ref": "11866f49d13ec7d93138f7d5ea89ecb49816b195",
+      "recipe": "Unchanged original RIA reader driver O2 linked to exact retained original component providers; no model periods"
+    },
+    {
+      "resource": "ria12-weather42-fullhost-nonzero-carry-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\ria12-weather42-fullhost-nonzero-carry-v1",
+      "kind": "debug",
+      "bytes": 18731304,
+      "files": 55,
+      "reparse": [],
+      "source_ref": "227e65124ef7517d8156579839712e21e94689be",
+      "recipe": "Read-only GDB observation of actual full host day-start nonzero root carry from explicitly controlled native mutants; stop before Richards, no accepted days or state writes"
+    },
+    {
+      "resource": "tillage43-data-index-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage43-data-index-v2",
+      "kind": "temp",
+      "bytes": 33329968,
+      "files": 14,
+      "reparse": [],
+      "source_ref": "3ee317057142a648005e846dbca439433231afe1",
+      "recipe": "Alternate Git index for exact synthetic component controller before compilation"
+    },
+    {
+      "resource": "tillage43-active-event-component-O0-v3",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage43-active-event-component-O0-v3",
+      "kind": "build",
+      "bytes": 3025012,
+      "files": 19,
+      "reparse": [],
+      "source_ref": "3ee317057142a648005e846dbca439433231afe1",
+      "recipe": "tillage43-active-event-component-v3.py O0; original initialization calendar; two TUs only; unchanged J SDK"
+    },
+    {
+      "resource": "tillage43-active-event-component-O2-v3",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage43-active-event-component-O2-v3",
+      "kind": "build",
+      "bytes": 2725113,
+      "files": 19,
+      "reparse": [],
+      "source_ref": "3ee317057142a648005e846dbca439433231afe1",
+      "recipe": "tillage43-active-event-component-v3.py O2; original initialization calendar; two TUs only; unchanged J SDK"
+    },
+    {
+      "resource": "tillage43-synthetic-inputs-v4",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage43-synthetic-inputs-v4",
+      "kind": "temp",
+      "bytes": 510530,
+      "files": 31,
+      "reparse": [],
+      "source_ref": "3ee317057142a648005e846dbca439433231afe1",
+      "recipe": "Original full initialization dates; drop duplicate KSATEXM field and choose original-compatible SWOXYGEN0; synthetic management"
+    },
+    {
+      "resource": "tillage43-active-event-component-O0-v4",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage43-active-event-component-O0-v4",
+      "kind": "temp",
+      "bytes": 2162175,
+      "files": 62,
+      "reparse": [],
+      "source_ref": "3ee317057142a648005e846dbca439433231afe1",
+      "recipe": "Reuse byte-exact existing O0v3 component binary on corrected synthetic compatible input"
+    },
+    {
+      "resource": "tillage43-active-event-component-O2-v4",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage43-active-event-component-O2-v4",
+      "kind": "temp",
+      "bytes": 2162175,
+      "files": 62,
+      "reparse": [],
+      "source_ref": "3ee317057142a648005e846dbca439433231afe1",
+      "recipe": "Reuse byte-exact existing O2v3 component binary on corrected synthetic compatible input"
+    },
+    {
+      "resource": "tillage43-synthetic-inputs-v5",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage43-synthetic-inputs-v5",
+      "kind": "temp",
+      "bytes": 850882,
+      "files": 51,
+      "reparse": [],
+      "source_ref": "917126076a371ab8f4a0cf1ad89fa5c910dd0656",
+      "recipe": "Five additional synthetic event cases complete n-model1/2/3 and redistribution1/2 component grid; unchanged original forcing/soil"
+    },
+    {
+      "resource": "tillage43-active-event-component-O0-v5",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage43-active-event-component-O0-v5",
+      "kind": "temp",
+      "bytes": 3547153,
+      "files": 102,
+      "reparse": [],
+      "source_ref": "917126076a371ab8f4a0cf1ad89fa5c910dd0656",
+      "recipe": "Exact C-to-M whole-tree bridge; reuse actual C O0v3 executable for five new synthetic process contexts"
+    },
+    {
+      "resource": "tillage43-active-event-component-O2-v5",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage43-active-event-component-O2-v5",
+      "kind": "temp",
+      "bytes": 3547153,
+      "files": 102,
+      "reparse": [],
+      "source_ref": "917126076a371ab8f4a0cf1ad89fa5c910dd0656",
+      "recipe": "Exact C-to-M whole-tree bridge; reuse actual C O2v3 executable for five new synthetic process contexts"
+    },
+    {
+      "resource": "tillage43-first-source-emission-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage43-first-source-emission-v1",
+      "kind": "temp",
+      "bytes": 744854,
+      "files": 17,
+      "reparse": [],
+      "source_ref": "55ec222d72520e062211741ac3343bcffd4a8cba",
+      "recipe": "Actual daily_host.build source_only; mild-single explicit corrected tillage; spy permits Git only"
+    },
+    {
+      "resource": "tillage43-host-inputs-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage43-host-inputs-v1",
+      "kind": "temp",
+      "bytes": 1870823,
+      "files": 111,
+      "reparse": [],
+      "source_ref": "5f7065a39f5fa4337321cf55dc804ab4fd3b496c",
+      "recipe": "active_tillage43_inputs.py exact retained8 synthetic cases plus future-event and2 uniform-rain cases"
+    },
+    {
+      "resource": "tillage43-weather42-source-bridge-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage43-weather42-source-bridge-v1",
+      "kind": "temp",
+      "bytes": 20930430,
+      "files": 396,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "tillage43-aquifer40-source-bridge-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage43-aquifer40-source-bridge-v1",
+      "kind": "temp",
+      "bytes": 3814344,
+      "files": 120,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "tillage46-inputs-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage46-inputs-v1",
+      "kind": "temp",
+      "bytes": 2420937,
+      "files": 141,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "tillage46-data-index-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage46-data-index-v1",
+      "kind": "temp",
+      "bytes": 21657700,
+      "files": 9,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "tillage47-inputs-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage47-inputs-v1",
+      "kind": "temp",
+      "bytes": 3668875,
+      "files": 211,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "tillage47-data-index-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage47-data-index-v1",
+      "kind": "temp",
+      "bytes": 28944400,
+      "files": 12,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "tillage48-inputs-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-inputs-v1",
+      "kind": "temp",
+      "bytes": 18667287,
+      "files": 1121,
+      "reparse": [],
+      "source_ref": "a49169998b7460cfd72d248b5a450129bad7178f",
+      "recipe": "active_tillage48_inputs.py: literal qualified47 n-model1/2/3 redist1/2 deepest5 seven-event inputs plus future first event; only drainage selector and declared synthetic BBC2..8 boundary tables change;112 creations,7 unchanged baselines,105 unqualified new compositions; no models"
+    },
+    {
+      "resource": "tillage48-first-host-O0-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-first-host-O0-v1",
+      "kind": "build",
+      "bytes": 0,
+      "files": 0,
+      "reparse": [],
+      "source_ref": "68ce12d287c0f12adebd2de6c6a96893da44fd71",
+      "recipe": "[\"C:\\\\Users\\\\Veldh012\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe\", \"-B\", \"C:\\\\Users\\\\Veldh012\\\\swap5-nomacro-scheduled-chemical01\\\\tools\\\\solute\\\\run_water.py\", \"--model\", \"HYBRID_NOMACRO_WATER\", \"--experimental-project\", \"C:\\\\Users\\\\Veldh012\\\\SWAP5-work\\\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\\\tillage48-inputs-v1\\\\model1-redist2-calendar-depths5-drain0-bottom6\", \"--original-output\", \"--experimental-tillage-reference\", \"tillage-density-hydraulic-reference38-v1\", \"--experimental-time-step-policy\", \"configured-dtmax-physical-growth-v2\", \"--reference-work\", \"C:/Users/Veldh012/swap5-coverage-evidence/J_windows_provider\", \"--build-only\", \"--donor-opt\", \"O0\", \"--kernel-opt\", \"O0\", \"--output\", \"C:\\\\Users\\\\Veldh012\\\\SWAP5-work\\\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\\\tillage48-first-host-O0-v1\\\\bundle\"]"
+    },
+    {
+      "resource": "tillage48-data-index-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-data-index-v1",
+      "kind": "temp",
+      "bytes": 255495240,
+      "files": 104,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "tillage48-one-day-polish-diagnostic-O0-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-one-day-polish-diagnostic-O0-v2",
+      "kind": "build",
+      "bytes": 0,
+      "files": 0,
+      "reparse": [],
+      "source_ref": "1317bcd4d7737474fe139c12e6f95b1c9c214dde",
+      "recipe": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\tillage48-one-day-numerical-polish-diagnostic-v2.py; exact original33 headcalc plus one additional local1e-12 Newton condition; one diagnostic day33; no new native published"
+    },
+    {
+      "resource": "tillage48-cauchy-unchanged-tail-inputs-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-cauchy-unchanged-tail-inputs-v1",
+      "kind": "temp",
+      "bytes": 4653175,
+      "files": 281,
+      "reparse": [],
+      "source_ref": "4b766e43e8164988397745205494bf07850c6162",
+      "recipe": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\tillage48-create-cauchy-unchanged-tail-inputs-v1.py actual original47 depth3 inputs plus previously declared synthetic BBC3/4; no soil/weather/crop/density retuning"
+    },
+    {
+      "resource": "tillage48-pressure5-current-emission-O0-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-pressure5-current-emission-O0-v1",
+      "kind": "temp",
+      "bytes": 821579,
+      "files": 19,
+      "reparse": [],
+      "source_ref": "e63e882a56c2c9dc0d94e3f210e72f92ce859c6e",
+      "recipe": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\tillage48-pressure5-current-emission-bridge-v1.py actual production source_only emission, compare all generated bytes flags original provider with retained actual qualified ebe4 pressure5; no compilers/models"
+    },
+    {
+      "resource": "tillage48-pressure5-current-emission-O0-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-pressure5-current-emission-O0-v2",
+      "kind": "temp",
+      "bytes": 821579,
+      "files": 19,
+      "reparse": [],
+      "source_ref": "e63e882a56c2c9dc0d94e3f210e72f92ce859c6e",
+      "recipe": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\tillage48-pressure5-current-emission-bridge-v2.py actual production source_only emission, compare all generated bytes flags original provider with retained actual qualified ebe4 pressure5; no compilers/models"
+    },
+    {
+      "resource": "tillage48-pressure5-current-emission-O0-v3",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-pressure5-current-emission-O0-v3",
+      "kind": "temp",
+      "bytes": 821579,
+      "files": 19,
+      "reparse": [],
+      "source_ref": "e63e882a56c2c9dc0d94e3f210e72f92ce859c6e",
+      "recipe": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\tillage48-pressure5-current-emission-bridge-v3.py actual production source_only emission, compare all generated bytes flags original provider with retained actual qualified ebe4 pressure5; no compilers/models"
+    },
+    {
+      "resource": "tillage48-pressure5-current-emission-O2-v3",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-pressure5-current-emission-O2-v3",
+      "kind": "temp",
+      "bytes": 821579,
+      "files": 19,
+      "reparse": [],
+      "source_ref": "e63e882a56c2c9dc0d94e3f210e72f92ce859c6e",
+      "recipe": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\tillage48-pressure5-current-emission-bridge-v3.py actual production source_only emission, compare all generated bytes flags original provider with retained actual qualified ebe4 pressure5; no compilers/models"
+    },
+    {
+      "resource": "tillage48-qualified-water-current-emission-O0-bottom5-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-qualified-water-current-emission-O0-bottom5-v1",
+      "kind": "temp",
+      "bytes": 821579,
+      "files": 19,
+      "reparse": [],
+      "source_ref": "94cd0c1b6e951a2ae1198561225cecd95f39885f",
+      "recipe": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\tillage48-qualified-water-current-emission-bridge-v1.py actual source_only emission, complete source/provider/flags/kernel/input equality to retained qualified old program; no compiler/model execution"
+    },
+    {
+      "resource": "tillage48-qualified-water-current-emission-O2-bottom5-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-qualified-water-current-emission-O2-bottom5-v1",
+      "kind": "temp",
+      "bytes": 821579,
+      "files": 19,
+      "reparse": [],
+      "source_ref": "94cd0c1b6e951a2ae1198561225cecd95f39885f",
+      "recipe": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\tillage48-qualified-water-current-emission-bridge-v1.py actual source_only emission, complete source/provider/flags/kernel/input equality to retained qualified old program; no compiler/model execution"
+    },
+    {
+      "resource": "tillage48-qualified-water-current-emission-O0-bottom2-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-qualified-water-current-emission-O0-bottom2-v1",
+      "kind": "temp",
+      "bytes": 757033,
+      "files": 18,
+      "reparse": [],
+      "source_ref": "94cd0c1b6e951a2ae1198561225cecd95f39885f",
+      "recipe": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\tillage48-qualified-water-current-emission-bridge-v1.py actual source_only emission, complete source/provider/flags/kernel/input equality to retained qualified old program; no compiler/model execution"
+    },
+    {
+      "resource": "tillage48-qualified-water-current-emission-O2-bottom2-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-qualified-water-current-emission-O2-bottom2-v1",
+      "kind": "temp",
+      "bytes": 757033,
+      "files": 18,
+      "reparse": [],
+      "source_ref": "94cd0c1b6e951a2ae1198561225cecd95f39885f",
+      "recipe": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\tillage48-qualified-water-current-emission-bridge-v1.py actual source_only emission, complete source/provider/flags/kernel/input equality to retained qualified old program; no compiler/model execution"
+    },
+    {
+      "resource": "tillage48-qualified-water-current-emission-O0-bottom5-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-qualified-water-current-emission-O0-bottom5-v2",
+      "kind": "temp",
+      "bytes": 821579,
+      "files": 19,
+      "reparse": [],
+      "source_ref": "7bda4cb5f64ca976957f06796bbd10487fc725ef",
+      "recipe": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\tillage48-qualified-water-current-emission-bridge-v2.py actual source_only emission, complete source/provider/flags/kernel/input equality to retained qualified old program; no compiler/model execution"
+    },
+    {
+      "resource": "tillage48-qualified-water-current-emission-O2-bottom5-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-qualified-water-current-emission-O2-bottom5-v2",
+      "kind": "temp",
+      "bytes": 821579,
+      "files": 19,
+      "reparse": [],
+      "source_ref": "7bda4cb5f64ca976957f06796bbd10487fc725ef",
+      "recipe": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\tillage48-qualified-water-current-emission-bridge-v2.py actual source_only emission, complete source/provider/flags/kernel/input equality to retained qualified old program; no compiler/model execution"
+    },
+    {
+      "resource": "tillage48-qualified-water-current-emission-O0-bottom2-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-qualified-water-current-emission-O0-bottom2-v2",
+      "kind": "temp",
+      "bytes": 757033,
+      "files": 18,
+      "reparse": [],
+      "source_ref": "7bda4cb5f64ca976957f06796bbd10487fc725ef",
+      "recipe": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\tillage48-qualified-water-current-emission-bridge-v2.py actual source_only emission, complete source/provider/flags/kernel/input equality to retained qualified old program; no compiler/model execution"
+    },
+    {
+      "resource": "tillage48-qualified-water-current-emission-O2-bottom2-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-qualified-water-current-emission-O2-bottom2-v2",
+      "kind": "temp",
+      "bytes": 757033,
+      "files": 18,
+      "reparse": [],
+      "source_ref": "7bda4cb5f64ca976957f06796bbd10487fc725ef",
+      "recipe": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\tillage48-qualified-water-current-emission-bridge-v2.py actual source_only emission, complete source/provider/flags/kernel/input equality to retained qualified old program; no compiler/model execution"
+    },
+    {
+      "resource": "tillage48-coherent-retained-inputs-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-coherent-retained-inputs-v1",
+      "kind": "temp",
+      "bytes": 23458775,
+      "files": 1403,
+      "reparse": [],
+      "source_ref": "802d7e3894d323fb303957bb34f24c5487000019",
+      "recipe": "tests/nomacro_drainage/active_tillage48_materialize.py exact retained raw1/raw4 member bytes; original SOURCE unchanged; coherent105 selection no compilers/models"
+    },
+    {
+      "resource": "tillage48-prior38-input-shapes-bridge-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage48-prior38-input-shapes-bridge-v1",
+      "kind": "temp",
+      "bytes": 3668875,
+      "files": 211,
+      "reparse": [],
+      "source_ref": "4b766e43e8164988397745205494bf07850c6162",
+      "recipe": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\tillage48-all-prior38-input-shapes-source-bridge-v1.py exact accepted21-input byte copies and old/current process-generator equality; no compiler or model executions"
+    },
+    {
+      "resource": "tillage49-original-depth-inputs-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage49-original-depth-inputs-v1",
+      "kind": "temp",
+      "bytes": 7303217,
+      "files": 421,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "tillage50-original-inline-boundary-O0-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage50-original-inline-boundary-O0-v1",
+      "kind": "build",
+      "bytes": 2014796,
+      "files": 2,
+      "reparse": [],
+      "source_ref": "ff73aab35aaba5b43a6caad8d627e259248af1c9",
+      "recipe": "Restore exact original diagnostic executable and original BUILD from TILLAGE49_REAL_ORIGINAL_INTERIOR_DEPTH_COMPONENT_DISCOVERY_RAW_V1; execute only new inline ordinary6 and paired9 reader initializations, no dynamic model days"
+    },
+    {
+      "resource": "tillage50-original-inline-boundary-O2-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\tillage50-original-inline-boundary-O2-v1",
+      "kind": "build",
+      "bytes": 1983672,
+      "files": 2,
+      "reparse": [],
+      "source_ref": "ff73aab35aaba5b43a6caad8d627e259248af1c9",
+      "recipe": "Restore exact original diagnostic executable and original BUILD from TILLAGE49_REAL_ORIGINAL_INTERIOR_DEPTH_COMPONENT_DISCOVERY_RAW_V1; execute only new inline ordinary6 and paired9 reader initializations, no dynamic model days"
+    },
+    {
+      "resource": "til50iv1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\til50iv1",
+      "kind": "temp",
+      "bytes": 865346,
+      "files": 50,
+      "reparse": [],
+      "source_ref": "e5d3f50637739c0f3bde6cff9febe47654bb3e49",
+      "recipe": "Copy only original inventory-hashed inputs from accepted original boundary50 discovery data0a1ffaa; original outputs stay in original evidence"
+    },
+    {
+      "resource": "t50g0v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\t50g0v1",
+      "kind": "build",
+      "bytes": 5454314,
+      "files": 63,
+      "reparse": [],
+      "source_ref": "baf1c4e57ca96ba2643dbdf33c07ae13621e3aab",
+      "recipe": "Real original inline groundwater1 tillage O0: exact accepted original-discovery input til50iv1/c0, original reference48, physical-growth-v2 and strict-water policy; selected3day primary and own1-to3 cold, no old full period replay"
+    },
+    {
+      "resource": "t50baseiv1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\t50baseiv1",
+      "kind": "temp",
+      "bytes": 407768,
+      "files": 20,
+      "reparse": [],
+      "source_ref": "baf1c4e57ca96ba2643dbdf33c07ae13621e3aab",
+      "recipe": "Restore exact accepted paired water CDE AGE input bytes from immutable Git archive; derive original named BBC input-unit forms"
+    },
+    {
+      "resource": "t50base0v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\t50base0v1",
+      "kind": "build",
+      "bytes": 0,
+      "files": 0,
+      "reparse": [],
+      "source_ref": "baf1c4e57ca96ba2643dbdf33c07ae13621e3aab",
+      "recipe": "Current run_water.py HYBRID_NOMACRO water CDE AGE original-adaptive-day-seed-v1 paired inline/named BBC three-day prefix and exact own1-3 cold O0"
+    },
+    {
+      "resource": "t50tilliv1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\t50tilliv1",
+      "kind": "temp",
+      "bytes": 172555,
+      "files": 10,
+      "reparse": [],
+      "source_ref": "d256fac6c083b2959f57739e2d88b39c913d7e60",
+      "recipe": "Exact original49 prepared seed inputs from accepted Git archive; replace input-unit selection by inline original BBC section without changing physical parameter values"
+    },
+    {
+      "resource": "t50matv1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\t50matv1",
+      "kind": "temp",
+      "bytes": 9621606,
+      "files": 107,
+      "reparse": [],
+      "source_ref": "13329749b31cbc5ff20c17f9758dd7b21754aaeb",
+      "recipe": "boundary_unit50_materialize and source_snapshot; actual Git member readback and ten input loads; zero models and compilers"
+    },
+    {
+      "resource": "t52scopeiv1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\t52scopeiv1",
+      "kind": "temp",
+      "bytes": 1396738,
+      "files": 74,
+      "reparse": [],
+      "source_ref": "1066359c3f76e9f99840ed248651b38356189c08",
+      "recipe": "Metadata-only explicit user exclusion: exact original inline/named active tillage9 rejection and unchanged ordinary paired9 inputs; no compiler/model"
+    },
+    {
+      "resource": "t52runiv1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\t52runiv1",
+      "kind": "temp",
+      "bytes": 0,
+      "files": 0,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "t54iv1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\t54iv1",
+      "kind": "temp",
+      "bytes": 6119019,
+      "files": 40,
+      "reparse": [],
+      "source_ref": "72d60af014d44cf223b50245cb202b957ab7ab0d",
+      "recipe": "Deterministic copied input fixtures from tillage_weather54_materialize.materialize: exact accepted53 May/root2 seeds plus retained42 METFIL/LAT/rain3 cards and unchanged283.met/hupsel.rain bytes; no model output stored here"
+    },
+    {
+      "resource": "t54wiv1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\t54wiv1",
+      "kind": "temp",
+      "bytes": 66926363,
+      "files": 411,
+      "reparse": [],
+      "source_ref": "9c4561f9ead758e38388f036fc00f9dc12b2642a",
+      "recipe": "tillage_weather54_wider_inputs.materialize: exact archived seeds, retained boundary48 synthetic controls, explicit bottom1 date translation and synthetic CF1 factor1; no field calibration"
+    },
+    {
+      "resource": "t54ii1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\t54ii1",
+      "kind": "temp",
+      "bytes": 4069420,
+      "files": 27,
+      "reparse": [],
+      "source_ref": "6aaaca5121a4d6208abdf0f0e554665d22615459",
+      "recipe": "Compose retained original49 limited-depth management with the new named pulsed bottom3/4 contexts; preserve all coefficients, weather and failed full-depth predecessors"
+    },
+    {
+      "resource": "t54efi1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\t54efi1",
+      "kind": "temp",
+      "bytes": 17746524,
+      "files": 110,
+      "reparse": [],
+      "source_ref": "6aaaca5121a4d6208abdf0f0e554665d22615459",
+      "recipe": "Nine exact retained-input weather-selector reachability witnesses: ignored/missing SWMETDETAIL under ETref and ignored/missing SWRAIN under hourly weather, active-type and duplicate controls; no numeric parameter changes"
+    },
+    {
+      "resource": "t54inl1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\t54inl1",
+      "kind": "temp",
+      "bytes": 4061940,
+      "files": 27,
+      "reparse": [],
+      "source_ref": "bc062f45a3ffa8b6e8de66e8348fea46b13e4c23",
+      "recipe": "Exact interior-c2 depth3 named3/4 inputs transformed to original inline boundary units; all coefficients forcing dates and boundary values unchanged, only container and SWBBCFILE differ"
+    },
+    {
+      "resource": "t54portpre1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\t54portpre1",
+      "kind": "temp",
+      "bytes": 25934508,
+      "files": 170,
+      "reparse": [],
+      "source_ref": "a0b53b256bc12b2fda2842eed0854bc9375fd4b7",
+      "recipe": "Restore exact retained named inline optional input/probe bytes and validate descriptors only; no model periods or compiler"
+    },
+    {
+      "resource": "t54gatev1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\t54gatev1",
+      "kind": "temp",
+      "bytes": 0,
+      "files": 0,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "t54final-index-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\t54final-index-v1",
+      "kind": "temp",
+      "bytes": 238792160,
+      "files": 93,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "c55frontendv1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\c55frontendv1",
+      "kind": "temp",
+      "bytes": 1839018,
+      "files": 30,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "c55f0v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\c55f0v1",
+      "kind": "build",
+      "bytes": 5325537,
+      "files": 76,
+      "reparse": [],
+      "source_ref": "f77a75a89a60f599be12c8339d8289ee53fc5e3c",
+      "recipe": "coefficient55_feedback.py --optimization O0 --days 3; run_water original output, explicit external coefficient55 policy and original adaptive time; unchanged1e-10 budgets and actual native own cold"
+    },
+    {
+      "resource": "c55wiv2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\c55wiv2",
+      "kind": "temp",
+      "bytes": 5516121,
+      "files": 91,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "c55gatev1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\c55gatev1",
+      "kind": "temp",
+      "bytes": 0,
+      "files": 0,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "mean61-mean2-parent-source-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\mean61-mean2-parent-source-v2",
+      "kind": "temp",
+      "bytes": 4230202,
+      "files": 102,
+      "reparse": [],
+      "source_ref": "d824eb4cc539adebe108031d6382b1ad5ab46b65",
+      "recipe": "Six unexecuted original mean2 source parents of same new explicit AGE input tables; no compiler/model"
+    },
+    {
+      "resource": "mean61-source-preflight-v8",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\mean61-source-preflight-v8",
+      "kind": "temp",
+      "bytes": 4308831,
+      "files": 108,
+      "reparse": [],
+      "source_ref": "70ee2fbc4118734c701b1e3c3979fccede2fd546",
+      "recipe": "Frozen current six actual generated-source contracts for literal build reuse after validator-only compatibility change; zero compiler/model"
+    },
+    {
+      "resource": "mean61-prior60-source-v7",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\mean61-prior60-source-v7",
+      "kind": "temp",
+      "bytes": 1929485,
+      "files": 44,
+      "reparse": [],
+      "source_ref": "70ee2fbc4118734c701b1e3c3979fccede2fd546",
+      "recipe": "Frozen actual water60 source/provider contracts; zero compiler/model"
+    },
+    {
+      "resource": "m61ag0restv1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m61ag0restv1",
+      "kind": "build",
+      "bytes": 10653561,
+      "files": 158,
+      "reparse": [],
+      "source_ref": "70ee2fbc4118734c701b1e3c3979fccede2fd546",
+      "recipe": "Two remaining AGE ordinary/log81 O0 four-day and cold2to4 after passed real provider A and first O2 native/public/cache B"
+    },
+    {
+      "resource": "m61ag2restv1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m61ag2restv1",
+      "kind": "build",
+      "bytes": 4865149,
+      "files": 79,
+      "reparse": [],
+      "source_ref": "70ee2fbc4118734c701b1e3c3979fccede2fd546",
+      "recipe": "Remaining AGE log81 O2 four-day and cold2to4 after passed first ordinary O2 numerical/cache/public B"
+    },
+    {
+      "resource": "m61-independent-read-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m61-independent-read-v1",
+      "kind": "temp",
+      "bytes": 156638195,
+      "files": 384,
+      "reparse": [],
+      "source_ref": "0e543d855b429540f69e2f696c5187d7bbac1443",
+      "recipe": "Read only retained native bytes and original output; zero model/compiler calls"
+    },
+    {
+      "resource": "m61-linux-pack-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m61-linux-pack-v1",
+      "kind": "temp",
+      "bytes": 8104757,
+      "files": 4,
+      "reparse": [],
+      "source_ref": "4df08e09c08554c8797963f8d8e6cbbad2510626",
+      "recipe": "Byte-part original CI ZIPs; exact member SHA and original API HTTP log custody; no model runs"
+    },
+    {
+      "resource": "m61-git-science-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m61-git-science-v1",
+      "kind": "temp",
+      "bytes": 144578353,
+      "files": 352,
+      "reparse": [],
+      "source_ref": "c53af6647577cbcfa447e4b1c820d9ed7b6bdbf2",
+      "recipe": "Independent actual Git archive primary native budget and interface reads; zero model compiler calls"
+    },
+    {
+      "resource": "m61-native-theta-win-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m61-native-theta-win-v1",
+      "kind": "temp",
+      "bytes": 23568711,
+      "files": 33,
+      "reparse": [],
+      "source_ref": "c53af6647577cbcfa447e4b1c820d9ed7b6bdbf2",
+      "recipe": "Compile only a read-only main against unchanged actual model objects, restore existing days 1 2 4, zero dynamic model days"
+    },
+    {
+      "resource": "m61-native-theta-win-v3",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m61-native-theta-win-v3",
+      "kind": "temp",
+      "bytes": 2185845,
+      "files": 3,
+      "reparse": [],
+      "source_ref": "c53af6647577cbcfa447e4b1c820d9ed7b6bdbf2",
+      "recipe": "Read-only native theta observer; original host EOL recovery, zero previous compiler/model calls"
+    },
+    {
+      "resource": "m61-theta-retain-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m61-theta-retain-v1",
+      "kind": "temp",
+      "bytes": 2895244,
+      "files": 2,
+      "reparse": [],
+      "source_ref": "f2cf7aa743202f4190489a852a168f39d3afde10",
+      "recipe": "Retain two exact original zero-day Ubuntu native witness artifacts and terminal HTTP custody in Git"
+    },
+    {
+      "resource": "m61-win-theta-science-pack-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m61-win-theta-science-pack-v1",
+      "kind": "temp",
+      "bytes": 47862927,
+      "files": 59,
+      "reparse": [],
+      "source_ref": "c53af6647577cbcfa447e4b1c820d9ed7b6bdbf2",
+      "recipe": "Preserve raw Windows zero-day native witnesses and compiled observer closure plus all independent original reader/failure records in Git; streaming ZIP"
+    },
+    {
+      "resource": "m61-current-source-closures-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m61-current-source-closures-v1",
+      "kind": "temp",
+      "bytes": 4308831,
+      "files": 108,
+      "reparse": [],
+      "source_ref": "c53af6647577cbcfa447e4b1c820d9ed7b6bdbf2",
+      "recipe": "Current candidate source-only6 real generated interfaces and exact parent/provider/input/policy proof; zero compiler/model"
+    },
+    {
+      "resource": "m61-qualified-science-pack-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m61-qualified-science-pack-v1",
+      "kind": "temp",
+      "bytes": 5598437,
+      "files": 3,
+      "reparse": [],
+      "source_ref": "c53af6647577cbcfa447e4b1c820d9ed7b6bdbf2",
+      "recipe": "Compact immutable qualified61 independent methods parent admission source inverse and exact receipt; no model/compiler replay"
+    },
+    {
+      "resource": "m62gw0a1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m62gw0a1",
+      "kind": "build",
+      "bytes": 4893546,
+      "files": 63,
+      "reparse": [],
+      "source_ref": "c9eb4e278601230e0f4bf6b64ceb789090e46ed4",
+      "recipe": "Fresh selected read-only thermal finite-state guard O0 water analytical build only; then original native ABI genuine/cache controls; no model campaign"
+    },
+    {
+      "resource": "m62gr2n1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m62gr2n1",
+      "kind": "build",
+      "bytes": 4709869,
+      "files": 72,
+      "reparse": [],
+      "source_ref": "c9eb4e278601230e0f4bf6b64ceb789090e46ed4",
+      "recipe": "Fresh selected read-only thermal finite-state guard O2 reactive numerical build only; original native numeric NaN and genuine ABI boundaries, no campaign replay"
+    },
+    {
+      "resource": "m62custody-index-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m62custody-index-v1",
+      "kind": "temp",
+      "bytes": 32108156,
+      "files": 12,
+      "reparse": [],
+      "source_ref": "18e28458118a3168810b445cddbfa71d78407097",
+      "recipe": "temporary alternate Git index to preserve original Ubuntu artifacts without modifying scientific identities"
+    },
+    {
+      "resource": "m63-custody-index-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m63-custody-index-v1",
+      "kind": "temp",
+      "bytes": 21491592,
+      "files": 8,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "m63-ubuntu-O2-independent-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m63-ubuntu-O2-independent-v1",
+      "kind": "temp",
+      "bytes": 5990779,
+      "files": 12,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "m63-ubuntu-O0-independent-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m63-ubuntu-O0-independent-v1",
+      "kind": "temp",
+      "bytes": 84294006,
+      "files": 200,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "m63-ubuntu-O2-independent-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m63-ubuntu-O2-independent-v2",
+      "kind": "temp",
+      "bytes": 84294031,
+      "files": 200,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "m63-windows-O0-independent-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m63-windows-O0-independent-v1",
+      "kind": "temp",
+      "bytes": 84309983,
+      "files": 200,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "m63-windows-O2-independent-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m63-windows-O2-independent-v1",
+      "kind": "temp",
+      "bytes": 84310589,
+      "files": 200,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "m63-admission-index-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m63-admission-index-v1",
+      "kind": "temp",
+      "bytes": 8073827,
+      "files": 3,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "m64-custody-index-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m64-custody-index-v1",
+      "kind": "temp",
+      "bytes": 29715107,
+      "files": 11,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "m64-ubuntu-O0-science-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m64-ubuntu-O0-science-v1",
+      "kind": "temp",
+      "bytes": 240833359,
+      "files": 560,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "m64-windows-O0-science-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m64-windows-O0-science-v1",
+      "kind": "temp",
+      "bytes": 204724204,
+      "files": 472,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "m64-ubuntu-O2-science-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m64-ubuntu-O2-science-v1",
+      "kind": "temp",
+      "bytes": 240833355,
+      "files": 560,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "m64-retained-Windows-O0-science-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m64-retained-Windows-O0-science-v1",
+      "kind": "temp",
+      "bytes": 240880709,
+      "files": 560,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "m64-windows-O2-science-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m64-windows-O2-science-v1",
+      "kind": "temp",
+      "bytes": 240883866,
+      "files": 560,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "m65-source-controls-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m65-source-controls-v1",
+      "kind": "temp",
+      "bytes": 90602048,
+      "files": 800,
+      "reparse": [],
+      "source_ref": "814f522c2af88a95a950f289e98828d4ab2041c8",
+      "recipe": "mean7_thermal_boundary65_inputs exact accepted64 input members and explicitly unexecuted mean2 baseline copies"
+    },
+    {
+      "resource": "m65-retained-Windows-O0-science-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m65-retained-Windows-O0-science-v2",
+      "kind": "temp",
+      "bytes": 481896404,
+      "files": 1120,
+      "reparse": [],
+      "source_ref": "1d264ef8d2c32c3571db21809782a7b52555663e",
+      "recipe": "Independent actual retained Git65 completed eighty-context Windows ledger/native/temperature/object/cold read; zero compiler/model replay"
+    },
+    {
+      "resource": "m65-retained-Windows-O2-science-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m65-retained-Windows-O2-science-v2",
+      "kind": "temp",
+      "bytes": 481896311,
+      "files": 1120,
+      "reparse": [],
+      "source_ref": "82238c4fa2f9a825b44711f166805e6c3732650b",
+      "recipe": "Independent actual retained Git65 completed eighty-context Windows ledger/native/temperature/object/cold read; zero compiler/model replay"
+    },
+    {
+      "resource": "m66-retained-B10-science-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m66-retained-B10-science-v1",
+      "kind": "temp",
+      "bytes": 6046904,
+      "files": 12,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "m66-retained-B10-science-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m66-retained-B10-science-v2",
+      "kind": "temp",
+      "bytes": 60422411,
+      "files": 144,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "m70-complementary-custody-index-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m70-complementary-custody-index-v1",
+      "kind": "temp",
+      "bytes": 53593475,
+      "files": 19,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "m70-cohort-7-water-type2-file-O2-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\m70-cohort-7-water-type2-file-O2-v1",
+      "kind": "build",
+      "bytes": 4544971,
+      "files": 62,
+      "reparse": [],
+      "source_ref": "66838b4d2c3f4a96ae3d79823d3b3ba8808e4a53",
+      "recipe": "mean7_irrigation70_windows_cohort.py selected original fixed-event primary/cold or readonly object witness; exact persisted recipe and flags in BUILD"
+    },
+    {
+      "resource": "release06-canonical-package-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-canonical-package-v1",
+      "kind": "temp",
+      "bytes": 14761619,
+      "files": 1225,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "release06-clean-provider-O2-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-provider-O2-v1",
+      "kind": "build",
+      "bytes": 11186486,
+      "files": 612,
+      "reparse": [],
+      "source_ref": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
+      "recipe": "Exact canonical source package; documented run_water.py --no-macro-release --prepare-sources; no model periods"
+    },
+    {
+      "resource": "release06-clean-grass-O2-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-grass-O2-v1",
+      "kind": "build",
+      "bytes": 3744066,
+      "files": 40,
+      "reparse": [],
+      "source_ref": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
+      "recipe": "Clean canonical package documented Grassgrowth build/run/restart; original source provider release06-clean-provider-O2-v1/provider"
+    },
+    {
+      "resource": "release06-clean-hupsel-O2-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-hupsel-O2-v1",
+      "kind": "build",
+      "bytes": 4544596,
+      "files": 62,
+      "reparse": [],
+      "source_ref": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
+      "recipe": "Documented exact canonical package build/full run/cold restart O2; release06-named-clean-route-v1.py"
+    },
+    {
+      "resource": "release06-clean-saltfarm-O2-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-saltfarm-O2-v1",
+      "kind": "build",
+      "bytes": 4884770,
+      "files": 64,
+      "reparse": [],
+      "source_ref": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
+      "recipe": "Documented exact canonical package build/full run/cold restart O2; release06-named-clean-route-v1.py"
+    },
+    {
+      "resource": "release06-generic-hupsel-O2-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-generic-hupsel-O2-v1",
+      "kind": "build",
+      "bytes": 4723688,
+      "files": 88,
+      "reparse": [],
+      "source_ref": "c53af6647577cbcfa447e4b1c820d9ed7b6bdbf2",
+      "recipe": "run_project.py original Hupsel build; unchanged generic reader/kernel, original TSPACK and output; qualification pending"
+    },
+    {
+      "resource": "release06-generic-grass-O2-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-generic-grass-O2-v1",
+      "kind": "build",
+      "bytes": 1481,
+      "files": 2,
+      "reparse": [],
+      "source_ref": "c53af6647577cbcfa447e4b1c820d9ed7b6bdbf2",
+      "recipe": "New original-project CLI on unchanged original Grassgrowth inputs; source build first, qualification pending"
+    },
+    {
+      "resource": "release06-generic-grass-O2-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-generic-grass-O2-v2",
+      "kind": "build",
+      "bytes": 4418445,
+      "files": 62,
+      "reparse": [],
+      "source_ref": "c53af6647577cbcfa447e4b1c820d9ed7b6bdbf2",
+      "recipe": "Original Grassgrowth generic route after inactive SWBR output guard correction; original inputs unchanged"
+    },
+    {
+      "resource": "release06-clean-matrix-Windows-O0-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1",
+      "kind": "build",
+      "bytes": 114105115,
+      "files": 1018,
+      "reparse": [],
+      "source_ref": "4c865b68cf64da26b1bcdd5675e9a0fe2aff07a3",
+      "recipe": "python -B tools/solute/qualify_practical_release06.py --optimization O0 --output proof; original provider O2, generated donor/kernel O0, full periods/native/ledger/rollback"
+    },
+    {
+      "resource": "release06-source-package-4c865b-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-source-package-4c865b-v1",
+      "kind": "temp",
+      "bytes": 3466253,
+      "files": 2,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "release06-source-package-820f31-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-source-package-820f31-v1",
+      "kind": "temp",
+      "bytes": 27925383,
+      "files": 3201,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "release06-hupsel-O0-evidence-reader-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-hupsel-O0-evidence-reader-v1",
+      "kind": "temp",
+      "bytes": 28958977,
+      "files": 110,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "release06-saltfarm-Windows-O0-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-saltfarm-Windows-O0-v2",
+      "kind": "build",
+      "bytes": 80446817,
+      "files": 222,
+      "reparse": [],
+      "source_ref": "820f3192bf5712bc3cfd5863357d44f4910d2daf",
+      "recipe": "Clean source package 6057d85d; qualify_practical_release06.py --optimization O0 --projects saltfarm --reference verified original provider; original provider O2"
+    },
+    {
+      "resource": "release06-custody-index-v3",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-custody-index-v3",
+      "kind": "temp",
+      "bytes": 2803897,
+      "files": 1,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "release06-custody-index-v4",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-custody-index-v4",
+      "kind": "temp",
+      "bytes": 2807081,
+      "files": 1,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "release06-current-source-admission-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-current-source-admission-v1",
+      "kind": "temp",
+      "bytes": 151100784,
+      "files": 10,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "release06-current-source-admission-v2",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-current-source-admission-v2",
+      "kind": "temp",
+      "bytes": 151100784,
+      "files": 10,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "release06-documentation-check-v1",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-documentation-check-v1",
+      "kind": "temp",
+      "bytes": 131423597,
+      "files": 1902,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    },
+    {
+      "resource": "release06-current-source-admission-v3",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-current-source-admission-v3",
+      "kind": "temp",
+      "bytes": 151100784,
+      "files": 10,
+      "reparse": [],
+      "source_ref": null,
+      "recipe": null
+    }
+  ],
+  "total_files": 95961,
+  "total_bytes": 10942724031
+}

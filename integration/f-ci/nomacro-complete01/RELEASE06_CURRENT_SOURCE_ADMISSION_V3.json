@@ -1,0 +1,911 @@
+{
+  "status": "CURRENT_PRACTICAL_NONMACRO_SOURCE_FULL_PERIOD_NATIVE_OUTPUT_MASS_AND_TRANSACTION_QUALIFICATION_PASS",
+  "current_source": {
+    "actual_head": "f64c88018a1c4143e8118c8532ab089bad054e67",
+    "actual_tree": "c94a7e9a0d9f9b05666b2753f9fa59048ee4a6c8",
+    "source_anchor": "7bfb25ef65f6b7e3448f4ba7a8f5a0a025ecc1f5",
+    "canonical_parent": "1efcbdac76287ab4f680b3b2e4e3211af7e57b49",
+    "package_source": "820f3192bf5712bc3cfd5863357d44f4910d2daf",
+    "production_SRC": "9e246577a1246a7d97f18cefd06d4b7f48cea169",
+    "materialized_files_read": 17915,
+    "actual_working_metadata": {
+      "actual_directory_scans": 419,
+      "actual_cached_metadata_entries": 18333,
+      "materialized_regular_files": 17915,
+      "observed_absent_skip_worktree_files": 3469,
+      "actual_metadata_read_from_current_filesystem": true,
+      "filesystem_or_source_namespace_projected": false
+    },
+    "predecessor_owner_bodies_preserved": true,
+    "source_or_HEAD_projected": false
+  },
+  "predecessor": {
+    "original_HTTP_sha256": "6dbe6c6f1905f04781b54c6fb2d0c07ff5b640cc33a6ac20034ba458ad4d28b6",
+    "actual_predecessor_head": "3e01601bf3af7cc96db49d91876a5edc426bc7b0",
+    "accepted_parent": "1efcbdac76287ab4f680b3b2e4e3211af7e57b49",
+    "previous_source_receipt_read_at_actual_original_HEAD": true,
+    "prior_whole_source_owner_reexecuted": false,
+    "whole_scientific_equivalence": "NOT_QUALIFIED"
+  },
+  "portable_independent_reads": [
+    {
+      "host": "ubuntu",
+      "optimization": "O2",
+      "artifact_sha256": "ab67fac3981c06981bbd37a5bf0d55ea3a0e3a30c847cc1035e79f4e3241afe1",
+      "applications": [
+        {
+          "project": "grass",
+          "days": 1827,
+          "optimization": "O2",
+          "independent_full": {
+            "actual_rows_sha256": "6d7fd1c7170356782d6ae37895b865168d156abfe6a6bf1a0f12016a721cc1d9",
+            "water_daily_max_cm": "6.065593187549073E-14",
+            "water_prefix_max_cm": "1.8349761817849073E-13",
+            "solute_daily_max_mg_cm2": "0",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/grass-full/kernel.stdout",
+                "sha256": "c90611326ed5ff3ded5f2a6b2fec51fa2b385e35e03657415ba0237a7f5d234f"
+              },
+              {
+                "member": "release06-proof/grass-full/original/donor.stdout",
+                "sha256": "93d1f0cf9ce8bbeac88a0abf79c2c2ce3fda814d6024c1fb57a66dc403e5edac"
+              },
+              {
+                "member": "release06-proof/grass-full/original/swap.log",
+                "sha256": "3092e9106a0ed69050d4a566aaba3294f3a4d73b0faf972fe1c86dfbf002ba28"
+              },
+              {
+                "member": "release06-proof/grass-full/original/swap.wrn",
+                "sha256": "0cbd169417d07ba9118680b340632e932e8b3615cdc49c0ed57679bdf6305b41"
+              }
+            ]
+          },
+          "independent_cold": {
+            "actual_rows_sha256": "c9c4c0b4c986aaa2c75fa33fc7f4823b7aa9a819da63dfbbf057310762377f4c",
+            "water_daily_max_cm": "6.065593187549073E-14",
+            "water_prefix_max_cm": "1.7012404957549073E-13",
+            "solute_daily_max_mg_cm2": "0",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/grass-cold/kernel.stdout",
+                "sha256": "89bc6e8eeb22c8b5c5b0a4bff11107c36ce2ca9ed5a509e37efc758d53c957ec"
+              },
+              {
+                "member": "release06-proof/grass-cold/original/donor.stdout",
+                "sha256": "778fe84c3814c14980c8824d6f65ef778f24148ef58fcc58cd39f97d9effc421"
+              },
+              {
+                "member": "release06-proof/grass-cold/original/swap.log",
+                "sha256": "64c738962277dc7ec48ab7a79d6294ffe9bfa1dd295f16a756a43531b6f15916"
+              },
+              {
+                "member": "release06-proof/grass-cold/original/swap.wrn",
+                "sha256": "f49d404b068b8df046f2b45d1d5fda3a9907e29362a02f48618f0f2deeece6a1"
+              }
+            ]
+          },
+          "entire_physical_suffix_exact": true,
+          "entire_native_endpoint_exact": true,
+          "nonempty_original_outputs": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1825,
+              "kind": "original_ASCII"
+            }
+          },
+          "actual_four_private_trial_native_replays_and_public_recovery_exact": true,
+          "actual_BUILD_sha256": "b8e1ed8ea379e0791016d77b754c1ed67e997cd7811c6eb76a113bf43ce3415a"
+        },
+        {
+          "project": "hupsel",
+          "days": 1096,
+          "optimization": "O2",
+          "independent_full": {
+            "actual_rows_sha256": "eb5d4b4200adf4e885b6efacf5fe2f005318e96531fb13a996bf474a0153b909",
+            "water_daily_max_cm": "9.996976916E-11",
+            "water_prefix_max_cm": "2.664872186250000000000000000E-10",
+            "solute_daily_max_mg_cm2": "2.656039276E-13",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/hupsel-full/kernel.stdout",
+                "sha256": "41c5de4d3efada84c5b32f13ff061b4e70bccc958344a8bbd8d7e567f39593f1"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/donor.stdout",
+                "sha256": "da48054b7105b69c74c4db430da46caa3791ea1fd3a73ec34bca63ae01aa9c30"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/swap.log",
+                "sha256": "0938bad325951a67f3cb6fcccc645d2475f5dc5f24c8f8fac4f431072160df06"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/swap.wrn",
+                "sha256": "678f155eb46427000f060121bab4b22122a163160665a673f5b7afc901c65567"
+              }
+            ]
+          },
+          "independent_cold": {
+            "actual_rows_sha256": "df1777aeba9faaf31eebfa8fff570ac20e7df28c34d047bc4e40a96a5c50a2e9",
+            "water_daily_max_cm": "9.996976916E-11",
+            "water_prefix_max_cm": "2.664695882250000000000000000E-10",
+            "solute_daily_max_mg_cm2": "2.656039276E-13",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/hupsel-cold/kernel.stdout",
+                "sha256": "219dd0bd725f74ff2ee6651c84ab4ce145b1b2baa09a4684cbc27e366f81d24e"
+              },
+              {
+                "member": "release06-proof/hupsel-cold/original/donor.stdout",
+                "sha256": "eee3b1279cd8c3bad1ab1622c8e63a41679431691a58d93559d9e40b9028f0a0"
+              },
+              {
+                "member": "release06-proof/hupsel-cold/original/swap.log",
+                "sha256": "bd4b8a698a8612730a65718ca8994d3884450faa5e74f31c36ec2c96d3f860d7"
+              },
+              {
+                "member": "release06-proof/hupsel-cold/original/swap.wrn",
+                "sha256": "678f155eb46427000f060121bab4b22122a163160665a673f5b7afc901c65567"
+              }
+            ]
+          },
+          "entire_physical_suffix_exact": true,
+          "entire_native_endpoint_exact": true,
+          "nonempty_original_outputs": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 36,
+              "kind": "original_ASCII"
+            }
+          },
+          "actual_four_private_trial_native_replays_and_public_recovery_exact": true,
+          "actual_BUILD_sha256": "b53b549e968ddbc04cdeb20e9515006f0ccbcf88b7afdaf4b07d4be51928e628"
+        },
+        {
+          "project": "saltfarm",
+          "days": 1461,
+          "optimization": "O2",
+          "independent_full": {
+            "actual_rows_sha256": "7a579d4202344611f54fa82def8892530d8b2c535975368c96ee7cc80f5c0815",
+            "water_daily_max_cm": "5.1042634E-11",
+            "water_prefix_max_cm": "2.091048603282827652402319300E-8",
+            "solute_daily_max_mg_cm2": "7.75956E-12",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/saltfarm-full/kernel.stdout",
+                "sha256": "64592cb69ad4599cd9cb836fa4ab66a6f6f056041a9a3f14e446b6ec4cb50928"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/donor.stdout",
+                "sha256": "be7f8a9108db5a4ee546d96d3350d868637dd13a0eb85c4f497098cb33f9ca1d"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/swap.log",
+                "sha256": "21c8226faf96de60448473651a0dbbc860b0a8ec917fd60f1105062645f241cf"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/swap.wrn",
+                "sha256": "678f155eb46427000f060121bab4b22122a163160665a673f5b7afc901c65567"
+              }
+            ]
+          },
+          "independent_cold": {
+            "actual_rows_sha256": "97bb6eeefe503b5cf84e873edb3a6724275a8dedac39dea900c74b4574000af6",
+            "water_daily_max_cm": "5.1042634E-11",
+            "water_prefix_max_cm": "2.081777437582827652402319300E-8",
+            "solute_daily_max_mg_cm2": "7.75956E-12",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/saltfarm-cold/kernel.stdout",
+                "sha256": "d0be9927c1df8de9a724d126a90fcd938be032530c12279a867b0644520730bb"
+              },
+              {
+                "member": "release06-proof/saltfarm-cold/original/donor.stdout",
+                "sha256": "ac18b5eb910b788a2c1f7c9ac7717fd6cc94fe1ca1724a244f1321bd6e33b82e"
+              },
+              {
+                "member": "release06-proof/saltfarm-cold/original/swap.log",
+                "sha256": "e90b95b1fb8055194c5cb5e8736a3a2711e4338840a832537477036a10a0db71"
+              },
+              {
+                "member": "release06-proof/saltfarm-cold/original/swap.wrn",
+                "sha256": "678f155eb46427000f060121bab4b22122a163160665a673f5b7afc901c65567"
+              }
+            ]
+          },
+          "entire_physical_suffix_exact": true,
+          "entire_native_endpoint_exact": true,
+          "nonempty_original_outputs": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1459,
+              "kind": "original_ASCII"
+            }
+          },
+          "actual_four_private_trial_native_replays_and_public_recovery_exact": true,
+          "actual_BUILD_sha256": "3f0d540be8da290027ac2765609376dc5b0b813b444406d43b5f0bac7fe47df1"
+        }
+      ]
+    },
+    {
+      "host": "ubuntu",
+      "optimization": "O0",
+      "artifact_sha256": "49fe58ed563db15bdd82e0b46eb73e81dbbed7d7657fe80aaa281a9e37c14875",
+      "applications": [
+        {
+          "project": "grass",
+          "days": 1827,
+          "optimization": "O0",
+          "independent_full": {
+            "actual_rows_sha256": "6d7fd1c7170356782d6ae37895b865168d156abfe6a6bf1a0f12016a721cc1d9",
+            "water_daily_max_cm": "6.065593187549073E-14",
+            "water_prefix_max_cm": "1.8349761817849073E-13",
+            "solute_daily_max_mg_cm2": "0",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/grass-full/kernel.stdout",
+                "sha256": "c90611326ed5ff3ded5f2a6b2fec51fa2b385e35e03657415ba0237a7f5d234f"
+              },
+              {
+                "member": "release06-proof/grass-full/original/donor.stdout",
+                "sha256": "93d1f0cf9ce8bbeac88a0abf79c2c2ce3fda814d6024c1fb57a66dc403e5edac"
+              },
+              {
+                "member": "release06-proof/grass-full/original/swap.log",
+                "sha256": "1f0fe4221e9928e2f54bafd7d4b929aa9bc6173f0e91bc6b72d9002939610d9b"
+              },
+              {
+                "member": "release06-proof/grass-full/original/swap.wrn",
+                "sha256": "0cbd169417d07ba9118680b340632e932e8b3615cdc49c0ed57679bdf6305b41"
+              }
+            ]
+          },
+          "independent_cold": {
+            "actual_rows_sha256": "c9c4c0b4c986aaa2c75fa33fc7f4823b7aa9a819da63dfbbf057310762377f4c",
+            "water_daily_max_cm": "6.065593187549073E-14",
+            "water_prefix_max_cm": "1.7012404957549073E-13",
+            "solute_daily_max_mg_cm2": "0",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/grass-cold/kernel.stdout",
+                "sha256": "89bc6e8eeb22c8b5c5b0a4bff11107c36ce2ca9ed5a509e37efc758d53c957ec"
+              },
+              {
+                "member": "release06-proof/grass-cold/original/donor.stdout",
+                "sha256": "778fe84c3814c14980c8824d6f65ef778f24148ef58fcc58cd39f97d9effc421"
+              },
+              {
+                "member": "release06-proof/grass-cold/original/swap.log",
+                "sha256": "1d2f273794adf68fdd5335808fd11f94d358f4396be50b5e903403f07b3c0793"
+              },
+              {
+                "member": "release06-proof/grass-cold/original/swap.wrn",
+                "sha256": "f49d404b068b8df046f2b45d1d5fda3a9907e29362a02f48618f0f2deeece6a1"
+              }
+            ]
+          },
+          "entire_physical_suffix_exact": true,
+          "entire_native_endpoint_exact": true,
+          "nonempty_original_outputs": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1825,
+              "kind": "original_ASCII"
+            }
+          },
+          "actual_four_private_trial_native_replays_and_public_recovery_exact": true,
+          "actual_BUILD_sha256": "06ec2daa7030ea7633baa824369c228557f74a53e843ef29c2d453bb4a1634d6"
+        },
+        {
+          "project": "hupsel",
+          "days": 1096,
+          "optimization": "O0",
+          "independent_full": {
+            "actual_rows_sha256": "eb5d4b4200adf4e885b6efacf5fe2f005318e96531fb13a996bf474a0153b909",
+            "water_daily_max_cm": "9.996976916E-11",
+            "water_prefix_max_cm": "2.664872186250000000000000000E-10",
+            "solute_daily_max_mg_cm2": "2.656039276E-13",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/hupsel-full/kernel.stdout",
+                "sha256": "41c5de4d3efada84c5b32f13ff061b4e70bccc958344a8bbd8d7e567f39593f1"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/donor.stdout",
+                "sha256": "da48054b7105b69c74c4db430da46caa3791ea1fd3a73ec34bca63ae01aa9c30"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/swap.log",
+                "sha256": "d53f4ae8aac37fc34efb2a0fe74d96bc93d672ff71c0dca6d04a92860972f806"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/swap.wrn",
+                "sha256": "678f155eb46427000f060121bab4b22122a163160665a673f5b7afc901c65567"
+              }
+            ]
+          },
+          "independent_cold": {
+            "actual_rows_sha256": "df1777aeba9faaf31eebfa8fff570ac20e7df28c34d047bc4e40a96a5c50a2e9",
+            "water_daily_max_cm": "9.996976916E-11",
+            "water_prefix_max_cm": "2.664695882250000000000000000E-10",
+            "solute_daily_max_mg_cm2": "2.656039276E-13",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/hupsel-cold/kernel.stdout",
+                "sha256": "219dd0bd725f74ff2ee6651c84ab4ce145b1b2baa09a4684cbc27e366f81d24e"
+              },
+              {
+                "member": "release06-proof/hupsel-cold/original/donor.stdout",
+                "sha256": "eee3b1279cd8c3bad1ab1622c8e63a41679431691a58d93559d9e40b9028f0a0"
+              },
+              {
+                "member": "release06-proof/hupsel-cold/original/swap.log",
+                "sha256": "044f9ac82c99dca8fe4504d98aa4036a1f1d540007759f470685b9fcf7172e54"
+              },
+              {
+                "member": "release06-proof/hupsel-cold/original/swap.wrn",
+                "sha256": "678f155eb46427000f060121bab4b22122a163160665a673f5b7afc901c65567"
+              }
+            ]
+          },
+          "entire_physical_suffix_exact": true,
+          "entire_native_endpoint_exact": true,
+          "nonempty_original_outputs": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 36,
+              "kind": "original_ASCII"
+            }
+          },
+          "actual_four_private_trial_native_replays_and_public_recovery_exact": true,
+          "actual_BUILD_sha256": "0c02218841e8104ac1e83b2fa594757e2875ba215a3a696cd7d80877332231ee"
+        },
+        {
+          "project": "saltfarm",
+          "days": 1461,
+          "optimization": "O0",
+          "independent_full": {
+            "actual_rows_sha256": "7a579d4202344611f54fa82def8892530d8b2c535975368c96ee7cc80f5c0815",
+            "water_daily_max_cm": "5.1042634E-11",
+            "water_prefix_max_cm": "2.091048603282827652402319300E-8",
+            "solute_daily_max_mg_cm2": "7.75956E-12",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/saltfarm-full/kernel.stdout",
+                "sha256": "64592cb69ad4599cd9cb836fa4ab66a6f6f056041a9a3f14e446b6ec4cb50928"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/donor.stdout",
+                "sha256": "be7f8a9108db5a4ee546d96d3350d868637dd13a0eb85c4f497098cb33f9ca1d"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/swap.log",
+                "sha256": "feb78799ce421834901d60c4ec768043519b4d9297fd6c63b407e0eeb99cd99c"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/swap.wrn",
+                "sha256": "678f155eb46427000f060121bab4b22122a163160665a673f5b7afc901c65567"
+              }
+            ]
+          },
+          "independent_cold": {
+            "actual_rows_sha256": "97bb6eeefe503b5cf84e873edb3a6724275a8dedac39dea900c74b4574000af6",
+            "water_daily_max_cm": "5.1042634E-11",
+            "water_prefix_max_cm": "2.081777437582827652402319300E-8",
+            "solute_daily_max_mg_cm2": "7.75956E-12",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/saltfarm-cold/kernel.stdout",
+                "sha256": "d0be9927c1df8de9a724d126a90fcd938be032530c12279a867b0644520730bb"
+              },
+              {
+                "member": "release06-proof/saltfarm-cold/original/donor.stdout",
+                "sha256": "ac18b5eb910b788a2c1f7c9ac7717fd6cc94fe1ca1724a244f1321bd6e33b82e"
+              },
+              {
+                "member": "release06-proof/saltfarm-cold/original/swap.log",
+                "sha256": "14a2cd57ac9514e46a74ea0c114048ec9418d59740f8f80a950a31d8a2e809cb"
+              },
+              {
+                "member": "release06-proof/saltfarm-cold/original/swap.wrn",
+                "sha256": "678f155eb46427000f060121bab4b22122a163160665a673f5b7afc901c65567"
+              }
+            ]
+          },
+          "entire_physical_suffix_exact": true,
+          "entire_native_endpoint_exact": true,
+          "nonempty_original_outputs": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1459,
+              "kind": "original_ASCII"
+            }
+          },
+          "actual_four_private_trial_native_replays_and_public_recovery_exact": true,
+          "actual_BUILD_sha256": "35ede6280bf89516648d3dac77212cee7cf5c696c7f8c68ec6f113aaa5d38019"
+        }
+      ]
+    },
+    {
+      "host": "windows",
+      "optimization": "O2",
+      "artifact_sha256": "dedcc10b8e9dba760f719f9fb77ea225c7e4f31c2c0e1059104f8247845375fe",
+      "applications": [
+        {
+          "project": "grass",
+          "days": 1827,
+          "optimization": "O2",
+          "independent_full": {
+            "actual_rows_sha256": "42e03276f80015e848399f2485230324e2a8ff39f829ed31c3764e32545a5333",
+            "water_daily_max_cm": "6.081593187549073E-14",
+            "water_prefix_max_cm": "1.8573372273249073E-13",
+            "solute_daily_max_mg_cm2": "0",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/grass-full/kernel.stdout",
+                "sha256": "5b85625aa173a474606b65f035918e1d9425a73341b195d771cfa2dc9ed58c1b"
+              },
+              {
+                "member": "release06-proof/grass-full/original/donor.stdout",
+                "sha256": "b23154b87355d5cd438bc151237cece484fe72c183168291fb2825dae7fb4827"
+              },
+              {
+                "member": "release06-proof/grass-full/original/swap.log",
+                "sha256": "a7e3c71bdc7fa221bafd9b0201c2f9ee9a7b79e58ea1697832bf7fe0cbf78c2b"
+              },
+              {
+                "member": "release06-proof/grass-full/original/swap.wrn",
+                "sha256": "8d356facb864ff5e1d8f99a13a355d60d463d9ce6246e54f6eec7a9b7855fc53"
+              }
+            ]
+          },
+          "independent_cold": {
+            "actual_rows_sha256": "4739f415b381d9fcc5e264e17654592b82842133b2dabb3980ad93c7bdbcab4c",
+            "water_daily_max_cm": "6.081593187549073E-14",
+            "water_prefix_max_cm": "1.7257862067549073E-13",
+            "solute_daily_max_mg_cm2": "0",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/grass-cold/kernel.stdout",
+                "sha256": "4f898d6710695d6730553ca3805e3484c188e6573556936090cc52efe182d09e"
+              },
+              {
+                "member": "release06-proof/grass-cold/original/donor.stdout",
+                "sha256": "e57a6693107c61ae27038ffd25778d1661870c9a5bce36a9f41a81ac8eb03d31"
+              },
+              {
+                "member": "release06-proof/grass-cold/original/swap.log",
+                "sha256": "26bbb16c3058f512ef64767562c868c11ad415efa95182eabeb21ca2b72f63d0"
+              },
+              {
+                "member": "release06-proof/grass-cold/original/swap.wrn",
+                "sha256": "61f4be512e322c4bc3e0c89786587e5bbcaa7f2a7d9278a9ccf928c1fa200124"
+              }
+            ]
+          },
+          "entire_physical_suffix_exact": true,
+          "entire_native_endpoint_exact": true,
+          "nonempty_original_outputs": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1825,
+              "kind": "original_ASCII"
+            }
+          },
+          "actual_four_private_trial_native_replays_and_public_recovery_exact": true,
+          "actual_BUILD_sha256": "e95ba4c25fa1a6d5d29f947d11804c2c41113f6d6b1a81af622a1e8489811a1a"
+        },
+        {
+          "project": "hupsel",
+          "days": 1096,
+          "optimization": "O2",
+          "independent_full": {
+            "actual_rows_sha256": "44abda2c7b4507d9f6fd90e656542a730d22947cb15ae42fae752905fccf6a35",
+            "water_daily_max_cm": "9.997020645E-11",
+            "water_prefix_max_cm": "2.664065388180000000000000000E-10",
+            "solute_daily_max_mg_cm2": "2.756036454E-13",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/hupsel-full/kernel.stdout",
+                "sha256": "8c1aad2dc6ac7890d56f1cb4df2a43c014c2bd4e793453c73aa143204d38ca96"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/donor.stdout",
+                "sha256": "d2470d5318ba02a7c8b47e9460d38bae975e568285bbb7c38b0f0b2f4de3c157"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/swap.log",
+                "sha256": "3fc076d7b99f3c9f4e3d58cb425ce34b52e5df539c354fe0c1fa93ea9d847a77"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/swap.wrn",
+                "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+              }
+            ]
+          },
+          "independent_cold": {
+            "actual_rows_sha256": "9c268d35d3ac0b4cbd1fa88f5141a5eae3b9dc732e4cc23e84e29c92c5bda6b8",
+            "water_daily_max_cm": "9.997020645E-11",
+            "water_prefix_max_cm": "2.663860934180000000000000000E-10",
+            "solute_daily_max_mg_cm2": "2.756036454E-13",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/hupsel-cold/kernel.stdout",
+                "sha256": "d4e750bcb8c3830f59a6b652389166ab7fc47fc18a38ba315a39a6c6a78d4e67"
+              },
+              {
+                "member": "release06-proof/hupsel-cold/original/donor.stdout",
+                "sha256": "817136452d7a497e8fcb3421c775276aae2fd9089e41cab0427af89d5ba5e700"
+              },
+              {
+                "member": "release06-proof/hupsel-cold/original/swap.log",
+                "sha256": "ee55bb4bf8fe20da4118373075523d2c49b179b05d49341daac13a6857023ae1"
+              },
+              {
+                "member": "release06-proof/hupsel-cold/original/swap.wrn",
+                "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+              }
+            ]
+          },
+          "entire_physical_suffix_exact": true,
+          "entire_native_endpoint_exact": true,
+          "nonempty_original_outputs": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 36,
+              "kind": "original_ASCII"
+            }
+          },
+          "actual_four_private_trial_native_replays_and_public_recovery_exact": true,
+          "actual_BUILD_sha256": "3997975d007a0a462e6cb5258398cc4bcca4c4c74e4fbb107b267d43f1bc90f0"
+        },
+        {
+          "project": "saltfarm",
+          "days": 1461,
+          "optimization": "O2",
+          "independent_full": {
+            "actual_rows_sha256": "cc94905cfd83901e07c4d4ef6de0d7f5b068dee319dd72547be0d7f448567775",
+            "water_daily_max_cm": "5.1042658E-11",
+            "water_prefix_max_cm": "2.091063765472827652402319300E-8",
+            "solute_daily_max_mg_cm2": "8.3585E-12",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/saltfarm-full/kernel.stdout",
+                "sha256": "e67a90656a67bc1f659a52d9af2a09a60d05ad68f879c8b0be94bdb7f9820561"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/donor.stdout",
+                "sha256": "8a0dc563c61ff911e5301a86d3dd63fb841486554c85b69669ae88106196603b"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/swap.log",
+                "sha256": "bf27b07be053465aa18f00885b91c07ec128f443cafae5fb68ed0b7873744770"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/swap.wrn",
+                "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+              }
+            ]
+          },
+          "independent_cold": {
+            "actual_rows_sha256": "8fba73e2afdea947848970ef9939ecf1e9631132287abb04fe5d66b93bbce7db",
+            "water_daily_max_cm": "5.1042658E-11",
+            "water_prefix_max_cm": "2.081792615472827652402319300E-8",
+            "solute_daily_max_mg_cm2": "8.3585E-12",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/saltfarm-cold/kernel.stdout",
+                "sha256": "48123d349af406127a761f7020d36b6345d0594bc9ff05ad1b6358919434fc58"
+              },
+              {
+                "member": "release06-proof/saltfarm-cold/original/donor.stdout",
+                "sha256": "9444f03990ead94af958adb95d13dcfa2ca78f0fa6cdffdfd3f8c0dd0b4722cc"
+              },
+              {
+                "member": "release06-proof/saltfarm-cold/original/swap.log",
+                "sha256": "8a2951beee11c32356e591a75a798eb6f58fddcf6a2ad3b3e5e8abb0de53f5a4"
+              },
+              {
+                "member": "release06-proof/saltfarm-cold/original/swap.wrn",
+                "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+              }
+            ]
+          },
+          "entire_physical_suffix_exact": true,
+          "entire_native_endpoint_exact": true,
+          "nonempty_original_outputs": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1459,
+              "kind": "original_ASCII"
+            }
+          },
+          "actual_four_private_trial_native_replays_and_public_recovery_exact": true,
+          "actual_BUILD_sha256": "c364f51e60ba2d1eda4ed6851ad4898fb56fe8494640efe0049e90e5454db577"
+        }
+      ]
+    },
+    {
+      "host": "windows",
+      "optimization": "O0",
+      "artifact_sha256": "e5d4974bb5b9f615b0b8f50f8ba2cbc38d189f18f40e5c1f56534d4b02533d98",
+      "applications": [
+        {
+          "project": "grass",
+          "days": 1827,
+          "optimization": "O0",
+          "independent_full": {
+            "actual_rows_sha256": "42e03276f80015e848399f2485230324e2a8ff39f829ed31c3764e32545a5333",
+            "water_daily_max_cm": "6.081593187549073E-14",
+            "water_prefix_max_cm": "1.8573372273249073E-13",
+            "solute_daily_max_mg_cm2": "0",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/grass-full/kernel.stdout",
+                "sha256": "5b85625aa173a474606b65f035918e1d9425a73341b195d771cfa2dc9ed58c1b"
+              },
+              {
+                "member": "release06-proof/grass-full/original/donor.stdout",
+                "sha256": "b23154b87355d5cd438bc151237cece484fe72c183168291fb2825dae7fb4827"
+              },
+              {
+                "member": "release06-proof/grass-full/original/swap.log",
+                "sha256": "decc97d4820759d1793e85515575f079c122a0c798fb58aba97e76f5ccde5a96"
+              },
+              {
+                "member": "release06-proof/grass-full/original/swap.wrn",
+                "sha256": "8d356facb864ff5e1d8f99a13a355d60d463d9ce6246e54f6eec7a9b7855fc53"
+              }
+            ]
+          },
+          "independent_cold": {
+            "actual_rows_sha256": "4739f415b381d9fcc5e264e17654592b82842133b2dabb3980ad93c7bdbcab4c",
+            "water_daily_max_cm": "6.081593187549073E-14",
+            "water_prefix_max_cm": "1.7257862067549073E-13",
+            "solute_daily_max_mg_cm2": "0",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/grass-cold/kernel.stdout",
+                "sha256": "4f898d6710695d6730553ca3805e3484c188e6573556936090cc52efe182d09e"
+              },
+              {
+                "member": "release06-proof/grass-cold/original/donor.stdout",
+                "sha256": "e57a6693107c61ae27038ffd25778d1661870c9a5bce36a9f41a81ac8eb03d31"
+              },
+              {
+                "member": "release06-proof/grass-cold/original/swap.log",
+                "sha256": "b1f73f012b91964826be537188824c42265c3928519670e1ab55ea17257cca78"
+              },
+              {
+                "member": "release06-proof/grass-cold/original/swap.wrn",
+                "sha256": "61f4be512e322c4bc3e0c89786587e5bbcaa7f2a7d9278a9ccf928c1fa200124"
+              }
+            ]
+          },
+          "entire_physical_suffix_exact": true,
+          "entire_native_endpoint_exact": true,
+          "nonempty_original_outputs": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1825,
+              "kind": "original_ASCII"
+            }
+          },
+          "actual_four_private_trial_native_replays_and_public_recovery_exact": true,
+          "actual_BUILD_sha256": "c1e0c54e6862f45c34cf4b9560a5ee6967ebe1176d17459cafcdf209fe379bb1"
+        },
+        {
+          "project": "hupsel",
+          "days": 1096,
+          "optimization": "O0",
+          "independent_full": {
+            "actual_rows_sha256": "44abda2c7b4507d9f6fd90e656542a730d22947cb15ae42fae752905fccf6a35",
+            "water_daily_max_cm": "9.997020645E-11",
+            "water_prefix_max_cm": "2.664065388180000000000000000E-10",
+            "solute_daily_max_mg_cm2": "2.756036454E-13",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/hupsel-full/kernel.stdout",
+                "sha256": "8c1aad2dc6ac7890d56f1cb4df2a43c014c2bd4e793453c73aa143204d38ca96"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/donor.stdout",
+                "sha256": "d2470d5318ba02a7c8b47e9460d38bae975e568285bbb7c38b0f0b2f4de3c157"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/swap.log",
+                "sha256": "a0ea9602ef47bc5891759c903dfaab80534e64c1ff8b75e419584016b10226a2"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/swap.wrn",
+                "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+              }
+            ]
+          },
+          "independent_cold": {
+            "actual_rows_sha256": "9c268d35d3ac0b4cbd1fa88f5141a5eae3b9dc732e4cc23e84e29c92c5bda6b8",
+            "water_daily_max_cm": "9.997020645E-11",
+            "water_prefix_max_cm": "2.663860934180000000000000000E-10",
+            "solute_daily_max_mg_cm2": "2.756036454E-13",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/hupsel-cold/kernel.stdout",
+                "sha256": "d4e750bcb8c3830f59a6b652389166ab7fc47fc18a38ba315a39a6c6a78d4e67"
+              },
+              {
+                "member": "release06-proof/hupsel-cold/original/donor.stdout",
+                "sha256": "817136452d7a497e8fcb3421c775276aae2fd9089e41cab0427af89d5ba5e700"
+              },
+              {
+                "member": "release06-proof/hupsel-cold/original/swap.log",
+                "sha256": "668c1ba3db00fb3fe379b51c83649737ca7b0c0247917571d6d2b223691ecc0e"
+              },
+              {
+                "member": "release06-proof/hupsel-cold/original/swap.wrn",
+                "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+              }
+            ]
+          },
+          "entire_physical_suffix_exact": true,
+          "entire_native_endpoint_exact": true,
+          "nonempty_original_outputs": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 36,
+              "kind": "original_ASCII"
+            }
+          },
+          "actual_four_private_trial_native_replays_and_public_recovery_exact": true,
+          "actual_BUILD_sha256": "2bf4bf419a069923db24a6d606b4566befafb6b89ae7261561b5574713ab67a4"
+        },
+        {
+          "project": "saltfarm",
+          "days": 1461,
+          "optimization": "O0",
+          "independent_full": {
+            "actual_rows_sha256": "cc94905cfd83901e07c4d4ef6de0d7f5b068dee319dd72547be0d7f448567775",
+            "water_daily_max_cm": "5.1042658E-11",
+            "water_prefix_max_cm": "2.091063765472827652402319300E-8",
+            "solute_daily_max_mg_cm2": "8.3585E-12",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/saltfarm-full/kernel.stdout",
+                "sha256": "e67a90656a67bc1f659a52d9af2a09a60d05ad68f879c8b0be94bdb7f9820561"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/donor.stdout",
+                "sha256": "8a0dc563c61ff911e5301a86d3dd63fb841486554c85b69669ae88106196603b"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/swap.log",
+                "sha256": "2a8ac6a37e6ca72f8e9359371bd0466011ac08929c58bf9cf426c6cc24f527ee"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/swap.wrn",
+                "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+              }
+            ]
+          },
+          "independent_cold": {
+            "actual_rows_sha256": "8fba73e2afdea947848970ef9939ecf1e9631132287abb04fe5d66b93bbce7db",
+            "water_daily_max_cm": "5.1042658E-11",
+            "water_prefix_max_cm": "2.081792615472827652402319300E-8",
+            "solute_daily_max_mg_cm2": "8.3585E-12",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/saltfarm-cold/kernel.stdout",
+                "sha256": "48123d349af406127a761f7020d36b6345d0594bc9ff05ad1b6358919434fc58"
+              },
+              {
+                "member": "release06-proof/saltfarm-cold/original/donor.stdout",
+                "sha256": "9444f03990ead94af958adb95d13dcfa2ca78f0fa6cdffdfd3f8c0dd0b4722cc"
+              },
+              {
+                "member": "release06-proof/saltfarm-cold/original/swap.log",
+                "sha256": "24fec6b12fcaee06b8111d3117c8204fa178b9c4de3bf8081ed5e4e0a2c27c56"
+              },
+              {
+                "member": "release06-proof/saltfarm-cold/original/swap.wrn",
+                "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+              }
+            ]
+          },
+          "entire_physical_suffix_exact": true,
+          "entire_native_endpoint_exact": true,
+          "nonempty_original_outputs": {
+            "result_output.csv": {
+              "exact": true,
+              "continuation_records": 1459,
+              "kind": "original_ASCII"
+            }
+          },
+          "actual_four_private_trial_native_replays_and_public_recovery_exact": true,
+          "actual_BUILD_sha256": "cc278766218ee987eee35aba1fa7e3a9e06dd62167b1f759524e35eee0bcd3a0"
+        }
+      ]
+    }
+  ],
+  "current_selector_unit": {
+    "status": "ORIGINAL_WATER_OUTPUT_ABSENT_INACTIVE_SELECTOR_AND_EXPLICIT_REFUSAL_UNIT_PASS",
+    "cases": [
+      {
+        "case": "absent",
+        "accepted": true,
+        "reason": null,
+        "input_sha256": "2f21cc9d269b435a9b20d1072bce6433b945946cd72ebebd5285c67acb2ab196"
+      },
+      {
+        "case": "explicit-zero",
+        "accepted": true,
+        "reason": null,
+        "input_sha256": "41b0fdfc70f3749df6823e3ff6af23946d3465e387ca189920d45b2e9e656ee2"
+      },
+      {
+        "case": "explicit-one",
+        "accepted": false,
+        "reason": "Original output pilot currently excludes SWBR",
+        "input_sha256": "3545dfc869ac1461e9f1dd0634828191196ac45f63e7a873ab662ee809c2cd97"
+      },
+      {
+        "case": "ambiguous",
+        "accepted": false,
+        "reason": "Ambiguous/noninteger process selector: SWBR",
+        "input_sha256": "60d035543a2c633742c6dcb6c09b81817514ccad376ad476eac4471b5ea28c94"
+      },
+      {
+        "case": "malformed",
+        "accepted": false,
+        "reason": "Ambiguous/noninteger process selector: SWBR",
+        "input_sha256": "70c8d124f67861bd64c5f600923d4f40a6d25311d42324ee91c7faa32b6ceb5d"
+      }
+    ],
+    "original_input_unchanged": true,
+    "compiler_executions": 0,
+    "model_executions": 0,
+    "scope": "Output-selector consumer unit checks, not physical qualification"
+  },
+  "source_controls": {
+    "role": "Source validator controls, no physical negative model selections",
+    "refused": [
+      "src/legacy/b1_10_port/headcalc.f90",
+      "app/hybrid_water/daily_host.py",
+      "app/hybrid_water/original_output.py",
+      "tests/macro_integration05/verify.py",
+      "tests/nomacro_drainage/mean7_snow_boundary69_verify.py",
+      ".github/workflows/fci-canonical.yml",
+      "tests/nomacro_drainage/practical_release06_archive.py"
+    ]
+  },
+  "model_executions": 0,
+  "compiler_executions": 0,
+  "canonical_admitted": false,
+  "TECHNICAL_RELEASE_READY": false,
+  "PRACTICAL_FUNCTIONAL_COMPLETE": false,
+  "HISTORICAL_COMPATIBILITY_COMPLETE": false,
+  "SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "remaining_admission": "Actual candidate/PR/canonical gates and final explicit four release decisions"
+}

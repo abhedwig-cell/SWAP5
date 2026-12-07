@@ -1,0 +1,55 @@
+{
+  "status": "TEN_UNCHANGED_LEGACY_DATA_CONTROLS_AND_SIX_CURRENT_EXACT_WORKFLOW_MUTATION_REFUSALS_PASS",
+  "original_control_module": "tests/hupsel51/test_successor.py",
+  "original_control_module_sha256": "b49409b21c0f6c6a0fb1d02c4efb74abd89dada821d03878202a846cbe752a90",
+  "unchanged_legacy_methods": [
+    "test_current_l_source_full_native_and_mass_claims",
+    "test_false_qualification_and_relaxed_budget_refused",
+    "test_foreign_source_and_historical_evidence_refused",
+    "test_m_physical_provenance_guard_and_retained_clock_diagnostic",
+    "test_missing_native_or_nonexact_restart_refused",
+    "test_n_source_delivery_native_domain_and_mass",
+    "test_o_complete_context_source_mass_and_native_ownership",
+    "test_p_partial_frost_scope_source_balances_and_all_year_native",
+    "test_q_actual_event_terminal_mass_native_and_external_scope",
+    "test_r_complete_table_fluxes_native_external_and_preservation"
+  ],
+  "legacy_output": "test_current_l_source_full_native_and_mass_claims (release06_original_hupsel_controls.Boundaries.test_current_l_source_full_native_and_mass_claims) ... ok\ntest_false_qualification_and_relaxed_budget_refused (release06_original_hupsel_controls.Boundaries.test_false_qualification_and_relaxed_budget_refused) ... ok\ntest_foreign_source_and_historical_evidence_refused (release06_original_hupsel_controls.Boundaries.test_foreign_source_and_historical_evidence_refused) ... ok\ntest_m_physical_provenance_guard_and_retained_clock_diagnostic (release06_original_hupsel_controls.Boundaries.test_m_physical_provenance_guard_and_retained_clock_diagnostic) ... ok\ntest_missing_native_or_nonexact_restart_refused (release06_original_hupsel_controls.Boundaries.test_missing_native_or_nonexact_restart_refused) ... ok\ntest_n_source_delivery_native_domain_and_mass (release06_original_hupsel_controls.Boundaries.test_n_source_delivery_native_domain_and_mass) ... ok\ntest_o_complete_context_source_mass_and_native_ownership (release06_original_hupsel_controls.Boundaries.test_o_complete_context_source_mass_and_native_ownership) ... ok\ntest_p_partial_frost_scope_source_balances_and_all_year_native (release06_original_hupsel_controls.Boundaries.test_p_partial_frost_scope_source_balances_and_all_year_native) ... ok\ntest_q_actual_event_terminal_mass_native_and_external_scope (release06_original_hupsel_controls.Boundaries.test_q_actual_event_terminal_mass_native_and_external_scope) ... ok\ntest_r_complete_table_fluxes_native_external_and_preservation (release06_original_hupsel_controls.Boundaries.test_r_complete_table_fluxes_native_external_and_preservation) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 1.124s\n\nOK\n",
+  "superseded_legacy_method": "test_original_workflow_body_cannot_be_rewritten",
+  "replacement": "Current exact workflow inverse preserves every original model/test/negative command and rejects rewrites; nine current source-tree controls run in the current owner",
+  "current_workflow_controls": [
+    {
+      "workflow": ".github/workflows/mc-sol01-column-input.yml",
+      "attack": "rewritten-command",
+      "refused": true
+    },
+    {
+      "workflow": ".github/workflows/mc-sol01-column-input.yml",
+      "attack": "changed-optimization",
+      "refused": true
+    },
+    {
+      "workflow": ".github/workflows/mc-sol01-column-input.yml",
+      "attack": "omitted-current-control",
+      "refused": true
+    },
+    {
+      "workflow": ".github/workflows/mc-sol01-swp-reader.yml",
+      "attack": "rewritten-command",
+      "refused": true
+    },
+    {
+      "workflow": ".github/workflows/mc-sol01-swp-reader.yml",
+      "attack": "changed-optimization",
+      "refused": true
+    },
+    {
+      "workflow": ".github/workflows/mc-sol01-swp-reader.yml",
+      "attack": "omitted-current-control",
+      "refused": true
+    }
+  ],
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "original_legacy_owner_or_control_body_changed": false
+}
