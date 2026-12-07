@@ -9,7 +9,7 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 def run(output,opt):
  output.mkdir(exist_ok=False);compiler=Path(shutil.which('gfortran'));start=time.monotonic();events=[]
  git=lambda *a:subprocess.check_output(['git',*a],cwd=ROOT)
- old=git('cat-file','blob',BASE+':'+ORACLE);assert old==(ROOT/ORACLE).read_bytes()
+ old=git('cat-file','blob',BASE+':'+ORACLE);assert old.decode().replace('\r\n','\n')==(ROOT/ORACLE).read_text()
  source=old.decode()
  params=source[source.index('  integer, parameter :: n ='):source.index('  type(soil_temperature_parameters_t)')]
  oracle=source[source.index('  subroutine independent_devries('):source.index('  subroutine dense_solve(')]
