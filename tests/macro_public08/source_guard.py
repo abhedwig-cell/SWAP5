@@ -3,7 +3,7 @@ import argparse,hashlib,io,json,os,re,subprocess,sys,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BASE='a20d2a2f62c7d7e261892d051c41a02d36c9ed64'
-SOURCE_SEAL='0000000000000000000000000000000000000000'
+SOURCE_SEAL='ea81ddf7e81f27cfc296be6e13de48cdaa959fed'
 FILES={'app/hybrid_water/macro_public08.py','app/hybrid_water/macro_public08.f90',
  'src/adapter/mod_fmr_macropore_public_input08.f90'}
 PREFIXES=('tests/macro_public08/','integration/macro-public08/')
