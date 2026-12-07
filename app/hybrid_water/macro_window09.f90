@@ -75,6 +75,13 @@ program macro_window09
  target=min(until,t0+.002d0)
  if(trim(mode)=='prefix')target=until
  if(trim(mode)=='cold'.or.trim(mode)=='reject'.or.trim(mode)=='direct')target=min(until,t0+.001d0)
+ if(trim(mode)=='cold')then
+  call get_command_argument(6,idword)
+  if(len_trim(idword)>0)then
+   read(idword,*,iostat=s)target
+   call require(s==0.and.target>t0.and.target<=until.and.target<=t0+.002d0,'explicit own continuation endpoint')
+  endif
+ endif
  do j=1,500
   call app%run_standalone_with_forcing(t0,min(target,t0+dt),[forcing],results,s)
   if(allocated(results))then
