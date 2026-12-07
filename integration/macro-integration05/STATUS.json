@@ -2,10 +2,10 @@
   "work_unit": "SWAP5-MACRO-INTEGRATION05",
   "baseline": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
   "historical_macro_branch": "e7e8463b2a78147197d310425b16430a214b0c7b",
-  "status": "RECONCILED_MINIMAL_INTEGRATION_CONTRACT_PERSISTED_TEST_IMPLEMENTATION_PENDING",
-  "implemented": false,
+  "status": "LOCAL_COMPOSITION_COLD_NAMED_PRESERVATION_AND_INDEPENDENT_BYTE_READ_PASS_PORTABLE_ADMISSION_PENDING",
+  "implemented": true,
   "persisted": true,
-  "tested": false,
+  "tested": true,
   "qualified": false,
   "MACRO_CORE_READY": true,
   "MACRO_INTEGRATED_READY": false,
@@ -57,7 +57,10 @@
       }
     }
   },
-  "next_action": "Implement off/on/off actual production driver and named off-profile source/native checks, persist before bounded fresh O0/O2 compilation. Independently re-read existing full macro period on the actual current SRC; select fresh cold interfaces, not an unchanged historical campaign.",
+  "next_action": "Seal exact joint source owner, execute actual candidate/PR portable gates and canonical postimage admission. Production SRC and app unchanged; old69 and macro owner bodies remain exact.",
   "recovery_point": "This branch from actual canonical5b; all old physics/owner files unchanged; only own integration test/status paths added.",
-  "blockers": []
+  "blockers": [],
+  "local_gates": "LOCAL_GATES.json",
+  "independent_native_reader": "INDEPENDENT_NATIVE_READ.json",
+  "current_raw_capsule": "CANDIDATE_NATIVE_RAW_V1.zip"
 }

@@ -30,7 +30,9 @@ Selected checks:
   interfaces, research-only modules and superseded duplicates. An import graph
   is navigation, never scientific inheritance by itself.
 - A fresh coherent O0/O2 public production caller with macro off/on/off in the
-  same process, complete accepted off-state comparisons and no inactive macro
+  same serialized backend and process, using independent immutable physical
+  owners (never deleting a live macro reservoir), complete accepted off-state
+  comparisons and no inactive macro
   state. Preserve full actual returned-head residual and mass checks when on.
 - Current production bootstrap and selected real preferential-input, exchange,
   wet/dry, drainage, rejected-trial/rollback and own-cold contracts. Select the

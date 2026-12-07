@@ -3,7 +3,8 @@ import argparse,json,sys,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tests/macro_core'))
-from run import FC,command,sha
+from run import FC,sha
+from command import command
 from composition import fixture
 def main():
  p=argparse.ArgumentParser();p.add_argument('--cache',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()

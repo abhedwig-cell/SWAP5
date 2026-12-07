@@ -7,7 +7,8 @@ import argparse,json,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tests/macro_core'))
-from run import FC,command,sha
+from run import FC,sha
+from command import command
 
 def fixture():
  s=(ROOT/'tests/macro_core/priority04_core_case.f90').read_text()
