@@ -13,6 +13,14 @@ HOOK='''if [[ -f tests/nomacro_energy08/verify.py ]]; then
             python3 -B tests/nomacro_energy08/verify.py --output "$RUNNER_TEMP/modular-feedback/nomacro-energy08.json"
           el'''
 ARTIFACT='            ${{ runner.temp }}/modular-feedback/nomacro-energy08.json\n'
+PUBLICATION='tests/nomacro_drainage/frost_publication_scope.py'
+PUBLICATION_HOOK='''    if (Path(__file__).resolve().parents[2]/'tests/nomacro_energy08/verify.py').exists():
+        import importlib.util
+        path=Path(__file__).resolve().parents[2]/'tests/nomacro_energy08/verify.py'
+        spec=importlib.util.spec_from_file_location('energy08_current_scope',path)
+        owner=importlib.util.module_from_spec(spec);spec.loader.exec_module(owner)
+        return owner.publication_dependencies_unchanged()
+'''
 PREFIXES=('app/soil_energy08/','tests/nomacro_energy08/','reference/soil-energy08/','integration/nomacro-energy08/','tests/nomacro_science07/','integration/nomacro-science07/')
 EXACT={'src/process/mod_soil_energy08.f90','.github/workflows/nomacro-energy08.yml'}
 METADATA={P+n for n in ['STATUS.json','RECOVERY.md','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json']}
@@ -20,15 +28,32 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 def git(*a):return subprocess.check_output(['git',*a],cwd=ROOT)
 def blob(ref,path):return git('cat-file','blob',ref+':'+path)
 def tree(ref):return {name:header for row in git('ls-tree','-r','-z',ref).split(b'\0') if row for header,name in [row.split(b'\t',1)]}
-def main():
- p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args();assert not git('status','--porcelain=v1','--untracked-files=all');assert not git('for-each-ref','--format=%(refname)','refs/replace')
+def preservation():
+ assert not git('status','--porcelain=v1','--untracked-files=all');assert not git('for-each-ref','--format=%(refname)','refs/replace')
  git('merge-base','--is-ancestor',BASE,'HEAD');added=[]
  for row in git('diff','--name-status',BASE,'HEAD').decode().splitlines():
   status,name=row.split('\t')
   if name==FCI:
    body=blob('HEAD',name).decode();assert status=='M' and body.count(HOOK)==body.count(ARTIFACT)==1
    assert body.replace(HOOK,'',1).replace(ARTIFACT,'',1)==blob(BASE,name).decode()
+  elif name==PUBLICATION:
+   body=blob('HEAD',name).decode();assert status=='M' and body.count(PUBLICATION_HOOK)==1
+   assert body.replace(PUBLICATION_HOOK,'',1)==blob(BASE,name).decode()
   else:assert status=='A' and (name in EXACT or name.startswith(PREFIXES)),row;added.append(name)
+ return added
+
+def publication_dependencies_unchanged():
+ preservation()
+ # Entire old source, caller, provider, parameter and publication trees are
+ # literal. The one new numerical module has a unique name and no old caller.
+ module=blob('HEAD','src/process/mod_soil_energy08.f90')
+ assert re.findall(br'(?mi)^\s*module\s+(\w+)',module)==[b'mod_soil_energy08']
+ search=subprocess.run(['git','grep','-i','mod_soil_energy08',BASE,'--','src','tests/publication'],cwd=ROOT,capture_output=True)
+ assert search.returncode==1 and not search.stdout,'New module already belongs to an old publication closure'
+ return True
+
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args();added=preservation()
  assert SOURCE_SEAL!='0'*40;git('merge-base','--is-ancestor',SOURCE_SEAL,'HEAD')
  current,sealed=tree('HEAD'),tree(SOURCE_SEAL)
  assert set(current)-{n.encode() for n in METADATA}==set(sealed)-{n.encode() for n in METADATA}
@@ -64,6 +89,6 @@ def main():
  # Original science07 remains an immutable source/data chain, not a new HEAD.
  old=blob('fffd066361d6cd2621e82354d119f16c286803f3','integration/nomacro-science07/SCIENCE07_ORIGINAL_LOCAL_RESIDUAL_ENERGY_AND_INTERNAL_REFUSAL_RAW_V1.zip')
  assert H(old)=='0bc7e5819bdbdc1cba68cd11abecc2b85ac9f9c4c30e084ee35a53849aba460d'
- result=dict(status='CURRENT_SOURCE_AND_INDEPENDENT_FOUR_HOST_SOIL_ENERGY_PASS',actual_head=git('rev-parse','HEAD').decode().strip(),actual_tree=git('rev-parse','HEAD^{tree}').decode().strip(),predecessor=BASE,predecessor_files_literal_except_declared_FCI_insertion=True,old_owners_literal=True,source_or_HEAD_projected=False,data_commit=DATA,all_raw_archive_members_CRC_checked=member_count,independent_contexts=contexts,model_executions=0,compiler_executions=0,legacy_B1_changed=False,whole_SWAP_energy_qualified=False,whole_historical_scientific_equivalence='NOT_QUALIFIED',canonical_admitted=False,excluded_tillage_bottom9_model_and_negative_selections=0)
+ result=dict(status='CURRENT_SOURCE_AND_INDEPENDENT_FOUR_HOST_SOIL_ENERGY_PASS',actual_head=git('rev-parse','HEAD').decode().strip(),actual_tree=git('rev-parse','HEAD^{tree}').decode().strip(),predecessor=BASE,predecessor_files_literal_except_declared_dispatch_insertions=True,old_scientific_owners_literal=True,source_or_HEAD_projected=False,data_commit=DATA,all_raw_archive_members_CRC_checked=member_count,independent_contexts=contexts,model_executions=0,compiler_executions=0,legacy_B1_changed=False,whole_SWAP_energy_qualified=False,whole_historical_scientific_equivalence='NOT_QUALIFIED',canonical_admitted=False,excluded_tillage_bottom9_model_and_negative_selections=0)
  a.output.write_text(json.dumps(result,indent=2)+'\n',encoding='utf8');print(result['status'])
 if __name__=='__main__':main()

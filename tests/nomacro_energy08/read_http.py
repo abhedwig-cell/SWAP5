@@ -5,6 +5,17 @@ ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT));sys.path.i
 from audit import audit
 from app.soil_energy08.protocol import frames
 H=lambda b:hashlib.sha256(b).hexdigest()
+SOURCE_CACHE={}
+def load_sources(ref,names):
+ missing=[n for n in names if (ref,n) not in SOURCE_CACHE]
+ if not missing:return
+ process=subprocess.run(['git','cat-file','--batch'],input=''.join(ref+':'+n+'\n' for n in missing).encode(),capture_output=True,cwd=ROOT,check=True)
+ stream=io.BytesIO(process.stdout)
+ for name in missing:
+  header=stream.readline().split();assert len(header)==3 and header[1]==b'blob'
+  body=stream.read(int(header[2]));assert len(body)==int(header[2]) and stream.read(1)==b'\n'
+  SOURCE_CACHE[ref,name]=body
+ assert not stream.read()
 def native(body):
  with zipfile.ZipFile(io.BytesIO(body)) as z:return {k:z.read(k) for k in ['result.end','macro.bin']}
 
@@ -16,9 +27,10 @@ def check(path,work):
   assert len(core['cases'])==12 and len(core['refusals'])==12 and application['status']==internal['status']=='PASS'
   assert internal['same_process_direct_retry_exact'] and not internal['whole_SWAP_inner_rollback_qualified']
   build=json.loads(z.read('energy/BUILD.json'));source=build['actual_source'];assert application['source']==source and source in metadata['name']
+  load_sources(source,set(build['sources'])|set(build['runtime_sources']))
   for field in ['sources','runtime_sources']:
    for name,pin in build[field].items():
-    b=subprocess.check_output(['git','cat-file','blob',source+':'+name],cwd=ROOT)
+    b=SOURCE_CACHE[source,name]
     assert pin in [H(b),H(b.replace(b'\n',b'\r\n'))],('Compiled/runtime source mismatch',name)
   for name,pin in [('energy/'+('energy08-donor.exe' if 'windows-' in metadata['name'] else 'energy08-donor'),build['donor_sha256']),('energy/'+('day_kernel.exe' if 'windows-' in metadata['name'] else 'day_kernel'),build['kernel_sha256'])]:assert H(z.read(name))==pin
   results={}
