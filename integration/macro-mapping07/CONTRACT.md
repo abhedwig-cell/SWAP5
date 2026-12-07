@@ -11,6 +11,11 @@ full project must still reject. A separate explicit v5 material declaration
 assigns active sorptivity coefficients; original SWSORP1 dummy values are never
 silently treated as empirical material authority. No original file is modified.
 
+The explicit sorptivity declaration quotes the already source-initialized
+SWSORP1 Parlange fit consumed by the admitted v5 fixture. It is an input material
+with pinned original payload/field authority, not a new independent fitter.
+The original raw SorpMax/Alfa dummy values are not used as active coefficients.
+
 Production adapters read source input and construct raw/normalized material,
 initial physical state and first forcing view through existing production MvG,
 Kim, shrinkage, geometry, storage, rainfall, weather, crop and ET owners. Original

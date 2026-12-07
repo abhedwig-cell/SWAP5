@@ -13,7 +13,19 @@ DATA = '4358898220ef6753088e1e295bb422d5df518844'
 
 
 def git(*args):
-    return subprocess.check_output(['git', *args], cwd=ROOT, env={**os.environ,'GIT_NO_LAZY_FETCH':'1'})
+    # The fresh isolated Actions clone may need exactly the immutable data
+    # commit and selected blobs. Never fetch into the large shared Windows store.
+    ci=os.environ.get('GITHUB_ACTIONS')=='true'
+    if ci and args[0]=='show':
+        ref=args[1].split(':',1)[0]
+        known=subprocess.run(['git','cat-file','-e',ref+'^{commit}'],cwd=ROOT,capture_output=True,env={**os.environ,'GIT_NO_LAZY_FETCH':'1'})
+        if known.returncode:
+            assert ref in (BASE,DATA)
+            subprocess.run(['git','fetch','--no-tags','--depth=1','--filter=blob:none','origin',ref],cwd=ROOT,check=True,timeout=60)
+    env={**os.environ}
+    if not ci:env['GIT_NO_LAZY_FETCH']='1'
+    else:env.pop('GIT_NO_LAZY_FETCH',None)
+    return subprocess.check_output(['git', *args], cwd=ROOT, env=env)
 
 
 def sha(b): return hashlib.sha256(b).hexdigest()
