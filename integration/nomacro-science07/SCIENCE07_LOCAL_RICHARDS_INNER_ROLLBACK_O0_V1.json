@@ -1,0 +1,104 @@
+{
+  "status": "BOUNDED_INDEPENDENT_LOCAL_RICHARDS_AND_REAL_INNER_ROLLBACK_PASS",
+  "optimization": "O0",
+  "contexts": {
+    "control": {
+      "observation_sha256": "8acaf04d358e87318a93c4ded0a95031e63d663246152c9e45ea955d13f4ab5e",
+      "steps": 81,
+      "node_equations": 2754,
+      "covered_days": "2.000000000023001452349351894",
+      "maximum_local_residual_cm_d": "4.34147336855208995875669507512239315181540888031539899010846879286024485213951660264203876E-12",
+      "maximum_integrated_local_residual_cm": "2.276356007060984118955305245851952380668622672547212792796757164836423194727334696021386846237141710E-14",
+      "maximum_reconstruction_vs_F_difference_cm_d": "1.568007448922576886711882147951079006033529761259421125901417087339150329877068130725E-17",
+      "all_original_node_head_and_column_criteria_pass": true,
+      "interior_Darcy_gradients_independently_reconstructed": true,
+      "mutation_control": "OPPOSITE_NODE_STORAGE_ERRORS_REFUSED",
+      "independent_daily_water_CDE": {
+        "water_daily_max_cm": "1.16744E-14",
+        "water_prefix_max_cm": "2.09794E-14",
+        "solute_daily_max_mg_cm2": "0",
+        "prefix_bound_claimed": false,
+        "original_diagnostics": {
+          "status": "ACTUAL_ORIGINAL_CONVERGENCE_DIAGNOSTICS_NO_FALLBACK",
+          "files": [
+            {
+              "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science07-local-O0-v1\\O0-control-v3\\kernel.stdout",
+              "sha256": "f55c464bbc1d05c869d8fe914973cd0c3b272026dcc95e383a6d0159b233462e"
+            },
+            {
+              "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science07-local-O0-v1\\O0-control-v3\\original\\donor.stdout",
+              "sha256": "17e83c3542dd572dd25f5321baff8976b339fb2958d5ed73aaa23d8da5162d08"
+            },
+            {
+              "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science07-local-O0-v1\\O0-control-v3\\original\\swap.log",
+              "sha256": "dcd0e114d5921dfbe4c10d3e165093a217bad5b0e08f0178da8f3a859105a9ee"
+            },
+            {
+              "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science07-local-O0-v1\\O0-control-v3\\original\\swap.wrn",
+              "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+            }
+          ],
+          "unconverged_continuations": 0
+        }
+      }
+    },
+    "forced": {
+      "observation_sha256": "72d4d20c9c423718f63d0993a53ce22b6f68e30320bdcbe5921480cf0863cb69",
+      "steps": 80,
+      "node_equations": 2720,
+      "covered_days": "2.000000000020999702460229400",
+      "maximum_local_residual_cm_d": "1.073939537683998811233117308786050498309385726872938658932824377893544328056481672941903441E-11",
+      "maximum_integrated_local_residual_cm": "2.166733988319900041714622031361579843620120325384184470743311119516485499365699332670310874738976454E-14",
+      "maximum_reconstruction_vs_F_difference_cm_d": "1.600852140011235359496546398092955156511030408170183406880960521703579012496869228648E-17",
+      "all_original_node_head_and_column_criteria_pass": true,
+      "interior_Darcy_gradients_independently_reconstructed": true,
+      "mutation_control": "OPPOSITE_NODE_STORAGE_ERRORS_REFUSED",
+      "independent_daily_water_CDE": {
+        "water_daily_max_cm": "6.126E-15",
+        "water_prefix_max_cm": "7.120E-15",
+        "solute_daily_max_mg_cm2": "0",
+        "prefix_bound_claimed": false,
+        "original_diagnostics": {
+          "status": "ACTUAL_ORIGINAL_CONVERGENCE_DIAGNOSTICS_NO_FALLBACK",
+          "files": [
+            {
+              "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science07-local-O0-v1\\O0-forced-v3\\kernel.stdout",
+              "sha256": "5fb9484c253ccc705e78b81a32d53dc0af0f2c79cc6a2937c7f45478243c4eb1"
+            },
+            {
+              "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science07-local-O0-v1\\O0-forced-v3\\original\\donor.stdout",
+              "sha256": "6303d012ed64db883a06325147d762183adbd86420763a9108ccff9bfb61e2f1"
+            },
+            {
+              "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science07-local-O0-v1\\O0-forced-v3\\original\\swap.log",
+              "sha256": "afbc9868b9169b49adb47b887518634361190524a3df24a59176b5d712460f85"
+            },
+            {
+              "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science07-local-O0-v1\\O0-forced-v3\\original\\swap.wrn",
+              "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+            }
+          ],
+          "unconverged_continuations": 0
+        }
+      }
+    }
+  },
+  "inner_rollback": {
+    "status": "REAL_INTERNAL_NEWTON_EXHAUSTION_ORIGINAL_RESET_NATIVE_AND_HYDRAULIC_STATE_EXACT",
+    "clock": "37256.000000000000",
+    "rejected_step_days": "0.20000000000000001E-003",
+    "native_bytes": 1466352,
+    "native_before_sha256": "261f6c366bc4097d0a06c6390d2caac4e60544e82cf2208c9f0451022b6d1ad3",
+    "native_after_sha256": "261f6c366bc4097d0a06c6390d2caac4e60544e82cf2208c9f0451022b6d1ad3",
+    "entire_active_original_macro_codec_exact": true,
+    "all_h_theta_groundwater_pond_exact": true,
+    "conductivity_cache_max_change": "0.0000000000000000",
+    "original_retry_then_two_accepted_days": true,
+    "scope": "This exact Hupsel initial window and original codec; not every hidden state/process or parameter combination",
+    "codec_excludes_separate_result_end_water_state": true,
+    "water_state_checked_directly": true
+  },
+  "full_energy_balance_complete": false,
+  "universal_inner_rollback_qualified": false,
+  "excluded_tillage_bottom9_model_and_negative_selections": 0
+}
