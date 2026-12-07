@@ -49,7 +49,7 @@ contains
   class(transaction_state_t),allocatable::view
   character(2048)::paths(2),weather_path
   character(3)::suffix
-  integer(int64)::header(3),extra,window_id
+  integer(int64)::header(4),extra,window_id
   integer(int32)::checksum
   real(real64)::bounds(2),time,start,finish,rate,amount,segment_end,tol,day,tmin,tmax,daily_rain,et
   integer::s,u,ordinal,year,month,date,epoch
@@ -66,7 +66,7 @@ contains
   read(u,iostat=s)header,bounds,checksum
   if(s/=0)then;close(u);return;endif
   read(u,iostat=s)extra;close(u);if(s/=iostat_end)return
-  if(any(header/=[51101_int64,material_id,1_int64]).or.any(.not.ieee_is_finite(bounds)))return
+  if(any(header/=[51101_int64,material_id,1_int64,1_int64]).or.any(.not.ieee_is_finite(bounds)))return
   if(bounds(1)/=m%values(1).or.any(bounds/=anint(bounds)).or.bounds(2)<bounds(1))return
   if(m%values(1)+real(floor(time),real64)>bounds(2))return
   paths=[trim(directory)//'/sources/andelst_rain.998',trim(directory)//'/sources/andelst_rain.999']
