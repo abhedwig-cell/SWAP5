@@ -1,5 +1,34 @@
 # SWAP5 Status-A current architecture
 
+## Current nonmacro thermal ownership (2026-12-07)
+
+The practical original-project route remains
+[RELEASE06](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/f-ci/nomacro-complete01/RELEASE06_STATUS.json).
+The explicit sensible-energy route uses the existing E08 kernel and reference
+linear solver, qualified through Energy12. Original B1 remains the documented
+conduction formulation; physical extensions have separate contracts and inputs.
+
+[Energy13](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy13/CONTRACT.md) is a read-only
+phase-inventory/enthalpy residual evaluator with mandatory active-phase data.
+It is not a second temperature solver or an active legacy frost/vapor interface.
+
+[Energy14](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy14/CONTRACT.md) places a checked
+entry around the same original-temperature adapter implementation. For managed
+post-B1 refusals it restores the full public tsoil/heacon/heacap arrays,
+TeTop/TeBot and the three lookup positions before returning status. The stable
+wrapped entry delegates to it and retains the explicit outer worker failure.
+Automatic snapshot/request/result storage is per-call worker scratch. No new
+persistent column field or native schema is introduced. Original DeVries and
+Thomas work arrays remain scratch; fatal B1/configuration/I/O failures retain
+the outer transaction contract. Universal private inner rollback remains open.
+
+The original, disabled route and accepted thermal outputs are preserved against
+actual original objects and admitted parent adapter bytes. Current scientific
+and actual admission scope is in the
+[Energy14 receipt](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy14/CANONICAL_ADMISSION_RECEIPT.json).
+Whole phase equilibrium and soil/plant/atmosphere energy remain unqualified.
+Older dated sections below retain their original bounded scope and actors.
+
 ## Bounded Snow/crop68 four-host science; canonical admission pending (2026-12-06)
 
 Independent evidence covers16 Windows/Ubuntu O0/O2 contexts,64 new primary days,

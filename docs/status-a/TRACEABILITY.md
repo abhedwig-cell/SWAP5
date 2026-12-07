@@ -1,5 +1,31 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Current practical release and thermal evidence chain (2026-12-07)
+
+| Claim | Current owning authority |
+| --- | --- |
+| Technical and practical nonmacro release; historical/scientific judgments separate | [RELEASE06_STATUS](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/f-ci/nomacro-complete01/RELEASE06_STATUS.json) and source-package custody on data268c6215 |
+| Complete declared fixed-soil liquid/dry-gas sensible energy, exact prescribed-boundary interpretation and native continuation | [Energy12 admission](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy12/CANONICAL_ADMISSION_RECEIPT.json), original raw f8fbe82c |
+| Read-only explicit phase mass and enthalpy residual component; no phase equilibrium or legacy phase enabling | [Energy13 admission](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy13/CANONICAL_ADMISSION_RECEIPT.json), raw e3a5079d, actual metadata scope ff337c71 |
+| Managed actual original thermal adapter refusal, exact physical restore and same-process retry | [Energy14 contract](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy14/CONTRACT.md), [status](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy14/STATUS.json), [actual admission](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy14/CANONICAL_ADMISSION_RECEIPT.json), science bef16c44/run47937492454, raw4a0759e3 |
+
+Energy14 reuses actual original Windows/Ubuntu O0/O2 provider objects from the
+accepted Energy12 HTTPs with exact compiler identity. Local GNU16 objects are
+retained at d2ec304d;562 exact recovered dependency members remain once there,
+with accepted member hashes and real Git parent reachability. Current raw archive
+SHA249fc5a968c33db94af6702038e31f95e73b759a408d530115f84721e69023f0
+preserves the original four HTTPs, all new observations and the failed initial
+cold-control assertion with its original binary and source. That old fixture
+correctly remained positive under warm bottom forcing; it is not a model failure.
+
+The changed adapter has an exact predecessor source inverse. Existing kernels,
+B1/reference, public original-project route and native schemas remain literal.
+Current source ownership reads original evidence under the new composed scope;
+closed predecessor owners are never projected onto a new HEAD. Full soil/plant/
+atmosphere energy, phase equilibrium and global historical scientific equivalence
+remain NOT_QUALIFIED. SWTILL1/SWBOTB9 has zero model or negative selections.
+Older dated entries below preserve their historical evidence roles and actors.
+
 ## Bounded Snow/crop68 four-host science; canonical admission pending (2026-12-06)
 
 Independent evidence covers16 Windows/Ubuntu O0/O2 contexts,64 new primary days,
