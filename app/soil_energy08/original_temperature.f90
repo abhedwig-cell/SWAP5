@@ -24,6 +24,7 @@ subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_M
  real(real64)::heat_flux
  real(real64),save::donor_t(6),reservoir_t(2)
  integer,save::trace=0,boundary_mode=0
+ integer,save::boundary_trace=0
  logical,save::configured=.false.,enabled=.false.
  integer::i,unit,ios,status
  integer::heat_cursor
@@ -112,6 +113,10 @@ subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_M
  if(swtopbhea==3)then
   tetop=tsoil(1)+heat_flux*0.5d0*dz(1)/heacon(1)
   if(.not.ieee_is_finite(tetop))error stop 'Nonfinite accepted heat-flux temperature cache'
+  if(boundary_trace==0)open(newunit=boundary_trace,file='energy10-boundary.txt',status='new',action='write')
+  write(boundary_trace,'(a,7(1x,es26.17e3),1x,i0)')'ENERGY10_BOUNDARY', &
+   t1900,dt,heat_flux,heacon(1),dz(1),tsoil(1),tetop,ipos_qtop
+  flush(boundary_trace)
  else if(boundary_mode==1)then
   tetop=r%contact_t(1)
  end if
