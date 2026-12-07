@@ -1,11 +1,12 @@
 """Bounded original top4 integration and explicit reuse of unchanged local primitives."""
 from pathlib import Path
-import argparse,json,subprocess,sys,time,hashlib
+import argparse,json,subprocess,sys,time,hashlib,importlib.util
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT));sys.path.insert(0,str(Path(__file__).parent))
 from app.soil_energy08 import original_project as model
 from fixture import create
 from application import run as application
-from run import qualify as primitive
+spec=importlib.util.spec_from_file_location('energy12_primitive',ROOT/'tests/nomacro_energy12/run.py');primitive_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(primitive_module)
+primitive=primitive_module.qualify
 from driver import generate
 H=lambda b:hashlib.sha256(b).hexdigest()
 def run(output,opt,provider=None,primitive_report=None):
