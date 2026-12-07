@@ -1,23 +1,64 @@
 {
-  "schema":"SWAP5_ENERGY14_ORIGINAL_HTTP_CUSTODY_V1",
-  "scientific_source":"bef16c44d492e815bb5de30e93453f67d72b543f",
-  "scientific_run":47937492454,
-  "conclusion":"success",
-  "artifacts":[
-    {"id":16113495308,"host":"Windows O0","bytes":2411452,"sha256":"6ff759fc060177f10074d138576923ecdc487e97910c3d7132c478a1e33f91aa"},
-    {"id":16112477266,"host":"Windows O2","bytes":2322285,"sha256":"feeef70e069d06d773f7d9b3ff30e496fef36fd8e40ad7fc791e234e847391d6"},
-    {"id":16112728065,"host":"Ubuntu O0","bytes":2380173,"sha256":"aa2f2888b72601929865d95fffb1d5d1f1bbebbe41a270f8976f9bd1a1e8fb66"},
-    {"id":16112462464,"host":"Ubuntu O2","bytes":2292791,"sha256":"a55a2fb1c6a365f9a656221b13a12be4bf05cea95641584cff03ad00a9254158"}
+  "schema": "SWAP5_ENERGY14_ORIGINAL_HTTP_CUSTODY_V1",
+  "scientific_source": "bef16c44d492e815bb5de30e93453f67d72b543f",
+  "scientific_run": 47937492454,
+  "conclusion": "success",
+  "artifacts": [
+    {
+      "id": 16113495308,
+      "host": "Windows O0",
+      "bytes": 2411452,
+      "sha256": "6ff759fc060177f10074d138576923ecdc487e97910c3d7132c478a1e33f91aa"
+    },
+    {
+      "id": 16112477266,
+      "host": "Windows O2",
+      "bytes": 2322285,
+      "sha256": "feeef70e069d06d773f7d9b3ff30e496fef36fd8e40ad7fc791e234e847391d6"
+    },
+    {
+      "id": 16112728065,
+      "host": "Ubuntu O0",
+      "bytes": 2380173,
+      "sha256": "aa2f2888b72601929865d95fffb1d5d1f1bbebbe41a270f8976f9bd1a1e8fb66"
+    },
+    {
+      "id": 16112462464,
+      "host": "Ubuntu O2",
+      "bytes": 2292791,
+      "sha256": "a55a2fb1c6a365f9a656221b13a12be4bf05cea95641584cff03ad00a9254158"
+    }
   ],
-  "independent_original_HTTP_reads":"PASS;10 admitted-success and8 disabled-original contexts plus7 managed refusals with120028 restored physical bytes and2340888 unchanged input bytes each;24 complete physical energy frames per host",
-  "maximum_independent_energy_residual_J_cm2":"1.186587710561981694386350857E-13",
-  "raw_data":"4a0759e3a68bd2a92aa5247ddeacc47ca0a55a18",
-  "exact_old_local_provider_dependency_members_retained_once":562,
-  "old_local_provider_data":"d2ec304d472c2ff7ca1b18a2c4959e8af7fbc048",
-  "old_remote_provider_data":"f8fbe82c8df0cee9f5de513f69e6e169a108428a",
-  "original_B1_units_recompiled":0,
-  "old_thermal_or_historical_periods_repeated":0,
-  "source_admission":"PENDING",
-  "whole_SWAP_energy_qualified":false,
-  "universal_private_inner_rollback_qualified":false
+  "independent_original_HTTP_reads": "PASS;10 admitted-success and8 disabled-original contexts plus7 managed refusals with120028 restored physical bytes and2340888 unchanged input bytes each;24 complete physical energy frames per host",
+  "maximum_independent_energy_residual_J_cm2": "1.186587710561981694386350857E-13",
+  "raw_data": "4a0759e3a68bd2a92aa5247ddeacc47ca0a55a18",
+  "exact_old_local_provider_dependency_members_retained_once": 562,
+  "old_local_provider_data": "d2ec304d472c2ff7ca1b18a2c4959e8af7fbc048",
+  "old_remote_provider_data": "f8fbe82c8df0cee9f5de513f69e6e169a108428a",
+  "original_B1_units_recompiled": 0,
+  "old_thermal_or_historical_periods_repeated": 0,
+  "source_admission": "PASS; actual selected PR source/Documentation and canonical source gates terminalsuccess. Original selected source HTTPs independently read against actual S/M, each860 raw members and562 accepted old dependency members verified, zero compiler/model executions.",
+  "whole_SWAP_energy_qualified": false,
+  "universal_private_inner_rollback_qualified": false,
+  "actual_C": "518b105ade9abc3686b77ad4f23d1f7625d7843e",
+  "actual_genuine_S": "e637105ccc10c97636e5a0a6da2f8a26a593a68d",
+  "actual_code_M": "35fc8bd78fd9c884ec29b4d11d6c8222e0d1a0b0",
+  "actual_C_S_M_tree": "8579e978cafb30f032d8d025311ce76e41e72e5a",
+  "selected_PR_source_run": 47941961948,
+  "selected_PR_documentation_run": 47941962309,
+  "selected_canonical_source_run": 47943245836,
+  "admission_audit_data": "4ef5cb9bc3c5eef068fe1bfeb2e9d0441da25d01",
+  "admission_archive_sha256": "487de4433a7f50052b839022f64561651f5b236e820faeb7e832b9be9f382677",
+  "PR_source_HTTP": {
+    "id": 16115131517,
+    "bytes": 1716,
+    "sha256": "6ea699b88f577965d65c6389178aa9e1da057204322f618c10cec637cf1fed1a"
+  },
+  "canonical_source_HTTP": {
+    "id": 16115353010,
+    "bytes": 1717,
+    "sha256": "643ea79d5f7d34576847580ba96873c450211d84bdf46fb3534b26edbdff3c90"
+  },
+  "original_documentation_failure": "First Cdeee/S777 source proof passed; strict documentation47939632616 failed15 newly added relative links outside the built site. Exact original failure retained; links corrected with historical section bytes preserved, local strict build passed at2480 and current source/Documentation passed. Fortran/science remained literal.",
+  "unselected_broad_jobs": "21 initial PR,21 corrected PR and4 canonical workflows NOT_SELECTED_IMPACT/cancel requests retained. No numerical PASS assigned; frozen FCI jobs skipped."
 }
