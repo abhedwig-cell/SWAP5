@@ -1,11 +1,11 @@
 {
   "work_unit": "SWAP5-NOMACRO-ENERGY11",
   "baseline": "89a1069f4df86b2d0503237491eb17c3a93d7ab7",
-  "status": "BOUNDED_FOUR_HOST_BOTTOM_TEMPERATURE_SCIENCE_PASS_CURRENT_SOURCE_ADMISSION_PENDING",
+  "status": "BOUNDED_NODAL_MATERIAL_BOTTOM_TEMPERATURE_FULL_SENSIBLE_ENERGY_QUALIFIED_ADMITTED",
   "implemented": true,
   "tested": true,
-  "qualified": false,
-  "canonical_admitted": false,
+  "qualified": true,
+  "canonical_admitted": true,
   "scope": "Existing nodal material query and original prescribed bottom temperature in declared sensible-energy model",
   "original_B1_changed": false,
   "whole_historical_scientific_equivalence": "NOT_QUALIFIED",
@@ -24,7 +24,7 @@
       "expected_seconds": 180
     }
   },
-  "next_action": "One immutable Windows/Ubuntu O0/O2 scientific run, independently read original exact HTTP artifacts, retain raw once, compose current owner/admission. No unchanged periods selected.",
+  "next_action": "Actual metadata C/S/M four-file scope, then explicit combined top4 constraint/reaction-energy contract; no unchanged period repeats.",
   "local": {
     "O0": {
       "actual_source": "f947029f367fe41d6fbc0cedbf3b976e076a36e8",
@@ -152,5 +152,34 @@
   "original_scientific_run": 47905479212,
   "raw_data_commit": "eab5197a7fe2c3f8872dc8f3e797e1506abbdc4d",
   "raw_archive_sha256": "d50b31dddeaaee0d72e670a546f15b44897f5e9c551986b6956273879276d5ed",
-  "raw_archive_members": 810
+  "raw_archive_members": 810,
+  "admission": {
+    "schema": "SWAP5_NOMACRO_ENERGY11_BOUNDED_ADMISSION_V1",
+    "status": "BOUNDED_NODAL_MATERIAL_BOTTOM_TEMPERATURE_FULL_SENSIBLE_ENERGY_QUALIFIED_ADMITTED",
+    "actual_parent": "89a1069f4df86b2d0503237491eb17c3a93d7ab7",
+    "actual_C": "a7a6107b10a3f4a37c3aaad7214f6a58780f3ff7",
+    "actual_genuine_S": "8225ce758d6069e435f18cb148394c3e7d820ca4",
+    "actual_code_M": "c6c88381dab7018d7e62332107b4854007d7ef0b",
+    "actual_C_S_M_tree": "733e3b0b965b8a988c4586ea669243b715b616d6",
+    "pr": 1888,
+    "original_scientific_source": "5b95b145708d51d58a7e4efc881eba62e7453e76",
+    "original_scientific_run": 47905479212,
+    "qualified": true,
+    "canonical_admitted": true,
+    "scope": "Checked read-only nodal query of unchanged DeVries equations; original end-time TBOT/cursor and actual bottom-node conductivity mapped into complete declared fixed-soil liquid/dry-gas sensible-energy control volume",
+    "original_B1_reference_generic_energy_kernel_hybrid_and_cumulative_guard_literal": true,
+    "old_material_equations_and_thermal_trial_body_literal": true,
+    "whole_historical_scientific_equivalence": "NOT_QUALIFIED",
+    "whole_soil_plant_atmosphere_energy_qualified": false,
+    "universal_internal_rollback_qualified": false,
+    "excluded_tillage_bottom9_model_and_negative_selections": 0,
+    "original_raw_data": "eab5197a7fe2c3f8872dc8f3e797e1506abbdc4d",
+    "admission_audit_data": "6b59c1d12093fcef3e7e39f5b11cb4996731a896",
+    "admission_archive_sha256": "4960580b1fef0381727d49f94d4e438a2f32d02f83ad90d8eb32487122a78f0f",
+    "actual_selected_PR_source_run": 47907002481,
+    "actual_selected_canonical_source_run": 47908185215,
+    "all_selected_code_gates": "PASS; original exact HTTP artifacts independently read against actual S and M",
+    "metadata_rule": "Exactly STATUS.json, RECOVERY.md, CANONICAL_ADMISSION_RECEIPT.json and CI_CUSTODY.json may differ from actual code M. Genuine metadata C/S/M are scope-only; no new numerical run selected.",
+    "remaining": "Combined top4, phase/vapor/latent, snow/frost and mechanical energy outside current declared domain. Explicit controlled table/donor inputs are not measured historical heat forcing."
+  }
 }
