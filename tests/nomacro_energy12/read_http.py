@@ -51,6 +51,9 @@ def read(archive,output,science,sha256):
         for path,pin in {**build['sources'],**build['runtime_sources']}.items():source_hash(path,pin)
         roles=obj('control/INPUT_ROLES.json');inputs=build['parent_BUILD']['binding']['inputs'];assert len(inputs)==11 and 'energy10.tgs' in inputs and 'energy12.tss' in inputs
         assert build['model']=='soil-liquid-gas-energy08-top4-reaction-v1'
+        table=[line.split() for line in z.read('qualification/control/case/energy12.tss').decode().splitlines() if line.strip() and not line.lstrip().startswith('*')]
+        assert table[0]==['DATET','TTOP']
+        assert [row[0] for row in table[1:]]==roles['surface_dates'] and [float(row[1]) for row in table[1:]]==roles['surface_temperature_C']
         for name,pin in inputs.items():assert H(z.read('qualification/control/case/'+name))==pin==roles['controlled_inputs'][name]
         for name,pin in roles['original_inputs'].items():
             b=blob('reference/swap-4.3.1/projects/1.hupselbrook/'+name);lf=b.replace(b'\r\n',b'\n');assert pin in (H(b),H(lf),H(lf.replace(b'\n',b'\r\n')))
