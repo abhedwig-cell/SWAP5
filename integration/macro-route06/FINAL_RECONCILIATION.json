@@ -1,0 +1,71 @@
+{
+  "status": "BOUNDED_DOCUMENT_WORK_COMPLETE",
+  "canonical_after_metadata": "1eea023439958f565400395c7822d38f7d01eb3b",
+  "documentation_PR": 1870,
+  "metadata_PR": 1871,
+  "metadata_candidate_synthetic_actual": [
+    "e37c843dab3707a3f2ca897b881524310ea604e5",
+    "6dd4b3b02dd072b3c583f3a6dd6c527761b372b9",
+    "1eea023439958f565400395c7822d38f7d01eb3b"
+  ],
+  "metadata_C_S_M_trees_equal": true,
+  "metadata_tree": "eff3399e3a1bc969657da1a21214a4fce70dc722",
+  "actual_source_checks": "PASS_C_S_M",
+  "production_SRC": "9e246577a1246a7d97f18cefd06d4b7f48cea169",
+  "metadata_delta": "Exactly five receipt/status/custody/recovery files; original admitted page/config/catalog/contract/validator and complete runtime deps unchanged.",
+  "documentation_authority": "CANONICAL_ADMISSION_RECEIPT.json",
+  "data_ref_only": "This closeout records actual metadata postimage without a recursive canonical metadata PR. It grants no further qualification.",
+  "public_route_implemented": false,
+  "public_route_qualified": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "new_selected_macro_native_routes": 0,
+  "unselected_automatic_CI": "20 PR runs and four unfinished push runs canceled. Two first-merge governance preservation runs completed successfully. None is used to qualify the public macro input route. Complete job snapshots retained.",
+  "censored_automatic_runners": "Both PR root-LRV runners and the first-merge groundwater closeout entered their runner before cancellation. Incomplete compiler/native counts/durations are UNKNOWN, never zero or PASS; original decoded logs retained. Partial PASS strings inside the canceled groundwater log are not a completed route verdict.",
+  "archive": "FINAL_CI_LOGS.zip",
+  "archive_sha256": "30a246cf7da99c68708c359177ef33549a991ccd5be5d08a2615ac596517f741",
+  "members": [
+    {
+      "path": "source-metadata-C.json",
+      "sha256": "7edea49d2bff2ff8f3e222febbb7f66a9fc16a16f6655a1418efd2c8f4f34e6a",
+      "bytes": 1366
+    },
+    {
+      "path": "source-metadata-S.json",
+      "sha256": "7aea9dd20dda2f55cf3f9bbf2808cd759522ab1283a773bf0ad02acc8c532603",
+      "bytes": 1366
+    },
+    {
+      "path": "source-metadata-M.json",
+      "sha256": "2e78a69fc002f9405ce2e4f76ef9d697389584590738fe9cd554659a71037feb",
+      "bytes": 1366
+    },
+    {
+      "path": "metadata-ci-selection.json",
+      "sha256": "cb9061a9b0167965adeac21c2a7fee85137ba8baff8c05f66ce78f621131b49b",
+      "bytes": 2015
+    },
+    {
+      "path": "push-ci-selection.json",
+      "sha256": "15e725030a257ae753d6e60d5a236eaaf0f83a5529bd695425c60c882b56c569",
+      "bytes": 1971
+    },
+    {
+      "path": "final-automatic-jobs.json",
+      "sha256": "948fa718cafd06315bc37bbe9bd195a2773fe37208e5de97be9ee49d37d3e9e5",
+      "bytes": 34864
+    },
+    {
+      "path": "automatic-job-146608324204.log",
+      "sha256": "66e65ed4a63b079ef76fc3c1eb5bbbe041decccbc51c6cf4099ed3f016217926",
+      "bytes": 13575
+    },
+    {
+      "path": "automatic-job-146606996670.log",
+      "sha256": "cec726da09d942bdf77502c5a49120615ade3e59dafba7f7b663f84e47a80d6a",
+      "bytes": 1211287
+    }
+  ],
+  "next_bounded_unit": "Implement/qualify one real source-backed raw-input to normalized v5 material/initial-state/forcing mapping before dynamic public-entry routes. Preserve heat1 refusal and explicit sorptivity meanings."
+}
