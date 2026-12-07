@@ -121,7 +121,10 @@ jobs:
                git diff --quiet "$sixteen_source" HEAD -- src app reference tools tests; }; then
             ahl_exact=true
           fi
-          if [[ -f tests/macro_window09/source_guard.py ]]; then
+          if [[ -f tests/nomacro_energy08/verify.py ]]; then
+            mkdir -p "$RUNNER_TEMP/modular-feedback"
+            python3 -B tests/nomacro_energy08/verify.py --output "$RUNNER_TEMP/modular-feedback/nomacro-energy08.json"
+          elif [[ -f tests/macro_window09/source_guard.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
             python3 -B tests/macro_window09/source_guard.py --output "$RUNNER_TEMP/modular-feedback/macro-window09.json"
           elif [[ -f tests/macro_public08/source_guard.py ]]; then
@@ -242,6 +245,7 @@ jobs:
         with:
           name: current-native-admission-${{ github.sha }}
           path: |
+            ${{ runner.temp }}/modular-feedback/nomacro-energy08.json
             ${{ runner.temp }}/modular-feedback/macro-window09.json
             ${{ runner.temp }}/modular-feedback/macro-public08.json
             ${{ runner.temp }}/modular-feedback/macro-mapping07.json
