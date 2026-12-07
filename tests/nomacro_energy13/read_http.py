@@ -67,6 +67,15 @@ def read(body,science,raw):
         assert (ROOT/path).read_bytes().replace(b'\r\n',b'\n')==actual
     positive=scenarios();assert len(positive)==27
     assert len(report['successes'])==27 and len(report['refusals'])==29
+    input_refusals=('missing-inventory','missing-donor','missing-source-donor','missing-heat','missing-conduction',
+      'missing-solid','missing-transfer','unknown-phase','duplicate-phase','uninitialized','wrong-latent-sign',
+      'zero-cp','water-to-air','diagonal-transfer','negative-mass','temperature-domain','missing-face','short-m1',
+      'missing-availability','nan-last')
+    expected_refusals={n:1 for n in input_refusals}
+    expected_refusals.update({n:2 for n in ('apparent-latent-overlap','unknown-conduction-role','unknown-solid-role','missing-phase-owner')})
+    expected_refusals.update({'late-phase-imbalance':4,'unreported-transfer-water-column-closes':4,
+      'late-energy-imbalance':5,'local-energy-cancels-in-column':5,'unrepresentable-inventory':3})
+    assert set(report['successes'])==set(positive) and set(report['refusals'])==set(expected_refusals)
     max_energy=D(0);count=0
     def inspect(prefix):
         nonlocal count
@@ -85,7 +94,7 @@ def read(body,science,raw):
         actual,q=inspect('component/'+name+'/');assert actual==c and q['status']==0
         max_energy=max(max_energy,physics(c,q))
     for name,saved in report['refusals'].items():
-        c,q=inspect('component/refuse-'+name+'/');assert q['status']==saved['status']!=0
+        c,q=inspect('component/refuse-'+name+'/');assert q['status']==saved['status']==expected_refusals[name]!=0
     assert sha(raw)==RAW_SHA
     oldzip=zipfile.ZipFile(io.BytesIO(raw));reused=0
     for artifact,expected in HTTP.items():
