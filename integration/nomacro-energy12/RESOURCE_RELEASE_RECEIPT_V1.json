@@ -1,0 +1,45 @@
+{
+  "work_unit": "SWAP5-NOMACRO-ENERGY12",
+  "role": "Operational resource release after exact scientific and metadata Git custody; no qualification promotion",
+  "canonical": "7d8363ca1340fddb7942b82f28127fee7cc0f2db",
+  "actual_code_M": "ff450c2fff048aa53ccd8d06aa3e25f9b7064ba1",
+  "raw_data": "f8fbe82c8df0cee9f5de513f69e6e169a108428a",
+  "admission_data": "41f99eafba74efbe7c621319da1a5738f7367f50",
+  "metadata_data": "bb1febd74e075828b08f6d633376704552da896d",
+  "metadata_archive_sha256": "09bf65c6617af45cc948cdc9d3d9cd2ec18c5447a0e8f5de107807d4fa1693ae",
+  "task_state": "active; broader chat not finished",
+  "newest_released_builds": "Own E12 O0/O2 remain per policy",
+  "old_provider_custody": "Exact E09 original provider bytes retained in d2ec304d472c2ff7ca1b18a2c4959e8af7fbc048; protections removed only after all physical qualification ceased using them",
+  "cleanup": {
+    "time": "2026-12-07T22:19:21.469166+01:00",
+    "apply": true,
+    "free_before": 107570057216,
+    "results": [
+      {
+        "resource": "f3bf77010dffdaea-55119945",
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy12-constraint-v1",
+        "kind": "temp",
+        "status": "deleted"
+      },
+      {
+        "resource": "faefee9ad020eff9ff603077",
+        "path": "C:\\Users\\Veldh012\\swap5-implicit-conductivity-canonical01",
+        "kind": "worktree",
+        "status": "blocked",
+        "reason": "Resource is absent; no deletion attempted"
+      },
+      {
+        "resource": "e4cbecf145a311e53fb1501a",
+        "path": "C:\\Users\\Veldh012\\swap5-groundwater-composition-negative01",
+        "kind": "worktree",
+        "status": "blocked",
+        "reason": "Resource is absent; no deletion attempted"
+      }
+    ],
+    "free_after": 107980640256,
+    "net_free_change": 410583040,
+    "blocked_count": 2,
+    "report_file": "C:\\Users\\Veldh012\\.codex\\storage\\swap5\\reports\\20261207-221926-3e9dd52f.json"
+  },
+  "excluded_tillage_bottom9_model_and_negative_selections": 0
+}
