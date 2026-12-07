@@ -8,7 +8,7 @@ spec=importlib.util.spec_from_file_location('energy14_independent_E08',ROOT/'ref
 oracle=importlib.util.module_from_spec(spec);spec.loader.exec_module(oracle)
 from decimal import Decimal as D
 
-def qualify(output,opt,reuse=False):
+def qualify(output,opt,reuse=False,resume=False):
     start=time.monotonic()
     if reuse:
         identity=json.loads((output/'BUILD.json').read_text())
@@ -24,6 +24,14 @@ def qualify(output,opt,reuse=False):
       '-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature',*[str(p) for p in objects],
       *[str(output/(Path(s).stem+'.o')) for s in SOURCES],str(output/'parent-adapter.o'),
       str(output/'provider/ttutil-obj/libttutil.a'),'-o',str(exe)]
+    original_link=None
+    if resume:
+        original_link=json.loads((output/'LINK.json').read_text())
+        assert H(exe.read_bytes())==original_link['executable_sha256']
+        (output/'thermal-rollback-v1-original.exe').write_bytes(exe.read_bytes())
+        (output/'LINK_V1_ORIGINAL.json').write_text(json.dumps(original_link,indent=2)+'\n')
+        old_driver=subprocess.check_output(['git','cat-file','blob',original_link['actual_source']+':tests/nomacro_energy14/driver.f90'],cwd=ROOT)
+        (output/'DRIVER_V1_ORIGINAL.f90').write_bytes(old_driver)
     r=subprocess.run(command,cwd=output,capture_output=True,timeout=45)
     (output/'link.stdout').write_bytes(r.stdout);(output/'link.stderr').write_bytes(r.stderr)
     assert r.returncode==0,r.stderr.decode(errors='replace')
@@ -34,7 +42,15 @@ def qualify(output,opt,reuse=False):
     config=output/'donors.txt';config.write_text('ENERGY08_LOCAL_DISPLACEMENT_V1\n0\n15 12 10 8 7 9\n15 8\n')
     env=dict(os.environ,SWAP5_ENERGY08='1',SWAP5_ENERGY08_CONFIG=str(config),OMP_NUM_THREADS='1',OMP_DYNAMIC='false')
     def execute(name,mode,top,bottom,label='none'):
-        d=output/name;d.mkdir(exist_ok=False)
+        d=output/name
+        if resume and d.exists():
+            if label=='cold-post-solve':d=output/(name+'-v2')
+            else:
+                assert original_link is not None
+                if label!='none':assert b'ACTUAL_B1_MUTATION_MANAGED_REFUSAL_PHYSICAL_AND_INPUT_BYTES_EXACT_VALID_RETRY_PASS' in (d/'stdout').read_bytes()
+                else:assert (d/'DIRECT_CONTROL_STATE.bin').exists()
+                return d
+        d.mkdir(exist_ok=False)
         command=[str(exe),mode,str(top),str(bottom),label]
         (d/'INVOCATION.json').write_text(json.dumps(dict(command=command,model='LABELLED_THREE_NODE_CONTROL_NOT_HISTORICAL_PERIOD',forcing_sha256=H(config.read_bytes())),indent=2)+'\n')
         r=subprocess.run(command,cwd=d,env=env,capture_output=True,timeout=15)
@@ -88,8 +104,10 @@ def qualify(output,opt,reuse=False):
       original_B1_units_recompiled=0,repeated_thermal_or_historical_periods=0,
       max_independent_energy_residual_J_cm2=str(reference_worst),universal_internal_rollback_qualified=False,
       whole_SWAP_energy_qualified=False,whole_scientific_equivalence='NOT_QUALIFIED',canonical_admitted=False,
+      reused_unaffected_original_observations=original_link,
+      original_failed_cold_fixture_role='Original warm bottom kept all temperatures positive and E08 correctly accepted; failed expected-refusal assertion retained. Revised control explicitly supplies bottom-20C within original range; no equation/tolerance changed.',
       excluded_tillage_bottom9_model_and_negative_selections=0,wall_seconds=time.monotonic()-start)
     (output/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:result[k] for k in ('status','max_independent_energy_residual_J_cm2','wall_seconds')}));return result
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--reuse-build',action='store_true');a=p.parse_args();qualify(a.output.resolve(),a.opt,a.reuse_build)
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--reuse-build',action='store_true');p.add_argument('--resume-observations',action='store_true');a=p.parse_args();qualify(a.output.resolve(),a.opt,a.reuse_build,a.resume_observations)

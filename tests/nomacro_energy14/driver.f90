@@ -84,7 +84,9 @@ program thermal_rollback
  ! Change only trial inputs, then verify every such byte remains unchanged.
  select case(trim(label))
  case('water-imbalance');theta(3)=theta(3)+.01d0
- case('cold-post-solve');dt=.1d0;tgtoptab(2:10:2)=-500d0
+ case('cold-post-solve')
+  dt=.1d0;tgtoptab(2:10:2)=-500d0
+  tembottab(2:10:2)=-20d0
  case('frost-domain');rfcp(3)=.5d0
  case('snow-domain');ssnow=.01d0
  case('immobile-domain');qimmob(3)=.001d0
@@ -124,6 +126,7 @@ program thermal_rollback
  theta=.2d0;dt=.01d0;rfcp=1d0;ssnow=0d0;qimmob=0d0
  do i=1,5
   tgtoptab(2*i)=real(2*(i-1),real64)
+  tembottab(2*i)=8d0+real(i-1,real64)
  end do
  call energy14_try_temperature(task,status)
  if(status/=E14_OK)error stop 'valid same-process retry refused'
