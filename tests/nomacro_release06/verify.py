@@ -10,6 +10,15 @@ PACKAGE_SOURCE='820f3192bf5712bc3cfd5863357d44f4910d2daf'
 PREFIX='integration/f-ci/nomacro-complete01/'
 SELF='tests/nomacro_release06/verify.py'
 FCI='.github/workflows/fci-canonical.yml'
+MC_HOOKS={
+ '.github/workflows/mc-sol01-column-input.yml':'''          if [[ -f tests/nomacro_release06/verify.py ]]; then
+            python -B tests/nomacro_release06/mc_controls.py --report "$RUNNER_TEMP/solute-column/qualification/release06-controls.json"
+            python -B tests/nomacro_release06/verify.py --output "$RUNNER_TEMP/release06-mc-column-read" > "$RUNNER_TEMP/solute-column/qualification/release06-admission.json"
+          el''',
+ '.github/workflows/mc-sol01-swp-reader.yml':'''          if [[ -f tests/nomacro_release06/verify.py ]]; then
+            python -B tests/nomacro_release06/mc_controls.py --report "$RUNNER_TEMP/swp-reader/column/release06-controls.json"
+            python -B tests/nomacro_release06/verify.py --output "$RUNNER_TEMP/release06-mc-swp-read" > "$RUNNER_TEMP/swp-reader/column/release06-admission.json"
+          el'''}
 METADATA={PREFIX+name for name in ['RELEASE06_STATUS.json','RELEASE06_CANONICAL_ADMISSION_RECEIPT_V1.json','RELEASE06_RECOVERY.md']}
 PARENT_METADATA={'integration/macro-integration05/'+name for name in ['CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json','RECOVERY.md']}
 HOOK='''          if [[ -f tests/nomacro_release06/verify.py ]]; then
@@ -30,9 +39,13 @@ def validate_tree(current,sealed,parent):
  for path,row in current.items():
   if path not in METADATA|{SELF}:assert row==sealed[path],'Changed sealed dependency: '+path
  for path,row in parent.items():
-  if path not in {FCI,'app/hybrid_water/original_output.py'}:assert current.get(path)==row,'Changed admitted predecessor dependency: '+path
+  if path not in {FCI,'app/hybrid_water/original_output.py',*MC_HOOKS}:assert current.get(path)==row,'Changed admitted predecessor dependency: '+path
  for path in set(current)-set(parent):
   assert path.startswith((PREFIX+'RELEASE06_',PREFIX+'release06-package-v1/','tests/nomacro_release06/')) or path in {'tests/nomacro_drainage/original_output_inactive_selector06.py','tests/nomacro_drainage/practical_release06_archive.py','tools/solute/assess_practical_release06.py','tools/solute/qualify_practical_release06.py','tools/solute/run_original_project.py','docs/science/RELEASE06_PRACTICAL_USER_ROUTE.md','.github/workflows/nomacro-practical-release06.yml'},'Unreviewed new path: '+path
+
+def validate_mc_workflow(path,after,prior):
+ hook=MC_HOOKS[path]
+ assert after.count(hook)==1 and after.replace(hook,'          ',1)==prior,'Changed existing MC scientific tests or legacy authority body: '+path
 
 def source():
  assert SEALED!='0'*40 and re.fullmatch('[0-9a-f]{40}',SEALED)
@@ -47,6 +60,7 @@ def source():
  assert actual.index('if project.macro or not project.input_directory:raise ValueError')<actual.index(GUARD),'Macro rejection must precede inactive nonmacro selector guard'
  after=blob('HEAD',FCI).decode();prior=blob(PARENT,FCI).decode()
  assert after.count(HOOK)==after.count(ARTIFACT)==1 and after.replace(HOOK,'          ',1).replace(ARTIFACT,'',1)==prior,'Changed predecessor FCI body'
+ for path in MC_HOOKS:validate_mc_workflow(path,blob('HEAD',path).decode(),blob(PARENT,path).decode())
  # Actual package runtime is preserved across later CI/evidence/canonical metadata.
  assert not git('diff','--name-only',PACKAGE_SOURCE,'HEAD','--','app','src','reference','tools/solute/run_water.py','tools/solute/run_original_project.py','tools/solute/qualify_practical_release06.py')
  # Reuse the accepted independent filesystem-byte readers, not the old owner.
@@ -79,7 +93,7 @@ def parent_receipt():
 
 def controls():
  current,frozen,parent=tree('HEAD'),tree(SEALED),tree(PARENT);refused=[]
- for path in ['src/legacy/b1_10_port/headcalc.f90','app/hybrid_water/daily_host.py','app/hybrid_water/original_output.py','tests/macro_integration05/verify.py','tests/nomacro_drainage/mean7_snow_boundary69_verify.py',FCI,'tests/nomacro_drainage/practical_release06_archive.py']:
+ for path in ['src/legacy/b1_10_port/headcalc.f90','app/hybrid_water/daily_host.py','app/hybrid_water/original_output.py','tests/macro_integration05/verify.py','tests/nomacro_drainage/mean7_snow_boundary69_verify.py',FCI,*MC_HOOKS,'tests/nomacro_drainage/practical_release06_archive.py']:
   bad=dict(current);bad[path]=['100644','blob','0'*40]
   try:validate_tree(bad,frozen,parent)
   except AssertionError:refused.append(path)

@@ -108,7 +108,10 @@ jobs:
           python tests/nut-sol/test_column_input.py --build-O0 "$RUNNER_TEMP/solute-column/O0" --build-O2 "$RUNNER_TEMP/solute-column/O2" --output "$RUNNER_TEMP/solute-column/qualification"
       - name: Preserve existing surface age and accepted source authority
         run: |
-          if [[ -f tests/hupsel51/verify_successor.py ]]; then
+          if [[ -f tests/nomacro_release06/verify.py ]]; then
+            python -B tests/nomacro_release06/mc_controls.py --report "$RUNNER_TEMP/solute-column/qualification/release06-controls.json"
+            python -B tests/nomacro_release06/verify.py --output "$RUNNER_TEMP/release06-mc-column-read" > "$RUNNER_TEMP/solute-column/qualification/release06-admission.json"
+          elif [[ -f tests/hupsel51/verify_successor.py ]]; then
             # The actual column O0/O2/restart test above still runs unchanged.
             python -B tests/hupsel51/verify_successor.py
           else
