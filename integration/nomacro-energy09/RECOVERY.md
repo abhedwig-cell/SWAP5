@@ -1,3 +1,41 @@
+# Actual bounded cumulative acceptance admission
+
+Actual code PR1883 is merged as4a020ffe4c30c85002385851bdae3121624fb2d3.
+Read CANONICAL_ADMISSION_RECEIPT.json and CI_CUSTODY.json first. Genuine C/S/M
+trees are identical; local C/S/M owners and exact original PR-S/canonical-M HTTP
+artifacts independently verify the full predecessor and all original evidence.
+Selected PR and canonical FCI are terminal success. Unchanged automatic jobs
+retain NOT_SELECTED_IMPACT/cancel/operational roles, never new numerical PASS.
+
+The guarded adapter enforces the existing local/column/prefix absolute energy
+criterion before proposal and carries its origin atomically with unchanged
+physical native bytes. Local O0/O2 and portable Windows/Ubuntu O2 native paths,
+four retained original E08 host traces, independent physical audits and actual
+post-process cumulative refusal pass. Original raw/counter/parser/setup/storage
+failures retain roles in data d2ec304d and79863d47. Every real Git member was read.
+README is the sealed pre-admission implementation snapshot; the receipt is current.
+
+Only four metadata files complete this record; physical/source/test/driver/archive
+bytes stay literal to actual code M. Scope-only genuine metadata C/S/M proofs are
+retained separately. Do not select any numerical period for metadata.
+
+Next safe implementation after this admission: existing generic E08 heat input
+already supports a prescribed surface flux. Bind original SWTOPBHEA3 table,
+start-of-step cursor/units and accepted TeTop cache consistently, with targeted
+boundary/native/cumulative tests. Source findings are in the admission audit.
+Bottom2 needs its actual terminal DeVries coefficient; averaged heacon(last) is
+not that coefficient. Active vapor lacks an explicit separate phase-flow owner;
+do not infer latent enthalpy from total conductivity or assign missing terms zero.
+
+Whole historical and whole soil/plant/atmosphere equivalence remain NOT_QUALIFIED;
+the broader goal stays active. SWTILL1/SWBOTB9 has zero model/negative selections.
+Own released O0/O2 builds are retained as newest variants; temporary admission
+copies can be released after final metadata proof retention. Other tasks intact.
+
+---
+
+Historical implementation recovery follows with original pending roles:
+
 # Cumulative acceptance recovery
 
 Baseline canonical d56e57b62c218df6970e6278a3e38158d3a899a8 remains the authority
