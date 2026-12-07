@@ -1,0 +1,7 @@
+{
+  "role": "Packaging observation, not a physical model failure",
+  "original_archive_sha256": "87f711faa72ac79c03ad6f8bb0cdf2b8aa69ffe446dc9757b05b5f211c160374",
+  "issue": "git archive used Windows CRLF export conversion for unspecified text attributes",
+  "resolution": "Final SOURCE archive reads every actual Git blob via cat-file batch and verifies its object identity; no source or physics changed",
+  "final_archive_sha256": "d3d810637aa26ed04c3a8b6e954c88eb03c5914d2164382c473e47bf33342bc0"
+}

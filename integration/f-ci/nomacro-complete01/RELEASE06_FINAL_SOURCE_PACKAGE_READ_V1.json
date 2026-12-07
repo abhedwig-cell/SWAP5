@@ -1,0 +1,23 @@
+{
+  "status": "FINAL_SOURCE_PACKAGE_ALL_MEMBERS_EQUAL_ACTUAL_GIT_BLOBS_PUBLIC_HELP_OUTSIDE_GIT_PASS",
+  "archive_sha256": "d3d810637aa26ed04c3a8b6e954c88eb03c5914d2164382c473e47bf33342bc0",
+  "source_commit": "dea63ccbd9803d5a0294219766ec7ebb4214caab",
+  "qualified_runtime_canonical_merge": "c63ba7cda085a0e7d16fb6c720bab01fd19bfa18",
+  "members": 1234,
+  "public_commands": [
+    {
+      "script": "tools/solute/run_original_project.py",
+      "returncode": 0,
+      "stdout_sha256": "c819d5c30cf7769fa3c295258586a7d0334334c0751403a351d94f18c1ac1a8a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "script": "tools/solute/run_water.py",
+      "returncode": 0,
+      "stdout_sha256": "9dc532c9b7abdff3aa67b1b136f6c2ab0caf169f0a8126d7b07fadf56ed53aa8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "model_executions": 0,
+  "compiler_executions": 0
+}

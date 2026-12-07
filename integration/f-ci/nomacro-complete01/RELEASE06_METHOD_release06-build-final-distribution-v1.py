@@ -4,7 +4,7 @@ from pathlib import Path
 R=None
 P='integration/f-ci/nomacro-complete01/'
 H=lambda body:hashlib.sha256(body).hexdigest()
-def git(*args):return subprocess.check_output(['git',*args],cwd=R)
+def git(*args,input=None):return subprocess.check_output(['git',*args],cwd=R,input=input)
 
 def main():
  global R
@@ -16,7 +16,15 @@ def main():
  assert not git('diff','--name-only','820f3192bf5712bc3cfd5863357d44f4910d2daf',source,'--','app','src','reference','tools/solute/run_water.py','tools/solute/run_original_project.py','tools/solute/qualify_practical_release06.py')
  paths=['app','src','tools/solute','tools/vq','reference/swap-4.3.1/projects','reference/swap-4.3.1/source-archives','reference/swap-4.3.1/patches','docs/getting-started.md','docs/science/RELEASE06_PRACTICAL_USER_ROUTE.md','README.md',receipt_path,P+'RELEASE06_RECOVERY.md',P+'RELEASE06_SCOPE_CATALOG_V1.json',P+'RELEASE06_PORTABLE_SCIENCE_V1.json','tests/nomacro_drainage/frost_boundary_convergence.py','tests/nomacro_drainage/original_output_inactive_selector06.py','tests/nomacro_drainage/practical_release06_archive.py','tests/nomacro_scheduled_subsurface/original_output_files.py']
  raw=git('archive','--format=zip',source,*paths)
- with zipfile.ZipFile(io.BytesIO(raw)) as archive:files={name:archive.read(name) for name in archive.namelist() if not name.endswith('/')}
+ # git archive can apply Windows export EOL conversion. Use its selected path
+ # inventory, then read the exact committed blobs in one batch instead.
+ with zipfile.ZipFile(io.BytesIO(raw)) as archive:names=[name for name in archive.namelist() if not name.endswith('/')]
+ assert all('\n' not in name for name in names)
+ batch=git('cat-file','--batch',input=b''.join((source+':'+name+'\n').encode() for name in names));offset=0;files={}
+ for name in names:
+  end=batch.index(b'\n',offset);oid,kind,size=batch[offset:end].split();assert kind==b'blob';size=int(size);offset=end+1;body=batch[offset:offset+size];offset+=size;assert batch[offset:offset+1]==b'\n';offset+=1
+  assert hashlib.sha1(b'blob '+str(len(body)).encode()+b'\0'+body).hexdigest()==oid.decode();files[name]=body
+ assert offset==len(batch)
  assert json.loads(files[receipt_path])==receipt
  manifest=dict(release_candidate='SWAP5-NOMACRO-RELEASE06',distribution_kind='Qualified practical nonmacro source distribution',source_commit=source,qualified_runtime_canonical_merge=admitted,qualified_original_application_package_source='820f3192bf5712bc3cfd5863357d44f4910d2daf',runtime_relevant_source_bytes_unchanged=True,release_judgements=receipt['release_judgements'],scope=['General original-project input/build/run/restart command within the accepted reader domain','Grassgrowth1827','Hupsel1096','Prepared SaltFarm04dS1461'],exclusions=['Active macropores','SWTILL1 with SWBOTB9'],science='NOT_QUALIFIED whole scientific equivalence; original limitations preserved',files={name:H(body) for name,body in sorted(files.items())})
  files['RELEASE_MANIFEST.json']=json.dumps(manifest,indent=2).encode()+b'\n'
