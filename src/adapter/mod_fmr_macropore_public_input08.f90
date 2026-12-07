@@ -100,6 +100,7 @@ contains
     p%top_flux=0d0;p%bottom_flux=0d0
     allocate(p%legacy_swbotb3_implicit_control,source=f%bottom_control)
     allocate(p%drainage_response_controls(1));allocate(p%root_extraction_sink(n));p%root_extraction_sink=0d0
+    allocate(p%subsurface_irrigation_source(n));p%subsurface_irrigation_source=0d0
     allocate(p%substep_root);p%substep_root%parameters=f%root_parameters
     p%substep_root%request%potential_transpiration=f%dry_demand(3)
     p%substep_root%request%rooted_nodes=f%crop%rooted_nodes
