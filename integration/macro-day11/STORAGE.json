@@ -1,0 +1,117 @@
+{
+  "role": "Operational storage release after complete original Git evidence verification; no science/admission change",
+  "scientific_closeout_commit": "75e971b21c517a1435a2cc4c484b92699caaebbd",
+  "actual_admission_postimage": "903b5720defd8a175d4a96cfbb84fadd855c8eb8",
+  "task": "01a1d419-6607-7c12-b0dc-f8ae427e8330",
+  "task_remains_active_for_remaining_qualification": true,
+  "cleanup_exit_code": 1,
+  "explanation": "Three eligible owned reproducible resources deleted. Two older owned worktree registrations refer to absent paths; no deletion attempted, no force or registry edits. Newest released O0/O2 builds and seven-day debug retention remain effective.",
+  "accepted_original_scientific_evidence": "Original native states, inputs, positive/negative/censor roles, compiled source receipts and final executable bytes are retained and independently read from exact Git archives before release.",
+  "recovery": "Use current source RECOVERY.md and exact retained data refs. Released incremental cache paths may be absent; rebuild coherently if needed. No live dependency on deleted cache objects remains.",
+  "tool_report": {
+    "time": "2026-12-07T17:49:13.595155+01:00",
+    "apply": true,
+    "free_before": 107948326912,
+    "results": [
+      {
+        "resource": "1af1aba9f8c829c1-f2938743",
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-integration05-evidence",
+        "kind": "debug",
+        "status": "retained",
+        "reason": "debug retention: seven days after release"
+      },
+      {
+        "resource": "7fe175f2a6c53068-37ca9c02",
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-mapping07-evidence",
+        "kind": "debug",
+        "status": "retained",
+        "reason": "debug retention: seven days after release"
+      },
+      {
+        "resource": "98eebe9e0c9714cc-964f97e9",
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-public08-evidence",
+        "kind": "debug",
+        "status": "retained",
+        "reason": "debug retention: seven days after release"
+      },
+      {
+        "resource": "01966f810332b8f8-915c773d",
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-window09-analysis",
+        "kind": "temp",
+        "status": "deleted"
+      },
+      {
+        "resource": "0e6ecbbbe078dd25-88026d6d",
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-window09-O0",
+        "kind": "build",
+        "status": "deleted"
+      },
+      {
+        "resource": "865eacc66f8fdc4c-ee423f02",
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-window09-evidence",
+        "kind": "debug",
+        "status": "retained",
+        "reason": "debug retention: seven days after release"
+      },
+      {
+        "resource": "82124c5b5175d9d7-29ae0f35",
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-window09-O2",
+        "kind": "build",
+        "status": "deleted"
+      },
+      {
+        "resource": "fd158120ff452284-606afb80",
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-firstday10-evidence",
+        "kind": "debug",
+        "status": "retained",
+        "reason": "debug retention: seven days after release"
+      },
+      {
+        "resource": "12d05a2f72e6bedd-b205a131",
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-day11-evidence",
+        "kind": "debug",
+        "status": "retained",
+        "reason": "debug retention: seven days after release"
+      },
+      {
+        "resource": "cc995bbb2a90ef84-38447c96",
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-day11-O0",
+        "kind": "build",
+        "status": "retained",
+        "reason": "newest released O0 build retained"
+      },
+      {
+        "resource": "026858f049ee851f-a02899c5",
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-day11-O2",
+        "kind": "build",
+        "status": "retained",
+        "reason": "newest released O2 build retained"
+      },
+      {
+        "resource": "fbace03f29ed3541df539ad5",
+        "path": "C:\\Users\\Veldh012\\swap431-state02",
+        "kind": "worktree",
+        "status": "blocked",
+        "reason": "Resource is absent; no deletion attempted"
+      },
+      {
+        "resource": "ed0ccb3e2c392f3a-27538c8d",
+        "path": "C:\\Users\\Veldh012\\swap5-macro-complete01",
+        "kind": "worktree",
+        "status": "blocked",
+        "reason": "Resource is absent; no deletion attempted"
+      },
+      {
+        "resource": "eef905730e73c78d-291250c4",
+        "path": "C:\\Users\\Veldh012\\swap5-macro-window09",
+        "kind": "worktree",
+        "status": "retained",
+        "reason": "owning task is active; resource has not been explicitly released"
+      }
+    ],
+    "free_after": 108504911872,
+    "net_free_change": 556584960,
+    "blocked_count": 2,
+    "report_file": "C:\\Users\\Veldh012\\.codex\\storage\\swap5\\reports\\20261207-174924-68f49630.json"
+  }
+}
