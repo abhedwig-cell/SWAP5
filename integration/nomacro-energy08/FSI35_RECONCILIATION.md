@@ -7,12 +7,14 @@ treeb2a2fc23, so this exact assertion was already false before Energy08. The
 29 actual FSI35 source dependencies are literal across predecessor and E08.
 The original failure is retained, never promoted to PASS.
 
-V3 registers actual current SRC1c5c48ce at genuine merge2739b34b and pins all
-29 actual FSI35 source blobs to the preceding admitted canonical. The old V2
+V3 retains SRC1c5c48ce at genuine merge2739b34b as its original registration
+snapshot and pins all29 actual FSI35 source blobs to the preceding admitted canonical. The old V2
 registration, SHA, three original source override witnesses and their literal
-inverse splices remain unchanged. The new owner retains every other V2 check;
-its whole-source assertion checks the actual new registered tree and actual
-HEAD. No old verifier receives an artificial HEAD or projected source tree.
+inverse splices remain unchanged. The new owner retains every other V2 check. Its current-source gate checks the
+actual29 source blobs and the exact28-unit dependency resolution from the immutable
+compile helper. Unrelated admitted SRC additions do not alter this closure. The
+whole SRC snapshot is historical identity, not a global qualification waiver.
+No old verifier receives an artificial HEAD or projected source tree.
 
 The old helper body remains literal after removing its one explicit dispatch
 insertion. Current Energy08 source admission verifies that inverse. The existing
@@ -44,3 +46,8 @@ and the exact original qualified Hupsel input verify this without any model run.
 The current owner proves a literal inverse of only this eligibility guard against
 the actual scientific application source0061c3a. All numerical/native code and
 the positive application case are unchanged; original evidence actors are kept.
+
+Canonical903b5720, including the separately admitted macro-day11 source, is
+reconciled as predecessor. Its old dispatch arms and science owners remain
+literal; a new verify_current entry selects the composed actual owner. E08
+numerical source and every actual FSI35 dependency remain unchanged.

@@ -14,11 +14,22 @@ def verified_successor(prior):
  # V3 registers the actual whole source tree. No old HEAD or tree is projected.
  current_path='integration/nomacro-energy08/FSI35_SOURCE_REGISTRATION_V3.json'
  current_raw=(ROOT/current_path).read_bytes().replace(b'\r\n',b'\n')
- assert H(current_raw)=='49ea341933e233e1e3971deeb0725d1928db3f2b4c880236a9aee3a724efaf1b' and current_raw==git('cat-file','blob','HEAD:'+current_path)
+ assert H(current_raw)=='525d982056555815a6d4597924df8dcb7d66f15cd9b6ab4fcdbd9c9d0867aed3' and current_raw==git('cat-file','blob','HEAD:'+current_path)
  current=json.loads(current_raw)
- assert current['status']=='EXACT_CURRENT_ENERGY_SRC_REGISTRATION_REQUIRES_UNCHANGED_FSI35_NATIVE_ORACLES'
+ assert current['status']=='EXACT_CURRENT_FSI35_DEPENDENCY_CLOSURE_REQUIRES_UNCHANGED_NATIVE_ORACLES'
  assert not current['native_oracles_already_passed'] and not current['global_DATAQUAL12_waiver'] and not current['physical_source_changed_by_reconciliation']
- assert git('rev-parse','HEAD:src').decode().strip()==current['whole_current_SRC_tree']==git('rev-parse',current['current_SRC_reference']+':src').decode().strip()
+ assert current['registration_SRC_tree']==git('rev-parse',current['registration_SRC_reference']+':src').decode().strip()
+ # Unrelated separately admitted modules may grow. The actual compilation
+ # inputs and actual immutable dependency resolution must remain identical.
+ import io,sys
+ from contextlib import redirect_stdout
+ helper=prior['compile_helper'];code=git('show',helper['ref']+':'+helper['path'])
+ assert H(code)==helper['sha256'];saved=sys.argv;messages=io.StringIO()
+ try:
+  sys.argv=[helper['path'],'--all',*prior['original_immutable_roots']]
+  with redirect_stdout(messages):exec(compile(code,helper['path'],'exec'),dict(__file__=str(ROOT/helper['path']),__name__='__main__'))
+ finally:sys.argv=saved
+ assert [Path(value).as_posix() for value in messages.getvalue().splitlines()]==prior['actual_transitive_closure']
  for name,pin in current['FSI35_source_inventory'].items():
   assert git('rev-parse','HEAD:'+name).decode().strip()==pin==git('rev-parse',current['predecessor']+':'+name).decode().strip()
  assert len(current['FSI35_source_inventory'])==29

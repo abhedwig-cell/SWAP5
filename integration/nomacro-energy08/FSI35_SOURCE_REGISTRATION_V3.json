@@ -1,7 +1,5 @@
 {
-  "status": "EXACT_CURRENT_ENERGY_SRC_REGISTRATION_REQUIRES_UNCHANGED_FSI35_NATIVE_ORACLES",
-  "current_SRC_reference": "2739b34b1240f093c4068bd11326f6f8c0fb9103",
-  "whole_current_SRC_tree": "1c5c48cec475666785f392294be5f08ab5560bd8",
+  "status": "EXACT_CURRENT_FSI35_DEPENDENCY_CLOSURE_REQUIRES_UNCHANGED_NATIVE_ORACLES",
   "predecessor": "70dabb8fb108f7a4f7b29f65dc662e99a0245d24",
   "preexisting_guard_failure_not_promoted": true,
   "FSI35_source_inventory": {
@@ -39,5 +37,8 @@
   "global_DATAQUAL12_waiver": false,
   "physical_source_changed_by_reconciliation": false,
   "energy_science_data": "a77f85171066d75ca53c90da80a26b83e829ffc1",
-  "new_energy_component": "src/process/mod_soil_energy08.f90"
+  "new_energy_component": "src/process/mod_soil_energy08.f90",
+  "registration_SRC_reference": "2739b34b1240f093c4068bd11326f6f8c0fb9103",
+  "registration_SRC_tree": "1c5c48cec475666785f392294be5f08ab5560bd8",
+  "source_scope": "Actual 29 FSI35 input blobs and immutable 28-unit transitive module resolution; whole SRC snapshot is historical registration, not a global qualification waiver"
 }

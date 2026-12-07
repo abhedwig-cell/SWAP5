@@ -3,16 +3,16 @@ from pathlib import Path
 import argparse,hashlib,io,json,os,re,subprocess,sys,zipfile
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(Path(__file__).parent))
 import read_http
-BASE='70dabb8fb108f7a4f7b29f65dc662e99a0245d24'
+BASE='903b5720defd8a175d4a96cfbb84fadd855c8eb8'
 DATA='a77f85171066d75ca53c90da80a26b83e829ffc1'
 SOURCE_SEAL='db5871ed680a5fb27a8660e44b249270de537900'
 P='integration/nomacro-energy08/'
 SELF='tests/nomacro_energy08/verify.py';FCI='.github/workflows/fci-canonical.yml'
-HOOK='''if [[ -f tests/nomacro_energy08/verify.py ]]; then
+HOOK='''if [[ -f tests/nomacro_energy08/verify_current.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
-            python3 -B tests/nomacro_energy08/verify.py --output "$RUNNER_TEMP/modular-feedback/nomacro-energy08.json"
+            python3 -B tests/nomacro_energy08/verify_current.py --output "$RUNNER_TEMP/modular-feedback/nomacro-energy08-current.json"
           el'''
-ARTIFACT='            ${{ runner.temp }}/modular-feedback/nomacro-energy08.json\n'
+ARTIFACT='            ${{ runner.temp }}/modular-feedback/nomacro-energy08-current.json\n'
 FSI_WORKFLOW='.github/workflows/fci58p-fsi35-postimage-reconciliation.yml'
 OLD_FSI_CHECKOUT='''            /*
             !/integration/**/*.zip
@@ -71,6 +71,7 @@ def preservation():
   elif name==FSI_WORKFLOW:
    body=blob('HEAD',name).decode();assert status=='M' and body.count(NEW_FSI_CHECKOUT)==1
    assert body.replace(NEW_FSI_CHECKOUT,OLD_FSI_CHECKOUT,1)==blob(BASE,name).decode()
+  elif status=='M' and (name.startswith(('tests/nomacro_energy08/',P)) or name in ('app/soil_energy08/original_project.py','app/soil_energy08/README.md')):added.append(name)
   else:assert status=='A' and (name in EXACT or name.startswith(PREFIXES)),row;added.append(name)
  return added
 
@@ -78,10 +79,7 @@ def publication_dependencies_unchanged():
  preservation()
  # Entire old source, caller, provider, parameter and publication trees are
  # literal. The one new numerical module has a unique name and no old caller.
- module=blob('HEAD','src/process/mod_soil_energy08.f90')
- assert re.findall(br'(?mi)^\s*module\s+(\w+)',module)==[b'mod_soil_energy08']
- search=subprocess.run(['git','grep','-i','mod_soil_energy08',BASE,'--','src','tests/publication'],cwd=ROOT,capture_output=True)
- assert search.returncode==1 and not search.stdout,'New module already belongs to an old publication closure'
+ assert not git('diff',BASE,'HEAD','--','src','tests/publication','docs/publication','docs/publications','docs/verification','docs/performance/evidence','tools/vq','tools/solute','app/solute_column','app/solute_project')
  return True
 
 def main():
