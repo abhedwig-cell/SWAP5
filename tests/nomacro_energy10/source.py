@@ -21,7 +21,7 @@ def check(output):
     changed=[row.split('\t') for row in git('diff','--name-status',q['baseline'],'HEAD').decode().splitlines()]
     for status,name in changed:
         if status=='M':assert name in q['files']
-        else:assert status=='A' and name.startswith(('tests/nomacro_energy10/','integration/nomacro-energy10/'))
+        else:assert status=='A' and (name.startswith(('tests/nomacro_energy10/','integration/nomacro-energy10/')) or name=='.github/workflows/nomacro-energy10.yml')
     result=dict(status='EXACT_DECLARED_TOP_FLUX_SOURCE_INVERSES_AND_UNCHANGED_KERNEL_REFERENCE_STATE_OWNERS_PASS',actual_source=git('rev-parse','HEAD').decode().strip(),baseline=q['baseline'],old_B1_SRC_reference_hybrid_and_cumulative_guard_literal=True,source_or_HEAD_projected=False,model_executions=0,compiler_executions=0,excluded_tillage_bottom9_model_and_negative_selections=0)
     output.write_text(json.dumps(result,indent=2)+'\n');print(result['status']);return result
 

@@ -2,8 +2,8 @@
   "work_unit": "SWAP5-NOMACRO-ENERGY10",
   "baseline": "46fee4ca2205688a46838f12fc012929c2763104",
   "scope": "Expose existing generic prescribed surface heat input through original SWTOPBHEA3 table/cursor/cache/native application boundary",
-  "implemented": false,
-  "tested": false,
+  "implemented": true,
+  "tested": true,
   "qualified": false,
   "canonical_admitted": false,
   "physical_kernel_changed": false,
@@ -21,12 +21,26 @@
     "own_temp_cleanup": "Registered energy09-acceptance-v1 deleted after exact Git source/raw custody; measured net +858312704 bytes. Two preexisting already-absent worktree records blocked without deletion. Current task remains active.",
     "old_builds": "Own energy09-O0-v1/O2-v1 explicitly released; retained by newest-variant policy. Protect exact path before future reuse."
   },
-  "next_action": "Implement source-bound top-flux adapter and preflight; persist before local source/real-contract/native qualification with matching retained providers",
+  "next_action": "Run selected four-host original boundary/native qualification on immutable science branch; independently read artifacts, retain actual raw roles, then actual C/S/M source admission. No unchanged original periods repeated.",
   "test_selection": {
     "A": "Literal unchanged E08 core/reference and original B1, exact prior bridge inverse outside explicit top3 branch; no old six-day/full-period repeats",
     "B": "Original AFGEN_2 table and GC/unit law; actual flux-only boundary contact, accepted TeTop cache, conflicting reservoir refusal and independent physical local/column/prefix energy",
     "C": "Bounded actual top-flux/table-knot O0/O2 window with complete native/cumulative cold and public discard/retry; reuse exact existing GNU16 provider, no unrelated process campaign",
     "expected_seconds": 120,
-    "new_model_periods_executed": 0
+    "new_model_periods_executed": "Three unique primary days per local optimization, own two-day cold suffix, required public discard/retry/cold windows; active-table identity refusal executes no model",
+    "portable_selection": "Windows/Ubuntu O0/O2 only for the changed original table/cache/native boundary; original B1/generic kernel/reference unchanged, earlier periods inherited by exact identity"
+  },
+  "status": "LOCAL_O0_O2_TOP_FLUX_ENERGY_CACHE_NATIVE_PASS_PORTABLE_PENDING",
+  "local_O0": {
+    "actual_source": "4461064f96b662b2b10931595d35cc1ff2feb35e",
+    "frames": 106,
+    "max_cumulative_J_cm2": "1.92852518673211440665871424873056519543754024283429728122356809702194039858401570644863E-11"
+  },
+  "local_O2": {
+    "actual_source": "34b8261731ebf21b8ed99089629ac6c7732818c2",
+    "frames": 106,
+    "max_cumulative_J_cm2": "1.92852518673211440665871424873056519543754024283429728122356809702194039858401570644863E-11",
+    "wall_seconds": 52.46991299999354,
+    "original_provider_reused": true
   }
 }
