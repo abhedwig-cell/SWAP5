@@ -7,11 +7,28 @@ from app.soil_energy08.protocol import frames
 from app.soil_energy09.ledger import advance,digest
 from audit import audit
 H=lambda b:hashlib.sha256(b).hexdigest()
+_SOURCES={}
+
+
+def source_blobs(science,paths):
+    # Immutable Git objects only. Never cache a branch name or working file.
+    assert re.fullmatch(r'[0-9a-f]{40}',science)
+    missing=sorted({p for p in paths if (science,p) not in _SOURCES})
+    if missing:
+        assert all('\n' not in p and '\r' not in p for p in missing)
+        raw=subprocess.check_output(['git','cat-file','--batch'],input=''.join(science+':'+p+'\n' for p in missing).encode(),cwd=ROOT)
+        stream=io.BytesIO(raw)
+        for path in missing:
+            header=stream.readline().split();assert len(header)==3 and header[1]==b'blob'
+            size=int(header[2]);body=stream.read(size);assert len(body)==size and stream.read(1)==b'\n'
+            _SOURCES[science,path]=body
+        assert not stream.read()
+    return {p:_SOURCES[science,p] for p in paths}
 
 
 def read(archive,output,science,sha256):
     raw=archive.read_bytes();assert H(raw)==sha256;output.mkdir(exist_ok=False)
-    def blob(path):return subprocess.check_output(['git','cat-file','blob',science+':'+path],cwd=ROOT)
+    def blob(path):return source_blobs(science,[path])[path]
     def source_hash(path,pin):
         b=blob(path);lf=b.replace(b'\r\n',b'\n');assert pin in (H(b),H(lf),H(lf.replace(b'\n',b'\r\n'))),('Actual compile/runtime source differs',path)
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
@@ -22,6 +39,9 @@ def read(archive,output,science,sha256):
         assert report['active_forcing_identity']['model_executions']==0 and report['active_forcing_identity']['status']=='ACTIVE_TGS_CHANGED_INPUT_REFUSED_BEFORE_WORKER_PASS'
         a=json.loads(z.read('SOURCE_A.json'));assert a['status']=='EXACT_DECLARED_TOP_FLUX_SOURCE_INVERSES_AND_UNCHANGED_KERNEL_REFERENCE_STATE_OWNERS_PASS' and a['actual_source']==science
         build=obj('energy/BUILD.json');assert build['actual_source']==science and not build['legacy_B1_sources_changed'] and not build['existing_legacy_objects_recompiled']
+        source_blobs(science,set(build['sources'])|set(build['runtime_sources'])|
+                     {'reference/swap-4.3.1/projects/1.hupselbrook/'+n for n in obj('control/INPUT_ROLES.json')['original_inputs']}|
+                     {'app/soil_energy09/ledger.py','app/soil_energy09/transactions.py'})
         for path,pin in {**build['sources'],**build['runtime_sources']}.items():source_hash(path,pin)
         roles=obj('control/INPUT_ROLES.json');inputs=build['parent_BUILD']['binding']['inputs'];assert len(inputs)==10 and 'energy10.tgs' in inputs
         for name,pin in inputs.items():assert H(z.read('qualification/control/case/'+name))==pin==roles['controlled_inputs'][name]
