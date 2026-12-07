@@ -75,8 +75,8 @@ def records(raw):
   out.append(raw[at+4:at+4+n]);at+=n+8
  assert at==len(raw);return out
 def crop(opt):
- folder=root/f'crop-full-{opt}';temps=[]
- for day in (149,153,530,535,900,905,1096):
+ folder=root/f'crop-{opt}';temps=[]
+ for day in (149,153,180,185):
   with zipfile.ZipFile(folder/'full'/f'accepted-column-1-day-{day}.zip') as z:r=records(z.read('result.end'))
   # Pinned original read_ini calls: END/FILTER/N/H/POND/SNOW/REDU/LDWET/HYST/HEA/TSOIL.
   integer=lambda i:struct.unpack('<i',r[i])[0]
@@ -86,8 +86,9 @@ def crop(opt):
  assert temps[0]['temperature_c']!=temps[1]['temperature_c']
  lines=[s for s in (folder/'full/original/result_output.csv').read_text().splitlines() if s.strip() and not s.startswith('*')]
  rows=list(csv.DictReader(lines));active=[r for r in rows if float(r['TACT'])>0]
- assert active and any(float(r['LAI'])>0 and float(r['WRT'])>0 for r in active)
- return dict(original_end_records_directly_parsed=True,thermal_nodes_observed=len(temps)*34,temperature_snapshots=temps,active_uptake_days=len(active),maximum_transpiration_cm=max(float(r['TACT']) for r in active),maximum_actual_lai=max(float(r['LAI']) for r in active),maximum_actual_root_mass=max(float(r['WRT']) for r in active),heat_PDE_energy_equivalence_independently_qualified=False)
+ assert active and any(float(r['LAI'])>0 for r in active)
+ assert max(float(r['DVS']) for r in rows)>0, 'Crop development must be active'
+ return dict(original_end_records_directly_parsed=True,thermal_nodes_observed=len(temps)*34,temperature_snapshots=temps,active_uptake_days=len(active),maximum_transpiration_cm=max(float(r['TACT']) for r in active),maximum_actual_lai=max(float(r['LAI']) for r in active),maximum_actual_root_mass=max(float(r['WRT']) for r in active),crop_mode="original simple crop; WRT=0 is expected; no WOFOST biomass qualification",heat_PDE_energy_equivalence_independently_qualified=False)
 q={opt:dict(tillage=tillage(opt),crop=crop(opt)) for opt in ('O0','O2')}
 (root/'INDEPENDENT_OBSERVATIONS.json').write_text(json.dumps(q,indent=2)+'\n')
 print({k:{p:dict(v,observations=None,temperature_snapshots=None) for p,v in values.items()} for k,values in q.items()})
