@@ -13,7 +13,7 @@ outside it. Complete energy means every active energy transfer and inventory
 for this declared volume. It does not assert closure of an entire coupled
 soil/plant/atmosphere system or every historical SWAP configuration.
 
-The first corrected reference domain is liquid water, dry pore gas and static
+The first extended-model reference domain is liquid water, dry pore gas and static
 solid material. Phase change, internal vapor transport, snow storage, active
 macropores and mechanical deformation require additional physical owners and
 are refused by this contract. No missing active energy is set to zero. A
@@ -36,7 +36,7 @@ An application may supply measured phase transport or explicitly select the
 modelled local-displacement-reservoir closure: no internal gas flux; an external
 reservoir supplies/removes each cell's changing gas volume, with explicitly
 specified incoming gas temperature and soil-side outgoing temperature. This is
-a named new B1 physical assumption, not an inference that legacy gas transport
+a named new physical assumption, not an inference that legacy gas transport
 was measured. External liquid temperatures are likewise explicit inputs, or an
 explicitly named, provenance-bound temperature-provider policy. There is no
 silent substitution of soil or air temperature for an unknown external donor.
@@ -50,7 +50,7 @@ properties. The frozen original temperature unit implements that equation.
 Adding explicit phase enthalpy is a separately qualified physical-model extension,
 not automatically a B1 legacy bug fix. B1 remains unchanged unless a separate
 implementation defect is actually demonstrated.
-Primary source: https://www.swap.alterra.nl/Documents/Kroes_etal_2017_SWAP_version_4_ESG_Report_2780.pdf
+Primary source: https://tmp.swap.alterra.nl/manual/09_soil_temperature.html
 
 For every cell:
 
@@ -82,7 +82,7 @@ not an automatic full-energy admission.
 Local and column energy residuals must meet the existing absolute1e-9J/cm2 heat
 limit; no stock-scaled replacement is a physical acceptance criterion. Arithmetic
 roundoff diagnostics and physical residuals are separate. Complete window and
-cumulative residuals are independently reported and checked. B1/B2 temperature
+cumulative residuals are independently reported and checked. E08-REF/implementation temperature
 comparison uses1e-10K for the declared comparison cases. Reference-temperature
 changes must leave physical temperatures unchanged under consistent enthalpy
 rebasing and closed phase balances.
@@ -96,7 +96,7 @@ SOURCE/BUILD/native identity is overwritten or silently adopted as this model.
 ## Qualification sequence and exclusions
 
 A: unchanged-source storage/enthalpy/linear-solver evidence and original science07
-raw evidence. B: actual B2 interface against independent B1, all phase-volume and
+raw evidence. B: actual SWAP5 interface against independent E08-REF, all phase-volume and
 energy terms, heterogeneous cells, forward/reverse flow, gross opposing transfers,
 boundary contacts, missing-input refusals, transactions, native and corruption
 controls. C: source-bound carrier replays and a real original-project application

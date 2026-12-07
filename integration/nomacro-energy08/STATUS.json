@@ -1,14 +1,54 @@
 {
- "work_unit":"SWAP5-NOMACRO-ENERGY08",
- "baseline":"620cedde7ab87d857cfdd9f3cacfd4d5b1bb1f51",
- "branch":"codex/nomacro-energy08",
- "scope":"Explicit complete soil-control-volume energy contract, corrected independent B1 thermal component, B2 conservative implementation and actual application qualification",
- "implemented":false,"tested":false,"qualified":false,"canonical_admitted":false,
- "whole_historical_scientific_equivalence":"NOT_QUALIFIED",
- "source_reconciliation":"Current canonical macro-public08 additions reconciled; existing nonmacro physics and old owners unchanged. No old macro branch integrated.",
- "previous_science_data":"fffd066361d6cd2621e82354d119f16c286803f3",
- "invariants":[1,2,3,4,5,7,9,13,21,22,23,25,26,30],
- "next_action":"Implement independent B1 residual-operator oracle and real B2 finite-volume energy interface, then targeted conserved phase/enthalpy, transaction and native tests before application integration.",
- "excluded_tillage_bottom9_model_and_negative_selections":0,
- "test_selection":{"A":"Exact unchanged storage/enthalpy/linear-solver source and domain checks; previous original thermal and internal rollback evidence retained unchanged.","B":"Real B2 driver versus independent Decimal B1 operator; local/column/cumulative energy, water/gas volume closure, gross transfers, gauge, missing donor and phase refusal, rejection/retry and native identity.","C":"Only changed thermal physics: targeted original-carrier replay and real original-project bridge, local O0/O2 then four-host matrix. No unrelated solver campaign."}
+  "work_unit": "SWAP5-NOMACRO-ENERGY08",
+  "baseline": "620cedde7ab87d857cfdd9f3cacfd4d5b1bb1f51",
+  "branch": "codex/nomacro-energy08",
+  "scope": "Complete fixed liquid/gas soil-control-volume energy model, independent E08-REF and opt-in original-project bridge",
+  "implemented": true,
+  "tested": true,
+  "qualified": false,
+  "canonical_admitted": false,
+  "whole_historical_scientific_equivalence": "NOT_QUALIFIED",
+  "source_reconciliation": "Current canonical macro-public08 additions reconciled; existing nonmacro physics and old owners unchanged. No old macro branch integrated.",
+  "previous_science_data": "fffd066361d6cd2621e82354d119f16c286803f3",
+  "invariants": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    13,
+    21,
+    22,
+    23,
+    25,
+    26,
+    30
+  ],
+  "next_action": "Finish four-host run47854207793 and independently read original HTTP archives; preserve raw/source/failure roles and compose new current admission owner.",
+  "excluded_tillage_bottom9_model_and_negative_selections": 0,
+  "test_selection": {
+    "A": "Exact unchanged storage/enthalpy/linear-solver source and domain checks; previous original thermal and internal rollback evidence retained unchanged.",
+    "B": "Real Fortran driver versus independent Decimal E08-REF operator; local/column/cumulative energy, water/gas volume closure, gross transfers, gauge, missing donor and phase refusal, rejection/retry and native identity.",
+    "C": "Only changed thermal physics: targeted original-carrier replay and real original-project bridge, local O0/O2 then four-host matrix. No unrelated solver campaign."
+  },
+  "checkpoint_commit": "0061c3a656bbf535550aafb36e84460e6d12c15a",
+  "persisted": true,
+  "legacy_B1_changed": false,
+  "reference_classification": "ADR0005: conduction-only heat is the documented original formulation. Explicit phase enthalpy is a separately qualified physical extension, not a demonstrated B1 implementation defect.",
+  "whole_SWAP_soil_plant_atmosphere_energy_qualified": false,
+  "local_O0_O2": "PASS: 12 independent reference scenarios and 12 refusals per variant, real post-solve refusal/retry, six-day original Hupsel, independent local/column/cumulative full ledgers, exact every-frame cold continuation/full native, discard/retry/accept and corruption/identity refusals",
+  "local_maximum_cumulative_energy_residual_J_cm2": 4.095861507175076e-11,
+  "absolute_energy_limit_J_cm2": 1e-09,
+  "relevant_paths": [
+    "src/process/mod_soil_energy08.f90",
+    "app/soil_energy08",
+    "reference/soil-energy08",
+    "tests/nomacro_energy08"
+  ],
+  "authority_paths": [
+    "integration/nomacro-energy08/CONTRACT.md",
+    "docs/decisions/ADR-0005-reference-baseline-chain.md"
+  ]
 }
