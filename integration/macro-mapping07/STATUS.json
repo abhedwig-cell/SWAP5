@@ -1,0 +1,16 @@
+{
+  "work_unit": "SWAP5-MACRO-MAPPING07",
+  "baseline": "1eea023439958f565400395c7822d38f7d01eb3b",
+  "scope": "One source-bound water-only input/material/initial/first-forcing mapping; no generic public command or dynamic period",
+  "implemented": false,
+  "persisted": false,
+  "tested": false,
+  "qualified": false,
+  "canonically_admitted": false,
+  "public_v5_command_implemented": false,
+  "native_limit_seconds": 20,
+  "ordinary_compile_limit_seconds": 20,
+  "known_large_compile_limit_seconds": 60,
+  "native_periods_selected": 0,
+  "next_action": "Implement source input adapter and production typed normalization; compare to independent immutable initialization/forcing oracles O0/O2."
+}

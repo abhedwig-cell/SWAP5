@@ -1,0 +1,122 @@
+! Source-bound input normalization only. No Richards stepping or new physical law.
+module mod_fmr_macropore_v5_input_mapping
+ use,intrinsic::iso_fortran_env,only:int64,real64,iostat_end
+ use,intrinsic::ieee_arithmetic,only:ieee_is_finite
+ use mod_b110_default_mvg_provider
+ use mod_fmr_macropore_configuration
+ use mod_fmr_macropore_core_profile,only:configure_fmr_macropore_core_operator
+ use mod_macropore_dynamic_shrinkage
+ use mod_ppa_wu05a5_multi_domain_process,only:macropore_geometry_result_t,evaluate_macropore_geometry
+ use mod_macropore_continuation_state,only:macropore_continuation_state_t
+ use mod_macropore_standard_storage,only:macropore_standard_storage_view_t,canonicalize_macropore_standard_storage
+ implicit none
+ private
+ type,public::mapped_v5_water_input_t
+  logical::ready=.false.
+  integer(int64)::material_id=0
+  real(real64)::values(16)=0d0
+  integer,allocatable::layer(:)
+  real(real64),allocatable::z(:),dz(:),head(:),theta(:),subsidence(:),wall(:),cdarcy(:,:)
+  type(b110_default_mvg_parameters_t)::hydraulics
+  type(fmr_macropore_physical_config_t)::macro
+  type(macropore_continuation_state_t)::initial_macro
+ end type
+ public::read_source_bound_v5_material
+contains
+ subroutine read_source_bound_v5_material(path,result,status)
+  character(*),intent(in)::path
+  type(mapped_v5_water_input_t),intent(out)::result
+  integer,intent(out)::status
+  type(mapped_v5_water_input_t),target::c
+  type(b110_default_mvg_provider_t)::hyd
+  type(dynamic_shrinkage_config_t)::shrink
+  type(macropore_geometry_result_t)::geometry
+  type(macropore_standard_storage_view_t)::storage
+  integer(int64)::header(6),extra,layer(112),potential(5)
+  real(real64)::soil(9,8),raw_shrink(9,8),smax(8),alpha(8),parallel(8),static(112),fractions(5,112),diameter(112)
+  real(real64)::cof(24,112),k(112),capacity(112),dk(112),top,bottom,water,remaining,take
+  real(real64),allocatable::dynamic(:),subsidence(:),by_layer(:)
+  integer::u,s,n,nl,nd,i,l,d,j
+  logical::ok
+  result=mapped_v5_water_input_t();status=1
+  open(newunit=u,file=path,access='stream',form='unformatted',status='old',action='read',iostat=s)
+  if(s/=0)return
+  read(u,iostat=s)header
+  if(s==0)then
+   if(any(header(1:4)/=[50701_int64,112_int64,8_int64,5_int64]).or.header(5)<=0.or.header(6)/=5)s=1
+  endif
+  if(s/=0)then;close(u);return;endif
+  read(u,iostat=s)c%values,layer
+  if(s/=0)then;close(u);return;endif
+  n=112;nl=8;nd=5
+  allocate(c%z(n),c%dz(n),c%head(n),c%theta(n),c%wall(n),c%cdarcy(nd,n),c%layer(n))
+  read(u,iostat=s)c%dz,soil,raw_shrink,smax,alpha,parallel,static,fractions,diameter,potential
+  if(s/=0)then;close(u);return;endif
+  read(u,iostat=s)extra
+  close(u);if(s/=iostat_end)return
+  if(any(.not.ieee_is_finite(c%values)).or.any(.not.ieee_is_finite(c%dz)))return
+  if(any(.not.ieee_is_finite(soil)).or.any(.not.ieee_is_finite(raw_shrink)))return
+  if(any(.not.ieee_is_finite(static)).or.any(.not.ieee_is_finite(fractions)).or.any(.not.ieee_is_finite(diameter)))return
+  if(any(.not.ieee_is_finite(smax)).or.any(.not.ieee_is_finite(alpha)).or.any(.not.ieee_is_finite(parallel)))return
+  if(any(c%dz<=0d0).or.any(layer<1).or.any(layer>nl))return
+  if(any(soil(1,:)<0d0).or.any(soil(2,:)<=soil(1,:)).or.any(soil(2,:)>=1d0))return
+  if(any(soil(3,:)<=0d0).or.any(soil(4,:)<=1d0).or.any(soil(6,:)<=0d0).or.any(soil(8,:)>0d0))return
+  if(any(raw_shrink(1,:)/=1d0).or.any(raw_shrink(2,:)/=2d0))return
+  if(any(smax<0d0).or.any(alpha<=0d0).or.any(parallel<0d0))return
+  if(c%values(2)>=0d0.or.c%values(3)<=0d0.or.c%values(3)>.002d0)return
+  c%layer=int(layer);c%material_id=header(5);cof=0d0;top=0d0
+  do i=1,n
+   l=c%layer(i);c%z(i)=top-.5d0*c%dz(i);top=top-c%dz(i)
+   c%head(i)=c%values(2)-c%z(i)
+   cof(1,i)=soil(1,l);cof(2,i)=soil(2,l);cof(3,i)=soil(6,l)
+   cof(4,i)=soil(3,l);cof(5,i)=soil(5,l);cof(6,i)=soil(4,l)
+   cof(7,i)=1d0-1d0/cof(6,i);cof(8,i)=cof(4,i);cof(9,i)=soil(8,l)
+   cof(10,i)=-999d0;cof(24,i)=1d-8
+  enddo
+  call initialize_b110_default_mvg_parameters(c%hydraulics,cof)
+  call bind_b110_default_mvg_provider(hyd,c%hydraulics,c%values(3))
+  call hyd%evaluate(c%head,c%theta,k,capacity,dk)
+  shrink%enabled=.true.;shrink%surface_crack_area_depth_supplied=.true.
+  shrink%surface_crack_area_depth_cm=c%values(4);shrink%theta_s=cof(2,:)
+  allocate(shrink%theta_crack(n),shrink%geometry_factor(n),shrink%kim(n))
+  do i=1,n
+   l=c%layer(i);shrink%theta_crack(i)=raw_shrink(3,l);shrink%geometry_factor(i)=raw_shrink(4,l)
+   call prepare_clay_kim_option2(cof(2,i),raw_shrink(5,l),raw_shrink(6,l),shrink%kim(i),ok)
+   if(.not.ok)return
+  enddo
+  allocate(by_layer(n));by_layer=1d0-static/c%dz
+  ! Normalization calls the existing production owners, never the Task1 oracle.
+  call derive_dynamic_minimum_subsidence(shrink,c%dz,ok);if(.not.ok)return
+  call prepare_initial_dynamic_crack_profile(shrink,c%theta,c%dz,by_layer,1,count(c%head<0d0),dynamic,subsidence,ok)
+  if(.not.ok)return
+  call c%initial_macro%initialize(nd,n,ok);if(.not.ok)return
+  c%initial_macro%dynamic_volume_cp=dynamic;c%subsidence=subsidence
+  c%wall=sqrt(1d0-(static+dynamic)/c%dz)
+  do d=1,nd
+   c%cdarcy(d,:)=c%values(5)*8d0*fractions(d,:)*c%dz*cof(3,:)/diameter**2
+  enddo
+  call initialize_fmr_macropore_standard_config(c%macro,1,static,fractions,int(potential),c%z,c%dz,diameter, &
+   cof(2,:),cof(1,:),c%wall,smax(c%layer),alpha(c%layer),k,cof(9,:),parallel(c%layer),cof(3,:),c%cdarcy, &
+   1d0,c%values(5),1,ok,rapid_enabled=.true.,rapid_drain_type=1,rapid_drain_level_cm=c%values(9), &
+   rapid_area_exponent=c%values(8),rapid_resistance_reference_day=c%values(7),perched_enabled=.true., &
+   critical_under_saturated_volume_cm=c%values(6),matrix_area_fraction=by_layer,shrinkage=shrink)
+  if(.not.ok)return
+  call prepare_fmr_macropore_rapid_reference(c%macro,c%z,c%theta,c%values(16),ok);if(.not.ok)return
+  call configure_fmr_macropore_core_operator(c%macro,0,ok,hydraulic_potential_wall=.true.);if(.not.ok)return
+  call evaluate_macropore_geometry(c%macro%geometry,dynamic,geometry);if(.not.geometry%valid)return
+  c%initial_macro%volume_domain_cp=geometry%volume_domain_cp
+  c%initial_macro%icp_bottom_domain=geometry%bottom_domain
+  ! Original hydrostatic initialization stores only static water, then fills
+  ! the final represented capacities from each actual domain bottom upward.
+  do d=1,nd
+   water=0d0
+   do i=int(potential(d)),1,-1
+    bottom=c%z(i)-.5d0*c%dz(i)
+    water=water+min(1d0,max(0d0,(c%values(2)-bottom)/c%dz(i)))*static(i)*fractions(d,i)
+   enddo
+   c%initial_macro%water_domain_cp(d,geometry%bottom_domain(d))=water
+  enddo
+  call canonicalize_macropore_standard_storage(c%initial_macro,1,c%z,c%dz,storage,ok);if(.not.ok)return
+  c%ready=.true.;result=c;status=0
+ end subroutine
+end module
