@@ -100,6 +100,13 @@ def main():
         try:prepare_source_bound_v5(case,d)
         except ValueError:rejected.append(name)
         else:raise AssertionError(name)
+    for label,modify in [('original-full-heat1',lambda b:b.replace(b'  SWHEA = 0 ',b'  SWHEA = 1 ',1)),
+                          ('changed-active-input',lambda b:b.replace(b'  CFBS = 1.2 ',b'  CFBS = 1.3 ',1))]:
+        badcase=out/label;mapped.materialize_sources(badcase)
+        swp=badcase/'swap.swp';before=swp.read_bytes();after=modify(before);assert after!=before;swp.write_bytes(after)
+        try:prepare_source_bound_v5(badcase,declaration)
+        except ValueError:rejected.append(label)
+        else:raise AssertionError(label)
     invalids={'truncated-material':mapped.material_packet[:-8],
               'wrong-operator-packet':mapped.material_packet[:40]+struct.pack('<q',4)+mapped.material_packet[48:],
               'extra-material-word':mapped.material_packet+bytes(8)}
@@ -128,7 +135,9 @@ def main():
     for name in ['fraction','cdarcy','volume','water','sorptivity','theta_reference','absorption_time']:actual[name]=take(name,5*112)
     actual['potential_bottom']=take('potential_bottom',5,'q');actual['actual_bottom']=take('actual_bottom',5,'q')
     tail=take('summary',22);rooted=take('rooted',1,'q')[0];roots=take('roots',rooted+1);sink=take('sink',112)
-    boundary=take('boundary',8);assert offset==len(data)
+    boundary=take('boundary',8)
+    material={k:take(k,112)for k in ['sorption_max','sorption_alpha','sorption_parallel','shrink_a','shrink_b','shrink_c','shrink_d']}
+    assert offset==len(data)
     assert boundary[0]==10 and abs(boundary[1]-(-80.9+.4*.002))<=1e-12
     assert abs(boundary[2]-(35795+.002))<=1e-12
     assert boundary[3:]==(-75.,500.,220.,-85.,1000.)
@@ -140,6 +149,11 @@ def main():
         tolerance=1e-13 if name in ['dynamic_volume','subsidence'] else 1e-14
         assert delta<=tolerance,(name,delta,tolerance)
     for name in ['potential_bottom','actual_bottom']:assert actual[name]==expected[name]
+    assert actual['coefficients']==expected['coefficients']
+    for name in material:
+        reference=[expected[name][l-1] for l in expected['layer']]
+        delta=max(abs(x-y)for x,y in zip(material[name],reference));errors['material_'+name]=delta
+        assert delta<=1e-14,(name,delta)
     original_stock=math.fsum(t*d*f for t,d,f in zip(expected['theta'],expected['dz'],expected['matrix_area']))+math.fsum(expected['water'])
     independent_stock=math.fsum(t*d*f for t,d,f in zip(actual['theta'],actual['dz'],actual['matrix_area']))+math.fsum(actual['water'])+tail[19]
     assert abs(independent_stock-original_stock)<=1e-9 and abs(independent_stock-tail[1])<=1e-9

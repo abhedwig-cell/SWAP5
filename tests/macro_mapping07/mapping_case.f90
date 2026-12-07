@@ -11,6 +11,7 @@ program mapping_case
  logical::integrity
  character(40)::id_word
  real(real64)::inventory
+ integer::i
  call get_command_argument(1,mode);call get_command_argument(2,material);call get_command_argument(3,crop)
  call get_command_argument(4,weather);call get_command_argument(5,rain(1));call get_command_argument(6,rain(2))
  call get_command_argument(7,output)
@@ -59,6 +60,11 @@ program mapping_case
   write(u)f%bottom_control%external_resistance_days(),f%bottom_proposal%aquifer_total_head_cm, &
    f%bottom_proposal%legacy_head_sample_t1900,f%channel_head_cm,f%drain_parameters%drainage_resistance_day, &
    f%drain_parameters%infiltration_resistance_day,f%drain_parameters%drain_bottom_cm,f%drain_spacing_cm
+  write(u)m%macro%rate_template%unsaturated%sorptivity%sorptivity_max, &
+   m%macro%rate_template%unsaturated%sorptivity%sorptivity_alpha, &
+   m%macro%rate_template%unsaturated%sorp_fac_parallel, &
+   [(m%macro%shrinkage%kim(i)%alpha_k,i=1,112)],[(m%macro%shrinkage%kim(i)%beta_k,i=1,112)], &
+   [(m%macro%shrinkage%kim(i)%gamma_k,i=1,112)],[(m%macro%shrinkage%kim(i)%transition_moisture_ratio,i=1,112)]
  close(u)
  print *,'SOURCE_BOUND_V5_INPUT_MAPPING_PASS',m%material_id,inventory
 contains
