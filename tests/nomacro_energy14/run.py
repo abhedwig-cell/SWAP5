@@ -28,10 +28,13 @@ def qualify(output,opt,reuse=False,resume=False):
     if resume:
         original_link=json.loads((output/'LINK.json').read_text())
         assert H(exe.read_bytes())==original_link['executable_sha256']
-        (output/'thermal-rollback-v1-original.exe').write_bytes(exe.read_bytes())
-        (output/'LINK_V1_ORIGINAL.json').write_text(json.dumps(original_link,indent=2)+'\n')
+        (output/('thermal-rollback-original-'+original_link['executable_sha256'][:12]+'.exe')).write_bytes(exe.read_bytes())
+        (output/('LINK_ORIGINAL_'+original_link['executable_sha256'][:12]+'.json')).write_text(json.dumps(original_link,indent=2)+'\n')
+        if not (output/'LINK_V1_ORIGINAL.json').exists():
+            (output/'thermal-rollback-v1-original.exe').write_bytes(exe.read_bytes())
+            (output/'LINK_V1_ORIGINAL.json').write_text(json.dumps(original_link,indent=2)+'\n')
         old_driver=subprocess.check_output(['git','cat-file','blob',original_link['actual_source']+':tests/nomacro_energy14/driver.f90'],cwd=ROOT)
-        (output/'DRIVER_V1_ORIGINAL.f90').write_bytes(old_driver)
+        (output/('DRIVER_ORIGINAL_'+original_link['executable_sha256'][:12]+'.f90')).write_bytes(old_driver)
     r=subprocess.run(command,cwd=output,capture_output=True,timeout=45)
     (output/'link.stdout').write_bytes(r.stdout);(output/'link.stderr').write_bytes(r.stderr)
     assert r.returncode==0,r.stderr.decode(errors='replace')
@@ -44,16 +47,18 @@ def qualify(output,opt,reuse=False,resume=False):
     def execute(name,mode,top,bottom,label='none'):
         d=output/name
         if resume and d.exists():
-            if label=='cold-post-solve':d=output/(name+'-v2')
-            else:
+            if label=='cold-post-solve' and not (d/'REFUSAL_PHYSICAL_AFTER.bin').exists():
+                d=output/(name+'-v2')
+            if d.exists():
                 assert original_link is not None
                 if label!='none':assert b'ACTUAL_B1_MUTATION_MANAGED_REFUSAL_PHYSICAL_AND_INPUT_BYTES_EXACT_VALID_RETRY_PASS' in (d/'stdout').read_bytes()
                 else:assert (d/'DIRECT_CONTROL_STATE.bin').exists()
                 return d
         d.mkdir(exist_ok=False)
         command=[str(exe),mode,str(top),str(bottom),label]
-        (d/'INVOCATION.json').write_text(json.dumps(dict(command=command,model='LABELLED_THREE_NODE_CONTROL_NOT_HISTORICAL_PERIOD',forcing_sha256=H(config.read_bytes())),indent=2)+'\n')
-        r=subprocess.run(command,cwd=d,env=env,capture_output=True,timeout=15)
+        selected_env=dict(env,SWAP5_ENERGY08='0' if mode in ('original','disabled') else '1')
+        (d/'INVOCATION.json').write_text(json.dumps(dict(command=command,model='LABELLED_THREE_NODE_CONTROL_NOT_HISTORICAL_PERIOD',forcing_sha256=H(config.read_bytes()),energy08_enabled=selected_env['SWAP5_ENERGY08'],executable_sha256=H(exe.read_bytes())),indent=2)+'\n')
+        r=subprocess.run(command,cwd=d,env=selected_env,capture_output=True,timeout=15)
         (d/'stdout').write_bytes(r.stdout);(d/'stderr').write_bytes(r.stderr)
         assert r.returncode==0,(name,r.stdout.decode(errors='replace'),r.stderr.decode(errors='replace'))
         return d
@@ -81,6 +86,15 @@ def qualify(output,opt,reuse=False,resume=False):
             for name in files:assert (parent/name).read_bytes()==(current/name).read_bytes(),(top,bottom,name)
             physical(current,1)
             preservation[f'{top}-{bottom}']={name:H((current/name).read_bytes()) for name in files}
+    disabled={}
+    for top in (1,2,3,4):
+        for bottom in (1,2):
+            original=execute(f'original-{top}-{bottom}','original',top,bottom)
+            current=execute(f'disabled-{top}-{bottom}','disabled',top,bottom)
+            for name in ('DIRECT_CONTROL_STATE.bin','CONTROL_VALUES.txt'):
+                assert (original/name).read_bytes()==(current/name).read_bytes(),(top,bottom,name)
+            assert not (current/'energy08-trace.txt').exists()
+            disabled[f'{top}-{bottom}']=H((current/'DIRECT_CONTROL_STATE.bin').read_bytes())
     refusals={}
     selected=[(3,2,name) for name in ('water-imbalance','cold-post-solve','frost-domain','snow-domain','immobile-domain')]
     selected.extend([(2,2,'water-imbalance'),(4,2,'water-imbalance')])
@@ -100,7 +114,7 @@ def qualify(output,opt,reuse=False,resume=False):
         physical(d,2)
         refusals[name]=dict(status=status,physical_bytes_restored=len(before),input_bytes_unchanged=len((d/'REFUSAL_INPUT_BEFORE.bin').read_bytes()),original_positions=list(new_positions),restored_positions=list(old_positions),accepted_trace_bytes_unchanged_on_refusal=n0)
     result=dict(status='ACTUAL_ORIGINAL_THERMAL_MUTATION_MANAGED_REFUSAL_EXACT_RESTORE_RETRY_AND_PARENT_PRESERVATION_PASS',
-      build=identity,link=link,successful_parent_boundaries=preservation,actual_refusals=refusals,
+      build=identity,link=link,successful_parent_boundaries=preservation,disabled_original_B1_boundaries=disabled,actual_refusals=refusals,
       original_B1_units_recompiled=0,repeated_thermal_or_historical_periods=0,
       max_independent_energy_residual_J_cm2=str(reference_worst),universal_internal_rollback_qualified=False,
       whole_SWAP_energy_qualified=False,whole_scientific_equivalence='NOT_QUALIFIED',canonical_admitted=False,

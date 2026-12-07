@@ -57,6 +57,8 @@ program thermal_rollback
  task=11
  if(trim(mode)=='parent')then
   call parent(task)
+ else if(trim(mode)=='original')then
+  call original(task)
  else
   call energy14_try_temperature(task,status)
   if(status/=E14_OK)error stop 'checked setup refused'
@@ -67,6 +69,8 @@ program thermal_rollback
  before=physical_bytes();inputs=input_bytes();task=2
  if(trim(mode)=='parent')then
   call parent(task)
+ else if(trim(mode)=='original')then
+  call original(task)
  else
   call energy14_try_temperature(task,status)
   if(status/=E14_OK)error stop 'checked valid direct control refused'
