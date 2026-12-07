@@ -1,11 +1,11 @@
 {
   "work_unit": "SWAP5-NOMACRO-ENERGY13",
   "baseline": "7d8363ca1340fddb7942b82f28127fee7cc0f2db",
-  "status": "BOUNDED_PHASE_CALORIC_LEDGER_FOUR_HOST_QUALIFIED_ADMISSION_PENDING",
+  "status": "BOUNDED_PHASE_CALORIC_LEDGER_QUALIFIED_ADMITTED",
   "implemented": true,
   "tested": true,
   "qualified": true,
-  "canonical_admitted": false,
+  "canonical_admitted": true,
   "old_production_and_reference_changed": false,
   "scope": "Explicit phase inventory/enthalpy/mass/energy residual component, without a new temperature solver or legacy phase application enablement",
   "whole_historical_scientific_equivalence": "NOT_QUALIFIED",
@@ -16,7 +16,7 @@
     "B": "Exact original E12 liquid/dry-gas primitive states reused by immutable Git/ZIP identity, no repeated model periods",
     "C": "Selected four-host original science47927543208 completed success and independently read"
   },
-  "next_action": "Actual new composed owner C/S/M source admission; subsequent coupled phase/state/equilibrium contract remains open. No old closed owner is evaluated at new HEAD.",
+  "next_action": "Whole coupled vapor/ice/snow and soil/plant/atmosphere energy, equilibrium/native phase ownership and universal private inner rollback remain open. No old primary period is repeated for preserved evidence; practical RELEASE06 scope remains unchanged.",
   "local_positive_cases_per_optimization": 27,
   "local_refusals_per_optimization": 29,
   "original_E12_trajectories_reused_per_optimization": 48,
@@ -30,5 +30,8 @@
   "original_scientific_run": 47927543208,
   "raw_data": "e3a5079dbd13a19a52d898504ad2f7c17e3a6123",
   "independent_original_HTTP_reads": 4,
-  "maximum_independent_energy_residual_J_m2": "2.221232543466412031488964538E-9"
+  "maximum_independent_energy_residual_J_m2": "2.221232543466412031488964538E-9",
+  "actual_code_M": "8ffa3bc5e6db8fa9fc8ea6865ce853911716c2a0",
+  "actual_genuine_S": "8c7f82f82b8466b7651b9dce6039f16ac3704616",
+  "admission_audit_data": "7b9d21e45d3ac5d19f993bdd650a965c867e4653"
 }
