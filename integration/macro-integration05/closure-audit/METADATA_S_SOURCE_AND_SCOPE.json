@@ -1,0 +1,30 @@
+{
+  "complete": true,
+  "actual_source": {
+    "actual_head": "9d7e86f692cb79af0a3a9f3b4f0339d5e8353459",
+    "actual_tree": "27efeaee4da9e9974ab5f56656db4add43f0dcc1",
+    "source_anchor": "dfd375fe3f559d63a63269c9d12357bc3d0319fa",
+    "canonical_parent": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
+    "production_SRC": "9e246577a1246a7d97f18cefd06d4b7f48cea169",
+    "materialized_files_read": 8115,
+    "actual_working_metadata": {
+      "actual_directory_scans": 215,
+      "actual_cached_metadata_entries": 8329,
+      "materialized_regular_files": 8115,
+      "observed_absent_skip_worktree_files": 13237,
+      "actual_metadata_read_from_current_filesystem": true,
+      "filesystem_or_source_namespace_projected": false
+    },
+    "all_predecessor_dependencies_and_owner_bodies_exact": true,
+    "source_or_HEAD_projected": false
+  },
+  "only_exact_three_allowed_metadata_files_changed": [
+    "integration/macro-integration05/CANONICAL_ADMISSION_RECEIPT.json",
+    "integration/macro-integration05/CI_CUSTODY.json",
+    "integration/macro-integration05/RECOVERY.md"
+  ],
+  "all_actual_M_production_app_test_workflow_and_evidence_objects_exact": true,
+  "model_replays": 0,
+  "compiler_replays": 0,
+  "selection": "NOT_SELECTED_IMPACT for unchanged runtime; actual M qualification preserved"
+}
