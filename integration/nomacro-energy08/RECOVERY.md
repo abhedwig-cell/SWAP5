@@ -1,3 +1,39 @@
+# Actual bounded Energy08 admission
+
+Read CANONICAL_ADMISSION_RECEIPT.json and CI_CUSTODY.json first. Actual final code
+admission is PR1880 M29b89e0493abfb2570f58b9fbe463dbc5b64e2f5, following
+initial PR1877. Final genuine C/S/M trees are identical. All five final code-M
+workflows succeeded, including the original native FSI35 oracles. Original
+four-host science remains source0061c3a; no old actor was relabelled. The current
+owner verifies its unchanged physical code plus the exact eligibility inverse.
+
+This qualification closes the declared sensible soil energy functional. B1 is
+unchanged and the existing release remains the default. Snow, phase change,
+active vapor, mechanical change, active macros and whole historical/global
+scientific equivalence remain unqualified. The warm forcing is an explicit
+controlled scenario, not invented original field evidence. SWTILL1/SWBOTB9 has
+zero model and negative selections.
+
+Original science and failure/censor roles are retained in data a77f851; final
+source/native/CI/domain audit is in081684180. Real Git bytes, CRCs and member
+hashes were read back. Temporary energy08-qualified-work-v1 copies were released
+and removed through cleanup.py after retention (+932397056 bytes measured net).
+Two preexisting already-absent worktree records remained blocked; no deletion
+was attempted for them. The broader migration chat stays active. Final
+energy08-admission-v1 reader copies are disposable after their final audit.
+
+The FSI35 registration now verifies29 actual inputs and the immutable28-unit
+resolution, preserving original native assertions. It does not demand that
+unrelated admitted SRC modules never grow. See FSI35_RECONCILIATION.md. The
+preexisting whole-tree guard failure remains a failure, never promoted to PASS.
+
+Four metadata files complete this record; all numeric/source/test/driver/archive
+bodies remain literal to final code M. No numerical replay is selected.
+
+---
+
+Historical implementation recovery follows, retaining its original pending roles:
+
 # Energy08 recovery
 
 Read STATUS.json and CONTRACT.md first. This is a separate physical extension;
