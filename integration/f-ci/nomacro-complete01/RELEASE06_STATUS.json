@@ -34,16 +34,16 @@
       "Ubuntu O0",
       "Ubuntu O2"
     ],
-    "status": "RUNNING"
+    "status": "COMPLETED_SUCCESS"
   },
   "raw_data_ref": "refs/heads/codex/nomacro-release06-data01",
   "raw_data_commit": "a6484671c8bdfc35c4c4cc16b99b291141bd2f2c",
-  "next_action": "Read running current matrix to terminal; verify original HTTP artifacts and all independent archives; reconcile actual canonical and coordinated shared admission dispatch before PR and final canonical admission",
+  "next_action": "Seal current source owner, run local gate, then actual PR/canonical admission; coordinate parent metadata finalization",
   "recovery_point": "Exact candidate source package under release06-package-v1; preserve original failed observer and pre-model CI setup attempts, no replay of completed local full periods",
   "blockers": [],
   "pending_dependencies": [
-    "Final current cross-platform matrix",
-    "Actual canonical admission and shared dispatch sequencing with integration05"
+    "Actual current candidate/PR/canonical source admission",
+    "Coordinated parent metadata finalization"
   ],
   "relevant_paths": [
     "app/hybrid_water/original_output.py",
@@ -69,5 +69,22 @@
   ],
   "source_or_failure_roles_rebound": false,
   "active_macro_changes": false,
-  "excluded_tillage_bottom9_model_and_negative_selections": 0
+  "excluded_tillage_bottom9_model_and_negative_selections": 0,
+  "test_selection": {
+    "candidate": "820f3192bf5712bc3cfd5863357d44f4910d2daf",
+    "groups": {
+      "practical_release_admission": {
+        "owner": "SWAP5-NOMACRO-RELEASE06",
+        "authority": "docs/architecture/invariants.md and original RELEASE06 user instruction section8",
+        "changed_dependency": "New generic public project command and four-line absent inactive SWBR consumer guard; no src or physical state/schema/equation change",
+        "scientific_claim": "Practical core release readiness within exact documented supported domains; not all historical combinations or whole scientific equivalence",
+        "existing_evidence": "All twelve clean full periods with exact complete native cold, original nonempty user output, independent daily water/CDE ledgers and public discard/replay/recovery; immutable original HTTP ZIPs retained in 67d72a20",
+        "selected_current_gate": "New genuine current source/evidence owner on candidate C, true PR S and actual canonical M; preserve old macro/69 source bodies and true canonical parent receipt",
+        "expected_seconds": 180,
+        "compiler_executions": 0,
+        "model_executions": 0,
+        "prior_execution": "Original portable run47785891088 SUCCESS independently verified; no repeated model periods selected"
+      }
+    }
+  }
 }
