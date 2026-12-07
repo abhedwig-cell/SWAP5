@@ -19,6 +19,9 @@ FSI35_HOOK=''' if (ROOT/'tests/nomacro_energy08/fsi35_preservation.py').exists()
   import runpy
   return runpy.run_path(str(ROOT/'tests/nomacro_energy08/fsi35_preservation.py'))['verified_successor'](prior)
 '''
+VAPOR_GATE=''' from hydraulic_vapor import selection as vapor_selection
+ if vapor_selection(case,selected,True) is not None:raise ValueError('Energy08 sensible liquid/dry-gas domain excludes active vapor and latent energy')
+'''
 PUBLICATION_HOOK='''    if (Path(__file__).resolve().parents[2]/'tests/nomacro_energy08/verify.py').exists():
         import importlib.util
         path=Path(__file__).resolve().parents[2]/'tests/nomacro_energy08/verify.py'
@@ -76,6 +79,10 @@ def main():
  for name in added:
   if name.startswith('app/soil_energy08/') or name=='src/process/mod_soil_energy08.f90':
    body=blob('HEAD',name).lower();assert b'tests/' not in body and b'soil-energy08/oracle' not in body
+ # The accepted physical application code is literal after removing only the
+ # added fail-closed eligibility check. Its original no-vapor case stays exact.
+ adapter='app/soil_energy08/original_project.py';body=blob('HEAD',adapter).decode()
+ assert body.count(VAPOR_GATE)==1 and body.replace(VAPOR_GATE,'',1)==blob('0061c3a656bbf535550aafb36e84460e6d12c15a',adapter).decode()
  a.output.parent.mkdir(parents=True,exist_ok=True);work=a.output.parent/'energy08-read';work.mkdir(exist_ok=False)
  custody=json.loads(blob(DATA,P+'RAW_CUSTODY.json'));contexts=[];member_count=0
  for name,pin in custody['files'].items():
@@ -94,9 +101,12 @@ def main():
    target=work/Path(name).name;target.write_bytes(body)
  for path in sorted(work.glob('*.zip')):contexts.append(read_http.check(path,work/(path.stem+'-read')))
  assert len(contexts)==4
+ from frontend import check as frontend_check
+ frontend=frontend_check(work/'frontend-refusals')
  # Original science07 remains an immutable source/data chain, not a new HEAD.
  old=blob('fffd066361d6cd2621e82354d119f16c286803f3','integration/nomacro-science07/SCIENCE07_ORIGINAL_LOCAL_RESIDUAL_ENERGY_AND_INTERNAL_REFUSAL_RAW_V1.zip')
  assert H(old)=='0bc7e5819bdbdc1cba68cd11abecc2b85ac9f9c4c30e084ee35a53849aba460d'
  result=dict(status='CURRENT_SOURCE_AND_INDEPENDENT_FOUR_HOST_SOIL_ENERGY_PASS',actual_head=git('rev-parse','HEAD').decode().strip(),actual_tree=git('rev-parse','HEAD^{tree}').decode().strip(),predecessor=BASE,predecessor_files_literal_except_declared_dispatch_insertions=True,old_scientific_owners_literal=True,source_or_HEAD_projected=False,data_commit=DATA,all_raw_archive_members_CRC_checked=member_count,independent_contexts=contexts,model_executions=0,compiler_executions=0,legacy_B1_changed=False,whole_SWAP_energy_qualified=False,whole_historical_scientific_equivalence='NOT_QUALIFIED',canonical_admitted=False,excluded_tillage_bottom9_model_and_negative_selections=0)
+ result['active_vapor_frontend_refusal']=frontend;result['original_application_physical_code_exact_after_one_refusal_guard']=True
  a.output.write_text(json.dumps(result,indent=2)+'\n',encoding='utf8');print(result['status'])
 if __name__=='__main__':main()
