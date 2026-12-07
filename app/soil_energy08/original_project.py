@@ -23,7 +23,7 @@ def identity(bundle,case,forcing,enabled=True):
  host.validate_restart_publisher(bundle,parent['identity']['restart_publisher'])
  return dict(case=parent['binding']['case'],inputs=parent['binding']['inputs'],original_water_reference_parent=parent['binding'],build={'restart_publisher':parent['identity']['restart_publisher'],'actual_energy_donor_sha256':meta['donor_sha256'],'actual_kernel_sha256':meta['kernel_sha256'],'actual_energy_sources':meta['sources'],'runtime_sources':meta['runtime_sources']},energy_model={'contract':meta['model'],'enabled':enabled,'external_forcing_sha256':H(forcing.read_bytes()),'parent_BUILD_sha256':meta['parent_BUILD_sha256']})
 
-def preflight(case):
+def preflight(case,forcing=None):
  text=(case/'swap.swp').read_text(encoding='cp1252');selected=inputs.switches(text)
  if selected.get('SWTILL',0)==1 and selected.get('SWBOTB')==9:raise ValueError('SWTILL1 with SWBOTB9 is excluded')
  if selected.get('SWHEA')!=1:raise ValueError('Energy08 original bridge requires active numerical soil heat')
@@ -33,6 +33,13 @@ def preflight(case):
   if selected.get(key,0)!=0:raise ValueError('Energy08 fixed liquid/gas soil domain excludes active '+key)
  if inputs.one(text,'SWCALT',r'[+-]?\d+')!='2':raise ValueError('Energy08 original bridge requires numerical heat')
  if inputs.one(text,'SWBOTBHEA',r'[+-]?\d+')!='1':raise ValueError('Original bridge currently requires zero bottom conductive heat flux; the generic energy kernel supports explicit bottom contacts')
+ top=int(inputs.one(text,'SWTOPBHEA',r'[+-]?\d+'))
+ if top not in (1,2,3):raise ValueError('Energy bridge requires original temperature1/2 or prescribed heat-flux3 boundary; combined top4 needs a separate contract')
+ if top==3 and forcing is not None:
+  lines=Path(forcing).read_text(encoding='utf8').splitlines()
+  try:mode=int(lines[1].split('!',1)[0].strip())
+  except (IndexError,ValueError):raise ValueError('Prescribed heat flux requires explicit boundary mode0') from None
+  if not lines or lines[0].rstrip()!='ENERGY08_LOCAL_DISPLACEMENT_V1' or mode!=0:raise ValueError('Prescribed heat flux requires explicit boundary mode0; reservoir override is incompatible')
  return selected
 
 def build(parent,provider,output,opt,case):
@@ -57,7 +64,7 @@ def build(parent,provider,output,opt,case):
  (output/'BUILD.json').write_text(json.dumps(identity,indent=2)+'\n',encoding='utf8');return identity
 
 def run(bundle,case,forcing,output,days,*,enabled=True,restart=None,restart_day=0):
- bundle=bundle.resolve();case=case.resolve();forcing=forcing.resolve();output=output.resolve();preflight(case);output.mkdir(exist_ok=False)
+ bundle=bundle.resolve();case=case.resolve();forcing=forcing.resolve();output=output.resolve();preflight(case,forcing);output.mkdir(exist_ok=False)
  meta=json.loads((bundle/'BUILD.json').read_text());parent=meta['parent_BUILD'];donor=host.executable(bundle,'energy08-donor');kernel=host.executable(bundle,'day_kernel');assert H(donor.read_bytes())==meta['donor_sha256'] and H(kernel.read_bytes())==meta['kernel_sha256']
  project=inputs.load(case,time_step_policy=parent['identity']['time_step_policy'],original_output=True)
  binding=identity(bundle,case,forcing,enabled)
@@ -77,6 +84,7 @@ def run(bundle,case,forcing,output,days,*,enabled=True,restart=None,restart_day=
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--project',type=Path,required=True);p.add_argument('--forcing',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--build-bundle',type=Path);p.add_argument('--parent-bundle',type=Path);p.add_argument('--provider-build',type=Path);p.add_argument('--opt',choices=['O0','O2'],default='O2');p.add_argument('--days',type=int,default=2);p.add_argument('--restart',type=Path);p.add_argument('--restart-day',type=int,default=0);p.add_argument('--build-only',action='store_true');a=p.parse_args()
  if a.build_only:
+  preflight(a.project,a.forcing)
   assert a.parent_bundle and a.provider_build;print(json.dumps(build(a.parent_bundle,a.provider_build,a.output,a.opt,a.project)))
  else:
   assert a.build_bundle;print(json.dumps(run(a.build_bundle,a.project,a.forcing,a.output,a.days,restart=a.restart,restart_day=a.restart_day)))
