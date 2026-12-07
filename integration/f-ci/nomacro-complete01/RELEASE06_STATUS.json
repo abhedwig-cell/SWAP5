@@ -1,0 +1,102 @@
+{
+  "work_unit": "SWAP5-NOMACRO-RELEASE06",
+  "baseline": "1efcbdac76287ab4f680b3b2e4e3211af7e57b49",
+  "checkpoint_commit": "bd70199cb1e8c294309e7d19f339e9d85d40c448",
+  "implemented": [
+    "General original project command without projectspecific code edits",
+    "Absent inactive water SWBR consumer guard",
+    "Self contained source package and user instructions",
+    "Clean source full period/native/output/transaction qualification driver"
+  ],
+  "persisted": true,
+  "tested": [
+    "Windows O2 clean original three applications full periods and own cold suffixes",
+    "Generic Grassgrowth1827 and Hupsel1096 full and meaningful native/output cold",
+    "Windows generated donor/kernel O0 all three full periods, complete native own cold and public rollback/recovery",
+    "Independent daily water/CDE ledgers, original convergence criteria source/log audit",
+    "Regression rejects explicit one, ambiguous or malformed SWBR",
+    "Actual current local source owner 33a721f149 PASS; original report retains that actor before metadata/doc reconciliation"
+  ],
+  "qualified": false,
+  "canonical_admitted": false,
+  "release_judgements": {
+    "TECHNICAL_RELEASE_READY": "PENDING_FINAL_CANONICAL_ADMISSION_AND_CURRENT_PLATFORM_MATRIX",
+    "PRACTICAL_FUNCTIONAL_COMPLETE": "PENDING_FINAL_CANONICAL_ADMISSION_AND_CURRENT_PLATFORM_MATRIX",
+    "HISTORICAL_COMPATIBILITY_COMPLETE": "PARTIAL_DENOMINATOR_UNKNOWN",
+    "SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+  },
+  "running_ci": {
+    "run": 47785891088,
+    "actual_carrier": "bd70199cb1e8c294309e7d19f339e9d85d40c448",
+    "actual_package_source": "820f3192bf5712bc3cfd5863357d44f4910d2daf",
+    "platforms": [
+      "Windows O0",
+      "Windows O2",
+      "Ubuntu O0",
+      "Ubuntu O2"
+    ],
+    "status": "COMPLETED_SUCCESS"
+  },
+  "raw_data_ref": "refs/heads/codex/nomacro-release06-data01",
+  "raw_data_commit": "a6484671c8bdfc35c4c4cc16b99b291141bd2f2c",
+  "next_action": "Qualify current MC source-authority dispatch: keep all real O0/O2 column/SWP/water/ETref/restart drivers literal, run ten original data controls, replace only stale whole-tree workflow expectation with current exact-inverse controls; then final C/S/M admission",
+  "recovery_point": "Exact candidate source package under release06-package-v1; preserve original failed observer and pre-model CI setup attempts, no replay of completed local full periods",
+  "blockers": [],
+  "pending_dependencies": [
+    "Final actual candidate/PR/canonical source admission"
+  ],
+  "relevant_paths": [
+    "app/hybrid_water/original_output.py",
+    "tools/solute/run_original_project.py",
+    "tools/solute/qualify_practical_release06.py",
+    "docs/science/RELEASE06_PRACTICAL_USER_ROUTE.md"
+  ],
+  "authority_paths": [
+    "docs/architecture/invariants.md",
+    "docs/status-a/CURRENT_STATUS.md",
+    "integration/f-ci/nomacro-complete01/GAP_MATRIX.json"
+  ],
+  "evidence_paths": [
+    "integration/f-ci/nomacro-complete01/RELEASE06_*",
+    "refs/heads/codex/nomacro-release06-data01"
+  ],
+  "dependency_surface": [
+    "app",
+    "src",
+    "reference/swap-4.3.1",
+    "tools/solute/run_water.py",
+    "source/compiler/input/native identity"
+  ],
+  "source_or_failure_roles_rebound": false,
+  "active_macro_changes": false,
+  "excluded_tillage_bottom9_model_and_negative_selections": 0,
+  "test_selection": {
+    "candidate": "820f3192bf5712bc3cfd5863357d44f4910d2daf",
+    "groups": {
+      "practical_release_admission": {
+        "owner": "SWAP5-NOMACRO-RELEASE06",
+        "authority": "docs/architecture/invariants.md and original RELEASE06 user instruction section8",
+        "changed_dependency": "New generic public project command and four-line absent inactive SWBR consumer guard; no src or physical state/schema/equation change",
+        "scientific_claim": "Practical core release readiness within exact documented supported domains; not all historical combinations or whole scientific equivalence",
+        "existing_evidence": "All twelve clean full periods with exact complete native cold, original nonempty user output, independent daily water/CDE ledgers and public discard/replay/recovery; immutable original HTTP ZIPs retained in 67d72a20",
+        "selected_current_gate": "New genuine current source/evidence owner on candidate C, true PR S and actual canonical M; preserve old macro/69 source bodies and true canonical parent receipt",
+        "expected_seconds": 180,
+        "compiler_executions": 0,
+        "model_executions": 0,
+        "prior_execution": "Original portable run47785891088 SUCCESS independently verified; no repeated model periods selected"
+      },
+      "mc_source_dispatch": {
+        "owner": "SWAP5-NOMACRO-RELEASE06",
+        "changed_dependency": "Two MC workflow admission dispatches called an obsolete whole-tree predecessor after actual physical O0/O2/restart PASS; route to the current source owner without altering any original scientific command or old owner/control body",
+        "existing_evidence": "f64 true S0a01 MC-SOL01 actual 196-provider O0/O2 file-column/restart PASS; failure belongs solely to obsolete source guard, original HTTP artifact16048086523 retained",
+        "selected_tests": "Ten literal old Hupsel data controls plus six exact-current workflow command/optimization/refusal controls, nine current source-tree refusals, current C/S/M source/evidence owner and unchanged automatic MC drivers",
+        "full_original_application_periods_reexecuted": 0,
+        "expected_seconds": 300,
+        "prior_execution": "Original column field tests PASS, obsolete whole-tree authority FAIL; original roles preserved"
+      }
+    }
+  },
+  "last_reconciled_upstream": "1efcbdac76287ab4f680b3b2e4e3211af7e57b49",
+  "pr": 1867,
+  "pr_role": "Draft pending final current candidate/true-PR/canonical source admission"
+}

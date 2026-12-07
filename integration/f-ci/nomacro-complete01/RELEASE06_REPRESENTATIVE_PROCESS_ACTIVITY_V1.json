@@ -1,0 +1,44 @@
+{
+  "status": "REQUESTED_REPRESENTATIVE_PROCESS_ACTIVITY_OBSERVED_IN_INDEPENDENT_ORIGINAL_APPLICATIONS",
+  "independent_original_applications": [
+    "Grassgrowth",
+    "Hupsel",
+    "SaltFarm"
+  ],
+  "drainage_groundwater": {
+    "application": "Hupsel",
+    "active_drainage_days": 485,
+    "groundwater_min_cm": -165.7459137130459,
+    "groundwater_max_cm": 0.3261094078664387
+  },
+  "soil_heat": {
+    "application": "Grassgrowth",
+    "SWHEA": 1,
+    "SWCALT": 2,
+    "actual_original_native_observations": [
+      {
+        "day": 1,
+        "nodes": 113,
+        "temperature_min_C": 0.9012262643423401,
+        "temperature_max_C": 9.922408354919648,
+        "serialized_temperature_sha256": "1b83bceccaeee6b0c9a7d40bbf1dda7ae983dd9ca65a8f54d404c5a695bc4d52"
+      },
+      {
+        "day": 365,
+        "nodes": 113,
+        "temperature_min_C": 5.784688951077603,
+        "temperature_max_C": 10.526149740012544,
+        "serialized_temperature_sha256": "e0fa6be17f890973ebe8353930ad92db33daa31ff93b51d7f8f008d16d5d6da3"
+      }
+    ],
+    "whole_heat_energy_PDE_equivalence_claimed": false
+  },
+  "crop_constituent": {
+    "application": "SaltFarm",
+    "measured_uptake_terms_max_cm": 1.478223877722004,
+    "positive_irrigation_CDE_mass_max_mg_cm2": 2.1019999999999985,
+    "full_period_days": 1461
+  },
+  "scope": "Activity and applicability observations; not a new whole-model scientific qualification",
+  "general_release_qualified": false
+}

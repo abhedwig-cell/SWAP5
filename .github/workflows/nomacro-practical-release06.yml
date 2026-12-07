@@ -1,0 +1,78 @@
+name: Practical nonmacro release06 clean-source full periods
+on:
+  push:
+    branches: [codex/nomacro-release06]
+    paths:
+      - .github/workflows/nomacro-practical-release06.yml
+      - integration/f-ci/nomacro-complete01/release06-package-v1/**
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: practical-release06-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-26.04]
+        optimization: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /integration/f-ci/nomacro-complete01/release06-package-v1/
+            /tests/nomacro_drainage/
+            /tests/nomacro_scheduled_subsurface/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: fortran-lang/setup-fortran@v1
+        if: runner.os == 'Windows'
+        with:
+          compiler: gcc
+          version: '15'
+      - name: Verify preserved exact candidate package and unpack clean sources
+        shell: python
+        run: |
+          import os,json,hashlib,shutil,zipfile
+          from pathlib import Path
+          archive=Path(os.environ['RUNNER_TEMP'])/'release06-source.zip'
+          package=Path('integration/f-ci/nomacro-complete01/release06-package-v1')
+          record=json.loads((package/'release06-source.json').read_text())
+          assert record['source_commit']=='820f3192bf5712bc3cfd5863357d44f4910d2daf'
+          shutil.copyfile(package/record['archive'],archive)
+          shutil.copyfile(package/'release06-source.json',archive.with_suffix('.json'))
+          assert hashlib.sha256(archive.read_bytes()).hexdigest()==record['sha256']
+          target=Path(os.environ['RUNNER_TEMP'])/'release06-source'
+          target.mkdir()
+          with zipfile.ZipFile(archive) as source:
+              assert all((target/name).resolve().is_relative_to(target.resolve()) for name in source.namelist())
+              source.extractall(target)
+          assert not (target/'.git').exists()
+          assert json.loads((target/'RELEASE_MANIFEST.json').read_text())['source_commit']==record['source_commit']
+          print('carrier',os.environ['GITHUB_SHA'],'actual package source',record['source_commit'])
+          # Scientific observers are explicitly external to the distributed source package.
+          shutil.copytree('tests',target/'tests')
+      - name: Full periods, own native cold restart, ledgers and rollback
+        shell: pwsh
+        run: python -B "$env:RUNNER_TEMP/release06-source/tools/solute/qualify_practical_release06.py" --optimization ${{ matrix.optimization }} --output "$env:RUNNER_TEMP/release06-proof"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release06-${{ matrix.os }}-${{ matrix.optimization }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/release06-proof
+            ${{ runner.temp }}/release06-source.zip
+            ${{ runner.temp }}/release06-source.json
+          retention-days: 30
