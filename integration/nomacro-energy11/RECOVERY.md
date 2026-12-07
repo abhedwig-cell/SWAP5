@@ -12,3 +12,11 @@ New registered temp is energy11-material-v1 under the current SWAP5-work task.
 Protected E09 O0/O2 original providers remain physical dependencies. Reuse those
 exact original objects; do not make a whole extra checkout or legacy compile.
 No E11 code or scientific evidence is qualified yet. Read CONTRACT before edits.
+
+Both actual local O0/O2 full106-frame top+bottom sensible energy windows passed.
+Complete every-frame/top/bottom/material sidebands/native cold suffix and public
+discard/retry/accept/cold ledger exact. Original TBOT mutation refused before
+worker and conflicting reservoir refused in preflight. Existing nodal material
+query matches unchanged independent oracle exactly in7 moisture regimes;10
+atomic refusals pass. This does not qualify whole energy or universal internal
+rollback. Portable four-host science and actual current admission follow.

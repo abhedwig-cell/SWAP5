@@ -1,1 +1,142 @@
-{"work_unit":"SWAP5-NOMACRO-ENERGY11","baseline":"89a1069f4df86b2d0503237491eb17c3a93d7ab7","status":"CONTRACT_PERSISTED_IMPLEMENTATION_PENDING","implemented":false,"tested":false,"qualified":false,"canonical_admitted":false,"scope":"Existing nodal material query and original prescribed bottom temperature in declared sensible-energy model","original_B1_changed":false,"whole_historical_scientific_equivalence":"NOT_QUALIFIED","excluded_tillage_bottom9_model_and_negative_selections":0,"test_selection":{"A":"Small real material API and exact old-body preservation; O0/O2 compile/link expected under15seconds","B":"Bounded TBOT end-time/cursor/nodal-contact and full local/column/prefix closure, expected under90seconds per optimization","C":"Exact full native/every-frame cold and public discard/retry/cumulative acceptance; source identity before inherited evidence","not_selected":"Unchanged old long periods; top4, phase/vapor/latent, snow/mechanics, excluded tillage pair"},"next_action":"Implement checked public query using existing private evaluator; persist then compile smallest real driver"}
+{
+  "work_unit": "SWAP5-NOMACRO-ENERGY11",
+  "baseline": "89a1069f4df86b2d0503237491eb17c3a93d7ab7",
+  "status": "LOCAL_O0_O2_NODAL_BOTTOM_FULL_ENERGY_PASS_PORTABLE_PENDING",
+  "implemented": true,
+  "tested": true,
+  "qualified": false,
+  "canonical_admitted": false,
+  "scope": "Existing nodal material query and original prescribed bottom temperature in declared sensible-energy model",
+  "original_B1_changed": false,
+  "whole_historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_tillage_bottom9_model_and_negative_selections": 0,
+  "test_selection": {
+    "A": "Small real material API and exact old-body preservation; O0/O2 compile/link expected under15seconds",
+    "B": "Bounded TBOT end-time/cursor/nodal-contact and full local/column/prefix closure, expected under90seconds per optimization",
+    "C": "Exact full native/every-frame cold and public discard/retry/cumulative acceptance; source identity before inherited evidence",
+    "not_selected": "Unchanged old long periods; top4, phase/vapor/latent, snow/mechanics, excluded tillage pair"
+  },
+  "next_action": "One immutable Windows/Ubuntu O0/O2 scientific run, independently read original exact HTTP artifacts, retain raw once, compose current owner/admission. No unchanged periods selected.",
+  "local": {
+    "O0": {
+      "actual_source": "f947029f367fe41d6fbc0cedbf3b976e076a36e8",
+      "wall_seconds": 69.04901850000897,
+      "full_energy": {
+        "status": "PASS",
+        "frames": 106,
+        "actual_source_auditor": "f947029f367fe41d6fbc0cedbf3b976e076a36e8",
+        "trace_sha256": "a0288815918adf46cfa5916881ed4770f542789b7b72db34c636208c2a7b472d",
+        "start": 37256.0,
+        "end": 37259.00000000002,
+        "max_cell_J_cm2": "4.582127072411425352196782422129197955656853322204608616459404592062767617093231635981288218350E-13",
+        "max_column_J_cm2": "1.42757036590546698695137756492604005597046885700413879636379662487505074974712556794919341305334000E-12",
+        "max_temperature_error_K": "2.728415886853239448814706999827782958086495134557595093545762796946771159555971957867E-14",
+        "max_cumulative_J_cm2": "1.99265767665980078065617702380609537165111986876799839297598968101548416277722347445782E-11",
+        "final_cumulative_J_cm2": "-1.99265767665980078065617702380609537165111986876799839297598968101548416277722347445782E-11",
+        "storage_change_J_cm2": "875.939647890108200503053042882410952639291829973614710799101398595895240535261051969820208653467982",
+        "external_energy_J_cm2": "875.9396478901281270798196408902175144095298909273312219977890785798250004320712068114479808882125602",
+        "daily": {
+          "0": {
+            "frames": 55,
+            "residual_J_cm2": "-7.738374179367828894523961330684697572903789716938776579007438309453477137762420695297229615968568648E-12"
+          },
+          "1": {
+            "frames": 26,
+            "residual_J_cm2": "-4.176225178423212490187385992797277536063628926968600076998356034903395426784803758354144361852580000E-12"
+          },
+          "2": {
+            "frames": 25,
+            "residual_J_cm2": "-8.011977408806966421850422914578978607543780043772607273754102465797969063225010290932198225552336000E-12"
+          }
+        },
+        "activity": {
+          "water_face": 3604,
+          "water_in": 0,
+          "water_out": 1378,
+          "gas_in": 2134,
+          "gas_out": 5,
+          "contact": 106
+        },
+        "reference": "E08-REF-v1; fixed liquid/gas soil volume only",
+        "whole_SWAP_energy_qualified": false
+      },
+      "bottom_contact": {
+        "status": "INDEPENDENT_ORIGINAL_NODAL_BOTTOM_CONTACT_ENDTIME_TABLE_CURSOR_PASS",
+        "frames": 106,
+        "max_nodal_conductivity_error": "2.273736754432320594787597656250E-12",
+        "max_integrated_contact_error": "1.760309983159747730245841462248400893793158234618134727611504786182194948196411132812E-14",
+        "max_table_temperature_error_K": "2.81055179129907628521323204040527343750E-11",
+        "endtime_distinguishing_steps": 51,
+        "both_bottom_heat_directions": true,
+        "positions": [
+          1,
+          3,
+          5,
+          7
+        ]
+      },
+      "material_modules": 5,
+      "atomic_material_refusals": 10
+    },
+    "O2": {
+      "actual_source": "f947029f367fe41d6fbc0cedbf3b976e076a36e8",
+      "wall_seconds": 68.23457100000815,
+      "full_energy": {
+        "status": "PASS",
+        "frames": 106,
+        "actual_source_auditor": "f947029f367fe41d6fbc0cedbf3b976e076a36e8",
+        "trace_sha256": "f962d8cab64c63bae6363b2a354e3d3fb16a9ee34e2ca154492f4d8963e94a33",
+        "start": 37256.0,
+        "end": 37259.00000000002,
+        "max_cell_J_cm2": "4.582127072411425352196782422129197955656853322204608616459404592062767617093231635981288218350E-13",
+        "max_column_J_cm2": "1.42757036590546698695137756492604005597046885700413879636379662487505074974712556794919341305334000E-12",
+        "max_temperature_error_K": "2.728415886853239448814706999827782958086495134557595093545762796946771159555971957867E-14",
+        "max_cumulative_J_cm2": "1.99265767665980078065617702380609537165111986876799839297598968101548416277722347445782E-11",
+        "final_cumulative_J_cm2": "-1.99265767665980078065617702380609537165111986876799839297598968101548416277722347445782E-11",
+        "storage_change_J_cm2": "875.939647890108200503053042882410952639291829973614710799101398595895240535261051969820208653467982",
+        "external_energy_J_cm2": "875.9396478901281270798196408902175144095298909273312219977890785798250004320712068114479808882125602",
+        "daily": {
+          "0": {
+            "frames": 55,
+            "residual_J_cm2": "-7.738374179367828894523961330684697572903789716938776579007438309453477137762420695297229615968568648E-12"
+          },
+          "1": {
+            "frames": 26,
+            "residual_J_cm2": "-4.176225178423212490187385992797277536063628926968600076998356034903395426784803758354144361852580000E-12"
+          },
+          "2": {
+            "frames": 25,
+            "residual_J_cm2": "-8.011977408806966421850422914578978607543780043772607273754102465797969063225010290932198225552336000E-12"
+          }
+        },
+        "activity": {
+          "water_face": 3604,
+          "water_in": 0,
+          "water_out": 1378,
+          "gas_in": 2134,
+          "gas_out": 5,
+          "contact": 106
+        },
+        "reference": "E08-REF-v1; fixed liquid/gas soil volume only",
+        "whole_SWAP_energy_qualified": false
+      },
+      "bottom_contact": {
+        "status": "INDEPENDENT_ORIGINAL_NODAL_BOTTOM_CONTACT_ENDTIME_TABLE_CURSOR_PASS",
+        "frames": 106,
+        "max_nodal_conductivity_error": "2.273736754432320594787597656250E-12",
+        "max_integrated_contact_error": "1.760309983159747730245841462248400893793158234618134727611504786182194948196411132812E-14",
+        "max_table_temperature_error_K": "2.81055179129907628521323204040527343750E-11",
+        "endtime_distinguishing_steps": 51,
+        "both_bottom_heat_directions": true,
+        "positions": [
+          1,
+          3,
+          5,
+          7
+        ]
+      },
+      "material_modules": 5,
+      "atomic_material_refusals": 10
+    }
+  }
+}
