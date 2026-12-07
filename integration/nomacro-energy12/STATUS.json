@@ -1,1 +1,177 @@
-{"work_unit":"SWAP5-NOMACRO-ENERGY12","baseline":"55c8d2d69b9ef5653bb7c123f429410b9b2bf350","status":"CONTRACT_PERSISTED_IMPLEMENTATION_PENDING","implemented":false,"tested":false,"qualified":false,"canonical_admitted":false,"physical_kernel_changed":false,"original_B1_changed":false,"whole_historical_scientific_equivalence":"NOT_QUALIFIED","excluded_tillage_bottom9_model_and_negative_selections":0,"scope":"Explicit first-node temperature constraint and separately identified thermostat reaction in existing full sensible-energy control volume","test_selection":{"A":"Small real three-module production contract, independent dense constraint/reaction oracle, atomic refusal/direct retry and old bounded primitive preservation; O0/O2 expected under15seconds each","B":"Only new original top4/end-time bottom2 interaction, exact physical budget/native/cumulative transaction; expected under120seconds per local variant","C":"One immutable Windows/Ubuntu O0/O2 run after local success, then genuine C/S/M source/raw and metadata scope","not_selected":"Unchanged historical periods, phase/vapor/latent/snow/mechanical and excluded tillage pair"},"next_action":"Implement explicit optional constraint and reaction output using existing inventory/flux owner; persist before compile"}
+{
+  "work_unit": "SWAP5-NOMACRO-ENERGY12",
+  "baseline": "55c8d2d69b9ef5653bb7c123f429410b9b2bf350",
+  "status": "LOCAL_O0_O2_PRIMITIVE_AND_FULL_ORIGINAL_TOP4_ENERGY_PASS_PORTABLE_PENDING",
+  "implemented": true,
+  "tested": true,
+  "qualified": false,
+  "canonical_admitted": false,
+  "physical_kernel_changed": true,
+  "original_B1_changed": false,
+  "whole_historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_tillage_bottom9_model_and_negative_selections": 0,
+  "scope": "Explicit first-node temperature constraint and separately identified thermostat reaction in existing full sensible-energy control volume",
+  "test_selection": {
+    "A": "Small real three-module production contract, independent dense constraint/reaction oracle, atomic refusal/direct retry and old bounded primitive preservation; O0/O2 expected under15seconds each",
+    "B": "Only new original top4/end-time bottom2 interaction, exact physical budget/native/cumulative transaction; expected under120seconds per local variant",
+    "C": "One immutable Windows/Ubuntu O0/O2 run after local success, then genuine C/S/M source/raw and metadata scope",
+    "not_selected": "Unchanged historical periods, phase/vapor/latent/snow/mechanical and excluded tillage pair"
+  },
+  "next_action": "One immutable targeted Windows/Ubuntu O0/O2 original science run; independent HTTP/source/primitive/target/full-budget/native/ledger audit, central raw custody and genuine current admission. No unchanged periods selected.",
+  "local": {
+    "O0": {
+      "actual_source": "e525c1354f07c7fa30b2d733c576081627886f60",
+      "wall_seconds": 64.6887931000092,
+      "primitive_reuse": {
+        "reused": true,
+        "actual_source": "f964e0cb6dad13f01fe30957c6267afede3ac5ac",
+        "report_sha256": "4f18f088df79606a2afb8d69eed6432aaca55dddb086b4e0b76859c4ed7c5eba",
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy12-constraint-v1\\O0-v2\\RESULT.json",
+        "all_compiled_source_and_generated_driver_bytes_exact": true
+      },
+      "full_energy": {
+        "status": "PASS",
+        "frames": 106,
+        "actual_source_auditor": "e525c1354f07c7fa30b2d733c576081627886f60",
+        "trace_sha256": "44b17563df94ec49f2bd0889a4334ab5c064020aef4fab8be8f780a57335a592",
+        "start": 37256.0,
+        "end": 37259.00000000002,
+        "max_cell_J_cm2": "5.665348196461750185400522756127772037705031822293052635235138429185968111400188745294737585234E-13",
+        "max_column_J_cm2": "1.85712301715497266918459862231493600633492376854488933933221393317314241788434919246537572679477400E-12",
+        "max_temperature_error_K": "5.959347673971717729169492749868784977341749612282804268139259182210997076314041587115E-14",
+        "max_cumulative_J_cm2": "2.7504698375388726765370878917234604553706712274890971871666149794700849979757808985716E-11",
+        "final_cumulative_J_cm2": "-2.7504698375388726765370878917234604553706712274890971871666149794700849979757808985716E-11",
+        "storage_change_J_cm2": "1791.911339138749696173063101230420587428059466977067789710156237272663934410136373165912203691092191",
+        "external_energy_J_cm2": "1791.911339138777200871438489957185958306976701581621496422431128244535600559931074015891961500077907",
+        "daily": {
+          "0": {
+            "frames": 55,
+            "residual_J_cm2": "-7.433501402030828506877632850738456016378225698735418558896114587227786184060590580276673298063109384E-12"
+          },
+          "1": {
+            "frames": 26,
+            "residual_J_cm2": "-1.030317315001087559873571227262218574430122779076901384747937626914582904779636056365608782345258000E-11"
+          },
+          "2": {
+            "frames": 25,
+            "residual_J_cm2": "-9.768023823347022659757533793873962793027258785386539465290658938327234747900857841790000502580256000E-12"
+          }
+        },
+        "activity": {
+          "water_face": 3604,
+          "water_in": 0,
+          "water_out": 1378,
+          "gas_in": 2134,
+          "gas_out": 5,
+          "contact": 106
+        },
+        "reference": "E08-REF-v1; fixed liquid/gas soil volume only",
+        "whole_SWAP_energy_qualified": false
+      },
+      "constraint_and_reaction": {
+        "status": "INDEPENDENT_ORIGINAL_TOP4_TABLE_CURSOR_TARGET_AND_FULL_REACTION_ROLE_PASS",
+        "frames": 106,
+        "max_target_error_K": "1.73454317951328678479569056857753615436835156125797943000168983604700154797306810777E-15",
+        "max_reaction_error_J_cm2": "3.25018442751224220032043635617389246949790419502372426039495314872386753437390721754E-15",
+        "both_reaction_directions": true,
+        "raw_flux_not_double_counted": true,
+        "distinct_reaction_and_supplied_flux_steps": 106,
+        "positions": [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "controlled_inputs_not_field_observations": true
+      },
+      "real_primitive_cases": 27,
+      "old_primitive_cases": 12,
+      "atomic_refusals": 20
+    },
+    "O2": {
+      "actual_source": "e525c1354f07c7fa30b2d733c576081627886f60",
+      "wall_seconds": 64.80865699998685,
+      "primitive_reuse": {
+        "reused": true,
+        "actual_source": "f964e0cb6dad13f01fe30957c6267afede3ac5ac",
+        "report_sha256": "230b9530f9bb93d51f588b8278247e743a4bccf117ce341eeb87c2995aec0468",
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy12-constraint-v1\\O2-v1\\RESULT.json",
+        "all_compiled_source_and_generated_driver_bytes_exact": true
+      },
+      "full_energy": {
+        "status": "PASS",
+        "frames": 106,
+        "actual_source_auditor": "e525c1354f07c7fa30b2d733c576081627886f60",
+        "trace_sha256": "00c54cf3a5b3ec4c193cd649a8c213898a60eef5affb28d6e1a113518a2ea381",
+        "start": 37256.0,
+        "end": 37259.00000000002,
+        "max_cell_J_cm2": "5.665348196461750185400522756127772037705031822293052635235138429185968111400188745294737585234E-13",
+        "max_column_J_cm2": "1.85712301715497266918459862231493600633492376854488933933221393317314241788434919246537572679477400E-12",
+        "max_temperature_error_K": "5.959347673971717729169492749868784977341749612282804268139259182210997076314041587115E-14",
+        "max_cumulative_J_cm2": "2.7504698375388726765370878917234604553706712274890971871666149794700849979757808985716E-11",
+        "final_cumulative_J_cm2": "-2.7504698375388726765370878917234604553706712274890971871666149794700849979757808985716E-11",
+        "storage_change_J_cm2": "1791.911339138749696173063101230420587428059466977067789710156237272663934410136373165912203691092191",
+        "external_energy_J_cm2": "1791.911339138777200871438489957185958306976701581621496422431128244535600559931074015891961500077907",
+        "daily": {
+          "0": {
+            "frames": 55,
+            "residual_J_cm2": "-7.433501402030828506877632850738456016378225698735418558896114587227786184060590580276673298063109384E-12"
+          },
+          "1": {
+            "frames": 26,
+            "residual_J_cm2": "-1.030317315001087559873571227262218574430122779076901384747937626914582904779636056365608782345258000E-11"
+          },
+          "2": {
+            "frames": 25,
+            "residual_J_cm2": "-9.768023823347022659757533793873962793027258785386539465290658938327234747900857841790000502580256000E-12"
+          }
+        },
+        "activity": {
+          "water_face": 3604,
+          "water_in": 0,
+          "water_out": 1378,
+          "gas_in": 2134,
+          "gas_out": 5,
+          "contact": 106
+        },
+        "reference": "E08-REF-v1; fixed liquid/gas soil volume only",
+        "whole_SWAP_energy_qualified": false
+      },
+      "constraint_and_reaction": {
+        "status": "INDEPENDENT_ORIGINAL_TOP4_TABLE_CURSOR_TARGET_AND_FULL_REACTION_ROLE_PASS",
+        "frames": 106,
+        "max_target_error_K": "1.73454317951328678479569056857753615436835156125797943000168983604700154797306810777E-15",
+        "max_reaction_error_J_cm2": "3.25018442751224220032043635617389246949790419502372426039495314872386753437390721754E-15",
+        "both_reaction_directions": true,
+        "raw_flux_not_double_counted": true,
+        "distinct_reaction_and_supplied_flux_steps": 106,
+        "positions": [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "controlled_inputs_not_field_observations": true
+      },
+      "real_primitive_cases": 27,
+      "old_primitive_cases": 12,
+      "atomic_refusals": 20
+    }
+  }
+}

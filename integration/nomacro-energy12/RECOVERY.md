@@ -19,3 +19,18 @@ Read CONTRACT before implementation. The prior source-only two-solve subdomain
 proposal is retained as research in E11 admission; current contract selects one
 existing owner solve with explicit optional constraint, avoiding copied caloric
 equations. This is a physical extension, not a demonstrated B1 correction.
+
+Both actual local primitive O0/O2 atf964e0cb pass27 constrained,12 old and20
+refusal cases, including real post-solve refusal/retry and nonrepresentable
+transmitted reaction. Whole request/allocation bytes and same-process control
+retry bytes exact. Those primitives were reused through exact three source,
+generated-driver and executable hashes, not rerun for the app-only change.
+Actual original application O0/O2 sourcee525c135 passes106 full frames per
+variant,51-frame cold suffix, full native/sideband and public ledger exactness.
+Largest cumulative energy error2.75047e-11J/cm2 versus unchanged1e-9 limit.
+Reaction is independently distinct from supplied Q*dt in all106 primary steps.
+Changed active TTOP input and reservoir conflicts refuse before worker. Wrong
+reaction amount refuses without committed ledger mutation. First local portable
+import was refused before any model (ambiguous old run.py import); explicit
+module-owner loading corrects that adapter issue, no physics changed.
+Portable four-host science and actual source/admission remain pending.
