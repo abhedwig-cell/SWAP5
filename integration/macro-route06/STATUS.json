@@ -1,14 +1,14 @@
 {
   "work_unit": "SWAP5-MACRO-ROUTE06",
   "baseline": "c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41",
-  "last_reconciled_head": "c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41",
+  "last_reconciled_head": "24dfb6d686fa1da04335c4a1406fa7e9bcfb6f2f",
   "scope": "Coverage matrix and proposed public v5 entry contract only. No runtime/parser/physical/budget implementation.",
   "implemented": true,
   "public_v5_route_implemented": false,
   "persisted": true,
   "tested": true,
   "qualified": true,
-  "canonically_admitted": false,
+  "canonically_admitted": true,
   "affected_invariants": [
     1,
     2,
@@ -53,8 +53,9 @@
     "ordinary_compile_limit_seconds": 20,
     "known_large_compile_limit_seconds": 60
   },
-  "next_action": "Review exact source/document candidate and documentation CI; doc-only canonical admission if checks and live overlap reconciliation permit.",
+  "next_action": "One bounded source-backed input/material/initial/forcing mapping contract and implementation; no dynamic trajectory before mapping authority is closed.",
   "recovery_point": "Branch codex/macro-route06-contract from exact canonical c443; SOURCE_FACTS.json pins original ZIP/members and current gate bodies.",
   "blockers": [],
-  "qualification_scope": "DOCUMENT_AND_SOURCE_IDENTITY_ONLY; public runtime unimplemented/unqualified"
+  "qualification_scope": "Admitted documentation and proposed contract only; public runtime unimplemented/unqualified",
+  "canonical_admission_receipt": "CANONICAL_ADMISSION_RECEIPT.json"
 }
