@@ -47,8 +47,11 @@ def write_packet(c,path):
  path.write_text('\n'.join(rows)+'\n',encoding='ascii')
 
 def execute(exe,c,folder):
- folder.mkdir(exist_ok=False);(folder/'input.json').write_text(json.dumps(c,indent=2)+'\n',encoding='utf8');write_packet(c,folder/'request.txt')
- process=subprocess.run([str(exe),str(folder/'request.txt'),str(folder/'result.txt')],capture_output=True,timeout=10);(folder/'stdout').write_bytes(process.stdout);(folder/'stderr').write_bytes(process.stderr);assert process.returncode==0,process.stderr
+ if folder.exists():
+  assert json.loads((folder/'input.json').read_text())==c,'Existing input differs: original result cannot be rebound'
+ else:
+  folder.mkdir(exist_ok=False);(folder/'input.json').write_text(json.dumps(c,indent=2)+'\n',encoding='utf8');write_packet(c,folder/'request.txt')
+  process=subprocess.run([str(exe),str(folder/'request.txt'),str(folder/'result.txt')],capture_output=True,timeout=10);(folder/'stdout').write_bytes(process.stdout);(folder/'stderr').write_bytes(process.stderr);assert process.returncode==0,process.stderr
  lines=(folder/'result.txt').read_text().splitlines();header=lines[0].split();status=int(header[1]);assert header[4]=='F','Whole SWAP energy overclaim'
  if status:
   assert header[2:4]==['F','F'] and len(lines)==1
@@ -64,7 +67,12 @@ def build(opt,out):
  (out/'BUILD.json').write_text(json.dumps(identity,indent=2)+'\n',encoding='utf8');return exe,identity
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);a=p.parse_args();out=a.output.resolve();out.mkdir(exist_ok=False);exe,identity=build(a.opt,out/'build');results={};cases=scenarios()
+ p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--resume',action='store_true');a=p.parse_args();out=a.output.resolve();out.mkdir(exist_ok=a.resume)
+ if a.resume:
+  identity=json.loads((out/'build/BUILD.json').read_text());exe=out/'build'/('energy08.exe' if os.name=='nt' else 'energy08');assert H(exe.read_bytes())==identity['executable_sha256']
+  assert all(H((ROOT/path).read_bytes())==pin for path,pin in identity['sources'].items()),'Changed build source: reuse refused'
+ else:exe,identity=build(a.opt,out/'build')
+ results={};cases=scenarios()
  for name,c in cases.items():
   reference=oracle.solve(c);actual=execute(exe,c,out/name);assert actual['status']==0,(name,actual)
   error=max(abs(float(t)-v) for t,v in zip(reference['temperature'],actual['temperature']));assert error<=1e-10,(name,error)
@@ -76,8 +84,8 @@ def main():
  attacks=[('water_volume','water1',0,.01,2),('gas_volume','gas_in',0,.01,3)]
  for name,key,index,delta,status in attacks:
   c=copy.deepcopy(base);c[key][index]+=delta;negatives[name]=(c,status)
- for name,key,status in [('missing_liquid_boundary','water_boundary_available',4),('missing_liquid_source','water_source_available',4),('missing_gas_source','gas_source_available',4),('missing_heat','heat_available',5),('missing_contact','contact_available',5)]:
-  c=copy.deepcopy(base);c[key]=[False]*len(c[key]);
+ for name,key,status in [('missing_liquid_boundary','water_boundary_available',4),('missing_liquid_source','water_source_available',4),('missing_active_gas_source','gas_source_available',4),('missing_heat','heat_available',5),('missing_contact','contact_available',5)]:
+  c=copy.deepcopy(cases['reverse_groundwater'] if name=='missing_active_gas_source' else base);c[key]=[False]*len(c[key]);
   if name=='missing_contact':c['contact']=[.1,.1]
   negatives[name]=(c,status)
  for key in ['phase_change_active','vapor_active','snow_active','macro_active','mechanical_active']:
@@ -85,6 +93,6 @@ def main():
  refused={}
  for name,(c,status) in negatives.items():
   answer=execute(exe,c,out/('refuse-'+name));assert answer['status']==status,(name,answer);refused[name]=status
- q=dict(status='ACTUAL_E08_SOIL_ENERGY_REFERENCE_LOCAL_COLUMN_GAUGE_AND_REFUSAL_PASS',optimization=a.opt,build=identity,reference_model='E08-REF-v1; original B1 unchanged',cases=results,refusals=refused,complete_energy_for_declared_soil_contract=True,full_swap_energy_complete=False,excluded_tillage_bottom9_model_and_negative_selections=0)
+ q=dict(status='ACTUAL_E08_SOIL_ENERGY_REFERENCE_LOCAL_COLUMN_GAUGE_AND_REFUSAL_PASS',actual_reader_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),optimization=a.opt,build=identity,reused_unchanged_build=a.resume,reference_model='E08-REF-v1; original B1 unchanged',cases=results,refusals=refused,complete_energy_for_declared_soil_contract=True,full_swap_energy_complete=False,excluded_tillage_bottom9_model_and_negative_selections=0)
  (out/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n',encoding='utf8');print(q['status'],a.opt,len(results),'cases',len(refused),'refusals')
 if __name__=='__main__':main()
