@@ -1,5 +1,35 @@
 # SWAP5 Status-A current status
 
+## Practical nonmacro release and separate energy qualification (2026-12-07)
+
+Current practical release authority is
+[RELEASE06_STATUS](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/f-ci/nomacro-complete01/RELEASE06_STATUS.json):
+TECHNICAL_RELEASE_READY=true, PRACTICAL_FUNCTIONAL_COMPLETE=true,
+HISTORICAL_COMPATIBILITY_COMPLETE=false and SCIENTIFIC_EQUIVALENCE=NOT_QUALIFIED.
+The original-project command and source distribution remain the admitted
+practical route for the registered Grassgrowth, Hupsel and SaltFarm profiles.
+
+The explicitly selected fixed-soil liquid/dry-gas sensible-energy extension is
+qualified through [Energy12](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy12/CANONICAL_ADMISSION_RECEIPT.json).
+[Energy13](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy13/CANONICAL_ADMISSION_RECEIPT.json)
+adds an admitted read-only phase-caloric residual component; it enables no
+legacy vapor/ice/snow phase heat route. Whole soil/plant/atmosphere energy and
+whole historical scientific equivalence remain unqualified.
+
+[Energy14 status](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy14/STATUS.json) and
+[admission receipt](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy14/CANONICAL_ADMISSION_RECEIPT.json)
+own the checked original thermal adapter transaction. Actual four-host science
+bef16c44, run47937492454, proves10 admitted-success contexts, eight disabled
+exact-original contexts and seven managed refusals per host, with exact thermal
+physical restore, unchanged input bytes and same-process valid retry. Its scope
+does not cover fatal original errors, output failures or all private water/crop
+state. The original B1 equations and native schema stay literal; the runtime
+adapter change and its actual code-admission actors are recorded separately.
+
+SWTILL1/SWBOTB9 is excluded, with zero model or negative selections. Existing
+source-bound evidence is inherited only across an unchanged dependency surface.
+The older dated sections below are retained snapshots of their stated work units.
+
 ## Bounded Snow/lower-boundary69 four-host science; admission pending (2026-12-06)
 
 Independent actual Git/artifact evidence qualifies48 Windows/Ubuntu O0/O2
