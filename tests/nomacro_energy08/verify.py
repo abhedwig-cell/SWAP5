@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(Path(__file__).pa
 import read_http
 BASE='5a46c5d9e056cd467305304fe8ceb376f647e5ed'
 DATA='a77f85171066d75ca53c90da80a26b83e829ffc1'
-SOURCE_SEAL='0000000000000000000000000000000000000000'
+SOURCE_SEAL='8648566984224d9194c87256f9e0a2a66c27ae46'
 P='integration/nomacro-energy08/'
 SELF='tests/nomacro_energy08/verify.py';FCI='.github/workflows/fci-canonical.yml'
 HOOK='''if [[ -f tests/nomacro_energy08/verify.py ]]; then
