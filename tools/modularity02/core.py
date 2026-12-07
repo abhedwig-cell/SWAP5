@@ -19,8 +19,8 @@ def main():
     p.add_argument('--opt', type=int, choices=(0, 2), required=True)
     a = p.parse_args()
     route.CASES['qualified_macro_core'] = {
-        'driver': 'tests/fpm/test_ppa_wu05_migmac01_active_e2e.f90',
-        'marker': 'PPA_WU05_MIGMAC01_TRANSACTION_CONTINUATION_GATE=PASS',
+        'driver': 'tests/fpm/test_ppa_wu05_perch20_transaction_continuation.f90',
+        'marker': 'PPA_WU05_PERCH20_TRANSACTION_CONTINUATION_GATE=PASS',
         'flags': route.COMMON,
     }
     session = route.Session(a.output)
