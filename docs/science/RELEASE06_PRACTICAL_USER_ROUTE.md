@@ -1,9 +1,11 @@
 # Praktische non-macro-release 06 â€” kandidaatroute
 
-De releasebeoordeling loopt op basis van canonical
-`5b28544af10acfa9f23a49ccc7fb0140bef78821`. De afzonderlijke kandidaatbranch
-`codex/nomacro-release06` voegt een gebruikersopdracht voor bestaande projecten toe.
-De gekwalificeerde RC3 en zijn bronpakket blijven behouden.
+Deze route voert oorspronkelijke projecten zonder actieve macroporiën uit.
+Het bronpakket noemt zijn echte broncommit in `RELEASE_MANIFEST.json`.
+De actuele canonical-toelating, pakketbinding en vier afzonderlijke releasebesluiten
+staan in `integration/f-ci/nomacro-complete01/RELEASE06_CANONICAL_ADMISSION_RECEIPT_V1.json`.
+Een ontbrekend of nog onvolledig toelatingsrecord verleent geen releasekwalificatie.
+De gekwalificeerde RC3 en zijn oorspronkelijke bronpakket blijven behouden.
 
 De generieke route gebruikt `original-adaptive-day-seed-v1`. De bestaande
 geregistreerde RC3-routes behouden hun eigen gedocumenteerde tijdstappolicies.
@@ -77,17 +79,27 @@ De onafhankelijke dagelijkse water- en toepasselijke stofbalansen voldoen aan
 de bestaande absolute grens van1e-10. Cumulatieve afwijkingen worden afzonderlijk
 gerapporteerd; een cumulatieve grens van1e-10 wordt hiermee niet bewezen.
 Afwezigheid van oorspronkelijke convergentiewaarschuwingen is gecontroleerd.
-De bredere discrete-convergentieautoriteit, volledige native-eindpuntvergelijking,
-rollback, overige representatieve toepassingen en Windows/Ubuntu O0/O2 blijven
-expliciete releasegates. Dit document verleent geen algemene releasekwalificatie.
+Daarnaast zijn alle drie toepassingen vanuit een schoon bronpakket volledig
+gekwalificeerd op Windows en Ubuntu met kernel en gegenereerde donor O0/O2:
+twaalf volledige perioden, twaalf exacte volledige fysieke/native koude
+voortzettingen, niet-lege oorspronkelijke uitvoer en openbare transactietests.
+Een onafhankelijke lezer heeft de oorspronkelijke HTTP-archieven volledig
+gecontroleerd, inclusief bron- en objecthashes en dagbalansen. De oorspronkelijke
+Richards-convergentiecriteria en complete diagnostiek zijn afzonderlijk geaudit;
+dit is geen onafhankelijke herberekening van iedere nodale PDE-residu.
+De formele canonical-toelating blijft een afzonderlijk besluit in het genoemde
+record; dit document vervangt dat besluit niet.
 
 ## Vier afzonderlijke besluiten
 
 `TECHNICAL_RELEASE_READY`, `PRACTICAL_FUNCTIONAL_COMPLETE`,
 `HISTORICAL_COMPATIBILITY_COMPLETE` en `SCIENTIFIC_EQUIVALENCE` worden apart
-beoordeeld. De eerste twee zijn nog niet vastgesteld voor de definitieve release.
-Volledige historische compatibiliteit en algemene wetenschappelijke gelijkwaardigheid
-zijn geen automatische voorwaarden voor praktische volledigheid.
+beoordeeld in het canonical-toelatingsrecord. Volledige historische compatibiliteit
+en algemene wetenschappelijke gelijkwaardigheid zijn geen automatische voorwaarden
+voor praktische volledigheid. De bestaande zuurstof-/referentiebeperkingen,
+sterkere cumulatieve balansbevindingen en onvolledige gehele fysieke energiebalans
+blijven gelden. Nieuwe projectinvoer krijgt door uitvoering geen automatische
+wetenschappelijke validatie; de oorspronkelijke backendprovenance blijft bewaard.
 
 Architectuurimpact: invarianten1,2,7,13,22,23. De kandidaatopdracht gebruikt de
 bestaande invoeradapter en rekenkern. De uitvoeradapter accepteert voortaan een

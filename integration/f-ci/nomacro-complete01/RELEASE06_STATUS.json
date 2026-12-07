@@ -1,6 +1,6 @@
 {
   "work_unit": "SWAP5-NOMACRO-RELEASE06",
-  "baseline": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
+  "baseline": "1efcbdac76287ab4f680b3b2e4e3211af7e57b49",
   "checkpoint_commit": "bd70199cb1e8c294309e7d19f339e9d85d40c448",
   "implemented": [
     "General original project command without projectspecific code edits",
@@ -14,7 +14,8 @@
     "Generic Grassgrowth1827 and Hupsel1096 full and meaningful native/output cold",
     "Windows generated donor/kernel O0 all three full periods, complete native own cold and public rollback/recovery",
     "Independent daily water/CDE ledgers, original convergence criteria source/log audit",
-    "Regression rejects explicit one, ambiguous or malformed SWBR"
+    "Regression rejects explicit one, ambiguous or malformed SWBR",
+    "Actual current local source owner 33a721f149 PASS; original report retains that actor before metadata/doc reconciliation"
   ],
   "qualified": false,
   "canonical_admitted": false,
@@ -38,12 +39,11 @@
   },
   "raw_data_ref": "refs/heads/codex/nomacro-release06-data01",
   "raw_data_commit": "a6484671c8bdfc35c4c4cc16b99b291141bd2f2c",
-  "next_action": "Seal current source owner, run local gate, then actual PR/canonical admission; coordinate parent metadata finalization",
+  "next_action": "Seal owner on final coordinated parent metadata, rerun current source owner and poll actual PR gates to terminal; no model periods selected",
   "recovery_point": "Exact candidate source package under release06-package-v1; preserve original failed observer and pre-model CI setup attempts, no replay of completed local full periods",
   "blockers": [],
   "pending_dependencies": [
-    "Actual current candidate/PR/canonical source admission",
-    "Coordinated parent metadata finalization"
+    "Final actual candidate/PR/canonical source admission"
   ],
   "relevant_paths": [
     "app/hybrid_water/original_output.py",
@@ -86,5 +86,8 @@
         "prior_execution": "Original portable run47785891088 SUCCESS independently verified; no repeated model periods selected"
       }
     }
-  }
+  },
+  "last_reconciled_upstream": "1efcbdac76287ab4f680b3b2e4e3211af7e57b49",
+  "pr": 1867,
+  "pr_role": "Draft pending final current candidate/true-PR/canonical source admission"
 }
