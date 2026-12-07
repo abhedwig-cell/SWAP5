@@ -1,0 +1,19 @@
+{
+  "schema": "SWAP5_ENERGY13_BOUNDED_PHASE_LEDGER_ADMISSION_V1",
+  "status": "FOUR_HOST_SCIENCE_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+  "baseline": "7d8363ca1340fddb7942b82f28127fee7cc0f2db",
+  "original_scientific_source": "eb3c313e848612db22fd87c590d84931852c3165",
+  "original_scientific_run": 47927543208,
+  "raw_data": "e3a5079dbd13a19a52d898504ad2f7c17e3a6123",
+  "raw_sha256": "2f27979b0d73c90a1db34fc72ca9d37bcbd32ab0c1937d420575efce32f10e4f",
+  "qualified": true,
+  "canonical_admitted": false,
+  "scope": "Read-only explicit phase caloric inventory, directed donor enthalpy, phase mass and local/column energy residual evaluation; controlled trajectories only",
+  "old_B1_and_all_existing_source_application_reference_and_owners_literal": true,
+  "whole_SWAP_energy_qualified": false,
+  "phase_equilibrium_qualified": false,
+  "universal_internal_rollback_qualified": false,
+  "whole_historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_tillage_bottom9_model_and_negative_selections": 0,
+  "remaining": "Actual coupled vapor/ice/snow phase inventories, phase equilibrium, separately owned conductive flux, native transaction/state interfaces and soil/plant/atmosphere energy are not supplied or qualified by this residual component. Original B1 conduction formulation is unchanged; no implementation defect was demonstrated."
+}

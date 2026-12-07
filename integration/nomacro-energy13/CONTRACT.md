@@ -1,6 +1,8 @@
 # Energy13 explicit phase-enthalpy and mass/energy residual interface
 
-Status: proposed implementation contract, not qualified or canonically admitted.
+Status: implemented and four-host qualified for the explicit caloric residual
+component below; canonical admission pending. No phase equilibrium, coupled
+legacy phase model or whole SWAP energy qualification follows from this status.
 Baseline: 7d8363ca1340fddb7942b82f28127fee7cc0f2db.
 
 ## Source finding and ownership
@@ -110,3 +112,26 @@ New phase tests are labelled controlled caloric trajectories, not field inputs
 or evidence that legacy Snow/Frost/vapor has a complete physical energy model.
 Select targeted portability/source admission only after local evidence exists.
 SWTILL1/SWBOTB9 has zero model or negative selections.
+
+## Observed qualification
+
+Science eb3c313e848612db22fd87c590d84931852c3165, run47927543208, completed
+successfully on Windows/Ubuntu O0/O2. Each original HTTP artifact independently
+provides27 physical controls,29 refusals and48 exact accepted E12 trajectories
+fed to the new ledger only. All104 query inputs remain byte-identical across
+evaluation; a separate accepted control has identical before/retry output in
+the same process. Maximum independent residual is2.2212325434664121e-9J/m2.
+No thermal/historical period was repeated. The original source tree and default
+B1 model remain literal. Initial local control wall time was about98seconds
+per optimization, including executable startup and filesystem overhead, rather
+than the initial under30seconds estimate; the compile closure remains one
+production module and a driver. No tolerance or physics was changed for timing.
+
+Original raw custody is e3a5079dbd13a19a52d898504ad2f7c17e3a6123,
+ENERGY13_RAW_V1.zip,4392094bytes,2085members,
+SHA256 2f27979b0d73c90a1db34fc72ca9d37bcbd32ab0c1937d420575efce32f10e4f.
+The original E12 archive stays once at f8fbe82c; it is referenced, not copied
+into this raw archive. Original decoded CI logs are retained losslessly as JSON
+strings; adjacent .log files are normalized viewing copies. The driver digest
+is its canonical generated text; actual compiler input line endings and binary
+bytes are separately retained in each original HTTP artifact.
