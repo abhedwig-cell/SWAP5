@@ -17,3 +17,5 @@ and MOD_meteo.f90 there; source archive itself remains versioned and untouched.
 No model period or phase calculation has been performed for E13. Read CONTRACT
 before implementation. Original source facts do not authorize interpreting RFCP
 as ice mass or a combined hydraulic flux as separately owned vapor enthalpy.
+
+Local production6c6e1c7c75:27positive/26negative O0/O2 each;48 original E12 trajectories per optimization re-evaluated by the new ledger, zero old thermal runs. Additional three refusals on those exact binaries pass: missing source donor, local energy error cancelling in column, unreported water phase transfer with closed total-water column. Source add-only check8ef6c841 passes. Local core and generated driver are literally unchanged; portable producer will bind its actual full source and compiler.

@@ -1,5 +1,5 @@
 """Local-first production phase ledger qualification; no legacy model periods."""
-import argparse,copy,hashlib,json,os,subprocess,time
+import argparse,copy,hashlib,json,os,shutil,subprocess,time
 from decimal import Decimal as D, localcontext
 from pathlib import Path
 from driver import FIELDS,source
@@ -95,7 +95,9 @@ def qualify(output,opt):
     assert compile_result.returncode==0,compile_result.stderr
     identity=dict(source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
       production_sha256=sha(production.read_bytes()),driver_sha256=sha(generated.encode()),command=command,
-      executable_sha256=sha(exe.read_bytes()),compile_link_closure=['mod_phase_energy13.f90','generated driver.f90'])
+      executable_sha256=sha(exe.read_bytes()),compiler_sha256=sha(Path(shutil.which(compiler)).read_bytes()),
+      compiler_version=subprocess.check_output([compiler,'--version'],text=True).splitlines()[0],
+      compile_link_closure=['mod_phase_energy13.f90','generated driver.f90'])
     (output/'BUILD.json').write_text(json.dumps(identity,indent=2)+'\n')
     cases=scenarios();control=output/'control.txt';write_packet(control,cases['isothermal-melt'])
     successes={};failures={}

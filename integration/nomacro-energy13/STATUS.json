@@ -1,7 +1,7 @@
 {
   "work_unit": "SWAP5-NOMACRO-ENERGY13",
   "baseline": "7d8363ca1340fddb7942b82f28127fee7cc0f2db",
-  "status": "LOCAL_COMPONENT_AND_EXACT_E12_REUSE_PASS_PORTABILITY_PENDING",
+  "status": "LOCAL_COMPONENT_AND_EXACT_E12_REUSE_PASS_FOUR_HOST_PORTABILITY_SELECTED",
   "implemented": true,
   "tested": true,
   "qualified": false,
@@ -16,13 +16,14 @@
     "B": "Exact original E12 liquid/dry-gas primitive states reused by immutable Git/ZIP identity, no repeated model periods",
     "C": "Targeted portable component/source admission after local evidence; no original Snow/Frost/vapor model periods selected"
   },
-  "next_action": "Additional mass/local-energy cancellation controls, targeted four-host component portability and original raw HTTP reading; whole phase coupling and equilibrium remain pending",
+  "next_action": "Read four original selected HTTP artifacts independently; qualify only explicit phase ledger and preserve complete predecessor tree. Full phase equilibrium/coupled energy remain pending",
   "local_positive_cases_per_optimization": 27,
-  "local_refusals_per_optimization": 26,
+  "local_refusals_per_optimization": 29,
   "original_E12_trajectories_reused_per_optimization": 48,
   "repeated_thermal_or_historical_runs": 0,
   "local_measured_wall_seconds_per_optimization": [
     97.63737039998523,
     97.57257799999206
-  ]
+  ],
+  "additional_local_controls_on_exact_existing_binaries": 3
 }
