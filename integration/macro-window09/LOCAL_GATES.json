@@ -1,0 +1,355 @@
+{
+  "archive": "WINDOW_RAW.zip",
+  "sha256": "e8d0db546f04f9ebfacd0a8c7d2bef215f7a4181189ee15264a3d2c88a29b8ee",
+  "bytes": 7252912,
+  "members": 281,
+  "science_source": "5e2017ea01d4ce5f0379fa2fddfc1f8bd3398796",
+  "full_O0_O2_native_exact": true,
+  "independent_audit": {
+    "complete": true,
+    "reader_sha256": "dd2d82aefac698dfb814ca3eb086103e47ec23c7b5eeb7fba4287f9ec0ef826e",
+    "O0": {
+      "complete": true,
+      "files": {
+        "cold.bin": {
+          "sha256": "df9afe8dd62695cc3ecf8d1e1ff52603a74078c7f785ea72075e224fd6389f4d",
+          "stock_cm": 154.6440812001267,
+          "revision": 437,
+          "clock": 0.8685,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "cold.bin-first.bin": {
+          "sha256": "df9afe8dd62695cc3ecf8d1e1ff52603a74078c7f785ea72075e224fd6389f4d",
+          "stock_cm": 154.6440812001267,
+          "revision": 437,
+          "clock": 0.8685,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "cold.bin-initial.bin": {
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "stock_cm": 154.64393774744366,
+          "revision": 436,
+          "clock": 0.8675,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "old-refused.bin": {
+          "sha256": "a3dbc5f83001cf5524c5b44333eb64abe565456459bbd0d6ed9ea92908c67548",
+          "stock_cm": 154.71203258761867,
+          "revision": 2,
+          "clock": 0.002,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "prefix.bin": {
+          "sha256": "7593bf20dcc1b8ba3404d0713ca026cdc580953970258a1381b0222ba0593433",
+          "stock_cm": 154.64379431832435,
+          "revision": 435,
+          "clock": 0.8665,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "prefix.bin-first.bin": {
+          "sha256": "b07b3d97b123a640ab93519924f64043a442e61acc8f0c097790a7bbc50a274e",
+          "stock_cm": 154.7117962550758,
+          "revision": 3,
+          "clock": 0.004,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "prefix.bin-initial.bin": {
+          "sha256": "5aef57dbbbc78ab20c6541f8c293642bf62d087e3650f39f579a44ad2f23f25b",
+          "stock_cm": 154.71203258761867,
+          "revision": 2,
+          "clock": 0.002,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-direct.bin": {
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "stock_cm": 154.64393774744366,
+          "revision": 436,
+          "clock": 0.8675,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-direct.bin-first.bin": {
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "stock_cm": 154.64393774744366,
+          "revision": 436,
+          "clock": 0.8675,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-direct.bin-initial.bin": {
+          "sha256": "7593bf20dcc1b8ba3404d0713ca026cdc580953970258a1381b0222ba0593433",
+          "stock_cm": 154.64379431832435,
+          "revision": 435,
+          "clock": 0.8665,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-retry.bin": {
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "stock_cm": 154.64393774744366,
+          "revision": 436,
+          "clock": 0.8675,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-retry.bin-first.bin": {
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "stock_cm": 154.64393774744366,
+          "revision": 436,
+          "clock": 0.8675,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-retry.bin-initial.bin": {
+          "sha256": "7593bf20dcc1b8ba3404d0713ca026cdc580953970258a1381b0222ba0593433",
+          "stock_cm": 154.64379431832435,
+          "revision": 435,
+          "clock": 0.8665,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-retry.bin-rejected.bin": {
+          "sha256": "7593bf20dcc1b8ba3404d0713ca026cdc580953970258a1381b0222ba0593433",
+          "stock_cm": 154.64379431832435,
+          "revision": 435,
+          "clock": 0.8665,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-two.bin": {
+          "sha256": "df9afe8dd62695cc3ecf8d1e1ff52603a74078c7f785ea72075e224fd6389f4d",
+          "stock_cm": 154.6440812001267,
+          "revision": 437,
+          "clock": 0.8685,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-two.bin-first.bin": {
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "stock_cm": 154.64393774744366,
+          "revision": 436,
+          "clock": 0.8675,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-two.bin-initial.bin": {
+          "sha256": "7593bf20dcc1b8ba3404d0713ca026cdc580953970258a1381b0222ba0593433",
+          "stock_cm": 154.64379431832435,
+          "revision": 435,
+          "clock": 0.8665,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet.bin": {
+          "sha256": "cbb3ffdbf850812f4f0f2fdc6e19aa0c2b5ddd62d614fe4e4b02d4e808497b2d",
+          "stock_cm": 154.64408120887816,
+          "revision": 436,
+          "clock": 0.8685,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet.bin-first.bin": {
+          "sha256": "cbb3ffdbf850812f4f0f2fdc6e19aa0c2b5ddd62d614fe4e4b02d4e808497b2d",
+          "stock_cm": 154.64408120887816,
+          "revision": 436,
+          "clock": 0.8685,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet.bin-initial.bin": {
+          "sha256": "7593bf20dcc1b8ba3404d0713ca026cdc580953970258a1381b0222ba0593433",
+          "stock_cm": 154.64379431832435,
+          "revision": 435,
+          "clock": 0.8665,
+          "lineage": 508081,
+          "bytes": 27364
+        }
+      },
+      "maximum_independent_mass_residual_cm": 1.252747905411411e-13,
+      "maximum_route_seconds": 3.5887634999962756,
+      "real_positive_rain_canopy": true,
+      "original_first_nonzero_rain_measure_cm": 0.0301
+    },
+    "O2": {
+      "complete": true,
+      "files": {
+        "cold.bin": {
+          "sha256": "df9afe8dd62695cc3ecf8d1e1ff52603a74078c7f785ea72075e224fd6389f4d",
+          "stock_cm": 154.6440812001267,
+          "revision": 437,
+          "clock": 0.8685,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "cold.bin-first.bin": {
+          "sha256": "df9afe8dd62695cc3ecf8d1e1ff52603a74078c7f785ea72075e224fd6389f4d",
+          "stock_cm": 154.6440812001267,
+          "revision": 437,
+          "clock": 0.8685,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "cold.bin-initial.bin": {
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "stock_cm": 154.64393774744366,
+          "revision": 436,
+          "clock": 0.8675,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "old-refused.bin": {
+          "sha256": "a3dbc5f83001cf5524c5b44333eb64abe565456459bbd0d6ed9ea92908c67548",
+          "stock_cm": 154.71203258761867,
+          "revision": 2,
+          "clock": 0.002,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "prefix.bin": {
+          "sha256": "7593bf20dcc1b8ba3404d0713ca026cdc580953970258a1381b0222ba0593433",
+          "stock_cm": 154.64379431832435,
+          "revision": 435,
+          "clock": 0.8665,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "prefix.bin-first.bin": {
+          "sha256": "b07b3d97b123a640ab93519924f64043a442e61acc8f0c097790a7bbc50a274e",
+          "stock_cm": 154.7117962550758,
+          "revision": 3,
+          "clock": 0.004,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "prefix.bin-initial.bin": {
+          "sha256": "5aef57dbbbc78ab20c6541f8c293642bf62d087e3650f39f579a44ad2f23f25b",
+          "stock_cm": 154.71203258761867,
+          "revision": 2,
+          "clock": 0.002,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-direct.bin": {
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "stock_cm": 154.64393774744366,
+          "revision": 436,
+          "clock": 0.8675,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-direct.bin-first.bin": {
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "stock_cm": 154.64393774744366,
+          "revision": 436,
+          "clock": 0.8675,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-direct.bin-initial.bin": {
+          "sha256": "7593bf20dcc1b8ba3404d0713ca026cdc580953970258a1381b0222ba0593433",
+          "stock_cm": 154.64379431832435,
+          "revision": 435,
+          "clock": 0.8665,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-retry.bin": {
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "stock_cm": 154.64393774744366,
+          "revision": 436,
+          "clock": 0.8675,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-retry.bin-first.bin": {
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "stock_cm": 154.64393774744366,
+          "revision": 436,
+          "clock": 0.8675,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-retry.bin-initial.bin": {
+          "sha256": "7593bf20dcc1b8ba3404d0713ca026cdc580953970258a1381b0222ba0593433",
+          "stock_cm": 154.64379431832435,
+          "revision": 435,
+          "clock": 0.8665,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-retry.bin-rejected.bin": {
+          "sha256": "7593bf20dcc1b8ba3404d0713ca026cdc580953970258a1381b0222ba0593433",
+          "stock_cm": 154.64379431832435,
+          "revision": 435,
+          "clock": 0.8665,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-two.bin": {
+          "sha256": "df9afe8dd62695cc3ecf8d1e1ff52603a74078c7f785ea72075e224fd6389f4d",
+          "stock_cm": 154.6440812001267,
+          "revision": 437,
+          "clock": 0.8685,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-two.bin-first.bin": {
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "stock_cm": 154.64393774744366,
+          "revision": 436,
+          "clock": 0.8675,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet-two.bin-initial.bin": {
+          "sha256": "7593bf20dcc1b8ba3404d0713ca026cdc580953970258a1381b0222ba0593433",
+          "stock_cm": 154.64379431832435,
+          "revision": 435,
+          "clock": 0.8665,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet.bin": {
+          "sha256": "cbb3ffdbf850812f4f0f2fdc6e19aa0c2b5ddd62d614fe4e4b02d4e808497b2d",
+          "stock_cm": 154.64408120887816,
+          "revision": 436,
+          "clock": 0.8685,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet.bin-first.bin": {
+          "sha256": "cbb3ffdbf850812f4f0f2fdc6e19aa0c2b5ddd62d614fe4e4b02d4e808497b2d",
+          "stock_cm": 154.64408120887816,
+          "revision": 436,
+          "clock": 0.8685,
+          "lineage": 508081,
+          "bytes": 27364
+        },
+        "wet.bin-initial.bin": {
+          "sha256": "7593bf20dcc1b8ba3404d0713ca026cdc580953970258a1381b0222ba0593433",
+          "stock_cm": 154.64379431832435,
+          "revision": 435,
+          "clock": 0.8665,
+          "lineage": 508081,
+          "bytes": 27364
+        }
+      },
+      "maximum_independent_mass_residual_cm": 1.252747905411411e-13,
+      "maximum_route_seconds": 1.6803899000078673,
+      "real_positive_rain_canopy": true,
+      "original_first_nonzero_rain_measure_cm": 0.0301
+    },
+    "all_complete_O0_O2_native_images_exact": true,
+    "MACRO_EXTENDED_READY": false,
+    "MACRO_HISTORICAL_COMPLETE": false
+  },
+  "canonical_admitted": false,
+  "public_scope": "one exact original first source boundary plus first wet proposal and own continuation"
+}
