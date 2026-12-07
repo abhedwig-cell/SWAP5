@@ -17,33 +17,26 @@
     "Regression rejects explicit one, ambiguous or malformed SWBR",
     "Actual current local source owner 33a721f149 PASS; original report retains that actor before metadata/doc reconciliation"
   ],
-  "qualified": false,
-  "canonical_admitted": false,
+  "qualified": true,
+  "canonical_admitted": true,
   "release_judgements": {
-    "TECHNICAL_RELEASE_READY": "PENDING_FINAL_CANONICAL_ADMISSION_AND_CURRENT_PLATFORM_MATRIX",
-    "PRACTICAL_FUNCTIONAL_COMPLETE": "PENDING_FINAL_CANONICAL_ADMISSION_AND_CURRENT_PLATFORM_MATRIX",
-    "HISTORICAL_COMPATIBILITY_COMPLETE": "PARTIAL_DENOMINATOR_UNKNOWN",
+    "TECHNICAL_RELEASE_READY": true,
+    "PRACTICAL_FUNCTIONAL_COMPLETE": true,
+    "HISTORICAL_COMPATIBILITY_COMPLETE": false,
     "SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
   },
   "running_ci": {
-    "run": 47785891088,
-    "actual_carrier": "bd70199cb1e8c294309e7d19f339e9d85d40c448",
-    "actual_package_source": "820f3192bf5712bc3cfd5863357d44f4910d2daf",
-    "platforms": [
-      "Windows O0",
-      "Windows O2",
-      "Ubuntu O0",
-      "Ubuntu O2"
-    ],
-    "status": "COMPLETED_SUCCESS"
+    "status": "COMPLETED_SUCCESS",
+    "pr_workflows": 17,
+    "canonical_workflows": 7
   },
   "raw_data_ref": "refs/heads/codex/nomacro-release06-data01",
-  "raw_data_commit": "a6484671c8bdfc35c4c4cc16b99b291141bd2f2c",
-  "next_action": "Qualify current MC source-authority dispatch: keep all real O0/O2 column/SWP/water/ETref/restart drivers literal, run ten original data controls, replace only stale whole-tree workflow expectation with current exact-inverse controls; then final C/S/M admission",
+  "raw_data_commit": "eace8defea5aef77fc395b059d8b53e7ae32e2da",
+  "next_action": "Build exact source distribution and admit the three metadata records",
   "recovery_point": "Exact candidate source package under release06-package-v1; preserve original failed observer and pre-model CI setup attempts, no replay of completed local full periods",
   "blockers": [],
   "pending_dependencies": [
-    "Final actual candidate/PR/canonical source admission"
+    "Final exact source distribution and metadata-only canonical admission"
   ],
   "relevant_paths": [
     "app/hybrid_water/original_output.py",
@@ -96,7 +89,8 @@
       }
     }
   },
-  "last_reconciled_upstream": "1efcbdac76287ab4f680b3b2e4e3211af7e57b49",
+  "last_reconciled_upstream": "c63ba7cda085a0e7d16fb6c720bab01fd19bfa18",
   "pr": 1867,
-  "pr_role": "Draft pending final current candidate/true-PR/canonical source admission"
+  "pr_role": "Actual code merged and all seventeen PR / seven canonical workflows successful",
+  "release_receipt": "RELEASE06_CANONICAL_ADMISSION_RECEIPT_V1.json"
 }

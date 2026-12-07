@@ -1,0 +1,711 @@
+{
+  "schema": "SWAP5_NOMACRO_PRACTICAL_RELEASE06_ADMISSION_V1",
+  "status": "PRACTICAL_CORE_RELEASE_ADMITTED_WITH_EXPLICIT_LIMITS",
+  "actual_parent": "1efcbdac76287ab4f680b3b2e4e3211af7e57b49",
+  "actual_candidate": "bf8d8409baf128d8f88c1776ffcb2546af1ca7f6",
+  "actual_synthetic_merge": "a0682464a4e56b86bfe37b0c94b7a533c72a40db",
+  "actual_canonical_merge": "c63ba7cda085a0e7d16fb6c720bab01fd19bfa18",
+  "actual_C_S_M_tree": "c3d052f84e0c3b8f81e162721b7d23ea665c3fd6",
+  "production_SRC": "9e246577a1246a7d97f18cefd06d4b7f48cea169",
+  "release_judgements": {
+    "TECHNICAL_RELEASE_READY": true,
+    "PRACTICAL_FUNCTIONAL_COMPLETE": true,
+    "HISTORICAL_COMPATIBILITY_COMPLETE": false,
+    "SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+  },
+  "canonical_admitted": true,
+  "pr": 1867,
+  "pr_url": "https://github.com/abhedwig-cell/SWAP5/pull/1867",
+  "raw_data_commit": "eace8defea5aef77fc395b059d8b53e7ae32e2da",
+  "raw_data_ref": "refs/heads/codex/nomacro-release06-data01",
+  "portable_original_HTTP_commit": "67d72a20d875e98b2c3c527f0d6a59cd24f36e37",
+  "original_qualification": {
+    "source": "820f3192bf5712bc3cfd5863357d44f4910d2daf",
+    "carrier": "bd70199cb1e8c294309e7d19f339e9d85d40c448",
+    "run": 47785891088,
+    "contexts": [
+      "Windows O0",
+      "Windows O2",
+      "Ubuntu O0",
+      "Ubuntu O2"
+    ],
+    "original_provider_optimization": "O2",
+    "generated_donor_and_kernel_optimization": "Actual per-context O0/O2",
+    "full_primary_periods": 12,
+    "full_cold_suffixes": 12,
+    "original_HTTP_archives_recompressed": false
+  },
+  "source_inheritance": {
+    "actual_C_S_M_whole_trees_identical": true,
+    "runtime_app_src_reference_and_public_tools_exact_to_qualified_package": true,
+    "previous_69_and_macro_owner_bodies_preserved": true,
+    "actual_local_M_and_original_remote_M_source_owner_pass": true,
+    "source_or_HEAD_projected": false,
+    "new_full_model_periods_for_metadata": 0
+  },
+  "final_pr_workflows": [
+    {
+      "id": 47795917274,
+      "name": "SWAP431 root constant LRV qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1403,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917274/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917274/logs",
+      "workflow_id": 377461752
+    },
+    {
+      "id": 47795917264,
+      "name": "F-MIG431-INT12-P0 qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 2273,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917264/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917264/logs",
+      "workflow_id": 372453937
+    },
+    {
+      "id": 47795917326,
+      "name": "F-PE-TIMEINT16 moisture Thomas-Gladwell",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 2754,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917326/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917326/logs",
+      "workflow_id": 369778710
+    },
+    {
+      "id": 47795917281,
+      "name": "F-GC42 live whole-window service",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 5558,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917281/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917281/logs",
+      "workflow_id": 361291030
+    },
+    {
+      "id": 47795917319,
+      "name": "SWAP431 crop rootgrow DVS qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1470,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917319/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917319/logs",
+      "workflow_id": 377436526
+    },
+    {
+      "id": 47795917265,
+      "name": "F-MIG431-INT12-E detailed interception qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1981,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917265/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917265/logs",
+      "workflow_id": 374169088
+    },
+    {
+      "id": 47795917262,
+      "name": "MC-SOL01 file-driven Reference column",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 303,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917262/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917262/logs",
+      "workflow_id": 390809132
+    },
+    {
+      "id": 47795917298,
+      "name": "F-MIG431-INT12-D Gash qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 2000,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917298/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917298/logs",
+      "workflow_id": 374030810
+    },
+    {
+      "id": 47795917269,
+      "name": "Documentation",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 6132,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917269/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917269/logs",
+      "workflow_id": 350231902
+    },
+    {
+      "id": 47795917304,
+      "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 4812,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917304/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917304/logs",
+      "workflow_id": 366506117
+    },
+    {
+      "id": 47795917275,
+      "name": "F-CI96 F-ROSS12 postimage preservation",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1838,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917275/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917275/logs",
+      "workflow_id": 360218774
+    },
+    {
+      "id": 47795917299,
+      "name": "SWAP431 empirical root oxygen qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1406,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917299/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917299/logs",
+      "workflow_id": 377534434
+    },
+    {
+      "id": 47795917296,
+      "name": "SWAP431 crop CO2 response qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1388,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917296/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917296/logs",
+      "workflow_id": 377452065
+    },
+    {
+      "id": 47795917329,
+      "name": "F-CI canonical qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 8886,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917329/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917329/logs",
+      "workflow_id": 351968455
+    },
+    {
+      "id": 47795917631,
+      "name": "F-MIG431 LOW08-A qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 2177,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917631/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917631/logs",
+      "workflow_id": 373048667
+    },
+    {
+      "id": 47795917338,
+      "name": "F-CI110 reconstructed performance admission",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 4327,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917338/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917338/logs",
+      "workflow_id": 367350343
+    },
+    {
+      "id": 47795917336,
+      "name": "MC-SOL01 original SWP chemistry",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 253,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917336/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47795917336/logs",
+      "workflow_id": 391575466
+    }
+  ],
+  "canonical_workflows": [
+    {
+      "id": 47800654833,
+      "name": "F-CI58P F-SI35 postimage reconciliation and preservation",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1509,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47800654833/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47800654833/logs",
+      "workflow_id": 357266701
+    },
+    {
+      "id": 47800655028,
+      "name": "F-CI canonical qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 8887,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47800655028/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47800655028/logs",
+      "workflow_id": 351968455
+    },
+    {
+      "id": 47800654804,
+      "name": "F-CI96 F-ROSS12 postimage preservation",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1839,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47800654804/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47800654804/logs",
+      "workflow_id": 360218774
+    },
+    {
+      "id": 47800654895,
+      "name": "F-CI51P R3 WOF43A moving current-canonical preservation",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1262,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47800654895/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47800654895/logs",
+      "workflow_id": 356442710
+    },
+    {
+      "id": 47800654903,
+      "name": "MC-SOL01 file-driven Reference column",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 304,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47800654903/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47800654903/logs",
+      "workflow_id": 390809132
+    },
+    {
+      "id": 47800654828,
+      "name": "F-GC fixed-interface groundwater closeout",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1184,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47800654828/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47800654828/logs",
+      "workflow_id": 364505289
+    },
+    {
+      "id": 47800654824,
+      "name": "MC-SOL01 original SWP chemistry",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 254,
+      "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47800654824/jobs",
+      "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47800654824/logs",
+      "workflow_id": 391575466
+    }
+  ],
+  "accepted_core": {
+    "input": "Existing supported original-project reader domain; no all-selector-combination claim",
+    "public_command": "tools/solute/run_original_project.py",
+    "project_specific_software_edits_required": false,
+    "applications": [
+      {
+        "project": "Grassgrowth",
+        "days": 1827,
+        "preparation": "Unchanged original distributed input"
+      },
+      {
+        "project": "Hupsel",
+        "days": 1096,
+        "preparation": "Unchanged original distributed input"
+      },
+      {
+        "project": "SaltFarm04dS",
+        "days": 1461,
+        "preparation": "Existing workbook preparation and registered HYBRID_SALTFARM_WATER route"
+      }
+    ],
+    "active_processes": [
+      "Richards water, evaporation and root uptake",
+      "Crop development and crop/transport feedback within admitted modes",
+      "Active Hupsel drainage and varying groundwater",
+      "Grassgrowth soil temperature variation",
+      "SaltFarm saline irrigation, uptake and CDE transport"
+    ],
+    "bounded_functions": "RELEASE06_SCOPE_CATALOG_V1.json A entries with their exact original authority domains; B entries remain specialized/partial"
+  },
+  "acceptance": {
+    "configured_discrete_convergence": "Unchanged original all-compartment residual, absolute/relative head update, applicable pond and whole-column criteria; complete diagnostics show no unconverged minimum-step fallback",
+    "independent_daily_water_cm": "1e-10 unchanged absolute",
+    "independent_daily_CDE_mg_cm2": "1e-10 unchanged absolute",
+    "restart": "Exact entire physical suffix, original nonempty user output and complete result.end/macro.bin endpoint",
+    "rollback": "Outer public prepare/discard/exact replay/accept/disk recovery; no universal inner donor-substep rollback claim",
+    "RC3": "Existing RC3 source, native policies, evidence and acceptance preserved literally"
+  },
+  "cumulative_contract_review": {
+    "applicable_authority": "integration/f-ci/NOMACRO_RELEASE_20261112.json daily_water_and_solute_guard; unchanged runtime guard and RELEASE06 independent Decimal100 readers",
+    "daily_acceptance_and_cumulative_findings_distinct": true,
+    "original_Hupsel_prefix_cm": "2.6692277665e-10",
+    "original_SaltFarm_prefix_cm": "2.09107702388282765e-8",
+    "cumulative_limit_le_1e_10_proved": false,
+    "stronger_cumulative_criterion_pass": false,
+    "decision": "The inherited practical release contract checks daily absolute conservation; cumulative prefixes are separately retained diagnostics and remain unqualified for a stronger cumulative bound. No criterion or tolerance was relaxed.",
+    "actual_portable_daily_and_prefix_measurements": [
+      {
+        "host": "ubuntu",
+        "optimization": "O2",
+        "applications": [
+          {
+            "project": "grass",
+            "actual_rows_sha256": "6d7fd1c7170356782d6ae37895b865168d156abfe6a6bf1a0f12016a721cc1d9",
+            "water_daily_max_cm": "6.065593187549073E-14",
+            "water_prefix_max_cm": "1.8349761817849073E-13",
+            "solute_daily_max_mg_cm2": "0",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/grass-full/kernel.stdout",
+                "sha256": "c90611326ed5ff3ded5f2a6b2fec51fa2b385e35e03657415ba0237a7f5d234f"
+              },
+              {
+                "member": "release06-proof/grass-full/original/donor.stdout",
+                "sha256": "93d1f0cf9ce8bbeac88a0abf79c2c2ce3fda814d6024c1fb57a66dc403e5edac"
+              },
+              {
+                "member": "release06-proof/grass-full/original/swap.log",
+                "sha256": "3092e9106a0ed69050d4a566aaba3294f3a4d73b0faf972fe1c86dfbf002ba28"
+              },
+              {
+                "member": "release06-proof/grass-full/original/swap.wrn",
+                "sha256": "0cbd169417d07ba9118680b340632e932e8b3615cdc49c0ed57679bdf6305b41"
+              }
+            ]
+          },
+          {
+            "project": "hupsel",
+            "actual_rows_sha256": "eb5d4b4200adf4e885b6efacf5fe2f005318e96531fb13a996bf474a0153b909",
+            "water_daily_max_cm": "9.996976916E-11",
+            "water_prefix_max_cm": "2.664872186250000000000000000E-10",
+            "solute_daily_max_mg_cm2": "2.656039276E-13",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/hupsel-full/kernel.stdout",
+                "sha256": "41c5de4d3efada84c5b32f13ff061b4e70bccc958344a8bbd8d7e567f39593f1"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/donor.stdout",
+                "sha256": "da48054b7105b69c74c4db430da46caa3791ea1fd3a73ec34bca63ae01aa9c30"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/swap.log",
+                "sha256": "0938bad325951a67f3cb6fcccc645d2475f5dc5f24c8f8fac4f431072160df06"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/swap.wrn",
+                "sha256": "678f155eb46427000f060121bab4b22122a163160665a673f5b7afc901c65567"
+              }
+            ]
+          },
+          {
+            "project": "saltfarm",
+            "actual_rows_sha256": "7a579d4202344611f54fa82def8892530d8b2c535975368c96ee7cc80f5c0815",
+            "water_daily_max_cm": "5.1042634E-11",
+            "water_prefix_max_cm": "2.091048603282827652402319300E-8",
+            "solute_daily_max_mg_cm2": "7.75956E-12",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/saltfarm-full/kernel.stdout",
+                "sha256": "64592cb69ad4599cd9cb836fa4ab66a6f6f056041a9a3f14e446b6ec4cb50928"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/donor.stdout",
+                "sha256": "be7f8a9108db5a4ee546d96d3350d868637dd13a0eb85c4f497098cb33f9ca1d"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/swap.log",
+                "sha256": "21c8226faf96de60448473651a0dbbc860b0a8ec917fd60f1105062645f241cf"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/swap.wrn",
+                "sha256": "678f155eb46427000f060121bab4b22122a163160665a673f5b7afc901c65567"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "host": "ubuntu",
+        "optimization": "O0",
+        "applications": [
+          {
+            "project": "grass",
+            "actual_rows_sha256": "6d7fd1c7170356782d6ae37895b865168d156abfe6a6bf1a0f12016a721cc1d9",
+            "water_daily_max_cm": "6.065593187549073E-14",
+            "water_prefix_max_cm": "1.8349761817849073E-13",
+            "solute_daily_max_mg_cm2": "0",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/grass-full/kernel.stdout",
+                "sha256": "c90611326ed5ff3ded5f2a6b2fec51fa2b385e35e03657415ba0237a7f5d234f"
+              },
+              {
+                "member": "release06-proof/grass-full/original/donor.stdout",
+                "sha256": "93d1f0cf9ce8bbeac88a0abf79c2c2ce3fda814d6024c1fb57a66dc403e5edac"
+              },
+              {
+                "member": "release06-proof/grass-full/original/swap.log",
+                "sha256": "1f0fe4221e9928e2f54bafd7d4b929aa9bc6173f0e91bc6b72d9002939610d9b"
+              },
+              {
+                "member": "release06-proof/grass-full/original/swap.wrn",
+                "sha256": "0cbd169417d07ba9118680b340632e932e8b3615cdc49c0ed57679bdf6305b41"
+              }
+            ]
+          },
+          {
+            "project": "hupsel",
+            "actual_rows_sha256": "eb5d4b4200adf4e885b6efacf5fe2f005318e96531fb13a996bf474a0153b909",
+            "water_daily_max_cm": "9.996976916E-11",
+            "water_prefix_max_cm": "2.664872186250000000000000000E-10",
+            "solute_daily_max_mg_cm2": "2.656039276E-13",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/hupsel-full/kernel.stdout",
+                "sha256": "41c5de4d3efada84c5b32f13ff061b4e70bccc958344a8bbd8d7e567f39593f1"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/donor.stdout",
+                "sha256": "da48054b7105b69c74c4db430da46caa3791ea1fd3a73ec34bca63ae01aa9c30"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/swap.log",
+                "sha256": "d53f4ae8aac37fc34efb2a0fe74d96bc93d672ff71c0dca6d04a92860972f806"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/swap.wrn",
+                "sha256": "678f155eb46427000f060121bab4b22122a163160665a673f5b7afc901c65567"
+              }
+            ]
+          },
+          {
+            "project": "saltfarm",
+            "actual_rows_sha256": "7a579d4202344611f54fa82def8892530d8b2c535975368c96ee7cc80f5c0815",
+            "water_daily_max_cm": "5.1042634E-11",
+            "water_prefix_max_cm": "2.091048603282827652402319300E-8",
+            "solute_daily_max_mg_cm2": "7.75956E-12",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/saltfarm-full/kernel.stdout",
+                "sha256": "64592cb69ad4599cd9cb836fa4ab66a6f6f056041a9a3f14e446b6ec4cb50928"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/donor.stdout",
+                "sha256": "be7f8a9108db5a4ee546d96d3350d868637dd13a0eb85c4f497098cb33f9ca1d"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/swap.log",
+                "sha256": "feb78799ce421834901d60c4ec768043519b4d9297fd6c63b407e0eeb99cd99c"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/swap.wrn",
+                "sha256": "678f155eb46427000f060121bab4b22122a163160665a673f5b7afc901c65567"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "host": "windows",
+        "optimization": "O2",
+        "applications": [
+          {
+            "project": "grass",
+            "actual_rows_sha256": "42e03276f80015e848399f2485230324e2a8ff39f829ed31c3764e32545a5333",
+            "water_daily_max_cm": "6.081593187549073E-14",
+            "water_prefix_max_cm": "1.8573372273249073E-13",
+            "solute_daily_max_mg_cm2": "0",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/grass-full/kernel.stdout",
+                "sha256": "5b85625aa173a474606b65f035918e1d9425a73341b195d771cfa2dc9ed58c1b"
+              },
+              {
+                "member": "release06-proof/grass-full/original/donor.stdout",
+                "sha256": "b23154b87355d5cd438bc151237cece484fe72c183168291fb2825dae7fb4827"
+              },
+              {
+                "member": "release06-proof/grass-full/original/swap.log",
+                "sha256": "a7e3c71bdc7fa221bafd9b0201c2f9ee9a7b79e58ea1697832bf7fe0cbf78c2b"
+              },
+              {
+                "member": "release06-proof/grass-full/original/swap.wrn",
+                "sha256": "8d356facb864ff5e1d8f99a13a355d60d463d9ce6246e54f6eec7a9b7855fc53"
+              }
+            ]
+          },
+          {
+            "project": "hupsel",
+            "actual_rows_sha256": "44abda2c7b4507d9f6fd90e656542a730d22947cb15ae42fae752905fccf6a35",
+            "water_daily_max_cm": "9.997020645E-11",
+            "water_prefix_max_cm": "2.664065388180000000000000000E-10",
+            "solute_daily_max_mg_cm2": "2.756036454E-13",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/hupsel-full/kernel.stdout",
+                "sha256": "8c1aad2dc6ac7890d56f1cb4df2a43c014c2bd4e793453c73aa143204d38ca96"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/donor.stdout",
+                "sha256": "d2470d5318ba02a7c8b47e9460d38bae975e568285bbb7c38b0f0b2f4de3c157"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/swap.log",
+                "sha256": "3fc076d7b99f3c9f4e3d58cb425ce34b52e5df539c354fe0c1fa93ea9d847a77"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/swap.wrn",
+                "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+              }
+            ]
+          },
+          {
+            "project": "saltfarm",
+            "actual_rows_sha256": "cc94905cfd83901e07c4d4ef6de0d7f5b068dee319dd72547be0d7f448567775",
+            "water_daily_max_cm": "5.1042658E-11",
+            "water_prefix_max_cm": "2.091063765472827652402319300E-8",
+            "solute_daily_max_mg_cm2": "8.3585E-12",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/saltfarm-full/kernel.stdout",
+                "sha256": "e67a90656a67bc1f659a52d9af2a09a60d05ad68f879c8b0be94bdb7f9820561"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/donor.stdout",
+                "sha256": "8a0dc563c61ff911e5301a86d3dd63fb841486554c85b69669ae88106196603b"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/swap.log",
+                "sha256": "bf27b07be053465aa18f00885b91c07ec128f443cafae5fb68ed0b7873744770"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/swap.wrn",
+                "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "host": "windows",
+        "optimization": "O0",
+        "applications": [
+          {
+            "project": "grass",
+            "actual_rows_sha256": "42e03276f80015e848399f2485230324e2a8ff39f829ed31c3764e32545a5333",
+            "water_daily_max_cm": "6.081593187549073E-14",
+            "water_prefix_max_cm": "1.8573372273249073E-13",
+            "solute_daily_max_mg_cm2": "0",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/grass-full/kernel.stdout",
+                "sha256": "5b85625aa173a474606b65f035918e1d9425a73341b195d771cfa2dc9ed58c1b"
+              },
+              {
+                "member": "release06-proof/grass-full/original/donor.stdout",
+                "sha256": "b23154b87355d5cd438bc151237cece484fe72c183168291fb2825dae7fb4827"
+              },
+              {
+                "member": "release06-proof/grass-full/original/swap.log",
+                "sha256": "decc97d4820759d1793e85515575f079c122a0c798fb58aba97e76f5ccde5a96"
+              },
+              {
+                "member": "release06-proof/grass-full/original/swap.wrn",
+                "sha256": "8d356facb864ff5e1d8f99a13a355d60d463d9ce6246e54f6eec7a9b7855fc53"
+              }
+            ]
+          },
+          {
+            "project": "hupsel",
+            "actual_rows_sha256": "44abda2c7b4507d9f6fd90e656542a730d22947cb15ae42fae752905fccf6a35",
+            "water_daily_max_cm": "9.997020645E-11",
+            "water_prefix_max_cm": "2.664065388180000000000000000E-10",
+            "solute_daily_max_mg_cm2": "2.756036454E-13",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/hupsel-full/kernel.stdout",
+                "sha256": "8c1aad2dc6ac7890d56f1cb4df2a43c014c2bd4e793453c73aa143204d38ca96"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/donor.stdout",
+                "sha256": "d2470d5318ba02a7c8b47e9460d38bae975e568285bbb7c38b0f0b2f4de3c157"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/swap.log",
+                "sha256": "a0ea9602ef47bc5891759c903dfaab80534e64c1ff8b75e419584016b10226a2"
+              },
+              {
+                "member": "release06-proof/hupsel-full/original/swap.wrn",
+                "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+              }
+            ]
+          },
+          {
+            "project": "saltfarm",
+            "actual_rows_sha256": "cc94905cfd83901e07c4d4ef6de0d7f5b068dee319dd72547be0d7f448567775",
+            "water_daily_max_cm": "5.1042658E-11",
+            "water_prefix_max_cm": "2.091063765472827652402319300E-8",
+            "solute_daily_max_mg_cm2": "8.3585E-12",
+            "stronger_prefix_bound_claimed": false,
+            "actual_original_diagnostics": [
+              {
+                "member": "release06-proof/saltfarm-full/kernel.stdout",
+                "sha256": "e67a90656a67bc1f659a52d9af2a09a60d05ad68f879c8b0be94bdb7f9820561"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/donor.stdout",
+                "sha256": "8a0dc563c61ff911e5301a86d3dd63fb841486554c85b69669ae88106196603b"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/swap.log",
+                "sha256": "2a8ac6a37e6ca72f8e9359371bd0466011ac08929c58bf9cf426c6cc24f527ee"
+              },
+              {
+                "member": "release06-proof/saltfarm-full/original/swap.wrn",
+                "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "excluded": [
+    "Active macropores in this public nonmacro route",
+    "SWTILL=1 with SWBOTB=9"
+  ],
+  "excluded_tillage_bottom9_model_and_negative_selections": 0,
+  "limitations": [
+    "Historical compatibility remains PARTIAL_DENOMINATOR_UNKNOWN",
+    "Whole scientific equivalence NOT_QUALIFIED",
+    "Whole heat energy/PDE equivalence incomplete; configured Richards convergence is not an independent recomputation of every nodal PDE residual",
+    "Original oxygen/reference defects and Hupsel584 underqualification remain original findings",
+    "Universal inner donor-substep rollback is not established by outer transaction proofs",
+    "Specialist hydraulic means/external tables and unadmitted70 interactions remain outside the practical core; original unknown/censored outcomes retained",
+    "Experimental backend provenance in original outputs remains unchanged; accepted core qualification does not validate arbitrary new project inputs"
+  ],
+  "remaining_historical_program": [
+    "Keep original accepted family/domain authorities; do not infer a complete Cartesian denominator",
+    "Reconcile only a concretely needed specialist input/interface with accepted source and parameters",
+    "Preserve parked70 original water/cohort outcomes; interrupted row remains UNKNOWN/CENSORED, no automatic rerun",
+    "Resolve oxygen/reference, cumulative-precision and whole thermal/inner-substep scientific questions separately when required; do not relabel old failures",
+    "Never select the explicitly excluded tillage/bottom9 pair"
+  ],
+  "evidence_files": [
+    "RELEASE06_ACTUAL_CANONICAL_SOURCE_ADMISSION_V1.json",
+    "RELEASE06_ACTUAL_CANONICAL_M_ORIGINAL_FCI_HTTP_V1.zip",
+    "RELEASE06_ACTUAL_CANONICAL_M_GIT_API_V1.json",
+    "RELEASE06_ACTUAL_CANONICAL_M_SIGNED_IMPORT_V1.json",
+    "RELEASE06_CURRENT_SOURCE_ADMISSION_V4.json",
+    "RELEASE06_TRUE_S_BF8_ORIGINAL_FCI_HTTP_V1.zip",
+    "RELEASE06_PORTABLE_SCIENCE_V1.json",
+    "RELEASE06_DISCRETE_CONVERGENCE_SOURCE_AUDIT_V1.json",
+    "RELEASE06_ARCHITECTURE_REVIEW_V1.json"
+  ],
+  "distribution": {
+    "status": "QUALIFIED_RUNTIME_SOURCE_WITH_EXTERNAL_ARCHIVE_DIGEST",
+    "integrity": "RELEASE_MANIFEST binds the exact source commit and every packaged member. The archive digest is published separately to avoid self-reference."
+  }
+}
