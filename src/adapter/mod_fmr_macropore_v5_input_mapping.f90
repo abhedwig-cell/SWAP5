@@ -34,9 +34,9 @@ contains
   type(macropore_standard_storage_view_t)::storage
   integer(int64)::header(6),extra,layer(112),potential(5)
   real(real64)::soil(9,8),raw_shrink(9,8),smax(8),alpha(8),parallel(8),static(112),fractions(5,112),diameter(112)
-  real(real64)::cof(24,112),k(112),capacity(112),dk(112),top,bottom,water,remaining,take
+  real(real64)::cof(24,112),k(112),capacity(112),dk(112),top,bottom,water,old_beta,new_beta,fun,deriv,a,transition
   real(real64),allocatable::dynamic(:),subsidence(:),by_layer(:)
-  integer::u,s,n,nl,nd,i,l,d,j
+  integer::u,s,n,nl,nd,i,l,d,j,iteration
   logical::ok
   result=mapped_v5_water_input_t();status=10
   open(newunit=u,file=path,access='stream',form='unformatted',status='old',action='read',iostat=s)
@@ -84,8 +84,25 @@ contains
   allocate(shrink%theta_crack(n),shrink%geometry_factor(n),shrink%kim(n))
   do i=1,n
    l=c%layer(i);shrink%theta_crack(i)=raw_shrink(3,l);shrink%geometry_factor(i)=raw_shrink(4,l)
-   call prepare_clay_kim_option2(cof(2,i),raw_shrink(5,l),raw_shrink(6,l),shrink%kim(i),ok)
-   if(.not.ok)return
+   ! Preserve this original input2 normalization's actual stopping rule.
+   ! The existing exact-root helper intentionally returns slightly different
+   ! material coefficients. Neither helper nor the physical Kim law is changed.
+   a=raw_shrink(5,l);transition=raw_shrink(6,l)
+   if(a<=0d0.or.transition<=0d0.or.a>transition)return
+   if(transition>cof(2,i)/(1d0-cof(2,i))-.01d0)return
+   new_beta=-1d0/transition*log(transition/a);old_beta=new_beta+1d0;iteration=0
+   do while(abs(new_beta-old_beta)>.001d0)
+    iteration=iteration+1;if(iteration>64)return
+    old_beta=new_beta
+    fun=(a+a*transition*old_beta)*exp(-old_beta*transition)
+    deriv=(-a*transition*transition*old_beta)*exp(-old_beta*transition)
+    if(deriv==0d0.or..not.ieee_is_finite(deriv))return
+    new_beta=old_beta-fun/deriv;if(.not.ieee_is_finite(new_beta))return
+   enddo
+   shrink%kim(i)%alpha_k=a;shrink%kim(i)%beta_k=new_beta
+   shrink%kim(i)%gamma_k=1d0+a*new_beta*exp(-new_beta*transition)
+   shrink%kim(i)%transition_moisture_ratio=transition
+   if(.not.shrink%kim(i)%valid())return
   enddo
   allocate(by_layer(n));by_layer=1d0-static/c%dz
   call map_surface_crack_depth_to_node(shrink%surface_crack_area_depth_cm,c%z,c%dz,1, &

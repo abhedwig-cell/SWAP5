@@ -129,7 +129,13 @@ def prepare_source_bound_v5(directory, declaration):
         bottom = top - width; mid = (top + bottom) / 2
         if any(bottom < level < top for level in (ah, ic, st)):
             raise ValueError('Unmapped split geometry cell')
-        alpha = width if mid > ic else width * (mid-st)/(ic-st) if mid > st else 0.0
+        if mid > ic:
+            alpha = width
+        elif mid > st:
+            xt = max(0.0,ic-top)/(ic-st); xb = (ic-bottom)/(ic-st)
+            alpha = (ic-st)/2 * ((1-xt)**2-(1-xb)**2)
+        else:
+            alpha = 0.0
         if mid > ah:
             beta = width
         elif mid > ic:
