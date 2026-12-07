@@ -7,6 +7,7 @@ subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_M
  use mod_soiltemperature,only:tsoil,heacon,heacap,tetop,tebot,fquartz,fclay,forg,swtopbhea,swbotbhea
  use mod_soiltemperature,only:tgtoptab,ntgtoptab,ipos_qtop
  use mod_soiltemperature,only:tembottab,ntembottab,ipos_tebot
+ use mod_soiltemperature,only:temtoptab,ntemtoptab,ipos_tetop
  use mod_grid,only:numnod,dz,disnod,layer
  use mod_swap_base,only:swcalt,swmacro
  use mod_snow,only:ssnow
@@ -26,15 +27,18 @@ subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_M
  type(soil_temperature_parameters_t)::thermal_material
  real(real64)::old(numnod),solid,incoming,root_in,drain_in,irrig_in,change
  real(real64)::heat_flux
+ real(real64)::constraint_temperature,original_first_temperature,surface_temperature
  real(real64)::material_cp(numnod),material_k(numnod),bottom_temperature
  real(real64),save::donor_t(6),reservoir_t(2)
  integer,save::trace=0,boundary_mode=0
  integer,save::boundary_trace=0
  integer,save::bottom_trace=0
+ integer,save::constraint_trace=0
  logical,save::configured=.false.,enabled=.false.
  integer::i,unit,ios,status
  integer::heat_cursor
  integer::bottom_cursor
+ integer::surface_cursor
  character(len=2048)::path
  character(len=64)::selection,header
  interface
@@ -66,10 +70,10 @@ subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_M
  end if
  if(swmacro/=0.or.swcalt/=2)error stop 'Energy08 original bridge requires nonmacro numerical heat'
  if(task==2)then
-  old=tsoil(1:numnod);heat_cursor=ipos_qtop;bottom_cursor=ipos_tebot
+  old=tsoil(1:numnod);heat_cursor=ipos_qtop;bottom_cursor=ipos_tebot;surface_cursor=ipos_tetop
  end if
  call original_temperature(task)
- if(swtopbhea==3.and.boundary_mode/=0)error stop 'Prescribed heat flux requires source boundary mode0'
+ if((swtopbhea==3.or.swtopbhea==4).and.boundary_mode/=0)error stop 'Prescribed heat flux/constraint requires source boundary mode0'
  if(swbotbhea==2.and.boundary_mode/=0)error stop 'Prescribed bottom temperature requires source boundary mode0'
  if(task/=2)then
   if(boundary_mode==1.and.(task==1.or.task==11))tetop=reservoir_t(1)
@@ -77,7 +81,7 @@ subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_M
  end if
  if(abs(ssnow)>0d0.or.any(rfcp(1:numnod)/=1d0).or.any(qimmob(1:numnod)/=0d0)) &
   error stop 'Energy08 phase, frozen or immobile state is outside the declared domain'
- if((swtopbhea<1.or.swtopbhea>3).or.(swbotbhea/=1.and.swbotbhea/=2)) &
+ if((swtopbhea<1.or.swtopbhea>4).or.(swbotbhea/=1.and.swbotbhea/=2)) &
   error stop 'Energy08 original thermal boundary type is outside the declared domain'
  allocate(r%material(numnod),r%dz(numnod),r%water0(numnod),r%water1(numnod),r%temperature0(numnod), &
   r%conductance(numnod-1),r%water_face(numnod+1),r%gas_face(numnod+1),r%water_in(numnod),r%water_out(numnod), &
@@ -107,12 +111,22 @@ subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_M
    error stop 'Original bottom end-time table/cursor differs'
   r%contact(2)=dt*material_k(numnod)/(0.5d0*dz(numnod));r%contact_t(2)=bottom_temperature
  end if
- if(swtopbhea==3)then
+ if(swtopbhea==3.or.swtopbhea==4)then
   call afgen_2(tgtoptab,2*ntgtoptab,t1900,heat_flux,heat_cursor)
   if(heat_cursor/=ipos_qtop.or..not.ieee_is_finite(heat_flux))error stop 'Original heat-flux table cursor differs'
   if(.not.ieee_is_finite(heacon(1)).or.heacon(1)<=0d0)error stop 'Heat-flux cache requires positive conductivity'
   heat_flux=heat_flux*8.64d0
-  r%heat_into(1)=heat_flux*dt;r%contact(1)=0d0
+  r%contact(1)=0d0
+  if(swtopbhea==3)then
+   r%heat_into(1)=heat_flux*dt
+  else
+   call afgen_2(temtoptab,2*ntemtoptab,t1900,surface_temperature,surface_cursor)
+   if(surface_cursor/=ipos_tetop.or..not.ieee_is_finite(surface_temperature).or.surface_temperature/=tetop) &
+    error stop 'Original top constraint temperature table/cursor differs'
+   original_first_temperature=tsoil(1)
+   constraint_temperature=surface_temperature-disnod(1)/heacon(1)*heat_flux
+   if(constraint_temperature/=original_first_temperature)error stop 'Original first-row constraint differs'
+  end if
  end if
  do i=1,numnod
   solid=fquartz(layer(i))*2.128d0+fclay(layer(i))*2.385d0+forg(layer(i))*2.496d0
@@ -125,7 +139,16 @@ subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_M
   if(incoming>0d0)r%water_source_t(i)=(drain_in*donor_t(5)+root_in*donor_t(4)+irrig_in*donor_t(3))/incoming
   change=dz(i)*(theta(i)-thetm1(i));r%gas_in(i)=max(-change,0d0);r%gas_out(i)=max(change,0d0)
  end do
- call trial_soil_energy08(r,result)
+ if(swtopbhea==4)then
+  call trial_soil_energy08(r,result,top_node_temperature_c=constraint_temperature)
+  if(result%produced)then
+   if(.not.result%top_temperature_constrained.or.result%top_reaction_energy/=result%conductive_energy(1)) &
+    error stop 'Thermostat reaction identity differs'
+   r%heat_into(1)=result%top_reaction_energy
+  end if
+ else
+  call trial_soil_energy08(r,result)
+ end if
  if(trace==0)open(newunit=trace,file='energy08-trace.txt',status='new',action='write')
  write(trace,'(a,2(1x,es26.17e3))')'ENERGY08_STEP',t1900,dt
  call write_energy08_request(trace,r);call write_energy08_result(trace,result);flush(trace)
@@ -134,6 +157,13 @@ subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_M
   error stop 'Energy08 physical step refused; original accepted checkpoints remain authoritative'
  end if
  tsoil(1:numnod)=result%temperature
+ if(swtopbhea==4)then
+  if(constraint_trace==0)open(newunit=constraint_trace,file='energy12-constraint.txt',status='new',action='write')
+  write(constraint_trace,'(a,10(1x,es26.17e3),2(1x,i0))')'ENERGY12_CONSTRAINT', &
+   t1900,dt,surface_temperature,heat_flux,disnod(1),heacon(1),constraint_temperature, &
+   original_first_temperature,tsoil(1),result%top_reaction_energy,ipos_qtop,ipos_tetop
+  flush(constraint_trace)
+ end if
  if(swbotbhea==2)then
   if(bottom_trace==0)open(newunit=bottom_trace,file='energy11-bottom.txt',status='new',action='write')
   write(bottom_trace,'(a,6(1x,es26.17e3),1x,i0)')'ENERGY11_BOTTOM', &
