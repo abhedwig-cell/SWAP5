@@ -1,0 +1,60 @@
+name: Nonmacro energy08 independent soil energy qualification
+on:
+  push:
+    branches: [codex/nomacro-energy08]
+    paths:
+      - '.github/workflows/nomacro-energy08.yml'
+      - 'app/soil_energy08/**'
+      - 'src/process/mod_soil_energy08.f90'
+      - 'reference/soil-energy08/**'
+      - 'tests/nomacro_energy08/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: energy08-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  energy:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-26.04]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/
+            /tests/
+            /reference/swap-4.3.1/
+            /reference/soil-energy08/
+            /CMakeLists.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: fortran-lang/setup-fortran@v1
+        if: runner.os == 'Windows'
+        with:
+          compiler: gcc
+          version: '15'
+      - name: Actual core, six days, full native cold and transactions
+        shell: pwsh
+        run: python -B tests/nomacro_energy08/portable.py --opt ${{ matrix.opt }} --output "$env:RUNNER_TEMP/energy08"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: energy08-${{ matrix.os }}-${{ matrix.opt }}-${{ github.sha }}
+          path: ${{ runner.temp }}/energy08
+          retention-days: 30

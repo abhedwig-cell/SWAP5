@@ -11,6 +11,18 @@ import experimental_project as inputs
 H=lambda body:hashlib.sha256(body).hexdigest()
 SOURCE_PATHS=['src/process/mod_linear_mixture_sensible_storage.f90','src/solver/mod_reference_linear_solver.f90','src/process/mod_soil_energy08.f90','app/soil_energy08/packet.f90','app/soil_energy08/original_temperature.f90']
 
+def runtime_sources():
+ return {str(p.relative_to(ROOT)).replace('\\','/'):H(p.read_bytes()) for p in [*sorted((ROOT/'app/hybrid_water').glob('*.py')),*sorted((ROOT/'app/soil_energy08').glob('*.py'))]}
+
+def identity(bundle,case,forcing,enabled=True):
+ meta=json.loads((bundle/'BUILD.json').read_text());parent=meta['parent_BUILD']
+ assert runtime_sources()==meta['runtime_sources'],'Energy runtime source changed; rebuild explicitly'
+ assert all(H((ROOT/p).read_bytes())==v for p,v in meta['sources'].items()),'Energy compiled source changed'
+ assert all(H((case/p).read_bytes())==v for p,v in parent['binding']['inputs'].items()),'Original input changed'
+ for name,key in [('energy08-donor','donor_sha256'),('day_kernel','kernel_sha256')]:assert H(host.executable(bundle,name).read_bytes())==meta[key]
+ host.validate_restart_publisher(bundle,parent['identity']['restart_publisher'])
+ return dict(case=parent['binding']['case'],inputs=parent['binding']['inputs'],original_water_reference_parent=parent['binding'],build={'restart_publisher':parent['identity']['restart_publisher'],'actual_energy_donor_sha256':meta['donor_sha256'],'actual_kernel_sha256':meta['kernel_sha256'],'actual_energy_sources':meta['sources'],'runtime_sources':meta['runtime_sources']},energy_model={'contract':meta['model'],'enabled':enabled,'external_forcing_sha256':H(forcing.read_bytes()),'parent_BUILD_sha256':meta['parent_BUILD_sha256']})
+
 def preflight(case):
  text=(case/'swap.swp').read_text(encoding='cp1252');selected=inputs.switches(text)
  if selected.get('SWTILL',0)==1 and selected.get('SWBOTB')==9:raise ValueError('SWTILL1 with SWBOTB9 is excluded')
@@ -38,13 +50,14 @@ def build(parent,provider,output,opt,case):
  shutil.copyfile(host.executable(parent,'day_kernel'),kernel)
  publisher=parent/('restart_publish.dll' if os.name=='nt' else 'restart_publish.so');assert H(publisher.read_bytes())==meta['identity']['restart_publisher']['library_sha256'];shutil.copyfile(publisher,output/publisher.name)
  identity=dict(actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),model='soil-liquid-gas-energy08-v1',legacy_B1_sources_changed=False,parent_BUILD_sha256=H((parent/'BUILD.json').read_bytes()),parent_BUILD=meta,compiler_sha256=H(compiler.read_bytes()),optimization=opt,sources={p:H((ROOT/p).read_bytes()) for p in SOURCE_PATHS},commands=commands,donor_sha256=H(donor.read_bytes()),kernel_sha256=H(kernel.read_bytes()),original_temperature_object_sha256=H((provider/'swap-obj/temperature.o').read_bytes()),existing_legacy_objects_recompiled=False)
+ identity['runtime_sources']=runtime_sources()
  (output/'BUILD.json').write_text(json.dumps(identity,indent=2)+'\n',encoding='utf8');return identity
 
 def run(bundle,case,forcing,output,days,*,enabled=True,restart=None,restart_day=0):
  bundle=bundle.resolve();case=case.resolve();forcing=forcing.resolve();output=output.resolve();preflight(case);output.mkdir(exist_ok=False)
  meta=json.loads((bundle/'BUILD.json').read_text());parent=meta['parent_BUILD'];donor=host.executable(bundle,'energy08-donor');kernel=host.executable(bundle,'day_kernel');assert H(donor.read_bytes())==meta['donor_sha256'] and H(kernel.read_bytes())==meta['kernel_sha256']
  project=inputs.load(case,time_step_policy=parent['identity']['time_step_policy'],original_output=True)
- binding=dict(case=parent['binding']['case'],inputs=parent['binding']['inputs'],original_water_reference_parent=parent['binding'],build={'restart_publisher':parent['identity']['restart_publisher'],'actual_energy_donor_sha256':meta['donor_sha256'],'actual_kernel_sha256':meta['kernel_sha256'],'actual_energy_sources':meta['sources']},energy_model={'contract':meta['model'],'enabled':enabled,'external_forcing_sha256':H(forcing.read_bytes()),'parent_BUILD_sha256':meta['parent_BUILD_sha256']})
+ binding=identity(bundle,case,forcing,enabled)
  receipt=None;origin=None
  if restart:
   origin=output/'origin';receipt=host.verify_checkpoint(restart,restart_day,binding,origin)
