@@ -9,7 +9,8 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--cache',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
  prior=json.loads(a.cache.read_bytes());assert prior['complete']and sha(FC)==prior['compiler_sha256']
  for row in prior['objects']:
-  assert sha(row['source'])==row['source_sha256']and sha(row['object'])==row['object_sha256']
+  source=Path(row['source']);source=source if source.is_absolute()else ROOT/source
+  assert sha(source)==row['source_sha256']and sha(row['object'])==row['object_sha256']
  original=Path(prior['objects'][-1]['source']);assert original.read_text()==fixture()
  exe=Path(prior['executable']);assert sha(exe)==prior['executable_sha256']
  out=a.output.resolve();assert ROOT not in out.parents;out.mkdir(parents=True,exist_ok=False)
