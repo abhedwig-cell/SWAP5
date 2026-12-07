@@ -8,7 +8,7 @@ import math
 D=Decimal
 def exact(value):return D.from_float(float(value))
 
-def solve(case):
+def solve(case,observed_temperature=None):
  with localcontext() as context:
   context.prec=100
   if any(case.get(k,False) for k in ['phase_change_active','vapor_active','snow_active','macro_active','mechanical_active']):raise ValueError('unsupported physical domain')
@@ -59,6 +59,12 @@ def solve(case):
      added=cp*incoming*(vectors[phase+'_source_t'][i]-ref) if incoming else D(0)
      r[i]-=energy[i]-energy[i+1]+added-cp*outgoing*x[i]
    return r
+  if observed_temperature is not None:
+   assert len(observed_temperature)==n
+   physical=list(map(exact,observed_temperature));assert all(t>=0 for t in physical)
+   values=residual([v-ref for v in physical])
+   stock=sum((dz[i]*(c1[i]*(physical[i]-ref)-c0[i]*(vectors['temperature0'][i]-ref)) for i in range(n)),D(0))
+   return dict(cell_residual=[str(v) for v in values],column_residual=str(sum(values,D(0))),storage_change=str(stock),external_energy=str(stock-sum(values,D(0))),precision_digits=100)
   # Three graph colours identify each local derivative independently by
   # residual evaluation; no production tridiagonal coefficients are imported.
   base=residual([D(0)]*n);probes=[residual([D(int(i%3==colour)) for i in range(n)]) for colour in range(3)]

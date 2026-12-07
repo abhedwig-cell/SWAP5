@@ -59,7 +59,7 @@ subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_M
  if(task/=2)return
  if(abs(ssnow)>0d0.or.any(rfcp(1:numnod)/=1d0).or.any(qimmob(1:numnod)/=0d0)) &
   error stop 'Energy08 phase, frozen or immobile state is outside the declared domain'
- if((swtopbhea/=1.and.swtopbhea/=2).or.(swbotbhea/=1.and.swbotbhea/=2)) &
+ if((swtopbhea/=1.and.swtopbhea/=2).or.swbotbhea/=1) &
   error stop 'Energy08 original thermal boundary type is outside the declared domain'
  allocate(r%material(numnod),r%dz(numnod),r%water0(numnod),r%water1(numnod),r%temperature0(numnod), &
   r%conductance(numnod-1),r%water_face(numnod+1),r%gas_face(numnod+1),r%water_in(numnod),r%water_out(numnod), &
@@ -72,7 +72,6 @@ subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_M
  r%water_boundary_available=.true.;r%gas_boundary_available=.true.;r%water_source_available=.true.;r%gas_source_available=.true.
  r%heat_into=0d0;r%heat_available=.true.;r%contact_available=.true.
  r%contact=[dt*heacon(1)/disnod(1),0d0];r%contact_t=[tetop,tebot]
- if(swbotbhea==2)r%contact(2)=dt*heacon(numnod)/disnod(numnod+1)
  if(boundary_mode==1)r%contact_t=reservoir_t
  do i=1,numnod
   solid=fquartz(layer(i))*2.128d0+fclay(layer(i))*2.385d0+forg(layer(i))*2.496d0
