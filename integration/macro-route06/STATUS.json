@@ -5,9 +5,9 @@
   "scope": "Coverage matrix and proposed public v5 entry contract only. No runtime/parser/physical/budget implementation.",
   "implemented": true,
   "public_v5_route_implemented": false,
-  "persisted": false,
-  "tested": false,
-  "qualified": false,
+  "persisted": true,
+  "tested": true,
+  "qualified": true,
   "canonically_admitted": false,
   "affected_invariants": [
     1,
@@ -53,7 +53,8 @@
     "ordinary_compile_limit_seconds": 20,
     "known_large_compile_limit_seconds": 60
   },
-  "next_action": "Persist source catalog and proposed contract; validate original-field coverage, exact unchanged runtime and scope controls, then documentation/source gates and doc-only admission.",
+  "next_action": "Review exact source/document candidate and documentation CI; doc-only canonical admission if checks and live overlap reconciliation permit.",
   "recovery_point": "Branch codex/macro-route06-contract from exact canonical c443; SOURCE_FACTS.json pins original ZIP/members and current gate bodies.",
-  "blockers": []
+  "blockers": [],
+  "qualification_scope": "DOCUMENT_AND_SOURCE_IDENTITY_ONLY; public runtime unimplemented/unqualified"
 }
