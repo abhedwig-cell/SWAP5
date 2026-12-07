@@ -47,7 +47,7 @@ def build(parent,provider,output,opt,case):
  extra=[p for p in parent.glob('*.o') if not (provider/'swap-obj'/p.name).exists()]
  donor=output/('energy08-donor.exe' if os.name=='nt' else 'energy08-donor');kernel=output/('day_kernel.exe' if os.name=='nt' else 'day_kernel')
  cmd=[str(compiler),'-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature','-o',str(donor),*[str(p) for p in objects+extra],*[str(output/(Path(p).stem+'.o')) for p in SOURCE_PATHS],str(provider/'ttutil-obj/libttutil.a')];commands.append(cmd);process=subprocess.run(cmd,cwd=output,capture_output=True,timeout=45);(output/'link.stderr').write_bytes(process.stderr);assert process.returncode==0,process.stderr
- shutil.copyfile(host.executable(parent,'day_kernel'),kernel)
+ shutil.copy2(host.executable(parent,'day_kernel'),kernel)
  publisher=parent/('restart_publish.dll' if os.name=='nt' else 'restart_publish.so');assert H(publisher.read_bytes())==meta['identity']['restart_publisher']['library_sha256'];shutil.copyfile(publisher,output/publisher.name)
  identity=dict(actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),model='soil-liquid-gas-energy08-v1',legacy_B1_sources_changed=False,parent_BUILD_sha256=H((parent/'BUILD.json').read_bytes()),parent_BUILD=meta,compiler_sha256=H(compiler.read_bytes()),optimization=opt,sources={p:H((ROOT/p).read_bytes()) for p in SOURCE_PATHS},commands=commands,donor_sha256=H(donor.read_bytes()),kernel_sha256=H(kernel.read_bytes()),original_temperature_object_sha256=H((provider/'swap-obj/temperature.o').read_bytes()),existing_legacy_objects_recompiled=False)
  identity['runtime_sources']=runtime_sources()

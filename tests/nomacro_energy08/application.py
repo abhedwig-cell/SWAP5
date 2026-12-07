@@ -34,7 +34,8 @@ def qualification(bundle,case,forcing,out,*,resume=False):
  assert a==b,'Complete actual thermal requests/results differ after cold restart'
  assert native(out/'full/accepted-column-1-day-6.zip')==native(out/'cold/accepted-column-1-day-6.zip') and H(origin)==before
  passed('cold_full_native_and_every_thermal_frame_exact',audit(out/'cold/original/energy08-trace.txt'))
- column=EnergyColumn(bundle,case,forcing,out/'transaction',origin=origin,day=3)
+ label='-resumed' if resume else ''
+ column=EnergyColumn(bundle,case,forcing,out/('transaction'+label),origin=origin,day=3)
  proposal=column.prepare();first=column.pending;payload=native(first[1]);trace=list(frames(first[1].parent/'original/energy08-trace.txt'))
  assert column.day==3 and H(origin)==before and not list(column.output.glob('accepted-*.zip'))
  column.discard(proposal)
@@ -46,25 +47,25 @@ def qualification(bundle,case,forcing,out,*,resume=False):
  assert column.day==4 and H(origin)==before
  passed('prepare_discard_direct_retry_durable_accept_exact')
  # Changed forcing is refused before a child is started; restore exact bytes.
- changed=out/'changed-forcing.dat';changed.write_bytes(forcing.read_bytes())
- identity=EnergyColumn(bundle,case,changed,out/'forcing-control',origin=origin,day=3);changed.write_bytes(changed.read_bytes()+b'\n')
+ changed=out/('changed-forcing'+label+'.dat');changed.write_bytes(forcing.read_bytes())
+ identity=EnergyColumn(bundle,case,changed,out/('forcing-control'+label),origin=origin,day=3);changed.write_bytes(changed.read_bytes()+b'\n')
  try:identity.prepare()
  except ValueError:pass
  else:raise AssertionError('Changed forcing accepted')
  assert identity.attempt==0 and H(origin)==before;passed('changed_forcing_before_process_refusal')
  # Corrupted physical member keeps the original manifest: exact hash check fails.
- corrupt=out/'corrupt-native.zip'
+ corrupt=out/('corrupt-native'+label+'.zip')
  with zipfile.ZipFile(origin) as old,zipfile.ZipFile(corrupt,'x') as new:
   for name in old.namelist():
    body=old.read(name)
    if name=='result.end':body=bytes([body[0]^1])+body[1:]
    new.writestr(name,body)
- try:EnergyColumn(bundle,case,forcing,out/'corrupt-control',origin=corrupt,day=3)
+ try:EnergyColumn(bundle,case,forcing,out/('corrupt-control'+label),origin=corrupt,day=3)
  except ValueError:pass
  else:raise AssertionError('Corrupt native accepted')
  passed('native_corruption_refused')
  # Explicit opt-out follows actual unmodified original temperature.o.
- model.run(bundle,case,forcing,out/'original-control',2,enabled=False)
+ execute(out/'original-control',2,enabled=False)
  assert not (out/'original-control/original/energy08-trace.txt').exists()
  result['status']='PASS';result['soil_energy_qualified_for_declared_cases']=True;save();return result
 
