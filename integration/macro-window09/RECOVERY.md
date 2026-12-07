@@ -1,9 +1,9 @@
 # Source-window09 recovery and scientific roles
 
 Actual starting canonical620cedde7ab87d857cfdd9f3cacfd4d5b1bb1f51.
-Read STATUS.json, CONTRACT.md and LOCAL_GATES.json. Canonical admission is
-pending focused Ubuntu and actual-postimage gates; Windows is qualified only
-for the named original source-window cases.
+Read STATUS.json, CONTRACT.md and LOCAL_GATES.json. Bounded Windows/Ubuntu O0/O2 qualification and actual code C/S/M gates passed.
+Read CANONICAL_ADMISSION_RECEIPT.json, CI_CUSTODY.json and
+PORTABILITY_CLASSIFICATION.json for exact scope and original CI retention.
 
 The original own PUBLIC08 hot native state is read, SHA-checked, from
 `620cedde7ab87d857cfdd9f3cacfd4d5b1bb1f51:integration/macro-public08/PUBLIC_RAW.zip`,
@@ -70,3 +70,19 @@ No canceled run is PASS; no broad historical replay is selected.
 
 Daily crop/weather transition, later wet windows, generic input, independent
 Parlange fitting, extensive and historical completion remain open.
+
+Cross-host bitwise portability is not qualified for the dry source boundary:
+only theta42 differs by two representable steps (1.1102230246251565e-16),
+repeated in six origin/rollback copies. All other words and wet endpoints are
+exact. A90digit retention reference is within the unchanged existing1e-14
+constitutive criterion. The first strict bitwise observer remains FAIL and its
+original log/helper/differences are retained in the candidate CI data archive.
+No state normalization, physical change or tolerance relaxation was made.
+
+Original candidate and postimage artifact ZIPs and decoded job logs are retained
+once on the exact data refs/commits/hashes in CI_CUSTODY.json. Recover those
+Git bytes and verify all manifest bodies, then every original artifact member.
+Do not fetch a huge thin pack into the shared promisor store. The retained
+recover_commit.py reconstructs signed remote commits with independent SHA1.
+Final metadata C/S/M reconciliation is retained separately on
+refs/heads/codex/data-macro-window09-closeout without an infinite metadata loop.
