@@ -1,0 +1,23 @@
+{
+  "schema":"SWAP5_ENERGY14_ORIGINAL_HTTP_CUSTODY_V1",
+  "scientific_source":"bef16c44d492e815bb5de30e93453f67d72b543f",
+  "scientific_run":47937492454,
+  "conclusion":"success",
+  "artifacts":[
+    {"id":16113495308,"host":"Windows O0","bytes":2411452,"sha256":"6ff759fc060177f10074d138576923ecdc487e97910c3d7132c478a1e33f91aa"},
+    {"id":16112477266,"host":"Windows O2","bytes":2322285,"sha256":"feeef70e069d06d773f7d9b3ff30e496fef36fd8e40ad7fc791e234e847391d6"},
+    {"id":16112728065,"host":"Ubuntu O0","bytes":2380173,"sha256":"aa2f2888b72601929865d95fffb1d5d1f1bbebbe41a270f8976f9bd1a1e8fb66"},
+    {"id":16112462464,"host":"Ubuntu O2","bytes":2292791,"sha256":"a55a2fb1c6a365f9a656221b13a12be4bf05cea95641584cff03ad00a9254158"}
+  ],
+  "independent_original_HTTP_reads":"PASS;10 admitted-success and8 disabled-original contexts plus7 managed refusals with120028 restored physical bytes and2340888 unchanged input bytes each;24 complete physical energy frames per host",
+  "maximum_independent_energy_residual_J_cm2":"1.186587710561981694386350857E-13",
+  "raw_data":"4a0759e3a68bd2a92aa5247ddeacc47ca0a55a18",
+  "exact_old_local_provider_dependency_members_retained_once":562,
+  "old_local_provider_data":"d2ec304d472c2ff7ca1b18a2c4959e8af7fbc048",
+  "old_remote_provider_data":"f8fbe82c8df0cee9f5de513f69e6e169a108428a",
+  "original_B1_units_recompiled":0,
+  "old_thermal_or_historical_periods_repeated":0,
+  "source_admission":"PENDING",
+  "whole_SWAP_energy_qualified":false,
+  "universal_private_inner_rollback_qualified":false
+}
