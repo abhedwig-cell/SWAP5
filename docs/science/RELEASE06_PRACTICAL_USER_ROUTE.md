@@ -1,6 +1,6 @@
-# Praktische non-macro-release 06 — kandidaatroute
+# Praktische non-macro-release 06 — gebruikersroute
 
-Deze route voert oorspronkelijke projecten zonder actieve macropori�n uit.
+Deze route voert oorspronkelijke projecten zonder actieve macroporiën uit.
 Het bronpakket noemt zijn echte broncommit in `RELEASE_MANIFEST.json`.
 De actuele canonical-toelating, pakketbinding en vier afzonderlijke releasebesluiten
 staan in `integration/f-ci/nomacro-complete01/RELEASE06_CANONICAL_ADMISSION_RECEIPT_V1.json`.
