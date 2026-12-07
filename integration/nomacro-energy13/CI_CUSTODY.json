@@ -1,0 +1,19 @@
+{
+  "schema": "SWAP5_ENERGY13_ORIGINAL_HTTP_CUSTODY_V1",
+  "science": "eb3c313e848612db22fd87c590d84931852c3165",
+  "run": 47927543208,
+  "conclusion": "success",
+  "artifacts": [
+    {"id":16109001239,"host":"Windows O0","bytes":909299,"sha256":"2432add097b678645526a427378b8a75e71812cd4abd4f83d07e8c3b3936fea6"},
+    {"id":16108722323,"host":"Windows O2","bytes":896169,"sha256":"447e4a94ddf2dc813eca563727a7887d17273eea1f3ed9637c49f83730b97f9f"},
+    {"id":16105974604,"host":"Ubuntu O0","bytes":892218,"sha256":"48d427f967e99cc23c76bf909bca25a7870c3eb0908e5b8585f2f570aa221e83"},
+    {"id":16109260191,"host":"Ubuntu O2","bytes":877364,"sha256":"6242cdb72859580d7b2665374152344be46e0c0af154f8be050324f76332e6f7"}
+  ],
+  "independent_original_HTTP_reads": "PASS; 104 actual component queries per host, all-node/phase/face/column100-digit physics, exact packets and immutable request/control retry bytes",
+  "raw_data": "e3a5079dbd13a19a52d898504ad2f7c17e3a6123",
+  "prior_E12_raw_retained_once": "f8fbe82c8df0cee9f5de513f69e6e169a108428a",
+  "prior_E12_metadata_scope": "bb1febd74e075828b08f6d633376704552da896d",
+  "old_thermal_or_historical_runs": 0,
+  "whole_SWAP_energy_qualified": false,
+  "source_admission": "PENDING; composed current owner reads original data with zero compiler/model executions"
+}
