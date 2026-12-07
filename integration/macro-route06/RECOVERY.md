@@ -1,5 +1,14 @@
 # MACRO-ROUTE06: documentation scope and recovery
 
+**Documentation admitted:** PR1870, actual canonical merge
+`24dfb6d686fa1da04335c4a1406fa7e9bcfb6f2f`.
+See CANONICAL_ADMISSION_RECEIPT.json and CI_CUSTODY.json for exact C/S/M identities,
+the successful actual synthetic-merge documentation job and canceled automatic
+workflows. The public input contract remains a proposal; no executable macro1
+adapter or new physical qualification is admitted. VALIDATION.json retains the
+earlier actual clean candidate checkpoint. CI_LOGS.zip preserves the later
+actual C/S/M checks and original CI/censor records separately.
+
 Baseline: actual canonical `c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41`.
 Branch: `codex/macro-route06-contract`.
 
