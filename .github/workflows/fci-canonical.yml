@@ -121,7 +121,10 @@ jobs:
                git diff --quiet "$sixteen_source" HEAD -- src app reference tools tests; }; then
             ahl_exact=true
           fi
-          if [[ -f tests/nomacro_release06/verify.py ]]; then
+          if [[ -f tests/macro_mapping07/verify.py ]]; then
+            mkdir -p "$RUNNER_TEMP/modular-feedback"
+            python3 -B tests/macro_mapping07/verify.py --output "$RUNNER_TEMP/modular-feedback/macro-mapping07.json"
+          elif [[ -f tests/nomacro_release06/verify.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
             python3 -B tests/nomacro_release06/verify.py --output "$RUNNER_TEMP/modular-feedback/nomacro-release06-read" > "$RUNNER_TEMP/modular-feedback/nomacro-release06-admission.json"
           elif [[ -f tests/macro_integration05/verify.py ]]; then
@@ -233,6 +236,7 @@ jobs:
         with:
           name: current-native-admission-${{ github.sha }}
           path: |
+            ${{ runner.temp }}/modular-feedback/macro-mapping07.json
             ${{ runner.temp }}/modular-feedback/nomacro-release06-admission.json
             ${{ runner.temp }}/modular-feedback/macro-integration05-admission.json
             ${{ runner.temp }}/modular-feedback/mean7-snow-boundary69-admission.json

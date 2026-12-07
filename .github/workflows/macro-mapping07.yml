@@ -1,0 +1,64 @@
+name: Bounded macro source mapping07
+on:
+  pull_request:
+    paths:
+      - 'app/hybrid_water/macro_v5_*'
+      - 'src/adapter/mod_fmr_macropore_v5_*'
+      - 'tests/macro_mapping07/**'
+      - 'integration/macro-mapping07/**'
+      - '.github/workflows/macro-mapping07.yml'
+  push:
+    branches: [integration/f-ci-canonical]
+    paths:
+      - 'app/hybrid_water/macro_v5_*'
+      - 'src/adapter/mod_fmr_macropore_v5_*'
+      - 'tests/macro_mapping07/**'
+      - '.github/workflows/macro-mapping07.yml'
+permissions:
+  contents: read
+concurrency:
+  group: macro-mapping07-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  mapping:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 64
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /app/
+            /tests/macro_mapping07/
+            /tests/support/
+            /integration/macro-mapping07/
+            /.github/workflows/fci-canonical.yml
+            /mkdocs.yml
+            /reference/swap-4.3.1/projects/3.macroporeflow/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Current source and preserved local evidence
+        run: python3 -B tests/macro_mapping07/verify.py --output "$RUNNER_TEMP/mapping07-source.json"
+      - name: Prepare exact source inputs and independent original oracles
+        run: python3 -B tests/macro_mapping07/prepare.py "$RUNNER_TEMP/mapping07-prepared"
+      - name: Focused native mapping with hard20s per route
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -B tests/macro_mapping07/run.py --opt ${{ matrix.opt }} --build-dir "$RUNNER_TEMP/mapping07-build" --output "$RUNNER_TEMP/mapping07-result" --prepared "$RUNNER_TEMP/mapping07-prepared"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macro-mapping07-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/mapping07-source.json
+            ${{ runner.temp }}/mapping07-result/**
+            ${{ runner.temp }}/mapping07-prepared/oracle/**
+            ${{ runner.temp }}/mapping07-prepared/oracle-custody.json
+            ${{ runner.temp }}/mapping07-build/mapping.exe
