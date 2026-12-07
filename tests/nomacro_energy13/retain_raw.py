@@ -33,6 +33,8 @@ def retain(work,evidence):
     members={}
     for opt in ('O0','O2'):
         root=work/('energy13-'+opt+'-v1')
+        for required in ('RESULT.json','BUILD.json','reuse/RESULT.json','additional/RESULT.json'):
+            assert (root/required).is_file(),root/required
         for path in root.rglob('*'):
             if path.is_file():
                 assert '__pycache__' not in path.parts
