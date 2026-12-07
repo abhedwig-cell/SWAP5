@@ -1,0 +1,64 @@
+{
+  "code_C": "25f5d011ce5155e1b1421374906b8a93a7fb1d64",
+  "code_S": "facc8bd322ab6d62240256583ee308b63dd4e5e0",
+  "code_M": "39a596ecf9906f6b3e40fd824ee373e127ffdf54",
+  "accepted_original_archives": [
+    {
+      "record_commit": "c2972324a33ad5a44dd32e8badec789f74513091",
+      "record_path": "integration/macro-public08/CI_RECORD.json",
+      "archive_path": "integration/macro-public08/CI_RAW.zip",
+      "archive_sha256": "a5df0a0a2f675c1b3b6085888ba647e6da84b8ef4993cac76537e4415bfe6a94",
+      "archive_bytes": 7152949,
+      "original_artifacts": [
+        {
+          "id": 16067843890,
+          "sha256": "48e24b6b94dae4f250a48b0e10efe0a14325a0c3027bd1e1c91731963d90a7e6",
+          "bytes": 4977014
+        },
+        {
+          "id": 16068525621,
+          "sha256": "ba60dbfb09ed2c329b8a71219f9418229ada1a6262aff332c05992e36741211e",
+          "bytes": 2036295
+        }
+      ],
+      "selected_runs": [
+        47837935098,
+        47837934956,
+        47837935672
+      ],
+      "all_selected_success": true
+    },
+    {
+      "record_commit": "63871b78cf2f50de21b2ab3303d44a3159f42724",
+      "record_path": "integration/macro-public08/POSTIMAGE_CI_RECORD.json",
+      "archive_path": "integration/macro-public08/POSTIMAGE_CI_RAW.zip",
+      "archive_sha256": "8b16c3800ebde692cdf6603ba8bf39b6472f7eb3bfb5e1866a807b1a0f667d22",
+      "archive_bytes": 7076659,
+      "original_artifacts": [
+        {
+          "id": 16068709164,
+          "sha256": "4e348217eed921e28cf34a2bd800e3e574bd4c02a1d0c12a2e143fde4dfbe308",
+          "bytes": 4976997
+        },
+        {
+          "id": 16069212031,
+          "sha256": "7c3fdb33416b2d7a97841bdf3a59ca1f95978a5d22834eff4c19ed9f17b70f80",
+          "bytes": 2036215
+        }
+      ],
+      "selected_runs": [
+        47840920820,
+        47840921125
+      ],
+      "all_selected_success": true
+    }
+  ],
+  "local_original_archive": {
+    "commit": "39a596ecf9906f6b3e40fd824ee373e127ffdf54",
+    "path": "integration/macro-public08/PUBLIC_RAW.zip",
+    "sha256": "28675d6dbef2de965d44795d8579c96ee911814a6b4bcd0223645bf173d62e99"
+  },
+  "independent_readbacks": "Original outer ZIP digests and all368 original inner members verified; each complete native image decoded with CRC and independent water inventories",
+  "unselected_runs": "Actual terminal roles retained; cancellations are not PASS, missing or censored work remains UNKNOWN",
+  "preserved_first_CI_failure": "Old f56b... / f6e821... source retrieval failed before compilation; original decoded failed log and terminal job steps preserved in candidate CI_RAW.zip. Final isolated Actions retrieval changes no native source or predicate."
+}
