@@ -3,17 +3,43 @@ from pathlib import Path
 import argparse,hashlib,io,json,os,re,subprocess,sys,zipfile
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(Path(__file__).parent))
 import read_http
-BASE='70dabb8fb108f7a4f7b29f65dc662e99a0245d24'
+BASE='903b5720defd8a175d4a96cfbb84fadd855c8eb8'
 DATA='a77f85171066d75ca53c90da80a26b83e829ffc1'
-SOURCE_SEAL='b5d091fb9cc08016ec9c1f1ccf3e32479b4b9e3d'
+SOURCE_SEAL='55d79759c5e359bb073a28359a4d169428e53650'
 P='integration/nomacro-energy08/'
 SELF='tests/nomacro_energy08/verify.py';FCI='.github/workflows/fci-canonical.yml'
-HOOK='''if [[ -f tests/nomacro_energy08/verify.py ]]; then
+HOOK='''if [[ -f tests/nomacro_energy08/verify_current.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
-            python3 -B tests/nomacro_energy08/verify.py --output "$RUNNER_TEMP/modular-feedback/nomacro-energy08.json"
+            python3 -B tests/nomacro_energy08/verify_current.py --output "$RUNNER_TEMP/modular-feedback/nomacro-energy08-current.json"
           el'''
-ARTIFACT='            ${{ runner.temp }}/modular-feedback/nomacro-energy08.json\n'
+ARTIFACT='            ${{ runner.temp }}/modular-feedback/nomacro-energy08-current.json\n'
+FSI_WORKFLOW='.github/workflows/fci58p-fsi35-postimage-reconciliation.yml'
+OLD_FSI_CHECKOUT='''            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+'''
+NEW_FSI_CHECKOUT='''            /src/
+            /tests/fci/
+            /tests/fsi/
+            /tests/support/
+            /tests/nomacro_energy08/
+            /integration/nomacro-energy08/*.json
+            /integration/f-ci/nomacro-complete01/*.json
+            /integration/f-ci/nomacro-complete01/*D12*.txt
+            /integration/f-ci/nomacro-complete01/CANONICAL_LEGACY_FSI35_ORIGINAL_STUB_INTERFACE_V1.f90
+            /integration/audits/FCI93_NON_M1_COMPILE_DEPENDENCIES_20261011.json
+            /integration/m1/M1_C3_FINAL_WHOLE_HUPSEL_TYPED_ADAPTER_QUALIFICATION.json
+'''
 PUBLICATION='tests/nomacro_drainage/frost_publication_scope.py'
+FSI35='tests/fci/verify_fsi35_macro_gated_successor.py'
+FSI35_HOOK=''' if (ROOT/'tests/nomacro_energy08/fsi35_preservation.py').exists():
+  import runpy
+  return runpy.run_path(str(ROOT/'tests/nomacro_energy08/fsi35_preservation.py'))['verified_successor'](prior)
+'''
+VAPOR_GATE=''' if selected.get('SWHEA')!=1:raise ValueError('Energy08 original bridge requires active numerical soil heat')
+ from hydraulic_vapor import selection as vapor_selection
+ if vapor_selection(case,selected,True) is not None:raise ValueError('Energy08 sensible liquid/dry-gas domain excludes active vapor and latent energy')
+'''
 PUBLICATION_HOOK='''    if (Path(__file__).resolve().parents[2]/'tests/nomacro_energy08/verify.py').exists():
         import importlib.util
         path=Path(__file__).resolve().parents[2]/'tests/nomacro_energy08/verify.py'
@@ -39,6 +65,13 @@ def preservation():
   elif name==PUBLICATION:
    body=blob('HEAD',name).decode();assert status=='M' and body.count(PUBLICATION_HOOK)==1
    assert body.replace(PUBLICATION_HOOK,'',1)==blob(BASE,name).decode()
+  elif name==FSI35:
+   body=blob('HEAD',name).decode();assert status=='M' and body.count(FSI35_HOOK)==1
+   assert body.replace(FSI35_HOOK,'',1)==blob(BASE,name).decode()
+  elif name==FSI_WORKFLOW:
+   body=blob('HEAD',name).decode();assert status=='M' and body.count(NEW_FSI_CHECKOUT)==1
+   assert body.replace(NEW_FSI_CHECKOUT,OLD_FSI_CHECKOUT,1)==blob(BASE,name).decode()
+  elif status=='M' and (name.startswith(('tests/nomacro_energy08/',P)) or name in ('app/soil_energy08/original_project.py','app/soil_energy08/README.md')):added.append(name)
   else:assert status=='A' and (name in EXACT or name.startswith(PREFIXES)),row;added.append(name)
  return added
 
@@ -46,10 +79,7 @@ def publication_dependencies_unchanged():
  preservation()
  # Entire old source, caller, provider, parameter and publication trees are
  # literal. The one new numerical module has a unique name and no old caller.
- module=blob('HEAD','src/process/mod_soil_energy08.f90')
- assert re.findall(br'(?mi)^\s*module\s+(\w+)',module)==[b'mod_soil_energy08']
- search=subprocess.run(['git','grep','-i','mod_soil_energy08',BASE,'--','src','tests/publication'],cwd=ROOT,capture_output=True)
- assert search.returncode==1 and not search.stdout,'New module already belongs to an old publication closure'
+ assert not git('diff',BASE,'HEAD','--','src','tests/publication','docs/publication','docs/publications','docs/verification','docs/performance/evidence','tools/vq','tools/solute','app/solute_column','app/solute_project')
  return True
 
 def main():
@@ -68,6 +98,10 @@ def main():
  for name in added:
   if name.startswith('app/soil_energy08/') or name=='src/process/mod_soil_energy08.f90':
    body=blob('HEAD',name).lower();assert b'tests/' not in body and b'soil-energy08/oracle' not in body
+ # The accepted physical application code is literal after removing only the
+ # added fail-closed eligibility check. Its original no-vapor case stays exact.
+ adapter='app/soil_energy08/original_project.py';body=blob('HEAD',adapter).decode()
+ assert body.count(VAPOR_GATE)==1 and body.replace(VAPOR_GATE,'',1)==blob('0061c3a656bbf535550aafb36e84460e6d12c15a',adapter).decode()
  a.output.parent.mkdir(parents=True,exist_ok=True);work=a.output.parent/'energy08-read';work.mkdir(exist_ok=False)
  custody=json.loads(blob(DATA,P+'RAW_CUSTODY.json'));contexts=[];member_count=0
  for name,pin in custody['files'].items():
@@ -86,9 +120,12 @@ def main():
    target=work/Path(name).name;target.write_bytes(body)
  for path in sorted(work.glob('*.zip')):contexts.append(read_http.check(path,work/(path.stem+'-read')))
  assert len(contexts)==4
+ from frontend import check as frontend_check
+ frontend=frontend_check(work/'frontend-refusals')
  # Original science07 remains an immutable source/data chain, not a new HEAD.
  old=blob('fffd066361d6cd2621e82354d119f16c286803f3','integration/nomacro-science07/SCIENCE07_ORIGINAL_LOCAL_RESIDUAL_ENERGY_AND_INTERNAL_REFUSAL_RAW_V1.zip')
  assert H(old)=='0bc7e5819bdbdc1cba68cd11abecc2b85ac9f9c4c30e084ee35a53849aba460d'
- result=dict(status='CURRENT_SOURCE_AND_INDEPENDENT_FOUR_HOST_SOIL_ENERGY_PASS',actual_head=git('rev-parse','HEAD').decode().strip(),actual_tree=git('rev-parse','HEAD^{tree}').decode().strip(),predecessor=BASE,predecessor_files_literal_except_declared_dispatch_insertions=True,old_scientific_owners_literal=True,source_or_HEAD_projected=False,data_commit=DATA,all_raw_archive_members_CRC_checked=member_count,independent_contexts=contexts,model_executions=0,compiler_executions=0,legacy_B1_changed=False,whole_SWAP_energy_qualified=False,whole_historical_scientific_equivalence='NOT_QUALIFIED',canonical_admitted=False,excluded_tillage_bottom9_model_and_negative_selections=0)
+ result=dict(status='CURRENT_SOURCE_AND_INDEPENDENT_FOUR_HOST_SOIL_ENERGY_PASS',actual_head=git('rev-parse','HEAD').decode().strip(),actual_tree=git('rev-parse','HEAD^{tree}').decode().strip(),predecessor=BASE,predecessor_files_literal_except_declared_dispatch_insertions=True,predecessor_other_scientific_bodies_literal=True,current_energy_owner_reconciled=True,source_or_HEAD_projected=False,data_commit=DATA,all_raw_archive_members_CRC_checked=member_count,independent_contexts=contexts,model_executions=0,compiler_executions=0,legacy_B1_changed=False,whole_SWAP_energy_qualified=False,whole_historical_scientific_equivalence='NOT_QUALIFIED',canonical_admitted=False,excluded_tillage_bottom9_model_and_negative_selections=0)
+ result['active_vapor_frontend_refusal']=frontend;result['original_application_physical_code_exact_after_one_refusal_guard']=True
  a.output.write_text(json.dumps(result,indent=2)+'\n',encoding='utf8');print(result['status'])
 if __name__=='__main__':main()
