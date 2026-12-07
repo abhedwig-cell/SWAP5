@@ -1,0 +1,20 @@
+{
+  "work_unit": "SWAP5-NOMACRO-ENERGY09",
+  "baseline": "d56e57b62c218df6970e6278a3e38158d3a899a8",
+  "scope": "Enforce the existing cumulative E08 soil energy criterion at public acceptance and carry its origin across native restart",
+  "implemented": false,
+  "tested": false,
+  "qualified": false,
+  "canonical_admitted": false,
+  "physics_changed": false,
+  "whole_historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_tillage_bottom9_model_and_negative_selections": 0,
+  "next_action": "Implement independent no-solve physical ledger, guarded transaction adapter and retained four-host trace/negative/cold/publication tests before admission",
+  "test_selection": {
+    "A": "Exact unchanged E08 src/app/reference and original four-host raw archive identity; no repeated model periods",
+    "B": "Actual request/result replay, all physical ledgers and cumulative prefixes versus retained independent E08-REF; split/native continuity and compensating local errors, missing donor/domain/clock/state/ledger tampering controls",
+    "C": "Real native publication and prepare/discard/retry/recovery, select a bounded new process execution only if retained original process/native evidence cannot cover changed adapter behavior",
+    "expected_seconds": 120,
+    "new_model_periods_selected": 0
+  }
+}
