@@ -11,14 +11,24 @@ H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def native(path):
  with zipfile.ZipFile(path) as z:return {k:z.read(k) for k in model.host.CHECKPOINT_FILES}
 
-def qualification(bundle,case,forcing,out):
- out.mkdir(exist_ok=False);result=dict(status='RUNNING',source=__import__('subprocess').check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),events=[],whole_SWAP_energy_qualified=False,excluded_tillage_bottom9_model_and_negative_selections=0)
+def qualification(bundle,case,forcing,out,*,resume=False):
+ out.mkdir(exist_ok=resume)
+ if resume:(out/'PREVIOUS_RESULT.json').write_bytes((out/'RESULT.json').read_bytes())
+ result=dict(status='RUNNING',source=__import__('subprocess').check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),reused_completed_application_runs=resume,events=[],whole_SWAP_energy_qualified=False,excluded_tillage_bottom9_model_and_negative_selections=0)
+ def execute(folder,days,**kwargs):
+  if resume and folder.exists():
+   assert json.loads((folder/'BINDING.json').read_text())==model.identity(bundle,case,forcing)
+   assert len((folder/'daily.jsonl').read_text().splitlines())==days-kwargs.get('restart_day',0)
+   with zipfile.ZipFile(folder/f'accepted-column-1-day-{days}.zip') as z:
+    m=json.loads(z.read('checkpoint.json'));assert m['binding']==model.identity(bundle,case,forcing)
+    assert m['files']=={n:hashlib.sha256(z.read(n)).hexdigest() for n in model.host.CHECKPOINT_FILES}
+  else:model.run(bundle,case,forcing,folder,days,**kwargs)
  def save():(out/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
  def passed(name,details=True):result['events'].append(dict(name=name,result=details));save();print(name,'PASS',flush=True)
  save()
- model.run(bundle,case,forcing,out/'full',6);passed('full_energy',audit(out/'full/original/energy08-trace.txt'))
+ execute(out/'full',6);passed('full_energy',audit(out/'full/original/energy08-trace.txt'))
  origin=out/'full/accepted-column-1-day-3.zip';before=H(origin)
- model.run(bundle,case,forcing,out/'cold',6,restart=origin,restart_day=3)
+ execute(out/'cold',6,restart=origin,restart_day=3)
  all_frames=list(frames(out/'full/original/energy08-trace.txt'))
  a=[x for x in all_frames if x[0]>=all_frames[0][0]+3-1e-8];b=list(frames(out/'cold/original/energy08-trace.txt'))
  assert a==b,'Complete actual thermal requests/results differ after cold restart'
