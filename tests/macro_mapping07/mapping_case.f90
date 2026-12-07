@@ -1,5 +1,5 @@
 program mapping_case
- use,intrinsic::iso_fortran_env,only:int64,real64
+ use,intrinsic::iso_fortran_env,only:int64,real64,output_unit
  use mod_fmr_macropore_v5_input_mapping
  use mod_fmr_macropore_v5_forcing_mapping
  implicit none
@@ -8,12 +8,16 @@ program mapping_case
  character(1024)::material,crop,weather,rain(2),output,mode
  integer::s,u
  integer(int64)::expected_id
+ logical::integrity
  character(40)::id_word
  real(real64)::inventory
  call get_command_argument(1,mode);call get_command_argument(2,material);call get_command_argument(3,crop)
  call get_command_argument(4,weather);call get_command_argument(5,rain(1));call get_command_argument(6,rain(2))
  call get_command_argument(7,output)
  call get_command_argument(8,id_word);read(id_word,*)expected_id
+ write(*,*)'MAPPING_BEFORE_INTEGRITY';flush(output_unit)
+ integrity=mapping_packet_integrity(trim(material))
+ write(*,*)'MAPPING_AFTER_INTEGRITY',integrity;flush(output_unit)
  call read_source_bound_v5_material(trim(material),expected_id,m,s)
   if(s/=0)print *,'MATERIAL_MAPPING_STATUS',s
  if(trim(mode)=='material-refusal')then

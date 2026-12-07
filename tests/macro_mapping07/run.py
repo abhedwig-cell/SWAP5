@@ -27,7 +27,9 @@ def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def main():
     p=argparse.ArgumentParser();p.add_argument('--opt',choices=['O0','O2'],required=True)
     p.add_argument('--build-dir',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--prepared',type=Path,required=True);a=p.parse_args()
+    p.add_argument('--prepared',type=Path,required=True)
+    p.add_argument('--reuse-build',type=Path,help='Exact unchanged component objects only; new adapters and driver always rebuilt')
+    a=p.parse_args()
     build=a.build_dir.resolve();out=a.output.resolve();prepared=a.prepared.resolve()
     for folder in (build,out):
         assert ROOT not in folder.parents and folder!=ROOT
@@ -59,9 +61,24 @@ def main():
     probe='tests/macro_mapping07/mapping_case.f90';ordered,direct=dep.strict_closure(ROOT,[probe],[probe])
     flags=['-'+a.opt,'-std=f2008','-ffree-line-length-none','-ffp-contract=off','-I'+str(build),'-J'+str(build)]
     if a.opt=='O0':flags+=['-g','-fcheck=all','-ffpe-trap=invalid,zero,overflow']
+    prior=None
+    if a.reuse_build:
+        prior=json.loads(a.reuse_build.read_text());assert prior['compiler_sha256']==sha(fc) and prior['optimization']==a.opt
+        assert prior['link']['returncode']==0
+        old_build=Path(prior['link']['argv'][-1]).parent
+        previous={x['source']:x for x in prior['compile']}
+        assert [f for f in prior['flags'] if not f.startswith(('-I','-J'))]==[f for f in flags if not f.startswith(('-I','-J'))]
+        flags+=['-I'+str(old_build)]
+        r['reused_build_receipt_sha256']=sha(a.reuse_build)
+        r['reused_module_images']={p.name:sha(p) for p in old_build.glob('*.mod')}
     objects=[]
     for i,source in enumerate(ordered):
         obj=build/(str(i).zfill(3)+'-'+source.stem+'.o')
+        name=source.relative_to(ROOT).as_posix()
+        if prior and name.startswith('src/') and name not in ('src/adapter/mod_fmr_macropore_v5_input_mapping.f90','src/adapter/mod_fmr_macropore_v5_forcing_mapping.f90'):
+            old=previous[name];assert old['source_sha256']==sha(source)
+            original=old_build/obj.name;assert sha(original)==old['object_sha256']
+            r['compile'].append(dict(old,reused_object=str(original),reused_component_only=True));objects.append(original);persist();continue
         c=command([fc,*flags,'-c',source,'-o',obj]);row=dict(source=source.relative_to(ROOT).as_posix(),source_sha256=sha(source),command=c)
         r['compile'].append(row);persist();assert c['returncode']==0,c
         row.update(object_sha256=sha(obj));objects.append(obj)
