@@ -51,7 +51,7 @@ def qualify(output,opt,reuse=False,resume=False,energy12=False):
                 d=output/(name+'-v2')
             if d.exists():
                 assert original_link is not None
-                if label!='none':assert b'ACTUAL_B1_MUTATION_MANAGED_REFUSAL_PHYSICAL_AND_INPUT_BYTES_EXACT_VALID_RETRY_PASS' in (d/'stdout').read_bytes()
+                if label not in ('none','advective'):assert b'ACTUAL_B1_MUTATION_MANAGED_REFUSAL_PHYSICAL_AND_INPUT_BYTES_EXACT_VALID_RETRY_PASS' in (d/'stdout').read_bytes()
                 else:assert (d/'DIRECT_CONTROL_STATE.bin').exists()
                 return d
         d.mkdir(exist_ok=False)
@@ -86,6 +86,14 @@ def qualify(output,opt,reuse=False,resume=False,energy12=False):
             for name in files:assert (parent/name).read_bytes()==(current/name).read_bytes(),(top,bottom,name)
             physical(current,1)
             preservation[f'{top}-{bottom}']={name:H((current/name).read_bytes()) for name in files}
+    for top in (3,4):
+        parent=execute(f'parent-{top}-2-advective','parent',top,2,'advective')
+        current=execute(f'checked-{top}-2-advective','checked',top,2,'advective')
+        files=['DIRECT_CONTROL_STATE.bin','CONTROL_VALUES.txt','energy08-trace.txt','energy11-bottom.txt',
+          'energy10-boundary.txt' if top==3 else 'energy12-constraint.txt']
+        for name in files:assert (parent/name).read_bytes()==(current/name).read_bytes(),(top,name)
+        physical(current,1)
+        preservation[f'{top}-2-advective']={name:H((current/name).read_bytes()) for name in files}
     disabled={}
     for top in (1,2,3,4):
         for bottom in (1,2):

@@ -45,6 +45,13 @@ program thermal_rollback
  tsoil=10d0;heacon=100d0;heacap=0d0;tetop=12d0;tebot=8d0
  nrlevs=1;qdra=0d0;qssdi=0d0;q=0d0;qrot=0d0;qimmob=0d0
  ssnow=0d0;rfcp=1d0;tav=15d0;t1900=1.5d0;dt=.01d0
+ if(trim(label)=='advective')then
+  q(1:4)=-[.1d0,.08d0,.04d0,.02d0]
+  qssdi(2)=.02d0;qdra(1,3)=.01d0;qrot(1)=.01d0;qrot(2)=-.005d0
+  do i=1,numnod
+   theta(i)=thetm1(i)+dt*(-q(i)+q(i+1)+qssdi(i)-sum(qdra(1:nrlevs,i))-qrot(i))/dz(i)
+  end do
+ end if
  swtopbhea=top;swbotbhea=bottom
  ntgtoptab=5;ntemtoptab=5;ntembottab=5
  tgtoptab=0d0;temtoptab=0d0;tembottab=0d0
@@ -83,7 +90,7 @@ program thermal_rollback
  write(u,*)ipos_qtop,ipos_tetop,ipos_tebot
  close(u)
  if(trim(mode)=='parent')stop
- if(trim(label)=='none')stop
+ if(trim(label)=='none'.or.trim(label)=='advective')stop
  call restore()
  ! Change only trial inputs, then verify every such byte remains unchanged.
  select case(trim(label))
