@@ -1,0 +1,10 @@
+{
+  "original": "tests/macro_core/verify_portable_ci.py",
+  "original_sha256": "74443d7b3382a2e1fedffafd08e4b5e412b734a2d425349b0f878dac4dba0c4f",
+  "derived": "tests/macro_integration05/inherited_portable.py",
+  "change": "Only exact immutable Git source reads are batched and the path/sha import is local; all original archive, compile, input, scientific observation and native checks remain literal.",
+  "old_read_function": "@functools.lru_cache(maxsize=None)\ndef source_blob(source,path):\n # Immutable Git object identity is shared across host/optimization receipts.\n # Every receipt still checks its own actual compiled hash against these bytes.\n return subprocess.check_output(['git','show',source+':'+path],cwd=ROOT)\n",
+  "new_read_function": "_SOURCE={}\ndef source_blob(source,path):\n # Pure immutable-object batch read, never a changed HEAD or Git namespace.\n # Source and every requested object retain their actual original identities.\n if source not in _SOURCE:\n  assert re.fullmatch('[0-9a-f]{40}',source)\n  names=subprocess.check_output(['git','ls-tree','-r','--name-only','-z',source,'--','src','tests/macro_core','tests/fapp','tests/fsi'],cwd=ROOT).split(b'\\0')\n  names=[n.decode()for n in names if n]\n  raw=subprocess.run(['git','cat-file','--batch'],input=b''.join((source+':'+p+'\\n').encode()for p in names),cwd=ROOT,capture_output=True,check=True).stdout\n  at=0;values={}\n  for name in names:\n   end=raw.index(b'\\n',at);oid,kind,size=raw[at:end].split();assert kind==b'blob';size=int(size);body=raw[end+1:end+1+size]\n   assert hashlib.sha1(b'blob '+str(size).encode()+b'\\0'+body).hexdigest()==oid.decode()\n   assert raw[end+1+size:end+2+size]==b'\\n';at=end+2+size;values[name]=body\n  assert at==len(raw);_SOURCE[source]=values\n return _SOURCE[source][path]\n",
+  "source_or_HEAD_projected": false,
+  "old_owner_bodies_modified": false
+}
