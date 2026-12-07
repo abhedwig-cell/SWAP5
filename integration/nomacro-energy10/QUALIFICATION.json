@@ -1,0 +1,507 @@
+{
+  "status": "BOUNDED_TOP_FLUX_FOUR_HOST_PHYSICS_NATIVE_AND_CUMULATIVE_QUALIFIED",
+  "original_scientific_source": "46a19d7db9cc8b4164894824e7464665a5b56ca6",
+  "original_scientific_run": 47893333342,
+  "actual_independent_readers": [
+    {
+      "status": "ORIGINAL_HTTP_TOP_FLUX_SOURCE_INPUT_NATIVE_AND_INDEPENDENT_FULL_ENERGY_PASS",
+      "artifact_sha256": "2480ece5f063791909c9278c09a64a1b91b631e0509af959ef3c52e5c330942d",
+      "actual_source": "46a19d7db9cc8b4164894824e7464665a5b56ca6",
+      "optimization": "O0",
+      "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+      "all_ten_inputs_exact": true,
+      "all_unmodified_original_carrier_bytes_bound": true,
+      "controlled_boundary_not_measured_field_data": true,
+      "independent_traces": {
+        "full": {
+          "energy": {
+            "status": "PASS",
+            "frames": 106,
+            "actual_source_auditor": "e7a74921b4f4a2a190509ad6cbc316d23a63730c",
+            "trace_sha256": "34d10d51b5f4849c01d49e5af12e399ad893faaf71e407067353d60aaa12d845",
+            "start": 37256.0,
+            "end": 37259.00000000002,
+            "max_cell_J_cm2": "4.116886459375531551425249538604253767940063600025354157451339353307305180601366175486519579629E-13",
+            "max_column_J_cm2": "1.55424399234508992138455433622561425438023773249753298051231415107719898805111034832435872464480000E-12",
+            "max_temperature_error_K": "2.826341034591449477760775531840435532519371702036073142558173597831292884130545689466E-14",
+            "max_cumulative_J_cm2": "1.77912634741081599583487882563627781001735750628052513623218898194616926182086187104320E-11",
+            "final_cumulative_J_cm2": "-1.72099019779145430653465446913097839816900885067443700374429054857268910185302809135368E-11",
+            "storage_change_J_cm2": "122.323812728928809459272827461107381890667978399246565343785997534300357697610022159114457997797133",
+            "external_energy_J_cm2": "122.3238127289460193612507420041727284353592881832282554322927419043378006030957490501329882787106698",
+            "daily": {
+              "0": {
+                "frames": 55,
+                "residual_J_cm2": "-4.925854091438937709361297615295253336379022109413308265779091751426715674309917245966873534259141544E-12"
+              },
+              "1": {
+                "frames": 26,
+                "residual_J_cm2": "-4.85437685424442228339543582628681703583232722060729741100311910006574974935980399532129122457888000E-12"
+              },
+              "2": {
+                "frames": 25,
+                "residual_J_cm2": "-7.42967103223118307258981124972771360947873917672376436066069463423442559486055967225456794643819600E-12"
+              }
+            },
+            "activity": {
+              "water_face": 3604,
+              "water_in": 0,
+              "water_out": 1378,
+              "gas_in": 2134,
+              "gas_out": 5,
+              "contact": 0
+            },
+            "reference": "E08-REF-v1; fixed liquid/gas soil volume only",
+            "whole_SWAP_energy_qualified": false
+          },
+          "boundary": {
+            "status": "INDEPENDENT_ORIGINAL_TABLE_GC_UNITS_CURSOR_AND_ACCEPTED_CACHE_PASS",
+            "frames": 106,
+            "max_heat_amount_error_J_cm2": "3.28011040552758238570733247081040205207624325239411636025434840465535288176311830809E-16",
+            "max_cache_error_K": "8.8182886255452708574763402106118696143908538197041483314938637656993848644707418728E-16",
+            "positive_and_negative_flux": true,
+            "original_positions": [
+              1,
+              3,
+              5
+            ]
+          }
+        },
+        "cold": {
+          "energy": {
+            "status": "PASS",
+            "frames": 51,
+            "actual_source_auditor": "e7a74921b4f4a2a190509ad6cbc316d23a63730c",
+            "trace_sha256": "c3583d03c4e30695b5e4919c1ce459d94f86b3574e18985458f568683610a0a2",
+            "start": 37257.0,
+            "end": 37259.00000000002,
+            "max_cell_J_cm2": "4.116886459375531551425249538604253767940063600025354157451339353307305180601366175486519579629E-13",
+            "max_column_J_cm2": "1.55424399234508992138455433622561425438023773249753298051231415107719898805111034832435872464480000E-12",
+            "max_temperature_error_K": "2.691843200592023248597296462085559119787115444247145673136925156446437567234114713188E-14",
+            "max_cumulative_J_cm2": "1.286540938266922224898749064106752476379455295339194309654279806803497694389870146446819E-11",
+            "final_cumulative_J_cm2": "-1.228404788647560535598524707601453064531106639733106177166381373430017534422036366757302E-11",
+            "storage_change_J_cm2": "59.910053535372218609726575807105518000144671468836075580565023274750797033299971173862309978491908",
+            "external_energy_J_cm2": "59.91005353538450265761305141246150324722068599948138664696235433652246084703427134920653034215948102",
+            "daily": {
+              "0": {
+                "frames": 26,
+                "residual_J_cm2": "-4.85437685424442228339543582628681703583232722060729741100311910006574974935980399532129122457888000E-12"
+              },
+              "1": {
+                "frames": 25,
+                "residual_J_cm2": "-7.42967103223118307258981124972771360947873917672376436066069463423442559486055967225456794643819600E-12"
+              }
+            },
+            "activity": {
+              "water_face": 1734,
+              "water_in": 0,
+              "water_out": 663,
+              "gas_in": 1118,
+              "gas_out": 4,
+              "contact": 0
+            },
+            "reference": "E08-REF-v1; fixed liquid/gas soil volume only",
+            "whole_SWAP_energy_qualified": false
+          },
+          "boundary": {
+            "status": "INDEPENDENT_ORIGINAL_TABLE_GC_UNITS_CURSOR_AND_ACCEPTED_CACHE_PASS",
+            "frames": 51,
+            "max_heat_amount_error_J_cm2": "3.28011040552758238570733247081040205207624325239411636025434840465535288176311830809E-16",
+            "max_cache_error_K": "8.6608528817018315595166283751251661250354037037757191498915902112859078300461464645E-16",
+            "positive_and_negative_flux": true,
+            "original_positions": [
+              1,
+              3,
+              5
+            ]
+          }
+        }
+      },
+      "whole_native_every_frame_boundary_cache_and_public_ledger_cold_exact": true,
+      "discard_direct_retry_exact": true,
+      "model_executions": 0,
+      "compiler_executions": 0,
+      "whole_historical_scientific_equivalence": "NOT_QUALIFIED",
+      "canonical_admitted": false,
+      "excluded_tillage_bottom9_model_and_negative_selections": 0,
+      "actual_reader_source": "e7a74921b4f4a2a190509ad6cbc316d23a63730c"
+    },
+    {
+      "status": "ORIGINAL_HTTP_TOP_FLUX_SOURCE_INPUT_NATIVE_AND_INDEPENDENT_FULL_ENERGY_PASS",
+      "artifact_sha256": "98de7c0194d7afac1222de341acaba2e6da8a96a4153c89673fc0c6a51fff52e",
+      "actual_source": "46a19d7db9cc8b4164894824e7464665a5b56ca6",
+      "optimization": "O2",
+      "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+      "all_ten_inputs_exact": true,
+      "all_unmodified_original_carrier_bytes_bound": true,
+      "controlled_boundary_not_measured_field_data": true,
+      "independent_traces": {
+        "full": {
+          "energy": {
+            "status": "PASS",
+            "frames": 106,
+            "actual_source_auditor": "e7a74921b4f4a2a190509ad6cbc316d23a63730c",
+            "trace_sha256": "34d10d51b5f4849c01d49e5af12e399ad893faaf71e407067353d60aaa12d845",
+            "start": 37256.0,
+            "end": 37259.00000000002,
+            "max_cell_J_cm2": "4.116886459375531551425249538604253767940063600025354157451339353307305180601366175486519579629E-13",
+            "max_column_J_cm2": "1.55424399234508992138455433622561425438023773249753298051231415107719898805111034832435872464480000E-12",
+            "max_temperature_error_K": "2.826341034591449477760775531840435532519371702036073142558173597831292884130545689466E-14",
+            "max_cumulative_J_cm2": "1.77912634741081599583487882563627781001735750628052513623218898194616926182086187104320E-11",
+            "final_cumulative_J_cm2": "-1.72099019779145430653465446913097839816900885067443700374429054857268910185302809135368E-11",
+            "storage_change_J_cm2": "122.323812728928809459272827461107381890667978399246565343785997534300357697610022159114457997797133",
+            "external_energy_J_cm2": "122.3238127289460193612507420041727284353592881832282554322927419043378006030957490501329882787106698",
+            "daily": {
+              "0": {
+                "frames": 55,
+                "residual_J_cm2": "-4.925854091438937709361297615295253336379022109413308265779091751426715674309917245966873534259141544E-12"
+              },
+              "1": {
+                "frames": 26,
+                "residual_J_cm2": "-4.85437685424442228339543582628681703583232722060729741100311910006574974935980399532129122457888000E-12"
+              },
+              "2": {
+                "frames": 25,
+                "residual_J_cm2": "-7.42967103223118307258981124972771360947873917672376436066069463423442559486055967225456794643819600E-12"
+              }
+            },
+            "activity": {
+              "water_face": 3604,
+              "water_in": 0,
+              "water_out": 1378,
+              "gas_in": 2134,
+              "gas_out": 5,
+              "contact": 0
+            },
+            "reference": "E08-REF-v1; fixed liquid/gas soil volume only",
+            "whole_SWAP_energy_qualified": false
+          },
+          "boundary": {
+            "status": "INDEPENDENT_ORIGINAL_TABLE_GC_UNITS_CURSOR_AND_ACCEPTED_CACHE_PASS",
+            "frames": 106,
+            "max_heat_amount_error_J_cm2": "3.28011040552758238570733247081040205207624325239411636025434840465535288176311830809E-16",
+            "max_cache_error_K": "8.8182886255452708574763402106118696143908538197041483314938637656993848644707418728E-16",
+            "positive_and_negative_flux": true,
+            "original_positions": [
+              1,
+              3,
+              5
+            ]
+          }
+        },
+        "cold": {
+          "energy": {
+            "status": "PASS",
+            "frames": 51,
+            "actual_source_auditor": "e7a74921b4f4a2a190509ad6cbc316d23a63730c",
+            "trace_sha256": "c3583d03c4e30695b5e4919c1ce459d94f86b3574e18985458f568683610a0a2",
+            "start": 37257.0,
+            "end": 37259.00000000002,
+            "max_cell_J_cm2": "4.116886459375531551425249538604253767940063600025354157451339353307305180601366175486519579629E-13",
+            "max_column_J_cm2": "1.55424399234508992138455433622561425438023773249753298051231415107719898805111034832435872464480000E-12",
+            "max_temperature_error_K": "2.691843200592023248597296462085559119787115444247145673136925156446437567234114713188E-14",
+            "max_cumulative_J_cm2": "1.286540938266922224898749064106752476379455295339194309654279806803497694389870146446819E-11",
+            "final_cumulative_J_cm2": "-1.228404788647560535598524707601453064531106639733106177166381373430017534422036366757302E-11",
+            "storage_change_J_cm2": "59.910053535372218609726575807105518000144671468836075580565023274750797033299971173862309978491908",
+            "external_energy_J_cm2": "59.91005353538450265761305141246150324722068599948138664696235433652246084703427134920653034215948102",
+            "daily": {
+              "0": {
+                "frames": 26,
+                "residual_J_cm2": "-4.85437685424442228339543582628681703583232722060729741100311910006574974935980399532129122457888000E-12"
+              },
+              "1": {
+                "frames": 25,
+                "residual_J_cm2": "-7.42967103223118307258981124972771360947873917672376436066069463423442559486055967225456794643819600E-12"
+              }
+            },
+            "activity": {
+              "water_face": 1734,
+              "water_in": 0,
+              "water_out": 663,
+              "gas_in": 1118,
+              "gas_out": 4,
+              "contact": 0
+            },
+            "reference": "E08-REF-v1; fixed liquid/gas soil volume only",
+            "whole_SWAP_energy_qualified": false
+          },
+          "boundary": {
+            "status": "INDEPENDENT_ORIGINAL_TABLE_GC_UNITS_CURSOR_AND_ACCEPTED_CACHE_PASS",
+            "frames": 51,
+            "max_heat_amount_error_J_cm2": "3.28011040552758238570733247081040205207624325239411636025434840465535288176311830809E-16",
+            "max_cache_error_K": "8.6608528817018315595166283751251661250354037037757191498915902112859078300461464645E-16",
+            "positive_and_negative_flux": true,
+            "original_positions": [
+              1,
+              3,
+              5
+            ]
+          }
+        }
+      },
+      "whole_native_every_frame_boundary_cache_and_public_ledger_cold_exact": true,
+      "discard_direct_retry_exact": true,
+      "model_executions": 0,
+      "compiler_executions": 0,
+      "whole_historical_scientific_equivalence": "NOT_QUALIFIED",
+      "canonical_admitted": false,
+      "excluded_tillage_bottom9_model_and_negative_selections": 0,
+      "actual_reader_source": "e7a74921b4f4a2a190509ad6cbc316d23a63730c"
+    },
+    {
+      "status": "ORIGINAL_HTTP_TOP_FLUX_SOURCE_INPUT_NATIVE_AND_INDEPENDENT_FULL_ENERGY_PASS",
+      "artifact_sha256": "dcf9968958ae39a51e7e4c17143bf1c8c787bad1a39912cfde40cea5faabad9a",
+      "actual_source": "46a19d7db9cc8b4164894824e7464665a5b56ca6",
+      "optimization": "O0",
+      "compiler_sha256": "529504042a6630c71ba022c55258f6ee99af068800eb5bfb69979b247e43a5b4",
+      "all_ten_inputs_exact": true,
+      "all_unmodified_original_carrier_bytes_bound": true,
+      "controlled_boundary_not_measured_field_data": true,
+      "independent_traces": {
+        "full": {
+          "energy": {
+            "status": "PASS",
+            "frames": 106,
+            "actual_source_auditor": "e7a74921b4f4a2a190509ad6cbc316d23a63730c",
+            "trace_sha256": "805ac07436dc498d2fa7670c38712e22b7fb8fc673b68f9156a6c882815caf5f",
+            "start": 37256.0,
+            "end": 37259.00000000002,
+            "max_cell_J_cm2": "3.859623638434206114465838775355700484132153417863715458259248726651053385880576752771167456377E-13",
+            "max_column_J_cm2": "1.45841061935782998246495712552695722303757812475732877837750142291938932369330452811000861807500000E-12",
+            "max_temperature_error_K": "4.012274838586437511822569034574456431491583254385257282302276808783362558974232284188E-14",
+            "max_cumulative_J_cm2": "2.42900922239974642016891382020041348469118791380290598375876103934067449343878941534617E-11",
+            "final_cumulative_J_cm2": "-2.42900922239974642016891382020041348469118791380290598375876103934067449343878941534617E-11",
+            "storage_change_J_cm2": "122.323812728921064708096962926601121896774124592648570243297409879896001250516615314072190624907115",
+            "external_energy_J_cm2": "122.3238127289453548003209603908028110349761287274954821224354389397335888609100220590065785190605767",
+            "daily": {
+              "0": {
+                "frames": 55,
+                "residual_J_cm2": "-7.110389300466912122468383737137251441334684295558494349800271813503007020036528500954858999567572696E-12"
+              },
+              "1": {
+                "frames": 26,
+                "residual_J_cm2": "-8.51458213363491368630429948041045508223808832087594055036069872375725865733815036704011040428768000E-12"
+              },
+              "2": {
+                "frames": 25,
+                "residual_J_cm2": "-8.66512078989563839291645498445642832333910652159462493742663985614647925701321528547425953026432600E-12"
+              }
+            },
+            "activity": {
+              "water_face": 3604,
+              "water_in": 0,
+              "water_out": 1378,
+              "gas_in": 2134,
+              "gas_out": 5,
+              "contact": 0
+            },
+            "reference": "E08-REF-v1; fixed liquid/gas soil volume only",
+            "whole_SWAP_energy_qualified": false
+          },
+          "boundary": {
+            "status": "INDEPENDENT_ORIGINAL_TABLE_GC_UNITS_CURSOR_AND_ACCEPTED_CACHE_PASS",
+            "frames": 106,
+            "max_heat_amount_error_J_cm2": "3.28011040552758238570733247081040205207624325239411636025434840465535288176311830809E-16",
+            "max_cache_error_K": "8.8182886255452708574763402106118696143908538197041483314938637656993848644707418728E-16",
+            "positive_and_negative_flux": true,
+            "original_positions": [
+              1,
+              3,
+              5
+            ]
+          }
+        },
+        "cold": {
+          "energy": {
+            "status": "PASS",
+            "frames": 51,
+            "actual_source_auditor": "e7a74921b4f4a2a190509ad6cbc316d23a63730c",
+            "trace_sha256": "d8f2f207d07874872a562421cb9b9765466d728e87c9811df3275f58e1219e43",
+            "start": 37257.0,
+            "end": 37259.00000000002,
+            "max_cell_J_cm2": "3.859623638434206114465838775355700484132153417863715458259248726651053385880576752771167456377E-13",
+            "max_column_J_cm2": "1.45841061935782998246495712552695722303757812475732877837750142291938932369330452811000861807500000E-12",
+            "max_temperature_error_K": "4.012274838586437511822569034574456431491583254385257282302276808783362558974232284188E-14",
+            "max_cumulative_J_cm2": "1.717970292353055207922075446486688340557719484247056548778733857990373791435136565250957E-11",
+            "final_cumulative_J_cm2": "-1.717970292353055207922075446486688340557719484247056548778733857990373791435136565250957E-11",
+            "storage_change_J_cm2": "59.910053535367058859023436573015567485784365633047581516505185202960597083880517591078769520976714",
+            "external_energy_J_cm2": "59.91005353538423856194696712509478824024923251645315871134765576844838442246042132899312088662922357",
+            "daily": {
+              "0": {
+                "frames": 26,
+                "residual_J_cm2": "-8.51458213363491368630429948041045508223808832087594055036069872375725865733815036704011040428768000E-12"
+              },
+              "1": {
+                "frames": 25,
+                "residual_J_cm2": "-8.66512078989563839291645498445642832333910652159462493742663985614647925701321528547425953026432600E-12"
+              }
+            },
+            "activity": {
+              "water_face": 1734,
+              "water_in": 0,
+              "water_out": 663,
+              "gas_in": 1118,
+              "gas_out": 4,
+              "contact": 0
+            },
+            "reference": "E08-REF-v1; fixed liquid/gas soil volume only",
+            "whole_SWAP_energy_qualified": false
+          },
+          "boundary": {
+            "status": "INDEPENDENT_ORIGINAL_TABLE_GC_UNITS_CURSOR_AND_ACCEPTED_CACHE_PASS",
+            "frames": 51,
+            "max_heat_amount_error_J_cm2": "3.28011040552758238570733247081040205207624325239411636025434840465535288176311830809E-16",
+            "max_cache_error_K": "8.6689961551332134430996460712425298445791084133202846129623426808639860553920035973E-16",
+            "positive_and_negative_flux": true,
+            "original_positions": [
+              1,
+              3,
+              5
+            ]
+          }
+        }
+      },
+      "whole_native_every_frame_boundary_cache_and_public_ledger_cold_exact": true,
+      "discard_direct_retry_exact": true,
+      "model_executions": 0,
+      "compiler_executions": 0,
+      "whole_historical_scientific_equivalence": "NOT_QUALIFIED",
+      "canonical_admitted": false,
+      "excluded_tillage_bottom9_model_and_negative_selections": 0,
+      "actual_reader_source": "e7a74921b4f4a2a190509ad6cbc316d23a63730c"
+    },
+    {
+      "status": "ORIGINAL_HTTP_TOP_FLUX_SOURCE_INPUT_NATIVE_AND_INDEPENDENT_FULL_ENERGY_PASS",
+      "artifact_sha256": "67fa1aa59fefc3820577ee20f87e3aa93680945f7736bf5c0d082567143e237b",
+      "actual_source": "46a19d7db9cc8b4164894824e7464665a5b56ca6",
+      "optimization": "O2",
+      "compiler_sha256": "529504042a6630c71ba022c55258f6ee99af068800eb5bfb69979b247e43a5b4",
+      "all_ten_inputs_exact": true,
+      "all_unmodified_original_carrier_bytes_bound": true,
+      "controlled_boundary_not_measured_field_data": true,
+      "independent_traces": {
+        "full": {
+          "energy": {
+            "status": "PASS",
+            "frames": 106,
+            "actual_source_auditor": "e7a74921b4f4a2a190509ad6cbc316d23a63730c",
+            "trace_sha256": "6229b848f1b9db3e4cd667861f3e82c9a98ae64d1b713c09f4958480a040af07",
+            "start": 37256.0,
+            "end": 37259.00000000002,
+            "max_cell_J_cm2": "3.859623638434206114465838775355700484132153417863715458259248726651053385880576752771167456377E-13",
+            "max_column_J_cm2": "1.45841061935782998246495712552695722303757812475732877837750142291938932369330452811000861807500000E-12",
+            "max_temperature_error_K": "4.012274838586437511822569034574456431491583254385257282302276808783362558974232284188E-14",
+            "max_cumulative_J_cm2": "2.42900922239974642016891382020041348469118791380290598375876103934067449343878941534617E-11",
+            "final_cumulative_J_cm2": "-2.42900922239974642016891382020041348469118791380290598375876103934067449343878941534617E-11",
+            "storage_change_J_cm2": "122.323812728921064708096962926601121896774124592648570243297409879896001250516615314072190624907115",
+            "external_energy_J_cm2": "122.3238127289453548003209603908028110349761287274954821224354389397335888609100220590065785190605767",
+            "daily": {
+              "0": {
+                "frames": 55,
+                "residual_J_cm2": "-7.110389300466912122468383737137251441334684295558494349800271813503007020036528500954858999567572696E-12"
+              },
+              "1": {
+                "frames": 26,
+                "residual_J_cm2": "-8.51458213363491368630429948041045508223808832087594055036069872375725865733815036704011040428768000E-12"
+              },
+              "2": {
+                "frames": 25,
+                "residual_J_cm2": "-8.66512078989563839291645498445642832333910652159462493742663985614647925701321528547425953026432600E-12"
+              }
+            },
+            "activity": {
+              "water_face": 3604,
+              "water_in": 0,
+              "water_out": 1378,
+              "gas_in": 2134,
+              "gas_out": 5,
+              "contact": 0
+            },
+            "reference": "E08-REF-v1; fixed liquid/gas soil volume only",
+            "whole_SWAP_energy_qualified": false
+          },
+          "boundary": {
+            "status": "INDEPENDENT_ORIGINAL_TABLE_GC_UNITS_CURSOR_AND_ACCEPTED_CACHE_PASS",
+            "frames": 106,
+            "max_heat_amount_error_J_cm2": "3.28011040552758238570733247081040205207624325239411636025434840465535288176311830809E-16",
+            "max_cache_error_K": "8.8182886255452708574763402106118696143908538197041483314938637656993848644707418728E-16",
+            "positive_and_negative_flux": true,
+            "original_positions": [
+              1,
+              3,
+              5
+            ]
+          }
+        },
+        "cold": {
+          "energy": {
+            "status": "PASS",
+            "frames": 51,
+            "actual_source_auditor": "e7a74921b4f4a2a190509ad6cbc316d23a63730c",
+            "trace_sha256": "eae23c8611fd712240ad6194fcc9e3024d46aea4a5ecf3c144113fc5ccbfbc8b",
+            "start": 37257.0,
+            "end": 37259.00000000002,
+            "max_cell_J_cm2": "3.859623638434206114465838775355700484132153417863715458259248726651053385880576752771167456377E-13",
+            "max_column_J_cm2": "1.45841061935782998246495712552695722303757812475732877837750142291938932369330452811000861807500000E-12",
+            "max_temperature_error_K": "4.012274838586437511822569034574456431491583254385257282302276808783362558974232284188E-14",
+            "max_cumulative_J_cm2": "1.717970292353055207922075446486688340557719484247056548778733857990373791435136565250957E-11",
+            "final_cumulative_J_cm2": "-1.717970292353055207922075446486688340557719484247056548778733857990373791435136565250957E-11",
+            "storage_change_J_cm2": "59.910053535367058859023436573015567485784365633047581516505185202960597083880517591078769520976714",
+            "external_energy_J_cm2": "59.91005353538423856194696712509478824024923251645315871134765576844838442246042132899312088662922357",
+            "daily": {
+              "0": {
+                "frames": 26,
+                "residual_J_cm2": "-8.51458213363491368630429948041045508223808832087594055036069872375725865733815036704011040428768000E-12"
+              },
+              "1": {
+                "frames": 25,
+                "residual_J_cm2": "-8.66512078989563839291645498445642832333910652159462493742663985614647925701321528547425953026432600E-12"
+              }
+            },
+            "activity": {
+              "water_face": 1734,
+              "water_in": 0,
+              "water_out": 663,
+              "gas_in": 1118,
+              "gas_out": 4,
+              "contact": 0
+            },
+            "reference": "E08-REF-v1; fixed liquid/gas soil volume only",
+            "whole_SWAP_energy_qualified": false
+          },
+          "boundary": {
+            "status": "INDEPENDENT_ORIGINAL_TABLE_GC_UNITS_CURSOR_AND_ACCEPTED_CACHE_PASS",
+            "frames": 51,
+            "max_heat_amount_error_J_cm2": "3.28011040552758238570733247081040205207624325239411636025434840465535288176311830809E-16",
+            "max_cache_error_K": "8.6689961551332134430996460712425298445791084133202846129623426808639860553920035973E-16",
+            "positive_and_negative_flux": true,
+            "original_positions": [
+              1,
+              3,
+              5
+            ]
+          }
+        }
+      },
+      "whole_native_every_frame_boundary_cache_and_public_ledger_cold_exact": true,
+      "discard_direct_retry_exact": true,
+      "model_executions": 0,
+      "compiler_executions": 0,
+      "whole_historical_scientific_equivalence": "NOT_QUALIFIED",
+      "canonical_admitted": false,
+      "excluded_tillage_bottom9_model_and_negative_selections": 0,
+      "actual_reader_source": "e7a74921b4f4a2a190509ad6cbc316d23a63730c"
+    }
+  ],
+  "primary_thermal_frames": 424,
+  "primary_days_per_context": 3,
+  "original_HTTP_artifacts_recompressed": false,
+  "maximum_full_cumulative_energy_residual_J_cm2": "2.42900922239974642016891382020041348469118791380290598375876103934067449343878941534617E-11",
+  "absolute_energy_limit_J_cm2": "1e-9",
+  "source_kernel_B1_reference_and_cumulative_guard_changed": false,
+  "original_inputs_vs_controls": "Only controlled SWTOPBHEA3/TGSOILFILE/GC/table over the original carrier; not measured original field heat forcing",
+  "domain": "Warm fixed-soil liquid/dry-gas sensible-energy volume, explicit donors and local displacement gas closure, top3 flux, bottom no conductive heat, no active snow/frost/vapor/tillage/macros",
+  "whole_historical_scientific_equivalence": "NOT_QUALIFIED",
+  "whole_soil_plant_atmosphere_energy_qualified": false,
+  "canonical_admitted": false,
+  "excluded_tillage_bottom9_model_and_negative_selections": 0
+}
