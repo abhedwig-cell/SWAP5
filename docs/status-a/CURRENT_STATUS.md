@@ -3,21 +3,21 @@
 ## Practical nonmacro release and separate energy qualification (2026-12-07)
 
 Current practical release authority is
-[RELEASE06_STATUS](../../integration/f-ci/nomacro-complete01/RELEASE06_STATUS.json):
+[RELEASE06_STATUS](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/f-ci/nomacro-complete01/RELEASE06_STATUS.json):
 TECHNICAL_RELEASE_READY=true, PRACTICAL_FUNCTIONAL_COMPLETE=true,
 HISTORICAL_COMPATIBILITY_COMPLETE=false and SCIENTIFIC_EQUIVALENCE=NOT_QUALIFIED.
 The original-project command and source distribution remain the admitted
 practical route for the registered Grassgrowth, Hupsel and SaltFarm profiles.
 
 The explicitly selected fixed-soil liquid/dry-gas sensible-energy extension is
-qualified through [Energy12](../../integration/nomacro-energy12/CANONICAL_ADMISSION_RECEIPT.json).
-[Energy13](../../integration/nomacro-energy13/CANONICAL_ADMISSION_RECEIPT.json)
+qualified through [Energy12](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy12/CANONICAL_ADMISSION_RECEIPT.json).
+[Energy13](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy13/CANONICAL_ADMISSION_RECEIPT.json)
 adds an admitted read-only phase-caloric residual component; it enables no
 legacy vapor/ice/snow phase heat route. Whole soil/plant/atmosphere energy and
 whole historical scientific equivalence remain unqualified.
 
-[Energy14 status](../../integration/nomacro-energy14/STATUS.json) and
-[admission receipt](../../integration/nomacro-energy14/CANONICAL_ADMISSION_RECEIPT.json)
+[Energy14 status](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy14/STATUS.json) and
+[admission receipt](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy14/CANONICAL_ADMISSION_RECEIPT.json)
 own the checked original thermal adapter transaction. Actual four-host science
 bef16c44, run47937492454, proves10 admitted-success contexts, eight disabled
 exact-original contexts and seven managed refusals per host, with exact thermal
