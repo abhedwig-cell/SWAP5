@@ -1,0 +1,33 @@
+{
+  "code_C": "25f5d011ce5155e1b1421374906b8a93a7fb1d64",
+  "code_S": "facc8bd322ab6d62240256583ee308b63dd4e5e0",
+  "baseline": "a20d2a2f62c7d7e261892d051c41a02d36c9ed64",
+  "canonical_admitted": false,
+  "archive": "CI_RAW.zip",
+  "sha256": "a5df0a0a2f675c1b3b6085888ba647e6da84b8ef4993cac76537e4415bfe6a94",
+  "bytes": 7152949,
+  "members": 19,
+  "original_artifacts": [
+    {
+      "id": 16067843890,
+      "sha256": "48e24b6b94dae4f250a48b0e10efe0a14325a0c3027bd1e1c91731963d90a7e6",
+      "bytes": 4977014
+    },
+    {
+      "id": 16068525621,
+      "sha256": "ba60dbfb09ed2c329b8a71219f9418229ada1a6262aff332c05992e36741211e",
+      "bytes": 2036295
+    }
+  ],
+  "selected_runs": [
+    47837935098,
+    47837934956,
+    47837935672
+  ],
+  "all_selected_success": true,
+  "all_complete_Windows_Ubuntu_O0_O2_native_images_exact": true,
+  "maximum_independent_mass_residual_cm": 2.2496002456684483e-14,
+  "native_limit_seconds": 20,
+  "unselected_roles": "Real terminal states preserved, no cancelled job is PASS; missing/unobserved work counters UNKNOWN",
+  "next_action": "Safe canonical merge, actual-M source/evidence owner and selected actual-M O0/O2 CI; retain original roles without HEAD projection"
+}
