@@ -46,6 +46,10 @@ def run(output):
         def altered_first(key,change):
             time,duration,c,r=copy.deepcopy(first);change(c,r);return advance(None,time,duration,c,r)
         negatives['compensating_node_errors']=refused(lambda:altered_first('temperature',lambda c,r:r['temperature'].__setitem__(slice(0,2),[r['temperature'][0]+1e-5,r['temperature'][1]-1e-5])))
+        # Changing a shared interior face changes adjacent local balances by
+        # equal/opposite amounts while leaving the column energy unchanged.
+        assert abs(first[2]['conductance'][0]*(first[3]['temperature'][0]-first[3]['temperature'][1]))>1e-8
+        negatives['equal_opposite_local_face_errors']=refused(lambda:altered_first('conductance',lambda c,r:c['conductance'].__setitem__(0,2*c['conductance'][0])))
         negatives['reported_residual']=refused(lambda:altered_first('residual',lambda c,r:r['residual'].__setitem__(0,1e-5)))
         negatives['phase_volume']=refused(lambda:altered_first('water_face',lambda c,r:c['water_face'].__setitem__(0,c['water_face'][0]+1e-4)))
         negatives['domain']=refused(lambda:altered_first('vapor',lambda c,r:c.__setitem__('vapor_active',True)))

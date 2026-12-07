@@ -1,7 +1,7 @@
 name: Nonmacro cumulative energy acceptance
 on:
   push:
-    branches: [codex/nomacro-energy09]
+    branches: [codex/nomacro-energy09-science]
     paths:
       - 'app/soil_energy09/**'
       - 'tests/nomacro_energy09/**'

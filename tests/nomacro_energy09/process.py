@@ -49,7 +49,7 @@ def run(output,opt):
     events.append('REAL_NATIVE_COLD_PUBLICATION_AND_CUMULATIVE_LEDGER_EXACT')
     with zipfile.ZipFile(end) as z:
         manifest=json.loads(z.read('checkpoint.json'));assert manifest['receipt']['energy09']['ledger']==next_ledger
-    result=dict(status='REAL_GUARDED_ENERGY_PROCESS_AND_DURABLE_NATIVE_PASS',opt=opt,actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),events=events,final_ledger=column.ledger,unique_primary_days=2,new_short_worker_attempts=5,whole_scientific_equivalence='NOT_QUALIFIED',canonical_admitted=False,excluded_tillage_bottom9_model_and_negative_selections=0)
+    result=dict(status='REAL_GUARDED_ENERGY_PROCESS_AND_DURABLE_NATIVE_PASS',opt=opt,actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),events=events,final_ledger=column.ledger,unique_primary_days=2,new_short_worker_attempts=column.attempt+cold.attempt,whole_scientific_equivalence='NOT_QUALIFIED',canonical_admitted=False,excluded_tillage_bottom9_model_and_negative_selections=0)
     (output/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n');print(result['status'])
 
 if __name__=='__main__':
