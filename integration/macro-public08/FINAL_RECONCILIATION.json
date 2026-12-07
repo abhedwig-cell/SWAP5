@@ -1,0 +1,142 @@
+{
+  "work_unit": "SWAP5-MACRO-PUBLIC08",
+  "status": "BOUNDED_PUBLIC_BOOTSTRAP_ADMITTED_AND_FINAL_METADATA_POSTIMAGE_VERIFIED",
+  "code_PR": 1874,
+  "metadata_PR": 1875,
+  "code_M": "39a596ecf9906f6b3e40fd824ee373e127ffdf54",
+  "metadata_C": "67685dc56a67dd28d8548b735e0781b9b6be8c70",
+  "metadata_S": "6db638be7565c9267e1bf0b700ab1661dc1357d2",
+  "metadata_M": "620cedde7ab87d857cfdd9f3cacfd4d5b1bb1f51",
+  "metadata_trees": {
+    "67685dc56a67dd28d8548b735e0781b9b6be8c70": "9fece32b33c31ea0a3aae138be654eeb11e78437",
+    "6db638be7565c9267e1bf0b700ab1661dc1357d2": "9fece32b33c31ea0a3aae138be654eeb11e78437",
+    "620cedde7ab87d857cfdd9f3cacfd4d5b1bb1f51": "9fece32b33c31ea0a3aae138be654eeb11e78437"
+  },
+  "metadata_only_delta": [
+    "integration/macro-public08/CANONICAL_ADMISSION_RECEIPT.json",
+    "integration/macro-public08/CI_CUSTODY.json",
+    "integration/macro-public08/RECOVERY.md",
+    "integration/macro-public08/STATUS.json"
+  ],
+  "source_owners_actual_C_S_M_pass": true,
+  "all_582_predecessor_production_source_files_literal": true,
+  "accepted_CI_archives_reverified": [
+    {
+      "commit": "c2972324a33ad5a44dd32e8badec789f74513091",
+      "archive_sha256": "a5df0a0a2f675c1b3b6085888ba647e6da84b8ef4993cac76537e4415bfe6a94",
+      "manifest_members": 19,
+      "original_inner_members": 184
+    },
+    {
+      "commit": "63871b78cf2f50de21b2ab3303d44a3159f42724",
+      "archive_sha256": "8b16c3800ebde692cdf6603ba8bf39b6472f7eb3bfb5e1866a807b1a0f667d22",
+      "manifest_members": 12,
+      "original_inner_members": 184
+    }
+  ],
+  "original_successful_joblogs": 9,
+  "original_inner_artifact_members": 368,
+  "complete_native_images_independently_read": 114,
+  "all_complete_Windows_Ubuntu_O0_O2_C_S_M_native_images_exact": true,
+  "maximum_independent_mass_residual_cm": 2.2496002456684483e-14,
+  "maximum_completed_native_seconds": 0.7101528000057442,
+  "native_limit_seconds": 20,
+  "rollback_and_retry_and_own_native_pass": true,
+  "metadata_automatic_runs": [
+    {
+      "id": 47842344370,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_FOUR_METADATA_FILES"
+    },
+    {
+      "id": 47842344529,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_FOUR_METADATA_FILES"
+    },
+    {
+      "id": 47842344246,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_FOUR_METADATA_FILES"
+    },
+    {
+      "id": 47842344450,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_FOUR_METADATA_FILES"
+    },
+    {
+      "id": 47842344424,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_FOUR_METADATA_FILES"
+    },
+    {
+      "id": 47842344305,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_FOUR_METADATA_FILES"
+    },
+    {
+      "id": 47842344406,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_FOUR_METADATA_FILES"
+    },
+    {
+      "id": 47842344631,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_FOUR_METADATA_FILES"
+    },
+    {
+      "id": 47842344514,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_FOUR_METADATA_FILES"
+    },
+    {
+      "id": 47842344426,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_FOUR_METADATA_FILES"
+    },
+    {
+      "id": 47842344251,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_FOUR_METADATA_FILES"
+    },
+    {
+      "id": 47843074696,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_FOUR_METADATA_FILES"
+    },
+    {
+      "id": 47843074820,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_FOUR_METADATA_FILES"
+    },
+    {
+      "id": 47843074705,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_FOUR_METADATA_FILES"
+    }
+  ],
+  "final_archive": {
+    "path": "integration/macro-public08/FINAL_AUDIT.zip",
+    "sha256": "fb133cb5ed663c068dc45c5c3fd3a8412ed475c854b45151e55187e61a6be709",
+    "bytes": 28151,
+    "members": 11
+  },
+  "qualification_scope": "One exact source-bound water projection, explicit v5 material and first dry interval. No generic fitter, later wet/calendar trajectory, whole simulation or historical-completion claim.",
+  "next_safe_step": "One later source-window forcing/crop composition from this accepted own native state, within the same physical and numerical contracts and hard20s native bound; no broad campaign.",
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+}
