@@ -1,0 +1,1808 @@
+{
+  "archive": "CI_RAW.zip",
+  "sha256": "3146eda85b5f24850ee91a9b0c167e7507c50d6a8ae698677ac7db4849a9e5d9",
+  "bytes": 7382238,
+  "members": 26,
+  "actual_head": "37a696de428505821beaa6844741d27b693e3cb9",
+  "candidate": "218e102efe9758ee2d34e9e907be30c8ea45ac87",
+  "synthetic": "37a696de428505821beaa6844741d27b693e3cb9",
+  "selected_runs": [
+    {
+      "id": 47850335376,
+      "name": "Bounded macro source window09",
+      "conclusion": "success"
+    },
+    {
+      "id": 47850335282,
+      "name": "Documentation",
+      "conclusion": "success"
+    },
+    {
+      "id": 47850335287,
+      "name": "F-CI canonical qualification",
+      "conclusion": "success"
+    }
+  ],
+  "artifact_reads": [
+    {
+      "artifact_id": 16074231671,
+      "original_zip_sha256": "03c8919421e84d1375f54d40ba90506989e5713fcd1f5fc695387e0dd41d61c5",
+      "original_zip_bytes": 5112161,
+      "actual_native_source_head": "37a696de428505821beaa6844741d27b693e3cb9",
+      "actual_source_owner_head": "37a696de428505821beaa6844741d27b693e3cb9",
+      "native_result": {
+        "complete": true,
+        "files": {
+          "cold.bin": {
+            "sha256": "df9afe8dd62695cc3ecf8d1e1ff52603a74078c7f785ea72075e224fd6389f4d",
+            "stock_cm": 154.6440812001267,
+            "revision": 437,
+            "clock": 0.8685,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "cold.bin-first.bin": {
+            "sha256": "df9afe8dd62695cc3ecf8d1e1ff52603a74078c7f785ea72075e224fd6389f4d",
+            "stock_cm": 154.6440812001267,
+            "revision": 437,
+            "clock": 0.8685,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "cold.bin-initial.bin": {
+            "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+            "stock_cm": 154.64393774744366,
+            "revision": 436,
+            "clock": 0.8675,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "old-refused.bin": {
+            "sha256": "a3dbc5f83001cf5524c5b44333eb64abe565456459bbd0d6ed9ea92908c67548",
+            "stock_cm": 154.71203258761867,
+            "revision": 2,
+            "clock": 0.002,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "prefix.bin": {
+            "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+            "stock_cm": 154.64379431832435,
+            "revision": 435,
+            "clock": 0.8665,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "prefix.bin-first.bin": {
+            "sha256": "b07b3d97b123a640ab93519924f64043a442e61acc8f0c097790a7bbc50a274e",
+            "stock_cm": 154.7117962550758,
+            "revision": 3,
+            "clock": 0.004,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "prefix.bin-initial.bin": {
+            "sha256": "5aef57dbbbc78ab20c6541f8c293642bf62d087e3650f39f579a44ad2f23f25b",
+            "stock_cm": 154.71203258761867,
+            "revision": 2,
+            "clock": 0.002,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-direct.bin": {
+            "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+            "stock_cm": 154.64393774744366,
+            "revision": 436,
+            "clock": 0.8675,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-direct.bin-first.bin": {
+            "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+            "stock_cm": 154.64393774744366,
+            "revision": 436,
+            "clock": 0.8675,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-direct.bin-initial.bin": {
+            "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+            "stock_cm": 154.64379431832435,
+            "revision": 435,
+            "clock": 0.8665,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-retry.bin": {
+            "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+            "stock_cm": 154.64393774744366,
+            "revision": 436,
+            "clock": 0.8675,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-retry.bin-first.bin": {
+            "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+            "stock_cm": 154.64393774744366,
+            "revision": 436,
+            "clock": 0.8675,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-retry.bin-initial.bin": {
+            "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+            "stock_cm": 154.64379431832435,
+            "revision": 435,
+            "clock": 0.8665,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-retry.bin-rejected.bin": {
+            "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+            "stock_cm": 154.64379431832435,
+            "revision": 435,
+            "clock": 0.8665,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-two.bin": {
+            "sha256": "df9afe8dd62695cc3ecf8d1e1ff52603a74078c7f785ea72075e224fd6389f4d",
+            "stock_cm": 154.6440812001267,
+            "revision": 437,
+            "clock": 0.8685,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-two.bin-first.bin": {
+            "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+            "stock_cm": 154.64393774744366,
+            "revision": 436,
+            "clock": 0.8675,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-two.bin-initial.bin": {
+            "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+            "stock_cm": 154.64379431832435,
+            "revision": 435,
+            "clock": 0.8665,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet.bin": {
+            "sha256": "cbb3ffdbf850812f4f0f2fdc6e19aa0c2b5ddd62d614fe4e4b02d4e808497b2d",
+            "stock_cm": 154.64408120887816,
+            "revision": 436,
+            "clock": 0.8685,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet.bin-first.bin": {
+            "sha256": "cbb3ffdbf850812f4f0f2fdc6e19aa0c2b5ddd62d614fe4e4b02d4e808497b2d",
+            "stock_cm": 154.64408120887816,
+            "revision": 436,
+            "clock": 0.8685,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet.bin-initial.bin": {
+            "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+            "stock_cm": 154.64379431832435,
+            "revision": 435,
+            "clock": 0.8665,
+            "lineage": 508081,
+            "bytes": 27364
+          }
+        },
+        "maximum_independent_mass_residual_cm": 1.252747905411411e-13,
+        "maximum_route_seconds": 4.352704443999997,
+        "real_positive_rain_canopy": true,
+        "original_first_nonzero_rain_measure_cm": 0.0301
+      },
+      "all_complete_Windows_Ubuntu_native_images_exact": false,
+      "cross_host_bitwise_differences": {
+        "prefix.bin": {
+          "node": 42,
+          "word_index_zero_based": 179,
+          "Windows": 0.3855642416461183,
+          "Ubuntu": 0.3855642416461184,
+          "absolute_difference": 1.1102230246251565e-16,
+          "existing_retention_bound": 1e-14
+        },
+        "wet-direct.bin-initial.bin": {
+          "node": 42,
+          "word_index_zero_based": 179,
+          "Windows": 0.3855642416461183,
+          "Ubuntu": 0.3855642416461184,
+          "absolute_difference": 1.1102230246251565e-16,
+          "existing_retention_bound": 1e-14
+        },
+        "wet-retry.bin-initial.bin": {
+          "node": 42,
+          "word_index_zero_based": 179,
+          "Windows": 0.3855642416461183,
+          "Ubuntu": 0.3855642416461184,
+          "absolute_difference": 1.1102230246251565e-16,
+          "existing_retention_bound": 1e-14
+        },
+        "wet-retry.bin-rejected.bin": {
+          "node": 42,
+          "word_index_zero_based": 179,
+          "Windows": 0.3855642416461183,
+          "Ubuntu": 0.3855642416461184,
+          "absolute_difference": 1.1102230246251565e-16,
+          "existing_retention_bound": 1e-14
+        },
+        "wet-two.bin-initial.bin": {
+          "node": 42,
+          "word_index_zero_based": 179,
+          "Windows": 0.3855642416461183,
+          "Ubuntu": 0.3855642416461184,
+          "absolute_difference": 1.1102230246251565e-16,
+          "existing_retention_bound": 1e-14
+        },
+        "wet.bin-initial.bin": {
+          "node": 42,
+          "word_index_zero_based": 179,
+          "Windows": 0.3855642416461183,
+          "Ubuntu": 0.3855642416461184,
+          "absolute_difference": 1.1102230246251565e-16,
+          "existing_retention_bound": 1e-14
+        }
+      },
+      "original_members": [
+        {
+          "path": "window09-source.json",
+          "sha256": "5fac970ecf02df03038174e4abf00ed55f856ed7d107806eb0bcb2c44059f930",
+          "bytes": 12574
+        },
+        {
+          "path": "window09-result/cold.bin-first.bin",
+          "sha256": "df9afe8dd62695cc3ecf8d1e1ff52603a74078c7f785ea72075e224fd6389f4d",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/cold.bin",
+          "sha256": "df9afe8dd62695cc3ecf8d1e1ff52603a74078c7f785ea72075e224fd6389f4d",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/cold.bin-initial.bin",
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/old-refused.bin",
+          "sha256": "a3dbc5f83001cf5524c5b44333eb64abe565456459bbd0d6ed9ea92908c67548",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/prefix.bin",
+          "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/prefix.bin-first.bin",
+          "sha256": "b07b3d97b123a640ab93519924f64043a442e61acc8f0c097790a7bbc50a274e",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/prefix.bin-initial.bin",
+          "sha256": "5aef57dbbbc78ab20c6541f8c293642bf62d087e3650f39f579a44ad2f23f25b",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/result.json",
+          "sha256": "a9232d1aeed45ff2562bc8ebc8d7e1bafa69b953fd3af8a7cbd2c858e39f4ed9",
+          "bytes": 82429
+        },
+        {
+          "path": "window09-result/wet-direct.bin",
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet-direct.bin-first.bin",
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet-direct.bin-initial.bin",
+          "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet-retry.bin",
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet-retry.bin-first.bin",
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet-retry.bin-initial.bin",
+          "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet-retry.bin-rejected.bin",
+          "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet-two.bin",
+          "sha256": "df9afe8dd62695cc3ecf8d1e1ff52603a74078c7f785ea72075e224fd6389f4d",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet-two.bin-first.bin",
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet-two.bin-initial.bin",
+          "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet.bin",
+          "sha256": "cbb3ffdbf850812f4f0f2fdc6e19aa0c2b5ddd62d614fe4e4b02d4e808497b2d",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet.bin-first.bin",
+          "sha256": "cbb3ffdbf850812f4f0f2fdc6e19aa0c2b5ddd62d614fe4e4b02d4e808497b2d",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet.bin-initial.bin",
+          "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/INPUT_IDENTITY.json",
+          "sha256": "883e3339cfa57d5b0f154ecf73d8b2d37acc0bbb10a23e67eb5d429ae0cef431",
+          "bytes": 3767
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/controls.bin",
+          "sha256": "b7bcb925c83ea7f02ece9f639f02e3ababfb3151394871cfdb2b7a014e8c0d94",
+          "bytes": 172
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/forcing.bin",
+          "sha256": "8d4828e9f46b5563419189f2cc75a3f0562f5b157b61e9e9437c2e55681ad9ed",
+          "bytes": 6612
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/material.bin",
+          "sha256": "6b52a3e8e7c8d19e06c03107b94d05bb6dcba12feccc9faa1b7ced9aa6e142f7",
+          "bytes": 9628
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/andelst_meteo.998",
+          "sha256": "4a78610169f6356ee739ecb939c4e6befb564a2898ea007f6d7421280c01b7d9",
+          "bytes": 32409
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/andelst_meteo.999",
+          "sha256": "ba5c1f880f6166842ed292c18fd12a142cfda4158002f9487fd1420e734e7b72",
+          "bytes": 11018
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/andelst_rain.998",
+          "sha256": "a65461b5291bb146033302cc86a13713885585c1a262ed1a4bcb3eab165b7f62",
+          "bytes": 105000
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/andelst_rain.999",
+          "sha256": "3cc22751f89d46eef91c82607fdba432a2cd32505a9651dc58727ea2f8fd7060",
+          "bytes": 26700
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/control_plot.inp",
+          "sha256": "d85c898b8b6bd6b5fe5f6dd34e582b3da2c574610eb22f9c5e1f824d2c467bdc",
+          "bytes": 1414
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/observed/DRN.csv",
+          "sha256": "9addc10fba3fd5c1f4ce5dc3a2080f6ffe3c5d1c1619844b7e4720a565664ad2",
+          "bytes": 8057
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/observed/GWL.csv",
+          "sha256": "05d53759c2f00877dd93b773cce91c96dad235bbc2c2e3a067eefb7ea02b3505",
+          "bytes": 740
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/plot_swap.cmd",
+          "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "bytes": 88
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/run_swap.cmd",
+          "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "bytes": 51
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/swap.bbc",
+          "sha256": "ed83fe31870676cef7a57a27ce2372abc53cc0755b0f4ea6b0b6248e152480ff",
+          "bytes": 9788
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/swap.dra",
+          "sha256": "4c23dec437ee72338db01b04d82829d57b2cf994f9395bba1691aebaa32cface",
+          "bytes": 3411
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/swap.swp",
+          "sha256": "9144676d90104e6508d8b47fc678a58e034a026ea6d525bfe0452c1c0fbf9b3f",
+          "bytes": 26423
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/wintcer1.crp",
+          "sha256": "214a3c59a1ec83e2be9bb3889a18ce773cc7730dbd8b23558d0520a764e3fcd7",
+          "bytes": 8433
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/wintcer2.crp",
+          "sha256": "5818576bb56ff54404af66b9235a83629d7e9480df76bb603d3b2b71a532debe",
+          "bytes": 8217
+        },
+        {
+          "path": "window09-public-result/result.json",
+          "sha256": "2023d487b971b7280cf877549d6039715014cbf3cb7430e21bcb403bfdd48f2e",
+          "bytes": 3068
+        },
+        {
+          "path": "window09-public-result/wet-input/controls.bin",
+          "sha256": "b7bcb925c83ea7f02ece9f639f02e3ababfb3151394871cfdb2b7a014e8c0d94",
+          "bytes": 172
+        },
+        {
+          "path": "window09-public-result/wet-input/INPUT_IDENTITY.json",
+          "sha256": "883e3339cfa57d5b0f154ecf73d8b2d37acc0bbb10a23e67eb5d429ae0cef431",
+          "bytes": 3767
+        },
+        {
+          "path": "window09-public-result/wet-input/forcing.bin",
+          "sha256": "8d4828e9f46b5563419189f2cc75a3f0562f5b157b61e9e9437c2e55681ad9ed",
+          "bytes": 6612
+        },
+        {
+          "path": "window09-public-result/wet-input/material.bin",
+          "sha256": "6b52a3e8e7c8d19e06c03107b94d05bb6dcba12feccc9faa1b7ced9aa6e142f7",
+          "bytes": 9628
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/andelst_meteo.998",
+          "sha256": "4a78610169f6356ee739ecb939c4e6befb564a2898ea007f6d7421280c01b7d9",
+          "bytes": 32409
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/andelst_meteo.999",
+          "sha256": "ba5c1f880f6166842ed292c18fd12a142cfda4158002f9487fd1420e734e7b72",
+          "bytes": 11018
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/andelst_rain.998",
+          "sha256": "a65461b5291bb146033302cc86a13713885585c1a262ed1a4bcb3eab165b7f62",
+          "bytes": 105000
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/andelst_rain.999",
+          "sha256": "3cc22751f89d46eef91c82607fdba432a2cd32505a9651dc58727ea2f8fd7060",
+          "bytes": 26700
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/control_plot.inp",
+          "sha256": "d85c898b8b6bd6b5fe5f6dd34e582b3da2c574610eb22f9c5e1f824d2c467bdc",
+          "bytes": 1414
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/observed/DRN.csv",
+          "sha256": "9addc10fba3fd5c1f4ce5dc3a2080f6ffe3c5d1c1619844b7e4720a565664ad2",
+          "bytes": 8057
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/observed/GWL.csv",
+          "sha256": "05d53759c2f00877dd93b773cce91c96dad235bbc2c2e3a067eefb7ea02b3505",
+          "bytes": 740
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/plot_swap.cmd",
+          "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "bytes": 88
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/run_swap.cmd",
+          "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "bytes": 51
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/swap.bbc",
+          "sha256": "ed83fe31870676cef7a57a27ce2372abc53cc0755b0f4ea6b0b6248e152480ff",
+          "bytes": 9788
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/swap.dra",
+          "sha256": "4c23dec437ee72338db01b04d82829d57b2cf994f9395bba1691aebaa32cface",
+          "bytes": 3411
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/swap.swp",
+          "sha256": "9144676d90104e6508d8b47fc678a58e034a026ea6d525bfe0452c1c0fbf9b3f",
+          "bytes": 26423
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/wintcer1.crp",
+          "sha256": "214a3c59a1ec83e2be9bb3889a18ce773cc7730dbd8b23558d0520a764e3fcd7",
+          "bytes": 8433
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/wintcer2.crp",
+          "sha256": "5818576bb56ff54404af66b9235a83629d7e9480df76bb603d3b2b71a532debe",
+          "bytes": 8217
+        },
+        {
+          "path": "window09-public-result/wet.bin",
+          "sha256": "cbb3ffdbf850812f4f0f2fdc6e19aa0c2b5ddd62d614fe4e4b02d4e808497b2d",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-public-result/wet.bin-first.bin",
+          "sha256": "cbb3ffdbf850812f4f0f2fdc6e19aa0c2b5ddd62d614fe4e4b02d4e808497b2d",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-public-result/wet.bin-initial.bin",
+          "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-producer-result/corrected.bin",
+          "sha256": "5aef57dbbbc78ab20c6541f8c293642bf62d087e3650f39f579a44ad2f23f25b",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-producer-result/corrected.bin-first.bin",
+          "sha256": "dadeb411d8d19f723b70bd2009a73a5c7a7c5ef684612d82ea173828b712b8fa",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-producer-result/corrected.bin-initial.bin",
+          "sha256": "c26f3824c9373a8b44873cbcac53b8212c134ab4822c01b3d82cbf201f4e08b5",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-producer-result/result.json",
+          "sha256": "204e9632e56722416f2b2622d90cf07498935fe7aef53e0afe443fa34a584cf0",
+          "bytes": 1743
+        },
+        {
+          "path": "window09-producer-cold/cold.bin",
+          "sha256": "5aef57dbbbc78ab20c6541f8c293642bf62d087e3650f39f579a44ad2f23f25b",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-producer-cold/cold.bin-first.bin",
+          "sha256": "5aef57dbbbc78ab20c6541f8c293642bf62d087e3650f39f579a44ad2f23f25b",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-producer-cold/cold.bin-initial.bin",
+          "sha256": "dadeb411d8d19f723b70bd2009a73a5c7a7c5ef684612d82ea173828b712b8fa",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-producer-cold/result.json",
+          "sha256": "b0c57bbbc0e776a800cc69f2de485a97c1f0f22e40d3ff96f0434e8e5a154cc2",
+          "bytes": 1168
+        },
+        {
+          "path": "window09-build-record/input/INPUT_IDENTITY.json",
+          "sha256": "883e3339cfa57d5b0f154ecf73d8b2d37acc0bbb10a23e67eb5d429ae0cef431",
+          "bytes": 3767
+        },
+        {
+          "path": "window09-build-record/input/controls.bin",
+          "sha256": "b7bcb925c83ea7f02ece9f639f02e3ababfb3151394871cfdb2b7a014e8c0d94",
+          "bytes": 172
+        },
+        {
+          "path": "window09-build-record/input/forcing.bin",
+          "sha256": "8d4828e9f46b5563419189f2cc75a3f0562f5b157b61e9e9437c2e55681ad9ed",
+          "bytes": 6612
+        },
+        {
+          "path": "window09-build-record/input/material.bin",
+          "sha256": "6b52a3e8e7c8d19e06c03107b94d05bb6dcba12feccc9faa1b7ced9aa6e142f7",
+          "bytes": 9628
+        },
+        {
+          "path": "window09-build-record/input/sources/andelst_meteo.998",
+          "sha256": "4a78610169f6356ee739ecb939c4e6befb564a2898ea007f6d7421280c01b7d9",
+          "bytes": 32409
+        },
+        {
+          "path": "window09-build-record/input/sources/andelst_meteo.999",
+          "sha256": "ba5c1f880f6166842ed292c18fd12a142cfda4158002f9487fd1420e734e7b72",
+          "bytes": 11018
+        },
+        {
+          "path": "window09-build-record/input/sources/andelst_rain.998",
+          "sha256": "a65461b5291bb146033302cc86a13713885585c1a262ed1a4bcb3eab165b7f62",
+          "bytes": 105000
+        },
+        {
+          "path": "window09-build-record/input/sources/control_plot.inp",
+          "sha256": "d85c898b8b6bd6b5fe5f6dd34e582b3da2c574610eb22f9c5e1f824d2c467bdc",
+          "bytes": 1414
+        },
+        {
+          "path": "window09-build-record/input/sources/andelst_rain.999",
+          "sha256": "3cc22751f89d46eef91c82607fdba432a2cd32505a9651dc58727ea2f8fd7060",
+          "bytes": 26700
+        },
+        {
+          "path": "window09-build-record/input/sources/observed/DRN.csv",
+          "sha256": "9addc10fba3fd5c1f4ce5dc3a2080f6ffe3c5d1c1619844b7e4720a565664ad2",
+          "bytes": 8057
+        },
+        {
+          "path": "window09-build-record/input/sources/observed/GWL.csv",
+          "sha256": "05d53759c2f00877dd93b773cce91c96dad235bbc2c2e3a067eefb7ea02b3505",
+          "bytes": 740
+        },
+        {
+          "path": "window09-build-record/input/sources/plot_swap.cmd",
+          "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "bytes": 88
+        },
+        {
+          "path": "window09-build-record/input/sources/run_swap.cmd",
+          "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "bytes": 51
+        },
+        {
+          "path": "window09-build-record/input/sources/swap.bbc",
+          "sha256": "ed83fe31870676cef7a57a27ce2372abc53cc0755b0f4ea6b0b6248e152480ff",
+          "bytes": 9788
+        },
+        {
+          "path": "window09-build-record/input/sources/swap.dra",
+          "sha256": "4c23dec437ee72338db01b04d82829d57b2cf994f9395bba1691aebaa32cface",
+          "bytes": 3411
+        },
+        {
+          "path": "window09-build-record/input/sources/swap.swp",
+          "sha256": "9144676d90104e6508d8b47fc678a58e034a026ea6d525bfe0452c1c0fbf9b3f",
+          "bytes": 26423
+        },
+        {
+          "path": "window09-build-record/input/sources/wintcer1.crp",
+          "sha256": "214a3c59a1ec83e2be9bb3889a18ce773cc7730dbd8b23558d0520a764e3fcd7",
+          "bytes": 8433
+        },
+        {
+          "path": "window09-build-record/input/sources/wintcer2.crp",
+          "sha256": "5818576bb56ff54404af66b9235a83629d7e9480df76bb603d3b2b71a532debe",
+          "bytes": 8217
+        },
+        {
+          "path": "window09-build-record/result.json",
+          "sha256": "aca66812752e1abb2fae1098ecbe630acfacbccdd5c17d1173b4da6f6b096414",
+          "bytes": 328819
+        },
+        {
+          "path": "window09-producer-record/input/INPUT_IDENTITY.json",
+          "sha256": "883e3339cfa57d5b0f154ecf73d8b2d37acc0bbb10a23e67eb5d429ae0cef431",
+          "bytes": 3767
+        },
+        {
+          "path": "window09-producer-record/input/controls.bin",
+          "sha256": "b7bcb925c83ea7f02ece9f639f02e3ababfb3151394871cfdb2b7a014e8c0d94",
+          "bytes": 172
+        },
+        {
+          "path": "window09-producer-record/input/forcing.bin",
+          "sha256": "8d4828e9f46b5563419189f2cc75a3f0562f5b157b61e9e9437c2e55681ad9ed",
+          "bytes": 6612
+        },
+        {
+          "path": "window09-producer-record/input/material.bin",
+          "sha256": "6b52a3e8e7c8d19e06c03107b94d05bb6dcba12feccc9faa1b7ced9aa6e142f7",
+          "bytes": 9628
+        },
+        {
+          "path": "window09-producer-record/input/sources/andelst_meteo.998",
+          "sha256": "4a78610169f6356ee739ecb939c4e6befb564a2898ea007f6d7421280c01b7d9",
+          "bytes": 32409
+        },
+        {
+          "path": "window09-producer-record/input/sources/andelst_meteo.999",
+          "sha256": "ba5c1f880f6166842ed292c18fd12a142cfda4158002f9487fd1420e734e7b72",
+          "bytes": 11018
+        },
+        {
+          "path": "window09-producer-record/input/sources/andelst_rain.998",
+          "sha256": "a65461b5291bb146033302cc86a13713885585c1a262ed1a4bcb3eab165b7f62",
+          "bytes": 105000
+        },
+        {
+          "path": "window09-producer-record/input/sources/andelst_rain.999",
+          "sha256": "3cc22751f89d46eef91c82607fdba432a2cd32505a9651dc58727ea2f8fd7060",
+          "bytes": 26700
+        },
+        {
+          "path": "window09-producer-record/input/sources/control_plot.inp",
+          "sha256": "d85c898b8b6bd6b5fe5f6dd34e582b3da2c574610eb22f9c5e1f824d2c467bdc",
+          "bytes": 1414
+        },
+        {
+          "path": "window09-producer-record/input/sources/observed/DRN.csv",
+          "sha256": "9addc10fba3fd5c1f4ce5dc3a2080f6ffe3c5d1c1619844b7e4720a565664ad2",
+          "bytes": 8057
+        },
+        {
+          "path": "window09-producer-record/input/sources/observed/GWL.csv",
+          "sha256": "05d53759c2f00877dd93b773cce91c96dad235bbc2c2e3a067eefb7ea02b3505",
+          "bytes": 740
+        },
+        {
+          "path": "window09-producer-record/input/sources/plot_swap.cmd",
+          "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "bytes": 88
+        },
+        {
+          "path": "window09-producer-record/input/sources/run_swap.cmd",
+          "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "bytes": 51
+        },
+        {
+          "path": "window09-producer-record/input/sources/swap.bbc",
+          "sha256": "ed83fe31870676cef7a57a27ce2372abc53cc0755b0f4ea6b0b6248e152480ff",
+          "bytes": 9788
+        },
+        {
+          "path": "window09-producer-record/input/sources/swap.dra",
+          "sha256": "4c23dec437ee72338db01b04d82829d57b2cf994f9395bba1691aebaa32cface",
+          "bytes": 3411
+        },
+        {
+          "path": "window09-producer-record/input/sources/swap.swp",
+          "sha256": "9144676d90104e6508d8b47fc678a58e034a026ea6d525bfe0452c1c0fbf9b3f",
+          "bytes": 26423
+        },
+        {
+          "path": "window09-producer-record/input/sources/wintcer1.crp",
+          "sha256": "214a3c59a1ec83e2be9bb3889a18ce773cc7730dbd8b23558d0520a764e3fcd7",
+          "bytes": 8433
+        },
+        {
+          "path": "window09-producer-record/input/sources/wintcer2.crp",
+          "sha256": "5818576bb56ff54404af66b9235a83629d7e9480df76bb603d3b2b71a532debe",
+          "bytes": 8217
+        },
+        {
+          "path": "window09-producer-record/result.json",
+          "sha256": "6fe69af13a7ed16f58dc472a3fc523336809c97e401b116af178a889ff13d67b",
+          "bytes": 382534
+        },
+        {
+          "path": "window09-build/window09.exe",
+          "sha256": "cdb3519cca1fa4702e3cfe01e2522a009e3ab389855a0abd37ea3eca74e9abda",
+          "bytes": 19800144
+        }
+      ],
+      "independent_reader_sha256": "c7ef8b5ae0a2b6085239139cf5996a3cd0276e8e1cb0c6f4689a546d306724ff",
+      "producer": {
+        "complete": true,
+        "actual_build_source_head": "37a696de428505821beaa6844741d27b693e3cb9",
+        "build_receipt_sha256": "6fe69af13a7ed16f58dc472a3fc523336809c97e401b116af178a889ff13d67b",
+        "native": {
+          "argv": [
+            "/home/runner/work/_temp/window09-producer-build/window09.exe",
+            "two",
+            "/home/runner/work/_temp/window09-producer-record/input",
+            "/home/runner/work/_temp/window09-producer-result/corrected.bin",
+            "6906876280054752825"
+          ],
+          "returncode": 0,
+          "stdout": " PUBLIC_RESULT           0 T           3           0  -4.9974835467786471E-014 ADMITTED           0           1\n PUBLIC_INVENTORY   1.0000000000000000E-003   154.71226966542611        154.71215102244349        4.5532941676467047E-008   1.1868851550513883E-004  -4.9974835467786471E-014\n PUBLIC_RESULT           0 T           3           0   5.0917711887088490E-014 ADMITTED           0           1\n PUBLIC_INVENTORY   2.0000000000000000E-003   154.71226966542611        154.71203258761867        2.3170992301818221E-007   2.3730951736471642E-004   9.4287641930201893E-016\n SOURCE_BOUND_PUBLIC_BOOTSTRAP_PASStwo\n",
+          "stderr": "At line 600 of file /home/runner/work/SWAP5/SWAP5/src/runtime/mod_fmr_production_application_bootstrap.f90\nFortran runtime warning: An array temporary was created\n",
+          "seconds": 0.1713265220000011,
+          "limit_seconds": 20,
+          "censored": false
+        },
+        "original_sha256": "a3dbc5f83001cf5524c5b44333eb64abe565456459bbd0d6ed9ea92908c67548",
+        "all_matrix_macro_canopy_boesten_and_other_native_words_exact": true,
+        "corrected_only_word_index_zero_based": 3181,
+        "corrected_sha256": "5aef57dbbbc78ab20c6541f8c293642bf62d087e3650f39f579a44ad2f23f25b",
+        "clock": 0.002,
+        "source_endpoint": 0.002
+      },
+      "producer_cold": {
+        "complete": true,
+        "native": {
+          "argv": [
+            "/home/runner/work/_temp/window09-producer-build/window09.exe",
+            "cold",
+            "/home/runner/work/_temp/window09-producer-record/input",
+            "/home/runner/work/_temp/window09-producer-cold/cold.bin",
+            "6906876280054752825",
+            "/home/runner/work/_temp/window09-producer-result/corrected.bin-first.bin"
+          ],
+          "returncode": 0,
+          "stdout": " PUBLIC_RESULT           0 T           3           0   5.0917711887088490E-014 ADMITTED           0           1\n PUBLIC_INVENTORY   2.0000000000000000E-003   154.71215102244349        154.71203258761867        1.8617698134171516E-007   1.1862100185957758E-004   5.0917711887088490E-014\n SOURCE_BOUND_PUBLIC_BOOTSTRAP_PASScold\n",
+          "stderr": "At line 600 of file /home/runner/work/SWAP5/SWAP5/src/runtime/mod_fmr_production_application_bootstrap.f90\nFortran runtime warning: An array temporary was created\n",
+          "seconds": 0.09127955399999621,
+          "limit_seconds": 20,
+          "censored": false
+        },
+        "origin_sha256": "dadeb411d8d19f723b70bd2009a73a5c7a7c5ef684612d82ea173828b712b8fa",
+        "corrected_first_window_hot_cold_full_native_exact": true
+      },
+      "public": {
+        "complete": true,
+        "runs": {
+          "wet": {
+            "argv": [
+              "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python3",
+              "-B",
+              "/home/runner/work/SWAP5/SWAP5/app/hybrid_water/macro_window09.py",
+              "--input",
+              "/home/runner/work/_temp/window09-prepared/case",
+              "--v5-declaration",
+              "/home/runner/work/_temp/window09-prepared/declaration.json",
+              "--native",
+              "/home/runner/work/_temp/window09-build/window09.exe",
+              "--work",
+              "/home/runner/work/_temp/window09-public-result/wet-input",
+              "--checkpoint",
+              "/home/runner/work/_temp/window09-result/prefix.bin",
+              "--output",
+              "/home/runner/work/_temp/window09-public-result/wet.bin"
+            ],
+            "returncode": 0,
+            "stdout": " WINDOW09_STEP           1  0.86650000000000005       0.86850000000000005                0           3           0           0           0   2.3719633028551623E-015\n WINDOW09_INVENTORY  0.86850000000000005        154.64379431832432        154.64408120887816        4.8939779082465070E-004   2.0250723698922961E-004   2.3719633028551623E-015\n SOURCE_BOUND_WINDOW09_PASSwet           1\n",
+            "stderr": "At line 600 of file /home/runner/work/SWAP5/SWAP5/src/runtime/mod_fmr_production_application_bootstrap.f90\nFortran runtime warning: An array temporary was created\n",
+            "seconds": 0.43974065799999096,
+            "limit_seconds": 20,
+            "censored": false
+          },
+          "old-refusal": {
+            "argv": [
+              "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python3",
+              "-B",
+              "/home/runner/work/SWAP5/SWAP5/app/hybrid_water/macro_window09.py",
+              "--input",
+              "/home/runner/work/_temp/window09-prepared/case",
+              "--v5-declaration",
+              "/home/runner/work/_temp/window09-prepared/declaration.json",
+              "--native",
+              "/home/runner/work/_temp/window09-build/window09.exe",
+              "--work",
+              "/home/runner/work/_temp/window09-public-result/old-refusal-input",
+              "--checkpoint",
+              "/home/runner/work/_temp/window09-prepared/original-hot.bin",
+              "--output",
+              "/home/runner/work/_temp/window09-public-result/old-refusal.bin"
+            ],
+            "returncode": 1,
+            "stdout": " PUBLIC_FAILURE source-window continuation proposal\n",
+            "stderr": "ERROR STOP 1\n\nError termination. Backtrace:\n#0  0x7fe453a23e59 in ???\n#1  0x7fe453a24a71 in ???\n#2  0x7fe453a2617a in ???\n#3  0x55f9630013f4 in require\n\tat /home/runner/work/SWAP5/SWAP5/app/hybrid_water/macro_window09.f90:113\n#4  0x55f962fcb4cd in macro_window09\n\tat /home/runner/work/SWAP5/SWAP5/app/hybrid_water/macro_window09.f90:47\n#5  0x55f963001443 in main\n\tat /home/runner/work/SWAP5/SWAP5/app/hybrid_water/macro_window09.f90:3\n",
+            "seconds": 0.39103174499999227,
+            "limit_seconds": 20,
+            "censored": false
+          }
+        },
+        "public_native_complete_image_exact": true,
+        "old_refusal_no_partial_output": true,
+        "original_sha256": "a3dbc5f83001cf5524c5b44333eb64abe565456459bbd0d6ed9ea92908c67548",
+        "old_primary_prefix_repeated": 0
+      }
+    },
+    {
+      "artifact_id": 16071879912,
+      "original_zip_sha256": "e397b4bbcb9c62c4735ffbb11edcf198a8371959659199cf8c18ba399eeb4991",
+      "original_zip_bytes": 2155101,
+      "actual_native_source_head": "37a696de428505821beaa6844741d27b693e3cb9",
+      "actual_source_owner_head": "37a696de428505821beaa6844741d27b693e3cb9",
+      "native_result": {
+        "complete": true,
+        "files": {
+          "cold.bin": {
+            "sha256": "df9afe8dd62695cc3ecf8d1e1ff52603a74078c7f785ea72075e224fd6389f4d",
+            "stock_cm": 154.6440812001267,
+            "revision": 437,
+            "clock": 0.8685,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "cold.bin-first.bin": {
+            "sha256": "df9afe8dd62695cc3ecf8d1e1ff52603a74078c7f785ea72075e224fd6389f4d",
+            "stock_cm": 154.6440812001267,
+            "revision": 437,
+            "clock": 0.8685,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "cold.bin-initial.bin": {
+            "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+            "stock_cm": 154.64393774744366,
+            "revision": 436,
+            "clock": 0.8675,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "old-refused.bin": {
+            "sha256": "a3dbc5f83001cf5524c5b44333eb64abe565456459bbd0d6ed9ea92908c67548",
+            "stock_cm": 154.71203258761867,
+            "revision": 2,
+            "clock": 0.002,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "prefix.bin": {
+            "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+            "stock_cm": 154.64379431832435,
+            "revision": 435,
+            "clock": 0.8665,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "prefix.bin-first.bin": {
+            "sha256": "b07b3d97b123a640ab93519924f64043a442e61acc8f0c097790a7bbc50a274e",
+            "stock_cm": 154.7117962550758,
+            "revision": 3,
+            "clock": 0.004,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "prefix.bin-initial.bin": {
+            "sha256": "5aef57dbbbc78ab20c6541f8c293642bf62d087e3650f39f579a44ad2f23f25b",
+            "stock_cm": 154.71203258761867,
+            "revision": 2,
+            "clock": 0.002,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-direct.bin": {
+            "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+            "stock_cm": 154.64393774744366,
+            "revision": 436,
+            "clock": 0.8675,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-direct.bin-first.bin": {
+            "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+            "stock_cm": 154.64393774744366,
+            "revision": 436,
+            "clock": 0.8675,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-direct.bin-initial.bin": {
+            "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+            "stock_cm": 154.64379431832435,
+            "revision": 435,
+            "clock": 0.8665,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-retry.bin": {
+            "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+            "stock_cm": 154.64393774744366,
+            "revision": 436,
+            "clock": 0.8675,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-retry.bin-first.bin": {
+            "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+            "stock_cm": 154.64393774744366,
+            "revision": 436,
+            "clock": 0.8675,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-retry.bin-initial.bin": {
+            "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+            "stock_cm": 154.64379431832435,
+            "revision": 435,
+            "clock": 0.8665,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-retry.bin-rejected.bin": {
+            "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+            "stock_cm": 154.64379431832435,
+            "revision": 435,
+            "clock": 0.8665,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-two.bin": {
+            "sha256": "df9afe8dd62695cc3ecf8d1e1ff52603a74078c7f785ea72075e224fd6389f4d",
+            "stock_cm": 154.6440812001267,
+            "revision": 437,
+            "clock": 0.8685,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-two.bin-first.bin": {
+            "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+            "stock_cm": 154.64393774744366,
+            "revision": 436,
+            "clock": 0.8675,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet-two.bin-initial.bin": {
+            "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+            "stock_cm": 154.64379431832435,
+            "revision": 435,
+            "clock": 0.8665,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet.bin": {
+            "sha256": "cbb3ffdbf850812f4f0f2fdc6e19aa0c2b5ddd62d614fe4e4b02d4e808497b2d",
+            "stock_cm": 154.64408120887816,
+            "revision": 436,
+            "clock": 0.8685,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet.bin-first.bin": {
+            "sha256": "cbb3ffdbf850812f4f0f2fdc6e19aa0c2b5ddd62d614fe4e4b02d4e808497b2d",
+            "stock_cm": 154.64408120887816,
+            "revision": 436,
+            "clock": 0.8685,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "wet.bin-initial.bin": {
+            "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+            "stock_cm": 154.64379431832435,
+            "revision": 435,
+            "clock": 0.8665,
+            "lineage": 508081,
+            "bytes": 27364
+          }
+        },
+        "maximum_independent_mass_residual_cm": 1.252747905411411e-13,
+        "maximum_route_seconds": 1.3691613510000025,
+        "real_positive_rain_canopy": true,
+        "original_first_nonzero_rain_measure_cm": 0.0301
+      },
+      "all_complete_Windows_Ubuntu_native_images_exact": false,
+      "cross_host_bitwise_differences": {
+        "prefix.bin": {
+          "node": 42,
+          "word_index_zero_based": 179,
+          "Windows": 0.3855642416461183,
+          "Ubuntu": 0.3855642416461184,
+          "absolute_difference": 1.1102230246251565e-16,
+          "existing_retention_bound": 1e-14
+        },
+        "wet-direct.bin-initial.bin": {
+          "node": 42,
+          "word_index_zero_based": 179,
+          "Windows": 0.3855642416461183,
+          "Ubuntu": 0.3855642416461184,
+          "absolute_difference": 1.1102230246251565e-16,
+          "existing_retention_bound": 1e-14
+        },
+        "wet-retry.bin-initial.bin": {
+          "node": 42,
+          "word_index_zero_based": 179,
+          "Windows": 0.3855642416461183,
+          "Ubuntu": 0.3855642416461184,
+          "absolute_difference": 1.1102230246251565e-16,
+          "existing_retention_bound": 1e-14
+        },
+        "wet-retry.bin-rejected.bin": {
+          "node": 42,
+          "word_index_zero_based": 179,
+          "Windows": 0.3855642416461183,
+          "Ubuntu": 0.3855642416461184,
+          "absolute_difference": 1.1102230246251565e-16,
+          "existing_retention_bound": 1e-14
+        },
+        "wet-two.bin-initial.bin": {
+          "node": 42,
+          "word_index_zero_based": 179,
+          "Windows": 0.3855642416461183,
+          "Ubuntu": 0.3855642416461184,
+          "absolute_difference": 1.1102230246251565e-16,
+          "existing_retention_bound": 1e-14
+        },
+        "wet.bin-initial.bin": {
+          "node": 42,
+          "word_index_zero_based": 179,
+          "Windows": 0.3855642416461183,
+          "Ubuntu": 0.3855642416461184,
+          "absolute_difference": 1.1102230246251565e-16,
+          "existing_retention_bound": 1e-14
+        }
+      },
+      "original_members": [
+        {
+          "path": "window09-source.json",
+          "sha256": "01dc922d8f6b5177c5b31200afd5066befc8fe75f24f748479904e831f0d1e07",
+          "bytes": 12574
+        },
+        {
+          "path": "window09-result/cold.bin-first.bin",
+          "sha256": "df9afe8dd62695cc3ecf8d1e1ff52603a74078c7f785ea72075e224fd6389f4d",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/cold.bin",
+          "sha256": "df9afe8dd62695cc3ecf8d1e1ff52603a74078c7f785ea72075e224fd6389f4d",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/cold.bin-initial.bin",
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/old-refused.bin",
+          "sha256": "a3dbc5f83001cf5524c5b44333eb64abe565456459bbd0d6ed9ea92908c67548",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/prefix.bin",
+          "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/prefix.bin-first.bin",
+          "sha256": "b07b3d97b123a640ab93519924f64043a442e61acc8f0c097790a7bbc50a274e",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/prefix.bin-initial.bin",
+          "sha256": "5aef57dbbbc78ab20c6541f8c293642bf62d087e3650f39f579a44ad2f23f25b",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/result.json",
+          "sha256": "47a4be251e35fe23a120df6136394dcda8246647303ec50c064b60e4a7e6e07d",
+          "bytes": 81277
+        },
+        {
+          "path": "window09-result/wet-direct.bin",
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet-direct.bin-first.bin",
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet-direct.bin-initial.bin",
+          "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet-retry.bin",
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet-retry.bin-first.bin",
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet-retry.bin-initial.bin",
+          "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet-retry.bin-rejected.bin",
+          "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet-two.bin",
+          "sha256": "df9afe8dd62695cc3ecf8d1e1ff52603a74078c7f785ea72075e224fd6389f4d",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet-two.bin-first.bin",
+          "sha256": "2f151275b4075561741d90da645bb165e35fabfe8cddcb9afc8f86704c216d52",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet-two.bin-initial.bin",
+          "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet.bin",
+          "sha256": "cbb3ffdbf850812f4f0f2fdc6e19aa0c2b5ddd62d614fe4e4b02d4e808497b2d",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet.bin-first.bin",
+          "sha256": "cbb3ffdbf850812f4f0f2fdc6e19aa0c2b5ddd62d614fe4e4b02d4e808497b2d",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-result/wet.bin-initial.bin",
+          "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/INPUT_IDENTITY.json",
+          "sha256": "6742ec0c2cc7543f095b2fa8edcbaff43f71771658689eeaf991a88e63563d69",
+          "bytes": 3767
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/controls.bin",
+          "sha256": "b7bcb925c83ea7f02ece9f639f02e3ababfb3151394871cfdb2b7a014e8c0d94",
+          "bytes": 172
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/forcing.bin",
+          "sha256": "8d4828e9f46b5563419189f2cc75a3f0562f5b157b61e9e9437c2e55681ad9ed",
+          "bytes": 6612
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/material.bin",
+          "sha256": "6b52a3e8e7c8d19e06c03107b94d05bb6dcba12feccc9faa1b7ced9aa6e142f7",
+          "bytes": 9628
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/andelst_meteo.998",
+          "sha256": "4a78610169f6356ee739ecb939c4e6befb564a2898ea007f6d7421280c01b7d9",
+          "bytes": 32409
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/andelst_meteo.999",
+          "sha256": "ba5c1f880f6166842ed292c18fd12a142cfda4158002f9487fd1420e734e7b72",
+          "bytes": 11018
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/andelst_rain.998",
+          "sha256": "a65461b5291bb146033302cc86a13713885585c1a262ed1a4bcb3eab165b7f62",
+          "bytes": 105000
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/andelst_rain.999",
+          "sha256": "3cc22751f89d46eef91c82607fdba432a2cd32505a9651dc58727ea2f8fd7060",
+          "bytes": 26700
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/control_plot.inp",
+          "sha256": "d85c898b8b6bd6b5fe5f6dd34e582b3da2c574610eb22f9c5e1f824d2c467bdc",
+          "bytes": 1414
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/observed/DRN.csv",
+          "sha256": "9addc10fba3fd5c1f4ce5dc3a2080f6ffe3c5d1c1619844b7e4720a565664ad2",
+          "bytes": 8057
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/observed/GWL.csv",
+          "sha256": "05d53759c2f00877dd93b773cce91c96dad235bbc2c2e3a067eefb7ea02b3505",
+          "bytes": 740
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/plot_swap.cmd",
+          "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "bytes": 88
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/run_swap.cmd",
+          "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "bytes": 51
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/swap.bbc",
+          "sha256": "ed83fe31870676cef7a57a27ce2372abc53cc0755b0f4ea6b0b6248e152480ff",
+          "bytes": 9788
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/swap.dra",
+          "sha256": "4c23dec437ee72338db01b04d82829d57b2cf994f9395bba1691aebaa32cface",
+          "bytes": 3411
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/swap.swp",
+          "sha256": "9144676d90104e6508d8b47fc678a58e034a026ea6d525bfe0452c1c0fbf9b3f",
+          "bytes": 26423
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/wintcer1.crp",
+          "sha256": "214a3c59a1ec83e2be9bb3889a18ce773cc7730dbd8b23558d0520a764e3fcd7",
+          "bytes": 8433
+        },
+        {
+          "path": "window09-public-result/old-refusal-input/sources/wintcer2.crp",
+          "sha256": "5818576bb56ff54404af66b9235a83629d7e9480df76bb603d3b2b71a532debe",
+          "bytes": 8217
+        },
+        {
+          "path": "window09-public-result/result.json",
+          "sha256": "a0e91b56dee0a28070b4447c8db21c0d583100678d341db87b4a0b0aa016f358",
+          "bytes": 2651
+        },
+        {
+          "path": "window09-public-result/wet-input/INPUT_IDENTITY.json",
+          "sha256": "6742ec0c2cc7543f095b2fa8edcbaff43f71771658689eeaf991a88e63563d69",
+          "bytes": 3767
+        },
+        {
+          "path": "window09-public-result/wet-input/controls.bin",
+          "sha256": "b7bcb925c83ea7f02ece9f639f02e3ababfb3151394871cfdb2b7a014e8c0d94",
+          "bytes": 172
+        },
+        {
+          "path": "window09-public-result/wet-input/forcing.bin",
+          "sha256": "8d4828e9f46b5563419189f2cc75a3f0562f5b157b61e9e9437c2e55681ad9ed",
+          "bytes": 6612
+        },
+        {
+          "path": "window09-public-result/wet-input/material.bin",
+          "sha256": "6b52a3e8e7c8d19e06c03107b94d05bb6dcba12feccc9faa1b7ced9aa6e142f7",
+          "bytes": 9628
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/andelst_meteo.998",
+          "sha256": "4a78610169f6356ee739ecb939c4e6befb564a2898ea007f6d7421280c01b7d9",
+          "bytes": 32409
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/andelst_meteo.999",
+          "sha256": "ba5c1f880f6166842ed292c18fd12a142cfda4158002f9487fd1420e734e7b72",
+          "bytes": 11018
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/andelst_rain.998",
+          "sha256": "a65461b5291bb146033302cc86a13713885585c1a262ed1a4bcb3eab165b7f62",
+          "bytes": 105000
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/andelst_rain.999",
+          "sha256": "3cc22751f89d46eef91c82607fdba432a2cd32505a9651dc58727ea2f8fd7060",
+          "bytes": 26700
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/control_plot.inp",
+          "sha256": "d85c898b8b6bd6b5fe5f6dd34e582b3da2c574610eb22f9c5e1f824d2c467bdc",
+          "bytes": 1414
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/observed/DRN.csv",
+          "sha256": "9addc10fba3fd5c1f4ce5dc3a2080f6ffe3c5d1c1619844b7e4720a565664ad2",
+          "bytes": 8057
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/observed/GWL.csv",
+          "sha256": "05d53759c2f00877dd93b773cce91c96dad235bbc2c2e3a067eefb7ea02b3505",
+          "bytes": 740
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/plot_swap.cmd",
+          "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "bytes": 88
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/run_swap.cmd",
+          "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "bytes": 51
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/swap.bbc",
+          "sha256": "ed83fe31870676cef7a57a27ce2372abc53cc0755b0f4ea6b0b6248e152480ff",
+          "bytes": 9788
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/swap.dra",
+          "sha256": "4c23dec437ee72338db01b04d82829d57b2cf994f9395bba1691aebaa32cface",
+          "bytes": 3411
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/swap.swp",
+          "sha256": "9144676d90104e6508d8b47fc678a58e034a026ea6d525bfe0452c1c0fbf9b3f",
+          "bytes": 26423
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/wintcer1.crp",
+          "sha256": "214a3c59a1ec83e2be9bb3889a18ce773cc7730dbd8b23558d0520a764e3fcd7",
+          "bytes": 8433
+        },
+        {
+          "path": "window09-public-result/wet-input/sources/wintcer2.crp",
+          "sha256": "5818576bb56ff54404af66b9235a83629d7e9480df76bb603d3b2b71a532debe",
+          "bytes": 8217
+        },
+        {
+          "path": "window09-public-result/wet.bin",
+          "sha256": "cbb3ffdbf850812f4f0f2fdc6e19aa0c2b5ddd62d614fe4e4b02d4e808497b2d",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-public-result/wet.bin-first.bin",
+          "sha256": "cbb3ffdbf850812f4f0f2fdc6e19aa0c2b5ddd62d614fe4e4b02d4e808497b2d",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-public-result/wet.bin-initial.bin",
+          "sha256": "1dd40491d48fd4726780b1164b6ec0e05f6c3e3b2116ae51b047bd4722c41d4f",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-producer-result/corrected.bin",
+          "sha256": "5aef57dbbbc78ab20c6541f8c293642bf62d087e3650f39f579a44ad2f23f25b",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-producer-result/corrected.bin-first.bin",
+          "sha256": "dadeb411d8d19f723b70bd2009a73a5c7a7c5ef684612d82ea173828b712b8fa",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-producer-result/corrected.bin-initial.bin",
+          "sha256": "c26f3824c9373a8b44873cbcac53b8212c134ab4822c01b3d82cbf201f4e08b5",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-producer-result/result.json",
+          "sha256": "87b1be11a65cff36b4d1654b7e5403bda88ceab44f80010c043b5bbf2e348d5c",
+          "bytes": 1578
+        },
+        {
+          "path": "window09-producer-cold/cold.bin",
+          "sha256": "5aef57dbbbc78ab20c6541f8c293642bf62d087e3650f39f579a44ad2f23f25b",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-producer-cold/cold.bin-first.bin",
+          "sha256": "5aef57dbbbc78ab20c6541f8c293642bf62d087e3650f39f579a44ad2f23f25b",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-producer-cold/cold.bin-initial.bin",
+          "sha256": "dadeb411d8d19f723b70bd2009a73a5c7a7c5ef684612d82ea173828b712b8fa",
+          "bytes": 27364
+        },
+        {
+          "path": "window09-producer-cold/result.json",
+          "sha256": "743a4fc6ec1af5f68c5fd6af16e95e990a3165519ee70043c2c5d382dbd0ed34",
+          "bytes": 1004
+        },
+        {
+          "path": "window09-build-record/input/INPUT_IDENTITY.json",
+          "sha256": "6742ec0c2cc7543f095b2fa8edcbaff43f71771658689eeaf991a88e63563d69",
+          "bytes": 3767
+        },
+        {
+          "path": "window09-build-record/input/controls.bin",
+          "sha256": "b7bcb925c83ea7f02ece9f639f02e3ababfb3151394871cfdb2b7a014e8c0d94",
+          "bytes": 172
+        },
+        {
+          "path": "window09-build-record/input/forcing.bin",
+          "sha256": "8d4828e9f46b5563419189f2cc75a3f0562f5b157b61e9e9437c2e55681ad9ed",
+          "bytes": 6612
+        },
+        {
+          "path": "window09-build-record/input/material.bin",
+          "sha256": "6b52a3e8e7c8d19e06c03107b94d05bb6dcba12feccc9faa1b7ced9aa6e142f7",
+          "bytes": 9628
+        },
+        {
+          "path": "window09-build-record/input/sources/andelst_meteo.998",
+          "sha256": "4a78610169f6356ee739ecb939c4e6befb564a2898ea007f6d7421280c01b7d9",
+          "bytes": 32409
+        },
+        {
+          "path": "window09-build-record/input/sources/andelst_meteo.999",
+          "sha256": "ba5c1f880f6166842ed292c18fd12a142cfda4158002f9487fd1420e734e7b72",
+          "bytes": 11018
+        },
+        {
+          "path": "window09-build-record/input/sources/andelst_rain.998",
+          "sha256": "a65461b5291bb146033302cc86a13713885585c1a262ed1a4bcb3eab165b7f62",
+          "bytes": 105000
+        },
+        {
+          "path": "window09-build-record/input/sources/andelst_rain.999",
+          "sha256": "3cc22751f89d46eef91c82607fdba432a2cd32505a9651dc58727ea2f8fd7060",
+          "bytes": 26700
+        },
+        {
+          "path": "window09-build-record/input/sources/control_plot.inp",
+          "sha256": "d85c898b8b6bd6b5fe5f6dd34e582b3da2c574610eb22f9c5e1f824d2c467bdc",
+          "bytes": 1414
+        },
+        {
+          "path": "window09-build-record/input/sources/observed/DRN.csv",
+          "sha256": "9addc10fba3fd5c1f4ce5dc3a2080f6ffe3c5d1c1619844b7e4720a565664ad2",
+          "bytes": 8057
+        },
+        {
+          "path": "window09-build-record/input/sources/observed/GWL.csv",
+          "sha256": "05d53759c2f00877dd93b773cce91c96dad235bbc2c2e3a067eefb7ea02b3505",
+          "bytes": 740
+        },
+        {
+          "path": "window09-build-record/input/sources/plot_swap.cmd",
+          "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "bytes": 88
+        },
+        {
+          "path": "window09-build-record/input/sources/run_swap.cmd",
+          "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "bytes": 51
+        },
+        {
+          "path": "window09-build-record/input/sources/swap.bbc",
+          "sha256": "ed83fe31870676cef7a57a27ce2372abc53cc0755b0f4ea6b0b6248e152480ff",
+          "bytes": 9788
+        },
+        {
+          "path": "window09-build-record/input/sources/swap.dra",
+          "sha256": "4c23dec437ee72338db01b04d82829d57b2cf994f9395bba1691aebaa32cface",
+          "bytes": 3411
+        },
+        {
+          "path": "window09-build-record/input/sources/swap.swp",
+          "sha256": "9144676d90104e6508d8b47fc678a58e034a026ea6d525bfe0452c1c0fbf9b3f",
+          "bytes": 26423
+        },
+        {
+          "path": "window09-build-record/input/sources/wintcer1.crp",
+          "sha256": "214a3c59a1ec83e2be9bb3889a18ce773cc7730dbd8b23558d0520a764e3fcd7",
+          "bytes": 8433
+        },
+        {
+          "path": "window09-build-record/input/sources/wintcer2.crp",
+          "sha256": "5818576bb56ff54404af66b9235a83629d7e9480df76bb603d3b2b71a532debe",
+          "bytes": 8217
+        },
+        {
+          "path": "window09-build-record/result.json",
+          "sha256": "980c8a66241657b1e16059a1816748993d865b091c5cfcb3a200e30ac9ace440",
+          "bytes": 303570
+        },
+        {
+          "path": "window09-producer-record/input/INPUT_IDENTITY.json",
+          "sha256": "6742ec0c2cc7543f095b2fa8edcbaff43f71771658689eeaf991a88e63563d69",
+          "bytes": 3767
+        },
+        {
+          "path": "window09-producer-record/input/controls.bin",
+          "sha256": "b7bcb925c83ea7f02ece9f639f02e3ababfb3151394871cfdb2b7a014e8c0d94",
+          "bytes": 172
+        },
+        {
+          "path": "window09-producer-record/input/forcing.bin",
+          "sha256": "8d4828e9f46b5563419189f2cc75a3f0562f5b157b61e9e9437c2e55681ad9ed",
+          "bytes": 6612
+        },
+        {
+          "path": "window09-producer-record/input/material.bin",
+          "sha256": "6b52a3e8e7c8d19e06c03107b94d05bb6dcba12feccc9faa1b7ced9aa6e142f7",
+          "bytes": 9628
+        },
+        {
+          "path": "window09-producer-record/input/sources/andelst_meteo.998",
+          "sha256": "4a78610169f6356ee739ecb939c4e6befb564a2898ea007f6d7421280c01b7d9",
+          "bytes": 32409
+        },
+        {
+          "path": "window09-producer-record/input/sources/andelst_meteo.999",
+          "sha256": "ba5c1f880f6166842ed292c18fd12a142cfda4158002f9487fd1420e734e7b72",
+          "bytes": 11018
+        },
+        {
+          "path": "window09-producer-record/input/sources/andelst_rain.998",
+          "sha256": "a65461b5291bb146033302cc86a13713885585c1a262ed1a4bcb3eab165b7f62",
+          "bytes": 105000
+        },
+        {
+          "path": "window09-producer-record/input/sources/andelst_rain.999",
+          "sha256": "3cc22751f89d46eef91c82607fdba432a2cd32505a9651dc58727ea2f8fd7060",
+          "bytes": 26700
+        },
+        {
+          "path": "window09-producer-record/input/sources/control_plot.inp",
+          "sha256": "d85c898b8b6bd6b5fe5f6dd34e582b3da2c574610eb22f9c5e1f824d2c467bdc",
+          "bytes": 1414
+        },
+        {
+          "path": "window09-producer-record/input/sources/observed/DRN.csv",
+          "sha256": "9addc10fba3fd5c1f4ce5dc3a2080f6ffe3c5d1c1619844b7e4720a565664ad2",
+          "bytes": 8057
+        },
+        {
+          "path": "window09-producer-record/input/sources/observed/GWL.csv",
+          "sha256": "05d53759c2f00877dd93b773cce91c96dad235bbc2c2e3a067eefb7ea02b3505",
+          "bytes": 740
+        },
+        {
+          "path": "window09-producer-record/input/sources/plot_swap.cmd",
+          "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "bytes": 88
+        },
+        {
+          "path": "window09-producer-record/input/sources/run_swap.cmd",
+          "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "bytes": 51
+        },
+        {
+          "path": "window09-producer-record/input/sources/swap.bbc",
+          "sha256": "ed83fe31870676cef7a57a27ce2372abc53cc0755b0f4ea6b0b6248e152480ff",
+          "bytes": 9788
+        },
+        {
+          "path": "window09-producer-record/input/sources/swap.dra",
+          "sha256": "4c23dec437ee72338db01b04d82829d57b2cf994f9395bba1691aebaa32cface",
+          "bytes": 3411
+        },
+        {
+          "path": "window09-producer-record/input/sources/swap.swp",
+          "sha256": "9144676d90104e6508d8b47fc678a58e034a026ea6d525bfe0452c1c0fbf9b3f",
+          "bytes": 26423
+        },
+        {
+          "path": "window09-producer-record/input/sources/wintcer1.crp",
+          "sha256": "214a3c59a1ec83e2be9bb3889a18ce773cc7730dbd8b23558d0520a764e3fcd7",
+          "bytes": 8433
+        },
+        {
+          "path": "window09-producer-record/input/sources/wintcer2.crp",
+          "sha256": "5818576bb56ff54404af66b9235a83629d7e9480df76bb603d3b2b71a532debe",
+          "bytes": 8217
+        },
+        {
+          "path": "window09-producer-record/result.json",
+          "sha256": "1ca23f9fb19e67c4868da0be54811fc1ff1eb217e855797f4271d37429c91337",
+          "bytes": 357374
+        },
+        {
+          "path": "window09-build/window09.exe",
+          "sha256": "5e55c5e18660fc897b533a2a89bb5c1fdb39c4a64980860c93664f40e92bbb8a",
+          "bytes": 4797520
+        }
+      ],
+      "independent_reader_sha256": "c7ef8b5ae0a2b6085239139cf5996a3cd0276e8e1cb0c6f4689a546d306724ff",
+      "producer": {
+        "complete": true,
+        "actual_build_source_head": "37a696de428505821beaa6844741d27b693e3cb9",
+        "build_receipt_sha256": "1ca23f9fb19e67c4868da0be54811fc1ff1eb217e855797f4271d37429c91337",
+        "native": {
+          "argv": [
+            "/home/runner/work/_temp/window09-producer-build/window09.exe",
+            "two",
+            "/home/runner/work/_temp/window09-producer-record/input",
+            "/home/runner/work/_temp/window09-producer-result/corrected.bin",
+            "6906876280054752825"
+          ],
+          "returncode": 0,
+          "stdout": " PUBLIC_RESULT           0 T           3           0  -4.9974835467786471E-014 ADMITTED           0           1\n PUBLIC_INVENTORY   1.0000000000000000E-003   154.71226966542611        154.71215102244349        4.5532941676467047E-008   1.1868851550513883E-004  -4.9974835467786471E-014\n PUBLIC_RESULT           0 T           3           0   5.0917711887088490E-014 ADMITTED           0           1\n PUBLIC_INVENTORY   2.0000000000000000E-003   154.71226966542611        154.71203258761867        2.3170992301818221E-007   2.3730951736471642E-004   9.4287641930201893E-016\n SOURCE_BOUND_PUBLIC_BOOTSTRAP_PASStwo\n",
+          "stderr": "",
+          "seconds": 0.1613880180000251,
+          "limit_seconds": 20,
+          "censored": false
+        },
+        "original_sha256": "a3dbc5f83001cf5524c5b44333eb64abe565456459bbd0d6ed9ea92908c67548",
+        "all_matrix_macro_canopy_boesten_and_other_native_words_exact": true,
+        "corrected_only_word_index_zero_based": 3181,
+        "corrected_sha256": "5aef57dbbbc78ab20c6541f8c293642bf62d087e3650f39f579a44ad2f23f25b",
+        "clock": 0.002,
+        "source_endpoint": 0.002
+      },
+      "producer_cold": {
+        "complete": true,
+        "native": {
+          "argv": [
+            "/home/runner/work/_temp/window09-producer-build/window09.exe",
+            "cold",
+            "/home/runner/work/_temp/window09-producer-record/input",
+            "/home/runner/work/_temp/window09-producer-cold/cold.bin",
+            "6906876280054752825",
+            "/home/runner/work/_temp/window09-producer-result/corrected.bin-first.bin"
+          ],
+          "returncode": 0,
+          "stdout": " PUBLIC_RESULT           0 T           3           0   5.0917711887088490E-014 ADMITTED           0           1\n PUBLIC_INVENTORY   2.0000000000000000E-003   154.71215102244349        154.71203258761867        1.8617698134171516E-007   1.1862100185957758E-004   5.0917711887088490E-014\n SOURCE_BOUND_PUBLIC_BOOTSTRAP_PASScold\n",
+          "stderr": "",
+          "seconds": 0.056026127999984965,
+          "limit_seconds": 20,
+          "censored": false
+        },
+        "origin_sha256": "dadeb411d8d19f723b70bd2009a73a5c7a7c5ef684612d82ea173828b712b8fa",
+        "corrected_first_window_hot_cold_full_native_exact": true
+      },
+      "public": {
+        "complete": true,
+        "runs": {
+          "wet": {
+            "argv": [
+              "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python3",
+              "-B",
+              "/home/runner/work/SWAP5/SWAP5/app/hybrid_water/macro_window09.py",
+              "--input",
+              "/home/runner/work/_temp/window09-prepared/case",
+              "--v5-declaration",
+              "/home/runner/work/_temp/window09-prepared/declaration.json",
+              "--native",
+              "/home/runner/work/_temp/window09-build/window09.exe",
+              "--work",
+              "/home/runner/work/_temp/window09-public-result/wet-input",
+              "--checkpoint",
+              "/home/runner/work/_temp/window09-result/prefix.bin",
+              "--output",
+              "/home/runner/work/_temp/window09-public-result/wet.bin"
+            ],
+            "returncode": 0,
+            "stdout": " WINDOW09_STEP           1  0.86650000000000005       0.86850000000000005                0           3           0           0           0   2.3719633028551623E-015\n WINDOW09_INVENTORY  0.86850000000000005        154.64379431832432        154.64408120887816        4.8939779082465070E-004   2.0250723698922961E-004   2.3719633028551623E-015\n SOURCE_BOUND_WINDOW09_PASSwet           1\n",
+            "stderr": "",
+            "seconds": 0.27211093599999003,
+            "limit_seconds": 20,
+            "censored": false
+          },
+          "old-refusal": {
+            "argv": [
+              "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python3",
+              "-B",
+              "/home/runner/work/SWAP5/SWAP5/app/hybrid_water/macro_window09.py",
+              "--input",
+              "/home/runner/work/_temp/window09-prepared/case",
+              "--v5-declaration",
+              "/home/runner/work/_temp/window09-prepared/declaration.json",
+              "--native",
+              "/home/runner/work/_temp/window09-build/window09.exe",
+              "--work",
+              "/home/runner/work/_temp/window09-public-result/old-refusal-input",
+              "--checkpoint",
+              "/home/runner/work/_temp/window09-prepared/original-hot.bin",
+              "--output",
+              "/home/runner/work/_temp/window09-public-result/old-refusal.bin"
+            ],
+            "returncode": 1,
+            "stdout": " PUBLIC_FAILURE source-window continuation proposal\n",
+            "stderr": "ERROR STOP 1\n\nError termination. Backtrace:\n#0  0x7f02b6823e59 in ???\n#1  0x7f02b6824a71 in ???\n#2  0x558217136460 in require.3.part.0\n#3  0x558217157c9c in MAIN__\n#4  0x558216dae47e in main\n",
+            "seconds": 0.2223715220000031,
+            "limit_seconds": 20,
+            "censored": false
+          }
+        },
+        "public_native_complete_image_exact": true,
+        "old_refusal_no_partial_output": true,
+        "original_sha256": "a3dbc5f83001cf5524c5b44333eb64abe565456459bbd0d6ed9ea92908c67548",
+        "old_primary_prefix_repeated": 0
+      }
+    }
+  ],
+  "portability": {
+    "status": "BOUNDED_EXISTING_RETENTION_CRITERION_PASS_BITWISE_CROSS_HOST_FAIL_RETAINED",
+    "all_O0_O2_native_images_exact_within_each_host": true,
+    "cross_host_all_images_bitwise_exact": false,
+    "cross_host_wet_endpoints_exact": true,
+    "dry_theta_node": 42,
+    "word_index_zero_based": 179,
+    "absolute_difference": 1.1102230246251565e-16,
+    "representable_steps": 2,
+    "existing_pointwise_retention_bound": 1e-14,
+    "original_strict_observer": "FAILED_BITWISE_CROSS_HOST_COMPARISON_PRESERVED_NOT_PASS",
+    "interpretation": "Consistent with retention roundoff; compiler/libm cause not isolated. No physics or tolerance change.",
+    "MACRO_EXTENDED_READY": false,
+    "MACRO_HISTORICAL_COMPLETE": false,
+    "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+  },
+  "native_limit_seconds": 20,
+  "no_physics_or_budget_change": true
+}
