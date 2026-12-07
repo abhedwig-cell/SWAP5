@@ -29,26 +29,26 @@
   },
   "physical_operator": "hydraulic-potential-wall-v5",
   "active_v5_sorptivity": {
-    "meaning": "Explicit v5 empirical seed and parallel coefficients. Not raw SWSORP1/Parlange-equivalent parameters or an empirical calibration claim.",
+    "meaning": "Explicit v5 seed and parallel coefficients. Values are the source-initialized SWSORP1 Parlange fit already used by the admitted typed fixture; raw SWP SorpMax/Alfa dummies are not coefficient authority. This mapping transfers a declared material and does not reimplement or generically qualify Parlange fitting.",
     "maximum_cm_per_sqrt_day": [
-      0.30000000000000004,
-      0.30000000000000004,
-      0.6000000000000001,
-      5.0,
-      5.0,
-      5.0,
-      5.0,
-      5.0
+      2.129973435840454,
+      3.7380882091182452,
+      1.7803260787646729,
+      3.612117626291869,
+      4.547230977200203,
+      4.492668254462822,
+      5.702713831392845,
+      15.407113970372682
     ],
     "alpha": [
-      0.5,
-      0.5,
-      0.5,
-      0.5,
-      0.5,
-      0.5,
-      0.5,
-      0.5
+      0.7873493975544719,
+      0.7873493975544719,
+      0.992212225651055,
+      0.6551686551299005,
+      0.5926564965661602,
+      0.6673554033932819,
+      0.6528880385316372,
+      0.6528880385316372
     ],
     "parallel": [
       0.33000000000000007,
@@ -59,6 +59,19 @@
       0.5,
       0.5,
       0.5
-    ]
+    ],
+    "source_of_values": {
+      "commit": "4358898220ef6753088e1e295bb422d5df518844",
+      "archive": "integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_ORIGINAL_O0_EVIDENCE.zip",
+      "archive_sha256": "6e04b189753e8873d3965ab5ea4ccf776ec540945a874e7600f45adbc5cc8735",
+      "original_path": "raw/original-initialization-003/initial-context.bin",
+      "payload_sha256": "01e1e9506eae590931107e8036f646cadf7ef316764708ff3f8b859cf71f4ef1",
+      "fields": [
+        "sorption_max",
+        "sorption_alpha",
+        "sorption_parallel"
+      ],
+      "original_normalization": "SWAP.ZIP/SWAP/macropore.f90:914-1000 PARLANGE, called before Task1 export; explicit values are fixed material inputs, not an independently recomputed fit"
+    }
   }
 }
