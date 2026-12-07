@@ -9,6 +9,7 @@ program macro_public08
  use mod_fmr_runtime_core,only:fmr_logical_column_t,FMR_BACKEND_SERIALIZED_REFERENCE
  use mod_fmr_macropore_surface_restart_file
  use solute_column_context,only:initialize_column_context
+ use MOD_grid,only:legacy_z=>z,legacy_distance=>disnod
  implicit none
  type(fmr_production_application_config_t)::config,normal
  type(fmr_production_application_bootstrap_t)::app
@@ -32,6 +33,8 @@ program macro_public08
  endif
  call require(s==0,'source public configuration')
  call initialize_column_context(config%tiles(1)%parameters%dz)
+ legacy_z=config%tiles(1)%parameters%z
+ legacy_distance(:size(legacy_z))=config%tiles(1)%parameters%node_distance
  normal=config;dt=.001d0;t0=0d0;count=1
  column%column_id=material_id;column%template_id=config%tiles(1)%template%template_id
  column%parameter_ref=1_int64;column%state_handle=1_int64;column%forcing_handle=1_int64
@@ -39,7 +42,7 @@ program macro_public08
  if(trim(mode)=='cold')then
   call get_command_argument(5,checkpoint)
   call read_fmr_certified_macropore_surface_restart(trim(checkpoint),column,config%tiles(1)%template, &
-   config%tiles(1)%parameters,owner,s)
+   material_id,config%tiles(1)%parameters%macropore,owner,s,config%tiles(1)%parameters)
   call require(s==0,'own complete native read')
   call owner%current_time(t0,ok);call require(ok,'own accepted clock')
   call configure_owner(config,owner,t0)
@@ -134,7 +137,8 @@ contains
  subroutine write_owner(path,o)
   character(*),intent(in)::path
   type(kernel_committed_state_t),intent(in)::o
-  call write_fmr_certified_macropore_surface_restart(path,column,normal%tiles(1)%template,normal%tiles(1)%parameters,o,s)
+  call write_fmr_certified_macropore_surface_restart(path,column,normal%tiles(1)%template,material_id, &
+   normal%tiles(1)%parameters%macropore,o,s)
   call require(s==0,'complete compound native publication')
  end subroutine
  real(real64)function inventory(o)result(stock)

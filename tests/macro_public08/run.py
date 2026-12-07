@@ -36,21 +36,24 @@ def main():
  old={}
  if a.reuse:
   prior=json.loads(a.reuse.read_text());assert prior['compiler_sha256']==sha(fc)and prior['optimization']==a.opt
-  assert prior['link']['returncode']==0
+  # A failed caller compile is not a completed build or model PASS. Individual
+  # already compiled immutable components may still be verified and reused.
   assert [x for x in prior['flags']if not x.startswith(('-I','-J'))]==[x for x in flags if not x.startswith(('-I','-J'))]
   old={x['source']:x for x in prior['compile']}
-  previous=Path(prior['executable']).parent;flags+=['-I'+str(previous)]
+  previous=Path(prior['compile'][-1]['object']).parent;flags+=['-I'+str(previous)]
   r['reused_module_images']={p.name:sha(p)for p in previous.glob('*.mod')}
- objects=[];r['flags']=flags;persist()
+ objects=[];changed=set();r['flags']=flags;persist()
  for i,source in enumerate(sources):
   name=source.relative_to(ROOT).as_posix();obj=build/(str(i).zfill(3)+'-'+source.stem+'.o')
-  if name in old and sha(source)==old[name]['source_sha256']:
+  body=source.read_text();imports={x.lower()for x in dep.USE_RE.findall(body)}
+  if name in old and 'object_sha256'in old[name] and sha(source)==old[name]['source_sha256'] and not imports&changed:
    row=old[name];assert sha(row['object'])==row['object_sha256'];objects.append(Path(row['object']))
    r['compile'].append(dict(row,reused_verified=True));persist();continue
   limit=60 if source.stem in ('mod_fmr_serialized_reference_backend','mod_fmr_production_application_bootstrap')else 20
   c=command([fc,*flags,'-c',source,'-o',obj],limit);row=dict(source=name,source_sha256=sha(source),object=str(obj),command=c)
   r['compile'].append(row);persist();assert c['returncode']==0,c
   row['object_sha256']=sha(obj);objects.append(obj)
+  changed.update(x.lower()for x in dep.MODULE_RE.findall(body))
  exe=build/'macro-public08.exe';rsp=build/'link.rsp'
  rsp.write_text('\n'.join('"'+str(v).replace('\\','/')+'"'for v in [*flags,*objects,'-o',exe]))
  r['link']=command([fc,'@'+str(rsp)]);persist();assert r['link']['returncode']==0,r['link']
