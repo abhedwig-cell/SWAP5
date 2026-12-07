@@ -1,6 +1,6 @@
 # Daily forcing11 exact recovery
 
-Baseline70dabb8fb108f7a4f7b29f65dc662e99a0245d24; one source IDEV1 water
+Initial baseline70dabb8fb108f7a4f7b29f65dc662e99a0245d24; one source IDEV1 water
 projection only. No old production body changes. Existing macro, solver,
 interception, Cauchy, drainage, root and numerical policy owners remain literal.
 F-CI and documentation navigation receive only explicit dispatch/nav insertions.
@@ -45,3 +45,13 @@ UNKNOWN unobserved work counts. No canceled run is PASS.
 
 Other crop periods, IDEV2, biological/TSUM joint restart and extended/historical
 scientific equivalence remain open. No broad campaign is selected.
+
+Canonical reconciliation:2739b34b1240f093c4068bd11326f6f8c0fb9103 adds the
+separate non-macro soil-energy08 process and its owners/evidence. All584 prior
+production source files remain literal; the added energy module is not in this
+290unit macro closure. The daily branch is rebased onto that actual canonical.
+Only the shared dispatcher overlap is resolved: the current daily owner runs
+first and its exact inverse retains the energy callback and all prior bodies.
+Every already compiled macro dependency is verified against the actual new
+HEAD; no native dependency changed and no numerical prefix replay is justified.
+The original source/compile commits remain on the retained precanonical branch.
