@@ -28,19 +28,23 @@ module mod_soil_energy08
  type,public::soil_energy08_result_t
   integer::status=E08_INVALID
   logical::produced=.false.,complete_for_soil_contract=.false.,full_swap_energy_complete=.false.
+  logical::top_temperature_constrained=.false.
+  real(real64)::top_reaction_energy=0d0
   real(real64),allocatable::temperature(:),conductive_energy(:),water_energy(:),gas_energy(:)
   real(real64),allocatable::cell_storage_change(:),cell_external_energy(:),cell_residual(:)
   real(real64)::storage_change=0d0,external_energy=0d0,residual=0d0
  end type
  public::trial_soil_energy08
 contains
- subroutine trial_soil_energy08(r,result)
+ subroutine trial_soil_energy08(r,result,top_node_temperature_c)
   type(soil_energy08_request_t),intent(in)::r
   type(soil_energy08_result_t),intent(out)::result
+  real(real64),intent(in),optional::top_node_temperature_c
   real(real64),allocatable::lower(:),diag(:),upper(:),rhs(:),x(:),gamma(:),capacity0(:),capacity1(:)
   real(real64),allocatable::qc(:),qw(:),qg(:),du(:),external(:),residual(:)
   real(real64)::ref,cw,cg,volume,change,scale,eps
   real(real128)::stock0,stock1,energy_in,total_stock,total_external,node_residual
+  real(real128)::reaction
   real(real128),allocatable::cw_face(:),cg_face(:),cc_face(:)
   integer::n,i,status
   logical::valid
@@ -55,6 +59,15 @@ contains
    .not.allocated(r%water_source_t).or..not.allocated(r%gas_source_t).or. &
    .not.allocated(r%water_source_available).or..not.allocated(r%gas_source_available))return
   n=size(r%material);if(n<1)return
+  if(present(top_node_temperature_c))then
+   result%status=E08_DOMAIN
+   if(n<2.or..not.ieee_is_finite(top_node_temperature_c))return
+   if(top_node_temperature_c<0d0)return
+   if(r%heat_into(1)/=0d0.or.r%contact(1)/=0d0)then
+    result%status=E08_HEAT;return
+   end if
+   result%status=E08_INVALID
+  end if
   if(any([size(r%dz),size(r%water0),size(r%water1),size(r%temperature0),size(r%water_in), &
    size(r%water_out),size(r%gas_in),size(r%gas_out),size(r%water_source_t),size(r%gas_source_t), &
    size(r%water_source_available),size(r%gas_source_available)]/=n))return
@@ -130,11 +143,21 @@ contains
   if(.not.valid)then
    result%status=E08_DONOR;return
   end if
+  if(present(top_node_temperature_c))then
+   ! A prescribed node replaces its balance row; its thermostat reaction is
+   ! subsequently determined by the complete original inventory/flux owner.
+   lower(1)=0d0;diag(1)=1d0;upper(1)=0d0;rhs(1)=top_node_temperature_c-ref
+  end if
   call reference_tridag(n,lower,diag,upper,rhs,x,gamma,status)
   if(status/=0.or.any(.not.ieee_is_finite(x)))then
    result%status=E08_NUMERIC;return
   end if
   x=x+ref
+  if(present(top_node_temperature_c))then
+   if(abs(x(1)-top_node_temperature_c)>1d-10)then
+    result%status=E08_NUMERIC;return
+   end if
+  end if
   if(any(x<0d0))then
    result%status=E08_DOMAIN;return
   end if
@@ -148,7 +171,7 @@ contains
   end do
   call faces(r%water_face,cw,r%water_boundary_t,cw_face)
   call faces(r%gas_face,cg,r%gas_boundary_t,cg_face)
-  total_stock=0;total_external=0
+  total_stock=0;total_external=0;reaction=0
   do i=1,n
    stock0=stock(i,r%water0(i),r%temperature0(i));stock1=stock(i,r%water1(i),x(i))
    energy_in=cc_face(i)-cc_face(i+1)+cw_face(i)-cw_face(i+1)+cg_face(i)-cg_face(i+1)
@@ -156,6 +179,17 @@ contains
    if(r%gas_in(i)>0d0)energy_in=energy_in+real(cg,real128)*real(r%gas_in(i),real128)*(real(r%gas_source_t(i),real128)-real(ref,real128))
    energy_in=energy_in-(real(cw,real128)*real(r%water_out(i),real128)+real(cg,real128)*real(r%gas_out(i),real128))*(real(x(i),real128)-real(ref,real128))
    node_residual=stock1-stock0-energy_in
+   if(present(top_node_temperature_c).and.i==1)then
+    reaction=node_residual
+    if(.not.ieee_is_finite(reaction).or.abs(reaction)>real(huge(1d0),real128))then
+     result%status=E08_NUMERIC;return
+    end if
+    ! The transmitted boundary amount is binary64. Its actual rounded value,
+    ! not an unavailable higher-precision amount, must pass the same budget.
+    reaction=real(real(reaction,real64),real128)
+    cc_face(1)=cc_face(1)+reaction;energy_in=energy_in+reaction
+    node_residual=stock1-stock0-energy_in
+   end if
    if(abs(node_residual)>real(E08_ENERGY_LIMIT,real128))then
     result%status=E08_NUMERIC;return
    end if
@@ -171,6 +205,8 @@ contains
   result%storage_change=real(total_stock,real64);result%external_energy=real(total_external,real64)
   result%residual=real(total_stock-total_external,real64)
   result%status=E08_OK;result%produced=.true.;result%complete_for_soil_contract=.true.
+  result%top_temperature_constrained=present(top_node_temperature_c)
+  if(present(top_node_temperature_c))result%top_reaction_energy=real(reaction,real64)
  contains
   subroutine assemble(face,cp,bt,available,incoming,outgoing,source_t,source_available,ok)
    real(real64),intent(in)::face(:),cp,bt(2),incoming(:),outgoing(:),source_t(:)

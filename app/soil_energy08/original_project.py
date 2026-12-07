@@ -35,8 +35,8 @@ def preflight(case,forcing=None):
  bottom=int(inputs.one(text,'SWBOTBHEA',r'[+-]?\d+'))
  if bottom not in (1,2):raise ValueError('Original bridge requires zero bottom flux1 or prescribed bottom temperature2')
  top=int(inputs.one(text,'SWTOPBHEA',r'[+-]?\d+'))
- if top not in (1,2,3):raise ValueError('Energy bridge requires original temperature1/2 or prescribed heat-flux3 boundary; combined top4 needs a separate contract')
- if (top==3 or bottom==2) and forcing is not None:
+ if top not in (1,2,3,4):raise ValueError('Energy bridge requires original temperature1/2, prescribed heat-flux3 or explicit top4 nodal reaction boundary')
+ if (top in (3,4) or bottom==2) and forcing is not None:
   lines=Path(forcing).read_text(encoding='utf8').splitlines()
   try:mode=int(lines[1].split('!',1)[0].strip())
   except (IndexError,ValueError):raise ValueError('Prescribed heat flux/bottom temperature requires explicit boundary mode0') from None
@@ -60,7 +60,8 @@ def build(parent,provider,output,opt,case):
  cmd=[str(compiler),'-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature','-o',str(donor),*[str(p) for p in objects+extra],*[str(output/(Path(p).stem+'.o')) for p in SOURCE_PATHS],str(provider/'ttutil-obj/libttutil.a')];commands.append(cmd);process=subprocess.run(cmd,cwd=output,capture_output=True,timeout=45);(output/'link.stderr').write_bytes(process.stderr);assert process.returncode==0,process.stderr
  shutil.copy2(host.executable(parent,'day_kernel'),kernel)
  publisher=parent/('restart_publish.dll' if os.name=='nt' else 'restart_publish.so');assert H(publisher.read_bytes())==meta['identity']['restart_publisher']['library_sha256'];shutil.copyfile(publisher,output/publisher.name)
- identity=dict(actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),model='soil-liquid-gas-energy08-v1',legacy_B1_sources_changed=False,parent_BUILD_sha256=H((parent/'BUILD.json').read_bytes()),parent_BUILD=meta,compiler_sha256=H(compiler.read_bytes()),optimization=opt,sources={p:H((ROOT/p).read_bytes()) for p in SOURCE_PATHS},commands=commands,donor_sha256=H(donor.read_bytes()),kernel_sha256=H(kernel.read_bytes()),original_temperature_object_sha256=H((provider/'swap-obj/temperature.o').read_bytes()),existing_legacy_objects_recompiled=False)
+ model_name='soil-liquid-gas-energy08-top4-reaction-v1' if inputs.one((case/'swap.swp').read_text(encoding='cp1252'),'SWTOPBHEA',r'[+-]?\d+')=='4' else 'soil-liquid-gas-energy08-v1'
+ identity=dict(actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),model=model_name,legacy_B1_sources_changed=False,parent_BUILD_sha256=H((parent/'BUILD.json').read_bytes()),parent_BUILD=meta,compiler_sha256=H(compiler.read_bytes()),optimization=opt,sources={p:H((ROOT/p).read_bytes()) for p in SOURCE_PATHS},commands=commands,donor_sha256=H(donor.read_bytes()),kernel_sha256=H(kernel.read_bytes()),original_temperature_object_sha256=H((provider/'swap-obj/temperature.o').read_bytes()),existing_legacy_objects_recompiled=False)
  identity['runtime_sources']=runtime_sources()
  (output/'BUILD.json').write_text(json.dumps(identity,indent=2)+'\n',encoding='utf8');return identity
 
