@@ -1,0 +1,67 @@
+"""Explicit energy-model bridge over a qualified original-project water bundle.
+
+Original inputs and B1 sources are immutable parents. Additional thermal forcing
+is a separately identified model input; it is never guessed from old water data.
+"""
+from pathlib import Path
+import argparse,contextlib,copy,hashlib,json,os,shutil,subprocess,sys,time
+ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'app/hybrid_water'))
+import daily_host as host
+import experimental_project as inputs
+H=lambda body:hashlib.sha256(body).hexdigest()
+SOURCE_PATHS=['src/process/mod_linear_mixture_sensible_storage.f90','src/solver/mod_reference_linear_solver.f90','src/process/mod_soil_energy08.f90','app/soil_energy08/packet.f90','app/soil_energy08/original_temperature.f90']
+
+def preflight(case):
+ text=(case/'swap.swp').read_text(encoding='cp1252');selected=inputs.switches(text)
+ if selected.get('SWTILL',0)==1 and selected.get('SWBOTB')==9:raise ValueError('SWTILL1 with SWBOTB9 is excluded')
+ for key in ['SWMACRO','SWSNOW','SWFROST','SWTILL']:
+  if selected.get(key,0)!=0:raise ValueError('Energy08 fixed liquid/gas soil domain excludes active '+key)
+ if inputs.one(text,'SWCALT',r'[+-]?\d+')!='2':raise ValueError('Energy08 original bridge requires numerical heat')
+ if inputs.one(text,'SWBOTBHEA',r'[+-]?\d+')!='1':raise ValueError('Original bridge currently requires zero bottom conductive heat flux; the generic energy kernel supports explicit bottom contacts')
+ return selected
+
+def build(parent,provider,output,opt,case):
+ parent=parent.resolve();provider=provider.resolve();output=output.resolve();preflight(case);output.mkdir(exist_ok=False)
+ meta=json.loads((parent/'BUILD.json').read_text());compiler=Path(shutil.which('gfortran'));assert H(compiler.read_bytes())==meta['identity']['compiler_sha256'],'Frozen compiler-module compatibility differs'
+ assert meta['identity']['donor_flags'][0]=='-'+opt and meta['identity']['kernel_flags'][0]=='-'+opt
+ for name,pin in meta['binding']['inputs'].items():assert H((case/name).read_bytes())==pin
+ for name,pin in meta['identity']['kernel_sources']:assert H((ROOT/name).read_bytes())==pin
+ for name,pin in meta['identity']['donor_objects'].items():assert H((provider/'swap-obj'/name).read_bytes())==pin
+ for name,pin in meta['identity']['donor_generated'].items():assert H((parent/name).read_bytes())==pin
+ flags=['-'+opt,'-ffree-line-length-none','-ffp-contract=off','-fcheck=all'];commands=[]
+ for path in SOURCE_PATHS:
+  cmd=[str(compiler),*flags,'-I',str(output),'-I',str(parent),'-I',str(provider/'swap-obj'),'-I',str(provider/'ttutil-obj'),'-J',str(output),'-c',str(ROOT/path)];commands.append(cmd);process=subprocess.run(cmd,cwd=output,capture_output=True,timeout=45);(output/(Path(path).stem+'.stdout')).write_bytes(process.stdout);(output/(Path(path).stem+'.stderr')).write_bytes(process.stderr);assert process.returncode==0,process.stderr
+ objects=[parent/p.name if (parent/p.name).exists() else p for p in sorted((provider/'swap-obj').glob('*.o'))]
+ extra=[p for p in parent.glob('*.o') if not (provider/'swap-obj'/p.name).exists()]
+ donor=output/('energy08-donor.exe' if os.name=='nt' else 'energy08-donor');kernel=output/('day_kernel.exe' if os.name=='nt' else 'day_kernel')
+ cmd=[str(compiler),'-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature','-o',str(donor),*[str(p) for p in objects+extra],*[str(output/(Path(p).stem+'.o')) for p in SOURCE_PATHS],str(provider/'ttutil-obj/libttutil.a')];commands.append(cmd);process=subprocess.run(cmd,cwd=output,capture_output=True,timeout=45);(output/'link.stderr').write_bytes(process.stderr);assert process.returncode==0,process.stderr
+ shutil.copyfile(host.executable(parent,'day_kernel'),kernel)
+ publisher=parent/('restart_publish.dll' if os.name=='nt' else 'restart_publish.so');assert H(publisher.read_bytes())==meta['identity']['restart_publisher']['library_sha256'];shutil.copyfile(publisher,output/publisher.name)
+ identity=dict(actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),model='soil-liquid-gas-energy08-v1',legacy_B1_sources_changed=False,parent_BUILD_sha256=H((parent/'BUILD.json').read_bytes()),parent_BUILD=meta,compiler_sha256=H(compiler.read_bytes()),optimization=opt,sources={p:H((ROOT/p).read_bytes()) for p in SOURCE_PATHS},commands=commands,donor_sha256=H(donor.read_bytes()),kernel_sha256=H(kernel.read_bytes()),original_temperature_object_sha256=H((provider/'swap-obj/temperature.o').read_bytes()),existing_legacy_objects_recompiled=False)
+ (output/'BUILD.json').write_text(json.dumps(identity,indent=2)+'\n',encoding='utf8');return identity
+
+def run(bundle,case,forcing,output,days,*,enabled=True,restart=None,restart_day=0):
+ bundle=bundle.resolve();case=case.resolve();forcing=forcing.resolve();output=output.resolve();preflight(case);output.mkdir(exist_ok=False)
+ meta=json.loads((bundle/'BUILD.json').read_text());parent=meta['parent_BUILD'];donor=host.executable(bundle,'energy08-donor');kernel=host.executable(bundle,'day_kernel');assert H(donor.read_bytes())==meta['donor_sha256'] and H(kernel.read_bytes())==meta['kernel_sha256']
+ project=inputs.load(case,time_step_policy=parent['identity']['time_step_policy'],original_output=True)
+ binding=dict(case=parent['binding']['case'],inputs=parent['binding']['inputs'],original_water_reference_parent=parent['binding'],build={'restart_publisher':parent['identity']['restart_publisher'],'actual_energy_donor_sha256':meta['donor_sha256'],'actual_kernel_sha256':meta['kernel_sha256'],'actual_energy_sources':meta['sources']},energy_model={'contract':meta['model'],'enabled':enabled,'external_forcing_sha256':H(forcing.read_bytes()),'parent_BUILD_sha256':meta['parent_BUILD_sha256']})
+ receipt=None;origin=None
+ if restart:
+  origin=output/'origin';receipt=host.verify_checkpoint(restart,restart_day,binding,origin)
+ os.environ['SWAP5_ENERGY08']='1' if enabled else '0';os.environ['SWAP5_ENERGY08_CONFIG']=str(forcing)
+ (output/'BINDING.json').write_text(json.dumps(binding,indent=2)+'\n',encoding='utf8');rows=[];start=time.monotonic()
+ with contextlib.ExitStack() as stack:
+  runner=host.DailyHost(stack,donor,kernel,case,output,[host.ColumnStart('original',restart_day,origin,receipt)],runtime=True,checkpoint_enabled=True,binding=binding,model=project.model,project=project)
+  with (output/'daily.jsonl').open('w',encoding='utf8') as journal:
+   for day in range(restart_day+1,days+1):
+    row=runner.step(1,checkpoint=True);journal.write(json.dumps(row)+'\n');journal.flush();rows.append(row);assert row['committed'];assert time.monotonic()-start<120
+  runner.close()
+ return dict(accepted_days=len(rows),start_day=restart_day,end_day=days,wall_seconds=time.monotonic()-start,binding=binding)
+
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--project',type=Path,required=True);p.add_argument('--forcing',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--build-bundle',type=Path);p.add_argument('--parent-bundle',type=Path);p.add_argument('--provider-build',type=Path);p.add_argument('--opt',choices=['O0','O2'],default='O2');p.add_argument('--days',type=int,default=2);p.add_argument('--restart',type=Path);p.add_argument('--restart-day',type=int,default=0);p.add_argument('--build-only',action='store_true');a=p.parse_args()
+ if a.build_only:
+  assert a.parent_bundle and a.provider_build;print(json.dumps(build(a.parent_bundle,a.provider_build,a.output,a.opt,a.project)))
+ else:
+  assert a.build_bundle;print(json.dumps(run(a.build_bundle,a.project,a.forcing,a.output,a.days,restart=a.restart,restart_day=a.restart_day)))
+if __name__=='__main__':main()
