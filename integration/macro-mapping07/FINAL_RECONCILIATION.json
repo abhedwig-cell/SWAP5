@@ -1,0 +1,203 @@
+{
+  "work_unit": "SWAP5-MACRO-MAPPING07",
+  "status": "BOUNDED_MAPPING_ADMITTED_AND_FINAL_POSTIMAGE_VERIFIED",
+  "metadata_C": "202421667a3eee43017072edf202c99f296299c8",
+  "metadata_S": "8c79a4e24c9dc2063eb3edc53e9b2307d84e6c08",
+  "metadata_M": "a20d2a2f62c7d7e261892d051c41a02d36c9ed64",
+  "trees": {
+    "202421667a3eee43017072edf202c99f296299c8": "a1a15c8b37aa5fe6fa0de99cac9f9b3dec768791",
+    "8c79a4e24c9dc2063eb3edc53e9b2307d84e6c08": "a1a15c8b37aa5fe6fa0de99cac9f9b3dec768791",
+    "a20d2a2f62c7d7e261892d051c41a02d36c9ed64": "a1a15c8b37aa5fe6fa0de99cac9f9b3dec768791"
+  },
+  "exact_metadata_delta": [
+    "integration/macro-mapping07/CANONICAL_ADMISSION_RECEIPT.json",
+    "integration/macro-mapping07/CI_CUSTODY.json",
+    "integration/macro-mapping07/RECOVERY.md",
+    "integration/macro-mapping07/STATUS.json"
+  ],
+  "code_M": "59c60ca7cc572d68dceb6d0f9d38e48a638665bf",
+  "source_ci_custody": {
+    "scope": "Bounded input/material/initial/first forcing mapping, not public simulation or generic fitter",
+    "source_C": "e50c7ebbc67f8d4392a0f3873c5069466ed7607d",
+    "source_S": "f3e5c904d90d3b14ca7fb9eda5ce387ce5343610",
+    "source_M": "59c60ca7cc572d68dceb6d0f9d38e48a638665bf",
+    "whole_C_S_M_trees_equal": true,
+    "tree": "e15bc00ce85c5befbff5e584d21f4a0cada67c84",
+    "archive": "CI_RAW.zip",
+    "sha256": "ac8fccf7f2aeeb9fe6f7615ff92e6ebd9feb1867d07a7bad0462738c59f4c92a",
+    "bytes": 3475228,
+    "members": 28,
+    "actual_selected_runs": [
+      47823208449,
+      47823208843,
+      47823208359,
+      47825979943,
+      47825980385
+    ],
+    "all_selected_success": true,
+    "actual_original_artifact_digests": [
+      "0fd57fac744a37f60bc6d00e821989a152fb74029f58b580091ece6b95dafac6",
+      "d6951fd53ce1b11acae3d5832dffff920db549e3a534ce76844aac3b5c864682",
+      "ce926546878e24e41c5cc05615924d796d583dcd583167de81c45427117c3772",
+      "2adc4b971910927828d137cffca3e9febabf6d33959dff369824979b140097aa"
+    ],
+    "all_Windows_Ubuntu_O0_O2_C_S_M_mapping_images_exact": true,
+    "output_sha256": "dd17343550e7ccf1796c5259fe390604a3501dd84667e1abda75d1e2a65871d5",
+    "all_material_coefficients_exact": true,
+    "inventory_difference_cm": 0.0,
+    "maximum_completed_native_seconds": 0.6582446999964304,
+    "native_limit_seconds": 20,
+    "independent_reader_sha256": "15eaeb97d537a9765bc1b7183a5baaefbef567bf1f18e8d83c6542d4cfa42603",
+    "source_or_HEAD_projected": false,
+    "physical_model_steps": 0,
+    "public_command_ready": false,
+    "Parlange_fitter_implemented": false,
+    "unselected_automatic_runs": "Actual terminal statuses and step snapshots retained; not used as mapping qualification. Censored/missing compiler/native counters remain UNKNOWN, never zero or PASS.",
+    "data_commit": "fd419505c3003a34d8f878e30bfce032e605a611",
+    "data_ref": "codex/data-macro-mapping07-ci",
+    "archive_path": "integration/macro-mapping07/CI_RAW.zip",
+    "local_native_source": "8dfd5d59605b496cb7dea9a87315ba74ea2b6801",
+    "local_to_actual_C_binding": "All actually compiled local units independently matched current C/S/M source blobs; owner/document/CI additions introduce no changed compiled component. No source head is projected.",
+    "original_artifact_ids": [
+      16059469836,
+      16061986325,
+      16062179611,
+      16060654051
+    ],
+    "independent_original_artifact_members_read": 268
+  },
+  "ci_archive_members_reverified": 28,
+  "actual_metadata_M_owner": {
+    "status": "BOUNDED_MAPPING_SOURCE_AND_PRESERVED_LOCAL_EVIDENCE_PASS",
+    "source": {
+      "actual_head": "a20d2a2f62c7d7e261892d051c41a02d36c9ed64",
+      "baseline": "1eea023439958f565400395c7822d38f7d01eb3b",
+      "source_anchor": "8b5f76e4dc7f339f032815321ecb7586ed580897",
+      "actual_tree": "a1a15c8b37aa5fe6fa0de99cac9f9b3dec768791",
+      "existing_production_src_files_exact": 580,
+      "old_app_tests_inputs_workflows_and_admission_bodies_exact": true,
+      "source_or_HEAD_projected": false
+    },
+    "evidence": {
+      "archive_sha256": "dfea07bf5f8d63167c3987a760adc38f6b00f12cb6140ed39f96c312f49f3a96",
+      "all_members_verified": 136,
+      "actual_mapping_output_O0_O2_exact": true,
+      "maximum_native_seconds": 0.6582446999964304,
+      "all_declared_material_coefficients_exact": true,
+      "independent_inventory_read": true,
+      "zero_dynamic_steps": true,
+      "public_v5_command_ready": false
+    },
+    "source_guard_refusals": [
+      "src/legacy/b1_10_port/headcalc.f90",
+      "app/hybrid_water/experimental_project.py",
+      "tests/macro_integration05/verify.py",
+      "tests/nomacro_release06/verify.py",
+      "reference/swap-4.3.1/source-archives/SWAP.ZIP"
+    ],
+    "inherited_scope": "Prior actual macro core/integration and nonmacro release retain exact predecessor dependencies. No old sealed owner is invoked on a fabricated HEAD.",
+    "native_executions": 0,
+    "compiler_executions": 0,
+    "MACRO_EXTENDED_READY": false,
+    "MACRO_HISTORICAL_COMPLETE": false,
+    "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+  },
+  "unselected_metadata_automatic_runs": [
+    {
+      "id": 47828097388,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_METADATA_ONLY"
+    },
+    {
+      "id": 47828097822,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_METADATA_ONLY"
+    },
+    {
+      "id": 47828097440,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_METADATA_ONLY"
+    },
+    {
+      "id": 47828097374,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_METADATA_ONLY"
+    },
+    {
+      "id": 47828097405,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_METADATA_ONLY"
+    },
+    {
+      "id": 47828097301,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_METADATA_ONLY"
+    },
+    {
+      "id": 47828097335,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_METADATA_ONLY"
+    },
+    {
+      "id": 47828097424,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_METADATA_ONLY"
+    },
+    {
+      "id": 47828097493,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_METADATA_ONLY"
+    },
+    {
+      "id": 47828097359,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_METADATA_ONLY"
+    },
+    {
+      "id": 47828097852,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_METADATA_ONLY"
+    },
+    {
+      "id": 47828472414,
+      "status": "completed",
+      "conclusion": "failure",
+      "selection": "NOT_SELECTED_IMPACT_METADATA_ONLY"
+    },
+    {
+      "id": 47828472449,
+      "status": "completed",
+      "conclusion": "success",
+      "selection": "NOT_SELECTED_IMPACT_METADATA_ONLY"
+    },
+    {
+      "id": 47828472307,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selection": "NOT_SELECTED_IMPACT_METADATA_ONLY"
+    }
+  ],
+  "next_safe_step": "One bounded real public input-to-existing-production-bootstrap composition, followed by genuine refusal/rollback/direct smaller retry; not implemented or qualified by this mapping unit.",
+  "public_simulation_ready": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "final_audit": {
+    "path": "integration/macro-mapping07/FINAL_AUDIT.zip",
+    "sha256": "efbe3d6e409a1ce810afdd30fccb81f9ae5661f8cb92f1ffce3b63f28b817b73",
+    "bytes": 19620,
+    "members": 8
+  },
+  "retention": "Original local MAPPING_RAW.zip remains on admitted canonical. Original CI_RAW.zip remains on codex/data-macro-mapping07-ci at fd419505c3003a34d8f878e30bfce032e605a611. This data-only closeout records actual metadata C/S/M, without changing admitted canonical source or rerunning a physical period."
+}
