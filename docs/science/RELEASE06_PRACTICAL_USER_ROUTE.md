@@ -5,6 +5,9 @@ De releasebeoordeling loopt op basis van canonical
 `codex/nomacro-release06` voegt een gebruikersopdracht voor bestaande projecten toe.
 De gekwalificeerde RC3 en zijn bronpakket blijven behouden.
 
+De generieke route gebruikt `original-adaptive-day-seed-v1`. De bestaande
+geregistreerde RC3-routes behouden hun eigen gedocumenteerde tijdstappolicies.
+
 ## Bestaand project uitvoeren
 
 Gebruik een projectdirectory met `swap.swp` en alle daarin genoemde invoer.
@@ -34,6 +37,12 @@ voortzettingen vanaf respectievelijk dag365,365,109 hebben exact dezelfde
 volledige fysieke dagrecords als de overeenkomstige suffixen van de warme runs.
 De generieke kandidaatroute heeft daarnaast oorspronkelijke Hupsel-invoer
 zonder projectspecifieke softwarewijziging over1096dagen uitgevoerd.
+Na herstel van de onterechte eis voor een afwezige, inactieve chemische `SWBR`
+werkt ook het oorspronkelijke Grassgrowth-project over1827dagen. De invoer is
+ongewijzigd. De koude voortzetting1→365 heeft exact dezelfde fysieke records,
+volledige native toestand en364 oorspronkelijke uitvoerrecords als de warme run.
+Hupsel heeft daarnaast een exacte koude2→33-voortzetting over een echte
+maandelijkse rapportagegrens, inclusief de oorspronkelijke maanduitvoer.
 
 De onafhankelijke dagelijkse water- en toepasselijke stofbalansen voldoen aan
 de bestaande absolute grens van1e-10. Cumulatieve afwijkingen worden afzonderlijk
@@ -51,7 +60,10 @@ beoordeeld. De eerste twee zijn nog niet vastgesteld voor de definitieve release
 Volledige historische compatibiliteit en algemene wetenschappelijke gelijkwaardigheid
 zijn geen automatische voorwaarden voor praktische volledigheid.
 
-Architectuurimpact: invarianten1,2,7,13,22,23. De kandidaatopdracht voegt uitsluitend
-een invoeradapter toe. Er zijn geen wijzigingen in `app/` of `src/` ten opzichte
-van de genoemde canonical. De bestaande transactie-, restart-, invoer- en
-balanscontroles blijven verantwoordelijk voor hun eigen contracten.
+Architectuurimpact: invarianten1,2,7,13,22,23. De kandidaatopdracht gebruikt de
+bestaande invoeradapter en rekenkern. De uitvoeradapter accepteert voortaan een
+ontbrekende `SWBR` bij water zonder stof/AGE; expliciete waarden en controles
+voor actieve chemie blijven behouden. `src/` is ongewijzigd. Een bronproef
+bevestigt dat de gegenereerde fysieke bronnen voor alle drie geregistreerde
+routes en de eerder geteste generieke Hupsel-route exact behouden zijn. De
+bestaande transactie-, restart-, invoer- en balanscontracten blijven gelden.
