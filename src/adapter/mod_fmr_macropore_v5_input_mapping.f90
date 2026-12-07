@@ -26,24 +26,31 @@ contains
  logical function mapping_packet_integrity(path)result(valid)
   character(*),intent(in)::path
   integer(int8),allocatable::bytes(:)
-  integer(int32)::crc,expected
-  integer::u,s,n,i,j
+  integer(int32)::crc,expected,table(0:255),entry
+  integer::u,s,n,i,j,k
   valid=.false.
   open(newunit=u,file=path,access='stream',form='unformatted',status='old',action='read',iostat=s)
   if(s/=0)return
   inquire(unit=u,size=n,iostat=s)
   if(s/=0.or.n<52.or.n>1048576.or.mod(n,8)/=4)then;close(u);return;endif
   allocate(bytes(n));read(u,iostat=s)bytes;close(u);if(s/=0)return
-  expected=transfer(bytes(n-3:n),expected);crc=not(0_int32)
-  do i=1,n-4
-   crc=ieor(crc,iand(int(bytes(i),int32),255_int32))
+  ! Same table-form CRC32 as the already qualified native container. Keep its
+  ! integrity algorithm; do not rely on the compiler's bit-loop recognition.
+  do i=0,255
+   entry=int(i,int32)
    do j=1,8
-    if(btest(crc,0))then
-     crc=ieor(shiftr(crc,1),int(z'EDB88320',int32))
+    if(btest(entry,0))then
+     entry=ieor(shiftr(entry,1),int(z'EDB88320',int32))
     else
-     crc=shiftr(crc,1)
+     entry=shiftr(entry,1)
     endif
    enddo
+   table(i)=entry
+  enddo
+  expected=transfer(bytes(n-3:n),expected);crc=not(0_int32)
+  do i=1,n-4
+   k=int(iand(ieor(crc,int(bytes(i),int32)),255_int32))
+   crc=ieor(shiftr(crc,8),table(k))
   enddo
   valid=not(crc)==expected
  end function
