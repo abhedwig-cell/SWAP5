@@ -3,7 +3,7 @@ import argparse,hashlib,importlib.util,io,json,os,re,subprocess,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BASE='620cedde7ab87d857cfdd9f3cacfd4d5b1bb1f51'
-SOURCE_SEAL='0000000000000000000000000000000000000000'
+SOURCE_SEAL='bb522b11915784fac2d25443303511ebd5d0bab7'
 PREFIX='integration/macro-window09/'
 PRODUCER='src/adapter/mod_fmr_macropore_public_input08.f90'
 OLD=b'    ! Scope is the first source window; clock subtraction is explicit.\n    window_end=f%source_endpoint-m%values(1)\n'
