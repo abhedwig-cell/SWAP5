@@ -1,8 +1,9 @@
 """Independent complete native readback, original rain measure and period mass."""
-import argparse,hashlib,json,math,re,struct,sys
+import argparse,hashlib,importlib.util,json,math,re,struct,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'tests/macro_public08'));from audit import native as read_native
+spec=importlib.util.spec_from_file_location('public08_native_reader',ROOT/'tests/macro_public08/audit.py')
+reader=importlib.util.module_from_spec(spec);spec.loader.exec_module(reader);read_native=reader.native
 
 def inspect(directory,material):
  d=Path(directory);r=json.loads((d/'result.json').read_text());assert r['complete']
