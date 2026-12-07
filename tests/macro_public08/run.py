@@ -40,8 +40,9 @@ def main():
   # already compiled immutable components may still be verified and reused.
   assert [x for x in prior['flags']if not x.startswith(('-I','-J'))]==[x for x in flags if not x.startswith(('-I','-J'))]
   old={x['source']:x for x in prior['compile']}
-  previous=Path(prior['compile'][-1]['object']).parent;flags+=['-I'+str(previous)]
-  r['reused_module_images']={p.name:sha(p)for p in previous.glob('*.mod')}
+  roots=sorted({Path(row['object']).parent for row in prior['compile']if 'object_sha256'in row})
+  flags+=['-I'+str(folder)for folder in roots]
+  r['reused_module_images']={str(p):sha(p)for folder in roots for p in folder.glob('*.mod')}
  objects=[];changed=set();r['flags']=flags;persist()
  for i,source in enumerate(sources):
   name=source.relative_to(ROOT).as_posix();obj=build/(str(i).zfill(3)+'-'+source.stem+'.o')
