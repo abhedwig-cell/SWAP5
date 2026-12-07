@@ -3,6 +3,10 @@ from decimal import Decimal,localcontext
 from pathlib import Path
 import argparse,hashlib,json,sys
 D=Decimal;H=lambda b:hashlib.sha256(b).hexdigest()
+# ES26.17E3 round-trips the measured binary64 operands. Reconstruct those
+# exact represented values before high-precision algebra, rather than treating
+# the shortened decimal printout as a different physical measurement.
+B=lambda token:D.from_float(float(token))
 
 def richards(body):
  lines=iter(body.decode().splitlines());maximum=D(0);integrated=D(0);agreement=D(0);count=steps=0;cursor=origin=None
@@ -11,12 +15,12 @@ def richards(body):
   for line in lines:
    header=line.split();assert len(header)==18 and header[0]=='RICHARDS_STEP'
    t0,dt=D(header[1]),D(header[2]);n,bot=int(header[3]),int(header[4]);top,low,both=[v=='T' for v in header[5:8]]
-   qtop,qbot,cp,total,crit1,crit2,hsurf,hbot,gwlinp,last_spacing=map(D,header[8:]);assert dt>0 and n>=2
+   qtop,qbot,cp,total,crit1,crit2,hsurf,hbot,gwlinp,last_spacing=map(B,header[8:]);dt=B(header[2]);assert dt>0 and n>=2
    if cursor is None:cursor=origin=t0
    assert abs(t0-cursor)<=D('1e-8'),'Gap or duplicate converged interval';cursor=t0+dt
    nodes=[]
    for i in range(n):
-    row=next(lines).split();assert len(row)==18 and row[:2]==['RICHARDS_NODE',str(i+1)];v=list(map(D,row[2:]));assert all(x.is_finite() for x in v);nodes.append(v)
+    row=next(lines).split();assert len(row)==18 and row[:2]==['RICHARDS_NODE',str(i+1)];v=list(map(B,row[2:]));assert all(x.is_finite() for x in v);nodes.append(v)
    column=D(0)
    for i,v in enumerate(nodes):
     dz,fraction,w0,w1,sink,source,root,kup,kdown,up,down,reported,hold,head,spacing,z=v
@@ -24,7 +28,7 @@ def richards(body):
     terms+=[-kup*up if i>0 or top else qtop]
     terms+=[kdown*down if i<n-1 or bot in (1,5,9) or (bot==8 and both) else -qbot]
     residual=sum(terms,D(0));column+=residual;roundoff=D(128)*epsilon*sum(map(abs,terms),D(0))+D('1e-25')
-    assert abs(residual-reported)<=roundoff,'Exported F disagrees with independently reconstructed operands'
+    assert abs(residual-reported)<=roundoff,('Exported F disagrees with independently reconstructed operands',str(t0),i+1,str(residual),str(reported),str(roundoff),list(map(str,terms)))
     assert abs(residual)<=cp,'Original local Richards criterion exceeded'
     change=abs(head-hold) if abs(hold)<1 else abs(head-hold)/abs(hold)
     assert change<=(crit2 if abs(hold)<1 else crit1),'Original head convergence criterion exceeded'
@@ -45,7 +49,7 @@ def control(body):
  lines=body.decode().splitlines();i=next(i for i,s in enumerate(lines) if s.startswith('RICHARDS_NODE 2 '));a,b=lines[i].split(),lines[i+1].split()
  a[6]=str(D(a[6])+D('.001'));b[6]=str(D(b[6])-D('.001'));lines[i]=' '.join(a);lines[i+1]=' '.join(b)
  try:richards(('\n'.join(lines)+'\n').encode())
- except AssertionError:return 'OPPOSITE_NODE_STORAGE_ERRORS_REFUSED'
+ except AssertionError:return 'OPPOSITE_NODE_SINK_ERRORS_REFUSED'
  raise AssertionError('Changed local equations admitted')
 
 def main():

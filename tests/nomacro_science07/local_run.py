@@ -42,8 +42,8 @@ def main():
    rollback=out/'original/science07-inner-rollback.txt';assert rollback.is_file(),'No genuine one-Newton refusal observed';results[mode]['actual_inner_rollback']=rollback.read_text()
  # Match the observer control to its original complete raw trajectory, never
  # silently call a changed observer a preservation PASS.
- archive_ref='a6484671c8bdfc35c4c4cc16b99b291141bd2f2c:integration/f-ci/nomacro-complete01/RELEASE06_WINDOWS_O0_THREE_FULL_APPLICATIONS_COMPLETE_NATIVE_COLD_OUTPUT_TRANSACTIONS_AND_ORIGINAL_OBSERVER_FAILURE_RAW_V3.zip'
- z=zipfile.ZipFile(io.BytesIO(subprocess.check_output(['git','cat-file','blob',archive_ref],cwd=ROOT)));baseline=[json.loads(line) for line in z.read('actual-roles/release06-clean-matrix-Windows-O0-v1/proof/hupsel-full/daily.jsonl').splitlines()][:a.days]
+ custody=json.loads((work/'RETAINED_MEMBERS.json').read_text());archive_ref=custody['archive_ref'];member=custody.get('baseline_member','actual-roles/release06-clean-matrix-Windows-O0-v1/proof/hupsel-full/daily.jsonl')
+ z=zipfile.ZipFile(io.BytesIO(subprocess.check_output(['git','cat-file','blob',archive_ref],cwd=ROOT)));baseline=[json.loads(line) for line in z.read(member).splitlines()][:a.days]
  actual=[json.loads(line) for line in (work/(a.opt+'-control-'+a.attempt+'/daily.jsonl')).read_text().splitlines()]
  physical=lambda rows:[{k:v for k,v in row.items() if k not in ('column','revision')} for row in rows]
  results['control']['original_physical_rows_exact']=physical(actual)==physical(baseline)
