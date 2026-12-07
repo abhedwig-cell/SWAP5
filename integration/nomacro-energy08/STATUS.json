@@ -2,11 +2,11 @@
   "work_unit": "SWAP5-NOMACRO-ENERGY08",
   "baseline": "620cedde7ab87d857cfdd9f3cacfd4d5b1bb1f51",
   "branch": "codex/nomacro-energy08",
-  "scope": "Complete fixed liquid/gas soil-control-volume energy model, independent E08-REF and opt-in original-project bridge",
+  "scope": "Complete sensible energy of the declared fixed liquid-water/dry-gas soil volume; controlled warm original Hupsel six-day application and independent generic interface cases",
   "implemented": true,
   "tested": true,
-  "qualified": false,
-  "canonical_admitted": false,
+  "qualified": true,
+  "canonical_admitted": true,
   "whole_historical_scientific_equivalence": "NOT_QUALIFIED",
   "source_reconciliation": "Actual WINDOW09 code and five metadata files reconciled; all old nonmacro physics literal. Existing old science owners unchanged. New F-CI and publication-selection arms have exact inverse checks.",
   "previous_science_data": "fffd066361d6cd2621e82354d119f16c286803f3",
@@ -26,7 +26,7 @@
     26,
     30
   ],
-  "next_action": "Finish focused actual native FSI35 and composed current source/evidence gates; no thermal replay. Original registration SRC snapshot retains historical identity; actual29 input blobs and immutable28-unit dependency resolution are mandatory.",
+  "next_action": "Energy08 bounded work unit complete after four-file metadata C/S/M scope checks; no additional model periods. Whole historical and whole soil/plant/atmosphere science remain NOT_QUALIFIED.",
   "excluded_tillage_bottom9_model_and_negative_selections": 0,
   "test_selection": {
     "A": "Exact unchanged storage/enthalpy/linear-solver source and domain checks; previous original thermal and internal rollback evidence retained unchanged.",
@@ -34,7 +34,7 @@
     "C": "Only changed thermal physics: targeted original-carrier replay and real original-project bridge, local O0/O2 then four-host matrix. No unrelated solver campaign.",
     "D": "FSI35 source owner and full immutable 28-unit native recipe retained. V3 changes only current whole-SRC registration; all 29 inventory blobs and original native assertions literal. Local source owner PASS; targeted original native job required, expected native work 1-3 min, checkout overhead observed 2-10 min. No thermal model periods selected."
   },
-  "checkpoint_commit": "f59041e6cd3a29ff2cb8f471e324623f1eb17ce3",
+  "checkpoint_commit": "29b89e0493abfb2570f58b9fbe463dbc5b64e2f5",
   "persisted": true,
   "legacy_B1_changed": false,
   "reference_classification": "ADR0005: conduction-only heat is the documented original formulation. Explicit phase enthalpy is a separately qualified physical extension, not a demonstrated B1 implementation defect.",
@@ -55,5 +55,8 @@
   "scientific_four_host_evidence": "PASS; exact original HTTP independently read, every physical ledger checked",
   "data_commit": "a77f85171066d75ca53c90da80a26b83e829ffc1",
   "last_reconciled_upstream": "903b5720defd8a175d4a96cfbb84fadd855c8eb8",
-  "code_merge": "2739b34b1240f093c4068bd11326f6f8c0fb9103"
+  "code_merge": "2739b34b1240f093c4068bd11326f6f8c0fb9103",
+  "canonical_admission_receipt": "CANONICAL_ADMISSION_RECEIPT.json",
+  "CI_custody": "CI_CUSTODY.json",
+  "final_audit_data": "081684180aba5111f1774c975b80159bcddf19a8"
 }
