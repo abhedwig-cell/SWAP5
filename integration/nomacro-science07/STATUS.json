@@ -3,11 +3,26 @@
   "baseline": "a20d2a2f62c7d7e261892d051c41a02d36c9ed64",
   "practical_release": "c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41",
   "branch": "codex/nomacro-science07",
-  "scope": ["Independent local discrete residuals", "Complete physical energy accounting and missing-term diagnosis", "Internal rejected donor-substep rollback"],
-  "invariants": [3, 7, 9, 13, 21, 22, 23, 25, 26, 30],
+  "scope": [
+    "Independent local discrete residuals",
+    "Complete physical energy accounting and missing-term diagnosis",
+    "Internal rejected donor-substep rollback"
+  ],
+  "invariants": [
+    3,
+    7,
+    9,
+    13,
+    21,
+    22,
+    23,
+    25,
+    26,
+    30
+  ],
   "reconciled_delta": "Canonical adds explicit macro v5 input mapping, its tests/docs and shared admission dispatch. Existing nonmacro source generators, original reference, heat observer and readers are unchanged. No old macro branch is merged or modified.",
-  "implemented": false,
-  "tested": false,
+  "implemented": true,
+  "tested": true,
   "qualified": false,
   "canonical_admitted": false,
   "scientific_equivalence": "NOT_QUALIFIED",
@@ -18,6 +33,24 @@
     "C": "Only if an observation is missing: bounded short O0/O2 windows with source-bound read-only observers and exact physical/native preservation controls. No broad full-period campaign; no excluded configuration.",
     "limits": "No tolerance relaxation, fabricated donor temperatures, inferred zero missing energy or relabelling of previous failure/censor roles. Full energy is incomplete until all actual physical terms and input references are established."
   },
-  "next_action": "Read retained original compiled HeadCalc/temperature/soilwater and accepted carrier/heat observations; implement independent local residual and energy evidence reader, then execute justified internal refusal checks.",
-  "recovery": "Same registered checkout and task ID; read-only evidence copies under science07-evidence-read-v1. Exact practical raw archive source remains67d72a20; previous scientific reports retain their original identities."
+  "next_action": "Define and review the physical control volume, actual donor inputs and corrected B1 energy contract before implementation or full-energy promotion; no invented parameters or zero missing terms.",
+  "recovery": "Same registered checkout and task ID; read-only evidence copies under science07-evidence-read-v1. Exact practical raw archive source remains67d72a20; previous scientific reports retain their original identities.",
+  "bounded_checks_qualified": true,
+  "status": "BOUNDED_LOCAL_RICHARDS_AND_INNER_ROLLBACK_PASS_FULL_ENERGY_REFERENCE_CONTRACT_OPEN",
+  "raw_data_commit": "fffd066361d6cd2621e82354d119f16c286803f3",
+  "qualification_record": "QUALIFICATION.json",
+  "blockers": [
+    {
+      "kind": "PHYSICAL_REFERENCE_AND_INPUT_CONTRACT",
+      "finding": "ENERGY_FINDING.md",
+      "measured_counterfactual_max_J_cm2": 3.4290247861361474,
+      "counterfactual_is_actual_complete_energy_error": false,
+      "missing": [
+        "Actual external donor enthalpies/temperatures and reference",
+        "Complete water/root/drainage/gas and applicable phase-change energy transfer law",
+        "Corrected B1 definition if original thermal equation is changed"
+      ],
+      "next_safe_step": "Define and review the physical control volume, actual donor inputs and corrected B1 energy contract before implementation or full-energy promotion; no invented parameters or zero missing terms."
+    }
+  ]
 }
