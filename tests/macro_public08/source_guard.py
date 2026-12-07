@@ -3,7 +3,7 @@ import argparse,hashlib,io,json,os,re,subprocess,sys,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BASE='a20d2a2f62c7d7e261892d051c41a02d36c9ed64'
-SOURCE_SEAL='b93500fe906082d3235648dc7656b3bd454e6f61'
+SOURCE_SEAL='0000000000000000000000000000000000000000'
 FILES={'app/hybrid_water/macro_public08.py','app/hybrid_water/macro_public08.f90',
  'src/adapter/mod_fmr_macropore_public_input08.f90'}
 PREFIXES=('tests/macro_public08/','integration/macro-public08/')
@@ -13,7 +13,11 @@ HOOK='''if [[ -f tests/macro_public08/source_guard.py ]]; then
             python3 -B tests/macro_public08/source_guard.py --output "$RUNNER_TEMP/modular-feedback/macro-public08.json"
           el'''
 NAV='  - Macro v5 public bootstrap: science/MACRO_V5_PUBLIC_BOOTSTRAP08.md\n'
-def git(*a):return subprocess.check_output(['git',*a],cwd=ROOT,env={**os.environ,'GIT_NO_LAZY_FETCH':'1'})
+def git(*a):
+ env={**os.environ}
+ if env.get('GITHUB_ACTIONS')=='true':env.pop('GIT_NO_LAZY_FETCH',None)
+ else:env['GIT_NO_LAZY_FETCH']='1'
+ return subprocess.check_output(['git',*a],cwd=ROOT,env=env)
 def main():
  p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args()
  assert not git('status','--porcelain=v1','--untracked-files=all')
