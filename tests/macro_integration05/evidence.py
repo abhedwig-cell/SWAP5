@@ -8,8 +8,8 @@ git=lambda *a:subprocess.check_output(['git',*a],cwd=ROOT)
 def images(path):
  b=git('show','HEAD:'+path);return {H(b),H(b.replace(b'\r\n',b'\n')),H(b.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n'))}
 
-def batch_images(paths):
- paths=sorted(paths);data=subprocess.run(['git','cat-file','--batch'],input=b''.join(('HEAD:'+p+'\n').encode()for p in paths),cwd=ROOT,capture_output=True,check=True).stdout
+def batch_images(paths,ref='HEAD'):
+ paths=sorted(paths);data=subprocess.run(['git','cat-file','--batch'],input=b''.join((ref+':'+p+'\n').encode()for p in paths),cwd=ROOT,capture_output=True,check=True).stdout
  result={};at=0
  for path in paths:
   end=data.index(b'\n',at);header=data[at:end].split();assert len(header)==3 and header[1]==b'blob'

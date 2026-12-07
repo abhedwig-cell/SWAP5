@@ -1,10 +1,9 @@
 """Joint current composition owner: literal predecessor preservation, genuine HEAD."""
-import argparse,hashlib,json,re,subprocess,sys
+import argparse,hashlib,io,json,re,subprocess,sys,zipfile
 from pathlib import Path
 from evidence import read,H,ROOT,git
 sys.path[:0]=[str(ROOT/'tests/macro_core'),str(ROOT/'tests/nomacro_drainage')]
 from verify_macro_science_archive import verify as field_science
-from verify_admission import portable as inherited_core_portable
 from implicit_ria12_source_text import attributes,indexed_text
 from ci_checkout_scope07_inherited_custody import original_git_payload
 from closed_default_calendar_source_custody import actual_eol_inventory
@@ -76,6 +75,36 @@ def controls():
   except AssertionError:refused.append(path)
   else:raise AssertionError('Changed source admitted: '+path)
  return dict(role='Source validator controls, not model trials',refused=refused)
+
+def inherited_core_portable(out):
+ # Preserve the old byte-verification algorithm literally. Only its repeated
+ # immutable-object I/O is batched, with every Git blob OID checked explicitly.
+ transform=json.loads(blob('HEAD',PREFIX+'INHERITED_READER_TRANSFORM.json'))
+ original=blob('HEAD',transform['original']);derived=blob('HEAD',transform['derived']).decode()
+ assert H(original)==transform['original_sha256']
+ expected=original.decode().replace('from run import ROOT,sha','from evidence import ROOT\ndef sha(path):return digest(Path(path).read_bytes())')
+ assert expected.count(transform['old_read_function'])==1
+ assert expected.replace(transform['old_read_function'],transform['new_read_function'])==derived
+ raw=blob('13506ab15ea57e93a3ca6bb0583559878d71122c','integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_PORTABLE_OWNER_EVIDENCE.zip')
+ assert H(raw)=='0c61dd8ed0d5a5a55d760daefba07bca7d0ff9c8ebc4c965f29d3c04e281cc51'
+ recovered={}
+ with zipfile.ZipFile(io.BytesIO(raw))as z:
+  assert z.testzip()is None
+  for row in json.loads(z.read('manifest.json'))['files']:
+   body=z.read(row['member']);assert len(body)==row['bytes']and H(body)==row['sha256']
+   if row['path'].startswith('raw/')and row['path'].endswith(('/artifact.zip','/selection.json')):
+    relative=Path(row['path'][4:]);assert not relative.is_absolute()and '..'not in relative.parts
+    target=out/'artifacts'/relative;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(body);recovered[row['path']]=target
+ manifest=recovered['raw/portable-owner-ci-ubuntu-322/selection.json'];selection=json.loads(manifest.read_bytes())
+ assert selection['source_head']=='1d204395138542a8cb1a8b7c441dc249ceecac8f'and selection['run_id']==47470933361 and selection['canonical_owners']
+ command=[sys.executable,'-B',str(ROOT/transform['derived']),'--raw',str(out/'artifacts'),'--manifest',str(manifest),'--output',str(out/'portable-read')]
+ try:p=subprocess.run(command,cwd=ROOT,capture_output=True,text=True,timeout=60)
+ except subprocess.TimeoutExpired as e:
+  (out/'portable-censor.json').write_text(json.dumps(dict(limit_seconds=60,stdout=str(e.stdout),stderr=str(e.stderr),model_calls=0,compiler_calls=0,censored=True),indent=2));raise
+ (out/'portable.stdout').write_text(p.stdout);(out/'portable.stderr').write_text(p.stderr);assert p.returncode==0,p.stderr
+ result=json.loads((out/'portable-read/result.json').read_bytes());assert result['complete']and set(result['hosts'])=={'ubuntu','windows'}
+ assert all(x['affected_canonical_owner_gates_verified']for x in result['hosts'].values())
+ return result
 
 def main():
  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,required=True);args=parser.parse_args();current=source()
