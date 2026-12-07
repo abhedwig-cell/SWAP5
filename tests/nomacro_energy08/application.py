@@ -19,7 +19,8 @@ def qualification(bundle,case,forcing,out):
  model.run(bundle,case,forcing,out/'full',6);passed('full_energy',audit(out/'full/original/energy08-trace.txt'))
  origin=out/'full/accepted-column-1-day-3.zip';before=H(origin)
  model.run(bundle,case,forcing,out/'cold',6,restart=origin,restart_day=3)
- a=[x for x in frames(out/'full/original/energy08-trace.txt') if x[0]>=list(frames(out/'full/original/energy08-trace.txt'))[0][0]+3-1e-8];b=list(frames(out/'cold/original/energy08-trace.txt'))
+ all_frames=list(frames(out/'full/original/energy08-trace.txt'))
+ a=[x for x in all_frames if x[0]>=all_frames[0][0]+3-1e-8];b=list(frames(out/'cold/original/energy08-trace.txt'))
  assert a==b,'Complete actual thermal requests/results differ after cold restart'
  assert native(out/'full/accepted-column-1-day-6.zip')==native(out/'cold/accepted-column-1-day-6.zip') and H(origin)==before
  passed('cold_full_native_and_every_thermal_frame_exact',audit(out/'cold/original/energy08-trace.txt'))
