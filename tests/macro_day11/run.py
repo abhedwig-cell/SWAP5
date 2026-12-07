@@ -10,8 +10,7 @@ build=json.loads(a.build.read_text());assert build['build_complete'];exe=Path(bu
 out=a.output;out.mkdir(parents=True,exist_ok=False)
 m=prepare_day(a.prepared/'case',json.loads((a.prepared/'declaration.json').read_text()),out/'input')
 env={**os.environ,'GIT_NO_LAZY_FETCH':'1','PYTHONDONTWRITEBYTECODE':'1','PATH':'C:/msys64/ucrt64/bin'+os.pathsep+os.environ.get('PATH','')}
-ref='610fb0091977' # resolved exact retained ref below; no model prefix replay
-commit=subprocess.check_output(['git','rev-parse','codex/data-macro-firstday10'],env=env,cwd=ROOT).decode().strip()
+commit='610fb009199e047cb0d2c0810f40f95e9605ca37' # exact retained input; no prefix replay
 record=json.loads(subprocess.check_output(['git','show',commit+':integration/macro-window09/FIRSTDAY10_RECORD.json'],env=env,cwd=ROOT))
 raw=subprocess.check_output(['git','show',commit+':integration/macro-window09/'+record['archive']],env=env,cwd=ROOT);assert H(raw)==record['sha256']
 with zipfile.ZipFile(io.BytesIO(raw))as z:
