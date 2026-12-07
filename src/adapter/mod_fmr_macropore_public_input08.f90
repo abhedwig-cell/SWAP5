@@ -106,8 +106,9 @@ contains
     p%substep_root%request%rooted_nodes=f%crop%rooted_nodes
     p%substep_root%request%cumulative_root_fraction=f%crop%cumulative_root_fraction
     allocate(p%rutter,p%boesten_evaporation)
-    ! Scope is the first source window; clock subtraction is explicit.
-    window_end=f%source_endpoint-m%values(1)
+    ! The first source query is clipped at this exact declared local DTMAX.
+    ! Subtracting the large calendar origin invents an incomplete tiny tail.
+    window_end=m%values(3)
     call initialize_interception_window(expected_id,0d0,window_end,f%gross_rain*window_end,p%rutter%source_window,s)
     if(s/=0)return
     p%rutter%matrix_source_area_partition=.true.
