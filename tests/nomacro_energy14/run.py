@@ -8,14 +8,14 @@ spec=importlib.util.spec_from_file_location('energy14_independent_E08',ROOT/'ref
 oracle=importlib.util.module_from_spec(spec);spec.loader.exec_module(oracle)
 from decimal import Decimal as D
 
-def qualify(output,opt,reuse=False,resume=False):
+def qualify(output,opt,reuse=False,resume=False,energy12=False):
     start=time.monotonic()
     if reuse:
         identity=json.loads((output/'BUILD.json').read_text())
         assert all(H((ROOT/p).read_bytes())==pin for p,pin in identity['sources'].items())
         objects=[p for p in sorted((output/'provider/swap-obj').glob('*.o')) if str(p) not in identity['original_main_excluded']]
         for path,pin in identity['recovered_objects_modules_libraries'].items():assert H((output/'provider'/path).read_bytes())==pin
-    else:identity,objects=build(output,opt)
+    else:identity,objects=build(output,opt,energy12)
     compiler=identity['commands'][0][0];assert H(Path(compiler).read_bytes())==identity['compiler_sha256']
     flags=['-'+opt,'-ffree-line-length-none','-ffp-contract=off','-fcheck=all']
     exe=output/('thermal-rollback.exe' if os.name=='nt' else 'thermal-rollback')
@@ -124,4 +124,4 @@ def qualify(output,opt,reuse=False,resume=False):
     (output/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:result[k] for k in ('status','max_independent_energy_residual_J_cm2','wall_seconds')}));return result
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--reuse-build',action='store_true');p.add_argument('--resume-observations',action='store_true');a=p.parse_args();qualify(a.output.resolve(),a.opt,a.reuse_build,a.resume_observations)
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--reuse-build',action='store_true');p.add_argument('--resume-observations',action='store_true');p.add_argument('--provider-energy12',action='store_true');a=p.parse_args();qualify(a.output.resolve(),a.opt,a.reuse_build,a.resume_observations,a.provider_energy12)

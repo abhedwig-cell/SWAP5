@@ -12,12 +12,32 @@ SOURCES=['src/transaction/mod_transaction_reference.f90','src/solver/mod_soil_wa
  'src/solver/mod_reference_linear_solver.f90','src/process/mod_soil_energy08.f90',
  'app/soil_energy08/packet.f90','app/soil_energy08/original_temperature.f90']
 H=lambda b:hashlib.sha256(b).hexdigest()
-def build(output,opt):
+def build(output,opt,energy12=False):
     start=time.monotonic();output.mkdir(parents=True,exist_ok=True)
-    raw=subprocess.check_output(['git','cat-file','blob',DATA+':'+RAW],cwd=ROOT);assert H(raw)==SHA
+    data,raw_path,raw_sha=DATA,RAW,SHA
+    provider_http=None
+    if energy12:
+        data='f8fbe82c8df0cee9f5de513f69e6e169a108428a';raw_path='integration/nomacro-energy12/RAW/ENERGY12_RAW_V1.zip'
+        raw_sha='d79b88efdbed3910a9bd204058560704381d965b5a2fbebe4af52c943912b963'
+    raw=subprocess.check_output(['git','cat-file','blob',data+':'+raw_path],cwd=ROOT);assert H(raw)==raw_sha
     z=zipfile.ZipFile(io.BytesIO(raw));assert z.testzip() is None
-    manifest=json.loads(z.read('MANIFEST.json'))['files']
-    prefix='local/'+opt+'/process/provider/build/'
+    if energy12:
+        key=('Windows' if os.name=='nt' else 'Ubuntu')+'-'+opt
+        selected={
+          'Windows-O0':('16102807542','975d52d76860a8ebfc0badf0a51038bf37a365bcc7b0ec64c630c6801e39e217'),
+          'Windows-O2':('16102058224','343a2daef7cfd74ed0d007fa29ec7c4328bd51c963112393c7ba0bc24b1f9e04'),
+          'Ubuntu-O0':('16102039757','3c5b478efcd6a8149c371bc8f9162380a02ffc63f52fad4c0e42e894398c0ace'),
+          'Ubuntu-O2':('16101537743','1620d9dcbb22f4bce616f062c545fb2504e7e7a3fa778e16c2e4b0eed0cd570a')}
+        artifact,digest=selected[key];body=z.read('audit/'+artifact+'.zip');assert H(body)==digest
+        z=zipfile.ZipFile(io.BytesIO(body));assert z.testzip() is None
+        prefix='qualification/provider/build/'
+        provider_http=dict(id=artifact,sha256=digest,scientific_source='48b5c60036d3062efcebdbc170ac6afd0457bcb4')
+        manifest={n:dict(bytes=z.getinfo(n).file_size,sha256=H(z.read(n))) for n in z.namelist() if n.startswith(prefix)}
+        parent_build=json.loads(z.read('qualification/parent/BUILD.json'))
+    else:
+        manifest=json.loads(z.read('MANIFEST.json'))['files']
+        prefix='local/'+opt+'/process/provider/build/'
+        parent_build=json.loads(z.read('local/'+opt+'/process/parent/BUILD.json'))
     names=[n for n in z.namelist() if n.startswith(prefix) and n.endswith(('.mod','.o','.a'))]
     assert 200<len(names)<400 and sum(z.getinfo(n).file_size for n in names)<8*1024**2
     pins={}
@@ -28,7 +48,6 @@ def build(output,opt):
     # Source evidence retained separately from compiler products, exact bytes.
     name=prefix+'swap-selected/temperature.f90';b=z.read(name);assert H(b)==manifest[name]['sha256']
     (output/'ORIGINAL_TEMPERATURE_COMPILED_SOURCE.f90').write_bytes(b)
-    parent_build=json.loads(z.read('local/'+opt+'/process/parent/BUILD.json'))
     compiler=Path(shutil.which('gfortran'));assert H(compiler.read_bytes())==parent_build['identity']['compiler_sha256']
     assert parent_build['identity']['donor_flags'][0]=='-'+opt
     objects=sorted((output/'provider/swap-obj').glob('*.o'))
@@ -57,7 +76,7 @@ def build(output,opt):
     assert r.returncode==0,r.stderr.decode(errors='replace')
     identity=dict(status='ACTUAL_ORIGINAL_OBJECTS_AND_CHANGED_ADAPTER_COMPILED_LINK_PENDING',
       actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),optimization=opt,
-      recovered_data=DATA,recovered_RAW_sha256=SHA,recovered_objects_modules_libraries=pins,
+      recovered_data=data,recovered_RAW_sha256=raw_sha,recovered_original_HTTP=provider_http,recovered_objects_modules_libraries=pins,
       compiler_sha256=H(compiler.read_bytes()),compiler_version=subprocess.check_output([str(compiler),'--version']).decode().splitlines()[0],
       sources={s:H((ROOT/s).read_bytes()) for s in SOURCES},commands=commands,original_main_excluded=sorted(main_objects),
       original_temperature_object_sha256=pins['swap-obj/temperature.o'],original_temperature_compiled_source_sha256=H(b),
