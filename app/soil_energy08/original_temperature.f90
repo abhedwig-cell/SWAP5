@@ -56,7 +56,10 @@ subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_M
  if(swmacro/=0.or.swcalt/=2)error stop 'Energy08 original bridge requires nonmacro numerical heat'
  if(task==2)old=tsoil(1:numnod)
  call original_temperature(task)
- if(task/=2)return
+ if(task/=2)then
+  if(boundary_mode==1.and.(task==1.or.task==11))tetop=reservoir_t(1)
+  return
+ end if
  if(abs(ssnow)>0d0.or.any(rfcp(1:numnod)/=1d0).or.any(qimmob(1:numnod)/=0d0)) &
   error stop 'Energy08 phase, frozen or immobile state is outside the declared domain'
  if((swtopbhea/=1.and.swtopbhea/=2).or.swbotbhea/=1) &
@@ -93,5 +96,6 @@ subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_M
   error stop 'Energy08 physical step refused; original accepted checkpoints remain authoritative'
  end if
  tsoil(1:numnod)=result%temperature
+ if(boundary_mode==1)tetop=r%contact_t(1)
  if(swbotbhea==1)tebot=tsoil(numnod)
 end subroutine
