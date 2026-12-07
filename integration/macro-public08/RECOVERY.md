@@ -1,4 +1,9 @@
-# Public source-bound macro bootstrap recovery
+# Admitted public source-bound macro bootstrap recovery
+
+Actual code admission: PR1874, merge39a596ecf9906f6b3e40fd824ee373e127ffdf54.
+Read CANONICAL_ADMISSION_RECEIPT.json and CI_CUSTODY.json first. Their actual
+C/S/M source and original Windows/Ubuntu evidence supersede historical pending
+labels below; immutable LOCAL_GATES retains its original local-only role.
 
 Baseline actual canonical: a20d2a2f62c7d7e261892d051c41a02d36c9ed64.
 Read STATUS.json, CONTRACT.md and LOCAL_GATES.json. LOCAL_GATES is an immutable
@@ -59,4 +64,7 @@ No canceled run counts as qualification or PASS. No broad campaign is selected.
 Public scope remains the exact water projection, explicit source-normalized
 material declaration and first dry interval. No wet/calendar trajectory, general
 input family, independent Parlange fitter, full historical coverage or whole
-scientific-equivalence claim follows. Canonical admission is pending CI.
+scientific-equivalence claim follows. Canonical code admission and actual-M qualification are complete. No numerical
+replay is selected for this four-file metadata reconciliation; runtime, source
+owner, tests, docs and original archive bodies are literal. The next bounded
+unit concerns a later source forcing window, not a broad historical campaign.
