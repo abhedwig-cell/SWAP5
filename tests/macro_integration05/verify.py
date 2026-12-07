@@ -7,6 +7,8 @@ from verify_macro_science_archive import verify as field_science
 from implicit_ria12_source_text import attributes,indexed_text
 from ci_checkout_scope07_inherited_custody import original_git_payload
 from closed_default_calendar_source_custody import actual_eol_inventory
+from explicit_bottom9_analytical_inherited_custody import tracked_working_files
+from ria12_active_mean_limits_working_files import observe as working_metadata
 
 PARENT='5b28544af10acfa9f23a49ccc7fb0140bef78821'
 SEALED='7b21c57e5e6063010654dddfb6c3a7027ddc5711'
@@ -48,12 +50,13 @@ def source():
  assert after.count(HOOK)==after.count(ARTIFACT)==1 and after.replace(HOOK,'          ',1).replace(ARTIFACT,'',1)==prior,'Changed old FCI dispatch/body'
  # Read materialized working bytes independently of Git's stat cache. A sparse
  # absent file is evidence only through its actual immutable Git object.
- pending=[];observed=0
+ pending=[];observed=0;tracked=tracked_working_files();assert tracked.keys()==current.keys()
+ present,metadata=working_metadata(ROOT,tracked)
  for path,(mode,kind,digest)in current.items():
-  assert mode!='120000'and kind=='blob'
+  assert mode!='120000'and kind=='blob'and tracked[path][1:]==(mode,digest)
   p=ROOT/path
-  if not p.exists():continue
-  assert p.is_file()and not p.is_symlink();raw=p.read_bytes();observed+=1
+  if not present[path]:continue
+  raw=p.read_bytes();observed+=1
   if hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()!=digest:pending.append((path,digest,H(raw)))
  attrs,attribute_commands=attributes(ROOT,[p for p,_,_ in pending]);unusual=[]
  for p,oid,h in pending:
@@ -62,7 +65,7 @@ def source():
  eols,eol_commands=actual_eol_inventory([p for p,_,_ in unusual])
  for p,oid,h in unusual:
   raw=(ROOT/p).read_bytes();assert H(raw)==h;original_git_payload(raw,p,oid,eols)
- return dict(actual_head=git('rev-parse','HEAD').decode().strip(),actual_tree=git('rev-parse','HEAD^{tree}').decode().strip(),source_anchor=SEALED,canonical_parent=PARENT,production_SRC=SRC,materialized_files_read=observed,all_predecessor_dependencies_and_owner_bodies_exact=True,source_or_HEAD_projected=False)
+ return dict(actual_head=git('rev-parse','HEAD').decode().strip(),actual_tree=git('rev-parse','HEAD^{tree}').decode().strip(),source_anchor=SEALED,canonical_parent=PARENT,production_SRC=SRC,materialized_files_read=observed,actual_working_metadata=metadata,all_predecessor_dependencies_and_owner_bodies_exact=True,source_or_HEAD_projected=False)
 
 def controls():
  current,frozen,parent=tree('HEAD'),tree(SEALED),tree(PARENT);refused=[]
