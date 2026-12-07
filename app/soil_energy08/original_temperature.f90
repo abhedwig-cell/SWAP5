@@ -6,6 +6,7 @@ subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_M
  use ieee_arithmetic,only:ieee_is_finite
  use mod_soiltemperature,only:tsoil,heacon,heacap,tetop,tebot,fquartz,fclay,forg,swtopbhea,swbotbhea
  use mod_soiltemperature,only:tgtoptab,ntgtoptab,ipos_qtop
+ use mod_soiltemperature,only:tembottab,ntembottab,ipos_tebot
  use mod_grid,only:numnod,dz,disnod,layer
  use mod_swap_base,only:swcalt,swmacro
  use mod_snow,only:ssnow
@@ -16,18 +17,24 @@ subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_M
  use mod_linear_mixture_sensible_storage,only:initialize_linear_mixture_sensible_storage_parameters,LMSS_OK
  use mod_soil_energy08
  use mod_soil_energy08_packet
+ use mod_restricted_soil_temperature,only:soil_temperature_parameters_t, &
+  initialize_soil_temperature_parameters,evaluate_soil_temperature_material,SOIL_TEMP_OK
  implicit none
  integer(c_int),intent(in)::task
  type(soil_energy08_request_t)::r
  type(soil_energy08_result_t)::result
+ type(soil_temperature_parameters_t)::thermal_material
  real(real64)::old(numnod),solid,incoming,root_in,drain_in,irrig_in,change
  real(real64)::heat_flux
+ real(real64)::material_cp(numnod),material_k(numnod),bottom_temperature
  real(real64),save::donor_t(6),reservoir_t(2)
  integer,save::trace=0,boundary_mode=0
  integer,save::boundary_trace=0
+ integer,save::bottom_trace=0
  logical,save::configured=.false.,enabled=.false.
  integer::i,unit,ios,status
  integer::heat_cursor
+ integer::bottom_cursor
  character(len=2048)::path
  character(len=64)::selection,header
  interface
@@ -59,17 +66,18 @@ subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_M
  end if
  if(swmacro/=0.or.swcalt/=2)error stop 'Energy08 original bridge requires nonmacro numerical heat'
  if(task==2)then
-  old=tsoil(1:numnod);heat_cursor=ipos_qtop
+  old=tsoil(1:numnod);heat_cursor=ipos_qtop;bottom_cursor=ipos_tebot
  end if
  call original_temperature(task)
  if(swtopbhea==3.and.boundary_mode/=0)error stop 'Prescribed heat flux requires source boundary mode0'
+ if(swbotbhea==2.and.boundary_mode/=0)error stop 'Prescribed bottom temperature requires source boundary mode0'
  if(task/=2)then
   if(boundary_mode==1.and.(task==1.or.task==11))tetop=reservoir_t(1)
   return
  end if
  if(abs(ssnow)>0d0.or.any(rfcp(1:numnod)/=1d0).or.any(qimmob(1:numnod)/=0d0)) &
   error stop 'Energy08 phase, frozen or immobile state is outside the declared domain'
- if((swtopbhea<1.or.swtopbhea>3).or.swbotbhea/=1) &
+ if((swtopbhea<1.or.swtopbhea>3).or.(swbotbhea/=1.and.swbotbhea/=2)) &
   error stop 'Energy08 original thermal boundary type is outside the declared domain'
  allocate(r%material(numnod),r%dz(numnod),r%water0(numnod),r%water1(numnod),r%temperature0(numnod), &
   r%conductance(numnod-1),r%water_face(numnod+1),r%gas_face(numnod+1),r%water_in(numnod),r%water_out(numnod), &
@@ -83,6 +91,22 @@ subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_M
  r%heat_into=0d0;r%heat_available=.true.;r%contact_available=.true.
  r%contact=[dt*heacon(1)/disnod(1),0d0];r%contact_t=[tetop,tebot]
  if(boundary_mode==1)r%contact_t=reservoir_t
+ if(swbotbhea==2)then
+  call initialize_soil_temperature_parameters(dz(1:numnod),disnod(1:numnod),thetas(1:numnod), &
+   fquartz(layer(1:numnod)),fclay(layer(1:numnod)),forg(layer(1:numnod)),thermal_material,status)
+  if(status/=SOIL_TEMP_OK)error stop 'Invalid original nodal material profile'
+  call evaluate_soil_temperature_material(thermal_material,0.5d0*(theta(1:numnod)+thetm1(1:numnod)), &
+   material_cp,material_k,status)
+  if(status/=SOIL_TEMP_OK)error stop 'Original nodal material query refused'
+  if(maxval(abs(material_cp-heacap(1:numnod)))>1d-10.or.abs(material_k(1)-heacon(1))>1d-10) &
+   error stop 'Original nodal material capacity/top identity differs'
+  if(maxval(abs(0.5d0*(material_k(2:numnod)+material_k(1:numnod-1))-heacon(2:numnod)))>1d-10) &
+   error stop 'Original nodal material face identity differs'
+  call afgen_2(tembottab,2*ntembottab,t1900+dt,bottom_temperature,bottom_cursor)
+  if(bottom_cursor/=ipos_tebot.or..not.ieee_is_finite(bottom_temperature).or.bottom_temperature/=tebot) &
+   error stop 'Original bottom end-time table/cursor differs'
+  r%contact(2)=dt*material_k(numnod)/(0.5d0*dz(numnod));r%contact_t(2)=bottom_temperature
+ end if
  if(swtopbhea==3)then
   call afgen_2(tgtoptab,2*ntgtoptab,t1900,heat_flux,heat_cursor)
   if(heat_cursor/=ipos_qtop.or..not.ieee_is_finite(heat_flux))error stop 'Original heat-flux table cursor differs'
@@ -110,6 +134,13 @@ subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_M
   error stop 'Energy08 physical step refused; original accepted checkpoints remain authoritative'
  end if
  tsoil(1:numnod)=result%temperature
+ if(swbotbhea==2)then
+  if(bottom_trace==0)open(newunit=bottom_trace,file='energy11-bottom.txt',status='new',action='write')
+  write(bottom_trace,'(a,6(1x,es26.17e3),1x,i0)')'ENERGY11_BOTTOM', &
+   t1900,dt,material_k(numnod),dz(numnod),tsoil(numnod),tebot,ipos_tebot
+  write(bottom_trace,'(*(es26.17e3,1x))')heacon(1:numnod)
+  flush(bottom_trace)
+ end if
  if(swtopbhea==3)then
   tetop=tsoil(1)+heat_flux*0.5d0*dz(1)/heacon(1)
   if(.not.ieee_is_finite(tetop))error stop 'Nonfinite accepted heat-flux temperature cache'
