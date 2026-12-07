@@ -14,6 +14,7 @@ module mod_fmr_macropore_public_input08
  implicit none
  private
  public::prepare_public_macro_application08
+ integer(int64),parameter,public::PUBLIC08_COLUMN_ID=508081_int64
 contains
  subroutine prepare_public_macro_application08(directory,expected_id,configuration,status)
   character(*),intent(in)::directory
@@ -55,7 +56,9 @@ contains
   c%numerical%transaction%retry_scale=.5d0;c%numerical%transaction%max_retries=4
   c%numerical%max_committed_substeps=16;c%numerical%progress_tolerance=0d0
   associate(t=>c%tiles(1))
-   t%tile_id=expected_id;t%ordinary_implicit_cauchy=.true.
+   ! Logical column identity is separate from the int64 material digest. The
+   ! existing accepted-trace worker identifier is a positive default integer.
+   t%tile_id=PUBLIC08_COLUMN_ID;t%ordinary_implicit_cauchy=.true.
    t%template%template_id=50801_int64;t%template%physics_topology_id=50802_int64
    t%template%vertical_layout_id=50803_int64;t%template%state_layout_id=50804_int64
    t%template%solver_interface_id=50805_int64

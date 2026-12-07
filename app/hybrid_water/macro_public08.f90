@@ -36,7 +36,7 @@ program macro_public08
  legacy_z=config%tiles(1)%parameters%z
  legacy_distance(:size(legacy_z))=config%tiles(1)%parameters%node_distance
  normal=config;dt=.001d0;t0=0d0;count=1
- column%column_id=material_id;column%template_id=config%tiles(1)%template%template_id
+ column%column_id=PUBLIC08_COLUMN_ID;column%template_id=config%tiles(1)%template%template_id
  column%parameter_ref=1_int64;column%state_handle=1_int64;column%forcing_handle=1_int64
  column%backend_id=FMR_BACKEND_SERIALIZED_REFERENCE
  if(trim(mode)=='cold')then
