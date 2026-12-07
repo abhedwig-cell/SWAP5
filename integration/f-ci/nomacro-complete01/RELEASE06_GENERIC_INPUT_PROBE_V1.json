@@ -1,0 +1,27 @@
+{
+  "canonical": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
+  "actual_package": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-canonical-package-v1\\package",
+  "applications": [
+    {
+      "project": "1.hupselbrook",
+      "status": "ORIGINAL_INPUT_ACCEPTED_BY_GENERIC_LOADER_NOT_RUNTIME_QUALIFICATION",
+      "model": "HYBRID_NOMACRO_WATER"
+    },
+    {
+      "project": "2.grassgrowth",
+      "status": "ORIGINAL_INPUT_ACCEPTED_BY_GENERIC_LOADER_NOT_RUNTIME_QUALIFICATION",
+      "model": "HYBRID_NOMACRO_WATER"
+    },
+    {
+      "project": "4.salinitystress/tools/template",
+      "status": "GENERIC_INPUT_REFUSED_OR_INCOMPLETE",
+      "reason": "Missing original crop input: fontane",
+      "error_type": "ValueError"
+    }
+  ],
+  "blocked_process_attempts": [],
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "original_inputs_changed": false,
+  "general_release_qualified": false
+}

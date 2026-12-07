@@ -1,0 +1,87 @@
+{
+  "status": "THREE_CLEAN_CANONICAL_FULL_APPLICATIONS_AND_EXACT_PHYSICAL_COLD_SUFFIXES_PASS_FURTHER_RELEASE_GATES_PENDING",
+  "canonical": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
+  "applications": [
+    {
+      "project": "grass",
+      "canonical": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
+      "days": 1827,
+      "restart_day": 365,
+      "exact_complete_physical_suffix": true,
+      "daily_water_max_cm": "1.2864840706112951E-13",
+      "cumulative_prefix_max_cm": "2.7180127241312951E-13",
+      "stronger_prefix_bound_claimed": false,
+      "full_result_sha256": "f77a6f0d70ab92367a7c1885955fbbc0e34dcd20295cd5539c513d058148a110",
+      "restart_result_sha256": "48e4fe7ec43b0b6b170d8894303e742717645703a67bd08b61493ecb25d73969",
+      "full_native_terminal_comparison": "PENDING_SEPARATE_EVIDENCE",
+      "scientific_equivalence": "NOT_QUALIFIED"
+    },
+    {
+      "project": "hupsel",
+      "canonical": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
+      "days": 1096,
+      "restart_day": 365,
+      "exact_complete_physical_suffix": true,
+      "daily_water_max_cm": "9.99765498E-11",
+      "cumulative_prefix_max_cm": "2.6692277665000000000000000E-10",
+      "stronger_prefix_bound_claimed": false,
+      "full_result_sha256": "a3e5472b0708f004ce1cb16b9d55decabb174e6eafb606f2f89bcfc839fbe570",
+      "restart_result_sha256": "3f462353be11c21bd8b62bc3cd4306e05e0d5be113a90ce96d257bc913590d8a",
+      "full_native_terminal_comparison": "PENDING_SEPARATE_EVIDENCE",
+      "scientific_equivalence": "NOT_QUALIFIED"
+    },
+    {
+      "project": "saltfarm",
+      "canonical": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
+      "days": 1461,
+      "restart_day": 109,
+      "exact_complete_physical_suffix": true,
+      "daily_water_max_cm": "5.1042653E-11",
+      "cumulative_prefix_max_cm": "2.091077023882827652402319300E-8",
+      "stronger_prefix_bound_claimed": false,
+      "full_result_sha256": "f09d6cb533a2b308d0042ef904e19ccb9592cbf4eaaaba1890158cad25afa414",
+      "restart_result_sha256": "bc7364f19eac3c1ec9be4d9ba735a437848c6ef686ef9a427e82f05c271dc1f5",
+      "full_native_terminal_comparison": "PENDING_SEPARATE_EVIDENCE",
+      "scientific_equivalence": "NOT_QUALIFIED"
+    }
+  ],
+  "events": [
+    {
+      "project": "hupsel",
+      "role": "build",
+      "returncode": 0,
+      "seconds": 20.702364099997794
+    },
+    {
+      "project": "hupsel",
+      "role": "full",
+      "returncode": 0,
+      "seconds": 6.883224000004702
+    },
+    {
+      "project": "hupsel",
+      "role": "resume",
+      "returncode": 0,
+      "seconds": 4.295678199996473
+    },
+    {
+      "project": "saltfarm",
+      "role": "build",
+      "returncode": 0,
+      "seconds": 20.555682099991827
+    },
+    {
+      "project": "saltfarm",
+      "role": "full",
+      "returncode": 0,
+      "seconds": 8.542015099999844
+    },
+    {
+      "project": "saltfarm",
+      "role": "resume",
+      "returncode": 0,
+      "seconds": 8.83987110000453
+    }
+  ],
+  "general_release_qualified": false
+}

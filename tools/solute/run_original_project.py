@@ -20,6 +20,11 @@ def main(argv=None):
  p.add_argument('--restart-day',type=int)
  p.add_argument('--timeout-seconds',type=float)
  a=p.parse_args(argv)
+ sys.path.insert(0,str(ROOT/'app/hybrid_water'))
+ from experimental_project import switches
+ selectors=switches((a.project/'swap.swp').read_text(encoding='cp1252'))
+ if selectors.get('SWTILL',0)==1 and selectors.get('SWBOTB')==9:
+  p.error('SWTILL=1 with SWBOTB=9 is explicitly excluded')
  cmd=[sys.executable,'-B',str(ROOT/'tools/solute/run_water.py'),'--model','HYBRID_NOMACRO_WATER','--experimental-project',str(a.project.resolve()),'--original-output','--experimental-soil-table-policy','original-tspack-v1','--reference-work',str(a.reference_work.resolve()),'--output',str(a.output.resolve())]
  if a.build_only:cmd.append('--build-only')
  for key in ('build_bundle','kernel_opt','days','checkpoint_at','restart','restart_day','timeout_seconds'):
