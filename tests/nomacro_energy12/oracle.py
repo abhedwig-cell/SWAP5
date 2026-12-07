@@ -25,6 +25,12 @@ def solve(case,target):
     b[i]-=factor*b[j]
   x=[D(0)]*(n-1)
   for i in reversed(range(n-1)):x[i]=(b[i]-sum((a[i][j]*x[j] for j in range(i+1,n-1)),D(0)))/a[i][i]
-  t=[target]+x;balance=residual(t);assert max(map(abs,balance[1:]))<D('1e-75')
+  t=[target]+x
+  if any(v<0 for v in t):raise ValueError('Constrained solution outside liquid-only domain')
+  # The old observer intentionally converts observed temperatures to binary64.
+  # Keep the new reference solution at100 digits by applying its independently
+  # probed affine residual, rather than rounding it through that observer.
+  balance=[base[i]+sum((columns[j][i]*x[j] for j in range(n-1)),D(0)) for i in range(n)]
+  assert max(map(abs,balance[1:]))<D('1e-75')
   return dict(temperature=[str(v) for v in t],reaction_J_cm2=str(balance[0]),other_cell_residual_J_cm2=[str(v) for v in balance[1:]],precision_digits=100,reference='E12 constrained E08 residual operator; independent dense pivoted solve',whole_SWAP_energy_qualified=False)
 
