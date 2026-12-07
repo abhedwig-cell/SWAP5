@@ -13,7 +13,9 @@ subroutine science07_headcalc() bind(C,name='__wrap_headcalc_')
  end interface
  logical,save::configured=.false.,force=.false.,done=.false.
  character(len=8)::mode
- integer::oldmax,u,bytes0,bytes1,changed
+ character(len=80)::before_name,after_name
+ integer,save::attempt=0
+ integer::oldmax,u,bytes0,bytes1,changed,rename_status
  integer(int8),allocatable::before(:),after(:)
  real(8)::head0(numnod),water0(numnod),conductivity0(numnod),canopy,oldstep
  real(8)::level0,pond0
@@ -27,9 +29,14 @@ subroutine science07_headcalc() bind(C,name='__wrap_headcalc_')
  if(swmacro/=0)error stop 'Science07 requires inactive macropores'
  head0=h(1:numnod);water0=theta(1:numnod);conductivity0=k(1:numnod)
  level0=gwl;pond0=pond;canopy=sicact;oldstep=dtold
+ attempt=attempt+1
+ write(before_name,'(a,i0,a)')'science07-before-',attempt,'.bin'
+ write(after_name,'(a,i0,a)')'science07-after-',attempt,'.bin'
  call hybrid_macro_checkpoint(.false.,t1900,oldstep,canopy)
- inquire(file='macro.bin',size=bytes0);allocate(before(bytes0))
- open(newunit=u,file='macro.bin',access='stream',form='unformatted',status='old',action='read');read(u)before;close(u)
+ call rename('macro.bin',trim(before_name),rename_status)
+ if(rename_status/=0)error stop 'Science07 before snapshot move failed'
+ inquire(file=trim(before_name),size=bytes0);allocate(before(bytes0))
+ open(newunit=u,file=trim(before_name),access='stream',form='unformatted',status='old',action='read');read(u)before;close(u)
  oldmax=maxit;maxit=1
  call original_headcalc()
  maxit=oldmax
@@ -38,8 +45,10 @@ subroutine science07_headcalc() bind(C,name='__wrap_headcalc_')
  if(.not.fldecdt)return
  done=.true.;canopy=sicact;oldstep=dtold
  call hybrid_macro_checkpoint(.false.,t1900,oldstep,canopy)
- inquire(file='macro.bin',size=bytes1);allocate(after(bytes1))
- open(newunit=u,file='macro.bin',access='stream',form='unformatted',status='old',action='read');read(u)after;close(u)
+ call rename('macro.bin',trim(after_name),rename_status)
+ if(rename_status/=0)error stop 'Science07 after snapshot move failed'
+ inquire(file=trim(after_name),size=bytes1);allocate(after(bytes1))
+ open(newunit=u,file=trim(after_name),access='stream',form='unformatted',status='old',action='read');read(u)after;close(u)
  changed=-1
  if(bytes0==bytes1)changed=count(before/=after)
  open(newunit=u,file='science07-inner-rollback.txt',status='new',action='write')
