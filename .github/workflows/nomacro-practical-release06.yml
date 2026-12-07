@@ -29,10 +29,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           filter: blob:none
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            integration/f-ci/nomacro-complete01/release06-package-v1
-            tests/nomacro_drainage
-            tests/nomacro_scheduled_subsurface
+            /integration/f-ci/nomacro-complete01/release06-package-v1/
+            /tests/nomacro_drainage/
+            /tests/nomacro_scheduled_subsurface/
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
