@@ -4,6 +4,7 @@ from pathlib import Path
 from evidence import read,H,ROOT,git
 sys.path[:0]=[str(ROOT/'tests/macro_core'),str(ROOT/'tests/nomacro_drainage')]
 from verify_macro_science_archive import verify as field_science
+from verify_admission import portable as inherited_core_portable
 from implicit_ria12_source_text import attributes,indexed_text
 from ci_checkout_scope07_inherited_custody import original_git_payload
 from closed_default_calendar_source_custody import actual_eol_inventory
@@ -21,7 +22,7 @@ RAW_SHA='8cc6f9a8a6b79f9ee9fb7be2629c0918d61671f64d4193221eb86df43c97dac2'
 METADATA={PREFIX+p for p in ('CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json','RECOVERY.md')}
 HOOK='''          if [[ -f tests/macro_integration05/verify.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
-            python3 -B tests/macro_integration05/verify.py > "$RUNNER_TEMP/modular-feedback/macro-integration05-admission.json"
+            python3 -B tests/macro_integration05/verify.py --output "$RUNNER_TEMP/modular-feedback/macro-integration05-read" > "$RUNNER_TEMP/modular-feedback/macro-integration05-admission.json"
           el'''
 ARTIFACT='            ${{ runner.temp }}/modular-feedback/macro-integration05-admission.json\n'
 
@@ -77,12 +78,19 @@ def controls():
  return dict(role='Source validator controls, not model trials',refused=refused)
 
 def main():
- argparse.ArgumentParser(description=__doc__).parse_args();current=source()
+ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,required=True);args=parser.parse_args();current=source()
+ out=args.output.resolve();assert ROOT not in out.parents and out!=ROOT;out.mkdir(parents=True,exist_ok=False)
  raw=blob('HEAD',PREFIX+'CANDIDATE_NATIVE_RAW_V1.zip');assert H(raw)==RAW_SHA
  native=read(raw,True)
  field=field_science(json.loads(blob('HEAD','integration/macro-core-priority04/ADMISSION_INPUTS.json')),True)
  assert field['complete']and field['actual_compiled_production_units_matched_current_source']==284
  assert field['all_480_daily_native_sets_O0_O2_exact']and len(field['data_validator_refusals'])==9
+ # Original v5 preferential input, exchange, strict nonlinear rejection,
+ # rollback/direct retry, wet/dry, drainage and bootstrap retain their actual
+ # dual-host source/build/native evidence. Invoke its independent byte reader,
+ # never the old whole-source owner on a projected predecessor HEAD.
+ inherited=inherited_core_portable(out)
+ assert inherited['complete']and set(inherited['hosts'])=={'ubuntu','windows'}
  assert source()==current
- print(json.dumps(dict(status='BOUNDED_CURRENT_OPTIONAL_MACRO_COMPOSITION_AND_NAMED_SWMACRO0_PRESERVATION_PASS',current_source=current,native=native,field=field,source_controls=controls(),model_executions=0,compiler_executions=0,canonical_admitted=False,MACRO_CORE_READY=True,MACRO_INTEGRATED_READY=False,MACRO_EXTENDED_READY=False,MACRO_HISTORICAL_COMPLETE=False,MACRO_SCIENTIFIC_EQUIVALENCE='NOT_QUALIFIED',scope='Joint current source/evidence owner; actual admission and portable executions have separate receipts. No predecessor HEAD projection or full historical equivalence.'),indent=2))
+ print(json.dumps(dict(status='BOUNDED_CURRENT_OPTIONAL_MACRO_COMPOSITION_AND_NAMED_SWMACRO0_PRESERVATION_PASS',current_source=current,native=native,field=field,inherited_dual_host_v5_processes_and_actual_rollback=inherited,source_controls=controls(),model_executions=0,compiler_executions=0,canonical_admitted=False,MACRO_CORE_READY=True,MACRO_INTEGRATED_READY=False,MACRO_EXTENDED_READY=False,MACRO_HISTORICAL_COMPLETE=False,MACRO_SCIENTIFIC_EQUIVALENCE='NOT_QUALIFIED',scope='Joint current source/evidence owner; actual admission and portable executions have separate receipts. No predecessor HEAD projection or full historical equivalence.'),indent=2))
 if __name__=='__main__':main()

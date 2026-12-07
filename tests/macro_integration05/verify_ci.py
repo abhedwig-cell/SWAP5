@@ -19,7 +19,7 @@ def verify(raw,source):
   if compiler is None:compiler=d['compiler_sha256']
   assert compiler==d['compiler_sha256']==c['compiler_sha256']==r['compiler_sha256']
   for path,digest in d['sources'].items():assert digest in available[path],path
-  assert len(d['objects'])==181 and len(d['runs'])==19
+  assert len(d['objects'])==len(d['sources'])==183 and len(d['runs'])==19
   assert c['objects'][:-2]==[dict(row,reused_verified=True)for row in d['objects'][:-1]]
   assert c['generated_source_sha256']==H(z.read(opt+'-composition/composition.f90'))
   assert z.read(opt+'-composition/composition.f90').decode().replace('\r\n','\n')==fixture()
@@ -40,7 +40,7 @@ def verify(raw,source):
   for name in ('exchange','drainage'):assert native(z.read(opt+'-cold/'+name+'-hot.bin'))==native(z.read(opt+'-cold/'+name+'-cold.bin'))
   files[opt]={kind:records[opt,kind]['files']for kind in ('composition','cold')}
  assert files['O0']==files['O2']
- return dict(complete=True,original_artifact_sha256=H(raw),source_head=source,compiler_sha256=compiler,current_compiled_production_and_fixture_units_exact=181,actual_native_routes=50,O0_O2_complete_images_exact=True,paired_inventory_rows=inventories,files=files['O0'],model_executions_by_reader=0,compiler_executions_by_reader=0,canonical_admitted=False)
+ return dict(complete=True,original_artifact_sha256=H(raw),source_head=source,compiler_sha256=compiler,current_compiled_production_and_fixture_units_exact=183,actual_native_routes=50,O0_O2_complete_images_exact=True,paired_inventory_rows=inventories,files=files['O0'],model_executions_by_reader=0,compiler_executions_by_reader=0,canonical_admitted=False)
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--artifact',type=Path,required=True);p.add_argument('--source',required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()

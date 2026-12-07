@@ -123,7 +123,7 @@ jobs:
           fi
           if [[ -f tests/macro_integration05/verify.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
-            python3 -B tests/macro_integration05/verify.py > "$RUNNER_TEMP/modular-feedback/macro-integration05-admission.json"
+            python3 -B tests/macro_integration05/verify.py --output "$RUNNER_TEMP/modular-feedback/macro-integration05-read" > "$RUNNER_TEMP/modular-feedback/macro-integration05-admission.json"
           elif [[ -f tests/nomacro_drainage/mean7_snow_boundary69_verify.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
             python3 -B tests/nomacro_drainage/mean7_snow_boundary69_verify.py > "$RUNNER_TEMP/modular-feedback/mean7-snow-boundary69-admission.json"
