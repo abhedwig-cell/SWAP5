@@ -1,8 +1,10 @@
 ! First source forcing view. Proposals are separated from physical initial state.
 module mod_fmr_macropore_v5_forcing_mapping
- use,intrinsic::iso_fortran_env,only:int64,real64,iostat_end
+ use,intrinsic::iso_fortran_env,only:int32,int64,real64,iostat_end
  use,intrinsic::ieee_arithmetic,only:ieee_is_finite
- use mod_fmr_macropore_v5_input_mapping,only:mapped_v5_water_input_t
+ use mod_fmr_macropore_v5_input_mapping,only:mapped_v5_water_input_t,mapping_packet_integrity
+ use mod_fmr_legacy_cauchy_bottom_boundary_provider
+ use mod_drainage_dramet3_response
  use mod_crop_fixed_forcing_view
  use mod_crop_fixed_phenology,only:fixed_crop_parameters_t,fixed_crop_state_t,initialize_fixed_crop
  use mod_swap_daily_weather_file_adapter
@@ -27,6 +29,11 @@ module mod_fmr_macropore_v5_forcing_mapping
   type(boesten_evaporation_state_t)::initial_boesten
   type(rutter_interval_result_t)::surface_proposal
   type(boesten_evaporation_result_t)::evaporation_proposal
+  type(fmr_cauchy3_control_t)::bottom_control
+  type(fmr_cauchy3_proposal_t)::bottom_proposal
+  type(dramet3_channel_control_t)::channel_control
+  type(dramet3_level_parameters_t)::drain_parameters
+  real(real64)::drain_spacing_cm=0d0,channel_head_cm=0d0
   real(real64)::reference_et=0d0,gross_rain=0d0,source_endpoint=0d0
   real(real64)::dry_demand(3)=0d0,wet_demand(2)=0d0
  end type
@@ -54,21 +61,27 @@ contains
   type(root_water_uptake_request_t)::root_request
   type(root_water_uptake_diagnostics_t)::root_diag
   type(process_hydraulic_view_t)::hyd
-  integer(int64)::header(5),extra
-  real(real64)::v(10),day,tmin,tmax,daily_rain,until,t0,dt
+  integer(int64)::header(8),extra
+  integer(int32)::checksum
+  real(real64)::v(16),day,tmin,tmax,daily_rain,until,t0,dt,query
+  real(real64),allocatable::bt(:),bh(:),dtimes(:),dheads(:)
   real(real64),allocatable::cf(:,:),leaf(:,:),depth(:,:),density(:,:)
   integer::u,s,year,month,date
   logical::available
   result=mapped_v5_first_forcing_t();status=1
   if(.not.material%ready.or.size(rain_paths)/=2)return
+  if(.not.mapping_packet_integrity(crop_path))return
   open(newunit=u,file=crop_path,access='stream',form='unformatted',status='old',action='read',iostat=s)
   if(s/=0)return
   read(u,iostat=s)header,v
   if(s/=0)then;close(u);return;endif
-  if(any(header<1).or.any(header>1000).or.header(1)>366)then;close(u);return;endif
+  if(any(header(1:7)<1).or.any(header(1:7)>1000).or.header(1)>366.or.header(8)/=material%material_id)then;close(u);return;endif
   if(any(.not.ieee_is_finite(v)))then;close(u);return;endif
   allocate(cf(2,header(2)),leaf(2,header(3)),depth(2,header(4)),density(2,header(5)))
-  read(u,iostat=s)cf,leaf,depth,density
+  allocate(bt(header(6)),bh(header(6)),dtimes(header(7)),dheads(header(7)))
+  read(u,iostat=s)cf,leaf,depth,density,bt,bh,dtimes,dheads
+  if(s/=0)then;close(u);return;endif
+  read(u,iostat=s)checksum
   if(s/=0)then;close(u);return;endif
   read(u,iostat=s)extra;close(u);if(s/=iostat_end)return
   development%development_mode=1;development%cycle_days=int(header(1));development%base_temperature_c=0d0
@@ -83,6 +96,14 @@ contains
   call read_swap_daily_weather_file(weather_path,year,month,date,c%weather,s);if(s/=SWAP_WEATHER_FILE_OK)return
   call c%weather%values(day,tmin,tmax,daily_rain,c%reference_et,available);if(.not.available)return
   t0=material%values(1);dt=material%values(3)
+  call c%bottom_control%initialize_table(0d0,t0,bt,bh,v(11),.true.,s);if(s/=FMR_CAUCHY3_OK)return
+  call c%bottom_control%resolve_proposal(0d0,dt,c%bottom_proposal,s);if(s/=FMR_CAUCHY3_OK)return
+  call initialize_dramet3_channel_control(c%channel_control,0d0,t0,dtimes,dheads,s);if(s/=DRAMET3_OK)return
+  call c%channel_control%evaluate(dt,query,c%channel_head_cm,s);if(s/=DRAMET3_OK)return
+  c%drain_parameters%drain_bottom_cm=v(16);c%drain_parameters%drainage_resistance_day=v(13)
+  c%drain_parameters%infiltration_resistance_day=v(14);c%drain_spacing_cm=v(15)
+  c%drain_parameters%allocation_mode=DRAMET3_DRAINAGE_ONLY;c%drain_parameters%drain_type=DRAMET3_TUBE
+  if(.not.valid_dramet3_parameters(c%drain_parameters))return
   call read_swap_detailed_rain_files(rain_paths,t0,t0+480d0,c%rain,s);if(s/=SWAP_RAIN_FILE_OK)return
   call c%rain%segment(t0,t0+dt,until,c%gross_rain,s)
   if(s/=SWAP_RAIN_FILE_OK.or.until/=t0+dt)return

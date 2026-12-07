@@ -11,6 +11,7 @@ import math
 from pathlib import Path
 import re
 import struct
+import zlib
 
 ENVELOPE = Path(__file__).with_name('macro_v5_envelope07.json')
 
@@ -77,6 +78,13 @@ def crop_table(text, name):
     return [number(x) for line in match[1].splitlines() for x in line.split('!', 1)[0].split()]
 
 
+def date_pairs(text):
+    rows=re.findall(r'(?m)^\s*(\d{4}-\d{2}-\d{2})\s+([-+0-9.eEdD]+)\s*(?:!.*)?$',text)
+    if not rows:
+        raise ValueError('Missing source boundary history')
+    return [float((date.fromisoformat(d)-date(1899,12,31)).days) for d,_ in rows], [number(v) for _,v in rows]
+
+
 @dataclass(frozen=True)
 class SourceBoundV5Input:
     material_id: int
@@ -84,6 +92,15 @@ class SourceBoundV5Input:
     material_packet: bytes
     crop_packet: bytes
     receipt: dict
+    source_bytes: tuple
+
+    def materialize_sources(self, destination):
+        """Publish the already validated immutable snapshot to a new private directory."""
+        destination=Path(destination);destination.mkdir(parents=True,exist_ok=False)
+        for name,body in self.source_bytes:
+            path=destination/name;path.parent.mkdir(parents=True,exist_ok=True)
+            with path.open('xb') as stream:
+                stream.write(body)
 
 
 def prepare_source_bound_v5(directory, declaration):
@@ -97,11 +114,12 @@ def prepare_source_bound_v5(directory, declaration):
     files = list(directory.rglob('*'))
     if not files or any(p.is_symlink() or p.is_junction() for p in [directory, *files]):
         raise ValueError('Only regular source inputs allowed')
-    actual = {p.relative_to(directory).as_posix(): sha(p.read_bytes()) for p in files if p.is_file()}
+    source_bytes = {p.relative_to(directory).as_posix(): p.read_bytes() for p in files if p.is_file()}
+    actual = {name:sha(body) for name,body in source_bytes.items()}
     expected = dict(envelope['original_inputs'], **{'swap.swp': envelope['projected_swp_sha256']})
     if actual != expected:
         raise ValueError('Input outside exact source-bound water envelope')
-    swp = (directory / 'swap.swp').read_text(encoding='cp1252')
+    swp = source_bytes['swap.swp'].decode('cp1252')
     selected = dict(SWMACRO=1, SWHEA=0, SWSOLU=0, SWSNOW=0, SWFROST=0, SWKIMPL=0,
                     SWMBF=1, SWABS=1, SWSEP=1, SWDARCY=1, SWSOPHY=0, SWINCO=2)
     if any(scalar(swp, k) != v for k, v in selected.items()):
@@ -167,7 +185,7 @@ def prepare_source_bound_v5(directory, declaration):
     material_id = int(identity[:16],16) & ((1<<63)-1)
     start = date.fromisoformat(re.search(r'(?mi)^\s*TSTART\s*=\s*(\d{4}-\d{2}-\d{2})', swp)[1])
     origin = (start-date(1899,12,31)).days
-    drain = (directory/'swap.dra').read_text(encoding='cp1252')
+    drain = source_bytes['swap.dra'].decode('cp1252')
     values = [origin, scalar(swp,'GWLI'), scalar(swp,'DTMAX'), scalar(swp,'ZNCRAR'),
               scalar(swp,'SHAPEFACMP'),scalar(swp,'CRITUNDSATVOL'),scalar(swp,'RAPDRARESREF'),
               scalar(swp,'RAPDRAREAEXP'),scalar(drain,'ZBOTDR1'),scalar(swp,'CFBS'),
@@ -180,15 +198,24 @@ def prepare_source_bound_v5(directory, declaration):
     for key in ('maximum_cm_per_sqrt_day','alpha','parallel'):
         packet += pack_f(coeff[key])
     packet += pack_f(static)+pack_f(fraction)+pack_f(diameter)+struct.pack('<'+str(nd)+'q',*potential)
-    crop = (directory/'wintcer1.crp').read_text(encoding='cp1252')
+    crop = source_bytes['wintcer1.crp'].decode('cp1252')
     tables = [crop_table(crop, k) for k in ('CFTB','LAITB','RDTB','RDCTB')]
     crop_values = [scalar(swp,'RDS'),scalar(crop,'KDIR'),scalar(crop,'KDIF'),scalar(crop,'SICCAPLAI'),scalar(crop,'SICACT')]
     crop_values += [scalar(crop,k) for k in ('HLIM3H','HLIM3L','HLIM4','ADCRH','ADCRL')]
-    crop_packet = struct.pack('<5q',int(scalar(crop,'LCC')),*[len(x)//2 for x in tables]) + pack_f(crop_values)
+    bbc=source_bytes['swap.bbc'].decode('cp1252')
+    if [scalar(bbc,k) for k in ('SWBOTB','SWBOTB3RESVERT','SWBOTB3IMPL','SW3')] != [3,0,1,2]:
+        raise ValueError('Unmapped boundary control')
+    boundary_times,boundary_heads=date_pairs(bbc);drain_times,drain_heads=date_pairs(drain)
+    crop_values += [scalar(bbc,'RIMLAY'),scalar(bbc,'HDRAIN'),scalar(drain,'DRARES1'),scalar(drain,'INFRES1'),
+                    100*scalar(drain,'L1'),scalar(drain,'ZBOTDR1')]
+    crop_packet = struct.pack('<8q',int(scalar(crop,'LCC')),*[len(x)//2 for x in tables],len(boundary_times),len(drain_times),material_id) + pack_f(crop_values)
     crop_packet += b''.join(pack_f(x) for x in tables)
+    crop_packet += pack_f(boundary_times)+pack_f(boundary_heads)+pack_f(drain_times)+pack_f(drain_heads)
+    packet += struct.pack('<I',zlib.crc32(packet));crop_packet += struct.pack('<I',zlib.crc32(crop_packet))
     return SourceBoundV5Input(material_id,tuple(sorted(actual.items())),packet,crop_packet,
         dict(scope=envelope['scope'],source_commit=envelope['source_commit'],input_identity=identity,
              projection=envelope['projection'],active_v5_sorptivity=coeff,material_id=material_id,
              physical_operator=envelope['physical_operator'],packet_sha256=sha(packet),
              crop_packet_sha256=sha(crop_packet),source_inventory=actual,origin_t1900=origin,
-             first_mapping_window_days=values[2],dynamic_steps_executed=0,public_command_ready=False))
+             first_mapping_window_days=values[2],dynamic_steps_executed=0,public_command_ready=False),
+        tuple(sorted(source_bytes.items())))

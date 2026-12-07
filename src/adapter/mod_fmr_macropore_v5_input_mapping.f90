@@ -1,6 +1,6 @@
 ! Source-bound input normalization only. No Richards stepping or new physical law.
 module mod_fmr_macropore_v5_input_mapping
- use,intrinsic::iso_fortran_env,only:int64,real64,iostat_end
+ use,intrinsic::iso_fortran_env,only:int8,int32,int64,real64,iostat_end
  use,intrinsic::ieee_arithmetic,only:ieee_is_finite
  use mod_b110_default_mvg_provider
  use mod_fmr_macropore_configuration
@@ -21,10 +21,35 @@ module mod_fmr_macropore_v5_input_mapping
   type(fmr_macropore_physical_config_t)::macro
   type(macropore_continuation_state_t)::initial_macro
  end type
- public::read_source_bound_v5_material
+ public::read_source_bound_v5_material,mapping_packet_integrity
 contains
- subroutine read_source_bound_v5_material(path,result,status)
+ logical function mapping_packet_integrity(path)result(valid)
   character(*),intent(in)::path
+  integer(int8),allocatable::bytes(:)
+  integer(int32)::crc,expected
+  integer::u,s,n,i,j
+  valid=.false.
+  open(newunit=u,file=path,access='stream',form='unformatted',status='old',action='read',iostat=s)
+  if(s/=0)return
+  inquire(unit=u,size=n,iostat=s)
+  if(s/=0.or.n<52.or.n>1048576.or.mod(n,8)/=4)then;close(u);return;endif
+  allocate(bytes(n));read(u,iostat=s)bytes;close(u);if(s/=0)return
+  expected=transfer(bytes(n-3:n),expected);crc=not(0_int32)
+  do i=1,n-4
+   crc=ieor(crc,iand(int(bytes(i),int32),255_int32))
+   do j=1,8
+    if(btest(crc,0))then
+     crc=ieor(shiftr(crc,1),int(z'EDB88320',int32))
+    else
+     crc=shiftr(crc,1)
+    endif
+   enddo
+  enddo
+  valid=not(crc)==expected
+ end function
+ subroutine read_source_bound_v5_material(path,expected_material_id,result,status)
+  character(*),intent(in)::path
+  integer(int64),intent(in)::expected_material_id
   type(mapped_v5_water_input_t),intent(out)::result
   integer,intent(out)::status
   type(mapped_v5_water_input_t),target::c
@@ -33,17 +58,21 @@ contains
   type(macropore_geometry_result_t)::geometry
   type(macropore_standard_storage_view_t)::storage
   integer(int64)::header(6),extra,layer(112),potential(5)
+  integer(int32)::checksum
   real(real64)::soil(9,8),raw_shrink(9,8),smax(8),alpha(8),parallel(8),static(112),fractions(5,112),diameter(112)
   real(real64)::cof(24,112),k(112),capacity(112),dk(112),top,bottom,water,old_beta,new_beta,fun,deriv,a,transition
+  real(real64)::reference_theta(112),reference_k(112)
   real(real64),allocatable::dynamic(:),subsidence(:),by_layer(:)
   integer::u,s,n,nl,nd,i,l,d,j,iteration
   logical::ok
   result=mapped_v5_water_input_t();status=10
+  if(.not.mapping_packet_integrity(path))return
   open(newunit=u,file=path,access='stream',form='unformatted',status='old',action='read',iostat=s)
   if(s/=0)return
   read(u,iostat=s)header
   if(s==0)then
-   if(any(header(1:4)/=[50701_int64,112_int64,8_int64,5_int64]).or.header(5)<=0.or.header(6)/=5)s=1
+   if(any(header(1:4)/=[50701_int64,112_int64,8_int64,5_int64]).or.header(5)/=expected_material_id.or. &
+    header(5)<=0.or.header(6)/=5)s=1
   endif
   if(s/=0)then;close(u);return;endif
   read(u,iostat=s)c%values,layer
@@ -51,6 +80,8 @@ contains
   n=112;nl=8;nd=5
   allocate(c%z(n),c%dz(n),c%head(n),c%theta(n),c%wall(n),c%cdarcy(nd,n),c%layer(n))
   read(u,iostat=s)c%dz,soil,raw_shrink,smax,alpha,parallel,static,fractions,diameter,potential
+  if(s/=0)then;close(u);return;endif
+  read(u,iostat=s)checksum
   if(s/=0)then;close(u);return;endif
   read(u,iostat=s)extra
   close(u);if(s/=iostat_end)return
@@ -126,7 +157,8 @@ contains
    critical_under_saturated_volume_cm=c%values(6),matrix_area_fraction=by_layer,shrinkage=shrink)
   if(.not.ok)return
   status=60
-  call prepare_fmr_macropore_rapid_reference(c%macro,c%z,c%theta,c%values(16),ok);if(.not.ok)return
+  call hyd%evaluate(c%values(9)-c%z,reference_theta,reference_k,capacity,dk)
+  call prepare_fmr_macropore_rapid_reference(c%macro,c%z,reference_theta,c%values(16),ok);if(.not.ok)return
   status=70
   call configure_fmr_macropore_core_operator(c%macro,0,ok,hydraulic_potential_wall=.true.);if(.not.ok)return
   status=80

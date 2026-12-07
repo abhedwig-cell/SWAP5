@@ -13,6 +13,7 @@ import struct
 import subprocess
 import sys
 import time
+import zlib
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'app/hybrid_water'))
@@ -33,6 +34,7 @@ def main():
         folder.mkdir(parents=True,exist_ok=False)
     declaration=json.loads((prepared/'declaration.json').read_text());case=prepared/'case'
     mapped=prepare_source_bound_v5(case,declaration)
+    snapshot=out/'source-snapshot';mapped.materialize_sources(snapshot)
     (out/'mapped-input.json').write_text(json.dumps(mapped.receipt,indent=2)+'\n')
     packet=out/'material.bin';packet.write_bytes(mapped.material_packet)
     crop=out/'crop.bin';crop.write_bytes(mapped.crop_packet)
@@ -65,11 +67,11 @@ def main():
         row.update(object_sha256=sha(obj));objects.append(obj)
     exe=build/'mapping.exe';c=command([fc,*flags,*objects,'-o',exe]);r['link']=c;persist();assert c['returncode']==0,c
     r['flags']=flags;r['executable_sha256']=sha(exe)
-    args=[case/'andelst_meteo.998',case/'andelst_rain.998',case/'andelst_rain.999']
+    args=[snapshot/'andelst_meteo.998',snapshot/'andelst_rain.998',snapshot/'andelst_rain.999']
     def run(label,mode,material=packet,crop_path=crop,weather=None):
         dest=out/(label+'.bin');values=[*args]
         if weather is not None:values[0]=weather
-        c=command([exe,mode,material,crop_path,*values,dest]);r['runs'][label]=c;persist();assert c['returncode']==0,c
+        c=command([exe,mode,material,crop_path,*values,dest,str(mapped.material_id)]);r['runs'][label]=c;persist();assert c['returncode']==0,c
         return dest
     output=run('mapped','valid');again=run('repeat','valid');assert output.read_bytes()==again.read_bytes()
     # Genuine preflight refusals, before any packet/output publication.
@@ -84,9 +86,18 @@ def main():
     invalids={'truncated-material':mapped.material_packet[:-8],
               'wrong-operator-packet':mapped.material_packet[:40]+struct.pack('<q',4)+mapped.material_packet[48:],
               'extra-material-word':mapped.material_packet+bytes(8)}
+    changed=bytearray(mapped.material_packet);changed[300]^=1;invalids['corrupt-material']=bytes(changed)
+    foreign=struct.pack('<q',mapped.material_id+1)
+    body=mapped.material_packet[:32]+foreign+mapped.material_packet[40:-4]
+    invalids['foreign-material-id']=body+struct.pack('<I',zlib.crc32(body))
+    body=invalids['wrong-operator-packet'][:-4]
+    invalids['wrong-operator-packet']=body+struct.pack('<I',zlib.crc32(body))
     for name,body in invalids.items():
         bad=out/(name+'-input.bin');bad.write_bytes(body);dest=run(name,'material-refusal',material=bad);assert not dest.exists()
     bad=out/'bad-crop.bin';bad.write_bytes(mapped.crop_packet[:-8]);assert not run('truncated-crop','forcing-refusal',crop_path=bad).exists()
+    body=mapped.crop_packet[:56]+foreign+mapped.crop_packet[64:-4]
+    bad=out/'foreign-crop.bin';bad.write_bytes(body+struct.pack('<I',zlib.crc32(body)))
+    assert not run('foreign-forcing-id','forcing-refusal',crop_path=bad).exists()
     bad=out/'bad-weather.998';bad.write_bytes(b'not weather\n');assert not run('bad-weather','forcing-refusal',weather=bad).exists()
     r['preflight_refusals']=rejected
     # Decode the mapped output independently; the production adapter never sees these oracles.
@@ -99,7 +110,11 @@ def main():
     actual={name:take(name,112) for name in names};actual['coefficients']=take('coefficients',42*112)
     for name in ['fraction','cdarcy','volume','water','sorptivity','theta_reference','absorption_time']:actual[name]=take(name,5*112)
     actual['potential_bottom']=take('potential_bottom',5,'q');actual['actual_bottom']=take('actual_bottom',5,'q')
-    tail=take('summary',22);rooted=take('rooted',1,'q')[0];roots=take('roots',rooted+1);sink=take('sink',112);assert offset==len(data)
+    tail=take('summary',22);rooted=take('rooted',1,'q')[0];roots=take('roots',rooted+1);sink=take('sink',112)
+    boundary=take('boundary',8);assert offset==len(data)
+    assert boundary[0]==10 and abs(boundary[1]-(-80.9+.4*.002))<=1e-12
+    assert abs(boundary[2]-(35795+.002))<=1e-12
+    assert boundary[3:]==(-75.,500.,220.,-85.,1000.)
     oracle=prepared/'oracle';initial=json.loads((oracle/'initial-result.json').read_text());raw=(oracle/'initial-initial-context.bin').read_bytes();assert hashlib.sha256(raw).hexdigest()==initial['payload_sha256']
     expected={f['name']:struct.unpack('<'+str(f['bytes']//8)+('q' if f['type']=='i8' else 'd'),raw[f['offset']:f['offset']+f['bytes']]) for f in initial['schema']}
     errors={}

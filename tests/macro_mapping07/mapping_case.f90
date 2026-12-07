@@ -7,11 +7,14 @@ program mapping_case
  type(mapped_v5_first_forcing_t)::f
  character(1024)::material,crop,weather,rain(2),output,mode
  integer::s,u
+ integer(int64)::expected_id
+ character(40)::id_word
  real(real64)::inventory
  call get_command_argument(1,mode);call get_command_argument(2,material);call get_command_argument(3,crop)
  call get_command_argument(4,weather);call get_command_argument(5,rain(1));call get_command_argument(6,rain(2))
  call get_command_argument(7,output)
- call read_source_bound_v5_material(trim(material),m,s)
+ call get_command_argument(8,id_word);read(id_word,*)expected_id
+ call read_source_bound_v5_material(trim(material),expected_id,m,s)
   if(s/=0)print *,'MATERIAL_MAPPING_STATUS',s
  if(trim(mode)=='material-refusal')then
   call require(s/=0.and..not.m%ready,'malformed material must publish no ready result')
@@ -49,6 +52,9 @@ program mapping_case
   f%surface_proposal%net_rain_cm_per_day,f%surface_proposal%potential_transpiration_cm_per_day, &
   f%initial_canopy%canopy_storage_cm,f%initial_boesten%spev,f%initial_boesten%saev
  write(u)int(f%crop%rooted_nodes,int64),f%crop%cumulative_root_fraction,f%root_flux%root_extraction_sink
+  write(u)f%bottom_control%external_resistance_days(),f%bottom_proposal%aquifer_total_head_cm, &
+   f%bottom_proposal%legacy_head_sample_t1900,f%channel_head_cm,f%drain_parameters%drainage_resistance_day, &
+   f%drain_parameters%infiltration_resistance_day,f%drain_parameters%drain_bottom_cm,f%drain_spacing_cm
  close(u)
  print *,'SOURCE_BOUND_V5_INPUT_MAPPING_PASS',m%material_id,inventory
 contains
