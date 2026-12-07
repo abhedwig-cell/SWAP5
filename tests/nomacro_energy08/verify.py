@@ -19,7 +19,8 @@ FSI35_HOOK=''' if (ROOT/'tests/nomacro_energy08/fsi35_preservation.py').exists()
   import runpy
   return runpy.run_path(str(ROOT/'tests/nomacro_energy08/fsi35_preservation.py'))['verified_successor'](prior)
 '''
-VAPOR_GATE=''' from hydraulic_vapor import selection as vapor_selection
+VAPOR_GATE=''' if selected.get('SWHEA')!=1:raise ValueError('Energy08 original bridge requires active numerical soil heat')
+ from hydraulic_vapor import selection as vapor_selection
  if vapor_selection(case,selected,True) is not None:raise ValueError('Energy08 sensible liquid/dry-gas domain excludes active vapor and latent energy')
 '''
 PUBLICATION_HOOK='''    if (Path(__file__).resolve().parents[2]/'tests/nomacro_energy08/verify.py').exists():

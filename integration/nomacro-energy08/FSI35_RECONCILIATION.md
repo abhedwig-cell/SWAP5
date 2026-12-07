@@ -31,9 +31,9 @@ unchanged. No B1 correction or physics/budget change occurs here.
 The final eligibility review additionally found that the original-project bridge
 had not consulted the existing per-layer vapor selector. A qualified active-vapor
 water carrier could therefore reach the sensible-only bridge outside its declared
-domain. The added preflight rejects actual active vapor before build/model work;
+domain. Preflight now requires active heat and rejects actual active vapor before build/model work;
 historically ignored vapor flags remain ignored. Controlled selector carriers
 and the exact original qualified Hupsel input verify this without any model run.
-The current owner proves a literal inverse of only those two guard lines against
+The current owner proves a literal inverse of only this eligibility guard against
 the actual scientific application source0061c3a. All numerical/native code and
 the positive application case are unchanged; original evidence actors are kept.

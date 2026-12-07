@@ -26,6 +26,7 @@ def identity(bundle,case,forcing,enabled=True):
 def preflight(case):
  text=(case/'swap.swp').read_text(encoding='cp1252');selected=inputs.switches(text)
  if selected.get('SWTILL',0)==1 and selected.get('SWBOTB')==9:raise ValueError('SWTILL1 with SWBOTB9 is excluded')
+ if selected.get('SWHEA')!=1:raise ValueError('Energy08 original bridge requires active numerical soil heat')
  from hydraulic_vapor import selection as vapor_selection
  if vapor_selection(case,selected,True) is not None:raise ValueError('Energy08 sensible liquid/dry-gas domain excludes active vapor and latent energy')
  for key in ['SWMACRO','SWSNOW','SWFROST','SWTILL']:

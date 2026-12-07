@@ -20,7 +20,12 @@ def check(out):
  else:raise AssertionError('Active vapor accepted as dry gas')
  inactive=out/'historical-inactive-selector';inactive.mkdir();(inactive/'swap.swp').write_text(replace(selected,'IHWCKMODEL','1'),encoding='cp1252');preflight(inactive)
  preflight(source.parent)
+ disabled=out/'disabled-heat-selector';disabled.mkdir();(disabled/'swap.swp').write_text(replace(text,'SWHEA','0'),encoding='cp1252')
+ try:preflight(disabled)
+ except ValueError as e:assert 'requires active numerical soil heat' in str(e)
+ else:raise AssertionError('Inactive heat accepted as an energy execution')
  result=dict(status='PASS',original_input_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),active_vapor_refusal=refusal,historically_inactive_vapor_flags_retained=True,original_qualified_Hupsel_selection_unchanged=True,selector_carriers_not_measured_original_inputs=True,model_executions=0,compiler_executions=0,excluded_tillage_bottom9_model_and_negative_selections=0)
+ result['disabled_heat_refused_before_model']=True
  (out/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n');return result
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args();print(json.dumps(check(a.output)))
