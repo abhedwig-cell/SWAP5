@@ -1,0 +1,26 @@
+{
+  "work_unit": "SWAP5-MACRO-MAPPING07",
+  "baseline": "1eea023439958f565400395c7822d38f7d01eb3b",
+  "scope": "One source-bound water-only input/material/initial/first-forcing mapping; no generic public command or dynamic period",
+  "implemented": true,
+  "persisted": true,
+  "tested": true,
+  "qualified": false,
+  "canonically_admitted": false,
+  "public_v5_command_implemented": false,
+  "native_limit_seconds": 20,
+  "ordinary_compile_limit_seconds": 20,
+  "known_large_compile_limit_seconds": 60,
+  "native_periods_selected": 0,
+  "next_action": "Seal current source owner, run source/evidence and documentation checks, observe focused CI, reconcile actual C/S/M, admit bounded mapping only.",
+  "qualification_scope": "Local Windows O0/O2 full mapping PASS; current source/CI/canonical admission pending",
+  "test_selection": {
+    "kind": "FOCUSED_SOURCE_INPUT_MATERIAL_INITIAL_AND_FIRST_FORCING_MAPPING",
+    "native_routes_per_variant": 10,
+    "preflight_controls_per_variant": 5,
+    "original_model_periods": 0,
+    "physical_solver_steps": 0,
+    "preservation": "Exact whole-parent source inverse and original macro/nonmacro authority preservation; no old owner HEAD projection",
+    "CI": "One focused Ubuntu O0/O2 mapping job plus current joint source/evidence owner and documentation; no broad model campaign"
+  }
+}
