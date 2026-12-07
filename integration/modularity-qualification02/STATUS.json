@@ -3,10 +3,10 @@
   "workstream": "VQ/DOC",
   "baseline": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
   "prior_audit": "978f4a6a472511a1e02c508e8b7febfb6b619169",
-  "implemented": "isolated research harness copied with explicit reduced windows",
+  "implemented": true,
   "persisted": true,
-  "tested": false,
-  "qualified": false,
+  "tested": true,
+  "qualified": "BOUNDED_A_B_STANDARD_C_ONLY_NOT_GLOBAL_ADMISSION",
   "dependency_surface": [
     "app/hybrid_water",
     "src",
@@ -14,7 +14,7 @@
     "tests/fpm/test_ppa_wu05_migmac01_active_e2e.f90"
   ],
   "production_changes": false,
-  "next_action": "A16 event days and B185 active uptake/heat days with O0/O2 cold/rejection; C existing qualified core with disabled/direct equivalence and serialized reject/restart; dependency selector controls",
+  "next_action": "Separate VQ review/integration of opt-in selection/reuse tooling; macro owner investigates unchanged covered-transfer failure",
   "expected_seconds_per_build": 150,
   "expected_seconds_per_trajectory": 90,
   "scope": "bounded research tests; no new model-wide qualification; macro branch untouched",
@@ -30,5 +30,25 @@
     23,
     29
   ],
-  "blockers": []
+  "blockers": [],
+  "status": "COMPLETE_WITH_RECORDED_COVERED_C_COUNTEREXAMPLE",
+  "last_reconciled_head": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
+  "recovery_point": "REPORT.md, RESULTS.json, RAW_EVIDENCE.json and RAW_EVIDENCE.zip",
+  "raw_members": 3607,
+  "known_limits": [
+    "whole heat PDE/energy not qualified",
+    "no universal donor-inner rollback",
+    "B185 simple crop not WOFOST biomass",
+    "covered-transfer C driver failed"
+  ],
+  "test_paths": [
+    "tools/modularity02/test_select.py",
+    "tools/modularity02/test_reuse.py",
+    "tests/fpm/test_ppa_wu05_perch20_transaction_continuation.f90",
+    "tests/modularity/test_composition_macro_disk.f90"
+  ],
+  "evidence_paths": [
+    "integration/modularity-qualification02/RESULTS.json",
+    "integration/modularity-qualification02/RAW_EVIDENCE.json"
+  ]
 }
