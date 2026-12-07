@@ -40,6 +40,10 @@ def selection(project):
     if project.solute and (nprint!=1 or monthly or dates or requested!=1 or perstep):
         raise ValueError('Original CDE output currently requires daily interval reset cadence')
     for key,value in dict(SWSNOW=0,SWBR=0,SWHYST=0,SWFROST=0,SWDRA=1,SWMETDETAIL=0).items():
+        # Original read_solute_cde reads SWBR only for SWSOLU=1. A water
+        # project need not declare this inactive chemical-reservoir selector.
+        # Keep explicit values and every active-constituent check unchanged.
+        if key=='SWBR' and not project.solute and not project.age and not re.search(r'(?mi)^\s*SWBR\s*=',text):continue
         if key=='SWBR' and not project.solute and not project.age:
             from external_coefficients55 import enabled as coefficient_enabled
             if coefficient_enabled(project):continue
