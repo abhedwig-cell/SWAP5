@@ -1,0 +1,52 @@
+{
+  "actual_commit": "c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41",
+  "event": "push",
+  "scope_report_sha256": "30ec716073592759f568a317047791a010d26b915ca85b19fe4a1319897c6b6d",
+  "selected_gate": "Actual metadata C/S/M source-only preservation",
+  "runs": [
+    {
+      "id": 47804448067,
+      "name": "F-CI58P F-SI35 postimage reconciliation and preservation",
+      "actual_commit": "c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41",
+      "event": "push",
+      "status_before": "in_progress",
+      "conclusion_before": null,
+      "selection": "NOT_SELECTED_IMPACT",
+      "reason": "Only three final release metadata records differ from the actual qualified code canonical M; exact genuine source-only postimage proof passed. Original scientific gates belong to unchanged M; no automatic broad job is promoted to PASS.",
+      "cancel_http_status": 202
+    },
+    {
+      "id": 47804448050,
+      "name": "F-CI51P R3 WOF43A moving current-canonical preservation",
+      "actual_commit": "c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41",
+      "event": "push",
+      "status_before": "in_progress",
+      "conclusion_before": null,
+      "selection": "NOT_SELECTED_IMPACT",
+      "reason": "Only three final release metadata records differ from the actual qualified code canonical M; exact genuine source-only postimage proof passed. Original scientific gates belong to unchanged M; no automatic broad job is promoted to PASS.",
+      "cancel_http_status": 202
+    },
+    {
+      "id": 47804448134,
+      "name": "F-CI canonical qualification",
+      "actual_commit": "c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41",
+      "event": "push",
+      "status_before": "in_progress",
+      "conclusion_before": null,
+      "selection": "NOT_SELECTED_IMPACT",
+      "reason": "Only three final release metadata records differ from the actual qualified code canonical M; exact genuine source-only postimage proof passed. Original scientific gates belong to unchanged M; no automatic broad job is promoted to PASS.",
+      "cancel_http_status": 202
+    },
+    {
+      "id": 47804448034,
+      "name": "F-GC fixed-interface groundwater closeout",
+      "actual_commit": "c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41",
+      "event": "push",
+      "status_before": "in_progress",
+      "conclusion_before": null,
+      "selection": "NOT_SELECTED_IMPACT",
+      "reason": "Only three final release metadata records differ from the actual qualified code canonical M; exact genuine source-only postimage proof passed. Original scientific gates belong to unchanged M; no automatic broad job is promoted to PASS.",
+      "cancel_http_status": 202
+    }
+  ]
+}

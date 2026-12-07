@@ -1,0 +1,28 @@
+{
+  "status": "ACTUAL_METADATA_POSTIMAGE_ONLY_ALL_QUALIFIED_CODE_AND_EVIDENCE_EXACT",
+  "actual_commit": "c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41",
+  "actual_tree": "1f11252f5584be5537a6645b0a5166ca19e5a0c5",
+  "qualified_runtime_canonical_merge": "c63ba7cda085a0e7d16fb6c720bab01fd19bfa18",
+  "changed_paths": [
+    "integration/f-ci/nomacro-complete01/RELEASE06_CANONICAL_ADMISSION_RECEIPT_V1.json",
+    "integration/f-ci/nomacro-complete01/RELEASE06_RECOVERY.md",
+    "integration/f-ci/nomacro-complete01/RELEASE06_STATUS.json"
+  ],
+  "metadata_sha256": {
+    "integration/f-ci/nomacro-complete01/RELEASE06_STATUS.json": "054ac0221ecde1a4c1e4d721b65b7156444092072e2806552c9b60c0f235a9ae",
+    "integration/f-ci/nomacro-complete01/RELEASE06_RECOVERY.md": "00a4d1ea4afd07aeda6de6653cbfaaf594613c95a8877196f28bab3ded630d6a",
+    "integration/f-ci/nomacro-complete01/RELEASE06_CANONICAL_ADMISSION_RECEIPT_V1.json": "50b9e1815b49d49abe3d4afc07dbf6d3b2d0d1ddd83240cff1911480e88c79a8"
+  },
+  "all_nonmetadata_tracked_files_exact": true,
+  "all_production_SRC_app_public_tools_workflows_old_source_owners_and_scientific_evidence_exact": true,
+  "source_or_HEAD_projected": false,
+  "model_executions": 0,
+  "compiler_executions": 0,
+  "physical_test_selection": "NOT_SELECTED_IMPACT: only the three explicitly permitted final metadata records changed; genuine canonical code/science proof belongs to M",
+  "release_judgements": {
+    "TECHNICAL_RELEASE_READY": true,
+    "PRACTICAL_FUNCTIONAL_COMPLETE": true,
+    "HISTORICAL_COMPATIBILITY_COMPLETE": false,
+    "SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+  }
+}

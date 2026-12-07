@@ -1,0 +1,291 @@
+{
+  "status": "PRACTICAL_NONMACRO_RELEASE06_COMPLETE_CANONICAL_CODE_AND_FINAL_METADATA_VERIFIED",
+  "decision_date": "2026-12-07",
+  "actual_final_canonical": "c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41",
+  "qualified_runtime_canonical": "c63ba7cda085a0e7d16fb6c720bab01fd19bfa18",
+  "code_PR": 1867,
+  "final_metadata_PR": 1869,
+  "release_judgements": {
+    "TECHNICAL_RELEASE_READY": true,
+    "PRACTICAL_FUNCTIONAL_COMPLETE": true,
+    "HISTORICAL_COMPATIBILITY_COMPLETE": false,
+    "SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+  },
+  "archive": {
+    "status": "ALL_MEMBERS_EXACT_GIT_BLOBS_PUBLIC_HELP_OUTSIDE_GIT_PASS",
+    "release_id": "SWAP5-NOMACRO-RELEASE06",
+    "archive": "SWAP5-NOMACRO-RELEASE06-SOURCE.zip",
+    "source_commit": "dea63ccbd9803d5a0294219766ec7ebb4214caab",
+    "qualified_runtime_canonical_merge": "c63ba7cda085a0e7d16fb6c720bab01fd19bfa18",
+    "sha256": "d3d810637aa26ed04c3a8b6e954c88eb03c5914d2164382c473e47bf33342bc0",
+    "bytes": 3480515,
+    "members": 1234,
+    "manifest_sha256": "7cb82689432cc35f1e0caba078f2e2082b9944000c9a6ec5eb2d6077db7f93c9",
+    "admission_receipt_sha256": "895ad344f6a8082ecd6e181cb4e273918edef8e9fff3857eaa69f4fb9378fc20",
+    "compiler_executions": 0,
+    "model_executions": 0,
+    "whole_scientific_equivalence": "NOT_QUALIFIED",
+    "custody_commit": "268c62155a76ca79299b6f2103ad4437758f56da",
+    "archive_git_path": "integration/f-ci/nomacro-complete01/RELEASE06_FINAL_SOURCE_DISTRIBUTION.zip",
+    "manifest_semantics": "Source commit is the exact package source; the final containing canonical commit adds only these three release metadata records. Original scientific source identities remain unchanged."
+  },
+  "final_admission_receipt_sha256": "50b9e1815b49d49abe3d4afc07dbf6d3b2d0d1ddd83240cff1911480e88c79a8",
+  "metadata_actual_C_S_M_scopes": {
+    "RELEASE06_METADATA_FINAL_C_SCOPE_V1.json": {
+      "status": "ACTUAL_METADATA_POSTIMAGE_ONLY_ALL_QUALIFIED_CODE_AND_EVIDENCE_EXACT",
+      "actual_commit": "1a103a1de569a9490843335afaaa16902e857b6a",
+      "actual_tree": "1f11252f5584be5537a6645b0a5166ca19e5a0c5",
+      "qualified_runtime_canonical_merge": "c63ba7cda085a0e7d16fb6c720bab01fd19bfa18",
+      "changed_paths": [
+        "integration/f-ci/nomacro-complete01/RELEASE06_CANONICAL_ADMISSION_RECEIPT_V1.json",
+        "integration/f-ci/nomacro-complete01/RELEASE06_RECOVERY.md",
+        "integration/f-ci/nomacro-complete01/RELEASE06_STATUS.json"
+      ],
+      "metadata_sha256": {
+        "integration/f-ci/nomacro-complete01/RELEASE06_RECOVERY.md": "00a4d1ea4afd07aeda6de6653cbfaaf594613c95a8877196f28bab3ded630d6a",
+        "integration/f-ci/nomacro-complete01/RELEASE06_STATUS.json": "054ac0221ecde1a4c1e4d721b65b7156444092072e2806552c9b60c0f235a9ae",
+        "integration/f-ci/nomacro-complete01/RELEASE06_CANONICAL_ADMISSION_RECEIPT_V1.json": "50b9e1815b49d49abe3d4afc07dbf6d3b2d0d1ddd83240cff1911480e88c79a8"
+      },
+      "all_nonmetadata_tracked_files_exact": true,
+      "all_production_SRC_app_public_tools_workflows_old_source_owners_and_scientific_evidence_exact": true,
+      "source_or_HEAD_projected": false,
+      "model_executions": 0,
+      "compiler_executions": 0,
+      "physical_test_selection": "NOT_SELECTED_IMPACT: only the three explicitly permitted final metadata records changed; genuine canonical code/science proof belongs to M",
+      "release_judgements": {
+        "TECHNICAL_RELEASE_READY": true,
+        "PRACTICAL_FUNCTIONAL_COMPLETE": true,
+        "HISTORICAL_COMPATIBILITY_COMPLETE": false,
+        "SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+      }
+    },
+    "RELEASE06_METADATA_TRUE_S_SCOPE_V1.json": {
+      "status": "ACTUAL_METADATA_POSTIMAGE_ONLY_ALL_QUALIFIED_CODE_AND_EVIDENCE_EXACT",
+      "actual_commit": "28700ed5702bc50140e4c9a8ba566ddeff636626",
+      "actual_tree": "1f11252f5584be5537a6645b0a5166ca19e5a0c5",
+      "qualified_runtime_canonical_merge": "c63ba7cda085a0e7d16fb6c720bab01fd19bfa18",
+      "changed_paths": [
+        "integration/f-ci/nomacro-complete01/RELEASE06_CANONICAL_ADMISSION_RECEIPT_V1.json",
+        "integration/f-ci/nomacro-complete01/RELEASE06_RECOVERY.md",
+        "integration/f-ci/nomacro-complete01/RELEASE06_STATUS.json"
+      ],
+      "metadata_sha256": {
+        "integration/f-ci/nomacro-complete01/RELEASE06_STATUS.json": "054ac0221ecde1a4c1e4d721b65b7156444092072e2806552c9b60c0f235a9ae",
+        "integration/f-ci/nomacro-complete01/RELEASE06_CANONICAL_ADMISSION_RECEIPT_V1.json": "50b9e1815b49d49abe3d4afc07dbf6d3b2d0d1ddd83240cff1911480e88c79a8",
+        "integration/f-ci/nomacro-complete01/RELEASE06_RECOVERY.md": "00a4d1ea4afd07aeda6de6653cbfaaf594613c95a8877196f28bab3ded630d6a"
+      },
+      "all_nonmetadata_tracked_files_exact": true,
+      "all_production_SRC_app_public_tools_workflows_old_source_owners_and_scientific_evidence_exact": true,
+      "source_or_HEAD_projected": false,
+      "model_executions": 0,
+      "compiler_executions": 0,
+      "physical_test_selection": "NOT_SELECTED_IMPACT: only the three explicitly permitted final metadata records changed; genuine canonical code/science proof belongs to M",
+      "release_judgements": {
+        "TECHNICAL_RELEASE_READY": true,
+        "PRACTICAL_FUNCTIONAL_COMPLETE": true,
+        "HISTORICAL_COMPATIBILITY_COMPLETE": false,
+        "SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+      }
+    },
+    "RELEASE06_METADATA_ACTUAL_M_SCOPE_V1.json": {
+      "status": "ACTUAL_METADATA_POSTIMAGE_ONLY_ALL_QUALIFIED_CODE_AND_EVIDENCE_EXACT",
+      "actual_commit": "c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41",
+      "actual_tree": "1f11252f5584be5537a6645b0a5166ca19e5a0c5",
+      "qualified_runtime_canonical_merge": "c63ba7cda085a0e7d16fb6c720bab01fd19bfa18",
+      "changed_paths": [
+        "integration/f-ci/nomacro-complete01/RELEASE06_CANONICAL_ADMISSION_RECEIPT_V1.json",
+        "integration/f-ci/nomacro-complete01/RELEASE06_RECOVERY.md",
+        "integration/f-ci/nomacro-complete01/RELEASE06_STATUS.json"
+      ],
+      "metadata_sha256": {
+        "integration/f-ci/nomacro-complete01/RELEASE06_STATUS.json": "054ac0221ecde1a4c1e4d721b65b7156444092072e2806552c9b60c0f235a9ae",
+        "integration/f-ci/nomacro-complete01/RELEASE06_RECOVERY.md": "00a4d1ea4afd07aeda6de6653cbfaaf594613c95a8877196f28bab3ded630d6a",
+        "integration/f-ci/nomacro-complete01/RELEASE06_CANONICAL_ADMISSION_RECEIPT_V1.json": "50b9e1815b49d49abe3d4afc07dbf6d3b2d0d1ddd83240cff1911480e88c79a8"
+      },
+      "all_nonmetadata_tracked_files_exact": true,
+      "all_production_SRC_app_public_tools_workflows_old_source_owners_and_scientific_evidence_exact": true,
+      "source_or_HEAD_projected": false,
+      "model_executions": 0,
+      "compiler_executions": 0,
+      "physical_test_selection": "NOT_SELECTED_IMPACT: only the three explicitly permitted final metadata records changed; genuine canonical code/science proof belongs to M",
+      "release_judgements": {
+        "TECHNICAL_RELEASE_READY": true,
+        "PRACTICAL_FUNCTIONAL_COMPLETE": true,
+        "HISTORICAL_COMPATIBILITY_COMPLETE": false,
+        "SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+      }
+    }
+  },
+  "code_PR_terminal_successful_workflows": 17,
+  "code_canonical_terminal_successful_workflows": 7,
+  "metadata_automatic_run_roles": {
+    "RELEASE06_METADATA_PR_FINAL_RUN_ROLES_V1.json": [
+      {
+        "id": 47804159727,
+        "name": "SWAP431 root constant LRV qualification",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_number": 1404,
+        "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159727/jobs",
+        "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159727/logs",
+        "workflow_id": 377461752
+      },
+      {
+        "id": 47804159787,
+        "name": "F-GC42 live whole-window service",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_number": 5559,
+        "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159787/jobs",
+        "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159787/logs",
+        "workflow_id": 361291030
+      },
+      {
+        "id": 47804159821,
+        "name": "F-MIG431 LOW08-A qualification",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_number": 2178,
+        "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159821/jobs",
+        "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159821/logs",
+        "workflow_id": 373048667
+      },
+      {
+        "id": 47804160130,
+        "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_number": 4813,
+        "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804160130/jobs",
+        "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804160130/logs",
+        "workflow_id": 366506117
+      },
+      {
+        "id": 47804159809,
+        "name": "F-MIG431-INT12-E detailed interception qualification",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_number": 1982,
+        "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159809/jobs",
+        "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159809/logs",
+        "workflow_id": 374169088
+      },
+      {
+        "id": 47804159998,
+        "name": "F-MIG431-INT12-P0 qualification",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_number": 2274,
+        "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159998/jobs",
+        "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159998/logs",
+        "workflow_id": 372453937
+      },
+      {
+        "id": 47804159695,
+        "name": "F-CI canonical qualification",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_number": 8888,
+        "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159695/jobs",
+        "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159695/logs",
+        "workflow_id": 351968455
+      },
+      {
+        "id": 47804159794,
+        "name": "F-CI110 reconstructed performance admission",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_number": 4328,
+        "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159794/jobs",
+        "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159794/logs",
+        "workflow_id": 367350343
+      },
+      {
+        "id": 47804159720,
+        "name": "F-MIG431-INT12-D Gash qualification",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_number": 2001,
+        "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159720/jobs",
+        "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159720/logs",
+        "workflow_id": 374030810
+      },
+      {
+        "id": 47804159857,
+        "name": "F-PE-TIMEINT16 moisture Thomas-Gladwell",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_number": 2755,
+        "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159857/jobs",
+        "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159857/logs",
+        "workflow_id": 369778710
+      },
+      {
+        "id": 47804159818,
+        "name": "SWAP431 empirical root oxygen qualification",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_number": 1407,
+        "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159818/jobs",
+        "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804159818/logs",
+        "workflow_id": 377534434
+      }
+    ],
+    "RELEASE06_METADATA_CANONICAL_FINAL_RUN_ROLES_V1.json": [
+      {
+        "id": 47804448134,
+        "name": "F-CI canonical qualification",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_number": 8889,
+        "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804448134/jobs",
+        "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804448134/logs",
+        "workflow_id": 351968455
+      },
+      {
+        "id": 47804448050,
+        "name": "F-CI51P R3 WOF43A moving current-canonical preservation",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_number": 1263,
+        "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804448050/jobs",
+        "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804448050/logs",
+        "workflow_id": 356442710
+      },
+      {
+        "id": 47804448067,
+        "name": "F-CI58P F-SI35 postimage reconciliation and preservation",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_number": 1510,
+        "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804448067/jobs",
+        "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804448067/logs",
+        "workflow_id": 357266701
+      },
+      {
+        "id": 47804448034,
+        "name": "F-GC fixed-interface groundwater closeout",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_number": 1185,
+        "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804448034/jobs",
+        "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/47804448034/logs",
+        "workflow_id": 364505289
+      }
+    ]
+  },
+  "metadata_automatic_broad_science_selection": "NOT_SELECTED_IMPACT; original completed cancelled roles preserved, no fictitious PASS",
+  "new_model_executions_for_final_metadata_or_package": 0,
+  "source_or_failure_roles_rebound": false,
+  "active_macro_production_changes": false,
+  "excluded_tillage_bottom9_model_and_negative_selections": 0,
+  "practical_release_blockers": [],
+  "remaining_historical_program": [
+    "Keep original accepted family/domain authorities; do not infer a complete Cartesian denominator",
+    "Reconcile only a concretely needed specialist input/interface with accepted source and parameters",
+    "Preserve parked70 original water/cohort outcomes; interrupted row remains UNKNOWN/CENSORED, no automatic rerun",
+    "Resolve oxygen/reference, cumulative-precision and whole thermal/inner-substep scientific questions separately when required; do not relabel old failures",
+    "Never select the explicitly excluded tillage/bottom9 pair"
+  ],
+  "storage_lifecycle": "Release06 completed probes are released separately. The same chat pre-existing resumable historical resources and unassessed unique evidence remain protected; broader historical task is not falsely marked complete."
+}
