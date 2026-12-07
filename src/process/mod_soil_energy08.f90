@@ -36,13 +36,17 @@ module mod_soil_energy08
  end type
  public::trial_soil_energy08
 contains
- subroutine trial_soil_energy08(r,result,top_node_temperature_c)
+ subroutine trial_soil_energy08(r,result,top_node_temperature_c,top_surface_feedback)
   type(soil_energy08_request_t),intent(in)::r
   type(soil_energy08_result_t),intent(out)::result
   real(real64),intent(in),optional::top_node_temperature_c
+  ! Opt-in affine thermal donor/contact: Ts=contact_t(1)+feedback*T(1).
+  ! A fixed prescribed node and this eliminated surface are mutually exclusive.
+  real(real64),intent(in),optional::top_surface_feedback
   real(real64),allocatable::lower(:),diag(:),upper(:),rhs(:),x(:),gamma(:),capacity0(:),capacity1(:)
   real(real64),allocatable::qc(:),qw(:),qg(:),du(:),external(:),residual(:)
   real(real64)::ref,cw,cg,volume,change,scale,eps
+  real(real64)::surface_t,water_boundary_t(2)
   real(real128)::stock0,stock1,energy_in,total_stock,total_external,node_residual
   real(real128)::reaction
   real(real128),allocatable::cw_face(:),cg_face(:),cc_face(:)
@@ -59,6 +63,9 @@ contains
    .not.allocated(r%water_source_t).or..not.allocated(r%gas_source_t).or. &
    .not.allocated(r%water_source_available).or..not.allocated(r%gas_source_available))return
   n=size(r%material);if(n<1)return
+  if(present(top_surface_feedback).and.present(top_node_temperature_c))then
+   result%status=E08_HEAT;return
+  end if
   if(present(top_node_temperature_c))then
    result%status=E08_DOMAIN
    if(n<2.or..not.ieee_is_finite(top_node_temperature_c))return
@@ -119,6 +126,20 @@ contains
     result%status=E08_GAS;return
    end if
   end do
+  if(present(top_surface_feedback))then
+   result%status=E08_HEAT
+   if(.not.ieee_is_finite(top_surface_feedback))return
+   if(top_surface_feedback<0d0.or.r%gas_face(1)/=0d0.or.r%heat_into(1)/=0d0)return
+   if(.not.r%contact_available(1).or..not.ieee_is_finite(r%contact_t(1)))return
+   if(r%water_face(1)>0d0)then
+    if(.not.r%water_boundary_available(1).or.r%water_boundary_t(1)/=r%contact_t(1))return
+   end if
+   ! Require a passive effective top row, including outgoing liquid enthalpy.
+   if(real(r%contact(1),real128)+real(cw,real128)*max(-real(r%water_face(1),real128),0.0_real128) < &
+    (real(r%contact(1),real128)+real(cw,real128)*max(real(r%water_face(1),real128),0.0_real128))* &
+    real(top_surface_feedback,real128))return
+   result%status=E08_INVALID
+  end if
   lower=0d0;upper=0d0;diag=r%dz*capacity1;rhs=r%dz*capacity0*(r%temperature0-ref)
   rhs(1)=rhs(1)+r%heat_into(1);rhs(n)=rhs(n)+r%heat_into(2)
   do i=1,2
@@ -137,6 +158,10 @@ contains
    r%water_in,r%water_out,r%water_source_t,r%water_source_available,valid)
   if(.not.valid)then
    result%status=E08_DONOR;return
+  end if
+  if(present(top_surface_feedback))then
+   volume=(r%contact(1)+cw*max(r%water_face(1),0d0))*top_surface_feedback
+   diag(1)=diag(1)-volume;rhs(1)=rhs(1)+volume*ref
   end if
   call assemble(r%gas_face,cg,r%gas_boundary_t,r%gas_boundary_available, &
    r%gas_in,r%gas_out,r%gas_source_t,r%gas_source_available,valid)
@@ -161,15 +186,27 @@ contains
   if(any(x<0d0))then
    result%status=E08_DOMAIN;return
   end if
+  water_boundary_t=r%water_boundary_t
+  surface_t=r%contact_t(1)
+  if(present(top_surface_feedback))then
+   surface_t=surface_t+top_surface_feedback*x(1)
+   if(.not.ieee_is_finite(surface_t))then
+    result%status=E08_NUMERIC;return
+   end if
+   if(surface_t<0d0)then
+    result%status=E08_DOMAIN;return
+   end if
+   water_boundary_t(1)=surface_t
+  end if
   allocate(cc_face(n+1),cw_face(n+1),cg_face(n+1),qc(n+1),qw(n+1),qg(n+1),du(n),external(n),residual(n))
   cc_face(1)=real(r%heat_into(1),real128)
   cc_face(n+1)=-real(r%heat_into(2),real128)
-  if(r%contact(1)>0d0)cc_face(1)=cc_face(1)+real(r%contact(1),real128)*(real(r%contact_t(1),real128)-real(x(1),real128))
+  if(r%contact(1)>0d0)cc_face(1)=cc_face(1)+real(r%contact(1),real128)*(real(surface_t,real128)-real(x(1),real128))
   if(r%contact(2)>0d0)cc_face(n+1)=cc_face(n+1)+real(r%contact(2),real128)*(real(x(n),real128)-real(r%contact_t(2),real128))
   do i=1,n-1
    cc_face(i+1)=real(r%conductance(i),real128)*(real(x(i),real128)-real(x(i+1),real128))
   end do
-  call faces(r%water_face,cw,r%water_boundary_t,cw_face)
+  call faces(r%water_face,cw,water_boundary_t,cw_face)
   call faces(r%gas_face,cg,r%gas_boundary_t,cg_face)
   total_stock=0;total_external=0;reaction=0
   do i=1,n
