@@ -45,3 +45,27 @@ checkpoint. Independently read actual HTTP bytes and all table/cache/energy/nati
 laws, retain original raw/failure roles once. Reconcile actual canonical before
 composing a new source owner; closed Energy09 and older owners stay literal and
 are never run on a fictitious HEAD. No old six-day/full-period campaign selected.
+
+## Actual bounded admission
+
+Code PR1885 M=e8af789163e171afd89348fc47d722986ed8dfc8 is admitted.
+Original scientific source46a19d7db9cc8b4164894824e7464665a5b56ca6 run47893333342
+passed all4 Windows/Ubuntu O0/O2 contexts. All424 primary thermal frames were
+independently audited; largest cumulative physical residual2.4290092224e-11J/cm2
+is below unchanged1e-9J/cm2. Native, every frame/boundary/cache record and public
+accepted cumulative state survive exact cold continuation. B1/default is unchanged.
+
+Actual canonical source witness8007c8bb6eaac6a4204fbe262a49d7a83bad2dda
+run47900956954 passed the existing source/raw owner, zero compiler/model runs.
+It differs from code-M only in the persisted selection STATUS; genuine selector
+C/S/M scope is retained. The source witness is not relabelled as code-M.
+Raw data03903ec and late admission c80515ccd preserve exact original HTTP bytes,
+source/identity/negative roles and actual source proofs. Use receipt and CI_CUSTODY
+for current admission; earlier prospective paragraphs are historical work notes.
+
+Whole historical equivalence and whole soil/plant/atmosphere energy remain
+NOT_QUALIFIED. Bottom-temperature2, top4, phase/vapor/latent, snow/frost/mechanics
+are not granted by this evidence. SWTILL1/SWBOTB9 has zero model/negative selections.
+Next safe unit is explicit original material interface and bottom2 energy contract,
+without repeating unchanged periods. Final metadata permits exactly the four
+owner-declared metadata files to differ from actual code-M; scope-only C/S/M follows.
