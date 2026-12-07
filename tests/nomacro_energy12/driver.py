@@ -6,6 +6,11 @@ BASE='55c8d2d69b9ef5653bb7c123f429410b9b2bf350'
 TEMPLATE='tests/nomacro_energy08/driver.f90'
 CONTROL=""" call get_command_argument(3,selection);call get_command_argument(4,attack)
  control_request=r
+ do i=1,n
+  call initialize_linear_mixture_sensible_storage_parameters(.45d0,1.2d0,4.18d0,.001212d0,0d0, &
+   control_request%material(i),status)
+  if(status/=LMSS_OK)error stop 'internal control material'
+ end do
  control_request%water0=.2d0;control_request%water1=.2d0;control_request%temperature0=10d0
  control_request%conductance=.2d0;control_request%water_face=0d0;control_request%gas_face=0d0
  control_request%water_in=0d0;control_request%water_out=0d0;control_request%gas_in=0d0;control_request%gas_out=0d0

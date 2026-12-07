@@ -184,6 +184,9 @@ contains
     if(.not.ieee_is_finite(reaction).or.abs(reaction)>real(huge(1d0),real128))then
      result%status=E08_NUMERIC;return
     end if
+    ! The transmitted boundary amount is binary64. Its actual rounded value,
+    ! not an unavailable higher-precision amount, must pass the same budget.
+    reaction=real(real(reaction,real64),real128)
     cc_face(1)=cc_face(1)+reaction;energy_in=energy_in+reaction
     node_residual=stock1-stock0-energy_in
    end if

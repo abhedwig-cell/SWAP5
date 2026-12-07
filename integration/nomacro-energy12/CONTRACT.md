@@ -51,6 +51,8 @@ temperature, not an adjustable residual tolerance or an extra measured forcing.
 The inferred reaction can be positive or negative. All quantities and its
 boundary role are retained. The final target must agree within1e-10K; existing
 local/column/cumulative absolute energy limits stay1e-9J/cm2.
+The binary64 amount actually transmitted in the packet must itself pass that
+limit; an unrepresentable high-precision reaction is a numerical refusal.
 
 Use the existing inventory/flux accounting in its owning kernel, rather than a
 copied caloric model or repeated whole hydraulic periods. One actual thermal

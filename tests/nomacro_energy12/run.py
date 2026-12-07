@@ -65,6 +65,9 @@ def qualify(output,opt):
  c=copy.deepcopy(base);c['gas_in'][0]+=.01;refuse('gas-volume',c,3)
  c=copy.deepcopy(base);c['heat_into'][1]=-1e6;refuse('actual-post-solve-cold-domain',c,6)
  negative['actual-post-solve-cold-domain']['phase']='After actual reference_tridag solve: valid positive old state/target and supported phase flags; candidate has a negative interior node'
+ c=copy.deepcopy(cases['conduction']);c['solid'][0]=1e20
+ refuse('unrepresentable-binary64-reaction',c,7,'15.1')
+ negative['unrepresentable-binary64-reaction']['phase']='After actual solve and reaction inference; rounded transmitted amount cannot close absolute first-cell energy to1e-9J/cm2'
  for name,attack in [('missing-vector','missing-gas-face'),('malformed-shape','short-water1'),('invalid-material','uninitialized-material'),('nonfinite-last-water','nan-final-water')]:refuse(name,base,1,attack=attack)
  c=old.case(1);refuse('one-cell-constraint',c,6)
  for flag in ('phase_change_active','vapor_active','snow_active','macro_active','mechanical_active'):
