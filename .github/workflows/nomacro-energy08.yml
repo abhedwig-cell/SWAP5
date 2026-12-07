@@ -1,7 +1,7 @@
 name: Nonmacro energy08 independent soil energy qualification
 on:
   push:
-    branches: [codex/nomacro-energy08]
+    branches: [codex/nomacro-energy08-science]
     paths:
       - '.github/workflows/nomacro-energy08.yml'
       - 'app/soil_energy08/**'
