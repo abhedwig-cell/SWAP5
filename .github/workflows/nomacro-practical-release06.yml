@@ -4,6 +4,7 @@ on:
     branches: [codex/nomacro-release06]
     paths:
       - .github/workflows/nomacro-practical-release06.yml
+      - integration/f-ci/nomacro-complete01/release06-package-v1/**
   workflow_dispatch:
 permissions:
   contents: read
