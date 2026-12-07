@@ -3,7 +3,7 @@ import argparse,hashlib,io,json,math,os,re,struct,subprocess,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BASE='1eea023439958f565400395c7822d38f7d01eb3b'
-SEALED='0000000000000000000000000000000000000000'
+SEALED='8b5f76e4dc7f339f032815321ecb7586ed580897'
 PREFIX='integration/macro-mapping07/'
 SELF='tests/macro_mapping07/verify.py'
 FCI='.github/workflows/fci-canonical.yml'
