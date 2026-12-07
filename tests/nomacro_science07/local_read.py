@@ -63,6 +63,10 @@ def main():
  before=list(forced.glob('science07-before-*.bin'));after=list(forced.glob('science07-after-*.bin'));assert len(after)==1
  original=forced/after[0].name.replace('after','before');assert original.read_bytes()==after[0].read_bytes()
  rollback=dict(status='REAL_INTERNAL_NEWTON_EXHAUSTION_ORIGINAL_RESET_NATIVE_AND_HYDRAULIC_STATE_EXACT',clock=line[1],rejected_step_days=line[2],native_bytes=int(line[4]),native_before_sha256=H(original.read_bytes()),native_after_sha256=H(after[0].read_bytes()),entire_active_original_macro_codec_exact=True,all_h_theta_groundwater_pond_exact=True,conductivity_cache_max_change=line[11],original_retry_then_two_accepted_days=True,scope='This exact Hupsel initial window and original codec; not every hidden state/process or parameter combination',codec_excludes_separate_result_end_water_state=True,water_state_checked_directly=True)
- q=dict(status='BOUNDED_INDEPENDENT_LOCAL_RICHARDS_AND_REAL_INNER_ROLLBACK_PASS',optimization=a.opt,contexts=reports,inner_rollback=rollback,full_energy_balance_complete=False,universal_inner_rollback_qualified=False,excluded_tillage_bottom9_model_and_negative_selections=0)
+ rejected=[s.split() for s in (forced/'science07-rejected-trial.txt').read_text().splitlines()];witness=next(s for s in rejected if D(s[1])==D(line[1]) and D(s[2])==D(line[2]));assert D(witness[4])>0 or D(witness[5])>0,'Refusal did not dirty actual trial water state'
+ rollback['actual_rejected_trial_pressure_head_change_cm']=witness[4];rollback['actual_rejected_trial_water_content_change']=witness[5]
+ import subprocess
+ execution=json.loads((a.work/('EXECUTION-'+a.opt+'-'+a.attempt+'.json')).read_text())
+ q=dict(status='BOUNDED_INDEPENDENT_LOCAL_RICHARDS_AND_REAL_INNER_ROLLBACK_PASS',actual_reader_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=Path(__file__).resolve().parents[2]).decode().strip(),reader_sha256=H(Path(__file__).read_bytes()),actual_observation_build=execution['build'],optimization=a.opt,contexts=reports,inner_rollback=rollback,full_energy_balance_complete=False,universal_inner_rollback_qualified=False,excluded_tillage_bottom9_model_and_negative_selections=0)
  a.output.write_text(json.dumps(q,indent=2)+'\n',encoding='utf8',newline='\n');print(json.dumps(q))
 if __name__=='__main__':main()

@@ -21,6 +21,14 @@ BODY='''subroutine science07_measure()
  end do
  close(unit)
 end subroutine science07_measure
+subroutine science07_rejected()
+ integer::unit
+ open(newunit=unit,file='science07-rejected-trial.txt',status='unknown',position='append',action='write')
+ write(unit,'(a,1x,*(g0,1x))')'REJECTED_TRIAL',t1900,dt,numbit, &
+  maxval(abs(h(1:numnod)-hm1(1:numnod))),maxval(abs(theta(1:numnod)-thetm1(1:numnod))), &
+  abs(gwl-gwlm1),abs(pond-pondm1)
+ close(unit)
+end subroutine science07_rejected
 '''
 
 def instrument(source):
@@ -29,5 +37,7 @@ def instrument(source):
  call=MARKER+' BEGIN\n         call science07_measure()\n'+MARKER+' END\n'
  target='subroutine vector_F(iTask, hgrad)';assert source.count(target)==1
  result=source.replace(anchor+'\n',anchor+'\n'+call,1).replace(target,MARKER+' BEGIN\n'+BODY+MARKER+' END\n'+target,1)
+ rejected='!     reset soil state variables\n';assert result.count(rejected)==1
+ result=result.replace(rejected,MARKER+' BEGIN\n      call science07_rejected()\n'+MARKER+' END\n'+rejected,1)
  assert re.sub(r'! SCIENCE07 OBSERVER BEGIN\n.*?! SCIENCE07 OBSERVER END\n','',result,flags=re.S)==source
  return result
