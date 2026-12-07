@@ -8,7 +8,7 @@ from app.soil_energy09.ledger import advance,digest
 from audit import audit
 
 
-def read(archive,output):
+def read(archive,output,kind='original-http'):
     output.mkdir(exist_ok=False)
     with zipfile.ZipFile(archive) as z:
         assert z.testzip() is None
@@ -45,7 +45,7 @@ def read(archive,output):
         for frame in frames(cold_trace):restored=advance(restored,*frame)
         assert restored==state
         artifact_replay=json.loads(z.read('replay/RESULT.json'));assert artifact_replay['status']=='FOUR_ORIGINAL_HOST_TRACE_CUMULATIVE_GUARD_PASS' and len(artifact_replay['contexts'])==4
-        result=dict(status='ORIGINAL_HTTP_NATIVE_AND_INDEPENDENT_CUMULATIVE_ACCEPTANCE_PASS',artifact_sha256=hashlib.sha256(archive.read_bytes()).hexdigest(),actual_source=report['actual_source'],independent_two_day_energy=independent,exact_cold_and_discard_native=True,original_report_counter_erratum={'reported_short_worker_attempts':report['new_short_worker_attempts'],'actual_short_worker_attempts':4,'evidence':'warm/trial-1,2,3 and cold/trial-1; old checkpoint constructor and mutation refusals start no workers'},model_executions=0,compiler_executions=0,whole_scientific_equivalence='NOT_QUALIFIED')
+        result=dict(status='ORIGINAL_HTTP_NATIVE_AND_INDEPENDENT_CUMULATIVE_ACCEPTANCE_PASS' if kind=='original-http' else 'LOCAL_RAW_NATIVE_AND_INDEPENDENT_CUMULATIVE_ACCEPTANCE_PASS',archive_source_kind=kind,artifact_sha256=hashlib.sha256(archive.read_bytes()).hexdigest(),actual_source=report['actual_source'],independent_two_day_energy=independent,exact_cold_and_discard_native=True,original_report_counter_erratum={'reported_short_worker_attempts':report['new_short_worker_attempts'],'actual_short_worker_attempts':4,'evidence':'warm/trial-1,2,3 and cold/trial-1; old checkpoint constructor and mutation refusals start no workers'},model_executions=0,compiler_executions=0,whole_scientific_equivalence='NOT_QUALIFIED')
         (output/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n');print(result['status']);return result
 
 if __name__=='__main__':
