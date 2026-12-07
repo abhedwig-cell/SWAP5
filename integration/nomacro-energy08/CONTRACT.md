@@ -1,4 +1,4 @@
-# Energy08: corrected B1 and B2 soil-control-volume energy contract
+# Energy08: reference-model audit and complete soil-control-volume energy contract
 
 Status: implementation contract authorised by the user's energy-qualification
 instruction; not a scientific qualification or canonical admission receipt.
@@ -41,7 +41,16 @@ was measured. External liquid temperatures are likewise explicit inputs, or an
 explicitly named, provenance-bound temperature-provider policy. There is no
 silent substitution of soil or air temperature for an unknown external donor.
 
-## Corrected equation and independent reference
+## Reference classification and corrected energy formulation
+
+ADR0005 distinguishes an implementation defect from a new physical formulation.
+The original SWAP4 manual (Kroes et al.2017, report2780, chapter9, pp155-156)
+specifies a conduction-based temperature equation and simplified apparent thermal
+properties. The frozen original temperature unit implements that equation.
+Adding explicit phase enthalpy is a separately qualified physical-model extension,
+not automatically a B1 legacy bug fix. B1 remains unchanged unless a separate
+implementation defect is actually demonstrated.
+Primary source: https://www.swap.alterra.nl/Documents/Kroes_etal_2017_SWAP_version_4_ESG_Report_2780.pdf
 
 For every cell:
 
@@ -57,11 +66,13 @@ amount plus a thermal contact to an explicit reservoir. This replaces the
 original frozen/averaged-capacity equation where that equation omits the
 changing-composition and mass-carried terms under the new physical contract.
 
-B0 remains unchanged. B1-E08 is an independently implemented high-precision
-reference component, identified by exact source and forcing hashes. Its equations
+B0 and the existing B1 remain unchanged. E08-REF is an independently implemented
+high-precision reference for the extended model, identified by source and forcing hashes. Its equations
 are assembled by evaluating the physical cell residual operator. B2 is the real
 Fortran soil-energy interface with independently assembled tridiagonal equations.
-Neither implementation may call the other solver. Existing mixture-storage,
+Neither implementation may call the other solver. The B1/B2 shorthand in the
+initial test plan means independent reference-versus-implementation comparison;
+it must not relabel the extended physics as corrected legacy B1. Existing mixture-storage,
 enthalpy and reference-linear-solver evidence is inherited only for unchanged
 source and domain. The earlier conservative research seam is supporting evidence,
 not an automatic full-energy admission.
