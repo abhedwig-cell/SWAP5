@@ -42,5 +42,18 @@
     "max_cumulative_J_cm2": "1.92852518673211440665871424873056519543754024283429728122356809702194039858401570644863E-11",
     "wall_seconds": 52.46991299999354,
     "original_provider_reused": true
+  },
+  "portable_request": {
+    "branch": "codex/nomacro-energy10-science",
+    "physical_implementation_checkpoint": "18ccd331b6f02e7862b2e2ab8fe8740a8a36d1e0",
+    "state": "QUALIFICATION_REQUESTED_BEFORE_RUN_CREATION",
+    "initial_ref_creation_observation": "Initial science ref existed at18ccd331; exact head run and check-run APIs both returned total_count0. No workflow/model completion or failure is inferred from that observation. This persisted request advances the existing science ref through the declared integration path filter.",
+    "selected_contexts": [
+      "Windows O0",
+      "Windows O2",
+      "Ubuntu O0",
+      "Ubuntu O2"
+    ],
+    "other_process_periods": "NOT_SELECTED_IMPACT"
   }
 }
