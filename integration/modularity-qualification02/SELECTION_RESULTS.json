@@ -1,0 +1,173 @@
+{
+  "descriptive_document": {
+    "status": "REVIEW_SELECTION_ONLY",
+    "unknown_paths": [],
+    "unknown_modules": [],
+    "module_recheck": [],
+    "interface_pairs": [],
+    "joint_state_tests": [],
+    "lifecycle_recheck": false,
+    "model_periods_selected": false,
+    "evidence_reuse_authorized": false,
+    "instruction": "Owner reviews domain, feedback, timing and evidence identities; selection is not PASS",
+    "all_pairs_control_count": 55
+  },
+  "tillage": {
+    "status": "REVIEW_SELECTION_ONLY",
+    "unknown_paths": [],
+    "unknown_modules": [],
+    "module_recheck": [
+      "tillage"
+    ],
+    "interface_pairs": [
+      [
+        "tillage",
+        "water"
+      ]
+    ],
+    "joint_state_tests": [
+      [
+        "drainage",
+        "tillage",
+        "water"
+      ]
+    ],
+    "lifecycle_recheck": true,
+    "model_periods_selected": false,
+    "evidence_reuse_authorized": false,
+    "instruction": "Owner reviews domain, feedback, timing and evidence identities; selection is not PASS",
+    "all_pairs_control_count": 55
+  },
+  "drainage": {
+    "status": "REVIEW_SELECTION_ONLY",
+    "unknown_paths": [],
+    "unknown_modules": [],
+    "module_recheck": [
+      "drainage"
+    ],
+    "interface_pairs": [
+      [
+        "drainage",
+        "water"
+      ]
+    ],
+    "joint_state_tests": [
+      [
+        "drainage",
+        "tillage",
+        "water"
+      ]
+    ],
+    "lifecycle_recheck": true,
+    "model_periods_selected": false,
+    "evidence_reuse_authorized": false,
+    "instruction": "Owner reviews domain, feedback, timing and evidence identities; selection is not PASS",
+    "all_pairs_control_count": 55
+  },
+  "shared_host": {
+    "status": "REVIEW_SELECTION_ONLY",
+    "unknown_paths": [],
+    "unknown_modules": [],
+    "module_recheck": [
+      "bottom",
+      "crop",
+      "drainage",
+      "evaporation",
+      "heat",
+      "macro",
+      "restart",
+      "tillage",
+      "transaction",
+      "transport",
+      "water"
+    ],
+    "interface_pairs": [
+      [
+        "crop",
+        "water"
+      ],
+      [
+        "evaporation",
+        "water"
+      ],
+      [
+        "heat",
+        "water"
+      ],
+      [
+        "drainage",
+        "water"
+      ],
+      [
+        "bottom",
+        "water"
+      ],
+      [
+        "tillage",
+        "water"
+      ],
+      [
+        "transport",
+        "water"
+      ],
+      [
+        "macro",
+        "water"
+      ],
+      [
+        "crop",
+        "heat"
+      ],
+      [
+        "crop",
+        "transport"
+      ],
+      [
+        "heat",
+        "transport"
+      ]
+    ],
+    "joint_state_tests": [
+      [
+        "drainage",
+        "tillage",
+        "water"
+      ],
+      [
+        "crop",
+        "heat",
+        "water"
+      ],
+      [
+        "crop",
+        "transport",
+        "water"
+      ],
+      [
+        "heat",
+        "transport",
+        "water"
+      ]
+    ],
+    "lifecycle_recheck": true,
+    "model_periods_selected": false,
+    "evidence_reuse_authorized": false,
+    "instruction": "Owner reviews domain, feedback, timing and evidence identities; selection is not PASS",
+    "all_pairs_control_count": 55
+  },
+  "unknown_metadata": {
+    "status": "BLOCK_UNMAPPED_DEPENDENCY",
+    "unknown_paths": [
+      "integration/input.json"
+    ],
+    "unknown_modules": [],
+    "module_recheck": [],
+    "interface_pairs": [],
+    "joint_state_tests": [],
+    "lifecycle_recheck": false,
+    "model_periods_selected": false,
+    "evidence_reuse_authorized": false,
+    "instruction": "Owner reviews domain, feedback, timing and evidence identities; selection is not PASS",
+    "all_pairs_control_count": 55
+  }
+}

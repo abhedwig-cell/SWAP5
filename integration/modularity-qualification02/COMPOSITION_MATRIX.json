@@ -1,0 +1,591 @@
+{
+  "pairs": [
+    {
+      "modules": [
+        "water",
+        "crop"
+      ],
+      "direct_physical_edge": true,
+      "shared_state_hyperedges": [
+        [
+          "crop",
+          "heat",
+          "water"
+        ],
+        [
+          "crop",
+          "transport",
+          "water"
+        ]
+      ],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "water",
+        "evaporation"
+      ],
+      "direct_physical_edge": true,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "water",
+        "heat"
+      ],
+      "direct_physical_edge": true,
+      "shared_state_hyperedges": [
+        [
+          "crop",
+          "heat",
+          "water"
+        ],
+        [
+          "heat",
+          "transport",
+          "water"
+        ]
+      ],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "water",
+        "drainage"
+      ],
+      "direct_physical_edge": true,
+      "shared_state_hyperedges": [
+        [
+          "drainage",
+          "tillage",
+          "water"
+        ]
+      ],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "water",
+        "bottom"
+      ],
+      "direct_physical_edge": true,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "water",
+        "tillage"
+      ],
+      "direct_physical_edge": true,
+      "shared_state_hyperedges": [
+        [
+          "drainage",
+          "tillage",
+          "water"
+        ]
+      ],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "water",
+        "transport"
+      ],
+      "direct_physical_edge": true,
+      "shared_state_hyperedges": [
+        [
+          "crop",
+          "transport",
+          "water"
+        ],
+        [
+          "heat",
+          "transport",
+          "water"
+        ]
+      ],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "water",
+        "macro"
+      ],
+      "direct_physical_edge": true,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "water",
+        "transaction"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    },
+    {
+      "modules": [
+        "water",
+        "restart"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    },
+    {
+      "modules": [
+        "crop",
+        "evaporation"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "crop",
+        "heat"
+      ],
+      "direct_physical_edge": true,
+      "shared_state_hyperedges": [
+        [
+          "crop",
+          "heat",
+          "water"
+        ]
+      ],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "crop",
+        "drainage"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "crop",
+        "bottom"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "crop",
+        "tillage"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "crop",
+        "transport"
+      ],
+      "direct_physical_edge": true,
+      "shared_state_hyperedges": [
+        [
+          "crop",
+          "transport",
+          "water"
+        ]
+      ],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "crop",
+        "macro"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "crop",
+        "transaction"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    },
+    {
+      "modules": [
+        "crop",
+        "restart"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    },
+    {
+      "modules": [
+        "evaporation",
+        "heat"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "evaporation",
+        "drainage"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "evaporation",
+        "bottom"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "evaporation",
+        "tillage"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "evaporation",
+        "transport"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "evaporation",
+        "macro"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "evaporation",
+        "transaction"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    },
+    {
+      "modules": [
+        "evaporation",
+        "restart"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    },
+    {
+      "modules": [
+        "heat",
+        "drainage"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "heat",
+        "bottom"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "heat",
+        "tillage"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "heat",
+        "transport"
+      ],
+      "direct_physical_edge": true,
+      "shared_state_hyperedges": [
+        [
+          "heat",
+          "transport",
+          "water"
+        ]
+      ],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "heat",
+        "macro"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "heat",
+        "transaction"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    },
+    {
+      "modules": [
+        "heat",
+        "restart"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    },
+    {
+      "modules": [
+        "drainage",
+        "bottom"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "drainage",
+        "tillage"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [
+        [
+          "drainage",
+          "tillage",
+          "water"
+        ]
+      ],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "drainage",
+        "transport"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "drainage",
+        "macro"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "drainage",
+        "transaction"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    },
+    {
+      "modules": [
+        "drainage",
+        "restart"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    },
+    {
+      "modules": [
+        "bottom",
+        "tillage"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "bottom",
+        "transport"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "bottom",
+        "macro"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "bottom",
+        "transaction"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    },
+    {
+      "modules": [
+        "bottom",
+        "restart"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    },
+    {
+      "modules": [
+        "tillage",
+        "transport"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "tillage",
+        "macro"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "tillage",
+        "transaction"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    },
+    {
+      "modules": [
+        "tillage",
+        "restart"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    },
+    {
+      "modules": [
+        "transport",
+        "macro"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": false
+    },
+    {
+      "modules": [
+        "transport",
+        "transaction"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    },
+    {
+      "modules": [
+        "transport",
+        "restart"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    },
+    {
+      "modules": [
+        "macro",
+        "transaction"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    },
+    {
+      "modules": [
+        "macro",
+        "restart"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    },
+    {
+      "modules": [
+        "transaction",
+        "restart"
+      ],
+      "direct_physical_edge": false,
+      "shared_state_hyperedges": [],
+      "lifecycle_crosscut": true
+    }
+  ],
+  "required_shared_state_sets": [
+    [
+      "drainage",
+      "tillage",
+      "water"
+    ],
+    [
+      "crop",
+      "heat",
+      "water"
+    ],
+    [
+      "crop",
+      "transport",
+      "water"
+    ],
+    [
+      "heat",
+      "transport",
+      "water"
+    ]
+  ],
+  "rule": "Pairwise for disjoint seams; joint tests for common state/flux/event or new nonlinear feedback"
+}
