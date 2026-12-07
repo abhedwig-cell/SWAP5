@@ -1,0 +1,62 @@
+name: Nonmacro cumulative energy acceptance
+on:
+  push:
+    branches: [codex/nomacro-energy09]
+    paths:
+      - 'app/soil_energy09/**'
+      - 'tests/nomacro_energy09/**'
+      - '.github/workflows/nomacro-energy09.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: energy09-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  acceptance:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-26.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/
+            /tests/
+            /reference/swap-4.3.1/
+            /integration/nomacro-energy08/QUALIFICATION.json
+            /CMakeLists.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: fortran-lang/setup-fortran@v1
+        if: runner.os == 'Windows'
+        with:
+          compiler: gcc
+          version: '15'
+      - name: Fetch exact retained science parent
+        run: git fetch --no-tags origin a77f85171066d75ca53c90da80a26b83e829ffc1
+      - name: Original four-host traces and negative acceptance controls
+        shell: pwsh
+        run: python -B tests/nomacro_energy09/replay.py --output "$env:RUNNER_TEMP/energy09/replay"
+      - name: Two-day actual guarded process and native publication
+        shell: pwsh
+        run: python -B tests/nomacro_energy09/process.py --opt O2 --output "$env:RUNNER_TEMP/energy09/process"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: energy09-${{ matrix.os }}-${{ github.sha }}
+          path: ${{ runner.temp }}/energy09
+          retention-days: 30
