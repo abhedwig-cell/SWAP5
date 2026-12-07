@@ -9,7 +9,7 @@ from ci_checkout_scope07_inherited_custody import original_git_payload
 from closed_default_calendar_source_custody import actual_eol_inventory
 
 PARENT='5b28544af10acfa9f23a49ccc7fb0140bef78821'
-SEALED='0000000000000000000000000000000000000000'
+SEALED='7b21c57e5e6063010654dddfb6c3a7027ddc5711'
 SRC='9e246577a1246a7d97f18cefd06d4b7f48cea169'
 SELF='tests/macro_integration05/verify.py'
 PREFIX='integration/macro-integration05/'
