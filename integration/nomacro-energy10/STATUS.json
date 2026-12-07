@@ -36,6 +36,18 @@
       "model_executions": 0,
       "compiler_executions": 0,
       "expected_seconds": 180
+    },
+    "candidate": "e8af789163e171afd89348fc47d722986ed8dfc8",
+    "groups": {
+      "thermal_substep_policy": {
+        "owner": "SWAP5-NOMACRO-ENERGY10",
+        "authority": "integration/nomacro-energy10/CONTRACT.md",
+        "changed_dependency": "No physical/source drift: explicit metadata-only request to run the existing current-owner source/raw gate on the actual postimage. The legacy bounded_thermal_policy dispatch flag selects modular-feedback; the Energy10 arm invokes only its current source owner.",
+        "scientific_claim": "Actual current source and all original four-host raw evidence match qualified source46a19d; this source-only gate makes no new model-period or whole historical equivalence claim.",
+        "existing_evidence": "All4 actual source46a19d Windows/Ubuntu O0/O2 top-flux runs passed; exact original HTTP artifacts independently read and all642 raw members retained in data03903ec. Actual code-M e8af789 local source/raw owner already PASS; original PR-S artifact verified.",
+        "expected_seconds": 180,
+        "prior_execution": "NONE"
+      }
     }
   },
   "status": "BOUNDED_FOUR_HOST_TOP_FLUX_SCIENCE_PASS_CURRENT_SOURCE_ADMISSION_PENDING",
@@ -69,5 +81,12 @@
   "original_scientific_run": 47893333342,
   "raw_data_commit": "03903ec227f442e5470773b23b6a6b733e4d70a4",
   "raw_archive_sha256": "d9368358b8d63c6c7c4ea0f7a54be5abe7f4109dfd4729a775e927c57ad5f1c7",
-  "raw_archive_members": 642
+  "raw_archive_members": 642,
+  "canonical_source_request": {
+    "code_M": "e8af789163e171afd89348fc47d722986ed8dfc8",
+    "local_actual_M_source_raw": "PASS",
+    "automatic_M_observation": "After repeated exact-head/run/suite reads the F-CI source workflow was absent; unrelated FSI35 and groundwater automatic runs reported startup_failure before jobs, WOF remained queued. No scientific failure or success is inferred from those operational states.",
+    "dispatch": "F-CI canonical qualification with bounded_thermal_policy=true, replay_historical=false and this persisted selection record. Existing workflow source owner only; frozen numerical jobs all remain unselected.",
+    "promotion": "No qualified/canonical-admitted Boolean is promoted by this selection-only metadata change."
+  }
 }
