@@ -85,7 +85,8 @@ program macro_public08
   call app%run_standalone_with_forcing(t0,t0+dt,[config%tiles(1)%base_forcing],results,s)
   if(allocated(results))then
    if(size(results)>0)print *,'PUBLIC_RESULT',s,results(1)%completed,results(1)%solver_headcalc_calls, &
-    results(1)%solver_rejections,results(1)%mass%residual
+    results(1)%solver_rejections,results(1)%mass%residual,trim(results(1)%admission_status), &
+    results(1)%kernel_status,results(1)%solver_status
   endif
   call require(s==0.and.allocated(results),'public interval completed')
   call require(size(results)==1,'one source-bound tile')
