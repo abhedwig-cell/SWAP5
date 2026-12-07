@@ -55,6 +55,7 @@ module mod_restricted_soil_temperature
   public :: soil_temperature_workspace_t, soil_temperature_result_t, soil_temperature_diagnostics_t
   public :: initialize_soil_temperature_parameters, initialize_soil_temperature_state
   public :: initialize_soil_temperature_from_texture
+  public :: evaluate_soil_temperature_material
   public :: trial_restricted_soil_temperature, commit_soil_temperature_state, build_soil_temperature_field_view
   public :: copy_soil_temperature_profile, soil_temperature_at_node, export_soil_temperature_restart
   public :: reconstruct_soil_temperature_restart
@@ -433,6 +434,38 @@ contains
     if (allocated(w%upper)) deallocate(w%upper); if (allocated(w%rhs)) deallocate(w%rhs)
     if (allocated(w%solution)) deallocate(w%solution)
   end subroutine clear_workspace
+
+  ! Read-only nodal properties, independent of a thermal trial or legacy scratch.
+  ! Derived caches are checked against the existing canonical constructor.
+  subroutine evaluate_soil_temperature_material(parameters,theta,heat_capacity,conductivity,status)
+    type(soil_temperature_parameters_t), intent(in) :: parameters
+    real(real64), intent(in) :: theta(:)
+    real(real64), intent(out) :: heat_capacity(:),conductivity(:)
+    integer, intent(out) :: status
+    type(soil_temperature_parameters_t) :: canonical
+    real(real64) :: capacity_work(size(theta)),conductivity_work(size(theta))
+    integer :: material_status
+    heat_capacity=0.0_real64; conductivity=0.0_real64
+    status=SOIL_TEMP_INVALID_PARAMETERS
+    ! ready() assumes node_depth is allocated when checking its size.
+    if (.not. allocated(parameters%node_depth_cm)) return
+    if (.not. parameters%ready()) return
+    call initialize_soil_temperature_parameters(parameters%dz_cm,parameters%distance_above_cm, &
+         parameters%theta_sat,parameters%f_quartz,parameters%f_clay,parameters%f_organic,canonical,material_status)
+    if (material_status/=SOIL_TEMP_OK) return
+    if (any(parameters%node_depth_cm/=canonical%node_depth_cm)) return
+    if (any(parameters%fkk_qco_dry/=canonical%fkk_qco_dry)) return
+    if (any(parameters%fk_qco_dry/=canonical%fk_qco_dry)) return
+    if (any(parameters%fkk_qco_wet/=canonical%fkk_qco_wet)) return
+    if (any(parameters%fk_qco_wet/=canonical%fk_qco_wet)) return
+    status=SOIL_TEMP_INVALID_HYDRAULIC_VIEW
+    if (size(theta)/=parameters%active_nodes) return
+    if (size(heat_capacity)/=size(theta).or.size(conductivity)/=size(theta)) return
+    call evaluate_devries(canonical,theta,capacity_work,conductivity_work,material_status)
+    status=material_status
+    if (status/=SOIL_TEMP_OK) return
+    heat_capacity=capacity_work; conductivity=conductivity_work
+  end subroutine evaluate_soil_temperature_material
 
   subroutine evaluate_devries(parameters,theta,heat_capacity,conductivity,status)
     type(soil_temperature_parameters_t), intent(in) :: parameters

@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'app/hybrid_
 import daily_host as host
 import experimental_project as inputs
 H=lambda body:hashlib.sha256(body).hexdigest()
-SOURCE_PATHS=['src/process/mod_linear_mixture_sensible_storage.f90','src/solver/mod_reference_linear_solver.f90','src/process/mod_soil_energy08.f90','app/soil_energy08/packet.f90','app/soil_energy08/original_temperature.f90']
+SOURCE_PATHS=['src/transaction/mod_transaction_reference.f90','src/solver/mod_soil_water_solver_contract.f90','src/solver/mod_process_hydraulic_view.f90','src/process/mod_soil_temperature_contract.f90','src/process/mod_restricted_soil_temperature.f90','src/process/mod_linear_mixture_sensible_storage.f90','src/solver/mod_reference_linear_solver.f90','src/process/mod_soil_energy08.f90','app/soil_energy08/packet.f90','app/soil_energy08/original_temperature.f90']
 
 def runtime_sources():
  return {str(p.relative_to(ROOT)).replace('\\','/'):H(p.read_bytes()) for p in [*sorted((ROOT/'app/hybrid_water').glob('*.py')),*sorted((ROOT/'app/soil_energy08').glob('*.py'))]}
@@ -32,14 +32,15 @@ def preflight(case,forcing=None):
  for key in ['SWMACRO','SWSNOW','SWFROST','SWTILL']:
   if selected.get(key,0)!=0:raise ValueError('Energy08 fixed liquid/gas soil domain excludes active '+key)
  if inputs.one(text,'SWCALT',r'[+-]?\d+')!='2':raise ValueError('Energy08 original bridge requires numerical heat')
- if inputs.one(text,'SWBOTBHEA',r'[+-]?\d+')!='1':raise ValueError('Original bridge currently requires zero bottom conductive heat flux; the generic energy kernel supports explicit bottom contacts')
+ bottom=int(inputs.one(text,'SWBOTBHEA',r'[+-]?\d+'))
+ if bottom not in (1,2):raise ValueError('Original bridge requires zero bottom flux1 or prescribed bottom temperature2')
  top=int(inputs.one(text,'SWTOPBHEA',r'[+-]?\d+'))
  if top not in (1,2,3):raise ValueError('Energy bridge requires original temperature1/2 or prescribed heat-flux3 boundary; combined top4 needs a separate contract')
- if top==3 and forcing is not None:
+ if (top==3 or bottom==2) and forcing is not None:
   lines=Path(forcing).read_text(encoding='utf8').splitlines()
   try:mode=int(lines[1].split('!',1)[0].strip())
-  except (IndexError,ValueError):raise ValueError('Prescribed heat flux requires explicit boundary mode0') from None
-  if not lines or lines[0].rstrip()!='ENERGY08_LOCAL_DISPLACEMENT_V1' or mode!=0:raise ValueError('Prescribed heat flux requires explicit boundary mode0; reservoir override is incompatible')
+  except (IndexError,ValueError):raise ValueError('Prescribed heat flux/bottom temperature requires explicit boundary mode0') from None
+  if not lines or lines[0].rstrip()!='ENERGY08_LOCAL_DISPLACEMENT_V1' or mode!=0:raise ValueError('Prescribed heat flux/bottom temperature requires explicit boundary mode0; reservoir override is incompatible')
  return selected
 
 def build(parent,provider,output,opt,case):
