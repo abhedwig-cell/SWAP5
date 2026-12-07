@@ -50,7 +50,9 @@ jobs:
         run: git fetch --no-tags origin a77f85171066d75ca53c90da80a26b83e829ffc1
       - name: Original four-host traces and negative acceptance controls
         shell: pwsh
-        run: python -B tests/nomacro_energy09/replay.py --output "$env:RUNNER_TEMP/energy09/replay"
+        run: |
+          New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/energy09" -ErrorAction Stop
+          python -B tests/nomacro_energy09/replay.py --output "$env:RUNNER_TEMP/energy09/replay"
       - name: Two-day actual guarded process and native publication
         shell: pwsh
         run: python -B tests/nomacro_energy09/process.py --opt O2 --output "$env:RUNNER_TEMP/energy09/process"
