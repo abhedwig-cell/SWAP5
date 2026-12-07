@@ -1,0 +1,98 @@
+! Explicit opt-in physical-model extension, outside the legacy and E08 kernels.
+! GNU wrapping leaves the original temperature.o and every B1 source byte intact.
+subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_MOD_soiltemperature')
+ use iso_c_binding,only:c_int
+ use iso_fortran_env,only:real64
+ use ieee_arithmetic,only:ieee_is_finite
+ use mod_soiltemperature,only:tsoil,heacon,heacap,tetop,tebot,fquartz,fclay,forg,swtopbhea,swbotbhea
+ use mod_grid,only:numnod,dz,disnod,layer
+ use mod_swap_base,only:swcalt,swmacro
+ use mod_snow,only:ssnow
+ use mod_frost,only:rfcp
+ use variables,only:theta,thetm1,thetas,t1900,dt,q,qrot,qimmob
+ use mod_drain,only:qdra,nrlevs
+ use mod_irrigation,only:qssdi
+ use mod_linear_mixture_sensible_storage,only:initialize_linear_mixture_sensible_storage_parameters,LMSS_OK
+ use mod_soil_energy08
+ use mod_soil_energy08_packet
+ implicit none
+ integer(c_int),intent(in)::task
+ type(soil_energy08_request_t)::r
+ type(soil_energy08_result_t)::result
+ real(real64)::old(numnod),solid,incoming,root_in,drain_in,irrig_in,change
+ real(real64),save::donor_t(6),reservoir_t(2)
+ integer,save::trace=0,boundary_mode=0
+ logical,save::configured=.false.,enabled=.false.
+ integer::i,unit,ios,status
+ character(len=2048)::path
+ character(len=64)::selection,header
+ interface
+  subroutine original_temperature(t)bind(C,name='__real___mod_soiltemperature_MOD_soiltemperature')
+   import c_int
+   integer(c_int),intent(in)::t
+  end subroutine
+ end interface
+ if(.not.configured)then
+  call get_environment_variable('SWAP5_ENERGY08',selection)
+  enabled=trim(selection)=='1';configured=.true.
+  if(enabled)then
+   call get_environment_variable('SWAP5_ENERGY08_CONFIG',path,status=ios)
+   if(ios/=0.or.len_trim(path)==0)error stop 'Explicit energy08 forcing contract is required'
+   open(newunit=unit,file=trim(path),status='old',action='read',iostat=ios)
+   if(ios/=0)error stop 'Energy08 forcing contract cannot be opened'
+   read(unit,'(a)',iostat=ios)header
+   if(ios/=0.or.trim(header)/='ENERGY08_LOCAL_DISPLACEMENT_V1')error stop 'Unknown energy08 forcing model'
+   read(unit,*,iostat=ios)boundary_mode
+   if(ios/=0.or.(boundary_mode/=0.and.boundary_mode/=1))error stop 'Energy08 boundary mode must be explicit'
+   read(unit,*,iostat=ios)donor_t
+   if(ios/=0.or.any(.not.ieee_is_finite(donor_t)))error stop 'All energy08 donor temperatures are required'
+   read(unit,*,iostat=ios)reservoir_t;close(unit)
+   if(ios/=0.or.any(.not.ieee_is_finite(reservoir_t)))error stop 'Energy08 reservoir temperatures are required'
+  end if
+ end if
+ if(.not.enabled)then
+  call original_temperature(task);return
+ end if
+ if(swmacro/=0.or.swcalt/=2)error stop 'Energy08 original bridge requires nonmacro numerical heat'
+ if(task==2)old=tsoil(1:numnod)
+ call original_temperature(task)
+ if(task/=2)return
+ if(abs(ssnow)>0d0.or.any(rfcp(1:numnod)/=1d0).or.any(qimmob(1:numnod)/=0d0)) &
+  error stop 'Energy08 phase, frozen or immobile state is outside the declared domain'
+ if((swtopbhea/=1.and.swtopbhea/=2).or.(swbotbhea/=1.and.swbotbhea/=2)) &
+  error stop 'Energy08 original thermal boundary type is outside the declared domain'
+ allocate(r%material(numnod),r%dz(numnod),r%water0(numnod),r%water1(numnod),r%temperature0(numnod), &
+  r%conductance(numnod-1),r%water_face(numnod+1),r%gas_face(numnod+1),r%water_in(numnod),r%water_out(numnod), &
+  r%gas_in(numnod),r%gas_out(numnod),r%water_source_t(numnod),r%gas_source_t(numnod), &
+  r%water_source_available(numnod),r%gas_source_available(numnod))
+ r%dz=dz(1:numnod);r%water0=thetm1(1:numnod);r%water1=theta(1:numnod);r%temperature0=old
+ r%water_face=-q(1:numnod+1)*dt;r%gas_face=0d0
+ r%conductance=dt*heacon(2:numnod)/disnod(2:numnod)
+ r%water_boundary_t=donor_t(1:2);r%gas_boundary_t=donor_t(6);r%gas_source_t=donor_t(6)
+ r%water_boundary_available=.true.;r%gas_boundary_available=.true.;r%water_source_available=.true.;r%gas_source_available=.true.
+ r%heat_into=0d0;r%heat_available=.true.;r%contact_available=.true.
+ r%contact=[dt*heacon(1)/disnod(1),0d0];r%contact_t=[tetop,tebot]
+ if(swbotbhea==2)r%contact(2)=dt*heacon(numnod)/disnod(numnod+1)
+ if(boundary_mode==1)r%contact_t=reservoir_t
+ do i=1,numnod
+  solid=fquartz(layer(i))*2.128d0+fclay(layer(i))*2.385d0+forg(layer(i))*2.496d0
+  call initialize_linear_mixture_sensible_storage_parameters(thetas(i),solid,4.18d0,.001212d0,0d0,r%material(i),status)
+  if(status/=LMSS_OK)error stop 'Invalid energy08 original soil material'
+  drain_in=-sum(min(qdra(1:nrlevs,i),0d0));root_in=max(-qrot(i),0d0);irrig_in=max(qssdi(i),0d0)
+  incoming=drain_in+root_in+irrig_in;r%water_in(i)=dt*incoming
+  r%water_out(i)=dt*(sum(max(qdra(1:nrlevs,i),0d0))+max(qrot(i),0d0)+max(-qssdi(i),0d0))
+  r%water_source_t(i)=0d0
+  if(incoming>0d0)r%water_source_t(i)=(drain_in*donor_t(5)+root_in*donor_t(4)+irrig_in*donor_t(3))/incoming
+  change=dz(i)*(theta(i)-thetm1(i));r%gas_in(i)=max(-change,0d0);r%gas_out(i)=max(change,0d0)
+ end do
+ call trial_soil_energy08(r,result)
+ if(trace==0)open(newunit=trace,file='energy08-trace.txt',status='new',action='write')
+ write(trace,'(a,2(1x,es26.17e3))')'ENERGY08_STEP',t1900,dt
+ call write_energy08_request(trace,r);call write_energy08_result(trace,result);flush(trace)
+ if(result%status/=E08_OK.or..not.result%produced)then
+  write(*,'(a,i0)')'ENERGY08_REFUSAL ',result%status
+  error stop 'Energy08 physical step refused; original accepted checkpoints remain authoritative'
+ end if
+ tsoil(1:numnod)=result%temperature
+ if(swbotbhea==1)tebot=tsoil(numnod)
+end subroutine
