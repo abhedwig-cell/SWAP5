@@ -12,7 +12,7 @@ changing pore gas exchanges with an external local reservoir, not a measured
 legacy gas flux. The example forcing is a controlled scenario, not field data.
 Supply a provenance-bound forcing file for a real application.
 
-The original-project bridge currently requires SWMACRO0, SWCALT2, no active
+The original-project bridge currently requires SWHEA1, SWMACRO0, SWCALT2, no active
 snow/frost/tillage and zero bottom conductive heat flux. Phase change, vapor,
 mechanics and whole soil/plant/atmosphere closure require other physical owners.
 Unsupported domains are refused. SWTILL1/SWBOTB9 is excluded throughout.

@@ -34,9 +34,17 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /*
-            !/integration/**/*.zip
-            !/integration/**/*.zip.part*
+            /src/
+            /tests/fci/
+            /tests/fsi/
+            /tests/support/
+            /tests/nomacro_energy08/
+            /integration/nomacro-energy08/*.json
+            /integration/f-ci/nomacro-complete01/*.json
+            /integration/f-ci/nomacro-complete01/*D12*.txt
+            /integration/f-ci/nomacro-complete01/CANONICAL_LEGACY_FSI35_ORIGINAL_STUB_INTERFACE_V1.f90
+            /integration/audits/FCI93_NON_M1_COMPILE_DEPENDENCIES_20261011.json
+            /integration/m1/M1_C3_FINAL_WHOLE_HUPSEL_TYPED_ADAPTER_QUALIFICATION.json
       - name: Compiler identity
         run: gfortran --version
       - name: Recover exact historical F-SI35 authorities

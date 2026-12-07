@@ -28,6 +28,13 @@ source/evidence owner runs on genuine C/S/M. No new heat model period is needed:
 all E08 Fortran, adapter, original inputs, native codec and forcing bytes are
 unchanged. No B1 correction or physics/budget change occurs here.
 
+The permanent FSI35 job materializes only its actual SRC, source/test helpers,
+registration and immutable transaction-proof files. Git's own sparse-rule matcher
+verified all41 required working paths are retained; all SRC remains available.
+The native runner, flags and assertions are literal. Replacing just this checkout
+block restores the preceding workflow exactly; the other historical workflow
+branch is unchanged. This avoids unpacking unrelated large historical archives.
+
 The final eligibility review additionally found that the original-project bridge
 had not consulted the existing per-layer vapor selector. A qualified active-vapor
 water carrier could therefore reach the sensible-only bridge outside its declared

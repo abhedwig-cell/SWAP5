@@ -13,6 +13,23 @@ HOOK='''if [[ -f tests/nomacro_energy08/verify.py ]]; then
             python3 -B tests/nomacro_energy08/verify.py --output "$RUNNER_TEMP/modular-feedback/nomacro-energy08.json"
           el'''
 ARTIFACT='            ${{ runner.temp }}/modular-feedback/nomacro-energy08.json\n'
+FSI_WORKFLOW='.github/workflows/fci58p-fsi35-postimage-reconciliation.yml'
+OLD_FSI_CHECKOUT='''            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+'''
+NEW_FSI_CHECKOUT='''            /src/
+            /tests/fci/
+            /tests/fsi/
+            /tests/support/
+            /tests/nomacro_energy08/
+            /integration/nomacro-energy08/*.json
+            /integration/f-ci/nomacro-complete01/*.json
+            /integration/f-ci/nomacro-complete01/*D12*.txt
+            /integration/f-ci/nomacro-complete01/CANONICAL_LEGACY_FSI35_ORIGINAL_STUB_INTERFACE_V1.f90
+            /integration/audits/FCI93_NON_M1_COMPILE_DEPENDENCIES_20261011.json
+            /integration/m1/M1_C3_FINAL_WHOLE_HUPSEL_TYPED_ADAPTER_QUALIFICATION.json
+'''
 PUBLICATION='tests/nomacro_drainage/frost_publication_scope.py'
 FSI35='tests/fci/verify_fsi35_macro_gated_successor.py'
 FSI35_HOOK=''' if (ROOT/'tests/nomacro_energy08/fsi35_preservation.py').exists():
@@ -51,6 +68,9 @@ def preservation():
   elif name==FSI35:
    body=blob('HEAD',name).decode();assert status=='M' and body.count(FSI35_HOOK)==1
    assert body.replace(FSI35_HOOK,'',1)==blob(BASE,name).decode()
+  elif name==FSI_WORKFLOW:
+   body=blob('HEAD',name).decode();assert status=='M' and body.count(NEW_FSI_CHECKOUT)==1
+   assert body.replace(NEW_FSI_CHECKOUT,OLD_FSI_CHECKOUT,1)==blob(BASE,name).decode()
   else:assert status=='A' and (name in EXACT or name.startswith(PREFIXES)),row;added.append(name)
  return added
 
