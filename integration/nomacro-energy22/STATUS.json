@@ -1,11 +1,11 @@
 {
   "work_unit": "SWAP5-NOMACRO-ENERGY22",
   "baseline": "8bbe16b51e120527b56809f884e9ebe76083215b",
-  "status": "BOUNDED_INSTANTANEOUS_WET_BRADEN_ENERGY_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+  "status": "BOUNDED_INSTANTANEOUS_WET_BRADEN_ENERGY_QUALIFIED_CANONICALLY_ADMITTED",
   "implemented": true,
   "tested": true,
   "qualified": true,
-  "canonical_admitted": false,
+  "canonical_admitted": true,
   "scientific_source": "15243a18e8e653907068ecd36c6ac343b697fb23",
   "scientific_run": 48043233104,
   "raw_data": "b154ec055d51863fed87be504a56875e7f4f5e82",
@@ -49,7 +49,12 @@
   "excluded_pair_negative_selections": 0,
   "judgments": {
     "supported_nonmacro_functional_release": "UNCHANGED_EXISTING_QUALIFICATION",
-    "declared_energy22_profile": "QUALIFIED_CANONICAL_ADMISSION_PENDING",
+    "declared_energy22_profile": "QUALIFIED_AND_CANONICALLY_ADMITTED",
     "historical_scientific_equivalence": "NOT_QUALIFIED"
-  }
+  },
+  "code_M": "22011557b80e6be949aa9bacf3d723301f6433ae",
+  "code_PR": 1910,
+  "admission_data": "79cb35f90a54d77bd1c18db023b0ca92a608e7e3",
+  "admission_sha256": "7aff3fe2c96be33bc5996894872e636f410506d07f838f0fded002793e8b3661",
+  "next_action": "Continue original Gash, finite canopy/tissue/chemical storage and complete snow scientific contracts; retain unchanged closed science and never select SWTILL1/SWBOTB9."
 }
