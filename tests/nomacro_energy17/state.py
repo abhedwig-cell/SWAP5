@@ -85,7 +85,10 @@ do j=1,8
  else
   expected=P17_STATE
  endif
- if(status/=expected.or.decoded%initialized)error stop 'BAD_CODEC_ACCEPTED'
+ if(status/=expected.or.decoded%initialized)then
+  write(*,*)'BAD_CODEC_DIAGNOSTIC',j,status,expected,decoded%initialized,decoded%depth_cm,decoded%temperature_c
+  error stop 'BAD_CODEC_ACCEPTED'
+ endif
  call restore_pond_heat17(saved,committed%depth_cm,decoded,status)
  if(status/=P17_OK)error stop 'POST_REFUSAL_CODEC_RETRY'
  call pack_pond_heat17(decoded,copied,status)
