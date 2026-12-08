@@ -6,7 +6,7 @@ BASE='4881f3a5eb56626963c5e108d02fd968b4c7e4df'
 SCIENCE='bac40f67f1f72abd9d478e37a68204c80b774694'
 DATA='64cbcae8dce65769a5f07eceaf156e284f5c11ae'
 DOCUMENTED='3fb31fa99a9863541a4cedcf65e786114b2ec876'
-SEAL='13099a39c2517783946fd4cac986ce3885ff711a'
+SEAL='0000000000000000000000000000000000000000'
 PREFIX='integration/nomacro-energy17/'
 SELF='tests/nomacro_energy17/verify.py'
 FCI='.github/workflows/fci-canonical.yml'
@@ -113,7 +113,7 @@ def verify(output):
             q=record(f'READ_HTTP_{aid}.json');assert q['HTTP_sha256']==sha and q['actual_source']==actor and q['reader_sha256']==H(method)
             assert q['status']=='INDEPENDENT_ORIGINAL_HTTP_READBACK_PASS' and q['compiler_executions']==q['model_executions']==0
             assert q['excluded_pair_actual_selections']==0 and q['whole_SWAP_energy_qualified'] is False
-            raw=read(str(aid)+'.zip');assert H(raw)==sha
+            raw=read('audit/'+str(aid)+'.zip');assert H(raw)==sha
             if 'native' in q:
                 assert q['native']['full']['frames']==19636 and q['native']['cold']['frames']==5000
                 assert q['native']['full_result_end_macro_bin_exact'] and q['native']['actual_original_B1_mutation_and_byte_restoration_controls']==5
