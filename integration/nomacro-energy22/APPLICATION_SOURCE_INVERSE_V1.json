@@ -3,7 +3,7 @@
     "base": "8bbe16b51e120527b56809f884e9ebe76083215b",
     "original_path": "app/soil_energy21/original_surface.f90",
     "original_sha256": "468f8712add74306bf015aca57c9080d196fac2671240b9eff03fbbd20ff324b",
-    "generated_sha256": "f405f13739b2eda05e57967e023a4e838e0d691443df82b66c86e642d92b61bc",
+    "generated_sha256": "63e0a33d1ab586ddbdbb90b5e168fe2814f698da74271fc3c98eb29f87e480db",
     "complete_inverse": true,
     "changes": [
       {
@@ -88,7 +88,7 @@
       },
       {
         "old": "  ! Instantaneous interception laws may be selected, but no wet energy is owned.\n  ! Rutter has persistent storage and is excluded even at zero current flux.\n  if(sw_inter<0.or.sw_inter>2)return\n  if(any(.not.ieee_is_finite([aintcdt,aintc,wfrac])))return\n  if(any([aintcdt,aintc,wfrac]/=0d0))return\n",
-        "new": "  ! Original instantaneous Braden/Gash only; no finite Rutter storage.\n  if(sw_inter<1.or.sw_inter>2)return\n  if(any(.not.ieee_is_finite([aintcdt,aintc,wfrac,graidt,gird,nraidt,nird])))return\n  if(any([aintcdt,aintc,wfrac,graidt,gird,nraidt,nird]<0d0).or.wfrac>1d0)return\n  if(aintcdt/=aintc)return\n  if(graidt/=grai)return\n  ! Fresh gross/net/interception volume check, never a balancing remainder.\n  water_error=(graidt+gird-nraidt-nird-aintcdt)*dt\n  water_scale=(graidt+gird+nraidt+nird+aintcdt)*dt\n  if(abs(water_error)>min(1d-10,128d0*epsilon(1d0)*water_scale))return\n",
+        "new": "  ! Original instantaneous Braden/Gash only; no finite Rutter storage.\n  if(sw_inter<0.or.sw_inter>2)return\n  if(sw_inter==0.and.fl_cropemergence)return\n  if(any(.not.ieee_is_finite([aintcdt,aintc,wfrac,graidt,gird,nraidt,nird])))return\n  if(any([aintcdt,aintc,wfrac,graidt,gird,nraidt,nird]<0d0).or.wfrac>1d0)return\n  if(aintcdt/=aintc)return\n  if(graidt/=grai)return\n  ! Fresh gross/net/interception volume check, never a balancing remainder.\n  water_error=(graidt+gird-nraidt-nird-aintcdt)*dt\n  water_scale=(graidt+gird+nraidt+nird+aintcdt)*dt\n  if(abs(water_error)>min(1d-10,128d0*epsilon(1d0)*water_scale))return\n",
         "count": 1
       },
       {

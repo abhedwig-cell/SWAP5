@@ -65,7 +65,8 @@ contains
   if(icrop<1.or.icrop>size(croptype))return
   if(croptype(icrop)/=1)return
   ! Original instantaneous Braden/Gash only; no finite Rutter storage.
-  if(sw_inter<1.or.sw_inter>2)return
+  if(sw_inter<0.or.sw_inter>2)return
+  if(sw_inter==0.and.fl_cropemergence)return
   if(any(.not.ieee_is_finite([aintcdt,aintc,wfrac,graidt,gird,nraidt,nird])))return
   if(any([aintcdt,aintc,wfrac,graidt,gird,nraidt,nird]<0d0).or.wfrac>1d0)return
   if(aintcdt/=aintc)return

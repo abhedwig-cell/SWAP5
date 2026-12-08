@@ -1,7 +1,7 @@
 {
   "base": "8bbe16b51e120527b56809f884e9ebe76083215b",
   "original_sha256": "e9658be6c9f287c56f3fa6cb8f13a7a6808c3aa4c83de86c7a6f02e57a89adcb",
-  "generated_sha256": "12e37f5c8d5ae72ef074137fe1a3adfd30ec95fa0e1e7e8aac493c178d41260c",
+  "generated_sha256": "c529281a205576b26a61c21a45910ae2ec2171e8ce0fa49c7ad9159cd82bab51",
   "complete_inverse": true,
   "changes": [
     {
@@ -31,7 +31,7 @@
     },
     {
       "old": "assert 0<=int(h[5])<=2 and scalars[1:7]==[0.]*6",
-      "new": "assert 1<=int(h[5])<=2 and scalars[4:7]==[0.]*3\n            assert 0<=scalars[3]<=1 and scalars[1]==scalars[2]>=0\n            gross,irrig,net,nird,bulk=map(ex,scalars[12:17]);inter=ex(scalars[1]);step=ex(dt)\n            water=(gross+irrig-net-nird-inter)*step\n            assert abs(water)<=min(D('1e-10'),128*ex(2**-52)*(gross+irrig+net+nird+inter)*step)\n            wet=list(map(float,next(rows).split()));assert len(wet)==6\n            I,Iv,Train,im,irain,ivapor=map(ex,wet)\n            assert float(I)==scalars[1]*dt and I==Iv and im==0\n            if emerged:assert Train==bulk\n            else:assert I==Iv==0\n            assert v[4]==(scalars[14]+scalars[15]+scalars[17])*dt\n            assert v[6]==scalars[19]*dt and v[7]==scalars[18]\n            wet_active+=I>0;tiny_wet+=I>0 and scalars[1]<1e-6;large_wet+=I>0 and scalars[1]>=1e-6",
+      "new": "assert (1<=int(h[5])<=2 if emerged else 0<=int(h[5])<=2) and scalars[4:7]==[0.]*3\n            assert 0<=scalars[3]<=1 and scalars[1]==scalars[2]>=0\n            gross,irrig,net,nird,bulk=map(ex,scalars[12:17]);inter=ex(scalars[1]);step=ex(dt)\n            water=(gross+irrig-net-nird-inter)*step\n            assert abs(water)<=min(D('1e-10'),128*ex(2**-52)*(gross+irrig+net+nird+inter)*step)\n            wet=list(map(float,next(rows).split()));assert len(wet)==6\n            I,Iv,Train,im,irain,ivapor=map(ex,wet)\n            assert float(I)==scalars[1]*dt and I==Iv and im==0\n            if emerged:assert Train==bulk\n            else:assert I==Iv==0\n            assert v[4]==(scalars[14]+scalars[15]+scalars[17])*dt\n            assert v[6]==scalars[19]*dt and v[7]==scalars[18]\n            wet_active+=I>0;tiny_wet+=I>0 and scalars[1]<1e-6;large_wet+=I>0 and scalars[1]>=1e-6",
       "count": 1
     },
     {
@@ -122,6 +122,11 @@
     {
       "old": "ACTUAL_ORIGINAL_DRY_SIMPLE_CROP_ALL_STEP_COMPLETE_EXTERNAL_AND_FULL_NATIVE_COLD_LOCAL_PASS",
       "new": "ACTUAL_ORIGINAL_INSTANTANEOUS_INTERCEPTION_ALL_STEP_COMPLETE_EXTERNAL_AND_FULL_NATIVE_COLD_LOCAL_PASS",
+      "count": 1
+    },
+    {
+      "old": "if __name__=='__main__':",
+      "new": "def run_reused(output,prepared,opt):\n    # Actual retained input/provider/parent identities; no original model replay.\n    output.mkdir(exist_ok=False)\n    shutil.copytree(prepared/'case',output/'case');shutil.copyfile(prepared/'energy22.dat',output/'energy22.dat')\n    (output/'REUSED_PREPARATION.json').write_text(json.dumps(dict(path=str(prepared),input_roles_sha256=H((prepared/'INPUT_ROLES.json').read_bytes()),parent_BUILD_sha256=H((prepared/'parent/BUILD.json').read_bytes()),original_failure_role='Initial un-emerged SWINTER0 domain refusal; zero accepted frames',provider_recompiles=0),indent=2)+'\\n')\n    model.build(prepared/'parent',prepared/'provider/build',output/'energy',opt,output/'case',output/'energy22.dat')\n    model.run(output/'energy',output/'case',output/'energy22.dat',output/'full',3)\n    return finish(output)\n\nif __name__=='__main__':",
       "count": 1
     }
   ]

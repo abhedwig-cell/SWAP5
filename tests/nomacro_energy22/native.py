@@ -24,7 +24,7 @@ def observe(directory):
             h,ct,scalars,qr=original[int(header[4])]
             assert list(map(float,h[1:3]))==[t,dt] and int(h[3])==n and ct==1
             emerged=h[6:] == ['1','T'];assert emerged or h[6:]==['0','F']
-            assert 1<=int(h[5])<=2 and scalars[4:7]==[0.]*3
+            assert (1<=int(h[5])<=2 if emerged else 0<=int(h[5])<=2) and scalars[4:7]==[0.]*3
             assert 0<=scalars[3]<=1 and scalars[1]==scalars[2]>=0
             gross,irrig,net,nird,bulk=map(ex,scalars[12:17]);inter=ex(scalars[1]);step=ex(dt)
             water=(gross+irrig-net-nird-inter)*step
@@ -145,6 +145,15 @@ def run(output,opt,energy12=False,components=None,*,fresh_provider=False):
     model.build(output/'parent',reference/'build',output/'energy',opt,case,forcing,components=components)
     model.run(output/'energy',case,forcing,output/'full',3)
     result=finish(output);print(json.dumps(result));return result
+
+def run_reused(output,prepared,opt):
+    # Actual retained input/provider/parent identities; no original model replay.
+    output.mkdir(exist_ok=False)
+    shutil.copytree(prepared/'case',output/'case');shutil.copyfile(prepared/'energy22.dat',output/'energy22.dat')
+    (output/'REUSED_PREPARATION.json').write_text(json.dumps(dict(path=str(prepared),input_roles_sha256=H((prepared/'INPUT_ROLES.json').read_bytes()),parent_BUILD_sha256=H((prepared/'parent/BUILD.json').read_bytes()),original_failure_role='Initial un-emerged SWINTER0 domain refusal; zero accepted frames',provider_recompiles=0),indent=2)+'\n')
+    model.build(prepared/'parent',prepared/'provider/build',output/'energy',opt,output/'case',output/'energy22.dat')
+    model.run(output/'energy',output/'case',output/'energy22.dat',output/'full',3)
+    return finish(output)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--provider-energy12',action='store_true');p.add_argument('--components',type=Path);p.add_argument('--finish-only',action='store_true');a=p.parse_args()

@@ -11,7 +11,7 @@ def render():
   if text.count(old):replace(old,new,text.count(old))
  replace('count=0;active=0','count=0;active=0;wet_active=0;tiny_wet=0;large_wet=0')
  replace('len(scalars)==12','len(scalars)==20')
- replace("assert 0<=int(h[5])<=2 and scalars[1:7]==[0.]*6",'''assert 1<=int(h[5])<=2 and scalars[4:7]==[0.]*3
+ replace("assert 0<=int(h[5])<=2 and scalars[1:7]==[0.]*6",'''assert (1<=int(h[5])<=2 if emerged else 0<=int(h[5])<=2) and scalars[4:7]==[0.]*3
             assert 0<=scalars[3]<=1 and scalars[1]==scalars[2]>=0
             gross,irrig,net,nird,bulk=map(ex,scalars[12:17]);inter=ex(scalars[1]);step=ex(dt)
             water=(gross+irrig-net-nird-inter)*step
@@ -42,6 +42,16 @@ def render():
  replace('unique_new_primary_days=2,cold_continuation_days=1','unique_new_primary_days=3,cold_continuation_days=2')
  replace("output/'full',2)","output/'full',3)")
  replace("ACTUAL_ORIGINAL_DRY_SIMPLE_CROP_ALL_STEP_COMPLETE_EXTERNAL_AND_FULL_NATIVE_COLD_LOCAL_PASS","ACTUAL_ORIGINAL_INSTANTANEOUS_INTERCEPTION_ALL_STEP_COMPLETE_EXTERNAL_AND_FULL_NATIVE_COLD_LOCAL_PASS")
+ replace("if __name__=='__main__':",'''def run_reused(output,prepared,opt):
+    # Actual retained input/provider/parent identities; no original model replay.
+    output.mkdir(exist_ok=False)
+    shutil.copytree(prepared/'case',output/'case');shutil.copyfile(prepared/'energy22.dat',output/'energy22.dat')
+    (output/'REUSED_PREPARATION.json').write_text(json.dumps(dict(path=str(prepared),input_roles_sha256=H((prepared/'INPUT_ROLES.json').read_bytes()),parent_BUILD_sha256=H((prepared/'parent/BUILD.json').read_bytes()),original_failure_role='Initial un-emerged SWINTER0 domain refusal; zero accepted frames',provider_recompiles=0),indent=2)+'\\n')
+    model.build(prepared/'parent',prepared/'provider/build',output/'energy',opt,output/'case',output/'energy22.dat')
+    model.run(output/'energy',output/'case',output/'energy22.dat',output/'full',3)
+    return finish(output)
+
+if __name__=='__main__':''')
  reverse=text
  for q in reversed(changes):reverse=reverse.replace(q['new'],q['old'])
  assert reverse==original

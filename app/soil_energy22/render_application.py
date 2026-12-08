@@ -25,7 +25,8 @@ def generate(path):
   replace('if(swetr/=0.or.swmetdetail/=0.or.swdivide/=1)return','if(swetr/=0.or.swmetdetail/=0.or.swdivide/=1.or.swrain/=0)return')
   start=text.index('  ! Instantaneous interception laws');end=text.index('  if(any(.not.ieee_is_finite([pond,pondm1,epd])))',start)
   replace(text[start:end],'''  ! Original instantaneous Braden/Gash only; no finite Rutter storage.
-  if(sw_inter<1.or.sw_inter>2)return
+  if(sw_inter<0.or.sw_inter>2)return
+  if(sw_inter==0.and.fl_cropemergence)return
   if(any(.not.ieee_is_finite([aintcdt,aintc,wfrac,graidt,gird,nraidt,nird])))return
   if(any([aintcdt,aintc,wfrac,graidt,gird,nraidt,nird]<0d0).or.wfrac>1d0)return
   if(aintcdt/=aintc)return
