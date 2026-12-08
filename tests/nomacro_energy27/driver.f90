@@ -13,11 +13,11 @@ program driver
  call fixture(1);call trial_soil_snow27(r,direct)
  if(.not.direct%candidate_available)error stop 'DIRECT_JOIN_FAILED'
  baseline=capture_result(direct)
- do k=1,30
+ do k=1,36
   call fixture(k);before=capture_input()
   call trial_soil_snow27(r,o)
   if(capture_input()/=before)error stop 'FULL_INPUT_CHANGED'
-  if(o%candidate_available.neqv.any(k==[1,30]))error stop 'UNEXPECTED_CANDIDATE'
+  if(o%candidate_available.neqv.any(k==[1,30,31,32,33]))error stop 'UNEXPECTED_CANDIDATE'
   if(o%whole_swap_energy_qualified.or.o%phase_equilibrium_qualified)error stop 'GLOBAL_PROMOTION'
   if(.not.o%candidate_available)then
    if(allocated(o%candidate_temperature))error stop 'REJECTED_TEMPERATURE_PUBLISHED'
@@ -31,7 +31,9 @@ program driver
    write(*,'(a,*(1x,es26.17e3))')'SNOW',r%snow_prior%snow_water_storage,r%snow_prior%liquid_water_storage, &
     o%candidate_snow%snow_water_storage,o%candidate_snow%liquid_water_storage, &
     o%observed_snow%phase%ice_melt_cm,o%observed_snow%phase%liquid_export_cm, &
-    r%caloric%external_heat_j_m2,r%contact_j_cm2_k
+    r%caloric%external_heat_j_m2,r%contact_j_cm2_k,o%observed_snow%phase%sublimation_cm, &
+    o%observed_snow%phase%snowfall_cm,o%observed_snow%phase%rain_cm, &
+    r%caloric%snow_donor_temperature_c,r%caloric%rain_donor_temperature_c,r%caloric%cp(3)
    do i=1,size(r%soil%material)
     write(*,'(a,1x,i0,*(1x,es26.17e3))')'SOIL',i,r%soil%dz(i), &
      r%soil%material(i)%theta_sat,r%soil%material(i)%solid_heat_capacity_j_cm3_k, &
@@ -39,6 +41,7 @@ program driver
      r%soil%water0(i),r%soil%water1(i),r%soil%temperature0(i),o%candidate_temperature(i), &
      r%soil%gas_out(i),r%soil%water_face(i),r%soil%water_face(i+1)
    enddo
+   write(*,'(a,*(1x,es26.17e3))')'CONDUCTANCE',r%soil%conductance
    write(*,*)'ENDCASE'
   endif
   call fixture(1);before=capture_input()
@@ -50,8 +53,12 @@ contains
  subroutine fixture(k)
   integer,intent(in)::k
   integer::i,status,n
-  real(real64)::g,c0,c1
-  r=soil_snow27_request_t();n=1;if(k==30)n=2
+  type(snow_state_t)::snow_state
+  type(snow_flux_result_t)::snow_flux
+  type(snow_diagnostics_t)::snow_diag
+  type(snow_phase_observation18_t)::snow_phase
+  real(real64)::g,c0,c1,net
+  r=soil_snow27_request_t();n=1;if(k==30.or.k==33)n=2
   allocate(r%soil%material(n),r%soil%dz(n),r%soil%water0(n),r%soil%water1(n), &
    r%soil%temperature0(n),r%soil%conductance(n-1),r%soil%water_face(n+1),r%soil%gas_face(n+1), &
    r%soil%water_in(n),r%soil%water_out(n),r%soil%gas_in(n),r%soil%gas_out(n), &
@@ -117,6 +124,41 @@ contains
   case(30)
    r%soil%water1=r%soil%water0;r%soil%water_face=0d0;r%soil%gas_out=0d0
    r%soil%temperature0=1d0;r%contact_j_cm2_k=0d0;r%snow_parameters%melt_coefficient=0d0
+  case(31,32,34:36)
+   ! Literal supplied E18 caloric control heat, not recomputed from trial outputs.
+   r%snow_prior%snow_water_storage=2d0;r%snow_prior%liquid_water_storage=.125d0
+   r%snow_forcing%snowfall_input=.125d0;r%snow_forcing%rain_on_snow_input=.125d0
+   r%snow_forcing%potential_soil_evaporation=1d0/64d0
+   r%caloric%snow_donor_known=.true.;r%caloric%rain_donor_known=.true.
+   r%caloric%rain_donor_temperature_c=2d0;r%caloric%external_heat_j_m2=651390.625d0
+   r%contact_j_cm2_k=0d0;r%soil%temperature0=0d0
+   if(k==32)then
+    r%snow_forcing%snowfall_input=0d0;r%snow_forcing%mean_air_temperature=0d0
+    r%snow_parameters%melt_coefficient=0d0;r%snow_forcing%potential_soil_evaporation=0d0
+    r%caloric%rain_donor_temperature_c=0d0;r%caloric%external_heat_j_m2=0d0
+   endif
+   call evaluate_snow_phase_reference_call(r%snow_parameters,r%snow_prior,r%snow_forcing,r%t0,r%t1, &
+    snow_state,snow_flux,snow_diag,snow_phase)
+   if(.not.snow_phase%available)error stop 'INVALID_SOURCE_WATER_PACKET_FIXTURE'
+   r%soil%water_face(1)=snow_phase%liquid_export_cm
+   r%soil%water1=r%soil%water0+snow_phase%liquid_export_cm
+   r%soil%gas_out=snow_phase%liquid_export_cm
+   if(k==34)r%caloric%rain_donor_known=.false.
+   if(k==35)r%caloric%snow_donor_known=.false.
+   if(k==36)r%caloric%external_heat_j_m2=0d0
+  case(33)
+   ! Two heterogeneous layers, internal up-conduction and down-water transport.
+   call initialize_linear_mixture_sensible_storage_parameters(.6d0,2d0,4.18d0,.001212d0,0d0,r%soil%material(2),status)
+   if(status/=0)error stop 'BAD_SECOND_MATERIAL'
+   r%soil%water_face=[.0625d0,.03125d0,.015625d0]
+   r%soil%water1=[.28125d0,.265625d0];r%soil%gas_out=[.03125d0,.015625d0]
+   c1=1d0+4.18d0*.28125d0+.001212d0*(.5d0-.28125d0)
+   net=-g+.25d0-4.18d0*.03125d0-.001212d0*.03125d0
+   r%soil%temperature0(1)=(c1-net)/c0
+   c0=2d0+4.18d0*.25d0+.001212d0*(.6d0-.25d0)
+   c1=2d0+4.18d0*.265625d0+.001212d0*(.6d0-.265625d0)
+   net=-.25d0+4.18d0*.03125d0-4.18d0*.015625d0*2d0-.001212d0*.015625d0*2d0
+   r%soil%temperature0(2)=(c1*2d0-net)/c0
   end select
  end subroutine
 

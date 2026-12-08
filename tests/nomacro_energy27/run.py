@@ -15,9 +15,9 @@ def read(body):
     rows=iter(body.decode().splitlines());reports=[]
     with localcontext() as ctx:
         ctx.prec=100;ex=D.from_float
-        for case in range(1,31):
+        for case in range(1,37):
             head=next(rows).split();assert head[:2]==['CASE',str(case)]
-            good=head[3]=='T';assert good==(case in (1,30));status=int(head[2])
+            good=head[3]=='T';assert good==(case in (1,30,31,32,33));status=int(head[2])
             result=dict(case=case,status=status,candidate_available=good)
             if good:
                 # The reader uses only source inputs and actual candidate temperatures,
@@ -25,9 +25,10 @@ def read(body):
                 energy=list(map(float,next(rows).split()[1:]));snow=list(map(float,next(rows).split()[1:]));nodes=[]
                 while True:
                     line=next(rows).split()
-                    if line==['ENDCASE']:break
+                    if line and line[0]=='CONDUCTANCE':
+                        conductance=list(map(float,line[1:]));assert next(rows).strip()=='ENDCASE';break
                     assert line[0]=='SOIL';nodes.append(list(map(float,line[2:])))
-                assert len(nodes)==(1 if case==1 else 2)
+                assert len(nodes)==(2 if case in (30,33) else 1)
                 soil0=soil1=external=D(0)
                 for dz,por,solid,cw,cg,w0,w1,t0,t1,gas_out,top,bottom in nodes:
                     assert cw==4.18 and cg==.001212
@@ -35,14 +36,18 @@ def read(body):
                     soil1+=ex(dz)*(ex(solid)+ex(cw)*ex(w1)+ex(cg)*(ex(por)-ex(w1)))*ex(t1)
                     external-=ex(cg)*ex(gas_out)*ex(t1)
                     assert abs(ex(dz)*(ex(w1)-ex(w0))-ex(top)+ex(bottom))<=D('1e-12')
-                    assert abs(ex(t1)-1)<=D('1e-10')
-                s0,l0,s1,l1,melt,export,heat,g=snow
-                assert s0==1 and l0==l1==0 and heat==0
-                assert melt==export==(.0625 if case==1 else 0)
-                assert s1==s0-melt
+                expected_t=([1,2] if case==33 else [0]*len(nodes) if case in (31,32) else [1]*len(nodes))
+                assert all(abs(q[8]-t)<1e-10 for q,t in zip(nodes,expected_t))
+                s0,l0,s1,l1,melt,export,heat,g,sub,snowfall,rain,ti,tr,cpice=snow
+                assert cpice==2100
+                assert abs(ex(s1-l1)-ex(s0-l0)-ex(snowfall)+ex(melt)+ex(sub))<D('1e-13')
+                assert abs(ex(l1)-ex(l0)-ex(rain)-ex(melt)+ex(export))<D('1e-13')
+                if case in (1,33):assert melt==export==.0625 and heat==0
                 snow0=-D(333580)*ex(10*(s0-l0))/10000
                 snow1=-D(333580)*ex(10*(s1-l1))/10000
-                snow_external=ex(heat)/10000
+                snow_external=(ex(heat)+ex(10*snowfall)*(-D(333580)+ex(cpice)*ex(ti))+
+                    ex(10*rain)*D(4180)*ex(tr)-ex(10*sub)*D(2501000))/10000
+                external-=ex(nodes[-1][3])*ex(nodes[-1][-1])*ex(nodes[-1][8])
                 residual=(soil1-soil0)+(snow1-snow0)-external-snow_external
                 contact=-ex(g)*ex(nodes[0][8])
                 snow_residual=(snow1-snow0)+contact-snow_external
@@ -51,11 +56,24 @@ def read(body):
                 assert abs(ex(energy[7])-contact)<=D('1e-12')
                 for published,actual in zip(energy[:7],[soil0,soil1,snow0,snow1,external,snow_external,residual]):
                     assert abs(ex(published)-actual)<=D('1e-12'),(case,published,str(actual))
+                # Per-cell residuals independently verify actual internal transport.
+                cell_residuals=[]
+                for j,q in enumerate(nodes):
+                    dz,por,solid,cw,cg,w0,w1,t0,t1,gas_out,top,bottom=q
+                    stock0=ex(dz)*(ex(solid)+ex(cw)*ex(w0)+ex(cg)*(ex(por)-ex(w0)))*ex(t0)
+                    stock1=ex(dz)*(ex(solid)+ex(cw)*ex(w1)+ex(cg)*(ex(por)-ex(w1)))*ex(t1)
+                    left=contact if j==0 else ex(conductance[j-1])*(ex(nodes[j-1][8])-ex(t1))
+                    right=D(0) if j==len(nodes)-1 else ex(conductance[j])*(ex(t1)-ex(nodes[j+1][8]))
+                    incoming=D(0) if j==0 else ex(cw)*ex(top)*ex(nodes[j-1][8])
+                    net=left-right+incoming-ex(cw)*ex(bottom)*ex(t1)-ex(cg)*ex(gas_out)*ex(t1)
+                    cell_residuals.append(stock1-stock0-net)
+                assert max(map(abs,cell_residuals))<=D('1e-9')
                 result.update(independent_soil_residual_J_cm2=str(soil_residual),
                     independent_snow_residual_J_cm2=str(snow_residual),
                     independent_whole_residual_J_cm2=str(residual),
-                    actual_nonzero_internal_contact=case==1,
-                    analytic_temperature_max_error=max(abs(q[8]-1) for q in nodes))
+                    independent_cell_residuals_J_cm2=list(map(str,cell_residuals)),
+                    actual_nonzero_internal_contact=case in (1,33),
+                    analytic_temperature_max_error=max(abs(q[8]-t) for q,t in zip(nodes,expected_t)))
             reports.append(result)
         assert next(rows).strip()=='SOIL_SNOW27_INPUT_INVARIANCE_AND_REAL_PRODUCTION_RETRY_PASS'
         assert next(rows,None) is None
@@ -91,8 +109,8 @@ def run(output,opt):
     result=dict(status='LOCAL_COUPLED_INTERFACE_FULL_INVENTORY_AND_RETRY_PASS',actual_source=source,optimization=opt,
         compiler_sha256=H(compiler.read_bytes()),compiler_version=subprocess.check_output([str(compiler),'--version']).decode().splitlines()[0],
         sources=pins,commands=commands,objects={p.name:H(p.read_bytes()) for p in output.glob('*.o')},
-        binary_sha256=H(binary.read_bytes()),observations=reports,positive_component_cases=2,
-        refusal_cases=28,full_input_semantic_byte_and_shape_checks=30,exact_same_process_valid_retries=30,
+        binary_sha256=H(binary.read_bytes()),observations=reports,positive_component_cases=5,
+        refusal_cases=31,full_input_semantic_byte_and_shape_checks=36,exact_same_process_valid_retries=36,
         whole_snow_application_qualified=False,whole_SWAP_energy_qualified=False,canonical_admitted=False,
         historical_scientific_equivalence='NOT_QUALIFIED',old_model_periods_repeated=0,excluded_pair_actual_selections=0,
         wall_seconds=time.monotonic()-start)
