@@ -1,8 +1,12 @@
 # E24 — finite canopy-water heat contract, work in progress
 
-Status: implementation of the isolated finite-water leaf component only. No
-component, original Rutter application, native or canonical qualification is
-claimed yet. E22 Braden and E23 Gash remain closed bounded science, with actual
+Status: local O0/O2 isolated leaf and coupled finite-water components pass.
+Per variant the leaf has12 positive/24 refusal/36 exact retry controls; the
+coupling has15 positive/30 refusal/45 exact retry controls, including15 real
+late leaf refusals after a produced soil trial. Actual retained compiled20 dry
+and33 wet callers preserve their complete output bytes. These are manufactured
+component controls; original Rutter application, native and canonical
+qualification remain outstanding. E22 Braden and E23 Gash remain closed bounded science, with actual
 code/metadata admissions recorded in their own receipts. Global historical
 scientific equivalence remains NOT_QUALIFIED.
 
@@ -54,7 +58,10 @@ heat-state native cold equality. It needs a distinct native model identity;
 instantaneous profiles acquire no fictitious persistent heat state. Rutter's
 tiny-positive routing is a separate correction/control: E22 intentionally
 changed only instantaneous laws1/2. Current old-profile build compatibility
-must be completed and qualified before admitting this prototype.
+must be completed and qualified before admitting this prototype. The builder
+accepts only the exact coherent checked E24 source pair, compiles both changed
+units and records their real current producer. It cannot attach the old E22
+objects to a new E24 source identity.
 
 The original source archive/default release and closed owners stay preserved.
 This component's manufactured stock/forcing controls are not original-field
