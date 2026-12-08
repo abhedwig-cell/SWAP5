@@ -10,8 +10,8 @@ from app.soil_energy24 import original_project as model
 
 def run(output,bundle,provider,bottom=1,reused=None):
  assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],cwd=ROOT)
- changes=subprocess.check_output(['git','diff','--name-status',BASE,'HEAD'],cwd=ROOT).decode().splitlines();assert changes and all(row.startswith('A\t') and row.split('\t')[1].startswith(('tests/nomacro_energy25/','integration/nomacro-energy25/')) for row in changes)
- output.mkdir(exist_ok=False);start=time.monotonic();meta=json.loads((bundle/'BUILD.json').read_bytes());compiler=Path(shutil.which('gfortran'));gcc=Path(shutil.which('gcc'));pin=H(compiler.read_bytes());assert meta['compiler_sha256']==pin and meta['optimization']=='O2'
+ changes=subprocess.check_output(['git','diff','--name-status',BASE,'HEAD'],cwd=ROOT).decode().splitlines();assert changes and all(row.startswith('A\t') and (row.split('\t')[1].startswith(('tests/nomacro_energy25/','integration/nomacro-energy25/')) or row.split('\t')[1]=='.github/workflows/nomacro-energy25.yml') for row in changes)
+ output.mkdir(exist_ok=False);start=time.monotonic();meta=json.loads((bundle/'BUILD.json').read_bytes());compiler=Path(shutil.which('gfortran'));gcc=Path(shutil.which('gcc'));pin=H(compiler.read_bytes());assert meta['compiler_sha256']==pin and meta['optimization'] in ('O0','O2')
  for path,value in meta['sources'].items():assert H((ROOT/path).read_bytes())==value
  original=provider/'swap-obj/temperature.o';original_bytes=original.read_bytes();assert H(original_bytes)==meta['original_temperature_object_sha256']
  visible,visibility=(expose_elf if original_bytes.startswith(b'\x7fELF') else expose_coff)(original_bytes);(output/'original-temperature.o').write_bytes(original_bytes);(output/'visible-temperature.o').write_bytes(visible);(output/'VISIBILITY.json').write_text(json.dumps(visibility,indent=2)+'\n')
@@ -30,7 +30,7 @@ def run(output,bundle,provider,bottom=1,reused=None):
   for label in ('baseline','visible'):binaries[label]=reused/(label+'.exe');assert binaries[label].is_file()
  else:
   for label,temp,observer in [('baseline','original-temperature.o','stub.o'),('visible','visible-temperature.o','observer.o')]:
-   binary=output/(label+'.exe');cmd=[str(compiler),'-O2','-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature','-Wl,--wrap=__mod_integral_MOD_integral',str(output/'driver.o'),str(output/observer),*map(str,common),str(output/temp),str(provider/'ttutil-obj/libttutil.a'),'-o',str(binary)];command(cmd,'link-'+label);binaries[label]=binary
+   binary=output/(label+'.exe');cmd=[str(compiler),'-'+meta['optimization'],'-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature','-Wl,--wrap=__mod_integral_MOD_integral',str(output/'driver.o'),str(output/observer),*map(str,common),str(output/temp),str(provider/'ttutil-obj/libttutil.a'),'-o',str(binary)];command(cmd,'link-'+label);binaries[label]=binary
  binary_pins={k:H(p.read_bytes()) for k,p in binaries.items()};assert bottom in (1,2)
  config=output/'energy24.dat';config.write_text('ENERGY24_FINITE_RUTTER_WATER_SIMPLE_CROP_V1\n0\n15 12 10 8 7 9\n15 8\n0 80\n18\n',encoding='ascii');reports={}
  physical=['energy08-trace.txt','energy24-surface.txt','energy24-original-input.txt','energy24-inventory.txt','DIRECT_CONTROL_STATE.bin','DIRECT_CANOPY_HEAT.bin','CONTROL_VALUES.txt']
@@ -58,7 +58,7 @@ def run(output,bundle,provider,bottom=1,reused=None):
   reports[label]=report
  assert original.read_bytes()==original_bytes
  result=dict(status='PRIVATE_B1_WORKSPACE_BYTE_CHANGE_OBSERVED_WITH_EXACT_ACCEPTED_RETRY_AND_POISON_SAFE_OUTPUT_LOCAL',actual_method_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),baseline=BASE,reused_actual_energy24_bundle_source=meta['actual_source'],reused_actual_BUILD_sha256=H((bundle/'BUILD.json').read_bytes()),compiler_sha256=pin,C_observer_compiler_sha256=H(gcc.read_bytes()),reused_original_B1_object_sha256=H(original_bytes),visibility=visibility,driver_identity=driver_identity,helper_identity=helper_identity,observations=reports,strict_all_private_bytes_restored=False,accepted_physical_rollback_and_exact_retry=True,workspace_source_overwrite_before_use_not_yet_admitted=True,configuration_heap_table_values_not_exercised_if_unallocated=True,production_source_compiles=0,original_legacy_compiles=0,new_neutral_Fortran_callers_compiled=1,new_C_observer_or_stub_units_compiled=2,original_project_periods_executed=0,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',canonical_admitted=False,excluded_pair_actual_selections=0,wall_seconds=time.monotonic()-start)
- result.update(top_heat_boundary=1,bottom_heat_boundary=bottom,executed_binary_sha256=binary_pins)
+ result.update(top_heat_boundary=1,bottom_heat_boundary=bottom,executed_binary_sha256=binary_pins,reused_bridge_optimization=meta['optimization'],retained_original_donor_flags=meta['parent_BUILD']['identity']['donor_flags'])
  if reused:result.update(actual_binary_method_source=prior['actual_method_source'],reused_images_RESULT_sha256=H((reused/'RESULT.json').read_bytes()),new_neutral_Fortran_callers_compiled=0,new_C_observer_or_stub_units_compiled=0)
  assert all(H(p.read_bytes())==binary_pins[k] for k,p in binaries.items())
  (output/'COMMANDS.json').write_text(json.dumps(commands,indent=2)+'\n');(output/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k not in ('visibility','driver_identity','helper_identity','observations')}));return result
