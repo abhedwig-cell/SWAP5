@@ -16,7 +16,14 @@ from tests.nomacro_energy22.partition import query_source
 from app.soil_energy24.render_original import adapter
 from app.soil_energy24.render_interception import source as corrected_meteo
 HOSTS={'863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6':'Windows','3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e':'Ubuntu'}
-def blob(path):return subprocess.check_output(['git','cat-file','blob',SCI+':'+path],cwd=ROOT)
+SOURCE_CACHE={}
+def batch_source(names):
+ names=sorted(set(names)-set(SOURCE_CACHE));packed=subprocess.check_output(['git','cat-file','--batch'],input=''.join(SCI+':'+p+'\n' for p in names).encode(),cwd=ROOT);offset=0
+ for name in names:
+  end=packed.index(b'\n',offset);header=packed[offset:end].split();assert len(header)==3 and header[1]==b'blob';n=int(header[2]);offset=end+1;SOURCE_CACHE[name]=packed[offset:offset+n];offset+=n+1
+def blob(path):
+ if path not in SOURCE_CACHE:batch_source([path])
+ return SOURCE_CACHE[path]
 def pin_source(path,pin):
  b=blob(path);assert pin in {H(b),H(b.replace(b'\n',b'\r\n'))},path
 def read(body,artifact_id,sha,inspection):
@@ -26,6 +33,7 @@ def read(body,artifact_id,sha,inspection):
   assert report['actual_source']==source['actual_head']==build['actual_source']==app['actual_binary_source']==app['actual_reader_source']==rb['actual_reader_source']==rb['actual_binary_bundle_source']==cb['actual_source']==lf['actual_binary_producer']==state['actual_binary_producer']==rt['actual_source']==SCI
   for r in (report,build,app,rb,cb,lf,state,rt):assert r['compiler_sha256']==compiler and r['optimization']==opt
   assert report['status']=='ACTUAL_FINITE_RUTTER_COMPLETE_EXTERNAL_ENERGY_POSITIVE_STOCK_NATIVE_AND_REAL_B1_ROLLBACK_PASS' and report['old_qualified_model_periods_repeated']==0 and not report['whole_SWAP_energy_qualified'] and not report['canonical_admitted'] and not report['universal_private_water_crop_rollback_qualified']
+  roles=json.loads(z.read('native/INPUT_ROLES.json'));batch_source(list(build['sources'])+list(build['runtime_sources'])+[p for p,_ in build['parent_BUILD']['identity']['kernel_sources']]+['reference/swap-4.3.1/projects/1.hupselbrook/'+n for n in roles['original']])
   for path,pin in build['sources'].items():pin_source(path,pin)
   for path,pin in build['runtime_sources'].items():pin_source(path,pin)
   parent=build['parent_BUILD'];assert parent['identity']['compiler_sha256']==compiler and parent['identity']['kernel_flags'][0]==parent['identity']['donor_flags'][0]=='-'+opt
