@@ -5,8 +5,10 @@ Per variant the leaf has12 positive/24 refusal/36 exact retry controls; the
 coupling has15 positive/30 refusal/45 exact retry controls, including15 real
 late leaf refusals after a produced soil trial. Actual retained compiled20 dry
 and33 wet callers preserve their complete output bytes. These are manufactured
-component controls; original Rutter application, native and canonical
-qualification remain outstanding. E22 Braden and E23 Gash remain closed bounded science, with actual
+component controls. Local GNU16 O2 original Rutter mapping, complete external
+energy, positive-stock native continuation and actual B1 thermal refusal/retry
+also pass. Four current Windows/Ubuntu O0/O2 contexts are running; canonical
+qualification remains outstanding. E22 Braden and E23 Gash remain closed bounded science, with actual
 code/metadata admissions recorded in their own receipts. Global historical
 scientific equivalence remains NOT_QUALIFIED.
 
@@ -51,10 +53,23 @@ The zero-storage limit must match the admitted instantaneous entry exactly.
 Refusals publish no partial physical candidate, mutate no request bytes and
 must preserve an exact subsequent valid retry.
 
-The eventual original-project route needs a separate accepted canopy-water
-temperature, explicit initialization, genuine before/after-integral stock
-witnesses, post-B1 thermal/new-state rollback and full original SIACT plus new
-heat-state native cold equality. It needs a distinct native model identity;
+The original-project route owns a separate accepted canopy-water temperature,
+explicit initialization and genuine before/after-integral stock witnesses.
+The completed local fill/drain carrier has1226 primary steps and318 cold steps;
+the fork owns0.00035cm original water at13.392570976234554°C. Complete original
+result.end/macro.bin and every physical soil/skin/leaf/root/inventory suffix
+match exactly. The largest whole residual is1.085e-12J/cm² against the unchanged
+1e-9 gate. Its separate steady-wet carrier has1443 steps and609 stored-water
+steps. These labelled inputs are not measured field coefficients.
+
+Actual original B1 mutation is exercised separately: three refusals, including
+two late leaf refusals, preserve full thermal/input bytes and pending inventory
+and initial heat; accepted finite-heat retry matches the direct control. This
+manufactured transaction fixture does not claim to execute original integral.
+The real project carrier separately owns that observed original update. This
+bounded thermal transaction does not imply universal private crop/water rollback.
+
+The distinct native model identity isS5FW2401 with exactly8 additional bytes;
 instantaneous profiles acquire no fictitious persistent heat state. Rutter's
 tiny-positive routing is a separate correction/control: E22 intentionally
 changed only instantaneous laws1/2. Current old-profile build compatibility
@@ -63,9 +78,21 @@ accepts only the exact coherent checked E24 source pair, compiles both changed
 units and records their real current producer. It cannot attach the old E22
 objects to a new E24 source identity.
 
+The first original-project prototype refused2401 on the first emerged step:
+an instantaneous-only aintcdt==aintc check remained. Its original failure and
+accepted dormant prefix are retained. Rutter's actual evaporation belongs to
+crsflx_out; its distinct current mapping preserves original aintc unchanged.
+The first cold reader counted only incoming rain as wet activity and refused
+its activity assertion on a dry draining day; the completed model/cold bytes
+were reread after correcting the counter, without another model execution.
+Sixteen literal-original Rutter routing controls per O0/O2 retain seven genuine
+small-floor failures and nine byte-exact originally closed outputs. The named
+correction closes all16, changing no original Rutter reservoir equations.
+
 The original source archive/default release and closed owners stay preserved.
-This component's manufactured stock/forcing controls are not original-field
-or whole-project evidence. Finite soil+skin+canopy coupling, actual Rutter
-mapping, state persistence and full native qualification remain outstanding.
+The candidate was reconciled with actual canonical ddf0016abd58355020553e1738301700d71d5428.
+All290 actual compiled macro dependency sources remain literal; closed old
+owners are not replayed against a projected HEAD. Native cross-host byte
+equality and global application equivalence are not inferred.
 Tissue/chemical energy, complete snow energy and universal private water/crop
 rollback remain unqualified. SWTILL1/SWBOTB9 is excluded, including controls.
