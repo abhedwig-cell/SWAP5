@@ -114,6 +114,19 @@ allowance: accumulated date rounding is different from elapsed physical time.
 Day-end admission still requires the actual original flDayEnd and exact rounded
 day boundary. No mass or energy tolerance changes with this clock correction.
 
+Ubuntu exposed an actual physical day truncated by the original dtCrit rule:
+625 steps delivered 0.9999999993615116 day and only 0.5999999996169071 cm of
+the 0.6000000000000001 cm daily Snow export. This is a refusal, not PASS.
+The E28 composite therefore explicitly selects the existing separately hashed
+TIME-EVENT-CLOSURE-01 source correction: next proposal `dt+dtCrit > dtevent`
+selects the event interval just as original case1/2 do. Its original/corrected
+SHA256 values are 6d2a62db0ff1e3ea00693f7b39bdb36e1811ba79011f15feef5a656ddf3181b8
+and 7419088428e538da100a2c30c4b32f90fc2799d34f3336f4139cb55fb0f84f57.
+This changes selected numerical event clipping in the new explicit model;
+it is not a changed physical heat equation or a global B1 promotion. Original
+archives/provider objects and every default route remain literal. Actual Snow
+application and complete native qualification of this composition are required.
+
 Use a distinct version/model identity with the original required Snow stocks,
 accepted temperature, day/forcing position, combined-period origin, cumulative
 external energy and all owned pending/accepted heat state. Checkpoint only a

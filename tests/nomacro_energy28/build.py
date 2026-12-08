@@ -4,6 +4,7 @@ ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT));sy
 import daily_host,experimental_project
 from tests.nomacro_energy28 import render
 from app.soil_energy17.render import hydraulic
+from time_event_closure import source as event_source,metadata as event_metadata
 H=lambda b:hashlib.sha256(b).hexdigest()
 BASE='a1b92baadcd1df91963de3ce7c1afd7aa0061ab0'
 PHYSICS=['src/transaction/mod_transaction_reference.f90','src/solver/mod_soil_water_solver_contract.f90',
@@ -38,6 +39,12 @@ def build(recovered,case,output,opt):
     # This profile uses the literal generic strict-water receipt, not a rendered
     # lower-boundary variant. The factory compiles that source from APP directly.
     (output/'hybrid_step_budget.f90').write_bytes((ROOT/'app/hybrid_water/hybrid_step_budget.f90').read_bytes())
+    # Explicit selected numerical layer, already source-bound as the immutable
+    # TIME-EVENT-CLOSURE-01 correction. Do not silently relax the daily mass/
+    # energy/duration gates to accept the original DTCRIT-shortened day.
+    original_clock=(provider/'build/swap-selected/timecontrol.f90').read_bytes()
+    (output/'timecontrol.f90').write_bytes(event_source(original_clock))
+    changes['timecontrol']=event_metadata(original_clock)
     (output/'TRANSFORMATIONS.json').write_text(json.dumps(changes,indent=2)+'\n')
     flags=['-'+opt,'-ffree-line-length-none','-ffp-contract=off','-fcheck=all']
     includes=['-I',str(output),'-I',str(provider/'build/swap-obj'),'-I',str(provider/'build/ttutil-obj'),'-J',str(output)]
@@ -46,7 +53,10 @@ def build(recovered,case,output,opt):
         compiler_sha256=pin,optimization=opt,sources=sources,original_recovery_sha256=H((recovered/'REUSED.json').read_bytes()),
         original_recovery_provenance=old['provenance'],original_compiled_provider_source=old['original_compiled_source'],
         input_inventory=dict(experimental_project.inventory(case)),generated={p.name:H(p.read_bytes()) for p in output.glob('*.f90')},
-        old_model_periods_repeated=0,legacy_B1_sources_changed=False,whole_SWAP_energy_qualified=False)
+        old_model_periods_repeated=0,legacy_B1_source_archives_changed=False,
+        explicit_selected_TIME_EVENT_CLOSURE_01=event_metadata(original_clock),
+        original_project_time_step_descriptor=project.time_step_policy,
+        composite_numerical_policy='E28-original-day-seed-plus-explicit-TIME-EVENT-CLOSURE-01',whole_SWAP_energy_qualified=False)
     (output/'BEFORE_COMPILE.json').write_text(json.dumps(meta,indent=2)+'\n');commands=[]
     def command(cmd,label):
         commands.append(list(map(str,cmd)));q=subprocess.run(cmd,cwd=output,capture_output=True,timeout=60)
@@ -54,7 +64,7 @@ def build(recovered,case,output,opt):
         (output/'COMMANDS.json').write_text(json.dumps(commands,indent=2)+'\n')
         assert q.returncode==0,(label,q.returncode,q.stderr.decode(errors='replace'))
     for source in PHYSICS:command([str(compiler),*flags,*includes,'-c',str(ROOT/source)],pathlib.Path(source).stem)
-    generated=list(emitted['generated'])
+    generated=['timecontrol.f90',*emitted['generated']]
     for late in ('headcalc.f90','swap.f90','swap_main.f90'):generated.remove(late)
     generated+=['hybrid_step_budget.f90','swap.f90','headcalc.f90','swap_main.f90','original_temperature28.f90']
     reused={}
