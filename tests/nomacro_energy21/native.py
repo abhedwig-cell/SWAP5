@@ -11,11 +11,21 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 
 def observe(directory):
     maxima={k:D(0) for k in ('soil','skin','leaf','whole','root_mass')};count=0;active=0
+    original={};lines=iter((directory/'energy21-original-input.txt').read_text(encoding='ascii').splitlines());sequence=0
+    for line in lines:
+        h=line.split();assert h[0]=='ORIGINAL21_INPUT' and len(h)==8
+        sequence+=1;ct=int(next(lines));scalars=list(map(float,next(lines).split()));qr=list(map(float,next(lines).split()))
+        assert len(scalars)==12 and len(qr)==int(h[3]);original[sequence]=(h,ct,scalars,qr)
     with (directory/'energy21-surface.txt').open(encoding='ascii') as rows,localcontext() as ctx:
         ctx.prec=100;ex=D.from_float;cl=ex(4.18);cv=ex(1.819);latent=D(2501);limit=D('1e-9')
         for t,dt,c,r in frames(directory/'energy08-trace.txt'):
             header=next(rows).split();assert header[0]=='ENERGY21_SURFACE' and list(map(float,header[1:3]))==[t,dt]
             n=int(header[3]);v=list(map(float,next(rows).split()));roots=list(map(float,next(rows).split()));assert n==len(c['dz'])==len(roots) and len(v)==16
+            h,ct,scalars,qr=original[int(header[4])]
+            assert list(map(float,h[1:3]))==[t,dt] and int(h[3])==n and ct==1 and h[6:] == ['1','T']
+            assert 0<=int(h[5])<=2 and scalars[1:7]==[0.]*6
+            assert scalars[7]>0 and 1e-6<scalars[8]<1-1e-6 and scalars[9]==.5*(scalars[10]+scalars[11])
+            assert roots==[value*dt for value in qr] and v[12]==scalars[0]*dt
             Qs,Hs,Ta,K,R,Tr,Es,O,Ts,Ql,Hl,Tl,E,reported,lo,hi=map(ex,v)
             x=list(map(ex,roots));temp=list(map(ex,r['temperature']));assert all(lo<=a<=hi for a in temp+[Tl])
             assert c['reference']==0 and c['water_cp']==4.18 and c['heat_into'][0]==c['gas_face'][0]==0
@@ -61,7 +71,13 @@ def prepare(output,opt,energy12=False):
     # Original fixed irrigation is only January5, outside the new May window.
     # Explicitly disable that unused schedule for this manufactured dry control.
     text,n=re.subn(r'(?mi)^([ \t]*SWIRFIX[ \t]*=[ \t]*)1(?=[ \t!\r\n])',r'\g<1>0',text);assert n==1
-    p.write_text(text,encoding='cp1252');p=case/'283.met';lines=p.read_text(encoding='cp1252').splitlines();changed=0
+    p.write_text(text,encoding='cp1252')
+    # Original SWGERM2 delays emergence by an actual soil-temperature sum.
+    # Select original supported SWGERM0 for this explicit already-emerged
+    # coupling control; no new development or energy coefficients are invented.
+    p=case/'maize.crp';s=p.read_text(encoding='cp1252')
+    s,n=re.subn(r'(?mi)^([ \t]*SWGERM[ \t]*=[ \t]*)2(?=[ \t!\r\n])',r'\g<1>0',s);assert n==1
+    p.write_text(s,encoding='cp1252');p=case/'283.met';lines=p.read_text(encoding='cp1252').splitlines();changed=0
     for i,line in enumerate(lines):
         row=line.split(',')
         if len(row)==12 and row[3]=='2002' and row[2]=='05' and row[1] in ('01','02'):
@@ -69,8 +85,8 @@ def prepare(output,opt,energy12=False):
     assert changed==2;p.write_text('\n'.join(lines)+'\n',encoding='cp1252')
     forcing=output/'energy21.dat';forcing.write_text('ENERGY21_DRY_SIMPLE_CROP_V1\n0\n15 12 10 8 7 9\n15 8\n0 80\n',encoding='ascii')
     model.preflight(case,forcing)
-    after={p.name:H(p.read_bytes()) for p in case.iterdir() if p.is_file()};assert {n for n in before if before[n]!=after[n]}=={'swap.swp','283.met'}
-    roles=dict(role='New explicit warm dry May active simple-crop coupling control, not measured field/historical equivalence',original=before,controlled=after,changes='TSTART May1/TEND May3; SWIRFIX0 explicitly disables unused January5 schedule; only May1/2 meteorology warm dry; original SWCROP1/calendar/soil/crop parameters unchanged; caloric range0..80 explicitly manufactured',forcing_sha256=H(forcing.read_bytes()),provider_provenance=provenance,recovered_members=recovered,excluded_pair_actual_selections=0)
+    after={p.name:H(p.read_bytes()) for p in case.iterdir() if p.is_file()};assert {n for n in before if before[n]!=after[n]}=={'swap.swp','283.met','maize.crp'}
+    roles=dict(role='New explicit warm dry May already-emerged simple-crop coupling control, not measured field/historical equivalence',original=before,controlled=after,changes='TSTART May1/TEND May3; SWIRFIX0 disables unused January5 schedule; original supported maize SWGERM0 selects already-emerged control instead of SWGERM2; only May1/2 meteorology warm dry; original calendar/soil and all numerical crop coefficients retained; caloric range0..80 explicitly manufactured',forcing_sha256=H(forcing.read_bytes()),provider_provenance=provenance,recovered_members=recovered,excluded_pair_actual_selections=0)
     (output/'INPUT_ROLES.json').write_text(json.dumps(roles,indent=2)+'\n',encoding='utf8')
     cmd=[sys.executable,'-B',str(ROOT/'tools/solute/run_original_project.py'),'--project',str(case),'--reference-work',str(reference),'--build-only','--kernel-opt',opt,'--donor-opt',opt,'--output',str(output/'parent')]
     q=subprocess.run(cmd,cwd=ROOT,capture_output=True,timeout=240);(output/'parent-build.stdout').write_bytes(q.stdout);(output/'parent-build.stderr').write_bytes(q.stderr);(output/'PARENT_COMMAND.json').write_text(json.dumps(cmd,indent=2)+'\n',encoding='utf8');assert q.returncode==0,(q.stdout[-2000:],q.stderr[-2000:])

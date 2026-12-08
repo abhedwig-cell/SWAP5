@@ -25,8 +25,10 @@ actual B1 thermal arrays, boundary values and table cursors before returning a
 refusal; a valid same-process retry must match a direct trial. This is a thermal
 transaction claim, not universal private water/crop rollback.
 
-The planned new short May Hupsel carrier retains original soil/crop inputs and
-labels its warm/dry weather and explicit caloric range as manufactured coupling
+The planned new short May Hupsel carrier retains original soil/crop coefficients,
+selects original supported SWGERM0 for an already-emerged control and SWIRFIX0
+to disable the unused January5 irrigation schedule, and labels those selections,
+its warm/dry weather and explicit caloric range as manufactured coupling
 controls, never measured field energy or historical equivalence. Full native
 day-2 hot/cold bytes and independent per-step inventories are still required.
 Until actual original and both native hosts/optimizations pass and code is

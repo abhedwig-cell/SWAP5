@@ -10,6 +10,7 @@ module mod_original_surface21
  integer,parameter,public::E21_DOMAIN=2101,E21_WATER=2102,E21_CONFIGURATION=2103
  real(real64),save::caloric_range(2)=0d0
  logical,save::configured=.false.
+ integer,save::input_trace=0,input_trial_sequence=0
  public::configure_surface21,trial_original_surface21,write_surface21
 contains
  subroutine configure_surface21(temperature_range)
@@ -24,7 +25,7 @@ contains
   use mod_meteo,only:swdivide,lat,alt,altw,alth,angstroma,angstromb,fwind,tmn,tmx,hum,win,nraidt,grai,aintcdt,aintc,wfrac
   use atmosphere_interface,only:tav,rad
   use plant_interface,only:fl_cropemergence,vcover,lai,cofab,albedo,rsc,rsw,fco2tra,swcf,ch,sw_inter,icrop,croptype
-  use variables,only:daynr,rsoil,dt,pond,pondm1,runon,runots,reva,epd,qrot
+  use variables,only:daynr,rsoil,dt,pond,pondm1,runon,runots,reva,epd,qrot,t1900
   use mod_re_global,only:qrosum
   use mod_irrigation,only:nird
   use mod_pmdirect_swetr0_process,only:pmdirect_swetr0_weather_t,pmdirect_swetr0_site_t,pmdirect_swetr0_canopy_t
@@ -38,6 +39,21 @@ contains
   integer::n
   f=bare_surface15_forcing_t();result=soil_canopy20_result_t();atmosphere=0d0;status=E21_CONFIGURATION
   if(.not.configured)return
+  ! Read-only original inputs: independent observers can bind both original
+  ! scalar/vector water owners and distinguish actual dormant/wet refusals.
+  if(input_trace==0)open(newunit=input_trace,file='energy21-original-input.txt',status='new',action='write')
+  input_trial_sequence=input_trial_sequence+1
+  n=0;if(allocated(r%material))n=size(r%material)
+  write(input_trace,'(a,2(1x,es26.17e3),4(1x,i0),1x,l1)')'ORIGINAL21_INPUT', &
+   t1900,dt,n,icrop,sw_inter,merge(1,0,fl_cropemergence),fl_cropemergence
+  if(icrop>=1.and.icrop<=size(croptype))then
+   write(input_trace,'(i0)')croptype(icrop)
+  else
+   write(input_trace,'(i0)')-1
+  end if
+  write(input_trace,'(*(es26.17e3,1x))')qrosum,aintcdt,aintc,wfrac,pond,pondm1,epd,lai,vcover,tav,tmn,tmx
+  if(n>0.and.n<=size(qrot))write(input_trace,'(*(es26.17e3,1x))')qrot(1:n)
+  flush(input_trace)
   status=E21_DOMAIN
   if(swetr/=0.or.swmetdetail/=0.or.swdivide/=1)return
   if(icrop<1.or.icrop>size(croptype))return
@@ -92,7 +108,7 @@ contains
   integer::n
   if(.not.result%produced)error stop 'Refused Energy21 result cannot be published'
   n=size(result%soil%temperature)
-  write(unit,'(a,2(1x,es26.17e3),1x,i0)')'ENERGY21_SURFACE',time,step,n
+  write(unit,'(a,2(1x,es26.17e3),2(1x,i0))')'ENERGY21_SURFACE',time,step,n,input_trial_sequence
   write(unit,'(*(es26.17e3,1x))')f%radiation,f%air_contact,f%air_temperature,f%soil_contact, &
    f%rain,f%rain_temperature,f%evaporation,f%runoff,result%skin_temperature, &
    result%net(2)*step/1d4,result%contact(2)*step*86400d0/1d4,result%leaf%leaf_temperature, &
