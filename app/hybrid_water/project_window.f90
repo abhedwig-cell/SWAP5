@@ -1,0 +1,147 @@
+! File-project host for the existing FMR production application. One planned day.
+program swap5_project_window
+ use,intrinsic::iso_fortran_env,only:int64,real64
+ use mod_fmr_project_sources
+ use mod_fmr_macropore_public_input08,only:PUBLIC08_COLUMN_ID
+ use mod_fmr_macropore_v5_input_mapping
+ use mod_fmr_production_application_bootstrap
+ use mod_fmr_serialized_multiswap_runtime,only:fmr_serialized_column_result_t
+ use mod_fmr_serialized_reference_backend,only:fmr_b110_physical_state_t,fmr_b110_physical_forcing_t,fmr_b110_boesten_macropore_state_t
+ use mod_transaction_reference,only:transaction_state_t
+ use mod_kernel_transactions,only:kernel_committed_state_t,kernel_result_t
+ use mod_fmr_runtime_core,only:fmr_logical_column_t,FMR_BACKEND_SERIALIZED_REFERENCE
+ use mod_fmr_macropore_surface_restart_file
+ use solute_column_context,only:initialize_column_context
+ use MOD_grid,only:legacy_z=>z,legacy_distance=>disnod
+ implicit none
+ type(fmr_project_sources_t)::sources
+ type(fmr_production_application_config_t)::config
+ type(fmr_production_application_bootstrap_t)::app
+ type(fmr_serialized_column_result_t),allocatable::results(:)
+ type(fmr_b110_physical_forcing_t)::forcing
+ type(mapped_v5_water_input_t)::material
+ type(kernel_committed_state_t)::owner
+ type(kernel_result_t)::event
+ type(fmr_logical_column_t)::column
+ class(transaction_state_t),allocatable::view
+ character(2048)::directory,input,output
+ character(64)::word
+ integer(int64)::material_id
+ real(real64)::t0,start,target,until,next_time,dt,previous,before,after,ins,outs
+ real(real64)::stocks0(4),stocks1(4)
+ integer::s,j,limit,copy_status
+ logical::ok
+ call get_command_argument(1,directory);call get_command_argument(2,input);call get_command_argument(3,output)
+ call get_command_argument(4,word);read(word,*,iostat=s)material_id;call require(s==0,'material identity')
+ call get_command_argument(5,word);read(word,*,iostat=s)target;call require(s==0,'planned job endpoint')
+ call sources%initialize(trim(directory),material_id,config,s);call require(s==0,'complete original project sources')
+ call read_source_bound_v5_material(trim(directory)//'/material.bin',material_id,material,s);call require(s==0,'immutable material')
+ column%column_id=PUBLIC08_COLUMN_ID;column%template_id=config%tiles(1)%template%template_id
+ column%parameter_ref=1;column%state_handle=1;column%forcing_handle=1;column%backend_id=FMR_BACKEND_SERIALIZED_REFERENCE
+ if(trim(input)=='-')then
+  t0=0d0
+ else
+  call read_fmr_certified_macropore_surface_restart(trim(input),column,config%tiles(1)%template, &
+   material_id,config%tiles(1)%parameters%macropore,owner,s,config%tiles(1)%parameters)
+  call require(s==0,'complete own native import')
+  call owner%current_time(t0,ok);call require(ok,'accepted input clock')
+  call bind_initial_owner()
+ endif
+ call require(t0==anint(t0).and.target==t0+1d0.and.target<=sources%last_day(),'one predeclared original day')
+ call initialize_column_context(config%tiles(1)%parameters%dz)
+ legacy_z=config%tiles(1)%parameters%z;legacy_distance(:size(legacy_z))=config%tiles(1)%parameters%node_distance
+ if(trim(input)=='-')then
+  call app%initialize(config,s)
+ else
+  call app%initialize(config,s,[owner])
+ endif
+ call require(s==0.and.app%ready(),'existing production application')
+ call app%copy_committed_for_crop(1,owner,s);call require(s==0,'actual initial owner')
+ call publish(trim(output)//'-initial.bin');call inventory(stocks0)
+ before=sum(stocks0);previous=before;ins=0d0;outs=0d0;start=t0;dt=material%values(3)
+ if(t0==0d0)then
+  forcing=config%tiles(1)%base_forcing;until=dt
+ else
+  call sources%propose(owner,forcing,until,s);call require(s==0,'actual daily source proposal')
+ endif
+ limit=ceiling((target-t0)/config%tiles(1)%parameters%min_step_duration)+1
+ do j=1,limit
+  if(t0==until)then
+   call sources%propose(owner,forcing,until,s);call require(s==0,'next original source window')
+  endif
+  next_time=min(target,until,t0+dt)
+  if(abs(min(target,until)-next_time)<=64d0*epsilon(1d0)*max(1d0,abs(target)))next_time=min(target,until)
+  call app%run_standalone_with_forcing(t0,next_time,[forcing],results,s)
+  if(allocated(results))then
+   if(size(results)>0)print *,'PROJECT_INTERVAL',j,t0,next_time,s,results(1)%solver_headcalc_calls, &
+    results(1)%solver_rejections,results(1)%temporal_rejections,results(1)%mass_rejections,results(1)%mass%residual
+  endif
+  if(s/=0)then
+   call app%copy_committed_for_crop(1,owner,copy_status)
+   if(copy_status==0)call publish(trim(output)//'-retained.bin')
+  endif
+  call require(s==0.and.allocated(results),'accepted complete interval')
+  call require(size(results)==1,'one project tile')
+  call require(results(1)%completed.and.results(1)%committed.and.results(1)%mass%complete,'complete committed receipt')
+  call require(abs(results(1)%mass%residual)<=1d-9,'unchanged interval mass gate')
+  call app%copy_committed_for_crop(1,owner,s);call require(s==0,'owned accepted state')
+  call inventory(stocks1);after=sum(stocks1)
+  call require(abs(after-previous-results(1)%mass%storage_change)<=1d-10,'independent owned stock increment')
+  ins=ins+results(1)%mass%total_in;outs=outs+results(1)%mass%total_out
+  call require(abs(after-before-ins+outs)<=1d-9,'complete independent daily balance')
+  previous=after;t0=next_time
+  if(t0==target)exit
+ enddo
+ call require(t0==target,'whole planned day completed')
+ if(sources%harvest_due(target))then
+  call app%run_canopy_capacity_event(1,0d0,target,event,s)
+  call require(s==0.and.event%completed.and.event%mass%complete,'actual certified harvest endpoint')
+  call app%copy_committed_for_crop(1,owner,s);call require(s==0,'own postharvest state')
+  call inventory(stocks1);after=sum(stocks1)
+  call require(abs(after-previous-event%mass%storage_change)<=1d-10,'independent actual canopy export')
+  ins=ins+event%mass%total_in;outs=outs+event%mass%total_out
+  print *,'PROJECT_HARVEST',target,event%mass%total_in,event%mass%total_out
+ endif
+ call require(abs(after-before-ins+outs)<=1d-9,'complete day and endpoint balance')
+ call publish(trim(output));call app%close(s);call require(s==0,'release existing production runtime')
+ print *,'PROJECT_INVENTORY',start,target,stocks0,stocks1,ins,outs,after-before-ins+outs
+ print *,'PROJECT_DAY_COMPLETE',target,j
+contains
+ subroutine require(condition,message)
+  logical,intent(in)::condition
+  character(*),intent(in)::message
+  if(.not.condition)then;print *,'PROJECT_REFUSAL ',message;error stop 1;endif
+ end subroutine
+ subroutine bind_initial_owner()
+  config%initial_time=t0;call owner%snapshot(view,ok);call require(ok,'imported full physical view')
+  select type(q=>view)
+  type is(fmr_b110_boesten_macropore_state_t)
+   config%tiles(1)%initial_state=q%fmr_b110_physical_state_t
+   config%tiles(1)%initial_boesten_spev=q%boesten_evaporation%spev
+   config%tiles(1)%initial_boesten_saev=q%boesten_evaporation%saev
+   config%tiles(1)%initial_rutter_canopy_storage_cm=q%rutter%canopy_storage()
+  class default
+   error stop 'unexpected complete project carrier'
+  end select
+  deallocate(view)
+ end subroutine
+ subroutine publish(path)
+  character(*),intent(in)::path
+  call write_fmr_certified_macropore_surface_restart(path,column,config%tiles(1)%template,material_id, &
+   config%tiles(1)%parameters%macropore,owner,s)
+  call require(s==0,'complete immutable native publication')
+ end subroutine
+ subroutine inventory(stocks)
+  real(real64),intent(out)::stocks(4)
+  class(transaction_state_t),allocatable::q
+  logical::found
+  call owner%snapshot(q,found);call require(found,'independent complete stock view')
+  select type(p=>q)
+  class is(fmr_b110_physical_state_t)
+   stocks=[sum(p%water_content*config%tiles(1)%parameters%dz*config%tiles(1)%parameters%macropore%matrix_area_fraction), &
+    sum(p%macropore%water_domain_cp),p%ponding_depth,p%rutter%canopy_storage()]
+  class default
+   error stop 'unexpected inventory carrier'
+  end select
+ end subroutine
+end program
