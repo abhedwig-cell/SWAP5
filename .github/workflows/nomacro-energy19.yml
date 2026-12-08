@@ -1,0 +1,40 @@
+name: Nonmacro Energy19 actual canopy ownership
+on:
+  push:
+    branches: [codex/nomacro-energy19-science]
+jobs:
+  qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/reference/
+            !/integration/*/RAW/
+            !/integration/*/AUDIT/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native compiler availability
+        shell: bash
+        run: gfortran --version
+      - name: Actual changed components and original reference
+        shell: bash
+        run: python tests/nomacro_energy19/portable.py --opt ${{ matrix.opt }} --output "${{ runner.temp }}/energy19"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ENERGY19-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/energy19
+          if-no-files-found: error
