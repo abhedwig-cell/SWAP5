@@ -133,13 +133,14 @@ program event_state26
   if(loss==0d0.and.owner_bytes()/=before)error stop 'zero event changed owner'
  endif
  if(loss>0d0)then
-  before=owner_bytes()
+  before=owner_bytes();caller_before=trial_bytes(completed)
   if(saved%delayed)then
    call finish_export26(2d0,0d0,completed,status)
   else
    call commit_export26(saved,final_stock,status)
   endif
   call refused(status,E26_EXPORT,before)
+  if(trial_bytes(completed)/=caller_before)error stop 'duplicate event mutated caller result'
  endif
  call report(completed,final_stock)
  if(loss>0d0)then
