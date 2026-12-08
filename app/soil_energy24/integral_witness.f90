@@ -9,6 +9,7 @@ subroutine energy24_integral(task)bind(C,name='__wrap___mod_integral_MOD_integra
  integer(c_int),intent(in)::task
  real(real64)::before
  integer::status
+ integer,save::trace=0
  character(8)::selection
  interface
   subroutine original_integral(task)bind(C,name='__real___mod_integral_MOD_integral')
@@ -23,5 +24,9 @@ subroutine energy24_integral(task)bind(C,name='__wrap___mod_integral_MOD_integra
  before=sicact
  call original_integral(task)
  call observe_inventory24(t1900,dt,before,sicact,crsflx_in,crsflx_out,siccaploss,siccap,status)
+ if(trace==0)open(newunit=trace,file='energy24-inventory.txt',status='new',action='write')
+ write(trace,'(a,8(1x,es26.17e3),1x,i0)')'INVENTORY24', &
+  t1900,dt,before,sicact,crsflx_in,crsflx_out,siccaploss,siccap,status
+ flush(trace)
  if(status/=0)error stop 'Energy24 unowned or overlapping original interception-stock update'
 end subroutine
