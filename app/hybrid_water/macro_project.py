@@ -7,6 +7,20 @@ from macro_public08 import prepare
 from fortran_build import build
 from native_inventory import read_native
 ROOT=Path(__file__).resolve().parents[2];MODEL='MACRO_V5_ANDELST_WATER';H=lambda b:hashlib.sha256(b).hexdigest()
+
+def atomic_json(path,value):
+ path=Path(path);temporary=path.with_name(path.name+'.pending')
+ with temporary.open('x',encoding='utf-8')as f:
+  json.dump(value,f,indent=2,allow_nan=False);f.write('\n');f.flush();os.fsync(f.fileno())
+ os.replace(temporary,path)
+
+def new_output(path,*inputs):
+ path=Path(path).resolve()
+ if path.exists()or path==ROOT or ROOT in path.parents:raise ValueError('New external output directory required')
+ for item in inputs:
+  source=Path(item).resolve()
+  if path==source or path in source.parents or source in path.parents:raise ValueError('Output overlaps a live input')
+ return path
 def crop_packet(data,name,material_id):
  swp=data['swap.swp'].decode('cp1252');crop=data[name+'.crp'].decode('cp1252');bbc=data['swap.bbc'].decode('cp1252');drain=data['swap.dra'].decode('cp1252')
  if scalar(crop,'IDEV')!=1:raise ValueError('Public macro water profile requires original IDEV1')
@@ -50,16 +64,20 @@ def verify_bundle(bundle):
  if H(json.dumps(dict(project=project,executable=b['executable_sha256'],host=r['host_sources']),sort_keys=True).encode())!=r['binding']:raise ValueError('Application binding differs')
  return r,exe
 def make_bundle(directory,input,opt,reuse=None):
- directory=Path(directory).resolve()
- if directory.exists():raise ValueError('Application build output must be new')
+ directory=new_output(directory,input)
  project=prepare_project(input,directory/'input');b=build(directory/'native-build',opt,reuse)
  names=['tools/solute/run_water.py']+['app/hybrid_water/'+n for n in('macro_project.py','native_inventory.py','fortran_build.py','macro_public08.py','macro_v5_mapping.py','macro_v5_envelope07.json')]
  host={n:H((ROOT/n).read_bytes())for n in names};r=dict(model=MODEL,project=project,build=b,host_sources=host);r['binding']=H(json.dumps(dict(project=project,executable=b['executable_sha256'],host=host),sort_keys=True).encode());(directory/'APPLICATION.json').write_text(json.dumps(r,indent=2)+'\n');return r
-def checkpoint(path,native,record):
+def checkpoint(path,native,record,replace=False):
  payload=native.read_bytes();record=dict(record,native_sha256=H(payload))
- with zipfile.ZipFile(path,'x',compression=zipfile.ZIP_DEFLATED)as z:z.writestr('native.bin',payload);z.writestr('record.json',json.dumps(record,sort_keys=True)+'\n')
+ path=Path(path)
+ if path.exists()and not replace:raise ValueError('Checkpoint already exists')
+ temporary=path.with_name(path.name+'.pending')
+ with zipfile.ZipFile(temporary,'x',compression=zipfile.ZIP_DEFLATED)as z:z.writestr('native.bin',payload);z.writestr('record.json',json.dumps(record,sort_keys=True,allow_nan=False)+'\n')
+ with temporary.open('rb')as f:os.fsync(f.fileno())
+ os.replace(temporary,path)
 def run_application(bundle,output,days=None,restart=None,checkpoints=()):
- meta,exe=verify_bundle(bundle);bundle=Path(bundle).resolve();output=Path(output).resolve();last=meta['project']['complete_days']if days is None else days
+ meta,exe=verify_bundle(bundle);bundle=Path(bundle).resolve();output=new_output(output,bundle,*([restart]if restart else[]));last=meta['project']['complete_days']if days is None else days
  if not 1<=last<=meta['project']['complete_days']:raise ValueError('Requested endpoint is outside original period')
  record=dict(binding=meta['binding'],day=0,origin_stock_cm=None,total_in_cm=0.0,total_out_cm=0.0,rows=[]);native=None;payload=None
  if restart:
@@ -73,7 +91,7 @@ def run_application(bundle,output,days=None,restart=None,checkpoints=()):
   if type(record['day'])is not int or state['clock']!=record['day']:raise ValueError('Restart physical/output clocks differ')
   total_in=0.0;total_out=0.0;previous=None;origin=record['origin_stock_cm']
   for i,row in enumerate(record['rows'],1):
-   if row['day']!=i or not all(math.isfinite(x)for x in[*row['stocks_start_cm'],*row['stocks_end_cm'],row['in_cm'],row['out_cm']]):raise ValueError('Invalid accepted output history')
+   if row['day']!=i or len(row['stocks_start_cm'])!=4 or len(row['stocks_end_cm'])!=4 or not all(math.isfinite(x)for x in[*row['stocks_start_cm'],*row['stocks_end_cm'],row['in_cm'],row['out_cm']]):raise ValueError('Invalid accepted output history')
    if previous is not None and row['stocks_start_cm']!=previous:raise ValueError('Interrupted stock history')
    if i==1 and sum(row['stocks_start_cm'])!=origin:raise ValueError('Wrong original-initial history')
    total_in+=row['in_cm'];total_out+=row['out_cm'];res=sum(row['stocks_end_cm'])-sum(row['stocks_start_cm'])-row['in_cm']+row['out_cm'];cum=sum(row['stocks_end_cm'])-origin-total_in+total_out
@@ -83,7 +101,17 @@ def run_application(bundle,output,days=None,restart=None,checkpoints=()):
  output.mkdir(parents=True,exist_ok=False)
  if payload is not None:native=output/'imported-native.bin';native.write_bytes(payload)
  result=dict(model=MODEL,status='RUNNING',requested_days=last,accepted_day=record['day'],binding=meta['binding'],native_limit_seconds=20,day_routes=[])
- def persist():(output/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n')
+ def persist():atomic_json(output/'RESULT.json',result)
+ def publish_row(row):
+  with(output/'daily.jsonl').open('a')as f:f.write(json.dumps(row,allow_nan=False)+'\n')
+  flat=dict(day=row['day'],revision=row['revision'],**{name+'_start_cm':row['stocks_start_cm'][i]for i,name in enumerate(('matrix','macropore','pond','canopy'))},**{name+'_end_cm':row['stocks_end_cm'][i]for i,name in enumerate(('matrix','macropore','pond','canopy'))},in_cm=row['in_cm'],out_cm=row['out_cm'],independent_residual_cm=row['independent_residual_cm'],cumulative_residual_cm=row['cumulative_residual_cm'])
+  csv_path=output/'daily.csv';fresh=not csv_path.exists()
+  with csv_path.open('a',newline='')as f:
+   writer=csv.DictWriter(f,fieldnames=list(flat))
+   if fresh:writer.writeheader()
+   writer.writerow(flat)
+ for row in record['rows']:publish_row(row)
+ if native is not None:checkpoint(output/'latest-accepted.zip',native,record)
  persist()
  for day in range(record['day']+1,last+1):
   work=output/('day-'+str(day).zfill(4));work.mkdir();target=work/'native.bin';argv=[str(exe),str(bundle/'input/native-input'),str(native)if native else'-',str(target),str(meta['project']['material_id']),str(day)];start=time.monotonic()
@@ -93,9 +121,11 @@ def run_application(bundle,output,days=None,restart=None,checkpoints=()):
   c.update(seconds=time.monotonic()-start,day=day,deadline_includes_process_creation=True,limit_seconds=20);(work/'stdout').write_bytes(stdout);(work/'stderr').write_bytes(stderr);result['day_routes'].append(c)
   if c['censored']or c['returncode']!=0 or c['seconds']>20:result['status']='NATIVE_CENSORED'if c['censored']else'NATIVE_REFUSED';persist();return result
   old=read_native((work/'native.bin-initial.bin').read_bytes(),material);new=read_native(target.read_bytes(),material)
+  if native is not None and old['sha256']!=H(native.read_bytes()):raise ValueError('Imported owner changed before the first solve')
   lines=re.findall(r'PROJECT_INVENTORY\s+([^\r\n]+)',stdout.decode());
   if len(lines)!=1:raise ValueError('Missing complete daily inventory')
   values=list(map(float,lines[0].split()));t0,t1=values[:2];before,after=values[2:6],values[6:10];ins,outs,reported=values[10:13]
+  if len(values)!=13 or not all(math.isfinite(x)for x in values):raise ValueError('Invalid daily flux or stock receipt')
   if t0!=day-1 or t1!=day or old['clock']!=t0 or new['clock']!=t1 or any(abs(x-y)>1e-10 for x,y in zip(before,old['stocks_cm']))or any(abs(x-y)>1e-10 for x,y in zip(after,new['stocks_cm'])):raise ValueError('Native and daily ledger mismatch')
   residual=new['stock_cm']-old['stock_cm']-ins+outs
   if abs(residual)>1e-9:raise ValueError('Independent day balance failed')
@@ -103,13 +133,8 @@ def run_application(bundle,output,days=None,restart=None,checkpoints=()):
   record['total_in_cm']+=ins;record['total_out_cm']+=outs;cumulative=new['stock_cm']-record['origin_stock_cm']-record['total_in_cm']+record['total_out_cm']
   if abs(cumulative)>1e-9:raise ValueError('Independent original-initial balance failed')
   row=dict(day=day,revision=new['revision'],stocks_start_cm=old['stocks_cm'],stocks_end_cm=new['stocks_cm'],in_cm=ins,out_cm=outs,independent_residual_cm=residual,cumulative_residual_cm=cumulative,native_sha256=new['sha256']);record['rows'].append(row);record['day']=day;native=target
-  with(output/'daily.jsonl').open('a')as f:f.write(json.dumps(row)+'\n')
-  flat=dict(day=day,revision=new['revision'],**{name+'_start_cm':old['stocks_cm'][i]for i,name in enumerate(('matrix','macropore','pond','canopy'))},**{name+'_end_cm':new['stocks_cm'][i]for i,name in enumerate(('matrix','macropore','pond','canopy'))},in_cm=ins,out_cm=outs,independent_residual_cm=residual,cumulative_residual_cm=cumulative)
-  csv_path=output/'daily.csv';fresh=not csv_path.exists()
-  with csv_path.open('a',newline='')as f:
-   writer=csv.DictWriter(f,fieldnames=list(flat))
-   if fresh:writer.writeheader()
-   writer.writerow(flat)
+  publish_row(row)
+  checkpoint(output/'latest-accepted.zip',native,record,replace=True)
   if day in checkpoints:checkpoint(output/('accepted-day-'+str(day)+'.zip'),native,record)
   result.update(accepted_day=day,maximum_day_residual_cm=max(abs(x['independent_residual_cm'])for x in record['rows']),maximum_cumulative_residual_cm=max(abs(x['cumulative_residual_cm'])for x in record['rows']),final_native_sha256=new['sha256']);persist();print(json.dumps(dict(accepted_day=day,cumulative_residual_cm=cumulative,native_seconds=c['seconds'])),flush=True)
  result['status']='FULL_ORIGINAL_PERIOD_COMPLETED'if last==meta['project']['complete_days']else'EXPLICIT_PREFIX_COMPLETED';persist();return result
