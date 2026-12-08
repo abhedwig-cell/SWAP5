@@ -51,16 +51,22 @@ def native_state(path):
  return struct.unpack_from('=d',body,28)[0],struct.unpack('=d',body[-8:])[0]
 
 def read_events(directory):
- rows=(directory/'energy26-export.txt').read_text(encoding='ascii').splitlines();events=[];pending=None
+ rows=(directory/'energy26-export.txt').read_text(encoding='ascii').splitlines();events=[];pending=None;crop={}
  with localcontext() as ctx:
   ctx.prec=100;ex=D.from_float;cl=ex(4.18)
   for line in rows:
    h=line.split()
    if h[0]=='STAGED26':assert pending is None;pending=list(map(float,h[1:]));assert len(pending)==5
    elif h[0]=='NATIVE26':assert pending is None,'Native publication/read during uncompleted loss event'
-   elif h[0]=='CROP26':continue
+   elif h[0]=='CROP26':
+    assert len(h)==11;task=int(h[1]);assert task in (1,2,3,4)
+    crop[task]=(list(map(float,h[3:9])),h[9:11])
    else:
     assert h[0]=='EXPORT26' and len(h)==11 and int(h[2])==1;kind=int(h[1]);time,a,seen,b,loss,t,q,reported=map(float,h[3:]);assert kind in (1,2)
+    assert crop[3][0][0]==crop[4][0][0]==time
+    observed,flags=crop[4];assert observed[3]==seen and observed[5]==loss
+    assert (kind==2)==(flags==['F','T'])
+    assert abs((a-crop[3][0][3])-crop[3][0][5])<=1e-10
     if kind==2:assert pending==[time,a,seen,loss,t] and b==0;pending=None
     else:assert pending is None and b==seen
     da,db,dl,dt,dq=map(ex,[a,b,loss,t,q]);mass=da-db-dl;expected=cl*dl*dt;residual=cl*(db-da)*dt+dq
