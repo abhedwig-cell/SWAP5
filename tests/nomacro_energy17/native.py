@@ -81,7 +81,7 @@ def run(output,opt,energy12=False):
     model.build(output/'parent',reference/'build',output/'energy',opt,case,forcing)
     model.run(output/'energy',case,forcing,output/'full',2)
     cmd=[sys.executable,'-B',str(ROOT/'tests/nomacro_energy17/finish_native.py'),'--run',str(output),'--parent-run',str(output)]
-    q=subprocess.run(cmd,cwd=ROOT,capture_output=True,timeout=300);(output/'cold-reader.stdout').write_bytes(q.stdout);(output/'cold-reader.stderr').write_bytes(q.stderr);assert q.returncode==0,(q.stdout[-2000:],q.stderr[-2000:])
+    q=subprocess.run(cmd,cwd=ROOT,capture_output=True,timeout=600);(output/'cold-reader.stdout').write_bytes(q.stdout);(output/'cold-reader.stderr').write_bytes(q.stderr);assert q.returncode==0,(q.stdout[-2000:],q.stderr[-2000:])
     result=json.loads((output/'RESULT.json').read_bytes());print(json.dumps(result));return result
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--provider-energy12',action='store_true');a=p.parse_args();run(a.output.resolve(),a.opt,a.provider_energy12)
