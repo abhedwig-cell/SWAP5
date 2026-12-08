@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[2]
 def load(name,path):
  spec=importlib.util.spec_from_file_location(name,ROOT/path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
 source=load('macro_release06_source_owner','tests/macro_release06/source.py')
-SEAL='0000000000000000000000000000000000000000'
+SEAL='4a4ba11d2080cc40e08c585ab198d1e59b006d20'
 METADATA={'integration/macro-release06/'+n for n in('STATUS.json','CONTINUATION_STATE.json','RECOVERY.md','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json')}|source.STATUS
 def publication_dependencies_unchanged():source.check();return True
 def verify(output):
