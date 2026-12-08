@@ -1,12 +1,12 @@
 {
   "work_unit": "SWAP5-NOMACRO-ENERGY28",
   "baseline": "a1b92baadcd1df91963de3ce7c1afd7aa0061ab0",
-  "status": "BOUNDED_COMPLETE_DAY_G0_SNOW_SOIL_ENERGY_FOUR_NATIVE_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+  "status": "BOUNDED_COMPLETE_DAY_G0_SNOW_SOIL_ENERGY_QUALIFIED_AND_CANONICAL_ADMITTED",
   "implementation_class": "EXPLICIT_NEW_COUPLED_ENERGY_MODEL_NOT_B1_BUGFIX",
   "implemented": true,
   "tested": true,
   "qualified": true,
-  "canonical_admitted": false,
+  "canonical_admitted": true,
   "source_only_audit_completed": true,
   "accepted_B1_12_source_manifest": "5bab54598c3519c1b1f2f313431ba0947f39c9673eb1fbc7eec719477f9f2d0e",
   "B1_snow_and_temperature_byte_identical_to_B0": true,
@@ -17,7 +17,7 @@
   "historical_scientific_equivalence": "NOT_QUALIFIED",
   "old_qualified_periods_repeated": 0,
   "excluded_pair_actual_selections": 0,
-  "next_action": "Actual new composed owner at C, genuine GitHub S and canonical M plus original CI source HTTP; then four-file factual metadata only. Continue root migration goal after bounded admission.",
+  "next_action": "Bounded code admission is complete; preserve factual metadata C/S/M separately, then continue remaining broader scientific/migration qualification. Root task remains active.",
   "first_application_snow_coefficient_preserved": 0.3,
   "first_application_initial_snow_cm_preserved": 22,
   "first_application_prescribed_heat_J_m2_day": 2001480,
@@ -53,5 +53,10 @@
   "selected_existing_event_closure_numerical_correction_justified": true,
   "global_B1_reference_promoted": false,
   "source_admission_compiler_executions": 0,
-  "source_admission_model_executions": 0
+  "source_admission_model_executions": 0,
+  "actual_code_admission_PR": 1926,
+  "actual_code_admission_M": "ac0c25a3cf5bcc7328e8a509aa67a6144298c3c3",
+  "actual_code_source_tree": "83a113102e82c42500764fa44b6e21d607a0ed27",
+  "admission_data": "652040ee0f512f8b0d47c60eb5218c29696a5c13",
+  "actual_C_genuine_S_M_source_and_original_CI_HTTP_pass": true
 }
