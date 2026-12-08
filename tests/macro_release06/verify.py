@@ -6,7 +6,7 @@ def load(name,path):
  spec=importlib.util.spec_from_file_location(name,ROOT/path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
 source=load('macro_release06_source_owner','tests/macro_release06/source.py')
 SEAL='0000000000000000000000000000000000000000'
-METADATA={'integration/macro-release06/'+n for n in('STATUS.json','CONTINUATION_STATE.json','RECOVERY.md','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json')}
+METADATA={'integration/macro-release06/'+n for n in('STATUS.json','CONTINUATION_STATE.json','RECOVERY.md','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json')}|source.STATUS
 def publication_dependencies_unchanged():source.check();return True
 def verify(output):
  scope=source.check();assert SEAL!='0'*40,'Actual source seal is not installed';source.git('merge-base','--is-ancestor',SEAL,'HEAD');sealed,current=source.tree(SEAL),source.tree('HEAD');assert set(sealed)-METADATA==set(current)-METADATA

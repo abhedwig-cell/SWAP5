@@ -1,10 +1,10 @@
 # Public macropore v5 water application
 
-## Candidate scope
+## Selected profile
 
-This full-project route is implemented on `codex/macro-release06`; canonical
-admission and the complete-period qualification remain pending. Current authority
-is `integration/macro-release06/STATUS.json`, not this usage example.
+This full-project route has complete bounded application qualification on Windows
+and Ubuntu with O0/O2. Current code admission and readiness authority is
+`integration/macro-release06/STATUS.json` and its actual admission receipt.
 
 The explicit `MACRO_V5_ANDELST_WATER` profile reads the registered original
 Andelst project and selects the hydraulic-potential-wall-v5 water formulation.
@@ -23,8 +23,8 @@ projects instead of silently assigning them Andelst parameters.
 ## Build and run
 
 Use the source checkout containing the selected implementation, Python3.13
-and a qualified gfortran compiler on PATH. Windows qualification currently uses
-gfortran16.2.0; Ubuntu qualification is pending. SWAP5developers allocate all
+and a qualified gfortran compiler on PATH. The measured Windows compiler is
+gfortran16.2.0; Ubuntu uses gfortran13.3.0. SWAP5developers allocate all
 output with the shared storage tool. Choose fresh output directories outside
 the checkout and OneDrive. Existing output directories are never overwritten.
 
