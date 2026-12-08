@@ -58,6 +58,9 @@ def prepare(output,opt,energy12=False):
     p=case/'swap.swp';text=p.read_text(encoding='cp1252')
     for key,date in [('TSTART','2002-05-01'),('TEND','2002-05-03')]:
         text,n=re.subn(r'(?mi)^([ \t]*'+key+r'[ \t]*=[ \t]*)\d{4}-\d{2}-\d{2}',lambda m:m[1]+date,text);assert n==1
+    # Original fixed irrigation is only January5, outside the new May window.
+    # Explicitly disable that unused schedule for this manufactured dry control.
+    text,n=re.subn(r'(?mi)^([ \t]*SWIRFIX[ \t]*=[ \t]*)1(?=[ \t!\r\n])',r'\g<1>0',text);assert n==1
     p.write_text(text,encoding='cp1252');p=case/'283.met';lines=p.read_text(encoding='cp1252').splitlines();changed=0
     for i,line in enumerate(lines):
         row=line.split(',')
@@ -67,7 +70,7 @@ def prepare(output,opt,energy12=False):
     forcing=output/'energy21.dat';forcing.write_text('ENERGY21_DRY_SIMPLE_CROP_V1\n0\n15 12 10 8 7 9\n15 8\n0 80\n',encoding='ascii')
     model.preflight(case,forcing)
     after={p.name:H(p.read_bytes()) for p in case.iterdir() if p.is_file()};assert {n for n in before if before[n]!=after[n]}=={'swap.swp','283.met'}
-    roles=dict(role='New explicit warm dry May active simple-crop coupling control, not measured field/historical equivalence',original=before,controlled=after,changes='TSTART May1/TEND May3; only May1/2 meteorology warm dry; original SWCROP1/calendar/soil/crop parameters unchanged; caloric range0..80 explicitly manufactured',forcing_sha256=H(forcing.read_bytes()),provider_provenance=provenance,recovered_members=recovered,excluded_pair_actual_selections=0)
+    roles=dict(role='New explicit warm dry May active simple-crop coupling control, not measured field/historical equivalence',original=before,controlled=after,changes='TSTART May1/TEND May3; SWIRFIX0 explicitly disables unused January5 schedule; only May1/2 meteorology warm dry; original SWCROP1/calendar/soil/crop parameters unchanged; caloric range0..80 explicitly manufactured',forcing_sha256=H(forcing.read_bytes()),provider_provenance=provenance,recovered_members=recovered,excluded_pair_actual_selections=0)
     (output/'INPUT_ROLES.json').write_text(json.dumps(roles,indent=2)+'\n',encoding='utf8')
     cmd=[sys.executable,'-B',str(ROOT/'tools/solute/run_original_project.py'),'--project',str(case),'--reference-work',str(reference),'--build-only','--kernel-opt',opt,'--donor-opt',opt,'--output',str(output/'parent')]
     q=subprocess.run(cmd,cwd=ROOT,capture_output=True,timeout=240);(output/'parent-build.stdout').write_bytes(q.stdout);(output/'parent-build.stderr').write_bytes(q.stderr);(output/'PARENT_COMMAND.json').write_text(json.dumps(cmd,indent=2)+'\n',encoding='utf8');assert q.returncode==0,(q.stdout[-2000:],q.stderr[-2000:])
