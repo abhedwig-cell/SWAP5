@@ -77,7 +77,7 @@ contains
   if(sw_inter==0.and.fl_cropemergence)return
   if(any(.not.ieee_is_finite([aintcdt,aintc,wfrac,graidt,gird,nraidt,nird])))return
   if(any([aintcdt,aintc,wfrac,graidt,gird,nraidt,nird]<0d0).or.wfrac>1d0)return
-  if(aintcdt/=aintc)return
+  ! Rutter owns crsflx_in/out; aintc belongs to the instantaneous laws.
   if(graidt/=grai)return
   ! Fresh gross/net/interception volume check, never a balancing remainder.
   water_error=(graidt+gird-nraidt-nird-aintcdt)*dt

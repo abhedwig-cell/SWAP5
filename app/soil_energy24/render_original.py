@@ -20,6 +20,7 @@ def surface():
  add('2201,E24_WATER=2202,E24_CONFIGURATION=2203','2401,E24_WATER=2402,E24_CONFIGURATION=2403')
  add(' implicit none',' use mod_canopy_state24,only:inventory24,commit_inventory24\n implicit none')
  add('wet_trace(6)','wet_trace(12)')
+ add('  if(aintcdt/=aintc)return','  ! Rutter owns crsflx_in/out; aintc belongs to the instantaneous laws.')
  add('public::configure_surface24,trial_original_surface24,write_surface24','public::configure_surface24,trial_original_surface24,write_surface24,accept_surface24')
  add('ch,sw_inter,icrop,croptype','ch,sw_inter,icrop,croptype,sicact,crsflx_in,crsflx_out,siccaploss')
  add('real(real64)::water_error,water_scale','real(real64)::water_error,water_scale,stock0,stock1,initial_t,intercepted,vapor\n  integer::witness')
