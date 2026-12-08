@@ -42,7 +42,9 @@ def main(body):
 def native(body):
     return transform(body,[
       ('    subroutine hybrid_macro_checkpoint(restoring, clock, old_step, canopy_stock)\n      use MOD_grid, only: numnod',
-       '    subroutine hybrid_macro_checkpoint(restoring, clock, old_step, canopy_stock)\n      use MOD_grid, only: numnod\n      use mod_original_snow_energy28,only:native28',1),
+       '    subroutine hybrid_macro_checkpoint(restoring, clock, old_step, canopy_stock)\n      use MOD_grid, only: numnod\n      use mod_original_snow_energy28,only:native28,precheck_native28',1),
       ('S5ITW001','S5EW2801',2),
+      ("        open(newunit=unit,file='macro.bin',access='stream',form='unformatted',status='new',action='write')",
+       "        call precheck_native28(clock)\n        open(newunit=unit,file='macro.bin',access='stream',form='unformatted',status='new',action='write')",1),
       ('        call hybrid_output_calendar_checkpoint(unit,.true.)','        call hybrid_output_calendar_checkpoint(unit,.true.)\n        call native28(unit,.true.,clock)',1),
       ('        call hybrid_output_calendar_checkpoint(unit,.false.)','        call hybrid_output_calendar_checkpoint(unit,.false.)\n        call native28(unit,.false.,clock)',1)])

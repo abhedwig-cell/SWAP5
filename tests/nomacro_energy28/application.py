@@ -16,7 +16,7 @@ def binding_for(bundle,case,forcing):
         donor_sha256=meta['donor_sha256'],kernel_sha256=meta['kernel_sha256']),
       energy_model='original-daily-isothermal-snow-warm-soil-energy28-v1',forcing_sha256=H(forcing.read_bytes()))
     return identity
-def run(bundle,case,forcing,output,days,restart=None,restart_day=0):
+def run(bundle,case,forcing,output,days,restart=None,restart_day=0,*,probe_late_day=0):
     assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],cwd=ROOT)
     identity=binding_for(bundle,case,forcing)
     output.mkdir(exist_ok=False)
@@ -25,7 +25,8 @@ def run(bundle,case,forcing,output,days,restart=None,restart_day=0):
     if restart:
         origin=output/'origin';receipt=host.verify_checkpoint(restart,restart_day,identity,origin)
     env=dict(SWAP5_ENERGY08='1',SWAP5_ENERGY16='0',SWAP5_ENERGY08_CONFIG=str(forcing),
-      SWAP5_ENERGY28_CONFIG=str(forcing),SWAP5_ENERGY28_BINDING=H(json.dumps(identity,sort_keys=True,separators=(',',':')).encode()))
+      SWAP5_ENERGY28_CONFIG=str(forcing),SWAP5_ENERGY28_BINDING=H(json.dumps(identity,sort_keys=True,separators=(',',':')).encode()),
+      SWAP5_ENERGY28_PROBE_LATE_DAY=str(probe_late_day) if probe_late_day else '')
     previous={k:os.environ.get(k) for k in env};os.environ.update(env)
     rows=[];start=time.monotonic()
     try:
@@ -40,7 +41,7 @@ def run(bundle,case,forcing,output,days,restart=None,restart_day=0):
             runner.close()
     except Exception as error:
         result=dict(status='ACTUAL_APPLICATION_FAILURE_NO_QUALIFICATION',error_type=type(error).__name__,error=str(error),accepted_days=len(rows),start_day=restart_day,end_day=days,
-          actual_runtime_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),whole_SWAP_energy_qualified=False)
+          actual_runtime_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),diagnostic_late_day=probe_late_day,whole_SWAP_energy_qualified=False)
         (output/'EXECUTION.json').write_text(json.dumps(result,indent=2)+'\n');raise
     finally:
         for key,value in previous.items():

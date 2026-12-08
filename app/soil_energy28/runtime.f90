@@ -9,7 +9,7 @@ module mod_original_snow_energy28
  use mod_soil_energy08
  implicit none
  private
- public::seed28,snow28,step28,finish28,native28
+ public::seed28,snow28,step28,finish28,native28,precheck_native28
  type accepted28_t
   logical::ready=.false.
   integer::days=0
@@ -32,7 +32,7 @@ module mod_original_snow_energy28
  type(snow_caloric18_inputs_t),save::caloric
  real(real128),save::elapsed=0,soil_in=0,top_water=0,soil_start=0
  real(real64),allocatable,save::step_water(:),step_temperature(:)
- integer,save::steps=0,trace=0
+ integer,save::steps=0,trace=0,diagnostic_late_day=0
  contains
  subroutine configure28()
   character(2048)::path
@@ -77,6 +77,14 @@ module mod_original_snow_energy28
   read(u,'(a)',iostat=ios)header
   if(.not.is_iostat_end(ios))error stop 'E28 trailing forcing'
   close(u);configured=.true.
+  ! Test-only disturbance of an uncommitted caloric candidate, not forcing.
+  ! It cannot produce an accepted day and does not change the immutable model
+  ! binding. A clean worker with the same binary/forcing restores native state.
+  call get_environment_variable('SWAP5_ENERGY28_PROBE_LATE_DAY',header,status=ios)
+  if(ios==0.and.len_trim(header)>0)then
+   read(header,*,iostat=ios)diagnostic_late_day
+   if(ios/=0.or.diagnostic_late_day<1.or.diagnostic_late_day>n)error stop 'E28 invalid diagnostic day'
+  endif
  end subroutine
 
  subroutine seed28()
@@ -84,7 +92,7 @@ module mod_original_snow_energy28
   use mod_snow,only:ssnow,slw
   use mod_soiltemperature,only:tsoil
   use variables,only:theta,t1900
-  real(real128)::u
+  real(real128)::u,balance
   call configure28()
   call physical_stock28(theta(1:numnod),tsoil(1:numnod),u)
   if(accepted%ready)then
@@ -93,6 +101,9 @@ module mod_original_snow_energy28
    if(size(accepted%water)/=numnod)error stop 'E28 imported shape mismatch'
    if(any(accepted%water/=theta(1:numnod)).or.any(accepted%temperature/=tsoil(1:numnod))) &
     error stop 'E28 imported physical soil mismatch'
+   balance=u-accepted%soil_origin-accepted%soil_external-accepted%snow_external-accepted%snow_origin &
+    -333580.0_real128*real(10d0*(ssnow-slw),real128)/10000
+   if(.not.ieee_is_finite(balance).or.abs(balance)>real(E08_ENERGY_LIMIT,real128))error stop 'E28 imported whole period ledger'
   else
    if(ssnow<=slw.or.slw<0d0)error stop 'E28 positive initial ice required'
    accepted%ready=.true.;accepted%origin=t1900;accepted%clock=t1900
@@ -211,6 +222,7 @@ module mod_original_snow_energy28
   use variables,only:theta,pond,runots
   real(real64),intent(in)::clock
   type(snow_phase_energy18_result_t)::s
+  type(snow_caloric18_inputs_t)::caloric_candidate
   type(accepted28_t)::candidate
   real(real128)::soil_final,snow_final,snow_heat,day_residual,period_residual
   if(.not.pending.or.steps<1)error stop 'E28 missing actual daily work'
@@ -219,11 +231,13 @@ module mod_original_snow_energy28
   if(any(theta(1:numnod)/=step_water).or.any(tsoil(1:numnod)/=step_temperature))error stop 'E28 final actual soil join'
   if(pond/=0d0.or.runots/=0d0)error stop 'E28 pond/runoff not admitted'
   if(abs(top_water-real(phase%liquid_export_cm,real128))>1e-12_real128)error stop 'E28 melt delivered once to soil'
-  call evaluate_snow_phase_energy18(parameters,prior,forcing,accepted%clock,clock,caloric,s)
+  caloric_candidate=caloric
+  if(accepted%days+1==diagnostic_late_day)caloric_candidate%external_heat_j_m2=caloric_candidate%external_heat_j_m2+1d0
+  call evaluate_snow_phase_energy18(parameters,prior,forcing,accepted%clock,clock,caloric_candidate,s)
   if(trace==0)open(newunit=trace,file='energy28-days.txt',status='new',action='write')
   write(trace,'(a,2(1x,i0),*(1x,es46.35e4))')'E28_OBSERVED_DAY',accepted%days+1,steps, &
    clock,prior%snow_water_storage,prior%liquid_water_storage,ssnow,slw,phase%ice_melt_cm,phase%liquid_export_cm, &
-   real(top_water,real64),real(elapsed,real64),caloric%external_heat_j_m2
+   real(top_water,real64),real(elapsed,real64),caloric_candidate%external_heat_j_m2
   flush(trace)
   if(.not.s%admissible)error stop 'E28 late Snow caloric refusal after actual thermal work'
   if(s%observed_state%snow_water_storage/=ssnow.or.s%observed_state%liquid_water_storage/=slw)error stop 'E28 caloric observation join'
@@ -243,6 +257,11 @@ module mod_original_snow_energy28
   candidate%snow=ssnow;candidate%liquid=slw;candidate%water=step_water;candidate%temperature=step_temperature
   candidate%soil_external=candidate%soil_external+soil_in;candidate%snow_external=candidate%snow_external+snow_heat
   accepted=candidate;pending=.false.
+ end subroutine
+
+ subroutine precheck_native28(clock)
+  real(real64),intent(in)::clock
+  if(.not.accepted%ready.or.pending.or.accepted%clock/=clock)error stop 'E28 native requires accepted closed day before opening writer'
  end subroutine
 
  subroutine native28(unit,restoring,clock)
@@ -271,7 +290,7 @@ module mod_original_snow_energy28
    if(any(.not.ieee_is_finite(candidate%water)).or.any(.not.ieee_is_finite(candidate%temperature)))error stop 'E28 native physical finite'
    candidate%ready=.true.;accepted=candidate;pending=.false.
   else
-   if(.not.accepted%ready.or.pending.or.accepted%clock/=clock)error stop 'E28 native requires accepted closed day'
+   call precheck_native28(clock)
    write(unit)'S5SE2801',binding,size(accepted%water),accepted%days,accepted%origin,accepted%clock, &
     accepted%snow,accepted%liquid,accepted%soil_origin,accepted%snow_origin,accepted%soil_external,accepted%snow_external
    write(unit)accepted%water,accepted%temperature
