@@ -12,7 +12,7 @@ def entries(ref):
   if item:
    header,path=item.split(b'\t');result[path.decode()]=header.decode()
  return result
-p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args();head=git('rev-parse','HEAD').decode().strip();old=entries(BASE);current=entries(head)
+p=argparse.ArgumentParser();p.add_argument('--output',type=Path);a=p.parse_args();head=git('rev-parse','HEAD').decode().strip();old=entries(BASE);current=entries(head)
 runtime='src/runtime/mod_fmr_serialized_multiswap_runtime.f90';launcher='tools/solute/run_water.py'
 added={'app/hybrid_water/fortran_build.py','app/hybrid_water/macro_project.py','app/hybrid_water/native_inventory.py','app/hybrid_water/project_window.f90','src/adapter/mod_fmr_project_sources.f90'}
 assert current.keys()-old.keys()==added and not old.keys()-current.keys()
@@ -35,4 +35,5 @@ for path,oid in zip(present,queries):
  observed.append(path)
 assert cursor==len(batch)
 r=dict(scope='Exact original-body inverse and unchanged dependency proof; not execution of historical owners at a forged HEAD, and not full model PASS.',baseline=BASE,actual_head=head,existing_source_paths=len(old),unchanged_existing_paths=len(old)-2,changed_existing_paths=sorted(changed),new_paths=sorted(added),runtime_exact_three_chunk_inverse=True,normal_launcher_exact_three_line_inverse=True,nonmacro_new_trace_branch_inactive='parameters%macropore_active is false; allocatable output defaults unallocated, proven by actual O0/O2macro-off control.',all_other_SRC_app_sources_identical=True,materialized_source_paths_checked=len(observed),fresh_full_named_nonmacro_periods_selected=False,selection_reason='No changed physical/numerical expression in the nonmacro path; actual changed-interface macro-off bootstrap versus direct kernel and inactive-field check selected. Existing full named release evidence is inherited only with its original receipt identities.',canonical_admitted=False)
-a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r))
+if a.output:a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(r,indent=2)+'\n')
+print(json.dumps(r))
