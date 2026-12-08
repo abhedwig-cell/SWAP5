@@ -19,12 +19,14 @@ subroutine energy14_try_temperature(task,trial_status)
  use mod_swap_base,only:swcalt,swmacro
  use mod_snow,only:ssnow
  use mod_frost,only:rfcp
- use variables,only:theta,thetm1,thetas,t1900,dt,q,qrot,qimmob
+ use variables,only:theta,thetm1,thetas,t1900,dt,q,qtop,qrot,qimmob
  use mod_drain,only:qdra,nrlevs
  use mod_irrigation,only:qssdi
  use mod_linear_mixture_sensible_storage,only:initialize_linear_mixture_sensible_storage_parameters,LMSS_OK
  use mod_soil_energy08
  use mod_soil_energy08_packet
+ use mod_original_surface16,only:trial_original_surface16,E16_DOMAIN
+ use mod_bare_surface_energy15,only:bare_surface15_forcing_t,bare_surface15_result_t
  use mod_restricted_soil_temperature,only:soil_temperature_parameters_t, &
   initialize_soil_temperature_parameters,evaluate_soil_temperature_material,SOIL_TEMP_OK
  implicit none
@@ -35,6 +37,9 @@ subroutine energy14_try_temperature(task,trial_status)
  integer::saved_qtop,saved_tetop_pos,saved_tebot_pos
  type(soil_energy08_request_t)::r
  type(soil_energy08_result_t)::result
+ type(bare_surface15_forcing_t)::surface_forcing
+ type(bare_surface15_result_t)::surface_result
+ real(real64)::surface_atmosphere(3),surface_contact
  type(soil_temperature_parameters_t)::thermal_material
  real(real64)::old(numnod),solid,incoming,root_in,drain_in,irrig_in,change
  real(real64)::heat_flux
@@ -45,7 +50,8 @@ subroutine energy14_try_temperature(task,trial_status)
  integer,save::boundary_trace=0
  integer,save::bottom_trace=0
  integer,save::constraint_trace=0
- logical,save::configured=.false.,enabled=.false.
+ logical,save::configured=.false.,enabled=.false.,surface_enabled=.false.
+ integer,save::surface_trace=0
  integer::i,unit,ios,status
  integer::heat_cursor
  integer::bottom_cursor
@@ -62,13 +68,21 @@ subroutine energy14_try_temperature(task,trial_status)
  if(.not.configured)then
   call get_environment_variable('SWAP5_ENERGY08',selection)
   enabled=trim(selection)=='1';configured=.true.
+  call get_environment_variable('SWAP5_ENERGY16',selection)
+  surface_enabled=trim(selection)=='1'
+  if(surface_enabled.and..not.enabled)error stop 'Energy16 requires explicit Energy08 bridge selection'
   if(enabled)then
    call get_environment_variable('SWAP5_ENERGY08_CONFIG',path,status=ios)
    if(ios/=0.or.len_trim(path)==0)error stop 'Explicit energy08 forcing contract is required'
    open(newunit=unit,file=trim(path),status='old',action='read',iostat=ios)
    if(ios/=0)error stop 'Energy08 forcing contract cannot be opened'
    read(unit,'(a)',iostat=ios)header
-   if(ios/=0.or.trim(header)/='ENERGY08_LOCAL_DISPLACEMENT_V1')error stop 'Unknown energy08 forcing model'
+   if(ios/=0)error stop 'Missing explicit energy forcing model'
+   if(surface_enabled)then
+    if(trim(header)/='ENERGY16_BARE_SURFACE_V1')error stop 'Energy16 requires its explicit gross-inlet forcing model'
+   else
+    if(trim(header)/='ENERGY08_LOCAL_DISPLACEMENT_V1')error stop 'Unknown energy08 forcing model'
+   end if
    read(unit,*,iostat=ios)boundary_mode
    if(ios/=0.or.(boundary_mode/=0.and.boundary_mode/=1))error stop 'Energy08 boundary mode must be explicit'
    read(unit,*,iostat=ios)donor_t
@@ -98,6 +112,9 @@ subroutine energy14_try_temperature(task,trial_status)
  if(task/=2)then
   if(boundary_mode==1.and.(task==1.or.task==11))tetop=reservoir_t(1)
   return
+ end if
+ if(surface_enabled.and.(swtopbhea/=1.or.boundary_mode/=0))then
+  trial_status=E16_DOMAIN;exit thermal_trial
  end if
  if(abs(ssnow)>0d0.or.any(rfcp(1:numnod)/=1d0).or.any(qimmob(1:numnod)/=0d0)) &
   then
@@ -183,7 +200,27 @@ subroutine energy14_try_temperature(task,trial_status)
   if(incoming>0d0)r%water_source_t(i)=(drain_in*donor_t(5)+root_in*donor_t(4)+irrig_in*donor_t(3))/incoming
   change=dz(i)*(theta(i)-thetm1(i));r%gas_in(i)=max(-change,0d0);r%gas_out(i)=max(change,0d0)
  end do
- if(swtopbhea==4)then
+ if(surface_enabled)then
+  ! headcalc owns qtop at the surface. fluxes reconstructs q(1) backwards
+  ! from cell inventories and the lower boundary; accumulated roundoff there
+  ! is not a second atmospheric water exchange. Preserve both original fields.
+  r%water_face(1)=-qtop*dt
+  surface_contact=r%contact(1);r%contact(1)=0d0
+  call trial_original_surface16(r,donor_t(1),surface_contact,surface_forcing,surface_result,surface_atmosphere,status)
+  if(status/=0.or..not.surface_result%produced)then
+   ! Refused worker diagnostics are not an accepted trace or a balancing flux.
+   if(surface_forcing%forcing_available)write(*,'(a,i0,8(1x,es26.17e3))')'ENERGY16_REJECTED_SURFACE ',status, &
+    t1900,dt,r%water_face(1),surface_forcing%rain,surface_forcing%evaporation,surface_forcing%runoff, &
+    surface_forcing%rain-r%water_face(1)-surface_forcing%evaporation-surface_forcing%runoff,surface_forcing%air_temperature
+   trial_status=status;if(trial_status==0)trial_status=E14_RESULT
+   exit thermal_trial
+  end if
+  result=surface_result%soil
+  ! Existing soil trace owns the actual physical boundary Ts after the coupled
+  ! solve; the separate surface trace owns radiation and gross phase enthalpies.
+  r%contact(1)=surface_contact;r%contact_t(1)=surface_result%surface_temperature
+  r%water_boundary_t(1)=surface_result%surface_temperature
+ else if(swtopbhea==4)then
   call trial_soil_energy08(r,result,top_node_temperature_c=constraint_temperature)
   if(result%produced)then
    if(.not.result%top_temperature_constrained.or.result%top_reaction_energy/=result%conductive_energy(1)) &
@@ -201,7 +238,9 @@ subroutine energy14_try_temperature(task,trial_status)
   exit thermal_trial
  end if
  tsoil(1:numnod)=result%temperature
- if(swtopbhea==3)then
+ if(surface_enabled)then
+  tetop=surface_result%surface_temperature
+ else if(swtopbhea==3)then
   tetop=tsoil(1)+heat_flux*0.5d0*dz(1)/heacon(1)
   if(.not.ieee_is_finite(tetop))then
    trial_status=E14_CACHE;exit thermal_trial
@@ -222,6 +261,16 @@ subroutine energy14_try_temperature(task,trial_status)
  if(trace==0)open(newunit=trace,file='energy08-trace.txt',status='new',action='write')
  write(trace,'(a,2(1x,es26.17e3))')'ENERGY08_STEP',t1900,dt
  call write_energy08_request(trace,r);call write_energy08_result(trace,result);flush(trace)
+ if(surface_enabled)then
+  if(surface_trace==0)open(newunit=surface_trace,file='energy16-surface.txt',status='new',action='write')
+  write(surface_trace,'(a,20(1x,es26.17e3))')'ENERGY16_SURFACE',t1900,dt,surface_atmosphere, &
+   surface_forcing%radiation,surface_forcing%air_contact,surface_forcing%soil_contact, &
+   surface_forcing%rain,surface_forcing%rain_temperature,surface_forcing%evaporation,surface_forcing%runoff, &
+   surface_result%surface_temperature,surface_result%air_energy,surface_result%rain_energy, &
+   surface_result%vapor_energy,surface_result%runoff_energy,surface_result%surface_mass_residual, &
+   surface_result%surface_energy_residual,surface_result%combined_energy_residual
+  flush(surface_trace)
+ end if
  if(swtopbhea==4)then
   if(constraint_trace==0)open(newunit=constraint_trace,file='energy12-constraint.txt',status='new',action='write')
   write(constraint_trace,'(a,10(1x,es26.17e3),2(1x,i0))')'ENERGY12_CONSTRAINT', &

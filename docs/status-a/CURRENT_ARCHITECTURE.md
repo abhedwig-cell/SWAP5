@@ -1,5 +1,23 @@
 # SWAP5 Status-A current architecture
 
+## Explicit atmosphere and surface ownership (2026-12-08)
+
+[Energy15](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy15/CONTRACT.md)
+eliminates a massless bare-soil skin algebraically into the same E08/reference
+thermal solve. Radiation, sensible air exchange, actual evaporation, gross liquid
+inlet enthalpy and runoff are explicit. It adds no second temperature solver.
+
+The [Energy16 contract](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy16/CONTRACT.md)
+connects actual original daily meteorology and water behind an explicit model
+header/selection. Existing Penman entries retain their signatures and delegate
+to the same calculation as new read-only forcing queries. At the surface,
+headcalc qtop owns the external water boundary; fluxes q(1) is reconstructed
+backwards from storage. Interior/lower faces retain q. No original water value,
+B1 equation, mass/energy limit or native schema is changed. The E14 thermal
+transaction restores managed refusals; full water/crop private rollback is a
+separate requirement. Energy16 portable/current-source admission remains pending
+at this checkpoint; its status record owns later promotion.
+
 ## Current nonmacro thermal ownership (2026-12-07)
 
 The practical original-project route remains

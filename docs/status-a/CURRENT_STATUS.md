@@ -1,5 +1,21 @@
 # SWAP5 Status-A current status
 
+## Explicit bare-surface energy and actual forcing coupling (2026-12-08)
+
+[Energy15 admission](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy15/CANONICAL_ADMISSION_RECEIPT.json)
+owns the explicit massless bare-soil skin plus soil energy model. Its four
+original scientific observations qualify that declared control volume; the
+original Windows O2 job lifecycle remains separately recorded as cancelled.
+Whole soil/plant/atmosphere and historical scientific equivalence remain open.
+
+[Energy16 status](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy16/STATUS.json)
+tracks the actual daily Penman and original surface-water connection. Local
+O0/O2 tests prove exact admitted ET/default outputs, actual original Penman
+intermediates, managed thermal refusal/restore/retry and complete original native
+cold continuation. Its portable and actual canonical admission are pending in
+this source checkpoint. This explicit option does not change RELEASE06 defaults.
+SWTILL1/SWBOTB9 has zero actual model or negative selections.
+
 ## Practical nonmacro release and separate energy qualification (2026-12-07)
 
 Current practical release authority is

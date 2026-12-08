@@ -1,5 +1,19 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Bare-soil skin and real forcing continuation (2026-12-08)
+
+| Claim | Owning authority |
+| --- | --- |
+| Explicit massless bare-surface and soil energy; single existing thermal solve | [Energy15 actual admission](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy15/CANONICAL_ADMISSION_RECEIPT.json), original raw c61165b2, actual metadata scope86ac8984 |
+| Actual original Penman/water ownership, exact old ET/default behavior, thermal rollback and full native cold | [Energy16 contract](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy16/CONTRACT.md) and [status](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy16/STATUS.json); local qualified, portable/current admission pending at this source checkpoint |
+
+Energy16 retains the original q(1)-based native refusal and diagnostics. The
+correction selects the actual original qtop surface boundary rather than a
+backwards reconstructed inventory diagnostic; both original quantities and all
+acceptance limits remain unchanged. Closed predecessor source owners retain
+their historical actors. Whole crop/snow/pond/phase energy and historical
+scientific equivalence remain separate unfinished requirements.
+
 ## Current practical release and thermal evidence chain (2026-12-07)
 
 | Claim | Current owning authority |

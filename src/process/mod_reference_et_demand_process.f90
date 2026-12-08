@@ -3,6 +3,7 @@ module mod_reference_et_demand_process
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   implicit none
   private
+  public :: evaluate_traditional_bare_surface16_daily
 
   integer, parameter, public :: REF_ET_DEMAND_OK = 0
   integer, parameter, public :: REF_ET_DEMAND_INVALID_REFERENCE_ET = 1
@@ -259,11 +260,31 @@ contains
   pure subroutine evaluate_traditional_pm_daily(weather, parameters, result, diagnostics)
     type(traditional_pm_weather_t), intent(in) :: weather
     type(daily_atmospheric_demand_parameters_t), intent(in) :: parameters
+    type(traditional_pm_daily_result_t), intent(out) :: result
+    type(reference_et_demand_diagnostics_t), intent(out) :: diagnostics
+    call evaluate_traditional_pm_daily_core(weather, parameters, result, diagnostics)
+  end subroutine evaluate_traditional_pm_daily
+
+  pure subroutine evaluate_traditional_bare_surface16_daily(weather, parameters, result, diagnostics, surface_energy, bare_surface_available)
+    type(traditional_pm_weather_t), intent(in) :: weather
+    type(daily_atmospheric_demand_parameters_t), intent(in) :: parameters
+    type(traditional_pm_daily_result_t), intent(out) :: result
+    type(reference_et_demand_diagnostics_t), intent(out) :: diagnostics
+    real(real64),intent(out)::surface_energy(3)
+    logical,intent(out)::bare_surface_available
+    call evaluate_traditional_pm_daily_core(weather, parameters, result, diagnostics, surface_energy, bare_surface_available)
+  end subroutine evaluate_traditional_bare_surface16_daily
+
+  pure subroutine evaluate_traditional_pm_daily_core(weather, parameters, result, diagnostics, surface_energy, bare_surface_available)
+    type(traditional_pm_weather_t), intent(in) :: weather
+    type(daily_atmospheric_demand_parameters_t), intent(in) :: parameters
     type(traditional_pm_site_t) :: site
     type(traditional_pm_canopy_t) :: canopy
     type(traditional_pm_daily_result_t), intent(out) :: result
     type(reference_et_demand_diagnostics_t), intent(out) :: diagnostics
 
+    real(real64), intent(out), optional :: surface_energy(3)
+    logical, intent(out), optional :: bare_surface_available
     real(real64) :: tav, tavk, tmnk, tmxk, palt, lambda, ea, ed, vpd, delta, gamma, rho, cp
     real(real64) :: zm, zh, chplant, ud, dgrass, zomgrass, fmeas, zact, dact, zomact, fact
     real(real64) :: rns, rnc, rnw, rnp, atmtr, relssd, rnl, gs, gc, gw
@@ -272,6 +293,8 @@ contains
     real(real64) :: ptra_dry, ptra_wet, eintc
 
     site=parameters%site;canopy=parameters%canopy
+    if(present(surface_energy)) surface_energy=0.0_real64
+    if(present(bare_surface_available)) bare_surface_available=.false.
     result = traditional_pm_daily_result_t()
     diagnostics = reference_et_demand_diagnostics_t()
 
@@ -408,7 +431,16 @@ contains
     end if
 
     diagnostics%result_produced = .true.
-  end subroutine evaluate_traditional_pm_daily
+    ! Read-only actual Penman intermediates, only for the explicit bare domain.
+    if(present(surface_energy).and.present(bare_surface_available)) then
+      if(.not.canopy%crop_emerged.and.canopy%vegetation_cover_fraction==0.0_real64.and.canopy%lai==0.0_real64) then
+        surface_energy=[(rns-rnl)*1.0e6_real64,rho*cp*1000.0_real64/ras,tav]
+        bare_surface_available=all(ieee_is_finite(surface_energy)).and.surface_energy(2)>0.0_real64
+        if(.not.bare_surface_available) surface_energy=0.0_real64
+      end if
+    end if
+
+  end subroutine evaluate_traditional_pm_daily_core
   pure real(real64) function aerodynamic_resistance(ch, ud, zm, zh) result(raero)
     real(real64), intent(in) :: ch, ud, zm, zh
     real(real64) :: d, zom, zoh
