@@ -1,0 +1,445 @@
+{
+  "work_unit": "SWAP5-MACRO-NEXTDAY13",
+  "scope": "Windows O0/O2 one original calendar day2->3 from accepted own Windows day2 state, plus own native cold restart",
+  "status": "WINDOWS_O0_O2_NEXT_ORIGINAL_DAY_AND_OWN_COLD_PASS",
+  "actual_native_build_source_head": "6a86a5c82d6d1631d34172bf18de838c78d855e5",
+  "actual_audit_and_package_source_head": "d9197b29d16fe8b0e88b871c95b08c040753ea53",
+  "predecessor": "ddf0016abd58355020553e1738301700d71d5428",
+  "input_native_sha256": "ebeb54396b4dd1166b0f57513892681864473058d90cf8ae5e4ef4d1b3445355",
+  "raw_archive": {
+    "path": "DAY_RAW.zip",
+    "sha256": "9d02c2ec7d1ba93180d838039cf06ebebfee9e55e6fac1485e292c4229905840",
+    "bytes": 7086309,
+    "members": 143
+  },
+  "independent_audit": {
+    "status": "WINDOWS_O0_O2_NEXT_ORIGINAL_DAY_AND_OWN_COLD_PASS",
+    "period": [
+      2,
+      3
+    ],
+    "reports": {
+      "O0": {
+        "qualification": "INDEPENDENT_ORIGINAL_DAY_AND_OWN_COLD_PASS",
+        "original_result_qualification": "PENDING",
+        "original_observer_error_retained": true,
+        "complete": true,
+        "actual_build_source_head": "6a86a5c82d6d1631d34172bf18de838c78d855e5",
+        "runs_seconds": {
+          "primary": 8.860648600006243,
+          "cold": 3.817342299997108
+        },
+        "observed_trace_rows": 505,
+        "native_files": {
+          "cold.bin": {
+            "sha256": "5aba15801f0a11df4da634954eb6f04fe0e68013697761707966fe273973898b",
+            "stock_cm": 156.96373231364447,
+            "revision": 1513,
+            "clock": 3.0,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "cold.bin-checkpoint.bin": {
+            "sha256": "fff4c69a881eb73af023749922fba1cb6c843eb0d665d01cc07af328fc8fdf0c",
+            "stock_cm": 156.3492876640964,
+            "revision": 1262,
+            "clock": 2.5029999999999992,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "cold.bin-first.bin": {
+            "sha256": "fff4c69a881eb73af023749922fba1cb6c843eb0d665d01cc07af328fc8fdf0c",
+            "stock_cm": 156.3492876640964,
+            "revision": 1262,
+            "clock": 2.5029999999999992,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "cold.bin-initial.bin": {
+            "sha256": "3ea16ea504d42f090576e415d2cf95464dd01530f84e2381cde2257556376827",
+            "stock_cm": 156.34399931364527,
+            "revision": 1261,
+            "clock": 2.5009999999999994,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "day.bin": {
+            "sha256": "5aba15801f0a11df4da634954eb6f04fe0e68013697761707966fe273973898b",
+            "stock_cm": 156.96373231364447,
+            "revision": 1513,
+            "clock": 3.0,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "day.bin-checkpoint.bin": {
+            "sha256": "3ea16ea504d42f090576e415d2cf95464dd01530f84e2381cde2257556376827",
+            "stock_cm": 156.34399931364527,
+            "revision": 1261,
+            "clock": 2.5009999999999994,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "day.bin-first.bin": {
+            "sha256": "a6c27a3506b14860b5588ff3c97b9c72677cbea8d03ad23028ee1101930b26e4",
+            "stock_cm": 155.90624697702083,
+            "revision": 1009,
+            "clock": 2.002,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "day.bin-initial.bin": {
+            "sha256": "ebeb54396b4dd1166b0f57513892681864473058d90cf8ae5e4ef4d1b3445355",
+            "stock_cm": 155.9062546594665,
+            "revision": 1008,
+            "clock": 2.0,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "original-2.bin": {
+            "sha256": "ebeb54396b4dd1166b0f57513892681864473058d90cf8ae5e4ef4d1b3445355",
+            "stock_cm": 155.9062546594665,
+            "revision": 1008,
+            "clock": 2.0,
+            "lineage": 508081,
+            "bytes": 27364
+          }
+        },
+        "balances": {
+          "primary": {
+            "begin_cm": 155.9062546594665,
+            "end_cm": 156.96373231364447,
+            "in_cm": 1.7039374065083523,
+            "out_cm": 0.646459752330357,
+            "independent_residual_cm": -2.2648549702353193e-14
+          },
+          "cold": {
+            "begin_cm": 156.34399931364527,
+            "end_cm": 156.96373231364447,
+            "in_cm": 1.0946894736842105,
+            "out_cm": 0.4749564736849947,
+            "independent_residual_cm": -1.509903313490213e-14
+          }
+        },
+        "source_daily_view": [
+          2.0,
+          0.017241379310344827,
+          0.0495,
+          0.0,
+          2.0,
+          2.2535
+        ],
+        "source_windows": 18
+      },
+      "O2": {
+        "qualification": "INDEPENDENT_ORIGINAL_DAY_AND_OWN_COLD_PASS",
+        "original_result_qualification": "LOCAL_NEXT_ORIGINAL_DAY_AND_OWN_COLD_PASS",
+        "original_observer_error_retained": false,
+        "complete": true,
+        "actual_build_source_head": "6a86a5c82d6d1631d34172bf18de838c78d855e5",
+        "runs_seconds": {
+          "primary": 3.0290488000027835,
+          "cold": 1.4268406000046525
+        },
+        "observed_trace_rows": 505,
+        "native_files": {
+          "cold.bin": {
+            "sha256": "5aba15801f0a11df4da634954eb6f04fe0e68013697761707966fe273973898b",
+            "stock_cm": 156.96373231364447,
+            "revision": 1513,
+            "clock": 3.0,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "cold.bin-checkpoint.bin": {
+            "sha256": "fff4c69a881eb73af023749922fba1cb6c843eb0d665d01cc07af328fc8fdf0c",
+            "stock_cm": 156.3492876640964,
+            "revision": 1262,
+            "clock": 2.5029999999999992,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "cold.bin-first.bin": {
+            "sha256": "fff4c69a881eb73af023749922fba1cb6c843eb0d665d01cc07af328fc8fdf0c",
+            "stock_cm": 156.3492876640964,
+            "revision": 1262,
+            "clock": 2.5029999999999992,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "cold.bin-initial.bin": {
+            "sha256": "3ea16ea504d42f090576e415d2cf95464dd01530f84e2381cde2257556376827",
+            "stock_cm": 156.34399931364527,
+            "revision": 1261,
+            "clock": 2.5009999999999994,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "day.bin": {
+            "sha256": "5aba15801f0a11df4da634954eb6f04fe0e68013697761707966fe273973898b",
+            "stock_cm": 156.96373231364447,
+            "revision": 1513,
+            "clock": 3.0,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "day.bin-checkpoint.bin": {
+            "sha256": "3ea16ea504d42f090576e415d2cf95464dd01530f84e2381cde2257556376827",
+            "stock_cm": 156.34399931364527,
+            "revision": 1261,
+            "clock": 2.5009999999999994,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "day.bin-first.bin": {
+            "sha256": "a6c27a3506b14860b5588ff3c97b9c72677cbea8d03ad23028ee1101930b26e4",
+            "stock_cm": 155.90624697702083,
+            "revision": 1009,
+            "clock": 2.002,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "day.bin-initial.bin": {
+            "sha256": "ebeb54396b4dd1166b0f57513892681864473058d90cf8ae5e4ef4d1b3445355",
+            "stock_cm": 155.9062546594665,
+            "revision": 1008,
+            "clock": 2.0,
+            "lineage": 508081,
+            "bytes": 27364
+          },
+          "original-2.bin": {
+            "sha256": "ebeb54396b4dd1166b0f57513892681864473058d90cf8ae5e4ef4d1b3445355",
+            "stock_cm": 155.9062546594665,
+            "revision": 1008,
+            "clock": 2.0,
+            "lineage": 508081,
+            "bytes": 27364
+          }
+        },
+        "balances": {
+          "primary": {
+            "begin_cm": 155.9062546594665,
+            "end_cm": 156.96373231364447,
+            "in_cm": 1.7039374065083523,
+            "out_cm": 0.646459752330357,
+            "independent_residual_cm": -2.2648549702353193e-14
+          },
+          "cold": {
+            "begin_cm": 156.34399931364527,
+            "end_cm": 156.96373231364447,
+            "in_cm": 1.0946894736842105,
+            "out_cm": 0.4749564736849947,
+            "independent_residual_cm": -1.509903313490213e-14
+          }
+        },
+        "source_daily_view": [
+          2.0,
+          0.017241379310344827,
+          0.0495,
+          0.0,
+          2.0,
+          2.2535
+        ],
+        "source_windows": 18
+      }
+    },
+    "all_corresponding_native_files_exact": true,
+    "all_step_rows_exact": true,
+    "exact_caller_inverse": true,
+    "production_source_files_literal": 594,
+    "all_compiled_source_images_verified": true,
+    "native_executions_in_audit": 0,
+    "physics_and_budget_changes": false,
+    "native_limit_seconds": 20,
+    "prior_period_replayed": false,
+    "canonically_admitted": false,
+    "Ubuntu": "NOT_EXECUTED",
+    "MACRO_EXTENDED_READY": false,
+    "MACRO_HISTORICAL_COMPLETE": false,
+    "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+  },
+  "observer_erratum": {
+    "case": "O0-run001",
+    "original_qualification_field": "PENDING",
+    "original_caller_exit_code": 1,
+    "original_failure": "AssertionError in the newly added Python DAY11_SOURCE_DAY observer after both native routes had completed successfully",
+    "executed_runner_sha256": "0cccf1693ef43890f11869fcb1aba25d962f3089ec46d333dc96e3f2ca653a62",
+    "executed_control": "executed-control/O0-run001.py",
+    "incorrect_DVS_expectation": "3/232",
+    "source_contract": "mod_crop_fixed_phenology: dvr=2/cycle_days; candidate development=min(committed development+dvr,2). mod_crop_prescribed_fixed_calendar repeats this for each completed day.",
+    "correct_DVS_expectation": "0+2/232+2/232 for two completed crop days",
+    "actual_DVS": 0.017241379310344827,
+    "original_native_results_and_pending_record_retained": true,
+    "O0_native_rerun": false,
+    "physics_budget_or_tolerance_changes": false,
+    "correction_method": "Independent pure native/source/stock readback qualifies the original observations; the original pending result.json is never relabeled."
+  },
+  "source_expectation": {
+    "period": [
+      2,
+      3
+    ],
+    "date": "1998-01-03",
+    "completed_crop_days": 2,
+    "LCC": 232,
+    "DVS": 0.017241379310344827,
+    "daily_reference_ET_mm": 0.0495,
+    "daily_weather_rain_mm": 16.8,
+    "original_detailed_rain_cm": "1.6856",
+    "detailed_source_segments": [
+      {
+        "start": "2",
+        "end": "2.25350",
+        "rate_cm_day": "0E+1",
+        "TTUTIL_start": 2.0,
+        "TTUTIL_end": 2.2535,
+        "TTUTIL_rate_cm_day": 0.0
+      },
+      {
+        "start": "2.25350",
+        "end": "2.40400",
+        "rate_cm_day": "0.2",
+        "TTUTIL_start": 2.2535,
+        "TTUTIL_end": 2.404,
+        "TTUTIL_rate_cm_day": 0.19999999999999993
+      },
+      {
+        "start": "2.40400",
+        "end": "2.43100",
+        "rate_cm_day": "3.344444444444444444444444444444444444444",
+        "TTUTIL_start": 2.404,
+        "TTUTIL_end": 2.431,
+        "TTUTIL_rate_cm_day": 3.344444444444428
+      },
+      {
+        "start": "2.43100",
+        "end": "2.44200",
+        "rate_cm_day": "2.736363636363636363636363636363636363636",
+        "TTUTIL_start": 2.431,
+        "TTUTIL_end": 2.442,
+        "TTUTIL_rate_cm_day": 2.7363636363636066
+      },
+      {
+        "start": "2.44200",
+        "end": "2.45400",
+        "rate_cm_day": "5.016666666666666666666666666666666666667",
+        "TTUTIL_start": 2.442,
+        "TTUTIL_end": 2.454,
+        "TTUTIL_rate_cm_day": 5.016666666666663
+      },
+      {
+        "start": "2.45400",
+        "end": "2.46800",
+        "rate_cm_day": "8.6",
+        "TTUTIL_start": 2.454,
+        "TTUTIL_end": 2.468,
+        "TTUTIL_rate_cm_day": 8.60000000000013
+      },
+      {
+        "start": "2.46800",
+        "end": "2.48100",
+        "rate_cm_day": "13.89230769230769230769230769230769230769",
+        "TTUTIL_start": 2.468,
+        "TTUTIL_end": 2.481,
+        "TTUTIL_rate_cm_day": 13.8923076923078
+      },
+      {
+        "start": "2.48100",
+        "end": "2.49500",
+        "rate_cm_day": "4.3",
+        "TTUTIL_start": 2.481,
+        "TTUTIL_end": 2.495,
+        "TTUTIL_rate_cm_day": 4.299999999999929
+      },
+      {
+        "start": "2.49500",
+        "end": "2.51400",
+        "rate_cm_day": "3.168421052631578947368421052631578947368",
+        "TTUTIL_start": 2.495,
+        "TTUTIL_end": 2.5140000000000002,
+        "TTUTIL_rate_cm_day": 3.168421052631558
+      },
+      {
+        "start": "2.51400",
+        "end": "2.54000",
+        "rate_cm_day": "1.157692307692307692307692307692307692308",
+        "TTUTIL_start": 2.5140000000000002,
+        "TTUTIL_end": 2.54,
+        "TTUTIL_rate_cm_day": 1.1576923076923167
+      },
+      {
+        "start": "2.54000",
+        "end": "2.60000",
+        "rate_cm_day": "0.5016666666666666666666666666666666666667",
+        "TTUTIL_start": 2.54,
+        "TTUTIL_end": 2.6,
+        "TTUTIL_rate_cm_day": 0.5016666666666663
+      },
+      {
+        "start": "2.60000",
+        "end": "2.61800",
+        "rate_cm_day": "3.344444444444444444444444444444444444444",
+        "TTUTIL_start": 2.6,
+        "TTUTIL_end": 2.6180000000000003,
+        "TTUTIL_rate_cm_day": 3.3444444444444006
+      },
+      {
+        "start": "2.61800",
+        "end": "2.62900",
+        "rate_cm_day": "2.736363636363636363636363636363636363636",
+        "TTUTIL_start": 2.6180000000000003,
+        "TTUTIL_end": 2.629,
+        "TTUTIL_rate_cm_day": 2.736363636363717
+      },
+      {
+        "start": "2.62900",
+        "end": "2.64000",
+        "rate_cm_day": "16.41818181818181818181818181818181818182",
+        "TTUTIL_start": 2.629,
+        "TTUTIL_end": 2.64,
+        "TTUTIL_rate_cm_day": 16.41818181818164
+      },
+      {
+        "start": "2.64000",
+        "end": "2.66000",
+        "rate_cm_day": "18.06",
+        "TTUTIL_start": 2.64,
+        "TTUTIL_end": 2.66,
+        "TTUTIL_rate_cm_day": 18.05999999999998
+      },
+      {
+        "start": "2.66000",
+        "end": "2.74300",
+        "rate_cm_day": "0.7253012048192771084337349397590361445783",
+        "TTUTIL_start": 2.66,
+        "TTUTIL_end": 2.7430000000000003,
+        "TTUTIL_rate_cm_day": 0.7253012048192756
+      },
+      {
+        "start": "2.74300",
+        "end": "2.74800",
+        "rate_cm_day": "60.2",
+        "TTUTIL_start": 2.7430000000000003,
+        "TTUTIL_end": 2.748,
+        "TTUTIL_rate_cm_day": 60.20000000000128
+      },
+      {
+        "start": "2.74800",
+        "end": "3",
+        "rate_cm_day": "0E+1",
+        "TTUTIL_start": 2.748,
+        "TTUTIL_end": 3.0,
+        "TTUTIL_rate_cm_day": 0.0
+      }
+    ],
+    "no_daily_rain_substitution": true,
+    "native_executions": 0
+  },
+  "native_limit_seconds": 20,
+  "prior_period_replayed": false,
+  "physics_and_budget_changes": false,
+  "Ubuntu": "NOT_EXECUTED",
+  "canonically_admitted": false,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+}
