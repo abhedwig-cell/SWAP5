@@ -18,6 +18,7 @@ module mod_fmr_serialized_multiswap_runtime
        fmr_serialized_physical_observation_t
   use mod_fmr_base_salt_temporal_policy, only: fmr_base_salt_temporal_policy_t
   use mod_macropore_single_column_runtime, only: macropore_runtime_policy_t
+  use mod_fmr_water_flux_trace_contract, only: fmr_water_flux_substep_trace_t
   use mod_fmr_bottom_thermal_carrier, only: fmr_bottom_thermal_candidate_t, fmr_bottom_thermal_sample_t, &
        FMR_BOTTOM_THERMAL_DONOR_EXTERNAL
   use mod_fmr_bottom_external_thermal_binding, only: fmr_bottom_external_thermal_binding_bundle_t, &
@@ -75,6 +76,8 @@ module mod_fmr_serialized_multiswap_runtime
     logical :: surface_fluxes_available = .false.
     real(real64) :: bare_soil_evaporation_cm=0.0_real64,pond_evaporation_cm=0.0_real64,runoff_cm=0.0_real64
     real(real64) :: surface_to_soil_cm=0.0_real64
+    ! Ephemeral accepted-only physical output; never continuation state.
+    type(fmr_water_flux_substep_trace_t),allocatable :: accepted_water_flux_substeps(:)
   end type fmr_serialized_column_result_t
 
   ! Sparse ephemeral receipt output. The explicit column id makes the
@@ -992,6 +995,9 @@ contains
     end if
     output%completed = .true.
     output%committed = .true.
+    if(parameters%macropore_active.and.observation%accepted_water_flux_trace_available)then
+      call move_alloc(observation%accepted_water_flux_substeps,output%accepted_water_flux_substeps)
+    endif
     if(allocated(effective_forcing%weather_surface))then
       output%surface_fluxes_available=.true.
       output%bare_soil_evaporation_cm=accepted_surface(1)

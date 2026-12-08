@@ -7,6 +7,7 @@ from macro_public08 import prepare
 from fortran_build import build
 from native_inventory import read_native
 ROOT=Path(__file__).resolve().parents[2];MODEL='MACRO_V5_ANDELST_WATER';H=lambda b:hashlib.sha256(b).hexdigest()
+COMPONENTS=('matrix_storage_change','macropore_storage_change','matrix_internal_transfer','macropore_internal_transfer','matrix_surface','matrix_bottom','matrix_lateral_minus_root_drain','macropore_surface','macropore_bottom_out','macropore_external_out')
 
 def atomic_json(path,value):
  path=Path(path);temporary=path.with_name(path.name+'.pending')
@@ -105,6 +106,8 @@ def run_application(bundle,output,days=None,restart=None,checkpoints=()):
  def publish_row(row):
   with(output/'daily.jsonl').open('a')as f:f.write(json.dumps(row,allow_nan=False)+'\n')
   flat=dict(day=row['day'],revision=row['revision'],**{name+'_start_cm':row['stocks_start_cm'][i]for i,name in enumerate(('matrix','macropore','pond','canopy'))},**{name+'_end_cm':row['stocks_end_cm'][i]for i,name in enumerate(('matrix','macropore','pond','canopy'))},in_cm=row['in_cm'],out_cm=row['out_cm'],independent_residual_cm=row['independent_residual_cm'],cumulative_residual_cm=row['cumulative_residual_cm'])
+  flat.update({name+'_cm':row['components_cm'][i]for i,name in enumerate(COMPONENTS)})
+  flat['maximum_child_component_residual_cm']=row['maximum_child_component_residual_cm']
   csv_path=output/'daily.csv';fresh=not csv_path.exists()
   with csv_path.open('a',newline='')as f:
    writer=csv.DictWriter(f,fieldnames=list(flat))
@@ -126,13 +129,19 @@ def run_application(bundle,output,days=None,restart=None,checkpoints=()):
   if len(lines)!=1:raise ValueError('Missing complete daily inventory')
   values=list(map(float,lines[0].split()));t0,t1=values[:2];before,after=values[2:6],values[6:10];ins,outs,reported=values[10:13]
   if len(values)!=13 or not all(math.isfinite(x)for x in values):raise ValueError('Invalid daily flux or stock receipt')
+  component_lines=re.findall(r'PROJECT_COMPONENTS\s+([^\r\n]+)',stdout.decode())
+  if len(component_lines)!=1:raise ValueError('Missing accepted component balances')
+  cv=list(map(float,component_lines[0].split()))
+  if len(cv)!=13 or not all(math.isfinite(x)for x in cv)or cv[:2]!=[t0,t1]or not 0<=cv[-1]<=1e-10:raise ValueError('Invalid accepted component balances')
+  amounts=cv[2:12]
+  if any(abs(amounts[i]-new['stocks_cm'][i]+old['stocks_cm'][i])>1e-9 for i in range(2))or abs(amounts[0]-amounts[2]-sum(amounts[4:7]))>1e-9 or abs(amounts[1]-amounts[3]-amounts[7]+sum(amounts[8:10]))>1e-9 or abs(sum(amounts[2:4]))>1e-9:raise ValueError('Unbalanced separate matrix/macropore receipt')
   if t0!=day-1 or t1!=day or old['clock']!=t0 or new['clock']!=t1 or any(abs(x-y)>1e-10 for x,y in zip(before,old['stocks_cm']))or any(abs(x-y)>1e-10 for x,y in zip(after,new['stocks_cm'])):raise ValueError('Native and daily ledger mismatch')
   residual=new['stock_cm']-old['stock_cm']-ins+outs
   if abs(residual)>1e-9:raise ValueError('Independent day balance failed')
   if record['origin_stock_cm']is None:record['origin_stock_cm']=old['stock_cm']
   record['total_in_cm']+=ins;record['total_out_cm']+=outs;cumulative=new['stock_cm']-record['origin_stock_cm']-record['total_in_cm']+record['total_out_cm']
   if abs(cumulative)>1e-9:raise ValueError('Independent original-initial balance failed')
-  row=dict(day=day,revision=new['revision'],stocks_start_cm=old['stocks_cm'],stocks_end_cm=new['stocks_cm'],in_cm=ins,out_cm=outs,independent_residual_cm=residual,cumulative_residual_cm=cumulative,native_sha256=new['sha256']);record['rows'].append(row);record['day']=day;native=target
+  row=dict(day=day,revision=new['revision'],stocks_start_cm=old['stocks_cm'],stocks_end_cm=new['stocks_cm'],in_cm=ins,out_cm=outs,independent_residual_cm=residual,cumulative_residual_cm=cumulative,native_sha256=new['sha256'],components_cm=amounts,maximum_child_component_residual_cm=cv[-1]);record['rows'].append(row);record['day']=day;native=target
   publish_row(row)
   checkpoint(output/'latest-accepted.zip',native,record,replace=True)
   if day in checkpoints:checkpoint(output/('accepted-day-'+str(day)+'.zip'),native,record)
