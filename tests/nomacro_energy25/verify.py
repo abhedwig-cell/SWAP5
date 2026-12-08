@@ -9,7 +9,7 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 DATA='d57e2893ff4f129b218080e9812f56b96ba0eb1b'
 RAW='integration/nomacro-energy25/RAW/ENERGY25_RAW_V1.zip'
 SHA='91d38ec1d182cb1b0000cb97112f612e5c6436db1bb37a8077cc1bc35305ea95'
-SEAL='0000000000000000000000000000000000000000'
+SEAL='5b665db51e9cb7a4e450a47546110e6fcc24b465'
 METADATA={'integration/nomacro-energy25/'+n for n in ('STATUS.json','RECOVERY.md','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json')}
 def publication_dependencies_unchanged():check();return True
 def verify(output):
