@@ -7,19 +7,19 @@ from app.soil_energy24.render_original import transform,BASE
 from app.soil_energy08.protocol import frames
 from tests.nomacro_energy22 import native as old_helpers
 
-def preparation():
+def preparation(wet_native=False):
  original=subprocess.check_output(['git','cat-file','blob',BASE+':tests/nomacro_energy22/native.py'],cwd=ROOT).decode();node=next(n for n in ast.parse(original).body if isinstance(n,ast.FunctionDef) and n.name=='prepare');source=('\n'.join(original.splitlines()[node.lineno-1:node.end_lineno])+'\n').encode()
  pairs=[
  ("    p.write_text(s,encoding='cp1252');p=case/'283.met'","    s,n=re.subn(r'(?mi)^([ \\t]*SWINTER[ \\t]*=[ \\t]*)1(?=[ \\t!\\r\\n])',r'\\g<1>3',s);assert n==1\n    p.write_text(s,encoding='cp1252');p=case/'283.met'",1),
- ("row[4:12]=['18000.0'","row[4:12]=[('1000.0' if row[1]=='03' else '18000.0')",1),
- ("'03':'0.200'","'03':'5.000'",1),
+ ("row[4:12]=['18000.0'","row[4:12]=[('1000.0' if row[1]=='"+('02' if wet_native else '03')+"' else '18000.0')",1),
+ ("'02':'0.000001','03':'0.200'","'02':'5.000','03':'0.000'" if wet_native else "'02':'0.000001','03':'5.000'",1),
  ("energy22.dat","energy24.dat",1),
  ('ENERGY22_INSTANTANEOUS_WET_SIMPLE_CROP_V1\\n0\\n15 12 10 8 7 9\\n15 8\\n0 80\\n','ENERGY24_FINITE_RUTTER_WATER_SIMPLE_CROP_V1\\n0\\n15 12 10 8 7 9\\n15 8\\n0 80\\n18\\n',1),
- ('May3 daily rainfall0.200mm; original Braden law and coefficient retained','May3 daily rainfall5mm and low radiation1MJ/m2/day; original Rutter law3 and existing SICCAPLAI coefficient retained',1)]
+ ('May2 daily rainfall0.000001mm, May3 daily rainfall0.200mm; original Braden law and coefficient retained',('May2 rainfall5mm/radiation1MJ then May3 dry/radiation18MJ' if wet_native else 'May2 daily rainfall0.000001mm, May3 rainfall5mm/radiation1MJ')+'; original Rutter law3 and existing SICCAPLAI coefficient retained',1)]
  body,identity=transform(source,pairs,'Frozen neutral May preparation extended to explicitly manufactured low-radiation rainy Rutter case; no inferred field parameters')
  ns=dict(old_helpers.__dict__);ns['model']=model;exec(body,ns);return ns['prepare'],identity
 
-def run(output,opt,prepared=None,wet_native=False):
+def run(output,opt,prepared=None,wet_native=False,fresh_provider=False):
  assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],cwd=ROOT)
  if prepared:
   output.mkdir(exist_ok=False);case=output/'case';shutil.copytree(prepared/'case',case);forcing=output/'energy24.dat';shutil.copyfile(prepared/'energy24.dat',forcing)
@@ -28,10 +28,9 @@ def run(output,opt,prepared=None,wet_native=False):
   receipt=dict(role='Actual prior preparation/provider and unchanged seven compiled components reused; initial active Rutter trial refused2401 because an instantaneous-only aintc equality remained. One accepted dormant day and original failure are retained, not a Rutter pass.',actual_prior_build_source=previous['actual_source'],prior_BUILD_sha256=H((components/'BUILD.json').read_bytes()),prior_input_roles_sha256=H((prepared/'INPUT_ROLES.json').read_bytes()),original_provider_recompiles=0)
   (output/'REUSED_PREPARATION.json').write_text(json.dumps(receipt,indent=2)+'\n')
  else:
-  prepare,identity=preparation();reference,case,forcing=prepare(output,opt);parent=output/'parent';components=None
+  prepare,identity=preparation(wet_native);reference,case,forcing=prepare(output,opt,fresh_provider=fresh_provider);parent=output/'parent';components=None
   (output/'PREPARATION_INVERSE.json').write_text(json.dumps(identity,indent=2)+'\n')
- if wet_native:
-  assert prepared
+ if wet_native and prepared:
   p=case/'283.met';before=H(p.read_bytes());lines=p.read_text(encoding='cp1252').splitlines();changed=0
   for i,line in enumerate(lines):
    row=line.split(',')
@@ -46,4 +45,4 @@ def run(output,opt,prepared=None,wet_native=False):
  model.run(output/'energy',case,forcing,output/'full',3)
  print(json.dumps(dict(status='ACTUAL_RUTTER_PRIMARY_EXECUTION_FINISHED_OBSERVER_PENDING',actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),original_Rutter_application_qualified=False,canonical_admitted=False)))
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--prepared',type=Path);p.add_argument('--wet-native',action='store_true');a=p.parse_args();run(a.output.resolve(),a.opt,a.prepared,a.wet_native)
+ p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--prepared',type=Path);p.add_argument('--wet-native',action='store_true');p.add_argument('--fresh-provider',action='store_true');a=p.parse_args();run(a.output.resolve(),a.opt,a.prepared,a.wet_native,a.fresh_provider)
