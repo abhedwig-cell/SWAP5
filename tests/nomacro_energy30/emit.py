@@ -3,10 +3,10 @@ import argparse,hashlib,json,pathlib,subprocess,sys
 ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'app/hybrid_water'))
 import daily_host,experimental_project
 from tests.nomacro_energy28 import render as old
-from tests.nomacro_energy28.emit import hydraulic
+from tests.nomacro_energy17.emit import hydraulic
 from tests.nomacro_energy29 import render as contact
 from tests.nomacro_energy30 import render
-from app.hybrid_water.historical_time_policy import event_source,event_metadata
+from time_event_closure import source as event_source,metadata as event_metadata
 H=lambda b:hashlib.sha256(b).hexdigest()
 def emit(provider,case,output,opt='O0'):
  assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],cwd=ROOT)
