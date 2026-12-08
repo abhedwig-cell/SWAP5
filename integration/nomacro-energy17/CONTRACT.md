@@ -108,6 +108,44 @@ source inverse. Existing macro.bin/result.end codecs and old routes remain
 literal; model/build/input binding additionally prevents cross-model restart.
 Preserve complete new result.end/macro.bin bytes, not a temperature-only subset.
 
+## Numerical water closure required by the energy interface
+
+The first actual unchanged-parent1000mm/day control refused before first-day
+publication: node1 water residual3.32858740570429745e-14cm exceeded the unchanged
+E08 inventory gate2.45855584176324255e-14cm. This is an actual strong-rain
+counterexample to assuming that the old daily aggregate water guard implies
+each thermal-step inventory. The original source/objects, partial trajectory,
+refusal2, empty daily journal and full independently read rejected request are
+preserved. This does not invalidate already qualified ordinary water behavior.
+
+Add an explicit separate numerical policy ENERGY17_WATER_CLOSURE_V1 to the new
+E17 build identity. It refines convergence of the SAME original Newton/PDE
+operator; no second Richards solver or new constitutive law is introduced.
+Apply only in the new explicit E17 generated HeadCalc. Preserve old generated
+source through an exact inverse and leave existing default/E16 builds literal.
+
+After the original convergence criteria are satisfied, also require actual
+step-integrated local PDE residuals, their column sum and the separately owned
+surface-water inventory residual to meet one quarter of their existing
+128epsilon/absolute1e-10cm representation limits. The fixed fourfold margin
+reserves room for the later original flux/inventory evaluation order; it is a
+stricter numerical stop policy, not a relaxed physical gate. Evaluate in
+extended precision. Layer scale is dz*(theta0+theta1), the column interface
+uses the top-cell scale, and surface scale is both pond inventories plus actual
+gross incoming/outgoing surface amounts. Missing/nonfinite data refuse closure.
+If not closed, continue original Newton iterations or its existing bounded
+step-reduction/rollback path. Do not edit water stocks/fluxes or add a projected
+balancing source. The unchanged E08/E17 physical gates remain final authority.
+
+Numerical residual assessment has a clean explicit input interface. It returns
+worker scratch diagnostics, not column state or a new checkpoint field. The
+original HeadCalc owns its own F array; no thermal/other module reads HeadCalc
+private arrays. Publish numerical diagnostics from the external thermal adapter
+only after accepted thermal state; this adds no kernel I/O. Independently read
+the actual node/column/pond diagnostics and actual thermal inventories in the
+same accepted step. Qualification must expose residual stagnation or bounded
+failure, never hide it behind looser tolerances or easier dry controls.
+
 ## Qualification and completion
 
 First persist physical implementation and small driver before local O0/O2.
