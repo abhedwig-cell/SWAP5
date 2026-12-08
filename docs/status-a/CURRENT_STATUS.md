@@ -1,3 +1,5 @@
+# SWAP5 Status-A current status
+
 <!-- MACRO-RELEASE06-STATUS-BEGIN -->
 ## Public optional macropore v5 water application (2026-12-08)
 
@@ -17,8 +19,6 @@ remain unqualified. See integration/macro-release06/STATUS.json, RECOVERY.md,
 ADMISSION_CONTRACT.md and docs/science/MACRO_V5_PUBLIC_PROJECT06.md.
 
 <!-- MACRO-RELEASE06-STATUS-END -->
-# SWAP5 Status-A current status
-
 ## Finite Rutter water heat and complete warm energy (2026-12-08)
 
 Energy24 extends one existing soil/skin/leaf core with the separately owned
