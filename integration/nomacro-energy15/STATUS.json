@@ -1,11 +1,11 @@
 {
   "work_unit": "SWAP5-NOMACRO-ENERGY15",
   "baseline": "1b78bb7c3b65dd79a2c6ce3259ecc1a34ddb830a",
-  "status": "BOUNDED_BARE_SOIL_ENERGY_OBSERVATIONS_QUALIFIED_ADMISSION_PENDING",
+  "status": "BOUNDED_BARE_SOIL_ENERGY_QUALIFIED_CANONICALLY_ADMITTED",
   "implemented": true,
   "locally_tested": true,
   "scientific_qualified": true,
-  "canonical_admitted": false,
+  "canonical_admitted": true,
   "scope": "Explicit massless bare-soil surface radiation/sensible/latent/rain/runoff coupling, one existing E08 thermal solve, independent complete skin plus soil energy inventory",
   "B1_changed": false,
   "default_RELEASE06_changed": false,
@@ -13,7 +13,11 @@
   "historical_scientific_equivalence": "NOT_QUALIFIED",
   "excluded_tillage_bottom9_model_and_negative_selections": 0,
   "local_actor": "ed5846b86fd78c317cf23596f2a752685fccf23d",
-  "local_controls_per_optimization": {"positive": 10, "negative": 11, "same_process_retry": 10},
+  "local_controls_per_optimization": {
+    "positive": 10,
+    "negative": 11,
+    "same_process_retry": 10
+  },
   "local_max_independent_cell_energy_residual_J_cm2": "6.492788170839034e-14",
   "local_max_independent_combined_energy_residual_J_cm2": "7.908335382669106e-14",
   "unchanged_threshold_J_cm2": "1e-9",
@@ -28,9 +32,25 @@
   "successful_scientific_jobs": 3,
   "cancelled_Windows_O2_job": 147089803631,
   "cancelled_job_all_recorded_steps_completed_successfully": true,
-  "independently_read_original_HTTPs": [16118847043, 16118662139, 16118292956, 16117253786],
+  "independently_read_original_HTTPs": [
+    16118847043,
+    16118662139,
+    16118292956,
+    16117253786
+  ],
   "raw_data": "c61165b2e0f747bf649387a55d6e1c8b6e652543",
   "raw_sha256": "f9eaeb47ac28ff173c08ffe5bf6eef33585ca7674033ffee06b10db9152ef8b3",
   "qualification_judgment": "Four complete original source/physical observations independently pass; workflow lifecycle remains cancelled. No terminal-success or global-equivalence claim.",
-  "next_action": "Exact composed source and real canonical admission. Then connect explicit available original forcing/actual water ownership; no inference of missing surface or phase terms."
+  "next_action": "Connect real available meteorological energy and actual accepted water ownership, then qualify remaining supported phase/storage domains. Default practical release and historical scientific judgments remain separate.",
+  "actual_code_M": "5b354f9a82c518ccced4b43603478e67c921b9b8",
+  "actual_C": "34ea583dce40a565e89917a5488b9c1090bf440e",
+  "actual_genuine_S": "77d2f04a4e0c564dbf5a3e12289463b4b5ba9676",
+  "admission_audit_data": "18ade721af2e78d2e670908b22b6ff562c5f8ca0",
+  "actual_selected_PR_source_run": 47952836825,
+  "actual_selected_canonical_source_run": 47953586509,
+  "test_selection": {
+    "A": "Exact unchanged predecessor/closed scientific authorities and source inverse",
+    "B": "Four-unit actual production interface plus high-precision full matrix and complete declared bare-soil energy; O0/O2; read-only refusals/retries and exact absent-option predecessor output",
+    "C": "Four original portable complete observations independently read; three successful job lifecycles and one original cancelled lifecycle retained; actual C/S/M source/custody only, zero old periods"
+  }
 }
