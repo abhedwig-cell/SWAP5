@@ -1,0 +1,116 @@
+{
+  "schema": "SWAP5_ENERGY22_FINAL_RESOURCE_RECEIPT_V1",
+  "code": "22011557b80e6be949aa9bacf3d723301f6433ae",
+  "metadata": "b1d0b88d921d1a1d0b29a251817505635f8bfa55",
+  "code_PR": 1910,
+  "metadata_PR": 1911,
+  "admitted_energy22_production_src_tree": "9953b53898627a19254d154d56bb69f464ff66b3",
+  "archives_fully_read_back": [
+    {
+      "data": "43048b4af78cc7972be1d42c50ad9bc1678ecdfe",
+      "path": "integration/nomacro-energy22/RAW/ENERGY22_ORIGINAL_PARTITION_V1.zip",
+      "bytes": 1443512,
+      "sha256": "a3d7b289af0f4a13f7f2d4ff24f65733654b10869da0acfb92a0e57166e08588",
+      "members": 38
+    },
+    {
+      "data": "17601cbcd99064954c38ff1ce6e0759abf7d781e",
+      "path": "integration/nomacro-energy22/RAW/ENERGY22_COMPONENT_CHECKPOINT01.zip",
+      "bytes": 4310071,
+      "sha256": "39d5ea66e9abcec70406e368074c7d342c6e005c4da5120f2284da5a4a4f0278",
+      "members": 109
+    },
+    {
+      "data": "a71c5b310f08c3e66dd62c5350146cb8ebf5086f",
+      "path": "integration/nomacro-energy22/RAW/ENERGY22_COUPLED_CHECKPOINT01.zip",
+      "bytes": 578226,
+      "sha256": "03f3d51796a114d60d13d3ef170d41799583133b0f5eb72eebeefe05a66d8204",
+      "members": 46
+    },
+    {
+      "data": "d0087e6374da26da8e8372b8481ccb569fb1a0e0",
+      "path": "integration/nomacro-energy22/RAW/ENERGY22_LOCAL_CHECKPOINT01.zip",
+      "bytes": 11928437,
+      "sha256": "71530f99ded9b37fd9b291006dd5972c3eaac9c058addb177e3e7b4ee377ffa3",
+      "members": 539
+    },
+    {
+      "data": "b154ec055d51863fed87be504a56875e7f4f5e82",
+      "path": "integration/nomacro-energy22/RAW/ENERGY22_RAW_V1.zip",
+      "bytes": 57908669,
+      "sha256": "818c91025a91724ae472ca1c633f6ba11c317429c41664ab97b83ed1f69231b0",
+      "members": 49
+    },
+    {
+      "data": "79cb35f90a54d77bd1c18db023b0ca92a608e7e3",
+      "path": "integration/nomacro-energy22/AUDIT/ENERGY22_ADMISSION_RAW_V1.zip",
+      "bytes": 1288854,
+      "sha256": "7aff3fe2c96be33bc5996894872e636f410506d07f838f0fded002793e8b3661",
+      "members": 33
+    },
+    {
+      "data": "233be2d8646d0cd69ce86d0064439d1d56c361b9",
+      "path": "integration/nomacro-energy22/AUDIT/ENERGY22_METADATA_SCOPE_V1.zip",
+      "bytes": 34222,
+      "sha256": "2f39aa8c1e10b88e5d657cdc6dd763721e8619b278f9b11435a699a4f59c55e8",
+      "members": 19
+    }
+  ],
+  "precleanup_retention": "f48578140c73ce626a3a0deec3767c31dfa72db3",
+  "final_audit_sha256": "2112022b92eb5d26590c24e85d160d023caf3f903bf847aa0b15cb3b42ea4f0a",
+  "inventory_files": 568,
+  "new_audit_files": 10,
+  "excluded_disposable_signed_download_helpers": 6,
+  "own_probe_deleted": true,
+  "cleanup_exit": 3,
+  "free_before": 108600815616,
+  "free_after": 109134958592,
+  "net_free_change": 534142976,
+  "blocked_count": 2,
+  "cleanup_nonretained": [
+    {
+      "resource": "dfe583eb51561e12-c50f039f",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy22-wet-canopy-contract-v1",
+      "kind": "temp",
+      "status": "deleted"
+    },
+    {
+      "resource": "9fedf28c680090c1-7818158c",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy22-coupled-O2-v1",
+      "kind": "build",
+      "status": "deleted"
+    },
+    {
+      "resource": "8ece3be13eb2814b-915f7226",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy22-native-O2-v1",
+      "kind": "build",
+      "status": "deleted"
+    },
+    {
+      "resource": "9eed90cdfb3868e3-1c986647",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy22-native-O2-v2",
+      "kind": "build",
+      "status": "deleted"
+    },
+    {
+      "resource": "faefee9ad020eff9ff603077",
+      "path": "C:\\Users\\Veldh012\\swap5-implicit-conductivity-canonical01",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    },
+    {
+      "resource": "e4cbecf145a311e53fb1501a",
+      "path": "C:\\Users\\Veldh012\\swap5-groundwater-composition-negative01",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    }
+  ],
+  "active_migration_task_not_finished": true,
+  "other_chats_not_released": true,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "universal_private_water_crop_rollback_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
