@@ -1,0 +1,99 @@
+"""New May active-crop carrier; fresh external inventory, original full native cold."""
+import argparse,hashlib,importlib.util,json,os,re,shutil,subprocess,sys,time,zipfile
+from decimal import Decimal as D,localcontext
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
+from app.soil_energy21 import original_project as model
+from app.soil_energy08.protocol import frames
+spec=importlib.util.spec_from_file_location('energy21_provider',ROOT/'tests/nomacro_energy16/build.py');provider=importlib.util.module_from_spec(spec);spec.loader.exec_module(provider)
+spec=importlib.util.spec_from_file_location('energy21_soil_oracle',ROOT/'reference/soil-energy08/oracle.py');oracle=importlib.util.module_from_spec(spec);spec.loader.exec_module(oracle)
+H=lambda b:hashlib.sha256(b).hexdigest()
+
+def observe(directory):
+    maxima={k:D(0) for k in ('soil','skin','leaf','whole','root_mass')};count=0;active=0
+    with (directory/'energy21-surface.txt').open(encoding='ascii') as rows,localcontext() as ctx:
+        ctx.prec=100;ex=D.from_float;cl=ex(4.18);cv=ex(1.819);latent=D(2501);limit=D('1e-9')
+        for t,dt,c,r in frames(directory/'energy08-trace.txt'):
+            header=next(rows).split();assert header[0]=='ENERGY21_SURFACE' and list(map(float,header[1:3]))==[t,dt]
+            n=int(header[3]);v=list(map(float,next(rows).split()));roots=list(map(float,next(rows).split()));assert n==len(c['dz'])==len(roots) and len(v)==16
+            Qs,Hs,Ta,K,R,Tr,Es,O,Ts,Ql,Hl,Tl,E,reported,lo,hi=map(ex,v)
+            x=list(map(ex,roots));temp=list(map(ex,r['temperature']));assert all(lo<=a<=hi for a in temp+[Tl])
+            assert c['reference']==0 and c['water_cp']==4.18 and c['heat_into'][0]==c['gas_face'][0]==0
+            assert c['contact'][0]==float(K) and c['contact_t'][0]==c['water_boundary_t'][0]==float(Ts)
+            local=oracle.solve(c,r['temperature']);soil=max(map(lambda s:abs(D(s)),local['cell_residual']+[local['column_residual']]))
+            root=cl*sum((x[i]*temp[i] for i in range(n)),D(0));mass=sum(x,D(0))-E
+            assert all(D(0)<=x[i]<=ex(c['water_out'][i]) for i in range(n))
+            assert abs(mass)<=min(D('1e-10'),128*ex(2**-52)*(sum(x,D(0))+E))
+            wf=ex(c['water_face'][0]);top_water=cl*wf*(Ts if wf>=0 else temp[0])
+            ground=K*(Ts-temp[0])+top_water
+            skin=Qs+Hs*(Ta-Ts)+cl*R*Tr-Es*(latent+cv*Ts)-cl*O*Ts-ground
+            leaf=Ql+Hl*(Ta-Tl)+root-E*(latent+cv*Tl)
+            storage=D(0);external=D(0);cg=ex(c['gas_cp'])
+            for i in range(n):
+                c0=ex(c['solid'][i])+cl*ex(c['water0'][i])+cg*(ex(c['porosity'][i])-ex(c['water0'][i]))
+                c1=ex(c['solid'][i])+cl*ex(c['water1'][i])+cg*(ex(c['porosity'][i])-ex(c['water1'][i]))
+                storage+=ex(c['dz'][i])*(c1*temp[i]-c0*ex(c['temperature0'][i]))
+                external+=cl*ex(c['water_in'][i])*ex(c['water_source_t'][i])+cg*ex(c['gas_in'][i])*ex(c['gas_source_t'][i])
+                external-=(cl*(ex(c['water_out'][i])-x[i])+cg*ex(c['gas_out'][i]))*temp[i]
+            external+=ex(c['heat_into'][1])+ex(c['contact'][1])*(ex(c['contact_t'][1])-temp[-1])
+            for phase,cp in [('water',cl),('gas',cg)]:
+                bottom=ex(c[phase+'_face'][-1]);external-=cp*bottom*(temp[-1] if bottom>=0 else ex(c[phase+'_boundary_t'][1]))
+            whole=storage-external-Qs-Ql-Hs*(Ta-Ts)-Hl*(Ta-Tl)-cl*R*Tr+Es*(latent+cv*Ts)+E*(latent+cv*Tl)+cl*O*Ts
+            assert max(soil,abs(skin),abs(leaf),abs(whole))<=limit,(count,str(whole),str(skin),str(leaf),str(soil))
+            assert abs(whole-reported)<=128*ex(2**-52)*max(D(1),abs(whole))
+            for k,value in [('soil',soil),('skin',skin),('leaf',leaf),('whole',whole),('root_mass',mass)]:maxima[k]=max(maxima[k],abs(value))
+            count+=1;active+=E>0
+        assert next(rows,None) is None and count and active
+    return dict(frames=count,actual_positive_root_frames=active,maximum_absolute_residuals={k:str(v) for k,v in maxima.items()},precision_digits=100,whole_external_inventory_reassembled=True)
+
+def prepare(output,opt,energy12=False):
+    output.mkdir(exist_ok=False);z,manifest,prefix,parent_metadata,provenance=provider.provider_archive(opt,energy12)
+    compiler=Path(shutil.which('gfortran'));assert H(compiler.read_bytes())==parent_metadata['identity']['compiler_sha256']
+    reference=output/'provider';recovered={}
+    for name in z.namelist():
+        if name.startswith(prefix):
+            b=z.read(name);assert H(b)==manifest[name]['sha256'];p=reference/name.removeprefix(prefix);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b);recovered[name]=H(b)
+    original=ROOT/'reference/swap-4.3.1/projects/1.hupselbrook';case=output/'case';shutil.copytree(original,case)
+    before={p.name:H(p.read_bytes()) for p in original.iterdir() if p.is_file()}
+    p=case/'swap.swp';text=p.read_text(encoding='cp1252')
+    for key,date in [('TSTART','2002-05-01'),('TEND','2002-05-03')]:
+        text,n=re.subn(r'(?mi)^([ \t]*'+key+r'[ \t]*=[ \t]*)\d{4}-\d{2}-\d{2}',lambda m:m[1]+date,text);assert n==1
+    p.write_text(text,encoding='cp1252');p=case/'283.met';lines=p.read_text(encoding='cp1252').splitlines();changed=0
+    for i,line in enumerate(lines):
+        row=line.split(',')
+        if len(row)==12 and row[3]=='2002' and row[2]=='05' and row[1] in ('01','02'):
+            row[4:12]=['18000.0','10.0','22.0','1.4','2.0','0.000','2.0','0.000'];lines[i]=','.join(row);changed+=1
+    assert changed==2;p.write_text('\n'.join(lines)+'\n',encoding='cp1252')
+    forcing=output/'energy21.dat';forcing.write_text('ENERGY21_DRY_SIMPLE_CROP_V1\n0\n15 12 10 8 7 9\n15 8\n0 80\n',encoding='ascii')
+    model.preflight(case,forcing)
+    after={p.name:H(p.read_bytes()) for p in case.iterdir() if p.is_file()};assert {n for n in before if before[n]!=after[n]}=={'swap.swp','283.met'}
+    roles=dict(role='New explicit warm dry May active simple-crop coupling control, not measured field/historical equivalence',original=before,controlled=after,changes='TSTART May1/TEND May3; only May1/2 meteorology warm dry; original SWCROP1/calendar/soil/crop parameters unchanged; caloric range0..80 explicitly manufactured',forcing_sha256=H(forcing.read_bytes()),provider_provenance=provenance,recovered_members=recovered,excluded_pair_actual_selections=0)
+    (output/'INPUT_ROLES.json').write_text(json.dumps(roles,indent=2)+'\n',encoding='utf8')
+    cmd=[sys.executable,'-B',str(ROOT/'tools/solute/run_original_project.py'),'--project',str(case),'--reference-work',str(reference),'--build-only','--kernel-opt',opt,'--donor-opt',opt,'--output',str(output/'parent')]
+    q=subprocess.run(cmd,cwd=ROOT,capture_output=True,timeout=240);(output/'parent-build.stdout').write_bytes(q.stdout);(output/'parent-build.stderr').write_bytes(q.stderr);(output/'PARENT_COMMAND.json').write_text(json.dumps(cmd,indent=2)+'\n',encoding='utf8');assert q.returncode==0,(q.stdout[-2000:],q.stderr[-2000:])
+    return reference,case,forcing
+
+def finish(output):
+    case=output/'case';forcing=output/'energy21.dat';full=output/'full';first=full/'accepted-column-1-day-1.zip'
+    pin=H(first.read_bytes());model.run(output/'energy',case,forcing,output/'cold',2,restart=first,restart_day=1)
+    def native(path):
+        with zipfile.ZipFile(path) as a:return {n:a.read(n) for n in model.host.CHECKPOINT_FILES}
+    assert native(full/'accepted-column-1-day-2.zip')==native(output/'cold/accepted-column-1-day-2.zip')
+    assert H(first.read_bytes())==pin
+    f=list(frames(full/'original/energy08-trace.txt'));c=list(frames(output/'cold/original/energy08-trace.txt'));cut=f[0][0]+1
+    assert [row for row in f if row[0]>=cut-1e-8]==c and c
+    reports={kind:observe(output/kind/'original') for kind in ('full','cold')}
+    for kind,report in reports.items():(output/(kind+'-INDEPENDENT.json')).write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
+    result=dict(status='ACTUAL_ORIGINAL_DRY_SIMPLE_CROP_ALL_STEP_COMPLETE_EXTERNAL_AND_FULL_NATIVE_COLD_LOCAL_PASS',actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),observations=reports,complete_native_files=list(model.host.CHECKPOINT_FILES),unique_new_primary_days=2,cold_continuation_days=1,old_model_periods_repeated=0,whole_SWAP_energy_qualified=False,whole_historical_equivalence='NOT_QUALIFIED',canonical_admitted=False,excluded_pair_actual_selections=0)
+    (output/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8');return result
+
+def run(output,opt,energy12=False,components=None):
+    reference,case,forcing=prepare(output,opt,energy12)
+    model.build(output/'parent',reference/'build',output/'energy',opt,case,forcing,components=components)
+    model.run(output/'energy',case,forcing,output/'full',2)
+    result=finish(output);print(json.dumps(result));return result
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--provider-energy12',action='store_true');p.add_argument('--components',type=Path);p.add_argument('--finish-only',action='store_true');a=p.parse_args()
+    if a.finish_only:print(json.dumps(finish(a.output.resolve())))
+    else:run(a.output.resolve(),a.opt,a.provider_energy12,a.components)
