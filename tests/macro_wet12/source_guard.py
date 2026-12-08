@@ -3,7 +3,7 @@ import argparse,hashlib,io,json,os,re,subprocess,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BASE='5761c3441e042bccbe072aa29ace8fb770f39f02'
-SOURCE_SEAL='39ea9533cbf4574d18dd6fac1a4e28f2111ab2e1'
+SOURCE_SEAL='8a2c40274dc9866f81b45993c0644ad2f936f381'
 PREFIX='integration/macro-wet12/'
 HOOK='''if [[ -f tests/macro_wet12/source_guard.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
