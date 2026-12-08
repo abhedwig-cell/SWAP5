@@ -1,5 +1,21 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Finite pond inventory and strict local closure continuation (2026-12-08)
+
+| Claim | Owning authority |
+| --- | --- |
+| Actual admitted bare-soil meteorology/water route | [Energy16 admission](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy16/CANONICAL_ADMISSION_RECEIPT.json), actual code38bc813f and metadata4881f3a5 |
+| Finite pond storage, single existing thermal solve and explicit physical inputs | [Energy17 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy17/integration/nomacro-energy17/CONTRACT.md) and [status](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy17/integration/nomacro-energy17/STATUS.json); local O0/O2 pass, portable/admission pending |
+| Evolving pond native state, actual thermal rollback and exact complete cold | Same Energy17 authority; actual local builds06589678/31bdd7e9, readers e24185ed/31bdd7e9 and actual adapter rollback4b79f3a7 |
+| Separate local/column/pond numerical acceptance on the unchanged original PDE | ENERGY17_WATER_CLOSURE_V1 in Energy17; original refused water packet retained, no physical gate relaxation or stock/flux correction |
+
+Original component/query/state failures and the optimized CRC diagnostic retain
+their real source/bytes/roles. Initial local archive a46caa2b is an incomplete
+checkpoint, not a qualification/admission. All later native evidence must be
+retained before resource release. Closed predecessor source owners retain their
+own historical actors. Full crop/snow/phase energy, universal private rollback
+and historical scientific equivalence remain separate unfinished requirements.
+
 ## Bare-soil skin and real forcing continuation (2026-12-08)
 
 | Claim | Owning authority |

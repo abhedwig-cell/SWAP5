@@ -1,0 +1,139 @@
+{
+  "baseline": "4881f3a5eb56626963c5e108d02fd968b4c7e4df",
+  "files": {
+    "src/process/mod_pmdirect_swetr0_process.f90": {
+      "original_sha256": "6cc1775cc3ddfd8f7995d9b5bf51aa812f0c4a2fa6533fa53a4a8bc856aec8c0",
+      "target_sha256": "b86311429219f502274142e0be050c0974f1d37a9250398a441ed97ba4377263",
+      "edits": [
+        {
+          "old_start": 6,
+          "old_end": 6,
+          "new_start": 6,
+          "new_end": 7,
+          "old": "",
+          "new": "  public :: evaluate_pmdirect_unvegetated_surface17_daily\n"
+        },
+        {
+          "old_start": 110,
+          "old_end": 111,
+          "new_start": 111,
+          "new_end": 127,
+          "old": "  pure subroutine evaluate_pmdirect_swetr0_daily_core(weather, site, canopy, result, diagnostics, surface_energy, bare_surface_available)\n",
+          "new": "  pure subroutine evaluate_pmdirect_unvegetated_surface17_daily(weather, site, canopy, result, diagnostics, soil_energy, pond_energy, available)\n    type(pmdirect_swetr0_weather_t), intent(in) :: weather\n    type(pmdirect_swetr0_site_t), intent(in) :: site\n    type(pmdirect_swetr0_canopy_t), intent(in) :: canopy\n    type(pmdirect_swetr0_daily_result_t), intent(out) :: result\n    type(pmdirect_swetr0_diagnostics_t), intent(out) :: diagnostics\n    real(real64),intent(out)::soil_energy(3),pond_energy(3)\n    logical,intent(out)::available\n    call evaluate_pmdirect_swetr0_daily_core(weather,site,canopy,result,diagnostics,soil_energy,available,pond_energy)\n    available=available.and.all(ieee_is_finite(pond_energy))\n    if(.not.available)then\n      soil_energy=0.0_real64;pond_energy=0.0_real64\n    end if\n  end subroutine evaluate_pmdirect_unvegetated_surface17_daily\n\n  pure subroutine evaluate_pmdirect_swetr0_daily_core(weather, site, canopy, result, diagnostics, surface_energy, bare_surface_available, pond_surface_energy)\n"
+        },
+        {
+          "old_start": 118,
+          "old_end": 118,
+          "new_start": 134,
+          "new_end": 135,
+          "old": "",
+          "new": "    real(real64), intent(out), optional :: pond_surface_energy(3)\n"
+        },
+        {
+          "old_start": 127,
+          "old_end": 127,
+          "new_start": 144,
+          "new_end": 145,
+          "old": "",
+          "new": "    if(present(pond_surface_energy)) pond_surface_energy=0.0_real64\n"
+        },
+        {
+          "old_start": 274,
+          "old_end": 274,
+          "new_start": 292,
+          "new_end": 293,
+          "old": "",
+          "new": "        if(present(pond_surface_energy)) pond_surface_energy=[(rnp-rnl)*1.0e6_real64,rho*cp*1000.0_real64/ras,tav]\n"
+        }
+      ]
+    },
+    "src/process/mod_reference_et_demand_process.f90": {
+      "original_sha256": "bdec810284204c35c21267bd9cff269a0d74e235640c1ec586557e79364dc998",
+      "target_sha256": "bef99cae375fd6ad29f73958b2e8f3006f08c5dc66abd2763e429f76507afacd",
+      "edits": [
+        {
+          "old_start": 6,
+          "old_end": 6,
+          "new_start": 6,
+          "new_end": 7,
+          "old": "",
+          "new": "  public :: evaluate_traditional_unvegetated_surface17_daily\n"
+        },
+        {
+          "old_start": 277,
+          "old_end": 278,
+          "new_start": 278,
+          "new_end": 293,
+          "old": "  pure subroutine evaluate_traditional_pm_daily_core(weather, parameters, result, diagnostics, surface_energy, bare_surface_available)\n",
+          "new": "  pure subroutine evaluate_traditional_unvegetated_surface17_daily(weather, parameters, result, diagnostics, soil_energy, pond_energy, available)\n    type(traditional_pm_weather_t), intent(in) :: weather\n    type(daily_atmospheric_demand_parameters_t), intent(in) :: parameters\n    type(traditional_pm_daily_result_t), intent(out) :: result\n    type(reference_et_demand_diagnostics_t), intent(out) :: diagnostics\n    real(real64),intent(out)::soil_energy(3),pond_energy(3)\n    logical,intent(out)::available\n    call evaluate_traditional_pm_daily_core(weather,parameters,result,diagnostics,soil_energy,available,pond_energy)\n    available=available.and.all(ieee_is_finite(pond_energy))\n    if(.not.available)then\n      soil_energy=0.0_real64;pond_energy=0.0_real64\n    end if\n  end subroutine evaluate_traditional_unvegetated_surface17_daily\n\n  pure subroutine evaluate_traditional_pm_daily_core(weather, parameters, result, diagnostics, surface_energy, bare_surface_available, pond_surface_energy)\n"
+        },
+        {
+          "old_start": 286,
+          "old_end": 286,
+          "new_start": 301,
+          "new_end": 302,
+          "old": "",
+          "new": "    real(real64), intent(out), optional :: pond_surface_energy(3)\n"
+        },
+        {
+          "old_start": 296,
+          "old_end": 296,
+          "new_start": 312,
+          "new_end": 313,
+          "old": "",
+          "new": "    if(present(pond_surface_energy)) pond_surface_energy=0.0_real64\n"
+        },
+        {
+          "old_start": 437,
+          "old_end": 437,
+          "new_start": 454,
+          "new_end": 455,
+          "old": "",
+          "new": "        if(present(pond_surface_energy)) pond_surface_energy=[(rnp-rnl)*1.0e6_real64,rho*cp*1000.0_real64/ras,tav]\n"
+        }
+      ]
+    },
+    "docs/status-a/CURRENT_STATUS.md": {
+      "original_sha256": "9e631911759bd3c42c597726d5210c5c5b23f326461c6f304046f99f64f73702",
+      "target_sha256": "665357cca1cda253615844c872cec983aadaeb10f6b3002669bd40864bec2c6c",
+      "edits": [
+        {
+          "old_start": 1,
+          "old_end": 1,
+          "new_start": 1,
+          "new_end": 27,
+          "old": "",
+          "new": "\n## Finite pond heat and actual local closure (2026-12-08)\n\n[Energy16 actual admission](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy16/CANONICAL_ADMISSION_RECEIPT.json)\nowns the admitted warm bare-soil daily meteorology/water connection.\n[Energy17 status](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy17/integration/nomacro-energy17/STATUS.json)\ntracks the next explicit well-mixed liquid pond model, with finite heat storage,\nactual original pond Penman radiation, actual evaporation/runoff and a separate\n28-byte evolving pond-temperature codec. This checkpoint is locally tested,\nwith portable qualification and current admission still pending.\n\nLocal O0/O2 each pass two new labelled severe-rain primary days:19636 thermal\nsteps plus5000 exact complete-native cold steps. Every soil/pond/combined energy\ninventory and actual local/column/surface Newton residual is checked. Maximum\nindependent combined residual1.69e-12J/cm2 is below the unchanged1e-9 limit.\nFive actual post-B1 refusal contexts per optimization restore thermal and pond\nphysical bytes and inputs exactly, then retry bitwise equal to a direct step.\n\nAn original strong-rain water counterexample is retained. The new route adds\nan explicitly separate stricter convergence policy to the same original Newton\noperator; no mass or energy tolerance is relaxed and no balancing source is\ninvented. Original B1, old physical kernels, practical/default commands and\nexisting native schemas remain unchanged. The new option has its own identity.\nWhole crop/snow/phase energy, universal private inner water/crop rollback and\nhistorical scientific equivalence remain NOT_QUALIFIED. SWTILL1/SWBOTB9 has\nzero actual model and negative selections. Older entries retain their dates.\n"
+        }
+      ]
+    },
+    "docs/status-a/CURRENT_ARCHITECTURE.md": {
+      "original_sha256": "21a3900754cca0802ddfc4837a20dd8ecc5c6230be63f68648007711029a30e0",
+      "target_sha256": "11167c44ac2be5d95ba97360d6c99ba8ac6fedbe6f3817270f796c37737b1c9c",
+      "edits": [
+        {
+          "old_start": 1,
+          "old_end": 1,
+          "new_start": 1,
+          "new_end": 25,
+          "old": "",
+          "new": "\n## Finite water-layer thermal state and numerical policy (2026-12-08)\n\n[Energy17 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy17/integration/nomacro-energy17/CONTRACT.md)\nadds finite well-mixed liquid surface storage to the existing coupled E08 solve.\nThe pond temperature is eliminated algebraically; no second heat solver or new\nB1 equation is introduced. Actual old Penman rnp-rnl owns pond radiation,\ndistinct from bare rns-rnl. The explicit original adapter consumes actual pond\ninventories, qtop, reva+epd and runoff, with a supplied initial temperature and\nfilm resistance. No missing heat or future pond temperature is inferred.\n\nThe I/O-free state owner returns a candidate; only accepted thermal state commits\nit. Its28-byte optional codec stores actual pond depth/temperature, explicit\nmodel magic and CRC. A separate generated E17 macro.bin section and complete\nphysical/build/input binding protect original cold continuation. Existing\nnative schemas and default/E16 adapter files remain literal.\n\nENERGY17_WATER_CLOSURE_V1 is a separate numerical stop policy on the same\noriginal HeadCalc/PDE, with complete source inverse. Explicit local/column/pond\nresidual arguments feed worker scratch diagnostics. No other module reads\nHeadCalc private arrays, and no new kernel I/O or persistent numerical column\nfield is introduced. Original reference/default modes remain available.\nActual local tests pass; portable/current admission is pending at this checkpoint.\nWhole crop/snow/phase energy and universal private inner rollback remain open.\n"
+        }
+      ]
+    },
+    "docs/status-a/TRACEABILITY.md": {
+      "original_sha256": "0263c145c8ec26282637ee87f18a945cc775478d49cdb19490cc960c570be053",
+      "target_sha256": "6b4501614695dd50fa9336c8ef980bacf3af0354a9a8e6d1b66a62b199c6950c",
+      "edits": [
+        {
+          "old_start": 1,
+          "old_end": 1,
+          "new_start": 1,
+          "new_end": 17,
+          "old": "",
+          "new": "\n## Finite pond inventory and strict local closure continuation (2026-12-08)\n\n| Claim | Owning authority |\n| --- | --- |\n| Actual admitted bare-soil meteorology/water route | [Energy16 admission](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy16/CANONICAL_ADMISSION_RECEIPT.json), actual code38bc813f and metadata4881f3a5 |\n| Finite pond storage, single existing thermal solve and explicit physical inputs | [Energy17 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy17/integration/nomacro-energy17/CONTRACT.md) and [status](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy17/integration/nomacro-energy17/STATUS.json); local O0/O2 pass, portable/admission pending |\n| Evolving pond native state, actual thermal rollback and exact complete cold | Same Energy17 authority; actual local builds06589678/31bdd7e9, readers e24185ed/31bdd7e9 and actual adapter rollback4b79f3a7 |\n| Separate local/column/pond numerical acceptance on the unchanged original PDE | ENERGY17_WATER_CLOSURE_V1 in Energy17; original refused water packet retained, no physical gate relaxation or stock/flux correction |\n\nOriginal component/query/state failures and the optimized CRC diagnostic retain\ntheir real source/bytes/roles. Initial local archive a46caa2b is an incomplete\ncheckpoint, not a qualification/admission. All later native evidence must be\nretained before resource release. Closed predecessor source owners retain their\nown historical actors. Full crop/snow/phase energy, universal private rollback\nand historical scientific equivalence remain separate unfinished requirements.\n"
+        }
+      ]
+    }
+  }
+}

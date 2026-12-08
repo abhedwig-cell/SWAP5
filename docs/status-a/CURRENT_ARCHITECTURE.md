@@ -1,5 +1,29 @@
 # SWAP5 Status-A current architecture
 
+## Finite water-layer thermal state and numerical policy (2026-12-08)
+
+[Energy17 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy17/integration/nomacro-energy17/CONTRACT.md)
+adds finite well-mixed liquid surface storage to the existing coupled E08 solve.
+The pond temperature is eliminated algebraically; no second heat solver or new
+B1 equation is introduced. Actual old Penman rnp-rnl owns pond radiation,
+distinct from bare rns-rnl. The explicit original adapter consumes actual pond
+inventories, qtop, reva+epd and runoff, with a supplied initial temperature and
+film resistance. No missing heat or future pond temperature is inferred.
+
+The I/O-free state owner returns a candidate; only accepted thermal state commits
+it. Its28-byte optional codec stores actual pond depth/temperature, explicit
+model magic and CRC. A separate generated E17 macro.bin section and complete
+physical/build/input binding protect original cold continuation. Existing
+native schemas and default/E16 adapter files remain literal.
+
+ENERGY17_WATER_CLOSURE_V1 is a separate numerical stop policy on the same
+original HeadCalc/PDE, with complete source inverse. Explicit local/column/pond
+residual arguments feed worker scratch diagnostics. No other module reads
+HeadCalc private arrays, and no new kernel I/O or persistent numerical column
+field is introduced. Original reference/default modes remain available.
+Actual local tests pass; portable/current admission is pending at this checkpoint.
+Whole crop/snow/phase energy and universal private inner rollback remain open.
+
 ## Explicit atmosphere and surface ownership (2026-12-08)
 
 [Energy15](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy15/CONTRACT.md)

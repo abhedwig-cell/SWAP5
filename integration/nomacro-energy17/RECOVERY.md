@@ -40,5 +40,50 @@ bare rns-rnl. Old ET/core equations remain unchanged; affected source proof,
 exact old/default/E16 preservation and original Penman pond-reference proof
 must precede portability/admission. No actual original-project pond route is
 enabled yet; complete original result.end/macro.bin integration remains next.
+
+## Actual local original-project completion checkpoint
+
+The E17 route now exists under app/soil_energy17, separate from unchanged
+default/E16 routes. Warm severe1000mm/day labelled controls exercise finite
+pond storage with explicit film resistance0.0001day*cm2*K/J. This is not measured
+meteorology or field equivalence. Actual pond Penman rnp-rnl comes from new
+read-only queries into the same PM cores. Local eight contexts per optimization
+preserve actual original Penman and old/default/E16 query bytes at9770df19.
+
+Original native attempt4aa21 failed2 at t37256.006: top water residual
+3.3285874057e-14cm exceeded the unchanged2.4585558418e-14cm gate. Source973178
+added only original rejected-packet diagnostics; native-v2 retains that packet,
+independently read by audit/read-rejected.py. No day was published. A numerical
+policy, separately identified from the physical model, refines the same original
+Newton stop criterion. Source f28ccd added the explicit criterion;065896 fixed
+only a source-generator header anchor (native-v3 stopped before compilation).
+
+Actual O0 bundle0658967834ea8e1386c881cc81f46b0abfdede69 native-v4 passed its
+two primary days; reader e24185ede2b0e227570593c595c959c2a95b8870 executed only
+its one cold continuation and read all original primary bytes. O2 source
+31bdd7e97ec871bc338505429e6cae982852cd87 native-v1 passed full and cold.
+Each:19636 primary frames,5000 cold frames, every soil/pond/combined energy
+and actual local/column/pond Newton diagnostic checked, full result.end and
+macro.bin exactly identical and wrong physical-model checkpoint refused.
+Maximum independent combined1.689829667640828937110479535e-12J/cm2 versus1e-9.
+No physical acceptance limit was loosened and no mass/heat correction applied.
+
+Actual adapter rollback at4b79f3a72a3e12b6dc7afa0749bfcd80f56a6354 passes O0/O2:
+five positives and five post-B1 refusals each. Unwrapped original B1 demonstrably
+mutates thermal physical state first; managed failure restores120056 thermal+
+pond bytes and all input bytes, publishes no accepted frame, and exact valid
+same-process retry matches the direct control. Universal private water/crop
+inner rollback and crop/snow/phase/global historical equivalence remain open.
+
+Initial local checkpoint a46caa2b61d32205d51bccaaf4aba4e064cb5e34 stores412
+original members4391006bytes, SHA3b4770ee420cfc91dc64433b447b5a5813db2a8b3304cd84190d2b71ca4e0f09.
+It predates actual native integration; native-v1..4 and later controls still
+need final raw custody before any resource release. Own existing qtop-v2
+O0/O2 provider caches are explicitly protected for current meteorology/rollback
+dependency. Release those exact protections after final portable/custody work.
+
+Next: current source/doc inverse, strict docs and targeted four-host science,
+independent original HTTP artifact reading, whole actual C/genuineS/M code and
+formal metadata admission. Do not repeat successful local primary days.
 No original-project pond route may be enabled without evolving persisted pond
 temperature and exact cold/retry proof. SWTILL1/SWBOTB9 remains excluded.
