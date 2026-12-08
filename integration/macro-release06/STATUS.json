@@ -1,13 +1,13 @@
 {
   "work_unit": "SWAP5-MACRO-RELEASE-CLOSURE06",
   "baseline": "37be797668720cf2c3acd8baf2c0a4fe3bddbd76",
-  "last_reconciled_head": "ea434fb4c107e5c4c4556e8847ca5a7feaa212d2",
-  "last_reconciled_upstream": "ea434fb4c107e5c4c4556e8847ca5a7feaa212d2",
+  "last_reconciled_head": "876c2682797a145d4683c62c7bee2d4a3f835474",
+  "last_reconciled_upstream": "876c2682797a145d4683c62c7bee2d4a3f835474",
   "implemented": true,
   "persisted": true,
   "tested": true,
   "qualified": true,
-  "branch": "codex/macro-release06",
+  "branch": "codex/macro-release06-admission",
   "authority_paths": [
     "integration/macro-core-priority04/STATUS.json",
     "integration/macro-core-priority04/CANONICAL_ADMISSION_RECEIPT.json",
@@ -33,14 +33,13 @@
     "app/hybrid_water",
     "tools/solute/run_water.py"
   ],
-  "blockers": [
-    "Actual sealed candidate/genuine synthetic/canonical source admission and bounded postimage",
-    "Final actual admission metadata, source/CI HTTP custody and owned storage cleanup"
-  ],
-  "next_action": "Seal current actual source, run pure original-data owner, create controlled PR, qualify genuine S/M and update actual readiness. No physical period replay.",
+  "blockers": [],
+  "next_action": "No necessary first-release code change remains. Use documented registered water profile; separately qualify any extension of source mappings, heat/chemistry or historical contact physics.",
   "recovery_point": "TEST_SELECTION_FINAL006.json and CONTINUATION_STATE.json",
-  "MACRO_PUBLIC_APPLICATION_READY": false,
-  "MACRO_RELEASE_READY": false,
+  "MACRO_PUBLIC_APPLICATION_READY": true,
+  "MACRO_RELEASE_READY": true,
   "MACRO_HISTORICAL_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
-  "testing_scope": "All four actual original481daypublic periods, source/input/executable/native/component/total water readback, own cold, actual rollback/direct smaller retry,8refusals and independent configuration pass. Controlled canonical source/postimage admission pending."
+  "testing_scope": "Optional hydraulic-potential-wall-v5 water through the normal public run_water entry, registered original Andelst material/forcing with prescribed two-crop calendar, drainage, interception, component output and native4 complete-history restart. Shared Full Richards/FMR kernel; not arbitrary project mapping or general field applicability.",
+  "MACRO_CORE_READY": true,
+  "canonical_admission_receipt": "CANONICAL_ADMISSION_RECEIPT.json"
 }

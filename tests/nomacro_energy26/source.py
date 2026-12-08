@@ -1,7 +1,7 @@
 """Whole admitted predecessor preservation with two exact dispatch insertions."""
 import hashlib,subprocess
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2];BASE='876c2682797a145d4683c62c7bee2d4a3f835474';H=lambda b:hashlib.sha256(b).hexdigest()
+ROOT=Path(__file__).resolve().parents[2];BASE='e777ca65a5230ef63da950c05d1cac0320b0b533';H=lambda b:hashlib.sha256(b).hexdigest()
 FCI='.github/workflows/fci-canonical.yml';PUB='tests/nomacro_drainage/frost_publication_scope.py'
 HOOK='''if [[ -f tests/nomacro_energy26/verify.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
@@ -11,7 +11,7 @@ ARTIFACT='            ${{ runner.temp }}/modular-feedback/nomacro-energy26.json\
 PUBHOOK='''    if (Path(__file__).resolve().parents[2]/'tests/nomacro_energy26/verify.py').exists():
         import importlib.util
         path=Path(__file__).resolve().parents[2]/'tests/nomacro_energy26/verify.py'
-        spec=importlib.util.spec_from_file_location('energy25_current_scope',path)
+        spec=importlib.util.spec_from_file_location('energy26_current_scope',path)
         owner=importlib.util.module_from_spec(spec);spec.loader.exec_module(owner)
         return owner.publication_dependencies_unchanged()
 '''

@@ -1,6 +1,6 @@
 """Actual macro-canonical changes versus the unchanged selected energy closure."""
 import ast,io,json,subprocess,zipfile
-from tests.nomacro_energy26.source import blob,git,BASE,H
+from tests.nomacro_energy26.source import blob,git,BASE,H,ROOT
 SCI='86344ab8a8e706c87ad7eb15050e04e08f62baae'
 BEFORE='ea434fb4c107e5c4c4556e8847ca5a7feaa212d2'
 MACRO_CODE='876c2682797a145d4683c62c7bee2d4a3f835474'
@@ -13,7 +13,7 @@ def verify(raw):
   checked.update(paths)
   contexts.append(dict(artifact_id=a['id'],original_energy_scientific_producer=SCI,original_E24_compiled_producer=m['previous_energy_BUILD']['actual_source'],selected_compiled_and_executed_paths=len(paths),current_bodies_literal=True))
  head=git('rev-parse','HEAD').decode().strip();queries=[ref+':'+p for p in sorted(checked) for ref in (SCI,head)]
- packed=subprocess.check_output(['git','cat-file','--batch'],input=('\n'.join(queries)+'\n').encode());cursor=0;bodies={}
+ packed=subprocess.check_output(['git','cat-file','--batch'],input=('\n'.join(queries)+'\n').encode(),cwd=ROOT);cursor=0;bodies={}
  for name in queries:
   end=packed.index(b'\n',cursor);header=packed[cursor:end].split();assert len(header)==3 and header[1]==b'blob';size=int(header[2]);cursor=end+1;body=packed[cursor:cursor+size];cursor+=size;assert packed[cursor:cursor+1]==b'\n';cursor+=1;bodies[name]=body
  assert cursor==len(packed)
