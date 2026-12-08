@@ -1,6 +1,7 @@
 # Candidate next energy contract — standing-canopy liquid export
 
-Draft only: no implementation, scientific qualification or canonical admission.
+State component implemented and locally checked O0/O2; full application event
+model, scientific qualification and canonical admission are pending.
 Original/default B1 and all closed warm science remain literal. This is a named
 potential extension, not a reconstruction of an unrecorded original heat phase.
 
@@ -33,9 +34,9 @@ objects and independent complete external ledger.
 Harvest has delayed physical stock reset in the actual original order:
 interception3 registers L without immediately changing SICACT, integral4
 accounts and clears that counter, and reset_crop later clears SICACT. Therefore
-the immediate-loss template cannot claim harvest support. Either defer harvest
-explicitly or add a separately witnessed two-stage event with actual old and
-new stocks and an original-identity receipt for both stages. Do not repair
+the immediate-loss template cannot claim harvest support. The new state uses
+a separately witnessed two-stage event with actual old and new stocks and an
+original-identity receipt for both stages. Do not repair
 the original chronology by fabricating an intermediate stock.
 
 An event trial must be pure until acceptance. Unknown phase/policy, nonfinite
@@ -52,3 +53,13 @@ real positive-stock native continuation across the event; original Windows and
 Ubuntu O0/O2 producer artifacts independently read. Reuse unchanged providers,
 B1 and modern physics objects. Do not rerun broad historical periods. Keep
 SWTILL1/SWBOTB9 excluded, including negative model controls.
+
+The original operator probe is retained at9693511d6fb58c5b16f4367da53ff624c1498240.
+The standalone component source6ca587d2331c1c1864789235b1f955deef3ef483
+passes83 refusal/owner-and-caller retry controls and11 fresh event ledgers per
+O0/O2. Maximum residual6.569e-18J/cm2 is below the unchanged1e-9 gate. The actual
+old compiled E24 state client preserves complete output and native8bytes.
+Those original component bytes are retained at7eb2b91cacbcd5775dc36777bc527c23b4d34f6b;
+they do not imply delivery by a full original application or qualification of
+later source changes. The next integration adds early native-stock binding,
+atomic forcing/policy configuration and read-only pending-event inspection.

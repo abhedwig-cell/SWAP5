@@ -14,6 +14,7 @@ DECLARATIONS='''
  logical,save::export_pending26=.false.
  type(canopy_export26_trial),save::staged_export26=canopy_export26_trial()
  public::configure_export26,bind_export_stock26,prepare_export26,commit_export26,stage_export26,finish_export26,snapshot_export26
+ public::configure_export_model26,bind_native_export26,validate_export_stock26,peek_export26
 '''
 def render():
  old=subprocess.check_output(['git','cat-file','blob',BASE+':app/soil_energy24/canopy_state.f90'],cwd=ROOT);api=(Path(__file__).with_name('export_api.inc')).read_bytes().replace(b'\r\n',b'\n').decode();anchor=' public::configure_state24,observe_inventory24,inventory24,commit_inventory24,checkpoint_state24\n'

@@ -1,4 +1,64 @@
  ! New named LIQUID_EXPORT event APIs. Original hydrologic state is read-only.
+ subroutine configure_export_model26(range,initial,policy,status)
+  real(real64),intent(in)::range(2),initial
+  integer,intent(in)::policy
+  integer,intent(out)::status
+  integer::st
+  status=E26_EXPORT
+  if(pending.or.export_pending26.or.policy/=EXPORT26_LIQUID)return
+  if(any(.not.ieee_is_finite(range)).or..not.ieee_is_finite(initial))return
+  if(range(1)<0d0.or.range(2)<=range(1).or.initial<range(1).or.initial>range(2))return
+  if(initialized)then
+   if(.not.ieee_is_finite(accepted_temperature))return
+   if(accepted_temperature<range(1).or.accepted_temperature>range(2))return
+  endif
+  ! Validate both operations before either changes the accepted configuration.
+  call configure_export26(policy,st)
+  if(st/=0)error stop 'Inconsistent validated event-policy configuration'
+  call configure_state24(range,initial,st)
+  if(st/=0)error stop 'Inconsistent validated event-caloric configuration'
+  status=0
+ end subroutine
+
+ subroutine bind_native_export26(stock,status)
+  real(real64),intent(in)::stock
+  integer,intent(out)::status
+  status=E26_EXPORT
+  if(.not.initialized.or..not.configured.or.pending.or.export_pending26)return
+  if(export_policy26/=EXPORT26_LIQUID.or..not.ieee_is_finite(stock))return
+  if(stock<0d0)return
+  if(stock_known)then
+   if(stock/=accepted_stock)return
+  else
+   ! Native stock is observed immediately after original restoration, before
+   ! a crop update can hide a loss. Its hydrologic capacity is restored by its
+   ! own original owner; no fabricated capacity is passed to the heat state.
+   accepted_stock=stock;stock_known=.true.;export_epoch26=export_epoch26+1
+  endif
+  status=0
+ end subroutine
+
+ subroutine validate_export_stock26(stock,status)
+  real(real64),intent(in)::stock
+  integer,intent(out)::status
+  status=E26_EXPORT
+  if(.not.initialized.or..not.configured.or..not.stock_known.or.pending.or.export_pending26)return
+  if(export_policy26/=EXPORT26_LIQUID.or..not.ieee_is_finite(stock))return
+  if(stock/=accepted_stock)return
+  status=0
+ end subroutine
+
+ subroutine peek_export26(trial,has_pending,status)
+  type(canopy_export26_trial),intent(inout)::trial
+  logical,intent(out)::has_pending
+  integer,intent(out)::status
+  has_pending=export_pending26;status=0
+  if(.not.has_pending)return
+  status=E26_EXPORT
+  if(.not.valid_export26(staged_export26,.true.))return
+  trial=staged_export26;status=0
+ end subroutine
+
  subroutine configure_export26(policy,status)
   integer,intent(in)::policy
   integer,intent(out)::status
