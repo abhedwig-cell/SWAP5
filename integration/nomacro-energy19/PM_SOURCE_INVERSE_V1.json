@@ -1,0 +1,36 @@
+{
+  "base": "bdd2eb5179b67fb511989d2b2fbab91e099b26d9",
+  "path": "src/process/mod_pmdirect_swetr0_process.f90",
+  "baseline_sha256": "b86311429219f502274142e0be050c0974f1d37a9250398a441ed97ba4377263",
+  "current_sha256": "26ceae8155ab81d172dc2694ac2004993229e0b8253c91414dba9bd0ae0bd8da",
+  "whole_normalized_inverse": true,
+  "old_public_signatures_changed": false,
+  "old_type_layouts_changed": false,
+  "old_numerical_statements_changed": 0,
+  "edits": [
+    {
+      "old": "  public :: evaluate_pmdirect_unvegetated_surface17_daily\n",
+      "new": "  public :: evaluate_pmdirect_unvegetated_surface17_daily\n  public :: evaluate_pmdirect_canopy_partition19_daily\n"
+    },
+    {
+      "old": "  pure subroutine evaluate_pmdirect_swetr0_daily_core(",
+      "new": "  pure subroutine evaluate_pmdirect_canopy_partition19_daily(weather,site,canopy,result,diagnostics,raw_net,net,contact,tair,available)\n    type(pmdirect_swetr0_weather_t),intent(in)::weather\n    type(pmdirect_swetr0_site_t),intent(in)::site\n    type(pmdirect_swetr0_canopy_t),intent(in)::canopy\n    type(pmdirect_swetr0_daily_result_t),intent(out)::result\n    type(pmdirect_swetr0_diagnostics_t),intent(out)::diagnostics\n    ! Columns 1=soil, 2=canopy, 3=alternative pond; horizontal-area quantities.\n    real(real64),intent(out)::raw_net(3),net(3),contact(3),tair\n    logical,intent(out)::available\n    call evaluate_pmdirect_swetr0_daily_core(weather,site,canopy,result,diagnostics, &\n      partition_raw19=raw_net,partition_net19=net,partition_contact19=contact,partition_tair19=tair,partition_available19=available)\n  end subroutine evaluate_pmdirect_canopy_partition19_daily\n\n  pure subroutine evaluate_pmdirect_swetr0_daily_core("
+    },
+    {
+      "old": "diagnostics, surface_energy, bare_surface_available, pond_surface_energy)\n",
+      "new": "diagnostics, surface_energy, bare_surface_available, pond_surface_energy, &\n    partition_raw19,partition_net19,partition_contact19,partition_tair19,partition_available19)\n"
+    },
+    {
+      "old": "    logical, intent(out), optional :: bare_surface_available\n",
+      "new": "    logical, intent(out), optional :: bare_surface_available\n    real(real64),intent(out),optional::partition_raw19(3),partition_net19(3),partition_contact19(3),partition_tair19\n    logical,intent(out),optional::partition_available19\n"
+    },
+    {
+      "old": "    if(present(bare_surface_available)) bare_surface_available=.false.\n",
+      "new": "    if(present(bare_surface_available)) bare_surface_available=.false.\n    if(present(partition_raw19))partition_raw19=0d0\n    if(present(partition_net19))partition_net19=0d0\n    if(present(partition_contact19))partition_contact19=0d0\n    if(present(partition_tair19))partition_tair19=0d0\n    if(present(partition_available19))partition_available19=.false.\n"
+    },
+    {
+      "old": "  end subroutine evaluate_pmdirect_swetr0_daily_core\n",
+      "new": "    if(present(partition_raw19).and.present(partition_net19).and.present(partition_contact19).and. &\n      present(partition_tair19).and.present(partition_available19))then\n      if(canopy%crop_emerged.and.canopy%lai>0d0.and.canopy%vegetation_cover_fraction>1d-6.and. &\n        canopy%vegetation_cover_fraction<1d0-1d-6)then\n        partition_raw19=[rns-rnl,rnc-rnl,rnp-rnl]*1d6\n        partition_net19=partition_raw19*[1d0-canopy%vegetation_cover_fraction,canopy%vegetation_cover_fraction, &\n          1d0-canopy%vegetation_cover_fraction]\n        partition_contact19=rho*cp*1000d0/[ras,rac,ras]\n        partition_tair19=tav\n        partition_available19=all(ieee_is_finite(partition_raw19)).and.all(ieee_is_finite(partition_net19)).and. &\n          all(ieee_is_finite(partition_contact19)).and.all(partition_contact19>0d0).and.ieee_is_finite(partition_tair19)\n        if(.not.partition_available19)then\n          partition_raw19=0d0;partition_net19=0d0;partition_contact19=0d0;partition_tair19=0d0\n        endif\n      endif\n    endif\n  end subroutine evaluate_pmdirect_swetr0_daily_core\n"
+    }
+  ]
+}
