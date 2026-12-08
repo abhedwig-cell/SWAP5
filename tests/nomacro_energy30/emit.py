@@ -3,7 +3,7 @@ import argparse,hashlib,json,pathlib,subprocess,sys
 ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'app/hybrid_water'))
 import daily_host,experimental_project
 from tests.nomacro_energy28 import render as old
-from tests.nomacro_energy17.emit import hydraulic
+from app.soil_energy17.render import hydraulic
 from tests.nomacro_energy29 import render as contact
 from tests.nomacro_energy30 import render
 from time_event_closure import source as event_source,metadata as event_metadata
