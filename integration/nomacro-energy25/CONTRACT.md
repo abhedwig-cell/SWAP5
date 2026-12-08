@@ -1,6 +1,6 @@
 # E25 — original numeric B1 private workspace ownership
 
-Status: investigation, not qualified. Baseline is actual Energy24 metadata
+Status: bounded science qualified; canonical admission pending. Baseline is actual Energy24 metadata
 37be797668720cf2c3acd8baf2c0a4fe3bddbd76. Its physical thermal/input/finite-water
 rollback, original native continuity and complete local/period energy remain
 closed evidence. Their actual original producer9a801a7e and raw data8539a246
@@ -45,3 +45,43 @@ until a real ownership or numerical dependency defect is demonstrated.
 Warm nonmacro numerical heat is the initial bounded scope. SWTILL1/SWBOTB9 is
 excluded, including negative model controls. Capacity-loss/harvest, snow/phase
 energy and universal private crop/water rollback are separate unqualified work.
+
+## Actual bounded finding
+
+Original science dbbc8164809d3d2debe933e68fed53b05335b7e5 / run48086522684
+passes Windows/Ubuntu O0/O2. Four original HTTP archives have been independently
+read and exactly linked to their actual Energy24 provider/bridge objects from
+producer9a801a7e. No production source or original legacy unit was compiled;
+no old original-project period was repeated. Each context compiles one neutral
+caller and two C observer/stub units, then reuses both actual linked images for
+the second bottom boundary.
+
+The eight work vectors all change after a managed refusal. Therefore strict
+private-workspace byte restoration is FALSE. Source-reviewed ordering and
+active-index ownership cover initialized nonsingular warm numeric task2,
+top1 and bottom1/2, N2..5000. The native runtime fixtures use N3; they are not
+an exhaustive runtime test of every grid size or initialization branch.
+Only active ranges are scratch: A1 and CN are not read by TRIDAG; Gamma2:N
+and U1:N are written before their relevant forward/backward reads. fAir heap
+values are overwritten before capacity/conductivity use. Its allocation and
+descriptors remain configuration. Initial-profile tsoiltb is not touched by
+task2 and is unallocated in these fixtures; no allocated table-value test is
+claimed. Fatal/singular legacy exits, snow and other top boundaries are outside
+this ownership qualification.
+
+Both bottom boundaries retain exact complete clean-visibility numerical output,
+and exact valid output after finite7.125e70 or quiet-NaN scratch poisoning.
+Three real post-B1 refusal roles preserve public thermal/input and pending heat
+and have exact accepted physical/heat/private retry. Complete fresh cell/column,
+skin, root/leaf and external energy are independently reconstructed for104 native
+trial frames at100 digits. Maximum whole residual3.061e-13J/cm2 passes the fixed
+1e-9 gate; no reported residual closes the ledger. Per-trial direct/retry times
+are distinct roles, not a new whole-period continuity proof. Closed Energy24
+whole-period/cold proof is reused at its original identity.
+
+No numerical B1 correction is justified by these observations. Source, defaults
+and closed owners remain literal. This settles bounded scratch ownership and
+accepted-state thermal retry, not universal private water/crop rollback or
+whole historical scientific equivalence. Original native bytes and negatives
+are retained in codex/nomacro-energy25-data01 atd57e2893ff4f129b218080e9812f56b96ba0eb1b,
+RAW/ENERGY25_RAW_V1.zip SHA25691d38ec1d182cb1b0000cb97112f612e5c6436db1bb37a8077cc1bc35305ea95.

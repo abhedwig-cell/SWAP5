@@ -41,7 +41,7 @@ def read(body,artifact_id,expected,output):
   assert br['executed_binary_sha256']=={k:H(v) for k,v in binaries.items()}
   commands=json.loads(z.read(prefix+'COMMANDS.json'))
   if bottom==1:
-   compiles=[q for q in commands if '-c' in q];assert len(compiles)==3 and sorted(Path(q[-1]).name for q in compiles)==['driver.f90','observer.c','stub.c'] and len(commands)==5
+   compiles=[q for q in commands if '-c' in q];assert len(compiles)==3 and sorted(q[-1].replace('\\','/').rsplit('/',1)[-1] for q in compiles)==['driver.f90','observer.c','stub.c'] and len(commands)==5
   else:assert commands==[] and br['actual_binary_method_source']==SCI and br['reused_images_RESULT_sha256']==H(z.read('bottom1/RESULT.json'))
   for field in ('production_source_compiles','original_legacy_compiles','original_project_periods_executed','excluded_pair_actual_selections'):assert br[field]==0
   assert not br['strict_all_private_bytes_restored'] and br['accepted_physical_rollback_and_exact_retry'] and not br['whole_SWAP_energy_qualified'] and not br['canonical_admitted']
