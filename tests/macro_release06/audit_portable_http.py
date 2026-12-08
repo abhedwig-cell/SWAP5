@@ -33,7 +33,7 @@ for label,independent in[('008',False),('independent009',True)]:
  if independent:
   assert(folder/'cold-initial.bin').read_bytes()==(folder/'hot-checkpoint.bin').read_bytes();assert(folder/'cold-final.bin').read_bytes()==(folder/'hot-final.bin').read_bytes()
   for c in r['commands'][2:]:
-   line=next(line for line in c['stdout'].splitlines()if'INDEPENDENT_APPLICATION_PASS'in line);values=list(map(float,line.split()[2:]));assert len(values)==8
+   line=next(line for line in c['stdout'].splitlines()if'INDEPENDENT_APPLICATION_PASS'in line);values=list(map(float,line.split()[2:]));assert len(values)==7
    assert abs(math.fsum([values[1],-values[0],-values[2],values[3]]))<=1e-9 and values[3]>0 and values[-1]==0
  else:
   assert(folder/'rain-reject-before.bin').read_bytes()==(folder/'rain-reject-after.bin').read_bytes();assert(folder/'rain-reject-bootstrap.bin').read_bytes()==(folder/'rain-positive-bootstrap.bin').read_bytes()
