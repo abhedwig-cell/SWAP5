@@ -1,11 +1,11 @@
 {
   "work_unit": "SWAP5-NOMACRO-ENERGY23",
   "baseline": "b1d0b88d921d1a1d0b29a251817505635f8bfa55",
-  "status": "BOUNDED_ORIGINAL_GASH_ENERGY_PROFILE_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+  "status": "BOUNDED_ORIGINAL_GASH_ENERGY_PROFILE_QUALIFIED_CANONICALLY_ADMITTED",
   "implemented": true,
   "tested": true,
   "qualified": true,
-  "canonical_Gash_admitted": false,
+  "canonical_Gash_admitted": true,
   "scientific_consumer": "cec9c66d859771f24ac7ba6f6a5c07952bad676e",
   "scientific_run": 48051544725,
   "physical_binary_producer": "15243a18e8e653907068ecd36c6ac343b697fb23",
@@ -47,7 +47,13 @@
   "excluded_pair_negative_selections": 0,
   "judgments": {
     "supported_nonmacro_functional_release": "UNCHANGED_EXISTING_QUALIFICATION",
-    "declared_energy23_Gash_profile": "QUALIFIED_CANONICAL_ADMISSION_PENDING",
+    "declared_energy23_Gash_profile": "QUALIFIED_AND_CANONICALLY_ADMITTED",
     "historical_scientific_equivalence": "NOT_QUALIFIED"
-  }
+  },
+  "canonical_admitted": true,
+  "code_M": "5761c3441e042bccbe072aa29ace8fb770f39f02",
+  "code_PR": 1912,
+  "admission_data": "9d53769a16365ffcb28ed0132dabc390bc7bc7f8",
+  "admission_sha256": "52a522fad93bd085b82c81e1a3b514f8c8db6b9c791c956008c944f7b090a2b6",
+  "next_action": "Continue actual finite canopy-water storage/Rutter and remaining supported phase/tissue/chemical energy contracts; preserve all closed unchanged physical/scientific evidence and SWTILL1/SWBOTB9 exclusion."
 }
