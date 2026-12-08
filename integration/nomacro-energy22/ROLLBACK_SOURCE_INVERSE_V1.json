@@ -1,0 +1,113 @@
+{
+  "base": "8bbe16b51e120527b56809f884e9ebe76083215b",
+  "original_sha256": "d528837d1a1fd7e45153df4cec05762dc5a15a52bbc960889d4d8b5a6673e82e",
+  "generated_sha256": "0a4e47a1bea0a2468ed4687bd28b5d51dcb6239978f8d7978f682eb9287f4b75",
+  "complete_inverse": true,
+  "changes": [
+    {
+      "old": "energy21",
+      "new": "energy22",
+      "count": 8
+    },
+    {
+      "old": "ENERGY21",
+      "new": "ENERGY22",
+      "count": 2
+    },
+    {
+      "old": "E21",
+      "new": "E22",
+      "count": 1
+    },
+    {
+      "old": "surface21",
+      "new": "surface22",
+      "count": 4
+    },
+    {
+      "old": "ENERGY22_DRY_SIMPLE_CROP_V1",
+      "new": "ENERGY22_INSTANTANEOUS_WET_SIMPLE_CROP_V1",
+      "count": 1
+    },
+    {
+      "old": "use mod_meteo,only:aintcdt,aintc,wfrac\\n",
+      "new": "use mod_meteo,only:aintcdt,aintc,wfrac,graidt\\n use mod_irrigation,only:gird\\n use mod_swap_base,only:swrain\\n",
+      "count": 1
+    },
+    {
+      "old": "sw_inter=1;aintcdt=0d0;aintc=0d0;wfrac=0d0",
+      "new": "sw_inter=1;aintcdt=.0001d0;aintc=.0001d0;wfrac=.001d0;graidt=nraidt+aintcdt;gird=nird;grai=graidt;swrain=0",
+      "count": 1
+    },
+    {
+      "old": " qrot(1:3)=[.01d0,.02d0,.01d0];qrosum=sum(qrot(1:3))\\n initial_reva",
+      "new": " if(trim(label)=='tiny-interception')then;aintcdt=.5d-6;aintc=aintcdt;graidt=nraidt+aintcdt;grai=graidt;end if\\n qrot(1:3)=[.01d0,.02d0,.01d0];qrosum=sum(qrot(1:3))\\n initial_reva",
+      "count": 1
+    },
+    {
+      "old": "case('refuse-wet');aintc=.01d0",
+      "new": "case('refuse-interception-ownership');aintc=.01d0",
+      "count": 1
+    },
+    {
+      "old": "'refuse-wet'",
+      "new": "'refuse-interception-ownership'",
+      "count": 2
+    },
+    {
+      "old": "status/=2101",
+      "new": "status/=2201",
+      "count": 1
+    },
+    {
+      "old": "status/=2102",
+      "new": "status/=2202",
+      "count": 1
+    },
+    {
+      "old": "aintc=0d0;sw_inter=1",
+      "new": "aintc=.0001d0;sw_inter=1",
+      "count": 1
+    },
+    {
+      "old": "real_bytes([qrosum,aintcdt,aintc,wfrac,rad,lat,alt,",
+      "new": "real_bytes([qrosum,aintcdt,aintc,wfrac,graidt,gird,rad,lat,alt,",
+      "count": 1
+    },
+    {
+      "old": "integer_bytes([icrop,croptype,sw_inter,swetr,",
+      "new": "integer_bytes([swrain,icrop,croptype,sw_inter,swetr,",
+      "count": 1
+    },
+    {
+      "old": "    return s,dict(",
+      "new": "    s=s.replace(\"trim(label)=='dry'\",\"trim(label)=='wet-no-soil-flux'\")\n    return s,dict(",
+      "count": 1
+    },
+    {
+      "old": "['gross','rain','runoff','evap','dry',",
+      "new": "['gross','rain','runoff','evap','wet-no-soil-flux','tiny-interception',",
+      "count": 1
+    },
+    {
+      "old": "original_objects=[p for p in original_objects if str(p) not in mains]",
+      "new": "original_objects=[p for p in original_objects if str(p) not in mains and p.name not in ('meteo.o','MOD_meteo.o')]\n    original_objects.append(bundle/'MOD_meteo.o')",
+      "count": 1
+    },
+    {
+      "old": "ACTUAL_ORIGINAL_DRY_SIMPLE_CROP_POST_B1_THERMAL_ROLLBACK_INPUT_BYTES_EXACT_RETRY_LOCAL_PASS",
+      "new": "ACTUAL_ORIGINAL_WET_INPUT_POST_B1_THERMAL_ROLLBACK_INPUT_BYTES_EXACT_RETRY_LOCAL_PASS",
+      "count": 1
+    },
+    {
+      "old": "positive_contexts=5",
+      "new": "positive_contexts=6",
+      "count": 1
+    },
+    {
+      "old": "        reports[label]=report",
+      "new": "        if label=='tiny-interception':assert report['observation']['actual_below_original_small_frames']>0\n        reports[label]=report",
+      "count": 1
+    }
+  ]
+}
