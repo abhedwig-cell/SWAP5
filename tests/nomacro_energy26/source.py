@@ -1,7 +1,7 @@
 """Whole admitted predecessor preservation with two exact dispatch insertions."""
 import hashlib,subprocess
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2];BASE='ea434fb4c107e5c4c4556e8847ca5a7feaa212d2';H=lambda b:hashlib.sha256(b).hexdigest()
+ROOT=Path(__file__).resolve().parents[2];BASE='876c2682797a145d4683c62c7bee2d4a3f835474';H=lambda b:hashlib.sha256(b).hexdigest()
 FCI='.github/workflows/fci-canonical.yml';PUB='tests/nomacro_drainage/frost_publication_scope.py'
 HOOK='''if [[ -f tests/nomacro_energy26/verify.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
@@ -29,4 +29,4 @@ def check():
   else:assert current.get(name)==row,('Undeclared admitted predecessor change',p)
  for name in set(current)-set(old):
   p=name.decode();assert p.startswith(('tests/nomacro_energy26/','integration/nomacro-energy26/','app/soil_energy26/')) or p=='.github/workflows/nomacro-energy26.yml',p
- return dict(status='WHOLE_ADMITTED_E25_PREDECESSOR_LITERAL_EXCEPT_TWO_EXACT_DISPATCH_INSERTIONS',baseline=BASE,actual_head=git('rev-parse','HEAD').decode().strip(),all_previously_admitted_SRC_app_original_archive_and_default_release_literal=True,all_closed_science_and_owner_bodies_literal=True,old_owner_replayed=False,old_owner_HEAD_projected=False,compiler_executions=0,model_executions=0)
+ return dict(status='WHOLE_ACTUAL_MACRO06_CANONICAL_PREDECESSOR_LITERAL_EXCEPT_TWO_EXACT_ENERGY_DISPATCH_INSERTIONS',baseline=BASE,actual_head=git('rev-parse','HEAD').decode().strip(),all_previously_admitted_SRC_app_original_archive_and_default_release_literal=True,all_closed_science_and_owner_bodies_literal=True,old_owner_replayed=False,old_owner_HEAD_projected=False,compiler_executions=0,model_executions=0)
