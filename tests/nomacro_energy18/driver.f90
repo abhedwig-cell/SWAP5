@@ -27,6 +27,9 @@ program driver
       error stop 'NEW_QUERY_CHANGED_DEFAULT_OUTPUT'
    if(out%admissible.neqv.any(i==[1,6,7,8,9,10,11]))error stop 'UNEXPECTED_ADMISSIBILITY'
    if(out%candidate_available.neqv.out%admissible)error stop 'UNACCEPTED_CANDIDATE_PUBLISHED'
+   if(out%phase_equilibrium_qualified.or.out%whole_swap_energy_qualified.or. &
+      out%energy%phase_equilibrium_qualified.or.out%energy%whole_swap_energy_qualified) &
+      error stop 'UNQUALIFIED_SCOPE_PROMOTED'
    if(.not.out%candidate_available)then
       if(out%candidate_state%snow_water_storage/=0d0.or.out%candidate_state%liquid_water_storage/=0d0) &
         error stop 'REFUSAL_COMMITTED_CANDIDATE'
@@ -127,12 +130,19 @@ contains
    integer::u,n
    if(.not.r%admissible.or..not.r%energy%evaluated)error stop 'INVALID_RETRY_RESULT'
    open(newunit=u,status='scratch',access='stream',form='unformatted',action='readwrite')
-   write(u)r%status,r%evaluated,r%admissible,r%candidate_available,r%phase%status,r%phase%available
+   write(u)r%status,r%evaluated,r%admissible,r%candidate_available,r%phase_equilibrium_qualified, &
+     r%whole_swap_energy_qualified,r%phase%status,r%phase%available,r%phase%deficit_clipped,r%phase%warm_soil_bypass
    write(u)r%candidate_state%snow_water_storage,r%candidate_state%liquid_water_storage
    write(u)capture_snow(r%observed_state,r%observed_fluxes,r%observed_diagnostics)
-   write(u)r%phase%ice0_cm,r%phase%ice1_cm,r%phase%ice_melt_cm,r%phase%liquid_drainage_cm, &
+   write(u)r%phase%total0_cm,r%phase%total1_cm,r%phase%liquid0_cm,r%phase%liquid1_cm, &
+     r%phase%ice0_cm,r%phase%ice1_cm,r%phase%ice_melt_cm,r%phase%liquid_drainage_cm, &
+     r%phase%liquid_export_cm,r%phase%sublimation_cm,r%phase%snowfall_cm,r%phase%rain_cm, &
+     r%phase%degree_day_potential_melt_cm,r%phase%rain_potential_melt_cm,r%phase%original_isothermal_temperature_c, &
      r%phase%ice_mass_residual_cm,r%phase%liquid_mass_residual_cm
-   write(u)r%energy%status,r%energy%mass_residual,r%energy%phase_column,r%energy%energy_residual, &
+   write(u)r%energy%status,r%energy%evaluated,r%energy%admissible,r%energy%phase_equilibrium_qualified, &
+     r%energy%whole_swap_energy_qualified,shape(r%energy%mass_residual),shape(r%energy%phase_energy_face), &
+     size(r%energy%phase_column),size(r%energy%energy_residual),size(r%energy%u0),size(r%energy%u1),size(r%energy%net_energy)
+   write(u)r%energy%mass_residual,r%energy%phase_column,r%energy%energy_residual, &
      r%energy%u0,r%energy%u1,r%energy%phase_energy_face,r%energy%net_energy,r%energy%water_column, &
      r%energy%dry_gas_column,r%energy%energy_column
    inquire(unit=u,size=n);allocate(character(len=n)::bytes);read(u,pos=1)bytes;close(u)
