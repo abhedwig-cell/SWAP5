@@ -2,7 +2,9 @@
 import argparse,hashlib,importlib.util,io,json,subprocess,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];H=lambda b:hashlib.sha256(b).hexdigest()
-COMPILERS={'529504042a6630c71ba022c55258f6ee99af068800eb5bfb69979b247e43a5b4','3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e'}
+COMPILERS={
+ '863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6':'GNU Fortran (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 15.2.0',
+ '3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e':'GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0'}
 def load(name):
     s=importlib.util.spec_from_file_location('read_snow18_'+name,Path(__file__).with_name(name+'.py'));m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 def blob(ref,path):return subprocess.check_output(['git','cat-file','blob',ref+':'+path],cwd=ROOT)
@@ -16,6 +18,7 @@ def read(body,science):
         assert whole['actual_source']==feedback['actual_source']==reference['actual_production_source']==reference['actual_reader_source']==science
         assert whole['optimization']==feedback['optimization']==reference['optimization']
         assert feedback['compiler_sha256']==reference['compiler_sha256'] and feedback['compiler_sha256'] in COMPILERS
+        assert feedback['compiler_version']==COMPILERS[feedback['compiler_sha256']]
         for path,pin in feedback['sources'].items():
             raw=blob(science,path);assert pin in (H(raw),H(raw.replace(b'\n',b'\r\n'))),path
         for path in ('run.py','reference_abi.py','driver.f90','render_snow.py'):
