@@ -25,3 +25,12 @@ Keep original failed/censored routes and whole native images. Independently
 read stocks/CRC, all interval and whole-period balances, real rain measure,
 source-boundary trace and exact O0/O2/cold equality where attained. No broad
 campaign, other crop/day selection or historical-equivalence promotion.
+
+Observed qualification amendment: the original uncached O0 route is censored
+and retained as such; its cold continuation is not executed. One structurally
+changed caller candidate reads immutable source data once, preserving current
+owner/history proposals and every physical/solver rule. This is not an unchanged
+timeout retry or split completion. It is requalified once per variant and compared
+against all complete original uncached O2 native states,505 step rows and23 windows.
+The total20s deadline includes Windows process creation; no successful route may
+use the original wait-only timeout overhead. Prior failures/censors keep their roles.
