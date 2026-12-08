@@ -6,7 +6,7 @@ BASE='8bbe16b51e120527b56809f884e9ebe76083215b'
 SCIENCE='15243a18e8e653907068ecd36c6ac343b697fb23'
 DATA='b154ec055d51863fed87be504a56875e7f4f5e82'
 DOCUMENTED='c9dded43fd40be8345764ad54813530483661f12'
-SEAL='0000000000000000000000000000000000000000'
+SEAL='42131b2f855dfa03207a7972b98619cc99675efc'
 PREFIX='integration/nomacro-energy22/';SELF='tests/nomacro_energy22/verify.py'
 FCI='.github/workflows/fci-canonical.yml';PUBLICATION='tests/nomacro_drainage/frost_publication_scope.py'
 HOOK='''if [[ -f tests/nomacro_energy22/verify.py ]]; then
