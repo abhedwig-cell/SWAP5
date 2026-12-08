@@ -1,8 +1,8 @@
 # E22 — instantaneous wet-canopy energy contract
 
-Status: component controls passed locally O0/O2; original-project/native and
-cross-host qualification are still pending. No E22 canonical or historical
-scientific-equivalence admission is claimed. E21 remains the closed admitted
+Status: component and original Braden-project/native controls pass Windows
+and Ubuntu O0/O2 with original artifacts independently read. Canonical
+admission is pending; historical scientific equivalence is NOT_QUALIFIED. E21 remains the closed admitted
 dry original-project authority at metadata commit
 8bbe16b51e120527b56809f884e9ebe76083215b.
 

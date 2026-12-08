@@ -1,5 +1,32 @@
 # SWAP5 Status-A current status
 
+## Instantaneous wet Braden energy qualification (2026-12-08)
+
+[Energy22 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy22-wet-canopy/integration/nomacro-energy22/CONTRACT.md)
+records actual Windows/Ubuntu O0/O2 source15243a18/run48043233104. Four original
+HTTP artifacts were independently read. Complete cell/column, skin, wet leaf
+and freshly assembled external energy pass the fixed1e-9 J/cm2 gate; the
+largest complete residual is9.65e-13 J/cm2. Full original native cold endpoint
+bytes match within each context. Each context has ten actual post-B1 thermal
+rollback refusals/two late-leaf refusals, plus nine coupled positive controls,
+24 refusals and33 exact retries. Windows1251/Ubuntu1238 primary steps include
+417/418 actual positive interception steps, respectively.
+
+This separate named warm massless model uses original qrot/qrosum and actual
+interception owners, a final soil root donor once, explicit intercepted-rain
+enthalpy and intercepted-vapor export. A checked two-predicate correction
+removes the original positive-interception loss floor only for instantaneous
+laws1/2. Original/default routes, source archive and closed owners remain
+literal; actual retained old compiled dry callers still produce exact outputs.
+The manufactured May carrier is not a measured field energy reference. Its
+tiny daily rain has zero actual interception; a separate original numerical
+probe and full B1 fixture cover positive sub-threshold interception. Actual
+Gash-project energy, Rutter storage, tissue/chemistry, complete snow energy and
+universal private water/crop rollback remain unqualified. Historical scientific
+equivalence stays NOT_QUALIFIED. SWTILL1/SWBOTB9 is excluded and never selected.
+Canonical admission is established separately by Energy22 STATUS and its real
+C/genuine-S/M receipt; this frozen qualification paragraph cannot promote it.
+
 ## Original dry simple-crop energy qualification (2026-12-08)
 
 [Energy21 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy21-original-canopy/integration/nomacro-energy21/CONTRACT.md)
