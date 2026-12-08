@@ -1,1 +1,50 @@
-{"status":"ORIGINAL_NATIVE4_HTTP_INDEPENDENTLY_READ_CODE_C_S_M_AND_POSTIMAGE_PENDING","original_scientific_source":"32c7c8c6ccf08a48a7abd6c8c43d2b9f2bb91e0a","original_scientific_run":48177005121,"artifacts":[16226585519,16225991425,16224936842,16224687295],"all_original_native_jobs":"success","actual_code_admission_pending":true,"whole_SWAP_energy_qualified":false,"historical_scientific_equivalence":"NOT_QUALIFIED"}
+{
+  "status": "ACTUAL_C_GENUINE_S_M_AND_ORIGINAL_PR_CANONICAL_SOURCE_HTTP_PASS",
+  "original_scientific_source": "32c7c8c6ccf08a48a7abd6c8c43d2b9f2bb91e0a",
+  "original_scientific_run": 48177005121,
+  "artifacts": [
+    16226585519,
+    16225991425,
+    16224936842,
+    16224687295
+  ],
+  "all_original_native_jobs": "success",
+  "actual_code_admission_pending": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "actual_code_C": "0bf82e03a9dc29f1a6bd5fa27bfc712c3ebcdb06",
+  "actual_code_S": "d243ffe3a27f7cd929b8cfb5ece7ff7dc0e1ca35",
+  "actual_code_M": "c9acada917a1e5aa6436de12381aafb92e4cf0ba",
+  "actual_code_tree": "62031aae5539a0139edb99211dad54ea8a009d4b",
+  "CI_counts": {
+    "PR": {
+      "selected_success": 10,
+      "not_selected_cancelled_not_PASS": 12
+    },
+    "CANONICAL": {
+      "selected_success": 4,
+      "not_selected_cancelled_not_PASS": 1
+    }
+  },
+  "original_PR_source_HTTP": {
+    "status": "ORIGINAL_PR_HTTP_FULL_JSON_EQUALS_ACTUAL_GENUINE_S",
+    "artifact": 16225288816,
+    "run": 48179821890,
+    "sha256": "50f4139debf63db1da8b1a8a88b06df6b0820275284e8525bbeaa12fe2b7826e",
+    "bytes": 2582,
+    "member": "modular-feedback/nomacro-energy29.json",
+    "member_sha256": "d066fcef480db71a7ab9e7f8dc1e874fbeefb0f38c743da97f19928e2f995662",
+    "actual_S": "d243ffe3a27f7cd929b8cfb5ece7ff7dc0e1ca35"
+  },
+  "original_canonical_source_HTTP": {
+    "status": "ORIGINAL_CANONICAL_HTTP_FULL_JSON_EQUALS_ACTUAL_M",
+    "artifact": 16228176364,
+    "run": 48181256999,
+    "sha256": "455315f35321eba557cb4b5c1a9807dfad756e7d54fc85f39faefd013f0fcf90",
+    "bytes": 2581,
+    "member": "modular-feedback/nomacro-energy29.json",
+    "member_sha256": "4b108b2322e423b1ee97f166bd8588000833a8069f243f91fef8273d2b0f6ed2",
+    "actual_M": "c9acada917a1e5aa6436de12381aafb92e4cf0ba"
+  },
+  "code_admission_data": "112296993705c4d4d2c5cd2da7b0da56f0261dfe"
+}
