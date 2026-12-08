@@ -85,7 +85,7 @@ def run(output,feedback,opt):
     old_meta=json.loads((feedback/'RESULT.json').read_bytes());assert old_meta['optimization']==opt and H(compiler.read_bytes())==old_meta['compiler_sha256']
     for name,pin in old_meta['sources'].items():assert H((ROOT/name).read_bytes())==pin
     probe,identity=original_probe();(output/'original_snow_probe.f90').write_text(probe,encoding='utf8');(output/'ORIGINAL_SOURCE_INVERSE.json').write_text(json.dumps(identity,indent=2)+'\n',encoding='utf8')
-    (output/'swap_base_flag.f90').write_text('module MOD_swap_base\nlogical::fl_initialize=.true.\nend module\n',encoding='utf8')
+    (output/'swap_base_flag.f90').write_text('module MOD_swap_base\nlogical::fl_initialize=.true.\nend module\nsubroutine swap_error(where,message)\ncharacter(*),intent(in)::where,message\nerror stop "UNEXPECTED_ORIGINAL_FATAL_ERROR_PATH"\nend subroutine\n',encoding='utf8')
     baseline=output/'baseline';baseline.mkdir();(baseline/'mod_snow_process.f90').write_bytes(blob(BASE,'src/process/mod_snow_process.f90'))
     (baseline/'driver.f90').write_text(driver(False),encoding='utf8');(output/'query_driver.f90').write_text(driver(True),encoding='utf8')
     def command(cmd,cwd,label):
