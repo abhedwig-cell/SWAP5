@@ -44,7 +44,9 @@ Feed that affine donor/contact into the existing E08 solve once. No new thermal
 factorization or iterative second temperature solver. Independently recompute
 the full soil+pond inventories and actual external energies in extended
 precision. Retain the1e-9J/cm2 soil/local/pond/combined energy limit and the E15
-surface-water gate; do not tune a gate for pond dynamics. A=0 is unanchored and
+surface-water gate: absolute1e-10cm and128epsilon times the sum of absolute
+initial/final pond inventories and actual surface transports (the new storage
+equation's operands); no tolerance tuning to fit a trajectory. A=0 is unanchored and
 refused. Produced Tp1 must remain finite and nonnegative. At V0=V1=0 delegate
 to the unchanged E15 entry and retain bit-exact surface/soil result preservation.
 
