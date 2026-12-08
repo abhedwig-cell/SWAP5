@@ -35,7 +35,7 @@ def audit(ev):
    source=expected['detailed_source_segments'];assert len(windows)==len(source)
    if 'source_windows'in r:assert len(windows)==r['source_windows']
    for(rate,start,stop),original in zip(windows,source):
-    assert abs(rate-float(original['rate_cm_day']))<=1e-14 and abs(start-float(original['start']))<=1e-14 and abs(stop-float(original['end']))<=1e-14
+    assert rate==original['TTUTIL_rate_cm_day']and start==original['TTUTIL_start']and stop==original['TTUTIL_end']
    rain=sum(rate*(stop-start)for rate,start,stop in windows);assert abs(rain-float(expected['original_detailed_rain_cm']))<=1e-14
    if 'original_detailed_rain_cm'in r:assert r['original_detailed_rain_cm']==expected['original_detailed_rain_cm']
   else:
