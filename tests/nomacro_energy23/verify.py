@@ -4,8 +4,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT));H=lambda b:hashlib.sha256(b).hexdigest()
 BASE='b1d0b88d921d1a1d0b29a251817505635f8bfa55'
 SCIENCE='cec9c66d859771f24ac7ba6f6a5c07952bad676e'
-DATA='0000000000000000000000000000000000000000'
-DOCUMENTED='0000000000000000000000000000000000000000'
+DATA='8384a9dd1bfde2f5d4af630ffda29749dda0e5a2'
+DOCUMENTED='a3eb3f8b9231789d24b82b272e37ffd26dfdf605'
 SEAL='0000000000000000000000000000000000000000'
 PREFIX='integration/nomacro-energy23/';SELF='tests/nomacro_energy23/verify.py';FCI='.github/workflows/fci-canonical.yml';PUBLICATION='tests/nomacro_drainage/frost_publication_scope.py'
 HOOK='''if [[ -f tests/nomacro_energy23/verify.py ]]; then
