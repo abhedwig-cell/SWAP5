@@ -53,6 +53,10 @@ t,first,joined,pin,pout,pres=map(float,prefix_rows[0].split());assert t==1.002 a
 whole=result['native_files']['day.bin']['stock_cm']-first-pin-balances['primary']['in_cm']+pout+balances['primary']['out_cm'];assert abs(whole)<=1e-9
 views=[list(map(float,row.split()))for row in re.findall(r'DAY11_SOURCE_DAY\s+([^\r\n]+)',runs['primary']['stdout'])];assert views
 assert all(v[0]==1 and v[1]==2/232 and abs(v[2]-.1314)<=1e-14 for v in views)
+cached=[list(map(float,row.split()))for row in re.findall(r'WET12_SOURCE_WINDOW\s+([^\r\n]+)',runs['primary']['stdout'])]
+if cached:
+ assert len(views)==1
+ views.extend([[1,2/232,.1314,*v]for v in cached])
 with localcontext()as ctx:
  ctx.prec=40;points=[]
  for name in ('andelst_rain.998','andelst_rain.999'):
