@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[2]
 spec=importlib.util.spec_from_file_location('energy15_fixture_tools',ROOT/'tests/nomacro_energy15/run.py')
 old=importlib.util.module_from_spec(spec);spec.loader.exec_module(old)
 FIELDS=old.FIELDS
-FORCING=old.FORCING+['pond0','pond1','temperature0']
+FORCING=old.FORCING+['pond0','pond1','pond_temperature0']
 FLAGS=['forcing_available','rain_temperature_available','actual_water_fluxes','pond_inventory_available','initial_temperature_available','well_mixed_liquid_domain_declared']
 SOURCES=old.SOURCES+['src/process/mod_pond_surface_energy17.f90']
 H=lambda b:hashlib.sha256(b).hexdigest()
@@ -14,7 +14,7 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 def cases():
     def c(v0=.2,v1=.2,temp=14.,**kw):
         q=old.packet();q.update({k:True for k in FLAGS});q.pop('bare_massless_domain_declared')
-        q.update(pond0=v0,pond1=v1,temperature0=temp,**kw)
+        q.update(pond0=v0,pond1=v1,pond_temperature0=temp,**kw)
         q['water_face'][0]=v0-v1+q['rain']-q['evaporation']-q['runoff'];return old.close_water(q)
     pos={
       'finite-heating':c(),
@@ -33,7 +33,7 @@ def cases():
     q['heat_into'][1]=7.;pos['internal-and-bottom-exchange']=old.close_water(q)
     previous,_=old.cases()
     for name,q in previous.items():
-        q=copy.deepcopy(q);q.pop('bare_massless_domain_declared');q.update(pond0=0.,pond1=0.,temperature0=0.)
+        q=copy.deepcopy(q);q.pop('bare_massless_domain_declared');q.update(pond0=0.,pond1=0.,pond_temperature0=0.)
         q.update({k:True for k in FLAGS});pos['massless-'+name]=q
     neg={}
     for flag in FLAGS:
@@ -41,7 +41,7 @@ def cases():
         if flag=='rain_temperature_available':q=copy.deepcopy(pos['warm-rain-storage']);q[flag]=False
         neg['missing-'+flag]=(q,171)
     for name,key,value,status in [
-      ('surface-mass','pond1',.21,173),('cold-previous-pond','temperature0',-1.,172),
+      ('surface-mass','pond1',.21,173),('cold-previous-pond','pond_temperature0',-1.,172),
       ('negative-depth','pond1',-.1,171),('nan-radiation','radiation',float('nan'),171),
       ('cold-produced-pond','radiation',-1000.,172)]:
         q=copy.deepcopy(pos['finite-heating']);q[key]=value
@@ -81,7 +81,7 @@ def oracle(c,t,ts):
         a[0][0]+=k+cl*fu;a[0][n]-=k+cl*fd
         a[n][0]-=k+cl*fu
         a[n][n]=cl*ex(c['pond1'])+ex(c['air_contact'])+k+cl*(fd+ex(c['runoff']))+cv*ex(c['evaporation'])
-        b[n]=cl*ex(c['pond0'])*ex(c['temperature0'])+ex(c['radiation'])+ex(c['air_contact'])*ex(c['air_temperature'])+cl*ex(c['rain'])*ex(c['rain_temperature'])-latent*ex(c['evaporation'])
+        b[n]=cl*ex(c['pond0'])*ex(c['pond_temperature0'])+ex(c['radiation'])+ex(c['air_contact'])*ex(c['air_temperature'])+cl*ex(c['rain'])*ex(c['rain_temperature'])-latent*ex(c['evaporation'])
         a[n-1][n-1]+=ex(c['contact'][1]);b[n-1]+=ex(c['heat_into'][1])+ex(c['contact'][1])*ex(c['contact_t'][1])
         for cp,face,bt in [(cl,'water_face','water_boundary_t'),(cg,'gas_face','gas_boundary_t')]:
             f=cp*ex(c[face][-1])
@@ -102,7 +102,7 @@ def oracle(c,t,ts):
         combined=sum(res);maximum=max(map(abs,res));error=max(abs(x-y) for x,y in zip(observed,answer))
         assert maximum<=D('1e-9') and abs(combined)<=D('1e-9'),(maximum,combined)
         assert error<=D('1e-10'),error
-        delta=cl*(ex(c['pond1'])*ex(ts)-ex(c['pond0'])*ex(c['temperature0']))
+        delta=cl*(ex(c['pond1'])*ex(ts)-ex(c['pond0'])*ex(c['pond_temperature0']))
         return dict(maximum_local_J_cm2=str(maximum),pond_residual_J_cm2=str(res[-1]),combined_J_cm2=str(combined),maximum_temperature_error_C=str(error),pond_storage_change_J_cm2=str(delta),full_matrix_nodes=n+1)
 
 def driver(scenarios):

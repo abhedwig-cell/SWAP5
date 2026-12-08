@@ -11,7 +11,7 @@ module mod_pond_surface_energy17
  type,public::pond_surface17_forcing_t
   real(real64)::radiation=0d0,air_contact=0d0,air_temperature=0d0,soil_contact=0d0
   real(real64)::rain=0d0,rain_temperature=0d0,evaporation=0d0,runoff=0d0
-  real(real64)::pond0=0d0,pond1=0d0,temperature0=0d0
+  real(real64)::pond0=0d0,pond1=0d0,pond_temperature0=0d0
   logical::forcing_available=.false.,rain_temperature_available=.false.,actual_water_fluxes=.false.
   logical::pond_inventory_available=.false.,initial_temperature_available=.false.
   logical::well_mixed_liquid_domain_declared=.false.
@@ -42,12 +42,12 @@ contains
   if(.not.f%forcing_available.or..not.f%actual_water_fluxes.or..not.f%pond_inventory_available.or. &
    .not.f%well_mixed_liquid_domain_declared)return
   if(any(.not.ieee_is_finite([f%radiation,f%air_contact,f%air_temperature,f%soil_contact, &
-   f%rain,f%rain_temperature,f%evaporation,f%runoff,f%pond0,f%pond1,f%temperature0])))return
+   f%rain,f%rain_temperature,f%evaporation,f%runoff,f%pond0,f%pond1,f%pond_temperature0])))return
   if(any([f%air_contact,f%soil_contact,f%rain,f%evaporation,f%runoff,f%pond0,f%pond1]<0d0))return
   if(f%pond0>0d0.and..not.f%initial_temperature_available)return
   if(f%rain>0d0.and..not.f%rain_temperature_available)return
   result%status=E17_DOMAIN
-  if(f%pond0>0d0.and.f%temperature0<0d0)return
+  if(f%pond0>0d0.and.f%pond_temperature0<0d0)return
   if(f%rain>0d0.and.f%rain_temperature<0d0)return
   ! Exact historical massless entry; no alternate zero-storage arithmetic.
   if(f%pond0==0d0.and.f%pond1==0d0)then
@@ -85,7 +85,7 @@ contains
   result%status=E17_INPUT
   if(.not.ieee_is_finite(a).or..not.ieee_is_finite(b).or.a<=0d0)return
   offset=(f%radiation+f%air_contact*f%air_temperature+CL*f%rain*f%rain_temperature+ &
-   CL*f%pond0*f%temperature0-L0*f%evaporation)/a
+   CL*f%pond0*f%pond_temperature0-L0*f%evaporation)/a
   feedback=b/a
   if(.not.ieee_is_finite(offset).or..not.ieee_is_finite(feedback))return
   q=r;q%contact(1)=f%soil_contact;q%contact_t(1)=offset;q%contact_available(1)=.true.
@@ -97,7 +97,7 @@ contains
   result%status=E17_DOMAIN
   if(.not.ieee_is_finite(ts).or.ts<0d0)return
   cw=real(CL,real128);cg=real(r%material(1)%gas_heat_capacity_j_cm3_k,real128)
-  pond_change=cw*(real(f%pond1,real128)*real(ts,real128)-real(f%pond0,real128)*real(f%temperature0,real128))
+  pond_change=cw*(real(f%pond1,real128)*real(ts,real128)-real(f%pond0,real128)*real(f%pond_temperature0,real128))
   air=real(f%air_contact,real128)*(real(f%air_temperature,real128)-real(ts,real128))
   rain=cw*real(f%rain,real128)*real(f%rain_temperature,real128)
   vapor=real(f%evaporation,real128)*(real(L0,real128)+real(CV,real128)*real(ts,real128))
