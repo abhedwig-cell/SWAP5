@@ -1,11 +1,89 @@
 {
-  "schema": "SWAP5_ENERGY27_PROSPECTIVE_CODE_ADMISSION_V1",
-  "canonical_admitted": false,
-  "scientific_source": "d00302d77358a5455b49e32e70b1cabac5c85284",
-  "scientific_run": 48137931250,
-  "native_independent_readers_pass": true,
+  "schema": "SWAP5_ENERGY27_ACTUAL_BOUNDED_COMPONENT_CODE_ADMISSION_V1",
+  "PR": 1924,
+  "P": "377eee4e0d5f20a520f8775046a74d58aa164b5a",
+  "C": "cf26fc8b70a220feb918f3d8d4b5a3d7207408c9",
+  "S": "06a1fe5f4203907ec56b6376cc8b8ad38534faea",
+  "M": "f14502265eac8841f917ceeea37c70b16f84c825",
+  "tree": "4dcba7fb1a9658b5196703ea764df923fbe6e0ba",
+  "actual_C_S_M_trees_identical": true,
+  "canonical_admitted": true,
+  "actual_C_genuine_S_M_source_and_original_CI_HTTP_pass": true,
+  "source_seal": "8edcffe359c7ee8661c238a87f47b9698299a42b",
+  "original_scientific_source": "d00302d77358a5455b49e32e70b1cabac5c85284",
+  "original_scientific_run": 48137931250,
+  "native_contexts": [
+    "Windows O0",
+    "Windows O2",
+    "Ubuntu O0",
+    "Ubuntu O2"
+  ],
+  "raw_data": "020e09abdb0001b8551c6158767683e30bd06ce5",
+  "raw_path": "integration/nomacro-energy27/RAW/ENERGY27_RAW_V1.zip",
+  "raw_sha256": "43b255a9ece8243eecb7e46d0b26006411514cb04a46fb9b5252f5b45e9a4b2d",
+  "admission_data": "71b3a7978e98d2b8e5e9366ce8503f7e079e3ab8",
+  "admission_archive": "integration/nomacro-energy27/AUDIT/ENERGY27_CODE_ADMISSION_RAW_V1.zip",
+  "admission_raw_sha256": "3f5e5fe25a7f100bd72d2e398272672dbdbb4480438426b22c79dd1b564ed9bb",
+  "source_HTTPs": {
+    "PR": {
+      "artifact_id": 16206287202,
+      "sha256": "1f7af0cfd91966ce9db04d7699c36ccc642a661110143c830ca000ac4029ee01",
+      "bytes": 4704,
+      "member": "modular-feedback/nomacro-energy27.json",
+      "member_sha256": "05df9c6c0a91ea8dd2a7a51db4fbea30dae119dde8ceaaf7d308935aa69a3e8a",
+      "actual_head": "06a1fe5f4203907ec56b6376cc8b8ad38534faea",
+      "actual_tree": "4dcba7fb1a9658b5196703ea764df923fbe6e0ba",
+      "original_CI_source_matches_independent_actual_S": true,
+      "compiler_executions": 0,
+      "model_executions": 0
+    },
+    "CANONICAL": {
+      "artifact_id": 16208256962,
+      "sha256": "0e40d59a6caeb43485f9e5dfd94f32adf8812dc21b55b589197612c4132fda9d",
+      "bytes": 4704,
+      "member": "modular-feedback/nomacro-energy27.json",
+      "member_sha256": "9e2b1ad4e0e43adab0e85a08e1ff06de1c9add72d27311315ddcf5034d1b9dfc",
+      "actual_head": "f14502265eac8841f917ceeea37c70b16f84c825",
+      "actual_tree": "4dcba7fb1a9658b5196703ea764df923fbe6e0ba",
+      "original_CI_source_matches_independent_actual_M": true,
+      "compiler_executions": 0,
+      "model_executions": 0
+    }
+  },
+  "CI_counts": {
+    "PR": {
+      "selected": 10,
+      "selected_success": 10,
+      "not_selected": 21,
+      "not_selected_original_success": 5,
+      "not_selected_original_cancelled": 16
+    },
+    "CANONICAL": {
+      "selected": 4,
+      "selected_success": 4,
+      "not_selected": 2,
+      "not_selected_original_success": 0,
+      "not_selected_original_cancelled": 2
+    }
+  },
+  "documentation_role": "NOT_TRIGGERED_NO_MATCHING_WORKFLOW_PATH",
+  "closed_E26_actual_source_and_original_CI_and_full_raw_reused": true,
+  "bounded_original_isothermal_snow_warm_soil_component_qualified": true,
+  "positive_controls_per_context": 5,
+  "refusal_controls_per_context": 32,
+  "full_input_semantic_shape_and_exact_retry_per_context": 37,
+  "maximum_absolute_combined_residual_J_cm2": 1.185114228974271e-13,
+  "fixed_energy_gate_J_cm2": "1e-9",
+  "original_B1_numerical_correction_justified": false,
+  "all_prior_production_and_default_routes_literal": true,
   "whole_snow_application_qualified": false,
   "whole_SWAP_energy_qualified": false,
+  "phase_equilibrium_qualified": false,
+  "universal_private_water_crop_rollback_qualified": false,
   "historical_scientific_equivalence": "NOT_QUALIFIED",
-  "excluded_pair_actual_selections": 0
+  "old_qualified_model_periods_selected": 0,
+  "source_admission_compiler_executions": 0,
+  "source_admission_model_executions": 0,
+  "excluded_pair_actual_selections": 0,
+  "metadata_note": "Records actual code admission PR1924; later four-file metadata C/S/M are separate source-only checks. No self-referential metadata commit or additional numerical PASS."
 }

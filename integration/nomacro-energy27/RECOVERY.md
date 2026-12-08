@@ -1,9 +1,19 @@
-# Energy27 candidate recovery
+# Energy27 admitted component recovery
 
-Bounded component science is qualified at actual producer
-d00302d77358a5455b49e32e70b1cabac5c85284, run48137931250. Canonical code
-admission is pending. See STATUS.json and CI_CUSTODY.json; do not interpret this
-candidate record as a merge receipt or full original-project snow qualification.
+Actual code PR1924 is admitted as f14502265eac8841f917ceeea37c70b16f84c825.
+Candidate cf26fc8b70a220feb918f3d8d4b5a3d7207408c9 and genuine PR merge
+06a1fe5f4203907ec56b6376cc8b8ad38534faea have exactly the same tree
+4dcba7fb1a9658b5196703ea764df923fbe6e0ba. All10 selected PR and4 selected
+canonical workflows succeeded. Original S/M source HTTPs were independently
+read and exactly equal their actual local source reports. The21 unselected PR
+workflows retain5 original successes and16 cancellations; the2 unselected
+canonical workflows are cancelled. They are NOT_SELECTED_IMPACT, not additional
+scientific gates. Documentation did not match its actual workflow path filter.
+
+Bounded science remains at actual d00302d77358a5455b49e32e70b1cabac5c85284,
+run48137931250. CONTRACT.md and original science output remain sealed prospective
+records. The four current metadata files record actual code admission without
+rerunning models or claiming full original-project snow/native qualification.
 
 Central raw data: codex/nomacro-energy27-data01,
 020e09abdb0001b8551c6158767683e30bd06ce5,
@@ -42,3 +52,9 @@ RELEASE06 route and all prior physical bodies are literal.
 Keep SWTILL1/SWBOTB9 excluded, including negative model selections. Preserve
 unique evidence centrally before releasing reproducible local resources through
 the shared policy. Do not finish the active migration task after this batch.
+
+Actual code-admission raw: 71b3a7978e98d2b8e5e9366ce8503f7e079e3ab8
+integration/nomacro-energy27/AUDIT/ENERGY27_CODE_ADMISSION_RAW_V1.zip
+SHA256 3f5e5fe25a7f100bd72d2e398272672dbdbb4480438426b22c79dd1b564ed9bb.
+Later four-file metadata changes have their own actual C/genuineS/M scope checks;
+these records describe the code merge, not a fictional self-referential metadata HEAD.
