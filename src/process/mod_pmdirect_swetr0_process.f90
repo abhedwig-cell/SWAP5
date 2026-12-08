@@ -5,6 +5,7 @@ module mod_pmdirect_swetr0_process
   private
   public :: evaluate_pmdirect_bare_surface16_daily
   public :: evaluate_pmdirect_unvegetated_surface17_daily
+  public :: evaluate_pmdirect_canopy_partition19_daily
 
   integer, parameter, public :: PMDIRECT_SWETR0_OK = 0
   integer, parameter, public :: PMDIRECT_SWETR0_INVALID_DAY = 1
@@ -124,7 +125,21 @@ contains
     end if
   end subroutine evaluate_pmdirect_unvegetated_surface17_daily
 
-  pure subroutine evaluate_pmdirect_swetr0_daily_core(weather, site, canopy, result, diagnostics, surface_energy, bare_surface_available, pond_surface_energy)
+  pure subroutine evaluate_pmdirect_canopy_partition19_daily(weather,site,canopy,result,diagnostics,raw_net,net,contact,tair,available)
+    type(pmdirect_swetr0_weather_t),intent(in)::weather
+    type(pmdirect_swetr0_site_t),intent(in)::site
+    type(pmdirect_swetr0_canopy_t),intent(in)::canopy
+    type(pmdirect_swetr0_daily_result_t),intent(out)::result
+    type(pmdirect_swetr0_diagnostics_t),intent(out)::diagnostics
+    ! Columns 1=soil, 2=canopy, 3=alternative pond; horizontal-area quantities.
+    real(real64),intent(out)::raw_net(3),net(3),contact(3),tair
+    logical,intent(out)::available
+    call evaluate_pmdirect_swetr0_daily_core(weather,site,canopy,result,diagnostics, &
+      partition_raw19=raw_net,partition_net19=net,partition_contact19=contact,partition_tair19=tair,partition_available19=available)
+  end subroutine evaluate_pmdirect_canopy_partition19_daily
+
+  pure subroutine evaluate_pmdirect_swetr0_daily_core(weather, site, canopy, result, diagnostics, surface_energy, bare_surface_available, pond_surface_energy, &
+    partition_raw19,partition_net19,partition_contact19,partition_tair19,partition_available19)
     type(pmdirect_swetr0_weather_t), intent(in) :: weather
     type(pmdirect_swetr0_site_t), intent(in) :: site
     type(pmdirect_swetr0_canopy_t), intent(in) :: canopy
@@ -134,6 +149,8 @@ contains
     real(real64), intent(out), optional :: surface_energy(3)
     real(real64), intent(out), optional :: pond_surface_energy(3)
     logical, intent(out), optional :: bare_surface_available
+    real(real64),intent(out),optional::partition_raw19(3),partition_net19(3),partition_contact19(3),partition_tair19
+    logical,intent(out),optional::partition_available19
     real(real64) :: tav, tavk, tmnk, tmxk, palt, lambda, ea, ed, vpd, delta, gamma, rho, cp
     real(real64) :: zm, zh, chplant, ud, dgrass, zomgrass, fmeas, zact, dact, zomact, fact
     real(real64) :: rns, rnc, rnw, rnp, atmtr, relssd, rnl, gs, gc, gw
@@ -144,6 +161,11 @@ contains
     if(present(surface_energy)) surface_energy=0.0_real64
     if(present(pond_surface_energy)) pond_surface_energy=0.0_real64
     if(present(bare_surface_available)) bare_surface_available=.false.
+    if(present(partition_raw19))partition_raw19=0d0
+    if(present(partition_net19))partition_net19=0d0
+    if(present(partition_contact19))partition_contact19=0d0
+    if(present(partition_tair19))partition_tair19=0d0
+    if(present(partition_available19))partition_available19=.false.
     result = pmdirect_swetr0_daily_result_t()
     diagnostics = pmdirect_swetr0_diagnostics_t()
 
@@ -296,6 +318,22 @@ contains
       end if
     end if
 
+    if(present(partition_raw19).and.present(partition_net19).and.present(partition_contact19).and. &
+      present(partition_tair19).and.present(partition_available19))then
+      if(canopy%crop_emerged.and.canopy%lai>0d0.and.canopy%vegetation_cover_fraction>1d-6.and. &
+        canopy%vegetation_cover_fraction<1d0-1d-6)then
+        partition_raw19=[rns-rnl,rnc-rnl,rnp-rnl]*1d6
+        partition_net19=partition_raw19*[1d0-canopy%vegetation_cover_fraction,canopy%vegetation_cover_fraction, &
+          1d0-canopy%vegetation_cover_fraction]
+        partition_contact19=rho*cp*1000d0/[ras,rac,ras]
+        partition_tair19=tav
+        partition_available19=all(ieee_is_finite(partition_raw19)).and.all(ieee_is_finite(partition_net19)).and. &
+          all(ieee_is_finite(partition_contact19)).and.all(partition_contact19>0d0).and.ieee_is_finite(partition_tair19)
+        if(.not.partition_available19)then
+          partition_raw19=0d0;partition_net19=0d0;partition_contact19=0d0;partition_tair19=0d0
+        endif
+      endif
+    endif
   end subroutine evaluate_pmdirect_swetr0_daily_core
 
   pure subroutine apply_swinter0_identity_interval(weather, daily_result, gross_surface_irrigation_cm_per_day, &
