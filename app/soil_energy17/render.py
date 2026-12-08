@@ -26,6 +26,8 @@ def adapter():
       ' call original_temperature(task)\n if(task/=2)then\n  call initialize_surface17(status)\n  if(status/=0)then\n   trial_status=status;exit thermal_trial\n  end if\n end if\n if((swtopbhea')
     replace('surface_forcing,surface_result,surface_atmosphere,status)',
       'surface_forcing,surface_result,surface_atmosphere,status,surface_candidate)')
+    replace('  if(status/=0.or..not.surface_result%produced)then',
+      "  if(status/=0.or..not.surface_result%produced)then\n   open(newunit=unit,file='energy17-rejected-request.txt',status='unknown',position='append',action='write')\n   write(unit,'(a,2(1x,es26.17e3),1x,i0)')'REJECTED_ENERGY17_STEP',t1900,dt,status\n   call write_energy08_request(unit,r);close(unit)")
     replace('  r%contact(1)=surface_contact;r%contact_t(1)=surface_result%surface_temperature',
       '  surface_contact=surface_forcing%soil_contact\n  r%contact(1)=surface_contact;r%contact_t(1)=surface_result%surface_temperature')
     replace(" if(trace==0)open(newunit=trace,file='energy08-trace.txt'",
