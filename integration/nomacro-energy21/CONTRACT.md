@@ -26,11 +26,16 @@ refusal; a valid same-process retry must match a direct trial. This is a thermal
 transaction claim, not universal private water/crop rollback.
 
 The planned new short May Hupsel carrier retains original soil/crop coefficients,
-selects original supported SWGERM0 for an already-emerged control and SWIRFIX0
-to disable the unused January5 irrigation schedule, and labels those selections,
+retains original SWGERM2 with a manufactured TSUMEMEOPT0 endpoint control and
+selects SWIRFIX0 to disable the unused January5 irrigation schedule, and labels those selections,
 its warm/dry weather and explicit caloric range as manufactured coupling
 controls, never measured field energy or historical equivalence. Full native
 day-2 hot/cold bytes and independent per-step inventories are still required.
+Before emergence only the unchanged E15/E16 bare owner may apply, and only at
+actual zero LAI, cover, root vector and total transpiration. It is not labelled
+an active-canopy E20 trial. At least one actual positive-root emerged step is
+required for any application qualification.
+
 Until actual original and both native hosts/optimizations pass and code is
 admitted, E21 application science is NOT_QUALIFIED; E20's closed component
 qualification is reused with its original source/host/compiler identities.

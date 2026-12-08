@@ -3,7 +3,8 @@ module mod_original_surface21
  use iso_fortran_env,only:real64
  use ieee_arithmetic,only:ieee_is_finite
  use mod_soil_energy08,only:soil_energy08_request_t
- use mod_bare_surface_energy15,only:bare_surface15_forcing_t
+ use mod_bare_surface_energy15,only:bare_surface15_forcing_t,bare_surface15_result_t
+ use mod_original_surface16,only:trial_original_surface16
  use mod_soil_canopy_energy20,only:soil_canopy20_request_t,soil_canopy20_result_t,trial_soil_canopy20
  implicit none
  private
@@ -36,6 +37,7 @@ contains
   real(real64),intent(out)::atmosphere(3)
   integer,intent(out)::status
   type(soil_canopy20_request_t)::request
+  type(bare_surface15_result_t)::bare
   integer::n
   f=bare_surface15_forcing_t();result=soil_canopy20_result_t();atmosphere=0d0;status=E21_CONFIGURATION
   if(.not.configured)return
@@ -57,7 +59,7 @@ contains
   status=E21_DOMAIN
   if(swetr/=0.or.swmetdetail/=0.or.swdivide/=1)return
   if(icrop<1.or.icrop>size(croptype))return
-  if(croptype(icrop)/=1.or..not.fl_cropemergence)return
+  if(croptype(icrop)/=1)return
   ! Instantaneous interception laws may be selected, but no wet energy is owned.
   ! Rutter has persistent storage and is excluded even at zero current flux.
   if(sw_inter<0.or.sw_inter>2)return
@@ -75,6 +77,19 @@ contains
   if(any([nraidt,nird,runon,runots,reva,qrosum]<0d0))return
   ! Never turn hydraulic redistribution into a manufactured external donor.
   if(any(.not.ieee_is_finite(qrot(1:n))).or.any(qrot(1:n)<0d0))return
+  if(.not.fl_cropemergence)then
+   ! An original rotation can begin before emergence. Only actual zero canopy
+   ! and zero roots belong to the unchanged, explicitly declared bare owner.
+   if(lai/=0d0.or.vcover/=0d0.or.qrosum/=0d0.or.any(qrot(1:n)/=0d0))return
+   call trial_original_surface16(r,bulk_inlet_temperature,soil_contact,f,bare,atmosphere,status)
+   result%status=status
+   if(.not.bare%produced)return
+   result%produced=.true.;result%soil_trial_produced=.true.;result%soil=bare%soil
+   result%skin_temperature=bare%surface_temperature
+   result%net(1)=atmosphere(1);result%contact(1)=atmosphere(2);result%air_temperature=atmosphere(3)
+   result%combined_residual=bare%combined_energy_residual
+   return
+  end if
   request%soil=r
   request%weather=pmdirect_swetr0_weather_t(daynr,rad,tmn,tmx,hum,win,grai)
   request%site=pmdirect_swetr0_site_t(lat,alt,altw,alth,angstroma,angstromb,fwind,rsoil)

@@ -6,7 +6,7 @@ from app.soil_energy17.render import hydraulic
 from app.soil_energy21 import render
 ROOT=previous.ROOT;host=previous.host;inputs=previous.inputs;H=lambda b:hashlib.sha256(b).hexdigest()
 COMPONENT_PATHS=['src/process/mod_linear_mixture_sensible_storage.f90','src/solver/mod_reference_linear_solver.f90','src/process/mod_soil_energy08.f90','src/process/mod_bare_surface_energy15.f90','src/process/mod_dry_canopy_energy19.f90','src/process/mod_pmdirect_swetr0_process.f90','src/process/mod_soil_canopy_energy20.f90']
-SOURCE_PATHS=[p for p in previous.SOURCE_PATHS if p not in COMPONENT_PATHS+['app/soil_energy08/original_surface16.f90','app/soil_energy08/original_temperature.f90','src/process/mod_reference_et_demand_process.f90','app/soil_energy08/packet.f90']]+COMPONENT_PATHS+['src/process/mod_reference_et_demand_process.f90','app/soil_energy08/packet.f90','src/solver/mod_energy17_water_acceptance.f90','app/soil_energy21/original_surface.f90']
+SOURCE_PATHS=[p for p in previous.SOURCE_PATHS if p not in COMPONENT_PATHS+['app/soil_energy08/original_surface16.f90','app/soil_energy08/original_temperature.f90','src/process/mod_reference_et_demand_process.f90','app/soil_energy08/packet.f90']]+COMPONENT_PATHS+['src/process/mod_reference_et_demand_process.f90','app/soil_energy08/packet.f90','src/solver/mod_energy17_water_acceptance.f90','app/soil_energy08/original_surface16.f90','app/soil_energy21/original_surface.f90']
 MODEL='original-daily-simple-crop-dry-massless-energy21-v1'
 
 def runtime_sources():
