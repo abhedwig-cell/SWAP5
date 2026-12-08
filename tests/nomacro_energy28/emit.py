@@ -7,6 +7,7 @@ def emit(provider,case,output):
     assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],cwd=ROOT)
     assert not output.exists()
     project=experimental_project.load(case,original_output=True)
+    output.mkdir()
     result=daily_host.build(provider,output,budget_retry=True,runtime_checkpoint=True,
         kernel_opt='O0',donor_opt='O0',project=project,source_only=True)
     assert result['compiler_executions']==result['model_executions']==0
