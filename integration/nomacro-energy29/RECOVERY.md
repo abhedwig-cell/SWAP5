@@ -33,6 +33,7 @@ The E29 positive result concerns only the declared manufactured positive-ice
 warm-soil active contact and forcing transition. Same-process universal donor
 scratch rollback, full original Snow, frost/equilibrium, real-world snow thermal
 parameters and global historical equivalence remain unqualified. SWTILL1/SWBOTB9
-is excluded, including negative model selections. Code admission is pending;
-actual C/genuine-S/M, selected PR gates and canonical postimage must be retained
-before recording canonical_admitted=true. Root task remains active afterwards.
+is excluded, including negative model selections. Actual code admission PR1928 is complete at c9acada917a1e5aa6436de12381aafb92e4cf0ba. All ten selected PR and four selected canonical gates succeeded; twelve PR and one canonical broad-impact jobs were not selected and cancelled, never numerical PASS. Actual C/genuine-S/M complete source reports and original S/M source CI HTTP content match exactly at their own actors. Root task remains active after this bounded closure.
+
+
+Actual code-admission audit is retained at112296993705c4d4d2c5cd2da7b0da56f0261dfe, AUDIT/ENERGY29_CODE_ADMISSION_RAW_V1.zip, SHA2560fcde5dfcda1da34b52385c7f1c16b63f1369ead6cf91b984b8977b4f3b6340f. Subsequent factual metadata is checked for its exact four-file source scope only; it does not rerun or relabel numerical evidence.
