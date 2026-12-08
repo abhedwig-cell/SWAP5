@@ -41,7 +41,8 @@ def main(body):
       ("   write(*,'(a,1x,f16.8)') 'HYBRID_READY', t1900","   call seed28()\n   write(*,'(a,1x,f16.8)') 'HYBRID_READY', t1900",1)])
 def native(body):
     return transform(body,[
-      ('      use MOD_grid, only: numnod','      use MOD_grid, only: numnod\n      use mod_original_snow_energy28,only:native28',1),
+      ('    subroutine hybrid_macro_checkpoint(restoring, clock, old_step, canopy_stock)\n      use MOD_grid, only: numnod',
+       '    subroutine hybrid_macro_checkpoint(restoring, clock, old_step, canopy_stock)\n      use MOD_grid, only: numnod\n      use mod_original_snow_energy28,only:native28',1),
       ('S5ITW001','S5EW2801',2),
       ('        call hybrid_output_calendar_checkpoint(unit,.true.)','        call hybrid_output_calendar_checkpoint(unit,.true.)\n        call native28(unit,.true.,clock)',1),
       ('        call hybrid_output_calendar_checkpoint(unit,.false.)','        call hybrid_output_calendar_checkpoint(unit,.false.)\n        call native28(unit,.false.,clock)',1)])
