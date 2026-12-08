@@ -1,5 +1,27 @@
 # SWAP5 Status-A current status
 
+## Actual canopy atmospheric partition and dry leaf caloric candidate (2026-12-08)
+
+[Energy19 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy19-canopy-ownership/integration/nomacro-energy19/CONTRACT.md) records
+actual Windows/Ubuntu O0/O2 source930cedfb and original run48003367596.
+Independent original-artifact reads confirm20 positive leaf controls,60
+refusals,80 full input/result retry controls,20 actual original Penman
+comparisons and40 old compiled-caller cases covering three public entries.
+This is bounded component science; its own canonical admission is pending.
+
+Soil and canopy radiation use their actual horizontal-area shares. Aerodynamic
+contacts already include that partition. Actual root donor heat belongs to
+the explicit dry massless leaf balance; it must cancel once in a later full
+soil/canopy composition. There is no new original application caller or
+universal crop heat claim. Whole crop/snow energy, phase equilibrium and
+general historical scientific equivalence remain unqualified. SWTILL1/SWBOTB9
+is excluded. The initial CI preparation was cancelled before all four science
+steps; the bounded fetch replacement ran those missing controls once.
+
+Energy18 actual snow phase/caloric code PR1902 and metadata PR1903 are now
+admitted, preserving its bounded scope. Its actual original E17 warm pond/soil
+predecessor remains unchanged. Read their separate canonical receipts.
+
 ## Actual snow phase/enthalpy binding; bounded candidate (2026-12-08)
 
 [Energy18 status](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy18-snow-phase/integration/nomacro-energy18/STATUS.json)
