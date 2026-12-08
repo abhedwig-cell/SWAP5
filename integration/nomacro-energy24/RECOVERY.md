@@ -26,5 +26,30 @@ roles, original routing negatives and unchanged original outputs are retained.
 None is relabelled as numerical success. Original closed energy/macro owners
 are read at their real admission actors rather than replayed at a new HEAD.
 
-Canonical admission is pending. STATUS and later actual C/genuine-S/M receipts
-control that independent judgment. SWTILL1/SWBOTB9 is excluded, including tests.
+Actual code PR1916 is admitted as79fd267fd176c2886996a931fee88bec7f4af9cf,
+with real C22e1493b and genuine-Se92069f2; all three have tree3312cfd9.
+All11 selected PR and4 selected canonical workflows succeeded. Original source
+HTTP artifacts were independently read and match the actual S/M source outputs.
+STATUS and CANONICAL_ADMISSION_RECEIPT control that independent judgment. SWTILL1/SWBOTB9 is excluded, including tests.
+
+Code-admission audit: 11b518d640a645bab8b7168b0cd195c750f7bca5:
+integration/nomacro-energy24/AUDIT/ENERGY24_ADMISSION_RAW_V1.zip
+SHA256 75207235876fb276e7757325ceda7211982c76779bb534a802c791f0372ef30d. The genuine-S commit is an actual retained
+parent of that data commit. Metadata-only scope is checked separately, without
+compiler/model execution or old-owner replay.
+
+Supplementary independent endpoint inventory using the same four original
+native full/cold traces passes the fixed1e-9J/cm2 period gate: maximum
+2.024e-11J/cm2, with exactly zero accepted-interface heat jumps and constant
+material/geometry parameters. The exact method and reports are retained as
+audit/period_inventory.py and audit/PERIOD_INVENTORY_V1.json in that archive.
+No closing residual or new model execution was used.
+
+The proved B1 rollback owns physical thermal arrays/cursors, original inputs,
+accepted finite-water heat and pending inventory. Original numeric B1 also has
+private persistent work arrays; byte restoration/ownership classification of
+those workspaces is a separate next qualification, not a result inferred here.
+Universal private water/crop rollback, capacity-loss/harvest heat and global
+historical scientific equivalence remain unqualified. The sealed candidate
+owner output keeps its historical canonical_admitted=false; current admission
+is governed by this actual receipt/status, without rewriting that old source.
