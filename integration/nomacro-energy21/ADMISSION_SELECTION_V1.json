@@ -1,0 +1,50 @@
+{
+  "schema": "SWAP5_ENERGY21_ADMISSION_SELECTION_V1",
+  "P": "87bbaa08129b64f9c419c3180a654b6a07d45069",
+  "C": "352edb2e4a5ab5cc292c5c2d9e28aacc766bc946",
+  "scientific_source": "e06ff9fa6808e061ecf3207384572b61f084fb68",
+  "scientific_run": 48021560182,
+  "raw_data": "52f295aba74d31e646e382c5d035736cd709ec0c",
+  "raw_sha256": "c03a6913c39b1a20402a874531d2992a8b9f35abc0a0cd68ba3e7fcf8c8069e7",
+  "PR_selected": [
+    "VQ reference qualification",
+    "PUB-P2E07 Reference cancellation floor",
+    "PUB-P2E10 broad E0 paired matrix",
+    "F-CI96 F-ROSS12 postimage preservation",
+    "F-CI canonical qualification",
+    "PUB-ME D1 transition authority",
+    "PUB-P2E09 Reference-only threshold freeze",
+    "PUB-P2E08 Reference valid calibration domain",
+    "PUB-ME D3 origin authority",
+    "Documentation",
+    "PUB-P2E06 Reference local-balance scaling"
+  ],
+  "canonical_selected": [
+    "F-CI canonical qualification",
+    "F-CI51P R3 WOF43A moving current-canonical preservation",
+    "F-CI58P F-SI35 postimage reconciliation and preservation",
+    "F-CI96 F-ROSS12 postimage preservation"
+  ],
+  "canonical_not_selected": [
+    "F-GC fixed-interface groundwater closeout",
+    "SWAP5-PERF01 exact implementation admission"
+  ],
+  "rationale": "New separate opt-in original dry simple-crop thermal application. Actual original water/crop/native mapping and post-B1 thermal rollback are qualified by four new native contexts. All old production/default app/kernel/legacy bodies are literal. Existing PM, leaf, soil/skin components use exact admitted compiler/object bytes. Current composed source and publication dependencies must be preserved; unrelated unchanged original performance/crop/interception/macro/solute/AGE periods are not selected by source wildcard alone.",
+  "test_cost": {
+    "new_control_primary_days_per_context": 2,
+    "new_cold_days_per_context": 1,
+    "large_stress_campaign_selected": false,
+    "unchanged_E20_component_physics_recompiled_per_context": 0,
+    "all_new_native_scientific_work_already_terminal_success": true,
+    "old_model_periods_repeated": 0
+  },
+  "unselected_is_not_PASS": true,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "universal_private_water_crop_rollback_qualified": false,
+  "excluded_pair_actual_selections": 0,
+  "genuine_S": "150c7aa004888dd3efef4b4dba9380b444e9fbfa",
+  "tree": "ba1d8760691dbd8582b55f2863b257441734127b",
+  "source_C_and_actual_genuine_S_verified": true,
+  "old_owners_replayed": false
+}
