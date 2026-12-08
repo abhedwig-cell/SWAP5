@@ -4,7 +4,8 @@ module mod_soil_canopy_energy20
  use ieee_arithmetic,only:ieee_is_finite
  use mod_soil_energy08,only:soil_energy08_request_t,soil_energy08_result_t,E08_ENERGY_LIMIT
  use mod_bare_surface_energy15,only:bare_surface15_forcing_t,bare_surface15_result_t,trial_partitioned_soil_skin20
- use mod_dry_canopy_energy19,only:dry_canopy19_request_t,dry_canopy19_result_t,trial_dry_canopy19
+ use mod_dry_canopy_energy19,only:dry_canopy19_request_t,dry_canopy19_result_t,trial_dry_canopy19, &
+  instantaneous_canopy22_request_t,instantaneous_canopy22_result_t,trial_instantaneous_canopy22
  use mod_pmdirect_swetr0_process,only:pmdirect_swetr0_weather_t,pmdirect_swetr0_site_t,pmdirect_swetr0_canopy_t, &
   pmdirect_swetr0_daily_result_t,pmdirect_swetr0_diagnostics_t,evaluate_pmdirect_canopy_partition19_daily
  implicit none
@@ -32,11 +33,58 @@ module mod_soil_canopy_energy20
   real(real64)::skin_air_energy=0d0,skin_vapor_energy=0d0,rain_energy=0d0,runoff_energy=0d0
   real(real64)::combined_residual=0d0
  end type
- public::trial_soil_canopy20
+ type,public::soil_canopy22_request_t
+  type(soil_canopy20_request_t)::coupled
+  real(real64)::interception_in=0d0,interception_vapor=0d0,rain_temperature=0d0
+  logical::actual_interception_owned=.false.,rain_donor_available=.false.
+  logical::instantaneous_warm_massless_leaf_declared=.false.
+ end type
+ type,public::soil_canopy22_result_t
+  integer::status=E20_INPUT,soil_status=0,leaf_status=0
+  logical::produced=.false.,complete_for_declared_soil_skin_instantaneous_leaf=.false.
+  logical::soil_trial_produced=.false.,leaf_trial_attempted=.false.
+  logical::whole_crop_energy_complete=.false.,full_swap_energy_complete=.false.
+  type(soil_canopy20_result_t)::coupled
+  type(instantaneous_canopy22_result_t)::canopy
+ end type
+ public::trial_soil_canopy20,trial_soil_canopy22
 contains
  subroutine trial_soil_canopy20(r,result)
   type(soil_canopy20_request_t),intent(in)::r
   type(soil_canopy20_result_t),intent(out)::result
+  type(instantaneous_canopy22_request_t)::unused
+  type(instantaneous_canopy22_result_t)::discarded
+  call trial_soil_canopy22_core(r,result,r%dry_massless_domain_declared,.false.,unused,discarded)
+ end subroutine
+
+ subroutine trial_soil_canopy22(r,result)
+  type(soil_canopy22_request_t),intent(in)::r
+  type(soil_canopy22_result_t),intent(out)::result
+  type(soil_canopy20_result_t)::part
+  type(instantaneous_canopy22_request_t)::wet
+  type(instantaneous_canopy22_result_t)::candidate
+  result=soil_canopy22_result_t()
+  if(.not.r%actual_interception_owned.or..not.r%rain_donor_available)return
+  result%status=E20_DOMAIN
+  if(.not.r%instantaneous_warm_massless_leaf_declared.or.r%coupled%dry_massless_domain_declared)return
+  wet%interception_in=r%interception_in;wet%interception_vapor=r%interception_vapor;wet%rain_temperature=r%rain_temperature
+  wet%actual_interception_owned=r%actual_interception_owned;wet%rain_donor_available=r%rain_donor_available
+  wet%instantaneous_warm_massless_leaf_declared=r%instantaneous_warm_massless_leaf_declared
+  call trial_soil_canopy22_core(r%coupled,part,r%instantaneous_warm_massless_leaf_declared,.true.,wet,candidate)
+  result%status=part%status;result%soil_status=part%soil_status;result%leaf_status=part%leaf_status
+  result%soil_trial_produced=part%soil_trial_produced;result%leaf_trial_attempted=part%leaf_trial_attempted
+  if(.not.part%produced)return
+  result%coupled=part;result%coupled%complete_for_declared_soil_skin_leaf=.false.
+  result%canopy=candidate;result%produced=.true.;result%complete_for_declared_soil_skin_instantaneous_leaf=.true.
+ end subroutine
+
+ subroutine trial_soil_canopy22_core(r,result,domain_declared,wet_enabled,wet_input,wet_result)
+  type(soil_canopy20_request_t),intent(in)::r
+  type(soil_canopy20_result_t),intent(out)::result
+  logical,intent(in)::domain_declared,wet_enabled
+  type(instantaneous_canopy22_request_t),intent(in)::wet_input
+  type(instantaneous_canopy22_result_t),intent(out)::wet_result
+  type(instantaneous_canopy22_request_t)::wet_request
   type(bare_surface15_forcing_t)::f
   type(bare_surface15_result_t)::skin
   type(dry_canopy19_request_t)::leaf_request
@@ -48,8 +96,9 @@ contains
   integer::i,n
   logical::available
   result=soil_canopy20_result_t()
+  wet_result=instantaneous_canopy22_result_t()
   result%status=E20_DOMAIN
-  if(.not.r%dry_massless_domain_declared.or.r%other_canopy_heat_or_storage_active.or.r%skin%bare_massless_domain_declared)return
+  if(.not.domain_declared.or.r%other_canopy_heat_or_storage_active.or.r%skin%bare_massless_domain_declared)return
   result%status=E20_INPUT
   if(.not.r%actual_root_water_owned.or..not.r%caloric_range_available)return
   if(.not.ieee_is_finite(r%duration_days).or.r%duration_days<=0d0)return
@@ -67,7 +116,7 @@ contains
   f%radiation=net(1)*r%duration_days/1d4
   f%air_contact=contact(1)*r%duration_days*86400d0/1d4;f%air_temperature=ta
   ! Forcing ownership remains explicit; the query supplies atmospheric fields only.
-  call trial_partitioned_soil_skin20(r%soil,f,r%dry_massless_domain_declared,skin)
+  call trial_partitioned_soil_skin20(r%soil,f,domain_declared,skin)
   result%soil_status=skin%status;result%status=E20_SOIL
   if(.not.skin%produced)return
   result%soil_trial_produced=.true.
@@ -81,7 +130,14 @@ contains
   leaf_request%forcing_available=.true.;leaf_request%actual_water_owned=r%actual_root_water_owned
   leaf_request%donors_available=.true.;leaf_request%dry_massless_warm_leaf_declared=r%dry_massless_domain_declared
   leaf_request%other_heat_or_storage_active=r%other_canopy_heat_or_storage_active
+  if(wet_enabled)then
+   wet_request=wet_input;wet_request%leaf=leaf_request
+   call trial_instantaneous_canopy22(wet_request,wet_result)
+   leaf=wet_result%leaf
+   if(.not.wet_result%produced)leaf%status=wet_result%status
+  else
   call trial_dry_canopy19(leaf_request,leaf)
+  endif
   result%leaf_trial_attempted=.true.;result%leaf_status=leaf%status;result%status=E20_LEAF
   if(.not.leaf%produced)return
   ! Independent complete external inventory: do not sum closing residual fields.
@@ -119,6 +175,10 @@ contains
     real(leaf_request%radiation,real128)-real(leaf_request%air_contact,real128)* &
     (real(ta,real128)-real(leaf%leaf_temperature,real128))+real(r%transpiration,real128)* &
     (real(2501d0,real128)+real(1.819d0,real128)*real(leaf%leaf_temperature,real128))
+  if(wet_enabled)then
+   combined=combined-real(4.18d0,real128)*real(wet_input%interception_in,real128)*real(wet_input%rain_temperature,real128)+ &
+    real(wet_input%interception_vapor,real128)*(real(2501d0,real128)+real(1.819d0,real128)*real(leaf%leaf_temperature,real128))
+  endif
   result%status=E20_ENERGY
   if(.not.ieee_is_finite(combined).or.abs(combined)>real(E08_ENERGY_LIMIT,real128))return
   if(abs(root-real(leaf%root_energy,real128))>real(E08_ENERGY_LIMIT,real128))return
