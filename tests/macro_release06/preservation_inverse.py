@@ -1,7 +1,9 @@
 """Mechanical original nonmacro-body preservation, not a model PASS."""
 import argparse,hashlib,json,os,subprocess
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2];BASE='37be797668720cf2c3acd8baf2c0a4fe3bddbd76';env={**os.environ,'GIT_NO_LAZY_FETCH':'1'}
+ROOT=Path(__file__).resolve().parents[2];BASE='37be797668720cf2c3acd8baf2c0a4fe3bddbd76';env=dict(os.environ)
+if env.get('GITHUB_ACTIONS')=='true':env.pop('GIT_NO_LAZY_FETCH',None)
+else:env['GIT_NO_LAZY_FETCH']='1'
 def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT,env=env)
 def blob(ref,path):return git('cat-file','blob',ref+':'+path)
 def entries(ref):
