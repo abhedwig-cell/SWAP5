@@ -1,0 +1,56 @@
+name: Nonmacro Energy27 explicit soil snow energy join
+on:
+  push:
+    branches: [codex/nomacro-energy27-science]
+permissions:
+  contents: read
+concurrency:
+  group: energy27-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 16
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Native compiler availability
+        shell: bash
+        run: gfortran --version
+      - name: Closed actual source identity
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 377eee4e0d5f20a520f8775046a74d58aa164b5a
+      - name: Literal predecessor and actual coupling source
+        shell: bash
+        run: |
+          mkdir "${{ runner.temp }}/energy27"
+          python tests/nomacro_energy27/source.py --output "${{ runner.temp }}/energy27/SOURCE.json"
+      - name: Full inventory interfaces and exact refusal retry
+        shell: bash
+        run: python tests/nomacro_energy27/run.py --opt ${{ matrix.opt }} --output "${{ runner.temp }}/energy27/qualification"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ENERGY27-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/energy27
+          compression-level: 9
+          if-no-files-found: error
