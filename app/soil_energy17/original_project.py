@@ -4,7 +4,7 @@ from pathlib import Path
 from app.soil_energy08 import original_project as previous
 from app.soil_energy17 import render
 ROOT=previous.ROOT;host=previous.host;inputs=previous.inputs;H=lambda b:hashlib.sha256(b).hexdigest()
-SOURCE_PATHS=[p for p in previous.SOURCE_PATHS if p not in ('app/soil_energy08/original_surface16.f90','app/soil_energy08/original_temperature.f90')]+['src/process/mod_pond_surface_energy17.f90','src/process/mod_pond_heat_state17.f90','app/soil_energy17/original_surface.f90']
+SOURCE_PATHS=[p for p in previous.SOURCE_PATHS if p not in ('app/soil_energy08/original_surface16.f90','app/soil_energy08/original_temperature.f90')]+['src/solver/mod_energy17_water_acceptance.f90','src/process/mod_pond_surface_energy17.f90','src/process/mod_pond_heat_state17.f90','app/soil_energy17/original_surface.f90']
 MODEL='original-daily-unvegetated-finite-pond-energy17-v1'
 def runtime_sources():
     result=previous.runtime_sources()
@@ -34,13 +34,15 @@ def build(parent,provider,output,opt,case,forcing):
     for name,pin in meta['identity']['donor_objects'].items():assert H((provider/'swap-obj'/name).read_bytes())==pin
     for name,pin in meta['identity']['donor_generated'].items():assert H((parent/name).read_bytes())==pin
     adapter,adapter_identity=render.adapter();native,native_identity=render.native((parent/'macropore.f90').read_bytes())
+    hydraulic,hydraulic_identity=render.hydraulic((parent/'headcalc.f90').read_bytes())
     (output/'energy17_temperature.f90').write_bytes(adapter);(output/'macropore.f90').write_bytes(native)
+    (output/'headcalc.f90').write_bytes(hydraulic)
     flags=['-'+opt,'-ffree-line-length-none','-ffp-contract=off','-fcheck=all'];commands=[]
-    paths=[*[ROOT/p for p in SOURCE_PATHS],output/'energy17_temperature.f90',output/'macropore.f90']
+    paths=[*[ROOT/p for p in SOURCE_PATHS],output/'energy17_temperature.f90',output/'macropore.f90',output/'headcalc.f90']
     for path in paths:
         cmd=[str(compiler),*flags,'-I',str(output),'-I',str(parent),'-I',str(provider/'swap-obj'),'-I',str(provider/'ttutil-obj'),'-J',str(output),'-c',str(path)];commands.append(cmd)
         q=subprocess.run(cmd,cwd=output,capture_output=True,timeout=45);(output/(path.stem+'.compile.stdout')).write_bytes(q.stdout);(output/(path.stem+'.compile.stderr')).write_bytes(q.stderr);assert q.returncode==0,(path,q.stderr)
-    objects=[parent/p.name if (parent/p.name).exists() else p for p in sorted((provider/'swap-obj').glob('*.o')) if p.name!='macropore.o']
+    objects=[parent/p.name if (parent/p.name).exists() else p for p in sorted((provider/'swap-obj').glob('*.o')) if p.name not in ('macropore.o','headcalc.o')]
     extra=[p for p in parent.glob('*.o') if not (provider/'swap-obj'/p.name).exists()]
     donor=output/('energy17-donor.exe' if os.name=='nt' else 'energy17-donor');kernel=output/('day_kernel.exe' if os.name=='nt' else 'day_kernel')
     cmd=[str(compiler),'-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature','-o',str(donor),*map(str,objects+extra),*[str(output/(path.stem+'.o')) for path in paths],str(provider/'ttutil-obj/libttutil.a')];commands.append(cmd)
@@ -48,6 +50,7 @@ def build(parent,provider,output,opt,case,forcing):
     shutil.copyfile(host.executable(parent,'day_kernel'),kernel)
     publisher=parent/('restart_publish.dll' if os.name=='nt' else 'restart_publish.so');assert H(publisher.read_bytes())==meta['identity']['restart_publisher']['library_sha256'];shutil.copyfile(publisher,output/publisher.name)
     result=dict(actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),model=MODEL,parent_BUILD=meta,parent_BUILD_sha256=H((parent/'BUILD.json').read_bytes()),compiler_sha256=H(compiler.read_bytes()),optimization=opt,sources={p:H((ROOT/p).read_bytes()) for p in SOURCE_PATHS},adapter_inverse=adapter_identity,native_inverse=native_identity,runtime_sources=runtime_sources(),commands=commands,donor_sha256=H(donor.read_bytes()),kernel_sha256=H(kernel.read_bytes()),legacy_B1_sources_changed=False,original_temperature_object_sha256=H((provider/'swap-obj/temperature.o').read_bytes()),old_unmodified_legacy_units_recompiled=0,explicit_parent_generated_native_codec_units_recompiled=1)
+    result.update(hydraulic_inverse=hydraulic_identity,numerical_policy='ENERGY17_WATER_CLOSURE_V1',explicit_parent_generated_hydraulic_units_recompiled=1)
     (output/'BUILD.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8');return result
 
 def identity(bundle,case,forcing):
@@ -58,6 +61,7 @@ def identity(bundle,case,forcing):
     for path,pin in parent['binding']['inputs'].items():assert H((case/path).read_bytes())==pin
     host.validate_restart_publisher(bundle,parent['identity']['restart_publisher'])
     result=dict(case=parent['binding']['case'],inputs=parent['binding']['inputs'],original_water_reference_parent=parent['binding'],build={'restart_publisher':parent['identity']['restart_publisher'],'actual_energy_donor_sha256':meta['donor_sha256'],'actual_kernel_sha256':meta['kernel_sha256'],'actual_energy_sources':meta['sources'],'runtime_sources':meta['runtime_sources']},energy_model=dict(contract=MODEL,forcing_sha256=H(forcing.read_bytes()),build_sha256=H((bundle/'BUILD.json').read_bytes()),native_magic='S5EP1701',pond_native_bytes=28))
+    result['build'].update(numerical_policy=meta['numerical_policy'],actual_generated_hydraulic_sha256=meta['hydraulic_inverse']['generated_sha256'])
     return result,project
 
 def run(bundle,case,forcing,output,days,*,restart=None,restart_day=0):
