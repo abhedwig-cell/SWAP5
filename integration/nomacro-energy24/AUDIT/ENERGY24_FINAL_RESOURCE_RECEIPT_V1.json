@@ -1,0 +1,57 @@
+{
+  "schema": "SWAP5_ENERGY24_FINAL_RESOURCE_RECEIPT_V1",
+  "code": "79fd267fd176c2886996a931fee88bec7f4af9cf",
+  "metadata": "37be797668720cf2c3acd8baf2c0a4fe3bddbd76",
+  "retained_audit": "64d25a599cf8b0d06e498c062615f641ca6565b2",
+  "retained_audit_sha256": "5565eb5a9bea76f0c2705d5e2261970740c8ac51fff20f79b6fdaf242aba08da",
+  "all_required_audit_files_retained_or_byte_mapped": true,
+  "signed_helpers_excluded_and_disposed": true,
+  "active_migration_task_not_finished": true,
+  "temporary_E24_root_deleted": true,
+  "deleted": [
+    {
+      "resource": "226fea72ff3ee845-06f4dc55",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy24-finite-canopy-contract-v1",
+      "kind": "temp",
+      "status": "deleted"
+    },
+    {
+      "resource": "ac2575809c66f935-946efb61",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy24-routing-O0-v1",
+      "kind": "build",
+      "status": "deleted"
+    },
+    {
+      "resource": "6987c77af25b8c7e-bf2f57b8",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy24-routing-O2-v1",
+      "kind": "build",
+      "status": "deleted"
+    }
+  ],
+  "blocked": [
+    {
+      "resource": "faefee9ad020eff9ff603077",
+      "path": "C:\\Users\\Veldh012\\swap5-implicit-conductivity-canonical01",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    },
+    {
+      "resource": "e4cbecf145a311e53fb1501a",
+      "path": "C:\\Users\\Veldh012\\swap5-groundwater-composition-negative01",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    }
+  ],
+  "free_before": 108546318336,
+  "free_after": 108852260864,
+  "net_free_change": 305942528,
+  "next_unit": "ENERGY25_B1_PRIVATE_STATE_OWNERSHIP_NOT_YET_QUALIFIED",
+  "next_current_dependencies": [
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy24-rutter-O2-v1\\native\\provider\\build",
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy24-rutter-native-O2-v1\\native\\energy"
+  ],
+  "scientific_global_promotion": false,
+  "excluded_pair_actual_selections": 0
+}
