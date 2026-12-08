@@ -19,7 +19,7 @@ def preparation():
  body,identity=transform(source,pairs,'Frozen neutral May preparation extended to explicitly manufactured low-radiation rainy Rutter case; no inferred field parameters')
  ns=dict(old_helpers.__dict__);ns['model']=model;exec(body,ns);return ns['prepare'],identity
 
-def run(output,opt,prepared=None):
+def run(output,opt,prepared=None,wet_native=False):
  assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],cwd=ROOT)
  if prepared:
   output.mkdir(exist_ok=False);case=output/'case';shutil.copytree(prepared/'case',case);forcing=output/'energy24.dat';shutil.copyfile(prepared/'energy24.dat',forcing)
@@ -30,8 +30,20 @@ def run(output,opt,prepared=None):
  else:
   prepare,identity=preparation();reference,case,forcing=prepare(output,opt);parent=output/'parent';components=None
   (output/'PREPARATION_INVERSE.json').write_text(json.dumps(identity,indent=2)+'\n')
+ if wet_native:
+  assert prepared
+  p=case/'283.met';before=H(p.read_bytes());lines=p.read_text(encoding='cp1252').splitlines();changed=0
+  for i,line in enumerate(lines):
+   row=line.split(',')
+   if len(row)==12 and row[3]=='2002' and row[2]=='05' and row[1] in ('02','03'):
+    row[4]='1000.0' if row[1]=='02' else '18000.0';row[9]='5.000' if row[1]=='02' else '0.000';lines[i]=','.join(row);changed+=1
+  assert changed==2;p.write_text('\n'.join(lines)+'\n',encoding='cp1252')
+  (output/'NATIVE_CASE_ROLE.json').write_text(json.dumps(dict(role='New independently bound fill-day2 then drain-day3 carrier, so native cold fork owns positive intercepted-water heat. Existing steady wet Rutter control is retained without relabelling or replay.',original_met_sha256=before,new_met_sha256=H(p.read_bytes()),changes='Only May2 rain5mm/radiation1MJ and May3 rain0/radiation18MJ; no new crop/soil coefficients.'),indent=2)+'\n')
+  parent=output/'parent'
+  cmd=[sys.executable,'-B',str(ROOT/'tools/solute/run_original_project.py'),'--project',str(case),'--reference-work',str(reference),'--build-only','--kernel-opt',opt,'--donor-opt',opt,'--output',str(parent)]
+  q=subprocess.run(cmd,cwd=ROOT,capture_output=True,timeout=240);(output/'parent-build.stdout').write_bytes(q.stdout);(output/'parent-build.stderr').write_bytes(q.stderr);(output/'PARENT_COMMAND.json').write_text(json.dumps(cmd,indent=2)+'\n');assert q.returncode==0,(q.stdout[-2000:],q.stderr[-2000:])
  model.build(parent,reference/'build',output/'energy',opt,case,forcing,components=components)
  model.run(output/'energy',case,forcing,output/'full',3)
  print(json.dumps(dict(status='ACTUAL_RUTTER_PRIMARY_EXECUTION_FINISHED_OBSERVER_PENDING',actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),original_Rutter_application_qualified=False,canonical_admitted=False)))
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--prepared',type=Path);a=p.parse_args();run(a.output.resolve(),a.opt,a.prepared)
+ p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--prepared',type=Path);p.add_argument('--wet-native',action='store_true');a=p.parse_args();run(a.output.resolve(),a.opt,a.prepared,a.wet_native)
