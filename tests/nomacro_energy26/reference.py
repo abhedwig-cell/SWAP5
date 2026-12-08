@@ -28,11 +28,14 @@ def period_reader():
     e=events[event_index];a,b,t,q=map(ex,[e['stock0'],e['stock1'],e['temperature'],e['heat']])
     assert previous_canopy==(a,t),'Loss event lacks preceding actual thermal ownership'
     change=cl*(b-a)*t
-    previous_canopy=(b,t);previous+=change;final=previous;storage_sum+=change
+    # Reassemble from the unchanged prior soil endpoint plus actual new water
+    # stock, in the same expression order as the next physical endpoint. Adding
+    # a small delta to a large total introduces a Decimal context rounding bit.
+    previous_canopy=(b,t);previous=soil1+cl*b*t;final=previous;storage_sum+=change
     # Explicit independently reconstructed liquid export, never a closing remainder.
     independent=cl*ex(e['loss'])*t;net-=independent;event_heat+=independent;event_index+=1
   for time,step,c,r in frames''',1),
- ('   if previous_canopy is not None:assert','   apply_events(time)\n   if previous_canopy is not None:assert',1),
+ ('   header=next(rows).split();assert','   apply_events(time)\n   header=next(rows).split();assert',1),
  ('   else:initial=total0','''   else:
     initial=total0
     if initial_native is not None:assert (float(S0),float(T0))==native_state(initial_native)''',1),
