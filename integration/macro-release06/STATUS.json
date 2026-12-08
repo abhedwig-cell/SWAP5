@@ -1,0 +1,46 @@
+{
+  "work_unit": "SWAP5-MACRO-RELEASE-CLOSURE06",
+  "baseline": "37be797668720cf2c3acd8baf2c0a4fe3bddbd76",
+  "last_reconciled_head": "ea434fb4c107e5c4c4556e8847ca5a7feaa212d2",
+  "last_reconciled_upstream": "ea434fb4c107e5c4c4556e8847ca5a7feaa212d2",
+  "implemented": true,
+  "persisted": true,
+  "tested": true,
+  "qualified": true,
+  "branch": "codex/macro-release06",
+  "authority_paths": [
+    "integration/macro-core-priority04/STATUS.json",
+    "integration/macro-core-priority04/CANONICAL_ADMISSION_RECEIPT.json",
+    "integration/macro-integration05/CANONICAL_ADMISSION_RECEIPT.json",
+    "integration/macro-public08/CANONICAL_ADMISSION_RECEIPT.json",
+    "integration/macro-day11/CANONICAL_ADMISSION_RECEIPT.json",
+    "integration/macro-wet12/CANONICAL_ADMISSION_RECEIPT.json"
+  ],
+  "relevant_paths": [
+    "tools/solute/run_water.py",
+    "app/hybrid_water/macro_v5_mapping.py",
+    "src/adapter/mod_fmr_macropore_public_input08.f90",
+    "src/adapter/mod_fmr_macropore_day_forcing11.f90",
+    "src/crop/mod_crop_prescribed_fixed_calendar.f90",
+    "src/runtime/mod_fmr_production_application_bootstrap.f90"
+  ],
+  "dependency_surface": [
+    "src/runtime",
+    "src/solver",
+    "src/process/macropore",
+    "src/adapter/mod_fmr*",
+    "src/crop",
+    "app/hybrid_water",
+    "tools/solute/run_water.py"
+  ],
+  "blockers": [
+    "Actual sealed candidate/genuine synthetic/canonical source admission and bounded postimage",
+    "Final actual admission metadata, source/CI HTTP custody and owned storage cleanup"
+  ],
+  "next_action": "Seal current actual source, run pure original-data owner, create controlled PR, qualify genuine S/M and update actual readiness. No physical period replay.",
+  "recovery_point": "TEST_SELECTION_FINAL006.json and CONTINUATION_STATE.json",
+  "MACRO_PUBLIC_APPLICATION_READY": false,
+  "MACRO_RELEASE_READY": false,
+  "MACRO_HISTORICAL_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "testing_scope": "All four actual original481daypublic periods, source/input/executable/native/component/total water readback, own cold, actual rollback/direct smaller retry,8refusals and independent configuration pass. Controlled canonical source/postimage admission pending."
+}

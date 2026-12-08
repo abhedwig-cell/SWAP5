@@ -1,5 +1,24 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+<!-- MACRO-RELEASE06-STATUS-BEGIN -->
+## Public optional macropore v5 water application (2026-12-08)
+
+Candidate implemented and qualified; actual canonical admission is pending.
+The normal run_water entry composes the existing Full Richards/FMR kernel with
+registered original Andelst material/forcing, both prescribed crops, bare/year
+and harvest events, complete component/total output and certified native4history.
+Actual481dayWindows and Ubuntu O0/O2periods and selected own cold pass; within
+both hosts all native days and whole CSV are exact between optimizations.
+Independent period matrix/macro/total residuals are below1e-9cm; native jobs
+retain20s, original nonlinear/temporal/stock budgets and complete coupled gates.
+The new accepted-only result is ephemeral; normal nonmacro bodies and all closed
+Energy25/predecessor science remain literal under exact reversible dispatches.
+The independent rain/drain application is configuration verification, not field
+replacement. Historical equivalence, arbitrary mappings and macro heat/chemistry
+remain unqualified. See integration/macro-release06/STATUS.json, RECOVERY.md,
+ADMISSION_CONTRACT.md and docs/science/MACRO_V5_PUBLIC_PROJECT06.md.
+
+<!-- MACRO-RELEASE06-STATUS-END -->
 ## Finite Rutter water heat and complete warm energy (2026-12-08)
 
 Energy24 extends one existing soil/skin/leaf core with the separately owned
