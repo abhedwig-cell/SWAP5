@@ -24,6 +24,13 @@ or relaxed solver tolerances. The cached Windows primary maxima are10.22s(O0)
 and3.46s(O2). Actual temporal rejections remain under the existing retry policy.
 
 Ubuntu O0/O2 and actual code C/S/M source/native gates govern canonical admission.
+Exact cold continuation is required within each platform, as specified by
+`mod_macropore_standard_codec`. Cross-host byte equality is a separate observation:
+the first Ubuntu observer required it and failed; its original artifacts and logs
+remain negative evidence. Later readers report every differing word without
+normalizing a state or substituting a new tolerance. This qualification does not
+claim cross-host bitwise or global scientific equivalence. Independent inventories
+and each route's unchanged coupled acceptance gates still apply.
 Original CACHED_RAW.zip and UNCACHED_RAW.zip remain byte-identified historical
 evidence. Later admission receipts retain the original Windows-only and censor
 roles rather than rewriting them. Other days, crop periods, extended readiness
