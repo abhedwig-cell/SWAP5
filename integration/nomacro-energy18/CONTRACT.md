@@ -95,6 +95,14 @@ checkpoint field is introduced here. This does not qualify universal private
 water/crop rollback, phase equilibrium, snow cold-content evolution or full
 original-project snow energy. Those require their own physical/state contracts.
 
+The named caloric binding explicitly requires the E13 zero-C datum, supplied
+Cp=[4180,1819,Cp_ice] and href=[0,2501000,-333580] in SI. Cp_ice remains supplied
+and positive;2100 in controls is labelled artificial. Require an explicit
+water-equivalent depth/mass factor. The phase query additionally exposes its
+raw phase residuals and applies an unchanged fixed representational guard
+1e-13cm before SI binding. Final SI mass and energy authority remains E13;
+this guard does not change those bounds or produce a compensating source.
+
 ## Complete work-unit qualification
 
 Persist this contract and production source before compilation. First use a
