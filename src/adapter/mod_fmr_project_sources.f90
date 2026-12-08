@@ -53,6 +53,9 @@ contains
   integer::u,s,i,n
   self%ready=.false.;status=1
   call prepare_public_macro_application08(directory,material_id,config,s);if(s/=0)return
+  ! Full source-window application uses the already qualified core numerical
+  ! proposal, not Public08's deliberately bounded initial-window default.
+  config%macropore_policy%source_window_step_proposal=.true.
   call read_source_bound_v5_material(trim(directory)//'/material.bin',material_id,self%material,s);if(s/=0)return
   path=trim(directory)//'/project-calendar.bin'
   if(.not.mapping_packet_integrity(trim(path)))return
