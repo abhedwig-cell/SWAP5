@@ -1,5 +1,27 @@
 # SWAP5 Status-A current status
 
+## Original dry simple-crop energy qualification (2026-12-08)
+
+[Energy21 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy21-original-canopy/integration/nomacro-energy21/CONTRACT.md)
+records actual Windows/Ubuntu O0/O2 source e06ff9fa/run48021560182.
+All original artifacts were independently read. Complete local, skin, dry-leaf
+and freshly reconstructed external balances pass the fixed 1e-9 J/cm2 gate;
+the largest whole residual is 9.53e-13 J/cm2. All four contexts exercise actual
+original qrot/qrosum and 313 positive-root steps, full native cold equality,
+ten thermal/input rollback refusals and two late leaf refusals per context.
+Windows takes 834 primary steps and Ubuntu820; no cross-compiler byte claim.
+
+This is a separately named warm dry simple-crop model and manufactured May
+emergence control, including explicit TSUMEMEOPT0, dry weather and caloric
+range. Before emergence the unchanged bare owner requires actual zero canopy
+and zero roots. E20 physics and compiler-coherent original objects are reused.
+Canonical admission is established separately by Energy21 STATUS.json and its
+actual C/S/M receipt; this frozen qualification paragraph alone never promotes it.
+The original default release and all old scientific owners remain unchanged.
+Whole crop storage/chemistry, wet canopy, complete snow energy and universal
+private water/crop rollback remain open. Historical scientific equivalence is
+NOT_QUALIFIED. SWTILL1/SWBOTB9 remains excluded and was never selected.
+
 ## Complete declared soil/skin/leaf energy candidate (2026-12-08)
 
 [Energy20 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy20-soil-canopy/integration/nomacro-energy20/CONTRACT.md)

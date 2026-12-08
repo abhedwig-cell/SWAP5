@@ -1,5 +1,21 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Original dry simple-crop energy and thermal transaction evidence (2026-12-08)
+
+Energy21 preserves actual E20 canonical metadata87bbaa08 and every old owner.
+SCI e06ff9fa6808e061ecf3207384572b61f084fb68/run48021560182 has four successful
+native jobs. Exact original HTTPs and independent inventories are retained in
+data52f295aba74d31e646e382c5d035736cd709ec0c, RAW44373397bytes, SHA256
+c03a6913c39b1a20402a874531d2992a8b9f35abc0a0cd68ba3e7fcf8c8069e7.
+Local checkpointb7a0a2ac retains source0b6f4a74 primary and e06ff9fa reader,
+plus original setup/domain/public-reader refusals without relabelling them PASS.
+Original E09 provider bytes are individually mapped to retained Git members.
+Original E20 compiler/source/object/module identities remain attached to their
+accepted evidence; no original scientific period is replayed for preservation.
+New current source admission composes those receipts and freezes old bodies;
+it never runs an old owner on a fabricated HEAD. Global/historical scientific
+equivalence stays NOT_QUALIFIED and the excluded tillage/bottom pair is not run.
+
 ## Actual complete soil/skin/leaf source and original artifacts (2026-12-08)
 
 Energy20 baseline is actual canonical c9684dfaa887d0761c069984b64a8f15b97749d9.

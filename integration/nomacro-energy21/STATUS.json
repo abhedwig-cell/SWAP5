@@ -1,0 +1,46 @@
+{
+  "work_unit": "SWAP5-NOMACRO-ENERGY21",
+  "baseline": "87bbaa08129b64f9c419c3180a654b6a07d45069",
+  "status": "BOUNDED_ORIGINAL_DRY_SIMPLE_CROP_COMPLETE_ENERGY_QUALIFIED_CANDIDATE_ADMISSION_PENDING",
+  "implemented": true,
+  "tested": true,
+  "qualified": true,
+  "canonical_admitted": false,
+  "scientific_source": "e06ff9fa6808e061ecf3207384572b61f084fb68",
+  "scientific_run": 48021560182,
+  "raw_data": "52f295aba74d31e646e382c5d035736cd709ec0c",
+  "raw_sha256": "c03a6913c39b1a20402a874531d2992a8b9f35abc0a0cd68ba3e7fcf8c8069e7",
+  "native_contexts": [
+    "Windows O0",
+    "Windows O2",
+    "Ubuntu O0",
+    "Ubuntu O2"
+  ],
+  "primary_frames_per_context": {
+    "Windows": 834,
+    "Ubuntu": 820
+  },
+  "positive_root_frames_per_context": 313,
+  "cold_frames_per_context": 313,
+  "positive_transaction_controls_per_context": 5,
+  "managed_refusals_per_context": 10,
+  "actual_late_leaf_refusals_per_context": 2,
+  "largest_native_independent_full_external_residual_J_cm2": "9.522098276934160096893605341971317636129919709598601897449998052450427753228597436644839e-13",
+  "energy_gate_J_cm2": "1e-9",
+  "qualified_for_declared_original_dry_simple_crop_model": true,
+  "whole_crop_application_energy_qualified": false,
+  "whole_snow_energy_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "universal_private_water_crop_rollback_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "default_release_scope_unchanged": true,
+  "excluded_pair_actual_selections": 0,
+  "excluded_pair_negative_selections": 0,
+  "judgments": {
+    "supported_nonmacro_functional_release": "UNCHANGED_EXISTING_QUALIFICATION",
+    "declared_energy21_profile": "QUALIFIED_CANDIDATE",
+    "historical_scientific_equivalence": "NOT_QUALIFIED"
+  },
+  "code_M": null,
+  "next_action": "Admit the actual composed current source, then continue remaining supported wet/storage/snow scientific contracts without fabricating historical data or private rollback."
+}
