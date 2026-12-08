@@ -10,7 +10,7 @@ SCI='d00302d77358a5455b49e32e70b1cabac5c85284'
 DATA='020e09abdb0001b8551c6158767683e30bd06ce5'
 RAW='integration/nomacro-energy27/RAW/ENERGY27_RAW_V1.zip'
 SHA='43b255a9ece8243eecb7e46d0b26006411514cb04a46fb9b5252f5b45e9a4b2d'
-SEAL='0000000000000000000000000000000000000000'
+SEAL='8edcffe359c7ee8661c238a87f47b9698299a42b'
 METADATA={'integration/nomacro-energy27/'+n for n in ('STATUS.json','RECOVERY.md','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json')}
 def publication_dependencies_unchanged():check();return True
 def verify():
