@@ -21,19 +21,39 @@ module mod_bare_surface_energy15
   real(real64)::surface_temperature=0d0,air_energy=0d0,rain_energy=0d0,vapor_energy=0d0,runoff_energy=0d0
   real(real64)::surface_mass_residual=0d0,surface_energy_residual=0d0,combined_energy_residual=0d0
  end type
- public::trial_bare_surface15
+ public::trial_bare_surface15,trial_partitioned_soil_skin20
 contains
  subroutine trial_bare_surface15(r,f,result)
   type(soil_energy08_request_t),intent(in)::r
   type(bare_surface15_forcing_t),intent(in)::f
   type(bare_surface15_result_t),intent(out)::result
+  call trial_massless_skin20_core(r,f,result,f%bare_massless_domain_declared)
+ end subroutine
+ subroutine trial_partitioned_soil_skin20(r,f,under_canopy_domain_declared,result)
+  type(soil_energy08_request_t),intent(in)::r
+  type(bare_surface15_forcing_t),intent(in)::f
+  logical,intent(in)::under_canopy_domain_declared
+  type(bare_surface15_result_t),intent(out)::result
+  result=bare_surface15_result_t()
+  if(f%bare_massless_domain_declared)then
+   result%status=E15_DOMAIN;return
+  endif
+  call trial_massless_skin20_core(r,f,result,under_canopy_domain_declared)
+  ! The active-canopy entry never publishes bare-soil or whole-SWAP completeness.
+  result%complete_for_bare_soil_contract=.false.
+ end subroutine
+ subroutine trial_massless_skin20_core(r,f,result,domain_declared)
+  type(soil_energy08_request_t),intent(in)::r
+  type(bare_surface15_forcing_t),intent(in)::f
+  type(bare_surface15_result_t),intent(out)::result
+  logical,intent(in)::domain_declared
   type(soil_energy08_request_t)::q
   type(soil_energy08_result_t)::soil
   real(real64)::down,up,a,b,offset,feedback,ts
   real(real128)::mass,air,rain,vapor,runoff,skin,combined,scale,storage,external,cw,cg,c0,c1,ref
   integer::i,n
   result=bare_surface15_result_t()
-  if(.not.f%forcing_available.or..not.f%actual_water_fluxes.or..not.f%bare_massless_domain_declared)return
+  if(.not.f%forcing_available.or..not.f%actual_water_fluxes.or..not.domain_declared)return
   if(any(.not.ieee_is_finite([f%radiation,f%air_contact,f%air_temperature,f%soil_contact, &
    f%rain,f%rain_temperature,f%evaporation,f%runoff])))return
   if(any([f%air_contact,f%soil_contact,f%rain,f%evaporation,f%runoff]<0d0))return
