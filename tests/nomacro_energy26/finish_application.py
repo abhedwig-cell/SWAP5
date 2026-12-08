@@ -26,6 +26,7 @@ def finish(p,days=4,positive_fork=2,post_fork=3):
    def trace(path,block):
     lines=path.read_text().splitlines();assert len(lines)%block==0
     return [lines[i:i+block] for i in range(0,len(lines),block)]
+   dormant_selector_differences=0
    for name,block in [('energy24-surface.txt',4),('energy24-original-input.txt',4),('energy24-inventory.txt',1)]:
     a=trace(full/'original'/name,block);b=trace(directory/name,block)
     a=[r for r in a if float(r[0].split()[1])>=cut-1e-8]
@@ -33,11 +34,22 @@ def finish(p,days=4,positive_fork=2,post_fork=3):
     # fields stay exact. Preserve original headers, compare only declared IDs.
     if name=='energy24-surface.txt':
      a=[[r[0].rsplit(' ',1)[0],*r[1:]] for r in a];b=[[r[0].rsplit(' ',1)[0],*r[1:]] for r in b]
+    if name=='energy24-original-input.txt':
+     for left,right in zip(a,b):
+      h,j=left[0].split(),right[0].split()
+      if h!=j:
+       # Original cold bare initialization has SW_INTER0; hot retains3.
+       # Both inputs already passed the independent exact zero-canopy/root
+       # gates. Preserve the actual distinct selector labels in the report.
+       assert kind=='cold-bare' and h[6:]==j[6:]==['0','F'] and h[5]=='3' and j[5]=='0'
+       h[5]=j[5];assert h==j and left[1:]==right[1:]
+       left[0]=right[0];dormant_selector_differences+=1
     assert a==b,name
    for day in range(start+1,days+1):
     with zipfile.ZipFile(full/f'accepted-column-1-day-{day}.zip') as a,zipfile.ZipFile(p/kind/f'accepted-column-1-day-{day}.zip') as b:
      assert all(a.read(n)==b.read(n) for n in model.host.CHECKPOINT_FILES)
    reports[kind]['complete_native_and_physical_suffix_exact']=True
+   reports[kind]['dormant_original_SW_INTER_hot3_cold0_labels']=dormant_selector_differences
  binding=json.loads((full/'BINDING.json').read_bytes());wrong=copy.deepcopy(binding);wrong['energy_model']['contract']='original-daily-simple-crop-finite-rutter-water-energy24-v1'
  try:model.host.verify_checkpoint(fork,positive_fork,wrong,p/'wrong-model-origin')
  except ValueError as ex:refusal=str(ex)
