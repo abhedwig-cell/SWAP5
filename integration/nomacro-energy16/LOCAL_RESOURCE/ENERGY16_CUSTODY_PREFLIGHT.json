@@ -1,0 +1,38 @@
+{
+  "status": "ACTUAL_E16_CENTRAL_ARCHIVE_MEMBERS_NATIVE_RESULTS_AND_ACTIVE_TASK_PASS",
+  "canonical": "4881f3a5eb56626963c5e108d02fd968b4c7e4df",
+  "actual_code": "38bc813f147943a162a2ab226ba72be306f4ac3e",
+  "data_parent": "f913f558a983a986e73ae9fcec12a4ee98b20776",
+  "archives": [
+    {
+      "path": "RAW/ENERGY16_RAW_V1.zip",
+      "sha256": "414f71979cf316ffe84e4ba027a935f20210204239ac15fde6b76b9c1f31f63b",
+      "bytes": 67737465,
+      "members": 1915
+    },
+    {
+      "path": "AUDIT/ENERGY16_ADMISSION_RAW_V1.zip",
+      "sha256": "6bfb9938e07389c47a6cd8f98c72724f77ef3a83808334a2a1ac2c08ed825ce1",
+      "bytes": 374946,
+      "members": 31
+    },
+    {
+      "path": "AUDIT/ENERGY16_METADATA_SCOPE_V1.zip",
+      "sha256": "be6fb265dbec4c9314562fa4fb2a70620050d0a281856a4deb917e613d8087a3",
+      "bytes": 10023,
+      "members": 11
+    }
+  ],
+  "build_logical_bytes": {
+    "energy16-O0-v1": 124206788,
+    "energy16-O2-v1": 127038272
+  },
+  "capacity_plan_deviation": "The initial below100MiB local target was exceeded: two retained native/provider builds total251245060 bytes. No large model period was selected; normal100GiB check remained failed and no claim otherwise is made.",
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0,
+  "task_state": "active",
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "after_cleanup": false
+}
