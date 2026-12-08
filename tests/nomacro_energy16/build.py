@@ -64,7 +64,7 @@ def build(output,opt):
     identity=dict(actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),optimization=opt,
       compiler_sha256=H(compiler.read_bytes()),compiler_version=subprocess.check_output([str(compiler),'--version']).decode().splitlines()[0],
       source_sha256={p:H((ROOT/p).read_bytes()) for p in SOURCES},original_data=data,recovered_provider=pins,
-      instrumented_original_meteo_sha256=H(original),original_meteo_query_sha256=H(s.encode()),
+      instrumented_original_meteo_sha256=H(original),original_meteo_query_sha256=H((output/'original-meteo-query.f90').read_bytes()),
       parent_adapter_sha256=H(parent_adapter),commands=commands,modern_production_units_compiled=len(SOURCES),
       production_legacy_units_recompiled=0,test_only_reversible_original_meteo_probe_units=1,
       original_model_periods=0,compile_seconds=time.monotonic()-start,original_main_excluded=sorted(mains))
