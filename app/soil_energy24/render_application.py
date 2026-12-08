@@ -13,6 +13,15 @@ def render():
  ("bounds=list(map(float,lines[4].split()))","bounds=list(map(float,lines[4].split()));initial=float(lines[5])",1),
  ('not all(math.isfinite(x) for x in donor+reservoir+bounds) or bounds[0]<0 or bounds[1]<=bounds[0]','not all(math.isfinite(x) for x in donor+reservoir+bounds+[initial]) or bounds[0]<0 or bounds[1]<=bounds[0] or initial<bounds[0] or initial>bounds[1]',1),
  ('complete five-row','complete six-row',1),
+ ('    component_receipt=recover(output,opt,H(compiler.read_bytes()))', '''    if components:
+        prior=json.loads((components/'BUILD.json').read_bytes())
+        assert prior['compiler_sha256']==H(compiler.read_bytes()) and prior['optimization']==opt
+        for path in COMPONENT_PATHS:assert prior['sources'][path]==H((ROOT/path).read_bytes())
+        component_receipt=json.loads(json.dumps(prior['reused_component_receipt']))
+        for name,pin in component_receipt['objects'].items():
+            body=(components/name).read_bytes();assert H(body)==pin;(output/name).write_bytes(body)
+        component_receipt.update(production_compiles=0,commands=[],reused_actual_BUILD_sha256=H((components/'BUILD.json').read_bytes()))
+    else:component_receipt=recover(output,opt,H(compiler.read_bytes()))''',1),
  ("from app.soil_energy22.render_interception import source as corrected_meteo","from app.soil_energy24.render_interception import source as corrected_meteo",1),
  ('energy22_temperature','energy24_temperature',3),
  ('energy22-donor','energy24-donor',4),

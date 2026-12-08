@@ -41,7 +41,15 @@ def build(parent,provider,output,opt,case,forcing,*,components=None):
     for name,pin in meta['identity']['donor_objects'].items():assert H((provider/'swap-obj'/name).read_bytes())==pin
     for name,pin in meta['identity']['donor_generated'].items():assert H((parent/name).read_bytes())==pin
     from app.soil_energy22.components import recover
-    component_receipt=recover(output,opt,H(compiler.read_bytes()))
+    if components:
+        prior=json.loads((components/'BUILD.json').read_bytes())
+        assert prior['compiler_sha256']==H(compiler.read_bytes()) and prior['optimization']==opt
+        for path in COMPONENT_PATHS:assert prior['sources'][path]==H((ROOT/path).read_bytes())
+        component_receipt=json.loads(json.dumps(prior['reused_component_receipt']))
+        for name,pin in component_receipt['objects'].items():
+            body=(components/name).read_bytes();assert H(body)==pin;(output/name).write_bytes(body)
+        component_receipt.update(production_compiles=0,commands=[],reused_actual_BUILD_sha256=H((components/'BUILD.json').read_bytes()))
+    else:component_receipt=recover(output,opt,H(compiler.read_bytes()))
     reused=component_receipt['objects'];component_provenance=component_receipt['provenance']
     components=output
     adapter,adapter_identity=render.adapter();native,native_identity=render.native((parent/'macropore.f90').read_bytes())

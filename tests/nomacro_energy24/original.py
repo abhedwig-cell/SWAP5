@@ -19,12 +19,19 @@ def preparation():
  body,identity=transform(source,pairs,'Frozen neutral May preparation extended to explicitly manufactured low-radiation rainy Rutter case; no inferred field parameters')
  ns=dict(old_helpers.__dict__);ns['model']=model;exec(body,ns);return ns['prepare'],identity
 
-def run(output,opt):
+def run(output,opt,prepared=None):
  assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],cwd=ROOT)
- prepare,identity=preparation();reference,case,forcing=prepare(output,opt)
- (output/'PREPARATION_INVERSE.json').write_text(json.dumps(identity,indent=2)+'\n')
- model.build(output/'parent',reference/'build',output/'energy',opt,case,forcing)
+ if prepared:
+  output.mkdir(exist_ok=False);case=output/'case';shutil.copytree(prepared/'case',case);forcing=output/'energy24.dat';shutil.copyfile(prepared/'energy24.dat',forcing)
+  parent=prepared/'parent';reference=prepared/'provider';components=prepared/'energy'
+  previous=json.loads((components/'BUILD.json').read_bytes())
+  receipt=dict(role='Actual prior preparation/provider and unchanged seven compiled components reused; initial active Rutter trial refused2401 because an instantaneous-only aintc equality remained. One accepted dormant day and original failure are retained, not a Rutter pass.',actual_prior_build_source=previous['actual_source'],prior_BUILD_sha256=H((components/'BUILD.json').read_bytes()),prior_input_roles_sha256=H((prepared/'INPUT_ROLES.json').read_bytes()),original_provider_recompiles=0)
+  (output/'REUSED_PREPARATION.json').write_text(json.dumps(receipt,indent=2)+'\n')
+ else:
+  prepare,identity=preparation();reference,case,forcing=prepare(output,opt);parent=output/'parent';components=None
+  (output/'PREPARATION_INVERSE.json').write_text(json.dumps(identity,indent=2)+'\n')
+ model.build(parent,reference/'build',output/'energy',opt,case,forcing,components=components)
  model.run(output/'energy',case,forcing,output/'full',3)
  print(json.dumps(dict(status='ACTUAL_RUTTER_PRIMARY_EXECUTION_FINISHED_OBSERVER_PENDING',actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),original_Rutter_application_qualified=False,canonical_admitted=False)))
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);a=p.parse_args();run(a.output.resolve(),a.opt)
+ p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--prepared',type=Path);a=p.parse_args();run(a.output.resolve(),a.opt,a.prepared)
