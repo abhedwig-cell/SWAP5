@@ -23,5 +23,23 @@ configuration are not scratch. Global historical science, universal private
 crop/water rollback, capacity-loss/harvest and snow/phase energy remain open.
 SWTILL1/SWBOTB9 is excluded, including negative controls.
 
-Canonical admission is pending until actual C/genuine-S/M source/CI evidence.
+Actual code PR1918 is admitted at4323f93b76998c28ec25a79e97ad93d4024be144.
+Candidate78cfc29eafdc8b17ddd678ccbcc93b7abfda1a68 and genuine
+Sa5c8e1ae3363f55b26e9e4faa239995bb81fc66f have exactly the same tree
+d08e9f962513c597c30df3e4e33b51e39616fd66 as actual M. All10 selected PR
+and4 selected canonical workflows succeeded;12 PR and1 canonical campaigns
+were NOT_SELECTED_IMPACT/cancelled, never numerical PASS. Original S/M source
+HTTP artifacts were independently read and exactly equal their actual local
+source proofs. Source admission executed no compiler or model.
+
+CONTRACT.md and the current source owner's admission=false output are sealed
+historical candidate records. Actual current STATUS, admission receipt and
+CI_CUSTODY distinguish admitted code from global/historical science. The old
+C1 portable-reader CI failure and its original log remain retained as failure.
+Both old/new JSON bytes and decoded ledger equality are checked; a separately
+named canonical JSON content digest is used for portable owner reporting.
 The scientific source never by itself promotes canonical or global release.
+
+Actual source/admission raw archive: df3acdaca29bf4027211df613bab31cad1f86ab0
+integration/nomacro-energy25/AUDIT/ENERGY25_ADMISSION_RAW_V1.zip
+SHA256 89e0287ad7c41c8807c55d229ef270e7b35ac5558363d57ddd10600392faa868.
