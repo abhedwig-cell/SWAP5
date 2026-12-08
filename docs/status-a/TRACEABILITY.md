@@ -1,5 +1,24 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Actual complete soil/skin/leaf source and original artifacts (2026-12-08)
+
+Energy20 baseline is actual canonical c9684dfaa887d0761c069984b64a8f15b97749d9.
+SCI3f3e5fc84a0ff6c46285146215299500bc6838e7/run48010614905 has four successful
+native jobs. Original HTTP bytes and independent receipts are retained in
+databbbedeb4dff088f30931bf3e71029712f0ed28b9, RAW1679944bytes, SHA256
+66b27248eeeb8001c57a1e1e9fa66e6e21948a060414cd652fb30a15bb7c1237.
+Local checkpoint270ba9a2 retains actual productione3cecc64 and ABI reader
+c9944e30, without modern-production recompilation for the old caller proof.
+The exact full E15 source inverse records one shared actual E08 solve body,
+unchanged old public signature/layout and no modified physical statement.
+
+The E19/E18/E17 scientific inputs, original raw, failed/censored/negative roles
+and actual C/genuineS/M admissions are reused through retained Git custody,
+not repeated on a projected HEAD. E19 final datab202993f includes the actual
+terminal metadata cancellation observations and precise earlier-snapshot caveat.
+The current E20 component does not imply original native application, private
+water/crop rollback, phase equilibrium or global historical equivalence.
+
 ## Actual canopy partition and dry leaf source/evidence identities (2026-12-08)
 
 Energy19 baseline is actual canonical bdd2eb5179b67fb511989d2b2fbab91e099b26d9.

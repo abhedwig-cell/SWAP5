@@ -1,5 +1,23 @@
 # SWAP5 Status-A current architecture
 
+## One soil solve and actual internal root heat ownership (2026-12-08)
+
+Energy20 composes unchanged E08 soil/liquid/dry-gas physics, one explicitly
+declared under-canopy massless skin and E19 dry massless leaf. E15 has one
+private physical body with its original public wrapper and a separately
+declared under-canopy entry; the new entry never reports bare completeness.
+No copied skin formula, second thermal solver or changed default B1 is added.
+
+Actual final soil candidate temperatures own Cl*Xi*Ti exported to the leaf.
+The independent whole ledger removes those same actual root amounts from
+external withdrawals exactly once. It reconstructs inventories, distributed
+water/gas transports, bottom exchanges, surface rain/runoff, radiation,
+sensible heat and vapor exports rather than summing closing residuals.
+All component, local and combined limits stay fixed. A pure trial rejection
+after soil calculation exposes no physical candidate; it is not universal
+rollback of original private water/crop state or original native admission.
+Full original-project/root binding and complete cold continuation remain open.
+
 ## Actual canopy partition and explicit dry leaf caloric trial (2026-12-08)
 
 Energy19 adds an opt-in read-only query to the same actual daily PMdirect

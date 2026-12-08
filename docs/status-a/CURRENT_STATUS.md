@@ -1,5 +1,27 @@
 # SWAP5 Status-A current status
 
+## Complete declared soil/skin/leaf energy candidate (2026-12-08)
+
+[Energy20 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy20-soil-canopy/integration/nomacro-energy20/CONTRACT.md)
+records actual Windows/Ubuntu O0/O2 source3f3e5fc8/run48010614905. Original
+artifacts were independently read:32 complete positive controls,48 refusals,
+80 complete input/result retries,12 late refusals after real soil calculation
+and40 unchanged old compiled-caller cases. Maximum independently reconstructed
+external balance residual is5.93e-14J/cm2 against the fixed1e-9J/cm2 gate.
+This is bounded component science; its own canonical admission remains pending.
+
+One actual soil/skin solve supplies final soil temperatures to the leaf root
+donors. Complete inventories and external energy are recomputed independently;
+internal root heat cancels once. A late leaf refusal publishes neither soil
+nor leaf candidate. Existing public skin ABI and old numerical body remain
+preserved through a whole-source inverse and the same old caller object.
+
+E19 actual atmospheric partition/dry leaf code PR1904 and metadata PR1905 are
+admitted, preserving their bounded scope and initial negative roles. Full
+original crop application/native coupling, wet or biomass heat storage, full
+snow energy/equilibrium, universal private water/crop rollback and global
+historical scientific equivalence remain unqualified. SWTILL1/SWBOTB9 excluded.
+
 ## Actual canopy atmospheric partition and dry leaf caloric candidate (2026-12-08)
 
 [Energy19 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy19-canopy-ownership/integration/nomacro-energy19/CONTRACT.md) records
