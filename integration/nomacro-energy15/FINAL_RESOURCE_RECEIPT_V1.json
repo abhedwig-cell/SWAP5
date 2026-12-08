@@ -1,0 +1,88 @@
+{
+  "schema": "SWAP5_ENERGY15_FINAL_RESOURCE_RECEIPT_V1",
+  "actual_canonical": "998d4593656ab21aa3c01c763932edd6bb30c40d",
+  "actual_code": "5b354f9a82c518ccced4b43603478e67c921b9b8",
+  "source_data_parent": "86ac8984b9eb2b742fdc089b5cc580e00d48aeec",
+  "archives": {
+    "RAW/ENERGY15_RAW_V1.zip": {
+      "sha256": "f9eaeb47ac28ff173c08ffe5bf6eef33585ca7674033ffee06b10db9152ef8b3",
+      "bytes": 10086106,
+      "members": 178,
+      "all_member_hashes_verified": true
+    },
+    "AUDIT/ENERGY15_ADMISSION_RAW_V1.zip": {
+      "sha256": "b2146aa00586ec8af47a3ebe40ad642976e5c2907889a9b642e98cf47ed80b50",
+      "bytes": 374393,
+      "members": 34,
+      "all_member_hashes_verified": true
+    },
+    "AUDIT/ENERGY15_METADATA_SCOPE_V1.zip": {
+      "sha256": "91f506d5bcdaa2e99fd0c5c777bdadbfaf1e9f9fed64d3702ae469060a29809c",
+      "bytes": 10766,
+      "members": 10,
+      "all_member_hashes_verified": true
+    }
+  },
+  "released_deleted": [
+    {
+      "resource": "fe34690f2c9ad41c-1ac53653",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy14-O0-v1",
+      "kind": "build",
+      "status": "deleted"
+    },
+    {
+      "resource": "97c1a00b47fbaa38-8489d26f",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy14-O2-v1",
+      "kind": "build",
+      "status": "deleted"
+    },
+    {
+      "resource": "c0126c4f3a39d9e7-66734388",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy15-surface-contract-v1",
+      "kind": "temp",
+      "status": "deleted"
+    }
+  ],
+  "retained_latest_released_builds": {
+    "O0": {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy15-O0-v1\\qualified-v3",
+      "source": "ed5846b86fd78c317cf23596f2a752685fccf23d",
+      "result_sha256": "d6b95b112bcd3e9bc5e5e7793da6a269f0fe12a78d51b5b03b002b55ca45d177"
+    },
+    "O2": {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy15-O2-v1\\qualified-v3",
+      "source": "ed5846b86fd78c317cf23596f2a752685fccf23d",
+      "result_sha256": "31328f8729fca8256c284449fcaa1149d8adff77d5565924d411b41b89f87f15"
+    }
+  },
+  "blocked_old_absent_worktree_records": [
+    {
+      "resource": "faefee9ad020eff9ff603077",
+      "path": "C:\\Users\\Veldh012\\swap5-implicit-conductivity-canonical01",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    },
+    {
+      "resource": "e4cbecf145a311e53fb1501a",
+      "path": "C:\\Users\\Veldh012\\swap5-groundwater-composition-negative01",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    }
+  ],
+  "cleanup_CLI_exit": 1,
+  "cleanup_exit_reason": "Two known already absent worktree registrations remain blocked; all three current eligible candidates deleted, no failed physical deletion or permission workaround",
+  "free_before": 107546972160,
+  "free_after": 107703910400,
+  "measured_net_free_change": 156938240,
+  "free_change_includes_concurrent_activity": true,
+  "task_still_active": true,
+  "scientific_workflow_conclusion": "cancelled",
+  "cancelled_Windows_O2_complete_original_observation_role_retained": true,
+  "B1_changed": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0,
+  "next_safe_work": "Expose actual radiation and aerodynamic sensible contact from existing modern Penman calculators without changing their ET results; bind explicit actual water ownership to the admitted E15 skin. Keep crop snow pond and phase storage separately unqualified until real physical qualification."
+}
