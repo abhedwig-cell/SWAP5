@@ -127,9 +127,10 @@ contains
  end subroutine
  subroutine publish(path)
   character(*),intent(in)::path
+  integer::write_status
   call write_fmr_certified_macropore_surface_restart(path,column,config%tiles(1)%template,material_id, &
-   config%tiles(1)%parameters%macropore,owner,s)
-  call require(s==0,'complete immutable native publication')
+   config%tiles(1)%parameters%macropore,owner,write_status)
+  call require(write_status==0,'complete immutable native publication')
  end subroutine
  subroutine inventory(stocks)
   real(real64),intent(out)::stocks(4)
