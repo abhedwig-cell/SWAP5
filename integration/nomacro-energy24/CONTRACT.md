@@ -7,8 +7,11 @@ late leaf refusals after a produced soil trial. Actual retained compiled20 dry
 and33 wet callers preserve their complete output bytes. These are manufactured
 component controls. Local GNU16 O2 original Rutter mapping, complete external
 energy, positive-stock native continuation and actual B1 thermal refusal/retry
-also pass. Four current Windows/Ubuntu O0/O2 contexts are running; canonical
-qualification remains outstanding. E22 Braden and E23 Gash remain closed bounded science, with actual
+also pass. Four current Windows/Ubuntu O0/O2 contexts pass at actual science
+9a801a7e0fcb687f9c561612b8551f6c002a53a1/run48068971693. All four original
+HTTP artifacts were independently read. Their greatest complete external
+residual is1.224e-12J/cm². Canonical code qualification remains outstanding.
+E22 Braden and E23 Gash remain closed bounded science, with actual
 code/metadata admissions recorded in their own receipts. Global historical
 scientific equivalence remains NOT_QUALIFIED.
 
