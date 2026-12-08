@@ -1,5 +1,32 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Original Gash energy profile on retained physical binaries (2026-12-08)
+
+[Energy23 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy23-gash-profile/integration/nomacro-energy23/CONTRACT.md)
+records actual consumercec9c66d/run48051544725 on Windows/Ubuntu O0/O2. Four
+original artifacts were independently read. Every physical executable/library
+is the exact retained E22 producer15243a18 byte sequence for its context.
+All production SRC/app/default/source archives and closed owners stay literal.
+No new compilation or old Braden model period is executed.
+
+Exactly one original crop-input byte changes SWINTER1 to2. The original Gash
+coefficient table and other labelled May-control inputs remain literal. A new
+case association owns the true new input/case identity while keeping original
+producer BUILD/source/binary records unchanged. Cross-association Braden/Gash
+checkpoints are refused in both directions. Complete hot/cold native files and
+accepted trace suffixes are exact within each context. Cell/column, skin, leaf
+and freshly assembled complete external energy pass1e-9 J/cm2; maximum9.65e-13.
+Windows1192 and Ubuntu1195 primary steps include358/375 actual wet Gash steps.
+
+This is the bounded warm instantaneous Gash profile, not a measured forest or
+new field calibration. Existing E22 thermal rollback is preserved with the
+literal binaries; universal private water/crop rollback is not claimed. Rutter
+finite canopy storage, tissue/chemical energy, complete snow energy and whole
+historical scientific equivalence remain unqualified. SWTILL1/SWBOTB9 is
+excluded, including controls. Actual canonical admission is recorded separately
+by Energy23 STATUS and real C/genuine-S/M receipts; this frozen paragraph alone
+cannot promote admission.
+
 ## Instantaneous wet Braden energy qualification (2026-12-08)
 
 [Energy22 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy22-wet-canopy/integration/nomacro-energy22/CONTRACT.md)

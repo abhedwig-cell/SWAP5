@@ -1,7 +1,8 @@
 # E23 — original Gash profile on literal admitted E22 physics
 
-Status: local original Gash control passed on producer22011557; native profile
-qualification is pending. No new historical, global or canonical Gash
+Status: local original Gash control passed on producer22011557. Original
+Windows/Ubuntu O0/O2 native consumercec9c66d/run48051544725 passes with
+independently read artifacts; canonical profile admission is pending. No new historical, global or canonical Gash
 qualification is inferred from that local result. E22's bounded Braden
 admission is closed at code22011557/metadata b1d0b88d.
 
