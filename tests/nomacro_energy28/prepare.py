@@ -15,7 +15,11 @@ def prepare(output):
         SWMETDETAIL='0',SWRAIN='0',SWTOPBHEA='1',SWBOTBHEA='1',SWKIMPL='0',SWSOPHY='0')
     for key,v in changes.items():
         pattern=r'(?mi)^([ \t]*'+key+r'[ \t]*=[ \t]*)([^!\r\n]+)'
-        text,count=re.subn(pattern,lambda m:m[1]+v+' ',text);assert count==1,(key,count)
+        text,count=re.subn(pattern,lambda m:m[1]+v+' ',text)
+        if key=='SWTILL' and count==0:
+            assert v=='0' # Explicitly inactive; no tillage parameters synthesized.
+            text+='\n  SWTILL = 0 ! Energy28 explicit inactive tillage\n'
+        else:assert count==1,(key,count)
     assert not re.search(r'(?mi)^[ \t]*SWSUBLIM[ \t]*=',text) # Actual original optional default0.
     text+='\n* Energy28 manufactured control: existing SnowCoef0.3/SnowInco22 preserved; ETref0/Tair2 in May.\n'
     path.write_text(text,encoding='cp1252',newline='\n')
