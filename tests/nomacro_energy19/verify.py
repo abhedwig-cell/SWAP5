@@ -5,8 +5,8 @@ ROOT=Path(__file__).resolve().parents[2]
 BASE='bdd2eb5179b67fb511989d2b2fbab91e099b26d9'
 SCIENCE='930cedfbecbe5e3c9998df853f30d0e572ccc4cb'
 DATA='22af67fea121952232345ff73d3be03fc79fc563'
-DOCUMENTED='559879aba1f5a367dfe31ff54fc132543ad91178'
-SEAL='4113f4ebd42b934e801b01633b7d325529517ff3'
+DOCUMENTED='43ad5b9265e465bd5fd53b88ec2a6380a03d5935'
+SEAL='0000000000000000000000000000000000000000'
 PREFIX='integration/nomacro-energy19/';SELF='tests/nomacro_energy19/verify.py'
 FCI='.github/workflows/fci-canonical.yml';PUBLICATION='tests/nomacro_drainage/frost_publication_scope.py'
 HOOK='''if [[ -f tests/nomacro_energy19/verify.py ]]; then
