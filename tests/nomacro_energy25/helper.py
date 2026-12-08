@@ -3,7 +3,7 @@ import hashlib,json
 H=lambda b:hashlib.sha256(b).hexdigest()
 ORDER=['tmpold','thoma','thomb','thomc','thomf','thomx','theave','heacnd']
 def source(visibility):
- assert visibility['complete_exact_byte_inverse'] and visibility['changed_bytes']==10
+ assert visibility['complete_exact_byte_inverse'] and len(visibility['changes'])==10
  names={q['prefix']:q['symbol'] for q in visibility['changes']};assert set(names)==set(ORDER+['fair','tsoiltb'])
  declarations='\n'.join('extern double v_'+name+'[] __asm__("'+names[name]+'");' for name in ORDER)
  declarations+='\n'+ '\n'.join('extern unsigned char d_'+name+'[] __asm__("'+names[name]+'");' for name in ('fair','tsoiltb'))

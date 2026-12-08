@@ -2,7 +2,8 @@
 import argparse,hashlib,json,os,re,shutil,struct,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT));H=lambda b:hashlib.sha256(b).hexdigest();BASE='37be797668720cf2c3acd8baf2c0a4fe3bddbd76'
-from tests.nomacro_energy25.coff import expose
+from tests.nomacro_energy25.coff import expose as expose_coff
+from tests.nomacro_energy25.elf import expose as expose_elf
 from tests.nomacro_energy25.helper import source as helper_source,STUB,ORDER
 from tests.nomacro_energy25.render_driver import render
 from app.soil_energy24 import original_project as model
@@ -12,8 +13,8 @@ def run(output,bundle,provider,bottom=1,reused=None):
  changes=subprocess.check_output(['git','diff','--name-status',BASE,'HEAD'],cwd=ROOT).decode().splitlines();assert changes and all(row.startswith('A\t') and row.split('\t')[1].startswith(('tests/nomacro_energy25/','integration/nomacro-energy25/')) for row in changes)
  output.mkdir(exist_ok=False);start=time.monotonic();meta=json.loads((bundle/'BUILD.json').read_bytes());compiler=Path(shutil.which('gfortran'));gcc=Path(shutil.which('gcc'));pin=H(compiler.read_bytes());assert meta['compiler_sha256']==pin and meta['optimization']=='O2'
  for path,value in meta['sources'].items():assert H((ROOT/path).read_bytes())==value
- original=provider/'swap-obj/temperature.o';original_bytes=original.read_bytes();assert H(original_bytes)==meta['original_temperature_object_sha256']=='eb290e39d55c59181ad6ce2665558e76177aa73fbe15a05bcd1f8c9f0585f265'
- visible,visibility=expose(original_bytes);(output/'original-temperature.o').write_bytes(original_bytes);(output/'visible-temperature.o').write_bytes(visible);(output/'VISIBILITY.json').write_text(json.dumps(visibility,indent=2)+'\n')
+ original=provider/'swap-obj/temperature.o';original_bytes=original.read_bytes();assert H(original_bytes)==meta['original_temperature_object_sha256']
+ visible,visibility=(expose_elf if original_bytes.startswith(b'\x7fELF') else expose_coff)(original_bytes);(output/'original-temperature.o').write_bytes(original_bytes);(output/'visible-temperature.o').write_bytes(visible);(output/'VISIBILITY.json').write_text(json.dumps(visibility,indent=2)+'\n')
  body,driver_identity=render();(output/'driver.f90').write_bytes(body);c,helper_identity=helper_source(visibility);(output/'observer.c').write_bytes(c);(output/'stub.c').write_bytes(STUB);commands=[]
  def command(cmd,label,**kwargs):
   commands.append(cmd);q=subprocess.run(cmd,cwd=kwargs.pop('cwd',output),capture_output=True,timeout=60,**kwargs);(output/(label+'.stdout')).write_bytes(q.stdout);(output/(label+'.stderr')).write_bytes(q.stderr);assert q.returncode==0,(label,q.stdout,q.stderr);return q
