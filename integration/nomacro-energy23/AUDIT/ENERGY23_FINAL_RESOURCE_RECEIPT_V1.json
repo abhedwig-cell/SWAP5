@@ -1,0 +1,77 @@
+{
+  "schema": "SWAP5_ENERGY23_FINAL_RESOURCE_RECEIPT_V1",
+  "code": "5761c3441e042bccbe072aa29ace8fb770f39f02",
+  "metadata": "bea0a3188afb3197395a4c1ea59acb6819438c25",
+  "code_PR": 1912,
+  "metadata_PR": 1914,
+  "unchanged_production_src_tree": "9953b53898627a19254d154d56bb69f464ff66b3",
+  "archives_fully_read_back": [
+    {
+      "data": "03e1781f576d0dffade142900be0ed78949450da",
+      "path": "integration/nomacro-energy23/RAW/ENERGY23_LOCAL_GASH_CHECKPOINT01.zip",
+      "bytes": 8869789,
+      "sha256": "bf18e5da077fa7f30c2bb3b31a1ddda0a7657102b60ee05d3bb9a07540dd692c",
+      "members": 184
+    },
+    {
+      "data": "8384a9dd1bfde2f5d4af630ffda29749dda0e5a2",
+      "path": "integration/nomacro-energy23/RAW/ENERGY23_RAW_V1.zip",
+      "bytes": 31579585,
+      "sha256": "e0bd2742ff7bffb5f7a463522d044702c81d63bf5380fdfaf0db669838430582",
+      "members": 42
+    },
+    {
+      "data": "9d53769a16365ffcb28ed0132dabc390bc7bc7f8",
+      "path": "integration/nomacro-energy23/AUDIT/ENERGY23_ADMISSION_RAW_V1.zip",
+      "bytes": 115282,
+      "sha256": "52a522fad93bd085b82c81e1a3b514f8c8db6b9c791c956008c944f7b090a2b6",
+      "members": 27
+    },
+    {
+      "data": "48c06be0d30b807fb5ec7a99b45ee7a9e39edd70",
+      "path": "integration/nomacro-energy23/AUDIT/ENERGY23_METADATA_SCOPE_V1.zip",
+      "bytes": 32279,
+      "sha256": "f6e1d5e202ce1b5f8e75d4e9ed91110ac2d572d65f789d41a550a3c0bf960f68",
+      "members": 18
+    }
+  ],
+  "precleanup_retention": "3a70d808d4df220f64141935f786b5a0037c893c",
+  "final_audit_sha256": "f76be6cb3a8de421bac2512052c5263ce2e7247681d9d3a89a63cb7321dba1b0",
+  "inventory_files": 179,
+  "new_audit_files": 8,
+  "excluded_disposable_signed_download_helpers": 6,
+  "own_probe_deleted": true,
+  "cleanup_exit": 3,
+  "free_before": 107568164864,
+  "free_after": 108040159232,
+  "net_free_change": 471994368,
+  "blocked_count": 2,
+  "cleanup_nonretained": [
+    {
+      "resource": "b33f53955db91b11-d09f13d7",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy23-gash-contract-v1",
+      "kind": "temp",
+      "status": "deleted"
+    },
+    {
+      "resource": "faefee9ad020eff9ff603077",
+      "path": "C:\\Users\\Veldh012\\swap5-implicit-conductivity-canonical01",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    },
+    {
+      "resource": "e4cbecf145a311e53fb1501a",
+      "path": "C:\\Users\\Veldh012\\swap5-groundwater-composition-negative01",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    }
+  ],
+  "active_migration_task_not_finished": true,
+  "other_chats_not_released": true,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "universal_private_water_crop_rollback_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
