@@ -10,14 +10,36 @@ SOURCES=['src/transaction/mod_transaction_reference.f90','src/solver/mod_soil_wa
  'src/solver/mod_reference_linear_solver.f90','src/process/mod_soil_energy08.f90','src/process/mod_bare_surface_energy15.f90',
  'src/process/mod_pmdirect_swetr0_process.f90','src/process/mod_reference_et_demand_process.f90',
  'app/soil_energy08/packet.f90','app/soil_energy08/original_surface16.f90','app/soil_energy08/original_temperature.f90']
-def build(output,opt):
-    start=time.monotonic();output.mkdir(parents=True,exist_ok=True)
+def provider_archive(opt,energy12=False):
     data='d2ec304d472c2ff7ca1b18a2c4959e8af7fbc048';path='integration/nomacro-energy09/RAW/ENERGY09_RAW_V1.zip'
+    digest='23a926e066b7d73f50fbe20bf8c8067364ce85aefcaa61cabe56d4b6ac1e9f90'
+    if energy12:
+        data='f8fbe82c8df0cee9f5de513f69e6e169a108428a';path='integration/nomacro-energy12/RAW/ENERGY12_RAW_V1.zip'
+        digest='d79b88efdbed3910a9bd204058560704381d965b5a2fbebe4af52c943912b963'
     body=subprocess.check_output(['git','cat-file','blob',data+':'+path],cwd=ROOT)
-    assert H(body)=='23a926e066b7d73f50fbe20bf8c8067364ce85aefcaa61cabe56d4b6ac1e9f90'
+    assert H(body)==digest
     z=zipfile.ZipFile(io.BytesIO(body));assert z.testzip() is None
-    manifest=json.loads(z.read('MANIFEST.json'))['files'];prefix='local/'+opt+'/process/provider/build/'
-    parent=json.loads(z.read('local/'+opt+'/process/parent/BUILD.json'))
+    metadata=dict(data=data,raw_path=path,raw_sha256=digest,original_HTTP=None)
+    if not energy12:
+        manifest=json.loads(z.read('MANIFEST.json'))['files'];prefix='local/'+opt+'/process/provider/'
+        parent=json.loads(z.read('local/'+opt+'/process/parent/BUILD.json'))
+    else:
+        ids={
+         'Windows-O0':('16102807542','975d52d76860a8ebfc0badf0a51038bf37a365bcc7b0ec64c630c6801e39e217'),
+         'Windows-O2':('16102058224','343a2daef7cfd74ed0d007fa29ec7c4328bd51c963112393c7ba0bc24b1f9e04'),
+         'Ubuntu-O0':('16102039757','3c5b478efcd6a8149c371bc8f9162380a02ffc63f52fad4c0e42e894398c0ace'),
+         'Ubuntu-O2':('16101537743','1620d9dcbb22f4bce616f062c545fb2504e7e7a3fa778e16c2e4b0eed0cd570a')}
+        artifact,digest=ids[('Windows' if os.name=='nt' else 'Ubuntu')+'-'+opt]
+        b=z.read('audit/'+artifact+'.zip');assert H(b)==digest
+        z=zipfile.ZipFile(io.BytesIO(b));assert z.testzip() is None;prefix='qualification/provider/'
+        manifest={n:dict(bytes=z.getinfo(n).file_size,sha256=H(z.read(n))) for n in z.namelist() if n.startswith(prefix)}
+        parent=json.loads(z.read('qualification/parent/BUILD.json'))
+        metadata['original_HTTP']=dict(id=artifact,sha256=digest,source='48b5c60036d3062efcebdbc170ac6afd0457bcb4')
+    return z,manifest,prefix,parent,metadata
+def build(output,opt,energy12=False):
+    start=time.monotonic();output.mkdir(parents=True,exist_ok=True)
+    z,manifest,prefix,parent,provenance=provider_archive(opt,energy12)
+    prefix+='build/'
     compiler=Path(shutil.which('gfortran'));assert H(compiler.read_bytes())==parent['identity']['compiler_sha256']
     pins={}
     for n in z.namelist():
@@ -63,7 +85,8 @@ def build(output,opt):
         assert q.returncode==0,(str(p),q.stderr.decode(errors='replace'))
     identity=dict(actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),optimization=opt,
       compiler_sha256=H(compiler.read_bytes()),compiler_version=subprocess.check_output([str(compiler),'--version']).decode().splitlines()[0],
-      source_sha256={p:H((ROOT/p).read_bytes()) for p in SOURCES},original_data=data,recovered_provider=pins,
+      source_sha256={p:H((ROOT/p).read_bytes()) for p in SOURCES},original_data=provenance['data'],recovered_provider=pins,
+      recovered_provider_provenance=provenance,
       instrumented_original_meteo_sha256=H(original),original_meteo_query_sha256=H((output/'original-meteo-query.f90').read_bytes()),
       parent_adapter_sha256=H(parent_adapter),commands=commands,modern_production_units_compiled=len(SOURCES),
       production_legacy_units_recompiled=0,test_only_reversible_original_meteo_probe_units=1,

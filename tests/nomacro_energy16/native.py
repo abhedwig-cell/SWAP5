@@ -1,17 +1,15 @@
 """Actual public original project and complete native cold continuation."""
-import argparse,hashlib,io,json,os,re,shutil,subprocess,sys,time,zipfile
+import argparse,copy,hashlib,io,json,os,re,shutil,subprocess,sys,time,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from app.soil_energy08 import original_project as model
 from app.soil_energy08.protocol import frames
 from run import observe
+from build import provider_archive
 H=lambda b:hashlib.sha256(b).hexdigest()
-def run(output,opt):
+def run(output,opt,energy12=False):
     output.mkdir(exist_ok=False);start=time.monotonic();commands=[]
-    body=subprocess.check_output(['git','cat-file','blob','d2ec304d472c2ff7ca1b18a2c4959e8af7fbc048:integration/nomacro-energy09/RAW/ENERGY09_RAW_V1.zip'],cwd=ROOT)
-    assert H(body)=='23a926e066b7d73f50fbe20bf8c8067364ce85aefcaa61cabe56d4b6ac1e9f90'
-    z=zipfile.ZipFile(io.BytesIO(body));assert z.testzip() is None
-    manifest=json.loads(z.read('MANIFEST.json'))['files'];prefix='local/'+opt+'/process/provider/'
+    z,manifest,prefix,parent_metadata,provenance=provider_archive(opt,energy12)
     provider=output/'provider';recovered={}
     for n in z.namelist():
         if n.startswith(prefix):
@@ -34,6 +32,7 @@ def run(output,opt):
     roles=dict(role='Explicit warm bare-soil native coupling control, not original measured heat or field-data equivalence',
       carrier=str(original),original=before,controlled=after,alterations='SWCROP0; only first two original meteorological rows receive labelled radiation/temperature/humidity/wind/no-rain controls; original soil/water parameters retained',
       forcing_sha256=H(forcing.read_bytes()),recovered_original_provider_members=recovered,excluded_pair_actual_selections=0)
+    roles['recovered_provider_provenance']=provenance
     (output/'INPUT_ROLES.json').write_text(json.dumps(roles,indent=2)+'\n',encoding='utf8')
     def command(args):
         commands.append(list(map(str,args)));q=subprocess.run(args,cwd=ROOT,capture_output=True,timeout=240)
@@ -64,12 +63,18 @@ def run(output,opt):
     assert binding['energy_model']['contract']=='original-daily-bare-surface-energy16-v1'
     old_binding=model.identity(output/'energy',case,forcing,surface_energy=False)
     assert old_binding!=binding and old_binding['energy_model']['contract']!=binding['energy_model']['contract']
+    wrong=copy.deepcopy(binding);wrong['energy_model']['contract']=old_binding['energy_model']['contract']
+    refusal=None
+    try:model.host.verify_checkpoint(first,1,wrong,output/'wrong-contract-origin')
+    except ValueError as ex:refusal=str(ex)
+    assert refusal is not None
     result=dict(status='ACTUAL_PUBLIC_METEOROLOGICAL_SURFACE_ENERGY_ALL_STEPS_AND_COMPLETE_NATIVE_COLD_PASS',
       actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),optimization=opt,
       commands=commands,unique_new_primary_days=2,cold_continuation_days=1,full_thermal_frames=len(full),cold_thermal_frames=len(cold),
       complete_native_files=list(model.host.CHECKPOINT_FILES),physical_model_binding_distinct_from_E08=True,
+      wrong_model_only_checkpoint_refusal=refusal,
       original_checkpoint_unchanged=True,original_historical_periods_repeated=0,whole_SWAP_energy_qualified=False,
       whole_historical_equivalence='NOT_QUALIFIED',canonical_admitted=False,excluded_pair_actual_selections=0,wall_seconds=time.monotonic()-start)
     (output/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8');print(json.dumps(result));return result
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);a=p.parse_args();run(a.output.resolve(),a.opt)
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--provider-energy12',action='store_true');a=p.parse_args();run(a.output.resolve(),a.opt,a.provider_energy12)

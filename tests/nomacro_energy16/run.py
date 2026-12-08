@@ -39,7 +39,7 @@ def observe(directory,count):
         assert soil[0]==soil[1] and skin[0]==skin[1]
         assert (directory/'DIRECT_CONTROL_STATE.bin').read_bytes()==(directory/'RETRY_STATE.bin').read_bytes()
     return observed
-def run(output,opt,reuse=False):
+def run(output,opt,reuse=False,energy12=False):
     start=time.monotonic();output.mkdir(parents=True,exist_ok=True)
     if reuse:
         identity=json.loads((output/'BUILD.json').read_bytes())
@@ -47,7 +47,7 @@ def run(output,opt,reuse=False):
         compiler=Path(shutil.which('gfortran'));assert H(compiler.read_bytes())==identity['compiler_sha256']
         for path,pin in identity['recovered_provider'].items():assert H((output/'provider'/path).read_bytes())==pin
         objects=[p for p in sorted((output/'provider/swap-obj').glob('*.o')) if str(p) not in identity['original_main_excluded']]
-    else:identity,compiler,objects=build(output,opt)
+    else:identity,compiler,objects=build(output,opt,energy12)
     flags=['-'+opt,'-ffree-line-length-none','-ffp-contract=off','-fcheck=all'];commands=[]
     default=(ROOT/'tests/nomacro_energy14/driver.f90').read_bytes().replace(b"name='energy14_parent_entry'",b"name='energy16_parent_entry'",1)
     (output/'default-driver.f90').write_bytes(default)
@@ -108,4 +108,4 @@ def run(output,opt,reuse=False):
     (output/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
     print(json.dumps({k:v for k,v in result.items() if k not in ['positive','negative','default_parent_preservation','commands','sources']}));return result
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--reuse',action='store_true');a=p.parse_args();run(a.output.resolve(),a.opt,a.reuse)
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--reuse',action='store_true');p.add_argument('--provider-energy12',action='store_true');a=p.parse_args();run(a.output.resolve(),a.opt,a.reuse,a.provider_energy12)
