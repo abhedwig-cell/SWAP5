@@ -49,7 +49,9 @@ def build(parent,provider,output,opt,case,forcing,*,components=None):
         for path in COMPONENT_PATHS:
             assert component_receipt['sources'][path]==H((ROOT/path).read_bytes())
             original=subprocess.check_output(['git','cat-file','blob',component_receipt['actual_source']+':'+path],cwd=ROOT)
-            assert H(original)==H((ROOT/path).read_bytes())
+            # Git stores LF; the accepted Windows producer compiled CRLF bytes.
+            # Exact compiled-source identity above stays the archived byte hash.
+            assert original.replace(b'\r\n',b'\n')==(ROOT/path).read_bytes().replace(b'\r\n',b'\n')
             for suffix in ('.o','.mod'):
                 name=Path(path).stem+suffix;body=(components/name).read_bytes();assert body==archive.read(archived_prefix+name)
                 (output/name).write_bytes(body);reused[name]=H(body)
