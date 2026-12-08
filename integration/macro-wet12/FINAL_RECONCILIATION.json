@@ -1,0 +1,162 @@
+{
+  "work_unit": "SWAP5-MACRO-WET12",
+  "code_PR": 1913,
+  "metadata_PR": 1915,
+  "actual_code_M": "132473729edd24949cefda3cacf993bf92461175",
+  "actual_metadata_C": "c335ccc9287f64430a17f693216a3810199f33e2",
+  "actual_metadata_S": "1e6796f42d992165fc82481c242c7a3a87b18794",
+  "actual_metadata_M": "ddf0016abd58355020553e1738301700d71d5428",
+  "metadata_trees": {
+    "c335ccc9287f64430a17f693216a3810199f33e2": "11706ce17b693ca6ee48a379a0068cc0b9b45776",
+    "1e6796f42d992165fc82481c242c7a3a87b18794": "11706ce17b693ca6ee48a379a0068cc0b9b45776",
+    "ddf0016abd58355020553e1738301700d71d5428": "11706ce17b693ca6ee48a379a0068cc0b9b45776"
+  },
+  "whole_metadata_C_S_M_trees_equal": true,
+  "exact_metadata_delta": [
+    "integration/macro-wet12/CANONICAL_ADMISSION_RECEIPT.json",
+    "integration/macro-wet12/CI_CUSTODY.json",
+    "integration/macro-wet12/RECOVERY.md",
+    "integration/macro-wet12/STATUS.json"
+  ],
+  "actual_metadata_source_owners": {
+    "C": {
+      "status": "WET12_CURRENT_SOURCE_AND_ORIGINAL_WINDOWS_EVIDENCE_PASS",
+      "actual_head": "c335ccc9287f64430a17f693216a3810199f33e2",
+      "actual_tree": "11706ce17b693ca6ee48a379a0068cc0b9b45776",
+      "baseline": "bea0a3188afb3197395a4c1ea59acb6819438c25",
+      "predecessor_production_files_literal": 594,
+      "all_predecessor_bodies_literal_except_explicit_dispatch_nav_insertions": true,
+      "all_Windows_compiled_macro_dependency_images_match_current_HEAD": true,
+      "source_or_HEAD_projected": false,
+      "all_original_raw_members_verified": 276,
+      "original_censor_preserved_not_PASS": true,
+      "compiler_executions": 0,
+      "native_executions": 0,
+      "MACRO_EXTENDED_READY": false,
+      "MACRO_HISTORICAL_COMPLETE": false,
+      "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+    },
+    "S": {
+      "status": "WET12_CURRENT_SOURCE_AND_ORIGINAL_WINDOWS_EVIDENCE_PASS",
+      "actual_head": "1e6796f42d992165fc82481c242c7a3a87b18794",
+      "actual_tree": "11706ce17b693ca6ee48a379a0068cc0b9b45776",
+      "baseline": "bea0a3188afb3197395a4c1ea59acb6819438c25",
+      "predecessor_production_files_literal": 594,
+      "all_predecessor_bodies_literal_except_explicit_dispatch_nav_insertions": true,
+      "all_Windows_compiled_macro_dependency_images_match_current_HEAD": true,
+      "source_or_HEAD_projected": false,
+      "all_original_raw_members_verified": 276,
+      "original_censor_preserved_not_PASS": true,
+      "compiler_executions": 0,
+      "native_executions": 0,
+      "MACRO_EXTENDED_READY": false,
+      "MACRO_HISTORICAL_COMPLETE": false,
+      "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+    },
+    "M": {
+      "status": "WET12_CURRENT_SOURCE_AND_ORIGINAL_WINDOWS_EVIDENCE_PASS",
+      "actual_head": "ddf0016abd58355020553e1738301700d71d5428",
+      "actual_tree": "11706ce17b693ca6ee48a379a0068cc0b9b45776",
+      "baseline": "bea0a3188afb3197395a4c1ea59acb6819438c25",
+      "predecessor_production_files_literal": 594,
+      "all_predecessor_bodies_literal_except_explicit_dispatch_nav_insertions": true,
+      "all_Windows_compiled_macro_dependency_images_match_current_HEAD": true,
+      "source_or_HEAD_projected": false,
+      "all_original_raw_members_verified": 276,
+      "original_censor_preserved_not_PASS": true,
+      "compiler_executions": 0,
+      "native_executions": 0,
+      "MACRO_EXTENDED_READY": false,
+      "MACRO_HISTORICAL_COMPLETE": false,
+      "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+    }
+  },
+  "original_archives_verified_from_actual_Git": [
+    {
+      "commit": "ddf0016abd58355020553e1738301700d71d5428",
+      "archive": "UNCACHED_RAW.zip",
+      "sha256": "cd407f4548a5838f2da5b861278b570d7c5615ff31ed4cf67b973fd884852a2a",
+      "bytes": 7144983,
+      "all_manifest_members_verified": 170
+    },
+    {
+      "commit": "ddf0016abd58355020553e1738301700d71d5428",
+      "archive": "CACHED_RAW.zip",
+      "sha256": "9bbf1d0fc4a1ae5b4fe3d0f52aee071685672add29caddd1a1cecdf30ca2e583",
+      "bytes": 7078320,
+      "all_manifest_members_verified": 106
+    },
+    {
+      "commit": "562119dbfbb6299c1000de8d129bd1ec07324e2f",
+      "archive": "NEGATIVE_CI_RAW.zip",
+      "sha256": "4f5363ffcac0d957bce0d64aa889ebc31ea658042257613c010448c223076496",
+      "bytes": 13503923,
+      "all_manifest_members_verified": 116
+    },
+    {
+      "commit": "05450843118c8fe4902881fb28e662b3e827962d",
+      "archive": "CI_RAW.zip",
+      "sha256": "94c1ced2f2ef12e52c29bf59fde7de84044d4d7cabf3b3e37dc89f093a56ac9d",
+      "bytes": 13645872,
+      "all_manifest_members_verified": 118
+    },
+    {
+      "commit": "9a14eb76ec9f5734fb9c5cb3ca836dd79a83c059",
+      "archive": "POSTIMAGE_CI_RAW.zip",
+      "sha256": "f12392f30ff5d050a89b09c55d174828c2be5883afd7ecb9bdeacded00791a38",
+      "bytes": 13606139,
+      "all_manifest_members_verified": 116
+    }
+  ],
+  "canonical_receipt": {
+    "work_unit": "SWAP5-MACRO-WET12",
+    "scope": "Original full wet calendar day1->2, retained own prefix1->1.002 and native1.002->2 plus own cold1.5005->2; water-only original source-bound v5 material and forcing",
+    "code_PR": 1913,
+    "actual_code_C": "c6605a1c21f3a4611c11791fb0f3be87c85799d1",
+    "actual_code_S": "57c604929f78a61d6dec499479ae449e56491755",
+    "actual_code_M": "132473729edd24949cefda3cacf993bf92461175",
+    "actual_code_trees": {
+      "c6605a1c21f3a4611c11791fb0f3be87c85799d1": "30f2c4ddc243487d67990d371d62f55837fb1c86",
+      "57c604929f78a61d6dec499479ae449e56491755": "30f2c4ddc243487d67990d371d62f55837fb1c86",
+      "132473729edd24949cefda3cacf993bf92461175": "30f2c4ddc243487d67990d371d62f55837fb1c86"
+    },
+    "whole_C_S_M_trees_equal": true,
+    "predecessor": "bea0a3188afb3197395a4c1ea59acb6819438c25",
+    "predecessor_production_source_files_literal": 594,
+    "all_selected_PR_and_actual_M_CI_success": true,
+    "actual_postimage_PR_native_images_exact": true,
+    "all_Ubuntu_O0_O2_native_images_exact": true,
+    "same_platform_own_cold_full_native_exact": true,
+    "original_prefix_not_replayed": true,
+    "native_limit_seconds": 20,
+    "deadline_includes_process_creation": true,
+    "physics_and_budget_changes": false,
+    "full_day_independent_mass_residual_cm": 3.71508379615193e-14,
+    "cross_host_bitwise": "FAIL_RETAINED",
+    "cross_host_scientific_equivalence": "NOT_QUALIFIED",
+    "cross_host_observer_contract": "Standard codec explicitly promises exact same-platform continuation. Every cross-host differing word retained; no state normalization, new cross-host tolerance, physics change or scientific-equivalence claim.",
+    "original_uncached_Windows_O0": "CENSORED_NOT_QUALIFIED; cold NOT_EXECUTED",
+    "original_strict_Ubuntu_observer": "FAIL_RETAINED; exact original ZIPs/logs in562119dbfbb6299c1000de8d129bd1ec07324e2f:integration/macro-wet12/NEGATIVE_CI_RAW.zip",
+    "Ubuntu_PR_data_commit": "05450843118c8fe4902881fb28e662b3e827962d",
+    "Ubuntu_actual_M_data_commit": "9a14eb76ec9f5734fb9c5cb3ca836dd79a83c059",
+    "metadata_selection": "Four metadata files only; original source/compiler/owner/test/docs/workflow/archive bodies literal. No numerical replay; actual metadata C/S/M source owners and original Git/archive/member readback required.",
+    "canonically_admitted": true,
+    "MACRO_EXTENDED_READY": false,
+    "MACRO_HISTORICAL_COMPLETE": false,
+    "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+    "negative_selection_label_erratum": "The original negative capsule retains an inherited helper selection label SUPERSEDED_CI_INPUT_BLOB_READ_FAILURE for head26eab29. That label is inaccurate: original job logs show a successful native route followed by the strict cross-host byte observer failure. Native results and original logs are authoritative; no blob-read failure or physical rejection is inferred from that helper label."
+  },
+  "qualification": "BOUNDED_UBUNTU_FULL_WET_DAY_AND_ACTUAL_CANONICAL_ADMISSION_PASS",
+  "original_cross_host_bitwise": "FAIL_RETAINED",
+  "cross_host_scientific_equivalence": "NOT_QUALIFIED",
+  "next_scope": "Next own state day2; no additional period executed. Recompose actual crop/weather before separately bounded further qualification.",
+  "task_state": "ACTIVE_FOR_REMAINING_MACRO_QUALIFICATION",
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "final_audit_archive": {
+    "path": "FINAL_AUDIT.zip",
+    "sha256": "bf0a266aaca443ec070aba1c5d04f70766ad711542f59b963e974018d369bef4",
+    "bytes": 101225
+  }
+}
