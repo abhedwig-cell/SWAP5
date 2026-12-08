@@ -35,6 +35,9 @@ def build(recovered,case,output,opt):
         path=output/(name+'.f90');body,proof=method(path.read_bytes());path.write_bytes(body);changes[name]=proof
     temperature,proof=render.temperature((ROOT/'app/soil_energy08/original_temperature.f90').read_bytes())
     (output/'original_temperature28.f90').write_bytes(temperature);changes['original_temperature28']=proof
+    # This profile uses the literal generic strict-water receipt, not a rendered
+    # lower-boundary variant. The factory compiles that source from APP directly.
+    (output/'hybrid_step_budget.f90').write_bytes((ROOT/'app/hybrid_water/hybrid_step_budget.f90').read_bytes())
     (output/'TRANSFORMATIONS.json').write_text(json.dumps(changes,indent=2)+'\n')
     flags=['-'+opt,'-ffree-line-length-none','-ffp-contract=off','-fcheck=all']
     includes=['-I',str(output),'-I',str(provider/'build/swap-obj'),'-I',str(provider/'build/ttutil-obj'),'-J',str(output)]
@@ -54,7 +57,6 @@ def build(recovered,case,output,opt):
     generated=list(emitted['generated'])
     for late in ('headcalc.f90','swap.f90','swap_main.f90'):generated.remove(late)
     generated+=['hybrid_step_budget.f90','headcalc.f90','swap.f90','swap_main.f90','original_temperature28.f90']
-    assert (output/'hybrid_step_budget.f90').exists()
     reused={}
     for name in generated:
         path=output/name;oldpath=parent/name
