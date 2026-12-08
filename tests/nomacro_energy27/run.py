@@ -85,7 +85,8 @@ def run(output,opt):
     assert not git('status','--porcelain=v1','--untracked-files=all')
     source=git('rev-parse','HEAD').decode().strip()
     changes=git('diff','--name-only',BASE,source).decode().splitlines()
-    assert all(p.startswith(('integration/nomacro-energy27/','tests/nomacro_energy27/')) or p==NEW[0] for p in changes)
+    assert all(p.startswith(('integration/nomacro-energy27/','tests/nomacro_energy27/')) or
+               p in (NEW[0],'.github/workflows/nomacro-energy27.yml') for p in changes)
     for path in OLD:assert (ROOT/path).read_bytes().replace(b'\r\n',b'\n')==git('cat-file','blob',BASE+':'+path)
     old=(ROOT/'tests/nomacro_energy18/driver.f90').read_text();helpers=old[old.index(' function capture_snow('):old.rindex('end program')]
     helpers=helpers.replace(' function capture_result(r)result(bytes)',' function snow_capture_result(r)result(bytes)')
