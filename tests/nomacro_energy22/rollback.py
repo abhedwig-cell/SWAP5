@@ -16,7 +16,7 @@ def driver():
     s=s.replace('mod_energy14_original_temperature','mod_energy22_original_temperature').replace('energy14_try_temperature','energy22_try_temperature')
     s=s.replace(' implicit none\n',' use mod_re_global,only:qrosum\n use plant_interface,only:icrop,croptype,sw_inter\n use mod_meteo,only:aintcdt,aintc,wfrac,graidt\n use mod_irrigation,only:gird\n use mod_swap_base,only:swrain\n use mod_original_surface22,only:configure_surface22\n implicit none\n',1)
     s=s.replace('fl_cropemergence=.false.;vcover=0d0;lai=0d0;cofab=0d0','fl_cropemergence=.true.;vcover=.5d0;lai=2d0;cofab=.25d0',1)
-    s=s.replace(' initial_reva=reva;initial_hum=hum',' icrop=1;croptype=1;sw_inter=1;aintcdt=.0001d0;aintc=.0001d0;wfrac=.001d0;graidt=nraidt+aintcdt;gird=nird;grai=graidt;swrain=0\n if(trim(label)=='tiny-interception')then;aintcdt=.5d-6;aintc=aintcdt;graidt=nraidt+aintcdt;grai=graidt;end if\n qrot(1:3)=[.01d0,.02d0,.01d0];qrosum=sum(qrot(1:3))\n initial_reva=reva;initial_hum=hum',1)
+    s=s.replace(' initial_reva=reva;initial_hum=hum',' icrop=1;croptype=1;sw_inter=1;aintcdt=.0001d0;aintc=.0001d0;wfrac=.001d0;graidt=nraidt+aintcdt;gird=nird;grai=graidt;swrain=0\n if(trim(label)=="tiny-interception")then;aintcdt=.5d-6;aintc=aintcdt;graidt=nraidt+aintcdt;grai=graidt;end if\n qrot(1:3)=[.01d0,.02d0,.01d0];qrosum=sum(qrot(1:3))\n initial_reva=reva;initial_hum=hum',1)
     s=s.replace('dt*(-q(i)+q(i+1))/dz(i)','dt*(-q(i)+q(i+1)-qrot(i))/dz(i)',1)
     s=s.replace('energy16-surface.txt','energy22-surface.txt')
     anchor=" case default;error stop 'unknown Energy16 refusal control'"

@@ -12,7 +12,7 @@ def render():
  replace('ENERGY22_DRY_SIMPLE_CROP_V1','ENERGY22_INSTANTANEOUS_WET_SIMPLE_CROP_V1')
  replace('use mod_meteo,only:aintcdt,aintc,wfrac\\n','use mod_meteo,only:aintcdt,aintc,wfrac,graidt\\n use mod_irrigation,only:gird\\n use mod_swap_base,only:swrain\\n')
  replace('sw_inter=1;aintcdt=0d0;aintc=0d0;wfrac=0d0','sw_inter=1;aintcdt=.0001d0;aintc=.0001d0;wfrac=.001d0;graidt=nraidt+aintcdt;gird=nird;grai=graidt;swrain=0')
- replace(' qrot(1:3)=[.01d0,.02d0,.01d0];qrosum=sum(qrot(1:3))\\n initial_reva'," if(trim(label)=='tiny-interception')then;aintcdt=.5d-6;aintc=aintcdt;graidt=nraidt+aintcdt;grai=graidt;end if\\n qrot(1:3)=[.01d0,.02d0,.01d0];qrosum=sum(qrot(1:3))\\n initial_reva")
+ replace(' qrot(1:3)=[.01d0,.02d0,.01d0];qrosum=sum(qrot(1:3))\\n initial_reva',' if(trim(label)=="tiny-interception")then;aintcdt=.5d-6;aintc=aintcdt;graidt=nraidt+aintcdt;grai=graidt;end if\\n qrot(1:3)=[.01d0,.02d0,.01d0];qrosum=sum(qrot(1:3))\\n initial_reva')
  replace("case('refuse-wet');aintc=.01d0","case('refuse-interception-ownership');aintc=.01d0")
  replace("'refuse-wet'","'refuse-interception-ownership'",2)
  replace('status/=2101','status/=2201');replace('status/=2102','status/=2202')
