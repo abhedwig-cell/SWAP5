@@ -45,5 +45,12 @@ Windows successes; they do not qualify the corrected current composition.
 Closed E27 admission C/genuine-S/M and earlier E26/macropore evidence are inherited
 at their actual immutable receipts. Old source owners are not replayed at a new
 HEAD. Code admission and subsequent factual metadata admission are separate;
-canonical admission remains pending until actual C/S/M and original CI are read.
+canonical code admission PR1926 is complete at ac0c25a3cf5bcc7328e8a509aa67a6144298c3c3. Actual C/genuine-S/M source reports and original PR/canonical CI HTTP are fully equal at their respective real actors. The factual receipt records that code admission; subsequent four-file metadata is checked only for source scope.
 The broader migration goal remains active after this bounded work unit.
+
+Actual code-admission audit is retained at 652040ee0f512f8b0d47c60eb5218c29696a5c13,
+AUDIT/ENERGY28_CODE_ADMISSION_RAW_V1.zip, SHA256
+61d32cfd2c2697e47b851ea6c0e511d87e7e449b28b4c72c499e5f3b226cd9ce.
+All ten selected PR and four selected canonical code gates succeeded. Twelve
+PR and one canonical broad-impact jobs were not selected and cancelled; they
+are not numerical PASS. Documentation had no matching changed workflow path.
