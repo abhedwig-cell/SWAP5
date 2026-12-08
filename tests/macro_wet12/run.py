@@ -24,9 +24,12 @@ runs={};result=dict(qualification='PENDING',actual_build_source_head=build['sour
 def persist():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
 def run(label,input,output):
  argv=[str(exe),'day',str(out/'input'),str(input),str(output),str(m.material_id)];start=time.monotonic()
+ q=subprocess.Popen(argv,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
  try:
-  q=subprocess.run(argv,env=env,capture_output=True,timeout=20);r=dict(argv=argv,returncode=q.returncode,stdout=q.stdout.decode(errors='replace'),stderr=q.stderr.decode(errors='replace'),seconds=time.monotonic()-start,limit_seconds=20,censored=False)
- except subprocess.TimeoutExpired as e:r=dict(argv=argv,returncode=None,stdout=(e.stdout or b'').decode(errors='replace'),stderr=(e.stderr or b'').decode(errors='replace'),seconds=time.monotonic()-start,limit_seconds=20,censored=True)
+  stdout,stderr=q.communicate(timeout=max(0,20-(time.monotonic()-start)));r=dict(argv=argv,returncode=q.returncode,stdout=stdout.decode(errors='replace'),stderr=stderr.decode(errors='replace'),seconds=time.monotonic()-start,limit_seconds=20,censored=False)
+ except subprocess.TimeoutExpired:
+  q.kill();stdout,stderr=q.communicate();r=dict(argv=argv,returncode=None,stdout=stdout.decode(errors='replace'),stderr=stderr.decode(errors='replace'),seconds=time.monotonic()-start,limit_seconds=20,censored=True)
+ r['deadline_includes_process_creation']=True;r['executed_runner_sha256']=H(Path(__file__).read_bytes())
  runs[label]=r;persist();return not r['censored']and r['returncode']==0 and r['seconds']<=20
 persist();success=run('primary',out/'original-1.002.bin',out/'day.bin')
 spec=importlib.util.spec_from_file_location('wet12_native',ROOT/'tests/macro_window09/audit.py');reader=importlib.util.module_from_spec(spec);spec.loader.exec_module(reader)
