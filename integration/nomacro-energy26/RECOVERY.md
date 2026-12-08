@@ -5,6 +5,15 @@ release, oorspronkelijke B1 en eerder toegelaten bronbestanden blijven letterlij
 Canonieke toelating staat in STATUS en een latere daadwerkelijke admissionreceipt;
 een groene wetenschappelijke proef alleen promoveert geen algemene release.
 
+De actuele gezamenlijke basis is na reconciliatie macro-metadata-M
+`e777ca65a5230ef63da950c05d1cac0320b0b533`, met werkelijke macro-code-M
+`876c2682797a145d4683c62c7bee2d4a3f835474`. Alle271 geselecteerde energie-
+afhankelijkheden zijn letterlijk gelijk aan hun oorspronkelijke wetenschap-
+producent. De nieuwe macro-resultaatuitbreiding valt buiten die kernel/bridge-
+afhankelijkheden; de normale launcher heeft de exacte omkeerbare macro-optie.
+De nieuwe eigenaar leest de echte gesloten E25- én macro-C/S/M/HTTP-custody.
+Oude owners worden niet op de nieuwe HEAD uitgevoerd of geprojecteerd.
+
 De verplichte forcing staat in ENERGY_CONTRACT.md: zeven regels, inclusief
 LIQUID_EXPORT. De Python-interface is `app.soil_energy26.original_project`:
 `preflight`, `build`, `identity`, `run`. Gebruik een geregistreerde werkdirectory.
