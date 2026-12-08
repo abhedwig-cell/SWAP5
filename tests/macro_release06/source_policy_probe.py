@@ -3,12 +3,12 @@ import argparse,hashlib,json,math,os,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'app/hybrid_water'))
 from native_inventory import read_native
-p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);a=p.parse_args();root=a.root;ev=root/'macro-release06-evidence'
-out=ev/'source-policy-probe004';out.mkdir();origin=ev/'O2-continuation002/day-0283/native.bin-retained.bin'
+p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--build-name',default='policy-probe004');p.add_argument('--label',default='004');a=p.parse_args();root=a.root;ev=root/'macro-release06-evidence'
+out=ev/('source-policy-probe'+a.label);out.mkdir();origin=ev/'O2-continuation002/day-0283/native.bin-retained.bin'
 material=(root/'macro-release06-O2/build003/input/native-input/material.bin').read_bytes();initial=read_native(origin.read_bytes(),material)
 result=dict(role='ACTUAL_REFUSED_CONTEXT_WITH_EXISTING_FULL_APPLICATION_NUMERICAL_POLICY_NOT_FULL_PERIOD',initial=initial,runs={},complete=False)
 for opt in ['O2','O0']:
- build=json.loads((root/f'macro-release06-{opt}/policy-probe004/BUILD.json').read_text());d=out/opt;d.mkdir();argv=[build['executable'],str(root/f'macro-release06-{opt}/build003/input/native-input'),str(origin),str(d/'native.bin'),str(initial['material_id']),'282.42700000000002'];start=time.monotonic()
+ build=json.loads((root/f'macro-release06-{opt}/{a.build_name}/BUILD.json').read_text());d=out/opt;d.mkdir();argv=[build['executable'],str(root/f'macro-release06-{opt}/build003/input/native-input'),str(origin),str(d/'native.bin'),str(initial['material_id']),'282.42700000000002'];start=time.monotonic()
  q=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env={**os.environ,'PATH':'C:/msys64/ucrt64/bin'+os.pathsep+os.environ.get('PATH','')})
  try:stdout,stderr=q.communicate(timeout=max(0,20-(time.monotonic()-start)));censored=False
  except subprocess.TimeoutExpired:q.kill();stdout,stderr=q.communicate();censored=True

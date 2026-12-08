@@ -1,6 +1,7 @@
 ! File-project host for the existing FMR production application. One planned day.
 program swap5_project_interval_probe
  use,intrinsic::iso_fortran_env,only:int64,real64
+ use,intrinsic::ieee_arithmetic,only:ieee_is_finite
  use mod_fmr_project_sources
  use mod_fmr_macropore_public_input08,only:PUBLIC08_COLUMN_ID
  use mod_fmr_macropore_v5_input_mapping
@@ -28,7 +29,7 @@ program swap5_project_interval_probe
  character(64)::word
  integer(int64)::material_id
  real(real64)::t0,start,target,until,next_time,dt,previous,before,after,ins,outs
- real(real64)::stocks0(4),stocks1(4)
+ real(real64)::stocks0(4),stocks1(4),previous_stocks(4),components(10),part(10),max_child_residual
  integer::s,j,limit,copy_status
  logical::ok
  call get_command_argument(1,directory);call get_command_argument(2,input);call get_command_argument(3,output)
@@ -58,7 +59,8 @@ program swap5_project_interval_probe
  call require(s==0.and.app%ready(),'existing production application')
  call app%copy_committed_for_crop(1,owner,s);call require(s==0,'actual initial owner')
  call publish(trim(output)//'-initial.bin');call inventory(stocks0)
- before=sum(stocks0);previous=before;ins=0d0;outs=0d0;start=t0;dt=material%values(3)
+ before=sum(stocks0);previous=before;previous_stocks=stocks0;components=0d0;max_child_residual=0d0
+ ins=0d0;outs=0d0;start=t0;dt=material%values(3)
  if(t0==0d0)then
   forcing=config%tiles(1)%base_forcing;until=dt
  else
@@ -86,6 +88,9 @@ program swap5_project_interval_probe
   call require(abs(results(1)%mass%residual)<=1d-9,'unchanged interval mass gate')
   call app%copy_committed_for_crop(1,owner,s);call require(s==0,'owned accepted state')
   call inventory(stocks1);after=sum(stocks1)
+  call component_inventory(part)
+  call require(maxval(abs(part(1:2)-(stocks1(1:2)-previous_stocks(1:2))))<=1d-10,'trace matches authoritative component changes')
+  components=components+part;previous_stocks=stocks1
   call require(abs(after-previous-results(1)%mass%storage_change)<=1d-10,'independent owned stock increment')
   ins=ins+results(1)%mass%total_in;outs=outs+results(1)%mass%total_out
   call require(abs(after-before-ins+outs)<=1d-9,'complete independent daily balance')
@@ -103,10 +108,62 @@ program swap5_project_interval_probe
   print *,'PROJECT_HARVEST',target,event%mass%total_in,event%mass%total_out
  endif
  call require(abs(after-before-ins+outs)<=1d-9,'complete day and endpoint balance')
+ call require(maxval(abs(components(1:2)-(stocks1(1:2)-stocks0(1:2))))<=1d-9,'complete component inventories')
+ call require(abs(components(1)-components(3)-sum(components(5:7)))<=1d-9,'complete matrix balance')
+ call require(abs(components(2)-components(4)-components(8)+sum(components(9:10)))<=1d-9,'complete macro balance')
+ call require(abs(components(3)+components(4))<=1d-9,'complete opposite internal transfers')
  call publish(trim(output));call app%close(s);call require(s==0,'release existing production runtime')
  print *,'PROJECT_INVENTORY',start,target,stocks0,stocks1,ins,outs,after-before-ins+outs
+ print *,'PROJECT_COMPONENTS',start,target,components,max_child_residual
  print *,'PROJECT_DAY_COMPLETE',target,j
 contains
+ subroutine component_inventory(amounts)
+  real(real64),intent(out)::amounts(10)
+  real(real64)::elapsed,h,c(10),covered,mr,wr
+  integer::i,n,k
+  call require(allocated(results(1)%accepted_water_flux_substeps),'accepted physical component flux receipt')
+  elapsed=t0;amounts=0d0;n=size(config%tiles(1)%parameters%dz)
+  call require(size(results(1)%accepted_water_flux_substeps)>0,'nonempty accepted receipt')
+  do i=1,size(results(1)%accepted_water_flux_substeps)
+   associate(a=>results(1)%accepted_water_flux_substeps(i))
+    call require(a%t0==elapsed.and.a%t1>a%t0,'accepted physical chronology');elapsed=a%t1;h=a%t1-a%t0
+    call require(a%macropore_surface_receipt_available,'complete macro physical fluxes')
+    call require(allocated(a%matrix_area_fraction).and.allocated(a%water_start).and.allocated(a%water_end), &
+      'complete matrix physical stocks')
+    call require(allocated(a%macropore_water_start).and.allocated(a%macropore_water_end).and. &
+      allocated(a%macropore_matrix_exchange).and.allocated(a%macropore_matrix_exchange_domain), &
+      'complete macro physical stocks and exchange')
+    call require(allocated(a%covered_top_input_domain_cm).and.allocated(a%macropore_vertical_face_rate).and. &
+      allocated(a%macropore_external_outflow_rate).and.allocated(a%subsurface_source).and. &
+      allocated(a%root_sink).and.allocated(a%drainage_sink),'complete accepted component rates')
+    if(i==1)then
+     call require(abs(sum(config%tiles(1)%parameters%dz*a%matrix_area_fraction*a%water_start)-previous_stocks(1))<=1d-10, &
+       'trace starts at authoritative matrix stock')
+     call require(abs(sum(a%macropore_water_start)-previous_stocks(2))<=1d-10,'trace starts at authoritative macro stock')
+    endif
+    if(i>1)then
+     call require(all(a%water_start==results(1)%accepted_water_flux_substeps(i-1)%water_end), &
+       'matrix physical trace continuity')
+     call require(all(a%macropore_water_start==results(1)%accepted_water_flux_substeps(i-1)%macropore_water_end), &
+       'macro physical trace continuity')
+    endif
+    covered=sum(a%covered_top_input_domain_cm);k=a%macropore_top_node
+    c(1)=sum(config%tiles(1)%parameters%dz*a%matrix_area_fraction*(a%water_end-a%water_start))
+    c(2)=sum(a%macropore_water_end-a%macropore_water_start)
+    c(3)=h*sum(a%macropore_matrix_exchange)
+    c(4)=-h*sum(a%macropore_matrix_exchange_domain)+covered
+    c(5)=-h*a%top_flux;c(6)=h*a%bottom_flux
+    c(7)=h*sum(a%subsurface_source-a%root_sink-a%drainage_sink)
+    c(8)=h*sum(a%macropore_vertical_face_rate(:,k))-covered
+    c(9)=h*sum(a%macropore_vertical_face_rate(:,n+1));c(10)=h*sum(a%macropore_external_outflow_rate)
+    call require(all(ieee_is_finite(c)),'finite component receipt')
+    mr=c(1)-c(3)-sum(c(5:7));wr=c(2)-c(4)-c(8)+sum(c(9:10))
+    call require(max(abs(mr),abs(wr),abs(c(3)+c(4)))<=1d-10,'independent child component balances')
+    max_child_residual=max(max_child_residual,abs(mr),abs(wr));amounts=amounts+c
+   end associate
+  enddo
+  call require(elapsed==next_time,'complete accepted component chronology')
+ end subroutine
  subroutine require(condition,message)
   logical,intent(in)::condition
   character(*),intent(in)::message
