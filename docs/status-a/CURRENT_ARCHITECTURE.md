@@ -1,5 +1,15 @@
 # SWAP5 Status-A current architecture
 
+## Actual original snow phase boundary (2026-12-08)
+
+[Energy18 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy18-snow-phase/integration/nomacro-energy18/CONTRACT.md)
+keeps the existing snow call signature and old type layouts. A separate query
+observes one private original numerical body. Its actual ice melt, liquid
+drainage, mixed export and phase inventories bind to the unchanged Energy13
+caloric ledger. Caller-owned properties, heat, conduction and incoming donor
+temperatures remain explicit. No temperature/phase solver, persistent state,
+new native schema, inferred external heat or default snow physics is introduced.
+
 ## Finite water-layer thermal state and numerical policy (2026-12-08)
 
 [Energy17 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy17/integration/nomacro-energy17/CONTRACT.md)
