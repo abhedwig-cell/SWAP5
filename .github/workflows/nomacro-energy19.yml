@@ -2,6 +2,11 @@ name: Nonmacro Energy19 actual canopy ownership
 on:
   push:
     branches: [codex/nomacro-energy19-science]
+permissions:
+  contents: read
+concurrency:
+  group: energy19-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   qualification:
     strategy:
@@ -10,12 +15,14 @@ jobs:
         os: [windows-latest, ubuntu-latest]
         opt: [O0, O2]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
           fetch-depth: 0
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -29,6 +36,8 @@ jobs:
       - name: Native compiler availability
         shell: bash
         run: gfortran --version
+      - name: Accepted predecessor data custody
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin bdd2eb5179b67fb511989d2b2fbab91e099b26d9 38ba72ce0d6c753a3a641d490970ddff5dd85ba6
       - name: Actual changed components and original reference
         shell: bash
         run: python tests/nomacro_energy19/portable.py --opt ${{ matrix.opt }} --output "${{ runner.temp }}/energy19"
