@@ -1,10 +1,19 @@
 """Checked atmospheric external-enthalpy delta from actual closed E29 owner."""
 import re
 from tests.nomacro_energy29.render import transform,H
+from tests.nomacro_energy29.render import owner as owner28_to29
 def owner(body):
- return re.sub(br'(?<!\d)29',b'30',body)
+ # Rename declared owner identifiers/tags only. Bare original task numbers,
+ # table indices and other physical literals are never namespace markers.
+ text=body
+ symbols=['accepted29_t','configure29','contact29','diagnostic_snapshot29',
+  'finish29','mod_original_snow_energy29','native29','pending_native_probe29',
+  'physical_stock29','precheck_native29','seed29','snow29','step29']
+ for name in symbols:text=re.sub(rb'\b'+name.encode()+rb'\b',name.replace('29','30').encode(),text)
+ for old,new in [(b'ENERGY29',b'ENERGY30'),(b'energy29',b'energy30'),(b'S5SE2901',b'S5SE3001'),(b'S5EW2901',b'S5EW3001')]:text=text.replace(old,new)
+ return re.sub(rb'\bE29\b',b'E30',text).replace(b'E29_OBSERVED_DAY',b'E30_OBSERVED_DAY').replace(b'E29_INVENTORY',b'E30_INVENTORY')
 def from28(body):
- return re.sub(br'(?<!\d)28',b'30',body)
+ return owner(owner28_to29(body))
 def runtime(body):
  renamed=owner(body)
  result,proof=transform(renamed,[

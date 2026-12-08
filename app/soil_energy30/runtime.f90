@@ -198,22 +198,22 @@ module mod_original_snow_energy30
   integer,intent(out)::status
   real(real128)::u0,u1,q,cw,cg,t,water,contact
   integer::j,n
-  status=3001
+  status=2901
   if(.not.pending.or..not.result%produced)return
   if(.not.ieee_is_finite(dt).or.dt<=0d0.or..not.ieee_is_finite(clock))return
   n=size(step_water)
   if(size(r%water0)/=n.or.size(result%temperature)/=n)return
-  status=3002
+  status=2902
   if(any(r%water0/=step_water).or.any(r%temperature0/=step_temperature))return
   ! Literal B1 TimeControl3 performs t1900=t1900+dt in real64. Check each
   ! causal join exactly, independently of physical real128 duration summation.
   ! Adding hundreds of dt to a large absolute date has cumulative rounding;
   ! that is not a physical mass/energy/duration error or a tolerance to enlarge.
-  status=3003
+  status=2903
   if(clock/=expected_clock)return
-  status=3004
+  status=2904
   if(elapsed+real(dt,real128)>1+128*epsilon(dt))return
-  status=3005
+  status=2905
   if(any(r%heat_into/=0d0).or.r%contact(1)/=contact30(dt).or.r%contact(2)/=0d0.or. &
    r%contact_t(1)/=0d0.or.r%water_boundary_t(1)/=0d0)return
   if(any(r%gas_face/=0d0).or.r%water_face(1)<0d0)return
@@ -231,7 +231,7 @@ module mod_original_snow_energy30
    if(r%water_in(j)>0d0)q=q+cw*real(r%water_in(j),real128)*real(r%water_source_t(j),real128)
    if(r%gas_in(j)>0d0)q=q+cg*real(r%gas_in(j),real128)*real(r%gas_source_t(j),real128)
   enddo
-  status=3006
+  status=2906
   contact=-real(r%contact(1),real128)*real(result%temperature(1),real128)
   if(.not.ieee_is_finite(q).or..not.ieee_is_finite(contact))return
   if(abs((u1-u0)-q-contact)>real(E08_ENERGY_LIMIT,real128))return
