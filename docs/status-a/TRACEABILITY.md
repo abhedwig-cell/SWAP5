@@ -1,5 +1,25 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Actual canopy partition and dry leaf source/evidence identities (2026-12-08)
+
+Energy19 baseline is actual canonical bdd2eb5179b67fb511989d2b2fbab91e099b26d9.
+Original native SCI930cedfbecbe5e3c9998df853f30d0e572ccc4cb/run48003367596
+has four successful jobs. All four original HTTP ZIPs and independent receipts
+are retained in data22af67fea121952232345ff73d3be03fc79fc563, RAW1053463bytes,
+SHA2567adfd4b26bbb9e71bca317de3d6880874c3f1b49bc8fac26a312e009de50f587.
+Local checkpoint78dc9b7a preserves actual leaf7845cf7c, meteo94c99bfb and
+reader55e18a81, including the initial zero-shortwave optics-reader refusal.
+Completed local controls were reread without replay. Initial setup-only
+SCI f023/run48002647858 is cancelled, all four science steps skipped; its
+original job states and decoded logs remain retained, never numerical PASS.
+
+Exact whole-source PM inverses, unchanged old compiled caller objects and
+literal original Penmon/astro/raero bodies bind the new observations to their
+source. Native current code uses coherent fresh compiler contexts; no mixed
+cross-compiler provider ABI is claimed. Energy18/E17 accepted raw, original
+negative roles and actual admissions are reused through retained Git custody,
+not replayed on an invented HEAD. Canonical component admission remains pending.
+
 ## Actual original snow phase/caloric interface (2026-12-08)
 
 | Claim | Owning authority |

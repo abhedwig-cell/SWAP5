@@ -1,5 +1,22 @@
 # SWAP5 Status-A current architecture
 
+## Actual canopy partition and explicit dry leaf caloric trial (2026-12-08)
+
+Energy19 adds an opt-in read-only query to the same actual daily PMdirect
+core. Old public signatures/type layouts and all existing ET statements stay
+literal. Raw and area-partitioned soil/canopy/alternative-pond radiation and
+already partitioned sensible contacts have explicit units and source owners.
+Actual original Penmon/astro/raero and exact original constants supply the
+scientific comparison, without a frozen compiler provider or copied formula.
+
+The separate dry massless warm-leaf trial owns actual nodal root withdrawals,
+donor temperatures and transpiration. Missing ownership/caloric ranges,
+unbalanced water, active unowned storage/heat and invalid temperatures refuse.
+No accepted state is committed and no existing B1/default model is changed.
+Whole crop state/native coupling, snow energy/equilibrium and universal private
+water/crop rollback remain separate open work; this component does not imply
+historical or whole-SWAP energy qualification. See the Energy19 contract.
+
 ## Actual original snow phase boundary (2026-12-08)
 
 [Energy18 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy18-snow-phase/integration/nomacro-energy18/CONTRACT.md)
