@@ -12,7 +12,7 @@ def prepare(output):
     assert float(value('SNOWCOEF'))==.3 and float(value('SNOWINCO'))==22
     changes=dict(TSTART='2002-05-01',TEND='2002-05-04',SWCROP='0',SWETR='1',SWDIVIDE='0',SWSNOW='1',
         SWIRFIX='0',SWMACRO='0',SWTILL='0',SWFROST='0',SWSOLU='0',SWHYST='0',SWHEA='1',SWCALT='2',
-        SWMETDETAIL='0',SWRAIN='0',SWTOPBHEA='1',SWBOTBHEA='1',SWKIMPL='0',SWSOPHY='0')
+        SWMETDETAIL='0',SWRAIN='0',SWTOPBHEA='1',SWBOTBHEA='1',SWKIMPL='0',SWSOPHY='0',SWMONTH='0')
     for key,v in changes.items():
         pattern=r'(?mi)^([ \t]*'+key+r'[ \t]*=[ \t]*)([^!\r\n]+)'
         text,count=re.subn(pattern,lambda m:m[1]+v+' ',text)
