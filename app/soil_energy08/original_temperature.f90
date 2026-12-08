@@ -204,6 +204,10 @@ subroutine energy14_try_temperature(task,trial_status)
   surface_contact=r%contact(1);r%contact(1)=0d0
   call trial_original_surface16(r,donor_t(1),surface_contact,surface_forcing,surface_result,surface_atmosphere,status)
   if(status/=0.or..not.surface_result%produced)then
+   ! Refused worker diagnostics are not an accepted trace or a balancing flux.
+   if(surface_forcing%forcing_available)write(*,'(a,i0,8(1x,es26.17e3))')'ENERGY16_REJECTED_SURFACE ',status, &
+    t1900,dt,r%water_face(1),surface_forcing%rain,surface_forcing%evaporation,surface_forcing%runoff, &
+    surface_forcing%rain-r%water_face(1)-surface_forcing%evaporation-surface_forcing%runoff,surface_forcing%air_temperature
    trial_status=status;if(trial_status==0)trial_status=E14_RESULT
    exit thermal_trial
   end if
