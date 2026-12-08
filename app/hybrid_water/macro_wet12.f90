@@ -23,7 +23,7 @@ program macro_wet12
  character(40)::mode,idword
  integer(int64)::material_id
  real(real64)::dt,t0,target,until,before,after,previous,total_in,total_out,next_time
- integer::s,j,outer_limit
+ integer::s,j,outer_limit,copy_status
  logical::ok,checkpoint_written
  call get_command_argument(1,mode);call get_command_argument(2,directory)
  call get_command_argument(3,input);call get_command_argument(4,output)
@@ -90,6 +90,10 @@ program macro_wet12
  do j=1,outer_limit
   if(trim(mode)=='day'.and.t0==until)then
    call prepare_macro_day_forcing11(trim(directory),material_id,owner,forcing,until,s)
+   if(s/=DAY11_OK)then
+    call write_owner(trim(output)//'-retained.bin',owner)
+    print *,'WET12_SOURCE_REFUSAL',s,t0
+   endif
    call require(s==DAY11_OK,'next actual source window proposal')
   endif
   next_time=min(target,until,t0+dt)
@@ -100,6 +104,11 @@ program macro_wet12
   if(allocated(results))then
    if(size(results)>0)print *,'WET12_STEP',j,t0,next_time,s,results(1)%solver_headcalc_calls, &
     results(1)%solver_rejections,results(1)%temporal_rejections,results(1)%mass_rejections,results(1)%mass%residual
+  endif
+  if(s/=0)then
+   call app%copy_committed_for_crop(1,owner,copy_status)
+   if(copy_status==0)call write_owner(trim(output)//'-retained.bin',owner)
+   print *,'WET12_PHYSICAL_REFUSAL',s,copy_status,t0,next_time
   endif
   call require(s==0.and.allocated(results),'source window interval completed')
   call require(size(results)==1,'one source-bound tile')
