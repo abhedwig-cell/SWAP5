@@ -1,7 +1,8 @@
 """Current E21 candidate scope: whole actual E20 postimage preserved literally."""
-import hashlib,io,json,subprocess,zipfile
+import hashlib,io,json,subprocess,sys,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];BASE='87bbaa08129b64f9c419c3180a654b6a07d45069'
+sys.path.insert(0,str(ROOT))
 H=lambda b:hashlib.sha256(b).hexdigest()
 
 def check():
