@@ -15,7 +15,7 @@ def read(body):
     rows=iter(body.decode().splitlines());reports=[]
     with localcontext() as ctx:
         ctx.prec=100;ex=D.from_float
-        for case in range(1,37):
+        for case in range(1,38):
             head=next(rows).split();assert head[:2]==['CASE',str(case)]
             good=head[3]=='T';assert good==(case in (1,30,31,32,33));status=int(head[2])
             result=dict(case=case,status=status,candidate_available=good)
@@ -110,7 +110,7 @@ def run(output,opt):
         compiler_sha256=H(compiler.read_bytes()),compiler_version=subprocess.check_output([str(compiler),'--version']).decode().splitlines()[0],
         sources=pins,commands=commands,objects={p.name:H(p.read_bytes()) for p in output.glob('*.o')},
         binary_sha256=H(binary.read_bytes()),observations=reports,positive_component_cases=5,
-        refusal_cases=31,full_input_semantic_byte_and_shape_checks=36,exact_same_process_valid_retries=36,
+        refusal_cases=32,full_input_semantic_byte_and_shape_checks=37,exact_same_process_valid_retries=37,
         whole_snow_application_qualified=False,whole_SWAP_energy_qualified=False,canonical_admitted=False,
         historical_scientific_equivalence='NOT_QUALIFIED',old_model_periods_repeated=0,excluded_pair_actual_selections=0,
         wall_seconds=time.monotonic()-start)

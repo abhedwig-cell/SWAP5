@@ -20,6 +20,7 @@ module mod_soil_snow_energy27
   real(real64)::t0=0d0,t1=0d0,contact_j_cm2_k=0d0
   logical::contact_known=.false.
   character(len=128)::contact_owner=''
+  character(len=128)::atmospheric_heat_owner=''
  end type
  type,public::soil_snow27_result_t
   integer::status=E27_DOMAIN
@@ -48,6 +49,7 @@ contains
   real(real128)::u0,u1,su0,su1,soil_external,snow_external,residual,t,q,cw,cg
   out=soil_snow27_result_t()
   if(.not.r%contact_known.or.len_trim(r%contact_owner)==0)return
+  if(len_trim(r%atmospheric_heat_owner)==0)return
   if(.not.ieee_is_finite(r%contact_j_cm2_k).or.r%contact_j_cm2_k<0d0)return
   if(.not.ieee_is_finite(r%t0).or..not.ieee_is_finite(r%t1))return
   ! Reject pre-existing unsupported soil phases; never clear their flags.

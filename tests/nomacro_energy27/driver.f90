@@ -13,7 +13,7 @@ program driver
  call fixture(1);call trial_soil_snow27(r,direct)
  if(.not.direct%candidate_available)error stop 'DIRECT_JOIN_FAILED'
  baseline=capture_result(direct)
- do k=1,36
+ do k=1,37
   call fixture(k);before=capture_input()
   call trial_soil_snow27(r,o)
   if(capture_input()/=before)error stop 'FULL_INPUT_CHANGED'
@@ -82,6 +82,7 @@ contains
   c1=1d0+4.18d0*.3125d0+.001212d0*.1875d0
   r%soil%temperature0=(c1+.001212d0*.0625d0+g)/c0
   r%contact_j_cm2_k=g;r%contact_known=.true.;r%contact_owner='MANUFACTURED_ANALYTICAL_CONTACT_NOT_FIELD_DATA'
+  r%atmospheric_heat_owner='EXPLICIT_CONTROL_ATMOSPHERIC_HEAT_NOT_MEASURED_OR_RESIDUAL_DERIVED'
   r%t0=0d0;r%t1=1d0
   r%snow_parameters%melt_coefficient=1d0/32d0
   r%snow_prior%snow_water_storage=1d0;r%snow_forcing%mean_air_temperature=2d0
@@ -159,6 +160,7 @@ contains
    c1=2d0+4.18d0*.265625d0+.001212d0*(.6d0-.265625d0)
    net=-.25d0+4.18d0*.03125d0-4.18d0*.015625d0*2d0-.001212d0*.015625d0*2d0
    r%soil%temperature0(2)=(c1*2d0-net)/c0
+  case(37);r%atmospheric_heat_owner=''
   end select
  end subroutine
 
@@ -167,7 +169,7 @@ contains
   integer::u,n,i
   open(newunit=u,status='scratch',access='stream',form='unformatted',action='readwrite')
   write(u)r%snow_parameters,r%snow_prior,r%snow_forcing,r%caloric,r%t0,r%t1, &
-   r%contact_j_cm2_k,r%contact_known,r%contact_owner
+   r%contact_j_cm2_k,r%contact_known,r%contact_owner,r%atmospheric_heat_owner
   write(u)allocated(r%soil%material)
   if(allocated(r%soil%material))then
    write(u)size(r%soil%material)
