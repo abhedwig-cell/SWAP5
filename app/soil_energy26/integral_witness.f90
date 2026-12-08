@@ -9,7 +9,7 @@ module mod_event_delivery26
  use mod_canopy_state24
  implicit none
  private
- public::deliver_integral26,deliver_reset26,native_export26
+ public::deliver_integral26,deliver_reset26,native_export26,deliver_crop26
  logical,save::configuration_ready26=.false.
  integer,save::inventory_trace26=0,event_trace26=0
  interface
@@ -19,8 +19,21 @@ module mod_event_delivery26
   end subroutine
   subroutine real_reset26()bind(C,name='__real___mod_cropdevelopment_MOD_reset_crop')
   end subroutine
+  subroutine real_crop26(task)bind(C,name='__real___mod_cropdevelopment_MOD_cropdevelopment')
+   import c_int
+   integer(c_int),intent(in)::task
+  end subroutine
  end interface
 contains
+ subroutine deliver_crop26(task)
+  use plant_interface,only:dvs,lai,icrop,fl_cropemergence
+  integer(c_int),intent(in)::task
+  call real_crop26(task)
+  if(.not.selected26())return
+  call event_unit26()
+  write(event_trace26,'(a,2(1x,i0),6(1x,es26.17e3),2(1x,l1))')'CROP26',task,icrop,t1900,dvs,lai,sicact,siccap,siccaploss,fl_cropemergence,fl_cropharvest
+  flush(event_trace26)
+ end subroutine
  logical function selected26()result(active)
   character(8)::selection
   call get_environment_variable('SWAP5_ENERGY26',selection)
@@ -172,6 +185,14 @@ subroutine energy26_integral(task)bind(C,name='__wrap___mod_integral_MOD_integra
  implicit none
  integer(c_int),intent(in)::task
  call deliver_integral26(task)
+end subroutine
+
+subroutine energy26_crop(task)bind(C,name='__wrap___mod_cropdevelopment_MOD_cropdevelopment')
+ use iso_c_binding,only:c_int
+ use mod_event_delivery26,only:deliver_crop26
+ implicit none
+ integer(c_int),intent(in)::task
+ call deliver_crop26(task)
 end subroutine
 
 subroutine energy26_reset_crop()bind(C,name='__wrap___mod_cropdevelopment_MOD_reset_crop')

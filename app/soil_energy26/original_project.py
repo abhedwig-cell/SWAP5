@@ -41,27 +41,32 @@ def build(parent,provider,prior,output,opt,producer_case,case,forcing):
  assert set(before)==set(after) and {p for p in before if before[p]!=after[p]}<={'swap.swp','maize.crp','283.met'}
  output.mkdir(exist_ok=False);commands=[];reused={}
  # Reuse all old object/module pairs except exactly the four changed units.
- replaced={'canopy_state.o','integral_witness.o','energy24_temperature.o','macropore.o'}
+ replaced={'canopy_state.o','integral_witness.o','energy24_temperature.o','macropore.o','original_surface.o'}
  for p in sorted(prior.iterdir()):
   if p.suffix in ('.o','.mod') and p.name not in replaced:
    body=p.read_bytes();(output/p.name).write_bytes(body);reused[p.name]=H(body)
  state,si=render_state.render();assert (ROOT/SOURCES[0]).read_bytes().replace(b'\r\n',b'\n')==state
- adapter,ai=render_runtime.adapter();native,ni=render_runtime.native((parent/'macropore.f90').read_bytes())
+ adapter,ai=render_runtime.adapter();native,ni=render_runtime.native((parent/'macropore.f90').read_bytes());surface,fi=render_runtime.surface()
+ (output/'original_surface.f90').write_bytes(surface)
+ original_crop=(provider/'swap-selected/MOD_cropdevelopment.f90').read_bytes().replace(b'\r\n',b'\n')
+ prior_crop=(parent/'MOD_cropdevelopment.f90').read_bytes().replace(b'\r\n',b'\n')
+ assert prior_crop.replace(b'            sicact = 0d0\n            siccap = 0d0\n',b'')==original_crop
  (output/'energy26_temperature.f90').write_bytes(adapter);(output/'macropore.f90').write_bytes(native)
  flags=['-'+opt,'-ffree-line-length-none','-ffp-contract=off','-fcheck=all']
  def command(cmd,label):
   commands.append(cmd);q=subprocess.run(cmd,cwd=output,capture_output=True,timeout=60)
   (output/(label+'.stdout')).write_bytes(q.stdout);(output/(label+'.stderr')).write_bytes(q.stderr)
   assert q.returncode==0,(label,q.stderr)
- for p in [*[ROOT/p for p in SOURCES],output/'energy26_temperature.f90',output/'macropore.f90']:
+ for p in [*[ROOT/p for p in SOURCES],output/'original_surface.f90',output/'energy26_temperature.f90',output/'macropore.f90']:
   command([str(compiler),*flags,'-I',str(output),'-I',str(parent),'-I',str(provider/'swap-obj'),'-I',str(provider/'ttutil-obj'),'-J',str(output),'-c',str(p)],'compile-'+p.stem)
  original=[parent/p.name if (parent/p.name).exists() else p for p in sorted((provider/'swap-obj').glob('*.o')) if p.name not in ('macropore.o','headcalc.o','MOD_meteo.o','meteo.o')]
+ original=[provider/'swap-obj/MOD_cropdevelopment.o' if p.name=='MOD_cropdevelopment.o' else p for p in original]
  extra=[p for p in parent.glob('*.o') if not (provider/'swap-obj'/p.name).exists()]
  donor=output/('energy26-donor.exe' if os.name=='nt' else 'energy26-donor')
- command([str(compiler),'-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature','-Wl,--wrap=__mod_integral_MOD_integral','-Wl,--wrap=__mod_cropdevelopment_MOD_reset_crop','-o',str(donor),*map(str,original+extra+sorted(output.glob('*.o'))),str(provider/'ttutil-obj/libttutil.a')],'link')
+ command([str(compiler),'-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature','-Wl,--wrap=__mod_integral_MOD_integral','-Wl,--wrap=__mod_cropdevelopment_MOD_reset_crop','-Wl,--wrap=__mod_cropdevelopment_MOD_cropdevelopment','-o',str(donor),*map(str,original+extra+sorted(output.glob('*.o'))),str(provider/'ttutil-obj/libttutil.a')],'link')
  kernel=host.executable(parent,'day_kernel');assert H(kernel.read_bytes())==previous['kernel_sha256'];shutil.copy2(kernel,output/kernel.name)
  publisher=parent/('restart_publish.dll' if os.name=='nt' else 'restart_publish.so');assert H(publisher.read_bytes())==water['identity']['restart_publisher']['library_sha256'];shutil.copyfile(publisher,output/publisher.name)
- result=dict(actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),model=MODEL,compiler_sha256=pin,optimization=opt,parent_BUILD=water,parent_BUILD_sha256=H((parent/'BUILD.json').read_bytes()),previous_energy_BUILD=previous,previous_energy_BUILD_sha256=H((prior/'BUILD.json').read_bytes()),original_producer_inputs=before,runtime_inputs=after,runtime_sources=runtime_sources(),sources={p:H((ROOT/p).read_bytes()) for p in SOURCES},state_inverse=si,adapter_inverse=ai,native_inverse=ni,reused_objects_and_modules=reused,new_units_compiled=4,unmodified_legacy_units_compiled=0,unmodified_modern_physics_units_compiled=0,commands=commands,donor_sha256=H(donor.read_bytes()),kernel_sha256=H(kernel.read_bytes()),numerical_policy=previous['numerical_policy'],runtime_association='Explicit new manufactured calendar/LAI/weather; original compiled producer and water proof retain their original case identity. Generic kernel reads the new project at runtime; no historical water equivalence inferred.')
+ result=dict(actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),model=MODEL,compiler_sha256=pin,optimization=opt,parent_BUILD=water,parent_BUILD_sha256=H((parent/'BUILD.json').read_bytes()),previous_energy_BUILD=previous,previous_energy_BUILD_sha256=H((prior/'BUILD.json').read_bytes()),original_producer_inputs=before,runtime_inputs=after,runtime_sources=runtime_sources(),sources={p:H((ROOT/p).read_bytes()) for p in SOURCES},state_inverse=si,adapter_inverse=ai,native_inverse=ni,surface_inverse=fi,original_crop_object_sha256=H((provider/'swap-obj/MOD_cropdevelopment.o').read_bytes()),prior_immediate_harvest_clear_removed_by_literal_original_object_reuse=True,reused_objects_and_modules=reused,new_units_compiled=5,unmodified_legacy_units_compiled=0,unmodified_modern_physics_units_compiled=0,commands=commands,donor_sha256=H(donor.read_bytes()),kernel_sha256=H(kernel.read_bytes()),numerical_policy=previous['numerical_policy'],runtime_association='Explicit new manufactured calendar/LAI/weather; original compiled producer and water proof retain their original case identity. Generic kernel reads the new project at runtime; no historical water equivalence inferred.')
  (output/'BUILD.json').write_text(json.dumps(result,indent=2)+'\n');return result
 
 def identity(bundle,case,forcing):
