@@ -1,7 +1,7 @@
 {
   "status": "BOUNDED_APPLICATION_ENERGY_NATIVE_AND_REAL_REFUSAL_CLEAN_RETRY_PASS",
-  "actual_reader_source": "a90dc720fbf0f0f550a361fd9f3c3f951e091033",
-  "actual_build_source": "a90dc720fbf0f0f550a361fd9f3c3f951e091033",
+  "actual_reader_source": "62d32a9fb56c56ba7b5a2d9b8e1d4ecd94cbbbd9",
+  "actual_build_source": "62d32a9fb56c56ba7b5a2d9b8e1d4ecd94cbbbd9",
   "new_primary_days": 3,
   "primary_steps": 892,
   "cold_steps": 492,
@@ -19,19 +19,19 @@
       "type": "RuntimeError",
       "message": "Missing {'HYBRID_DAY_RETURN'}, process exited with 1",
       "actual_completed_thermal_steps": 179,
-      "stderr_sha256": "7731bbd40e66b5c1d74fad42e7ff2eebc6939819df2c10467660a2fea5bed963"
+      "stderr_sha256": "23646441ff247cd60c55e0df9af9d5df973e0a2b6a24d6b8081cd7a425f7a229"
     },
     "wrong-heat": {
       "type": "RuntimeError",
       "message": "Missing {'HYBRID_DAY_RETURN'}, process exited with 1",
       "actual_completed_thermal_steps": 400,
-      "stderr_sha256": "7731bbd40e66b5c1d74fad42e7ff2eebc6939819df2c10467660a2fea5bed963"
+      "stderr_sha256": "600cb1fd23b5d869931d60c8d2890395f38a9c57a2d430fa67141754a4af6498"
     },
     "missing-heat": {
       "type": "RuntimeError",
       "message": "Missing {'HYBRID_DAY_RETURN'}, process exited with 1",
       "actual_completed_thermal_steps": 400,
-      "stderr_sha256": "ae45f56bed79aab8245bd4fb2a855c5b3e82be69e383ec21de7751986c8f4c0f"
+      "stderr_sha256": "600cb1fd23b5d869931d60c8d2890395f38a9c57a2d430fa67141754a4af6498"
     },
     "pending-native": {
       "type": "RuntimeError",
@@ -44,31 +44,31 @@
     "legacy-magic": {
       "expected_refusal": "Foreign nonmacro checkpoint",
       "returncode": 1,
-      "raw_native_sha256": "b1352796c91455aa6060d1bbb75d6662237d35213bf60913880b4846d65549f9",
+      "raw_native_sha256": "defc135dd3480ab81c12f56089da6e92ad22d56aa532acd9aadd5109bd91c4a3",
       "actual_thermal_steps": 0
     },
     "foreign-binding": {
       "expected_refusal": "E28 foreign native owner",
       "returncode": 1,
-      "raw_native_sha256": "1f5b7784eebe58d8b94ac2f56b4fd27dabc1f1516588d8593cab7f85526cebd9",
+      "raw_native_sha256": "c2c352a620782fbd15fc31f8dfe2c26fd54a768687ef738438bb71e180fb3426",
       "actual_thermal_steps": 0
     },
     "physical-snapshot": {
       "expected_refusal": "E28 imported physical soil mismatch",
       "returncode": 1,
-      "raw_native_sha256": "acbfe3def0b3482311c988891615e7a1675318671e9864f36b83af8455756d6d",
+      "raw_native_sha256": "a2761bcf9677acc750a4e064ae8d8f8e7b3c5a2c182ad91bb4e39f2e5c4666be",
       "actual_thermal_steps": 0
     },
     "period-ledger": {
       "expected_refusal": "E28 imported whole period ledger",
       "returncode": 1,
-      "raw_native_sha256": "12e9b1b51311be8d22edb9f48e3d85d3328ca203b4decd17cd8691e9e5051628",
+      "raw_native_sha256": "888769f9121ff2e4b4f39835f34fbd8af8e023669f8465ee4fc0efe9123477db",
       "actual_thermal_steps": 0
     },
     "trailing": {
       "expected_refusal": "Trailing nonmacro checkpoint bytes",
       "returncode": 1,
-      "raw_native_sha256": "178966c5b0eb499fa8eeadc5c52c3d4e6fb74924fa6ed69ef0b4fb455763fc6f",
+      "raw_native_sha256": "85c916b63e0d426f93f0d0339660cd36b3e8338cd65a243040583099e550fe93",
       "actual_thermal_steps": 0
     }
   },
