@@ -107,8 +107,10 @@ def oracle(c,t,ts):
 
 def driver(scenarios):
     snapshot=[]
+    fixed=FIELDS[FIELDS.index('water_boundary_t'):]
     for field in FIELDS:
-        snapshot.extend([f'write(u)allocated(r%{field})',f'if(allocated(r%{field}))then',f'write(u)size(r%{field}),r%{field}','endif'])
+        if field in fixed:snapshot.append(f'write(u)r%{field}')
+        else:snapshot.extend([f'write(u)allocated(r%{field})',f'if(allocated(r%{field}))then',f'write(u)size(r%{field}),r%{field}','endif'])
     snapshot+=['write(u)allocated(r%material)','if(allocated(r%material))then','write(u)size(r%material)']
     for k in ['theta_sat','solid_heat_capacity_j_cm3_k','liquid_heat_capacity_j_cm3_k','gas_heat_capacity_j_cm3_k','reference_temperature_c','initialized']:snapshot.append(f'write(u)r%material%{k}')
     snapshot+=['endif','write(u)r%phase_change_active,r%vapor_active,r%snow_active,r%macro_active,r%mechanical_active']
@@ -130,7 +132,7 @@ def driver(scenarios):
         for k in FORCING+FLAGS:lines.append(f'f%{k}={literal(c[k])}')
         lines+=['before=capture()','call trial_pond_surface17(r,f,out)','after=capture()',"if(before/=after)error stop 'INPUT_MUTATION'",f"write(*,*)'CASE',{index},out%status,out%produced",'if(out%produced)then',"write(*,'(*(es26.17e3,1x))') out%surface_temperature,out%pond_storage_change,out%surface_mass_residual,out%surface_energy_residual,out%combined_energy_residual","write(*,'(*(es26.17e3,1x))') out%soil%temperature",'else',"if(allocated(out%soil%temperature).or.out%complete_for_pond_contract.or.out%full_swap_energy_complete)error stop 'REFUSAL_PUBLISHED_RESULT'",'endif']
         if c['pond0']==c['pond1']==0:
-            lines+=['bare=bare_surface15_forcing_t()']+[f'bare%{k}=f%{k}' for k in old.FORCING+['forcing_available','rain_temperature_available','actual_water_fluxes']]+['bare%bare_massless_domain_declared=.true.','call trial_bare_surface15(r,bare,prior)',"if(out%status/=prior%status.or.out%produced.neqv.prior%produced)error stop 'MASSLESS_STATUS_CHANGED'",'if(out%produced)then']
+            lines+=['bare=bare_surface15_forcing_t()']+[f'bare%{k}=f%{k}' for k in old.FORCING+['forcing_available','rain_temperature_available','actual_water_fluxes']]+['bare%bare_massless_domain_declared=.true.','call trial_bare_surface15(r,bare,prior)',"if(out%status/=prior%status.or.(out%produced.neqv.prior%produced))error stop 'MASSLESS_STATUS_CHANGED'",'if(out%produced)then']
             for field in ['temperature','conductive_energy','water_energy','gas_energy','cell_storage_change','cell_external_energy','cell_residual']:
                 lines.append(f"if(any(transfer(out%soil%{field},[0_int64],size(out%soil%{field}))/=transfer(prior%soil%{field},[0_int64],size(prior%soil%{field}))))error stop 'MASSLESS_SOIL_CHANGED'")
             for field in ['surface_temperature','air_energy','rain_energy','vapor_energy','runoff_energy','surface_mass_residual','surface_energy_residual','combined_energy_residual']:
