@@ -1,0 +1,41 @@
+{
+  "work_unit": "SWAP5-NOMACRO-ENERGY26",
+  "status": "BOUNDED_LIQUID_EXPORT_COMPLETE_ENERGY_SCIENCE_QUALIFIED_CANONICAL_PENDING",
+  "baseline": "e777ca65a5230ef63da950c05d1cac0320b0b533",
+  "implemented": true,
+  "tested": true,
+  "qualified": true,
+  "canonical_admitted": false,
+  "science_source": "86344ab8a8e706c87ad7eb15050e04e08f62baae",
+  "science_run": 48118294324,
+  "original_independent_reader": "1a15f0319dc12c502363294ba5d8d1be6379c5a3",
+  "native_contexts": [
+    "Windows O0",
+    "Windows O2",
+    "Ubuntu O0",
+    "Ubuntu O2"
+  ],
+  "raw_data": "74021602367e88d10f931eb6d0c9d34cdbd46e4c",
+  "raw_parts_index": "integration/nomacro-energy26/RAW/ENERGY26_RAW_V1.zip.parts.json",
+  "raw_sha256": "3b60078457cde97c1319a9044d736fe5fbe4b8633dd53338f914d0ae4d3da184",
+  "explicit_phase": "LIQUID_EXPORT",
+  "full_original_period_boundary": "atmospheric top1; original bottom heat1; warm no snow/frost; simple crop; actual original Rutter3; calendar gap bare",
+  "neutral_real_B1_refusal_bottom_boundaries": [
+    1,
+    2
+  ],
+  "fixed_energy_gate_J_cm2": "1e-9",
+  "maximum_absolute_step_whole_J_cm2": 1.6001404612746999e-12,
+  "maximum_absolute_period_J_cm2": 1.9336383204382662e-10,
+  "independent_native_B1_energy_frames": 104,
+  "native_component_event_frames": 44,
+  "new_semantic_export_owner_refusal_bytes": 204,
+  "strict_all_private_B1_workspace_restored": false,
+  "universal_private_water_crop_rollback_qualified": false,
+  "original_B1_numerical_correction_justified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0,
+  "source_admission_status": "ACTUAL_MACRO06_CODE_AND_FINAL_METADATA_RECONCILED_NEW_COMPOSED_OWNER_PENDING",
+  "old_energy_source_pass_before_canonical_move": "2457f56d7f7d343ba7852d6bdeae509e39aad6c5"
+}
