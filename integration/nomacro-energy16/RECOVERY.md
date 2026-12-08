@@ -54,3 +54,27 @@ and raw data7ee8b0a8 retain old evidence; never recreate old full model periods.
 Do not release local original failures/raw until once centrally preserved with
 accepted hashes. Goal/task stays active. SWTILL1/SWBOTB9 has zero actual model
 or negative selections. Full crop/snow/pond/phase energy remains unfinished.
+
+## Four-host scientific checkpoint
+
+Actual scientific sourcef9a27900618b5a13aec250801f22122be256fc56,
+run47962712952, all four Windows/Ubuntu O0/O2 jobs terminalsuccess.
+Original HTTPs16125310068/16124512665/16124303461/16124049510 independently
+read source, original reference inverses, actual binary observations and every
+soil/skin inventory. Each has81 primary and29 exact complete-native cold frames;
+maximum independently recomputed combined energy2.405606041590907389129586308e-12
+J/cm2 against unchanged1e-9. Old ET/default outputs and managed restore/retry pass.
+
+Raw data3855c56fd53bc804511a314b3e849be69b36f145,
+RAW/ENERGY16_RAW_V1.zip:67737465bytes1915members, SHA256
+414f71979cf316ffe84e4ba027a935f20210204239ac15fde6b76b9c1f31f63b.
+All actual Git bytes/member hashes read back.2344 exact old local provider
+aliases remain once at d2ec304d with original member identity/hashes and real
+Git parent reachability. Initial q(1) refusals and diagnostics remain original.
+No numerical acceptance threshold changed. Strict local documentation source
+and MkDocs build passed at actual science source. Generated docsite was moved
+within verified owned roots and cleaned through shared policy; original source
+and log are retained. Goal/task stays active; do not finish it at this checkpoint.
+
+Next: current source-owner seal, actual C/genuineS/M admission and formal
+four-file metadata scope. Then remaining crop/snow/pond/phase energy work.
