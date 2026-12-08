@@ -18,7 +18,7 @@ if a.postimage:args+=['--days','3']
 else:
  for day in[232,365,480,481]:args+=['--checkpoint-at',str(day)]
 execute('application',args)
-hot=json.loads((run/'RESULT.json').read_text());assert hot['accepted_day']==(3 if a.postimage else481)
+hot=json.loads((run/'RESULT.json').read_text());assert hot['accepted_day']==(3 if a.postimage else 481)
 if not a.postimage:execute('full-independent-read',['tests/macro_release06/audit_public_period.py','--bundle',bundle,'--run',run,'--output',root/'FULL_AUDIT.json'],60)
 for before,after in([(2,3)]if a.postimage else[(2,3),(232,233),(365,366),(480,481)]):
  cold=ev/f'cold-{before}-{after}';execute(f'cold-{before}-{after}',[launcher,'--macro-v5-water','--build-bundle',bundle,'--restart',run/f'accepted-day-{before}.zip','--output',cold,'--days',str(after)])
