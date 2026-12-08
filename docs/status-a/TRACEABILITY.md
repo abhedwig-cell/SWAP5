@@ -5,7 +5,7 @@
 | Claim | Owning authority |
 | --- | --- |
 | Actual admitted bare-soil meteorology/water route | [Energy16 admission](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy16/CANONICAL_ADMISSION_RECEIPT.json), actual code38bc813f and metadata4881f3a5 |
-| Finite pond storage, single existing thermal solve and explicit physical inputs | [Energy17 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy17/integration/nomacro-energy17/CONTRACT.md) and [status](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy17/integration/nomacro-energy17/STATUS.json); local O0/O2 pass, portable/admission pending |
+| Finite pond storage, single existing thermal solve and explicit physical inputs | [Energy17 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy17/integration/nomacro-energy17/CONTRACT.md) and [status](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy17/integration/nomacro-energy17/STATUS.json); composed original Windows/Ubuntu O0/O2 evidence independently read, actual admission tracked separately |
 | Evolving pond native state, actual thermal rollback and exact complete cold | Same Energy17 authority; actual local builds06589678/31bdd7e9, readers e24185ed/31bdd7e9 and actual adapter rollback4b79f3a7 |
 | Separate local/column/pond numerical acceptance on the unchanged original PDE | ENERGY17_WATER_CLOSURE_V1 in Energy17; original refused water packet retained, no physical gate relaxation or stock/flux correction |
 

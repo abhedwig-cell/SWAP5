@@ -121,7 +121,23 @@ any accepted thermal frame/day. The normal compiled bundles stay unchanged.
 The follow-up workflow is Ubuntu-only, reuses only completed immutable groups
 from recovery data, and runs missing native/cold, actual adapter rollback and
 the new minimum-step refusal. Do not repeat successful Windows model periods.
-SCI source and actual follow-up run still need recording after trigger, followed
-by independent original HTTP reading, final raw custody and actual admission.
+SCI source bac40f67f1f72abd9d478e37a68204c80b774694 follow-up run47983361763
+is terminal success with actual Ubuntu jobs147197740666/O0 and147197740304/O2.
+Original HTTPs16132808361/16133791361 were independently read, alongside
+Windows16130449468/16131701520 and the original failed Ubuntu HTTPs. All98544
+full/cold thermal packets across the four complete contexts pass soil, pond,
+combined and numerical-water checks; the maximum combined residual is
+1.819652176128179950311920146e-12J/cm2 against unchanged1e-9. All four complete
+day2 result.end/macro.bin pairs and cold packet/surface suffixes are exact.
+The original failed Ubuntu jobs stay failed with zero completed native days.
+
+Final raw data64cbcae8dce65769a5f07eceaf156e284f5c11ae retains3381 logical
+paths,313 unique payloads and2626 exact prior-archive aliases. Reassemble
+RAW/ENERGY17_RAW_V1.zip.part01 through part10 in byte order:611818217 bytes,
+SHA256 2a383bfb569aff3e0189d34b20a1430a10093404d07f1539c1030fc76bf8bd4b.
+RAW_CUSTODY.json pins every part and manifest. Read actual prior archive
+members for retained_original aliases; the manifest is a byte recovery map,
+not a regeneration claim. Temporary credential download helpers are excluded.
+Current C/genuineS/M canonical admission remains required and separate.
 No original-project pond route may be enabled without evolving persisted pond
 temperature and exact cold/retry proof. SWTILL1/SWBOTB9 remains excluded.
