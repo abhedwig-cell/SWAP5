@@ -21,7 +21,15 @@ pond or phase/mechanical domain already excluded by E08. Require the actual
 original mean air temperature to agree with its min/max daily convention.
 Read actual original meteorological/site fields; never synthesize missing data.
 
-The original accepted water face is -q*dt. Gross liquid surface supply is
+Original interior/lower inventory faces use -q*dt. At the surface, headcalc's
+actual boundary qtop owns the external exchange, so use -qtop*dt. Original
+fluxes reconstructs q(1) backwards from cell storage/lower flow; it can differ
+by accumulated floating-point error and is not another atmospheric exchange.
+Neither original q nor qtop is changed. The unchanged E08 local water-inventory
+check must still accept the actual state and boundary; no residual adjustment
+or acceptance-limit change is permitted. Preserve the initial q(1)-based native
+refusal (surface discrepancy6.18489905557934e-16cm) with its source and bytes.
+Gross liquid surface supply is
 (nraidt+nird+runon)*dt, actual evaporation reva*dt, runoff runots. Original
 runots is already a per-step amount and MUST NOT be multiplied by dt again.
 Do not substitute potential peva/es0 for actual reva. E15 must independently

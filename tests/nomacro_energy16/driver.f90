@@ -12,7 +12,7 @@ program thermal_rollback
  use mod_snow,only:ssnow
  use mod_frost,only:rfcp
  use mod_texture_orgmat,only:orgmat,pclay,psand,psilt
- use variables,only:theta,thetm1,thetas,thetsl,t1900,dt,q,qrot,qimmob
+ use variables,only:theta,thetm1,thetas,thetsl,t1900,dt,q,qtop,qrot,qimmob
  use atmosphere_interface,only:tav,rad
  use mod_swap_base,only:swetr,swmetdetail
  use mod_meteo,only:swdivide,lat,alt,altw,alth,angstroma,angstromb,fwind,tmn,tmx,hum,win,nraidt,grai
@@ -70,6 +70,7 @@ program thermal_rollback
  end if
  initial_reva=reva;initial_hum=hum
  q(1)=-(nraidt+nird+runon-reva-runots/dt)
+ qtop=q(1)
  q(2)=.6d0*q(1);q(3)=.3d0*q(1);q(4)=0d0
  do i=1,numnod
   theta(i)=thetm1(i)+dt*(-q(i)+q(i+1))/dz(i)
@@ -174,7 +175,7 @@ contains
  end function
  function input_bytes()result(s)
   character(len=:),allocatable::s
-  s=real_bytes([theta,thetm1,thetas,thetsl,dz,disnod,z,q,qrot,qimmob,qssdi,rfcp, &
+  s=real_bytes([theta,thetm1,thetas,thetsl,dz,disnod,z,q,qtop,qrot,qimmob,qssdi,rfcp, &
    reshape(qdra,[size(qdra)]),ssnow,tav,t1900,dt,orgmat,pclay,psand,psilt, &
    fquartz,fclay,forg,fkk_QCO_dry,fk_QCO_dry,fkk_QCO_wet,fk_QCO_wet, &
    tgtoptab,temtoptab,tembottab])// &

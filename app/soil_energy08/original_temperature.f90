@@ -19,7 +19,7 @@ subroutine energy14_try_temperature(task,trial_status)
  use mod_swap_base,only:swcalt,swmacro
  use mod_snow,only:ssnow
  use mod_frost,only:rfcp
- use variables,only:theta,thetm1,thetas,t1900,dt,q,qrot,qimmob
+ use variables,only:theta,thetm1,thetas,t1900,dt,q,qtop,qrot,qimmob
  use mod_drain,only:qdra,nrlevs
  use mod_irrigation,only:qssdi
  use mod_linear_mixture_sensible_storage,only:initialize_linear_mixture_sensible_storage_parameters,LMSS_OK
@@ -201,6 +201,10 @@ subroutine energy14_try_temperature(task,trial_status)
   change=dz(i)*(theta(i)-thetm1(i));r%gas_in(i)=max(-change,0d0);r%gas_out(i)=max(change,0d0)
  end do
  if(surface_enabled)then
+  ! headcalc owns qtop at the surface. fluxes reconstructs q(1) backwards
+  ! from cell inventories and the lower boundary; accumulated roundoff there
+  ! is not a second atmospheric water exchange. Preserve both original fields.
+  r%water_face(1)=-qtop*dt
   surface_contact=r%contact(1);r%contact(1)=0d0
   call trial_original_surface16(r,donor_t(1),surface_contact,surface_forcing,surface_result,surface_atmosphere,status)
   if(status/=0.or..not.surface_result%produced)then
