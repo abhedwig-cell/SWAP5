@@ -1,0 +1,83 @@
+{
+  "baseline": "1b78bb7c3b65dd79a2c6ce3259ecc1a34ddb830a",
+  "files": {
+    "src/process/mod_soil_energy08.f90": {
+      "original_sha256": "fbf1e260cad270e3afa7251d048e4e0c465c6ff86500391052720633485ae515",
+      "target_sha256": "b36de0b9ed6d1ef8d2edf50ce72201939985067f4e40d5b4b0acaf35892cc334",
+      "edits": [
+        {
+          "old_start": 38,
+          "old_end": 39,
+          "new_start": 38,
+          "new_end": 39,
+          "old": " subroutine trial_soil_energy08(r,result,top_node_temperature_c)\n",
+          "new": " subroutine trial_soil_energy08(r,result,top_node_temperature_c,top_surface_feedback)\n"
+        },
+        {
+          "old_start": 42,
+          "old_end": 42,
+          "new_start": 42,
+          "new_end": 45,
+          "old": "",
+          "new": "  ! Opt-in affine thermal donor/contact: Ts=contact_t(1)+feedback*T(1).\n  ! A fixed prescribed node and this eliminated surface are mutually exclusive.\n  real(real64),intent(in),optional::top_surface_feedback\n"
+        },
+        {
+          "old_start": 45,
+          "old_end": 45,
+          "new_start": 48,
+          "new_end": 49,
+          "old": "",
+          "new": "  real(real64)::surface_t,water_boundary_t(2)\n"
+        },
+        {
+          "old_start": 61,
+          "old_end": 61,
+          "new_start": 65,
+          "new_end": 68,
+          "old": "",
+          "new": "  if(present(top_surface_feedback).and.present(top_node_temperature_c))then\n   result%status=E08_HEAT;return\n  end if\n"
+        },
+        {
+          "old_start": 121,
+          "old_end": 121,
+          "new_start": 128,
+          "new_end": 142,
+          "old": "",
+          "new": "  if(present(top_surface_feedback))then\n   result%status=E08_HEAT\n   if(.not.ieee_is_finite(top_surface_feedback))return\n   if(top_surface_feedback<0d0.or.r%gas_face(1)/=0d0.or.r%heat_into(1)/=0d0)return\n   if(.not.r%contact_available(1).or..not.ieee_is_finite(r%contact_t(1)))return\n   if(r%water_face(1)>0d0)then\n    if(.not.r%water_boundary_available(1).or.r%water_boundary_t(1)/=r%contact_t(1))return\n   end if\n   ! Require a passive effective top row, including outgoing liquid enthalpy.\n   if(real(r%contact(1),real128)+real(cw,real128)*max(-real(r%water_face(1),real128),0.0_real128) < &\n    (real(r%contact(1),real128)+real(cw,real128)*max(real(r%water_face(1),real128),0.0_real128))* &\n    real(top_surface_feedback,real128))return\n   result%status=E08_INVALID\n  end if\n"
+        },
+        {
+          "old_start": 139,
+          "old_end": 139,
+          "new_start": 160,
+          "new_end": 164,
+          "old": "",
+          "new": "  end if\n  if(present(top_surface_feedback))then\n   volume=(r%contact(1)+cw*max(r%water_face(1),0d0))*top_surface_feedback\n   diag(1)=diag(1)-volume;rhs(1)=rhs(1)+volume*ref\n"
+        },
+        {
+          "old_start": 163,
+          "old_end": 163,
+          "new_start": 188,
+          "new_end": 200,
+          "old": "",
+          "new": "  water_boundary_t=r%water_boundary_t\n  surface_t=r%contact_t(1)\n  if(present(top_surface_feedback))then\n   surface_t=surface_t+top_surface_feedback*x(1)\n   if(.not.ieee_is_finite(surface_t))then\n    result%status=E08_NUMERIC;return\n   end if\n   if(surface_t<0d0)then\n    result%status=E08_DOMAIN;return\n   end if\n   water_boundary_t(1)=surface_t\n  end if\n"
+        },
+        {
+          "old_start": 166,
+          "old_end": 167,
+          "new_start": 203,
+          "new_end": 204,
+          "old": "  if(r%contact(1)>0d0)cc_face(1)=cc_face(1)+real(r%contact(1),real128)*(real(r%contact_t(1),real128)-real(x(1),real128))\n",
+          "new": "  if(r%contact(1)>0d0)cc_face(1)=cc_face(1)+real(r%contact(1),real128)*(real(surface_t,real128)-real(x(1),real128))\n"
+        },
+        {
+          "old_start": 171,
+          "old_end": 172,
+          "new_start": 208,
+          "new_end": 209,
+          "old": "  call faces(r%water_face,cw,r%water_boundary_t,cw_face)\n",
+          "new": "  call faces(r%water_face,cw,water_boundary_t,cw_face)\n"
+        }
+      ]
+    }
+  }
+}
