@@ -1,11 +1,11 @@
 {
   "work_unit": "SWAP5-NOMACRO-ENERGY19",
   "baseline": "bdd2eb5179b67fb511989d2b2fbab91e099b26d9",
-  "status": "LOCAL_ACTUAL_ORIGINAL_CANOPY_PARTITION_ABI_AND_DRY_LEAF_PASS_NATIVE_ADMISSION_PENDING",
+  "status": "BOUNDED_ACTUAL_CANOPY_PARTITION_ORIGINAL_ABI_AND_DRY_LEAF_QUALIFIED_CANONICALLY_ADMITTED",
   "implemented": true,
   "tested": true,
-  "qualified": false,
-  "canonical_admitted": false,
+  "qualified": true,
+  "canonical_admitted": true,
   "local_leaf_source": "7845cf7cdadfe45db98c3182dcde4ec3230eb2e3",
   "local_meteo_source": "94c99bfbc7102007a3a2fc5476f0dcb67f44ca03",
   "local_independent_reader": "55e18a8144ce1bbc91ae6f070f982d95176a6234",
@@ -25,5 +25,24 @@
   "historical_scientific_equivalence": "NOT_QUALIFIED",
   "universal_private_water_crop_rollback_qualified": false,
   "excluded_pair_actual_selections": 0,
-  "excluded_pair_negative_selections": 0
+  "excluded_pair_negative_selections": 0,
+  "science_source": "930cedfbecbe5e3c9998df853f30d0e572ccc4cb",
+  "science_run": 48003367596,
+  "code_M": "ebe0c6063a919ef58c648f21b55bc135037486d4",
+  "native_contexts": [
+    "Windows O0",
+    "Windows O2",
+    "Ubuntu O0",
+    "Ubuntu O2"
+  ],
+  "positive_controls_per_context": 5,
+  "refusal_controls_per_context": 15,
+  "full_input_result_retry_controls_per_context": 20,
+  "actual_original_Penman_comparisons_per_context": 5,
+  "old_compiled_caller_cases_per_context": 10,
+  "largest_independent_native_leaf_residual_J_cm2": "3.612730129057834474656059159e-15",
+  "energy_limit_J_cm2": "1e-9",
+  "phase_equilibrium_qualified": false,
+  "cross_compiler_binary_ABI_qualified": false,
+  "next_action": "Compose actual soil/skin/leaf root enthalpy ownership and full independent external-energy ledger; keep whole crop/snow/native and universal private rollback claims separate."
 }
