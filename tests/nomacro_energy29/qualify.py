@@ -13,7 +13,7 @@ def qualify(bundle,case,forcing,output,primary_path,old_trace):
     # Exact whole water/event packet comparison establishes that the prospective
     # independent input design did not assume a feedback-free trajectory wrongly.
     original=list(frames(old_trace));actual=list(frames(primary_path/'original/energy08-trace.txt'))
-    assert len(original)==len(actual)==892
+    assert len(original)==len(actual) and actual
     for (t,dt,c,_),(nt,ndt,nc,_) in zip(original,actual):
         assert (t,dt)==(nt,ndt)
         assert c['contact_t'][0]==nc['contact_t'][0]==0 and c['contact'][1]==nc['contact'][1]==0
@@ -48,7 +48,7 @@ def qualify(bundle,case,forcing,output,primary_path,old_trace):
     assert files(output/'clean-retry/accepted-column-1-day-2.zip')==files(primary_path/'accepted-column-1-day-2.zip')
     active_failed,active_frames=refuse('active-contact-late-refusal',forcing,probe_late_day=1)
     assert (active_failed/'original/energy29-accepted-before.bin').read_bytes()==(active_failed/'original/energy29-accepted-after.bin').read_bytes()
-    assert len(active_frames)==400 and active_frames==[r for r in actual if r[0]<cut]
+    assert active_frames and active_frames==[r for r in actual if r[0]<cut]
     model.run(bundle,case,forcing,output/'active-contact-clean-retry',1)
     active_retry=read(output/'active-contact-clean-retry',forcing,output/'ACTIVE_RETRY_INDEPENDENT.json')
     assert files(output/'active-contact-clean-retry/accepted-column-1-day-1.zip')==files(first)

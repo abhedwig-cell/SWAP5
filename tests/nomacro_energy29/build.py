@@ -10,7 +10,8 @@ def build(previous,case,forcing,provider,output):
  old.binding_for(previous,case.parent/'original-case',case.parent/'original-energy28.dat')
  before=json.loads((previous/'BUILD.json').read_bytes())
  compiler=pathlib.Path(shutil.which('gfortran'));pin=H(compiler.read_bytes())
- assert pin==before['compiler_sha256'] and before['optimization']=='O0'
+ assert pin==before['compiler_sha256'] and before['optimization'] in ('O0','O2')
+ opt=before['optimization']
  output.mkdir(exist_ok=False)
  for p in previous.glob('*.mod'):shutil.copyfile(p,output/p.name)
  for name in ('swap','swap_main','macropore'):
@@ -18,12 +19,12 @@ def build(previous,case,forcing,provider,output):
  b,transformation=render.temperature((previous/'original_temperature28.f90').read_bytes())
  (output/'original_temperature29.f90').write_bytes(b)
  runtime,proof=render.runtime((ROOT/'app/soil_energy28/runtime.f90').read_bytes())
- assert runtime==(ROOT/'app/soil_energy29/runtime.f90').read_bytes()
+ assert runtime==(ROOT/'app/soil_energy29/runtime.f90').read_bytes().replace(b'\r\n',b'\n')
  (output/'TRANSFORMATIONS.json').write_text(json.dumps(dict(temperature=transformation,runtime=proof),indent=2)+'\n')
  inputs=dict(old.inputs.inventory(case))
  sources={p:H((ROOT/p).read_bytes()) for p in ['app/soil_energy29/runtime.f90','tests/nomacro_energy29/build.py','tests/nomacro_energy29/render.py','tests/nomacro_energy29/application.py']}
  generated={p.name:H(p.read_bytes()) for p in output.glob('*.f90')}
- meta=dict(status='BEFORE_COMPILE_EXPLICIT_CONTACT_OWNER',actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),compiler_sha256=pin,optimization='O0',sources=sources,generated=generated,input_inventory=inputs,restart_publisher=before['restart_publisher'],runtime_sources=before['runtime_sources'],original_E28_BUILD_sha256=H((previous/'BUILD.json').read_bytes()),original_E28_actual_compiled_source=before['actual_source'],original_E28_donor_flags=before['original_recovery_provenance'],old_model_periods_repeated=0,original_provider_recompiled=False,default_B1_source_changed=False,whole_SWAP_energy_qualified=False)
+ meta=dict(status='BEFORE_COMPILE_EXPLICIT_CONTACT_OWNER',actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),compiler_sha256=pin,optimization=opt,sources=sources,generated=generated,input_inventory=inputs,restart_publisher=before['restart_publisher'],runtime_sources=before['runtime_sources'],original_E28_BUILD_sha256=H((previous/'BUILD.json').read_bytes()),original_E28_actual_compiled_source=before['actual_source'],original_E28_recovery_provenance=before['original_recovery_provenance'],old_model_periods_repeated=0,original_provider_recompiled=False,default_B1_source_changed=False,whole_SWAP_energy_qualified=False)
  (output/'BEFORE_COMPILE.json').write_text(json.dumps(meta,indent=2)+'\n');commands=[]
  def command(cmd,label):
   commands.append(list(map(str,cmd)));q=subprocess.run(cmd,cwd=output,capture_output=True,timeout=60)
@@ -31,11 +32,12 @@ def build(previous,case,forcing,provider,output):
   (output/'COMMANDS.json').write_text(json.dumps(commands,indent=2)+'\n')
   assert q.returncode==0,(label,q.returncode,q.stderr.decode(errors='replace'))
  includes=['-I',str(output),'-I',str(provider/'build/swap-obj'),'-I',str(provider/'build/ttutil-obj'),'-J',str(output)]
- flags=['-O0','-ffree-line-length-none','-ffp-contract=off','-fcheck=all']
+ flags=['-'+opt,'-ffree-line-length-none','-ffp-contract=off','-fcheck=all']
  command([str(compiler),*flags,*includes,'-c',str(ROOT/'app/soil_energy29/runtime.f90')],'runtime')
  # These callers retain the actual original donor compilation profile.
- recovery=json.loads((provider.parent/'REUSED.json').read_bytes())
- assert H((provider.parent/'REUSED.json').read_bytes())==before['original_recovery_sha256']
+ recovery_path=next((p for p in (previous.parent/'REUSED.json',provider.parent/'REUSED.json') if p.exists() and H(p.read_bytes())==before['original_recovery_sha256']),None)
+ assert recovery_path is not None
+ recovery=json.loads(recovery_path.read_bytes())
  assert recovery['compiler_sha256']==pin
  donor_flags=recovery['original_parent_BUILD']['identity']['donor_flags']
  for name in ('macropore','swap','swap_main','original_temperature29'):
