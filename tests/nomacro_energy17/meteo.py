@@ -43,9 +43,16 @@ def harness():
 def run(output,provider_build,opt):
     output.mkdir(exist_ok=False);start=time.monotonic();compiler=Path(shutil.which('gfortran'));metadata=json.loads((provider_build/'BUILD.json').read_bytes())
     assert H(compiler.read_bytes())==metadata['compiler_sha256'] and metadata['optimization']==opt
-    frozen=git('cat-file','blob','3855c56fd53bc804511a314b3e849be69b36f145:integration/nomacro-energy16/RAW/ENERGY16_RAW_V1.zip')
-    assert H(frozen)=='414f71979cf316ffe84e4ba027a935f20210204239ac15fde6b76b9c1f31f63b'
-    with zipfile.ZipFile(io.BytesIO(frozen)) as z:assert z.read('local/'+opt+'/qtop-v2/BUILD.json')==(provider_build/'BUILD.json').read_bytes()
+    if metadata.get('schema')=='SWAP5_ENERGY17_DERIVED_PROVIDER_DESCRIPTOR_V1':
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('energy17_frozen_provider_check',ROOT/'tests/nomacro_energy16/build.py');p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p)
+        z,manifest,prefix,parent,provenance=p.provider_archive(opt,metadata['original_archive_provenance']['original_HTTP'] is not None)
+        assert metadata['original_archive_provenance']==provenance and metadata['compiler_sha256']==parent['identity']['compiler_sha256']
+        for name,pin in metadata['recovered_provider'].items():assert manifest[prefix+'build/'+name]['sha256']==pin
+    else:
+        frozen=git('cat-file','blob','3855c56fd53bc804511a314b3e849be69b36f145:integration/nomacro-energy16/RAW/ENERGY16_RAW_V1.zip')
+        assert H(frozen)=='414f71979cf316ffe84e4ba027a935f20210204239ac15fde6b76b9c1f31f63b'
+        with zipfile.ZipFile(io.BytesIO(frozen)) as z:assert z.read('local/'+opt+'/qtop-v2/BUILD.json')==(provider_build/'BUILD.json').read_bytes()
     for name,pin in metadata['recovered_provider'].items():assert H((provider_build/'provider'/name).read_bytes())==pin
     paths=[];inverses={}
     for kind,name in enumerate(MODULES):

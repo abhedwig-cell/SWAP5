@@ -1,5 +1,5 @@
 """Actual post-B1 refusal: complete thermal/pond bytes, input bytes and exact retry."""
-import argparse,hashlib,importlib.util,json,os,shutil,subprocess,sys,time
+import argparse,hashlib,importlib.util,json,os,re,shutil,subprocess,sys,time
 from decimal import Decimal as D,localcontext
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
@@ -10,6 +10,12 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 def driver():
     original=subprocess.check_output(['git','cat-file','blob','4881f3a5eb56626963c5e108d02fd968b4c7e4df:tests/nomacro_energy16/driver.f90'],cwd=ROOT)
     s=original.decode().replace('\r\n','\n')
+    # This harness observes the new actual checked adapter only. Remove unused
+    # old parent/original modes rather than linking a dummy comparison owner.
+    s,count=re.subn(r"  subroutine parent\(t\)bind\(C,name='energy16_parent_entry'\).*?  end subroutine\n",'',s,flags=re.S);assert count==1
+    pattern=r" if\(trim\(mode\)=='parent'\)then\n  call parent\(task\)\n else if\(trim\(mode\)=='original'\)then\n  call original\(task\)\n else\n(.*?)\n end if"
+    s,count=re.subn(pattern,r'\1',s,flags=re.S);assert count==2
+    s=s.replace(" if(trim(mode)=='parent')stop\n",'',1)
     s=s.replace('mod_energy14_original_temperature','mod_energy17_original_temperature').replace('energy14_try_temperature','energy17_try_temperature')
     s=s.replace(' implicit none\n',' use mod_original_surface17,only:checkpoint_surface17\n implicit none\n',1)
     s=s.replace('real(real64)::save_theta', 'real(real64)::owned_depth,initial_epd\n real(real64)::save_theta',1)
@@ -76,7 +82,7 @@ def run(output,bundle,provider_build,opt):
     for p,pin in old['recovered_provider'].items():assert H((provider_build/'provider'/p).read_bytes())==pin
     source,identity=driver();(output/'driver.f90').write_text(source,encoding='utf8');(output/'DRIVER_IDENTITY.json').write_text(json.dumps(identity,indent=2)+'\n',encoding='utf8')
     original_objects=[p for p in (provider_build/'provider/swap-obj').glob('*.o') if str(p) not in old['original_main_excluded']]
-    objects=[bundle/(Path(p).stem+'.o') for p in model.SOURCE_PATHS]+[bundle/'energy17_temperature.o',provider_build/'parent-adapter.o']
+    objects=[bundle/(Path(p).stem+'.o') for p in model.SOURCE_PATHS]+[bundle/'energy17_temperature.o']
     binary=output/('rollback.exe' if os.name=='nt' else 'rollback');cmd=[str(compiler),'-'+opt,'-ffree-line-length-none','-ffp-contract=off','-fcheck=all','-I',str(bundle),'-I',str(provider_build/'provider/swap-obj'),str(output/'driver.f90'),'-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature',*map(str,original_objects),*map(str,objects),str(provider_build/'provider/ttutil-obj/libttutil.a'),'-o',str(binary)]
     q=subprocess.run(cmd,cwd=output,capture_output=True,timeout=60);(output/'link.stderr').write_bytes(q.stderr);assert q.returncode==0,q.stderr
     config=output/'energy17.dat';config.write_text('ENERGY17_POND_SURFACE_V1\n0\n15 12 10 8 7 9\n15 8\n14 0.0001\n',encoding='ascii')
