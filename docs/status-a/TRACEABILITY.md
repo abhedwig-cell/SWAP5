@@ -1,5 +1,13 @@
 # SWAP5 Status-A theory, code and evidence traceability
 
+## Actual original snow phase/caloric interface (2026-12-08)
+
+| Claim | Owning authority |
+| --- | --- |
+| Actual ice melting versus liquid drainage and original public call ABI | [Energy18 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy18-snow-phase/integration/nomacro-energy18/CONTRACT.md) and [status](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy18-snow-phase/integration/nomacro-energy18/STATUS.json); actual four-host source89577f93, original source probe and old object relink |
+| Explicit phase mass/enthalpy, absent-data refusal and complete local energy | Same Energy18 scope; unchanged Energy13 ledger, independently read original artifacts and fixed bounds; no phase-equilibrium or whole snow application claim |
+| Preserved warm pond/soil energy and complete native cold | Actual Energy17 code PR1900 and metadata PR1901; historical failures retain their original roles |
+
 ## Finite pond inventory and strict local closure continuation (2026-12-08)
 
 | Claim | Owning authority |

@@ -1,5 +1,20 @@
 # SWAP5 Status-A current status
 
+## Actual snow phase/enthalpy binding; bounded candidate (2026-12-08)
+
+[Energy18 status](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy18-snow-phase/integration/nomacro-energy18/STATUS.json)
+records actual Windows/Ubuntu O0/O2 source89577f93:28 closed controls,44
+refusals/unbalanced controls,72 full input/result retry controls,36 actual
+original-reference comparisons and40 old compiled-caller cases. Original
+artifacts were independently read. Current canonical admission is tracked
+separately. The existing snow entry and type layouts remain unchanged; one
+actual numerical body serves default and phase-query calls.
+
+Ice melting is separated from liquid drainage before caloric binding. Missing
+heat/donor data and ambiguous clipped phases refuse, without changing original
+snow outputs or inventing a residual heat source. This qualifies neither full
+snow/crop/soil energy nor phase equilibrium or general historical equivalence.
+
 ## Finite pond heat and actual local closure (2026-12-08)
 
 [Energy16 actual admission](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy16/CANONICAL_ADMISSION_RECEIPT.json)
