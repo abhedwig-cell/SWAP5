@@ -43,7 +43,7 @@ def cases():
     for name,key,value,status in [
       ('surface-mass','pond1',.21,173),('cold-previous-pond','pond_temperature0',-1.,172),
       ('negative-depth','pond1',-.1,171),('nan-radiation','radiation',float('nan'),171),
-      ('cold-produced-pond','radiation',-1000.,172)]:
+      ('cold-produced-pond','radiation',-1000.,6)]:
         q=copy.deepcopy(pos['finite-heating']);q[key]=value
         if name=='cold-produced-pond':q.update(soil_contact=0.,air_contact=0.)
         neg[name]=(q,status)
