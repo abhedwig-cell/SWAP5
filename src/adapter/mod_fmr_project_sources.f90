@@ -184,7 +184,14 @@ contains
   ci=max(1,crop%crop_index);f%substep_root%parameters=self%crops(ci)%root_parameters
   f%substep_root%request%potential_transpiration=dry%potential_transpiration_cm_per_day
   f%substep_root%request%rooted_nodes=crop%forcing%rooted_nodes
-  f%substep_root%request%cumulative_root_fraction=crop%forcing%cumulative_root_fraction
+  if(allocated(crop%forcing%cumulative_root_fraction))then
+   f%substep_root%request%cumulative_root_fraction=crop%forcing%cumulative_root_fraction
+  else
+   ! An inactive calendar view deliberately has no root CDF. Never read an
+   ! unallocated array or keep the preceding crop's CDF in the cloned request.
+   if(crop%crop_active.or.crop%forcing%rooted_nodes/=0.or.dry%potential_transpiration_cm_per_day/=0d0)return
+   if(allocated(f%substep_root%request%cumulative_root_fraction))deallocate(f%substep_root%request%cumulative_root_fraction)
+  endif
   print *,'PROJECT_SOURCE',time,crop%crop_active,crop%crop_index,crop%completed_crop_days,crop%forcing%development_stage,et,rate,start,finish
   forcing=f;until=finish;status=0
  end subroutine
