@@ -18,13 +18,13 @@ def prepare(output):
         text,count=re.subn(pattern,lambda m:m[1]+v+' ',text);assert count==1,(key,count)
     assert not re.search(r'(?mi)^[ \t]*SWSUBLIM[ \t]*=',text) # Actual original optional default0.
     text+='\n* Energy28 manufactured control: existing SnowCoef0.3/SnowInco22 preserved; ETref0/Tair2 in May.\n'
-    path.write_text(text,encoding='cp1252')
+    path.write_text(text,encoding='cp1252',newline='\n')
     met=case/'283.met';lines=met.read_text(encoding='cp1252').splitlines();count=0
     for i,line in enumerate(lines):
         row=line.split(',')
         if len(row)==12 and row[3]=='2002' and row[2]=='05' and row[1] in ('01','02','03'):
             row[5]=row[6]='2.0';row[9]=row[10]=row[11]='0.0';lines[i]=','.join(row);count+=1
-    assert count==3;met.write_text('\n'.join(lines)+'\n',encoding='cp1252')
+    assert count==3;met.write_text('\n'.join(lines)+'\n',encoding='cp1252',newline='\n')
     after={p.relative_to(case).as_posix():H(p.read_bytes()) for p in case.rglob('*') if p.is_file()}
     assert set(before)==set(after) and {n for n in before if before[n]!=after[n]}=={'swap.swp','283.met'}
     # No production temperature, melt, phase inventory or residual was read.
@@ -32,7 +32,7 @@ def prepare(output):
     forcing=output/'energy28.dat'
     forcing.write_text('ENERGY28_ORIGINAL_DAY_SNOW_SOIL_V1\n0\n0 15 15 15 15 15\n15 15\n'
         '0\n2100 -50 50\nEXPLICIT_CONTROL_CP_ICE_2100_NOT_HISTORICAL\n3\n'
-        '1 2001480 0 0 1 1 1\n2 2001480 0 0 1 1 1\n3 2001480 0 0 1 1 1\n',encoding='ascii')
+        '1 2001480 0 0 1 1 1\n2 2001480 0 0 1 1 1\n3 2001480 0 0 1 1 1\n',encoding='ascii',newline='\n')
     roles=dict(role='Manufactured bare positive-Snow/ETref0/Tair2/prescribed independent heat/G0 scenario; not measured weather or historical calibration',
         actual_materializer=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),
         source_baseline=BASE,source_case=str(source.relative_to(ROOT)),original=before,controlled=after,
