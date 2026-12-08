@@ -81,7 +81,8 @@ def run(output,bundle,provider_build,opt):
     old=json.loads((provider_build/'BUILD.json').read_bytes())
     for p,pin in old['recovered_provider'].items():assert H((provider_build/'provider'/p).read_bytes())==pin
     source,identity=driver();(output/'driver.f90').write_text(source,encoding='utf8');(output/'DRIVER_IDENTITY.json').write_text(json.dumps(identity,indent=2)+'\n',encoding='utf8')
-    original_objects=[p for p in (provider_build/'provider/swap-obj').glob('*.o') if str(p) not in old['original_main_excluded']]
+    excluded={Path(p).name for p in old['original_main_excluded']}
+    original_objects=[p for p in (provider_build/'provider/swap-obj').glob('*.o') if p.name not in excluded]
     objects=[bundle/(Path(p).stem+'.o') for p in model.SOURCE_PATHS]+[bundle/'energy17_temperature.o']
     binary=output/('rollback.exe' if os.name=='nt' else 'rollback');cmd=[str(compiler),'-'+opt,'-ffree-line-length-none','-ffp-contract=off','-fcheck=all','-I',str(bundle),'-I',str(provider_build/'provider/swap-obj'),str(output/'driver.f90'),'-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature',*map(str,original_objects),*map(str,objects),str(provider_build/'provider/ttutil-obj/libttutil.a'),'-o',str(binary)]
     q=subprocess.run(cmd,cwd=output,capture_output=True,timeout=60);(output/'link.stderr').write_bytes(q.stderr);assert q.returncode==0,q.stderr

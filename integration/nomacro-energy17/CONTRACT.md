@@ -146,6 +146,31 @@ the actual node/column/pond diagnostics and actual thermal inventories in the
 same accepted step. Qualification must expose residual stagnation or bounded
 failure, never hide it behind looser tolerances or easier dry controls.
 
+## Portable executable metadata repair and inherited completed groups
+
+Original science d4ec67033fae4d890c4c84071e82d4e01208dd44/run47978673977:
+Windows O0/O2 completed successfully; Ubuntu O0/O2 completed component,
+state/codec, actual-original meteorology and numerical acceptance groups, then
+failed before the native kernel could launch. shutil.copyfile preserved kernel
+bytes but not the executable mode on POSIX. Retain the complete original failed
+HTTPs/logs and conclusions. This is a new E17 adapter transfer defect, not an
+energy residual failure or evidence that those Ubuntu model days completed.
+
+Replace only that kernel transfer with copy2. No compiled physical/numerical
+Fortran, forcing, state codec or model equation changes. Prove the complete
+one-line Python source inverse against d4, unchanged relevant Fortran/generator
+sources and actual copied-kernel SHA. Run a current local Windows build/launch
+smoke to check the changed transfer without repeating its qualified model days.
+
+The Ubuntu continuation must read the actual original failed HTTP bytes from
+versioned recovery custody, preserve their failed roles and reuse only their
+completed unchanged component/state/meteo/water groups. Rebuild the affected
+new native adapter from the same original frozen objects and execute Ubuntu's
+previously missing primary/cold trajectory plus actual adapter rollback. Do
+not rerun completed Windows model periods. Reports keep old and new actors
+separate; a composed four-host qualification does not turn the first workflow's
+two Ubuntu failures into successes or project their source onto the repaired HEAD.
+
 ## Qualification and completion
 
 First persist physical implementation and small driver before local O0/O2.
