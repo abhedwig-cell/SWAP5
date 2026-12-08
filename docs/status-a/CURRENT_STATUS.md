@@ -1,22 +1,25 @@
 # SWAP5 Status-A current status
 
 <!-- MACRO-RELEASE06-STATUS-BEGIN -->
-## Public optional macropore v5 water application (2026-12-08)
+## Public optional macropore v5 water release (2026-12-08)
 
-Candidate implemented and qualified; actual canonical admission is pending.
-The normal run_water entry composes the existing Full Richards/FMR kernel with
-registered original Andelst material/forcing, both prescribed crops, bare/year
-and harvest events, complete component/total output and certified native4history.
-Actual481dayWindows and Ubuntu O0/O2periods and selected own cold pass; within
-both hosts all native days and whole CSV are exact between optimizations.
-Independent period matrix/macro/total residuals are below1e-9cm; native jobs
-retain20s, original nonlinear/temporal/stock budgets and complete coupled gates.
-The new accepted-only result is ephemeral; normal nonmacro bodies and all closed
-Energy25/predecessor science remain literal under exact reversible dispatches.
-The independent rain/drain application is configuration verification, not field
-replacement. Historical equivalence, arbitrary mappings and macro heat/chemistry
-remain unqualified. See integration/macro-release06/STATUS.json, RECOVERY.md,
-ADMISSION_CONTRACT.md and docs/science/MACRO_V5_PUBLIC_PROJECT06.md.
+MACRO_CORE_READY=true; MACRO_PUBLIC_APPLICATION_READY=true;
+MACRO_RELEASE_READY=true within the registered original Andelst water profile.
+PR1920 actual canonical M876c2682797a145d4683c62c7bee2d4a3f835474 admits the normal
+run_water optional v5 route with original material/forcing, prescribed two-crop
+calendar, drainage, complete component output and certified native4history.
+Windows/Ubuntu O0/O2 full481day and selected own cold pass; within each host all
+daily native images and complete CSV are exact across optimizations. Independent
+matrix/macropore/total balances close below1e-9cm with unchanged20s/native and
+original acceptance budgets. Actual canonical bounded startup/cold/interfaces
+and original HTTP source/executable/input/native readback pass. The independent
+rain/drain configuration is verification, not a second field data set.
+Nonmacro dependencies and closed science owners are preserved literally under
+the exact optional dispatch/ephemeral accepted-only output inverses. General
+field applicability, arbitrary mappings, macro heat/chemistry and historical
+scientific equivalence remain unqualified. Authority and recovery:
+integration/macro-release06/CANONICAL_ADMISSION_RECEIPT.json, STATUS.json,
+CI_CUSTODY.json, RECOVERY.md; docs/science/MACRO_V5_PUBLIC_PROJECT06.md.
 
 <!-- MACRO-RELEASE06-STATUS-END -->
 ## Finite Rutter water heat and complete warm energy (2026-12-08)
