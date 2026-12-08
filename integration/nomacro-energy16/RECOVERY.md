@@ -76,5 +76,6 @@ and MkDocs build passed at actual science source. Generated docsite was moved
 within verified owned roots and cleaned through shared policy; original source
 and log are retained. Goal/task stays active; do not finish it at this checkpoint.
 
-Next: current source-owner seal, actual C/genuineS/M admission and formal
-four-file metadata scope. Then remaining crop/snow/pond/phase energy work.
+Actual code admission PR1898: 38bc813f147943a162a2ab226ba72be306f4ac3e; exact C/S/M tree 70cf8a49a26314f9fc309f211c52a201b555d131. Selected PR source/docs and canonical source workflows succeeded. Original source HTTP artifacts independently read at real S and M. Admission custody 0444618179662c440da021eab6db157470a7817b; SHA256 6bfb9938e07389c47a6cd8f98c72724f77ef3a83808334a2a1ac2c08ed825ce1.
+
+Formal promotion changes only these four metadata files; actual metadata C/genuine S/M scope and Git custody are checked separately without replaying unchanged physical periods. Global goal/task remains active. Continue crop/snow/pond/phase energy and broader internal rollback requirements. Keep SWTILL=1 with SWBOTB=9 excluded.
