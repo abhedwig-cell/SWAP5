@@ -72,14 +72,14 @@ def make_bundle(directory,input,opt,reuse=None):
  directory=new_output(directory,input)
  project=prepare_project(input,directory/'input');b=build(directory/'native-build',opt,reuse)
  names=['tools/solute/run_water.py']+['app/hybrid_water/'+n for n in('macro_project.py','native_inventory.py','fortran_build.py','macro_public08.py','macro_v5_mapping.py','macro_v5_envelope07.json')]
- host={n:H((ROOT/n).read_bytes())for n in names};r=dict(model=MODEL,project=project,build=b,host_sources=host);r['binding']=H(json.dumps(dict(project=project,executable=b['executable_sha256'],host=host),sort_keys=True).encode());(directory/'APPLICATION.json').write_text(json.dumps(r,indent=2)+'\n');return r
+ host={n:H((ROOT/n).read_bytes())for n in names};r=dict(model=MODEL,project=project,build=b,host_sources=host,host_source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip());r['binding']=H(json.dumps(dict(project=project,executable=b['executable_sha256'],host=host),sort_keys=True).encode());(directory/'APPLICATION.json').write_text(json.dumps(r,indent=2)+'\n');return r
 def checkpoint(path,native,record,replace=False):
  payload=native.read_bytes();record=dict(record,native_sha256=H(payload))
  path=Path(path)
  if path.exists()and not replace:raise ValueError('Checkpoint already exists')
  temporary=path.with_name(path.name+'.pending')
  with zipfile.ZipFile(temporary,'x',compression=zipfile.ZIP_DEFLATED)as z:z.writestr('native.bin',payload);z.writestr('record.json',json.dumps(record,sort_keys=True,allow_nan=False)+'\n')
- with temporary.open('rb')as f:os.fsync(f.fileno())
+ with temporary.open('r+b')as f:f.flush();os.fsync(f.fileno())
  os.replace(temporary,path)
 def run_application(bundle,output,days=None,restart=None,checkpoints=()):
  meta,exe=verify_bundle(bundle);bundle=Path(bundle).resolve();output=new_output(output,bundle,*([restart]if restart else[]));last=meta['project']['complete_days']if days is None else days
@@ -159,5 +159,12 @@ def main(argv=None):
   r=make_bundle(a.output,a.input,a.kernel_opt,a.reuse_record);print(json.dumps(dict(status='BUILD_COMPLETE',binding=r['binding'])));return 0
  if a.build_bundle is None:raise ValueError('Run requires a verified --build-bundle')
  if a.input or a.reuse_record:raise ValueError('Input belongs to the verified build bundle')
- r=run_application(a.build_bundle,a.output,a.days,a.restart,a.checkpoint_at);return 0 if r['status']in('FULL_ORIGINAL_PERIOD_COMPLETED','EXPLICIT_PREFIX_COMPLETED')else 1
+ existed=a.output.exists()
+ try:r=run_application(a.build_bundle,a.output,a.days,a.restart,a.checkpoint_at)
+ except Exception as error:
+  report=a.output/'RESULT.json'
+  if not existed and report.is_file():
+   failed=json.loads(report.read_text());failed.update(status='PUBLIC_APPLICATION_REFUSED',failure_type=type(error).__name__,failure_message=str(error));atomic_json(report,failed)
+  raise
+ return 0 if r['status']in('FULL_ORIGINAL_PERIOD_COMPLETED','EXPLICIT_PREFIX_COMPLETED')else 1
 if __name__=='__main__':raise SystemExit(main())
