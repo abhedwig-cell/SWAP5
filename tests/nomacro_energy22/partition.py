@@ -17,7 +17,7 @@ def query_source():
     return text.encode(),dict(original_archive_sha256=H(b),original_member='SWAP/MOD_meteo.f90',original_sha256=H(original),original_normalized_sha256=H(source.encode()),query_sha256=H(text.encode()),changes=[dict(old=old,new=new,count=count),dict(old=anchor,new=anchor+extra,count=1)],complete_inverse=True,all_original_numerical_statements_literal=True,role='Test-only original namespace and public visibility; actual timestep routing and original reduceva, no formula replacement')
 
 def provider(output,compiler,provided=None):
-    if provided:
+    if provided and (provided.resolve().parent/'PREPARED.json').is_file():
         supplied=provided.resolve();prepared=json.loads((supplied.parent/'PREPARED.json').read_bytes())
         assert prepared['toolchain']['gfortran']['sha256']==H(compiler.read_bytes())
         pins={}
@@ -29,10 +29,14 @@ def provider(output,compiler,provided=None):
     spec=importlib.util.spec_from_file_location('energy22_old_original_provider',ROOT/'tests/nomacro_energy16/build.py');old=importlib.util.module_from_spec(spec);spec.loader.exec_module(old)
     z,manifest,prefix,parent,provenance=old.provider_archive('O2',False)
     assert H(compiler.read_bytes())==parent['identity']['compiler_sha256'],'Use exact compatible original .mod/.o bytes or a freshly prepared coherent provider'
-    prefix+='build/';pins={};destination=output/'provider';destination.mkdir()
+    prefix+='build/';pins={};destination=provided.resolve() if provided else output/'provider'
+    if not provided:destination.mkdir()
     for name in z.namelist():
         if name.startswith(prefix) and name.endswith(('.o','.mod','.a')):
-            b=z.read(name);assert H(b)==manifest[name]['sha256'];relative=name.removeprefix(prefix);p=destination/relative;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b);pins[relative]=H(b)
+            b=z.read(name);assert H(b)==manifest[name]['sha256'];relative=name.removeprefix(prefix);p=destination/relative
+            if provided:assert p.read_bytes()==b
+            else:p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
+            pins[relative]=H(b)
     return destination,dict(role='Recovered original O2 provider bytes, not a projected BUILD/qualification',original_provenance=provenance,original_flags=parent['identity']['donor_flags'],compiler_sha256=H(compiler.read_bytes()),members=pins,original_model_periods_repeated=0,original_legacy_compiler_executions=0)
 
 def observe(body):
