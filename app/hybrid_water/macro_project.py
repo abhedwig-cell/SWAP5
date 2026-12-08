@@ -22,6 +22,10 @@ def new_output(path,*inputs):
   source=Path(item).resolve()
   if path==source or path in source.parents or source in path.parents:raise ValueError('Output overlaps a live input')
  return path
+
+def check_components(amounts,before,after,maximum):
+ if len(amounts)!=10 or not all(math.isfinite(x)for x in[*amounts,maximum])or not 0<=maximum<=1e-10:raise ValueError('Invalid accepted component balances')
+ if any(abs(amounts[i]-after[i]+before[i])>1e-9 for i in range(2))or abs(amounts[0]-amounts[2]-sum(amounts[4:7]))>1e-9 or abs(amounts[1]-amounts[3]-amounts[7]+sum(amounts[8:10]))>1e-9 or abs(sum(amounts[2:4]))>1e-9:raise ValueError('Unbalanced separate matrix/macropore receipt')
 def crop_packet(data,name,material_id):
  swp=data['swap.swp'].decode('cp1252');crop=data[name+'.crp'].decode('cp1252');bbc=data['swap.bbc'].decode('cp1252');drain=data['swap.dra'].decode('cp1252')
  if scalar(crop,'IDEV')!=1:raise ValueError('Public macro water profile requires original IDEV1')
@@ -93,6 +97,7 @@ def run_application(bundle,output,days=None,restart=None,checkpoints=()):
   total_in=0.0;total_out=0.0;previous=None;origin=record['origin_stock_cm']
   for i,row in enumerate(record['rows'],1):
    if row['day']!=i or len(row['stocks_start_cm'])!=4 or len(row['stocks_end_cm'])!=4 or not all(math.isfinite(x)for x in[*row['stocks_start_cm'],*row['stocks_end_cm'],row['in_cm'],row['out_cm']]):raise ValueError('Invalid accepted output history')
+   check_components(row['components_cm'],row['stocks_start_cm'],row['stocks_end_cm'],row['maximum_child_component_residual_cm'])
    if previous is not None and row['stocks_start_cm']!=previous:raise ValueError('Interrupted stock history')
    if i==1 and sum(row['stocks_start_cm'])!=origin:raise ValueError('Wrong original-initial history')
    total_in+=row['in_cm'];total_out+=row['out_cm'];res=sum(row['stocks_end_cm'])-sum(row['stocks_start_cm'])-row['in_cm']+row['out_cm'];cum=sum(row['stocks_end_cm'])-origin-total_in+total_out
@@ -134,7 +139,7 @@ def run_application(bundle,output,days=None,restart=None,checkpoints=()):
   cv=list(map(float,component_lines[0].split()))
   if len(cv)!=13 or not all(math.isfinite(x)for x in cv)or cv[:2]!=[t0,t1]or not 0<=cv[-1]<=1e-10:raise ValueError('Invalid accepted component balances')
   amounts=cv[2:12]
-  if any(abs(amounts[i]-new['stocks_cm'][i]+old['stocks_cm'][i])>1e-9 for i in range(2))or abs(amounts[0]-amounts[2]-sum(amounts[4:7]))>1e-9 or abs(amounts[1]-amounts[3]-amounts[7]+sum(amounts[8:10]))>1e-9 or abs(sum(amounts[2:4]))>1e-9:raise ValueError('Unbalanced separate matrix/macropore receipt')
+  check_components(amounts,old['stocks_cm'],new['stocks_cm'],cv[-1])
   if t0!=day-1 or t1!=day or old['clock']!=t0 or new['clock']!=t1 or any(abs(x-y)>1e-10 for x,y in zip(before,old['stocks_cm']))or any(abs(x-y)>1e-10 for x,y in zip(after,new['stocks_cm'])):raise ValueError('Native and daily ledger mismatch')
   residual=new['stock_cm']-old['stock_cm']-ins+outs
   if abs(residual)>1e-9:raise ValueError('Independent day balance failed')

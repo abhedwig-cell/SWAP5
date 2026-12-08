@@ -136,6 +136,11 @@ contains
     call require(allocated(a%covered_top_input_domain_cm).and.allocated(a%macropore_vertical_face_rate).and. &
       allocated(a%macropore_external_outflow_rate).and.allocated(a%subsurface_source).and. &
       allocated(a%root_sink).and.allocated(a%drainage_sink),'complete accepted component rates')
+    if(i==1)then
+     call require(abs(sum(config%tiles(1)%parameters%dz*a%matrix_area_fraction*a%water_start)-previous_stocks(1))<=1d-10, &
+       'trace starts at authoritative matrix stock')
+     call require(abs(sum(a%macropore_water_start)-previous_stocks(2))<=1d-10,'trace starts at authoritative macro stock')
+    endif
     if(i>1)then
      call require(all(a%water_start==results(1)%accepted_water_flux_substeps(i-1)%water_end), &
        'matrix physical trace continuity')
