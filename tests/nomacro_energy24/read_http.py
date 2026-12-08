@@ -56,7 +56,7 @@ def read(body,artifact_id,sha,inspection):
   assert z.read('coupled/run-old-wet.stdout')==wet.read(wp+'run-coupled.stdout') and z.read('coupled/old_wet_driver.o')==wet.read(wp+'coupled_driver.o')
   assert leaf_observe(z.read('leaf/run.stdout'))==lf['observations'] and [lf[k] for k in ('positive_controls','refusal_controls','full_input_result_retry_controls','production_compiles')]==[12,24,36,0]
   rows=z.read('state/run.stdout').decode().splitlines();assert len(rows)==9 and rows[-1]=='STATE24_NATIVE_REFUSAL_CONTINUITY_PASS' and z.read('state/state.bin')==struct.pack('=d',18.08) and state['production_state_compiles']==0 and state['pending_refusal_exact_retry_controls']==8
-  routing=routing_observe(z.read('routing/run-original.stdout'),z.read('routing/run-corrected.stdout'),16,7);assert routing==rt['observations'] and z.read('routing/original.f90')==query_source()[0]
+  routing=routing_observe(z.read('routing/run-original.stdout'),z.read('routing/run-corrected.stdout'),16,7);assert json.loads(json.dumps(routing))==rt['observations'] and z.read('routing/original.f90')==query_source()[0]
   driver,_=rollback_driver();assert z.read('rollback/driver.f90')==driver
   binding=json.loads(z.read('native/full/BINDING.json'));assert binding['inputs']==parent['binding']['inputs'] and binding['energy_model']['native_magic']=='S5FW2401' and binding['energy_model']['additional_heat_native_bytes']==8
   for name,pin in binding['inputs'].items():assert H(z.read('native/case/'+name))==pin
