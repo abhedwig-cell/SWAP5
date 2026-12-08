@@ -39,6 +39,8 @@ def render():
  if(trim(mode)/='baseline')then
   private_size=cache_size(int(size(tsoil),c_size_t))
   allocate(private_first(private_size),private_now(private_size))
+  open(newunit=u,file='PRIVATE_LAYOUT.txt',status='new')
+  write(u,*)size(tsoil),private_size,numnod;close(u)
   call cache_read(int(size(tsoil),c_size_t),c_loc(private_first),private_size)
   call private_file('PREVIOUS_ACCEPTED_PRIVATE.bin')
  endif
