@@ -2,8 +2,7 @@
 import argparse,hashlib,json,pathlib,shutil,subprocess,sys
 ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'app/hybrid_water'))
 from tests.nomacro_energy30 import render
-from app.hybrid_water import daily_host as host
-from app.hybrid_water import experimental_project as inputs
+import daily_host as host,experimental_project as inputs
 H=lambda b:hashlib.sha256(b).hexdigest();N=lambda b:b.replace(b'\r\n',b'\n')
 def build(previous,ancestor,provider,emission,case,output):
  assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],cwd=ROOT)
