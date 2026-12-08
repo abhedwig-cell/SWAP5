@@ -72,18 +72,24 @@ contains
  integer(int32) function crc32(bytes)result(crc)
   integer(int8),intent(in)::bytes(:)
   integer::i,j
-  crc=not(0_int32)
+  integer(int64)::work
+  ! Keep every CRC intermediate nonnegative in a wide integer. Besides making
+  ! the unsigned32 arithmetic explicit, this avoids the observed GNU16 O2
+  ! signed32 loop miscompilation; native bytes and polynomial do not change.
+  work=4294967295_int64
   do i=1,size(bytes)
-   crc=ieor(crc,iand(int(bytes(i),int32),255_int32))
+   work=ieor(work,iand(int(bytes(i),int64),255_int64))
    do j=1,8
-    if(btest(crc,0))then
-     crc=ieor(ishft(crc,-1),int(z'EDB88320',int32))
+    if(btest(work,0))then
+     work=ieor(ishft(work,-1),3988292384_int64)
     else
-     crc=ishft(crc,-1)
+     work=ishft(work,-1)
     end if
    end do
   end do
-  crc=not(crc)
+  work=ieor(work,4294967295_int64)
+  if(work>2147483647_int64)work=work-4294967296_int64
+  crc=int(work,int32)
  end function
 
  subroutine put64(bytes,offset,value)
