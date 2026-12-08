@@ -24,8 +24,9 @@ The subsequent caller reads immutable rain/material once per native process.
 The first actual day11 composer still establishes daily crop/ET and authentic
 partial-window history. Every later completed rain window is proposed from the
 current certified owner/history, using the same existing rain segment and
-interception-window initializer. No stocks, dynamic root response, convergence
-or operator results are cached. This caller is explicitly restricted to day1;
+interception-window initializer. The constant source/day forcing is retained
+exactly as provided by the original composer. No stocks, trial-state exchanges,
+dynamic root sinks, Jacobians or convergence decisions are cached. This caller is explicitly restricted to day1;
 do not carry its fixed daily view across another day boundary.
 
 Native source89a4c77f5cc727014a3ca8eaa663f56e399ee404. The cached O0/O2 primary
@@ -38,6 +39,9 @@ not artificially forbidden by a new zero-rejection criterion. Maximum interval
 mass residual7.30e-14cm, independent complete-day residual3.72e-14cm within the
 unchanged1e-9cm gate. Original detailed-rain measure is independently integrated
 from original decimal records and checked under the existing1e-14 forcing bound.
+That detailed interval measure is12.074mm for1->2; the daily meteorological file
+also contains a12.3mm rain entry. This selected original detailed-rain route uses
+the interval measure, with the daily file supplying the declared reference ET.
 
 CACHED_RAW.zip preserves the complete successful original native images,
 source/build receipts, executables, source reconciliation and independent audit.
