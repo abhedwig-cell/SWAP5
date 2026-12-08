@@ -21,5 +21,24 @@ compiles and0 old model periods; full n+1 independent100-digit balances.
 
 Next: compact owned pond heat state/codec, actual forcing/native integration,
 targeted native warm pond trajectory, portability and actual admission.
+
+Owned state/codec atc6f13f725b8a18b0b1a83c73ede31d354bc9f551 passes both local
+O0/O2:6 evolving pond steps,6 late mass refusals with exact direct retry and
+exact codec cold continuation,32 independently encoded valid native states,
+8 malformed native refusals and3 missing/foreign state refusals. Empty pond
+temperature is normalized to0; no future pond temperature is prescribed.
+Original optimized signed32 CRC generated an infinite loop in the isolated
+exported probe and wrong refusal183 instead of181 in the original harness.
+Both original binaries, failed stdout, source inverse, actual disassembly and
+bounded5second diagnostic timeouts remain retained. Explicit unsigned32 CRC
+arithmetic in nonnegative int64 intermediates fixes the observed defect; all
+canonical bytes match independent Python struct/zlib CRC. No physics tolerance
+or error expectation was loosened to hide this failure.
+
+Current pending PM queries expose actual rnp-rnl for pond rather than reusing
+bare rns-rnl. Old ET/core equations remain unchanged; affected source proof,
+exact old/default/E16 preservation and original Penman pond-reference proof
+must precede portability/admission. No actual original-project pond route is
+enabled yet; complete original result.end/macro.bin integration remains next.
 No original-project pond route may be enabled without evolving persisted pond
 temperature and exact cold/retry proof. SWTILL1/SWBOTB9 remains excluded.

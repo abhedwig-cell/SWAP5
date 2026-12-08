@@ -89,6 +89,16 @@ Actual evaporation is (reva+epd)*dt, matching the original headcalc surface
 water equation; actual F=-qtop*dt and runoff=runots. No flow is reconstructed
 from an energy remainder or altered to force a thermal PASS.
 
+For finite pond use the actual Penman pond radiation rnp-rnl, not bare-soil
+rns-rnl. New read-only unvegetated queries expose both actual intermediates
+from the same existing PM cores and the same atmospheric contact/temperature.
+Existing default and E16 query entries and all ET equations/results retain
+their behavior. Active canopy/invalid input remains unavailable. At the start
+of a step, original pondm1>1e-10 selects the pond optical branch, matching the
+original boundtop evaporation choice; otherwise bare-soil optics applies for
+that entire hydrological step, including first formation. This explicit
+stepwise optical policy must be checked against actual original Penman fields.
+
 Owned pond state is initialized once and is committed only after all managed
 thermal checks. Restore overwrites it only after the new28-byte codec validates
 against actual restored hydrological pond depth. The actual generated original
