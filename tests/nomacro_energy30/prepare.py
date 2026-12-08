@@ -10,8 +10,10 @@ def prepare(previous,output):
  match=re.search(pattern,text);assert match, 'Original TEND selector required'
  old=match[0];assert old.split('=')[1].strip()=='2002-05-04'
  text=text[:match.start()]+match[1]+'2002-05-05 '+text[match.end():]
+ # Preserve the absent original optional selector. Actual admitted readswap
+ # initializes SWSUBLIM=0; the experimental reader does not admit an explicit
+ # SWSUBLIM input spelling. No selector guard is changed for this control.
  assert not re.search(r'(?mi)^\s*SWSUBLIM\s*=',text)
- text+='\n* Explicit original optional default: sublimation remains active for the E30 control.\nSWSUBLIM = 0\n'
  p.write_text(text,encoding='cp1252',newline='\n')
  met=case/'283.met';lines=met.read_text(encoding='cp1252').splitlines();count=0
  controls={'01':(-2.,10.,0.),'02':(2.,2.,0.),'03':(2.,0.,0.),'04':(0.,0.,1.)}
