@@ -156,7 +156,11 @@ def run(output,opt):
     (output/'parent.f90').write_bytes(renamed)
     flags=['-'+opt,'-ffree-line-length-none','-ffp-contract=off','-fcheck=all'];commands=[]
     for path in [*[ROOT/p for p in SOURCES],output/'parent.f90',output/'driver.f90']:
-        cmd=[str(compiler),*flags,'-I',str(output),'-J',str(output),'-c',str(path)];commands.append(cmd)
+        # Production and exact parent use the selected O0/O2. The generated
+        # observation harness has no physics; optimizing its many literal
+        # fixtures duplicates large allocatable snapshots at substantial cost.
+        unit_flags=flags if path.name!='driver.f90' else ['-O0',*flags[1:]]
+        cmd=[str(compiler),*unit_flags,'-I',str(output),'-J',str(output),'-c',str(path)];commands.append(cmd)
         r=subprocess.run(cmd,cwd=output,capture_output=True,timeout=45)
         (output/(path.stem+'.compile.stdout')).write_bytes(r.stdout);(output/(path.stem+'.compile.stderr')).write_bytes(r.stderr)
         assert r.returncode==0,(path,r.stderr.decode(errors='replace'))
@@ -188,6 +192,7 @@ def run(output,opt):
       compiler_sha256=hashlib.sha256(compiler.read_bytes()).hexdigest(),compiler_version=subprocess.check_output([str(compiler),'--version']).decode().splitlines()[0],
       source_sha256={s:hashlib.sha256((ROOT/s).read_bytes()).hexdigest() for s in SOURCES},
       parent_source=BASE,parent_sha256=hashlib.sha256(old).hexdigest(),commands=commands,compile_seconds=compile_seconds,
+      observation_driver_optimization='O0',production_and_parent_optimization=opt,
       link_seconds=linked-start-compile_seconds,native_seconds=time.monotonic()-linked,
       compiled_production_units=4,legacy_compiles=0,historical_model_periods=0,excluded_pair_actual_selections=0,
       positive_controls=len(pos),negative_controls=len(neg),same_process_retries=len(pos),observations=reports,
