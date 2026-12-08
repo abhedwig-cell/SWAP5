@@ -5,7 +5,7 @@
   "last_reconciled_upstream": "37be797668720cf2c3acd8baf2c0a4fe3bddbd76",
   "implemented": true,
   "persisted": true,
-  "tested": "Bounded initial006O0/O2public0..3, native exact, O2owncold/history exact, eight preflight refusals; whole-period qualification still incomplete",
+  "tested": true,
   "qualified": false,
   "branch": "codex/macro-release06",
   "authority_paths": [
@@ -42,5 +42,6 @@
   "recovery_point": "TEST_SELECTION_FINAL006.json and CONTINUATION_STATE.json",
   "MACRO_PUBLIC_APPLICATION_READY": false,
   "MACRO_RELEASE_READY": false,
-  "MACRO_HISTORICAL_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+  "MACRO_HISTORICAL_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "testing_scope": "Bounded final006initial/hot-cold/period-history/corruption and accepted-output controls pass O0/O2; full-period currently executing and not qualified"
 }
