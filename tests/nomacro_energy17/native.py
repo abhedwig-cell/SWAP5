@@ -4,15 +4,25 @@ from decimal import Decimal as D,localcontext
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from app.soil_energy17 import original_project as model
-from app.soil_energy08.protocol import frames
+from app.soil_energy08.protocol import read_request,read_result
 spec=importlib.util.spec_from_file_location('energy16_provider',ROOT/'tests/nomacro_energy16/build.py');provider=importlib.util.module_from_spec(spec);spec.loader.exec_module(provider)
 spec=importlib.util.spec_from_file_location('energy17_soil_reference',ROOT/'reference/soil-energy08/oracle.py');reference_oracle=importlib.util.module_from_spec(spec);spec.loader.exec_module(reference_oracle)
 H=lambda b:hashlib.sha256(b).hexdigest()
 
+def frames(path):
+    # Keep the original framing/packet checks, without retaining a storm's full
+    # text and every node dictionary in memory at once.
+    with path.open(encoding='ascii') as lines:
+        for line in lines:
+            h=line.split();assert len(h)==3 and h[0]=='ENERGY08_STEP';t,dt=map(float,h[1:]);assert dt>0
+            c=read_request(lines);r=read_result(lines,len(c['dz']));yield t,dt,c,r
+
 def observe(directory):
-    soil=list(frames(directory/'energy08-trace.txt'));rows=(directory/'energy17-surface.txt').read_text(encoding='ascii').splitlines();assert len(soil)==len(rows)>0
+    soil=frames(directory/'energy08-trace.txt')
     result=[]
-    for frame,row in zip(soil,rows):
+    with (directory/'energy17-surface.txt').open(encoding='ascii') as rows, (directory/'energy17-water.txt').open(encoding='ascii') as numerical:
+      for frame in soil:
+        row=next(rows)
         parts=row.split();assert parts[0]=='ENERGY17_SURFACE';v=list(map(float,parts[1:]));assert len(v)==24
         # Protocol actual packet binds every independently evaluated soil cell.
         time_,dt,c,r=frame
@@ -35,7 +45,16 @@ def observe(directory):
             assert abs(water)<=min(D('1e-10'),128*ex(2**-52)*scale)
             assert c['contact'][0]==K and c['contact_t'][0]==c['water_boundary_t'][0]==Ts
             assert abs(pond_res)<=D('1e-9') and abs(combined)<=D('1e-9')
-            result.append(dict(time=time_,dt=dt,pond0_cm=v0,pond1_cm=v1,initial_pond_temperature_C=tp0,surface_temperature_C=Ts,independent_pond_storage_J_cm2=str(pond_delta),independent_pond_residual_J_cm2=str(pond_res),independent_combined_J_cm2=str(combined),surface_water_residual_cm=str(water),soil=soil_obs))
+            nh=next(numerical).split();assert nh[0]=='ENERGY17_WATER' and list(map(float,nh[1:3]))==[time_,dt];n=int(nh[3])
+            nr=list(map(D,next(numerical).split()));nl=list(map(D,next(numerical).split()));nc=list(map(D,next(numerical).split()));assert len(nr)==len(nl)==n and len(nc)==4
+            assert all(abs(a)<=b for a,b in zip(nr,nl)) and abs(nc[0])<=nc[1] and abs(nc[2])<=nc[3]
+            assert abs(sum(nr,D(0))-nc[0])<D('1e-40')
+            for i,limit in enumerate(nl):
+                expected=D('.25')*min(D('1e-10'),128*ex(2**-52)*ex(c['dz'][i])*(ex(c['water0'][i])+ex(c['water1'][i])))
+                assert abs(expected-limit)<D('1e-40')
+            assert abs(nc[1]-nl[0])<D('1e-40')
+            result.append(dict(time=time_,dt=dt,pond0_cm=v0,pond1_cm=v1,initial_pond_temperature_C=tp0,surface_temperature_C=Ts,independent_pond_storage_J_cm2=str(pond_delta),independent_pond_residual_J_cm2=str(pond_res),independent_combined_J_cm2=str(combined),surface_water_residual_cm=str(water),maximum_independent_soil_residual_J_cm2=str(max(abs(D(x)) for x in soil_obs['cell_residual'])),maximum_recorded_local_Newton_residual_cm=str(max(map(abs,nr))),recorded_Newton_column_residual_cm=str(nc[0]),recorded_Newton_pond_residual_cm=str(nc[2])))
+      assert next(rows,None) is None and next(numerical,None) is None and result
     return result
 
 def run(output,opt,energy12=False):
