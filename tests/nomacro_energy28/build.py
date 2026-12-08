@@ -73,7 +73,7 @@ def build(recovered,case,output,opt):
     objects=[replacements.pop(p.name,p) for p in original]+list(replacements.values())
     donor=daily_host.executable(output,'energy28-donor')
     command([str(compiler),'-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature','-o',str(donor),*map(str,objects),str(provider/'build/ttutil-obj/libttutil.a')],'link')
-    kernel=daily_host.executable(parent,'day_kernel');shutil.copyfile(kernel,output/kernel.name)
+    kernel=daily_host.executable(parent,'day_kernel');shutil.copy2(kernel,output/kernel.name)
     publisher=parent/('restart_publish.dll' if sys.platform=='win32' else 'restart_publish.so');shutil.copyfile(publisher,output/publisher.name)
     meta.update(status='NEW_APPLICATION_LINKED_NOT_MODEL_QUALIFIED',commands=commands,reused_generated=reused,
         restart_publisher=old['original_parent_BUILD']['identity']['restart_publisher'],
