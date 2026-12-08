@@ -1,33 +1,32 @@
-"""Exact prospective coupling surface; closed E26 remains at its actual source."""
-import argparse,hashlib,json,pathlib,subprocess
-ROOT=pathlib.Path(__file__).resolve().parents[2]
-BASE='377eee4e0d5f20a520f8775046a74d58aa164b5a'
-H=lambda b:hashlib.sha256(b).hexdigest()
+"""Whole admitted predecessor preservation with two exact dispatch insertions."""
+import hashlib,subprocess
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2];BASE='377eee4e0d5f20a520f8775046a74d58aa164b5a';H=lambda b:hashlib.sha256(b).hexdigest()
+FCI='.github/workflows/fci-canonical.yml';PUB='tests/nomacro_drainage/frost_publication_scope.py'
+HOOK='''if [[ -f tests/nomacro_energy27/verify.py ]]; then
+            mkdir -p "$RUNNER_TEMP/modular-feedback"
+            python3 -B tests/nomacro_energy27/verify.py --output "$RUNNER_TEMP/modular-feedback/nomacro-energy27.json"
+          el'''
+ARTIFACT='            ${{ runner.temp }}/modular-feedback/nomacro-energy27.json\n'
+PUBHOOK='''    if (Path(__file__).resolve().parents[2]/'tests/nomacro_energy27/verify.py').exists():
+        import importlib.util
+        path=Path(__file__).resolve().parents[2]/'tests/nomacro_energy27/verify.py'
+        spec=importlib.util.spec_from_file_location('energy27_current_scope',path)
+        owner=importlib.util.module_from_spec(spec);spec.loader.exec_module(owner)
+        return owner.publication_dependencies_unchanged()
+'''
 def git(*a):return subprocess.check_output(['git',*a],cwd=ROOT)
-def verify():
-    assert not git('status','--porcelain=v1','--untracked-files=all')
-    head=git('rev-parse','HEAD').decode().strip()
-    names=git('diff','--name-only',BASE,head).decode().splitlines()
-    allowed=lambda p:p.startswith(('tests/nomacro_energy27/','integration/nomacro-energy27/')) or p in (
-        'src/process/mod_soil_snow_energy27.f90','.github/workflows/nomacro-energy27.yml')
-    assert names and all(map(allowed,names)),names
-    prefix='integration/nomacro-energy26/'
-    receipt=json.loads(git('cat-file','blob',BASE+':'+prefix+'CANONICAL_ADMISSION_RECEIPT.json'))
-    status=json.loads(git('cat-file','blob',BASE+':'+prefix+'STATUS.json'))
-    assert status['qualified'] and status['canonical_admitted'] and receipt['canonical_admitted']
-    assert status['code_M']=='e9655048515ccbd2f1cff6ad113524adbb868ac3'
-    assert not status['whole_SWAP_energy_qualified'] and status['excluded_pair_actual_selections']==0
-    for path in names:
-        live=(ROOT/path).read_bytes().replace(b'\r\n',b'\n')
-        assert live==git('cat-file','blob',head+':'+path),path
-    return dict(status='PROSPECTIVE_COUPLING_ONLY_WHOLE_PREDECESSOR_LITERAL_SOURCE_PASS',actual_head=head,
-        actual_tree=git('rev-parse',head+'^{tree}').decode().strip(),baseline=BASE,
-        changed_paths=names,changed_git_sha256={p:H(git('cat-file','blob',head+':'+p)) for p in names},
-        closed_E26_code=status['code_M'],closed_E26_science=status['science_source'],
-        old_scientific_owners_replayed=False,old_source_or_compiled_identities_relabelled=False,
-        compiler_executions=0,model_executions=0,canonical_admitted=False,
-        whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',
-        excluded_pair_actual_selections=0)
-if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args()
-    r=verify();a.output.write_text(json.dumps(r,indent=2)+'\n');print(json.dumps({k:v for k,v in r.items() if k not in ('changed_paths','changed_git_sha256')}))
+def blob(ref,path):return git('cat-file','blob',ref+':'+path)
+def tree(ref):return {name:header for row in git('ls-tree','-r','-z',ref).split(b'\0') if row for header,name in [row.split(b'\t',1)]}
+def check():
+ assert not git('status','--porcelain=v1','--untracked-files=all') and not git('for-each-ref','--format=%(refname)','refs/replace');git('merge-base','--is-ancestor',BASE,'HEAD');old,current=tree(BASE),tree('HEAD')
+ for name,row in old.items():
+  p=name.decode()
+  if p==FCI:
+   b=blob('HEAD',p).decode();assert b.count(HOOK)==b.count(ARTIFACT)==1 and b.replace(HOOK,'',1).replace(ARTIFACT,'',1)==blob(BASE,p).decode()
+  elif p==PUB:
+   b=blob('HEAD',p).decode();assert b.count(PUBHOOK)==1 and b.replace(PUBHOOK,'',1)==blob(BASE,p).decode()
+  else:assert current.get(name)==row,('Undeclared admitted predecessor change',p)
+ for name in set(current)-set(old):
+  p=name.decode();assert p.startswith(('tests/nomacro_energy27/','integration/nomacro-energy27/')) or p in ('src/process/mod_soil_snow_energy27.f90','.github/workflows/nomacro-energy27.yml'),p
+ return dict(status='WHOLE_ACTUAL_E26_CANONICAL_PREDECESSOR_LITERAL_EXCEPT_TWO_EXACT_NEW_DISPATCH_INSERTIONS',baseline=BASE,actual_head=git('rev-parse','HEAD').decode().strip(),all_previously_admitted_SRC_app_original_archive_and_default_release_literal=True,all_closed_science_and_owner_bodies_literal=True,old_owner_replayed=False,old_owner_HEAD_projected=False,compiler_executions=0,model_executions=0)
