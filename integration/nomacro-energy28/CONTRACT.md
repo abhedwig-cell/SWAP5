@@ -61,9 +61,10 @@ water stopping policy, without accepting unconverged minimum steps.
 
 For the first application controls, select original daily reference ET input
 (SWETR1, SWDIVIDE0), with explicit zero reference ET. Supply manufactured
-constant daily air temperature2C, original melt coefficient1/32, initial positive
-ice and no precipitation. Explicit external nonconductive Snow heat is fixed
-before execution at208487.5J/m2/day; it is not obtained from a production residual
+constant daily air temperature2C, the existing Hupsel input melt coefficient0.3,
+the existing inactive input initial Snow stock22cm and no precipitation. These
+two Snow parameter values are preserved rather than estimated. Explicit external
+nonconductive Snow heat is fixed before execution at2001480J/m2/day; it is not obtained from a production residual
 or output. Liquid export is positive and original soil temperature is warm, so
 water/heat-capacity and dry-gas displacement remain real accepted transfers.
 These are manufactured controls, not field weather or historical calibration.
