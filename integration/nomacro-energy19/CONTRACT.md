@@ -53,7 +53,10 @@ model, not implicitly assigned zero. Active/unowned terms refuse selection.
     Tleaf = (Qc + Hc*Ta + root_to_leaf - L0*E)/(Hc+Cv*E)
 
 Use the admitted zero-C datum Cl=4.18, Cv=1.819 J/cm3/K and L0=2501 J/cm3.
-An unanchored denominator or nonfinite/negative warm temperature refuses.
+Caller explicitly owns a finite, nonempty nonnegative caloric validity range;
+missing range or donor/leaf temperature outside it refuses. Manufactured
+controls declare 0..80C, which is not an inferred historical parameter.
+An unanchored denominator or nonfinite/out-of-range warm temperature refuses.
 Recompute actual leaf balance in real128 with fixed 1e-9J/cm2 limit. Root
 enthalpy is internal only when the soil owner exports the SAME Cl*Xi*Ti;
 retain it in the leaf ledger and cancel it exactly once in a later composed
