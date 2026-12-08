@@ -1,0 +1,229 @@
+{
+  "original_surface.f90": {
+    "base": "8bbe16b51e120527b56809f884e9ebe76083215b",
+    "original_path": "app/soil_energy21/original_surface.f90",
+    "original_sha256": "468f8712add74306bf015aca57c9080d196fac2671240b9eff03fbbd20ff324b",
+    "generated_sha256": "f405f13739b2eda05e57967e023a4e838e0d691443df82b66c86e642d92b61bc",
+    "complete_inverse": true,
+    "changes": [
+      {
+        "old": "energy21",
+        "new": "energy22",
+        "count": 1
+      },
+      {
+        "old": "Energy21",
+        "new": "Energy22",
+        "count": 3
+      },
+      {
+        "old": "ENERGY21",
+        "new": "ENERGY22",
+        "count": 1
+      },
+      {
+        "old": "surface21",
+        "new": "surface22",
+        "count": 7
+      },
+      {
+        "old": "E21_",
+        "new": "E22_",
+        "count": 6
+      },
+      {
+        "old": "ORIGINAL21_INPUT",
+        "new": "ORIGINAL22_INPUT",
+        "count": 1
+      },
+      {
+        "old": "E22_DOMAIN=2101,E22_WATER=2102,E22_CONFIGURATION=2103",
+        "new": "E22_DOMAIN=2201,E22_WATER=2202,E22_CONFIGURATION=2203",
+        "count": 1
+      },
+      {
+        "old": "soil_canopy20_result_t,trial_soil_canopy20",
+        "new": "soil_canopy20_result_t,soil_canopy22_request_t,soil_canopy22_result_t,trial_soil_canopy22",
+        "count": 1
+      },
+      {
+        "old": " integer,save::input_trace=0,input_trial_sequence=0",
+        "new": " integer,save::input_trace=0,input_trial_sequence=0\n real(real64),save::wet_trace(6)=0d0",
+        "count": 1
+      },
+      {
+        "old": "swetr,swmetdetail",
+        "new": "swetr,swmetdetail,swrain",
+        "count": 1
+      },
+      {
+        "old": "nraidt,grai,aintcdt,aintc,wfrac",
+        "new": "nraidt,grai,aintcdt,aintc,wfrac,graidt",
+        "count": 1
+      },
+      {
+        "old": "use mod_irrigation,only:nird",
+        "new": "use mod_irrigation,only:nird,gird",
+        "count": 1
+      },
+      {
+        "old": "  type(soil_canopy20_request_t)::request",
+        "new": "  type(soil_canopy20_request_t)::request\n  type(soil_canopy22_request_t)::wet_request\n  type(soil_canopy22_result_t)::wet_result\n  real(real64)::water_error,water_scale",
+        "count": 1
+      },
+      {
+        "old": "atmosphere=0d0;status=E22_CONFIGURATION",
+        "new": "atmosphere=0d0;wet_trace=0d0;status=E22_CONFIGURATION",
+        "count": 1
+      },
+      {
+        "old": "qrosum,aintcdt,aintc,wfrac,pond,pondm1,epd,lai,vcover,tav,tmn,tmx",
+        "new": "qrosum,aintcdt,aintc,wfrac,pond,pondm1,epd,lai,vcover,tav,tmn,tmx,graidt,gird,nraidt,nird,bulk_inlet_temperature,runon,runots,reva",
+        "count": 1
+      },
+      {
+        "old": "if(swetr/=0.or.swmetdetail/=0.or.swdivide/=1)return",
+        "new": "if(swetr/=0.or.swmetdetail/=0.or.swdivide/=1.or.swrain/=0)return",
+        "count": 1
+      },
+      {
+        "old": "  ! Instantaneous interception laws may be selected, but no wet energy is owned.\n  ! Rutter has persistent storage and is excluded even at zero current flux.\n  if(sw_inter<0.or.sw_inter>2)return\n  if(any(.not.ieee_is_finite([aintcdt,aintc,wfrac])))return\n  if(any([aintcdt,aintc,wfrac]/=0d0))return\n",
+        "new": "  ! Original instantaneous Braden/Gash only; no finite Rutter storage.\n  if(sw_inter<1.or.sw_inter>2)return\n  if(any(.not.ieee_is_finite([aintcdt,aintc,wfrac,graidt,gird,nraidt,nird])))return\n  if(any([aintcdt,aintc,wfrac,graidt,gird,nraidt,nird]<0d0).or.wfrac>1d0)return\n  if(aintcdt/=aintc)return\n  if(graidt/=grai)return\n  ! Fresh gross/net/interception volume check, never a balancing remainder.\n  water_error=(graidt+gird-nraidt-nird-aintcdt)*dt\n  water_scale=(graidt+gird+nraidt+nird+aintcdt)*dt\n  if(abs(water_error)>min(1d-10,128d0*epsilon(1d0)*water_scale))return\n",
+        "count": 1
+      },
+      {
+        "old": "if(lai/=0d0.or.vcover/=0d0.or.qrosum/=0d0.or.any(qrot(1:n)/=0d0))return",
+        "new": "if(lai/=0d0.or.vcover/=0d0.or.qrosum/=0d0.or.any(qrot(1:n)/=0d0).or.aintcdt/=0d0)return",
+        "count": 1
+      },
+      {
+        "old": "  request%dry_massless_domain_declared=.true.\n  call trial_soil_canopy20(request,result);status=result%status",
+        "new": "  request%dry_massless_domain_declared=.false.\n  wet_request%coupled=request\n  wet_request%interception_in=aintcdt*dt;wet_request%interception_vapor=aintcdt*dt\n  wet_request%rain_temperature=bulk_inlet_temperature\n  wet_request%actual_interception_owned=.true.;wet_request%rain_donor_available=.true.\n  wet_request%instantaneous_warm_massless_leaf_declared=.true.\n  call trial_soil_canopy22(wet_request,wet_result);status=wet_result%status\n  if(.not.wet_result%produced)return\n  result=wet_result%coupled\n  wet_trace=[wet_request%interception_in,wet_request%interception_vapor,bulk_inlet_temperature, &\n   wet_result%canopy%interception_mass_residual,wet_result%canopy%intercepted_rain_energy,wet_result%canopy%intercepted_vapor_energy]",
+        "count": 1
+      },
+      {
+        "old": "  flush(unit)",
+        "new": "  write(unit,'(*(es26.17e3,1x))')wet_trace\n  flush(unit)",
+        "count": 1
+      }
+    ]
+  },
+  "render.py": {
+    "base": "8bbe16b51e120527b56809f884e9ebe76083215b",
+    "original_path": "app/soil_energy21/render.py",
+    "original_sha256": "a2e8ec4b148d5156874925b1ea1eaa4e785dfc524b750b8a0a63c65dbeb90fc7",
+    "generated_sha256": "e074286182ad1fe44f5699aceab604f083a5d809c3e7b0b833fd272ab34ee722",
+    "complete_inverse": true,
+    "changes": [
+      {
+        "old": "energy21",
+        "new": "energy22",
+        "count": 4
+      },
+      {
+        "old": "Energy21",
+        "new": "Energy22",
+        "count": 2
+      },
+      {
+        "old": "ENERGY21",
+        "new": "ENERGY22",
+        "count": 4
+      },
+      {
+        "old": "surface21",
+        "new": "surface22",
+        "count": 6
+      },
+      {
+        "old": "E21_",
+        "new": "E22_",
+        "count": 1
+      },
+      {
+        "old": "S5EC2101",
+        "new": "S5IC2201",
+        "count": 2
+      },
+      {
+        "old": "'ENERGY22_DRY_SIMPLE_CROP_V1'",
+        "new": "'ENERGY22_INSTANTANEOUS_WET_SIMPLE_CROP_V1'",
+        "count": 1
+      }
+    ]
+  },
+  "original_project.py": {
+    "base": "8bbe16b51e120527b56809f884e9ebe76083215b",
+    "original_path": "app/soil_energy21/original_project.py",
+    "original_sha256": "b7e5be7e3e4ff09df09186c7dff3fe66f5daf1dc855191ac5dda843ddce5aa90",
+    "generated_sha256": "c0ed638279033ca8d78f1c4c649552fe897c02e313b78c8de2469ab609cd09bc",
+    "complete_inverse": true,
+    "changes": [
+      {
+        "old": "energy21",
+        "new": "energy22",
+        "count": 12
+      },
+      {
+        "old": "Energy21",
+        "new": "Energy22",
+        "count": 8
+      },
+      {
+        "old": "ENERGY21",
+        "new": "ENERGY22",
+        "count": 2
+      },
+      {
+        "old": "S5EC2101",
+        "new": "S5IC2201",
+        "count": 1
+      },
+      {
+        "old": "MODEL='original-daily-simple-crop-dry-massless-energy22-v1'",
+        "new": "MODEL='original-daily-simple-crop-instantaneous-interception-energy22-v1'",
+        "count": 1
+      },
+      {
+        "old": "'ENERGY22_DRY_SIMPLE_CROP_V1'",
+        "new": "'ENERGY22_INSTANTANEOUS_WET_SIMPLE_CROP_V1'",
+        "count": 1
+      },
+      {
+        "old": "    lines=forcing.read_text",
+        "new": "    if inputs.one(text,'SWRAIN',r'[+-]?\\d+')!='0':raise ValueError('Energy22 requires daily original rainfall mode0')\n    lines=forcing.read_text",
+        "count": 1
+      },
+      {
+        "old": "    reused={};component_receipt=None;component_provenance=None\n    if components:\n        components=components.resolve();component_receipt=json.loads((components/'RESULT.json').read_bytes())\n        archive,archived_prefix,archived_receipt,component_provenance=component_archive(opt,H(compiler.read_bytes()))\n        assert (components/'RESULT.json').read_bytes()==archive.read(archived_prefix+'RESULT.json')\n        assert component_receipt['compiler_sha256']==H(compiler.read_bytes()) and component_receipt['optimization']==opt\n        for path in COMPONENT_PATHS:\n            assert component_receipt['sources'][path]==H((ROOT/path).read_bytes())\n            original=subprocess.check_output(['git','cat-file','blob',component_receipt['actual_source']+':'+path],cwd=ROOT)\n            # Git stores LF; the accepted Windows producer compiled CRLF bytes.\n            # Exact compiled-source identity above stays the archived byte hash.\n            assert original.replace(b'\\r\\n',b'\\n')==(ROOT/path).read_bytes().replace(b'\\r\\n',b'\\n')\n            for suffix in ('.o','.mod'):\n                name=Path(path).stem+suffix;body=(components/name).read_bytes();assert body==archive.read(archived_prefix+name)\n                (output/name).write_bytes(body);reused[name]=H(body)\n",
+        "new": "    from app.soil_energy22.components import recover\n    component_receipt=recover(output,opt,H(compiler.read_bytes()))\n    reused=component_receipt['objects'];component_provenance=component_receipt['provenance']\n    components=output\n",
+        "count": 1
+      },
+      {
+        "old": "    hydro,hydro_identity=hydraulic((parent/'headcalc.f90').read_bytes())",
+        "new": "    hydro,hydro_identity=hydraulic((parent/'headcalc.f90').read_bytes())\n    from app.soil_energy22.render_interception import source as corrected_meteo\n    meteo,meteo_identity=corrected_meteo();(output/'MOD_meteo.f90').write_bytes(meteo)",
+        "count": 1
+      },
+      {
+        "old": "output/'energy22_temperature.f90',output/'macropore.f90',output/'headcalc.f90']",
+        "new": "output/'energy22_temperature.f90',output/'macropore.f90',output/'headcalc.f90',output/'MOD_meteo.f90']",
+        "count": 1
+      },
+      {
+        "old": "('macropore.o','headcalc.o')",
+        "new": "('macropore.o','headcalc.o','MOD_meteo.o','meteo.o')",
+        "count": 1
+      },
+      {
+        "old": "output/'energy22_temperature.o',output/'macropore.o',output/'headcalc.o']",
+        "new": "output/'energy22_temperature.o',output/'macropore.o',output/'headcalc.o',output/'MOD_meteo.o']",
+        "count": 1
+      },
+      {
+        "old": "hydraulic_inverse=hydro_identity,",
+        "new": "hydraulic_inverse=hydro_identity,interception_routing_inverse=meteo_identity,corrected_original_units_compiled=1,",
+        "count": 1
+      }
+    ]
+  }
+}
