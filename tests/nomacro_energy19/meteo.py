@@ -45,7 +45,9 @@ def observe(body):
    if available:
     for a,b in zip(q[:9],old):assert abs(ex(a)-ex(b))<=D(128)*D(2)**-52*max(D(1),abs(ex(b)))
     for a,raw,area in zip(q[3:6],q[:3],[1.-f,f,1.-f]):assert abs(ex(a)-ex(raw)*ex(area))<=D(128)*D(2)**-52*max(D(1),abs(ex(a)))
-    assert q[6]==q[8] and all(x>0 for x in q[6:9]);assert q[5]>q[3] # pond replaces soil optics
+    assert q[6]==q[8] and all(x>0 for x in q[6:9])
+    # Actual no-shortwave control has equal soil/pond optics; never invent Q.
+    assert q[5]>=q[3] and ((q[5]>q[3])==(q[2]>q[0]))
    else:assert q==[0.]*10
    reports.append(dict(case=k,available=available,cover=f,current=q,actual_original=old if available else None))
   assert next(rows,None) is None
@@ -56,11 +58,12 @@ def run(output,opt):
  spec=importlib.util.spec_from_file_location('pm_inverse',ROOT/'tests/nomacro_energy19/render_pmdirect.py');p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p);rendered,inverse=p.render()
  path='src/process/mod_pmdirect_swetr0_process.f90';assert (ROOT/path).read_bytes().replace(b'\r\n',b'\n')==rendered
  source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip();original_body,identity=original();(output/'original_penman19.f90').write_text(original_body,encoding='utf8');(output/'ORIGINAL_SOURCE.json').write_text(json.dumps(identity,indent=2)+'\n',encoding='utf8')
+ (output/'PRODUCER.json').write_text(json.dumps(dict(actual_source=source,compiler_sha256=H(compiler.read_bytes()),optimization=opt,production_source_sha256=H(blob(source,path))),indent=2)+'\n',encoding='utf8')
  driver=(ROOT/'tests/nomacro_energy19/meteo_driver.f90').read_text(encoding='utf8');old_driver=re.sub(r'  ! QUERY19_BEGIN.*?  ! QUERY19_END\n','',driver,flags=re.S)
  old_driver=re.sub(r' use original_penman19,only:.*? use plant_interface,only:.*?\n','',old_driver,flags=re.S)
  baseline=output/'baseline';baseline.mkdir();(baseline/'mod_pmdirect_swetr0_process.f90').write_bytes(blob(BASE,path));(baseline/'old_caller.f90').write_text(old_driver,encoding='utf8')
  def command(cmd,cwd,label):
-  commands.append(cmd);q=subprocess.run(cmd,cwd=cwd,capture_output=True,timeout=40);(cwd/(label+'.stdout')).write_bytes(q.stdout);(cwd/(label+'.stderr')).write_bytes(q.stderr);assert q.returncode==0,(label,q.stdout,q.stderr)
+  commands.append(cmd);(output/'COMMANDS.json').write_text(json.dumps(commands,indent=2)+'\n',encoding='utf8');q=subprocess.run(cmd,cwd=cwd,capture_output=True,timeout=40);(cwd/(label+'.stdout')).write_bytes(q.stdout);(cwd/(label+'.stderr')).write_bytes(q.stderr);assert q.returncode==0,(label,q.stdout,q.stderr)
  command([str(compiler),*flags,'-J',str(baseline),'-c',str(baseline/'mod_pmdirect_swetr0_process.f90')],baseline,'old-production')
  command([str(compiler),'-O0',*flags[1:],'-I',str(baseline),'-c',str(baseline/'old_caller.f90')],baseline,'old-caller')
  binary=baseline/'driver.exe';command([str(compiler),*flags,str(baseline/'old_caller.o'),str(baseline/'mod_pmdirect_swetr0_process.o'),'-o',str(binary)],baseline,'old-link');command([str(binary)],baseline,'old-run')
