@@ -11,8 +11,11 @@ def expose(body):
  sections=[]
  for k in range(nsections):
   offset=20+40*k;name=body[offset:offset+8].rstrip(b'\0').decode('ascii');raw_size,raw_offset,reloc_offset=struct.unpack_from('<III',body,offset+16);relocs=struct.unpack_from('<H',body,offset+32)[0]
-  assert raw_offset+raw_size<=len(body) and reloc_offset+10*relocs<=len(body)
-  sections.append(dict(name=name,bytes=raw_size,sha256=H(body[raw_offset:raw_offset+raw_size]),relocations=relocs,relocations_sha256=H(body[reloc_offset:reloc_offset+10*relocs])))
+  characteristics=struct.unpack_from('<I',body,offset+36)[0]
+  if raw_size and raw_offset==0:assert characteristics&0x80;raw=b''
+  else:assert raw_offset+raw_size<=len(body);raw=body[raw_offset:raw_offset+raw_size]
+  assert reloc_offset+10*relocs<=len(body)
+  sections.append(dict(name=name,allocated_bytes=raw_size,stored_bytes=len(raw),sha256=H(raw),relocations=relocs,relocations_sha256=H(body[reloc_offset:reloc_offset+10*relocs])))
  modified=bytearray(body);changed=[];found=set();index=0
  while index<nsymbols:
   offset=symbol_offset+18*index;name=body[offset:offset+8]
