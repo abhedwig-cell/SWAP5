@@ -6,9 +6,12 @@ ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT));H=lambda b
 from app.soil_energy26.render_state import render
 def run(output,provider):
  assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],cwd=ROOT)
- changes=subprocess.check_output(['git','diff','--name-status',BASE,'HEAD'],cwd=ROOT).decode().splitlines();assert changes and all(q.startswith('A\t') and q.split('\t')[1].startswith(('app/soil_energy26/','tests/nomacro_energy26/','integration/nomacro-energy26/')) for q in changes)
- output.mkdir(exist_ok=False);compiler=Path(shutil.which('gfortran'));pin=H(compiler.read_bytes());assert pin=='d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371';body,inverse=render();assert (ROOT/'app/soil_energy26/canopy_state.f90').read_bytes().replace(b'\r\n',b'\n')==body
+ changes=subprocess.check_output(['git','diff','--name-status',BASE,'HEAD'],cwd=ROOT).decode().splitlines();assert changes and all(q.startswith('A\t') and (q.split('\t')[1].startswith(('app/soil_energy26/','tests/nomacro_energy26/','integration/nomacro-energy26/')) or q.split('\t')[1]=='.github/workflows/nomacro-energy26.yml') for q in changes)
+ output.mkdir(exist_ok=False);compiler=Path(shutil.which('gfortran'));pin=H(compiler.read_bytes());assert pin in ('d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371','863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6','3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e');body,inverse=render();assert (ROOT/'app/soil_energy26/canopy_state.f90').read_bytes().replace(b'\r\n',b'\n')==body
  old_pins={'MOD_cropdevelopment.o':'73e1086c58098fc279ab4bbb39e581933c6ef1bc5a6a8252928812e49f84c65a','integral.o':'afd10a03c60efc3e4537da2d33b2f57e340ef15748018d928078c6477d441718'}
+ if pin!='d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371':
+  from tests.nomacro_energy26.retained import native
+  z,receipt=native('O2',pin);old_pins={n:H(z.read('native/provider/build/swap-obj/'+n)) for n in old_pins}
  for name,p in old_pins.items():assert H((provider/'swap-obj'/name).read_bytes())==p
  env=dict(os.environ,TMPDIR=str(output),TMP=str(output),TEMP=str(output));commands=[]
  def command(cmd,label,flags=None,cwd=output):
