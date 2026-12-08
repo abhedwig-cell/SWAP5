@@ -28,7 +28,7 @@ def native(path):
     with zipfile.ZipFile(path) as z:return read_native(z.read('macro.bin'))
 def read(directory,forcing,output):
     execution=json.loads((directory/'EXECUTION.json').read_bytes());assert execution['status']=='EXECUTED_INDEPENDENT_QUALIFICATION_PENDING'
-    data=list(frames(directory/'original/energy08-trace.txt'));lines=(directory/'original/energy29-days.txt').read_text().splitlines()
+    data=list(frames(directory/'original/energy08-trace.txt'));lines=(directory/'original/energy30-days.txt').read_text().splitlines()
     assert len(lines)==2*execution['accepted_days'] and data
     cfg=forcing.read_text().splitlines();assert cfg[0]=='ENERGY30_ORIGINAL_DAY_SNOW_SOIL_V1' and cfg[4]=='0'
     prescribed={int(s.split()[0]):list(map(float,s.split()[1:])) for s in cfg[8:]}
