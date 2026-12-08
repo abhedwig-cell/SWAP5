@@ -1,15 +1,24 @@
 """Read actual complete native days and accepted flux history; no model calls."""
-import argparse,hashlib,json,math,sys,zipfile
+import argparse,hashlib,json,math,os,subprocess,sys,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'app/hybrid_water'))
 from native_inventory import read_native
 H=lambda b:hashlib.sha256(b).hexdigest()
-p=argparse.ArgumentParser();p.add_argument('--bundle',type=Path,required=True);p.add_argument('--run',type=Path,required=True);p.add_argument('--prefix',type=Path);p.add_argument('--source',type=Path,default=ROOT);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--bundle',type=Path,required=True);p.add_argument('--run',type=Path,required=True);p.add_argument('--prefix',type=Path);p.add_argument('--source',type=Path,default=ROOT);p.add_argument('--source-ref');p.add_argument('--observed-executable',type=Path);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
 meta=json.loads((a.bundle/'APPLICATION.json').read_text());result=json.loads((a.run/'RESULT.json').read_text());assert result['status']=='FULL_ORIGINAL_PERIOD_COMPLETED'and result['accepted_day']==meta['project']['complete_days']==481
 source_files=dict(meta['host_sources'])
 for row in meta['build']['compile']:source_files[row['source']]=row['source_sha256']
-for path,digest in source_files.items():assert H((a.source/path).read_bytes())==digest,path
-assert H(Path(meta['build']['executable']).read_bytes())==meta['build']['executable_sha256']
+if a.source_ref:
+ assert meta['build']['source_head']==a.source_ref and meta['host_source_head']==a.source_ref
+ names=list(source_files);env={**os.environ,'GIT_NO_LAZY_FETCH':'1'}
+ batch=subprocess.check_output(['git','cat-file','--batch'],input=('\n'.join(a.source_ref+':'+n for n in names)+'\n').encode(),cwd=ROOT,env=env);cursor=0
+ for name in names:
+  end=batch.index(b'\n',cursor);header=batch[cursor:end].decode().split();assert len(header)==3 and header[1]=='blob';size=int(header[2]);body=batch[end+1:end+1+size];cursor=end+2+size
+  assert hashlib.sha1(b'blob '+str(size).encode()+b'\0'+body).hexdigest()==header[0]and H(body)==source_files[name],name
+ assert cursor==len(batch)
+else:
+ for path,digest in source_files.items():assert H((a.source/path).read_bytes())==digest,path
+assert H((a.observed_executable or Path(meta['build']['executable'])).read_bytes())==meta['build']['executable_sha256']
 for path,digest in meta['project']['native_input_files'].items():assert H((a.bundle/'input/native-input'/path).read_bytes())==digest,path
 material=(a.bundle/'input/native-input/material.bin').read_bytes();rows=[json.loads(line)for line in(a.run/'daily.jsonl').read_text().splitlines()];assert len(rows)==481
 routes=list(result['day_routes']);prefix_days=0
