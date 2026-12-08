@@ -9,7 +9,7 @@ module mod_original_snow_energy28
  use mod_soil_energy08
  implicit none
  private
- public::seed28,snow28,step28,finish28,native28,precheck_native28
+ public::seed28,snow28,step28,finish28,native28,precheck_native28,pending_native_probe28
  type accepted28_t
   logical::ready=.false.
   integer::days=0
@@ -32,7 +32,7 @@ module mod_original_snow_energy28
  type(snow_caloric18_inputs_t),save::caloric
  real(real128),save::elapsed=0,soil_in=0,top_water=0,soil_start=0
  real(real64),allocatable,save::step_water(:),step_temperature(:)
- integer,save::steps=0,trace=0,diagnostic_late_day=0
+ integer,save::steps=0,trace=0,diagnostic_late_day=0,diagnostic_pending_day=0
  contains
  subroutine configure28()
   character(2048)::path
@@ -84,6 +84,11 @@ module mod_original_snow_energy28
   if(ios==0.and.len_trim(header)>0)then
    read(header,*,iostat=ios)diagnostic_late_day
    if(ios/=0.or.diagnostic_late_day<1.or.diagnostic_late_day>n)error stop 'E28 invalid diagnostic day'
+  endif
+  call get_environment_variable('SWAP5_ENERGY28_PROBE_PENDING_DAY',header,status=ios)
+  if(ios==0.and.len_trim(header)>0)then
+   read(header,*,iostat=ios)diagnostic_pending_day
+   if(ios/=0.or.diagnostic_pending_day<1.or.diagnostic_pending_day>n)error stop 'E28 invalid pending diagnostic day'
   endif
  end subroutine
 
@@ -146,6 +151,7 @@ module mod_original_snow_energy28
   if(t1900/=accepted%clock.or.ssnow/=accepted%snow.or.slw/=accepted%liquid)error stop 'E28 prior Snow/clock join'
   day=accepted%days+1
   if(day>size(heats))error stop 'E28 missing daily forcing'
+  if(day==diagnostic_late_day)call diagnostic_snapshot28('energy28-accepted-before.bin')
   ! First application excludes rain, sublimation, other surface sources/stores.
   if(any([gsnow,snrai,peva,empreva,epond,pond,runon,nraidt,nird]/=0d0))error stop 'E28 first surface domain'
   parameters%suppress_sublimation=swsublim;parameters%melt_coefficient=snowcoef
@@ -239,7 +245,10 @@ module mod_original_snow_energy28
    clock,prior%snow_water_storage,prior%liquid_water_storage,ssnow,slw,phase%ice_melt_cm,phase%liquid_export_cm, &
    real(top_water,real64),real(elapsed,real64),caloric_candidate%external_heat_j_m2
   flush(trace)
-  if(.not.s%admissible)error stop 'E28 late Snow caloric refusal after actual thermal work'
+  if(.not.s%admissible)then
+   if(accepted%days+1==diagnostic_late_day)call diagnostic_snapshot28('energy28-accepted-after.bin')
+   error stop 'E28 late Snow caloric refusal after actual thermal work'
+  endif
   if(s%observed_state%snow_water_storage/=ssnow.or.s%observed_state%liquid_water_storage/=slw)error stop 'E28 caloric observation join'
   call physical_stock28(step_water,step_temperature,soil_final)
   snow_final=-333580.0_real128*real(10d0*(ssnow-slw),real128)/10000
@@ -258,6 +267,25 @@ module mod_original_snow_energy28
   candidate%soil_external=candidate%soil_external+soil_in;candidate%snow_external=candidate%snow_external+snow_heat
   accepted=candidate;pending=.false.
  end subroutine
+
+ subroutine diagnostic_snapshot28(filename)
+  character(*),intent(in)::filename
+  character(:),allocatable::body
+  integer::u,n
+  ! Defined semantic owner bytes only, in the same order as the native suffix;
+  ! excludes allocation descriptors, addresses, pending work and legacy scratch.
+  n=size(accepted%water)
+  body='S5SE2801'//binding//transfer(n,repeat(' ',4))//transfer(accepted%days,repeat(' ',4))// &
+   transfer([accepted%origin,accepted%clock,accepted%snow,accepted%liquid],repeat(' ',32))// &
+   transfer([accepted%soil_origin,accepted%snow_origin,accepted%soil_external,accepted%snow_external],repeat(' ',64))// &
+   transfer(accepted%water,repeat(' ',8*n))//transfer(accepted%temperature,repeat(' ',8*n))
+  open(newunit=u,file=filename,status='new',access='stream',form='unformatted',action='write')
+  write(u)body;close(u)
+ end subroutine
+
+ logical function pending_native_probe28()result(selected)
+  selected=pending.and.accepted%days+1==diagnostic_pending_day
+ end function
 
  subroutine precheck_native28(clock)
   real(real64),intent(in)::clock

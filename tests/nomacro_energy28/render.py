@@ -31,9 +31,9 @@ def temperature(body):
        ' call step28(r,result,t1900,dt,status)\n if(status/=0)then\n  trial_status=status;exit thermal_trial\n end if\n tsoil(1:numnod)=result%temperature',1)])
 def swap(body):
     return transform(body,[
-      ('use MOD_snow,            only: snow','use MOD_snow,            only: snow\nuse mod_original_snow_energy28,only:snow28,finish28',1),
+      ('use MOD_snow,            only: snow','use MOD_snow,            only: snow\nuse mod_original_snow_energy28,only:snow28,finish28,pending_native_probe28',1),
       ('if (swsnow == 1 .AND. flDayStart) call Snow(2, tsoil(1), tav, epond, peva, empreva)',
-       'if (swsnow == 1 .AND. flDayStart) call snow28(tsoil(1), tav, epond, peva, empreva)',1),
+       'if (swsnow == 1 .AND. flDayStart) then\n       call snow28(tsoil(1), tav, epond, peva, empreva)\n       if(pending_native_probe28())call hybrid_macro_checkpoint(.false.,t1900,dtold,sicact)\n      end if',1),
       ('      call TimeControl(3)','      call TimeControl(3)\n      if(flDayEnd)call finish28(t1900)',1)])
 def main(body):
     return transform(body,[

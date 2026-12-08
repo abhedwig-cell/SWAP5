@@ -16,7 +16,7 @@ def binding_for(bundle,case,forcing):
         donor_sha256=meta['donor_sha256'],kernel_sha256=meta['kernel_sha256']),
       energy_model='original-daily-isothermal-snow-warm-soil-energy28-v1',forcing_sha256=H(forcing.read_bytes()))
     return identity
-def run(bundle,case,forcing,output,days,restart=None,restart_day=0,*,probe_late_day=0):
+def run(bundle,case,forcing,output,days,restart=None,restart_day=0,*,probe_late_day=0,probe_pending_day=0):
     assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],cwd=ROOT)
     identity=binding_for(bundle,case,forcing)
     output.mkdir(exist_ok=False)
@@ -26,7 +26,8 @@ def run(bundle,case,forcing,output,days,restart=None,restart_day=0,*,probe_late_
         origin=output/'origin';receipt=host.verify_checkpoint(restart,restart_day,identity,origin)
     env=dict(SWAP5_ENERGY08='1',SWAP5_ENERGY16='0',SWAP5_ENERGY08_CONFIG=str(forcing),
       SWAP5_ENERGY28_CONFIG=str(forcing),SWAP5_ENERGY28_BINDING=H(json.dumps(identity,sort_keys=True,separators=(',',':')).encode()),
-      SWAP5_ENERGY28_PROBE_LATE_DAY=str(probe_late_day) if probe_late_day else '')
+      SWAP5_ENERGY28_PROBE_LATE_DAY=str(probe_late_day) if probe_late_day else '',
+      SWAP5_ENERGY28_PROBE_PENDING_DAY=str(probe_pending_day) if probe_pending_day else '')
     previous={k:os.environ.get(k) for k in env};os.environ.update(env)
     rows=[];start=time.monotonic()
     try:
