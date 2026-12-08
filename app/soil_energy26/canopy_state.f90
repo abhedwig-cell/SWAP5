@@ -13,11 +13,11 @@ module mod_canopy_state24
 
  integer,parameter,public::E26_EXPORT=2605,EXPORT26_LIQUID=1,EXPORT26_CAPACITY=1,EXPORT26_HARVEST=2
  type,public::canopy_export26_trial
-  integer::kind=0,policy=0,generation=-1,heat_sequence=-1
+  integer::kind=0,policy=0,generation=-1,heat_sequence=-1,epoch=-1
   real(real64)::time=0d0,stock0=0d0,stock_seen=0d0,loss=0d0,temperature=0d0,heat=0d0
   logical::delayed=.false.
  end type
- integer,save::export_policy26=0,export_generation26=0
+ integer,save::export_policy26=0,export_generation26=0,export_epoch26=0
  logical,save::export_pending26=.false.
  type(canopy_export26_trial),save::staged_export26=canopy_export26_trial()
  public::configure_export26,bind_export_stock26,prepare_export26,commit_export26,stage_export26,finish_export26,snapshot_export26
@@ -34,6 +34,7 @@ contains
   else
    accepted_temperature=initial;initialized=.true.
   endif
+  if(.not.configured.or.any(bounds/=range))export_epoch26=export_epoch26+1
   bounds=range;configured=.true.;status=0
  end subroutine
 
@@ -95,6 +96,7 @@ contains
     if(candidate<bounds(1).or.candidate>bounds(2))return
    endif
    accepted_temperature=candidate;initialized=.true.;stock_known=.false.;status=0
+   export_epoch26=export_epoch26+1
   else
    if(.not.initialized.or..not.configured)return
    write(unit,iostat=ios)accepted_temperature
@@ -107,6 +109,7 @@ contains
   integer,intent(out)::status
   status=E26_EXPORT
   if(pending.or.export_pending26.or.policy/=EXPORT26_LIQUID)return
+  if(export_policy26/=policy)export_epoch26=export_epoch26+1
   export_policy26=policy;status=0
  end subroutine
 
@@ -123,7 +126,7 @@ contains
   else
    ! An explicit observation after original initialization/native restoration;
    ! never a way to overwrite an already owned, changed physical stock.
-   accepted_stock=stock;stock_known=.true.
+   accepted_stock=stock;stock_known=.true.;export_epoch26=export_epoch26+1
   endif
   status=0
  end subroutine
@@ -158,7 +161,7 @@ contains
   if(.not.initialized.or..not.configured.or..not.stock_known.or.pending)return
   if(export_pending26.neqv.allow_pending)return
   if(export_policy26/=EXPORT26_LIQUID.or.trial%policy/=EXPORT26_LIQUID)return
-  if(trial%generation/=export_generation26.or.trial%heat_sequence/=sequence)return
+  if(trial%generation/=export_generation26.or.trial%heat_sequence/=sequence.or.trial%epoch/=export_epoch26)return
   if(any(.not.ieee_is_finite([trial%time,trial%stock0,trial%stock_seen,trial%loss,trial%temperature,trial%heat])))return
   if(any(.not.ieee_is_finite([accepted_stock,accepted_temperature])))return
   if(trial%stock0/=accepted_stock.or.trial%temperature/=accepted_temperature)return
@@ -199,7 +202,7 @@ contains
   q=real(4.18d0,real128)*real(loss,real128)*real(accepted_temperature,real128)
   if(.not.ieee_is_finite(q).or.abs(q)>real(huge(1d0),real128))return
   candidate%kind=kind;candidate%policy=export_policy26
-  candidate%generation=export_generation26;candidate%heat_sequence=sequence
+  candidate%generation=export_generation26;candidate%heat_sequence=sequence;candidate%epoch=export_epoch26
   candidate%time=time;candidate%stock0=accepted_stock;candidate%stock_seen=current_stock
   candidate%loss=loss;candidate%temperature=accepted_temperature;candidate%heat=real(q,real64)
   candidate%delayed=kind==EXPORT26_HARVEST.and.loss>0d0
@@ -253,8 +256,8 @@ contains
   ! Canonical semantic owner snapshot, not compiler padding or every B1 byte.
   write(unit)accepted_temperature,bounds,accepted_stock,observed
   write(unit)initialized,configured,stock_known,pending,sequence
-  write(unit)export_policy26,export_generation26,export_pending26
-  write(unit)staged_export26%kind,staged_export26%policy,staged_export26%generation,staged_export26%heat_sequence
+  write(unit)export_policy26,export_generation26,export_pending26,export_epoch26
+  write(unit)staged_export26%kind,staged_export26%policy,staged_export26%generation,staged_export26%heat_sequence,staged_export26%epoch
   write(unit)staged_export26%time,staged_export26%stock0,staged_export26%stock_seen,staged_export26%loss,staged_export26%temperature,staged_export26%heat
   write(unit)staged_export26%delayed
  end subroutine

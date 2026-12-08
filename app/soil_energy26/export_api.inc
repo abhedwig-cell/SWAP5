@@ -4,6 +4,7 @@
   integer,intent(out)::status
   status=E26_EXPORT
   if(pending.or.export_pending26.or.policy/=EXPORT26_LIQUID)return
+  if(export_policy26/=policy)export_epoch26=export_epoch26+1
   export_policy26=policy;status=0
  end subroutine
 
@@ -20,7 +21,7 @@
   else
    ! An explicit observation after original initialization/native restoration;
    ! never a way to overwrite an already owned, changed physical stock.
-   accepted_stock=stock;stock_known=.true.
+   accepted_stock=stock;stock_known=.true.;export_epoch26=export_epoch26+1
   endif
   status=0
  end subroutine
@@ -55,7 +56,7 @@
   if(.not.initialized.or..not.configured.or..not.stock_known.or.pending)return
   if(export_pending26.neqv.allow_pending)return
   if(export_policy26/=EXPORT26_LIQUID.or.trial%policy/=EXPORT26_LIQUID)return
-  if(trial%generation/=export_generation26.or.trial%heat_sequence/=sequence)return
+  if(trial%generation/=export_generation26.or.trial%heat_sequence/=sequence.or.trial%epoch/=export_epoch26)return
   if(any(.not.ieee_is_finite([trial%time,trial%stock0,trial%stock_seen,trial%loss,trial%temperature,trial%heat])))return
   if(any(.not.ieee_is_finite([accepted_stock,accepted_temperature])))return
   if(trial%stock0/=accepted_stock.or.trial%temperature/=accepted_temperature)return
@@ -96,7 +97,7 @@
   q=real(4.18d0,real128)*real(loss,real128)*real(accepted_temperature,real128)
   if(.not.ieee_is_finite(q).or.abs(q)>real(huge(1d0),real128))return
   candidate%kind=kind;candidate%policy=export_policy26
-  candidate%generation=export_generation26;candidate%heat_sequence=sequence
+  candidate%generation=export_generation26;candidate%heat_sequence=sequence;candidate%epoch=export_epoch26
   candidate%time=time;candidate%stock0=accepted_stock;candidate%stock_seen=current_stock
   candidate%loss=loss;candidate%temperature=accepted_temperature;candidate%heat=real(q,real64)
   candidate%delayed=kind==EXPORT26_HARVEST.and.loss>0d0
@@ -150,8 +151,8 @@
   ! Canonical semantic owner snapshot, not compiler padding or every B1 byte.
   write(unit)accepted_temperature,bounds,accepted_stock,observed
   write(unit)initialized,configured,stock_known,pending,sequence
-  write(unit)export_policy26,export_generation26,export_pending26
-  write(unit)staged_export26%kind,staged_export26%policy,staged_export26%generation,staged_export26%heat_sequence
+  write(unit)export_policy26,export_generation26,export_pending26,export_epoch26
+  write(unit)staged_export26%kind,staged_export26%policy,staged_export26%generation,staged_export26%heat_sequence,staged_export26%epoch
   write(unit)staged_export26%time,staged_export26%stock0,staged_export26%stock_seen,staged_export26%loss,staged_export26%temperature,staged_export26%heat
   write(unit)staged_export26%delayed
  end subroutine
