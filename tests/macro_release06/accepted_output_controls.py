@@ -8,8 +8,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path[:0]=[str(ROOT/'tests/macro_integration05'),str(ROOT/'tests/macro_core')]
 from composition import fixture
 H=lambda b:hashlib.sha256(b).hexdigest()
-p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);a=p.parse_args()
-build=a.root/f'macro-release06-{a.opt}/accepted-output-controls007';out=a.root/f'macro-release06-evidence/accepted-output-controls007-{a.opt}'
+p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--label',default='008');a=p.parse_args()
+build=a.root/f'macro-release06-{a.opt}/accepted-output-controls{a.label}';out=a.root/f'macro-release06-evidence/accepted-output-controls{a.label}-{a.opt}'
 build.mkdir();out.mkdir();prior=json.loads((a.root/f'macro-release06-{a.opt}/build006/native-build/BUILD.json').read_text())
 body=fixture();include=(ROOT/'tests/macro_core/bootstrap_probe.inc').read_text()
 def change(old,new,count=1):
@@ -22,7 +22,11 @@ include=include.replace("      call app%copy_committed_for_crop(1,actual,st);cal
 include=include.replace("    call require(abs(outputs(1)%mass%residual)<=1d-9,'bootstrap hard mass')","    call require(allocated(outputs(1)%accepted_water_flux_substeps),'committed macro publishes existing accepted fluxes')\n    call require(abs(outputs(1)%mass%residual)<=1d-9,'bootstrap hard mass')")
 include=include.replace("      if(trim(action)=='incumbent')then\n        call require(st==0", "      call require(.not.allocated(outputs(1)%accepted_water_flux_substeps),'macro-off output remains absent')\n      if(trim(action)=='incumbent')then\n        call require(st==0")
 change('contains\n','contains\n'+include+'\n');source=build/'accepted_output_controls.f90';source.write_text(body)
-compiler=prior['compile'][0]['command']['argv'][0];roots=sorted({Path(x['object']).parent for x in prior['compile']});flags=[x for x in prior['flags']if not x.startswith(('-I','-J'))]+['-I'+str(build),'-J'+str(build)]+['-I'+str(x)for x in roots];env={**os.environ,'PATH':str(Path(compiler).parent)+os.pathsep+os.environ.get('PATH','')}
+compiler=prior['compile'][0]['command']['argv'][0]
+# Current providers compiled later in the topological closure must precede
+# predecessor module images. A mere lexical directory sort selects stale ABI.
+roots=list(dict.fromkeys(Path(x['object']).parent for x in reversed(prior['compile'])))
+flags=[x for x in prior['flags']if not x.startswith(('-I','-J'))]+['-I'+str(build),'-J'+str(build)]+['-I'+str(x)for x in roots];env={**os.environ,'PATH':str(Path(compiler).parent)+os.pathsep+os.environ.get('PATH','')}
 r=dict(scope='Existing two-cell v5 module/application verification, accepted-output isolation and stricter one-Newton rollback/direct smaller retry; not independent historical field data.',source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),optimization=a.opt,compiler_sha256=prior['compiler_sha256'],generated_source_sha256=H(source.read_bytes()),fixture_source_sha256=H((ROOT/'tests/macro_core/priority04_core_case.f90').read_bytes()),include_sha256=H((ROOT/'tests/macro_core/bootstrap_probe.inc').read_bytes()),objects=[],commands=[],complete=False)
 def persist():(out/'RESULT.json').write_text(json.dumps(r,indent=2)+'\n')
 def command(argv,limit=20):
