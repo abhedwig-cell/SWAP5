@@ -85,5 +85,43 @@ dependency. Release those exact protections after final portable/custody work.
 Next: current source/doc inverse, strict docs and targeted four-host science,
 independent original HTTP artifact reading, whole actual C/genuineS/M code and
 formal metadata admission. Do not repeat successful local primary days.
+
+## First portability and targeted continuation
+
+SCI d4ec67033fae4d890c4c84071e82d4e01208dd44/run47978673977 is terminalfailure,
+not an all-green workflow. Windows O0/O2 jobs147182364618/147182364311 succeed,
+including19636 full and5000 exact cold frames each. Original HTTPs16130449468
+(103528805bytes, SHA2d766c3f211426dc238e43184b1b8e123a1191aa7724d34f733ff7b23094fc77)
+and16131701520(103235573bytes,SHA5a7047b9cec11b9c4b37274c6d0af4f0800a6c1f5a506f94e052f53d5e04c8a6)
+are physically downloaded and must enter final custody once.
+
+Ubuntu O0/O2 jobs147182364757/147182364669 pass component/state/meteo/water,
+then fail launching the copied kernel: copyfile dropped executable metadata.
+Those originals16130878613/16132180977 and original logs are exactly retained
+in recovery data1d0fbd051c98edc3dcac118ddc3655b250039b7a,
+RAW/ENERGY17_PORTABILITY_RECOVERY01.zip:17116341bytes9members, SHA
+765244ec0e450c10bb20f48f56549ce805b105c01137ad9555bb9dfa7c8a5083.
+Neither Ubuntu native model day completed; preserve those failure roles.
+
+369a494f replaces exactly the kernel transfer with copy2; no changed bytes or
+relaxed guards. Source b1479fa2 additionally closes a real original loophole:
+clear last numerical scratch at each HeadCalc entry and refuse exhausted
+minimum steps instead of original unconverged continuation. No physical/PDE
+equation or convergence bound changes. Both original complete Windows workers
+have zero unconverged warning hits; preservation.py checks exact normal-path
+source insertions and leaves original actors intact.
+
+Local current3562009d8a700d77998114f12ba51ef6f8b31070 copy-mode-v2 O0/O2
+prove current actual build/copy/OS launch with kernel bytes exactly equal to
+original parent and zero model periods. EOF nonzero is intentional launch-only,
+not a numerical PASS. minimum-v1 O0/O2 wrap one actual production HeadCalc call
+with labelled maxit0/minimum flags; both execute the real new refusal before
+any accepted thermal frame/day. The normal compiled bundles stay unchanged.
+
+The follow-up workflow is Ubuntu-only, reuses only completed immutable groups
+from recovery data, and runs missing native/cold, actual adapter rollback and
+the new minimum-step refusal. Do not repeat successful Windows model periods.
+SCI source and actual follow-up run still need recording after trigger, followed
+by independent original HTTP reading, final raw custody and actual admission.
 No original-project pond route may be enabled without evolving persisted pond
 temperature and exact cold/retry proof. SWTILL1/SWBOTB9 remains excluded.

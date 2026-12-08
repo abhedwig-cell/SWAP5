@@ -1,4 +1,4 @@
-name: Nonmacro finite pond full energy water closure and rollback
+name: Nonmacro finite pond missing Ubuntu native qualification
 on:
   push:
     branches: [codex/nomacro-energy17-science]
@@ -20,11 +20,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   energy:
-    name: Pond energy ${{ matrix.os }} ${{ matrix.opt }}
+    name: Pond native continuation ${{ matrix.os }} ${{ matrix.opt }}
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, ubuntu-26.04]
+        os: [ubuntu-26.04]
         opt: [O0, O2]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
@@ -45,20 +45,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - uses: fortran-lang/setup-fortran@v1
-        if: runner.os == 'Windows'
-        with:
-          compiler: gcc
-          version: '15'
       - name: Fetch exact admitted parent metadata and compatible original objects
-        run: git fetch --no-tags --filter=blob:none --depth=1 origin 4881f3a5eb56626963c5e108d02fd968b4c7e4df b15c2e3ee589b7137a8676d6edcdbbfd29bb0d5d f8fbe82c8df0cee9f5de513f69e6e169a108428a
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 4881f3a5eb56626963c5e108d02fd968b4c7e4df b15c2e3ee589b7137a8676d6edcdbbfd29bb0d5d f8fbe82c8df0cee9f5de513f69e6e169a108428a 1d0fbd051c98edc3dcac118ddc3655b250039b7a d4ec67033fae4d890c4c84071e82d4e01208dd44
       - name: Actual finite pond energy original Newton closure rollback and full native cold
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/energy17" -ErrorAction Stop
           python -B tests/nomacro_energy17/source.py --output "$env:RUNNER_TEMP/energy17/SOURCE.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -B tests/nomacro_energy17/portable.py --provider-energy12 --opt ${{ matrix.opt }} --output "$env:RUNNER_TEMP/energy17/qualification"
+          python -B tests/nomacro_energy17/resume_ubuntu.py --opt ${{ matrix.opt }} --output "$env:RUNNER_TEMP/energy17/qualification"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         if: always()
