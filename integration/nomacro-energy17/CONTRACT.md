@@ -60,6 +60,19 @@ future pond temperatures as a substitute for that evolving state. E16/default
 routes, original native formats and their closed owners remain unchanged;
 a new optional pond codec has its own identity and explicit admission.
 
+The compact pond-state owner holds only initialized/depth/temperature, with
+temperature exactly0 for an empty water store. Its trial uses the actual prior
+state as the initial thermal donor and requires the actual hydrological V0 to
+equal the owned prior depth exactly. It returns a separate candidate, so a failed
+trial cannot publish a changed committed pond state. A new byte-level codec is
+canonical little-endian:8-byte model magic S5PE1701, IEEE754 depth and temperature,
+and CRC32 of the first24bytes. Total28bytes. Unknown magic, length, checksum,
+nonfinite/negative properties, nonzero empty-store heat state or a foreign
+expected hydrological depth are refused. Decode into a candidate only after
+all checks; input bytes remain untouched. Outer original checkpoint time and
+full physical-input/build binding remain required and are not replaced by CRC.
+This component codec alone is not proof of original-project native admission.
+
 ## Qualification and completion
 
 First persist physical implementation and small driver before local O0/O2.
