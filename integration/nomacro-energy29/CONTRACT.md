@@ -92,3 +92,31 @@ Affected architecture invariants:3,4,5,7,9,13,21,23,25,26,29. Expected effect:
 explicit bounded interface ownership and qualification; no shared-kernel or
 native-registry rewrite. Universal private water/crop rollback and global
 historical scientific equivalence remain NOT_QUALIFIED.
+
+## Actual bounded native result
+
+Source32c7c8c6ccf08a48a7abd6c8c43d2b9f2bb91e0a / run48177005121 passes
+all four native GNU15.2 Windows/Ubuntu O0/O2 jobs. Original HTTP bytes were
+independently read at reader7eff043135ac5386de8ebe7e27a01f7c4bf7f8b1.
+Each context checks87 actual linked objects and681 original imported files,
+892 Windows or1236 Ubuntu exact retained water/event packets. Only six new
+compiler invocations per context build the owner, four callers and link; no
+old provider unit, kernel or qualified primary period is replayed.
+
+The first active contact supplies200.148 J/cm2 from soil to snow with fixed
+zero atmospheric heat. Maximum cell residual2.00717e-13 J/cm2 and complete
+native-origin cumulative residual2.4998645934161161e-10 J/cm2 pass the unchanged
+1e-9 limit. Full result.end and macro.bin are exact for hot/cold and retry.
+Five actual live refusal roles and five actual native decoder roles pass,
+including an active-contact late refusal preserving accepted owner bytes.
+An independent per-profile affine reference chooses the manufactured initial
+temperature before production; different old adaptive time grids are not
+silently treated as one control. Subsequent true water/event packets match
+their corresponding original reference exactly. Inactive bottom reservoir
+temperature changes with the new profile, but its conductance is exactly zero.
+
+This qualifies only the declared manufactured interface. It does not show a
+legacy B1 numerical heat defect, same-process rollback of every donor scratch
+array, nonzero-contact field realism, freezing/phase equilibrium, arbitrary
+snowforcing or general historical scientific equivalence. Canonical code
+admission remains pending, separately from this bounded scientific result.
