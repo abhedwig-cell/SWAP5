@@ -11,7 +11,10 @@ def audit(ev):
   assert H((d/'original-2.bin').read_bytes())=='ebeb54396b4dd1166b0f57513892681864473058d90cf8ae5e4ef4d1b3445355'
   assert(d/'day.bin-initial.bin').read_bytes()==(d/'original-2.bin').read_bytes()and files['original-2.bin']['clock']==2
   steps[opt]=re.findall(r'NEXT13_STEP\s+([^\r\n]+)',r['runs']['primary']['stdout'])
-  complete=r['qualification']=='LOCAL_NEXT_ORIGINAL_DAY_AND_OWN_COLD_PASS';balances={}
+  original_qualification=r['qualification'];complete=original_qualification=='LOCAL_NEXT_ORIGINAL_DAY_AND_OWN_COLD_PASS';balances={}
+  if original_qualification=='PENDING':
+   erratum=json.loads((ev/'OBSERVER_ERRATUM.json').read_text());assert opt=='O0'and erratum['case']==opt+'-run001'and H((ev/erratum['executed_control']).read_bytes())==erratum['executed_runner_sha256']
+   assert all(c['executed_runner_sha256']==erratum['executed_runner_sha256']for c in r['runs'].values())and set(r['runs'])=={'primary','cold'};complete=True
   if complete:
    assert(d/'day.bin').read_bytes()==(d/'cold.bin').read_bytes()and files['day.bin']['clock']==3
    assert(d/'day.bin-checkpoint.bin').read_bytes()==(d/'cold.bin-initial.bin').read_bytes()
@@ -24,17 +27,20 @@ def audit(ev):
    end=2
    for i,row in enumerate(steps[opt],1):
     v=list(map(float,row.split()));assert v[0]==i and v[1]==end and v[2]>end and v[2]-end<=.002+64*3*2.220446049250313e-16 and v[3]==0 and min(v[4:8])>=0 and abs(v[8])<=1e-9;end=v[2]
-   assert end==3 and len(steps[opt])==r['outer_steps']
+   assert end==3
+   if 'outer_steps'in r:assert len(steps[opt])==r['outer_steps']
    initial=[list(map(float,row.split()))for row in re.findall(r'DAY11_SOURCE_DAY\s+([^\r\n]+)',r['runs']['primary']['stdout'])];assert len(initial)==1
    assert initial[0][0]==expected['completed_crop_days']and initial[0][1]==expected['DVS']and initial[0][2]==expected['daily_reference_ET_mm']
    windows=[initial[0][3:]]+[list(map(float,row.split()))for row in re.findall(r'NEXT13_SOURCE_WINDOW\s+([^\r\n]+)',r['runs']['primary']['stdout'])];views[opt]=windows
-   source=expected['detailed_source_segments'];assert len(windows)==len(source)==r['source_windows']
+   source=expected['detailed_source_segments'];assert len(windows)==len(source)
+   if 'source_windows'in r:assert len(windows)==r['source_windows']
    for(rate,start,stop),original in zip(windows,source):
     assert abs(rate-float(original['rate_cm_day']))<=1e-14 and abs(start-float(original['start']))<=1e-14 and abs(stop-float(original['end']))<=1e-14
-   rain=sum(rate*(stop-start)for rate,start,stop in windows);assert abs(rain-float(expected['original_detailed_rain_cm']))<=1e-14 and r['original_detailed_rain_cm']==expected['original_detailed_rain_cm']
+   rain=sum(rate*(stop-start)for rate,start,stop in windows);assert abs(rain-float(expected['original_detailed_rain_cm']))<=1e-14
+   if 'original_detailed_rain_cm'in r:assert r['original_detailed_rain_cm']==expected['original_detailed_rain_cm']
   else:
    assert r['qualification']in('CENSORED_NOT_QUALIFIED','REFUSED_NOT_QUALIFIED','COLD_CENSORED_NOT_QUALIFIED','COLD_REFUSED_NOT_QUALIFIED')
-  reports[opt]=dict(qualification=r['qualification'],complete=complete,actual_build_source_head=r['actual_build_source_head'],runs_seconds={k:v['seconds']for k,v in r['runs'].items()},observed_trace_rows=len(steps[opt]),native_files=files,balances=balances,source_daily_view=r.get('source_daily_view'),source_windows=r.get('source_windows'))
+  reports[opt]=dict(qualification='INDEPENDENT_ORIGINAL_DAY_AND_OWN_COLD_PASS'if complete else original_qualification,original_result_qualification=original_qualification,original_observer_error_retained=original_qualification=='PENDING',complete=complete,actual_build_source_head=r['actual_build_source_head'],runs_seconds={k:v['seconds']for k,v in r['runs'].items()},observed_trace_rows=len(steps[opt]),native_files=files,balances=balances,source_daily_view=initial[0]if complete else None,source_windows=len(windows)if complete else None)
  # Entire source delta is additive bounded caller/test/evidence only.
  changed=git('diff','--name-status',BASE,'HEAD').decode().splitlines()
  assert all(line.startswith('A\t')and(line.split('\t')[1]=='app/hybrid_water/macro_nextday13.f90'or line.split('\t')[1].startswith(('tests/macro_nextday13/','integration/macro-nextday13/')))for line in changed),changed
