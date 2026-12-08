@@ -1,0 +1,60 @@
+name: Nonmacro Energy28 actual daily Snow soil complete energy
+on:
+  push:
+    branches: [codex/nomacro-energy28-science]
+permissions:
+  contents: read
+concurrency:
+  group: energy28-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /reference/
+            /tests/
+            /integration/nomacro-energy28/
+            /.github/workflows/nomacro-energy28.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Native compiler availability
+        shell: bash
+        run: gfortran --version
+      - name: Exact admitted source and retained per-host original objects
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin a1b92baadcd1df91963de3ce7c1afd7aa0061ab0 8539a2462579f317f682fd06612713daddde7133 9a801a7e0fcb687f9c561612b8551f6c002a53a1
+      - name: New application energy hot cold late refusal and clean retry
+        shell: bash
+        run: python tests/nomacro_energy28/portable.py --opt ${{ matrix.opt }} --output "${{ runner.temp }}/energy28"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ENERGY28-${{ matrix.os }}-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/energy28/SOURCE.json
+            ${{ runner.temp }}/energy28/RESULT.json
+            ${{ runner.temp }}/energy28/recovered/REUSED.json
+            ${{ runner.temp }}/energy28/scenario
+            ${{ runner.temp }}/energy28/build
+            ${{ runner.temp }}/energy28/suite
+          compression-level: 9
+          if-no-files-found: error
