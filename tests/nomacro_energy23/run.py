@@ -23,16 +23,24 @@ def original(opt,pin):
  if host!='Windows-local16':
   aid,sha=NATIVE[host,opt];body=z.read('audit/'+aid+'.zip');assert H(body)==sha;z=zipfile.ZipFile(io.BytesIO(body));assert z.testzip() is None;provenance['original_HTTP']=dict(artifact_id=aid,sha256=sha)
  return z,prefix,provenance
-def pin_source(path,pin):
- body=git('cat-file','blob',SCI22+':'+path);assert pin in {H(body),H(body.replace(b'\n',b'\r\n'))},path
- assert git('cat-file','blob',BASE+':'+path)==body,path
- assert (ROOT/path).read_bytes().replace(b'\r\n',b'\n')==body.replace(b'\r\n',b'\n'),path
+def validate_sources(meta):
+ # One real Git batch, preserving every exact source/compiled-byte check.
+ pins={}
+ for path,pin in [*meta['sources'].items(),*meta['runtime_sources'].items(),*meta['parent_BUILD']['identity']['kernel_sources']]:pins.setdefault(path,set()).add(pin)
+ requests=[ref+':'+path for path in pins for ref in (SCI22,BASE)]
+ response=subprocess.run(['git','cat-file','--batch'],input=('\n'.join(requests)+'\n').encode(),cwd=ROOT,capture_output=True,check=True).stdout;offset=0;bodies={}
+ for name in requests:
+  end=response.index(b'\n',offset);header=response[offset:end].split();assert len(header)==3 and header[1]==b'blob';size=int(header[2]);offset=end+1;body=response[offset:offset+size];offset+=size;assert response[offset:offset+1]==b'\n';offset+=1;bodies[name]=body
+ assert offset==len(response)
+ for path,compiled_pins in pins.items():
+  body=bodies[SCI22+':'+path];assert compiled_pins<={H(body),H(body.replace(b'\n',b'\r\n'))},path
+  assert bodies[BASE+':'+path]==body,path
+  assert (ROOT/path).read_bytes().replace(b'\r\n',b'\n')==body.replace(b'\r\n',b'\n'),path
+ return dict(source_paths=len(pins),real_Git_batch_calls=1,exact_compiled_source_pins_checked=True,original_producer_identity_preserved=True)
 def prepare(output,opt,consumer):
  output.mkdir(exist_ok=False);compiler=Path(shutil.which('gfortran'));pin=H(compiler.read_bytes());z,prefix,provenance=original(opt,pin);build_bytes=z.read(prefix+'energy/BUILD.json');meta=json.loads(build_bytes);assert meta['compiler_sha256']==pin and meta['optimization']==opt
  assert meta['actual_source']==('f6ce62d60bb37d234d597680d8745d212d7eb933' if HOSTS[pin]=='Windows-local16' else SCI22)
- for path,digest in meta['sources'].items():pin_source(path,digest)
- for path,digest in meta['runtime_sources'].items():pin_source(path,digest)
- for path,digest in meta['parent_BUILD']['identity']['kernel_sources']:pin_source(path,digest)
+ source_validation=validate_sources(meta)
  bundle=output/'producer';bundle.mkdir();(bundle/'BUILD.json').write_bytes(build_bytes);members={}
  for name,key in [('energy22-donor','donor_sha256'),('day_kernel','kernel_sha256')]:
   filename=name+('.exe' if os.name=='nt' else '');body=z.read(prefix+'energy/'+filename);assert H(body)==meta[key];p=bundle/filename;p.write_bytes(body)
@@ -50,6 +58,7 @@ def prepare(output,opt,consumer):
  forcing=output/'energy22.dat';forcing.write_bytes(z.read(prefix+'energy22.dat'));physical.preflight(case,forcing);assert H(forcing.read_bytes())==binding['energy_model']['forcing_sha256']
  project=physical.inputs.load(case,time_step_policy=meta['parent_BUILD']['identity']['time_step_policy'],original_output=True)
  association=dict(schema='SWAP5_ENERGY23_RUNTIME_GASH_CASE_ASSOCIATION_V1',consumer_source=consumer,physical_model=physical.MODEL,actual_compiled_producer=meta['actual_source'],original_producer_case=binding['case'],new_runtime_case=project.case,original_producer_BUILD_sha256=H(build_bytes),original_producer_binding_sha256=H(original_binding_bytes),original_archive=provenance,original_compiled_runtime_bytes=members,original_inputs=before,new_runtime_inputs=after,only_input_change='Exact single SWINTER1 to2 byte substitution; original Gash table and all other controlled source bytes literal',original_Gash_table_literal=True,original_water_reference_parent_is_producer_record_not_recompiled=True,compiler_executions=0,production_source_compiles=0,original_legacy_compiles=0,excluded_pair_actual_selections=0)
+ association['physical_source_validation']=source_validation
  new=copy.deepcopy(binding);new['case']=project.case;new['inputs']=after;new['case_association']=association
  (output/'PRODUCER_BINDING.json').write_bytes(original_binding_bytes);(output/'GASH_ASSOCIATION.json').write_text(json.dumps(association,indent=2)+'\n');(output/'GASH_BINDING.json').write_text(json.dumps(new,indent=2)+'\n');(output/'original-Braden-day1.zip').write_bytes(z.read(prefix+'full/accepted-column-1-day-1.zip'))
  return new,project,association
