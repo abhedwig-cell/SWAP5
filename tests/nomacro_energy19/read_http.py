@@ -1,7 +1,7 @@
 """Independent original HTTP byte reader; no compiler or model executions."""
 import argparse,hashlib,importlib.util,io,json,re,subprocess,zipfile
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2];SCI='f023bb9da6af24be7dfaa981907d931d55654a2e';H=lambda b:hashlib.sha256(b).hexdigest()
+ROOT=Path(__file__).resolve().parents[2];SCI='930cedfbecbe5e3c9998df853f30d0e572ccc4cb';H=lambda b:hashlib.sha256(b).hexdigest()
 def module(name):
  s=importlib.util.spec_from_file_location('energy19_'+name,ROOT/'tests/nomacro_energy19'/(name+'.py'));m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 def read(body,artifact_id,sha):
