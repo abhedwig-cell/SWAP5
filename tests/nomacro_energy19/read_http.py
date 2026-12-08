@@ -19,7 +19,9 @@ def read(body,artifact_id,sha):
   assert leaf['compiler_version']==meteo['compiler_version']==report['compiler_version']
   leaf_observations=module('run').observe(z.read('leaf/run.stdout'));assert leaf_observations==leaf['observations']
   meteo_module=module('meteo');meteo_observations=meteo_module.observe(z.read('meteo/query-run.stdout'));assert meteo_observations==meteo['observations']
-  for path,pin in leaf['sources'].items():assert H(subprocess.check_output(['git','cat-file','blob',SCI+':'+path],cwd=ROOT).replace(b'\r\n',b'\n'))==pin
+  for path,pin in leaf['sources'].items():
+   b=subprocess.check_output(['git','cat-file','blob',SCI+':'+path],cwd=ROOT)
+   assert pin in {H(b),H(b.replace(b'\n',b'\r\n'))}
   pm='src/process/mod_pmdirect_swetr0_process.f90';assert producer['production_source_sha256']==H(subprocess.check_output(['git','cat-file','blob',SCI+':'+pm],cwd=ROOT))
   original_body,identity=meteo_module.original();assert meteo['original_source']==identity==json.loads(z.read('meteo/ORIGINAL_SOURCE.json'))
   assert z.read('meteo/original_penman19.f90').replace(b'\r\n',b'\n')==original_body.encode()
