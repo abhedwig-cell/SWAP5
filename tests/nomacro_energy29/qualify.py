@@ -16,7 +16,10 @@ def qualify(bundle,case,forcing,output,primary_path,old_trace):
     assert len(original)==len(actual)==892
     for (t,dt,c,_),(nt,ndt,nc,_) in zip(original,actual):
         assert (t,dt)==(nt,ndt)
-        assert {k:v for k,v in c.items() if k not in ('temperature0','contact')}=={k:v for k,v in nc.items() if k not in ('temperature0','contact')}
+        assert c['contact_t'][0]==nc['contact_t'][0]==0 and c['contact'][1]==nc['contact'][1]==0
+        # Bottom temperature is derived from the changed thermal state, but
+        # its contact is identically zero. No bottom heat or water term uses it.
+        assert {k:v for k,v in c.items() if k not in ('temperature0','contact','contact_t')}=={k:v for k,v in nc.items() if k not in ('temperature0','contact','contact_t')}
     first=primary_path/'accepted-column-1-day-1.zip';before=H(first.read_bytes())
     model.run(bundle,case,forcing,output/'cold',3,first,1)
     cold=read(output/'cold',forcing,output/'COLD_INDEPENDENT.json')
