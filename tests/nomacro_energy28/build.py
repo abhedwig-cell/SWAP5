@@ -56,7 +56,7 @@ def build(recovered,case,output,opt):
     for source in PHYSICS:command([str(compiler),*flags,*includes,'-c',str(ROOT/source)],pathlib.Path(source).stem)
     generated=list(emitted['generated'])
     for late in ('headcalc.f90','swap.f90','swap_main.f90'):generated.remove(late)
-    generated+=['hybrid_step_budget.f90','headcalc.f90','swap.f90','swap_main.f90','original_temperature28.f90']
+    generated+=['hybrid_step_budget.f90','swap.f90','headcalc.f90','swap_main.f90','original_temperature28.f90']
     reused={}
     for name in generated:
         path=output/name;oldpath=parent/name
