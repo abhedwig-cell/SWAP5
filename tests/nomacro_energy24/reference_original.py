@@ -16,6 +16,7 @@ def reference():
  ('assert 0<=scalars[3]<=1 and scalars[1]==scalars[2]>=0','assert 0<=scalars[3]<=1 and scalars[1]>=0 and scalars[2]>=0',1),
  ('leaf=Ql+Hl*(Ta-Tl)+root+cl*I*Train-(E+Iv)*(latent+cv*Tl)','water_temperature=Tl if emerged else T0\n            canopy0=cl*S0*T0;canopy1=cl*S1*water_temperature;change=canopy1-canopy0\n            for reported_heat,expected_heat in [(U0,canopy0),(U1,canopy1),(DU,change)]:\n                assert abs(reported_heat-expected_heat)<=128*ex(2**-52)*max(D(1),abs(expected_heat))\n            carried_temperature=float(water_temperature)\n            leaf=Ql+Hl*(Ta-Tl)+root+cl*I*Train-(E+Iv)*(latent+cv*Tl)-change',1),
  ('whole=storage-external','whole=storage+change-external',1),
+ ('wet_active+=I>0;','wet_active+=I>0 or Iv>0 or S0>0 or S1>0;',1),
  ('and count and active and wet_active','and count and active and wet_active and stored',1),
  ('return dict(frames=count,','return dict(stored_canopy_frames=stored,filling_canopy_frames=filling,draining_canopy_frames=draining,initial_canopy_temperature=initial_temperature,final_canopy_temperature=carried_temperature,frames=count,',1)]
  generated,identity=transform(body,pairs,'Original independent 100-digit cell/soil/skin/root/leaf/whole inventories plus actual before/after-integral stocks and carried accepted canopy water temperature; no reported residual closes the ledger')
