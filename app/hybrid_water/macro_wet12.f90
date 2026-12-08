@@ -2,6 +2,10 @@ program macro_wet12
  use,intrinsic::iso_fortran_env,only:int64,real64
  use mod_fmr_macropore_public_input08
  use mod_fmr_macropore_day_forcing11
+ use mod_fmr_macropore_v5_input_mapping,only:mapped_v5_water_input_t,read_source_bound_v5_material
+ use mod_swap_detailed_rain_file_adapter
+ use mod_interception_source_window_runtime,only:initialize_interception_window
+ use mod_rutter_source_window_processor,only:rutter_source_restart_t
  use mod_fmr_production_application_bootstrap
  use mod_fmr_serialized_multiswap_runtime,only:fmr_serialized_column_result_t
  use mod_fmr_serialized_reference_backend,only:fmr_b110_physical_state_t,fmr_b110_physical_forcing_t
@@ -18,8 +22,11 @@ program macro_wet12
  type(fmr_b110_physical_forcing_t)::forcing
  type(kernel_committed_state_t)::owner,origin
  type(fmr_logical_column_t)::column
+ type(mapped_v5_water_input_t)::source_material
+ type(swap_detailed_rain_series_t)::source_rain
  class(transaction_state_t),allocatable::view
  character(2048)::directory,input,output
+ character(2048)::rain_paths(2)
  character(40)::mode,idword
  integer(int64)::material_id
  real(real64)::dt,t0,target,until,before,after,previous,total_in,total_out,next_time
@@ -45,6 +52,15 @@ program macro_wet12
   print *,'DAY11_ORIGINAL_INCOMPLETE_REFUSAL_PASS';stop
  endif
  call require(s==DAY11_OK,'source-window continuation proposal')
+ if(trim(mode)=='day')then
+  call require(t0>=1.002d0.and.t0<2d0,'one selected original wet day')
+  call read_source_bound_v5_material(trim(directory)//'/material.bin',material_id,source_material,s)
+  call require(s==0,'immutable source material for this process')
+  rain_paths=[trim(directory)//'/sources/andelst_rain.998',trim(directory)//'/sources/andelst_rain.999']
+  call read_swap_detailed_rain_files(rain_paths,source_material%values(1),source_material%values(1)+480d0, &
+   source_rain,s,clock_origin_t1900=source_material%values(1))
+  call require(s==SWAP_RAIN_FILE_OK,'immutable detailed rain for this process')
+ endif
  call require(trim(mode)=='prefix'.or.trim(mode)=='wet'.or.trim(mode)=='wet-two'.or. &
   trim(mode)=='cold'.or.trim(mode)=='reject'.or.trim(mode)=='direct'.or.trim(mode)=='day','bounded selected public mode')
  call initialize_column_context(config%tiles(1)%parameters%dz)
@@ -89,7 +105,7 @@ program macro_wet12
  endif
  do j=1,outer_limit
   if(trim(mode)=='day'.and.t0==until)then
-   call prepare_macro_day_forcing11(trim(directory),material_id,owner,forcing,until,s)
+   call advance_cached_source(s)
    if(s/=DAY11_OK)then
     call write_owner(trim(output)//'-retained.bin',owner)
     print *,'WET12_SOURCE_REFUSAL',s,t0
@@ -132,6 +148,37 @@ program macro_wet12
  print *,'WET12_INVENTORY',t0,before,after,total_in,total_out,after-before-total_in+total_out
  print *,'SOURCE_BOUND_WET12_PASS',trim(mode),j
 contains
+ subroutine advance_cached_source(status)
+  integer,intent(out)::status
+  type(rutter_source_restart_t)::history
+  real(real64)::finish,rate,amount,tolerance
+  integer(int64)::window_id
+  integer::local_status
+  logical::available
+  status=DAY11_INVALID
+  if(floor(t0)/=1)return
+  call owner%snapshot(view,available);if(.not.available)return
+  select type(q=>view)
+  class is(fmr_b110_physical_state_t)
+   if(.not.allocated(q%rutter))return
+   call q%rutter%export_restart(history,local_status);if(local_status/=0)return
+  class default
+   return
+  end select
+  if(history%source_progress%accepted_until/=t0)return
+  tolerance=64d0*epsilon(1d0)*max(1d0,abs(t0),abs(history%source_progress%t1))
+  if(abs(history%source_progress%t1-t0)>tolerance)return
+  if(history%source_progress%id>=huge(0_int64))return
+  window_id=history%source_progress%id+1
+  call source_rain%segment(t0,2d0,finish,rate,local_status)
+  if(local_status/=SWAP_RAIN_FILE_OK.or.finish<=t0)return
+  amount=rate*(finish-t0)
+  call initialize_interception_window(window_id,t0,finish,amount,forcing%rutter%source_window,local_status)
+  if(local_status/=0)return
+  forcing%boesten_evaporation%precipitation_rate_cm_per_day=rate
+  until=finish;status=DAY11_OK
+  print *,'WET12_SOURCE_WINDOW',rate,t0,finish
+ end subroutine
  subroutine require(condition,message)
   logical,intent(in)::condition
   character(*),intent(in)::message
