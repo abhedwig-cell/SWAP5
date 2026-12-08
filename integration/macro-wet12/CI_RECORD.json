@@ -1,0 +1,147 @@
+{
+  "qualification": "BOUNDED_UBUNTU_FULL_WET_DAY_AND_OWN_EXACT_COLD_PASS",
+  "actual_source_head": "57c604929f78a61d6dec499479ae449e56491755",
+  "actual_tree": "30f2c4ddc243487d67990d371d62f55837fb1c86",
+  "run_head": "c6605a1c21f3a4611c11791fb0f3be87c85799d1",
+  "event": "pull_request",
+  "selected_runs": [
+    {
+      "id": 48058291861,
+      "name": "Bounded macro full wet day12",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48058291782,
+      "name": "F-CI canonical qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48058291905,
+      "name": "Documentation",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "raw_archive": {
+    "path": "integration/macro-wet12/CI_RAW.zip",
+    "sha256": "94c1ced2f2ef12e52c29bf59fde7de84044d4d7cabf3b3e37dc89f093a56ac9d",
+    "bytes": 13645872
+  },
+  "pair_audit": {
+    "status": "UBUNTU_O0_O2_FULL_NATIVE_AND_STEP_TRACE_EXACT",
+    "native_executions": 0,
+    "native_files": {
+      "day.bin": {
+        "sha256": "7205fe002f755a58fd4f2f9919b5d39bd35f27983a301032e0d979bf6ba31b0e",
+        "stock_cm": 155.9062546594665,
+        "revision": 1008,
+        "clock": 2.0,
+        "lineage": 508081,
+        "bytes": 27364
+      },
+      "day.bin-initial.bin": {
+        "sha256": "4e115ac35b0aa0b67ba9e3c182c6f283faa917ad39f05b021183b97cedcd8b1c",
+        "stock_cm": 154.66350609465792,
+        "revision": 503,
+        "clock": 1.002,
+        "lineage": 508081,
+        "bytes": 27364
+      },
+      "cold.bin-initial.bin": {
+        "sha256": "8c5bd2956025ff0ef5506435cce84670c5bd8c1c1cc6d667e0d39a0450db4aac",
+        "stock_cm": 155.0535688805261,
+        "revision": 755,
+        "clock": 1.5005,
+        "lineage": 508081,
+        "bytes": 27364
+      },
+      "cold.bin-checkpoint.bin": {
+        "sha256": "0bc787a7f6497e77db910a0675372806c6d80ee46992152eac1cdd154c0808eb",
+        "stock_cm": 155.05409215740022,
+        "revision": 756,
+        "clock": 1.5025,
+        "lineage": 508081,
+        "bytes": 27364
+      },
+      "cold.bin": {
+        "sha256": "7205fe002f755a58fd4f2f9919b5d39bd35f27983a301032e0d979bf6ba31b0e",
+        "stock_cm": 155.9062546594665,
+        "revision": 1008,
+        "clock": 2.0,
+        "lineage": 508081,
+        "bytes": 27364
+      },
+      "day.bin-checkpoint.bin": {
+        "sha256": "8c5bd2956025ff0ef5506435cce84670c5bd8c1c1cc6d667e0d39a0450db4aac",
+        "stock_cm": 155.0535688805261,
+        "revision": 755,
+        "clock": 1.5005,
+        "lineage": 508081,
+        "bytes": 27364
+      },
+      "original-1.002.bin": {
+        "sha256": "4e115ac35b0aa0b67ba9e3c182c6f283faa917ad39f05b021183b97cedcd8b1c",
+        "stock_cm": 154.66350609465792,
+        "revision": 503,
+        "clock": 1.002,
+        "lineage": 508081,
+        "bytes": 27364
+      },
+      "day.bin-first.bin": {
+        "sha256": "ea384341403fb587cbb633a47c95cab579ad88a9f5ccdb3d7652f7a08d240cfd",
+        "stock_cm": 154.66385894537666,
+        "revision": 504,
+        "clock": 1.004,
+        "lineage": 508081,
+        "bytes": 27364
+      },
+      "cold.bin-first.bin": {
+        "sha256": "0bc787a7f6497e77db910a0675372806c6d80ee46992152eac1cdd154c0808eb",
+        "stock_cm": 155.05409215740022,
+        "revision": 756,
+        "clock": 1.5025,
+        "lineage": 508081,
+        "bytes": 27364
+      }
+    },
+    "source_heads": {
+      "O0": "57c604929f78a61d6dec499479ae449e56491755",
+      "O2": "57c604929f78a61d6dec499479ae449e56491755"
+    },
+    "seconds": {
+      "O0": {
+        "primary": 3.338053611999996,
+        "cold": 1.7528839670000025
+      },
+      "O2": {
+        "primary": 2.868096175000005,
+        "cold": 1.576912214999993
+      }
+    },
+    "whole_day_residuals_cm": {
+      "O0": 3.71508379615193e-14,
+      "O2": 3.71508379615193e-14
+    },
+    "cross_host_bitwise": "FAIL_RETAINED",
+    "cross_host_scientific_equivalence": "NOT_QUALIFIED",
+    "canonical_admission": "PENDING",
+    "MACRO_EXTENDED_READY": false,
+    "MACRO_HISTORICAL_COMPLETE": false,
+    "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+  },
+  "actual_postimage_PR_native_images_exact": false,
+  "original_strict_cross_host_failure": {
+    "commit": "562119dbfbb6299c1000de8d129bd1ec07324e2f",
+    "path": "integration/macro-wet12/NEGATIVE_CI_RAW.zip",
+    "sha256": "4f5363ffcac0d957bce0d64aa889ebc31ea658042257613c010448c223076496"
+  },
+  "physics_and_budget_changes": false,
+  "native_limit_seconds": 20,
+  "cross_host_bitwise": "FAIL_RETAINED",
+  "cross_host_scientific_equivalence": "NOT_QUALIFIED",
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+}
