@@ -64,3 +64,26 @@ Ubuntu and formal canonical test admission were not executed here. No historical
 other crop/period or global scientific-equivalence claim follows. Global extended
 and historical flags remain false. The next own accepted state is day2; a later
 selected day must recompose its own actual daily crop/weather forcing.
+
+
+## Ubuntu and actual canonical admission
+
+Code PR1913 and CANONICAL_ADMISSION_RECEIPT.json identify actual C/S/M.
+CI_CUSTODY.json pins original PR and actual-M ZIPs/logs, their Git data commits
+and full manifest-body readback. Ubuntu O0/O2 and each own cold continuation
+pass the unchanged inventory/solver budgets and total20s deadline. Actual-M
+full native files equal corresponding PR files; exact restart is same-platform.
+
+The first extra Windows/Ubuntu bitwise observer FAILED; it is retained, not
+relabeled PASS, in NEGATIVE_CI_RAW.zip on data commit562119dbfbb6299c1000de8d129bd1ec07324e2f. The existing standard codec
+explicitly promises exact same-platform continuation. The corrected pure reader
+reports every differing word, without normalizing or introducing a cross-host
+tolerance. Cross-host scientific equivalence remains NOT_QUALIFIED. A later
+preflight refused before compilation/native execution when unrelated canonical
+metadata moved; that negative role is also retained. Original uncached Windows
+O0 censor and original Windows-only QUALIFICATION.json remain unchanged.
+
+Metadata admission has no numerical delta and does not replay the wet day.
+Actual metadata C/S/M and original archive bodies must be read back before
+closeout. The task remains active for broader macro qualification; no other
+day, crop, historical equivalence or global extended-readiness is promoted.
