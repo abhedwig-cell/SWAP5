@@ -1,0 +1,64 @@
+name: Nonmacro finite pond missing Ubuntu native qualification
+on:
+  push:
+    branches: [codex/nomacro-energy17-science]
+    paths:
+      - '.github/workflows/nomacro-energy17.yml'
+      - 'app/soil_energy17/**'
+      - 'src/process/mod_pond_surface_energy17.f90'
+      - 'src/process/mod_pond_heat_state17.f90'
+      - 'src/solver/mod_energy17_water_acceptance.f90'
+      - 'src/process/mod_pmdirect_swetr0_process.f90'
+      - 'src/process/mod_reference_et_demand_process.f90'
+      - 'tests/nomacro_energy17/**'
+      - 'integration/nomacro-energy17/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: energy17-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  energy:
+    name: Pond native continuation ${{ matrix.os }} ${{ matrix.opt }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-26.04]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch exact admitted parent metadata and compatible original objects
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 4881f3a5eb56626963c5e108d02fd968b4c7e4df b15c2e3ee589b7137a8676d6edcdbbfd29bb0d5d f8fbe82c8df0cee9f5de513f69e6e169a108428a 1d0fbd051c98edc3dcac118ddc3655b250039b7a d4ec67033fae4d890c4c84071e82d4e01208dd44
+      - name: Actual finite pond energy original Newton closure rollback and full native cold
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/energy17" -ErrorAction Stop
+          python -B tests/nomacro_energy17/source.py --output "$env:RUNNER_TEMP/energy17/SOURCE.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B tests/nomacro_energy17/resume_ubuntu.py --opt ${{ matrix.opt }} --output "$env:RUNNER_TEMP/energy17/qualification"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: energy17-${{ matrix.os }}-${{ matrix.opt }}-${{ github.sha }}
+          path: ${{ runner.temp }}/energy17
+          compression-level: 9
+          retention-days: 30
