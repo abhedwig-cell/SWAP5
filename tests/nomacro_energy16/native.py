@@ -57,7 +57,7 @@ def run(output,opt):
     # Every actual native thermal step receives the independent complete soil
     # and skin inventory. The helper's small-driver file is not a physics input.
     for kind in ('full','cold'):
-        d=output/kind/'original';(d/'CONTROL_VALUES.txt').write_text('native full-state checkpoint owns temperatures\n',encoding='ascii')
+        d=output/kind/'original'
         observations=observe(d,len(list(frames(d/'energy08-trace.txt'))))
         (output/(kind+'-INDEPENDENT.json')).write_text(json.dumps(observations,indent=2)+'\n',encoding='utf8')
     binding=json.loads((output/'full/BINDING.json').read_bytes())

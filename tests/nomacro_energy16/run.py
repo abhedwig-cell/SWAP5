@@ -17,7 +17,6 @@ def observe(directory,count):
         radiation,h,ta=v[2:5];rad,air,k,rain,tr,evap,runoff,ts=v[5:13]
         assert c['contact'][0]==k and c['contact_t'][0]==c['water_boundary_t'][0]==ts
         assert abs(rad-radiation*dt/1e4)<1e-12 and abs(air-h*dt*86400/1e4)<1e-12
-        assert (directory/'CONTROL_VALUES.txt').is_file()
         cp=4.18;cv=1.819;latent=2501.
         independent=reference.solve(c,q['temperature'])
         assert max(abs(D(x)) for x in independent['cell_residual']+[independent['column_residual']])<D('1e-9')
