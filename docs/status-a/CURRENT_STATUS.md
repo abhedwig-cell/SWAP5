@@ -2,7 +2,7 @@
 
 ## Actual canopy atmospheric partition and dry leaf caloric candidate (2026-12-08)
 
-[Energy19 contract](../../integration/nomacro-energy19/CONTRACT.md) records
+[Energy19 contract](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy19-canopy-ownership/integration/nomacro-energy19/CONTRACT.md) records
 actual Windows/Ubuntu O0/O2 source930cedfb and original run48003367596.
 Independent original-artifact reads confirm20 positive leaf controls,60
 refusals,80 full input/result retry controls,20 actual original Penman
