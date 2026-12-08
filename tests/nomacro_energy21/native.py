@@ -1,5 +1,5 @@
 """New May active-crop carrier; fresh external inventory, original full native cold."""
-import argparse,hashlib,importlib.util,json,os,re,shutil,subprocess,sys,time,zipfile
+import argparse,copy,hashlib,importlib.util,json,os,re,shutil,subprocess,sys,time,zipfile
 from decimal import Decimal as D,localcontext
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
@@ -59,13 +59,19 @@ def observe(directory):
         assert next(rows,None) is None and count and active
     return dict(frames=count,actual_positive_root_frames=active,maximum_absolute_residuals={k:str(v) for k,v in maxima.items()},precision_digits=100,whole_external_inventory_reassembled=True)
 
-def prepare(output,opt,energy12=False):
-    output.mkdir(exist_ok=False);z,manifest,prefix,parent_metadata,provenance=provider.provider_archive(opt,energy12)
-    compiler=Path(shutil.which('gfortran'));assert H(compiler.read_bytes())==parent_metadata['identity']['compiler_sha256']
-    reference=output/'provider';recovered={}
-    for name in z.namelist():
-        if name.startswith(prefix):
-            b=z.read(name);assert H(b)==manifest[name]['sha256'];p=reference/name.removeprefix(prefix);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b);recovered[name]=H(b)
+def prepare(output,opt,energy12=False,*,fresh_provider=False):
+    output.mkdir(exist_ok=False);reference=output/'provider';recovered={}
+    if fresh_provider:
+        # Current compiler, literal original sources, no old model execution.
+        from app.hybrid_water import user_prepare
+        prepared=user_prepare.prepare(reference)
+        provenance=dict(role='Fresh coherent original source provider, zero original model executions',prepared=prepared)
+    else:
+        z,manifest,prefix,parent_metadata,provenance=provider.provider_archive(opt,energy12)
+        compiler=Path(shutil.which('gfortran'));assert H(compiler.read_bytes())==parent_metadata['identity']['compiler_sha256']
+        for name in z.namelist():
+            if name.startswith(prefix):
+                b=z.read(name);assert H(b)==manifest[name]['sha256'];p=reference/name.removeprefix(prefix);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b);recovered[name]=H(b)
     original=ROOT/'reference/swap-4.3.1/projects/1.hupselbrook';case=output/'case';shutil.copytree(original,case)
     before={p.name:H(p.read_bytes()) for p in original.iterdir() if p.is_file()}
     p=case/'swap.swp';text=p.read_text(encoding='cp1252')
@@ -94,22 +100,34 @@ def prepare(output,opt,energy12=False):
     q=subprocess.run(cmd,cwd=ROOT,capture_output=True,timeout=240);(output/'parent-build.stdout').write_bytes(q.stdout);(output/'parent-build.stderr').write_bytes(q.stderr);(output/'PARENT_COMMAND.json').write_text(json.dumps(cmd,indent=2)+'\n',encoding='utf8');assert q.returncode==0,(q.stdout[-2000:],q.stderr[-2000:])
     return reference,case,forcing
 
-def finish(output):
+def finish(output,*,existing_cold=False):
     case=output/'case';forcing=output/'energy21.dat';full=output/'full';first=full/'accepted-column-1-day-1.zip'
-    pin=H(first.read_bytes());model.run(output/'energy',case,forcing,output/'cold',2,restart=first,restart_day=1)
+    pin=H(first.read_bytes())
+    if not existing_cold:model.run(output/'energy',case,forcing,output/'cold',2,restart=first,restart_day=1)
+    build=json.loads((output/'energy/BUILD.json').read_bytes())
+    assert H(model.host.executable(output/'energy','energy21-donor').read_bytes())==build['donor_sha256']
     def native(path):
         with zipfile.ZipFile(path) as a:return {n:a.read(n) for n in model.host.CHECKPOINT_FILES}
     assert native(full/'accepted-column-1-day-2.zip')==native(output/'cold/accepted-column-1-day-2.zip')
     assert H(first.read_bytes())==pin
     f=list(frames(full/'original/energy08-trace.txt'));c=list(frames(output/'cold/original/energy08-trace.txt'));cut=f[0][0]+1
     assert [row for row in f if row[0]>=cut-1e-8]==c and c
+    def surface(path):
+        rows=iter(path.read_text().splitlines())
+        for line in rows:
+            h=line.split();yield (list(map(float,h[1:3])),int(h[3]),list(map(float,next(rows).split())),list(map(float,next(rows).split())))
+    assert [row for row in surface(full/'original/energy21-surface.txt') if row[0][0]>=cut-1e-8]==list(surface(output/'cold/original/energy21-surface.txt'))
+    binding=json.loads((full/'BINDING.json').read_bytes());wrong=copy.deepcopy(binding);wrong['energy_model']['contract']='original-daily-unvegetated-finite-pond-energy17-v1'
+    try:model.host.verify_checkpoint(first,1,wrong,output/'wrong-model-origin')
+    except ValueError as ex:wrong_model_refusal=str(ex)
+    else:raise AssertionError('Foreign physical-model binding accepted')
     reports={kind:observe(output/kind/'original') for kind in ('full','cold')}
     for kind,report in reports.items():(output/(kind+'-INDEPENDENT.json')).write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
-    result=dict(status='ACTUAL_ORIGINAL_DRY_SIMPLE_CROP_ALL_STEP_COMPLETE_EXTERNAL_AND_FULL_NATIVE_COLD_LOCAL_PASS',actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),observations=reports,complete_native_files=list(model.host.CHECKPOINT_FILES),unique_new_primary_days=2,cold_continuation_days=1,old_model_periods_repeated=0,whole_SWAP_energy_qualified=False,whole_historical_equivalence='NOT_QUALIFIED',canonical_admitted=False,excluded_pair_actual_selections=0)
-    (output/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8');return result
+    result=dict(status='ACTUAL_ORIGINAL_DRY_SIMPLE_CROP_ALL_STEP_COMPLETE_EXTERNAL_AND_FULL_NATIVE_COLD_LOCAL_PASS',actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),actual_build_source=build['actual_source'],observations=reports,complete_native_files=list(model.host.CHECKPOINT_FILES),exact_surface_leaf_root_cold_suffix=True,wrong_model_only_refusal=wrong_model_refusal,unique_new_primary_days=2,cold_continuation_days=1,reader_only_no_model_reexecution=existing_cold,old_model_periods_repeated=0,whole_SWAP_energy_qualified=False,whole_historical_equivalence='NOT_QUALIFIED',canonical_admitted=False,excluded_pair_actual_selections=0)
+    (output/('FINISH_READER_V2.json' if existing_cold else 'RESULT.json')).write_text(json.dumps(result,indent=2)+'\n',encoding='utf8');return result
 
-def run(output,opt,energy12=False,components=None):
-    reference,case,forcing=prepare(output,opt,energy12)
+def run(output,opt,energy12=False,components=None,*,fresh_provider=False):
+    reference,case,forcing=prepare(output,opt,energy12,fresh_provider=fresh_provider)
     model.build(output/'parent',reference/'build',output/'energy',opt,case,forcing,components=components)
     model.run(output/'energy',case,forcing,output/'full',2)
     result=finish(output);print(json.dumps(result));return result

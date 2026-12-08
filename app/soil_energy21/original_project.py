@@ -1,9 +1,10 @@
 """Explicit original active simple-crop, warm dry massless leaf thermal model."""
-import argparse,contextlib,hashlib,io,json,math,os,shutil,subprocess,time,zipfile
+import argparse,contextlib,hashlib,json,math,os,shutil,subprocess,time
 from pathlib import Path
 from app.soil_energy08 import original_project as previous
 from app.soil_energy17.render import hydraulic
 from app.soil_energy21 import render
+from app.soil_energy21.components import archive as component_archive
 ROOT=previous.ROOT;host=previous.host;inputs=previous.inputs;H=lambda b:hashlib.sha256(b).hexdigest()
 COMPONENT_PATHS=['src/process/mod_linear_mixture_sensible_storage.f90','src/solver/mod_reference_linear_solver.f90','src/process/mod_soil_energy08.f90','src/process/mod_bare_surface_energy15.f90','src/process/mod_dry_canopy_energy19.f90','src/process/mod_pmdirect_swetr0_process.f90','src/process/mod_soil_canopy_energy20.f90']
 SOURCE_PATHS=[p for p in previous.SOURCE_PATHS if p not in COMPONENT_PATHS+['app/soil_energy08/original_surface16.f90','app/soil_energy08/original_temperature.f90','src/process/mod_reference_et_demand_process.f90','app/soil_energy08/packet.f90']]+COMPONENT_PATHS+['src/process/mod_reference_et_demand_process.f90','app/soil_energy08/packet.f90','src/solver/mod_energy17_water_acceptance.f90','app/soil_energy08/original_surface16.f90','app/soil_energy21/original_surface.f90']
@@ -37,13 +38,10 @@ def build(parent,provider,output,opt,case,forcing,*,components=None):
     for name,pin in meta['identity']['kernel_sources']:assert H((ROOT/name).read_bytes())==pin
     for name,pin in meta['identity']['donor_objects'].items():assert H((provider/'swap-obj'/name).read_bytes())==pin
     for name,pin in meta['identity']['donor_generated'].items():assert H((parent/name).read_bytes())==pin
-    reused={};component_receipt=None
+    reused={};component_receipt=None;component_provenance=None
     if components:
         components=components.resolve();component_receipt=json.loads((components/'RESULT.json').read_bytes())
-        raw=subprocess.check_output(['git','cat-file','blob','270ba9a29f8a2e01aee7e7b5a6f7811b6f806b97:integration/nomacro-energy20/RAW/ENERGY20_LOCAL_CHECKPOINT01.zip'],cwd=ROOT)
-        assert H(raw)=='deb37fb876d90779d5d9bb6690503ede83bb4c108a59be937c5cac36aa8ab56b'
-        archive=zipfile.ZipFile(io.BytesIO(raw));assert archive.testzip() is None
-        archived_prefix='local/'+opt+'/component-v1/'
+        archive,archived_prefix,archived_receipt,component_provenance=component_archive(opt,H(compiler.read_bytes()))
         assert (components/'RESULT.json').read_bytes()==archive.read(archived_prefix+'RESULT.json')
         assert component_receipt['compiler_sha256']==H(compiler.read_bytes()) and component_receipt['optimization']==opt
         for path in COMPONENT_PATHS:
@@ -72,7 +70,7 @@ def build(parent,provider,output,opt,case,forcing,*,components=None):
     q=subprocess.run(cmd,cwd=output,capture_output=True,timeout=45);(output/'link.stderr').write_bytes(q.stderr);assert q.returncode==0,q.stderr
     shutil.copy2(host.executable(parent,'day_kernel'),kernel)
     publisher=parent/('restart_publish.dll' if os.name=='nt' else 'restart_publish.so');assert H(publisher.read_bytes())==meta['identity']['restart_publisher']['library_sha256'];shutil.copyfile(publisher,output/publisher.name)
-    result=dict(actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),model=MODEL,parent_BUILD=meta,parent_BUILD_sha256=H((parent/'BUILD.json').read_bytes()),compiler_sha256=H(compiler.read_bytes()),optimization=opt,sources={p:H((ROOT/p).read_bytes()) for p in SOURCE_PATHS},adapter_inverse=adapter_identity,native_inverse=native_identity,hydraulic_inverse=hydro_identity,runtime_sources=runtime_sources(),commands=commands,donor_sha256=H(donor.read_bytes()),kernel_sha256=H(kernel.read_bytes()),legacy_B1_sources_changed=False,original_temperature_object_sha256=H((provider/'swap-obj/temperature.o').read_bytes()),old_unmodified_legacy_units_recompiled=0,reused_component_objects=reused,reused_component_receipt=component_receipt,numerical_policy='ENERGY17_WATER_CLOSURE_V1')
+    result=dict(actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),model=MODEL,parent_BUILD=meta,parent_BUILD_sha256=H((parent/'BUILD.json').read_bytes()),compiler_sha256=H(compiler.read_bytes()),optimization=opt,sources={p:H((ROOT/p).read_bytes()) for p in SOURCE_PATHS},adapter_inverse=adapter_identity,native_inverse=native_identity,hydraulic_inverse=hydro_identity,runtime_sources=runtime_sources(),commands=commands,donor_sha256=H(donor.read_bytes()),kernel_sha256=H(kernel.read_bytes()),legacy_B1_sources_changed=False,original_temperature_object_sha256=H((provider/'swap-obj/temperature.o').read_bytes()),old_unmodified_legacy_units_recompiled=0,reused_component_objects=reused,reused_component_receipt=component_receipt,reused_component_archive=component_provenance,numerical_policy='ENERGY17_WATER_CLOSURE_V1')
     (output/'BUILD.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8');return result
 
 def identity(bundle,case,forcing):
