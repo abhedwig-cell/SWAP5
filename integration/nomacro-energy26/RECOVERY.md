@@ -1,6 +1,6 @@
 # Energy26 — begrensde vloeibare export en volledige warmtesluiting
 
-De kandidaat voegt een afzonderlijk gekozen warmtemodel toe. De bestaande
+De toegelaten route voegt een afzonderlijk gekozen warmtemodel toe. De bestaande
 release, oorspronkelijke B1 en eerder toegelaten bronbestanden blijven letterlijk.
 Canonieke toelating staat in STATUS en een latere daadwerkelijke admissionreceipt;
 een groene wetenschappelijke proef alleen promoveert geen algemene release.
@@ -61,3 +61,11 @@ write-before-use/poison/retry-onafhankelijkheid blijft afzonderlijk onderbouwd.
 Algemene private gewas/waterrollback, sneeuw/ijs, weefselwarmte, chemische warmte,
 aflevering in strooisel/bodem en historische totale SWAP-gelijkwaardigheid zijn
 hiermee niet gekwalificeerd. De vaste energiegrens blijft1e-9 J/cm².
+
+## Daadwerkelijke canonieke toelating
+
+Code-PR1922 is werkelijk gemerged als `e9655048515ccbd2f1cff6ad113524adbb868ac3`. P=`e777ca65a5230ef63da950c05d1cac0320b0b533`, C=`38546bc8fd305bb3db6dbf77b4203a90d8efc7cd`, echte S=`f113d69de39ff7ab741c3564dfd2706702a5619a`; C/S/M delen exact tree `9e8bb8da482b3914ef593ba07857b89d668b4472`. Alle10 geselecteerde PR- en4 canonical-workflows slagen; de12/1 niet-geselecteerde workflows zijn cancelled, geen wetenschappelijke PASS. Oorspronkelijke CI-bron-HTTPs zijn onafhankelijk byte/inhoud gecontroleerd tegen de echte S/M.
+
+De daadwerkelijke code-admissionbytes staan op `e07c4e7ebafa9602253b15f0e3c2cf1f22fc0be2`, `integration/nomacro-energy26/AUDIT/ENERGY26_CODE_ADMISSION_RAW_V1.zip`, SHA256 `abce13d91f783c852711ae8a29debfeee962f4424c7ada3529038cb924bdb95e`. De eerdere daadwerkelijke C/S-bronlezers en exact naar oorspronkelijke HTTP-leden gemapte kopieën staan op `15b1b2f8ef0479777bea560e49119f1ea05cf42b`, `integration/nomacro-energy26/AUDIT/ENERGY26_SOURCE_ACTORS_CHECKPOINT01.zip`, SHA256 `79ff344f657a2c9f60538111ac5adbad42a384d49a82f31728ed08cf5d948cb0`. Alle geaccepteerde ruwe modelbytes blijven eenmaal in de oorspronkelijke native RAW-partset. Broncustody wordt niet vervangen door een regeneratieclaim.
+
+Dit is het code-oordeel over de genoemde M. De afzonderlijke volgende metadata-C/S/M verandert exact vier eigen records en krijgt uitsluitend bron/scopecontrole. Het bewijst geen nieuwe modelperiode op de metadata-HEAD en promoveert geen algemene historische gelijkwaardigheid.
