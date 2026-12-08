@@ -1,15 +1,32 @@
 {
   "work_unit": "SWAP5-NOMACRO-ENERGY27",
   "baseline": "377eee4e0d5f20a520f8775046a74d58aa164b5a",
-  "status": "PROSPECTIVE_COUPLED_SOIL_SNOW_INTERFACE_CONTRACT",
-  "implemented": false,
-  "tested": false,
-  "qualified": false,
+  "status": "BOUNDED_COMPONENT_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+  "implemented": true,
+  "tested": true,
+  "qualified": true,
   "canonical_admitted": false,
   "whole_SWAP_energy_qualified": false,
   "historical_scientific_equivalence": "NOT_QUALIFIED",
   "original_B1_numerical_correction_justified": false,
   "excluded_pair_actual_selections": 0,
   "old_qualified_periods_repeated": 0,
-  "next_action": "Implement a read-only original E18 snow / E08 warm soil join, preserving all component bodies and requiring independent atmospheric heat, then independent full-inventory interface qualification."
+  "next_action": "Retain all original native/local and failure bytes, compose actual current source owner and admit genuine C/S/M; no whole snow application/native or global science promotion",
+  "qualification_scope": "Explicit original isothermal snow and warm liquid/gas soil; independent supplied atmosphere heat; one contact and one source-observed liquid-export join; read-only component only",
+  "science_source": "d00302d77358a5455b49e32e70b1cabac5c85284",
+  "science_run": 48137931250,
+  "native_contexts": [
+    "Windows O0",
+    "Windows O2",
+    "Ubuntu O0",
+    "Ubuntu O2"
+  ],
+  "positive_controls_per_context": 5,
+  "refusal_controls_per_context": 32,
+  "full_input_semantic_and_shape_and_exact_retry_per_context": 37,
+  "maximum_absolute_combined_residual_J_cm2": 1.185114228974271e-13,
+  "fixed_energy_gate_J_cm2": "1e-9",
+  "whole_snow_application_qualified": false,
+  "phase_equilibrium_qualified": false,
+  "universal_private_water_crop_rollback_qualified": false
 }
