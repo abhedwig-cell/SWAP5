@@ -6,7 +6,7 @@ BASE='ddf0016abd58355020553e1738301700d71d5428'
 SCIENCE='9a801a7e0fcb687f9c561612b8551f6c002a53a1'
 DATA='8539a2462579f317f682fd06612713daddde7133'
 DOCUMENTED='5eafe76139e58eddd9b41d45fe6bd9ca10daf420'
-SEAL='0000000000000000000000000000000000000000'
+SEAL='89e2672158cc045c51f66f7dc3f66c95ac8bfce2'
 PREFIX='integration/nomacro-energy24/';SELF='tests/nomacro_energy24/verify.py';FCI='.github/workflows/fci-canonical.yml';PUBLICATION='tests/nomacro_drainage/frost_publication_scope.py'
 HOOK='''if [[ -f tests/nomacro_energy24/verify.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
