@@ -80,17 +80,8 @@ def run(output,opt,energy12=False):
     q=subprocess.run(cmd,cwd=ROOT,capture_output=True,timeout=240);(output/'parent-build.stdout').write_bytes(q.stdout);(output/'parent-build.stderr').write_bytes(q.stderr);assert q.returncode==0,(q.stdout[-2000:],q.stderr[-2000:])
     model.build(output/'parent',reference/'build',output/'energy',opt,case,forcing)
     model.run(output/'energy',case,forcing,output/'full',2)
-    first=output/'full/accepted-column-1-day-1.zip';first_hash=H(first.read_bytes())
-    model.run(output/'energy',case,forcing,output/'cold',2,restart=first,restart_day=1)
-    full=list(frames(output/'full/original/energy08-trace.txt'));cold=list(frames(output/'cold/original/energy08-trace.txt'));cut=full[0][0]+1
-    assert [f for f in full if f[0]>=cut-1e-8]==cold and len(cold)>0
-    full_rows=(output/'full/original/energy17-surface.txt').read_text().splitlines();cold_rows=(output/'cold/original/energy17-surface.txt').read_text().splitlines();assert [r for r in full_rows if float(r.split()[1])>=cut-1e-8]==cold_rows
-    def native(path):
-        with zipfile.ZipFile(path) as a:return {n:a.read(n) for n in model.host.CHECKPOINT_FILES}
-    assert native(output/'full/accepted-column-1-day-2.zip')==native(output/'cold/accepted-column-1-day-2.zip') and H(first.read_bytes())==first_hash
-    observations={kind:observe(output/kind/'original') for kind in ('full','cold')}
-    assert any(q['pond1_cm']>0 for q in observations['full']) and any(q['pond0_cm']>0 for q in observations['cold'])
-    result=dict(status='ACTUAL_ORIGINAL_POND_FULL_ENERGY_AND_COMPLETE_NATIVE_COLD_LOCAL_PASS',actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),optimization=opt,unique_new_primary_days=2,full_thermal_frames=len(full),cold_thermal_frames=len(cold),complete_native_exact=True,all_step_observations=observations,wall_seconds=time.monotonic()-start,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',canonical_admitted=False,excluded_pair_actual_selections=0)
-    (output/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8');print(json.dumps({k:v for k,v in result.items() if k!='all_step_observations'}));return result
+    cmd=[sys.executable,'-B',str(ROOT/'tests/nomacro_energy17/finish_native.py'),'--run',str(output),'--parent-run',str(output)]
+    q=subprocess.run(cmd,cwd=ROOT,capture_output=True,timeout=300);(output/'cold-reader.stdout').write_bytes(q.stdout);(output/'cold-reader.stderr').write_bytes(q.stderr);assert q.returncode==0,(q.stdout[-2000:],q.stderr[-2000:])
+    result=json.loads((output/'RESULT.json').read_bytes());print(json.dumps(result));return result
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--provider-energy12',action='store_true');a=p.parse_args();run(a.output.resolve(),a.opt,a.provider_energy12)
