@@ -12,9 +12,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Windows O0/O2 already passed at e447ec3cc2d9fb3eff310b9a9b47655cec4ecc87.
-        # Only Linux copy metadata changed; retain those original Windows bytes.
-        os: [ubuntu-latest]
+        # Actual new causal clock guard affects the runtime on every host.
+        # Earlier source-identical Windows successes stay retained at e447ec3.
+        os: [windows-latest, ubuntu-latest]
         opt: [O0, O2]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 18

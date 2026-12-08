@@ -106,6 +106,14 @@ water/crop scratch; universal private rollback remains unqualified.
 
 ## Native contract and qualification sequence
 
+Actual substep clocks must equal the preceding real64 clock plus its real64 dt,
+matching the literal original TimeControl3 operation. A separate real128 sum owns
+physical duration and retains the existing fixed 128-epsilon day-duration gate.
+Do not compare that sum to a large absolute clock with a fixed global rounding
+allowance: accumulated date rounding is different from elapsed physical time.
+Day-end admission still requires the actual original flDayEnd and exact rounded
+day boundary. No mass or energy tolerance changes with this clock correction.
+
 Use a distinct version/model identity with the original required Snow stocks,
 accepted temperature, day/forcing position, combined-period origin, cumulative
 external energy and all owned pending/accepted heat state. Checkpoint only a

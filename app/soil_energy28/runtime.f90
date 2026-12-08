@@ -31,6 +31,7 @@ module mod_original_snow_energy28
  type(snow_phase_observation18_t),save::phase
  type(snow_caloric18_inputs_t),save::caloric
  real(real128),save::elapsed=0,soil_in=0,top_water=0,soil_start=0
+ real(real64),save::expected_clock=0d0
  real(real64),allocatable,save::step_water(:),step_temperature(:)
  integer,save::steps=0,trace=0,diagnostic_late_day=0,diagnostic_pending_day=0
  contains
@@ -176,7 +177,7 @@ module mod_original_snow_energy28
   caloric%external_heat_j_m2=heats(day);caloric%external_heat_known=heat_known(day)
   caloric%snow_donor_temperature_c=snow_donor(day);caloric%snow_donor_known=snow_known(day)
   caloric%rain_donor_temperature_c=rain_donor(day);caloric%rain_donor_known=rain_known(day)
-  pending=.true.;elapsed=0;soil_in=0;top_water=0;steps=0
+  pending=.true.;elapsed=0;soil_in=0;top_water=0;steps=0;expected_clock=accepted%clock
   step_water=accepted%water;step_temperature=accepted%temperature
   call physical_stock28(step_water,step_temperature,soil_start)
  end subroutine
@@ -186,17 +187,24 @@ module mod_original_snow_energy28
   type(soil_energy08_result_t),intent(in)::result
   real(real64),intent(in)::clock,dt
   integer,intent(out)::status
-  real(real128)::u0,u1,q,cw,cg,t,water,clock_error
+  real(real128)::u0,u1,q,cw,cg,t,water
   integer::j,n
   status=2801
   if(.not.pending.or..not.result%produced)return
   if(.not.ieee_is_finite(dt).or.dt<=0d0.or..not.ieee_is_finite(clock))return
   n=size(step_water)
   if(size(r%water0)/=n.or.size(result%temperature)/=n)return
+  status=2802
   if(any(r%water0/=step_water).or.any(r%temperature0/=step_temperature))return
-  clock_error=abs(real(clock,real128)-real(accepted%clock,real128)-elapsed)
-  if(clock_error>128*epsilon(clock)*max(1d0,abs(clock)))return
+  ! Literal B1 TimeControl3 performs t1900=t1900+dt in real64. Check each
+  ! causal join exactly, independently of physical real128 duration summation.
+  ! Adding hundreds of dt to a large absolute date has cumulative rounding;
+  ! that is not a physical mass/energy/duration error or a tolerance to enlarge.
+  status=2803
+  if(clock/=expected_clock)return
+  status=2804
   if(elapsed+real(dt,real128)>1+128*epsilon(dt))return
+  status=2805
   if(any(r%heat_into/=0d0).or.any(r%contact/=0d0).or.r%water_boundary_t(1)/=0d0)return
   if(any(r%gas_face/=0d0).or.r%water_face(1)<0d0)return
   if(any(.not.ieee_is_finite(result%temperature)))return
@@ -213,10 +221,12 @@ module mod_original_snow_energy28
    if(r%water_in(j)>0d0)q=q+cw*real(r%water_in(j),real128)*real(r%water_source_t(j),real128)
    if(r%gas_in(j)>0d0)q=q+cg*real(r%gas_in(j),real128)*real(r%gas_source_t(j),real128)
   enddo
+  status=2806
   if(.not.ieee_is_finite(q).or.abs((u1-u0)-q)>real(E08_ENERGY_LIMIT,real128))return
   water=real(r%water_face(1),real128)
   ! Only pending work changes here. Accepted state remains byte/semantic intact.
   elapsed=elapsed+real(dt,real128);soil_in=soil_in+q;top_water=top_water+water;steps=steps+1
+  expected_clock=clock+dt
   step_water=r%water1;step_temperature=result%temperature
   status=0
  end subroutine

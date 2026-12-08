@@ -48,7 +48,7 @@ def read(directory,forcing,output):
                 assert clock-1<=time<clock and dt>0 and r['produced']
                 if last is not None:
                     assert c['water0']==last[2]['water1'] and c['temperature0']==last[3]['temperature']
-                    assert abs(ex(time)-ex(last[0])-ex(last[1]))<=128*eps*max(D(1),abs(ex(time)))
+                    assert time==last[0]+last[1] # Actual literal B1 real64 clock addition.
                 if previous is not None:
                     assert c['water0']==previous[2]['water1'] and c['temperature0']==previous[3]['temperature']
                     assert all(c[k]==previous[2][k] for k in ('dz','porosity','solid','water_cp','gas_cp','reference'))
