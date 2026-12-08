@@ -73,6 +73,31 @@ all checks; input bytes remain untouched. Outer original checkpoint time and
 full physical-input/build binding remain required and are not replaced by CRC.
 This component codec alone is not proof of original-project native admission.
 
+## Explicit original-project adapter
+
+The E17 route is separate from unchanged E16/default commands. A new generator
+uses the exact admitted E16 adapter and forcing-mapper bytes, with recorded
+checked substitutions, to preserve existing original material/cache and thermal
+rollback behavior. No original B1 or old production kernel is rewritten.
+Require the new ENERGY17_POND_SURFACE_V1 forcing header, atmospheric top1 and
+daily Penman meteorology. Add explicit initial pond temperature and nonnegative
+pond/soil film resistance [day*cm2*K/J] after the existing donor/reservoir rows.
+Finite pond contact is dt/(disnod(1)/heacon(1)+film_resistance); when both pond
+inventories are zero use the exact original bare contact. Zero film resistance
+is allowed only as an explicit ideal-contact physical input, not a default.
+Actual evaporation is (reva+epd)*dt, matching the original headcalc surface
+water equation; actual F=-qtop*dt and runoff=runots. No flow is reconstructed
+from an energy remainder or altered to force a thermal PASS.
+
+Owned pond state is initialized once and is committed only after all managed
+thermal checks. Restore overwrites it only after the new28-byte codec validates
+against actual restored hydrological pond depth. The actual generated original
+nonmacro macro.bin codec gains that explicit optional section and a separate
+S5EP1701 model magic. Its original body/payload is retained through a complete
+source inverse. Existing macro.bin/result.end codecs and old routes remain
+literal; model/build/input binding additionally prevents cross-model restart.
+Preserve complete new result.end/macro.bin bytes, not a temperature-only subset.
+
 ## Qualification and completion
 
 First persist physical implementation and small driver before local O0/O2.
