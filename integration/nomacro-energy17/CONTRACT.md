@@ -1,0 +1,79 @@
+# Energy17 finite surface-water heat storage and complete coupled energy
+
+Baseline actual canonical4881f3a5eb56626963c5e108d02fd968b4c7e4df.
+Energy16 is admitted, including four successful original scientific jobs and
+actual C/S/M source artifacts. It owns the massless bare-soil surface only.
+This next work unit must add owned finite pond heat storage; it must not claim
+that a closed bare-soil ledger qualifies crop, snow, ice or whole SWAP energy.
+
+Affected invariants1/2/3/4/5/7/9/13/21/23/25: retain the single existing E08
+thermal solve and original B1 equations; explicit physical state/forcing;
+no rejected physical commit, residual correction or missing-data defaults.
+
+## Physical contract
+
+Use the same liquid/vapor caloric datum as E15: liquid4.18J/cm3/K,
+vapor1.819J/cm3/K and vapor reference2501J/cm3 at0C. Inputs are step-integrated
+amounts per unit horizontal area: pond liquid depths V0,V1[cm], initial pond
+temperature Tp0[C], actual gross liquid inlet R[cm] and its explicit donor Tr,
+actual evaporation E[cm], runoff O[cm], signed downward soil top liquid face F,
+net radiation Q[J/cm2], air conductance H[J/cm2/K], air temperature Ta,
+and pond/soil conductance K[J/cm2/K]. The caller must own the physical law for K;
+the massless bare-soil contact distance cannot silently become a pond resistance.
+Pond is a declared well-mixed warm liquid control volume with no canopy, snow,
+ice, phase equilibrium, radiation penetration, external solids or dry-gas store.
+All active data have availability markers. A missing initial temperature when
+V0>0 is a refusal, never an inferred air/soil temperature. No universal field
+validity is inferred from this explicit finite-volume physical model.
+
+    V1-V0 = R + max(-F,0) - max(F,0) - E - O.
+    Up1-Up0 = Cl*(V1*Tp1 - V0*Tp0).
+    Up1-Up0 = Q + H*(Ta-Tp1) + Cl*R*Tr
+                - (L0+Cv*Tp1)*E - Cl*O*Tp1
+                - K*(Tp1-Tsoil1) - Cl*max(F,0)*Tp1
+                + Cl*max(-F,0)*Tsoil1.
+
+The coupled backward-Euler surface is eliminated algebraically:
+
+    A = Cl*V1 + H + K + Cl*(max(F,0)+O) + Cv*E
+    B = K + Cl*max(-F,0)
+    D = Q + H*Ta + Cl*R*Tr + Cl*V0*Tp0 - L0*E
+    Tp1 = D/A + (B/A)*Tsoil1.
+
+Feed that affine donor/contact into the existing E08 solve once. No new thermal
+factorization or iterative second temperature solver. Independently recompute
+the full soil+pond inventories and actual external energies in extended
+precision. Retain the1e-9J/cm2 soil/local/pond/combined energy limit and the E15
+surface-water gate; do not tune a gate for pond dynamics. A=0 is unanchored and
+refused. Produced Tp1 must remain finite and nonnegative. At V0=V1=0 delegate
+to the unchanged E15 entry and retain bit-exact surface/soil result preservation.
+
+The component returns a trial result only, never mutates request, prior pond
+state or forcing and publishes no accepted result on refusal. New persistent
+native pond heat state is required before enabling an original-project pond
+route. It must store actual accepted Tp and a complete model identity, refuse
+foreign/incomplete/invalid pond state and demonstrate same-process refusal,
+rollback/retry and exact complete native cold continuation. Do not prescribe
+future pond temperatures as a substitute for that evolving state. E16/default
+routes, original native formats and their closed owners remain unchanged;
+a new optional pond codec has its own identity and explicit admission.
+
+## Qualification and completion
+
+First persist physical implementation and small driver before local O0/O2.
+Independent100-digit full n+1 matrix and inventory reconstruction must cover
+finite storage, formation, drainage/drying, gross rain+evaporation, runoff,
+upward soil donation, interior/bottom exchange and nonzero pond heating/cooling.
+Include exact zero-volume E15 preservation, missing-temperature/inventory,
+unbalanced water, malformed soil, nonfinite/cold/unanchored refusals, complete
+input invariance and same-process valid retry. Reuse unchanged E08/E15/E16 raw
+evidence by exact dependency identity; never replay their full periods.
+
+The whole E17 work unit is not complete at component-only tests: actual owned
+original-water/meteorology mapping, persistent pond heat/native transaction,
+targeted native warm pond trajectory, portable affected-source proof and actual
+C/genuineS/M admission remain required. Avoid broad combinations and campaigns.
+Retain all new original raw/negative/censor observations once in accepted Git
+custody before releasing disposable output. Keep global historical equivalence
+and whole crop/snow/phase energy NOT_QUALIFIED. SWTILL1/SWBOTB9 has zero actual
+model and negative selections.
