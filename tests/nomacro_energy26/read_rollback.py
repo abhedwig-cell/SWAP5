@@ -11,7 +11,8 @@ def read(z,old,build,output):
  body,inverse=transform(body.encode(),pairs,'Literal independent original E25 private-vector/descriptor/poison/retry and fresh energy checks, applied to current actual E26 fixture and archive locations; no old source owner run.')
  r=json.loads(z.read('RESULT.json'));original=old.read('native/provider/build/swap-obj/temperature.o');visible,visibility=(previous.elf if original.startswith(b'\x7fELF') else previous.coff)(original)
  fixture,di=driver();c,ci=previous.helper(visibility);binaries={label:z.read('rollback/bottom1/'+label+'.exe') for label in ('baseline','visible')};reports={}
- ns=dict(previous.__dict__);ns.update(SCI=SCI,z=z,r=r,pin=r['compiler_sha256'],opt=r['optimization'],old=old,build=build,original=original,visible=visible,visibility=visibility,driver=fixture,di=di,c=c,ci=ci,binaries=binaries,reports=reports,output=output);exec(body,ns)
+ complete=['energy08-trace.txt','energy24-surface.txt','energy24-original-input.txt','energy24-inventory.txt','DIRECT_CONTROL_STATE.bin','DIRECT_CANOPY_HEAT.bin','CONTROL_VALUES.txt']
+ ns=dict(previous.__dict__);ns.update(SCI=SCI,z=z,r=r,pin=r['compiler_sha256'],opt=r['optimization'],complete=complete,old=old,build=build,original=original,visible=visible,visibility=visibility,driver=fixture,di=di,c=c,ci=ci,binaries=binaries,reports=reports,output=output);exec(body,ns)
  for bottom in (1,2):
   br=r['rollback']['bottoms'][str(bottom)];assert br['actual_energy26_bundle_source']==SCI and br['new_complete_export_owner_refusal_bytes']==204
   for label in ('refuse-root-scalar','refuse-leaf-range','refuse-interception-ownership'):
