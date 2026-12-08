@@ -20,6 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   energy:
+    name: Pond energy ${{ matrix.os }} ${{ matrix.opt }}
     strategy:
       fail-fast: false
       matrix:
