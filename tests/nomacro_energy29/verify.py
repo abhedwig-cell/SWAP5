@@ -46,7 +46,7 @@ def verify(work_root):
   for item in api['artifacts']:
    aid=str(item['id']);b=raw.read('native/'+aid+'.zip');assert len(b)==item['size_in_bytes'] and H(b)==item['digest'].split(':')[1]
    path=folder/(aid+'.zip');path.write_bytes(b)
-   with contextlib.redirect_stdout(io.StringIO()):r=read_http(path,item['id'],H(b),SCI,folder/aid)
+   with contextlib.redirect_stdout(io.StringIO()):r=read_http(path,aid,H(b),SCI,folder/aid)
    assert r['actual_reader_source']==git('rev-parse','HEAD').decode().strip()
    assert normalize(r)==normalize(json.loads(raw.read('read/'+aid+'/RESULT.json')))
    reports.append(normalize(r))
