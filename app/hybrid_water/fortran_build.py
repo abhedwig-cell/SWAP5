@@ -48,7 +48,7 @@ def build(directory,opt='O2',reuse=None):
  if reuse:
   prior=json.loads(Path(reuse).read_text());plain=lambda f:[x for x in f if not x.startswith(('-I','-J'))]
   if prior['compiler_sha256']!=r['compiler_sha256']or prior['optimization']!=opt or plain(prior['flags'])!=plain(flags):raise ValueError('Reuse compiler/options mismatch')
-  old={x['source']:x for x in prior['compile']};roots=sorted({Path(x['object']).parent for x in old.values()if 'object_sha256'in x});flags+=['-I'+str(p)for p in roots]
+  old={x['source']:x for x in prior['compile']};roots=list(dict.fromkeys(Path(x['object']).parent for x in reversed(prior['compile'])if 'object_sha256'in x));flags+=['-I'+str(p)for p in roots]
   r['reused_module_images']={str(p):H(p.read_bytes())for folder in roots for p in folder.glob('*.mod')}
  sources,imports=closure('app/hybrid_water/project_window.f90');objects=[];changed=set();persist()
  for i,p in enumerate(sources):
