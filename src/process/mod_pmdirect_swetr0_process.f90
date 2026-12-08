@@ -4,6 +4,7 @@ module mod_pmdirect_swetr0_process
   implicit none
   private
   public :: evaluate_pmdirect_bare_surface16_daily
+  public :: evaluate_pmdirect_unvegetated_surface17_daily
 
   integer, parameter, public :: PMDIRECT_SWETR0_OK = 0
   integer, parameter, public :: PMDIRECT_SWETR0_INVALID_DAY = 1
@@ -108,7 +109,22 @@ contains
     call evaluate_pmdirect_swetr0_daily_core(weather, site, canopy, result, diagnostics, surface_energy, bare_surface_available)
   end subroutine evaluate_pmdirect_bare_surface16_daily
 
-  pure subroutine evaluate_pmdirect_swetr0_daily_core(weather, site, canopy, result, diagnostics, surface_energy, bare_surface_available)
+  pure subroutine evaluate_pmdirect_unvegetated_surface17_daily(weather, site, canopy, result, diagnostics, soil_energy, pond_energy, available)
+    type(pmdirect_swetr0_weather_t), intent(in) :: weather
+    type(pmdirect_swetr0_site_t), intent(in) :: site
+    type(pmdirect_swetr0_canopy_t), intent(in) :: canopy
+    type(pmdirect_swetr0_daily_result_t), intent(out) :: result
+    type(pmdirect_swetr0_diagnostics_t), intent(out) :: diagnostics
+    real(real64),intent(out)::soil_energy(3),pond_energy(3)
+    logical,intent(out)::available
+    call evaluate_pmdirect_swetr0_daily_core(weather,site,canopy,result,diagnostics,soil_energy,available,pond_energy)
+    available=available.and.all(ieee_is_finite(pond_energy))
+    if(.not.available)then
+      soil_energy=0.0_real64;pond_energy=0.0_real64
+    end if
+  end subroutine evaluate_pmdirect_unvegetated_surface17_daily
+
+  pure subroutine evaluate_pmdirect_swetr0_daily_core(weather, site, canopy, result, diagnostics, surface_energy, bare_surface_available, pond_surface_energy)
     type(pmdirect_swetr0_weather_t), intent(in) :: weather
     type(pmdirect_swetr0_site_t), intent(in) :: site
     type(pmdirect_swetr0_canopy_t), intent(in) :: canopy
@@ -116,6 +132,7 @@ contains
     type(pmdirect_swetr0_diagnostics_t), intent(out) :: diagnostics
 
     real(real64), intent(out), optional :: surface_energy(3)
+    real(real64), intent(out), optional :: pond_surface_energy(3)
     logical, intent(out), optional :: bare_surface_available
     real(real64) :: tav, tavk, tmnk, tmxk, palt, lambda, ea, ed, vpd, delta, gamma, rho, cp
     real(real64) :: zm, zh, chplant, ud, dgrass, zomgrass, fmeas, zact, dact, zomact, fact
@@ -125,6 +142,7 @@ contains
     real(real64) :: ptra_dry, ptra_wet, eintc
 
     if(present(surface_energy)) surface_energy=0.0_real64
+    if(present(pond_surface_energy)) pond_surface_energy=0.0_real64
     if(present(bare_surface_available)) bare_surface_available=.false.
     result = pmdirect_swetr0_daily_result_t()
     diagnostics = pmdirect_swetr0_diagnostics_t()
@@ -272,6 +290,7 @@ contains
     if(present(surface_energy).and.present(bare_surface_available)) then
       if(.not.canopy%crop_emerged.and.canopy%vegetation_cover_fraction==0.0_real64.and.canopy%lai==0.0_real64) then
         surface_energy=[(rns-rnl)*1.0e6_real64,rho*cp*1000.0_real64/ras,tav]
+        if(present(pond_surface_energy)) pond_surface_energy=[(rnp-rnl)*1.0e6_real64,rho*cp*1000.0_real64/ras,tav]
         bare_surface_available=all(ieee_is_finite(surface_energy)).and.surface_energy(2)>0.0_real64
         if(.not.bare_surface_available) surface_energy=0.0_real64
       end if

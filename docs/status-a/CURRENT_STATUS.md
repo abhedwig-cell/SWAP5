@@ -1,5 +1,33 @@
 # SWAP5 Status-A current status
 
+## Finite pond heat and actual local closure (2026-12-08)
+
+[Energy16 actual admission](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy16/CANONICAL_ADMISSION_RECEIPT.json)
+owns the admitted warm bare-soil daily meteorology/water connection.
+[Energy17 status](https://github.com/abhedwig-cell/SWAP5/blob/codex/nomacro-energy17/integration/nomacro-energy17/STATUS.json)
+tracks the next explicit well-mixed liquid pond model, with finite heat storage,
+actual original pond Penman radiation, actual evaporation/runoff and a separate
+28-byte evolving pond-temperature codec. Original Windows and Ubuntu O0/O2
+evidence now passes independent packet, inventory, rollback and complete-native
+readback. Current canonical admission is tracked separately in that status.
+
+Local O0/O2 each pass two new labelled severe-rain primary days:19636 thermal
+steps plus5000 exact complete-native cold steps. Every soil/pond/combined energy
+inventory and actual local/column/surface Newton residual is checked. Maximum
+independent combined residual1.82e-12J/cm2 across both hosts is below the
+unchanged1e-9 limit.
+Five actual post-B1 refusal contexts per optimization restore thermal and pond
+physical bytes and inputs exactly, then retry bitwise equal to a direct step.
+
+An original strong-rain water counterexample is retained. The new route adds
+an explicitly separate stricter convergence policy to the same original Newton
+operator; no mass or energy tolerance is relaxed and no balancing source is
+invented. Original B1, old physical kernels, practical/default commands and
+existing native schemas remain unchanged. The new option has its own identity.
+Whole crop/snow/phase energy, universal private inner water/crop rollback and
+historical scientific equivalence remain NOT_QUALIFIED. SWTILL1/SWBOTB9 has
+zero actual model and negative selections. Older entries retain their dates.
+
 ## Explicit bare-surface energy and actual forcing coupling (2026-12-08)
 
 [Energy15 admission](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy15/CANONICAL_ADMISSION_RECEIPT.json)
