@@ -54,7 +54,9 @@ def hydraulic(parent_source):
     def replace(old,new):
         nonlocal text
         assert text.count(old)==1,(old,text.count(old));text=text.replace(old,new,1);changes.append(dict(old=old,new=new,count=1))
-    replace('\nsubroutine headcalc\n','\nsubroutine headcalc\n   use mod_energy17_water_acceptance,only:assess_energy17_water,last_water17\n')
+    replace('\nsubroutine headcalc\n','\nsubroutine headcalc\n   use mod_energy17_water_acceptance,only:assess_energy17_water,last_water17,water_acceptance17_t\n')
+    replace('   mass_polish_at = 0\n','   mass_polish_at = 0\n   last_water17=water_acceptance17_t()\n')
+    replace('!  Convergence could not been reached\n',"!  Convergence could not been reached\n   if(fldtmin)error stop 'ENERGY17_UNCONVERGED_MINIMUM_STEP_REFUSED'\n")
     anchor='      if (budget_enabled .and. .not.flnonconv) then'
     guard='''      if (.not.flnonconv) then
          call assess_energy17_water(dt,F(1:NN),dz(1:NN),thetm1(1:NN),theta(1:NN),pondm1,pond, &

@@ -156,11 +156,21 @@ bytes but not the executable mode on POSIX. Retain the complete original failed
 HTTPs/logs and conclusions. This is a new E17 adapter transfer defect, not an
 energy residual failure or evidence that those Ubuntu model days completed.
 
-Replace only that kernel transfer with copy2. No compiled physical/numerical
-Fortran, forcing, state codec or model equation changes. Prove the complete
-one-line Python source inverse against d4, unchanged relevant Fortran/generator
-sources and actual copied-kernel SHA. Run a current local Windows build/launch
-smoke to check the changed transfer without repeating its qualified model days.
+Replace only that kernel transfer with copy2. Prove the complete one-line
+Python builder inverse against d4 and actual copied-kernel SHA. Run a current
+local Windows build/launch smoke without repeating qualified model days.
+
+A concurrent source audit found the original minimum-step exhausted-iteration
+branch explicitly continues without convergence. The E17 generated HeadCalc
+must instead refuse that branch and clear prior numerical scratch at each
+entry. No PDE equation, physical state codec, forcing or convergence bound
+changes. Prove the exact three control/scratch-only source insertions against
+the original d4 generated hydraulic source. The original complete Windows
+worker logs contain no unconverged-continuation warning, use closed bottom6
+with the active full column, and record a closed numerical assessment for every
+qualified step. Those successful-path observations may be inherited; the new
+exhausted-minimum-step branch requires a real controlled production refusal
+test. Keep original warning/reference behavior available outside the E17 route.
 
 The Ubuntu continuation must read the actual original failed HTTP bytes from
 versioned recovery custody, preserve their failed roles and reuse only their
