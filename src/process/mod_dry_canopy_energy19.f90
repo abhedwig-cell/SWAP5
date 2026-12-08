@@ -18,23 +18,68 @@ module mod_dry_canopy_energy19
   logical::produced=.false.,complete_for_declared_leaf=.false.,whole_crop_energy_complete=.false.,full_swap_energy_complete=.false.
   real(real64)::leaf_temperature=0d0,root_energy=0d0,air_energy=0d0,vapor_energy=0d0,mass_residual=0d0,energy_residual=0d0
  end type
- public::trial_dry_canopy19
+ type,public::instantaneous_canopy22_request_t
+  type(dry_canopy19_request_t)::leaf
+  real(real64)::interception_in=0d0,interception_vapor=0d0,rain_temperature=0d0
+  logical::actual_interception_owned=.false.,rain_donor_available=.false.
+  logical::instantaneous_warm_massless_leaf_declared=.false.
+ end type
+ type,public::instantaneous_canopy22_result_t
+  integer::status=E19_INPUT
+  logical::produced=.false.,complete_for_declared_instantaneous_leaf=.false.
+  logical::whole_crop_energy_complete=.false.,full_swap_energy_complete=.false.
+  type(dry_canopy19_result_t)::leaf
+  real(real64)::interception_mass_residual=0d0,intercepted_rain_energy=0d0,intercepted_vapor_energy=0d0
+ end type
+ public::trial_dry_canopy19,trial_instantaneous_canopy22
 contains
  pure subroutine trial_dry_canopy19(r,result)
   type(dry_canopy19_request_t),intent(in)::r
   type(dry_canopy19_result_t),intent(out)::result
-  real(real128)::root,mass,scale,temperature,denominator,air,vapor,residual
+  call trial_canopy22_core(r,result,r%dry_massless_warm_leaf_declared,.false.,0d0,0d0,0d0)
+ end subroutine
+
+ pure subroutine trial_instantaneous_canopy22(r,result)
+  type(instantaneous_canopy22_request_t),intent(in)::r
+  type(instantaneous_canopy22_result_t),intent(out)::result
+  type(dry_canopy19_result_t)::leaf
+  result=instantaneous_canopy22_result_t()
+  if(.not.r%actual_interception_owned.or..not.r%rain_donor_available)return
+  result%status=E19_DOMAIN
+  if(.not.r%instantaneous_warm_massless_leaf_declared.or.r%leaf%dry_massless_warm_leaf_declared)return
+  call trial_canopy22_core(r%leaf,leaf,r%instantaneous_warm_massless_leaf_declared,.true., &
+   r%interception_in,r%interception_vapor,r%rain_temperature)
+  result%status=leaf%status
+  if(.not.leaf%produced)return
+  result%leaf=leaf;result%leaf%complete_for_declared_leaf=.false.
+  result%interception_mass_residual=real(real(r%interception_in,real128)-real(r%interception_vapor,real128),real64)
+  result%intercepted_rain_energy=real(real(4.18d0,real128)*real(r%interception_in,real128)*real(r%rain_temperature,real128),real64)
+  result%intercepted_vapor_energy=real(real(r%interception_vapor,real128)*(real(2501d0,real128)+ &
+   real(1.819d0,real128)*real(leaf%leaf_temperature,real128)),real64)
+  result%produced=.true.;result%complete_for_declared_instantaneous_leaf=.true.
+ end subroutine
+
+ pure subroutine trial_canopy22_core(r,result,domain_declared,wet_enabled,interception_in,interception_vapor,rain_temperature)
+  type(dry_canopy19_request_t),intent(in)::r
+  type(dry_canopy19_result_t),intent(out)::result
+  logical,intent(in)::domain_declared,wet_enabled
+  real(real64),intent(in)::interception_in,interception_vapor,rain_temperature
+  real(real128)::root,mass,scale,temperature,denominator,air,vapor,residual,rain,interception_mass,interception_scale
   integer::i,n
   result=dry_canopy19_result_t()
   if(.not.r%forcing_available.or..not.r%actual_water_owned.or..not.r%donors_available.or..not.r%caloric_range_available)return
   result%status=E19_DOMAIN
-  if(.not.r%dry_massless_warm_leaf_declared.or.r%other_heat_or_storage_active)return
+  if(.not.domain_declared.or.r%other_heat_or_storage_active)return
   result%status=E19_INPUT
   if(.not.allocated(r%root_withdrawal).or..not.allocated(r%soil_withdrawal).or..not.allocated(r%donor_temperature))return
   n=size(r%root_withdrawal)
   if(n<1.or.size(r%soil_withdrawal)/=n.or.size(r%donor_temperature)/=n)return
   if(any(.not.ieee_is_finite([r%radiation,r%air_contact,r%air_temperature,r%transpiration])))return
   if(r%air_contact<0d0.or.r%transpiration<0d0)return
+  if(wet_enabled)then
+   if(any(.not.ieee_is_finite([interception_in,interception_vapor,rain_temperature])))return
+   if(interception_in<0d0.or.interception_vapor<0d0)return
+  endif
   if(any(.not.ieee_is_finite(r%temperature_range)))return
   if(r%temperature_range(1)<0d0.or.r%temperature_range(2)<=r%temperature_range(1))return
   if(any(.not.ieee_is_finite(r%root_withdrawal)).or.any(.not.ieee_is_finite(r%soil_withdrawal)).or. &
@@ -48,13 +93,29 @@ contains
    root=root+real(4.18d0,real128)*real(r%root_withdrawal(i),real128)*real(r%donor_temperature(i),real128)
   enddo
   if(abs(mass)>min(1.0e-10_real128,128*real(epsilon(1d0),real128)*max(real(tiny(1d0),real128),scale)))return
+  if(wet_enabled)then
+   interception_mass=real(interception_in,real128)-real(interception_vapor,real128)
+   interception_scale=real(interception_in,real128)+real(interception_vapor,real128)
+   if(abs(interception_mass)>min(1.0e-10_real128,128*real(epsilon(1d0),real128)* &
+     max(real(tiny(1d0),real128),interception_scale)))return
+  endif
   result%status=E19_DOMAIN
   if(any(r%donor_temperature<r%temperature_range(1)).or.any(r%donor_temperature>r%temperature_range(2)))return
+  if(wet_enabled.and.interception_in>0d0)then
+   if(rain_temperature<r%temperature_range(1).or.rain_temperature>r%temperature_range(2))return
+  endif
   denominator=real(r%air_contact,real128)+real(1.819d0,real128)*real(r%transpiration,real128)
+  if(wet_enabled)denominator=denominator+real(1.819d0,real128)*real(interception_vapor,real128)
   result%status=E19_UNANCHORED
   if(denominator<=0)return
+  if(wet_enabled)then
+   rain=real(4.18d0,real128)*real(interception_in,real128)*real(rain_temperature,real128)
+   temperature=(real(r%radiation,real128)+real(r%air_contact,real128)*real(r%air_temperature,real128)+root+rain- &
+    real(2501d0,real128)*real(r%transpiration,real128)-real(2501d0,real128)*real(interception_vapor,real128))/denominator
+  else
   temperature=(real(r%radiation,real128)+real(r%air_contact,real128)*real(r%air_temperature,real128)+root- &
     real(2501d0,real128)*real(r%transpiration,real128))/denominator
+  endif
   ! Publish binary64 temperature only after checking its actual rounded ledger.
   temperature=real(real(temperature,real64),real128)
   result%status=E19_DOMAIN
@@ -62,7 +123,9 @@ contains
   if(temperature<real(r%temperature_range(1),real128).or.temperature>real(r%temperature_range(2),real128))return
   air=real(r%air_contact,real128)*(real(r%air_temperature,real128)-temperature)
   vapor=real(r%transpiration,real128)*(real(2501d0,real128)+real(1.819d0,real128)*temperature)
+  if(wet_enabled)vapor=vapor+real(interception_vapor,real128)*(real(2501d0,real128)+real(1.819d0,real128)*temperature)
   residual=real(r%radiation,real128)+air+root-vapor
+  if(wet_enabled)residual=residual+rain
   result%status=E19_ENERGY
   if(.not.ieee_is_finite(residual).or.abs(residual)>1.0e-9_real128)return
   result%leaf_temperature=real(temperature,real64);result%root_energy=real(root,real64)
