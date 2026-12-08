@@ -42,7 +42,10 @@ for name,label in [('day','primary'),('cold','cold')]:
  rows=re.findall(r'NEXT13_INVENTORY\s+([^\r\n]+)',runs[label]['stdout']);assert len(rows)==1
  t,before,after,ins,outs,recorded=map(float,rows[0].split());x=r['native_files'][name+'.bin-initial.bin']['stock_cm'];y=r['native_files'][name+'.bin']['stock_cm'];res=y-x-ins+outs
  assert t==3 and abs(x-before)<=1e-10 and abs(y-after)<=1e-10 and abs(res)<=1e-9;balances[label]=dict(start_stock_cm=x,end_stock_cm=y,in_cm=ins,out_cm=outs,independent_residual_cm=res)
-views=[list(map(float,row.split()))for row in re.findall(r'DAY11_SOURCE_DAY\s+([^\r\n]+)',runs['primary']['stdout'])];assert len(views)==1 and views[0][0]==2 and views[0][1]==3/232
+views=[list(map(float,row.split()))for row in re.findall(r'DAY11_SOURCE_DAY\s+([^\r\n]+)',runs['primary']['stdout'])]
+lcc=int(re.search(r'(?mi)^\s*LCC\s*=\s*(\d+)',(out/'input/sources/wintcer1.crp').read_text()).group(1));dvs=0.0
+for _ in range(2):dvs=min(2.0,dvs+2.0/lcc)
+assert len(views)==1 and views[0][0]==2 and views[0][1]==dvs
 windows=[v[3:]for v in views]+[list(map(float,row.split()))for row in re.findall(r'NEXT13_SOURCE_WINDOW\s+([^\r\n]+)',runs['primary']['stdout'])]
 with localcontext()as ctx:
  ctx.prec=40;points=[]
