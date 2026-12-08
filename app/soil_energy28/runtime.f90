@@ -1,7 +1,7 @@
 ! Explicit manufactured G=0 original-daily Snow / warm E08 soil application.
 ! No legacy equation is patched and no heat is inferred from a residual.
 module mod_original_snow_energy28
- use iso_fortran_env,only:real64,real128,is_iostat_end
+ use iso_fortran_env,only:real64,real128
  use ieee_arithmetic,only:ieee_is_finite
  use mod_snow_process
  use mod_snow_phase_energy18
