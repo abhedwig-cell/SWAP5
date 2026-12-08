@@ -1,5 +1,22 @@
 # SWAP5 Status-A current architecture
 
+## Actual original soil-to-leaf energy ownership (2026-12-08)
+
+Energy21 reads original qrot(i)*dt and the separate original integral owner
+qrosum*dt. E20 receives actual withdrawals and final soil candidate root donor
+temperatures. A root transfer is removed once from the complete external
+inventory. The original source and B1 object remain literal; a checked thermal
+adapter restores all original thermal arrays, boundary values and table cursors
+before returning a managed refusal. This does not claim complete private water
+or crop rollback. Native cold continuation binds the full original result.end
+and macro.bin; the massless leaf adds no fictitious persistent heat state.
+
+Actual original canopy/root inputs are independently observed. Unchanged E15
+bare physics is selected only at real pre-emergence zero canopy and zero roots;
+active emerged canopy uses the E20 under-canopy entry. Wet state, Rutter storage,
+ponds, redistribution, detailed crop chemistry and unsupported thermal processes
+are refused. This separate opt-in route does not change the default release.
+
 ## One soil solve and actual internal root heat ownership (2026-12-08)
 
 Energy20 composes unchanged E08 soil/liquid/dry-gas physics, one explicitly
