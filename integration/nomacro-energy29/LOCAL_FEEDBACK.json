@@ -1,0 +1,33 @@
+{
+  "status": "BOUNDED_LOCAL_GNU16_O0_CONTACT_APPLICATION_FEEDBACK_PASS",
+  "actual_build_source": "4380bc01b23ad555a5ca8852017a9fefeddcf501",
+  "actual_primary_runtime_source": "d094c0754dd879f6292e3678ee25e1025dbac18f",
+  "actual_control_reader_source": "f77bf6989c15037cd6bc989690a26d5bd52d8498",
+  "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+  "new_affected_compiler_executions": 6,
+  "original_provider_or_kernel_compiled": false,
+  "new_primary_days": 3,
+  "primary_steps": 892,
+  "unchanged_water_and_event_packets": 892,
+  "active_day1_contact_into_soil_J_cm2": "-200.1480000000001325594269457540560892623724697211525530037528752965673289887504893158620689064264302",
+  "maximum_cell_residual_J_cm2": "1.93049790608538196509660634526467304643038166705720265993319940431798570262743998969212738801E-13",
+  "maximum_full_period_residual_J_cm2": "1.337642365884334225211009704274980676055548243938008614591628898229317135577525565207423E-10",
+  "fixed_energy_limit_J_cm2": "1e-9",
+  "full_result_end_and_macro_bin_hot_cold_and_retry_exact": true,
+  "actual_active_contact_late_refusal_and_clean_retry_exact": true,
+  "accepted_owner_bytes_unchanged_on_refusal": true,
+  "actual_live_negative_roles": 5,
+  "actual_native_decoder_roles": 5,
+  "portable_science_qualified": false,
+  "canonical_admitted": false,
+  "whole_SWAP_energy_qualified": false,
+  "universal_private_water_crop_rollback_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0,
+  "pilot_input_provenance_note": "Initial local control and input files were generated from then-uncommitted prospective methods, subsequently preserved in commit4380bc01. Their source field f783ec39 is the actual checkout base, not an assertion that the new methods existed in that old commit. Do not rewrite those original reports. Subsequent native control generation runs committed methods with exact source and method hashes.",
+  "retained_observer_failures": [
+    "Initial E25 method audit wrongly expected later ownership/reader methods at the earlier scientific producer; actual original reader source is d862039d. Current reader differs by a preserved path-portability fix only; no old owner was executed.",
+    "Initial manufactured-control reference assumed a homogeneous response; fixed donor enthalpy makes it affine. Two independent basis responses correct the observer/input design before production execution, without changing prescribed heat.",
+    "Initial water preservation observer compared inactive bottom reservoir temperatures. The changed initial thermal state changes that unused diagnostic. Bottom conductance is exactly zero; all actual water, material, donor and event packets remain exact. The original failed observer result remains retained."
+  ]
+}
