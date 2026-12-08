@@ -16,7 +16,7 @@ type(pond_surface17_result_t)::warm_result,cold_result
 type(pond_surface17_forcing_t)::bad,good
 integer(int8),allocatable::saved(:),packed(:),copied(:),malformed(:)
 integer::j,step,status,u,bytes_n,expected,check
-real(8)::v1(6),rain(6),evap(6),runoff(6)
+real(8)::v1(6),rain(6),evap(6),runoff(6),expected_depth
 character(64)::name
 '''
     src=src.replace('use iso_fortran_env,only:int64','use iso_fortran_env,only:int64,int8')
@@ -73,6 +73,13 @@ if(status/=P17_STATE.or.decoded%initialized.or.out%produced)error stop 'UNINITIA
 f%pond0=.01d0
 call trial_pond_heat17(r,f,committed,decoded,out,status)
 if(status/=P17_DEPTH.or.decoded%initialized.or.out%produced)error stop 'FOREIGN_PRIOR_DEPTH'
+open(newunit=u,file='valid-depths.txt',status='old')
+do j=1,32
+ read(u,*)expected_depth
+ write(name,'(a,i0,a)')'valid-',j,'.bin'
+ call read_valid(trim(name),expected_depth)
+end do
+close(u)
 do j=1,8
  write(name,'(a,i0,a)')'bad-',j,'.bin'
  open(newunit=u,file=trim(name),access='stream',form='unformatted',status='old')
@@ -97,7 +104,22 @@ do j=1,8
 end do
 write(*,*)'POND_STATE_TRIAL_CODEC_ROLLBACK_AND_COLD_PASS'
 '''
-    return src.replace('contains\nfunction capture()',extra+'\ncontains\nfunction capture()',1)
+    sub='''subroutine read_valid(path,depth)
+character(*),intent(in)::path
+real(8),intent(in)::depth
+integer::unit,code
+integer(int8)::data(28)
+integer(int8),allocatable::roundtrip(:)
+type(pond_heat17_state_t)::state
+open(newunit=unit,file=path,access='stream',form='unformatted',status='old')
+read(unit)data;close(unit)
+call restore_pond_heat17(data,depth,state,code)
+if(code/=P17_OK.or..not.state%initialized)error stop 'INDEPENDENT_VALID_CODEC_REFUSED'
+call pack_pond_heat17(state,roundtrip,code)
+if(code/=P17_OK.or.any(data/=roundtrip))error stop 'INDEPENDENT_VALID_CODEC_NOT_EXACT'
+end subroutine
+'''
+    return src.replace('contains\nfunction capture()',extra+'\ncontains\n'+sub+'function capture()',1)
 
 def run(output,base,opt):
     output.mkdir(exist_ok=False);start=time.monotonic();record=json.loads((base/'RESULT.json').read_text(encoding='utf8'))
@@ -106,6 +128,9 @@ def run(output,base,opt):
     compiler=Path(shutil.which('gfortran'));assert H(compiler.read_bytes())==record['compiler_sha256']
     valid=encoded(0.,0.);bad=[valid[:-1],b'X'+valid[1:],valid[:12]+bytes([valid[12]^1])+valid[13:],encoded(.1,float('nan')),encoded(-.1,1.),encoded(.1,-1.),encoded(0.,1.),encoded(.1,10.)]
     for i,b in enumerate(bad,1):(output/('bad-'+str(i)+'.bin')).write_bytes(b)
+    depths=[i*.013 for i in range(1,33)]
+    for i,depth in enumerate(depths,1):(output/('valid-'+str(i)+'.bin')).write_bytes(encoded(depth,7.+i*.379))
+    (output/'valid-depths.txt').write_text('\n'.join(format(d,'.17g') for d in depths)+'\n',encoding='ascii')
     (output/'state-driver.f90').write_text(source(),encoding='utf8')
     unit=ROOT/'src/process/mod_pond_heat_state17.f90';flags=['-'+opt,'-ffree-line-length-none','-ffp-contract=off','-fcheck=all'];commands=[]
     for path in (unit,output/'state-driver.f90'):
@@ -129,7 +154,7 @@ def run(output,base,opt):
         obs=component.oracle(c,soil,ts);assert abs(pond)<=1e-9 and abs(combined)<=1e-9
         obs.update(native_sha256=H(b),depth_cm=depth,temperature_C=temp);reports.append(obs)
         c.update(pond0=depth,pond_temperature0=temp,temperature0=soil,water0=c['water1'][:])
-    result=dict(status='OWNED_POND_STATE_NATIVE_BYTES_EXACT_COLD_AND_INTERNAL_ROLLBACK_LOCAL_PASS',actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),optimization=opt,compiler_sha256=H(compiler.read_bytes()),compiled_new_production_units=1,reused_unchanged_production_units=5,reused_source=record['actual_source'],reused_object_sha256={p.name:H(p.read_bytes()) for p in objects[:5]},new_source_sha256=H(unit.read_bytes()),commands=commands,trajectory_steps=6,late_mass_refusals_and_direct_retries=6,exact_cold_codec_steps=6,malformed_native_refusals=8,missing_or_foreign_state_refusals=3,codec_bytes=28,independent_canonical_struct_crc_bytes=True,observations=reports,wall_seconds=time.monotonic()-start,full_original_project_native_qualified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',canonical_admitted=False,excluded_pair_actual_selections=0)
+    result=dict(status='OWNED_POND_STATE_NATIVE_BYTES_EXACT_COLD_AND_INTERNAL_ROLLBACK_LOCAL_PASS',actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),optimization=opt,compiler_sha256=H(compiler.read_bytes()),compiled_new_production_units=1,reused_unchanged_production_units=5,reused_source=record['actual_source'],reused_object_sha256={p.name:H(p.read_bytes()) for p in objects[:5]},new_source_sha256=H(unit.read_bytes()),commands=commands,trajectory_steps=6,late_mass_refusals_and_direct_retries=6,exact_cold_codec_steps=6,independent_valid_codec_cases=32,malformed_native_refusals=8,missing_or_foreign_state_refusals=3,codec_bytes=28,independent_canonical_struct_crc_bytes=True,observations=reports,wall_seconds=time.monotonic()-start,full_original_project_native_qualified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',canonical_admitted=False,excluded_pair_actual_selections=0)
     (output/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8');print(json.dumps({k:v for k,v in result.items() if k not in ('observations','commands','reused_object_sha256')}));return result
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--base',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);a=p.parse_args();run(a.output.resolve(),a.base.resolve(),a.opt)
