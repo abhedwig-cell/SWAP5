@@ -1,5 +1,5 @@
 """Small new application link; exact old provider/kernel retained as old inputs."""
-import argparse,hashlib,json,pathlib,shutil,subprocess,sys
+import argparse,hashlib,json,pathlib,re,shutil,subprocess,sys
 ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'app/hybrid_water'))
 import daily_host,experimental_project
 from tests.nomacro_energy28 import render
@@ -62,7 +62,10 @@ def build(recovered,case,output,opt):
         path=output/name;oldpath=parent/name
         if oldpath.exists() and path.read_bytes().replace(b'\r\n',b'\n')==oldpath.read_bytes().replace(b'\r\n',b'\n'):
             obj=oldpath.with_suffix('.o');assert obj.exists()
-            for f in [obj,*parent.glob(name.removesuffix('.f90').lower()+'.mod')]:shutil.copyfile(f,output/f.name)
+            modules=re.findall(r'(?mi)^\s*module\s+((?!procedure\b)\w+)',path.read_text(encoding='cp1252'))
+            for f in [obj,*[parent/(module.lower()+'.mod') for module in modules]]:
+                assert f.is_file(),str(f)
+                shutil.copyfile(f,output/f.name)
             reused[name]=dict(original_source_sha256=H(oldpath.read_bytes()),original_object_sha256=H(obj.read_bytes()))
         else:command([str(compiler),*emitted['donor_flags'],*includes,'-c',str(path)],path.stem)
     replacements={p.name:p for p in output.glob('*.o')}
