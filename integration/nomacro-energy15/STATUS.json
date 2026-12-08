@@ -1,10 +1,10 @@
 {
   "work_unit": "SWAP5-NOMACRO-ENERGY15",
   "baseline": "1b78bb7c3b65dd79a2c6ce3259ecc1a34ddb830a",
-  "status": "IMPLEMENTED_LOCAL_O0_O2_QUALIFIED_PORTABILITY_PENDING",
+  "status": "BOUNDED_BARE_SOIL_ENERGY_OBSERVATIONS_QUALIFIED_ADMISSION_PENDING",
   "implemented": true,
   "locally_tested": true,
-  "scientific_qualified": false,
+  "scientific_qualified": true,
   "canonical_admitted": false,
   "scope": "Explicit massless bare-soil surface radiation/sensible/latent/rain/runoff coupling, one existing E08 thermal solve, independent complete skin plus soil energy inventory",
   "B1_changed": false,
@@ -22,5 +22,15 @@
   "old_historical_model_periods": 0,
   "preservation": "Exact admitted E08 body compiled beside current kernel; absent-option status and all returned thermal arrays/budgets bitwise equal for every control. B1, adapter, native schemas and closed source owners remain literal.",
   "cost_censor": "Initial O2 generated observation driver hit its 45-second compile timeout; verified orphaned observation compiler stopped. Original driver/source/process identity retained. Revised observation driver compiled O0, all production and exact parent units remain selected O0/O2. No physics or tolerance change.",
-  "next_action": "Targeted four-host original artifact qualification, exact source composition and real canonical admission. Then connect explicit available original forcing/actual water ownership; no inference of missing surface or phase terms."
+  "original_scientific_source": "00344e96b2475cbbfb8e343774b4378e27d52542",
+  "original_scientific_run": 47951307239,
+  "scientific_workflow_conclusion": "cancelled",
+  "successful_scientific_jobs": 3,
+  "cancelled_Windows_O2_job": 147089803631,
+  "cancelled_job_all_recorded_steps_completed_successfully": true,
+  "independently_read_original_HTTPs": [16118847043, 16118662139, 16118292956, 16117253786],
+  "raw_data": "c61165b2e0f747bf649387a55d6e1c8b6e652543",
+  "raw_sha256": "f9eaeb47ac28ff173c08ffe5bf6eef33585ca7674033ffee06b10db9152ef8b3",
+  "qualification_judgment": "Four complete original source/physical observations independently pass; workflow lifecycle remains cancelled. No terminal-success or global-equivalence claim.",
+  "next_action": "Exact composed source and real canonical admission. Then connect explicit available original forcing/actual water ownership; no inference of missing surface or phase terms."
 }

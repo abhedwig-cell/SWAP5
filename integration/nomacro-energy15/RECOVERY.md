@@ -24,9 +24,26 @@ Original surface source member bytes and hashes, preparation helpers and
 earlier exact driver source are in energy15-surface-contract-v1. Preserve all
 important evidence once centrally before releasing these resources.
 
-Next: run only .github/workflows/nomacro-energy15.yml at a concrete immutable
-science commit, read four original HTTP ZIPs independently, compose new current
-source ownership against exact predecessor metadata scope and literal inverse.
+Portable source00344e96b2475cbbfb8e343774b4378e27d52542,
+run47951307239: three successful jobs; WindowsO2 job147089803631 cancelled
+around the five-minute limit after every recorded step completed successfully,
+including actual source/physics and original artifact upload. Original four
+HTTPs16118847043/16118662139/16118292956/16117253786 independently read:
+full source scope, binary observations, 100-digit matrix/local/combined energy,
+exact unchanged E08 outputs, read-only refusals and same-process retries pass.
+Scientific observations qualify the declared bare-soil contract; cancelled
+workflow lifecycle remains separately recorded. No status is relabelled green.
+See explicit evidence custody policy in CONTRACT. No model observations repeated
+merely to replace this administrative status.
+
+Raw data c61165b2e0f747bf649387a55d6e1c8b6e652543,
+RAW/ENERGY15_RAW_V1.zip:10086106bytes178members,SHA256
+f9eaeb47ac28ff173c08ffe5bf6eef33585ca7674033ffee06b10db9152ef8b3.
+All actual bytes read back from Git; old accepted evidence remains once through
+the retained real E14 data parent. Initial local build censor and source remain.
+
+Next: finish composed current-source ownership and actual canonical admission
+against exact predecessor metadata scope and literal inverse.
 Do not run the closed Energy14 owner at this changed HEAD. Do not select broad
 old model campaigns. Reconcile actual canonical before admission. This is not
 whole soil/plant/atmosphere qualification or historical scientific equivalence.

@@ -58,3 +58,22 @@ water/heat sources, refusal and same-process retry. Compare the absent-option
 E08 path against exact admitted source; reuse other unchanged proof by identity.
 No old full model periods. SWTILL1/SWBOTB9 has zero actual model or negative
 selections. B1, practical RELEASE06 and all historical/phase claims stay separate.
+
+## Evidence custody and execution lifecycle
+
+Numerical qualification requires the actual source check, production driver,
+independent physical assertions and original artifact upload to have succeeded,
+and the original ZIP to pass independent source/binary/matrix/inventory reading.
+Workflow lifecycle status is a separate technical judgment. A terminal cancelled
+job is retained as cancelled, even when all those owning steps completed and its
+complete original artifact independently qualifies the bounded physics. Missing,
+partial or failed physical evidence fails closed. No unrelated green workflow
+substitutes for missing science. Avoid repeating unchanged model observations
+solely to replace an administrative lifecycle status with a green label.
+
+Run47951307239 had three successful jobs and Windows O2 job147089803631
+cancelled around the five-minute job limit after compiler installation consumed
+most of that interval. Every recorded step, including the actual scientific
+driver and original artifact upload, completed successfully. Artifact16118292956
+was independently read. Preserve this complete observation and cancelled role;
+do not describe that workflow as terminal success or erase the execution censor.
