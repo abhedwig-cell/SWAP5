@@ -1,7 +1,7 @@
 """Guarded E37 source-only emission, literal namespace adaptation to E40."""
-import argparse,hashlib,json,pathlib,subprocess
+import argparse,hashlib,json,pathlib,subprocess,sys
+ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tests.nomacro_energy37.emit import emit as original
-ROOT=pathlib.Path(__file__).resolve().parents[2]
 def emit(provider,case,output,opt='O0'):
  before=original(provider,case,output,opt)
  changes={}
