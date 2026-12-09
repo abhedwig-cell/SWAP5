@@ -1,0 +1,414 @@
+{
+  "O0": {
+    "project": {
+      "source_commit": "3834f34247604b56e36c1b66222863e7a764cc75",
+      "optimization": "O0",
+      "scope": "One fixed normalized source project into the unchanged production kernel; no field or arbitrary SWP converter claim",
+      "commands": [
+        {
+          "label": "build",
+          "argv": [
+            "C:\\Users\\Veldh012\\swap5-macro-project08\\tools\\solute\\run_water.py",
+            "--macro-v5-project",
+            "--build-only",
+            "--input",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-evidence\\qualification004-O0\\source-project\\project.json",
+            "--output",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-O0\\build004\\bundle",
+            "--kernel-opt",
+            "O0",
+            "--reuse-record",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-O0\\build003\\bundle\\native-build\\BUILD.json"
+          ],
+          "returncode": 0
+        },
+        {
+          "label": "hot",
+          "argv": [
+            "C:\\Users\\Veldh012\\swap5-macro-project08\\tools\\solute\\run_water.py",
+            "--macro-v5-project",
+            "--build-bundle",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-O0\\build004\\bundle",
+            "--output",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-evidence\\qualification004-O0\\hot",
+            "--intervals",
+            "2"
+          ],
+          "returncode": 0
+        },
+        {
+          "label": "cold",
+          "argv": [
+            "C:\\Users\\Veldh012\\swap5-macro-project08\\tools\\solute\\run_water.py",
+            "--macro-v5-project",
+            "--build-bundle",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-O0\\build004\\bundle",
+            "--output",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-evidence\\qualification004-O0\\cold",
+            "--intervals",
+            "2",
+            "--restart",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-evidence\\qualification004-O0\\hot\\accepted-interval-1.zip"
+          ],
+          "returncode": 0
+        }
+      ],
+      "complete": true,
+      "public_source_to_production_native_exact_to_original": true,
+      "own_cold_complete_native_and_cumulative_history_exact": true,
+      "all_source_packet_and_restart_negatives": [
+        {
+          "label": "initial-selector",
+          "refused": true,
+          "error": "Unsupported explicit initial state"
+        },
+        {
+          "label": "boundary-selector",
+          "refused": true,
+          "error": "Unsupported explicit physical boundary"
+        },
+        {
+          "label": "active-root-model",
+          "refused": true,
+          "error": "Unsupported explicit physical boundary"
+        },
+        {
+          "label": "nonzero-inactive-root",
+          "refused": true,
+          "error": "Active root uptake requires its separately owned crop/root configuration; this profile explicitly disables it"
+        },
+        {
+          "label": "missing-cell-forcing",
+          "refused": true,
+          "error": "Exact explicit fields required: t0_day,t1_day,top_flux_cm_day,bottom_flux_cm_day,net_rain_cm_day,root_extraction_cm_day,subsurface_irrigation_cm_day,matrix_drainage_cm_day"
+        },
+        {
+          "label": "clock-gap",
+          "refused": true,
+          "error": "Finite contiguous original forcing intervals required"
+        },
+        {
+          "label": "clock-overlap",
+          "refused": true,
+          "error": "Finite contiguous original forcing intervals required"
+        },
+        {
+          "label": "wrong-vector-shape",
+          "refused": true,
+          "error": "Explicit nonnegative cell forcing required: matrix_drainage_cm_day"
+        },
+        {
+          "label": "negative-rain",
+          "refused": true,
+          "error": "Finite contiguous original forcing intervals required"
+        },
+        {
+          "label": "CRC-correct-packet-and-forged-binding",
+          "refused": true,
+          "error": "Source-to-packet mapping changed"
+        },
+        {
+          "label": "wrong-source-binding",
+          "refused": true,
+          "error": "Restart belongs to another complete source/build binding"
+        },
+        {
+          "label": "wrong-history-clock",
+          "refused": true,
+          "error": "Invalid accepted source clock or inventory"
+        },
+        {
+          "label": "wrong-cumulative-water",
+          "refused": true,
+          "error": "Native and cumulative history differ"
+        },
+        {
+          "label": "wrong-displayed-cumulative",
+          "refused": true,
+          "error": "Interval/cumulative water or displayed history differs"
+        },
+        {
+          "label": "native-dimension",
+          "refused": true,
+          "seconds": 0.4860558000509627,
+          "limit_seconds": 20,
+          "returncode": 1,
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-O0\\build004\\bundle\\native-build\\macro_project08.exe",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-evidence\\qualification004-O0\\native-dimension",
+            "5718708169109694756",
+            "1",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-evidence\\qualification004-O0\\native-dimension\\native",
+            "-"
+          ]
+        },
+        {
+          "label": "native-overflow-count",
+          "refused": true,
+          "seconds": 0.1498534000129439,
+          "limit_seconds": 20,
+          "returncode": 1,
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-O0\\build004\\bundle\\native-build\\macro_project08.exe",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-evidence\\qualification004-O0\\native-overflow-count",
+            "5718708169109694756",
+            "1",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-evidence\\qualification004-O0\\native-overflow-count\\native",
+            "-"
+          ]
+        }
+      ],
+      "original_source_files_unchanged": true,
+      "original_general07_data": "23f92caa195d2a036d990985b228c20650a84842",
+      "field_qualified": false,
+      "automatic_legacy_project_converter": false
+    },
+    "default": {
+      "source_commit": "dde77e054592d13638ce0be83b16adafd383598c",
+      "optimization": "O0",
+      "commands": [
+        {
+          "label": "build",
+          "argv": [
+            "C:\\Users\\Veldh012\\swap5-macro-project08\\tools\\solute\\run_water.py",
+            "--macro-v5-water",
+            "--build-only",
+            "--input",
+            "C:\\Users\\Veldh012\\swap5-macro-project08\\reference\\swap-4.3.1\\projects\\3.macroporeflow",
+            "--output",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-O0\\default001",
+            "--kernel-opt",
+            "O0",
+            "--reuse-record",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-O0\\build004\\bundle\\native-build\\BUILD.json"
+          ],
+          "returncode": 0
+        },
+        {
+          "label": "default",
+          "argv": [
+            "C:\\Users\\Veldh012\\swap5-macro-project08\\tools\\solute\\run_water.py",
+            "--macro-v5-water",
+            "--build-bundle",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-O0\\default001",
+            "--output",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-evidence\\default001-O0\\run",
+            "--days",
+            "1"
+          ],
+          "returncode": 0
+        }
+      ],
+      "complete": true,
+      "original_default_native_and_history_prefix_exact": true,
+      "original_data": "bf901fc5eda19f0364548f78ca49e7c591915748",
+      "native_sha256": "2e925eb55568a1efc5f6d5f2f9af6b3b9af7c2b2ec31229eb59079418c7c1f32"
+    }
+  },
+  "O2": {
+    "project": {
+      "source_commit": "3834f34247604b56e36c1b66222863e7a764cc75",
+      "optimization": "O2",
+      "scope": "One fixed normalized source project into the unchanged production kernel; no field or arbitrary SWP converter claim",
+      "commands": [
+        {
+          "label": "build",
+          "argv": [
+            "C:\\Users\\Veldh012\\swap5-macro-project08\\tools\\solute\\run_water.py",
+            "--macro-v5-project",
+            "--build-only",
+            "--input",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-evidence\\qualification004-O2\\source-project\\project.json",
+            "--output",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-O2\\build004\\bundle",
+            "--kernel-opt",
+            "O2",
+            "--reuse-record",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-O2\\build003\\bundle\\native-build\\BUILD.json"
+          ],
+          "returncode": 0
+        },
+        {
+          "label": "hot",
+          "argv": [
+            "C:\\Users\\Veldh012\\swap5-macro-project08\\tools\\solute\\run_water.py",
+            "--macro-v5-project",
+            "--build-bundle",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-O2\\build004\\bundle",
+            "--output",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-evidence\\qualification004-O2\\hot",
+            "--intervals",
+            "2"
+          ],
+          "returncode": 0
+        },
+        {
+          "label": "cold",
+          "argv": [
+            "C:\\Users\\Veldh012\\swap5-macro-project08\\tools\\solute\\run_water.py",
+            "--macro-v5-project",
+            "--build-bundle",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-O2\\build004\\bundle",
+            "--output",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-evidence\\qualification004-O2\\cold",
+            "--intervals",
+            "2",
+            "--restart",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-evidence\\qualification004-O2\\hot\\accepted-interval-1.zip"
+          ],
+          "returncode": 0
+        }
+      ],
+      "complete": true,
+      "public_source_to_production_native_exact_to_original": true,
+      "own_cold_complete_native_and_cumulative_history_exact": true,
+      "all_source_packet_and_restart_negatives": [
+        {
+          "label": "initial-selector",
+          "refused": true,
+          "error": "Unsupported explicit initial state"
+        },
+        {
+          "label": "boundary-selector",
+          "refused": true,
+          "error": "Unsupported explicit physical boundary"
+        },
+        {
+          "label": "active-root-model",
+          "refused": true,
+          "error": "Unsupported explicit physical boundary"
+        },
+        {
+          "label": "nonzero-inactive-root",
+          "refused": true,
+          "error": "Active root uptake requires its separately owned crop/root configuration; this profile explicitly disables it"
+        },
+        {
+          "label": "missing-cell-forcing",
+          "refused": true,
+          "error": "Exact explicit fields required: t0_day,t1_day,top_flux_cm_day,bottom_flux_cm_day,net_rain_cm_day,root_extraction_cm_day,subsurface_irrigation_cm_day,matrix_drainage_cm_day"
+        },
+        {
+          "label": "clock-gap",
+          "refused": true,
+          "error": "Finite contiguous original forcing intervals required"
+        },
+        {
+          "label": "clock-overlap",
+          "refused": true,
+          "error": "Finite contiguous original forcing intervals required"
+        },
+        {
+          "label": "wrong-vector-shape",
+          "refused": true,
+          "error": "Explicit nonnegative cell forcing required: matrix_drainage_cm_day"
+        },
+        {
+          "label": "negative-rain",
+          "refused": true,
+          "error": "Finite contiguous original forcing intervals required"
+        },
+        {
+          "label": "CRC-correct-packet-and-forged-binding",
+          "refused": true,
+          "error": "Source-to-packet mapping changed"
+        },
+        {
+          "label": "wrong-source-binding",
+          "refused": true,
+          "error": "Restart belongs to another complete source/build binding"
+        },
+        {
+          "label": "wrong-history-clock",
+          "refused": true,
+          "error": "Invalid accepted source clock or inventory"
+        },
+        {
+          "label": "wrong-cumulative-water",
+          "refused": true,
+          "error": "Native and cumulative history differ"
+        },
+        {
+          "label": "wrong-displayed-cumulative",
+          "refused": true,
+          "error": "Interval/cumulative water or displayed history differs"
+        },
+        {
+          "label": "native-dimension",
+          "refused": true,
+          "seconds": 0.10555520001798868,
+          "limit_seconds": 20,
+          "returncode": 1,
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-O2\\build004\\bundle\\native-build\\macro_project08.exe",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-evidence\\qualification004-O2\\native-dimension",
+            "5718708169109694756",
+            "1",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-evidence\\qualification004-O2\\native-dimension\\native",
+            "-"
+          ]
+        },
+        {
+          "label": "native-overflow-count",
+          "refused": true,
+          "seconds": 0.08482739998726174,
+          "limit_seconds": 20,
+          "returncode": 1,
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-O2\\build004\\bundle\\native-build\\macro_project08.exe",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-evidence\\qualification004-O2\\native-overflow-count",
+            "5718708169109694756",
+            "1",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-evidence\\qualification004-O2\\native-overflow-count\\native",
+            "-"
+          ]
+        }
+      ],
+      "original_source_files_unchanged": true,
+      "original_general07_data": "23f92caa195d2a036d990985b228c20650a84842",
+      "field_qualified": false,
+      "automatic_legacy_project_converter": false
+    },
+    "default": {
+      "source_commit": "dde77e054592d13638ce0be83b16adafd383598c",
+      "optimization": "O2",
+      "commands": [
+        {
+          "label": "build",
+          "argv": [
+            "C:\\Users\\Veldh012\\swap5-macro-project08\\tools\\solute\\run_water.py",
+            "--macro-v5-water",
+            "--build-only",
+            "--input",
+            "C:\\Users\\Veldh012\\swap5-macro-project08\\reference\\swap-4.3.1\\projects\\3.macroporeflow",
+            "--output",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-O2\\default001",
+            "--kernel-opt",
+            "O2",
+            "--reuse-record",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-O2\\build004\\bundle\\native-build\\BUILD.json"
+          ],
+          "returncode": 0
+        },
+        {
+          "label": "default",
+          "argv": [
+            "C:\\Users\\Veldh012\\swap5-macro-project08\\tools\\solute\\run_water.py",
+            "--macro-v5-water",
+            "--build-bundle",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-O2\\default001",
+            "--output",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a1d419-6607-7c12-b0dc-f8ae427e8330-3bef53d8\\macro-project08-evidence\\default001-O2\\run",
+            "--days",
+            "1"
+          ],
+          "returncode": 0
+        }
+      ],
+      "complete": true,
+      "original_default_native_and_history_prefix_exact": true,
+      "original_data": "bf901fc5eda19f0364548f78ca49e7c591915748",
+      "native_sha256": "2e925eb55568a1efc5f6d5f2f9af6b3b9af7c2b2ec31229eb59079418c7c1f32"
+    }
+  }
+}
