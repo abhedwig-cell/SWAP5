@@ -6,7 +6,9 @@ from tests.nomacro_energy48.portable import DATA,SCI
 H=lambda b:hashlib.sha256(b).hexdigest();ENC=lambda x:(json.dumps(x,indent=2)+'\n').encode()
 SOURCE='2213abea6633fb591f7e2745def1695195586879';RUN=48386455981
 def norm(v):
- v=copy.deepcopy(v);v.pop('actual_reader_source',None);return v
+ # JSON object keys are strings. Compare persisted scientific reports after
+ # the same JSON representation, retaining every scientific value and role.
+ v=json.loads(json.dumps(v));v.pop('actual_reader_source',None);return v
 def read(path,sha,api_path,output):
  scope=source.check();body=path.read_bytes();assert H(body)==sha;api=json.loads(api_path.read_bytes());assert api['source']==SOURCE and api['run']==RUN and len(api['jobs'])==len(api['artifacts'])==4 and all(j['conclusion']=='success'for j in api['jobs']);entry=next(r for r in api['artifacts']if r['digest']=='sha256:'+sha);assert entry['size_in_bytes']==len(body)and entry['workflow_run']['head_sha']==SOURCE and entry['workflow_run']['id']==RUN;z=zipfile.ZipFile(io.BytesIO(body));assert len(z.namelist())==len(set(z.namelist()));output.mkdir(exist_ok=False,parents=True);native=output/'native';native.mkdir();inventory={}
  for info in z.infolist():
