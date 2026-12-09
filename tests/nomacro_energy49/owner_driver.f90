@@ -52,6 +52,15 @@ program phase_bare49_driver
   enddo
   write(*,*)'CACHE49_ORIGINAL_WORDS_PASS_NO_MODEL_CALLS';stop
  endif
+ ! This additional fresh-worker mode performs only codec operations.
+ if(trim(mode)=='final-cold')then
+  call load_words('BARE_COLD.bin',words)
+  call decode_phase_bare49(c,words,.002d0,final,status)
+  if(status/=C49_OK)error stop 'FRESH_FINAL_COLD_REFUSED'
+  call capture(final,canonical);call equal(words,canonical,'FRESH_FINAL_COLD_WORDS')
+  call persist('BARE_FRESH_ROUNDTRIP.bin',canonical)
+  write(*,*)'FINAL_COLD49_FRESH_NO_MODEL_CALLS_PASS';stop
+ endif
  f%soil_contact=1d-5;f%forcing_available=.true.;f%rain_temperature_available=.true.
  f%actual_water_fluxes=.true.;f%bare_massless_domain_declared=.true.
  open(newunit=parent_unit,file='BARE_PARENTS.txt',status='new',action='write')
