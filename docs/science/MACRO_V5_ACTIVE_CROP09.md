@@ -1,10 +1,12 @@
 # Source-bound active macropore crop and root input
 
-Status: Windows/Ubuntu O0/O2 qualified in the original first source window; canonical admission remains pending. This page does not expand the historical field-validation boundary.
+Status: Windows/Ubuntu O0/O2 qualified in the original first source window and admitted through PR1968 at b6002513d0d3700c5fa844f3c77fa86ff7f1b949. This page does not expand the historical field-validation boundary.
 
 The explicit `tools/solute/run_water.py --macro-v5-crop-project` route binds one normalized v5 material document to hashed CRP, SWP controls/root-depth declaration, BBC, DRA, daily weather and two detailed-rain files. The material document is authoritative for hydraulic properties, geometry, initial water state and v5 coefficients. The SWP is used for the named water/numerical controls and RDS; this route does not translate its duplicate hydraulic tables. The explicitly selected water profile excludes heat and solute even though the retained original SWP has SWHEA=1. It is not a general legacy-project converter.
 
 The route uses the existing fixed IDEV1 crop, reference evapotranspiration, Rutter interception, Boesten evaporation, Feddes drought uptake, drainage and macropore production processes. Potential transpiration and the cumulative root distribution are source-derived. Actual extraction is recalculated by the production root owner for accepted hydraulic substeps; a prescribed nonzero sink vector cannot substitute for that owner.
+
+This opt-in profile requires positive potential and actual root uptake as its active-coupling qualification witness. Zero-demand or fully suppressed-uptake windows are outside this bounded public profile. Such refusal is a supported-scope limitation, not a physical assertion that roots should extract water in those states. The existing original-project route keeps its previously qualified full-profile behavior.
 
 The supported composition is the first declared source window, local time zero through material DTMAX, with two explicit interval endpoints on the same initial crop stage. Seasonal crop progression, sowing, harvest, rotations and arbitrary later-day initialization require a separate input contract. No such general seasonal mapping is claimed here.
 
