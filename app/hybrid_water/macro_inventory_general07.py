@@ -57,13 +57,13 @@ class InventoryMaterial:
 
 
 def material_from_source_packet(body):
-    """Observe the exact existing50701 material packet; do not broaden its runtime admission."""
+    """Observe50701or explicit50702material; this does not broaden runtime admission."""
     if len(body) < 52 or (len(body)-4) % 8:
         raise ValueError('Invalid material packet length')
     if zlib.crc32(body[:-4]) != struct.unpack('<I', body[-4:])[0]:
         raise ValueError('Material CRC mismatch')
     schema, n, nl, nd, identity, model = struct.unpack_from('<6q', body)
-    if schema != 50701 or model != 5 or min(n, nl, nd) < 1:
+    if schema not in (50701, 50702) or model != 5 or min(n, nl, nd) < 1:
         raise ValueError('Unsupported material packet identity')
     if max(n, nl, nd) > MAX_RECORDS or n*nd > MAX_RECORDS:
         raise ValueError('Material exceeds existing codec bounds')
