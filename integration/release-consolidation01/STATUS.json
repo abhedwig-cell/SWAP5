@@ -51,6 +51,12 @@
       "classification": "RELEASE_BLOCKER",
       "finding": "Initial partial-clone CI package materialization did not reach model stage",
       "action": "Cancelled only owned pre-model run after checking all jobs; transport exact already verified immutable source ZIP; new run48323298585, no scientific period replay"
+    },
+    {
+      "id": "R03",
+      "classification": "RELEASE_BLOCKER",
+      "finding": "Initial copied normalized example lost original line endings and correctly failed public source hashing before model calls",
+      "action": "Canonical bytes restored; source package validates hashes before packaging; only missing normalized/sensitivity/negative tests selected, no completed primary period replay"
     }
   ],
   "dependency_surface": [
@@ -67,5 +73,6 @@
   "original_local_source": "2d5f7e44d6f064ba581c0ea04f9a3a627ca4772a",
   "recovery_point": "STATUS.json, RECONCILIATION.json, source package receipt, all original native outputs under registered build allocations",
   "source_package": "CI_SOURCE.zip, exact physical source2d5f7e44d6f064ba581c0ea04f9a3a627ca4772a",
-  "local_windows_O0_A": "COMPLETE_ALL_FOUR_APPLICATIONS_AND_OWN_COLD_TRANSACTIONS_PASS"
+  "local_windows_O0_A": "COMPLETE_ALL_FOUR_APPLICATIONS_AND_OWN_COLD_TRANSACTIONS_PASS",
+  "local_normalized_O0": "PASS, original cold bytes/history exact, three no-output malformed recovery refusals and fixed-forcing interval refinements"
 }
