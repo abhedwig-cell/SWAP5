@@ -4,7 +4,9 @@ ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tests.nomacro_energy49.source import check
 H=lambda b:hashlib.sha256(b).hexdigest()
 def prepare(previous,recovered,output):
- scope=check();bm=json.loads((previous/'BUILD.json').read_bytes());record=json.loads((recovered/'RECOVERED.json').read_bytes());assert record['original_artifact_id']==16303307432 and record['original_zip_sha256']=='3e32f61cdd00cb72a4c136e351b4a33e498482b5aab59fceb5fc6c95cc4cbfbe'
+ scope=check();bm=json.loads((previous/'BUILD.json').read_bytes());record=json.loads((recovered/'RECOVERED.json').read_bytes())
+ from tests.nomacro_energy49.retain_native_products import ROWS
+ assert (record['original_artifact_id'],record['original_zip_sha256'])in[(row[0],row[1])for row in ROWS]
  output.mkdir(exist_ok=False);case=output/'case';shutil.copytree(previous/'producer-case',case)
  before={p.relative_to(case).as_posix():H(p.read_bytes())for p in case.rglob('*')if p.is_file()};assert before==bm['input_inventory']
  p=case/'swap.swp';s=p.read_text(encoding='cp1252');assert re.search(r'(?m)^\s*SWTILL\s*=\s*0',s)and re.search(r'(?m)^\s*SWMACRO\s*=\s*0',s)
@@ -13,7 +15,7 @@ def prepare(previous,recovered,output):
  emission=output/'emitted';emission.mkdir();changes={};generated={}
  pairs=[('mod_warm_bare_energy47','mod_internal_receiver_energy49'),('S5EW4701','S5EW4901'),('ENERGY47_ACTUAL_WATER_WARM_BARE_ATMOSPHERE_V1','ENERGY49_ACTUAL_WATER_INTERNAL_LIQUID_SOIL_V1')]+[(name+'47',name+'49')for name in ['seed','snow','route','finish','pending_native_probe','native','precheck_native','step','contact','top_donor','solve','skin']];pairs.sort(key=lambda p:len(p[0]),reverse=True)
  for name in ['swap.f90','swap_main.f90','macropore.f90','original_temperature47.f90']:
-  b=(recovered/name).read_bytes();assert H(b)==record['members']['emitted/'+name];assert b.replace(b'\r\n',b'\n')==(previous/name).read_bytes().replace(b'\r\n',b'\n');s=b.decode();edits=[]
+  b=(recovered/name).read_bytes();assert H(b)==(record['members'].get('emitted/'+name)or record['members'].get('build/'+name));assert b.replace(b'\r\n',b'\n')==(previous/name).read_bytes().replace(b'\r\n',b'\n');s=b.decode();edits=[]
   for old,new in pairs:
    if old in s:s=s.replace(old,new)
   if name=='swap.f90':
