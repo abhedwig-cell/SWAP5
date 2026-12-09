@@ -64,6 +64,11 @@ program dimensioned_handoff
   t%initial_state%ponding_depth=0d0;t%initial_state%groundwater_level=m%values(2)
   allocate(t%initial_state%macropore,source=m%initial_macro)
  end associate
+ ! This manufactured case declares no root uptake, subsurface irrigation or
+ ! matrix-drain flux. The production forcing contract requires explicit arrays
+ ! even for those inactive processes; absence must never silently become zero.
+ allocate(forcing%root_extraction_sink(n),forcing%subsurface_irrigation_source(n),forcing%drainage_flux_by_level(1,n))
+ forcing%root_extraction_sink=0d0;forcing%subsurface_irrigation_source=0d0;forcing%drainage_flux_by_level=0d0
  forcing%bottom_flux=0d0;allocate(forcing%macropore_top_input)
  forcing%macropore_top_input%supplied=.true.;forcing%macropore_top_input%net_rain_rate_cm_per_day=10d0
  forcing%top_flux=-10d0*config%tiles(1)%parameters%macropore%matrix_area_fraction(1)
