@@ -1,0 +1,52 @@
+{
+  "work_unit": "SWAP5-RELEASE-CONSOLIDATION01",
+  "baseline": "31bc40f0da80cd96aa3958c2dca007c3303b28da",
+  "branch": "codex/release-consolidation01",
+  "implemented": false,
+  "persisted": true,
+  "tested": false,
+  "qualified": false,
+  "release_type": "RC1_REVIEW_ONLY_NO_FINAL_TAG",
+  "overlap": "Active nonmacro energy46 branch excluded; macro owner idle after project08 canonical closure",
+  "invariants": [
+    1,
+    2,
+    3,
+    7,
+    13,
+    22,
+    23
+  ],
+  "next_action": "Fix package-only Git source identity blocker; qualify Windows/Ubuntu O0/O2 full existing three nonmacro applications plus explicit Andelst SWMACRO0 view, full original Andelst v5 and public normalized five-cell two-domain verification",
+  "test_selection": {
+    "owner": "SWAP5-RELEASE-CONSOLIDATION01",
+    "changed_dependency": "Joint standalone source package and package-aware source identity; no numerical expression or criterion changes",
+    "scientific_claim": "Two explicitly bounded usable release profiles from one frozen source tree",
+    "expected_seconds_per_context": 1200,
+    "selected": [
+      "grass1827",
+      "hupsel1096",
+      "saltfarm1461",
+      "Andelst nomacro481 explicit SWMACRO0 projection",
+      "Andelst v5 481",
+      "normalized5cell2domain2interval"
+    ],
+    "inherited": "Prior RC3/release06/v5 physical qualification only after exact source/input/policy reconciliation; no automatic blanket PASS"
+  },
+  "findings": [
+    {
+      "id": "R01",
+      "classification": "RELEASE_BLOCKER",
+      "finding": "Macro public build requires git even in source package",
+      "action": "Generic validated RELEASE_MANIFEST source identity; preserve real Git identity in checkout"
+    }
+  ],
+  "dependency_surface": [
+    "app/hybrid_water",
+    "src",
+    "tools/solute",
+    "reference/swap-4.3.1",
+    "integration/release-consolidation01/examples"
+  ],
+  "blockers": []
+}
