@@ -98,10 +98,13 @@ program dimensioned_handoff
   call require(allocated(results(1)%accepted_water_flux_substeps),'actual accepted component trace')
   do i=1,size(results(1)%accepted_water_flux_substeps)
    associate(a=>results(1)%accepted_water_flux_substeps(i))
-    h=a%t1-a%t0;e=sum(a%macropore_matrix_exchange_amount)
-    mr=sum(a%matrix_storage_change)+h*a%top_flux-h*a%bottom_flux-e-h*sum(a%subsurface_source-a%root_sink-a%drainage_sink)
-    wr=sum(a%macropore_storage_change)+e-h*sum(a%macropore_top_rate-a%macropore_bottom_rate-a%macropore_external_rate)
-    call require(max(abs(mr),abs(wr))<=1d-9,'independent accepted component inventories')
+    h=a%t1-a%t0;e=h*sum(a%macropore_matrix_exchange_domain)
+    mr=sum(m%dz*a%matrix_area_fraction*(a%water_end-a%water_start))+h*a%top_flux-h*a%bottom_flux-e- &
+      h*sum(a%subsurface_source-a%root_sink-a%drainage_sink)
+    wr=sum(a%macropore_water_end-a%macropore_water_start)-h*sum(a%macropore_vertical_face_rate(:,1))+e+ &
+      h*(sum(a%macropore_vertical_face_rate(:,n+1))+sum(a%macropore_external_outflow_rate))
+    call require(max(abs(mr),abs(wr))<=1d-10,'independent accepted component inventories')
+    call require(abs(e-h*sum(a%macropore_matrix_exchange))<=1d-12,'opposite internal exchange')
    end associate
   enddo
   call app%copy_committed_for_crop(1,owner,s);call require(s==0,'complete accepted owner')
