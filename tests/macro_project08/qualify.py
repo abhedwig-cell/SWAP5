@@ -23,7 +23,7 @@ def original():
 
 def fixture(out,read):
  out.mkdir();material=read('evidence/material001-O0/manufactured50702.json');d=json.loads(material);n=d['dimensions']['nodes'];assert(n,d['dimensions']['domains'])==(5,2)
- documents={'material':material,'initial':dict(schema='macro-v5-initial/1',mode='material-hydrostatic-equilibrium',pond_cm=0.0,canopy_cm=0.0),'boundary':dict(schema='macro-v5-boundary/1',bottom_mode=2,swkimpl=0,swkmean=1,swsophy=0,matrix_drainage_levels=1),'forcing':dict(schema='macro-v5-forcing/1',intervals=[])}
+ documents={'material':material,'initial':dict(schema='macro-v5-initial/1',mode='material-hydrostatic-equilibrium',pond_cm=0.0,canopy_cm=0.0),'boundary':dict(schema='macro-v5-boundary/1',bottom_mode=2,swkimpl=0,swkmean=1,swsophy=0,matrix_drainage_levels=1,root_extraction='disabled'),'forcing':dict(schema='macro-v5-forcing/1',intervals=[])}
  for i,rain in enumerate((10.0,0.0)):
   documents['forcing']['intervals'].append(dict(t0_day=i*.001,t1_day=(i+1)*.001,top_flux_cm_day=-rain*(1-d['static_macropore_cm'][0]/d['dz_cm'][0]),bottom_flux_cm_day=0.0,net_rain_cm_day=rain,root_extraction_cm_day=[0.0]*n,subsurface_irrigation_cm_day=[0.0]*n,matrix_drainage_cm_day=[0.0]*n))
  project=dict(schema='macro-v5-project/1',provenance=dict(role='manufactured-verification',reference='Literal original general07 five-cell/two-domain material and fixed two intervals; not field data'),inputs={},tile_id=607071,numerical_profile='original-macro-core')
@@ -55,7 +55,7 @@ def qualify(build,out,opt,reuse=None):
  source_hashes={p.name:H(p.read_bytes())for p in project.parent.iterdir()}
  base=load_project(project)
  # Source negatives retain exact changed documents and manifest, with proper hashes.
- for label,kind,change in [('initial-selector','initial',lambda d:d.update(mode='arbitrary-head')),('boundary-selector','boundary',lambda d:d.update(bottom_mode=3)),('missing-cell-forcing','forcing',lambda d:d['intervals'][0].pop('root_extraction_cm_day')),('clock-gap','forcing',lambda d:d['intervals'][1].update(t0_day=.0011)),('clock-overlap','forcing',lambda d:d['intervals'][1].update(t0_day=.0009)),('wrong-vector-shape','forcing',lambda d:d['intervals'][0].update(matrix_drainage_cm_day=[])),('negative-rain','forcing',lambda d:d['intervals'][0].update(net_rain_cm_day=-1.0))]:
+ for label,kind,change in [('initial-selector','initial',lambda d:d.update(mode='arbitrary-head')),('boundary-selector','boundary',lambda d:d.update(bottom_mode=3)),('active-root-model','boundary',lambda d:d.update(root_extraction='prescribed')),('nonzero-inactive-root','forcing',lambda d:d['intervals'][0]['root_extraction_cm_day'].__setitem__(0,.001)),('missing-cell-forcing','forcing',lambda d:d['intervals'][0].pop('root_extraction_cm_day')),('clock-gap','forcing',lambda d:d['intervals'][1].update(t0_day=.0011)),('clock-overlap','forcing',lambda d:d['intervals'][1].update(t0_day=.0009)),('wrong-vector-shape','forcing',lambda d:d['intervals'][0].update(matrix_drainage_cm_day=[])),('negative-rain','forcing',lambda d:d['intervals'][0].update(net_rain_cm_day=-1.0))]:
   folder=out/('negative-'+label);folder.mkdir();manifest=copy.deepcopy(base['document'])
   for name,body in base['sources'].items():
    if name=='project.json':continue

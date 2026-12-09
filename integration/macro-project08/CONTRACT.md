@@ -16,14 +16,22 @@ binds all sources, packets, executable and current host sources.
 
 The supported physical interface is explicit normalized water input, with
 hydrostatic material-equilibrium initialization (zero initial pond/canopy),
-existing prescribed bottom-flux mode2 and explicit root-extraction,
-subsurface-irrigation and one matrix-drainage-level arrays for every cell and
+existing prescribed bottom-flux mode2, explicitly disabled root uptake with
+mandatory zero root vectors, subsurface-irrigation and one matrix-drainage-level arrays for every cell and
 interval. Initial groundwater and initialized v5 coefficients are explicit
 material inputs. Top flux and net rain are separate explicit existing physical
 forcing fields, with the original sign conventions. No dimension is Andelst
 specific. Other initialization/physical selectors are refused, not inferred.
 This is not an automatic arbitrary SWP/MET/CRP converter and cannot establish
 source-specific coefficient derivation or a second authentic field validation.
+
+Source reconciliation: the original backend explicitly refuses nonzero root
+forcing unless its separately configured root owner is active. The new boundary
+declaration therefore requires root_extraction=disabled and refuses nonzero
+root vectors in both the host and native decoder before production stepping.
+It does not activate a crop/root process from a forcing vector. Generic crop
+source mapping remains a separately declared gap; bare-soil prescribed water
+forcing is the supported normalized project profile in this work unit.
 
 Use the existing material normalizer, production bootstrap, full Richards
 kernel and standard native2restart. No src/process/solver/runtime expression

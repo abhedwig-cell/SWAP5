@@ -63,7 +63,7 @@ def load_project(path):
  initial=documents['initial'];keys(initial,('schema','mode','pond_cm','canopy_cm'))
  if initial!={'schema':'macro-v5-initial/1','mode':'material-hydrostatic-equilibrium','pond_cm':0.0,'canopy_cm':0.0}or any(not finite(initial[k])for k in('pond_cm','canopy_cm')):raise ValueError('Unsupported explicit initial state')
  boundary=documents['boundary']
- if boundary!={'schema':'macro-v5-boundary/1','bottom_mode':2,'swkimpl':0,'swkmean':1,'swsophy':0,'matrix_drainage_levels':1}or any(type(boundary[k])is not int for k in boundary if k!='schema'):raise ValueError('Unsupported explicit physical boundary')
+ if boundary!={'schema':'macro-v5-boundary/1','bottom_mode':2,'swkimpl':0,'swkmean':1,'swsophy':0,'matrix_drainage_levels':1,'root_extraction':'disabled'}or any(type(boundary[k])is not int for k in boundary if k not in('schema','root_extraction')):raise ValueError('Unsupported explicit physical boundary')
  forcing=documents['forcing'];keys(forcing,('schema','intervals'));intervals=forcing['intervals'];n=len(typed.dz_cm)
  if forcing['schema']!='macro-v5-forcing/1'or not isinstance(intervals,list)or not intervals or len(intervals)*n>20000:raise ValueError('Bounded complete interval forcing required')
  values=[];previous=0.0
@@ -74,6 +74,7 @@ def load_project(path):
   for k in FIELDS[5:]:
    vector=row[k]
    if not isinstance(vector,list)or len(vector)!=n or any(not finite(x)or x<0 for x in vector):raise ValueError('Explicit nonnegative cell forcing required: '+k)
+   if k=='root_extraction_cm_day'and any(x!=0 for x in vector):raise ValueError('Active root uptake requires its separately owned crop/root configuration; this profile explicitly disables it')
    values.extend(vector)
  packet=struct.pack('<9q2d',50802,typed.parameter_id,n,len(intervals),d['tile_id'],2,0,1,0,initial['pond_cm'],initial['canopy_cm'])+struct.pack('<'+str(len(values))+'d',*values)
  packet+=struct.pack('<I',zlib.crc32(packet))

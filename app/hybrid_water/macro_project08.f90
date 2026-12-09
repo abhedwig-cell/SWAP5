@@ -52,6 +52,7 @@ program macro_project08
   call require(s==0,'complete explicit forcing row')
   call require(all(ieee_is_finite(v)).and.v(1)==previous.and.v(2)>previous.and.v(5)>=0d0,'contiguous finite source clock/rain')
   call require(all(ieee_is_finite(forcing%root_extraction_sink)).and.all(forcing%root_extraction_sink>=0d0),'explicit root forcing')
+  call require(all(forcing%root_extraction_sink==0d0),'explicit inactive root profile; no crop model inference')
   call require(all(ieee_is_finite(forcing%subsurface_irrigation_source)).and.all(forcing%subsurface_irrigation_source>=0d0),'explicit irrigation forcing')
   call require(all(ieee_is_finite(forcing%drainage_flux_by_level)).and.all(forcing%drainage_flux_by_level>=0d0),'explicit drainage forcing')
   previous=v(2);forcing%top_flux=v(3);forcing%bottom_flux=v(4)
