@@ -23,7 +23,7 @@ module mod_warm_bare_energy47
  integer,save::days=0,forcing_days=0,import_days=0,day_start_steps=0,parent_unit=0,parent_serial=0,stage=0,trace=0
  integer,save::probe_step=0,probe_pending_day=0
  character(64),save::binding=''
- real(real64),save::contact_rate=0,required_air=0,origin_clock=0,import_clock=0,observed_clock=0,observed_dt=0
+ real(real64),save::contact_rate=0,required_air=0,origin_clock=0,import_clock=0,import_origin=0,observed_clock=0,observed_dt=0
  real(real128),save::day_start_energy=0,day_start_exterior=0,day_start_water=0
  integer(int64),allocatable,save::import_words(:)
 contains
@@ -103,8 +103,8 @@ contains
    call decode_thermal47(context,import_words,t1900,candidate,status)
    if(status/=C47_OK)error stop 'E47 native full owner refused'
    if(any(candidate%water/=r%water0).or.any(candidate%temperature/=r%temperature0))error stop 'E47 actual original native water temperature join'
-   if(origin_clock+import_days/=t1900)error stop 'E47 native original calendar join'
-   accepted=candidate;days=import_days;import_pending=.false.;deallocate(import_words)
+   if(import_origin+import_days/=t1900)error stop 'E47 native original calendar join'
+   accepted=candidate;origin_clock=import_origin;days=import_days;import_pending=.false.;deallocate(import_words)
   elseif(.not.accepted%ready)then
    call seed_thermal47(context,r,t1900,accepted,status)
    if(status/=T47_OK)error stop 'E47 original warm seed unavailable'
@@ -121,6 +121,7 @@ contains
   use mod_irrigation,only:nird
   real(real64),intent(in)::tsoil1,tav
   real(real64),intent(inout)::epond,peva,empreva
+  type(soil_energy08_request_t)::r
   call configure47()
   if(.not.accepted%ready.or.pending.or.import_pending.or.days>=forcing_days)error stop 'E47 unseeded or duplicate bare day'
   if(t1900/=accepted%clock.or.any([ssnow,slw,gsnow,snrai,nraidt,pond,runon,nird]/=0d0))error stop 'E47 declared dry bare day only'
@@ -129,8 +130,9 @@ contains
   ! No Snow bulk temperature is invented. Original PEVA/EPOND/EMPREVA remain
   ! potentials; original water alone determines actual REVA and surface flows.
   melt=0d0;subl=0d0;working=accepted;pending=.true.;day_start_steps=working%steps
-  day_start_energy=working%energy_origin+working%energy_exterior;day_start_exterior=working%energy_exterior
-  day_start_water=working%water_origin+working%water_exterior
+  call context_request47(r)
+  day_start_energy=thermal47_stock(r,working%water,working%temperature);day_start_exterior=working%energy_exterior
+  day_start_water=sum(real(context%dz,real128)*real(working%water,real128))
  end subroutine
  subroutine route47()
   use mod_snow,only:ssnow,slw,gsnow,snrai,swsublim
@@ -240,12 +242,15 @@ contains
   type(soil_energy08_request_t)::r
   integer(int64),allocatable::words(:)
   integer::status,u
-  real(real128)::stock,day_residual
+  real(real128)::stock,day_residual,day_water_residual
   if(.not.pending.or.working%clock/=clock.or.origin_clock+days+1/=clock)error stop 'E47 daily clock join'
   if(any(working%water/=theta(1:numnod)).or.any(working%temperature/=tsoil(1:numnod)))error stop 'E47 actual daily physical join'
   call context_request47(r);stock=thermal47_stock(r,working%water,working%temperature)
   day_residual=stock-day_start_energy-(working%energy_exterior-day_start_exterior)
   if(abs(day_residual)>1.e-9_real128)error stop 'E47 fresh daily exterior budget'
+  day_water_residual=sum(real(context%dz,real128)*real(working%water,real128))-day_start_water &
+   -(working%water_exterior-accepted%water_exterior)
+  if(abs(10*day_water_residual)>1.e-12_real128)error stop 'E47 fresh daily water budget'
   call encode_thermal47(context,working,words,status)
   if(status/=C47_OK)error stop 'E47 full daily origin or cache budget'
   open(newunit=u,file=day_path47(days+1),status='new',action='write')
@@ -277,16 +282,18 @@ contains
   logical,intent(in)::restoring
   real(real64),intent(in)::clock
   integer(int64),allocatable::words(:)
-  integer::status,count,ios
+  integer::status,count,ios,stored_days
+  real(real64)::stored_origin
   call configure47()
   if(restoring)then
    if(pending.or.import_pending)error stop 'E47 duplicate or pending native import'
-   read(unit,iostat=ios)import_days,origin_clock,count
-   if(ios/=0.or.import_days<0.or.import_days>forcing_days.or.count<1.or.count>10000)error stop 'E47 native owner header'
-   allocate(import_words(count));read(unit,iostat=ios)import_words
+   stored_days=0;stored_origin=0;count=0
+   read(unit,iostat=ios)stored_days,stored_origin,count
+   if(ios/=0.or.stored_days<0.or.stored_days>forcing_days.or.count<1.or.count>10000)error stop 'E47 native owner header'
+   allocate(words(count));read(unit,iostat=ios)words
    if(ios/=0)error stop 'E47 incomplete native words'
-   if(origin_clock+import_days/=clock)error stop 'E47 native outer calendar join'
-   import_clock=clock;import_pending=.true.
+   if(.not.ieee_is_finite(stored_origin).or.stored_origin+stored_days/=clock)error stop 'E47 native outer calendar join'
+   import_days=stored_days;import_origin=stored_origin;import_words=words;import_clock=clock;import_pending=.true.
   else
    call precheck_native47(clock);call encode_thermal47(context,accepted,words,status)
    if(status/=C47_OK)error stop 'E47 native encoding failed'
