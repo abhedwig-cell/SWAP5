@@ -30,10 +30,11 @@ def generate():
   endif
   if(which==4)q%water_face(1)=q%water_face(1)+1.d-11
   if(which==5)q%water_boundary_available(1)=.true.
-  if(which==6)q%water1=q%water0+1.e-14_real64
+  if(which==6)q%water1=q%water1+1.e-14_real64
   if(which==7)then
    q%water_face(1)=.1d0;q%water1(1)=q%water0(1)+q%water_face(1)/q%dz(1)
-  endif''')
+  endif
+  q%gas_in=max(-q%dz*(q%water1-q%water0),0d0);q%gas_out=max(q%dz*(q%water1-q%water0),0d0)''')
  patch('   transfer(q%water_residual_kg_m2,[0_int64],2), &', '''   transfer(q%water_residual_kg_m2,[0_int64],2), &
    transfer([q%internal_mass_residual_kg_m2,q%internal_enthalpy_residual_j_m2],[0_int64],4), &
    bits([q%soil_liquid_receive_energy_j_m2,q%combined_exterior_energy_j_m2]), &''')
