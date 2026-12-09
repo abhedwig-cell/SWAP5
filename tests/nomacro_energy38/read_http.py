@@ -24,7 +24,7 @@ def read(path,sha,output):
  assert set(meta['reused_objects'])==set(ob['objects'])-{'runtime.o','swap_main.o'}
  for name,p in meta['reused_objects'].items():
   actual=oz.read('build/'+name);assert actual==(root/'build'/name).read_bytes() and H(actual)==p['sha256']==ob['objects'][name] and p['original_numerical_compilation']==ob['reused_objects'].get(name)
- for name,sha in meta['objects'].items():assert H((root/'build'/name).read_bytes())==sha
+ for name,object_sha in meta['objects'].items():assert H((root/'build'/name).read_bytes())==object_sha
  inverse=json.loads((root/'emitted/INSTRUMENTATION_INVERSE.json').read_bytes());assert inverse==meta['exact_production_body_inverse'] and inverse['actual_source']==SCI and inverse['exact_textual_inverse']
  actual=(root/'build/runtime-test38.f90').read_bytes();assert actual==(root/'emitted/runtime-test38.f90').read_bytes() and H(actual)==inverse['instrumented_sha256']
  for edit in reversed(inverse['edits']):
