@@ -1,8 +1,8 @@
 {
-  "status": "OPEN_PHASE_CONTRACT_AND_PRODUCTION_LOCAL_QUALIFICATION_PENDING",
+  "status": "OPEN_PHASE_LOCAL_O0_O2_PARENT_FULL_ENERGY_REFUSAL_AND_RETRY_PASS_NATIVE_PENDING",
   "baseline": "19b950d208f674a85ae95ff00add3cda534591c9",
   "implemented": true,
-  "tested": false,
+  "tested": true,
   "qualified": false,
   "canonical_admitted": false,
   "application_native_qualified": false,
@@ -10,5 +10,9 @@
   "whole_SWAP_energy_qualified": false,
   "historical_scientific_equivalence": "NOT_QUALIFIED",
   "excluded_pair_actual_selections": 0,
-  "next_action": "Actual small O0/O2 production driver and independent raw parent/full energy and refusal/retry; native4, original HTTP, sealed predecessor and actual admission follow. Continue actual application binding. Root ACTIVE."
+  "next_action": "Actual small O0/O2 production driver and independent raw parent/full energy and refusal/retry; native4, original HTTP, sealed predecessor and actual admission follow. Continue actual application binding. Root ACTIVE.",
+  "actual_local_source": "4dfa6d00ab1b16f6b82f6d3768ae7b7e2ddc79f2",
+  "positive_cases_per_variant": 25,
+  "negative_cases_per_variant": 26,
+  "maximum_local_full_energy_J_m2": "2.142641619684582110494375229E-10"
 }
