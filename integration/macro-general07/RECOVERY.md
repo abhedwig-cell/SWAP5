@@ -40,4 +40,10 @@ is fully read and its complete report equals the independent actual local S.
 Actual M O0/O2 short production hot/cold native passes; all five images are
 exact to their original Windows producer and across optimizations. Maximum
 M native wall time1.817041s, unchanged20s limit and physical acceptance budgets.
-The M automatic F-CI48300740899 remains pending until explicitly recorded.
+The M automatic F-CI48300740899 passed. Original artifact16285335203 is
+fully read and its entire current-owner report equals the independent actual
+local M. Admission archive7cd104485bd08d5f2d478c7021299de9551d9402:
+integration/macro-general07/ADMISSION_001.zip is fully reread from actual Git
+(SHA256 8999e0e1ceddd729eb8a0a8f63ffe88683cd7cea96a9a41daeca5f7434125626).
+It retains original C/genuine S/M source, HTTP, negative operational roles and
+actual M native/executable proof. No source/producer identity is relabelled.
