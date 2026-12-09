@@ -27,6 +27,13 @@ def build(previous,owned,provider,prepared,output,opt):
  assert dict(inputs.inventory(prepared/'case'))==prep['input_inventory'];output.mkdir(exist_ok=False);mods={};objects={};reused={}
  for folder in [previous,owned]:
   for p in folder.glob('*.mod'):
+   if folder==owned and p.name not in {
+    'mod_phase_bare_owner49.mod','mod_phase_bare49_codec.mod','mod_phase_cache49_codec.mod',
+    'mod_terminal_liquid_soil49.mod','mod_owner_words48.mod','mod_open_phase43_observer.mod',
+    'mod_linear_mixture_sensible_storage.mod','mod_reference_linear_solver.mod','mod_soil_energy08.mod',
+    'mod_soil_energy08_packet.mod','mod_phase_energy13.mod','mod_pure_water_phase31.mod','mod_open_water_phase33.mod',
+    'mod_atmosphere_phase_soil39.mod','mod_bare_surface_energy15.mod','mod_bare_atmosphere_soil45.mod',
+    'mod_actual_water_thermal47.mod','mod_actual_water_thermal47_codec.mod'}:continue
    b=p.read_bytes();target=output/p.name
    if target.exists():assert target.read_bytes()==b,('Incompatible retained module',p.name)
    else:target.write_bytes(b)
