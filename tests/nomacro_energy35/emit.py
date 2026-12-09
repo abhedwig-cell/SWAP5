@@ -11,7 +11,7 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 def base_emit(provider,case,output,opt='O0'):
  assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],cwd=ROOT)
  selected=experimental_project.switches((case/'swap.swp').read_text(encoding='cp1252'))
- required=dict(SWSNOW=1,SWCROP=0,SWETR=1,SWDIVIDE=0,SWCFBS=0,SWMACRO=0,SWTILL=0,SWFROST=0,SWSOLU=0,SWHEA=1,SWCALT=2,SWTOPBHEA=1,SWBOTBHEA=2,SWSUBLIM=0)
+ required=dict(SWMETDETAIL=0,SWSNOW=1,SWCROP=0,SWETR=1,SWDIVIDE=0,SWCFBS=0,SWMACRO=0,SWTILL=0,SWFROST=0,SWSOLU=0,SWHEA=1,SWCALT=2,SWTOPBHEA=1,SWBOTBHEA=2,SWSUBLIM=0)
  assert all(selected.get(k,0)==v for k,v in required.items())
  assert not output.exists();output.mkdir()
  project=experimental_project.load(case,original_output=True)

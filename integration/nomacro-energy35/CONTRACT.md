@@ -21,9 +21,11 @@ E35 records all actual original pre-ownership channels. Positive initial ice
 with SWSUBLIM0 owns the actual potential PEVA as exactly one integrated vapor
 mass demand; E33 independently requires sufficient ice and independently
 supplied heat. No deficit clipping, inferred latent heat or residual repair.
-Repeat source-bound original gross-demand association after every Meteo(3)
-before SoilWater, then clear the already-owned alternative soil demand. A
-within-day forcing mismatch refuses rather than fits demand/heat. Bare-surface
+Original ProcessMeteoDT calls ETpot only on fl_update_meteo; under selected
+SWMETDETAIL0 the daily demand stays cleared after Snow, while NRaiDT is
+recreated every interval. Check cleared demand before each SoilWater call and
+check recreated precipitation against actual owned daily gross forcing. Any
+new within-day demand refuses rather than fits demand/heat. Bare-surface
 nonzero evaporation after empty Snow remains unsupported here, requiring its
 separate existing surface owner; do not zero an active unowned receiver.
 
