@@ -17,7 +17,7 @@ def build(previous,provider,emission,case,output,opt):
  for name,sha in old['objects'].items():
   p=previous/name;assert H(p.read_bytes())==sha
   if name in excluded:continue
-  target=output/name;shutil.copyfile(p,target);objects[name]=target;reused[name]=dict(sha256=sha,original_path=str(p),original_actual_compiled_source=old['actual_source'])
+  target=output/name;shutil.copyfile(p,target);objects[name]=target;reused[name]=dict(old['reused_objects'][name],borrowed_E34_source=old['actual_source'],original_path=str(p))
  changes=[]
  for p in emission.glob('*.f90'):
   b=p.read_bytes();assert H(N(b))==emitted['generated_closure'][p.name];(output/p.name).write_bytes(b)
