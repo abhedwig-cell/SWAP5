@@ -93,6 +93,22 @@ program dimensioned_handoff
   endif
   call inventory(stocks0)
   call app%run_standalone_with_forcing(t0,t1,[forcing],results,s)
+  if(s/=0)then
+   write(*,*)'DIMENSIONED_RUNTIME_STATUS ',s
+   if(allocated(results))then
+    do i=1,size(results)
+     write(*,*)'DIMENSIONED_RESULT ',trim(results(i)%admission_status),trim(results(i)%solver_route), &
+      results(i)%admitted,results(i)%solver_executed,results(i)%kernel_status,results(i)%solver_status, &
+      results(i)%solver_headcalc_calls,results(i)%solver_rejections,results(i)%temporal_rejections, &
+      results(i)%mass_rejections,results(i)%initial_revision,results(i)%final_revision
+    enddo
+   endif
+   call app%copy_committed_for_crop(1,owner,s);call require(s==0,'actual owner after refusal')
+   call inventory(stocks1);call require(all(stocks0==stocks1),'refusal preserves actual stocks')
+   call owner%current_time(h,ok);call require(ok.and.h==t0,'refusal preserves physical clock')
+   call publish('-refused.bin');call app%close(s);call require(s==0,'refused application closes')
+   error stop 2
+  endif
   call require(s==0.and.size(results)==1,'one bounded manufactured production interval')
   call require(results(1)%completed.and.results(1)%committed.and.results(1)%mass%complete,'complete coupled commit')
   call require(allocated(results(1)%accepted_water_flux_substeps),'actual accepted component trace')
