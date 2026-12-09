@@ -1,0 +1,43 @@
+name: Recover V02 grass template
+on:
+  push:
+    branches: [work/symphonica-v02-recovery-20261209]
+    paths: [.github/workflows/symphonica-grass-recovery.yml]
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/kalmthout_pilot/v02/metadata/artifact_manifest.json
+            research/kalmthout_pilot/v02/evidence
+          sparse-checkout-cone-mode: false
+      - run: |
+          python - <<'PY'
+          import hashlib,json,tarfile
+          from pathlib import Path
+          root=Path('research/kalmthout_pilot/v02')
+          a=next(x for x in json.loads((root/'metadata/artifact_manifest.json').read_text())['artifacts'] if x['name']=='SYMPHONICA_Kalmthout_V02_model_20261019.tar.xz')
+          p=Path(a['name'])
+          h=hashlib.sha256()
+          with p.open('wb') as f:
+              for part in a['parts']:
+                  b=(root/'evidence'/part['name']).read_bytes()
+                  assert len(b)==part['bytes'] and hashlib.sha256(b).hexdigest()==part['sha256']
+                  f.write(b);h.update(b)
+          assert p.stat().st_size==a['bytes'] and h.hexdigest()==a['sha256']
+          out=Path('grass');out.mkdir()
+          with tarfile.open(p,'r:xz') as t:
+              for name in ('./crops/grass.crp','./sources/grass_original.crp','./cells/K250_00008/swap.swp'):
+                  b=t.extractfile(name).read()
+                  dest=out/Path(name).name;dest.write_bytes(b)
+                  print(name,hashlib.sha256(b).hexdigest())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-v02-grass
+          path: grass/
+          retention-days: 14
