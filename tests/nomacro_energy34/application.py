@@ -7,7 +7,14 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 def binding_for(bundle,case,forcing,association_work=None,provider=None):
  meta=json.loads((bundle/'BUILD.json').read_bytes());producer=bundle/'producer-case'
  assert dict(inputs.inventory(producer))==meta['input_inventory']
- for p,sha in {**meta['sources'],**meta['runtime_sources']}.items():assert H((ROOT/p).read_bytes())==sha,p
+ # Old compiled products retain their actual method/source actor. A later
+ # reader or build recipe is not retroactively attached to that compilation.
+ # Actual physical units and shared host/kernel dependencies stay literal.
+ for p,sha in meta['sources'].items():
+  b=subprocess.check_output(['git','cat-file','blob',meta['actual_source']+':'+p],cwd=ROOT)
+  assert sha in (H(b),H(b.replace(b'\n',b'\r\n'))),p
+  if p.endswith('.f90'):assert (ROOT/p).read_bytes().replace(b'\r\n',b'\n')==b,p
+ for p,sha in meta['runtime_sources'].items():assert H((ROOT/p).read_bytes())==sha,p
  for n,sha in meta['generated'].items():assert H((bundle/n).read_bytes())==sha,n
  for n,sha in meta['objects'].items():assert H((bundle/n).read_bytes())==sha,n
  assert H(host.executable(bundle,'energy34-donor').read_bytes())==meta['donor_sha256']

@@ -80,3 +80,14 @@ rain for that interval. No physical input is altered or inferred; changing
 within-day gross forcing refuses this daily selected model. The first actual
 application selects ET0 for all four days and rejects nonzero interval demand;
 component-level sublimation evidence is not promoted to application proof.
+
+Local optimization selection is explicit. The retained local E30 numerical
+baseline is O0 and remains byte-for-byte O0. Local changed-layer O2 compiles
+only the new owner/callers with O2 and imports the actual E33 O2 phase objects;
+it does not relabel the old baseline/kernel as O2. BUILD records both contexts.
+Native Windows/Ubuntu O0/O2 must use their real corresponding retained E30
+native contexts. Imported source/method pins are checked against the actual
+old build actor; current compiled physical bodies and shared host/kernel must
+stay literal. Later noncompiled build/readback plumbing is a new actor, never
+assigned to an old binary. This permits scientific reuse without re-executing
+old periods or recompiling unchanged old objects merely for an O2 label.

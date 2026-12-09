@@ -5,8 +5,8 @@ import daily_host as host,experimental_project as inputs
 H=lambda b:hashlib.sha256(b).hexdigest();N=lambda b:b.replace(b'\r\n',b'\n')
 def build(previous,phase,provider,emission,case,output):
  assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],cwd=ROOT)
- old=json.loads((previous/'BUILD.json').read_bytes());parent=json.loads((phase/'BUILD.json').read_bytes());compiler=pathlib.Path(shutil.which('gfortran'));pin=H(compiler.read_bytes());opt=old['optimization']
- assert pin==old['compiler_sha256']==parent['compiler_sha256'] and parent['optimization']==opt
+ old=json.loads((previous/'BUILD.json').read_bytes());parent=json.loads((phase/'BUILD.json').read_bytes());compiler=pathlib.Path(shutil.which('gfortran'));pin=H(compiler.read_bytes());opt=parent['optimization']
+ assert pin==old['compiler_sha256']==parent['compiler_sha256'] and opt in ['O0','O2'] and old['optimization'] in ['O0','O2']
  for p,sha in old['sources'].items():
   b=subprocess.check_output(['git','cat-file','blob',old['actual_source']+':'+p],cwd=ROOT);assert sha in (H(b),H(b.replace(b'\n',b'\r\n')))
   if p.endswith('.f90'):assert N((ROOT/p).read_bytes())==b
@@ -32,13 +32,15 @@ def build(previous,phase,provider,emission,case,output):
  assert set(changes)=={'macropore.f90','swap.f90','swap_main.f90','original_temperature34.f90'},changes
  shutil.copytree(case,output/'producer-case')
  paths=['app/soil_energy34/runtime.f90','tests/nomacro_energy34/observer.f90','tests/nomacro_energy34/build.py','tests/nomacro_energy34/emit.py','tests/nomacro_energy34/prepare.py','tests/nomacro_energy34/application.py']
- meta=dict(status='BEFORE_COMPILE_NEW_OPEN_PHASE_APPLICATION',actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),compiler_sha256=pin,optimization=opt,sources={p:H((ROOT/p).read_bytes()) for p in paths},input_inventory=dict(inputs.inventory(case)),generated={p.name:H(p.read_bytes()) for p in output.glob('*.f90')},generated_normalized_closure=emitted['generated_closure'],original_E30_BUILD_sha256=H((previous/'BUILD.json').read_bytes()),original_E30_actual_compiled_source=old['actual_source'],original_E33_BUILD_sha256=H((phase/'BUILD.json').read_bytes()),original_E33_actual_compiled_source=parent['actual_source'],reused_objects=reused,exact_E13_module_interface_sha256=H((previous/'mod_phase_energy13.mod').read_bytes()),restart_publisher=old['restart_publisher'],runtime_sources=old['runtime_sources'],generation_provider_path=str(provider.resolve()),generation_provider_prepared_sha256=H((provider/'PREPARED.json').read_bytes()),old_qualified_periods_repeated=0,original_provider_recompiled=False,original_kernel_recompiled=False,old_numerical_phase_units_recompiled=False,whole_SWAP_energy_qualified=False)
+ meta=dict(status='BEFORE_COMPILE_NEW_OPEN_PHASE_APPLICATION',actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),compiler_sha256=pin,optimization=opt,changed_owner_optimization=opt,retained_E30_optimization=old['optimization'],retained_baseline_has_different_optimization=old['optimization']!=opt,sources={p:H((ROOT/p).read_bytes()) for p in paths},input_inventory=dict(inputs.inventory(case)),generated={p.name:H(p.read_bytes()) for p in output.glob('*.f90')},generated_normalized_closure=emitted['generated_closure'],original_E30_BUILD_sha256=H((previous/'BUILD.json').read_bytes()),original_E30_actual_compiled_source=old['actual_source'],original_E33_BUILD_sha256=H((phase/'BUILD.json').read_bytes()),original_E33_actual_compiled_source=parent['actual_source'],reused_objects=reused,exact_E13_module_interface_sha256=H((previous/'mod_phase_energy13.mod').read_bytes()),restart_publisher=old['restart_publisher'],runtime_sources=old['runtime_sources'],generation_provider_path=str(provider.resolve()),generation_provider_prepared_sha256=H((provider/'PREPARED.json').read_bytes()),old_qualified_periods_repeated=0,original_provider_recompiled=False,original_kernel_recompiled=False,old_numerical_phase_units_recompiled=False,whole_SWAP_energy_qualified=False)
  (output/'BEFORE_COMPILE.json').write_text(json.dumps(meta,indent=2)+'\n');commands=[]
  def command(cmd,label):
   commands.append(list(map(str,cmd)));q=subprocess.run(cmd,cwd=output,capture_output=True,timeout=60)
   (output/(label+'.stdout')).write_bytes(q.stdout);(output/(label+'.stderr')).write_bytes(q.stderr);(output/'COMMANDS.json').write_text(json.dumps(commands,indent=2));assert q.returncode==0,(label,q.returncode,q.stderr.decode(errors='replace'))
  inc=['-I',str(output),'-I',str(provider/'build/swap-obj'),'-I',str(provider/'build/ttutil-obj'),'-J',str(output)]
- flags=['-'+opt,'-ffree-line-length-none','-ffp-contract=off','-fcheck=all'];donor=old['actual_donor_flags']
+ flags=['-'+opt,'-ffree-line-length-none','-ffp-contract=off','-fcheck=all'];donor=list(old['actual_donor_flags'])
+ assert sum(x in ['-O0','-O2'] for x in donor)==1 and '-'+old['optimization'] in donor
+ donor=[('-'+opt) if x=='-'+old['optimization'] else x for x in donor]
  for source,name in [('tests/nomacro_energy34/observer.f90','observer'),('app/soil_energy34/runtime.f90','runtime')]:
   command([str(compiler),*flags,*inc,'-c',str(ROOT/source),'-o',str(output/(name+'.o'))],name);objects[name+'.o']=output/(name+'.o')
  for name in ('macropore.f90','swap.f90','swap_main.f90','original_temperature34.f90'):
