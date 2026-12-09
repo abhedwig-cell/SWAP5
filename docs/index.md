@@ -77,6 +77,12 @@ The [current status page](status-a/CURRENT_STATUS.md) lists the documentation-le
 
 The repository retains target architecture and migration documents because they explain design intent and past decisions. They are not deleted merely because implementation advanced. Use the [target architecture overview](architecture/overview.md), [target component ownership map](architecture/component-map.md) and historical [2026-09-04 implementation-status snapshot](architecture/implementation-status.md) in that context.
 
+## Development flow
+
+New work follows the [capability-flow development policy](development/capability-flow.md): keep commits atomic, group related steps into capabilities, reuse still-valid evidence, limit production-relevant work in progress to three capabilities, and avoid branches that exist only for review/checkpoint process phases.
+
+## Documentation status
+
 The normative rules that remain relevant across current and target material are recorded in the [core architecture invariants](architecture/invariants.md). Accepted design choices are recorded as [Architecture Decision Records](decisions/index.md).
 
 ## Research and publication programme

@@ -1,0 +1,124 @@
+{
+  "status": "CANONICALLY_ADMITTED_BOUNDED_JOINT_RC1_CANDIDATE_NO_FINAL_RELEASE_OR_TAG",
+  "work_unit": "SWAP5-RELEASE-CONSOLIDATION01",
+  "PR": 1967,
+  "PR_url": "https://github.com/abhedwig-cell/SWAP5/pull/1967",
+  "owner_authorization": "Rond PR #1967 af: controleer CI en reviewbevindingen, herstel eventuele releaseblokkers en integreer RC1 gecontroleerd in canonical. Publiceer nog geen definitieve release of tag.",
+  "actual_canonical_merge": "458cfb47f9f6216e896d106b9de1db6ba011d61e",
+  "actual_canonical_parent": "3f34757c7009657a755dd26308cf2104c28be655",
+  "actual_candidate_head": "380bc3cd1e3ac040c0a3ec3a06fb2ad5532fe9db",
+  "actual_M_parents": [
+    "3f34757c7009657a755dd26308cf2104c28be655",
+    "380bc3cd1e3ac040c0a3ec3a06fb2ad5532fe9db"
+  ],
+  "actual_M_tree": "dad987f0122ae25cbe8779afa33852e993bbfbc2",
+  "actual_candidate_tree": "dad987f0122ae25cbe8779afa33852e993bbfbc2",
+  "actual_premerge_CI_checkout": "e9c2cb77ddbabb9fee23c05fe777c8f1990facf4",
+  "actual_premerge_CI_tree": "dad987f0122ae25cbe8779afa33852e993bbfbc2",
+  "actual_M_tree_identical_to_tested_candidate": true,
+  "actual_M_source_verification": {
+    "status": "CURRENT_RC1_SOURCE_AND_RETAINED_ACTUAL_PLATFORM_PROOF_VERIFIED",
+    "source": {
+      "status": "ACTUAL_COMPOSED_CANONICAL_AND_QUALIFIED_RC_SOURCE_BOUND",
+      "actual_head": "458cfb47f9f6216e896d106b9de1db6ba011d61e",
+      "actual_tree": "dad987f0122ae25cbe8779afa33852e993bbfbc2",
+      "canonical_predecessor": "3f34757c7009657a755dd26308cf2104c28be655",
+      "original_release_review": "904aa205e1a0b94dbc0c109ff74bf9055f183768",
+      "canonical_entries": 22551,
+      "original_release_entries": 22659,
+      "production_Fortran_and_reference_literal": true,
+      "old_closed_owner_methods_and_evidence_literal": true,
+      "RC_source_and_raw_evidence_literal": true,
+      "source_identity_metadata_changes_exact_qualified_bytes": true,
+      "old_owner_HEAD_projected": false,
+      "old_owner_replayed": false,
+      "model_calls": 0,
+      "compiler_calls": 0
+    },
+    "actual_head": "458cfb47f9f6216e896d106b9de1db6ba011d61e",
+    "actual_tree": "dad987f0122ae25cbe8779afa33852e993bbfbc2",
+    "original_physical_source": "2d5f7e44d6f064ba581c0ea04f9a3a627ca4772a",
+    "repaired_example_source": "169f8ea935bb27a1d27aa27547a732e0a5509250",
+    "source_package_receipt": {
+      "source_commit": "2b8438dcec8cd19c43b09c9b7a52fab76caca1f2",
+      "archive": "FINAL_SOURCE.zip",
+      "sha256": "de49df59a6a4c8a0b712255aafc88979a952353de0acee9176f9abc91fc76d49",
+      "bytes": 10230679,
+      "members": 3509,
+      "all_members_verified": true
+    },
+    "profile_A_hosted_contexts": 4,
+    "profile_B_joined_hosted_contexts": 4,
+    "normalized_hosted_contexts": 4,
+    "original_main_failure_retained": true,
+    "old_accepted_primary_days_reexecuted": 0,
+    "all_original_source_and_raw_Git_entries_exact": true,
+    "energy46_and_other_closed_owner_entries_literal": true,
+    "original_independent_artifact_readback_inherited": true,
+    "fresh_model_calls": 0,
+    "fresh_compiler_calls": 0,
+    "final_general_release_or_tag_authorized": false,
+    "canonical_admitted": false,
+    "scope": "Two bounded profiles; shared transactional kernel, distinct physical adapters; no second authentic macro field validation or general historical equivalence"
+  },
+  "source_distribution": {
+    "source_commit": "2b8438dcec8cd19c43b09c9b7a52fab76caca1f2",
+    "archive": "FINAL_SOURCE.zip",
+    "sha256": "de49df59a6a4c8a0b712255aafc88979a952353de0acee9176f9abc91fc76d49",
+    "bytes": 10230679,
+    "members": 3509,
+    "all_members_verified": true
+  },
+  "original_scientific_producers": {
+    "full_applications": "2d5f7e44d6f064ba581c0ea04f9a3a627ca4772a",
+    "repaired_normalized_example": "169f8ea935bb27a1d27aa27547a732e0a5509250"
+  },
+  "original_scientific_runs": {
+    "main_failed_role_retained": 48323298585,
+    "normalized_repair": 48326796148,
+    "only_missing_O0_suffixes": 48333318885
+  },
+  "profiles": {
+    "A": "QUALIFIED_AND_ADMITTED_WITH_RECORDED_LIMITS",
+    "B": "QUALIFIED_AND_ADMITTED_WITH_RECORDED_LIMITS"
+  },
+  "candidate_CI": {
+    "workflows": 27,
+    "check_contexts": 60,
+    "conclusions": {
+      "skipped": 17,
+      "success": 43
+    },
+    "all_terminal": true
+  },
+  "actual_M_CI": {
+    "workflows": 8,
+    "check_contexts": 26,
+    "conclusions": {
+      "skipped": 16,
+      "success": 10
+    },
+    "all_terminal": true
+  },
+  "review_findings": "R05/R06 stale source-only admission guards repaired and actually qualified; every original live MC native/input/water/ETref/restart command and ten legacy data controls retained, with six current workflow mutation refusals.",
+  "review_submissions": 0,
+  "open_review_threads": 0,
+  "closed_canonical_and_energy46_entries_preserved": true,
+  "original_RC_source_raw_and_failure_records_literal": true,
+  "new_numerical_Fortran_or_physical_reference_changes": false,
+  "numerical_or_native_budgets_relaxed": false,
+  "immutable_source_and_package_byte_views_separately_verified": true,
+  "qualification_scope": "Existing profile matrices and RELEASE_REVIEW.md; twelve shared compiled transactional/canonical modules with distinct donor/FMR physical adapters, not one identical physical solver call graph.",
+  "explicit_unqualified_scope": [
+    "Second authentic macro field validation",
+    "General macro heat/chemistry or arbitrary legacy converter",
+    "Whole historical scientific equivalence",
+    "Universal private donor-substep rollback",
+    "Stronger universal1e-10 nonmacro original-initial cumulative precision"
+  ],
+  "raw_custody": "Original8152file RC raw archive unchanged; new exact CI/log/failure/control bodies in CANONICAL_CI_CUSTODY.json, with decoded SHA256/CRC readback.",
+  "canonical_admitted": true,
+  "final_general_release_authorized": false,
+  "final_release_published": false,
+  "final_tag_created": false
+}
