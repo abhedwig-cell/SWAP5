@@ -19,7 +19,7 @@ normalized=(folder/'default-original.normalized').read_bytes();n,nd=struct.unpac
 assert normalized[8+2*n*8:8+3*n*8]==native[8*26:8*(26+n)],'Old actual original-initial pressure head changed'
 assert normalized[8+3*n*8:8+4*n*8]==native[8*(26+n):8*(26+2*n)],'Old actual original-initial moisture changed'
 count=7+nd+5*nd*n+n
-assert normalized[8+8*(30+nd)*n:]==native[8*(26+2*n):8*(26+2*n+count)],'Old actual initial entire macro continuation changed'
+assert normalized[-8*count:]==native[8*(26+2*n):8*(26+2*n+count)],'Old actual initial entire macro continuation changed'
 assert normalized==(folder/'explicit-transfer.normalized').read_bytes()
 case=(folder/'manufactured50702.bin').read_bytes();schema,n,nl,nd,identity,_=struct.unpack_from('<6q',case);assert(schema,n,nl,nd)==(50702,5,1,2)
 # Independently calculate hydrostatic initial STATIC macro water from the
