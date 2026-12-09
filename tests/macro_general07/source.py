@@ -47,7 +47,7 @@ def check():
   elif name==FCI:
    body,prior=blob('HEAD',name),blob(BASE,name)
    if body==prior:continue
-   new=FCI_HOOK.encode()+FCI_OLD.encode()[12:]
+   new=FCI_HOOK.encode()+FCI_OLD.encode()[10:]
    assert body.count(new)==1 and body.count(FCI_ARTIFACT.encode())==1
    assert body.replace(new,FCI_OLD.encode(),1).replace(FCI_ARTIFACT.encode(),b'',1)==prior
   elif name==PUB:
