@@ -21,7 +21,7 @@ def retain(original,audit):
   for name in names:
    b=z.read(name);rel='application/'+name.removeprefix('build/');chosen[rel]=b;inventory[rel]=dict(original_scientific_source=SCI47,original_HTTP_id=aid,original_HTTP_full_zip_sha256=pin,original_HTTP_member=name,bytes=len(b),sha256=H(b))
   for name in ['words48.o','observer43.o','mod_owner_words48.mod','mod_open_phase43_observer.mod','BUILD.json']:
-   key='build/owned/'+name;b=q.read(key)
+   key=('build/shared/'if name.endswith('.mod')else'build/owned/')+name;b=q.read(key)
    if name.endswith('.o'):assert H(b)==sm['objects'][name]
    rel='support48/'+name;chosen[rel]=b;inventory[rel]=dict(original_scientific_source=SCI48,original_HTTP_id=bid,original_HTTP_full_zip_sha256=pin48,original_HTTP_member=key,bytes=len(b),sha256=H(b))
   for name,pin_ in app['objects'].items():assert H(chosen['application/'+name])==pin_
