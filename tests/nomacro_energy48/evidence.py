@@ -1,0 +1,34 @@
+"""Actual immutable native science and formal predecessor; no solver replay."""
+import copy,hashlib,io,json,zipfile
+from decimal import Decimal as D
+from tests.nomacro_energy48.current_scope import BASE,SCI,blob,git,tree
+H=lambda b:hashlib.sha256(b).hexdigest()
+CODE='f2e78707797e83ef5bb2af13ce17b8ec5a9ba0cc';META='62718362e6fd900409e687f48a200bb5c4abf674';RAW='42922c03ed4b900560a04d3e648d1bd186eb55d8';READER='95a3d6ffd41095155c3939327af74de41db8aa5f'
+def archive(actor,path,sha):
+ body=blob(actor,path);assert H(body)==sha;z=zipfile.ZipFile(io.BytesIO(body));assert z.testzip()is None;mf=json.loads(z.read('MANIFEST.json'))
+ for name,p in mf['files'].items():b=z.read(name);assert len(b)==p['bytes']and H(b)==p['sha256']
+ return z,mf
+def formal_predecessor():
+ code,cm=archive(CODE,'integration/nomacro-energy47/AUDIT/ENERGY47_CODE_ADMISSION_RAW_V1.zip','8d3eaa0d2ee057a0e7611f0406e648f85ef8d7bdb2105a70a55f68785ad4c453');meta,mm=archive(META,'integration/nomacro-energy47/AUDIT/ENERGY47_METADATA_SCOPE_V1.zip','09b1c756b18f46b1dedf126e9fcd2081995512b7674b4a7b666edb5fc13a878d');actors=cm['actual_admission'];ma=mm['actual_metadata'];assert ma['P']==actors['M']==mm['original_admitted_code_M']and ma['M']==BASE and mm['code_custody_data']==CODE;reports=[]
+ for label in ['C','S','M']:
+  actor=actors[label];assert git('rev-parse',actor+'^{tree}').decode().strip()==actors['tree'];assert code.read('actors/'+label+'.commit')==git('cat-file','commit',actor);r=json.loads(code.read('actors/'+label+'.json'));assert r['actual_head']==r['scope']['actual_head']==actor;assert r['actual_tree']==actors['tree'];n=copy.deepcopy(r);n.pop('actual_head');n['scope'].pop('actual_head');reports.append(n)
+ assert reports[0]==reports[1]==reports[2];mr=[]
+ for label in ['C','S','M']:
+  actor=ma[label];assert git('rev-parse',actor+'^{tree}').decode().strip()==ma['tree'];assert meta.read('METADATA_'+label+'.commit')==git('cat-file','commit',actor);r=json.loads(meta.read('METADATA_ACTUAL_'+label+'.json'));assert r['actual_metadata_head']==actor and r['admitted_code_M']==actors['M'];r.pop('actual_metadata_head');mr.append(r)
+ assert mr[0]==mr[1]==mr[2]
+ for a in [actors,ma]:
+  for label in ['S','M']:assert git('show','-s','--format=%P',a[label]).decode().split()==[a['P'],a['C']]
+ changed={r.decode()for r in git('diff','--name-only',actors['M'],BASE).splitlines()};assert changed=={'integration/nomacro-energy47/'+n for n in ['STATUS.json','RECOVERY.json','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json']}
+ for label,name in [('S','PR_SOURCE_HTTP.zip'),('M','CANONICAL_SOURCE_HTTP.zip')]:
+  z=zipfile.ZipFile(io.BytesIO(code.read('current/'+name)));assert z.testzip()is None;paths=[p for p in z.namelist()if p.endswith('nomacro-energy47.json')];assert len(paths)==1;assert json.loads(z.read(paths[0]))==json.loads(code.read('actors/'+label+'.json'))
+ assert actors['premerge_guard_observed_zero_exit_before_separate_merge_call']and actors['PR_selected_terminal_success']==11 and actors['canonical_selected_terminal_success']==5
+ return dict(status='ACTUAL_CLOSED_E47_CODE_AND_FOUR_FILE_METADATA_C_S_M_AND_ORIGINAL_HTTP_EXACT',code_data=CODE,metadata_data=META,code_actors={k:actors[k]for k in ['P','C','S','M','tree']},metadata_actors={k:ma[k]for k in ['P','C','S','M','tree']},retained_original_M_report_sha256=H(code.read('actors/M.json')),all_prior_scientific_and_crop_capabilities_held_by_exact_original_source_report=True,old_closed_owner_executed=False,old_owner_HEAD_projected=False,automatic_cancelled_jobs_not_scientific_PASS=True,compiler_executions=0,model_executions=0)
+def native_science():
+ raw,mf=archive(RAW,'integration/nomacro-energy48/RAW/ENERGY48_NATIVE_RAW_V1.zip','9b94ad291d3ff0a1014869e203cf8029d19af6c8c9a1c8a0e4ce27d181b61480');assert mf['original_scientific_source']==SCI and mf['actual_independent_reader']==READER and mf['original_scientific_run']==48386455981;api=json.loads(raw.read('native-main/API.json'));assert api['source']==SCI and len(api['jobs'])==len(api['artifacts'])==4 and all(j['conclusion']=='success'for j in api['jobs']);reports=[]
+ for a in api['artifacts']:
+  aid=str(a['id']);r=json.loads(raw.read('http-read-v2/'+aid+'/RESULT.json'));assert r['actual_reader_source']==READER and r['original_scientific_source']==SCI and r['original_HTTP_sha256']==a['digest'].split(':')[1]and r['original_HTTP_id']==a['id'];assert H(raw.read('native-main/'+aid+'.zip'))==r['original_HTTP_sha256'];assert r['no_downloaded_binary_executed']and r['compiler_executions']==r['model_executions']==r['excluded_pair_actual_selections']==0 and r['actual_compile_link_executions']==10 and r['exact_original_numerical_products']==12;assert not r['whole_SWAP_energy_qualified'];c=r['actual_fresh_component'];o=r['actual_fresh_owned'];assert c['positive_cases']==2 and c['negative_cases']==7;assert D(c['maximum_parent_cell_J_cm2'])<=D('1e-9')and D(c['maximum_full_external_energy_J_m2'])<=D('1e-5');assert o['genuine_post_acceptance_refusal']and o['valid_retry_without_owned_restore_exact']and o['fresh_worker_complete_words_exact']and o['complete_phase_cache_exact_to_original_GNU_and_word_fixture'];assert D(o['maximum_shared_full_origin_J_cm2'])<=D('1e-9')and D(o['maximum_new_cell_J_cm2'])<=D('1e-9')and len(o['typed_codec_negatives'])==19
+  reports.append(dict(original_HTTP_id=a['id'],original_HTTP_sha256=r['original_HTTP_sha256'],compiler_sha256=r['compiler_sha256'],optimization=r['optimization'],component_actual_soil_parents=c['actual_soil_parents'],component_actual_phase_parents=c['actual_phase_parents'],new_bare_parents=o['new_bare_parents'],max_full_origin_J_cm2=o['maximum_shared_full_origin_J_cm2'],actual_original_report_sha256=H(raw.read('http-read-v2/'+aid+'/RESULT.json'))))
+ assert len({(r['compiler_sha256'],r['optimization'])for r in reports})==4
+ units=['src/process/mod_terminal_phase_surface48.f90','app/soil_energy48/owner.f90','app/soil_energy48/words.f90','app/soil_energy48/phase_codec.f90','app/soil_energy48/codec.f90','tests/nomacro_energy48/driver.f90','tests/nomacro_energy48/owner_driver.f90','tests/nomacro_energy43/observer.f90']
+ for unit in units:assert blob('HEAD',unit)==blob(SCI,unit),('Changed qualified native source',unit)
+ return dict(status='ACTUAL_IMMUTABLE_FOUR_NATIVE_SHARED_ORIGIN_ENERGY_COLD_REFUSAL_AND_ALL_CACHE_WORDS_REUSED',scientific_source=SCI,scientific_run=48386455981,original_independent_reader=READER,raw_data=RAW,raw_sha256='9b94ad291d3ff0a1014869e203cf8029d19af6c8c9a1c8a0e4ce27d181b61480',raw_original_nested_members_previously_verified_by_actual_storage='3607e0956948c96effa1ee8c8c80407c8cfb21ef',raw_original_nested_members_rehashed_in_this_source_gate=False,physical_compiler_sources_exact=units,original_native_reports=reports,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',compiler_executions=0,model_executions=0,excluded_pair_actual_selections=0)
