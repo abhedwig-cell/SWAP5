@@ -27,7 +27,7 @@ program phase_bare48_driver
  type(phase_surface48_receiver_t)::receiver
  type(terminal_phase_surface48_result_t)::cache
  integer(int64),allocatable::before(:),after(:),words(:),canonical(:),mutant(:)
- integer::status,u,j,parent_unit,ordinal=0,stage=0
+ integer::status,u,j,parent_unit,ordinal=0,stage=0,failure_word
  character(64)::mode,identity
  call get_command_argument(1,mode);call get_command_argument(2,identity)
  if(len_trim(identity)/=64)error stop 'BOUND_IDENTITY_REQUIRED'
@@ -42,8 +42,8 @@ program phase_bare48_driver
  if(trim(mode)=='cache')then
   do j=1,2
    call load_words('CACHE48-'//achar(48+j)//'.bin',words)
-   call decode_phase_cache48(words,2,cache,status)
-   write(*,*)'CACHE_DECODE',j,status
+   call decode_phase_cache48(words,2,cache,status,failure_word)
+   write(*,*)'CACHE_DECODE',j,status,failure_word
    if(status/=PC48_OK)error stop 'INDEPENDENT_ORIGINAL_CACHE_REFUSED'
    call encode_phase_cache48(cache,2,canonical,status)
    if(status/=PC48_OK.or.size(canonical)/=size(words))error stop 'CACHE_CANONICAL_LENGTH'

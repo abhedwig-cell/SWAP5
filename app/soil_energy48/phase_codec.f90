@@ -483,22 +483,25 @@ contains
   call decode_phase_cache48(raw,n,checked,status)
   if(status==PC48_OK)words=raw
  end subroutine
- subroutine decode_phase_cache48(words,n,q,status)
+ subroutine decode_phase_cache48(words,n,q,status,failure_word)
   integer(int64),intent(in)::words(:)
   integer,intent(in)::n
   type(terminal_phase_surface48_result_t),intent(out)::q
   integer,intent(out)::status
+  integer,optional,intent(out)::failure_word
   type(word_reader48_t)::r
   type(terminal_phase_surface48_result_t)::candidate,empty
   integer(int64),allocatable::canonical(:)
   integer::version,count
   q=terminal_phase_surface48_result_t();status=PC48_FORMAT
+  if(present(failure_word))failure_word=1
   if(n<1.or.n>1000)return
   call start48(r,words)
   if(word48(r)/=transfer('S5PC4801',0_int64))return
   version=get_i48(r);count=get_i48(r)
   if(.not.r%ok.or.version/=1.or.count/=n)return
   call read_cache(r,candidate,n)
+  if(present(failure_word))failure_word=r%pos
   if(.not.r%ok.or.r%pos/=size(words)+1)return
   status=PC48_STATE
   if(candidate%produced)then
@@ -512,6 +515,7 @@ contains
   if(size(canonical)/=size(words))return
   if(any(canonical/=words))return
   q=candidate;status=PC48_OK
+  if(present(failure_word))failure_word=0
  end subroutine
  logical function request_valid48(q)result(ok)
   type(phase_energy13_request_t),intent(in)::q
