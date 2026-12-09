@@ -11,7 +11,7 @@ READER='2a6b2f0908495c8237f1bcb39c9833039c3b03cd'
 DATA='9d0b55807653867ade6559c19c6e2e88c7bcea40'
 RAW='integration/nomacro-energy33/RAW/ENERGY33_CURRENT_RAW_V1.zip.parts.json'
 SHA='0881b9ec1a2283954a33e915ebee583ecddb5d806333d397f7b55a18b1360fda'
-SEAL='0000000000000000000000000000000000000000'
+SEAL='5aa89c1094902e7a2448122cc329299c334c8882'
 META={'integration/nomacro-energy33/'+n for n in ('STATUS.json','RECOVERY.md','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json')}
 def blob(ref,p):return git('cat-file','blob',ref+':'+p)
 def publication_dependencies_unchanged():check();return True
