@@ -21,6 +21,9 @@ def compiled_sources(source_hashes):
   if q.returncode:
    fetch_env=dict(os.environ);fetch_env.pop('GIT_NO_LAZY_FETCH',None)
    subprocess.run(['git','fetch','--filter=blob:none','--depth=1','origin',SOURCE_DATA],cwd=ROOT,env=fetch_env,check=True,capture_output=True,timeout=60)
+  # Isolated Actions clones fetch this one immutable capsule blob on demand.
+  # Local shared object stores retain the no-lazy-fetch restriction.
+  env.pop('GIT_NO_LAZY_FETCH',None)
  raw=subprocess.check_output(['git','cat-file','blob',SOURCE_DATA+':'+SOURCE_ARCHIVE],cwd=ROOT,env=env);assert H(raw)==SOURCE_DIGEST
  with zipfile.ZipFile(io.BytesIO(raw))as z:
   manifest=json.loads(z.read('manifest.json'));assert manifest['raw_data']==DATA
