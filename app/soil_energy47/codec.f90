@@ -94,9 +94,11 @@ contains
   status=C47_CONTEXT
   if(.not.c%ready.or..not.allocated(c%dz).or..not.ieee_is_finite(expected_clock))return
   if(n/=size(c%dz).or.n<1.or.n>1000)return
+  status=C47_FORMAT
   candidate%ready=get_bool();candidate%steps=get_int();candidate%clock=get_real()
   if(.not.need(8))return
   candidate%context_identity=transfer(words(pos:pos+7),candidate%context_identity);pos=pos+8
+  status=C47_CONTEXT
   if(candidate%context_identity/=c%identity.or.candidate%clock/=expected_clock)return
   status=C47_FORMAT
   candidate%energy_origin=get_quad();candidate%energy_exterior=get_quad();candidate%water_origin=get_quad()
