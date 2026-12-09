@@ -3,6 +3,7 @@ import argparse,hashlib,json,math,os,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'app/hybrid_water'))
 from macro_inventory_general07 import material_from_source_packet,read_inventory
+from macro_material_general07 import verify_prepared_material
 H=lambda b:hashlib.sha256(b).hexdigest()
 p=argparse.ArgumentParser();p.add_argument('--public-build',type=Path,required=True);p.add_argument('--material',type=Path,required=True);p.add_argument('--build',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--observe-refusal',action='store_true');p.add_argument('--trace-preflight',action='store_true');a=p.parse_args();a.build=a.build.resolve();a.output=a.output.resolve();a.build.mkdir();a.output.mkdir()
 prior=json.loads(a.public_build.read_text());assert prior['build_complete'];rows=[r for r in prior['compile']if r['source']!='app/hybrid_water/project_window.f90']
@@ -20,7 +21,8 @@ def command(label,argv):
  c.update(label=label,argv=list(map(str,argv)),seconds=time.monotonic()-start,limit_seconds=20);r['commands'].append(c);persist();assert (c['returncode']==0 or a.observe_refusal and label=='hot'and c['returncode']==2)and not c['censored']and c['seconds']<=20,c;return c
 source=ROOT/'tests/macro_general07/dimensioned_handoff.f90';obj=a.build/'handoff.o';command('compile',[fc,*flags,'-c',source,'-o',obj]);r['caller_source_sha256']=H(source.read_bytes());r['caller_object_sha256']=H(obj.read_bytes())
 exe=a.build/('handoff.exe'if os.name=='nt'else'handoff');rsp=a.build/'link.rsp';rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"'for x in[*flags,*[x['object']for x in rows],obj,'-o',exe]));command('link',[fc,'@'+str(rsp)]);r['executable_sha256']=H(exe.read_bytes())
-material=material_from_source_packet(a.material.read_bytes());identity=material.parameter_id
+document=json.loads(a.material.with_suffix('.json').read_text());source_receipt=json.loads((a.material.parent/'RESULT.json').read_text())['manufactured']
+material=verify_prepared_material(a.material.read_bytes(),document,source_receipt);identity=material.parameter_id
 hot=command('hot',[exe,a.material.resolve(),identity,'hot',a.output/'hot',*( ['-','trace']if a.trace_preflight else[])])
 if hot['returncode']!=0:
  assert(a.output/'hot-initial.bin').read_bytes()==(a.output/'hot-refused.bin').read_bytes()

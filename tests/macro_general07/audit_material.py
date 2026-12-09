@@ -2,6 +2,8 @@
 import argparse,hashlib,importlib.util,io,json,math,os,struct,subprocess,time,zipfile,zlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];H=lambda b:hashlib.sha256(b).hexdigest()
+sys=__import__('sys');sys.path.insert(0,str(ROOT/'app/hybrid_water'))
+from macro_material_general07 import verify_prepared_material
 p=argparse.ArgumentParser();p.add_argument('--result',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();folder=a.result.resolve();r=json.loads((folder/'RESULT.json').read_text());assert r['complete']
 a.output.mkdir(parents=True,exist_ok=False)
 for row in r['objects']:
@@ -25,6 +27,7 @@ case=(folder/'manufactured50702.bin').read_bytes();schema,n,nl,nd,identity,_=str
 # Independently calculate hydrostatic initial STATIC macro water from the
 # explicit new input only. Dynamic/sorption history is not counted as water.
 document=json.loads((folder/'manufactured50702.json').read_text());gwl=document['values']['initial_groundwater_cm'];top=0.;terms=[]
+verify_prepared_material(case,document,r['manufactured'])
 for dz,static in zip(document['dz_cm'],document['static_macropore_cm']):
  bottom=top-dz;terms.append(min(1.,max(0.,(gwl-bottom)/dz))*static);top=bottom
 expected=math.fsum(terms)
@@ -37,5 +40,9 @@ for label,offset,kind,value in [('zero-nodes',8,'q',0),('excessive-nodes',8,'q',
  assert q.returncode==0 and elapsed<=20 and b'MATERIAL_REFUSED'in q.stdout and not target.exists(),(label,q.stdout,q.stderr)
  assert path.read_bytes()==bytes(body)
  records.append(dict(label=label,returncode=q.returncode,seconds=elapsed,limit_seconds=20,stdout=q.stdout.decode(),stderr=q.stderr.decode(),crc_correct=True,refused=True,input_sha256=H(body)))
-report=dict(complete=True,scope='Actual same-host original native initial state and explicit normalized material; supplemental semantic refusals only. No hydraulic model trajectory.',producer_source=r['source_commit'],actual_original_native_sha256=H(native),actual_initial_heads_moisture_and_entire_macro_payload_exact=True,expected_manufactured_static_water_cm=expected,reported_manufactured_initial_water_cm=reported,supplemental_native_calls=len(records),supplemental_refusals=records,compiler_calls=0,field_qualified=False)
+forged=dict(r['manufactured'],packet_sha256=H(body))
+try:verify_prepared_material(bytes(body),document,forged)
+except ValueError:source_bound_tamper_refused=True
+else:raise AssertionError('CRC-correct modified material and forged claimed digest accepted')
+report=dict(complete=True,scope='Actual same-host original native initial state and explicit normalized material; supplemental semantic refusals only. No hydraulic model trajectory.',producer_source=r['source_commit'],actual_original_native_sha256=H(native),actual_initial_heads_moisture_and_entire_macro_payload_exact=True,expected_manufactured_static_water_cm=expected,reported_manufactured_initial_water_cm=reported,supplemental_native_calls=len(records),supplemental_refusals=records,source_bound_crc_correct_tamper_and_forged_digest_refused=source_bound_tamper_refused,compiler_calls=0,field_qualified=False)
 (a.output/'RESULT.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

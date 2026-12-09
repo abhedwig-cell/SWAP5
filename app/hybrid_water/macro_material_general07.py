@@ -130,3 +130,15 @@ def prepare_material(document):
     return packet, dict(schema=SCHEMA, material_id=identity, document_sha256=hashlib.sha256(canonical).hexdigest(),
                         packet_sha256=hashlib.sha256(packet).hexdigest(), dimensions=d['dimensions'],
                         provenance=p, public_project_ready=False, field_qualified=False)
+
+
+def verify_prepared_material(packet, document, receipt):
+    """Verify source-to-packet identity before handing bytes to Fortran.
+
+    CRC is only transport integrity. Even a CRC-correct packet and a rewritten
+    claimed digest cannot replace the exact explicit source document.
+    """
+    expected, identity = prepare_material(document)
+    if receipt != identity or packet != expected:
+        raise ValueError('Material packet/receipt differs from its explicit source document')
+    return material_from_source_packet(packet)
