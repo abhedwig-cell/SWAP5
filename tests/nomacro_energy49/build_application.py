@@ -1,0 +1,48 @@
+"""Compile only the affected runtime and four callers; retain original model products."""
+import argparse,hashlib,json,os,pathlib,shutil,subprocess,sys
+ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'app/hybrid_water'))
+import daily_host as host,experimental_project as inputs
+from tests.nomacro_energy49.source import check,git
+H=lambda b:hashlib.sha256(b).hexdigest();N=lambda b:b.replace(b'\r\n',b'\n')
+def build(previous,owned,provider,prepared,output,opt):
+ scope=check();old=json.loads((previous/'BUILD.json').read_bytes());om=json.loads((owned/'BUILD.json').read_bytes());prep=json.loads((prepared/'PREPARED49.json').read_bytes());compiler=pathlib.Path(shutil.which('gfortran')or'C:/msys64/ucrt64/bin/gfortran.exe');pin=H(compiler.read_bytes())
+ assert pin==old['compiler_sha256']==om['compiler_sha256'] and old['optimization']==om['optimization']==opt
+ assert H((provider/'PREPARED.json').read_bytes())==old['generation_provider_prepared_sha256']
+ for p,sha in old['runtime_sources'].items():assert H((ROOT/p).read_bytes())==sha,p
+ assert dict(inputs.inventory(prepared/'case'))==prep['input_inventory'];output.mkdir(exist_ok=False);mods={};objects={};reused={}
+ for folder in [previous,owned]:
+  for p in folder.glob('*.mod'):
+   b=p.read_bytes();target=output/p.name
+   if target.exists():assert target.read_bytes()==b,('Incompatible retained module',p.name)
+   else:target.write_bytes(b)
+   mods[p.name]=H(b)
+ excluded={'runtime47.o','macropore.o','swap.o','swap_main.o','original_temperature47.o'};assert excluded<=set(old['objects']) and len(old['objects'])==95
+ for name,pin_ in old['objects'].items():
+  b=(previous/name).read_bytes();assert H(b)==pin_
+  if name in excluded:continue
+  target=output/name;target.write_bytes(b);objects[name]=target;reused[name]=dict(sha256=pin_,actual_container_source=old['actual_source'],original_BUILD_sha256=H((previous/'BUILD.json').read_bytes()),original_product_record=old['reused_objects'].get(name))
+ for name,unit in [('terminal49.o','src/process/mod_terminal_liquid_soil49.f90'),('owner49.o','app/soil_energy49/owner.f90'),('phase_codec49.o','app/soil_energy49/phase_codec.f90'),('codec49.o','app/soil_energy49/codec.f90'),('words48.o','app/soil_energy48/words.f90'),('observer.o','tests/nomacro_energy43/observer.f90')]:
+  b=(owned/name).read_bytes();assert H(b)==om['objects'][name] and git('cat-file','blob',om['actual_source']+':'+unit)==git('cat-file','blob','HEAD:'+unit);target=output/name;target.write_bytes(b);objects[name]=target;reused[name]=dict(sha256=H(b),unit=unit,actual_container_source=om['actual_source'],original_BUILD_sha256=H((owned/'BUILD.json').read_bytes()),original_product_record=om.get('original_owner_BUILD',{}))
+ for name,pin_ in prep['generated'].items():
+  b=(prepared/'emitted'/name).read_bytes();assert H(b)==pin_;(output/name).write_bytes(b)
+ shutil.copytree(prepared/'case',output/'producer-case');sources=['app/soil_energy49/runtime.f90','app/soil_energy49/owner.f90','app/soil_energy49/codec.f90','app/soil_energy49/phase_codec.f90','src/process/mod_terminal_liquid_soil49.f90','tests/nomacro_energy49/build_application.py','tests/nomacro_energy49/prepare_application.py','tests/nomacro_energy49/CONTRACT_PROSPECTIVE_V1.json','tests/nomacro_energy49/OWNED_TRANSITION_CONTRACT_V1.json']
+ flags=['-'+opt,'-std=f2008','-ffree-line-length-none','-ffp-contract=off','-fcheck=all','-fno-fast-math','-ffpe-trap=zero,overflow'];donor=[('-'+opt)if f in ['-O0','-O2']else f for f in old['actual_donor_flags']]
+ meta=dict(status='BEFORE_ORIGINAL_WATER_INTERNAL_RECEIVER_COMPILE',actual_source=scope['actual_source'],compiler_sha256=pin,optimization=opt,retained_water_optimization=old['optimization'],retained_numeric_optimization=old.get('retained_numeric_optimization'),sources={s:H((ROOT/s).read_bytes())for s in sources},input_inventory=prep['input_inventory'],prepared49=prep,generated={n:H((output/n).read_bytes())for n in prep['generated']},retained_interfaces=mods,reused_objects=reused,original_BUILD=old,original_owned_BUILD=om,restart_publisher=old['restart_publisher'],runtime_sources=old['runtime_sources'],generation_provider_prepared_sha256=H((provider/'PREPARED.json').read_bytes()),generation_provider_path=str(provider.resolve()),new_owner_flags=flags,actual_donor_flags=donor,old_numerical_bodies_recompiled=False,original_B1_body_recompiled=False,compiler_executions=0,model_executions=0,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
+ (output/'BEFORE_COMPILE.json').write_text(json.dumps(meta,indent=2)+'\n');calls=[]
+ def invoke(argv,label):
+  argv=list(map(str,argv));q=subprocess.run(argv,cwd=output,env={**os.environ,'PATH':str(compiler.parent)+os.pathsep+os.environ.get('PATH','')},capture_output=True,timeout=60)
+  (output/(label+'.stdout')).write_bytes(q.stdout);(output/(label+'.stderr')).write_bytes(q.stderr);calls.append(dict(argv=argv,returncode=q.returncode,stdout_sha256=H(q.stdout),stderr_sha256=H(q.stderr)));meta.update(status='CURRENT_INTERNAL_APPLICATION_BUILD_PROGRESS'if q.returncode==0 else'CURRENT_INTERNAL_APPLICATION_BUILD_REFUSAL_NOT_QUALIFIED',invocations=calls,compiler_executions=len(calls));(output/'INVOCATIONS.json').write_text(json.dumps(calls,indent=2)+'\n');(output/'BUILD.json').write_text(json.dumps(meta,indent=2)+'\n');assert q.returncode==0,(label,q.stderr.decode(errors='replace'))
+ inc=['-I',str(output),'-I',str(provider/'build/swap-obj'),'-I',str(provider/'build/ttutil-obj'),'-J',str(output)]
+ target=output/'runtime49.o';invoke([compiler,*flags,*inc,'-c',ROOT/'app/soil_energy49/runtime.f90','-o',target],'runtime49');objects[target.name]=target
+ for name in ['macropore.f90','swap.f90','swap_main.f90','original_temperature49.f90']:
+  target=output/(pathlib.Path(name).stem+'.o');invoke([compiler,*donor,*inc,'-c',output/name,'-o',target],target.stem);objects[target.name]=target
+ exe=host.executable(output,'energy49-donor');invoke([compiler,'-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature','-o',exe,*objects.values(),provider/'build/ttutil-obj/libttutil.a'],'link')
+ kernel=host.executable(previous,'day_kernel');shutil.copyfile(kernel,output/kernel.name)
+ if sys.platform!='win32':(output/kernel.name).chmod((output/kernel.name).stat().st_mode|0o111)
+ publisher=previous/('restart_publish.dll'if sys.platform=='win32'else'restart_publish.so');shutil.copyfile(publisher,output/publisher.name);assert H(kernel.read_bytes())==old['kernel_sha256']
+ assert git('rev-parse','HEAD').decode().strip()==meta['actual_source'];assert len(objects)==101 and len(calls)==6
+ meta.update(status='NEW_INTERNAL_RECEIVER_ORIGINAL_WATER_LINKED_NOT_MODEL_QUALIFIED',objects={name:H(p.read_bytes())for name,p in objects.items()},donor_sha256=H(exe.read_bytes()),kernel_sha256=H(kernel.read_bytes()));(output/'BUILD.json').write_text(json.dumps(meta,indent=2)+'\n');print({k:meta[k]for k in ['status','actual_source','compiler_executions','model_executions']})
+if __name__=='__main__':
+ p=argparse.ArgumentParser()
+ for n in ['previous','owned','provider','prepared','output']:p.add_argument('--'+n,type=pathlib.Path,required=True)
+ p.add_argument('--opt',choices=['O0','O2'],required=True);a=p.parse_args();build(a.previous,a.owned,a.provider,a.prepared,a.output,a.opt)
