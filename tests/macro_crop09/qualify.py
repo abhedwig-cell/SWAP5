@@ -58,6 +58,16 @@ def qualify(build,out,opt,reuse=None,bundle=None,project=None,reference=None,obs
     assert old in body,(label,old);body=body.replace(old,new,1);manifest['inputs'][kind]['sha256']=H(body)
    p=folder/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(body)
   (folder/'project.json').write_text(json.dumps(manifest));refuse(label,lambda:prepare(folder/'project.json'))
+ folder=out/'source-window-after-day';folder.mkdir();manifest=copy.deepcopy(data['document'])
+ for name,body in data['sources'].items():
+  if name=='project.json':continue
+  if name==manifest['inputs']['material']['path']:
+   doc=json.loads(body);doc['values']['initial_step_day']=2.0;body=json.dumps(doc).encode();manifest['inputs']['material']['sha256']=H(body)
+  if name==manifest['inputs']['soil_controls']['path']:
+   import re
+   body=re.sub(rb'(?mi)^(\s*DTMAX\s*=\s*)[^!\r\n]+',lambda m:m[1]+b'2.0 ',body,count=1);manifest['inputs']['soil_controls']['sha256']=H(body)
+  p=folder/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(body)
+ (folder/'project.json').write_text(json.dumps(manifest));refuse('same-day-source-window',lambda:prepare(folder/'project.json'))
  p=bundle/'controls09.bin';saved=p.read_bytes();changed=bytearray(saved);struct.pack_into('<d',changed,16,2e-5);struct.pack_into('<I',changed,len(changed)-4,zlib.crc32(changed[:-4]));p.write_bytes(changed);(out/'CRC-correct-forged-controls.bin').write_bytes(changed)
  try:refuse('source-regeneration-not-CRC',lambda:verify(bundle))
  finally:p.write_bytes(saved)

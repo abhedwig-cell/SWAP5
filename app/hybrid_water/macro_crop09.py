@@ -35,6 +35,7 @@ def prepare(path):
  bbc=b['bottom'].decode('cp1252')
  for text,selectors in ((bbc,{'SWBOTB':3,'SWBOTB3RESVERT':0,'SWBOTB3IMPL':1,'SW3':2}),(drain,{'DRAMET':3,'SWDIVD':1,'SWDIVDINF':0,'SWDISLAY':0,'SWINTFL':0,'SWALLO1':3,'SWDTYP1':1})):
   if any(scalar(text,k)!=v for k,v in selectors.items()):raise ValueError('Unsupported boundary or drainage source selector')
+ if not 0<document['values']['initial_step_day']<=1:raise ValueError('Same-day first crop source window required')
  if scalar(swp,'DTMAX')!=document['values']['initial_step_day']:raise ValueError('Material/source window differs')
  ends=d['interval_ends_day']
  if not isinstance(ends,list)or len(ends)!=2 or any(type(x)not in(int,float)or not math.isfinite(x)for x in ends)or any(y<=x for x,y in zip([0.0]+ends,ends))or ends[-1]>document['values']['initial_step_day']:raise ValueError('Complete first source window intervals required')
