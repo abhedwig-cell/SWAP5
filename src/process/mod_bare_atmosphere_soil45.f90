@@ -40,7 +40,7 @@ contains
   real(real64)::lo,hi,mid,best_x
   real(real128)::value,vlo,vhi,score,best_score,used,actual,sw,lw,emit,air,stock,external,skin,whole,cw,cg,c0,c1,t,rain,vapor,runoff
   integer::code,j,n
-  logical::available
+  logical::available,cold_upper
   nullify(callback)
   if(present(observer))callback=>observer
   out=bare_atmosphere45_result_t();available=.false.;best_score=huge(1.0_real128)
@@ -66,10 +66,13 @@ contains
     out%status=code;return
    endif
    call evaluate(hi,vhi,code)
-   if(code/=B45_OK)then
+   cold_upper=code==B45_PARENT.and.out%last_parent_status==E08_DOMAIN
+   ! A genuine cold parent refusal is unavailable, never a produced candidate.
+   ! The already produced lower parent fixes all unchanged input/domain roles.
+   if(code/=B45_OK.and..not.cold_upper)then
     out%status=code;return
    endif
-   if(vlo<0.or.vhi>0)then
+   if(vlo<0.or.(.not.cold_upper.and.vhi>0))then
     out%status=B45_RANGE;return
    endif
    do j=1,96
@@ -78,6 +81,9 @@ contains
     if(mid==lo.or.mid==hi)exit
     out%iterations=j
     call evaluate(mid,value,code)
+    if(code==B45_PARENT.and.out%last_parent_status==E08_DOMAIN)then
+     hi=mid;cycle ! Actual unavailable cold bracket, with no candidate published.
+    endif
     if(code/=B45_OK)then
      out%status=code;return
     endif

@@ -1,0 +1,212 @@
+{
+  "schema": "SWAP5_ENERGY45_PROSPECTIVE_WARM_MASSLESS_BARE_EXPLICIT_ATMOSPHERE_V3",
+  "role": "UNCHANGED_PROSPECTIVE_PHYSICAL_CONTROLS_WITH_EXPLICIT_REAL_UNAVAILABLE_COLD_BRACKET_ROLES",
+  "audit_source": "808208eabf91008b406570ce5be60fdbf4e2c15c",
+  "scope": "Separate pure opt-in nonlinear explicit atmosphere around unchanged E15/E08; no application transition admission",
+  "empty_bulk_temperature": "UNAVAILABLE; skin temperature is a distinct algebraic boundary unknown",
+  "default_B1_changes": 0,
+  "original_B1_numeric_defect_established": false,
+  "excluded_pair_actual_selections": 0,
+  "old_periods_to_repeat": 0,
+  "ownership": {
+    "shortwave": "(1-albedo)*SW integrated J/m2 once",
+    "longwave": "emissivity*(LWdown-sigma*duration*(Ts+273.15)^4) integrated J/m2 once",
+    "sensible_air": "hair*(Tair-Ts) J/m2 once",
+    "soil_contact": "E15 actual skin-to-soil internal face; cancels once in combined inventory",
+    "rain_vapor_runoff": "Unchanged E15 fixed E13 liquid/vapor caloric datum; actual surface water ledger; no prepaid latent compensation",
+    "legacy_f15_radiation_and_air_contact": "Must be zero inactive placeholders, new owner injects explicit optical net and sensible coefficient",
+    "inventory": "Fresh E08 soil stock change and true lower/source/atmosphere/rain/vapor/runoff exterior; no sum of parent residuals or balancing heat",
+    "nonlinear_law": "Each unchanged E15 parent receives optical net evaluated at trial x; root E15.Ts-x; final true exterior recomputed at actual returned Ts"
+  },
+  "domain": {
+    "skin_C": [
+      0,
+      50
+    ],
+    "no_ice_bulk_receiver": true,
+    "bare_massless_actual_water_flux_flags_required": true,
+    "no_canopy_macro_mechanical_soil_phase_or_soil_vapor": true,
+    "forcing_and_optical_properties_available": true,
+    "nonempty_owner_identity_required": true,
+    "all_input_readonly": true,
+    "typed_refusal_no_partial_candidate": true,
+    "old_defaults_and_all_prior_bodies_literal": true,
+    "zero_emissivity_control": "Delegate unchanged E15 exactly once after same domain validation; compare full parent result bytewise",
+    "parent_failure": "Actual E15 status and call count retained; no fabricated E08 call counts; no clipping or candidate from refused parent"
+  },
+  "fixed_limits": {
+    "cell_J_cm2": 1e-09,
+    "combined_J_cm2": 1e-09,
+    "skin_J_cm2": 1e-09,
+    "nonlinear_optical_J_m2": 1e-05,
+    "surface_mass_kg_m2": 1e-12,
+    "independent_decimal_precision": 100,
+    "max_outer_iterations": 96
+  },
+  "base_control": {
+    "nodes": 3,
+    "dz_cm": [
+      1,
+      1,
+      1
+    ],
+    "theta0": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "theta_sat": 0.45,
+    "Tsoil_C": [
+      10,
+      10,
+      10
+    ],
+    "soil_contact_J_cm2_K": 0.02,
+    "shortwave_J_m2": 400000,
+    "LWdown_J_m2": 1080000,
+    "duration_s": 3600,
+    "albedo": 0.15,
+    "emissivity": 0.98,
+    "sigma": 5.67e-08,
+    "air_contact_J_m2_K": 5000,
+    "Tair_C": 15,
+    "bottom_contact_J_cm2_K": 0.01,
+    "bottom_T_C": 10,
+    "reference_C": 0,
+    "liquid_capacity_J_cm3_K": 4.18,
+    "vapor_sensible_J_cm3_K": 1.819,
+    "vapor_reference_J_cm3": 2501
+  },
+  "positive_controls": [
+    {
+      "id": 1,
+      "name": "warm_dry_optical_base"
+    },
+    {
+      "id": 2,
+      "name": "zero_emissivity_exact_E15",
+      "emissivity": 0
+    },
+    {
+      "id": 3,
+      "name": "zero_air_contact",
+      "air_contact_J_m2_K": 0
+    },
+    {
+      "id": 4,
+      "name": "zero_soil_contact",
+      "soil_contact_J_cm2_K": 0
+    },
+    {
+      "id": 5,
+      "name": "actual_rain_infiltration_surface_evaporation",
+      "rain_cm": 0.002,
+      "evaporation_cm": 0.001,
+      "water_top_cm": 0.001,
+      "theta1": [
+        0.201,
+        0.2,
+        0.2
+      ],
+      "rain_C": 12,
+      "gas_out_cm": [
+        0.001,
+        0,
+        0
+      ],
+      "gas_top_cm": 0
+    },
+    {
+      "id": 6,
+      "name": "actual_upflow_runoff",
+      "water_top_cm": -0.001,
+      "gas_top_cm": 0,
+      "theta1": [
+        0.199,
+        0.2,
+        0.2
+      ],
+      "runoff_cm": 0.001,
+      "gas_in_cm": [
+        0.001,
+        0,
+        0
+      ],
+      "gas_source_C": [
+        15,
+        0,
+        0
+      ],
+      "gas_source_available": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 7,
+      "name": "zero_emissivity_rain_infiltration_exact_E15",
+      "from_control": 5,
+      "emissivity": 0
+    },
+    {
+      "id": 8,
+      "name": "altered_optics_declared",
+      "albedo": 0.4,
+      "emissivity": 0.9
+    }
+  ],
+  "negative_controls": [
+    "unavailable_atmosphere",
+    "unavailable_properties",
+    "empty_owner",
+    "nonfinite_SW",
+    "negative_SW",
+    "negative_LW",
+    "zero_duration",
+    "albedo_below_zero",
+    "albedo_above_one",
+    "emissivity_below_zero",
+    "emissivity_above_one",
+    "nonpositive_sigma",
+    "negative_air_contact",
+    "nonzero_duplicate_legacy_radiation",
+    "nonzero_duplicate_legacy_air_contact",
+    "surface_mass_mismatch",
+    "rain_temperature_unavailable",
+    "soil_phase_domain",
+    "macro_domain",
+    "genuine_parent_negative_initial_soil_temperature",
+    "genuine_parent_zero_total_linear_coefficient",
+    "root_outside_declared_warm_domain"
+  ],
+  "qualification": [
+    "Prospective controls immutable before compiling new component",
+    "Actual retained compiler/object hashes and source origin verified; compile unchanged E15 once only if actual retained origin unavailable",
+    "All actual E15 parents dumped with original E08 packets and optical trial; independently rebuild each produced parent",
+    "Independent 100-digit dense response and nonlinear root; fresh cell and exterior energy",
+    "Full request and forcing bytes unchanged; observer/no-observer result exact; refusal output default except typed diagnostics; same-process direct retry exact",
+    "Original native Windows Ubuntu O0 O2 original HTTP independently read; source admission separately real C S M",
+    "No wholesale application empty-warm-ice transition or historical scientific equivalence from these pure controls"
+  ],
+  "prospective_source_review": {
+    "prior_contract_sha256": "606a680ccf448afd74de4846411310fafd2b8bfee4c6234e8a099fa262f0bfc7",
+    "finding": "Unchanged E15 requires zero top gas face; original proposed rain/upflow controls used nonzero top gas and would be genuine E15 domain refusals. Before any compilation/model execution, use explicitly owned distributed gas export/import to retain the same declared cell gas balance. No kernel changes, no outcome-based adjustment.",
+    "compilers_before_review": 0,
+    "model_executions_before_review": 0
+  },
+  "cold_upper_bracket_contract": {
+    "status": "NEW45_BASELINE_REFUSED_NOT_QUALIFIED",
+    "source": "535fd3b2023f9dcc4108e99578bbe7e5cde70b81",
+    "actual_result": 4503,
+    "actual_parent_calls": 2,
+    "actual_last_parent_status": 6,
+    "finding": "Trial optical temperature 50C creates an actual negative E15 affine skin (~-135C); unchanged E08 correctly refuses the negative skin. A valid warm nonlinear root can still exist strictly inside [0,50]. Rejecting every genuine cold upper bracket made the new composition too restrictive.",
+    "action": "Preserve real parent DOMAIN6 refusal as unavailable cold upper bracket only after a genuine produced lower parent. Never treat refused parent as a candidate. Initial parent DOMAIN6 remains a typed refusal. Final produced root still requires all original fixed cell/skin/true-optical/exterior gates. Independent dense operator must verify every unavailable upper parent lies outside warm parent domain and has negative root direction.",
+    "old_E15_or_E08_changed": false,
+    "original_B1_numeric_defect_established": false,
+    "tolerances_changed": false,
+    "prospective_cases_changed": false,
+    "old_model_periods_repeated": 0
+  }
+}
