@@ -23,7 +23,7 @@ def build(previous,contact,provider,emission,case,output,opt):
   raw=archive('9e75b04eb5dc7dbec03b2077ffe04108169cbbf6','integration/nomacro-energy34/RAW/ENERGY34_CURRENT_RAW_V1.zip','fb2445b89230aa24c29ab637b5193ab6620be86dc9e6469361d497b021578c92')
   native=zipfile.ZipFile(io.BytesIO(raw.read('native-main/'+PINS[(pin,old['optimization'])]+'.zip')));assert native.testzip() is None;body=native.read('build/BUILD.json')
  assert H(body)==target;origin=json.loads(body);assert origin['compiler_sha256']==pin
- for name in old['reused_objects']:assert old['objects'][name]==origin['objects'][name]
+ for name in origin['reused_objects']:assert old['objects'][name]==origin['objects'][name]
  cmeta=json.loads((contact/'BUILD.json').read_bytes());assert cmeta['compiler_sha256']==pin and cmeta['optimization']==opt
  for name in ['mod_soil_energy08.mod','mod_pure_water_phase31.mod']:assert (previous/name).read_bytes()==(contact/name).read_bytes()
  cb=subprocess.check_output(['git','cat-file','blob',cmeta['actual_source']+':src/process/mod_phase_soil_contact32.f90'],cwd=ROOT)
