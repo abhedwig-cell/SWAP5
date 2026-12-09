@@ -1,0 +1,75 @@
+{
+  "schema": "SWAP5_ENERGY48_UNCOMPILED_EXPLICIT_TERMINAL_DRAIN_SOURCE_V1",
+  "contract_source": "108875829d0e634f94bf3e8b37aa423d8d66c231",
+  "original_literal_kernel": "src/process/mod_open_atmosphere_phase_soil42.f90",
+  "original_kernel_sha256": "844a6408d40726e237b623d836276fbef01c6a463a19c1af23ce25fd44694a66",
+  "identifier_renames": {
+    "mod_open_atmosphere_phase_soil42": "mod_terminal_phase_surface48",
+    "open_atmosphere_phase_soil42_result_t": "terminal_phase_surface48_result_t",
+    "open_atmosphere_phase_soil42_observer_t": "terminal_phase_surface48_observer_t",
+    "trial_open_atmosphere_phase_soil42": "trial_terminal_phase_surface48",
+    "valid_forcing42": "valid_forcing48",
+    "atmosphere_heat42": "atmosphere_heat48"
+  },
+  "anchored_physical_domain_and_interface_patches": [
+    {
+      "old": " real(real128),parameter::SCALE=10000.0_real128,LIMIT=1.e-5_real128",
+      "new": " real(real128),parameter::SCALE=10000.0_real128,LIMIT=1.e-5_real128,NUMERIC_TARGET=1.e-10_real128\n integer,parameter,public::TPS48_EXTERIOR_LIQUID=1\n type,public::phase_surface48_receiver_t\n  logical::available=.false.\n  integer::kind=0\n end type"
+    },
+    {
+      "old": "  logical::produced=.false.,whole_swap_energy_qualified=.false.",
+      "new": "  logical::produced=.false.,whole_swap_energy_qualified=.false.\n  logical::interface_temperature_available=.false.,empty_phase_after=.false.,external_receiver_validated=.false.\n  real(real64)::interface_temperature_c=0"
+    },
+    {
+      "old": "subroutine trial_terminal_phase_surface48(r,properties,prior,open_forcing,forcing,k,out,observer)",
+      "new": "subroutine trial_terminal_phase_surface48(r,properties,prior,open_forcing,forcing,k,receiver,out,observer)"
+    },
+    {
+      "old": "  real(real64),intent(in)::k",
+      "new": "  real(real64),intent(in)::k\n  type(phase_surface48_receiver_t),intent(in)::receiver"
+    },
+    {
+      "old": "  if(.not.valid_forcing48(forcing))return",
+      "new": "  if(.not.receiver%available.or.receiver%kind/=TPS48_EXTERIOR_LIQUID)then\n   out%status=TPS48_RECEIVER;return\n  endif\n  if(.not.allocated(r%water_face).or..not.allocated(r%temperature0).or..not.allocated(r%material))return\n  if(size(r%water_face)<2.or.size(r%temperature0)<1.or.size(r%material)<1)return\n  if(r%water_face(1)/=0d0)return ! Drain is exterior, never silently a soil donor.\n  if(any(r%temperature0<0d0).or.any(r%temperature0>50d0))return\n  if(any(r%material%reference_temperature_c/=0d0).or.any(r%material%liquid_heat_capacity_j_cm3_k/=4.18d0))return\n  if(.not.valid_forcing48(forcing))return"
+    },
+    {
+      "old": "  if(abs(best_law)>LIMIT.or.abs(best_rounding)>LIMIT)return",
+      "new": "  if(abs(best_law)>NUMERIC_TARGET.or.abs(best_rounding)>LIMIT)return"
+    },
+    {
+      "old": "  if(.not.best_phase%candidate_available.or..not.best_phase%export_available.or.best_phase%candidate%water%ice<=0d0)then",
+      "new": "  if(.not.best_phase%candidate_available.or..not.best_phase%export_available)then"
+    },
+    {
+      "old": "  new_stock=real(best_phase%candidate%water%liquid,real128)*real(PW31_LIQUID_CP,real128)*real(best_phase%candidate%water%temperature,real128) &\n   +real(best_phase%candidate%water%ice,real128)*(-real(PW31_FUSION,real128) &\n    +real(properties%ice_cp,real128)*real(best_phase%candidate%water%temperature,real128))",
+      "new": "  new_stock=0\n  if(best_phase%candidate%temperature_available)then\n  new_stock=real(best_phase%candidate%water%liquid,real128)*real(PW31_LIQUID_CP,real128)*real(best_phase%candidate%water%temperature,real128) &\n   +real(best_phase%candidate%water%ice,real128)*(-real(PW31_FUSION,real128) &\n    +real(properties%ice_cp,real128)*real(best_phase%candidate%water%temperature,real128))\n  else\n   if(best_phase%candidate%water%liquid/=0d0.or.best_phase%candidate%water%ice/=0d0.or. &\n    best_phase%candidate%water%temperature/=0d0)then\n    out%status=TPS48_RECEIVER;return\n   endif\n  endif"
+    },
+    {
+      "old": "  call atmosphere_heat48(forcing,best_phase%candidate%water%temperature,atmos_actual,atmos_terms)",
+      "new": "  call atmosphere_heat48(forcing,best_phase%heated%temperature,atmos_actual,atmos_terms)"
+    },
+    {
+      "old": "  contact_law=SCALE*real(k,real128)*(real(best_phase%candidate%water%temperature,real128)-real(best_x,real128))",
+      "new": "  contact_law=SCALE*real(k,real128)*(real(best_phase%heated%temperature,real128)-real(best_x,real128))"
+    },
+    {
+      "old": "  out%combined_residual_j_m2=real(whole,real64);out%produced=.true.;out%status=TPS48_OK",
+      "new": "  out%interface_temperature_c=best_phase%heated%temperature;out%interface_temperature_available=.true.\n  out%empty_phase_after=.not.best_phase%candidate%temperature_available;out%external_receiver_validated=.true.\n  out%combined_residual_j_m2=real(whole,real64);out%produced=.true.;out%status=TPS48_OK"
+    },
+    {
+      "old": "   if(.not.soil%produced)return",
+      "new": "   if(.not.soil%produced)return\n   if(any(soil%temperature<0d0).or.any(soil%temperature>50d0))then\n    status=TPS48_RANGE;return\n   endif"
+    },
+    {
+      "old": "   call atmosphere_heat48(forcing,phase%heated%temperature,atmos1)",
+      "new": "   ! Sublimation precedes heat in E33. If it exhausted all mass, the\n   ! heated bulk temperature is unavailable: do not invent an interface.\n   if(phase%heated%liquid==0d0.and.phase%heated%ice==0d0)then\n    status=TPS48_RECEIVER;return\n   endif\n   call atmosphere_heat48(forcing,phase%heated%temperature,atmos1)"
+    }
+  ],
+  "original_closed_kernel_changed": false,
+  "original_B1_changed": false,
+  "compiled": false,
+  "models_executed": 0,
+  "qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
