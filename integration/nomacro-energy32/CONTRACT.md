@@ -67,3 +67,12 @@ actual C/genuineS/M scope passes; only four metadata files changed.
 The thirteen auto metadata jobs are NOT_SELECTED_METADATA_ONLY, never numerical
 PASS, and cancellation is monitored until terminal. E31 physical source stays
 literal; no old owner executes at new HEAD.
+
+Implementation selects real parent calls per bisection evaluation, with an
+explicit zero-C probe, at most96 iterations and binary-adjacent termination.
+A rounded SI heat amount, contact-law residual and freshly reconstructed whole
+external balance each retain the fixed1e-5J/m2 gate. Published diagnostics must
+round within1/16 of that gate. No source or coefficient is fitted to a residual.
+The original soil donor reference and each phase reference remain explicit;
+there is no mass exchange between the closed phase volume and soil in this unit.
+External E08 liquid/gas transports retain their separate owners and temperatures.
