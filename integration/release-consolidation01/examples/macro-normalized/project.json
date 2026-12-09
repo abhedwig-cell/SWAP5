@@ -1,0 +1,27 @@
+{
+  "schema": "macro-v5-project/1",
+  "provenance": {
+    "role": "manufactured-verification",
+    "reference": "Literal original general07 five-cell/two-domain material and fixed two intervals; not field data"
+  },
+  "inputs": {
+    "material": {
+      "path": "material.json",
+      "sha256": "769fa49b65e34270a02681821ed12813e56c23cb50fa12f2bc631c5cbdd0aed5"
+    },
+    "initial": {
+      "path": "initial.json",
+      "sha256": "6447c4554cefc646640771bfd387d91e5a20e115ae7bccbd53fd8b1d08eb28ff"
+    },
+    "boundary": {
+      "path": "boundary.json",
+      "sha256": "f747cc7ea29d424acab167fb7a03f610ea959c001a5ed0eadd09c80d42f1c5c8"
+    },
+    "forcing": {
+      "path": "forcing.json",
+      "sha256": "2a281eab34e346ad93c68aa95c34e4f029dfcbd1b25f1dbba06221e609b8ae2b"
+    }
+  },
+  "tile_id": 607071,
+  "numerical_profile": "original-macro-core"
+}

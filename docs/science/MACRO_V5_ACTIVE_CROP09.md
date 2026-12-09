@@ -1,6 +1,6 @@
 # Source-bound active macropore crop and root input
 
-Status: implemented and locally qualified in the original first source window; portable qualification and canonical admission remain pending. This page does not expand the historical field-validation boundary.
+Status: Windows/Ubuntu O0/O2 qualified in the original first source window; canonical admission remains pending. This page does not expand the historical field-validation boundary.
 
 The explicit `tools/solute/run_water.py --macro-v5-crop-project` route binds one normalized v5 material document to hashed CRP, SWP controls/root-depth declaration, BBC, DRA, daily weather and two detailed-rain files. The material document is authoritative for hydraulic properties, geometry, initial water state and v5 coefficients. The SWP is used for the named water/numerical controls and RDS; this route does not translate its duplicate hydraulic tables. The explicitly selected water profile excludes heat and solute even though the retained original SWP has SWHEA=1. It is not a general legacy-project converter.
 
@@ -16,4 +16,4 @@ Build explicitly with `--build-only --input <project.json> --output <external-bu
 
 The deterministic source-project factory is `tests/macro_crop09/fixture.py`; the bounded executable qualification is `tests/macro_crop09/qualify.py`. Its fixture reads exact retained original source and material bytes. It is a qualification example of the one original field context, not an independent field dataset.
 
-Contract, current status and custody: [CONTRACT](../../integration/macro-crop09/CONTRACT.md), [STATUS](../../integration/macro-crop09/STATUS.json). Historical complete Andelst qualification remains at [release06](../../integration/macro-release06/STATUS.json); the earlier inactive-root normalized project route remains separately bounded at [project08](../../integration/macro-project08/STATUS.json).
+Contract, current status and custody are recorded in `integration/macro-crop09/CONTRACT.md`, `STATUS.json` and `RAW_CUSTODY.json`. Historical complete Andelst qualification remains in `integration/macro-release06/STATUS.json` and the [public original project](MACRO_V5_PUBLIC_PROJECT06.md); the earlier inactive-root normalized project route remains separately bounded at `integration/macro-project08/STATUS.json` and [source project08](MACRO_V5_SOURCE_PROJECT08.md).

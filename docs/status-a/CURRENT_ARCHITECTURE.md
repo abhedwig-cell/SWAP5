@@ -1,5 +1,35 @@
 # SWAP5 Status-A current architecture
 
+<!-- MACRO-CROP09-STATUS-BEGIN -->
+## Source-bound active crop/root first-window input (2026-12-09)
+
+The explicit `--macro-v5-crop-project` route is Windows/Ubuntu O0/O2 qualified
+for the original first fixed-crop source window to day.002. Actual coupled root
+uptake is positive; all four complete native images are identical, and own cold
+native/history are exact. Physical operators and budgets remain unchanged.
+Canonical admission is pending. Seasonal crop input and second-field validation
+remain open. See [active crop/root input](../science/MACRO_V5_ACTIVE_CROP09.md)
+and integration/macro-crop09/STATUS.json for current scope and custody.
+
+<!-- MACRO-CROP09-STATUS-END -->
+
+<!-- SWAP5-JOINT-RC1-BEGIN -->
+## Joint two-profile RC1 candidate integration (2026-12-09)
+
+The bounded SWAP5 Water and optional Water + Macro v5 source candidate is
+qualified for its recorded applications and Windows/Ubuntu O0/O2 contexts.
+Canonical integration is recorded separately from a final general release/tag;
+no final release or tag is authorized. The shared transactional/canonical modules
+retain distinct admitted donor/FMR physical adapters. The second macro example
+is manufactured verification, not a second authentic field validation. Existing
+daily/cumulative, energy, historical-equivalence and rollback limits remain.
+Current admission/recovery authority: integration/release-consolidation01/
+CANONICAL_INTEGRATION.json and CANONICAL_ADMISSION_RECEIPT.json. User scope,
+original failed roles, matrices and raw custody: RELEASE_REVIEW.md,
+RELEASE_DECISION.json and raw/MANIFEST.json in the same work unit.
+
+<!-- SWAP5-JOINT-RC1-END -->
+
 <!-- MACRO-RELEASE06-STATUS-BEGIN -->
 ## Public optional macropore v5 water release (2026-12-08)
 
