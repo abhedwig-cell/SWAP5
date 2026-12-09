@@ -6,6 +6,12 @@ from pathlib import Path
 
 
 def unchanged():
+    if (Path(__file__).resolve().parents[2]/'tests/nomacro_energy44/verify.py').exists():
+        import importlib.util
+        path=Path(__file__).resolve().parents[2]/'tests/nomacro_energy44/verify.py'
+        spec=importlib.util.spec_from_file_location('energy44_current_scope',path)
+        owner=importlib.util.module_from_spec(spec);spec.loader.exec_module(owner)
+        return owner.publication_dependencies_unchanged()
     if (Path(__file__).resolve().parents[2]/'tests/nomacro_energy43/verify.py').exists():
         import importlib.util
         path=Path(__file__).resolve().parents[2]/'tests/nomacro_energy43/verify.py'
