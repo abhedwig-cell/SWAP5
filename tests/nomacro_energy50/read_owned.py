@@ -27,10 +27,10 @@ def read(trial,output):
    for index in expected:
     h=next(lines).split();assert len(h)==10 and h[0]=='OWNER50_CALL'and int(h[1])==index
     _,_,step,status,parent,physical,pcalls,produced,clock,dt=h;step,status,parent,physical,pcalls=map(int,[step,status,parent,physical,pcalls]);clock,dt=map(float,[clock,dt]);good=index!=3
-    assert(produced=='T')==good and step==({1:1,2:2,3:2,4:2,5:3}[index]);assert status==(0 if good else5024)and parent==(0 if good else5005)and physical==0 and pcalls>0 and dt==.001
+    assert(produced=='T')==good and step==({1:1,2:2,3:2,4:2,5:3}[index]);assert status==(0 if good else 5024)and parent==(0 if good else 5005)and physical==0 and pcalls>0 and dt==.001
     prior=owner((folder/f'PRIOR-{index}.bin').read_bytes());assert prior['identity']==execution['context_identity']and prior['steps']==step-1 and prior['clock']==clock
     q=read_request(lines);assert q['temperature0']==prior['temperature']and q['water0']==prior['water']and q['water_face'][0]==0 and q['water1']==q['water0']
-    c=json.loads((ROOT/'tests/nomacro_energy50/CASES_PROSPECTIVE_V1.json').read_bytes())['cases'][0]['input'];c.update(liquid=prior['phase'][0],ice=prior['phase'][1],t=prior['phase'][2],shortwave=10000000 if index==3 else18000)
+    c=json.loads((ROOT/'tests/nomacro_energy50/CASES_PROSPECTIVE_V1.json').read_bytes())['cases'][0]['input'];c.update(liquid=prior['phase'][0],ice=prior['phase'][1],t=prior['phase'][2],shortwave=10000000 if index==3 else 18000)
     calls[mode,index]=dict(c=c,prior=prior,request=q,parent_calls=pcalls,good=good);observations[index]=calls[mode,index]
     origin=stock(q,prior['water'],prior['temperature'])+inventory(prior['phase'],2100)/S
     mass0=10*sum((EX(d)*EX(v)for d,v in zip(q['dz'],prior['water'])),D(0))+EX(prior['phase'][0])+EX(prior['phase'][1])
