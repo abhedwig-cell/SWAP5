@@ -12,7 +12,7 @@ def package(ref,output):
            'tests/macro_project08','tests/support','reference/swap-4.3.1/projects',
            'reference/swap-4.3.1/source-archives','reference/swap-4.3.1/patches',
            'integration/release-consolidation01/examples','integration/release-consolidation01/STATUS.json',
-           'docs/science/RELEASE06_PRACTICAL_USER_ROUTE.md','docs/science/MACRO_V5_PUBLIC_PROJECT06.md','README.md']
+           'docs/science/RELEASE06_PRACTICAL_USER_ROUTE.md','docs/science/MACRO_V5_PUBLIC_PROJECT06.md','SWAP5_RC1_GUIDE.md','README.md']
     raw=subprocess.check_output(['git','archive','--format=zip',commit,*paths],cwd=ROOT)
     with zipfile.ZipFile(io.BytesIO(raw)) as z:files={n:z.read(n) for n in z.namelist() if not n.endswith('/')}
     manifest=dict(release_candidate='SWAP5-JOINT-RC1',source_commit=commit,
