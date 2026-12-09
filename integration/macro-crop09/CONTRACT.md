@@ -40,3 +40,11 @@ perform actual current-source C/genuine S/M checks. Invariants1/2/3/7/9/13/21/22
 23/24/26 remain intact. General active-root/crop applicability outside the actual
 case and arbitrary calendar/legacy-input conversion are not inferred from this
 bounded composition proof.
+
+The explicit bounded_macro_crop_input publication selection runs only the actual
+current-source and immutable-raw owner. It does not select independent historical
+model campaigns. Its exact reversible workflow insertion preserves every old
+default job condition. Actual C/genuine S/M source and raw checks bind evidence
+to current trees; selected remote feedback names its real tested commit. Evidence
+is inherited across a whole-tree-identical merge without pretending that an old
+owner ran on a new HEAD. No required check is overridden.

@@ -1,5 +1,18 @@
 # SWAP5 Status-A current status
 
+<!-- MACRO-CROP09-STATUS-BEGIN -->
+## Source-bound active crop/root first-window input (2026-12-09)
+
+The explicit `--macro-v5-crop-project` route is Windows/Ubuntu O0/O2 qualified
+for the original first fixed-crop source window to day.002. Actual coupled root
+uptake is positive; all four complete native images are identical, and own cold
+native/history are exact. Physical operators and budgets remain unchanged.
+Canonical admission is pending. Seasonal crop input and second-field validation
+remain open. See [active crop/root input](../science/MACRO_V5_ACTIVE_CROP09.md)
+and integration/macro-crop09/STATUS.json for current scope and custody.
+
+<!-- MACRO-CROP09-STATUS-END -->
+
 <!-- MACRO-RELEASE06-STATUS-BEGIN -->
 ## Public optional macropore v5 water release (2026-12-08)
 

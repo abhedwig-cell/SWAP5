@@ -1,6 +1,6 @@
 # Source-bound active macropore crop and root input
 
-Status: implemented and locally qualified in the original first source window; portable qualification and canonical admission remain pending. This page does not expand the historical field-validation boundary.
+Status: Windows/Ubuntu O0/O2 qualified in the original first source window; canonical admission remains pending. This page does not expand the historical field-validation boundary.
 
 The explicit `tools/solute/run_water.py --macro-v5-crop-project` route binds one normalized v5 material document to hashed CRP, SWP controls/root-depth declaration, BBC, DRA, daily weather and two detailed-rain files. The material document is authoritative for hydraulic properties, geometry, initial water state and v5 coefficients. The SWP is used for the named water/numerical controls and RDS; this route does not translate its duplicate hydraulic tables. The explicitly selected water profile excludes heat and solute even though the retained original SWP has SWHEA=1. It is not a general legacy-project converter.
 
