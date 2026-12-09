@@ -1,7 +1,7 @@
 # Dimensioned macropore material and independent water inventory
 
-Status: implemented and locally tested candidate. Canonical and portable
-qualification authority remains integration/macro-general07/STATUS.json.
+Status: Windows/Ubuntu O0/O2 module-qualified candidate, not canonically
+admitted. Authority remains integration/macro-general07/STATUS.json.
 This does not extend the public Andelst release to arbitrary field projects.
 
 The50702normalized material packet has explicit node, soil-layer and macro-domain
@@ -40,7 +40,7 @@ its geometry must be bound externally and the result is labelled uncertified.
 The observer does not import, repair, commit or certify a restart, or establish
 solver convergence. The old Andelst inventory and public runtime are unchanged.
 
-Local verification reads all four original481daynative4inventories and the
+Independent verification reads all four original481daynative4inventories and the
 original independent two-cell/one-domain native2hot/cold proof. A small production
 normalizer compares old50701and corresponding50702normalized arrays/state exactly.
 A manufactured5cell/1layer/2domain source tests a different material layout, actual
@@ -63,3 +63,10 @@ coefficient derivation, a second complete field application and observational
 validation remain open. Thermal/chemical coupling and full historical scientific
 equivalence retain their separate unqualified scope. The existing public Andelst
 route remains the admitted full application.
+
+Original scientific source e010e7c596453a39be8f05ba52cdac6662846a9a and selected
+Ubuntu run48291609634 are preserved with Windows proof and all negative roles.
+RECOVERY.md records immutable raw and exact compiler-source byte capsules.
+CRLF compiler inputs and LF Git bodies are compared explicitly without replacing
+the original hashes or claiming byte identity. Current source and admission gates
+read these originals without replaying the full period or closed owners.
