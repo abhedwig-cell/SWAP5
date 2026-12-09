@@ -129,10 +129,10 @@ def validate_history(record,data,payload):
   if row['interval']!=i+1 or row['t0_day']!=f['t0_day']or row['t1_day']!=f['t1_day']or len(row['stocks_start_cm'])!=4 or len(row['stocks_end_cm'])!=4 or any(not finite(x)for x in[*row['stocks_start_cm'],*row['stocks_end_cm'],row['in_cm'],row['out_cm']]):raise ValueError('Invalid accepted source clock or inventory')
   check_components(row['components_cm'],row['stocks_start_cm'],row['stocks_end_cm'],row['maximum_child_component_residual_cm'])
   if previous is not None and row['stocks_start_cm']!=previous:raise ValueError('Interrupted stock history')
-  if i==0 and math.fsum(row['stocks_start_cm'])!=record['origin_stock_cm']:raise ValueError('Wrong original stock')
+  if i==0 and sum(row['stocks_start_cm'])!=record['origin_stock_cm']:raise ValueError('Wrong original stock')
   total_in+=row['in_cm'];total_out+=row['out_cm'];previous=row['stocks_end_cm']
-  cumulative=math.fsum([math.fsum(previous),-record['origin_stock_cm'],-total_in,total_out])
-  interval=math.fsum([math.fsum(previous),-math.fsum(row['stocks_start_cm']),-row['in_cm'],row['out_cm']])
+  cumulative=math.fsum([sum(previous),-record['origin_stock_cm'],-total_in,total_out])
+  interval=math.fsum([sum(previous),-sum(row['stocks_start_cm']),-row['in_cm'],row['out_cm']])
   if abs(cumulative)>1e-9 or abs(interval)>1e-9 or not finite(row['cumulative_residual_cm'])or row['cumulative_residual_cm']!=cumulative:raise ValueError('Interval/cumulative water or displayed history differs')
  if previous!=state['stocks_cm']or rows[-1]['native_sha256']!=state['sha256']or total_in!=record['total_in_cm']or total_out!=record['total_out_cm']:raise ValueError('Native and cumulative history differ')
 
@@ -155,7 +155,7 @@ def run_project(bundle,output,last=None,restart=None):
   atomic_json(output/'accepted-history.json',json.loads(json.dumps(record,sort_keys=True,allow_nan=False)))
   with(output/'intervals.csv').open('w',newline='')as f:
    writer=csv.writer(f);writer.writerow(('interval','t0_day','t1_day','stock_start_cm','stock_end_cm','in_cm','out_cm','cumulative_residual_cm'))
-   for row in record['rows']:writer.writerow((row['interval'],row['t0_day'],row['t1_day'],math.fsum(row['stocks_start_cm']),math.fsum(row['stocks_end_cm']),row['in_cm'],row['out_cm'],row['cumulative_residual_cm']))
+   for row in record['rows']:writer.writerow((row['interval'],row['t0_day'],row['t1_day'],sum(row['stocks_start_cm']),sum(row['stocks_end_cm']),row['in_cm'],row['out_cm'],row['cumulative_residual_cm']))
  publish_history();persist()
  if native is not None:write_checkpoint(output/'latest-accepted.zip',native,record)
  for index in range(record['interval']+1,last+1):
