@@ -124,6 +124,9 @@ jobs:
           if [[ -f tests/nomacro_energy46/verify.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
             python3 -B tests/nomacro_energy46/verify.py --output "$RUNNER_TEMP/modular-feedback/nomacro-energy46.json"
+          elif [[ -f tests/macro_project08/verify.py ]]; then
+            mkdir -p "$RUNNER_TEMP/modular-feedback"
+            python3 -B tests/macro_project08/verify.py --output "$RUNNER_TEMP/modular-feedback/macro-project08.json"
           elif [[ -f tests/nomacro_energy45/verify.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
             python3 -B tests/nomacro_energy45/verify.py --output "$RUNNER_TEMP/modular-feedback/nomacro-energy45.json"
@@ -394,6 +397,7 @@ jobs:
             ${{ runner.temp }}/modular-feedback/nomacro-energy08-current.json
             ${{ runner.temp }}/modular-feedback/macro-day11.json
             ${{ runner.temp }}/modular-feedback/nomacro-energy46.json
+            ${{ runner.temp }}/modular-feedback/macro-project08.json
             ${{ runner.temp }}/modular-feedback/nomacro-energy45.json
             ${{ runner.temp }}/modular-feedback/macro-general07.json
             ${{ runner.temp }}/modular-feedback/nomacro-energy44.json
