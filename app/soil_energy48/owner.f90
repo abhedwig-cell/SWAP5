@@ -43,6 +43,29 @@ module mod_phase_bare_owner48
  public::create_phase_bare48,seed_phase_bare48,trial_phase48,trial_bare48
  public::phase_bare48_stock,phase_bare48_mass,validate_phase_bare48
 contains
+ logical function context_valid(c)result(ok)
+  type(phase_bare48_context_t),intent(in)::c
+  integer::n,j
+  ok=.false.
+  if(.not.c%ready.or..not.c%soil%ready.or.c%soil%identity/=c%identity)return
+  if(len_trim(c%identity)/=64)return
+  do j=1,64
+   if(index('0123456789abcdef',c%identity(j:j))==0)return
+  enddo
+  if(.not.allocated(c%soil%dz).or..not.allocated(c%soil%material))return
+  n=size(c%soil%dz);if(n<1.or.n>1000.or.size(c%soil%material)/=n)return
+  if(any(.not.ieee_is_finite(c%soil%dz)).or.any(c%soil%dz<=0d0))return
+  do j=1,n
+   if(.not.c%soil%material(j)%ready())return
+   if(c%soil%material(j)%reference_temperature_c/=0d0.or.c%soil%material(j)%liquid_heat_capacity_j_cm3_k/=4.18d0)return
+  enddo
+  if(.not.c%properties%available.or.len_trim(c%properties%owner)==0)return
+  if(any(.not.ieee_is_finite([c%properties%ice_cp,c%properties%tmin,c%properties%tmax])))return
+  if(c%properties%ice_cp<=0d0.or.c%properties%tmin<=-273.15d0.or. &
+   c%properties%tmin>=0d0.or.c%properties%tmax<=0d0)return
+  if(.not.c%receiver%available.or.c%receiver%kind/=TPS48_EXTERIOR_LIQUID)return
+  ok=.true.
+ end function
  logical function vector_valid(a,n)result(ok)
   real(real64),allocatable,intent(in)::a(:)
   integer,intent(in)::n
@@ -68,7 +91,7 @@ contains
   type(phase_bare48_context_t),intent(in)::c
   type(soil_energy08_request_t),intent(in)::r
   integer::n,j
-  ok=.false.;if(.not.c%ready.or..not.allocated(c%soil%dz).or..not.allocated(c%soil%material))return
+  ok=.false.;if(.not.context_valid(c))return
   if(.not.allocated(r%dz).or..not.allocated(r%material))return
   n=size(c%soil%dz);if(size(r%dz)/=n.or.size(r%material)/=n)return
   if(any(r%dz/=c%soil%dz))return
@@ -89,16 +112,17 @@ contains
   character(*),intent(in)::identity
   type(phase_bare48_context_t),intent(out)::c
   integer,intent(out)::status
+  type(phase_bare48_context_t)::candidate
   integer::code
   c=phase_bare48_context_t();status=O48_CONTEXT
   if(.not.p%available.or.len_trim(p%owner)==0)return
   if(any(.not.ieee_is_finite([p%ice_cp,p%tmin,p%tmax])))return
   if(p%ice_cp<=0d0.or.p%tmin<=-273.15d0.or.p%tmin>=0d0.or.p%tmax<=0d0)return
   if(.not.receiver%available.or.receiver%kind/=TPS48_EXTERIOR_LIQUID)return
-  call create_thermal47_context(r,identity,c%soil,code);if(code/=T47_OK)return
-  if(any(c%soil%material%reference_temperature_c/=0d0).or. &
-   any(c%soil%material%liquid_heat_capacity_j_cm3_k/=4.18d0))return
-  c%identity=identity;c%properties=p;c%receiver=receiver;c%ready=.true.;status=O48_OK
+  call create_thermal47_context(r,identity,candidate%soil,code);if(code/=T47_OK)return
+  candidate%identity=identity;candidate%properties=p;candidate%receiver=receiver;candidate%ready=.true.
+  if(.not.context_valid(candidate))return
+  c=candidate;status=O48_OK
  end subroutine
  function phase_bare48_stock(c,s)result(value)
   type(phase_bare48_context_t),intent(in)::c
@@ -127,8 +151,7 @@ contains
   integer,intent(out)::status
   integer::n
   status=O48_CONTEXT
-  if(.not.c%ready.or..not.s%ready.or.s%context_identity/=c%identity)return
-  if(.not.c%soil%ready.or.c%soil%identity/=c%identity.or..not.allocated(c%soil%dz))return
+  if(.not.context_valid(c).or..not.s%ready.or.s%context_identity/=c%identity)return
   n=size(c%soil%dz);if(n<1.or.n>1000)return
   status=O48_INPUT
   if(.not.vector_valid(s%water,n).or..not.vector_valid(s%temperature,n))return
@@ -206,6 +229,8 @@ contains
   status=O48_CONTEXT;if(.not.layout_matches(c,r))return
   status=O48_INPUT
   if(any(.not.ieee_is_finite([clock,dt])).or.dt<=0d0.or.clock/=s%clock)return
+  if(abs(real(clock,real128)+real(dt,real128))>real(huge(1d0),real128))return
+  if(clock+dt<=clock)return
   if(s%steps==huge(s%steps))return
   n=size(s%water)
   if(.not.vector_valid(r%water0,n).or..not.vector_valid(r%water1,n).or..not.vector_valid(r%temperature0,n))return
