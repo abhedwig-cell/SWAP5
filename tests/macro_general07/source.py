@@ -2,7 +2,7 @@
 import functools,hashlib,json,os,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-BASE='f5cd75edf5a3cf84bffdae7a7c344887e01abf2d'
+BASE='0c978885b45cdfbc6538181deb1882a2fd69a7fc'
 PRODUCTION_SEAL='40dba202d36'
 MAPPING='src/adapter/mod_fmr_macropore_v5_input_mapping.f90'
 NEW_PRODUCTION={'app/hybrid_water/macro_inventory_general07.py','app/hybrid_water/macro_material_general07.py'}
@@ -12,7 +12,7 @@ FCI_HOOK='''          if [[ -f tests/macro_general07/verify.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
             python3 -B tests/macro_general07/verify.py --output "$RUNNER_TEMP/modular-feedback/macro-general07.json"
           el'''
-FCI_OLD='''          if [[ -f tests/nomacro_energy43/verify.py ]]; then'''
+FCI_OLD='''          if [[ -f tests/nomacro_energy44/verify.py ]]; then'''
 FCI_ARTIFACT='            ${{ runner.temp }}/modular-feedback/macro-general07.json\n'
 PUB_HOOK='''    if (Path(__file__).resolve().parents[2]/'tests/macro_general07/verify.py').exists():
         import importlib.util
