@@ -1,0 +1,52 @@
+name: Nonmacro Energy31 explicit closed pure-water phase caloric inverse
+on:
+  push:
+    branches: [codex/nomacro-energy31-science]
+permissions:
+  contents: read
+concurrency:
+  group: energy31-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/process/mod_phase_energy13.f90
+            /src/process/mod_pure_water_phase31.f90
+            /tests/nomacro_energy31/
+            /integration/nomacro-energy31/
+            /.github/workflows/nomacro-energy31.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Exact admitted predecessor and untouched old source owner
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 50be7e0580a5d6d1f8282044a597d04f1a9a0da4
+      - name: Original predecessor preservation and small actual production phase inverse
+        shell: bash
+        run: |
+          python tests/nomacro_energy31/source.py > "${{ runner.temp }}/SOURCE.json"
+          python tests/nomacro_energy31/run.py --opt ${{ matrix.opt }} --output "${{ runner.temp }}/energy31"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ENERGY31-${{ matrix.os }}-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/SOURCE.json
+            ${{ runner.temp }}/energy31
+          compression-level: 9
+          if-no-files-found: error

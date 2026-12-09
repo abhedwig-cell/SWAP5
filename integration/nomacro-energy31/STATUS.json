@@ -1,8 +1,8 @@
 {
-  "status": "IMPLEMENTED_PERSISTED_LOCAL_QUALIFICATION_PENDING",
+  "status": "LOCAL_O0_O2_CLOSED_BULK_PHASE_COMPONENT_PASS_NATIVE4_PENDING",
   "baseline": "50be7e0580a5d6d1f8282044a597d04f1a9a0da4",
   "implemented": true,
-  "tested": false,
+  "tested": true,
   "qualified": false,
   "canonical_admitted": false,
   "whole_SWAP_energy_qualified": false,
@@ -11,5 +11,9 @@
   "whole_original_snow_application_qualified": false,
   "universal_private_water_crop_rollback_qualified": false,
   "excluded_pair_actual_selections": 0,
-  "next_action": "Implement smallest real pure-water caloric inverse plus actual E13 validation, persist source before local O0/O2."
+  "next_action": "One targeted native Windows/Ubuntu O0/O2 small component run, independent original HTTP readback; no old periods or general freezing/Snow claim.",
+  "actual_local_source": "991514248fe08ae8d825d3df0ed63043b6e56d5c",
+  "positive_cases_per_variant": 18,
+  "negative_cases_per_variant": 18,
+  "maximum_local_energy_residual_J_m2": "2.145117417029496209579519927501678466796875000E-12"
 }
