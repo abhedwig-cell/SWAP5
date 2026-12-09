@@ -33,7 +33,7 @@ program terminal_phase48_driver
  greceiver=phase_surface48_receiver_t(.true.,TPS48_EXTERIOR_LIQUID)
  gf=atmosphere39_forcing_t(18000d0,25920d0,86.4d0,.15d0,.98d0,5.67d-8,432d0,15d0,.true.,.true.,'NEW_TERMINAL_DRAIN48_NOT_HISTORICAL')
  gof=open_water33_forcing_t(0d0,0d0,-5d0,15d0,0d0,0d0,0d0,.true.,.true.,.true.,'NEW_TERMINAL_DRAIN48_NOT_HISTORICAL')
- call trial_terminal_phase_surface48(good,gp,gs,gof,gf,1.e-5d0,greceiver,direct)
+ call trial_terminal_phase_surface48(good,gp,gs,gof,gf,1.d-5,greceiver,direct)
  if(.not.direct%produced)error stop 'ACTUAL_OPEN_JOINT_BASELINE_REFUSED'
  call save('DIRECT_REFERENCE_PHASE.bin',direct%phase)
  do index=1,count
@@ -64,7 +64,7 @@ program terminal_phase48_driver
    call phase_image('failed_default',empty%phase)
    if(file_bytes(case_path('observed'))/=file_bytes(case_path('failed_default')))error stop 'FAILED_OPEN_JOINT_PHASE_NOT_DEFAULT'
   endif
-  call trial_terminal_phase_surface48(good,gp,gs,gof,gf,1.e-5d0,greceiver,retry)
+  call trial_terminal_phase_surface48(good,gp,gs,gof,gf,1.d-5,greceiver,retry)
   if(any(capture_result(direct)/=capture_result(retry)))error stop 'ACTUAL_COMPLETE_OPEN_RETRY_CHANGED'
   call phase_image('retry',retry%phase)
   if(file_bytes('DIRECT_REFERENCE_PHASE.bin')/=file_bytes(case_path('retry')))error stop 'ACTUAL_COMPLETE_OPEN_PHASE_RETRY_CHANGED'
