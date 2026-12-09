@@ -1,0 +1,76 @@
+{
+  "excluded_pair_actual_selections": 0,
+  "model_calls": 0,
+  "new_sha256": "26a66bd4d3e3b026722b5e6fdffd37e127776c4a9db2a4dc17c208cc72ea6c4f",
+  "old_sha256": "9c8ffc0cb98b021827b4b68fbd7a8983817f61d7fecb89a017f46bce9d5d5eb0",
+  "old_source": "app/soil_energy47/runtime.f90",
+  "original_B1_body_changed": false,
+  "original_water_numerical_bodies_changed": false,
+  "qualified": false,
+  "replaced_subroutines": [
+    {
+      "name": "seed49",
+      "new_sha256": "e7c56798aeb28cba6b170e88dad5724c6dacddedd04e35b18c428c19dc715cdb",
+      "old_sha256": "b8726e2b584b43facd39945f14c0111beb3c64b5a26b6bde3286786e9c78147e"
+    },
+    {
+      "name": "snow49",
+      "new_sha256": "7afa3daa0cbaf103046e5e17511d93664d565e2e9606157bc1216168f596112e",
+      "old_sha256": "6ba9a80b12ef12038bd26123e1ea0e03deed443d44a1ea5d1e1b675e2ab6a22a"
+    },
+    {
+      "name": "route49",
+      "new_sha256": "d9386dbffbb327e420e8f45d930ac215cbfdb52c8d63a95c836e70b7041beaa2",
+      "old_sha256": "829bbcb7f1901db8f9e23ae5a0719c6aef143305eadef14ade39f1cb8db19f42"
+    },
+    {
+      "name": "solve49",
+      "new_sha256": "af71da718f666372d497e358967e5e9e00d8cd5af6eadc361ae38e5954c94ed7",
+      "old_sha256": "37a17e68c8b7469f47cdf7da1cfd2d1c7ad8d1862061b4c733c242b52f84e78a"
+    },
+    {
+      "name": "step49",
+      "new_sha256": "8c8982cf495b76163ed20e44fdc6dabff8bc9bc50d12914ed1b33687cbb1aa26",
+      "old_sha256": "cf69cb3870dd25e31e39c38d8d996dc126b557f82266286fdf79bcf9617a789f"
+    },
+    {
+      "name": "finish49",
+      "new_sha256": "457f7e159f085c37ea3c71efa86551e31bdc503d1767ef51764d7df822e73bc3",
+      "old_sha256": "d216d674b6a1768fac376d4fcf28206901b6dcf6fa7f5d0c2975cec66f88322b"
+    },
+    {
+      "name": "snapshot49",
+      "new_sha256": "844cdc9f357850712bd7a7ff27bafafc3c0138ea131b9221d5cd813ce078fc09",
+      "old_sha256": "b97062edfb6d0dcd2130d4ddfba48fe65f1c9b9764cc371a2405369c9a0d9edb"
+    }
+  ],
+  "token_mapping": {
+    "DAY47": "DAY49",
+    "E47": "E49",
+    "ORIGIN47": "ORIGIN49",
+    "PARENT47": "PARENT49",
+    "STEP47": "STEP49",
+    "WATER47": "WATER49",
+    "configure47": "configure49",
+    "contact47": "contact49",
+    "context_request47": "context_request49",
+    "day_path47": "day_path49",
+    "energy47": "energy49",
+    "file_bytes47": "file_bytes49",
+    "finish47": "finish49",
+    "mod_warm_bare_energy47": "mod_internal_receiver_energy49",
+    "native47": "native49",
+    "observe47": "observe49",
+    "pending_native_probe47": "pending_native_probe49",
+    "precheck_native47": "precheck_native49",
+    "route47": "route49",
+    "seed47": "seed49",
+    "skin47": "skin49",
+    "snapshot47": "snapshot49",
+    "snow47": "snow49",
+    "solve47": "solve49",
+    "step47": "step49",
+    "top_donor47": "top_donor49",
+    "trial_thermal47": "trial_thermal49"
+  }
+}
