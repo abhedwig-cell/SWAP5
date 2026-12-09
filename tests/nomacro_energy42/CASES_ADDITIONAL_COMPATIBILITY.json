@@ -1,0 +1,52 @@
+{
+  "schema": "SWAP5_ENERGY42_ADDITIONAL_COMPATIBILITY_CONTROL_V1",
+  "manufactured_not_historical_or_calibrated": true,
+  "additional_control_fixed_before_its_own_execution": true,
+  "positive_cases": 1,
+  "negative_cases": 0,
+  "cases": [
+    {
+      "name": "exact_retained_E39_closed_cold_zero_atmosphere_k_point2",
+      "expected_status": 0,
+      "input": {
+        "cp": 2100.0,
+        "tmin": -50.0,
+        "tmax": 50.0,
+        "liquid": 0.0,
+        "ice": 10.0,
+        "t": -5.0,
+        "k": 0.2,
+        "shortwave": 0.0,
+        "longwave": 0.0,
+        "seconds": 3600.0,
+        "albedo": 0.4,
+        "emissivity": 0.0,
+        "sigma": 5.67e-08,
+        "air_contact": 0.0,
+        "air_t": 8.0,
+        "forcing_known": 1,
+        "optics_known": 1,
+        "owner": 1,
+        "phase_known": 1,
+        "phase_owner": 1,
+        "phase_temperature_known": 1,
+        "open_known": 1,
+        "open_owner": 1,
+        "snow": 0.0,
+        "rain": 0.0,
+        "snow_t": -5.0,
+        "rain_t": 5.0,
+        "snow_t_known": 1,
+        "rain_t_known": 1,
+        "open_heat": 0.0,
+        "sublimation": 0.0,
+        "retention": 0.1,
+        "mode": 0
+      },
+      "role": "ADDITIONAL_ACTUAL_BYTE_COMPARISON_CONTROL_FIXED_BEFORE_ITS_OWN_FIRST_EXECUTION",
+      "original_record_id": 35,
+      "retained_reference_scientific_work_unit": "E39",
+      "retained_original_case": 10
+    }
+  ]
+}
