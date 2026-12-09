@@ -1,0 +1,83 @@
+{
+  "schema": "SWAP5_ENERGY49_ACCEPTED_ORIGINAL_WATER_LIQUID_RECEIVER_UNITS_AND_CALL_ORDER_V1",
+  "accepted_provider_PREPARED_sha256": "89d62d4d8aa8dafa091a0bff7141af56b387db70e99418780dfacd1f53b979c3",
+  "original_archives": {
+    "SWAP.ZIP": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+    "TTUTIL.ZIP": "ee40b4bc20b158163318a4a77a1294e0d9430f5cb73641fcf4a2f3c773d01193"
+  },
+  "accepted_provider_physical_dependency": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy28-retained-provider-O0-v1\\recovered\\provider",
+  "files": {
+    "build/swap-selected/swap.f90": {
+      "bytes": 27711,
+      "sha256": "3cb72036e2628148cb9b0844852b3190256b326c1f16d9dfa1258e3de4598ec4",
+      "original_prepared_inventory_sha256": "3cb72036e2628148cb9b0844852b3190256b326c1f16d9dfa1258e3de4598ec4",
+      "literal_source_rows": [
+        {
+          "line": 395,
+          "text": "         call Meteo(3)"
+        },
+        {
+          "line": 402,
+          "text": "      if (swsnow == 1 .AND. flDayStart) call Snow(2, tsoil(1), tav, epond, peva, empreva)"
+        },
+        {
+          "line": 424,
+          "text": "         if (.NOT.fldecdt) call SoilWater(2)"
+        },
+        {
+          "line": 433,
+          "text": "            call TimeControl(5)"
+        },
+        {
+          "line": 440,
+          "text": "      call SoilWater(3)"
+        },
+        {
+          "line": 443,
+          "text": "      call integral(3)"
+        },
+        {
+          "line": 446,
+          "text": "      if (swhea > 0) call SoilTemperature(2)"
+        }
+      ]
+    },
+    "build/swap-selected/boundtop.f90": {
+      "bytes": 12080,
+      "sha256": "69d0d4703af64212d7200898f12568853d015cea29cb45f81915bece15b63c04",
+      "original_prepared_inventory_sha256": "69d0d4703af64212d7200898f12568853d015cea29cb45f81915bece15b63c04",
+      "literal_source_rows": [
+        {
+          "line": 8,
+          "text": "   real(8), save  :: q0    = 0.0d0              ! Net potential flux rate at top of soil surface: nraidt + nird + melt + runon - epd - reva (cm/d)"
+        },
+        {
+          "line": 115,
+          "text": "      q0 = (nraidt+nird+melt)*(1.0d0-ArMpSs) + runon - reva - epd"
+        }
+      ]
+    },
+    "build/swap-selected/integral.f90": {
+      "bytes": 19234,
+      "sha256": "bd37ebe5014f14ab2ff961a336cfa284266102d510617feef1c00f6616c64174",
+      "original_prepared_inventory_sha256": "bd37ebe5014f14ab2ff961a336cfa284266102d510617feef1c00f6616c64174",
+      "literal_source_rows": [
+        {
+          "line": 405,
+          "text": "         cmelt  = cmelt  + melt*dt"
+        }
+      ]
+    }
+  },
+  "conclusions": [
+    "MELT has cm/day units in original BoundTop; original Integral accumulates MELT*dt",
+    "The hydraulic dt-reduction loop can retry SoilWater(2) at a reduced dt",
+    "Original Integral(3) precedes SoilTemperature(2); a new internal-phase owner must join its accepted Snow inventory before the corresponding integral is published",
+    "Any new caller order and rate-to-integrated transfer must be explicit, bounded and reversible relative to these retained originals"
+  ],
+  "original_code_modified": false,
+  "new_model_or_compiler_executions": 0,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}

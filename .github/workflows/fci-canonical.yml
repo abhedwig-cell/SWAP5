@@ -128,7 +128,10 @@ jobs:
                git diff --quiet "$sixteen_source" HEAD -- src app reference tools tests; }; then
             ahl_exact=true
           fi
-          if [[ -f tests/nomacro_energy48/verify.py ]]; then
+          if [[ -f tests/nomacro_energy49/verify.py ]]; then
+            mkdir -p "$RUNNER_TEMP/modular-feedback"
+            python3 -B tests/nomacro_energy49/verify.py --output "$RUNNER_TEMP/modular-feedback/nomacro-energy49.json"
+          elif [[ -f tests/nomacro_energy48/verify.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
             python3 -B tests/nomacro_energy48/verify.py --output "$RUNNER_TEMP/modular-feedback/nomacro-energy48.json"
           elif [[ -f tests/nomacro_energy47/verify.py ]]; then
@@ -415,6 +418,7 @@ jobs:
             ${{ runner.temp }}/modular-feedback/macro-window09.json
             ${{ runner.temp }}/modular-feedback/nomacro-energy08-current.json
             ${{ runner.temp }}/modular-feedback/macro-day11.json
+            ${{ runner.temp }}/modular-feedback/nomacro-energy49.json
             ${{ runner.temp }}/modular-feedback/nomacro-energy48.json
             ${{ runner.temp }}/modular-feedback/nomacro-energy47.json
             ${{ runner.temp }}/modular-feedback/macro-crop09.json
