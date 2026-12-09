@@ -39,6 +39,14 @@ aeae6d46fc6a3936dacc2b9e76fe19ac0db3562f and canonical M have the same complete
 tree d1d9688e2912217adbd5cf2302efb51b02876f99. Both S gates pass and original
 F-CI artifact16291018817 is fully read; its entire report equals local actual S.
 Actual M O0/O2 public hot/cold native and cumulative histories pass unchanged.
-Automatic M F-CI48314782738 remains pending until explicitly recorded.
+Automatic M F-CI48314782738 passed. Original artifact16289094453 is fully
+read and its entire current-owner report equals independent actual local M.
+Actual C/genuine S/M source, HTTP, original owner locator error and actual M
+native/executable/input proof are retained at
+6c3ff720341854c309f6544810ffaf2b9ea9bf4a:
+integration/macro-project08/ADMISSION_001.zip
+SHA256 dce28bbde1ac9a8640935164d4d9650fa1b376dc3d48c1a9697082e2e9018949.
+Every actual Git body was reread; source images already in original RAW_001
+are referenced rather than duplicated.
 The public example preserves all five original source byte images; local input
 attributes prevent Git from silently changing the hash-bound JSON line ends.

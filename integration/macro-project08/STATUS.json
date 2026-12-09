@@ -9,7 +9,7 @@
   "qualified": true,
   "canonically_admitted": true,
   "recovery": "CONTRACT.md",
-  "next_action": "Finish existing canonical F-CI48314782738 and literal metadata/example closure. Active crop/legacy conversion and independent field validation remain outside this qualified profile.",
+  "next_action": "Deliver literal metadata/example closure. Qualified normalized water route is complete; active crop/legacy conversion and independent field validation remain separate open scopes.",
   "native_limit_seconds": 20,
   "budget_changes": false,
   "physics_changes": false,
@@ -32,7 +32,7 @@
   "actual_C": "3190ef4c4df5f7f1ebbb07c3c9f6391cc0fc20eb",
   "genuine_S": "aeae6d46fc6a3936dacc2b9e76fe19ac0db3562f",
   "actual_M_source_and_O0_O2_public_hot_cold": true,
-  "canonical_M_automatic_FCI": "PENDING_48314782738",
+  "canonical_M_automatic_FCI": "PASSED_48314782738_ORIGINAL_HTTP_FULLY_READ",
   "public_example": "example/project.json",
   "public_example_bytes": {
     "boundary.json": "f747cc7ea29d424acab167fb7a03f610ea959c001a5ed0eadd09c80d42f1c5c8",
@@ -40,5 +40,7 @@
     "initial.json": "6447c4554cefc646640771bfd387d91e5a20e115ae7bccbd53fd8b1d08eb28ff",
     "material.json": "769fa49b65e34270a02681821ed12813e56c23cb50fa12f2bc631c5cbdd0aed5",
     "project.json": "53f4c02985f69459976255ac912dc9c14c0efeabff30d744ed771320fa4eb5a9"
-  }
+  },
+  "status": "QUALIFIED_AND_CANONICALLY_ADMITTED_WITHIN_DECLARED_NORMALIZED_PROFILE",
+  "admission_data": "6c3ff720341854c309f6544810ffaf2b9ea9bf4a"
 }
