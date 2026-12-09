@@ -35,7 +35,9 @@ def finite(x):return type(x)in(int,float)and math.isfinite(x)
 
 
 def load_project(path):
- path=Path(path).resolve();root=path.parent
+ path=Path(path).absolute()
+ if any(p.is_symlink()or p.is_junction()for p in(path,*path.parents)):raise ValueError('Regular source manifest path required')
+ path=path.resolve();root=path.parent
  if not path.is_file()or path.is_symlink()or path.stat().st_size>4194304:raise ValueError('Regular bounded project manifest required')
  raw=path.read_bytes();d=parse(raw);keys(d,('schema','provenance','inputs','tile_id','numerical_profile'))
  if d['schema']!=SCHEMA or d['numerical_profile']!='original-macro-core':raise ValueError('Unsupported project or numerical profile')
@@ -162,7 +164,7 @@ def run_project(bundle,output,last=None,restart=None):
   if route['returncode']!=0 or route['censored']or route['seconds']>20:result['status']='NATIVE_REFUSED_OR_CENSORED';persist();return result
   initial=read_inventory((step/'native-initial.bin').read_bytes(),data['typed']);final=read_inventory((step/'native-final.bin').read_bytes(),data['typed']);forcing=data['intervals'][index-1]
   if initial['clock']!=forcing['t0_day']or final['clock']!=forcing['t1_day']or native is not None and (step/'native-initial.bin').read_bytes()!=native.read_bytes():raise ValueError('Physical source clock or complete continuation differs')
-  lines=[line for line in route['stdout'].splitlines()if line.strip().startswith('PROJECT_INTERVAL')]
+  lines=[line for line in route['stdout'].splitlines()if line.split()and line.split()[0]=='PROJECT_INTERVAL']
   if len(lines)!=1:raise ValueError('Missing accepted component/total receipt')
   values=list(map(float,lines[0].split()[1:]));assert len(values)==19
   if values[:2]!=[forcing['t0_day'],forcing['t1_day']]or any(abs(a-b)>1e-12 for a,b in zip(values[2:6],initial['stocks_cm'][:2]+final['stocks_cm'][:2])):raise ValueError('Printed and independent native stocks differ')
