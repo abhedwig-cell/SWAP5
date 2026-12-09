@@ -440,13 +440,17 @@ contains
   type(pure_water31_result_t),intent(in)::initial
   type(open_water33_result_t),intent(in)::phase
   character(100)::path
+  integer::unit
   if(phase_trace==0)open(newunit=phase_trace,file='energy49-phase-parents.txt',status='new',action='write')
   if(stage==1)phase_soil_serial=phase_soil_serial+1
   if(stage>=2)phase_parent_serial=phase_parent_serial+1
   write(phase_trace,'(a,6(1x,i0),3(1x,l1))')'PHASE_PARENT49',stage,phase_soil_serial,phase_parent_serial,initial%status,soil%status,phase%status, &
    initial%candidate_available,soil%produced,phase%candidate_available
   write(phase_trace,'(a,10(1x,es26.17e3))')'PHASE_FORCING49',f%snow,f%rain,f%snow_t,f%rain_t,f%heat,f%sublimation,f%retention,prior%water%liquid,prior%water%ice,prior%water%temperature
-  if(stage==0)call save_initial49('energy49-initial-phase.bin',initial)
+  if(stage==0)then
+   open(newunit=unit,file='energy49-initial-phase.bin',status='new',access='stream',form='unformatted')
+   call save_initial49(unit,initial);close(unit)
+  endif
   if(stage>=2)then
    write(path,'(a,i0,a)')'energy49-phase-parent-',phase_parent_serial,'.bin';call save_phase49(path,phase)
   endif
