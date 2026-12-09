@@ -102,15 +102,18 @@ program driver
   type(pure_water31_state_t),intent(in)::prior
   real(real64),intent(in)::amount
   type(pure_water31_result_t),intent(in)::phase
+  integer::serial
   if(stage==1)then
    ordinal=ordinal+1
    ! Ordinal protocol only: these are scalar probes, not original model days.
    write(soil_unit,'(a,1x,i0,1x,i0)')'ENERGY08_STEP',ordinal,1
    call write_energy08_request(soil_unit,request);call write_energy08_result(soil_unit,soil)
   endif
-  write(role_unit,'(5(i0,1x),2(l1,1x))')index,stage,ordinal,soil%status,phase%status,soil%produced,phase%candidate_available
+  serial=ordinal
+  if(stage==0)serial=0 ! Initial phase validation has no associated soil trial.
+  write(role_unit,'(5(i0,1x),2(l1,1x))')index,stage,serial,soil%status,phase%status,soil%produced,phase%candidate_available
   if(stage==0.or.stage==2)then
-   write(phase_unit,'(a,4(1x,i0),4(1x,l1),10(1x,es26.17e3))')'PHASE',index,stage,ordinal,phase%status, &
+   write(phase_unit,'(a,4(1x,i0),4(1x,l1),10(1x,es26.17e3))')'PHASE',index,stage,serial,phase%status, &
     properties%available,phase%evaluated,phase%candidate_available,phase%whole_swap_energy_qualified, &
     properties%ice_cp,properties%tmin,properties%tmax,prior%liquid,prior%ice,prior%temperature,amount, &
     phase%candidate%liquid,phase%candidate%ice,phase%candidate%temperature

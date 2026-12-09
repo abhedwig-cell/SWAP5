@@ -11,7 +11,7 @@ module mod_phase_soil_contact32
  real(real128),parameter::SCALE=10000.0_real128,LIMIT=1.e-5_real128
  type,public::phase_soil32_result_t
   integer::status=PC32_INPUT,soil_calls=0,phase_calls=0,scalar_iterations=0
-  integer::last_soil_status=0,last_phase_status=0
+  integer::last_soil_status=-1,last_phase_status=-1 ! Not attempted is not parent OK.
   logical::produced=.false.,whole_swap_energy_qualified=.false.
   type(soil_energy08_result_t)::soil
   type(pure_water31_result_t)::phase
