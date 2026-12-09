@@ -1,3 +1,5 @@
+# SWAP5 Status-A theory, code and evidence traceability
+
 <!-- SWAP5-JOINT-RC1-BEGIN -->
 ## Joint two-profile RC1 candidate integration (2026-12-09)
 
@@ -14,8 +16,6 @@ original failed roles, matrices and raw custody: RELEASE_REVIEW.md,
 RELEASE_DECISION.json and raw/MANIFEST.json in the same work unit.
 
 <!-- SWAP5-JOINT-RC1-END -->
-
-# SWAP5 Status-A theory, code and evidence traceability
 
 <!-- MACRO-RELEASE06-STATUS-BEGIN -->
 ## Public optional macropore v5 water release (2026-12-08)

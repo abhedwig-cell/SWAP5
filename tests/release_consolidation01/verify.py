@@ -11,17 +11,23 @@ def verify(output):
     current=source.check();prefix='integration/release-consolidation01/'
     read=lambda n:source.blob('HEAD',prefix+n)
     receipt=json.loads(read('FINAL_SOURCE.json'));body=read('FINAL_SOURCE.zip');assert H(body)==receipt['sha256']=='de49df59a6a4c8a0b712255aafc88979a952353de0acee9176f9abc91fc76d49'
-    actual=source.tree('HEAD')
+    actual=source.tree('HEAD');producer=source.tree(receipt['source_commit'])
     with zipfile.ZipFile(io.BytesIO(body))as z:
         assert z.testzip()is None;manifest=json.loads(z.read('RELEASE_MANIFEST.json'))
         assert manifest['source_commit']==receipt['source_commit']=='2b8438dcec8cd19c43b09c9b7a52fab76caca1f2'
         for name,digest in manifest['files'].items():
             member=z.read(name);assert H(member)==digest,name
             if name.startswith(('app/','src/','reference/','tools/solute/run_')):
-                # Git's literal blob identity, computed from the independently
-                # hashed distributed bytes, avoids spawning a process per file.
-                expected=hashlib.sha1(b'blob '+str(len(member)).encode()+b'\0'+member).hexdigest()
-                assert actual[name].split()[-1]==expected,('Changed qualified execution source',name)
+                # Git archive may apply the qualified Windows CRLF view.
+                # Keep both identities literal: Git entries versus producer,
+                # packaged bytes versus actual scientific source packages.
+                assert actual[name]==producer[name],('Changed qualified execution source',name)
+        for archive in ('CI_SOURCE.zip','FIXED_EXAMPLE_SOURCE.zip'):
+            with zipfile.ZipFile(io.BytesIO(read(archive)))as previous:
+                prior=json.loads(previous.read('RELEASE_MANIFEST.json'))
+                for name,digest in prior['files'].items():
+                    if name.startswith(('app/','src/','reference/','tools/solute/run_')):
+                        assert H(previous.read(name))==digest==manifest['files'][name],('Changed actual qualified distribution bytes',name)
     original=json.loads(read('CI_INDEPENDENT_READBACK.json'));examples=json.loads(read('CI_EXAMPLE_READBACK.json'));suffix=json.loads(read('CI_SUFFIX_READBACK.json'))
     assert sum(r['scope']=='A'and r['complete']for r in original['reports'])==4
     assert sum(r['scope']=='ANDELST_AND_EXISTING_INTERFACE_PARTS_ONLY'and r['complete']for r in original['reports'])==2
