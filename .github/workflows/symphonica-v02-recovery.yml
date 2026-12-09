@@ -1,0 +1,50 @@
+name: SYMPHONICA V02 archive recovery
+on:
+  push:
+    branches:
+      - work/symphonica-v02-recovery-20261209
+    paths:
+      - .github/workflows/symphonica-v02-recovery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/kalmthout_pilot/v02/metadata/artifact_manifest.json
+            research/kalmthout_pilot/v02/evidence
+          sparse-checkout-cone-mode: false
+      - name: Recover two historical production archives
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          root=Path('research/kalmthout_pilot/v02')
+          manifest=json.loads((root/'metadata/artifact_manifest.json').read_text())
+          out=Path('recovered');out.mkdir()
+          targets={'SYMPHONICA_BASELINE250_COMPLETE_20261018.tar.xz','SYMPHONICA_Kalmthout_V02_model_20261019.tar.xz'}
+          receipt=[]
+          for a in manifest['artifacts']:
+              if a['name'] not in targets: continue
+              h=hashlib.sha256();size=0
+              with (out/a['name']).open('wb') as dest:
+                  for p in a['parts']:
+                      b=(root/'evidence'/p['name']).read_bytes()
+                      assert len(b)==p['bytes'] and hashlib.sha256(b).hexdigest()==p['sha256'],p['name']
+                      dest.write(b);h.update(b);size+=len(b)
+              assert size==a['bytes'] and h.hexdigest()==a['sha256'],a['name']
+              receipt.append({'name':a['name'],'bytes':size,'sha256':h.hexdigest()})
+          assert len(receipt)==2
+          (out/'receipt.json').write_text(json.dumps(receipt,indent=2))
+          print(receipt)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: symphonica-v02-recovered
+          path: recovered/
+          compression-level: 0
+          retention-days: 7
