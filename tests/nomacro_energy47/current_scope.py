@@ -2,7 +2,7 @@
 import hashlib,json,os,pathlib,subprocess
 from tests.nomacro_energy47.source import OPTICAL_PATCHES
 ROOT=pathlib.Path(__file__).resolve().parents[2]
-BASE='db11623e85999c1600aed67703e08563d7a7fb2c';SCI='b0723e759cd7ce0b08be4061aa015a1caace2ab3'
+BASE='d37640f3e97fc34d0f3d474966eaae264ccec3d1';SCI='b0723e759cd7ce0b08be4061aa015a1caace2ab3'
 FCI='.github/workflows/fci-canonical.yml';PUB='tests/nomacro_drainage/frost_publication_scope.py';RC1='.github/workflows/joint-rc1-admission.yml';PHYS='src/process/mod_bare_atmosphere_soil45.f90'
 HOOK='if [[ -f tests/nomacro_energy47/verify.py ]]; then\n            mkdir -p "$RUNNER_TEMP/modular-feedback"\n            python3 -B tests/nomacro_energy47/verify.py --output "$RUNNER_TEMP/modular-feedback/nomacro-energy47.json"\n          el'
 ARTIFACT='            ${{ runner.temp }}/modular-feedback/nomacro-energy47.json\n'
