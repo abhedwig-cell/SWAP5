@@ -1,0 +1,57 @@
+name: SYMPHONICA recover source inventory and reference run
+on:
+  push:
+    branches:
+      - work/symphonica-v02-recovery-20261209
+    paths:
+      - .github/workflows/symphonica-v02-inspect.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/kalmthout_pilot/v02/metadata/artifact_manifest.json
+            research/kalmthout_pilot/v02/evidence
+          sparse-checkout-cone-mode: false
+      - name: Recover and inspect archives
+        run: |
+          python - <<'PY'
+          import hashlib,json,tarfile
+          from pathlib import Path
+          root=Path('research/kalmthout_pilot/v02')
+          manifest=json.loads((root/'metadata/artifact_manifest.json').read_text())
+          out=Path('inspection');out.mkdir()
+          targets={'SYMPHONICA_BASELINE250_COMPLETE_20261018.tar.xz','SYMPHONICA_Kalmthout_V02_model_20261019.tar.xz'}
+          for a in manifest['artifacts']:
+              if a['name'] not in targets: continue
+              h=hashlib.sha256()
+              path=Path(a['name'])
+              with path.open('wb') as dest:
+                  for p in a['parts']:
+                      b=(root/'evidence'/p['name']).read_bytes()
+                      assert len(b)==p['bytes'] and hashlib.sha256(b).hexdigest()==p['sha256']
+                      dest.write(b);h.update(b)
+              assert path.stat().st_size==a['bytes'] and h.hexdigest()==a['sha256']
+              label='v01' if 'BASELINE' in a['name'] else 'v02'
+              dest=out/label;dest.mkdir()
+              with tarfile.open(path,'r:xz') as t:
+                  members=t.getmembers()
+                  (out/(label+'_inventory.json')).write_text(json.dumps([{'name':m.name,'size':m.size,'type':m.type.decode('ascii'),'link':m.linkname} for m in members],indent=2))
+                  for m in members:
+                      p=Path(m.name)
+                      if not m.isfile() or p.is_absolute() or '..' in p.parts: continue
+                      if p.suffix.lower() not in {'.py','.sh','.md','.txt','.f90','.patch','.json'}: continue
+                      if any(x in p.parts for x in ('scripts','native','docs','metadata')) and m.size<2000000 and not p.name.startswith('cell_manifest'):
+                          target=dest/p;target.parent.mkdir(parents=True,exist_ok=True)
+                          target.write_bytes(t.extractfile(m).read())
+              path.unlink()
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: symphonica-v02-source-inventory
+          path: inspection/
+          retention-days: 14
