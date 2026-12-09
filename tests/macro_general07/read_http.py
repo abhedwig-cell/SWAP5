@@ -21,6 +21,7 @@ assert r['link']['returncode']==0 and not r['link']['censored']and r['link']['se
 for run in r['runs']:
  c=run['command'];assert c['returncode']==0 and not c['censored']and c['seconds']<=20
  assert ('MATERIAL_READY'in c['stdout'])==run['expected_accept']
+ if not run['expected_accept']:assert'MATERIAL_REFUSED'in c['stdout']and mat+run['label']+'.normalized'not in members
 for name,digest in r['files'].items():assert H(read(mat+name))==digest
 assert H(read(build+'material001/material_probe'))==r['executable_sha256']
 assert read(mat+'default-original.normalized')==read(mat+'explicit-transfer.normalized')
@@ -60,6 +61,7 @@ for c in hr['commands']:
   before='hot-initial.bin'if v[0]==0.0 else'hot-checkpoint.bin';after='hot-checkpoint.bin'if v[1]==.001 else'hot-final.bin'
   assert abs(states[before]['stock_cm']-sum(v[2:4]))<=1e-12 and abs(states[after]['stock_cm']-sum(v[4:6]))<=1e-12
   assert abs(math.fsum([states[after]['stock_cm'],-states[before]['stock_cm'],-v[6],v[7]]))<=1e-9
+for name in ('app/hybrid_water/macro_inventory_general07.py','app/hybrid_water/macro_material_general07.py'):source_files[name]=H((ROOT/name).read_bytes())
 names=list(source_files);batch=subprocess.check_output(['git','cat-file','--batch'],input=('\n'.join(a.source+':'+n for n in names)+'\n').encode(),cwd=ROOT,env={**os.environ,'GIT_NO_LAZY_FETCH':'1'});cursor=0
 for name in names:
  end=batch.index(b'\n',cursor);head=batch[cursor:end].decode().split();assert len(head)==3 and head[1]=='blob';size=int(head[2]);body=batch[end+1:end+1+size];cursor=end+2+size;assert H(body)==source_files[name],name
