@@ -8,7 +8,22 @@ def build(previous,owned,provider,prepared,output,opt):
  scope=check();old=json.loads((previous/'BUILD.json').read_bytes());om=json.loads((owned/'BUILD.json').read_bytes());prep=json.loads((prepared/'PREPARED49.json').read_bytes());compiler=pathlib.Path(shutil.which('gfortran')or'C:/msys64/ucrt64/bin/gfortran.exe');pin=H(compiler.read_bytes())
  assert pin==old['compiler_sha256']==om['compiler_sha256'] and old['optimization']==om['optimization']==opt
  assert H((provider/'PREPARED.json').read_bytes())==old['generation_provider_prepared_sha256']
- for p,sha in old['runtime_sources'].items():assert H((ROOT/p).read_bytes())==sha,p
+ # RC1 subsequently admitted only a source-identity seam in two public build
+ # helpers. These helpers are not the retained numerical products. Verify the
+ # literal pre/post transformations instead of relabelling their old hashes.
+ changed={p for p,sha in old['runtime_sources'].items()if H((ROOT/p).read_bytes())!=sha}
+ assert changed=={'app/hybrid_water/fortran_build.py','app/hybrid_water/macro_project.py'}
+ seams={}
+ for p in changed:
+  original=git('cat-file','blob',old['actual_source']+':'+p);assert old['runtime_sources'][p]in[H(original),H(original.replace(b'\n',b'\r\n'))]
+  expected=original.decode();rows=expected.splitlines(keepends=True);rows.insert(1,'from source_identity import source_commit\n');expected=''.join(rows)
+  if p.endswith('fortran_build.py'):
+   before="source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,env=env).decode().strip()";after='source_head=source_commit(ROOT)';assert expected.count(before)==1;expected=expected.replace(before,after)
+  else:
+   for before,after in [("('macro_project.py','native_inventory.py'","('macro_project.py','source_identity.py','native_inventory.py'"),("host_source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()","host_source_head=source_commit(ROOT)")]:assert expected.count(before)==1;expected=expected.replace(before,after)
+  assert expected.encode()==N((ROOT/p).read_bytes()),('Unreviewed source seam',p)
+  seams[p]=dict(original_source=old['actual_source'],original_blob_sha256=H(original),actual_current_sha256=H((ROOT/p).read_bytes()),exact_source_identity_only_transform=True,numerical_body_changed=False,build_helper_executed=False)
+ runtime_sources={p:H((ROOT/p).read_bytes())for p in old['runtime_sources']};runtime_sources['app/hybrid_water/source_identity.py']=H((ROOT/'app/hybrid_water/source_identity.py').read_bytes())
  assert dict(inputs.inventory(prepared/'case'))==prep['input_inventory'];output.mkdir(exist_ok=False);mods={};objects={};reused={}
  for folder in [previous,owned]:
   for p in folder.glob('*.mod'):
@@ -27,7 +42,7 @@ def build(previous,owned,provider,prepared,output,opt):
   b=(prepared/'emitted'/name).read_bytes();assert H(b)==pin_;(output/name).write_bytes(b)
  shutil.copytree(prepared/'case',output/'producer-case');sources=['app/soil_energy49/runtime.f90','app/soil_energy49/owner.f90','app/soil_energy49/codec.f90','app/soil_energy49/phase_codec.f90','src/process/mod_terminal_liquid_soil49.f90','tests/nomacro_energy49/build_application.py','tests/nomacro_energy49/prepare_application.py','tests/nomacro_energy49/CONTRACT_PROSPECTIVE_V1.json','tests/nomacro_energy49/OWNED_TRANSITION_CONTRACT_V1.json']
  flags=['-'+opt,'-std=f2008','-ffree-line-length-none','-ffp-contract=off','-fcheck=all','-fno-fast-math','-ffpe-trap=zero,overflow'];donor=[('-'+opt)if f in ['-O0','-O2']else f for f in old['actual_donor_flags']]
- meta=dict(status='BEFORE_ORIGINAL_WATER_INTERNAL_RECEIVER_COMPILE',actual_source=scope['actual_source'],compiler_sha256=pin,optimization=opt,retained_water_optimization=old['optimization'],retained_numeric_optimization=old.get('retained_numeric_optimization'),sources={s:H((ROOT/s).read_bytes())for s in sources},input_inventory=prep['input_inventory'],prepared49=prep,generated={n:H((output/n).read_bytes())for n in prep['generated']},retained_interfaces=mods,reused_objects=reused,original_BUILD=old,original_owned_BUILD=om,restart_publisher=old['restart_publisher'],runtime_sources=old['runtime_sources'],generation_provider_prepared_sha256=H((provider/'PREPARED.json').read_bytes()),generation_provider_path=str(provider.resolve()),new_owner_flags=flags,actual_donor_flags=donor,old_numerical_bodies_recompiled=False,original_B1_body_recompiled=False,compiler_executions=0,model_executions=0,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
+ meta=dict(status='BEFORE_ORIGINAL_WATER_INTERNAL_RECEIVER_COMPILE',actual_source=scope['actual_source'],compiler_sha256=pin,optimization=opt,retained_water_optimization=old['optimization'],retained_numeric_optimization=old.get('retained_numeric_optimization'),sources={s:H((ROOT/s).read_bytes())for s in sources},input_inventory=prep['input_inventory'],prepared49=prep,generated={n:H((output/n).read_bytes())for n in prep['generated']},retained_interfaces=mods,reused_objects=reused,original_BUILD=old,original_owned_BUILD=om,restart_publisher=old['restart_publisher'],runtime_sources=runtime_sources,original_runtime_source_identity_seams=seams,generation_provider_prepared_sha256=H((provider/'PREPARED.json').read_bytes()),generation_provider_path=str(provider.resolve()),new_owner_flags=flags,actual_donor_flags=donor,old_numerical_bodies_recompiled=False,original_B1_body_recompiled=False,compiler_executions=0,model_executions=0,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
  (output/'BEFORE_COMPILE.json').write_text(json.dumps(meta,indent=2)+'\n');calls=[]
  def invoke(argv,label):
   argv=list(map(str,argv));q=subprocess.run(argv,cwd=output,env={**os.environ,'PATH':str(compiler.parent)+os.pathsep+os.environ.get('PATH','')},capture_output=True,timeout=60)
