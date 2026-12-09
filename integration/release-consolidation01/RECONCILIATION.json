@@ -118,5 +118,25 @@
   ],
   "actual_src_reference_delta_from_frozen_base": [],
   "active_nonmacro_branch_excluded": "codex/nomacro-energy46-thermal-control",
-  "literal_old_evidence_labels_preserved": true
+  "literal_old_evidence_labels_preserved": true,
+  "latest_macro_status_graph_checks": [
+    {
+      "work_unit": "macro-project08",
+      "actual_canonical_merge": "4e5937265988a64462b99734d8d0310acafc3754",
+      "ancestor_verified": true,
+      "implementation_PR": 1963,
+      "closure_PR": null,
+      "qualified": true,
+      "canonically_admitted": true
+    },
+    {
+      "work_unit": "macro-general07",
+      "actual_canonical_merge": "023f79a399fdfcf80c1151f284f952d428ad9b80",
+      "ancestor_verified": true,
+      "implementation_PR": 1959,
+      "closure_PR": 1961,
+      "qualified": true,
+      "canonically_admitted": true
+    }
+  ]
 }

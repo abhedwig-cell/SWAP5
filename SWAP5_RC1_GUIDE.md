@@ -20,6 +20,11 @@ a Git HEAD. New output directories must be outside the extraction directory.
 The Python user routes use the standard library. All source and example inputs
 needed by the selected routes are included.
 
+In every command below replace `OUT` with an **absolute** external directory,
+for example `C:/SWAP5-output/rc1` on Windows or `/tmp/swap5-rc1` on Ubuntu.
+Run the commands from the extracted source directory. `OUT` is a placeholder,
+not a relative directory to create inside the source package.
+
 ## Profile A: SWAP5 Water
 
 The qualified practical scope is the original Grassgrowth1827day,
@@ -32,12 +37,14 @@ Prepare original sources once; this compiles but does not execute a model:
 
 ```text
 python -B tools/solute/run_water.py --no-macro-release --prepare-sources --reference-work OUT/provider
-python -B tools/solute/run_water.py --no-macro-release --model HYBRID_HUPSEL_WATER --reference-work OUT/provider --build-only --kernel-opt O2 --donor-opt O2 --output OUT/hupsel-build
-python -B tools/solute/run_water.py --no-macro-release --model HYBRID_HUPSEL_WATER --reference-work OUT/provider --build-bundle OUT/hupsel-build --checkpoint-at 365 --timeout-seconds 300 --output OUT/hupsel-run
-python -B tools/solute/run_water.py --no-macro-release --model HYBRID_HUPSEL_WATER --reference-work OUT/provider --build-bundle OUT/hupsel-build --restart OUT/hupsel-run/accepted-column-1-day-365.zip --restart-day 365 --timeout-seconds 300 --output OUT/hupsel-cold
+python -B tools/solute/run_original_project.py --project reference/swap-4.3.1/projects/1.hupselbrook --reference-work OUT/provider --build-only --kernel-opt O2 --donor-opt O2 --output OUT/hupsel-build
+python -B tools/solute/run_original_project.py --project reference/swap-4.3.1/projects/1.hupselbrook --reference-work OUT/provider --build-bundle OUT/hupsel-build --checkpoint-at 365 --timeout-seconds 300 --output OUT/hupsel-run
+python -B tools/solute/run_original_project.py --project reference/swap-4.3.1/projects/1.hupselbrook --reference-work OUT/provider --build-bundle OUT/hupsel-build --restart OUT/hupsel-run/accepted-column-1-day-365.zip --restart-day 365 --timeout-seconds 300 --output OUT/hupsel-cold
 ```
 
-Use HYBRID_GRASSGROWTH_WATER or HYBRID_SALTFARM_WATER for the other named profiles.
+For Grassgrowth select `--project reference/swap-4.3.1/projects/2.grassgrowth`.
+For SaltFarm use `run_water.py --no-macro-release --model HYBRID_SALTFARM_WATER`
+with the same provider/build/run options and no `--project` argument.
 SaltFarm uses the provider's original workbook preparation, not the incomplete
 loose historical template. Named registered routes retain their own policies.
 The separately documented `run_original_project.py --project DIRECTORY` route
@@ -50,6 +57,13 @@ The retained 35day independent-water example is separate bounded verification
 of tillage, hydraulic caches and drainage, not a fourth field calibration or a
 promise that every tillage combination is supported. It requires its explicitly
 recorded redistribution/time/water-polish policies; do not omit those switches.
+
+```text
+python -B tools/solute/run_water.py --model HYBRID_NOMACRO_WATER --experimental-project integration/release-consolidation01/examples/independent-water --original-output --experimental-time-step-policy configured-dtmax-physical-growth-v2 --experimental-tillage-reference tillage-saturated-redistribution-reference48-v1 --experimental-water-polish-policy tillage-strict-water-1e-12-pond-jacobian48-v2 --reference-work OUT/provider --build-only --kernel-opt O2 --donor-opt O2 --output OUT/independent-build
+```
+
+Run using the same selectors, replacing the three build switches with
+`--build-bundle OUT/independent-build --days 35 --checkpoint-at 14 --output OUT/independent-run`.
 
 ## Profile B: SWAP5 Water + Macro v5
 

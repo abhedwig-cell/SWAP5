@@ -45,6 +45,12 @@
       "classification": "LIMITED_SCOPE",
       "finding": "Exploratory Andelst SWMACRO0 view requires unsupported bottom3 implicit/drainage and is not a valid release application",
       "action": "Exclude view; retain original source and failed preflight records; use existing independently qualified35-day case"
+    },
+    {
+      "id": "R02",
+      "classification": "RELEASE_BLOCKER",
+      "finding": "Initial partial-clone CI package materialization did not reach model stage",
+      "action": "Cancelled only owned pre-model run after checking all jobs; transport exact already verified immutable source ZIP; new run48323298585, no scientific period replay"
     }
   ],
   "dependency_surface": [
@@ -56,8 +62,10 @@
   ],
   "blockers": [],
   "test_status": "Windows local and eight-context hosted qualification running; terminal evidence required",
-  "hosted_run": 48321513352,
-  "hosted_source": "c6f0f519ceb61aaac0cd72cc4c247836c9229914",
+  "hosted_run": 48323298585,
+  "hosted_source": "d985ace4547f8255316f2c9c7bed553cc1b72c35",
   "original_local_source": "2d5f7e44d6f064ba581c0ea04f9a3a627ca4772a",
-  "recovery_point": "STATUS.json, RECONCILIATION.json, source package receipt, all original native outputs under registered build allocations"
+  "recovery_point": "STATUS.json, RECONCILIATION.json, source package receipt, all original native outputs under registered build allocations",
+  "source_package": "CI_SOURCE.zip, exact physical source2d5f7e44d6f064ba581c0ea04f9a3a627ca4772a",
+  "local_windows_O0_A": "COMPLETE_ALL_FOUR_APPLICATIONS_AND_OWN_COLD_TRANSACTIONS_PASS"
 }
