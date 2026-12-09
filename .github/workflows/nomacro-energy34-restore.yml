@@ -28,7 +28,9 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /app/
-            /tests/nomacro_energy34/
+            /tests/
+            /src/
+            /reference/
             /integration/nomacro-energy34/
             /.github/workflows/nomacro-energy34-restore.yml
       - uses: actions/setup-python@v5
