@@ -180,11 +180,11 @@ contains
   current_water=f;observed_atmosphere=a;observed_clock=t1900;observed_dt=dt;stage=0
   if(working%steps+1==probe_step)then
    if(working%steps<=day_start_steps)error stop 'E47 probe lacks earlier accepted work in this worker'
-   call trial_thermal47(context,working,r,f,a,t1900,dt,direct)
+   call trial_thermal47(context,working,r,f,a,t1900,dt,direct,optical_target_j_m2=1.e-10_real128)
    if(.not.direct%produced)error stop 'E47 clean direct probe unavailable'
    call snapshot47('energy47-probe-before.bin')
    bad_atmos=a;bad_atmos%shortwave_j_m2=10000000d0;observed_atmosphere=bad_atmos;stage=1
-   call trial_thermal47(context,working,r,f,bad_atmos,t1900,dt,bad,observe47)
+   call trial_thermal47(context,working,r,f,bad_atmos,t1900,dt,bad,observe47,optical_target_j_m2=1.e-10_real128)
    if(bad%produced.or.bad%status/=T47_PARENT.or.bad%parent_status/=4504.or.bad%parent_calls/=2)error stop 'E47 real hot probe role'
    call encode_thermal47(context,bad%candidate,discard,status)
    if(status==C47_OK.or.size(discard)/=0)error stop 'E47 rejected probe partial candidate'
@@ -193,7 +193,7 @@ contains
    stage=0;observed_atmosphere=a
   endif
   ! No working/accepted state restore occurs after the real refused probe.
-  call trial_thermal47(context,working,r,f,a,t1900,dt,prospective,observe47)
+  call trial_thermal47(context,working,r,f,a,t1900,dt,prospective,observe47,optical_target_j_m2=1.e-10_real128)
   if(.not.prospective%produced)then
    write(*,'(a,3(1x,i0),2(1x,es26.17e3))')'E47_ACTUAL_INTERVAL_REFUSAL',prospective%status,prospective%parent_status,prospective%parent_calls,t1900,dt
    result%status=prospective%status;return

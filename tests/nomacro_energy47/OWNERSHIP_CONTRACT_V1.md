@@ -40,3 +40,10 @@ Affected invariants:1,2,3,4,5,7,8,9,13,21,22,23,25,26,27,29,30.
 Expected effect: explicit state/context separation and transactional publication;
 requires targeted owner, actual-water, native and source-preservation proof.
 SWTILL=1 with SWBOTB=9 remains excluded, including negative tests.
+
+Numerical-policy amendment: OPTICAL_STOPPING_POLICY_AMENDMENT_V1.json governs
+the subsequently observed cumulative optical stopping error. E45 gains one
+optional stricter numerical target; its absent-option route and E15/E08/B1
+physical equations stay unchanged. Current source proof permits only the exact
+recorded E45 interface patch. Actual-water E47 selects1e-10J/m2, while all original
+energy/water/optical acceptance limits and physical controls remain fixed.

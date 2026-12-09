@@ -90,7 +90,7 @@ contains
   s%energy_origin=thermal47_stock(r,r%water0,r%temperature0)
   s%water_origin=sum(real(r%dz,real128)*real(r%water0,real128));status=T47_OK
  end subroutine
- subroutine trial_thermal47(c,prior,r,f,a,clock,dt,out,observer)
+ subroutine trial_thermal47(c,prior,r,f,a,clock,dt,out,observer,optical_target_j_m2)
   type(thermal47_context_t),intent(in)::c
   type(thermal47_state_t),intent(in)::prior
   type(soil_energy08_request_t),intent(in)::r
@@ -99,6 +99,7 @@ contains
   real(real64),intent(in)::clock,dt
   type(thermal47_trial_t),intent(out)::out
   procedure(bare_atmosphere45_observer_t),optional::observer
+  real(real128),intent(in),optional::optical_target_j_m2
   type(bare_atmosphere45_result_t)::heat
   type(thermal47_state_t)::candidate
   real(real128)::u0,u1,q,step,origin,wmass,wext,surface
@@ -125,7 +126,7 @@ contains
   if(abs(u0-prior%energy_origin-prior%energy_exterior)>1.e-9_real128)return
   wmass=sum(real(r%dz,real128)*real(r%water0,real128))-prior%water_origin-prior%water_exterior
   if(abs(10*wmass)>1.e-12_real128)return
-  call trial_bare_atmosphere45(r,f,a,heat,observer)
+  call trial_bare_atmosphere45(r,f,a,heat,observer,optical_target_j_m2)
   out%status=T47_PARENT;out%parent_status=heat%status;out%parent_calls=heat%parent_calls
   if(.not.heat%produced)return
   out%status=T47_DOMAIN
