@@ -49,6 +49,29 @@ jobs:
         if: always()
         with:
           name: ENERGY47-${{ matrix.os }}-${{ matrix.opt }}
-          path: ${{ runner.temp }}/energy47
+          path: |
+            ${{ runner.temp }}/energy47/SOURCE.json
+            ${{ runner.temp }}/energy47/RESULT.json
+            ${{ runner.temp }}/energy47/retained43/REUSED.json
+            ${{ runner.temp }}/energy47/retained45/RECOVERED.json
+            ${{ runner.temp }}/energy47/fixture46/RETAINED_NATIVE_FIXTURE.json
+            ${{ runner.temp }}/energy47/recovered/REUSED.json
+            ${{ runner.temp }}/energy47/owner
+            ${{ runner.temp }}/energy47/owner-probe
+            ${{ runner.temp }}/energy47/policy
+            ${{ runner.temp }}/energy47/codec
+            ${{ runner.temp }}/energy47/codec-inputs
+            ${{ runner.temp }}/energy47/codec-trial
+            ${{ runner.temp }}/energy47/CODEC_INDEPENDENT.json
+            ${{ runner.temp }}/energy47/scenario
+            ${{ runner.temp }}/energy47/emitted
+            ${{ runner.temp }}/energy47/build
+            ${{ runner.temp }}/energy47/E45_ABI_IMPORTS.json
+            ${{ runner.temp }}/energy47/E45_ABI_IMPORTS.stdout
+            ${{ runner.temp }}/energy47/full
+            ${{ runner.temp }}/energy47/FULL_INDEPENDENT.json
+            ${{ runner.temp }}/energy47/cold
+            ${{ runner.temp }}/energy47/probe
+            ${{ runner.temp }}/energy47/suite
           compression-level: 9
           if-no-files-found: error
