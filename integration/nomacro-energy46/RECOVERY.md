@@ -1,0 +1,9 @@
+# Retained-water thermal46 recovery
+
+This qualifies a new offline thermal owner on 81 immutable original 34-cell water frames. It does not qualify a new public water runtime, an empty/ice application transition, soil freezing, crop tissue, whole-SWAP energy or historical equivalence. Original B1 and default application code remain literal. SWTILL=1 with SWBOTB=9 remains excluded and was never selected.
+
+The original E16 water input is retained at 3855c56fd53bc804511a314b3e849be69b36f145, integration/nomacro-energy16/RAW/ENERGY16_RAW_V1.zip. New thermal source is 070057a109ee79c2a8a98cc34e103db7f87c802b, original four-context run48311861293; independent original HTTP reader is 9d131287c49913e0a4be1b05cdc3c83d57fd1754. Six actual E45/E15/E32 numerical objects were reused in each matching compiler context, only the new caller was compiled and linked.
+
+Central raw data eb9567d4239ab544c697599d85f87dfe25511716 contains CURRENT/HISTORY byte-parts and their manifests. Read each part, verify its SHA256 and length, concatenate and verify the whole ZIP identity and every manifest member before extraction. HISTORY ORIGINAL_FILE_INVENTORY.json recovers all 1155 original paths, including the first HTTP reader refusal. External original E45 bodies remain in their accepted archives once. Both true LF and CRLF contract identities are retained; all physical input rows are exact. No original source/hash/job/refusal role is rewritten.
+
+Fresh local reproduction uses a registered allocation and a compatible pinned compiler, then tests/nomacro_energy46/portable.py --opt O0 or O2 --output <fresh-output>. This runs only the labelled new thermal control and its own cold/refusal checks. Read original artifacts with tests/nomacro_energy46/read_http.py; it executes no downloaded binary. Closed old scientific owners must never run at a projected HEAD. Source admission uses the new verify.py and immutable original independent receipts.

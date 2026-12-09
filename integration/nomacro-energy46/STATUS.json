@@ -1,11 +1,11 @@
 {
-  "status": "LOCAL_OFFLINE_THERMAL34_FULL_ENERGY_COLD_INTERNAL_REFUSAL_PASS_NATIVE_AND_ADMISSION_PENDING",
+  "status": "NATIVE4_OFFLINE_THERMAL34_FULL_ENERGY_COLD_INTERNAL_REFUSAL_QUALIFIED_SOURCE_ADMISSION_PENDING",
   "baseline_actual_code_M": "55700971b442d9aad97a23e1d33babf8d13a24eb",
   "baseline_canonical_metadata_not_inferred": false,
   "compiled_heat_source": "bfbc097e450ef717e86bd18707116e056f74c236",
   "implemented": true,
   "tested": true,
-  "qualified": false,
+  "qualified": true,
   "canonical_admitted": false,
   "whole_new_public_runtime_qualified": false,
   "whole_application_empty_warm_ice_transition_qualified": false,
@@ -15,5 +15,9 @@
   "baseline_actual_canonical_metadata": "ccfa5f31826ff35d645fac2b7c83089ca9a1a75c",
   "local_bounded_control_pass": true,
   "qualification_scope": "New offline thermal owner on immutable original 34-node accepted water; not a new whole public-water runtime or historical equivalence",
-  "native_contexts_qualified": 0
+  "native_contexts_qualified": 4,
+  "original_scientific_source": "070057a109ee79c2a8a98cc34e103db7f87c802b",
+  "original_scientific_run": 48311861293,
+  "original_independent_reader": "9d131287c49913e0a4be1b05cdc3c83d57fd1754",
+  "raw_data": "eb9567d4239ab544c697599d85f87dfe25511716"
 }
