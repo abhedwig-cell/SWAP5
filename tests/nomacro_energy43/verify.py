@@ -7,7 +7,7 @@ from tests.nomacro_energy34.retained import archive
 H=lambda b:hashlib.sha256(b).hexdigest();N=lambda b:b.replace(b'\r\n',b'\n')
 SCI='6e9a5b4451a2799309b4a2f3b764a9bc53962b65';READER='1d454c0c4917afdb8e5c74f523462d8a4e6e2b7f'
 DATA='3996f1865117766ff2d76e780257305257b1abbb';RAW='integration/nomacro-energy43/RAW/ENERGY43_CURRENT_RAW_V1.zip';SHA='dc8fc9889e6b3ae613bd77400a449649caa892cda15bb73811e3c3bb5a67e7ae'
-SEAL='0000000000000000000000000000000000000000'
+SEAL='a4a9e99f64b7ecd8e0324123467e448c0d9eac8e'
 META={'integration/nomacro-energy43/'+n for n in ('STATUS.json','RECOVERY.md','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json')}
 def blob(ref,p):return git('cat-file','blob',ref+':'+p)
 def norm(r):r=copy.deepcopy(r);r.pop('actual_reader_source');return r
