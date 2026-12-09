@@ -1,0 +1,364 @@
+{
+  "source": "bfbc097e450ef717e86bd18707116e056f74c236",
+  "run": 48296400461,
+  "artifacts": [
+    {
+      "id": 16280955670,
+      "name": "ENERGY45-windows-latest-O2",
+      "size_in_bytes": 552585,
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16280955670",
+      "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16280955670/zip",
+      "expired": false,
+      "created_at": "2026-12-09T11:56:37Z",
+      "expires_at": "2027-03-09T11:56:04Z",
+      "updated_at": "2026-12-09T11:56:37Z",
+      "digest": "sha256:075d535d867b5295f69372c491c87528f85a2ad68d0ab671f075ab917a1ffef5",
+      "workflow_run": {
+        "id": 48296400461,
+        "repository_id": 1357193305,
+        "head_repository_id": 1357193305,
+        "head_branch": "codex/nomacro-energy45-science",
+        "head_sha": "bfbc097e450ef717e86bd18707116e056f74c236"
+      }
+    },
+    {
+      "id": 16280795803,
+      "name": "ENERGY45-ubuntu-latest-O0",
+      "size_in_bytes": 723748,
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16280795803",
+      "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16280795803/zip",
+      "expired": false,
+      "created_at": "2026-12-09T11:56:22Z",
+      "expires_at": "2027-03-09T11:56:04Z",
+      "updated_at": "2026-12-09T11:56:22Z",
+      "digest": "sha256:7cb2c037d90a31a21422f892ff9e7c2565cd2d9129228592d7611a660ca149bb",
+      "workflow_run": {
+        "id": 48296400461,
+        "repository_id": 1357193305,
+        "head_repository_id": 1357193305,
+        "head_branch": "codex/nomacro-energy45-science",
+        "head_sha": "bfbc097e450ef717e86bd18707116e056f74c236"
+      }
+    },
+    {
+      "id": 16280350942,
+      "name": "ENERGY45-ubuntu-latest-O2",
+      "size_in_bytes": 563480,
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16280350942",
+      "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16280350942/zip",
+      "expired": false,
+      "created_at": "2026-12-09T11:56:25Z",
+      "expires_at": "2027-03-09T11:56:04Z",
+      "updated_at": "2026-12-09T11:56:25Z",
+      "digest": "sha256:16b9f17f0eee86e18d074b4f9c4ec50f81254e6645cec9627a6d263ba4923d8a",
+      "workflow_run": {
+        "id": 48296400461,
+        "repository_id": 1357193305,
+        "head_repository_id": 1357193305,
+        "head_branch": "codex/nomacro-energy45-science",
+        "head_sha": "bfbc097e450ef717e86bd18707116e056f74c236"
+      }
+    },
+    {
+      "id": 16278919746,
+      "name": "ENERGY45-windows-latest-O0",
+      "size_in_bytes": 693498,
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16278919746",
+      "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16278919746/zip",
+      "expired": false,
+      "created_at": "2026-12-09T11:56:34Z",
+      "expires_at": "2027-03-09T11:56:04Z",
+      "updated_at": "2026-12-09T11:56:34Z",
+      "digest": "sha256:d707fb0f8e5de8b0d62b22230291b895320ef5cc14a83db02666928764ee4885",
+      "workflow_run": {
+        "id": 48296400461,
+        "repository_id": 1357193305,
+        "head_repository_id": 1357193305,
+        "head_branch": "codex/nomacro-energy45-science",
+        "head_sha": "bfbc097e450ef717e86bd18707116e056f74c236"
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": 148276842235,
+      "name": "qualification (windows-latest, O0)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48296400461,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Native compiler availability",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Actual E44 candidate and exact original E32 numerical and E39 type products",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "New bare explicit optics full soil skin energy and all genuine parents",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 148276842504,
+      "name": "qualification (ubuntu-latest, O2)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48296400461,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Native compiler availability",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Actual E44 candidate and exact original E32 numerical and E39 type products",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "New bare explicit optics full soil skin energy and all genuine parents",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 148276842619,
+      "name": "qualification (windows-latest, O2)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48296400461,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Native compiler availability",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Actual E44 candidate and exact original E32 numerical and E39 type products",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "New bare explicit optics full soil skin energy and all genuine parents",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 148276842666,
+      "name": "qualification (ubuntu-latest, O0)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48296400461,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Native compiler availability",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Actual E44 candidate and exact original E32 numerical and E39 type products",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "New bare explicit optics full soil skin energy and all genuine parents",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    }
+  ]
+}
