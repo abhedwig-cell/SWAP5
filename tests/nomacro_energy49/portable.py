@@ -16,7 +16,10 @@ def physics(retained,output,opt):
  for p in app.glob('*.mod'):
   b=p.read_bytes();assert H(b)==view['files']['application/'+p.name]['sha256'];(shared/p.name).write_bytes(b);mods[p.name]=H(b)
  for name in ['mod_owner_words48.mod','mod_open_phase43_observer.mod']:
-  b=(support/name).read_bytes();assert H(b)==view['files']['support48/'+name]['sha256'];assert not(shared/name).exists();(shared/name).write_bytes(b);mods[name]=H(b)
+  b=(support/name).read_bytes();assert H(b)==view['files']['support48/'+name]['sha256']
+  if(shared/name).exists():assert(shared/name).read_bytes()==b,('Incompatible retained word or recorder interface',name)
+  else:(shared/name).write_bytes(b)
+  mods[name]=H(b)
  units=[('mod_linear_mixture_sensible_storage.o','0.o','src/process/mod_linear_mixture_sensible_storage.f90'),('mod_reference_linear_solver.o','1.o','src/solver/mod_reference_linear_solver.f90'),('mod_soil_energy08.o','2.o','src/process/mod_soil_energy08.f90'),('packet.o','3.o','app/soil_energy08/packet.f90'),('mod_bare_surface_energy15.o','4.o','src/process/mod_bare_surface_energy15.f90'),('bare_atmosphere45.o','5.o','src/process/mod_bare_atmosphere_soil45.f90'),('owner47.o','owner47.o','app/soil_energy47/owner.f90'),('codec47.o','codec47.o','app/soil_energy47/codec.f90'),('mod_phase_energy13.o','mod_phase_energy13.o','src/process/mod_phase_energy13.f90'),('pure_water31.o','pure_water31.o','src/process/mod_pure_water_phase31.f90'),('open_water33.o','open_water33.o','src/process/mod_open_water_phase33.f90'),('atmosphere39.o','atmosphere39.o','src/process/mod_atmosphere_phase_soil39.f90')]
  for old,name,unit in units:
   b=(app/old).read_bytes();assert H(b)==am['objects'][old];assert source.git('cat-file','blob',am['actual_source']+':'+unit)==source.git('cat-file','blob','HEAD:'+unit);p=shared/name;p.write_bytes(b);objects.append(p);products[name]=dict(sha256=H(b),unit=unit,original_application_member=old,original_application_BUILD_sha256=H((app/'BUILD.json').read_bytes()),actual_original_product_metadata=am['reused_objects'].get(old),original_application_source=am['actual_source'])
