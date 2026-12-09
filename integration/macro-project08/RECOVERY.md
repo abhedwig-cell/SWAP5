@@ -29,3 +29,7 @@ from actual Git. Windows CRLF bytes remain explicit and are never silently
 relabelled as byte-identical Git LF. The independent current-source owner
 passes at776164bfaaf22fcec007046742879fc103ba5cd0 with zero native/compiler
 calls. Follow actual C/genuine S/M gates; never project or replay old owners.
+
+Reconciled actual canonicalccfa5f31826ff35d645fac2b7c83089ca9a1a75c:
+only the four factual E45 admission metadata files changed since initial55700971.
+Their exact admitted postimage is preserved; no src/app/launcher/owner delta.
