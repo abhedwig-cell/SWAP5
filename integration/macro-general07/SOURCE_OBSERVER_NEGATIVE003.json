@@ -1,0 +1,8 @@
+{
+  "source": "a0542b16631",
+  "role": "Independent source-byte identity refusal; zero compiler/model calls",
+  "failure": "Windows original compiler-input SHA was compared directly to canonical Git LF bytes",
+  "verified_example": "src/solver/mod_soil_water_solver_contract.f90: actual bytes still match recorded producer SHA, but contain526CRLFline ends; Git contains LF. Otherwise the byte content is identical after explicit CRLF-to-LF comparison.",
+  "repair": "Preserve every exact original hashed Windows source byte image in a separate immutable capsule, including original producer, raw hash and explicit lexical line-ending relationship to actual Git source. Compare through this capsule, never silently normalize scientific evidence or relabel byte identity.",
+  "raw_source_evidence_kept": true
+}

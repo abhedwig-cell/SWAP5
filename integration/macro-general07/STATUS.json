@@ -1,0 +1,41 @@
+{
+  "work_unit": "MACRO-GENERAL07",
+  "baseline": "c30811377e6c95f6e66d2f31257eb2197297a46c",
+  "branch": "codex/macro-general07",
+  "scope": "Dimensioned normalized material plus independent source-bound inventory; short manufactured five-cell two-domain hot/cold production handoff. No generic full-project or field qualification.",
+  "implemented": true,
+  "persisted": true,
+  "tested": true,
+  "qualified": true,
+  "canonically_admitted": false,
+  "second_authentic_field_case": "NOT_AVAILABLE_IN_INSPECTED_SOURCES",
+  "user_has_second_project": false,
+  "next_action": "Require actual current-source F-CI and documentation gates, genuine PR S and canonical M readback. Full general-project mapping and second authentic field remain open.",
+  "remaining_public_route_gaps": [
+    "Dimensioned source-to-material and controls mapping",
+    "Complete source project and original parameter meanings",
+    "Second authentic case and field observations"
+  ],
+  "recovery": "CONTRACT.md and TEST_SELECTION.json",
+  "MACRO_OUTSIDE_ANDELST_FIELD_QUALIFIED": false,
+  "last_reconciled_canonical": "d3b9b5376fd4a4f7cd65518af20f006955d64b41",
+  "local_gates": [
+    "Four original481daynative inventories exactly preserved",
+    "Explicit50702normalization and default50701unchanged O0/O2",
+    "Five-cell/two-domain hot/cold full native exact O0/O2; component and total water",
+    "Current public Andelst0..3and own2..3cold native/history exact O0/O2",
+    "Correct-CRC semantic refusals and source-bound forged-digest refusal",
+    "Old actual initial pressure/moisture and entire macro continuation byte exact"
+  ],
+  "module_stage": {
+    "dimensioned_material_initialization": "WINDOWS_UBUNTU_O0_O2_QUALIFIED",
+    "independent_inventory": "WINDOWS_UBUNTU_ORIGINAL_RAW_QUALIFIED",
+    "short_manufactured_handoff": "WINDOWS_UBUNTU_O0_O2_QUALIFIED",
+    "general_public_project_route": "NOT_IMPLEMENTED",
+    "second_authentic_field": "DATA_UNAVAILABLE"
+  },
+  "immutable_raw": "23f92caa195d2a036d990985b228c20650a84842",
+  "original_source_byte_capsule": "b629a1633a7591ccf9c37cc89c41de9de5a670fb",
+  "scientific_run": 48291609634,
+  "PR": 1959
+}
