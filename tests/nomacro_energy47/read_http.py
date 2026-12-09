@@ -1,8 +1,7 @@
 """Independent original native HTTP custody; never execute downloaded code."""
-import argparse,contextlib,copy,functools,hashlib,io,json,pathlib,subprocess,sys,zipfile
+import argparse,contextlib,copy,functools,hashlib,io,json,pathlib,subprocess,sys,zipfile,stat
 ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'app/hybrid_water'))
 import daily_host as host,experimental_project as inputs
-from tests.nomacro_energy35.read_http import extract
 from tests.nomacro_energy39.retained import archive,WIN,UBUNTU
 from tests.nomacro_energy44 import retained as old43
 from tests.nomacro_energy46 import retained as old45
@@ -11,6 +10,18 @@ H=lambda b:hashlib.sha256(b).hexdigest();N=lambda b:b.replace(b'\r\n',b'\n')
 SCI='b0723e759cd7ce0b08be4061aa015a1caace2ab3';RUN=48339394624
 archive=functools.lru_cache(maxsize=3)(archive)
 def git(*a):return subprocess.check_output(['git',*a],cwd=ROOT)
+def extract(body,root):
+ # Stream every member to EOF: ZipExtFile verifies its original CRC there.
+ # This avoids a second full decompression and multi-GB per-member allocations.
+ z=zipfile.ZipFile(io.BytesIO(body));assert len(z.namelist())==len(set(z.namelist()));root.mkdir(exist_ok=False,parents=True);inventory={}
+ for info in z.infolist():
+  if info.is_dir():continue
+  rel=pathlib.PurePosixPath(info.filename);assert not rel.is_absolute() and '..' not in rel.parts and '\\' not in info.filename and ':' not in info.filename and not stat.S_ISLNK(info.external_attr>>16);p=root/rel;assert p.resolve().is_relative_to(root.resolve());p.parent.mkdir(parents=True,exist_ok=True);h=hashlib.sha256();count=0
+  with z.open(info) as source,p.open('xb') as target:
+   for b in iter(lambda:source.read(8*1024*1024),b''):target.write(b);h.update(b);count+=len(b)
+  assert count==info.file_size;inventory[info.filename]=dict(bytes=count,sha256=h.hexdigest(),original_CRC32=info.CRC)
+ (root.parent/'ORIGINAL_HTTP_MEMBER_INVENTORY.json').write_text(json.dumps(inventory,indent=2)+'\n');return z
+
 def norm(x,keys):
  x=copy.deepcopy(x)
  for k in keys:x.pop(k,None)
