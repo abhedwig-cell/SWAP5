@@ -1,0 +1,191 @@
+program macro_crop09
+ use,intrinsic::iso_fortran_env,only:int64,real64
+ use mod_fmr_macropore_public_input08
+ use mod_fmr_macropore_v5_input_mapping
+ use mod_fmr_macropore_v5_forcing_mapping
+ use mod_fmr_production_application_bootstrap
+ use mod_fmr_serialized_multiswap_runtime,only:fmr_serialized_column_result_t
+ use mod_fmr_serialized_reference_backend,only:fmr_b110_physical_state_t
+ use mod_transaction_reference,only:transaction_state_t
+ use mod_kernel_transactions,only:kernel_committed_state_t
+ use mod_fmr_runtime_core,only:fmr_logical_column_t,FMR_BACKEND_SERIALIZED_REFERENCE
+ use mod_fmr_macropore_surface_restart_file
+ use solute_column_context,only:initialize_column_context
+ use MOD_grid,only:legacy_z=>z,legacy_distance=>disnod
+ implicit none
+ type(fmr_production_application_config_t)::config,normal
+ type(mapped_v5_water_input_t)::material
+ type(mapped_v5_first_forcing_t)::mapped
+ real(real64),allocatable::controls(:)
+ integer(int64)::header(2)
+ integer::u,bytes
+ character(2048)::rains(2)
+ real(real64)::root_amount,h,component_residual,e,mr,wr,ends(2)
+ integer::k,n
+ type(fmr_production_application_bootstrap_t)::app
+ type(fmr_serialized_column_result_t),allocatable::results(:)
+ type(kernel_committed_state_t)::owner,origin
+ type(fmr_logical_column_t)::column
+ class(transaction_state_t),allocatable::view
+ character(2048)::directory,output,checkpoint
+ character(40)::mode,idword
+ integer(int64)::material_id
+ real(real64)::dt,t0,before,after,previous,total_in,total_out
+ integer::s,j,count
+ logical::ok
+ call get_command_argument(1,mode);call get_command_argument(2,directory)
+ call get_command_argument(3,output);call get_command_argument(4,idword);read(idword,*,iostat=s)material_id
+ call require(s==0,'material identity argument')
+ if(trim(mode)=='reference')then
+  call prepare_public_macro_application08(trim(directory),material_id,config,s)
+ else
+  call read_source_bound_v5_material(trim(directory)//'/material.bin',material_id,material,s,allow_dimensioned=.true.)
+  call require(s==0,'source normalized material')
+  rains=[trim(directory)//'/sources/rain1.dat',trim(directory)//'/sources/rain2.dat']
+  call map_source_bound_v5_first_forcing(trim(directory)//'/forcing.bin',trim(directory)//'/sources/weather.dat',rains,material,mapped,s)
+  call require(s==0.and.mapped%ready,'real crop/root source mapping')
+  call require(mapped%crop%rooted_nodes>0.and.mapped%dry_demand(3)>0d0,'active crop root demand')
+  call require(mapping_packet_integrity(trim(directory)//'/controls09.bin'),'source controls integrity')
+  open(newunit=u,file=trim(directory)//'/controls09.bin',access='stream',form='unformatted',status='old')
+  inquire(unit=u,size=bytes);call require(bytes>20.and.mod(bytes-20,8)==0,'source controls size')
+  allocate(controls((bytes-20)/8));read(u,iostat=s)header,controls;close(u)
+  call require(s==0.and.all(header==[50901_int64,material_id]),'source controls binding')
+  call compose_mapped_macro_application08(material,mapped,controls,material_id,config,s)
+ endif
+ if(trim(mode)=='refuse-input')then
+  call require(s/=0.and..not.allocated(config%tiles),'invalid public input has no partial configuration')
+  print *,'PUBLIC_INPUT_REFUSAL_PASS';stop
+ endif
+ call require(s==0,'source public configuration')
+ call get_command_argument(6,idword);read(idword,*,iostat=s)ends(1);call require(s==0,'first source interval endpoint')
+ call get_command_argument(7,idword);read(idword,*,iostat=s)ends(2);call require(s==0,'second source interval endpoint')
+ call require(ends(1)>0d0.and.ends(2)>ends(1),'ordered source interval endpoints')
+ if(trim(mode)=='reference')then
+  call read_source_bound_v5_material(trim(directory)//'/material.bin',material_id,material,s)
+  call require(s==0,'original reference material')
+ endif
+ call require(ends(2)<=material%values(3),'entire route within declared first source window')
+ call initialize_column_context(config%tiles(1)%parameters%dz)
+ legacy_z=config%tiles(1)%parameters%z
+ legacy_distance(:size(legacy_z))=config%tiles(1)%parameters%node_distance
+ normal=config;dt=.001d0;t0=0d0;count=1
+ column%column_id=PUBLIC08_COLUMN_ID;column%template_id=config%tiles(1)%template%template_id
+ column%parameter_ref=1_int64;column%state_handle=1_int64;column%forcing_handle=1_int64
+ column%backend_id=FMR_BACKEND_SERIALIZED_REFERENCE
+ if(trim(mode)=='cold')then
+  call get_command_argument(5,checkpoint)
+  call read_fmr_certified_macropore_surface_restart(trim(checkpoint),column,config%tiles(1)%template, &
+   material_id,config%tiles(1)%parameters%macropore,owner,s,config%tiles(1)%parameters)
+  call require(s==0,'own complete native read')
+  call owner%current_time(t0,ok);call require(ok,'own accepted clock')
+  call configure_owner(config,owner,t0)
+  call app%initialize(config,s,[owner])
+ else
+
+  call app%initialize(config,s)
+ endif
+ call require(s==0.and.app%ready(),'real production bootstrap')
+ call app%copy_committed_for_crop(1,owner,s);call require(s==0,'owned initial copy')
+ call write_owner(trim(output)//'-initial.bin',owner)
+ before=inventory(owner);previous=before;total_in=0d0;total_out=0d0
+
+ if(trim(mode)=='two'.or.trim(mode)=='reference')count=2
+
+ call require(trim(mode)=='two'.or.trim(mode)=='cold'.or.trim(mode)=='reference','bounded public mode')
+ do j=1,count
+  if(trim(mode)=='cold')then
+   call require(t0==ends(1),'own checkpoint/source clock');dt=ends(2)-t0
+  else
+   dt=ends(j)-t0
+  endif
+  call app%run_standalone_with_forcing(t0,t0+dt,[config%tiles(1)%base_forcing],results,s)
+  if(allocated(results))then
+   if(size(results)>0)print *,'PUBLIC_RESULT',s,results(1)%completed,results(1)%solver_headcalc_calls, &
+    results(1)%solver_rejections,results(1)%mass%residual,trim(results(1)%admission_status), &
+    results(1)%kernel_status,results(1)%solver_status
+  endif
+  call require(s==0.and.allocated(results),'public interval completed')
+  call require(size(results)==1,'one source-bound tile')
+  call require(results(1)%completed.and.results(1)%committed.and.results(1)%mass%complete,'complete committed receipt')
+  call require(abs(results(1)%mass%residual)<=1d-9,'unchanged interval mass budget')
+  call app%copy_committed_for_crop(1,owner,s);call require(s==0,'accepted owned copy')
+  root_amount=0d0;component_residual=0d0
+  call require(allocated(results(1)%accepted_water_flux_substeps),'actual accepted root/component trace')
+  n=size(config%tiles(1)%parameters%dz)
+  do k=1,size(results(1)%accepted_water_flux_substeps)
+   associate(a=>results(1)%accepted_water_flux_substeps(k))
+    h=a%t1-a%t0;root_amount=root_amount+h*sum(a%root_sink)
+    e=h*sum(a%macropore_matrix_exchange_domain)
+    mr=sum(config%tiles(1)%parameters%dz*a%matrix_area_fraction*(a%water_end-a%water_start))+h*a%top_flux-h*a%bottom_flux-e- &
+      h*sum(a%subsurface_source-a%root_sink-a%drainage_sink)
+    wr=sum(a%macropore_water_end-a%macropore_water_start)-h*sum(a%macropore_vertical_face_rate(:,1))+e+ &
+      h*(sum(a%macropore_vertical_face_rate(:,n+1))+sum(a%macropore_external_outflow_rate))
+    call require(max(abs(mr),abs(wr))<=1d-10,'independent matrix/macro component balances')
+    component_residual=max(component_residual,abs(mr),abs(wr))
+   end associate
+  enddo
+  call require(root_amount>0d0,'actual positive coupled root uptake')
+  print *,'CROP09_ROOT',t0,t0+dt,root_amount,component_residual,results(1)%mass%total_in,results(1)%mass%total_out
+  after=inventory(owner)
+  call require(abs(after-previous-results(1)%mass%storage_change)<=1d-10,'independent storage increment')
+  total_in=total_in+results(1)%mass%total_in;total_out=total_out+results(1)%mass%total_out
+  call require(abs(after-before-total_in+total_out)<=1d-9,'independent period inventory')
+  print *,'PUBLIC_INVENTORY',t0+dt,before,after,total_in,total_out,after-before-total_in+total_out
+  if(j==1)call write_owner(trim(output)//'-first.bin',owner)
+  previous=after;t0=t0+dt
+ enddo
+ call write_owner(trim(output),owner)
+ call app%close(s);call require(s==0,'release public runtime')
+ print *,'SOURCE_BOUND_PUBLIC_BOOTSTRAP_PASS',trim(mode)
+contains
+ subroutine require(condition,message)
+  logical,intent(in)::condition
+  character(*),intent(in)::message
+  if(.not.condition)then;print *,'PUBLIC_FAILURE ',message;error stop 1;endif
+ end subroutine
+ subroutine configure_owner(c,o,t)
+  type(fmr_production_application_config_t),intent(inout)::c
+  type(kernel_committed_state_t),intent(in)::o
+  real(real64),intent(in)::t
+  c%initial_time=t;call o%snapshot(view,ok);call require(ok,'compound import physical view')
+  select type(q=>view)
+  class is(fmr_b110_physical_state_t)
+   c%tiles(1)%initial_state=q
+  class default
+   error stop 'unexpected public physical owner'
+  end select
+  ! Boesten is part of the complete compound subtype, not the sliced base view.
+  block
+   use mod_fmr_serialized_reference_backend,only:fmr_b110_boesten_macropore_state_t
+   select type(q=>view)
+   type is(fmr_b110_boesten_macropore_state_t)
+    c%tiles(1)%initial_boesten_spev=q%boesten_evaporation%spev
+    c%tiles(1)%initial_boesten_saev=q%boesten_evaporation%saev
+    c%tiles(1)%initial_rutter_canopy_storage_cm=q%rutter%canopy_storage()
+   class default
+    error stop 'unexpected public compound subtype'
+   end select
+  end block
+  deallocate(view)
+ end subroutine
+ subroutine write_owner(path,o)
+  character(*),intent(in)::path
+  type(kernel_committed_state_t),intent(in)::o
+  call write_fmr_certified_macropore_surface_restart(path,column,normal%tiles(1)%template,material_id, &
+   normal%tiles(1)%parameters%macropore,o,s)
+  call require(s==0,'complete compound native publication')
+ end subroutine
+ real(real64)function inventory(o)result(stock)
+  type(kernel_committed_state_t),intent(in)::o
+  class(transaction_state_t),allocatable::q
+  logical::found
+  call o%snapshot(q,found);call require(found,'independent stock snapshot')
+  select type(p=>q)
+  class is(fmr_b110_physical_state_t)
+   stock=sum(p%water_content*normal%tiles(1)%parameters%dz*normal%tiles(1)%parameters%macropore%matrix_area_fraction)+ &
+    sum(p%macropore%water_domain_cp)+p%ponding_depth+p%rutter%canopy_storage()
+  class default
+   error stop 'unexpected inventory carrier'
+  end select
+ end function
+end program
