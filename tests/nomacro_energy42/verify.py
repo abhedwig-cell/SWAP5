@@ -9,7 +9,7 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 SCI='325861eae56d00f845084dc7554a051a793d59cd'
 READER='fd3898d601b3a5ab12ec37ffd5c8c3d12de41fa5'
 DATA='296a2e5e2079ced7b829e68b8d7ccd0689bac9d1';RAW='integration/nomacro-energy42/RAW/ENERGY42_CURRENT_RAW_V1.zip';SHA='864fe72908bfb173880731aeaae8a935137d988e0a57d49786c574ae19862323'
-SEAL='0000000000000000000000000000000000000000'
+SEAL='11f2c87c9cab0360a28c30cc1e44ca4d7439d9f5'
 META={'integration/nomacro-energy42/'+n for n in ('STATUS.json','RECOVERY.md','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json')}
 def blob(ref,p):return git('cat-file','blob',ref+':'+p)
 def publication_dependencies_unchanged():check();return True
