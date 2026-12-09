@@ -13,6 +13,11 @@ def package(ref,output):
            'reference/swap-4.3.1/source-archives','reference/swap-4.3.1/patches',
            'integration/release-consolidation01/examples','integration/release-consolidation01/STATUS.json',
            'docs/science/RELEASE06_PRACTICAL_USER_ROUTE.md','docs/science/MACRO_V5_PUBLIC_PROJECT06.md','SWAP5_RC1_GUIDE.md','README.md']
+    # Compact qualification records travel with the source; raw proof parts
+    # remain separately addressable, avoiding recursive package inclusion.
+    records=subprocess.check_output(['git','ls-tree','-r','--name-only',commit,'integration/release-consolidation01'],cwd=ROOT,text=True).splitlines()
+    paths.extend(n for n in records if n.count('/')==2 and (n.endswith('.json')or n.endswith('.md')) and n not in paths and not n.endswith(('/FINAL_SOURCE.json','/FINAL_PACKAGE_READBACK.json')))
+    if 'integration/release-consolidation01/raw/MANIFEST.json' in records:paths.append('integration/release-consolidation01/raw/MANIFEST.json')
     raw=subprocess.check_output(['git','archive','--format=zip',commit,*paths],cwd=ROOT)
     with zipfile.ZipFile(io.BytesIO(raw)) as z:files={n:z.read(n) for n in z.namelist() if not n.endswith('/')}
     # Source-bound examples must retain their original bytes across Git/text
