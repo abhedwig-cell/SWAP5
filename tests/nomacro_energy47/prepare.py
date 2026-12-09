@@ -15,7 +15,10 @@ def prepare(retained,output):
  assert count==2;p.write_text('\n'.join(lines)+'\n',encoding='cp1252',newline='\n');after={p.relative_to(case).as_posix():H(p.read_bytes()) for p in case.rglob('*') if p.is_file()};assert set(before)==set(after) and {n for n in before if before[n]!=after[n]}=={'swap.swp','283.met'}
  # Explicit new warm receiver; retained phase/Snow receives no inventory or
  # temperature. These settings are controls, not recovered measurements.
- forcing=output/'energy47.dat';forcing.write_text('ENERGY47_ACTUAL_WATER_WARM_BARE_ATMOSPHERE_V1\n2\n18000000 25920000 0.15 0.98 5.67e-8 432000 0.01 15\nEXPLICIT_CONTROL_NOT_HISTORICAL_OR_FIELD\n',encoding='ascii',newline='\n')
+ # The first four records are the existing explicit thermal adapter header,
+ # boundary mode, actual carrier donors and inactive boundary reservoirs.
+ # No bulk Snow/ice temperature or inventory is introduced.
+ forcing=output/'energy47.dat';forcing.write_text('ENERGY47_ACTUAL_WATER_WARM_BARE_ATMOSPHERE_V1\n0\n0 15 15 15 15 15\n15 15\n2\n18000000 25920000 0.15 0.98 5.67e-8 432000 0.01 15\nEXPLICIT_CONTROL_NOT_HISTORICAL_OR_FIELD\n',encoding='ascii',newline='\n')
  record=dict(status='PROSPECTIVE_NEW_ACTUAL_WATER_WARM_BARE_INPUTS_FIXED_BEFORE_COMPILE',actual_emission_source=scope['actual_source'],original_inputs=before,controlled_inputs=after,forcing_sha256=H(forcing.read_bytes()),manufactured_control_not_measurements=True,compiler_executions=0,model_executions=0,old_original_periods_executed=0,excluded_pair_actual_selections=0);(output/'INPUT_ROLES.json').write_text(json.dumps(record,indent=2)+'\n');return case,forcing
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--retained',type=pathlib.Path,required=True);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args();prepare(a.retained,a.output)
