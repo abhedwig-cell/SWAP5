@@ -15,6 +15,12 @@ def package(ref,output):
            'docs/science/RELEASE06_PRACTICAL_USER_ROUTE.md','docs/science/MACRO_V5_PUBLIC_PROJECT06.md','SWAP5_RC1_GUIDE.md','README.md']
     raw=subprocess.check_output(['git','archive','--format=zip',commit,*paths],cwd=ROOT)
     with zipfile.ZipFile(io.BytesIO(raw)) as z:files={n:z.read(n) for n in z.namelist() if not n.endswith('/')}
+    # Source-bound examples must retain their original bytes across Git/text
+    # attributes. Check these before any model or compiler can be selected.
+    example='integration/release-consolidation01/examples/macro-normalized/'
+    project=json.loads(files[example+'project.json'])
+    for row in project['inputs'].values():
+        assert hashlib.sha256(files[example+row['path']]).hexdigest()==row['sha256'],row['path']
     manifest=dict(release_candidate='SWAP5-JOINT-RC1',source_commit=commit,
                   profiles=['SWAP5 Water','SWAP5 Water + Macro v5'],
                   release_decision='CANDIDATE_ONLY_REQUIRES_OWNER_APPROVAL_FOR_FINAL_RELEASE_OR_TAG',
