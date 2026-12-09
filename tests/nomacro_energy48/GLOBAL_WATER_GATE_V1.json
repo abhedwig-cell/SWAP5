@@ -1,0 +1,32 @@
+{
+  "schema": "SWAP5_ENERGY48_PROSPECTIVE_GLOBAL_WATER_GATE_V1",
+  "prior_uncompiled_source": "f439be46e8eaa8de32675e63c3a46f8343e91e3c",
+  "patches": [
+    {
+      "old": " integer,parameter,public::TPS48_RANGE=4804,TPS48_NUMERIC=4805,TPS48_ENERGY=4806,TPS48_RECEIVER=4807",
+      "new": " integer,parameter,public::TPS48_RANGE=4804,TPS48_NUMERIC=4805,TPS48_ENERGY=4806,TPS48_RECEIVER=4807,TPS48_WATER=4808"
+    },
+    {
+      "old": "  real(real64)::interface_temperature_c=0",
+      "new": "  real(real64)::interface_temperature_c=0\n  real(real128)::water_residual_kg_m2=0"
+    },
+    {
+      "old": "  logical::best_available",
+      "new": "  logical::best_available\n  real(real128)::water_residual"
+    },
+    {
+      "old": "  out%status=TPS48_ENERGY\n  if(.not.ieee_is_finite(whole).or.abs(whole)>LIMIT)return",
+      "new": "  out%status=TPS48_ENERGY\n  if(.not.ieee_is_finite(whole).or.abs(whole)>LIMIT)return\n  water_residual=10*sum(real(r%dz,real128)*(real(r%water1,real128)-real(r%water0,real128))) &\n   -10*(real(r%water_face(1),real128)-real(r%water_face(n+1),real128) &\n    +sum(real(r%water_in,real128)-real(r%water_out,real128))) &\n   +real(best_phase%candidate%water%liquid,real128)+real(best_phase%candidate%water%ice,real128) &\n   -real(prior%water%liquid,real128)-real(prior%water%ice,real128) &\n   -real(open_forcing%snow,real128)-real(open_forcing%rain,real128) &\n   +real(best_phase%vapor_export,real128)+real(best_phase%liquid_export,real128)\n  if(.not.ieee_is_finite(water_residual).or.abs(water_residual)>1.e-12_real128)then\n   out%status=TPS48_WATER;return\n  endif"
+    },
+    {
+      "old": "  out%interface_temperature_c=best_phase%heated%temperature;out%interface_temperature_available=.true.",
+      "new": "  out%water_residual_kg_m2=water_residual\n  out%interface_temperature_c=best_phase%heated%temperature;out%interface_temperature_available=.true."
+    }
+  ],
+  "mass_kg_m2_limit": "1e-12",
+  "computed_from_actual_stocks_and_exterior_ports_not_parent_residuals": true,
+  "compiler_calls": 0,
+  "model_calls": 0,
+  "qualified": false,
+  "excluded_pair_actual_selections": 0
+}

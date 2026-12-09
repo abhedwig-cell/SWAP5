@@ -11,7 +11,7 @@ module mod_terminal_phase_surface48
  implicit none
  private
  integer,parameter,public::TPS48_OK=0,TPS48_INPUT=4801,TPS48_SOIL=4802,TPS48_PHASE=4803
- integer,parameter,public::TPS48_RANGE=4804,TPS48_NUMERIC=4805,TPS48_ENERGY=4806,TPS48_RECEIVER=4807
+ integer,parameter,public::TPS48_RANGE=4804,TPS48_NUMERIC=4805,TPS48_ENERGY=4806,TPS48_RECEIVER=4807,TPS48_WATER=4808
  real(real128),parameter::SCALE=10000.0_real128,LIMIT=1.e-5_real128,NUMERIC_TARGET=1.e-10_real128
  integer,parameter,public::TPS48_EXTERIOR_LIQUID=1
  type,public::phase_surface48_receiver_t
@@ -24,6 +24,7 @@ module mod_terminal_phase_surface48
   logical::produced=.false.,whole_swap_energy_qualified=.false.
   logical::interface_temperature_available=.false.,empty_phase_after=.false.,external_receiver_validated=.false.
   real(real64)::interface_temperature_c=0
+  real(real128)::water_residual_kg_m2=0
   type(soil_energy08_result_t)::soil
   type(open_water33_result_t)::phase
   real(real64)::contact_temperature_used=0,contact_into_phase_j_m2=0
@@ -71,6 +72,7 @@ module mod_terminal_phase_surface48
   real(real128)::cw,cg,ref,t,capacity,old_stock,new_stock,atmos_used,atmos_actual,atmos_terms(4),contact_law,incoming,vapor,drain,phase_exterior
   integer::code,sign0,signlo,signhi,signmid,j,n,iteration
   logical::best_available
+  real(real128)::water_residual
   out=terminal_phase_surface48_result_t();best_available=.false.;best_law=huge(1.0_real128)
   if(.not.receiver%available.or.receiver%kind/=TPS48_EXTERIOR_LIQUID)then
    out%status=TPS48_RECEIVER;return
@@ -205,6 +207,16 @@ module mod_terminal_phase_surface48
   exterior=SCALE*exterior;whole=soil_change+phase_change-exterior-phase_exterior
   out%status=TPS48_ENERGY
   if(.not.ieee_is_finite(whole).or.abs(whole)>LIMIT)return
+  water_residual=10*sum(real(r%dz,real128)*(real(r%water1,real128)-real(r%water0,real128))) &
+   -10*(real(r%water_face(1),real128)-real(r%water_face(n+1),real128) &
+    +sum(real(r%water_in,real128)-real(r%water_out,real128))) &
+   +real(best_phase%candidate%water%liquid,real128)+real(best_phase%candidate%water%ice,real128) &
+   -real(prior%water%liquid,real128)-real(prior%water%ice,real128) &
+   -real(open_forcing%snow,real128)-real(open_forcing%rain,real128) &
+   +real(best_phase%vapor_export,real128)+real(best_phase%liquid_export,real128)
+  if(.not.ieee_is_finite(water_residual).or.abs(water_residual)>1.e-12_real128)then
+   out%status=TPS48_WATER;return
+  endif
   if(abs(contact_law)>LIMIT.or.abs(atmos_actual-atmos_used)>LIMIT)return
   if(.not.representable([soil_change,phase_change,exterior,whole,best_contact,best_law,best_rounding,atmos_actual,atmos_terms,incoming,vapor,drain,phase_exterior]))then
    out%status=TPS48_NUMERIC;return
@@ -220,6 +232,7 @@ module mod_terminal_phase_surface48
   out%external_soil_energy_j_m2=real(exterior,real64);out%external_phase_heat_j_m2=real(atmos_actual,real64)
   out%absorbed_shortwave_j_m2=real(atmos_terms(1),real64);out%absorbed_longwave_j_m2=real(atmos_terms(2),real64)
   out%outgoing_longwave_j_m2=real(atmos_terms(3),real64);out%sensible_air_j_m2=real(atmos_terms(4),real64)
+  out%water_residual_kg_m2=water_residual
   out%interface_temperature_c=best_phase%heated%temperature;out%interface_temperature_available=.true.
   out%empty_phase_after=.not.best_phase%candidate%temperature_available;out%external_receiver_validated=.true.
   out%combined_residual_j_m2=real(whole,real64);out%produced=.true.;out%status=TPS48_OK
