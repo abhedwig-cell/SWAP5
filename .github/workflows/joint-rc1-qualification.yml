@@ -1,0 +1,80 @@
+name: Joint RC1 frozen standalone profiles
+on:
+  push:
+    branches: [codex/release-consolidation01]
+    paths: ['.github/workflows/joint-rc1-qualification.yml', 'integration/release-consolidation01/CI_SELECTION.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: joint-rc1-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        os: [windows-2022, ubuntu-24.04]
+        opt: [O0, O2]
+        phase: [A, B]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 1
+          sparse-checkout: |
+            app
+            src
+            tools/solute
+            tools/vq
+            tests
+            docs/science
+            reference/swap-4.3.1/projects
+            reference/swap-4.3.1/source-archives
+            reference/swap-4.3.1/patches
+            integration/release-consolidation01
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: fortran-lang/setup-fortran@v1
+        if: runner.os == 'Windows'
+        with:
+          compiler: gcc
+          version: '15'
+      - name: Preserve exact package and extract outside Git
+        shell: python
+        run: |
+          import os,subprocess,sys,zipfile
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          archive=root/'SWAP5-JOINT-RC1-SOURCE.zip'
+          subprocess.run([sys.executable,'-B','tools/solute/package_joint_rc1.py','--output',str(archive)],check=True)
+          target=root/'rc1-source';target.mkdir()
+          with zipfile.ZipFile(archive) as z:
+              assert all((target/n).resolve().is_relative_to(target.resolve())for n in z.namelist())
+              z.extractall(target)
+          assert not(target/'.git').exists()
+      - name: Actual public full applications, own cold, independent ledgers and rollback
+        shell: python
+        run: |
+          import os,subprocess,sys
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          subprocess.run([sys.executable,'-B',str(root/'rc1-source/tools/solute/qualify_joint_rc1.py'),'--phase','${{ matrix.phase }}','--opt','${{ matrix.opt }}','--output',str(root/'proof')],check=True)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc1-${{ matrix.os }}-${{ matrix.opt }}-${{ matrix.phase }}
+          path: |
+            ${{ runner.temp }}/proof
+            ${{ runner.temp }}/SWAP5-JOINT-RC1-SOURCE.zip
+            ${{ runner.temp }}/SWAP5-JOINT-RC1-SOURCE.json
+          retention-days: 30
