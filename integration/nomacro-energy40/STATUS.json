@@ -1,9 +1,9 @@
 {
-  "status": "BOUNDED_RADIATIVE_OPEN_PHASE_ORIGINAL_WATER_FULL_ENERGY_NATIVE4_QUALIFIED_ADMISSION_PENDING",
+  "status": "BOUNDED_RADIATIVE_OPEN_PHASE_ORIGINAL_WATER_FULL_ENERGY_NATIVE4_CANONICAL_ADMITTED",
   "implemented": true,
   "tested": true,
   "qualified": true,
-  "canonical_admitted": false,
+  "canonical_admitted": true,
   "baseline": "9e086202d161e1d19e752a9b65b77d03927e6415",
   "scientific_source": "119435762c9c4a0894c525c11cf61785088d68de",
   "scientific_run": 48255202085,
@@ -20,5 +20,8 @@
   "whole_SWAP_energy_qualified": false,
   "historical_scientific_equivalence": "NOT_QUALIFIED",
   "excluded_pair_actual_selections": 0,
-  "next_action": "Root ACTIVE. Qualify typed same-process pending refusal after one actually accepted radiative interval, including full pending cache and original public thermal state. Reuse unchanged E38 and current E40 raw proofs. Nonzero sublimation/empty atmosphere/crop/soil freezing remain distinct gaps."
+  "next_action": "Root ACTIVE. Qualify typed same-process pending refusal after one actually accepted radiative interval, including full pending cache and original public thermal state. Reuse unchanged E38 and current E40 raw proofs. Nonzero sublimation/empty atmosphere/crop/soil freezing remain distinct gaps.",
+  "actual_code_M": "00d79c768c2a0182bbb002293426750a22cbed0c",
+  "actual_admission_data": "cb0ded4ed47100d26ccfa132932a18eb86159c80",
+  "actual_admission_sha256": "e10dd569065cb215772e13c48fe579c60da3f974976d498265317c1c7b880a19"
 }
