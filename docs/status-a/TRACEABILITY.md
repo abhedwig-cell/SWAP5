@@ -1,3 +1,20 @@
+<!-- SWAP5-JOINT-RC1-BEGIN -->
+## Joint two-profile RC1 candidate integration (2026-12-09)
+
+The bounded SWAP5 Water and optional Water + Macro v5 source candidate is
+qualified for its recorded applications and Windows/Ubuntu O0/O2 contexts.
+Canonical integration is recorded separately from a final general release/tag;
+no final release or tag is authorized. The shared transactional/canonical modules
+retain distinct admitted donor/FMR physical adapters. The second macro example
+is manufactured verification, not a second authentic field validation. Existing
+daily/cumulative, energy, historical-equivalence and rollback limits remain.
+Current admission/recovery authority: integration/release-consolidation01/
+CANONICAL_INTEGRATION.json and CANONICAL_ADMISSION_RECEIPT.json. User scope,
+original failed roles, matrices and raw custody: RELEASE_REVIEW.md,
+RELEASE_DECISION.json and raw/MANIFEST.json in the same work unit.
+
+<!-- SWAP5-JOINT-RC1-END -->
+
 # SWAP5 Status-A theory, code and evidence traceability
 
 <!-- MACRO-RELEASE06-STATUS-BEGIN -->
