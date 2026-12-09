@@ -25,10 +25,13 @@ def read(directory,output):
   ctx.prec=100
   for _,_,q,r in parents:
    assert q['contact'][0]==1000
-   ref=reference.solve(q)
    if r['produced']:
+    ref=reference.solve(q)
     observed=reference.solve(q,r['temperature']);res=max(abs(D(x)) for x in observed['cell_residual']);assert res<=D('1e-9');maximum=max(maximum,res)
-   else:assert min(map(D,ref['temperature']))<0
+   else:
+    try:reference.solve(q)
+    except ValueError as error:assert str(error)=='candidate outside liquid-only domain'
+    else:raise AssertionError('independent reference accepted the negative-domain parent')
   # Actual stage2 caloric parent follows the produced warm soil probe.
   v=list(map(float,roles[2][6:]));assert v[:6]==[2100.,-50.,50.,0.,100.,-40.]
   prior=v[3:6];amount=v[6];phase=v[7:10];q,r=parents[0][2:];physical=ex(q['contact'][0])*(ex(r['temperature'][0])-ex(q['contact_t'][0]))*10000
