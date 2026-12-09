@@ -9,7 +9,15 @@ def derive():
    nonlocal s
    assert s.count(a)==1,(name,a,s.count(a));s=s.replace(a,b);patches.append(dict(before=a,after=b))
   s=transform(s,patch)
-  target=ROOT/'tests/nomacro_energy49'/name;assert not target.exists();target.write_text(s,encoding='utf-8',newline='\n');records.append(dict(name=name,old_sha256=H(old),new_sha256=H(target.read_bytes()),anchored_patches=patches))
+  # Apply recorded anchors to the returned text as well: transform's immutable
+  # string argument cannot observe writes to the enclosing variable.
+  for row in patches:
+   assert s.count(row['before'])==1,(name,row['before']);s=s.replace(row['before'],row['after'])
+  target=ROOT/'tests/nomacro_energy49'/name
+  if target.exists():
+   prior=json.loads((ROOT/'tests/nomacro_energy49/READER_DERIVATION_V1.json').read_bytes())
+   assert H(target.read_bytes())==next(r['new_sha256']for r in prior['files']if r['name']==name)
+  target.write_text(s,encoding='utf-8',newline='\n');records.append(dict(name=name,old_sha256=H(old),new_sha256=H(target.read_bytes()),anchored_patches=patches))
  def fixture(s,patch):
   # Update source checker only; binary packing independently retains Fortran order.
   patch('from tests.nomacro_energy48.source import check','from tests.nomacro_energy49.source import check')
