@@ -13,7 +13,10 @@ program bare45_driver
  type(bare_atmosphere45_result_t)::out,plain,baseline,retry,empty
  type(bare_surface15_result_t)::old
  integer(int64),allocatable::before(:)
- integer::caseid=0,ordinal=0,u
+ integer::caseid=0,ordinal=0,u,first_case=1
+ character(32)::selection
+ call get_command_argument(1,selection)
+ if(len_trim(selection)>0)read(selection,*)first_case
  open(newunit=u,file='PARENTS.txt',status='new',action='write')
 
 r=soil_energy08_request_t()
@@ -77,6 +80,7 @@ a%owner='LABELLED_CONTROL_NOT_HISTORICAL'
 good=r;gf=f;ga=a
 call trial_bare_atmosphere45(good,gf,ga,baseline)
 if(.not.baseline%produced)error stop 'BASE_REFUSED'
+if(first_case<=1)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -159,6 +163,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=2)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -241,6 +247,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=3)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -323,6 +331,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=4)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -405,6 +415,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=5)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -487,6 +499,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=6)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -569,6 +583,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=7)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -651,6 +667,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=8)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -733,6 +751,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=9)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -815,6 +835,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=10)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -897,6 +919,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=11)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -979,6 +1003,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=12)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -1061,6 +1087,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=13)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -1143,6 +1171,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=14)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -1225,6 +1255,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=15)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -1307,6 +1339,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=16)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -1389,6 +1423,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=17)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -1471,6 +1507,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=18)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -1553,6 +1591,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=19)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -1635,6 +1675,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=20)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -1717,6 +1759,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=21)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -1799,6 +1843,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=22)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -1881,6 +1927,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=23)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -1963,6 +2011,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=24)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -2045,6 +2095,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=25)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -2127,6 +2179,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=26)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -2209,6 +2263,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=27)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -2291,6 +2347,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=28)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -2373,6 +2431,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=29)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -2455,6 +2515,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=30)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -2537,6 +2599,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=31)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -2619,6 +2683,8 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+endif
+if(first_case<=32)then
 r=soil_energy08_request_t()
 f=bare_surface15_forcing_t()
 a=atmosphere39_forcing_t()
@@ -2700,6 +2766,7 @@ call write_energy08_request(6,r)
 if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
+endif
 endif
 close(u)
 contains
