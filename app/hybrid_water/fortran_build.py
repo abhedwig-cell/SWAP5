@@ -1,4 +1,5 @@
 """Coherent production Fortran module closure for file-project applications."""
+from source_identity import source_commit
 import hashlib,json,os,re,shutil,subprocess,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
@@ -36,7 +37,7 @@ def build(directory,opt='O2',reuse=None):
  fc=Path(shutil.which('gfortran')or'C:/msys64/ucrt64/bin/gfortran.exe');env={**os.environ,'PATH':str(fc.parent)+os.pathsep+os.environ.get('PATH',''),'PYTHONDONTWRITEBYTECODE':'1','GIT_NO_LAZY_FETCH':'1'}
  flags=['-'+opt,'-std=f2008','-ffree-line-length-none','-ffp-contract=off','-I'+str(out),'-J'+str(out)]
  if opt=='O0':flags+=['-g','-fcheck=all','-ffpe-trap=invalid,zero,overflow']
- r=dict(status='BUILDING',source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,env=env).decode().strip(),compiler_sha256=H(fc.read_bytes()),optimization=opt,flags=flags.copy(),compile=[],build_complete=False)
+ r=dict(status='BUILDING',source_head=source_commit(ROOT),compiler_sha256=H(fc.read_bytes()),optimization=opt,flags=flags.copy(),compile=[],build_complete=False)
  def persist():(out/'BUILD.json').write_text(json.dumps(r,indent=2)+'\n')
  def command(argv,limit):
   start=time.monotonic()

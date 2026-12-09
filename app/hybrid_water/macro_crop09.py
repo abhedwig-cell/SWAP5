@@ -1,4 +1,5 @@
 """Explicit first-source-window crop/root input on existing production owners."""
+from source_identity import source_commit
 import argparse,hashlib,json,math,os,struct,subprocess,sys,time,zlib
 from pathlib import Path,PurePosixPath
 from macro_project08 import parse,keys
@@ -6,7 +7,7 @@ from macro_project import crop_packet,atomic_json,new_output
 from macro_material_general07 import prepare_material,verify_prepared_material
 from macro_v5_mapping import scalar,number
 ROOT=Path(__file__).resolve().parents[2];H=lambda b:hashlib.sha256(b).hexdigest()
-HOST=('tools/solute/run_water.py',)+tuple('app/hybrid_water/'+n for n in ('macro_crop09.py','macro_crop09_run.py','macro_crop09_build.py','macro_project08.py','macro_project.py','macro_public08.py','macro_v5_mapping.py','macro_material_general07.py','macro_inventory_general07.py','fortran_build.py'))
+HOST=('tools/solute/run_water.py',)+tuple('app/hybrid_water/'+n for n in ('macro_crop09.py','macro_crop09_run.py','macro_crop09_build.py','macro_project08.py','macro_project.py','macro_public08.py','macro_v5_mapping.py','macro_material_general07.py','macro_inventory_general07.py','fortran_build.py','source_identity.py'))
 
 
 def prepare(path):
@@ -58,7 +59,7 @@ def make_bundle(path,out,opt,reuse=None):
  for name,body in data['packets'].items():
   p=out/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(body)
  from macro_crop09_build import build
- b=build(out/'native-build',opt,reuse);host={n:H((ROOT/n).read_bytes())for n in HOST};r=dict(schema='macro-v5-crop-project/1',source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),material=data['material'],sources={n:H(v)for n,v in data['sources'].items()},packets={n:H(v)for n,v in data['packets'].items()},host=host,build=b,interval_ends_day=data['document']['interval_ends_day'],native_limit_seconds=20);r['binding']=H(json.dumps({k:r[k]for k in('material','sources','packets','host')}|{'executable':b['executable_sha256']},sort_keys=True).encode());atomic_json(out/'APPLICATION.json',r);return r
+ b=build(out/'native-build',opt,reuse);host={n:H((ROOT/n).read_bytes())for n in HOST};r=dict(schema='macro-v5-crop-project/1',source_head=source_commit(ROOT),material=data['material'],sources={n:H(v)for n,v in data['sources'].items()},packets={n:H(v)for n,v in data['packets'].items()},host=host,build=b,interval_ends_day=data['document']['interval_ends_day'],native_limit_seconds=20);r['binding']=H(json.dumps({k:r[k]for k in('material','sources','packets','host')}|{'executable':b['executable_sha256']},sort_keys=True).encode());atomic_json(out/'APPLICATION.json',r);return r
 
 
 def verify(bundle):

@@ -1,14 +1,14 @@
 """Current-source successor guard; literal predecessor owners, no projections."""
 import functools,importlib.util,os,subprocess
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2];BASE='3f34757c7009657a755dd26308cf2104c28be655';PRODUCTION_SEAL='e7eb1c2aaca232f206ce9b5ad13ced28a813c932'
+ROOT=Path(__file__).resolve().parents[2];BASE='458cfb47f9f6216e896d106b9de1db6ba011d61e';PRODUCTION_SEAL='e7eb1c2aaca232f206ce9b5ad13ced28a813c932'
 PRODUCTION={'app/hybrid_water/macro_crop09.f90','app/hybrid_water/macro_crop09.py','app/hybrid_water/macro_crop09_run.py','app/hybrid_water/macro_crop09_build.py','src/adapter/mod_fmr_macropore_public_input08.f90'}
 LAUNCH='tools/solute/run_water.py';FCI='.github/workflows/fci-canonical.yml';PUB='tests/nomacro_drainage/frost_publication_scope.py'
 LAUNCH_HOOK="""if __name__ == '__main__' and '--macro-v5-crop-project' in sys.argv:
     from macro_crop09 import main as macro_crop09_main
     raise SystemExit(macro_crop09_main(sys.argv[1:]))
 """
-FCI_OLD='          if [[ -f tests/nomacro_energy46/verify.py ]]; then'
+FCI_OLD='          if [[ -f tests/release_consolidation01/verify.py ]]; then'
 FCI_HOOK='''          if [[ -f tests/macro_crop09/verify.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
             python3 -B tests/macro_crop09/verify.py --output "$RUNNER_TEMP/modular-feedback/macro-crop09.json"
