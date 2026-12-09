@@ -1,0 +1,14 @@
+{
+  "status": "NEW_CALLER_COMPILED_LINK_REFUSED_NO_MODEL",
+  "actual_build_source": "94d4b811c07d62922a4f9206c874756d48bdd613",
+  "caller_compiler_invocations": 1,
+  "link_invocations": 1,
+  "model_executions": 0,
+  "reason": "The retained B43 observer.o exports the phase43 encoder; the first caller selected the older phase40 module interface. Link rejection identified the mismatch before execution.",
+  "correction": "Use the actual unchanged phase43 save/initial_packet exports and matching module/source inventory. Check defined object symbols before linking.",
+  "primitive_or_module48_object_changed": false,
+  "control_matrix_or_physics_changed": false,
+  "qualified": false,
+  "raw_logs_preserved_until_central_custody": true,
+  "excluded_pair_actual_selections": 0
+}
