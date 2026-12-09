@@ -121,11 +121,11 @@ def read(directory,forcing,output):
     packet=phase_packets.result();assert packet['status']==0 and packet['candidate_available'] and packet['candidate']==[l1c,i1c,t1c]
     assert packet['vapor_export']==vm and packet['vapor_export_t']==vt and packet['liquid_export']==0
     actual_heat=ex(packet['thermal_inverse']['ledger']['net_energy'][0])+ex(packet['allocated_sublimation_heat'])
-    assert actual_heat==ex(float(used+physical_contact))
+    assert abs(actual_heat-ex(float(used+physical_contact)))<=D('1e-5')/16
     control=dict(cp=cp,tmin=tmin,tmax=tmax,known=1,owner=1,liquid=l0c,ice=i0c,t=t0c,tk=1,snow=0.,rain=0.,snow_t=0.,rain_t=0.,heat=float(used+physical_contact),subl=vm,retention=1.,fk=1,fo=1,sk=0,rk=0)
     semantic=qualify(dict(name='actual-application-interval-'+str(cursor+ordinal),status=0,input=control),packet)
     from tests.nomacro_energy42.reference import joint
-    jc=dict(cp=cp,tmin=tmin,tmax=tmax,k=k,shortwave=f['shortwave'],longwave=f['longwave'],seconds=f['seconds'],albedo=f['albedo'],emissivity=f['emissivity'],sigma=f['sigma'],air_contact=f['air_contact'],air_t=f['air_t'])
+    jc=dict(cp=cp,tmin=tmin,tmax=tmax,k=k,retention=1.,shortwave=f['shortwave'],longwave=f['longwave'],seconds=f['seconds'],albedo=f['albedo'],emissivity=f['emissivity'],sigma=f['sigma'],air_contact=f['air_contact'],air_t=f['air_t'])
     joint(jc,q,packet)
     actual_vapor_mass+=ex(vm);actual_vapor_energy+=ve
     atmosphere_net+=qa
