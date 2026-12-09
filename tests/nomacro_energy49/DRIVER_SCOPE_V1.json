@@ -1,0 +1,58 @@
+{
+  "original_driver_source": "7bb388648b9f44b33da4c938d23cc712e7bf02b8",
+  "original_driver_path": "tests/nomacro_energy48/driver.f90",
+  "original_driver_sha256": "ab6e4115ed26852a19ac48ab6043eba7275d5bf456ec98d6c9a7fc9633ba834f",
+  "new_driver_sha256": "ac1bce3e3ac77ea94d10212c8f7ea9dc212c79a333ca1d44a649068080c92f55",
+  "anchored_changes": [
+    {
+      "old": "integer::soil_unit,role_unit,forcing_unit,ordinal=0,phase_serial=0,u,receiver_known",
+      "new": "integer::soil_unit,role_unit,forcing_unit,ordinal=0,phase_serial=0,u,receiver_known,receiver_owner"
+    },
+    {
+      "old": "phase_liquid_soil49_receiver_t(.true.,TLS49_SOIL_TOP_LIQUID)",
+      "new": "phase_liquid_soil49_receiver_t(.true.,TLS49_SOIL_TOP_LIQUID,.001d0,'LABELLED_INTERNAL_SOIL49')"
+    },
+    {
+      "old": "receiver_known,receiver%kind\n",
+      "new": "receiver_known,receiver%kind,receiver%expected_export_kg_m2,receiver_owner\n"
+    },
+    {
+      "old": "  receiver%available=receiver_known==1",
+      "new": "  receiver%available=receiver_known==1;receiver%owner=''\n  if(receiver_owner==1)receiver%owner='LABELLED_INTERNAL_SOIL49'"
+    },
+    {
+      "old": "if(stage==0.or.stage==3)serial=0",
+      "new": "if(stage==0.or.stage==3.or.stage==4)serial=0"
+    },
+    {
+      "old": "if(stage==2.or.stage==3)then",
+      "new": "if(stage==2.or.stage==3.or.stage==4)then"
+    },
+    {
+      "old": "    result%phase_heat_used_j_m2,result%phase_source_closure_j_m2",
+      "new": "    result%phase_heat_used_j_m2,result%phase_source_closure_j_m2\n   write(*,'(a,2(1x,es26.17e3),2(1x,es52.35e4))')'TRANSFER49',result%soil_liquid_receive_energy_j_m2, &\n    result%combined_exterior_energy_j_m2,result%internal_mass_residual_kg_m2,result%internal_enthalpy_residual_j_m2"
+    },
+    {
+      "old": "   final_request=r;final_request%contact(1)=k;",
+      "new": "   final_request=r;final_request%water_boundary_t(1)=result%phase%liquid_export_t;final_request%water_boundary_available(1)=.true.\n   final_request%contact(1)=k;"
+    },
+    {
+      "old": "  if(which==8)q%water1=q%water0+1.e-14_real64\n  if(which==9)q%water_face(1)=.01d0",
+      "new": "  q%water_face(1)=.0001d0;q%water1(1)=q%water0(1)+q%water_face(1)/q%dz(1)\n  q%water_boundary_available(1)=.false.;q%water_boundary_t(1)=0d0\n  if(which==1)then\n   q%water_face(1)=.00008d0;q%water1(1)=q%water0(1)+q%water_face(1)/q%dz(1)\n  endif\n  if(which==4)q%water_face(1)=q%water_face(1)+1.d-11\n  if(which==5)q%water_boundary_available(1)=.true.\n  if(which==6)q%water1=q%water0+1.e-14_real64\n  if(which==7)then\n   q%water_face(1)=.1d0;q%water1(1)=q%water0(1)+q%water_face(1)/q%dz(1)\n  endif"
+    },
+    {
+      "old": "   transfer(q%water_residual_kg_m2,[0_int64],2), &",
+      "new": "   transfer(q%water_residual_kg_m2,[0_int64],2), &\n   transfer([q%internal_mass_residual_kg_m2,q%internal_enthalpy_residual_j_m2],[0_int64],4), &\n   bits([q%soil_liquid_receive_energy_j_m2,q%combined_exterior_energy_j_m2]), &"
+    },
+    {
+      "old": "   merge(1_int64,0_int64,receiver%available),int(receiver%kind,int64)]",
+      "new": "   merge(1_int64,0_int64,receiver%available),int(receiver%kind,int64),bits([receiver%expected_export_kg_m2]),transfer(receiver%owner,[0_int64],16)]"
+    }
+  ],
+  "matrix_sha256": "56741b0d38a1950b2df5d8ac88dea6acb1ab96f9e3a74ea0f68648b8c8b5c207",
+  "all_phase_only_incomplete_roles_recorded": true,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
