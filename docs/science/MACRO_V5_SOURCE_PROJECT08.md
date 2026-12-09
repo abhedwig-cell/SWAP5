@@ -1,6 +1,7 @@
 # Source-bound normalized macropore water projects
 
-Status: Windows/Ubuntu O0/O2 qualified candidate, canonical admission pending.
+Status: Windows/Ubuntu O0/O2 qualified normalized water profile, admitted by
+PR1963 at canonical4e5937265988a64462b99734d8d0310acafc3754.
 Qualification and admission authority:
 integration/macro-project08/STATUS.json and CONTRACT.md. This interface is
 independent of Andelst dimensions; it is not an arbitrary legacy SWP converter
@@ -68,3 +69,10 @@ this is configuration verification, not field data. A second authentic complete
 case, source-specific coefficient derivation and full legacy crop/weather
 translation remain open. The old optional Andelst project and default/nonmacro
 launcher branches keep their separate existing contracts.
+
+A complete runnable example is
+`integration/macro-project08/example/project.json` in the repository. Its five
+source files are byte-identical to the actual qualified manufactured context;
+keep them together. From the repository root, replace the example input in the
+build command with this path. Build/run output must remain outside the repository.
+The example is not an authentic second field case.
