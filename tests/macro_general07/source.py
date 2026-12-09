@@ -13,7 +13,7 @@ FCI_HOOK='''          if [[ -f tests/macro_general07/verify.py ]]; then
             python3 -B tests/macro_general07/verify.py --output "$RUNNER_TEMP/modular-feedback/macro-general07.json"
           el'''
 FCI_OLD='''          if [[ -f tests/nomacro_energy43/verify.py ]]; then'''
-FCI_ARTIFACT='              ${{ runner.temp }}/modular-feedback/macro-general07.json\n'
+FCI_ARTIFACT='            ${{ runner.temp }}/modular-feedback/macro-general07.json\n'
 PUB_HOOK='''    if (Path(__file__).resolve().parents[2]/'tests/macro_general07/verify.py').exists():
         import importlib.util
         path=Path(__file__).resolve().parents[2]/'tests/macro_general07/verify.py'
