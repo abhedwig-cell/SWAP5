@@ -17,7 +17,7 @@ def convert(body):
  count=i4();v.extend(words(take(count*8)));assert p==len(body);assert len(v)>96
  return v,identity.decode(),struct.unpack('<d',clock)[0]
 def emit(probe,retained,output):
- scope=check();result=json.loads((probe.parent/'OWNER_O0_INDEPENDENT_V1.json').read_bytes());assert result['all_published_owned_state_cache_bytes_exact'] and result['valid_retry_without_owned_restore_exact'] and result['complete_actual_observed_parent_trace_byte_exact'];output.mkdir(exist_ok=False);(output/'INPUT.dat').write_bytes((retained/'inputs-v1/INPUT.dat').read_bytes());rows=[];cases=[];identity=None
+ scope=check();result_path=probe/'INDEPENDENT.json';result=json.loads((result_path if result_path.exists() else probe.parent/'OWNER_O0_INDEPENDENT_V1.json').read_bytes());assert result['all_published_owned_state_cache_bytes_exact'] and result['valid_retry_without_owned_restore_exact'] and result['complete_actual_observed_parent_trace_byte_exact'];output.mkdir(exist_ok=False);(output/'INPUT.dat').write_bytes((retained/'inputs-v1/INPUT.dat').read_bytes());rows=[];cases=[];identity=None
  def add(name,v,clock,status,source=None):
   path=output/(name+'.words');b=struct.pack('<'+'q'*len(v),*v);path.write_bytes(b);rows.append(f'{name} {status} {clock:.17e} {len(v)}');cases.append(dict(name=name,expected_status=status,expected_clock=clock,words_sha256=H(b),words=len(v),original_snapshot=source,old_model_executions=0))
  baseline=None;base_clock=None

@@ -1,0 +1,54 @@
+name: Nonmacro Energy47 actual water bare full energy native cold rollback
+on:
+  push:
+    branches: [codex/nomacro-energy47-science]
+permissions:
+  contents: read
+concurrency:
+  group: energy47-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /reference/
+            /tests/
+            /integration/nomacro-energy47/
+            /.github/workflows/nomacro-energy47.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Native compiler availability
+        shell: bash
+        run: gfortran --version
+      - name: Exact current baseline and retained original compiler and scientific evidence
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 3f34757c7009657a755dd26308cf2104c28be655 3996f1865117766ff2d76e780257305257b1abbb 6e9a5b4451a2799309b4a2f3b764a9bc53962b65 9dd0cd23cf90d73781babdc4c97607f5c39ec5d4 bfbc097e450ef717e86bd18707116e056f74c236 fd1cb3b01c0b754f25a10cc3c88e151b490b3db8 eb9567d4239ab544c697599d85f87dfe25511716 070057a109ee79c2a8a98cc34e103db7f87c802b 8539a2462579f317f682fd06612713daddde7133 9a801a7e0fcb687f9c561612b8551f6c002a53a1
+      - name: Current actual-water energy native and true same-worker refusal
+        shell: bash
+        run: python -B tests/nomacro_energy47/portable.py --opt ${{ matrix.opt }} --output "${{ runner.temp }}/energy47"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ENERGY47-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/energy47
+          compression-level: 9
+          if-no-files-found: error
