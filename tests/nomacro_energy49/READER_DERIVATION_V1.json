@@ -1,0 +1,75 @@
+{
+  "files": [
+    {
+      "anchored_patches": [
+        {
+          "after": "from tests.nomacro_energy49.source import check",
+          "before": "from tests.nomacro_energy48.source import check"
+        },
+        {
+          "after": "from tests.nomacro_energy49.generate_codecs import schema49\nTYPES=schema49()",
+          "before": "from tests.nomacro_energy48.generate_phase_codec import TYPES"
+        },
+        {
+          "after": "execution['actual_reported_cases']==10",
+          "before": "execution['actual_reported_cases']==9"
+        },
+        {
+          "after": "inter=next(lines).split();transfer=next(lines).split();assert transfer[0]=='TRANSFER49';joint=next(lines).split()",
+          "before": "inter=next(lines).split();joint=next(lines).split()"
+        },
+        {
+          "after": "internal_receiver_validated=inter[3]=='T'",
+          "before": "external_receiver_validated=inter[3]=='T'"
+        },
+        {
+          "after": "phase_source_closure_j_m2=inter[8],internal_mass_residual_kg_m2=transfer[3],internal_enthalpy_residual_j_m2=transfer[4],soil_liquid_receive_energy_j_m2=float(transfer[1]),combined_exterior_energy_j_m2=float(transfer[2]),soil=s",
+          "before": "phase_source_closure_j_m2=inter[8],soil=s"
+        }
+      ],
+      "name": "cache_fixture.py",
+      "new_sha256": "4a25082b4a2c1db1ed0255f6a00d8ea233e0f7b8148fa30d03d567212cf836a0",
+      "old_sha256": "0440c42fd07197bd4e663ce40a34cf12ea840a6f63fa05c27599d470415ded1b"
+    },
+    {
+      "anchored_patches": [],
+      "name": "run_cache.py",
+      "new_sha256": "65fd8387f789c2ada823527e44f7d9cd408afa19c088a459f974959e3b7a1340",
+      "old_sha256": "a43dceb798c17b47bcf749a19ddd0f950fd02cfd4ecfcaa361b8effbbbb3fff1"
+    },
+    {
+      "anchored_patches": [
+        {
+          "after": "from tests.nomacro_energy49.source import check,git",
+          "before": "from tests.nomacro_energy48.source import check,git"
+        },
+        {
+          "after": "prior['negative_cases']==8",
+          "before": "prior['negative_cases']==7"
+        },
+        {
+          "after": "actual['contact_available'][0]=True;actual['water_boundary_t'][0]=float(ts);actual['water_boundary_available'][0]=True;qa,parts=atmosphere(a,ts)",
+          "before": "actual['contact_available'][0]=True;qa,parts=atmosphere(a,ts)"
+        },
+        {
+          "after": "received=EX(q['water_cp'])*EX(q['water_face'][0])*ts;outer=exterior(actual,soil['temperature'])-received+(qa-vapor)/10000",
+          "before": "outer=exterior(q,soil['temperature'])+(qa-vapor-drain)/10000"
+        },
+        {
+          "after": "wx=10*(-EX(q['water_face'][-1])+sum((EX(i)-EX(o)for i,o in zip(q['water_in'],q['water_out'])),D(0)))-EX(phase['vapor_export'])",
+          "before": "wx=-EX(phase['liquid_export'])-EX(phase['vapor_export'])"
+        },
+        {
+          "after": "['ACTUAL_REFUSAL','4924','4704','4504','2','F']",
+          "before": "['ACTUAL_REFUSAL','4824','4704','4504','2','F']"
+        }
+      ],
+      "name": "read_owned.py",
+      "new_sha256": "734a4399b275777e5a5484a1761d42f97c9af06ca1e10fdaeb5eca319554eb3a",
+      "old_sha256": "14246674d0bfad68d3ac13dda0d30fd060840ef7f9fe377a4c75c00ce3c7aee9"
+    }
+  ],
+  "model_calls": 0,
+  "qualified": false,
+  "schema": "ENERGY49_EXPLICIT_INDEPENDENT_READER_DERIVATION_V1"
+}

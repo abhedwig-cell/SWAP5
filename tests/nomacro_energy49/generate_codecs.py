@@ -4,12 +4,16 @@ ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tests.nomacro_energy48.generate_phase_codec import TYPES,declared
 H=lambda b:hashlib.sha256(b).hexdigest()
 
-def generate():
+def schema49():
  types=copy.deepcopy(TYPES)
  types['request'][2][:]=[(name,('l',2,['3','2'])if name=='inventory_known'else kind)for name,kind in types['request'][2]]
  typ,path,schema=types['cache'];renames={'external_receiver_validated':'internal_receiver_validated','external_phase_energy_j_m2':'phase_boundary_energy_j_m2','external_soil_energy_j_m2':'soil_boundary_energy_j_m2'}
  schema[:]=[(renames.get(name,name),kind)for name,kind in schema]+[('internal_mass_residual_kg_m2','q'),('internal_enthalpy_residual_j_m2','q'),('soil_liquid_receive_energy_j_m2','d'),('combined_exterior_energy_j_m2','d')]
  types['cache']=('terminal_liquid_soil49_result_t','src/process/mod_terminal_liquid_soil49.f90',schema)
+ return types
+
+def generate():
+ types=schema49()
  coverage={}
  for key,(typ,path,schema)in types.items():
   actual=declared(path,typ);expected=[n for n,_ in schema];assert len(expected)==len(set(expected))and set(expected)==set(actual),(typ,set(actual)-set(expected),set(expected)-set(actual));coverage[key]=dict(type=typ,source=path,all_declared_components=sorted(actual),all_components_serialized=True)
