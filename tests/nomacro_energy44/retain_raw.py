@@ -31,11 +31,18 @@ def retain(audit,local):
   aid=str(q['id']);b=(audit/'http'/(aid+'.zip')).read_bytes();assert H(b)==q['digest'].split(':')[1] and len(b)==q['size_in_bytes'];container='native-main/'+aid+'.zip';members[container]=b;z=zipfile.ZipFile(io.BytesIO(b));assert z.testzip() is None;containers[container]=z
   for n in z.namelist():
    if not n.endswith('/'):nested.setdefault(H(z.read(n)),[]).append((container,n))
-  folder=audit/('inspection-'+aid+'-v1');r=json.loads((folder/'RESULT.json').read_bytes());assert r['actual_reader_source']==READER and r['original_scientific_source']==SCI
-  contexts[aid]=(r['compiler_sha256'],r['optimization']);members['read-main/'+aid+'/RESULT.json']=(folder/'RESULT.json').read_bytes()
-  for p in ['app/soil_energy43/runtime.f90','src/process/mod_open_atmosphere_phase_soil42.f90','src/process/mod_soil_energy08.f90','src/process/mod_phase_energy13.f90','src/process/mod_pure_water_phase31.f90','src/process/mod_open_water_phase33.f90','src/process/mod_atmosphere_phase_soil39.f90','tests/nomacro_energy43/observer.f90','tests/nomacro_energy44/driver.f90','tests/nomacro_energy44/test_helpers.f90','reference/soil-energy08/oracle.py','tests/nomacro_energy13/oracle.py','tests/nomacro_energy39/reference.py']:
+  folder=audit/('inspection-'+aid+'-v1');result=json.loads((folder/'RESULT.json').read_bytes());assert result['actual_reader_source']==READER and result['original_scientific_source']==SCI
+  contexts[aid]=(result['compiler_sha256'],result['optimization']);members['read-main/'+aid+'/RESULT.json']=(folder/'RESULT.json').read_bytes()
+  members['read-main/'+aid+'/independent/FRESH_INDEPENDENT.json']=(folder/'FRESH_INDEPENDENT.json').read_bytes()
+ assert len(set(contexts.values()))==4
+ for name in ['CONTRACT_PROSPECTIVE.md','DRAFT_STATIC_PREFLIGHT.json','READER_MAXIMUM_SCOPE_V1.json','RAW_RETAINER_SOURCE_PREFLIGHT_REFUSAL_V1.json']:
+  members['original-local-roles/'+name]=(audit/name).read_bytes()
+ for folder,prefix in [('tests/nomacro_energy44','method'),('integration/nomacro-energy44','contract')]:
+  for p in (ROOT/folder).iterdir():
+   if p.is_file():members[prefix+'/'+p.name]=p.read_bytes()
+ for p in ['app/soil_energy43/runtime.f90','src/process/mod_open_atmosphere_phase_soil42.f90','src/process/mod_soil_energy08.f90','src/process/mod_phase_energy13.f90','src/process/mod_pure_water_phase31.f90','src/process/mod_open_water_phase33.f90','src/process/mod_atmosphere_phase_soil39.f90','tests/nomacro_energy43/observer.f90','tests/nomacro_energy44/driver.f90','tests/nomacro_energy44/test_helpers.f90','reference/soil-energy08/oracle.py','tests/nomacro_energy13/oracle.py','tests/nomacro_energy39/reference.py']:
   b=(ROOT/p).read_bytes();assert b.replace(b'\r\n',b'\n')==git('cat-file','blob',SCI+':'+p);members['source/'+p]=b
- current,cm=packed(members,dict(schema='SWAP5_ENERGY44_ORIGINAL_NATIVE_OPEN_FLUX_RADIATIVE_PHASE_SOIL_FULL_MASS_ENERGY_V1',main_scientific_source=SCI,main_scientific_run=48282448237,independent_reader=READER,original_main_job_roles_preserved=True,original_local_reader_reporting_refusal_and_source_only_preflight_roles_preserved=True,original_primary_periods_repeated=0,actual_native_three_TEST_compile_link_commands_and_91_retained_products_preserved=True,actual_local_two_TEST_units_and_link_preserved=True,prior_E43_invalid_control_retained_only_in_its_actual_predecessor_archive=True,maximum_reporting_scope_refinement_preserved_without_physics_change=True,actual_storage_source=git('rev-parse','HEAD').decode().strip(),whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',excluded_pair_actual_selections=0))
+ current,cm=packed(members,dict(schema='SWAP5_ENERGY44_ORIGINAL_NATIVE_NONZERO_VAPOR_PENDING_MASS_ENERGY_COMPLETE_CACHE_ROLLBACK_V1',main_scientific_source=SCI,main_scientific_run=48282448237,independent_reader=READER,original_main_job_roles_preserved=True,original_local_reporting_and_source_only_preflight_roles_preserved=True,original_primary_periods_repeated=0,actual_three_TEST_compile_link_commands_and_91_retained_products_preserved=True,actual_storage_source=git('rev-parse','HEAD').decode().strip(),whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',excluded_pair_actual_selections=0))
  archives={key:external(s) for key,s in EXTERNAL.items()};external_locations={}
  for key,z in archives.items():
   for n in z.namelist():
