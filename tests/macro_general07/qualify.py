@@ -32,7 +32,7 @@ def qualify(output):
     evidence, commit = load_evidence()
     actual, record_counts, maximum_residual = [], {}, 0.0
     semantic_native, semantic_material = None, None
-    independent_counts = {}
+    independent_counts, independent_ledgers, whole_period = {}, [], {}
     for opt in ('O0', 'O2'):
         ub = evidence.read('evidence/ubuntu481-'+opt+'/artifact.zip')
         with zipfile.ZipFile(io.BytesIO(ub)) as ubuntu:
@@ -51,6 +51,7 @@ def qualify(output):
                     rows = [json.loads(s) for s in ubuntu.read('macro-release06-evidence/public-run/daily.jsonl').splitlines()]
                 material = material_from_source_packet(packet)
                 assert len(rows) == 481
+                ins, outs, origin, last = [], [], None, None
                 for day, row in enumerate(rows, 1):
                     before_body = read(f'day-{day:04d}/native.bin-initial.bin')
                     body = read(f'day-{day:04d}/native.bin')
@@ -62,10 +63,15 @@ def qualify(output):
                     residual = math.fsum([state['stock_cm'], -before['stock_cm'], -row['in_cm'], row['out_cm']])
                     assert abs(residual) <= 1e-9
                     maximum_residual = max(maximum_residual, abs(residual))
+                    if origin is None:
+                        origin = before['stock_cm']
+                    ins.append(row['in_cm']); outs.append(row['out_cm']); last = state['stock_cm']
+                    assert abs(math.fsum([last, -origin, -math.fsum(ins), math.fsum(outs)])) <= 1e-9
                     actual.append(dict(host=host, optimization=opt, day=day, sha256=state['sha256']))
                     if semantic_native is None:
                         semantic_native, semantic_material = body, material
                 record_counts[host+'-'+opt] = len(rows)
+                whole_period[host+'-'+opt] = math.fsum([last, -origin, -math.fsum(ins), math.fsum(outs)])
 
                 folder = f'accepted-output-controlsindependent009-{opt}'
                 if host == 'Windows':
@@ -85,6 +91,7 @@ def qualify(output):
                 assert get('cold-final.bin') == get('hot-final.bin')
                 assert set(result['files']) == {'hot-initial.bin', 'hot-checkpoint.bin',
                                                 'hot-final.bin', 'cold-initial.bin', 'cold-final.bin'}
+                observed = {}
                 for name, digest in result['files'].items():
                     body = get(name)
                     assert hashlib.sha256(body).hexdigest() == digest
@@ -97,10 +104,23 @@ def qualify(output):
                     z = tuple(-(i+.5)*dz[i] for i in range(n))
                     material2 = InventoryMaterial(q[3], nd, z, dz, tuple(.05*d for d in dz), result['generated_source_sha256'])
                     state = read_inventory(body, material2)
+                    observed[name] = state
                     assert not state['native_geometry_certified'] and state['stocks_cm'][3] == 0
                     assert not state['restart_imported'] and not state['solver_convergence_verified']
                     actual.append(dict(host=host, optimization=opt, independent_native=name, sha256=digest))
                 independent_counts[host+'-'+opt] = len(result['files'])
+                for command in result['commands']:
+                    if 'INDEPENDENT_APPLICATION_PASS' not in command.get('stdout', ''):
+                        continue
+                    line = next(s for s in command['stdout'].splitlines() if 'INDEPENDENT_APPLICATION_PASS' in s)
+                    fields = line.split(); action = fields[1]; values = list(map(float, fields[2:]))
+                    assert action in ('hot', 'cold') and len(values) == 7
+                    first, last = observed[action+'-initial.bin'], observed[action+'-final.bin']
+                    assert abs(first['stock_cm']-values[0]) <= 1e-12 and abs(last['stock_cm']-values[1]) <= 1e-12
+                    balance = math.fsum([last['stock_cm'], -first['stock_cm'], -values[2], values[3]])
+                    assert abs(balance) <= 1e-9 and values[3] > 0
+                    assert abs(last['stocks_cm'][1]-values[5]) <= 1e-12 and values[6] == 0
+                    independent_ledgers.append(dict(host=host, optimization=opt, action=action, residual_cm=balance))
 
     controls = []
     body, material = semantic_native, semantic_material
@@ -144,6 +164,8 @@ def qualify(output):
                   independent_shape=dict(nodes=2, domains=1, depth_cm=10, static_fraction=.05),
                   independent_is_manufactured_verification_not_field_data=True,
                   maximum_daily_residual_cm=maximum_residual, semantic_controls=controls,
+                  original_initial_whole_period_residual_cm=whole_period,
+                  independent_hot_cold_native_ledger_readback=independent_ledgers,
                   original_native_vectors=actual, compiler_calls=0, native_calls=0,
                   public_project_mapping_qualified=False, second_authentic_field_qualified=False,
                   canonically_admitted=False, complete=True)

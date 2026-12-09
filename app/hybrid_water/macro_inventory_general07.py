@@ -30,13 +30,18 @@ class InventoryMaterial:
     source_sha256: str
 
     def __post_init__(self):
+        # Freeze caller-owned sequences too; frozen dataclass fields alone do
+        # not prevent a caller from later changing a supplied list in place.
+        for name in ('z_cm', 'dz_cm', 'static_macropore_cm'):
+            object.__setattr__(self, name, tuple(getattr(self, name)))
         n = len(self.dz_cm)
         if (type(self.parameter_id) is not int or not 0 < self.parameter_id < 2**63
                 or type(self.domains) is not int or min(n, self.domains) < 1
                 or max(n, self.domains) > MAX_RECORDS or n*self.domains > MAX_RECORDS
                 or len(self.z_cm) != n or len(self.static_macropore_cm) != n):
             raise ValueError('Invalid explicit material dimensions/identity')
-        if not isinstance(self.source_sha256, str) or len(self.source_sha256) != 64:
+        if (not isinstance(self.source_sha256, str) or len(self.source_sha256) != 64
+                or any(c not in '0123456789abcdefABCDEF' for c in self.source_sha256)):
             raise ValueError('Original material source hash required')
         try:
             bytes.fromhex(self.source_sha256)
