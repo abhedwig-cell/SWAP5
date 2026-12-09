@@ -17,7 +17,7 @@ def emit(output):
  inverse=new
  for before,after in reversed(edits):assert inverse.count(after)==1;inverse=inverse.replace(after,before,1)
  assert inverse==old
- (output/'runtime-test38.f90').write_text(new)
+ (output/'runtime-test38.f90').write_bytes(new.encode())
  proof=dict(actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),original_path='app/soil_energy37/runtime.f90',original_sha256=H(old.encode()),instrumented_sha256=H(new.encode()),exact_textual_inverse=True,edits=[dict(original=a,instrumented=b) for a,b in edits],production_source_unchanged=True,explicit_TEST_binary_not_original_release=True,compiler_executions=0,model_executions=0)
  (output/'INSTRUMENTATION_INVERSE.json').write_text(json.dumps(proof,indent=2)+'\n');return proof
 if __name__=='__main__':
