@@ -23,8 +23,8 @@ def build(previous,contact,provider,emission,case,output,opt):
   raw=archive('9e75b04eb5dc7dbec03b2077ffe04108169cbbf6','integration/nomacro-energy34/RAW/ENERGY34_CURRENT_RAW_V1.zip','fb2445b89230aa24c29ab637b5193ab6620be86dc9e6469361d497b021578c92')
   native=zipfile.ZipFile(io.BytesIO(raw.read('native-main/'+PINS[(pin,old['optimization'])]+'.zip')));assert native.testzip() is None;body=native.read('build/BUILD.json')
  assert H(body)==target;origin=json.loads(body);assert origin['compiler_sha256']==pin
- numerical=set(old['objects'])-{'runtime.o','swap.o','swap_main.o','macropore.o','original_temperature35.o','observer.o','hybrid_age_output_state.o'}
- assert len(numerical)==83
+ numerical=set(old['objects'])-{'runtime.o','swap.o','swap_main.o','macropore.o','original_temperature35.o','observer.o','hybrid_age_output_state.o','integral.o'}
+ assert len(numerical)==82
  for name in numerical:assert old['objects'][name]==origin['objects'][name]
  cmeta=json.loads((contact/'BUILD.json').read_bytes());assert cmeta['compiler_sha256']==pin and cmeta['optimization']==opt
  for name in ['mod_soil_energy08.mod','mod_pure_water_phase31.mod']:assert (previous/name).read_bytes()==(contact/name).read_bytes()
@@ -35,7 +35,7 @@ def build(previous,contact,provider,emission,case,output,opt):
  assert emitted['compiler_executions']==emitted['model_executions']==0;output.mkdir(exist_ok=False)
  for p in previous.glob('*.mod'):shutil.copyfile(p,output/p.name)
  shutil.copyfile(contact/'mod_phase_soil_contact32.mod',output/'mod_phase_soil_contact32.mod')
- reused={};objects={};excluded={'runtime.o','swap.o','swap_main.o','macropore.o','original_temperature35.o','observer.o','hybrid_age_output_state.o'}
+ reused={};objects={};excluded={'runtime.o','swap.o','swap_main.o','macropore.o','original_temperature35.o','observer.o','hybrid_age_output_state.o','integral.o'}
  for name,sha in old['objects'].items():
   p=previous/name;assert H(p.read_bytes())==sha
   if name in excluded:continue
@@ -56,10 +56,10 @@ def build(previous,contact,provider,emission,case,output,opt):
  assert len(re.findall(pattern,before))==len(re.findall(pattern,after))==1
  assert re.sub(pattern,'EXPLICIT_CASE_ORIGIN',before)==re.sub(pattern,'EXPLICIT_CASE_ORIGIN',after)
  for p in emission.glob('*.f90'):
-  if p.name!='hybrid_age_output_state.f90':assert b'original_output_start_clock' not in p.read_bytes()
+  if p.name not in ['hybrid_age_output_state.f90','integral.f90']:assert b'original_output_start_clock' not in p.read_bytes()
  shutil.copytree(case,output/'producer-case')
  paths=['app/soil_energy36/runtime.f90','tests/nomacro_energy36/observer.f90','tests/nomacro_energy36/build.py','tests/nomacro_energy36/emit.py','tests/nomacro_energy36/prepare.py','tests/nomacro_energy36/application.py']
- meta=dict(status='BEFORE_COMPILE_NEW_RESOLVED_PHASE_SOIL_CONTACT_APPLICATION',actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),compiler_sha256=pin,optimization=opt,changed_owner_optimization=opt,retained_baseline_optimization=old['optimization'],retained_E30_optimization=old.get('retained_E30_optimization',old['optimization']),retained_baseline_has_different_optimization=old['optimization']!=opt or old.get('retained_E30_optimization',old['optimization'])!=opt,sources={p:H((ROOT/p).read_bytes()) for p in paths},input_inventory=dict(inputs.inventory(case)),generated={p.name:H(p.read_bytes()) for p in output.glob('*.f90')},generated_normalized_closure=emitted['generated_closure'],original_E35_BUILD_sha256=H((previous/'BUILD.json').read_bytes()),original_E35_actual_source=old['actual_source'],resolved_E34_numerical_origin_BUILD_sha256=H(body),original_E32_BUILD_sha256=H((contact/'BUILD.json').read_bytes()),original_E32_actual_compiled_source=cmeta['actual_source'],reused_objects=reused,exact_E13_module_interface_sha256=H((previous/'mod_phase_energy13.mod').read_bytes()),restart_publisher=old['restart_publisher'],runtime_sources=old['runtime_sources'],generation_provider_path=str(provider.resolve()),generation_provider_prepared_sha256=H((provider/'PREPARED.json').read_bytes()),old_qualified_periods_repeated=0,original_provider_recompiled=False,original_kernel_recompiled=False,old_numerical_phase_units_recompiled=False,whole_SWAP_energy_qualified=False)
+ meta=dict(status='BEFORE_COMPILE_NEW_RESOLVED_PHASE_SOIL_CONTACT_APPLICATION',actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),compiler_sha256=pin,optimization=opt,changed_owner_optimization=opt,retained_baseline_optimization=old['optimization'],retained_E30_optimization=old.get('retained_E30_optimization',old['optimization']),retained_baseline_has_different_optimization=old['optimization']!=opt or old.get('retained_E30_optimization',old['optimization'])!=opt,sources={p:H((ROOT/p).read_bytes()) for p in paths},input_inventory=dict(inputs.inventory(case)),generated={p.name:H(p.read_bytes()) for p in output.glob('*.f90')},generated_normalized_closure=emitted['generated_closure'],original_E35_BUILD_sha256=H((previous/'BUILD.json').read_bytes()),original_E35_actual_source=old['actual_source'],resolved_E34_numerical_origin_BUILD_sha256=H(body),original_E32_BUILD_sha256=H((contact/'BUILD.json').read_bytes()),original_E32_actual_compiled_source=cmeta['actual_source'],reused_objects=reused,exact_E13_module_interface_sha256=H((previous/'mod_phase_energy13.mod').read_bytes()),restart_publisher=old['restart_publisher'],runtime_sources=old['runtime_sources'],generation_provider_path=str(provider.resolve()),generation_provider_prepared_sha256=H((provider/'PREPARED.json').read_bytes()),old_qualified_periods_repeated=0,original_provider_recompiled=True,recompiled_provider_units=['integral.f90'],original_B1_numerical_bodies_recompiled=False,original_kernel_recompiled=False,old_numerical_phase_units_recompiled=False,whole_SWAP_energy_qualified=False)
  (output/'BEFORE_COMPILE.json').write_text(json.dumps(meta,indent=2)+'\n');commands=[]
  def command(cmd,label):
   commands.append(list(map(str,cmd)));q=subprocess.run(cmd,cwd=output,capture_output=True,timeout=60)
@@ -70,12 +70,12 @@ def build(previous,contact,provider,emission,case,output,opt):
  donor=[('-'+opt) if x=='-'+old['optimization'] else x for x in donor]
  for source,name in [('tests/nomacro_energy36/observer.f90','observer'),('app/soil_energy36/runtime.f90','runtime')]:
   command([str(compiler),*flags,*inc,'-c',str(ROOT/source),'-o',str(output/(name+'.o'))],name);objects[name+'.o']=output/(name+'.o')
- for name in ('hybrid_age_output_state.f90','macropore.f90','swap.f90','swap_main.f90','original_temperature36.f90'):
+ for name in ('hybrid_age_output_state.f90','integral.f90','macropore.f90','swap.f90','swap_main.f90','original_temperature36.f90'):
   command([str(compiler),*donor,*inc,'-c',str(output/name)],pathlib.Path(name).stem);objects[pathlib.Path(name).stem+'.o']=output/(pathlib.Path(name).stem+'.o')
  exe=host.executable(output,'energy36-donor');command([str(compiler),'-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature','-o',str(exe),*map(str,objects.values()),str(provider/'build/ttutil-obj/libttutil.a')],'link')
  kernel=host.executable(previous,'day_kernel');shutil.copy2(kernel,output/kernel.name);publisher=previous/('restart_publish.dll' if sys.platform=='win32' else 'restart_publish.so');shutil.copyfile(publisher,output/publisher.name)
  meta.update(status='NEW_RESOLVED_PHASE_SOIL_CONTACT_APPLICATION_LINKED_NOT_MODEL_QUALIFIED',actual_donor_flags=donor,new_owner_flags=flags,objects={n:H(p.read_bytes()) for n,p in objects.items()},donor_sha256=H(exe.read_bytes()),kernel_sha256=H(kernel.read_bytes()),compiler_executions=len(commands),production_model_executions=0,commands=commands)
- assert len(meta['objects'])==91 and len(commands)==8
+ assert len(meta['objects'])==91 and len(commands)==9
  (output/'BUILD.json').write_text(json.dumps(meta,indent=2)+'\n');print({k:meta[k] for k in ['status','actual_source','compiler_executions','production_model_executions']});return meta
 if __name__=='__main__':
  p=argparse.ArgumentParser()
