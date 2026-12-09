@@ -305,7 +305,7 @@ module mod_open_snow_energy43
   endif
   f=daily_atmosphere
   f%shortwave_j_m2=f%shortwave_j_m2*dt;f%longwave_down_j_m2=f%longwave_down_j_m2*dt
-  f%duration_seconds=86430d0*dt;f%air_contact_j_m2_K=f%air_contact_j_m2_K*dt;f%air_temperature_c=tav
+  f%duration_seconds=86400d0*dt;f%air_contact_j_m2_K=f%air_contact_j_m2_K*dt;f%air_temperature_c=tav
   ! Refused prospective work cannot erase the last published pending cache.
   of=open_water33_forcing_t()
   of%heat=0d0;of%snow=0d0;of%rain=0d0;of%sublimation=(10d0*sublimation_rate)*dt;of%retention=1d0

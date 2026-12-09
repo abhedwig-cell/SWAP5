@@ -7,14 +7,14 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 def binding_for(bundle,case,forcing,association_work=None,provider=None):
  # Explicit raw-file/calendar binding: internal SWAP Rad may be unavailable.
  cfg=forcing.read_text().splitlines();assert cfg[0]=='ENERGY43_RADIATIVE_OPEN_PHASE_SOIL_V1'
- assert list(map(float,cfg[-2].split()))==[14300000.,25920000.,.8,.98,5.67e-8,432000.]
+ assert list(map(float,cfg[-2].split()))==[14000000.,25920000.,.8,.98,5.67e-8,432000.]
  text=(case/'swap.swp').read_text(encoding='cp1252')
  assert re.search(r'(?m)^\s*TSTART\s*=\s*2002-05-10',text) and re.search(r'(?m)^\s*TEND\s*=\s*2002-05-13',text)
  met=(case/'283.met').read_text(encoding='cp1252');assert 'Solar radiation (kJ m-2)' in met
  raw=[line.split(',') for line in met.splitlines()]
  rows=[r for r in raw if len(r)==12 and r[3]=='2002' and r[2]=='05' and r[1] in ['10','11','12']]
  assert len(rows)==3 and {r[1] for r in rows}=={'10','11','12'}
- assert all(float(r[4])*1000==14300000 and all(float(r[i])==0 for i in [5,6,9,11]) and float(r[10])==.25 for r in rows)
+ assert all(float(r[4])*1000==14000000 and all(float(r[i])==0 for i in [5,6,9,11]) and float(r[10])==.25 for r in rows)
  meta=json.loads((bundle/'BUILD.json').read_bytes());producer=bundle/'producer-case'
  assert dict(inputs.inventory(producer))==meta['input_inventory']
  # Old compiled products retain their actual method/source actor. A later

@@ -43,7 +43,7 @@ def read(directory,forcing,output):
  cp,tmin,tmax=map(float,cfg[5].split());initial_t,retention=map(float,cfg[7].split());assert int(cfg[8])==3
  prescribed={int(s.split()[0]):list(map(float,s.split()[1:])) for s in cfg[9:12]}
  assert prescribed=={d:[0.,0.,0.,1.,1.,1.,0.] for d in [1,2,3]}
- optical=list(map(float,cfg[12].split()));assert optical==[14300000.,25920000.,.8,.98,5.67e-8,432000.]
+ optical=list(map(float,cfg[12].split()));assert optical==[14000000.,25920000.,.8,.98,5.67e-8,432000.]
  phase_packets=OpenStream((directory/'original/energy43-phase-intervals.bin').read_bytes())
  execution=json.loads((directory/'EXECUTION.json').read_bytes());assert execution['status']=='EXECUTED_INDEPENDENT_QUALIFICATION_PENDING'
  data=list(frames(directory/'original/energy08-trace.txt'));contacts=(directory/'original/energy43-contact-steps.txt').read_text().splitlines();assert len(contacts)==len(data);lines=(directory/'original/energy43-days.txt').read_text().splitlines();count_days=execution['end_day']-execution['start_day'];assert len(lines)==3*count_days
@@ -108,7 +108,7 @@ def read(directory,forcing,output):
     physical_contact=-contact_soil*10000
     assert abs(ex(into_phase)-physical_contact)<=4*ex(math.ulp(into_phase))
     from tests.nomacro_energy39.reference import atmosphere
-    f=dict(shortwave=optical[0]*dt,longwave=optical[1]*dt,albedo=optical[2],emissivity=optical[3],sigma=optical[4],air_contact=optical[5]*dt,seconds=86430.*dt,air_t=0.)
+    f=dict(shortwave=optical[0]*dt,longwave=optical[1]*dt,albedo=optical[2],emissivity=optical[3],sigma=optical[4],air_contact=optical[5]*dt,seconds=86400.*dt,air_t=0.)
     qa,parts=atmosphere(f,ex(t1c));used,used_parts=atmosphere(f,ex(contact_t))
     assert max(abs(ex(a)-b) for a,b in zip([s_report,l_report,o_report,h_report],parts))<=D('1e-5')/16
     assert abs(ex(qa_report)-qa)<=D('1e-5')/16 and abs(ex(atmos_law)-(qa-used))<=D('1e-5')/16
