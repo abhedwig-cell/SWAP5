@@ -20,9 +20,9 @@
   "original_backend_bootstrap_compile_exception_seconds": 60,
   "physics_changes": false,
   "budget_changes": false,
-  "selection_revision": 3,
-  "previous_run": 48344514789,
-  "diagnosis": "Input contract now explicitly refuses a declared source window beyond the initial crop day; current Windows O0/O2 actual source, hot/cold and ten refusals pass. Native owner, physics and numerical budgets remain unchanged. The earlier parent-source Ubuntu run retains its own role.",
+  "selection_revision": 4,
+  "previous_run": 48345758785,
+  "diagnosis": "Linux subprocess imported the local select.py helper instead of the standard select module, stopping before compilation. Rename the helper selection_gate.py. Production source, inputs, physics and budgets are unchanged; Windows current source O0/O2 already qualified.",
   "production_seal": "e7eb1c2aaca232f206ce9b5ad13ced28a813c932",
   "bounded_publication_owner": "MACRO-CROP09"
 }

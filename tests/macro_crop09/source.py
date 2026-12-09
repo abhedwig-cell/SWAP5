@@ -30,7 +30,7 @@ FCI_INPUT='''      bounded_macro_crop_input:
 FCI_ENV='          MACRO_CROP_INPUT: ${{ inputs.bounded_macro_crop_input }}\n'
 FCI_PREFLIGHT_OLD='            if [[ "$THERMAL_POLICY" == true ]]; then'
 FCI_PREFLIGHT_NEW='''            if [[ "$MACRO_CROP_INPUT" == true ]]; then
-              python3 -B tests/macro_crop09/select.py "$SWAP5_TEST_SELECTION_RECORD"
+              python3 -B tests/macro_crop09/selection_gate.py "$SWAP5_TEST_SELECTION_RECORD"
             elif [[ "$THERMAL_POLICY" == true ]]; then'''
 
 def unhook_fci(body):
