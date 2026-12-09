@@ -37,7 +37,7 @@ def phase_parents(directory,rec,cache):
     assert stage==2 and ps==0 and p['candidate']==[0,0,0]and not p['temperature_available'];q,r=soils[serial];ts=EX(p['heated'][2]);assert q['water_boundary_t'][0]==q['contact_t'][0]==float(ts)==p['liquid_export_t'];a=dict(zip(['shortwave','longwave','seconds','albedo','emissivity','sigma','air_contact','air_t'],rec['atmos']));qa,_=atmosphere(a,ts);contact=10000*EX(q['contact'][0])*(EX(r['temperature'][0])-ts);closure=EX(heat)-qa-contact
     role='ACTUAL_COMPLETE_LIQUID_SOIL_THERMAL_PARENT';proof['independent_phase_source_closure_J_m2']=str(closure)
     if same(normalize(p),cache['phase'])and r==rec['r']and q==rec['c']:
-     assert abs(closure)<=TARGET;assert 10*EX(q['water_face'][0])-EX(p['liquid_export'])<=MASS;finals.append((np,raw,p))
+     assert abs(closure)<=TARGET;assert abs(10*EX(q['water_face'][0])-EX(p['liquid_export']))<=MASS;finals.append((np,raw,p))
    roles[role]=roles.get(role,0)+1;proofs.append(dict(ordinal=np,stage=stage,status=ps,role=role,independent=proof))
  assert initial is not None and len(finals)==1
  assert [cache[k]for k in ['initial_calls','soil_calls','phase_calls']]==[1,serial,phase_serial]
