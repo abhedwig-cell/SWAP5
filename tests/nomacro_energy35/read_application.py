@@ -69,7 +69,7 @@ def read(directory,forcing,output):
     import math
     from datetime import date
     origin_clock=(date(2002,5,1)-date(1899,12,31)).days
-    endpoint=time+dt;fraction=endpoint-origin_clock
+    endpoint=time+dt;fraction=min(2.,max(0.,endpoint-origin_clock)) # Original AFGEN endpoint hold, no extrapolation
     wanted=5+5*fraction if fraction<=1 else 10-5*(fraction-1)
     assert abs(ex(q['contact_t'][1])-ex(wanted))<=8*ex(math.ulp(wanted)),(time,dt,q['contact_t'][1],wanted)
     bottom_energy+=ex(q['contact'][1])*(ex(q['contact_t'][1])-ex(r['temperature'][-1]))
