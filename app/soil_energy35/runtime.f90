@@ -19,7 +19,7 @@ module mod_open_snow_energy35
   type(open_water33_state_t)::phase
  end type
  type(accepted35_t),save::accepted
- logical,save::configured=.false.,pending=.false.
+ logical,save::configured=.false.,pending=.false.,first_route_cleared=.false.
  character(64),save::binding=''
  real(real64),save::initial_phase_t=0,retention=0
  real(real64),allocatable,save::heats(:),snow_donor(:),rain_donor(:)
@@ -209,7 +209,7 @@ module mod_open_snow_energy35
   else
    if(peva/=0d0)error stop 'E35 empty original surface evaporation not owned'
   endif
-  pending=.true.;elapsed=0;soil_in=0;top_water=0;steps=0;top_energy=0;expected_clock=accepted%clock
+  pending=.true.;first_route_cleared=.true.;elapsed=0;soil_in=0;top_water=0;steps=0;top_energy=0;expected_clock=accepted%clock
   step_water=accepted%water;step_temperature=accepted%temperature
   call physical_stock35(step_water,step_temperature,soil_start)
  end subroutine
@@ -227,8 +227,15 @@ module mod_open_snow_energy35
    error stop 'E35 interval rain forcing changed within declared day'
   if(.not.(accepted%phase%water%ice>0d0.and.swsublim==0))error stop 'E35 interval sublimation receiver unavailable'
   if(min(peva,empreva,epond)<0d0)error stop 'E35 interval demand sign'
-  if(abs(10.0_real128*real(peva,real128)-real(forcing%sublimation,real128))>1e-12_real128) &
-   error stop 'E35 interval original sublimation demand changed'
+  if(first_route_cleared)then
+   ! First route immediately follows snow35, which has already consumed and
+   ! cleared these same actual Meteo3 demands. Later intervals recreate them.
+   if(any([peva,empreva,epond]/=0d0))error stop 'E35 first owned demand not cleared'
+   first_route_cleared=.false.
+  else
+   if(abs(10.0_real128*real(peva,real128)-real(forcing%sublimation,real128))>1e-12_real128) &
+    error stop 'E35 interval original sublimation demand changed'
+  endif
   ! Same ownership as original Snow: remove all alternative receiver demands.
   peva=0d0;empreva=0d0;epond=0d0;nraidt=0d0
  end subroutine
