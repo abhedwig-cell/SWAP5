@@ -10,7 +10,7 @@ def prepare(previous,output):
  before=inventory();assert before==bm['input_inventory'];p=case/'swap.swp';s=p.read_text(encoding='cp1252')
  assert re.search(r'(?m)^\s*SWTILL\s*=\s*0',s)and re.search(r'(?m)^\s*SWMACRO\s*=\s*0',s)
  assert re.search(r'(?m)^\s*SWBOTB\s*=\s*6',s)
- s,n=re.subn(r'(?m)^(\s*SNOWINCO\s*=\s*)[^!\n]+',r'\g<1>200 ',s);assert n==1;p.write_text(s,encoding='cp1252',newline='\n');after=inventory()
+ s,n=re.subn(r'(?m)^(\s*SNOWINCO\s*=\s*)[^!\n]+',r'\g<1>200.0 ',s);assert n==1;p.write_text(s,encoding='cp1252',newline='\n');after=inventory()
  assert set(before)==set(after)and[n for n in before if before[n]!=after[n]]==['swap.swp']
  forcing=output/'energy50.dat';forcing.write_text('ENERGY50_ACTUAL_WATER_PERSISTENT_PHASE_V1\n0\n0 15 15 15 15 15\n15 15\n2\n18000000 25920000 0.15 0.98 5.67e-8 432000 0.01 15\nEXPLICIT_CONTROL_NOT_HISTORICAL_OR_FIELD\n2000 -5 2100 0.015625\n',encoding='ascii',newline='\n')
  emission=output/'emitted';emission.mkdir();generated={};changes={}
