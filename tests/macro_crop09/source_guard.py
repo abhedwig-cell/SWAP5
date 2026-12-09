@@ -4,7 +4,9 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BASE='3f34757c7009657a755dd26308cf2104c28be655'
 def guard():
- env={**os.environ,'GIT_NO_LAZY_FETCH':'1'}
+ env=dict(os.environ)
+ if env.get('GITHUB_ACTIONS')=='true':env.pop('GIT_NO_LAZY_FETCH',None)
+ else:env['GIT_NO_LAZY_FETCH']='1'
  def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT,env=env)
  def old(name):return git('cat-file','blob',BASE+':'+name).decode().replace('\r\n','\n')
  path='src/adapter/mod_fmr_macropore_public_input08.f90';prior=old(path);current=(ROOT/path).read_text()

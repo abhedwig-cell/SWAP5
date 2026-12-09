@@ -19,5 +19,8 @@
   "ordinary_compile_limit_seconds": 20,
   "original_backend_bootstrap_compile_exception_seconds": 60,
   "physics_changes": false,
-  "budget_changes": false
+  "budget_changes": false,
+  "selection_revision": 2,
+  "previous_run": 48342081689,
+  "diagnosis": "First Ubuntu attempt stopped before compilation: source guard disabled lazy loading of the pinned predecessor blob in the isolated filtered Actions clone. Permit it only under GITHUB_ACTIONS; shared local store remains no-lazy-fetch. No model or tolerance change."
 }
