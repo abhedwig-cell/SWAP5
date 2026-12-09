@@ -67,10 +67,16 @@ def qualify(build,out,opt,reuse=None):
  p=bundle/'project.bin';original_packet=p.read_bytes();application=bundle/'APPLICATION.json';original_meta=application.read_bytes();forged=bytearray(original_packet);struct.pack_into('<d',forged,8*11+2*8,123.0);struct.pack_into('<I',forged,len(forged)-4,zlib.crc32(forged[:-4]));p.write_bytes(forged);meta=json.loads(original_meta);meta['packets']['project.bin']=H(forged);meta['binding']=binding(meta);application.write_text(json.dumps(meta,indent=2)+'\n');refuse('CRC-correct-packet-and-forged-binding',lambda:verify_bundle(bundle));p.write_bytes(original_packet);application.write_bytes(original_meta)
  # Malformed complete restart never creates output or invokes the native process.
  with zipfile.ZipFile(out/'hot/accepted-interval-1.zip')as z:native=z.read('native.bin');record=json.loads(z.read('record.json'))
- for label,change in [('wrong-source-binding',lambda d:d.update(binding='0'*64)),('wrong-history-clock',lambda d:d['rows'][0].update(t1_day=.002)),('wrong-cumulative-water',lambda d:d.update(total_in_cm=d['total_in_cm']+1.0))]:
+ for label,change in [('wrong-source-binding',lambda d:d.update(binding='0'*64)),('wrong-history-clock',lambda d:d['rows'][0].update(t1_day=.002)),('wrong-cumulative-water',lambda d:d.update(total_in_cm=d['total_in_cm']+1.0)),('wrong-displayed-cumulative',lambda d:d['rows'][0].update(cumulative_residual_cm=1.0))]:
   bad=copy.deepcopy(record);change(bad);path=out/(label+'.zip')
   with zipfile.ZipFile(path,'x')as z:z.writestr('native.bin',native);z.writestr('record.json',json.dumps(bad))
   target=out/(label+'-output');refuse(label,lambda:run_project(bundle,target,2,path));assert not target.exists()
+ # Native decoder negatives are pre-bootstrap refusals on CRC-correct packets.
+ meta,data,exe=verify_bundle(bundle)
+ for label,word,value in [('native-dimension',2,6),('native-overflow-count',3,2**63-1)]:
+  folder=out/label;folder.mkdir();(folder/'material.bin').write_bytes(data['material']);packet=bytearray(data['controls']);struct.pack_into('<q',packet,word*8,value);struct.pack_into('<I',packet,len(packet)-4,zlib.crc32(packet[:-4]));(folder/'project.bin').write_bytes(packet);prefix=folder/'native';argv=[str(exe),str(folder),str(meta['material']['material_id']),'1',str(prefix),'-']
+  import time
+  start=time.monotonic();q=subprocess.run(argv,capture_output=True,timeout=20,env={**os.environ,'PATH':str(Path(meta['build']['compiler']).parent)+os.pathsep+os.environ.get('PATH','')});seconds=time.monotonic()-start;(folder/'stdout').write_bytes(q.stdout);(folder/'stderr').write_bytes(q.stderr);assert q.returncode!=0 and b'PROJECT_REFUSED'in q.stdout and seconds<=20 and not list(folder.glob('native-*.bin'))and(folder/'project.bin').read_bytes()==packet;negatives.append(dict(label=label,refused=True,seconds=seconds,limit_seconds=20,returncode=q.returncode,argv=argv))
  assert source_hashes=={p.name:H(p.read_bytes())for p in project.parent.iterdir()}
  verify_bundle(bundle)
  for name in('hot','cold'):

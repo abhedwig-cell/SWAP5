@@ -130,7 +130,9 @@ def validate_history(record,data,payload):
   if previous is not None and row['stocks_start_cm']!=previous:raise ValueError('Interrupted stock history')
   if i==0 and math.fsum(row['stocks_start_cm'])!=record['origin_stock_cm']:raise ValueError('Wrong original stock')
   total_in+=row['in_cm'];total_out+=row['out_cm'];previous=row['stocks_end_cm']
-  if abs(math.fsum([*previous,-record['origin_stock_cm'],-total_in,total_out]))>1e-9:raise ValueError('Cumulative water imbalance')
+  cumulative=math.fsum([math.fsum(previous),-record['origin_stock_cm'],-total_in,total_out])
+  interval=math.fsum([math.fsum(previous),-math.fsum(row['stocks_start_cm']),-row['in_cm'],row['out_cm']])
+  if abs(cumulative)>1e-9 or abs(interval)>1e-9 or not finite(row['cumulative_residual_cm'])or row['cumulative_residual_cm']!=cumulative:raise ValueError('Interval/cumulative water or displayed history differs')
  if previous!=state['stocks_cm']or rows[-1]['native_sha256']!=state['sha256']or total_in!=record['total_in_cm']or total_out!=record['total_out_cm']:raise ValueError('Native and cumulative history differ')
 
 
@@ -149,7 +151,7 @@ def run_project(bundle,output,last=None,restart=None):
  if payload is not None:native=output/'imported-native.bin';native.write_bytes(payload)
  def persist():atomic_json(output/'RESULT.json',result)
  def publish_history():
-  atomic_json(output/'accepted-history.json',record)
+  atomic_json(output/'accepted-history.json',json.loads(json.dumps(record,sort_keys=True,allow_nan=False)))
   with(output/'intervals.csv').open('w',newline='')as f:
    writer=csv.writer(f);writer.writerow(('interval','t0_day','t1_day','stock_start_cm','stock_end_cm','in_cm','out_cm','cumulative_residual_cm'))
    for row in record['rows']:writer.writerow((row['interval'],row['t0_day'],row['t1_day'],math.fsum(row['stocks_start_cm']),math.fsum(row['stocks_end_cm']),row['in_cm'],row['out_cm'],row['cumulative_residual_cm']))
