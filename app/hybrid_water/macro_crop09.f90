@@ -20,7 +20,7 @@ program macro_crop09
  integer(int64)::header(2)
  integer::u,bytes
  character(2048)::rains(2)
- real(real64)::root_amount,h,component_residual,e,mr,wr,ends(2)
+ real(real64)::root_amount,h,component_residual,e,mr,wr,ends(2),md,wd,elapsed,covered
  integer::k,n
  type(fmr_production_application_bootstrap_t)::app
  type(fmr_serialized_column_result_t),allocatable::results(:)
@@ -57,6 +57,11 @@ program macro_crop09
   print *,'PUBLIC_INPUT_REFUSAL_PASS';stop
  endif
  call require(s==0,'source public configuration')
+ associate(r=>config%tiles(1)%base_forcing%substep_root%request)
+  call require(r%rooted_nodes>0.and.r%potential_transpiration>0d0,'production root owner configured')
+  call require(r%cumulative_root_fraction(r%rooted_nodes)==1d0,'complete source root CDF')
+  print *,'CROP09_SOURCE',r%rooted_nodes,r%potential_transpiration,r%cumulative_root_fraction(r%rooted_nodes)
+ end associate
  call get_command_argument(6,idword);read(idword,*,iostat=s)ends(1);call require(s==0,'first source interval endpoint')
  call get_command_argument(7,idword);read(idword,*,iostat=s)ends(2);call require(s==0,'second source interval endpoint')
  call require(ends(1)>0d0.and.ends(2)>ends(1),'ordered source interval endpoints')
@@ -109,11 +114,13 @@ program macro_crop09
   call require(results(1)%completed.and.results(1)%committed.and.results(1)%mass%complete,'complete committed receipt')
   call require(abs(results(1)%mass%residual)<=1d-9,'unchanged interval mass budget')
   call app%copy_committed_for_crop(1,owner,s);call require(s==0,'accepted owned copy')
-  root_amount=0d0;component_residual=0d0
+  root_amount=0d0;component_residual=0d0;elapsed=t0
   call require(allocated(results(1)%accepted_water_flux_substeps),'actual accepted root/component trace')
   n=size(config%tiles(1)%parameters%dz)
   do k=1,size(results(1)%accepted_water_flux_substeps)
    associate(a=>results(1)%accepted_water_flux_substeps(k))
+    call require(a%t0==elapsed.and.a%t1>a%t0,'actual accepted trace chronology');elapsed=a%t1
+    call require(a%substep_root_available.and.a%root_potential_cm_day>0d0,'actual reevaluated root owner')
     h=a%t1-a%t0;root_amount=root_amount+h*sum(a%root_sink)
     e=h*sum(a%macropore_matrix_exchange_domain)
     mr=sum(config%tiles(1)%parameters%dz*a%matrix_area_fraction*(a%water_end-a%water_start))+h*a%top_flux-h*a%bottom_flux-e- &
@@ -121,9 +128,22 @@ program macro_crop09
     wr=sum(a%macropore_water_end-a%macropore_water_start)-h*sum(a%macropore_vertical_face_rate(:,1))+e+ &
       h*(sum(a%macropore_vertical_face_rate(:,n+1))+sum(a%macropore_external_outflow_rate))
     call require(max(abs(mr),abs(wr))<=1d-10,'independent matrix/macro component balances')
-    component_residual=max(component_residual,abs(mr),abs(wr))
+    covered=sum(a%covered_top_input_domain_cm)
+    call require(abs(h*sum(a%macropore_matrix_exchange)-e+covered)<=1d-10,'opposite internal transfers')
+    call require(a%rutter_reservoir_available.and.a%pond_storage_available,'actual atomic canopy and pond ledger')
+    call require(abs(a%rutter_reservoir_residual_cm)<=1d-12,'independent atomic canopy residual')
+    md=sum(config%tiles(1)%parameters%dz*a%matrix_area_fraction*(a%water_end-a%water_start))
+    wd=sum(a%macropore_water_end-a%macropore_water_start)
+    e=md+wd+a%pond_end_cm-a%pond_start_cm+a%rutter_canopy_end_cm-a%rutter_canopy_start_cm- &
+      h*(a%rutter_gross_rain_rate_cm_day+a%rutter_gross_irrigation_rate_cm_day+a%bottom_flux+ &
+      sum(a%subsurface_source-a%root_sink-a%drainage_sink)-a%converged_bare_soil_evaporation_cm_day- &
+      a%converged_pond_evaporation_cm_day-sum(a%macropore_vertical_face_rate(:,n+1))- &
+      sum(a%macropore_external_outflow_rate))+a%rutter_evaporation_cm+a%converged_runoff_depth_cm
+    call require(abs(e)<=1d-10,'independent canopy pond matrix macro inventory')
+    component_residual=max(component_residual,abs(mr),abs(wr),abs(e),abs(a%rutter_reservoir_residual_cm))
    end associate
   enddo
+  call require(elapsed==t0+dt,'complete accepted trace chronology')
   call require(root_amount>0d0,'actual positive coupled root uptake')
   print *,'CROP09_ROOT',t0,t0+dt,root_amount,component_residual,results(1)%mass%total_in,results(1)%mass%total_out
   after=inventory(owner)

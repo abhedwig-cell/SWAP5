@@ -11,7 +11,9 @@ def physical_words(a,b,old,new):
  assert len(a)==len(b) and zlib.crc32(a[:-4])==struct.unpack('<I',a[-4:])[0] and zlib.crc32(b[:-4])==struct.unpack('<I',b[-4:])[0]
  q=struct.unpack('<'+str((len(a)-4)//8)+'q',a[:-4]);r=struct.unpack('<'+str((len(b)-4)//8)+'q',b[:-4]);n=q[13];start=26+2*n;nd=q[start+2];surface=start+7+nd+5*nd*n+n;certificate=surface+18
  # Native4 header identity, Rutter source-window id and material certificate id.
- identities=(3,surface+5,certificate+1)
+ identities=(3,certificate+1)
+ if q[surface+4]==2:identities+=(surface+5,)
+ else:assert q[surface+4]==r[surface+4]==0 and q[surface+5]==r[surface+5]==0
  assert all(q[i]==old and r[i]==new for i in identities)
  assert all(x==y for i,(x,y)in enumerate(zip(q,r))if i not in identities)
  return dict(words=len(q),declared_identity_words=list(identities),all_other_native_words_exact=True)
@@ -59,6 +61,7 @@ def qualify(build,out,opt,reuse=None,bundle=None,project=None,reference=None):
   bad=copy.deepcopy(record);change(bad);path=out/(label+'.zip')
   with zipfile.ZipFile(path,'x')as z:z.writestr('native.bin',native);z.writestr('record.json',json.dumps(bad))
   target=out/(label+'-output');refuse(label,lambda:application(bundle,target,path));assert not target.exists()
+ source=[list(map(float,l.split()[1:]))for l in (out/'hot/stdout').read_text().splitlines()if l.split()and l.split()[0]=='CROP09_SOURCE'];assert len(source)==1 and source[0][0]>0 and source[0][1]>0 and source[0][2]==1
  hot=json.loads((out/'hot/RESULT.json').read_text());cold=json.loads((out/'cold/RESULT.json').read_text());assert hot['complete']and cold['complete']and hot['actual_positive_root_uptake_cm']>0
  r.update(complete=True,positive_actual_root_uptake_cm=hot['actual_positive_root_uptake_cm'],all_balances_within_original_budgets=True,own_cold_full_native_and_history_exact=True,original_constructor_physical_native_comparisons=comparisons,negatives=negatives,native_limit_seconds=20,physics_changes=False,budget_changes=False,field_qualified=False);persist();return r
 

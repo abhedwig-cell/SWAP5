@@ -13,7 +13,7 @@ def guard():
  prefix=prior[:start].replace('public::prepare_public_macro_application08','public::prepare_public_macro_application08,compose_mapped_macro_application08')
  assert current.startswith(prefix+'  call compose_mapped_macro_application08(m,f,v,expected_id,configuration,status)\n end subroutine')
  changed=git('diff','--name-only',BASE,'HEAD','--','src').decode().splitlines();assert changed==[path],changed
- path='tools/solute/run_water.py';line="if __name__ == '__main__' and '--macro-v5-crop-project' in sys.argv:\n    from macro_crop09 import main as macro_crop09_main\n    raise SystemExit(macro_crop09_main(sys.argv[1:]))\n\n"
+ path='tools/solute/run_water.py';line="if __name__ == '__main__' and '--macro-v5-crop-project' in sys.argv:\n    from macro_crop09 import main as macro_crop09_main\n    raise SystemExit(macro_crop09_main(sys.argv[1:]))\n"
  current=(ROOT/path).read_text();assert line in current;assert current.replace(line,'',1)==old(path)
  return dict(baseline=BASE,original_configuration_assignments_literal=True,all_other_src_blobs_literal=True,default_dispatch_inverse_literal=True,physics_changes=False,budget_changes=False)
 if __name__=='__main__':print(json.dumps(guard(),indent=2))
