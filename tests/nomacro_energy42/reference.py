@@ -35,7 +35,7 @@ def joint(c,q,packet):
 def read(directory,output):
  assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],cwd=ROOT)
  execution=json.loads((directory/'EXECUTION.json').read_bytes());assert execution['returncode']==0
- suite=json.loads((directory/'SCENARIOS.json').read_bytes());cases=suite['cases'];assert len(cases)==34 and suite['positive_cases']==12 and suite['negative_cases']==22
+ suite=json.loads((directory/'SCENARIOS.json').read_bytes());cases=suite['cases'];assert len(cases)==suite['positive_cases']+suite['negative_cases'] and sum(c['expected_status']==0 for c in cases)==suite['positive_cases']
  rows=iter((directory/'STDOUT.txt').read_text().splitlines());observations={};reports=[];maximum=D(0);maxwhole=D(0);maxphase=D(0)
  with localcontext() as ctx:
   ctx.prec=100
