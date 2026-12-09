@@ -2,7 +2,7 @@ name: Source-bound macro project qualification
 on:
   push:
     branches: [codex/macro-project08]
-    paths: ['.github/workflows/macro-project08.yml','integration/macro-project08/CI_SELECTION.json']
+    paths: ['integration/macro-project08/CI_SELECTION.json']
   workflow_dispatch:
 permissions:
   contents: read
