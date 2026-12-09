@@ -1,0 +1,34 @@
+{
+  "scope": "Original first active crop source window only",
+  "local_O0_O2_native_exact": true,
+  "all_source_packet_restart_negatives_pass": true,
+  "native_routes": [
+    {
+      "opt": "O0",
+      "mode": "hot",
+      "seconds": 1.028233899967745,
+      "positive_actual_root_uptake_cm": 4.366205457756374e-06
+    },
+    {
+      "opt": "O0",
+      "mode": "cold",
+      "seconds": 0.7265960000222549,
+      "positive_actual_root_uptake_cm": 4.366205457756374e-06
+    },
+    {
+      "opt": "O2",
+      "mode": "hot",
+      "seconds": 0.5196221999940462,
+      "positive_actual_root_uptake_cm": 4.366205457756374e-06
+    },
+    {
+      "opt": "O2",
+      "mode": "cold",
+      "seconds": 0.21045170002616942,
+      "positive_actual_root_uptake_cm": 4.366205457756374e-06
+    }
+  ],
+  "physics_changes": false,
+  "budget_changes": false,
+  "complete": true
+}
