@@ -7,7 +7,7 @@ The explicit `--macro-v5-crop-project` route is Windows/Ubuntu O0/O2 qualified
 for the original first fixed-crop source window to day.002. Actual coupled root
 uptake is positive; all four complete native images are identical, and own cold
 native/history are exact. Physical operators and budgets remain unchanged.
-Canonical admission is pending. Seasonal crop input and second-field validation
+PR1968 admits this bounded profile at b6002513d0d. Zero-uptake windows, seasonal crop input and second-field validation
 remain open. See [active crop/root input](../science/MACRO_V5_ACTIVE_CROP09.md)
 and integration/macro-crop09/STATUS.json for current scope and custody.
 
