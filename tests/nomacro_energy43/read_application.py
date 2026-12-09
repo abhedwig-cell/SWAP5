@@ -163,7 +163,7 @@ def read(directory,forcing,output):
    day_mass=ex(p1[0])+ex(p1[1])-ex(p0[0])-ex(p0[1])-mass_external
    period_mass=ex(p1[0])+ex(p1[1])-n['phase_mass_origin']-n['phase_mass_external']
    assert abs(day_mass)<=D('1e-12') and abs(period_mass)<=D('1e-12') and n['phase_mass_origin']==30
-   prior_vapor=origin['vapor_cumulative'] if origin else (D(0) if not rows else D(rows[-1]['cumulative_vapor_kg_m2']))
+   prior_vapor=D(rows[-1]['cumulative_vapor_kg_m2']) if rows else (origin['vapor_cumulative'] if origin else D(0))
    assert abs(n['vapor_cumulative']-prior_vapor-actual_vapor_mass)<=D('1e-12')
    assert abs(actual_vapor_mass-10*ex(demand[0])*duration)<=D('1e-12')
    mass_line=list(map(D,lines[3*len(rows)+2].split()[1:]));assert len(mass_line)==9
