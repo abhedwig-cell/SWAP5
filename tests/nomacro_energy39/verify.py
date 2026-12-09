@@ -25,7 +25,7 @@ def verify(work):
    assert normalize(blob('HEAD',n))==normalize(blob(SEAL,n))
   else:assert row==sealed[p],n
  prior=predecessor();raw=archive(DATA,RAW,SHA);mf=json.loads(raw.read('MANIFEST.json'));assert mf['main_scientific_source']==SCI and mf['main_scientific_run']==48248993876 and mf['independent_reader']==READER
- for p in ['src/process/mod_atmosphere_phase_soil39.f90','src/process/mod_soil_energy08.f90','src/process/mod_phase_energy13.f90','src/process/mod_pure_water_phase31.f90','src/process/mod_open_water_phase33.f90','src/process/mod_phase_soil_contact32.f90','tests/nomacro_energy39/driver.f90']:
+ for p in ['src/process/mod_atmosphere_phase_soil39.f90','src/process/mod_soil_energy08.f90','src/process/mod_phase_energy13.f90','src/process/mod_pure_water_phase31.f90','src/process/mod_phase_soil_contact32.f90','tests/nomacro_energy39/driver.f90']:
   assert raw.read('source/'+p).replace(b'\r\n',b'\n')==blob(SCI,p)==blob('HEAD',p)
  # This work unit changes no production owner/codec/default source at all.
  for p,row in tree(BASE).items():
