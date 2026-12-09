@@ -1,6 +1,7 @@
 # Source-bound normalized macropore water projects
 
-Status: implementation candidate. Qualification and admission authority:
+Status: Windows/Ubuntu O0/O2 qualified candidate, canonical admission pending.
+Qualification and admission authority:
 integration/macro-project08/STATUS.json and CONTRACT.md. This interface is
 independent of Andelst dimensions; it is not an arbitrary legacy SWP converter
 or a second field validation.
