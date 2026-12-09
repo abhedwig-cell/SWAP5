@@ -65,6 +65,7 @@ module mod_pure_water_phase31
    mi=0;ml=mass;temp=enthalpy/(mass*cpw)
   endif
   if(any(.not.ieee_is_finite([temp,mi,ml])))return
+  if(max(abs(temp),mi,ml)>real(huge(1d0),real128))return
   out%status=PW31_RANGE
   if(temp<real(properties%tmin,real128).or.temp>real(properties%tmax,real128))return
   candidate=pure_water31_state_t(real(ml,real64),real(mi,real64),real(temp,real64))

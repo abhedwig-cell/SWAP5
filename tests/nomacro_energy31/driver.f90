@@ -29,9 +29,9 @@ program driver
  contains
  function snapshot()result(body)
   character(512)::body
-  integer::bits(12)
-  bits=transfer([p%ice_cp,p%tmin,p%tmax,s%liquid,s%ice,s%temperature],bits)
-  write(body,'(12(z8.8,1x),l1,1x,a)')bits,p%available,p%owner
+  integer::bits(14)
+  bits=transfer([p%ice_cp,p%tmin,p%tmax,s%liquid,s%ice,s%temperature,heat],bits)
+  write(body,'(14(z8.8,1x),l1,1x,i0,1x,a)')bits,p%available,hknown,p%owner
  end function
  function signature(v)result(body)
   type(pure_water31_result_t),intent(in)::v
