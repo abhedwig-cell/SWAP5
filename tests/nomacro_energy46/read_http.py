@@ -33,8 +33,15 @@ def read(path,sha,output):
  for n in z.namelist():
   if n.startswith('build/') and n.endswith('.mod'):assert z.read(n)==oz.read(n)
  exe='thermal46.exe' if pin==WIN else 'thermal46';assert H(z.read('build/'+exe))==bm['executable_sha256']
- input_data=z.read('inputs/INPUT.dat');assert H(input_data)==em['input_sha256']=='4ce93f0462d5f530dc31faf94475989aa719ff09dcaf17674b60419467b29f8d';assert H(z.read('inputs/CASES.json'))==em['cases_sha256']
- emitted=emit.emit(output/'independently-read-water-inputs');assert (output/'independently-read-water-inputs/INPUT.dat').read_bytes()==input_data and emitted['binding']==em['binding'] and emitted['input_binding']==em['input_binding'];cases=json.loads(z.read('inputs/CASES.json'));assert cases==json.loads((output/'independently-read-water-inputs/CASES.json').read_bytes())
+ input_data=z.read('inputs/INPUT.dat');assert H(input_data)==em['input_sha256'];assert H(z.read('inputs/CASES.json'))==em['cases_sha256']
+ # The prospective contract was hashed as actual checkout bytes. Linux LF and
+ # Windows CRLF therefore bind different identities to exactly the same JSON
+ # contract and numerical inputs. Preserve both genuine identities; no native
+ # hash is replaced with the local Windows hash.
+ contract=git('cat-file','blob',SCI+':tests/nomacro_energy46/CONTRACT_PROSPECTIVE_V1.json');assert em['binding']['contract_sha256'] in [H(contract),H(contract.replace(b'\n',b'\r\n'))]
+ emitted=emit.emit(output/'independently-read-water-inputs');expected=(output/'independently-read-water-inputs/INPUT.dat').read_bytes();assert expected.splitlines()[0]==input_data.splitlines()[0] and expected.splitlines()[2:]==input_data.splitlines()[2:]
+ expected_binding=dict(emitted['binding'],contract_sha256=em['binding']['contract_sha256']);assert expected_binding==em['binding'];input_identity=H(json.dumps(expected_binding,sort_keys=True,separators=(',',':')).encode());assert em['input_binding']==input_identity and input_data.splitlines()[1].decode()==input_identity
+ cases=json.loads(z.read('inputs/CASES.json'));assert cases==json.loads((output/'independently-read-water-inputs/CASES.json').read_bytes())
  b=dict(input_binding=em['input_binding'],input_sha256=em['input_sha256'],build_sha256=H(z.read('build/BUILD.json')),exe_sha256=bm['executable_sha256'],actual_build_source=SCI,compiler_sha256=pin);identity=H(json.dumps(b,sort_keys=True,separators=(',',':')).encode());assert execution['binding']==result['binding']==b and execution['model_binding']==result['model_binding']==identity
  fresh={}
  assert len(execution['runs'])==3
