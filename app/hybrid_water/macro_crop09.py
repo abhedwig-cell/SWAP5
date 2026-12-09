@@ -30,8 +30,11 @@ def prepare(path):
  swp=b['soil_controls'].decode('cp1252');crop=b['crop'].decode('cp1252');drain=b['drainage'].decode('cp1252')
  for key,value in{'IDEV':1,'SWCF':1,'SWRD':1,'SWRDC':0,'SWDROUGHT':1,'SWOXYGEN':0,'SWSALINITY':0,'SWCOMPENSATE':0,'SWINTER':3,'SWPREP':0,'SWSOW':0,'SWGERM':0,'SWHARV':0}.items():
   if scalar(crop,key)!=value:raise ValueError('Unsupported active crop selector '+key)
- for key,value in{'SWETR':1,'SWCROP':1,'SWIRFIX':0,'SWINCO':2,'SWCFBS':1,'SWMACRO':1,'SWBBCFILE':1}.items():
+ for key,value in{'SWETR':1,'SWCROP':1,'SWIRFIX':0,'SWINCO':2,'SWCFBS':1,'SWMACRO':1,'SWBBCFILE':1,'SWHEA':1,'SWSOLU':0,'SWSNOW':0,'SWFROST':0,'SWKIMPL':0,'SWMBF':1,'SWABS':1,'SWSEP':1,'SWDARCY':1,'SWSOPHY':0,'SWRAIN':3,'SWPONDMX':0,'SWRUNON':0,'SWREDU':2,'SWHYST':0,'SWDRRAP':1}.items():
   if scalar(swp,key)!=value:raise ValueError('Unsupported source water selector '+key)
+ bbc=b['bottom'].decode('cp1252')
+ for text,selectors in ((bbc,{'SWBOTB':3,'SWBOTB3RESVERT':0,'SWBOTB3IMPL':1,'SW3':2}),(drain,{'DRAMET':3,'SWDIVD':1,'SWDIVDINF':0,'SWDISLAY':0,'SWINTFL':0,'SWALLO1':3,'SWDTYP1':1})):
+  if any(scalar(text,k)!=v for k,v in selectors.items()):raise ValueError('Unsupported boundary or drainage source selector')
  if scalar(swp,'DTMAX')!=document['values']['initial_step_day']:raise ValueError('Material/source window differs')
  ends=d['interval_ends_day']
  if not isinstance(ends,list)or len(ends)!=2 or any(type(x)not in(int,float)or not math.isfinite(x)for x in ends)or any(y<=x for x,y in zip([0.0]+ends,ends))or ends[-1]>document['values']['initial_step_day']:raise ValueError('Complete first source window intervals required')
