@@ -1,0 +1,15 @@
+{
+  "role": "NEW_ADAPTER_SOURCE_INTERFACE_COMPILE_FAILURE_NO_MODEL_EXECUTION",
+  "actual_source": "25d4b06d348345b538f0d8d5c7562eab61017317",
+  "actual_failed_unit": "generated/swap.f90",
+  "actual_compiler_message": "Unexpected use of subroutine name pending_native_probe47 at if(pending_native_probe47())",
+  "prior_successful_compiles": [
+    "app/soil_energy47/runtime.f90",
+    "generated/macropore.f90"
+  ],
+  "actual_link_performed": false,
+  "actual_model_executions": 0,
+  "original_B1_or_water_numerical_defect": false,
+  "correction": "Match the unchanged generated caller logical-function interface. Reuse unchanged compiled macropore caller only after exact source, compiler/flags and both imported native/precheck interfaces are checked; compile new runtime and remaining callers.",
+  "physical_controls_or_gates_changed": false
+}

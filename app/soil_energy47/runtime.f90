@@ -300,9 +300,9 @@ contains
    write(unit)days,origin_clock,size(words),words
   endif
  end subroutine
- subroutine pending_native_probe47()
-  if(probe_pending_day==days+1)call precheck_native47(working%clock)
- end subroutine
+ logical function pending_native_probe47()result(selected)
+  selected=pending.and.probe_pending_day==days+1
+ end function
  subroutine snapshot47(path)
   use mod_soiltemperature,only:tsoil,heacon,heacap,tetop,tebot,ipos_qtop,ipos_tetop,ipos_tebot
   character(*),intent(in)::path
