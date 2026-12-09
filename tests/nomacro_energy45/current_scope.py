@@ -1,7 +1,7 @@
 """Preserve every old canonical entry; no closed owner executed at new HEAD."""
 import json,pathlib,subprocess
 ROOT=pathlib.Path(__file__).resolve().parents[2]
-BASE='d3b9b5376fd4a4f7cd65518af20f006955d64b41'
+BASE='55e568f3b365d66d9e366ea4e064dc3eb3838b08'
 FCI='.github/workflows/fci-canonical.yml';PUB='tests/nomacro_drainage/frost_publication_scope.py'
 HOOK='''if [[ -f tests/nomacro_energy45/verify.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"

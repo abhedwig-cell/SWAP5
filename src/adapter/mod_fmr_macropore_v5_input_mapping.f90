@@ -50,21 +50,23 @@ contains
   enddo
   valid=not(crc)==expected
  end function
- subroutine read_source_bound_v5_material(path,expected_material_id,result,status)
+ subroutine read_source_bound_v5_material(path,expected_material_id,result,status,allow_dimensioned)
   character(*),intent(in)::path
   integer(int64),intent(in)::expected_material_id
   type(mapped_v5_water_input_t),intent(out)::result
   integer,intent(out)::status
+  logical,intent(in),optional::allow_dimensioned
   type(mapped_v5_water_input_t),target::c
   type(b110_default_mvg_provider_t)::hyd
   type(dynamic_shrinkage_config_t)::shrink
   type(macropore_geometry_result_t)::geometry
   type(macropore_standard_storage_view_t)::storage
-  integer(int64)::header(6),extra,layer(112),potential(5)
+  integer(int64)::header(6),extra
+  integer(int64),allocatable::layer(:),potential(:)
   integer(int32)::checksum
-  real(real64)::soil(9,8),raw_shrink(9,8),smax(8),alpha(8),parallel(8),static(112),fractions(5,112),diameter(112)
-  real(real64)::cof(24,112),k(112),capacity(112),dk(112),top,bottom,water,old_beta,new_beta,fun,deriv,a,transition
-  real(real64)::reference_theta(112),reference_k(112)
+  real(real64),allocatable::soil(:,:),raw_shrink(:,:),smax(:),alpha(:),parallel(:),static(:),fractions(:,:),diameter(:)
+  real(real64),allocatable::cof(:,:),k(:),capacity(:),dk(:),reference_theta(:),reference_k(:)
+  real(real64)::top,bottom,water,old_beta,new_beta,fun,deriv,a,transition
   real(real64),allocatable::dynamic(:),subsidence(:),by_layer(:)
   integer::u,s,n,nl,nd,i,l,d,j,iteration
   logical::ok
@@ -74,13 +76,30 @@ contains
   if(s/=0)return
   read(u,iostat=s)header
   if(s==0)then
-   if(any(header(1:4)/=[50701_int64,112_int64,8_int64,5_int64]).or.header(5)/=expected_material_id.or. &
-    header(5)<=0.or.header(6)/=5)s=1
+   select case(header(1))
+   case(50701_int64)
+    ! Existing default route retains its original literal topology admission.
+    if(any(header(2:4)/=[112_int64,8_int64,5_int64]))s=1
+   case(50702_int64)
+    s=1
+    if(present(allow_dimensioned))then
+     if(allow_dimensioned)s=0
+    endif
+    if(minval(header(2:4))<1.or.maxval(header(2:4))>20000_int64)s=1
+    if(s==0)then
+     if(header(2)*header(4)>20000_int64)s=1
+    endif
+   case default
+    s=1
+   end select
+   if(header(5)/=expected_material_id.or.header(5)<=0.or.header(6)/=5)s=1
   endif
   if(s/=0)then;close(u);return;endif
+  n=int(header(2));nl=int(header(3));nd=int(header(4))
+  allocate(layer(n),potential(nd),soil(9,nl),raw_shrink(9,nl),smax(nl),alpha(nl),parallel(nl), &
+   static(n),fractions(nd,n),diameter(n),cof(24,n),k(n),capacity(n),dk(n),reference_theta(n),reference_k(n))
   read(u,iostat=s)c%values,layer
   if(s/=0)then;close(u);return;endif
-  n=112;nl=8;nd=5
   allocate(c%z(n),c%dz(n),c%head(n),c%theta(n),c%wall(n),c%cdarcy(nd,n),c%layer(n))
   read(u,iostat=s)c%dz,soil,raw_shrink,smax,alpha,parallel,static,fractions,diameter,potential
   if(s/=0)then;close(u);return;endif
