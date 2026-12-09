@@ -91,3 +91,15 @@ old build actor; current compiled physical bodies and shared host/kernel must
 stay literal. Later noncompiled build/readback plumbing is a new actor, never
 assigned to an old binary. This permits scientific reuse without re-executing
 old periods or recompiling unchanged old objects merely for an O2 label.
+
+The original main reader9a1a5ce6 freshly reconstructed each primary/cold/retry
+route from actual HTTP. The later readere4c8f44f preserves that proof and checks
+the actual primary reference once per context, reusing it for five suffixes ONLY
+after exact equality of every step packet, phase input/result binary, daily
+trace and complete result.end/macro.bin images. All four original native contexts
+pass both read methods. No gate or old source/role is weakened; actual reader
+actors remain distinct. Additional13 decoder controls per context use original
+binaries and554 exact original input files without compilation or model days.
+The first zero-day consumer failed before execution due to missing transitive
+Python imports in sparse checkout; all four decoded original logs and failure
+roles are retained, never reported as numerical PASS.
