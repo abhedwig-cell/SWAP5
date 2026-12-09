@@ -33,7 +33,7 @@ def check():
   else:assert current.get(p)==entry,('Old canonical entry changed',p)
  added=[]
  for p in set(current)-set(old):
-  name=p.decode();assert name.startswith(('tests/nomacro_energy35/','integration/nomacro-energy35/','app/soil_energy35/')) or name in ('.github/workflows/nomacro-energy35.yml','.github/workflows/nomacro-energy35-restore.yml'),name
+  name=p.decode();assert name.startswith(('tests/nomacro_energy35/','integration/nomacro-energy35/','app/soil_energy35/')) or name in ('.github/workflows/nomacro-energy35.yml','.github/workflows/nomacro-energy35-continuation.yml'),name
   added.append(name)
  return dict(status='WHOLE_CANONICAL_PREDECESSOR_LITERAL_EXCEPT_TWO_EXACT_OPEN_PHASE_APPLICATION_OWNER_DISPATCH_INSERTIONS',baseline=BASE,actual_head=git('rev-parse','HEAD').decode().strip(),old_entries_preserved=len(old),new_paths=sorted(added),old_owners_replayed=False,old_owner_HEAD_projected=False,compiler_executions=0,model_executions=0,excluded_pair_actual_selections=0,historical_scientific_equivalence='NOT_QUALIFIED')
 if __name__=='__main__':print(json.dumps(check()))

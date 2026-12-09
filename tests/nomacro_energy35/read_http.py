@@ -7,6 +7,7 @@ from tests.nomacro_energy35.qualify import files
 from app.soil_energy08.protocol import frames
 H=lambda b:hashlib.sha256(b).hexdigest();archive=functools.lru_cache(maxsize=1)(retained.archive)
 SCI='5e8e4d6ce488de1770712460b89170eee9526761';CONT='7a3b81cb383d28a2ad0e873c6febaa3fe5a9c82f'
+@functools.lru_cache(maxsize=256)
 def git(*a):return subprocess.check_output(['git',*a],cwd=ROOT)
 def extract(body,root):
  z=zipfile.ZipFile(io.BytesIO(body));assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()));root.mkdir(exist_ok=False,parents=True)
