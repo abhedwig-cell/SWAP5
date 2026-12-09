@@ -1,6 +1,33 @@
 {
-  "canonical_admitted": false,
-  "actual_C_S_M_not_yet_admitted": true,
+  "P": "985e2d970c685ec42c23985c6985fc95c0c8c1b3",
+  "C": "23f745fc258d23d6905485be8dc810e280ec9dc2",
+  "S": "542f249bd76281025fd75c02fb0ee258ef3e4c6d",
+  "M": "7a3a37ec4b7d35c2141b9559264465c5f4dc270c",
+  "tree": "9f7e183eb3502ca08328c9b4616afd42211c4c96",
+  "actual_C_S_M_full_source_report_equal_except_actual_head_fields": true,
+  "original_PR_source_HTTP_equals_actual_genuine_S": true,
+  "original_canonical_source_HTTP_equals_actual_M": true,
+  "selected_workflows": {
+    "PR": {
+      "selected_success": 10,
+      "not_selected_cancelled_not_PASS": 12,
+      "original_snapshot": "PR1946_TERMINAL2_INITIAL.json"
+    },
+    "CANONICAL": {
+      "selected_success": 4,
+      "not_selected_cancelled_not_PASS": 1,
+      "original_snapshot": "CANONICAL1946_TERMINAL_INITIAL.json"
+    }
+  },
   "scientific_source": "9f4f521a3401c293fa628b4737f5ae4cff9042a5",
-  "whole_SWAP_energy_qualified": false
+  "scientific_run": 48242636766,
+  "bounded_actual_typed_pending_phase_soil_internal_rollback_qualified": true,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0,
+  "canonical_admitted": true,
+  "code_PR": 1946,
+  "actual_admission_data": "cec6bc026f392af257eb3dacfc9da755047b5500",
+  "actual_admission_path": "integration/nomacro-energy38/AUDIT/ENERGY38_CODE_ADMISSION_RAW_V1.zip",
+  "actual_admission_sha256": "fe40640c368e9f34393419a96faa4844248eace3a5e742fec7cd8c08a0638dd4"
 }
