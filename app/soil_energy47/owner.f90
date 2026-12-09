@@ -10,7 +10,7 @@ module mod_actual_water_thermal47
  use mod_atmosphere_phase_soil39,only:atmosphere39_forcing_t
  implicit none
  private
- integer,parameter,public::T47_OK=0,T47_INPUT=4701,T47_CONTEXT=4702,T47_PREFIX=4703,T47_PARENT=4704,T47_ENERGY=4705,T47_WATER=4706
+ integer,parameter,public::T47_OK=0,T47_INPUT=4701,T47_CONTEXT=4702,T47_PREFIX=4703,T47_PARENT=4704,T47_ENERGY=4705,T47_WATER=4706,T47_DOMAIN=4707
  type,public::thermal47_context_t
   character(64)::identity=''
   logical::ready=.false.
@@ -114,6 +114,13 @@ contains
   if(clock/=prior%clock.or.any(r%water0/=prior%water).or.any(r%temperature0/=prior%temperature))return
   if(prior%steps<0.or.any(.not.ieee_is_finite([prior%energy_origin,prior%energy_exterior,prior%water_origin,prior%water_exterior,prior%vapor_export])))return
   if(prior%vapor_export<0)return
+  if(prior%steps>0)then
+   if(.not.prior%last%produced.or.prior%last%status/=B45_OK)return
+   if(.not.prior%last%bare%produced.or..not.prior%last%bare%soil%produced)return
+   if(.not.allocated(prior%last%bare%soil%temperature))return
+   if(size(prior%last%bare%soil%temperature)/=n)return
+   if(any(prior%last%bare%soil%temperature/=prior%temperature))return
+  endif
   u0=thermal47_stock(r,r%water0,r%temperature0)
   if(abs(u0-prior%energy_origin-prior%energy_exterior)>1.e-9_real128)return
   wmass=sum(real(r%dz,real128)*real(r%water0,real128))-prior%water_origin-prior%water_exterior
@@ -121,6 +128,8 @@ contains
   call trial_bare_atmosphere45(r,f,a,heat,observer)
   out%status=T47_PARENT;out%parent_status=heat%status;out%parent_calls=heat%parent_calls
   if(.not.heat%produced)return
+  out%status=T47_DOMAIN
+  if(any(heat%bare%soil%temperature>50d0))return
   u1=thermal47_stock(r,r%water1,heat%bare%soil%temperature)
   q=thermal47_exterior(r,f,a,heat%bare%soil%temperature,heat%bare%surface_temperature)
   step=u1-u0-q;origin=u1-prior%energy_origin-prior%energy_exterior-q
