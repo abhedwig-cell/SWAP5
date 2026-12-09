@@ -1,7 +1,7 @@
 # MACRO-PROJECT08 recovery
 
-Qualified explicit normalized prescribed-water project candidate, not canonically
-admitted. Preserve old Andelst/default and all src/closed-owner dependencies;
+Qualified normalized prescribed-water project admitted by PR1963 at actual
+canonical4e5937265988a64462b99734d8d0310acafc3754. Preserve old Andelst/default and all src/closed-owner dependencies;
 only exact reversible optional launcher/owner hooks differ from canonical
 55700971b442d9aad97a23e1d33babf8d13a24eb. Source guard seals all three new
 production bodies at440eafc4d9f15c7aebf9ebfc9a1717508167209d. No physical law,
@@ -33,3 +33,20 @@ calls. Follow actual C/genuine S/M gates; never project or replay old owners.
 Reconciled actual canonicalccfa5f31826ff35d645fac2b7c83089ca9a1a75c:
 only the four factual E45 admission metadata files changed since initial55700971.
 Their exact admitted postimage is preserved; no src/app/launcher/owner delta.
+
+Actual C3190ef4c4df5f7f1ebbb07c3c9f6391cc0fc20eb, genuine GitHub S
+aeae6d46fc6a3936dacc2b9e76fe19ac0db3562f and canonical M have the same complete
+tree d1d9688e2912217adbd5cf2302efb51b02876f99. Both S gates pass and original
+F-CI artifact16291018817 is fully read; its entire report equals local actual S.
+Actual M O0/O2 public hot/cold native and cumulative histories pass unchanged.
+Automatic M F-CI48314782738 passed. Original artifact16289094453 is fully
+read and its entire current-owner report equals independent actual local M.
+Actual C/genuine S/M source, HTTP, original owner locator error and actual M
+native/executable/input proof are retained at
+6c3ff720341854c309f6544810ffaf2b9ea9bf4a:
+integration/macro-project08/ADMISSION_001.zip
+SHA256 dce28bbde1ac9a8640935164d4d9650fa1b376dc3d48c1a9697082e2e9018949.
+Every actual Git body was reread; source images already in original RAW_001
+are referenced rather than duplicated.
+The public example preserves all five original source byte images; local input
+attributes prevent Git from silently changing the hash-bound JSON line ends.
