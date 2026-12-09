@@ -51,7 +51,7 @@ jobs:
           import os,subprocess,sys
           from pathlib import Path
           out=Path(os.environ['RUNNER_TEMP'])/'rc1-admission';out.mkdir()
-          commands=[['tools/solute/test_release_source_identity.py'],['tests/release_consolidation01/test_source.py'],['tests/release_consolidation01/verify.py','--output',str(out/'RESULT.json')]]
+          commands=[['tools/solute/test_release_source_identity.py'],['tests/release_consolidation01/test_source.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/release_consolidation01/verify.py','--output',str(out/'RESULT.json')]]
           for index,args in enumerate(commands):
               q=subprocess.run([sys.executable,'-B',*args],capture_output=True)
               (out/(str(index)+'.stdout')).write_bytes(q.stdout);(out/(str(index)+'.stderr')).write_bytes(q.stderr)

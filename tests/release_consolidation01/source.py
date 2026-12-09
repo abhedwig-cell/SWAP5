@@ -42,7 +42,15 @@ RELEASE_DECISION.json and raw/MANIFEST.json in the same work unit.
 
 '''
 METADATA_SOURCE={'app/hybrid_water/fortran_build.py','app/hybrid_water/macro_project.py','app/hybrid_water/macro_project08.py','app/hybrid_water/macro_project08_build.py','tests/macro_release06/accepted_output_controls.py'}
-NEW={'tests/release_consolidation01/source.py','tests/release_consolidation01/verify.py','tests/release_consolidation01/test_source.py','.github/workflows/joint-rc1-admission.yml','docs/science/SWAP5_JOINT_RC1.md'}
+MC_FILTER='          filter: blob:none\n'
+MC_HOOKS={'.github/workflows/mc-sol01-column-input.yml':'''if [[ -f tests/release_consolidation01/verify.py ]]; then
+            python -B tests/release_consolidation01/mc_controls.py --report "$RUNNER_TEMP/solute-column/qualification/rc1-controls.json"
+            python -B tests/release_consolidation01/verify.py --output "$RUNNER_TEMP/solute-column/qualification/rc1-admission.json"
+          el''', '.github/workflows/mc-sol01-swp-reader.yml':'''if [[ -f tests/release_consolidation01/verify.py ]]; then
+            python -B tests/release_consolidation01/mc_controls.py --report "$RUNNER_TEMP/swp-reader/column/rc1-controls.json"
+            python -B tests/release_consolidation01/verify.py --output "$RUNNER_TEMP/swp-reader/column/rc1-admission.json"
+          el'''}
+NEW={'tests/release_consolidation01/source.py','tests/release_consolidation01/verify.py','tests/release_consolidation01/test_source.py','tests/release_consolidation01/mc_controls.py','.github/workflows/joint-rc1-admission.yml','docs/science/SWAP5_JOINT_RC1.md'}
 ADMISSION={'CANONICAL_INTEGRATION.json','CANONICAL_ADMISSION_RECEIPT.json','CANONICAL_CI_CUSTODY.json','CANONICAL_LOCAL_RESULT.json','CANONICAL_REVIEW_FINDINGS.json','CANONICAL_GIT_RECOVERY.json'}
 
 def git(*args):
@@ -53,9 +61,15 @@ def git(*args):
 def blob(ref,path):return git('cat-file','blob',ref+':'+path)
 def tree(ref):return {name.decode():header.decode()for row in git('ls-tree','-r','-z',ref).split(b'\0')if row for header,name in[row.split(b'\t',1)]}
 
+def validate_mc(name,body):
+    hook=MC_HOOKS[name].encode();extra=MC_FILTER.encode()
+    assert body.count(hook)==body.count(extra)==1
+    assert body.replace(hook,b'',1).replace(extra,b'',1)==blob(BASE,name),('Changed original MC model/test/control workflow',name)
+
 def validate(old,release,current,read):
     for name,row in old.items():
         if name in METADATA_SOURCE:assert current.get(name)==release[name],('Qualified metadata/binding source changed',name)
+        elif name in MC_HOOKS:validate_mc(name,read(name))
         elif name in (FCI,PUB):
             body,prior=read(name),blob(BASE,name)
             if name==FCI:
