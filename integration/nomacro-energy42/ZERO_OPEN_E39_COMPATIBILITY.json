@@ -1,0 +1,34 @@
+{
+  "role": "Original closed-mass zero-atmosphere control read unchanged; old solver/control not rerun",
+  "contexts": {
+    "O0": {
+      "all18_common_binary64_fields_bit_exact": true,
+      "old_original_case": 10,
+      "new_additional_control": 35,
+      "old_actual_stdout_sha256": "1db679f2f404e75804df5625cabb4fc74958f9efeb86704d65d27a1dc2fcaabd",
+      "new_actual_stdout_sha256": "f510d4276373147e6be9d7217e324ee15ab5d271ba007b1e1436a1087e919d8f",
+      "new_incoming_vapor_drain_phase_exterior_fields": [
+        0.0,
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    "new-O2": {
+      "all18_common_binary64_fields_bit_exact": true,
+      "old_original_case": 10,
+      "new_additional_control": 35,
+      "old_actual_stdout_sha256": "51f685355384fac6109039200e20ae122929d427f587e861d57f47b49cbdf78a",
+      "new_actual_stdout_sha256": "f510d4276373147e6be9d7217e324ee15ab5d271ba007b1e1436a1087e919d8f",
+      "new_incoming_vapor_drain_phase_exterior_fields": [
+        0.0,
+        0.0,
+        -0.0,
+        0.0
+      ]
+    }
+  },
+  "old_model_executions": 0,
+  "new_compiler_executions": 0,
+  "whole_SWAP_energy_qualified": false
+}
