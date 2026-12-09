@@ -69,3 +69,14 @@ private water/crop memory rollback. No failed candidate publishes a native day.
 Conversion original cm to phase kg/m2 is source-bound10; compare gross joins at
 original mass gates and never replace stored phase mass bits by back-conversion.
 Store exact phase state separately from actual original ssnow/slw values.
+
+The actual first application refused day3 after two accepted days: the original
+Meteo(3) recreates direct NRaiDT on every interval. A day-start-only removal
+therefore supplied0.3987200000013cm while the phase owned only0.2cm; unchanged
+mass join refused. The new route34 hook checks the actual original snowfall and
+sum of both rain paths immediately after each original Meteo(3)/day-start phase
+proposal and before SoilWater. Only then it removes the already-owned direct
+rain for that interval. No physical input is altered or inferred; changing
+within-day gross forcing refuses this daily selected model. The first actual
+application selects ET0 for all four days and rejects nonzero interval demand;
+component-level sublimation evidence is not promoted to application proof.

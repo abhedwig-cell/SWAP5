@@ -12,7 +12,12 @@ def emit(provider,case,output,opt='O0'):
    s=s.replace((function+'30').encode(),(function+'34').encode())
   s=s.replace(b'S5EW3001',b'S5EW3401').replace(b'ENERGY30_',b'ENERGY34_')
   edits=[]
-  if name=='original_temperature30.f90':
+  if name=='swap.f90':
+   edits=[('only:snow34,finish34,pending_native_probe34','only:snow34,route34,finish34,pending_native_probe34',1),
+    ('!     calculate reduction for conductivities for frozen conditions',
+     '      if(swsnow==1)call route34()\n\n!     calculate reduction for conductivities for frozen conditions',1)]
+   s,proof=transform(s,edits)
+  elif name=='original_temperature30.f90':
    edits=[('only:step34,contact34','only:step34,contact34,top_donor34',1),
     ('ENERGY34_ORIGINAL_DAY_SNOW_SOIL_V1','ENERGY34_OPEN_PHASE_WARM_SOIL_V1',1),
     (' r%water_boundary_t=donor_t(1:2);r%gas_boundary_t=donor_t(6);r%gas_source_t=donor_t(6)',

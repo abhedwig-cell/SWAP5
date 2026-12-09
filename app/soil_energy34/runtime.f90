@@ -9,7 +9,7 @@ module mod_open_snow_energy34
  use mod_open_phase34_observer,only:save
  implicit none
  private
- public::seed34,snow34,step34,finish34,native34,precheck_native34,pending_native_probe34,contact34,top_donor34
+ public::seed34,snow34,route34,step34,finish34,native34,precheck_native34,pending_native_probe34,contact34,top_donor34
  type accepted34_t
   logical::ready=.false.
   integer::days=0
@@ -197,7 +197,7 @@ module mod_open_snow_energy34
   pending_snow=(phase_trial%candidate%water%liquid+phase_trial%candidate%water%ice)/10d0
   pending_liquid=phase_trial%candidate%water%liquid/10d0
   call validate_phase34(phase_trial%candidate,pending_snow,pending_liquid)
-  ssnow=pending_snow;slw=pending_liquid;melt=phase_trial%liquid_export/10d0;subl=phase_trial%vapor_export/10d0;nraidt=0d0
+  ssnow=pending_snow;slw=pending_liquid;melt=phase_trial%liquid_export/10d0;subl=phase_trial%vapor_export/10d0
   if(accepted%phase%water%ice>0d0)then
    peva=0d0;empreva=0d0;epond=0d0
   else
@@ -206,6 +206,21 @@ module mod_open_snow_energy34
   pending=.true.;elapsed=0;soil_in=0;top_water=0;steps=0;top_energy=0;expected_clock=accepted%clock
   step_water=accepted%water;step_temperature=accepted%temperature
   call physical_stock34(step_water,step_temperature,soil_start)
+ end subroutine
+ subroutine route34()
+  use mod_meteo,only:nraidt,epond,peva,empreva
+  use mod_snow,only:gsnow,snrai
+  if(.not.pending)error stop 'E34 precipitation outside owned pending phase day'
+  if(any(.not.ieee_is_finite([gsnow,snrai,nraidt,epond,peva,empreva])))error stop 'E34 interval forcing finite'
+  if(min(gsnow,snrai,nraidt)<0d0)error stop 'E34 interval precipitation sign'
+  ! Original Meteo(3) recreates NRaiDT at every interval. Check its actual
+  ! gross forcing before removing this already-owned phase input each time.
+  if(abs(10.0_real128*real(gsnow,real128)-real(forcing%snow,real128))>1e-12_real128) &
+   error stop 'E34 interval snowfall forcing changed within declared day'
+  if(abs(10.0_real128*(real(snrai,real128)+real(nraidt,real128))-real(forcing%rain,real128))>1e-12_real128) &
+   error stop 'E34 interval rain forcing changed within declared day'
+  if(any([peva,empreva,epond]/=0d0))error stop 'E34 nonzero interval evaporation not selected in current application'
+  nraidt=0d0
  end subroutine
  real(real64) function contact34(dt)result(g)
   real(real64),intent(in)::dt
