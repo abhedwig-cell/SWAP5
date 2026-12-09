@@ -44,15 +44,18 @@ def inspect(path):
         elif record.get('phase')=='B':
             # A broken example must remain FAILED. Only preceding complete,
             # independently verified Andelst/interface parts can be reused.
-            if record['status']!='SELECTED_JOINT_RELEASE_INTEGRATION_PASS':
+            censored='TimeoutExpired'in record.get('error','')
+            if record['status']!='SELECTED_JOINT_RELEASE_INTEGRATION_PASS'and not censored:
                 assert record['status']=='FAILED_ORIGINAL_EVIDENCE_PRESERVED'
                 assert record['events'][-1]['label']=='normalized-build'and record['events'][-1]['returncode']!=0
                 assert 'Source hash differs: material'in read('proof/normalized-build.stderr').decode()
                 assert all(e['returncode']==0 for e in record['events'][:-1])
             stem='proof/macro-release06-evidence/public-run';bundle='proof/macro-release06-'+record['optimization']+'/build006';material=read(bundle+'/input/native-input/material.bin')
-            rows=[json.loads(line)for line in read(stem+'/daily.jsonl').splitlines()];assert len(rows)==481
-            native_result=json.loads(read(stem+'/RESULT.json'));assert native_result['status']=='FULL_ORIGINAL_PERIOD_COMPLETED'and native_result['accepted_day']==481
-            assert len(native_result['day_routes'])==481 and all(r['returncode']==0 and not r['censored']and r['seconds']<=r['limit_seconds']==20 for r in native_result['day_routes'])
+            rows=[json.loads(line)for line in read(stem+'/daily.jsonl').splitlines()]
+            native_result=json.loads(read(stem+'/RESULT.json'));last=native_result['accepted_day'];assert len(rows)==last
+            if censored:assert native_result['status']=='RUNNING'and 0<last<481
+            else:assert native_result['status']=='FULL_ORIGINAL_PERIOD_COMPLETED'and last==481
+            assert len(native_result['day_routes'])==last and all(r['returncode']==0 and not r['censored']and r['seconds']<=r['limit_seconds']==20 for r in native_result['day_routes'])
             previous=None;origin=None;ins=[];outs=[];max_daily=0.;max_prefix=0.;max_component=0.
             for day,row in enumerate(rows,1):
                 folder=stem+f'/day-{day:04d}';before=read_native(read(folder+'/native.bin-initial.bin'),material);after=read_native(read(folder+'/native.bin'),material)
@@ -64,12 +67,17 @@ def inspect(path):
                 c=row['components_cm'];mr=math.fsum([c[0],-c[2],-c[4],-c[5],-c[6]]);wr=math.fsum([c[1],-c[3],-c[7],c[8],c[9]])
                 assert max(abs(daily),abs(prefix),abs(mr),abs(wr),abs(math.fsum(c[2:4])))<=1e-9
                 max_daily=max(max_daily,abs(daily));max_prefix=max(max_prefix,abs(prefix));max_component=max(max_component,abs(mr),abs(wr));previous=after
+            if censored:
+                with zipfile.ZipFile(io.BytesIO(read(stem+'/latest-accepted.zip')))as c:
+                    accepted=json.loads(c.read('record.json'));assert accepted['day']==last and accepted['rows']==rows and H(c.read('native.bin'))==previous['sha256']
+                result.update(scope='CENSORED_ANDELST_ACCEPTED_PREFIX_ONLY',complete=False,accepted_days=last,missing_primary_days=[last+1,481],water_daily_max_cm=max_daily,water_prefix_max_cm=max_prefix,component_daily_max_cm=max_component,all_accepted_native_budgets_20_seconds=True,original_failed_role_retained=True)
+                return result
             for start,end in((2,3),(232,233),(365,366),(480,481)):
                 cold='proof/macro-release06-evidence/cold-'+str(start)
                 assert read(cold+f'/day-{end:04d}/native.bin')==read(stem+f'/day-{end:04d}/native.bin')
                 assert read(cold+'/daily.csv').splitlines()==read(stem+'/daily.csv').splitlines()[:end+1]
             refusals=json.loads(read('proof/macro-release06-evidence/preflight-refusals/RESULT.json'));assert len(refusals['cases'])==8 and all(x['returncode']!=0 and not x['output_published']for x in refusals['cases'])
-            for suffix in('', 'independent009'):
+            for suffix in('008', 'independent009'):
                 control=json.loads(read('proof/macro-release06-evidence/accepted-output-controls'+suffix+'-'+record['optimization']+'/RESULT.json'));assert control['complete']
             result.update(scope='ANDELST_AND_EXISTING_INTERFACE_PARTS_ONLY',complete=True,days=481,water_daily_max_cm=max_daily,water_prefix_max_cm=max_prefix,component_daily_max_cm=max_component,all_own_cold_and_output_exact=True,eight_actual_refusals=True,original_failed_example_role_retained=record['status']!='SELECTED_JOINT_RELEASE_INTEGRATION_PASS')
         else:

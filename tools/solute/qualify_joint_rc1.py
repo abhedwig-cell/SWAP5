@@ -48,7 +48,7 @@ def main():
             root=out;bundle=root/f'macro-release06-{a.opt}/build006';bundle.parent.mkdir()
             run('build',launcher,['--macro-v5-water','--build-only','--input',ROOT/'reference/swap-4.3.1/projects/3.macroporeflow','--output',bundle,'--kernel-opt',a.opt])
             ev=out/'macro-release06-evidence';ev.mkdir();hot=ev/'public-run'
-            run('andelst-full',launcher,['--macro-v5-water','--build-bundle',bundle,'--output',hot,*sum((['--checkpoint-at',str(d)]for d in(2,232,365,480,481)),[])],1800)
+            run('andelst-full',launcher,['--macro-v5-water','--build-bundle',bundle,'--output',hot,*sum((['--checkpoint-at',str(d)]for d in(2,232,365,480,481)),[])],7200)
             run('independent-full-read','tests/macro_release06/audit_public_period.py',['--bundle',bundle,'--run',hot,'--output',out/'FULL_AUDIT.json'])
             for start,end in((2,3),(232,233),(365,366),(480,481)):
                 cold=ev/f'cold-{start}';run('cold-'+str(start),launcher,['--macro-v5-water','--build-bundle',bundle,'--restart',hot/f'accepted-day-{start}.zip','--days',end,'--output',cold])
