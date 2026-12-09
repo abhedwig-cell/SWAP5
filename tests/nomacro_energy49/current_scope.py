@@ -24,7 +24,7 @@ def validate(current,read):
    assert b==blob(BASE,name),('Changed admitted routing or controls',name)
   else:assert current.get(name)==row,('Changed admitted canonical source or evidence',name)
  added=sorted(set(current)-set(old))
- for name in added:assert name in ['src/process/mod_terminal_liquid_soil49.f90','.github/workflows/nomacro-energy49.yml']or name.startswith(('tests/nomacro_energy49/','app/soil_energy48/','integration/nomacro-energy49/')),('Unreviewed capability addition',name)
+ for name in added:assert name in ['src/process/mod_terminal_liquid_soil49.f90','.github/workflows/nomacro-energy49.yml']or name.startswith(('tests/nomacro_energy49/','app/soil_energy49/','integration/nomacro-energy49/')),('Unreviewed capability addition',name)
  return dict(old_entries=len(old),new_paths=added,all_old_SRC_and_app_and_closed_owner_bodies_literal=True,only_three_reversible_new_dispatch_hooks=True)
 def check():
  if os.environ.get('GITHUB_ACTIONS')=='true':
