@@ -33,8 +33,15 @@ program terminal_phase48_driver
  greceiver=phase_surface48_receiver_t(.true.,TPS48_EXTERIOR_LIQUID)
  gf=atmosphere39_forcing_t(18000d0,25920d0,86.4d0,.15d0,.98d0,5.67d-8,432d0,15d0,.true.,.true.,'NEW_TERMINAL_DRAIN48_NOT_HISTORICAL')
  gof=open_water33_forcing_t(0d0,0d0,-5d0,15d0,0d0,0d0,0d0,.true.,.true.,.true.,'NEW_TERMINAL_DRAIN48_NOT_HISTORICAL')
- call trial_terminal_phase_surface48(good,gp,gs,gof,gf,1.d-5,greceiver,direct)
- if(.not.direct%produced)error stop 'ACTUAL_OPEN_JOINT_BASELINE_REFUSED'
+ index=0
+ call trial_terminal_phase_surface48(good,gp,gs,gof,gf,1.d-5,greceiver,direct,observe)
+ if(.not.direct%produced)then
+  write(*,'(a,8(1x,i0))')'DIRECT_REFUSAL48',direct%status,direct%initial_calls,direct%soil_calls,direct%phase_calls, &
+   direct%scalar_iterations,direct%last_initial_status,direct%last_soil_status,direct%last_phase_status
+  call save('DIRECT_REFUSAL_PHASE48.bin',direct%phase)
+  flush(6)
+  error stop 'ACTUAL_OPEN_JOINT_BASELINE_REFUSED'
+ endif
  call save('DIRECT_REFERENCE_PHASE.bin',direct%phase)
  do index=1,count
   read(*,*)mode,p%ice_cp,p%tmin,p%tmax,known,owner,s%water%liquid,s%water%ice,s%water%temperature,phase_tk,k, &
