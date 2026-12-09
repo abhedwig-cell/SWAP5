@@ -98,7 +98,7 @@ contains
    else:line=f'call read_{k}(r,q%{name},n)'
    source.append('  '+line+'\n')
   source.append(' end subroutine\n')
- for key in ['request','ledger','soil']:
+ for key in ['request','ledger','ledger2','soil']:
   typ,_,schema=TYPES[key]
   source.append(f' logical function arrays_{key}(q,n)result(ok)\n  type({typ}),intent(in)::q\n  integer,intent(in)::n\n  ok=.false.\n')
   for name,k in schema:
@@ -107,4 +107,8 @@ contains
    source.append(f'  if(.not.allocated(q%{name}))return\n  if(any(shape(q%{name})/=[{",".join(shape)}]))return\n')
   source.append('  ok=.true.\n end function\n')
  source.append((ROOT/'tests/nomacro_energy48/phase_codec_validation.inc').read_text());source.append('end module\n');(ROOT/'app/soil_energy48/phase_codec.f90').write_text(''.join(source),encoding='utf-8',newline='\n');(ROOT/'tests/nomacro_energy48/PHASE_CODEC_SCHEMA_V1.json').write_text(json.dumps(dict(schema='SWAP5_ENERGY48_PHASE_CACHE_COMPLETE_WORD_SCHEMA_V1',types=coverage,model_calls=0,compiler_calls=0),indent=2)+'\n',encoding='utf-8',newline='\n');print({'complete_types':len(coverage),'phase_codec_lines':len(''.join(source).splitlines())})
+# Pure-water31's closed inverse owns LIQUID+ICE (two phases), whereas the
+# open33 ledgers own LIQUID+VAPOR+ICE (three). Preserve both exact layouts.
+TYPES['ledger2']=(TYPES['ledger'][0],TYPES['ledger'][1],[(name,(kind[0],kind[1],['2' if x=='3' else x for x in kind[2]])) if isinstance(kind,tuple) else(name,kind) for name,kind in TYPES['ledger'][2]])
+TYPES['pure'][2][:]=[(name,'ledger2' if name=='ledger' else kind)for name,kind in TYPES['pure'][2]]
 if __name__=='__main__':generate()

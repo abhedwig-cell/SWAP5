@@ -164,7 +164,7 @@ contains
   call put_l48(v,q%soil_freezing_curve_qualified)
   call put_l48(v,q%whole_swap_energy_qualified)
   call write_water(v,q%candidate,n)
-  call write_ledger(v,q%ledger,n)
+  call write_ledger2(v,q%ledger,n)
  end subroutine
  subroutine read_pure(r,q,n)
   type(word_reader48_t),intent(inout)::r
@@ -176,7 +176,7 @@ contains
   q%soil_freezing_curve_qualified=get_l48(r)
   q%whole_swap_energy_qualified=get_l48(r)
   call read_water(r,q%candidate,n)
-  call read_ledger(r,q%ledger,n)
+  call read_ledger2(r,q%ledger,n)
  end subroutine
  subroutine write_open(v,q,n)
   integer(int64),allocatable,intent(inout)::v(:)
@@ -370,6 +370,46 @@ contains
   q%atmosphere_law_residual_j_m2=get_d48(r)
   q%combined_temperature_law_residual_j_m2=get_d48(r)
  end subroutine
+ subroutine write_ledger2(v,q,n)
+  integer(int64),allocatable,intent(inout)::v(:)
+  type(phase_energy13_result_t),intent(in)::q
+  integer,intent(in)::n
+  call put_i48(v,q%status)
+  call put_l48(v,q%evaluated)
+  call put_l48(v,q%admissible)
+  call put_l48(v,q%phase_equilibrium_qualified)
+  call put_l48(v,q%whole_swap_energy_qualified)
+  call put_d48(v,q%water_column)
+  call put_d48(v,q%dry_gas_column)
+  call put_d48(v,q%energy_column)
+  call put_d248(v,q%mass_residual)
+  call put_d148(v,q%phase_column)
+  call put_d148(v,q%energy_residual)
+  call put_d148(v,q%u0)
+  call put_d148(v,q%u1)
+  call put_d248(v,q%phase_energy_face)
+  call put_d148(v,q%net_energy)
+ end subroutine
+ subroutine read_ledger2(r,q,n)
+  type(word_reader48_t),intent(inout)::r
+  type(phase_energy13_result_t),intent(out)::q
+  integer,intent(in)::n
+  q%status=get_i48(r)
+  q%evaluated=get_l48(r)
+  q%admissible=get_l48(r)
+  q%phase_equilibrium_qualified=get_l48(r)
+  q%whole_swap_energy_qualified=get_l48(r)
+  q%water_column=get_d48(r)
+  q%dry_gas_column=get_d48(r)
+  q%energy_column=get_d48(r)
+  call get_d248(r,q%mass_residual,[2,1])
+  call get_d148(r,q%phase_column,[2])
+  call get_d148(r,q%energy_residual,[1])
+  call get_d148(r,q%u0,[1])
+  call get_d148(r,q%u1,[1])
+  call get_d248(r,q%phase_energy_face,[2,2])
+  call get_d148(r,q%net_energy,[1])
+ end subroutine
  logical function arrays_request(q,n)result(ok)
   type(phase_energy13_request_t),intent(in)::q
   integer,intent(in)::n
@@ -438,6 +478,26 @@ contains
   if(any(shape(q%u1)/=[1]))return
   if(.not.allocated(q%phase_energy_face))return
   if(any(shape(q%phase_energy_face)/=[3,2]))return
+  if(.not.allocated(q%net_energy))return
+  if(any(shape(q%net_energy)/=[1]))return
+  ok=.true.
+ end function
+ logical function arrays_ledger2(q,n)result(ok)
+  type(phase_energy13_result_t),intent(in)::q
+  integer,intent(in)::n
+  ok=.false.
+  if(.not.allocated(q%mass_residual))return
+  if(any(shape(q%mass_residual)/=[2,1]))return
+  if(.not.allocated(q%phase_column))return
+  if(any(shape(q%phase_column)/=[2]))return
+  if(.not.allocated(q%energy_residual))return
+  if(any(shape(q%energy_residual)/=[1]))return
+  if(.not.allocated(q%u0))return
+  if(any(shape(q%u0)/=[1]))return
+  if(.not.allocated(q%u1))return
+  if(any(shape(q%u1)/=[1]))return
+  if(.not.allocated(q%phase_energy_face))return
+  if(any(shape(q%phase_energy_face)/=[2,2]))return
   if(.not.allocated(q%net_energy))return
   if(any(shape(q%net_energy)/=[1]))return
   ok=.true.
@@ -534,9 +594,16 @@ contains
   if(any(q%boundary_t<q%tmin).or.any(q%boundary_t>q%tmax))return
   ok=.true.
  end function
- logical function ledger_valid48(q)result(ok)
+ logical function ledger_valid48(q,phases)result(ok)
   type(phase_energy13_result_t),intent(in)::q
-  ok=.false.;if(.not.arrays_ledger(q,1))return
+  integer,optional,intent(in)::phases
+  ok=.false.
+  if(present(phases))then
+   if(phases/=2)return
+   if(.not.arrays_ledger2(q,1))return
+  else
+   if(.not.arrays_ledger(q,1))return
+  endif
   if(q%status/=PE_OK.or..not.q%evaluated.or..not.q%admissible)return
   if(q%whole_swap_energy_qualified.or.q%phase_equilibrium_qualified)return
   if(abs(q%water_column)>1d-12.or.abs(q%dry_gas_column)>1d-12.or.abs(q%energy_column)>1d-5)return
@@ -557,7 +624,7 @@ contains
   ok=.false.
   if(q%status/=PW31_OK.or..not.q%evaluated.or..not.q%candidate_available)return
   if(q%soil_freezing_curve_qualified.or.q%whole_swap_energy_qualified)return
-  if(.not.water_valid48(q%candidate,lo,hi).or..not.ledger_valid48(q%ledger))return
+  if(.not.water_valid48(q%candidate,lo,hi).or..not.ledger_valid48(q%ledger,2))return
   ok=.true.
  end function
  logical function cache_valid48(q,n)result(ok)

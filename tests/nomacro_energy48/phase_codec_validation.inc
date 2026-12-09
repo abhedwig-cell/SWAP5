@@ -70,9 +70,16 @@
   if(any(q%boundary_t<q%tmin).or.any(q%boundary_t>q%tmax))return
   ok=.true.
  end function
- logical function ledger_valid48(q)result(ok)
+ logical function ledger_valid48(q,phases)result(ok)
   type(phase_energy13_result_t),intent(in)::q
-  ok=.false.;if(.not.arrays_ledger(q,1))return
+  integer,optional,intent(in)::phases
+  ok=.false.
+  if(present(phases))then
+   if(phases/=2)return
+   if(.not.arrays_ledger2(q,1))return
+  else
+   if(.not.arrays_ledger(q,1))return
+  endif
   if(q%status/=PE_OK.or..not.q%evaluated.or..not.q%admissible)return
   if(q%whole_swap_energy_qualified.or.q%phase_equilibrium_qualified)return
   if(abs(q%water_column)>1d-12.or.abs(q%dry_gas_column)>1d-12.or.abs(q%energy_column)>1d-5)return
@@ -93,7 +100,7 @@
   ok=.false.
   if(q%status/=PW31_OK.or..not.q%evaluated.or..not.q%candidate_available)return
   if(q%soil_freezing_curve_qualified.or.q%whole_swap_energy_qualified)return
-  if(.not.water_valid48(q%candidate,lo,hi).or..not.ledger_valid48(q%ledger))return
+  if(.not.water_valid48(q%candidate,lo,hi).or..not.ledger_valid48(q%ledger,2))return
   ok=.true.
  end function
  logical function cache_valid48(q,n)result(ok)
