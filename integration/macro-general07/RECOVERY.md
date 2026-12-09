@@ -24,7 +24,7 @@ byte and checked separately from explicit lexical line-ending equivalence.
 The three-day CSV witness compares only its selected original three-day prefix;
 it does not claim another full481day execution. No physics or budget changed.
 
-Reconciled actual canonical0c978885b45cdfbc6538181deb1882a2fd69a7fc;
+Reconciled actual canonicald3b9b5376fd4a4f7cd65518af20f006955d64b41;
 its E44 addition has no src/app/launcher change. All old owners remain literal;
 only reversible successor dispatch inserts are added. Run verify.py at the
 actual clean source HEAD, then genuine PR S and actual M. No projection/replay

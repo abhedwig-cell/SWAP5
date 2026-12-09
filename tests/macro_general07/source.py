@@ -2,7 +2,7 @@
 import functools,hashlib,json,os,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-BASE='0c978885b45cdfbc6538181deb1882a2fd69a7fc'
+BASE='d3b9b5376fd4a4f7cd65518af20f006955d64b41'
 PRODUCTION_SEAL='40dba202d36'
 MAPPING='src/adapter/mod_fmr_macropore_v5_input_mapping.f90'
 NEW_PRODUCTION={'app/hybrid_water/macro_inventory_general07.py','app/hybrid_water/macro_material_general07.py'}
