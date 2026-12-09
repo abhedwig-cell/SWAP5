@@ -1,6 +1,7 @@
 # MACRO-GENERAL07 recovery
 
-Qualified module candidate, not canonically admitted. The public full-project
+Bounded module implemented and admitted by PR1959 at actual canonical
+023f79a399fdfcf80c1151f284f952d428ad9b80. The public full-project
 route is still limited to original Andelst; no second authentic field input exists
 among inspected sources and the user has none. Five-cell/two-domain verification
 is manufactured and carries no field claim. Native2 geometry is externally bound,
@@ -29,3 +30,14 @@ its E44 addition has no src/app/launcher change. All old owners remain literal;
 only reversible successor dispatch inserts are added. Run verify.py at the
 actual clean source HEAD, then genuine PR S and actual M. No projection/replay
 of closed E44 or earlier owners and no broad period campaign.
+
+Actual C d71d7190b8ddd38f479e09126b671c8d76b12b66, genuine GitHub S
+fbdaea8867c9720721c956836fdbb0642d40e7fb and M have the same complete tree
+4fdc0404da2b2806cbaf74b297c3ac04cc19ea88. Current-source owners pass at all
+three actual heads without old-owner replay. Selected F-CI48299082770 and
+Docs48299082882 pass on genuine S; original F-CI HTTP artifact16281703141
+is fully read and its complete report equals the independent actual local S.
+Actual M O0/O2 short production hot/cold native passes; all five images are
+exact to their original Windows producer and across optimizations. Maximum
+M native wall time1.817041s, unchanged20s limit and physical acceptance budgets.
+The M automatic F-CI48300740899 remains pending until explicitly recorded.

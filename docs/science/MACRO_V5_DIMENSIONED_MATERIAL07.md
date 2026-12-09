@@ -1,7 +1,8 @@
 # Dimensioned macropore material and independent water inventory
 
-Status: Windows/Ubuntu O0/O2 module-qualified candidate, not canonically
-admitted. Authority remains integration/macro-general07/STATUS.json.
+Status: Windows/Ubuntu O0/O2 module-qualified; implementation admitted by
+PR1959 at canonical023f79a399fdfcf80c1151f284f952d428ad9b80.
+Admission and closure authority remains integration/macro-general07/STATUS.json.
 This does not extend the public Andelst release to arbitrary field projects.
 
 The50702normalized material packet has explicit node, soil-layer and macro-domain
