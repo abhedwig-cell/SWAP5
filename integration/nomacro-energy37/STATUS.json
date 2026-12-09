@@ -1,10 +1,10 @@
 {
-  "status": "BOUNDED_MIXED_EMPTY_REFILL_RESOLVED_CONTACT_FULL_ENERGY_NATIVE4_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+  "status": "BOUNDED_MIXED_EMPTY_REFILL_RESOLVED_CONTACT_FULL_ENERGY_NATIVE4_QUALIFIED_CANONICAL_ADMITTED",
   "baseline": "adfd79d271c8c354de4c9dad85260f65fda8ab49",
   "implemented": true,
   "tested": true,
   "qualified": true,
-  "canonical_admitted": false,
+  "canonical_admitted": true,
   "scientific_source": "cb3851a5969901ea471673826eae3d2ab18cef10",
   "scientific_run": 48239677748,
   "independent_reader": "8a80f5652703fae1903561d6cacee2605c3412ac",
@@ -25,5 +25,7 @@
   "whole_SWAP_energy_qualified": false,
   "historical_scientific_equivalence": "NOT_QUALIFIED",
   "excluded_pair_actual_selections": 0,
-  "next_action": "Root ACTIVE. Qualify same-process pending phase/soil internal refusal and retry, then remaining actual atmospheric/full original energy contract. Preserve original B1 equations unless a genuine numerical defect is established."
+  "next_action": "Root ACTIVE. Qualify same-process pending phase/soil internal refusal and retry, then remaining actual atmospheric/full original energy contract. Preserve original B1 equations unless a genuine numerical defect is established.",
+  "actual_code_M": "ffb34d8343e85dc5248b42c4bfffdf5bd53a0dbc",
+  "actual_admission_data": "97e95547a847d92b483560d51579327e77a2d753"
 }
