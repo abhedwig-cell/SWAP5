@@ -1,6 +1,6 @@
 """New separate atmospheric closure preserves every actual old canonical entry."""
 import pathlib,subprocess,json
-ROOT=pathlib.Path(__file__).resolve().parents[2];BASE='3dc042c0006bdf8078da70a11feb8cd83284cfd3'
+ROOT=pathlib.Path(__file__).resolve().parents[2];BASE='9e086202d161e1d19e752a9b65b77d03927e6415'
 def git(*a):return subprocess.check_output(['git',*a],cwd=ROOT)
 def tree(ref):return {name:header for row in git('ls-tree','-r','-z',ref).split(b'\0') if row for header,name in [row.split(b'\t',1)]}
 def check():
