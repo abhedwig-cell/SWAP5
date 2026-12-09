@@ -76,3 +76,12 @@ round within1/16 of that gate. No source or coefficient is fitted to a residual.
 The original soil donor reference and each phase reference remain explicit;
 there is no mass exchange between the closed phase volume and soil in this unit.
 External E08 liquid/gas transports retain their separate owners and temperatures.
+
+An optional explicit caller-owned read-only observer exposes actual parent
+requests/results: stage0 initial real phase check, stage1 actual soil trial
+(no active phase heat), stage2 actual phase trial and supplied total heat.
+The production core owns no file, hidden observer or mutable saved state.
+The neutral driver records every parent stage and compares complete returned
+fields with the observer absent. A post-soil phase refusal must have an actual
+recorded produced soil candidate while neither combined candidate is published.
+Inactive bottom contact must not evaluate an unavailable donor temperature.

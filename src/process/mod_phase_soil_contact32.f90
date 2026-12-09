@@ -20,28 +20,44 @@ module mod_phase_soil_contact32
   real(real64)::soil_inventory_change_j_m2=0,phase_inventory_change_j_m2=0
   real(real64)::external_soil_energy_j_m2=0,external_phase_heat_j_m2=0,combined_residual_j_m2=0
  end type
+ abstract interface
+  subroutine phase_soil32_observer_t(stage,request,soil,properties,prior,heat,phase)
+   import real64,soil_energy08_request_t,soil_energy08_result_t,pure_water31_properties_t
+   import pure_water31_state_t,pure_water31_result_t
+   integer,intent(in)::stage
+   type(soil_energy08_request_t),intent(in)::request
+   type(soil_energy08_result_t),intent(in)::soil
+   type(pure_water31_properties_t),intent(in)::properties
+   type(pure_water31_state_t),intent(in)::prior
+   real(real64),intent(in)::heat
+   type(pure_water31_result_t),intent(in)::phase
+  end subroutine
+ end interface
+ public::phase_soil32_observer_t
  public::trial_phase_soil32
  contains
- subroutine trial_phase_soil32(r,properties,prior,phase_heat,heat_known,k,out)
+ subroutine trial_phase_soil32(r,properties,prior,phase_heat,heat_known,k,out,observer)
   type(soil_energy08_request_t),intent(in)::r
   type(pure_water31_properties_t),intent(in)::properties
   type(pure_water31_state_t),intent(in)::prior
   real(real64),intent(in)::phase_heat,k
   logical,intent(in)::heat_known
   type(phase_soil32_result_t),intent(out)::out
+  procedure(phase_soil32_observer_t),optional::observer
   type(soil_energy08_request_t)::work
   type(soil_energy08_result_t)::soil,best_soil
   type(pure_water31_result_t)::phase,best_phase,initial
-  real(real64)::lo,hi,x,best_x,mid,rounded_heat
+  real(real64)::lo,hi,best_x,mid,rounded_heat
   real(real128)::contact,best_contact,law,best_law,rounding,best_rounding,soil_change,phase_change,exterior,whole
-  real(real128)::cw,cg,ref,t,q,capacity,old_stock,new_stock
+  real(real128)::cw,cg,ref,t,capacity,old_stock,new_stock
   integer::code,sign0,signlo,signhi,signmid,j,n,iteration
-  logical::available,best_available
+  logical::best_available
   out=phase_soil32_result_t();best_available=.false.;best_law=huge(1.0_real128)
   if(.not.heat_known.or..not.ieee_is_finite(phase_heat))return
   if(.not.ieee_is_finite(k).or.k<0d0)return
   if(r%contact(1)/=0d0)return ! Caller cannot lose an independently owned top contact.
   call trial_pure_water31(properties,prior,0d0,.true.,initial);out%phase_calls=out%phase_calls+1
+  if(present(observer))call observer(0,r,soil,properties,prior,0d0,initial)
   out%last_phase_status=initial%status
   if(.not.initial%candidate_available)then
    out%status=PC32_PHASE;return
@@ -122,7 +138,8 @@ module mod_phase_soil_contact32
     +real(properties%ice_cp,real128)*real(best_phase%candidate%temperature,real128))
   phase_change=new_stock-old_stock
   exterior=real(r%heat_into(1),real128)+real(r%heat_into(2),real128)
-  exterior=exterior+real(r%contact(2),real128)*(real(r%contact_t(2),real128)-real(best_soil%temperature(n),real128))
+  if(r%contact(2)>0d0)exterior=exterior+real(r%contact(2),real128)* &
+   (real(r%contact_t(2),real128)-real(best_soil%temperature(n),real128))
   exterior=exterior+boundary(r%water_face,cw,r%water_boundary_t)+boundary(r%gas_face,cg,r%gas_boundary_t)
   do j=1,n
    t=real(best_soil%temperature(j),real128)-ref
@@ -149,6 +166,9 @@ module mod_phase_soil_contact32
    real(real128)::total
    work%contact_t(1)=value;out%soil_calls=out%soil_calls+1
    call trial_soil_energy08(work,soil);out%last_soil_status=soil%status
+   phase=pure_water31_result_t()
+   ! Optional caller-owned read-only observer. Stage1 has no active phase heat.
+   if(present(observer))call observer(1,work,soil,properties,prior,0d0,phase)
    status=PC32_SOIL;direction=0
    if(.not.soil%produced)return
    contact=SCALE*real(k,real128)*(real(soil%temperature(1),real128)-real(value,real128))
@@ -157,6 +177,7 @@ module mod_phase_soil_contact32
    rounded_heat=real(total,real64);rounding=real(rounded_heat,real128)-total
    out%phase_calls=out%phase_calls+1
    call trial_pure_water31(properties,prior,rounded_heat,.true.,phase);out%last_phase_status=phase%status
+   if(present(observer))call observer(2,work,soil,properties,prior,rounded_heat,phase)
    status=PC32_PHASE
    if(.not.phase%candidate_available)then
     ! A stable typed domain refusal brackets by monotone heat direction only.
