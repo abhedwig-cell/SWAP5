@@ -121,7 +121,7 @@ def scan(folder):
   records.append(item)
  return records
 
-def qualify(output):
+def qualify(output,write_reports=True):
  groups={name:scan(output/name) for name in ['hot','cold','retry']};assert [r['id'] for r in groups['hot']]==[1,2,3,4]
  assert [r['id'] for r in groups['cold']]==[3,4] and [r['id'] for r in groups['retry']]==[-3,3,4]
  heats=[0.,2e6,2e6,-4e6];by_hot={r['id']:r for r in groups['hot']};reports={}
@@ -136,7 +136,9 @@ def qualify(output):
    assert row['phase_input']['q']==(1e10 if rid<0 else heats[step-1])
    p=dict(mode=1,cp=2100.,tmin=-50.,tmax=50.,known=1,owner=1,liquid=expected_phase[0],ice=expected_phase[1],t=expected_phase[2],q=1e10 if rid<0 else heats[step-1],hknown=1,k=.2)
    cases.append(dict(name=route+'-step-'+str(rid),record_id=rid,input=p,expected_status=3204 if rid<0 else 0,requires_actual_produced_soil_before_refusal=rid<0))
-  reports[route]=observe(output/route,cases);(output/route/'INDEPENDENT.json').write_text(json.dumps(reports[route],indent=2)+'\n')
+  reports[route]=observe(output/route,cases)
+  if write_reports:(output/route/'INDEPENDENT.json').write_text(json.dumps(reports[route],indent=2)+'\n')
+  else:assert reports[route]==json.loads((output/route/'INDEPENDENT.json').read_bytes())
  for route in ['cold','retry']:
   for step in [3,4]:
    for stem in ['result-step-','accepted-step-']:
@@ -156,7 +158,8 @@ def qualify(output):
     external+=D(10000)*exterior(c,t)+EX(p['q']);final=D(10000)*stock(c,c['water1'],t)+phase_stock(liquid,ice,tp,EX(p['cp']))
     residual=final-initial-external;assert abs(residual)<=D('1e-5');residuals.append(str(residual))
    prefixes[route]=residuals
- return dict(status='ACTUAL_FOUR_STEP_ACTIVE_WATER_GAS_PHASE_CONTACT_FULL_ORIGIN_PREFIX_AND_FRESH_PROCESS_RESTORE_RETRY_PASS',full_prefix_residuals_J_m2=prefixes,maximum_prefix_residual_J_m2=str(max(abs(D(v)) for rows in prefixes.values() for v in rows)),complete_hot_cold_and_retry_result_and_physical_state_bytes_exact=True,actual_post_soil_refusal_input_bytes_exact=True,restored_cut=2,restored_liquid_kg_m2=by_hot[2]['joint'][0],restored_ice_kg_m2=by_hot[2]['joint'][1],restored_temperature_C=by_hot[2]['joint'][2],test_explicit_state_image_sha256=H(image),application_native_qualified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',excluded_pair_actual_selections=0)
+  maximum=max(abs(D(v)) for rows in prefixes.values() for v in rows)
+ return dict(status='ACTUAL_FOUR_STEP_ACTIVE_WATER_GAS_PHASE_CONTACT_FULL_ORIGIN_PREFIX_AND_FRESH_PROCESS_RESTORE_RETRY_PASS',full_prefix_residuals_J_m2=prefixes,maximum_prefix_residual_J_m2=str(maximum),complete_hot_cold_and_retry_result_and_physical_state_bytes_exact=True,actual_post_soil_refusal_input_bytes_exact=True,restored_cut=2,restored_liquid_kg_m2=by_hot[2]['joint'][0],restored_ice_kg_m2=by_hot[2]['joint'][1],restored_temperature_C=by_hot[2]['joint'][2],test_explicit_state_image_sha256=H(image),application_native_qualified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',excluded_pair_actual_selections=0)
 
 def run(parent,output,opt):
  assert not subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],cwd=ROOT)
@@ -176,7 +179,7 @@ def run(parent,output,opt):
  invoke([str(compiler),*flags,'-J'+str(output),'-I'+str(parent),'-c',str(output/'caller.f90'),'-o',str(output/'caller.o')],'compile')
  exe=output/('prefix32.exe' if os.name=='nt' else 'prefix32');invoke([str(compiler),*flags,*map(str,imported.values()),str(output/'caller.o'),'-o',str(exe)],'link')
  for name,pin in modules.items():assert H((parent/name).read_bytes())==pin
- build=dict(actual_new_caller_source=head,parent_original_actual_source=old['actual_source'],parent_BUILD=old,parent_BUILD_sha256=H((parent/'BUILD.json').read_bytes()),compiler_sha256=old['compiler_sha256'],optimization=opt,flags=flags,render_identity=identity,generated_caller_sha256=H(source),actual_imported_objects={name:H(p.read_bytes()) for name,p in imported.items()},actual_imported_modules=modules,new_caller_object_sha256=H((output/'caller.o').read_bytes()),executable_sha256=H(exe.read_bytes()),invocations=calls,compile_link_seconds=time.perf_counter()-started,original_B1_units_compiled=0,old_model_periods_repeated=0)
+ build=dict(actual_new_caller_source=head,parent_original_actual_source=old['actual_source'],parent_BUILD=old,parent_BUILD_sha256=H((parent/'BUILD.json').read_bytes()),compiler_sha256=old['compiler_sha256'],optimization=opt,flags=flags,render_identity=identity,generated_caller_sha256=H(source),method_sources={n:H((ROOT/n).read_bytes()) for n in ['tests/nomacro_energy32/prefix.py','tests/nomacro_energy32/reference.py','reference/soil-energy08/oracle.py']},actual_imported_objects={name:H(p.read_bytes()) for name,p in imported.items()},actual_imported_modules=modules,new_caller_object_sha256=H((output/'caller.o').read_bytes()),executable_sha256=H(exe.read_bytes()),invocations=calls,compile_link_seconds=time.perf_counter()-started,original_B1_units_compiled=0,old_model_periods_repeated=0)
  (output/'BUILD.json').write_text(json.dumps(build,indent=2)+'\n')
  for route in ['hot','cold','retry']:
   folder=output/route;folder.mkdir();args=[str(exe),route]
