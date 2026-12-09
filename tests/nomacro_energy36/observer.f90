@@ -1,4 +1,4 @@
-module mod_open_phase35_observer
+module mod_open_phase36_observer
  use iso_fortran_env,only:real64
  use mod_open_water_phase33
  use mod_pure_water_phase31
