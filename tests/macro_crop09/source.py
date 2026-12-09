@@ -1,7 +1,7 @@
 """Current-source successor guard; literal predecessor owners, no projections."""
 import functools,importlib.util,os,subprocess
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2];BASE='3f34757c7009657a755dd26308cf2104c28be655';PRODUCTION_SEAL='8c212a3e620032420be5cfaaf6e7cefcbbfa9115'
+ROOT=Path(__file__).resolve().parents[2];BASE='3f34757c7009657a755dd26308cf2104c28be655';PRODUCTION_SEAL='e7eb1c2aaca232f206ce9b5ad13ced28a813c932'
 PRODUCTION={'app/hybrid_water/macro_crop09.f90','app/hybrid_water/macro_crop09.py','app/hybrid_water/macro_crop09_run.py','app/hybrid_water/macro_crop09_build.py','src/adapter/mod_fmr_macropore_public_input08.f90'}
 LAUNCH='tools/solute/run_water.py';FCI='.github/workflows/fci-canonical.yml';PUB='tests/nomacro_drainage/frost_publication_scope.py'
 LAUNCH_HOOK="""if __name__ == '__main__' and '--macro-v5-crop-project' in sys.argv:
@@ -21,6 +21,25 @@ PUB_HOOK='''    if (Path(__file__).resolve().parents[2]/'tests/macro_crop09/veri
         owner=importlib.util.module_from_spec(spec);spec.loader.exec_module(owner)
         return owner.publication_dependencies_unchanged()
 '''
+
+FCI_INPUT='''      bounded_macro_crop_input:
+        description: Only the selected active macro input source/raw custody gate; no model campaign
+        default: false
+        type: boolean
+'''
+FCI_ENV='          MACRO_CROP_INPUT: ${{ inputs.bounded_macro_crop_input }}\n'
+FCI_PREFLIGHT_OLD='            if [[ "$THERMAL_POLICY" == true ]]; then'
+FCI_PREFLIGHT_NEW='''            if [[ "$MACRO_CROP_INPUT" == true ]]; then
+              python3 -B tests/macro_crop09/select.py "$SWAP5_TEST_SELECTION_RECORD"
+            elif [[ "$THERMAL_POLICY" == true ]]; then'''
+
+def unhook_fci(body):
+ assert body.count(FCI_INPUT)==1 and body.count(FCI_ENV)==1 and body.count(FCI_PREFLIGHT_NEW)==1
+ body=body.replace(FCI_INPUT,'',1).replace(FCI_ENV,'',1).replace(FCI_PREFLIGHT_NEW,FCI_PREFLIGHT_OLD,1)
+ assert body.count('!inputs.bounded_thermal_policy && !inputs.bounded_macro_crop_input')>0
+ body=body.replace('!inputs.bounded_thermal_policy && !inputs.bounded_macro_crop_input','!inputs.bounded_thermal_policy')
+ assert body.count('|| inputs.bounded_thermal_policy || inputs.bounded_macro_crop_input')==1
+ return body.replace('|| inputs.bounded_thermal_policy || inputs.bounded_macro_crop_input','|| inputs.bounded_thermal_policy',1)
 
 def git(*args):
  env=dict(os.environ)
@@ -42,7 +61,7 @@ def check():
   if name==LAUNCH:
    body=blob('HEAD',name);assert body.count(LAUNCH_HOOK.encode())==1 and body.replace(LAUNCH_HOOK.encode(),b'',1)==blob(BASE,name)
   elif name==FCI:
-   body,prior=blob('HEAD',name),blob(BASE,name);new=FCI_HOOK.encode()+FCI_OLD.encode()[10:]
+   body,prior=unhook_fci(blob('HEAD',name).decode()).encode(),blob(BASE,name);new=FCI_HOOK.encode()+FCI_OLD.encode()[10:]
    assert body.count(new)==1 and body.count(FCI_ARTIFACT.encode())==1
    assert body.replace(new,FCI_OLD.encode(),1).replace(FCI_ARTIFACT.encode(),b'',1)==prior
   elif name==PUB:
