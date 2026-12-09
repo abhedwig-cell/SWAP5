@@ -4,6 +4,7 @@ No compiler or production executable invocation. Closed old evidence remains
 at its actual actors; current application proof uses actual new native bytes.
 """
 import argparse,contextlib,functools,hashlib,io,json,pathlib,stat,subprocess,sys,zipfile
+from decimal import Decimal as D
 ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tests.nomacro_energy34 import retained
 from tests.nomacro_energy34.read_application import read as application_read,native
@@ -72,9 +73,26 @@ def read(path,sha,producer,artifact,output):
  # Whole ordinary application, all cuts and actual failed-worker suffixes.
  inventory={p.relative_to(root).as_posix():H(p.read_bytes()) for p in root.rglob('*') if p.is_file()};reports={}
  independent=output/'independent';independent.mkdir();forcing=root/'scenario/energy34.dat'
- for label in ['full','suite/cold-1','suite/cold-2','suite/cold-3','suite/retry-2','suite/retry-3']:
-  with contextlib.redirect_stdout(io.StringIO()):r=application_read(root/label,forcing,independent/(label.replace('/','-')+'.json'))
-  reports[label]=r
+ with contextlib.redirect_stdout(io.StringIO()):reports['full']=application_read(root/'full',forcing,independent/'full.json')
+ # Qualify the actual primary cells/phase operations once. The suffix proof is
+ # reused only after exact actual step, full phase packet, day trace and native
+ # result bytes establish that every physical observation is unchanged.
+ primary_frames=list(frames(root/'full/original/energy08-trace.txt'))
+ primary_lines=(root/'full/original/energy34-days.txt').read_bytes().splitlines(keepends=True)
+ for label in ['suite/cold-1','suite/cold-2','suite/cold-3','suite/retry-2','suite/retry-3']:
+  folder=root/label;execution=json.loads((folder/'EXECUTION.json').read_bytes());cut=execution['start_day'];assert execution['end_day']==4
+  clock=native(root/f'full/accepted-column-1-day-{cut}.zip')['clock'];expected=[r for r in primary_frames if r[0]>=clock]
+  assert list(frames(folder/'original/energy08-trace.txt'))==expected
+  assert (folder/'original/energy34-days.txt').read_bytes()==b''.join(primary_lines[2*cut:])
+  for day in range(cut+1,5):
+   for pattern in ['energy34-phase-{day}.bin','energy34-phase-input-{day}.txt']:
+    n=pattern.format(day=day);assert (folder/'original'/n).read_bytes()==(root/'full/original'/n).read_bytes()
+   assert files(folder/f'accepted-column-1-day-{day}.zip')==files(root/f'full/accepted-column-1-day-{day}.zip')
+  r=dict(reports['full']);r['days']=[q for q in r['days'] if q['day']>cut];r['thermal_steps']=len(expected)
+  r['maximum_cell_J_cm2']=str(max(D(q['maximum_cell_residual_J_cm2']) for q in r['days']))
+  r['maximum_full_origin_prefix_J_cm2']=str(max(D(q['independent_origin_prefix_residual_J_cm2']).copy_abs() for q in r['days']))
+  r['soil_trace_sha256']=H((folder/'original/energy08-trace.txt').read_bytes());reports[label]=r
+  (independent/(label.replace('/','-')+'.json')).write_text(json.dumps(r,indent=2)+'\n')
  assert reports['full']==json.loads((root/'suite/FULL_INDEPENDENT.json').read_bytes())
  for cut in [1,2,3]:assert reports['suite/cold-'+str(cut)]==json.loads((root/f'suite/COLD_{cut}_INDEPENDENT.json').read_bytes())
  for day in [2,3]:assert reports['suite/retry-'+str(day)]==json.loads((root/f'suite/RETRY_{day}_INDEPENDENT.json').read_bytes())
@@ -96,7 +114,7 @@ def read(path,sha,producer,artifact,output):
  pending=root/'suite/pending-native';assert not list(pending.glob('accepted-column-*.zip')) and not (pending/'original/macro.bin').exists() and not (pending/'original/energy08-trace.txt').exists()
  assert b'E34 native requires closed accepted day before opening writer' in (pending/'original/donor.stderr').read_bytes()
  assert inventory=={p.relative_to(root).as_posix():H(p.read_bytes()) for p in root.rglob('*') if p.is_file()}
- r=dict(status='ORIGINAL_NATIVE_HTTP_ACTUAL_OPEN_PHASE_WARM_SOIL_ALL_CELLS_ORIGIN_COLD_EMPTY_AND_POST_SOIL_REFUSAL_CUSTODY_PASS',actual_reader_source=git('rev-parse','HEAD').decode().strip(),actual_scientific_source=producer,artifact=str(artifact),archive_sha256=sha,compiler_sha256=pin,optimization=opt,actual_E30_source=ob['actual_source'],actual_E33_source=pb['actual_source'],actual_reused_numerical_objects=84,new_compiler_link_invocations=7,actual_thermal_steps=len(actual),maximum_cell_J_cm2=result['maximum_cell_J_cm2'],maximum_full_origin_prefix_J_cm2=result['maximum_full_origin_prefix_J_cm2'],complete_hot_cold_clean_worker_retry_result_end_and_macro_bytes_exact=True,actual_post_soil_owned_accepted_bytes_unchanged=True,all_original_raw_bytes_unchanged=True,new_original_B1_numeric_correction_justified=False,universal_private_water_crop_rollback_qualified=False,whole_original_snow_application_qualified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',compiler_executions=0,production_model_executions=0,old_model_periods_repeated=0,excluded_pair_actual_selections=0)
+ r=dict(status='ORIGINAL_NATIVE_HTTP_ACTUAL_OPEN_PHASE_WARM_SOIL_ALL_CELLS_ORIGIN_COLD_EMPTY_AND_POST_SOIL_REFUSAL_CUSTODY_PASS',actual_reader_source=git('rev-parse','HEAD').decode().strip(),actual_scientific_source=producer,artifact=str(artifact),archive_sha256=sha,compiler_sha256=pin,optimization=opt,actual_E30_source=ob['actual_source'],actual_E33_source=pb['actual_source'],actual_reused_numerical_objects=84,new_compiler_link_invocations=7,actual_thermal_steps=len(actual),maximum_cell_J_cm2=result['maximum_cell_J_cm2'],maximum_full_origin_prefix_J_cm2=result['maximum_full_origin_prefix_J_cm2'],complete_hot_cold_clean_worker_retry_result_end_and_macro_bytes_exact=True,actual_post_soil_owned_accepted_bytes_unchanged=True,all_original_raw_bytes_unchanged=True,fresh_primary_reference_qualifications=1,exact_step_phase_packet_day_trace_and_full_native_proof_reused_suffixes=5,new_original_B1_numeric_correction_justified=False,universal_private_water_crop_rollback_qualified=False,whole_original_snow_application_qualified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',compiler_executions=0,production_model_executions=0,old_model_periods_repeated=0,excluded_pair_actual_selections=0)
  (output/'RESULT.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r));return r
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--path',type=pathlib.Path,required=True);p.add_argument('--sha',required=True);p.add_argument('--producer',required=True);p.add_argument('--artifact',required=True);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args();read(a.path,a.sha,a.producer,a.artifact,a.output)
