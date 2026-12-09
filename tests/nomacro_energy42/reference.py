@@ -70,7 +70,11 @@ def read(directory,output):
     observations[index]=(q,soil,packet,v)
    reports.append(report)
   assert next(rows,None) is None
-  parents=list(frames(directory/'SOIL_PARENT.txt'));soil_frames={}
+  parents=[];parent_lines=iter((directory/'SOIL_PARENT.txt').read_text().splitlines())
+  for line in parent_lines:
+   h=line.split();assert h[0]=='ENERGY08_STEP' and len(h)==3 and h[2]=='1' and int(h[1])==len(parents)+1
+   q=request(parent_lines);r=read_result(parent_lines,3);parents.append((int(h[1]),1,q,r))
+  soil_frames={} 
   for serial,(_,_,q,r) in enumerate(parents,1):
    soil_frames[serial]=(q,r)
    if r['produced']:
