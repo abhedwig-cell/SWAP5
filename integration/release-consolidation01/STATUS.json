@@ -27,7 +27,7 @@
       "grass1827",
       "hupsel1096",
       "saltfarm1461",
-      "Andelst nomacro481 explicit SWMACRO0 projection",
+      "Independent previously qualified tillage/drainage water35 exact source, not a new historical campaign",
       "Andelst v5 481",
       "normalized5cell2domain2interval"
     ],
@@ -39,6 +39,12 @@
       "classification": "RELEASE_BLOCKER",
       "finding": "Macro public build requires git even in source package",
       "action": "Generic validated RELEASE_MANIFEST source identity; preserve real Git identity in checkout"
+    },
+    {
+      "id": "S01",
+      "classification": "LIMITED_SCOPE",
+      "finding": "Exploratory Andelst SWMACRO0 view requires unsupported bottom3 implicit/drainage and is not a valid release application",
+      "action": "Exclude view; retain original source and failed preflight records; use existing independently qualified35-day case"
     }
   ],
   "dependency_surface": [
