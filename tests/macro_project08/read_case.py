@@ -11,6 +11,9 @@ def inspect(read,root,host,opt,original,source_check):
  record=lambda name:json.loads(read(name))
  q=record('project-evidence/RESULT.json');assert q['complete']and q['optimization']==opt
  meta=record('project-build/bundle/APPLICATION.json');b=meta['build'];assert b['build_complete']and b['optimization']==opt
+ plain=lambda flags:[f for f in flags if not f.startswith(('-I','-J'))]
+ expected=['-'+opt,'-std=f2008','-ffree-line-length-none','-ffp-contract=off']+(['-g','-fcheck=all','-ffpe-trap=invalid,zero,overflow']if opt=='O0'else[])
+ assert plain(b['flags'])==expected
  assert H(read('project-build/bundle/native-build/'+Path(b['executable']).name))==b['executable_sha256']
  source_hashes=dict(meta['host_sources'])
  for row in b['compile']:
@@ -78,6 +81,7 @@ def inspect(read,root,host,opt,original,source_check):
  assert read('default-evidence/run/day-0001/native.bin')==default_old('day-0001/native.bin')
  assert read('default-evidence/run/daily.csv').splitlines()==default_old('daily.csv').splitlines()[:2]
  default_meta=record('default-build/APPLICATION.json');db=default_meta['build'];assert db['build_complete']and db['compiler_sha256']==b['compiler_sha256']
+ assert plain(db['flags'])==expected
  assert H(read('default-build/native-build/'+Path(db['executable']).name))==db['executable_sha256']
  for row in db['compile']:
   source_hashes[row['source']]=row['source_sha256'];c=row['command'];assert c['returncode']==0 and not c['censored']and c['seconds']<=c['limit_seconds'];assert c['limit_seconds']==(60 if Path(row['source']).stem in('mod_fmr_serialized_reference_backend','mod_fmr_production_application_bootstrap')else 20)
