@@ -4,6 +4,54 @@
   "original_native_contexts": 4,
   "original_main_job_roles": "ALL_FOUR_TERMINAL_SUCCESS",
   "original_scientific_raw_data": "296a2e5e2079ced7b829e68b8d7ccd0689bac9d1",
-  "code_admission_pending": true,
-  "whole_SWAP_energy_qualified": false
+  "code_admission_pending": false,
+  "whole_SWAP_energy_qualified": false,
+  "actual_code_admission": {
+    "P": "933d029997a8800e33faa0ff87b1ac5b0aa60b5c",
+    "C": "132489db05bda2a8b869307e389efbf943ba8d05",
+    "S": "779c190b0f83baf2f24cdb417f1e0f304673a05a",
+    "tree": "2760257f7cdef03f7591f5bbde8eca32891d4e4e",
+    "M": "7f0a72ddd674d28fd961474876b3fcbd10630d77",
+    "actual_C_S_M_full_source_report_equal_except_actual_head_fields": true,
+    "original_PR_source_HTTP_equals_actual_genuine_S": true,
+    "original_canonical_source_HTTP_equals_actual_M": true,
+    "selected_workflows": {
+      "PR": {
+        "selected_success": 10,
+        "not_selected_cancelled_not_PASS": 21,
+        "original_snapshot": "PR1954_TERMINAL_INITIAL.json"
+      },
+      "CANONICAL": {
+        "selected_success": 4,
+        "not_selected_cancelled_not_PASS": 2,
+        "original_snapshot": "CANONICAL1954_TERMINAL_INITIAL.json"
+      }
+    },
+    "scientific_source": "325861eae56d00f845084dc7554a051a793d59cd",
+    "scientific_run": 48265356466,
+    "bounded_explicit_open_radiative_phase_soil_complete_mass_energy_qualified": true,
+    "whole_SWAP_energy_qualified": false,
+    "historical_scientific_equivalence": "NOT_QUALIFIED",
+    "excluded_pair_actual_selections": 0
+  },
+  "actual_source_artifact_custody": {
+    "genuine_S": {
+      "id": 16266597532,
+      "run": 48269557327,
+      "sha256": "65e207401a13caa6f17a3912ec994ba29f0a71fd7138c5262e8713124cffb149",
+      "bytes": 3213,
+      "member": "modular-feedback/nomacro-energy42.json",
+      "member_sha256": "2983b2996d0e83e4251861033ee944ecb4d7dd0ec8a6f05c03026e5e37413775",
+      "actual_S_report_exact": true
+    },
+    "actual_M": {
+      "id": 16267406907,
+      "run": 48270638505,
+      "sha256": "65f076e4d0a11cfed7499b01267f186acdf82cf7eb0f46fafcf4b5d0480d071b",
+      "bytes": 3213,
+      "member": "modular-feedback/nomacro-energy42.json",
+      "member_sha256": "42c34c9d6ed7c527c0dabd0f9a8ce2784a4cdfc38ee78618e5d6a1dddd35f239",
+      "actual_M_report_exact": true
+    }
+  }
 }
