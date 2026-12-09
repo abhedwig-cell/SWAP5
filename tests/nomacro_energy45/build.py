@@ -15,8 +15,13 @@ def build(closed,interface,output,opt):
   reused[name]=dict(sha256=H(b),original_actual_compilation_source=bm['actual_source'],unit=u,original_actual_invocation=bm['invocations'][i],original_BUILD_sha256=H((closed/'BUILD.json').read_bytes()),flags=bm['flags'])
  # Only a compiler module TYPE interface is imported; no old atmosphere runtime is linked.
  name='mod_atmosphere_phase_soil39.mod';b=(interface/name).read_bytes();(output/name).write_bytes(b)
- origin=im['reused_objects']['atmosphere39.o'];assert git('cat-file','blob','8792c519c3ba5009569600d0f2c6e4135909d4a1:src/process/mod_atmosphere_phase_soil39.f90')==git('cat-file','blob','HEAD:src/process/mod_atmosphere_phase_soil39.f90')
- interface_record=dict(sha256=H(b),actual_B43_BUILD_sha256=H((interface/'BUILD.json').read_bytes()),original_transitive_compilation_records=origin,actual_local_atmosphere39_compilation_source='8792c519c3ba5009569600d0f2c6e4135909d4a1',type_interface_only=True,old_atmosphere39_runtime_linked=False)
+ if (interface/'TYPE_INTERFACE.json').exists():
+  interface_record=json.loads((interface/'TYPE_INTERFACE.json').read_bytes());assert interface_record['module_sha256']==H(b) and interface_record['compiler_sha256']==pin and interface_record['optimization']==opt
+  assert interface_record['original_BUILD_sha256']==H((interface/'BUILD.json').read_bytes()) and interface_record['original_actual_compilation_source']==im['actual_source']
+  assert git('cat-file','blob',im['actual_source']+':src/process/mod_atmosphere_phase_soil39.f90')==git('cat-file','blob','HEAD:src/process/mod_atmosphere_phase_soil39.f90')
+ else:
+  origin=im['reused_objects']['atmosphere39.o'];assert git('cat-file','blob','8792c519c3ba5009569600d0f2c6e4135909d4a1:src/process/mod_atmosphere_phase_soil39.f90')==git('cat-file','blob','HEAD:src/process/mod_atmosphere_phase_soil39.f90')
+  interface_record=dict(sha256=H(b),actual_B43_BUILD_sha256=H((interface/'BUILD.json').read_bytes()),original_transitive_compilation_records=origin,actual_local_atmosphere39_compilation_source='8792c519c3ba5009569600d0f2c6e4135909d4a1',type_interface_only=True,old_atmosphere39_runtime_linked=False)
  sources=['src/process/mod_bare_surface_energy15.f90','src/process/mod_bare_atmosphere_soil45.f90','tests/nomacro_energy45/driver.f90'];flags=bm['flags'];calls=[]
  record=dict(actual_source=git('rev-parse','HEAD').decode().strip(),scope=scope,compiler_sha256=pin,compiler_version=subprocess.check_output([compiler,'--version']).decode().splitlines()[0],optimization=opt,flags=flags,sources={u:H((ROOT/u).read_bytes()) for u in sources},reused_objects=reused,retained_module_type_interface=interface_record,old_E15_body_compiled_literal_once=True,literal_E15_unit_language_mode="GNU_EXTENSION_AS_EXISTING_E15_RECIPE",new_E45_and_driver_language_mode="STRICT_F2008",old_B1_numerical_units_compiled=False,old_model_periods_repeated=0)
  (output/'BEFORE_COMPILE.json').write_text(json.dumps(record,indent=2)+'\n')
