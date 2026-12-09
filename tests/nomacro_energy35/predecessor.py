@@ -9,7 +9,7 @@ def archive(ref,path,pin):
  for n,p in mf['files'].items():b=z.read(n);assert len(b)==p['bytes'] and H(b)==p['sha256']
  return z,mf
 def verify():
- z,mf=archive(CODE,'integration/nomacro-energy34/AUDIT/ENERGY33_CODE_ADMISSION_RAW_V1.zip','23fffe64abc1677133332445e0c5a09f8ea96a71a542f216389ac8809d517dbd');reports={}
+ z,mf=archive(CODE,'integration/nomacro-energy34/AUDIT/ENERGY34_CODE_ADMISSION_RAW_V1.zip','23fffe64abc1677133332445e0c5a09f8ea96a71a542f216389ac8809d517dbd');reports={}
  for label,ref in [('C',C),('S',S),('M',M)]:
   if 'audit/ACTUAL_'+label+'.commit' in z.namelist():assert z.read('audit/ACTUAL_'+label+'.commit')==git('cat-file','commit',ref)
   r=json.loads(z.read('actors/'+label+'.json'));assert r['actual_head']==r['scope']['actual_head']==ref and r['actual_tree']==git('rev-parse',ref+'^{tree}').decode().strip()
@@ -27,7 +27,7 @@ def verify():
   assert all(r['status']=='completed' and r['conclusion']=='success' for r in chosen) and all(r['status']=='completed' and r['conclusion']=='cancelled' for r in other)
   counts[role]=dict(selected_success=len(chosen),not_selected_cancelled_not_PASS=len(other))
  assert counts['PR']['selected_success']==10 and counts['CANONICAL']['selected_success']==4
- meta,mm=archive(META,'integration/nomacro-energy34/AUDIT/ENERGY33_METADATA_SCOPE_V1.zip','85544f6dc9dbd68227cb9faa05dd7bede08f1667a809a27d634ac1c04be87a54')
+ meta,mm=archive(META,'integration/nomacro-energy34/AUDIT/ENERGY34_METADATA_SCOPE_V1.zip','85544f6dc9dbd68227cb9faa05dd7bede08f1667a809a27d634ac1c04be87a54')
  assert set(git('diff','--name-only',M,BASE).decode().splitlines())=={'integration/nomacro-energy34/'+n for n in ('STATUS.json','RECOVERY.md','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json')}
  status=json.loads(git('cat-file','blob',BASE+':integration/nomacro-energy34/STATUS.json'));assert status['canonical_admitted'] and status['qualified'] and not status['whole_SWAP_energy_qualified']
  return dict(status='SEALED_E34_ACTUAL_C_GENUINE_S_M_ORIGINAL_CI_AND_FOUR_FILE_METADATA_EXACT_REUSED',code_archive_data=CODE,metadata_archive_data=META,actual_C=C,actual_S=S,actual_M=M,actual_metadata_M=BASE,original_scientific_source=mf['original_scientific_source'],original_scientific_run=mf['original_scientific_run'],original_native_data='9e75b04eb5dc7dbec03b2077ffe04108169cbbf6',actual_CI_counts=counts,old_owner_executed=False,old_owner_HEAD_projected=False,compiler_executions=0,production_model_executions=0,old_qualified_periods_repeated=0,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',excluded_pair_actual_selections=0)
