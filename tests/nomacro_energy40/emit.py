@@ -9,9 +9,9 @@ def emit(provider,case,output,opt='O0'):
   p=output/name;b=p.read_bytes();s=b
   pairs=[(b'mod_open_snow_energy37',b'mod_open_snow_energy40'),(b'S5EW3701',b'S5EW4001'),(b'ENERGY37_',b'ENERGY40_')]
   pairs += [( (f+'37').encode(),(f+'40').encode()) for f in ['snow','route','finish','pending_native_probe','seed','native','precheck_native','step','contact','top_donor','solve']]
-  for old,new in pairs:
-   assert new not in s
-   s=s.replace(old,new)
+  assert all(new not in b for old,new in pairs)
+  pairs.sort(key=lambda pair:len(pair[0]),reverse=True)
+  for old,new in pairs:s=s.replace(old,new)
   inverse=s
   for old,new in reversed(pairs):inverse=inverse.replace(new,old)
   assert inverse==b
