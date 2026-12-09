@@ -43,6 +43,27 @@ and its native controls still require112cells/8layers/5domains; this unit must
 not report arbitrary-project readiness. New heat/chemistry and historical
 equivalence remain outside scope. Native routes retain20s if later selected.
 
+## Explicit dimensioned material seam
+
+Add a distinct50702 material packet and an explicit allow_dimensioned argument
+on the existing material normalizer. Existing callers omit the argument and
+must continue to accept only the literal50701/112/8/5 contract.50702uses the same
+field meanings, original initialized v5 coefficients and normalization owners;
+its counts are read before allocation under the existing codec product bound.
+Only array dimensions and structural admission change, no process equation or
+initialization expression. A normalized JSON document supplies all fields and
+original provenance explicitly, including coefficient meaning. It is not a
+legacy-project reader or a calibrated field parameter set.
+
+Select one real small O0/O2 material-normalization caller: original50701 packets
+through the unchanged default route, corresponding50702content through the
+explicit route, and a labelled manufactured5cell/1layer/2domain geometry. Compare
+all normalized original material/state/configuration fields, and check new shape,
+production readiness and independent initial water inventory. Refuse50702by the
+default route, old50701with changed dimensions, missing provenance, invalid
+counts/indices/coefficients/fractions and wrong CRC. Compile/link/native20s each;
+no full hydraulic run, no forcing fabrication, no new solver qualification.
+
 Primary source discovery (consulted 2026-12-09):
 - https://swap.wur.nl/DownloadHistory/swap32%2836%29/TestCases_Swap3.2.36_20111107.pdf
   MacroPores1 is Andelst, not an independent site.
