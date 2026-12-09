@@ -1,4 +1,5 @@
 """Explicit public v5 water project on the normal SWAP5 launcher and FMR kernel."""
+from source_identity import source_commit
 import argparse,csv,hashlib,io,json,math,os,re,shutil,struct,subprocess,sys,time,zipfile,zlib
 from datetime import date
 from pathlib import Path
@@ -71,8 +72,8 @@ def verify_bundle(bundle):
 def make_bundle(directory,input,opt,reuse=None):
  directory=new_output(directory,input)
  project=prepare_project(input,directory/'input');b=build(directory/'native-build',opt,reuse)
- names=['tools/solute/run_water.py']+['app/hybrid_water/'+n for n in('macro_project.py','native_inventory.py','fortran_build.py','macro_public08.py','macro_v5_mapping.py','macro_v5_envelope07.json')]
- host={n:H((ROOT/n).read_bytes())for n in names};r=dict(model=MODEL,project=project,build=b,host_sources=host,host_source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip());r['binding']=H(json.dumps(dict(project=project,executable=b['executable_sha256'],host=host),sort_keys=True).encode());(directory/'APPLICATION.json').write_text(json.dumps(r,indent=2)+'\n');return r
+ names=['tools/solute/run_water.py']+['app/hybrid_water/'+n for n in('macro_project.py','source_identity.py','native_inventory.py','fortran_build.py','macro_public08.py','macro_v5_mapping.py','macro_v5_envelope07.json')]
+ host={n:H((ROOT/n).read_bytes())for n in names};r=dict(model=MODEL,project=project,build=b,host_sources=host,host_source_head=source_commit(ROOT));r['binding']=H(json.dumps(dict(project=project,executable=b['executable_sha256'],host=host),sort_keys=True).encode());(directory/'APPLICATION.json').write_text(json.dumps(r,indent=2)+'\n');return r
 def checkpoint(path,native,record,replace=False):
  payload=native.read_bytes();record=dict(record,native_sha256=H(payload))
  path=Path(path)
