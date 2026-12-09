@@ -5,7 +5,7 @@ initialization and assertions on the additive accepted-only output interface.
 """
 import argparse,hashlib,json,os,subprocess,sys,time
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2];sys.path[:0]=[str(ROOT/'tests/macro_integration05'),str(ROOT/'tests/macro_core')]
+ROOT=Path(__file__).resolve().parents[2];sys.path[:0]=[str(ROOT/'app/hybrid_water'),str(ROOT/'tests/macro_integration05'),str(ROOT/'tests/macro_core')]
 from composition import fixture
 H=lambda b:hashlib.sha256(b).hexdigest()
 p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--label',default='008');p.add_argument('--independent',action='store_true');a=p.parse_args()
@@ -59,7 +59,7 @@ compiler=prior['compile'][0]['command']['argv'][0]
 # predecessor module images. A mere lexical directory sort selects stale ABI.
 roots=list(dict.fromkeys(Path(x['object']).parent for x in reversed(prior['compile'])))
 flags=[x for x in prior['flags']if not x.startswith(('-I','-J'))]+['-I'+str(build),'-J'+str(build)]+['-I'+str(x)for x in roots];env={**os.environ,'PATH':str(Path(compiler).parent)+os.pathsep+os.environ.get('PATH','')}
-r=dict(scope='Existing two-cell v5 module/application verification, accepted-output isolation and stricter one-Newton rollback/direct smaller retry; not independent historical field data.',independent_application=a.independent,source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),optimization=a.opt,compiler_sha256=prior['compiler_sha256'],generated_source_sha256=H(source.read_bytes()),fixture_source_sha256=H((ROOT/'tests/macro_core/priority04_core_case.f90').read_bytes()),include_sha256=H(include_path.read_bytes()),objects=[],commands=[],complete=False)
+r=dict(scope='Existing two-cell v5 module/application verification, accepted-output isolation and stricter one-Newton rollback/direct smaller retry; not independent historical field data.',independent_application=a.independent,source_head=__import__('source_identity').source_commit(ROOT),optimization=a.opt,compiler_sha256=prior['compiler_sha256'],generated_source_sha256=H(source.read_bytes()),fixture_source_sha256=H((ROOT/'tests/macro_core/priority04_core_case.f90').read_bytes()),include_sha256=H(include_path.read_bytes()),objects=[],commands=[],complete=False)
 def persist():(out/'RESULT.json').write_text(json.dumps(r,indent=2)+'\n')
 def command(argv,limit=20):
  start=time.monotonic();q=subprocess.Popen(list(map(str,argv)),cwd=out,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE)

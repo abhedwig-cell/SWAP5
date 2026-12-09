@@ -1,4 +1,5 @@
 """Explicit source-bound normalized water projects on the existing FMR kernel."""
+from source_identity import source_commit
 import argparse,csv,hashlib,json,math,os,struct,subprocess,sys,time,zipfile,zlib
 from pathlib import Path,PurePosixPath
 from macro_material_general07 import prepare_material,verify_prepared_material
@@ -13,7 +14,7 @@ FIELDS=('t0_day','t1_day','top_flux_cm_day','bottom_flux_cm_day','net_rain_cm_da
 HOST=('tools/solute/run_water.py','app/hybrid_water/macro_project08.py',
       'app/hybrid_water/macro_project08_build.py','app/hybrid_water/macro_project.py',
       'app/hybrid_water/macro_material_general07.py','app/hybrid_water/macro_inventory_general07.py',
-      'app/hybrid_water/fortran_build.py')
+      'app/hybrid_water/fortran_build.py','app/hybrid_water/source_identity.py')
 
 
 def keys(d,expected):
@@ -90,7 +91,7 @@ def make_bundle(project,output,opt,reuse=None):
   target=source/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(body)
  (output/'material.bin').write_bytes(data['material']);(output/'project.bin').write_bytes(data['controls'])
  b=build(output/'native-build',opt,reuse)
- r=dict(schema=SCHEMA,material=data['material_receipt'],provenance=data['document']['provenance'],source_files={n:H(v)for n,v in data['sources'].items()},packets={n:H((output/n).read_bytes())for n in('material.bin','project.bin')},build=b,host_sources={n:H((ROOT/n).read_bytes())for n in HOST},source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),native_limit_seconds=20,field_qualified=False)
+ r=dict(schema=SCHEMA,material=data['material_receipt'],provenance=data['document']['provenance'],source_files={n:H(v)for n,v in data['sources'].items()},packets={n:H((output/n).read_bytes())for n in('material.bin','project.bin')},build=b,host_sources={n:H((ROOT/n).read_bytes())for n in HOST},source_head=source_commit(ROOT),native_limit_seconds=20,field_qualified=False)
  r['binding']=binding(r);atomic_json(output/'APPLICATION.json',r);return r
 
 

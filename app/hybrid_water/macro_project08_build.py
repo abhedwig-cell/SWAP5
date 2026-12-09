@@ -1,4 +1,5 @@
 """Coherent measured production closure; unchanged native and compile budgets."""
+from source_identity import source_commit
 import hashlib,json,os,shutil,subprocess,time
 from pathlib import Path
 from fortran_build import closure,MODULE
@@ -13,7 +14,7 @@ def build(output,opt,reuse=None):
   prior=json.loads(Path(reuse).read_text());assert prior['build_complete']and prior['compiler_sha256']==H(fc.read_bytes())and prior['optimization']==opt
   assert [f for f in prior['flags']if not f.startswith(('-I','-J'))]==plain
   old={r['source']:r for r in prior['compile']};roots=list(dict.fromkeys(Path(r['object']).parent for r in reversed(prior['compile'])));flags+=['-I'+str(p)for p in roots]
- r=dict(source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),compiler=str(fc),compiler_sha256=H(fc.read_bytes()),optimization=opt,flags=flags,compile=[],build_complete=False,reused_module_images={str(p):H(p.read_bytes())for folder in roots for p in folder.glob('*.mod')})
+ r=dict(source_head=source_commit(ROOT),compiler=str(fc),compiler_sha256=H(fc.read_bytes()),optimization=opt,flags=flags,compile=[],build_complete=False,reused_module_images={str(p):H(p.read_bytes())for folder in roots for p in folder.glob('*.mod')})
  env={**os.environ,'PATH':str(fc.parent)+os.pathsep+os.environ.get('PATH',''),'PYTHONDONTWRITEBYTECODE':'1','GIT_NO_LAZY_FETCH':'1'}
  def persist():(output/'BUILD.json').write_text(json.dumps(r,indent=2)+'\n')
  def command(argv,limit):
