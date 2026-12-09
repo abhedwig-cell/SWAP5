@@ -129,3 +129,22 @@ Affected invariants:3,4,5,7,9,13,21,23,25,26,29. No general kernel/schema rewrit
 new freezing curve or private-ABI production observer is selected. Whole original
 Snow, soil freezing/equilibrium, universal private water/crop rollback and global
 historical scientific equivalence remain NOT_QUALIFIED until matching evidence.
+
+## Actual bounded native result (2026-12-09; code admission pending)
+
+Scientific source d17d3748246e3c41144975e61a41214ef8ec38d4, original run
+48190119783, passes Windows/Ubuntu O0/O2. Independent original-HTTP reader
+992fa48f021347eb8b0ba971fc4b03b599d896ce checks 87 linked objects,681 imported
+original files,241 retained predecessor files and20 numerical source bodies
+per context, with no compiler or production model execution. The maximum
+full-prefix energy residual across positive native windows is
+8.782067806060983e-11 J/cm2 against the unchanged1e-9 gate.
+
+Both native cuts, including retained liquid0.2cm after day2, reproduce complete
+result.end/macro.bin and physical suffixes exactly within each context. Seven
+actual live refusals and six actual decoder roles preserve their original raw
+identities. Late rain/contact and sublimation refusals preserve accepted owner
+bytes; a clean worker retries from the exact complete checkpoint. This does
+not establish restoration of all original private water/crop work vectors.
+No B1 numerical correction is justified by these bounded results. Whole original
+Snow, phase equilibrium and historical scientific equivalence remain unqualified.
