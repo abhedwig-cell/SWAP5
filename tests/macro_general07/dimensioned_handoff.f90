@@ -35,6 +35,8 @@ program dimensioned_handoff
  n=size(m%z);call require(n==5.and.m%macro%geometry%num_domains==2,'single predeclared manufactured geometry')
  allocate(config%tiles(1));config%standard_macropore=.true.;config%allocate_macro_interval_mass=.true.
  call configure_fmr_macropore_core_iteration(config%macropore_policy,ok);call require(ok,'existing iteration profile')
+ call get_command_argument(6,argument)
+ if(trim(argument)=='trace')config%macropore_policy%emit_stage_diagnostics=.true.
  config%numerical%transaction%temporal_mode=TX_TEMPORAL_EXTERNAL_FULL_HALF
  config%numerical%transaction%temporal_tolerance=1d0;config%numerical%transaction%mass_tolerance=1d-9
  config%numerical%transaction%max_retries=4;config%numerical%transaction%retry_scale=.5d0

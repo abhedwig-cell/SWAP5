@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'app/hybrid_water'))
 from macro_inventory_general07 import material_from_source_packet,read_inventory
 H=lambda b:hashlib.sha256(b).hexdigest()
-p=argparse.ArgumentParser();p.add_argument('--public-build',type=Path,required=True);p.add_argument('--material',type=Path,required=True);p.add_argument('--build',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--observe-refusal',action='store_true');a=p.parse_args();a.build=a.build.resolve();a.output=a.output.resolve();a.build.mkdir();a.output.mkdir()
+p=argparse.ArgumentParser();p.add_argument('--public-build',type=Path,required=True);p.add_argument('--material',type=Path,required=True);p.add_argument('--build',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--observe-refusal',action='store_true');p.add_argument('--trace-preflight',action='store_true');a=p.parse_args();a.build=a.build.resolve();a.output=a.output.resolve();a.build.mkdir();a.output.mkdir()
 prior=json.loads(a.public_build.read_text());assert prior['build_complete'];rows=[r for r in prior['compile']if r['source']!='app/hybrid_water/project_window.f90']
 for row in rows:
  assert H((ROOT/row['source']).read_bytes())==row['source_sha256']and H(Path(row['object']).read_bytes())==row['object_sha256']
@@ -21,7 +21,7 @@ def command(label,argv):
 source=ROOT/'tests/macro_general07/dimensioned_handoff.f90';obj=a.build/'handoff.o';command('compile',[fc,*flags,'-c',source,'-o',obj]);r['caller_source_sha256']=H(source.read_bytes());r['caller_object_sha256']=H(obj.read_bytes())
 exe=a.build/('handoff.exe'if os.name=='nt'else'handoff');rsp=a.build/'link.rsp';rsp.write_text('\n'.join('"'+str(x).replace('\\','/')+'"'for x in[*flags,*[x['object']for x in rows],obj,'-o',exe]));command('link',[fc,'@'+str(rsp)]);r['executable_sha256']=H(exe.read_bytes())
 material=material_from_source_packet(a.material.read_bytes());identity=material.parameter_id
-hot=command('hot',[exe,a.material.resolve(),identity,'hot',a.output/'hot'])
+hot=command('hot',[exe,a.material.resolve(),identity,'hot',a.output/'hot',*( ['-','trace']if a.trace_preflight else[])])
 if hot['returncode']!=0:
  assert(a.output/'hot-initial.bin').read_bytes()==(a.output/'hot-refused.bin').read_bytes()
  r.update(complete=False,refusal_observation_complete=True,hydraulic_handoff_qualified=False,rollback_native_exact=True,field_qualified=False,files={x.name:H(x.read_bytes())for x in a.output.glob('*.bin')});persist();print(json.dumps({k:v for k,v in r.items()if k not in('objects','commands')}));raise SystemExit(0)
