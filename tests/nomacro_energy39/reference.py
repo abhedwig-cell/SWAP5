@@ -145,7 +145,8 @@ def observe(directory,cases):
    else:
     actual_request,actual_soil=frames[serial];assert actual_soil['produced']
     actual_qa,_=atmosphere(source,EX(actual_request['contact_t'][0]));total=actual_qa+SCALE*EX(source['k'])*(EX(actual_soil['temperature'][0])-EX(actual_request['contact_t'][0]))
-    assert abs(amount-total)<=LIMIT and actual_request['contact'][0]==float(source['k'])
+    assert amount==EX(float(total)) and actual_request['contact'][0]==float(source['k'])
+    if h[7]=='T':assert abs(amount-total)<=LIMIT
    if ledger[4]=='T':inventory=list(map(EX,map(float,next(phase_rows).split())));assert len(inventory)==2
    if h[7]=='T':
     assert status==0 and h[6]=='T' and ledger[1:5]==['0','T','T','T']
