@@ -34,12 +34,15 @@ contains
   type(atmosphere39_forcing_t),intent(in)::atmos
   type(bare_atmosphere45_result_t),intent(out)::out
   procedure(bare_atmosphere45_observer_t),optional::observer
+  procedure(bare_atmosphere45_observer_t),pointer::callback
   type(bare_surface15_forcing_t)::f
   type(bare_surface15_result_t)::parent,best
   real(real64)::lo,hi,mid,best_x
   real(real128)::value,vlo,vhi,score,best_score,used,actual,sw,lw,emit,air,stock,external,skin,whole,cw,cg,c0,c1,t,rain,vapor,runoff
   integer::code,j,n
   logical::available
+  nullify(callback)
+  if(present(observer))callback=>observer
   out=bare_atmosphere45_result_t();available=.false.;best_score=huge(1.0_real128)
   if(.not.atmos%forcing_available.or..not.atmos%properties_available.or.len_trim(atmos%owner)==0)return
   if(any(.not.ieee_is_finite([atmos%shortwave_j_m2,atmos%longwave_down_j_m2,atmos%duration_seconds,atmos%albedo, &
@@ -150,7 +153,7 @@ contains
    if(.not.ieee_is_finite(q).or.abs(q)>real(huge(1d0),real128)/4)return
    f%radiation=real(q/SCALE,real64)
    call trial_bare_surface15(r,f,parent);out%parent_calls=out%parent_calls+1;out%last_parent_status=parent%status
-   if(present(observer))call observer(x,r,f,parent)
+   if(associated(callback))call callback(x,r,f,parent)
    code=B45_PARENT
    if(.not.parent%produced)return
    code=B45_NUMERIC
