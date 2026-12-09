@@ -1,9 +1,9 @@
 {
-  "status": "OPEN_PHASE_LOCAL_O0_O2_PARENT_FULL_ENERGY_REFUSAL_AND_RETRY_PASS_NATIVE_PENDING",
+  "status": "BOUNDED_OPEN_PHASE_NATIVE4_PARENT_FULL_ENERGY_AND_RETRY_SCIENCE_QUALIFIED_ADMISSION_PENDING",
   "baseline": "19b950d208f674a85ae95ff00add3cda534591c9",
   "implemented": true,
   "tested": true,
-  "qualified": false,
+  "qualified": true,
   "canonical_admitted": false,
   "application_native_qualified": false,
   "whole_original_snow_qualified": false,
@@ -14,5 +14,10 @@
   "actual_local_source": "4dfa6d00ab1b16f6b82f6d3768ae7b7e2ddc79f2",
   "positive_cases_per_variant": 25,
   "negative_cases_per_variant": 26,
-  "maximum_local_full_energy_J_m2": "2.142641619684582110494375229E-10"
+  "maximum_local_full_energy_J_m2": "2.142641619684582110494375229E-10",
+  "scientific_source": "ca720699c778f8b61f40f5a5fd3e14c94419cd2d",
+  "scientific_run": 48212749822,
+  "actual_independent_reader_source": "2a6b2f0908495c8237f1bcb39c9833039c3b03cd",
+  "native_contexts": 4,
+  "maximum_native_full_energy_J_m2": "2.142641619684582110494375229E-10"
 }
