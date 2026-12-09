@@ -56,7 +56,6 @@ def read(directory,forcing,output):
    c=dict(cp=cp,tmin=tmin,tmax=tmax,known=1,owner=1,liquid=liquid0,ice=ice0,t=phase_t,tk=int(liquid0+ice0>0),snow=snowfall,rain=rain,snow_t=snow_t,rain_t=rain_t,heat=heat,subl=sub,retention=retention,fk=1,fo=1,sk=1,rk=1)
    phase_report=qualify(dict(name='actual-application-day-'+str(day),status=0,input=c),phase)
    p1=phase['candidate'];assert [export,export_t,vapor,vapor_t]==[phase[k] for k in ['liquid_export','liquid_export_t','vapor_export','vapor_export_t']]
-   assert abs(10*ex(s1)-ex(p1[0])-ex(p1[1]))<=D('1e-12') and abs(10*ex(l1)-ex(p1[0]))<=D('1e-12')
    assert vapor==0.
    if day==1:assert p1[0]>0 and p1[1]>0 and p1[2]==0 and export>0
    elif day==2:assert p1==[0.,0.,0.] and export>0 and export_t>0
@@ -116,6 +115,7 @@ def read(directory,forcing,output):
    outgoing=ex(export)*4180*ex(export_t)/10000;assert abs(outgoing-join)<=D('1e-9')
    soil0=stock(first[2],first[2]['water0'],first[2]['temperature0']);soil1=stock(last[2],last[2]['water1'],last[3]['temperature'])
    p1=contact_phase
+   assert abs(10*ex(s1)-ex(p1[0])-ex(p1[1]))<=D('1e-12') and abs(10*ex(l1)-ex(p1[0]))<=D('1e-12')
    phase0=inventory(p0,cp)/10000;phase1=inventory(p1,cp)/10000
    incoming=(ex(snowfall)*(-333580+ex(cp)*ex(snow_t))+ex(rain)*4180*ex(rain_t))
    phase_external=(incoming+ex(heat)-ex(vapor)*(2501000+1819*ex(vapor_t)))/10000
@@ -124,7 +124,7 @@ def read(directory,forcing,output):
    if initial is None:initial=soil0+phase0
    external+=net+phase_external;period=soil1+phase1-initial-external
    assert max(map(abs,[soil_residual,phase_residual,day_residual,period]))<=D('1e-9')
-   n=native(directory/f'accepted-column-1-day-{day}.zip');assert n['clock']==clock and n['days']==day and abs(10*ex(n['snow'])-ex(p1[0])-ex(p1[1]))<=D('1e-12') and abs(10*ex(n['liquid'])-ex(p1[0]))<=D('1e-12')
+   n=native(directory/f'accepted-column-1-day-{day}.zip');assert n['clock']==clock and n['days']==day and n['snow']==s1 and n['liquid']==l1 and abs(10*ex(n['snow'])-ex(p1[0])-ex(p1[1]))<=D('1e-12') and abs(10*ex(n['liquid'])-ex(p1[0]))<=D('1e-12')
    assert n['binding']==execution['binding_sha256'] and n['water']==last[2]['water1'] and n['temperature']==last[3]['temperature']
    assert n['phase']==p1 and n['phase_temperature_available']==bool(p1[0]+p1[1])
    assert abs(n['soil_origin']+n['phase_origin']-initial)<=D('1e-9') and abs(n['soil_external']+n['phase_external']-external)<=D('1e-9')
