@@ -13,7 +13,7 @@ module mod_fmr_macropore_public_input08
  use mod_interception_source_window_runtime,only:initialize_interception_window
  implicit none
  private
- public::prepare_public_macro_application08
+ public::prepare_public_macro_application08,compose_mapped_macro_application08
  integer(int64),parameter,public::PUBLIC08_COLUMN_ID=508081_int64
 contains
  subroutine prepare_public_macro_application08(directory,expected_id,configuration,status)
@@ -44,6 +44,24 @@ contains
   read(u,iostat=s)extra;close(u);if(s/=iostat_end)return
   if(any(header/=[50801_int64,expected_id]).or.any(.not.ieee_is_finite(v)))return
   if(v(1)/=1d-5.or.v(2)/=30d0.or.v(3)/=4d0.or.minval(v(4:19))<=0d0)return
+  call compose_mapped_macro_application08(m,f,v,expected_id,configuration,status)
+ end subroutine
+ subroutine compose_mapped_macro_application08(m,f,v,expected_id,configuration,status)
+  type(mapped_v5_water_input_t),intent(in)::m
+  type(mapped_v5_first_forcing_t),intent(in)::f
+  real(real64),intent(in)::v(:)
+  integer(int64),intent(in)::expected_id
+  type(fmr_production_application_config_t),intent(out)::configuration
+  integer,intent(out)::status
+  type(fmr_production_application_config_t)::c
+  integer::n,i,s
+  real(real64)::window_end
+  logical::ok
+  configuration=fmr_production_application_config_t();status=1
+  if(.not.m%ready.or..not.f%ready.or.m%material_id/=expected_id)return
+  if(size(v)<11+maxval(m%layer))return
+  if(any(.not.ieee_is_finite(v)))return
+  if(v(1)/=1d-5.or.v(2)/=30d0.or.v(3)/=4d0.or.minval(v(4:))<=0d0)return
   n=size(m%z);allocate(c%tiles(1))
   c%standard_macropore=.true.;c%allocate_macro_interval_mass=.true.;c%certified_standard_macropore=.true.
   c%initial_time=0d0

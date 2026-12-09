@@ -26,6 +26,10 @@ on:
 
   workflow_dispatch:
     inputs:
+      bounded_macro_crop_input:
+        description: Only the selected active macro input source/raw custody gate; no model campaign
+        default: false
+        type: boolean
       bounded_thermal_policy:
         description: Run only the selected explicit thermal-policy focused feedback
         default: false
@@ -66,10 +70,13 @@ jobs:
           EVENT: ${{ github.event_name }}
           REPLAY: ${{ inputs.replay_historical }}
           THERMAL_POLICY: ${{ inputs.bounded_thermal_policy }}
+          MACRO_CROP_INPUT: ${{ inputs.bounded_macro_crop_input }}
         run: |
           set -euo pipefail
           if [[ "$EVENT" == workflow_dispatch ]]; then
-            if [[ "$THERMAL_POLICY" == true ]]; then
+            if [[ "$MACRO_CROP_INPUT" == true ]]; then
+              python3 -B tests/macro_crop09/selection_gate.py "$SWAP5_TEST_SELECTION_RECORD"
+            elif [[ "$THERMAL_POLICY" == true ]]; then
               python3 tests/modularity/run_modular_tests.py --check-selection thermal_substep_policy
             else
               python3 tests/modularity/run_modular_tests.py --check-selection full_fci
@@ -82,7 +89,7 @@ jobs:
             echo 'Impact report only; owner admission is separate, no numerical PASS inherited.'
           fi
   modular-feedback:
-    if: github.event_name != 'workflow_dispatch' || inputs.bounded_thermal_policy
+    if: github.event_name != 'workflow_dispatch' || inputs.bounded_thermal_policy || inputs.bounded_macro_crop_input
     needs: selection-preflight
     runs-on: ubuntu-24.04
     steps:
@@ -121,7 +128,10 @@ jobs:
                git diff --quiet "$sixteen_source" HEAD -- src app reference tools tests; }; then
             ahl_exact=true
           fi
-          if [[ -f tests/release_consolidation01/verify.py ]]; then
+          if [[ -f tests/macro_crop09/verify.py ]]; then
+            mkdir -p "$RUNNER_TEMP/modular-feedback"
+            python3 -B tests/macro_crop09/verify.py --output "$RUNNER_TEMP/modular-feedback/macro-crop09.json"
+          elif [[ -f tests/release_consolidation01/verify.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
             python3 -B tests/release_consolidation01/verify.py --output "$RUNNER_TEMP/modular-feedback/release-consolidation01.json"
           elif [[ -f tests/nomacro_energy46/verify.py ]]; then
@@ -399,6 +409,7 @@ jobs:
             ${{ runner.temp }}/modular-feedback/macro-window09.json
             ${{ runner.temp }}/modular-feedback/nomacro-energy08-current.json
             ${{ runner.temp }}/modular-feedback/macro-day11.json
+            ${{ runner.temp }}/modular-feedback/macro-crop09.json
             ${{ runner.temp }}/modular-feedback/release-consolidation01.json
             ${{ runner.temp }}/modular-feedback/nomacro-energy46.json
             ${{ runner.temp }}/modular-feedback/macro-project08.json
@@ -810,7 +821,7 @@ jobs:
           echo 'FCI40_FROZEN_RESTRICTED_EFFECTIVE_FORCING_EXECUTOR_SOURCE_AUTHORITY=PASS'
 
   current-restricted-canonical-preservation:
-    if: always() && github.event_name == 'workflow_dispatch' && !failure() && !cancelled() && !inputs.bounded_thermal_policy
+    if: always() && github.event_name == 'workflow_dispatch' && !failure() && !cancelled() && !inputs.bounded_thermal_policy && !inputs.bounded_macro_crop_input
     env:
       SWAP5_TEST_SELECTION_RECORD: ${{ inputs.selection_record }}
     needs:
