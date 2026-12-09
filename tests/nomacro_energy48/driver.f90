@@ -79,9 +79,10 @@ program terminal_phase48_driver
    result%scalar_iterations,result%last_initial_status,result%last_soil_status,result%last_phase_status,result%produced,result%whole_swap_energy_qualified
   call write_energy08_request(6,r)
   if(result%produced)then
-   write(*,'(a,4(1x,l1),1x,es26.17e3,1x,es52.35e4)')'INTERFACE48', &
+   write(*,'(a,4(1x,l1),1x,es26.17e3,1x,es52.35e4,1x,es26.17e3,1x,es52.35e4)')'INTERFACE48', &
     result%interface_temperature_available,result%empty_phase_after,result%external_receiver_validated, &
-    result%phase%candidate%temperature_available,result%interface_temperature_c,result%water_residual_kg_m2
+    result%phase%candidate%temperature_available,result%interface_temperature_c,result%water_residual_kg_m2, &
+    result%phase_heat_used_j_m2,result%phase_source_closure_j_m2
    write(*,'(a,22(1x,es26.17e3))')'JOINT',result%phase%candidate%water%liquid,result%phase%candidate%water%ice,result%phase%candidate%water%temperature, &
     result%contact_temperature_used,result%contact_into_phase_j_m2,result%contact_law_residual_j_m2, &
     result%heat_rounding_residual_j_m2,result%soil_inventory_change_j_m2,result%phase_inventory_change_j_m2, &
@@ -125,12 +126,12 @@ contains
    ordinal=ordinal+1;write(soil_unit,'(a,2(1x,i0))')'ENERGY08_STEP',ordinal,1
    call write_energy08_request(soil_unit,request);call write_energy08_result(soil_unit,soil);flush(soil_unit)
   endif
-  serial=ordinal;if(stage==0)serial=0
+  serial=ordinal;if(stage==0.or.stage==3)serial=0
   if(stage==0)then
    write(filename,'(a,i0,a)')'INITIAL48-',index,'.bin'
    open(newunit=u,file=trim(filename),status='new',access='stream',form='unformatted');call save_initial(u,initial);close(u)
   endif
-  if(stage==2)then
+  if(stage==2.or.stage==3)then
    phase_serial=phase_serial+1;write(filename,'(a,i0,a,i0,a)')'OPEN48-',index,'-',phase_serial,'.bin';call save(trim(filename),phase)
    write(forcing_unit,'(3(i0,1x),7(es26.17e3,1x),3(l1,1x))')index,phase_serial,serial, &
     open_forcing%snow,open_forcing%rain,open_forcing%snow_t,open_forcing%rain_t,open_forcing%heat,open_forcing%sublimation,open_forcing%retention, &
@@ -212,7 +213,7 @@ contains
   v=[int([q%status,q%initial_calls,q%soil_calls,q%phase_calls,q%scalar_iterations,q%last_initial_status,q%last_soil_status,q%last_phase_status],int64), &
    merge(1_int64,0_int64,q%produced),merge(1_int64,0_int64,q%whole_swap_energy_qualified),capture_soil(q%soil), &
    merge(1_int64,0_int64,q%interface_temperature_available),merge(1_int64,0_int64,q%empty_phase_after), &
-   merge(1_int64,0_int64,q%external_receiver_validated),bits([q%interface_temperature_c]), &
+   merge(1_int64,0_int64,q%external_receiver_validated),bits([q%interface_temperature_c,q%phase_heat_used_j_m2]),transfer(q%phase_source_closure_j_m2,[0_int64],2), &
    transfer(q%water_residual_kg_m2,[0_int64],2), &
    bits([q%contact_temperature_used,q%contact_into_phase_j_m2,q%contact_law_residual_j_m2,q%heat_rounding_residual_j_m2, &
     q%soil_inventory_change_j_m2,q%phase_inventory_change_j_m2,q%external_soil_energy_j_m2,q%external_phase_heat_j_m2,q%combined_residual_j_m2, &

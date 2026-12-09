@@ -24,7 +24,8 @@ module mod_terminal_phase_surface48
   logical::produced=.false.,whole_swap_energy_qualified=.false.
   logical::interface_temperature_available=.false.,empty_phase_after=.false.,external_receiver_validated=.false.
   real(real64)::interface_temperature_c=0
-  real(real128)::water_residual_kg_m2=0
+  real(real128)::water_residual_kg_m2=0,phase_source_closure_j_m2=0
+  real(real64)::phase_heat_used_j_m2=0
   type(soil_energy08_result_t)::soil
   type(open_water33_result_t)::phase
   real(real64)::contact_temperature_used=0,contact_into_phase_j_m2=0
@@ -72,7 +73,8 @@ module mod_terminal_phase_surface48
   real(real128)::cw,cg,ref,t,capacity,old_stock,new_stock,atmos_used,atmos_actual,atmos_terms(4),contact_law,incoming,vapor,drain,phase_exterior
   integer::code,sign0,signlo,signhi,signmid,j,n,iteration
   logical::best_available
-  real(real128)::water_residual
+  real(real128)::water_residual,heat_span,temperature_span,mass_span
+  real(real64)::best_heat
   out=terminal_phase_surface48_result_t();best_available=.false.;best_law=huge(1.0_real128)
   if(.not.receiver%available.or.receiver%kind/=TPS48_EXTERIOR_LIQUID)then
    out%status=TPS48_RECEIVER;return
@@ -104,31 +106,43 @@ module mod_terminal_phase_surface48
    out%status=TPS48_NUMERIC;return
   endif
   work=r;work%contact(1)=k;work%contact_available(1)=.true.
+  if(any(.not.ieee_is_finite([open_forcing%snow,open_forcing%rain,open_forcing%snow_t,open_forcing%rain_t, &
+   open_forcing%sublimation,prior%water%liquid,prior%water%ice,prior%water%temperature])))return
+  if(min(open_forcing%snow,open_forcing%rain,open_forcing%sublimation)<0d0)return
   if(k==0d0.and.forcing%air_contact_j_m2_K==0d0.and.forcing%emissivity==0d0)then
-   call evaluate(prior%water%temperature,sign0,code)
+   ! Actual phase heat is temperature-independent in this explicitly uncoupled case.
+   call atmosphere_heat48(forcing,prior%water%temperature,atmos_used)
+   if(.not.ieee_is_finite(atmos_used).or.abs(atmos_used)>real(huge(1d0),real128))return
+   call evaluate_heat(real(atmos_used,real64),sign0,code)
    if(code/=TPS48_OK)then
     out%status=code;return
    endif
-   if(.not.best_available)then
-    out%status=TPS48_PHASE;return
-   endif
   else
-   ! An exact zero-C coexistence root needs no fictitious temperature iteration.
-   call evaluate(0d0,sign0,code)
+   ! Enclose heat from immutable mass/caloric ranges, not unavailable T or a residual.
+   temperature_span=max(abs(real(properties%tmin,real128)),abs(real(properties%tmax,real128)), &
+    abs(real(prior%water%temperature,real128)))
+   if(open_forcing%snow>0d0)temperature_span=max(temperature_span,abs(real(open_forcing%snow_t,real128)))
+   if(open_forcing%rain>0d0)temperature_span=max(temperature_span,abs(real(open_forcing%rain_t,real128)))
+   mass_span=real(prior%water%liquid,real128)+real(prior%water%ice,real128) &
+    +real(open_forcing%snow,real128)+real(open_forcing%rain,real128)
+   heat_span=2*mass_span*(2501000+1819*temperature_span+333580 &
+    +max(real(PW31_LIQUID_CP,real128),real(properties%ice_cp,real128))*temperature_span)
+   if(.not.ieee_is_finite(heat_span).or.heat_span<=0.or.heat_span>real(huge(1d0),real128)/4)return
+   call evaluate_heat(0d0,sign0,code)
    if(code/=TPS48_OK)then
     out%status=code;return
    endif
    if(sign0/=0)then
-    lo=properties%tmin;hi=properties%tmax
-    call evaluate(lo,signlo,code)
+    lo=-real(heat_span,real64);hi=real(heat_span,real64)
+    call evaluate_heat(lo,signlo,code)
     if(code/=TPS48_OK)then
      out%status=code;return
     endif
-    call evaluate(hi,signhi,code)
+    call evaluate_heat(hi,signhi,code)
     if(code/=TPS48_OK)then
      out%status=code;return
     endif
-    if(signlo<0.or.signhi>0)then
+    if(signlo>0.or.signhi<0)then
      out%status=TPS48_RANGE;return
     endif
     if(signlo/=0.and.signhi/=0)then
@@ -136,12 +150,12 @@ module mod_terminal_phase_surface48
       mid=lo/2d0+hi/2d0
       if(mid==lo.or.mid==hi)exit
       out%scalar_iterations=iteration
-      call evaluate(mid,signmid,code)
+      call evaluate_heat(mid,signmid,code)
       if(code/=TPS48_OK)then
        out%status=code;return
       endif
       if(signmid==0)exit
-      if(signmid>0)then
+      if(signmid<0)then
        lo=mid
       else
        hi=mid
@@ -225,7 +239,7 @@ module mod_terminal_phase_surface48
   out%liquid_export_energy_j_m2=real(drain,real64);out%external_phase_energy_j_m2=real(phase_exterior,real64)
   out%soil=best_soil;out%phase=best_phase;out%contact_temperature_used=best_x
   out%contact_into_phase_j_m2=real(best_contact,real64);out%contact_law_residual_j_m2=real(contact_law,real64)
-  out%combined_temperature_law_residual_j_m2=real(best_law,real64)
+  out%combined_temperature_law_residual_j_m2=real(contact_law-(atmos_actual-atmos_used),real64)
   out%atmosphere_law_residual_j_m2=real(atmos_actual-atmos_used,real64)
   out%heat_rounding_residual_j_m2=real(best_rounding,real64)
   out%soil_inventory_change_j_m2=real(soil_change,real64);out%phase_inventory_change_j_m2=real(phase_change,real64)
@@ -233,62 +247,61 @@ module mod_terminal_phase_surface48
   out%absorbed_shortwave_j_m2=real(atmos_terms(1),real64);out%absorbed_longwave_j_m2=real(atmos_terms(2),real64)
   out%outgoing_longwave_j_m2=real(atmos_terms(3),real64);out%sensible_air_j_m2=real(atmos_terms(4),real64)
   out%water_residual_kg_m2=water_residual
+  out%phase_heat_used_j_m2=best_heat;out%phase_source_closure_j_m2=best_law
   out%interface_temperature_c=best_phase%heated%temperature;out%interface_temperature_available=.true.
   out%empty_phase_after=.not.best_phase%candidate%temperature_available;out%external_receiver_validated=.true.
   out%combined_residual_j_m2=real(whole,real64);out%produced=.true.;out%status=TPS48_OK
   contains
-  subroutine evaluate(value,direction,status)
+  subroutine evaluate_heat(value,direction,status)
    real(real64),intent(in)::value
    integer,intent(out)::direction,status
-   real(real128)::total,atmos0,atmos1
-   active_forcing=open_forcing
-   work%contact_t(1)=value;out%soil_calls=out%soil_calls+1
-   call trial_soil_energy08(work,soil);out%last_soil_status=soil%status
-   phase=open_water33_result_t()
-   ! Optional caller-owned read-only observer. Stage1 has no active phase heat.
-   if(present(observer))call observer(1,work,soil,properties,prior,active_forcing,initial,phase)
-   status=TPS48_SOIL;direction=0
-   if(.not.soil%produced)return
-   if(any(soil%temperature<0d0).or.any(soil%temperature>50d0))then
-    status=TPS48_RANGE;return
-   endif
-   contact=SCALE*real(k,real128)*(real(soil%temperature(1),real128)-real(value,real128))
-   call atmosphere_heat48(forcing,value,atmos0)
-   total=atmos0+contact;status=TPS48_NUMERIC
-   if(.not.ieee_is_finite(total).or.abs(total)>real(huge(1d0),real128))return
-   rounded_heat=real(total,real64);rounding=real(rounded_heat,real128)-total
+   real(real128)::atmos_actual
+   ! Phase heat is the scalar coordinate. Only a genuinely available heated
+   ! interface is passed to the soil; an empty final bulk T is never used.
+   rounded_heat=value;rounding=0;direction=0
+   soil=soil_energy08_result_t();phase=open_water33_result_t()
+   active_forcing=open_forcing;active_forcing%heat=value
    out%phase_calls=out%phase_calls+1
-   active_forcing=open_forcing;active_forcing%heat=rounded_heat
    call trial_open_water33(properties,prior,active_forcing,phase);out%last_phase_status=phase%status
-   if(present(observer))call observer(2,work,soil,properties,prior,active_forcing,initial,phase)
    status=TPS48_PHASE
    if(.not.phase%candidate_available)then
-    ! A stable typed domain refusal brackets by monotone heat direction only.
-    ! Its unavailable candidate is never read, accepted or substituted.
-    if(phase%status==OW33_THERMAL.and.phase%parent_status==PW31_RANGE.and.rounded_heat/=0d0)then
-     direction=merge(1,-1,rounded_heat>0d0);status=TPS48_OK
+    ! Stage3 explicitly means phase-only: there was no soil call/candidate.
+    if(present(observer))call observer(3,work,soil,properties,prior,active_forcing,initial,phase)
+    if(phase%status==OW33_THERMAL.and.phase%parent_status==PW31_RANGE.and.value/=0d0)then
+     direction=merge(1,-1,value>0d0);status=TPS48_OK
     endif
-    ! A real E33 insufficient-external-funding parent supplies only an
-    ! unavailable lower-direction bracket; it never becomes a candidate.
     if(phase%status==OW33_SUBL.and.open_forcing%sublimation>0d0.and. &
        open_forcing%sublimation<=phase%mixed%ice)then
      direction=-1;status=TPS48_OK
     endif
     return
    endif
-   ! Sublimation precedes heat in E33. If it exhausted all mass, the
-   ! heated bulk temperature is unavailable: do not invent an interface.
    if(phase%heated%liquid==0d0.and.phase%heated%ice==0d0)then
+    if(present(observer))call observer(3,work,soil,properties,prior,active_forcing,initial,phase)
     status=TPS48_RECEIVER;return
    endif
-   call atmosphere_heat48(forcing,phase%heated%temperature,atmos1)
-   law=SCALE*real(k,real128)*(real(phase%heated%temperature,real128)-real(value,real128))-(atmos1-atmos0)
-   direction=0
-   if(phase%heated%temperature>value)direction=1
-   if(phase%heated%temperature<value)direction=-1
+   work%contact_t(1)=phase%heated%temperature;out%soil_calls=out%soil_calls+1
+   call trial_soil_energy08(work,soil);out%last_soil_status=soil%status
+   ! Records follow both actual computations: soil packet then its phase;
+   ! the actual numerical execution order is phase first.
+   if(present(observer))call observer(1,work,soil,properties,prior,active_forcing,initial,phase)
+   if(present(observer))call observer(2,work,soil,properties,prior,active_forcing,initial,phase)
+   status=TPS48_SOIL
+   if(.not.soil%produced)return
+   if(any(soil%temperature<0d0).or.any(soil%temperature>50d0))then
+    status=TPS48_RANGE;return
+   endif
+   contact=SCALE*real(k,real128)*(real(soil%temperature(1),real128)-real(phase%heated%temperature,real128))
+   call atmosphere_heat48(forcing,phase%heated%temperature,atmos_actual)
+   law=real(value,real128)-atmos_actual-contact
+   status=TPS48_NUMERIC
+   if(.not.ieee_is_finite(law))return
+   if(law<0)direction=-1
+   if(law>0)direction=1
+   if(abs(law)<=NUMERIC_TARGET)direction=0
    if(.not.best_available.or.abs(law)<abs(best_law))then
-    best_soil=soil;best_phase=phase;best_x=value;best_contact=contact;best_law=law;best_rounding=rounding
-    best_available=.true.
+    best_soil=soil;best_phase=phase;best_x=phase%heated%temperature;best_heat=value
+    best_contact=contact;best_law=law;best_rounding=0;best_available=.true.
    endif
    status=TPS48_OK
   end subroutine
