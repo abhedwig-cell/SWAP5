@@ -2537,6 +2537,170 @@ if(out%produced)then
 write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
 call write_energy08_result(6,out%bare%soil)
 endif
+r=soil_energy08_request_t()
+f=bare_surface15_forcing_t()
+a=atmosphere39_forcing_t()
+allocate(r%material(3))
+r%material%theta_sat=.45d0
+r%material%solid_heat_capacity_j_cm3_k=1.5d0
+r%material%liquid_heat_capacity_j_cm3_k=4.18d0
+r%material%gas_heat_capacity_j_cm3_k=.001212d0
+r%material%reference_temperature_c=0d0
+r%material%initialized=.true.
+r%dz=[1d0,1d0,1d0]
+r%water0=[0.20000000000000001d0,0.20000000000000001d0,0.20000000000000001d0]
+r%water1=[0.20000000000000001d0,0.20000000000000001d0,0.20000000000000001d0]
+r%temperature0=[10d0,10d0,10d0]
+r%conductance=[0.29999999999999999d0,0.40000000000000002d0]
+r%water_face=[0d0,0d0,0d0,0d0]
+r%gas_face=[0d0,0d0,0d0,0d0]
+r%water_in=[0d0,0d0,0d0]
+r%water_out=[0d0,0d0,0d0]
+r%gas_in=[0d0,0d0,0d0]
+r%gas_out=[0d0,0d0,0d0]
+r%water_source_t=[0d0,0d0,0d0]
+r%gas_source_t=[0d0,0d0,0d0]
+r%water_source_available=[.false.,.false.,.false.]
+r%gas_source_available=[.false.,.false.,.false.]
+r%water_boundary_t=[0d0,0d0]
+r%gas_boundary_t=[0d0,0d0]
+r%water_boundary_available=[.true.,.true.]
+r%gas_boundary_available=[.true.,.true.]
+r%heat_into=[0d0,0d0]
+r%heat_available=[.true.,.true.]
+r%contact=[0d0,0.01d0]
+r%contact_t=[0d0,10d0]
+r%contact_available=[.true.,.true.]
+r%phase_change_active=.false.
+r%macro_active=.false.
+f%radiation=0d0
+f%air_contact=0d0
+f%soil_contact=0.02d0
+f%rain=0d0
+f%rain_temperature=0d0
+f%evaporation=0d0
+f%runoff=0d0
+f%rain_temperature_available=.true.
+f%forcing_available=.true.
+f%actual_water_fluxes=.true.
+f%bare_massless_domain_declared=.true.
+a%shortwave_j_m2=40000d0
+a%longwave_down_j_m2=1080000d0
+a%duration_seconds=3600d0
+a%albedo=0.14999999999999999d0
+a%emissivity=0d0
+a%sigma_j_m2_s_K4=5.6699999999999998d-08
+a%air_contact_j_m2_K=5000d0
+a%air_temperature_c=15d0
+a%forcing_available=.true.
+a%properties_available=.true.
+a%owner='LABELLED_CONTROL_NOT_HISTORICAL'
+caseid=31
+before=input_bits(r,f,a)
+call trial_bare_atmosphere45(r,f,a,out,observe)
+if(any(before/=input_bits(r,f,a)))error stop 'INPUT_CHANGED'
+call trial_bare_atmosphere45(r,f,a,plain)
+if(any(capture(out)/=capture(plain)))error stop 'OBSERVER_CHANGED'
+if(any(before/=input_bits(r,f,a)))error stop 'UNOBSERVED_INPUT_CHANGED'
+if(.not.out%produced)then
+empty=bare_atmosphere45_result_t();empty%status=out%status;empty%parent_calls=out%parent_calls;empty%last_parent_status=out%last_parent_status;empty%iterations=out%iterations
+if(any(capture(out)/=capture(empty)))error stop 'PARTIAL_CANDIDATE'
+endif
+call trial_bare_atmosphere45(good,gf,ga,retry)
+if(any(capture(baseline)/=capture(retry)))error stop 'RETRY_CHANGED'
+if(a%emissivity==0d0.and.out%produced)then
+linear=f;linear%radiation=(1d0-a%albedo)*a%shortwave_j_m2/10000d0;linear%air_contact=a%air_contact_j_m2_K/10000d0;linear%air_temperature=a%air_temperature_c
+call trial_bare_surface15(r,linear,old)
+if(any(capture_bare(out%bare)/=capture_bare(old)))error stop 'LINEAR_ENTRY_CHANGED'
+endif
+write(*,'(a,5(1x,i0),2(1x,l1))')'CASE',caseid,out%status,out%parent_calls,out%last_parent_status,out%iterations,out%produced,out%whole_swap_energy_qualified
+call write_energy08_request(6,r)
+if(out%produced)then
+write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
+call write_energy08_result(6,out%bare%soil)
+endif
+r=soil_energy08_request_t()
+f=bare_surface15_forcing_t()
+a=atmosphere39_forcing_t()
+allocate(r%material(3))
+r%material%theta_sat=.45d0
+r%material%solid_heat_capacity_j_cm3_k=1.5d0
+r%material%liquid_heat_capacity_j_cm3_k=4.18d0
+r%material%gas_heat_capacity_j_cm3_k=.001212d0
+r%material%reference_temperature_c=0d0
+r%material%initialized=.true.
+r%dz=[1d0,1d0,1d0]
+r%water0=[0.20000000000000001d0,0.20000000000000001d0,0.20000000000000001d0]
+r%water1=[0.20100000000000001d0,0.20000000000000001d0,0.20000000000000001d0]
+r%temperature0=[10d0,10d0,10d0]
+r%conductance=[0.29999999999999999d0,0.40000000000000002d0]
+r%water_face=[0.001d0,0d0,0d0,0d0]
+r%gas_face=[0d0,0d0,0d0,0d0]
+r%water_in=[0d0,0d0,0d0]
+r%water_out=[0d0,0d0,0d0]
+r%gas_in=[0d0,0d0,0d0]
+r%gas_out=[0.001d0,0d0,0d0]
+r%water_source_t=[0d0,0d0,0d0]
+r%gas_source_t=[0d0,0d0,0d0]
+r%water_source_available=[.false.,.false.,.false.]
+r%gas_source_available=[.false.,.false.,.false.]
+r%water_boundary_t=[0d0,0d0]
+r%gas_boundary_t=[0d0,0d0]
+r%water_boundary_available=[.true.,.true.]
+r%gas_boundary_available=[.true.,.true.]
+r%heat_into=[0d0,0d0]
+r%heat_available=[.true.,.true.]
+r%contact=[0d0,0.01d0]
+r%contact_t=[0d0,10d0]
+r%contact_available=[.true.,.true.]
+r%phase_change_active=.false.
+r%macro_active=.false.
+f%radiation=0d0
+f%air_contact=0d0
+f%soil_contact=0.02d0
+f%rain=0.002d0
+f%rain_temperature=12d0
+f%evaporation=0.001d0
+f%runoff=0d0
+f%rain_temperature_available=.true.
+f%forcing_available=.true.
+f%actual_water_fluxes=.true.
+f%bare_massless_domain_declared=.true.
+a%shortwave_j_m2=40000d0
+a%longwave_down_j_m2=1080000d0
+a%duration_seconds=3600d0
+a%albedo=0.14999999999999999d0
+a%emissivity=0d0
+a%sigma_j_m2_s_K4=5.6699999999999998d-08
+a%air_contact_j_m2_K=5000d0
+a%air_temperature_c=15d0
+a%forcing_available=.true.
+a%properties_available=.true.
+a%owner='LABELLED_CONTROL_NOT_HISTORICAL'
+caseid=32
+before=input_bits(r,f,a)
+call trial_bare_atmosphere45(r,f,a,out,observe)
+if(any(before/=input_bits(r,f,a)))error stop 'INPUT_CHANGED'
+call trial_bare_atmosphere45(r,f,a,plain)
+if(any(capture(out)/=capture(plain)))error stop 'OBSERVER_CHANGED'
+if(any(before/=input_bits(r,f,a)))error stop 'UNOBSERVED_INPUT_CHANGED'
+if(.not.out%produced)then
+empty=bare_atmosphere45_result_t();empty%status=out%status;empty%parent_calls=out%parent_calls;empty%last_parent_status=out%last_parent_status;empty%iterations=out%iterations
+if(any(capture(out)/=capture(empty)))error stop 'PARTIAL_CANDIDATE'
+endif
+call trial_bare_atmosphere45(good,gf,ga,retry)
+if(any(capture(baseline)/=capture(retry)))error stop 'RETRY_CHANGED'
+if(a%emissivity==0d0.and.out%produced)then
+linear=f;linear%radiation=(1d0-a%albedo)*a%shortwave_j_m2/10000d0;linear%air_contact=a%air_contact_j_m2_K/10000d0;linear%air_temperature=a%air_temperature_c
+call trial_bare_surface15(r,linear,old)
+if(any(capture_bare(out%bare)/=capture_bare(old)))error stop 'LINEAR_ENTRY_CHANGED'
+endif
+write(*,'(a,5(1x,i0),2(1x,l1))')'CASE',caseid,out%status,out%parent_calls,out%last_parent_status,out%iterations,out%produced,out%whole_swap_energy_qualified
+call write_energy08_request(6,r)
+if(out%produced)then
+write(*,'(a,13(1x,es26.17e3))')'JOINT',out%bare%surface_temperature,out%trial_skin_c,out%optical_used_j_m2,out%optical_actual_j_m2,out%optical_law_residual_j_m2,out%absorbed_shortwave_j_m2,out%absorbed_longwave_j_m2,out%outgoing_longwave_j_m2,out%sensible_air_j_m2,out%soil_stock_change_j_cm2,out%external_soil_j_cm2,out%skin_residual_j_cm2,out%combined_residual_j_cm2
+call write_energy08_result(6,out%bare%soil)
+endif
 close(u)
 contains
 subroutine observe(x,q,w,p)

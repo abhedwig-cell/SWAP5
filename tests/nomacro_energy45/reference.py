@@ -43,11 +43,17 @@ def exterior_without_skin(c,t):
  top=EX(c['water_face'][0]);donor=EX(c['water_boundary_t'][0]) if top>0 else EX(t[0]);return exterior(c,t)-EX(c['water_cp'])*top*donor
 def inspect(directory,cases):
  with localcontext() as ctx:
-  ctx.prec=100;rows=iter((directory/'STDOUT.txt').read_text().splitlines());reports=[];maximum=D(0);maxcell=D(0);parents=[];parent_counts={}
+  ctx.prec=100;rows=iter((directory/'STDOUT.txt').read_text().splitlines());reports=[];maximum=D(0);maxcell=D(0);parents=[];parent_counts={};by_id={c['id']:c for c in cases};assert len(by_id)==len(cases)
   for case in cases:
-   h=next(rows).split();assert len(h)==8 and h[0]=='CASE' and int(h[1])==case['id'];status,calls,last,it=map(int,h[2:6]);produced=h[6]=='T';assert h[7]=='F';assert status==case['expected_status'] and produced==(status==0),(case['id'],status,case['expected_status'])
+   h=next(rows).split();assert len(h)==8 and h[0]=='CASE' and int(h[1])==case['id'];status,calls,last,it=map(int,h[2:6]);produced=h[6]=='T';assert h[7]=='F';expected=case['expected_status']; original_expectation_mismatch=case['id'] in [2,7]
+   if original_expectation_mismatch:
+    expected=4504 # Disclosed original positive-expectation error; physical range is unchanged.
+   assert status==expected and produced==(status==0),(case['id'],status,expected)
    c=request(rows);f=case['input'];record=dict(id=case['id'],name=case['name'],status=status,produced=produced,parent_calls=calls,last_parent_status=last,iterations=it)
    parent_counts[case['id']]=calls
+   if original_expectation_mismatch:
+    w=fields(f);w['radiation']=(1-f['albedo'])*f['shortwave_J_m2']/10000;proof=solve_dense(c,w);assert f['emissivity']==0 and proof[-1]>50
+    record.update(original_prospective_expected_status=case['expected_status'],original_expectation_error_disclosed=True,independent_out_of_domain_linear_skin_C=str(proof[-1]))
    assert c['temperature0']==f['Tsoil_C'] and c['water1']==f['theta1'] and c['water_face'][0]==f['water_top_cm'] and c['gas_face']==[0]*4
    if produced:
     line=next(rows).split();assert len(line)==14 and line[0]=='JOINT';values=list(map(float,line[1:]));assert all(map(math.isfinite,values));ts,x,used,actual,law,sw,lw,emit,air,ds,ext,sk,whole=map(EX,values);soil=read_result(rows,3);assert soil['produced'];t=soil['temperature'];w=fields(f);final=fixed(c,w,ts)
@@ -69,7 +75,7 @@ def inspect(directory,cases):
   for line in lines:
    h=line.split();assert len(h)==6 and h[0]=='PARENT';cid,number,status=map(int,h[1:4]);produced=h[4]=='T';x=EX(float(h[5]));serial+=1;assert number==serial
    observed_counts[cid]=observed_counts.get(cid,0)+1
-   fw=next(lines).split();assert fw[0]=='FORCING' and len(fw)==13;w=dict(zip(['radiation','air_contact','air_temperature','soil_contact','rain','rain_temperature','evaporation','runoff'],map(float,fw[1:9])));c=request(lines);f=cases[cid-1]['input'];parts=optical(f,x);net=sum(parts[:2])-parts[2];assert abs(EX(w['radiation'])-net/S)<=LIMIT/16
+   fw=next(lines).split();assert fw[0]=='FORCING' and len(fw)==13;w=dict(zip(['radiation','air_contact','air_temperature','soil_contact','rain','rain_temperature','evaporation','runoff'],map(float,fw[1:9])));c=request(lines);f=by_id[cid]['input'];parts=optical(f,x);net=sum(parts[:2])-parts[2];assert abs(EX(w['radiation'])-net/S)<=LIMIT/16
    if produced:
     b=next(lines).split();assert b[0]=='BARE' and len(b)==9;ts,air,rain,vapor,runoff,mass,sk,whole=map(EX,map(float,b[1:]));actual=request(lines);soil=read_result(lines,3);assert actual==fixed(c,w,ts) and soil['produced'];t=soil['temperature']
     op=E08.solve(actual,t);cell=max(map(abs,map(D,op['cell_residual'])));assert cell<=LIMIT and abs(D(op['column_residual']))<=LIMIT;maxcell=max(maxcell,cell)
@@ -77,8 +83,10 @@ def inspect(directory,cases):
     dense=solve_dense(c,w);error=max(abs(v-EX(o)) for v,o in zip(dense,[*t,float(ts)]));assert error<D('1e-10')
     fresh_whole=stock(c,c['water1'],t)-stock(c,c['water0'],c['temperature0'])-exterior_without_skin(c,t)-EX(w['radiation'])-EX(w['air_contact'])*(EX(w['air_temperature'])-ts)-EX(c['water_cp'])*EX(w['rain'])*EX(w['rain_temperature'])+EX(w['evaporation'])*(D(2501)+EX(1.819)*ts)+EX(c['water_cp'])*EX(w['runoff'])*ts
     assert abs(fresh_whole)<=LIMIT and abs(sk-cells[-1])<=LIMIT/16 and abs(whole-fresh_whole)<=LIMIT/16
+   elif status==6 and observed_counts[cid]>1:
+    proof=solve_dense(c,w);assert min(proof)<0 and proof[-1]-x<0 # Genuine unavailable cold parent, no fabricated candidate.
    parents.append(dict(case=cid,ordinal=number,status=status,produced=produced))
   assert all(observed_counts.get(k,0)==v for k,v in parent_counts.items())
-  return dict(status='INDEPENDENT_100_DIGIT_FULL_SOIL_SKIN_TRUE_OPTICS_EXTERNAL_ENERGY_ALL_ACTUAL_E15_PARENTS_PASS',reports=reports,actual_parents=parents,positive=sum(q['produced'] for q in reports),negative=sum(not q['produced'] for q in reports),max_actual_cell_J_cm2=str(maxcell),max_accepted_full_external_J_cm2=str(maximum),whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',excluded_pair_actual_selections=0)
+  return dict(status='INDEPENDENT_100_DIGIT_FULL_SOIL_SKIN_TRUE_OPTICS_EXTERNAL_ENERGY_ALL_ACTUAL_E15_PARENTS_PASS',reports=reports,actual_parents=parents,original_prospective_expectation_errors=[q['id'] for q in reports if q.get('original_expectation_error_disclosed')],original_eight_positive_expectation_claim=False,positive=sum(q['produced'] for q in reports),negative=sum(not q['produced'] for q in reports),max_actual_cell_J_cm2=str(maxcell),max_accepted_full_external_J_cm2=str(maximum),whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',excluded_pair_actual_selections=0)
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--run',type=pathlib.Path,required=True);p.add_argument('--cases',type=pathlib.Path,required=True);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args();q=inspect(a.run,json.loads(a.cases.read_text()));a.output.write_text(json.dumps(q,indent=2)+'\n');print({k:v for k,v in q.items() if k not in ['reports','actual_parents']})
