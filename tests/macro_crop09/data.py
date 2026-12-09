@@ -6,7 +6,7 @@ from read_case import inspect
 from macro_project import prepare_project
 from macro_v5_mapping import ENVELOPE
 H=lambda b:hashlib.sha256(b).hexdigest()
-DATA='107901ec53f01baf04ef4e8f368ff13bd1337d53';ARCHIVE='integration/macro-crop09/RAW_001.zip';DIGEST='ce242715d65d7f47b8168493b7e70e9a7f33b982d583742d70cc874e1e59b902';SCI='d2a7278ecf5a9fc77870688aa9150234886214fe'
+DATA='0f33fc864bba6e7ead625ad5ca92651121376a24';ARCHIVE='integration/macro-crop09/RAW_002.zip';DIGEST='871c8182020fa1c765ea0bb186eaae72ebdaa723fc1ee5a60cc13bc8621d94a4';SCI='0f684ae1f206c97640c4bbf05b1330eaffee0df2'
 
 def git(*args,body=None):
  env=dict(os.environ)
@@ -25,7 +25,12 @@ def load():
   if q.returncode:git('fetch','--filter=blob:none','--depth=1','origin',DATA)
  raw=git('cat-file','blob',DATA+':'+ARCHIVE);assert H(raw)==DIGEST;bodies={}
  with zipfile.ZipFile(io.BytesIO(raw))as z:
-  m=json.loads(z.read('manifest.json'));assert m['SCI_source']==SCI and m['SCI_run']==48346696135
+  m=json.loads(z.read('manifest.json'));assert m['SCI_source']==SCI and m['SCI_run']==48353567573;base=m['base_archive'];prior=git('cat-file','blob',base['commit']+':'+base['path']);assert H(prior)==base['sha256']
+  with zipfile.ZipFile(io.BytesIO(prior))as old:
+   original=json.loads(old.read('manifest.json'))
+   for r in original['files']+original['source_bytes']:
+    if r['sha256']not in bodies:
+     body=old.read(r['member']);assert H(body)==r['sha256']and len(body)==r['bytes'];bodies[r['sha256']]=body
   for r in m['files']+m['source_bytes']:
    h=r['sha256']
    if h not in bodies:
@@ -34,9 +39,9 @@ def load():
  return m,bodies,{r['path']:r for r in m['files']},{(r['path'],r['sha256']):bodies[r['sha256']]for r in m['source_bytes']}
 
 def verify(out):
- out.mkdir(parents=True,exist_ok=False);m,bodies,paths,sources=load();read=lambda n:bodies[paths[n]['sha256']];receipt=json.loads(read('evidence/CI_FINAL_RECEIPT.json'));assert receipt['run']['id']==48346696135 and receipt['run']['head_sha']==SCI and receipt['run']['conclusion']=='success'
+ out.mkdir(parents=True,exist_ok=False);m,bodies,paths,sources=load();read=lambda n:bodies[paths[n]['sha256']];receipt=json.loads(read('evidence/CI_CURRENT_RECEIPT.json'));assert receipt['run']['id']==48353567573 and receipt['run']['head_sha']==SCI and receipt['run']['conclusion']=='success'
  assert len(receipt['jobs']['jobs'])==2 and all(j['conclusion']=='success'for j in receipt['jobs']['jobs'])
- artifacts=receipt['artifacts']['artifacts'];assert{a['id']for a in artifacts}=={16305273668,16304439347}
+ artifacts=receipt['artifacts']['artifacts'];assert{a['id']for a in artifacts}=={16309925551,16309890422}
  # Independently regenerate the original constructor inputs from retained source.
  original=out/'original';original.mkdir();envelope=json.loads(ENVELOPE.read_text())
  for name,digest in envelope['original_inputs'].items():
@@ -53,7 +58,7 @@ def verify(out):
      packet=n.removeprefix('crop-build/bundle/')
      if n.startswith('crop-build/bundle/')and packet in climate:
       doc=json.loads(read('fixture/project.json'));return read('fixture/'+doc['inputs'][climate[packet]]['path'])
-     for prefix,target in [('crop-evidence/','evidence/qualification005-'+opt+'/'),('crop-build/','builds/'+opt+'/build005/')]:
+     for prefix,target in [('crop-evidence/','evidence/qualification006-'+opt+'/'),('crop-build/','builds/'+opt+'/build006/')]:
       if n.startswith(prefix):return read(target+n[len(prefix):])
      raise KeyError(n)
     def check(hashes):
@@ -63,7 +68,7 @@ def verify(out):
      return dict(actual_byte_images_retained_in=DATA,all_original_compiler_host_hashes_verified=True,count=len(hashes),explicit_EOL_differences=eol)
     result=inspect(case_read,out/(host+'-'+opt),host,opt,check)
    else:
-    raw=read('evidence/ubuntu-final-'+opt+'/artifact.zip');expected=next(a for a in artifacts if a['name'].endswith(opt));assert H(raw)==expected['digest'].split(':',1)[1]
+    raw=read('evidence/ubuntu-current-'+opt+'/artifact.zip');expected=next(a for a in artifacts if a['name'].endswith(opt));assert H(raw)==expected['digest'].split(':',1)[1]
     with zipfile.ZipFile(io.BytesIO(raw))as z:
      members={n:z.read(n)for n in z.namelist()if not n.endswith('/')};case_read=members.__getitem__
      for p in(reference/'native-input').rglob('*.bin'):assert p.read_bytes()==case_read('crop-evidence/source-project/reference/native-input/'+p.name)
