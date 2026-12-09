@@ -59,8 +59,9 @@ program macro_crop09
  call require(s==0,'source public configuration')
  associate(r=>config%tiles(1)%base_forcing%substep_root%request)
   call require(r%rooted_nodes>0.and.r%potential_transpiration>0d0,'production root owner configured')
-  call require(r%cumulative_root_fraction(r%rooted_nodes)==1d0,'complete source root CDF')
-  print *,'CROP09_SOURCE',r%rooted_nodes,r%potential_transpiration,r%cumulative_root_fraction(r%rooted_nodes)
+  call require(size(r%cumulative_root_fraction)==r%rooted_nodes+1.and.r%cumulative_root_fraction(1)==0d0,'source root CDF boundaries')
+  call require(r%cumulative_root_fraction(r%rooted_nodes+1)==1d0,'complete source root CDF')
+  print *,'CROP09_SOURCE',r%rooted_nodes,r%potential_transpiration,r%cumulative_root_fraction(r%rooted_nodes+1)
  end associate
  call get_command_argument(6,idword);read(idword,*,iostat=s)ends(1);call require(s==0,'first source interval endpoint')
  call get_command_argument(7,idword);read(idword,*,iostat=s)ends(2);call require(s==0,'second source interval endpoint')
