@@ -24,7 +24,7 @@ module mod_warm_bare_energy47
  integer,save::probe_step=0,probe_pending_day=0
  character(64),save::binding=''
  real(real64),save::contact_rate=0,required_air=0,origin_clock=0,import_clock=0,import_origin=0,observed_clock=0,observed_dt=0
- real(real128),save::day_start_energy=0,day_start_exterior=0,day_start_water=0
+ real(real128),save::day_start_energy=0,day_start_exterior=0,day_start_water=0,day_elapsed=0
  integer(int64),allocatable,save::import_words(:)
 contains
  subroutine configure47()
@@ -131,7 +131,7 @@ contains
   ! potentials; original water alone determines actual REVA and surface flows.
   melt=0d0;subl=0d0;working=accepted;pending=.true.;day_start_steps=working%steps
   call context_request47(r)
-  day_start_energy=thermal47_stock(r,working%water,working%temperature);day_start_exterior=working%energy_exterior
+  day_start_energy=thermal47_stock(r,working%water,working%temperature);day_start_exterior=working%energy_exterior;day_elapsed=0
   day_start_water=sum(real(context%dz,real128)*real(working%water,real128))
  end subroutine
  subroutine route47()
@@ -232,7 +232,7 @@ contains
   write(trace,'(a,9(1x,es46.35e4))')'ORIGIN47',prospective%stock0,prospective%stock1,prospective%exterior, &
    prospective%interval_residual,prospective%candidate%energy_origin,prospective%candidate%energy_exterior, &
    prospective%origin_residual,prospective%water_residual,prospective%candidate%vapor_export
-  flush(trace);working=prospective%candidate;status=T47_OK
+  flush(trace);day_elapsed=day_elapsed+real(dt,real128);working=prospective%candidate;status=T47_OK
  end subroutine
  subroutine finish47(clock)
   use variables,only:theta
@@ -243,7 +243,10 @@ contains
   integer(int64),allocatable::words(:)
   integer::status,u
   real(real128)::stock,day_residual,day_water_residual
-  if(.not.pending.or.working%clock/=clock.or.origin_clock+days+1/=clock)error stop 'E47 daily clock join'
+  type(thermal47_state_t)::closed
+  if(.not.pending.or.origin_clock+days+1/=clock)error stop 'E47 daily clock join'
+  if(abs(day_elapsed-1)>128*epsilon(1d0))error stop 'E47 actual closed-day duration'
+  if(abs(working%clock-clock)>real(working%steps-day_start_steps+1,real64)*spacing(clock))error stop 'E47 accumulated absolute clock roundoff bound'
   if(any(working%water/=theta(1:numnod)).or.any(working%temperature/=tsoil(1:numnod)))error stop 'E47 actual daily physical join'
   call context_request47(r);stock=thermal47_stock(r,working%water,working%temperature)
   day_residual=stock-day_start_energy-(working%energy_exterior-day_start_exterior)
@@ -251,12 +254,13 @@ contains
   day_water_residual=sum(real(context%dz,real128)*real(working%water,real128))-day_start_water &
    -(working%water_exterior-accepted%water_exterior)
   if(abs(10*day_water_residual)>1.e-12_real128)error stop 'E47 fresh daily water budget'
-  call encode_thermal47(context,working,words,status)
+  closed=working;closed%clock=clock
+  call encode_thermal47(context,closed,words,status)
   if(status/=C47_OK)error stop 'E47 full daily origin or cache budget'
   open(newunit=u,file=day_path47(days+1),status='new',action='write')
   write(u,'(a,2(1x,i0),1x,es26.17e3,4(1x,es46.35e4))')'DAY47',days+1,working%steps-day_start_steps,clock, &
    stock,working%energy_origin,working%energy_exterior,day_residual;close(u)
-  accepted=working;days=days+1;pending=.false.
+  accepted=closed;working=closed;days=days+1;pending=.false.
  end subroutine
  function day_path47(day)result(path)
   integer,intent(in)::day
@@ -311,7 +315,7 @@ contains
   call encode_thermal47(context,accepted,a,status);if(status/=C47_OK)error stop 'E47 snapshot accepted state'
   call encode_thermal47(context,working,w,status);if(status/=C47_OK)error stop 'E47 snapshot pending state'
   open(newunit=u,file=path,status='new',access='stream',form='unformatted')
-  write(u)binding,days,origin_clock,pending,import_pending,day_start_steps,day_start_energy,day_start_exterior,day_start_water
+  write(u)binding,days,origin_clock,pending,import_pending,day_start_steps,day_start_energy,day_start_exterior,day_start_water,day_elapsed
   write(u)size(a),a,size(w),w,allocated(import_words)
   if(allocated(import_words))write(u)size(import_words),import_words
   write(u)tsoil,heacon,heacap,tetop,tebot,ipos_qtop,ipos_tetop,ipos_tebot;close(u)

@@ -1,0 +1,15 @@
+{
+  "status": "PROSPECTIVE_CALENDAR_ADAPTER_REPRESENTATION_AMENDMENT_BEFORE_CHANGED_COMPILE",
+  "source_before_change": "566a43b78738c68e94cc05428dd137ab3a870106",
+  "reason": "Original TimeControl canonicalizes the closed calendar date after accumulating actual fractional intervals; the generic owner retains repeated binary64 absolute clock additions. Exact absolute date equality incorrectly refused an otherwise completed first day.",
+  "rule": "At original closed-day boundary require exact original expected integer calendar, independent quad sum(actual dt) within128binary64 eps of1day and difference between last generic interval endpoint and original canonical calendar bounded by(number accepted intervals+1)*spacing(original clock). Validate fresh physical stocks and full origin first, then encode a private closed candidate with canonical clock and atomically publish it. Never alter temperature, water, energy/exterior/origins/forcing or original TimeControl.",
+  "new_physical_gate": false,
+  "all_energy_water_limits_unchanged": true,
+  "scope": "Legacy calendar/files adapter only; generic owner and scientific components unchanged.",
+  "required_evidence": [
+    "Independent reader checks actual per-day duration, counted clock roundoff bound and all actual cells/parents/true daily/full-origin budgets.",
+    "Day1 closed native cold restart joins exact original calendar and preserves suffix/state bytes."
+  ],
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
