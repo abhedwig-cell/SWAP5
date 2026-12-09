@@ -91,8 +91,10 @@ def joint_reference(c,p):
 def observe(directory,cases):
  with localcontext() as ctx:
   ctx.prec=100;rows=iter((directory/'STDOUT.txt').read_text().splitlines());results=[];maximum=D(0)
+  by_id={case.get('record_id',index):case for index,case in enumerate(cases,1)};assert len(by_id)==len(cases)
   for index,case in enumerate(cases,1):
-   h=next(rows).split();assert len(h)==11 and h[:3]==['CASE',str(index),str(case['input']['mode'])]
+   record_id=case.get('record_id',index)
+   h=next(rows).split();assert len(h)==11 and h[:3]==['CASE',str(record_id),str(case['input']['mode'])]
    status,soil_calls,phase_calls,iterations,last_soil,last_phase=map(int,h[3:9]);produced=h[9]=='T';assert h[10]=='F'
    assert status==case['expected_status'] and produced==(status==0),(case['name'],status)
    line=next(rows).split();assert len(line)==13 and line[0]=='PHASE_INPUT'
@@ -127,7 +129,7 @@ def observe(directory,cases):
   roles=[line.split() for line in (directory/'PARENT_ROLES.txt').read_text().splitlines()];phase_rows=iter((directory/'PHASE_PARENT.txt').read_text().splitlines());phase_observations=[];maxphase=D(0)
   for line in phase_rows:
    h=line.split();assert h[0]=='PHASE' and len(h)==19;index,stage,serial,status=map(int,h[1:5]);assert stage in [0,2] and h[8]=='F'
-   source=cases[index-1]['input'];assert same(list(map(float,h[9:15])),[float(source[k]) for k in ['cp','tmin','tmax','liquid','ice','t']])
+   source=by_id[index]['input'];assert same(list(map(float,h[9:15])),[float(source[k]) for k in ['cp','tmin','tmax','liquid','ice','t']])
    assert (h[5]=='T')==(source['known']==1)
    cp,lo,hi,l0,i0,t0,amount,l,i,t=map(EX,map(float,h[9:]));ledger=next(phase_rows).split();assert len(ledger)==8 and ledger[0]=='LEDGER'
    if stage==0:assert serial==0 and amount==0
@@ -150,7 +152,8 @@ def observe(directory,cases):
   assert phase_observations==[dict(case=int(r[0]),stage=int(r[1]),soil_ordinal=int(r[2]),status=int(r[4]),produced=r[6]=='T') for r in roles if r[1] in ['0','2']]
   assert [int(r[2]) for r in roles if r[1]=='1']==list(range(1,len(frames)+1))
   for index,record in enumerate(results,1):
-   subset=[r for r in roles if int(r[0])==index];actual_soil=[r for r in subset if r[1]=='1'];actual_phase=[r for r in subset if r[1] in ['0','2']]
+   record_id=cases[index-1].get('record_id',index)
+   subset=[r for r in roles if int(r[0])==record_id];actual_soil=[r for r in subset if r[1]=='1'];actual_phase=[r for r in subset if r[1] in ['0','2']]
    assert len(actual_soil)==record['actual_soil_calls'] and len(actual_phase)==record['actual_phase_calls']
    if cases[index-1].get('requires_actual_produced_soil_before_refusal'):
     assert not record['produced'] and any(frames[int(r[2])][1]['produced'] for r in actual_soil)

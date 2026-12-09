@@ -85,3 +85,25 @@ The neutral driver records every parent stage and compares complete returned
 fields with the observer absent. A post-soil phase refusal must have an actual
 recorded produced soil candidate while neither combined candidate is published.
 Inactive bottom contact must not evaluate an unavailable donor temperature.
+
+Local eight-unit ordinary O0/O2 feedback at08e51cccfae9307e8da66ee5be1942a189de8999
+passes20 positive and17 negative cases,730 actual soil and759 actual phase
+observations per context. The maximum fresh joint energy residual is
+3.0987024523126393e-10J/m2, fixed gate1e-5. Every input and complete output
+field is observed unchanged across refusal, observer absent/present and retry.
+These facts do not yet qualify a complete multi-step or portable application.
+
+The next four abstract integrated steps use explicitly manufactured phase
+heats[0,2e6,2e6,-4e6]J/m2 and active independent external liquid/gas transports.
+Observe actual accepted water, temperature and phase joins at each step.
+The neutral caller saves explicit physical fields after step2; a fresh process
+restores that exact test image and repeats steps3/4. Another fresh process
+performs an actual post-soil invalid-heat refusal and valid exact retry.
+Compare full returned-field and explicit physical-state bytes. Independently
+reconstruct complete origin-prefix external energy from raw requests/results.
+The test image is caller state only, NOT an application-native schema or a
+whole original Snow restart qualification. A real application must separately
+own its schema, origin ledgers, forcing/source identity and original water.
+The prefix compiles one new neutral caller and reuses the seven actual same-
+compiler numerical/packet objects from local feedback, preserving their real
+original source08e51ccc... and exact compiler/flags/byte identities.
