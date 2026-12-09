@@ -1,0 +1,13 @@
+{
+  "status": "INDEPENDENT_HTTP_READER_REJECTED_LOCAL_INPUT_HASH_ASSUMPTION_BEFORE_NUMERICAL_AUDIT",
+  "failed_reader_source": "d5a073f12b82998c9ce8d9aaf87e74fe0566e604",
+  "original_HTTP_id": 16291155536,
+  "actual_original_contract_LF_sha256": "16f0fa2097134571c92abf36db1220be4b76fadc7fcb83872bce91fef5fe18c0",
+  "actual_local_contract_CRLF_sha256": "1c9ca177c9e5240f8d7e78191f50dbd803d8496f22e80a95eebc986c5cfbad60",
+  "numerical_input_rows_identical": true,
+  "all_81_cases_identical": true,
+  "changed_model_inputs": false,
+  "changed_numeric_gates": false,
+  "original_native_jobs_rerun": false,
+  "correction": "Validate both genuine source-checkout byte identities against the original scientific Git blob; independently compare every numeric input row and exact original retained cases; never relabel one original hash as another."
+}
