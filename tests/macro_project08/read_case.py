@@ -4,6 +4,7 @@ from pathlib import Path,PurePosixPath
 from macro_project08 import load_project,validate_history
 from macro_inventory_general07 import read_inventory
 H=lambda b:hashlib.sha256(b).hexdigest()
+basename=lambda name:PurePosixPath(name.replace('\\','/')).name
 
 
 def inspect(read,root,host,opt,original,source_check):
@@ -14,7 +15,7 @@ def inspect(read,root,host,opt,original,source_check):
  plain=lambda flags:[f for f in flags if not f.startswith(('-I','-J'))]
  expected=['-'+opt,'-std=f2008','-ffree-line-length-none','-ffp-contract=off']+(['-g','-fcheck=all','-ffpe-trap=invalid,zero,overflow']if opt=='O0'else[])
  assert plain(b['flags'])==expected
- assert H(read('project-build/bundle/native-build/'+Path(b['executable']).name))==b['executable_sha256']
+ assert H(read('project-build/bundle/native-build/'+basename(b['executable'])))==b['executable_sha256']
  source_hashes=dict(meta['host_sources'])
  for row in b['compile']:
   source_hashes[row['source']]=row['source_sha256'];c=row['command'];assert c['returncode']==0 and not c['censored']and c['seconds']<=c['limit_seconds'];assert c['limit_seconds']==(60 if Path(row['source']).stem in('mod_fmr_serialized_reference_backend','mod_fmr_production_application_bootstrap')else 20)
@@ -28,7 +29,7 @@ def inspect(read,root,host,opt,original,source_check):
  assert(len(data['typed'].dz_cm),data['typed'].domains)==(5,2)
  if host=='Windows':
   old=lambda name:original('evidence/handoff004-'+opt+'/'+name)
-  prior='public001'if opt=='O0'else'public002';default_old=lambda name:original('evidence/'+prior+'-'+opt+'/hot/'+name)
+  public_prefix='public001'if opt=='O0'else'public002';default_old=lambda name:original('evidence/'+public_prefix+'-'+opt+'/hot/'+name)
  else:
   z=zipfile.ZipFile(io.BytesIO(original('evidence/ubuntu-'+opt+'/artifact.zip')))
   old=lambda name:z.read('macro-general07-evidence/handoff004-'+opt+'/'+name)
@@ -82,7 +83,7 @@ def inspect(read,root,host,opt,original,source_check):
  assert read('default-evidence/run/daily.csv').splitlines()==default_old('daily.csv').splitlines()[:2]
  default_meta=record('default-build/APPLICATION.json');db=default_meta['build'];assert db['build_complete']and db['compiler_sha256']==b['compiler_sha256']
  assert plain(db['flags'])==expected
- assert H(read('default-build/native-build/'+Path(db['executable']).name))==db['executable_sha256']
+ assert H(read('default-build/native-build/'+basename(db['executable'])))==db['executable_sha256']
  for row in db['compile']:
   source_hashes[row['source']]=row['source_sha256'];c=row['command'];assert c['returncode']==0 and not c['censored']and c['seconds']<=c['limit_seconds'];assert c['limit_seconds']==(60 if Path(row['source']).stem in('mod_fmr_serialized_reference_backend','mod_fmr_production_application_bootstrap')else 20)
  source_hashes.update(default_meta['host_sources'])
