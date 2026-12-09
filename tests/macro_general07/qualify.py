@@ -83,7 +83,8 @@ def qualify(output):
                 assert b'dz=10d0/numnod' in source and b'static_volume=0.05_real64*dz' in source
                 assert get('cold-initial.bin') == get('hot-checkpoint.bin')
                 assert get('cold-final.bin') == get('hot-final.bin')
-                assert len(result['files']) >= 6
+                assert set(result['files']) == {'hot-initial.bin', 'hot-checkpoint.bin',
+                                                'hot-final.bin', 'cold-initial.bin', 'cold-final.bin'}
                 for name, digest in result['files'].items():
                     body = get(name)
                     assert hashlib.sha256(body).hexdigest() == digest
