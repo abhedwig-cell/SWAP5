@@ -9,7 +9,7 @@ program terminal_phase48_driver
  use mod_pure_water_phase31
  use mod_soil_energy08
  use mod_soil_energy08_packet
- use mod_open_phase40_observer,only:save,save_initial=>phase
+ use mod_open_phase43_observer,only:save,save_initial=>initial_packet
  use mod_linear_mixture_sensible_storage,only:initialize_linear_mixture_sensible_storage_parameters
  implicit none
  type(soil_energy08_request_t)::r,good,final_request
