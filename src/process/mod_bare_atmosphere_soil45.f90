@@ -28,12 +28,14 @@ module mod_bare_atmosphere_soil45
  end interface
  public::trial_bare_atmosphere45,bare_atmosphere45_observer_t
 contains
- subroutine trial_bare_atmosphere45(r,water,atmos,out,observer)
+ subroutine trial_bare_atmosphere45(r,water,atmos,out,observer,optical_target_j_m2)
   type(soil_energy08_request_t),intent(in)::r
   type(bare_surface15_forcing_t),intent(in)::water
   type(atmosphere39_forcing_t),intent(in)::atmos
   type(bare_atmosphere45_result_t),intent(out)::out
   procedure(bare_atmosphere45_observer_t),optional::observer
+  real(real128),intent(in),optional::optical_target_j_m2
+  real(real128)::target
   procedure(bare_atmosphere45_observer_t),pointer::callback
   type(bare_surface15_forcing_t)::f
   type(bare_surface15_result_t)::parent,best
@@ -44,6 +46,12 @@ contains
   nullify(callback)
   if(present(observer))callback=>observer
   out=bare_atmosphere45_result_t();available=.false.;best_score=huge(1.0_real128)
+  target=ATM_LIMIT/16
+  if(present(optical_target_j_m2))then
+   if(.not.ieee_is_finite(optical_target_j_m2))return
+   if(optical_target_j_m2<=0.or.optical_target_j_m2>target)return
+   target=optical_target_j_m2
+  endif
   if(.not.atmos%forcing_available.or..not.atmos%properties_available.or.len_trim(atmos%owner)==0)return
   if(any(.not.ieee_is_finite([atmos%shortwave_j_m2,atmos%longwave_down_j_m2,atmos%duration_seconds,atmos%albedo, &
    atmos%emissivity,atmos%sigma_j_m2_s_K4,atmos%air_contact_j_m2_K,atmos%air_temperature_c])))return
@@ -76,7 +84,7 @@ contains
     out%status=B45_RANGE;return
    endif
    do j=1,96
-    if(best_score<=ATM_LIMIT/16)exit
+    if(best_score<=target)exit
     mid=lo/2d0+hi/2d0
     if(mid==lo.or.mid==hi)exit
     out%iterations=j
@@ -96,6 +104,9 @@ contains
   endif
   out%status=B45_NUMERIC
   if(.not.available.or.best_score>ATM_LIMIT)return
+  if(present(optical_target_j_m2))then
+   if(best_score>target)return
+  endif
   t=real(best%surface_temperature,real128)
   if(t<0.or.t>50)then
    out%status=B45_RANGE;return
