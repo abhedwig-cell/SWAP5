@@ -1,15 +1,22 @@
 {
-  "data_commit": "107901ec53f01baf04ef4e8f368ff13bd1337d53",
-  "archive": "integration/macro-crop09/RAW_001.zip",
-  "sha256": "ce242715d65d7f47b8168493b7e70e9a7f33b982d583742d70cc874e1e59b902",
-  "bytes": 46537577,
-  "raw_roles": 1067,
-  "source_byte_roles": 3607,
+  "data_commit": "0f33fc864bba6e7ead625ad5ca92651121376a24",
+  "archive": "integration/macro-crop09/RAW_002.zip",
+  "sha256": "871c8182020fa1c765ea0bb186eaae72ebdaa723fc1ee5a60cc13bc8621d94a4",
+  "bytes": 15014392,
+  "raw_roles": 241,
+  "source_byte_roles": 1200,
   "unique_bodies": 773,
   "central_Git_full_readback_verified": true,
-  "final_Windows": "qualification005 O0/O2, source e7eb1c2aaca232f206ce9b5ad13ced28a813c932",
-  "final_Ubuntu": "run48346696135, source d2a7278ecf5a9fc77870688aa9150234886214fe, original HTTP artifacts16305273668/16304439347",
+  "final_Windows": "qualification006 O0/O2, source18d65fa6a028dd2b676561f5f4fa8dafbced4231",
+  "final_Ubuntu": "run48353567573, source0f684ae1f206c97640c4bbf05b1330eaffee0df2, original HTTP artifacts16309925551/16309890422",
   "input_aliases": "Windows source bundle copies are stored once at fixture/<source-relative-path>; textual weather/rain packets resolve to the exact input body named by fixture/project.json. Every recovered alias must match the original APPLICATION source/packet SHA256 before use. Native packets/executables/build and runtime receipts retain their own paths.",
   "negative_roles": "DEVELOPMENT_DIAGNOSTICS.json distinguishes original raw child routes, diagnostic refusals, reader repairs and early CI failures; no model replay or expanded field claim",
-  "complete": true
+  "complete": true,
+  "new_unique_bodies": 51,
+  "existing_exact_bodies_reused": 635,
+  "base_archive": {
+    "commit": "107901ec53f01baf04ef4e8f368ff13bd1337d53",
+    "path": "integration/macro-crop09/RAW_001.zip",
+    "sha256": "ce242715d65d7f47b8168493b7e70e9a7f33b982d583742d70cc874e1e59b902"
+  }
 }

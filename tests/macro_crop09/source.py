@@ -1,7 +1,7 @@
 """Current-source successor guard; literal predecessor owners, no projections."""
 import functools,importlib.util,os,subprocess
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2];BASE='458cfb47f9f6216e896d106b9de1db6ba011d61e';PRODUCTION_SEAL='18d65fa6a028dd2b676561f5f4fa8dafbced4231'
+ROOT=Path(__file__).resolve().parents[2];BASE='63ca89974a4b2d0552c462d410a18ea977a0eaed';PRODUCTION_SEAL='18d65fa6a028dd2b676561f5f4fa8dafbced4231'
 PRODUCTION={'app/hybrid_water/macro_crop09.f90','app/hybrid_water/macro_crop09.py','app/hybrid_water/macro_crop09_run.py','app/hybrid_water/macro_crop09_build.py','src/adapter/mod_fmr_macropore_public_input08.f90'}
 LAUNCH='tools/solute/run_water.py';FCI='.github/workflows/fci-canonical.yml';PUB='tests/nomacro_drainage/frost_publication_scope.py'
 LAUNCH_HOOK="""if __name__ == '__main__' and '--macro-v5-crop-project' in sys.argv:

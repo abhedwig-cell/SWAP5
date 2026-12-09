@@ -1,25 +1,25 @@
 {
-  "scope": "One original first active fixed-crop/root window only, Windows/Ubuntu O0/O2; no seasonal or second-field claim",
-  "data_commit": "107901ec53f01baf04ef4e8f368ff13bd1337d53",
-  "archive": "integration/macro-crop09/RAW_001.zip",
-  "archive_sha256": "ce242715d65d7f47b8168493b7e70e9a7f33b982d583742d70cc874e1e59b902",
-  "original_raw_roles": 1067,
-  "actual_source_byte_roles": 3607,
-  "unique_retained_bodies": 773,
+  "scope": "Current RC1-reconciled original first fixed-crop/root window only, Windows/Ubuntu O0/O2; no seasonal or second-field claim",
+  "data_commit": "0f33fc864bba6e7ead625ad5ca92651121376a24",
+  "archive": "integration/macro-crop09/RAW_002.zip",
+  "archive_sha256": "871c8182020fa1c765ea0bb186eaae72ebdaa723fc1ee5a60cc13bc8621d94a4",
+  "original_raw_roles": 241,
+  "actual_source_byte_roles": 1200,
+  "unique_retained_bodies": 824,
   "actual_HTTP_artifacts": [
-    16305273668,
-    16304439347
+    16309925551,
+    16309890422
   ],
   "contexts": [
     {
       "host": "Windows",
       "optimization": "O0",
-      "producer": "e7eb1c2aaca232f206ce9b5ad13ced28a813c932",
+      "producer": "18d65fa6a028dd2b676561f5f4fa8dafbced4231",
       "source_proof": {
-        "actual_byte_images_retained_in": "107901ec53f01baf04ef4e8f368ff13bd1337d53",
+        "actual_byte_images_retained_in": "0f33fc864bba6e7ead625ad5ca92651121376a24",
         "all_original_compiler_host_hashes_verified": true,
-        "count": 299,
-        "explicit_EOL_differences": 296
+        "count": 300,
+        "explicit_EOL_differences": 298
       },
       "actual_root_uptake_cm": 4.366205457756374e-06,
       "maximum_component_residual_cm": 1.1748008165238244e-15,
@@ -56,12 +56,12 @@
       "routes": [
         {
           "mode": "hot",
-          "seconds": 1.198946199961938,
+          "seconds": 0.7017658000113443,
           "limit_seconds": 20
         },
         {
           "mode": "cold",
-          "seconds": 1.479996400012169,
+          "seconds": 0.17333469999721274,
           "limit_seconds": 20
         }
       ],
@@ -80,12 +80,12 @@
     {
       "host": "Windows",
       "optimization": "O2",
-      "producer": "e7eb1c2aaca232f206ce9b5ad13ced28a813c932",
+      "producer": "18d65fa6a028dd2b676561f5f4fa8dafbced4231",
       "source_proof": {
-        "actual_byte_images_retained_in": "107901ec53f01baf04ef4e8f368ff13bd1337d53",
+        "actual_byte_images_retained_in": "0f33fc864bba6e7ead625ad5ca92651121376a24",
         "all_original_compiler_host_hashes_verified": true,
-        "count": 299,
-        "explicit_EOL_differences": 296
+        "count": 300,
+        "explicit_EOL_differences": 298
       },
       "actual_root_uptake_cm": 4.366205457756374e-06,
       "maximum_component_residual_cm": 1.1748008165238244e-15,
@@ -122,12 +122,12 @@
       "routes": [
         {
           "mode": "hot",
-          "seconds": 1.2179947000113316,
+          "seconds": 0.6703936999547295,
           "limit_seconds": 20
         },
         {
           "mode": "cold",
-          "seconds": 1.5075048999860883,
+          "seconds": 0.15882030001375824,
           "limit_seconds": 20
         }
       ],
@@ -146,14 +146,14 @@
     {
       "host": "Ubuntu",
       "optimization": "O0",
-      "producer": "d2a7278ecf5a9fc77870688aa9150234886214fe",
+      "producer": "0f684ae1f206c97640c4bbf05b1330eaffee0df2",
       "source_proof": {
-        "actual_source": "d2a7278ecf5a9fc77870688aa9150234886214fe",
+        "actual_source": "0f684ae1f206c97640c4bbf05b1330eaffee0df2",
         "all_original_Git_compiler_host_hashes_verified": true,
         "all_current_Git_sources_literal": true,
-        "count": 299,
+        "count": 300,
         "all_HTTP_members_read": 141,
-        "HTTP_artifact_sha256": "1e865c5393fb1f47678c006eb75801ed9c573a06e3b7872b984610a5c9dc5ccb"
+        "HTTP_artifact_sha256": "1fbf1214ec150fb5771a582eb1824552c493e849e68cb4cea65a1a6cd7dfa080"
       },
       "actual_root_uptake_cm": 4.366205457756374e-06,
       "maximum_component_residual_cm": 1.1748008165238244e-15,
@@ -190,12 +190,12 @@
       "routes": [
         {
           "mode": "hot",
-          "seconds": 0.17637299100000803,
+          "seconds": 0.13740982400000235,
           "limit_seconds": 20
         },
         {
           "mode": "cold",
-          "seconds": 0.06307075899999859,
+          "seconds": 0.08985258999999246,
           "limit_seconds": 20
         }
       ],
@@ -214,14 +214,14 @@
     {
       "host": "Ubuntu",
       "optimization": "O2",
-      "producer": "d2a7278ecf5a9fc77870688aa9150234886214fe",
+      "producer": "0f684ae1f206c97640c4bbf05b1330eaffee0df2",
       "source_proof": {
-        "actual_source": "d2a7278ecf5a9fc77870688aa9150234886214fe",
+        "actual_source": "0f684ae1f206c97640c4bbf05b1330eaffee0df2",
         "all_original_Git_compiler_host_hashes_verified": true,
         "all_current_Git_sources_literal": true,
-        "count": 299,
+        "count": 300,
         "all_HTTP_members_read": 141,
-        "HTTP_artifact_sha256": "26ece330941123dd991c5a3c7784f217f3815586d8a616c7e6aea7b0942cb28c"
+        "HTTP_artifact_sha256": "358ee62a479a8a4b5471521f15f59217c4c64287fa30c6483c7841a02268ed30"
       },
       "actual_root_uptake_cm": 4.366205457756374e-06,
       "maximum_component_residual_cm": 1.1748008165238244e-15,
@@ -258,12 +258,12 @@
       "routes": [
         {
           "mode": "hot",
-          "seconds": 0.10373597999998196,
+          "seconds": 0.12036534800000709,
           "limit_seconds": 20
         },
         {
           "mode": "cold",
-          "seconds": 0.05629826700001672,
+          "seconds": 0.05712114299998916,
           "limit_seconds": 20
         }
       ],
@@ -284,7 +284,7 @@
   "all_four_own_restart_histories_exact": true,
   "all_four_actual_root_uptake_positive": true,
   "maximum_component_residual_cm": 1.1748008165238244e-15,
-  "maximum_native_seconds": 1.5075048999860883,
+  "maximum_native_seconds": 0.7017658000113443,
   "native_limit_seconds": 20,
   "physics_changes": false,
   "budget_changes": false,
