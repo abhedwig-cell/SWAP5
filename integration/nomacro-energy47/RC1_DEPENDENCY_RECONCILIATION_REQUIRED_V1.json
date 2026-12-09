@@ -1,0 +1,19 @@
+{
+  "actual_base": "3f34757c7009657a755dd26308cf2104c28be655",
+  "new_canonical": "458cfb47f9f6216e896d106b9de1db6ba011d61e",
+  "actual_E47_compile_source": "bc666927689b6fd67c10f586517b838e674fe4ca",
+  "actual_declared_runtime_sources": 221,
+  "changed_runtime_intersection": [
+    "app/hybrid_water/fortran_build.py",
+    "app/hybrid_water/macro_project.py"
+  ],
+  "changed_app_entries": [
+    "app/hybrid_water/fortran_build.py",
+    "app/hybrid_water/macro_project.py",
+    "app/hybrid_water/macro_project08.py",
+    "app/hybrid_water/macro_project08_build.py",
+    "app/hybrid_water/source_identity.py"
+  ],
+  "old_coupled_Fortran_driver_and_all_numeric_modules_literal": true,
+  "scope": "Exact221-file conservative audit list from the actual compiled BUILD; package identity/macro metadata intersections require explicit current composition, with no numerical body change established."
+}
