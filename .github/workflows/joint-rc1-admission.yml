@@ -40,6 +40,8 @@ jobs:
             !/integration/
             /integration/release-consolidation01/
             !/integration/release-consolidation01/raw/
+            /integration/nomacro-coverage01/*.json
+            /integration/f-ci/hupsel51-water-balance/WINDOWS.json
             !/reference/
             !/testbank/
       - uses: actions/setup-python@v5
