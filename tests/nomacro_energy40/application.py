@@ -31,18 +31,26 @@ def binding_for(bundle,case,forcing,association_work=None,provider=None):
  assert H(host.executable(bundle,'day_kernel').read_bytes())==meta['kernel_sha256'];host.validate_restart_publisher(bundle,meta['restart_publisher'])
  actual=dict(inputs.inventory(case));association=dict(kind='EXACT_PRODUCER_INPUTS',compiled_inputs=meta['input_inventory'],runtime_inputs=actual)
  if actual!=meta['input_inventory']:
-  assert set(actual)==set(meta['input_inventory']) and {p for p in actual if actual[p]!=meta['input_inventory'][p]}=={'swap.swp'}
+  assert set(actual)==set(meta['input_inventory']) and {p for p in actual if actual[p]!=meta['input_inventory'][p]} <= {'swap.swp','283.met'}
   pattern=r'(  TSOILTB =\n)(.*?)(\* End of table)'
   def normalize(path):
    text=path.read_text(encoding='cp1252');m=re.search(pattern,text,re.S);assert m
    rows=[list(map(float,row.split())) for row in m[2].splitlines()];assert len(rows)==4 and all(len(row)==2 and 0<row[1]<=50 for row in rows)
    return text[:m.start(2)]+'EXPLICIT_RUNTIME_INITIAL_TEMPERATURE\n'+text[m.end(2):],[row[0] for row in rows]
   assert normalize(producer/'swap.swp')==normalize(case/'swap.swp')
+  def numeric_weather(path):
+   rows=[]
+   for line in path.read_text(encoding='cp1252').splitlines():
+    fields=line.split(',')
+    rows.append([fields[0],*[float(x) for x in fields[1:]]] if len(fields)==12 and fields[0].startswith("'") else line)
+   return rows
+  assert numeric_weather(producer/'283.met')==numeric_weather(case/'283.met')
+
   assert association_work is not None
   provider=pathlib.Path(provider or meta['generation_provider_path']);assert H((provider/'PREPARED.json').read_bytes())==meta['generation_provider_prepared_sha256']
   with contextlib.redirect_stdout(__import__('io').StringIO()):source=emit(provider,case,association_work,meta['optimization'])
   assert source['generated_closure']==meta['generated_normalized_closure']
-  association.update(kind='EXACT_NUMERICAL_SOURCE_RUNTIME_INITIAL_TEMPERATURE_ASSOCIATION',complete_numerical_source_sha256=source['generated_closure'],compiler_executions=0,production_model_executions=0)
+  association.update(kind='EXACT_NUMERICAL_SOURCE_RUNTIME_INITIAL_TEMPERATURE_OR_REAL_COLUMN_LEXICAL_ASSOCIATION',complete_numerical_source_sha256=source['generated_closure'],compiler_executions=0,production_model_executions=0)
  return dict(case=inputs.load(case,original_output=True).case,inputs=actual,compiled_producer_inputs=meta['input_inventory'],explicit_runtime_association=association,
   build=dict(restart_publisher=meta['restart_publisher'],original_BUILD_sha256=H((bundle/'BUILD.json').read_bytes()),donor_sha256=meta['donor_sha256'],kernel_sha256=meta['kernel_sha256']),energy_model='radiative-open-phase-original-water-soil-energy40-v1',forcing_sha256=H(forcing.read_bytes()))
 def run(bundle,case,forcing,output,days,restart=None,restart_day=0,*,probe_late_day=0,probe_pending_day=0,probe_empty_heat_day=0,provider=None):

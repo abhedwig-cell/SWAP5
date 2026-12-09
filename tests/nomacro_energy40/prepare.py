@@ -19,7 +19,7 @@ def prepare(retained,output):
  for i,line in enumerate(lines):
   row=line.split(',')
   if len(row)==12 and row[3]=='2002' and row[2]=='05' and row[1] in controls:
-   ta,rain,et=controls[row[1]];row[4]='14000';row[5]=row[6]=str(ta);row[9]=str(rain);row[10]=str(et);row[11]='0.0';lines[i]=','.join(row);count+=1
+   ta,rain,et=controls[row[1]];row[4]='14000.0';row[5]=row[6]=str(ta);row[9]=str(rain);row[10]=str(et);row[11]='0.0';lines[i]=','.join(row);count+=1
  assert count==3;p.write_text('\n'.join(lines)+'\n',encoding='cp1252',newline='\n')
  after={p.relative_to(case).as_posix():H(p.read_bytes()) for p in case.rglob('*') if p.is_file()}
  assert set(before)==set(after) and {n for n in before if before[n]!=after[n]}=={'swap.swp','283.met'}
