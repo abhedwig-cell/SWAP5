@@ -27,6 +27,7 @@ def relink(previous,emission,case,provider,output):
   shutil.copyfile(p,output/p.name)
  shutil.copytree(case,output/'producer-case');meta=dict(old);meta.update(status='BEFORE_RELINK_EXPLICIT_INTERVAL_RAIN_CORRECTION',actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),sources={p:H((ROOT/p).read_bytes()) for p in old['sources']},generated={p.name:H(p.read_bytes()) for p in output.glob('*.f90')},generated_normalized_closure=emitted['generated_closure'],reused_objects=reused,previous_BUILD_sha256=H((previous/'BUILD.json').read_bytes()),previous_actual_source=old['actual_source'],relink_method_sha256=H(pathlib.Path(__file__).read_bytes()))
  for name in changed:reused.pop(name,None)
+ meta['sources']['tests/nomacro_energy34/relink.py']=H(pathlib.Path(__file__).read_bytes())
  (output/'BEFORE_COMPILE.json').write_text(json.dumps(meta,indent=2));calls=[]
  def command(cmd,label):
   q=subprocess.run(cmd,cwd=output,capture_output=True,timeout=60);calls.append(list(map(str,cmd)));(output/(label+'.stdout')).write_bytes(q.stdout);(output/(label+'.stderr')).write_bytes(q.stderr);(output/'COMMANDS.json').write_text(json.dumps(calls,indent=2));assert q.returncode==0,(label,q.stderr.decode(errors='replace'))
@@ -34,7 +35,7 @@ def relink(previous,emission,case,provider,output):
  command([str(compiler),*old['new_owner_flags'],*inc,'-c',str(ROOT/'app/soil_energy34/runtime.f90'),'-o',str(output/'runtime.o')],'runtime');objects['runtime.o']=output/'runtime.o'
  command([str(compiler),*old['actual_donor_flags'],*inc,'-c',str(output/'swap.f90')],'swap');objects['swap.o']=output/'swap.o'
  exe=host.executable(output,'energy34-donor');command([str(compiler),'-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature','-o',str(exe),*map(str,objects.values()),str(provider/'build/ttutil-obj/libttutil.a')],'link')
- kernel=host.executable(previous,'day_kernel');shutil.copyfile(kernel,output/kernel.name);publisher=previous/('restart_publish.dll' if sys.platform=='win32' else 'restart_publish.so');shutil.copyfile(publisher,output/publisher.name)
+ kernel=host.executable(previous,'day_kernel');shutil.copy2(kernel,output/kernel.name);publisher=previous/('restart_publish.dll' if sys.platform=='win32' else 'restart_publish.so');shutil.copyfile(publisher,output/publisher.name)
  meta.update(status='RELINKED_INTERVAL_RAIN_CORRECTION_NOT_MODEL_QUALIFIED',objects={n:H(p.read_bytes()) for n,p in objects.items()},donor_sha256=H(exe.read_bytes()),compiler_executions=len(calls),production_model_executions=0,commands=calls)
  assert len(meta['objects'])==90 and len(calls)==3
  (output/'BUILD.json').write_text(json.dumps(meta,indent=2)+'\n');print({k:meta[k] for k in ['status','actual_source','compiler_executions']})

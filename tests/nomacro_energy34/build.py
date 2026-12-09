@@ -44,7 +44,7 @@ def build(previous,phase,provider,emission,case,output):
  for name in ('macropore.f90','swap.f90','swap_main.f90','original_temperature34.f90'):
   command([str(compiler),*donor,*inc,'-c',str(output/name)],pathlib.Path(name).stem);objects[pathlib.Path(name).stem+'.o']=output/(pathlib.Path(name).stem+'.o')
  exe=host.executable(output,'energy34-donor');command([str(compiler),'-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature','-o',str(exe),*map(str,objects.values()),str(provider/'build/ttutil-obj/libttutil.a')],'link')
- kernel=host.executable(previous,'day_kernel');shutil.copyfile(kernel,output/kernel.name);publisher=previous/('restart_publish.dll' if sys.platform=='win32' else 'restart_publish.so');shutil.copyfile(publisher,output/publisher.name)
+ kernel=host.executable(previous,'day_kernel');shutil.copy2(kernel,output/kernel.name);publisher=previous/('restart_publish.dll' if sys.platform=='win32' else 'restart_publish.so');shutil.copyfile(publisher,output/publisher.name)
  meta.update(status='NEW_OPEN_PHASE_APPLICATION_LINKED_NOT_MODEL_QUALIFIED',actual_donor_flags=donor,new_owner_flags=flags,objects={n:H(p.read_bytes()) for n,p in objects.items()},donor_sha256=H(exe.read_bytes()),kernel_sha256=H(kernel.read_bytes()),compiler_executions=len(commands),production_model_executions=0,commands=commands)
  assert len(meta['objects'])==90 and len(commands)==7
  (output/'BUILD.json').write_text(json.dumps(meta,indent=2)+'\n');print({k:meta[k] for k in ['status','actual_source','compiler_executions','production_model_executions']});return meta
