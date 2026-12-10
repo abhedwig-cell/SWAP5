@@ -151,6 +151,7 @@ do i=start,5
   write(logunit,*)'DIRECT_FAILURE61',i,obs%status,obs%phase_status,obs%phase_stages,obs%soil_status,obs%soil_cell_status,obs%interface_error
   flush(logunit);error stop 'actual direct surface frozen trial refused'
  endif
+ call save_leaf_trials(trim(stem)//'-direct',control)
  call export_surface_profile61(c,direct,reference,status);if(status/=0)error stop 'valid direct frame unavailable'
  call save_words(trim(stem)//'-direct.bin',reference)
  if(i==2)then
@@ -192,6 +193,7 @@ do i=start,5
    write(logunit,*)'REFUSAL61',j,obs%status,obs%phase_status,obs%phase_stages,obs%soil_status,obs%soil_cell_status,obs%phase_calls,obs%soil_calls
    flush(logunit)
    if(obs%available.or.obs%status==0.or.obs%soil_binding%ledger%admissible.or.obs%phase%mix_ledger%admissible)error stop 'refused parent exposed candidate or ledger'
+   call assert_no_leaf_trials(trial)
    if(j==12)then
     if(obs%status/=SP61_SOIL.or.obs%phase_status/=OW33_OK.or.obs%phase_stages/=4.or.obs%phase_calls/=1.or.obs%soil_calls/=1)error stop 'late soil control not real'
     if(any(obs%soil_cell_status(:ncells-1)/=OS58_OK).or.obs%soil_cell_status(ncells)/=OS58_DOMAIN)error stop 'late last-cell refusal not real'
@@ -272,6 +274,7 @@ do i=start,5
    call inspect_trial_surface_profile61(trial,obs,candidate)
    write(negative,'(a,i0)')'bare-refusal-',j;call save_observation(trim(negative)//'-observation.txt',obs)
    if(obs%available.or.obs%status==0.or.obs%soil_binding%ledger%admissible.or.obs%phase%mix_ledger%admissible)error stop 'bad bare trial published values'
+   call assert_no_leaf_trials(trial)
    if(j==2)then
     if(obs%status/=SP61_SOIL.or.obs%phase_calls/=0.or.obs%phase_status/=-1.or.obs%soil_calls/=1)error stop 'late bare soil refusal not real'
     if(any(obs%soil_cell_status(:ncells-1)/=OS58_OK).or.obs%soil_cell_status(ncells)/=OS58_DOMAIN)error stop 'bare last-cell refusal not real'
@@ -308,6 +311,7 @@ do i=start,5
  call inspect_trial_surface_profile61(trial,obs,candidate)
  if(.not.obs%available.or.obs%status/=0)error stop 'surface frozen direct retry refused'
  call save_observation(trim(stem)//'-observation.txt',obs)
+ call save_leaf_trials(trim(stem),trial)
  call export_surface_profile61(c,s,after,status);if(status/=0.or.any(before/=after))error stop 'trial mutated full state'
  call save_words(trim(stem)//'-after-trial.bin',after)
  call emit_request(trim(stem)//'-soil-request.txt',obs%soil_phase%caloric);call emit(trim(stem)//'-soil-ledger.txt',obs%soil_binding%ledger)
@@ -340,6 +344,49 @@ do i=start,5
 enddo
 call save_words('final.bin',words);close(logunit)
 contains
+subroutine assert_no_leaf_trials(parent_trial)
+ type(surface_profile61_trial_t),intent(in)::parent_trial
+ type(open_soil58_trial_t),allocatable::children(:)
+ real(real64),allocatable::used_t(:),used_q(:),final_q(:)
+ integer::code
+ call observe_surface_profile61_leaf_trials(parent_trial,children,used_t,used_q,final_q,code)
+ if(code==SP61_OK.or.size(children)/=0.or.size(used_t)/=0.or.size(used_q)/=0.or.size(final_q)/=0)error stop 'refused parent exposed real leaf trials'
+end subroutine
+subroutine save_leaf_trials(stem,parent_trial)
+ character(*),intent(in)::stem
+ type(surface_profile61_trial_t),intent(in)::parent_trial
+ type(open_soil58_trial_t),allocatable::children(:)
+ type(open_soil58_state_t)::child_candidate
+ type(hydraulic_inventory56_t)::h
+ type(soil_phase_observation56_t)::p
+ type(soil_phase_binding56_result_t)::binding
+ real(real64),allocatable::used_t(:),used_q(:),final_q(:)
+ real(real128)::er,mr
+ logical::available
+ integer::code,j,parent,iterations,unit
+ character(256)::prefix
+ call observe_surface_profile61_leaf_trials(parent_trial,children,used_t,used_q,final_q,code)
+ if(code/=SP61_OK.or.size(children)/=ncells.or.size(used_t)/=ncells)error stop 'accepted real leaf trials unavailable'
+ if(size(used_q)/=ncells-1.or.size(final_q)/=ncells-1)error stop 'actual leaf interface shape differs'
+ open(newunit=unit,file=trim(stem)//'-soil-coupling.txt',status='replace')
+ write(unit,*)ncells
+ write(unit,'(*(es27.18e3,1x))')used_t
+ write(unit,'(*(es27.18e3,1x))')used_q
+ write(unit,'(*(es27.18e3,1x))')final_q
+ close(unit)
+ do j=1,ncells
+  call inspect_trial_open_soil58(children(j),code,available,iterations,parent,er,mr,child_candidate,h,p,binding)
+  if(code/=OS58_OK.or..not.available.or..not.binding%admissible)error stop 'actual accepted leaf caloric unavailable'
+  write(prefix,'(a,a,i0)')trim(stem),'-leaf-',j
+  call emit_request(trim(prefix)//'-request.txt',p%caloric)
+  call emit(trim(prefix)//'-ledger.txt',binding%ledger)
+  call save_water(trim(prefix)//'-water.txt',h,p,binding)
+  open(newunit=unit,file=trim(prefix)//'-status.txt',status='replace')
+  write(unit,*)code,available,iterations,parent
+  write(unit,'(2es46.36e4)')er,mr
+  close(unit)
+ enddo
+end subroutine
 subroutine save_observation(name,v)
  character(*),intent(in)::name
  type(surface_profile61_observation_t),intent(in)::v

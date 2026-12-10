@@ -106,7 +106,26 @@ module mod_surface_profile_energy61
  public::create_surface_profile61,seed_surface_profile61,trial_surface_profile61,commit_surface_profile61
  public::inspect_surface_profile61,inspect_trial_surface_profile61,export_surface_profile61,import_surface_profile61
  public::surface_profile61_words,surface_profile61_cells
+ public::observe_surface_profile61_leaf_trials
 contains
+ subroutine observe_surface_profile61_leaf_trials(trial,children,used_t,conductive_used,conductive_final,status)
+  type(surface_profile61_trial_t),intent(in)::trial
+  type(open_soil58_trial_t),allocatable,intent(out)::children(:)
+  real(real64),allocatable,intent(out)::used_t(:),conductive_used(:),conductive_final(:)
+  integer,intent(out)::status
+  integer::k
+  allocate(children(0),used_t(0),conductive_used(0),conductive_final(0));status=SP61_STATE
+  if(.not.trial%observation%available.or.trial%observation%status/=SP61_OK)return
+  call observe_profile_soil61_leaf_trials(trial%soil_trial,children,used_t,conductive_used,conductive_final,k)
+  if(k/=PF61_OK)then
+   if(allocated(children))deallocate(children)
+   if(allocated(used_t))deallocate(used_t)
+   if(allocated(conductive_used))deallocate(conductive_used)
+   if(allocated(conductive_final))deallocate(conductive_final)
+   allocate(children(0),used_t(0),conductive_used(0),conductive_final(0));return
+  endif
+  status=SP61_OK
+ end subroutine
  integer function surface_profile61_cells(c)result(n)
   type(surface_profile61_context_t),intent(in)::c
   n=0;if(c%ready)n=c%ncells

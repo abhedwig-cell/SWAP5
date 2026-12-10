@@ -72,7 +72,19 @@ module mod_profile_soil_energy61
  public::create_profile_soil61,seed_profile_soil61,trial_profile_soil61,commit_profile_soil61
  public::inspect_profile_soil61,inspect_trial_profile_soil61,export_profile_soil61,import_profile_soil61
  public::profile_soil61_words,profile_soil61_cells
+ public::observe_profile_soil61_leaf_trials
 contains
+ subroutine observe_profile_soil61_leaf_trials(trial,children,used_t,conductive_used,conductive_final,status)
+  type(profile_soil61_trial_t),intent(in)::trial
+  type(open_soil58_trial_t),allocatable,intent(out)::children(:)
+  real(real64),allocatable,intent(out)::used_t(:),conductive_used(:),conductive_final(:)
+  integer,intent(out)::status
+  allocate(children(0),used_t(0),conductive_used(0),conductive_final(0));status=PF61_STATE
+  if(.not.trial%available.or.trial%status/=PF61_OK.or..not.trial%binding%admissible)return
+  if(.not.allocated(trial%children))return
+  children=trial%children;used_t=trial%donor_temperature
+  conductive_used=trial%conductive_used;conductive_final=trial%conductive_final;status=PF61_OK
+ end subroutine
  integer function profile_soil61_cells(c)result(n)
   type(profile_soil61_context_t),intent(in)::c
   n=0;if(c%ready)n=c%ncells
