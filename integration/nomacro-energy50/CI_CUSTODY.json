@@ -1,19 +1,422 @@
 {
-  "schema": "SWAP5_ENERGY50_CI_CUSTODY_V1",
-  "status": "ACTUAL_NATIVE_SCIENCE_CLOSED_CURRENT_SOURCE_ADMISSION_PENDING",
-  "original_native_run": 48440871947,
-  "original_native_source": "52d36011d2e02e8df514588732efc8d50a383f73",
-  "original_native_four_terminal_success": true,
-  "actual_original_HTTP_readers": {
+  "schema": "SWAP5_ENERGY50_ORIGINAL_ACTUAL_SCIENTIFIC_AND_SOURCE_CI_CUSTODY_V1",
+  "original_scientific_source": "52d36011d2e02e8df514588732efc8d50a383f73",
+  "original_scientific_run": 48440871947,
+  "original_scientific_readers": {
     "16353470314": "33536d82a44602aca79387e5d0e4be3f155d3c53",
     "16351208322": "33536d82a44602aca79387e5d0e4be3f155d3c53",
     "16351597161": "7c1c7f41f852255cc2276f9cb93327d9fbd93055",
     "16351467420": "7c1c7f41f852255cc2276f9cb93327d9fbd93055"
   },
-  "raw_data": "f148ae3e17c5fb443353cb293dccaeaceb0dcf8c",
-  "compact_data": "927c1d4ccd5ab5885d30e33e6af9b32519c5baa2",
-  "actual_source_C_S_M": null,
-  "cancelled_jobs_are_not_scientific_PASS": true,
+  "original_scientific_raw": "f148ae3e17c5fb443353cb293dccaeaceb0dcf8c",
+  "original_PR_source_HTTP": {
+    "original_HTTP_artifact": 16356126328,
+    "original_run": 48448481129,
+    "original_C": "1ef2b02d858ce2ed85b25734ca9e887911348c94",
+    "original_HTTP_sha256": "0a5679d92d483bfa4b0178b59eef9547c086a4a7c80d52661e9e539352f9b70b",
+    "original_HTTP_bytes": 6152,
+    "actual_S": "d276533e1decdcaad8975eda73dcc387429e4d6a",
+    "actual_S_report_exact": true,
+    "source_member": "modular-feedback/nomacro-energy50.json",
+    "source_report_sha256": "3792d1d1c733808f63e0f3139d443e0deb9236bc838a94b28541617ee4fb5f84"
+  },
+  "original_canonical_source_HTTP": {
+    "original_HTTP_artifact": 16357045701,
+    "original_run": 48449830136,
+    "original_HTTP_sha256": "e50683c7e1178468002427cb63df2a54c1aa44cdc9085fccb6f293ed74f65c7d",
+    "original_HTTP_bytes": 6152,
+    "actual_M": "5d80af6ba3ab4a03bed2dcb488832d11e2af7caf",
+    "actual_M_report_exact": true,
+    "source_member": "modular-feedback/nomacro-energy50.json",
+    "source_report_sha256": "3205283339f6d451be4350354bcb028dfb69318f0be7a88eb919b303ef035859"
+  },
+  "original_joint_PR": {
+    "run": 48448481327,
+    "actual_C": "1ef2b02d858ce2ed85b25734ca9e887911348c94",
+    "actual_S": "d276533e1decdcaad8975eda73dcc387429e4d6a",
+    "artifacts": [
+      {
+        "id": 16354229719,
+        "name": "rc1-current-source-ubuntu-26.04",
+        "size_in_bytes": 8445,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16354229719",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16354229719/zip",
+        "expired": false,
+        "created_at": "2026-12-10T01:30:03Z",
+        "expires_at": "2027-01-09T01:30:02Z",
+        "updated_at": "2026-12-10T01:30:03Z",
+        "digest": "sha256:66a52bb15db4b96327086563952ca9033e45d66d9c73c029d59b8b4d9ef8bfec",
+        "workflow_run": {
+          "id": 48448481327,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/nomacro-energy50-persistent-phase",
+          "head_sha": "1ef2b02d858ce2ed85b25734ca9e887911348c94"
+        }
+      },
+      {
+        "id": 16354134261,
+        "name": "rc1-current-source-windows-2022",
+        "size_in_bytes": 8472,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16354134261",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16354134261/zip",
+        "expired": false,
+        "created_at": "2026-12-10T01:29:53Z",
+        "expires_at": "2027-01-09T01:29:52Z",
+        "updated_at": "2026-12-10T01:29:53Z",
+        "digest": "sha256:56685349d855e36edccdbea366ae75c0e030d88fbb72492b1e261b98cb9db90b",
+        "workflow_run": {
+          "id": 48448481327,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/nomacro-energy50-persistent-phase",
+          "head_sha": "1ef2b02d858ce2ed85b25734ca9e887911348c94"
+        }
+      }
+    ]
+  },
+  "original_joint_canonical": {
+    "run": 48449830133,
+    "actual_M": "5d80af6ba3ab4a03bed2dcb488832d11e2af7caf",
+    "artifacts": [
+      {
+        "id": 16356280853,
+        "name": "rc1-current-source-windows-2022",
+        "size_in_bytes": 8473,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16356280853",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16356280853/zip",
+        "expired": false,
+        "created_at": "2026-12-10T01:38:04Z",
+        "expires_at": "2027-01-09T01:38:03Z",
+        "updated_at": "2026-12-10T01:38:04Z",
+        "digest": "sha256:bff3355df0349a2d38a42a2c172226a65977a0b3911a790f0a5fa50da0184d4a",
+        "workflow_run": {
+          "id": 48449830133,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "integration/f-ci-canonical",
+          "head_sha": "5d80af6ba3ab4a03bed2dcb488832d11e2af7caf"
+        }
+      },
+      {
+        "id": 16356210915,
+        "name": "rc1-current-source-ubuntu-26.04",
+        "size_in_bytes": 8446,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16356210915",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16356210915/zip",
+        "expired": false,
+        "created_at": "2026-12-10T01:37:40Z",
+        "expires_at": "2027-01-09T01:37:39Z",
+        "updated_at": "2026-12-10T01:37:40Z",
+        "digest": "sha256:1e27822be40bd86ad0900323580668697976c4638a34a9bfc388f3808b4aee68",
+        "workflow_run": {
+          "id": 48449830133,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "integration/f-ci-canonical",
+          "head_sha": "5d80af6ba3ab4a03bed2dcb488832d11e2af7caf"
+        }
+      }
+    ]
+  },
+  "actual_code_custody": {
+    "data_commit": "6d58a45b46af450bd6f0d909f95c1ecd4ac69333",
+    "path": "integration/nomacro-energy50/AUDIT/ENERGY50_CODE_ADMISSION_RAW_V1.zip",
+    "sha256": "d44d5a6a1cf5be7afd416ebc62361b6d6f0fa858344faba9346b1648893f13db",
+    "bytes": 200590,
+    "actual_storage_checkout": "5d80af6ba3ab4a03bed2dcb488832d11e2af7caf",
+    "actual_C": "1ef2b02d858ce2ed85b25734ca9e887911348c94",
+    "actual_S": "d276533e1decdcaad8975eda73dcc387429e4d6a",
+    "actual_M": "5d80af6ba3ab4a03bed2dcb488832d11e2af7caf",
+    "all_actual_Git_CRC_and_member_SHA_verified": true,
+    "all_original_source_HTTP_verified": true,
+    "source_actor_trees_and_reports_exact": true,
+    "premerge_guard_observed_zero_exit_before_separate_merge_call": true,
+    "PR_selected_terminal_success": 11,
+    "canonical_selected_terminal_success": 5,
+    "whole_SWAP_energy_qualified": false,
+    "historical_scientific_equivalence": "NOT_QUALIFIED",
+    "compiler_executions": 0,
+    "model_executions": 0,
+    "excluded_pair_actual_selections": 0
+  },
+  "automatic_job_roles": [
+    {
+      "run": 48448481327,
+      "event": "pull_request",
+      "name": "Joint RC1 actual composed-source admission",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48448481329,
+      "event": "pull_request",
+      "name": "MC-NUT01 focused native qualification",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448481265,
+      "event": "pull_request",
+      "name": "F-MIG431-INT12-P0 qualification",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448481249,
+      "event": "pull_request",
+      "name": "PUB-P2E01 E0 paired pilot",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448481246,
+      "event": "pull_request",
+      "name": "SWAP431 root constant LRV qualification",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448481125,
+      "event": "pull_request",
+      "name": "PUB-P2E09 Reference-only threshold freeze",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48448480948,
+      "event": "pull_request",
+      "name": "PUB-P2E10 broad E0 paired matrix",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48448481090,
+      "event": "pull_request",
+      "name": "PUB-ME D1 transition authority",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48448481122,
+      "event": "pull_request",
+      "name": "PUB-P2E07 Reference cancellation floor",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48448481010,
+      "event": "pull_request",
+      "name": "F-GC42 live whole-window service",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448480895,
+      "event": "pull_request",
+      "name": "F-PE-TIMEINT16 moisture Thomas-Gladwell",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448481004,
+      "event": "pull_request",
+      "name": "PUB-P2E04 Reference failure census",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448481035,
+      "event": "pull_request",
+      "name": "F-MIG431 LOW08-A qualification",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448480943,
+      "event": "pull_request",
+      "name": "PUB-P1E02 post-solver rollback",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448481059,
+      "event": "pull_request",
+      "name": "F-PERF-CANON01 B1 recomposition",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448481088,
+      "event": "pull_request",
+      "name": "SWAP431 crop rootgrow DVS qualification",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448481066,
+      "event": "pull_request",
+      "name": "SWAP431 crop CO2 response qualification",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448481116,
+      "event": "pull_request",
+      "name": "SWAP431 empirical root oxygen qualification",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448481005,
+      "event": "pull_request",
+      "name": "F-MIG431-INT12-E detailed interception qualification",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448481058,
+      "event": "pull_request",
+      "name": "PUB-P2E04 Reference B/C sweeps",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448481108,
+      "event": "pull_request",
+      "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448480934,
+      "event": "pull_request",
+      "name": "F-CI110 reconstructed performance admission",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448481074,
+      "event": "pull_request",
+      "name": "F-MIG431-INT12-D Gash qualification",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448480997,
+      "event": "pull_request",
+      "name": "SWAP5-PERF01 exact implementation admission",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448480964,
+      "event": "pull_request",
+      "name": "PUB-P2E02 Reference uncertainty",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448481141,
+      "event": "pull_request",
+      "name": "F-PERF-CANON01 D AHL50",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48448481050,
+      "event": "pull_request",
+      "name": "PUB-P2E06 Reference local-balance scaling",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48448481037,
+      "event": "pull_request",
+      "name": "VQ reference qualification",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48448481070,
+      "event": "pull_request",
+      "name": "PUB-P2E08 Reference valid calibration domain",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48448481031,
+      "event": "pull_request",
+      "name": "PUB-ME D3 origin authority",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48448481129,
+      "event": "pull_request",
+      "name": "F-CI canonical qualification",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48448481071,
+      "event": "pull_request",
+      "name": "F-CI96 F-ROSS12 postimage preservation",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48449830124,
+      "event": "push",
+      "name": "F-CI58P F-SI35 postimage reconciliation and preservation",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48449830172,
+      "event": "push",
+      "name": "F-CI51P R3 WOF43A moving current-canonical preservation",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48449830118,
+      "event": "push",
+      "name": "F-GC fixed-interface groundwater closeout",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48449830211,
+      "event": "push",
+      "name": "SWAP5-PERF01 exact implementation admission",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48449830133,
+      "event": "push",
+      "name": "Joint RC1 actual composed-source admission",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48449830198,
+      "event": "push",
+      "name": "F-CI96 F-ROSS12 postimage preservation",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48449830136,
+      "event": "push",
+      "name": "F-CI canonical qualification",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    }
+  ],
+  "automatic_execution_not_inferred_from_cancelled_conclusion": true,
+  "unselected_jobs_not_new_scientific_PASS": true,
   "whole_SWAP_energy_qualified": false,
   "historical_scientific_equivalence": "NOT_QUALIFIED",
   "excluded_pair_actual_selections": 0
