@@ -3,6 +3,7 @@ import argparse,copy,hashlib,importlib.util,json,os,re,struct,subprocess,sys,tim
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'app/hybrid_water'))
+sys.path.insert(0,str(ROOT/'tests/macro_crop09'))
 def module(name,path):
  s=importlib.util.spec_from_file_location(name,ROOT/path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 fixture=module('crop09_fixture','tests/macro_crop09/fixture.py').fixture
