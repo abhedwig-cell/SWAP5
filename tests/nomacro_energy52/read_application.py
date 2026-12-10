@@ -35,7 +35,8 @@ def soils(root):
  return rows
 def outside_soil(q,t):
  cw=EX(q['water_cp']);top=EX(q['water_face'][0]);donor=EX(q['water_boundary_t'][0])if top>0 else EX(t[0]);assert q['gas_face'][0]==0
- return exterior(q,t)-EX(q['heat_into'][0])-EX(q['contact'][0])*(EX(q['contact_t'][0])-EX(t[0]))-cw*top*donor
+ # The inherited E39 utility already excludes the upper contact by contract.
+ return exterior(q,t)-EX(q['heat_into'][0])-cw*top*donor
 def checkpoint(path,identity,binding):
  with zipfile.ZipFile(path)as z:members={n:z.read(n)for n in z.namelist()};assert set(members)=={'result.end','macro.bin','checkpoint.json'}
  m=json.loads(members['checkpoint.json']);assert m['schema']=='swap5-hybrid-water-checkpoint-3'and m['binding']==binding
@@ -107,7 +108,7 @@ def read(bundle,hot,cold,output):
    else:
     assert b['phase_empty']and s['phase_empty']and ports[:3]==[0.,0.,.025]and ports[6:]==[0.,0.]and ports[4]==0 and ports[5]==q['contact_t'][0]==q['water_boundary_t'][0]
     ts=EX(ports[5]);qa,_=atmosphere(a,ts);qe=outside_soil(q,r['temperature'])+qa/10000-EX(ports[3])*(D(2501)+EX(1.819)*ts)
-    qm=10*(-EX(q['water_face'][-1])+sum((EX(v)-EX(z)for v,z in zip(q['water_in'],q['water_out'])),D(0))-EX(ports[3]));owner_qe=exterior(q,r['temperature']);owner_qm=10*(EX(q['water_face'][0])-EX(q['water_face'][-1])+sum((EX(v)-EX(z)for v,z in zip(q['water_in'],q['water_out'])),D(0)))
+    qm=10*(-EX(q['water_face'][-1])+sum((EX(v)-EX(z)for v,z in zip(q['water_in'],q['water_out'])),D(0))-EX(ports[3]));owner_qe=exterior(q,r['temperature'])+EX(q['contact'][0])*(EX(q['contact_t'][0])-EX(r['temperature'][0]));owner_qm=10*(EX(q['water_face'][0])-EX(q['water_face'][-1])+sum((EX(v)-EX(z)for v,z in zip(q['water_in'],q['water_out'])),D(0)))
     assert abs(10*(EX(q['water_face'][0])+EX(ports[3])))<=ML and s['phase_mass_balance']==b['phase_mass_balance']
    u0,u1=energy(q,b),energy(q,s);interval=u1-u0-qe;origin=u1-b['energy_origin']-full_e-qe;wm=mass(q,s)-b['mass_origin']-full_m-qm
    expected_full=[full_e,full_m,qe,qm,full_e+qe,full_m+qm,interval,origin,wm];assert max(abs(v-z)for v,z in zip(row['full'],expected_full))<D('1e-23')
