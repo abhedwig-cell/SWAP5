@@ -43,7 +43,7 @@ def main():
             if path.is_file():
                 add('methods/'+sub+'/'+path.name, path.read_bytes())
     manifest = dict(schema='SCIENCE53_LITERAL_LOCAL_RAW_V1', actual_storage_source=actor,
-        role='Original source audit, manufactured original components and real Newton refusal observations; no accepted trajectory or historical equivalence promotion',
+        role='Literal source/audit/component/refusal evidence or exact original compiler-provider storage views; no accepted trajectory or historical equivalence promotion',
         original_failure_and_superseded_roles_preserved=True,
         original_provider_data='d2ec304d472c2ff7ca1b18a2c4959e8af7fbc048',
         inherited_original_refusal_data='fffd066361d6cd2621e82354d119f16c286803f3',
@@ -97,6 +97,9 @@ def main():
     parents = [actor, 'd2ec304d472c2ff7ca1b18a2c4959e8af7fbc048',
                'fffd066361d6cd2621e82354d119f16c286803f3',
                'b488b39acf365a54e43f3fe1764042235a83919c']
+    if a.label == 'NATIVE_PROVIDERS':
+        parents += ['8539a2462579f317f682fd06612713daddde7133',
+                    '9a801a7e0fcb687f9c561612b8551f6c002a53a1']
     if previous:
         parents.append(previous)
     args = ['commit-tree', subtree.decode()]
