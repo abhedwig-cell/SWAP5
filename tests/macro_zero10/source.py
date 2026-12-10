@@ -22,7 +22,10 @@ PUB_HOOK='''    if (Path(__file__).resolve().parents[2]/'tests/macro_zero10/veri
         return owner.publication_dependencies_unchanged()
 '''
 def git(*args):
- return subprocess.check_output(['git',*args],cwd=ROOT,env={**os.environ,'GIT_NO_LAZY_FETCH':'1'})
+ env=dict(os.environ)
+ if env.get('GITHUB_ACTIONS')=='true':env.pop('GIT_NO_LAZY_FETCH',None)
+ else:env['GIT_NO_LAZY_FETCH']='1'
+ return subprocess.check_output(['git',*args],cwd=ROOT,env=env)
 def check():
  assert not git('status','--porcelain=v1','--untracked-files=all')
  assert not git('for-each-ref','--format=%(refname)','refs/replace')
