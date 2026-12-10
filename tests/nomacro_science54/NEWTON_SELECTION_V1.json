@@ -49,5 +49,12 @@
     "compile_link_commands": 0,
     "component_processes": 1,
     "binary": "exact original three-command O0 build from first attempt"
+  },
+  "second_input_refusal": "Original fixed-irrigation SWIRFIX1 table has no events within revised2004 run window; original readswap refused before first HeadCalc. Process exit0 is not a PASS; required marker absent was detected.",
+  "additional_input_change": "Disable fixed irrigation SWIRFIX1->0 with full byte inverse; this manufactured selected request already explicitly sets zero irrigation/drainage. Keep original schedule table and its historical identity unchanged.",
+  "additional_executions_after_irrigation_input_refusal": {
+    "compile_link_commands": 0,
+    "component_processes": 1,
+    "accepted_intervals": 0
   }
 }

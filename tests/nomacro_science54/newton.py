@@ -37,7 +37,9 @@ def run(provider, output, reuse_build=None):
     assert after.replace(b'SWCSV = 0', b'SWCSV = 1', 1) == before
     assert after.count(b'TSTART = 2002-01-01') == 1
     after = after.replace(b'TSTART = 2002-01-01', b'TSTART = 2004-01-01', 1)
-    assert after.replace(b'TSTART = 2004-01-01', b'TSTART = 2002-01-01', 1).replace(b'SWCSV = 0', b'SWCSV = 1', 1) == before
+    assert after.count(b'SWIRFIX = 1') == 1
+    after = after.replace(b'SWIRFIX = 1', b'SWIRFIX = 0', 1)
+    assert after.replace(b'SWIRFIX = 0', b'SWIRFIX = 1', 1).replace(b'TSTART = 2004-01-01', b'TSTART = 2002-01-01', 1).replace(b'SWCSV = 0', b'SWCSV = 1', 1) == before
     swp.write_bytes(after)
     original = provider/'build/swap-selected/headcalc.f90'
     source = original.read_text(encoding='cp1252')
@@ -57,6 +59,7 @@ def run(provider, output, reuse_build=None):
                   inherited_original_O2_objects=62, original_input_inventory=inputs,
                   output_only_SWCSV_disable_inverse_exact=True,
                   manufactured_start_at_original_grass_cropstart='2004-01-01',
+                  manufactured_fixed_irrigation_disabled=True,
                   complete_input_edit_inverse_exact=True,
                   original_head_sha256=H(original.read_bytes()), observed_head_sha256=H(head.read_bytes()),
                   observation_hook=hook, observation_complete_inverse=True,
