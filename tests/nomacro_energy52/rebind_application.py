@@ -12,7 +12,7 @@ def rebind(previous,prepared,output):
  for name in old['input_inventory']:
   a=(previous/'producer-case'/name).read_bytes();b=(prepared/'case'/name).read_bytes();assert H(a)==old['input_inventory'][name] and H(b)==prep['input_inventory'][name]
   if a!=b:
-   assert name=='283.met' and a.count(b',1000,')==b.count(b',1000.0,')==2 and a.replace(b',1000,',b',1000.0,')==b;differences.append(name)
+   assert name=='283.met' and a.count(b',1000,')==2 and b.count(b',1000.0,')==a.count(b',1000.0,')+2 and a.replace(b',1000,',b',1000.0,')==b;differences.append(name)
  assert differences==['283.met'];output.mkdir(exist_ok=False)
  for name,sha in {**old['objects'],**old['generated'],**old['retained_interfaces'],**{n:v['sha256']for n,v in old['actual_produced_interfaces'].items()}}.items():
   b=(previous/name).read_bytes();assert H(b)==sha;(output/name).write_bytes(b)
