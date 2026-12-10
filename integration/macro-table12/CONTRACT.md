@@ -34,6 +34,20 @@ with exact original source/input/raw identities; the current short continuation
 and its own restart are separate new evidence. No identity rewrite, relabeled
 old native actor, pressure-head/canopy reset or synthetic water initialization.
 
+Portable refinement after actual Ubuntu observation (before further native work):
+the accepted archival day63 native is a Windows serialization. Ubuntu imports
+the seed unchanged and its O0/O2 and own cold images match exactly, but87 floating
+words differ from the Windows boundary. Preserve that strict cross-host refusal;
+do not silently promote it to byte equality or introduce a cross-host tolerance.
+Require the original current project-window reference to match the table driver
+byte-exactly on EACH host, plus exact O0/O2 and own cold equality on that host.
+Keep the archival Windows boundary exact check on Windows, report the Ubuntu
+archival comparison and complete word differences separately. Existing water,
+root-demand and component gates remain mandatory on both hosts. This qualifies
+the selected source crossing and same-host restart, not cross-host native-byte
+reproducibility. The two metadata-only fixture refusals executed no model; the
+first Ubuntu hydraulic attempt is preserved as the strict archival-byte refusal.
+
 Preserve all physics, native4, original solver and macro budgets and water gates.
 Each complete native route is capped at20seconds in O0/O2. No new day0..63prefix,
 seasonal/field campaign, parameter/date search or budget relaxation. A genuine

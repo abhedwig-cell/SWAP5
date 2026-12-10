@@ -17,7 +17,9 @@ def inspect(read,material,crop):
  view=validate(routes['hot']['stdout'],crop,material)
  assert read('native.bin')==read('cold.bin') and read('native.bin-post-first.bin')==read('cold.bin-initial.bin')
  assert read('native.bin-boundary.bin')==read('reference.bin') and read('native.bin-initial.bin')==read('reference.bin-initial.bin')
- assert H(read('native.bin-initial.bin'))==r['custody']['seed_sha256'] and H(read('native.bin-boundary.bin'))==r['custody']['accepted_boundary_sha256']
+ assert H(read('native.bin-initial.bin'))==r['custody']['seed_sha256']
+ archival_exact=H(read('native.bin-boundary.bin'))==r['custody']['accepted_boundary_sha256']
+ assert archival_exact==r.get('archival_windows_boundary_exact',True)
  states={n:read_native(read(n),material)for n in ('native.bin-initial.bin','native.bin-boundary.bin','native.bin-post-first.bin','native.bin')}
  assert [s['clock']for s in states.values()]==[62,63,63.001,63.002]
  def rows(text,label):return [list(map(float,l.split()[1:]))for l in text.splitlines()if l.split()and l.split()[0]==label]

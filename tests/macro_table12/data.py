@@ -29,7 +29,8 @@ def verify():
  def case(readcase,host,opt,readexe):
   r=json.loads(readcase('RESULT.json'));check_build(r['build']);check_build(r['reference_build'])
   for build in (r['build'],r['reference_build']):assert H(readexe(build))==build['executable_sha256']
-  assert readcase('native.bin-initial.bin')==selected['native.bin-initial.bin']and readcase('native.bin-boundary.bin')==selected['native.bin']
+  assert readcase('native.bin-initial.bin')==selected['native.bin-initial.bin']
+  if host=='Windows':assert readcase('native.bin-boundary.bin')==selected['native.bin']
   return dict(host=host,**inspect(readcase,selected['material.bin'],selected['crop-1.bin']))
  for opt in ('O0','O2'):
   prefix='evidence/'+m['windows_cases'][opt]+'/'
@@ -40,5 +41,7 @@ def verify():
   with zipfile.ZipFile(io.BytesIO(raw))as z:
    def linuxexe(b):return z.read('table-build/'+b['executable'].split('/table-build/')[1])
    c=case(lambda n:z.read('table-evidence/'+n),'Ubuntu',opt,linuxexe);assert c['producer']==m['scientific_source'];contexts.append(c)
- assert len({c['native_sha256']for c in contexts})==len({c['boundary_sha256']for c in contexts})==1
- return dict(data_commit=custody['commit'],archive_sha256=custody['sha256'],scientific_source=m['scientific_source'],scientific_run=m['scientific_run'],raw_roles=len(m['files']),actual_source_roles=len(m['source_bytes']),contexts=contexts,four_host_optimization_native_images_exact=True,all_own_restarts_exact=True,maximum_native_seconds=max(c['maximum_native_seconds']for c in contexts),maximum_component_residual_cm=max(c['maximum_component_residual_cm']for c in contexts),maximum_cumulative_residual_cm=max(c['maximum_cumulative_residual_cm']for c in contexts),native_calls=0,compiler_calls=0,full_seasonal_qualified=False,second_field_qualified=False,complete=True)
+ for host in ('Windows','Ubuntu'):
+  assert len({c['native_sha256']for c in contexts if c['host']==host})==len({c['boundary_sha256']for c in contexts if c['host']==host})==1
+ cross_host_exact=len({c['native_sha256']for c in contexts})==1
+ return dict(data_commit=custody['commit'],archive_sha256=custody['sha256'],scientific_source=m['scientific_source'],scientific_run=m['scientific_run'],raw_roles=len(m['files']),actual_source_roles=len(m['source_bytes']),contexts=contexts,same_host_O0_O2_native_images_exact=True,cross_host_native_images_exact=cross_host_exact,all_own_restarts_exact=True,maximum_native_seconds=max(c['maximum_native_seconds']for c in contexts),maximum_component_residual_cm=max(c['maximum_component_residual_cm']for c in contexts),maximum_cumulative_residual_cm=max(c['maximum_cumulative_residual_cm']for c in contexts),native_calls=0,compiler_calls=0,full_seasonal_qualified=False,second_field_qualified=False,complete=True)

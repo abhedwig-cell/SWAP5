@@ -27,7 +27,10 @@ def qualify(buildroot,out,cache,opt,reuse=None,existing=None,observed_hot=False,
  observations=validate(hot['stdout'],crop,material)
  cold=command([exe,'cold',directory,out/'cold.bin',mid,out/'native.bin-post-first.bin'],out,'COLD',b['compiler']);assert cold['returncode']==0 and not cold['censored']and cold['seconds']<=20
  assert(out/'cold.bin').read_bytes()==(out/'native.bin').read_bytes()and(out/'cold.bin-initial.bin').read_bytes()==(out/'native.bin-post-first.bin').read_bytes()
- assert(out/'native.bin-initial.bin').read_bytes()==seed.read_bytes()and(out/'native.bin-boundary.bin').read_bytes()==ends[opt].read_bytes()
+ assert(out/'native.bin-initial.bin').read_bytes()==seed.read_bytes()
+ archival_exact=(out/'native.bin-boundary.bin').read_bytes()==ends[opt].read_bytes()
+ if os.name=='nt':assert archival_exact
+ r['archival_windows_boundary_exact']=archival_exact
  if observed_reference:
   prior=Path(observed_reference);ref=json.loads((buildroot/'reference'/'BUILD.json').read_text());reference=json.loads((prior/'REFERENCE.json').read_text())
   assert ref['optimization']==opt and H(Path(ref['executable']).read_bytes())==ref['executable_sha256']
