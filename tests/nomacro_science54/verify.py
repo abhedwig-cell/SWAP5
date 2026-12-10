@@ -8,9 +8,9 @@ ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tests.nomacro_science54.current_scope import check,tree,blob,git
 from tests.nomacro_science54.evidence import predecessor,native_science,parallel_admission
 from tests.nomacro_science53.evidence import native_science as preserved_Feddes_science
-from tests.nomacro_energy52.evidence import native_science as preserved_energy52_science
+from tests.nomacro_science54.preserved_energy import native_science as preserved_energy52_science
 
-SEAL='a5b02b0c95eeda91d4f954bf5f6a625d06bbbd30'
+SEAL='UNSEALED'
 META={'integration/nomacro-science54/'+n for n in ['STATUS.json','RECOVERY.json','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json']}
 
 
