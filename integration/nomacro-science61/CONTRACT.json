@@ -1,6 +1,6 @@
 {
   "schema": "SCIENCE61_PROSPECTIVE_PROFILE_THERMAL_CONTRACT_V1",
-  "role": "Persisted prospective real production contract; no61 Fortran implementation, compile or producer qualification yet.",
+  "role": "Physical fixture and complete-equation contract originally declared before implementation; current execution/qualification is separate. New61 source now exists, uncompiled and unqualified.",
   "actual_preceding_code_M": "44eeb87b9c3080344f82eece74d479e4a71d09a4",
   "canonical60_metadata_pending_at_original_authorship": true,
   "reason": "Remove the proved two-cell spatial limitation before any claim about original project-node profiles. Keep water ports prescribed and explicit while qualifying the spatial thermal/state contract.",
@@ -717,7 +717,7 @@
     "Gas/vapor soil transport, mobile soil ice, heave, generalized crop biomass/pond/reaction thermal stocks require their own complete contracts when active.",
     "No original B1 defect has been established and no default B1 or application activation is selected."
   ],
-  "implemented": false,
+  "implemented": true,
   "qualified": false,
   "whole_SWAP_energy_qualified": false,
   "historical_scientific_equivalence": "NOT_QUALIFIED",

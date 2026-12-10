@@ -2,8 +2,8 @@
   "work_unit": "SWAP5-NOMACRO-SCIENCE61",
   "actual_baseline": "4fbb67ab986fefae575e744a61038f453ee41bc2",
   "prospective_data": "58f1faa21783e785d62bcf5b75498be39bee6391",
-  "status": "SOURCE_CONTRACT_PERSISTED_MATHEMATICAL_FEASIBILITY_ONLY",
-  "implemented": false,
+  "status": "PROFILE_AND_SURFACE_SOURCE_IMPLEMENTED_PERSISTED_NOT_COMPILED",
+  "implemented": true,
   "local_O0_O2_qualified": false,
   "native_four_qualified": false,
   "canonical_admitted": false,
@@ -12,5 +12,6 @@
   "original_B1_heat_defect_established": false,
   "excluded_pair_actual_selections": 0,
   "root_task_active": true,
-  "next_safe_step": "Implement new variable-length opaque soil/surface profile producer against persisted prospective equations; old modules remain literal. Persist before real local O0/O2 tests."
+  "next_safe_step": "Real small production driver and local O0/O2 compile/link; no qualification inferred from source construction.",
+  "Fortran_producer_executed": false
 }
