@@ -54,7 +54,9 @@ jobs:
           from pathlib import Path
           out=Path(os.environ['RUNNER_TEMP'])/'rc1-admission';out.mkdir()
           commands=[['tools/solute/test_release_source_identity.py'],['tests/release_consolidation01/test_source.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/release_consolidation01/verify.py','--output',str(out/'RESULT.json')]]
-          if Path('tests/nomacro_science53/verify.py').is_file():
+          if Path('tests/nomacro_science54/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science54/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science54/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science53/verify.py').is_file():
               commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science53/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science53/verify.py','--output',str(out/'RESULT.json')]]
           elif Path('tests/nomacro_energy52/verify.py').is_file():
               commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_energy52/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_energy52/verify.py','--output',str(out/'RESULT.json')]]
