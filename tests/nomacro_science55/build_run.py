@@ -13,7 +13,7 @@ ROOT=Path(__file__).resolve().parents[2]
 H=lambda b:hashlib.sha256(b).hexdigest()
 
 
-def run(provider,cache,output):
+def run(provider,cache,output,equations=False,reuse_wrapper_build=None):
     def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT)
     assert not git('status','--porcelain')
     source=git('rev-parse','HEAD').decode().strip()
@@ -78,6 +78,7 @@ def run(provider,cache,output):
         prospective_sha256=H((ROOT/'tests/nomacro_science55/PROSPECTIVE_ORIGINAL_RETRY_V1.json').read_bytes()),
         executions=[],accepted_model_intervals=0,accepted_model_days=0,
         excluded_pair_actual_selections=0)
+    build['equation_observation_selected']=equations
     def execute(argv,label,cwd):
         start=time.monotonic()
         p=subprocess.run(list(map(str,argv)),cwd=cwd,capture_output=True,timeout=30)
@@ -87,11 +88,37 @@ def run(provider,cache,output):
         assert p.returncode==0,(label,p.stderr.decode(errors='replace')[-1000:])
     flags=['-O0','-cpp','-Dlinux','-finit-local-zero','-ffree-line-length-none',
            '-fallow-argument-mismatch','-ffp-contract=off','-march=x86-64','-mtune=generic']
-    execute([compiler,*flags,'-I',provider/'build/swap-obj','-I',provider/'build/ttutil-obj',
-             '-J',output,'-c',caller],'compile-observer-caller',output)
+    head_object=cache/'headcalc.o'
+    caller_object=output/'original_retry55.o'
+    if equations:
+        assert reuse_wrapper_build is not None
+        old=json.loads((reuse_wrapper_build/'BUILD.json').read_bytes())
+        for key in ('compiler_sha256','inherited_provider_files','original_PREPARED_sha256','wrapper_sha256',
+                    'original_input_inventory','cache_custody_sha256'):
+            assert old[key]==build[key],key
+        assert [x['exit_code']for x in old['executions']]==[0,0,0]
+        caller_object=reuse_wrapper_build/'original_retry55.o'
+        build['inherited_original55_caller']=dict(actual_source=old['actual_source'],
+            original_BUILD_sha256=H((reuse_wrapper_build/'BUILD.json').read_bytes()),
+            object_sha256=H(caller_object.read_bytes()))
+        from equation_observer import render as observe
+        head=output/'headcalc.f90'
+        head.write_text(observe(observed.decode('cp1252')),encoding='cp1252',newline='\n')
+        build['equation_observer']=dict(actual_observed_head_sha256=H(head.read_bytes()),
+            original_cached_head_sha256=H((cache/'headcalc.f90').read_bytes()),
+            complete_numerical_inverse_exact=True,
+            pure_original_observer_source_sha256=H((ROOT/'tests/nomacro_science07/head_observer.py').read_bytes()),
+            own_material_observer_source_sha256=H((ROOT/'tests/nomacro_science55/equation_observer.py').read_bytes()),
+            selection_sha256=H((ROOT/'tests/nomacro_science55/EQUATION_OBSERVATION_SELECTION_V1.json').read_bytes()))
+        execute([compiler,*flags,'-I',provider/'build/swap-obj','-I',provider/'build/ttutil-obj',
+                 '-J',output,'-c',head],'compile-equation-observed-head',output)
+        head_object=output/'headcalc.o'
+    else:
+        execute([compiler,*flags,'-I',provider/'build/swap-obj','-I',provider/'build/ttutil-obj',
+                 '-J',output,'-c',caller],'compile-observer-caller',output)
     exe=output/'original-retry55.exe'
-    execute([compiler,'-Wl,--wrap=headcalc_','-o',exe,*objects,cache/'headcalc.o',
-             output/'original_retry55.o',provider/'build/ttutil-obj/libttutil.a'],'link',output)
+    execute([compiler,'-Wl,--wrap=headcalc_','-o',exe,*objects,head_object,
+             caller_object,provider/'build/ttutil-obj/libttutil.a'],'link',output)
     execute([exe,'./swap.swp'],'component',case)
     actual_names=('accepted-origin','dirty-trial','original-refusal','caller-restored',
         'dirty-root-entering-retry','original-unrevalidated-retry','clean-direct-origin','clean-direct-result')
@@ -123,6 +150,13 @@ def run(provider,cache,output):
         original_B1_heat_defect_established=False,production_repair_selected=False,
         whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',
         excluded_pair_actual_selections=0)
+    if equations:
+        for name,b in images.items():
+            assert b==(reuse_wrapper_build/'case'/(name+'.bin')).read_bytes(),('Equation observer changed measured native state',name)
+        result['equation_observer_full_native_image_inert']=True
+        result['local_equation_observation_sha256']=H((case/'science07-richards.txt').read_bytes())
+        result['material_observation_sha256']=H((case/'science55-material.txt').read_bytes())
+        result['equation_observation_selected']=True
     (output/'RESULT.json').write_bytes((json.dumps(result,indent=2)+'\n').encode())
     print(json.dumps({k:v for k,v in result.items()if k!='snapshots'}))
 
@@ -132,4 +166,6 @@ if __name__=='__main__':
     p.add_argument('--provider',type=Path,required=True)
     p.add_argument('--cache',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
-    a=p.parse_args();run(a.provider,a.cache,a.output)
+    p.add_argument('--equations',action='store_true')
+    p.add_argument('--reuse-wrapper-build',type=Path)
+    a=p.parse_args();run(a.provider,a.cache,a.output,a.equations,a.reuse_wrapper_build)
