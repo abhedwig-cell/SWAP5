@@ -44,8 +44,15 @@ def inspect(directory,output):
     assert cache['status']==0 and cache['produced']and cache['no_liquid_export_validated']and not cache['empty_phase_after']and cache['interface_temperature_available']and not cache['whole_swap_energy_qualified']
     assert p['candidate_available']and p['export_available']and p['candidate']['temperature_available']and p['liquid_export']==0 and p['vapor_export']==planned_vapor
     if previous is None:previous=dict(water=q['water0'],temperature=q['temperature0'],phase=[0.,2000.,-5.],phase_mass=D(2000),clock=clock)
+    elif day not in days and days:
+     prior_day=next(reversed(days));assert day==prior_day+1
+     closed=checkpoint(directory/f'accepted-column-1-day-{prior_day}.zip');calendar=37385.+prior_day
+     expected=bytearray(days[prior_day]['body']);struct.pack_into('<d',expected,17*8,calendar)
+     assert closed['payload']==bytes(expected) and closed['clock']==clock==calendar
+     previous=closed
     assert(previous['water'],previous['temperature'],previous['clock'])==(q['water0'],q['temperature0'],clock),(index,day,previous['clock'],clock,previous['water']==q['water0'],previous['temperature']==q['temperature0'])
     c=caloric_case(previous,dt,peva,a,q['contact'][0]);ps=[p['candidate']['water'][k]for k in ['liquid','ice','temperature']];assert ps[2]==ts==cache['interface_temperature_c']==p['heated']['temperature']
+    assert abs(cache['water_residual_kg_m2']-water(q,c,dict(candidate=ps,vapor_export=p['vapor_export'])))<D('1e-28')
     assert s['phase_mass']>EX(ps[0])and abs(s['phase_mass']-previous['phase_mass']+EX(planned_vapor))<D('1e-28')
     proxy=EX(ps[0])+EX(ps[1])-s['phase_mass'];assert abs(proxy)<=64*EX(2.220446049250313e-16)*max(D(1),s['phase_mass']);maxproxy=max(maxproxy,abs(proxy))
     assert EX(ps[0])<=EX(7/93)*(s['phase_mass']-EX(ps[0]))+MASS
