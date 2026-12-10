@@ -60,8 +60,37 @@
   "excluded_pair_actual_selections": 0,
   "full_independent_report_sha256": "9eedb29c3ef9e058423fa5e3093461a34e5b936d7b9228c5d64bccd6ac9de921",
   "full_independent_report_bytes": 5740983,
-  "full_report_retention": "Pending the exact local application raw capsule; keep active physical report until Git readback.",
+  "full_report_retention": {
+    "data_commit": "d7a6513025bf177bb14ce2bcef4fb6c55919fe82",
+    "index_path": "integration/nomacro-energy51/RAW/ENERGY51_APPLICATION_LOCAL_RAW_V1.zip.parts.json",
+    "archive_sha256": "54c8dcd4c8d3ae94b9886b03be8a6fa68b67a6503d4e62570048620ccd7c5065",
+    "logical_original_path": "audit/ACTUAL_WATER_QUALIFICATION_V2.json",
+    "all_actual_Git_bytes_read_back": true
+  },
   "canonical_admitted": false,
   "qualification_role": "LOCAL_G16_O0_ACTUAL_WATER_PARTIAL_DRAIN_FULL_ENERGY_AND_COLD_ONLY",
-  "next_action": "Retain exact local application source/products/raw bytes, then qualify current Windows/Ubuntu O0/O2 without replaying old periods or projecting closed owners."
+  "next_action": "Local changed-E51 O2 feedback with literal retained O0 primitive products, explicitly not a full O2 old closure; then actual native Windows/Ubuntu O0/O2 qualification and source admission.",
+  "work_unit": "SWAP5-NOMACRO-ENERGY51",
+  "baseline": "5476bb991ea392778a8204a0bfd1eeba378b5076",
+  "last_reconciled_upstream": "integration/f-ci-canonical",
+  "last_reconciled_head": "5476bb991ea392778a8204a0bfd1eeba378b5076",
+  "checkpoint_commit": "45336caf8ddc60d4668794589ed28a823d3c5d9e",
+  "implemented": true,
+  "persisted": true,
+  "tested": "LOCAL_G16_O0_PARTIAL_PHASE_COMPONENT_OWNER_ACTUAL_WATER_COLD_AND_100_DIGIT_FULL_ENERGY_PASS",
+  "qualified": false,
+  "recovery_point": "integration/nomacro-energy51/APPLICATION_LOCAL_RAW_CUSTODY_V1.json",
+  "blockers": [],
+  "relevant_paths": [
+    "src/process/mod_partial_phase_soil51.f90",
+    "app/soil_energy51",
+    "tests/nomacro_energy51",
+    "integration/nomacro-energy51"
+  ],
+  "authority_paths": [
+    "docs/decisions/ADR-0005-reference-baseline-chain.md",
+    "integration/nomacro-energy50/CANONICAL_ADMISSION_RECEIPT.json",
+    "integration/nomacro-energy51/CONTRACT.md"
+  ],
+  "dependency_surface": "Original B1/default and every baseline entry literal; exact compatible compiler products, E08/E33 physical/caloric sources, E51 phase/soil coupling, owned primary state, codec, actual water callers and fixed source/input/native custody."
 }

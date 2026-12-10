@@ -60,5 +60,11 @@
   "excluded_pair_actual_selections": 0,
   "full_independent_report_sha256": "9eedb29c3ef9e058423fa5e3093461a34e5b936d7b9228c5d64bccd6ac9de921",
   "full_independent_report_bytes": 5740983,
-  "full_report_retention": "Pending the exact local application raw capsule; keep active physical report until Git readback."
+  "full_report_retention": {
+    "data_commit": "d7a6513025bf177bb14ce2bcef4fb6c55919fe82",
+    "index_path": "integration/nomacro-energy51/RAW/ENERGY51_APPLICATION_LOCAL_RAW_V1.zip.parts.json",
+    "archive_sha256": "54c8dcd4c8d3ae94b9886b03be8a6fa68b67a6503d4e62570048620ccd7c5065",
+    "logical_original_path": "audit/ACTUAL_WATER_QUALIFICATION_V2.json",
+    "all_actual_Git_bytes_read_back": true
+  }
 }
