@@ -1,0 +1,34 @@
+{
+  "status": "EXACT_ORIGINAL_LOCAL_ROLES_AND_PURE_PHYSICS_READ_RETAINED_NATIVE_PENDING",
+  "local_custody": {
+    "data": "d307608f7429d9c32f79b63a5e454683eccd580d",
+    "ref": "refs/heads/codex/nomacro-science62-local-physical-data",
+    "path": "integration/nomacro-science62/RAW/SCIENCE62_LOCAL_WATER_GAS_ICE_PROFILE_V2.zip",
+    "bytes": 2162061,
+    "sha256": "1acdaa151534946fbcd1462f9014b7d00902c81fecfceeb7dd461261e44a7713",
+    "logical_files": 3372,
+    "unique_bodies": 376,
+    "all_actual_Git_and_original_member_bytes_read_back": true,
+    "actual_qualified_binary_source": "b47b40df06ebe6fbaf5a038fc16c7c24904747c2",
+    "actual_local_reader_source": "bdb44d1b5639ad5b6347c808c71772d6d7b35648",
+    "bounded_local_O0_O2_qualified": true,
+    "native_four_qualified": false,
+    "whole_SWAP_energy_qualified": false
+  },
+  "prospective_custody": {
+    "data": "346776ea9d813b3acec3ddaa285e0a045b2b72ba",
+    "ref": "refs/heads/codex/nomacro-science62-prospective-contract",
+    "path": "integration/nomacro-science62/PROSPECTIVE/SCIENCE62_EXPLICIT_WATER_GAS_PHASE_V2.zip",
+    "bytes": 106849,
+    "sha256": "b29acc2b44f729660e9a1616cfa3269a430c52b355600396578476ba2de530da",
+    "all_actual_Git_and_member_bytes_read_back": true,
+    "actual_prospective_source": "e377cc0e32956b5d522fb8384d5b8ef80c125072",
+    "qualified": false,
+    "producer_implemented": false
+  },
+  "roles": "Original compiled refusal, observed-only pre-snapshot positives and independently qualified complete-snapshot producer remain distinct. Gas history is explicit E52 local-displacement model forcing, not historical measurement; new saturated zero-reference is synthetic, not recovered original pressure.",
+  "recovery": "Read exact Git commit:path ZIP, verify whole SHA/CRC, locate logical files via MANIFEST files[name].member then exact size/SHA. Materialize only registered temporary caches; no need to retain physical builds.",
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "root_task_active": true
+}
