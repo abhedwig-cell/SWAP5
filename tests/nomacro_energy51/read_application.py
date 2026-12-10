@@ -3,7 +3,7 @@ import argparse,copy,hashlib,json,pathlib,struct,sys,zipfile
 from decimal import Decimal as D,localcontext
 ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tests.nomacro_energy51.source import check,git
-from tests.nomacro_energy51.native_words import owner,native,coverage
+from tests.nomacro_energy51.native_words import owner,native,coverage,original_end
 from tests.nomacro_energy33.reference import Record,qualify as phase_qualify
 from tests.nomacro_energy39.reference import stock,exterior,atmosphere,same
 from tests.nomacro_energy48.reference import cell
@@ -42,7 +42,10 @@ def checkpoint(path,identity,binding):
         members={n:z.read(n)for n in z.namelist()};assert set(members)=={'result.end','macro.bin','checkpoint.json'}
     m=json.loads(members['checkpoint.json']);assert m['schema']=='swap5-hybrid-water-checkpoint-3'and m['binding']==binding
     for name in ['result.end','macro.bin']:assert H(members[name])==m['files'][name]
-    assert m['receipt']['committed'];v=native(members['macro.bin'],identity);assert m['receipt']['day']==v['days'];return members,v,m
+    assert m['receipt']['committed'];v=native(members['macro.bin'],identity);assert m['receipt']['day']==v['days']
+    end=original_end(members['result.end'],len(v['state']['water']));s=v['state']
+    assert end['temperature']==s['temperature']and abs(10*EX(end['ssnow'])-s['phase_mass'])<=ML and abs(10*EX(end['slw'])-EX(s['liquid']))<=ML
+    v['original_end']=end;return members,v,m
 def read(bundle,hot,cold,output):
     scope=check();meta=json.loads((bundle/'BUILD.json').read_bytes());execution=json.loads((hot/'EXECUTION.json').read_bytes());cold_ex=json.loads((cold/'EXECUTION.json').read_bytes())
     assert execution['accepted_days']==2 and cold_ex['accepted_days']==cold_ex['start_day']==1 and execution['binding_sha256']==cold_ex['binding_sha256']

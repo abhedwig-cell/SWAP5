@@ -15,5 +15,5 @@ def check():
         assert now.get(path)==entry, ('Changed admitted dependency',path)
     added=sorted(set(now)-set(old))
     for path in added:
-        assert path=='src/process/mod_partial_phase_soil51.f90' or path.startswith(('tests/nomacro_energy51/','integration/nomacro-energy51/','app/soil_energy51/')),path
+        assert path in ['src/process/mod_partial_phase_soil51.f90','.github/workflows/nomacro-energy51.yml'] or path.startswith(('tests/nomacro_energy51/','integration/nomacro-energy51/','app/soil_energy51/')),path
     return dict(actual_source=git('rev-parse','HEAD').decode().strip(),baseline=BASE,unchanged_entries=len(old),new_paths=added,old_closed_owners_executed=False,old_owner_HEAD_projected=False,excluded_pair_actual_selections=0)

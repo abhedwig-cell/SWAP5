@@ -69,7 +69,7 @@
   },
   "canonical_admitted": false,
   "qualification_role": "LOCAL_G16_O0_ACTUAL_WATER_PARTIAL_DRAIN_FULL_ENERGY_AND_COLD_ONLY",
-  "next_action": "Local changed-E51 O2 feedback with literal retained O0 primitive products, explicitly not a full O2 old closure; then actual native Windows/Ubuntu O0/O2 qualification and source admission.",
+  "next_action": "Run selected current Windows/Ubuntu O0/O2 native campaign, independently read all original HTTP artifact bytes, retain raw once and admit exact source only after required terminal gates.",
   "work_unit": "SWAP5-NOMACRO-ENERGY51",
   "baseline": "5476bb991ea392778a8204a0bfd1eeba378b5076",
   "last_reconciled_upstream": "integration/f-ci-canonical",
@@ -92,5 +92,7 @@
     "integration/nomacro-energy50/CANONICAL_ADMISSION_RECEIPT.json",
     "integration/nomacro-energy51/CONTRACT.md"
   ],
-  "dependency_surface": "Original B1/default and every baseline entry literal; exact compatible compiler products, E08/E33 physical/caloric sources, E51 phase/soil coupling, owned primary state, codec, actual water callers and fixed source/input/native custody."
+  "dependency_surface": "Original B1/default and every baseline entry literal; exact compatible compiler products, E08/E33 physical/caloric sources, E51 phase/soil coupling, owned primary state, codec, actual water callers and fixed source/input/native custody.",
+  "local_changed_E51_O2_with_retained_O0_primitives_pass": true,
+  "whole_old_numeric_closure_O2_not_inferred": true
 }

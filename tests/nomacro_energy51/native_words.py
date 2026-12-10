@@ -23,3 +23,14 @@ def native(body,identity):
     assert len(payload)==8*count and count==29+2*n and origin+days==clock
     s=owner(payload,identity);assert s['clock']==clock and len(s['water'])==n
     return dict(state=s,payload=payload,days=days,origin_clock=origin)
+def original_end(body,n):
+    # Literal original sequential record framing and flags retained from E50.
+    rows=[];at=0
+    while at<len(body):
+        size=struct.unpack_from('<I',body,at)[0];row=body[at+4:at+4+size];assert len(row)==size and struct.unpack_from('<I',body,at+4+size)[0]==size;rows.append(row);at+=size+8
+    assert at==len(body)and len(rows)==18
+    integer=lambda i:struct.unpack('<i',rows[i])[0]
+    double=lambda i:struct.unpack('<d',rows[i])[0]
+    assert [integer(i)for i in[0,1,2,5,8,10,11,13,14,16,17]]==[1,0,n,1,1,0,1,0,1,0,0]
+    assert len(rows[3])==len(rows[12])==8*n and double(4)==0
+    return dict(n=n,ssnow=double(6),slw=double(7),temperature=list(struct.unpack('<'+'d'*n,rows[12])),original_records=len(rows),all_original_record_markers_valid=True)
