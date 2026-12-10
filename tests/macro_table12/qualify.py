@@ -40,7 +40,7 @@ def qualify(buildroot,out,cache,opt,reuse=None,existing=None,observed_hot=False,
  assert reference['returncode']==0 and not reference['censored']and reference['seconds']<=20
  assert(out/'reference.bin').read_bytes()==(out/'native.bin-boundary.bin').read_bytes()and(out/'reference.bin-initial.bin').read_bytes()==seed.read_bytes()
  negatives=[]
- bad=out/'corrupt-native.bin';body=bytearray(seed.read_bytes());body[-1]^=1;bad.write_bytes(body)
+ bad=out/'corrupt-input.bin';body=bytearray(seed.read_bytes());body[-1]^=1;bad.write_bytes(body)
  for label,mode,identity,input in[('wrong-cold-clock','cold',mid,seed),('wrong-hot-clock','hot',mid,out/'native.bin-post-first.bin'),('wrong-material','hot',mid+1,seed),('corrupt-native','hot',mid,bad)]:
   prefix=out/(label+'.bin');q=command([exe,mode,directory,prefix,identity,input],out,label,b['compiler']);assert q['returncode']not in(None,0)and not q['censored']and q['seconds']<=20 and not prefix.exists()and not Path(str(prefix)+'-initial.bin').exists();negatives.append(dict(label=label,refused=True,route=q))
  lines=hot['stdout'].splitlines()
