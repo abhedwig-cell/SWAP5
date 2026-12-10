@@ -1,0 +1,52 @@
+{
+  "status": "ALL_ACTUAL_GIT_PARTS_CRC_SHA_AND_USED_EXTERNAL_ORIGINAL_BYTES_READ_BACK",
+  "data_commit": "160a830cf0269b14c107c4cc74ab8a54f31a838e",
+  "ref": "refs/heads/codex/nomacro-energy52-application-local-data",
+  "index_path": "integration/nomacro-energy52/RAW/ENERGY52_APPLICATION_LOCAL_RAW_V1.zip.parts.json",
+  "sha256": "9e6405de5e7259bd1d0d6424e863c0f49daacd629dcb9185f729b2346a9ff100",
+  "bytes": 68637013,
+  "parts": 9,
+  "original_paths": 2095,
+  "new_distinct_bodies": 1018,
+  "actual_storage_checkout": "0c42217f15fd1602adfc747fa895caca20cd8629",
+  "external_archives": [
+    {
+      "data": "d7a6513025bf177bb14ce2bcef4fb6c55919fe82",
+      "path": "integration/nomacro-energy51/RAW/ENERGY51_APPLICATION_LOCAL_RAW_V1.zip.parts.json",
+      "sha256": "54c8dcd4c8d3ae94b9886b03be8a6fa68b67a6503d4e62570048620ccd7c5065",
+      "actually_read_matching_payloads": 64
+    },
+    {
+      "data": "015e2210caa66943902d6f4527eda64d9e759acc",
+      "path": "integration/nomacro-energy52/RAW/ENERGY52_OWNED_LOCAL_RAW_V1.zip",
+      "sha256": "224f706eecdd29c800bafde64ccef92308bd6dec892d682011f019d0afccf32a",
+      "actually_read_matching_payloads": 17
+    },
+    {
+      "data": "950e7aed95ec8a1785d2c0389c7ca62e9da5f03e",
+      "path": "integration/nomacro-energy51/RAW/ENERGY51_COMPONENT_LOCAL_RAW_V1.zip",
+      "sha256": "f46915730bd2a057e8318bb2b71a1cd009ddcb6ea1353daf1193f9e850fb7617",
+      "actually_read_matching_payloads": 20
+    },
+    {
+      "data": "7d15093707601d83708bb5d9d6fbcb7973863e58",
+      "path": "integration/nomacro-energy51/RAW/ENERGY51_OWNED_LOCAL_RAW_V1.zip",
+      "sha256": "dc73cbeb0e73d719ad4c6ff5c3b0ab6b9e47bdf3b9b9ecd85251dd7287398e7a",
+      "actually_read_matching_payloads": 5
+    },
+    {
+      "data": "048ea9c3af837e8d90c80fdb974caae07a22c895",
+      "path": "integration/nomacro-energy50/RAW/ENERGY50_APPLICATION_V1_FAILURE_RAW_V1.zip",
+      "sha256": "6d7c96d0c55c7701d285aced492796a51cda8cfb92c3ef0684742c58f2531abf",
+      "actually_read_matching_payloads": 93
+    },
+    {
+      "data": "b020eeae86c54185ccd01031b129c2ef24bba1ea",
+      "path": "integration/nomacro-energy52/RAW/ENERGY52_COMPONENT_LOCAL_RAW_V1.zip",
+      "sha256": "a28c4696b2a3cea04da6850b6364a2195fd91311dbb7a00943c37b6a8d566291",
+      "actually_read_matching_payloads": 13
+    }
+  ],
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
