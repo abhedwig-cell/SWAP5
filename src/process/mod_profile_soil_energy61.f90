@@ -248,7 +248,7 @@ contains
   q%solid_role=PE_SENSIBLE_SOLID;q%conduction_role=PE_PURE_CONDUCTION
   q%t0=t0;q%t1=t1;q%solid=[(c%p%soil(j)%background_capacity,j=1,n)]
   allocate(q%m0(2,n),q%m1(2,n),q%face(2,n+1),q%source_in(2,n),q%source_out(2,n), &
-   q%source_t(2,n),q%boundary_t(2,2),q%transfer(2,2,n),q%inventory_known(2,n), &
+   q%source_t(2,n),q%boundary_t(2,2),q%transfer(2,2,n),q%inventory_known(2,2), &
    q%source_t_known(2,n),q%boundary_t_known(2,2))
   q%face=0;q%source_in=0;q%source_out=0;q%source_t=0;q%boundary_t=0;q%transfer=0
   q%inventory_known=.true.;q%source_t_known=.false.;q%boundary_t_known=.false.
