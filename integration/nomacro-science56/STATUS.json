@@ -1,7 +1,7 @@
 {
   "work_unit": "SWAP5-NOMACRO-SCIENCE56",
-  "baseline": "e4078262ec6d9497f9c99e9f8268ed78e1a9fd49",
-  "status": "GENERIC_FULL_WATER_AND_CALORIC_RECEIPT_BINDING_IMPLEMENTED_LOCAL_O0_O2_READ_NOT_ADMITTED",
+  "baseline": "33206bed6a5dfee9133dd01490894383ce3cb9c9",
+  "status": "LOCAL_O0_O2_QUALIFIED_NATIVE_FOUR_TARGETED_SELECTION_PENDING",
   "implemented": true,
   "bounded_local_interface_qualified": true,
   "new_native_four_qualified": false,
@@ -28,5 +28,6 @@
   "cumulative_compiler_link_commands": 4,
   "full_water_port_contract_implemented": true,
   "actual_hydraulic_water_receipt_producer_qualified": false,
-  "full_runtime_coupling_qualified": false
+  "full_runtime_coupling_qualified": false,
+  "native_four_selection": "tests/nomacro_science56/NATIVE_SELECTION_V1.json"
 }
