@@ -26,9 +26,19 @@ def read(archive,api_path,artifact_id,output):
         load=lambda p:json.loads(z.read(p))
         top=load('RESULT.json');assert top['actual_source']==SCI and top['compiler_sha256']==pin and top['optimization']==opt and top['compile_link_executions']==13 and top['original_numerical_compiles']==top['original_periods_repeated']==top['excluded_pair_actual_selections']==0
         source=load('SOURCE.json');assert source['actual_source']==SCI and source['baseline']=='5476bb991ea392778a8204a0bfd1eeba378b5076'and not source['old_owner_HEAD_projected']
-        snapshot=load('SOURCE_SNAPSHOT/MANIFEST.json');assert snapshot['actual_source']==SCI
+        snapshot=load('SOURCE_SNAPSHOT/MANIFEST.json');assert snapshot['actual_source']==SCI;omitted=[]
         for path,entry in snapshot['files'].items():
-            b=z.read('SOURCE_SNAPSHOT/'+path);canonical=git('cat-file','blob',SCI+':'+path);assert len(b)==entry['bytes']and H(b)==entry['sha256']and H(canonical)==entry['canonical_blob_sha256']and b.replace(b'\r\n',b'\n')==canonical
+            canonical=git('cat-file','blob',SCI+':'+path);member='SOURCE_SNAPSHOT/'+path
+            if member in inventory:b=z.read(member)
+            else:
+                # upload-artifact v4 excluded the hidden .github directory.
+                # Recover only the exact workflow bytes bound by its original
+                # producer hash, from the genuine SCI Git blob; never insert a
+                # phantom HTTP ZIP member or rerun its scientific jobs.
+                assert path=='.github/workflows/nomacro-energy51.yml'
+                variants=[canonical,canonical.replace(b'\n',b'\r\n')];matches=[v for v in variants if H(v)==entry['sha256']and len(v)==entry['bytes']];assert len(matches)==1;b=matches[0]
+                omitted.append(dict(path=path,original_actual_storage='SCI_GIT_WORKFLOW_BLOB_HTTP_MEMBER_OMITTED_BY_HIDDEN_PATH_DEFAULT',git_actor=SCI,bytes=len(b),sha256=H(b),original_HTTP_member_present=False))
+            assert len(b)==entry['bytes']and H(b)==entry['sha256']and H(canonical)==entry['canonical_blob_sha256']and b.replace(b'\r\n',b'\n')==canonical
         selection=load('SOURCE_SNAPSHOT/tests/nomacro_energy51/SELECT_NATIVE51.json')
         for path,sha in selection['semantic_dependency_sha256'].items():assert H(git('cat-file','blob',SCI+':'+path))==sha
         for path in['src/process/mod_partial_phase_soil51.f90','app/soil_energy51/owner.f90','app/soil_energy51/codec.f90','app/soil_energy51/runtime.f90']:
@@ -82,8 +92,9 @@ def read(archive,api_path,artifact_id,output):
         component=reference.read(tree/'component',output/'COMPONENT_INDEPENDENT.json');same_science(component,top['component'])
         owned=read_owned.read(tree/'owned',output/'OWNED_INDEPENDENT.json');same_science(owned,top['owner'])
         energy=read_application.read(tree/'application-build',tree/'full',tree/'cold',output/'FULL_INDEPENDENT.json');same_science(energy,top['actual_original_water_energy'])
-        (output/'MEMBERS.json').write_bytes(ENC(inventory))
+        (output/'MEMBERS.json').write_bytes(ENC(inventory));(output/'OMITTED_HTTP_GIT_SOURCE.json').write_bytes(ENC(omitted))
     result=dict(status='ALL_ORIGINAL_HTTP_CRC_SOURCE_COMPILER_PRODUCTS_AND_FRESH_100_DIGIT_FULL_ENERGY_NATIVE_COLD_READ_PASS',artifact_id=artifact_id,artifact_name=row['name'],original_archive_bytes=len(body),original_archive_sha256=H(body),original_scientific_actor=SCI,original_run_id=RUN,actual_reader_source=scope['actual_source'],compiler_sha256=pin,optimization=opt,all_members=len(inventory),all_original_members_crc_sha_read=True,accepted_original_compiler_products_data=DATA,all_original_source_snapshots_and_selected_dependencies_exact=True,all_90_original_application_objects_exact=True,all_new_objects_and_actual_interfaces_exact=True,all_original_caller_and_case_inverses_exact=True,producer_contract_identity_bound_to_actual_original_bytes=True,independent_arithmetic_equal_to_original_witness=True,independent_full_energy_summary={k:v for k,v in energy.items()if k not in['witness','phase_witness']},component_summary={k:v for k,v in component.items()if k not in['reports','phase_parents']},owned_summary={k:v for k,v in owned.items()if k!='reports'},downloaded_binaries_executed=False,bulk_extraction=False,compiler_executions=0,model_executions=0,old_original_periods_reexecuted=0,native_four_contexts_qualified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',excluded_pair_actual_selections=0)
+    result['omitted_hidden_HTTP_workflow_recovered_only_from_actual_Git']=omitted
     (output/'RESULT.json').write_bytes(ENC(result));print({k:v for k,v in result.items()if k not in['independent_full_energy_summary','component_summary','owned_summary']});return result
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--archive',type=pathlib.Path,required=True);p.add_argument('--api',type=pathlib.Path,required=True);p.add_argument('--artifact-id',type=int,required=True);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args();read(a.archive,a.api,a.artifact_id,a.output)
