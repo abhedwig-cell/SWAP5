@@ -40,7 +40,7 @@ program table_case
  integer::u,bytes
  character(2048)::rains(2)
  real(real64)::root_amount,h,component_residual,e,mr,wr,ends(2),md,wd,elapsed,covered
- real(real64)::root_potential,root_drought,root_oxygen,max_root_head
+ real(real64)::root_potential,root_drought,root_oxygen,max_root_head,root_extended,root_outside
  integer::k,n
  type(fmr_production_application_bootstrap_t)::app
  type(fmr_serialized_column_result_t),allocatable::results(:)
@@ -150,6 +150,7 @@ program table_case
   call app%copy_committed_for_crop(1,owner,s);call require(s==0,'accepted owned copy')
   root_amount=0d0;root_potential=0d0;root_drought=0d0;root_oxygen=0d0;component_residual=0d0;elapsed=t0
   max_root_head=-huge(1d0)
+  root_extended=0d0;root_outside=0d0
   call require(allocated(results(1)%accepted_water_flux_substeps),'actual accepted root/component trace')
   n=size(config%tiles(1)%parameters%dz)
   do k=1,size(results(1)%accepted_water_flux_substeps)
@@ -161,6 +162,8 @@ program table_case
      a%root_oxygen_reduction_cm_day])).and.min(a%root_potential_cm_day,a%root_drought_reduction_cm_day, &
      a%root_oxygen_reduction_cm_day)>=0d0,'finite nonnegative root diagnostics')
     h=a%t1-a%t0;root_amount=root_amount+h*sum(a%root_sink)
+    root_extended=root_extended+h*a%root_sink(31)
+    root_outside=root_outside+h*sum(a%root_sink(phase%forcing%rooted_nodes+1:))
     max_root_head=max(max_root_head,maxval(a%root_pressure_head_start( &
      :config%tiles(1)%base_forcing%substep_root%request%rooted_nodes)))
     root_potential=root_potential+h*a%root_potential_cm_day
@@ -188,6 +191,9 @@ program table_case
    end associate
   enddo
   call require(elapsed==t0+dt,'complete accepted trace chronology')
+  call require(root_outside==0d0,'no accepted uptake outside source root support')
+  if(t0<63d0)call require(root_extended==0d0,'cell31 inactive before source transition')
+  print *,'TABLE12_SUPPORT',t0,t0+dt,phase%forcing%rooted_nodes,root_extended,root_outside
   call require(abs(root_potential-root_amount-root_drought-root_oxygen)<=1d-12,'accepted root demand budget')
   print *,'CROP10_ROOT_BUDGET',t0,t0+dt,root_potential,root_drought,root_oxygen,root_amount
   print *,'CROP10_ROOT_HEAD_MAX',t0,t0+dt,max_root_head
