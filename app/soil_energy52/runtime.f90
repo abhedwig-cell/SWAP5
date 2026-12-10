@@ -203,7 +203,7 @@ contains
    call observe_phase52(phase_properties,caloric,active,phase,1)
    attempt_kind=T52_PARTIAL
    if(status==PS51_OK)exit
-   if(phase%produced.and.phase%candidate%water%liquid==0d0.and.phase%candidate%water%ice==0d0.and.phase%liquid_export>0d0)then
+   if(phase%candidate_available.and.phase%candidate%water%liquid==0d0.and.phase%candidate%water%ice==0d0.and.phase%liquid_export>0d0)then
     call preview_transition52(context,working,of,a,contact52(dt),T52_TERMINAL,phase,active,contact,qa,status)
     stage=-2;call observe_phase52(phase_properties,caloric,active,phase,1)
     if(status==TE52_OK)then
