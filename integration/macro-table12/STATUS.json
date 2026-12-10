@@ -2,17 +2,29 @@
   "work_unit": "MACRO-TABLE12",
   "baseline": "273d74f02bff166ecf7b950fb9720aa97b6554e8",
   "branch": "codex/macro-table12",
-  "implemented": false,
+  "implemented": true,
   "persisted": true,
-  "tested": false,
+  "tested": true,
   "qualified": false,
   "canonically_admitted": false,
   "physics_changes": false,
   "budget_changes": false,
   "native_limit_seconds": 20,
   "first_knot_DVS": 0.5345,
-  "first_crossing_days": [62,63],
+  "first_crossing_days": [
+    62,
+    63
+  ],
   "inherited_raw": "bf901fc5eda19f0364548f78ca49e7c591915748",
   "recovery": "CONTRACT.md",
-  "next_action": "Compile diagnostic production-interface driver and qualify one original inherited context O0/O2"
+  "next_action": "Finish existing Ubuntu O2, preserve actual four-host source/raw; independent readback then bounded source/raw admission gates",
+  "admission_baseline": "f50dcf99a73c92411352790b8ce780499ac90528",
+  "windows_O0_O2_completed": true,
+  "windows_native_exact": true,
+  "maximum_windows_native_seconds": 10.30818419996649,
+  "maximum_windows_component_residual_cm": 2.6476858679553563e-15,
+  "maximum_windows_cumulative_residual_cm": 1.319083731132764e-13,
+  "scientific_source": "425b49b022be975d02ac96fd548d396ebeeac58a",
+  "scientific_run": 48589538122,
+  "cross_host_native_byte_equality": false
 }
