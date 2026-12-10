@@ -53,3 +53,40 @@ No B1 temperature or hydraulic equation is changed by this audit. Energy52's
 bounded opt-in full-energy qualification and earlier accepted energy contracts
 remain unchanged. Whole-SWAP energy, universal private water/crop rollback and
 historical scientific equivalence remain unqualified.
+
+## Actual local discriminators
+
+The subsequent manufactured two-node direct component runs use actual original
+O2 RootExtraction/SoilWaterStateVar objects and new O0/O2 callers. Both observe
+0.05 -> 0.025 cm/day per node when changing the declared pressure heads.
+Original four-primary restoration preserves the changed root outputs. Explicit
+root revalidation reproduces the complete 25-value observed origin image.
+This direct probe has no Newton solve or accepted model interval.
+
+A separate first-request observation then enters the actual original HeadCalc
+with an explicitly manufactured 34-node dry profile and active Feddes uptake.
+SWKIMPL=1, MAXIT=1 and dt=0.01 day are declared in advance. The original source
+contains only an inverse-exact I/O hook immediately before its original reset;
+its numerical body remains literal. Actual O0/O2 Newton exhaustion returns
+fldecdt=true after a dirty trial. Original head/water/gwl/pond restoration is
+exact, but the observed root vector differs from the accepted origin by up to
+0.0005199582175586942. This maximum includes reduction sums and has cm/day units;
+it is not a measured water-balance error. The caller's second original reset
+does not repair it. Explicit RootExtraction revalidation restores the complete
+observed image exactly in each context.
+
+The first standalone initialization stopped before HeadCalc because the
+original enabled CSV list names unknown S_CONC. That failure and original logs
+remain retained. Only SWCSV=1 -> 0 is changed afterwards, with a complete input
+byte inverse. The already compiled O0 executable is reused exactly, without
+compilation. The O2 observation uses the same declared output-only input edit.
+No original case period, accepted interval, heat calculation or crop day runs.
+
+This establishes a reachable original internal refusal residue under the
+manufactured active Feddes context. It does not establish an erroneous accepted
+trajectory, a B1 heat defect, full microscopic/oxygen private-state coverage,
+cross-host qualification or a repair of production rollback. A future repair
+must provide an explicit accepted-origin root-state owner or a justified
+revalidation boundary, then test real failure/direct retry before admission.
+Earlier qualified SWKIMPL=0 applications and all original failure roles remain
+unchanged.
