@@ -1,0 +1,68 @@
+name: Package verified SWAP431 production kit
+on:
+  push:
+    branches: [work/symphonica-v02-recovery-20261209]
+    paths: [.github/workflows/symphonica-production-kit.yml]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/kalmthout_pilot/v02/metadata/artifact_manifest.json
+            research/kalmthout_pilot/v02/evidence
+          sparse-checkout-cone-mode: false
+      - name: Recover compact production kit
+        run: |
+          python - <<'PY'
+          import hashlib,json,tarfile,csv,io
+          from pathlib import Path
+          root=Path('research/kalmthout_pilot/v02')
+          m=json.loads((root/'metadata/artifact_manifest.json').read_text())
+          a=next(x for x in m['artifacts'] if x['name']=='SYMPHONICA_Kalmthout_V02_model_20261019.tar.xz')
+          p=Path(a['name'])
+          h=hashlib.sha256()
+          with p.open('wb') as f:
+              for part in a['parts']:
+                  b=(root/'evidence'/part['name']).read_bytes()
+                  assert len(b)==part['bytes'] and hashlib.sha256(b).hexdigest()==part['sha256']
+                  f.write(b);h.update(b)
+          assert p.stat().st_size==a['bytes'] and h.hexdigest()==a['sha256']
+          out=Path('kit');out.mkdir()
+          with tarfile.open(p,'r:xz') as t:
+              names=set(t.getnames())
+              def read(n):return t.extractfile(n).read()
+              def save(n,d):
+                  b=read(n); dest=out/d;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
+                  return hashlib.sha256(b).hexdigest()
+              exe=save('./native/swap_gnu_output_fixed','swap_gnu_output_fixed')
+              assert exe=='f4a13596f4725f72d73856f7b4a07d9f35c06a0435736af37503f6d68dd31386'
+              (out/'swap_gnu_output_fixed').chmod(0o755)
+              rows=list(csv.DictReader(io.StringIO(read('./cell_register.csv').decode())))
+              templates={}
+              for kind,code in [('forest',10),('shrub',20),('grass',30),('maize',40),('wetland',90)]:
+                  row=next(r for r in rows if int(r['dominant_land_class'])==code)
+                  cell=row['cell_id'];base=f'./cells/{cell}/'
+                  swp=f'{kind}/swap.swp'
+                  digest=save(base+'swap.swp',swp)
+                  crops={}
+                  import re
+                  txt=(out/swp).read_text()
+                  for crop in set(re.findall(r"(?m)^\s*\d{4}-\d\d-\d\d\s+\d{4}-\d\d-\d\d\s+'([^']+)'\s+[12]",txt)):
+                      name=crop+'.crp'
+                      candidates=[base+name,'./crops/'+name]
+                      src=next(n for n in candidates if n in names)
+                      dest=f'{kind}/{name}';crops[name]={'path':dest,'sha256':save(src,dest)}
+                  assert crops,kind
+                  templates[kind]={'swp':swp,'sha256':digest,'crops':crops,'source_cell':cell}
+              (out/'manifest.json').write_text(json.dumps({'source_archive':a['sha256'],'executable_sha256':exe,'templates':templates},indent=2))
+              print('KIT_MANIFEST', (out/'manifest.json').read_text())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: symphonica-swap431-production-kit
+          path: kit/
+          retention-days: 90
