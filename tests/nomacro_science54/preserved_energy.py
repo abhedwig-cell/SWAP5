@@ -7,11 +7,17 @@ Current54 independently preserves the actual admitted ZERO10 baseline and all
 import json
 from decimal import Decimal as D
 from tests.nomacro_energy52.evidence import compact,DATA,PATH,SHA,H
-from tests.nomacro_science54.current_scope import blob,git,tree,validate
+from tests.nomacro_science54.current_scope import BASE,blob,git,tree,validate
 
 
 def validate_current_energy_dependencies(current,deps):
     validate(current,lambda name:blob('HEAD',name))
+    original=blob(BASE,'tests/nomacro_energy52/evidence.py').decode()
+    original=original[original.index('def native_science():'):original.index('\ndef formal_predecessor():')]
+    derived=blob('HEAD','tests/nomacro_science54/preserved_energy.py').decode()
+    derived=derived[derived.index('def native_science():'):]
+    assert derived.replace("validate_current_energy_dependencies(tree('HEAD'),deps)",
+        "validate_dependencies(tree('HEAD'),deps)",1).strip()==original.strip()
     assert len(deps)==39
     for name,pin in deps.items():
         assert current.get(name)==pin['git_entry'],('Changed qualified energy dependency',name)
