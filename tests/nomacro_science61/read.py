@@ -8,7 +8,7 @@ from tests.nomacro_science60.read import caloric,packet_check,atmospheric,hl,hi,
 from tests.nomacro_science57.packet import packet_from_bytes
 from tests.nomacro_energy13.run import parse
 from tests.nomacro_science61.physics import ideal_sequence
-SCI='LOCAL_PRODUCER_SOURCE_BINDING_PENDING';H=lambda b:hashlib.sha256(b).hexdigest();EX=D.from_float
+SCI='7b3f81f6df9fa993ed32e11deab7ead99251e694';H=lambda b:hashlib.sha256(b).hexdigest();EX=D.from_float
 ML=EX(1e-12);EL=EX(1e-5)
 def git(*a):return subprocess.check_output(['git',*a],cwd=ROOT)
 
