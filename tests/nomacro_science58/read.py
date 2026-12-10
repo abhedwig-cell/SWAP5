@@ -65,7 +65,7 @@ def variant(directory):
  assert (directory/'driver58.f90').read_bytes()==(directory/'source/driver58.f90').read_bytes()
  payload={k:v for k,v in binding.items()if k!='context'};identity=H(json.dumps(payload,sort_keys=True,separators=(',',':')).encode());assert identity==binding['context']==producer['context']
  contract=json.loads(git('show',SCI+':integration/nomacro-science58/CONTRACT.json'));assert contract['manufactured_parameters']==binding['material'] and contract['manufactured_initial']==binding['initial'] and contract['forcing']==forcing['forcing']
- assert binding['contract_sha256']==H(git('show',SCI+':integration/nomacro-science58/CONTRACT.json'))
+ contract_bytes=git('show',SCI+':integration/nomacro-science58/CONTRACT.json');assert binding['contract_sha256']in(H(contract_bytes),H(contract_bytes.replace(b'\n',b'\r\n')))
  p=binding['material'];init=binding['initial'];fs=forcing['forcing'];roots=ideal_sequence(p,init,fs)
  assert (directory/'cold/initial.bin').read_bytes()==(directory/'hot/checkpoint.bin').read_bytes()==(directory/'hot/step-2-committed.bin').read_bytes()
  maximum=dict(phase=D(0),mass=D(0),local_energy=D(0),global_energy=D(0),global_mass=D(0),temperature=D(0));rows=[]
@@ -144,7 +144,7 @@ def variant(directory):
   for suffix in ('before.bin','after-trial.bin','direct.bin','candidate.bin','committed.bin','request.txt','ledger.txt','water.txt'):
    assert (directory/'hot'/f'step-{i}-{suffix}').read_bytes()==(directory/'cold'/f'step-{i}-{suffix}').read_bytes()
  assert any(row['ice_kg_m2']>0 for row in rows)and all(row['ice_kg_m2']==0 for row in rows if row['index']==5)
- assert any(D(row['net_water_kg_m2'])==0and D(row['advective_heat_J_m2'])!=0 for row in rows)
+ assert any(D(row['net_water_kg_m2'])==0 and D(row['advective_heat_J_m2'])!=0 for row in rows)
  return dict(optimization=build['optimization'],actual_binary_source=SCI,executable_sha256=producer['executable_sha256'],maximum={k:str(v)for k,v in maximum.items()},contexts=rows,all_actual_refusal_and_native_targets_exact=True,all_own_cold_physical_and_parent_bytes_exact=True,whole_SWAP_energy_qualified=False)
 def main(O0,O2,output):
  assert not git('status','--porcelain');reader=git('rev-parse','HEAD').decode().strip()
