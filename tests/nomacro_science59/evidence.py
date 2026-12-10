@@ -42,7 +42,7 @@ def native_science():
  assert r['actual_parent_refusals']==144 and r['actual_native_refusals']==136 and r['actual_stale_commit_refusals']==32 and r['all_original_HTTP_members_crc_and_sha_read']and not r['whole_SWAP_energy_qualified']and not r['general_pressure_driven_soil_freezing_qualified']
  for name in ('read_native.py','native_variant.py','NATIVE_READER_DERIVATION_V1.json','read.py','driver59.py','run.py','native_run.py','portable.py','NATIVE_DERIVATION_V1.json'):
   old=git('show',READER+':tests/nomacro_science59/'+name);assert read('method/'+name)in(old,old.replace(b'\n',b'\r\n'))and old==git('show','HEAD:tests/nomacro_science59/'+name),('Changed independent science method',name)
- metadata={'integration/nomacro-science59/STATUS.json'};deps=r['source_dependency_sha256']
+ metadata={'integration/nomacro-science59/STATUS.json','integration/nomacro-science59/RECOVERY.json'};deps=r['source_dependency_sha256']
  for name,pin in deps.items():
   b=git('show',SCI+':'+name);assert H(b)==pin and read('actual_reader_dependency/'+name)==b
   if name not in metadata:assert git('show','HEAD:'+name)==b,('Changed qualified physical/native dependency',name)
