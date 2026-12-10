@@ -7,6 +7,7 @@ sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'tests/nomacro_energy13'
 from tests.nomacro_energy13.oracle import observe
 from tests.nomacro_energy13.run import parse,write_packet
 from tests.nomacro_science56.run import binding_packet
+from tests.nomacro_science56.driver56 import source as actual_driver_source
 H=lambda b:hashlib.sha256(b).hexdigest()
 EXPECTED={'liquid-redistribution':0,'prescribed-caloric-freezing':0,
  'opposite-local-water-errors':5605,'stale-interval':5602,'wrong-context':5602,
@@ -21,6 +22,7 @@ def read(directory,output):
     assert build['actual_source']==producer['actual_source']=='e755b01ec16f052670436e80ee409bca7223f4e6'
     assert H((directory/'binding56.exe').read_bytes())==producer['executable_sha256']
     assert build['exit_code']==0 and producer['component_processes']==10
+    assert (directory/'driver56.f90').read_text()==actual_driver_source()
     assert producer['model_executions']==producer['original_model_periods']==producer['excluded_pair_actual_selections']==0
     assert not producer['actual_soil_phase_state_producer_qualified']and not producer['whole_SWAP_energy_qualified']
     assert not producer['soil_freezing_curve_qualified']and not producer['canonical_admitted']
