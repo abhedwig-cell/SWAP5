@@ -1,0 +1,42 @@
+name: Transfer compact verified production kit
+on:
+  push:
+    branches: [work/symphonica-v02-recovery-20261209]
+    paths: [.github/workflows/symphonica-kit-transfer.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: symphonica-swap431-production-kit
+          run-id: 48524593776
+          github-token: ${{ github.token }}
+          path: kit
+      - name: Encode verified kit for transfer to private project repository
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import base64, hashlib, json, zipfile, io
+          root=Path('kit')
+          manifest=json.loads((root/'manifest.json').read_text())
+          exe=root/'swap_gnu_output_fixed'
+          assert hashlib.sha256(exe.read_bytes()).hexdigest()==manifest['executable_sha256']=='f4a13596f4725f72d73856f7b4a07d9f35c06a0435736af37503f6d68dd31386'
+          for v in manifest['templates'].values():
+              assert hashlib.sha256((root/v['swp']).read_bytes()).hexdigest()==v['sha256']
+              for c in v['crops'].values():
+                  assert hashlib.sha256((root/c['path']).read_bytes()).hexdigest()==c['sha256']
+          buf=io.BytesIO()
+          with zipfile.ZipFile(buf,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+              for p in sorted(root.rglob('*')):
+                  if p.is_file():z.write(p,p.relative_to(root))
+          raw=buf.getvalue()
+          b64=base64.b64encode(raw).decode('ascii')
+          print('KIT_TRANSFER_SHA256',hashlib.sha256(raw).hexdigest(),len(raw))
+          for i in range(0,len(b64),2048):
+              print('KIT_TRANSFER_CHUNK',i//2048,b64[i:i+2048])
+          print('KIT_TRANSFER_END',len(b64))
+          PY
