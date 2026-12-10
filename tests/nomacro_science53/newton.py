@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 H = lambda b: hashlib.sha256(b).hexdigest()
 
 
-def run(provider, output, opt):
+def run(provider, output, opt, reuse_build=None):
     assert not subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT)
     actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT).decode().strip()
     compiler = Path(shutil.which('gfortran'))
@@ -28,6 +28,12 @@ def run(provider, output, opt):
     case = output/'case'
     shutil.copytree(ROOT/'reference/swap-4.3.1/projects/1.hupselbrook', case)
     input_pins = {p.name: H(p.read_bytes()) for p in case.iterdir() if p.is_file()}
+    swp = case/'swap.swp'
+    original_input = swp.read_bytes()
+    assert original_input.count(b'SWCSV = 1') == 1
+    updated_input = original_input.replace(b'SWCSV = 1', b'SWCSV = 0', 1)
+    assert updated_input.replace(b'SWCSV = 0', b'SWCSV = 1', 1) == original_input
+    swp.write_bytes(updated_input)
     original = provider/'build/swap-selected/headcalc.f90'
     source = original.read_text(encoding='cp1252')
     needle = '!     reset soil state variables\n'
@@ -47,7 +53,9 @@ def run(provider, output, opt):
         original_headcalc_sha256=H(original.read_bytes()),
         observed_headcalc_sha256=H(head.read_bytes()),
         observer_hook=hook, observer_complete_inverse=True,
-        wrapper_sha256=H(wrapper.read_bytes()), input_inventory=input_pins,
+        wrapper_sha256=H(wrapper.read_bytes()), original_input_inventory=input_pins,
+        input_inventory={p.name:H(p.read_bytes()) for p in case.iterdir() if p.is_file()},
+        output_only_SWCSV_disable_inverse_exact=True,
         selection_sha256=H((wrapper.parent/'NEWTON_OBSERVATION_SELECTION_V1.json').read_bytes()),
         inherited_objects=62, inherited_objects_optimization='O2',
         accepted_model_intervals=0, accepted_model_days=0, executions=[])
@@ -62,13 +70,28 @@ def run(provider, output, opt):
         assert r.returncode == 0, (label, r.stdout.decode(errors='replace')[-1000:], r.stderr.decode(errors='replace'))
     flags = ['-'+opt, '-cpp', '-Dlinux', '-finit-local-zero', '-ffree-line-length-none',
              '-fallow-argument-mismatch', '-ffp-contract=off', '-march=x86-64', '-mtune=generic']
-    for file in [head, wrapper]:
-        execute([compiler, *flags, '-I', provider/'build/swap-obj', '-I', provider/'build/ttutil-obj',
-                 '-J', output, '-c', file], 'compile-'+file.stem, output)
     exe = output/'newton-ownership.exe'
-    execute([compiler, '-Wl,--wrap=headcalc_', '-o', exe, *objects,
-             output/'headcalc.o', output/'newton_wrapper.o',
-             provider/'build/ttutil-obj/libttutil.a'], 'link', output)
+    if reuse_build:
+        prior = json.loads((reuse_build/'BUILD.json').read_bytes())
+        for key in ['optimization', 'compiler_sha256', 'inherited_provider_files',
+                    'original_PREPARED_sha256', 'original_headcalc_sha256',
+                    'observed_headcalc_sha256', 'wrapper_sha256']:
+            assert prior[key] == build[key], key
+        assert [x['exit_code'] for x in prior['executions'][:3]] == [0,0,0]
+        shutil.copyfile(reuse_build/exe.name, exe)
+        assert exe.read_bytes() == (reuse_build/exe.name).read_bytes()
+        build['actual_binary_source'] = prior['actual_source']
+        build['binary_reuse'] = dict(path=str(reuse_build),
+            original_BUILD_sha256=H((reuse_build/'BUILD.json').read_bytes()),
+            executable_sha256=H(exe.read_bytes()), new_compiler_executions=0)
+    else:
+        build['actual_binary_source'] = actual
+        for file in [head, wrapper]:
+            execute([compiler, *flags, '-I', provider/'build/swap-obj', '-I', provider/'build/ttutil-obj',
+                     '-J', output, '-c', file], 'compile-'+file.stem, output)
+        execute([compiler, '-Wl,--wrap=headcalc_', '-o', exe, *objects,
+                 output/'headcalc.o', output/'newton_wrapper.o',
+                 provider/'build/ttutil-obj/libttutil.a'], 'link', output)
     execute([exe, './swap.swp'], 'component', case)
     refusal = (case/'actual-refusal.txt').read_text().split()
     assert refusal[0] == 'T' and int(refusal[1]) == 2
@@ -89,7 +112,8 @@ def run(provider, output, opt):
     assert b[physical:] != a[physical:]
     assert repaired == origin
     result = dict(status='REAL_ORIGINAL_NEWTON_REFUSAL_RESTORES_FOUR_PRIMARIES_BUT_RETAINS_DIRTY_ROOT_OUTPUTS',
-        actual_source=actual, headcalc_optimization=opt, other_original_objects_optimization='O2',
+        actual_method_source=actual, actual_binary_source=build['actual_binary_source'],
+        headcalc_optimization=opt, other_original_objects_optimization='O2',
         compiler_sha256=build['compiler_sha256'], actual_original_fldecdt=True,
         actual_original_MaxIt=1, actual_trial_head_max_change=max(abs(v-w) for v,w in zip(trial[:n], a[:n])),
         actual_trial_theta_max_change=max(abs(v-w) for v,w in zip(trial[n:2*n], a[n:2*n])),
@@ -101,7 +125,7 @@ def run(provider, output, opt):
         raw={name:dict(bytes=(case/name).stat().st_size, sha256=H((case/name).read_bytes()))
              for name in ['accepted-origin.bin', 'dirty-trial.bin', 'original-refusal.bin',
                           'caller-restored.bin', 'root-revalidated.bin', 'actual-refusal.txt']},
-        compiler_executions=3, component_processes=1, real_Newton_attempts=1,
+        compiler_executions=0 if reuse_build else 3, component_processes=1, real_Newton_attempts=1,
         accepted_model_intervals=0, accepted_model_days=0,
         manufactured_context_not_original_field_profile=True,
         accepted_trajectory_defect_proved=False, full_root_private_inventory_qualified=False,
@@ -116,5 +140,6 @@ if __name__ == '__main__':
     p.add_argument('--provider', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--opt', choices=['O0', 'O2'], required=True)
+    p.add_argument('--reuse-build', type=Path)
     a = p.parse_args()
-    run(a.provider, a.output, a.opt)
+    run(a.provider, a.output, a.opt, a.reuse_build)
