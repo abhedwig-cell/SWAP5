@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 H = lambda b: hashlib.sha256(b).hexdigest()
 
 
-def run(provider, output, reuse_build=None):
+def run(provider, output, reuse_build=None, retry=False):
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=ROOT)
     assert not git('status', '--porcelain')
@@ -51,6 +51,13 @@ def run(provider, output, reuse_build=None):
     head = output/'headcalc.f90'
     head.write_text(observed, encoding='cp1252', newline='\n')
     wrapper = ROOT/'tests/nomacro_science54/newton_wrapper.f90'
+    wrapper_base_sha = H(wrapper.read_bytes())
+    retry_edits = None
+    if retry:
+        from retry_wrapper import render
+        rendered, retry_edits = render(wrapper.read_text(encoding='utf8'))
+        wrapper = output/'newton_wrapper.f90'
+        wrapper.write_text(rendered,encoding='utf8',newline='\n')
     objects = sorted((provider/'build/swap-obj').glob('*.o'))
     assert len(objects) == 63 and len([p for p in objects if p.name == 'headcalc.o']) == 1
     objects = [p for p in objects if p.name != 'headcalc.o']
@@ -64,7 +71,9 @@ def run(provider, output, reuse_build=None):
                   original_head_sha256=H(original.read_bytes()), observed_head_sha256=H(head.read_bytes()),
                   observation_hook=hook, observation_complete_inverse=True,
                   wrapper_sha256=H(wrapper.read_bytes()),
-                  prospective_sha256=H((wrapper.parent/'NEWTON_SELECTION_V1.json').read_bytes()),
+                  wrapper_base_sha256=wrapper_base_sha, retry_observation_selected=retry,
+                  retry_derivation_edits=retry_edits,
+                  prospective_sha256=H((ROOT/'tests/nomacro_science54'/('RETRY_SELECTION_V1.json' if retry else 'NEWTON_SELECTION_V1.json')).read_bytes()),
                   executions=[], accepted_model_intervals=0, excluded_pair_actual_selections=0)
     def execute(argv, label, cwd):
         start = time.monotonic()
@@ -80,6 +89,11 @@ def run(provider, output, reuse_build=None):
     exe = output/'micro-oxygen-refusal.exe'
     if reuse_build:
         prior = json.loads((reuse_build/'BUILD.json').read_bytes())
+        reuse_head = reuse_build/'headcalc.o'
+        if not reuse_head.is_file():
+            assert retry and prior.get('observed_head_reuse')
+            reuse_head = reuse_build.parent/'science54-micro-oxygen-refusal-O0-v1/headcalc.o'
+            assert H(reuse_head.read_bytes()) == prior['observed_head_reuse']['object_sha256']
         for key in ('compiler_sha256', 'inherited_provider_files', 'original_head_sha256',
                     'observed_head_sha256'):
             assert prior[key] == recipe[key], key
@@ -93,16 +107,22 @@ def run(provider, output, reuse_build=None):
         else:
             old = git('show', prior['actual_source']+':tests/nomacro_science54/newton_wrapper.f90').replace(b'\r', b'')
             new = wrapper.read_bytes().replace(b'\r', b'')
-            assert old.count(b'h(1:numnod)=-4400') == 1
-            assert new == old.replace(b'h(1:numnod)=-4400', b'h(1:numnod)=-100', 1)
+            if retry:
+                assert prior['wrapper_sha256'] == wrapper_base_sha
+                assert old == (ROOT/'tests/nomacro_science54/newton_wrapper.f90').read_bytes().replace(b'\r', b'')
+                change = 'inverse-exact retry/clean-reference caller extension only'
+            else:
+                assert old.count(b'h(1:numnod)=-4400') == 1
+                assert new == old.replace(b'h(1:numnod)=-4400', b'h(1:numnod)=-100', 1)
+                change = 'manufactured origin h=-4400 to -100 cm'
             recipe['actual_binary_source'] = actual
-            recipe['observed_head_reuse'] = dict(actual_source=prior['actual_source'],
+            recipe['observed_head_reuse'] = dict(actual_source=prior.get('observed_head_reuse',{}).get('actual_source',prior['actual_source']),
                 original_BUILD_sha256=H((reuse_build/'BUILD.json').read_bytes()),
-                object_sha256=H((reuse_build/'headcalc.o').read_bytes()),
-                wrapper_change_only='manufactured origin h=-4400 to -100 cm')
+                object_sha256=H(reuse_head.read_bytes()),
+                wrapper_change_only=change)
             execute([compiler, *flags, '-I', provider/'build/swap-obj', '-I', provider/'build/ttutil-obj',
                      '-J', output, '-c', wrapper], 'compile-newton_wrapper', output)
-            execute([compiler, '-Wl,--wrap=headcalc_', '-o', exe, *objects, reuse_build/'headcalc.o',
+            execute([compiler, '-Wl,--wrap=headcalc_', '-o', exe, *objects, reuse_head,
                      output/'newton_wrapper.o', provider/'build/ttutil-obj/libttutil.a'], 'link', output)
     else:
         recipe['actual_binary_source'] = actual
@@ -143,6 +163,15 @@ def run(provider, output, reuse_build=None):
                   manufactured_context_not_historical_case=True,
                   whole_SWAP_energy_qualified=False, historical_scientific_equivalence='NOT_QUALIFIED',
                   excluded_pair_actual_selections=0)
+    if retry:
+        result['retry_observation_selected'] = True
+        result['real_Newton_attempts'] = 3
+        for name in ('revalidated-retry','clean-direct-origin','clean-direct-result'):
+            b = (case/(name+'.bin')).read_bytes()
+            result['snapshots'][name] = dict(bytes=len(b),sha256=H(b))
+        result['clean_direct_origin_observed_image_exact'] = (case/'clean-direct-origin.bin').read_bytes() == (case/'accepted-origin.bin').read_bytes()
+        result['retry_and_clean_direct_observed_image_exact'] = (case/'clean-direct-result.bin').read_bytes() == (case/'revalidated-retry.bin').read_bytes()
+        result['actual_retry_marker'] = (case/'actual-retry.txt').read_text().split()
     (output/'RESULT.json').write_bytes((json.dumps(result, indent=2)+'\n').encode())
     print(json.dumps({k:v for k,v in result.items() if k != 'snapshots'}))
 
@@ -152,5 +181,6 @@ if __name__ == '__main__':
     p.add_argument('--provider', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--reuse-build', type=Path)
+    p.add_argument('--retry',action='store_true')
     a = p.parse_args()
-    run(a.provider, a.output, a.reuse_build)
+    run(a.provider, a.output, a.reuse_build,a.retry)
