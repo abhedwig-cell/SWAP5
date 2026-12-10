@@ -99,7 +99,7 @@ def variant(directory):
    q=packet_from_bytes((folder/f'step-{i}-request.txt').read_bytes());parent=parse(folder/f'step-{i}-ledger.txt');ref=observe(q)
    assert q['phase']==[1,3] and q['cp']==[p['water_cp'],p['ice_cp']] and q['href']==[0.,-p['latent']]
    assert q['tref']==0 and q['tmin']==p['tmin'] and q['tmax']==p['tmax'] and q['solid']==[p['background_capacity']] and q['properties_available'] and q['solid_role']==q['conduction_role']==1
-   assert q['phase_owner']=='MANUFACTURED_EXPLICIT_RIGID_SOIL_NOT_HISTORICAL58' and q['conduction_owner']=='PRESCRIBED_LIQUID_FLUX_RIGID_SOIL_THERMAL58'
+   assert q['phase_owner']=='MANUFACTURED_EXPLICIT_RIGID_SOIL_NOT_HISTORICAL58'.ljust(128) and q['conduction_owner']=='PRESCRIBED_LIQUID_FLUX_RIGID_SOIL_THERMAL58'.ljust(128)
    assert q['t0']==[b['temperature']] and q['t1']==[a['temperature']] and q['heat']==[f['heat']] and q['conduction']==[0.,0.]
    assert q['face']==[[f['top'],f['bottom']],[0.,0.]] and q['source_in']==[[f['source_in']],[0.]] and q['source_out']==[[f['source_out']],[0.]]
    assert q['source_t']==[[f['source_T']],[0.]] and q['boundary_t']==[[f['top_T'],f['bottom_T']],[0.,0.]]
