@@ -39,6 +39,18 @@ def exterior(q):
   value+=EX(q['face'][i][0])*h(q['boundary_t'][i][0]if q['face'][i][0]>0 else q['t1'][0])-EX(q['face'][i][-1])*h(q['t1'][-1]if q['face'][i][-1]>0 else q['boundary_t'][i][1])
   value+=sum((EX(si)*h(t)-EX(so)*h(out)for si,so,t,out in zip(q['source_in'][i],q['source_out'][i],q['source_t'][i],q['t1'])),D(0))
  return value
+def counterexamples(q):
+ assert q['phase']==[1,3,4]and len(q['t0'])==2
+ bad=copy.deepcopy(q);bad['conduction'][1]+=1.;opposite=caloric_oracle(bad)
+ assert max(abs(D(x))for x in opposite['energy_residual'])>EL and abs(D(opposite['columns'][2]))<=EL
+ bad=copy.deepcopy(q)
+ for key in ['phase','cp','href','m0','m1','face','source_in','source_out','source_t','inventory_known','source_t_known','boundary_t','boundary_t_known']:bad[key]=bad[key][:2]
+ bad['transfer']=[[v[:2]for v in row[:2]]for row in bad['transfer'][:2]]
+ # Transfer has phase,phase,node shape: retain every node for the water pair.
+ bad['transfer']=[[q['transfer'][a][b][:]for b in range(2)]for a in range(2)]
+ omitted=caloric_oracle(bad);missing=max(abs(D(x))for x in omitted['energy_residual']);assert missing>EL
+ bad=copy.deepcopy(q);assert bad['source_in'][2][0]>0;bad['source_t'][2][0]+=1.;wrong_donor=caloric_oracle(bad);assert max(abs(D(x))for x in wrong_donor['energy_residual'])>EL
+ return dict(equal_opposite_local_energy_errors_with_unchanged_column_sum_refused=True,gas_inventory_and_ports_omission_refused=True,maximum_gas_omission_local_error_J_m2=str(missing),one_K_wrong_actual_gas_donor_refused=True,role='Fresh independent actual-packet counterexamples; no producer or model replay')
 def physical(case,s):
  rows=[stock(p,d(c['theta']),d(c['temperature']))for p,c in zip(case['material'],s['cell'])]
  return [[dec(r[0]),dec(r[5]),dec(r[4])]for r in rows]
@@ -63,7 +75,7 @@ def verify_variant(directory,fixture):
  for name,pin in build['source_sha256'].items():
   b=(directory/'source'/Path(name).name).read_bytes();assert H(b)==pin and b.replace(b'\r\n',b'\n')==git('show',SCI+':'+name)
  for name,pin in {**build['produced_objects'],**build['produced_interfaces']}.items():assert H((directory/name).read_bytes())==pin
- maxima={k:D(0)for k in ['local_energy','global_energy','water_mass','gas_mass','phase','temperature','interface','missing_gas_energy']};counts=dict(accepted_intervals=0,actual_leaf_packets=0,parent_observations=0,root_helper_evaluations=0,real_trial_refusals=0,native_refusals=0,stale_refusals=0);witness=[]
+ maxima={k:D(0)for k in ['local_energy','global_energy','water_mass','gas_mass','phase','temperature','interface','missing_gas_energy']};counts=dict(accepted_intervals=0,actual_leaf_packets=0,parent_observations=0,root_helper_evaluations=0,real_trial_refusals=0,native_refusals=0,stale_refusals=0);witness=[];negative_oracles=[]
  for case in fixture['cases']:
   n=case['cells'];base=directory/('N'+str(n));bnd=json.loads((base/'BINDING.json').read_bytes());assert bnd['case']==case;identity=H(json.dumps(dict(contract=bnd['contract_sha256'],case=case),sort_keys=True,separators=(',',':'),allow_nan=False).encode());assert identity==bnd['context']==bnd.get('context')
   assert bnd['contract_sha256']==build['contract_canonical_sha256'];initial=state((base/'hot/initial.bin').read_bytes());roots=ideal_sequence(case);firstq,firstv,_=packet(base/'hot','step-1-direct');origins=[[EX(firstv['u0'][j]),sum(EX(firstq['m0'][a][j])for a in [0,1]),EX(firstq['m0'][2][j])]for j in range(n)];physical_origins=physical(case,initial);validate_state(case,initial,identity,origins,physical_origins)
@@ -97,6 +109,7 @@ def verify_variant(directory,fixture):
     for kind in ['direct','retry']:
      stem=f'step-{step}-{kind}';o=observation(folder/(stem+'-observation.txt'));assert o['available']and o['status']==0 and o['cell_status']==[0]*n and o['attempts']==n*o['iterations'];assert len(o['used_temperature'])==n and len(o['conductive_used'])==2*n and len(o['conductive_final'])==n+1
      q,v,ref=packet(folder,stem);assert q['phase']==[1,3,4]and q['t0']==[c['temperature']for c in before['cell']]and q['t1']==[c['temperature']for c in after['cell']]
+     if n==2 and mode=='hot'and step==1 and kind=='direct':negative_oracles.append(counterexamples(q))
      assert q['face'][0]==f['water_face']and q['face'][2]==f['gas_face']and q['conduction']==o['conductive_final']and q['heat']==f['heat'];assert q['solid']==[p['background_capacity']for p in case['material']]
      actual_t=list(map(d,q['t1']));net,external,adv,src,cond=packets(case,f,actual_t);actual_packet_exterior=exterior(q);assert abs(after['exterior'][0]-before['exterior'][0]-actual_packet_exterior)<D('1e-22')
      for a,(species,ix)in enumerate([('water',0),('gas',2)],1):
@@ -129,8 +142,8 @@ def verify_variant(directory,fixture):
      global_residual=sum((v[0]for v in amounts),D(0))-sum((v[0]for v in physical_before),D(0))-dec(external);assert abs(global_residual)<=EL;maxima['global_energy']=max(maxima['global_energy'],abs(global_residual),abs(sum((v[0]for v in amounts),D(0))-sum((v[0]for v in physical_origins),D(0))-after['exterior'][0]))
      witness.append(dict(cells=n,mode=mode,step=step,kind=kind,maximum_local_energy_J_m2=str(max(map(abs,physical_local))),true_whole_energy_J_m2=str(global_residual),maximum_temperature_error_C=str(maxima['temperature']),full_native_sha256=H(after_raw)))
  assert counts['accepted_intervals']==result['accepted_profile_intervals']==9 and counts['actual_leaf_packets']==result['actual_direct_retry_leaf_packets']==222 and counts['parent_observations']==result['actual_parent_observation_files']==72
- assert maxima['missing_gas_energy']>EL
- return dict(optimization=build['optimization'],actual_binary_source=SCI,maximum={k:str(v)for k,v in maxima.items()},counts=counts,witness=witness,actual_synthetic_zero_pressure_reference_not_original_field_pressure=True,qualified_scope='Bounded prescribed liquid/dry-gas rigid-soil thermal and atomic state, N1/N2/N34, two selected steps plus own cold continuation only')
+ assert maxima['missing_gas_energy']>EL and len(negative_oracles)==1
+ return dict(optimization=build['optimization'],actual_binary_source=SCI,maximum={k:str(v)for k,v in maxima.items()},counts=counts,witness=witness,independent_counterexamples=negative_oracles,actual_synthetic_zero_pressure_reference_not_original_field_pressure=True,qualified_scope='Bounded prescribed liquid/dry-gas rigid-soil thermal and atomic state, N1/N2/N34, two selected steps plus own cold continuation only')
 def main(o0,o2,output):
  with localcontext()as context:
   context.prec=100;raw=subprocess.check_output(['git','show','346776ea9d813b3acec3ddaa285e0a045b2b72ba:integration/nomacro-science62/PROSPECTIVE/SCIENCE62_EXPLICIT_WATER_GAS_PHASE_V2.zip'],cwd=ROOT);assert H(raw)=='b29acc2b44f729660e9a1616cfa3269a430c52b355600396578476ba2de530da'
