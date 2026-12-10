@@ -1,0 +1,140 @@
+{
+  "schema": "SWAP5_SCIENCE58_PROSPECTIVE_OPEN_RIGID_SOIL_ENERGY_V1",
+  "source_parent": "f50dcf99a73c92411352790b8ce780499ac90528",
+  "status": "PROSPECTIVE_NOT_IMPLEMENTED_NOT_QUALIFIED",
+  "role": "Manufactured prescribed liquid-flux one-cell thermal calorimeter. Mathematical feasibility is not a production or historical PASS.",
+  "reference_model": "Literal SF57 Dall Amico freezing/drying law and E13 caloric accounting; no RFCP to ice inference.",
+  "physical_scope": {
+    "rigid_fixed_volume": true,
+    "equal_water_ice_density": true,
+    "ice_immobile": true,
+    "water_ports": "LIQUID_ONLY_EXPLICIT",
+    "hydraulics": "Independently supplied prescribed total-water receipt; no pressure or ice-impedance hydraulic solve",
+    "pressure_work": "Excluded by selected rigid atmospheric-ice thermal model",
+    "vapor": false,
+    "gas": false,
+    "solute": false,
+    "chemistry": false,
+    "expansion": false
+  },
+  "equations": {
+    "water": "M1-M0 = top-bottom+gross_source_in-gross_source_out",
+    "energy": "U1-U0 = Q_known + cp_w*(max(top,0)*Ttop + max(-bottom,0)*Tbottom + gross_source_in*Tsource - (max(-top,0)+max(bottom,0)+gross_source_out)*T1)",
+    "stock": "U = C_background*T + liquid*cp_w*T + ice*(cp_i*T-Lf)",
+    "material_reference": "Invert MvG retention at each supplied total-water endpoint; binary64 psi0 explicit. Evaluate unchanged SF57 partition; never import or reuse a closed SF57 state across a mass change."
+  },
+  "authority": {
+    "caloric": "Unchanged mod_phase_energy13 owns actual ledgers and energy arithmetic",
+    "binding": "Unchanged mod_soil_phase_inventory_binding56 binds actual endpoints signed faces and gross sources",
+    "partition": "Unchanged mod_closed_soil_freezing57 public factory and partition as temporary reference evaluator only",
+    "thermal_state": "New opaque context/state/trial with immutable initial energy and mass origins; no closed SF57 state rebasing"
+  },
+  "budgets": {
+    "local_mass_kg_m2": 1e-12,
+    "global_mass_kg_m2": 1e-12,
+    "local_energy_J_m2": 1e-05,
+    "global_energy_J_m2": 1e-05,
+    "root_subbudget_fraction": 0.015625,
+    "no_residual_repair": true
+  },
+  "required_refusals": [
+    "Unknown active donor even when net water zero",
+    "Unknown thermal heat even when numerical heat zero",
+    "Non-liquid-only water convention or unknown phase role",
+    "Mismatched context generation interval owner endpoint ports",
+    "Nonfinite/out-of-domain data or unbracketed thermal forcing",
+    "Any own water or caloric parent failure",
+    "Altered immutable energy/mass origins, wrong native context or generation",
+    "Stale/repeated candidate commit"
+  ],
+  "transactional_contract": "Trial leaves accepted native bytes, pending publication and cumulative ledgers unchanged. Refusal exposes no valid candidate/ledger. Retry equals direct route; own cold continuation exact on each native host/optimization.",
+  "evidence_plan": {
+    "independent": "100-digit separately implemented inverse MvG partition scalar open enthalpy solve and all actual port ledgers; original raw refusal images plus direct/retry/cold words",
+    "native": [
+      "Windows O0",
+      "Windows O2",
+      "Ubuntu O0",
+      "Ubuntu O2"
+    ],
+    "reuse": "Closed57 physical law and all prior accepted evidence literal; no old owner at new HEAD; new composed source owner required"
+  },
+  "manufactured_parameters": {
+    "theta_r": 0.05,
+    "theta_s": 0.45,
+    "alpha": 2.0,
+    "n": 1.5,
+    "m": 0.3333333333333333,
+    "rho": 1000.0,
+    "dz": 0.1,
+    "tm": 273.15,
+    "g": 9.81,
+    "latent": 333580.0,
+    "water_cp": 4180.0,
+    "ice_cp": 2100.0,
+    "background_capacity": 10000.0,
+    "tmin": -20.0,
+    "tmax": 20.0
+  },
+  "manufactured_initial": {
+    "temperature_C": 10.0,
+    "time": 0.125,
+    "total_water_kg_m2": 30.569360314609302
+  },
+  "forcing": [
+    {
+      "top": 0.5,
+      "bottom": -0.125,
+      "source_in": 0.25,
+      "source_out": 0.125,
+      "top_T": 15.0,
+      "bottom_T": 5.0,
+      "source_T": 0.0,
+      "heat": -500000.0
+    },
+    {
+      "top": -0.25,
+      "bottom": 0.25,
+      "source_in": 0.125,
+      "source_out": 0.375,
+      "top_T": 0.0,
+      "bottom_T": 0.0,
+      "source_T": 5.0,
+      "heat": -1500000.0
+    },
+    {
+      "top": 0.25,
+      "bottom": 0.125,
+      "source_in": 0.25,
+      "source_out": 0.125,
+      "top_T": 0.0,
+      "bottom_T": 0.0,
+      "source_T": 0.0,
+      "heat": -1000000.0
+    },
+    {
+      "top": 0.0,
+      "bottom": 0.25,
+      "source_in": 0.125,
+      "source_out": 0.125,
+      "top_T": 0.0,
+      "bottom_T": 0.0,
+      "source_T": 15.0,
+      "heat": 750000.0
+    },
+    {
+      "top": 0.25,
+      "bottom": 0.25,
+      "source_in": 0.25,
+      "source_out": 0.25,
+      "top_T": 5.0,
+      "bottom_T": 0.0,
+      "source_T": 5.0,
+      "heat": 2250000.0
+    }
+  ],
+  "excluded_combination": "SWTILL=1 with SWBOTB=9",
+  "excluded_combination_selected_count": 0,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "default_B1_defect_demonstrated": false
+}
