@@ -5,15 +5,15 @@ from tests.nomacro_energy52.source import check,git
 H=lambda b:hashlib.sha256(b).hexdigest()
 UNITS={'0.o':'src/process/mod_linear_mixture_sensible_storage.f90','1.o':'src/solver/mod_reference_linear_solver.f90','2.o':'src/process/mod_soil_energy08.f90','3.o':'app/soil_energy08/packet.f90','mod_phase_energy13.o':'src/process/mod_phase_energy13.f90','pure_water31.o':'src/process/mod_pure_water_phase31.f90','open_water33.o':'src/process/mod_open_water_phase33.f90','atmosphere39.o':'src/process/mod_atmosphere_phase_soil39.f90','observer.o':'tests/nomacro_energy43/observer.f90'}
 MODS=['mod_linear_mixture_sensible_storage.mod','mod_reference_linear_solver.mod','mod_soil_energy08.mod','mod_soil_energy08_packet.mod','mod_phase_energy13.mod','mod_pure_water_phase31.mod','mod_open_water_phase33.mod','mod_atmosphere_phase_soil39.mod','mod_open_phase43_observer.mod']
-def build(previous,output,component=None):
+def build(previous,output,component=None,optimization="O0"):
     scope=check();original=(previous/'BUILD.json').read_bytes();prior=json.loads(original)
     compiler=pathlib.Path(shutil.which('gfortran') or 'C:/msys64/ucrt64/bin/gfortran.exe');pin=H(compiler.read_bytes())
     assert prior['compiler_sha256']==pin and prior['optimization']=='O0'
     for source in UNITS.values():
         assert git('cat-file','blob','HEAD:'+source)==git('cat-file','blob',prior['actual_source']+':'+source)
-    flags=['-O0','-std=f2008','-ffree-line-length-none','-fno-fast-math','-ffp-contract=off','-J'+str(output),'-I'+str(output),'-g','-fcheck=all','-ffpe-trap=invalid,zero,overflow']
+    flags=['-'+optimization,'-std=f2008','-ffree-line-length-none','-fno-fast-math','-ffp-contract=off','-J'+str(output),'-I'+str(output),'-g','-fcheck=all','-ffpe-trap=invalid,zero,overflow']
     normal=lambda a:[s for s in a if not s.startswith(('-J','-I'))]
-    assert normal(flags)==normal(prior['flags'])
+    assert normal([('-O0'if x in ['-O0','-O2']else x)for x in flags])==normal(prior['flags'])
     output.mkdir(exist_ok=False);mods={};objects={}
     for name in MODS:
         body=(previous/name).read_bytes();assert H(body)==prior['retained_interfaces'][name];(output/name).write_bytes(body);mods[name]=H(body)
@@ -21,7 +21,7 @@ def build(previous,output,component=None):
         body=(previous/name).read_bytes();assert H(body)==prior['objects'][name];(output/name).write_bytes(body);objects[name]=dict(source=source,sha256=H(body),actual_retained_build_source=prior['actual_source'])
     (output/'RETAINED_BUILD.json').write_bytes(original)
     sources=['src/process/mod_terminal_explicit_soil52.f90','tests/nomacro_energy52/driver.f90']
-    meta=dict(status='BEFORE_E52_COMPONENT_COMPILE',actual_source=scope['actual_source'],scope=scope,compiler_sha256=pin,optimization='O0',flags=flags,sources={p:H((ROOT/p).read_bytes())for p in sources},retained_products=objects,retained_interfaces=mods,original_retained_BUILD_sha256=H(original),accepted_retained_data='7d15093707601d83708bb5d9d6fbcb7973863e58',original_numerical_bodies_recompiled=False,compiler_executions=0,model_executions=0,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
+    meta=dict(status='BEFORE_E52_COMPONENT_COMPILE',actual_source=scope['actual_source'],scope=scope,compiler_sha256=pin,optimization=optimization,retained_numeric_optimization='O0',whole_numeric_O2_qualified=False,flags=flags,sources={p:H((ROOT/p).read_bytes())for p in sources},retained_products=objects,retained_interfaces=mods,original_retained_BUILD_sha256=H(original),accepted_retained_data='7d15093707601d83708bb5d9d6fbcb7973863e58',original_numerical_bodies_recompiled=False,compiler_executions=0,model_executions=0,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
     (output/'BEFORE_COMPILE.json').write_text(json.dumps(meta,indent=2)+chr(10));calls=[]
     def command(args,label):
         q=subprocess.run(list(map(str,args)),cwd=output,env={**os.environ,'PATH':str(compiler.parent)+os.pathsep+os.environ.get('PATH','')},capture_output=True,timeout=60)
@@ -54,6 +54,6 @@ def run(bundle,output):
     result=dict(status='E52_NEW_COMPONENT_EXECUTED_INDEPENDENT_QUALIFICATION_PENDING'if q.returncode==0 else'E52_ACTUAL_COMPONENT_EXECUTION_FAILURE_UNQUALIFIED',actual_build_source=meta['actual_source'],actual_execution_source=scope['actual_source'],compiler_sha256=meta['compiler_sha256'],returncode=q.returncode,executable_sha256=H(exe.read_bytes()),scenario_sha256=H(raw),request_sha256=H(request),cases=len(cases),actual_reported_cases=sum(s.startswith(b'CASE52 ')for s in q.stdout.splitlines()),new_scalar_probe_processes=1,old_original_periods_executed=0,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
     (output/'EXECUTION.json').write_text(json.dumps(result,indent=2)+chr(10));print(result);assert q.returncode==0,q.stderr.decode(errors='replace');return result
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['build','run']);p.add_argument('--previous',type=pathlib.Path);p.add_argument('--component',type=pathlib.Path);p.add_argument('--bundle',type=pathlib.Path);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args()
-    if a.action=='build':build(a.previous.resolve(),a.output.resolve(),a.component.resolve()if a.component else None)
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['build','run']);p.add_argument('--optimization',choices=['O0','O2'],default='O0');p.add_argument('--previous',type=pathlib.Path);p.add_argument('--component',type=pathlib.Path);p.add_argument('--bundle',type=pathlib.Path);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args()
+    if a.action=='build':build(a.previous.resolve(),a.output.resolve(),a.component.resolve()if a.component else None,a.optimization)
     else:run(a.bundle.resolve(),a.output.resolve())
