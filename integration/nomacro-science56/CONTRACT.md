@@ -7,6 +7,14 @@ Their per-cell total water inventories, in kg/m2, must agree at both endpoints.
 Total water includes every represented liquid, vapor and ice phase, and excludes
 dry gas. An explicitly liquid-only hydraulic receipt cannot certify this total.
 
+The completed coupling receipt also binds every signed face amount and each
+gross external source-in/source-out amount. These are step-integrated kg/m2,
+with the same orientation as E13. Their knownness is explicit. The hydraulic
+receipt must independently satisfy its own per-cell water budget within the
+unchanged `1e-12 kg/m2` limit, including when several individually acceptable
+binding differences could otherwise accumulate. Equal extra in/out flows or
+throughflow cannot be certified from endpoint inventories alone.
+
 The binding evaluates the unchanged caloric request and independently checks the
 two producer inventories. A balanced column sum cannot hide opposite local
 inventory errors. Unknown phase partition, missing active donor temperature,
