@@ -22,10 +22,13 @@ def contexts():
     frozen['transfer'][0][2]=[5.,8.]
     def binding(c):
         water=lambda key:[sum(c[key][i][j]for i,p in enumerate(c['phase'])if p!=4)for j in range(2)]
-        return dict(ready=True,phase_ready=True,partition_known=True,water_convention=1,
+        return dict(ready=True,ports_known=True,phase_ready=True,partition_known=True,water_convention=1,
           t0=.125,t1=.25,generation=7,phase_t0=.125,phase_t1=.25,phase_generation=7,
           context='a'*64,phase_context='a'*64,owner='manufactured-water-producer',
-          phase_owner='manufactured-explicit-phase-inventory',water0=water('m0'),water1=water('m1'))
+          phase_owner='manufactured-explicit-phase-inventory',water0=water('m0'),water1=water('m1'),
+          face=[sum(c['face'][i][j]for i,p in enumerate(c['phase'])if p!=4)for j in range(3)],
+          source_in=[sum(c['source_in'][i][j]for i,p in enumerate(c['phase'])if p!=4)for j in range(2)],
+          source_out=[sum(c['source_out'][i][j]for i,p in enumerate(c['phase'])if p!=4)for j in range(2)])
     rows=[('liquid-redistribution',warm,binding(warm),0),('prescribed-caloric-freezing',frozen,binding(frozen),0)]
     def add(name,mutate,status,base=frozen):
         c=copy.deepcopy(base);h=binding(c);mutate(c,h);rows.append((name,c,h,status))
@@ -37,20 +40,27 @@ def contexts():
     add('unknown-phase-inventory',lambda c,h:h.update(partition_known=False),5601)
     add('liquid-only-water-convention',lambda c,h:h.update(water_convention=2),5603)
     def donor(c,h):
-        c['face'][0][0]=1;c['m1'][0][0]+=1;h['water1'][0]+=1
+        c['face'][0][0]=1;c['m1'][0][0]+=1;h['water1'][0]+=1;h['face'][0]+=1
         c['boundary_t'][0][0]=10;c['boundary_t_known'][0][0]=False
     add('unknown-active-donor',donor,5604,warm)
     def opposite_heat(c,h):c['heat'][0]+=1;c['heat'][1]-=1
     add('opposite-local-heat-errors',opposite_heat,5604)
+    add('extra-throughflow',lambda c,h:h.update(face=[v+1 for v in h['face']]),5606)
+    def gross(c,h):h['source_in'][0]+=1;h['source_out'][0]+=1
+    add('extra-cancelling-gross-sources',gross,5606)
+    add('unknown-hydraulic-ports',lambda c,h:h.update(ports_known=False),5601)
+    def stacked(c,h):h['water0'][0]-=6e-13;h['water1'][0]+=6e-13
+    add('stacked-endpoint-tolerances',stacked,5607)
     return rows,frozen
 
 
 def binding_packet(path,h):
     flag=lambda v:'T'if v else'F'
-    lines=[f"2 {flag(h['ready'])} {flag(h['phase_ready'])} {flag(h['partition_known'])} {h['water_convention']}",
+    lines=[f"2 {flag(h['ready'])} {flag(h['ports_known'])} {flag(h['phase_ready'])} {flag(h['partition_known'])} {h['water_convention']}",
       f"{h['t0']} {h['t1']} {h['generation']}",f"{h['phase_t0']} {h['phase_t1']} {h['phase_generation']}",
       h['context'],h['phase_context'],h['owner'],h['phase_owner'],
-      ' '.join(map(repr,h['water0'])),' '.join(map(repr,h['water1']))]
+      ' '.join(map(repr,h['water0'])),' '.join(map(repr,h['water1'])),
+      ' '.join(map(repr,h['face'])),' '.join(map(repr,h['source_in'])),' '.join(map(repr,h['source_out']))]
     path.write_text('\n'.join(lines)+'\n')
 
 
@@ -68,6 +78,7 @@ def qualify(output,opt):
       command=command,exit_code=p.returncode,source_sha256={str(x):H(x.read_bytes())for x in units},
       pure_helper_sha256={n:H((ROOT/n).read_bytes())for n in ('tests/nomacro_energy13/oracle.py','tests/nomacro_energy13/run.py','tests/nomacro_energy13/driver.py')},
       prospective_sha256=H((ROOT/'tests/nomacro_science56/PROSPECTIVE_BINDING_V1.json').read_bytes()),
+      port_extension_sha256=H((ROOT/'tests/nomacro_science56/PORT_BINDING_EXTENSION_V1.json').read_bytes()),
       compiler_link_commands=1,model_executions=0)
     (output/'BUILD.json').write_text(json.dumps(build,indent=2));assert p.returncode==0,p.stderr.decode(errors='replace')
     rows,control=contexts();write_packet(output/'control.txt',control);reports=[]
@@ -86,8 +97,15 @@ def qualify(output,opt):
             ctx.prec=100;ex=D.from_float
             mass=[[sum(ex(c[key][i][j])for i,p in enumerate(c['phase'])if p!=4)-ex(h['water'+str(k)][j])for j in range(2)]for k,key in enumerate(('m0','m1'))]
             maximum=max(abs(v)for row in mass for v in row)
+            ports={key:[sum(ex(c[key][i][j])for i,p in enumerate(c['phase'])if p!=4)-ex(h[key][j])for j in range(len(h[key]))]for key in ('face','source_in','source_out')}
+            hydraulic=[ex(h['water1'][j])-ex(h['water0'][j])-ex(h['face'][j])+ex(h['face'][j+1])-ex(h['source_in'][j])+ex(h['source_out'][j])for j in range(2)]
+            max_port=max(abs(v)for row in ports.values()for v in row);max_hydraulic=max(map(abs,hydraulic))
+            if int(flags[1])==0:
+                assert abs(D(words[1])-maximum)<=D('1e-30')
+                assert abs(D(words[2])-max_port)<=D('1e-30')
+                assert abs(D(words[3])-max_hydraulic)<=D('1e-30')
             if expected==0:
-                assert maximum<=D('1e-12')and abs(D(words[1])-maximum)<=D('1e-30')
+                assert max(maximum,max_port,max_hydraulic)<=D('1e-12')
                 assert parent['admissible']and not parent['phase_equilibrium']and not parent['whole_swap']
                 for key,values in ref.items():
                     tolerances=[D('6.25e-14'),D('6.25e-14'),D('6.25e-7')]if key=='columns'else[D('6.25e-14')if key in ('mass_residual','phase_column')else D('6.25e-7')]*len(values)
@@ -97,9 +115,11 @@ def qualify(output,opt):
                 assert max(abs(D(v))for v in ref['energy_residual'])<=D('1e-5')
             else:assert not parent['admissible']and not parent['evaluated']
             if name=='opposite-local-water-errors':assert sum(mass[1])==sum(mass[0])and maximum>D('1e-12')
+            if name=='stacked-endpoint-tolerances':assert maximum<=D('1e-12')and max_port==0 and max_hydraulic>D('1e-12')
+            if name in ('extra-throughflow','extra-cancelling-gross-sources'):assert max_hydraulic==0 and max_port==1
             if name=='opposite-local-heat-errors':assert D(ref['columns'][2])==0 and max(abs(D(v))for v in ref['energy_residual'])==1
-        reports.append(dict(name=name,status=expected,parent_status=int(flags[1]),admissible=expected==0,maximum_independent_water_binding_residual_kg_m2=str(maximum),input_bytes_unchanged=True,clean_same_process_retry_exact=True))
-    result=dict(status='LOCAL_CALORIC_HYDRAULIC_INVENTORY_BINDING_PASS',actual_source=actual,
+        reports.append(dict(name=name,status=expected,parent_status=int(flags[1]),admissible=expected==0,maximum_independent_water_binding_residual_kg_m2=str(maximum),maximum_independent_port_residual_kg_m2=str(max_port),maximum_independent_hydraulic_residual_kg_m2=str(max_hydraulic),input_bytes_unchanged=True,clean_same_process_retry_exact=True))
+    result=dict(status='LOCAL_CALORIC_HYDRAULIC_WATER_AND_PORT_BINDING_PASS',actual_source=actual,
       executable_sha256=H(exe.read_bytes()),contexts=reports,optimization=opt,
       reused_unmodified_caloric_kernel=True,independent_100_digit_caloric_and_binding_read=True,
       component_processes=len(rows),binding_calls_per_process=3,compiler_link_commands=1,
