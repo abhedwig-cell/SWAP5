@@ -13,9 +13,9 @@ from tests.nomacro_science54.current_scope import BASE,blob,git,tree,validate
 def validate_current_energy_dependencies(current,deps):
     validate(current,lambda name:blob('HEAD',name))
     original=blob(BASE,'tests/nomacro_energy52/evidence.py').decode()
-    original=original[original.index('def native_science():'):original.index('\ndef formal_predecessor():')]
+    original=original[original.index('\ndef native_science():\n')+1:original.index('\ndef formal_predecessor():')]
     derived=blob('HEAD','tests/nomacro_science54/preserved_energy.py').decode()
-    derived=derived[derived.index('def native_science():'):]
+    derived=derived[derived.index('\ndef native_science():\n')+1:]
     assert derived.replace("validate_current_energy_dependencies(tree('HEAD'),deps)",
         "validate_dependencies(tree('HEAD'),deps)",1).strip()==original.strip()
     assert len(deps)==39
