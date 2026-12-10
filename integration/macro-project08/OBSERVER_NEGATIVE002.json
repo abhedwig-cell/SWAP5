@@ -1,9 +1,0 @@
-{
-  "source": "2f10c8205aa",
-  "role": "History serialization gate refusal, not a physical or restart-state refusal",
-  "contexts": ["qualification002-O2", "qualification001-O0"],
-  "observation": "Both complete public hot/cold routes and CSV pass; parsed JSON histories are identical, but key insertion order differs after the sorted restart-capsule JSON is parsed",
-  "repair": "Canonical key order for published JSON history; retain exact native/CSV and original refused gate roles. Validate stored per-row cumulative values against independently rebuilt history as well.",
-  "physics_changed": false,
-  "budgets_changed": false
-}
