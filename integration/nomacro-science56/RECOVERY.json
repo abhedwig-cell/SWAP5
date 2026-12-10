@@ -1,7 +1,7 @@
 {
   "work_unit": "SWAP5-NOMACRO-SCIENCE56",
   "branch": "codex/nomacro-science56-soil-phase-binding",
-  "baseline": "e4078262ec6d9497f9c99e9f8268ed78e1a9fd49",
+  "baseline": "33206bed6a5dfee9133dd01490894383ce3cb9c9",
   "local_custody": {
     "data": "0910abf4d55538dee2e00558f3c72a23e1ba7029",
     "ref": "refs/heads/codex/nomacro-science56-binding-local-v2-data",
@@ -47,5 +47,34 @@
   },
   "endpoint_only_predecessor_compiled_source": "e755b01ec16f052670436e80ee409bca7223f4e6",
   "endpoint_only_predecessor_reader": "5a405e6a744167e80aacb22379827b7653d590cd",
-  "do_not_execute_closed_predecessor_owner_on_this_HEAD": true
+  "do_not_execute_closed_predecessor_owner_on_this_HEAD": true,
+  "native_custody": {
+    "data": "4db053a5ae5dbc61d986536d9e9e6534a0c86c96",
+    "ref": "refs/heads/codex/nomacro-science56-native-read-data",
+    "path": "integration/nomacro-science56/RAW/SCIENCE56_NATIVE_INDEPENDENT_QUALIFICATION_V1.zip",
+    "bytes": 50377,
+    "sha256": "e5583081111bd5bde4173804e0b5e5c41470e2842ef63364fda2a5f7283af326",
+    "actual_storage_source": "85605f691f85b7a2724e5cb0797fd685fe71961e",
+    "scientific_actor": "b61005482e45694e37757a5ae1de9d8634c55e11",
+    "original_run_id": 48563336004,
+    "actual_independent_reader": "85605f691f85b7a2724e5cb0797fd685fe71961e",
+    "all_actual_Git_bytes_and_members_read_back": true,
+    "native_four_contexts_qualified": true,
+    "canonical_admitted": false,
+    "whole_SWAP_energy_qualified": false
+  },
+  "native_HTTP_custody": {
+    "data": "0cba5e461573aa75203a7398b87f8159f8ba8076",
+    "ref": "refs/heads/codex/nomacro-science56-native-http-data",
+    "path": "integration/nomacro-science56/RAW/SCIENCE56_NATIVE_ORIGINAL_HTTP_V1.zip",
+    "bytes": 533869,
+    "sha256": "0c42b3df73389fe54dc5475afb238fd392be776c1ff0c70b4843c457b521681f",
+    "scientific_actor": "b61005482e45694e37757a5ae1de9d8634c55e11",
+    "original_run_id": 48563336004,
+    "all_original_HTTP_bytes_and_members_Git_read_back": true,
+    "fresh_independent_read_pending": true
+  },
+  "parent55_code_data": "ac74ba1bcad2dd095d3941af242b336d41dae36e",
+  "parent55_metadata_data": "b5822c0d859fe5c68a25ada6c679c606f5ceb3bb",
+  "next_action": "Finish actual composed source admission, then bind real qualified producer receipts. Generic native coupling qualification does not create physical soil ice or a soil-freezing constitutive relation."
 }
