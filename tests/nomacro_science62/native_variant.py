@@ -1,5 +1,5 @@
 """New actual native provenance owner; literal pure local physical predicates."""
-import hashlib,json,subprocess
+import hashlib,json,struct,subprocess
 from pathlib import Path
 from functools import lru_cache
 from tests.nomacro_science62.read import H,EX,EL,ML,D,dec,state,observation,packet,physical,validate_state,exterior,counterexamples
