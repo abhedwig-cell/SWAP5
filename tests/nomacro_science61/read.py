@@ -153,7 +153,7 @@ def variant(directory,contract,case,roots,build,producer):
      for face in(0,1):
       mismatch=abs(EX(lv['phase_energy_face'][2*face])-EX(v['phase_energy_face'][2*(j+face)]));assert mismatch<=EL/64;maximum['actual_leaf_interface']=max(maximum['actual_leaf_interface'],mismatch)
      aa=a['soil']['children'][j];bb=b['soil']['children'][j];seed=initial['soil']['children'][j]
-     assert abs(aa['exterior']-bb['exterior']-D(lr['net_energy'][0]))<D('1e-24')
+     assert aa['exterior']-bb['exterior']==EX(lv['net_energy'][0])and abs(EX(lv['net_energy'][0])-D(lr['net_energy'][0]))<=EL/16
      le=stock(materials[j],EX(aa['mass']),EX(aa['temperature']))-stock(materials[j],EX(seed['mass']),EX(seed['temperature']))-aa['exterior'];lm=phase(materials[j],EX(aa['mass']),EX(aa['temperature']))[2]-phase(materials[j],EX(seed['mass']),EX(seed['temperature']))[2]-aa['water'];assert abs(le)<=EL and abs(lm)<=ML
      actual_er,actual_mr=map(D,lines[1].split());assert abs(actual_er)<=EL and abs(actual_mr)<=ML and abs(actual_er-le)<=EL/16
      maximum['actual_leaf_local_energy']=max(maximum['actual_leaf_local_energy'],max(abs(D(x))for x in lr['energy_residual']));maximum['actual_leaf_global_energy']=max(maximum['actual_leaf_global_energy'],abs(le))
