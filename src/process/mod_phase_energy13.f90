@@ -32,6 +32,7 @@ module mod_phase_energy13
     real(real64) :: water_column=0, dry_gas_column=0, energy_column=0
   end type
   public :: evaluate_phase_energy13
+  public :: observe_exterior_phase_energy13
 contains
   ! Shape validation is deliberately sequential: Fortran does not guarantee
   ! short-circuit evaluation of logical operands on absent allocatables.
@@ -225,4 +226,42 @@ contains
     if (any(abs(x-real(rounded,real128))>real(limit,real128))) return
     ok=.true.
   end function
+  subroutine observe_exterior_phase_energy13(r,exterior,status)
+    type(phase_energy13_request_t),intent(in)::r
+    real(real128),intent(out)::exterior
+    integer,intent(out)::status
+    type(phase_energy13_result_t)::v
+    real(real128)::value,t
+    integer::i,j,n
+    ! True exterior assembly, never a stock difference or a closing residual.
+    ! The original evaluator owns readiness, all roles and fixed local budgets.
+    exterior=0
+    call evaluate_phase_energy13(r,v);status=v%status
+    if(.not.v%admissible)return
+    n=size(r%t0)
+    value=real(r%conduction(1),real128)-real(r%conduction(n+1),real128)+sum(real(r%heat,real128))
+    do i=1,size(r%phase)
+      if(r%face(i,1)/=0)then
+        t=real(merge(r%boundary_t(i,1),r%t1(1),r%face(i,1)>0),real128)
+        value=value+real(r%face(i,1),real128)*h(i,t)
+      endif
+      if(r%face(i,n+1)/=0)then
+        t=real(merge(r%t1(n),r%boundary_t(i,2),r%face(i,n+1)>0),real128)
+        value=value-real(r%face(i,n+1),real128)*h(i,t)
+      endif
+      do j=1,n
+        value=value+real(r%source_in(i,j),real128)*h(i,real(r%source_t(i,j),real128)) &
+          -real(r%source_out(i,j),real128)*h(i,real(r%t1(j),real128))
+      enddo
+    enddo
+    status=PE_NUMERIC
+    if(.not.ieee_is_finite(value))return
+    exterior=value;status=PE_OK
+  contains
+    real(real128) function h(i,t)result(value)
+      integer,intent(in)::i
+      real(real128),intent(in)::t
+      value=real(r%href(i),real128)+real(r%cp(i),real128)*(t-real(r%tref,real128))
+    end function
+  end subroutine
 end module
