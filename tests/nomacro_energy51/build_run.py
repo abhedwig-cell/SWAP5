@@ -5,7 +5,7 @@ from tests.nomacro_energy51.source import check,git
 H=lambda b:hashlib.sha256(b).hexdigest()
 UNITS={'0.o':'src/process/mod_linear_mixture_sensible_storage.f90','1.o':'src/solver/mod_reference_linear_solver.f90','2.o':'src/process/mod_soil_energy08.f90','3.o':'app/soil_energy08/packet.f90','mod_phase_energy13.o':'src/process/mod_phase_energy13.f90','pure_water31.o':'src/process/mod_pure_water_phase31.f90','open_water33.o':'src/process/mod_open_water_phase33.f90','atmosphere39.o':'src/process/mod_atmosphere_phase_soil39.f90','observer.o':'tests/nomacro_energy43/observer.f90'}
 MODS=['mod_linear_mixture_sensible_storage.mod','mod_reference_linear_solver.mod','mod_soil_energy08.mod','mod_soil_energy08_packet.mod','mod_phase_energy13.mod','mod_pure_water_phase31.mod','mod_open_water_phase33.mod','mod_atmosphere_phase_soil39.mod','mod_open_phase43_observer.mod']
-def build(previous,output):
+def build(previous,output,component=None):
     scope=check();original=(previous/'BUILD.json').read_bytes();prior=json.loads(original)
     compiler=pathlib.Path(shutil.which('gfortran') or 'C:/msys64/ucrt64/bin/gfortran.exe');pin=H(compiler.read_bytes())
     assert prior['compiler_sha256']==pin and prior['optimization']=='O0'
@@ -28,12 +28,20 @@ def build(previous,output):
         (output/(label+'.stdout')).write_bytes(q.stdout);(output/(label+'.stderr')).write_bytes(q.stderr)
         calls.append(dict(argv=list(map(str,args)),returncode=q.returncode,stdout_sha256=H(q.stdout),stderr_sha256=H(q.stderr)))
         meta.update(status='E51_COMPONENT_COMPILE_IN_PROGRESS'if q.returncode==0 else'E51_COMPONENT_BUILD_REFUSAL_UNQUALIFIED',invocations=calls,compiler_executions=len(calls));(output/'BUILD.json').write_text(json.dumps(meta,indent=2)+chr(10));assert q.returncode==0,q.stderr.decode(errors='replace')
-    command([compiler,*flags,'-c',ROOT/sources[0],'-o',output/'partial51.o'],'component')
+    if component is None:
+        command([compiler,*flags,'-c',ROOT/sources[0],'-o',output/'partial51.o'],'component')
+    else:
+        old=json.loads((component/'BUILD.json').read_bytes())
+        assert old['compiler_sha256']==pin and normal(old['flags'])==normal(flags)
+        assert git('cat-file','blob','HEAD:'+sources[0])==git('cat-file','blob',old['actual_source']+':'+sources[0])
+        for name,key in [('partial51.o','objects'),('mod_partial_phase_soil51.mod','produced_interfaces')]:
+            body=(component/name).read_bytes();assert H(body)==old[key][name];(output/name).write_bytes(body)
+        meta['reused_new_component']=dict(actual_build_source=old['actual_source'],original_BUILD_sha256=H((component/'BUILD.json').read_bytes()),object_sha256=H((output/'partial51.o').read_bytes()))
     command([compiler,*flags,'-c',ROOT/sources[1],'-o',output/'driver51.o'],'driver')
     names=[*UNITS,'partial51.o','driver51.o'];exe=output/('partial51.exe'if sys.platform=='win32'else'partial51')
     command([compiler,*flags,*[output/n for n in names],'-o',exe],'link')
     assert git('rev-parse','HEAD').decode().strip()==meta['actual_source']
-    meta.update(status='E51_COMPONENT_LINKED_NOT_QUALIFIED',objects={n:H((output/n).read_bytes())for n in names},executable_sha256=H(exe.read_bytes()))
+    meta.update(status='E51_COMPONENT_LINKED_NOT_QUALIFIED',objects={n:H((output/n).read_bytes())for n in names},produced_interfaces={'mod_partial_phase_soil51.mod':H((output/'mod_partial_phase_soil51.mod').read_bytes())},executable_sha256=H(exe.read_bytes()))
     (output/'BUILD.json').write_text(json.dumps(meta,indent=2)+chr(10));print(meta['status']);return meta
 def run(bundle,output):
     scope=check();meta=json.loads((bundle/'BUILD.json').read_bytes());assert meta['actual_source']==scope['actual_source'];exe=bundle/('partial51.exe'if sys.platform=='win32'else'partial51')
@@ -46,6 +54,6 @@ def run(bundle,output):
     result=dict(status='E51_NEW_COMPONENT_EXECUTED_INDEPENDENT_QUALIFICATION_PENDING'if q.returncode==0 else'E51_ACTUAL_COMPONENT_EXECUTION_FAILURE_UNQUALIFIED',actual_build_source=meta['actual_source'],actual_execution_source=scope['actual_source'],compiler_sha256=meta['compiler_sha256'],returncode=q.returncode,executable_sha256=H(exe.read_bytes()),scenario_sha256=H(raw),request_sha256=H(request),cases=len(cases),actual_reported_cases=sum(s.startswith(b'CASE51 ')for s in q.stdout.splitlines()),new_scalar_probe_processes=1,old_original_periods_executed=0,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
     (output/'EXECUTION.json').write_text(json.dumps(result,indent=2)+chr(10));print(result);assert q.returncode==0,q.stderr.decode(errors='replace');return result
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['build','run']);p.add_argument('--previous',type=pathlib.Path);p.add_argument('--bundle',type=pathlib.Path);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args()
-    if a.action=='build':build(a.previous.resolve(),a.output.resolve())
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['build','run']);p.add_argument('--previous',type=pathlib.Path);p.add_argument('--component',type=pathlib.Path);p.add_argument('--bundle',type=pathlib.Path);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args()
+    if a.action=='build':build(a.previous.resolve(),a.output.resolve(),a.component.resolve()if a.component else None)
     else:run(a.bundle.resolve(),a.output.resolve())

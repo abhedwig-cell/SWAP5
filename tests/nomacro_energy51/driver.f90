@@ -25,8 +25,14 @@ program partial_phase51_controls
  open(newunit=parents,file='SOIL_PARENT.txt',status='new',action='write')
  index=0;call fixture(0,good_proposal,good)
  call save('DIRECT_PHASE.bin',phase)
+ call request_image('DIRECT_INPUT',good)
  call complete_partial_phase_soil51(good_proposal,good,direct,observe)
- if(.not.direct%produced)error stop 'DIRECT_PARTIAL_PHASE51_REFUSAL'
+ if(.not.direct%produced)then
+  call inspect_partial_phase51(good_proposal,status,phase,active,contact,qa,calls)
+  write(*,'(a,4(1x,i0))')'DIRECT_REFUSAL51',status,direct%status,calls,phase%status
+  flush(6)
+  error stop 'DIRECT_PARTIAL_PHASE51_REFUSAL'
+ endif
  call result_image('DIRECT.txt',direct)
  read(*,*)count
  do index=1,count
