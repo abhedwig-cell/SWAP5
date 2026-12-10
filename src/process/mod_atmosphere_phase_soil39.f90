@@ -44,6 +44,7 @@ module mod_atmosphere_phase_soil39
  end interface
  public::atmosphere_phase_soil39_observer_t
  public::trial_atmosphere_phase_soil39
+ public::query_atmosphere_heat39
  contains
  subroutine trial_atmosphere_phase_soil39(r,properties,prior,forcing,k,out,observer)
   type(soil_energy08_request_t),intent(in)::r
@@ -262,5 +263,20 @@ module mod_atmosphere_phase_soil39
   terms(4)=real(f%air_contact_j_m2_K,real128)*(real(f%air_temperature_c,real128)-real(temperature,real128))
   energy=terms(1)+terms(2)-terms(3)+terms(4)
   if(present(parts))parts=terms
+ end subroutine
+ subroutine query_atmosphere_heat39(forcing,temperature,temperature_known,energy,parts,status)
+  type(atmosphere39_forcing_t),intent(in)::forcing
+  real(real64),intent(in)::temperature
+  logical,intent(in)::temperature_known
+  real(real128),intent(out)::energy,parts(4)
+  integer,intent(out)::status
+  real(real128)::value,terms(4)
+  energy=0;parts=0;status=AP39_INPUT
+  if(.not.valid_forcing39(forcing).or..not.temperature_known)return
+  if(.not.ieee_is_finite(temperature).or.temperature<=-273.15d0)return
+  call atmosphere_heat39(forcing,temperature,value,terms)
+  status=AP39_NUMERIC
+  if(any(.not.ieee_is_finite([value,terms])))return
+  energy=value;parts=terms;status=AP39_OK
  end subroutine
 end module
