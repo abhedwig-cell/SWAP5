@@ -2,14 +2,41 @@
   "work_unit": "MACRO-PHASE11",
   "baseline": "b41d3e09f08b03a5a4af2bbd567a2c3b76d9e748",
   "branch": "codex/macro-phase11",
-  "implemented": false,
+  "implemented": true,
   "persisted": true,
-  "tested": false,
-  "qualified": false,
+  "tested": true,
+  "qualified": true,
   "canonically_admitted": false,
   "native_limit_seconds": 20,
   "physics_changes": false,
   "budget_changes": false,
   "recovery": "CONTRACT.md",
-  "next_action": "Implement mapped-input day composition and first boundary route; select one original context O0/O2"
+  "next_action": "Read current source and preserved original raw, selected bounded F-CI and actual C/genuine S/M admission",
+  "preserved": true,
+  "status": "FOUR_CONTEXT_FIRST_DAILY_PHASE_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+  "production_seal": "e44f8953d29e42e32d013302215f7185702fb2b4",
+  "scientific_source": "40bba7010ca7f539feb88a8764d1e4546cb335f4",
+  "scientific_run": 48536699739,
+  "immutable_data": "0712366677ae5f4dfd8f17998660683669dcd738",
+  "four_host_optimization_native_images_exact": true,
+  "all_own_restarts_exact": true,
+  "maximum_native_seconds": 7.470996799995191,
+  "maximum_component_residual_cm": 2.1982131284507822e-15,
+  "first_daily_DVS": [
+    0,
+    0.008620689655172414
+  ],
+  "source_LAI": [
+    0.13,
+    0.13080642559917421
+  ],
+  "source_root_depth_cm": 30,
+  "source_windows_start": [
+    0.002,
+    0.8665,
+    1.0
+  ],
+  "refusal_controls": 36,
+  "full_seasonal_crop_mapping": false,
+  "second_authentic_field_qualified": false
 }
