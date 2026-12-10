@@ -6,7 +6,7 @@ import subprocess
 from tests.nomacro_science53.current_scope import PINS as PAST_PINS
 
 ROOT=Path(__file__).resolve().parents[2]
-BASE='5ca5a454483a906f0616bac389a0f50e91895a28'
+BASE='eb636b3f571a23cd66be190d1a4561c209d49c79'
 SCI='93f342e84d21784d447e4fe643cb1c1c77c49c76'
 FCI='.github/workflows/fci-canonical.yml'
 PUB='tests/nomacro_drainage/frost_publication_scope.py'
@@ -18,6 +18,13 @@ RC1HOOK="if Path('tests/nomacro_science54/verify.py').is_file():\n              
 PHYSICS=['tests/nomacro_science54/audit.py', 'tests/nomacro_science54/newton_wrapper.f90', 'tests/nomacro_science54/newton.py', 'tests/nomacro_science54/retry_wrapper.py', 'tests/nomacro_science54/portable.py', 'tests/nomacro_science54/read.py', 'tests/nomacro_science54/read_retry.py', 'tests/nomacro_science54/NEWTON_SELECTION_V1.json', 'tests/nomacro_science54/RETRY_SELECTION_V1.json', 'tests/nomacro_science54/NATIVE_SELECTION_V1.json', 'tests/nomacro_science54/SELECT_NATIVE54.json', '.github/workflows/nomacro-science54.yml', 'integration/nomacro-science54/ENERGY_CONTRACT.md']
 READERS={"tests/nomacro_science54/read_native.py":"3789034ccd6d0e0dcff819b229d78441c3397610"}
 PINS=list(dict.fromkeys([*PAST_PINS,BASE,SCI,
+    '5ca5a454483a906f0616bac389a0f50e91895a28',
+    '4d8b773e6c7b82dc194c2d8b9bf0473e3cf8cc80',
+    '79461f393789cde840dc981792d165caf1664f43',
+    '5fbe8c283deb179e20ed4efa021be5fef1e824cd',
+    '394348f16678e1729dddfcecae771a3fea68aa87',
+    '02af36148c418631abaf3dff953a5196a2541041',
+    '66171678fbd6e5f900a282b2180ad0d555a2f957',
     '84532cb68148c191015f85653927dd3f20483570',
     'c0d09d8fee99fe2400a56fda7c66e150a1665f42',
     '0e4349eb53d281b643ee886feb001b955d70140a',

@@ -1,7 +1,7 @@
 {
   "work_unit": "SWAP5-NOMACRO-SCIENCE54",
   "branch": "codex/nomacro-science54-state-audit",
-  "baseline": "5ca5a454483a906f0616bac389a0f50e91895a28",
+  "baseline": "eb636b3f571a23cd66be190d1a4561c209d49c79",
   "prospective": "tests/nomacro_science54/PROSPECTIVE_STATE_AUDIT_V1.json",
   "prior_science53_code_PR": 1981,
   "prior_science53_code_M": "d95893ef0e6cc211c4c9d6f443237c8121f21d12",
@@ -40,5 +40,7 @@
   "all_native_Git_raw_member_hashes_verified": true,
   "original_timestep_control": "FACT_DT_FLDECT=3 from literal Hupsel swap.swp; correct original .01/3, never force2. Initial operator assertion544 is preserved as an operator refusal, not model failure.",
   "whole_SWAP_energy_qualified": false,
-  "public_guard_qualified": false
+  "public_guard_qualified": false,
+  "original_native_science_baseline": "5ca5a454483a906f0616bac389a0f50e91895a28",
+  "parallel_ZERO10_preserved_literal": true
 }

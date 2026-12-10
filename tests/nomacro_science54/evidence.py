@@ -7,6 +7,7 @@ import zipfile
 from tests.nomacro_science54.current_scope import BASE,SCI,blob,git,tree
 
 H=lambda b:hashlib.sha256(b).hexdigest()
+LEGACY_BASE='5ca5a454483a906f0616bac389a0f50e91895a28'
 CODE='84532cb68148c191015f85653927dd3f20483570'
 META='c0d09d8fee99fe2400a56fda7c66e150a1665f42'
 
@@ -28,7 +29,7 @@ def predecessor():
         '195de3ecf28bb490db015dd1b7fa6aae77d28811ff346772efb2cd859a9e77d6')
     a=cm['actual_admission'];ma=mm['actual_metadata']
     assert a['M']==ma['P']==mm['original_admitted_code_M']
-    assert ma['M']==BASE and mm['code_custody_data']==CODE
+    assert ma['M']==LEGACY_BASE and mm['code_custody_data']==CODE
     reports=[];scopes=[]
     for label in ['C','S','M']:
         actor=a[label]
@@ -49,7 +50,7 @@ def predecessor():
         for label in ['S','M']:
             assert git('show','-s','--format=%P',actors[label]).decode().split()==[actors['P'],actors['C']]
         assert actors['premerge_guard_observed_zero_exit_before_separate_merge_call']
-    changed=set(git('diff','--name-only',a['M'],BASE).decode().splitlines())
+    changed=set(git('diff','--name-only',a['M'],LEGACY_BASE).decode().splitlines())
     assert changed=={'integration/nomacro-science53/'+n for n in ['STATUS.json','RECOVERY.json','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json']}
     for label,name in [('S','PR_SOURCE_HTTP.zip'),('M','CANONICAL_SOURCE_HTTP.zip')]:
         z=zipfile.ZipFile(io.BytesIO(code.read('audit/'+name)));assert z.testzip() is None
@@ -109,7 +110,7 @@ def native_science():
             names={n for n in z.namelist() if not n.endswith('/')}
             for name in names:z.read(name)
             sources={n.removeprefix('SOURCE_SNAPSHOT/') for n in names if n.startswith('SOURCE_SNAPSHOT/')}
-            assert sources==set(git('diff','--name-only',BASE,SCI).decode().splitlines())
+            assert sources==set(git('diff','--name-only',LEGACY_BASE,SCI).decode().splitlines())
             for name in sources:assert z.read('SOURCE_SNAPSHOT/'+name)==blob(SCI,name)
             build=json.loads(z.read('composition/BUILD.json'))
             result=json.loads(z.read('composition/RESULT.json'))
@@ -140,4 +141,71 @@ def native_science():
         accepted_original_model_intervals=0,whole_private_rollback_qualified=False,
         whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',
         compiler_executions=0,model_executions=0,excluded_pair_actual_selections=0)
+
+
+def parallel_admission():
+    """Preserve actual accepted ZERO10, without executing its closed owner."""
+    data='4d8b773e6c7b82dc194c2d8b9bf0473e3cf8cc80'
+    path='integration/macro-zero10/ADMISSION_003.zip'
+    pin='648a144ff13f1b6fa9969151f7486fa394db90a6ff0c4bafffcd48fce0668dfe'
+    raw=blob(data,path);assert H(raw)==pin
+    z=zipfile.ZipFile(io.BytesIO(raw));assert z.testzip() is None
+    manifest=json.loads(z.read('manifest.json'))
+    for row in manifest['files']:
+        body=z.read(row['path']);assert len(body)==row['bytes'] and H(body)==row['sha256']
+    assert manifest['implementation_PR']==1983
+    assert manifest['C']=='02af36148c418631abaf3dff953a5196a2541041'
+    assert manifest['S']=='394348f16678e1729dddfcecae771a3fea68aa87'
+    assert manifest['M']=='5fbe8c283deb179e20ed4efa021be5fef1e824cd'
+    reports=[]
+    for label,name,commit_name in [('C','C2_CURRENT.json','C2_COMMIT.bin'),
+                                  ('S','S2_CURRENT.json','S2_API.commit'),
+                                  ('M','M_CURRENT.json','M_API.commit')]:
+        actor=manifest[label];report=json.loads(z.read(name))
+        assert report['actual_head']==report['source']['actual_head']==actor
+        assert report['actual_tree']==git('rev-parse',actor+'^{tree}').decode().strip()
+        assert z.read(commit_name)==git('cat-file','commit',actor)
+        normalized=copy.deepcopy(report);normalized.pop('actual_head');normalized['source'].pop('actual_head')
+        reports.append(normalized)
+    assert reports[0]==reports[1]==reports[2]
+    for name in ('C2_FCI_ARTIFACT.zip','M_FCI_ARTIFACT.zip'):
+        with zipfile.ZipFile(io.BytesIO(z.read(name))) as inner:
+            assert inner.testzip() is None
+            names=[n for n in inner.namelist() if n.endswith('macro-zero10.json')]
+            assert len(names)==1
+            report=json.loads(inner.read(names[0]));assert report['native_calls']==report['compiler_calls']==0
+            assert report['SOURCE_BOUND_FIRST_WINDOW_ZERO_UPTAKE_QUALIFIED']
+            assert not report['FULL_SEASONAL_CROP_MAPPING'] and not report['SECOND_AUTHENTIC_FIELD_QUALIFIED']
+    changes=set(git('diff','--name-only',manifest['M'],BASE).decode().splitlines())
+    assert changes=={'docs/science/MACRO_V5_ACTIVE_CROP09.md','docs/status-a/CURRENT_ARCHITECTURE.md',
+        'docs/status-a/CURRENT_STATUS.md','docs/status-a/TRACEABILITY.md',
+        'integration/macro-zero10/ADMISSION_CUSTODY.json','integration/macro-zero10/COVERAGE.md',
+        'integration/macro-zero10/RECOVERY.md','integration/macro-zero10/STATUS.json'}
+    rawdata='79461f393789cde840dc981792d165caf1664f43'
+    rawpath='integration/macro-zero10/RAW_002.zip'
+    rawpin='06f5b7bc3ba3db18c0a23e327b2a7eda51b86366a6b12c816eee3ea50df78194'
+    body=blob(rawdata,rawpath);assert H(body)==rawpin
+    with zipfile.ZipFile(io.BytesIO(body)) as original:
+        assert original.testzip() is None
+        m=json.loads(original.read('manifest.json'));seen=set()
+        for row in m['files']+m['source_bytes']:
+            if row['member'] not in seen:
+                b=original.read(row['member']);assert len(b)==row['bytes'] and H(b)==row['sha256']
+                seen.add(row['member'])
+        assert len(m['files'])==605 and len(m['source_bytes'])==3600 and len(seen)==776
+    science=reports[2]['science']
+    assert science['data_commit']==rawdata and science['archive_sha256']==rawpin
+    assert science['four_host_optimization_native_images_exact'] and science['all_own_restarts_exact']
+    assert not science['field_qualified'] and not science['seasonal_qualified']
+    assert science['native_calls']==science['compiler_calls']==0
+    return dict(status='ACTUAL_CLOSED_ZERO10_CODE_C_S_M_ORIGINAL_HTTP_AND_ALL_RAW_SOURCE_ROLES_PRESERVED',
+        current_canonical_baseline=BASE,admission_data=data,admission_path=path,admission_sha256=pin,
+        actual_code_actors={k:manifest[k]for k in ('C','S','M')},
+        original_raw_data=rawdata,original_raw_path=rawpath,original_raw_sha256=rawpin,
+        all_605_raw_and_3600_source_roles_preserved=True,
+        all_actual_code_reports_equal=True,only_eight_observed_metadata_and_docs_changes_after_code_M=True,
+        source_bound_first_window_zero_uptake_qualified=True,
+        full_seasonal_crop_mapping=False,second_authentic_field_qualified=False,
+        old_closed_owner_executed=False,old_owner_HEAD_projected=False,
+        native_calls=0,compiler_calls=0)
 

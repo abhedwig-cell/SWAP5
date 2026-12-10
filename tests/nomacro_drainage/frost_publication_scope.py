@@ -12,6 +12,12 @@ def unchanged():
         spec=importlib.util.spec_from_file_location('science54_actual_current_scope',path)
         owner=importlib.util.module_from_spec(spec);spec.loader.exec_module(owner)
         return owner.publication_dependencies_unchanged()
+    if (Path(__file__).resolve().parents[2]/'tests/macro_zero10/verify.py').exists():
+        import importlib.util
+        path=Path(__file__).resolve().parents[2]/'tests/macro_zero10/verify.py'
+        spec=importlib.util.spec_from_file_location('macro_zero10_current_scope',path)
+        owner=importlib.util.module_from_spec(spec);spec.loader.exec_module(owner)
+        return owner.publication_dependencies_unchanged()
     if (Path(__file__).resolve().parents[2]/'tests/nomacro_science53/verify.py').exists():
         import importlib.util
         path=Path(__file__).resolve().parents[2]/'tests/nomacro_science53/verify.py'
