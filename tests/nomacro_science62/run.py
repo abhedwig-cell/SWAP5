@@ -38,11 +38,11 @@ def run(output,opt,reuse=None):
   for name in UNITS:assert old['source_sha256'][name]==H((ROOT/name).read_bytes())
   for name,pin in {**old['objects'],**old['modules']}.items():assert H((reuse/name).read_bytes())==pin
   commands=[[str(compiler),*flags,'-I'+str(reuse),'-c',str(driver),'-o',str(output/'driver62.o')],[str(compiler),*flags,*[str(reuse/(Path(n).stem+'.o'))for n in UNITS],str(output/'driver62.o'),'-o',str(exe)]];reused=dict(resource=str(reuse),actual_module_compilation_source=old['actual_source'],objects=old['objects'],interfaces=old['modules'],unchanged_module_sources_exact=True)
- else:commands=[[str(compiler),*flags,*[str(snapshots/Path(n).name)for n in UNITS],str(driver),'-o',str(exe)]]
+ else:commands=[[str(compiler),*flags,'-c',*[str(snapshots/Path(n).name)for n in UNITS],str(driver)],[str(compiler),*flags,*[str(output/(Path(n).stem+'.o'))for n in UNITS],str(output/'driver62.o'),'-o',str(exe)]]
  invocations=[];start=time.monotonic();build=dict(actual_source=actor,optimization=opt,compiler_sha256=H(compiler.read_bytes()),source_sha256={n:H((ROOT/n).read_bytes())for n in UNITS},driver_generator_sha256=H((ROOT/'tests/nomacro_science62/driver62.py').read_bytes()),driver_sha256=H(driver.read_bytes()),contract_canonical_sha256=H(contract),prospective_data=DATA,reused_module_products=reused,invocations=invocations,model_executions=0,qualified=False,whole_SWAP_energy_qualified=False)
  for i,command in enumerate(commands):
   p=subprocess.run(command,cwd=output,env=environment,capture_output=True,timeout=120);(output/f'compile-{i}.stdout').write_bytes(p.stdout);(output/f'compile-{i}.stderr').write_bytes(p.stderr);invocations.append(dict(argv=command,returncode=p.returncode,stdout_sha256=H(p.stdout),stderr_sha256=H(p.stderr)));(output/'BUILD.json').write_text(json.dumps(build,indent=2));assert p.returncode==0,p.stderr.decode(errors='replace')
- executions=[];cases=[]
+ build['produced_objects']={p.name:H(p.read_bytes())for p in output.glob('*.o')};build['produced_interfaces']={p.name:H(p.read_bytes())for p in output.glob('*.mod')};(output/'BUILD.json').write_text(json.dumps(build,indent=2));executions=[];cases=[]
  for case in fixture['cases']:
   folder=output/('N'+str(case['cells']));binding=prepare(folder,case,H(contract))
   for mode in ['hot','cold']:

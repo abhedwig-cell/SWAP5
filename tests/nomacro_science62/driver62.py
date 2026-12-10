@@ -81,6 +81,8 @@ else
  call export_profile_gas62(c,s,after,status);if(status/=0.or.any(after/=words))error stop 'own cold import unequal'
  deallocate(words)
 endif
+call export_profile_gas62(c,s,after,status);if(status/=0)error stop 'after initial controls export refused'
+call save_words('after-initial-controls.bin',after)
 allocate(f%water0(n),f%water1(n),f%theta0(n),f%theta1(n),f%face(2,n+1),f%source_in(2,n), &
  f%source_out(2,n),f%source_t(2,n),f%source_known(2,n),f%conductance(n-1),f%heat(n),f%heat_known(n))
 f%known=.true.;f%conductance_known=.true.;f%owner='EXPLICIT_ORIGINAL_PRESCRIBED_OR_SYNTHETIC_GAS62';f%context=trim(identity)
@@ -147,7 +149,9 @@ do i=1,2
     endif
    endif
    call export_profile_gas62(c,candidate,words,code);if(code==0.or.size(words)/=0)error stop 'rejected candidate exported'
+   call save_words(trim(label)//'-rejected-candidate.bin',words)
    call export_profile_gas62(c,s,after,code);if(code/=0.or.any(after/=before))error stop 'rejection mutated accepted full native'
+   call save_words(trim(label)//'-after.bin',after)
    write(logunit,*)'REAL_TRIAL_REFUSAL',i,which,status,iterations,attempts,evaluations
   enddo
   do which=1,12
@@ -169,9 +173,12 @@ do i=1,2
     at=26+9*(n-1);corrupt(at)=transfer(initial%temperature(n)+5d0,corrupt(at))
    case(12);corrupt(24:25)=transfer(.001_real128,corrupt(24:25))
    end select
-   call import_profile_gas62(c,corrupt,s,status);if(status/=PG62_NATIVE)error stop 'corrupt full native accepted'
+   write(label,'(a,a,i0)')trim(stem),'-native-',which
+   call save_words(trim(label)//'-input.bin',corrupt)
+   call import_profile_gas62(c,corrupt,s,status);code=status;if(status/=PG62_NATIVE)error stop 'corrupt full native accepted'
    call export_profile_gas62(c,s,after,status);if(status/=0.or.any(after/=before))error stop 'native refusal mutated accepted full state'
-   write(logunit,*)'NATIVE_REFUSAL',i,which
+   call save_words(trim(label)//'-after.bin',after)
+   write(logunit,*)'NATIVE_REFUSAL',i,which,code
   enddo
  endif
  call trial_profile_gas62(c,s,f,policy,trial);call observe(trim(stem)//'-retry',trial,candidate)
@@ -179,12 +186,14 @@ do i=1,2
  call save_words(trim(stem)//'-candidate.bin',words)
  scratch=s;call import_profile_gas62(c,words,scratch,status);if(status/=0)error stop 'candidate full positive import refused'
  call export_profile_gas62(c,scratch,after,status);if(status/=0.or.any(after/=words))error stop 'candidate full import unequal'
+ call save_words(trim(stem)//'-imported.bin',after)
  call commit_profile_gas62(c,s,trial,status);if(status/=0)error stop 'valid atomic commit refused'
  call export_profile_gas62(c,s,after,status);if(status/=0.or.any(after/=words))error stop 'atomic commit differs'
  call save_words(trim(stem)//'-committed.bin',after)
- call commit_profile_gas62(c,s,trial,status);if(status/=PG62_STATE)error stop 'stale commit accepted'
+ call commit_profile_gas62(c,s,trial,status);code=status;if(status/=PG62_STATE)error stop 'stale commit accepted'
  call export_profile_gas62(c,s,after,status);if(status/=0.or.any(after/=words))error stop 'stale commit mutated accepted full state'
- write(logunit,*)'STALE_COMMIT_REFUSED',i
+ call save_words(trim(stem)//'-stale-after.bin',after)
+ write(logunit,*)'STALE_COMMIT_REFUSED',i,code
  if(i==1)call save_words('checkpoint.bin',words)
 enddo
 close(u);close(logunit);call save_words('final.bin',words)
