@@ -52,4 +52,4 @@ def run(bundle,output,restart=None):
  if not restart:
   body=Path(str(prefix)+'-boundary.bin').read_bytes();boundary=read_inventory(body,data['typed']);checkpoint={**record,'native_sha256':H(body),'rows':[r for r in record['rows']if r['t1']<=1],'stocks_end_cm':boundary['stocks_cm']};valid_history(checkpoint,meta,data,boundary,body)
   with zipfile.ZipFile(output/'accepted-boundary.zip','x',compression=zipfile.ZIP_DEFLATED)as z:z.writestr('native.bin',body);z.writestr('record.json',json.dumps(checkpoint,sort_keys=True))
- atomic_json(output/'accepted-history.json',record);result.update(status='FIRST_SOURCE_CROP_PHASE_COMPLETED',complete=True,initial=initial,final=final,next_phase=record['next_phase']);atomic_json(output/'RESULT.json',result);return 0
+ atomic_json(output/'accepted-history.json',json.loads(json.dumps(record,sort_keys=True)));result.update(status='FIRST_SOURCE_CROP_PHASE_COMPLETED',complete=True,initial=initial,final=final,next_phase=record['next_phase']);atomic_json(output/'RESULT.json',result);return 0
