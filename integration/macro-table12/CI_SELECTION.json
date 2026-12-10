@@ -6,5 +6,11 @@
   "native_limit_seconds": 20,
   "physics_changes": false,
   "budget_changes": false,
-  "not_selected": ["new long prefix", "full season", "additional fields", "parameter/date search"]
+  "not_selected": [
+    "new long prefix",
+    "full season",
+    "additional fields",
+    "parameter/date search"
+  ],
+  "portable_retry_reason": "Initial Ubuntu route refused before compile/native due only JSON metadata CRLF/LF; binary/source comparison remains byte-exact"
 }
