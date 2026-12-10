@@ -26,7 +26,7 @@ def main(provider,output):
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         body=z.read('SWAP/temperature.f90')
     text=body.decode('cp1252');lines=text.splitlines()
-    numerical=text[text.index('      subroutine temperature_numeric'):text.index('      subroutine DeVries')]
+    numerical=text[text.index('   subroutine temperature_numeric(task)'):text.index('      subroutine DeVries')]
     selected={
       'midpoint_water_material':'theave(1:numnod) = 0.5d0 * (theta(1:numnod) + thetm1(1:numnod))',
       'original_material_call':'call DeVries(2, theave, heacap, heacnd)',
