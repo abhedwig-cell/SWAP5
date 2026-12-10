@@ -46,6 +46,7 @@ module mod_closed_soil_freezing57
   real(real64)::t0=0,t1=0,heat=0
  end type
  type,public::soil_freezing57_trial_t
+  private
   integer::status=SF57_INPUT,root_iterations=0,parent_status=PE_INPUT
   logical::candidate_available=.false.,whole_swap_energy_qualified=.false.
   type(soil_freezing57_state_t)::before,candidate
@@ -56,6 +57,7 @@ module mod_closed_soil_freezing57
  end type
  public::create_soil_freezing57,seed_soil_freezing57,trial_soil_freezing57,commit_soil_freezing57
  public::partition_soil_freezing57,inspect_soil_freezing57,export_soil_freezing57,import_soil_freezing57
+ public::inspect_trial_soil_freezing57
 contains
  subroutine create_soil_freezing57(p,initial,identity,c,status)
   type(soil_freezing57_parameters_t),intent(in)::p
@@ -196,7 +198,7 @@ contains
   type(hydraulic_inventory56_t)::h
   type(soil_phase_binding56_result_t)::binding
   real(real128)::target,u,ulo,uhi,residual
-  real(real64)::lo,hi,t,previous,unused,liquid,ice,total
+  real(real64)::lo,hi,t,previous,liquid,ice,total
   real(real128)::threshold
   integer::j,status
   out=soil_freezing57_trial_t();out%status=SF57_STATE
@@ -252,6 +254,19 @@ contains
   same=same.and.a%context==b%context.and.a%generation==b%generation.and.a%time==b%time &
    .and.a%temperature==b%temperature.and.a%heat_exterior==b%heat_exterior
  end function
+ subroutine inspect_trial_soil_freezing57(trial,status,available,iterations,parent,residual,candidate,hydraulic,phase,binding)
+  type(soil_freezing57_trial_t),intent(in)::trial
+  integer,intent(out)::status,iterations,parent
+  logical,intent(out)::available
+  real(real128),intent(out)::residual
+  type(soil_freezing57_state_t),intent(out)::candidate
+  type(hydraulic_inventory56_t),intent(out)::hydraulic
+  type(soil_phase_observation56_t),intent(out)::phase
+  type(soil_phase_binding56_result_t),intent(out)::binding
+  status=trial%status;available=trial%candidate_available;iterations=trial%root_iterations
+  parent=trial%parent_status;residual=trial%fixed_origin_residual;candidate=trial%candidate
+  hydraulic=trial%hydraulic;phase=trial%phase;binding=trial%binding
+ end subroutine
  subroutine commit_soil_freezing57(c,s,trial,status)
   type(soil_freezing57_context_t),intent(in)::c
   type(soil_freezing57_state_t),intent(inout)::s
