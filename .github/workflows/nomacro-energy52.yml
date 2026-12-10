@@ -1,0 +1,65 @@
+name: Nonmacro Energy52 terminal transition component and fixed-origin owner
+on:
+  push:
+    branches: [codex/nomacro-energy52-terminal-transition]
+    paths: [tests/nomacro_energy52/SELECT_NATIVE52.json]
+permissions:
+  contents: read
+concurrency:
+  group: energy52-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /reference/
+            /tests/
+            /integration/nomacro-energy52/
+            /.github/workflows/nomacro-energy52.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Native compiler availability
+        shell: bash
+        run: gfortran --version
+      - name: Exact retained compiler products and genuine original source actors
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 53e0f6b2f871a3cdbf2961ebefab2ea743e64009 b0723e759cd7ce0b08be4061aa015a1caace2ab3 2213abea6633fb591f7e2745def1695195586879 e0536290049a9f48ed593585dab9820666b4675c 06ca21e6279092c55aa0e3b7690be01d2e8fa919 bce38ccbc1e49a6ef771f0fb1e7afea2981d3c60
+      - name: Current terminal component and shared-origin owner with full native cold refusal proof
+        shell: bash
+        run: python -B tests/nomacro_energy52/portable.py --opt ${{ matrix.opt }} --output "${{ runner.temp }}/energy52"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ENERGY52-${{ matrix.os }}-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/energy52/SOURCE.json
+            ${{ runner.temp }}/energy52/SOURCE_SNAPSHOT
+            ${{ runner.temp }}/energy52/RESULT.json
+            ${{ runner.temp }}/energy52/retained/PRODUCT_CUSTODY.json
+            ${{ runner.temp }}/energy52/physics
+            ${{ runner.temp }}/energy52/component
+            ${{ runner.temp }}/energy52/COMPONENT_INDEPENDENT.json
+            ${{ runner.temp }}/energy52/owned
+            ${{ runner.temp }}/energy52/OWNED_INDEPENDENT.json
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error
