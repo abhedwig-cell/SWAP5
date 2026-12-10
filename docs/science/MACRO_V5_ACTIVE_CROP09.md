@@ -33,3 +33,16 @@ Build explicitly with `--build-only --input <project.json> --output <external-bu
 The deterministic source-project factory is `tests/macro_crop09/fixture.py`; the bounded executable qualification is `tests/macro_crop09/qualify.py`. Its fixture reads exact retained original source and material bytes. It is a qualification example of the one original field context, not an independent field dataset.
 
 Contract, current status and custody are recorded in `integration/macro-crop09/CONTRACT.md`, `STATUS.json` and `RAW_CUSTODY.json`. Historical complete Andelst qualification remains in `integration/macro-release06/STATUS.json` and the [public original project](MACRO_V5_PUBLIC_PROJECT06.md); the earlier inactive-root normalized project route remains separately bounded at `integration/macro-project08/STATUS.json` and [source project08](MACRO_V5_SOURCE_PROJECT08.md).
+
+MACRO-TABLE12 separately qualifies the first original LAITB/RDTB knot crossing
+between day62and63 (DVS0.5345), using the unaltered original project-route native
+seed at62 and own continuation/restart to63.002. LAI rises from0.17999838714880168
+to0.20477142391417144 and RD from30to30.907263301160526cm; actual accepted uptake
+extends into cell31 while remaining exactly zero outside declared support.
+Windows/Ubuntu O0/O2 and same-host original reference and own restart pass.
+The strict archival Windows/Ubuntu native-byte refusal remains explicit; no
+cross-host serialization tolerance is introduced. PR1995 admits the bounded
+scope at21d9022d4984. See integration/macro-table12/{CONTRACT,COVERAGE,RECOVERY}.md
+and STATUS.json for actual source/raw/genuine-merge/canonical custody. This does
+not qualify a newly executed normalized public prefix to63, later knots,
+anthesis, harvest, rotation, a full season or another field.
