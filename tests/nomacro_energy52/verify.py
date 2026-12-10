@@ -8,7 +8,7 @@ from tests.nomacro_energy50.evidence import native_science as unchanged_persiste
 from tests.nomacro_energy49.evidence import native_science as unchanged_internal_receiver_science
 from tests.nomacro_energy48.evidence import native_science as unchanged_phase_bare_science
 from tests.nomacro_energy47.evidence import verify as unchanged_warm_bare_science
-SEAL='fd8cd6dd2012beec778a0fd678659fc306604302'
+SEAL='52f690348a2ec35da8c0b695550650d6aba1ab67'
 META={'integration/nomacro-energy52/'+n for n in ['STATUS.json','RECOVERY.json','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json']}
 def sealed():
  old,current=tree(SEAL),tree('HEAD');assert set(old)-META==set(current)-META
