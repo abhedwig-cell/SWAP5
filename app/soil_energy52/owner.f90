@@ -192,7 +192,7 @@ module mod_transition52_owner
   real(real64),intent(in)::k,clock,dt
   integer,intent(in)::mode
   type(transition52_trial_t),intent(out)::out
-  procedure(transition52_soil_observer_t),optional::soil_observer
+  procedure(partial51_soil_observer_t),optional::soil_observer
   procedure(phase52_observer_t),optional::phase_observer
   type(partial_phase51_proposal_t)::proposal
   type(partial_phase51_result_t)::heat
