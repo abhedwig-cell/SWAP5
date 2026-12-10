@@ -2,14 +2,14 @@
 import argparse,hashlib,io,json,os,pathlib,subprocess,sys,zipfile
 ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tests.nomacro_energy51.source import check,git
-from tests.nomacro_energy51.read_http import SCI,RUN
+from tests.nomacro_energy51.read_http import SCI,RUN,DATA
 H=lambda b:hashlib.sha256(b).hexdigest();ENC=lambda o:(json.dumps(o,indent=2)+chr(10)).encode()
 PATH='integration/nomacro-energy51/RAW/ENERGY51_NATIVE_RAW_V1.zip';REF='refs/heads/codex/nomacro-energy51-native-data'
 LOCAL='d7a6513025bf177bb14ce2bcef4fb6c55919fe82'
 def retain(http,local,owned_o2,output):
     scope=check();actor=scope['actual_source'];assert not output.exists();output.mkdir()
     api=json.loads((http/'API.json').read_bytes());closure=json.loads((http/'NATIVE4_CLOSURE_V1.json').read_bytes());assert closure['scientific_actor']==SCI and closure['run_id']==RUN and closure['native_four_contexts_qualified']
-    inventory={};bodies={};originals={};readers=set();actors={actor,SCI,LOCAL,closure['actual_closure_source']}
+    inventory={};bodies={};originals={};readers=set();actors={actor,SCI,LOCAL,DATA,'8539a2462579f317f682fd06612713daddde7133',closure['actual_closure_source']}
     for a in api['artifacts']:
         body=(http/f'{a["id"]}.zip').read_bytes();assert len(body)==a['size_in_bytes']and H(body)==a['digest'][7:];originals[f'original-http/{a["id"]}.zip']=body
         with zipfile.ZipFile(io.BytesIO(body))as z:
