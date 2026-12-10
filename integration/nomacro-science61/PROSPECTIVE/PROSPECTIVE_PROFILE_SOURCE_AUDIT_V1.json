@@ -1,0 +1,49 @@
+{
+  "actual_code60_M": "44eeb87b9c3080344f82eece74d479e4a71d09a4",
+  "role": "Read actual source only; canonical60 CI and metadata still pending. No changed source, new compile or model output.",
+  "files": {
+    "src/process/mod_open_soil_energy58.f90": {
+      "bytes": 18813,
+      "sha256": "0c32ebcb4661eda65f72d06fd07c47e9e94ec872ef622d89613da36183676d8a"
+    },
+    "src/process/mod_coupled_soil_energy59.f90": {
+      "bytes": 22649,
+      "sha256": "0b605b7073d0722b838a4196d84150984d7f4c32d3e008e4e03f2e6c3fc2dd8b"
+    },
+    "src/process/mod_surface_frozen_energy60.f90": {
+      "bytes": 31044,
+      "sha256": "d606b2b89c40399a3dd869ecfd8424f37f088b9615ebb8fc6afcd4ddc98bbc80"
+    },
+    "src/process/mod_phase_energy13.f90": {
+      "bytes": 14979,
+      "sha256": "0fd6b84678fbf6c3205703a4e705e649851d8c26c3aa1d8ff9fa665ee88ea479"
+    },
+    "src/process/mod_open_water_phase33.f90": {
+      "bytes": 9305,
+      "sha256": "59e59d4659ae32fd5257b501be742b062cad4e052e441d564aba6e86780a9b05"
+    },
+    "src/process/mod_atmosphere_phase_soil39.f90": {
+      "bytes": 14344,
+      "sha256": "3c2232cf86379da10fef05b4804226380e70c9e5809b5f52090727e8f12f9ad4"
+    },
+    "app/hybrid_water/thermal_carriers.py": {
+      "bytes": 5773,
+      "sha256": "be3b10677406d17f300c0c4d4a39aed67982f91ec654dddb486c2c7d7e9c0e8c"
+    },
+    "tests/nomacro_science60/physics.py": {
+      "bytes": 6839,
+      "sha256": "05439add6f7c229ef04b4ee5e138a88b4964792f868df41e6df7d67b1b01ffc1"
+    }
+  },
+  "findings": [
+    "Actual59 fixes soil(2), temperature(2), two child contexts and63-word native; actual60 fixes the same two cells and86-word parent. These are explicit bounded interfaces, not an arbitrary project.nodes profile.",
+    "Original accepted-carrier reader explicitly uses project.nodes and N+1 signed common faces. A two-cell thermal benchmark does not establish a general actual-water profile thermal owner.",
+    "Existing58 provides an opaque one-cell physical phase/stock/trial/native owner. Existing E13 supplies N-cell caloric inventories, transport, true outer advective enthalpy and fixed budgets. Existing E33/E39 surface and atmosphere bodies can remain literal.",
+    "Generalizing spatial ownership first does not establish pressure-driven frozen hydraulic feedback or authentic field equivalence. No unknown water/gas donor is inferred from temperatures or a closing balance."
+  ],
+  "old_closed_owners_executed": false,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}

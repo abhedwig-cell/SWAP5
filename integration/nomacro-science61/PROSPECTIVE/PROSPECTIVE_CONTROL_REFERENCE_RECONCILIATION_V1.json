@@ -1,0 +1,15 @@
+{
+  "role": "Original prospective control-reference mismatch retained; all three general-profile roots reused unchanged. No producer, forcing, physical budget, root result or material changed.",
+  "original_refusal_method": "EVALUATE_PROSPECTIVE61.py",
+  "original_refusal_record": "PROSPECTIVE_PROFILE_MATHEMATICAL_REFUSAL_V1.json",
+  "cause": "Historical prospective60 observer used binary64 273.15 in Kelvin conversion; actual E39 and independently qualified native60 observer use exact real128/decimal273.15. An exact1e-70 comparison between those two distinct mathematical laws was inappropriate. This is not a Fortran defect or failed native producer.",
+  "correct_actual_control_source": "c9f5bf4e511df6c7e78e797643d73d88f3345b51",
+  "correct_actual_control_path": "tests/nomacro_science60/physics.py",
+  "correct_actual_control_sha256": "05439add6f7c229ef04b4ee5e138a88b4964792f868df41e6df7d67b1b01ffc1",
+  "unchanged_exact_mathematical_comparison_limit": "1e-70",
+  "maximum_absolute_difference": "0",
+  "original_math_cases_rerun": 0,
+  "new_pure_control_root_intervals": 5,
+  "Fortran_producer_executed": false,
+  "whole_SWAP_energy_qualified": false
+}

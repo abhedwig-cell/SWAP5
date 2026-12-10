@@ -1,0 +1,98 @@
+{
+  "role": "Explicit spatial generalization of pure observer equations only, no Fortran producer or old source owner executed.",
+  "original_source": "44eeb87b9c3080344f82eece74d479e4a71d09a4",
+  "original_path": "tests/nomacro_science60/physics.py",
+  "original_sha256": "05439add6f7c229ef04b4ee5e138a88b4964792f868df41e6df7d67b1b01ffc1",
+  "replacements": [
+    {
+      "before": "def ideal_sequence(contract,properties):",
+      "after": "def ideal_sequence(contract,case):",
+      "count": 1
+    },
+    {
+      "before": "p=contract['material'];init=contract['initial_soil']",
+      "after": "p=case['material'][0];init=case['initial_soil'];ncells=case['cells'];assert ncells==len(case['material'])",
+      "count": 1
+    },
+    {
+      "before": "forcing=contract['soil_forcing']",
+      "after": "forcing=case['soil_forcing']",
+      "count": 1
+    },
+    {
+      "before": "def partition(mass,t):",
+      "after": "def partition(mass,t,j):\n  p=case['material'][j]",
+      "count": 1
+    },
+    {
+      "before": "def stock(mass,t):\n  l,i,_=partition(mass,t);",
+      "after": "def stock(mass,t,j):\n  p=case['material'][j]\n  l,i,_=partition(mass,t,j);",
+      "count": 1
+    },
+    {
+      "before": "G=properties['surface_conductance'];G12=properties['soil_conductance'];retention=properties['retention']",
+      "after": "G=contract['surface_conductance_W_m2_K'];conductance=case['interior_conductance_W_m2_K'];retention=contract['retention']",
+      "count": 1
+    },
+    {
+      "before": "range(2)",
+      "after": "range(ncells)",
+      "count": 11
+    },
+    {
+      "before": "stock(mass[j],tsoil[j])",
+      "after": "stock(mass[j],tsoil[j],j)",
+      "count": 1
+    },
+    {
+      "before": "partition(mass[j],tsoil[j])",
+      "after": "partition(mass[j],tsoil[j],j)",
+      "count": 1
+    },
+    {
+      "before": "soil_cumulative=[d(0),d(0)]",
+      "after": "soil_cumulative=[d(0)]*ncells",
+      "count": 1
+    },
+    {
+      "before": "def evaluate(x,t1,t2):\n   ts=[t1,t2]",
+      "after": "def evaluate(x,*ts):\n   t1=ts[0]",
+      "count": 1
+    },
+    {
+      "before": "contact=d(G)*dt*(used-t1);q12=d(soil['face'][1]);qb=d(soil['face'][2]);cp=d(p['water_cp'])\n   adv=[q*cp*(used if q>0 else t1),q12*cp*(t1 if q12>0 else t2),qb*cp*(t2 if qb>0 else d(soil['bottom_T']))]\n   cond=d(G12)*dt*(t1-t2)\n   net=[d(soil['heat'][j])+adv[j]-adv[j+1]+cp*(d(soil['source_in'][j])*d(soil['source_T'][j])-d(soil['source_out'][j])*ts[j])+(contact-cond if j==0 else cond)for j in range(ncells)]\n   newmass=[mass[j]+([q,q12][j]-[q12,qb][j])+d(soil['source_in'][j])-d(soil['source_out'][j])for j in range(ncells)]",
+      "after": "contact=d(G)*dt*(used-t1);cp=d(p['water_cp']);faces=[q,*map(d,soil['face'][1:])];assert len(faces)==ncells+1\n   adv=[]\n   for face,amount in enumerate(faces):\n    donor=(used if amount>0 else ts[0])if face==0 else(ts[-1]if amount>0 else d(soil['bottom_T']))if face==ncells else(ts[face-1]if amount>0 else ts[face])\n    adv.append(amount*cp*donor)\n   cond=[contact,*[d(conductance[j])*dt*(ts[j]-ts[j+1])for j in range(ncells-1)],d(0)]\n   net=[d(soil['heat'][j])+adv[j]-adv[j+1]+cp*(d(soil['source_in'][j])*d(soil['source_T'][j])-d(soil['source_out'][j])*ts[j])+cond[j]-cond[j+1]for j in range(ncells)]\n   newmass=[mass[j]+faces[j]-faces[j+1]+d(soil['source_in'][j])-d(soil['source_out'][j])for j in range(ncells)]",
+      "count": 1
+    },
+    {
+      "before": "stock(newmass[j],ts[j])",
+      "after": "stock(newmass[j],ts[j],j)",
+      "count": 1
+    },
+    {
+      "before": "def residual(x,a,b):return tuple(evaluate(x,a,b)[0])",
+      "after": "def residual(*x):return tuple(evaluate(*x)[0])",
+      "count": 1
+    },
+    {
+      "before": "adv[2]",
+      "after": "adv[ncells]",
+      "count": 1
+    },
+    {
+      "before": "d(soil['face'][2])",
+      "after": "d(soil['face'][ncells])",
+      "count": 1
+    },
+    {
+      "before": "stock(newmass[j],answer[j+1])",
+      "after": "stock(newmass[j],answer[j+1],j)",
+      "count": 1
+    },
+    {
+      "before": "partition(newmass[j],answer[j+1])",
+      "after": "partition(newmass[j],answer[j+1],j)",
+      "count": 2
+    }
+  ]
+}
