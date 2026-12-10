@@ -9,7 +9,7 @@ The original232day crop raises DVS0 to2/232 and LAI0.13 to0.13080642559917421;
 root depth30cm and rooted CDF remain unchanged. All four complete native images
 and exact own boundary restarts match. Original constructor physical words match
 outside declared source identities. Operators and budgets remain unchanged.
-Canonical admission is pending. See [active crop/root input](../science/MACRO_V5_ACTIVE_CROP09.md)
+PR1987 admits this bounded scope at38ab2049f3a7. See [active crop/root input](../science/MACRO_V5_ACTIVE_CROP09.md)
 and integration/macro-phase11/STATUS.json. Full seasonal input, anthesis,
 rotation and a second authentic field remain outside this qualification.
 
