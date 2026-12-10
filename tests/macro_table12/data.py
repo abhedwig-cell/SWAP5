@@ -12,9 +12,13 @@ def verify():
   for row in m['files']+m['source_bytes']:
    b=z.read(row['member']);assert H(b)==row['sha256']and len(b)==row['bytes'];bodies[row['sha256']]=b
  paths={r['path']:r for r in m['files']};read=lambda n:bodies[paths[n]['sha256']];actual={(r['path'],r['sha256']):bodies[r['sha256']]for r in m['source_bytes']}
+ names=sorted({n for n,h in actual});raw_current=git('cat-file','--batch',body=('\n'.join('HEAD:'+n for n in names)+'\n').encode());at=0;current_images={}
+ for name in names:
+  end=raw_current.index(b'\n',at);header=raw_current[at:end].split();assert len(header)==3 and header[1]==b'blob';size=int(header[2]);current_images[name]=raw_current[end+1:end+1+size];at=end+size+2
+ assert at==len(raw_current)
  def check_build(b):
   for row in b['compile']:
-   image=actual[(row['source'],row['source_sha256'])];current=git('cat-file','blob','HEAD:'+row['source']);assert image.replace(b'\r\n',b'\n')==current.replace(b'\r\n',b'\n'),row['source']
+   image=actual[(row['source'],row['source_sha256'])];current=current_images[row['source']];assert image.replace(b'\r\n',b'\n')==current.replace(b'\r\n',b'\n'),row['source']
  ensure(DATA);selected={}
  for name,digest in ARCHIVES.items():
   b=git('cat-file','blob',DATA+':integration/macro-release06/'+name);assert H(b)==digest
