@@ -10,7 +10,7 @@ CORE='53e0f6b2f871a3cdbf2961ebefab2ea743e64009';PARTIAL='06ca21e6279092c55aa0e3b
 PINS={'windows-latest':'863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6','ubuntu-latest':'3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e'}
 
 def same_science(fresh,original):
- a,b=copy.deepcopy(fresh),copy.deepcopy(original);assert a.pop('actual_reader_source')and b.pop('actual_reader_source')==SCI;assert a==b,'Fresh independent arithmetic differs from actual producer witness'
+ a,b=[json.loads(json.dumps(v,allow_nan=False))for v in [fresh,original]];assert a.pop('actual_reader_source')and b.pop('actual_reader_source')==SCI;assert a==b,'Fresh independent arithmetic differs from actual producer witness'
 
 def read(archive,api_path,artifact_id,output):
  scope=check();api=json.loads(api_path.read_bytes());run=api['run'];assert run['id']==RUN and run['head_sha']==SCI and run['event']=='push'and run['head_branch']=='codex/nomacro-energy52-terminal-transition'and run['status']=='completed'and run['conclusion']=='success'
