@@ -8,7 +8,7 @@ def render(source):
         (' stop 0\nend subroutine', ''' ! Same original caller timestep reduction, with its real refusal signal.
  call TimeControl(5)
  maxit=oldmax
- if(fldecdt.or.maxit/=30.or.dt/=.005d0)error stop 544
+ if(fldecdt.or.maxit/=30.or.dt/=(.01d0/3d0))error stop 544
  call original_headcalc()
  if(fldecdt)error stop 545
  call science54_record('revalidated-retry.bin')

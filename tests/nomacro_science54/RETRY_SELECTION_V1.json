@@ -9,7 +9,7 @@
   "protocol": [
     "Actual original MaxIt1 refusal",
     "Original four-primary restore plus literal RootExtraction2",
-    "Actual TimeControl5 dt.01->.005 then original MaxIt30 retry",
+    "Actual TimeControl5 dt.01->(.01/3), original FACT_DT_FLDECT=3 then original MaxIt30 retry",
     "Restore same original accepted primaries, literal RootExtraction2, same dt then clean original HeadCalc solve",
     "Compare full observed origin and successful native images exactly; no private-allstate claim"
   ],
@@ -24,5 +24,12 @@
   "whole_SWAP_energy_qualified": false,
   "historical_scientific_equivalence": "NOT_QUALIFIED",
   "SWTILL1_with_SWBOTB9_excluded": true,
-  "excluded_pair_actual_selections": 0
+  "excluded_pair_actual_selections": 0,
+  "first_retry_operator_assertion_refusal": "Original TimeControl5 uses the literal Hupsel FACT_DT_FLDECT=3, not assumed2. Assertion544 expecting .005 rejected after real refusal/revalidation, before either successful retry solve. Correct only assertion to .01/3; do not modify original timecontrol factor, tolerances or physical inputs.",
+  "additional_commands_for_assertion_correction": {
+    "compile_link_commands": 2,
+    "component_processes": 1,
+    "same_original_observed_head_object": true,
+    "same_manufactured_physical_context": true
+  }
 }
