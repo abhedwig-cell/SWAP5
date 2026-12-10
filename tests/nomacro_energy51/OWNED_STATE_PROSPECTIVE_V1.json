@@ -1,0 +1,23 @@
+{
+  "schema": "E51_PRIMARY_MASS_PHYSICAL_OWNER_AND_COLD_STATE_PROSPECTIVE_V1",
+  "previous_component_data": "950e7aed95ec8a1785d2c0389c7ca62e9da5f03e",
+  "state": ["ready", "identity", "steps", "clock", "liquid", "phase_mass", "energy_origin", "energy_exterior", "mass_origin", "mass_exterior", "water", "temperature"],
+  "physical_ice": "phase_mass - liquid in real128; a fresh binary64 proxy is formed only for the unchanged E33 caloric graph",
+  "physical_surface_temperature": "Exactly 0 C, imposed by the bounded positive-liquid/positive-ice coexistence domain; refusing its endpoints is required",
+  "primary_mass_update": "Only actual snow + rain - vapor export - internal liquid export; never use a measured mass residual",
+  "origins": "Seed once; preserve all four real128 origin/exterior fields across every accepted step, refusal and cold decode",
+  "accepted_caches": "None exist in this new owner. Its numerical parents are stateless and their complete returned diagnostic packets are transient trial outputs preserved as raw evidence. This does not discard or reclassify any old E50 or original-water cache.",
+  "proposal": "Pure read-only phase preview before hydraulic work. The accepted trial repeats the same phase proposal from the accepted physical prefix and requires the actual received water face. Record both real calls; do not relabel a preview as an accepted trial.",
+  "native_magic": "S5PD5101",
+  "native_version": 1,
+  "native_words": "29 + 2 * soil_cell_count; all 12 state components are typed and included",
+  "decode": "Transactional memory import; keep the caller sentinel byte-exact on every refusal, validate context, types, shape, finite fields and fixed energy/mass origins, require canonical re-encoding",
+  "next_controls": "Three manufactured intervals, prefix pressure on mass and energy, real excessive-heat caloric refusal after prior acceptance, direct valid retry without restore, new process cold continuation and malformed/foreign native imports. Add nonfinite second heat-owner refusal before any floating comparison.",
+  "fixed_energy_J_cm2": "1e-9",
+  "fixed_mass_kg_m2": "1e-12",
+  "actual_water_runtime_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "original_B1_default_unchanged": true,
+  "excluded_pair_actual_selections": 0
+}

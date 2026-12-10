@@ -1,0 +1,36 @@
+{
+  "status": "ALL_OWN_CLOSED_LOCAL_RESOURCES_CURRENT_BYTES_MATCH_RETAINED_ACTUAL_GIT_BEFORE_RELEASE",
+  "data_commit": "d7a6513025bf177bb14ce2bcef4fb6c55919fe82",
+  "index": "integration/nomacro-energy51/RAW/ENERGY51_APPLICATION_LOCAL_RAW_V1.zip.parts.json",
+  "archive_sha256": "54c8dcd4c8d3ae94b9886b03be8a6fa68b67a6503d4e62570048620ccd7c5065",
+  "checked_resources": [
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy51-original-b1-contract-v1",
+      "files": 2290,
+      "logical_bytes": 69075190,
+      "actual_Git_bytes_equal": true
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy51-original-water-partial-O0-v1",
+      "files": 206,
+      "logical_bytes": 179198558,
+      "actual_Git_bytes_equal": true
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy51-partial-phase-component-O0-v3",
+      "files": 29,
+      "logical_bytes": 2372057,
+      "actual_Git_bytes_equal": true
+    }
+  ],
+  "exact_archive_duplicates": 3,
+  "task_remains_active": true,
+  "current_providers_retained": [
+    "energy51-original-water-partial-O0-v2",
+    "energy51-primary-partial-owner-O0-v1",
+    "energy51-primary-partial-owner-O2-v1",
+    "energy50-primary-mass-v2-owned-O0-v1",
+    "energy50-primary-mass-v2-original-water-O0-v1"
+  ],
+  "excluded_pair_actual_selections": 0
+}
