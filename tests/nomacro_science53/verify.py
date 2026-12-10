@@ -9,7 +9,7 @@ from tests.nomacro_science53.current_scope import check,tree,blob,git
 from tests.nomacro_science53.evidence import predecessor,native_science
 from tests.nomacro_energy52.evidence import native_science as preserved_energy52_science
 
-SEAL='008ed6b77e2b56c1891f0b4e1150ac9c7afe669a'
+SEAL='4207a3bc178efacefe436581a3e3a5d5cdc2416f'
 META={'integration/nomacro-science53/'+n for n in ['STATUS.json','RECOVERY.json','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json']}
 
 
