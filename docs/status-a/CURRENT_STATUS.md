@@ -1,5 +1,24 @@
 # SWAP5 Status-A current status
 
+<!-- MACRO-TABLE12-STATUS-BEGIN -->
+## First original crop/root table crossing (2026-12-10)
+
+MACRO-TABLE12 qualifies the original day62→63 LAITB/RDTB crossing at DVS0.5345,
+with source LAI/root interpolation, support30→31cells, actual accepted cell31
+uptake and own cold continuation to63.002. Windows/Ubuntu O0/O2 pass the unchanged
+water budgets and20second whole-route limit. O0/O2, own restart and original
+current reference are byte-exact on each host. Cross-host native-byte equality
+is explicitly not claimed; the strict archival-host refusal remains preserved.
+No production physics, input identity, solver control or budget is changed.
+PR1995 admits this bounded scope at21d9022d4984. This uses the unaltered original
+day62project-route seed; it is not a newly executed normalized-input prefix.
+See integration/macro-table12/STATUS.json and
+[active crop/root input](../science/MACRO_V5_ACTIVE_CROP09.md).
+Full seasons, later crop transitions and another authentic field remain outside
+this qualification.
+
+<!-- MACRO-TABLE12-STATUS-END -->
+
 <!-- MACRO-PHASE11-STATUS-BEGIN -->
 ## First source-bound daily fixed-crop transition (2026-12-10)
 
