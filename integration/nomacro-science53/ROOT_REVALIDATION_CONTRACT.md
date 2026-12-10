@@ -1,8 +1,9 @@
 # Proposed bounded original Feddes retry revalidation
 
-This is a new optional compatibility adapter, not a change to the original B1
-equations, default public model or any closed admission owner. It is not yet a
-canonically integrated repair. The target is the measured original SWKIMPL=1
+This sealed candidate contract describes a new optional compatibility adapter.
+It changes no original B1 equation, default public model or closed admission
+owner. Current qualification/admission state is recorded separately in STATUS.json
+and CANONICAL_ADMISSION_RECEIPT.json. The target is the measured original SWKIMPL=1
 root-output residue, not general private crop rollback.
 
 After the original physical reset and before the next physical use, reconstruct
