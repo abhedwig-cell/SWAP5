@@ -1,0 +1,152 @@
+{
+  "schema": "SWAP5_ENERGY50_EXACT_COMPONENT_DERIVATION_V1",
+  "source_before_derivation": "668e0ddf5a0277ebb4b57e221d78bea89c2c8365",
+  "baseline": "87ae2ecb690497088b19fc9ff2b67ad4a9599ed4",
+  "original_path": "src/process/mod_terminal_liquid_soil49.f90",
+  "original_sha256": "4fe692c8bceeba47df0cae47c094173b443cf4efac464c5a956869cdf7e8a4ae",
+  "result_path": "src/process/mod_persistent_phase_soil50.f90",
+  "result_sha256": "9694e53d48d65dc76ca1a954802e4a40b72f0481ebc07d3efb4fb58e81bc5059",
+  "exact_ordered_transformations": [
+    {
+      "old": "mod_terminal_liquid_soil49",
+      "new": "mod_persistent_phase_soil50",
+      "count": 1
+    },
+    {
+      "old": "terminal_liquid_soil49",
+      "new": "persistent_phase_soil50",
+      "count": 8
+    },
+    {
+      "old": "phase_liquid_soil49_receiver_t",
+      "new": "phase_storage50_boundary_t",
+      "count": 2
+    },
+    {
+      "old": "TLS49_SOIL_TOP_LIQUID=1",
+      "new": "TLS49_NO_LIQUID_EXPORT=2",
+      "count": 1
+    },
+    {
+      "old": "TLS49_SOIL_TOP_LIQUID",
+      "new": "TLS49_NO_LIQUID_EXPORT",
+      "count": 1
+    },
+    {
+      "old": "TLS49",
+      "new": "PS50",
+      "count": 44
+    },
+    {
+      "old": "valid_forcing49",
+      "new": "valid_forcing50",
+      "count": 2
+    },
+    {
+      "old": "atmosphere_heat49",
+      "new": "atmosphere_heat50",
+      "count": 5
+    },
+    {
+      "old": "bottom_water49",
+      "new": "bottom_water50",
+      "count": 2
+    },
+    {
+      "old": "internal_receiver_validated",
+      "new": "no_liquid_export_validated",
+      "count": 2
+    },
+    {
+      "old": "4901",
+      "new": "5001",
+      "count": 1
+    },
+    {
+      "old": "4902",
+      "new": "5002",
+      "count": 1
+    },
+    {
+      "old": "4903",
+      "new": "5003",
+      "count": 1
+    },
+    {
+      "old": "4904",
+      "new": "5004",
+      "count": 1
+    },
+    {
+      "old": "4905",
+      "new": "5005",
+      "count": 1
+    },
+    {
+      "old": "4906",
+      "new": "5006",
+      "count": 1
+    },
+    {
+      "old": "4907",
+      "new": "5007",
+      "count": 1
+    },
+    {
+      "old": "4908",
+      "new": "5008",
+      "count": 1
+    },
+    {
+      "old": "4909",
+      "new": "5009",
+      "count": 1
+    },
+    {
+      "old": "! New complete liquid-to-soil receiver; admitted E48 exterior/default stays literal.\n! Full predicted transfer is confirmed after the caloric root; donor T is actual heated liquid.\n! One combined soil-plus-phase exterior excludes this internal mass/heat transfer.",
+      "new": "! New persistent positive-ice, no-liquid-export branch; all admitted E49 stays literal.\n! Zero liquid export and zero hydraulic top water are independently required.\n! Real retained phase stock remains inside the combined soil-plus-phase volume.",
+      "count": 1
+    },
+    {
+      "old": "receiver%expected_export_kg_m2<=0d0",
+      "new": "receiver%expected_export_kg_m2/=0d0",
+      "count": 1
+    },
+    {
+      "old": "r%water_face(1)<=0d0",
+      "new": "r%water_face(1)/=0d0",
+      "count": 1
+    },
+    {
+      "old": "open_forcing%rain,open_forcing%sublimation])).or.open_forcing%retention/=0d0)return",
+      "new": "open_forcing%rain,open_forcing%sublimation])).or.open_forcing%retention<0d0.or.open_forcing%retention>1d0)return",
+      "count": 1
+    },
+    {
+      "old": "  predicted_export=real(prior%water%liquid,real128)+real(prior%water%ice,real128) &\n   +real(open_forcing%snow,real128)+real(open_forcing%rain,real128)-real(open_forcing%sublimation,real128)\n  if(predicted_export<=0.or.abs(predicted_export-real(receiver%expected_export_kg_m2,real128))>1.e-12_real128.or. &\n   abs(10*real(r%water_face(1),real128)-predicted_export)>1.e-12_real128)then\n   out%status=PS50_TRANSFER;return\n  endif\n",
+      "new": "  ! No predicted complete drain. Actual phase parent must retain positive ice\n  ! and produce exactly zero liquid export; actual soil top transport is zero.\n",
+      "count": 1
+    },
+    {
+      "old": "  if(best_phase%candidate%temperature_available.or.best_phase%candidate%water%liquid/=0d0.or. &\n   best_phase%candidate%water%ice/=0d0.or.best_phase%candidate%water%temperature/=0d0)then",
+      "new": "  if(.not.best_phase%candidate%temperature_available.or.best_phase%candidate%water%ice<=0d0.or. &\n   best_phase%liquid_export/=0d0)then",
+      "count": 1
+    },
+    {
+      "old": "   if(phase%candidate%water%liquid/=0d0.or.phase%candidate%water%ice/=0d0)then\n    ! Stage4 is an actual available phase parent outside the complete-drain\n    ! receiver branch. No soil call or fictional liquid donor is made.\n    if(present(observer))call observer(4,work,soil,properties,prior,active_forcing,initial,phase)\n    direction=-1;status=PS50_OK;return\n   endif\n   if(phase%liquid_export<=0d0.or..not.phase%export_available)then\n    status=PS50_TRANSFER;return\n   endif\n   work%water_boundary_t(1)=phase%liquid_export_t;work%water_boundary_available(1)=.true.\n",
+      "new": "   if(.not.phase%candidate%temperature_available.or.phase%candidate%water%ice<=0d0.or. &\n    phase%liquid_export/=0d0.or..not.phase%export_available)then\n    ! A genuinely produced caloric parent with excess heat has left the\n    ! declared no-liquid-export/positive-ice domain. Keep its actual bytes;\n    ! it supplies only an upper bracket direction, never a soil candidate.\n    if(present(observer))call observer(4,work,soil,properties,prior,active_forcing,initial,phase)\n    direction=1;status=PS50_OK;return\n   endif\n",
+      "count": 1
+    },
+    {
+      "old": "   ! interface is passed to the soil; an empty final bulk T is never used.",
+      "new": "   ! interface is passed to the soil; no unavailable bulk temperature is used.",
+      "count": 1
+    }
+  ],
+  "original_E49_bytes_modified": false,
+  "old_numerical_bodies_recompiled": false,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
