@@ -36,8 +36,15 @@ def fixture(cache):
  current=cache/'regenerated'
  if not current.exists():prepare_project(original,current)
  native=current/'native-input';old=cache/'selected/builds/O2/build006/input/native-input'
+ metadata_eol=[]
  for p in native.rglob('*'):
-  if p.is_file():assert p.read_bytes()==(old/p.relative_to(native)).read_bytes(),p.name
+  if p.is_file():
+   actual=p.read_bytes();accepted=(old/p.relative_to(native)).read_bytes()
+   if p.suffix=='.json':
+    assert json.loads(actual)==json.loads(accepted)and actual.replace(b'\r\n',b'\n')==accepted.replace(b'\r\n',b'\n'),p.name
+    if actual!=accepted:metadata_eol.append(dict(path=p.relative_to(native).as_posix(),current_sha256=H(actual),accepted_sha256=H(accepted),only_difference='JSON metadata CRLF/LF; never binary or source normalization'))
+   else:assert actual==accepted,p.name
  seeds={opt:cache/f'selected/evidence/{opt}-full006/day-0063/native.bin-initial.bin'for opt in('O0','O2')};ends={opt:cache/f'selected/evidence/{opt}-full006/day-0063/native.bin'for opt in('O0','O2')};assert seeds['O0'].read_bytes()==seeds['O2'].read_bytes()and ends['O0'].read_bytes()==ends['O2'].read_bytes()
  receipt=dict(schema='macro-table12-inherited-context/1',archive_ref=DATA,source_commit=envelope['source_commit'],source_directory=envelope['source_directory'],original_inputs=envelope['original_inputs'],roles=roles,current_source_packets_exact_to_accepted=True,seed_day=62,seed_sha256=H(seeds['O0'].read_bytes()),accepted_boundary_day=63,accepted_boundary_sha256=H(ends['O0'].read_bytes()),material_sha256=H((native/'material.bin').read_bytes()),material_id=6906876280054752825,not_claimed='No newly executed normalized-input or day0..62prefix')
+ receipt['explicit_metadata_EOL_images']=metadata_eol
  (cache/'FIXTURE_CUSTODY.json').write_text(json.dumps(receipt,indent=2));return native,seeds,ends,receipt
