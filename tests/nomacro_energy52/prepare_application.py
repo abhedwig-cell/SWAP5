@@ -15,7 +15,7 @@ def prepare(previous,output):
  p=case/'283.met';original=p.read_bytes();changed=original
  for day in [b'10',b'11']:
   lines=changed.splitlines(keepends=True);selected=[v for v in lines if len(v.split(b','))==12 and v.split(b',')[1:4]==[day,b'05',b'2002']];assert len(selected)==1
-  old=selected[0];fields=old.split(b',');assert float(fields[4])==18000.;fields[4]=b'1000';new=b','.join(fields);assert changed.count(old)==1;changed=changed.replace(old,new,1);fragments.append(dict(path=p.name,old=old.decode(),new=new.decode(),inverse_exact=True))
+  old=selected[0];fields=old.split(b',');assert float(fields[4])==18000.;fields[4]=b'1000.0';new=b','.join(fields);assert changed.count(old)==1;changed=changed.replace(old,new,1);fragments.append(dict(path=p.name,old=old.decode(),new=new.decode(),inverse_exact=True))
  inverse=changed
  for d in reversed(fragments[1:]):inverse=inverse.replace(d['new'].encode(),d['old'].encode(),1)
  assert inverse==original;p.write_bytes(changed)
