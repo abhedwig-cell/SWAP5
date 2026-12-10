@@ -6,7 +6,7 @@ import subprocess
 from tests.nomacro_science54.current_scope import PINS as PAST_PINS
 
 ROOT=Path(__file__).resolve().parents[2]
-BASE='38ab2049f3a7337848e3680a70233d70b82dfa24'
+BASE='4a2af310e923d2db28ae276cb682b9b6022ccd85'
 SCI='61664c09ade48b4554aa7c897fe367767a7e06ba'
 FCI='.github/workflows/fci-canonical.yml'
 PUB='tests/nomacro_drainage/frost_publication_scope.py'
@@ -21,6 +21,8 @@ READERS={}
 PINS=list(dict.fromkeys([*PAST_PINS,BASE,SCI,
     'a466613c28256106bc8306f53134b0140afc616c',
     '0712366677ae5f4dfd8f17998660683669dcd738',
+    '1619152b28bdae769df342612fc89348300a0286',
+    'a9417e0097e7b654820ced397e584ad494d1d407',
     '40bba7010ca7f539feb88a8764d1e4546cb335f4',
     '5059f4a33eb76ac5fbe3347ee6d96a3abb4db679',
     'd23de1c43580f3ddc5ff4299023244bce881c47c',
