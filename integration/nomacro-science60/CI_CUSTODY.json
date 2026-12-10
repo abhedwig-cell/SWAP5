@@ -1,0 +1,39 @@
+{
+  "actual_code_PR": 2001,
+  "actual_C": "143cdf7e8289532d865aaff998b3ff63e015a0b4",
+  "actual_genuine_S": "2784c13c62fb0251dddef244aad5e7dabf60c262",
+  "actual_M": "44eeb87b9c3080344f82eece74d479e4a71d09a4",
+  "actual_tree": "e0863d628fa6b509b12e0a4eaf83d1c6b4f86e94",
+  "PR_selected_source_gates_terminal_success": 11,
+  "canonical_selected_source_gates_terminal_success": 5,
+  "original_PR_HTTP": {
+    "data": "4a8e51b338c4a8bee1c54dff1353207ad600861a",
+    "ref": "refs/heads/codex/nomacro-science60-pr-source-http-data",
+    "path": "integration/nomacro-science60/AUDIT/PR_SOURCE_ORIGINAL_HTTP_V1.zip",
+    "bytes": 19785,
+    "sha256": "e0948fa15086ea15f4df9cc34e57db356f31ec00915fafacaf36979cce388c7f",
+    "actual_source": "2784c13c62fb0251dddef244aad5e7dabf60c262",
+    "phase": "PR",
+    "original_source_reports_exact": true,
+    "all_actual_Git_and_original_HTTP_bytes_read_back": true
+  },
+  "original_canonical_HTTP": {
+    "data": "7f20809bd676fdaf7f546999da0d577063bd00e0",
+    "ref": "refs/heads/codex/nomacro-science60-canonical-source-http-data",
+    "path": "integration/nomacro-science60/AUDIT/M_SOURCE_ORIGINAL_HTTP_V1.zip",
+    "bytes": 20029,
+    "sha256": "a9cf6592c550e33c1a3b23942e87a0f7db7bf557e7aae8a86c289f56b8cd2be6",
+    "actual_source": "44eeb87b9c3080344f82eece74d479e4a71d09a4",
+    "phase": "M",
+    "original_source_reports_exact": true,
+    "all_actual_Git_and_original_HTTP_bytes_read_back": true
+  },
+  "native_independent_data": "6384709873e7a88d8b241b1485a8e40b6ee86c62",
+  "native_scientific_actor": "d83e1721f8cd3c3cfbfabd25a49b647370066450",
+  "native_original_run": 48635888392,
+  "unselected_automatic_jobs": "NOT_SELECTED_IMPACT_OR_CONTEXT; terminal cancellation/skip is not physical PASS",
+  "metadata_role": "Four own metadata records only; actual source/science gates belong to admitted code M. Pure metadata C/S/M scope checks do not rerun or relabel the closed source owner.",
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}
