@@ -33,6 +33,7 @@ module mod_phase_energy13
   end type
   public :: evaluate_phase_energy13
   public :: observe_exterior_phase_energy13
+  public :: observe_specific_enthalpy_phase_energy13, observe_outer_advective_phase_energy13
 contains
   ! Shape validation is deliberately sequential: Fortran does not guarantee
   ! short-circuit evaluation of logical operands on absent allocatables.
@@ -263,5 +264,51 @@ contains
       real(real128),intent(in)::t
       value=real(r%href(i),real128)+real(r%cp(i),real128)*(t-real(r%tref,real128))
     end function
+  end subroutine
+  subroutine observe_specific_enthalpy_phase_energy13(r,index,temperature,temperature_known,enthalpy,status)
+    type(phase_energy13_request_t),intent(in)::r
+    integer,intent(in)::index
+    real(real64),intent(in)::temperature
+    logical,intent(in)::temperature_known
+    real(real128),intent(out)::enthalpy
+    integer,intent(out)::status
+    type(phase_energy13_result_t)::v
+    real(real128)::value
+    enthalpy=0
+    call evaluate_phase_energy13(r,v);status=v%status
+    if(.not.v%admissible)return
+    status=PE_INPUT
+    if(index<1.or.index>size(r%phase).or..not.temperature_known)return
+    if(.not.ieee_is_finite(temperature))return
+    if(temperature<r%tmin.or.temperature>r%tmax)return
+    value=real(r%href(index),real128)+real(r%cp(index),real128)*(real(temperature,real128)-real(r%tref,real128))
+    status=PE_NUMERIC
+    if(.not.ieee_is_finite(value))return
+    enthalpy=value;status=PE_OK
+  end subroutine
+  subroutine observe_outer_advective_phase_energy13(r,top,bottom,status)
+    type(phase_energy13_request_t),intent(in)::r
+    real(real128),intent(out)::top,bottom
+    integer,intent(out)::status
+    type(phase_energy13_result_t)::v
+    real(real128)::a,b,t
+    integer::i,n
+    top=0;bottom=0
+    call evaluate_phase_energy13(r,v);status=v%status
+    if(.not.v%admissible)return
+    a=0;b=0;n=size(r%t1)
+    do i=1,size(r%phase)
+      if(r%face(i,1)/=0)then
+        t=real(merge(r%boundary_t(i,1),r%t1(1),r%face(i,1)>0),real128)
+        a=a+real(r%face(i,1),real128)*(real(r%href(i),real128)+real(r%cp(i),real128)*(t-real(r%tref,real128)))
+      endif
+      if(r%face(i,n+1)/=0)then
+        t=real(merge(r%t1(n),r%boundary_t(i,2),r%face(i,n+1)>0),real128)
+        b=b+real(r%face(i,n+1),real128)*(real(r%href(i),real128)+real(r%cp(i),real128)*(t-real(r%tref,real128)))
+      endif
+    enddo
+    status=PE_NUMERIC
+    if(any(.not.ieee_is_finite([a,b])))return
+    top=a;bottom=b;status=PE_OK
   end subroutine
 end module
