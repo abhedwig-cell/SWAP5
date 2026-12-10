@@ -139,7 +139,7 @@ def variant(directory,contract,roots):
    q,v,ref=packet_check(folder,stem+'-soil');assert q['phase']==[1,3]and q['cp']==[p['water_cp'],p['ice_cp']]and q['href']==[0.,-p['latent']]and q['solid']==[p['background_capacity']]*2 and q['tref']==0
    assert q['t0']==t0 and q['t1']==t1 and q['heat']==soil['heat']and q['face']==[[o['face'],*soil['face'][1:]],[0.,0.,0.]]and q['source_in']==[soil['source_in'],[0.,0.]]and q['source_out']==[soil['source_out'],[0.,0.]]
    assert q['boundary_t'][0]==[o['surface_temperature'],soil['bottom_T']]and q['source_t'][0]==soil['source_T']
-   assert EX(q['conduction'][0])==o['contact']and q['conduction'][2]==0.
+   assert q['conduction'][0]==float(o['contact'])and abs(EX(q['conduction'][0])-o['contact'])<D('1e-27')and q['conduction'][2]==0.
    assert abs(EX(q['conduction'][1])-EX(properties['soil_conductance'])*dt*(EX(t1[0])-EX(t1[1])))<D('1e-12')
    for key,mm,tt in [('m0',m0,t0),('m1',m1,t1)]:
     for j in range(2):

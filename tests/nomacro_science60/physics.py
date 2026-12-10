@@ -31,7 +31,7 @@ def ideal_sequence(contract,properties):
   l,i,t=s;return l*d(p['water_cp'])*t+i*(d(p['ice_cp'])*t-d(p['latent']))
  def hv(t):return d(2501000)+d(1819)*t
  atmos=contract['atmosphere_parameters'];extra=contract['surface_forcing'];G=properties['surface_conductance'];G12=properties['soil_conductance'];retention=properties['retention']
- 
+
  mass=list(map(d,init['total_water_kg_m2']));tsoil=list(map(d,init['temperature_C']));surface=[d(contract['initial_surface'][k])for k in('liquid','ice','temperature_C')]
  origins=[stock(mass[j],tsoil[j])for j in range(2)];soil_cumulative=[d(0),d(0)];global_origin=sum(origins)+surface_stock(surface);global_Morigin=sum(partition(mass[j],tsoil[j])[2]for j in range(2))+sum(surface[:2]);global_ext=d(0);global_Mext=d(0);prior=d(init['time']);rows=[]
  for step,(time,soil,f)in enumerate(zip(old['times'],old['forcing'],extra),1):
