@@ -1,0 +1,18 @@
+{
+  "original_local_runner": "tests/nomacro_science58/run.py",
+  "replacements": [
+    {
+      "before": "H(compiler.read_bytes())=='d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371'",
+      "after": "H(compiler.read_bytes())in('863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6','3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e')",
+      "count": 1
+    },
+    {
+      "before": "H(contract_path.read_bytes())",
+      "after": "H(git('show',actual+':integration/nomacro-science58/CONTRACT.json').replace(b'\\r\\n',b'\\n').replace(b'\\n',b'\\r\\n'))",
+      "count": 2
+    }
+  ],
+  "expected_context": "b60102d9fb77604617d1dd19bf21a3e48fdedd9119ea7845425c3bcd9c53b3fd",
+  "expected_mixing_context": "f17335093262e0435872ce5ee51d06deff5b63c8766f2581dca9ee61f3e0ff42",
+  "role": "Exactly native compiler identities and explicit original Windows contract-byte encoding; same actual physical driver and unchanged physical source. No native state word masked."
+}

@@ -1,9 +1,9 @@
 {
   "work_unit": "SWAP5-NOMACRO-SCIENCE58",
   "baseline": "f50dcf99a73c92411352790b8ce780499ac90528",
-  "status": "IMPLEMENTED_LOCAL_AND_INDEPENDENT_QUALIFICATION_PENDING",
+  "status": "LOCAL_O0_O2_INDEPENDENT_OPEN_THERMAL_AND_GROSS_DONOR_PASS_NATIVE4_SELECTED",
   "implemented": true,
-  "local_O0_O2_qualified": false,
+  "local_O0_O2_qualified": true,
   "native_four_qualified": false,
   "canonical_admitted": false,
   "whole_SWAP_energy_qualified": false,
@@ -27,7 +27,7 @@
     29
   ],
   "interface": "New opt-in one-cell thermal process only, prescribed independent liquid water ports. No app, SRC, existing core interface or public CLI change.",
-  "next_safe_step": "Implement a small real Fortran contract driver, preserve original E13/E56/SF57 bodies, qualify local O0/O2 before any native or admission gate.",
+  "next_safe_step": "Execute exactly selected native4 small physical driver; retain original HTTP bytes and independently read actual physical ports/refusals/native. No full model periods or old owner projection.",
   "prospective_custody": {
     "data": "04ebd55cf4060d1f5ec4cdf8d38389ec231a4e47",
     "ref": "refs/heads/codex/nomacro-science58-prospective-contract",
@@ -52,5 +52,9 @@
     "whole_SWAP_energy_qualified": false
   },
   "parent_metadata57_custody": "9d50bb9e7e1f835dc236023bb9306516f0387be8",
-  "actual_output": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science58-open-soil-energy-v1"
+  "actual_output": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science58-open-soil-energy-v1",
+  "actual_local_binary_source": "22d374b84316e51bb6dd4646c5a41549ee682d44",
+  "actual_local_independent_reader": "d93e41daae9ec1befc3a6928df9d372e74cfb82b",
+  "local_physical_data": "1134c9c3f8e8f846063553193593bb2deb8cc4a5",
+  "initial_local_data": "2d358ac101a467beb54fca5dae9e4bfa4c621438"
 }
