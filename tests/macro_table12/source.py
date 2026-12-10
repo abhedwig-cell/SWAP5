@@ -2,7 +2,7 @@
 import json,os,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-BASE='273d74f02bff166ecf7b950fb9720aa97b6554e8'
+BASE='f50dcf99a73c92411352790b8ce780499ac90528'
 FCI='.github/workflows/fci-canonical.yml';PUB='tests/nomacro_drainage/frost_publication_scope.py';JOINT='.github/workflows/joint-rc1-admission.yml'
 FCI_OLD='          if [[ -f tests/nomacro_science57/verify.py ]]; then'
 FCI_HOOK='''          if [[ -f tests/macro_table12/verify.py ]]; then
