@@ -1,0 +1,184 @@
+{
+  "schema": "SWAP5_ENERGY50_VERSIONED_PERSISTENT_PHASE_CODEC_DERIVATION_V1",
+  "baseline": "87ae2ecb690497088b19fc9ff2b67ad4a9599ed4",
+  "source_before_derivation": "2403fd8518a83401db05a81486ff978e1cd75656",
+  "derivations": [
+    {
+      "original_path": "app/soil_energy49/phase_codec.f90",
+      "original_sha256": "7ea7ee7b2d0c124ca2f7d1a2693d390dae1e109712131bb64d72b621befc97ea",
+      "result_path": "app/soil_energy50/phase_codec.f90",
+      "result_sha256": "02af7f06e3475695c177ef3d6dff1a793f7962f119da3ededbff3e945816f237",
+      "ordered_transformations": [
+        {
+          "old": "mod_phase_cache49_codec",
+          "new": "mod_phase_cache50_codec",
+          "count": 1
+        },
+        {
+          "old": "terminal_liquid_soil49",
+          "new": "persistent_phase_soil50",
+          "count": 10
+        },
+        {
+          "old": "internal_receiver_validated",
+          "new": "no_liquid_export_validated",
+          "count": 3
+        },
+        {
+          "old": "TLS49",
+          "new": "PS50",
+          "count": 1
+        },
+        {
+          "old": "S5PC4901",
+          "new": "S5PC5001",
+          "count": 2
+        },
+        {
+          "old": "PC49",
+          "new": "PC50",
+          "count": 8
+        },
+        {
+          "old": "4941",
+          "new": "5041",
+          "count": 1
+        },
+        {
+          "old": "4942",
+          "new": "5042",
+          "count": 1
+        },
+        {
+          "old": "  if(.not.empty.or.q%phase%liquid_export<=0d0)return",
+          "new": "  if(empty.or.q%phase%candidate%water%ice<=0d0.or.q%phase%liquid_export/=0d0)return",
+          "count": 1
+        },
+        {
+          "old": "! Complete internal-transfer cache; reuse unchanged state-free words48 helpers.",
+          "new": "! Complete persistent positive-ice cache; unchanged state-free words48 helpers.",
+          "count": 1
+        },
+        {
+          "old": "cache_valid49",
+          "new": "cache_valid50",
+          "count": 2
+        },
+        {
+          "old": "decode_phase_cache49",
+          "new": "decode_phase_cache50",
+          "count": 3
+        },
+        {
+          "old": "encode_phase_cache49",
+          "new": "encode_phase_cache50",
+          "count": 2
+        },
+        {
+          "old": "ledger_valid49",
+          "new": "ledger_valid50",
+          "count": 5
+        },
+        {
+          "old": "pack_cache49",
+          "new": "pack_cache50",
+          "count": 4
+        },
+        {
+          "old": "pure_valid49",
+          "new": "pure_valid50",
+          "count": 3
+        },
+        {
+          "old": "request_valid49",
+          "new": "request_valid50",
+          "count": 4
+        },
+        {
+          "old": "water_valid49",
+          "new": "water_valid50",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "original_path": "app/soil_energy49/codec.f90",
+      "original_sha256": "f82441ac6029d17f1628246dcb5b0b2b0095624ba70fa47e9efec67033ec24af",
+      "result_path": "app/soil_energy50/codec.f90",
+      "result_sha256": "6039bd0d9218627843cea695d74309f13090ef30d835bc319a8bb2f7b79a2abe",
+      "ordered_transformations": [
+        {
+          "old": "phase_bare_owner49",
+          "new": "phase_storage_owner50",
+          "count": 1
+        },
+        {
+          "old": "phase_bare49",
+          "new": "phase_storage50",
+          "count": 16
+        },
+        {
+          "old": "mod_phase_cache49_codec",
+          "new": "mod_phase_cache50_codec",
+          "count": 1
+        },
+        {
+          "old": "phase_cache49",
+          "new": "phase_cache50",
+          "count": 2
+        },
+        {
+          "old": "O49",
+          "new": "O50",
+          "count": 1
+        },
+        {
+          "old": "PC49",
+          "new": "PC50",
+          "count": 2
+        },
+        {
+          "old": "C49",
+          "new": "C50",
+          "count": 15
+        },
+        {
+          "old": "S5PB4901",
+          "new": "S5PS5001",
+          "count": 2
+        },
+        {
+          "old": "4951",
+          "new": "5051",
+          "count": 1
+        },
+        {
+          "old": "4952",
+          "new": "5052",
+          "count": 1
+        },
+        {
+          "old": "4953",
+          "new": "5053",
+          "count": 1
+        },
+        {
+          "old": "components49",
+          "new": "components50",
+          "count": 2
+        },
+        {
+          "old": "pack49",
+          "new": "pack50",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "owner_magic": "S5PS5001",
+  "cache_magic": "S5PC5001",
+  "reserved_bare_fields": "Canonical defaults only, rejected as active by state validation",
+  "words48_helpers_literal": true,
+  "compiler_executions": 0,
+  "model_executions": 0
+}
