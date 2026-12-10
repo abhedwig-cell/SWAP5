@@ -37,7 +37,8 @@ def main():
             assert not path.is_symlink()
             if path.is_file():
                 add(root.name+'/'+path.relative_to(root).as_posix(), path.read_bytes())
-    for sub in ['tests/nomacro_science53', 'integration/nomacro-science53']:
+    for sub in ['tests/nomacro_science53', 'integration/nomacro-science53',
+                'app/soil_energy53']:
         for path in sorted((ROOT/sub).iterdir()):
             if path.is_file():
                 add('methods/'+sub+'/'+path.name, path.read_bytes())
