@@ -1,0 +1,35 @@
+{
+  "schema": "SCIENCE54_PROSPECTIVE_MICRO_OXYGEN_REVALIDATION_AND_DIRECT_RETRY_V1",
+  "reason": "Actual local wet original refusal left observed root/oxygen outputs dirty; literal revalidation reproduced 490 origin words exactly. Need a successful clean/reference comparison before any claim that downstream retry is unaffected.",
+  "original_refusal_build": "8f911ee34eacbb77337f686fa121c48201c7fdcb",
+  "original_refusal_reader": "e2f6c62226cef1e4d1ab7e5e77b40066bf8be433",
+  "retained_local_raw": "651e3472b06800bda5e5ff7f6e8d9193466dcabe",
+  "original_head_reuse": "science54-micro-oxygen-refusal-O0-v4/headcalc.o is not present: exact original observed head is retained in v1/headcalc.o; use v4 BUILD for validated wrapper and v1 exact observed object.",
+  "same_manufactured_context": "Original Hupsel grass start2004-01-01, fixed irrigation0, SWMACRO0, SWBOTB6, SWFROST0, SWKIMPL1, SWDROUGHT3/SWOXYGEN2 original parameters; wet h=-100,ptra=.1, two rooted nodes Lrv=.01. No new physical combination.",
+  "protocol": [
+    "Actual original MaxIt1 refusal",
+    "Original four-primary restore plus literal RootExtraction2",
+    "Actual TimeControl5 dt.01->(.01/3), original FACT_DT_FLDECT=3 then original MaxIt30 retry",
+    "Restore same original accepted primaries, literal RootExtraction2, same dt then clean original HeadCalc solve",
+    "Compare full observed origin and successful native images exactly; no private-allstate claim"
+  ],
+  "maximum_new_compile_link_commands": 2,
+  "maximum_component_processes": 1,
+  "maximum_Newton_calls": 3,
+  "accepted_full_model_intervals": 0,
+  "accepted_full_model_days": 0,
+  "production_changes": [],
+  "public_guard_selected": false,
+  "original_B1_and_default_unchanged": true,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0,
+  "first_retry_operator_assertion_refusal": "Original TimeControl5 uses the literal Hupsel FACT_DT_FLDECT=3, not assumed2. Assertion544 expecting .005 rejected after real refusal/revalidation, before either successful retry solve. Correct only assertion to .01/3; do not modify original timecontrol factor, tolerances or physical inputs.",
+  "additional_commands_for_assertion_correction": {
+    "compile_link_commands": 2,
+    "component_processes": 1,
+    "same_original_observed_head_object": true,
+    "same_manufactured_physical_context": true
+  }
+}
