@@ -7,12 +7,13 @@ import sys
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT));sys.path.insert(0,str(Path(__file__).resolve().parent))
 from tests.nomacro_science55.current_scope import check,tree,blob,git
 from tests.nomacro_science55.predecessor import predecessor
+from tests.nomacro_science55.parallel_phase import verify as phase11
 from tests.nomacro_science54.evidence import native_science,parallel_admission
 from tests.nomacro_science55.evidence import local_science,energy_source_contract
 from tests.nomacro_science53.evidence import native_science as preserved_Feddes_science
 from tests.nomacro_science55.preserved_energy import native_science as preserved_energy52_science
 
-SEAL='99429545d12dea898357aee2f9681ab06003fe2b'
+SEAL='PENDING_RECONCILED_SOURCE_ANCHOR'
 META={'integration/nomacro-science55/'+n for n in ['STATUS.json','RECOVERY.json','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json']}
 
 
@@ -33,11 +34,11 @@ def publication_dependencies_unchanged():
 
 
 def verify(output):
-    scope=check();seal=sealed();past=predecessor();parallel=parallel_admission();micro=native_science();local=local_science();contract=energy_source_contract()
+    scope=check();seal=sealed();phase=phase11(output.parent/(output.stem+'-original-phase11-read'));past=predecessor();parallel=parallel_admission();micro=native_science();local=local_science();contract=energy_source_contract()
     feddes=preserved_Feddes_science();energy=preserved_energy52_science()
     result=dict(status='CURRENT_LOCAL_ORIGINAL_RETRY_AND_CONSTITUTIVE_FINDING_WITH_PRIOR_NATIVE4_ENERGY_AND_ROLLBACK_PRESERVED',
         actual_head=git('rev-parse','HEAD').decode().strip(),actual_tree=git('rev-parse','HEAD^{tree}').decode().strip(),
-        scope=scope,seal=seal,formal_predecessor=past,parallel_ZERO10_admission_preserved=parallel,
+        scope=scope,seal=seal,formal_predecessor=past,parallel_ZERO10_admission_preserved=parallel,parallel_PHASE11_source_and_original_science_preserved=phase,
         unchanged_energy52_native_science=energy,unchanged_Feddes_native_science=feddes,
         bounded_microscopic_oxygen_native_science=micro,
         bounded_local_original_retry_science=local,explicit_energy_source_contract=contract,

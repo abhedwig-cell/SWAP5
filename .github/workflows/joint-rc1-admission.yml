@@ -56,6 +56,8 @@ jobs:
           commands=[['tools/solute/test_release_source_identity.py'],['tests/release_consolidation01/test_source.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/release_consolidation01/verify.py','--output',str(out/'RESULT.json')]]
           if Path('tests/nomacro_science55/verify.py').is_file():
               commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science55/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science55/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/macro_phase11/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/macro_phase11/source.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/macro_phase11/verify.py','--output',str(out/'RESULT.json')]]
           elif Path('tests/nomacro_science54/verify.py').is_file():
               commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science54/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science54/verify.py','--output',str(out/'RESULT.json')]]
           elif Path('tests/nomacro_science53/verify.py').is_file():

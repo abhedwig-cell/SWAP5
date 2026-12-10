@@ -6,7 +6,7 @@ import subprocess
 from tests.nomacro_science54.current_scope import PINS as PAST_PINS
 
 ROOT=Path(__file__).resolve().parents[2]
-BASE='b41d3e09f08b03a5a4af2bbd567a2c3b76d9e748'
+BASE='38ab2049f3a7337848e3680a70233d70b82dfa24'
 SCI='61664c09ade48b4554aa7c897fe367767a7e06ba'
 FCI='.github/workflows/fci-canonical.yml'
 PUB='tests/nomacro_drainage/frost_publication_scope.py'
@@ -20,6 +20,8 @@ READERS={}
 
 PINS=list(dict.fromkeys([*PAST_PINS,BASE,SCI,
     'a466613c28256106bc8306f53134b0140afc616c',
+    '0712366677ae5f4dfd8f17998660683669dcd738',
+    '40bba7010ca7f539feb88a8764d1e4546cb335f4',
     '5059f4a33eb76ac5fbe3347ee6d96a3abb4db679',
     'd23de1c43580f3ddc5ff4299023244bce881c47c',
     '16fef8273d466a5098a7922c00e3210163b88d71',
@@ -86,7 +88,7 @@ def check():
     assert not git('status','--porcelain=v1','--untracked-files=all')
     assert not git('for-each-ref','--format=%(refname)','refs/replace')
     git('merge-base','--is-ancestor',BASE,'HEAD')
-    return dict(status='CURRENT_LOCAL_RETRY_AND_ENERGY_CONTRACT_WITH_ALL_ADMITTED_B41_SOURCE_PRESERVED',
+    return dict(status='CURRENT_LOCAL_RETRY_AND_ENERGY_CONTRACT_WITH_ALL_CANONICAL_PHASE11_SOURCE_PRESERVED',
         baseline=BASE,actual_head=git('rev-parse','HEAD').decode().strip(),
         actual_tree=git('rev-parse','HEAD^{tree}').decode().strip(),
         **validate(tree('HEAD'),lambda p:blob('HEAD',p)),
