@@ -24,7 +24,7 @@ def main(output,opt):
  for name in sorted(set(names+required)):
   b=git('show',actual+':'+name);p=output/'SOURCE_SNAPSHOT'/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b);pins[name]=H(b)
  (output/'SOURCE.json').write_text(json.dumps(dict(actual_source=actual,baseline=BASE,source_files=pins,all_old_source_entries_literal=True,old_closed_owners_executed=False,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0),indent=2))
- component=output/'component';component.mkdir();r=run(component,opt)
+ component=output/'component';component.mkdir();run(component,opt);r=json.loads((component/'RESULT.json').read_bytes())
  for case in r['cases']:assert json.loads((component/('N'+str(case['cells']))/'BINDING.json').read_bytes())['context']==derivation['expected_contexts_by_cells'][str(case['cells'])]
  (output/'RESULT.json').write_text(json.dumps(dict(status='NATIVE_PRESCRIBED_WATER_GAS_ICE_PROFILE_AND_COMPLETE_ATOMIC_STATE_OBSERVED_INDEPENDENT_READ_PENDING',actual_source=actual,optimization=opt,component_processes=r['component_processes'],accepted_profile_intervals=r['accepted_profile_intervals'],actual_direct_retry_leaf_packets=r['actual_direct_retry_leaf_packets'],actual_parent_observation_files=r['actual_parent_observation_files'],compiler_commands=r['actual_new_compiler_commands'],producer_qualified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',canonical_admitted=False,excluded_pair_actual_selections=0),indent=2))
 if __name__=='__main__':
