@@ -1,0 +1,56 @@
+{
+  "work_unit": "SWAP5-NOMACRO-SCIENCE58",
+  "baseline": "f50dcf99a73c92411352790b8ce780499ac90528",
+  "status": "IMPLEMENTED_LOCAL_AND_INDEPENDENT_QUALIFICATION_PENDING",
+  "implemented": true,
+  "local_O0_O2_qualified": false,
+  "native_four_qualified": false,
+  "canonical_admitted": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "root_task_active": true,
+  "excluded_pair_actual_selections": 0,
+  "affected_invariants": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    13,
+    21,
+    22,
+    23,
+    25,
+    27,
+    29
+  ],
+  "interface": "New opt-in one-cell thermal process only, prescribed independent liquid water ports. No app, SRC, existing core interface or public CLI change.",
+  "next_safe_step": "Implement a small real Fortran contract driver, preserve original E13/E56/SF57 bodies, qualify local O0/O2 before any native or admission gate.",
+  "prospective_custody": {
+    "data": "04ebd55cf4060d1f5ec4cdf8d38389ec231a4e47",
+    "ref": "refs/heads/codex/nomacro-science58-prospective-contract",
+    "files": {
+      "integration/nomacro-science58/PROSPECTIVE/PROSPECTIVE_FEASIBILITY.py": {
+        "bytes": 8033,
+        "sha256": "7bc0e15038f4627885a405c297f0e0a186171a8ba7768553ee89168a53cfa76a",
+        "oid": "2e825a0f62feffe974c385c1cb403b8b28e5a537"
+      },
+      "integration/nomacro-science58/PROSPECTIVE/PROSPECTIVE_OPEN_SOIL_ENERGY_CONTRACT_V1.json": {
+        "bytes": 5226,
+        "sha256": "33192410b6725d7007e2ecd7f611028ea68795f9d1085f48e1ecd08b7dd25838",
+        "oid": "cbc00a6646a6eb73cb941f5dc49b7568f893197b"
+      },
+      "integration/nomacro-science58/PROSPECTIVE/PROSPECTIVE_MATHEMATICAL_FEASIBILITY_V1.json": {
+        "bytes": 5169,
+        "sha256": "0961b78bdf5dccad76937cc5fe9f7b2bdcd88daaf5cd450dc9db16bca5161f4d",
+        "oid": "98e5125404bbc4180c8f7cfdd8bfc77e968b71c7"
+      }
+    },
+    "role": "Prospective only; no implementation qualified",
+    "whole_SWAP_energy_qualified": false
+  },
+  "parent_metadata57_custody": "9d50bb9e7e1f835dc236023bb9306516f0387be8",
+  "actual_output": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science58-open-soil-energy-v1"
+}
