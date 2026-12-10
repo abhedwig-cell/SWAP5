@@ -94,7 +94,8 @@ program partial_phase51_controls
   volume=0d0;if(code==PS51_OK)volume=phase%liquid_export/10d0
   allocate(r%material(2))
   do i=1,2
-   call initialize_linear_mixture_sensible_storage_parameters(.45d0,1.4d0,.001212d0,4.18d0,0d0,r%material(i),code)
+   call initialize_linear_mixture_sensible_storage_parameters(theta_sat=.45d0,solid_heat_capacity_j_cm3_k=1.4d0, &
+    liquid_heat_capacity_j_cm3_k=4.18d0,gas_heat_capacity_j_cm3_k=.001212d0,reference_temperature_c=0d0,parameters=r%material(i),status=code)
    if(code/=0)error stop 'FIXTURE_MATERIAL'
   enddo
   r%dz=[5d0,10d0];r%water0=[.25d0,.25d0];r%water1=[.25d0+volume/5d0,.25d0-bottom/10d0]
