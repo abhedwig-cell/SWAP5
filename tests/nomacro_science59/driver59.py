@@ -178,6 +178,8 @@ do i=start,5
    call inspect_trial_coupled_soil59(trial,status,available,iterations,calls,cell_status,parent, &
     interface_error,er,mr,increment,used_t,cond_used,cond_final,candidate,observed,b,binding,children)
    if(status==0.or.available.or.binding%admissible.or.binding%ledger%admissible)error stop 'bad parent published candidate'
+   write(logunit,*)'RAW_PARENT_REFUSAL59',j,status,iterations,calls,cell_status,parent,interface_error
+   flush(logunit)
    if(j==12)then
     if(status/=CS59_CELL.or.calls/=2.or.any(cell_status/=[OS58_OK,OS58_DOMAIN]))error stop 'late child refusal not genuine'
    elseif(j==13)then
