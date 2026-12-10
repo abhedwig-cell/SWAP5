@@ -30,5 +30,35 @@
   "recovery": "Read exact Git commit:path ZIP, verify whole SHA/CRC, locate logical files via MANIFEST files[name].member then exact size/SHA. Materialize only registered temporary caches; no need to retain physical builds.",
   "whole_SWAP_energy_qualified": false,
   "historical_scientific_equivalence": "NOT_QUALIFIED",
-  "root_task_active": true
+  "root_task_active": true,
+  "original_native_HTTP_custody": {
+    "data": "f91b6b7e62c1cfa5dc2ca6d1b96d9f19819ca934",
+    "ref": "refs/heads/codex/nomacro-science62-native-http-data",
+    "path": "integration/nomacro-science62/RAW/SCIENCE62_ORIGINAL_NATIVE_HTTP_V1.zip",
+    "bytes": 3153611,
+    "sha256": "a59569d95ce9ce26963dfd0b89dc17e60c8558415e45f32f08a3ec3bf63d5737",
+    "scientific_actor": "f0f12d7eb4abd82b5513d3187f11a45aa16a562f",
+    "original_run_id": 48672592430,
+    "all_actual_Git_and_original_HTTP_and_member_bytes_read_back": true,
+    "original_workflow_failed": true,
+    "original_completed_physics_reused_without_model_replay": true,
+    "native_four_qualified": false,
+    "whole_SWAP_energy_qualified": false
+  },
+  "native_independent_read_custody": {
+    "data": "bc397274c2b59e6fc8f1422a93bc8916a6ed510e",
+    "ref": "refs/heads/codex/nomacro-science62-native-read-data",
+    "path": "integration/nomacro-science62/RAW/SCIENCE62_NATIVE_INDEPENDENT_PHYSICS_READ_V1.zip",
+    "bytes": 215289,
+    "sha256": "0e9eb86ac247ae7fd0f422ce1bc84c5455525b7d12ae0631137ffa427561f573",
+    "logical_files": 45,
+    "unique_bodies": 44,
+    "all_actual_Git_and_original_member_bytes_read_back": true,
+    "actual_native_reader_source": "3c3ed3645ea0a343ff6ac1c5bef7c61718f647d3",
+    "original_failed_jobs_preserved": true,
+    "independent_native_physics_pass": true,
+    "native_four_qualified": false,
+    "whole_SWAP_energy_qualified": false
+  },
+  "original_wrapper_failure": "All four actual f0 jobs failed after24 completed successful component subprocesses because caller expected a return value. Original failures stay failed. Fixed post-run consumption and fresh original data/source/compile/every-cell/root/exterior/full-native read are separate records. Four selected new read-only gate successes remain required; no physical replay selected."
 }

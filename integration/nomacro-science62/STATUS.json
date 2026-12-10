@@ -1,5 +1,5 @@
 {
-  "status": "BOUNDED_LOCAL_O0_O2_PRESCRIBED_LIQUID_DRY_GAS_FROZEN_PROFILE_QUALIFIED_NATIVE_PENDING",
+  "status": "ORIGINAL_NATIVE_COMPONENT_PHYSICS_INDEPENDENTLY_READ_FOUR_FORMAL_READONLY_GATES_PENDING",
   "actual_local_custody": {
     "data": "d307608f7429d9c32f79b63a5e454683eccd580d",
     "ref": "refs/heads/codex/nomacro-science62-local-physical-data",
@@ -29,5 +29,28 @@
   "prescribed_hydraulic_history_only": true,
   "actual_application_pressure_feedback_qualified": false,
   "root_task_active": true,
-  "excluded_pair_actual_selections": 0
+  "excluded_pair_actual_selections": 0,
+  "original_native_workflow_failed": true,
+  "original_failed_jobs_not_relabelled_PASS": true,
+  "original_native_actor": "f0f12d7eb4abd82b5513d3187f11a45aa16a562f",
+  "original_native_run": 48672592430,
+  "native_raw_data": "f91b6b7e62c1cfa5dc2ca6d1b96d9f19819ca934",
+  "native_independent_read_custody": {
+    "data": "bc397274c2b59e6fc8f1422a93bc8916a6ed510e",
+    "ref": "refs/heads/codex/nomacro-science62-native-read-data",
+    "path": "integration/nomacro-science62/RAW/SCIENCE62_NATIVE_INDEPENDENT_PHYSICS_READ_V1.zip",
+    "bytes": 215289,
+    "sha256": "0e9eb86ac247ae7fd0f422ce1bc84c5455525b7d12ae0631137ffa427561f573",
+    "logical_files": 45,
+    "unique_bodies": 44,
+    "all_actual_Git_and_original_member_bytes_read_back": true,
+    "actual_native_reader_source": "3c3ed3645ea0a343ff6ac1c5bef7c61718f647d3",
+    "original_failed_jobs_preserved": true,
+    "independent_native_physics_pass": true,
+    "native_four_qualified": false,
+    "whole_SWAP_energy_qualified": false
+  },
+  "actual_original_profile_intervals": 36,
+  "actual_original_direct_retry_leaf_packets": 888,
+  "formal_native_readonly_gates_pending": true
 }
