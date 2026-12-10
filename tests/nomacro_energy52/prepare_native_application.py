@@ -23,7 +23,7 @@ def prepare(previous,view,output):
     forcing=output/'energy52.dat';forcing.write_bytes(('ENERGY52_ACTUAL_WATER_PARTIAL_TERMINAL_BARE_V1\n0\n0 15 15 15 15 15\n15 15\n2\n'+' '.join(format(v,'.17g')for v in row)+'\nMANUFACTURED_CONTROL_NOT_HISTORICAL_OR_FIELD\n2 1 0 2100 0.015625\n').encode('ascii'))
     emitted=output/'emitted';emitted.mkdir();generated={};changes={}
     mapping={'mod_warm_bare_energy47':'mod_transition_energy52','S5EW4701':'S5EW5201','ENERGY47_ACTUAL_WATER_WARM_BARE_ATMOSPHERE_V1':'ENERGY52_ACTUAL_WATER_PARTIAL_TERMINAL_BARE_V1'}
-    for n in['seed','snow','route','finish','pending_native_probe','native','precheck_native','step','contact','top_donor','solve','skin']:mapping[n+'47']=n+'51'
+    for n in['seed','snow','route','finish','pending_native_probe','native','precheck_native','step','contact','top_donor','solve','skin']:mapping[n+'47']=n+'52'
     reverse={v:k for k,v in mapping.items()};assert len(reverse)==len(mapping)
     for name in['swap.f90','swap_main.f90','macropore.f90','original_temperature47.f90']:
         b=(previous/name).read_bytes();pin=view['files']['application/'+name];assert H(b)==pin['sha256'];s=re.sub(r'\b[A-Za-z_]\w*\b',lambda m:mapping.get(m[0],m[0]),b.decode());edits=[]
