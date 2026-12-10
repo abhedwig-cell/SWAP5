@@ -127,7 +127,7 @@ enddo
 do i=start,5
  call inspect_soil_freezing57(c,s,ready,generation,clock,temp,origin,exterior)
  if(.not.ready)error stop 'accepted owner invalid'
- f%heat_known=.true.;f%owner='EXPLICIT_MEASURED_CLOSED_CONTROL_HEAT57';f%context=identity
+ f%heat_known=.true.;f%owner='MANUFACTURED_PRESCRIBED_CLOSED_CONTROL_HEAT57';f%context=identity
  f%generation=generation+1;f%t0=clock;f%t1=times(i);f%heat=heat(i)
  call export_soil_freezing57(c,s,before,status)
  write(stem,'(a,i0)')'step-',i
