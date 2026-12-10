@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 H = lambda b: hashlib.sha256(b).hexdigest()
 
 
-def run(provider, output, opt, reuse_build=None):
+def run(provider, output, opt, reuse_build=None, guard=False):
     assert not subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT)
     actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT).decode().strip()
     compiler = Path(shutil.which('gfortran'))
@@ -47,6 +47,14 @@ def run(provider, output, opt, reuse_build=None):
     assert len(objects) == 63
     objects = [v for v in objects if v.name != 'headcalc.o']
     wrapper = ROOT/'tests/nomacro_science53/newton_wrapper.f90'
+    base_wrapper_sha = H(wrapper.read_bytes())
+    guard_edits = None
+    if guard:
+        assert reuse_build
+        from guard_wrapper import render
+        rendered, guard_edits = render(wrapper.read_text(encoding='utf8'))
+        wrapper = output/'guard_wrapper.f90'
+        wrapper.write_text(rendered, encoding='utf8', newline='\n')
     build = dict(actual_source=actual, optimization=opt,
         compiler_sha256=H(compiler.read_bytes()), inherited_provider_files=pins,
         original_PREPARED_sha256=H((provider/'PREPARED.json').read_bytes()),
@@ -56,7 +64,8 @@ def run(provider, output, opt, reuse_build=None):
         wrapper_sha256=H(wrapper.read_bytes()), original_input_inventory=input_pins,
         input_inventory={p.name:H(p.read_bytes()) for p in case.iterdir() if p.is_file()},
         output_only_SWCSV_disable_inverse_exact=True,
-        selection_sha256=H((wrapper.parent/'NEWTON_OBSERVATION_SELECTION_V1.json').read_bytes()),
+        selection_sha256=H((ROOT/'tests/nomacro_science53/NEWTON_OBSERVATION_SELECTION_V1.json').read_bytes()),
+        guard_selected=guard, guard_caller_derivation=guard_edits,
         inherited_objects=62, inherited_objects_optimization='O2',
         accepted_model_intervals=0, accepted_model_days=0, executions=[])
     def execute(argv, label, cwd):
@@ -75,15 +84,31 @@ def run(provider, output, opt, reuse_build=None):
         prior = json.loads((reuse_build/'BUILD.json').read_bytes())
         for key in ['optimization', 'compiler_sha256', 'inherited_provider_files',
                     'original_PREPARED_sha256', 'original_headcalc_sha256',
-                    'observed_headcalc_sha256', 'wrapper_sha256']:
+                    'observed_headcalc_sha256']:
             assert prior[key] == build[key], key
+        assert prior['wrapper_sha256'] == base_wrapper_sha
         assert [x['exit_code'] for x in prior['executions'][:3]] == [0,0,0]
-        shutil.copyfile(reuse_build/exe.name, exe)
-        assert exe.read_bytes() == (reuse_build/exe.name).read_bytes()
-        build['actual_binary_source'] = prior['actual_source']
-        build['binary_reuse'] = dict(path=str(reuse_build),
-            original_BUILD_sha256=H((reuse_build/'BUILD.json').read_bytes()),
-            executable_sha256=H(exe.read_bytes()), new_compiler_executions=0)
+        if guard:
+            build['actual_binary_source'] = actual
+            module = ROOT/'app/soil_energy53/root_revalidation.f90'
+            build['root_guard_sha256'] = H(module.read_bytes())
+            build['inherited_observed_head'] = dict(actual_source=prior['actual_source'],
+                original_BUILD_sha256=H((reuse_build/'BUILD.json').read_bytes()),
+                object_sha256=H((reuse_build/'headcalc.o').read_bytes()))
+            for file in [module, wrapper]:
+                execute([compiler, *flags, '-I', output, '-I', provider/'build/swap-obj',
+                         '-I', provider/'build/ttutil-obj', '-J', output, '-c', file],
+                        'compile-'+file.stem, output)
+            execute([compiler, '-Wl,--wrap=headcalc_', '-o', exe, *objects,
+                     reuse_build/'headcalc.o', output/'root_revalidation.o', output/'guard_wrapper.o',
+                     provider/'build/ttutil-obj/libttutil.a'], 'link', output)
+        else:
+            shutil.copyfile(reuse_build/exe.name, exe)
+            assert exe.read_bytes() == (reuse_build/exe.name).read_bytes()
+            build['actual_binary_source'] = prior['actual_source']
+            build['binary_reuse'] = dict(path=str(reuse_build),
+                original_BUILD_sha256=H((reuse_build/'BUILD.json').read_bytes()),
+                executable_sha256=H(exe.read_bytes()), new_compiler_executions=0)
     else:
         build['actual_binary_source'] = actual
         for file in [head, wrapper]:
@@ -125,12 +150,26 @@ def run(provider, output, opt, reuse_build=None):
         raw={name:dict(bytes=(case/name).stat().st_size, sha256=H((case/name).read_bytes()))
              for name in ['accepted-origin.bin', 'dirty-trial.bin', 'original-refusal.bin',
                           'caller-restored.bin', 'root-revalidated.bin', 'actual-refusal.txt']},
-        compiler_executions=0 if reuse_build else 3, component_processes=1, real_Newton_attempts=1,
+        compiler_executions=0 if reuse_build and not guard else 3,
+        component_processes=1, real_Newton_attempts=3 if guard else 1,
         accepted_model_intervals=0, accepted_model_days=0,
         manufactured_context_not_original_field_profile=True,
         accepted_trajectory_defect_proved=False, full_root_private_inventory_qualified=False,
         whole_private_rollback_qualified=False, excluded_pair_actual_selections=0,
         historical_scientific_equivalence='NOT_QUALIFIED')
+    if guard:
+        read_bytes = lambda name:(case/name).read_bytes()
+        assert read_bytes('guard-restored.bin') == origin
+        assert read_bytes('unsupported-policy-after.bin') == origin
+        assert read_bytes('dirty-guard-before.bin') == read_bytes('dirty-guard-after.bin')
+        assert read_bytes('clean-direct-origin.bin') == origin
+        assert read_bytes('guard-retry.bin') == read_bytes('clean-direct-result.bin')
+        result['root_guard'] = dict(status='REAL_REFUSAL_REVALIDATION_AND_CLEAN_DIRECT_RETRY_EXACT',
+            restored_observed_image_sha256=H(origin),
+            retry_and_direct_sha256=H(read_bytes('guard-retry.bin')),
+            unsupported_policy_and_dirty_state_refusals_inert=True,
+            accepted_HeadCalc_results=2, accepted_model_intervals=0,
+            production_default_integrated=False, whole_private_rollback_qualified=False)
     (output/'RESULT.json').write_bytes((json.dumps(result, indent=2)+'\n').encode())
     print(result['status'], opt, 'max-root-change', result['actual_root_output_max_change'])
 
@@ -141,5 +180,6 @@ if __name__ == '__main__':
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--opt', choices=['O0', 'O2'], required=True)
     p.add_argument('--reuse-build', type=Path)
+    p.add_argument('--guard', action='store_true')
     a = p.parse_args()
-    run(a.provider, a.output, a.opt, a.reuse_build)
+    run(a.provider, a.output, a.opt, a.reuse_build, a.guard)

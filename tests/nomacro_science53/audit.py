@@ -173,7 +173,8 @@ def retained_observations():
 def boundary():
     changed = git('diff', '--name-only', BASE, 'HEAD').decode().splitlines()
     assert all(n.startswith(('tests/nomacro_science53/',
-                             'integration/nomacro-science53/')) for n in changed), changed
+                             'integration/nomacro-science53/')) or
+               n == 'app/soil_energy53/root_revalidation.f90' for n in changed), changed
     assert git('rev-parse', 'HEAD:src') == git('rev-parse', BASE+':src')
     return dict(actual_head=git('rev-parse', 'HEAD').decode().strip(), baseline=BASE,
                 current_tracked_change_paths=changed, all_old_paths_literal=True,
