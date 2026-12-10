@@ -1,0 +1,10 @@
+{
+  "role": "Original prospective mathematical observer refusal, not a Fortran or science qualification failure",
+  "original_method_sha256": "4961a257d858ba3ec4c2f3e8c2e64665958ec670f7f4fed1b2fa89fd6ff2867a",
+  "original_method": "PROSPECTIVE_SURFACE_FROZEN_FEASIBILITY_INITIAL_REFUSED.py",
+  "actual_assertion": "atmosphere(used)-contact >= sublimation*(h_vapor(T_mix)-h_ice(T_mix))",
+  "diagnosis": "The observer incorrectly required nonnegative available heat even when sublimation was inactive. Literal E33 checks the sublimation heat reservation only inside its active-sublimation branch; negative thermal heat without sublimation is allowed.",
+  "correction": "Make this observer reservation conditional on positive sublimation, matching unchanged E33. All manufactured inputs, equations, budgets and source bodies unchanged.",
+  "qualified": false,
+  "whole_SWAP_energy_qualified": false
+}

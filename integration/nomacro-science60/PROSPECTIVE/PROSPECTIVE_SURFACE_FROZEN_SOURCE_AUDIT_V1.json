@@ -1,0 +1,57 @@
+{
+  "role": "Prospective source audit only, no physical implementation or qualification",
+  "actual_code59_M": "757f272351d362424c5f535804186d66ebd7f2dc",
+  "code59_metadata_admission_pending": true,
+  "source_files": {
+    "src/process/mod_pure_water_phase31.f90": {
+      "bytes": 5039,
+      "sha256": "b960ad8c443e9e9ef368a905624c959901c1625b4768aca4c3538ed2f480fb00"
+    },
+    "src/process/mod_open_water_phase33.f90": {
+      "bytes": 9305,
+      "sha256": "59e59d4659ae32fd5257b501be742b062cad4e052e441d564aba6e86780a9b05"
+    },
+    "src/process/mod_atmosphere_phase_soil39.f90": {
+      "bytes": 13613,
+      "sha256": "4b801524546d0548b61028c938aa5ce9947e31ee2dc7089b82d366d0ef09a1c4"
+    },
+    "src/process/mod_terminal_explicit_soil52.f90": {
+      "bytes": 11887,
+      "sha256": "900bbea2fe588df8e4047012a487d5d3802804d6ac2c6462641e9135251b7ca3"
+    },
+    "src/process/mod_coupled_soil_energy59.f90": {
+      "bytes": 22649,
+      "sha256": "0b605b7073d0722b838a4196d84150984d7f4c32d3e008e4e03f2e6c3fc2dd8b"
+    },
+    "src/process/mod_phase_energy13.f90": {
+      "bytes": 12953,
+      "sha256": "23adb7faee8957c068c8c4867cb15e9fd152daeb40f4267185fe406646dc1c23"
+    }
+  },
+  "findings": [
+    "E33 retains real staged mix/sublimation/thermal/drain packets and the actual heated liquid donor even at an empty final endpoint.",
+    "A fictitious empty final surface temperature cannot replace the actual heated export donor in a single endpoint E13 internal-face packet. Reuse E33 staged packets and couple the actual export mass/donor to59 instead.",
+    "E52 is explicitly warm-soil previous-temperature contact, so it must remain literal and must not be relabelled as a frozen-soil parent.",
+    "Use a separate new composition for actual surface/atmosphere plus59, with fixed global origins and true exterior ledgers; no default B1 activation.",
+    "Empty continuation needs a separate massless bare-skin heat equation and actual vapor enthalpy; its inactive bulk surface stores no fictitious temperature."
+  ],
+  "required_equations": {
+    "phase_interval": "H_heated-H_surface_before-H_precip-Q_atmos(T_heated)+Q_contact+sublimation*h_vapor(T_mix)=0; drain q*h_liquid(T_heated) is internal to soil.",
+    "contact": "Q_contact=G_surface*dt_seconds*(T_surface_used-T_soil1_final); opposite signs once.",
+    "bare_interval": "Q_atmos(T_skin)-Q_contact-evaporation*(h_vapor(T_skin)-h_liquid(T_soil1_final))=0.",
+    "true_exterior": "Actual atmosphere + actual rain/snow donor enthalpy - sublimation/bare vapor enthalpy + lower/distributed soil ports. Never include contact or surface-to-soil liquid twice."
+  },
+  "proposed_manufactured_regimes": [
+    "liquid/ice coexistence with snow/rain/sublimation and partial infiltration",
+    "heated complete liquid export to the frozen-soil column",
+    "empty massless bare continuation with actual evaporation",
+    "return of a cold pure-ice surface"
+  ],
+  "no_original_model_periods": true,
+  "no_Fortran_producer_executed": true,
+  "implemented": false,
+  "qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}
