@@ -41,6 +41,7 @@ def source_fixture(out,kind):
  return project,reference,changes
 
 def qualify(build,out,opt,reuse=None):
+ build.mkdir(parents=True,exist_ok=True)
  out.mkdir(parents=True,exist_ok=False)
  result=dict(source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),optimization=opt,contexts=[],complete=False,native_limit_seconds=20,physics_changes=False,budget_changes=False)
  def persist():(out/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n')

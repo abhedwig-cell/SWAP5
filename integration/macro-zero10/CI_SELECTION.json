@@ -9,5 +9,8 @@
   "ordinary_compile_limit_seconds": 20,
   "existing_backend_bootstrap_compile_exception_seconds": 60,
   "physics_changes": false,
-  "budget_changes": false
+  "budget_changes": false,
+  "selection_revision": 2,
+  "previous_run": 48514825495,
+  "previous_failure": "Harness parent build directory absent on fresh Ubuntu runner; both stopped before compilation or native execution. Create parent as the registered Windows allocation already did. Production unchanged."
 }
