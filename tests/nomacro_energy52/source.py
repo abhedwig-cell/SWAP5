@@ -1,7 +1,7 @@
 """Prospective E52 boundary. Closed owners are never projected to this HEAD."""
 import pathlib, subprocess
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BASE = 'e0536290049a9f48ed593585dab9820666b4675c'
+BASE = '91a05dcf47b9b12301f066f0843cd722056e4cb1'
 def git(*args):
     return subprocess.check_output(['git', *args], cwd=ROOT)
 def tree(ref):
