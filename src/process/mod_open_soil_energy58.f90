@@ -50,6 +50,7 @@ module mod_open_soil_energy58
  end type
  public::create_open_soil58,seed_open_soil58,trial_open_soil58,commit_open_soil58
  public::inspect_open_soil58,inspect_trial_open_soil58,export_open_soil58,import_open_soil58
+ public::query_open_soil58
 contains
  ! A fresh, stateless SF57 reference context at each independently supplied mass.
  ! Its artificial 0C reference is never seeded, evolved, imported or published.
@@ -364,5 +365,26 @@ contains
   v%context=transfer(words(15:22),v%context)
   if(.not.valid_state(c,v))return
   s=v;status=OS58_OK
+ end subroutine
+ subroutine query_open_soil58(c,mass,t,liquid,ice,total,u,status)
+  type(open_soil58_context_t),intent(in)::c
+  real(real64),intent(in)::mass,t
+  real(real64),intent(out)::liquid,ice
+  real(real128),intent(out)::total,u
+  integer,intent(out)::status
+  type(hydraulic_inventory56_t)::h
+  type(open_soil58_forcing_t)::f
+  type(phase_energy13_request_t)::q
+  type(phase_energy13_result_t)::v
+  ! Stateless stock observation through the unchanged actual request/kernel path.
+  ! No accepted state, origin, generation or cumulative ledger is changed.
+  liquid=0;ice=0;total=0;u=0;status=OS58_STATE
+  if(.not.c%ready)return
+  h%face=[0d0,0d0];h%source_in=[0d0];h%source_out=[0d0];f%heat_known=.true.
+  call request(c,mass,mass,t,t,h,f,q,status);if(status/=OS58_OK)return
+  call evaluate_phase_energy13(q,v);status=OS58_CALORIC
+  if(.not.v%admissible)return
+  liquid=q%m0(1,1);ice=q%m0(2,1);total=sum(real(q%m0(:,1),real128))
+  u=real(v%u0(1),real128);status=OS58_OK
  end subroutine
 end module
