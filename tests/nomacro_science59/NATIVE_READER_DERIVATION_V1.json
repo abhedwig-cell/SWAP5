@@ -1,0 +1,27 @@
+{
+  "role": "Exact inverse to fresh local physical variant body; only explicit new scientific actor/compiler/source-I/O/archive-path differences. Independent mathematical/physical/refusal/native assertions literal.",
+  "original": "tests/nomacro_science59/read.py",
+  "function_sha256": "8b98a4033b17c2690bf67bd48266fc88209efc4e87a6bd098892a3c65d169564",
+  "replacements": [
+    {
+      "before": "def variant(directory,contract,roots):",
+      "after": "def read_native_variant(directory,contract,roots):",
+      "count": 1
+    },
+    {
+      "before": "assert build['compiler_sha256']=='d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371'",
+      "after": "assert build['compiler_sha256']in COMPILERS",
+      "count": 1
+    },
+    {
+      "before": " for name,pin in build['source_sha256'].items():\n  path=Path(name);raw=(directory/'source'/path.name).read_bytes();assert H(raw)==pin\n  if path.is_relative_to(ROOT):\n   b=git('show',SCI+':'+path.relative_to(ROOT).as_posix());assert pin in(H(b),H(b.replace(b'\\n',b'\\r\\n')))",
+      "after": " validate_native_sources(directory,build)",
+      "count": 1
+    },
+    {
+      "before": "    stem=folder/f'step-{step}-child-{j+1}';raw=Path(str(stem)+'-candidate.bin').read_bytes();assert raw==candidate[152+176*j:328+176*j]\n    cq=packet_from_bytes(Path(str(stem)+'-request.txt').read_bytes());cv=parse(Path(str(stem)+'-ledger.txt'));caloric(cq,cv)",
+      "after": "    raw=(folder/f'step-{step}-child-{j+1}-candidate.bin').read_bytes();assert raw==candidate[152+176*j:328+176*j]\n    cq=packet_from_bytes((folder/f'step-{step}-child-{j+1}-request.txt').read_bytes());cv=parse(folder/f'step-{step}-child-{j+1}-ledger.txt');caloric(cq,cv)",
+      "count": 1
+    }
+  ]
+}
