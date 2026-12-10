@@ -187,11 +187,11 @@ def parallel_admission():
     body=blob(rawdata,rawpath);assert H(body)==rawpin
     with zipfile.ZipFile(io.BytesIO(body)) as original:
         assert original.testzip() is None
-        m=json.loads(original.read('manifest.json'));seen=set()
+        m=json.loads(original.read('manifest.json'));seen={}
         for row in m['files']+m['source_bytes']:
             if row['member'] not in seen:
-                b=original.read(row['member']);assert len(b)==row['bytes'] and H(b)==row['sha256']
-                seen.add(row['member'])
+                b=original.read(row['member']);seen[row['member']]=(len(b),H(b))
+            assert seen[row['member']]==(row['bytes'],row['sha256'])
         assert len(m['files'])==605 and len(m['source_bytes'])==3600 and len(seen)==776
     science=reports[2]['science']
     assert science['data_commit']==rawdata and science['archive_sha256']==rawpin
