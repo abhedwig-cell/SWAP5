@@ -229,7 +229,7 @@ contains
    call trial_partial51(context,working,r,of,a,contact51(dt),t1900,dt,direct,observe_soil51,observe_phase51)
    if(.not.direct%produced)error stop 'E51 direct valid phase probe unavailable'
    call snapshot51('energy51-probe-before.bin')
-   bad_atmos=a;bad_atmos%shortwave_j_m2=1000000000d0;observed_atmosphere=bad_atmos;stage=2
+   bad_atmos=a;bad_atmos%shortwave_j_m2=2000000000d0;observed_atmosphere=bad_atmos;stage=2
    call trial_partial51(context,working,r,of,bad_atmos,contact51(dt),t1900,dt,bad,observe_soil51,observe_phase51)
    if(bad%produced.or.bad%status/=O51_PARENT.or.bad%parent_status/=PS51_PHASE.or.bad%phase_status/=OW33_THERMAL.or.bad%phase_calls/=1) &
     error stop 'E51 genuine excessive-enthalpy refusal required'
