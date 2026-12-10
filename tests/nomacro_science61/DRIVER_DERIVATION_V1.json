@@ -1,0 +1,252 @@
+{
+  "role": "Real producer driver construction trace only. Old query grids are deliberately not rerun. Actual N-specific refusals, raw operation counters and complete every-cell/global caloric observations require new qualification.",
+  "original_source_path": "tests/nomacro_science60/driver60.py",
+  "original_generated_prefix_sha256": "569ddf8c1d159906ead70948a76aabdc2244fc67b0dedb40787fc1aa6b08519a",
+  "pure_serialization_helper": "tests/nomacro_science57/driver57.py source tail only, no old physical main executed",
+  "pure_helper_sha256": "894996365b213152ea0961d325d51cfa21635464a244422cc7b28b48cc92ec3e",
+  "ordered_replacements": [
+    {
+      "before": "mod_surface_frozen_energy60",
+      "after": "mod_surface_profile_energy61",
+      "count": 1
+    },
+    {
+      "before": "mod_coupled_soil_energy59",
+      "after": "mod_profile_soil_energy61",
+      "count": 1
+    },
+    {
+      "before": "surface_frozen60",
+      "after": "surface_profile61",
+      "count": 49
+    },
+    {
+      "before": "CS59",
+      "after": "PF61",
+      "count": 3
+    },
+    {
+      "before": "SF60",
+      "after": "SP61",
+      "count": 13
+    },
+    {
+      "before": "driver60",
+      "after": "driver61",
+      "count": 1
+    },
+    {
+      "before": "REFUSAL60",
+      "after": "REFUSAL61",
+      "count": 6
+    },
+    {
+      "before": "FAILURE60",
+      "after": "FAILURE61",
+      "count": 1
+    },
+    {
+      "before": "STATE60",
+      "after": "STATE61",
+      "count": 1
+    },
+    {
+      "before": "integer::u,i,j,k,status,rc,start,logunit",
+      "after": "integer::u,i,j,k,status,rc,start,logunit,ncells,middle",
+      "count": 1
+    },
+    {
+      "before": "character(64)::identity,soil_id,ids(2),badid,badids(2)",
+      "after": "character(64)::identity,soil_id,badid\ncharacter(64),allocatable::ids(:),badids(:)",
+      "count": 1
+    },
+    {
+      "before": "real(real64)::times(5),forcing(21,5),clock,t(2),mass(2),qt",
+      "after": "real(real64)::times(5),clock,qt\nreal(real64),allocatable::forcing(:,:),t(:),mass(:)",
+      "count": 1
+    },
+    {
+      "before": "if(trim(header)/='SP61_EXPLICIT_STAGED_SURFACE_ATMOSPHERE_FROZEN_COLUMN_V1')error stop 'wrong physical contract'",
+      "after": "if(trim(header)/='SP61_EXPLICIT_STAGED_SURFACE_ATMOSPHERE_FROZEN_PROFILE_V1')error stop 'wrong physical contract'\nread(u,*)ncells\nif(ncells<1.or.ncells>256)error stop 'invalid profile size'\nallocate(ids(ncells),badids(ncells),forcing(5*ncells+11,5),p%soil%soil(ncells),p%soil%conductance(ncells-1))\nallocate(initial%soil%temperature(ncells),initial%soil%total_water(ncells))\nallocate(water%interior_face(ncells-1),water%source_in(ncells),water%source_out(ncells))\nallocate(f%soil_heat(ncells),f%soil_source_temperature(ncells),f%soil_heat_known(ncells),f%soil_source_known(ncells))",
+      "count": 1
+    },
+    {
+      "before": "read(u,'(a)')p%owner;read(u,'(a)')identity;read(u,'(a)')soil_id;read(u,'(a)')ids(1);read(u,'(a)')ids(2)",
+      "after": "read(u,'(a)')p%owner;read(u,'(a)')identity;read(u,'(a)')soil_id\ndo i=1,ncells\n read(u,'(a)')ids(i)\nenddo",
+      "count": 1
+    },
+    {
+      "before": "read(u,*)p%soil%soil(1)%known,p%soil%soil(1)%vapor_active,p%soil%soil(1)%solute_active,p%soil%soil(1)%expansion_active\nread(u,'(a)')p%soil%soil(1)%owner\nread(u,*)p%soil%soil(1)%theta_r,p%soil%soil(1)%theta_s,p%soil%soil(1)%alpha,p%soil%soil(1)%n,p%soil%soil(1)%m, &\n p%soil%soil(1)%psi0,p%soil%soil(1)%rho,p%soil%soil(1)%dz,p%soil%soil(1)%tm,p%soil%soil(1)%g,p%soil%soil(1)%latent, &\n p%soil%soil(1)%water_cp,p%soil%soil(1)%ice_cp,p%soil%soil(1)%background_capacity,p%soil%soil(1)%tmin,p%soil%soil(1)%tmax\np%soil%soil(2)=p%soil%soil(1)\n",
+      "after": "do i=1,ncells\nread(u,*)p%soil%soil(i)%known,p%soil%soil(i)%vapor_active,p%soil%soil(i)%solute_active,p%soil%soil(i)%expansion_active\nread(u,'(a)')p%soil%soil(i)%owner\nread(u,*)p%soil%soil(i)%theta_r,p%soil%soil(i)%theta_s,p%soil%soil(i)%alpha,p%soil%soil(i)%n,p%soil%soil(i)%m, &\n p%soil%soil(i)%psi0,p%soil%soil(i)%rho,p%soil%soil(i)%dz,p%soil%soil(i)%tm,p%soil%soil(i)%g,p%soil%soil(i)%latent, &\n p%soil%soil(i)%water_cp,p%soil%soil(i)%ice_cp,p%soil%soil(i)%background_capacity,p%soil%soil(i)%tmin,p%soil%soil(i)%tmax\nenddo\n",
+      "count": 1
+    },
+    {
+      "before": "SP61_WORDS",
+      "after": "surface_profile61_words(c)",
+      "count": 2
+    },
+    {
+      "before": "do j=1,16",
+      "after": "do j=1,26",
+      "count": 1
+    },
+    {
+      "before": "case(13);badids(2)=ids(1)",
+      "after": "case(13);badids(ncells)=identity",
+      "count": 1
+    },
+    {
+      "before": "case(16);badi%soil%total_water(2)=0",
+      "after": "case(16);badi%soil%total_water(ncells)=0\n case(17);badp%soil%soil=badp%soil%soil(:ncells-1)\n case(18);badp%soil%conductance=[badp%soil%conductance,0d0]\n case(19);badi%soil%temperature=badi%soil%temperature(:ncells-1)\n case(20);badi%soil%total_water=badi%soil%total_water(:ncells-1)\n case(21);badids(1)=soil_id\n case(22);badp%soil%soil(ncells)%water_cp=4190\n case(23);deallocate(badp%soil%conductance)\n case(24);deallocate(badi%soil%temperature)\n case(25);badp%soil%known=.false.\n case(26);badp%soil%soil(ncells)%known=.false.",
+      "count": 1
+    },
+    {
+      "before": "zero%available=.true.;zero%owner=p%owner;zero%retention=p%retention\ncall trial_open_water33(p%surface,empty,zero,material)\nif(.not.material%mix_ledger%admissible)error stop 'caloric material query setup'\ncall emit_request('query-material-request.txt',material%mix_request)\nopen(newunit=u,file='specific-enthalpy-grid.txt',status='replace')\ndo i=1,3\n do j=1,3\n  qt=real((j-2)*20,real64)\n  call observe_specific_enthalpy_phase_energy13(material%mix_request,i,qt,.true.,hq,status)\n  if(status/=0)error stop 'valid enthalpy observer refused'\n  write(u,'(2(i0,1x),es27.18e3,1x,es46.36e4)')i,status,qt,hq\n enddo\nenddo\nclose(u)\na%forcing_available=.true.;a%properties_available=.true.;a%owner=p%owner\na%albedo=p%albedo;a%emissivity=p%emissivity;a%sigma_j_m2_s_K4=p%sigma\na%duration_seconds=(times(1)-initial%soil%time)*p%soil%seconds_per_time_unit\na%air_contact_j_m2_K=p%air_contact_W_m2_K*a%duration_seconds\na%shortwave_j_m2=forcing(13,1);a%longwave_down_j_m2=forcing(14,1);a%air_temperature_c=forcing(15,1)\nopen(newunit=u,file='atmosphere-query-grid.txt',status='replace')\ndo j=1,3\n qt=real((j-2)*20,real64);call query_atmosphere_heat39(a,qt,.true.,heat,parts,status)\n if(status/=0)error stop 'valid atmosphere observer refused'\n write(u,'(i0,1x,es27.18e3,1x,5es46.36e4)')status,qt,heat,parts\nenddo\nclose(u)\ndo j=1,12\n badq=material%mix_request;bada=a;hq=-123;top=-123;bottom=-123;heat=-123;parts=-123\n select case(j)\n case(1);call observe_specific_enthalpy_phase_energy13(badq,0,0d0,.true.,hq,status)\n case(2);call observe_specific_enthalpy_phase_energy13(badq,1,0d0,.false.,hq,status)\n case(3);call observe_specific_enthalpy_phase_energy13(badq,1,ieee_value(0d0,ieee_quiet_nan),.true.,hq,status)\n case(4);call observe_specific_enthalpy_phase_energy13(badq,1,21d0,.true.,hq,status)\n case(5);badq%properties_available=.false.;call observe_specific_enthalpy_phase_energy13(badq,1,0d0,.true.,hq,status)\n case(6);badq%heat_known(1)=.false.;call observe_outer_advective_phase_energy13(badq,top,bottom,status)\n case(7);badq%heat(1)=1;call observe_outer_advective_phase_energy13(badq,top,bottom,status)\n case(8);bada%properties_available=.false.;call query_atmosphere_heat39(bada,0d0,.true.,heat,parts,status)\n case(9);call query_atmosphere_heat39(bada,0d0,.false.,heat,parts,status)\n case(10);call query_atmosphere_heat39(bada,ieee_value(0d0,ieee_quiet_nan),.true.,heat,parts,status)\n case(11);bada%albedo=1.5d0;call query_atmosphere_heat39(bada,0d0,.true.,heat,parts,status)\n case(12);bada%shortwave_j_m2=-1;call query_atmosphere_heat39(bada,0d0,.true.,heat,parts,status)\n end select\n if(status==0)error stop 'invalid observation accepted'\n if(j<=5.and.hq/=0)error stop 'invalid specific enthalpy exposed value'\n if(j>=6.and.j<=7)then\n  if(top/=0.or.bottom/=0)error stop 'invalid exterior query exposed values'\n endif\n if(j>=8)then\n  if(heat/=0.or.any(parts/=0))error stop 'invalid atmosphere query exposed values'\n endif\n write(logunit,*)'QUERY_REFUSAL61',j,status\nenddo\n",
+      "after": "! Prior E13/E39 readonly-query qualification is reused unchanged.\n",
+      "count": 1
+    },
+    {
+      "before": "water%interior_face=forcing(1,i);water%bottom_face=forcing(2,i);water%source_in=forcing(3:4,i);water%source_out=forcing(5:6,i)",
+      "after": "water%interior_face=forcing(1:ncells-1,i);water%bottom_face=forcing(ncells,i)\n water%source_in=forcing(ncells+1:2*ncells,i);water%source_out=forcing(2*ncells+1:3*ncells,i)",
+      "count": 1
+    },
+    {
+      "before": "f%soil_heat=forcing(7:8,i);f%soil_source_temperature=forcing(9:10,i);f%bottom_temperature=forcing(11,i);f%bottom_conduction=forcing(12,i)",
+      "after": "f%soil_heat=forcing(3*ncells+1:4*ncells,i);f%soil_source_temperature=forcing(4*ncells+1:5*ncells,i)\n f%bottom_temperature=forcing(5*ncells+1,i);f%bottom_conduction=forcing(5*ncells+2,i)",
+      "count": 1
+    },
+    {
+      "before": "forcing(13,i)",
+      "after": "forcing(5*ncells+3,i)",
+      "count": 1
+    },
+    {
+      "before": "forcing(14,i)",
+      "after": "forcing(5*ncells+4,i)",
+      "count": 1
+    },
+    {
+      "before": "forcing(15,i)",
+      "after": "forcing(5*ncells+5,i)",
+      "count": 1
+    },
+    {
+      "before": "forcing(16,i)",
+      "after": "forcing(5*ncells+6,i)",
+      "count": 1
+    },
+    {
+      "before": "forcing(17,i)",
+      "after": "forcing(5*ncells+7,i)",
+      "count": 1
+    },
+    {
+      "before": "forcing(18,i)",
+      "after": "forcing(5*ncells+8,i)",
+      "count": 1
+    },
+    {
+      "before": "forcing(19,i)",
+      "after": "forcing(5*ncells+9,i)",
+      "count": 1
+    },
+    {
+      "before": "forcing(20,i)",
+      "after": "forcing(5*ncells+10,i)",
+      "count": 1
+    },
+    {
+      "before": "forcing(21,i)",
+      "after": "forcing(5*ncells+11,i)",
+      "count": 1
+    },
+    {
+      "before": "f%soil_heat_known=.true.;f%soil_source_known=.true.",
+      "after": "f%soil_heat_known=.true.;f%soil_source_known=.true.",
+      "count": 1
+    },
+    {
+      "before": "do j=1,19\n   badinterval",
+      "after": "do j=1,26\n   if(ncells==1.and.j==19)cycle\n   if(ncells<3.and.j==26)cycle\n   badinterval",
+      "count": 1
+    },
+    {
+      "before": "badf%soil_source_known(2)",
+      "after": "badf%soil_source_known(ncells)",
+      "count": 1
+    },
+    {
+      "before": "badf%soil_heat_known(2)",
+      "after": "badf%soil_heat_known(ncells)",
+      "count": 1
+    },
+    {
+      "before": "badf%soil_heat(2)",
+      "after": "badf%soil_heat(ncells)",
+      "count": 2
+    },
+    {
+      "before": "badf%soil_source_temperature(2)",
+      "after": "badf%soil_source_temperature(ncells)",
+      "count": 1
+    },
+    {
+      "before": "badwater%source_in(2)",
+      "after": "badwater%source_in(ncells)",
+      "count": 1
+    },
+    {
+      "before": "case(19);badpolicy%soil%max_iterations=1",
+      "after": "case(19);badpolicy%soil%max_iterations=1\n   case(20);badwater%interior_face=[water%interior_face,0d0]\n   case(21);badwater%source_in=water%source_in(:ncells-1)\n   case(22);badf%soil_heat=f%soil_heat(:ncells-1)\n   case(23);badf%soil_source_known=f%soil_source_known(:ncells-1)\n   case(24);deallocate(badwater%source_out)\n   case(25);deallocate(badf%soil_source_temperature)\n   case(26);middle=(ncells+1)/2;badf%soil_heat(middle)=1d8",
+      "count": 1
+    },
+    {
+      "before": "if(any(obs%soil_cell_status/=[OS58_OK,OS58_DOMAIN]))error stop 'late second cell refusal not real'",
+      "after": "if(any(obs%soil_cell_status(:ncells-1)/=OS58_OK).or.obs%soil_cell_status(ncells)/=OS58_DOMAIN)error stop 'late last-cell refusal not real'",
+      "count": 1
+    },
+    {
+      "before": "if(any(obs%soil_cell_status/=[OS58_OK,OS58_DOMAIN]))error stop 'bare second cell refusal not real'",
+      "after": "if(any(obs%soil_cell_status(:ncells-1)/=OS58_OK).or.obs%soil_cell_status(ncells)/=OS58_DOMAIN)error stop 'bare last-cell refusal not real'",
+      "count": 1
+    },
+    {
+      "before": "   call emit(trim(negative)//'-soil-ledger.txt',obs%soil_binding%ledger);call emit(trim(negative)//'-phase-ledger.txt',obs%phase%mix_ledger)",
+      "after": "   if(j==26)then\n    if(obs%status/=SP61_SOIL.or.obs%phase_status/=OW33_OK.or.obs%phase_stages/=4.or.obs%soil_calls/=1)error stop 'middle-cell late refusal not real'\n    if(any(obs%soil_cell_status(:middle-1)/=OS58_OK).or.obs%soil_cell_status(middle)/=OS58_DOMAIN)error stop 'middle-cell actual status missing'\n    if(any(obs%soil_cell_status(middle+1:)/=OS58_INPUT))error stop 'unattempted later cell has stale success'\n   endif\n   call emit(trim(negative)//'-soil-ledger.txt',obs%soil_binding%ledger);call emit(trim(negative)//'-phase-ledger.txt',obs%phase%mix_ledger)",
+      "count": 1
+    },
+    {
+      "before": "do j=1,22\n   damaged=before",
+      "after": "do j=1,24\n   if(ncells==1.and.j==24)cycle\n   damaged=before",
+      "count": 1
+    },
+    {
+      "before": "case(19);damaged(45)=damaged(45)+1",
+      "after": "case(19)\n    if(ncells==1)then\n     damaged(45)=0\n    else\n     damaged(45)=damaged(45)+1\n    endif",
+      "count": 1
+    },
+    {
+      "before": "case(21);damaged=[before,0_int64]",
+      "after": "case(21);damaged=[before,0_int64]\n   case(23);damaged(43+(ncells/2)*22)=0\n   case(24);damaged(43+(ncells-1)*22)=0",
+      "count": 1
+    },
+    {
+      "before": "'-child59-native.bin',words(24:86)",
+      "after": "'-profile61-native.bin',words(24:)",
+      "count": 1
+    },
+    {
+      "before": "write(logunit,'(a,1x,i0,1x,8es27.18e3,1x,l2,1x,4es46.36e4)')'STATE61'",
+      "after": "write(logunit,'(*(g0,1x))')'STATE61'",
+      "count": 1
+    }
+  ],
+  "dynamic_selected_cells": [
+    1,
+    2,
+    4
+  ],
+  "skip_controls_with_no_physical_meaning": "N=1 has no inner cell interface: strict-inner refusal not selected; middle-cell negative selected only for N>=3.",
+  "qualified": false,
+  "whole_SWAP_energy_qualified": false
+}
