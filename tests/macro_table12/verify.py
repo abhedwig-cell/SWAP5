@@ -1,6 +1,7 @@
 """Current literal dependency surface and immutable bounded table science owner."""
-import argparse,json
+import argparse,json,sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from source import check
 import data
 def publication_dependencies_unchanged():check();return True

@@ -16,8 +16,8 @@
     63
   ],
   "inherited_raw": "bf901fc5eda19f0364548f78ca49e7c591915748",
-  "recovery": "CONTRACT.md",
-  "next_action": "Central preservation, independent actual source/raw readback and bounded C/S/M admission",
+  "recovery": "RECOVERY.md",
+  "next_action": "Bounded current-source/raw candidate genuine merge and canonical admission; no more model periods",
   "admission_baseline": "f50dcf99a73c92411352790b8ce780499ac90528",
   "windows_O0_O2_completed": true,
   "windows_native_exact": true,
@@ -32,5 +32,9 @@
   "all_own_restarts_exact": true,
   "original_current_reference_exact_per_host": true,
   "maximum_native_seconds": 10.30818419996649,
-  "maximum_component_residual_cm": 2.9249953492822313e-15
+  "maximum_component_residual_cm": 2.9249953492822313e-15,
+  "preserved": true,
+  "immutable_data": "7deab37459d9bc7a64815f213d99c9a205705969",
+  "refusal_controls": 28,
+  "maximum_cumulative_residual_cm": 1.3206102877916237e-13
 }
