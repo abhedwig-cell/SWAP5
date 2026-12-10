@@ -76,7 +76,10 @@ def read(directory,output):
             assert ps==0 and current and len(current)==1 and same(parent_rows[current[0]][0],q) and same(parent_rows[current[0]][1],r)
             assert p['candidate_available'] and p['export_available'] and p['temperature_available'] and p['candidate'][2]==p['liquid_export_t']==0.
             assert min(p['candidate'][:2])>0 and p['liquid_export']>0
-            wanted=copy.deepcopy(q0);wanted['water_boundary_t'][0]=0.;wanted['water_boundary_available'][0]=True;wanted['heat_into'][0]=float(-contact/S);wanted['heat_available'][0]=True
+            # Reconstruct the binary64 rounding from exact input values. The
+            # printed real128 contact can lie on the other side of a binary64
+            # midpoint after decimal rendering; it is an observation, not input.
+            wanted=copy.deepcopy(q0);wanted['water_boundary_t'][0]=0.;wanted['water_boundary_available'][0]=True;wanted['heat_into'][0]=float(-fresh_contact/S);wanted['heat_available'][0]=True
             assert same(q,wanted)
             assert abs(10*EX(q['water_face'][0])-EX(p['liquid_export']))<=ML
             assert q['water_boundary_t'][0]==p['liquid_export_t']
