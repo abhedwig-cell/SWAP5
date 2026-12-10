@@ -81,14 +81,29 @@ def run(provider, output, reuse_build=None):
     if reuse_build:
         prior = json.loads((reuse_build/'BUILD.json').read_bytes())
         for key in ('compiler_sha256', 'inherited_provider_files', 'original_head_sha256',
-                    'observed_head_sha256', 'wrapper_sha256'):
+                    'observed_head_sha256'):
             assert prior[key] == recipe[key], key
         assert [x['exit_code'] for x in prior['executions'][:3]] == [0,0,0]
-        shutil.copyfile(reuse_build/exe.name, exe)
-        assert exe.read_bytes() == (reuse_build/exe.name).read_bytes()
-        recipe['actual_binary_source'] = prior['actual_source']
-        recipe['binary_reuse'] = dict(original_BUILD_sha256=H((reuse_build/'BUILD.json').read_bytes()),
-                                     executable_sha256=H(exe.read_bytes()), new_compiler_executions=0)
+        if prior['wrapper_sha256'] == recipe['wrapper_sha256']:
+            shutil.copyfile(reuse_build/exe.name, exe)
+            assert exe.read_bytes() == (reuse_build/exe.name).read_bytes()
+            recipe['actual_binary_source'] = prior['actual_source']
+            recipe['binary_reuse'] = dict(original_BUILD_sha256=H((reuse_build/'BUILD.json').read_bytes()),
+                                         executable_sha256=H(exe.read_bytes()), new_compiler_executions=0)
+        else:
+            old = git('show', prior['actual_source']+':tests/nomacro_science54/newton_wrapper.f90').replace(b'\r', b'')
+            new = wrapper.read_bytes().replace(b'\r', b'')
+            assert old.count(b'h(1:numnod)=-4400') == 1
+            assert new == old.replace(b'h(1:numnod)=-4400', b'h(1:numnod)=-100', 1)
+            recipe['actual_binary_source'] = actual
+            recipe['observed_head_reuse'] = dict(actual_source=prior['actual_source'],
+                original_BUILD_sha256=H((reuse_build/'BUILD.json').read_bytes()),
+                object_sha256=H((reuse_build/'headcalc.o').read_bytes()),
+                wrapper_change_only='manufactured origin h=-4400 to -100 cm')
+            execute([compiler, *flags, '-I', provider/'build/swap-obj', '-I', provider/'build/ttutil-obj',
+                     '-J', output, '-c', wrapper], 'compile-newton_wrapper', output)
+            execute([compiler, '-Wl,--wrap=headcalc_', '-o', exe, *objects, reuse_build/'headcalc.o',
+                     output/'newton_wrapper.o', provider/'build/ttutil-obj/libttutil.a'], 'link', output)
     else:
         recipe['actual_binary_source'] = actual
         for file in (head, wrapper):
@@ -123,7 +138,7 @@ def run(provider, output, reuse_build=None):
                   maximum_observed_derived_output_difference=max(abs(x-y) for x,y in zip(b[physical:],a[physical:])),
                   literal_root_revalidation_observed_image_exact=r==a,
                   full_private_inventory_qualified=False, public_revalidation_guard_qualified=False,
-                  compiler_executions=0 if reuse_build else 3, component_processes=1, real_Newton_attempts=1,
+                  compiler_executions=len(recipe['executions'])-1, component_processes=1, real_Newton_attempts=1,
                   accepted_model_intervals=0, accepted_model_days=0,
                   manufactured_context_not_historical_case=True,
                   whole_SWAP_energy_qualified=False, historical_scientific_equivalence='NOT_QUALIFIED',

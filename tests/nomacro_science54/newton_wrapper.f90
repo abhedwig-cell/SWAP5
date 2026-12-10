@@ -26,7 +26,7 @@ subroutine science54_headcalc() bind(C,name='__wrap_headcalc_')
  noddrz=2;rd=abs(zbotcp(2));ptra=.1d0
  hlim3l=-800;hlim3h=-200;hlim4=-8000;adcrh=.5d0;adcrl=.1d0
  sw_salinity=0;sw_compensate=0;swdmi2rd=0;cumdens_top(1:3)=[0d0,.5d0,1d0]
- h(1:numnod)=-4400
+ h(1:numnod)=-100
  do i=1,numnod
   theta(i)=watcon(i,h(i))
  enddo

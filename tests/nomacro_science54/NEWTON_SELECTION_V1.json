@@ -56,5 +56,13 @@
     "compile_link_commands": 0,
     "component_processes": 1,
     "accepted_intervals": 0
+  },
+  "dry_context_actual_outcome": "Original microscopic uptake ~6.0927135433303195e-9 cm/day at h=-4400; the real original HeadCalc returned without fldecdt after its permitted iteration. Guard542 refused to label this a Newton rollback test. No accepted full model interval.",
+  "selected_wet_discriminator": {
+    "head_cm": -100,
+    "reason": "Dry root demand too small to require more than one Newton iteration; choose a concrete well-watered manufactured context, keeping original micro/oxygen parameters and all tolerances.",
+    "new_compile_link_commands": 2,
+    "reuse": "Exact already observed original headcalc.o and 62 original provider objects",
+    "maximum_additional_component_processes": 1
   }
 }
