@@ -1,5 +1,20 @@
 # SWAP5 Status-A current architecture
 
+<!-- MACRO-ZERO10-STATUS-BEGIN -->
+## Source-bound zero root uptake (2026-12-10)
+
+MACRO-ZERO10 extends the initial active crop/root window with valid zero demand
+and positive demand fully reduced by drought. These two source modifications are
+manufactured verification, with the original positive case retained as control.
+Windows and Ubuntu O0/O2 native runs and exact own restarts have passed;
+canonical admission remains pending. Root physics, numerical controls, native4
+and water budgets are unchanged. Compound root-budget history uses version2.
+See [active crop/root input](../science/MACRO_V5_ACTIVE_CROP09.md) and
+integration/macro-zero10/STATUS.json. Seasonal input and second-field validation
+remain open. The CROP09 record below is the historical positive-only boundary.
+
+<!-- MACRO-ZERO10-STATUS-END -->
+
 <!-- MACRO-CROP09-STATUS-BEGIN -->
 ## Source-bound active crop/root first-window input (2026-12-09)
 
