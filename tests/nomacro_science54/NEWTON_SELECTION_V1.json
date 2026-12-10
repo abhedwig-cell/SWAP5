@@ -42,5 +42,12 @@
   "whole_SWAP_energy_qualified": false,
   "historical_scientific_equivalence": "NOT_QUALIFIED",
   "SWTILL1_with_SWBOTB9_excluded": true,
-  "excluded_pair_actual_selections": 0
+  "excluded_pair_actual_selections": 0,
+  "first_original_start_refusal": "Original TSTART2002-01-01 precedes maize emergence; original root selectors were not initialized at first HeadCalc. Guard ERROR STOP543 before any selected real Newton call. Preserve build and stderr; this is not physics or rollback failure.",
+  "revised_input_start": "2004-01-01: actual original grass CROPSTART in unchanged rotation table. No preceding intervals or model years replayed; inherited original initial-condition file is a manufactured component setup, not a 2004 field validation.",
+  "additional_executions_after_first_initialization_guard": {
+    "compile_link_commands": 0,
+    "component_processes": 1,
+    "binary": "exact original three-command O0 build from first attempt"
+  }
 }

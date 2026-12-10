@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 H = lambda b: hashlib.sha256(b).hexdigest()
 
 
-def run(provider, output):
+def run(provider, output, reuse_build=None):
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=ROOT)
     assert not git('status', '--porcelain')
@@ -35,6 +35,9 @@ def run(provider, output):
     assert before.count(b'SWCSV = 1') == 1
     after = before.replace(b'SWCSV = 1', b'SWCSV = 0', 1)
     assert after.replace(b'SWCSV = 0', b'SWCSV = 1', 1) == before
+    assert after.count(b'TSTART = 2002-01-01') == 1
+    after = after.replace(b'TSTART = 2002-01-01', b'TSTART = 2004-01-01', 1)
+    assert after.replace(b'TSTART = 2004-01-01', b'TSTART = 2002-01-01', 1).replace(b'SWCSV = 0', b'SWCSV = 1', 1) == before
     swp.write_bytes(after)
     original = provider/'build/swap-selected/headcalc.f90'
     source = original.read_text(encoding='cp1252')
@@ -53,6 +56,8 @@ def run(provider, output):
                   compiler_sha256=H(compiler.read_bytes()), inherited_provider_files=pins,
                   inherited_original_O2_objects=62, original_input_inventory=inputs,
                   output_only_SWCSV_disable_inverse_exact=True,
+                  manufactured_start_at_original_grass_cropstart='2004-01-01',
+                  complete_input_edit_inverse_exact=True,
                   original_head_sha256=H(original.read_bytes()), observed_head_sha256=H(head.read_bytes()),
                   observation_hook=hook, observation_complete_inverse=True,
                   wrapper_sha256=H(wrapper.read_bytes()),
@@ -69,12 +74,25 @@ def run(provider, output):
         assert proc.returncode == 0, (label, proc.stderr.decode(errors='replace')[-1000:])
     flags = ['-O0', '-cpp', '-Dlinux', '-finit-local-zero', '-ffree-line-length-none',
              '-fallow-argument-mismatch', '-ffp-contract=off', '-march=x86-64', '-mtune=generic']
-    for file in (head, wrapper):
-        execute([compiler, *flags, '-I', provider/'build/swap-obj', '-I', provider/'build/ttutil-obj',
-                 '-J', output, '-c', file], 'compile-'+file.stem, output)
     exe = output/'micro-oxygen-refusal.exe'
-    execute([compiler, '-Wl,--wrap=headcalc_', '-o', exe, *objects, output/'headcalc.o',
-             output/'newton_wrapper.o', provider/'build/ttutil-obj/libttutil.a'], 'link', output)
+    if reuse_build:
+        prior = json.loads((reuse_build/'BUILD.json').read_bytes())
+        for key in ('compiler_sha256', 'inherited_provider_files', 'original_head_sha256',
+                    'observed_head_sha256', 'wrapper_sha256'):
+            assert prior[key] == recipe[key], key
+        assert [x['exit_code'] for x in prior['executions'][:3]] == [0,0,0]
+        shutil.copyfile(reuse_build/exe.name, exe)
+        assert exe.read_bytes() == (reuse_build/exe.name).read_bytes()
+        recipe['actual_binary_source'] = prior['actual_source']
+        recipe['binary_reuse'] = dict(original_BUILD_sha256=H((reuse_build/'BUILD.json').read_bytes()),
+                                     executable_sha256=H(exe.read_bytes()), new_compiler_executions=0)
+    else:
+        recipe['actual_binary_source'] = actual
+        for file in (head, wrapper):
+            execute([compiler, *flags, '-I', provider/'build/swap-obj', '-I', provider/'build/ttutil-obj',
+                     '-J', output, '-c', file], 'compile-'+file.stem, output)
+        execute([compiler, '-Wl,--wrap=headcalc_', '-o', exe, *objects, output/'headcalc.o',
+                 output/'newton_wrapper.o', provider/'build/ttutil-obj/libttutil.a'], 'link', output)
     execute([exe, './swap.swp'], 'component', case)
     marker = (case/'actual-refusal.txt').read_text().split()
     assert marker[0] == 'T' and int(marker[1]) == 2
@@ -93,7 +111,7 @@ def run(provider, output):
     # Record observations first; a surviving microscopic residual or a failed
     # revalidation must remain a result, never be converted into a build failure.
     result = dict(status='REAL_ORIGINAL_MICRO_OXYGEN_REFUSAL_OBSERVED_INDEPENDENT_READER_PENDING',
-                  actual_method_source=actual, actual_binary_source=actual,
+                  actual_method_source=actual, actual_binary_source=recipe['actual_binary_source'],
                   executable_sha256=H(exe.read_bytes()), snapshots=snapshots,
                   actual_original_fldecdt=True, actual_MaxIt=1,
                   physical_restore_exact=True,
@@ -102,7 +120,7 @@ def run(provider, output):
                   maximum_observed_derived_output_difference=max(abs(x-y) for x,y in zip(b[physical:],a[physical:])),
                   literal_root_revalidation_observed_image_exact=r==a,
                   full_private_inventory_qualified=False, public_revalidation_guard_qualified=False,
-                  compiler_executions=3, component_processes=1, real_Newton_attempts=1,
+                  compiler_executions=0 if reuse_build else 3, component_processes=1, real_Newton_attempts=1,
                   accepted_model_intervals=0, accepted_model_days=0,
                   manufactured_context_not_historical_case=True,
                   whole_SWAP_energy_qualified=False, historical_scientific_equivalence='NOT_QUALIFIED',
@@ -115,5 +133,6 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--provider', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--reuse-build', type=Path)
     a = p.parse_args()
-    run(a.provider, a.output)
+    run(a.provider, a.output, a.reuse_build)
