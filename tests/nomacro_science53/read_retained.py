@@ -90,7 +90,7 @@ def main():
                 actual_binary_source=producer['actual_binary_source'],
                 actual_method_source=producer['actual_method_source'], **result))
         assert rejected_controls == 6
-        first = read('science53-real-newton-root-O0-v1/component.stderr')
+        first = read('science53-real-newton-root-O0-v1/case/swap.err')
         assert b'S_CONC' in first
         assert 'science53-real-newton-root-O0-v1/case/actual-refusal.txt' not in manifest['files']
     report = dict(status='INDEPENDENT_RETAINED_REAL_NEWTON_ROOT_RESIDUE_AND_REVALIDATION_READBACK_PASS',
