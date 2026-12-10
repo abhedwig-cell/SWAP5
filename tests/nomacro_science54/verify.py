@@ -10,7 +10,7 @@ from tests.nomacro_science54.evidence import predecessor,native_science,parallel
 from tests.nomacro_science53.evidence import native_science as preserved_Feddes_science
 from tests.nomacro_energy52.evidence import native_science as preserved_energy52_science
 
-SEAL='UNSEALED'
+SEAL='a5b02b0c95eeda91d4f954bf5f6a625d06bbbd30'
 META={'integration/nomacro-science54/'+n for n in ['STATUS.json','RECOVERY.json','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json']}
 
 
