@@ -20,5 +20,20 @@
   "storage_task": "01a1e8b4-228b-75f1-8ac4-b07ca1e15713",
   "source_ref_rule": "Pass full actual source commit, never literal HEAD, to allocation.",
   "root_task_active": true,
-  "SWTILL1_with_SWBOTB9_excluded": true
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "local_raw_data": "a466613c28256106bc8306f53134b0140afc616c",
+  "local_raw_ref": "refs/heads/codex/nomacro-science55-local-retry-data",
+  "local_raw_path": "integration/nomacro-science55/RAW/SCIENCE55_LOCAL_RETRY_AND_CONSTITUTIVE_RAW_V1.zip",
+  "local_raw_bytes": 1415736,
+  "local_raw_sha256": "37ead73161d53926dc3f796e68635726d8f60cd2ad7a043f6708d4cfe00165c5",
+  "local_raw_pushed": true,
+  "recovery_recipe": "Read MANIFEST.json in the retained ZIP. Each logical file maps to bodies/<sha256>; verify size and SHA256. CACHE_CUSTODY.json retains original Git/member/decoder locators. Do not mix same-origin accepted equation frames into a chronological trajectory.",
+  "local_readers": [
+    "tests/nomacro_science55/read.py",
+    "tests/nomacro_science55/read_equations.py",
+    "tests/nomacro_science55/constitutive.py"
+  ],
+  "energy_source_reader": "tests/nomacro_science55/energy_scope.py",
+  "canonical_admitted": false,
+  "no_new_production_equations": true
 }

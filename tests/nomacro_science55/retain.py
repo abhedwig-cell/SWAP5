@@ -14,7 +14,7 @@ DEST = 'integration/nomacro-science55/RAW/SCIENCE55_LOCAL_RETRY_AND_CONSTITUTIVE
 REF = 'refs/heads/codex/nomacro-science55-local-retry-data'
 
 
-def main(work, output):
+def main(work, output, energy=False):
     def git(*args, body=None, env=None):
         return subprocess.check_output(['git', *args], cwd=ROOT, input=body, env=env)
     assert not git('status', '--porcelain')
@@ -27,6 +27,10 @@ def main(work, output):
            'science55-original-retry-equations-O0-v1',
            'science55-local-equation-read-v1',
            'science55-independent-constitutive-read-v1']
+    if energy:
+        names=['science55-original-energy-scope-v1']
+        dest='integration/nomacro-science55/RAW/SCIENCE55_ENERGY_SOURCE_CONTRACT_RAW_V1.zip'
+        ref='refs/heads/codex/nomacro-science55-energy-source-data'
     files, bodies = {}, {}
     for name in names:
         source = work/name
@@ -51,7 +55,7 @@ def main(work, output):
     b = contract.read_bytes(); digest = H(b)
     files['methods/ENERGY_CONTRACT.md'] = dict(bytes=len(b), sha256=digest, member='bodies/'+digest)
     bodies[digest] = b
-    roles={names[0]:'Actual original unrevalidated retry and clean direct original solve, one local context, no accepted full intervals',
+    roles={} if energy else {names[0]:'Actual original unrevalidated retry and clean direct original solve, one local context, no accepted full intervals',
            names[1]:'Independent finite and unit-specific 490-word comparison, exact original reference prefix and clean solution',
            names[2]:'Read-only original equation/material observation; all eight native snapshots exact to first build',
            names[3]:'Independent same-origin 100-digit actual local balance, gradients, material and local-error negative control',
@@ -64,10 +68,17 @@ def main(work, output):
         inherited_energy_data='b488b39acf365a54e43f3fe1764042235a83919c',
         model_processes=2,original_HeadCalc_calls=6,compiler_and_link_commands=4,
         accepted_full_model_intervals=0,excluded_pair_actual_selections=0)
-    cache=work/'science55-original-retry-git-cache-v1/CACHE_CUSTODY.json'
-    data=cache.read_bytes();digest=H(data)
-    files['inherited-cache/CACHE_CUSTODY.json']=dict(bytes=len(data),sha256=digest,member='bodies/'+digest)
-    bodies[digest]=data
+    if energy:
+        manifest.update(role='Literal original conductive source and exact symbolic stock identity; first source selector failure retained as operator failure, no new thermal qualification',original_roles={names[0]:'Read-only source/symbolic contract plus explicit source-reader selector failure, zero compiler/model executions'},model_processes=0,original_HeadCalc_calls=0,compiler_and_link_commands=0)
+        contract=ROOT/'integration/nomacro-science55/ENERGY_BOUNDARY_CONTRACT.md'
+        data=contract.read_bytes();digest=H(data)
+        files['methods/ENERGY_BOUNDARY_CONTRACT.md']=dict(bytes=len(data),sha256=digest,member='bodies/'+digest)
+        bodies[digest]=data
+    else:
+        cache=work/'science55-original-retry-git-cache-v1/CACHE_CUSTODY.json'
+        data=cache.read_bytes();digest=H(data)
+        files['inherited-cache/CACHE_CUSTODY.json']=dict(bytes=len(data),sha256=digest,member='bodies/'+digest)
+        bodies[digest]=data
     raw = io.BytesIO()
     def add(z, name, data):
         info = zipfile.ZipInfo(name, (2026,12,10,0,0,0))
@@ -116,5 +127,6 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--work',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--energy',action='store_true')
     a = p.parse_args()
-    main(a.work,a.output)
+    main(a.work,a.output,a.energy)
