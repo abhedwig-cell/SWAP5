@@ -166,13 +166,13 @@ do i=start,5
    case(9);badh%t0=initial%time
    case(10);badh%water0(2)=h%water0(2)+.5d0
    case(11);badh%water1(2)=h%water1(2)+.5d0
-   case(12);badf%heat(2)=1d20
+   case(12);badf%heat(2)=1d8
    case(13);badpolicy%max_iterations=1
    case(14);badh%source_in(2)=-1
    case(15);deallocate(badh%face)
    case(16);badf%source_temperature(2)=ieee_value(0d0,ieee_quiet_nan)
    case(17);badpolicy%relaxation=0
-   case(18);badf%conduction_boundary(1)=1d20
+   case(18);badf%conduction_boundary(1)=1d8
    end select
    call trial_coupled_soil59(c,s,badh,badf,badpolicy,trial)
    call inspect_trial_coupled_soil59(trial,status,available,iterations,calls,cell_status,parent, &
