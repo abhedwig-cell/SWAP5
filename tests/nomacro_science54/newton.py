@@ -1,0 +1,119 @@
+"""One prospective original microscopic/oxygen Newton refusal; no model period."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+H = lambda b: hashlib.sha256(b).hexdigest()
+
+
+def run(provider, output):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=ROOT)
+    assert not git('status', '--porcelain')
+    actual = git('rev-parse', 'HEAD').decode().strip()
+    compiler = Path(shutil.which('gfortran'))
+    prep = json.loads((provider/'PREPARED.json').read_bytes())
+    assert H(compiler.read_bytes()) == prep['toolchain']['gfortran']['sha256']
+    pins = {}
+    for name, pin in prep['provider_files'].items():
+        if name.endswith(('.o', '.mod', '.a')):
+            assert H((provider/name).read_bytes()) == pin, name
+            pins[name] = pin
+    output.mkdir(exist_ok=True)
+    assert not list(output.iterdir())
+    case = output/'case'
+    shutil.copytree(ROOT/'reference/swap-4.3.1/projects/1.hupselbrook', case)
+    inputs = {p.name:H(p.read_bytes()) for p in case.iterdir() if p.is_file()}
+    swp = case/'swap.swp'
+    before = swp.read_bytes()
+    assert before.count(b'SWCSV = 1') == 1
+    after = before.replace(b'SWCSV = 1', b'SWCSV = 0', 1)
+    assert after.replace(b'SWCSV = 0', b'SWCSV = 1', 1) == before
+    swp.write_bytes(after)
+    original = provider/'build/swap-selected/headcalc.f90'
+    source = original.read_text(encoding='cp1252')
+    anchor = '!     reset soil state variables\n'
+    hook = "      call science54_record('dirty-trial.bin')\n"
+    assert source.count(anchor) == 1 and 'science54' not in source
+    observed = source.replace(anchor, anchor+hook, 1)
+    assert observed.replace(hook, '', 1) == source
+    head = output/'headcalc.f90'
+    head.write_text(observed, encoding='cp1252', newline='\n')
+    wrapper = ROOT/'tests/nomacro_science54/newton_wrapper.f90'
+    objects = sorted((provider/'build/swap-obj').glob('*.o'))
+    assert len(objects) == 63 and len([p for p in objects if p.name == 'headcalc.o']) == 1
+    objects = [p for p in objects if p.name != 'headcalc.o']
+    recipe = dict(actual_source=actual, original_PREPARED_sha256=H((provider/'PREPARED.json').read_bytes()),
+                  compiler_sha256=H(compiler.read_bytes()), inherited_provider_files=pins,
+                  inherited_original_O2_objects=62, original_input_inventory=inputs,
+                  output_only_SWCSV_disable_inverse_exact=True,
+                  original_head_sha256=H(original.read_bytes()), observed_head_sha256=H(head.read_bytes()),
+                  observation_hook=hook, observation_complete_inverse=True,
+                  wrapper_sha256=H(wrapper.read_bytes()),
+                  prospective_sha256=H((wrapper.parent/'NEWTON_SELECTION_V1.json').read_bytes()),
+                  executions=[], accepted_model_intervals=0, excluded_pair_actual_selections=0)
+    def execute(argv, label, cwd):
+        start = time.monotonic()
+        proc = subprocess.run(list(map(str, argv)), cwd=cwd, capture_output=True, timeout=30)
+        (output/(label+'.stdout')).write_bytes(proc.stdout)
+        (output/(label+'.stderr')).write_bytes(proc.stderr)
+        recipe['executions'].append(dict(argv=list(map(str, argv)), label=label,
+                                        exit_code=proc.returncode, seconds=time.monotonic()-start))
+        (output/'BUILD.json').write_bytes((json.dumps(recipe, indent=2)+'\n').encode())
+        assert proc.returncode == 0, (label, proc.stderr.decode(errors='replace')[-1000:])
+    flags = ['-O0', '-cpp', '-Dlinux', '-finit-local-zero', '-ffree-line-length-none',
+             '-fallow-argument-mismatch', '-ffp-contract=off', '-march=x86-64', '-mtune=generic']
+    for file in (head, wrapper):
+        execute([compiler, *flags, '-I', provider/'build/swap-obj', '-I', provider/'build/ttutil-obj',
+                 '-J', output, '-c', file], 'compile-'+file.stem, output)
+    exe = output/'micro-oxygen-refusal.exe'
+    execute([compiler, '-Wl,--wrap=headcalc_', '-o', exe, *objects, output/'headcalc.o',
+             output/'newton_wrapper.o', provider/'build/ttutil-obj/libttutil.a'], 'link', output)
+    execute([exe, './swap.swp'], 'component', case)
+    marker = (case/'actual-refusal.txt').read_text().split()
+    assert marker[0] == 'T' and int(marker[1]) == 2
+    snapshots = {}
+    values = {}
+    for name in ('accepted-origin', 'dirty-trial', 'original-refusal', 'caller-restored', 'root-revalidated'):
+        b = (case/(name+'.bin')).read_bytes()
+        n, = struct.unpack_from('<q', b)
+        assert n == 34 and len(b) == 8+(14*n+14)*8, (name, n, len(b))
+        snapshots[name] = dict(bytes=len(b), sha256=H(b))
+        values[name] = struct.unpack_from('<'+str(14*n+14)+'d', b, 8)
+    a, d, b, c, r = (values[k] for k in ('accepted-origin', 'dirty-trial', 'original-refusal', 'caller-restored', 'root-revalidated'))
+    physical = 2*n+2
+    assert d[:2*n] != a[:2*n], 'No reachable dirty primary trial'
+    assert b[:physical] == c[:physical] == a[:physical]
+    # Record observations first; a surviving microscopic residual or a failed
+    # revalidation must remain a result, never be converted into a build failure.
+    result = dict(status='REAL_ORIGINAL_MICRO_OXYGEN_REFUSAL_OBSERVED_INDEPENDENT_READER_PENDING',
+                  actual_method_source=actual, actual_binary_source=actual,
+                  executable_sha256=H(exe.read_bytes()), snapshots=snapshots,
+                  actual_original_fldecdt=True, actual_MaxIt=1,
+                  physical_restore_exact=True,
+                  trial_outputs_survive_original_restore=b[physical:]==c[physical:]==d[physical:],
+                  trial_outputs_differ_from_origin=b[physical:]!=a[physical:],
+                  maximum_observed_derived_output_difference=max(abs(x-y) for x,y in zip(b[physical:],a[physical:])),
+                  literal_root_revalidation_observed_image_exact=r==a,
+                  full_private_inventory_qualified=False, public_revalidation_guard_qualified=False,
+                  compiler_executions=3, component_processes=1, real_Newton_attempts=1,
+                  accepted_model_intervals=0, accepted_model_days=0,
+                  manufactured_context_not_historical_case=True,
+                  whole_SWAP_energy_qualified=False, historical_scientific_equivalence='NOT_QUALIFIED',
+                  excluded_pair_actual_selections=0)
+    (output/'RESULT.json').write_bytes((json.dumps(result, indent=2)+'\n').encode())
+    print(json.dumps({k:v for k,v in result.items() if k != 'snapshots'}))
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--provider', type=Path, required=True)
+    p.add_argument('--output', type=Path, required=True)
+    a = p.parse_args()
+    run(a.provider, a.output)
