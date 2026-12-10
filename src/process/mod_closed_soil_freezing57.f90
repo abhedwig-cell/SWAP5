@@ -175,6 +175,11 @@ contains
   if(s%context/=c%identity.or.s%generation<1.or.s%generation==huge(s%generation))return
   if(.not.ieee_is_finite(s%time).or..not.ieee_is_finite(s%heat_exterior))return
   if(s%time<c%initial%time)return
+  if(s%generation==1)then
+   if(s%time/=c%initial%time.or.s%temperature/=c%initial%temperature.or.s%heat_exterior/=0)return
+  else
+   if(s%time<=c%initial%time)return
+  endif
   call stock(c,s%temperature,u,status);if(status/=SF57_OK)return
   if(abs(u-c%energy_origin-s%heat_exterior)>real(PE_ENERGY_LIMIT,real128))return
   ok=.true.
