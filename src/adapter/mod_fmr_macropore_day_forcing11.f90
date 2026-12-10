@@ -21,13 +21,17 @@ module mod_fmr_macropore_day_forcing11
  integer,parameter,public::DAY11_OK=0,DAY11_INVALID=1,DAY11_INCOMPLETE_OR_SLIVER=2
  public::prepare_macro_day_forcing11
 contains
- subroutine prepare_macro_day_forcing11(directory,material_id,owner,forcing,until,status)
+ subroutine prepare_macro_day_forcing11(directory,material_id,owner,forcing,until,status, &
+   prepared_config,prepared_material,prepared_first)
   character(*),intent(in)::directory
   integer(int64),intent(in)::material_id
   type(kernel_committed_state_t),intent(in)::owner
   type(fmr_b110_physical_forcing_t),intent(out)::forcing
   real(real64),intent(out)::until
   integer,intent(out)::status
+  type(fmr_production_application_config_t),optional,intent(in)::prepared_config
+  type(mapped_v5_water_input_t),optional,intent(in)::prepared_material
+  type(mapped_v5_first_forcing_t),optional,intent(in)::prepared_first
   type(fmr_production_application_config_t)::config
   type(mapped_v5_water_input_t)::m
   type(mapped_v5_first_forcing_t)::first
@@ -53,13 +57,24 @@ contains
   integer(int32)::checksum
   real(real64)::bounds(2),time,start,finish,rate,amount,segment_end,tol,day,tmin,tmax,daily_rain,et
   integer::s,u,ordinal,year,month,date,epoch
-  logical::ok,new_window,available
+  logical::ok,new_window,available,prepared
   forcing=fmr_b110_physical_forcing_t();until=0d0;status=DAY11_INVALID
+  prepared=present(prepared_config)
+  if(prepared.neqv.present(prepared_material))return
+  if(prepared.neqv.present(prepared_first))return
   if(.not.owner%ready().or.owner%current_lineage_id()/=PUBLIC08_COLUMN_ID)return
   call owner%current_time(time,ok);if(.not.ok)return
-  if(.not.ieee_is_finite(time).or.time<1d0.or.time>480d0)return
+  if(.not.ieee_is_finite(time).or.time<0d0.or.time>480d0)return
+  if(time<1d0.and..not.prepared)return
+  if(prepared)then
+   config=prepared_config;m=prepared_material;first=prepared_first
+   if(.not.m%ready.or..not.first%ready.or.m%material_id/=material_id)return
+   if(.not.allocated(config%tiles))return
+   if(size(config%tiles)/=1)return
+  else
   call prepare_public_macro_application08(directory,material_id,config,s);if(s/=0)return
   call read_source_bound_v5_material(trim(directory)//'/material.bin',material_id,m,s);if(s/=0)return
+  endif
   if(.not.mapping_packet_integrity(trim(directory)//'/calendar.bin'))return
   open(newunit=u,file=trim(directory)//'/calendar.bin',access='stream',form='unformatted',status='old',action='read',iostat=s)
   if(s/=0)return
@@ -70,8 +85,10 @@ contains
   if(bounds(1)/=m%values(1).or.any(bounds/=anint(bounds)).or.bounds(2)<bounds(1))return
   if(m%values(1)+real(floor(time),real64)>bounds(2))return
   paths=[trim(directory)//'/sources/andelst_rain.998',trim(directory)//'/sources/andelst_rain.999']
+  if(.not.prepared)then
   call map_source_bound_v5_first_forcing(trim(directory)//'/forcing.bin', &
    trim(directory)//'/sources/andelst_meteo.998',paths,m,first,s);if(s/=0)return
+  endif
   call initialize_crop_calendar([bounds(1)],[bounds(2)],calendar,s);if(s/=CROP_CAL_OK)return
   call construct_prescribed_fixed_calendar(calendar,[first%crop_parameters],plan,s);if(s/=PRESCRIBED_FIXED_OK)return
   call plan%evaluate_day(m%values(1)+real(floor(time),real64),m%z-.5d0*m%dz,crop,s)

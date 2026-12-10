@@ -17,6 +17,9 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "app/hybrid_water"))
+if __name__ == '__main__' and '--macro-v5-crop-phase' in sys.argv:
+    from macro_phase11 import main as macro_phase11_main
+    raise SystemExit(macro_phase11_main(sys.argv[1:]))
 if __name__ == '__main__' and '--macro-v5-crop-project' in sys.argv:
     from macro_crop09 import main as macro_crop09_main
     raise SystemExit(macro_crop09_main(sys.argv[1:]))

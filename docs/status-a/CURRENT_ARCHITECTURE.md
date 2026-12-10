@@ -1,5 +1,20 @@
 # SWAP5 Status-A current architecture
 
+<!-- MACRO-PHASE11-STATUS-BEGIN -->
+## First source-bound daily fixed-crop transition (2026-12-10)
+
+The opt-in `--macro-v5-crop-phase` route is Windows/Ubuntu O0/O2 qualified
+through the first daily IDEV1 transition at day1 and its continuation to1.002.
+The original232day crop raises DVS0 to2/232 and LAI0.13 to0.13080642559917421;
+root depth30cm and rooted CDF remain unchanged. All four complete native images
+and exact own boundary restarts match. Original constructor physical words match
+outside declared source identities. Operators and budgets remain unchanged.
+Canonical admission is pending. See [active crop/root input](../science/MACRO_V5_ACTIVE_CROP09.md)
+and integration/macro-phase11/STATUS.json. Full seasonal input, anthesis,
+rotation and a second authentic field remain outside this qualification.
+
+<!-- MACRO-PHASE11-STATUS-END -->
+
 <!-- MACRO-ZERO10-STATUS-BEGIN -->
 ## Source-bound zero root uptake (2026-12-10)
 
