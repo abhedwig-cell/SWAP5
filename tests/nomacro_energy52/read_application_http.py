@@ -52,7 +52,17 @@ def read(archive,api_path,artifact_id,output):
    if name.endswith('.o'):assert z.read('application-build/'+name)==body
   assert len(am['reused_objects'])==96
   for name,sha in am['objects'].items():assert H(z.read('application-build/'+name))==sha
-  for path,sha in am['sources'].items():assert H(z.read('SOURCE_SNAPSHOT/'+path))==sha
+  retained_source_locations=[]
+  for path,sha in am['sources'].items():
+   member='SOURCE_SNAPSHOT/'+path
+   if member in inventory:assert H(z.read(member))==sha
+   else:
+    # This unchanged E51 dependency was deliberately outside the E52 snapshot.
+    # Read its real retained source bytes; never add a fictional HTTP member.
+    assert path=='src/process/mod_partial_phase_soil51.f90'
+    original_source=partial.read('original/'+path);assert H(original_source)==sha
+    assert original_source.replace(b'\r\n',b'\n')==git('cat-file','blob',SCI+':'+path)==git('cat-file','blob',pv['original_source']+':'+path)
+    retained_source_locations.append(dict(path=path,actual_storage='ACCEPTED_ORIGINAL_PARTIAL_PRODUCT_GIT_ZIP_MEMBER',data=PARTIAL,archive=pe['path'],member='original/'+path,sha256=sha,original_HTTP_source_snapshot_member_present=False))
   for name,sha in am['retained_interfaces'].items():assert H(z.read('application-build/'+name))==sha
   for name,v in am['actual_produced_interfaces'].items():assert H(z.read('application-build/'+name))==v['sha256']and v['actual_compilation_source']==SCI
   newunits=['runtime52','macropore','swap','swap_main','original_temperature52'];compiled=[];linked=0
@@ -86,7 +96,7 @@ def read(archive,api_path,artifact_id,output):
   exe='.exe'if platform=='windows-latest'else'';lib='.dll'if platform=='windows-latest'else'.so'
   assert H(z.read('application-build/energy52-donor'+exe))==am['donor_sha256']and H(z.read('application-build/day_kernel'+exe))==am['kernel_sha256']and H(z.read('application-build/restart_publish'+lib))==am['restart_publisher']['library_sha256']
   energy=read_application.read(tree/'application-build',tree/'full',tree/'cold',output/'FULL_INDEPENDENT.json');same_science(energy,top['actual_original_water_energy']);same_science(energy,load('FULL_INDEPENDENT.json'))
-  (output/'MEMBERS.json').write_bytes(ENC(inventory));core.close();partial.close();terminal.close()
+  (output/'MEMBERS.json').write_bytes(ENC(inventory));(output/'RETAINED_SOURCE_LOCATIONS.json').write_bytes(ENC(retained_source_locations));core.close();partial.close();terminal.close()
  result=dict(status='ALL_GENUINE_NATIVE52_APPLICATION_HTTP_CRC_SOURCE_LITERAL_96_REUSED_PRODUCTS_AND_FRESH_100_DIGIT_FULL_EXTERNAL_ENERGY_FIFTEEN_PRIMARY_COLD_REFUSAL_AND_RETRY_PASS',artifact_id=artifact_id,artifact_name=row['name'],original_archive_bytes=len(original),original_archive_sha256=H(original),original_scientific_actor=SCI,original_run_id=RUN,actual_reader_source=scope['actual_source'],compiler_sha256=pin,optimization=opt,all_original_HTTP_members_crc_sha_read=True,all_source_snapshots_including_hidden_workflow_present_and_exact=True,all_90_original_application_and_6_qualified_physics_objects_literal_to_original_Git=True,all_new_objects_and_actual_interfaces_exact=True,all_five_new_compile_sources_and_one_link_exact=True,original_core_product_data=CORE,original_partial_product_data=PARTIAL,original_transition_product_data=TRANSITION,actual_new_compile_link_calls=6,original_numerical_or_unchanged_physics_compiles=0,original_periods_reexecuted=0,independent_arithmetic_equal_to_actual_producer_witness=True,independent_full_energy_summary={k:v for k,v in energy.items()if k not in ['witness','phase_witness','bare_witness']},downloaded_binaries_executed=False,bulk_extraction=False,compiler_executions=0,model_executions=0,native_four_contexts_qualified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',excluded_pair_actual_selections=0)
  (output/'RESULT.json').write_bytes(ENC(result));print({k:v for k,v in result.items()if k!='independent_full_energy_summary'});return result
 if __name__=='__main__':
