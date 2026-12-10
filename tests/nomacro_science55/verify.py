@@ -13,7 +13,7 @@ from tests.nomacro_science55.evidence import local_science,energy_source_contrac
 from tests.nomacro_science53.evidence import native_science as preserved_Feddes_science
 from tests.nomacro_science55.preserved_energy import native_science as preserved_energy52_science
 
-SEAL='PENDING_FINAL_PHASE_METADATA_ANCHOR'
+SEAL='183d3ccc4653f93063a1f8096b814107a85bb127'
 META={'integration/nomacro-science55/'+n for n in ['STATUS.json','RECOVERY.json','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json']}
 
 
