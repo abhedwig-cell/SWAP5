@@ -2,11 +2,13 @@
 import argparse,fnmatch,hashlib,io,json,struct,subprocess,sys,zipfile
 from decimal import localcontext
 from pathlib import Path
+from functools import lru_cache
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tests.nomacro_science61.native_variant import SCI,COMPILERS,UNITS,validate_native_build,read_native_case
 from tests.nomacro_science61.physics import ideal_sequence
 DATA='03884b893237fee2f48d9959f948cb37386d00cf';RAW='integration/nomacro-science61/RAW/SCIENCE61_NATIVE_ORIGINAL_HTTP_V1.zip';SHA='2c7304b5054505dc6f4542e081ac577f50fd7706a86d7b03654142019efbe75e'
 H=lambda b:hashlib.sha256(b).hexdigest()
+@lru_cache(maxsize=None)
 def git(*a):return subprocess.check_output(['git',*a],cwd=ROOT)
 class View:
  def __init__(self,z,p='component'):self.rootzip=z;self.prefix=p

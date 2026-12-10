@@ -1,6 +1,8 @@
 """New actual native61 provenance plus literal qualified physical case assertions."""
 import hashlib,json,subprocess
 from pathlib import Path,PurePosixPath
+from functools import lru_cache
+from tests.nomacro_science57.packet import packet_from_bytes
 from tests.nomacro_science61.read import (state,observation,total_stock,total_mass,exterior,packet_check,phase,stock,atmospheric,surface_stock,caloric,thermal_packet,hl,hi,hv,parse,ML,EL,D,EX)
 from tests.nomacro_science61.driver61 import source
 from tests.nomacro_science61.run import UNITS
@@ -8,6 +10,7 @@ ROOT=Path(__file__).resolve().parents[2]
 SCI='239c0794df5416cddab0acaf079f47140507a768'
 COMPILERS={'863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6','3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e'}
 H=lambda b:hashlib.sha256(b).hexdigest()
+@lru_cache(maxsize=None)
 def git(*a):return subprocess.check_output(['git',*a],cwd=ROOT)
 def validate_native_build(directory):
  b=json.loads((directory/'BUILD.json').read_bytes());r=json.loads((directory/'RESULT.json').read_bytes())
