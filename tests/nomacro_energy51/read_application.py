@@ -59,8 +59,13 @@ def read(bundle,hot,cold,output):
     with localcontext()as ctx:
         ctx.prec=100;rows=steps(hr,identity);cold_rows=steps(cr,identity);assert list(rows)==list(range(1,len(rows)+1))
         pp=phases(hr);sp=soils(hr);qshape=rows[1]['q'];first=rows[1]
-        seed=dict(ready=True,identity=identity,steps=0,clock=first['clock'],liquid=140.,phase_mass=D(2000),water=qshape['water0'],temperature=qshape['temperature0'],energy_exterior=D(0),mass_exterior=D(0))
-        seed['energy_origin']=energy(qshape,seed);seed['mass_origin']=mass(qshape,seed)
+        # Preserve the actual stored binary128 origin. Its 100-digit physical
+        # evaluation is independently checked, not substituted for native words.
+        snapshot=(hr/'energy51-probe-before.bin').read_bytes();offset=snapshot.index(b'S5PD5101');count=struct.unpack_from('<i',snapshot,offset-4)[0]
+        seed=owner(snapshot[offset:offset+8*count],identity)
+        assert seed['steps']==0 and seed['clock']==first['clock']and seed['liquid']==140. and seed['phase_mass']==2000
+        assert seed['water']==qshape['water0']and seed['temperature']==qshape['temperature0']and seed['energy_exterior']==seed['mass_exterior']==0
+        assert abs(energy(qshape,seed)-seed['energy_origin'])<D('1e-25')and abs(mass(qshape,seed)-seed['mass_origin'])<D('1e-28')
         prior={1:seed}
         for i,row in rows.items():
             if i==1:continue
