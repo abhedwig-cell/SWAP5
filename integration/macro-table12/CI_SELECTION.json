@@ -12,5 +12,5 @@
     "additional fields",
     "parameter/date search"
   ],
-  "portable_retry_reason": "Initial Ubuntu route refused before compile/native due only JSON metadata CRLF/LF; binary/source comparison remains byte-exact"
+  "portable_retry_reason": "Two initial Ubuntu attempts refused before compile/native: JSON metadata serialization differs in key order and line endings; exact parsed values and byte-exact binary/source packets required"
 }
