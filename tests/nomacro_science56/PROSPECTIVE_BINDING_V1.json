@@ -1,0 +1,19 @@
+{
+  "status": "SELECTED_BEFORE_COMPILATION",
+  "baseline": "e4078262ec6d9497f9c99e9f8268ed78e1a9fd49",
+  "purpose": "Bind actual explicitly declared hydraulic and caloric total-water endpoint inventories without inferring ice from RFCP or adding another energy kernel.",
+  "caloric_parent": "src/process/mod_phase_energy13.f90",
+  "caloric_oracle": "tests/nomacro_energy13/oracle.py:observe",
+  "mass_limit_kg_m2": "1e-12",
+  "parent_energy_limit_J_m2": "1e-5",
+  "local_contexts": ["two-cell isothermal liquid redistribution", "two-cell prescribed isothermal liquid-to-ice caloric conversion"],
+  "false_controls": ["opposite local inventory errors with unchanged column total", "stale interval", "wrong context", "wrong generation", "unknown phase inventory", "liquid-only hydraulic convention", "unknown active donor", "opposite local heat errors"],
+  "input_readonly": "Full explicit field snapshots before and after the actual call; reused result and subsequent clean control must not retain an admissible rejected ledger.",
+  "variants": ["local GNU O0", "local GNU O2"],
+  "new_native_four_qualification_selected": false,
+  "actual_original_model_periods_selected": 0,
+  "soil_freezing_curve_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}
