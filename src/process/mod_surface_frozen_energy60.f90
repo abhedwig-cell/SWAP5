@@ -303,7 +303,7 @@ contains
    if(k/=SF60_OK)then
     status=k;return
    endif
-   if(abs(res)<=real(PE_ENERGY_LIMIT,real128)/128)then
+   if(abs(res)<=real(PE_ENERGY_LIMIT,real128)/16384)then
     t=mid;status=SF60_OK;return
    endif
    if(mid==previous)return
@@ -462,7 +462,9 @@ contains
    obs%atmosphere_residual=atmos_actual-atmos_used
    obs%interface_error=max(abs(obs%contact_residual),abs(obs%atmosphere_residual),abs(obs%skin_residual),abs(obs%heat_rounding))
    out%observation%interface_error=obs%interface_error
-   if(obs%interface_error<=real(PE_ENERGY_LIMIT,real128)/64)then
+   ! Stronger internal target resolves the low-capacity skin/ice temperature;
+   ! the original fixed physical acceptance budgets are never relaxed.
+   if(obs%interface_error<=real(PE_ENERGY_LIMIT,real128)/1024)then
     ! All terms are actual exterior ports; no stock residual supplies heat.
     ext=soil_exterior-real(contact64,real128)-top_adv+atmos_actual+precipitation-vapor
     mext=-real(h%face(3),real128)+sum(real(h%source_in,real128))-sum(real(h%source_out,real128)) &
