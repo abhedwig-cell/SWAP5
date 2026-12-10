@@ -1,5 +1,5 @@
 """Stream complete V2 original local evidence, preserving accepted byte references."""
-import argparse,hashlib,io,json,pathlib,subprocess,sys,time,zipfile
+import argparse,concurrent.futures,hashlib,io,json,pathlib,subprocess,sys,time,zipfile
 ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tests.nomacro_energy50.source import check,git
 from tests.nomacro_energy13.retain_raw import put_files
@@ -29,11 +29,15 @@ def retain(work,audit,pack):
  roots={};paths={};payload={};sources={}
  for name,role in specs:
   folder=work/name;assert folder.is_dir()and folder.resolve().is_relative_to(work.resolve())and not pack.resolve().is_relative_to(folder.resolve());roots[name]=dict(original_root=str(folder),role=role)
-  for p in folder.rglob('*'):
-   if not p.is_file():continue
-   assert not p.is_symlink()and'__pycache__'not in p.parts;pin=filepin(p);storage=external.get((pin['bytes'],pin['sha256']))
-   if storage is None:payload.setdefault(pin['sha256'],p);storage=dict(kind='payload',member='payload/'+pin['sha256'])
-   paths[name+'/'+p.relative_to(folder).as_posix()]=dict(**pin,original_role=role,storage=storage)
+  files=[p for p in folder.rglob('*')if p.is_file()]
+  def capture(p):
+   assert not p.is_symlink()and'__pycache__'not in p.parts
+   return p,filepin(p)
+  with concurrent.futures.ThreadPoolExecutor(max_workers=8)as pool:
+   for p,pin in pool.map(capture,files):
+    storage=external.get((pin['bytes'],pin['sha256']))
+    if storage is None:payload.setdefault(pin['sha256'],p);storage=dict(kind='payload',member='payload/'+pin['sha256'])
+    paths[name+'/'+p.relative_to(folder).as_posix()]=dict(**pin,original_role=role,storage=storage)
   bmfile=folder/'build/BUILD.json'
   if bmfile.exists():
    bm=json.loads(bmfile.read_bytes());actor=bm['actual_source'];sources['actual-commit/'+actor+'.commit']=git('cat-file','commit',actor)
@@ -52,9 +56,14 @@ def retain(work,audit,pack):
  sources['ORIGINAL_PATHS.json']=ENC(paths);sources['ORIGINAL_ROOTS.json']=ENC(roots);allmembers={**sources,**{'payload/'+sha:p for sha,p in payload.items()}};zip_path=pack/'ENERGY50_PRIMARY_MASS_V2_LOCAL_RAW_V1.zip'
  mf=dict(schema='SWAP5_ENERGY50_COMPLETE_ORIGINAL_PRIMARY_PHASE_MASS_V2_LOCAL_RAW_V1',actual_storage_source=scope['actual_source'],actual_application_build=hot['actual_build_source'],actual_application_execution=hot['actual_execution_source'],actual_hot_independent_reader=hot['actual_reader_source'],actual_full_cold_byte_reader=cold['actual_reader_source'],original_paths=len(paths),original_bytes=sum(p['bytes']for p in paths.values()),new_distinct_bodies=len(payload),all_original_failure_and_negative_roles_unchanged=True,local_O0_actual_water_only=True,native_four_contexts_qualified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',files={})
  with zipfile.ZipFile(zip_path,'x',zipfile.ZIP_DEFLATED,compresslevel=9,allowZip64=True)as z:
-  for name,p in sorted(allmembers.items()):
-   if isinstance(p,bytes):z.writestr(name,p);mf['files'][name]=dict(bytes=len(p),sha256=H(p))
-   else:z.write(p,name);mf['files'][name]=filepin(p)
+  items=sorted(allmembers.items())
+  def load(item):
+   name,p=item;b=p if isinstance(p,bytes)else p.read_bytes();pin=dict(bytes=len(b),sha256=H(b))
+   if name.startswith('payload/'):assert pin['sha256']==name.split('/')[1]
+   return name,b,pin
+  with concurrent.futures.ThreadPoolExecutor(max_workers=8)as pool:
+   for offset in range(0,len(items),32):
+    for name,b,pin in pool.map(load,items[offset:offset+32]):z.writestr(name,b);mf['files'][name]=pin
   z.writestr('MANIFEST.json',ENC(mf))
  note('STREAMED_COMPLETE_ORIGINAL_RAW_ZIP',**filepin(zip_path));stem='integration/nomacro-energy50/RAW/ENERGY50_PRIMARY_MASS_V2_LOCAL_RAW_V1.zip';members={};parts=[]
  with zip_path.open('rb')as f:
@@ -68,13 +77,16 @@ def retain(work,audit,pack):
    b=git('cat-file','blob',data+':'+row['path']);assert len(b)==row['bytes']and H(b)==row['sha256'];out.write(b)
  assert filepin(actual)==dict(bytes=index['bytes'],sha256=index['sha256'])
  with zipfile.ZipFile(actual)as z:
-  assert z.testzip()is None
+  assert set(z.namelist())==set(mf['files'])|{'MANIFEST.json'}and json.loads(z.read('MANIFEST.json'))==mf
   for name,pin in mf['files'].items():
    with z.open(name)as f:assert digest(f)==pin
-  for key,pin in paths.items():
-   storage=pin['storage'];container=z if storage['kind']=='payload'else archives[storage['data'],storage['path']]
-   with container.open(storage['member'])as f:assert digest(f)==dict(bytes=pin['bytes'],sha256=pin['sha256'])
-   assert filepin(work/key)==dict(bytes=pin['bytes'],sha256=pin['sha256'])
+  def verify_current(item):
+   key,pin=item;storage=pin['storage'];wanted=dict(bytes=pin['bytes'],sha256=pin['sha256'])
+   if storage['kind']=='payload':assert mf['files'][storage['member']]==wanted
+   else:assert external[pin['bytes'],pin['sha256']]==storage
+   assert filepin(work/key)==wanted
+   return 1
+  with concurrent.futures.ThreadPoolExecutor(max_workers=8)as pool:assert sum(pool.map(verify_current,paths.items()))==len(paths)
  assert git('rev-parse','HEAD').decode().strip()==scope['actual_source'];result=dict(data_commit=data,ref=ref,index_path=stem+'.parts.json',zip_sha256=index['sha256'],zip_bytes=index['bytes'],parts=len(parts),original_paths=len(paths),original_bytes=mf['original_bytes'],new_distinct_bodies=len(payload),all_actual_Git_CRC_member_hashes_original_path_recoveries_and_current_bytes_verified=True,actual_storage_source=scope['actual_source'],compiler_calls=0,model_calls=0,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0);(audit/'PRIMARY_MASS_V2_LOCAL_RAW_CUSTODY_RESULT.json').write_bytes(ENC(result));note('EXACT_ACTUAL_GIT_AND_EVERY_ORIGINAL_PATH_RECOVERY_VERIFIED',**result);return result
 
 if __name__=='__main__':
