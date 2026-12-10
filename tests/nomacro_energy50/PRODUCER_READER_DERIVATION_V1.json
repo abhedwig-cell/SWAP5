@@ -1,8 +1,0 @@
-{
-  "parent_path": "tests/nomacro_energy50/read_owned_primary_v2.py",
-  "parent_blob_sha256": "21a5c42ca8c42868d9e76f627db843730027ca987b41e6aa1108f1880ce45bf8",
-  "exact_old_input_binding": " contract=ROOT/'tests/nomacro_energy50/CONSERVATIVE_PRIMARY_MASS_V2_CONTRACT.json';assert H(contract.read_bytes())==execution['contract_sha256']",
-  "exact_new_original_producer_binding": " contract_path='tests/nomacro_energy50/CONSERVATIVE_PRIMARY_MASS_V2_CONTRACT.json';actor=execution['actual_execution_source'];original=git('cat-file','blob',actor+':'+contract_path)\n assert git('cat-file','blob','HEAD:'+contract_path)==original\n variants=[original,original.replace(b'\\n',b'\\r\\n')];matched=[b for b in variants if H(b)==execution['contract_sha256']];assert len(matched)==1;producer_contract=matched[0]\n assert execution['context_identity']==H(producer_contract+git('cat-file','blob',execution['actual_build_source']+':tests/nomacro_energy50/owner_driver_v2.f90'))",
-  "all_independent_caloric_cell_cache_and_origin_arithmetic_literal": true,
-  "old_native_reader_body_left_literal": true
-}
