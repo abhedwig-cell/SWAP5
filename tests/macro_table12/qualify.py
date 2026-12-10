@@ -42,7 +42,7 @@ def qualify(buildroot,out,cache,opt,reuse=None,existing=None,observed_hot=False,
  negatives=[]
  bad=out/'corrupt-input.bin';body=bytearray(seed.read_bytes());body[-1]^=1;bad.write_bytes(body)
  for label,mode,identity,input in[('wrong-cold-clock','cold',mid,seed),('wrong-hot-clock','hot',mid,out/'native.bin-post-first.bin'),('wrong-material','hot',mid+1,seed),('corrupt-native','hot',mid,bad)]:
-  prefix=out/(label+'.bin');q=command([exe,mode,directory,prefix,identity,input],out,label,b['compiler']);assert q['returncode']not in(None,0)and not q['censored']and q['seconds']<=20 and not prefix.exists()and not Path(str(prefix)+'-initial.bin').exists();negatives.append(dict(label=label,refused=True,route=q))
+  prefix=out/(label+'-refused.bin');q=command([exe,mode,directory,prefix,identity,input],out,label,b['compiler']);assert q['returncode']not in(None,0)and not q['censored']and q['seconds']<=20 and not prefix.exists()and not Path(str(prefix)+'-initial.bin').exists();negatives.append(dict(label=label,refused=True,route=q))
  lines=hot['stdout'].splitlines()
  for label,mutate in[('snapped-day62',lambda p:p.__setitem__(2,str(observations['source_knot']))),('stale-day63-root',lambda p:p.__setitem__(4,'30.0'))]:
   target='day62'if label.startswith('snapped')else'day63';changed=[]
