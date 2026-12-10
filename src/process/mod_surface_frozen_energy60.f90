@@ -368,6 +368,8 @@ contains
   out%observation%bare=bare
   do j=1,n%max_iterations
    out%observation%iterations=j;out%observation%status=SF60_NUMERIC
+   out%observation%phase_status=-1;out%observation%phase_stages=0;out%observation%soil_status=-1
+   out%observation%soil_iterations=0;out%observation%soil_cell_status=-1;out%observation%parent_status=PE_INPUT
    obs=surface_frozen60_observation_t();obs%bare=bare;phase=open_water33_result_t();phase_f=open_water33_forcing_t()
    if(bare)then
     call bare_temperature(c,a,f%evaporation,guess(1),dt,n,used,bcalls,bcaloric,k)
