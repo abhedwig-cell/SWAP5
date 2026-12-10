@@ -50,6 +50,7 @@ module mod_partial_phase_soil51
   proposal=partial_phase51_proposal_t()
   if(.not.valid_atmosphere(forcing))return
   if(any(.not.ieee_is_finite([k_step,prior_soil_t,prior%water%temperature,prior%water%liquid,prior%water%ice])))return
+  if(.not.ieee_is_finite(open_forcing%heat))return
   if(k_step<0d0.or.prior_soil_t<0d0.or.prior_soil_t>50d0.or.open_forcing%heat/=0d0)return
   proposal%status=PS51_DOMAIN
   if(.not.prior%temperature_available.or.prior%water%temperature/=0d0)return
