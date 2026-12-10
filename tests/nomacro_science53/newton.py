@@ -50,7 +50,6 @@ def run(provider, output, opt, reuse_build=None, guard=False):
     base_wrapper_sha = H(wrapper.read_bytes())
     guard_edits = None
     if guard:
-        assert reuse_build
         from guard_wrapper import render
         rendered, guard_edits = render(wrapper.read_text(encoding='utf8'))
         wrapper = output/'guard_wrapper.f90'
@@ -111,11 +110,19 @@ def run(provider, output, opt, reuse_build=None, guard=False):
                 executable_sha256=H(exe.read_bytes()), new_compiler_executions=0)
     else:
         build['actual_binary_source'] = actual
+        if guard:
+            module = ROOT/'app/soil_energy53/root_revalidation.f90'
+            build['root_guard_sha256'] = H(module.read_bytes())
+            build['observed_head_compiled_current'] = True
+            execute([compiler, *flags, '-I', provider/'build/swap-obj',
+                     '-I', provider/'build/ttutil-obj', '-J', output, '-c', module],
+                    'compile-'+module.stem, output)
         for file in [head, wrapper]:
-            execute([compiler, *flags, '-I', provider/'build/swap-obj', '-I', provider/'build/ttutil-obj',
+            execute([compiler, *flags, '-I', output, '-I', provider/'build/swap-obj', '-I', provider/'build/ttutil-obj',
                      '-J', output, '-c', file], 'compile-'+file.stem, output)
         execute([compiler, '-Wl,--wrap=headcalc_', '-o', exe, *objects,
-                 output/'headcalc.o', output/'newton_wrapper.o',
+                 output/'headcalc.o', output/(wrapper.stem+'.o'),
+                 *([output/'root_revalidation.o'] if guard else []),
                  provider/'build/ttutil-obj/libttutil.a'], 'link', output)
     execute([exe, './swap.swp'], 'component', case)
     refusal = (case/'actual-refusal.txt').read_text().split()
@@ -150,7 +157,7 @@ def run(provider, output, opt, reuse_build=None, guard=False):
         raw={name:dict(bytes=(case/name).stat().st_size, sha256=H((case/name).read_bytes()))
              for name in ['accepted-origin.bin', 'dirty-trial.bin', 'original-refusal.bin',
                           'caller-restored.bin', 'root-revalidated.bin', 'actual-refusal.txt']},
-        compiler_executions=0 if reuse_build and not guard else 3,
+        compiler_executions=(3 if reuse_build else 4) if guard else (0 if reuse_build else 3),
         component_processes=1, real_Newton_attempts=3 if guard else 1,
         accepted_model_intervals=0, accepted_model_days=0,
         manufactured_context_not_original_field_profile=True,
