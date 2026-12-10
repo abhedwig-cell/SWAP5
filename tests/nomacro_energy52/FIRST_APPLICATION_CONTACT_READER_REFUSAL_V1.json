@@ -1,0 +1,13 @@
+{
+  "schema": "E52_ACTUAL_FULL_READER_CONTACT_UTILITY_REFUSAL_V1",
+  "actual_reader_source": "843ec7190f419a335bc3288c9d90e9502270d48c",
+  "failed_step": 312,
+  "failed_kind": 3,
+  "original_diagnostic_sha256": "ae4dd4ea9f839fbfd4b88b015e3c30fbe2a80665e533053610f282a0220d3e73",
+  "reason": "The inherited E39 exterior utility excludes upper contact already. The new reader subtracted it a second time and omitted it from the separate soil-owner ledger.",
+  "correction": "Respect the literal utility definition: no extra upper-contact subtraction for true outside, explicit addition for the soil-only owner ledger. All phase/soil/thermal/native bytes remain unchanged.",
+  "model_reruns": 0,
+  "compiler_reruns": 0,
+  "gates_unchanged": true,
+  "original_B1_defect_established": false
+}
