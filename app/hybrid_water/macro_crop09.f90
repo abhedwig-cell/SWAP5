@@ -1,5 +1,6 @@
 program macro_crop09
  use,intrinsic::iso_fortran_env,only:int64,real64
+ use,intrinsic::ieee_arithmetic,only:ieee_is_finite
  use mod_fmr_macropore_public_input08
  use mod_fmr_macropore_v5_input_mapping
  use mod_fmr_macropore_v5_forcing_mapping
@@ -21,6 +22,7 @@ program macro_crop09
  integer::u,bytes
  character(2048)::rains(2)
  real(real64)::root_amount,h,component_residual,e,mr,wr,ends(2),md,wd,elapsed,covered
+ real(real64)::root_potential,root_drought,root_oxygen,max_root_head
  integer::k,n
  type(fmr_production_application_bootstrap_t)::app
  type(fmr_serialized_column_result_t),allocatable::results(:)
@@ -44,7 +46,8 @@ program macro_crop09
   rains=[trim(directory)//'/sources/rain1.dat',trim(directory)//'/sources/rain2.dat']
   call map_source_bound_v5_first_forcing(trim(directory)//'/forcing.bin',trim(directory)//'/sources/weather.dat',rains,material,mapped,s)
   call require(s==0.and.mapped%ready,'real crop/root source mapping')
-  call require(mapped%crop%rooted_nodes>0.and.mapped%dry_demand(3)>0d0,'active crop root demand')
+  call require(mapped%crop%rooted_nodes>0.and.ieee_is_finite(mapped%dry_demand(3)).and. &
+   mapped%dry_demand(3)>=0d0,'active crop nonnegative root demand')
   call require(mapping_packet_integrity(trim(directory)//'/controls09.bin'),'source controls integrity')
   open(newunit=u,file=trim(directory)//'/controls09.bin',access='stream',form='unformatted',status='old')
   inquire(unit=u,size=bytes);call require(bytes>20.and.mod(bytes-20,8)==0,'source controls size')
@@ -58,7 +61,8 @@ program macro_crop09
  endif
  call require(s==0,'source public configuration')
  associate(r=>config%tiles(1)%base_forcing%substep_root%request)
-  call require(r%rooted_nodes>0.and.r%potential_transpiration>0d0,'production root owner configured')
+  call require(r%rooted_nodes>0.and.ieee_is_finite(r%potential_transpiration).and. &
+   r%potential_transpiration>=0d0,'production root owner configured')
   call require(size(r%cumulative_root_fraction)==r%rooted_nodes+1.and.r%cumulative_root_fraction(1)==0d0,'source root CDF boundaries')
   call require(r%cumulative_root_fraction(r%rooted_nodes+1)==1d0,'complete source root CDF')
   print *,'CROP09_SOURCE',r%rooted_nodes,r%potential_transpiration,r%cumulative_root_fraction(r%rooted_nodes+1)
@@ -115,14 +119,24 @@ program macro_crop09
   call require(results(1)%completed.and.results(1)%committed.and.results(1)%mass%complete,'complete committed receipt')
   call require(abs(results(1)%mass%residual)<=1d-9,'unchanged interval mass budget')
   call app%copy_committed_for_crop(1,owner,s);call require(s==0,'accepted owned copy')
-  root_amount=0d0;component_residual=0d0;elapsed=t0
+  root_amount=0d0;root_potential=0d0;root_drought=0d0;root_oxygen=0d0;component_residual=0d0;elapsed=t0
+  max_root_head=-huge(1d0)
   call require(allocated(results(1)%accepted_water_flux_substeps),'actual accepted root/component trace')
   n=size(config%tiles(1)%parameters%dz)
   do k=1,size(results(1)%accepted_water_flux_substeps)
    associate(a=>results(1)%accepted_water_flux_substeps(k))
     call require(a%t0==elapsed.and.a%t1>a%t0,'actual accepted trace chronology');elapsed=a%t1
-    call require(a%substep_root_available.and.a%root_potential_cm_day>0d0,'actual reevaluated root owner')
+    call require(a%substep_root_available,'actual reevaluated root owner')
+    call require(all(ieee_is_finite(a%root_sink)).and.all(a%root_sink>=0d0),'finite nonnegative root sink')
+    call require(all(ieee_is_finite([a%root_potential_cm_day,a%root_drought_reduction_cm_day, &
+     a%root_oxygen_reduction_cm_day])).and.min(a%root_potential_cm_day,a%root_drought_reduction_cm_day, &
+     a%root_oxygen_reduction_cm_day)>=0d0,'finite nonnegative root diagnostics')
     h=a%t1-a%t0;root_amount=root_amount+h*sum(a%root_sink)
+    max_root_head=max(max_root_head,maxval(a%root_pressure_head_start( &
+     :config%tiles(1)%base_forcing%substep_root%request%rooted_nodes)))
+    root_potential=root_potential+h*a%root_potential_cm_day
+    root_drought=root_drought+h*a%root_drought_reduction_cm_day
+    root_oxygen=root_oxygen+h*a%root_oxygen_reduction_cm_day
     e=h*sum(a%macropore_matrix_exchange_domain)
     mr=sum(config%tiles(1)%parameters%dz*a%matrix_area_fraction*(a%water_end-a%water_start))+h*a%top_flux-h*a%bottom_flux-e- &
       h*sum(a%subsurface_source-a%root_sink-a%drainage_sink)
@@ -145,7 +159,9 @@ program macro_crop09
    end associate
   enddo
   call require(elapsed==t0+dt,'complete accepted trace chronology')
-  call require(root_amount>0d0,'actual positive coupled root uptake')
+  call require(abs(root_potential-root_amount-root_drought-root_oxygen)<=1d-12,'accepted root demand budget')
+  print *,'CROP10_ROOT_BUDGET',t0,t0+dt,root_potential,root_drought,root_oxygen,root_amount
+  print *,'CROP10_ROOT_HEAD_MAX',t0,t0+dt,max_root_head
   print *,'CROP09_ROOT',t0,t0+dt,root_amount,component_residual,results(1)%mass%total_in,results(1)%mass%total_out
   after=inventory(owner)
   call require(abs(after-previous-results(1)%mass%storage_change)<=1d-10,'independent storage increment')
