@@ -12,6 +12,7 @@ def run(output,opt):
  contract_path=ROOT/'integration/nomacro-science58/CONTRACT.json';contract=json.loads(contract_path.read_bytes());p=contract['manufactured_parameters'];initial=contract['manufactured_initial']
  payload=dict(model='OS58_EXPLICIT_LIQUID_FLUX_RIGID_SOIL_V1',contract_sha256=H(contract_path.read_bytes()),material=p,initial=initial)
  identity=H(json.dumps(payload,sort_keys=True,separators=(',',':')).encode());(output/'BINDING.json').write_text(json.dumps(dict(context=identity,**payload),indent=2))
+ mixing_payload={**payload,'initial':{**initial,'temperature_C':-1.}};mixing_identity=H(json.dumps(mixing_payload,sort_keys=True,separators=(',',':')).encode());(output/'MIXING_BINDING.json').write_text(json.dumps(dict(context=mixing_identity,**mixing_payload),indent=2))
  vals=[p[k] for k in ('theta_r','theta_s','alpha','n','m')]+[0.]+[p[k] for k in ('rho','dz','tm','g','latent','water_cp','ice_cp','background_capacity','tmin','tmax')]
  params='\n'.join([payload['model'],'T F F F','MANUFACTURED_EXPLICIT_RIGID_SOIL_NOT_HISTORICAL58',identity,' '.join(map(repr,vals)),f"T {initial['temperature_C']} {initial['time']} {initial['total_water_kg_m2']}",'EXPLICIT_MANUFACTURED_INITIAL_STATE58'])+'\n'
  (output/'parameters.txt').write_text(params)
@@ -30,7 +31,7 @@ def run(output,opt):
  runs=[]
  for mode in ('hot','cold'):
   folder=output/mode;folder.mkdir();checkpoint=output/'hot/checkpoint.bin'
-  cmd=[str(exe),str(output/'parameters.txt'),str(output/'forcing.txt'),mode,str(checkpoint)]
+  cmd=[str(exe),str(output/'parameters.txt'),str(output/'forcing.txt'),mode,str(checkpoint),mixing_identity]
   p1=subprocess.run(cmd,cwd=folder,capture_output=True,timeout=30)
   (folder/'stdout').write_bytes(p1.stdout);(folder/'stderr').write_bytes(p1.stderr)
   runs.append(dict(mode=mode,command=cmd,exit_code=p1.returncode));(output/'EXECUTION.json').write_text(json.dumps(runs,indent=2))
@@ -39,7 +40,7 @@ def run(output,opt):
  for i in (3,4,5):
   for suffix in ('candidate','committed','before','after-trial','direct'):
    name=f'step-{i}-{suffix}.bin';assert (output/'hot'/name).read_bytes()==(output/'cold'/name).read_bytes()
- result=dict(status='OPEN_PHYSICAL_THERMAL_PRODUCER_OBSERVED_INDEPENDENT_READ_PENDING',actual_source=actual,optimization=opt,context=identity,executable_sha256=H(exe.read_bytes()),component_processes=2,compiler_link_commands=1,accepted_open_thermal_intervals=8,actual_trial_calls=48,actual_thermal_refusals=32,actual_native_refusals=26,actual_stale_commit_refusals=8,own_cold_words_exact=True,original_model_periods=0,implementation_qualified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',canonical_admitted=False,excluded_pair_actual_selections=0,wall_seconds=time.monotonic()-start)
+ result=dict(status='OPEN_PHYSICAL_THERMAL_PRODUCER_OBSERVED_INDEPENDENT_READ_PENDING',actual_source=actual,optimization=opt,context=identity,executable_sha256=H(exe.read_bytes()),component_processes=2,compiler_link_commands=1,accepted_open_thermal_intervals=11,actual_trial_calls=54,actual_thermal_refusals=35,actual_native_refusals=26,actual_stale_commit_refusals=11,own_cold_words_exact=True,original_model_periods=0,implementation_qualified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',canonical_admitted=False,excluded_pair_actual_selections=0,wall_seconds=time.monotonic()-start)
  (output/'RESULT.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2));return result
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);a=p.parse_args();run(a.output,a.opt)

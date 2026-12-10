@@ -23,14 +23,14 @@ type(soil_phase_binding56_result_t)::binding
 integer(int64),allocatable::words(:),before(:),after(:),reference(:),damaged(:)
 character(2048)::path,sequence,mode,checkpoint
 character(128)::header,stem,negative
-character(64)::identity
+character(64)::identity,mixing_identity
 real(real64)::times(5),forcing(8,5),clock,temp,mass
 real(real128)::eorigin,morigin,exterior,water,er,mr
 integer(int64)::generation
 integer::u,i,j,k,status,rc,parent,iterations,start,logunit
 logical::ready,available
 call get_command_argument(1,path);call get_command_argument(2,sequence)
-call get_command_argument(3,mode);call get_command_argument(4,checkpoint)
+call get_command_argument(3,mode);call get_command_argument(4,checkpoint);call get_command_argument(5,mixing_identity)
 open(newunit=u,file=trim(path),status='old',action='read')
 read(u,'(a)')header
 if(trim(header)/='OS58_EXPLICIT_LIQUID_FLUX_RIGID_SOIL_V1')error stop 'unknown physical profile'
@@ -62,6 +62,7 @@ endif
 open(newunit=logunit,file='witness.txt',status='replace')
 call export_open_soil58(c,s,before,status);if(status/=0)error stop 'seed export'
 call save_words('initial.bin',before)
+if(trim(mode)=='hot')call mixing58(p,initial,mixing_identity)
 do i=start,5
  write(stem,'(a,i0)')'step-',i
  call inspect_open_soil58(c,s,ready,generation,clock,temp,mass,eorigin,morigin,exterior,water)
@@ -164,5 +165,73 @@ do i=start,5
 enddo
 call save_words('final.bin',words);close(logunit)
 contains
+subroutine mixing58(p,initial,identity)
+type(soil_freezing57_parameters_t),intent(in)::p
+type(open_soil58_initial_t),intent(in)::initial
+character(*),intent(in)::identity
+type(open_soil58_initial_t)::init
+type(open_soil58_context_t)::c
+type(open_soil58_state_t)::seed,active,candidate
+type(open_soil58_forcing_t)::f,badf
+type(open_soil58_trial_t)::trial,bad
+type(hydraulic_inventory56_t)::h,observed
+type(soil_phase_observation56_t)::phase
+type(soil_phase_binding56_result_t)::binding
+integer(int64),allocatable::before(:),after(:),words(:)
+real(real64)::donors(3),time,t,mass
+real(real128)::eo,mo,exterior,water,er,mr
+integer(int64)::gen
+integer::status,j,iterations,parent,u
+logical::ready,available
+character(128)::stem
+init=initial;init%temperature=-1d0
+call create_open_soil58(p,init,identity,c,status);if(status/=0)error stop 'mixing context'
+call seed_open_soil58(c,seed,status);if(status/=0)error stop 'mixing seed'
+call export_open_soil58(c,seed,before,status);if(status/=0)error stop 'mixing native seed'
+call save_words('mixing-initial.bin',before)
+donors=[-1d0,0d0,15d0]
+open(newunit=u,file='mixing-witness.txt',status='replace')
+do j=1,3
+ active=seed
+ h%ready=.true.;h%ports_known=.true.;h%context=identity;h%owner='EXPLICIT_ZERO_NET_GROSS_WATER_PRODUCER58'
+ h%water_convention=SP56_ALL_WATER_PHASES;h%generation=2;h%t0=init%time;h%t1=init%time+.125d0
+ h%water0=[init%total_water];h%water1=h%water0;h%face=[0d0,0d0];h%source_in=[1d0];h%source_out=[1d0]
+ f%owner='EXPLICIT_ZERO_HEAT_GROSS_DONOR_CONTROL58';f%liquid_only_known=.true.;f%heat_known=.true.
+ f%heat=0;f%source_temperature=donors(j);f%source_known=.true.
+ call trial_open_soil58(c,active,h,f,trial)
+ call inspect_trial_open_soil58(trial,status,available,iterations,parent,er,mr,candidate,observed,phase,binding)
+ if(status/=0.or..not.available.or..not.binding%admissible)error stop 'mixing positive refused'
+ write(stem,'(a,i0)')'mixing-',j
+ call emit_request(trim(stem)//'-request.txt',phase%caloric)
+ call emit(trim(stem)//'-ledger.txt',binding%ledger)
+ call save_water(trim(stem)//'-water.txt',observed,phase,binding)
+ call export_open_soil58(c,active,after,status)
+ if(status/=0.or.any(before/=after))error stop 'mixing trial mutated state'
+ call save_words(trim(stem)//'-after-trial.bin',after)
+ call export_open_soil58(c,candidate,words,status);if(status/=0)error stop 'mixing candidate'
+ call save_words(trim(stem)//'-candidate.bin',words)
+ badf=f;badf%source_known=.false.
+ call trial_open_soil58(c,active,h,badf,bad)
+ call inspect_trial_open_soil58(bad,status,available,iterations,parent,er,mr,candidate,observed,phase,binding)
+ if(status==0.or.available.or.binding%admissible.or.binding%ledger%admissible)error stop 'unknown gross donor admitted'
+ call emit(trim(stem)//'-refusal-parent.txt',binding%ledger)
+ call commit_open_soil58(c,active,bad,status);if(status==0)error stop 'mixing bad commit'
+ call export_open_soil58(c,active,after,status)
+ if(status/=0.or.any(before/=after))error stop 'mixing refusal mutated state'
+ call save_words(trim(stem)//'-after-refusal.bin',after)
+ ! The previously calculated good trial remains bound to the exact same before.
+ call commit_open_soil58(c,active,trial,status);if(status/=0)error stop 'mixing good commit'
+ call export_open_soil58(c,active,after,status)
+ if(status/=0.or.any(words/=after))error stop 'mixing commit changed candidate'
+ call save_words(trim(stem)//'-committed.bin',after)
+ call commit_open_soil58(c,active,trial,status);if(status/=OS58_STATE)error stop 'mixing stale commit'
+ call inspect_open_soil58(c,active,ready,gen,time,t,mass,eo,mo,exterior,water)
+ if(.not.ready.or.water/=0.or.mass/=init%total_water)error stop 'mixing mass changed'
+ if(j==1.and.abs(t+1d0)>1d-10)error stop 'same-temperature mixing changed temperature'
+ if(j>1.and.t<=-1d0)error stop 'warmer donor did not heat'
+ write(u,'(a,1x,i0,1x,3es27.18e3,1x,2es46.36e4)')'MIXING58',j,donors(j),t,mass,exterior,water
+enddo
+close(u)
+end subroutine
 """
     return prefix+helpers
