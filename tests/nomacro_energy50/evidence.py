@@ -1,7 +1,7 @@
 """Genuine admitted predecessor and original current native science; zero models."""
 import copy,hashlib,io,json,zipfile
 from decimal import Decimal as D
-from tests.nomacro_energy50.current_scope import BASE,SCI,blob,git,tree
+from tests.nomacro_energy50.current_scope import BASE,SCI,FCI,PUB,RC1,blob,git,tree
 from tests.nomacro_energy48.evidence import archive
 H=lambda b:hashlib.sha256(b).hexdigest()
 CODE='640dea047e90723e306b4fa57e95d8483dd346f6';META='778bf3ebbb261b39f1627a7c438cb48a2c5ff510'
@@ -28,6 +28,8 @@ READERS={16353470314:'33536d82a44602aca79387e5d0e4be3f155d3c53',16351208322:'335
 
 def compact():return archive(DATA,PATH,SHA)
 def validate_dependencies(current,dependencies):
+ for name,row in tree(BASE).items():
+  if name not in [FCI,PUB,RC1]:assert current.get(name)==row,('Changed inherited admitted scientific source or oracle',name)
  for name,pin in dependencies.items():assert current.get(name)==pin['git_entry'],('Changed qualified scientific dependency',name)
 
 def native_science():
