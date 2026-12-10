@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 H = lambda b: hashlib.sha256(b).hexdigest()
 
 
-def run(provider, output, reuse_build=None, retry=False):
+def run(provider, output, reuse_build=None, retry=False, opt='O0'):
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=ROOT)
     assert not git('status', '--porcelain')
@@ -61,7 +61,7 @@ def run(provider, output, reuse_build=None, retry=False):
     objects = sorted((provider/'build/swap-obj').glob('*.o'))
     assert len(objects) == 63 and len([p for p in objects if p.name == 'headcalc.o']) == 1
     objects = [p for p in objects if p.name != 'headcalc.o']
-    recipe = dict(actual_source=actual, original_PREPARED_sha256=H((provider/'PREPARED.json').read_bytes()),
+    recipe = dict(actual_source=actual, optimization=opt, original_PREPARED_sha256=H((provider/'PREPARED.json').read_bytes()),
                   compiler_sha256=H(compiler.read_bytes()), inherited_provider_files=pins,
                   inherited_original_O2_objects=62, original_input_inventory=inputs,
                   output_only_SWCSV_disable_inverse_exact=True,
@@ -84,11 +84,12 @@ def run(provider, output, reuse_build=None, retry=False):
                                         exit_code=proc.returncode, seconds=time.monotonic()-start))
         (output/'BUILD.json').write_bytes((json.dumps(recipe, indent=2)+'\n').encode())
         assert proc.returncode == 0, (label, proc.stderr.decode(errors='replace')[-1000:])
-    flags = ['-O0', '-cpp', '-Dlinux', '-finit-local-zero', '-ffree-line-length-none',
+    flags = ['-'+opt, '-cpp', '-Dlinux', '-finit-local-zero', '-ffree-line-length-none',
              '-fallow-argument-mismatch', '-ffp-contract=off', '-march=x86-64', '-mtune=generic']
     exe = output/'micro-oxygen-refusal.exe'
     if reuse_build:
         prior = json.loads((reuse_build/'BUILD.json').read_bytes())
+        assert prior.get('optimization','O0') == opt
         reuse_head = reuse_build/'headcalc.o'
         if not reuse_head.is_file():
             assert retry and prior.get('observed_head_reuse')
@@ -182,5 +183,6 @@ if __name__ == '__main__':
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--reuse-build', type=Path)
     p.add_argument('--retry',action='store_true')
+    p.add_argument('--opt',choices=['O0','O2'],default='O0')
     a = p.parse_args()
-    run(a.provider, a.output, a.reuse_build,a.retry)
+    run(a.provider, a.output, a.reuse_build,a.retry,a.opt)
