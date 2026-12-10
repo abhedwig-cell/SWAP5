@@ -34,6 +34,13 @@ to the source knot, retaining stale root depth on63 and substituting a uniform
 root CDF. Metadata-only JSON key ordering/line endings are explicitly recorded;
 source and binary input packets remain byte-exact to inherited original roles.
 
+The425b49b portable producer records archival_windows_boundary_exact=false but
+retained a stale current_boundary_original_native_exact=true summary. The raw
+receipt is not rewritten. The independent reader derives equality from actual
+native bytes, explicitly records this producer-specific summary correction and
+never promotes the stale flag. The reporting line is corrected at b7cecc62c5e;
+no model replay is needed for that reporting correction.
+
 No additional field, full season, anthesis, crop rotation, harvest or parameter
 search is selected. Every complete native route retains the20second limit.
 Canonical admission is governed separately by STATUS.json and its actual

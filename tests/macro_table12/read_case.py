@@ -20,6 +20,8 @@ def inspect(read,material,crop):
  assert H(read('native.bin-initial.bin'))==r['custody']['seed_sha256']
  archival_exact=H(read('native.bin-boundary.bin'))==r['custody']['accepted_boundary_sha256']
  assert archival_exact==r.get('archival_windows_boundary_exact',True)
+ summary_correction=r.get('current_boundary_original_native_exact',archival_exact)!=archival_exact
+ if summary_correction:assert r['reader']=='425b49b022be975d02ac96fd548d396ebeeac58a'and not archival_exact
  states={n:read_native(read(n),material)for n in ('native.bin-initial.bin','native.bin-boundary.bin','native.bin-post-first.bin','native.bin')}
  assert [s['clock']for s in states.values()]==[62,63,63.001,63.002]
  def rows(text,label):return [list(map(float,l.split()[1:]))for l in text.splitlines()if l.split()and l.split()[0]==label]
@@ -47,4 +49,4 @@ def inspect(read,material,crop):
    try:validate(read(n['label']+'.stdout').decode(),crop,material)
    except AssertionError:pass
    else:raise AssertionError('False promotion accepted')
- return dict(optimization=r['optimization'],producer=r['producer'],reader=r['reader'],native_sha256=states['native.bin']['sha256'],boundary_sha256=states['native.bin-boundary.bin']['sha256'],views=view['views'],maximum_cdf_difference=view['maximum_cdf_oracle_difference'],maximum_component_residual_cm=maximum,maximum_cumulative_residual_cm=cumulative,maximum_native_seconds=max(q['seconds']for q in routes.values()),accepted_intervals=len(rows(routes['hot']['stdout'],'CROP09_ROOT')),cell31_after_cm=sum(x[3]for x in rows(routes['hot']['stdout'],'TABLE12_SUPPORT')if x[0]>=63),refusals=7,own_restart_exact=True,native_calls=0,compiler_calls=0)
+ return dict(optimization=r['optimization'],producer=r['producer'],reader=r['reader'],native_sha256=states['native.bin']['sha256'],boundary_sha256=states['native.bin-boundary.bin']['sha256'],archival_windows_boundary_exact=archival_exact,explicit_stale_summary_correction=summary_correction,views=view['views'],maximum_cdf_difference=view['maximum_cdf_oracle_difference'],maximum_component_residual_cm=maximum,maximum_cumulative_residual_cm=cumulative,maximum_native_seconds=max(q['seconds']for q in routes.values()),accepted_intervals=len(rows(routes['hot']['stdout'],'CROP09_ROOT')),cell31_after_cm=sum(x[3]for x in rows(routes['hot']['stdout'],'TABLE12_SUPPORT')if x[0]>=63),refusals=7,own_restart_exact=True,native_calls=0,compiler_calls=0)
