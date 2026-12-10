@@ -270,7 +270,11 @@ contains
   if(any(.not.ieee_is_finite([f%t0,f%t1])).or.any(.not.ieee_is_finite(f%boundary_t)).or. &
    any(.not.ieee_is_finite(f%boundary_heat)).or.any(.not.ieee_is_finite(f%boundary_contact)).or. &
    any(.not.ieee_is_finite(f%boundary_contact_t)))return
-  if(any(f%boundary_contact<0).or..not.all(f%boundary_heat_known).or..not.all(f%boundary_contact_known))return
+  if(any(f%boundary_contact<0).or..not.all(f%boundary_heat_known))return
+  ! Zero constitutive contact disables this contact channel. Direct boundary
+  ! heat remains independently known, including zero; active contact still
+  ! requires its own temperature availability. Literal E08 has this same rule.
+  if(any(f%boundary_contact>0.and..not.f%boundary_contact_known))return
   if(.not.allocated(f%water0))return
   if(.not.allocated(f%water1))return
   if(.not.allocated(f%theta0))return
