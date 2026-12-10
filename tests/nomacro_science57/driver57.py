@@ -77,7 +77,7 @@ do j=1,size(grid)
 enddo
 close(u)
 ! Every unavailable/unsupported material is an actual constructor refusal.
-do j=1,10
+do j=1,11
  badp=p;badi=initial
  select case(j)
  case(1);badp%known=.false.
@@ -90,6 +90,7 @@ do j=1,10
  case(8);badi%temperature=30
  case(9);badp%owner=''
  case(10);badi%time=ieee_value(0d0,ieee_quiet_nan)
+ case(11);badp%tm=300d0
  end select
  call create_soil_freezing57(badp,badi,identity,badc,status)
  if(status/=SF57_INPUT)error stop 'bad factory accepted'

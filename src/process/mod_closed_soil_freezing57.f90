@@ -80,7 +80,7 @@ contains
   if(p%theta_r<0.or.p%theta_s<=p%theta_r.or.p%theta_s>1)return
   if(p%alpha<=0.or.p%alpha>1e6_real64.or.p%n<=1.or.p%n>10.or.p%m<=0.or.p%m>1)return
   if(p%psi0>0.or.p%psi0< -1e6_real64.or.p%rho<=0.or.p%rho>1e6_real64.or.p%dz<=0.or.p%dz>1e4_real64)return
-  if(p%tm<200.or.p%tm>400.or.p%g<1.or.p%g>100.or.p%latent<1e3_real64.or.p%latent>1e7_real64)return
+  if(p%tm/=273.15_real64.or.p%g<1.or.p%g>100.or.p%latent<1e3_real64.or.p%latent>1e7_real64)return
   if(min(p%water_cp,p%ice_cp)<=0.or.max(p%water_cp,p%ice_cp)>1e6_real64.or.p%background_capacity<0)return
   if(p%tmin< -20.or.p%tmin>=0.or.p%tmax<=0.or.p%tmax>20)return
   if(initial%temperature<p%tmin.or.initial%temperature>p%tmax)return
