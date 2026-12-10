@@ -11,7 +11,7 @@
   "whole_SWAP_energy_qualified": false,
   "work_unit": "SWAP5-NOMACRO-SCIENCE59",
   "branch": "codex/nomacro-science59-coupled-thermal",
-  "status": "IMPLEMENTED_DEV_LOCAL_PRODUCTION_INTERFACE_AND_INDEPENDENT_QUALIFICATION_PENDING",
+  "status": "LOCAL_COUPLED_THERMAL_AND_ATOMIC_STATE_QUALIFIED_NATIVE_PENDING",
   "implemented": true,
   "local_O0_O2_qualified": false,
   "native_four_qualified": false,
@@ -40,5 +40,10 @@
   ],
   "interface_changes": "Two explicit read-only query seams in existing E13 and OS58, no old type/signature/body change; new opaque composed two-cell trial/commit/native owner.",
   "next_safe_step": "Implement declared read-only queries and new coupled owner; persist before local O0/O2 real production-interface driver. No original-period or unchanged solver replay.",
-  "shared_query_inverses_record": "tests/nomacro_science59/QUERY_SEAMS_V1.json"
+  "shared_query_inverses_record": "tests/nomacro_science59/QUERY_SEAMS_V1.json",
+  "bounded_local_O0_O2_independently_qualified": true,
+  "local_actual_source": "88d3ae3e23cc13fa901a3aec9ea919037e77441d",
+  "local_actual_independent_reader": "9570fe11d9a4c3b7cdfa641a694bbfb478da642f",
+  "local_raw_data": "ac198be558063562e955194d5de86513f3b36349",
+  "original_failure_roles_retained": true
 }
