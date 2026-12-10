@@ -124,6 +124,8 @@ do j=1,12
  call export_soil_freezing57(c,s,after,rc)
  if(rc/=0.or.any(after/=words))error stop 'native refusal changed accepted state'
  write(logunit,*)'NATIVE_REFUSAL57',j,status
+ write(stem,'(a,i0)')'native-refusal-',j
+ call save_words(trim(stem)//'-after.bin',after)
 enddo
 do i=start,5
  call inspect_soil_freezing57(c,s,ready,generation,clock,temp,origin,exterior)
@@ -166,7 +168,10 @@ do i=start,5
    if(rc/=SF57_STATE)error stop 'refused trial committed'
    call export_soil_freezing57(c,s,after,rc)
    if(rc/=0.or.any(after/=before))error stop 'trial refusal changed accepted state'
-   write(logunit,*)'TRIAL_REFUSAL57',i,k,status
+   call export_soil_freezing57(c,candidate,damaged,rc)
+   if(rc/=SF57_STATE.or.allocated(damaged))error stop 'refusal exported candidate continuation'
+   call emit('refusal-'//achar(48+k)//'-parent.txt',binding%ledger)
+   write(logunit,*)'TRIAL_REFUSAL57',i,k,status,available,binding%admissible,binding%ledger%admissible,rc
    call save_words('refusal-'//achar(48+k)//'-after.bin',after)
   enddo
  endif
