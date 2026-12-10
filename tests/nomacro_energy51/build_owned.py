@@ -4,15 +4,15 @@ ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tests.nomacro_energy51.source import check,git
 from tests.nomacro_energy51.build_run import UNITS,MODS
 H=lambda b:hashlib.sha256(b).hexdigest()
-def build(previous,output):
+def build(previous,output,opt='O0'):
     scope=check();original=(previous/'BUILD.json').read_bytes();prior=json.loads(original)
     compiler=pathlib.Path(shutil.which('gfortran')or'C:/msys64/ucrt64/bin/gfortran.exe');pin=H(compiler.read_bytes())
     assert prior['compiler_sha256']==pin and prior['optimization']=='O0'
     units={**UNITS,'words48.o':'app/soil_energy48/words.f90'}
     for path in units.values():assert git('cat-file','blob','HEAD:'+path)==git('cat-file','blob',prior['actual_source']+':'+path)
-    flags=['-O0','-std=f2008','-ffree-line-length-none','-fno-fast-math','-ffp-contract=off','-J'+str(output),'-I'+str(output),'-g','-fcheck=all','-ffpe-trap=invalid,zero,overflow']
+    flags=['-'+opt,'-std=f2008','-ffree-line-length-none','-fno-fast-math','-ffp-contract=off','-J'+str(output),'-I'+str(output),'-g','-fcheck=all','-ffpe-trap=invalid,zero,overflow']
     normal=lambda a:[s for s in a if not s.startswith(('-J','-I'))]
-    assert normal(flags)==normal(prior['flags']);output.mkdir(exist_ok=False)
+    assert normal([('-O0'if f=='-O2'else f)for f in flags])==normal(prior['flags']);output.mkdir(exist_ok=False)
     mods={};products={}
     for name in [*MODS,'mod_owner_words48.mod']:
         b=(previous/name).read_bytes();assert H(b)==prior['retained_interfaces'][name];(output/name).write_bytes(b);mods[name]=H(b)
@@ -20,7 +20,7 @@ def build(previous,output):
         b=(previous/name).read_bytes();assert H(b)==prior['objects'][name];(output/name).write_bytes(b);products[name]=dict(source=path,sha256=H(b),actual_original_build_source=prior['actual_source'])
     (output/'RETAINED_BUILD.json').write_bytes(original)
     sources={'partial51.o':'src/process/mod_partial_phase_soil51.f90','owner51.o':'app/soil_energy51/owner.f90','codec51.o':'app/soil_energy51/codec.f90','owner_driver51.o':'tests/nomacro_energy51/owner_driver.f90'}
-    meta=dict(status='BEFORE_E51_PHYSICAL_OWNER_BUILD',actual_source=scope['actual_source'],scope=scope,compiler_sha256=pin,optimization='O0',flags=flags,sources={p:H((ROOT/p).read_bytes())for p in sources.values()},retained_products=products,retained_interfaces=mods,original_retained_BUILD_sha256=H(original),accepted_retained_data='4a50ee3f850adaaf63262e2caffb024d3f2af86f',original_numerical_bodies_recompiled=False,compiler_executions=0,model_executions=0,qualified=False,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
+    meta=dict(status='BEFORE_E51_PHYSICAL_OWNER_BUILD',actual_source=scope['actual_source'],scope=scope,compiler_sha256=pin,optimization=opt,changed_E51_optimization=opt,retained_numerical_optimization='O0',whole_old_numeric_closure_O2_not_inferred=opt=='O2',flags=flags,sources={p:H((ROOT/p).read_bytes())for p in sources.values()},retained_products=products,retained_interfaces=mods,original_retained_BUILD_sha256=H(original),accepted_retained_data='4a50ee3f850adaaf63262e2caffb024d3f2af86f',original_numerical_bodies_recompiled=False,compiler_executions=0,model_executions=0,qualified=False,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
     (output/'BEFORE_COMPILE.json').write_text(json.dumps(meta,indent=2)+chr(10));calls=[]
     def command(argv,label):
         q=subprocess.run(list(map(str,argv)),cwd=output,capture_output=True,timeout=60,env={**os.environ,'PATH':str(compiler.parent)+os.pathsep+os.environ.get('PATH','')})
@@ -47,9 +47,9 @@ def run(bundle,output):
         (path/'STDOUT.txt').write_bytes(q.stdout);(path/'STDERR.txt').write_bytes(q.stderr)
         row=dict(role=role,returncode=q.returncode,actual_build_source=meta['actual_source'],actual_execution_source=scope['actual_source'],new_scalar_owner_processes=1,old_original_periods_executed=0,qualified=False,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
         (path/'EXECUTION.json').write_text(json.dumps(row,indent=2)+chr(10));rows.append(row);assert q.returncode==0,q.stderr.decode(errors='replace')
-    result=dict(status='E51_PRIMARY_OWNER_HOT_AND_FRESH_PROCESS_COLD_EXECUTED_INDEPENDENT_QUALIFICATION_PENDING',actual_build_source=meta['actual_source'],actual_execution_source=scope['actual_source'],compiler_sha256=meta['compiler_sha256'],executable_sha256=meta['executable_sha256'],context_identity=identity,executions=rows,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
+    result=dict(status='E51_PRIMARY_OWNER_HOT_AND_FRESH_PROCESS_COLD_EXECUTED_INDEPENDENT_QUALIFICATION_PENDING',actual_build_source=meta['actual_source'],actual_execution_source=scope['actual_source'],compiler_sha256=meta['compiler_sha256'],executable_sha256=meta['executable_sha256'],changed_E51_optimization=meta['optimization'],retained_numerical_optimization=meta.get('retained_numerical_optimization','O0'),whole_old_numeric_closure_O2_not_inferred=meta['optimization']=='O2',context_identity=identity,executions=rows,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
     (output/'EXECUTION.json').write_text(json.dumps(result,indent=2)+chr(10));print(result);return result
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['build','run']);p.add_argument('--previous',type=pathlib.Path);p.add_argument('--bundle',type=pathlib.Path);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args()
-    if a.action=='build':build(a.previous.resolve(),a.output.resolve())
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['build','run']);p.add_argument('--previous',type=pathlib.Path);p.add_argument('--bundle',type=pathlib.Path);p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--opt',choices=['O0','O2'],default='O0');a=p.parse_args()
+    if a.action=='build':build(a.previous.resolve(),a.output.resolve(),a.opt)
     else:run(a.bundle.resolve(),a.output.resolve())
