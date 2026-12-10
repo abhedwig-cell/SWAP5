@@ -103,7 +103,7 @@ do i=1,2
  call save_words(trim(stem)//'-direct.bin',reference)
  call export_profile_gas62(c,s,after,status);if(status/=0.or.any(after/=before))error stop 'direct trial mutated accepted state'
  if(trim(mode)=='hot')then
-  do which=1,8
+  do which=1,10
    badf=f;badpolicy=policy;selected=.true.
    select case(which)
    case(1)
@@ -124,9 +124,13 @@ do i=1,2
     badf%water1(n)=f%water1(n)+.001d0
    case(8)
     badf%conductance=[f%conductance,0d0]
+   case(9)
+    selected=any(f%boundary_contact>0);badf%boundary_contact_known=.false.
+   case(10)
+    badf%boundary_heat_known=.false.
    end select
    if(.not.selected)then
-    write(logunit,*)'NOT_SELECTED_NO_ACTIVE_INLET_OR_NO_INTERNAL_INTERFACE',i,which;cycle
+    write(logunit,*)'NOT_SELECTED_NO_ACTIVE_CHANNEL_OR_NO_INTERNAL_INTERFACE',i,which;cycle
    endif
    call trial_profile_gas62(c,s,badf,badpolicy,bad)
    write(label,'(a,a,i0)')trim(stem),'-negative-',which
