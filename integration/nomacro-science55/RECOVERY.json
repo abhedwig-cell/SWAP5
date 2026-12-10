@@ -35,5 +35,21 @@
   ],
   "energy_source_reader": "tests/nomacro_science55/energy_scope.py",
   "canonical_admitted": false,
-  "no_new_production_equations": true
+  "no_new_production_equations": true,
+  "energy_source_custody": {
+    "data": "5059f4a33eb76ac5fbe3347ee6d96a3abb4db679",
+    "ref": "refs/heads/codex/nomacro-science55-energy-source-data",
+    "path": "integration/nomacro-science55/RAW/SCIENCE55_ENERGY_SOURCE_CONTRACT_RAW_V1.zip",
+    "bytes": 36284,
+    "sha256": "e54a1ed2d005c058ee8735d6bb6e27c6f742b1227a3e39dd15da640fb807b4ad",
+    "actual_storage_source": "61664c09ade48b4554aa7c897fe367767a7e06ba",
+    "logical_files": 16,
+    "unique_bodies": 16,
+    "actual_Git_bytes_read_back": true,
+    "all_logical_member_SHA256_verified": true,
+    "canonical_admitted": false,
+    "whole_SWAP_energy_qualified": false,
+    "historical_scientific_equivalence": "NOT_QUALIFIED",
+    "excluded_pair_actual_selections": 0
+  }
 }
