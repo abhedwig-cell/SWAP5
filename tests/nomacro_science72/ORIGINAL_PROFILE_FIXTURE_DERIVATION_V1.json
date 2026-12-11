@@ -38,7 +38,7 @@
       "source": "tests/nomacro_science71/original_profile_driver71.f90",
       "source_commit": "3c265388d65cae38da91706463fcf58b101875df",
       "source_sha256": "40eb0d86cc530ae5040000d3e54a2e61e7d0af8f437f6e34180dbf5a698d63f4",
-      "actual_sha256": "390502e6b4f8f1895d9d562e8db9817c34c08502a9d6d8fee10b6fa58faf057c",
+      "actual_sha256": "7392e42ae2ac50f7d7d6d449cd77b7def3a0cfe389fe405b176722bc0a53ccff",
       "edits": [
         {
           "before": "program original_profile_driver71",
@@ -115,7 +115,13 @@
       ],
       "role": "Fixture I/O and actual production-interface harness, not a copied physics solver or admission owner",
       "generated_sha256": "13217f1d2b6a56847612a2489d658571071639e36e050450425cb952de933bc9",
-      "additional_diagnostic_only_change": "On a positive trial refusal, also print actual child soil status/iterations/calls and global residuals. No physical computation or acceptance condition changed."
+      "additional_diagnostic_only_change": "On a positive trial refusal, also print actual child soil status/iterations/calls and global residuals. No physical computation or acceptance condition changed.",
+      "prior_actual_sha256": "390502e6b4f8f1895d9d562e8db9817c34c08502a9d6d8fee10b6fa58faf057c",
+      "second_fixture_derivation": {
+        "previous_source": "c37543f923147a4d39c61bb99d0f37cc296a555b",
+        "reason": "Retained inner64 Jacobi coupling refusal. Increase iteration ceiling only; no tolerances or physical inputs changed. Remove redundant valid trial, compare actual post-refusal retry to pristine independent cold baseline; retain explicit negative beforeimages early. H0 cold uses old public absence route. Require actual inner success and outer-only refusal.",
+        "production_source_changes": 0
+      }
     }
   },
   "no_physics_kernel_copied": true

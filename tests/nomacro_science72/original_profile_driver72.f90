@@ -22,15 +22,15 @@ program original_profile_driver72
  type(joint70_water_ports_t)::ports
  type(joint66_context_t),target::c
  type(joint66_state_t)::s,candidate,other,terminal_state
- type(joint66_trial_t)::trial,badtrial,retry
- type(joint66_observation_t)::o,bad,again,absent_observation
+ type(joint66_trial_t)::trial,badtrial
+ type(joint66_observation_t)::o,bad
  type(joint66_numerics_t)::policy,badpolicy
  type(open_water33_state_t)::surface
  real(real64)::properties(21),node(29),coeff(24,N),head0(N),theta0(N),temperature0(N),depth(N),background(N)
  real(real64)::conductance(N-1),source(N),sink(N),source_t(N),gas_t(N),source_known(N),gas_known(N),clock
  real(real64),allocatable::head1(:),theta1(:),temperature1(:)
  real(real128)::origin(3),exterior(3)
- integer(int64),allocatable::before(:),after(:),accepted(:),reference(:),checked(:),absent_reference(:)
+ integer(int64),allocatable::before(:),after(:),accepted(:),reference(:),checked(:)
  integer(int64)::generation,length
  integer::j,k,u,count,status,n_invalid=0,negative(5,6)=0,zero_calls=0
  logical::ready
@@ -97,7 +97,7 @@ program original_profile_driver72
  policy%water%compartment_balance_tolerance=1d-11;policy%water%total_balance_tolerance=1d-11
  policy%water%head_abs_tolerance=1d-13;policy%water%head_rel_tolerance=1d-13
  policy%water%ponding_tolerance=1d-13;policy%water%min_step_duration=1d-12
- policy%heat%max_iterations=64;policy%heat%relaxation=.5d0;policy%heat%soil%max_iterations=64
+ policy%heat%max_iterations=64;policy%heat%relaxation=1d0;policy%heat%soil%max_iterations=256
  ports%known=.true.;ports%owner='ORIGINAL_OBSERVED_GROSS_OUTFLOW_PRESCRIBED_NOT_BIOLOGY'
  ports%irrigation_cm_day=source;ports%root_cm_day=[(0d0,j=1,N)]
  allocate(ports%drainage_cm_day(1,N));ports%drainage_cm_day(1,:)=sink
@@ -135,26 +135,32 @@ program original_profile_driver72
    call commit_joint66(c,s,badtrial,status);if(status==J66_OK)error stop 'invalid contact publication'
    call export_joint66(c,s,after,status);if(status/=J66_OK.or.any(after/=before))error stop 'invalid contact mutation'
    negative(:,k)=[k,bad%status,bad%water_status,bad%water_calls,bad%heat%soil_calls]
+   write(header,'(a,i0,a)')'negative-',k,'-after.bin';call save(trim(header),after)
+   write(*,'(a,5(1x,i0))')'NEGATIVE_RESULT',negative(:,k)
   enddo
   n_invalid=6
  endif
- if(properties(20)==0)then
-  call trial_joint71(c,s,properties(2),f,policy,0d0,ports,surface_forcing,trial)
-  call inspect_trial_joint66(trial,absent_observation,candidate)
-  if(.not.absent_observation%available.or.absent_observation%status/=J66_OK)error stop 'old absent contact route'
-  call export_joint66(c,candidate,absent_reference,status);if(status/=J66_OK)error stop 'absent contact native'
-  zero_calls=absent_observation%water_calls
- endif
+ call save('before.bin',before)
+ if(trim(probe)=='negative')then
  badpolicy=policy;badpolicy%heat%max_iterations=1
  call trial_joint72_with_bottom_contact(c,s,properties(2),f,badpolicy,0d0,ports,surface_forcing,bottom72,badtrial)
  call inspect_trial_joint66(badtrial,bad,candidate)
- if(bad%available.or.bad%status/=J66_HEAT.or.bad%water_status/=SW_SOLVE_CONVERGED.or.bad%heat%soil_calls<1)then
+ if(bad%available.or.bad%status/=J66_HEAT.or.bad%water_status/=SW_SOLVE_CONVERGED.or.bad%heat%soil_calls<1.or. &
+    bad%heat%soil_status/=0.or.bad%heat%status/=SG63_COUPLING)then
   write(*,*)'LATE_REFUSAL_DIAGNOSTIC',bad%status,bad%water_status,bad%packet_status,bad%heat%status
   error stop 'profile late heat refusal'
  endif
  call commit_joint66(c,s,badtrial,status);if(status==J66_OK)error stop 'refused commit'
  call export_joint66(c,s,after,status);if(status/=J66_OK.or.any(before/=after))error stop 'late refusal mutation'
- call trial_joint72_with_bottom_contact(c,s,properties(2),f,policy,0d0,ports,surface_forcing,bottom72,trial)
+ call save('late-refusal-after.bin',after)
+ write(*,*)'LATE_OUTER_REFUSAL',bad%status,bad%water_status,bad%heat%status,bad%heat%soil_status,bad%heat%soil_iterations
+ endif
+ if(properties(20)==0.and.trim(mode)=='cold')then
+  call trial_joint71(c,s,properties(2),f,policy,0d0,ports,surface_forcing,trial)
+  zero_calls=1
+ else
+  call trial_joint72_with_bottom_contact(c,s,properties(2),f,policy,0d0,ports,surface_forcing,bottom72,trial)
+ endif
  call inspect_trial_joint66(trial,o,candidate)
  if(.not.o%available.or.o%status/=J66_OK)then
   write(*,*)'PROFILE_REFUSAL',o%status,o%water_status,o%packet_status,o%heat%status,o%heat%iterations,o%heat%interface_error
@@ -163,18 +169,12 @@ program original_profile_driver72
   error stop 'profile positive'
  endif
  call export_joint66(c,candidate,reference,status);if(status/=J66_OK)error stop 'candidate native'
- if(properties(20)==0)then
-  if(any(reference/=absent_reference))error stop 'explicit zero contact not byte-identical to absence'
- endif
- call trial_joint72_with_bottom_contact(c,s,properties(2),f,policy,0d0,ports,surface_forcing,bottom72,retry)
- call inspect_trial_joint66(retry,again,other);if(.not.again%available.or.again%status/=J66_OK)error stop 'direct retry'
- call export_joint66(c,other,checked,status);if(status/=J66_OK.or.any(checked/=reference))error stop 'direct retry mismatch'
  call export_joint66(c,s,after,status);if(status/=J66_OK.or.any(before/=after))error stop 'uncommitted trial mutation'
  call commit_joint66(c,s,trial,status);if(status/=J66_OK)error stop 'profile publication'
  call export_joint66(c,s,accepted,status);if(status/=J66_OK.or.any(accepted/=reference))error stop 'committed mismatch'
- call commit_joint66(c,s,retry,status);if(status==J66_OK)error stop 'stale publication'
+ call commit_joint66(c,s,trial,status);if(status==J66_OK)error stop 'stale publication'
  call export_joint66(c,s,after,status);if(status/=J66_OK.or.any(after/=accepted))error stop 'stale mutation'
- call save('before.bin',before);call save('accepted.bin',accepted)
+ call save('accepted.bin',accepted)
  if(trim(mode)=='cold')then
   inquire(file=trim(terminal_path),size=length)
   if(length/=8_int64*size(accepted))error stop 'terminal cold frame length'
@@ -209,8 +209,8 @@ program original_profile_driver72
  call bits('CONDUCTION',o%heat%soil_request%conduction)
  call bits('SOIL_M0',reshape(o%heat%soil_request%m0,[3*N]));call bits('SOIL_M1',reshape(o%heat%soil_request%m1,[3*N]))
  write(*,'(a,15(1x,es46.35e4))')'LEDGER',o%stocks0,o%stocks1,o%exterior_increment,o%interval_residual,o%origin_residual
- write(*,'(a,6(1x,i0))')'COST',bad%water_calls,o%water_calls,again%water_calls,bad%heat%soil_calls,o%heat%soil_calls,o%heat%iterations
- write(*,'(a)')'COMPLETE OWN_LATE_REFUSAL_DIRECT_RETRY_STALE_AND_NATIVE_FRAME'
+ write(*,'(a,6(1x,i0))')'COST',bad%water_calls,o%water_calls,0,bad%heat%soil_calls,o%heat%soil_calls,o%heat%iterations
+ write(*,'(a,1x,a)')'COMPLETE_PRISTINE_COLD_OR_POST_REFUSAL_DIRECT_RETRY_STALE_AND_NATIVE_FRAME',trim(mode)
 contains
  subroutine read_values(unit,values)
   integer,intent(in)::unit

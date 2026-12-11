@@ -26,6 +26,9 @@ def main(output,opt,preflight_only=False,variants=None,continuation=False):
         inputs[variant]=pin
     pin=json.loads((ROOT/'integration/nomacro-science71/LOCAL_JOINT_CUSTODY.json').read_bytes())
     archive=RetainedArchive(pin);prefix='science71-joint-surface-'+opt+('-v3' if opt=='O0' else '-v1')+'/compiled/'
+    if opt=='O0':
+        pin=json.loads((ROOT/'integration/nomacro-science72/FIRST_INNER64_REFUSAL_CUSTODY_V1.json').read_bytes())
+        archive=RetainedArchive(pin);prefix='original-refused-build/compiled/'
     old=json.loads(archive.read(prefix+'BUILD.json'))
     owners={m.lower():p for p,body in source.items() for m in MODULE.findall(body.decode())}
     dependencies={p.relative_to(ROOT).as_posix():{owners[m] for m in imports[p] if m in owners} for p in units}
@@ -34,8 +37,8 @@ def main(output,opt,preflight_only=False,variants=None,continuation=False):
         expanded=changed|{p for p,uses in dependencies.items() if uses&changed}
         if expanded==changed:break
         changed=expanded
-    assert sorted(changed)==selection['actually_compiled_source_files']
-    assert len(changed)==4
+    expected=selection['compilation_by_optimization'][opt]
+    assert sorted(changed)==expected and len(changed)==(1 if opt=='O0' else 4)
     report=dict(status='PREFLIGHT_ONLY',actual_source=actual,scope=scope,host=dict(platform=sys.platform,machine=platform.machine()),optimization=opt,
                 compiled_closure_files=39,model_source_sha256=models,actual_compilation_selected=sorted(changed),
                 retained_compiler_custody=pin,inputs=inputs,events=[],reused_objects={},whole_SWAP_energy_qualified=False,
@@ -50,7 +53,7 @@ def main(output,opt,preflight_only=False,variants=None,continuation=False):
             assert H((output/(event['kind']+'.stderr')).read_bytes())==event['stderr_sha256']
     def save():(output/'BUILD.json').write_text(json.dumps(report,indent=2)+'\n')
     save()
-    if preflight_only:print('PREFLIGHT_ONLY39_SOURCE4_COMPILES35_EXACT_REUSED');return
+    if preflight_only:print(f'PREFLIGHT_ONLY39_SOURCE{len(changed)}_COMPILES{39-len(changed)}_EXACT_REUSED');return
     compiler=Path(shutil.which('gfortran') or 'C:/msys64/ucrt64/bin/gfortran.exe').resolve()
     assert H(compiler.read_bytes())==old['compiler_sha256']
     common=[f for f in old['flags'] if not f.startswith(('-J','-I'))];assert '-'+opt in common
@@ -105,7 +108,7 @@ def main(output,opt,preflight_only=False,variants=None,continuation=False):
         report['completed_variants'].append(variant);save()
     (output/'COMPILER_INPUT_CUSTODY.json').write_text(json.dumps(dict(pin=archive.pin,exact_member_locators=archive.read_rows),indent=2)+'\n')
     assert actual==git('rev-parse','HEAD').decode().strip() and not git('status','--porcelain')
-    report.update(status='ACTUAL_ORIGINAL_PROFILE72_ROBIN_HOT_COLD_EXECUTED_INDEPENDENT_READ_PENDING',actual_compiles=4,actual_links=1,
+    report.update(status='ACTUAL_ORIGINAL_PROFILE72_ROBIN_HOT_COLD_EXECUTED_INDEPENDENT_READ_PENDING',actual_compiles=len(changed),actual_links=1,
                   actual_model_processes=2*len(report['completed_variants']),reused_exact_objects=len(report['reused_objects']),
                   current_original_profile_energy_qualified=False,runtime_robustness_qualified=False)
     save();print(json.dumps({k:report[k] for k in ['status','actual_source','actual_compiles','actual_links','actual_model_processes','reused_exact_objects']}))

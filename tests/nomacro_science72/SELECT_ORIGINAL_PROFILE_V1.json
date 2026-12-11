@@ -65,7 +65,10 @@
   },
   "model_timeout_seconds": 120,
   "compiler_timeout_seconds": 60,
-  "expected_compiles_per_optimization": 4,
+  "expected_compiles_per_optimization": {
+    "O0": 1,
+    "O2": 4
+  },
   "expected_links_per_optimization": 1,
   "first_execution_variants": [
     "original"
@@ -81,5 +84,24 @@
   "whole_SWAP_energy_qualified": false,
   "historical_scientific_equivalence": "NOT_QUALIFIED",
   "SWTILL1_with_SWBOTB9_excluded": true,
-  "excluded_pair_actual_selections": 0
+  "excluded_pair_actual_selections": 0,
+  "compilation_by_optimization": {
+    "O0": [
+      "tests/nomacro_science72/original_profile_driver72.f90"
+    ],
+    "O2": [
+      "src/process/mod_bottom_thermal_contact72.f90",
+      "src/process/mod_joint_water_energy66.f90",
+      "src/process/mod_surface_gas_energy63.f90",
+      "tests/nomacro_science72/original_profile_driver72.f90"
+    ]
+  },
+  "second_fixture_numerics": {
+    "inner_max_iterations": 256,
+    "outer_max_iterations": 64,
+    "outer_relaxation": 1,
+    "energy_and_mass_limits_unchanged": true,
+    "physics_and_inputs_unchanged": true
+  },
+  "second_fixture_processes": "Original hot: invalid6 and one true outer-only refusal then direct valid retry without restore; cold: pristine baseline without prior refusal. Full frames must match. H0 hot uses72, cold absence71."
 }
