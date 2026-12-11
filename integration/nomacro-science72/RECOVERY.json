@@ -1,10 +1,10 @@
 {
   "work_unit": "SWAP5-NOMACRO-SCIENCE72",
   "baseline": "3c265388d65cae38da91706463fcf58b101875df",
-  "status": "PERSISTED_PHYSICAL_INTERFACE_CONTRACT_BEFORE_IMPLEMENTATION",
+  "status": "EXPLICIT_ROBIN_PASS_THROUGH_IMPLEMENTED_SOURCE_GATES_PENDING",
   "contract": "BOTTOM_THERMAL_CONTACT_CONTRACT_V1.json",
   "physical_resource": "C:/Users/Veldh012/SWAP5-work/01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600/science72-bottom-contact-contract-audit-v1",
-  "implemented": false,
+  "implemented": true,
   "tested": false,
   "qualified": false,
   "canonical_admitted": false,
@@ -20,5 +20,7 @@
   "SWTILL1_with_SWBOTB9_excluded": true,
   "excluded_pair_actual_selections": 0,
   "root_task_active": true,
-  "next_safe_step": "Implement stateless physical bottom-contact contract and exact optional surface/joint pass-through; persist inverse and current source scope before any compiler/model. Then small original-profile and affected-default local O0/O2 drivers only."
+  "next_safe_step": "Run pure72 source guard/mutation controls, then adapt original-profile fixture for explicit contact and persist local O0/O2 source/selection before any compiler/model. Old71 owner remains sealed.",
+  "source_derivation": "tests/nomacro_science72/SOURCE_DERIVATION_V1.json",
+  "current_source_guard": "tests/nomacro_science72/current_scope.py"
 }

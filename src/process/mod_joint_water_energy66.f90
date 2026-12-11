@@ -14,6 +14,7 @@ module mod_joint_water_energy66
  use mod_water_energy_observation66
  use mod_reference_water_energy_observer66,only:observe_reference_water_energy66,observe_reference_water_energy70,observe_reference_water_energy71
  use mod_surface_gas_energy63
+ use mod_bottom_thermal_contact72,only:bottom_thermal_contact72_t,valid_bottom_thermal_contact72
  use mod_open_water_phase33,only:open_water33_state_t
  implicit none
  private
@@ -84,6 +85,7 @@ module mod_joint_water_energy66
  end type
  public::create_joint66,seed_joint66,trial_joint66,commit_joint66,inspect_joint66,inspect_trial_joint66
  public::trial_joint69_with_bottom,trial_joint70_with_ports,create_joint71,trial_joint71,inspect_joint71_surface
+ public::trial_joint72_with_bottom_contact
  public::export_joint66,import_joint66,joint66_words,observe_joint66_heat_trial
 contains
  logical function hex(s)result(ok)
@@ -352,8 +354,35 @@ contains
   type(joint70_water_ports_t),intent(in)::ports
   type(joint71_surface_forcing_t),intent(in)::surface
   type(joint66_trial_t),intent(out)::out
+  call trial_joint71_core(c,s,dt,f,n,bottom_flux_cm_day,ports,surface,out)
+ end subroutine
+ subroutine trial_joint72_with_bottom_contact(c,s,dt,f,n,bottom_flux_cm_day,ports,surface,bottom72,out)
+  type(joint66_context_t),target,intent(in)::c
+  type(joint66_state_t),intent(in)::s
+  real(real64),intent(in)::dt,bottom_flux_cm_day
+  type(surface_gas63_forcing_t),intent(in)::f
+  type(joint66_numerics_t),intent(in)::n
+  type(joint70_water_ports_t),intent(in)::ports
+  type(joint71_surface_forcing_t),intent(in)::surface
+  type(joint66_trial_t),intent(out)::out
+  type(bottom_thermal_contact72_t),intent(in)::bottom72
+  call trial_joint71_core(c,s,dt,f,n,bottom_flux_cm_day,ports,surface,out,bottom72)
+ end subroutine
+ subroutine trial_joint71_core(c,s,dt,f,n,bottom_flux_cm_day,ports,surface,out,bottom72)
+  type(joint66_context_t),target,intent(in)::c
+  type(joint66_state_t),intent(in)::s
+  real(real64),intent(in)::dt,bottom_flux_cm_day
+  type(surface_gas63_forcing_t),intent(in)::f
+  type(joint66_numerics_t),intent(in)::n
+  type(joint70_water_ports_t),intent(in)::ports
+  type(joint71_surface_forcing_t),intent(in)::surface
+  type(joint66_trial_t),intent(out)::out
+  type(bottom_thermal_contact72_t),optional,intent(in)::bottom72
   type(surface_gas63_forcing_t)::active
   out=joint66_trial_t();out%observation%status=J66_INPUT
+  if(present(bottom72))then
+   if(.not.valid_bottom_thermal_contact72(bottom72))return
+  endif
   if(.not.c%ready.or..not.c%surface71)return
   if(.not.surface%known.or.len_trim(surface%owner)==0)return
   if(any(.not.ieee_is_finite([surface%potential_bare_evaporation_cm_day,surface%potential_pond_evaporation_cm_day])))return
@@ -364,7 +393,7 @@ contains
   active=f
   if(active%rain==0)active%rain_temperature=0
   active%snow_temperature=0
-  call trial_joint69_core(c,s,dt,active,n,bottom_flux_cm_day,out,ports,surface)
+  call trial_joint69_core(c,s,dt,active,n,bottom_flux_cm_day,out,ports,surface,bottom72)
  end subroutine
  subroutine inspect_joint71_surface(c,s,surface,status)
   type(joint66_context_t),intent(in)::c
@@ -381,7 +410,7 @@ contains
   call inspect_surface_gas63(c%thermal,s%thermal,ready,gen,clock,surface,t,mass,theta,origin,exterior)
   if(ready)status=J66_OK
  end subroutine
- subroutine trial_joint69_core(c,s,dt,f,n,bottom_flux_cm_day,out,ports,surface71)
+ subroutine trial_joint69_core(c,s,dt,f,n,bottom_flux_cm_day,out,ports,surface71,bottom72)
   type(joint66_context_t),target,intent(in)::c
   type(joint66_state_t),intent(in)::s
   real(real64),intent(in)::dt,bottom_flux_cm_day
@@ -390,6 +419,7 @@ contains
   type(joint66_trial_t),intent(out)::out
   type(joint70_water_ports_t),optional,intent(in)::ports
   type(joint71_surface_forcing_t),optional,intent(in)::surface71
+  type(bottom_thermal_contact72_t),optional,intent(in)::bottom72
   type(surface_water71_t)::surface_water
   type(surface_gas63_forcing_t)::actual_forcing
   type(b110_dynamic_top_boundary_solver_provider_t),target::dynamic_top
@@ -415,6 +445,10 @@ contains
   out=joint66_trial_t();out%observation%status=J66_STATE
   if(.not.valid(c,s))return
   if(c%surface71.neqv.present(surface71))return
+  if(present(bottom72))then
+   if(.not.present(surface71))return
+   if(.not.valid_bottom_thermal_contact72(bottom72))return
+  endif
   allocate(out%observation%water_inventory_difference(c%n));out%observation%water_inventory_difference=0
   out%observation%status=J66_INPUT
   if(.not.ieee_is_finite(bottom_flux_cm_day))return
@@ -485,7 +519,11 @@ contains
    out%observation%requested_native_rain_difference_kg_m2=real(surface_water%rain_kg_m2,real128)-real(f%rain,real128)
    if(abs(out%observation%requested_native_rain_difference_kg_m2)>ML)return
    actual_forcing=f;actual_forcing%rain=surface_water%rain_kg_m2
+   if(present(bottom72))then
+    call trial_surface_gas72_with_bottom_contact(c%thermal,s%thermal,interval,water,surface_water,actual_forcing,n%heat,bottom72,out%heat_trial)
+   else
    call trial_surface_gas71(c%thermal,s%thermal,interval,water,surface_water,actual_forcing,n%heat,out%heat_trial)
+   endif
   elseif(n%surface_guess_available)then
    call trial_surface_gas63_with_guess(c%thermal,s%thermal,interval,water,f,n%heat,n%surface_guess_C,out%heat_trial)
   else

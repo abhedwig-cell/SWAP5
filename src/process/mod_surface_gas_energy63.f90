@@ -4,6 +4,7 @@ module mod_surface_gas_energy63
  use iso_fortran_env,only:real64,real128,int64
  use ieee_arithmetic,only:ieee_is_finite
  use mod_phase_energy13
+ use mod_bottom_thermal_contact72,only:bottom_thermal_contact72_t,valid_bottom_thermal_contact72
  use mod_pure_water_phase31
  use mod_open_water_phase33
  use mod_surface_water_observation71
@@ -113,6 +114,7 @@ module mod_surface_gas_energy63
  public::surface_gas63_words,surface_gas63_cells
  public::observe_surface_gas63_child
  public::trial_surface_gas63_with_guess,trial_surface_gas71
+ public::trial_surface_gas72_with_bottom_contact
 contains
  subroutine observe_surface_gas63_child(trial,child,status)
   type(surface_gas63_trial_t),intent(in)::trial
@@ -401,10 +403,37 @@ contains
   type(surface_gas63_forcing_t),intent(in)::f
   type(surface_gas63_numerics_t),intent(in)::n
   type(surface_gas63_trial_t),intent(out)::out
+  call trial_surface_gas71_core(c,s,interval,water,surface,f,n,out)
+ end subroutine
+ subroutine trial_surface_gas72_with_bottom_contact(c,s,interval,water,surface,f,n,bottom72,out)
+  type(surface_gas63_context_t),intent(in)::c
+  type(surface_gas63_state_t),intent(in)::s
+  type(surface_gas63_interval_t),intent(in)::interval
+  type(surface_gas63_water_t),intent(in)::water
+  type(surface_water71_t),intent(in)::surface
+  type(surface_gas63_forcing_t),intent(in)::f
+  type(surface_gas63_numerics_t),intent(in)::n
+  type(surface_gas63_trial_t),intent(out)::out
+  type(bottom_thermal_contact72_t),intent(in)::bottom72
+  call trial_surface_gas71_core(c,s,interval,water,surface,f,n,out,bottom72)
+ end subroutine
+ subroutine trial_surface_gas71_core(c,s,interval,water,surface,f,n,out,bottom72)
+  type(surface_gas63_context_t),intent(in)::c
+  type(surface_gas63_state_t),intent(in)::s
+  type(surface_gas63_interval_t),intent(in)::interval
+  type(surface_gas63_water_t),intent(in)::water
+  type(surface_water71_t),intent(in)::surface
+  type(surface_gas63_forcing_t),intent(in)::f
+  type(surface_gas63_numerics_t),intent(in)::n
+  type(surface_gas63_trial_t),intent(out)::out
+  type(bottom_thermal_contact72_t),optional,intent(in)::bottom72
   type(surface_gas63_forcing_t)::active
   real(real128)::limit,residual,scaled(7),actual(7),dt
   logical::bare
   out=surface_gas63_trial_t();out%observation%status=SG63_INPUT
+  if(present(bottom72))then
+   if(.not.valid_bottom_thermal_contact72(bottom72))return
+  endif
   if(.not.c%ready.or..not.valid_state(c,s))return
   if(c%ncells<2.or.c%p%retention/=0.or.c%p%seconds_per_time_unit/=86400)return
   if(.not.surface%ready.or.surface%nodes/=c%ncells)return
@@ -445,9 +474,9 @@ contains
   else
    if(surface%bare_evaporation_kg_m2/=0)return
   endif
-  call trial_surface_gas63_impl(c,s,interval,water,active,n,out,.false.,0d0,surface)
+  call trial_surface_gas63_impl(c,s,interval,water,active,n,out,.false.,0d0,surface,bottom72)
  end subroutine
- subroutine trial_surface_gas63_impl(c,s,interval,water,f,n,out,use_guess,guess_C,surface71)
+ subroutine trial_surface_gas63_impl(c,s,interval,water,f,n,out,use_guess,guess_C,surface71,bottom72)
   type(surface_gas63_context_t),intent(in)::c
   type(surface_gas63_state_t),intent(in)::s
   type(surface_gas63_interval_t),intent(in)::interval
@@ -458,6 +487,7 @@ contains
   logical,intent(in)::use_guess
   real(real64),intent(in)::guess_C
   type(surface_water71_t),optional,intent(in)::surface71
+  type(bottom_thermal_contact72_t),optional,intent(in)::bottom72
   type(surface_port_energy71_result_t)::port71
   type(surface_gas63_trial_t)::v
   type(surface_gas63_observation_t)::obs
@@ -484,6 +514,16 @@ contains
   if(.not.valid_state(c,s))return
   out%observation%status=SG63_INPUT
   if(.not.valid_input(c,s,interval,water,f,n))return
+  if(present(bottom72))then
+   if(.not.present(surface71))return
+   if(.not.valid_bottom_thermal_contact72(bottom72))return
+   ! Bound representability using this actual material's temperature domain.
+   ! The Robin law itself remains entirely inside the unchanged profile62.
+   if(abs(real(f%bottom_conduction,real128))+real(bottom72%conductance_J_m2_K,real128)* &
+    max(abs(real(bottom72%reservoir_temperature_C,real128)-real(c%p%soil%material(c%ncells)%soil%tmin,real128)), &
+        abs(real(bottom72%reservoir_temperature_C,real128)-real(c%p%soil%material(c%ncells)%soil%tmax,real128)))> &
+        real(huge(1d0),real128))return
+  endif
   call inspect_profile_gas62(c%soil,s%soil,ready,gen,clock,t0,mass,theta0,cell_ext,child_ext,origins)
   if(.not.ready)return
   if(present(surface71))then
@@ -591,6 +631,13 @@ contains
    sf%boundary_t(1,:)=[used,f%bottom_temperature];sf%boundary_known(1,:)=[.true.,f%bottom_temperature_known]
    sf%boundary_heat=[contact64,f%bottom_conduction];sf%boundary_heat_known=[.true.,f%bottom_conduction_known]
    sf%boundary_contact=0;sf%boundary_contact_known=.false.;sf%boundary_contact_t=0
+   if(present(bottom72))then
+    if(bottom72%conductance_J_m2_K>0)then
+     sf%boundary_contact(2)=bottom72%conductance_J_m2_K
+     sf%boundary_contact_t(2)=bottom72%reservoir_temperature_C
+     sf%boundary_contact_known(2)=.true.
+    endif
+   endif
    sf%conductance=real(real(c%p%interior_conductance,real128)*dt,real64)
    sf%heat=f%soil_heat;sf%heat_known=f%soil_heat_known
    call trial_profile_gas62(c%soil,s%soil,sf,n%soil,v%soil_trial)

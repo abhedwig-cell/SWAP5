@@ -1,0 +1,18 @@
+{
+  "baseline": "3c265388d65cae38da91706463fcf58b101875df",
+  "fixed_source_sha256": {
+    "src/process/mod_profile_gas_soil_energy62.f90": "6f95e825eb9a9b770c316716bffff4d191031f312a92a86f3ce562b444b8fdd4",
+    "src/process/mod_phase_energy13.f90": "0fd6b84678fbf6c3205703a4e705e649851d8c26c3aa1d8ff9fa665ee88ea479",
+    "src/legacy/b1_10_port/headcalc.f90": "dfcafb3c01c603f2d5c92e6e8d91a8b5de8fa5f84c9daa53f041058f29f61168",
+    "app/soil_energy08/original_temperature.f90": "bb50b6cb78feac3b491f4d7ca7996b7470f2b4e35d451a7e99fb1e38e1e0f913",
+    "src/process/mod_bottom_thermal_contact72.f90": "aa77b8dde346ac0785a9a5037151db8f4be7da8b373c1dcc1d65c50717195dfb"
+  },
+  "allowed_new_external_paths": [
+    "src/process/mod_bottom_thermal_contact72.f90",
+    ".github/workflows/nomacro-science72.yml"
+  ],
+  "existing_public_types_and_native_formats_unchanged": true,
+  "shared_admission_hooks_changed": false,
+  "old71_source_owner_may_not_be_executed_on_this_postimage": true,
+  "scientific_qualification": false
+}
