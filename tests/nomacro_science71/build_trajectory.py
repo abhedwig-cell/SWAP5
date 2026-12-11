@@ -17,7 +17,7 @@ def main(output,opt,retained_local_compiler=False):
         if path in changed:assert inverse(path,post[path])==git('show',BASE+':'+path)
         else:assert now.get(path)==entry,('Undeclared old source change',path)
     for path in set(now)-set(old):
-        assert path.startswith(('tests/nomacro_science71/','integration/nomacro-science71/')) or path in ['src/process/mod_open_water_ports71.f90','src/process/mod_surface_water_observation71.f90','src/process/mod_surface_port_energy71.f90'],path
+        assert path.startswith(('tests/nomacro_science71/','integration/nomacro-science71/')) or path in ['src/process/mod_open_water_ports71.f90','src/process/mod_surface_water_observation71.f90','src/process/mod_surface_port_energy71.f90','.github/workflows/nomacro-science71.yml'],path
     selection=json.loads((Path(__file__).parent/'SELECT_TRAJECTORY_V1.json').read_bytes())
     units,imports=closure('tests/nomacro_science71/trajectory_driver71.f90');paths=[p.relative_to(ROOT).as_posix() for p in units]
     assert paths==selection['actual_module_and_external_closure'] and len(paths)==38
