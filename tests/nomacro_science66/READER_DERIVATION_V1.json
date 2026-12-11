@@ -1,0 +1,218 @@
+{
+  "baseline": "2083ea288626197d2f3f615e3224aa5aa1ec5709",
+  "original_reader": "tests/nomacro_science65/read_joint_v2.py",
+  "original_sha256": "10417a800037e3903fd63f50627ac87e4eaa0e578ac64fe27792c0798393c910",
+  "new_sha256": "ea6b9b2ea429eef3dcfbd41ff40a07fbe4a9befe22570ffc3985b574e61fb3f6",
+  "edits": [
+    {
+      "before": "def state(raw):\n    assert len(raw)==816\n    magic,version,n,childwords=struct.unpack_from('<qqqq',raw)\n    assert (magic,version,n,childwords)==(0x53354A5745303635,1,2,70)\n    identity=raw[32:96].decode();generation,time=struct.unpack_from('<qd',raw,96)\n    h0,h1,w0,w1,pond,gwl=struct.unpack_from('<6d',raw,112)\n    assert generation>=0 and all(map(math.isfinite,[time,h0,h1,w0,w1,pond,gwl])) and pond==0\n    origin=[quad(raw[160+16*j:176+16*j]) for j in range(3)]\n    exterior=[quad(raw[208+16*j:224+16*j]) for j in range(3)]\n    child=thermal_state(raw[256:]);assert child['generation']==generation and child['time']==time and child['surface']==[0.,0.,0.]\n    return dict(identity=identity,generation=generation,time=time,head=[h0,h1],theta=[w0,w1],origin=origin,exterior=exterior,thermal=child)\n",
+      "after": "def state(raw):\n    magic,version,n,childwords=struct.unpack_from('<qqqq',raw)\n    assert 1<=n<=256 and len(raw)==8*(80+11*n)\n    assert (magic,version,childwords)==(0x53354A5745303636,1,52+9*n)\n    identity=raw[32:96].decode();generation,time=struct.unpack_from('<qd',raw,96)\n    v=struct.unpack_from('<'+str(2*n+2)+'d',raw,112);head=list(v[:n]);theta=list(v[n:2*n]);pond,gwl=v[-2:]\n    assert generation>=0 and all(map(math.isfinite,[time,*v])) and pond==0\n    o=128+16*n;e=o+48;childstart=e+48\n    origin=[quad(raw[o+16*j:o+16*(j+1)]) for j in range(3)]\n    exterior=[quad(raw[e+16*j:e+16*(j+1)]) for j in range(3)]\n    child=thermal_state(raw[childstart:]);assert child['generation']==generation and child['time']==time and child['surface']==[0.,0.,0.]\n    assert child['cells']==n\n    return dict(identity=identity,generation=generation,time=time,head=head,theta=theta,origin=origin,exterior=exterior,thermal=child)\n",
+      "count": 1
+    },
+    {
+      "before": "    assert 0<exp<0x7fff",
+      "after": "    if exp==0 and fraction==0:return Fraction(0)\n    assert 0<exp<0x7fff",
+      "count": 1
+    },
+    {
+      "before": "def native_history_controls(folder,before,physical,counts,images):\n    old_origin=[exact_quad(before[160+16*j:176+16*j]) for j in range(3)]\n    old_ext=[exact_quad(before[208+16*j:224+16*j]) for j in range(3)]\n    for j in range(1,13):\n        stem='native-refusal-'+str(j)\n        attempted=(folder/(stem+'-attempt.bin')).read_bytes();after=(folder/(stem+'-after.bin')).read_bytes()\n        assert len(attempted)==len(after)==len(before)==816 and after==before\n        if j==1:assert attempted[:8]==bytes(8) and attempted[8:]==before[8:]\n        elif j==2:assert attempted[32:40]==bytes(8) and attempted[:32]==before[:32] and attempted[40:]==before[40:]\n        elif j==3:assert struct.unpack_from('<q',attempted,96)[0]==struct.unpack_from('<q',before,96)[0]+1\n        elif j==4:assert exact_quad(attempted[160:176])==10**9\n        elif j==5:assert struct.unpack_from('<d',attempted,128)[0]==.9\n        elif j==6:assert attempted[256:264]==bytes(8) and attempted[:256]==before[:256] and attempted[264:]==before[264:]\n        else:\n            component=(j-7)%3;delta=[Fraction(1),Fraction(1,1<<10),Fraction(1,1<<20)][component] if j<=9 else [Fraction(1,1<<24),Fraction(1,1<<44),Fraction(1,1<<44)][component]\n            allowed=set(range(208+16*component,224+16*component))\n            if j<=9:allowed.update(range(160+16*component,176+16*component))\n            changed={at for at,(a,b) in enumerate(zip(attempted,before)) if a!=b};assert changed and changed<=allowed\n            origins=[exact_quad(attempted[160+16*k:176+16*k]) for k in range(3)]\n            ext=[exact_quad(attempted[208+16*k:224+16*k]) for k in range(3)]\n            expected_origin=[Fraction(0)]*3;expected_ext=[Fraction(0)]*3\n            if j<=9:expected_origin[component]=delta;expected_ext[component]=-delta\n            else:expected_ext[component]=delta\n            assert [a-b for a,b in zip(origins,old_origin)]==expected_origin\n            assert [a-b for a,b in zip(ext,old_ext)]==expected_ext\n            # These inputs satisfy the numerical balances. Their structural\n            # history mismatch must still refuse before any publication.\n            r=[physical[k]-quad(attempted[160+16*k:176+16*k])-quad(attempted[208+16*k:224+16*k]) for k in range(3)]\n            assert abs(r[0])<=EL and max(map(abs,r[1:]))<=ML\n            assert attempted[256:]==before[256:]\n        images[stem+'-attempt']=H(attempted);images[stem+'-after']=H(after)\n",
+      "after": "def native_history_controls(folder,before,physical,counts,images):\n    n=struct.unpack_from('<q',before,16)[0];o=128+16*n;e=o+48;child=e+48\n    old_origin=[exact_quad(before[o+16*j:o+16+16*j]) for j in range(3)]\n    old_ext=[exact_quad(before[e+16*j:e+16+16*j]) for j in range(3)]\n    for j in range(1,15):\n        stem='native-refusal-'+str(j)\n        attempted=(folder/(stem+'-attempt.bin')).read_bytes();after=(folder/(stem+'-after.bin')).read_bytes()\n        assert len(attempted)==len(after)==len(before)==8*(80+11*n) and after==before\n        if j==1:assert attempted[:8]==bytes(8) and attempted[8:]==before[8:]\n        elif j==2:assert attempted[32:40]==bytes(8) and attempted[:32]==before[:32] and attempted[40:]==before[40:]\n        elif j==3:assert struct.unpack_from('<q',attempted,96)[0]==struct.unpack_from('<q',before,96)[0]+1\n        elif j==4:assert exact_quad(attempted[o:o+16])==10**9\n        elif j==5:assert struct.unpack_from('<d',attempted,112+8*n)[0]==.9\n        elif j==6:assert attempted[child:child+8]==bytes(8) and attempted[:child]==before[:child] and attempted[child+8:]==before[child+8:]\n        elif j==13:assert struct.unpack_from('<d',attempted,112+8*(2*n-1))[0]==.9\n        elif j==14:assert struct.unpack_from('<q',attempted,16)[0]==n+1\n        else:\n            component=(j-7)%3;delta=[Fraction(1),Fraction(1,1<<10),Fraction(1,1<<20)][component] if j<=9 else [Fraction(1,1<<24),Fraction(1,1<<44),Fraction(1,1<<44)][component]\n            allowed=set(range(e+16*component,e+16+16*component))\n            if j<=9:allowed.update(range(o+16*component,o+16+16*component))\n            changed={at for at,(a,b) in enumerate(zip(attempted,before)) if a!=b};assert changed and changed<=allowed\n            origins=[exact_quad(attempted[o+16*k:o+16+16*k]) for k in range(3)]\n            ext=[exact_quad(attempted[e+16*k:e+16+16*k]) for k in range(3)]\n            expected_origin=[Fraction(0)]*3;expected_ext=[Fraction(0)]*3\n            if j<=9:expected_origin[component]=delta;expected_ext[component]=-delta\n            else:expected_ext[component]=delta\n            assert [a-b for a,b in zip(origins,old_origin)]==expected_origin\n            assert [a-b for a,b in zip(ext,old_ext)]==expected_ext\n            # These inputs satisfy the numerical balances. Their structural\n            # history mismatch must still refuse before any publication.\n            r=[physical[k]-quad(attempted[o+16*k:o+16+16*k])-quad(attempted[e+16*k:e+16+16*k]) for k in range(3)]\n            assert abs(r[0])<=EL and max(map(abs,r[1:]))<=ML\n            assert attempted[child:]==before[child:]\n        images[stem+'-attempt']=H(attempted);images[stem+'-after']=H(after)\n",
+      "count": 1
+    },
+    {
+      "before": "def main(directory,output):",
+      "after": "def main(directory,output,nodes):",
+      "count": 1
+    },
+    {
+      "before": "    assert build['status']=='PRODUCED_NOT_INDEPENDENTLY_QUALIFIED' and build['provider_count']==34\n    assert build['full_own_hot_cold_final_bytes_exact']\n    assert H((directory/'water65.exe').read_bytes())==build['executable_sha256']\n    assert all(e['returncode']==0 for e in build['events'])\n    assert [e['kind'] for e in build['events'][-2:]]==['actual_component_process','actual_cold_process']\n    for path,pin in build['input_sha256'].items():\n        raw=subprocess.check_output(['git','show',source+':'+path.replace('\\\\','/')],cwd=ROOT)\n        canonical=raw.replace(b'\\r\\n',b'\\n')\n        assert pin in [H(raw),H(canonical),H(canonical.replace(b'\\n',b'\\r\\n'))]\n    canonical=build['canonical_compiled_model_source_sha256']\n    for path,pin in canonical.items():assert H(subprocess.check_output(['git','show',source+':'+path],cwd=ROOT))==pin\n    identity=H(b'JOINT65_MODEL_V1\\0'+json.dumps(canonical,sort_keys=True).encode())\n    assert build['joint_context_identities']==[identity,H(('THERMAL65:'+identity).encode()),H(('SOIL65:'+identity).encode())]\n",
+      "after": "    assert build['status']=='ACTUAL_GENERIC_WARM_TRANSACTIONS_EXECUTED_INDEPENDENT_READ_PENDING'\n    assert build['compiled_closure_files']==35\n    assert H((directory/'joint66.exe').read_bytes())==build['executable_sha256']\n    assert all(e['returncode']==0 for e in build['events'])\n    canonical=build['canonical_compiled_model_source_sha256']\n    for path,pin in canonical.items():assert H(subprocess.check_output(['git','show',source+':'+path],cwd=ROOT))==pin\n    seed=(directory/'original-warm34.bits').read_bytes();assert H(seed)==build['original_state_seed_sha256']\n    identity=H(b'JOINT66_MODEL_V1\\0'+json.dumps(canonical,sort_keys=True).encode()+b'\\0'+str(nodes).encode()+b'\\0'+seed)\n    context_ids=[identity,H(('THERMAL66:'+identity).encode()),H(('SOIL66:'+identity).encode())]\n    grid=next(v for v in build['grids'] if v['nodes']==nodes)\n    assert grid['context_ids']==context_ids and grid['full_own_cold_final_exact']\n    directory=directory/('N'+str(nodes))\n",
+      "count": 1
+    },
+    {
+      "before": "[('hot',directory,1),('cold',directory/'cold',4)]",
+      "after": "[('hot',directory/'hot',1),('cold',directory/'cold',4)]",
+      "count": 1
+    },
+    {
+      "before": "joint65.txt",
+      "after": "joint66.txt",
+      "count": 1
+    },
+    {
+      "before": "JOINT65_ACTUAL_REFERENCE_LITERAL63_WARM_COMPLETE_EXTERIOR_V1",
+      "after": "JOINT66_ACTUAL_REFERENCE_LITERAL63_WARM_COMPLETE_EXTERIOR_V1",
+      "count": 1
+    },
+    {
+      "before": "build['joint_context_identities']",
+      "after": "context_ids",
+      "count": 1
+    },
+    {
+      "before": "            surface=row('SURFACE',7)",
+      "after": "            assert next(lines).split()==['GRID',str(nodes)]\n            surface=row('SURFACE',7)",
+      "count": 1
+    },
+    {
+      "before": "range(1,3)",
+      "after": "range(1,nodes+1)",
+      "count": 1
+    },
+    {
+      "before": "                return D(str(theta)),D(str(mp.mpf(str(ks))*se**mp.mpf(str(l))*(1-(1-se**(1/m))**m)**2))",
+      "after": "                if h>=0:theta=mp.mpf(str(phi));se=mp.mpf(1)\n                elif h>mp.mpf('-.01'):\n                    critical=mp.mpf(str(tr))+(mp.mpf(str(phi))-mp.mpf(str(tr)))*(1+(mp.mpf(str(alpha))*mp.mpf('.01'))**n)**(-m)\n                    theta=critical+(mp.mpf(str(phi))-critical)/mp.mpf('.01')*(h+mp.mpf('.01'))\n                    se=(theta-mp.mpf(str(tr)))/(mp.mpf(str(phi))-mp.mpf(str(tr)))\n                kval=mp.mpf(str(ks)) if se>mp.mpf('.999999') else mp.mpf(str(ks))*se**mp.mpf(str(l))*(1-(1-se**(1/m))**m)**2\n                return D(str(theta)),D(str(kval))",
+      "count": 1
+    },
+    {
+      "before": "row('H0',2",
+      "after": "row('H0',nodes",
+      "count": 1
+    },
+    {
+      "before": "row('W0',2",
+      "after": "row('W0',nodes",
+      "count": 1
+    },
+    {
+      "before": "row('T0',2",
+      "after": "row('T0',nodes",
+      "count": 1
+    },
+    {
+      "before": "row('H1',2",
+      "after": "row('H1',nodes",
+      "count": 1
+    },
+    {
+      "before": "row('W1',2",
+      "after": "row('W1',nodes",
+      "count": 1
+    },
+    {
+      "before": "row('T1',2",
+      "after": "row('T1',nodes",
+      "count": 1
+    },
+    {
+      "before": "row('NATIVE_LOCAL_WATER',2",
+      "after": "row('NATIVE_LOCAL_WATER',nodes",
+      "count": 1
+    },
+    {
+      "before": "row('LOCAL_WATER',2",
+      "after": "row('LOCAL_WATER',nodes",
+      "count": 1
+    },
+    {
+      "before": "row('WATER_COHERENCE',2",
+      "after": "row('WATER_COHERENCE',nodes",
+      "count": 1
+    },
+    {
+      "before": "row('WATER_FACE',3)",
+      "after": "row('WATER_FACE',nodes+1)",
+      "count": 1
+    },
+    {
+      "before": "row('WATER_KMEAN',3)",
+      "after": "row('WATER_KMEAN',nodes+1)",
+      "count": 1
+    },
+    {
+      "before": "row('WATER_GRADIENT',1)[0]",
+      "after": "row('WATER_GRADIENT',nodes-1)",
+      "count": 1
+    },
+    {
+      "before": "                assert abs(actualdt-requested)<D('1e-16')",
+      "after": "                assert b['time']==float(a['time']+float(requested))",
+      "count": 1
+    },
+    {
+      "before": "range(2)]",
+      "after": "range(nodes)]",
+      "count": 1
+    },
+    {
+      "before": "range(2))",
+      "after": "range(nodes))",
+      "count": 1
+    },
+    {
+      "before": "                kg=(mvg(hyd[0],h0[0])[1]+mvg(hyd[1],h0[1])[1])/2\n",
+      "after": "",
+      "count": 1
+    },
+    {
+      "before": "                grad=(h1[0]-h1[1])/((dz[0]+dz[1])/2)+1\n                darcy=abs(kg*grad-faces[1]/(10*actualdt));assert darcy<=D('1e-9')",
+      "after": "                darcy=D(0)\n                for j in range(1,nodes):\n                    kg=(mvg(hyd[j-1],h0[j-1])[1]+mvg(hyd[j],h0[j])[1])/2\n                    grad=(h1[j-1]-h1[j])/((dz[j-1]+dz[j])/2)+1\n                    error=abs(kg*grad-faces[j]/(10*actualdt));darcy=max(darcy,error)\n                    assert error<=D('1e-9') and abs(kmean[j]-kg)<=D('1e-9')\n                    assert abs(gradient[j-1]-grad)<=D('1e-12')",
+      "count": 1
+    },
+    {
+      "before": "and EX(q['cp'][0])==4180 and EX(q['cp'][2])==1005",
+      "after": "and EX(q['cp'][0])==material[0][5] and EX(q['cp'][2])==material[0][7]",
+      "count": 1
+    },
+    {
+      "before": "rain*4180*rainT",
+      "after": "rain*material[0][5]*rainT",
+      "count": 1
+    },
+    {
+      "before": "liquid*4180*skin",
+      "after": "liquid*material[0][5]*skin",
+      "count": 1
+    },
+    {
+      "before": "6513",
+      "after": "6613",
+      "count": 1
+    },
+    {
+      "before": "6514",
+      "after": "6614",
+      "count": 1
+    },
+    {
+      "before": "'6517'",
+      "after": "'6617'",
+      "count": 1
+    },
+    {
+      "before": "range(1,13)",
+      "after": "range(1,15)",
+      "count": 1
+    },
+    {
+      "before": "(directory/'final.bin')",
+      "after": "(directory/'hot/final.bin')",
+      "count": 1
+    },
+    {
+      "before": "(directory/name)",
+      "after": "(directory/'hot'/name)",
+      "count": 1
+    },
+    {
+      "before": "actual_full_parent_native_bytes=816",
+      "after": "actual_full_parent_native_bytes=8*(80+11*nodes),nodes=nodes",
+      "count": 1
+    },
+    {
+      "before": "all_twelve_native_attempted_and_after_frames_read",
+      "after": "all_fourteen_native_attempted_and_after_frames_read",
+      "count": 1
+    },
+    {
+      "before": "p.add_argument('--output',type=Path,required=True)",
+      "after": "p.add_argument('--output',type=Path,required=True);p.add_argument('--nodes',type=int,required=True)",
+      "count": 1
+    },
+    {
+      "before": "main(a.directory,a.output)",
+      "after": "main(a.directory,a.output,a.nodes)",
+      "count": 1
+    }
+  ]
+}
