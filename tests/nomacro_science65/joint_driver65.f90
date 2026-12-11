@@ -62,7 +62,8 @@ program joint_driver65
  p%surface%available=.true.;p%surface%owner=p%owner;p%surface%ice_cp=2100;p%surface%tmin=-20;p%surface%tmax=20
  initial%known=.true.;initial%owner=p%owner;initial%soil%known=.true.;initial%soil%owner=p%owner
  initial%soil%time=.125d0;initial%soil%temperature=[5d0,5d0];initial%soil%theta=theta;initial%soil%water=10*dz*theta
- initial%surface%temperature_available=.true.;initial%surface%water%temperature=10
+ ! Empty63 surface has no physical temperature; preserve its admitted frame.
+ initial%surface%temperature_available=.false.;initial%surface%water%temperature=0
  call create_joint65(geometry,hydraulic,head,0d0,-200d0,p,initial,identity,thermal_id,soil_id,c,status)
  if(status/=J65_OK)then
   write(*,*)'JOINT65_CONSTRUCTOR_REFUSED',status;error stop 'joint context refused'
