@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tests.nomacro_science70.current_scope import check,tree,blob,git
 from tests.nomacro_science70.evidence import predecessor69,qualified70
-SEAL='PENDING_ACTUAL_SCIENCE70_SEAL'
+SEAL='a2d8e20f0591d01ba2696e3fdd4f0e02a87cd586'
 META={'integration/nomacro-science70/'+name for name in ['STATUS.json','RECOVERY.json','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json']}
 def sealed():
     before,current=tree(SEAL),tree('HEAD');assert set(before)-META==set(current)-META
