@@ -1,5 +1,5 @@
 {
-  "status": "NATIVE4_COMPLETE_SURFACE_ATMOSPHERE_WATER_ICE_GAS_AND_ATOMIC_OWN_STATE_QUALIFIED_SOURCE_ADMISSION_PENDING",
+  "status": "BOUNDED_NATIVE4_COMPLETE_SURFACE_ATMOSPHERE_WATER_ICE_GAS_AND_ATOMIC_OWN_STATE_CANONICALLY_ADMITTED",
   "baseline": "cb6928a858e0c40d606ea375a5511f6a0a417408",
   "contract": "integration/nomacro-science63/CONTRACT.json",
   "selected_shapes": [
@@ -10,8 +10,8 @@
   ],
   "implemented": true,
   "tested": true,
-  "qualified": false,
-  "canonical_admitted": false,
+  "qualified": true,
+  "canonical_admitted": true,
   "whole_SWAP_energy_qualified": false,
   "historical_scientific_equivalence": "NOT_QUALIFIED",
   "excluded_pair_actual_selections": 0,
@@ -20,7 +20,7 @@
   "prospective_execution_source": "fdb68c5c281c0683ce878baa32913eb37960bfeb",
   "prospective_execution_contract_sha256": "dbdfdccd1b8e53425b444c3629edb71b6220993a9179753eedb3025c40c08ee1",
   "prospective_report": "integration/nomacro-science63/PROSPECTIVE_PHYSICS_V2.json",
-  "next_safe_step": "Actual current source C/genuine-S/M and original source HTTP admission. No unchanged original model-period replay; no whole/historical promotion.",
+  "next_safe_step": "Audit the next uncovered original application/coupling energy contract using retained unchanged evidence. Current complete surface/soil synthetic forcing model does not qualify whole SWAP energy or historical equivalence. Do not infer original pressure, measured gas velocity or missing heat. Preserve default B1 and excluded SWTILL1/SWBOTB9.",
   "prospective_custody": {
     "data": "883170d781a779e661b87bd532e7afd524d284e7",
     "ref": "refs/heads/codex/nomacro-science63-prospective-contract",
@@ -89,5 +89,12 @@
     "original_native_actor": "ef125d4aae16dbc8f2c21640d106c6783e35717d",
     "bounded_native_four_qualified": true,
     "whole_SWAP_energy_qualified": false
-  }
+  },
+  "actual_code_PR": 2007,
+  "actual_code_M": "85d17a6f19a90efa050e06390385151da47408e7",
+  "actual_C": "e12dc209d76c6c53960ee77e62efdd8b172d1898",
+  "actual_genuine_S": "475a1fea711937e88b2243bbfe8dd204dd584bc6",
+  "actual_source_tree": "04b06cfb194b92be6c3bd14b6c8d4146903cb9c1",
+  "actual_code_data": "80a7a50b86a4c4321f1d6833d613f4af0d54c21d",
+  "original_B1_heat_defect_established": false
 }
