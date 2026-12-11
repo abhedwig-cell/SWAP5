@@ -1,6 +1,9 @@
 # SCIENCE66: original warm-column transport and energy seam
 
-Prospective, not qualified. Baseline2083ea288626197d2f3f615e3224aa5aa1ec5709
+Current local result: checked O0/O2 N2,N4,N34 full-energy and own-state gates
+pass; four-host/optimization native qualification and canonical admission are
+pending. See LOCAL_RESULT_V1.json, LOCAL_WARM_CUSTODY.json and STATUS.json.
+The design below started prospectively at baseline2083ea288626197d2f3f615e3224aa5aa1ec5709, which
 contains actual code65 admission fd8174298fc92c1516a0ddbfb6c0a9dead6c93ef
 and exactly four metadata records. Preserve that complete admitted source and its
 original scientific actors. No default B1 repair has been established or selected.
@@ -63,3 +66,38 @@ do not repeat unchanged old periods or unrelated RossFast campaigns.
 SWTILL=1 with SWBOTB=9 remains excluded, including controls; actual selections0.
 Practical/core release retains its existing admitted authority. Whole SWAP energy,
 universal private rollback and historical scientific equivalence remain unqualified.
+
+## Explicit numerical entry and selected energy equation
+
+NUMERICAL_SEED_CONTRACT_V1.json records the actual small-rain initialization
+failure and both refused numerical policies. The new explicit entry shares one
+physical implementation with the old entry. Its finite start temperature is a
+numerical guess for an empty surface, never a physical stored temperature or a
+replacement donor. Only the surface fixed point is damped; the latest actual
+soil candidate is used as the next soil guess. The old entry signature, all old
+public type layouts and default policy are unchanged. The exact inverse in
+NUMERICAL_SEED_DERIVATION_V1.json reconstructs the original module. Shared-source
+bytes have changed; the physical equations have not. Old sealed owners retain
+their actual historical source identity. The current module is compiled anew.
+
+For the selected warm, rigid column, the independent reader sums each cell's
+solid heat capacity, liquid water enthalpy and dry-gas enthalpy at the actual
+accepted temperature. It uses the actual water density, original decoded
+porosity, thickness and fluid capacities, plus the explicitly declared constant
+gas density. The committed surface is empty. Exterior energy comprises absorbed
+shortwave, incoming longwave, outgoing thermal emission, sensible air exchange,
+rain enthalpy and actual gas source/outflow enthalpy. Bottom heat/advective flux
+and soil sources are zero in this selected fixture. Every shared conductive and
+liquid enthalpy face cancels once internally. It is not counted again as an
+exterior source. Local cell equations and the whole selected column are checked
+separately; equal and opposite local errors and omitted gas energy must fail.
+
+N34 incoming longwave is integrated over the actual representable time span at
+the retained original clock. This is a declared warm-sky fixture. It does not
+reconstruct the original forcing history. Initial H/theta/T/time/geometry and
+native-decoded material are original; bottom2, constant conductances and selected
+microinterval forcing are explicit verification choices. N1 remains a recorded
+transport-mass refusal and is not included in the positive qualification. The
+implemented1..256 range is not a claim that every grid or physical option has
+been qualified. No original B1 thermal defect or full historical equivalence is
+established by these results.
