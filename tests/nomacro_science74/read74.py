@@ -157,6 +157,25 @@ def main(directory,output):
             wm=-bare-face[-1]+sum(source)-sum(sink);gm=sum(gin)-sum(gout)
             jstocks=[[sum(cell[a] for cell in joint[v]) for a in range(3)] for v in range(2)]
             residual=[jstocks[1][a]-jstocks[0][a]-[ext,wm,gm][a] for a in range(3)]
+            # Independent per-cell cumulative stocks use the original constructor,
+            # not a sum of reported residuals or a reset origin after restart.
+            cumulative_cells=[]
+            for j in range(N):
+                original_theta=nodes[j][1];original_t=nodes[j][2]
+                original_water=10*dz[j]*original_theta
+                original_gas=rhog*(dz[j]/100)*(coeff[j][1]-original_theta)
+                original_stock=[(bg[j]+cpw*original_water+cpg*original_gas)*original_t,original_water,original_gas]
+                for a,tolerance in enumerate([EL,ML,ML]):
+                    offset=151+9*j+2*a
+                    cell_before=quad(bw,offset);cell_after=quad(aw,offset)
+                    interval_external=[adv[j]-adv[j+1]+con[j]-con[j+1]+source_energy[j]+gas_energy[j],
+                                       face[j]-face[j+1]+source[j]-sink[j],gin[j]-gout[j]][a]
+                    limit('cell_cumulative_increment_'+str(a),cell_after-cell_before-interval_external,tolerance/64 if a==0 else tolerance)
+                    cumulative_cell=joint[1][j][a]-original_stock[a]-cell_after
+                    limit('cell_cumulative_stock_'+str(a),cumulative_cell,tolerance)
+                    if a==0:cumulative_cells.append(cumulative_cell)
+            opposite=cumulative_cells.copy();opposite[15]+=F(1,1000);opposite[17]-=F(1,1000)
+            assert sum(opposite)==sum(cumulative_cells) and max(map(abs,opposite))>EL
             ledger=list(map(lambda x:F(Decimal(x)),records['LEDGER']));assert len(ledger)==15
             for a,tol in enumerate([EL,ML,ML]):
                 limit('whole_'+['energy','water','gas'][a],residual[a],tol)
