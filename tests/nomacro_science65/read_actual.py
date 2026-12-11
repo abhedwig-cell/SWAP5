@@ -65,7 +65,7 @@ def read(directory):
                 assert next(lines).split()==['REFUSAL',str(j),str(status)]
                 bad_status=int(row('BAD_RESULT_STATUS',1)[0]);bad_h=row('BAD_H',2)
                 bad_theta=row('BAD_THETA',2);bad_k=row('BAD_KMEAN',3);bad_native=row('BAD_NATIVE_RATE',2)
-                if j==1:assert bad_status!=0 # successful solve is status0 in the owning contract
+                if j==1:assert bad_status==3 # SW_SOLVE_FAILED; CONVERGED is1, packet OK is0
                 elif j==2:assert bad_h!=h1
                 else:
                     bf=[face[0],10*dt*bad_k[1]*gradient,face[2]]
