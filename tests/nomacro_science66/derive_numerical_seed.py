@@ -38,6 +38,10 @@ s=change(s,anchor,anchor+'''  ! Execution policy only: an empty surface still ha
    surface_guess=guess_C
   endif
 ''')
+anchor='   guess=guess+n%relaxation*(tnew-guess);surface_guess=surface_guess+n%relaxation*(used-surface_guess)\n'
+s=change(s,anchor,anchor+'''   ! The explicit seed route damps only the low-inventory surface fixed point.
+   if(use_guess)guess=tnew
+''')
 inverse=s
 for e in reversed(edits):
  assert inverse.count(e['after'])==1

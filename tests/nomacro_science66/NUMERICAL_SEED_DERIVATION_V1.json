@@ -2,7 +2,7 @@
   "baseline": "8602b57dcb9e57aca0f8bd36c67bcfce3b31f580",
   "path": "src/process/mod_surface_gas_energy63.f90",
   "original_sha256": "87f953cd8336f0f9935c557acac7172944ac782507625eee24364c502b7371cd",
-  "new_sha256": "22f316ae6e95d2e235edb58978dffad7ea210ba2325a045284634c2154a93eb2",
+  "new_sha256": "cec91b65bdc73498acc0ec3d8aafb1c1812470709ab64fb57de0a3c5587ad85a",
   "inverse_exact": true,
   "edits": [
     {
@@ -16,6 +16,10 @@
     {
       "before": "  guess=t0;surface_guess=0;if(s%surface%temperature_available)surface_guess=s%surface%water%temperature\n",
       "after": "  guess=t0;surface_guess=0;if(s%surface%temperature_available)surface_guess=s%surface%water%temperature\n  ! Execution policy only: an empty surface still has no physical temperature.\n  if(use_guess)then\n   if(.not.ieee_is_finite(guess_C))return\n   if(s%surface%temperature_available.or.s%surface%water%liquid/=0.or.s%surface%water%ice/=0.or.f%rain<=0)return\n   if(guess_C<c%p%surface%tmin.or.guess_C>c%p%surface%tmax)return\n   surface_guess=guess_C\n  endif\n"
+    },
+    {
+      "before": "   guess=guess+n%relaxation*(tnew-guess);surface_guess=surface_guess+n%relaxation*(used-surface_guess)\n",
+      "after": "   guess=guess+n%relaxation*(tnew-guess);surface_guess=surface_guess+n%relaxation*(used-surface_guess)\n   ! The explicit seed route damps only the low-inventory surface fixed point.\n   if(use_guess)guess=tnew\n"
     }
   ]
 }

@@ -587,6 +587,8 @@ contains
     v%observation=obs;out=v;return
    endif
    guess=guess+n%relaxation*(tnew-guess);surface_guess=surface_guess+n%relaxation*(used-surface_guess)
+   ! The explicit seed route damps only the low-inventory surface fixed point.
+   if(use_guess)guess=tnew
   enddo
   out%observation%status=SG63_COUPLING
  contains
