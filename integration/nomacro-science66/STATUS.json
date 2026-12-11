@@ -2,12 +2,12 @@
   "work_unit": "SWAP5-NOMACRO-SCIENCE66",
   "baseline": "2083ea288626197d2f3f615e3224aa5aa1ec5709",
   "canonical_branch": "integration/f-ci-canonical",
-  "status": "BOUNDED_LOCAL_QUALIFIED_NATIVE_FOUR_PENDING",
+  "status": "NATIVE_FOUR_BOUNDED_QUALIFIED_CANONICAL_ADMISSION_PENDING",
   "root_task_active": true,
   "implemented": true,
   "persisted": true,
   "tested": true,
-  "qualified": false,
+  "qualified": true,
   "canonical_admitted": false,
   "compiler_executions": "ACTUAL_COUNTS_IN_RETAINED_BUILD_EVENTS",
   "model_executions": "ACTUAL_COUNTS_AND_FAILURE_ROLES_IN_LOCAL_WARM_CUSTODY",
@@ -21,7 +21,7 @@
   "excluded_pair_actual_selections": 0,
   "source_audit": "EXACT_SOURCE_AUDIT_V1.json",
   "original_input_locator": "ORIGINAL_SCENARIO_INPUT_LOCATOR_V1.json",
-  "next_safe_step": "Validate current source/local custody without compiler, select four native host/optimization jobs with exact35-unit full compile and independently reread their original HTTP artifacts. Preserve old admission owners at their actual admitted source.",
+  "next_safe_step": "Compose a new current source/admission owner with inverse-exact shared numerical entry and actual native four evidence. Preserve actual65 admission/metadata and all old owner bodies. Run source guards, then genuine C/S/M admission and metadata without another physical campaign.",
   "relevant_paths": [
     "src/solver/mod_soil_water_solver_contract.f90",
     "src/adapter/mod_reference_richards_legacy_binding.f90",
@@ -44,9 +44,9 @@
     25
   ],
   "separate_judgements": {
-    "local_residues": "QUALIFIED_LOCALLY_N2_N4_N34_BOUNDED",
-    "full_energy": "QUALIFIED_LOCALLY_FOR_SELECTED_WARM_COLUMN_WITH_ALL_EXTERIOR_PORTS_WHOLE_SWAP_NOT_QUALIFIED",
-    "internal_rollback": "QUALIFIED_LOCALLY_FOR_OWN_FULL_NATIVE_AND_ACTUAL_WATER_LATE_HEAT_REFUSALS_UNIVERSAL_PRIVATE_STATE_NOT_QUALIFIED"
+    "local_residues": "QUALIFIED_BOUNDED_NATIVE_FOUR_N2_N4_N34",
+    "full_energy": "QUALIFIED_SELECTED_WARM_SURFACE_SOIL_RAIN_GAS_EXTERIOR_WHOLE_SWAP_NOT_QUALIFIED",
+    "internal_rollback": "QUALIFIED_OWN_FULL_NATIVE_REAL_WATER_LATE_HEAT_REFUSAL_AND_COLD_UNIVERSAL_PRIVATE_STATE_NOT_QUALIFIED"
   },
   "input_decoder_implemented": true,
   "input_decoder_tested": true,
@@ -71,5 +71,8 @@
     34
   ],
   "bounded_local_O0_O2_N2_N4_N34_qualified": true,
-  "native_four_qualified": false
+  "native_four_qualified": true,
+  "qualification_scope": "Warm N2,N4,N34 actual Reference with explicit fixed-flux bottom2 and zero sources; full selected surface/soil/rain/dry-gas energy and own native rollback only",
+  "actual_native_actor": "c4658db6ae70c5cb3d1e5cabea44ac0d2e658a1d",
+  "actual_independent_reader": "13e0cb2776c16727da2bdcf704198437743e4a4a"
 }
