@@ -30,10 +30,11 @@ program water_driver71
  real(real64),parameter::dt=1d-4
  real(real64)::p0,rain,bare,pond_evap,pmax,rsro,saved,nan
  integer::grid,n,i,j,status,calls,positive=0,negative=0
+ character(16)::grid_arg
+ call get_command_argument(1,grid_arg);read(grid_arg,*)n
+ if(.not.any(n==[2,4]))error stop 'undeclared immutable grid'
  nan=ieee_value(0d0,ieee_quiet_nan)
  write(*,'(a)')'SCIENCE71_ACTUAL_DYNAMIC_REFERENCE_SURFACE_WATER_V1'
- do grid=1,2
-  n=2*grid
   allocate(coeff(24,n),depth(n),head(n),theta(n),k(n),cap(n),dk(n),drain(1,n),irrigation(n),root(n))
   depth=10;depth(2:n:2)=20;head=-100;coeff=0
   ! Exact already-qualified synthetic warm material from driver66/70, not an original period.
@@ -131,7 +132,6 @@ program water_driver71
    deallocate(before,after)
   enddo
   deallocate(coeff,depth,head,theta,k,cap,dk,drain,irrigation,root)
- enddo
  write(*,'(a,2(1x,i0))')'COMPLETE',positive,negative
 contains
  subroutine bits(label,v)

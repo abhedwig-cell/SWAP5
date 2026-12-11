@@ -52,9 +52,9 @@ def main(output,opt,cache):
         else:run([fc,*flags,'-c',path,'-o',obj],'compile'+str(i))
         objects.append(obj);save()
     exe=output/'water71.exe';run([fc,*flags,*objects,'-o',exe],'link');report['executable_sha256']=H(exe.read_bytes());save()
-    run([exe],'model')
+    for n in [2,4]:run([exe,n],'model_N'+str(n))
     assert actual==git('rev-parse','HEAD').decode().strip() and not git('status','--porcelain')
-    report.update(status='ACTUAL_DYNAMIC_REFERENCE_SURFACE_WATER_EXECUTED_INDEPENDENT_READ_PENDING',measured_total_seconds=time.monotonic()-started,actual_compiles=sum(e['kind'].startswith('compile') for e in report['events']),actual_links=1,actual_model_processes=1);save()
+    report.update(status='ACTUAL_DYNAMIC_REFERENCE_SURFACE_WATER_EXECUTED_INDEPENDENT_READ_PENDING',measured_total_seconds=time.monotonic()-started,actual_compiles=sum(e['kind'].startswith('compile') for e in report['events']),actual_links=1,actual_model_processes=2);save()
     print(json.dumps({k:report[k] for k in ['status','actual_source','compiled_closure_files','actual_compiles','actual_links','actual_model_processes']}))
 
 if __name__=='__main__':
