@@ -1,0 +1,19 @@
+{
+  "baseline": "cb6928a858e0c40d606ea375a5511f6a0a417408",
+  "original_surface_parent_path": "src/process/mod_surface_profile_energy61.f90",
+  "original_surface_parent_sha256": "74f641868b0d442bee285e63b4a364fa7d8c39d509983dee6457c6e0af662710",
+  "new_path": "src/process/mod_surface_gas_energy63.f90",
+  "actual_new_source_sha256": "87f953cd8336f0f9935c557acac7172944ac782507625eee24364c502b7371cd",
+  "reused_surface_helpers": [
+    "surface_stock",
+    "atmosphere_forcing",
+    "bare_temperature"
+  ],
+  "actual_soil_child": "mod_profile_gas_soil_energy62",
+  "old62_change": "Exactly declared readonly stock query inverse only; all original complete bodies and types literal",
+  "implemented": true,
+  "compiled": false,
+  "qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
