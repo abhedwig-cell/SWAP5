@@ -1,0 +1,39 @@
+{
+  "status": "PROSPECTIVE_DIAGNOSTIC_NOT_QUALIFIED",
+  "actual_production_source": "b6dd6ddb11b0ac8096c2dbd33f771d6e4cf4ffdc",
+  "scope": "Actual unchanged typed Reference N1 explicit flux and zero-source bottom2 versus N1-zero/N2-positive controls; readonly actual water observer66",
+  "cases": [
+    {
+      "name": "N1-top",
+      "nodes": 1,
+      "top_flux_cm_day": -100,
+      "bottom_flux_cm_day": 0
+    },
+    {
+      "name": "N1-zero",
+      "nodes": 1,
+      "top_flux_cm_day": 0,
+      "bottom_flux_cm_day": 0
+    },
+    {
+      "name": "N2-top",
+      "nodes": 2,
+      "top_flux_cm_day": -100,
+      "bottom_flux_cm_day": 0
+    }
+  ],
+  "requested_dt_day": 0.0001,
+  "unchanged_mass_budget_kg_m2": "1e-12",
+  "expected_question": "Does native convergence omit the nonzero top flux in the single-cell row while observer66 refuses the actual inventory?",
+  "source_envelope": "Production units are exact actual canonical M; external driver and recipe are exact blobs in this separate retained Git source ref, not claimed to be present in M.",
+  "selection_reason": "Actual retained N1 observer6603 and proven source first/last row alias; new endpoint/native-residual observations are missing.",
+  "expected_seconds": 10,
+  "physics_source_changed": false,
+  "compiler_executions_before_persistence": 0,
+  "model_executions_before_persistence": 0,
+  "original_periods_selected": 0,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0
+}

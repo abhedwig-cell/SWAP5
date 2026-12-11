@@ -1,0 +1,87 @@
+{
+  "status": "SOURCE_LEVEL_N1_TOP_BOTTOM_ALIAS_DIAGNOSIS_RUNTIME_ENDPOINT_PROBE_PENDING",
+  "actual_source": "b6dd6ddb11b0ac8096c2dbd33f771d6e4cf4ffdc",
+  "original_failed_source": "3a977bc55dd6681ba38719c694c420a49f6d647a",
+  "original_refusal_custody": {
+    "data": "b4e882af1cbe66e935a8fc036894ba2f17f41b5c",
+    "path": "integration/nomacro-science66/RAW/SCIENCE66_LOCAL_WARM_GENERIC_ENERGY_V1.zip",
+    "sha256": "52dfd81ad20f03ca243867b77367ae7d307603f225e8c1183487646907588ef2",
+    "members": {
+      "ACTUAL_N1_DIAGNOSTIC.json": {
+        "logical_member": "science66-generic-warm-joint-O0-v2/compiled/N1-diagnostic/ACTUAL_N1_DIAGNOSTIC.json",
+        "body_member": "bodies/5822daecb00166020aea5844ba5daf9ff00b461e1209b168d9df767ad1c8899f",
+        "sha256": "5822daecb00166020aea5844ba5daf9ff00b461e1209b168d9df767ad1c8899f",
+        "bytes": 531
+      },
+      "actual.stdout": {
+        "logical_member": "science66-generic-warm-joint-O0-v2/compiled/N1-diagnostic/actual.stdout",
+        "body_member": "bodies/eed3aac870d7b151f452714bf38767ffdd0a38b8a34c8e4ed4d144427f351d83",
+        "sha256": "eed3aac870d7b151f452714bf38767ffdd0a38b8a34c8e4ed4d144427f351d83",
+        "bytes": 543
+      },
+      "actual.stderr": {
+        "logical_member": "science66-generic-warm-joint-O0-v2/compiled/N1-diagnostic/actual.stderr",
+        "body_member": "bodies/511aeb641af456e2ce209e631af140d4da653437043884e2541c40c271b9cb42",
+        "sha256": "511aeb641af456e2ce209e631af140d4da653437043884e2541c40c271b9cb42",
+        "bytes": 614
+      },
+      "joint66.txt": {
+        "logical_member": "science66-generic-warm-joint-O0-v2/compiled/N1-diagnostic/joint66.txt",
+        "body_member": "bodies/c89604084727a1cf5816a63ce1842565d1c60270d6cdbdd7f58ceff0fcdda176",
+        "sha256": "c89604084727a1cf5816a63ce1842565d1c60270d6cdbdd7f58ceff0fcdda176",
+        "bytes": 1835
+      },
+      "step-1-before.bin": {
+        "logical_member": "science66-generic-warm-joint-O0-v2/compiled/N1-diagnostic/step-1-before.bin",
+        "body_member": "bodies/30ff6ac7a6d1b4341195a24871eee60afe6515de65dc89f3c3753d95621a3d41",
+        "sha256": "30ff6ac7a6d1b4341195a24871eee60afe6515de65dc89f3c3753d95621a3d41",
+        "bytes": 728
+      }
+    }
+  },
+  "actual_native_water_status": "CONVERGED",
+  "actual_observer_status": 6603,
+  "actual_parent_status": 6613,
+  "actual_heat_calls": 0,
+  "observed_source_mechanism": "For NN=1 vector_F first writes residual(1) and adds the explicit top flux; the later bottom assignment overwrites that same element. In the fixed-flux top route the bottom formula instead reads head_gradient(1), which the top-head branch alone materializes. Jacobian first/last rows also alias and need explicit review before any correction.",
+  "accepted_candidate_endpoint_in_original_refusal_not_observed": true,
+  "full_afterimage_for_this_original_N1_failure_absent": true,
+  "declared_rain_kg_m2": 0.1,
+  "declared_dt_day": 0.0001,
+  "declared_top_flux_cm_day": -100.0,
+  "source_identity": {
+    "src/legacy/b1_10_port/headcalc.f90": {
+      "actual_source": "b6dd6ddb11b0ac8096c2dbd33f771d6e4cf4ffdc",
+      "same_as_original_failed_binary_source": "3a977bc55dd6681ba38719c694c420a49f6d647a",
+      "blob": "e7b036b1be42041abc22382af036fe13dab5f2f6",
+      "sha256": "7dbc502f8216c45b58a8d53ac3a15bdc60305f6fc3de634f0aebc096daf98db2"
+    },
+    "src/solver/mod_reference_richards_workspace.f90": {
+      "actual_source": "b6dd6ddb11b0ac8096c2dbd33f771d6e4cf4ffdc",
+      "same_as_original_failed_binary_source": "3a977bc55dd6681ba38719c694c420a49f6d647a",
+      "blob": "1ae4eea78df6b27dc982b8318402f78728394aa7",
+      "sha256": "cb899e79f1cb667d852ea97342efaa4924b90cbb2a1529629819291012273f5e"
+    },
+    "src/adapter/mod_reference_water_energy_observer66.f90": {
+      "actual_source": "b6dd6ddb11b0ac8096c2dbd33f771d6e4cf4ffdc",
+      "same_as_original_failed_binary_source": "3a977bc55dd6681ba38719c694c420a49f6d647a",
+      "blob": "d85af58b3b68dce55695e40d1cc8759c9b5f5032",
+      "sha256": "23aabc61ae4cb85f81fadd1e06675148a54dbd59c55a52b9879ffff9b7f1914a"
+    }
+  },
+  "source_excerpts": {
+    "headcalc:1448-1451": "!  top layer\n   fsi_ws%residual(1) = fsi_ws%provider_water_content_increment(1) * matrix_fraction(1) * grid_dz(1) / dt + &\n        fsi_ws%sink(1) - fsi_ws%source(1) + root_sink_term(1) + state%kmean(2) * fsi_ws%head_gradient(2)\n",
+    "headcalc:1481-1488": "!  first layer, continued\n   if (state%ftoph) then\n      fsi_ws%head_gradient(1) = (state%hsurf-state%h(1))/grid_disnod(1) + 1.d0\n      fsi_ws%residual(1)     = fsi_ws%residual(1) - state%kmean(1) * fsi_ws%head_gradient(1)\n   else\n      fsi_ws%residual(1) = fsi_ws%residual(1) + state%qtop\n   end if\n",
+    "headcalc:1544-1549": "      end if\n      fsi_ws%residual(NN)       = fsi_ws%provider_water_content_increment(NN)*matrix_fraction(NN)*grid_dz(NN)/dt - state%kmean(NN) * fsi_ws%head_gradient(NN) + state%kmean(NN+1) * fsi_ws%head_gradient(NN+1) + fsi_ws%sink(NN) - fsi_ws%source(NN) + root_sink_term(NN)\n   else\n      fsi_ws%residual(NN) = fsi_ws%provider_water_content_increment(NN)*matrix_fraction(NN)*grid_dz(NN)/dt - state%kmean(NN) * fsi_ws%head_gradient(NN) + fsi_ws%sink(NN) - fsi_ws%source(NN) + root_sink_term(NN) \n      if (swbotb == 3 .and. .not. legacy_state_binding) then\n         call evaluate_resistive_bottom_boundary(boundary_conditions,state%h(NN),grid_z(NN), &",
+    "headcalc:1646-1650": "\n!  last layer: handle bottom BC\n   fsi_ws%dfdh_main(NN) = state%dimoca(NN)*matrix_fraction(NN)*grid_dz(NN)/dt - fsi_ws%dfdh_upper(NN) \n   if (swbotb == 1 .AND. (.NOT.state%fllowgwl)) then\n      fsi_ws%dfdh_main(NN) = fsi_ws%dfdh_main(NN) + state%kmean(NN+1)/(grid_z(NN)-state%gwlinp) "
+  },
+  "original_B1_heat_defect_established": false,
+  "next_safe_step": "Persist a minimal actual typed Reference N1 diagnostic, capture returned H/theta/flux/native residual before changing source, independently read actual inventory versus native residual, and retain full input/after images. No old-period replay or budget relaxation.",
+  "source_or_physics_changed": false,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "new_physical_qualification": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}
