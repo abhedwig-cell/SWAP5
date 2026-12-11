@@ -10,6 +10,12 @@ def main(output,opt,preflight_only=False,variants=None,continuation=False,native
     scope=check();actual=scope['actual_head']
     selection=json.loads((Path(__file__).parent/'SELECT_ORIGINAL_PROFILE_V1.json').read_bytes())
     variants=variants or ['original'];assert len(variants)==len(set(variants)) and set(variants)<=set(selection['variants'])
+    if native_cache:
+        native_selection=json.loads((Path(__file__).parent/'SELECT_NATIVE72.json').read_bytes())
+        assert native_selection['hosts']==['ubuntu-latest','windows-latest'] and native_selection['optimizations']==['O0','O2']
+        assert variants==native_selection['variants']==['original'] and not continuation
+        assert native_selection['actually_compiled_per_actor']==4 and native_selection['exact_compatible_prior_native_objects_per_actor']==35
+        assert not native_selection['whole_SWAP_energy_qualified'] and native_selection['excluded_pair_actual_selections']==0
     units,imports=closure('tests/nomacro_science72/original_profile_driver72.f90')
     paths=[p.relative_to(ROOT).as_posix() for p in units]
     assert paths==selection['actual_compile_closure'] and len(paths)==39

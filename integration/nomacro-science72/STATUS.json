@@ -1,7 +1,7 @@
 {
   "work_unit": "SWAP5-NOMACRO-SCIENCE72",
   "baseline": "3c265388d65cae38da91706463fcf58b101875df",
-  "status": "LOCAL_ORIGINAL34_ROBIN_ENERGY_ROLLBACK_O0_O2_QUALIFIED_PRESERVATION_NATIVE_PENDING",
+  "status": "LOCAL_ORIGINAL34_ROBIN_ENERGY_ROLLBACK_AND_AFFECTED_PRESERVATION_QUALIFIED_NATIVE_PENDING",
   "contract": "BOTTOM_THERMAL_CONTACT_CONTRACT_V1.json",
   "physical_resource": "C:/Users/Veldh012/SWAP5-work/01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600/science72-bottom-contact-contract-audit-v1",
   "implemented": true,
@@ -20,7 +20,7 @@
   "SWTILL1_with_SWBOTB9_excluded": true,
   "excluded_pair_actual_selections": 0,
   "root_task_active": true,
-  "next_safe_step": "Affected-only old71 absence and admitted70 zero native preservation, then selected original34 native Windows/Ubuntu O0/O2 using source/compiler exact old native products. No broad periods.",
+  "next_safe_step": "Selected original34 native Windows/Ubuntu O0/O2: reuse35 exact source/compiler compatible prior native objects, compile four changed/new units, hot post-refusal retry plus pristine process-cold baseline. Independent original HTTP read is required before native promotion.",
   "source_derivation": "tests/nomacro_science72/SOURCE_DERIVATION_V1.json",
   "current_source_guard": "tests/nomacro_science72/current_scope.py",
   "source_guard_actual_passed_actor": "4accdc4d9034586fd02f111f9c70057df706f761",
@@ -32,5 +32,10 @@
   "local_cell_balances": 544,
   "whole_energy_max_J_m2": 7.291463959368984e-08,
   "local_energy_max_J_m2": 1.2440684595860595e-08,
-  "full_O0_O2_native_pairs": 20
+  "full_O0_O2_native_pairs": 20,
+  "old70_zero_full_native_comparisons": 556,
+  "old71_absence_full_native_comparisons": 48,
+  "old70_zero_cross_opt_native_pairs": 278,
+  "old71_absence_cross_opt_native_pairs": 24,
+  "affected_preservation_qualified": true
 }
