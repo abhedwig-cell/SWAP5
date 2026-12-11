@@ -5,6 +5,11 @@
   "prefix_replaced_by_explicit_generic_original_state_setup": true,
   "replacements": [
     {
+      "before": "obs%heat%phase_status,obs%heat%soil_status,obs%heat%iterations,obs%heat%soil_calls",
+      "after": "obs%heat%phase_status,obs%heat%soil_status,obs%heat%iterations,obs%heat%soil_calls,obs%packet_status",
+      "count": 1
+    },
+    {
       "before": " policy%water%head_abs_tolerance=",
       "after": " if(nodes==34)then\n  policy%water%compartment_balance_tolerance=1e-11_real64;policy%water%total_balance_tolerance=1e-11_real64\n endif\n policy%water%head_abs_tolerance=",
       "count": 1
@@ -150,7 +155,7 @@
       "count": 1
     }
   ],
-  "canonical_output_sha256": "62d716709496901fcc7157f504618a7459ffece9b9415cdbe456a6e213b5754c",
+  "canonical_output_sha256": "1118a725ddbc45be921d0628126f48bdb9f52579f5d23f9d93ca769c7e84f45a",
   "old_driver_unchanged": true,
   "original_E13_emitters_reused": true,
   "native_attempt_after_controls": 14,

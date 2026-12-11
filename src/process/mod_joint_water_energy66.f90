@@ -46,7 +46,7 @@ module mod_joint_water_energy66
  end type
  type,public::joint66_observation_t
   logical::available=.false.
-  integer::status=J66_INPUT,water_status=SW_SOLVE_NOT_RUN,water_calls=0
+  integer::status=J66_INPUT,water_status=SW_SOLVE_NOT_RUN,water_calls=0,packet_status=WE66_ROUTE
   real(real128)::stocks0(3)=0,stocks1(3)=0,exterior_increment(3)=0,interval_residual(3)=0,origin_residual(3)=0
   real(real128),allocatable::water_inventory_difference(:)
   real(real128)::caloric_inventory_difference=0
@@ -272,7 +272,8 @@ contains
   call solver%solve(q,workspace,r)
   out%observation%water_status=r%status;out%observation%water_calls=r%diagnostics%headcalc_calls
   out%observation%status=J66_WATER;if(r%status/=SW_SOLVE_CONVERGED)return
-  call observe_reference_water_energy66(q,r,workspace,packet,code);if(code/=WE66_OK)return
+  call observe_reference_water_energy66(q,r,workspace,packet,code)
+  out%observation%packet_status=code;if(code/=WE66_OK)return
   out%observation%water=packet
   interval%ready=.true.;interval%context=c%thermal_id;interval%generation=s%generation+1
   interval%t0=s%time;interval%t1=s%time+dt

@@ -46,6 +46,11 @@
       "count": 1
     },
     {
+      "before": "integer::status=J66_INPUT,water_status=SW_SOLVE_NOT_RUN,water_calls=0",
+      "after": "integer::status=J66_INPUT,water_status=SW_SOLVE_NOT_RUN,water_calls=0,packet_status=WE66_ROUTE",
+      "count": 1
+    },
+    {
       "before": "MAGIC=int(z'53354A5745303635',int64)",
       "after": "MAGIC=int(z'53354A5745303636',int64)",
       "count": 1
@@ -181,6 +186,11 @@
       "count": 2
     },
     {
+      "before": "call observe_reference_water_energy66(q,r,workspace,packet,code);if(code/=WE66_OK)return",
+      "after": "call observe_reference_water_energy66(q,r,workspace,packet,code)\n  out%observation%packet_status=code;if(code/=WE66_OK)return",
+      "count": 1
+    },
+    {
       "before": "  do j=1,2",
       "after": "  do j=1,c%n",
       "count": 4
@@ -234,7 +244,7 @@
   "outputs": {
     "src/process/mod_water_energy_observation66.f90": "761f3d860dcbe29724bc385cd7f2a953b6e3c92017a29a79766891c4f7c397a5",
     "src/adapter/mod_reference_water_energy_observer66.f90": "23aabc61ae4cb85f81fadd1e06675148a54dbd59c55a52b9879ffff9b7f1914a",
-    "src/process/mod_joint_water_energy66.f90": "f07234d969d6e586fb66a4543346ba345a8492051df65a46dcc4c38d941fac30"
+    "src/process/mod_joint_water_energy66.f90": "00d61fadec923305bae4ef50dec60efde917e050eaf576146ae0a417d774fc04"
   },
   "old65_source_unchanged": true,
   "old_physical_kernels_unchanged": true,

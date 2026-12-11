@@ -151,7 +151,7 @@ program joint_driver66
   call trial_joint66(c,s,dt,f,policy,trial);call inspect_trial_joint66(trial,obs,candidate)
   if(.not.obs%available.or.obs%status/=0)then
    write(*,*)'JOINT66_ACTUAL_REFUSAL',i,obs%status,obs%water_status,obs%water_calls,obs%heat%status, &
-    obs%heat%phase_status,obs%heat%soil_status,obs%heat%iterations,obs%heat%soil_calls
+    obs%heat%phase_status,obs%heat%soil_status,obs%heat%iterations,obs%heat%soil_calls,obs%packet_status
    write(*,*)'JOINT66_CANONICAL_RESIDUALS',obs%interval_residual,obs%origin_residual,obs%water_inventory_difference,obs%caloric_inventory_difference
    error stop 'valid joint trial refused'
   endif

@@ -31,6 +31,7 @@ adapter=replace(adapter,'   if(hyd%parameters%elastic_storage_active)return','  
 p=parent.decode().replace('65','66')
 p=replace(p,'! Opt-in warm two-cell transaction. Actual Reference water; literal63 heat.','! Opt-in warm generic-column transaction. Actual Reference water; literal63 heat.')
 p=replace(p,' use mod_water_energy_packet66',' use mod_water_energy_observation66\n use mod_reference_water_energy_observer66,only:observe_reference_water_energy66')
+p=replace(p,'integer::status=J66_INPUT,water_status=SW_SOLVE_NOT_RUN,water_calls=0','integer::status=J66_INPUT,water_status=SW_SOLVE_NOT_RUN,water_calls=0,packet_status=WE66_ROUTE')
 p=replace(p,"MAGIC=int(z'53354A5745303635',int64)","MAGIC=int(z'53354A5745303636',int64)")
 p=replace(p,'  logical::ready=.false.\n  character(64)::identity', '  logical::ready=.false.\n  integer::n=0\n  character(64)::identity')
 p=replace(p,'  real(real64)::head0(2)=0,theta0(2)=0,pond0=0,gwl0=0,time0=0','  real(real64),allocatable::head0(:),theta0(:)\n  real(real64)::pond0=0,gwl0=0,time0=0')
@@ -60,6 +61,7 @@ for before,after in [
  ('2_int64','int(c%n,int64)'),
  ]:
  count=p.count(before);assert count>0,before;p=replace(p,before,after,count)
+p=replace(p,'call observe_reference_water_energy66(q,r,workspace,packet,code);if(code/=WE66_OK)return', 'call observe_reference_water_energy66(q,r,workspace,packet,code)\n  out%observation%packet_status=code;if(code/=WE66_OK)return')
 # Three loops outside the factory use the immutable context dimension; the two
 # factory loops use validated local n before publishing the context.
 p=replace(p,'  do j=1,2','  do j=1,c%n',4)

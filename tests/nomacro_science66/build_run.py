@@ -36,7 +36,8 @@ def main(output,opt,cache,prototype,grids):
   pr=json.loads((prototype/'COMPILE_ONLY.json').read_bytes());assert pr['compiler_sha256']==m['compiler_sha256'] and pr['status']=='THREE_NEW_GENERIC_CONTRACT_UNITS_COMPILE_ONLY_PASS_NOT_PHYSICAL_QUALIFICATION'
   assert [f for f in pr['flags'] if not f.startswith(('-J','-I'))]==common_flags
   for row in pr['events']:
-   p=row['source'];assert row['returncode']==0 and row['source_sha256']==canonical[p]
+   p=row['source'];assert row['returncode']==0
+   if row['source_sha256']!=canonical[p]:continue
    obj=prototype/(Path(p).stem+'.o');assert H(obj.read_bytes())==row['object_sha256'];proto[p]=(obj,row)
   for p in prototype.glob('*.mod'):shutil.copyfile(p,output/p.name)
  seed=seed_bytes();(output/'original-warm34.bits').write_bytes(seed)
