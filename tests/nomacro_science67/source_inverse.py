@@ -6,7 +6,7 @@ BASE='a6d004f79569d1ad03f4cfca098b0cb319092ef2'
 PATH='src/legacy/b1_10_port/headcalc.f90'
 ADDITIONS=[
  '   logical :: single_typed_flux_volume67\n',
- '   ! One finite volume has both external ports and no interior face. Restrict\n   ! this assembly correction to the explicit fixed-conductivity flux route.\n   single_typed_flux_volume67 = .not. legacy_state_binding .and. NN == 1 .and. &\n        provider_constitutive_active .and. provider_top_active .and. &\n        swmacro == 0 .and. swbotb == 2 .and. SwKimpl == 0\n\n',
+   '   ! One finite volume has both external ports and no interior face. Restrict\n   ! this assembly correction to the explicit fixed-conductivity flux route.\n   single_typed_flux_volume67 = .not. legacy_state_binding .and. NN == 1 .and. &\n        provider_constitutive_active .and. provider_top_active .and. &\n        swmacro == 0 .and. swbotb == 2 .and. SwKimpl == 0 .and. &\n        .not. consistent_provider_conductivity .and. .not. picard_conductivity_iteration\n\n',
  '   if (single_typed_flux_volume67) then\n      fsi_ws%residual(1) = fsi_ws%provider_water_content_increment(1) * matrix_fraction(1) * grid_dz(1) / dt + &\n           fsi_ws%sink(1) - fsi_ws%source(1) + root_sink_term(1)\n   else\n',
 ]
 def inverse(body):

@@ -1440,7 +1440,8 @@ subroutine vector_F(iTask)
    ! this assembly correction to the explicit fixed-conductivity flux route.
    single_typed_flux_volume67 = .not. legacy_state_binding .and. NN == 1 .and. &
         provider_constitutive_active .and. provider_top_active .and. &
-        swmacro == 0 .and. swbotb == 2 .and. SwKimpl == 0
+        swmacro == 0 .and. swbotb == 2 .and. SwKimpl == 0 .and. &
+        .not. consistent_provider_conductivity .and. .not. picard_conductivity_iteration
 
    ! The constitutive provider owns the storage increment for every explicit
    ! geometry. Its stable difference avoids cancellation at short trial steps;
