@@ -1,0 +1,43 @@
+{
+  "role": "SEALED_SOURCE_CANDIDATE_ACTUAL_LOCAL_CHECKS_NATIVE_QUALIFICATION_NOT_YET_CANONICAL_ADMISSION",
+  "canonical_admitted": false,
+  "local_source_checks": {
+    "actual_source": "057074d3a0252005761e80acd2d2c5debf8787e3",
+    "source_drift_negatives": {
+      "count": 19,
+      "exit_code": 0,
+      "observed_tool_chunk": "569995",
+      "seconds": "UNKNOWN"
+    },
+    "current_composed_owner": {
+      "exit_code": 0,
+      "observed_tool_chunk": "0a681b",
+      "seconds": "UNKNOWN"
+    },
+    "current_fross_source_owner": {
+      "exit_code": 0,
+      "observed_tool_chunk": "0615f5",
+      "seconds": "UNKNOWN"
+    },
+    "compiler_executions": 0,
+    "model_executions": 0
+  },
+  "native_qualification": {
+    "data": "90c3a105999d8d6114dae466bac85e19a4d1884c",
+    "ref": "refs/heads/codex/nomacro-science69-native-energy-read-data",
+    "path": "integration/nomacro-science69/RAW/SCIENCE69_NATIVE_LOWER_ENERGY_INDEPENDENT_READ_V1.zip",
+    "bytes": 634728,
+    "sha256": "ffa42892f3b723446f8be4293535cab1cb14d6c3bb44edc2360075d1fbd7cacf",
+    "logical_files": 53,
+    "unique_bodies": 33,
+    "all_actual_Git_and_member_bytes_read_back": true,
+    "native_four_bounded_lower_ports_qualified": true,
+    "whole_SWAP_energy_qualified": false
+  },
+  "selected_PR_workflows": 11,
+  "selected_canonical_workflows": 4,
+  "FSI35_native_repetition": "NOT_SELECTED_IMPACT_exact_29_source_closure_and_original_recipe_unchanged_from_actual68_M",
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}
