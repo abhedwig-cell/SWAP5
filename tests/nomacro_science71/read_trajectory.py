@@ -140,7 +140,7 @@ def main(directory,output):
                 if pondv+bare>0:assert abs(whole_energy+(pondv+bare)*hv(skin))>EL;omissions['vapor']+=1
                 if infil>0:assert abs(whole_energy+infil*hl(skin)+contact)>EL;omissions['internal_doublecount']+=1
                 features['pool']|=p1>0;features['runoff']|=runoff>0;features['pond_vapor']|=pondv>0;features['bare_vapor']|=bare>0
-                features['incoming_lower']|=qbot<0;features['outgoing_lower']|=qbot>0
+                features['incoming_lower']|=face[-1]<0;features['outgoing_lower']|=face[-1]>0
                 features['irrigation']|=any(x>0 for x in source);features['root']|=any(x>0 for x in root);features['drainage']|=any(s>r for s,r in zip(sink,root))
                 values=dict(local_energy=max(map(abs,local_u)),joint_energy=whole_energy,joint_energy_model_agreement=whole_energy-interval[0],exterior_energy_agreement=expected_ext-exterior[0],local_water=max(map(abs,local_m)),pool_water=pool_res,joint_water=whole_water,joint_water_model_agreement=whole_water-interval[1],local_gas=max(map(abs,local_g)),joint_gas=whole_gas,conductive_interface=conductive,Darcy_face_water=darcy,constitutive_water=constitutive,origin_energy=origin[0],origin_water=origin[1],origin_gas=origin[2])
                 for key,value in values.items():maximum[key]=max(maximum[key],abs(value))
