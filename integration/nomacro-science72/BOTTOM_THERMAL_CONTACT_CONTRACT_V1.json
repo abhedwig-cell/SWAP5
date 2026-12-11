@@ -16,7 +16,7 @@
     "nodes": 34,
     "initial_clock_day": 37386.0,
     "observed_nominal_dt_day": 0.006000000000005445,
-    "actual_active_bottom_contact_J_m2_K": 21205.02147438785,
+    "actual_active_bottom_contact_J_m2_K": 21205.021474387853,
     "reservoir_temperature_C": 9.969999999993888,
     "independent_advective_water_donor_temperature_C": 15.0,
     "old71_input_generation_refused_before_any_compiler_or_model": true
@@ -53,8 +53,8 @@
   "production_default_B1_repair_selected": false,
   "source71_original_Windows_SIGSEGV": "UNRESOLVED_NOT_REPRODUCED; all original failures and three compiler censors retained, exact-binary3native probes and complete mixedLinux ASAN diagnostic retained.",
   "compiler_reuse": "Only exact source/compiler/options and transitive ABI-compatible objects. New value module plus changed surface/joint and new driver compiled; no mutable old closure owner.",
-  "producer_selected": false,
-  "implemented": false,
+  "producer_selected": true,
+  "implemented": true,
   "tested": false,
   "qualified": false,
   "canonical_admitted": false,
@@ -64,5 +64,6 @@
   "SWTILL1_with_SWBOTB9_excluded": true,
   "excluded_pair_actual_selections": 0,
   "shared_validation_design_reason": "Source inspection found roughly60 lines of surface71 raw/scaled-water and phase checks. Extract their original body into one helper for71/72 instead of creating divergent copies. No caloric equation or numerical physical kernel is copied.",
-  "numeric_domain": "After existing thermal input validation, reject Robin/base-heat combinations whose conservative maximum over the actual material temperature bounds cannot be represented in binary64. Compute this bound in real128; do not cap a physical coefficient arbitrarily or loosen any residual budget."
+  "numeric_domain": "After existing thermal input validation, reject Robin/base-heat combinations whose conservative maximum over the actual material temperature bounds cannot be represented in binary64. Compute this bound in real128; do not cap a physical coefficient arbitrarily or loosen any residual budget.",
+  "producer_selection": "tests/nomacro_science72/SELECT_ORIGINAL_PROFILE_V1.json"
 }

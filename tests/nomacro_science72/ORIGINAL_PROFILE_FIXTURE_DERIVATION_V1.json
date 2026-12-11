@@ -38,7 +38,7 @@
       "source": "tests/nomacro_science71/original_profile_driver71.f90",
       "source_commit": "3c265388d65cae38da91706463fcf58b101875df",
       "source_sha256": "40eb0d86cc530ae5040000d3e54a2e61e7d0af8f437f6e34180dbf5a698d63f4",
-      "actual_sha256": "13217f1d2b6a56847612a2489d658571071639e36e050450425cb952de933bc9",
+      "actual_sha256": "390502e6b4f8f1895d9d562e8db9817c34c08502a9d6d8fee10b6fa58faf057c",
       "edits": [
         {
           "before": "program original_profile_driver71",
@@ -113,7 +113,9 @@
           "after": " call bits('BOTTOM_PORT',[o%heat%active_soil%boundary_contact(2),o%heat%active_soil%boundary_contact_t(2), &\n  real(merge(1,0,o%heat%active_soil%boundary_contact_known(2)),real64)])\n write(*,'(a,2(1x,i0))')'EXTRA_CALLS',n_invalid,zero_calls\n if(n_invalid>0)write(*,'(a,30(1x,i0))')'NEGATIVE_RESULTS',negative\n call bits('CONDUCTION',o%heat%soil_request%conduction)\n"
         }
       ],
-      "role": "Fixture I/O and actual production-interface harness, not a copied physics solver or admission owner"
+      "role": "Fixture I/O and actual production-interface harness, not a copied physics solver or admission owner",
+      "generated_sha256": "13217f1d2b6a56847612a2489d658571071639e36e050450425cb952de933bc9",
+      "additional_diagnostic_only_change": "On a positive trial refusal, also print actual child soil status/iterations/calls and global residuals. No physical computation or acceptance condition changed."
     }
   },
   "no_physics_kernel_copied": true
