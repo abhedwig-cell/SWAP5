@@ -19,7 +19,9 @@ def read(folder,tokens):
  assert H(git('show',actor+':tests/nomacro_science66/input_driver66.f90'))==build['driver_sha256']
  assert git('show',actor+':tests/nomacro_science66/input_driver66.f90')==git('show','HEAD:tests/nomacro_science66/input_driver66.f90')
  token_bytes=git('show',actor+':integration/nomacro-science66/INPUTS/original_mvg_tokens.txt')
- assert H(token_bytes)==build['input_token_sha256'] and token_bytes==git('show','HEAD:integration/nomacro-science66/INPUTS/original_mvg_tokens.txt')
+ assert b'\r' not in token_bytes and token_bytes==git('show','HEAD:integration/nomacro-science66/INPUTS/original_mvg_tokens.txt')
+ token_variants={H(token_bytes):'Git LF',H(token_bytes.replace(b'\n',b'\r\n')):'Windows CRLF'}
+ assert build['input_token_sha256'] in token_variants
  body=(folder/'decoded.txt').read_bytes();assert H(body)==build['decoded_sha256']
  rows=[]
  for i,line in enumerate(body.decode().splitlines()):
@@ -27,6 +29,7 @@ def read(folder,tokens):
   v=struct.unpack('>d',bytes.fromhex(hexadecimal))[0];assert math.isfinite(v) and bits(float(decimal))==hexadecimal
   rows.append(dict(token=token,actual_value=v,actual_binary64=hexadecimal,standard_parser_binary64=bits(float(token)),same_as_standard_parser=bits(float(token))==hexadecimal))
  assert len(rows)==len(tokens)==20
+ build['validated_input_line_endings']=token_variants[build['input_token_sha256']]
  return build,rows
 def main(o0,o2,output):
  actual=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain')
@@ -44,7 +47,7 @@ def main(o0,o2,output):
  assert any(not row['same_as_standard_parser'] for row in r0)
  report=dict(status='LITERAL_ORIGINAL_INPUT_DECODER_O0_O2_AND_408_RETAINED_POROSITY_VALUES_EXACT',actual_reader=actual,
   actual_producer=b0['actual_source'],compiler_sha256=b0['compiler_sha256'],original_archive=b0['original_archive'],literal_original_procedure_files=39,
-  materials=materials,actual_variants=['O0','O2'],actual_parser_processes=2,actual_input_tokens_per_variant=20,all_twenty_decoded_binary64_values_cross_option_exact=True,
+  materials=materials,actual_input_line_endings={o:b['validated_input_line_endings'] for o,b in [('O0',b0),('O2',b2)]},actual_variants=['O0','O2'],actual_parser_processes=2,actual_input_tokens_per_variant=20,all_twenty_decoded_binary64_values_cross_option_exact=True,
   retained_original_porosity_values_compared=matches,retained_original_boundaries=12,retained_original_native_contexts=4,all_actual_original_porosity_bits_preserved=True,
   differs_from_standard_parser_tokens=sum(not row['same_as_standard_parser'] for row in r0),original_input_semantics_preserved_not_a_B1_defect=True,
   actual_costs={o:dict(compilation=sum(e['seconds'] for e in b['events'] if 'compile' in e['kind']),link=sum(e['seconds'] for e in b['events'] if e['kind']=='parser_link'),parser=sum(e['seconds'] for e in b['events'] if e['kind']=='input_decoder')) for o,b in [('O0',b0),('O2',b2)]},
