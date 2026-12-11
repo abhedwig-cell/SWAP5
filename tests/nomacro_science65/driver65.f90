@@ -57,6 +57,9 @@ program driver65
   q%boundary%top_flux=merge(-.01d0,.005d0,mod(i,2)==1)
   call solver%solve(q,w,r)
   write(*,*)'ACTUAL_REFERENCE_RESULT',i,r%status,trim(r%diagnostics%route),r%diagnostics%headcalc_calls,r%diagnostics%nonlinear_iterations
+  if(allocated(w%richards%residual))write(*,'(a,2(es46.35e4,1x))')'ACTUAL_RESIDUAL ',w%richards%residual(1:2)
+  if(allocated(w%state_binding%h))write(*,'(a,2(es46.35e4,1x))')'ACTUAL_HEAD ',w%state_binding%h
+  if(allocated(w%richards%delta_head))write(*,'(a,2(es46.35e4,1x))')'ACTUAL_DELTA ',w%richards%delta_head(1:2)
   if(r%status/=SW_SOLVE_CONVERGED)error stop 'real Reference solve refused'
   call snapshot(trim(stem)//'-before-observer.bin',q,r,w)
   call observe_water_energy_packet65(q,r,w,packet,status)
