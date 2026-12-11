@@ -90,7 +90,9 @@ jobs:
           FROSS22_TIERED_KERNEL=438ee46e012e9eb183b8f2532437e2fe56aa18ed
           FROSS22_TIERED_SOLVER=2b134c36097aed2a44a56bfe8e2194b15aa063aa
 
-          if [[ -f tests/nomacro_science67/verify.py ]]; then
+          if [[ -f tests/nomacro_science68/verify.py ]]; then
+            python3 -B tests/nomacro_science68/unchanged_fross.py --output "$RUNNER_TEMP/science68-fross-source.json"
+          elif [[ -f tests/nomacro_science67/verify.py ]]; then
             python3 -B tests/nomacro_science67/unchanged_fross.py --output "$RUNNER_TEMP/science67-fross-source.json"
           elif [[ -f tests/nomacro_science66/verify.py ]]; then
             python3 -B tests/nomacro_science66/unchanged_fross.py --output "$RUNNER_TEMP/science66-fross-source.json"
