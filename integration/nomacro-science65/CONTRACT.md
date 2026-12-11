@@ -22,6 +22,13 @@ source/sink packets. One cm of water is ten kg/m2. For every cell compute
 Require abs residual <=1e-12 kg/m2, and the same fixed bound on its difference
 from ten times the actual integrated native equation residual. Require the
 column residual <=1e-12 kg/m2 too. Opposite cell errors must not cancel into PASS.
+The initial exploratory1e-13 cm/day native convergence request reached a
+floating-point floor (actual local4.48e-13/8.70e-13 cm/day after64iterations) and
+was refused; retain this negative result. Select the existing focused Reference
+test policy1e-10 cm/day for the next producer. At the fixed dt=1e-4day and N=2,
+its worst summed native contribution is2e-13 kg/m2, strictly below the unchanged
+1e-12 packet budget. Head tolerances stay1e-13. This is a declared numerical
+policy, not a change to solver physics, endpoint values or packet acceptance.
 The existing continuity reconstruction may be compared as a diagnostic; it must
 never replace the independently observed Darcy flux or be fitted to heat closure.
 Reject missing/nonfinite data, failed solve, wrong provider/route and unsupported

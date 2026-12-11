@@ -45,7 +45,7 @@ program driver65
  q%base_state%groundwater_level=-200
  q%physical%macropore_active=.false.;q%numerical%max_iterations=64;q%numerical%max_backtracking=24
  q%numerical%conductivity_implicit_mode=0;q%numerical%conductivity_mean_method=1
- q%numerical%compartment_balance_tolerance=1e-13;q%numerical%total_balance_tolerance=1e-13
+ q%numerical%compartment_balance_tolerance=1e-10_real64;q%numerical%total_balance_tolerance=1e-10_real64
  q%numerical%head_abs_tolerance=1e-13;q%numerical%head_rel_tolerance=1e-13
  q%numerical%ponding_tolerance=1e-13;q%numerical%min_step_duration=1e-12
  q%evaluation%constitutive=>hyd;q%evaluation%source_sink=>sources;q%evaluation%top_boundary=>top
