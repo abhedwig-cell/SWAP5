@@ -98,6 +98,7 @@ program joint_driver65
  do j=1,2
   write(u,'(a,i0,8(es46.35e4,1x))')'MATERIAL ',j,dz(j),p%soil%material(j)%soil%background_capacity, &
    p%soil%material(j)%soil%theta_r,p%soil%material(j)%soil%theta_s,1000d0,4180d0,1.2d0,1005d0
+  write(u,'(a,i0,7(es46.35e4,1x))')'HYDRAULIC ',j,coeff(1,j),coeff(2,j),coeff(3,j),coeff(4,j),coeff(5,j),coeff(6,j),coeff(7,j)
  enddo
  do i=start,6
   write(stem,'(a,i0)')'step-',i;f%rain=rain(i)
@@ -132,6 +133,10 @@ program joint_driver65
   write(u,'(a,3(es52.35e4,1x))')'ORIGIN ',origin
   write(u,'(a,3(es52.35e4,1x))')'CUMULATIVE ',exterior
   write(u,'(a,3(es46.35e4,1x))')'WATER_FACE ',obs%water%face_kg_m2
+  write(u,'(a,es46.35e4)')'WATER_DT ',obs%water%dt_day
+  write(u,'(a,3(es46.35e4,1x))')'WATER_KMEAN ',obs%water%actual_kmean_cm_day
+  write(u,'(a,es46.35e4)')'WATER_GRADIENT ',obs%water%actual_head_gradient
+  write(u,'(a,2(es52.35e4,1x))')'NATIVE_LOCAL_WATER ',obs%water%native_local_mass_kg_m2
   write(u,'(a,2(es52.35e4,1x))')'LOCAL_WATER ',obs%water%local_mass_kg_m2
   write(u,'(a,2(es52.35e4,1x))')'WATER_COHERENCE ',obs%water_inventory_difference
   write(u,'(a,es52.35e4)')'CALORIC_COHERENCE ',obs%caloric_inventory_difference

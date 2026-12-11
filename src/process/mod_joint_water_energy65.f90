@@ -215,20 +215,22 @@ contains
   type(surface_gas63_state_t)::candidate
   type(water_energy_packet65_t)::packet
   real(real128)::difference(2),coherence
+  real(real64)::actual_dt
   integer::code
   out=joint65_trial_t();out%observation%status=J65_STATE
   if(.not.valid(c,s))return
   out%observation%status=J65_INPUT
   if(.not.ieee_is_finite(dt).or.dt<=0.or.dt>1.or.s%time+dt<=s%time)return
+  actual_dt=(s%time+dt)-s%time
   if(any(.not.ieee_is_finite([f%rain,f%rain_temperature])).or.f%rain>10)return
   if(f%rain<=0.or.f%snow/=0.or.f%sublimation/=0.or.f%evaporation/=0)return
   if(.not.f%rain_temperature_known.or.f%rain_temperature<=0)return
   q%parameters=>c%geometry;q%base_state%active_nodes=2;q%base_state%pressure_head=s%head;q%base_state%water_content=s%theta
   q%base_state%ponding_depth=s%pond;q%base_state%groundwater_level=s%gwl
   q%boundary%top_mode=FSI_TOP_MODE_EXPLICIT_FLUX;q%boundary%bottom_mode=2
-  q%boundary%top_flux=-f%rain/(10d0*dt);q%boundary%bottom_flux=0
-  q%physical%macropore_active=.false.;q%numerical=n%water;q%step_duration=dt
-  call bind_b110_default_mvg_provider(hyd,c%hydraulic,dt)
+  q%boundary%top_flux=-f%rain/(10d0*actual_dt);q%boundary%bottom_flux=0
+  q%physical%macropore_active=.false.;q%numerical=n%water;q%step_duration=actual_dt
+  call bind_b110_default_mvg_provider(hyd,c%hydraulic,actual_dt)
   drain=0;irrigation=0;root=0;call bind_b110_source_sink_provider(sources,drain,irrigation,root)
   q%evaluation%constitutive=>hyd;q%evaluation%source_sink=>sources;q%evaluation%top_boundary=>top
   call solver%solve(q,workspace,r)
@@ -236,7 +238,7 @@ contains
   out%observation%status=J65_WATER;if(r%status/=SW_SOLVE_CONVERGED)return
   call observe_water_energy_packet65(q,r,workspace,packet,code);if(code/=WE65_OK)return
   out%observation%water=packet
-  interval%ready=.true.;interval%context=c%thermal_id;interval%generation=s%generation
+  interval%ready=.true.;interval%context=c%thermal_id;interval%generation=s%generation+1
   interval%t0=s%time;interval%t1=s%time+dt
   water%known=.true.;water%liquid_only_known=.true.;water%owner='ACTUAL_REFERENCE_WATER_PACKET65'
   water%interior_face=packet%face_kg_m2(2:2);water%bottom_face=packet%face_kg_m2(3)
