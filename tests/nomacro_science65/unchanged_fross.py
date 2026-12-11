@@ -29,7 +29,7 @@ def preserve(output):
         current_FROSS_numerical_selection='NOT_SELECTED_IMPACT',current_new_FROSS_physical_PASS=False,
         unmapped_dependency_action='Fail and reconcile the owning scope; no silent inheritance or unrelated campaign',
         compiler_executions=0,model_executions=0,old_closed_owner_executed=False,whole_SWAP_energy_qualified=False)
-    output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(result,indent=2)+'\n');print(result['status']);return result
+    output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result));return result
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);preserve(p.parse_args().output)
