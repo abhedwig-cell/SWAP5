@@ -53,7 +53,7 @@ def main(directory,output):
     for path,pin in canonical.items():assert H(subprocess.check_output(['git','show',source+':'+path],cwd=ROOT))==pin
     identity=H(b'JOINT65_MODEL_V1\0'+json.dumps(canonical,sort_keys=True).encode())
     assert build['joint_context_identities']==[identity,H(('THERMAL65:'+identity).encode()),H(('SOIL65:'+identity).encode())]
-    maxima={k:D(0) for k in ['energy','water','gas','local_energy','local_water','origin_energy','caloric_coherence','Darcy_cm_day']}
+    maxima={k:D(0) for k in ['energy','water','gas','local_energy','local_water','origin_energy','caloric_coherence','Darcy_cm_day','constitutive_water_kg_m2']}
     rows=[];images={};counts=dict(accepted=0,water_refusal=0,late_heat_refusal=0,native_refusal=0)
     with localcontext() as ctx,mp.workdps(70):
         ctx.prec=70
@@ -73,7 +73,8 @@ def main(directory,output):
             def mvg(c,h):
                 tr,phi,ks,alpha,l,n,m=c;h=mp.mpf(str(h));n=mp.mpf(str(n));m=mp.mpf(str(m))
                 se=(1+(mp.mpf(str(alpha))*abs(h))**n)**(-m)
-                return D(str(mp.mpf(str(ks))*se**mp.mpf(str(l))*(1-(1-se**(1/m))**m)**2))
+                theta=mp.mpf(str(tr))+(mp.mpf(str(phi))-mp.mpf(str(tr)))*se
+                return D(str(theta)),D(str(mp.mpf(str(ks))*se**mp.mpf(str(l))*(1-(1-se**(1/m))**m)**2))
             for i in range(start,7):
                 fields=next(lines).split();assert fields==['STEP',str(i),str(i-1)]
                 time,requested=row('TIME',2);h0=row('H0',2);w0=row('W0',2);t0=row('T0',2)
@@ -108,13 +109,18 @@ def main(directory,output):
                 recomputed=[10*dz[j]*(w1[j]-w0[j])-faces[j]+faces[j+1] for j in range(2)]
                 assert max(abs(x-y) for x,y in zip(local,recomputed))<D('1e-25')
                 assert max(map(abs,recomputed))<=ML and max(abs(x-y) for x,y in zip(recomputed,native_local))<=ML
-                kg=(mvg(hyd[0],h0[0])+mvg(hyd[1],h0[1]))/2
+                kg=(mvg(hyd[0],h0[0])[1]+mvg(hyd[1],h0[1])[1])/2
+                constitutive=max(abs(10*dz[j]*(w1[j]-mvg(hyd[j],h1[j])[0])) for j in range(2))
+                assert constitutive<=ML
                 grad=(h1[0]-h1[1])/((dz[0]+dz[1])/2)+1
                 darcy=abs(kg*grad-faces[1]/(10*actualdt));assert darcy<=D('1e-9')
                 assert abs(liquid-faces[0])<=ML and abs(rain-faces[0])<=ML and donor==skin
                 q,ledger,reference=packet(folder,stem+'-soil')
                 assert q['phase']==[1,3,4] and list(map(EX,q['face'][0]))==faces
                 assert all(x==0 for x in q['m0'][1]+q['m1'][1]+q['face'][1]+q['face'][2]+q['heat'])
+                assert all(x==0 for x in q['source_in'][0]+q['source_out'][0]+q['source_in'][1]+q['source_out'][1])
+                assert all(x==0 for phase in q['transfer'] for other in phase for x in other)
+                assert list(map(EX,q['solid']))==[m[1] for m in material] and EX(q['cp'][0])==4180 and EX(q['cp'][2])==1005
                 assert list(map(EX,q['t0']))==t0 and list(map(EX,q['t1']))==t1
                 local_energy=max(abs(D(x)) for x in reference['energy_residual']);assert local_energy<=EL
                 duration=actualdt*seconds
@@ -142,7 +148,7 @@ def main(directory,output):
                     for j in range(1,7):assert next(lines).split()==['NATIVE_REFUSAL',str(j),'6517'];counts['native_refusal']+=1
                 fields=next(lines).split();assert fields[:2]==['ACCEPTED',str(i)] and int(fields[2])>1
                 counts['accepted']+=1
-                for key,value in [('energy',abs(rr[0])),('water',abs(rr[1])),('gas',abs(rr[2])),('local_energy',local_energy),('local_water',max(map(abs,local))),('origin_energy',abs(origin_residual[0])),('caloric_coherence',abs(caloric)),('Darcy_cm_day',darcy)]:maxima[key]=max(maxima[key],value)
+                for key,value in [('energy',abs(rr[0])),('water',abs(rr[1])),('gas',abs(rr[2])),('local_energy',local_energy),('local_water',max(map(abs,local))),('origin_energy',abs(origin_residual[0])),('caloric_coherence',abs(caloric)),('Darcy_cm_day',darcy),('constitutive_water_kg_m2',constitutive)]:maxima[key]=max(maxima[key],value)
                 rows.append(dict(mode=mode,step=i,true_exterior=[str(v) for v in expected],physical_residual=[str(v) for v in rr],local_energy_max=str(local_energy)))
             assert next(lines,None) is None
         assert (directory/'final.bin').read_bytes()==(directory/'cold/final.bin').read_bytes()

@@ -15,6 +15,13 @@ thermal helper's mass-inverted matric reference is a separate caloric role; it
 must not replace H. Require every accepted soil temperature strictly positive.
 No original field/period equivalence claim.
 
+Existing63 shortwave and incoming longwave forcing fields are interval energies
+in J/m2. The selected manufactured fixture supplies10 J/m2 shortwave and
+sigma*(283.15K)^4 J/m2 longwave per interval, exactly as emitted in its raw
+FORCING row. They are not10W/m2 or a declared equilibrium10C sky. Atmospheric
+emission and air exchange use the actual shared interval duration. No completed
+period is replayed to change these forcing values.
+
 Start with an empty surface, positive warm rain, zero snow/sublimation/evaporation,
 zero retention. Liquid export then has an independently declared mass equal to
 rain; its temperature still comes from the actual63 surface/atmosphere solution.
