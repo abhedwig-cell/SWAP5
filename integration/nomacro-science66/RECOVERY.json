@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-NOMACRO-SCIENCE66",
   "baseline": "2083ea288626197d2f3f615e3224aa5aa1ec5709",
   "canonical_branch": "integration/f-ci-canonical",
-  "status": "GENERIC_TRANSPORT_REFERENCE_ADAPTER_AND_WARM_TRANSACTION_IMPLEMENTED_NOT_TESTED",
+  "status": "GENERIC_CONTRACT_COMPILE_ONLY_PASS_DRIVER_AND_REUSE_BUILD_PERSISTED",
   "root_task_active": true,
   "implemented": true,
   "persisted": true,
@@ -21,7 +21,7 @@
   "excluded_pair_actual_selections": 0,
   "source_audit": "EXACT_SOURCE_AUDIT_V1.json",
   "original_input_locator": "ORIGINAL_SCENARIO_INPUT_LOCATOR_V1.json",
-  "next_safe_step": "Materialize only compiler/source/flag-matched unchanged core objects from retained65 in a registered temporary cache; implement actual N1/N2/N4/N34 driver with original-state-seeded34 and literal65 N2 comparison. Persist driver/build source before checked local O0/O2; no shared admission dispatch yet.",
+  "next_safe_step": "Run persisted real generic driver locally checked O0 first using31 exact qualified typed core objects and three compiled-only current generic modules. Then independently read local/exterior energy, actual Darcy/local mass and fourteen complete import refusals, own cold and N2 preservation. Run O2 after a complete passing O0 postimage.",
   "relevant_paths": [
     "src/solver/mod_soil_water_solver_contract.f90",
     "src/adapter/mod_reference_richards_legacy_binding.f90",
@@ -63,5 +63,13 @@
   "original_material_four_contexts_identical": true,
   "original_material_units": "ORIGINAL_MATERIAL_OBSERVATION_V1.json",
   "physical_plan": "TRANSPORT_AND_WARM_TRANSACTION_PLAN_V1.json",
-  "source_derivation": "tests/nomacro_science66/TRANSPORT_JOINT_DERIVATION_V1.json"
+  "source_derivation": "tests/nomacro_science66/TRANSPORT_JOINT_DERIVATION_V1.json",
+  "generic_contract_new_units_compiled": 3,
+  "generic_contract_physical_tests_passed": false,
+  "driver_grids": [
+    1,
+    2,
+    4,
+    34
+  ]
 }
