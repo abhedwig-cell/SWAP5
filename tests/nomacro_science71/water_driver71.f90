@@ -54,9 +54,9 @@ program water_driver71
   do i=1,6
    p0=0;rain=1;bare=0;pond_evap=0;pmax=.1d0;rsro=.01d0
    select case(i)
-   case(2);p0=.005d0
-   case(3);p0=.005d0;pond_evap=.1d0
-   case(4);p0=.02d0;rain=100;pmax=.001d0;rsro=.001d0
+   case(2);p0=.1d0
+   case(3);p0=.1d0;pond_evap=.1d0
+   case(4);p0=.2d0;rain=100;pmax=.001d0;rsro=.001d0
    case(5);rain=0;bare=.1d0
    case(6);rain=0
    end select
