@@ -8,7 +8,7 @@ from tests.nomacro_science71.git_bytes import blobs
 def main():
     result=check();now=tree('HEAD')
     contract=json.loads((Path(__file__).parent/'CURRENT_SOURCE_CONTRACT_V1.json').read_bytes())
-    paths=set(contract['fixed_source_sha256'])|{'src/process/mod_surface_gas_energy63.f90','src/process/mod_joint_water_energy66.f90','integration/nomacro-science72/STATUS.json','tests/nomacro_science71/verify_candidate.py'}
+    paths=set(contract['fixed_source_sha256'])|set(contract.get('shared_inverse_insertions',{}))|{'src/process/mod_surface_gas_energy63.f90','src/process/mod_joint_water_energy66.f90','integration/nomacro-science72/STATUS.json','tests/nomacro_science71/verify_candidate.py'}
     original=blobs('HEAD',paths)
     cases=[]
     p='src/process/mod_surface_gas_energy63.f90';assert original[p].count(b'if(bottom72%conductance_J_m2_K>0)')==1
@@ -18,6 +18,7 @@ def main():
     p='tests/nomacro_science71/verify_candidate.py';cases.append((p,original[p]+b'\n# projected old owner\n','sealed71 owner changed'))
     p='integration/nomacro-science72/STATUS.json';status=json.loads(original[p]);status['whole_SWAP_energy_qualified']=True
     cases.append((p,(json.dumps(status)+'\n').encode(),'unsupported global energy promotion'))
+    p='.github/workflows/fci-canonical.yml';cases.append((p,original[p].replace(b'if [[ -f tests/nomacro_science72/verify.py ]]; then',b'if [[ -f tests/nomacro_science72/missing.py ]]; then',1),'new current dispatch bypassed'))
     rejected=[]
     for path,body,label in cases:
         assert body!=original[path]
@@ -25,7 +26,7 @@ def main():
         try:validate(changed,lambda p:body if p==path else original[p])
         except AssertionError:rejected.append(label)
         else:raise AssertionError(('Mutation admitted',label))
-    assert len(rejected)==5
-    print(json.dumps(dict(status='ACTUAL72_SOURCE_BOUNDARY_AND_FIVE_MUTATION_CONTROLS_PASSED',actual_head=result['actual_head'],rejected=rejected,compiler_executions=0,model_executions=0)))
+    assert len(rejected)==6
+    print(json.dumps(dict(status='ACTUAL72_SOURCE_BOUNDARY_AND_SIX_MUTATION_CONTROLS_PASSED',actual_head=result['actual_head'],rejected=rejected,compiler_executions=0,model_executions=0)))
 
 if __name__=='__main__':main()
