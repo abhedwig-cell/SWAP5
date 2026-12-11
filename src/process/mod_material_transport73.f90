@@ -1,6 +1,6 @@
 ! Opt-in immutable source-bound warm material. No solver, state, or I/O.
 module mod_material_transport73
- use iso_fortran_env,only:real64,real128
+ use iso_fortran_env,only:real64,real128,int64
  use ieee_arithmetic,only:ieee_is_finite
  use mod_restricted_soil_temperature,only:soil_temperature_parameters_t, &
   initialize_soil_temperature_from_texture,evaluate_soil_temperature_material,SOIL_TEMP_OK
@@ -22,7 +22,21 @@ module mod_material_transport73
   real(real64)::bottom_J_m2_K=0
  end type
  public::create_material_transport73,query_material_transport73,inspect_material_transport73
+ public::material_transport73_image
 contains
+ subroutine material_transport73_image(c,words,status)
+  type(material_transport73_t),intent(in)::c
+  integer(int64),allocatable,intent(out)::words(:)
+  integer,intent(out)::status
+  integer::n
+  status=MT73_INPUT
+  if(.not.c%ready)return
+  n=c%p%active_nodes;allocate(words(8+6*n))
+  words(1:8)=transfer(c%identity,words(1:8))
+  words(9:)=transfer([c%p%dz_cm,c%p%distance_above_cm,c%p%theta_sat, &
+   c%p%f_quartz,c%p%f_clay,c%p%f_organic],words(9:))
+  status=MT73_OK
+ end subroutine
  subroutine create_material_transport73(identity,dz_cm,distance_cm,porosity,sand,silt,clay,organic,c,status)
   character(*),intent(in)::identity
   real(real64),intent(in)::dz_cm(:),distance_cm(:),porosity(:),sand(:),silt(:),clay(:),organic(:)
