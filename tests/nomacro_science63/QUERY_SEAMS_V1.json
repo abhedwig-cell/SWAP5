@@ -1,0 +1,14 @@
+{
+  "baseline": "cb6928a858e0c40d606ea375a5511f6a0a417408",
+  "queries": {
+    "src/process/mod_profile_gas_soil_energy62.f90": {
+      "insertions": [
+        " public::observe_profile_gas62_stocks\n",
+        " subroutine observe_profile_gas62_stocks(c,s,energy,water,gas,status)\n  type(profile_gas62_context_t),intent(in)::c\n  type(profile_gas62_state_t),intent(in)::s\n  real(real128),allocatable,intent(out)::energy(:),water(:),gas(:)\n  integer,intent(out)::status\n  allocate(energy(0),water(0),gas(0));status=PG62_STATE\n  if(.not.valid_state(c,s))return\n  deallocate(energy,water,gas);allocate(energy(c%n),water(c%n),gas(c%n))\n  call stocks62(c,s%temperature,s%theta,energy,water,gas,status)\n end subroutine\n"
+      ],
+      "baseline_sha256": "e1ebacb03affad0d4468038182685f8d6cfd7a03884dfb6f51ef545e2396dfef"
+    }
+  },
+  "role": "One actual readonly stock-query addition to62; all original complete bodies/types/signatures literal after exact inverse. No stock inferred from exterior ledger.",
+  "all_old_numerical_bodies_types_and_signatures_literal_after_readonly_inverse": true
+}
