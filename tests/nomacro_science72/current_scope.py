@@ -85,6 +85,6 @@ def predecessor71():
     for path,entry in canonical.items():
         if path in changed:assert inverse71(path,git('show',BASE+':'+path))==git('show',CANONICAL70+':'+path)
         else:assert sealed.get(path)==entry,('Undeclared71 predecessor change',path)
-    allowed={'src/process/mod_open_water_ports71.f90','src/process/mod_surface_water_observation71.f90','src/process/mod_surface_port_energy71.f90','.github/workflows/nomacro-science71.yml','.github/workflows/nomacro-science71-sanitize.yml'}
+    allowed={'src/process/mod_open_water_ports71.f90','src/process/mod_surface_water_observation71.f90','src/process/mod_surface_port_energy71.f90','.github/workflows/nomacro-science71.yml','.github/workflows/nomacro-science71-sanitize.yml','.github/workflows/nomacro-science71-o2-probe.yml'}
     for path in set(sealed)-set(canonical):assert path.startswith(('tests/nomacro_science71/','integration/nomacro-science71/')) or path in allowed,path
     return dict(actual_closed71_source=BASE,actual_canonical70_source=CANONICAL70,three_original71_source_inverses_exact=True,all_other_canonical_entries_literal=True,closed_source_owners_executed=False,old_owner_HEAD_projected=False)
