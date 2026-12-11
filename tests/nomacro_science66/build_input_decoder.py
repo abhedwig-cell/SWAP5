@@ -28,7 +28,7 @@ def closure(z):
   name=pending.pop()
   if name in names:continue
   names.add(name);s=texts[name]
-  for proc in re.findall(r'\b(\w+)\s*\(',s):
+  for proc in set(re.findall(r'\b(\w+)\s*\(',s)+re.findall(r'\bcall\s+(\w+)\b',s)):
    if proc in mapping and mapping[proc] not in names:pending.append(mapping[proc])
   for module in re.findall(r'(?im)^\s*use\s+(\w+)\b',s):
    if module in modules and modules[module] not in names:pending.append(modules[module])
