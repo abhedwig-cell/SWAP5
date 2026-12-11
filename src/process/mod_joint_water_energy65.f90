@@ -25,6 +25,7 @@ module mod_joint_water_energy65
   type(surface_gas63_parameters_t)::material
   type(surface_gas63_context_t)::thermal
   real(real64)::head0(2)=0,theta0(2)=0,pond0=0,gwl0=0,time0=0
+  real(real128)::canonical_origin(3)=0
  end type
  type,public::joint65_state_t
   private
@@ -65,6 +66,23 @@ contains
   enddo
   ok=.true.
  end function
+ subroutine canonical_parts(c,theta,t,cell)
+  type(joint65_context_t),intent(in)::c
+  real(real64),intent(in)::theta(2),t(2)
+  real(real128),intent(out)::cell(3,2)
+  real(real128)::dz,phi,water,gas,background,cw,cg
+  integer::j
+  do j=1,2
+   dz=real(c%geometry%dz(j),real128)/100
+   phi=real(c%material%soil%material(j)%soil%theta_s,real128)
+   water=1000*dz*real(theta(j),real128)
+   gas=real(c%material%soil%material(j)%gas_density,real128)*dz*(phi-real(theta(j),real128))
+   background=real(c%material%soil%material(j)%soil%background_capacity,real128)
+   cw=real(c%material%soil%material(j)%soil%water_cp,real128)
+   cg=real(c%material%soil%material(j)%gas_cp,real128)
+   cell(:,j)=[(background+water*cw+gas*cg)*real(t(j),real128),water,gas]
+  enddo
+ end subroutine
  subroutine create_joint65(geometry,hydraulic,head,pond,gwl,material,initial,identity,thermal_id,soil_id,c,status)
   type(soil_water_parameter_set_t),intent(in)::geometry
   type(b110_default_mvg_parameters_t),intent(in)::hydraulic
@@ -77,6 +95,7 @@ contains
   type(joint65_context_t),target::v
   type(b110_default_mvg_provider_t)::provider
   real(real64)::theta(2),k(2),cap(2),dk(2)
+  real(real128)::initial_parts(3,2)
   integer::j,code
   c=joint65_context_t();status=J65_INPUT
   if(.not.hex(identity).or..not.hex(thermal_id).or..not.hex(soil_id))return
@@ -118,16 +137,22 @@ contains
   enddo
   call create_surface_gas63(material,initial,thermal_id,soil_id,v%thermal,code);if(code/=SG63_OK)return
   v%head0=head;v%theta0=theta;v%pond0=pond;v%gwl0=gwl;v%time0=initial%soil%time
+  call canonical_parts(v,theta,initial%soil%temperature,initial_parts)
+  v%canonical_origin=0
+  do j=1,2
+   v%canonical_origin=v%canonical_origin+initial_parts(:,j)
+  enddo
   v%ready=.true.;c=v;status=J65_OK
  end subroutine
- subroutine stocks(c,s,total,difference,caloric_difference,status)
+ subroutine stocks(c,s,total,difference,caloric_difference,status,thermal_exterior)
   type(joint65_context_t),target,intent(in)::c
   type(joint65_state_t),intent(in)::s
   real(real128),intent(out)::total(3),difference(2),caloric_difference
   integer,intent(out)::status
+  real(real128),intent(out),optional::thermal_exterior(3)
   type(open_water33_state_t)::surface
   real(real64),allocatable::t(:),mass(:),theta(:)
-  real(real128)::origins(3),exterior(3),u,m,g,thermal_u,thermal_g,cw,cg,dz,phi,background
+  real(real128)::origins(3),exterior(3),u,m,thermal_u,thermal_g,cw,cg,phi,background,physical(3,2)
   integer(int64)::gen
   real(real64)::clock
   integer::j
@@ -135,6 +160,7 @@ contains
   type(b110_default_mvg_provider_t)::provider
   real(real64)::hyd_theta(2),hyd_k(2),hyd_cap(2),hyd_dk(2)
   total=0;difference=0;caloric_difference=0;status=J65_STATE
+  if(present(thermal_exterior))thermal_exterior=0
   if(.not.c%ready.or..not.s%ready.or.s%context/=c%identity)return
   if(s%generation<0.or.s%generation==huge(0_int64).or.any(.not.ieee_is_finite([s%head,s%theta,s%pond,s%gwl,s%time])))return
   if(any(abs(s%head)>1e6_real64))return
@@ -145,18 +171,18 @@ contains
   if(any(abs(10*real(c%geometry%dz,real128)*(real(s%theta,real128)-real(hyd_theta,real128)))>ML))return
   call inspect_surface_gas63(c%thermal,s%thermal,ready,gen,clock,surface,t,mass,theta,origins,exterior)
   if(.not.ready.or.gen/=s%generation.or.clock/=s%time)return
+  if(present(thermal_exterior))thermal_exterior=exterior
   if(any(t<=0).or.surface%water%ice/=0.or.surface%water%liquid/=0)return
+  call canonical_parts(c,s%theta,t,physical)
   do j=1,2
    phi=real(c%material%soil%material(j)%soil%theta_s,real128)
    if(s%theta(j)<=c%material%soil%material(j)%soil%theta_r.or.real(s%theta(j),real128)>phi)return
    cw=real(c%material%soil%material(j)%soil%water_cp,real128)
    cg=real(c%material%soil%material(j)%gas_cp,real128)
-   dz=real(c%geometry%dz(j),real128)/100
-   m=1000*dz*real(s%theta(j),real128)
-   g=real(c%material%soil%material(j)%gas_density,real128)*dz*(phi-real(s%theta(j),real128))
+   m=physical(2,j)
    background=real(c%material%soil%material(j)%soil%background_capacity,real128)
-   u=(background+m*cw+g*cg)*real(t(j),real128)
-   total=total+[u,m,g]
+   u=physical(1,j)
+   total=total+physical(:,j)
    difference(j)=m-real(mass(j),real128)
    thermal_g=real(c%material%soil%material(j)%gas_density,real128)* &
     real(c%material%soil%material(j)%soil%dz,real128)*(phi-real(theta(j),real128))
@@ -170,10 +196,11 @@ contains
  logical function valid(c,s)result(ok)
   type(joint65_context_t),intent(in)::c
   type(joint65_state_t),intent(in)::s
-  real(real128)::total(3),difference(2),caloric_difference,r(3)
+  real(real128)::total(3),difference(2),caloric_difference,r(3),thermal_exterior(3)
   integer::code
-  ok=.false.;call stocks(c,s,total,difference,caloric_difference,code);if(code/=J65_OK)return
+  ok=.false.;call stocks(c,s,total,difference,caloric_difference,code,thermal_exterior);if(code/=J65_OK)return
   if(any(.not.ieee_is_finite(s%origin)).or.any(.not.ieee_is_finite(s%exterior)))return
+  if(any(s%origin/=c%canonical_origin).or.any(s%exterior/=thermal_exterior))return
   r=total-s%origin-s%exterior
   if(abs(r(1))>EL.or.any(abs(r(2:3))>ML))return
   ok=.true.

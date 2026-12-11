@@ -22,12 +22,14 @@ program joint_driver65
  real(real64)::coeff(24,2),theta(2),k(2),cap(2),dk(2),head(2),clock
  real(real64),allocatable::temperature(:)
  real(real128)::origin(3),exterior(3)
+ real(real128)::changed_origin(3),changed_exterior(3)
  integer(int64),allocatable::before(:),after(:),reference(:),damaged(:)
  integer(int64)::generation
  real(real64),parameter::dt=1e-4_real64,rain(6)=[.1d0,.08d0,.12d0,.1d0,.09d0,.11d0]
  integer::i,j,u,status,code,start
  logical::ready
  character(16)::mode,stem
+ character(40)::native_stem
  character(64)::identity,thermal_id,soil_id
  character(1024)::checkpoint
  call get_command_argument(1,mode);call get_command_argument(2,identity)
@@ -159,8 +161,9 @@ program joint_driver65
    write(u,*)'ACTUAL_REFUSAL',j,badobs%status,badobs%water_status,badobs%water_calls,badobs%heat%status,badobs%heat%soil_calls
   enddo
   if(i==3)then
-   do j=1,6
+   do j=1,12
     damaged=before
+    changed_origin=transfer(before(21:26),changed_origin);changed_exterior=transfer(before(27:32),changed_exterior)
     select case(j)
     case(1);damaged(1)=0
     case(2);damaged(5)=0
@@ -168,9 +171,27 @@ program joint_driver65
     case(4);damaged(21:22)=transfer(1e9_real128,damaged(21:22))
     case(5);damaged(17)=transfer(.9d0,damaged(17))
     case(6);damaged(33)=0
+    case(7)
+     changed_origin(1)=changed_origin(1)+1;changed_exterior(1)=changed_exterior(1)-1
+     damaged(21:26)=transfer(changed_origin,damaged(21:26));damaged(27:32)=transfer(changed_exterior,damaged(27:32))
+    case(8)
+     changed_origin(2)=changed_origin(2)+scale(1._real128,-10);changed_exterior(2)=changed_exterior(2)-scale(1._real128,-10)
+     damaged(21:26)=transfer(changed_origin,damaged(21:26));damaged(27:32)=transfer(changed_exterior,damaged(27:32))
+    case(9)
+     changed_origin(3)=changed_origin(3)+scale(1._real128,-20);changed_exterior(3)=changed_exterior(3)-scale(1._real128,-20)
+     damaged(21:26)=transfer(changed_origin,damaged(21:26));damaged(27:32)=transfer(changed_exterior,damaged(27:32))
+    case(10)
+     changed_exterior(1)=changed_exterior(1)+scale(1._real128,-24);damaged(27:32)=transfer(changed_exterior,damaged(27:32))
+    case(11)
+     changed_exterior(2)=changed_exterior(2)+scale(1._real128,-44);damaged(27:32)=transfer(changed_exterior,damaged(27:32))
+    case(12)
+     changed_exterior(3)=changed_exterior(3)+scale(1._real128,-44);damaged(27:32)=transfer(changed_exterior,damaged(27:32))
     end select
+    write(native_stem,'(a,i0)')'native-refusal-',j
+    call save(trim(native_stem)//'-attempt.bin',damaged)
     call import_joint65(c,damaged,s,status);if(status/=J65_NATIVE)error stop 'bad full native admitted'
     call export_joint65(c,s,after,status);if(status/=0.or.any(after/=before))error stop 'bad native partially published'
+    call save(trim(native_stem)//'-after.bin',after)
     write(u,*)'NATIVE_REFUSAL',j,J65_NATIVE
    enddo
   endif
