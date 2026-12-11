@@ -39,7 +39,7 @@
   "SWTILL1_with_SWBOTB9_excluded": true,
   "excluded_pair_actual_selections": 0,
   "root_task_active": true,
-  "next_safe_step": "Build separate real scalar warm energy driver on eight retained actual native-water points, independent enthalpy/atmosphere checks, O0/O2 and transactional input/direct-retry refusals. Then explicit surface63 thermal composition and joint71.",
+  "next_safe_step": "Build explicit actual-port surface63 thermal composition on twelve retained native-water cases O0/O2; check local/full energy, complete own thermal beforeimages, late refusal, direct retry, cold native image and stale commit. Full joint71 remains unimplemented and no broad scientific qualification.",
   "standalone_surface_component_implemented": true,
   "standalone_surface_component_qualified": true,
   "standalone_surface_component_custody": "STANDALONE_LOCAL_CUSTODY.json",
@@ -50,5 +50,9 @@
   "actual_dynamic_surface_observer_custody": "LOCAL_WATER_CUSTODY.json",
   "actual_Richards_surface_energy_composition_qualified": false,
   "scalar_surface_energy_implemented": true,
-  "scalar_surface_energy_tested": false
+  "scalar_surface_energy_tested": true,
+  "scalar_surface_energy_O0_O2_qualified": true,
+  "scalar_surface_energy_custody": "SCALAR_ENERGY_CUSTODY.json",
+  "explicit_thermal_surface_route_implemented": true,
+  "explicit_thermal_surface_route_tested": false
 }
