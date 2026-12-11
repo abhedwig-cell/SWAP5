@@ -39,6 +39,8 @@ contains
   if(n/=2.or.q%physical%macropore_active.or.allocated(q%physical%matrix_area_fraction))return
   if(q%boundary%top_mode/=FSI_TOP_MODE_EXPLICIT_FLUX.or.q%boundary%bottom_mode/=2)return
   if(q%numerical%conductivity_implicit_mode/=0.or.q%numerical%reuse_trial_head)return
+  if(q%numerical%consistent_provider_conductivity.or.q%numerical%picard_conductivity_iteration.or. &
+     q%numerical%conductivity_mean_method/=1)return
   if(associated(q%evaluation%root_sink).or.associated(q%evaluation%macropore))return
   if(.not.associated(q%evaluation%constitutive).or..not.associated(q%evaluation%source_sink).or. &
      .not.associated(q%evaluation%top_boundary))return
@@ -46,6 +48,7 @@ contains
   type is(b110_default_mvg_provider_t)
    if(.not.associated(hyd%parameters))return
    if(hyd%parameters%elastic_storage_active)return
+   if(hyd%parameters%active_nodes/=n.or.hyd%step_duration/=q%step_duration)return
   class default
    return
   end select
@@ -83,6 +86,7 @@ contains
      any(w%state_binding%hm1/=q%base_state%pressure_head).or. &
      any(w%state_binding%thetm1/=q%base_state%water_content))return
   if(r%top_flux/=w%state_binding%qtop.or.r%bottom_flux/=w%state_binding%qbot)return
+  if(r%top_flux/=q%boundary%top_flux.or.r%bottom_flux/=q%boundary%bottom_flux)return
   if(any(.not.ieee_is_finite(q%parameters%dz)).or.any(q%parameters%dz<=0))return
   if(any(.not.ieee_is_finite([q%base_state%pressure_head,r%candidate_state%pressure_head, &
     q%base_state%water_content,r%candidate_state%water_content,r%top_flux,r%bottom_flux, &

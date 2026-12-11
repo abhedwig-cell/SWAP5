@@ -52,6 +52,8 @@ program driver65
  q%step_duration=1e-4_real64
  open(newunit=u,file='actual-water65.txt',status='new')
  write(u,'(a)')'SCIENCE65_ACTUAL_TYPED_REFERENCE_TWO_CELL_SYNTHETIC_V1'
+ write(u,'(a,24(es46.35e4,1x))')'COEFF1 ',coeff(:,1)
+ write(u,'(a,24(es46.35e4,1x))')'COEFF2 ',coeff(:,2)
  do i=1,6
   write(stem,'(a,i0)')'step-',i
   q%boundary%top_flux=merge(-.01d0,.005d0,mod(i,2)==1)
@@ -82,7 +84,7 @@ program driver65
   write(u,'(a,3(es46.35e4,1x))')'FACE ',packet%face_kg_m2
   write(u,'(a,2(es46.35e4,1x))')'NATIVE_RATE ',w%richards%residual(1:2)
   write(u,'(a,2(es52.35e4,1x))')'LOCAL_MASS ',packet%local_mass_kg_m2
-  do j=1,5
+  do j=1,6
    badr=r;badw=w
    select case(j)
    case(1);badr%status=SW_SOLVE_FAILED;expected=WE65_ROUTE
@@ -92,10 +94,18 @@ program driver65
     badr%candidate_state%water_content(1)=badr%candidate_state%water_content(1)+1e-5
     badw%state_binding%theta=badr%candidate_state%water_content;expected=WE65_MASS
    case(5);badw%richards%residual(1)=1;expected=WE65_MASS
+   case(6)
+    badr%candidate_state%water_content=r%candidate_state%water_content+[1e-5_real64,-.5e-5_real64]
+    badw%state_binding%theta=badr%candidate_state%water_content;expected=WE65_MASS
    end select
    call observe_water_energy_packet65(q,badr,badw,refused,status)
    if(status/=expected.or.refused%ready.or.allocated(refused%face_kg_m2))error stop 'specific late refusal not enforced'
    write(u,*)'REFUSAL',j,status
+   write(u,*)'BAD_RESULT_STATUS',badr%status
+   write(u,'(a,2(es46.35e4,1x))')'BAD_H ',badr%candidate_state%pressure_head
+   write(u,'(a,2(es46.35e4,1x))')'BAD_THETA ',badr%candidate_state%water_content
+   write(u,'(a,3(es46.35e4,1x))')'BAD_KMEAN ',badw%state_binding%kmean
+   write(u,'(a,2(es46.35e4,1x))')'BAD_NATIVE_RATE ',badw%richards%residual(1:2)
    call observe_water_energy_packet65(q,r,w,retry,status)
    if(status/=0.or..not.retry%ready)error stop 'immediate valid retry refused'
    if(any(transfer(packet%face_kg_m2,[0_int64],3)/=transfer(retry%face_kg_m2,[0_int64],3)))error stop 'retry face mismatch'

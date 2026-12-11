@@ -15,6 +15,13 @@ No old standalone HeadCalc object may substitute for this different typed ABI.
 
 Observe the actual worker-owned final Kmean and head gradient. Downward interior
 flux is Kmean*gradient; top/bottom are minus the native upward-positive rates.
+For this explicit mode0/no-Picard policy conductivity is evaluated at the base
+head and held during the interval; the gradient uses the candidate head. This
+is the actual semi-implicit discrete Darcy flux, not a fully implicit endpoint
+K(H1) evaluation. Require mean method1 and refuse consistent-K/Picard/warm-guess
+routes in this first observer. Independently recompute MvG K(H0), the arithmetic
+mean and candidate gradient within1e-9 cm/day; report the K(H1) difference as a
+time-level diagnostic, not as a fabricated native nonlinear defect.
 The immutable packet contains these actual integrated fluxes in kg/m2, actual
 head without a pressure clamp, raw start/end theta, geometry, and separate
 source/sink packets. One cm of water is ten kg/m2. For every cell compute
