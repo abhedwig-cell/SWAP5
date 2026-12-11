@@ -2,13 +2,24 @@
 import argparse,hashlib,json,os,shutil,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'app/hybrid_water'))
-from fortran_build import closure
+from fortran_build import MODULE,USE,INTRINSICS
 H=lambda b:hashlib.sha256(b).hexdigest()
 
 def main(output,opt):
     def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT)
     actual=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain')
-    output.mkdir(exist_ok=False);units,_=closure('tests/nomacro_science71/surface_driver71.f90');assert len(units)==5
+    output.mkdir(exist_ok=False)
+    # The file-project helper forcibly appends external HeadCalc; this standalone
+    # physical component does not call it. Link the declared real module closure.
+    paths=['src/process/mod_phase_energy13.f90','src/process/mod_pure_water_phase31.f90',
+           'src/process/mod_open_water_phase33.f90','src/process/mod_open_water_ports71.f90',
+           'tests/nomacro_science71/surface_driver71.f90']
+    units=[ROOT/p for p in paths];provided=set()
+    for path in units:
+        text=path.read_text();imports={x.lower() for x in USE.findall(text)}-INTRINSICS
+        assert imports<=provided,('Missing prior module provider',path,imports-provided)
+        provided.update(x.lower() for x in MODULE.findall(text))
+    assert len(units)==5
     fc=Path(shutil.which('gfortran') or 'C:/msys64/ucrt64/bin/gfortran.exe').resolve()
     flags=['-'+opt,'-std=f2008','-ffree-line-length-none','-fcheck=all','-fbacktrace','-ffpe-trap=invalid,zero,overflow','-J'+str(output),'-I'+str(output)]
     models={p.relative_to(ROOT).as_posix():H(git('show',actual+':'+p.relative_to(ROOT).as_posix())) for p in units}
