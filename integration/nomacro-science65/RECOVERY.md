@@ -4,12 +4,25 @@ Workstream: nonmacro scientific qualification; root task remains active.
 Baseline and canonical branch are recorded in STATUS.json. Reconcile this exact
 branch, not the unrelated historical main branch, before admission.
 Read CONTRACT.md and EXACT_WATER_ENERGY_API_SOURCE_AUDIT_V1.json first.
-Only new65 observer/test/status paths are selected; existing source, defaults,
-owners and evidence are unchanged. Shared admission dispatch is not selected yet.
-Current phase is prospective; no65 numerical qualification is claimed.
+Only new65 observer, opt-in joint parent, test/status and own workflows are
+selected; existing source, defaults, owners and evidence are unchanged. Shared
+admission dispatch is not selected yet. No PR/canonical admission has occurred.
+The bounded water prerequisite passed actual Windows/Ubuntu O0/O2 with original
+HTTP independently read. NATIVE_WATER_CUSTODY.json locates its retained proof.
+The actual warm joint parent passed local O0/O2 full exterior/local energy,
+constitutive water and actual Darcy checks, genuine water/late heat refusals,
+complete beforeimages and exact own cold. All66 physical native frames are
+O0/O2-exact. LOCAL_JOINT_CUSTODY.json locates every original pass/refusal and
+the frozen independent reader. This remains manufactured warm N2, not a
+historical field or a default B1 repair.
 Use the shared storage lifecycle with this chat ID and registered W65 allocation.
 Reuse retained64 input/pressure and63 energy evidence at their actual actors;
 never execute their closed complete source owner at a substituted65 HEAD.
-Next safe action: bounded actual production Reference compile-closure and observer.
+Next safe action: follow selected joint native runs through terminal state,
+retain original HTTP and independently decode actual artifacts, then one
+composed science/source admission for the water prerequisite and joint phase.
+Do not rerun the closed water-only actor or project its old source owner.
 Keep three separate judgements: local residue, full energy, internal rollback.
-Only the first is selected for initial actual water-packet qualification.
+The full warm energy and own internal rollback are now selected locally and
+for affected native joint routes. Whole SWAP energy and universal crop/private
+rollback remain unqualified. SWTILL1+SWBOTB9 is never selected.
