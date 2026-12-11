@@ -56,6 +56,7 @@ program driver65
   write(stem,'(a,i0)')'step-',i
   q%boundary%top_flux=merge(-.01d0,.005d0,mod(i,2)==1)
   call solver%solve(q,w,r)
+  write(*,*)'ACTUAL_REFERENCE_RESULT',i,r%status,trim(r%diagnostics%route),r%diagnostics%headcalc_calls,r%diagnostics%nonlinear_iterations
   if(r%status/=SW_SOLVE_CONVERGED)error stop 'real Reference solve refused'
   call snapshot(trim(stem)//'-before-observer.bin',q,r,w)
   call observe_water_energy_packet65(q,r,w,packet,status)
