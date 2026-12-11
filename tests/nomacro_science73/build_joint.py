@@ -20,6 +20,9 @@ def main(output,opt,preflight=False,native_cache=False):
  assert paths==selection['actual_compile_closure'] and len(paths)==44
  source=blobs(actual,paths);models={p:H(v) for p,v in source.items()}
  if native_cache:
+  assert models==native_selection['model_source_sha256']
+  assert native_selection['material_input_sha256']==selection['material_input_sha256']
+ if native_cache:
   from tests.nomacro_science73.native_cache import NativeCompilerArchive73
   archive=NativeCompilerArchive73(opt);pin=archive.pin;prefix=''
  else:
