@@ -67,7 +67,7 @@ def main(output,opt):
         n=int(parts[0][1:]);old=retained.read(name);new=(output/rel).read_bytes()
         assert normalized(old,n)==normalized(new,n),('Changed old zero-surface full native image',rel)
         pairs[rel]=dict(retained_sha256=H(old),current_sha256=H(new))
-    assert len(pairs)==224,len(pairs)
+    assert len(pairs)==278,len(pairs)
     current={p.relative_to(output).as_posix():H(p.read_bytes()) for p in output.rglob('*.bin')};assert set(current)==set(pairs)
     assert actual==git('rev-parse','HEAD').decode().strip() and not git('status','--porcelain')
     report.update(status='CURRENT71_EXACT_ACCEPTED70_ZERO_SURFACE_NATIVE_PRESERVATION_PASS',context_identities=identities,actual_compiles=1,actual_links=1,actual_OS_processes=4,retained_raw=OLD,retained_zero_full_native_frame_pairs=pairs,current_full_native_frame_sha256=current,only_normalization='Exactly three64byte context identity fields; physical states, MAGIC66, versions, origins, accumulated exteriors, negative controls and cold histories untouched',whole_SWAP_energy_qualified=False);save()

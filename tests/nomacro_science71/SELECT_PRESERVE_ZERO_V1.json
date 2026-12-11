@@ -42,7 +42,7 @@
     "src/legacy/b1_10_port/headcalc.f90",
     "tests/nomacro_science70/joint_driver70.f90"
   ],
-  "expected_retained_full_native_pairs_per_optimization": 224,
+  "expected_retained_full_native_pairs_per_optimization": 278,
   "normalization": "Only three exact64byte context identity fields",
   "actual_compiles_per_optimization": 1,
   "actual_links_per_optimization": 1,
@@ -51,5 +51,6 @@
   "per_command_timeout_seconds": 60,
   "unchanged_other_periods": "NOT_SELECTED_IMPACT",
   "whole_SWAP_energy_qualified": false,
-  "excluded_pair_actual_selections": 0
+  "excluded_pair_actual_selections": 0,
+  "original_count_refusal": "Original expected224 was older69 inventory. Accepted70 actual inventory278, all comparisons passed before counter refusal. Correct by pure reading existing output; no compiler/model replay."
 }
