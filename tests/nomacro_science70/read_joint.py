@@ -123,7 +123,7 @@ def main(directory,output,nodes):
                 return [D(v) if quad else EX(v) for v in fields[1:]]
             assert next(lines).split()==['GRID',str(nodes)]
             profile=build.get('input_profile','zero');assert profile in ['zero','cycle']
-            assert next(lines).split()==['PROFILE',profile]
+            assert next(lines).strip()=='PROFILE'+profile
             surface=row('SURFACE',7);material=[];hyd=[]
             for j in range(1,nodes+1):
                 v=row('MATERIAL',9);assert v[0]==j;material.append(v[1:])

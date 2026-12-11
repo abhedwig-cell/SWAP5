@@ -13,7 +13,7 @@
     },
     {
       "before": "            assert next(lines).split()==['GRID',str(nodes)]",
-      "after": "            assert next(lines).split()==['GRID',str(nodes)]\n            profile=build.get('input_profile','zero');assert profile in ['zero','cycle']\n            assert next(lines).split()==['PROFILE',profile]"
+      "after": "            assert next(lines).split()==['GRID',str(nodes)]\n            profile=build.get('input_profile','zero');assert profile in ['zero','cycle']\n            assert next(lines).strip()=='PROFILE'+profile"
     },
     {
       "before": "                case=build.get('boundary_case',dict(flux_cm_day=0,heat_in_J_m2=0))\n                assert bottom_flux==case['flux_cm_day'] and bottom_heat==case['heat_in_J_m2'] and bottom_T==5",
