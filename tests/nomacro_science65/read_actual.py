@@ -13,7 +13,7 @@ def read(directory):
     assert build['status']=='PRODUCED_NOT_INDEPENDENTLY_QUALIFIED'
     source=build['actual_source'];pins={}
     for path,pin in build['input_sha256'].items():
-        canonical=subprocess.check_output(['git','show',source+':'+path],cwd=ROOT)
+        canonical=subprocess.check_output(['git','show',source+':'+path.replace('\\','/')],cwd=ROOT)
         assert pin in {H(canonical),H(canonical.replace(b'\r\n',b'\n')),H(canonical.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n'))},path
         pins[path]=dict(actual_compile_input_sha256=pin,actual_Git_source_sha256=H(canonical))
     assert H((directory/'water65.exe').read_bytes())==build['executable_sha256']
