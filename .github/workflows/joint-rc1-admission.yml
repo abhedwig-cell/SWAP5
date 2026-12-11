@@ -42,6 +42,12 @@ jobs:
             !/integration/release-consolidation01/raw/
             /integration/nomacro-coverage01/*.json
             /integration/f-ci/hupsel51-water-balance/WINDOWS.json
+            /integration/nomacro-science68/*.json
+            /integration/nomacro-energy08/*.json
+            /integration/f-ci/nomacro-complete01/*.json
+            /integration/f-ci/nomacro-complete01/*D12*.txt
+            /integration/f-ci/nomacro-complete01/CANONICAL_LEGACY_FSI35_ORIGINAL_STUB_INTERFACE_V1.f90
+            /integration/audits/FCI93_NON_M1_COMPILE_DEPENDENCIES_20261011.json
             !/reference/
             !/testbank/
       - uses: actions/setup-python@v5
