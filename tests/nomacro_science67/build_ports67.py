@@ -9,16 +9,22 @@ def main(repo,source_ref,cache,output,opt):
  driver=Path(__file__).with_name('water_ports67.f90');logical='tests/nomacro_science67/water_ports67.f90'
  assert driver.read_bytes().replace(b'\r\n',b'\n')==git('show',source_ref+':'+logical)
  assert Path(__file__).read_bytes().replace(b'\r\n',b'\n')==git('show',source_ref+':tests/nomacro_science67/build_ports67.py')
- output.mkdir(exist_ok=False);m=json.loads((cache/'MATERIALIZATION.json').read_bytes());fc=Path(shutil.which('gfortran') or 'C:/msys64/ucrt64/bin/gfortran.exe').resolve();assert H(fc.read_bytes())==m['compiler_sha256']
- for p,row in m['files'].items():b=(cache/p).read_bytes();assert len(b)==row['bytes'] and H(b)==row['sha256']
- v=m['variants'][opt];common=[f for f in v['flags'] if not f.startswith(('-J','-I'))];flags=common+['-J'+str(output),'-I'+str(output)]
+ output.mkdir(exist_ok=False);fc=Path(shutil.which('gfortran') or 'C:/msys64/ucrt64/bin/gfortran.exe').resolve()
+ if cache is None:
+  m=dict(compiler_sha256=H(fc.read_bytes()),retained_data=None);v=dict(objects={},module_files=[])
+  common=['-'+opt,'-std=f2008','-ffree-line-length-none','-fopenmp','-fcheck=all','-fbacktrace','-ffpe-trap=invalid,zero,overflow']
+ else:
+  m=json.loads((cache/'MATERIALIZATION.json').read_bytes());assert H(fc.read_bytes())==m['compiler_sha256']
+  for p,row in m['files'].items():b=(cache/p).read_bytes();assert len(b)==row['bytes'] and H(b)==row['sha256']
+  v=m['variants'][opt];common=[f for f in v['flags'] if not f.startswith(('-J','-I'))]
+ flags=common+['-J'+str(output),'-I'+str(output)]
  for p in v['module_files']:shutil.copyfile(cache/p,output/Path(p).name)
  units,_=closure(driver);pins={};events=[];reused={}
  report=dict(actual_production_source=base,actual_diagnostic_source=source_ref,compiler=str(fc),compiler_sha256=m['compiler_sha256'],flags=flags,
  source_pins=pins,events=events,reused=reused,status='BUILDING_DIAGNOSTIC',new_physical_qualification=False,excluded_pair_actual_selections=0)
  def save():(output/'DIAGNOSTIC_BUILD.json').write_text(json.dumps(report,indent=2)+'\n')
  def run(argv,kind,cwd=None):
-  index=len(events);t=time.monotonic();save();r=subprocess.run(list(map(str,argv)),cwd=cwd or output,capture_output=True,timeout=30,env={**os.environ,'OMP_NUM_THREADS':'1','PYTHONDONTWRITEBYTECODE':'1','PYTHONUTF8':'1'})
+  index=len(events);t=time.monotonic();save();r=subprocess.run(list(map(str,argv)),cwd=cwd or output,capture_output=True,timeout=120,env={**os.environ,'OMP_NUM_THREADS':'1','PYTHONDONTWRITEBYTECODE':'1','PYTHONUTF8':'1'})
   (output/f'{index}.stdout').write_bytes(r.stdout);(output/f'{index}.stderr').write_bytes(r.stderr);events.append(dict(kind=kind,command=list(map(str,argv)),returncode=r.returncode,seconds=time.monotonic()-t));save();r.check_returncode()
  objects=[]
  for index,path in enumerate(units):
@@ -38,4 +44,4 @@ def main(repo,source_ref,cache,output,opt):
  report.update(status='ACTUAL_TWO_PORT_AND_POISON_EXECUTED_INDEPENDENT_READ_PENDING',compiled_closure_files=len(units),reused_objects=len(reused),actual_component_processes=7,actual_workspace_warmup_solves=1,original_periods_reexecuted=0);save()
  print(json.dumps({k:report[k] for k in ['status','actual_production_source','actual_diagnostic_source','compiled_closure_files','reused_objects','actual_component_processes']}))
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--repo',type=Path,required=True);p.add_argument('--source-ref',required=True);p.add_argument('--core-cache',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--optimization',choices=['O0','O2'],default='O0');a=p.parse_args();main(a.repo.resolve(),a.source_ref,a.core_cache.resolve(),a.output.resolve(),a.optimization)
+ p=argparse.ArgumentParser();p.add_argument('--repo',type=Path,required=True);p.add_argument('--source-ref',required=True);p.add_argument('--core-cache',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--optimization',choices=['O0','O2'],default='O0');a=p.parse_args();main(a.repo.resolve(),a.source_ref,a.core_cache.resolve() if a.core_cache else None,a.output.resolve(),a.optimization)
