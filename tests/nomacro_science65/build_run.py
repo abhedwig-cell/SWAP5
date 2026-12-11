@@ -27,7 +27,7 @@ def main(output,opt,joint=False):
         if path in seen:return
         if path in active:raise RuntimeError(('module cycle',path))
         active.add(path)
-        for name in re.findall(r'^\s*use\s*(?:,\s*(?:non_)?intrinsic\s*::\s*|::\s*)?(\w+)',path.read_text(),re.M|re.I):
+        for name in re.findall(r'^\s*use\b\s*(?:,\s*(?:non_)?intrinsic\s*::\s*|::\s*)?(\w+)',path.read_text(),re.M|re.I):
             name=name.lower()
             if name in intrinsic:continue
             child=mapping[name]
