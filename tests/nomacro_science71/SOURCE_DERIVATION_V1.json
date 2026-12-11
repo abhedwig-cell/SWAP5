@@ -1,0 +1,55 @@
+{
+  "baseline": "392723bf2973d6a72c8fe9c3d1bf4e4621d4551e",
+  "files": {
+    "src/adapter/mod_reference_water_energy_observer66.f90": {
+      "baseline_sha256": "98f3e6f016463bd48ea6746db7e84ebec4f00216f6156fbb0512ca3b737cd91e",
+      "replacements": [
+        {
+          "before": " use mod_water_energy_observation66\n",
+          "after": " use mod_water_energy_observation66\n use mod_surface_water_observation71,only:surface_water71_t\n use mod_b110_dynamic_top_boundary_solver_adapter,only:b110_dynamic_top_boundary_solver_provider_t\n use mod_soil_water_solver_contract,only:SW_TOP_BOUNDARY_AVAILABLE,SW_TOP_BOUNDARY_REGIME_FLUX,SW_TOP_BOUNDARY_REGIME_HEAD\n use mod_reference_richards_state_binding,only:FSI_TOP_MODE_DYNAMIC_PROVIDER\n"
+        },
+        {
+          "before": " public::observe_reference_water_energy66,observe_reference_water_energy70",
+          "after": " public::observe_reference_water_energy66,observe_reference_water_energy70,observe_reference_water_energy71"
+        },
+        {
+          "before": " subroutine observe_reference_water_energy70_core(q,r,w,packet,status,allow_ports)",
+          "after": " subroutine observe_reference_water_energy71(q,r,w,packet,surface,status)\n  type(soil_water_solve_request_t),intent(in)::q\n  type(soil_water_solve_result_t),intent(in)::r\n  type(reference_richards_legacy_workspace_t),intent(in)::w\n  type(water_energy_packet66_t),intent(out)::packet\n  type(surface_water71_t),intent(out)::surface\n  integer,intent(out)::status\n  call observe_reference_water_energy70_core(q,r,w,packet,status,.true.,surface)\n end subroutine\n subroutine observe_reference_water_energy70_core(q,r,w,packet,status,allow_ports,surface71)"
+        },
+        {
+          "before": "  logical,intent(in)::allow_ports\n  type(water_energy_packet66_t)::p",
+          "after": "  logical,intent(in)::allow_ports\n  type(surface_water71_t),optional,intent(out)::surface71\n  type(surface_water71_t)::ps\n  type(water_energy_packet66_t)::p"
+        },
+        {
+          "before": "  packet=water_energy_packet66_t();status=WE66_ROUTE",
+          "after": "  packet=water_energy_packet66_t();status=WE66_ROUTE\n  if(present(surface71))surface71=surface_water71_t()"
+        },
+        {
+          "before": "  if(q%boundary%top_mode/=FSI_TOP_MODE_EXPLICIT_FLUX.or.q%boundary%bottom_mode/=2)return",
+          "after": "  if(present(surface71))then\n   if(n<2.or.q%boundary%top_mode/=FSI_TOP_MODE_DYNAMIC_PROVIDER.or.q%boundary%bottom_mode/=2)return\n   if(any(.not.ieee_is_finite([q%step_duration,q%base_state%ponding_depth])))return\n  else\n   if(q%boundary%top_mode/=FSI_TOP_MODE_EXPLICIT_FLUX.or.q%boundary%bottom_mode/=2)return\n  endif"
+        },
+        {
+          "before": "  if(.not.associated(q%evaluation%constitutive).or..not.associated(q%evaluation%source_sink).or. &\n     .not.associated(q%evaluation%top_boundary))return",
+          "after": "  if(.not.associated(q%evaluation%constitutive).or..not.associated(q%evaluation%source_sink))return\n  if(present(surface71))then\n   if(.not.associated(q%evaluation%dynamic_top_boundary))return\n  else\n   if(.not.associated(q%evaluation%top_boundary))return\n  endif"
+        },
+        {
+          "before": "  select type(top=>q%evaluation%top_boundary)\n  type is(fixed_flux_top_boundary_provider_t)\n  class default\n   return\n  end select",
+          "after": "  if(present(surface71))then\n   select type(top=>q%evaluation%dynamic_top_boundary)\n   type is(b110_dynamic_top_boundary_solver_provider_t)\n    if(.not.associated(top%geometry,q%parameters).or..not.associated(top%hydraulics))return\n    if(top%conductivity_mean_method/=1.or.top%implicit_conductivity.or.top%implicit_pond_evaporation)return\n    if(top%matrix_source_area_partition.or.top%macropore_pond_donor_active)return\n    if(any(.not.ieee_is_finite([top%step_duration,top%previous_ponding_depth])))return\n    if(top%step_duration/=q%step_duration.or.top%previous_ponding_depth/=q%base_state%ponding_depth)return\n    if(.not.ieee_is_finite(top%fixed_top_node_conductivity).or.top%fixed_top_node_conductivity<0)return\n    select type(hyd=>q%evaluation%constitutive)\n    type is(b110_default_mvg_provider_t)\n     if(.not.associated(top%hydraulics,hyd%parameters))return\n    end select\n    if(.not.w%gross_surface_sources_available)return\n    if(any(.not.ieee_is_finite([w%precipitation_rate_cm_day,w%irrigation_rate_cm_day,w%snowmelt_rate_cm_day,w%runon_rate_cm_day, &\n       top%precipitation_rate,top%irrigation_rate,top%snowmelt_rate,top%runon_rate])))return\n    if(any([w%precipitation_rate_cm_day,w%irrigation_rate_cm_day,w%snowmelt_rate_cm_day,w%runon_rate_cm_day]/= &\n       [top%precipitation_rate,top%irrigation_rate,top%snowmelt_rate,top%runon_rate]))return\n    if(any([w%irrigation_rate_cm_day,w%snowmelt_rate_cm_day,w%runon_rate_cm_day]/=0d0))return\n   class default\n    return\n   end select\n  else\n   select type(top=>q%evaluation%top_boundary)\n   type is(fixed_flux_top_boundary_provider_t)\n   class default\n    return\n   end select\n  endif"
+        },
+        {
+          "before": "  if(r%top_flux/=q%boundary%top_flux.or.r%bottom_flux/=q%boundary%bottom_flux)return",
+          "after": "  if(present(surface71))then\n   if(r%bottom_flux/=q%boundary%bottom_flux)return\n   if(w%converged_surface_result%status/=SW_TOP_BOUNDARY_AVAILABLE)return\n   if(all(w%converged_surface_result%regime/=[SW_TOP_BOUNDARY_REGIME_FLUX,SW_TOP_BOUNDARY_REGIME_HEAD]))return\n   if(.not.w%converged_surface_result%carries_surface_mass_terms.or..not.w%converged_surface_result%runoff_resolved)return\n   if(r%top_flux/=w%converged_surface_result%actual_top_flux)return\n   if(r%candidate_state%ponding_depth/=w%converged_surface_result%candidate_ponding_depth)return\n   if(r%candidate_state%ponding_depth/=w%state_binding%pond.or.q%base_state%ponding_depth/=w%state_binding%pondm1)return\n   ps%nodes=n;ps%regime=w%converged_surface_result%regime;ps%dt_day=q%step_duration\n   ps%pond0_cm=q%base_state%ponding_depth;ps%pond1_cm=r%candidate_state%ponding_depth;ps%qtop_cm_day=r%top_flux\n   ps%rain_cm_day=w%precipitation_rate_cm_day\n   ps%bare_evaporation_cm_day=w%converged_surface_result%bare_soil_evaporation\n   ps%pond_evaporation_cm_day=w%converged_surface_result%ponded_water_evaporation\n   ps%runoff_cm=w%converged_surface_result%runoff_depth\n   if(any(.not.ieee_is_finite([ps%pond0_cm,ps%pond1_cm,ps%qtop_cm_day,ps%rain_cm_day, &\n      ps%bare_evaporation_cm_day,ps%pond_evaporation_cm_day,ps%runoff_cm])))return\n   if(min(ps%pond0_cm,ps%pond1_cm,ps%rain_cm_day,ps%bare_evaporation_cm_day,ps%pond_evaporation_cm_day,ps%runoff_cm)<0)return\n  else\n   if(r%top_flux/=q%boundary%top_flux.or.r%bottom_flux/=q%boundary%bottom_flux)return\n  endif"
+        },
+        {
+          "before": "  p%ready=.true.;packet=p;status=WE66_OK",
+          "after": "  if(present(surface71))then\n   ps%pond0_kg_m2=10d0*ps%pond0_cm;ps%pond1_kg_m2=10d0*ps%pond1_cm\n   ps%rain_kg_m2=10d0*q%step_duration*ps%rain_cm_day\n   ps%bare_evaporation_kg_m2=10d0*q%step_duration*ps%bare_evaporation_cm_day\n   ps%pond_evaporation_kg_m2=10d0*q%step_duration*ps%pond_evaporation_cm_day\n   ps%runoff_kg_m2=10d0*ps%runoff_cm\n   ps%infiltration_kg_m2=p%face_kg_m2(1)+ps%bare_evaporation_kg_m2\n   if(any(.not.ieee_is_finite([ps%pond0_kg_m2,ps%pond1_kg_m2,ps%rain_kg_m2,ps%bare_evaporation_kg_m2, &\n      ps%pond_evaporation_kg_m2,ps%runoff_kg_m2,ps%infiltration_kg_m2])))return\n   if(ps%infiltration_kg_m2<0)return\n   ps%surface_mass_residual_kg_m2=10*(real(ps%pond1_cm,real128)-real(ps%pond0_cm,real128)) &\n    -10*real(q%step_duration,real128)*(real(ps%rain_cm_day,real128)-real(ps%bare_evaporation_cm_day,real128) &\n    -real(ps%pond_evaporation_cm_day,real128)+real(ps%qtop_cm_day,real128))+10*real(ps%runoff_cm,real128)\n   if(abs(ps%surface_mass_residual_kg_m2)>MASS_LIMIT)return\n   ps%ready=.true.;surface71=ps\n  endif\n  p%ready=.true.;packet=p;status=WE66_OK"
+        },
+        {
+          "before": "  if(r%top_flux/=w%state_binding%qtop.or.r%bottom_flux/=w%state_binding%qbot)return",
+          "after": "  if(present(surface71))then\n   if(any(.not.ieee_is_finite([r%top_flux,r%bottom_flux,w%state_binding%qtop,w%state_binding%qbot, &\n      r%candidate_state%ponding_depth,w%state_binding%pond,w%state_binding%pondm1, &\n      w%converged_surface_result%actual_top_flux,w%converged_surface_result%candidate_ponding_depth])))return\n  endif\n  if(r%top_flux/=w%state_binding%qtop.or.r%bottom_flux/=w%state_binding%qbot)return"
+        }
+      ]
+    }
+  },
+  "purpose": "Pure inverse of explicit dynamic-top read-only observer. Old 66/70 wrapper and actual fixed-top behavior remain byte-identical after inverse."
+}

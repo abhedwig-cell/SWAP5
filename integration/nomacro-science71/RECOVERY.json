@@ -1,7 +1,7 @@
 {
   "work_unit": "SWAP5-NOMACRO-SCIENCE71",
   "baseline": "392723bf2973d6a72c8fe9c3d1bf4e4621d4551e",
-  "status": "STANDALONE_O0_O2_SURFACE_PORT_QUALIFIED_ACTUAL_WATER_COMPOSITION_PENDING",
+  "status": "STANDALONE_QUALIFIED_DYNAMIC_SURFACE_OBSERVER_IMPLEMENTED_COMPOSITION_PENDING",
   "implemented": false,
   "tested": false,
   "qualified": false,
@@ -39,9 +39,11 @@
   "SWTILL1_with_SWBOTB9_excluded": true,
   "excluded_pair_actual_selections": 0,
   "root_task_active": true,
-  "next_safe_step": "Implement a read-only actual dynamic-top observer using existing converged_surface_result and captured gross-source fields, then bind accepted water stocks/ports to opt-in surface thermal and joint route. Preserve old 66/69/70 source inverses and full native frames; no closed owner HEAD projection.",
+  "next_safe_step": "Build a small real native dynamic-Reference water driver for N2/N4 and independently read captured pond, top face, evaporation/runoff and local residuals; observer source inverse exact to actual SCIENCE70. Then couple qualified warm surface port kernel and validate full own states.",
   "standalone_surface_component_implemented": true,
   "standalone_surface_component_qualified": true,
   "standalone_surface_component_custody": "STANDALONE_LOCAL_CUSTODY.json",
-  "actual_Richards_surface_composition_qualified": false
+  "actual_Richards_surface_composition_qualified": false,
+  "actual_dynamic_surface_observer_implemented": true,
+  "actual_dynamic_surface_observer_tested": false
 }
