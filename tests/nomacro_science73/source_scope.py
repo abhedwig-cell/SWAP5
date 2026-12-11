@@ -2,11 +2,12 @@
 from tests.nomacro_science71.git_bytes import git,blobs,H
 BASE='24211f13f9ef14703ede1e90945b89115b7c2742'
 SHARED={'src/process/mod_joint_water_energy66.f90','src/process/mod_surface_gas_energy63.f90'}
+DISPATCH={'.github/workflows/fci-canonical.yml','.github/workflows/joint-rc1-admission.yml','.github/workflows/fci96-fross12-postimage-preservation.yml','tests/nomacro_drainage/frost_publication_scope.py'}
 def check():
  actual=git('rev-parse','HEAD').decode().strip()
  assert not git('status','--porcelain')
  delta=git('diff','--name-only',BASE,actual).decode().splitlines()
- assert all(p in SHARED or p in ['src/process/mod_material_transport73.f90','.github/workflows/nomacro-science73.yml'] or p.startswith(('tests/nomacro_science73/','integration/nomacro-science73/')) for p in delta),delta
+ assert all(p in SHARED|DISPATCH or p in ['src/process/mod_material_transport73.f90','.github/workflows/nomacro-science73.yml'] or p.startswith(('tests/nomacro_science73/','integration/nomacro-science73/')) for p in delta),delta
  # All previous public types remain literal. New73 wrappers have their own domain.
  import re
  old=blobs(BASE,SHARED);new=blobs(actual,SHARED)

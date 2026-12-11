@@ -1,0 +1,125 @@
+{
+  "baseline": "24211f13f9ef14703ede1e90945b89115b7c2742",
+  "files": {
+    "src/process/mod_surface_gas_energy63.f90": {
+      "actual_sha256": "3485e8bf719bdaf11f4b315d63cff3eae27c74620f9b15bc9d6c330f52d27c00",
+      "baseline_sha256": "87a4053d18f4731f8609ed2c32e8facc5171236b8cf1e7e7ed825782f020cc8c",
+      "replacements": [
+        {
+          "actual_start": 5242,
+          "actual_end": 5286,
+          "before": "",
+          "after": " public::trial_surface_gas73_with_transport\n"
+        },
+        {
+          "actual_start": 20226,
+          "actual_end": 21016,
+          "before": " subroutine trial_surface_gas71_core(c,s,interval,water,surface,f,n,out,bottom72)\n",
+          "after": " subroutine trial_surface_gas73_with_transport(c,s,interval,water,surface,f,n,bottom72,interior_W_m2_K,out)\n  type(surface_gas63_context_t),intent(in)::c\n  type(surface_gas63_state_t),intent(in)::s\n  type(surface_gas63_interval_t),intent(in)::interval\n  type(surface_gas63_water_t),intent(in)::water\n  type(surface_water71_t),intent(in)::surface\n  type(surface_gas63_forcing_t),intent(in)::f\n  type(surface_gas63_numerics_t),intent(in)::n\n  type(bottom_thermal_contact72_t),intent(in)::bottom72\n  real(real64),intent(in)::interior_W_m2_K(:)\n  type(surface_gas63_trial_t),intent(out)::out\n  call trial_surface_gas71_core(c,s,interval,water,surface,f,n,out,bottom72,interior_W_m2_K)\n end subroutine\n subroutine trial_surface_gas71_core(c,s,interval,water,surface,f,n,out,bottom72,interior73)\n"
+        },
+        {
+          "actual_start": 21459,
+          "actual_end": 21509,
+          "before": "",
+          "after": "  real(real64),optional,intent(in)::interior73(:)\n"
+        },
+        {
+          "actual_start": 24661,
+          "actual_end": 24766,
+          "before": "  call trial_surface_gas63_impl(c,s,interval,water,active,n,out,.false.,0d0,surface,bottom72)\n",
+          "after": "  call trial_surface_gas63_impl(c,s,interval,water,active,n,out,.false.,0d0,surface,bottom72,interior73)\n"
+        },
+        {
+          "actual_start": 24782,
+          "actual_end": 24895,
+          "before": " subroutine trial_surface_gas63_impl(c,s,interval,water,f,n,out,use_guess,guess_C,surface71,bottom72)\n",
+          "after": " subroutine trial_surface_gas63_impl(c,s,interval,water,f,n,out,use_guess,guess_C,surface71,bottom72,interior73)\n"
+        },
+        {
+          "actual_start": 25416,
+          "actual_end": 25466,
+          "before": "",
+          "after": "  real(real64),optional,intent(in)::interior73(:)\n"
+        },
+        {
+          "actual_start": 26901,
+          "actual_end": 27301,
+          "before": "",
+          "after": "  if(present(interior73))then\n   if(.not.present(surface71).or..not.present(bottom72))return\n   if(size(interior73)/=c%ncells-1)return\n   if(any(.not.ieee_is_finite(interior73)))return\n   if(any(interior73<=0))return\n   if(any(real(interior73,real128)* &\n    (real(interval%t1,real128)-real(interval%t0,real128))*real(c%p%seconds_per_time_unit,real128)> &\n    real(huge(1d0),real128)))return\n  endif\n"
+        },
+        {
+          "actual_start": 35035,
+          "actual_end": 35117,
+          "before": "",
+          "after": "   if(present(interior73))sf%conductance=real(real(interior73,real128)*dt,real64)\n"
+        }
+      ]
+    },
+    "src/process/mod_joint_water_energy66.f90": {
+      "actual_sha256": "7694cc0807a896897b864e2a5d06b4e816599acf2ad2f65540544333c887545d",
+      "baseline_sha256": "4add5b63ecf86f782e047e8065fdbdb40dec3e7782e3650b07ed9c2f0705785e",
+      "replacements": [
+        {
+          "actual_start": 1065,
+          "actual_end": 1095,
+          "before": "",
+          "after": " use mod_material_transport73\n"
+        },
+        {
+          "actual_start": 3779,
+          "actual_end": 4497,
+          "before": "",
+          "after": " type,public::joint73_context_t\n  private\n  logical::ready=.false.\n  type(joint66_context_t)::child\n  type(material_transport73_t)::material\n  integer(int64),allocatable::material_image(:)\n end type\n type,public::joint73_state_t\n  private\n  type(joint66_state_t)::child\n  integer(int64),allocatable::material_image(:)\n end type\n type,public::joint73_trial_t\n  private\n  type(joint66_trial_t)::child\n  type(material_transport73_observation_t)::material\n  integer(int64),allocatable::material_image(:)\n end type\n public::create_joint73,seed_joint73,trial_joint73,commit_joint73,inspect_joint73,inspect_trial_joint73\n public::export_joint73,import_joint73,joint73_words,inspect_joint73_surface,observe_joint73_heat_trial\n"
+        },
+        {
+          "actual_start": 4846,
+          "actual_end": 12692,
+          "before": "",
+          "after": " logical function same_material73(c,s)result(ok)\n  type(joint73_context_t),intent(in)::c\n  type(joint73_state_t),intent(in)::s\n  ok=.false.\n  if(.not.c%ready.or..not.allocated(s%material_image))return\n  if(size(s%material_image)/=size(c%material_image))return\n  ok=all(s%material_image==c%material_image)\n end function\n subroutine create_joint73(geometry,hydraulic,head,pond,gwl,material,initial,identity,thermal_id,soil_id,surface,transport,c,status)\n  type(soil_water_parameter_set_t),intent(in)::geometry\n  type(b110_default_mvg_parameters_t),intent(in)::hydraulic\n  real(real64),intent(in)::head(:),pond,gwl\n  type(surface_gas63_parameters_t),intent(in)::material\n  type(surface_gas63_initial_t),intent(in)::initial\n  character(*),intent(in)::identity,thermal_id,soil_id\n  type(joint71_surface_parameters_t),intent(in)::surface\n  type(material_transport73_t),intent(in)::transport\n  type(joint73_context_t),intent(out)::c\n  integer,intent(out)::status\n  type(joint73_context_t)::v\n  character(64)::material_id\n  real(real64),allocatable::dz(:),distance(:),phi(:),solid(:)\n  real(real128)::expected,bound\n  integer::k,j\n  status=J66_INPUT\n  call inspect_material_transport73(transport,material_id,dz,distance,phi,solid,k)\n  if(k/=MT73_OK)return\n  if(.not.allocated(geometry%dz).or..not.allocated(geometry%node_distance))return\n  if(size(dz)/=geometry%active_nodes.or.size(geometry%dz)/=size(dz))return\n  if(size(geometry%node_distance)/=size(distance))return\n  if(any(dz/=geometry%dz).or.any(distance/=geometry%node_distance))return\n  if(.not.allocated(material%soil%material))return\n  if(size(material%soil%material)/=size(dz))return\n  bound=0\n  do j=1,size(dz)\n   associate(m=>material%soil%material(j))\n    if(m%soil%theta_s/=phi(j))return\n    if(m%soil%water_cp/=4180d0.or.m%gas_density/=1.2d0.or.m%gas_cp/=1010d0)return\n    if(.not.ieee_is_finite(m%soil%background_capacity))return\n    if(.not.ieee_is_finite(m%soil%tmin).or..not.ieee_is_finite(m%soil%tmax))return\n    expected=real(solid(j),real128)*real(dz(j),real128)*10000\n    bound=bound+abs(expected-real(m%soil%background_capacity,real128))* &\n     max(abs(real(m%soil%tmin,real128)),abs(real(m%soil%tmax,real128)))\n   end associate\n  enddo\n  if(bound>EL/64)return\n  call create_joint71(geometry,hydraulic,head,pond,gwl,material,initial,identity,thermal_id,soil_id,surface,v%child,k)\n  if(k/=J66_OK)return\n  v%material=transport\n  call material_transport73_image(transport,v%material_image,k);if(k/=MT73_OK)return\n  v%ready=.true.;c=v;status=J66_OK\n end subroutine\n subroutine seed_joint73(c,s,status)\n  type(joint73_context_t),intent(in)::c\n  type(joint73_state_t),intent(out)::s\n  integer,intent(out)::status\n  status=J66_STATE;if(.not.c%ready)return\n  call seed_joint66(c%child,s%child,status)\n  if(status==J66_OK)s%material_image=c%material_image\n end subroutine\n subroutine trial_joint73(c,s,dt,f,n,bottom_flux_cm_day,ports,surface,reservoir_temperature_C,out)\n  type(joint73_context_t),target,intent(in)::c\n  type(joint73_state_t),intent(in)::s\n  real(real64),intent(in)::dt,bottom_flux_cm_day,reservoir_temperature_C\n  type(surface_gas63_forcing_t),intent(in)::f\n  type(joint66_numerics_t),intent(in)::n\n  type(joint70_water_ports_t),intent(in)::ports\n  type(joint71_surface_forcing_t),intent(in)::surface\n  type(joint73_trial_t),intent(out)::out\n  type(bottom_thermal_contact72_t)::bottom\n  out=joint73_trial_t();out%child%observation%status=J66_INPUT\n  if(.not.same_material73(c,s).or..not.ieee_is_finite(reservoir_temperature_C))return\n  out%material_image=c%material_image\n  bottom%known=.true.;bottom%owner='IMMUTABLE_MATERIAL73_ACTUAL_REFERENCE_MIDPOINT_ROBIN'\n  bottom%reservoir_temperature_C=reservoir_temperature_C\n  call trial_joint71_core(c%child,s%child,dt,f,n,bottom_flux_cm_day,ports,surface,out%child,bottom,c%material,out%material)\n end subroutine\n subroutine commit_joint73(c,s,trial,status)\n  type(joint73_context_t),intent(in)::c\n  type(joint73_state_t),intent(inout)::s\n  type(joint73_trial_t),intent(in)::trial\n  integer,intent(out)::status\n  character(64)::identity\n  real(real64),allocatable::dz(:),distance(:),phi(:),solid(:)\n  integer::k\n  status=J66_STATE;if(.not.same_material73(c,s))return\n  if(.not.allocated(trial%material_image))return\n  if(size(trial%material_image)/=size(c%material_image))return\n  if(any(trial%material_image/=c%material_image))return\n  if(.not.trial%material%available.or.trial%material%status/=MT73_OK)return\n  call inspect_material_transport73(c%material,identity,dz,distance,phi,solid,k)\n  if(k/=MT73_OK.or.trial%material%material_identity/=identity)return\n  call commit_joint66(c%child,s%child,trial%child,status)\n end subroutine\n integer function joint73_words(c)result(n)\n  type(joint73_context_t),intent(in)::c\n  n=0;if(c%ready)n=4+size(c%material_image)+joint66_words(c%child)\n end function\n subroutine export_joint73(c,s,words,status)\n  type(joint73_context_t),intent(in)::c\n  type(joint73_state_t),intent(in)::s\n  integer(int64),allocatable,intent(out)::words(:)\n  integer,intent(out)::status\n  integer(int64),allocatable::child(:)\n  integer::k,m\n  status=J66_NATIVE;if(.not.same_material73(c,s))return\n  call export_joint66(c%child,s%child,child,k);if(k/=J66_OK)return\n  m=size(c%material_image);allocate(words(4+m+size(child)))\n  words(1:4)=[int(z'53354A5745303733',int64),1_int64,int(m,int64),int(size(child),int64)]\n  words(5:4+m)=c%material_image;words(5+m:)=child;status=J66_OK\n end subroutine\n subroutine import_joint73(c,words,s,status)\n  type(joint73_context_t),intent(in)::c\n  integer(int64),intent(in)::words(:)\n  type(joint73_state_t),intent(inout)::s\n  integer,intent(out)::status\n  integer::m,k\n  type(joint73_state_t)::v\n  status=J66_NATIVE;if(.not.c%ready)return\n  if(size(words)/=joint73_words(c))return\n  m=size(c%material_image)\n  if(any(words(1:4)/=[int(z'53354A5745303733',int64),1_int64,int(m,int64),int(joint66_words(c%child),int64)]))return\n  if(any(words(5:4+m)/=c%material_image))return\n  v=s;call import_joint66(c%child,words(5+m:),v%child,k);if(k/=J66_OK)return\n  v%material_image=c%material_image;s=v;status=J66_OK\n end subroutine\n subroutine inspect_joint73(c,s,ready,generation,time,head,theta,temperature,origin,exterior)\n  type(joint73_context_t),intent(in)::c\n  type(joint73_state_t),intent(in)::s\n  logical,intent(out)::ready\n  integer(int64),intent(out)::generation\n  real(real64),intent(out)::time\n  real(real64),allocatable,intent(out)::head(:),theta(:),temperature(:)\n  real(real128),intent(out)::origin(3),exterior(3)\n  ready=.false.;generation=0;time=0;origin=0;exterior=0\n  if(.not.same_material73(c,s))return\n  call inspect_joint66(c%child,s%child,ready,generation,time,head,theta,temperature,origin,exterior)\n end subroutine\n subroutine inspect_trial_joint73(trial,observation,candidate,material)\n  type(joint73_trial_t),intent(in)::trial\n  type(joint66_observation_t),intent(out)::observation\n  type(joint73_state_t),intent(out)::candidate\n  type(material_transport73_observation_t),optional,intent(out)::material\n  call inspect_trial_joint66(trial%child,observation,candidate%child)\n  if(allocated(trial%material_image))candidate%material_image=trial%material_image\n  if(present(material))material=trial%material\n end subroutine\n subroutine inspect_joint73_surface(c,s,surface,status)\n  type(joint73_context_t),intent(in)::c\n  type(joint73_state_t),intent(in)::s\n  type(open_water33_state_t),intent(out)::surface\n  integer,intent(out)::status\n  status=J66_STATE;surface=open_water33_state_t()\n  if(.not.same_material73(c,s))return\n  call inspect_joint71_surface(c%child,s%child,surface,status)\n end subroutine\n subroutine observe_joint73_heat_trial(trial,child,status)\n  type(joint73_trial_t),intent(in)::trial\n  type(surface_gas63_trial_t),intent(out)::child\n  integer,intent(out)::status\n  call observe_joint66_heat_trial(trial%child,child,status)\n end subroutine\n"
+        },
+        {
+          "actual_start": 27163,
+          "actual_end": 27277,
+          "before": " subroutine trial_joint71_core(c,s,dt,f,n,bottom_flux_cm_day,ports,surface,out,bottom72)\n",
+          "after": " subroutine trial_joint71_core(c,s,dt,f,n,bottom_flux_cm_day,ports,surface,out,bottom72,material73,observation73)\n"
+        },
+        {
+          "actual_start": 27706,
+          "actual_end": 27848,
+          "before": "",
+          "after": "  type(material_transport73_t),optional,intent(in)::material73\n  type(material_transport73_observation_t),optional,intent(out)::observation73\n"
+        },
+        {
+          "actual_start": 28652,
+          "actual_end": 28766,
+          "before": "  call trial_joint69_core(c,s,dt,active,n,bottom_flux_cm_day,out,ports,surface,bottom72)\n",
+          "after": "  call trial_joint69_core(c,s,dt,active,n,bottom_flux_cm_day,out,ports,surface,bottom72,material73,observation73)\n"
+        },
+        {
+          "actual_start": 29388,
+          "actual_end": 29504,
+          "before": " subroutine trial_joint69_core(c,s,dt,f,n,bottom_flux_cm_day,out,ports,surface71,bottom72)\n",
+          "after": " subroutine trial_joint69_core(c,s,dt,f,n,bottom_flux_cm_day,out,ports,surface71,bottom72,material73,observation73)\n"
+        },
+        {
+          "actual_start": 29953,
+          "actual_end": 30203,
+          "before": "",
+          "after": "  type(material_transport73_t),optional,intent(in)::material73\n  type(material_transport73_observation_t),optional,intent(out)::observation73\n  type(material_transport73_observation_t)::transport73\n  type(bottom_thermal_contact72_t)::active_bottom73\n"
+        },
+        {
+          "actual_start": 35304,
+          "actual_end": 35763,
+          "before": "",
+          "after": "  if(present(material73))then\n   if(.not.present(surface71).or..not.present(bottom72))return\n   call query_material_transport73(material73,packet%theta_start,packet%theta_end,actual_dt,transport73)\n   if(present(observation73))observation73=transport73\n   out%observation%status=J66_BINDING\n   if(.not.transport73%available.or.transport73%status/=MT73_OK)return\n   active_bottom73=bottom72;active_bottom73%conductance_J_m2_K=transport73%bottom_J_m2_K\n  endif\n"
+        },
+        {
+          "actual_start": 36444,
+          "actual_end": 36691,
+          "before": "   if(present(bottom72))then\n",
+          "after": "   if(present(material73))then\n    call trial_surface_gas73_with_transport(c%thermal,s%thermal,interval,water,surface_water,actual_forcing,n%heat, &\n     active_bottom73,transport73%interior_W_m2_K,out%heat_trial)\n   elseif(present(bottom72))then\n"
+        }
+      ]
+    }
+  }
+}
