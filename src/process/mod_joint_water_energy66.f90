@@ -62,6 +62,7 @@ module mod_joint_water_energy66
   type(surface_gas63_trial_t)::heat_trial
  end type
  public::create_joint66,seed_joint66,trial_joint66,commit_joint66,inspect_joint66,inspect_trial_joint66
+ public::trial_joint69_with_bottom
  public::export_joint66,import_joint66,joint66_words,observe_joint66_heat_trial
 contains
  logical function hex(s)result(ok)
@@ -238,6 +239,24 @@ contains
   type(surface_gas63_forcing_t),intent(in)::f
   type(joint66_numerics_t),intent(in)::n
   type(joint66_trial_t),intent(out)::out
+  call trial_joint69_core(c,s,dt,f,n,0d0,out)
+ end subroutine
+ subroutine trial_joint69_with_bottom(c,s,dt,f,n,bottom_flux_cm_day,out)
+  type(joint66_context_t),target,intent(in)::c
+  type(joint66_state_t),intent(in)::s
+  real(real64),intent(in)::dt,bottom_flux_cm_day
+  type(surface_gas63_forcing_t),intent(in)::f
+  type(joint66_numerics_t),intent(in)::n
+  type(joint66_trial_t),intent(out)::out
+  call trial_joint69_core(c,s,dt,f,n,bottom_flux_cm_day,out)
+ end subroutine
+ subroutine trial_joint69_core(c,s,dt,f,n,bottom_flux_cm_day,out)
+  type(joint66_context_t),target,intent(in)::c
+  type(joint66_state_t),intent(in)::s
+  real(real64),intent(in)::dt,bottom_flux_cm_day
+  type(surface_gas63_forcing_t),intent(in)::f
+  type(joint66_numerics_t),intent(in)::n
+  type(joint66_trial_t),intent(out)::out
   type(joint66_state_t)::v
   type(soil_water_solve_request_t)::q
   type(soil_water_solve_result_t)::r
@@ -258,6 +277,7 @@ contains
   if(.not.valid(c,s))return
   allocate(out%observation%water_inventory_difference(c%n));out%observation%water_inventory_difference=0
   out%observation%status=J66_INPUT
+  if(.not.ieee_is_finite(bottom_flux_cm_day))return
   if(.not.ieee_is_finite(dt).or.dt<=0.or.dt>1.or.s%time+dt<=s%time)return
   actual_dt=(s%time+dt)-s%time
   if(any(.not.ieee_is_finite([f%rain,f%rain_temperature])).or.f%rain>10)return
@@ -266,7 +286,7 @@ contains
   q%parameters=>c%geometry;q%base_state%active_nodes=c%n;q%base_state%pressure_head=s%head;q%base_state%water_content=s%theta
   q%base_state%ponding_depth=s%pond;q%base_state%groundwater_level=s%gwl
   q%boundary%top_mode=FSI_TOP_MODE_EXPLICIT_FLUX;q%boundary%bottom_mode=2
-  q%boundary%top_flux=-f%rain/(10d0*actual_dt);q%boundary%bottom_flux=0
+  q%boundary%top_flux=-f%rain/(10d0*actual_dt);q%boundary%bottom_flux=bottom_flux_cm_day
   q%physical%macropore_active=.false.;q%numerical=n%water;q%step_duration=actual_dt
   call bind_b110_default_mvg_provider(hyd,c%hydraulic,actual_dt)
   drain=0;irrigation=0;root=0;call bind_b110_source_sink_provider(sources,drain,irrigation,root)
