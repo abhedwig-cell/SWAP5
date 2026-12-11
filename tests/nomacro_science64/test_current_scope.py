@@ -20,4 +20,5 @@ refuses(bad,lambda n:body if n==path else blob('HEAD',n))
 path='app/soil_energy64/input_receipt.py';original=blob('HEAD',path);needle=b'tuple(h/100.0 for h in head)';assert original.count(needle)==1
 body=original.replace(needle,b'tuple(0.0 for h in head)',1);oid=hashlib.sha1(b'blob '+str(len(body)).encode()+b'\0'+body).hexdigest();bad=dict(current);bad[path]=current[path].rsplit(' ',1)[0]+' '+oid
 refuses(bad,lambda n:body if n==path else blob('HEAD',n))
-print('CURRENT64_ALL_OLD_SOURCE_SHARED_HOOK_AND_SEVEN_REAL_DRIFT_REFUSALS_PASS')
+path='.github/workflows/fci96-fross12-postimage-preservation.yml';refuses(current,lambda n:blob('HEAD',n)+(b'\nUNDECLARED_FROSS_OWNER_BODY_CHANGE\n'if n==path else b''))
+print('CURRENT64_ALL_OLD_SOURCE_SHARED_HOOK_AND_EIGHT_REAL_DRIFT_REFUSALS_PASS')

@@ -1,6 +1,6 @@
 {
   "baseline": "347b451b6a4c14ece5ad341e80a1d0c209211180",
-  "scope": "New pure immutable warm hydraulic/thermal input boundary preserving actual original H, including positive pressure. Two current Python host checks reuse four original native input contexts; no new physical numerical model, default activation or active pressure/freezing qualification. Three inverse-exact shared dispatch additions; all old app/SRC/owners literal.",
+  "scope": "New pure immutable warm hydraulic/thermal input boundary preserving actual original H, including positive pressure. Two current Python host checks reuse four original native input contexts; no new physical numerical model, default activation or active pressure/freezing qualification. Four inverse-exact shared dispatch additions, including owning F-CI96 impact routing; all old app/SRC/owners literal.",
   "shared_inverse_insertions": {
     ".github/workflows/fci-canonical.yml": [
       "if [[ -f tests/nomacro_science64/verify.py ]]; then\n            mkdir -p \"$RUNNER_TEMP/modular-feedback\"\n            python3 -B tests/nomacro_science64/verify.py --output \"$RUNNER_TEMP/modular-feedback/nomacro-science64.json\"\n          el",
@@ -11,6 +11,9 @@
     ],
     ".github/workflows/joint-rc1-admission.yml": [
       "if Path('tests/nomacro_science64/verify.py').is_file():\n              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science64/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science64/verify.py','--output',str(out/'RESULT.json')]]\n          el"
+    ],
+    ".github/workflows/fci96-fross12-postimage-preservation.yml": [
+      "if [[ -f tests/nomacro_science64/verify.py ]]; then\n            python3 -B tests/nomacro_science64/unchanged_fross.py --output \"$RUNNER_TEMP/science64-fross-source.json\"\n          el"
     ]
   },
   "immutable_native_scientific_actor": "f3bdda1c922ce5c197bb7526b081f128a6e620cd",
@@ -67,5 +70,6 @@
     "tests/nomacro_science64/PROSPECTIVE_NATIVE_INPUT_SELECTION_V1.json": "bf942595cab86692f7ab18fd27ace19a69d6e6582aa8deea23e955de012024ee",
     "tests/nomacro_science64/native_input_run.py": "8541aab28929e942e0f93fbba9b5a0af67e130d558f4426b906bb8e7710e329c",
     "tests/nomacro_science64/validate_input_boundary.py": "a6692e1df94be9607a66839c005af2628fd9f7abb9ed5d66ebeb1364b389d98d"
-  }
+  },
+  "F_CI96_current_role": "Strict actual current source preservation with prior genuine terminal F-CI96 at unchanged complete numerical surface. Numerical campaign NOT_SELECTED_IMPACT; no new FROSS physical PASS."
 }

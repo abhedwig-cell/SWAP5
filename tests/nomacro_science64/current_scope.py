@@ -23,7 +23,7 @@ def validate(current,read):
  assert {'app/soil_energy64/input_receipt.py'}.issubset(added)
  for path,pin in contract['immutable_current_native_dependencies'].items():
   b=read(path);oid=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest();assert hashlib.sha256(b).hexdigest()==pin and current[path].rsplit(' ',1)[1]==oid,('Changed actual native input dependency',path)
- return dict(preserved_old_entries=len(old),new_paths=added,all_old_physics_app_and_closed_owners_literal_after_three_dispatch_inverses=True,no_new_old_source_query_or_numeric_body_change=True,shared_dispatch_inverse_exact=True)
+ return dict(preserved_old_entries=len(old),new_paths=added,all_old_physics_app_and_closed_owners_literal_after_four_dispatch_inverses=True,no_new_old_source_query_or_numeric_body_change=True,shared_dispatch_inverse_exact=True)
 def check():
  if os.environ.get('GITHUB_ACTIONS')=='true':
   missing=[p for p in PINS if subprocess.run(['git','cat-file','-e',p+'^{commit}'],cwd=ROOT,env={**os.environ,'GIT_NO_LAZY_FETCH':'1'},capture_output=True).returncode]
