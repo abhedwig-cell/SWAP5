@@ -31,7 +31,7 @@
         },
         {
           "before": "  select type(top=>q%evaluation%top_boundary)",
-          "after": "  if(associated(q%evaluation%root_sink))then\n   select type(root=>q%evaluation%root_sink)\n   type is(b110_root_sink_provider_t)\n    if(root%active_nodes/=n.or..not.associated(root%root_extraction_sink))return\n    if(size(root%root_extraction_sink)/=n)return\n   class default\n    return\n   end select\n  endif\n  select type(top=>q%evaluation%top_boundary)"
+          "after": "  if(associated(q%evaluation%root_sink))then\n   select type(root=>q%evaluation%root_sink)\n   type is(b110_root_sink_provider_t)\n    if(root%active_nodes/=n.or..not.associated(root%root_extraction_sink))return\n    if(size(root%root_extraction_sink)/=n)return\n    if(any(.not.ieee_is_finite(root%root_extraction_sink)))return\n    if(any(root%root_extraction_sink<0d0))return\n   class default\n    return\n   end select\n  endif\n  select type(top=>q%evaluation%top_boundary)"
         },
         {
           "before": "  if(any(w%richards%source(1:n)/=0d0).or.any(w%richards%sink(1:n)/=0d0))return",

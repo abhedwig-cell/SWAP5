@@ -77,6 +77,8 @@ contains
    type is(b110_root_sink_provider_t)
     if(root%active_nodes/=n.or..not.associated(root%root_extraction_sink))return
     if(size(root%root_extraction_sink)/=n)return
+    if(any(.not.ieee_is_finite(root%root_extraction_sink)))return
+    if(any(root%root_extraction_sink<0d0))return
    class default
     return
    end select
