@@ -14,7 +14,7 @@
   "actual_pressure_read_not_mass_inversion": true,
   "pressure_at_internal_E52_intervals": "UNKNOWN_NOT_CAPTURED_BY_THIS_BOUNDARY_READ",
   "source_gap": "Admitted57 explicitly refuses positive psi0; original boundary H includes12 positive cells. Never pass actual positive head through an undeclared zero/negative clamp, call the zero saturated reference actual measured pressure, or inherit63 PASS as pressure feedback.",
-  "next_safe_step": "Review the actual accepted freezing/pressure thermodynamic derivation and original native hydraulic state inventory. Declare a pressure-aware coupling/model boundary and complete mutable-state staging before any producer change or selected original-water run.",
+  "next_safe_step": "Implement and validate the declared immutable warm original hydraulic/thermal input boundary against retained native bytes; no active freezing or general pressure model selected. Independently audit legacy mutable state before any new hydraulic trial coupling.",
   "production_B1_repair_selected": false,
   "original_B1_heat_defect_established": false,
   "practical_release_core_blockers": [],
@@ -69,5 +69,17 @@
   "physical_resource": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science64-original-water-energy-coupling-audit-v1",
   "old63_temporaries_deleted_after_285_exact_file_Git_preflight": true,
   "retained_original_native_locator": "Read INDEX and each actual Git part, verify whole SHA/CRC, original_HTTP body SHA/CRC, then exact sequential result.end records; pressure record3 is tied to actual original SWAP/swapoutput.f90 writer. No downloaded binaries executed.",
-  "unknown_historical_inputs_not_replaced": true
+  "unknown_historical_inputs_not_replaced": true,
+  "primary_source_custody": {
+    "data": "e44a04c9d0738aa0e9d7217a973abb5f48daf5d5",
+    "ref": "refs/heads/codex/nomacro-science64-primary-thermodynamic-source-data",
+    "path": "integration/nomacro-science64/REFERENCES/tc-5-469-2011.pdf",
+    "bytes": 1862597,
+    "sha256": "cf752bec3ce4fd1efbe3de129c16d027564c70239a9ea9d9b2761a2ffe822540",
+    "all_actual_Git_bytes_read_back": true,
+    "source_url": "https://tc.copernicus.org/articles/5/469/2011/tc-5-469-2011.pdf",
+    "original_scientific_reference_not_new_model_qualification": true
+  },
+  "primary_thermodynamic_review": "PRIMARY_THERMODYNAMIC_REVIEW_V1.json",
+  "prospective_input_boundary": "PROSPECTIVE_INPUT_BOUNDARY_V1.json"
 }
