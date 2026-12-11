@@ -42,8 +42,8 @@ def verified_successor(prior):
  assert [Path(value).as_posix() for value in messages.getvalue().splitlines()]==prior['actual_transitive_closure']
  for name,pin in current['FSI35_source_inventory'].items():
   if name==PATH:
-   restored_oid=git('hash-object','--stdin',body=registered_headcalc) if False else hashlib.sha1(b'blob '+str(len(registered_headcalc)).encode()+b'\0'+registered_headcalc).hexdigest().encode()
-   assert restored_oid.decode().strip()==pin==git('rev-parse',current['predecessor']+':'+name).decode().strip()
+   restored_oid=hashlib.sha1(b'blob '+str(len(registered_headcalc)).encode()+b'\0'+registered_headcalc).hexdigest()
+   assert restored_oid==pin==git('rev-parse',current['predecessor']+':'+name).decode().strip()
   else:assert git('rev-parse','HEAD:'+name).decode().strip()==pin==git('rev-parse',current['predecessor']+':'+name).decode().strip()
  assert len(current['FSI35_source_inventory'])==29
  assert not q['production_source_files_changed_by_this_work_unit'] and not q['global_DATAQUAL12_waiver'] and not q['native_oracles_already_passed']
