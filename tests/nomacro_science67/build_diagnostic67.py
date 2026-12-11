@@ -7,8 +7,8 @@ def main(repo,source_ref,cache,output,opt):
  def git(*a):return subprocess.check_output(['git',*a],cwd=repo)
  base=git('rev-parse','HEAD').decode().strip();assert base==git('rev-parse',source_ref).decode().strip() and not git('status','--porcelain')
  driver=Path(__file__).with_name('water_diagnostic67.f90');logical='tests/nomacro_science67/water_diagnostic67.f90'
- assert driver.read_bytes()==git('show',source_ref+':'+logical)
- assert Path(__file__).read_bytes()==git('show',source_ref+':tests/nomacro_science67/build_diagnostic67.py')
+ assert driver.read_bytes().replace(b'\r\n',b'\n')==git('show',source_ref+':'+logical)
+ assert Path(__file__).read_bytes().replace(b'\r\n',b'\n')==git('show',source_ref+':tests/nomacro_science67/build_diagnostic67.py')
  output.mkdir(exist_ok=False);m=json.loads((cache/'MATERIALIZATION.json').read_bytes());fc=Path(shutil.which('gfortran') or 'C:/msys64/ucrt64/bin/gfortran.exe').resolve();assert H(fc.read_bytes())==m['compiler_sha256']
  for p,row in m['files'].items():b=(cache/p).read_bytes();assert len(b)==row['bytes'] and H(b)==row['sha256']
  v=m['variants'][opt];common=[f for f in v['flags'] if not f.startswith(('-J','-I'))];flags=common+['-J'+str(output),'-I'+str(output)]

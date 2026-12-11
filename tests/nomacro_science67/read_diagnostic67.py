@@ -5,7 +5,7 @@ from pathlib import Path
 H=lambda b:hashlib.sha256(b).hexdigest();EX=lambda v:D.from_float(float(v))
 def main(repo,directory,reader_ref,output):
  def git(*a):return subprocess.check_output(['git',*a],cwd=repo)
- assert Path(__file__).read_bytes()==git('show',reader_ref+':tests/nomacro_science67/read_diagnostic67.py')
+ assert Path(__file__).read_bytes().replace(b'\r\n',b'\n')==git('show',reader_ref+':tests/nomacro_science67/read_diagnostic67.py')
  build=json.loads((directory/'DIAGNOSTIC_BUILD.json').read_bytes());base=build['actual_production_source'];assert base==build['actual_diagnostic_source']
  assert build['status']=='ACTUAL_CORRECTED_SOURCE_N1_N2_DIAGNOSTIC_EXECUTED_INDEPENDENT_READ_PENDING' and build['actual_component_processes']==3
  assert all(e['returncode']==0 for e in build['events']) and H((directory/'water67.exe').read_bytes())==build['executable_sha256']
