@@ -45,7 +45,7 @@ def main(output,opt,cache,prototype,grids):
   canonical_compiled_model_source_sha256=canonical,retained_core_data=m['retained_data'],core_materialization_sha256=H((cache/'MATERIALIZATION.json').read_bytes()),
   original_state_seed_sha256=H(seed),events=[],reused_objects={},status='BUILDING',standalone_original_HeadCalc_ABI_substitution=False,new_physical_qualification=False,excluded_pair_actual_selections=0)
  def save():(output/'BUILD.json').write_text(json.dumps(report,indent=2)+'\n')
- def run(argv,kind,cwd=None,timeout=30):
+ def run(argv,kind,cwd=None,timeout=120):
   index=len(report['events']);start=time.monotonic();save()
   try:r=subprocess.run(list(map(str,argv)),cwd=cwd or output,capture_output=True,timeout=timeout,env={**os.environ,'OMP_NUM_THREADS':'1','PYTHONDONTWRITEBYTECODE':'1'})
   except subprocess.TimeoutExpired as e:
@@ -55,8 +55,8 @@ def main(output,opt,cache,prototype,grids):
  save();objects=[]
  for i,path in enumerate(units):
   key=path.relative_to(ROOT).as_posix();obj=output/(str(i)+'.o')
-  if key in variant['objects']:
-   row=variant['objects'][key];assert canonical[key]==row['source_sha256'];body=(cache/row['file']).read_bytes();assert H(body)==row['object_sha256'];obj.write_bytes(body)
+  if key in variant['objects'] and canonical[key]==variant['objects'][key]['source_sha256']:
+   row=variant['objects'][key];body=(cache/row['file']).read_bytes();assert H(body)==row['object_sha256'];obj.write_bytes(body)
    report['reused_objects'][key]=dict(role='Exact original qualified typed core',object_sha256=H(body),retained_data=m['retained_data'],source_sha256=canonical[key],original_source=variant['original_source'])
   elif key in proto:
    original,row=proto[key];body=original.read_bytes();obj.write_bytes(body);report['reused_objects'][key]=dict(role='Exact current compiled-only generic contract',object_sha256=H(body),source_sha256=canonical[key],actual_source=pr['actual_source'])

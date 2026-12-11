@@ -43,6 +43,8 @@ module mod_joint_water_energy66
  type,public::joint66_numerics_t
   type(soil_water_numerical_config_t)::water
   type(surface_gas63_numerics_t)::heat
+  logical::surface_guess_available=.false.
+  real(real64)::surface_guess_C=0
  end type
  type,public::joint66_observation_t
   logical::available=.false.
@@ -280,7 +282,11 @@ contains
   water%known=.true.;water%liquid_only_known=.true.;water%owner='ACTUAL_REFERENCE_WATER_PACKET66'
   water%interior_face=packet%face_kg_m2(2:c%n);water%bottom_face=packet%face_kg_m2(c%n+1)
   water%source_in=packet%source_kg_m2;water%source_out=packet%sink_kg_m2
-  call trial_surface_gas63(c%thermal,s%thermal,interval,water,f,n%heat,out%heat_trial)
+  if(n%surface_guess_available)then
+   call trial_surface_gas63_with_guess(c%thermal,s%thermal,interval,water,f,n%heat,n%surface_guess_C,out%heat_trial)
+  else
+   call trial_surface_gas63(c%thermal,s%thermal,interval,water,f,n%heat,out%heat_trial)
+  endif
   call inspect_trial_surface_gas63(out%heat_trial,out%observation%heat,candidate)
   out%observation%status=J66_HEAT;if(.not.out%observation%heat%available.or.out%observation%heat%status/=SG63_OK)return
   out%observation%status=J66_BINDING

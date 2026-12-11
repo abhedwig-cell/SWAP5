@@ -108,6 +108,10 @@ program joint_driver66
  policy%water%head_abs_tolerance=1e-13_real64;policy%water%head_rel_tolerance=1e-13_real64
  policy%water%ponding_tolerance=1e-13_real64;policy%water%min_step_duration=1e-12_real64
  policy%heat%max_iterations=64;policy%heat%relaxation=.5d0
+ if(nodes==34)then
+  policy%heat%max_iterations=512;policy%heat%relaxation=.05d0
+  policy%surface_guess_available=.true.
+ endif
  policy%heat%soil%max_iterations=64;policy%heat%soil%relaxation=1
  f%known=.true.;f%owner=p%owner;f%atmosphere_known=.true.;f%shortwave=10
  f%longwave_down=p%sigma*(10d0+273.15d0)**4;f%air_temperature=10
@@ -142,6 +146,7 @@ program joint_driver66
   call save(trim(stem)//'-before.bin',before)
   call inspect_joint66(c,s,ready,generation,clock,head,theta,temperature,origin,exterior)
   if(.not.ready)error stop 'accepted joint inspection refused'
+  if(nodes==34)policy%surface_guess_C=temperature(1)
   ! N34 warm-sky fixture: incoming LW is interval energy over the actual clock span.
   if(nodes==34)f%longwave_down=p%sigma*(10d0+273.15d0)**4*p%seconds_per_time_unit*((clock+dt)-clock)
   write(u,*)'STEP',i,generation

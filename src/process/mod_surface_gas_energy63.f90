@@ -105,6 +105,7 @@ module mod_surface_gas_energy63
  public::inspect_surface_gas63,inspect_trial_surface_gas63,export_surface_gas63,import_surface_gas63
  public::surface_gas63_words,surface_gas63_cells
  public::observe_surface_gas63_child
+ public::trial_surface_gas63_with_guess
 contains
  subroutine observe_surface_gas63_child(trial,child,status)
   type(surface_gas63_trial_t),intent(in)::trial
@@ -371,6 +372,29 @@ contains
   type(surface_gas63_forcing_t),intent(in)::f
   type(surface_gas63_numerics_t),intent(in)::n
   type(surface_gas63_trial_t),intent(out)::out
+  call trial_surface_gas63_impl(c,s,interval,water,f,n,out,.false.,0d0)
+ end subroutine
+ subroutine trial_surface_gas63_with_guess(c,s,interval,water,f,n,guess_C,out)
+  type(surface_gas63_context_t),intent(in)::c
+  type(surface_gas63_state_t),intent(in)::s
+  type(surface_gas63_interval_t),intent(in)::interval
+  type(surface_gas63_water_t),intent(in)::water
+  type(surface_gas63_forcing_t),intent(in)::f
+  type(surface_gas63_numerics_t),intent(in)::n
+  type(surface_gas63_trial_t),intent(out)::out
+  real(real64),intent(in)::guess_C
+  call trial_surface_gas63_impl(c,s,interval,water,f,n,out,.true.,guess_C)
+ end subroutine
+ subroutine trial_surface_gas63_impl(c,s,interval,water,f,n,out,use_guess,guess_C)
+  type(surface_gas63_context_t),intent(in)::c
+  type(surface_gas63_state_t),intent(in)::s
+  type(surface_gas63_interval_t),intent(in)::interval
+  type(surface_gas63_water_t),intent(in)::water
+  type(surface_gas63_forcing_t),intent(in)::f
+  type(surface_gas63_numerics_t),intent(in)::n
+  type(surface_gas63_trial_t),intent(out)::out
+  logical,intent(in)::use_guess
+  real(real64),intent(in)::guess_C
   type(surface_gas63_trial_t)::v
   type(surface_gas63_observation_t)::obs
   type(atmosphere39_forcing_t)::a
@@ -402,6 +426,13 @@ contains
   call atmosphere_forcing(c,f,dt,a)
   bare=s%surface%water%liquid==0.and.s%surface%water%ice==0.and.f%rain==0.and.f%snow==0
   guess=t0;surface_guess=0;if(s%surface%temperature_available)surface_guess=s%surface%water%temperature
+  ! Execution policy only: an empty surface still has no physical temperature.
+  if(use_guess)then
+   if(.not.ieee_is_finite(guess_C))return
+   if(s%surface%temperature_available.or.s%surface%water%liquid/=0.or.s%surface%water%ice/=0.or.f%rain<=0)return
+   if(guess_C<c%p%surface%tmin.or.guess_C>c%p%surface%tmax)return
+   surface_guess=guess_C
+  endif
   out%observation%bare=bare
   do j=1,n%max_iterations
    out%observation%iterations=j;out%observation%status=SG63_NUMERIC
