@@ -1,7 +1,7 @@
 {
   "work_unit": "SWAP5-NOMACRO-SCIENCE71",
   "baseline": "392723bf2973d6a72c8fe9c3d1bf4e4621d4551e",
-  "status": "STANDALONE_QUALIFIED_DYNAMIC_SURFACE_OBSERVER_IMPLEMENTED_COMPOSITION_PENDING",
+  "status": "LOCAL_O0_O2_WARM_SURFACE_KERNEL_AND_ACTUAL_WATER_OBSERVER_QUALIFIED_ENERGY_COMPOSITION_PENDING",
   "implemented": false,
   "tested": false,
   "qualified": false,
@@ -39,11 +39,14 @@
   "SWTILL1_with_SWBOTB9_excluded": true,
   "excluded_pair_actual_selections": 0,
   "root_task_active": true,
-  "next_safe_step": "Persisted measured25-source actual Reference dynamic water driver: recover exact accepted70 compiler core into registered cache; local O0 native soil/pool/evaporation/runoff observation plus independent mass/Darcy/MVG read, then O2 only after success. Coupled heat and native-four remain pending.",
+  "next_safe_step": "Implement a separate bounded scalar surface-energy closure and explicit thermal71 route. Feed it unchanged retained actual native water points, then qualify the complete thermal/surface ledger and own rollback/cold before full joint assembly. Do not replay unchanged native water campaigns.",
   "standalone_surface_component_implemented": true,
   "standalone_surface_component_qualified": true,
   "standalone_surface_component_custody": "STANDALONE_LOCAL_CUSTODY.json",
   "actual_Richards_surface_composition_qualified": false,
   "actual_dynamic_surface_observer_implemented": true,
-  "actual_dynamic_surface_observer_tested": false
+  "actual_dynamic_surface_observer_tested": true,
+  "actual_dynamic_surface_observer_O0_O2_qualified": true,
+  "actual_dynamic_surface_observer_custody": "LOCAL_WATER_CUSTODY.json",
+  "actual_Richards_surface_energy_composition_qualified": false
 }

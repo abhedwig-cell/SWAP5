@@ -75,5 +75,15 @@
     "accepted_top": "converged_surface_result assigned from final_top only after SW_SOLVE_CONVERGED",
     "gross_sources": "gross_surface_sources_available plus captured precipitation/irrigation/snowmelt/runon rates",
     "source_change_required_for_observation_capture": false
+  },
+  "scalar_surface_energy_closure": {
+    "physical_equation": "U1(pool) + (actual infiltration + runoff)*h_liquid(T) + actual pond vapor*h_vapor(T) - U0(pool) - actual rain*h_liquid(T_rain) - atmosphere(T) + contact(T,T_soil_guess) = 0",
+    "caloric_authorities": "Unchanged phase13 property queries and unchanged open_water_ports71 kernel. Actual stage heat is atmosphere minus contact; never adjust heat or endpoint water to force closure.",
+    "numerical_policy": "A separate bounded scalar warm-temperature bracket solve, default128 evaluations/iterations as declared in the new numerical control. Evaluate the actual caloric component and enforce the existing EL/1024 interface checks plus EL and ML. No physical tolerance is loosened.",
+    "warm_domain": "Positive pool/outgoing-water temperature up to the existing material maximum; bracket0 is a nonpublished boundary query. Cold/no-root returns a transactional refusal. Bare surfaces retain the existing bare skin operator.",
+    "first_mixed_origin_exclusion": "New wet/ponded route requires actual bare-soil vapor zero; bare route requires empty initial/end pool and zero infiltration/pond vapor. No silent cancellation of simultaneous gross rain infiltration and bare evaporation.",
+    "retention": "Explicit actual-water route requires retention0 and uses actual measured exports; old retention33 route remains literal.",
+    "diagnostics": "Keep old phase33 diagnostics unexecuted for the new wet route. Expose actual new surface-port/root results and actual water packet separately; no fabricated phase33 stages.",
+    "native_format": "Thermal/surface persistent state already has the required volume inventory. The future joint parent must use a separate explicit surface-storage identity/magic while old66/69/70 frames stay exact."
   }
 }
