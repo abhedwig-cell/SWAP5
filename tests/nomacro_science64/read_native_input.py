@@ -26,7 +26,7 @@ def read(output):
  assert mf['original_run_lookup']==dict(commit_sha=SCI,event='push',repo_full_name='abhedwig-cell/SWAP5')
  assert len(runs['workflow_runs'])==1 and runs['workflow_runs'][0]['id']==RUN and runs['workflow_runs'][0]['status']=='completed' and runs['workflow_runs'][0]['conclusion']=='success'
  assert len(jobs['jobs'])==2 and all(j['run_id']==RUN and j['status']=='completed' and j['conclusion']=='success'for j in jobs['jobs'])
- observed=[];dependency_hashes={}
+ observed=[];dependency_hashes={};retained_source_locations=[]
  for a in mf['actual_original_HTTP_artifacts']:
   assert a['workflow_run']['id']==RUN and a['workflow_run']['head_sha']==SCI
   raw=outer.read('original-http/'+str(a['id'])+'.zip');assert len(raw)==a['size_in_bytes'] and H(raw)==a['digest'][7:];z=zipfile.ZipFile(io.BytesIO(raw));assert z.testzip() is None
@@ -41,12 +41,18 @@ def read(output):
   assert actual==expected,('Actual host receipt/refusal results differ from exact local original-data read',a['id'])
   assert {'app/soil_energy64/input_receipt.py','tests/nomacro_science64/validate_input_boundary.py','tests/nomacro_science64/native_input_run.py','.github/workflows/nomacro-science64.yml'}.issubset(snapshot['files'])
   for name,pin in snapshot['files'].items():
-   b=z.read('SOURCE_SNAPSHOT/'+name);canonical=git('show',SCI+':'+name);current=git('show','HEAD:'+name)
+   member='SOURCE_SNAPSHOT/'+name;canonical=git('show',SCI+':'+name);current=git('show','HEAD:'+name)
+   if member in inventory:b=z.read(member)
+   else:
+    assert name=='.github/workflows/nomacro-science64.yml'
+    profiles=[('LF',canonical),('CRLF',canonical.replace(b'\n',b'\r\n'))];matching=[(profile,body)for profile,body in profiles if len(body)==pin['bytes']and H(body)==pin['sha256']];assert len(matching)==1
+    profile,b=matching[0];retained_source_locations.append(dict(artifact_id=a['id'],path=name,original_source=SCI,actual_storage='ORIGINAL_GIT_BLOB_AT_ACTUAL_SOURCE_NOT_AN_HTTP_MEMBER',original_HTTP_member_present=False,observed_manifest_profile=profile,actual_Git_blob_sha256=H(canonical),original_snapshot_manifest_sha256=pin['sha256']))
    assert len(b)==pin['bytes'] and H(b)==pin['sha256'] and H(canonical)==pin['actual_Git_blob_sha256']
    assert b.replace(b'\r\n',b'\n')==canonical==current,('Changed actual loaded dependency',name);dependency_hashes[name]=H(canonical)
-  observed.append(dict(artifact_id=a['id'],original_HTTP_bytes=len(raw),original_HTTP_sha256=H(raw),system=result['system'],machine=result['machine'],python=result['python'],python_executable_sha256=result['python_executable_sha256'],input_validation_seconds=result['input_validation_seconds'],accepted_input_receipts=12,actual_intended_refusals=120,complete_original_data_results_equal_local_f3=True,all_actual_loaded_source_bytes_preserved=True))
+  observed.append(dict(artifact_id=a['id'],original_HTTP_bytes=len(raw),original_HTTP_sha256=H(raw),system=result['system'],machine=result['machine'],python=result['python'],python_executable_sha256=result['python_executable_sha256'],input_validation_seconds=result['input_validation_seconds'],accepted_input_receipts=12,actual_intended_refusals=120,complete_original_data_results_equal_local_f3=True,all_actual_loaded_Python_source_HTTP_present_and_exact=True,all_source_bytes_preserved_with_explicit_original_Git_workflow_locator=True))
  assert len(observed)==2 and {r['system']for r in observed}=={'Windows','Linux'}
- report=dict(status='INDEPENDENT_ACTUAL_WINDOWS_LINUX_INPUT_BOUNDARY_AND_ORIGINAL_NATIVE4_DATA_RESULTS_PASS',actual_reader_source=git('rev-parse','HEAD').decode().strip(),original_input_actor=SCI,original_run=RUN,original_HTTP_data=HTTP_DATA,original_HTTP_path=HTTP_PATH,original_HTTP_sha256=HTTP_SHA,local_data=LOCAL_DATA,variants=observed,actual_receipts_over_two_hosts=24,actual_intended_refusals_over_two_hosts=240,actual_loaded_dependency_sha256=dependency_hashes,whole_original_HTTP_and_member_bytes_verified=True,all_actual_original_native_data_receipts_equal_exact_local_read=True,native_two_current_host_input_qualified=True,new_native_four_physical_qualification=False,active_freezing_qualified=False,whole_SWAP_energy_qualified=False,universal_private_water_crop_rollback_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',compiler_executions=0,model_executions=0,original_periods_reexecuted=0,old_closed_owner_executed=False,old_owner_HEAD_projected=False,excluded_pair_actual_selections=0)
+ assert len(retained_source_locations)==2
+ report=dict(status='INDEPENDENT_ACTUAL_WINDOWS_LINUX_INPUT_BOUNDARY_AND_ORIGINAL_NATIVE4_DATA_RESULTS_PASS',actual_reader_source=git('rev-parse','HEAD').decode().strip(),original_input_actor=SCI,original_run=RUN,original_HTTP_data=HTTP_DATA,original_HTTP_path=HTTP_PATH,original_HTTP_sha256=HTTP_SHA,local_data=LOCAL_DATA,variants=observed,actual_receipts_over_two_hosts=24,actual_intended_refusals_over_two_hosts=240,actual_loaded_dependency_sha256=dependency_hashes,retained_original_workflow_source_locations=retained_source_locations,missing_original_HTTP_workflow_members_not_invented=True,whole_original_HTTP_and_member_bytes_verified=True,all_actual_original_native_data_receipts_equal_exact_local_read=True,native_two_current_host_input_qualified=True,new_native_four_physical_qualification=False,active_freezing_qualified=False,whole_SWAP_energy_qualified=False,universal_private_water_crop_rollback_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',compiler_executions=0,model_executions=0,original_periods_reexecuted=0,old_closed_owner_executed=False,old_owner_HEAD_projected=False,excluded_pair_actual_selections=0)
  output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(report,indent=2));print(report['status']);return report
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);read(p.parse_args().output)
