@@ -78,6 +78,7 @@ module mod_profile_gas_soil_energy62
  public::create_profile_gas62,seed_profile_gas62,trial_profile_gas62,commit_profile_gas62
  public::export_profile_gas62,import_profile_gas62,inspect_profile_gas62,inspect_trial_profile_gas62
  public::profile_gas62_words,profile_gas62_cells
+ public::observe_profile_gas62_stocks
 contains
  integer function profile_gas62_cells(c)result(n)
   type(profile_gas62_context_t),intent(in)::c
@@ -621,5 +622,15 @@ contains
   if(.not.trial%available)return
   candidate=trial%candidate;request=trial%request;binding=trial%binding;leaves=trial%leaf_request;ledgers=trial%leaf_ledger
   used_t=trial%used_temperature;conductive_used=trial%conductive_used;conductive_final=trial%conductive_final
+ end subroutine
+ subroutine observe_profile_gas62_stocks(c,s,energy,water,gas,status)
+  type(profile_gas62_context_t),intent(in)::c
+  type(profile_gas62_state_t),intent(in)::s
+  real(real128),allocatable,intent(out)::energy(:),water(:),gas(:)
+  integer,intent(out)::status
+  allocate(energy(0),water(0),gas(0));status=PG62_STATE
+  if(.not.valid_state(c,s))return
+  deallocate(energy,water,gas);allocate(energy(c%n),water(c%n),gas(c%n))
+  call stocks62(c,s%temperature,s%theta,energy,water,gas,status)
  end subroutine
 end module
