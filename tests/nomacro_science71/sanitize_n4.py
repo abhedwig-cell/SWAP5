@@ -45,7 +45,8 @@ def main(output,preflight_only=False,resume=False,mixed=False):
                 runtime_robustness_qualified=False,whole_SWAP_energy_qualified=False,
                 original_B1_heat_defect_established=False,excluded_pair_actual_selections=0,events=[])
     if resume:report.update(retained_compiler_custody=pin,original_compile_timeout_still_censored=True,retained_successful_objects=completed)
-    report.update(optimization_scope='MIXED_O2_O1_INSTRUMENTED_MEMORY_DIAGNOSTIC' if mixed else 'O2_INSTRUMENTED_MEMORY_DIAGNOSTIC',original_O2_runtime_qualification=False)
+    report.update(optimization_scope='MIXED_O2_O0_FULL_ASAN_PARTIAL_UBSAN_MEMORY_DIAGNOSTIC' if mixed else 'O2_INSTRUMENTED_MEMORY_DIAGNOSTIC',original_O2_runtime_qualification=False,
+                  address_sanitizer_all_units=True,undefined_behavior_sanitizer_all_units=not mixed)
     def save():(output/'SANITIZE71.json').write_text(json.dumps(report,indent=2)+'\n')
     save()
     if preflight_only:print(report['status']);return
@@ -69,7 +70,8 @@ def main(output,preflight_only=False,resume=False,mixed=False):
             if '/' not in name and name.endswith(('.mod','.smod')) and name.split('.')[0].split('@')[0] in provided:
                 (output/name).write_bytes(retained.read(name))
         report['reused_objects']={}
-    report['per_source_optimization']={p:('O1' if mixed and i>=completed else 'O2') for i,p in enumerate(paths)}
+    report['per_source_optimization']={p:('O0' if mixed and i>=completed else 'O2') for i,p in enumerate(paths)}
+    report['per_source_sanitizers']={p:('address' if mixed and i>=completed else 'address,undefined') for i,p in enumerate(paths)}
     def run(argv,label,stdin=None,limit=60):
         save();start=time.monotonic()
         with subprocess.Popen(list(map(str,argv)),cwd=output,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True) as process:
@@ -96,7 +98,7 @@ def main(output,preflight_only=False,resume=False,mixed=False):
             report['reused_objects'][path]=dict(retained_member=str(index)+'.o',sha256=H(obj.read_bytes()),original_source=original['actual_source'])
             save()
         else:
-            unit_flags=['-O1' if flag=='-O2' and mixed else flag for flag in flags]
+            unit_flags=[('-O0' if flag=='-O2' else '-fsanitize=address' if flag=='-fsanitize=address,undefined' else flag) if mixed else flag for flag in flags]
             run([compiler,*unit_flags,'-c',source,'-o',obj],'compile'+str(index),limit=180 if resume else 60)
         objects.append(obj)
     exe=output/'sanitized_joint71';run([compiler,*flags,*objects,'-o',exe],'link')
@@ -107,7 +109,7 @@ def main(output,preflight_only=False,resume=False,mixed=False):
     assert stdout.decode().splitlines()[-1]=='COMPLETE 6 6 6 6'
     assert not (output/'model_N4.stderr').read_bytes()
     assert actual==git('rev-parse','HEAD').decode().strip() and not git('status','--porcelain')
-    report.update(status='ONE_INSTRUMENTED_LINUX_'+('MIXED_O2_O1' if mixed else 'O2')+'_N4_PROCESS_COMPLETED_WITHOUT_REPORTED_MEMORY_ERROR',
+    report.update(status='ONE_INSTRUMENTED_LINUX_'+('MIXED_O2_O0_FULL_ASAN' if mixed else 'O2')+'_N4_PROCESS_COMPLETED_WITHOUT_REPORTED_MEMORY_ERROR',
                   actual_compiles=sum(e['kind'].startswith('compile') for e in report['events']),actual_links=1,actual_model_processes=1,actual_completed_cases=6,
                   original_binary_reexecuted=False,original_Windows_failure_resolved=False)
     save();print(report['status'])
