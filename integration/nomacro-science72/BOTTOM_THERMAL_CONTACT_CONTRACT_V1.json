@@ -24,14 +24,14 @@
   "physical_law": "Energy entering soil through bottom = prescribed bottom_heat_J_m2 + H_J_m2_K*(T_reservoir_C - actual_candidate_bottom_soil_temperature_C). Bottom water donor temperature is separate and remains independently owned.",
   "implementation_boundary": [
     "New small value contract bottom_thermal_contact72_t: knownness, owner, integrated conductance J/m2/K, reservoir temperature C. Validate finite/nonnegative conductance and known explicit temperature; no state/I/O/root solver.",
-    "New opt-in public joint72 and surface72 entry wrappers forward this physical value into existing private implementations via optional argument. All old public entry bodies remain literal. No fields are added to existing public material/forcing/state/native structures.",
+    "New opt-in public joint72/surface72 wrappers forward optional bottom contact. Existing71 wrappers delegate to one shared private helper containing their mechanically unchanged validation body, avoiding duplicated scientific metadata checks. Original public signatures and all public material/forcing/state/native type layouts stay unchanged; exact inverse and affected-default native preservation are mandatory.",
     "At actual profile62 forcing construction, bind only bottom boundary_contact(2), boundary_contact_t(2), boundary_contact_known(2). Delegate unchanged profile62 Robin evaluation, calorics, local solves, exterior and native state. Do not prescribe heat by fitting an observed final temperature.",
     "Old absent contact keeps literal old zero-contact forcing. Explicit known H0 also leaves old zero-contact defaults untouched, including signed-zero behavior.",
     "Unknown/nonfinite/negative contact fails before any actual water solve on joint72. Rejected trials cannot publish any joint or thermal state.",
     "No explicit extra energy addition: unchanged soil_exterior already includes actual bottom contact; adding it again would double count."
   ],
   "preservation": [
-    "Exact reversible insertions in only surface63 and joint66; inverse must recover baseline source bytes. All other baseline paths, old owners, app/reference/SRC remain literal.",
+    "Exact reversible insertions/extractions in only surface63 and joint66; inverse must recover baseline source bytes. Public type blocks must remain byte-identical. All other baseline paths, old owners, app/reference/SRC remain literal.",
     "Keep source71 closed candidate and its actual D005/native/read identities; never execute or project its sealed candidate owner on changed72 HEAD. New composed72 source owner must name the actual current postimage.",
     "Old71 actual default N2/N4 native before/accepted states and old70 zero-surface compatibility need affected-only preservation after the source change. No unchanged original periods or Ross campaigns."
   ],
@@ -62,5 +62,7 @@
   "historical_scientific_equivalence": "NOT_QUALIFIED",
   "universal_private_rollback_qualified": false,
   "SWTILL1_with_SWBOTB9_excluded": true,
-  "excluded_pair_actual_selections": 0
+  "excluded_pair_actual_selections": 0,
+  "shared_validation_design_reason": "Source inspection found roughly60 lines of surface71 raw/scaled-water and phase checks. Extract their original body into one helper for71/72 instead of creating divergent copies. No caloric equation or numerical physical kernel is copied.",
+  "numeric_domain": "After existing thermal input validation, reject Robin/base-heat combinations whose conservative maximum over the actual material temperature bounds cannot be represented in binary64. Compute this bound in real128; do not cap a physical coefficient arbitrarily or loosen any residual budget."
 }
