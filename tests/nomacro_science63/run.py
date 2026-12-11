@@ -37,7 +37,8 @@ def run(output,opt,provider=None):
  build=dict(actual_source=actual,compiler_sha256=H(compiler.read_bytes()),optimization=opt,flags=flags,actual_compile_units=len(units),source_sha256={str(p.relative_to(output)):H(p.read_bytes())for p in units},contract_sha256=H(contract_bytes),commands=commands,original_model_periods=0,implementation_qualified=False)
  if provider is not None:
   assert opt=='O0';old=json.loads((provider/'BUILD.json').read_bytes());assert old['compiler_sha256']==build['compiler_sha256']and old['optimization']=='O0'and old['flags']==flags
-  for p in units[:-1]:assert old['source_sha256']['source/'+p.name]==H(p.read_bytes())and(provider/'source'/p.name).read_bytes()==p.read_bytes()
+  source_pins={key.replace('\\','/'):value for key,value in old['source_sha256'].items()};assert len(source_pins)==len(old['source_sha256'])
+  for p in units[:-1]:assert source_pins['source/'+p.name]==H(p.read_bytes())and(provider/'source'/p.name).read_bytes()==p.read_bytes()
   retained=[]
   for p in [provider/(q.stem+'.o')for q in units[:-1]]+sorted(provider.glob('*.mod')):
    b=p.read_bytes();dest=output/p.name;dest.write_bytes(b);assert dest.read_bytes()==b;retained.append(dict(source_path=str(p),copy_path=str(dest),bytes=len(b),sha256=H(b)))
