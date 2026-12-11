@@ -93,7 +93,16 @@ def main(directory,output,nodes):
     assert H((directory/'joint66.exe').read_bytes())==build['executable_sha256']
     assert all(e['returncode']==0 for e in build['events'])
     canonical=build['canonical_compiled_model_source_sha256']
-    for path,pin in canonical.items():assert H(subprocess.check_output(['git','show',source+':'+path],cwd=ROOT))==pin
+    # One Git batch reads every actual producer blob; all individual hashes remain mandatory.
+    specs=[source+':'+path for path in canonical]
+    batch=subprocess.run(['git','cat-file','--batch'],input=('\n'.join(specs)+'\n').encode(),cwd=ROOT,capture_output=True,check=True).stdout
+    position=0
+    for path,pin in canonical.items():
+        end=batch.index(b'\n',position);header=batch[position:end].split();assert len(header)==3 and header[1]==b'blob'
+        size=int(header[2]);position=end+1;body=batch[position:position+size];position+=size
+        assert len(body)==size and H(body)==pin and batch[position:position+1]==b'\n',(path,pin)
+        position+=1
+    assert position==len(batch)
     seed=(directory/'original-warm34.bits').read_bytes();assert H(seed)==build['original_state_seed_sha256']
     identity=H(b'JOINT66_MODEL_V1\0'+json.dumps(canonical,sort_keys=True).encode()+b'\0'+str(nodes).encode()+b'\0'+seed)
     context_ids=[identity,H(('THERMAL66:'+identity).encode()),H(('SOIL66:'+identity).encode())]

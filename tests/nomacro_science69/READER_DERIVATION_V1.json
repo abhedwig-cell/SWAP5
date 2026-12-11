@@ -22,6 +22,10 @@
     {
       "before": "    result=dict(status='BOUNDED_LOCAL_JOINT_WARM_ENERGY_FIXED_NATIVE_HISTORY_INDEPENDENTLY_READ',actual_producer=source,",
       "after": "    result=dict(status='BOUNDED_LOWER_BOUNDARY_JOINT_WARM_ENERGY_INDEPENDENTLY_READ',boundary_case=build.get('boundary_case',dict(label='zero',flux_cm_day=0,heat_in_J_m2=0)),actual_producer=source,"
+    },
+    {
+      "before": "    for path,pin in canonical.items():assert H(subprocess.check_output(['git','show',source+':'+path],cwd=ROOT))==pin",
+      "after": "    # One Git batch reads every actual producer blob; all individual hashes remain mandatory.\n    specs=[source+':'+path for path in canonical]\n    batch=subprocess.run(['git','cat-file','--batch'],input=('\\n'.join(specs)+'\\n').encode(),cwd=ROOT,capture_output=True,check=True).stdout\n    position=0\n    for path,pin in canonical.items():\n        end=batch.index(b'\\n',position);header=batch[position:end].split();assert len(header)==3 and header[1]==b'blob'\n        size=int(header[2]);position=end+1;body=batch[position:position+size];position+=size\n        assert len(body)==size and H(body)==pin and batch[position:position+1]==b'\\n',(path,pin)\n        position+=1\n    assert position==len(batch)"
     }
   ]
 }

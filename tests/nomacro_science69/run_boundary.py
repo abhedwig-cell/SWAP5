@@ -31,4 +31,4 @@ def main(output,opt,cache):
     result=dict(actual_source=actual,optimization=opt,cases=['zero',*CASES],actual_component_processes=20,independent_read_pending=True,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
     (output/'RESULT69.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--core-cache',type=Path,required=True);a=p.parse_args();main(a.output.resolve(),a.optimization,a.core_cache.resolve())
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--core-cache',type=Path);a=p.parse_args();main(a.output.resolve(),a.optimization,a.core_cache.resolve() if a.core_cache else None)
