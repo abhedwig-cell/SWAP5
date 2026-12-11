@@ -67,8 +67,18 @@ def ideal_sequence(contract,case):
   guess=[]
   for j in range(ncells):
    lo,hi=d(p['tmin']),d(p['tmax'])
-   def scalar(t):
-    tt=list(tsoil);tt[j]=t;return evaluate(xguess,*tt)[0][j+1]
+   # With fixed surface unknown xguess and fixed face signs, the
+   # local heat/advective/conductive/gas net is affine in this cell T.
+   # Evaluate actual full packets at both endpoints once, then avoid
+   # recomputing every other cell's phase law at each scalar bracket.
+   low_vector=list(tsoil);low_vector[j]=lo
+   high_vector=list(tsoil);high_vector[j]=hi
+   low_result=evaluate(xguess,*low_vector);high_result=evaluate(xguess,*high_vector)
+   fixed_mass=low_result[6][j];assert fixed_mass==high_result[6][j]
+   anchor=lo;net_low=low_result[5][j];slope=(high_result[5][j]-net_low)/(hi-lo)
+   def scalar(t):return stock(fixed_mass,t,j)-origins[j]-soil_cumulative[j]-net_low-slope*(t-anchor)
+   midpoint=(lo+hi)/2;mid_vector=list(tsoil);mid_vector[j]=midpoint
+   assert abs(scalar(midpoint)-evaluate(xguess,*mid_vector)[0][j+1])<mp.mpf('1e-80')
    assert scalar(lo)<0<scalar(hi)
    for _ in range(280):
     mid=(lo+hi)/2
