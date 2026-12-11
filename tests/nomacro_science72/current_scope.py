@@ -1,5 +1,5 @@
 """Actual72 source boundary, not a projected71 or canonical admission owner."""
-import hashlib,json,re,subprocess
+import hashlib,json,re,subprocess,sys
 from pathlib import Path
 from tests.nomacro_science71.git_bytes import blobs,git
 ROOT=Path(__file__).resolve().parents[2]
@@ -51,8 +51,15 @@ def check():
     contract=json.loads((ROOT/'tests/nomacro_science72/CURRENT_SOURCE_CONTRACT_V1.json').read_bytes())
     paths=sorted(set(contract['fixed_source_sha256'])|{'src/process/mod_surface_gas_energy63.f90','src/process/mod_joint_water_energy66.f90','integration/nomacro-science72/STATUS.json'})
     current=blobs(actual,paths)
-    for path in ['app','reference','SRC']:
+    for path in ['app','reference','src/legacy']:
         assert git('rev-parse',actual+':'+path)==git('rev-parse',BASE+':'+path)
     result=validate(tree(actual),lambda path:current[path])
+    sys.path.insert(0,str(ROOT/'app/hybrid_water'))
+    from fortran_build import closure
+    units,_=closure('app/hybrid_water/project_window.f90')
+    default_paths=[p.relative_to(ROOT).as_posix() for p in units]
+    before,now=tree(BASE),tree(actual)
+    assert all(p in before and now[p]==before[p] for p in default_paths)
     assert actual==git('rev-parse','HEAD').decode().strip() and not git('status','--porcelain')
-    return dict(actual_head=actual,baseline=BASE,**result,compiler_executions=0,model_executions=0)
+    return dict(actual_head=actual,baseline=BASE,**result,default_application_compile_closure_files=len(default_paths),
+                default_application_complete_source_closure_literal=True,compiler_executions=0,model_executions=0)
