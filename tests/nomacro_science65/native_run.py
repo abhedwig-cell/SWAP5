@@ -25,6 +25,11 @@ def preflight(output):
         assert mf['actual_binary_source']=='df55ac0b69bd5778e52dbddd2560aaa883a20954'
         for r in mf['files'].values():
             b=z.read(r['member']);assert len(b)==r['bytes'] and H(b)==r['sha256']
+        buildrow=mf['files']['science65-actual-water-packet-O0-v5/compiled/BUILD.json']
+        local_build=json.loads(z.read(buildrow['member']))
+        for path in local_build['input_sha256']:
+            path=path.replace('\\','/')
+            assert git('show',actual+':'+path)==git('show',mf['actual_binary_source']+':'+path),('Changed actual locally qualified compile dependency',path)
     output.mkdir(exist_ok=False)
     pins={}
     for p in sorted(set(added+list(json.loads((ROOT/'tests/nomacro_science65/COMPILE_SOURCE_PATHS.json').read_bytes())))):

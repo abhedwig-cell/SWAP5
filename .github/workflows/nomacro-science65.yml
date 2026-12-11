@@ -28,6 +28,7 @@ jobs:
           fetch-depth: 100
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /tests/__init__.py
             /app/solute_column/link_context.f90
             /src/solver/mod_soil_water_solver_contract.f90
             /src/solver/mod_b110_default_mvg_provider.f90
