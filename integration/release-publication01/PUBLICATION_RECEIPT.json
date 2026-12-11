@@ -1,0 +1,100 @@
+{
+  "result": "PUBLISHED_AND_ALL_ASSETS_READ_BACK_EXACT",
+  "url": "https://github.com/abhedwig-cell/SWAP5/releases/tag/swap5-water-profiles-2026.12.11",
+  "release_id": 478408938,
+  "tag": "swap5-water-profiles-2026.12.11",
+  "target_commit": "63ca89974a4b2d0552c462d410a18ea977a0eaed",
+  "published_at": "2026-12-11T15:26:29Z",
+  "draft": false,
+  "prerelease": false,
+  "make_latest_false_requested": true,
+  "latest_release_before": null,
+  "latest_release_after": {
+    "id": 478408938,
+    "tag": "swap5-water-profiles-2026.12.11"
+  },
+  "latest_release_pointer_preserved": false,
+  "first_final_release_latest_fallback": true,
+  "latest_platform_note": "GitHub exposes the first final release through /latest despite make_latest:false. No earlier release pointer existed; this does not broaden scientific qualification.",
+  "assets": [
+    {
+      "name": "FINAL_SOURCE.zip",
+      "asset_id": 865972947,
+      "sha256": "de49df59a6a4c8a0b712255aafc88979a952353de0acee9176f9abc91fc76d49",
+      "bytes": 10230679,
+      "download_url": "https://github.com/abhedwig-cell/SWAP5/releases/download/swap5-water-profiles-2026.12.11/FINAL_SOURCE.zip"
+    },
+    {
+      "name": "OWNER_APPROVAL.json",
+      "asset_id": 865973206,
+      "sha256": "62103bec14ebe5cd029e40949970b1b3282cf9a1e0966fc9dcc4838fce148600",
+      "bytes": 737,
+      "download_url": "https://github.com/abhedwig-cell/SWAP5/releases/download/swap5-water-profiles-2026.12.11/OWNER_APPROVAL.json"
+    },
+    {
+      "name": "RELEASE_MANIFEST.json",
+      "asset_id": 865973077,
+      "sha256": "ab3877a41caf60e04a6944961192734f0e0d5113bb6b72a9861183831c7ffe12",
+      "bytes": 7926,
+      "download_url": "https://github.com/abhedwig-cell/SWAP5/releases/download/swap5-water-profiles-2026.12.11/RELEASE_MANIFEST.json"
+    },
+    {
+      "name": "RELEASE_NOTES.md",
+      "asset_id": 865973146,
+      "sha256": "dd6f05ee3fc70bda6fadc756def68470b1191ec462d1ddb5bfd65ad0bed62ea3",
+      "bytes": 6018,
+      "download_url": "https://github.com/abhedwig-cell/SWAP5/releases/download/swap5-water-profiles-2026.12.11/RELEASE_NOTES.md"
+    },
+    {
+      "name": "VERIFICATION.json",
+      "asset_id": 865973261,
+      "sha256": "21d72992ad6294922467cfdd2f6e63810d3e3523e28d1ea411c51f59b02bc942",
+      "bytes": 1838,
+      "download_url": "https://github.com/abhedwig-cell/SWAP5/releases/download/swap5-water-profiles-2026.12.11/VERIFICATION.json"
+    }
+  ],
+  "profiles": {
+    "A": {
+      "name": "SWAP5 Water",
+      "technical_decision": "GO_WITHIN_RECORDED_SCOPE",
+      "matrix": "integration/release-consolidation01/PROFILE_A_MATRIX.json",
+      "scope": [
+        "Original Grassgrowth1827 days",
+        "Hupsel1096 days",
+        "Prepared SaltFarm04dS1461 days",
+        "Independent tillage/drainage35 verification; not a fourth field calibration"
+      ],
+      "acceptance": {
+        "daily_water_cm": "1e-10",
+        "applicable_daily_CDE_mg_cm2": "1e-10"
+      },
+      "limits": [
+        "Kernel/generated donor O0/O2; immutable original physical provider remains O2 in both",
+        "No universal original-initial cumulative1e-10 claim: Hupsel about2.67e-10cm; SaltFarm about2.09e-8cm",
+        "SWTILL1, SWBOTB9, arbitrary project/option combinations, general energy and historical equivalence excluded"
+      ]
+    },
+    "B": {
+      "name": "SWAP5 Water + Macro v5",
+      "technical_decision": "GO_WITHIN_RECORDED_SCOPE",
+      "matrix": "integration/release-consolidation01/PROFILE_B_MATRIX.json",
+      "scope": [
+        "Registered Andelst481 days, explicit private SWHEA1-to0 water projection and prescribed two-crop calendar",
+        "Own potential-wall-v5 equal-potential/contact-wall reference; not historical B0 equivalence",
+        "Normalized manufactured5cell2domain bare-water verification; not a second authentic field validation"
+      ],
+      "acceptance": {
+        "child_component_cm": "1e-10",
+        "public_daily_component_original_initial_cumulative_cm": "1e-9",
+        "native_seconds": 20
+      },
+      "limits": [
+        "Normalized roots disabled, bottom prescribed flux2; no arbitrary original project conversion",
+        "Native4 Andelst and source/build-bound native2 normalized retain distinct bindings",
+        "Second authentic field validation, general field accuracy, macro heat/chemistry and universal temporal convergence order unqualified"
+      ]
+    }
+  },
+  "later_canonical_included": false,
+  "models_executed": 0
+}

@@ -169,11 +169,20 @@ def main():
             checks.append({'name': a['name'], 'asset_id': a['id'], 'sha256': sha(data), 'bytes': len(data), 'download_url': a['browser_download_url']})
         before = json.loads((HERE / 'PREFLIGHT.json').read_text())['latest_release_before']
         latest = optional('/releases/latest')
-        assert latest is None if before is None else latest is not None and latest['id'] == before['id']
+        after = None if latest is None else {'id': latest['id'], 'tag': latest['tag_name']}
+        first_release_fallback = before is None and latest is not None and latest['id'] == release['id']
+        if before is not None:
+            assert latest is not None and latest['id'] == before['id']
+        else:
+            assert latest is None or first_release_fallback
         save('PUBLICATION_RECEIPT.json', {'result': 'PUBLISHED_AND_ALL_ASSETS_READ_BACK_EXACT',
             'url': release['html_url'], 'release_id': release['id'], 'tag': tag, 'target_commit': target,
             'published_at': release['published_at'], 'draft': False, 'prerelease': False,
-            'latest_release_pointer_preserved': True, 'assets': checks,
+            'make_latest_false_requested': True, 'latest_release_before': before,
+            'latest_release_after': after, 'latest_release_pointer_preserved': before == after,
+            'first_final_release_latest_fallback': first_release_fallback,
+            'latest_platform_note': 'GitHub exposes the first final release through /latest despite make_latest:false. No earlier release pointer existed; this does not broaden scientific qualification.',
+            'assets': checks,
             'profiles': m['profiles'], 'later_canonical_included': False, 'models_executed': 0})
         print('PUBLICATION VERIFIED:', release['html_url'])
 

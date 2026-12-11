@@ -1,0 +1,10 @@
+{
+  "classification": "PUBLICATION_PLATFORM_BEHAVIOUR_AND_OBSERVER_CORRECTION",
+  "initial_observer_assumption": "make_latest:false would leave /latest absent when no final release previously existed",
+  "initial_observer_result": "AssertionError after tag, published state, body and all five asset readbacks already passed",
+  "observed": "First and sole repository release478408938 is returned by /releases/latest despite make_latest:false supplied in both draft creation and final publication",
+  "correction": "Record before/after latest identities and the first-final-release fallback; preserve an existing latest release when one exists. No numerical or package checks weakened.",
+  "published_asset_manifest_latest_statement": "Historical publication-control intent; actual platform outcome is recorded in PUBLICATION_RECEIPT.json",
+  "scientific_profile_boundaries_changed": false,
+  "runtime_archive_modified": false
+}
