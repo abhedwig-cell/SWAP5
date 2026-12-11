@@ -1,0 +1,60 @@
+{
+  "status": "LOCAL_O0_O2_SIGNED_BOTTOM_FULL_WARM_ENERGY_AND_OWN_ROLLBACK_QUALIFIED",
+  "actual_model_producers": [
+    "b47c859ebeca4a5e0309f24d9801c5cc7e445a7d",
+    "42e86bdd0fa66537e8cac40ee41baa1810abd3bd"
+  ],
+  "independent_readers": [
+    "42e86bdd0fa66537e8cac40ee41baa1810abd3bd",
+    "4eb3e769dc6"
+  ],
+  "counts": {
+    "accepted": 180,
+    "water_refusal": 180,
+    "late_heat_refusal": 180,
+    "native_refusal": 280
+  },
+  "maxima": {
+    "energy": 2.5255920018249675e-08,
+    "water": 1.1587952819525071e-14,
+    "gas": 1.332430563452669e-17,
+    "local_energy": 1.8438782909465738e-08,
+    "local_water": 1.1103260238315427e-14,
+    "origin_energy": 5.6583385392877967e-08,
+    "caloric_coherence": 2.482410739291327e-10,
+    "Darcy_cm_day": 2.3783153573781616e-16,
+    "constitutive_water_kg_m2": 8.373046915955823e-15
+  },
+  "cost": {
+    "O0": {
+      "compile_seconds": 7.599578500085045,
+      "link_seconds": 0.9761632999870926,
+      "native_seconds": 106.08507990004728,
+      "actual_compiles": 6,
+      "actual_links": 1,
+      "actual_component_processes": 20
+    },
+    "O2": {
+      "compile_seconds": 55.55438770004548,
+      "link_seconds": 0.6534868000308052,
+      "native_seconds": 91.57354699994903,
+      "actual_compiles": 6,
+      "actual_links": 1,
+      "actual_component_processes": 20
+    }
+  },
+  "actual_component_processes": 40,
+  "actual_missing_inflow_donor_refusals": 72,
+  "actual_nonfinite_before_water_refusals": 180,
+  "actual_outflow_unknown_donor_equalities": 72,
+  "actual_zero_old_entry_equalities": 36,
+  "old_zero_retained67_frame_pairs": 376,
+  "native_distinct_malformed_inputs_summed_per_case": 270,
+  "all_own_cold_exact": true,
+  "all_own_rejected_and_stale_parent_beforeimages_exact": true,
+  "original_B1_heat_defect_established": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "universal_private_rollback_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
