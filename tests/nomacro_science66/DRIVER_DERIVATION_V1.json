@@ -1,0 +1,168 @@
+{
+  "source": "fd8174298fc92c1516a0ddbfb6c0a9dead6c93ef",
+  "path": "tests/nomacro_science65/joint_driver65.f90",
+  "source_sha256": "1342cc38b3b442cfb201d866d648bd2bee43dd71ecaf16ba2d7f4ff57728d5d5",
+  "prefix_replaced_by_explicit_generic_original_state_setup": true,
+  "replacements": [
+    {
+      "before": "obs%heat%phase_status,obs%heat%soil_status,obs%heat%iterations,obs%heat%soil_calls",
+      "after": "obs%heat%phase_status,obs%heat%soil_status,obs%heat%iterations,obs%heat%soil_calls,obs%packet_status",
+      "count": 1
+    },
+    {
+      "before": "  if(.not.ready)error stop 'accepted joint inspection refused'",
+      "after": "  if(.not.ready)error stop 'accepted joint inspection refused'\n  ! N34 warm-sky fixture: incoming LW is interval energy over the actual clock span.\n  if(nodes==34)f%longwave_down=p%sigma*(10d0+273.15d0)**4*p%seconds_per_time_unit*((clock+dt)-clock)",
+      "count": 1
+    },
+    {
+      "before": " policy%water%head_abs_tolerance=",
+      "after": " if(nodes==34)then\n  policy%water%compartment_balance_tolerance=1e-11_real64;policy%water%total_balance_tolerance=1e-11_real64\n endif\n policy%water%head_abs_tolerance=",
+      "count": 1
+    },
+    {
+      "before": " f%soil_heat=[0d0,0d0];f%soil_heat_known=[.true.,.true.]",
+      "after": " allocate(f%soil_heat(nodes),f%soil_heat_known(nodes),f%soil_source_temperature(nodes),f%soil_source_known(nodes), &\n  f%gas_source_temperature(nodes),f%gas_source_known(nodes))\n f%soil_heat=0;f%soil_heat_known=.true.",
+      "count": 1
+    },
+    {
+      "before": "f%soil_source_temperature=[10d0,10d0];f%soil_source_known=[.true.,.true.]",
+      "after": "f%soil_source_temperature=10;f%soil_source_known=.true.",
+      "count": 1
+    },
+    {
+      "before": "f%gas_source_temperature=[10d0,10d0];f%gas_source_known=[.true.,.true.]",
+      "after": "f%gas_source_temperature=10;f%gas_source_known=.true.",
+      "count": 1
+    },
+    {
+      "before": " write(u,'(a)')identity;write(u,'(a)')thermal_id;write(u,'(a)')soil_id",
+      "after": " write(u,'(a)')identity;write(u,'(a)')thermal_id;write(u,'(a)')soil_id\n write(u,*)'GRID',nodes",
+      "count": 1
+    },
+    {
+      "before": " do j=1,2\n  write(u,'(a,i0,8",
+      "after": " do j=1,nodes\n  write(u,'(a,i0,8",
+      "count": 1
+    },
+    {
+      "before": "1000d0,4180d0,1.2d0,1005d0",
+      "after": "1000d0,water_cp,gas_rho,gas_cp",
+      "count": 1
+    },
+    {
+      "before": "f%rain=rain(i)",
+      "after": "f%rain=rain(i)*rain_scale",
+      "count": 1
+    },
+    {
+      "before": "do j=1,12",
+      "after": "do j=1,14",
+      "count": 1
+    },
+    {
+      "before": "before(21:26)",
+      "after": "before(o:o+5)",
+      "count": 1
+    },
+    {
+      "before": "before(27:32)",
+      "after": "before(e:e+5)",
+      "count": 1
+    },
+    {
+      "before": "damaged(21:26)",
+      "after": "damaged(o:o+5)",
+      "count": 6
+    },
+    {
+      "before": "damaged(27:32)",
+      "after": "damaged(e:e+5)",
+      "count": 12
+    },
+    {
+      "before": "damaged(21:22)",
+      "after": "damaged(o:o+1)",
+      "count": 2
+    },
+    {
+      "before": "damaged(17)",
+      "after": "damaged(15+nodes)",
+      "count": 2
+    },
+    {
+      "before": "damaged(33)",
+      "after": "damaged(child_first)",
+      "count": 1
+    },
+    {
+      "before": "    end select\n    write(native_stem",
+      "after": "    case(13);damaged(14+2*nodes)=transfer(.9d0,damaged(14+2*nodes))\n    case(14);damaged(3)=int(nodes+1,int64)\n    end select\n    write(native_stem",
+      "count": 1
+    },
+    {
+      "before": "'(a,2(es46.35e4,1x))')'H0 '",
+      "after": "'(a,*(es46.35e4,1x))')'H0 '",
+      "count": 1
+    },
+    {
+      "before": "'(a,2(es46.35e4,1x))')'W0 '",
+      "after": "'(a,*(es46.35e4,1x))')'W0 '",
+      "count": 1
+    },
+    {
+      "before": "'(a,2(es46.35e4,1x))')'T0 '",
+      "after": "'(a,*(es46.35e4,1x))')'T0 '",
+      "count": 1
+    },
+    {
+      "before": "'(a,2(es46.35e4,1x))')'H1 '",
+      "after": "'(a,*(es46.35e4,1x))')'H1 '",
+      "count": 1
+    },
+    {
+      "before": "'(a,2(es46.35e4,1x))')'W1 '",
+      "after": "'(a,*(es46.35e4,1x))')'W1 '",
+      "count": 1
+    },
+    {
+      "before": "'(a,2(es46.35e4,1x))')'T1 '",
+      "after": "'(a,*(es46.35e4,1x))')'T1 '",
+      "count": 1
+    },
+    {
+      "before": "'(a,3(es46.35e4,1x))')'WATER_FACE '",
+      "after": "'(a,*(es46.35e4,1x))')'WATER_FACE '",
+      "count": 1
+    },
+    {
+      "before": "'(a,3(es46.35e4,1x))')'WATER_KMEAN '",
+      "after": "'(a,*(es46.35e4,1x))')'WATER_KMEAN '",
+      "count": 1
+    },
+    {
+      "before": "'(a,es46.35e4)')'WATER_GRADIENT '",
+      "after": "'(a,*(es46.35e4,1x))')'WATER_GRADIENT '",
+      "count": 1
+    },
+    {
+      "before": "'(a,2(es52.35e4,1x))')'NATIVE_LOCAL_WATER '",
+      "after": "'(a,*(es52.35e4,1x))')'NATIVE_LOCAL_WATER '",
+      "count": 1
+    },
+    {
+      "before": "'(a,2(es52.35e4,1x))')'LOCAL_WATER '",
+      "after": "'(a,*(es52.35e4,1x))')'LOCAL_WATER '",
+      "count": 1
+    },
+    {
+      "before": "'(a,2(es52.35e4,1x))')'WATER_COHERENCE '",
+      "after": "'(a,*(es52.35e4,1x))')'WATER_COHERENCE '",
+      "count": 1
+    }
+  ],
+  "canonical_output_sha256": "b0019bc8ac45a13eadd938f183375b4cf0deee5364270271404fdd86d70a625c",
+  "old_driver_unchanged": true,
+  "original_E13_emitters_reused": true,
+  "native_attempt_after_controls": 14,
+  "physical_tests_not_yet_run": true
+}
