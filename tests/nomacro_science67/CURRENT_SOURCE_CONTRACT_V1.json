@@ -1,0 +1,308 @@
+{
+  "baseline": "a6d004f79569d1ad03f4cfca098b0cb319092ef2",
+  "scope": "Actual N1 typed fixed-conductivity prescribed-flux conservative row correction; Windows Ubuntu O0 O2 selected warm energy, signed ports, inactive poison, own native refusal/cold; preserve actual66 N2 N4 N34 by exact nonselected source and N2 native preservation",
+  "shared_inverse_insertions": {
+    ".github/workflows/fci-canonical.yml": [
+      "if [[ -f tests/nomacro_science67/verify.py ]]; then\n            mkdir -p \"$RUNNER_TEMP/modular-feedback\"\n            python3 -B tests/nomacro_science67/verify.py --output \"$RUNNER_TEMP/modular-feedback/nomacro-science67.json\"\n          el",
+      "            ${{ runner.temp }}/modular-feedback/nomacro-science67.json\n"
+    ],
+    "tests/nomacro_drainage/frost_publication_scope.py": [
+      "    if (Path(__file__).resolve().parents[2]/'tests/nomacro_science67/verify.py').exists():\n        import importlib.util\n        path=Path(__file__).resolve().parents[2]/'tests/nomacro_science67/verify.py'\n        spec=importlib.util.spec_from_file_location('science67_actual_current_scope',path)\n        owner=importlib.util.module_from_spec(spec);spec.loader.exec_module(owner)\n        return owner.publication_dependencies_unchanged()\n"
+    ],
+    ".github/workflows/joint-rc1-admission.yml": [
+      "if Path('tests/nomacro_science67/verify.py').is_file():\n              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science67/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science67/verify.py','--output',str(out/'RESULT.json')]]\n          el"
+    ],
+    ".github/workflows/fci96-fross12-postimage-preservation.yml": [
+      "if [[ -f tests/nomacro_science67/verify.py ]]; then\n            python3 -B tests/nomacro_science67/unchanged_fross.py --output \"$RUNNER_TEMP/science67-fross-source.json\"\n          el"
+    ]
+  },
+  "immutable_scientific_actor": "f87a285521441228c69c7522f8169b4d113b6443",
+  "immutable_independent_reader": "8f94294849db4657bbe8303754147ecdbfd9a15a",
+  "immutable_current_dependencies": {
+    ".github/workflows/nomacro-science67.yml": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "1729c21a806f4fdafdbce3cfc10de3ddbc15363b3f6ae99f081e98d7c2e09a3d"
+    },
+    "app/solute_column/link_context.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "418ab24436bc529eeafd4402d827935ccd6ee6a69426e60b99e9d1bda79bb811"
+    },
+    "integration/nomacro-science67/LOCAL_CUSTODY.json": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "7e532665e5e326b20e35b4db4be602353f6886e1ef4212fb7f89e1901cdd64d8"
+    },
+    "integration/nomacro-science67/PORT_POISON_CONTRACT_V1.json": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "bd743176db9269281e51123150471aaaba0366dd4416a7a8c1d937239b48ed8d"
+    },
+    "integration/nomacro-science67/READER_DERIVATION_V1.json": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "c89c0e8bcd5e794d19b39d1d9225b05fffce89fe0432ce478f44649e6f8841c8"
+    },
+    "integration/nomacro-science67/WORKSPACE_COMPARISON_CONTRACT_V1.json": {
+      "source": "8f94294849db4657bbe8303754147ecdbfd9a15a",
+      "sha256": "b141081bfe8927d24433145c727684175af0c01bcec25c117abef39b0bd62ec3"
+    },
+    "src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "c863927a8974a5753b71fe6d6d19e995576af102446953ca9527797cf78e767b"
+    },
+    "src/adapter/mod_reference_richards_legacy_binding.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "dea8990c15e0097f49e762d1a3e8c2669a3148cfd6ac14f1f14d5c21e6f8572c"
+    },
+    "src/adapter/mod_reference_water_energy_observer66.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "23aabc61ae4cb85f81fadd1e06675148a54dbd59c55a52b9879ffff9b7f1914a"
+    },
+    "src/legacy/b1_10_port/headcalc.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "dfcafb3c01c603f2d5c92e6e8d91a8b5de8fa5f84c9daa53f041058f29f61168"
+    },
+    "src/process/mod_atmosphere_phase_soil39.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "3c2232cf86379da10fef05b4804226380e70c9e5809b5f52090727e8f12f9ad4"
+    },
+    "src/process/mod_closed_soil_freezing57.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "aec100c5a513afad215cf6351c14d57f37d701d12b3f2a098a952f430a5f42a8"
+    },
+    "src/process/mod_joint_water_energy66.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "8fe480cfefba8c0e2df2546bc562b2b9639fc7a5a8d9d360c3740b10e3a54590"
+    },
+    "src/process/mod_linear_mixture_sensible_storage.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "cff2eb4560f11bdd7e97107077eb51d1efd05a939e3271583cc69383ec231ebd"
+    },
+    "src/process/mod_open_water_phase33.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "59e59d4659ae32fd5257b501be742b062cad4e052e441d564aba6e86780a9b05"
+    },
+    "src/process/mod_phase_energy13.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "0fd6b84678fbf6c3205703a4e705e649851d8c26c3aa1d8ff9fa665ee88ea479"
+    },
+    "src/process/mod_profile_gas_soil_energy62.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "6f95e825eb9a9b770c316716bffff4d191031f312a92a86f3ce562b444b8fdd4"
+    },
+    "src/process/mod_pure_water_phase31.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "b960ad8c443e9e9ef368a905624c959901c1625b4768aca4c3538ed2f480fb00"
+    },
+    "src/process/mod_restricted_surface_evaporation.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "7f35440dd71189668c0259d44092a1262f8d09791971347fdfd1f7e6cbb2c475"
+    },
+    "src/process/mod_soil_energy08.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "b36de0b9ed6d1ef8d2edf50ce72201939985067f4e40d5b4b0acaf35892cc334"
+    },
+    "src/process/mod_soil_phase_inventory_binding56.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "f07b5e4da275391eb2a161c9201652e68b03344b81d61a7488e6eed1d3413403"
+    },
+    "src/process/mod_surface_gas_energy63.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "cec91b65bdc73498acc0ec3d8aafb1c1812470709ab64fb57de0a3c5587ad85a"
+    },
+    "src/process/mod_water_energy_observation66.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "761f3d860dcbe29724bc385cd7f2a953b6e3c92017a29a79766891c4f7c397a5"
+    },
+    "src/runtime/mod_a23bu_worker_execution_context.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "3bba0d4c16685c6af91e84285d1c296c396c72fcf91978c412ca1ca1d6a8270f"
+    },
+    "src/solver/mod_b110_default_mvg_directional_provider.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "40ed0f09d7ab29007cb89008c9e95d9b8dee2be882972775a8385798ebffe55b"
+    },
+    "src/solver/mod_b110_default_mvg_provider.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "9f1806a45f759bb047b97fcd55a4e88339e4aaa111cb58b2fabe1cea65567f11"
+    },
+    "src/solver/mod_b110_direct_retention_core.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "6bdc5210911803a9b36e41b38aa706c92b8cab3e30ca797cc6d6be2586153336"
+    },
+    "src/solver/mod_b110_direct_retention_provider.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "fd2d6134778af5f20c5815fc7a6a6addb7fcf850ab73f48a32df714029cac0b9"
+    },
+    "src/solver/mod_b110_dynamic_top_boundary_provider.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "e622d52f8edd35cd50e1235226e52570c9be0e8e345c632b6b8f2e00a6fbcfcf"
+    },
+    "src/solver/mod_b110_root_sink_provider.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "7679dec5f23ea59ceabd3f5a1f7de65b30728b4ca6999dc33d499665acd0cd2e"
+    },
+    "src/solver/mod_b110_source_sink_provider.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "9f77a9fbd2f79b93aff97f8f5bee3ba8d7314a9d179c2fb3f3a0b93de33f118d"
+    },
+    "src/solver/mod_fixed_flux_top_boundary_provider.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "83fac9a3f6bbae7f097b9f0d72d018b3d8d50553a8325f5a3f7b7f1d86f7e9e8"
+    },
+    "src/solver/mod_reference_linear_solver.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "d2becea870d10dd954e1c3d3072992ccea0d85e3237fd159050379160f13fd33"
+    },
+    "src/solver/mod_reference_richards_state_binding.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "11609ee59a2f1a888c408c611a54b773f931bb5e0b5c46bd3ebb4a016bcf32d2"
+    },
+    "src/solver/mod_reference_richards_temporal_indicator.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "68b4956d9bf2f2e52ac2623b5f64ce2c0285e8ed7121ca6752212b79e0a72f2a"
+    },
+    "src/solver/mod_reference_richards_workspace.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "cb899e79f1cb667d852ea97342efaa4924b90cbb2a1529629819291012273f5e"
+    },
+    "src/solver/mod_soil_water_accepted_step_direction_contract.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "5aa7639b9205c14af72242900de4aa7ba9a83474dd783e2c07560f1f41abb810"
+    },
+    "src/solver/mod_soil_water_solver_contract.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "19efd6d5069696f5e24cb9a91d36f3ee45cfac8347cb9ff4d9e998409b206712"
+    },
+    "src/transaction/mod_accepted_trajectory_directional_sensitivity.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "dbd8e777ed74724ae827c655ec3bc5e63aa6ff2f06e0186bfaae0a7190586e6f"
+    },
+    "tests/nomacro_energy13/driver.py": {
+      "source": "8f94294849db4657bbe8303754147ecdbfd9a15a",
+      "sha256": "872514b07513e03b4bfcf4a415502be74ad15ef96a71bb088b361dee4fd20f0c"
+    },
+    "tests/nomacro_energy13/oracle.py": {
+      "source": "8f94294849db4657bbe8303754147ecdbfd9a15a",
+      "sha256": "67dc2ef01f3de688204bff2efc9e9a06ca283c3bcd4ebf6bb54d574f9bfb9289"
+    },
+    "tests/nomacro_energy13/run.py": {
+      "source": "8f94294849db4657bbe8303754147ecdbfd9a15a",
+      "sha256": "c499031c5e922937f37dccd535fde7a83b763b4269b18617992547e005cf0293"
+    },
+    "tests/nomacro_science57/packet.py": {
+      "source": "8f94294849db4657bbe8303754147ecdbfd9a15a",
+      "sha256": "ad7d45015138b012ebb125ae1b3e08dc509e08712eb579a6c00fbf0873fe7e60"
+    },
+    "tests/nomacro_science58/read.py": {
+      "source": "8f94294849db4657bbe8303754147ecdbfd9a15a",
+      "sha256": "419d7cd233539b54b16224367a2c2325fd502e1e3daedf7be86261dbf90852cd"
+    },
+    "tests/nomacro_science59/read.py": {
+      "source": "8f94294849db4657bbe8303754147ecdbfd9a15a",
+      "sha256": "139b8df876187a79d92c44aa99dc9c20d51b8bf238db82c0022a9dc55b27c43b"
+    },
+    "tests/nomacro_science60/physics.py": {
+      "source": "8f94294849db4657bbe8303754147ecdbfd9a15a",
+      "sha256": "05439add6f7c229ef04b4ee5e138a88b4964792f868df41e6df7d67b1b01ffc1"
+    },
+    "tests/nomacro_science60/read.py": {
+      "source": "8f94294849db4657bbe8303754147ecdbfd9a15a",
+      "sha256": "76a3e17a67692da0dd59a6564c0255723e78967062946bc89d465b1483c4af0c"
+    },
+    "tests/nomacro_science62/physics.py": {
+      "source": "8f94294849db4657bbe8303754147ecdbfd9a15a",
+      "sha256": "a534b485bc776071ebf6379eabb88ff08d0fa9f69ec8ecc35299ed9031d8f866"
+    },
+    "tests/nomacro_science62/read.py": {
+      "source": "8f94294849db4657bbe8303754147ecdbfd9a15a",
+      "sha256": "bd81af398addd218b5789c56442a49820ee5591e7ec116a31e301fbfc1ffaf78"
+    },
+    "tests/nomacro_science63/physics.py": {
+      "source": "8f94294849db4657bbe8303754147ecdbfd9a15a",
+      "sha256": "19853b5e70e781accb1c4cf7ba0a588324f4e433818206b0082a7b3c969c80fc"
+    },
+    "tests/nomacro_science63/read.py": {
+      "source": "8f94294849db4657bbe8303754147ecdbfd9a15a",
+      "sha256": "20b9ecc1a14309200501e67a2c0110c6b25fb7db151760c93bb67cae75fa7f0d"
+    },
+    "tests/nomacro_science63/surface_read.py": {
+      "source": "8f94294849db4657bbe8303754147ecdbfd9a15a",
+      "sha256": "7694c2162aed2f06a815f3c3e49a6db27bf0d69c48943d15eb66fbd362507102"
+    },
+    "tests/nomacro_science66/joint_driver66.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "c47a78d88c1bd04c285b251fffc9e363d2299499dafb21c2f791264f3f73f1d5"
+    },
+    "tests/nomacro_science67/SELECT_NATIVE67.json": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "66e6cda5fb209513d2a9b648acbcc60905091766405fdcb148c137356f0cd17f"
+    },
+    "tests/nomacro_science67/build_diagnostic67.py": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "3af5d64e24dfc02adca51906b995b919b1afaa671b94295339ed07f11e594d13"
+    },
+    "tests/nomacro_science67/build_ports67.py": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "1bed1cc393828751792a93d7fe4e4c38cf627138927bcab5641bdc87504fd896"
+    },
+    "tests/nomacro_science67/native_run.py": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "f57d61dd48fff9648b203a1f30388952b3f385d923af1dd06085bfdc2e2e1f40"
+    },
+    "tests/nomacro_science67/read_diagnostic67.py": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "66296dd43080aaf226ea98366630ff4a0616b0719ffb3414de47b78f1cc1deed"
+    },
+    "tests/nomacro_science67/read_joint.py": {
+      "source": "8f94294849db4657bbe8303754147ecdbfd9a15a",
+      "sha256": "dc2af3b4f1ad86934cdd4ae3590bf65135875d06febaf6b2dc24f7e7a0b66b9c"
+    },
+    "tests/nomacro_science67/read_native_http.py": {
+      "source": "8f94294849db4657bbe8303754147ecdbfd9a15a",
+      "sha256": "1cc6d24bfb9d205b64209c5c76a86023d79ad9b91aff412031bd4372d597ebfa"
+    },
+    "tests/nomacro_science67/read_ports67.py": {
+      "source": "8f94294849db4657bbe8303754147ecdbfd9a15a",
+      "sha256": "8f0470697872e82d7f9f18879a75d21539980c11847b7cc557fe68efcbf9385c"
+    },
+    "tests/nomacro_science67/source_inverse.py": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "f732fa8249d25305a88cc9134fa5f6e8ff5cbfdae3c81f1919ebb81a74bf7eff"
+    },
+    "tests/nomacro_science67/water_diagnostic67.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "d1c86852b205becdf1c190dbd75909dd677085eddc93ddffa3d1d765cf3ee235"
+    },
+    "tests/nomacro_science67/water_ports67.f90": {
+      "source": "f87a285521441228c69c7522f8169b4d113b6443",
+      "sha256": "38558bc7d94729954491c3f81ed6399ddf83229c39d3d23608f021d1f8835d4c"
+    }
+  },
+  "retained_commits": [
+    "2083ea288626197d2f3f615e3224aa5aa1ec5709",
+    "c4658db6ae70c5cb3d1e5cabea44ac0d2e658a1d",
+    "13e0cb2776c16727da2bdcf704198437743e4a4a",
+    "64d98496c3c6f9d4ada1ccc5389ea0d845f8f58b",
+    "7b84d72a513d4ca130eea490fef97981797b2b75",
+    "b4e882af1cbe66e935a8fc036894ba2f17f41b5c",
+    "57c0a4a59e44d8bdbc9cbb20426fca744c84ff58",
+    "a10f0963eeb2633a7d6b0dd11d6a9f1b5cdf869a",
+    "80a7a50b86a4c4321f1d6833d613f4af0d54c21d",
+    "85d17a6f19a90efa050e06390385151da47408e7",
+    "ff787dea862d9369a389df170abb30b0881d4b1b",
+    "3e55731af6816f945b9c02635215d771ba92ebfe",
+    "741761e49d7fa1e554fe4c848d0968a647148600",
+    "22d6ee5ab473c96d23dbcaf2114eae5af946956d",
+    "b6dd6ddb11b0ac8096c2dbd33f771d6e4cf4ffdc",
+    "1f7a24dec1510f5eb5e0a7820424e591b3c63783",
+    "fe3dd4d913f7726f799bdc565f0726f17c16b921",
+    "a6d004f79569d1ad03f4cfca098b0cb319092ef2",
+    "fc9f7af19ccb1af52749d7c6bb88f4ce39c7f68e",
+    "d7a5747af930023a8417944abb6dc72d14475813",
+    "2058582505d3b9f2deed1e2488c1e4d4d982cfe1",
+    "f5df24483e9f092085abfdd93b42b530d9a34244",
+    "f87a285521441228c69c7522f8169b4d113b6443",
+    "8f94294849db4657bbe8303754147ecdbfd9a15a"
+  ],
+  "legacy_binding_and_N_greater_than_one_not_selected": true,
+  "consistent_and_picard_iterations_not_selected": true,
+  "whole_SWAP_energy_qualified": false
+}
