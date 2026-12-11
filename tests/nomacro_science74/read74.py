@@ -42,7 +42,10 @@ def main(directory,output):
     models={**b['production_sources'],'tests/nomacro_science74/multistep_material_driver74.f90':b['driver_sha256']}
     assert {p:H(v) for p,v in blobs(actor,models).items()}==models
     assert {p:H(v) for p,v in blobs(b['actual_source'],models).items()}==models
-    provider=RetainedArchive(b['provider'])
+    if 'original73_artifact' in b['provider']:
+        from tests.nomacro_science74.native_cache74 import OriginalNative73Cache
+        provider=OriginalNative73Cache(b['optimization'],b['provider']['original73_artifact']);assert provider.pin==b['provider']
+    else:provider=RetainedArchive(b['provider'])
     for row in b['reused_objects'].values():assert H(provider.read(row['member']))==row['sha256']
     for event in b['events']:
         assert event['returncode']==0

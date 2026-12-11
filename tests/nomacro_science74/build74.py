@@ -1,5 +1,5 @@
 """Focused verification driver; actual43 product objects reused unchanged."""
-import argparse,json,os,pathlib,subprocess,time
+import argparse,json,os,pathlib,subprocess,time,shutil
 R=pathlib.Path(__file__).resolve().parents[2]
 from tests.nomacro_science71.git_bytes import H,git,blobs,RetainedArchive
 BASE='8ae31922bb0c7c8ac2b2e1b7fb23a186a3829934'
@@ -9,26 +9,34 @@ PINS={
 def scope():
  a=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain') and not git('for-each-ref','--format=%(refname)','refs/replace')
  subprocess.run(['git','merge-base','--is-ancestor',BASE,a],cwd=R,check=True)
- delta=git('diff','--name-only',BASE,a).decode().splitlines();assert delta and all(p.startswith(('tests/nomacro_science74/','integration/nomacro-science74/')) for p in delta),delta
+ delta=git('diff','--name-only',BASE,a).decode().splitlines();assert delta and all(p=='.github/workflows/nomacro-science74.yml' or p.startswith(('tests/nomacro_science74/','integration/nomacro-science74/')) for p in delta),delta
  return a
-def main(output,opt,preflight):
- actual=scope();ar=RetainedArchive(PINS[opt]);prefix='first-'+opt+'-build/'
- old=json.loads(ar.read(prefix+'BUILD.json'));assert old['status']=='FAILED_OR_CENSORED_model_original_hot'
+def main(output,opt,preflight,native=False):
+ actual=scope()
+ if native:
+  from tests.nomacro_science74.native_cache74 import OriginalNative73Cache
+  ar=OriginalNative73Cache(opt);prefix=''
+ else:ar=RetainedArchive(PINS[opt]);prefix='first-'+opt+'-build/'
+ old=json.loads(ar.read(prefix+'BUILD.json'));assert old['status']==('ACTUAL_MATERIAL73_JOINT_HOT_COLD_EXECUTED_INDEPENDENT_READ_PENDING' if native else 'FAILED_OR_CENSORED_model_original_hot')
  oldpaths=list(old['model_source_sha256']);assert len(oldpaths)==44
  driver='tests/nomacro_science74/multistep_material_driver74.f90'
  assert oldpaths[-1]=='tests/nomacro_science73/original_profile_driver73.f90'
  product=oldpaths[:-1];assert len(product)==43
+ if native:
+  selected=json.loads(git('show',actual+':tests/nomacro_science74/SELECT_NATIVE74.json'))
+  assert selected['stage']=='ACTUAL_NATIVE_EXECUTIONS_SELECTED' and selected['steps']==3
+  assert {p:H(v) for p,v in blobs(actual,product+[driver]).items()}==selected['model_source_sha256']
  import sys;sys.path.insert(0,str(R/'app/hybrid_water'))
  from fortran_build import closure
  units,imports=closure(driver);assert [p.relative_to(R).as_posix() for p in units]==product+[driver]
  assert {p:H(v) for p,v in blobs(actual,product).items()}=={p:old['model_source_sha256'][p] for p in product}
  assert {p:H(v) for p,v in blobs(BASE,product).items()}=={p:old['model_source_sha256'][p] for p in product}
- compiler=pathlib.Path('C:/msys64/ucrt64/bin/gfortran.exe');assert H(compiler.read_bytes())==old['compiler_sha256']
- runtime={n:H((compiler.parent/n).read_bytes()) for n in ['libgfortran-5.dll','libquadmath-0.dll','libgcc_s_seh-1.dll','libwinpthread-1.dll','libgomp-1.dll']}
+ compiler=pathlib.Path(shutil.which('gfortran')).resolve() if native else pathlib.Path('C:/msys64/ucrt64/bin/gfortran.exe');assert H(compiler.read_bytes())==old['compiler_sha256']
+ runtime={n:H((compiler.parent/n).read_bytes()) for n in ['libgfortran-5.dll','libquadmath-0.dll','libgcc_s_seh-1.dll','libwinpthread-1.dll','libgomp-1.dll'] if (compiler.parent/n).is_file()}
  assert all(runtime[n]==v for n,v in old['adjacent_GNU_runtime_files'].items())
  assert not output.exists();output.mkdir()
  flags=[f for f in old['flags'] if not f.startswith(('-J','-I'))]+['-J'+str(output),'-I'+str(output)]
- report=dict(status='PREFLIGHT_ONLY',actual_source=actual,optimization=opt,provider=PINS[opt],provider_prefix=prefix,provider_source=old['actual_source'],production_sources={p:old['model_source_sha256'][p] for p in product},driver_sha256=H(git('show',actual+':'+driver)),compiler_sha256=old['compiler_sha256'],adjacent_GNU_runtime_files=runtime,flags=flags,actual_compiles=0,actual_links=0,actual_model_processes=0,events=[],reused_objects={},whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
+ report=dict(status='PREFLIGHT_ONLY' if preflight else 'BUILDING',actual_source=actual,optimization=opt,provider=ar.pin,provider_prefix=prefix,provider_source=old['actual_source'],production_sources={p:old['model_source_sha256'][p] for p in product},driver_sha256=H(git('show',actual+':'+driver)),compiler_sha256=old['compiler_sha256'],adjacent_GNU_runtime_files=runtime,flags=flags,actual_compiles=0,actual_links=0,actual_model_processes=0,events=[],reused_objects={},whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
  def save():(output/'BUILD.json').write_text(json.dumps(report,indent=2)+'\n')
  save()
  if preflight:print(json.dumps(dict(status='PREFLIGHT_ONLY',production_objects_reusable=43,driver_compiles_selected=1)));return
@@ -62,7 +70,7 @@ def main(output,opt,preflight):
   run([exe,'cold',inp,start,*ids,hot,'none',mat,old['material_identity'],1,step],'cold_step'+str(step),cold,120);report['actual_model_processes']+=1
   assert (hot/('step'+str(step)+'-before.bin')).read_bytes()==(cold/('step'+str(step)+'-before.bin')).read_bytes()
   assert (hot/('step'+str(step)+'-accepted.bin')).read_bytes()==(cold/('step'+str(step)+'-accepted.bin')).read_bytes()==(cold/('step'+str(step)+'-terminal-cold.bin')).read_bytes()
- (output/'COMPILER_PROVIDER_CUSTODY.json').write_text(json.dumps(dict(pin=PINS[opt],exact_member_locators=ar.read_rows),indent=2)+'\n')
+ (output/'COMPILER_PROVIDER_CUSTODY.json').write_text(json.dumps(dict(pin=ar.pin,exact_member_locators=ar.read_rows),indent=2)+'\n')
  assert actual==scope();report['status']='MULTISTEP74_EXECUTED_INDEPENDENT_READ_PENDING';save();print(json.dumps({k:report[k] for k in ['status','actual_source','actual_compiles','actual_links','actual_model_processes']}))
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--preflight-only',action='store_true');a=p.parse_args();main(a.output.resolve(),a.optimization,a.preflight_only)
+ p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--preflight-only',action='store_true');p.add_argument('--native-original-cache',action='store_true');a=p.parse_args();main(a.output.resolve(),a.optimization,a.preflight_only,a.native_original_cache)
