@@ -1,0 +1,130 @@
+{
+  "status": "RETAINED_ORIGINAL_PROJECT_WARM_BOUNDARY_AND_DECLARED_E52_INTERVAL_PORT_AVAILABILITY_AUDITED",
+  "actual_reader": "b39928b8808bea77172c9323f700dd659b8993bf",
+  "original_scientific_actor": "5a6cca5101a367dc150415be4cdf028b88e595eb",
+  "retained_data": "bbad2b6a9faa629100659407421f292c31e3dadb",
+  "index_path": "integration/nomacro-energy52/RAW/ENERGY52_APPLICATION_NATIVE_RAW_V1.zip.parts.json",
+  "index_sha256": "231cff84cbce4633d6a597dc7de42603244addccb1a5070655870f72b85052dd",
+  "whole_raw_sha256": "836f5f2b11e8cc3ab1182cd70b0df355e6163d52c73a41a5fd0052dd3e3a9f6d",
+  "routes": [
+    {
+      "original_HTTP": "original-http/16373130052.zip",
+      "original_HTTP_sha256": "5f7d4e86d0a381563f48e2ddd3189ab486e24a8624e242dec9195f874ba74d86",
+      "member": "full/original/energy52-soil-parents.txt",
+      "member_sha256": "7d6f252574566ce42f207dfdc983b8de3b4a421cd1022fad43e711344fafb26f",
+      "actual_parent_records": 601,
+      "actual_status_counts": {
+        "0": 601
+      },
+      "matching_original_day1_water_boundary_records": [
+        {
+          "parent_serial": 514,
+          "own_step": 513,
+          "stage": 0,
+          "soil_status": 0,
+          "initial_water_matches_original_day1_boundary_exactly": true,
+          "original_material_nodes": 34,
+          "initial_temperature_min_C": 9.758669962106527,
+          "initial_temperature_max_C": 12.96137603855967,
+          "active_phase_flags": {
+            "phase_change_active": false,
+            "vapor_active": false,
+            "snow_active": false,
+            "macro_active": false,
+            "mechanical_active": false
+          },
+          "bottom_water_face": -0.0,
+          "nonzero_water_faces": 34,
+          "active_water_source_nodes": [],
+          "active_water_sink_nodes": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "water_boundary_temperature_C": [
+            16.771526810060948,
+            15.0
+          ],
+          "gas_boundary_temperature_C": [
+            15.0,
+            15.0
+          ],
+          "declared_active_water_source_temperatures_C": [],
+          "missing_active_donors": []
+        }
+      ]
+    },
+    {
+      "original_HTTP": "original-http/16372901104.zip",
+      "original_HTTP_sha256": "634a2f614f003a3a17acc9044b4fed2cb5b44e06d3e5db61e6e7643289b8d4cb",
+      "member": "full/original/energy52-soil-parents.txt",
+      "member_sha256": "81e3a1fbed78cbb8af06969d688bdafdbb8f308cb505301f69eb4762b44abf8f",
+      "actual_parent_records": 602,
+      "actual_status_counts": {
+        "0": 602
+      },
+      "matching_original_day1_water_boundary_records": []
+    },
+    {
+      "original_HTTP": "original-http/16372256897.zip",
+      "original_HTTP_sha256": "14cbee43d17e6b5e779330e3f0131f4a1c3eab7d4806a4d1a1df5107b0afa21c",
+      "member": "full/original/energy52-soil-parents.txt",
+      "member_sha256": "874396ea10cbc0f507b5adbd21d25bd0824aa4da2e6a2939ef4766cee5034b99",
+      "actual_parent_records": 599,
+      "actual_status_counts": {
+        "0": 599
+      },
+      "matching_original_day1_water_boundary_records": []
+    },
+    {
+      "original_HTTP": "original-http/16371847710.zip",
+      "original_HTTP_sha256": "84a71190209c73582db2c0efc5fe2a4a2edab3109064489bb15081e455ff8061",
+      "member": "full/original/energy52-soil-parents.txt",
+      "member_sha256": "be34a4d851d9cdb7c6ccdd81ea97841c0e3fe6d6b99a4665c43cc1576c38be16",
+      "actual_parent_records": 599,
+      "actual_status_counts": {
+        "0": 599
+      },
+      "matching_original_day1_water_boundary_records": []
+    }
+  ],
+  "original_profile_nodes": 34,
+  "original_pressure_boundary_time": 37386.0,
+  "original_positive_pressure_nodes": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "E52_forcing_and_carrier_donors_are_declared_synthetic_not_field_measurements": true,
+  "interval_pressure_head_vectors_captured_in_these_packets": false,
+  "interval_clock_captured_in_this_packet_format": false,
+  "no_Darcy_flux_or_missing_pressure_reconstructed_from_continuity": true,
+  "matched_endpoint_does_not_establish_original_interval_trajectory_equivalence": true,
+  "next_dependency": "Bind a matching actual interval clock/forcing and actual solver-owned pressure/face observations before selecting original-profile coupled energy verification. Preserve source/native identity and donor ownership; do not promote manufactured E52 donors to field evidence.",
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "old_closed_owner_executed": false,
+  "new_physical_qualification": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}

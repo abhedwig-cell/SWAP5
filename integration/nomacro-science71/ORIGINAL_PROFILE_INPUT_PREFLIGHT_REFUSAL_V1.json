@@ -1,0 +1,15 @@
+{
+  "actual_actor": "dccdf773709dc4d49639a5843d51ea53826ae771",
+  "status": "INPUT_CONTRACT_REFUSED_ACTIVE_BOTTOM_ROBIN_CONTACT_BEFORE_ANY_COMPILER_OR_MODEL",
+  "assertion": "not any(q[contact][1:])",
+  "actual_bottom_integrated_contact_J_cm2_K": 2.1205021474387853,
+  "actual_bottom_reservoir_temperature_C": 9.969999999993888,
+  "actual_bottom_water_donor_temperature_C": 15.0,
+  "missing_interface": "surface63/joint71 expose fixed bottom heat but do not pass existing profile62 bottom contact values.",
+  "original_B1_heat_defect_established": false,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "missing_contact_replaced_by_zero_or_fitted_flux": false,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}

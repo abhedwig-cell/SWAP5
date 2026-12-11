@@ -10,11 +10,15 @@ module mod_reference_water_energy_observer66
  use mod_fixed_flux_top_boundary_provider,only:fixed_flux_top_boundary_provider_t
  use mod_b110_root_sink_provider,only:b110_root_sink_provider_t
  use mod_water_energy_observation66
+ use mod_surface_water_observation71,only:surface_water71_t
+ use mod_b110_dynamic_top_boundary_solver_adapter,only:b110_dynamic_top_boundary_solver_provider_t
+ use mod_soil_water_solver_contract,only:SW_TOP_BOUNDARY_AVAILABLE,SW_TOP_BOUNDARY_REGIME_FLUX,SW_TOP_BOUNDARY_REGIME_HEAD
+ use mod_reference_richards_state_binding,only:FSI_TOP_MODE_DYNAMIC_PROVIDER
  implicit none
  private
  real(real128),parameter::MASS_LIMIT=1e-12_real128
 
- public::observe_reference_water_energy66,observe_reference_water_energy70
+ public::observe_reference_water_energy66,observe_reference_water_energy70,observe_reference_water_energy71
 contains
  subroutine observe_reference_water_energy66(q,r,w,packet,status)
   type(soil_water_solve_request_t),intent(in)::q
@@ -32,29 +36,50 @@ contains
   integer,intent(out)::status
   call observe_reference_water_energy70_core(q,r,w,packet,status,.true.)
  end subroutine
- subroutine observe_reference_water_energy70_core(q,r,w,packet,status,allow_ports)
+ subroutine observe_reference_water_energy71(q,r,w,packet,surface,status)
+  type(soil_water_solve_request_t),intent(in)::q
+  type(soil_water_solve_result_t),intent(in)::r
+  type(reference_richards_legacy_workspace_t),intent(in)::w
+  type(water_energy_packet66_t),intent(out)::packet
+  type(surface_water71_t),intent(out)::surface
+  integer,intent(out)::status
+  call observe_reference_water_energy70_core(q,r,w,packet,status,.true.,surface)
+ end subroutine
+ subroutine observe_reference_water_energy70_core(q,r,w,packet,status,allow_ports,surface71)
   type(soil_water_solve_request_t),intent(in)::q
   type(soil_water_solve_result_t),intent(in)::r
   type(reference_richards_legacy_workspace_t),intent(in)::w
   type(water_energy_packet66_t),intent(out)::packet
   integer,intent(out)::status
   logical,intent(in)::allow_ports
+  type(surface_water71_t),optional,intent(out)::surface71
+  type(surface_water71_t)::ps
   type(water_energy_packet66_t)::p
   integer::n,i
   real(real128)::storage,transport
   packet=water_energy_packet66_t();status=WE66_ROUTE
+  if(present(surface71))surface71=surface_water71_t()
   if(r%status/=SW_SOLVE_CONVERGED.or..not.associated(q%parameters))return
   n=q%parameters%active_nodes
   ! Generic observation shape; selected physical routes retain explicit guards.
   if(n<1.or.n>256.or.q%physical%macropore_active.or.allocated(q%physical%matrix_area_fraction))return
-  if(q%boundary%top_mode/=FSI_TOP_MODE_EXPLICIT_FLUX.or.q%boundary%bottom_mode/=2)return
+  if(present(surface71))then
+   if(n<2.or.q%boundary%top_mode/=FSI_TOP_MODE_DYNAMIC_PROVIDER.or.q%boundary%bottom_mode/=2)return
+   if(any(.not.ieee_is_finite([q%step_duration,q%base_state%ponding_depth])))return
+  else
+   if(q%boundary%top_mode/=FSI_TOP_MODE_EXPLICIT_FLUX.or.q%boundary%bottom_mode/=2)return
+  endif
   if(q%numerical%conductivity_implicit_mode/=0.or.q%numerical%reuse_trial_head)return
   if(q%numerical%consistent_provider_conductivity.or.q%numerical%picard_conductivity_iteration.or. &
      q%numerical%conductivity_mean_method/=1)return
   if(associated(q%evaluation%macropore))return
   if(.not.allow_ports.and.associated(q%evaluation%root_sink))return
-  if(.not.associated(q%evaluation%constitutive).or..not.associated(q%evaluation%source_sink).or. &
-     .not.associated(q%evaluation%top_boundary))return
+  if(.not.associated(q%evaluation%constitutive).or..not.associated(q%evaluation%source_sink))return
+  if(present(surface71))then
+   if(.not.associated(q%evaluation%dynamic_top_boundary))return
+  else
+   if(.not.associated(q%evaluation%top_boundary))return
+  endif
   select type(hyd=>q%evaluation%constitutive)
   type is(b110_default_mvg_provider_t)
    if(.not.associated(hyd%parameters))return
@@ -83,11 +108,35 @@ contains
     return
    end select
   endif
-  select type(top=>q%evaluation%top_boundary)
-  type is(fixed_flux_top_boundary_provider_t)
-  class default
-   return
-  end select
+  if(present(surface71))then
+   select type(top=>q%evaluation%dynamic_top_boundary)
+   type is(b110_dynamic_top_boundary_solver_provider_t)
+    if(.not.associated(top%geometry,q%parameters).or..not.associated(top%hydraulics))return
+    if(top%conductivity_mean_method/=1.or.top%implicit_conductivity.or.top%implicit_pond_evaporation)return
+    if(top%matrix_source_area_partition.or.top%macropore_pond_donor_active)return
+    if(any(.not.ieee_is_finite([top%step_duration,top%previous_ponding_depth])))return
+    if(top%step_duration/=q%step_duration.or.top%previous_ponding_depth/=q%base_state%ponding_depth)return
+    if(.not.ieee_is_finite(top%fixed_top_node_conductivity).or.top%fixed_top_node_conductivity<0)return
+    select type(hyd=>q%evaluation%constitutive)
+    type is(b110_default_mvg_provider_t)
+     if(.not.associated(top%hydraulics,hyd%parameters))return
+    end select
+    if(.not.w%gross_surface_sources_available)return
+    if(any(.not.ieee_is_finite([w%precipitation_rate_cm_day,w%irrigation_rate_cm_day,w%snowmelt_rate_cm_day,w%runon_rate_cm_day, &
+       top%precipitation_rate,top%irrigation_rate,top%snowmelt_rate,top%runon_rate])))return
+    if(any([w%precipitation_rate_cm_day,w%irrigation_rate_cm_day,w%snowmelt_rate_cm_day,w%runon_rate_cm_day]/= &
+       [top%precipitation_rate,top%irrigation_rate,top%snowmelt_rate,top%runon_rate]))return
+    if(any([w%irrigation_rate_cm_day,w%snowmelt_rate_cm_day,w%runon_rate_cm_day]/=0d0))return
+   class default
+    return
+   end select
+  else
+   select type(top=>q%evaluation%top_boundary)
+   type is(fixed_flux_top_boundary_provider_t)
+   class default
+    return
+   end select
+  endif
   status=WE66_BINDING
   if(.not.ieee_is_finite(q%step_duration).or.q%step_duration<=0)return
   if(.not.allocated(q%parameters%dz))return
@@ -108,8 +157,32 @@ contains
      any(w%state_binding%theta/=r%candidate_state%water_content).or. &
      any(w%state_binding%hm1/=q%base_state%pressure_head).or. &
      any(w%state_binding%thetm1/=q%base_state%water_content))return
+  if(present(surface71))then
+   if(any(.not.ieee_is_finite([r%top_flux,r%bottom_flux,w%state_binding%qtop,w%state_binding%qbot, &
+      r%candidate_state%ponding_depth,w%state_binding%pond,w%state_binding%pondm1, &
+      w%converged_surface_result%actual_top_flux,w%converged_surface_result%candidate_ponding_depth])))return
+  endif
   if(r%top_flux/=w%state_binding%qtop.or.r%bottom_flux/=w%state_binding%qbot)return
-  if(r%top_flux/=q%boundary%top_flux.or.r%bottom_flux/=q%boundary%bottom_flux)return
+  if(present(surface71))then
+   if(r%bottom_flux/=q%boundary%bottom_flux)return
+   if(w%converged_surface_result%status/=SW_TOP_BOUNDARY_AVAILABLE)return
+   if(all(w%converged_surface_result%regime/=[SW_TOP_BOUNDARY_REGIME_FLUX,SW_TOP_BOUNDARY_REGIME_HEAD]))return
+   if(.not.w%converged_surface_result%carries_surface_mass_terms.or..not.w%converged_surface_result%runoff_resolved)return
+   if(r%top_flux/=w%converged_surface_result%actual_top_flux)return
+   if(r%candidate_state%ponding_depth/=w%converged_surface_result%candidate_ponding_depth)return
+   if(r%candidate_state%ponding_depth/=w%state_binding%pond.or.q%base_state%ponding_depth/=w%state_binding%pondm1)return
+   ps%nodes=n;ps%regime=w%converged_surface_result%regime;ps%dt_day=q%step_duration
+   ps%pond0_cm=q%base_state%ponding_depth;ps%pond1_cm=r%candidate_state%ponding_depth;ps%qtop_cm_day=r%top_flux
+   ps%rain_cm_day=w%precipitation_rate_cm_day
+   ps%bare_evaporation_cm_day=w%converged_surface_result%bare_soil_evaporation
+   ps%pond_evaporation_cm_day=w%converged_surface_result%ponded_water_evaporation
+   ps%runoff_cm=w%converged_surface_result%runoff_depth
+   if(any(.not.ieee_is_finite([ps%pond0_cm,ps%pond1_cm,ps%qtop_cm_day,ps%rain_cm_day, &
+      ps%bare_evaporation_cm_day,ps%pond_evaporation_cm_day,ps%runoff_cm])))return
+   if(min(ps%pond0_cm,ps%pond1_cm,ps%rain_cm_day,ps%bare_evaporation_cm_day,ps%pond_evaporation_cm_day,ps%runoff_cm)<0)return
+  else
+   if(r%top_flux/=q%boundary%top_flux.or.r%bottom_flux/=q%boundary%bottom_flux)return
+  endif
   if(any(.not.ieee_is_finite(q%parameters%dz)).or.any(q%parameters%dz<=0))return
   if(any(.not.ieee_is_finite([q%base_state%pressure_head,r%candidate_state%pressure_head, &
     q%base_state%water_content,r%candidate_state%water_content,r%top_flux,r%bottom_flux, &
@@ -155,6 +228,22 @@ contains
   p%column_mass_kg_m2=sum(p%local_mass_kg_m2);status=WE66_MASS
   if(any(abs(p%local_mass_kg_m2)>MASS_LIMIT).or.abs(p%column_mass_kg_m2)>MASS_LIMIT)return
   if(any(abs(p%local_mass_kg_m2-p%native_local_mass_kg_m2)>MASS_LIMIT))return
+  if(present(surface71))then
+   ps%pond0_kg_m2=10d0*ps%pond0_cm;ps%pond1_kg_m2=10d0*ps%pond1_cm
+   ps%rain_kg_m2=10d0*q%step_duration*ps%rain_cm_day
+   ps%bare_evaporation_kg_m2=10d0*q%step_duration*ps%bare_evaporation_cm_day
+   ps%pond_evaporation_kg_m2=10d0*q%step_duration*ps%pond_evaporation_cm_day
+   ps%runoff_kg_m2=10d0*ps%runoff_cm
+   ps%infiltration_kg_m2=p%face_kg_m2(1)+ps%bare_evaporation_kg_m2
+   if(any(.not.ieee_is_finite([ps%pond0_kg_m2,ps%pond1_kg_m2,ps%rain_kg_m2,ps%bare_evaporation_kg_m2, &
+      ps%pond_evaporation_kg_m2,ps%runoff_kg_m2,ps%infiltration_kg_m2])))return
+   if(ps%infiltration_kg_m2<0)return
+   ps%surface_mass_residual_kg_m2=10*(real(ps%pond1_cm,real128)-real(ps%pond0_cm,real128)) &
+    -10*real(q%step_duration,real128)*(real(ps%rain_cm_day,real128)-real(ps%bare_evaporation_cm_day,real128) &
+    -real(ps%pond_evaporation_cm_day,real128)+real(ps%qtop_cm_day,real128))+10*real(ps%runoff_cm,real128)
+   if(abs(ps%surface_mass_residual_kg_m2)>MASS_LIMIT)return
+   ps%ready=.true.;surface71=ps
+  endif
   p%ready=.true.;packet=p;status=WE66_OK
  end subroutine
 end module
