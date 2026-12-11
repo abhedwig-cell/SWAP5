@@ -66,14 +66,16 @@ def validate(output):
    changed('incomplete-pressure-vector','pressure_head_cm',head[:-1])
    changed('foreign-last-native-temperature','thermal_temperature_C',temperature[:-1]+[temperature[-1]+.125])
    changed('out-of-porosity-last-water','theta',list(args['theta'][:-1])+[q['porosity'][-1]+.01])
-   changed('unknown-ice-inventory','original_temperature_C',[-.125]+temperature[1:])
+   ice=copy.deepcopy(args);ice['original_temperature_C']=[-.125]+temperature[1:];ice['thermal_temperature_C']=[-.125]+temperature[1:];controls.append(('unknown-ice-inventory',ice))
    changed('foreign-native-clock','thermal_time',args['time']+.125)
    changed('foreign-native-context','expected_context',('0' if identity[0]!='0' else '1')+identity[1:])
    changed('invalid-native-hash','provenance',dataclasses.replace(provenance,thermal_native_sha256='unknown'))
+   expected_reasons=dict(zip(('active-freezing-not-owned','unknown-last-pressure','nonfinite-last-pressure','incomplete-pressure-vector','foreign-last-native-temperature','out-of-porosity-last-water','unknown-ice-inventory','foreign-native-clock','foreign-native-context','invalid-native-hash'),('ACTIVE_FREEZING_REQUIRES_A_SEPARATE_PRESSURE_PHASE_CONTRACT','UNKNOWN_ACTIVE_ORIGINAL_PRESSURE','NONFINITE_BOUNDARY','INCOMPLETE_WHOLE_VECTOR_SHAPE','ORIGINAL_AND_THERMAL_NATIVE_TEMPERATURES_DISAGREE','INVALID_GEOMETRY_OR_LIQUID_INVENTORY','SOIL_ICE_INVENTORY_NOT_OWNED_BY_WARM_BOUNDARY','FOREIGN_OR_NONFINITE_NATIVE_TIME','FOREIGN_NATIVE_CONTEXT','INVALID_SOURCE_OR_NATIVE_IDENTITY')))
    for label,bad in controls:
     image=pickle.dumps(bad)
     try:bind_warm_boundary64(**bad)
-    except BoundaryRefused64 as error:refused.append(dict(original_HTTP=outer,prefix=prefix,control=label,reason=str(error)))
+    except BoundaryRefused64 as error:
+     assert str(error)==expected_reasons[label],(label,str(error));refused.append(dict(original_HTTP=outer,prefix=prefix,control=label,reason=str(error)))
     else:raise AssertionError(('Invalid original boundary accepted',label))
     assert pickle.dumps(bad)==image and bind_warm_boundary64(**args)==receipt
    saved=receipt.pressure_head_cm;head[0]+=1;assert receipt.pressure_head_cm==saved;head[0]-=1
