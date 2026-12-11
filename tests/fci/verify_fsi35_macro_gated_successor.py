@@ -6,6 +6,9 @@ RECORD='integration/f-ci/nomacro-complete01/CANONICAL_LEGACY_FSI35_MACRO_GATED_S
 RECORD_SHA='ecf157f197edab6a6b4dcddefe026c29e5efe6dd3609594a95a5af51f70a3a8f'
 H=lambda b:hashlib.sha256(b).hexdigest()
 def verified_successor(prior):
+ if (ROOT/'tests/nomacro_science68/fsi35_preservation.py').exists():
+  import runpy
+  return runpy.run_path(str(ROOT/'tests/nomacro_science68/fsi35_preservation.py'))['verified_successor'](prior)
  if (ROOT/'tests/nomacro_energy08/fsi35_preservation.py').exists():
   import runpy
   return runpy.run_path(str(ROOT/'tests/nomacro_energy08/fsi35_preservation.py'))['verified_successor'](prior)
