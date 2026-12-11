@@ -1,0 +1,64 @@
+name: NOMACRO SCIENCE66 warm original-grid energy and own rollback
+on:
+  push:
+    branches: [codex/nomacro-science66-original-warm-column]
+    paths: [tests/nomacro_science66/SELECT_NATIVE66.json]
+permissions:
+  contents: read
+concurrency:
+  group: science66-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  warm-columns:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science66.yml
+            /app/hybrid_water/fortran_build.py
+            /app/solute_column/link_context.f90
+            /src/
+            /integration/nomacro-science66/
+            /tests/nomacro_science66/
+            /tests/nomacro_energy13/
+            /tests/nomacro_science57/packet.py
+            /tests/nomacro_science58/read.py
+            /tests/nomacro_science59/read.py
+            /tests/nomacro_science60/physics.py
+            /tests/nomacro_science60/read.py
+            /tests/nomacro_science62/physics.py
+            /tests/nomacro_science62/read.py
+            /tests/nomacro_science63/physics.py
+            /tests/nomacro_science63/read.py
+            /tests/nomacro_science63/surface_read.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Independent high precision reader dependency
+        run: python -m pip install mpmath==1.3.0
+      - name: Exact predecessor and actual local custody
+        run: git fetch --no-tags --filter=blob:none origin 2083ea288626197d2f3f615e3224aa5aa1ec5709 b4e882af1cbe66e935a8fc036894ba2f17f41b5c
+      - name: Actual35-unit typed production closure; full energy and own refused states
+        run: python -B tests/nomacro_science66/native_run.py --optimization ${{ matrix.opt }} --output "${{ runner.temp }}/science66"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE66-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science66
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

@@ -2,15 +2,15 @@
   "work_unit": "SWAP5-NOMACRO-SCIENCE66",
   "baseline": "2083ea288626197d2f3f615e3224aa5aa1ec5709",
   "canonical_branch": "integration/f-ci-canonical",
-  "status": "GENERIC_CONTRACT_COMPILE_ONLY_PASS_DRIVER_AND_REUSE_BUILD_PERSISTED",
+  "status": "BOUNDED_LOCAL_QUALIFIED_NATIVE_FOUR_PENDING",
   "root_task_active": true,
   "implemented": true,
   "persisted": true,
-  "tested": false,
+  "tested": true,
   "qualified": false,
   "canonical_admitted": false,
-  "compiler_executions": 0,
-  "model_executions": 0,
+  "compiler_executions": "ACTUAL_COUNTS_IN_RETAINED_BUILD_EVENTS",
+  "model_executions": "ACTUAL_COUNTS_AND_FAILURE_ROLES_IN_LOCAL_WARM_CUSTODY",
   "original_periods_reexecuted": 0,
   "old_closed_owner_executed": false,
   "whole_SWAP_energy_qualified": false,
@@ -21,7 +21,7 @@
   "excluded_pair_actual_selections": 0,
   "source_audit": "EXACT_SOURCE_AUDIT_V1.json",
   "original_input_locator": "ORIGINAL_SCENARIO_INPUT_LOCATOR_V1.json",
-  "next_safe_step": "Run persisted real generic driver locally checked O0 first using31 exact qualified typed core objects and three compiled-only current generic modules. Then independently read local/exterior energy, actual Darcy/local mass and fourteen complete import refusals, own cold and N2 preservation. Run O2 after a complete passing O0 postimage.",
+  "next_safe_step": "Validate current source/local custody without compiler, select four native host/optimization jobs with exact35-unit full compile and independently reread their original HTTP artifacts. Preserve old admission owners at their actual admitted source.",
   "relevant_paths": [
     "src/solver/mod_soil_water_solver_contract.f90",
     "src/adapter/mod_reference_richards_legacy_binding.f90",
@@ -44,9 +44,9 @@
     25
   ],
   "separate_judgements": {
-    "local_residues": "PREDECESSOR_N2_QUALIFIED_NEW_N34_NOT_QUALIFIED",
-    "full_energy": "PREDECESSOR_WARM_N2_QUALIFIED_NEW_N34_AND_WHOLE_SWAP_NOT_QUALIFIED",
-    "internal_rollback": "PREDECESSOR_OWN_816_BYTES_QUALIFIED_NEW_OWN_N34_NOT_QUALIFIED"
+    "local_residues": "QUALIFIED_LOCALLY_N2_N4_N34_BOUNDED",
+    "full_energy": "QUALIFIED_LOCALLY_FOR_SELECTED_WARM_COLUMN_WITH_ALL_EXTERIOR_PORTS_WHOLE_SWAP_NOT_QUALIFIED",
+    "internal_rollback": "QUALIFIED_LOCALLY_FOR_OWN_FULL_NATIVE_AND_ACTUAL_WATER_LATE_HEAT_REFUSALS_UNIVERSAL_PRIVATE_STATE_NOT_QUALIFIED"
   },
   "input_decoder_implemented": true,
   "input_decoder_tested": true,
@@ -57,7 +57,7 @@
   "original_porosity_bits_preserved": 408,
   "input_decoder_original_procedure_files": 39,
   "input_decoder_compiler_source_custody": "LOCAL_INPUT_DECODER_CUSTODY.json",
-  "new_physical_coupling_qualified": false,
+  "new_physical_coupling_qualified": true,
   "original_material_four_contexts_identical": true,
   "original_material_units": "ORIGINAL_MATERIAL_OBSERVATION_V1.json",
   "physical_plan": "TRANSPORT_AND_WARM_TRANSACTION_PLAN_V1.json",
@@ -69,5 +69,7 @@
     2,
     4,
     34
-  ]
+  ],
+  "bounded_local_O0_O2_N2_N4_N34_qualified": true,
+  "native_four_qualified": false
 }

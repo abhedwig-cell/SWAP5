@@ -22,10 +22,16 @@ def seed_bytes():
  return ('\n'.join(lines)+'\n').encode()
 def main(output,opt,cache,prototype,grids):
  actual=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain')
- output.mkdir(exist_ok=False);m=json.loads((cache/'MATERIALIZATION.json').read_bytes());fc=Path(shutil.which('gfortran') or 'C:/msys64/ucrt64/bin/gfortran.exe').resolve()
- assert H(fc.read_bytes())==m['compiler_sha256']
- for p,row in m['files'].items():assert len((cache/p).read_bytes())==row['bytes'] and H((cache/p).read_bytes())==row['sha256']
- variant=m['variants'][opt];common_flags=[f for f in variant['flags'] if not f.startswith(('-J','-I'))]
+ output.mkdir(exist_ok=False);fc=Path(shutil.which('gfortran') or 'C:/msys64/ucrt64/bin/gfortran.exe').resolve()
+ if cache is None:
+  assert prototype is None
+  m=dict(compiler_sha256=H(fc.read_bytes()),retained_data=None)
+  variant=dict(objects={},module_files=[])
+  common_flags=['-'+opt,'-std=f2008','-ffree-line-length-none','-fopenmp','-fcheck=all','-fbacktrace','-ffpe-trap=invalid,zero,overflow']
+ else:
+  m=json.loads((cache/'MATERIALIZATION.json').read_bytes());assert H(fc.read_bytes())==m['compiler_sha256']
+  for p,row in m['files'].items():assert len((cache/p).read_bytes())==row['bytes'] and H((cache/p).read_bytes())==row['sha256']
+  variant=m['variants'][opt];common_flags=[f for f in variant['flags'] if not f.startswith(('-J','-I'))]
  flags=common_flags+['-J'+str(output),'-I'+str(output)]
  for p in variant['module_files']:shutil.copyfile(cache/p,output/Path(p).name)
  units,_=closure('tests/nomacro_science66/joint_driver66.f90')
@@ -42,7 +48,7 @@ def main(output,opt,cache,prototype,grids):
   for p in prototype.glob('*.mod'):shutil.copyfile(p,output/p.name)
  seed=seed_bytes();(output/'original-warm34.bits').write_bytes(seed)
  report=dict(actual_source=actual,compiler=str(fc),compiler_sha256=m['compiler_sha256'],flags=flags,
-  canonical_compiled_model_source_sha256=canonical,retained_core_data=m['retained_data'],core_materialization_sha256=H((cache/'MATERIALIZATION.json').read_bytes()),
+  canonical_compiled_model_source_sha256=canonical,retained_core_data=m['retained_data'],core_materialization_sha256=H((cache/'MATERIALIZATION.json').read_bytes()) if cache else None,
   original_state_seed_sha256=H(seed),events=[],reused_objects={},status='BUILDING',standalone_original_HeadCalc_ABI_substitution=False,new_physical_qualification=False,excluded_pair_actual_selections=0)
  def save():(output/'BUILD.json').write_text(json.dumps(report,indent=2)+'\n')
  def run(argv,kind,cwd=None,timeout=120):
@@ -77,4 +83,4 @@ def main(output,opt,cache,prototype,grids):
  report.update(status='ACTUAL_GENERIC_WARM_TRANSACTIONS_EXECUTED_INDEPENDENT_READ_PENDING',compiled_closure_files=len(units),reused_core_objects=sum(r['role']=='Exact original qualified typed core' for r in report['reused_objects'].values()),model_component_processes=2*len(results));save()
  print(json.dumps({k:report[k] for k in ['status','actual_source','compiled_closure_files','reused_core_objects','model_component_processes','grids']}))
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--core-cache',type=Path,required=True);p.add_argument('--prototype',type=Path);p.add_argument('--grids',nargs='+',type=int,choices=[1,2,4,34],default=[1,2,4,34]);a=p.parse_args();main(a.output.resolve(),a.optimization,a.core_cache,a.prototype,a.grids)
+ p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--core-cache',type=Path);p.add_argument('--prototype',type=Path);p.add_argument('--grids',nargs='+',type=int,choices=[1,2,4,34],default=[1,2,4,34]);a=p.parse_args();main(a.output.resolve(),a.optimization,a.core_cache,a.prototype,a.grids)
