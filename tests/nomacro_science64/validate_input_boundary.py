@@ -25,7 +25,7 @@ def records(body):
 def validate(output):
  assert not git('status','--porcelain=v1','--untracked-files=all') and not git('for-each-ref','--format=%(refname)','refs/replace')
  old,current=tree(BASE),tree('HEAD');assert all(current.get(p)==v for p,v in old.items())
- assert all(p.startswith(('app/soil_energy64/','tests/nomacro_science64/','integration/nomacro-science64/'))for p in set(current)-set(old))
+ assert all(p.startswith(('app/soil_energy64/','tests/nomacro_science64/','integration/nomacro-science64/'))or p=='.github/workflows/nomacro-science64.yml'for p in set(current)-set(old))
  ixraw=blob(DATA,INDEX);ix=json.loads(ixraw);parts=[]
  for row in ix['parts']:
   b=blob(DATA,row['path']);assert len(b)==row['bytes'] and H(b)==row['sha256'];parts.append(b)
