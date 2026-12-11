@@ -22,7 +22,7 @@ def retained_read(archive,path):
 def verify(output):
     scope=check();directory=ROOT/'integration/nomacro-science71'
     archives={}
-    for label,name in [('native','NATIVE_READ_PROBE_CUSTODY.json'),('zero','ZERO_PRESERVATION_CUSTODY.json')]:
+    for label,name in [('native','NATIVE_READ_PROBE_CUSTODY.json'),('zero','ZERO_PRESERVATION_CUSTODY.json'),('address','ADDRESS_DIAGNOSTIC_CUSTODY.json')]:
         archive=RetainedArchive(json.loads((directory/name).read_bytes()))
         # Actual bytes, including external CAS compiler/state bodies, not only receipts.
         for path in archive.manifest['files']:retained_read(archive,path)
@@ -31,6 +31,12 @@ def verify(output):
     first=json.loads(retained_read(native,'audit/FIRST_NATIVE_HTTP_FRESH_READ71_V1.json'))
     probe=json.loads(retained_read(native,'audit/WINDOWS_O2_PROBE_FRESH_READ71_V1.json'))
     preservation=json.loads(zero.read('audit/ZERO_PRESERVATION_READ71_V1.json'))
+    address=json.loads(retained_read(archives['address'],'audit/ADDRESS_DIAGNOSTIC_INDEPENDENT_READ71_V1.json'))
+    assert address['complete_AddressSanitizer_instrumentation_confirmed'] and address['no_reported_address_error_in_selected_execution']
+    assert address['actual_completed_N4_cases']==6 and address['actual_compared_full_native_frames']==12
+    assert address['all_N4_stdout_exact_original_Linux_O2'] and address['all_N4_before_and_accepted_native_frames_exact_original_Linux_O2']
+    assert not address['original_O2_runtime_qualification'] and not address['universal_UndefinedBehaviorSanitizer_coverage']
+    assert address['original_Windows_SIGSEGV_still_failure'] and address['three_prior_compiler_censors_still_censored']
     assert first['original_jobs_success']==3 and first['original_jobs_failure']==1
     assert first['actual_original_trajectory_components_completed_and_independently_read']==4
     assert first['actual_original_joint_components_successfully_completed_and_independently_read']==3
@@ -49,6 +55,9 @@ def verify(output):
         full_energy='QUALIFIED_COMPLETED_SELECTED_WARM_SURFACE_SOIL_GAS_EXTERIOR_ONLY',
         internal_rollback='QUALIFIED_OWN_NATIVE_REJECTED_STALE_RETRY_AND_PROCESS_COLD_ONLY',
         bounded_completed_component_energy_qualified=True,old_zero_surface_preserved=True,
+        selected_full_address_diagnostic_completed_without_reported_error=True,
+        address_diagnostic_actual_N4_cases=6,address_diagnostic_full_native_pairs_exact_original_Linux_O2=12,
+        universal_undefined_behavior_sanitizer_coverage=False,
         original_native_run=48815393844,original_native_conclusion='failure',
         original_failed_job=150089592270,original_failure_cause='UNRESOLVED_NOT_REPRODUCED',
         runtime_robustness_qualified=False,canonical_admitted=False,general_release_ready=False,

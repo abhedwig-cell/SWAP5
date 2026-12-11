@@ -93,6 +93,11 @@ def main(output):
                            accepted_step_member=step_member,accepted_step_member_sha256=H(step_body),accepted_warm_boundary_interval_matches=accepted_matches,
                            bare_parent_member=bare_member,bare_parent_member_sha256=H(bare_body),matching_actual_bare_forcing_records=bare_matches))
     assert len(routes)==4
+    assert sum(len(r['accepted_warm_boundary_interval_matches']) for r in routes)==1
+    assert sum(len(r['matching_actual_bare_forcing_records']) for r in routes)==1
+    matched=next(r for r in routes if r['accepted_warm_boundary_interval_matches'])
+    assert matched['original_HTTP']=='original-http/16373130052.zip'
+    assert matched['accepted_warm_boundary_interval_matches'][0]['actual_interval_clock_day']==seed['time']
     result=dict(status='RETAINED_ORIGINAL_PROJECT_WARM_BOUNDARY_AND_DECLARED_E52_INTERVAL_PORT_AVAILABILITY_AUDITED',actual_reader=actual,
         original_scientific_actor=SCI,retained_data=DATA,index_path=INDEX,index_sha256=H(index_raw),whole_raw_sha256=H(raw),routes=routes,
         original_profile_nodes=34,original_pressure_boundary_time=seed['time'],original_positive_pressure_nodes=seed['positive_pressure_nodes'],
