@@ -1,0 +1,24 @@
+{
+  "work_unit": "SWAP5-NOMACRO-SCIENCE72",
+  "baseline": "3c265388d65cae38da91706463fcf58b101875df",
+  "status": "PERSISTED_PHYSICAL_INTERFACE_CONTRACT_BEFORE_IMPLEMENTATION",
+  "contract": "BOTTOM_THERMAL_CONTACT_CONTRACT_V1.json",
+  "physical_resource": "C:/Users/Veldh012/SWAP5-work/01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600/science72-bottom-contact-contract-audit-v1",
+  "implemented": false,
+  "tested": false,
+  "qualified": false,
+  "canonical_admitted": false,
+  "separate_judgements": {
+    "local_residues": "NOT_YET_TESTED72",
+    "full_energy": "ACTIVE_BOTTOM_ROBIN_PORT_REQUIRES_EXPLICIT_BINDING72",
+    "internal_rollback": "OWN_OLD71_EVIDENCE_RETAINED_NEW72_PENDING"
+  },
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "original_B1_heat_defect_established": false,
+  "universal_private_rollback_qualified": false,
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0,
+  "root_task_active": true,
+  "next_safe_step": "Implement stateless physical bottom-contact contract and exact optional surface/joint pass-through; persist inverse and current source scope before any compiler/model. Then small original-profile and affected-default local O0/O2 drivers only."
+}
