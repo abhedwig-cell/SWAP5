@@ -7,7 +7,17 @@ import argparse,json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tests.nomacro_science71.current_scope import check
-from tests.nomacro_science71.git_bytes import RetainedArchive
+from tests.nomacro_science71.git_bytes import RetainedArchive,H
+
+def retained_read(archive,path):
+    row=archive.manifest['files'][path]
+    if 'member' in row:return archive.read(path)
+    # This original HTTP capsule uses literal logical ZIP paths, unlike CAS.
+    assert 'retained_data' not in row
+    body=archive.original.read(path)
+    assert len(body)==row['bytes'] and H(body)==row['sha256']
+    archive.read_rows[path]=row
+    return body
 
 def verify(output):
     scope=check();directory=ROOT/'integration/nomacro-science71'
@@ -15,11 +25,11 @@ def verify(output):
     for label,name in [('native','NATIVE_READ_PROBE_CUSTODY.json'),('zero','ZERO_PRESERVATION_CUSTODY.json')]:
         archive=RetainedArchive(json.loads((directory/name).read_bytes()))
         # Actual bytes, including external CAS compiler/state bodies, not only receipts.
-        for path in archive.manifest['files']:archive.read(path)
+        for path in archive.manifest['files']:retained_read(archive,path)
         archives[label]=archive
     native=archives['native'];zero=archives['zero']
-    first=json.loads(native.read('audit/FIRST_NATIVE_HTTP_FRESH_READ71_V1.json'))
-    probe=json.loads(native.read('audit/WINDOWS_O2_PROBE_FRESH_READ71_V1.json'))
+    first=json.loads(retained_read(native,'audit/FIRST_NATIVE_HTTP_FRESH_READ71_V1.json'))
+    probe=json.loads(retained_read(native,'audit/WINDOWS_O2_PROBE_FRESH_READ71_V1.json'))
     preservation=json.loads(zero.read('audit/ZERO_PRESERVATION_READ71_V1.json'))
     assert first['original_jobs_success']==3 and first['original_jobs_failure']==1
     assert first['actual_original_trajectory_components_completed_and_independently_read']==4
