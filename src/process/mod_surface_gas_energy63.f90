@@ -114,6 +114,7 @@ module mod_surface_gas_energy63
  public::surface_gas63_words,surface_gas63_cells
  public::observe_surface_gas63_child
  public::trial_surface_gas63_with_guess,trial_surface_gas71
+ public::trial_surface_gas73_with_transport
  public::trial_surface_gas72_with_bottom_contact
 contains
  subroutine observe_surface_gas63_child(trial,child,status)
@@ -417,7 +418,20 @@ contains
   type(bottom_thermal_contact72_t),intent(in)::bottom72
   call trial_surface_gas71_core(c,s,interval,water,surface,f,n,out,bottom72)
  end subroutine
- subroutine trial_surface_gas71_core(c,s,interval,water,surface,f,n,out,bottom72)
+ subroutine trial_surface_gas73_with_transport(c,s,interval,water,surface,f,n,bottom72,interior_W_m2_K,out)
+  type(surface_gas63_context_t),intent(in)::c
+  type(surface_gas63_state_t),intent(in)::s
+  type(surface_gas63_interval_t),intent(in)::interval
+  type(surface_gas63_water_t),intent(in)::water
+  type(surface_water71_t),intent(in)::surface
+  type(surface_gas63_forcing_t),intent(in)::f
+  type(surface_gas63_numerics_t),intent(in)::n
+  type(bottom_thermal_contact72_t),intent(in)::bottom72
+  real(real64),intent(in)::interior_W_m2_K(:)
+  type(surface_gas63_trial_t),intent(out)::out
+  call trial_surface_gas71_core(c,s,interval,water,surface,f,n,out,bottom72,interior_W_m2_K)
+ end subroutine
+ subroutine trial_surface_gas71_core(c,s,interval,water,surface,f,n,out,bottom72,interior73)
   type(surface_gas63_context_t),intent(in)::c
   type(surface_gas63_state_t),intent(in)::s
   type(surface_gas63_interval_t),intent(in)::interval
@@ -427,6 +441,7 @@ contains
   type(surface_gas63_numerics_t),intent(in)::n
   type(surface_gas63_trial_t),intent(out)::out
   type(bottom_thermal_contact72_t),optional,intent(in)::bottom72
+  real(real64),optional,intent(in)::interior73(:)
   type(surface_gas63_forcing_t)::active
   real(real128)::limit,residual,scaled(7),actual(7),dt
   logical::bare
@@ -474,9 +489,9 @@ contains
   else
    if(surface%bare_evaporation_kg_m2/=0)return
   endif
-  call trial_surface_gas63_impl(c,s,interval,water,active,n,out,.false.,0d0,surface,bottom72)
+  call trial_surface_gas63_impl(c,s,interval,water,active,n,out,.false.,0d0,surface,bottom72,interior73)
  end subroutine
- subroutine trial_surface_gas63_impl(c,s,interval,water,f,n,out,use_guess,guess_C,surface71,bottom72)
+ subroutine trial_surface_gas63_impl(c,s,interval,water,f,n,out,use_guess,guess_C,surface71,bottom72,interior73)
   type(surface_gas63_context_t),intent(in)::c
   type(surface_gas63_state_t),intent(in)::s
   type(surface_gas63_interval_t),intent(in)::interval
@@ -488,6 +503,7 @@ contains
   real(real64),intent(in)::guess_C
   type(surface_water71_t),optional,intent(in)::surface71
   type(bottom_thermal_contact72_t),optional,intent(in)::bottom72
+  real(real64),optional,intent(in)::interior73(:)
   type(surface_port_energy71_result_t)::port71
   type(surface_gas63_trial_t)::v
   type(surface_gas63_observation_t)::obs
@@ -514,6 +530,15 @@ contains
   if(.not.valid_state(c,s))return
   out%observation%status=SG63_INPUT
   if(.not.valid_input(c,s,interval,water,f,n))return
+  if(present(interior73))then
+   if(.not.present(surface71).or..not.present(bottom72))return
+   if(size(interior73)/=c%ncells-1)return
+   if(any(.not.ieee_is_finite(interior73)))return
+   if(any(interior73<=0))return
+   if(any(real(interior73,real128)* &
+    (real(interval%t1,real128)-real(interval%t0,real128))*real(c%p%seconds_per_time_unit,real128)> &
+    real(huge(1d0),real128)))return
+  endif
   if(present(bottom72))then
    if(.not.present(surface71))return
    if(.not.valid_bottom_thermal_contact72(bottom72))return
@@ -639,6 +664,7 @@ contains
     endif
    endif
    sf%conductance=real(real(c%p%interior_conductance,real128)*dt,real64)
+   if(present(interior73))sf%conductance=real(real(interior73,real128)*dt,real64)
    sf%heat=f%soil_heat;sf%heat_known=f%soil_heat_known
    call trial_profile_gas62(c%soil,s%soil,sf,n%soil,v%soil_trial)
    out%observation%soil_calls=out%observation%soil_calls+1

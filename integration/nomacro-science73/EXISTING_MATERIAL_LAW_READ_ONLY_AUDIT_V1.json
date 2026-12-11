@@ -1,0 +1,31 @@
+{
+  "status": "READ_ONLY_NEXT_FRONTIER_MATERIAL_AND_TRANSPORT_OWNERSHIP_AUDIT",
+  "actual_source": "24211f13f9ef14703ede1e90945b89115b7c2742",
+  "source_sha256": {
+    "app/soil_energy08/original_temperature.f90": "bb50b6cb78feac3b491f4d7ca7996b7470f2b4e35d451a7e99fb1e38e1e0f913",
+    "src/process/mod_restricted_soil_temperature.f90": "fa2ae92c82fd7db30e3dc2938885df29edb5677ac580199f66257a003ac9422c",
+    "src/process/mod_surface_gas_energy63.f90": "87a4053d18f4731f8609ed2c32e8facc5171236b8cf1e7e7ed825782f020cc8c",
+    "src/process/mod_joint_water_energy66.f90": "4add5b63ecf86f782e047e8065fdbdb40dec3e7782e3650b07ed9c2f0705785e"
+  },
+  "observations": [
+    "Original E14/E52 material bridge computes dry background solely as f_quartz*2.128 + f_clay*2.385 + f_organic*2.496 J/cm3/K; liquid4.18 and gas0.001212 are separate mixture terms. No dry-background/air double count is established.",
+    "Existing unchanged evaluate_soil_temperature_material delegates source-bound DeVries at supplied water fractions. Its heat capacity contains solid plus liquid plus pore-air terms once; conductivity depends on theta with the original dry/intermediate/wet branches.",
+    "Original bridge evaluates the material at binary64 midpoint0.5*(theta+thetm1), uses arithmetic adjacent-node face conductivity and obtains bottom Robin H from bottom node conductivity and half-cell thickness.",
+    "Current72 qualifies explicitly prescribed transport/contact inputs, including the captured original interval513 coefficients. It does not own a new dynamic DeVries query at every actual accepted Reference water midpoint.",
+    "Surface atmospheric/soil contact can be an independently prescribed experimental boundary. Its owner must be identified before deriving/replacing it from soil conductivity; preserve separately owned original/declared surface forcing."
+  ],
+  "required_inputs": [
+    "Actual original texture fractions per cell/layer and porosity with accepted identity/hashes; do not infer three texture fractions from one dry heat-capacity number or fit them to an endpoint/residual.",
+    "Current actual Reference theta0/theta1, immutable geometry and explicit material/transport ownership. Existing dry solid/liquid/gas calorics and fixed EL/ML remain authorities.",
+    "Explicit cold/context reconstruction of immutable material; owned rollback and unknown/nonfinite/mismatched-material refusals. Preserve all closed72 owners and scientific roles."
+  ],
+  "next_safe_action": "Locate actual original texture/input ownership in accepted Git/input archives; persist a new scoped73 contract before production edits or compilers/models. A declared manufactured material control can test the existing law but cannot become an original historical input claim.",
+  "production_B1_heat_defect_established": false,
+  "production_default_heat_repair_selected": false,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0
+}
