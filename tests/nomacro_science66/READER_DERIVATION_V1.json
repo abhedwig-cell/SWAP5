@@ -2,7 +2,7 @@
   "baseline": "2083ea288626197d2f3f615e3224aa5aa1ec5709",
   "original_reader": "tests/nomacro_science65/read_joint_v2.py",
   "original_sha256": "10417a800037e3903fd63f50627ac87e4eaa0e578ac64fe27792c0798393c910",
-  "new_sha256": "8255f8c1c923ffa8ab676b38bc7d040c9fcd20bad86b8ec1a1e8b70837161559",
+  "new_sha256": "ea6b9b2ea429eef3dcfbd41ff40a07fbe4a9befe22570ffc3985b574e61fb3f6",
   "edits": [
     {
       "before": "def state(raw):\n    assert len(raw)==816\n    magic,version,n,childwords=struct.unpack_from('<qqqq',raw)\n    assert (magic,version,n,childwords)==(0x53354A5745303635,1,2,70)\n    identity=raw[32:96].decode();generation,time=struct.unpack_from('<qd',raw,96)\n    h0,h1,w0,w1,pond,gwl=struct.unpack_from('<6d',raw,112)\n    assert generation>=0 and all(map(math.isfinite,[time,h0,h1,w0,w1,pond,gwl])) and pond==0\n    origin=[quad(raw[160+16*j:176+16*j]) for j in range(3)]\n    exterior=[quad(raw[208+16*j:224+16*j]) for j in range(3)]\n    child=thermal_state(raw[256:]);assert child['generation']==generation and child['time']==time and child['surface']==[0.,0.,0.]\n    return dict(identity=identity,generation=generation,time=time,head=[h0,h1],theta=[w0,w1],origin=origin,exterior=exterior,thermal=child)\n",
@@ -47,6 +47,11 @@
     {
       "before": "build['joint_context_identities']",
       "after": "context_ids",
+      "count": 1
+    },
+    {
+      "before": "            surface=row('SURFACE',7)",
+      "after": "            assert next(lines).split()==['GRID',str(nodes)]\n            surface=row('SURFACE',7)",
       "count": 1
     },
     {

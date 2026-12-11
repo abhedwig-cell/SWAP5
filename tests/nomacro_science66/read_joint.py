@@ -111,6 +111,7 @@ def main(directory,output,nodes):
             def row(tag,n,quad=False):
                 fields=next(lines).split();assert fields[0]==tag and len(fields)==n+1,(tag,fields)
                 return [D(v) if quad else EX(v) for v in fields[1:]]
+            assert next(lines).split()==['GRID',str(nodes)]
             surface=row('SURFACE',7);material=[];hyd=[]
             for j in range(1,nodes+1):
                 v=row('MATERIAL',9);assert v[0]==j;material.append(v[1:])

@@ -1,7 +1,7 @@
 """Derive a fresh dynamic reader; never execute a closed science owner."""
 import json,hashlib,subprocess
 from pathlib import Path
-R=Path('C:/Users/Veldh012/swap5-nomacro-scheduled-chemical01')
+R=Path(__file__).resolve().parents[2]
 base='2083ea288626197d2f3f615e3224aa5aa1ec5709'
 old=subprocess.check_output(['git','show',base+':tests/nomacro_science65/read_joint_v2.py'],cwd=R).decode()
 s=old;edits=[]
@@ -53,6 +53,7 @@ rep(s[start:end],'''    assert build['status']=='ACTUAL_GENERIC_WARM_TRANSACTION
 rep("[('hot',directory,1),('cold',directory/'cold',4)]","[('hot',directory/'hot',1),('cold',directory/'cold',4)]")
 rep('joint65.txt','joint66.txt');rep('JOINT65_ACTUAL_REFERENCE_LITERAL63_WARM_COMPLETE_EXTERIOR_V1','JOINT66_ACTUAL_REFERENCE_LITERAL63_WARM_COMPLETE_EXTERIOR_V1')
 rep("build['joint_context_identities']",'context_ids')
+rep("            surface=row('SURFACE',7)", "            assert next(lines).split()==['GRID',str(nodes)]\n            surface=row('SURFACE',7)")
 rep('range(1,3)','range(1,nodes+1)')
 rep("                return D(str(theta)),D(str(mp.mpf(str(ks))*se**mp.mpf(str(l))*(1-(1-se**(1/m))**m)**2))",'''                if h>=0:theta=mp.mpf(str(phi));se=mp.mpf(1)
                 elif h>mp.mpf('-.01'):
