@@ -30,6 +30,7 @@ jobs:
           sparse-checkout: |
             /.github/workflows/nomacro-science66.yml
             /app/hybrid_water/fortran_build.py
+            /app/hybrid_water/source_identity.py
             /app/solute_column/link_context.f90
             /src/
             /integration/nomacro-science66/
