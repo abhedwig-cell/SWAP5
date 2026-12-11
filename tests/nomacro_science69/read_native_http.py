@@ -5,21 +5,34 @@ ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tests.nomacro_science69.read_joint import main as fresh_read
 from tests.nomacro_science69.native_run import git_batch,tree,BASE,PATH
 from tests.nomacro_science69.source_inverse import inverse
-H=lambda b:hashlib.sha256(b).hexdigest();ACTOR='16c13015e945665e536c8da232ae07ea49a99ee7';RUN=48766929560
+H=lambda b:hashlib.sha256(b).hexdigest();ACTORS={48766929560:'16c13015e945665e536c8da232ae07ea49a99ee7',48767434524:'3d094a5f5b8c29aaa1b71b16207a9f7ff6f0467e'}
 CASES=['zero','out_heat_in','out_heat_out','in_heat_in','in_heat_out']
 def git(*a):return subprocess.check_output(['git',*a],cwd=ROOT)
 def main(cache,output):
     actual=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain')
     manifest=json.loads((cache/'DOWNLOAD_MANIFEST.json').read_bytes());runs=json.loads((cache/'ORIGINAL_RUNS69.json').read_bytes())['workflow_runs'];jobs=json.loads((cache/'ORIGINAL_JOBS69.json').read_bytes())['jobs']
-    assert len(runs)==1 and runs[0]['id']==RUN and runs[0]['head_sha']==ACTOR and runs[0]['status']=='completed' and runs[0]['conclusion']=='success'
-    assert len(jobs)==4 and all(j['run_id']==RUN and j['status']=='completed' and j['conclusion']=='success' for j in jobs)
+    assert len(runs)==2 and {r['id'] for r in runs}==set(ACTORS)
+    for run in runs:
+        assert run['head_sha']==ACTORS[run['id']] and run['status']=='completed'
+        assert run['conclusion']==('failure' if run['id']==48766929560 else 'success')
+    assert len(jobs)==6 and all(j['run_id'] in ACTORS and j['status']=='completed' for j in jobs)
+    failed=[j for j in jobs if j['conclusion']=='failure']
+    assert len(failed)==2 and all(j['run_id']==48766929560 and 'ubuntu-latest' in j['name'] for j in failed)
+    selected_jobs=[j for j in jobs if j['conclusion']=='success'];assert len(selected_jobs)==4
     assert len(manifest['artifacts'])==4
-    old=tree(BASE);now=tree(ACTOR);assert inverse(git('show',ACTOR+':'+PATH))==git('show',BASE+':'+PATH)
-    for path,entry in old.items():
-        if path!=PATH:assert now.get(path)==entry,('Changed admitted source',path)
+    old=tree(BASE)
+    for actor in ACTORS.values():
+        now=tree(actor);assert inverse(git('show',actor+':'+PATH))==git('show',BASE+':'+PATH)
+        for path,entry in old.items():
+            if path!=PATH:assert now.get(path)==entry,('Changed admitted source',actor,path)
     rows=[];hosts={};counts=dict(accepted=0,water_refusal=0,late_heat_refusal=0,native_refusal=0)
     for artifact in manifest['artifacts']:
-        assert artifact['workflow_run']['head_sha']==ACTOR and artifact['workflow_run']['id']==RUN and not artifact['expired']
+        run_id=artifact['workflow_run']['id'];actor=ACTORS[run_id]
+        assert artifact['workflow_run']['head_sha']==actor and not artifact['expired']
+        expected_host='windows-latest' if run_id==48766929560 else 'ubuntu-latest'
+        assert expected_host in artifact['name']
+        expected_opt='O0' if artifact['name'].endswith('-O0') else 'O2'
+        assert sum(j['name']=='single-volume ('+expected_host+', '+expected_opt+')' and j['run_id']==run_id for j in selected_jobs)==1
         raw=(cache/(str(artifact['id'])+'.zip')).read_bytes();assert len(raw)==artifact['size_in_bytes'] and H(raw)==artifact['digest'][7:]
         destination=cache/'materialized'/str(artifact['id']);destination.mkdir(parents=True,exist_ok=True);pins={}
         with zipfile.ZipFile(io.BytesIO(raw)) as z:
@@ -32,18 +45,18 @@ def main(cache,output):
                 else:target.write_bytes(body)
                 pins[entry.filename]=dict(bytes=len(body),sha256=H(body))
         source=json.loads((destination/'SOURCE69.json').read_bytes());result=json.loads((destination/'RESULT_NATIVE69.json').read_bytes())
-        assert source['actual_source']==result['actual_source']==ACTOR and source['qualified_local_model_exact']
-        for path,body in git_batch(ACTOR,list(source['source_snapshot_sha256'])).items():
+        assert source['actual_source']==result['actual_source']==actor and source['qualified_local_model_exact']
+        for path,body in git_batch(actor,list(source['source_snapshot_sha256'])).items():
             assert (destination/'SOURCE_SNAPSHOT'/path).read_bytes()==body and H(body)==source['source_snapshot_sha256'][path]
         compiled=destination/'compiled';build=json.loads((compiled/'zero/BUILD.json').read_bytes())
-        assert build['actual_source']==ACTOR and build['reused_core_objects']==0 and len([e for e in build['events'] if e['kind']=='compile'])==35
+        assert build['actual_source']==actor and build['reused_core_objects']==0 and len([e for e in build['events'] if e['kind']=='compile'])==35
         reports={}
         for case in CASES:
             for n in [1,2]:
                 target=output.parent/f'HTTP{artifact["id"]}_{case}_N{n}_FRESH_READ69.json'
                 with contextlib.redirect_stdout(io.StringIO()):fresh_read(compiled/case,target,n)
                 report=json.loads(target.read_bytes());producer=json.loads((destination/f'PRODUCER_READ_{case}_N{n}.json').read_bytes());a=copy.deepcopy(report);b=copy.deepcopy(producer)
-                assert a.pop('actual_reader')==actual and b.pop('actual_reader')==ACTOR and a==b
+                assert a.pop('actual_reader')==actual and b.pop('actual_reader')==actor and a==b
                 reports[case+'/N'+str(n)]=report
                 for key,value in report['counts'].items():counts[key]+=value
         host='windows' if 'windows-latest' in artifact['name'] else 'ubuntu';opt=result['optimization'];assert opt in ['O0','O2'] and opt not in hosts.setdefault(host,{})
@@ -60,7 +73,7 @@ def main(cache,output):
         assert len(pairs)==1120;frame_pairs[host]=pairs
     assert counts==dict(accepted=360,water_refusal=360,late_heat_refusal=360,native_refusal=560)
     assert actual==git('rev-parse','HEAD').decode().strip() and not git('status','--porcelain')
-    r=dict(status='NATIVE_FOUR_BOUNDED_SIGNED_LOWER_WATER_HEAT_FULL_WARM_ENERGY_INDEPENDENTLY_READ',actual_native_actor=ACTOR,actual_reader=actual,run_id=RUN,routes=rows,counts=counts,
+    r=dict(status='NATIVE_FOUR_BOUNDED_SIGNED_LOWER_WATER_HEAT_FULL_WARM_ENERGY_INDEPENDENTLY_READ',actual_native_actors=ACTORS,actual_reader=actual,original_failed_Ubuntu_jobs_preserved=True,Windows_success_reused_without_model_repetition=True,routes=rows,counts=counts,
            actual_component_processes=80,actual_missing_inflow_donor_refusals=144,actual_nonfinite_before_water_refusals=360,actual_outflow_unknown_donor_equalities=144,actual_zero_old_entry_equalities=72,
            native_distinct_malformed_inputs_summed_per_case=540,O0_O2_full_native_frame_pairs=frame_pairs,full_own_native_bytes=[728,816],all_own_cold_exact=True,
            O0_O2_full_native_exact_on_each_host=True,cross_host_native_equality_claimed=False,native_four_bounded_lower_ports_qualified=True,
