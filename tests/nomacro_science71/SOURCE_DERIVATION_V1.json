@@ -110,7 +110,116 @@
           "after": "    obs%surface_scalar_evaluations=out%observation%surface_scalar_evaluations\n    obs%caloric_queries=out%observation%caloric_queries;obs%surface_temperature_used=used;obs%liquid_face=qtop"
         }
       ]
+    },
+    "src/process/mod_joint_water_energy66.f90": {
+      "baseline_sha256": "70dbc01fb1eaf075b643f4072e06d37a25a314698bd2105afe702e6d8bc7dec3",
+      "replacements": [
+        {
+          "before": " use mod_reference_richards_state_binding,only:FSI_TOP_MODE_EXPLICIT_FLUX",
+          "after": " use mod_reference_richards_state_binding,only:FSI_TOP_MODE_EXPLICIT_FLUX,FSI_TOP_MODE_DYNAMIC_PROVIDER"
+        },
+        {
+          "before": " use mod_fixed_flux_top_boundary_provider",
+          "after": " use mod_fixed_flux_top_boundary_provider\n use mod_b110_dynamic_top_boundary_solver_adapter\n use mod_surface_water_observation71"
+        },
+        {
+          "before": "observe_reference_water_energy66,observe_reference_water_energy70\n",
+          "after": "observe_reference_water_energy66,observe_reference_water_energy70,observe_reference_water_energy71\n"
+        },
+        {
+          "before": " integer(int64),parameter::MAGIC=int(z'53354A5745303636',int64)",
+          "after": " integer(int64),parameter::MAGIC=int(z'53354A5745303636',int64),MAGIC71=int(z'53354A5745303731',int64)"
+        },
+        {
+          "before": " type,public::joint66_context_t",
+          "after": " type,public::joint71_surface_parameters_t\n  logical::known=.false.\n  character(128)::owner=''\n  real(real64)::ponding_max_cm=0,runoff_resistance_day=0,runoff_exponent=1\n end type\n type,public::joint71_surface_forcing_t\n  logical::known=.false.\n  character(128)::owner=''\n  real(real64)::potential_bare_evaporation_cm_day=0,potential_pond_evaporation_cm_day=0\n end type\n type,public::joint66_context_t"
+        },
+        {
+          "before": "  logical::ready=.false.\n  integer::n=0",
+          "after": "  logical::ready=.false.,surface71=.false.\n  type(joint71_surface_parameters_t)::surface\n  integer::n=0"
+        },
+        {
+          "before": "  type(surface_gas63_observation_t)::heat\n",
+          "after": "  type(surface_gas63_observation_t)::heat\n  type(surface_water71_t)::surface\n  real(real128)::requested_native_rain_difference_kg_m2=0\n"
+        },
+        {
+          "before": " public::trial_joint69_with_bottom,trial_joint70_with_ports",
+          "after": " public::trial_joint69_with_bottom,trial_joint70_with_ports,create_joint71,trial_joint71,inspect_joint71_surface"
+        },
+        {
+          "before": " subroutine create_joint66(geometry,hydraulic,head,pond,gwl,material,initial,identity,thermal_id,soil_id,c,status)",
+          "after": " subroutine create_joint66(geometry,hydraulic,head,pond,gwl,material,initial,identity,thermal_id,soil_id,c,status)\n  type(soil_water_parameter_set_t),intent(in)::geometry\n  type(b110_default_mvg_parameters_t),intent(in)::hydraulic\n  real(real64),intent(in)::head(:),pond,gwl\n  type(surface_gas63_parameters_t),intent(in)::material\n  type(surface_gas63_initial_t),intent(in)::initial\n  character(*),intent(in)::identity,thermal_id,soil_id\n  type(joint66_context_t),intent(out)::c\n  integer,intent(out)::status\n  call create_joint71_core(geometry,hydraulic,head,pond,gwl,material,initial,identity,thermal_id,soil_id,c,status)\n end subroutine\n subroutine create_joint71(geometry,hydraulic,head,pond,gwl,material,initial,identity,thermal_id,soil_id,surface,c,status)\n  type(soil_water_parameter_set_t),intent(in)::geometry\n  type(b110_default_mvg_parameters_t),intent(in)::hydraulic\n  real(real64),intent(in)::head(:),pond,gwl\n  type(surface_gas63_parameters_t),intent(in)::material\n  type(surface_gas63_initial_t),intent(in)::initial\n  character(*),intent(in)::identity,thermal_id,soil_id\n  type(joint71_surface_parameters_t),intent(in)::surface\n  type(joint66_context_t),intent(out)::c\n  integer,intent(out)::status\n  call create_joint71_core(geometry,hydraulic,head,pond,gwl,material,initial,identity,thermal_id,soil_id,c,status,surface)\n end subroutine\n subroutine create_joint71_core(geometry,hydraulic,head,pond,gwl,material,initial,identity,thermal_id,soil_id,c,status,surface71)"
+        },
+        {
+          "before": "  type(joint66_context_t),target::v",
+          "after": "  type(joint71_surface_parameters_t),optional,intent(in)::surface71\n  type(joint66_context_t),target::v"
+        },
+        {
+          "before": "  if(any(geometry%dz<=0).or.any(geometry%node_distance<=0).or.pond/=0)return",
+          "after": "  if(any(geometry%dz<=0).or.any(geometry%node_distance<=0))return\n  if(present(surface71))then\n   if(n<2.or.pond<0.or..not.surface71%known.or.len_trim(surface71%owner)==0)return\n   if(any(.not.ieee_is_finite([surface71%ponding_max_cm,surface71%runoff_resistance_day,surface71%runoff_exponent])))return\n   if(surface71%ponding_max_cm<0.or.surface71%runoff_resistance_day<=0.or.surface71%runoff_exponent<1)return\n   v%surface71=.true.;v%surface=surface71\n  else\n   if(pond/=0)return\n  endif"
+        },
+        {
+          "before": "  if(initial%surface%water%liquid/=0.or.initial%surface%water%ice/=0)return",
+          "after": "  if(present(surface71))then\n   if(any(.not.ieee_is_finite([initial%surface%water%liquid,initial%surface%water%ice,initial%surface%water%temperature])))return\n   if(initial%surface%water%ice/=0)return\n   if(abs(real(initial%surface%water%liquid,real128)-10*real(pond,real128))>ML)return\n   if(pond>0.and.initial%surface%water%temperature<=0)return\n  else\n   if(initial%surface%water%liquid/=0.or.initial%surface%water%ice/=0)return\n  endif"
+        },
+        {
+          "before": "  v%ready=.true.;c=v;status=J66_OK",
+          "after": "  if(v%surface71)then\n   v%canonical_origin(1)=v%canonical_origin(1)+10*real(pond,real128)*4180*real(initial%surface%water%temperature,real128)\n   v%canonical_origin(2)=v%canonical_origin(2)+10*real(pond,real128)\n  endif\n  v%ready=.true.;c=v;status=J66_OK"
+        },
+        {
+          "before": "  if(s%pond/=0)return",
+          "after": "  if(c%surface71)then\n   if(s%pond<0)return\n  else\n   if(s%pond/=0)return\n  endif"
+        },
+        {
+          "before": "  if(any(t<=0).or.surface%water%ice/=0.or.surface%water%liquid/=0)return",
+          "after": "  if(any(t<=0).or.surface%water%ice/=0)return\n  if(c%surface71)then\n   if(abs(real(surface%water%liquid,real128)-10*real(s%pond,real128))>ML)return\n   if(s%pond>0.and.surface%water%temperature<=0)return\n  else\n   if(surface%water%liquid/=0)return\n  endif"
+        },
+        {
+          "before": "  status=J66_BINDING\n  if(any(abs(difference)>ML)",
+          "after": "  if(c%surface71)then\n   total(1)=total(1)+10*real(s%pond,real128)*4180*real(surface%water%temperature,real128)\n   total(2)=total(2)+10*real(s%pond,real128)\n   caloric_difference=caloric_difference+(10*real(s%pond,real128)-real(surface%water%liquid,real128)) &\n    *4180*real(surface%water%temperature,real128)\n  endif\n  status=J66_BINDING\n  if(any(abs(difference)>ML)"
+        },
+        {
+          "before": " subroutine trial_joint69_core(c,s,dt,f,n,bottom_flux_cm_day,out,ports)",
+          "after": " subroutine trial_joint71(c,s,dt,f,n,bottom_flux_cm_day,ports,surface,out)\n  type(joint66_context_t),target,intent(in)::c\n  type(joint66_state_t),intent(in)::s\n  real(real64),intent(in)::dt,bottom_flux_cm_day\n  type(surface_gas63_forcing_t),intent(in)::f\n  type(joint66_numerics_t),intent(in)::n\n  type(joint70_water_ports_t),intent(in)::ports\n  type(joint71_surface_forcing_t),intent(in)::surface\n  type(joint66_trial_t),intent(out)::out\n  type(surface_gas63_forcing_t)::active\n  out=joint66_trial_t();out%observation%status=J66_INPUT\n  if(.not.c%ready.or..not.c%surface71)return\n  if(.not.surface%known.or.len_trim(surface%owner)==0)return\n  if(any(.not.ieee_is_finite([surface%potential_bare_evaporation_cm_day,surface%potential_pond_evaporation_cm_day])))return\n  if(min(surface%potential_bare_evaporation_cm_day,surface%potential_pond_evaporation_cm_day)<0)return\n  if(.not.ieee_is_finite(f%rain).or.f%rain<0.or.f%evaporation/=0)return\n  if(n%surface_guess_available)return\n  active=f\n  if(active%rain==0)active%rain_temperature=0\n  active%snow_temperature=0\n  call trial_joint69_core(c,s,dt,active,n,bottom_flux_cm_day,out,ports,surface)\n end subroutine\n subroutine inspect_joint71_surface(c,s,surface,status)\n  type(joint66_context_t),intent(in)::c\n  type(joint66_state_t),intent(in)::s\n  type(open_water33_state_t),intent(out)::surface\n  integer,intent(out)::status\n  real(real64),allocatable::t(:),mass(:),theta(:)\n  real(real128)::origin(3),exterior(3)\n  real(real64)::clock\n  integer(int64)::gen\n  logical::ready\n  surface=open_water33_state_t();status=J66_STATE\n  if(.not.c%surface71.or..not.valid(c,s))return\n  call inspect_surface_gas63(c%thermal,s%thermal,ready,gen,clock,surface,t,mass,theta,origin,exterior)\n  if(ready)status=J66_OK\n end subroutine\n subroutine trial_joint69_core(c,s,dt,f,n,bottom_flux_cm_day,out,ports,surface71)"
+        },
+        {
+          "before": "  type(joint70_water_ports_t),optional,intent(in)::ports",
+          "after": "  type(joint70_water_ports_t),optional,intent(in)::ports\n  type(joint71_surface_forcing_t),optional,intent(in)::surface71\n  type(surface_water71_t)::surface_water\n  type(surface_gas63_forcing_t)::actual_forcing\n  type(b110_dynamic_top_boundary_solver_provider_t),target::dynamic_top\n  real(real64)::top_theta(c%n),top_k(c%n),top_cap(c%n),top_dk(c%n)"
+        },
+        {
+          "before": "  if(.not.valid(c,s))return\n  allocate(out%observation%water_inventory_difference",
+          "after": "  if(.not.valid(c,s))return\n  if(c%surface71.neqv.present(surface71))return\n  allocate(out%observation%water_inventory_difference"
+        },
+        {
+          "before": "  call solver%solve(q,workspace,r)",
+          "after": "  if(present(surface71))then\n   call hyd%evaluate(s%head,top_theta,top_k,top_cap,top_dk)\n   if(any(.not.ieee_is_finite(top_k)).or.any(top_k<0))return\n   q%boundary%top_mode=FSI_TOP_MODE_DYNAMIC_PROVIDER;q%boundary%top_flux=0\n   nullify(q%evaluation%top_boundary)\n   call bind_b110_dynamic_top_boundary_solver_provider(dynamic_top,c%geometry,c%hydraulic,1,s%pond,actual_dt, &\n    f%rain/(10d0*actual_dt),0d0,0d0,0d0,surface71%potential_bare_evaporation_cm_day, &\n    surface71%potential_pond_evaporation_cm_day,c%surface%ponding_max_cm,c%surface%runoff_resistance_day, &\n    c%surface%runoff_exponent,top_k(1))\n   q%evaluation%dynamic_top_boundary=>dynamic_top\n  endif\n  call solver%solve(q,workspace,r)"
+        },
+        {
+          "before": "  if(present(ports))then\n   call observe_reference_water_energy70",
+          "after": "  if(present(surface71))then\n   call observe_reference_water_energy71(q,r,workspace,packet,surface_water,code)\n   out%observation%surface=surface_water\n  elseif(present(ports))then\n   call observe_reference_water_energy70"
+        },
+        {
+          "before": "  if(n%surface_guess_available)then\n   call trial_surface_gas63_with_guess",
+          "after": "  if(present(surface71))then\n   out%observation%requested_native_rain_difference_kg_m2=real(surface_water%rain_kg_m2,real128)-real(f%rain,real128)\n   if(abs(out%observation%requested_native_rain_difference_kg_m2)>ML)return\n   actual_forcing=f;actual_forcing%rain=surface_water%rain_kg_m2\n   call trial_surface_gas71(c%thermal,s%thermal,interval,water,surface_water,actual_forcing,n%heat,out%heat_trial)\n  elseif(n%surface_guess_available)then\n   call trial_surface_gas63_with_guess"
+        },
+        {
+          "before": "  words(1:4)=[MAGIC,1_int64,int(c%n,int64),int(size(child),int64)]",
+          "after": "  words(1:4)=[MAGIC,1_int64,int(c%n,int64),int(size(child),int64)]\n  if(c%surface71)words(1)=MAGIC71"
+        },
+        {
+          "before": "  if(any(words(1:4)/=[MAGIC,1_int64,int(c%n,int64),int(surface_gas63_words(c%thermal),int64)]))return",
+          "after": "  if(any(words(1:4)/=[merge(MAGIC71,MAGIC,c%surface71),1_int64,int(c%n,int64),int(surface_gas63_words(c%thermal),int64)]))return"
+        },
+        {
+          "before": "  if(any(initial%soil%temperature<=0))return",
+          "after": "  if(present(surface71))then\n   if(any(.not.ieee_is_finite([initial%soil%temperature,initial%soil%theta,initial%soil%water])))return\n  endif\n  if(any(initial%soil%temperature<=0))return"
+        },
+        {
+          "before": "  if(.not.ieee_is_finite(f%rain).or.f%rain<0.or.f%evaporation/=0)return",
+          "after": "  if(any(.not.ieee_is_finite([f%rain,f%evaporation,f%snow,f%sublimation])))return\n  if(f%rain<0.or.f%evaporation/=0.or.f%snow/=0.or.f%sublimation/=0)return"
+        }
+      ]
     }
   },
-  "purpose": "Pure inverse of explicit read-only native surface observer and opt-in actual-port thermal route. Old 66/70, retention33/bare kernels and native words remain literal after inverse."
+  "purpose": "Pure inverse of explicit dynamic observer, actual-port thermal route, and distinctly identified joint71 surface transaction. Old 66/69/70 bodies/native words remain literal after inverse."
 }
